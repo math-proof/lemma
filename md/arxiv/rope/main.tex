@@ -41,7 +41,7 @@
 \small Project artifact: \href{https://github.com/math-proof/lemma}{github.com/math-proof/lemma}\\[0.4em]
 \small
 Relative:
-\href{http://www.lemma.cn/lean/?module=Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}{softmax},
+\href{http://www.lemma.cn/lean/?module=Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}{softmax},
 \quad
 pairing:
 \href{http://www.lemma.cn/lean/?module=Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}{$q^\top R_{n-m}k$},
@@ -49,13 +49,13 @@ pairing:
 layouts:
 \href{http://www.lemma.cn/lean/?module=Matrix.Rotary'.eq.MulMul_Rotary}{$R'=P^\top RP$}\\[0.25em]
 realization:
-\href{http://www.lemma.cn/lean/?module=Tensor.DotRotaryMatrix.eq.AddMulS}{kernel},
+\href{http://www.lemma.cn/lean/?module=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}{kernel},
 \quad
 additive:
-\href{http://www.lemma.cn/lean/?module=Tensor.DotRotaryMatrixS.eq.RotaryMatrixAdd}{group law},
+\href{http://www.lemma.cn/lean/?module=Matrix.Mul_Rotary.eq.RotaryAdd}{group law},
 \quad
 orthogonal:
-\href{http://www.lemma.cn/lean/?module=Tensor.DotT_RotaryMatrix.eq.Eye}{$R^\top R=I$}}
+\href{http://www.lemma.cn/lean/?module=Matrix.MulT_Rotary.eq.Eye}{$R^\top R=I$}}
 \date{}
 
 \begin{document}
@@ -122,7 +122,7 @@ The objects we study are two functions
   \rot,\;\rot' : \R^d \to \R^{(d+d)\times(d+d)}
 \]
 of a free angle vector:
-\texttt{rotaryMatrix} is the Hugging Face split-half matrix, and
+\texttt{Matrix.rotary} is the Hugging Face split-half matrix, and
 \texttt{rotaryMatrix'} is Su et al.'s original interleaved matrix.
 No frequency schedule is built into \(\rot\).
 The geometric RoPE angles \(\theta_{i,p}=\lambda\,i/b^{p/d}\) appear only later, and only as the special case \(\theta_i=i\,\tau\) of a constant frequency vector \(\tau\in\R^d\).
@@ -134,7 +134,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
 
 \begin{enumerate}[leftmargin=1.6em,itemsep=0.4em]
   \item \textbf{Two layouts.}
-    \lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}
+    \lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}
     is Hugging Face \texttt{rotate\_half}~\cite{huggingface_rope_utils};
     \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}
     is the RoFormer matrix~\cite{su2021roformer}.
@@ -145,14 +145,14 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Matrix.Rotary'.eq.Rotary}
     states the entrywise form.
   \item \textbf{Realization.}
-    \lmod{Tensor.DotRotaryMatrix.eq.AddMulS}:
+    \lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}:
     equation~\eqref{eq:impl-intro} for the Hugging Face matrix.
   \item \textbf{Orthogonality.}
-    \lmod{Tensor.DotT_RotaryMatrix.eq.Eye}:
+    \lmod{Matrix.MulT_Rotary.eq.Eye}:
     \(\rot(\alpha)^\top\rot(\alpha)=\eye_{d+d}\),
     together with \(\rot(-\alpha)=\rot(\alpha)^\top\) and \(\rot(-\alpha)\rot(\alpha)=\eye_{d+d}\).
   \item \textbf{Additivity.}
-    \lmod{Tensor.DotRotaryMatrixS.eq.RotaryMatrixAdd}:
+    \lmod{Matrix.Mul_Rotary.eq.RotaryAdd}:
     \(\rot(\alpha)\rot(\beta)=\rot(\alpha+\beta)\)
     for arbitrary angle vectors, not only for integer token indices.
   \item \textbf{Pairing.}
@@ -163,7 +163,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}:
     \(\rot'(\alpha)^\top\rot'(\beta)=\rot'(\beta-\alpha)\).
   \item \textbf{Relative attention.}
-    \lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}:
+    \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}:
     after applying \(\rot(\theta_i)\) to every query and key,
     each unnormalized attention weight depends on \(\rot(\theta_k-\theta_i)\),
     and under \(\theta_i=i\,\tau\) this matrix is
@@ -227,7 +227,7 @@ We write \(\concat\) for concatenation of \(1\)-tensors and \(\odot\) for pointw
 Index notation \(\theta[i]\) is \texttt{GetElem} along the leading axis.
 For \(k,t:\mathrm{Fin}\,n\) with \(k\ge t\), the difference \(k-t\) agrees with subtraction of values (\lmod{Nat.ValSub.eq.SubValS.of.Ge}).
 
-We write \(\rot(\alpha)\) for the Lean function \texttt{rotaryMatrix} (Hugging Face) and \(\rot'(\alpha)\) for \texttt{rotaryMatrix'} (RoFormer).
+We write \(\rot(\alpha)\) for the Lean function \texttt{Matrix.rotary} (Hugging Face) and \(\rot'(\alpha)\) for \texttt{rotaryMatrix'} (RoFormer).
 The even/odd gather is \(\boldsymbol{P}=\mathrm{interleave}\,d\).
 
 \section{The rotary matrix}
@@ -256,7 +256,7 @@ Define
 \end{equation}
 where \(\odot\) broadcasts the vector \(\cos\alpha\) (resp.\ \(\sin\alpha\)) onto the diagonal of each block.
 In the library this is a vertical concatenation of two horizontal stacks
-(\lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}).
+(\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}).
 Technically, the Lean statement of this definition is
 \href{http://localhost/lean/?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1}{\nolinkurl{Matrix.Rotary.eq.VstackHstackSSMulS_1}}.
 \end{definition}
@@ -400,11 +400,11 @@ For every \(\alpha\in\R^d\) and \(i,j:\mathrm{Fin}\,(d+d)\),
 \end{theorem}
 
 The four cases of~\eqref{eq:entry} are the four quadrant lemmas
-\lmod{Tensor.GetRotaryMatrix.eq.MulCos_Delta.of.Lt.Lt},
-\lmod{Tensor.GetRotaryMatrix.eq.MulCos_Delta.of.Ge.Ge},
-\lmod{Tensor.GetRotaryMatrix.eq.MulSin_Delta.of.Ge.Lt},
+\lmod{Matrix.Rotary.eq.MulCos__KroneckerDelta.of.Lt.Lt},
+\lmod{Matrix.Rotary.eq.MulCos_Sub__KroneckerDelta.of.Le.Le},
+\lmod{Matrix.Rotary.eq.MulSin__KroneckerDeltaSub.of.Lt.Le},
 and
-\lmod{Tensor.GetRotaryMatrix.eq.MulNegSin_Delta.of.Lt.Ge}.
+\lmod{Matrix.Rotary.eq.MulNegSin_Sub__KroneckerDelta.of.Le.Lt}.
 
 Kernel realization (Section~\ref{sec:real}) is a statement about \(\rot\), because that is the layout \texttt{rotate\_half} implements.
 The RoFormer pairing chain in Section~\ref{sec:pair} is written for \(\rot\); the matching matrix identity for \(\rot'\) is Theorem~\ref{thm:dotTp}.
@@ -417,7 +417,7 @@ The kernel form uses one cosine, one sine, and a half-swap.
 
 \begin{theorem}[Realization]
 \label{thm:real}
-\lmod{Tensor.DotRotaryMatrix.eq.AddMulS}.
+\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}.
 Let \(\alpha\in\R^d\) and \(x\in\R^{d+d}\), and write
 \[
   x_0 := \mathrm{cast}(x_{[:d]}),\qquad
@@ -437,7 +437,7 @@ Then
 \end{theorem}
 
 The proof first identifies \(x=x_0\concat x_1\) up to the library's shape-cast equality \(\simeq\), then applies the already-split identity
-\lmod{Tensor.DotRotaryMatrix.eq.AddMulSAppend}:
+\lmod{Matrix.MulRotary_Append.eq.AddMulSAppend}:
 unfold Definition~\ref{def:rot}, multiply the four blocks against \(x_0\concat x_1\), and reassemble the concatenations.
 The identity \((-x_1)\concat x_0\) is exactly \texttt{rotate\_half} in Hugging Face Transformers~\cite{huggingface_rope_utils}.
 Theorem~\ref{thm:real} is therefore the certificate that the kernel and the Hugging Face matrix are the same map.
@@ -464,7 +464,7 @@ The split-half matrix \(\rot(\alpha)\) applies one such \(\rho(\alpha_p)\) indep
 
 \begin{lemma}
 \label{lem:neg-T}
-\lmod{Tensor.RotaryMatrixNeg.eq.TRotaryMatrix}.
+\lmod{Matrix.RotaryNeg.eq.TRotary}.
 For every \(\alpha\in\R^d\),
 \begin{equation}
   \rot(-\alpha) = \rot(\alpha)^\top.
@@ -478,7 +478,7 @@ together with the block-transpose law for a \(2\times 2\) stack of horizontal co
 
 \begin{lemma}
 \label{lem:R0}
-\lmod{Tensor.RotaryMatrix0.eq.Eye}.
+\lmod{Matrix.EqRotary01}.
 \(\rot(0)=\eye_{d+d}\).
 The RoFormer layout satisfies the same identity:
 \lmod{Matrix.EqRotary'01} states \(\rot'(0)=\eye_{d+d}\).
@@ -491,7 +491,7 @@ and the block identity
 
 \begin{theorem}[Orthogonality]
 \label{thm:orth}
-\lmod{Tensor.DotT_RotaryMatrix.eq.Eye}.
+\lmod{Matrix.MulT_Rotary.eq.Eye}.
 For every \(\alpha\in\R^d\),
 \begin{equation}
   \rot(\alpha)^\top @ \rot(\alpha) = \eye_{d+d}.
@@ -505,7 +505,7 @@ Lemma~\ref{lem:R0} finishes the argument.
 \end{proof}
 
 A corollary, combining Lemma~\ref{lem:neg-T} and Theorem~\ref{thm:orth}, is the left inverse in the opposite order
-(\lmod{Tensor.DotRotaryMatrixNeg.eq.Eye}):
+(\lmod{Matrix.EqMulRotaryS__1}):
 \begin{equation}
   \rot(-\alpha)\,@\,\rot(\alpha) = \eye_{d+d}.
 \end{equation}
@@ -523,7 +523,7 @@ Each follows from the corresponding identity for~\(\rot\) by conjugation (Theore
 
 \begin{theorem}[Transpose product]
 \label{thm:dotT}
-\lmod{Tensor.DotT.eq.RotaryMatrixSub}.
+\lmod{Matrix.MulT_Rotary.eq.Rotary__Sub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot(\alpha)^\top @ \rot(\beta) = \rot(\beta-\alpha).
@@ -560,7 +560,7 @@ The proof writes \(\rot'(\alpha)=\boldsymbol{P}^\top\rot(\alpha)\boldsymbol{P}\)
 
 \begin{theorem}[Additive group law]
 \label{thm:add}
-\lmod{Tensor.DotRotaryMatrixS.eq.RotaryMatrixAdd}.
+\lmod{Matrix.Mul_Rotary.eq.RotaryAdd}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot(\alpha)\,@\,\rot(\beta) = \rot(\alpha+\beta).
@@ -584,7 +584,7 @@ Composing Theorem~\ref{thm:dotT} with linearity of \(\theta\) in the index produ
 
 \begin{proposition}
 \label{prop:eqdott}
-\lmod{Tensor.DotT.eq.RotaryMatrixGet_Sub.of.Eq_Stack_Mul.Ge}.
+\lmod{Matrix.MulT_RotaryGet.eq.RotaryGet_Sub.of.Eq_Stack_SMul.Ge}.
 Suppose \(\theta\in\R^{n\times d}\) satisfies \(\theta_i=i\,\tau\) for a fixed \(\tau\in\R^d\), and let \(k,t:\mathrm{Fin}\,n\) with \(k\ge t\).
 Then
 \begin{equation}
@@ -701,7 +701,7 @@ The lemmas below never mention \(b\) or \(\lambda\).
 
 \begin{lemma}
 \label{lem:ite}
-\lmod{Tensor.RotaryMatrixSubGetS.eq.Ite_RotaryMatrix_T.of.Eq_Stack_Mul}.
+\lmod{Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul}.
 Under Definition~\ref{def:lin}, for all \(i,j:\mathrm{Fin}\,n\),
 \begin{equation}
   \rot(\theta_j-\theta_i)
@@ -740,7 +740,7 @@ The RoPE attention map is
 
 \begin{theorem}[Relative softmax]
 \label{thm:soft}
-\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}.
+\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}.
 Under Definition~\ref{def:lin}, the map~\eqref{eq:rope-attn} equals
 \begin{equation}
   \label{eq:soft}
@@ -784,13 +784,13 @@ followed, in each numerator summand, by Theorem~\ref{thm:pair} on the pair \((i,
 No extra hypothesis on \(Q,K,V\) is required.
 
 Two bookkeeping points match the Lean statement exactly.
-First, \(\Rel\) is bound in terms of \(R\), not by a second mention of \texttt{rotaryMatrix}, so the relative matrix is definitionally a rotary matrix or its transpose.
+First, \(\Rel\) is bound in terms of \(R\), not by a second mention of \texttt{Matrix.rotary}, so the relative matrix is definitionally a rotary matrix or its transpose.
 Second, the partition function is not rewritten with \(\Rel\): it remains
 \(\sum\exp\bigl((R(i)@Q_i)@(K^R)^\top/\sqrt{d+d}\bigr)\).
 The two forms are equal by the same pairing, but the certified identity only rewrites the weights that multiply \(V\).
 
 Equation~\eqref{eq:soft} is the sense in which ``RoPE is a relative position embedding'': after the rotations are applied, every unnormalized weight is an ordinary inner product of the unrotated query against a key that has been rotated by a matrix depending only on $k-i$.
-The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
+The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
 
 \section{Library structure}
 \label{sec:artifact}
@@ -798,21 +798,21 @@ The same reduction holds with $\rot'$ everywhere on the interleaved layout, by c
 Interactive visualizations of the public statements:
 \begin{itemize}[noitemsep]
   \item Relative softmax:
-    \lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}
+    \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}
   \item RoFormer pairing~\eqref{eq:roformer-rel}:
     \lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}
   \item Conjugation \(R'=P^\top RP\):
     \lmod{Matrix.Rotary'.eq.MulMul_Rotary}
   \item Hugging Face matrix:
-    \lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}
+    \lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}
   \item RoFormer matrix:
     \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}
   \item Realization:
-    \lmod{Tensor.DotRotaryMatrix.eq.AddMulS}
+    \lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}
   \item Additive group law:
-    \lmod{Tensor.DotRotaryMatrixS.eq.RotaryMatrixAdd}
+    \lmod{Matrix.Mul_Rotary.eq.RotaryAdd}
   \item Orthogonality:
-    \lmod{Tensor.DotT_RotaryMatrix.eq.Eye}
+    \lmod{Matrix.MulT_Rotary.eq.Eye}
 \end{itemize}
 Source: \href{https://github.com/math-proof/lemma}{github.com/math-proof/lemma}~\cite{lemma_repo}.
 Every module in Table~\ref{tab:mods} builds with \texttt{lake build}.
@@ -827,26 +827,26 @@ The public name of a lemma is the module path.}
 \hline
 Module & Content \\
 \hline
-\texttt{RotaryMatrix.eq.AppendHstackSMulSEye} & Definition~\ref{def:rot} (Hugging Face) \\
+\texttt{Matrix.Rotary.eq.VstackHstackSSMulS\_1} & Definition~\ref{def:rot} (Hugging Face) \\
 \texttt{RotaryMatrix'.eq.Stack\_Ite\_IteS} & Definition~\ref{def:rotp} (RoFormer) \\
 \texttt{Interleave.eq.AppendStackS\_Delta} & Definition~\ref{def:P} \\
 \texttt{Matrix.Rotary'.eq.MulMul\_Rotary} & Theorem~\ref{thm:conj} \\
 \texttt{Matrix.Rotary'.eq.Rotary} & Theorem~\ref{thm:entry} \\
-\texttt{DotRotaryMatrix.eq.AddMulS} & Theorem~\ref{thm:real} \\
-\texttt{RotaryMatrixNeg.eq.TRotaryMatrix} & Lemma~\ref{lem:neg-T} \\
-\texttt{RotaryMatrix0.eq.Eye} & Lemma~\ref{lem:R0} \\
+\texttt{Matrix.MulRotary.eq.AddMul\_CosAppend\_\_MulAppendFunS\_\_Sin} & Theorem~\ref{thm:real} \\
+\texttt{Matrix.RotaryNeg.eq.TRotary} & Lemma~\ref{lem:neg-T} \\
+\texttt{Matrix.EqRotary01} & Lemma~\ref{lem:R0} \\
 \texttt{Matrix.EqRotary'01} & \(\rot'(0)=\eye\) \\
-\texttt{DotT\_RotaryMatrix.eq.Eye} & Theorem~\ref{thm:orth} \\
-\texttt{DotRotaryMatrixNeg.eq.Eye} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
-\texttt{DotT.eq.RotaryMatrixSub} & Theorem~\ref{thm:dotT} \\
+\texttt{Matrix.MulT\_Rotary.eq.Eye} & Theorem~\ref{thm:orth} \\
+\texttt{Matrix.EqMulRotaryS\_\_1} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
+\texttt{Matrix.MulT\_Rotary.eq.Rotary\_\_Sub} & Theorem~\ref{thm:dotT} \\
 \texttt{Matrix.MulT\_Rotary'.eq.Rotary'\_\_Sub} & Theorem~\ref{thm:dotTp} \\
-\texttt{DotRotaryMatrixS.eq.RotaryMatrixAdd} & Theorem~\ref{thm:add} \\
+\texttt{Matrix.Mul\_Rotary.eq.RotaryAdd} & Theorem~\ref{thm:add} \\
 \texttt{SubGetS.eq.Get\_Sub.of.Eq\_Stack\_Mul.Ge} & \(\theta_k-\theta_t=\theta_{k-t}\) \\
-\texttt{DotT.eq.RotaryMatrixSub.of.Eq\_Stack\_Mul.Ge} & Proposition~\ref{prop:eqdott} \\
+{\footnotesize\lmod{Matrix.MulT_RotaryGet.eq.RotaryGet_Sub.of.Eq_Stack_SMul.Ge}} & Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
-{\footnotesize\lmod{Tensor.RotaryMatrixSubGetS.eq.Ite_RotaryMatrix_T.of.Eq_Stack_Mul}} & Lemma~\ref{lem:ite} \\
+{\footnotesize\lmod{Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul}} & Lemma~\ref{lem:ite} \\
 \texttt{Matrix.MulDotMul\_\_Rotary.eq.Dot\_MulRotarySub} & Theorem~\ref{thm:pair} \\
-{\footnotesize\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}} & Theorem~\ref{thm:soft} \\
+{\footnotesize\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft} \\
 \hline
 \end{tabular}
 \end{table}
@@ -859,37 +859,36 @@ Figure~\ref{fig:deps} lists the import graph of the headline modules.
 \begin{figure}[ht]
 \footnotesize
 \begin{verbatim}
-DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul
-|-- DotSoftmaxDivDot_T.eq.Stack_Div_SumExp
+Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS
 |-- Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub
 |   `-- Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub...
-`-- RotaryMatrixSubGetS.eq.Ite_RotaryMatrix_T.of.Eq_Stack_Mul
+`-- Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul
     |-- SubGetS.eq.Get_Sub.of.Eq_Stack_Mul.Ge
-    `-- RotaryMatrixNeg.eq.TRotaryMatrix
+    `-- Matrix.RotaryNeg.eq.TRotary
 
-DotRotaryMatrixS.eq.RotaryMatrixAdd
-|-- DotT.eq.RotaryMatrixSub
-`-- RotaryMatrixNeg.eq.TRotaryMatrix
+Matrix.Mul_Rotary.eq.RotaryAdd
+|-- Matrix.MulT_Rotary.eq.Rotary__Sub
+`-- Matrix.RotaryNeg.eq.TRotary
 
-DotT_RotaryMatrix.eq.Eye
-|-- DotT.eq.RotaryMatrixSub
-`-- RotaryMatrix0.eq.Eye
+Matrix.MulT_Rotary.eq.Eye
+|-- Matrix.MulT_Rotary.eq.Rotary__Sub
+`-- Matrix.EqRotary01
 
-DotRotaryMatrix.eq.AddMulS
-`-- DotRotaryMatrix.eq.AddMulSAppend
+Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin
+`-- Matrix.MulRotary_Append.eq.AddMulSAppend
 
 Matrix.Rotary'.eq.MulMul_Rotary
 |-- GetRotaryMatrix'.eq.Ite_IteS
-`-- GetRotaryMatrix.eq.Mul{Cos,NegSin,Sin}_Delta (four quadrants)
+`-- Matrix.Rotary.eq.Mul{Cos,Sub,MulSin,MulNegSin}_*KroneckerDelta (four quadrants)
 
 Matrix.MulT_Rotary'.eq.Rotary'__Sub
 |-- Matrix.Rotary'.eq.MulMul_Rotary
-|-- DotT.eq.RotaryMatrixSub
+|-- Matrix.MulT_Rotary.eq.Rotary__Sub
 |-- Matrix.MulT_Interleave.eq.Eye
 `-- Matrix.Mul_InterleaveT.eq.Eye
 \end{verbatim}
 \caption{Import graph for the headline RoPE lemmas.
-Prefixes \texttt{Tensor.} are omitted; a trailing \texttt{...} abbreviates the \texttt{of/...} suffix.}
+The migrated lemmas live under \texttt{Matrix.}; remaining \texttt{Tensor.} prefixes are omitted, and a trailing \texttt{...} abbreviates the \texttt{of/...} suffix.}
 \label{fig:deps}
 \end{figure}
 
@@ -901,8 +900,8 @@ We certify equalities of tensors, not approximation quality, length extrapolatio
 Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\theta\); it does not say that a trained model uses the relative matrix in a particular way at inference time, nor that attention decays with distance~\cite{barbero2025round}.
 
 \paragraph{Layout.}
-Both pairings are formalized (\lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}, \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
-Kernel realization (\lmod{Tensor.DotRotaryMatrix.eq.AddMulS}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Tensor.DotRotaryMatrix'.eq.Stack_IteEven_SubMulS}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}) follow by conjugation.
+Both pairings are formalized (\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}, \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
+Kernel realization (\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Tensor.DotRotaryMatrix'.eq.Stack_IteEven_SubMulS}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}) follow by conjugation.
 The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
 
 \paragraph{Frequencies.}
