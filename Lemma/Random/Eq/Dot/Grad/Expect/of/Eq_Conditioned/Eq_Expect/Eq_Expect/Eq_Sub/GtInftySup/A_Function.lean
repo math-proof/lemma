@@ -240,7 +240,7 @@ With `A = Q - V`,
 `∇ 𝔼[(γ ^ id) ⬝ᵥ r] = 𝔼[(γ ^ id) ⬝ᵥ fun t ↦ A(s[t], a[t]) • ∇ log π(a[t] | s[t])]`.
 The state-value baseline has policy-score integral zero, so replacing the action value `Q` by the advantage `A` does not change the gradient.
 
-- [action-value policy gradient](?module=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_ExpectCondDot.All_Eq_ExpectCondDot.All_Eq_Joint.All_EqWithDensity.In_Ico)
+- [action-value policy gradient](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_ExpectCondDot.All_Eq_ExpectCondDot.All_Eq_Joint.All_EqWithDensity.In_Ico)
 -/
 @[path]
 private lemma main

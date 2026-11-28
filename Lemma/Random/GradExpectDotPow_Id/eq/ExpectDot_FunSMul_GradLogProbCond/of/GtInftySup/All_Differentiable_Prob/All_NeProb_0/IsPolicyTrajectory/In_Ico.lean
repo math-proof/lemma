@@ -23,7 +23,7 @@ from `[Fintype 𝒮] [Fintype 𝒜]` / counting measure and `sup ‖∇π‖ < �
 
 Keeps the pre-remigration lean binder count (γ, conditional law, Differentiable, Grad bound).
 
-- [GAE dens FunSMul](?module=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
+- [GAE dens FunSMul](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
 -/
 @[path]
 private lemma main

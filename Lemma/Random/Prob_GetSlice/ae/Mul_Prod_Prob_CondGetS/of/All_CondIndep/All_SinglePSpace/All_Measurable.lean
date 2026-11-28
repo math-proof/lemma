@@ -21,7 +21,7 @@ open scoped ProbabilityTheory
 Markov factorization of a process prefix. If the process satisfies the
 first-order Markov property `s[t + 1] ⟂ᵢ[π] s[:t] | s[t]` at every time, then
 the chain rule
-[prefix density as a product of conditionals on the full past](?module=Random.Prob_GetSlice.ae.Prod_Prob_Cond.of.All_SinglePSpace.All_Measurable)
+[prefix density as a product of conditionals on the full past](?lemma=Random.Prob_GetSlice.ae.Prod_Prob_Cond.of.All_SinglePSpace.All_Measurable)
 collapses to conditionals on the previous state only:
 
   \(\mathbb{P}_{\pi}(s[:n+1]) = \mathbb{P}_{\pi}(s[0]) \prod_{k<n} \mathbb{P}_{\pi}(s[k+1] \mid s[k])\).

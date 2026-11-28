@@ -20,7 +20,7 @@ Chain rule for a process prefix:
 
 The identity holds almost surely with respect to \(\pi\), as a ratio of densities
 against the product reference measure on prefixes. It is the special case of
-[the conditional chain rule](?module=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
+[the conditional chain rule](?lemma=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
 with a deterministic auxiliary variable.
 -/
 @[path]

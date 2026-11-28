@@ -47,7 +47,7 @@ pairing:
 \href{http://www.lemma.cn/lean/?module=Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}{$q^\top R_{n-m}k$},
 \quad
 layouts:
-\href{http://www.lemma.cn/lean/?module=Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}{$R'=P^\top RP$}\\[0.25em]
+\href{http://www.lemma.cn/lean/?module=Matrix.Rotary'.eq.MulMul_Rotary}{$R'=P^\top RP$}\\[0.25em]
 realization:
 \href{http://www.lemma.cn/lean/?module=Tensor.DotRotaryMatrix.eq.AddMulS}{kernel},
 \quad
@@ -139,10 +139,10 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}
     is the RoFormer matrix~\cite{su2021roformer}.
     They are conjugate by the even/odd gather \(\boldsymbol{P}=\mathrm{interleave}\,d\):
-    \lmod{Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}
+    \lmod{Matrix.Rotary'.eq.MulMul_Rotary}
     states \(\rot'(\alpha)=\boldsymbol{P}^\top\rot(\alpha)\boldsymbol{P}\),
     and
-    \lmod{Tensor.GetRotaryMatrix'.eq.GetRotaryMatrix}
+    \lmod{Matrix.Rotary'.eq.Rotary}
     states the entrywise form.
   \item \textbf{Realization.}
     \lmod{Tensor.DotRotaryMatrix.eq.AddMulS}:
@@ -160,7 +160,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     equation~\eqref{eq:roformer-rel} for free angle vectors,
     \((\rot(\alpha)\,q)^\top(\rot(\beta)\,k)=q^\top\rot(\beta-\alpha)\,k\).
     The same transpose product on the RoFormer layout is
-    \lmod{Tensor.DotT.eq.RotaryMatrix'Sub}:
+    \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}:
     \(\rot'(\alpha)^\top\rot'(\beta)=\rot'(\beta-\alpha)\).
   \item \textbf{Relative attention.}
     \lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}:
@@ -346,10 +346,10 @@ so \((\boldsymbol{P}x)_i=x_{2i}\) and \((\boldsymbol{P}x)_{i+d}=x_{2i+1}\).
 
 The matrix \(\boldsymbol{P}\) is orthogonal:
 \(\boldsymbol{P}^\top@\boldsymbol{P}=\eye_{d+d}\)
-(\lmod{Tensor.DotTInterleave.eq.Eye})
+(\lmod{Matrix.MulT_Interleave.eq.Eye})
 and
 \(\boldsymbol{P}@\boldsymbol{P}^\top=\eye_{d+d}\)
-(\lmod{Tensor.Dot_TInterleave.eq.Eye}).
+(\lmod{Matrix.Mul_InterleaveT.eq.Eye}).
 Its determinant is also formalized as
 \(\det(\boldsymbol{P})=(-1)^{d/2}\)
 (\lmod{Matrix.DetInterleave.eq.PowNeg1Div_2}),
@@ -357,7 +357,7 @@ which records the parity of the even/odd gather permutation.
 
 \begin{theorem}[Conjugation]
 \label{thm:conj}
-\lmod{Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}.
+\lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
 For every \(\alpha\in\R^d\),
 \begin{equation}
   \label{eq:conj}
@@ -389,7 +389,7 @@ Even interleaved indices land in the first half; odd ones land in the second hal
 
 \begin{theorem}[Entrywise comparison]
 \label{thm:entry}
-\lmod{Tensor.GetRotaryMatrix'.eq.GetRotaryMatrix}.
+\lmod{Matrix.Rotary'.eq.Rotary}.
 For every \(\alpha\in\R^d\) and \(i,j:\mathrm{Fin}\,(d+d)\),
 \begin{equation}
   \label{eq:entry}
@@ -481,7 +481,7 @@ together with the block-transpose law for a \(2\times 2\) stack of horizontal co
 \lmod{Tensor.RotaryMatrix0.eq.Eye}.
 \(\rot(0)=\eye_{d+d}\).
 The RoFormer layout satisfies the same identity:
-\lmod{Tensor.RotaryMatrix'0.eq.Eye} states \(\rot'(0)=\eye_{d+d}\).
+\lmod{Matrix.EqRotary'01} states \(\rot'(0)=\eye_{d+d}\).
 \end{lemma}
 
 This is \(\cos 0=1\), \(\sin 0=0\)
@@ -512,9 +512,9 @@ A corollary, combining Lemma~\ref{lem:neg-T} and Theorem~\ref{thm:orth}, is the 
 
 \paragraph{Interleaved layout.}
 All three identities carry over to~\(\rot'\).
-\lmod{Tensor.RotaryMatrix'Neg.eq.TRotaryMatrix'} gives \(\rot'(-\alpha)=\rot'(\alpha)^\top\),
-\lmod{Tensor.RotaryMatrix'0.eq.Eye} gives \(\rot'(0)=\eye_{d+d}\) (Lemma~\ref{lem:R0}),
-and \lmod{Tensor.DotT_RotaryMatrix'.eq.Eye} gives
+\lmod{Matrix.Rotary'Neg.eq.TRotary'} gives \(\rot'(-\alpha)=\rot'(\alpha)^\top\),
+\lmod{Matrix.EqRotary'01} gives \(\rot'(0)=\eye_{d+d}\) (Lemma~\ref{lem:R0}),
+and \lmod{Matrix.MulT_Rotary'.eq.Eye} gives
 \(\rot'(\alpha)^\top @ \rot'(\alpha) = \eye_{d+d}\).
 Each follows from the corresponding identity for~\(\rot\) by conjugation (Theorem~\ref{thm:conj}), or directly from the pairwise \(2\times 2\) structure of~\eqref{eq:rot-su}.
 
@@ -549,7 +549,7 @@ The RoFormer matrix satisfies the same law by conjugation.
 
 \begin{theorem}
 \label{thm:dotTp}
-\lmod{Tensor.DotT.eq.RotaryMatrix'Sub}.
+\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot'(\alpha)^\top @ \rot'(\beta) = \rot'(\beta-\alpha).
@@ -590,9 +590,9 @@ Then
 \begin{equation}
   \rot(\theta_t)^\top @ \rot(\theta_k) = \rot(\theta_{k-t}).
 \end{equation}
-The same arithmetic on the RoFormer layout is
-\lmod{Tensor.DotT.eq.RotaryMatrix'Get_Sub.of.Eq_Stack_Mul.Ge}:
-\(\rot'(\theta_t)^\top @ \rot'(\theta_k) = \rot'(\theta_{k-t})\).
+The same arithmetic on the RoFormer layout, phrased for the offsets \(t\le k\) of a fixed \(\tau\), is
+\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}:
+\((\rot'(t\tau))^\top @ \rot'(k\tau)=\rot'((k-t)\tau)\).
 \end{proposition}
 
 The only arithmetic beyond Theorem~\ref{thm:dotT} is
@@ -790,7 +790,7 @@ Second, the partition function is not rewritten with \(\Rel\): it remains
 The two forms are equal by the same pairing, but the certified identity only rewrites the weights that multiply \(V\).
 
 Equation~\eqref{eq:soft} is the sense in which ``RoPE is a relative position embedding'': after the rotations are applied, every unnormalized weight is an ordinary inner product of the unrotated query against a key that has been rotated by a matrix depending only on $k-i$.
-The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}, \lmod{Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}).
+The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
 
 \section{Library structure}
 \label{sec:artifact}
@@ -802,7 +802,7 @@ Interactive visualizations of the public statements:
   \item RoFormer pairing~\eqref{eq:roformer-rel}:
     \lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}
   \item Conjugation \(R'=P^\top RP\):
-    \lmod{Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}
+    \lmod{Matrix.Rotary'.eq.MulMul_Rotary}
   \item Hugging Face matrix:
     \lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}
   \item RoFormer matrix:
@@ -830,20 +830,20 @@ Module & Content \\
 \texttt{RotaryMatrix.eq.AppendHstackSMulSEye} & Definition~\ref{def:rot} (Hugging Face) \\
 \texttt{RotaryMatrix'.eq.Stack\_Ite\_IteS} & Definition~\ref{def:rotp} (RoFormer) \\
 \texttt{Interleave.eq.AppendStackS\_Delta} & Definition~\ref{def:P} \\
-\texttt{RotaryMatrix'.eq.DotDot\_RotaryMatrix} & Theorem~\ref{thm:conj} \\
-\texttt{GetRotaryMatrix'.eq.GetRotaryMatrix} & Theorem~\ref{thm:entry} \\
+\texttt{Matrix.Rotary'.eq.MulMul\_Rotary} & Theorem~\ref{thm:conj} \\
+\texttt{Matrix.Rotary'.eq.Rotary} & Theorem~\ref{thm:entry} \\
 \texttt{DotRotaryMatrix.eq.AddMulS} & Theorem~\ref{thm:real} \\
 \texttt{RotaryMatrixNeg.eq.TRotaryMatrix} & Lemma~\ref{lem:neg-T} \\
 \texttt{RotaryMatrix0.eq.Eye} & Lemma~\ref{lem:R0} \\
-\texttt{RotaryMatrix'0.eq.Eye} & \(\rot'(0)=\eye\) \\
+\texttt{Matrix.EqRotary'01} & \(\rot'(0)=\eye\) \\
 \texttt{DotT\_RotaryMatrix.eq.Eye} & Theorem~\ref{thm:orth} \\
 \texttt{DotRotaryMatrixNeg.eq.Eye} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
 \texttt{DotT.eq.RotaryMatrixSub} & Theorem~\ref{thm:dotT} \\
-\texttt{DotT.eq.RotaryMatrix'Sub} & Theorem~\ref{thm:dotTp} \\
+\texttt{Matrix.MulT\_Rotary'.eq.Rotary'\_\_Sub} & Theorem~\ref{thm:dotTp} \\
 \texttt{DotRotaryMatrixS.eq.RotaryMatrixAdd} & Theorem~\ref{thm:add} \\
 \texttt{SubGetS.eq.Get\_Sub.of.Eq\_Stack\_Mul.Ge} & \(\theta_k-\theta_t=\theta_{k-t}\) \\
 \texttt{DotT.eq.RotaryMatrixSub.of.Eq\_Stack\_Mul.Ge} & Proposition~\ref{prop:eqdott} \\
-{\footnotesize\lmod{Tensor.DotT.eq.RotaryMatrix'Get_Sub.of.Eq_Stack_Mul.Ge}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
+{\footnotesize\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Tensor.RotaryMatrixSubGetS.eq.Ite_RotaryMatrix_T.of.Eq_Stack_Mul}} & Lemma~\ref{lem:ite} \\
 \texttt{Matrix.MulDotMul\_\_Rotary.eq.Dot\_MulRotarySub} & Theorem~\ref{thm:pair} \\
 {\footnotesize\lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}} & Theorem~\ref{thm:soft} \\
@@ -878,15 +878,15 @@ DotT_RotaryMatrix.eq.Eye
 DotRotaryMatrix.eq.AddMulS
 `-- DotRotaryMatrix.eq.AddMulSAppend
 
-RotaryMatrix'.eq.DotDot_RotaryMatrix
+Matrix.Rotary'.eq.MulMul_Rotary
 |-- GetRotaryMatrix'.eq.Ite_IteS
 `-- GetRotaryMatrix.eq.Mul{Cos,NegSin,Sin}_Delta (four quadrants)
 
-DotT.eq.RotaryMatrix'Sub
-|-- RotaryMatrix'.eq.DotDot_RotaryMatrix
+Matrix.MulT_Rotary'.eq.Rotary'__Sub
+|-- Matrix.Rotary'.eq.MulMul_Rotary
 |-- DotT.eq.RotaryMatrixSub
-|-- DotTInterleave.eq.Eye
-`-- Dot_TInterleave.eq.Eye
+|-- Matrix.MulT_Interleave.eq.Eye
+`-- Matrix.Mul_InterleaveT.eq.Eye
 \end{verbatim}
 \caption{Import graph for the headline RoPE lemmas.
 Prefixes \texttt{Tensor.} are omitted; a trailing \texttt{...} abbreviates the \texttt{of/...} suffix.}
@@ -901,9 +901,9 @@ We certify equalities of tensors, not approximation quality, length extrapolatio
 Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\theta\); it does not say that a trained model uses the relative matrix in a particular way at inference time, nor that attention decays with distance~\cite{barbero2025round}.
 
 \paragraph{Layout.}
-Both pairings are formalized (\lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}, \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}); the permutation lemma is \lmod{Tensor.RotaryMatrix'.eq.DotDot_RotaryMatrix}.
+Both pairings are formalized (\lmod{Tensor.RotaryMatrix.eq.AppendHstackSMulSEye}, \lmod{Tensor.RotaryMatrix'.eq.Stack_Ite_IteS}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
 Kernel realization (\lmod{Tensor.DotRotaryMatrix.eq.AddMulS}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Tensor.DotRotaryMatrix'.eq.Stack_IteEven_SubMulS}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul}) follow by conjugation.
-The matching matrix identity on the RoFormer layout is \lmod{Tensor.DotT.eq.RotaryMatrix'Sub}.
+The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
 
 \paragraph{Frequencies.}
 Definition~\ref{def:lin} is sufficient for Lemma~\ref{lem:ite} and strictly weaker than the classical geometric schedule.

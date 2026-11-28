@@ -16,8 +16,8 @@ Generalized advantage estimation for a finite action alphabet and a general stat
 so `π_θ(· | s)` is a probability mass function: a language-model policy, with a
 continuous context as the state and the vocabulary as the action. `∑ u, g s u` is the
 action-integral bound of the continuous-action GAE, and `V_θ[t] δ k := M.V θ γ (t + k) (δ k)`.
-- [GAE (discrete)](?module=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico)
-- [GAE (continuous)](?module=Random.GradExpectDotPow_Id.eq.ExpectDot_SMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Icc.In_Ico)
+- [GAE (discrete)](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico)
+- [GAE (continuous)](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_SMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Icc.In_Ico)
 -/
 @[path]
 private lemma main

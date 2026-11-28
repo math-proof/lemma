@@ -26,7 +26,7 @@ and an observed feature vector \(b\), the naïve Bayes factorization is
 
 When \(\mathbb P_\pi(X=a)=0\), the joint event \(X=a\land Y=b\) is also
 null, and both sides are zero. The
-[discrete conditional probability quotient](?module=Random.Prob_Cond.eq.Div.of.SinglePSpace)
+[discrete conditional probability quotient](?lemma=Random.Prob_Cond.eq.Div.of.SinglePSpace)
 uses extended nonnegative real division, with \(0/0=0\), so the identity
 also covers zero-probability evidence.
 

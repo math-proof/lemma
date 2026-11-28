@@ -9,7 +9,7 @@ open MeasureTheory PolicyGradient PolicyGradient.Model Random Measure
 /--
 Discounted return under the continuous-action path binder:
 `𝔼[r: M θ]((γ ^ id) ⬝ᵥ r)` is the Bochner integral of the same observable.
-Continuous-action counterpart of [discounted return under the path binder](?module=Random.ExpectDotPow_Id.eq.Integral_ExtDotPow_Id).
+Continuous-action counterpart of [discounted return under the path binder](?lemma=Random.ExpectDotPow_Id.eq.Integral_ExtDotPow_Id).
 -/
 @[path]
 private lemma main

@@ -17,7 +17,7 @@ open MeasureTheory Measure Random ENNReal.ToRealCoe Fin IsDiscreteHMM Fun
 /--
 CRF negative log-likelihood on a discrete HMM, by the forward log-sum-exp recursion.
 
-[Viterbi](?module=Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)
+[Viterbi](?lemma=Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)
 -/
 @[path]
 private lemma main

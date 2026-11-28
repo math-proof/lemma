@@ -9,7 +9,7 @@ On an atom of positive mass (`ℙ(s[t] = x) ≠ 0`): the observation form of the
 state value agrees with the discounted `Wkd` series,
 `V θ γ t x = V0 θ γ x`. When the state space is not discrete this may fail
 at a particular `x` with `ℙ(s[t] = x) = 0`; the almost-everywhere form is
-[V =ᵐ V0](?module=Random.MEq_V.of.In_Ico.All_Eq.All_EqWithDensity).
+[V =ᵐ V0](?lemma=Random.MEq_V.of.In_Ico.All_Eq.All_EqWithDensity).
 -/
 @[path]
 private lemma main

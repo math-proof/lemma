@@ -11,7 +11,7 @@ everywhere with the discounted `Wkd` series `V0`:
 `V θ γ k (s k) =ᵐ V0 θ γ (s k)`.
 The two may differ on a `ℙ(s[k] = x) = 0` set of states; a pointwise equality
 on an atom of positive mass is
-[V = V0](?module=Random.V.eq.V0.of.Ne0Real_Preimage.In_Ico).
+[V = V0](?lemma=Random.V.eq.V0.of.Ne0Real_Preimage.In_Ico).
 -/
 @[path]
 private lemma main

@@ -12,7 +12,7 @@ open scoped ProbabilityTheory
 The current reward `r[t]` is conditionally independent of the history
 `(s[:t], a[:t])` given the current state and action `(s[t], a[t])`.
 This follows from the joint Markov property
-[(s[t + 1], r[t]) ⟂ᵢ[M θ] (s[:t], a[:t]) | (s[t], a[t])](?module=Random.CondIndepJointS.of.All_Eq_Joint)
+[(s[t + 1], r[t]) ⟂ᵢ[M θ] (s[:t], a[:t]) | (s[t], a[t])](?lemma=Random.CondIndepJointS.of.All_Eq_Joint)
 by projecting onto the reward coordinate.
 -/
 @[path]
@@ -39,7 +39,7 @@ State-transition Markov property of the unified trajectory model `M θ`:
 the next state `s[t + 1]` is conditionally independent of the history
 `(s[:t], a[:t])` given the current state and action `(s[t], a[t])`.
 This follows from the joint Markov property
-[(s[t + 1], r[t]) ⟂ᵢ[M θ] (s[:t], a[:t]) | (s[t], a[t])](?module=Random.CondIndepJointS.of.All_Eq_Joint)
+[(s[t + 1], r[t]) ⟂ᵢ[M θ] (s[:t], a[:t]) | (s[t], a[t])](?lemma=Random.CondIndepJointS.of.All_Eq_Joint)
 by projecting onto the next-state coordinate.
 -/
 @[path]
@@ -66,9 +66,9 @@ Markov property of the continuous-action trajectory model `M θ`
 (`Model`): given the next state `s[t+1]`, the future rewards
 `r[t + 1:]` are conditionally independent of the current state-action pair `(s[t], a[t])`.
 Built from the one-step Markov property
-[(a n, r n, s (n + 1)) ⟂ᵢ[M θ] (r, s, a)[:n] | s n](?module=Random.CondIndep.of.All_Eq_Joint.All_EqWithDensity)
+[(a n, r n, s (n + 1)) ⟂ᵢ[M θ] (r, s, a)[:n] | s n](?lemma=Random.CondIndep.of.All_Eq_Joint.All_EqWithDensity)
 by
-[r[t + 1:] ⟂ᵢ[π] (s t, a t) | s (t + 1)](?module=Random.CondIndep.of.All_CondIndep.All_MeasurableJoint).
+[r[t + 1:] ⟂ᵢ[π] (s t, a t) | s (t + 1)](?lemma=Random.CondIndep.of.All_CondIndep.All_MeasurableJoint).
 -/
 @[path]
 private lemma future_reward

@@ -19,7 +19,7 @@ CountableMeasure dens `In_Icc.In_Ico` specialization, discharging dens extras
 Keeps the pre-remigration lean binder count (γ, ℓ, conditional law, Differentiable, Grad
 bound); remigration onto dens CM had briefly reintroduced dens `hmeas`/`hφ`/`hMs`/split bounds.
 
-- [GAE dens CM](?module=Random.GradExpectDotPow_Id.eq.ExpectDot_SMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_LeSum.CountableMeasure.In_Icc.In_Ico)
+- [GAE dens CM](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_SMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_LeSum.CountableMeasure.In_Icc.In_Ico)
 -/
 @[path]
 private lemma main

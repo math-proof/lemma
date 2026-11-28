@@ -19,8 +19,8 @@ Balanced design: m groups × n i.i.d. observations.
 `(S_B / σ², S_W / σ²) ∼[π] (Real.chiSquare (m - 1)).prod (Real.chiSquare (m * (n - 1)))`.
 
 Marginals:
-[S_B / σ² ∼ χ²(m - 1)](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb),
-[S_W / σ² ∼ χ²(m (n - 1))](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
+[S_B / σ² ∼ χ²(m - 1)](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb),
+[S_W / σ² ∼ χ²(m (n - 1))](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
 -/
 @[path]
 private lemma main

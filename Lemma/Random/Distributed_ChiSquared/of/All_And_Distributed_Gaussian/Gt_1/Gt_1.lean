@@ -21,13 +21,13 @@ Balanced design: m groups × n i.i.d. observations.
 `S_B / σ² ∼ χ²(m - 1)`.
 
 Joint product law:
-[(S_B / σ², S_W / σ²) ∼ χ²(m − 1).prod χ²(m(n − 1))](?module=Random.Distributed_ProdChiSquareS.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
+[(S_B / σ², S_W / σ²) ∼ χ²(m − 1).prod χ²(m(n − 1))](?lemma=Random.Distributed_ProdChiSquareS.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
 
 Sibling within-group law:
-[S_W / σ² ∼ χ²(m (n - 1))](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
+[S_W / σ² ∼ χ²(m (n - 1))](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
 
 ANOVA F under the same hyps:
-[F ∼ fisherReal (m - 1) (m (n - 1))](?module=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
+[F ∼ fisherReal (m - 1) (m (n - 1))](?lemma=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
 
 All_And of Independence and Gaussian margins:
 `∀ i j, y[i][:j] ⟂ᵢ[π] (y[:i, :j], y[i][j]) ∧ y[i][j] ∼[π] gaussianReal μ (σ : NNReal)²`
@@ -72,10 +72,10 @@ Balanced design: m groups × n i.i.d. observations.
 `S_W / σ² ∼ χ²(m (n - 1))`.
 
 Sibling between-group law:
-[S_B / σ² ∼ χ²(m - 1)](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb).
+[S_B / σ² ∼ χ²(m - 1)](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb).
 
 ANOVA F under the same hyps:
-[F ∼ fisherReal (m - 1) (m (n - 1))](?module=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
+[F ∼ fisherReal (m - 1) (m (n - 1))](?lemma=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
 
 All_And of Independence and Gaussian margins:
 `∀ i j, y[i][:j] ⟂ᵢ[π] (y[:i, :j], y[i][j]) ∧ y[i][j] ∼[π] gaussianReal μ (σ : NNReal)²`

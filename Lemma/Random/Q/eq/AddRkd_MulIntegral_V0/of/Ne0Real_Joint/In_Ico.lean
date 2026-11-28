@@ -161,7 +161,7 @@ On a reachable state-action pair at time `t`
 (`ℙ(s[t] = x ∧ a[t] = u) ≠ 0`):
 `Q θ γ t x u = rkd x u + γ * ∫ y, V0 θ γ y ∂(trans (x, u))`.
 This is the time-`t` form of
-[Q0 = rkd + γ ∫ V0](?module=Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico),
+[Q0 = rkd + γ ∫ V0](?lemma=Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico),
 which is the special case `t = 0`.
 -/
 @[path]

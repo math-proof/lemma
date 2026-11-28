@@ -49,7 +49,7 @@ export async function echo2vueFromSource(source, options) {
     if (code.error?.some(diagnostic => /^error(?:\(|$)/.test(diagnostic.type))) return code;
     try {
         const prior = Array.isArray(code.warning) ? code.warning : [];
-        const warning = [...prior, ...lintLeanFile(source, leanAbsPath)];
+        const warning = [...prior, ...await lintLeanFile(source, leanAbsPath)];
         if (warning.length) code.warning = warning;
         else delete code.warning;
     } catch (e) {

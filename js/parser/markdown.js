@@ -1142,7 +1142,10 @@ class MarkdownLink extends Closable(MarkdownArgs) {
     }
 
     insert_apostrophe(caret, ...kwargs) {
-        if (caret === this.href) {
+        // A markdown title only follows whitespace (`[t](url 'title')`); an
+        // apostrophe directly after the URL text is part of the href itself
+        // (`Matrix.DotMulSRotary'`). Start the title only on the space.
+        if (caret === this.href && /\s$/.test(this.href?.plainText ?? '')) {
             caret = new MarkdownCaret(this.indent, ...kwargs);
             caret.start_idx++;
             this.title_quote = "'";
@@ -1159,7 +1162,9 @@ class MarkdownLink extends Closable(MarkdownArgs) {
     }
 
     insert_quotation(caret, ...kwargs) {
-        if (caret === this.href) {
+        // Same as `insert_apostrophe`: a title only follows whitespace, so a
+        // quote directly after the URL text belongs to the href.
+        if (caret === this.href && /\s$/.test(this.href?.plainText ?? '')) {
             caret = new MarkdownCaret(this.indent, ...kwargs);
             caret.start_idx++;
             this.title_quote = '"';

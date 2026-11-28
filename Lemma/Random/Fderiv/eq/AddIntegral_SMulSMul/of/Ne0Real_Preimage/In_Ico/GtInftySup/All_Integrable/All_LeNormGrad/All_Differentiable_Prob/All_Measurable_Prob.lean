@@ -198,7 +198,7 @@ private lemma RealPreimageS_succ
 Observational Bellman gradient on a reachable state (`ℙ(s[t] = x) ≠ 0`):
 `fderiv V(t, x) = ∫ (rkd + γ ∫ V0) • fderiv π ∂ref + γ • ∫ π • ∫ fderiv V(t+1) ∂T ∂ref`.
 Time-`t` form of
-[fderiv V0](?module=Random.Fderiv.eq.AddIntegral_SMulSMul.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob)
+[fderiv V0](?lemma=Random.Fderiv.eq.AddIntegral_SMulSMul.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob)
 (`bellmanFderivClosed`), with the next-state derivative taken on the observational `V(t+1)`.
 -/
 @[path]

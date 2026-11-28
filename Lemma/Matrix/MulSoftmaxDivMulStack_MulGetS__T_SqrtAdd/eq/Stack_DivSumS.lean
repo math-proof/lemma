@@ -11,8 +11,8 @@ import Lemma.Matrix.EqRotary01
 import Lemma.Matrix.EqRotary'01
 import Lemma.Matrix.InvRotary.eq.TRotary
 import Lemma.Matrix.InvRotary'.eq.TRotary'
-import Lemma.Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub
-import Lemma.Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub
+import Lemma.Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub
+import Lemma.Matrix.DotMulSRotary.eq.Dot_MulRotarySub
 import Lemma.Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.StackAnd__DivSumSFin.of.Eq_1.All_Eq_Inv.All_EqDotS_Mul
 import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Lemma.Matrix.RotaryNeg.eq.TRotary
@@ -46,7 +46,7 @@ private lemma main
           (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp := by
 -- proof
   apply MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.StackAnd__DivSumSFin.of.Eq_1.All_Eq_Inv.All_EqDotS_Mul
-    MulDotMul__Rotary.eq.Dot_MulRotarySub (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm) EqRotary01 Q K V
+    DotMulSRotary.eq.Dot_MulRotarySub (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm) EqRotary01 Q K V
 
 /-- Adjacent-pair form of the same identity. `Matrix.rotary'` rotates planes `(2j, 2j + 1)`. -/
 @[path]
@@ -68,7 +68,7 @@ private lemma interleave
           (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp := by
 -- proof
   apply MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.StackAnd__DivSumSFin.of.Eq_1.All_Eq_Inv.All_EqDotS_Mul
-    MulDotMul__Rotary'.eq.Dot_MulRotary'Sub (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm) EqRotary'01 Q K V
+    DotMulSRotary'.eq.Dot_MulRotary'Sub (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm) EqRotary'01 Q K V
 
 
 -- created on 2023-06-09

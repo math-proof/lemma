@@ -15,7 +15,7 @@ At each observation `s = «\sf{s}»`,
 The target joint vanishes wherever the proposal joint does.
 
 Unconditional form:
-[importance sampling](?module=Random.Expect.eq.Expect_SMulDivProbS.of.All_ImpEqSProb__0.Measurable).
+[importance sampling](?lemma=Random.Expect.eq.Expect_SMulDivProbS.of.All_ImpEqSProb__0.Measurable).
 -/
 @[path]
 private lemma main

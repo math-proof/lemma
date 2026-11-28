@@ -96,11 +96,15 @@ def load_dependency_graph() -> dict[str, set[str]]:
         "SELECT DISTINCT module, jt.import "
         "FROM lemma "
         "CROSS JOIN JSON_TABLE(imports, '$[*]' "
-        "COLUMNS (import VARCHAR(256) PATH '$')) AS jt"
+        "COLUMNS (import VARCHAR(1024) PATH '$')) AS jt "
+        "WHERE jt.import IS NOT NULL"
     )
     rows = MySQL.instance.query(sql)
     graph: dict[str, set[str]] = {}
     for module, imp in rows:
+        # A JSON null element yields a SQL NULL row; skip it defensively.
+        if not module or not imp:
+            continue
         graph.setdefault(module, set()).add(normalize_module(imp))
     return graph
 
@@ -233,12 +237,14 @@ def load_deps_for(
     direct_sql = (
         f"SELECT module, jt.import FROM lemma "
         f"CROSS JOIN JSON_TABLE(imports, '$[*]' "
-        f"COLUMNS (import VARCHAR(256) PATH '$')) AS jt "
-        f"WHERE module IN ({quoted})"
+        f"COLUMNS (import VARCHAR(1024) PATH '$')) AS jt "
+        f"WHERE module IN ({quoted}) AND jt.import IS NOT NULL"
     )
     direct_rows = MySQL.instance.query(direct_sql)
     direct: dict[str, set[str]] = {}
     for module, imp in direct_rows:
+        if not module or not imp:
+            continue
         # imp keeps its raw (``Lemma.``-prefixed) form, matching file import lines
         direct.setdefault(originals[module], set()).add(imp)
 

@@ -11,9 +11,9 @@ open Complex
 | mpr | Complex.Eq0Add_Mul_Pow_4.of.In_Ite_FinsetSSubS__SubS.Ne_0 |
 
 The monic reduction's proof applies the
-[quadratic](?module=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
+[quadratic](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
 and
-[cubic](?module=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
+[cubic](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
 formulae.
 -/
 @[path, comm, mp, mpr]

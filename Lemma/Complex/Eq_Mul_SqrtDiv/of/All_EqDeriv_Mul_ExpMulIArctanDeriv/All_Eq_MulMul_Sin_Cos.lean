@@ -42,7 +42,7 @@ Derivation:
 1. Project \(\operatorname{Im}\) of continuum `h_force` to recover the real vertical
    law \(T\,\partial_x(\sin(\arctan u_x))=\mu\,u_{tt}\); with spatial \(C^2\)
    regularity of the mode, apply
-   [nonlinear continuum wave law from soft-string \(F=ma\)](?module=Real.All_EqDiv_Pow_Div3'2Mul_Deriv.of.All_EqMul_Deriv_SinArctan.All_DifferentiableAt_Deriv)
+   [nonlinear continuum wave law from soft-string \(F=ma\)](?lemma=Real.All_EqDiv_Pow_Div3'2Mul_Deriv.of.All_EqMul_Deriv_SinArctan.All_DifferentiableAt_Deriv)
    to get
    \(T\,u_{xx}/(1+u_x^2)^{3/2}=\mu\,u_{tt}\).
 2. At a spatial node of \(X'\) (so \(u_x=0\)) this reduces to the linear law

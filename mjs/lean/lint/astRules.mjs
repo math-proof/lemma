@@ -519,6 +519,39 @@ function finIndexVal(ctx, node) {
 }
 
 
+/** Tactics whose space-separated argument list is a list of bound names, not an application. */
+const INTRO_TACTICS = new Set(['intro', 'intros', 'rintro', 'rintros', 'obtain', 'rcases', 'introFacts']);
+
+/**
+ * Row index type of a `Fin`-indexed matrix binder type, or null. Accepts the `α ^ [m, n]`
+ * sugar (→ `Fin m`) and the explicit `Matrix (Fin m) (Fin n) α`. The shipped
+ * `GetElem (Matrix m n α) m (n → α)` instance indexes rows by `m`, so only a `Fin`-headed row
+ * index maps onto the Fin getElem style; `Matrix m n α` with a non-`Fin` `m` is left alone.
+ */
+function finMatrixRowType(type) {
+    const { LeanPow, LeanBracket, LeanArgsCommaSeparated, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    const t = unwrapParens(type);
+    // `α ^ [m, n]` → `Matrix (Fin m) (Fin n) α`, row index `Fin m`
+    if (t instanceof LeanPow) {
+        const tail = unwrapParens(t.rhs);
+        if (!(tail instanceof LeanBracket)) return null;
+        const parts = unwrapParens(tail.arg);
+        if (!(parts instanceof LeanArgsCommaSeparated) || parts.args.length !== 2) return null;
+        return `Fin ${String(unwrapParens(parts.args[0])).trim()}`;
+    }
+    // `Matrix (Fin m) (Fin n) α`, row index `Fin m`
+    if (t instanceof LeanArgsSpaceSeparated && t.args.length >= 3) {
+        const head = t.args[0];
+        if (!(head instanceof LeanToken) || head.text !== 'Matrix') return null;
+        const row = unwrapParens(t.args[1]);
+        if (row instanceof LeanArgsSpaceSeparated) {
+            const fin = row.args[0];
+            if (fin instanceof LeanToken && fin.text === 'Fin') return String(row).trim();
+        }
+    }
+    return null;
+}
+
 /**
  * `fin-getelem-app`: a Fin-indexed function (`f : Fin d → α`; predicates `p : Fin d → Prop`
  * included) supports `f[t]` getElem indexing — the `GetElem (Fin n → α) ℕ α` instance from
@@ -526,41 +559,107 @@ function finIndexVal(ctx, node) {
  * The bracket form is preferred over `f t` for readability (it also renders as a subscript in
  * LaTeX). When the file does not import `Instance.Data.Fin.Fun` yet, the warning additionally
  * asks for that import so the simplification becomes available.
+ *
+ * The same style applies to a `Fin`-indexed matrix binder (`A : Matrix (Fin m) (Fin n) α`,
+ * written `α ^ [m, n]`), whose shipped `GetElem (Matrix m n α) m (n → α)` instance reads a row
+ * with `A[i]`. That instance lives in `Instance.LinearAlgebra.Matrix.GetElem`; without the
+ * import, `A[i]` is ambiguous / `synthInstanceFailed` (`Matrix` is definitionally `m → n → α`),
+ * so the message asks for it when absent. Two rewrite traps are called out: a redundant
+ * `(A[i])` would trip `paren-getelem`, and an anonymous-constructor index must be ascribed
+ * (`A[(⟨…⟩ : Fin m)]`) or it is ambiguous with the ℕ-indexed function `GetElem`.
  */
 function finGetElemApp(ctx, sink, decl) {
-    const hasImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.Data.Fin.Fun');
+    const hasFinFunImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.Data.Fin.Fun');
+    const hasMatrixImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.LinearAlgebra.Matrix.GetElem');
     const {
         LeanBrace, LeanParenthesis, LeanBracket, LeanColon, Lean_rightarrow,
-        LeanArgsSpaceSeparated, LeanToken, LeanRightarrow, LeanLambda,
+        LeanArgsSpaceSeparated, LeanToken, LeanRightarrow, LeanLambda, LeanAngleBracket,
+        Lean_forall, Lean_exists, Lean_fun, LeanAssign, LeanTactic,
     } = Lean.classes;
-    // Fin-indexed binders of the signature: `(f : Fin d → α)`, `{p q : Fin d → Prop}`, …
-    const finNames = new Set();
+    // Only *binder* parens count: the declaration signature (incl. `-- given`) and `∀` / `∃` /
+    // `fun` / `λ` binders. A `(e : T)` term ascription inside a proof or type — e.g. the common
+    // `(m : Matrix …)` coercion `GL → Matrix` — is not a binder; treating it as one produced
+    // `intro m hm`-style false positives.
+    const binderParens = new Set();
+    const markBinders = (root) => {
+        for (const x of walk(root)) {
+            if (x instanceof LeanParenthesis || x instanceof LeanBrace || x instanceof LeanBracket) binderParens.add(x);
+        }
+    };
+    // Binder region: everything before the signature colon (the `LeanArgsIndented` / same-line
+    // args list, incl. `-- given`). Do not require `LeanArgsIndented` — a one-line signature has
+    // the binders directly under `LeanAssign`.
+    let region = decl.args.find((a) => a instanceof LeanAssign)?.lhs;
+    while (region instanceof LeanAssign) region = region.lhs;
+    if (region instanceof LeanColon) region = region.lhs;
+    if (region) markBinders(region);
+    for (const n of walk(decl)) {
+        if ((n instanceof Lean_forall || n instanceof Lean_exists) && n.bound) markBinders(n.bound);
+        else if (n instanceof Lean_fun) {
+            if (n.arg instanceof LeanRightarrow) markBinders(n.arg.lhs);
+        } else if (LeanLambda && n instanceof LeanLambda) {
+            const b = n.args?.[0] ?? n.arg;
+            if (b) markBinders(b);
+        }
+    }
+    // binder name → indexing family: `fun` for `f : Fin d → α`, `matrix` for a `Fin`-indexed
+    // `Matrix` binder (with its row index type text).
+    const binders = new Map();
+    const addNames = (lhs, info) => {
+        const names = lhs instanceof LeanArgsSpaceSeparated ? lhs.args : [lhs];
+        for (const nm of names) if (nm instanceof LeanToken) binders.set(nm.text, info);
+    };
     for (const n of walk(decl)) {
         if (!(n instanceof LeanColon)) continue;
         const parent = n.parent;
-        if (!(parent instanceof LeanParenthesis || parent instanceof LeanBrace || parent instanceof LeanBracket)) continue;
+        if (!binderParens.has(parent)) continue;
         const type = n.rhs;
-        if (!(type instanceof Lean_rightarrow)) continue;
-        const domain = type.lhs;
-        if (!(domain instanceof LeanArgsSpaceSeparated)) continue;
-        const head = domain.args[0];
-        if (!(head instanceof LeanToken) || head.text !== 'Fin') continue;
-        const names = n.lhs instanceof LeanArgsSpaceSeparated ? n.lhs.args : [n.lhs];
-        for (const nm of names) if (nm instanceof LeanToken) finNames.add(nm.text);
+        if (type instanceof Lean_rightarrow) {
+            const domain = type.lhs;
+            if (!(domain instanceof LeanArgsSpaceSeparated)) continue;
+            const head = domain.args[0];
+            if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun' });
+            continue;
+        }
+        const row = finMatrixRowType(type);
+        if (row) addNames(n.lhs, { kind: 'matrix', row });
     }
-    if (!finNames.size) return;
-    const suffix = hasImport ? '' : '; add `import Instance.Data.Fin.Fun` to enable the simplification';
+    if (!binders.size) return;
+    const finSuffix = hasFinFunImport ? '' : '; add `import Instance.Data.Fin.Fun` to enable the simplification';
+    const matrixNotes = [];
+    if (!hasMatrixImport) {
+        matrixNotes.push('add `import Instance.LinearAlgebra.Matrix.GetElem` (without it the bracket fails with `synthInstanceFailed`: `Matrix` is definitionally `m → n → α`, so no `GetElem` is found)');
+    }
+    matrixNotes.push("drop redundant parens around the resulting GetElem (`Matrix.rotary' θ[i]`, not `Matrix.rotary' (θ[i])`)");
+    matrixNotes.push('run `sh/rename.sh` afterwards (the rewrite changes the derived lemma path)');
+    const matrixSuffix = `; ${matrixNotes.join('; ')}`;
     for (const n of walk(decl)) {
         if (!(n instanceof LeanArgsSpaceSeparated) || n.args.length !== 2) continue;
         const head = n.args[0];
-        if (!(head instanceof LeanToken) || !finNames.has(head.text)) continue;
+        if (!(head instanceof LeanToken) || !binders.has(head.text)) continue;
         // `{p q : Fin d → Prop}`: a binder's name list is not an application
         if (n.parent instanceof LeanColon && n.parent.lhs === n) continue;
         // `fun f t => …` / `λ f t => …`: a lambda's binder list is not an application
         if (n.parent instanceof LeanRightarrow && n.parent.args[0] === n) continue;
         if (LeanLambda && n.parent instanceof LeanLambda && n.parent.args[0] === n) continue;
+        // `intro Mx hMx` / `rintro …`: a tactic's name list is not an application
+        if (n.parent instanceof LeanTactic && INTRO_TACTICS.has(n.parent.tacticName)) continue;
+        // `det M fun …`: the parser groups a trailing `fun` with the preceding argument, so `M` is
+        // a tail argument of the outer application, not the applied function
+        if (n.parent instanceof LeanArgsSpaceSeparated && n.parent.args[0] !== n) continue;
+        const info = binders.get(head.text);
+        if (info.kind === 'matrix') {
+            // `A ⟨…⟩` must become `A[(⟨…⟩ : Fin m)]`, not `A[⟨…⟩]`: the bare constructor is
+            // ambiguous with the ℕ-indexed function `GetElem` reached by unfolding `Matrix`.
+            const anon = unwrapParens(n.args[1]) instanceof LeanAngleBracket;
+            const ascription = anon ? `; ascribe the anonymous-constructor index (\`${head.text}[(⟨…⟩ : ${info.row})]\`)` : '';
+            sink.warnAst('fin-getelem-app', n,
+                `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-matrix \`${head.text}\`${ascription}${matrixSuffix}`,
+                1);
+            continue;
+        }
         sink.warnAst('fin-getelem-app', n,
-            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${suffix}`,
+            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${finSuffix}`,
             1);
     }
 }

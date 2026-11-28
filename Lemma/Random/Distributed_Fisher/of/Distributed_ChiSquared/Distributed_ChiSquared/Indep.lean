@@ -11,7 +11,7 @@ Independent chi-squared random variables yield a Fisher–Snedecor law after the
 mean-square ratio `(X / d_x) / (Y / d_y)`.
 
 Characterization of `fisherReal` as that pushforward:
-[fisherReal = map ((u/d_x)/(v/d_y))](?module=Measure.FisherReal.eq.MapProdChiSquaredRealChiSquaredReal).
+[fisherReal = map ((u/d_x)/(v/d_y))](?lemma=Measure.FisherReal.eq.MapProdChiSquaredRealChiSquaredReal).
 -/
 @[path]
 private lemma main

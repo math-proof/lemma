@@ -163,7 +163,7 @@ On a joint atom of positive mass (`ℙ(s[t] = s_t ∧ a[t] = a_t) ≠ 0`):
 `rkd s_t a_t = 𝔼[r[t] | s[t] = s_t, a[t] = a_t]`.
 `rkd` integrates the reward clamped to `[-R, R]`; this agrees with the raw
 stage reward because `r[t] =ᵐ clip r[t] (-R) R`
-([r =ᵐ clip](?module=Random.MEq_Clip.of.All_Eq.All_EqWithDensity)).
+([r =ᵐ clip](?lemma=Random.MEq_Clip.of.All_Eq.All_EqWithDensity)).
 -/
 @[path]
 private lemma main

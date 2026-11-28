@@ -176,9 +176,9 @@ prefix `s[:t]` given `s[t]` at every time, then
 `ℙ(s[k + 1] | s[k]) * ℙ(s[k] | s[0]) = ℙ(s[k + 1] ∧ s[k] | s[0])`.
 
 The Markov hypothesis projects from the prefix `s[:k]` down to `s[0]` by
-[conditional independence of `s[k + 1]` and `s[0]` given `s[k]`](?module=Random.Indep.of.Lt0.All_Indep_GetSlice.All_Measurable).
+[conditional independence of `s[k + 1]` and `s[0]` given `s[k]`](?lemma=Random.Indep.of.Lt0.All_Indep_GetSlice.All_Measurable).
 
-Python: [Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable](?module=Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable).
+Python: [Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable](?lemma=Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable).
 -/
 @[path]
 private lemma main

@@ -5,7 +5,7 @@ open CategoryTheory BurnsidePaqb
 
 
 /--
-[simple_fdrep_of_irreducible](?module=Theorem.GroupTheory.BurnsidePaqb.CharacterOrthogonality)
+[simple_fdrep_of_irreducible](?lemma=Theorem.GroupTheory.BurnsidePaqb.CharacterOrthogonality)
 -/
 public theorem eqRepresentationG_of_isIrreducible
   {G V : Type} [Group G] [Fintype G] [AddCommGroup V] [Module ℂ V]

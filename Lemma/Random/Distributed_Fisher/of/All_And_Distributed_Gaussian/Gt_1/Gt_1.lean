@@ -22,16 +22,16 @@ Balanced design: m groups × n i.i.d. observations.
 `S_B / σ² ∼ χ²(m - 1)` and `S_W / σ² ∼ χ²(m (n - 1))` independent, so their mean-square ratio is Fisher.
 
 Between / within χ² margins:
-[S_B / σ² ∼ χ²(m - 1)](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb),
-[S_W / σ² ∼ χ²(m (n - 1))](?module=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
+[S_B / σ² ∼ χ²(m - 1)](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sb),
+[S_W / σ² ∼ χ²(m (n - 1))](?lemma=Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.Gt_1.sw).
 
 Joint product (gives independence of the two χ²s):
-[(S_B / σ², S_W / σ²) ∼ χ²(m − 1).prod χ²(m(n − 1))](?module=Random.Distributed_ProdChiSquareS.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
+[(S_B / σ², S_W / σ²) ∼ χ²(m − 1).prod χ²(m(n − 1))](?lemma=Random.Distributed_ProdChiSquareS.of.All_And_Distributed_Gaussian.Gt_1.Gt_1).
 
 Independent χ² → Fisher:
-[((X / d_x) / (Y / d_y)) ∼ fisherReal d_x d_y](?module=Random.Distributed_Fisher.of.Distributed_ChiSquared.Distributed_ChiSquared.Indep).
+[((X / d_x) / (Y / d_y)) ∼ fisherReal d_x d_y](?lemma=Random.Distributed_Fisher.of.Distributed_ChiSquared.Distributed_ChiSquared.Indep).
 
-Algebraic identity [ST = S_B + S_W](?module=Finset.Sum_SquareSub_DivSum.eq.AddMul_Sum_SquareSubDivSSum).
+Algebraic identity [ST = S_B + S_W](?lemma=Finset.Sum_SquareSub_DivSum.eq.AddMul_Sum_SquareSubDivSSum).
 
 All_And of Independence and Gaussian margins:
 `∀ i j, y[i][:j] ⟂ᵢ[π] (y[:i, :j], y[i][j]) ∧ y[i][j] ∼[π] gaussianReal μ (σ : NNReal)²`

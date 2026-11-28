@@ -581,7 +581,7 @@ A θ-independent integrable dominate `g` of `‖∇π‖`, with `sup[x] ∫ g < 
 uniform bound on `‖∇π‖` that need not be integrable against an infinite alphabet.
 `sup[y, u] ‖∇ log π_θ‖ < ∞` bounds the score.
 
-- [continuous-action GAE](?module=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
+- [continuous-action GAE](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
 -/
 @[path]
 private lemma main

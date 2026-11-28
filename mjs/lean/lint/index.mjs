@@ -1,3 +1,4 @@
+import { collectDocstringLinkWarnings } from './docstringLinks.mjs';
 /**
  * Lemma linter: the mechanically checkable style rules of `AGENTS.md` as compiler WARNINGS (never errors).
  *
@@ -186,7 +187,7 @@ export const RULES = {
     'decl-keyword-dir': Q.declDir,
     'path-private': Q.pathPrivate,
     'lemma-main-name': 'Lemma convention: the primary/top-level declaration must be named `main` (helpers keep their descriptive names)',
-    'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function',
+    'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ENNReal / NNRat / ℕ⁺',
 };
 
@@ -259,6 +260,7 @@ export function lintLean(source, opts = {}) {
             });
         },
     };
+    for (const warning of opts.docstringLinkWarnings ?? []) ctx.warn(...warning);
     ctx.scan = scanImportsAndOpens(P);
     // AST pass (lean.js); on a parse failure only the text rules run
     const tree = opts.ast === false ? null : parseAst(source);
@@ -472,12 +474,20 @@ export function isNewInGit(abs) {
  * @param {string} source
  * @param {string} leanAbsPath
  */
-export function lintLeanFile(source, leanAbsPath, opts = {}) {
+export async function lintLeanFile(source, leanAbsPath, opts = {}) {
     const norm = String(leanAbsPath).replace(/\\/g, '/');
     const k = norm.lastIndexOf('/Lemma/');
     const root = k >= 0 ? norm.slice(0, k) : undefined;
     const file = k >= 0 ? norm.slice(k + 1) : path.basename(norm);
-    return lintLean(source, { file, root, isNew: isNewInGit(leanAbsPath), ...opts });
+    let docstringLinkWarnings = [];
+    if (k >= 0) {
+        try {
+            docstringLinkWarnings = await collectDocstringLinkWarnings(source);
+        } catch (error) {
+            console.warn('[lemmaLint] Docstring link lookup failed: ' + error.message);
+        }
+    }
+    return lintLean(source, { file, root, isNew: isNewInGit(leanAbsPath), docstringLinkWarnings, ...opts });
 }
 
 /** Whitespace-free text. */

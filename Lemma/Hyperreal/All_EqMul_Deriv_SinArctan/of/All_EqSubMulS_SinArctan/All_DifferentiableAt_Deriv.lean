@@ -37,7 +37,7 @@ limit is the soft-string binder
 Proof: set \(g=\sin\circ\arctan\circ u_x\); `h_ux'` and smoothness of \(\sin,\arctan\) give
 `HasDerivAt g (deriv g x) x`. Specialize the discrete law at \(\Delta x=\varepsilon>0\)
 infinitesimal, divide by \(T\varepsilon\), and apply NSA microaffinity
-[difference quotient \(\approx\) derivative](?module=Hyperreal.SubMapAddCoe.XEqDiv.of.HasDerivAt.InfinitesimalPos)
+[difference quotient \(\approx\) derivative](?lemma=Hyperreal.SubMapAddCoe.XEqDiv.of.HasDerivAt.InfinitesimalPos)
 to identify \(\operatorname{deriv} g\,x=(\mu/T)\,u_{tt}\).
 -/
 @[path]

@@ -96,7 +96,7 @@ export async function runLeanFile(leanInput) {
       env: get_lean_env(REPO_ROOT),
     });
     if (compilation.error) throw compilation.error;
-    const warning = lintLeanFile(source, abs, { file: path.relative(REPO_ROOT, abs), root: REPO_ROOT });
+    const warning = await lintLeanFile(source, abs, { file: path.relative(REPO_ROOT, abs), root: REPO_ROOT });
     return { module, abs, code: { warning }, compilation };
   }
   const code = await echo2vueFromSource(source, { leanAbsPath: abs, module });

@@ -23,7 +23,7 @@ of the conditional expected return,
 path-value `V_δ[t] δ k = M.V θ γ (t + k) (δ k)`. With TD residuals
 `δ[j] = r[j] + γ * M.V θ γ (j + 1) s[j + 1] - M.V θ γ j s[j]` and `{γ, ℓ} ⊆ Ico 0 1`, the exponentially
 weighted average `(1 - ℓ) * ((ℓ ^ id) ⬝ᵥ fun k ↦ (γ ^ range(k+1)) ⬝ᵥ δ)` equals the closed
-form, via [the closed-form GAE](?module=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01), applying the continuous closed-form GAE.
+form, via [the closed-form GAE](?lemma=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01), applying the continuous closed-form GAE.
 -/
 @[path]
 private lemma main
