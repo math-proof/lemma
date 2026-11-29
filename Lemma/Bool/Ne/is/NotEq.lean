@@ -1,24 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Ne.is.NotEq |
-| comm | Bool.NotEq.is.Ne |
-| mp | Bool.NotEq.of.Ne |
-| mpr | Bool.Ne.of.NotEq |
--/
-@[path, comm, mp, mpr]
-private lemma main
-  {a b : α} :
--- imply
-  a ≠ b ↔ ¬a = b := by
--- proof
-  constructor <;>
-  ·
-    intro h h_eq
-    contradiction
+import Theorem.Bool.Ne.is.NotEq
 
 
 -- created on 2025-04-20

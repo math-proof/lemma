@@ -2,6 +2,7 @@ import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData1'1
 import Lemma.Vector.EqGet1_1
 import Theorem.Analysis.Real.Relational
+import Instance.Data.Tensor.Defs.Part3
 open Tensor Vector
 
 

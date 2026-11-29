@@ -7,7 +7,7 @@ public import Theorem.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtL
 public import Theorem.List.SliceTake.eq.Slice.of.Ge
 public import Theorem.List.TakeDrop.eq.Slice
 public import Theorem.Nat.EqSub.of.EqAdd
-public import Theorem.Fin.Eq_Fin.of.EqVal
+public import Lemma.Fin.Eq_Fin.of.EqVal
 public import Lemma.Nat.Ge_1
 public import Lemma.Nat.Gt_0
 public import Theorem.Nat.LeAdd_1
@@ -19,11 +19,11 @@ public import Theorem.List.Slice.eq.Nil
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Theorem.Nat.EqAddSub.of.Ge
-public import Theorem.List.Cons.eq.Append
+public import Lemma.List.Cons.eq.Append
 public import Theorem.List.Append.of.Eq
 public import Theorem.List.TakeTake.eq.Take.of.Ge
 public import Theorem.List.LengthDrop.eq.SubLength
-public import Theorem.Nat.EqMin.of.Le
+public import Lemma.Nat.EqMin.of.Le
 public import Theorem.Nat.EqMin.of.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt
 public import Theorem.List.Slice_0.eq.Take

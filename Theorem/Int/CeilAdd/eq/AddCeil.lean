@@ -6,8 +6,8 @@ public import Initialize.Tactic.Attr.Basic
 public section
 
 
-@[comm]
-public theorem Int.CeilAdd.eq.AddCeil
+@[path, comm]
+private theorem main
   [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
 -- given

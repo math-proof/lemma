@@ -5,7 +5,7 @@ import Lemma.Tensor.DataMul.eq.MulData
 import Lemma.Tensor.DataMul.eq.MulDataS
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.ExpAdd.eq.MulExpS
-open Tensor Vector
+open Exp Tensor Vector
 
 
 @[path]

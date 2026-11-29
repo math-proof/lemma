@@ -1,25 +1,4 @@
-import Lemma.Int.EqCeil.is.Lt.Le
-import Lemma.Set.Lt.of.In_Ioc
-import Lemma.Set.Le.of.In_Ioc
-open Set Int
-
-
-@[path]
-private lemma main
-  [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
-  [FloorRing α]
-  {z : ℤ}
-  {x : α}
--- given
-  (h : x ∈ Ioc (z - 1 : α) z) :
--- imply
-  ⌈x⌉ = z := by
--- proof
-  apply EqCeil.of.Lt.Le
-  ·
-    exact Lt.of.In_Ioc h
-  ·
-    exact Le.of.In_Ioc h
-
+import Initialize.Tactic.Attr.Basic
+import Theorem.Set.EqCeil.of.In_Ioc
 
 -- created on 2018-10-23

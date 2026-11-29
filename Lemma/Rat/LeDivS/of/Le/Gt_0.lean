@@ -1,31 +1,5 @@
-import Theorem.Nat.Ge.of.Gt
-import Lemma.Rat.LeDivS.of.Le.Ge_0
-open Nat Rat
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.LeDivS.of.Le.Gt_0 |
-| comm 2 | Rat.GeDivS.of.Ge.Gt_0 |
--/
-@[path, comm 2]
-private lemma main
-  [GroupWithZero α]
-  [PartialOrder α]
-  [ZeroLEOneClass α]
-  [PosMulReflectLT α]
-  [MulPosStrictMono α]
-  {x a b : α}
--- given
-  (h₀ : a ≤ b)
-  (h₁ : x > 0) :
--- imply
-  a / x ≤ b / x := by
--- proof
-  apply LeDivS.of.Le.Ge_0 h₀
-  apply Ge.of.Gt h₁
-
+import Initialize.Tactic.Attr.Basic
+import Theorem.Rat.LeDivS.of.Le.Gt_0
 
 -- created on 2024-11-25
 -- updated on 2026-11-20

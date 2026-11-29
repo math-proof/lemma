@@ -12,7 +12,8 @@ lemma SEq.symm
   SEq b a :=
   ⟨h.1.symm, h.2.symm⟩
 
-lemma SEq.comm :
+lemma SEq.comm
+  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m} :
   a ≃ b ↔ b ≃ a :=
   Iff.intro SEq.symm SEq.symm
 

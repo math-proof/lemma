@@ -2,6 +2,7 @@ import Lemma.Hyperreal.GtCoe_0.is.Gt_0
 import Lemma.Tensor.Lt0Map.of.Gt_0.All_GtUFn_0
 import Lemma.Vector.GetMap.eq.UFnGet
 import Theorem.Analysis.Real.Relational
+import Instance.Data.Tensor.Defs.Part3
 open Hyperreal Tensor Vector
 
 

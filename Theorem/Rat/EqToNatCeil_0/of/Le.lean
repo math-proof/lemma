@@ -3,9 +3,9 @@ module
 public import Theorem.Nat.OfNat.eq.Cast
 public import Theorem.Nat.LeCoeS.is.Le
 public import Theorem.Int.Ge0Sub.is.Le
-public import Theorem.Rat.Div.le.Zero.of.Le_0.Ge_0
+public import Lemma.Rat.Div.le.Zero.of.Le_0.Ge_0
 public import Theorem.Nat.LeCeil.is.Le
-public import Theorem.Int.EqToNat_0.of.Le_0
+public import Lemma.Int.EqToNat_0.of.Le_0
 
 public section
 

@@ -1,5 +1,6 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Def.Data.List.Slice
 public import Theorem.Nat.NotLt.is.Ge
@@ -15,13 +16,12 @@ public import Theorem.Nat.Sub_Add.eq.SubSub
 public import Theorem.Nat.Le.of.Sub.eq.Zero
 public import Theorem.Nat.AddMul.eq.MulAdd_1
 public import Theorem.Nat.EqSubAdd
+open Nat Int Rat
 
 public section
 
-open Nat Int Rat
-
-
-public theorem List.LengthSlicedIndices.eq.CeilDivSub.of.Gt_0.Le.Lt.Sub.le.Mul
+@[path]
+private lemma main
 -- given
   (h : stop - start ≤ k * step)
   (h_start : start < stop)

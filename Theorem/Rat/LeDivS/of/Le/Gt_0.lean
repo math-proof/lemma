@@ -1,14 +1,11 @@
 module
 
 public import Initialize.Tactic.Attr.Basic
-
 public import Theorem.Nat.Ge.of.Gt
 public import Theorem.Rat.LeDivS.of.Le.Ge_0
-
-public section
-
 open Nat Rat
 
+public section
 
 /--
 | attributes | lemma |
@@ -16,8 +13,8 @@ open Nat Rat
 | path | Rat.LeDivS.of.Le.Gt_0 |
 | comm 2 | Rat.GeDivS.of.Ge.Gt_0 |
 -/
-@[comm 2]
-public theorem Rat.LeDivS.of.Le.Gt_0
+@[path, comm 2]
+private lemma main
   [GroupWithZero α]
   [PartialOrder α]
   [ZeroLEOneClass α]
@@ -35,4 +32,4 @@ public theorem Rat.LeDivS.of.Le.Gt_0
 
 
 -- created on 2024-11-25
--- updated on 2025-12-11
+-- updated on 2026-11-20

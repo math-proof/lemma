@@ -3,8 +3,8 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Theorem.Nat.All.of.All_Nat_induction
-public import Theorem.Nat.Mul.eq.AddMul
-public import Lemma.Nat.Mul0.eq.Zero
+public import Lemma.Nat.Mul.eq.AddMul
+public import Lemma.Nat.EqMul__0
 public import Theorem.Nat.AddEqAdd
 public import Theorem.Nat.Eq_Add0
 open Chapter2 hiding Nat
@@ -26,7 +26,7 @@ private lemma main
   by
     revert m
     apply All.of.All_Nat_induction
-    · rw [Mul0.eq.Zero]
+    · rw [EqMul__0]
     intro m ih
     rw [Mul.eq.AddMul, ih]
     have hone : (1 : Chapter2.Nat) = 0++ := rfl

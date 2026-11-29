@@ -6,8 +6,8 @@ public import Theorem.Lean.Meta.Expr
 public section
 
 
-@[comm 2]
-public theorem Nat.LeMulS.of.Le.Ge_0
+@[path, comm 2]
+private theorem main
   [Mul α] [Zero α] [Preorder α] [MulPosMono α]
   {x a b : α}
 -- given

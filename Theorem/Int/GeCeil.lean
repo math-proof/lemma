@@ -11,8 +11,8 @@ public section
 | path | Int.GeCeil |
 | comm | Int.Le_Ceil |
 -/
-@[comm]
-public theorem Int.GeCeil
+@[path, comm]
+private theorem main
   [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
   {x : α} :

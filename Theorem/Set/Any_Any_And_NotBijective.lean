@@ -2,10 +2,10 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.OneToOne.is.All_Eq
+public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 public import Theorem.Set.EqIffP
 public import Lemma.Set.EqToFn
-public import Theorem.Set.EqGetMkFn
+public import Lemma.Set.EqMk_fnFunction
 open Chapter3 hiding Nat Set
 open Chapter3.Function
 open Set
@@ -35,8 +35,8 @@ private theorem main
       intros; rw [EqIffP] at *; aesop
     rw [Function.bijective]
     suffices h : ¬ f.one_to_one by tauto
-    rw [OneToOne.is.All_Eq]
-    push_neg; use 0, 1; simp [f, EqToFn, EqGetMkFn]
+    rw [One_to_one.is.All_RightarrowEqS]
+    push_neg; use 0, 1; simp [f, EqToFn, EqMk_fnFunction]
 
 
 -- created on 2026-10-22

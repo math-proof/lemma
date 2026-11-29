@@ -1,8 +1,10 @@
+import Instance.Analysis.SpecialFunctions.Logarithm
 import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
 import Lemma.Hyperreal.InfiniteNeg.is.All_Lt
 import Lemma.Real.AbsExp.eq.Exp
 import Lemma.Real.LtExpS.is.Lt
 import Lemma.Nat.Ne.of.Gt
+import Instance.Analysis.SpecialFunctions.Logarithm
 open Hyperreal Real Nat Log
 
 

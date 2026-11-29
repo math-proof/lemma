@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.Drop.eq.ListGetS.of.GeLength_2
-public import Theorem.List.EqAppendTake__Drop
+public import Lemma.List.EqAppendTake__Drop
 
 public section
 

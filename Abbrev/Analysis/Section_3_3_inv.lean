@@ -1,6 +1,6 @@
 module
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.OneToOne.is.All_Eq
+public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 
 
 public section
@@ -26,7 +26,7 @@ abbrev Function.inverse {X Y: Set} (f: Function X Y) (h: f.bijective) :
     · aesop
     intro _ _ hx hx'
     rw [←hx'] at hx
-    apply (_root_.Set.OneToOne.is.All_Eq (f := f)).mp h.1
+    apply (_root_.Set.One_to_one.is.All_RightarrowEqS (f := f)).mp h.1
     simp [hx]
   )
 

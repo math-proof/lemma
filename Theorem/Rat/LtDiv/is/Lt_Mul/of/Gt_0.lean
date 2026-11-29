@@ -24,8 +24,8 @@ open Nat Rat
 | mpr.comm | Rat.Gt_Div.of.GtMul.Gt_0 |
 | comm.is | Rat.Gt_Div.is.GtMul.of.Gt_0 |
 -/
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is]
-public theorem Rat.LtDiv.is.Lt_Mul.of.Gt_0
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
+private theorem main
   [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   {x : α}
 -- given
@@ -44,14 +44,5 @@ public theorem Rat.LtDiv.is.Lt_Mul.of.Gt_0
     have := LtDivS.of.Lt.Gt_0 h_lt h
     rwa [EqDivMul.of.Ne_0.left] at this
     apply Ne.of.Gt h
-
-
-public theorem Rat.LtDiv.of.Lt_Mul.Gt_0
-  [Field α] [LinearOrder α] [IsStrictOrderedRing α]
-  {x y k : α}
-  (h : x > 0)
-  (h_lt : y < x * k) :
-  y / x < k :=
-  (Rat.LtDiv.is.Lt_Mul.of.Gt_0 h y k).mpr h_lt
 
 -- created on 2025-07-06

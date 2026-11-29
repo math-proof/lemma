@@ -1,5 +1,5 @@
 import Instance.Data.Vector.Vector
-import Theorem.List.EqAppendTake__Drop
+import Lemma.List.EqAppendTake__Drop
 open List
 
 

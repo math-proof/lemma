@@ -1,17 +1,5 @@
-import Lemma.Int.EqToNat.of.Ge_0
-import Lemma.Nat.Ge.of.Gt
-open Int Nat
-
-
-@[path, comm]
-private lemma main
-  {n : ℤ}
--- given
-  (h : n > 0) :
--- imply
-  n.toNat = n :=
--- proof
-  EqToNat.of.Ge_0 (Ge.of.Gt h)
+import Initialize.Tactic.Attr.Basic
+import Theorem.Int.EqToNat.of.Gt_0
 
 
 -- created on 2025-05-04

@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -8,10 +10,10 @@ private lemma main
 -- given
   (h : x < y) :
 -- imply
-  x ≠ y :=
+  x ≠ y := by
 -- proof
-  ne_of_lt h
+  apply _root_.ne_of_lt h
 
 
 -- created on 2021-01-12
--- updated on 2026-10-26
+-- updated on 2026-11-29

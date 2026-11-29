@@ -8,7 +8,7 @@ public import Theorem.Bool.UFn.of.Eq
 public import Theorem.Nat.MulMul.eq.Mul_Mul
 public import Theorem.Nat.Lt_Sub.of.LtAdd
 public import Theorem.Nat.LtMod.of.Gt_0
-public import Theorem.Nat.Gt_0.of.Ne_0
+public import Lemma.Nat.Gt_0.of.Ne_0
 public import Theorem.Nat.Lt.of.Prod.eq.IteGt.Ne
 public import Theorem.Nat.Max.of.Prod.eq.IteGt
 public import Theorem.Nat.EqMulDiv.of.Dvd

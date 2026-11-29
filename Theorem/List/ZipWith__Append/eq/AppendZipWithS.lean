@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.EqAppendTake__Drop
+public import Lemma.List.EqAppendTake__Drop
 public import Theorem.List.ZipWith_AppendS.eq.AppendZipWithS.of.Length
 
 public section

@@ -1,3 +1,4 @@
+import Instance.Analysis.SpecialFunctions.Logarithm
 import Lemma.Hyperreal.InfinitePos.is.All_Gt
 import Lemma.Nat.Gt.of.Gt.Ge
 import Lemma.Real.GtLog_0.of.Gt_1
@@ -25,7 +26,6 @@ private lemma main
       specialize h ⟨δ.log, GtLog_0.of.Gt_1 h_δ⟩
       simp at h
       have h := LtExpS.of.Lt h
-      simp at h
       have : ↑(Real.log δ) = Log.log (δ : ℝ*) := by rfl
       rw [this] at h
       have := LogPos.exp_log_eq_abs (by simp; linarith) (x := (δ : ℝ*))
@@ -41,7 +41,7 @@ private lemma main
         simp at h
         linarith
       have h := LtExpS.of.Lt h
-      simp at h
+      rw [Exp.exp_zero] at h
       apply Gt.of.Gt.Ge h
       apply LeCoeS.of.Le h_δ
   ·

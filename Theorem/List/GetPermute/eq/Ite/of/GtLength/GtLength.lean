@@ -26,7 +26,7 @@ public import Theorem.Nat.Le_Sub.of.LeAdd
 
 public import Theorem.List.LengthSlice.eq.SubMin_Length
 public import Theorem.Nat.Le_Sub.is.LeAdd.of.Le
-public import Theorem.Nat.EqMin.of.Le
+public import Lemma.Nat.EqMin.of.Le
 public import Theorem.Nat.LeAdd_1
 public section
 

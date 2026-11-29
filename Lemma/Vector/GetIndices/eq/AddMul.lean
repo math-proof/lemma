@@ -1,3 +1,4 @@
+import Def.Tactic.Logic.Part4
 import Lemma.Bool.OrOr.is.Or_Or
 import Lemma.List.GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt
 import Lemma.Nat.CoeAdd_1.eq.AddCoe_1

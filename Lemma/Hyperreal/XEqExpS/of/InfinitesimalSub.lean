@@ -49,9 +49,7 @@ private lemma main
     have h_a_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_a_neg
     have h_b_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_b_neg
     simp [h_a_exp, h_b_exp]
-    have h_div_exp := DivExpS.eq.ExpSub a b
-    simp at h_div_exp
-    rw [h_div_exp]
+    rw [show exp a / exp b = exp (a - b) from DivExpS.eq.ExpSub a b]
     if h_a_pos : a → +∞ then
       have h_b_pos := InfinitePos.of.InfinitePos.XEq h h_a_pos
       have h_eps := OrAndS.of.XEq h

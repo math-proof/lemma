@@ -1,19 +1,4 @@
-import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
-import Lemma.Nat.Ge.of.Gt
-open Nat
-
-
-@[path, comm]
-private lemma main
-  [AddGroupWithOne Z]
-  {a b : ℕ}
--- given
-  (h : a > b) :
--- imply
-  ((a - b : ℕ) : Z) = a - b := by
--- proof
-  apply CoeSub.eq.SubCoeS.of.Ge
-  apply Ge.of.Gt h
-
+import Initialize.Tactic.Attr.Basic
+import Theorem.Nat.CoeSub.eq.SubCoeS.of.Gt
 
 -- created on 2025-05-04

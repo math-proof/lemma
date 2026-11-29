@@ -1,9 +1,9 @@
 module
 
-public import Theorem.List.EqAppendTake__Drop
+public import Lemma.List.EqAppendTake__Drop
 public import Theorem.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
 public import Theorem.List.LengthTake.eq.Min_Length
-public import Theorem.Nat.EqMin.of.Le
+public import Lemma.Nat.EqMin.of.Le
 public import Theorem.List.EqInsertIdx.of.LtLength
 public import Theorem.List.EqTake.of.LeLength
 public import Theorem.List.Drop.eq.Nil.of.LeLength

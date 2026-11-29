@@ -4,9 +4,8 @@ public import Initialize.Tactic.Attr.Basic
 
 public section
 
-
-@[comm]
-public theorem Nat.CoeAdd.eq.AddCoeS
+@[path, comm]
+private lemma main
   [AddMonoidWithOne α]
 -- given
   (a b : ℕ) :

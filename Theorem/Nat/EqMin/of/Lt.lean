@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.Le.of.Lt
-public import Theorem.Nat.EqMin.of.Le
+public import Lemma.Nat.EqMin.of.Le
 public import Initialize.Tactic.Attr.Basic
 
 public section

@@ -1,20 +1,4 @@
-import Lemma.Set.EqCeil.of.In_Ioc
-open Set
-
-
-@[path]
-private lemma main
-  [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
-  [FloorRing α]
-  {x : α}
--- given
-  (h : x ∈ Ioc 0 1) :
--- imply
-  ⌈x⌉ = 1 := by
--- proof
-  apply EqCeil.of.In_Ioc
-  simp
-  assumption
-
+import Initialize.Tactic.Attr.Basic
+import Theorem.Rat.EqCeil_1.of.In_Ioc0'1
 
 -- created on 2025-05-04

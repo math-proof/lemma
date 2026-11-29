@@ -6,8 +6,8 @@ public import Theorem.Nat.MulAddEqAddMulS
 public import Theorem.Nat.All.of.All_Nat_induction
 public import Theorem.Nat.Eq0Add
 public import Theorem.Nat.Eq_Add
-public import Theorem.Nat.Mul.eq.AddMul
-public import Lemma.Nat.Mul0.eq.Zero
+public import Lemma.Nat.Mul.eq.AddMul
+public import Lemma.Nat.EqMul__0
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat
@@ -27,7 +27,7 @@ private theorem main
   by
     revert a
     apply All.of.All_Nat_induction
-    · rw [Eq0Add, Mul0.eq.Zero, Eq0Add]
+    · rw [Eq0Add, EqMul__0, Eq0Add]
     intro a ih
     rw [Eq_Add, Mul.eq.AddMul, ih, Mul.eq.AddMul]
     ac_rfl

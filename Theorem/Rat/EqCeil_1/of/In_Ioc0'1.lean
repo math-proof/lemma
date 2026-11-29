@@ -1,13 +1,13 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Set.EqCeil.of.In_Ioc
+open Set
 
 public section
 
-open Set
-
-
-public theorem Rat.EqCeil_1.of.In_Ioc0'1
+@[path]
+private lemma main
   [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
   {x : α}

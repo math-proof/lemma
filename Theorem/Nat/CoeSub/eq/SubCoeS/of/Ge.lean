@@ -5,8 +5,8 @@ public import Initialize.Tactic.Attr.Basic
 public section
 
 
-@[comm]
-public theorem Nat.CoeSub.eq.SubCoeS.of.Ge
+@[path, comm]
+private theorem main
   [AddGroupWithOne Z]
   {a b : ℕ}
 -- given

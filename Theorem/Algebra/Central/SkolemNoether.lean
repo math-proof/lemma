@@ -7,6 +7,8 @@ public import Mathlib.Algebra.Central.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.LinearAlgebra.GeneralLinearGroup.AlgEquiv
 public import Mathlib.LinearAlgebra.Matrix.FiniteDimensional
+public import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+public import Mathlib.RingTheory.TensorProduct.Finite
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 open TensorProduct
 

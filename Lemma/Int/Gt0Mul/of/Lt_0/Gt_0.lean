@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -11,9 +13,10 @@ private lemma main
   (h₀ : x < 0)
   (h₁ : y > 0) :
 -- imply
-  x * y < 0 :=
+  x * y < 0 := by
 -- proof
-  mul_neg_of_neg_of_pos h₀ h₁
+  apply mul_neg_of_neg_of_pos h₀ h₁
 
 
 -- created on 2025-03-23
+-- updated on 2026-11-29

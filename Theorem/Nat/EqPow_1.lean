@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
-public import Theorem.Nat.PowNat.eq.MulPow
-public import Theorem.Nat.Pow_0.eq.One
+public import Lemma.Nat.AppendPow.eq.MulPow
+public import Lemma.Nat.EqPow_01
 public import Lemma.Nat.Eq1Mul
 open Chapter2 hiding Nat
 open Chapter2.Nat
@@ -22,7 +22,7 @@ private theorem main
   m ^ (1:Chapter2.Nat) = m :=
 -- proof
   by
-    rw [← zero_succ, PowNat.eq.MulPow, Pow_0.eq.One, Eq1Mul]
+    rw [← zero_succ, AppendPow.eq.MulPow, EqPow_01, Eq1Mul]
 
 
 -- created on 2026-10-22

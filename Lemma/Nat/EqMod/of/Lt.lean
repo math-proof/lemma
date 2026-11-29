@@ -1,16 +1,18 @@
-import Initialize.Tactic.Attr.Basic
-import Theorem.Nat.EqMod.of.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
-@[comm]
+@[path, comm]
 private lemma main
   {k n : ℕ}
 -- given
   (h : k < n) :
 -- imply
-  k % n = k :=
+  k % n = k := by
 -- proof
-  Nat.mod_eq_of_lt h
+  apply Nat.mod_eq_of_lt h
 
 
 -- created on 2025-06-02
+-- updated on 2026-11-29

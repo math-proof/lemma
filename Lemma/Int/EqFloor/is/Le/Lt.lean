@@ -1,17 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm, mp, mpr]
-private lemma main
-  [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
-  [FloorRing α]
--- given
-  (a : α)
-  (z : ℤ) :
--- imply
-  ⌊a⌋ = z ↔ ↑z ≤ a ∧ a < ↑z + 1 :=
--- proof
-  Int.floor_eq_iff
+import Theorem.Int.EqFloor.is.Le.Lt
 
 
 -- created on 2025-03-20

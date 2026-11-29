@@ -4,8 +4,8 @@ public import Mathlib
 public import Theorem.Nat.LtAddS.is.Lt
 public import Theorem.List.Eq.of.GetElemRange.eq.Some
 public import Theorem.List.GetElemEnumerate.eq.Some.of.GtLength
-public import Theorem.Nat.EqMod.of.Lt
-public import Theorem.Fin.Eq.of.Val
+public import Lemma.Nat.EqMod.of.Lt
+public import Lemma.Fin.Eq.of.Val
 public import Theorem.Nat.EqCast_1'1
 public section
 

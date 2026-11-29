@@ -1,10 +1,12 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Set.Sets
 
 public section
 
-public theorem Set.Lt.of.In_Ioc
+@[path]
+private lemma main
   [Preorder α]
   {a b : α}
 -- given

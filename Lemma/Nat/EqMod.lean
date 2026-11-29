@@ -1,4 +1,4 @@
-import Theorem.Nat.EqMod.of.Lt
+import Lemma.Nat.EqMod.of.Lt
 open Nat
 
 

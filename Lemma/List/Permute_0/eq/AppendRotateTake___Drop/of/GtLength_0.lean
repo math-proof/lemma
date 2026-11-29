@@ -1,4 +1,4 @@
-import Theorem.List.Cons.eq.Append
+import Lemma.List.Cons.eq.Append
 import Theorem.List.AppendAppend.eq.Append_Append
 import Theorem.List.Append.of.Eq
 import Theorem.List.LengthTake.eq.Min_Length

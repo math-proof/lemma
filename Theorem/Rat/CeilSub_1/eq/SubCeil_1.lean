@@ -1,10 +1,12 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Mathlib
+
 public section
 
-
-public theorem Rat.CeilSub_1.eq.SubCeil_1
+@[path]
+private lemma main
   [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
   {x : α}:

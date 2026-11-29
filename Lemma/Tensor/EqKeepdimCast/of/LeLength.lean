@@ -1,4 +1,5 @@
 import Theorem.Data.Tensor.Functions
+import Lemma.List.EqEraseIdx.of.LeLength
 open List
 
 
@@ -9,7 +10,7 @@ private lemma main
   (h : s.length ≤ d)
   (X : Tensor α s) :
 -- imply
-  (cast (congrArg (Tensor α) (Eq_EraseIdx.of.LeLength h)) X).keepdim = X := by
+  (cast (congrArg (Tensor α) (EqEraseIdx.of.LeLength h).symm) X).keepdim = X := by
 -- proof
   simp_all [Tensor.keepdim]
 

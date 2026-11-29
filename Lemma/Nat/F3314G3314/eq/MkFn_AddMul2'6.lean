@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Abbrev.Analysis.Section_3_3.Part2
-import Theorem.Set.EqGetMkFn
+import Lemma.Set.EqMk_fnFunction
 import Theorem.Set.Eq.is.All_Eq
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
@@ -20,7 +20,7 @@ private lemma main
   f_3_3_14 ○ g_3_3_14 = Function.mk_fn (fun x ↦ ((2*(x:ℕ)+6:ℕ):Nat)) :=
 -- proof
   by
-    simp [Eq.is.All_Eq, EqGetMkFn]
+    simp [Eq.is.All_Eq, EqMk_fnFunction]
     intros; ring
 
 

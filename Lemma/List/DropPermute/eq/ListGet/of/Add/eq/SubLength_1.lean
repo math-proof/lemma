@@ -12,7 +12,7 @@ private lemma main
 -- imply
   (s.permute i d).drop (i + d) = [s[i]] := by
 -- proof
-  have h := Eq_Sub.of.EqAdd.left h
+  have h := EqSub.of.EqAdd.left h
   subst h
   rw [EqAdd_Sub.of.Ge (by omega)]
   apply DropPermute.eq.ListGet

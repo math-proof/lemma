@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.Ne.of.Gt
-public import Theorem.Rat.Div.eq.One.of.Ne_0
+public import Lemma.Rat.Div.eq.One.of.Ne_0
 
 public section
 

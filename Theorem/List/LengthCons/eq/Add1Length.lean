@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.LengthCons.eq.AddLength_1
+public import Lemma.List.LengthCons.eq.AddLength_1
 public import Theorem.Nat.Add
 
 public section

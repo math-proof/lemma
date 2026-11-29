@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.EqGetMkFn
+public import Lemma.Set.EqMk_fnFunction
 open Chapter3 hiding Nat Set
 open Chapter3.Function
 open Set
@@ -23,7 +23,7 @@ private theorem main
 -- imply
   (g ○ f) x = g (f x) :=
 -- proof
-  EqGetMkFn
+  EqMk_fnFunction
 
 
 -- created on 2026-10-22

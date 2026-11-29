@@ -1,15 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm]
-private lemma main
-  [SubNegMonoid α]
--- given
-  (a b : α) :
--- imply
-  a - b = a + -b :=
--- proof
-  sub_eq_add_neg a b
+import Theorem.Int.Sub.eq.Add_Neg
 
 
 -- created on 2024-07-01

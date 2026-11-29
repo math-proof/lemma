@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Rat.Div.eq.One.of.Ne_0
+public import Lemma.Rat.Div.eq.One.of.Ne_0
 public import Theorem.Rat.InvDiv.eq.Div
 public import Theorem.Rat.MulDivS.eq.Div.of.Ne_0
 public import Theorem.Hyperreal.EqSt.of.InfinitesimalSub

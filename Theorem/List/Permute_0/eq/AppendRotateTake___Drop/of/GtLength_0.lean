@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.Cons.eq.Append
+public import Lemma.List.Cons.eq.Append
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
 public import Theorem.List.LengthTake.eq.Min_Length

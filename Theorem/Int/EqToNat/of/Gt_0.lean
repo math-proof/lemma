@@ -10,8 +10,8 @@ public section
 open Int Nat
 
 
-@[comm]
-public theorem Int.EqToNat.of.Gt_0
+@[path, comm]
+private theorem main
   {n : ℤ}
 -- given
   (h : n > 0) :

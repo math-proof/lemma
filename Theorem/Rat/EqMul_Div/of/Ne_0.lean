@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Rat.EqMulDiv.of.Ne_0
+public import Lemma.Rat.EqMulDiv.of.Ne_0
 public import Theorem.Nat.Mul
 
 public section

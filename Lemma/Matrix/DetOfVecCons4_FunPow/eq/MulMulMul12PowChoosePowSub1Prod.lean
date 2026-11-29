@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Vandermonde
 import Lemma.Matrix.DetOf.eq.MulPowSProdProd.of.Le
@@ -24,8 +25,10 @@ private lemma main
     ext a j
     refine Fin.cases ?_ (fun a => Fin.cases ?_ (fun a => Fin.cases ?_ (fun a => Fin.cases ?_ (fun a => ?_) a) a) a) a <;>
       simp [Nat.mod_eq_of_lt (show 2 < n + 4 by omega), Nat.mod_eq_of_lt (show 2 < n + 3 by omega)]
-  rw [hM, DetOf.eq.MulPowSProdProd.of.Le (by omega), show n + 4 - 4 = n by omega,
-    show ∏ i ∈ Finset.range 4, (i ! : ℝ) = 12 by norm_num [Finset.prod_range_succ, Nat.factorial]]
+  rw [hM, DetOf.eq.MulPowSProdProd.of.Le (by omega), show n + 4 - 4 = n by omega]
+  rw [Nat.Iio_eq_range]
+  rw [show ∏ i ∈ Finset.range 4, (i ! : ℝ) = 12 by norm_num [Finset.prod_range_succ, Nat.factorial]]
+  simp only [Nat.Iio_eq_range]
   ring
 
 

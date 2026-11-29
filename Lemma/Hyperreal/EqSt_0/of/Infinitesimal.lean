@@ -1,22 +1,5 @@
-import Lemma.Hyperreal.EqSt.of.InfinitesimalSub
-open Hyperreal Int ArchimedeanClass
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.EqSt_0.of.Infinitesimal |
-| mt | Hyperreal.NotInfinitesimal.of.NeSt_0 |
--/
-@[path, mt]
-private lemma main
-  {x : ℝ*}
--- given
-  (h : x → 0) :
--- imply
-  stdPart x = 0 :=
--- proof
-  EqSt.of.InfinitesimalSub (x := x) (r := 0) (by simpa)
+import Theorem.Hyperreal.EqSt_0.of.Infinitesimal
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 
 
 -- created on 2025-12-09

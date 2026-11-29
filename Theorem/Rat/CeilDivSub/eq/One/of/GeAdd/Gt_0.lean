@@ -1,16 +1,16 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Int.LeSub.is.Le_Add
 public import Theorem.Set.CeilDivSub.eq.One.of.In_Ioc0.Gt_0
 public import Theorem.Int.Sub.gt.Zero.is.Gt
 public import Theorem.Set.In_Ioc.is.Lt.Le
+open Set Int
 
 public section
 
-open Set Int
-
-
-public theorem Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
+@[path]
+private lemma main
   [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
   {a b c : α}

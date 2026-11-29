@@ -1,15 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
-  [FloorRing α]
-  {x : α}:
--- imply
-  ⌈x - 1⌉ = ⌈x⌉ - 1 := by
--- proof
-  simp
-
+import Theorem.Rat.CeilSub_1.eq.SubCeil_1
 
 -- created on 2025-05-04

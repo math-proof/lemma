@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.OneToOne.is.All_Eq
-public import Theorem.Set.EqGetMkFn
+public import Lemma.Set.One_to_one.is.All_RightarrowEqS
+public import Lemma.Set.EqMk_fnFunction
 public import Theorem.Set.EqIffP
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
@@ -24,9 +24,9 @@ private theorem main
   (Function.mk_fn (fun (n:Chapter3.Nat) ↦ ((n^2:ℕ):Chapter3.Nat))).one_to_one :=
 -- proof
   by
-    rw [OneToOne.is.All_Eq]
+    rw [One_to_one.is.All_RightarrowEqS]
     intro _ _ h
-    simpa [EqIffP, EqGetMkFn] using h
+    simpa [EqIffP, EqMk_fnFunction] using h
 
 
 -- created on 2026-10-22

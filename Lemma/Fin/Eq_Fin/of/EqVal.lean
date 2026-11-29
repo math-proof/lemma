@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -10,7 +12,8 @@ private lemma main
   a = ⟨b, by simp_all [← h]⟩ := by
 -- proof
   ext
-  assumption
+  apply h
 
 
 -- created on 2025-06-20
+-- updated on 2026-11-29

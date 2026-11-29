@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.Ne_0.of.Lt0Mul
-public import Theorem.Nat.Gt_0.of.Ne_0
+public import Lemma.Nat.Gt_0.of.Ne_0
 
 public section
 

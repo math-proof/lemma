@@ -6,7 +6,7 @@ import Lemma.Nat.AddMul.lt.Mul
 import Lemma.Nat.Gt_0.of.Ne_0
 import Lemma.Nat.Ne_0
 import Lemma.Rat.Div.le.Zero.of.Le_0
-import Lemma.Nat.LeCeil.is.Le
+import Theorem.Nat.LeCeil.is.Le
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.SEq.of.Eq_0.Eq_0
 open Int Nat Rat Vector List Fin Set

@@ -1,5 +1,9 @@
-import Lemma.Rat.Div.le.Zero.of.Le_0.Gt_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Rat.Div.le.Zero.of.Le_0.Gt_0
+public import Mathlib
 open Rat Nat
+public section
 
 
 @[path]
@@ -12,7 +16,8 @@ private lemma main
 -- imply
   x / y ≤ 0 := by
 -- proof
-  obtain hy | hy := Eq.ou.Lt.of.Ge h₁
+  have h := Eq.ou.Lt.of.Ge h₁
+  obtain hy | hy := h
   ·
     aesop
   ·
@@ -20,3 +25,4 @@ private lemma main
 
 
 -- created on 2025-05-05
+-- updated on 2026-11-29

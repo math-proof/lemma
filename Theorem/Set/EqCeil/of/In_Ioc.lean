@@ -1,15 +1,15 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Int.EqCeil.is.Lt.Le
 public import Theorem.Set.Lt.of.In_Ioc
 public import Theorem.Set.Le.of.In_Ioc
+open Set Int
 
 public section
 
-open Set Int
-
-
-public theorem Set.EqCeil.of.In_Ioc
+@[path]
+private lemma main
   [Ring α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
   {z : ℤ}

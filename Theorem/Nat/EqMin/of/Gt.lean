@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.Ge.of.Gt
-public import Theorem.Nat.EqMin.of.Ge
+public import Lemma.Nat.EqMin.of.Ge
 
 public section
 

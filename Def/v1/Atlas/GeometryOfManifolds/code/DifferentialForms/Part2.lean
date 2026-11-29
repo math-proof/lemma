@@ -17,9 +17,6 @@ public import Structure.v1.Atlas.GeometryOfManifolds.code.DifferentialForms
 
 set_option autoImplicit false
 
-attribute [reducible, instance] DifferentialFormSpace.instAddCommGroup
-attribute [reducible, instance] DifferentialFormSpace.instModule
-
 attribute [instance] HasComplexScalars.instComplexModule
 attribute [instance] HasComplexScalars.instScalarTower
 attribute [instance] HasComplexScalars.instSMulCommClass

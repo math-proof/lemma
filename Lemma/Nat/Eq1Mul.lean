@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
-public import Theorem.Nat.Mul1.eq.Add0
+public import Lemma.Nat.Mul1.eq.Add0
 open Chapter2.Nat Nat
 public section
 

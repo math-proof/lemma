@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Ne.of.Lt
+public import Lemma.Nat.Ne.of.Lt
 
 public section
 

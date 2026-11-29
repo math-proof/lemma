@@ -6,7 +6,6 @@ public import Theorem.Lean.Meta.Expr
 
 public section
 
-
 /--
 | attributes | lemma |
 | :---: | :---: |
@@ -15,8 +14,8 @@ public section
 | mp | Nat.Ge.of.NotLt |
 | mp.comm | Nat.Le.of.NotGt |
 -/
-@[comm, mp, mp.comm]
-public theorem Nat.NotLt.is.Ge
+@[path, comm, mp, mp.comm]
+private lemma main
   [LinearOrder α]
   {a b : α} :
 -- imply
@@ -24,16 +23,5 @@ public theorem Nat.NotLt.is.Ge
 -- proof
   not_lt
 
-
-
-public theorem Nat.Ge.of.NotLt
-  [LinearOrder α]
-  {a b : α} (h : ¬a < b) : a ≥ b :=
-  (Nat.NotLt.is.Ge).mp h
-
-public theorem Nat.Le.of.NotGt
-  [LinearOrder α]
-  {a b : α} (h : ¬a > b) : a ≤ b :=
-  le_of_not_gt h
 
 -- created on 2025-04-18

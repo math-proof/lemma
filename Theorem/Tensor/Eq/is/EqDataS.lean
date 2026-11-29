@@ -14,8 +14,8 @@ public section
 | mp | Tensor.EqDataS.of.Eq |
 | mpr | Tensor.Eq.of.EqDataS |
 -/
-@[comm, mp, mpr]
-public theorem Tensor.Eq.is.EqDataS
+@[path, comm, mp, mpr]
+private theorem main
 -- given
   (A B : Tensor α s) :
 -- imply
@@ -24,12 +24,5 @@ public theorem Tensor.Eq.is.EqDataS
   cases A
   cases B
   simp
-
-
-
-public theorem Tensor.Eq.of.EqDataS
-  (A B : Tensor α s) (h : A.data = B.data) :
-  A = B :=
-  (Tensor.Eq.is.EqDataS A B).mpr h
 
 -- created on 2025-05-06

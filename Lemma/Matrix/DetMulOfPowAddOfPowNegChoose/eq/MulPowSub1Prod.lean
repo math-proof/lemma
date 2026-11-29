@@ -1,4 +1,5 @@
 import Mathlib.Algebra.Group.ForwardDiff
+import Mathlib.Order.Interval.Finset.Nat
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.LinearAlgebra.Vandermonde
 import Lemma.Matrix.DetOf_PowAdd.eq.ProdFactorial
@@ -26,7 +27,7 @@ private lemma main
     rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, pow_mul]
     congr 1
     rw [sub_eq_add_neg, add_pow]
-    refine Finset.sum_congr rfl fun h _ => ?_
+    refine Finset.sum_congr (Nat.Iio_eq_range (d + 1)) fun h _ => ?_
     ring
   ·
     intro i j hij

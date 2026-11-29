@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Theorem.Nat.EqMin.of.Le
+import Lemma.Nat.EqMin.of.Le
 import Lemma.Vector.EqGetRange.of.Lt
 import Lemma.Vector.GetTake.eq.Get.of.Lt_Min
 import Lemma.Vector.GetDrop.eq.Get_Add.of.Lt_Sub

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.EqGetMkFn
+public import Lemma.Set.EqMk_fnFunction
 public import Theorem.Set.Eq.is.All_Eq
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
@@ -23,7 +23,7 @@ private theorem main
   f_3_3_10a = f_3_3_10b :=
 -- proof
   by
-    simp_rw [Eq.is.All_Eq, EqGetMkFn]
+    simp_rw [Eq.is.All_Eq, EqMk_fnFunction]
     intros; simp; ring
 
 

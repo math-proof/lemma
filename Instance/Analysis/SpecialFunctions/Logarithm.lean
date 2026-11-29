@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Hyperreal.UFn.of.All_UFn
-public import Theorem.Int.Abs.eq.Max_Neg
+public import Lemma.Int.Abs.eq.Max_Neg
 public import Class.Analysis.SpecialFunctions.logarithm
 public import Instance.Analysis.SpecialFunctions.Exponential
 

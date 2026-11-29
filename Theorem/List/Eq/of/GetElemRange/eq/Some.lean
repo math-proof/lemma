@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.GetElemRange.eq.None.of.Ge
+public import Lemma.List.GetElemRange.eq.None.of.Ge
 public import Theorem.Nat.NotLt.is.Ge
 public import Mathlib
 

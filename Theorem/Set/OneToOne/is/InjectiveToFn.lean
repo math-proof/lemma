@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.OneToOne.is.All_Eq
+public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 open Chapter3 hiding Nat Set
 open Chapter3.Function
 open Set
@@ -22,7 +22,7 @@ private theorem main
   f.one_to_one ↔ Function.Injective f.to_fn :=
 -- proof
   by
-    rw [OneToOne.is.All_Eq, Function.Injective]
+    rw [One_to_one.is.All_RightarrowEqS, Function.Injective]
 
 
 -- created on 2026-10-22

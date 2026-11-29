@@ -1,5 +1,6 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Theorem.Rat.LtDivS.of.Lt.Gt_0
 public import Theorem.Int.GeCeil
@@ -12,13 +13,12 @@ public import Theorem.Int.LtCoeS.is.Lt
 public import Theorem.Int.EqToNat.of.Gt_0
 public import Theorem.List.LengthSlicedIndices.eq.CeilDivSub.of.Gt_0.Le.Lt.Sub.le.Mul
 public import Theorem.Nat.Coe.is.Eq
+open List Int Nat Rat
 
 public section
 
-open List Int Nat Rat
-
-
-public theorem List.LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt
+@[path]
+private lemma main
 -- given
   (h_start : start < stop)
   (h_stop : stop ≤ n)

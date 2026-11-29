@@ -13,8 +13,8 @@ public section
 | mp | Bool.NotEq.of.Ne |
 | mpr | Bool.Ne.of.NotEq |
 -/
-@[comm, mp, mpr]
-public theorem Bool.Ne.is.NotEq
+@[path, comm, mp, mpr]
+private theorem main
   {a b : α} :
 -- imply
   a ≠ b ↔ ¬a = b := by
@@ -23,14 +23,5 @@ public theorem Bool.Ne.is.NotEq
   ·
     intro h h_eq
     contradiction
-
-public theorem Bool.NotEq.of.Ne
-  {a b : α} (h : a ≠ b) : ¬a = b :=
-  (Ne.is.NotEq).mp h
-
-public theorem Bool.Ne.of.NotEq
-  {a b : α} (h : ¬a = b) : a ≠ b :=
-  (Ne.is.NotEq).mpr h
-
 
 -- created on 2025-04-20

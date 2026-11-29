@@ -1,18 +1,5 @@
-import Lemma.Nat.LeAdd_1.of.Lt
-open Nat
-
-
-@[path]
-private lemma main
-  [IntegerRing Z]
-  {x : Z}
--- given
-  (h : x > 0) :
--- imply
-  x ≥ 1 := by
--- proof
-  have := Ge_Add_1.of.Gt h
-  simp_all
+import Initialize.Tactic.Attr.Basic
+import Theorem.Nat.Ge_1.of.Gt_0
 
 
 -- created on 2025-05-24

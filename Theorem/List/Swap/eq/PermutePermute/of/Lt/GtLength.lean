@@ -8,7 +8,7 @@ public import Theorem.List.GetSwap.eq.Ite.of.GtLength.GtLength.Lt
 public import Theorem.List.GetPermute__Neg.eq.Ite.of.GtLength
 public import Theorem.List.GetPermute.eq.Ite.of.GtLength.GtLength
 public import Theorem.Nat.CoeSub.eq.SubCoeS.of.Ge
-public import Theorem.List.GetElem.eq.None.of.LeLength
+public import Lemma.List.GetElem.eq.None.of.LeLength
 
 public section
 

@@ -1,4 +1,4 @@
-import Theorem.Nat.Ne.of.Lt
+import Lemma.Nat.Ne.of.Lt
 import Lemma.Rat.Div.eq.One.of.Ne_0
 open Rat Nat
 

@@ -2,7 +2,7 @@ import Lemma.Tensor.DataExp.eq.ExpData
 import Lemma.Tensor.DataLog.eq.LogData
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqLogExp
-open Vector Tensor
+open Exp Log Vector Tensor
 
 
 @[path]

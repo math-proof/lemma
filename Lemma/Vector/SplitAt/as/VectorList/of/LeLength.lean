@@ -1,4 +1,4 @@
-import Theorem.Fin.Eq_Fin.of.EqVal
+import Lemma.Fin.Eq_Fin.of.EqVal
 import Theorem.List.EqTake.of.LeLength
 import Theorem.List.Drop.eq.Nil.of.LeLength
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop

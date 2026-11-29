@@ -1,4 +1,5 @@
 import Lemma.Tensor.XEq.is.XEqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.XEq.of.Eq
 open Tensor
 

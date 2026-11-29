@@ -1,7 +1,7 @@
-import Theorem.List.EqAppendTake__Drop
+import Lemma.List.EqAppendTake__Drop
 import Lemma.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
 import Theorem.List.LengthTake.eq.Min_Length
-import Theorem.Nat.EqMin.of.Le
+import Lemma.Nat.EqMin.of.Le
 import Lemma.List.EqInsertIdx.of.LtLength
 import Lemma.List.EqTake.of.LeLength
 import Lemma.List.Drop.eq.Nil.of.LeLength

@@ -1,7 +1,7 @@
 module
 public import Class.v1.Atlas.GeometryOfManifolds.code.TangentBundleDFS
 public import Def.v1.Atlas.GeometryOfManifolds.code.TwoDimDFS.Part3
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.TwoDimDFS
+public import Lemma.MvPolynomial.Pderiv_Pderiv.eq.Pderiv_Pderiv
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AlmostComplexManifolds
 public import Structure.v1.Atlas.GeometryOfManifolds.code.AlmostComplexManifolds.Part4
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.Symp2TangentSpaces

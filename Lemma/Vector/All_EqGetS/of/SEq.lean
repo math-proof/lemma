@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Fun
 import Theorem.Logic.SEq
 import Instance.Data.Vector.Vector
 
@@ -16,5 +17,20 @@ private lemma main
   subst h_n
   simp [HEq.eq h]
 
+@[path]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin m → α}
+-- given
+  (h : a ≃ b) :
+-- imply
+  ∀ i : Fin n, a[i] = b[Fin.cast h.left i] := by
+-- proof
+  let ⟨h_n, h⟩ := h
+  intro i
+  subst h_n
+  simp [HEq.eq h]
+
 
 -- created on 2025-07-24
+-- updated on 2026-11-29

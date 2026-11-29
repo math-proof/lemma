@@ -50,7 +50,7 @@ private lemma main
     .
       simpa
     .
-      apply Gt_0.of.GtInv_0
+      apply (GtInv_0.is.Gt_0).mp
       apply Gt.of.Gt.Gt h
       simpa
     .

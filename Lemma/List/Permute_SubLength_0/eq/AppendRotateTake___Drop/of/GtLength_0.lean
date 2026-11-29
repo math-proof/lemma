@@ -1,14 +1,14 @@
-import Theorem.List.Cons.eq.Append
+import Lemma.List.Cons.eq.Append
 import Theorem.List.AppendAppend.eq.Append_Append
 import Theorem.List.Append.of.Eq
 import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
 import Theorem.List.EqPermute
 import Lemma.Int.NegSucc.eq.NegAdd_1
 import Theorem.Nat.AddAdd.eq.Add_Add
-import Theorem.Nat.EqMin.of.Le
+import Lemma.Nat.EqMin.of.Le
 import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 import Lemma.List.LengthDrop.eq.SubLength
-import Theorem.Nat.EqSub_Sub.of.Ge
+import Lemma.Nat.EqSub_Sub.of.Ge
 import Lemma.Nat.SubSub
 import Theorem.Nat.EqMin.of.Gt
 import Theorem.Nat.Sub.eq.Zero.of.Lt

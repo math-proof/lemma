@@ -1,6 +1,7 @@
 import Lemma.Hyperreal.Any_IsSt.is.NotInfinite
 import Def.Data.Tensor.Prod
 import Theorem.Analysis.Real.Relational
+import Instance.Data.Tensor.Defs.Part3
 import Def.Data.Tensor.Defs.Part4
 open Hyperreal
 

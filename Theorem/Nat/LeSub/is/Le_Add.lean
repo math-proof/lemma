@@ -18,8 +18,8 @@ public section
 | mpr.comm | Nat.Ge_Sub.of.GeAdd |
 | comm.is | Nat.Ge_Sub.is.GeAdd |
 -/
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is]
-public theorem Nat.LeSub.is.Le_Add
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
+private theorem main
 -- given
   (a b c : ℕ) :
 -- imply
@@ -28,26 +28,14 @@ public theorem Nat.LeSub.is.Le_Add
   Nat.sub_le_iff_le_add
 
 
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is]
-public theorem Nat.LeSub.is.Le_Add.left
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
+private theorem left
 -- given
   (a b c : ℕ) :
 -- imply
   c - a ≤ b ↔ c ≤ a + b :=
 -- proof
   Nat.sub_le_iff_le_add'
-
-
-
-public theorem Nat.GeAdd.of.Ge_Sub
-  {a b c : ℕ} (h : c ≥ a - b) : c + b ≥ a :=
-  (Nat.LeSub.is.Le_Add c b a).mp h
-
-public theorem Nat.LeSub.of.Le_Add
-  {a b c : ℕ}
-  (h : c ≤ a + b) :
-  c - b ≤ a :=
-  (Nat.LeSub.is.Le_Add a b c).mpr h
 
 
 -- created on 2024-11-27

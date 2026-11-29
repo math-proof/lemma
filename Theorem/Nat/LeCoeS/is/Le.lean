@@ -18,8 +18,8 @@ public section
 | mpr.comm | Nat.GeCoeS.of.Ge |
 | comm.is | Nat.GeCoeS.is.Ge |
 -/
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is]
-public theorem Nat.LeCoeS.is.Le
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
+private theorem main
   [AddMonoidWithOne R] [PartialOrder R] [AddLeftMono R] [ZeroLEOneClass R]
   [CharZero R]
 -- given
@@ -29,20 +29,6 @@ public theorem Nat.LeCoeS.is.Le
 -- proof
   Nat.cast_le
 
-
-
-public theorem Nat.GeCoeS.of.Ge
-  [AddMonoidWithOne R] [PartialOrder R] [AddLeftMono R] [ZeroLEOneClass R]
-  [CharZero R]
-  {a b : ℕ} (h : a ≥ b) : (a : R) ≥ (b : R) :=
-  (Nat.LeCoeS.is.Le b a).mpr h
-
-
-public theorem Nat.LeCoeS.of.Le
-  [AddMonoidWithOne R] [PartialOrder R] [AddLeftMono R] [ZeroLEOneClass R]
-  [CharZero R]
-  {a b : ℕ} (h : a ≤ b) : (a : R) ≤ (b : R) :=
-  (Nat.LeCoeS.is.Le a b).mpr h
 
 -- created on 2025-03-29
 -- updated on 2026-10-26

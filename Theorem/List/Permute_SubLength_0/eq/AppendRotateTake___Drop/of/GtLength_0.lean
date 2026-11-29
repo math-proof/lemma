@@ -1,16 +1,16 @@
 module
 
-public import Theorem.List.Cons.eq.Append
+public import Lemma.List.Cons.eq.Append
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
 public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Theorem.List.EqPermute
 public import Theorem.Int.NegSucc.eq.NegAdd_1
 public import Theorem.Nat.AddAdd.eq.Add_Add
-public import Theorem.Nat.EqMin.of.Le
+public import Lemma.Nat.EqMin.of.Le
 public import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 public import Theorem.List.LengthDrop.eq.SubLength
-public import Theorem.Nat.EqSub_Sub.of.Ge
+public import Lemma.Nat.EqSub_Sub.of.Ge
 public import Lemma.Nat.SubSub
 public import Theorem.Nat.EqMin.of.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt

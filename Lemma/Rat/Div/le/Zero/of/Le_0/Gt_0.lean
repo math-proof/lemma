@@ -1,7 +1,10 @@
-import Lemma.Nat.Le.is.Lt.ou.Eq
-import Lemma.Nat.Le.of.Lt
-import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.Le.is.Lt.ou.Eq
+public import Theorem.Nat.Le.of.Lt
+public import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
 open Nat Rat
+public section
 
 
 @[path]
@@ -14,7 +17,8 @@ private lemma main
 -- imply
   x / y ≤ 0 := by
 -- proof
-  obtain hx | hx := Lt.ou.Eq.of.Le h₀
+  have h := Lt.ou.Eq.of.Le h₀
+  obtain hx | hx := h
   ·
     apply Le.of.Lt
     apply Gt0Div.of.Lt_0.Gt_0 hx h₁
@@ -23,3 +27,4 @@ private lemma main
 
 
 -- created on 2025-05-05
+-- updated on 2026-11-29

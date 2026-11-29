@@ -1,10 +1,12 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Mathlib
+
 public section
 
-
-public theorem Nat.Le.of.Sub.eq.Zero
+@[path]
+private lemma main
   {x y : ℕ}
 -- given
   (h : x - y = 0) :

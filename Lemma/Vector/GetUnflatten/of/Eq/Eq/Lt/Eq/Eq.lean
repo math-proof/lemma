@@ -1,7 +1,7 @@
 import Lemma.Vector.EqGetMapRange.of.Lt
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
-import Theorem.Nat.EqMin.of.Le
+import Lemma.Nat.EqMin.of.Le
 import Theorem.Nat.Le_SubMulS.of.Lt
 open Vector Bool Nat
 

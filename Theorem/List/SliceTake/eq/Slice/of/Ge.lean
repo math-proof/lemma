@@ -2,7 +2,7 @@ module
 
 public import Theorem.List.Slice.eq.Nil.of.Ge
 public import Theorem.Nat.Gt.of.Ge.Gt
-public import Theorem.List.EqAppendTake__Drop
+public import Lemma.List.EqAppendTake__Drop
 public import Theorem.Bool.UFn.of.Eq
 public import Theorem.List.DropAppend.eq.AppendDrop.of.GeLength
 public import Theorem.Bool.NotAnd.is.OrNotS

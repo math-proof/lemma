@@ -3,14 +3,12 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.MulAdd.eq.AddMulS
+open Nat
 
 public section
 
-open Nat
-
-
-@[comm]
-public theorem Nat.AddMul.eq.MulAdd_1
+@[path, comm]
+private lemma main
   [Semiring α]
   {k d : α} :
 -- imply
@@ -18,12 +16,5 @@ public theorem Nat.AddMul.eq.MulAdd_1
 -- proof
   simp [MulAdd.eq.AddMulS]
 
-
-
-public theorem Nat.MulAdd_1.eq.AddMul
-  [Semiring α]
-  {k d : α} :
-  (k + 1) * d = k * d + d :=
-  (Nat.AddMul.eq.MulAdd_1).symm
 
 -- created on 2025-03-30

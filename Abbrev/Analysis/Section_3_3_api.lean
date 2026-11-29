@@ -3,11 +3,11 @@ public import Abbrev.Analysis.Section_3_3_fn
 public import Abbrev.Analysis.Section_3_3_inv
 public import Lemma.Set.EqToFn
 public import Theorem.Set.EqIffP
-public import Theorem.Set.EqGetMkFn
+public import Lemma.Set.EqMk_fnFunction
 public import Theorem.Nat.P333a.Unique
 public import Theorem.Nat.Eq_F333a.is.Eq_Add_1
 public import Theorem.Nat.F333aNat.eq.Add_1
-public import Theorem.Nat.F333a4.eq.Five
+public import Lemma.Nat.Eq_5
 public import Theorem.Nat.F333a_AddMul2'3.eq.AddMul2'4
 public import Theorem.Nat.NotP333b.Unique
 public import Theorem.Set.P333c.Unique
@@ -16,7 +16,7 @@ public import Theorem.Nat.EqF333c_CoeNonzeroAdd_1
 public import Theorem.Nat.F333c_CoeNonzero4.eq.Three
 public import Theorem.Nat.F333c_CoeNonzeroAddMul2'3.eq.AddMul2'2
 public import Theorem.Nat.P335.Unique
-public import Theorem.Nat.F335.eq.Seven
+public import Lemma.Nat.Eq_7
 public import Theorem.Set.Eq.is.All_Eq
 public import Theorem.Nat.F3310a.eq.F3310b
 public import Theorem.Set.Eq
@@ -24,7 +24,7 @@ public import Theorem.Set.ToFn.eq.ToFnToFn
 public import Theorem.Nat.G3314F3314.eq.MkFn_AddMul2'3
 public import Theorem.Nat.F3314G3314.eq.MkFn_AddMul2'6
 public import Theorem.Set.Eq_SetTheory_Set_comp_assoc
-public import Theorem.Set.OneToOne.is.All_Eq
+public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 public import Theorem.Set.OneToOne.is.InjectiveToFn
 public import Theorem.Nat.OneToOneMkFn_Square
 public import Theorem.Set.Any_And_Eq.of.NotOneToOne
@@ -55,7 +55,7 @@ abbrev Function.eval {X Y: Set} (f: Function X Y) (x: X) (y: Y) : y = f x ↔ f.
 
 @[simp]
 abbrev Function.eval_of {X Y: Set} (f: X → Y) (x:X) : (Function.mk_fn f) x = f x  :=
-  _root_.Set.EqGetMkFn (X := X) (Y := Y) (f := f) (x := x)
+  _root_.Set.EqMk_fnFunction (X := X) (Y := Y) (f := f) (x := x)
 
 abbrev SetTheory.Set.P_3_3_3a_existsUnique (x: Nat) : ∃! y: Nat, P_3_3_3a x y  :=
   _root_.Nat.P333a.Unique (x := x)
@@ -67,7 +67,7 @@ abbrev SetTheory.Set.f_3_3_3a_eval' (n: ℕ) : f_3_3_3a (n:Nat) = (n+1:ℕ)  :=
   _root_.Nat.F333aNat.eq.Add_1 (n := n)
 
 abbrev SetTheory.Set.f_3_3_3a_eval'' : f_3_3_3a 4 = 5  :=
-  _root_.Nat.F333a4.eq.Five
+  _root_.Nat.Eq_5
 
 abbrev SetTheory.Set.f_3_3_3a_eval''' (n:ℕ) : f_3_3_3a (2*n+3: ℕ) = (2*n+4:ℕ)  :=
   _root_.Nat.F333a_AddMul2'3.eq.AddMul2'4 (n := n)
@@ -97,7 +97,7 @@ abbrev SetTheory.Set.P_3_3_5_existsUnique (x: Nat) : ∃! y: Nat, P_3_3_5 x y  :
   _root_.Nat.P335.Unique (x := x)
 
 abbrev SetTheory.Set.f_3_3_5_eval (x: Nat) : f_3_3_5 x = 7  :=
-  _root_.Nat.F335.eq.Seven (x := x)
+  _root_.Nat.Eq_7 (x := x)
 
 abbrev Function.eq_iff {X Y: Set} (f g: Function X Y) : f = g ↔ ∀ x: X, f x = g x  :=
   _root_.Set.Eq.is.All_Eq (X := X) (Y := Y) (f := f) (g := g)
@@ -128,7 +128,7 @@ abbrev SetTheory.Set.comp_assoc {W X Y Z: Set} (h: Function Y Z) (g: Function X 
 
 abbrev Function.one_to_one_iff {X Y: Set} (f: Function X Y) :
     f.one_to_one ↔ ∀ x x': X, f x = f x' → x = x'  :=
-  _root_.Set.OneToOne.is.All_Eq (X := X) (Y := Y) (f := f)
+  _root_.Set.One_to_one.is.All_RightarrowEqS (X := X) (Y := Y) (f := f)
 
 abbrev Function.one_to_one_iff' {X Y: Set} (f: Function X Y) :
     f.one_to_one ↔ Function.Injective f.to_fn  :=

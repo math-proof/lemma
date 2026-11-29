@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Rat.Div.eq.One.of.Ne_0
+public import Lemma.Rat.Div.eq.One.of.Ne_0
 public import Theorem.Rat.InvDiv.eq.Div
 public import Theorem.Rat.MulDivS.eq.Div.of.Ne_0
 public import Theorem.Hyperreal.EqSt.of.InfinitesimalSub
@@ -11,6 +11,8 @@ public import Theorem.Hyperreal.Infinitesimal0
 public import Theorem.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
 public import Theorem.Nat.NotLt.is.Ge
 public import Abbrev.Analysis.Real.Relational
+import Lemma.Hyperreal.NotInfinite.of.NeSt_0
+import Lemma.Hyperreal.NotInfinitesimalSubDiv.of.NotInfinitesimal.Infinitesimal
 @[expose] public section
 
 open Hyperreal Rat Nat Int

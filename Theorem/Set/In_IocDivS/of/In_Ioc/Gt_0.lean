@@ -1,15 +1,15 @@
 module
 
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Set.Sets
 public import Theorem.Rat.LtDivS.of.Lt.Gt_0
 public import Theorem.Rat.LeDivS.of.Le.Gt_0
+open Rat
 
 public section
 
-open Rat
-
-
-public theorem Set.In_IocDivS.of.In_Ioc.Gt_0
+@[path]
+private lemma main
   [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   {x a b d : α}
 -- given

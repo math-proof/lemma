@@ -1,7 +1,7 @@
 import Lemma.Real.EqLogExp
 import Lemma.Vector.GetExp.eq.ExpGet
 import Lemma.Vector.GetLog.eq.LogGet
-open Real Vector
+open Exp Log Vector
 
 
 @[path]
@@ -15,7 +15,7 @@ private lemma main
   ext i
   rw [GetLog.eq.LogGet.fin]
   rw [GetExp.eq.ExpGet.fin]
-  apply EqLogExp
+  apply Real.EqLogExp
 
 
 -- created on 2025-12-04

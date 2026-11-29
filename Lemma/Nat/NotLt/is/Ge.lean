@@ -1,23 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.Lean.Meta.Expr
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.NotLt.is.Ge |
-| comm | Nat.Ge.is.NotLt |
-| mp | Nat.Ge.of.NotLt |
-| mp.comm | Nat.Le.of.NotGt |
--/
-@[path, comm, mp, mp.comm]
-private lemma main
-  [LinearOrder α]
-  {a b : α} :
--- imply
-  ¬a < b ↔ a ≥ b :=
--- proof
-  not_lt
-
+import Theorem.Nat.NotLt.is.Ge
 
 -- created on 2025-04-18

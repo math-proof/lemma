@@ -1,18 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.Lean.Meta.Expr
-
-
-@[path, comm 1]
-private lemma main
-  {x y : ℕ}
--- given
-  (h : x ≤ y)
-  (z : ℕ) :
--- imply
-  x - z ≤ y - z :=
--- proof
-  Nat.sub_le_sub_right h z
-
+import Theorem.Nat.LeSubS.of.Le
 
 -- created on 2024-07-01
 -- updated on 2026-10-26

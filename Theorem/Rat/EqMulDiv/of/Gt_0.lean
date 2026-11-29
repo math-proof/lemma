@@ -1,6 +1,7 @@
 module
 
-public import Theorem.Rat.EqMulDiv.of.Ne_0
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Rat.EqMulDiv.of.Ne_0
 public import Theorem.Nat.Ne.of.Gt
 
 public section
@@ -8,7 +9,8 @@ public section
 open Nat Rat
 
 
-public theorem Rat.EqMulDiv.of.Gt_0
+@[path]
+private theorem main
   [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   {b : α}
 -- given

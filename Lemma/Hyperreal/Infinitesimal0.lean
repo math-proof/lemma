@@ -1,14 +1,4 @@
-import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
-open Hyperreal
-
-
-@[path]
-private lemma main :
--- imply
-  (0 : ℝ*) → 0 := by
--- proof
-  apply Infinitesimal.of.All_LtAbs
-  simp
+import Theorem.Hyperreal.Infinitesimal0
 
 
 -- created on 2025-12-09

@@ -14,8 +14,9 @@ private lemma left
 -- imply
   b → 0 := by
 -- proof
-  apply Infinitesimal.of.Infinitesimal.NotInfinitesimalDiv h
-  apply NotInfinitesimal.of.NeSt_0 h_st
+  by_contra h_b
+  exact (NotInfinitesimal.of.NeSt_0 h_st)
+    (InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h h_b)
 
 
 @[path, mt]
