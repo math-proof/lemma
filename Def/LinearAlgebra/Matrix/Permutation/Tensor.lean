@@ -17,7 +17,8 @@ Determinant: `k`.
 -/
 def MulMatrix [Ring α] [CharZero α] (n i₀ : ℕ) (k : α) : Tensor α [n, n] :=
   [i < n] [j < n]
-    (1 + (k - 1) * KroneckerDelta (i : ℕ) i₀) * KroneckerDelta i j
+    ((KroneckerDelta i j : Nat) : Tensor α []) *
+      (1 + (k - 1) * (KroneckerDelta (i : ℕ) i₀ : α))
 
 
 /--
@@ -28,12 +29,12 @@ multiply the `i₀`-th row by `k` and add it to the `j₀`-th row
 -/
 def AddMatrix [Ring α] [CharZero α] (n i₀ j₀ : ℕ) (k : α := 1) : Tensor α [n, n] :=
   [i < n] [j < n]
-    if i₀ = j₀ then
-      KroneckerDelta j i
+    (if i₀ = j₀ then
+      ((KroneckerDelta j i : Nat) : Tensor α [])
     else if (i : ℕ) = j₀ then
       if (j : ℕ) = i₀ then
-        k
+        (1 : Tensor α []) * k
       else
-        KroneckerDelta (j : ℕ) j₀
+        ((KroneckerDelta (j : ℕ) j₀ : Nat) : Tensor α [])
     else
-      KroneckerDelta j i
+      ((KroneckerDelta j i : Nat) : Tensor α []))

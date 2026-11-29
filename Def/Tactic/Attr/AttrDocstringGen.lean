@@ -1,6 +1,7 @@
 module
 public import Lean
 public import Initialize.Tactic.Attr.Basic
+public import Def.Tactic.Attr.Basic.Part2
 public import Def.Data.String.String.Part2
 public import Def.Lean.Name
 open String Lean
@@ -312,11 +313,12 @@ def formatAttrLabel (attr : String) : String :=
 
 def docstringFor (relPath : String) (attrs : List String) : IO String := do
   let tokens := tokensFromRelPath relPath
+  let pathModule := moduleName tokens
   let customAttrs := attrs.filter (· != "path") |>.filter isCustomAttr
   let rows ← ("path" :: customAttrs).mapM fun attr => do
     let label := formatAttrLabel attr
     let name ← attrLemmaNameIO relPath tokens attr
-    pure s!"| {label} | {escapeMd name} |"
+    pure s!"| {label} | [{escapeMd name}](?lemma={pathModule}) |"
   return "/--\n| attributes | lemma |\n| :---: | :---: |\n" ++ String.intercalate "\n" rows ++ "\n-/"
 
 def main (args : List String) : IO Unit := do

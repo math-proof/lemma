@@ -108,6 +108,12 @@ instance : HAppend (Tensor α (b_z ++ m :: s)) (Tensor α (b_z ++ n :: s)) (Tens
 instance [LE α] : LE (Tensor α s) where
   le A B := A.data ≤ B.data
 
+instance [LE α] : LE (NDArray α s) where
+  le A B := A.data ≤ B.data
+
 instance [LT α] : LT (Tensor α s) where
+  lt A B := A.data < B.data
+
+instance [LT α] : LT (NDArray α s) where
   lt A B := A.data < B.data
 

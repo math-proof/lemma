@@ -45,7 +45,7 @@ private lemma score_coe
     ↑((∑ a : Fin d_z, q[a] * k[a]) / √(d_z : ℝ)) := by
 -- proof
   have hmul (a : Fin d_z) : (q[a] : ℝ*) * (k[a] : ℝ*) = ↑(q[a] * k[a]) :=
-    (Hyperreal.coeRingHom.map_mul (q[a]) (k[a])).symm
+    (Hyperreal.coeRingHom.map_mul q[a] k[a]).symm
   have hsum :
     (∑ a : Fin d_z, (q[a] : ℝ*) * (k[a] : ℝ*)) = ↑(∑ a : Fin d_z, q[a] * k[a]) := by
     simp_rw [hmul]
@@ -122,19 +122,19 @@ private lemma sum_window
   ∑ j : Fin (n + 1), F[j] =
     ∑ t : Fin (w + 1),
       F[start + (t : ℕ)]'
-        window_bound hs (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) hw) t.isLt) := by
+        (window_bound hs (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) hw) t.isLt)) := by
 -- proof
   suffices hraw :
     ∑ j : Fin (n + 1), F[j] =
       ∑ t : Fin (n - start + 1),
-        F[start + (t : ℕ)]'window_bound hs t.isLt by
+        F[start + (t : ℕ)]'(window_bound hs t.isLt) by
     exact hraw.trans (Fintype.sum_equiv (finCongr (by rw [hw]))
-      (fun t => F[start + (t : ℕ)]'window_bound hs t.isLt)
+      (fun t => F[start + (t : ℕ)]'(window_bound hs t.isLt))
       (fun t => F[start + (t : ℕ)]'
-        window_bound hs (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) hw) t.isLt))
+        (window_bound hs (Eq.mp (congrArg (fun x => (t : ℕ) < x + 1) hw) t.isLt)))
       (fun t => by simp))
   let s : Set (Fin (n + 1)) := {j | start ≤ (j : ℕ)}
-  have hsum : ∑ j, F[j] = ∑ j : s, F[(↑j : ℕ)]'j.1.isLt :=
+  have hsum : ∑ j : Fin (n + 1), F[j] = ∑ j : s, F[(↑j : ℕ)]'j.1.isLt :=
     Finset.sum_congr_set s F (fun j => F[(↑j : ℕ)]'j.1.isLt) (fun _ _ => rfl)
       (fun j hj => h0 j (Nat.lt_of_not_le (by simpa [s] using hj)))
   let e : Fin (n - start + 1) ≃ s :=
@@ -151,7 +151,7 @@ private lemma sum_window
         ext
         exact Nat.add_sub_of_le j.2 }
   have hcomp : ∑ j : s, F[(↑j : ℕ)]'j.1.isLt =
-      ∑ t, F[(↑(e t) : ℕ)]'(e t).1.isLt :=
+      ∑ t : Fin (n - start + 1), F[(↑(e t) : ℕ)]'(e t).1.isLt :=
     (Equiv.sum_comp e (fun j => F[(↑j : ℕ)]'j.1.isLt)).symm
   rw [hsum, hcomp]
   refine Finset.sum_congr rfl fun t _ => ?_
@@ -237,7 +237,10 @@ private lemma main
           (((𝟙[k, k] : ℝ* ^ [k, k]).band_part (l - 1) 0) i j - 1) * ∞ := by
       simp only [S, Matrix.add_apply, Matrix.div_apply, Matrix.mul_scalar_apply,
         Matrix.sub_scalar_apply]
-      rw [hdot j, score_coe (fun b => Q[(i : ℕ)][b]) (fun b => K[(j : ℕ)][b])]
+      rw [hdot j]
+      refine congrArg
+        (fun x => x + (((𝟙[k, k] : ℝ* ^ [k, k]).band_part (l - 1) 0) i j - 1) * ∞) ?_
+      exact score_coe (fun b => Q[(i : ℕ)][b]) (fun b => K[(j : ℕ)][b])
     have hexp (j : Fin k) : Exp.exp (S i j) ≈ ↑(e (i : ℕ) (j : ℕ)) := by
       rw [hS j, mask_eq l i j, hcast i, hcast j]
       have hk :
@@ -407,7 +410,7 @@ private lemma main
         omega
     let F (j : Fin (n + 1)) : ℝ* :=
       ↑(e (i : ℕ) (j : ℕ)) / ↑(D (n + 1) i) * (V[(j : ℕ)][a] : ℝ*)
-    have hF0 (j : Fin (n + 1)) (hj : (j : ℕ) < n + 1 - l) : F j = 0 := by
+    have hF0 (j : Fin (n + 1)) (hj : (j : ℕ) < n + 1 - l) : F[j]'j.isLt = 0 := by
       have hkf : keep (n : ℤ) (j : ℤ) = false := by
         cases hkj : keep (n : ℤ) (j : ℤ)
         ·
@@ -429,7 +432,10 @@ private lemma main
             have := (hkeep_iff j).mp hkj
             omega
         simp [e, hkf]
-      have hsume := sum_window (F := fun j => e n (j : ℕ)) hs hw h0e
+      have hsume : ∑ j : Fin (n + 1), e n (j : ℕ) =
+          ∑ t : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + 1),
+            e n (n + 1 - l + (t : ℕ)) :=
+        sum_window (F := fun j => e n (j : ℕ)) hs hw h0e
       rw [hsume]
       have hdim :
         ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + 1) =
@@ -545,7 +551,7 @@ private lemma main
       simp only [F]
       rw [hewin t, hsm t, hexpScore t, hsumScore]
     refine (attn_ok (n + 1) i a).trans (XEq.of.Eq (Eq.trans ?_ hblock.symm))
-    have hsumI : ideal (n + 1) i a = ∑ j, F j := by
+    have hsumI : ideal (n + 1) i a = ∑ j : Fin (n + 1), F[j] := by
       simp [ideal, F]
     rw [hsumI, hsumF]
     have hdim :
@@ -564,4 +570,4 @@ private lemma main
 
 
 -- created on 2024-02-28
--- updated on 2026-11-08
+-- updated on 2026-11-29

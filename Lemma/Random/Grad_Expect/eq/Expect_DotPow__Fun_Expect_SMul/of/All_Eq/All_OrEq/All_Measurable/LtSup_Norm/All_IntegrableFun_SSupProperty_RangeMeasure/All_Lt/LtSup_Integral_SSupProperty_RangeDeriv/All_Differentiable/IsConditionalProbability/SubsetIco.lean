@@ -21,7 +21,7 @@ import Instance.Data.Nat.Fun
 open scoped ENNReal.ToRealCoe
 open Finset (range)
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random Measure Real IsPolicyTrajectory
-set_option maxHeartbeats 4000000
+set_option maxHeartbeats 999999
 
 
 private lemma smul_fderiv_log
@@ -1382,4 +1382,4 @@ private lemma main
 
 
 -- created on 2026-11-11
--- updated on 2026-11-23
+-- updated on 2026-11-29

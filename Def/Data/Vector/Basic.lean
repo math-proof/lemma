@@ -135,6 +135,11 @@ def Function.array_slice {k : ℕ} {α : Type*} (L : Fin k → α) (start : ℕ)
     Fin (min step (k - start)) → α :=
   fun i => L ⟨start + i, by omega⟩
 
+/-- The function view of `List.Vector.flatten`: read `Fin (m * n)` through
+`finProdFinEquiv` as a pair in `Fin m × Fin n` and apply the curried function. -/
+def Function.flatten {m n : ℕ} {α : Type*} (v : Fin m → Fin n → α) : Fin (m * n) → α :=
+  fun i => v (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
+
 
 namespace Slice
 

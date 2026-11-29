@@ -174,6 +174,9 @@ def lemma_names_from_docstring(doc: str) -> list[str]:
         if not match:
             continue
         name = match.group(1).strip().replace("\\_", "_")
+        link = re.fullmatch(r"\[([^\]]+)\]\(\?lemma=[^)]*\)", name)
+        if link:
+            name = link.group(1)
         if name:
             names.append(name)
     return names
