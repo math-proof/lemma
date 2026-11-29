@@ -8,10 +8,9 @@ open Hyperreal Int ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.EqSt_0.of.Infinitesimal |
-| mt | Hyperreal.NotInfinitesimal.of.NeSt_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.EqSt_0.of.Infinitesimal)
+- [mt](?lemma=Hyperreal.EqSt_0.of.Infinitesimal)
 -/
 @[mt]
 public theorem Hyperreal.EqSt_0.of.Infinitesimal

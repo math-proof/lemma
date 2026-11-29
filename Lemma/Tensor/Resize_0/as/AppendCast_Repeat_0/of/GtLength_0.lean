@@ -20,10 +20,9 @@ open Bool List Nat Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Resize_0.as.AppendCast_Repeat_0.of.GtLength_0 |
-| cast | Tensor.Resize_0.eq.Cast_AppendCast_Repeat_0.of.GtLength_0 |
+attribute generated:
+- [path](?lemma=Tensor.Resize_0.as.AppendCast_Repeat_0.of.GtLength_0)
+- [cast](?lemma=Tensor.Resize_0.as.AppendCast_Repeat_0.of.GtLength_0)
 -/
 @[path, cast]
 private lemma main

@@ -5,12 +5,11 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In.is.In_Inter.ou.In_SDiff |
-| comm | Set.In_Inter.ou.In_SDiff.is.In |
-| mp | Set.In_Inter.ou.In_SDiff.of.In |
-| mpr | Set.In.of.In_Inter.ou.In_SDiff |
+attribute generated:
+- [path](?lemma=Set.In.is.In_Inter.ou.In_SDiff)
+- [comm](?lemma=Set.In.is.In_Inter.ou.In_SDiff)
+- [mp](?lemma=Set.In.is.In_Inter.ou.In_SDiff)
+- [mpr](?lemma=Set.In.is.In_Inter.ou.In_SDiff)
 -/
 @[path, comm, mp, mpr]
 private lemma main

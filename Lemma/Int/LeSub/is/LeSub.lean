@@ -4,12 +4,11 @@ open Int Nat Matrix
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeSub.is.LeSub |
-| mp | Int.LeSub.of.LeSub |
-| mp.comm | Int.Ge_Sub.of.Ge_Sub |
-| comm.is | Int.Ge_Sub.is.Ge_Sub |
+attribute generated:
+- [path](?lemma=Int.LeSub.is.LeSub)
+- [mp](?lemma=Int.LeSub.is.LeSub)
+- [mp.comm](?lemma=Int.LeSub.is.LeSub)
+- [comm.is](?lemma=Int.LeSub.is.LeSub)
 -/
 @[path, mp, mp.comm, comm.is]
 private lemma main

@@ -3,10 +3,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapTril.eq.TrilMap.of.EqUFn0'0 |
-| comm | Tensor.TrilMap.eq.MapTril.of.EqUFn0'0 |
+attribute generated:
+- [path](?lemma=Tensor.MapTril.eq.TrilMap.of.EqUFn0'0)
+- [comm](?lemma=Tensor.MapTril.eq.TrilMap.of.EqUFn0'0)
 -/
 @[path, comm]
 private lemma main

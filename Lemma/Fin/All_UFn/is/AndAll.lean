@@ -3,12 +3,11 @@ import Syntax.Logic.Quantifier.Part4
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Fin.All_UFn.is.AndAll |
-| comm | Fin.AndAll.is.All_UFn |
-| mp | Fin.AndAll.of.All_UFn |
-| mpr | Fin.All_UFn.of.AndAll |
+attribute generated:
+- [path](?lemma=Fin.All_UFn.is.AndAll)
+- [comm](?lemma=Fin.All_UFn.is.AndAll)
+- [mp](?lemma=Fin.All_UFn.is.AndAll)
+- [mpr](?lemma=Fin.All_UFn.is.AndAll)
 -/
 @[path, comm, mp, mpr]
 private lemma main

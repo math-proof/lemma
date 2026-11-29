@@ -2,15 +2,14 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LtSubS.is.Lt |
-| comm | Int.Lt.is.LtSubS |
-| mp   | Int.Lt.of.LtSubS |
-| mpr  | Int.LtSubS.of.Lt |
-| mp.comm | Int.Gt.of.GtSubS |
-| mpr.comm | Int.GtSubS.of.Gt |
-| comm.is | Int.GtSubS.is.Gt |
+attribute generated:
+- [path](?lemma=Int.LtSubS.is.Lt)
+- [comm](?lemma=Int.LtSubS.is.Lt)
+- [mp](?lemma=Int.LtSubS.is.Lt)
+- [mpr](?lemma=Int.LtSubS.is.Lt)
+- [mp.comm](?lemma=Int.LtSubS.is.Lt)
+- [mpr.comm](?lemma=Int.LtSubS.is.Lt)
+- [comm.is](?lemma=Int.LtSubS.is.Lt)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

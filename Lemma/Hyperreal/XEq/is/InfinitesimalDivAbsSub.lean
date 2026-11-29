@@ -25,12 +25,11 @@ the operator `≈` (approximately equal) mimics the behavior of [torch.isclose](
   - the addition of `1` in the denominator ensures stability when both `a` and `b` are close to zero
   - two hyper-real numbers `a` and `b` are considered approximately equal (close to each other) iff this relative tolerance is infinitesimal
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.XEq.is.InfinitesimalDivAbsSub |
-| comm | Hyperreal.InfinitesimalDivAbs.is.XEq |
-| mp | Hyperreal.InfinitesimalDivAbs.of.XEq |
-| mpr | Hyperreal.XEq.of.InfinitesimalDivAbs |
+attribute generated:
+- [path](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
+- [comm](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
+- [mp](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
+- [mpr](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -16,12 +16,11 @@ open Bool Nat Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Imp.is.Bool.eq.MulBoolS |
-| comm | Bool.Bool.eq.MulBoolS.is.Imp |
-| mp | Bool.Bool.eq.MulBoolS.of.Imp |
-| mpr | Bool.Imp.of.Bool.eq.MulBoolS |
+attribute generated:
+- [path](?lemma=Bool.Imp.is.Bool.eq.MulBoolS)
+- [comm](?lemma=Bool.Imp.is.Bool.eq.MulBoolS)
+- [mp](?lemma=Bool.Imp.is.Bool.eq.MulBoolS)
+- [mpr](?lemma=Bool.Imp.is.Bool.eq.MulBoolS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

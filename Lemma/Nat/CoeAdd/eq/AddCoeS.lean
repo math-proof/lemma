@@ -4,10 +4,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Nat.CoeAdd.eq.AddCoeS](?lemma=Nat.CoeAdd.eq.AddCoeS) |
-| comm | [Nat.AddCoeS.eq.CoeAdd](?lemma=Nat.CoeAdd.eq.AddCoeS) |
+attribute generated:
+- [path](?lemma=Nat.CoeAdd.eq.AddCoeS)
+- [comm](?lemma=Nat.CoeAdd.eq.AddCoeS)
 -/
 @[path, comm]
 private lemma main

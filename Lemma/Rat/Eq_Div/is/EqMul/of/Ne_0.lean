@@ -2,18 +2,17 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.Eq_Div.is.EqMul.of.Ne_0 |
-| comm | Rat.EqMul.is.Eq_Div.of.Ne_0 |
-| mp   | Rat.EqMul.of.Eq_Div.Ne_0 |
-| mpr  | Rat.Eq_Div.of.EqMul.Ne_0 |
-| mp.comm | Rat.Eq_Mul.of.EqDiv.Ne_0 |
-| mpr.comm | Rat.EqDiv.of.Eq_Mul.Ne_0 |
-| comm.is | Rat.EqDiv.is.Eq_Mul.of.Ne_0 |
-| mp.mt  | Rat.Ne_Div.of.NeMul.Ne_0 |
-| mpr.mt | Rat.NeMul.of.Ne_Div.Ne_0 |
-| is.mt  | Rat.Ne_Div.is.NeMul.of.Ne_0 |
+attribute generated:
+- [path](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [comm](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mp](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mpr](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mp.comm](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mpr.comm](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [comm.is](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mp.mt](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [mpr.mt](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
+- [is.mt](?lemma=Rat.Eq_Div.is.EqMul.of.Ne_0)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is, mp.mt, mpr.mt, is.mt]
 private lemma main

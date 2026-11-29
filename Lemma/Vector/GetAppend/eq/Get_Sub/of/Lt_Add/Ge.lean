@@ -4,10 +4,9 @@ open List Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge |
-| fin | Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge.fin |
+attribute generated:
+- [path](?lemma=Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge)
+- [fin](?lemma=Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge)
 -/
 @[path, fin]
 private lemma main

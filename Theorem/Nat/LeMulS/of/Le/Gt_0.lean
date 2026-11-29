@@ -11,10 +11,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeMulS.of.Le.Gt_0 |
-| comm 2 | Nat.GeMulS.of.Ge.Gt_0 |
+attribute generated:
+- [path](?lemma=Nat.LeMulS.of.Le.Gt_0)
+- [comm 2](?lemma=Nat.LeMulS.of.Le.Gt_0)
 -/
 @[path, comm 2]
 private lemma main

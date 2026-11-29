@@ -23,11 +23,10 @@ private lemma mp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq |
-| mp   | Hyperreal.Infinitesimal.of.Infinitesimal.XEq |
-| mp.mt   | Hyperreal.NotInfinitesimal.of.NotInfinitesimal.XEq |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq)
+- [mp](?lemma=Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq)
+- [mp.mt](?lemma=Hyperreal.Infinitesimal.is.Infinitesimal.of.XEq)
 -/
 @[path, mp, mp.mt]
 private lemma main

@@ -2,10 +2,9 @@ import Lemma.Complex.ExpMulI.eq.AddCos_MulISin
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.ExpMulIDivMul2Pi3.eq.Add_MulI |
-| comm | Complex.Add_MulI.eq.ExpMulIDivMul2Pi3 |
+attribute generated:
+- [path](?lemma=Complex.ExpMulIDivMul2Pi3.eq.Add_MulI)
+- [comm](?lemma=Complex.ExpMulIDivMul2Pi3.eq.Add_MulI)
 -/
 @[path, comm]
 private lemma main :

@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.All.is.All.AllNot |
-| mp | Bool.All.AllNot.of.All |
-| mpr | Bool.All.of.All.AllNot |
+attribute generated:
+- [path](?lemma=Bool.All.is.All.AllNot)
+- [mp](?lemma=Bool.All.is.All.AllNot)
+- [mpr](?lemma=Bool.All.is.All.AllNot)
 -/
 @[path, mp, mpr]
 private lemma main

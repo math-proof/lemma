@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Eq_0.is.Eq |
-| mp | Int.Eq.of.Eq_0 |
-| mpr | Int.Eq_0.of.Eq |
+attribute generated:
+- [path](?lemma=Int.Eq_0.is.Eq)
+- [mp](?lemma=Int.Eq_0.is.Eq)
+- [mpr](?lemma=Int.Eq_0.is.Eq)
 -/
 @[path, mp, mpr]
 private lemma main

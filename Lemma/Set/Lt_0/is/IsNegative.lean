@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Lt_0.is.IsNegative |
-| mpr | Set.Lt_0.of.IsNegative |
+attribute generated:
+- [path](?lemma=Set.Lt_0.is.IsNegative)
+- [mpr](?lemma=Set.Lt_0.is.IsNegative)
 -/
 @[path, mpr]
 private lemma main

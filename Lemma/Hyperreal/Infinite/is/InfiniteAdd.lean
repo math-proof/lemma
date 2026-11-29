@@ -17,14 +17,13 @@ private lemma mp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.is.InfiniteAdd |
-| comm | Hyperreal.InfiniteAdd.is.Infinite |
-| mp   | Hyperreal.InfiniteAdd.of.Infinite |
-| mpr  | Hyperreal.Infinite.of.InfiniteAdd |
-| mp.mt | Hyperreal.NotInfinite.of.NotInfiniteAdd |
-| mpr.mt | Hyperreal.NotInfiniteAdd.of.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
+- [comm](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
+- [mp](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
+- [mpr](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
+- [mp.mt](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
+- [mpr.mt](?lemma=Hyperreal.Infinite.is.InfiniteAdd)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

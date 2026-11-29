@@ -7,15 +7,14 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Le0Sub.is.Ge |
-| comm | Int.Ge.is.Le0Sub |
-| mp   | Int.Ge.of.Le0Sub |
-| mpr  | Int.Le0Sub.of.Ge |
-| mp.comm | Int.Le.of.Le0Sub |
-| mpr.comm | Int.Le0Sub.of.Le |
-| comm.is | Int.Le0Sub.is.Le |
+attribute generated:
+- [path](?lemma=Int.Le0Sub.is.Ge)
+- [comm](?lemma=Int.Le0Sub.is.Ge)
+- [mp](?lemma=Int.Le0Sub.is.Ge)
+- [mpr](?lemma=Int.Le0Sub.is.Ge)
+- [mp.comm](?lemma=Int.Le0Sub.is.Ge)
+- [mpr.comm](?lemma=Int.Le0Sub.is.Ge)
+- [comm.is](?lemma=Int.Le0Sub.is.Ge)
 -/
 @[comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 public theorem Int.Le0Sub.is.Ge

@@ -4,13 +4,12 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Eq_0.is.EqSquare_0 |
-| mp 6  | Nat.NeSquare_0.of.Eq_0 |
-| mpr | Nat.Eq_0.of.EqSquare_0 |
-| mp.mt 6  | Nat.Ne_0.of.NeSquare_0 |
-| mpr.mt | Nat.NeSquare_0.of.Ne_0 |
+attribute generated:
+- [path](?lemma=Nat.Eq_0.is.EqSquare_0)
+- [mp 6](?lemma=Nat.Eq_0.is.EqSquare_0)
+- [mpr](?lemma=Nat.Eq_0.is.EqSquare_0)
+- [mp.mt 6](?lemma=Nat.Eq_0.is.EqSquare_0)
+- [mpr.mt](?lemma=Nat.Eq_0.is.EqSquare_0)
 -/
 @[path, mp 6, mpr, mp.mt 6, mpr.mt]
 private lemma main

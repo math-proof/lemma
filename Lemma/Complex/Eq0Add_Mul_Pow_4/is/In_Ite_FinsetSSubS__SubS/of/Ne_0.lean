@@ -3,12 +3,11 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Mul_Pow_4.is.In_Ite_FinsetSSubS__SubS.of.Ne_0 |
-| comm | Complex.In_Ite_FinsetSSubS__SubS.is.Eq0Add_Mul_Pow_4.of.Ne_0 |
-| mp | Complex.In_Ite_FinsetSSubS__SubS.of.Eq0Add_Mul_Pow_4.Ne_0 |
-| mpr | Complex.Eq0Add_Mul_Pow_4.of.In_Ite_FinsetSSubS__SubS.Ne_0 |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Mul_Pow_4.is.In_Ite_FinsetSSubS__SubS.of.Ne_0)
+- [comm](?lemma=Complex.Eq0Add_Mul_Pow_4.is.In_Ite_FinsetSSubS__SubS.of.Ne_0)
+- [mp](?lemma=Complex.Eq0Add_Mul_Pow_4.is.In_Ite_FinsetSSubS__SubS.of.Ne_0)
+- [mpr](?lemma=Complex.Eq0Add_Mul_Pow_4.is.In_Ite_FinsetSSubS__SubS.of.Ne_0)
 
 The monic reduction's proof applies the
 [quadratic](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)

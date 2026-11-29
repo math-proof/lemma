@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.GtCoe_0.is.Gt_0 |
-| comm | Hyperreal.Gt_0.is.GtCoe_0 |
-| mp | Hyperreal.Gt_0.of.GtCoe_0 |
-| mpr | Hyperreal.GtCoe_0.of.Gt_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.GtCoe_0.is.Gt_0)
+- [comm](?lemma=Hyperreal.GtCoe_0.is.Gt_0)
+- [mp](?lemma=Hyperreal.GtCoe_0.is.Gt_0)
+- [mpr](?lemma=Hyperreal.GtCoe_0.is.Gt_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

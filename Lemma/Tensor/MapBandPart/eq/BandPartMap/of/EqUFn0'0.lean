@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapBandPart.eq.BandPartMap.of.EqUFn0'0 |
-| comm | Tensor.BandPartMap.eq.MapBandPart.of.EqUFn0'0 |
+attribute generated:
+- [path](?lemma=Tensor.MapBandPart.eq.BandPartMap.of.EqUFn0'0)
+- [comm](?lemma=Tensor.MapBandPart.eq.BandPartMap.of.EqUFn0'0)
 -/
 @[path, comm]
 private lemma main

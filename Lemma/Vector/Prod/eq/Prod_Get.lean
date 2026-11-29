@@ -5,10 +5,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Prod.eq.Prod_Get |
-| fin | Vector.Prod.eq.Prod_Get.fin |
+attribute generated:
+- [path](?lemma=Vector.Prod.eq.Prod_Get)
+- [fin](?lemma=Vector.Prod.eq.Prod_Get)
 -/
 @[path, fin]
 private lemma main

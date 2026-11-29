@@ -6,10 +6,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.GetAdd.eq.AddGetS](?lemma=Vector.GetAdd.eq.AddGetS) |
-| fin | [Vector.GetAdd.eq.AddGetS.fin](?lemma=Vector.GetAdd.eq.AddGetS) |
+attribute generated:
+- [path](?lemma=Vector.GetAdd.eq.AddGetS)
+- [fin](?lemma=Vector.GetAdd.eq.AddGetS)
 -/
 @[path, fin]
 private lemma main

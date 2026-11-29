@@ -3,14 +3,13 @@ open Hyperreal
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.is.InfiniteSquare |
-| comm | Hyperreal.InfiniteSquare.is.Infinite |
-| mp   | Hyperreal.InfiniteSquare.of.Infinite |
-| mpr  | Hyperreal.Infinite.of.InfiniteSquare |
-| mp.mt | Hyperreal.NotInfinite.of.NotInfiniteSquare |
-| mpr.mt | Hyperreal.NotInfiniteSquare.of.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
+- [comm](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
+- [mp](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
+- [mpr](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
+- [mp.mt](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
+- [mpr.mt](?lemma=Hyperreal.Infinite.is.InfiniteSquare)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

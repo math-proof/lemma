@@ -3,11 +3,10 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.All.is.NotAny_Not |
-| comm | Bool.NotAny_Not.is.All |
-| mpr | Bool.All.of.NotAny_Not |
+attribute generated:
+- [path](?lemma=Bool.All.is.NotAny_Not)
+- [comm](?lemma=Bool.All.is.NotAny_Not)
+- [mpr](?lemma=Bool.All.is.NotAny_Not)
 -/
 @[path, comm, mpr]
 private lemma main

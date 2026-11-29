@@ -11,10 +11,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeAddS.of.Le.Le |
-| comm 3 | Nat.GeAddS.of.Ge.Ge |
+attribute generated:
+- [path](?lemma=Nat.LeAddS.of.Le.Le)
+- [comm 3](?lemma=Nat.LeAddS.of.Le.Le)
 -/
 @[comm 3]
 public theorem Nat.LeAddS.of.Le.Le

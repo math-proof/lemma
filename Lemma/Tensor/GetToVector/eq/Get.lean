@@ -14,10 +14,9 @@ private lemma cons
   rfl
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetToVector.eq.Get |
-| fin | Tensor.GetToVector.eq.Get.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetToVector.eq.Get)
+- [fin](?lemma=Tensor.GetToVector.eq.Get)
 -/
 @[path, fin]
 private lemma main

@@ -3,10 +3,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.ExpMulIDivMulNeg2Pi3.eq.Sub_MulI |
-| comm | Complex.Sub_MulI.eq.ExpMulIDivMulNeg2Pi3 |
+attribute generated:
+- [path](?lemma=Complex.ExpMulIDivMulNeg2Pi3.eq.Sub_MulI)
+- [comm](?lemma=Complex.ExpMulIDivMulNeg2Pi3.eq.Sub_MulI)
 -/
 @[path, comm]
 private lemma main :

@@ -5,10 +5,9 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Cup_Ioc.eq.Ioc |
-| comm | Set.Ioc.eq.Cup_Ioc |
+attribute generated:
+- [path](?lemma=Set.Cup_Ioc.eq.Ioc)
+- [comm](?lemma=Set.Cup_Ioc.eq.Ioc)
 -/
 @[path, comm]
 private lemma main

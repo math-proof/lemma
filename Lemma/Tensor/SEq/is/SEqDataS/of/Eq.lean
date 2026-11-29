@@ -4,12 +4,11 @@ open Tensor Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SEq.is.SEqDataS.of.Eq |
-| comm | Tensor.SEqDataS.is.SEq.of.Eq |
-| mp | Tensor.SEqDataS.of.SEq.Eq |
-| mpr | Tensor.SEq.of.SEqDataS.Eq |
+attribute generated:
+- [path](?lemma=Tensor.SEq.is.SEqDataS.of.Eq)
+- [comm](?lemma=Tensor.SEq.is.SEqDataS.of.Eq)
+- [mp](?lemma=Tensor.SEq.is.SEqDataS.of.Eq)
+- [mpr](?lemma=Tensor.SEq.is.SEqDataS.of.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

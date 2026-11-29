@@ -5,10 +5,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Sum.eq.Sum_Get |
-| fin | Vector.Sum.eq.Sum_Get.fin |
+attribute generated:
+- [path](?lemma=Vector.Sum.eq.Sum_Get)
+- [fin](?lemma=Vector.Sum.eq.Sum_Get)
 -/
 @[path, fin]
 private lemma main

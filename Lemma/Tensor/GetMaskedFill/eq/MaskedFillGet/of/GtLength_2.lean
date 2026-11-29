@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapMaskedFill.eq.MaskedFillMap.of.GtLength_2 |
-| comm | Tensor.MaskedFillMap.eq.MapMaskedFill.of.GtLength_2 |
+attribute generated:
+- [path](?lemma=Tensor.GetMaskedFill.eq.MaskedFillGet.of.GtLength_2)
+- [comm](?lemma=Tensor.GetMaskedFill.eq.MaskedFillGet.of.GtLength_2)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

@@ -8,10 +8,9 @@ open Nat Rat
 public section
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.LeDivS.of.Le.Gt_0 |
-| comm 2 | Rat.GeDivS.of.Ge.Gt_0 |
+attribute generated:
+- [path](?lemma=Rat.LeDivS.of.Le.Gt_0)
+- [comm 2](?lemma=Rat.LeDivS.of.Le.Gt_0)
 -/
 @[path, comm 2]
 private lemma main

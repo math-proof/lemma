@@ -3,10 +3,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Sub |
-| comm | Tensor.Sub.comm |
+attribute generated:
+- [path](?lemma=Tensor.Sub)
+- [comm](?lemma=Tensor.Sub)
 -/
 @[path, comm]
 private lemma main

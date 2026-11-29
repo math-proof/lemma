@@ -6,10 +6,9 @@ open Vector Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqMulDiv.of.All_Ne_0 |
-| fin 1 | Vector.EqMulDiv.of.All_Ne_0.fin |
+attribute generated:
+- [path](?lemma=Vector.EqMulDiv.of.All_Ne_0)
+- [fin 1](?lemma=Vector.EqMulDiv.of.All_Ne_0)
 -/
 @[path, fin 1]
 private lemma main

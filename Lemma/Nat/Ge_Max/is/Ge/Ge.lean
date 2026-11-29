@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Ge_Max.is.Ge.Ge |
-| comm | Nat.Ge.Ge.is.Ge_Max |
-| mp | Nat.Ge.Ge.of.Ge_Max |
-| mpr | Nat.Ge_Max.of.Ge.Ge |
+attribute generated:
+- [path](?lemma=Nat.Ge_Max.is.Ge.Ge)
+- [comm](?lemma=Nat.Ge_Max.is.Ge.Ge)
+- [mp](?lemma=Nat.Ge_Max.is.Ge.Ge)
+- [mpr](?lemma=Nat.Ge_Max.is.Ge.Ge)
 -/
 @[path, comm, mp, mpr]
 private lemma main

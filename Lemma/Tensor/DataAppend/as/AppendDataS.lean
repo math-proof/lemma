@@ -5,11 +5,10 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DataAppend.as.AppendDataS |
-| comm | Tensor.AppendDataS.as.DataAppend |
-| cast | Tensor.DataAppend.eq.Cast_AppendDataS |
+attribute generated:
+- [path](?lemma=Tensor.DataAppend.as.AppendDataS)
+- [comm](?lemma=Tensor.DataAppend.as.AppendDataS)
+- [cast](?lemma=Tensor.DataAppend.as.AppendDataS)
 -/
 @[path, comm, cast]
 private lemma main

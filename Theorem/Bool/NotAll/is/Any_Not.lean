@@ -10,10 +10,9 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.NotAll.is.Any_Not |
-| comm | Bool.Any_Not.is.NotAll |
+attribute generated:
+- [path](?lemma=Bool.NotAll.is.Any_Not)
+- [comm](?lemma=Bool.NotAll.is.Any_Not)
 -/
 @[comm]
 public theorem Bool.NotAll.is.Any_Not

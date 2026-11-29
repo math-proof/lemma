@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.GetNeg.eq.NegGet](?lemma=Vector.GetNeg.eq.NegGet) |
-| comm | [Vector.NegGet.eq.GetNeg](?lemma=Vector.GetNeg.eq.NegGet) |
-| fin | [Vector.GetNeg.eq.NegGet.fin](?lemma=Vector.GetNeg.eq.NegGet) |
-| fin.comm | [Vector.NegGet.eq.GetNeg.fin](?lemma=Vector.GetNeg.eq.NegGet) |
+attribute generated:
+- [path](?lemma=Vector.GetNeg.eq.NegGet)
+- [comm](?lemma=Vector.GetNeg.eq.NegGet)
+- [fin](?lemma=Vector.GetNeg.eq.NegGet)
+- [fin.comm](?lemma=Vector.GetNeg.eq.NegGet)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main

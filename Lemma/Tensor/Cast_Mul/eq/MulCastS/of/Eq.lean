@@ -2,10 +2,9 @@ import Instance.Data.Tensor.Defs.Part2
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Cast_Mul.eq.MulCastS.of.Eq |
-| comm | Tensor.MulCastS.eq.Cast_Mul.of.Eq |
+attribute generated:
+- [path](?lemma=Tensor.Cast_Mul.eq.MulCastS.of.Eq)
+- [comm](?lemma=Tensor.Cast_Mul.eq.MulCastS.of.Eq)
 -/
 @[path, comm]
 private lemma main

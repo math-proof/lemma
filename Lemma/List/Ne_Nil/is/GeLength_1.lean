@@ -3,12 +3,11 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.Ne_Nil.is.GeLength_1 |
-| comm | List.GeLength_1.is.Ne_Nil |
-| mp | List.GeLength_1.of.Ne_Nil |
-| mpr | List.Ne_Nil.of.GeLength_1 |
+attribute generated:
+- [path](?lemma=List.Ne_Nil.is.GeLength_1)
+- [comm](?lemma=List.Ne_Nil.is.GeLength_1)
+- [mp](?lemma=List.Ne_Nil.is.GeLength_1)
+- [mpr](?lemma=List.Ne_Nil.is.GeLength_1)
 -/
 @[path, comm, mp, mpr]
 private lemma main

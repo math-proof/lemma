@@ -5,11 +5,10 @@ open Hyperreal ArchimedeanClass
 
 /--
 the hypotheses are arranged in the constructor order of division a / b
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.EqSt_0.of.NotInfinite.Infinite |
-| mt | Hyperreal.NotInfinite.of.NotInfinite.NeSt_0 |
-| mt 1 | Hyperreal.Infinite.of.NeSt_0.Infinite |
+attribute generated:
+- [path](?lemma=Hyperreal.EqSt_0.of.NotInfinite.Infinite)
+- [mt](?lemma=Hyperreal.EqSt_0.of.NotInfinite.Infinite)
+- [mt 1](?lemma=Hyperreal.EqSt_0.of.NotInfinite.Infinite)
 -/
 
 @[path, mt, mt 1]

@@ -5,11 +5,10 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetRepeat.eq.Get_Mod |
-| fin | Vector.GetRepeat.eq.Get_Mod.fin |
-| val | Vector.GetRepeat.eq.Get_Mod.val |
+attribute generated:
+- [path](?lemma=Vector.GetRepeat.eq.Get_Mod)
+- [fin](?lemma=Vector.GetRepeat.eq.Get_Mod)
+- [val](?lemma=Vector.GetRepeat.eq.Get_Mod)
 -/
 @[path, fin, val]
 private lemma main

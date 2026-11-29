@@ -46,13 +46,8 @@ MAIN_ATTR_RE = re.compile(
 )
 
 ATTR_DOCSTRING_RE = re.compile(
-    r"/--\s*\n\| attributes \| lemma \|.*?\n-/\s*\n+(?=@\[path,\s*)",
+    r"/--\s*\n(?:\| attributes \| lemma \||attribute generated:).*?\n-/\s*\n+(?=@\[path,\s*)",
     flags=re.DOTALL,
-)
-
-LEMMA_NAME_RE = re.compile(
-    r"^\|\s*[^|]+\|\s*([^|]+?)\s*\|\s*$",
-    flags=re.MULTILINE,
 )
 
 
@@ -165,21 +160,23 @@ def generate_docstring(rel: str, attrs: list[str]) -> str:
     return doc
 
 
-def lemma_names_from_docstring(doc: str) -> list[str]:
-    names: list[str] = []
-    for line in doc.splitlines():
-        if "attributes" in line or ":---" in line or line.strip() in ("/--", "-/"):
-            continue
-        match = LEMMA_NAME_RE.match(line)
-        if not match:
-            continue
-        name = match.group(1).strip().replace("\\_", "_")
-        link = re.fullmatch(r"\[([^\]]+)\]\(\?lemma=[^)]*\)", name)
-        if link:
-            name = link.group(1)
-        if name:
-            names.append(name)
-    return names
+def generate_names(rel: str, attrs: list[str]) -> list[str]:
+    cmd = ["lake", "env", "lean", "--run", str(GEN), "--names", rel, *attrs]
+    result = subprocess.run(
+        cmd,
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        encoding="utf-8",
+    )
+    if result.returncode != 0:
+        raise RuntimeError(
+            "AttrDocstringGen --names failed:\n"
+            f"command: {' '.join(cmd)}\n"
+            f"stdout:\n{result.stdout}\n"
+            f"stderr:\n{result.stderr}"
+        )
+    return [line.strip() for line in result.stdout.splitlines() if line.strip()]
 
 
 def build_module(lean_file: Path) -> None:
@@ -262,10 +259,10 @@ def process_docstrings(
     build_module(lean_file)
 
     doc = generate_docstring(rel, attrs)
-    names = lemma_names_from_docstring(doc)
+    names = generate_names(rel, attrs)
     print(f"generated docstring for {rel}:")
     for line in doc.splitlines():
-        if line.startswith("|") and "attributes" not in line and ":---" not in line:
+        if line.startswith("| "):
             print(f"  {line.strip()}")
 
     print("checking generated lemma names ...")

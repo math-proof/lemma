@@ -7,10 +7,9 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.IteOr.eq.Ite__Ite |
-| comm | Bool.Ite__Ite.eq.IteOr |
+attribute generated:
+- [path](?lemma=Bool.IteOr.eq.Ite__Ite)
+- [comm](?lemma=Bool.IteOr.eq.Ite__Ite)
 -/
 @[path, comm]
 private lemma main

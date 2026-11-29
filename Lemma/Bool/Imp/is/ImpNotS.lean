@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Imp.is.ImpNotS |
-| comm | Bool.ImpNotS.is.Imp |
-| mp | Bool.ImpNotS.of.Imp |
-| mpr | Bool.Imp.of.ImpNotS |
+attribute generated:
+- [path](?lemma=Bool.Imp.is.ImpNotS)
+- [comm](?lemma=Bool.Imp.is.ImpNotS)
+- [mp](?lemma=Bool.Imp.is.ImpNotS)
+- [mpr](?lemma=Bool.Imp.is.ImpNotS)
 -/
 @[path, comm, mp, mpr]
 private lemma main:

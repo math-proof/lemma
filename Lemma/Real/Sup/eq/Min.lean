@@ -4,10 +4,9 @@ import Mathlib.Order.Bounds.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.Sup.eq.Min |
-| comm | Real.Min.eq.Sup |
+attribute generated:
+- [path](?lemma=Real.Sup.eq.Min)
+- [comm](?lemma=Real.Sup.eq.Min)
 -/
 @[path, comm]
 private lemma main

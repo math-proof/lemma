@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetSliceDiv.eq.DivGetSlice |
-| fin | Tensor.GetSliceDiv.eq.DivGetSlice.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetSliceDiv.eq.DivGetSlice)
+- [fin](?lemma=Tensor.GetSliceDiv.eq.DivGetSlice)
 -/
 @[path, fin]
 private lemma main

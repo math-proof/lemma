@@ -3,11 +3,10 @@ open scoped Matrix
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Matrix.NegDefAsymm.is.PosDefAsymmNeg |
-| mp | Matrix.PosDefAsymmNeg.of.NegDefAsymm |
-| mpr | Matrix.NegDefAsymm.of.PosDefAsymmNeg |
+attribute generated:
+- [path](?lemma=Matrix.NegDefAsymm.is.PosDefAsymmNeg)
+- [mp](?lemma=Matrix.NegDefAsymm.is.PosDefAsymmNeg)
+- [mpr](?lemma=Matrix.NegDefAsymm.is.PosDefAsymmNeg)
 -/
 @[path, mp, mpr]
 private lemma main

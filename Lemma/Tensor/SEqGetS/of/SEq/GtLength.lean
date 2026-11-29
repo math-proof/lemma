@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SEqGetS.of.SEq.GtLength |
-| fin | Tensor.SEqGetS.of.SEq.GtLength.fin |
+attribute generated:
+- [path](?lemma=Tensor.SEqGetS.of.SEq.GtLength)
+- [fin](?lemma=Tensor.SEqGetS.of.SEq.GtLength)
 -/
 @[path, fin]
 private lemma main

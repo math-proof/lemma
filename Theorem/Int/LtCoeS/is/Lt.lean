@@ -8,15 +8,14 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LtCoeS.is.Lt |
-| comm | Int.Lt.is.LtCoeS |
-| mp   | Int.Lt.of.LtCoeS |
-| mpr  | Int.LtCoeS.of.Lt |
-| mp.comm | Int.Gt.of.GtCoeS |
-| mpr.comm | Int.GtCoeS.of.Gt |
-| comm.is | Int.GtCoeS.is.Gt |
+attribute generated:
+- [path](?lemma=Int.LtCoeS.is.Lt)
+- [comm](?lemma=Int.LtCoeS.is.Lt)
+- [mp](?lemma=Int.LtCoeS.is.Lt)
+- [mpr](?lemma=Int.LtCoeS.is.Lt)
+- [mp.comm](?lemma=Int.LtCoeS.is.Lt)
+- [mpr.comm](?lemma=Int.LtCoeS.is.Lt)
+- [comm.is](?lemma=Int.LtCoeS.is.Lt)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private theorem main

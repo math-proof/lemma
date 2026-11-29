@@ -5,10 +5,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.NegMul_Stack.eq.Mul_Stack_Neg |
-| comm | Tensor.Mul_Stack_Neg.eq.NegMul_Stack |
+attribute generated:
+- [path](?lemma=Tensor.NegMul_Stack.eq.Mul_Stack_Neg)
+- [comm](?lemma=Tensor.NegMul_Stack.eq.Mul_Stack_Neg)
 -/
 @[path, comm]
 private lemma main

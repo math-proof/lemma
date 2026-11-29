@@ -3,10 +3,9 @@ import Theorem.Data.Vector.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.LtGetS.of.Lt |
-| fin | Vector.LtGetS.of.Lt.fin |
+attribute generated:
+- [path](?lemma=Vector.LtGetS.of.Lt)
+- [fin](?lemma=Vector.LtGetS.of.Lt)
 -/
 @[path, fin]
 private lemma main

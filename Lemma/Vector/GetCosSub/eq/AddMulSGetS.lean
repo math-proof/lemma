@@ -3,12 +3,11 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetCosSub.eq.AddMulSGetS |
-| fin | Vector.GetCosSub.eq.AddMulSGetS.fin |
-| comm | Vector.AddMulSGetS.eq.GetCosSub |
-| fin.comm | Vector.AddMulSGetS.eq.GetCosSub.fin |
+attribute generated:
+- [path](?lemma=Vector.GetCosSub.eq.AddMulSGetS)
+- [fin](?lemma=Vector.GetCosSub.eq.AddMulSGetS)
+- [comm](?lemma=Vector.GetCosSub.eq.AddMulSGetS)
+- [fin.comm](?lemma=Vector.GetCosSub.eq.AddMulSGetS)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

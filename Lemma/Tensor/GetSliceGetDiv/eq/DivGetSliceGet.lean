@@ -6,10 +6,9 @@ set_option maxHeartbeats 500000
 attribute [local irreducible] List.prod
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetSliceGetDiv.eq.DivGetSliceGet |
-| fin | Tensor.GetSliceGetDiv.eq.DivGetSliceGet.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetSliceGetDiv.eq.DivGetSliceGet)
+- [fin](?lemma=Tensor.GetSliceGetDiv.eq.DivGetSliceGet)
 -/
 @[path, fin]
 private lemma main

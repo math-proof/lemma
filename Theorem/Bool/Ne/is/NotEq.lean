@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Ne.is.NotEq |
-| comm | Bool.NotEq.is.Ne |
-| mp | Bool.NotEq.of.Ne |
-| mpr | Bool.Ne.of.NotEq |
+attribute generated:
+- [path](?lemma=Bool.Ne.is.NotEq)
+- [comm](?lemma=Bool.Ne.is.NotEq)
+- [mp](?lemma=Bool.Ne.is.NotEq)
+- [mpr](?lemma=Bool.Ne.is.NotEq)
 -/
 @[path, comm, mp, mpr]
 private theorem main

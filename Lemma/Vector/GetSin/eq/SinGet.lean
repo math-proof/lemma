@@ -2,12 +2,11 @@ import Instance.Data.Vector.Functions
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSin.eq.SinGet |
-| fin | Vector.GetSin.eq.SinGet.fin |
-| comm | Vector.SinGet.eq.GetSin |
-| fin.comm | Vector.SinGet.eq.GetSin.fin |
+attribute generated:
+- [path](?lemma=Vector.GetSin.eq.SinGet)
+- [fin](?lemma=Vector.GetSin.eq.SinGet)
+- [comm](?lemma=Vector.GetSin.eq.SinGet)
+- [fin.comm](?lemma=Vector.GetSin.eq.SinGet)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

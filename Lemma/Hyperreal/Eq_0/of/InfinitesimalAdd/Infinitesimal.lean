@@ -4,10 +4,9 @@ open Hyperreal Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal |
-| mt   | Hyperreal.NotInfinitesimalAdd.of.Ne_0.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal)
+- [mt](?lemma=Hyperreal.Eq_0.of.InfinitesimalAdd.Infinitesimal)
 -/
 @[path, mt]
 private lemma main

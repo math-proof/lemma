@@ -10,10 +10,9 @@ set_option maxHeartbeats 400000
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DotMulSEye.eq.MulEye |
-| comm | Tensor.MulEye.eq.DotMulSEye |
+attribute generated:
+- [path](?lemma=Tensor.DotMulSEye.eq.MulEye)
+- [comm](?lemma=Tensor.DotMulSEye.eq.MulEye)
 -/
 @[path, comm]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Eq.is.All_Iff |
-| comm | Bool.All_Iff.is.Eq |
-| mp | Bool.All_Iff.of.Eq |
-| mpr | Bool.Eq.of.All_Iff |
+attribute generated:
+- [path](?lemma=Bool.Eq.is.All_Iff)
+- [comm](?lemma=Bool.Eq.is.All_Iff)
+- [mp](?lemma=Bool.Eq.is.All_Iff)
+- [mpr](?lemma=Bool.Eq.is.All_Iff)
 -/
 @[path, comm, mp, mpr]
 private lemma main

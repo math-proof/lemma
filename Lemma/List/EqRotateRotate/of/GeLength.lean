@@ -5,10 +5,9 @@ open List Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.EqRotateRotate.of.GeLength |
-| comm | List.Eq_RotateRotate.of.GeLength |
+attribute generated:
+- [path](?lemma=List.EqRotateRotate.of.GeLength)
+- [comm](?lemma=List.EqRotateRotate.of.GeLength)
 -/
 @[path, comm]
 private lemma main

@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.ItemAbs.eq.AbsItem |
-| comm | Tensor.AbsItem.eq.ItemAbs |
+attribute generated:
+- [path](?lemma=Tensor.ItemAbs.eq.AbsItem)
+- [comm](?lemma=Tensor.ItemAbs.eq.AbsItem)
 -/
 @[path, comm]
 private lemma main

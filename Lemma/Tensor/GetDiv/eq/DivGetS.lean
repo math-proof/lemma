@@ -9,10 +9,9 @@ open Tensor Vector List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetDiv.eq.DivGetS |
-| fin | Tensor.GetDiv.eq.DivGetS.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetDiv.eq.DivGetS)
+- [fin](?lemma=Tensor.GetDiv.eq.DivGetS)
 -/
 @[path, fin]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Cup.is.Any_In |
-| comm | Set.Any_In.is.In_Cup |
-| mp | Set.Any_In.of.In_Cup |
-| mpr | Set.In_Cup.of.Any_In |
+attribute generated:
+- [path](?lemma=Set.In_Cup.is.Any_In)
+- [comm](?lemma=Set.In_Cup.is.Any_In)
+- [mp](?lemma=Set.In_Cup.is.Any_In)
+- [mpr](?lemma=Set.In_Cup.is.Any_In)
 -/
 @[path, comm, mp, mpr]
 private lemma main

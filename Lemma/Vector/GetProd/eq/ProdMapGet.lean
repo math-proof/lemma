@@ -5,11 +5,10 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetProd.eq.ProdMapGet |
-| fin | Vector.GetProd.eq.ProdMapGet.fin |
-| val | Vector.GetProd.eq.ProdMapGet.val |
+attribute generated:
+- [path](?lemma=Vector.GetProd.eq.ProdMapGet)
+- [fin](?lemma=Vector.GetProd.eq.ProdMapGet)
+- [val](?lemma=Vector.GetProd.eq.ProdMapGet)
 -/
 @[path, fin, val]
 private lemma main

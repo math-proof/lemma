@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfiniteNeg.is.Infinite.Lt_0 |
-| comm | Hyperreal.Infinite.is.InfiniteNeg.Lt_0 |
-| mp   | Hyperreal.Infinite.of.InfiniteNeg.Lt_0 |
-| mpr  | Hyperreal.InfiniteNeg.of.Infinite.Lt_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.InfiniteNeg.is.Infinite.Lt_0)
+- [comm](?lemma=Hyperreal.InfiniteNeg.is.Infinite.Lt_0)
+- [mp](?lemma=Hyperreal.InfiniteNeg.is.Infinite.Lt_0)
+- [mpr](?lemma=Hyperreal.InfiniteNeg.is.Infinite.Lt_0)
 -/
 @[path, comm, mp and, mpr]
 private lemma main

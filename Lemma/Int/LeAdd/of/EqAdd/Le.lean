@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeAdd.of.EqAdd.Le |
-| comm 3 | Int.Ge_Add.of.Eq_Add.Ge |
+attribute generated:
+- [path](?lemma=Int.LeAdd.of.EqAdd.Le)
+- [comm 3](?lemma=Int.LeAdd.of.EqAdd.Le)
 -/
 @[path, comm 3]
 private lemma main

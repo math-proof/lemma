@@ -71,10 +71,9 @@ private lemma left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.All_EqIntegral_ProbJoint.of.PSpace_Joint |
-| comm | Random.All_Eq_Integral_ProbJoint.of.PSpace_Joint |
+attribute generated:
+- [path](?lemma=Random.All_EqIntegral_ProbJoint.of.PSpace_Joint)
+- [comm](?lemma=Random.All_EqIntegral_ProbJoint.of.PSpace_Joint)
 -/
 @[path, comm]
 private lemma main

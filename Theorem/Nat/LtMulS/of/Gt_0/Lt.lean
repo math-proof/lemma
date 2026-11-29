@@ -7,10 +7,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LtMulS.of.Gt_0.Lt |
-| comm | Nat.GtMulS.of.Gt_0.Gt |
+attribute generated:
+- [path](?lemma=Nat.LtMulS.of.Gt_0.Lt)
+- [comm](?lemma=Nat.LtMulS.of.Gt_0.Lt)
 -/
 @[comm 1]
 public theorem Nat.LtMulS.of.Gt_0.Lt

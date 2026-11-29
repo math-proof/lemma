@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Odd.is.Any_Eq_AddMul2 |
-| comm | Nat.Any_Eq_AddMul2.is.Odd |
-| mp | Nat.Any_Eq_AddMul2.of.Odd |
-| mpr | Nat.Odd.of.Any_Eq_AddMul2 |
+attribute generated:
+- [path](?lemma=Nat.Odd.is.Any_Eq_AddMul2)
+- [comm](?lemma=Nat.Odd.is.Any_Eq_AddMul2)
+- [mp](?lemma=Nat.Odd.is.Any_Eq_AddMul2)
+- [mpr](?lemma=Nat.Odd.is.Any_Eq_AddMul2)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -11,14 +11,9 @@ conditional expectation, componentwise.
 
 Renamed out of `Expect_CondDot` (which is reserved for Tensor `⬝ᵥ` / `Dot.dot`).
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectCondMulVec.eq.MulVec_ExpectCond |
-| comm | Random.MulVec_Expect_Cond.eq.Expect_CondMulVec |
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectCondMulVec.eq.MulVec_ExpectCond |
-| comm | Random.MulVec_ExpectCond.eq.ExpectCondMulVec |
+attribute generated:
+- [path](?lemma=Random.ExpectCondMulVec.eq.MulVec_ExpectCond)
+- [comm](?lemma=Random.ExpectCondMulVec.eq.MulVec_ExpectCond)
 -/
 @[path, comm]
 private lemma main

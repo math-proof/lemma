@@ -5,12 +5,11 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.NegStack.eq.Stack_Neg |
-| comm | Tensor.Stack_Neg.eq.NegStack |
-| fun | Tensor.NegStack.eq.Stack_Neg.fun |
-| comm.fun | Tensor.Stack_Neg.eq.NegStack.fun |
+attribute generated:
+- [path](?lemma=Tensor.NegStack.eq.Stack_Neg)
+- [comm](?lemma=Tensor.NegStack.eq.Stack_Neg)
+- [fun](?lemma=Tensor.NegStack.eq.Stack_Neg)
+- [comm.fun](?lemma=Tensor.NegStack.eq.Stack_Neg)
 -/
 @[path, comm]
 private lemma main

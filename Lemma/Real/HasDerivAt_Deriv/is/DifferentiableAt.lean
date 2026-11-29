@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.HasDerivAt_Deriv.is.DifferentiableAt |
-| comm | Real.DifferentiableAt.is.HasDerivAt_Deriv |
-| mp | Real.DifferentiableAt.of.HasDerivAt_Deriv |
-| mpr | Real.HasDerivAt_Deriv.of.DifferentiableAt |
+attribute generated:
+- [path](?lemma=Real.HasDerivAt_Deriv.is.DifferentiableAt)
+- [comm](?lemma=Real.HasDerivAt_Deriv.is.DifferentiableAt)
+- [mp](?lemma=Real.HasDerivAt_Deriv.is.DifferentiableAt)
+- [mpr](?lemma=Real.HasDerivAt_Deriv.is.DifferentiableAt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

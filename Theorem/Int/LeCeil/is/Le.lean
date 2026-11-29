@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeCeil.is.Le |
-| comm | Int.Le.is.LeCeil |
-| mp | Int.Le.of.LeCeil |
-| mpr | Int.LeCeil.of.Le |
+attribute generated:
+- [path](?lemma=Int.LeCeil.is.Le)
+- [comm](?lemma=Int.LeCeil.is.Le)
+- [mp](?lemma=Int.LeCeil.is.Le)
+- [mpr](?lemma=Int.LeCeil.is.Le)
 -/
 @[comm, mp, mpr]
 public theorem Int.LeCeil.is.Le

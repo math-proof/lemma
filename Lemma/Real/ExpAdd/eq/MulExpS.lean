@@ -4,10 +4,9 @@ open Exp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.ExpAdd.eq.MulExpS |
-| comm | Real.MulExpS.eq.ExpAdd |
+attribute generated:
+- [path](?lemma=Real.ExpAdd.eq.MulExpS)
+- [comm](?lemma=Real.ExpAdd.eq.MulExpS)
 -/
 @[path, comm]
 private lemma main

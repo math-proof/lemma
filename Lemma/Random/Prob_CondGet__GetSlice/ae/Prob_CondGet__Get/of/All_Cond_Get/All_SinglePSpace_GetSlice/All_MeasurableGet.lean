@@ -21,9 +21,8 @@ Under the first-order Markov property, the conditional density of the next
 state given the full prefix equals the conditional density given only the
 current state, almost surely.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Prob_CondGet__GetSlice.ae.Prob_CondGet__Get.of.All_Cond_Get.All_SinglePSpace_GetSlice.All_MeasurableGet |
+attribute generated:
+- [path](?lemma=Random.Prob_CondGet__GetSlice.ae.Prob_CondGet__Get.of.All_Cond_Get.All_SinglePSpace_GetSlice.All_MeasurableGet)
 -/
 @[path]
 private lemma main

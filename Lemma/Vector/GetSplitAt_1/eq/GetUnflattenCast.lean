@@ -6,12 +6,11 @@ open List Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSplitAt_1.eq.GetUnflattenCast |
-| comm | Vector.GetUnflattenCast.eq.GetSplitAt_1 |
-| fin | Vector.GetSplitAt_1.eq.GetUnflattenCast.fin |
-| fin.comm | Vector.GetUnflattenCast.eq.GetSplitAt_1.fin |
+attribute generated:
+- [path](?lemma=Vector.GetSplitAt_1.eq.GetUnflattenCast)
+- [comm](?lemma=Vector.GetSplitAt_1.eq.GetUnflattenCast)
+- [fin](?lemma=Vector.GetSplitAt_1.eq.GetUnflattenCast)
+- [fin.comm](?lemma=Vector.GetSplitAt_1.eq.GetUnflattenCast)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main

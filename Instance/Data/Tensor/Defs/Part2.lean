@@ -84,6 +84,9 @@ instance [Mul α] : HMul (Tensor α s) α (Tensor α s) where
 instance [Div α] : Div (Tensor α s) where
   div A B := ⟨A.data / B.data⟩
 
+instance [Div α] : Div (NDArray α s) where
+  div A B := ⟨fun i => A.data i / B.data i⟩
+
 instance [Div α] : HDiv (Tensor α s) α (Tensor α s) where
   hDiv A b := ⟨A.data / b⟩
 
@@ -115,5 +118,5 @@ instance [LT α] : LT (Tensor α s) where
   lt A B := A.data < B.data
 
 instance [LT α] : LT (NDArray α s) where
-  lt A B := A.data < B.data
+  lt A B := ∀ i, A.data i < B.data i
 

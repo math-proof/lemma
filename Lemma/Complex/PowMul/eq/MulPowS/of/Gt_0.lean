@@ -5,10 +5,9 @@ open Complex Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.PowMul.eq.MulPowS.of.Gt_0 |
-| comm | Complex.MulPowS.eq.PowMul.of.Gt_0 |
+attribute generated:
+- [path](?lemma=Complex.PowMul.eq.MulPowS.of.Gt_0)
+- [comm](?lemma=Complex.PowMul.eq.MulPowS.of.Gt_0)
 -/
 @[path, comm]
 private lemma main

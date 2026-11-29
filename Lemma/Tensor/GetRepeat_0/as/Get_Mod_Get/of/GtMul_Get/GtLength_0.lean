@@ -17,12 +17,11 @@ open Tensor Vector List Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0 |
-| fin | Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.fin |
-| cast | Tensor.GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0 |
-| cast.fin | Tensor.GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
+- [fin](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
+- [cast](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
+- [cast.fin](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
 -/
 @[path, fin, cast, cast.fin]
 private lemma main

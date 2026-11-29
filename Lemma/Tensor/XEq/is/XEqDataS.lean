@@ -2,12 +2,11 @@ import Theorem.Data.Tensor.Functions
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.XEq.is.XEqDataS |
-| comm | Tensor.XEqDataS.is.XEq |
-| mp | Tensor.XEqDataS.of.XEq |
-| mpr | Tensor.XEq.of.XEqDataS |
+attribute generated:
+- [path](?lemma=Tensor.XEq.is.XEqDataS)
+- [comm](?lemma=Tensor.XEq.is.XEqDataS)
+- [mp](?lemma=Tensor.XEq.is.XEqDataS)
+- [mpr](?lemma=Tensor.XEq.is.XEqDataS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Finset.is.OrEqS |
-| comm | Set.OrEqS.is.In_Finset |
-| mp | Set.OrEqS.of.In_Finset |
-| mpr | Set.In_Finset.of.OrEqS |
+attribute generated:
+- [path](?lemma=Set.In_Finset.is.OrEqS)
+- [comm](?lemma=Set.In_Finset.is.OrEqS)
+- [mp](?lemma=Set.In_Finset.is.OrEqS)
+- [mpr](?lemma=Set.In_Finset.is.OrEqS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

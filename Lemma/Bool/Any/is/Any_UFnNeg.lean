@@ -3,12 +3,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Any.is.Any_UFnNeg |
-| comm | Bool.Any_UFnNeg.is.Any |
-| mp | Bool.Any_UFnNeg.of.Any |
-| mpr | Bool.Any.of.Any_UFnNeg |
+attribute generated:
+- [path](?lemma=Bool.Any.is.Any_UFnNeg)
+- [comm](?lemma=Bool.Any.is.Any_UFnNeg)
+- [mp](?lemma=Bool.Any.is.Any_UFnNeg)
+- [mpr](?lemma=Bool.Any.is.Any_UFnNeg)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -4,12 +4,11 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Finset.is.Or_OrEqS |
-| comm | Set.Or_OrEqS.is.In_Finset |
-| mp | Set.Or_OrEqS.of.In_Finset |
-| mpr | Set.In_Finset.of.Or_OrEqS |
+attribute generated:
+- [path](?lemma=Set.In_Finset.is.Or_OrEqS)
+- [comm](?lemma=Set.In_Finset.is.Or_OrEqS)
+- [mp](?lemma=Set.In_Finset.is.Or_OrEqS)
+- [mpr](?lemma=Set.In_Finset.is.Or_OrEqS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

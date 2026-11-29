@@ -9,12 +9,11 @@ open Complex Int Rat Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0 |
-| comm | Complex.In_FinsetDivS_2DivS_2.is.Eq0Add_Pow_4.of.Ne_0 |
-| mp | Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0 |
-| mpr | Complex.Eq0Add_Pow_4.of.In_FinsetDivS_2DivS_2.Ne_0 |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0)
+- [comm](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0)
+- [mp](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0)
+- [mpr](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

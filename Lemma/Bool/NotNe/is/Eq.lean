@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.NotNe.is.Eq |
-| comm | Bool.Eq.is.NotNe |
-| mp | Bool.Eq.of.NotNe |
-| mpr | Bool.NotNe.of.Eq |
+attribute generated:
+- [path](?lemma=Bool.NotNe.is.Eq)
+- [comm](?lemma=Bool.NotNe.is.Eq)
+- [mp](?lemma=Bool.NotNe.is.Eq)
+- [mpr](?lemma=Bool.NotNe.is.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Length.eq.Get_0.of.GtLength_0 |
-| comm | Tensor.Get_0.eq.Length.of.GtLength_0 |
+attribute generated:
+- [path](?lemma=Tensor.Length.eq.Get_0.of.GtLength_0)
+- [comm](?lemma=Tensor.Length.eq.Get_0.of.GtLength_0)
 -/
 @[comm]
 private lemma main

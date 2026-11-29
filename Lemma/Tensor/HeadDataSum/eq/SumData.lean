@@ -7,10 +7,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.HeadDataSum.eq.SumData |
-| comm | Tensor.SumData.eq.HeadDataSum |
+attribute generated:
+- [path](?lemma=Tensor.HeadDataSum.eq.SumData)
+- [comm](?lemma=Tensor.HeadDataSum.eq.SumData)
 -/
 @[path, comm]
 private lemma main

@@ -3,11 +3,10 @@ import Def.Data.Tensor.Defs.Part4
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapCast.as.MapBFn.of.Eq |
-| comm | Tensor.MapBFn.as.MapCast.of.Eq |
-| cast.comm | Tensor.Cast_MapBFn.eq.MapCast.of.Eq |
+attribute generated:
+- [path](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
+- [comm](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
+- [cast.comm](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
 -/
 @[path, comm, cast.comm]
 private lemma main

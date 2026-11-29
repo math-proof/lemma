@@ -5,12 +5,11 @@ open MeasureTheory
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.MeasurableJoint.is.Measurable.Measurable |
-| comm | Random.Measurable.Measurable.is.MeasurableJoint |
-| mp | Random.Measurable.Measurable.of.MeasurableJoint |
-| mpr | Random.MeasurableJoint.of.Measurable.Measurable |
+attribute generated:
+- [path](?lemma=Random.MeasurableJoint.is.Measurable.Measurable)
+- [comm](?lemma=Random.MeasurableJoint.is.Measurable.Measurable)
+- [mp](?lemma=Random.MeasurableJoint.is.Measurable.Measurable)
+- [mpr](?lemma=Random.MeasurableJoint.is.Measurable.Measurable)
 -/
 @[path, comm, mp, mpr]
 private lemma main

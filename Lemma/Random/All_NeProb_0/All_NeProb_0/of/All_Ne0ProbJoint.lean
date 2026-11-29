@@ -9,11 +9,10 @@ open Random MeasureTheory
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint |
-| And.left | Random.All_NeProb_0.of.All_Ne0ProbJoint.fst |
-| And.right | Random.All_NeProb_0.of.All_Ne0ProbJoint.snd |
+attribute generated:
+- [path](?lemma=Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint)
+- [And.left](?lemma=Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint)
+- [And.right](?lemma=Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint)
 -/
 @[path, And.left, And.right]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Head.eq.Get_0 |
-| comm | Vector.Get_0.eq.Head |
-| fin | Vector.Head.eq.Get_0.fin |
-| fin.comm | Vector.Get_0.eq.Head.fin |
+attribute generated:
+- [path](?lemma=Vector.Head.eq.Get_0)
+- [comm](?lemma=Vector.Head.eq.Get_0)
+- [fin](?lemma=Vector.Head.eq.Get_0)
+- [fin.comm](?lemma=Vector.Head.eq.Get_0)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main

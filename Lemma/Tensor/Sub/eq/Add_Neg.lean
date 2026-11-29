@@ -8,10 +8,9 @@ open Vector Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Sub.eq.Add_Neg |
-| comm | Tensor.Add_Neg.eq.Sub |
+attribute generated:
+- [path](?lemma=Tensor.Sub.eq.Add_Neg)
+- [comm](?lemma=Tensor.Sub.eq.Add_Neg)
 -/
 @[path, comm]
 private lemma main

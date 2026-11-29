@@ -41,11 +41,10 @@ private lemma mp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfinitePos.is.InfinitePos.of.XEq |
-| mp   | Hyperreal.InfinitePos.of.InfinitePos.XEq |
-| mp.mt | Hyperreal.NotInfinitePos.of.NotInfinitePos.XEq |
+attribute generated:
+- [path](?lemma=Hyperreal.InfinitePos.is.InfinitePos.of.XEq)
+- [mp](?lemma=Hyperreal.InfinitePos.is.InfinitePos.of.XEq)
+- [mp.mt](?lemma=Hyperreal.InfinitePos.is.InfinitePos.of.XEq)
 -/
 @[path, mp and, mp.mt]
 private lemma main

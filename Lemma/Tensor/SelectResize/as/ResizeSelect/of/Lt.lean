@@ -21,10 +21,9 @@ open Nat List Bool Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SelectResize.as.ResizeSelect.of.Lt |
-| cast | Tensor.SelectResize.eq.Cast_ResizeSelect.of.Lt |
+attribute generated:
+- [path](?lemma=Tensor.SelectResize.as.ResizeSelect.of.Lt)
+- [cast](?lemma=Tensor.SelectResize.as.ResizeSelect.of.Lt)
 -/
 @[path, comm, cast]
 private lemma main

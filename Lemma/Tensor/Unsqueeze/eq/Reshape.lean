@@ -3,10 +3,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Unsqueeze.eq.Reshape |
-| comm | Tensor.Reshape.eq.Unsqueeze |
+attribute generated:
+- [path](?lemma=Tensor.Unsqueeze.eq.Reshape)
+- [comm](?lemma=Tensor.Unsqueeze.eq.Reshape)
 -/
 @[path, comm]
 private lemma main

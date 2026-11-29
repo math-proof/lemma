@@ -4,10 +4,9 @@ open MeasureTheory Topology
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.Grad.eq.Integral |
-| comm | Real.Integral.eq.Grad |
+attribute generated:
+- [path](?lemma=Real.Grad.eq.Integral)
+- [comm](?lemma=Real.Grad.eq.Integral)
 -/
 @[path, comm]
 private lemma main

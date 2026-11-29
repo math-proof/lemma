@@ -5,10 +5,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.MulNorm_CosArg.eq.Re |
-| comm | Complex.Re.eq.MulNorm_CosArg |
+attribute generated:
+- [path](?lemma=Complex.MulNorm_CosArg.eq.Re)
+- [comm](?lemma=Complex.MulNorm_CosArg.eq.Re)
 -/
 @[path, comm]
 private lemma main

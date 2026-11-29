@@ -7,12 +7,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Eq.is.EqDataS |
-| comm | Tensor.EqDataS.is.Eq |
-| mp | Tensor.EqDataS.of.Eq |
-| mpr | Tensor.Eq.of.EqDataS |
+attribute generated:
+- [path](?lemma=Tensor.Eq.is.EqDataS)
+- [comm](?lemma=Tensor.Eq.is.EqDataS)
+- [mp](?lemma=Tensor.Eq.is.EqDataS)
+- [mpr](?lemma=Tensor.Eq.is.EqDataS)
 -/
 @[path, comm, mp, mpr]
 private theorem main

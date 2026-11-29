@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Inter.is.In.In |
-| comm | Set.In.In.is.In_Inter |
-| mp | Set.In.In.of.In_Inter |
-| mpr | Set.In_Inter.of.In.In |
+attribute generated:
+- [path](?lemma=Set.In_Inter.is.In.In)
+- [comm](?lemma=Set.In_Inter.is.In.In)
+- [mp](?lemma=Set.In_Inter.is.In.In)
+- [mpr](?lemma=Set.In_Inter.is.In.In)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -14,12 +14,11 @@ open Tensor Bool Vector List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Append.is.Eq.Eq |
-| comm | Tensor.Eq.Eq.is.Append |
-| mp | Tensor.Eq.Eq.of.Append |
-| mpr | Tensor.Append.of.Eq.Eq |
+attribute generated:
+- [path](?lemma=Tensor.Append.is.Eq.Eq)
+- [comm](?lemma=Tensor.Append.is.Eq.Eq)
+- [mp](?lemma=Tensor.Append.is.Eq.Eq)
+- [mpr](?lemma=Tensor.Append.is.Eq.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

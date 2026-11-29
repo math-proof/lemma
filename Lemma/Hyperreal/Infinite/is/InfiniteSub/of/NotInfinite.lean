@@ -4,14 +4,13 @@ open Hyperreal Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite |
-| comm | Hyperreal.InfiniteSub.is.Infinite.of.NotInfinite |
-| mp   | Hyperreal.InfiniteSub.of.Infinite.NotInfinite |
-| mpr  | Hyperreal.Infinite.of.InfiniteSub.NotInfinite |
-| mp.mt | Hyperreal.NotInfinite.of.NotInfiniteSub.NotInfinite |
-| mpr.mt | Hyperreal.NotInfiniteSub.of.NotInfinite.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
+- [comm](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
+- [mp](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
+- [mpr](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
+- [mp.mt](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
+- [mpr.mt](?lemma=Hyperreal.Infinite.is.InfiniteSub.of.NotInfinite)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

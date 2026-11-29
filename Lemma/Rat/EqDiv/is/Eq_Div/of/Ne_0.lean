@@ -3,12 +3,11 @@ open Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.EqDiv.is.Eq_Div.of.Ne_0 |
-| comm | Rat.Eq_Div.is.EqDiv.of.Ne_0 |
-| mp   | Rat.Eq_Div.of.EqDiv.Ne_0 |
-| mpr  | Rat.EqDiv.of.Eq_Div.Ne_0 |
+attribute generated:
+- [path](?lemma=Rat.EqDiv.is.Eq_Div.of.Ne_0)
+- [comm](?lemma=Rat.EqDiv.is.Eq_Div.of.Ne_0)
+- [mp](?lemma=Rat.EqDiv.is.Eq_Div.of.Ne_0)
+- [mpr](?lemma=Rat.EqDiv.is.Eq_Div.of.Ne_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

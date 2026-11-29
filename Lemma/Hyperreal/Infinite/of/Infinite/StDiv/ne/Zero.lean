@@ -25,10 +25,9 @@ private lemma left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero |
-| mt | Hyperreal.NotInfinite.of.NotInfinite.StDiv.ne.Zero |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero)
+- [mt](?lemma=Hyperreal.Infinite.of.Infinite.StDiv.ne.Zero)
 -/
 @[path, mt]
 private lemma main

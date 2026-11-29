@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MulSub.eq.SubMulS |
-| comm | Tensor.SubMulS.eq.MulSub |
+attribute generated:
+- [path](?lemma=Tensor.MulSub.eq.SubMulS)
+- [comm](?lemma=Tensor.MulSub.eq.SubMulS)
 -/
 @[path, comm]
 private lemma main

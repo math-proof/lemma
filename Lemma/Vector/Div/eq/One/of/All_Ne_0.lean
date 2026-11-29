@@ -4,10 +4,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Div.eq.One.of.All_Ne_0 |
-| fin 1 | Vector.Div.eq.One.of.All_Ne_0.fin |
+attribute generated:
+- [path](?lemma=Vector.Div.eq.One.of.All_Ne_0)
+- [fin 1](?lemma=Vector.Div.eq.One.of.All_Ne_0)
 -/
 @[path, fin 1]
 private lemma main

@@ -5,12 +5,11 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.All.is.AllInter.AllSDiff |
-| comm | Set.AllInter.AllSDiff.is.All |
-| mp | Set.AllInter.AllSDiff.of.All |
-| mpr | Set.All.of.AllInter.AllSDiff |
+attribute generated:
+- [path](?lemma=Set.All.is.AllInter.AllSDiff)
+- [comm](?lemma=Set.All.is.AllInter.AllSDiff)
+- [mp](?lemma=Set.All.is.AllInter.AllSDiff)
+- [mpr](?lemma=Set.All.is.AllInter.AllSDiff)
 -/
 @[path, comm, mp, mpr]
 private lemma main

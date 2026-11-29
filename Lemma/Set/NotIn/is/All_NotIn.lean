@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.NotIn.is.All_NotIn |
-| mpr | Set.NotIn.of.All_NotIn |
+attribute generated:
+- [path](?lemma=Set.NotIn.is.All_NotIn)
+- [mpr](?lemma=Set.NotIn.is.All_NotIn)
 -/
 @[path, mpr]
 private lemma main

@@ -3,14 +3,13 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Icc.is.InNeg |
-| comm | Set.InNeg.is.In_Icc |
-| mp | Set.InNeg.of.In_Icc |
-| mpr | Set.In_Icc.of.InNeg |
-| mp.mt | Set.NotIn_Icc.of.NotInNeg |
-| mpr.mt | Set.NotInNeg.of.NotIn_Icc |
+attribute generated:
+- [path](?lemma=Set.In_Icc.is.InNeg)
+- [comm](?lemma=Set.In_Icc.is.InNeg)
+- [mp](?lemma=Set.In_Icc.is.InNeg)
+- [mpr](?lemma=Set.In_Icc.is.InNeg)
+- [mp.mt](?lemma=Set.In_Icc.is.InNeg)
+- [mpr.mt](?lemma=Set.In_Icc.is.InNeg)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

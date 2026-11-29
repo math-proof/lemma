@@ -10,10 +10,9 @@ open Vector Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqGetSplitAt_0'0 |
-| fin | Vector.EqGetSplitAt_0'0.fin |
+attribute generated:
+- [path](?lemma=Vector.EqGetSplitAt_0'0)
+- [fin](?lemma=Vector.EqGetSplitAt_0'0)
 -/
 @[path, fin]
 private lemma main

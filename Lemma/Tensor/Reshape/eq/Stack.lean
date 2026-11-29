@@ -8,10 +8,9 @@ open Bool Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Reshape.eq.Stack |
-| comm | Tensor.Stack.eq.Reshape |
+attribute generated:
+- [path](?lemma=Tensor.Reshape.eq.Stack)
+- [comm](?lemma=Tensor.Reshape.eq.Stack)
 -/
 @[path, comm]
 private lemma main

@@ -5,10 +5,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub |
-| fin | Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub.fin |
+attribute generated:
+- [path](?lemma=Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub)
+- [fin](?lemma=Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub)
 -/
 @[path, fin]
 private lemma main

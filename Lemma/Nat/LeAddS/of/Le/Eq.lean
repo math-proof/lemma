@@ -3,10 +3,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeAddS.of.Le.Eq |
-| comm 3 | Nat.GeAddS.of.Ge.Eq |
+attribute generated:
+- [path](?lemma=Nat.LeAddS.of.Le.Eq)
+- [comm 3](?lemma=Nat.LeAddS.of.Le.Eq)
 -/
 @[path, comm 3]
 private lemma main

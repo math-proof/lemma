@@ -6,11 +6,10 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.EqGet__1 |
-| fin | List.EqGet__1.fin |
-| subst 1 | List.EqGet__1.of.Eq_1 |
+attribute generated:
+- [path](?lemma=List.EqGet__1)
+- [fin](?lemma=List.EqGet__1)
+- [subst 1](?lemma=List.EqGet__1)
 -/
 @[path, fin, subst 1]
 private lemma main

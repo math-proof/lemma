@@ -6,12 +6,11 @@ open Real Complex Set Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.EqSquare.is.In_FinsetSqrt_NegSqrt |
-| comm | Complex.In_FinsetSqrt_NegSqrt.is.EqSquare |
-| mp | Complex.In_FinsetSqrt_NegSqrt.of.EqSquare |
-| mpr | Complex.EqSquare.of.In_FinsetSqrt_NegSqrt |
+attribute generated:
+- [path](?lemma=Complex.EqSquare.is.In_FinsetSqrt_NegSqrt)
+- [comm](?lemma=Complex.EqSquare.is.In_FinsetSqrt_NegSqrt)
+- [mp](?lemma=Complex.EqSquare.is.In_FinsetSqrt_NegSqrt)
+- [mpr](?lemma=Complex.EqSquare.is.In_FinsetSqrt_NegSqrt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

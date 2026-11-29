@@ -3,10 +3,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Fin.Sum_MulDeltaS.eq.Delta |
-| comm | Fin.Delta.eq.Sum_MulDeltaS |
+attribute generated:
+- [path](?lemma=Fin.Sum_MulDeltaS.eq.Delta)
+- [comm](?lemma=Fin.Sum_MulDeltaS.eq.Delta)
 -/
 @[path, comm]
 private lemma main

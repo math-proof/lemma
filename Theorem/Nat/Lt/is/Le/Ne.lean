@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Lt.is.Le.Ne |
-| comm | Nat.Le.Ne.is.Lt |
-| mp | Nat.Le.Ne.of.Lt |
-| mpr | Nat.Lt.of.Le.Ne |
+attribute generated:
+- [path](?lemma=Nat.Lt.is.Le.Ne)
+- [comm](?lemma=Nat.Lt.is.Le.Ne)
+- [mp](?lemma=Nat.Lt.is.Le.Ne)
+- [mpr](?lemma=Nat.Lt.is.Le.Ne)
 -/
 @[comm, mp, mpr]
 public theorem Nat.Lt.is.Le.Ne

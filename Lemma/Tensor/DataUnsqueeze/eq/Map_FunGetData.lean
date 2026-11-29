@@ -7,10 +7,9 @@ open Bool List Nat Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DataUnsqueeze.eq.Map_FunGetData |
-| fin | Tensor.DataUnsqueeze.eq.Map_FunGetData.fin |
+attribute generated:
+- [path](?lemma=Tensor.DataUnsqueeze.eq.Map_FunGetData)
+- [fin](?lemma=Tensor.DataUnsqueeze.eq.Map_FunGetData)
 -/
 @[path, fin]
 private lemma main

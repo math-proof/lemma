@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.HEq.is.EqCast.of.Eq |
-| comm | Bool.EqCast.is.HEq.of.Eq |
-| mp | Bool.EqCast.of.HEq.Eq |
-| mpr | Bool.HEq.of.EqCast.Eq |
+attribute generated:
+- [path](?lemma=Bool.HEq.is.EqCast.of.Eq)
+- [comm](?lemma=Bool.HEq.is.EqCast.of.Eq)
+- [mp](?lemma=Bool.HEq.is.EqCast.of.Eq)
+- [mpr](?lemma=Bool.HEq.is.EqCast.of.Eq)
 -/
 @[comm, mp, mpr]
 public theorem Bool.HEq.is.EqCast.of.Eq

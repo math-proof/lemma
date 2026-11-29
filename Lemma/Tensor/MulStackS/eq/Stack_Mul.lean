@@ -7,10 +7,9 @@ open Vector Nat Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MulStackS.eq.Stack_Mul |
-| comm | Tensor.Stack_Mul.eq.MulStackS |
+attribute generated:
+- [path](?lemma=Tensor.MulStackS.eq.Stack_Mul)
+- [comm](?lemma=Tensor.MulStackS.eq.Stack_Mul)
 -/
 @[path, comm]
 private lemma main

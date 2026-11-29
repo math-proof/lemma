@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.ItemNeg.eq.NegItem |
-| comm | Tensor.NegItem.eq.ItemNeg |
+attribute generated:
+- [path](?lemma=Tensor.ItemNeg.eq.NegItem)
+- [comm](?lemma=Tensor.ItemNeg.eq.NegItem)
 -/
 @[path, comm]
 private lemma main

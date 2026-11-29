@@ -3,11 +3,10 @@ open Hyperreal ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.of.EqSt_0.NotInfinite |
-| mt | Hyperreal.NeSt_0.of.NotInfinitesimal.NotInfinite |
-| mt 1 | Hyperreal.Infinite.of.EqSt_0.NotInfinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.EqSt_0.NotInfinite)
+- [mt](?lemma=Hyperreal.Infinitesimal.of.EqSt_0.NotInfinite)
+- [mt 1](?lemma=Hyperreal.Infinitesimal.of.EqSt_0.NotInfinite)
 -/
 @[path, mt, mt 1]
 private lemma main

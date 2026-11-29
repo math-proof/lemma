@@ -6,10 +6,9 @@ open Real Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.CosSub.eq.AddMulS |
-| comm | Vector.AddCosCos_SinSin.eq.CosSub |
+attribute generated:
+- [path](?lemma=Vector.CosSub.eq.AddMulS)
+- [comm](?lemma=Vector.CosSub.eq.AddMulS)
 -/
 @[path, comm]
 private lemma main

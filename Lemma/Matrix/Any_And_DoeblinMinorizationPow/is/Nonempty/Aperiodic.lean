@@ -5,12 +5,11 @@ import Mathlib.Data.Finset.Lattice.Fold
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Matrix.Any_And_DoeblinMinorizationPow.is.Nonempty.Aperiodic |
-| comm | Matrix.Nonempty.Aperiodic.is.Any_And_DoeblinMinorizationPow |
-| mp | Matrix.Nonempty.Aperiodic.of.Any_And_DoeblinMinorizationPow |
-| mpr | Matrix.Any_And_DoeblinMinorizationPow.of.Nonempty.Aperiodic |
+attribute generated:
+- [path](?lemma=Matrix.Any_And_DoeblinMinorizationPow.is.Nonempty.Aperiodic)
+- [comm](?lemma=Matrix.Any_And_DoeblinMinorizationPow.is.Nonempty.Aperiodic)
+- [mp](?lemma=Matrix.Any_And_DoeblinMinorizationPow.is.Nonempty.Aperiodic)
+- [mpr](?lemma=Matrix.Any_And_DoeblinMinorizationPow.is.Nonempty.Aperiodic)
 -/
 @[path, comm, mp, mpr]
 private lemma main

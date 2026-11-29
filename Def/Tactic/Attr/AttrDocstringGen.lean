@@ -321,6 +321,12 @@ def docstringFor (relPath : String) (attrs : List String) : IO String := do
     pure s!"| {label} | [{escapeMd name}](?lemma={pathModule}) |"
   return "/--\n| attributes | lemma |\n| :---: | :---: |\n" ++ String.intercalate "\n" rows ++ "\n-/"
 
+/-- Resolved lemma names, one per attribute, for `#check` verification in `py/docstring.py`. -/
+def namesFor (relPath : String) (attrs : List String) : IO (List String) := do
+  let tokens := tokensFromRelPath relPath
+  let customAttrs := attrs.filter (· != "path") |>.filter isCustomAttr
+  ("path" :: customAttrs).mapM (attrLemmaNameIO relPath tokens)
+
 def main (args : List String) : IO Unit := do
   match args with
   | ["--batch", path] =>
@@ -336,9 +342,13 @@ def main (args : List String) : IO Unit := do
         IO.println s!"FILE:{rel}"
         IO.println (← docstringFor rel attrs)
         IO.println "---"
+  | "--names" :: rel :: attrs =>
+    for name in (← namesFor rel attrs) do
+      IO.println name
   | rel :: attrs =>
     IO.println (← docstringFor rel attrs)
   | _ =>
     IO.println "usage: AttrDocstringGen <Lemma/.../File.lean> <attr> ..."
+    IO.println "       AttrDocstringGen --names <Lemma/.../File.lean> <attr> ..."
     IO.println "       AttrDocstringGen --batch <lines.txt>"
 

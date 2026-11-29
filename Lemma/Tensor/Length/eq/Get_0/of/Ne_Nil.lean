@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Length.eq.Get_0.of.Ne_Nil |
-| comm | Tensor.Get_0.eq.Length.of.Ne_Nil |
+attribute generated:
+- [path](?lemma=Tensor.Length.eq.Get_0.of.Ne_Nil)
+- [comm](?lemma=Tensor.Length.eq.Get_0.of.Ne_Nil)
 -/
 @[path, comm]
 private lemma main

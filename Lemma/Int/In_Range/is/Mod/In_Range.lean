@@ -10,12 +10,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Range.is.Mod.In_Range |
-| comm | Int.Mod.In_Range.is.In_Range |
-| mp | Int.Mod.In_Range.of.In_Range |
-| mpr | Int.In_Range.of.Mod.In_Range |
+attribute generated:
+- [path](?lemma=Int.In_Range.is.Mod.In_Range)
+- [comm](?lemma=Int.In_Range.is.Mod.In_Range)
+- [mp](?lemma=Int.In_Range.is.Mod.In_Range)
+- [mpr](?lemma=Int.In_Range.is.Mod.In_Range)
 -/
 @[path, comm, mp, mpr]
 private lemma main

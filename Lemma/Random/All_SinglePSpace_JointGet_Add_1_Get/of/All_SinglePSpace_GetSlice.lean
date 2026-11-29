@@ -189,9 +189,8 @@ private lemma SinglePSpace_Get_succ_Get_of_Get_succ_GetSlice
 If every process prefix `s[:n]` admits a density against the product reference
 measure, then so does the adjacent joint `(s[k + 1], s[k])`.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice |
+attribute generated:
+- [path](?lemma=Random.All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice)
 -/
 @[path]
 private lemma main

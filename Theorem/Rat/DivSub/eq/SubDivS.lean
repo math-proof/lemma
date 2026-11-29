@@ -9,10 +9,9 @@ open Int Rat
 public section
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.DivSub.eq.SubDivS |
-| comm | Rat.SubDivS.eq.DivSub |
+attribute generated:
+- [path](?lemma=Rat.DivSub.eq.SubDivS)
+- [comm](?lemma=Rat.DivSub.eq.SubDivS)
 -/
 @[path, comm]
 private lemma main

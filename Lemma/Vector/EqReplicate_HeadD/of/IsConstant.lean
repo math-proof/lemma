@@ -7,10 +7,9 @@ open Vector List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqReplicate_HeadD.of.IsConstant |
-| comm | Vector.Eq_Replicate_HeadD.of.IsConstant |
+attribute generated:
+- [path](?lemma=Vector.EqReplicate_HeadD.of.IsConstant)
+- [comm](?lemma=Vector.EqReplicate_HeadD.of.IsConstant)
 -/
 @[path, comm]
 private lemma main

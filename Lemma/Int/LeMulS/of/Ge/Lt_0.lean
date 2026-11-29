@@ -4,10 +4,9 @@ open Nat Int
 
 /--
 using comm2 for similar reason of Int.LeMulS.of.Ge.Le_0
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeMulS.of.Ge.Lt_0 |
-| comm 2 | Int.GeMulS.of.Le.Lt_0 |
+attribute generated:
+- [path](?lemma=Int.LeMulS.of.Ge.Lt_0)
+- [comm 2](?lemma=Int.LeMulS.of.Ge.Lt_0)
 -/
 @[path, comm 2]
 private lemma main

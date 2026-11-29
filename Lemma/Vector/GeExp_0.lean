@@ -1,4 +1,6 @@
 import Lemma.Real.GeExp_0
+import Instance.Data.Fin.Exp
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Functions
 open Real Vector Exp
 
@@ -15,5 +17,18 @@ private lemma main
   simp [Exp.exp, GetElem.getElem, EqGet0_0.fin]
   exact GeExp_0 x[i]
 
+@[path]
+private lemma Fun
+  [ExpPos α]
+-- given
+  (x : Fin n → α) :
+-- imply
+  exp x ≥ 0 := by
+-- proof
+  intro i
+  simp [Exp.exp]
+  exact GeExp_0 x[i]
+
 
 -- created on 2026-07-27
+-- updated on 2026-11-29

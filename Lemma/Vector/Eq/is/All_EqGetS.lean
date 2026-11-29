@@ -11,7 +11,7 @@ private lemma main
 -- proof
   aesop
 
-@[path, comm, mp, mpr]
+@[path, comm, mp, mpr, Fun]
 private lemma Fun
 -- given
   (a b : Fin n → α) :

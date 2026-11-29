@@ -9,11 +9,10 @@ open Bool Fin Tensor Vector Nat Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SEqRepeat |
-| cast | Tensor.Repeat.eq.Cast |
-| subst 1 | Tensor.SEqRepeat.of.Eq_1 |
+attribute generated:
+- [path](?lemma=Tensor.SEqRepeat)
+- [cast](?lemma=Tensor.SEqRepeat)
+- [subst 1](?lemma=Tensor.SEqRepeat)
 -/
 @[path, cast, subst 1]
 private lemma main

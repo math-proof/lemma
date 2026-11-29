@@ -7,15 +7,14 @@ open Rat Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.LtMul.is.Lt_Div.of.Gt_0 |
-| comm | Rat.Lt_Div.is.LtMul.of.Gt_0 |
-| mp   | Rat.Lt_Div.of.LtMul.Gt_0 |
-| mpr  | Rat.LtMul.of.Lt_Div.Gt_0 |
-| mp.comm | Rat.GtDiv.of.Gt_Mul.Gt_0 |
-| mpr.comm | Rat.Gt_Mul.of.GtDiv.Gt_0 |
-| comm.is | Rat.Gt_Mul.is.GtDiv.of.Gt_0 |
+attribute generated:
+- [path](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [comm](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [mp](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [mpr](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [mp.comm](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [mpr.comm](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
+- [comm.is](?lemma=Rat.LtMul.is.Lt_Div.of.Gt_0)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

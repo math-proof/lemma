@@ -4,10 +4,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetUnflatten.eq.Get_AddMul.of.Lt.Lt |
-| comm | Vector.Get_AddMul.eq.GetUnflatten.of.Lt.Lt |
+attribute generated:
+- [path](?lemma=Vector.GetUnflatten.eq.Get_AddMul.of.Lt.Lt)
+- [comm](?lemma=Vector.GetUnflatten.eq.Get_AddMul.of.Lt.Lt)
 -/
 @[path, comm]
 private lemma main

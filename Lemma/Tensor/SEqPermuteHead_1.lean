@@ -14,10 +14,9 @@ open List Vector Bool Tensor Fin
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SEqPermuteHead_1 |
-| comm | Tensor.SEq_PermuteHead_1 |
+attribute generated:
+- [path](?lemma=Tensor.SEqPermuteHead_1)
+- [comm](?lemma=Tensor.SEqPermuteHead_1)
 -/
 @[path, comm]
 private lemma main

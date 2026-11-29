@@ -8,10 +8,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DivAdd.eq.AddDivS |
-| comm | Tensor.AddDivS.eq.DivAdd |
+attribute generated:
+- [path](?lemma=Tensor.DivAdd.eq.AddDivS)
+- [comm](?lemma=Tensor.DivAdd.eq.AddDivS)
 -/
 @[path, comm]
 private lemma main

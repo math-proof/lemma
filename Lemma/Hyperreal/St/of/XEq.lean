@@ -7,10 +7,9 @@ open Hyperreal Rat ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.St.of.XEq |
-| mt | Hyperreal.NotXEq.of.NotSt |
+attribute generated:
+- [path](?lemma=Hyperreal.St.of.XEq)
+- [mt](?lemma=Hyperreal.St.of.XEq)
 -/
 @[path, mt]
 private lemma main

@@ -4,10 +4,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.SubAdd.eq.Sub_Sub.of.Ge |
-| comm | Nat.Sub_Sub.eq.SubAdd.of.Ge |
+attribute generated:
+- [path](?lemma=Nat.SubAdd.eq.Sub_Sub.of.Ge)
+- [comm](?lemma=Nat.SubAdd.eq.Sub_Sub.of.Ge)
 -/
 @[path, comm]
 private lemma main

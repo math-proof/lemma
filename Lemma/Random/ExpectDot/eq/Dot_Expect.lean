@@ -7,10 +7,9 @@ open Random
 The componentwise expectation of a constant matrix–vector product equals
 the matrix applied to the componentwise expectation of the vector.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectDot.eq.Dot_Expect |
-| comm | Random.Dot_Expect.eq.ExpectDot |
+attribute generated:
+- [path](?lemma=Random.ExpectDot.eq.Dot_Expect)
+- [comm](?lemma=Random.ExpectDot.eq.Dot_Expect)
 -/
 @[path, comm]
 private lemma main

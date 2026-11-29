@@ -7,10 +7,9 @@ open Random
 Multiplying a vector of conditional expectations by a constant matrix equals
 taking conditional expectation of each entry of the matrix–vector product.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Dot.eq.Expect |
-| comm | Random.Expect.eq.Dot |
+attribute generated:
+- [path](?lemma=Random.Dot.eq.Expect)
+- [comm](?lemma=Random.Dot.eq.Expect)
 -/
 @[path, comm]
 private lemma main

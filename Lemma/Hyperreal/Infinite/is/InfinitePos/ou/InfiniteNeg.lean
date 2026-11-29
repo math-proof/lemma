@@ -6,15 +6,14 @@ open Bool Hyperreal
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg |
-| comm | Hyperreal.InfinitePos.ou.InfiniteNeg.is.Infinite |
-| mp   | Hyperreal.InfinitePos.ou.InfiniteNeg.of.Infinite |
-| mpr  | Hyperreal.Infinite.of.InfinitePos.ou.InfiniteNeg |
-| mp.mt | Hyperreal.NotInfinite.of.NotInfinitePos.NotInfiniteNeg |
-| mpr.mt| Hyperreal.NotInfinitePos.NotInfiniteNeg.of.NotInfinite |
-| mpr.left  | Hyperreal.Infinite.of.InfinitePos |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [comm](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [mp](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [mpr](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [mp.mt](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [mpr.mt](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
+- [mpr.left](?lemma=Hyperreal.Infinite.is.InfinitePos.ou.InfiniteNeg)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt, mpr.left]
 private lemma main

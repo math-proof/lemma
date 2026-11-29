@@ -4,14 +4,13 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Icc.is.InSub |
-| comm | Int.InSub.is.In_Icc |
-| mp | Int.InSub.of.In_Icc |
-| mpr | Int.In_Icc.of.InSub |
-| mp.mt | Int.NotIn_Icc.of.NotInSub |
-| mpr.mt | Int.NotInSub.of.NotIn_Icc |
+attribute generated:
+- [path](?lemma=Int.In_Icc.is.InSub)
+- [comm](?lemma=Int.In_Icc.is.InSub)
+- [mp](?lemma=Int.In_Icc.is.InSub)
+- [mpr](?lemma=Int.In_Icc.is.InSub)
+- [mp.mt](?lemma=Int.In_Icc.is.InSub)
+- [mpr.mt](?lemma=Int.In_Icc.is.InSub)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

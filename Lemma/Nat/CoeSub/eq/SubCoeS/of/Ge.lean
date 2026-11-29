@@ -4,10 +4,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Nat.CoeSub.eq.SubCoeS.of.Ge](?lemma=Nat.CoeSub.eq.SubCoeS.of.Ge) |
-| comm | [Nat.SubCoeS.eq.CoeSub.of.Ge](?lemma=Nat.CoeSub.eq.SubCoeS.of.Ge) |
+attribute generated:
+- [path](?lemma=Nat.CoeSub.eq.SubCoeS.of.Ge)
+- [comm](?lemma=Nat.CoeSub.eq.SubCoeS.of.Ge)
 -/
 @[path, comm]
 private lemma main

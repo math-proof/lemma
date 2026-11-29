@@ -2,12 +2,11 @@ import Instance.Data.Tensor.Defs.Part2
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Coe.is.Eq |
-| comm | Tensor.Eq.is.Coe |
-| mp | Tensor.Eq.of.Coe |
-| mpr | Tensor.Coe.of.Eq |
+attribute generated:
+- [path](?lemma=Tensor.Coe.is.Eq)
+- [comm](?lemma=Tensor.Coe.is.Eq)
+- [mp](?lemma=Tensor.Coe.is.Eq)
+- [mpr](?lemma=Tensor.Coe.is.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

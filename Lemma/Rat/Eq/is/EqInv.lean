@@ -2,14 +2,13 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.Eq.is.EqInv |
-| comm | Rat.EqInv.is.Eq |
-| mp | Rat.EqInv.of.Eq |
-| mpr | Rat.Eq.of.EqInv |
-| mp.mt | Rat.Ne.of.NeInv |
-| mpr.mt | Rat.NeInv.of.Ne |
+attribute generated:
+- [path](?lemma=Rat.Eq.is.EqInv)
+- [comm](?lemma=Rat.Eq.is.EqInv)
+- [mp](?lemma=Rat.Eq.is.EqInv)
+- [mpr](?lemma=Rat.Eq.is.EqInv)
+- [mp.mt](?lemma=Rat.Eq.is.EqInv)
+- [mpr.mt](?lemma=Rat.Eq.is.EqInv)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

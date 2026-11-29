@@ -5,10 +5,9 @@ open Hyperreal Nat
 
 /--
 the hypotheses are arranged in the constructor order of multiplication a * b
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfinitesimalMul.of.NotInfinite.Infinitesimal |
-| mt 1 | Hyperreal.Infinite.of.NotInfinitesimalMul.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.InfinitesimalMul.of.NotInfinite.Infinitesimal)
+- [mt 1](?lemma=Hyperreal.InfinitesimalMul.of.NotInfinite.Infinitesimal)
 -/
 @[path, mt 1]
 private lemma main

@@ -7,10 +7,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetFlatten_AddMul.eq.Get |
-| fin | Vector.GetFlatten_AddMul.eq.Get.fin |
+attribute generated:
+- [path](?lemma=Vector.GetFlatten_AddMul.eq.Get)
+- [fin](?lemma=Vector.GetFlatten_AddMul.eq.Get)
 -/
 @[path, fin]
 private lemma main

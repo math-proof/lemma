@@ -3,10 +3,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapTriu.eq.TriuMap.of.EqUFn0'0 |
-| comm | Tensor.TriuMap.eq.MapTriu.of.EqUFn0'0 |
+attribute generated:
+- [path](?lemma=Tensor.MapTriu.eq.TriuMap.of.EqUFn0'0)
+- [comm](?lemma=Tensor.MapTriu.eq.TriuMap.of.EqUFn0'0)
 -/
 @[path, comm]
 private lemma main

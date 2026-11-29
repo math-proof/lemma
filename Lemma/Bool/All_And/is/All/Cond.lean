@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.All_And.is.All.Cond |
-| comm | Bool.All.Cond.is.All_And |
-| mp | Bool.All.Cond.of.All_And |
-| mpr | Bool.All_And.of.All.Cond |
+attribute generated:
+- [path](?lemma=Bool.All_And.is.All.Cond)
+- [comm](?lemma=Bool.All_And.is.All.Cond)
+- [mp](?lemma=Bool.All_And.is.All.Cond)
+- [mpr](?lemma=Bool.All_And.is.All.Cond)
 -/
 @[path, comm, mp, mpr]
 private lemma main

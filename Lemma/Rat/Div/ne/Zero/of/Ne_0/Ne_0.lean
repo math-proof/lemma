@@ -4,11 +4,10 @@ import Initialize.Tactic.Attr.Basic
 /--
 the hypotheses are arranged in the constructor order of division a / b
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.Div.ne.Zero.of.Ne_0.Ne_0 |
-| mt | Rat.Eq_0.of.Ne_0.Div.eq.Zero |
-| mt 1 | Rat.Eq_0.of.Div.eq.Zero.Ne_0 |
+attribute generated:
+- [path](?lemma=Rat.Div.ne.Zero.of.Ne_0.Ne_0)
+- [mt](?lemma=Rat.Div.ne.Zero.of.Ne_0.Ne_0)
+- [mt 1](?lemma=Rat.Div.ne.Zero.of.Ne_0.Ne_0)
 -/
 @[path, mt, mt 1]
 private lemma main

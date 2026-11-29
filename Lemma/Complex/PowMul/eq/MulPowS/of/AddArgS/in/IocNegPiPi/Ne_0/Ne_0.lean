@@ -3,10 +3,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.PowMul.eq.MulPowS.of.AddArgS.in.IocNegPiPi.Ne_0.Ne_0 |
-| comm | Complex.MulPowS.eq.PowMul.of.AddArgS.in.IocNegPiPi.Ne_0.Ne_0 |
+attribute generated:
+- [path](?lemma=Complex.PowMul.eq.MulPowS.of.AddArgS.in.IocNegPiPi.Ne_0.Ne_0)
+- [comm](?lemma=Complex.PowMul.eq.MulPowS.of.AddArgS.in.IocNegPiPi.Ne_0.Ne_0)
 -/
 @[path, comm]
 private lemma main

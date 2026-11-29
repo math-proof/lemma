@@ -2,10 +2,9 @@ import Instance.Data.Tensor.Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetDite.eq.Get.of.Cond |
-| fin | Tensor.GetDite.eq.Get.of.Cond.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetDite.eq.Get.of.Cond)
+- [fin](?lemma=Tensor.GetDite.eq.Get.of.Cond)
 -/
 @[path, fin]
 private lemma main

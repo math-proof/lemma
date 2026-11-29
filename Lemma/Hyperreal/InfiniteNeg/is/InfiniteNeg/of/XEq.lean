@@ -41,11 +41,10 @@ private lemma mp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfiniteNeg.is.InfiniteNeg.of.XEq |
-| mp   | Hyperreal.InfiniteNeg.of.InfiniteNeg.XEq |
-| mp.mt | Hyperreal.NotInfiniteNeg.of.NotInfiniteNeg.XEq |
+attribute generated:
+- [path](?lemma=Hyperreal.InfiniteNeg.is.InfiniteNeg.of.XEq)
+- [mp](?lemma=Hyperreal.InfiniteNeg.is.InfiniteNeg.of.XEq)
+- [mp.mt](?lemma=Hyperreal.InfiniteNeg.is.InfiniteNeg.of.XEq)
 -/
 @[path, mp and, mp.mt]
 private lemma main

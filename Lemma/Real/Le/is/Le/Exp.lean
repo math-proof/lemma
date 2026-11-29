@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.Le.is.Le.Exp |
-| mp | Real.Le.Exp.of.Le |
-| mpr | Real.Le.of.Le.Exp |
+attribute generated:
+- [path](?lemma=Real.Le.is.Le.Exp)
+- [mp](?lemma=Real.Le.is.Le.Exp)
+- [mpr](?lemma=Real.Le.is.Le.Exp)
 -/
 @[path, mp, mpr]
 private lemma main

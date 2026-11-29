@@ -6,10 +6,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.Zero.eq.Replicate](?lemma=Vector.Zero.eq.Replicate) |
-| comm | [Vector.Replicate.eq.Zero](?lemma=Vector.Replicate.eq.Zero) |
+attribute generated:
+- [path](?lemma=Vector.Zero.eq.Replicate)
+- [comm](?lemma=Vector.Replicate.eq.Zero)
 -/
 @[path, comm]
 private lemma main

@@ -6,10 +6,9 @@ open Hyperreal
 /--
 constructor order of substraction of a - (a - b) = b
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.of.Infinitesimal.InfinitesimalSub |
-| mt | Hyperreal.NotInfinitesimalSub.of.Infinitesimal.NotInfinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.Infinitesimal.InfinitesimalSub)
+- [mt](?lemma=Hyperreal.Infinitesimal.of.Infinitesimal.InfinitesimalSub)
 -/
 @[path, mt]
 private lemma main

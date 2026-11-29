@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Range.is.Any_Eq_AddMul |
-| comm | Int.Any_Eq_AddMul.is.In_Range |
-| mp | Int.Any_Eq_AddMul.of.In_Range |
-| mpr | Int.In_Range.of.Any_Eq_AddMul |
+attribute generated:
+- [path](?lemma=Int.In_Range.is.Any_Eq_AddMul)
+- [comm](?lemma=Int.In_Range.is.Any_Eq_AddMul)
+- [mp](?lemma=Int.In_Range.is.Any_Eq_AddMul)
+- [mpr](?lemma=Int.In_Range.is.Any_Eq_AddMul)
 -/
 @[path, comm, mp, mpr]
 private lemma main

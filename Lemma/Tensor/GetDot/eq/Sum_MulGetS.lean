@@ -13,10 +13,9 @@ set_option maxHeartbeats 200000
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetDot.eq.Sum_MulGetS |
-| fin | Tensor.GetDot.eq.Sum_MulGetS.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetDot.eq.Sum_MulGetS)
+- [fin](?lemma=Tensor.GetDot.eq.Sum_MulGetS)
 -/
 @[path, fin]
 private lemma main

@@ -4,11 +4,10 @@ open Vector Fin
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Any_And_EqGetFlatten.of.Lt_Mul |
-| fin | Vector.Any_And_EqGetFlatten.of.Lt_Mul.fin |
-| val | Vector.Any_And_EqGetFlatten.of.Lt_Mul.val |
+attribute generated:
+- [path](?lemma=Vector.Any_And_EqGetFlatten.of.Lt_Mul)
+- [fin](?lemma=Vector.Any_And_EqGetFlatten.of.Lt_Mul)
+- [val](?lemma=Vector.Any_And_EqGetFlatten.of.Lt_Mul)
 -/
 @[path, fin, val]
 private lemma main

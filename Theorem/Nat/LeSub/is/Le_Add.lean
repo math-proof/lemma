@@ -8,15 +8,14 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeSub.is.Le_Add |
-| comm | Nat.Le_Add.is.LeSub |
-| mp   | Nat.Le_Add.of.LeSub |
-| mpr  | Nat.LeSub.of.Le_Add |
-| mp.comm | Nat.GeAdd.of.Ge_Sub |
-| mpr.comm | Nat.Ge_Sub.of.GeAdd |
-| comm.is | Nat.Ge_Sub.is.GeAdd |
+attribute generated:
+- [path](?lemma=Nat.LeSub.is.Le_Add)
+- [comm](?lemma=Nat.LeSub.is.Le_Add)
+- [mp](?lemma=Nat.LeSub.is.Le_Add)
+- [mpr](?lemma=Nat.LeSub.is.Le_Add)
+- [mp.comm](?lemma=Nat.LeSub.is.Le_Add)
+- [mpr.comm](?lemma=Nat.LeSub.is.Le_Add)
+- [comm.is](?lemma=Nat.LeSub.is.Le_Add)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private theorem main

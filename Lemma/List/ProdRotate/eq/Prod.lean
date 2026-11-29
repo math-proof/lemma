@@ -4,10 +4,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.ProdRotate.eq.Prod |
-| comm | List.Prod.eq.ProdRotate |
+attribute generated:
+- [path](?lemma=List.ProdRotate.eq.Prod)
+- [comm](?lemma=List.ProdRotate.eq.Prod)
 -/
 @[path, comm]
 private lemma main

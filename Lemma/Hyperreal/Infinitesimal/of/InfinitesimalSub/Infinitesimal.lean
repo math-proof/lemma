@@ -5,10 +5,9 @@ open Hyperreal
 /--
 constructor order of addition of (a - b) + b = a
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.of.InfinitesimalSub.Infinitesimal |
-| mt 1 | Hyperreal.NotInfinitesimalSub.of.NotInfinitesimal.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalSub.Infinitesimal)
+- [mt 1](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalSub.Infinitesimal)
 -/
 @[path, mt 1]
 private lemma main

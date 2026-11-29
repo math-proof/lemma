@@ -14,9 +14,8 @@ Holds for the empty set as well (`0 = 0 - 0 / 0` via Mathlib `0 / 0 = 0`).
 Specializes to the `Fin n` form
 `∑ j, (z j - (∑ k, z k) / n)² = (∑ j, z j²) - n * ((∑ k, z k) / n)²`
 by taking `s = univ`.
-| attributes | lemma |
-| :---: | :---: |
-| path | Finset.Sum_SquareSub_DivSum.eq.Sub_DivSquareSum |
+attribute generated:
+- [path](?lemma=Finset.Sum_SquareSub_DivSum.eq.Sub_DivSquareSum)
 -/
 @[path]
 private lemma main

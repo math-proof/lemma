@@ -7,10 +7,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.CosSub.eq.AddMulS |
-| comm | Tensor.AddCosCos_SinSin.eq.CosSub |
+attribute generated:
+- [path](?lemma=Tensor.CosSub.eq.AddMulS)
+- [comm](?lemma=Tensor.CosSub.eq.AddMulS)
 -/
 @[path, comm]
 private lemma main

@@ -8,10 +8,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Div.eq.Div_Reshape |
-| comm | Tensor.Div_Reshape.eq.Div |
+attribute generated:
+- [path](?lemma=Tensor.Div.eq.Div_Reshape)
+- [comm](?lemma=Tensor.Div.eq.Div_Reshape)
 -/
 @[path, comm]
 private lemma main

@@ -33,12 +33,11 @@ private lemma prodTail (s : List ℕ) (d : ℕ) :
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0 |
-| fin | Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0.fin |
-| cast | Tensor.GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0 |
-| cast.fin | Tensor.GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0)
+- [fin](?lemma=Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0)
+- [cast](?lemma=Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0)
+- [cast.fin](?lemma=Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0)
 -/
 @[path, fin, cast, cast.fin]
 private lemma main

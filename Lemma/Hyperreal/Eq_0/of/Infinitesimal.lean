@@ -4,10 +4,9 @@ open Hyperreal
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Eq_0.of.Infinitesimal |
-| mt   | Hyperreal.NotInfinitesimal.of.Ne_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.Eq_0.of.Infinitesimal)
+- [mt](?lemma=Hyperreal.Eq_0.of.Infinitesimal)
 -/
 @[path, mt]
 private lemma main

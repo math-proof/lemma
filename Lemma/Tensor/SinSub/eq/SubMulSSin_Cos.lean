@@ -7,10 +7,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SinSub.eq.SubMulSSin_Cos |
-| comm | Tensor.SubMulSSin_Cos.eq.SinSub |
+attribute generated:
+- [path](?lemma=Tensor.SinSub.eq.SubMulSSin_Cos)
+- [comm](?lemma=Tensor.SinSub.eq.SubMulSSin_Cos)
 -/
 @[path, comm]
 private lemma main

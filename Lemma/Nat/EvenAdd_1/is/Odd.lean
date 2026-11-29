@@ -4,12 +4,11 @@ open Nat Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.EvenAdd_1.is.Odd |
-| comm | Nat.Odd.is.EvenAdd_1 |
-| mp | Nat.Odd.of.EvenAdd_1 |
-| mpr | Nat.EvenAdd_1.of.Odd |
+attribute generated:
+- [path](?lemma=Nat.EvenAdd_1.is.Odd)
+- [comm](?lemma=Nat.EvenAdd_1.is.Odd)
+- [mp](?lemma=Nat.EvenAdd_1.is.Odd)
+- [mpr](?lemma=Nat.EvenAdd_1.is.Odd)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -6,10 +6,9 @@ public import Theorem.Lean.Meta.Expr
 public section
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.GeCeil |
-| comm | Int.Le_Ceil |
+attribute generated:
+- [path](?lemma=Int.GeCeil)
+- [comm](?lemma=Int.GeCeil)
 -/
 @[path, comm]
 private theorem main

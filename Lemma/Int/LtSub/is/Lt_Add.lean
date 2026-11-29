@@ -15,16 +15,15 @@ private lemma left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LtSub.is.Lt_Add |
-| comm | Int.Lt_Add.is.LtSub |
-| mp | Int.Lt_Add.of.LtSub |
-| mpr | Int.LtSub.of.Lt_Add |
-| mp.comm | Int.GtAdd.of.Gt_Sub |
-| mpr.comm | Int.Gt_Sub.of.GtAdd |
-| comm.is | Int.Gt_Sub.is.GtAdd |
-| is.comm | Int.GtAdd.is.Gt_Sub |
+attribute generated:
+- [path](?lemma=Int.LtSub.is.Lt_Add)
+- [comm](?lemma=Int.LtSub.is.Lt_Add)
+- [mp](?lemma=Int.LtSub.is.Lt_Add)
+- [mpr](?lemma=Int.LtSub.is.Lt_Add)
+- [mp.comm](?lemma=Int.LtSub.is.Lt_Add)
+- [mpr.comm](?lemma=Int.LtSub.is.Lt_Add)
+- [comm.is](?lemma=Int.LtSub.is.Lt_Add)
+- [is.comm](?lemma=Int.LtSub.is.Lt_Add)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm]
 private lemma main

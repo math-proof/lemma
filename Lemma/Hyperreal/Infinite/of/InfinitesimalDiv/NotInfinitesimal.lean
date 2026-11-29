@@ -5,11 +5,10 @@ open Hyperreal Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal |
-| mt   | Hyperreal.NotInfinitesimalDiv.of.NotInfinite.NotInfinitesimal |
-| mt 1 | Hyperreal.Infinitesimal.of.InfinitesimalDiv.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal)
+- [mt](?lemma=Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal)
+- [mt 1](?lemma=Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal)
 -/
 @[path, mt, mt 1]
 private lemma main

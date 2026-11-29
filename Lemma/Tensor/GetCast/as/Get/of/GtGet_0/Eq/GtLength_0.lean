@@ -3,12 +3,11 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0 |
-| fin | Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0.fin |
-| cast | Tensor.GetCast.eq.Cast_Get.of.GtGet_0.Eq.GtLength_0 |
-| cast.fin | Tensor.GetCast.eq.Cast_Get.of.GtGet_0.Eq.GtLength_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0)
+- [fin](?lemma=Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0)
+- [cast](?lemma=Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0)
+- [cast.fin](?lemma=Tensor.GetCast.as.Get.of.GtGet_0.Eq.GtLength_0)
 -/
 @[path, fin, cast, cast.fin]
 private lemma main

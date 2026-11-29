@@ -6,10 +6,9 @@ open Hyperreal Rat
 
 /--
 the hypotheses are arranged in the constructor order of substraction a / b
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfiniteDiv.of.NotInfinitesimal.Infinitesimal |
-| mt 1 | Hyperreal.Infinitesimal.of.NotInfiniteDiv.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.InfiniteDiv.of.NotInfinitesimal.Infinitesimal)
+- [mt 1](?lemma=Hyperreal.InfiniteDiv.of.NotInfinitesimal.Infinitesimal)
 -/
 @[path, mt 1]
 private lemma main

@@ -3,14 +3,13 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.Coe.is.Eq |
-| comm | Real.Eq.is.EqCoeS |
-| mp | Real.Eq.of.EqCoeS |
-| mpr | Real.EqCoeS.of.Eq |
-| mp.mt | Real.NeCoeS.of.Ne |
-| mpr.mt | Real.Ne.of.NeCoeS |
+attribute generated:
+- [path](?lemma=Real.Coe.is.Eq)
+- [comm](?lemma=Real.Coe.is.Eq)
+- [mp](?lemma=Real.Coe.is.Eq)
+- [mpr](?lemma=Real.Coe.is.Eq)
+- [mp.mt](?lemma=Real.Coe.is.Eq)
+- [mpr.mt](?lemma=Real.Coe.is.Eq)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

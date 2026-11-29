@@ -7,12 +7,11 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Mul_Neg.eq.NegMul |
-| comm | Tensor.NegMul.eq.Mul_Neg |
-| scalar | Tensor.Mul_Neg.eq.NegMul.scalar |
-| comm.scalar | Tensor.NegMul.eq.Mul_Neg.scalar |
+attribute generated:
+- [path](?lemma=Tensor.Mul_Neg.eq.NegMul)
+- [comm](?lemma=Tensor.Mul_Neg.eq.NegMul)
+- [scalar](?lemma=Tensor.Mul_Neg.eq.NegMul)
+- [comm.scalar](?lemma=Tensor.Mul_Neg.eq.NegMul)
 -/
 @[path, comm]
 private lemma main

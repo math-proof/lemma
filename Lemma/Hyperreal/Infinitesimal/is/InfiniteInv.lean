@@ -7,14 +7,13 @@ open Hyperreal Nat Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.is.InfiniteInv |
-| comm | Hyperreal.InfiniteInv.is.Infinitesimal |
-| mp   | Hyperreal.InfiniteInv.of.Infinitesimal |
-| mpr 1| Hyperreal.Infinitesimal.of.InfiniteInv |
-| mp.mt | Hyperreal.NotInfinitesimal.of.NotInfiniteInv |
-| mpr.mt 1| Hyperreal.NotInfiniteInv.of.NotInfinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
+- [comm](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
+- [mp](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
+- [mpr 1](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
+- [mp.mt](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
+- [mpr.mt 1](?lemma=Hyperreal.Infinitesimal.is.InfiniteInv)
 -/
 @[path, comm, mp, mpr 1, mp.mt, mpr.mt 1]
 private lemma main

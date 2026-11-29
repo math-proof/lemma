@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Ceil.eq.AddFloor_1.is.NotIn_Range |
-| comm | Set.NotIn_Range.is.Ceil.eq.AddFloor_1 |
-| mp | Set.NotIn_Range.of.Ceil.eq.AddFloor_1 |
-| mpr | Set.Ceil.eq.AddFloor_1.of.NotIn_Range |
+attribute generated:
+- [path](?lemma=Set.Ceil.eq.AddFloor_1.is.NotIn_Range)
+- [comm](?lemma=Set.Ceil.eq.AddFloor_1.is.NotIn_Range)
+- [mp](?lemma=Set.Ceil.eq.AddFloor_1.is.NotIn_Range)
+- [mpr](?lemma=Set.Ceil.eq.AddFloor_1.is.NotIn_Range)
 -/
 @[path, comm, mp, mpr]
 private lemma main

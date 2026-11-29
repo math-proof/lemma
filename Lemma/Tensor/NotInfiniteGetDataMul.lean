@@ -6,10 +6,9 @@ open Hyperreal Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.NotInfiniteGetDataMul |
-| fin | Tensor.NotInfiniteGetDataMul.fin |
+attribute generated:
+- [path](?lemma=Tensor.NotInfiniteGetDataMul)
+- [fin](?lemma=Tensor.NotInfiniteGetDataMul)
 -/
 @[path, fin]
 private lemma main

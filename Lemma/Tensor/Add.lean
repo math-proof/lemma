@@ -6,10 +6,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Add |
-| comm | Tensor.Add.comm |
+attribute generated:
+- [path](?lemma=Tensor.Add)
+- [comm](?lemma=Tensor.Add)
 -/
 @[path, comm]
 private lemma main

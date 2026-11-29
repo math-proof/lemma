@@ -4,10 +4,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Nat.OfNat.eq.Cast](?lemma=Nat.OfNat.eq.Cast) |
-| comm | [Nat.Cast.eq.OfNat](?lemma=Nat.OfNat.eq.Cast) |
+attribute generated:
+- [path](?lemma=Nat.OfNat.eq.Cast)
+- [comm](?lemma=Nat.OfNat.eq.Cast)
 -/
 @[path, comm]
 private lemma main

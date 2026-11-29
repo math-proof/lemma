@@ -4,10 +4,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Div.eq.Mul_Inv |
-| comm | Vector.Mul_Inv.eq.Div |
+attribute generated:
+- [path](?lemma=Vector.Div.eq.Mul_Inv)
+- [comm](?lemma=Vector.Div.eq.Mul_Inv)
 -/
 @[path, comm]
 private lemma main

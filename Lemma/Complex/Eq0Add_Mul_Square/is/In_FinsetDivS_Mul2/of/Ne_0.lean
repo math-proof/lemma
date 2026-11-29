@@ -5,12 +5,11 @@ open Int Nat Rat Complex Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0 |
-| comm | Complex.In_FinsetDivS_Mul2.is.Eq0Add_Mul_Square.of.Ne_0 |
-| mp | Complex.In_FinsetDivS_Mul2.of.Eq0Add_Mul_Square.Ne_0 |
-| mpr | Complex.Eq0Add_Mul_Square.of.In_FinsetDivS_Mul2.Ne_0 |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
+- [comm](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
+- [mp](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
+- [mpr](?lemma=Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

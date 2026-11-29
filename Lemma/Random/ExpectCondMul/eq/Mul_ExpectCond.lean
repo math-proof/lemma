@@ -6,10 +6,9 @@ open MeasureTheory
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectCondMul.eq.Mul_ExpectCond |
-| comm | Random.Mul_ExpectCond.eq.ExpectCondMul |
+attribute generated:
+- [path](?lemma=Random.ExpectCondMul.eq.Mul_ExpectCond)
+- [comm](?lemma=Random.ExpectCondMul.eq.Mul_ExpectCond)
 -/
 @[path, comm]
 private lemma main

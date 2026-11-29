@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Range.is.Any_Eq |
-| comm | Set.Any_Eq.is.In_Range |
-| mp | Set.Any_Eq.of.In_Range |
-| mpr | Set.In_Range.of.Any_Eq |
+attribute generated:
+- [path](?lemma=Set.In_Range.is.Any_Eq)
+- [comm](?lemma=Set.In_Range.is.Any_Eq)
+- [mp](?lemma=Set.In_Range.is.Any_Eq)
+- [mpr](?lemma=Set.In_Range.is.Any_Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

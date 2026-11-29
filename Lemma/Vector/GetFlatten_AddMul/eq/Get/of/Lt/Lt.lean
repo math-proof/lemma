@@ -4,10 +4,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetFlatten_AddMul.eq.Get.of.Lt.Lt |
-| fin | Vector.GetFlatten_AddMul.eq.Get.of.Lt.Lt.fin |
+attribute generated:
+- [path](?lemma=Vector.GetFlatten_AddMul.eq.Get.of.Lt.Lt)
+- [fin](?lemma=Vector.GetFlatten_AddMul.eq.Get.of.Lt.Lt)
 -/
 @[path, fin]
 private lemma main

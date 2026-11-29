@@ -3,12 +3,11 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Ge0Mul.is.Ge0MulDataS |
-| comm | Tensor.Ge0MulDataS.is.Ge0Mul |
-| mp | Tensor.Ge0MulDataS.of.Ge0Mul |
-| mpr | Tensor.Ge0Mul.of.Ge0MulDataS |
+attribute generated:
+- [path](?lemma=Tensor.Ge0Mul.is.Ge0MulDataS)
+- [comm](?lemma=Tensor.Ge0Mul.is.Ge0MulDataS)
+- [mp](?lemma=Tensor.Ge0Mul.is.Ge0MulDataS)
+- [mpr](?lemma=Tensor.Ge0Mul.is.Ge0MulDataS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

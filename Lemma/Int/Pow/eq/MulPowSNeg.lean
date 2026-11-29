@@ -4,10 +4,9 @@ open Int Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Pow.eq.MulPowSNeg |
-| comm | Int.MulPowSNeg.eq.Pow |
+attribute generated:
+- [path](?lemma=Int.Pow.eq.MulPowSNeg)
+- [comm](?lemma=Int.Pow.eq.MulPowSNeg)
 -/
 @[path, comm]
 private lemma main

@@ -6,10 +6,9 @@ import Lemma.Int.Le0Sub.is.Ge
 open Nat Int
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.GeMulS.of.Le.Lt_0 |
-| comm 2 | Int.LeMulS.of.Ge.Lt_0 |
+attribute generated:
+- [path](?lemma=Int.GeMulS.of.Le.Lt_0)
+- [comm 2](?lemma=Int.GeMulS.of.Le.Lt_0)
 -/
 @[path, comm 2]
 private lemma main

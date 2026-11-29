@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.Mul.eq.Grad |
-| comm | Real.Grad.eq.Mul |
+attribute generated:
+- [path](?lemma=Real.Mul.eq.Grad)
+- [comm](?lemma=Real.Mul.eq.Grad)
 -/
 @[path, comm]
 private lemma main

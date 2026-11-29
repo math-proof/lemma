@@ -4,10 +4,9 @@ open Int Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Lt.of.Le_Sub_1 |
-| comm 1 | Int.Gt.of.GeSub_1 |
+attribute generated:
+- [path](?lemma=Int.Lt.of.Le_Sub_1)
+- [comm 1](?lemma=Int.Lt.of.Le_Sub_1)
 -/
 @[path, comm 1]
 private lemma main

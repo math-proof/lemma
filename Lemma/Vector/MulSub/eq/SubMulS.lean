@@ -6,10 +6,9 @@ open Vector Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.MulSub.eq.SubMulS |
-| comm | Vector.SubMulS.eq.MulSub |
+attribute generated:
+- [path](?lemma=Vector.MulSub.eq.SubMulS)
+- [comm](?lemma=Vector.MulSub.eq.SubMulS)
 -/
 @[path, comm]
 private lemma main

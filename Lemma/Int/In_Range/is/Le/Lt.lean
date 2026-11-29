@@ -4,12 +4,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Range.is.Le.Lt |
-| comm | Int.Le.Lt.is.In_Range |
-| mp | Int.Le.Lt.of.In_Range |
-| mpr | Int.In_Range.of.Le.Lt |
+attribute generated:
+- [path](?lemma=Int.In_Range.is.Le.Lt)
+- [comm](?lemma=Int.In_Range.is.Le.Lt)
+- [mp](?lemma=Int.In_Range.is.Le.Lt)
+- [mpr](?lemma=Int.In_Range.is.Le.Lt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

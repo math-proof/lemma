@@ -4,12 +4,11 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Pow_4.is.In_Ite_FinsetS |
-| comm | Complex.In_Ite_FinsetS.is.Eq0Add_Pow_4 |
-| mp | Complex.In_Ite_FinsetS.of.Eq0Add_Pow_4 |
-| mpr | Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetS)
+- [comm](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetS)
+- [mp](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetS)
+- [mpr](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

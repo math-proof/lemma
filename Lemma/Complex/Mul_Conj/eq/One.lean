@@ -4,10 +4,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Mul_Conj.eq.One |
-| comm | Complex.One.eq.Mul_Conj |
+attribute generated:
+- [path](?lemma=Complex.Mul_Conj.eq.One)
+- [comm](?lemma=Complex.Mul_Conj.eq.One)
 -/
 @[path, comm]
 private lemma main :

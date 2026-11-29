@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_SDiff.is.And_NotIn |
-| comm | Set.And_NotIn.is.In_SDiff |
-| mp | Set.And_NotIn.of.In_SDiff |
-| mpr | Set.In_SDiff.of.And_NotIn |
+attribute generated:
+- [path](?lemma=Set.In_SDiff.is.And_NotIn)
+- [comm](?lemma=Set.In_SDiff.is.And_NotIn)
+- [mp](?lemma=Set.In_SDiff.is.And_NotIn)
+- [mpr](?lemma=Set.In_SDiff.is.And_NotIn)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -5,10 +5,9 @@ open Nat Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.ResizeMap.eq.MapResize |
-| comm | Vector.MapResize.eq.ResizeMap |
+attribute generated:
+- [path](?lemma=Vector.ResizeMap.eq.MapResize)
+- [comm](?lemma=Vector.ResizeMap.eq.MapResize)
 -/
 @[path, comm]
 private lemma main

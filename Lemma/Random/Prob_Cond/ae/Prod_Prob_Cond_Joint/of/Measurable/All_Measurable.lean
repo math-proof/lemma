@@ -136,10 +136,9 @@ The empty product (\(n = 0\)) is \(1\) off a \(\pi\)-null set where the density 
 vanishes. Prefixes are taken with respect to the product reference measure on
 \(\mathrm{Fin}\, n \to \mathcal{S}\).
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable |
-| comm | Random.Prod_Prob_Cond_Joint.ae.Prob_Cond.of.Measurable.All_Measurable |
+attribute generated:
+- [path](?lemma=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
+- [comm](?lemma=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
 -/
 @[path, comm]
 private lemma main

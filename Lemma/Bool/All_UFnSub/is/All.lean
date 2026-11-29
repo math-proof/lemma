@@ -3,12 +3,11 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.All_UFnSub.is.All |
-| comm | Bool.All.is.All_UFnSub |
-| mp | Bool.All.of.All_UFnSub |
-| mpr | Bool.All_UFnSub.of.All |
+attribute generated:
+- [path](?lemma=Bool.All_UFnSub.is.All)
+- [comm](?lemma=Bool.All_UFnSub.is.All)
+- [mp](?lemma=Bool.All_UFnSub.is.All)
+- [mpr](?lemma=Bool.All_UFnSub.is.All)
 -/
 @[path, comm, mp, mpr]
 private lemma main

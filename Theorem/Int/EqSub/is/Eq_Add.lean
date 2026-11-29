@@ -17,18 +17,17 @@ private lemma left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.EqSub.is.Eq_Add |
-| comm | Int.Eq_Add.is.EqSub |
-| mp | Int.Eq_Add.of.EqSub |
-| mpr | Int.EqSub.of.Eq_Add |
-| mp.comm | Int.EqAdd.of.Eq_Sub |
-| mpr.comm | Int.Eq_Sub.of.EqAdd |
-| comm.is | Int.Eq_Sub.is.EqAdd |
-| is.comm | Int.EqAdd.is.Eq_Sub |
-| mp.mt | Int.NeSub.of.Ne_Add |
-| mpr.mt | Int.Ne_Add.of.NeSub |
+attribute generated:
+- [path](?lemma=Int.EqSub.is.Eq_Add)
+- [comm](?lemma=Int.EqSub.is.Eq_Add)
+- [mp](?lemma=Int.EqSub.is.Eq_Add)
+- [mpr](?lemma=Int.EqSub.is.Eq_Add)
+- [mp.comm](?lemma=Int.EqSub.is.Eq_Add)
+- [mpr.comm](?lemma=Int.EqSub.is.Eq_Add)
+- [comm.is](?lemma=Int.EqSub.is.Eq_Add)
+- [is.comm](?lemma=Int.EqSub.is.Eq_Add)
+- [mp.mt](?lemma=Int.EqSub.is.Eq_Add)
+- [mpr.mt](?lemma=Int.EqSub.is.Eq_Add)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm, mp.mt, mpr.mt]
 private lemma main

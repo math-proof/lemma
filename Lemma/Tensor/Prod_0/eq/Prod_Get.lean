@@ -10,12 +10,11 @@ open Fin Tensor Vector Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Prod_0.eq.Prod_Get |
-| fin | Tensor.Prod_0.eq.Prod_Get.fin |
-| comm | Tensor.Prod_Get.eq.Prod_0 |
-| fin.comm | Tensor.Prod_Get.eq.Prod_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.Prod_0.eq.Prod_Get)
+- [fin](?lemma=Tensor.Prod_0.eq.Prod_Get)
+- [comm](?lemma=Tensor.Prod_0.eq.Prod_Get)
+- [fin.comm](?lemma=Tensor.Prod_0.eq.Prod_Get)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

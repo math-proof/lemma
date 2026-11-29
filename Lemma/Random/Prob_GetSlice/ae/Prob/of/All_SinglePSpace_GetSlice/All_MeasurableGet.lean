@@ -13,9 +13,8 @@ open scoped ProbabilityTheory
 The length-1 prefix density agrees with the density of the initial state,
 almost surely, by the measure-preserving identification `Fin 1 → 𝒮 ≃ 𝒮`.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Prob_GetSlice.ae.Prob.of.All_SinglePSpace_GetSlice.All_MeasurableGet |
+attribute generated:
+- [path](?lemma=Random.Prob_GetSlice.ae.Prob.of.All_SinglePSpace_GetSlice.All_MeasurableGet)
 -/
 @[path]
 private lemma main

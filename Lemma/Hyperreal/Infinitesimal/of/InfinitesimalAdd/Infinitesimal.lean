@@ -6,10 +6,9 @@ open Hyperreal Nat
 /--
 the hypotheses are arranged in the constructor order of substraction x + y - x
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal |
-| mt 1 | Hyperreal.NotInfinitesimalAdd.of.NotInfinitesimal.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal)
+- [mt 1](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal)
 -/
 @[path, mt 1]
 private lemma main

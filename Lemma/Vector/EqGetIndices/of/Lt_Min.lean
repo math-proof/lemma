@@ -26,7 +26,7 @@ private lemma main
     apply EqGetSlicedIndices.of.Lt.Le.Gt_0
     simp_all [EqAdd_Mul_DivSub1Sign_2]
 
-@[path]
+@[path, Fun]
 private lemma Fun
   {i n m : ℕ}
 -- given

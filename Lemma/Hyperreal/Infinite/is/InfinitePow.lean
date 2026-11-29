@@ -4,14 +4,13 @@ open Hyperreal
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinite.is.InfinitePow |
-| comm | Hyperreal.InfinitePow.is.Infinite |
-| mp   | Hyperreal.InfinitePow.of.Infinite |
-| mpr  | Hyperreal.Infinite.of.InfinitePow |
-| mp.mt | Hyperreal.NotInfinite.of.NotInfinitePow |
-| mpr.mt | Hyperreal.NotInfinitePow.of.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.InfinitePow)
+- [comm](?lemma=Hyperreal.Infinite.is.InfinitePow)
+- [mp](?lemma=Hyperreal.Infinite.is.InfinitePow)
+- [mpr](?lemma=Hyperreal.Infinite.is.InfinitePow)
+- [mp.mt](?lemma=Hyperreal.Infinite.is.InfinitePow)
+- [mpr.mt](?lemma=Hyperreal.Infinite.is.InfinitePow)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

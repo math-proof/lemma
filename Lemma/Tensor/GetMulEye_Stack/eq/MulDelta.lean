@@ -6,10 +6,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetMulEye_Stack.eq.MulDelta |
-| comm | Tensor.MulDelta.eq.GetMulEye_Stack |
+attribute generated:
+- [path](?lemma=Tensor.GetMulEye_Stack.eq.MulDelta)
+- [comm](?lemma=Tensor.GetMulEye_Stack.eq.MulDelta)
 -/
 @[path, comm]
 private lemma main

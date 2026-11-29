@@ -4,10 +4,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.TakeTake.eq.Take.of.Gt |
-| comm | List.Take.eq.TakeTake.of.Gt |
+attribute generated:
+- [path](?lemma=List.TakeTake.eq.Take.of.Gt)
+- [comm](?lemma=List.TakeTake.eq.Take.of.Gt)
 -/
 @[path, comm]
 private lemma main

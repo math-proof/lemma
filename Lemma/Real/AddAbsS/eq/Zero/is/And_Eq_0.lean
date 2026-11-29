@@ -2,13 +2,12 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.AddAbsS.eq.Zero.is.And_Eq_0 |
-| comm | Real.And_Eq_0.is.AddAbsS.eq.Zero |
-| mp | Real.And_Eq_0.of.AddAbsS.eq.Zero |
-| mpr | Real.AddAbsS.eq.Zero.of.And_Eq_0 |
-| is.mt | Real.AddAbsS.ne.Zero.is.NotAnd_Eq_0 |
+attribute generated:
+- [path](?lemma=Real.AddAbsS.eq.Zero.is.And_Eq_0)
+- [comm](?lemma=Real.AddAbsS.eq.Zero.is.And_Eq_0)
+- [mp](?lemma=Real.AddAbsS.eq.Zero.is.And_Eq_0)
+- [mpr](?lemma=Real.AddAbsS.eq.Zero.is.And_Eq_0)
+- [is.mt](?lemma=Real.AddAbsS.eq.Zero.is.And_Eq_0)
 -/
 @[path, comm, mp, mpr, is.mt]
 private lemma main

@@ -9,10 +9,9 @@ open Nat Rat Int Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq_SquareAddMulSqrt.of.Eq0SubSquare_MulMul4.Ne_0 |
-| comm | Complex.EqSquareAddMulSqrt.of.Eq0SubSquare_MulMul4.Ne_0 |
+attribute generated:
+- [path](?lemma=Complex.Eq_SquareAddMulSqrt.of.Eq0SubSquare_MulMul4.Ne_0)
+- [comm](?lemma=Complex.Eq_SquareAddMulSqrt.of.Eq0SubSquare_MulMul4.Ne_0)
 -/
 @[path, comm]
 private lemma main

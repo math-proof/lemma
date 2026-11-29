@@ -3,12 +3,11 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq_0.is.EqRe_0.EqIm_0 |
-| comm | Complex.EqRe_0.EqIm_0.is.Eq_0 |
-| mp | Complex.EqRe_0.EqIm_0.of.Eq_0 |
-| mpr | Complex.Eq_0.of.EqRe_0.EqIm_0 |
+attribute generated:
+- [path](?lemma=Complex.Eq_0.is.EqRe_0.EqIm_0)
+- [comm](?lemma=Complex.Eq_0.is.EqRe_0.EqIm_0)
+- [mp](?lemma=Complex.Eq_0.is.EqRe_0.EqIm_0)
+- [mpr](?lemma=Complex.Eq_0.is.EqRe_0.EqIm_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -6,12 +6,11 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetCosSub.eq.AddMulSGetS |
-| fin | Tensor.GetCosSub.eq.AddMulSGetS.fin |
-| comm | Tensor.AddMulSGetS.eq.GetCosSub |
-| fin.comm | Tensor.AddMulSGetS.eq.GetCosSub.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetCosSub.eq.AddMulSGetS)
+- [fin](?lemma=Tensor.GetCosSub.eq.AddMulSGetS)
+- [comm](?lemma=Tensor.GetCosSub.eq.AddMulSGetS)
+- [fin.comm](?lemma=Tensor.GetCosSub.eq.AddMulSGetS)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

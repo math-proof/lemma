@@ -7,12 +7,11 @@ public import Theorem.Lean.Meta.Expr
 public section
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.NotLt.is.Ge |
-| comm | Nat.Ge.is.NotLt |
-| mp | Nat.Ge.of.NotLt |
-| mp.comm | Nat.Le.of.NotGt |
+attribute generated:
+- [path](?lemma=Nat.NotLt.is.Ge)
+- [comm](?lemma=Nat.NotLt.is.Ge)
+- [mp](?lemma=Nat.NotLt.is.Ge)
+- [mp.comm](?lemma=Nat.NotLt.is.Ge)
 -/
 @[path, comm, mp, mp.comm]
 private lemma main

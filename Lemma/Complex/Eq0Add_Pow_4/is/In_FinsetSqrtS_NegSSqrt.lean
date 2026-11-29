@@ -6,12 +6,11 @@ open Complex Set
 /--
 [Biquadratic (even quartic) formula](https://en.wikipedia.org/wiki/Quartic_equation#Biquadratic_equation)
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt |
-| comm | Complex.In_FinsetSqrtS_NegSSqrt.is.Eq0Add_Pow_4 |
-| mp | Complex.In_FinsetSqrtS_NegSSqrt.of.Eq0Add_Pow_4 |
-| mpr | Complex.Eq0Add_Pow_4.of.In_FinsetSqrtS_NegSSqrt |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt)
+- [comm](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt)
+- [mp](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt)
+- [mpr](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

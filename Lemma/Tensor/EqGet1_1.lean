@@ -10,11 +10,10 @@ open Tensor Vector Bool List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.EqGet1_1 |
-| fin | Tensor.EqGet1_1.fin |
-| val | Tensor.EqGet1_1.val |
+attribute generated:
+- [path](?lemma=Tensor.EqGet1_1)
+- [fin](?lemma=Tensor.EqGet1_1)
+- [val](?lemma=Tensor.EqGet1_1)
 -/
 @[path, fin, val]
 private lemma main

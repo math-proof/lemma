@@ -3,10 +3,9 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.EqCast |
-| comm | Bool.Eq_Cast |
+attribute generated:
+- [path](?lemma=Bool.EqCast)
+- [comm](?lemma=Bool.EqCast)
 -/
 @[path, comm]
 private lemma main

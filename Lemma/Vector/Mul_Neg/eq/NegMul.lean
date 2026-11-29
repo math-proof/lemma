@@ -4,12 +4,11 @@ open Int Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Mul_Neg.eq.NegMul |
-| comm | Vector.NegMul.eq.Mul_Neg |
-| scalar | Vector.Mul_Neg.eq.NegMul.scalar |
-| comm.scalar | Vector.NegMul.eq.Mul_Neg.scalar |
+attribute generated:
+- [path](?lemma=Vector.Mul_Neg.eq.NegMul)
+- [comm](?lemma=Vector.Mul_Neg.eq.NegMul)
+- [scalar](?lemma=Vector.Mul_Neg.eq.NegMul)
+- [comm.scalar](?lemma=Vector.Mul_Neg.eq.NegMul)
 -/
 @[path, comm]
 private lemma main

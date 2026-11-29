@@ -9,12 +9,11 @@ open Int Set Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Ico.is.In_IcoToNatS |
-| comm | Int.In_IcoToNatS.is.In_Ico |
-| mp | Int.In_IcoToNatS.of.In_Ico |
-| mpr | Int.In_Ico.of.In_IcoToNatS |
+attribute generated:
+- [path](?lemma=Int.In_Ico.is.In_IcoToNatS)
+- [comm](?lemma=Int.In_Ico.is.In_IcoToNatS)
+- [mp](?lemma=Int.In_Ico.is.In_IcoToNatS)
+- [mpr](?lemma=Int.In_Ico.is.In_IcoToNatS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -4,10 +4,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.MapSum.eq.SumMap.of.All_EqUFnAdd |
-| comm | Vector.SumMap.eq.MapSum.of.All_EqUFnAdd |
+attribute generated:
+- [path](?lemma=Vector.MapSum.eq.SumMap.of.All_EqUFnAdd)
+- [comm](?lemma=Vector.MapSum.eq.SumMap.of.All_EqUFnAdd)
 -/
 @[path, comm]
 private lemma main

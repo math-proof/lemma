@@ -5,10 +5,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.DivCastS.as.Div.of.Eq |
-| cast | Vector.DivCastS.eq.Cast_Div.of.Eq |
+attribute generated:
+- [path](?lemma=Vector.DivCastS.as.Div.of.Eq)
+- [cast](?lemma=Vector.DivCastS.as.Div.of.Eq)
 -/
 @[path, cast]
 private lemma main

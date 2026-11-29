@@ -7,12 +7,11 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetUnflatten.eq.Get_AddMul |
-| comm | Vector.Get_AddMul.eq.GetUnflatten |
-| fin | Vector.GetUnflatten.eq.Get_AddMul.fin |
-| fin.comm | Vector.Get_AddMul.eq.GetUnflatten.fin |
+attribute generated:
+- [path](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
+- [comm](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
+- [fin](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
+- [fin.comm](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main

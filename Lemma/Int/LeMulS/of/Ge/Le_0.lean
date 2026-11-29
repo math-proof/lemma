@@ -7,10 +7,9 @@ open Int Nat
 
 /--
 using comm 2 instead of comm 1 since conditions of the lemma is arranged according to the constructor order of multiplication
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeMulS.of.Ge.Le_0 |
-| comm 2 | Int.GeMulS.of.Le.Le_0 |
+attribute generated:
+- [path](?lemma=Int.LeMulS.of.Ge.Le_0)
+- [comm 2](?lemma=Int.LeMulS.of.Ge.Le_0)
 -/
 @[path, comm 2]
 private lemma main

@@ -4,11 +4,10 @@ import Instance.Data.Vector.Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqGetRange |
-| fin | Vector.EqGetRange.fin |
-| val | Vector.EqGetRange.val |
+attribute generated:
+- [path](?lemma=Vector.EqGetRange)
+- [fin](?lemma=Vector.EqGetRange)
+- [val](?lemma=Vector.EqGetRange)
 -/
 @[path, fin, val]
 private lemma main
@@ -22,7 +21,7 @@ private lemma main
   simp [List.Vector.range]
   simp [List.Vector.get]
 
-@[path, val]
+@[path, Fun, val]
 private lemma Fun
   {n : ℕ}
 -- given

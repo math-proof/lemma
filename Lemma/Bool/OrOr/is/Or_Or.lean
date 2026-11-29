@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.OrOr.is.Or_Or |
-| comm | Bool.Or_Or.is.OrOr |
+attribute generated:
+- [path](?lemma=Bool.OrOr.is.Or_Or)
+- [comm](?lemma=Bool.OrOr.is.Or_Or)
 -/
 @[path, comm]
 private lemma main :

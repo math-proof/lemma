@@ -5,10 +5,9 @@ open Bool List Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DataUnsqueeze.as.Data |
-| cast | Tensor.DataUnsqueeze.eq.Cast_Data |
+attribute generated:
+- [path](?lemma=Tensor.DataUnsqueeze.as.Data)
+- [cast](?lemma=Tensor.DataUnsqueeze.as.Data)
 -/
 @[path, cast]
 private lemma main

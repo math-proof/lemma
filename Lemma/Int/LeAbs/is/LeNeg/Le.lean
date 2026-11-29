@@ -3,12 +3,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeAbs.is.LeNeg.Le |
-| comm | Int.LeNeg.Le.is.LeAbs |
-| mp | Int.LeNeg.Le.of.LeAbs |
-| mpr | Int.LeAbs.of.LeNeg.Le |
+attribute generated:
+- [path](?lemma=Int.LeAbs.is.LeNeg.Le)
+- [comm](?lemma=Int.LeAbs.is.LeNeg.Le)
+- [mp](?lemma=Int.LeAbs.is.LeNeg.Le)
+- [mpr](?lemma=Int.LeAbs.is.LeNeg.Le)
 -/
 @[path, comm, mp, mpr]
 private lemma main

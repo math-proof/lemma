@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Lt_Abs.is.And |
-| mp | Int.And.of.Lt_Abs |
-| mpr | Int.Lt_Abs.of.And |
+attribute generated:
+- [path](?lemma=Int.Lt_Abs.is.And)
+- [mp](?lemma=Int.Lt_Abs.is.And)
+- [mpr](?lemma=Int.Lt_Abs.is.And)
 -/
 @[path, mp, mpr]
 private lemma main

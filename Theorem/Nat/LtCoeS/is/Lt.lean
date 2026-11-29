@@ -7,15 +7,14 @@ public import Theorem.Lean.Meta.Expr
 public section
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LtCoeS.is.Lt |
-| comm | Nat.Lt.is.LtCoeS |
-| mp   | Nat.Lt.of.LtCoeS |
-| mpr  | Nat.LtCoeS.of.Lt |
-| mp.comm | Nat.Gt.of.GtCoeS |
-| mpr.comm | Nat.GtCoeS.of.Gt |
-| comm.is | Nat.GtCoeS.is.Gt |
+attribute generated:
+- [path](?lemma=Nat.LtCoeS.is.Lt)
+- [comm](?lemma=Nat.LtCoeS.is.Lt)
+- [mp](?lemma=Nat.LtCoeS.is.Lt)
+- [mpr](?lemma=Nat.LtCoeS.is.Lt)
+- [mp.comm](?lemma=Nat.LtCoeS.is.Lt)
+- [mpr.comm](?lemma=Nat.LtCoeS.is.Lt)
+- [comm.is](?lemma=Nat.LtCoeS.is.Lt)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

@@ -4,11 +4,10 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetTranspose.eq.Get |
-| fin | Vector.GetTranspose.eq.Get.fin |
-| val | Vector.GetTranspose.eq.Get.val |
+attribute generated:
+- [path](?lemma=Vector.GetTranspose.eq.Get)
+- [fin](?lemma=Vector.GetTranspose.eq.Get)
+- [val](?lemma=Vector.GetTranspose.eq.Get)
 -/
 @[path, fin, val]
 private lemma main

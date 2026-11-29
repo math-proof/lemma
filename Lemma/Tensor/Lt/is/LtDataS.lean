@@ -2,12 +2,11 @@ import Instance.Data.Tensor.Defs.Part2
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Lt.is.LtDataS |
-| comm | Tensor.LtDataS.is.Lt |
-| mp | Tensor.LtDataS.of.Lt |
-| mpr | Tensor.Lt.of.LtDataS |
+attribute generated:
+- [path](?lemma=Tensor.Lt.is.LtDataS)
+- [comm](?lemma=Tensor.Lt.is.LtDataS)
+- [mp](?lemma=Tensor.Lt.is.LtDataS)
+- [mpr](?lemma=Tensor.Lt.is.LtDataS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

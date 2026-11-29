@@ -4,10 +4,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | List.TailSet.eq.SetTail.of.Gt_0 |
-| comm | List.SetTail.eq.TailSet.of.Gt_0 |
+attribute generated:
+- [path](?lemma=List.TailSet.eq.SetTail.of.Gt_0)
+- [comm](?lemma=List.TailSet.eq.SetTail.of.Gt_0)
 -/
 @[path, comm]
 private lemma main

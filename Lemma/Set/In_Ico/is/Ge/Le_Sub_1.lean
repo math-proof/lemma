@@ -6,11 +6,10 @@ open Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Ico.is.Ge.Le_Sub_1 |
-| comm | Set.Ge.Le_Sub_1.is.In_Ico |
-| mpr | Set.In_Ico.of.Ge.Le_Sub_1 |
+attribute generated:
+- [path](?lemma=Set.In_Ico.is.Ge.Le_Sub_1)
+- [comm](?lemma=Set.In_Ico.is.Ge.Le_Sub_1)
+- [mpr](?lemma=Set.In_Ico.is.Ge.Le_Sub_1)
 -/
 @[path, comm, mpr]
 private lemma main

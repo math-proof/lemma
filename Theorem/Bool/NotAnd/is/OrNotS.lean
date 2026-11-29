@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.NotAnd.is.OrNotS |
-| comm | Bool.OrNotS.is.NotAnd |
-| mp | Bool.OrNotS.of.NotAnd |
-| mpr | Bool.NotAnd.of.OrNotS |
+attribute generated:
+- [path](?lemma=Bool.NotAnd.is.OrNotS)
+- [comm](?lemma=Bool.NotAnd.is.OrNotS)
+- [mp](?lemma=Bool.NotAnd.is.OrNotS)
+- [mpr](?lemma=Bool.NotAnd.is.OrNotS)
 -/
 @[comm, mp, mpr]
 public theorem Bool.NotAnd.is.OrNotS :

@@ -3,12 +3,11 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Le0Mul.is.Le0MulDataS |
-| comm | Tensor.Le0MulDataS.is.Le0Mul |
-| mp | Tensor.Le0MulDataS.of.Le0Mul |
-| mpr | Tensor.Le0Mul.of.Le0MulDataS |
+attribute generated:
+- [path](?lemma=Tensor.Le0Mul.is.Le0MulDataS)
+- [comm](?lemma=Tensor.Le0Mul.is.Le0MulDataS)
+- [mp](?lemma=Tensor.Le0Mul.is.Le0MulDataS)
+- [mpr](?lemma=Tensor.Le0Mul.is.Le0MulDataS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

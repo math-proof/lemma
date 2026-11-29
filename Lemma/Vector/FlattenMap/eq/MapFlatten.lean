@@ -5,10 +5,9 @@ open Nat Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.FlattenMap.eq.MapFlatten |
-| comm | Vector.MapFlatten.eq.FlattenMap |
+attribute generated:
+- [path](?lemma=Vector.FlattenMap.eq.MapFlatten)
+- [comm](?lemma=Vector.FlattenMap.eq.MapFlatten)
 -/
 @[path, comm]
 private lemma main

@@ -5,11 +5,10 @@ open Vector List Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.ArraySlice.as.GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod |
-| comm | Vector.GetCast_SplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod |
-| cast | Vector.ArraySlice.eq.Cast_GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod |
+attribute generated:
+- [path](?lemma=Vector.ArraySlice.as.GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod)
+- [comm](?lemma=Vector.ArraySlice.as.GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod)
+- [cast](?lemma=Vector.ArraySlice.as.GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod)
 -/
 @[path, comm, cast]
 private lemma main

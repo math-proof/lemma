@@ -7,10 +7,9 @@ open Nat Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetResize.eq.Ite_Get_Mod |
-| fin | Vector.GetResize.eq.Ite_Get_Mod.fin |
+attribute generated:
+- [path](?lemma=Vector.GetResize.eq.Ite_Get_Mod)
+- [fin](?lemma=Vector.GetResize.eq.Ite_Get_Mod)
 -/
 @[path, fin]
 private lemma main

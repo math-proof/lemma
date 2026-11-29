@@ -16,10 +16,9 @@ set_option maxHeartbeats 1000000
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetAdd_MulSub_1.eq.Ite_Get |
-| fin | Tensor.GetAdd_MulSub_1.eq.Ite_Get.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get)
+- [fin](?lemma=Tensor.GetAdd_MulSub_1.eq.Ite_Get)
 -/
 @[path, fin]
 private lemma main

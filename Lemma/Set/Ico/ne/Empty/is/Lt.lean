@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Ico.ne.Empty.is.Lt |
-| mpr | Set.Ico.ne.Empty.of.Lt |
+attribute generated:
+- [path](?lemma=Set.Ico.ne.Empty.is.Lt)
+- [mpr](?lemma=Set.Ico.ne.Empty.is.Lt)
 -/
 @[path, mpr]
 private lemma main

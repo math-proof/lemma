@@ -19,15 +19,14 @@ private theorem left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LeSub.is.Le_Add |
-| comm | Int.Le_Add.is.LeSub |
-| mp   | Int.Le_Add.of.LeSub |
-| mpr  | Int.LeSub.of.Le_Add |
-| mp.comm | Int.GeAdd.of.Ge_Sub |
-| mpr.comm | Int.Ge_Sub.of.GeAdd |
-| comm.is | Int.Ge_Sub.is.GeAdd |
+attribute generated:
+- [path](?lemma=Int.LeSub.is.Le_Add)
+- [comm](?lemma=Int.LeSub.is.Le_Add)
+- [mp](?lemma=Int.LeSub.is.Le_Add)
+- [mpr](?lemma=Int.LeSub.is.Le_Add)
+- [mp.comm](?lemma=Int.LeSub.is.Le_Add)
+- [mpr.comm](?lemma=Int.LeSub.is.Le_Add)
+- [comm.is](?lemma=Int.LeSub.is.Le_Add)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private theorem main

@@ -3,15 +3,14 @@ import Theorem.Lean.Meta.Expr
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Ge0Sub.is.Le |
-| comm | Int.Le.is.Ge0Sub |
-| mp   | Int.Le.of.Ge0Sub |
-| mpr  | Int.Ge0Sub.of.Le |
-| mp.comm | Int.Ge.of.Ge0Sub |
-| mpr.comm | Int.Ge0Sub.of.Ge |
-| comm.is | Int.Ge0Sub.is.Ge |
+attribute generated:
+- [path](?lemma=Int.Ge0Sub.is.Le)
+- [comm](?lemma=Int.Ge0Sub.is.Le)
+- [mp](?lemma=Int.Ge0Sub.is.Le)
+- [mpr](?lemma=Int.Ge0Sub.is.Le)
+- [mp.comm](?lemma=Int.Ge0Sub.is.Le)
+- [mpr.comm](?lemma=Int.Ge0Sub.is.Le)
+- [comm.is](?lemma=Int.Ge0Sub.is.Le)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

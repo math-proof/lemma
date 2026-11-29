@@ -13,10 +13,9 @@ Pull a constant Mathlib matrix–vector product (`*ᵥ` / `Matrix.mulVec`) throu
 
 Renamed out of `Expect_Dot` (which is reserved for Tensor `⬝ᵥ` / `Dot.dot`).
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectMulVec.eq.MulVec_Expect |
-| comm | Random.MulVec_Expect.eq.Expect_MulVec |
+attribute generated:
+- [path](?lemma=Random.ExpectMulVec.eq.MulVec_Expect)
+- [comm](?lemma=Random.ExpectMulVec.eq.MulVec_Expect)
 -/
 @[path, comm]
 private lemma main

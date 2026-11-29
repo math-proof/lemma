@@ -5,10 +5,9 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData |
-| cast | Tensor.DataAppend.eq.Cast_FlattenMap₂_CastS_SplitAtData |
+attribute generated:
+- [path](?lemma=Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData)
+- [cast](?lemma=Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData)
 -/
 @[path, cast]
 private lemma main

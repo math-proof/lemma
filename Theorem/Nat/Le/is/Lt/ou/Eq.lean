@@ -8,13 +8,12 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Le.is.Lt.ou.Eq |
-| comm | Nat.Lt.ou.Eq.is.Le |
-| mp   | Nat.Lt.ou.Eq.of.Le |
-| mpr  | Nat.Le.of.Lt.ou.Eq |
-| mp.comm | Nat.Eq.ou.Lt.of.Ge |
+attribute generated:
+- [path](?lemma=Nat.Le.is.Lt.ou.Eq)
+- [comm](?lemma=Nat.Le.is.Lt.ou.Eq)
+- [mp](?lemma=Nat.Le.is.Lt.ou.Eq)
+- [mpr](?lemma=Nat.Le.is.Lt.ou.Eq)
+- [mp.comm](?lemma=Nat.Le.is.Lt.ou.Eq)
 -/
 @[comm, mp, mpr, mp.comm]
 public theorem Nat.Le.is.Lt.ou.Eq

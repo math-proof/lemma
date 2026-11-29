@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.And_Or.is.OrAndS |
-| comm | Bool.OrAndS.is.And_Or |
-| mp | Bool.OrAndS.of.And_Or |
-| mpr | Bool.And_Or.of.OrAndS |
+attribute generated:
+- [path](?lemma=Bool.And_Or.is.OrAndS)
+- [comm](?lemma=Bool.And_Or.is.OrAndS)
+- [mp](?lemma=Bool.And_Or.is.OrAndS)
+- [mpr](?lemma=Bool.And_Or.is.OrAndS)
 -/
 @[path, comm, mp, mpr]
 private lemma main :

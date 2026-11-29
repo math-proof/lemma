@@ -7,12 +7,11 @@ open Hyperreal Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GtCoe_0.is.Gt_0 |
-| comm | Tensor.Gt_0.is.GtCoe_0 |
-| mp | Tensor.Gt_0.of.GtCoe_0 |
-| mpr | Tensor.GtCoe_0.of.Gt_0 |
+attribute generated:
+- [path](?lemma=Tensor.GtCoe_0.is.Gt_0)
+- [comm](?lemma=Tensor.GtCoe_0.is.Gt_0)
+- [mp](?lemma=Tensor.GtCoe_0.is.Gt_0)
+- [mpr](?lemma=Tensor.GtCoe_0.is.Gt_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

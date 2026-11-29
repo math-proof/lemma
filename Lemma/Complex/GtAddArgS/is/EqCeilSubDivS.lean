@@ -8,12 +8,11 @@ open Set Complex Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.GtAddArgS.is.EqCeilSubDivS |
-| comm | Complex.EqCeilSubDivS.is.GtAddArgS |
-| mp | Complex.EqCeilSubDivS.of.GtAddArgS |
-| mpr | Complex.GtAddArgS.of.EqCeilSubDivS |
+attribute generated:
+- [path](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
+- [comm](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
+- [mp](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
+- [mpr](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

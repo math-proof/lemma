@@ -3,10 +3,9 @@ import Instance.Data.Tensor.Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SelectCast.as.Select.of.Eq |
-| cast | Tensor.SelectCast.eq.Cast_Select.of.Eq |
+attribute generated:
+- [path](?lemma=Tensor.SelectCast.as.Select.of.Eq)
+- [cast](?lemma=Tensor.SelectCast.as.Select.of.Eq)
 -/
 @[path, cast]
 private lemma main

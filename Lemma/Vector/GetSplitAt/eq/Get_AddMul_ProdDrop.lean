@@ -7,11 +7,10 @@ open Vector List Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSplitAt.eq.Get_AddMul_ProdDrop |
-| fin | Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.fin |
-| val | Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.val |
+attribute generated:
+- [path](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
+- [fin](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
+- [val](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
 -/
 @[path, fin, val]
 private lemma main

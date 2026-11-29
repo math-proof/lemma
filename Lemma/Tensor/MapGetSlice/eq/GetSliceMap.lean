@@ -6,10 +6,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapGetSlice.eq.GetSliceMap |
-| comm | Tensor.GetSliceMap.eq.MapGetSlice |
+attribute generated:
+- [path](?lemma=Tensor.MapGetSlice.eq.GetSliceMap)
+- [comm](?lemma=Tensor.MapGetSlice.eq.GetSliceMap)
 -/
 @[path, comm]
 private lemma main

@@ -5,11 +5,10 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSum.eq.SumMapGet |
-| fin | Vector.GetSum.eq.SumMapGet.fin |
-| val | Vector.GetSum.eq.SumMapGet.val |
+attribute generated:
+- [path](?lemma=Vector.GetSum.eq.SumMapGet)
+- [fin](?lemma=Vector.GetSum.eq.SumMapGet)
+- [val](?lemma=Vector.GetSum.eq.SumMapGet)
 -/
 @[path, fin, val]
 private lemma main

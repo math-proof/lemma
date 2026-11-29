@@ -8,10 +8,9 @@ The componentwise conditional expectation of a constant matrix–vector
 product equals the matrix applied to the componentwise conditional
 expectation of the vector.
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectCondDot.eq.Dot_ExpectCond |
-| comm | Random.Dot_ExpectCond.eq.ExpectCondDot |
+attribute generated:
+- [path](?lemma=Random.ExpectCondDot.eq.Dot_ExpectCond)
+- [comm](?lemma=Random.ExpectCondDot.eq.Dot_ExpectCond)
 -/
 @[path, comm]
 private lemma main

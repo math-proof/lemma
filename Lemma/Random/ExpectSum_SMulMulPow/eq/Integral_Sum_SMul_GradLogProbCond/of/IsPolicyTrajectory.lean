@@ -16,10 +16,9 @@ open scoped ENNReal.ToRealCoe
 /--
 Path-binder finset Expect of discounted Q-scaled policy log-gradients equals the
 Bochner integral of the same sum.
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.ExpectSum_SMulMulPow.eq.Integral_Sum_SMul_GradLogProbCond.of.IsPolicyTrajectory |
-| comm | Random.Integral_Sum_SMul_GradLogProbCond.eq.ExpectSum_SMulMulPow.of.IsPolicyTrajectory |
+attribute generated:
+- [path](?lemma=Random.ExpectSum_SMulMulPow.eq.Integral_Sum_SMul_GradLogProbCond.of.IsPolicyTrajectory)
+- [comm](?lemma=Random.ExpectSum_SMulMulPow.eq.Integral_Sum_SMul_GradLogProbCond.of.IsPolicyTrajectory)
 -/
 @[path, comm]
 private lemma main

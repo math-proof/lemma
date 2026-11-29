@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Ne_Empty.is.Any.split.Conditionset |
-| mp | Set.Any.split.Conditionset.of.Ne_Empty |
-| mpr | Set.Ne_Empty.of.Any.split.Conditionset |
+attribute generated:
+- [path](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
+- [mp](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
+- [mpr](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
 -/
 @[path, mp, mpr]
 private lemma main

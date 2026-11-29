@@ -7,14 +7,13 @@ open Int Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Ico.is.InAdd |
-| comm | Int.InAdd.is.In_Ico |
-| mp | Int.InAdd.of.In_Ico |
-| mpr | Int.In_Ico.of.InAdd |
-| mp.mt | Int.NotIn_Ico.of.NotInAdd |
-| mpr.mt | Int.NotInAdd.of.NotIn_Ico |
+attribute generated:
+- [path](?lemma=Int.In_Ico.is.InAdd)
+- [comm](?lemma=Int.In_Ico.is.InAdd)
+- [mp](?lemma=Int.In_Ico.is.InAdd)
+- [mpr](?lemma=Int.In_Ico.is.InAdd)
+- [mp.mt](?lemma=Int.In_Ico.is.InAdd)
+- [mpr.mt](?lemma=Int.In_Ico.is.InAdd)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

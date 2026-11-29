@@ -4,10 +4,9 @@ open Set Nat BoundedInterval
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Lt.of.Ico.ne.Empty |
-| comm | Set.Gt.of.Ico.ne.Empty |
+attribute generated:
+- [path](?lemma=Set.Lt.of.Ico.ne.Empty)
+- [comm](?lemma=Set.Lt.of.Ico.ne.Empty)
 -/
 @[path, comm]
 private lemma main

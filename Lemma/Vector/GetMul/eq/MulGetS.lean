@@ -6,10 +6,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.GetMul.eq.MulGetS](?lemma=Vector.GetMul.eq.MulGetS) |
-| fin | [Vector.GetMul.eq.MulGetS.fin](?lemma=Vector.GetMul.eq.MulGetS) |
+attribute generated:
+- [path](?lemma=Vector.GetMul.eq.MulGetS)
+- [fin](?lemma=Vector.GetMul.eq.MulGetS)
 -/
 @[path, fin]
 private lemma main

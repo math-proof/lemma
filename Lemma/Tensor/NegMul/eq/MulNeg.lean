@@ -7,10 +7,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.NegMul.eq.MulNeg |
-| comm | Tensor.MulNeg.eq.NegMul |
+attribute generated:
+- [path](?lemma=Tensor.NegMul.eq.MulNeg)
+- [comm](?lemma=Tensor.NegMul.eq.MulNeg)
 -/
 @[path, comm]
 private lemma main

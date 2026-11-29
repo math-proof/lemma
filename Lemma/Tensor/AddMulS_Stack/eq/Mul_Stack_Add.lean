@@ -4,10 +4,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.AddMulS_Stack.eq.Mul_Stack_Add |
-| comm | Tensor.Mul_Stack_Add.eq.AddMulS_Stack |
+attribute generated:
+- [path](?lemma=Tensor.AddMulS_Stack.eq.Mul_Stack_Add)
+- [comm](?lemma=Tensor.AddMulS_Stack.eq.Mul_Stack_Add)
 -/
 @[path, comm]
 private lemma main

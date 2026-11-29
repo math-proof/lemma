@@ -5,10 +5,9 @@ open Bool Exp
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.ExpCast.as.Exp.of.Eq](?lemma=Vector.ExpCast.as.Exp.of.Eq) |
-| cast | [Vector.ExpCast.eq.Cast_Exp.of.Eq](?lemma=Vector.ExpCast.as.Exp.of.Eq) |
+attribute generated:
+- [path](?lemma=Vector.ExpCast.as.Exp.of.Eq)
+- [cast](?lemma=Vector.ExpCast.as.Exp.of.Eq)
 -/
 @[path, cast]
 private lemma main

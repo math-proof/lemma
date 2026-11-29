@@ -21,15 +21,14 @@ private theorem left
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeAddS.is.Le |
-| comm | Nat.Le.is.LeAddS |
-| mp 8 | Nat.Le.of.LeAddS |
-| mpr 4| Nat.LeAddS.of.Le |
-| mp.comm 8| Nat.Ge.of.GeAddS |
-| mpr.comm 4| Nat.GeAddS.of.Ge |
-| comm.is | Nat.GeAddS.is.Ge |
+attribute generated:
+- [path](?lemma=Nat.LeAddS.is.Le)
+- [comm](?lemma=Nat.LeAddS.is.Le)
+- [mp 8](?lemma=Nat.LeAddS.is.Le)
+- [mpr 4](?lemma=Nat.LeAddS.is.Le)
+- [mp.comm 8](?lemma=Nat.LeAddS.is.Le)
+- [mpr.comm 4](?lemma=Nat.LeAddS.is.Le)
+- [comm.is](?lemma=Nat.LeAddS.is.Le)
 -/
 @[path, comm, mp.comm 8, mpr.comm 4, comm.is]
 private theorem main

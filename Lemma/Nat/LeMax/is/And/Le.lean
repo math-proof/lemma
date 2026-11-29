@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeMax.is.And.Le |
-| mp | Nat.And.Le.of.LeMax |
-| mpr | Nat.LeMax.of.And.Le |
+attribute generated:
+- [path](?lemma=Nat.LeMax.is.And.Le)
+- [mp](?lemma=Nat.LeMax.is.And.Le)
+- [mpr](?lemma=Nat.LeMax.is.And.Le)
 -/
 @[path, mp, mpr]
 private lemma main

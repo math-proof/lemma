@@ -8,12 +8,11 @@ open Complex
 /--
 Cardano's formula for solving cubic equations
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Pow_3.is.In_Finset_AddSMulS |
-| comm | Complex.In_Finset_AddSMulS.is.Eq0Add_Pow_3 |
-| mp | Complex.In_Finset_AddSMulS.of.Eq0Add_Pow_3 |
-| mpr | Complex.Eq0Add_Pow_3.of.In_Finset_AddSMulS |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_AddSMulS)
+- [comm](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_AddSMulS)
+- [mp](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_AddSMulS)
+- [mpr](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_AddSMulS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

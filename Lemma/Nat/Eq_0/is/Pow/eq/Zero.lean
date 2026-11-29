@@ -2,13 +2,12 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma | comment|
-| :---: | :---: | :---: |
-| path | Nat.Eq_0.is.Pow.eq.Zero ||
-| mp 12 | Nat.Pow.eq.Zero.of.Eq_0 |requires only [MonoidWithZero α] |
-| mpr  | Nat.Eq_0.of.Pow.eq.Zero | [NoZeroDivisors α] [NeZero (1 : α)] are needed|
-| mp.mt 12 | Nat.Ne_0.of.Pow.ne.Zero |requires only [MonoidWithZero α] |
-| mpr.mt  | Nat.Pow.ne.Zero.of.Ne_0 | [NoZeroDivisors α] [NeZero (1 : α)] are needed|
+attribute generated:
+- [path](?lemma=Nat.Eq_0.is.Pow.eq.Zero)
+- [mp 12](?lemma=Nat.Eq_0.is.Pow.eq.Zero) — requires only [MonoidWithZero α]
+- [mpr](?lemma=Nat.Eq_0.is.Pow.eq.Zero) — [NoZeroDivisors α] [NeZero (1 : α)] are needed
+- [mp.mt 12](?lemma=Nat.Eq_0.is.Pow.eq.Zero) — requires only [MonoidWithZero α]
+- [mpr.mt](?lemma=Nat.Eq_0.is.Pow.eq.Zero) — [NoZeroDivisors α] [NeZero (1 : α)] are needed
 -/
 @[path, mp 12, mpr, mp.mt 12, mpr.mt]
 private lemma main

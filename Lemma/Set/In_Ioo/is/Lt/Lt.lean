@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Ioo.is.Lt.Lt |
-| comm | Set.Lt.Lt.is.In_Ioo |
-| mp | Set.Lt.Lt.of.In_Ioo |
-| mpr | Set.In_Ioo.of.Lt.Lt |
+attribute generated:
+- [path](?lemma=Set.In_Ioo.is.Lt.Lt)
+- [comm](?lemma=Set.In_Ioo.is.Lt.Lt)
+- [mp](?lemma=Set.In_Ioo.is.Lt.Lt)
+- [mpr](?lemma=Set.In_Ioo.is.Lt.Lt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

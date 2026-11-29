@@ -8,11 +8,10 @@ open Fin Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.SEqRepeat_1 |
-| cast | Vector.Repeat_1.eq.Cast |
-| subst 1 | Vector.SEqRepeat_1.of.Eq_1 |
+attribute generated:
+- [path](?lemma=Vector.SEqRepeat_1)
+- [cast](?lemma=Vector.SEqRepeat_1)
+- [subst 1](?lemma=Vector.SEqRepeat_1)
 -/
 @[path, cast, subst 1]
 private lemma main

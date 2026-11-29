@@ -6,10 +6,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.FlattenMul.eq.MulFlattenS |
-| comm | Vector.MulFlattenS.eq.FlattenMul |
+attribute generated:
+- [path](?lemma=Vector.FlattenMul.eq.MulFlattenS)
+- [comm](?lemma=Vector.FlattenMul.eq.MulFlattenS)
 -/
 @[path, comm]
 private lemma main

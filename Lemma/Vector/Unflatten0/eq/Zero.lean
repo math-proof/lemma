@@ -4,10 +4,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Unflatten0.eq.Zero |
-| comm | Vector.Zero.eq.Unflatten0 |
+attribute generated:
+- [path](?lemma=Vector.Unflatten0.eq.Zero)
+- [comm](?lemma=Vector.Unflatten0.eq.Zero)
 -/
 @[path, comm]
 private lemma main

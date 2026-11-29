@@ -10,10 +10,9 @@ open Fin Tensor Vector Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Sum_0.eq.Sum_Get |
-| fin | Tensor.Sum_0.eq.Sum_Get.fin |
+attribute generated:
+- [path](?lemma=Tensor.Sum_0.eq.Sum_Get)
+- [fin](?lemma=Tensor.Sum_0.eq.Sum_Get)
 -/
 @[path, fin]
 private lemma main

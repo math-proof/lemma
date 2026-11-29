@@ -4,10 +4,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Add_Conj.eq.Neg1 |
-| comm | Complex.Neg1.eq.Add_Conj |
+attribute generated:
+- [path](?lemma=Complex.Add_Conj.eq.Neg1)
+- [comm](?lemma=Complex.Add_Conj.eq.Neg1)
 -/
 @[path, comm]
 private lemma main :

@@ -3,15 +3,14 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.LtCoeS.is.Lt |
-| comm | Real.Lt.is.LtCoeS |
-| mp   | Real.Lt.of.LtCoeS |
-| mpr  | Real.LtCoeS.of.Lt |
-| mp.comm | Real.Gt.of.GtCoeS |
-| mpr.comm | Real.GtCoeS.of.Gt |
-| comm.is | Real.GtCoeS.is.Gt |
+attribute generated:
+- [path](?lemma=Real.LeCoeS.is.Le)
+- [comm](?lemma=Real.LeCoeS.is.Le)
+- [mp](?lemma=Real.LeCoeS.is.Le)
+- [mpr](?lemma=Real.LeCoeS.is.Le)
+- [mp.comm](?lemma=Real.LeCoeS.is.Le)
+- [mpr.comm](?lemma=Real.LeCoeS.is.Le)
+- [comm.is](?lemma=Real.LeCoeS.is.Le)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

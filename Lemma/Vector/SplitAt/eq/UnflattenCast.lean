@@ -4,10 +4,9 @@ open List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.SplitAt.eq.UnflattenCast |
-| comm | Vector.UnflattenCast.eq.SplitAt |
+attribute generated:
+- [path](?lemma=Vector.SplitAt.eq.UnflattenCast)
+- [comm](?lemma=Vector.SplitAt.eq.UnflattenCast)
 -/
 @[path, comm]
 private lemma main

@@ -16,10 +16,9 @@ open Tensor Vector Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SumMap.eq.MapSum.of.All_EqUFnAdd |
-| comm | Tensor.MapSum.eq.SumMap.of.All_EqUFnAdd |
+attribute generated:
+- [path](?lemma=Tensor.SumMap.eq.MapSum.of.All_EqUFnAdd)
+- [comm](?lemma=Tensor.SumMap.eq.MapSum.of.All_EqUFnAdd)
 -/
 @[path, comm]
 private lemma main

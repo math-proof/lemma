@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Cond.is.Bool.eq.One |
-| comm | Bool.Bool.eq.One.is.Cond |
-| mp | Bool.Bool.eq.One.of.Cond |
-| mpr | Bool.Cond.of.Bool.eq.One |
+attribute generated:
+- [path](?lemma=Bool.Cond.is.Bool.eq.One)
+- [comm](?lemma=Bool.Cond.is.Bool.eq.One)
+- [mp](?lemma=Bool.Cond.is.Bool.eq.One)
+- [mpr](?lemma=Bool.Cond.is.Bool.eq.One)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -15,10 +15,9 @@ open Bool Nat Vector Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.EqGetUnsqueeze_0 |
-| fin | Tensor.EqGetUnsqueeze_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.EqGetUnsqueeze_0)
+- [fin](?lemma=Tensor.EqGetUnsqueeze_0)
 -/
 @[path, fin]
 private lemma main

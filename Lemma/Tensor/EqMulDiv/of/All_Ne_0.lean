@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.EqMulDiv.of.All_Ne_0 |
-| fin 1 | Tensor.EqMulDiv.of.All_Ne_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.EqMulDiv.of.All_Ne_0)
+- [fin 1](?lemma=Tensor.EqMulDiv.of.All_Ne_0)
 -/
 @[path, fin 1]
 private lemma main

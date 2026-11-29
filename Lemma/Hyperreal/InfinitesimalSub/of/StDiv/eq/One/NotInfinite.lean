@@ -12,10 +12,9 @@ open Hyperreal Rat Int ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfinitesimalSub.of.StDiv.eq.One.NotInfinite |
-| mt 1 | Hyperreal.Infinite.of.StDiv.eq.One.NotInfinitesimalSub |
+attribute generated:
+- [path](?lemma=Hyperreal.InfinitesimalSub.of.StDiv.eq.One.NotInfinite)
+- [mt 1](?lemma=Hyperreal.InfinitesimalSub.of.StDiv.eq.One.NotInfinite)
 -/
 @[path, mt 1]
 private lemma main

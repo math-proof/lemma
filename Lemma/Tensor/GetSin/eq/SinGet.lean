@@ -4,12 +4,11 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetSin.eq.SinGet |
-| fin | Tensor.GetSin.eq.SinGet.fin |
-| comm | Tensor.SinGet.eq.GetSin |
-| fin.comm | Tensor.SinGet.eq.GetSin.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetSin.eq.SinGet)
+- [fin](?lemma=Tensor.GetSin.eq.SinGet)
+- [comm](?lemma=Tensor.GetSin.eq.SinGet)
+- [fin.comm](?lemma=Tensor.GetSin.eq.SinGet)
 -/
 @[path, fin, comm, fin.comm]
 private lemma main

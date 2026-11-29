@@ -247,12 +247,11 @@ private lemma mem_sliced_indices_neg_one
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Range.is.Mod.In_Range |
-| comm | Set.Mod.In_Range.is.In_Range |
-| mp | Set.Mod.In_Range.of.In_Range |
-| mpr | Set.In_Range.of.Mod.In_Range |
+attribute generated:
+- [path](?lemma=Set.In_Range.is.Mod.In_Range)
+- [comm](?lemma=Set.In_Range.is.Mod.In_Range)
+- [mp](?lemma=Set.In_Range.is.Mod.In_Range)
+- [mpr](?lemma=Set.In_Range.is.Mod.In_Range)
 -/
 @[path, comm, mp, mpr]
 private lemma main

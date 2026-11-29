@@ -4,11 +4,10 @@ import Instance.Data.Vector.Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.FlattenCast.as.Flatten.of.Eq.Eq](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq) |
-| comm 3 | [Vector.Flatten.as.FlattenCast.of.Eq.Eq](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq) |
-| cast | [Vector.FlattenCast.eq.Cast_Flatten.of.Eq.Eq](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq) |
+attribute generated:
+- [path](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq)
+- [comm 3](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq)
+- [cast](?lemma=Vector.FlattenCast.as.Flatten.of.Eq.Eq)
 -/
 @[path, comm 3, cast]
 private lemma main

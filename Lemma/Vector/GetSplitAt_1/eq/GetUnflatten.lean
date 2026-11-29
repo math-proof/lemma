@@ -8,12 +8,11 @@ open List Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSplitAt_1.eq.GetUnflatten |
-| comm | Vector.GetUnflatten.eq.GetSplitAt_1 |
-| fin | Vector.GetSplitAt_1.eq.GetUnflatten.fin |
-| fin.comm | Vector.GetUnflatten.eq.GetSplitAt_1.fin |
+attribute generated:
+- [path](?lemma=Vector.GetSplitAt_1.eq.GetUnflatten)
+- [comm](?lemma=Vector.GetSplitAt_1.eq.GetUnflatten)
+- [fin](?lemma=Vector.GetSplitAt_1.eq.GetUnflatten)
+- [fin.comm](?lemma=Vector.GetSplitAt_1.eq.GetUnflatten)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main

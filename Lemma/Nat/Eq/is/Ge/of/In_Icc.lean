@@ -5,12 +5,11 @@ open Nat Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Eq.is.Ge.of.In_Icc |
-| comm | Nat.Ge.is.Eq.of.In_Icc |
-| mp | Nat.Ge.of.Eq.In_Icc |
-| mpr | Nat.Eq.of.Ge.In_Icc |
+attribute generated:
+- [path](?lemma=Nat.Eq.is.Ge.of.In_Icc)
+- [comm](?lemma=Nat.Eq.is.Ge.of.In_Icc)
+- [mp](?lemma=Nat.Eq.is.Ge.of.In_Icc)
+- [mpr](?lemma=Nat.Eq.is.Ge.of.In_Icc)
 -/
 @[path, comm, mp, mpr]
 private lemma main

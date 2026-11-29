@@ -4,10 +4,9 @@ import Notation.Data.Tensor.Permute
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.TCast.as.T.of.Eq |
-| cast | Tensor.TCast.eq.Cast_T.of.Eq |
+attribute generated:
+- [path](?lemma=Tensor.TCast.as.T.of.Eq)
+- [cast](?lemma=Tensor.TCast.as.T.of.Eq)
 -/
 @[path, cast]
 private lemma main

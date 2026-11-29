@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.ModEq.is.Mod |
-| comm | Nat.Mod.is.ModEq |
-| mp | Nat.Mod.of.ModEq |
-| mpr | Nat.ModEq.of.Mod |
+attribute generated:
+- [path](?lemma=Nat.ModEq.is.Mod)
+- [comm](?lemma=Nat.ModEq.is.Mod)
+- [mp](?lemma=Nat.ModEq.is.Mod)
+- [mpr](?lemma=Nat.ModEq.is.Mod)
 -/
 @[path, comm, mp, mpr]
 private lemma main

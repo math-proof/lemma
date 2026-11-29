@@ -6,12 +6,11 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GtSumData_0.is.GtSum_0 |
-| comm | Tensor.GtSum_0.is.GtSumData_0 |
-| mp | Tensor.GtSum_0.of.GtSumData_0 |
-| mpr | Tensor.GtSumData_0.of.GtSum_0 |
+attribute generated:
+- [path](?lemma=Tensor.GtSumData_0.is.GtSum_0)
+- [comm](?lemma=Tensor.GtSumData_0.is.GtSum_0)
+- [mp](?lemma=Tensor.GtSumData_0.is.GtSum_0)
+- [mpr](?lemma=Tensor.GtSumData_0.is.GtSum_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

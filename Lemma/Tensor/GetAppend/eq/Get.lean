@@ -9,10 +9,9 @@ open Vector List Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetAppend.eq.Get |
-| fin | Tensor.GetAppend.eq.Get.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetAppend.eq.Get)
+- [fin](?lemma=Tensor.GetAppend.eq.Get)
 -/
 @[path, fin]
 private lemma main

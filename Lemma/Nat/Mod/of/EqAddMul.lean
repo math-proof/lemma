@@ -4,10 +4,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Mod.of.EqAddMul |
-| comm 1 | Nat.Mod.of.Eq_AddMul |
+attribute generated:
+- [path](?lemma=Nat.Mod.of.EqAddMul)
+- [comm 1](?lemma=Nat.Mod.of.EqAddMul)
 -/
 @[path, comm 1]
 private lemma main

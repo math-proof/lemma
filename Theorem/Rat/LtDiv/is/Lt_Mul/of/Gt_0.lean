@@ -14,15 +14,14 @@ open Nat Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.LtDiv.is.Lt_Mul.of.Gt_0 |
-| comm | Rat.Lt_Mul.is.LtDiv.of.Gt_0 |
-| mp   | Rat.Lt_Mul.of.LtDiv.Gt_0 |
-| mpr  | Rat.LtDiv.of.Lt_Mul.Gt_0 |
-| mp.comm | Rat.GtMul.of.Gt_Div.Gt_0 |
-| mpr.comm | Rat.Gt_Div.of.GtMul.Gt_0 |
-| comm.is | Rat.Gt_Div.is.GtMul.of.Gt_0 |
+attribute generated:
+- [path](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [comm](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [mp](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [mpr](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [mp.comm](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [mpr.comm](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
+- [comm.is](?lemma=Rat.LtDiv.is.Lt_Mul.of.Gt_0)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private theorem main

@@ -4,12 +4,11 @@ open Int Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LtSub.is.LtSub |
-| mp | Int.LtSub.of.LtSub |
-| mp.comm | Int.Gt_Sub.of.Gt_Sub |
-| comm.is | Int.Gt_Sub.is.Gt_Sub |
+attribute generated:
+- [path](?lemma=Int.LtSub.is.LtSub)
+- [mp](?lemma=Int.LtSub.is.LtSub)
+- [mp.comm](?lemma=Int.LtSub.is.LtSub)
+- [comm.is](?lemma=Int.LtSub.is.LtSub)
 -/
 @[path, mp, mp.comm, comm.is]
 private lemma main

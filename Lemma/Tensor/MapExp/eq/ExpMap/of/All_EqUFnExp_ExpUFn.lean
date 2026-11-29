@@ -5,10 +5,9 @@ open Exp Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapExp.eq.ExpMap.of.All_EqUFnExp_ExpUFn |
-| comm | Tensor.ExpMap.eq.MapExp.of.All_EqUFnExp_ExpUFn |
+attribute generated:
+- [path](?lemma=Tensor.MapExp.eq.ExpMap.of.All_EqUFnExp_ExpUFn)
+- [comm](?lemma=Tensor.MapExp.eq.ExpMap.of.All_EqUFnExp_ExpUFn)
 -/
 @[path, comm]
 private lemma main

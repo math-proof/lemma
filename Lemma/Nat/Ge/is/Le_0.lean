@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Ge.is.Le_0 |
-| mp | Nat.Le_0.of.Ge |
-| mpr | Nat.Ge.of.Le_0 |
+attribute generated:
+- [path](?lemma=Nat.Ge.is.Le_0)
+- [mp](?lemma=Nat.Ge.is.Le_0)
+- [mpr](?lemma=Nat.Ge.is.Le_0)
 -/
 @[path, mp, mpr]
 private lemma main

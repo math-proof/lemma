@@ -3,12 +3,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.InSub.is.In_Icc_AddS |
-| comm | Int.In_Icc_AddS.is.InSub |
-| mp | Int.In_Icc_AddS.of.InSub |
-| mpr | Int.InSub.of.In_Icc_AddS |
+attribute generated:
+- [path](?lemma=Int.InSub.is.In_Icc_AddS)
+- [comm](?lemma=Int.InSub.is.In_Icc_AddS)
+- [mp](?lemma=Int.InSub.is.In_Icc_AddS)
+- [mpr](?lemma=Int.InSub.is.In_Icc_AddS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -5,10 +5,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Repeat.eq.Zero |
-| subst 0 | Tensor.Repeat.eq.Zero.of.Eq_0 |
+attribute generated:
+- [path](?lemma=Tensor.Repeat.eq.Zero)
+- [subst 0](?lemma=Tensor.Repeat.eq.Zero)
 -/
 @[path, subst 0]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.BFnIte__Ite.is.And.ou.OrAndS |
-| comm | Bool.And.ou.OrAndS.is.BFnIte__Ite |
-| mp | Bool.And.ou.OrAndS.of.BFnIte__Ite |
-| mpr | Bool.BFnIte__Ite.of.And.ou.OrAndS |
+attribute generated:
+- [path](?lemma=Bool.BFnIte__Ite.is.And.ou.OrAndS)
+- [comm](?lemma=Bool.BFnIte__Ite.is.And.ou.OrAndS)
+- [mp](?lemma=Bool.BFnIte__Ite.is.And.ou.OrAndS)
+- [mpr](?lemma=Bool.BFnIte__Ite.is.And.ou.OrAndS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

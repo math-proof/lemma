@@ -7,12 +7,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.NotLe.is.Gt |
-| comm | Nat.Gt.is.NotLe |
-| mp | Nat.Gt.of.NotLe |
-| mp.comm | Nat.Lt.of.NotGe |
+attribute generated:
+- [path](?lemma=Nat.NotLe.is.Gt)
+- [comm](?lemma=Nat.NotLe.is.Gt)
+- [mp](?lemma=Nat.NotLe.is.Gt)
+- [mp.comm](?lemma=Nat.NotLe.is.Gt)
 -/
 @[path, comm, mp, mp.comm]
 private theorem main

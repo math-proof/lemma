@@ -3,12 +3,11 @@ import Theorem.Data.Set.Sets
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Fin.In_Ico.is.In_Ico_Min |
-| comm | Fin.In_Ico_Min.is.In_Ico |
-| mp | Fin.In_Ico_Min.of.In_Ico |
-| mpr | Fin.In_Ico.of.In_Ico_Min |
+attribute generated:
+- [path](?lemma=Fin.In_Ico.is.In_Ico_Min)
+- [comm](?lemma=Fin.In_Ico.is.In_Ico_Min)
+- [mp](?lemma=Fin.In_Ico.is.In_Ico_Min)
+- [mpr](?lemma=Fin.In_Ico.is.In_Ico_Min)
 -/
 @[path, comm, mp, mpr]
 private lemma main

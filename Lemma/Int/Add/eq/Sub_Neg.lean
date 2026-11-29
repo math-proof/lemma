@@ -4,10 +4,9 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Add.eq.Sub_Neg |
-| comm | Int.Sub_Neg.eq.Add |
+attribute generated:
+- [path](?lemma=Int.Add.eq.Sub_Neg)
+- [comm](?lemma=Int.Add.eq.Sub_Neg)
 -/
 @[path, comm]
 private lemma main

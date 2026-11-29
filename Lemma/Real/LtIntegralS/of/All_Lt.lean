@@ -20,10 +20,9 @@ private lemma ioo
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.LtIntegralS.of.All_Lt |
-| comm 8 | Real.GtIntegralS.of.All_Gt |
+attribute generated:
+- [path](?lemma=Real.LtIntegralS.of.All_Lt)
+- [comm 8](?lemma=Real.LtIntegralS.of.All_Lt)
 -/
 @[path, comm 8]
 private lemma main

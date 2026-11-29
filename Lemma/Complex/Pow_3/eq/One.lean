@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Pow_3.eq.One |
-| comm | Complex.One.eq.Pow_3 |
+attribute generated:
+- [path](?lemma=Complex.Pow_3.eq.One)
+- [comm](?lemma=Complex.Pow_3.eq.One)
 -/
 @[path, comm]
 private lemma main :

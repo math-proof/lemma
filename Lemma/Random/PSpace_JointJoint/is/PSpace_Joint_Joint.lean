@@ -7,12 +7,11 @@ open MeasureTheory
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.PSpace_JointJoint.is.PSpace_Joint_Joint |
-| comm | Random.PSpace_Joint_Joint.is.PSpace_JointJoint |
-| mp | Random.PSpace_Joint_Joint.of.PSpace_JointJoint |
-| mpr | Random.PSpace_JointJoint.of.PSpace_Joint_Joint |
+attribute generated:
+- [path](?lemma=Random.PSpace_JointJoint.is.PSpace_Joint_Joint)
+- [comm](?lemma=Random.PSpace_JointJoint.is.PSpace_Joint_Joint)
+- [mp](?lemma=Random.PSpace_JointJoint.is.PSpace_Joint_Joint)
+- [mpr](?lemma=Random.PSpace_JointJoint.is.PSpace_Joint_Joint)
 -/
 @[path, comm, mp, mpr]
 private lemma main

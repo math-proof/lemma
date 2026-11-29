@@ -6,14 +6,13 @@ open Set Nat Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.In_Icc.is.InAdd |
-| comm | Int.InAdd.is.In_Icc |
-| mp | Int.InAdd.of.In_Icc |
-| mpr | Int.In_Icc.of.InAdd |
-| mp.mt | Int.NotIn_Icc.of.NotInAdd |
-| mpr.mt | Int.NotInAdd.of.NotIn_Icc |
+attribute generated:
+- [path](?lemma=Int.In_Icc.is.InAdd)
+- [comm](?lemma=Int.In_Icc.is.InAdd)
+- [mp](?lemma=Int.In_Icc.is.InAdd)
+- [mpr](?lemma=Int.In_Icc.is.InAdd)
+- [mp.mt](?lemma=Int.In_Icc.is.InAdd)
+- [mpr.mt](?lemma=Int.In_Icc.is.InAdd)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

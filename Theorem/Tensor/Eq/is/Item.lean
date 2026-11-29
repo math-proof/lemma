@@ -10,12 +10,11 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Eq.is.Item |
-| comm | Tensor.EqItemS.is.Eq |
-| mp | Tensor.EqItemS.of.Eq |
-| mpr | Tensor.Eq.of.EqItemS |
+attribute generated:
+- [path](?lemma=Tensor.Eq.is.Item)
+- [comm](?lemma=Tensor.Eq.is.Item)
+- [mp](?lemma=Tensor.Eq.is.Item)
+- [mpr](?lemma=Tensor.Eq.is.Item)
 -/
 @[comm, mp, mpr]
 public theorem Tensor.Eq.is.Item

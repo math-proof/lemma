@@ -8,10 +8,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Vector.GetDiv.eq.DivGetS](?lemma=Vector.GetDiv.eq.DivGetS) |
-| fin | [Vector.GetDiv.eq.DivGetS.fin](?lemma=Vector.GetDiv.eq.DivGetS) |
+attribute generated:
+- [path](?lemma=Vector.GetDiv.eq.DivGetS)
+- [fin](?lemma=Vector.GetDiv.eq.DivGetS)
 -/
 @[path, fin]
 private lemma main

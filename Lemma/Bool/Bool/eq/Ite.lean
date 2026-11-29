@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Bool.eq.Ite |
-| comm | Bool.Ite.eq.Bool |
+attribute generated:
+- [path](?lemma=Bool.Bool.eq.Ite)
+- [comm](?lemma=Bool.Bool.eq.Ite)
 -/
 @[path, comm]
 private lemma main

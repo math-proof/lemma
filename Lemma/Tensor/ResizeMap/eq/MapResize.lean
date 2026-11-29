@@ -8,10 +8,9 @@ open List Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.ResizeMap.eq.MapResize |
-| comm | Tensor.MapResize.eq.ResizeMap |
+attribute generated:
+- [path](?lemma=Tensor.ResizeMap.eq.MapResize)
+- [comm](?lemma=Tensor.ResizeMap.eq.MapResize)
 -/
 @[path, comm]
 private lemma main

@@ -3,10 +3,9 @@ open Vector List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop |
-| fin | Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop.fin |
+attribute generated:
+- [path](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop)
+- [fin](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop)
 -/
 @[path, fin]
 private lemma main

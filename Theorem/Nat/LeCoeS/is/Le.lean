@@ -8,15 +8,14 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeCoeS.is.Le |
-| comm | Nat.Le.is.LeCoeS |
-| mp   | Nat.Le.of.LeCoeS |
-| mpr  | Nat.LeCoeS.of.Le |
-| mp.comm | Nat.Ge.of.GeCoeS |
-| mpr.comm | Nat.GeCoeS.of.Ge |
-| comm.is | Nat.GeCoeS.is.Ge |
+attribute generated:
+- [path](?lemma=Nat.LeCoeS.is.Le)
+- [comm](?lemma=Nat.LeCoeS.is.Le)
+- [mp](?lemma=Nat.LeCoeS.is.Le)
+- [mpr](?lemma=Nat.LeCoeS.is.Le)
+- [mp.comm](?lemma=Nat.LeCoeS.is.Le)
+- [mpr.comm](?lemma=Nat.LeCoeS.is.Le)
+- [comm.is](?lemma=Nat.LeCoeS.is.Le)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private theorem main

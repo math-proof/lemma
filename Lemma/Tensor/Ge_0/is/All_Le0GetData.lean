@@ -5,12 +5,11 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Ge_0.is.All_Le0GetData |
-| comm | Tensor.All_Le0GetData.is.Ge_0 |
-| mp | Tensor.All_Le0GetData.of.Ge_0 |
-| mpr | Tensor.Ge_0.of.All_Le0GetData |
+attribute generated:
+- [path](?lemma=Tensor.Ge_0.is.All_Le0GetData)
+- [comm](?lemma=Tensor.Ge_0.is.All_Le0GetData)
+- [mp](?lemma=Tensor.Ge_0.is.All_Le0GetData)
+- [mpr](?lemma=Tensor.Ge_0.is.All_Le0GetData)
 -/
 @[path, comm, mp, mpr]
 private lemma main

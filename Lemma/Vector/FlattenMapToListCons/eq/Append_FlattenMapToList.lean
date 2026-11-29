@@ -1,4 +1,5 @@
 import Instance.Data.Vector.Vector
+import Notation.Data.Vector.Cons
 
 
 @[path]
@@ -17,10 +18,12 @@ private lemma Fun
   (head : Fin n → α)
   (tail : Fin m → Fin n → α) :
 -- imply
-  ((List.ofFn (Function.cons head tail)).map List.ofFn).flatten =
+  ((List.ofFn (head ::ᵥ tail)).map List.ofFn).flatten =
     List.ofFn head ++ ((List.ofFn tail).map List.ofFn).flatten := by
 -- proof
-  simp [List.ofFn_cons]
+  change ((List.ofFn (Fin.cons head tail)).map List.ofFn).flatten =
+    List.ofFn head ++ ((List.ofFn tail).map List.ofFn).flatten
+  rw [List.ofFn_cons, List.map_cons, List.flatten_cons]
 
 
 -- created on 2025-05-08

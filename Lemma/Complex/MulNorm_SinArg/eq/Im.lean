@@ -5,10 +5,9 @@ open Complex
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.MulNorm_SinArg.eq.Im |
-| comm | Complex.Im.eq.MulNorm_SinArg |
+attribute generated:
+- [path](?lemma=Complex.MulNorm_SinArg.eq.Im)
+- [comm](?lemma=Complex.MulNorm_SinArg.eq.Im)
 -/
 @[path, comm]
 private lemma main

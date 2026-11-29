@@ -9,14 +9,13 @@ open Hyperreal Real Nat Log
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfiniteNeg.is.InfinitesimalExp |
-| comm | Hyperreal.InfinitesimalExp.is.InfiniteNeg |
-| mp and | Hyperreal.InfinitesimalExp.of.InfiniteNeg |
-| mpr | Hyperreal.InfiniteNeg.of.InfinitesimalExp |
-| mp.mt | Hyperreal.NotInfiniteNeg.of.NotInfinitesimalExp |
-| mpr.mt | Hyperreal.NotInfinitesimalExp.of.NotInfiniteNeg |
+attribute generated:
+- [path](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
+- [comm](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
+- [mp and](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
+- [mpr](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
+- [mp.mt](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
+- [mpr.mt](?lemma=Hyperreal.InfiniteNeg.is.InfinitesimalExp)
 -/
 @[path, comm, mp and, mpr, mp.mt, mpr.mt]
 private lemma main

@@ -8,10 +8,9 @@ set_option maxHeartbeats 1000000
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.TAppendHstackS.eq.AppendHstackSTS |
-| comm | Tensor.AppendHstackSTS.eq.TAppendHstackS |
+attribute generated:
+- [path](?lemma=Tensor.TAppendHstackS.eq.AppendHstackSTS)
+- [comm](?lemma=Tensor.TAppendHstackS.eq.AppendHstackSTS)
 -/
 @[path, comm]
 private lemma main

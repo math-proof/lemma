@@ -3,15 +3,14 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| --- | --- |
-| path | Bool.SEq.is.SEqCast.of.Eq |
-| comm | Bool.SEqCast.is.SEq.of.Eq |
-| mp  | Bool.SEqCast.of.SEq.Eq |
-| mpr   | Bool.SEq.of.SEqCast.Eq |
-| mp.comm | Bool.SEq_Cast.of.SEq.Eq |
-| mpr.comm | Bool.SEq.of.SEq_Cast |
-| comm.is 1 | Bool.SEq.is.SEq_Cast.of.Eq |
+attribute generated:
+- [path](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [comm](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [mp](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [mpr](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [mp.comm](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [mpr.comm](?lemma=Bool.SEq.is.SEqCast.of.Eq)
+- [comm.is 1](?lemma=Bool.SEq.is.SEqCast.of.Eq)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is 1]
 private lemma main

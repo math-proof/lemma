@@ -4,12 +4,11 @@ open Tensor List Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Eq.is.GetSlice.Get |
-| comm | Tensor.GetSlice.Get.is.Eq |
-| mp | Tensor.GetSlice.Get.of.Eq |
-| mpr | Tensor.Eq.of.GetSlice.Get |
+attribute generated:
+- [path](?lemma=Tensor.Eq.is.GetSlice.Get)
+- [comm](?lemma=Tensor.Eq.is.GetSlice.Get)
+- [mp](?lemma=Tensor.Eq.is.GetSlice.Get)
+- [mpr](?lemma=Tensor.Eq.is.GetSlice.Get)
 -/
 @[path, comm, mp, mpr]
 private lemma main

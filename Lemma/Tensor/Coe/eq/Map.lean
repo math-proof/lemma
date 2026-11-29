@@ -2,10 +2,9 @@ import Instance.Data.Tensor.Defs.Part3
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Coe.eq.Map |
-| comm | Tensor.Map.eq.Coe |
+attribute generated:
+- [path](?lemma=Tensor.Coe.eq.Map)
+- [comm](?lemma=Tensor.Coe.eq.Map)
 -/
 @[path, comm]
 private lemma main

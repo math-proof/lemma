@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Ne.of.Lt.NeProd_0 |
-| comm 2 | Tensor.Ne.of.Gt.NeProd_0 |
+attribute generated:
+- [path](?lemma=Tensor.Ne.of.Lt.NeProd_0)
+- [comm 2](?lemma=Tensor.Ne.of.Lt.NeProd_0)
 -/
 @[path, comm 2]
 private lemma main

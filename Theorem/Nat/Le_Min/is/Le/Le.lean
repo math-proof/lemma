@@ -7,12 +7,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Le_Min.is.Le.Le |
-| comm | Nat.Le.Le.is.Le_Min |
-| mp | Nat.Le.Le.of.Le_Min |
-| mpr | Nat.Le_Min.of.Le.Le |
+attribute generated:
+- [path](?lemma=Nat.Le_Min.is.Le.Le)
+- [comm](?lemma=Nat.Le_Min.is.Le.Le)
+- [mp](?lemma=Nat.Le_Min.is.Le.Le)
+- [mpr](?lemma=Nat.Le_Min.is.Le.Le)
 -/
 @[comm, mp, mpr]
 public theorem Nat.Le_Min.is.Le.Le

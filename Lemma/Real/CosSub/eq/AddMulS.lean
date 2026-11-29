@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.CosSub.eq.AddMulS |
-| comm | Real.AddMulS.eq.CosSub |
+attribute generated:
+- [path](?lemma=Real.CosSub.eq.AddMulS)
+- [comm](?lemma=Real.CosSub.eq.AddMulS)
 -/
 @[path, comm]
 private lemma main

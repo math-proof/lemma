@@ -11,10 +11,9 @@ over all values of `x` gives the marginal density of `y`.
 Python: Random.Sum.eq.Prob (marked `provable=False` there; proved here in the
 discrete countable setting where the reference measure on `α` is `count`).
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Sum.eq.Prob |
-| comm | Random.Prob.eq.Sum |
+attribute generated:
+- [path](?lemma=Random.Sum.eq.Prob)
+- [comm](?lemma=Random.Sum.eq.Prob)
 -/
 @[path, comm]
 private lemma main

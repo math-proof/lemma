@@ -4,10 +4,9 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [Rat.DivNeg.eq.NegDiv](?lemma=Rat.DivNeg.eq.NegDiv) |
-| comm | [Rat.NegDiv.eq.DivNeg](?lemma=Rat.DivNeg.eq.NegDiv) |
+attribute generated:
+- [path](?lemma=Rat.DivNeg.eq.NegDiv)
+- [comm](?lemma=Rat.DivNeg.eq.NegDiv)
 -/
 @[path, comm]
 private lemma main

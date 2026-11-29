@@ -10,10 +10,9 @@ open Tensor Vector Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.SEqSelectUnsqueeze.of.GeLength |
-| cast | Tensor.SelectUnsqueeze.eq.Cast.of.GeLength |
+attribute generated:
+- [path](?lemma=Tensor.SEqSelectUnsqueeze.of.GeLength)
+- [cast](?lemma=Tensor.SEqSelectUnsqueeze.of.GeLength)
 -/
 @[path, cast]
 private lemma main

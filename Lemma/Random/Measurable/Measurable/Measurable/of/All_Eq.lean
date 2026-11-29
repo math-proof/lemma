@@ -3,12 +3,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.Measurable.Measurable.Measurable.of.All_Eq |
-| And.left | Random.Measurable.of.All_Eq.fst |
-| And.right.left | Random.Measurable.of.All_Eq.snd.fst |
-| And.right.right | Random.Measurable.of.All_Eq.snd.snd |
+attribute generated:
+- [path](?lemma=Random.Measurable.Measurable.Measurable.of.All_Eq)
+- [And.left](?lemma=Random.Measurable.Measurable.Measurable.of.All_Eq)
+- [And.right.left](?lemma=Random.Measurable.Measurable.Measurable.of.All_Eq)
+- [And.right.right](?lemma=Random.Measurable.Measurable.Measurable.of.All_Eq)
 -/
 @[path, And.left, And.right.left, And.right.right]
 private lemma main

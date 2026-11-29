@@ -7,10 +7,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS |
-| comm | Tensor.AppendHstackSAddSDotS.eq.DotAppendSHstackS |
+attribute generated:
+- [path](?lemma=Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS)
+- [comm](?lemma=Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS)
 -/
 @[path, comm]
 private lemma main

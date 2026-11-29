@@ -3,12 +3,11 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Gt.is.Ge.Ne |
-| comm | Nat.Ge.Ne.is.Gt |
-| mp | Nat.Ge.Ne.of.Gt |
-| mpr | Nat.Gt.of.Ge.Ne |
+attribute generated:
+- [path](?lemma=Nat.Gt.is.Ge.Ne)
+- [comm](?lemma=Nat.Gt.is.Ge.Ne)
+- [mp](?lemma=Nat.Gt.is.Ge.Ne)
+- [mpr](?lemma=Nat.Gt.is.Ge.Ne)
 -/
 @[path, comm, mp, mpr]
 private lemma main

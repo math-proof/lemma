@@ -8,10 +8,9 @@ open Bool Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.AddAppendS.eq.AppendAddS |
-| comm | Tensor.AppendAddS.eq.AddAppendS |
+attribute generated:
+- [path](?lemma=Tensor.AddAppendS.eq.AppendAddS)
+- [comm](?lemma=Tensor.AddAppendS.eq.AppendAddS)
 -/
 @[path, comm]
 private lemma main

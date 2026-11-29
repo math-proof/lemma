@@ -3,11 +3,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.NotIn.is.Or.Icc |
-| mp | Set.Or.Icc.of.NotIn |
-| mpr | Set.NotIn.of.Or.Icc |
+attribute generated:
+- [path](?lemma=Set.NotIn.is.Or.Icc)
+- [mp](?lemma=Set.NotIn.is.Or.Icc)
+- [mpr](?lemma=Set.NotIn.is.Or.Icc)
 -/
 @[path, mp, mpr]
 private lemma main

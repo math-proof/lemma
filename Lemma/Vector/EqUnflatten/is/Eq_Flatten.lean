@@ -3,15 +3,14 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqUnflatten.is.Eq_Flatten |
-| comm | Vector.Eq_Flatten.is.EqUnflatten |
-| mp | Vector.Eq_Flatten.of.EqUnflatten |
-| mpr | Vector.EqUnflatten.of.Eq_Flatten |
-| mp.comm | Vector.EqFlatten.of.Eq_Unflatten |
-| mpr.comm | Vector.Eq_Unflatten.of.EqFlatten |
-| comm.is | Vector.Eq_Unflatten.is.EqFlatten |
+attribute generated:
+- [path](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [mp](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [mpr](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [mp.comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [mpr.comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [comm.is](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main

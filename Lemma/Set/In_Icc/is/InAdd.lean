@@ -4,12 +4,11 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.In_Icc.is.InAdd |
-| comm | Set.InAdd.is.In_Icc |
-| mp 8 | Set.InAdd.of.In_Icc |
-| mpr 4 | Set.In_Icc.of.InAdd |
+attribute generated:
+- [path](?lemma=Set.In_Icc.is.InAdd)
+- [comm](?lemma=Set.In_Icc.is.InAdd)
+- [mp 8](?lemma=Set.In_Icc.is.InAdd)
+- [mpr 4](?lemma=Set.In_Icc.is.InAdd)
 -/
 @[path, comm, mp 8, mpr 4]
 private lemma main

@@ -4,12 +4,11 @@ open Complex Finset Int Nat Set
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS |
-| comm | Complex.In_Finset_SubSAddMulS.is.Eq0Add_Pow_3 |
-| mp | Complex.In_Finset_SubSAddMulS.of.Eq0Add_Pow_3 |
-| mpr | Complex.Eq0Add_Pow_3.of.In_Finset_SubSAddMulS |
+attribute generated:
+- [path](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
+- [comm](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
+- [mp](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
+- [mpr](?lemma=Complex.Eq0Add_Pow_3.is.In_Finset_SubSAddMulS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

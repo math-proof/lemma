@@ -2,10 +2,9 @@ import Instance.Data.Tensor.Defs.Part2
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.Div.eq.DivDivS.of.Ne_0 |
-| comm | Tensor.DivDivS.eq.Div.of.Ne_0 |
+attribute generated:
+- [path](?lemma=Tensor.Div.eq.DivDivS.of.Ne_0)
+- [comm](?lemma=Tensor.Div.eq.DivDivS.of.Ne_0)
 -/
 @[path, comm]
 private lemma main

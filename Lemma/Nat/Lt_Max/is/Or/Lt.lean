@@ -2,11 +2,10 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Lt_Max.is.Or.Lt |
-| mp | Nat.Or.Lt.of.Lt_Max |
-| mpr | Nat.Lt_Max.of.Or.Lt |
+attribute generated:
+- [path](?lemma=Nat.Lt_Max.is.Or.Lt)
+- [mp](?lemma=Nat.Lt_Max.is.Or.Lt)
+- [mpr](?lemma=Nat.Lt_Max.is.Or.Lt)
 -/
 @[path, mp, mpr]
 private lemma main

@@ -6,11 +6,10 @@ open Hyperreal
 /--
 the hypotheses are arranged in the constructor order of multiplication a / b * b
 
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.Infinitesimal.of.InfinitesimalDiv.Infinitesimal |
-| mt   | Hyperreal.NotInfinitesimal.of.InfinitesimalDiv.NotInfinitesimal |
-| mt 1 | Hyperreal.NotInfinitesimalDiv.of.NotInfinitesimal.Infinitesimal |
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalDiv.Infinitesimal)
+- [mt](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalDiv.Infinitesimal)
+- [mt 1](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalDiv.Infinitesimal)
 -/
 @[path, mt, mt 1]
 private lemma main

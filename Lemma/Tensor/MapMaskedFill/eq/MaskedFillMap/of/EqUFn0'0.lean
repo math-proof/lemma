@@ -6,10 +6,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapMaskedFill.eq.MaskedFillMap.of.EqUFn0'0 |
-| comm | Tensor.MaskedFillMap.eq.MapMaskedFill.of.EqUFn0'0 |
+attribute generated:
+- [path](?lemma=Tensor.MapMaskedFill.eq.MaskedFillMap.of.EqUFn0'0)
+- [comm](?lemma=Tensor.MapMaskedFill.eq.MaskedFillMap.of.EqUFn0'0)
 -/
 @[path, comm]
 private lemma main

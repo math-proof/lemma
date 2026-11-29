@@ -11,10 +11,9 @@ open List Vector Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0 |
-| comm | Vector.ArraySlice.as.GetSplitAt_1.of.GtGet_0.GtLength_0 |
+attribute generated:
+- [path](?lemma=Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0)
+- [comm](?lemma=Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0)
 -/
 @[path, comm]
 private lemma main

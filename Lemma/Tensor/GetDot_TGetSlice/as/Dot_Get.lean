@@ -7,10 +7,9 @@ open Tensor
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetDot_TGetSlice.as.Dot_Get |
-| fin | Tensor.GetDot_TGetSlice.as.Dot_Get.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetDot_TGetSlice.as.Dot_Get)
+- [fin](?lemma=Tensor.GetDot_TGetSlice.as.Dot_Get)
 -/
 @[path, fin]
 private lemma main

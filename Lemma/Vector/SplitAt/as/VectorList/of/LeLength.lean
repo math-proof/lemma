@@ -8,10 +8,9 @@ open Fin List Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.SplitAt.as.VectorList.of.LeLength |
-| cast | Vector.SplitAt.eq.Cast_VectorList.of.LeLength |
+attribute generated:
+- [path](?lemma=Vector.SplitAt.as.VectorList.of.LeLength)
+- [cast](?lemma=Vector.SplitAt.as.VectorList.of.LeLength)
 -/
 @[path, cast]
 private lemma main

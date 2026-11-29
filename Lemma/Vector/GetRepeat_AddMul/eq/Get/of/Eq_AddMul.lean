@@ -3,10 +3,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.GetRepeat_AddMul.eq.Get.of.Eq_AddMul |
-| fin | Vector.GetRepeat_AddMul.eq.Get.of.Eq_AddMul.fin |
+attribute generated:
+- [path](?lemma=Vector.GetRepeat_AddMul.eq.Get.of.Eq_AddMul)
+- [fin](?lemma=Vector.GetRepeat_AddMul.eq.Get.of.Eq_AddMul)
 -/
 @[path, fin]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Abs.is.OrEqS |
-| comm | Int.OrEqS.is.Abs |
-| mp | Int.OrEqS.of.Abs |
-| mpr | Int.Abs.of.OrEqS |
+attribute generated:
+- [path](?lemma=Int.Abs.is.OrEqS)
+- [comm](?lemma=Int.Abs.is.OrEqS)
+- [mp](?lemma=Int.Abs.is.OrEqS)
+- [mpr](?lemma=Int.Abs.is.OrEqS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

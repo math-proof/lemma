@@ -2,10 +2,9 @@ import Def.Data.Tensor.Defs.Part4
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapData.eq.DataMap |
-| comm | Tensor.DataMap.eq.MapData |
+attribute generated:
+- [path](?lemma=Tensor.MapData.eq.DataMap)
+- [comm](?lemma=Tensor.MapData.eq.DataMap)
 -/
 @[path, comm]
 private lemma main

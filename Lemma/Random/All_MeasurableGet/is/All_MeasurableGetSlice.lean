@@ -8,11 +8,10 @@ open MeasureTheory ProbabilityTheory Fun
 
 /--
 A process is coordinate-wise measurable if and only if all its prefixes are.
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.All_MeasurableGet.is.All_MeasurableGetSlice |
-| mp | Random.All_MeasurableGetSlice.of.All_MeasurableGet |
-| mpr | Random.All_MeasurableGet.of.All_MeasurableGetSlice |
+attribute generated:
+- [path](?lemma=Random.All_MeasurableGet.is.All_MeasurableGetSlice)
+- [mp](?lemma=Random.All_MeasurableGet.is.All_MeasurableGetSlice)
+- [mpr](?lemma=Random.All_MeasurableGet.is.All_MeasurableGetSlice)
 -/
 @[path, mp, mpr]
 private lemma main

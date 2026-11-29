@@ -4,12 +4,11 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Eq.is.ToList |
-| comm | Vector.ToList.is.Eq |
-| mp | Vector.ToList.of.Eq |
-| mpr | Vector.Eq.of.ToList |
+attribute generated:
+- [path](?lemma=Vector.Eq.is.ToList)
+- [comm](?lemma=Vector.Eq.is.ToList)
+- [mp](?lemma=Vector.Eq.is.ToList)
+- [mpr](?lemma=Vector.Eq.is.ToList)
 -/
 @[path, comm, mp, mpr]
 private lemma main

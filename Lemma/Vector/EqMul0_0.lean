@@ -5,10 +5,9 @@ open Vector Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqMul0_0 |
-| subst 0 | Vector.EqMul0_0.of.Eq_0 |
+attribute generated:
+- [path](?lemma=Vector.EqMul0_0)
+- [subst 0](?lemma=Vector.EqMul0_0)
 -/
 @[path, subst 0]
 private lemma main

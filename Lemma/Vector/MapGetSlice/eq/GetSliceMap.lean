@@ -3,10 +3,9 @@ import Theorem.Data.Vector.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.MapGetSlice.eq.GetSliceMap |
-| comm | Vector.GetSliceMap.eq.MapGetSlice |
+attribute generated:
+- [path](?lemma=Vector.MapGetSlice.eq.GetSliceMap)
+- [comm](?lemma=Vector.MapGetSlice.eq.GetSliceMap)
 -/
 @[path, comm]
 private lemma main

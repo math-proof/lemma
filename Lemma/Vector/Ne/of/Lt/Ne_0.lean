@@ -3,10 +3,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Ne.of.Lt.Ne_0 |
-| comm 2 | Vector.Ne.of.Gt.Ne_0 |
+attribute generated:
+- [path](?lemma=Vector.Ne.of.Lt.Ne_0)
+- [comm 2](?lemma=Vector.Ne.of.Lt.Ne_0)
 -/
 @[path, comm 2]
 private lemma main

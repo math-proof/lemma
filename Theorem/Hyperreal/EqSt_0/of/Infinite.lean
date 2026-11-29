@@ -9,10 +9,9 @@ open ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.EqSt_0.of.Infinite |
-| mt | Hyperreal.NotInfinite.of.NeSt_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.EqSt_0.of.Infinite)
+- [mt](?lemma=Hyperreal.EqSt_0.of.Infinite)
 -/
 @[mt]
 public theorem Hyperreal.EqSt_0.of.Infinite

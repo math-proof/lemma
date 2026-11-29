@@ -4,12 +4,11 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.InSub.is.In_Ico_AddS |
-| comm | Int.In_Ico_AddS.is.InSub |
-| mp | Int.In_Ico_AddS.of.InSub |
-| mpr | Int.InSub.of.In_Ico_AddS |
+attribute generated:
+- [path](?lemma=Int.InSub.is.In_Ico_AddS)
+- [comm](?lemma=Int.InSub.is.In_Ico_AddS)
+- [mp](?lemma=Int.InSub.is.In_Ico_AddS)
+- [mpr](?lemma=Int.InSub.is.In_Ico_AddS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

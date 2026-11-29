@@ -6,12 +6,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.Any.is.NotAll_Not |
-| comm | Bool.NotAll_Not.is.Any |
-| mp | Bool.NotAll_Not.of.Any |
-| mpr | Bool.Any.of.NotAll_Not |
+attribute generated:
+- [path](?lemma=Bool.Any.is.NotAll_Not)
+- [comm](?lemma=Bool.Any.is.NotAll_Not)
+- [mp](?lemma=Bool.Any.is.NotAll_Not)
+- [mpr](?lemma=Bool.Any.is.NotAll_Not)
 -/
 @[comm, mp, mpr]
 public theorem Bool.Any.is.NotAll_Not

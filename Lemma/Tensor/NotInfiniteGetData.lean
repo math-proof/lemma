@@ -7,10 +7,9 @@ open Hyperreal
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.NotInfiniteGetData |
-| fin | Tensor.NotInfiniteGetData.fin |
+attribute generated:
+- [path](?lemma=Tensor.NotInfiniteGetData)
+- [fin](?lemma=Tensor.NotInfiniteGetData)
 -/
 @[path, fin]
 private lemma main

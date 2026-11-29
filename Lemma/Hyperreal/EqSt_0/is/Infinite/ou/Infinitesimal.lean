@@ -4,14 +4,13 @@ open Bool ArchimedeanClass
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal |
-| comm | Hyperreal.Infinite.ou.Infinitesimal.is.EqSt_0 |
-| mp   | Hyperreal.Infinite.ou.Infinitesimal.of.EqSt_0 |
-| mpr  | Hyperreal.EqSt_0.of.Infinite.ou.Infinitesimal |
-| mp.mt | Hyperreal.NeSt_0.of.NotInfinite.NotInfinitesimal |
-| mpr.mt  | Hyperreal.NotInfinite.NotInfinitesimal.of.NeSt_0 |
+attribute generated:
+- [path](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
+- [comm](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
+- [mp](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
+- [mpr](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
+- [mp.mt](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
+- [mpr.mt](?lemma=Hyperreal.EqSt_0.is.Infinite.ou.Infinitesimal)
 -/
 @[path, comm, mp, mpr, mp.mt, mpr.mt]
 private lemma main

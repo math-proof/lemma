@@ -7,11 +7,10 @@ open Hyperreal Rat Nat
 
 /--
 the hypotheses are arranged in the constructor order of division a / b
-| attributes | lemma |
-| :---: | :---: |
-| path | Hyperreal.InfiniteDiv.of.Infinite.NotInfinite |
-| mt | Hyperreal.Infinite.of.Infinite.NotInfiniteDiv |
-| mt 1 | Hyperreal.NotInfinite.of.NotInfiniteDiv.NotInfinite |
+attribute generated:
+- [path](?lemma=Hyperreal.InfiniteDiv.of.Infinite.NotInfinite)
+- [mt](?lemma=Hyperreal.InfiniteDiv.of.Infinite.NotInfinite)
+- [mt 1](?lemma=Hyperreal.InfiniteDiv.of.Infinite.NotInfinite)
 -/
 @[path, mt, mt 1]
 private lemma main

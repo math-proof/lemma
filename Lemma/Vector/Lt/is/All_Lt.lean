@@ -3,12 +3,11 @@ import Theorem.Data.Vector.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Lt.is.All_Lt |
-| comm | Vector.All_Lt.is.Lt |
-| mp | Vector.All_Lt.of.Lt |
-| mpr | Vector.Lt.of.All_Lt |
+attribute generated:
+- [path](?lemma=Vector.Lt.is.All_Lt)
+- [comm](?lemma=Vector.Lt.is.All_Lt)
+- [mp](?lemma=Vector.Lt.is.All_Lt)
+- [mpr](?lemma=Vector.Lt.is.All_Lt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

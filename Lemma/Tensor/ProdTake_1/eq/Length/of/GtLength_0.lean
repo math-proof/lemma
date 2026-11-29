@@ -7,10 +7,9 @@ open Tensor List
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.ProdTake_1.eq.Length.of.GtLength_0 |
-| comm | Tensor.Length.eq.ProdTake_1.of.GtLength_0 |
+attribute generated:
+- [path](?lemma=Tensor.ProdTake_1.eq.Length.of.GtLength_0)
+- [comm](?lemma=Tensor.ProdTake_1.eq.Length.of.GtLength_0)
 -/
 @[path, comm]
 private lemma main

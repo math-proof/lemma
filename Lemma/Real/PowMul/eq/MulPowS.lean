@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Real.PowMul.eq.MulPowS |
-| comm | Real.MulPowS.eq.PowMul |
+attribute generated:
+- [path](?lemma=Real.PowMul.eq.MulPowS)
+- [comm](?lemma=Real.PowMul.eq.MulPowS)
 -/
 @[path, comm]
 private lemma main

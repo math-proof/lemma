@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.Lt0Mul.is.AndGtS_0.ou.AndLtS_0 |
-| comm | Int.AndGtS_0.ou.AndLtS_0.is.Lt0Mul |
-| mp | Int.AndGtS_0.ou.AndLtS_0.of.Lt0Mul |
-| mpr | Int.Lt0Mul.of.AndGtS_0.ou.AndLtS_0 |
+attribute generated:
+- [path](?lemma=Int.Lt0Mul.is.AndGtS_0.ou.AndLtS_0)
+- [comm](?lemma=Int.Lt0Mul.is.AndGtS_0.ou.AndLtS_0)
+- [mp](?lemma=Int.Lt0Mul.is.AndGtS_0.ou.AndLtS_0)
+- [mpr](?lemma=Int.Lt0Mul.is.AndGtS_0.ou.AndLtS_0)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Set.Subset.is.All_In |
-| comm | Set.All_In.is.Subset |
-| mp | Set.All_In.of.Subset |
-| mpr | Set.Subset.of.All_In |
+attribute generated:
+- [path](?lemma=Set.Subset.is.All_In)
+- [comm](?lemma=Set.Subset.is.All_In)
+- [mp](?lemma=Set.Subset.is.All_In)
+- [mpr](?lemma=Set.Subset.is.All_In)
 -/
 @[path, comm, mp, mpr]
 private lemma main

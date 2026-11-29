@@ -2,10 +2,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Min.eq.Zero.of.OrEqS_0 |
-| Or.inl | Nat.Min.eq.Zero.of.Eq_0 |
+attribute generated:
+- [path](?lemma=Nat.Min.eq.Zero.of.OrEqS_0)
+- [Or.inl](?lemma=Nat.Min.eq.Zero.of.OrEqS_0)
 -/
 @[path, Or.inl]
 private lemma main

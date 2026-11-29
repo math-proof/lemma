@@ -2,12 +2,11 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.GeFloor.is.Ge |
-| comm | Int.Ge.is.GeFloor |
-| mp | Int.Ge.of.GeFloor |
-| mpr | Int.GeFloor.of.Ge |
+attribute generated:
+- [path](?lemma=Int.GeFloor.is.Ge)
+- [comm](?lemma=Int.GeFloor.is.Ge)
+- [mp](?lemma=Int.GeFloor.is.Ge)
+- [mpr](?lemma=Int.GeFloor.is.Ge)
 -/
 @[path, comm, mp, mpr]
 private lemma main

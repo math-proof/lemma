@@ -6,10 +6,9 @@ open Vector List Tensor Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0 |
-| fin | Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0.fin |
+attribute generated:
+- [path](?lemma=Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0)
+- [fin](?lemma=Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0)
 -/
 @[path, fin]
 private lemma main

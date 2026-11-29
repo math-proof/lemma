@@ -6,10 +6,9 @@ open Vector Bool Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.EqFlattenUnflatten |
-| comm | Vector.Eq_FlattenUnflatten |
+attribute generated:
+- [path](?lemma=Vector.EqFlattenUnflatten)
+- [comm](?lemma=Vector.EqFlattenUnflatten)
 -/
 @[path, comm]
 private lemma main

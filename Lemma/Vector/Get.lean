@@ -1,4 +1,5 @@
 import Initialize.Tactic.Attr.Basic
+import Instance.Data.Fin.Fun
 
 
 @[path]
@@ -11,5 +12,16 @@ private lemma main
 -- proof
   simp [GetElem.getElem]
 
+@[path]
+private lemma Fun
+-- given
+  (v : Fin n → α)
+  (i : Fin n) :
+-- imply
+  v i = v[i] := by
+-- proof
+  rfl
+
 
 -- created on 2025-07-12
+-- updated on 2026-11-29

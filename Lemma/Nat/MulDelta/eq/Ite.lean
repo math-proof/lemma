@@ -3,10 +3,9 @@ open Nat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.MulDelta.eq.Ite |
-| comm | Nat.Ite.eq.MulDelta |
+attribute generated:
+- [path](?lemma=Nat.MulDelta.eq.Ite)
+- [comm](?lemma=Nat.MulDelta.eq.Ite)
 -/
 @[path, comm]
 private lemma main

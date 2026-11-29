@@ -3,10 +3,9 @@ import Initialize.Tactic.Attr.Basic
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.GtAbs.is.Or |
-| mpr | Int.GtAbs.of.Or |
+attribute generated:
+- [path](?lemma=Int.GtAbs.is.Or)
+- [mpr](?lemma=Int.GtAbs.is.Or)
 -/
 @[path, mpr]
 private lemma main

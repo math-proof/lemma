@@ -5,10 +5,9 @@ open Tensor Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Tensor.MapDiv.eq.DivMap.of.All_Eq_Div |
-| comm | Tensor.DivMap.eq.MapDiv.of.All_Eq_Div |
+attribute generated:
+- [path](?lemma=Tensor.MapDiv.eq.DivMap.of.All_Eq_Div)
+- [comm](?lemma=Tensor.MapDiv.eq.DivMap.of.All_Eq_Div)
 -/
 @[path, comm]
 private lemma main

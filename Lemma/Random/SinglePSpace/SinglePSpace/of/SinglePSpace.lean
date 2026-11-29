@@ -8,11 +8,10 @@ open MeasureTheory
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Random.SinglePSpace.SinglePSpace.of.SinglePSpace |
-| And.left | Random.SinglePSpace.of.SinglePSpace.fst |
-| And.right | Random.SinglePSpace.of.SinglePSpace.snd |
+attribute generated:
+- [path](?lemma=Random.SinglePSpace.SinglePSpace.of.SinglePSpace)
+- [And.left](?lemma=Random.SinglePSpace.SinglePSpace.of.SinglePSpace)
+- [And.right](?lemma=Random.SinglePSpace.SinglePSpace.of.SinglePSpace)
 -/
 @[path, And.left, And.right]
 private lemma main

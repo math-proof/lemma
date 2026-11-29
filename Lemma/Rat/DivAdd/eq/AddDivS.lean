@@ -4,10 +4,9 @@ open Nat Rat
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Rat.DivAdd.eq.AddDivS |
-| comm | Rat.AddDivS.eq.DivAdd |
+attribute generated:
+- [path](?lemma=Rat.DivAdd.eq.AddDivS)
+- [comm](?lemma=Rat.DivAdd.eq.AddDivS)
 -/
 @[path, comm]
 private lemma main

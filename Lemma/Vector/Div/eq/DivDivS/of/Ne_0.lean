@@ -3,10 +3,9 @@ open Vector
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Div.eq.DivDivS.of.Ne_0 |
-| comm | Vector.DivDivS.eq.Div.of.Ne_0 |
+attribute generated:
+- [path](?lemma=Vector.Div.eq.DivDivS.of.Ne_0)
+- [comm](?lemma=Vector.Div.eq.DivDivS.of.Ne_0)
 -/
 @[path, comm]
 private lemma main

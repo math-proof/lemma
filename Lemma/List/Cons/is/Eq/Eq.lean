@@ -5,12 +5,11 @@ public section
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | [List.Cons.is.Eq.Eq](?lemma=List.Cons.is.Eq.Eq) |
-| comm | [List.Eq.Eq.is.Cons](?lemma=List.Cons.is.Eq.Eq) |
-| mp | [List.Eq.Eq.of.Cons](?lemma=List.Cons.is.Eq.Eq) |
-| mpr | [List.Cons.of.Eq.Eq](?lemma=List.Cons.is.Eq.Eq) |
+attribute generated:
+- [path](?lemma=List.Cons.is.Eq.Eq)
+- [comm](?lemma=List.Cons.is.Eq.Eq)
+- [mp](?lemma=List.Cons.is.Eq.Eq)
+- [mpr](?lemma=List.Cons.is.Eq.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

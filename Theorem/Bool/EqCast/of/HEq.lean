@@ -11,10 +11,9 @@ open Bool
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.EqCast.of.HEq |
-| comm 1 | Bool.Eq_Cast.of.HEq |
+attribute generated:
+- [path](?lemma=Bool.EqCast.of.HEq)
+- [comm 1](?lemma=Bool.EqCast.of.HEq)
 -/
 @[comm 1]
 public theorem Bool.EqCast.of.HEq

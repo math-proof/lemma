@@ -10,14 +10,13 @@ open Int
 
 
 /--
-| attributes | lemma |
-| :---: | :---: |
-| path | Int.LtAbs.is.LtNeg.Lt |
-| comm | Int.LtNeg.Lt.is.LtAbs |
-| mp | Int.LtNeg.Lt.of.LtAbs |
-| mpr | Int.LtAbs.of.LtNeg.Lt |
-| mp.left | Int.LtNeg.of.LtAbs |
-| mp.right | Int.Lt.of.LtAbs |
+attribute generated:
+- [path](?lemma=Int.LtAbs.is.LtNeg.Lt)
+- [comm](?lemma=Int.LtAbs.is.LtNeg.Lt)
+- [mp](?lemma=Int.LtAbs.is.LtNeg.Lt)
+- [mpr](?lemma=Int.LtAbs.is.LtNeg.Lt)
+- [mp.left](?lemma=Int.LtAbs.is.LtNeg.Lt)
+- [mp.right](?lemma=Int.LtAbs.is.LtNeg.Lt)
 -/
 @[comm, mp, mpr, mp.left, mp.right]
 public theorem Int.LtAbs.is.LtNeg.Lt
