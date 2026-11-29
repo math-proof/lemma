@@ -14,7 +14,7 @@ private lemma stack
   (B : Tensor α [m, k])
   (C : Tensor α [k, l]) :
 -- imply
-  [i < n + m] [j < l] ∑ p : Fin k, id (α := Tensor α []) (A ++ B)[i][p] * id (α := Tensor α []) C[p][j] = [i < n] [j < l] ∑ p : Fin k, id (α := Tensor α []) A[i][p] * id (α := Tensor α []) C[p][j] ++ [i < m] [j < l] ∑ p : Fin k, id (α := Tensor α []) B[i][p] * id (α := Tensor α []) C[p][j] := by
+  [i < n + m] [j < l] ∑ p : Fin k, id (α := Tensor α []) (Tensor.vstack A B)[i][p] * id (α := Tensor α []) C[p][j] = Tensor.vstack ([i < n] [j < l] ∑ p : Fin k, id (α := Tensor α []) A[i][p] * id (α := Tensor α []) C[p][j]) ([i < m] [j < l] ∑ p : Fin k, id (α := Tensor α []) B[i][p] * id (α := Tensor α []) C[p][j]) := by
 -- proof
   let g : ℕ → Tensor α [l] := fun i =>
     [j < l] ∑ p : Fin k,
@@ -27,7 +27,7 @@ private lemma stack
           0) *
         id (α := Tensor α []) C[p][j]
   have hAB :
-      [i < n + m] [j < l] ∑ p : Fin k, id (α := Tensor α []) (A ++ B)[i][p] * id (α := Tensor α []) C[p][j] =
+      [i < n + m] [j < l] ∑ p : Fin k, id (α := Tensor α []) (Tensor.vstack A B)[i][p] * id (α := Tensor α []) C[p][j] =
         [i < n + m] g i := by
     apply Eq.of.All_EqGetS.fin
     intro i
@@ -55,7 +55,7 @@ private lemma stack
       simp [GetElem.getElem, Tensor.length] at hrow ⊢
       rw [hrow]
       rfl
-  have hsplit : [i < n + m] g i = [i < n] g i ++ [i < m] g (n + i) :=
+  have hsplit : [i < n + m] g i = Tensor.vstack ([i < n] g i) ([i < m] g (n + i)) :=
     Stack.eq.AppendStackS (n := n) (j := m) g
   have hA : [i < n] g i =
       [i < n] [j < l] ∑ p : Fin k, id (α := Tensor α []) A[i][p] * id (α := Tensor α []) C[p][j] := by
@@ -104,9 +104,9 @@ private lemma main
   (B : Tensor α [m, k])
   (C : Tensor α [k, l]) :
 -- imply
-  (A ++ B) ⬝ᵥ C = id (α := Tensor α [n, l]) (A ⬝ᵥ C) ++ id (α := Tensor α [m, l]) (B ⬝ᵥ C) := by
+  Tensor.vstack A B ⬝ᵥ C = Tensor.vstack (id (α := Tensor α [n, l]) (A ⬝ᵥ C)) (id (α := Tensor α [m, l]) (B ⬝ᵥ C)) := by
 -- proof
-  rw [Dot.eq.Stack_Sum_MulGetS (A ++ B) C]
+  rw [Dot.eq.Stack_Sum_MulGetS (Tensor.vstack A B) C]
   rw [Dot.eq.Stack_Sum_MulGetS A C]
   rw [Dot.eq.Stack_Sum_MulGetS B C]
   dsimp [HAppend.hAppend]
@@ -123,9 +123,9 @@ private lemma stack_mv
   (B : Tensor α [m, k])
   (C : Tensor α [k]) :
 -- imply
-  [i < n + m] ∑ p : Fin k, (id (α := Tensor α []) (A ++ B)[i][p]) * (id (α := Tensor α []) C[p]) =
-    [i < n] ∑ p : Fin k, (id (α := Tensor α []) A[i][p]) * (id (α := Tensor α []) C[p]) ++
-      [i < m] ∑ p : Fin k, (id (α := Tensor α []) B[i][p]) * (id (α := Tensor α []) C[p]) := by
+  [i < n + m] ∑ p : Fin k, (id (α := Tensor α []) (Tensor.vstack A B)[i][p]) * (id (α := Tensor α []) C[p]) =
+    Tensor.vstack ([i < n] ∑ p : Fin k, (id (α := Tensor α []) A[i][p]) * (id (α := Tensor α []) C[p]))
+      ([i < m] ∑ p : Fin k, (id (α := Tensor α []) B[i][p]) * (id (α := Tensor α []) C[p])) := by
 -- proof
   let g : ℕ → Tensor α [] := fun i =>
     ∑ p : Fin k, (id (α := Tensor α [])
@@ -136,11 +136,11 @@ private lemma stack_mv
       else
         0)) *
       (id (α := Tensor α []) C[p])
-  have hAB : [i < n + m] ∑ p : Fin k, (id (α := Tensor α []) (A ++ B)[i][p]) * (id (α := Tensor α []) C[p]) = [i < n + m] g i := by
+  have hAB : [i < n + m] ∑ p : Fin k, (id (α := Tensor α []) (Tensor.vstack A B)[i][p]) * (id (α := Tensor α []) C[p]) = [i < n + m] g i := by
     apply Eq.of.All_EqGetS.fin
     intro i
     have hL := EqGetStack.fin
-      (fun i : Fin (n + m) => ∑ p : Fin k, (id (α := Tensor α []) (A ++ B)[i][p]) * (id (α := Tensor α []) C[p])) i
+      (fun i : Fin (n + m) => ∑ p : Fin k, (id (α := Tensor α []) (Tensor.vstack A B)[i][p]) * (id (α := Tensor α []) C[p])) i
     have hG := EqGetStack.fin (fun i : Fin (n + m) => g i) i
     rw [hL, hG]
     simp [g]
@@ -158,7 +158,7 @@ private lemma stack_mv
       have hrow := GetAppend.eq.Get_Sub.of.GtAdd.Ge (A := A) (B := B) hge i.isLt
       simp [GetElem.getElem] at hrow ⊢
       rw [hrow]
-  have hsplit : [i < n + m] g i = [i < n] g i ++ [i < m] g (n + i) := Stack.eq.AppendStackS (n := n) (j := m) g
+  have hsplit : [i < n + m] g i = Tensor.vstack ([i < n] g i) ([i < m] g (n + i)) := Stack.eq.AppendStackS (n := n) (j := m) g
   have hA : [i < n] g i = [i < n] ∑ p : Fin k, (id (α := Tensor α []) A[i][p]) * (id (α := Tensor α []) C[p]) := by
     apply Eq.of.All_EqGetS.fin
     intro i
@@ -197,18 +197,18 @@ private lemma mv
   (B : Tensor α [m, k])
   (C : Tensor α [k]) :
 -- imply
-  (A ++ B) ⬝ᵥ C = id (α := Tensor α [n]) (A ⬝ᵥ C) ++ id (α := Tensor α [m]) (B ⬝ᵥ C) := by
+  Tensor.vstack A B ⬝ᵥ C = Tensor.vstack (id (α := Tensor α [n]) (A ⬝ᵥ C)) (id (α := Tensor α [m]) (B ⬝ᵥ C)) := by
 -- proof
-  have hAB := Dot.eq.Stack_Sum_MulGetS.mv (A ++ B) C
+  have hAB := Dot.eq.Stack_Sum_MulGetS.mv (Tensor.vstack A B) C
   have hA := Dot.eq.Stack_Sum_MulGetS.mv A C
   have hB := Dot.eq.Stack_Sum_MulGetS.mv B C
   have hstack := stack_mv A B C
-  have hcast : cast (by simp [matmul_shape]) (Dot.dot (A ++ B) C) = (cast (by simp [matmul_shape]) (Dot.dot A C) : Tensor α [n]) ++ (cast (by simp [matmul_shape]) (Dot.dot B C) : Tensor α [m]) := by
+  have hcast : cast (by simp [matmul_shape]) (Dot.dot (Tensor.vstack A B) C) = Tensor.vstack (cast (by simp [matmul_shape]) (Dot.dot A C) : Tensor α [n]) (cast (by simp [matmul_shape]) (Dot.dot B C) : Tensor α [m]) := by
     rw [hAB, hA, hB]
     exact hstack
-  have hinv : (A ++ B) ⬝ᵥ C = cast (by simp [matmul_shape]) (cast (by simp [matmul_shape]) (Dot.dot (A ++ B) C) : Tensor α [n + m]) := by
+  have hinv : (Tensor.vstack A B) ⬝ᵥ C = cast (by simp [matmul_shape]) (cast (by simp [matmul_shape]) (Dot.dot (Tensor.vstack A B) C) : Tensor α [n + m]) := by
     simp
-  change (A ++ B) ⬝ᵥ C = cast (by simp [matmul_shape]) ((cast (by simp [matmul_shape]) (Dot.dot A C) : Tensor α [n]) ++ (cast (by simp [matmul_shape]) (Dot.dot B C) : Tensor α [m]))
+  change (Tensor.vstack A B) ⬝ᵥ C = cast (by simp [matmul_shape]) (Tensor.vstack (cast (by simp [matmul_shape]) (Dot.dot A C) : Tensor α [n]) (cast (by simp [matmul_shape]) (Dot.dot B C) : Tensor α [m]))
   rw [hinv, hcast]
 
 

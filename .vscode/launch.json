@@ -21,14 +21,6 @@
             "program": "${file}"
         },
         {
-            "name": "PowerShell: Launch Current File",
-            "type": "PowerShell",
-            "request": "launch",
-            "script": "${file}",
-            "args": [], // Add arguments here
-            "cwd": "${workspaceRoot}"
-        },
-        {
             "name": "Node: debug current file",
             "type": "node",
             "request": "launch",

@@ -22,14 +22,14 @@ private lemma main
   (i : Fin m) :
 -- imply
   have : i < m + n := by linarith [i.isLt]
-  (A ++ B)[i] = A[i] := by
+  (Tensor.vstack A B)[i] = A[i] := by
 -- proof
   simp [GetElem.getElem]
   simp [Tensor.get]
   have h_lt := Lt_Add i n
   have hi := i.isLt
   simp [Tensor.length]
-  simp [HAppend.hAppend]
+  simp [Tensor.vstack, HAppend.hAppend]
   simp [Tensor.toVector]
   repeat erw [GetCast_Map.eq.UFnGet.of.Eq.Lt (by simp_all) (by simp)]
   unfold List.Vector.splitAt

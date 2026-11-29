@@ -21,11 +21,11 @@ private lemma main
   (C : Tensor α [m, p])
   (D : Tensor α [m, q]) :
 -- imply
-  (A.hstack B ++ C.hstack D)ᵀ =
-    Aᵀ.hstack Cᵀ ++ Bᵀ.hstack Dᵀ := by
+  (Tensor.vstack (A.hstack B) (C.hstack D))ᵀ =
+    Tensor.vstack (Aᵀ.hstack Cᵀ) (Bᵀ.hstack Dᵀ) := by
 -- proof
-  let M : Tensor α [n + m, p + q] := A.hstack B ++ C.hstack D
-  change Mᵀ = Aᵀ.hstack Cᵀ ++ Bᵀ.hstack Dᵀ
+  let M : Tensor α [n + m, p + q] := Tensor.vstack (A.hstack B) (C.hstack D)
+  change Mᵀ = Tensor.vstack (Aᵀ.hstack Cᵀ) (Bᵀ.hstack Dᵀ)
   apply Eq.of.All_EqGetS.fin
   intro i
   apply Eq.of.All_EqGetS.fin

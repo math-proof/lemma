@@ -14,49 +14,49 @@ private lemma main
 -- imply
   (A.hstack B) + (C.hstack D) = (A + C).hstack (B + D) := by
 -- proof
-  have hAB : A.hstack B = [i < d] (id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) := by
+  have hAB : A.hstack B = [i < d] (Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) := by
     apply Eq.of.All_EqGetS.fin
     intro i
     exact (GetHstack.eq.AppendGetS A B i).trans
-      (EqGetStack.fin (fun i : Fin d => id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) i).symm
-  have hCD : C.hstack D = [i < d] (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i]) := by
+      (EqGetStack.fin (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) i).symm
+  have hCD : C.hstack D = [i < d] (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i])) := by
     apply Eq.of.All_EqGetS.fin
     intro i
     exact (GetHstack.eq.AppendGetS C D i).trans
-      (EqGetStack.fin (fun i : Fin d => id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i]) i).symm
-  have hAD : (A + C).hstack (B + D) = [i < d] (id (α := Tensor α [n]) (A + C)[i] ++ id (α := Tensor α [m]) (B + D)[i]) := by
+      (EqGetStack.fin (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i])) i).symm
+  have hAD : (A + C).hstack (B + D) = [i < d] (Tensor.vstack (id (α := Tensor α [n]) (A + C)[i]) (id (α := Tensor α [m]) (B + D)[i])) := by
     apply Eq.of.All_EqGetS.fin
     intro i
     exact (GetHstack.eq.AppendGetS (A + C) (B + D) i).trans
-      (EqGetStack.fin (fun i : Fin d => id (α := Tensor α [n]) (A + C)[i] ++ id (α := Tensor α [m]) (B + D)[i]) i).symm
+      (EqGetStack.fin (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) (A + C)[i]) (id (α := Tensor α [m]) (B + D)[i])) i).symm
   rw [hAB, hCD, hAD]
   have hadd :
-      ([i < d] (id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i])) +
-        ([i < d] (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i])) =
+      ([i < d] (Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i]))) +
+        ([i < d] (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i]))) =
       [i < d]
-        ((id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) +
-          (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i])) := by
+        ((Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) +
+          (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i]))) := by
     apply Eq.of.All_EqGetS.fin
     intro i
     have hL := GetAdd.eq.AddGetS.fin
-      ([i < d] (id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]))
-      ([i < d] (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i])) i
-    have hf := EqGetStack.fin (fun i : Fin d => id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) i
-    have hg := EqGetStack.fin (fun i : Fin d => id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i]) i
+      ([i < d] (Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])))
+      ([i < d] (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i]))) i
+    have hf := EqGetStack.fin (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) i
+    have hg := EqGetStack.fin (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i])) i
     have hfg := EqGetStack.fin
       (fun i : Fin d =>
-        (id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) +
-          (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i])) i
+        (Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) +
+          (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i]))) i
     exact hL.trans ((congrArg₂ HAdd.hAdd hf hg).trans hfg.symm)
   rw [hadd]
   apply Eq.of.All_EqGetS.fin
   intro i
   have hL := EqGetStack.fin
     (fun i : Fin d =>
-      (id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i]) +
-        (id (α := Tensor α [n]) C[i] ++ id (α := Tensor α [m]) D[i])) i
+      (Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i])) +
+        (Tensor.vstack (id (α := Tensor α [n]) C[i]) (id (α := Tensor α [m]) D[i]))) i
   have hR := EqGetStack.fin
-    (fun i : Fin d => id (α := Tensor α [n]) (A + C)[i] ++ id (α := Tensor α [m]) (B + D)[i]) i
+    (fun i : Fin d => Tensor.vstack (id (α := Tensor α [n]) (A + C)[i]) (id (α := Tensor α [m]) (B + D)[i])) i
   rw [hL, hR]
   have hsum :=
     AddAppendS.eq.AppendAddS

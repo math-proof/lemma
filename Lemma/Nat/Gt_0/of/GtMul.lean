@@ -1,30 +1,5 @@
-import Lemma.Nat.Gt_0.of.Gt
-import Lemma.Nat.Gt_0.of.Lt0Mul
-import Lemma.Nat.Mul
-open Nat
-
-
-@[path]
-private lemma left
-  {k n m : ℕ}
--- given
-  (h : n * m > k) :
--- imply
-  n > 0 :=
--- proof
-  (Gt_0.of.Lt0Mul.left ∘ Gt_0.of.Gt) h
-
-
-@[path]
-private lemma main
-  {k n m : ℕ}
--- given
-  (h : n * m > k) :
--- imply
-  m > 0 := by
--- proof
-  rw [Mul.comm] at h
-  apply left h
+import Theorem.Nat.Gt_0.of.GtMul
+import Initialize.Tactic.Attr.Basic
 
 
 -- created on 2025-05-29

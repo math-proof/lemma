@@ -49,10 +49,10 @@ private lemma main
           rw [EqGetStack.fin (fun j : Fin (p + q) => ∑ r : Fin k, id (α := Tensor α []) A[i][r] * id (α := Tensor α []) (X.hstack Y)[r][j]) j]
           rw [EqGetStack.fin (fun j : Fin (p + q) => f j) j]
           simp [f, j.isLt, GetElem.getElem, id]
-        _ = [j < p] f j ++ [j < q] f (p + j) :=
+        _ = Tensor.vstack ([j < p] f j) ([j < q] f (p + j)) :=
           Stack.eq.AppendStackS (n := p) (j := q) f
-        _ = [j < p] ∑ r : Fin k, id (α := Tensor α []) A[i][r] * id (α := Tensor α []) X[r][j] ++ [j < q] ∑ r : Fin k, id (α := Tensor α []) A[i][r] * id (α := Tensor α []) Y[r][j] := by
-          apply congrArg₂ HAppend.hAppend
+        _ = Tensor.vstack ([j < p] ∑ r : Fin k, id (α := Tensor α []) A[i][r] * id (α := Tensor α []) X[r][j]) ([j < q] ∑ r : Fin k, id (α := Tensor α []) A[i][r] * id (α := Tensor α []) Y[r][j]) := by
+          apply congrArg₂ Tensor.vstack
           ·
             apply Eq.of.All_EqGetS.fin
             intro j

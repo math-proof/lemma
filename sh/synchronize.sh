@@ -12,7 +12,7 @@
 #   - modules: dotted names or Lemma/....lean paths (*.echo.lean is rejected)
 #   - only rows for the given modules are sent, as INSERT ... ON DUPLICATE KEY UPDATE
 #     keyed on module, inside one transaction.
-#     Nothing is deleted, dropped, truncated or copied as a file (unlike sh/synchronize.ps1).
+#     Nothing is deleted, dropped, truncated or copied as a file.
 #   - after the push the row checksums (MD5 over all non-key columns, and over `lemma`) of the
 #     remote rows are compared with the local ones; the exit status is 1 on any mismatch.
 #

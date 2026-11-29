@@ -19,12 +19,12 @@ private lemma main
   (B : Tensor α (n :: s)) :
 -- imply
   let h_i : i - m < n := LtSub.of.Lt_Add.Ge h₀ h₁
-  (A ++ B)[i] = B[i - m] := by
+  (Tensor.vstack A B)[i] = B[i - m] := by
 -- proof
   simp [GetElem.getElem]
   simp [Tensor.get]
   ·
-    simp [HAppend.hAppend]
+    simp [Tensor.vstack, HAppend.hAppend]
     simp [Tensor.toVector]
     have h := Gt_0.of.Lt_Add.Ge h₀ h₁
     have h_lt := LtSub.of.Lt_Add.Ge h₀ h₁

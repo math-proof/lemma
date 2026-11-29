@@ -1,6 +1,6 @@
 ## Quick orientation
 
-This repo is a Lean 4 / mathlib-derived project that builds a large theorem library (under `Lemma/`) and a Node website that visualizes Lean code with KaTeX. Key tools: `lean` / `elan`, `lake` (build tool), and standard shell/PowerShell scripts under `sh/`.
+This repo is a Lean 4 / mathlib-derived project that builds a large theorem library (under `Lemma/`) and a Node website that visualizes Lean code with KaTeX. Key tools: `lean` / `elan`, `lake` (build tool), and standard shell scripts under `sh/`.
 
 Keep changes small and local: many files are interdependent (imports are computed from file paths). Use the project's scripts to recompute imports and update downstream artifacts.
 
@@ -8,10 +8,9 @@ Keep changes small and local: many files are interdependent (imports are compute
 - Build the Lean project (Linux/macOS):
   - `lake build`
 - Recompute import/test SQL and push lemma metadata into MySQL (requires env vars `MYSQL_PWD`):
-  - Linux: `bash sh/run.sh`
-  - Windows PowerShell: `.\ps1\run.ps1`
+  - `bash sh/run.sh`
 - Update pinned package dependencies (mathlib and other packages):
-  - `bash sh/update.sh` or `.\ps1\update.ps1`
+  - `bash sh/update.sh`
 - Quick local check used by CI locally:
   - `lake setup-file test.lean` (used by `sh/run.sh` to compute modules/imports)
 
@@ -21,7 +20,7 @@ Keep changes small and local: many files are interdependent (imports are compute
 - `lake-manifest.json`, `lakefile.toml`, `.lake/` — lake packages are pinned here (mathlib, aesop, Qq, etc.). Use `lake` commands to change/update.
 - `json/` — precomputed indices like `mathlib.jsonl`, `mathlib.tsv`, and other JSON used by the website. If you change export formats, update these.
 - `mjs/`, `website/`, and `static/` — the Node server, docs site, and static assets. Search pages and KaTeX rendering read Lean-sourced data.
-- `sh/` — repository maintenance scripts (`run.sh`, `update.sh`, `utility.sh`, and Windows `.ps1` variants). Read them before automating changes.
+- `sh/` — repository maintenance scripts (`run.sh`, `update.sh`, `utility.sh`). Read them before automating changes.
 
 ## Naming and code conventions (explicit project rules)
 - CamelCase is used for unary functions/lemmas (examples: `LogSumExp` in `README.md`).
@@ -41,7 +40,7 @@ Keep changes small and local: many files are interdependent (imports are compute
 - Frontend visualization depends on static assets in `static/` and the Node routes under `request/`. If you change Lean AST->HTML output, update these components and re-generate any JSON indices in `json/`.
 
 ## Minimal checklist for common tasks
-- Make a small Lean change: edit `Lemma/.../*.lean` → run `lake build` → run `bash sh/run.sh` (or `.\sh\run.ps1`) to refresh DB/index → smoke test `http://127.0.0.1/lean/` and `website/`.
+- Make a small Lean change: edit `Lemma/.../*.lean` → run `lake build` → run `bash sh/run.sh` to refresh DB/index → smoke test `http://127.0.0.1/lean/` and `website/`.
 - Add a new lemma file: ensure path matches module name (e.g. `Lemma/Tensor/NewLemma.lean` → module `Lemma.Tensor.NewLemma`) and follow naming conventions.
 
 ## Quick examples

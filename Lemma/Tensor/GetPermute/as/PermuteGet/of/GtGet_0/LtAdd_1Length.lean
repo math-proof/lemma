@@ -2,6 +2,7 @@ import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.List.DropTail.eq.Drop
 import Lemma.List.ProdTail.eq.MulProdTakeTail
+import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.DivAddMul.eq.AddDiv.of.Gt_0
 import Lemma.Nat.LtAddMul.of.Lt.Eq
 import Lemma.Tensor.GetPermute.as.PermuteGet.of.GtGet_0.GtLength_1

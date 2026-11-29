@@ -93,10 +93,6 @@ instance [Neg α] : Neg (Tensor α s) where
 instance [Inv α] : Inv (Tensor α s) where
   inv X := ⟨X.data⁻¹⟩
 
-/-- Append two tensors. -/
-instance : HAppend (Tensor α (n :: s)) (Tensor α (m :: s)) (Tensor α ((n + m) :: s)) where
-  hAppend A B := ⟨cast (by simp [right_distrib]) (A.data ++ B.data)⟩
-
 /--
 Append two tensors with batching.
 -/

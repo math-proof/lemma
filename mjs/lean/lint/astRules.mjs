@@ -10,7 +10,7 @@ import '../../../js/py.js';
 import { compile, Lean, LeanModule } from '../../../js/parser/lean.js';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
-export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -665,6 +665,56 @@ function finGetElemApp(ctx, sink, decl) {
 }
 
 
+
+/** `Matrix (Fin m) (Fin n) α` → `{ row, col, elt }` source texts, or null for any other type. */
+function explicitFinMatrixType(type) {
+    const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    const t = unwrapParens(type);
+    // exactly the explicit Mathlib application `Matrix (Fin m) (Fin n) α`
+    if (!(t instanceof LeanArgsSpaceSeparated) || t.args.length !== 4) return null;
+    const head = t.args[0];
+    if (!(head instanceof LeanToken) || head.text !== 'Matrix') return null;
+    const finIndex = (node) => {
+        const a = unwrapParens(node);
+        if (!(a instanceof LeanArgsSpaceSeparated) || a.args.length !== 2) return null;
+        const fin = a.args[0];
+        if (!(fin instanceof LeanToken) || fin.text !== 'Fin') return null;
+        return String(a.args[1]).trim();
+    };
+    const row = finIndex(t.args[1]);
+    const col = finIndex(t.args[2]);
+    if (!row || !col) return null;
+    return { row, col, elt: String(t.args[3]).trim() };
+}
+
+/**
+ * `matrix-shape-notation`: a `-- given` binder written with the explicit matrix type
+ * `(A : Matrix (Fin m) (Fin n) α)` should use the `α ^ [m, n]` shape notation, the macro in
+ * `Syntax/LinearAlgebra/Matrix/Pow.lean` that expands to exactly `Matrix (Fin m) (Fin n) α`.
+ * Both indices must be `Fin` and the node must be the 4-argument `Matrix` application, so
+ * unrelated `Matrix` types (non-`Fin` indices, another arity) stay silent; the sugar itself is a
+ * `LeanPow` and never matches. When the file does not import the macro module yet, the warning
+ * also asks for `import Syntax.LinearAlgebra.Matrix.Pow`. Warn-only, no fix.
+ */
+function matrixShapeNotation(ctx, sink, decl) {
+    const bs = givenBinders(decl);
+    if (!bs) return;
+    const hasPowImport = !!ctx.scan?.imports?.some((i) => i.module === 'Syntax.LinearAlgebra.Matrix.Pow');
+    for (const b of bs) {
+        if (!b.type || !b.names.length) continue;
+        const shape = explicitFinMatrixType(b.type);
+        if (!shape) continue;
+        const names = b.names.join(' ');
+        const written = `(${names} : ${String(b.type).trim()})`;
+        const sug = `(${names} : ${shape.elt} ^ [${shape.row}, ${shape.col}])`;
+        const importHint = hasPowImport
+            ? ''
+            : '; add `import Syntax.LinearAlgebra.Matrix.Pow` to use the `α ^ [m, n]` shape notation';
+        sink.warnAst('matrix-shape-notation', b.node,
+            `${written} spells out the matrix type: write \`${sug}\` instead${importHint}`,
+            1);
+    }
+}
 
 /**
  * Operators whose body is written `op[…](body)`. Those parentheses are the
@@ -1700,6 +1750,7 @@ export function astRules(ctx, tree) {
             for (const signatureNode of walk(node.assignment?.lhs)) literalLeftComparison(sink, signatureNode);
             dotNotation(sink, node);
             finGetElemApp(ctx, sink, node);
+            matrixShapeNotation(ctx, sink, node);
         }
         else if (node instanceof LeanStatements || node instanceof LeanArgsNewLineSeparated) haveInlineOnce(sink, node);
         else if (node instanceof Lean_let) {

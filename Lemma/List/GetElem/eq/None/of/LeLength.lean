@@ -1,15 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  {s : List α}
--- given
-  (h : s.length ≤ i) :
--- imply
-  s[i]? = none := by
--- proof
-  simp [h]
+import Theorem.List.GetElem.eq.None.of.LeLength
 
 
 -- created on 2025-05-10

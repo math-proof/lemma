@@ -1,14 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
--- given
-  (h : a < b) :
--- imply
-  a - b = 0 := by
--- proof
-  apply Nat.sub_eq_zero_of_le (le_of_lt h)
+import Theorem.Nat.Sub.eq.Zero.of.Lt
 
 
 -- created on 2025-05-14

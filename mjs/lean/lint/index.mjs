@@ -188,6 +188,8 @@ export const RULES = {
     'path-private': Q.pathPrivate,
     'lemma-main-name': 'Lemma convention: the primary/top-level declaration must be named `main` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
+    // not an AGENTS.md rule (user request): an explicit `Matrix (Fin m) (Fin n) α` binder type → `α ^ [m, n]`
+    'matrix-shape-notation': null,
     'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ENNReal / NNRat / ℕ⁺',
 };
 

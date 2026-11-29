@@ -24,21 +24,21 @@ private lemma Comm
 
 
 @[path]
-private lemma vandermonde.col_transform
+private lemma col_transform
   {n m d : ℕ} {x δ l : ℝ} :
 -- imply
   (Matrix.of fun (i : Fin n) (j : Fin m) => x ^ (j : ℕ) * ((j : ℝ) + δ) ^ (i : ℕ)) *
     (Matrix.of fun (i : Fin m) (j : Fin (m - d)) =>
       (-l) ^ ((d : ℤ) + (j : ℕ) - (i : ℕ)) * (if (j : ℕ) ≤ i then (d.choose ((i : ℕ) - j) : ℝ) else 0)) =
     (Matrix.of fun (i j : Fin n) => ((i : ℕ).choose j : ℝ) *
-      ∑ h ∈ Finset.range (d + 1), (d.choose h : ℝ) * (-l) ^ (d - h) * x ^ h * (h : ℝ) ^ ((i : ℤ) - (j : ℕ))) *
+      ∑ h ∈ Finset.Iio (d + 1), (d.choose h : ℝ) * (-l) ^ (d - h) * x ^ h * (h : ℝ) ^ ((i : ℤ) - (j : ℕ))) *
     (Matrix.of fun (i : Fin n) (j : Fin (m - d)) => ((j : ℝ) + δ) ^ (i : ℕ) * x ^ (j : ℕ)) := by
 -- proof
   exact MulOfMulPowOfPowNegChoose.eq.MulOfChooseSumOf
 
 
 @[path]
-private lemma vandermonde.row_transform
+private lemma row_transform
   {n m d : ℕ} {x δ l : ℝ} :
 -- imply
   (Matrix.of fun (i : Fin (m - d)) (j : Fin m) =>
@@ -46,7 +46,7 @@ private lemma vandermonde.row_transform
     (Matrix.of fun (i : Fin m) (j : Fin n) => x ^ (i : ℕ) * ((i : ℝ) + δ) ^ (j : ℕ)) =
     (Matrix.of fun (i : Fin (m - d)) (j : Fin n) => ((i : ℝ) + δ) ^ (j : ℕ) * x ^ (i : ℕ)) *
     (Matrix.of fun (i j : Fin n) => ((j : ℕ).choose i : ℝ) *
-      ∑ h ∈ Finset.range (d + 1), (d.choose h : ℝ) * (-l) ^ (d - h) * x ^ h * (h : ℝ) ^ ((j : ℤ) - (i : ℕ))) := by
+      ∑ h ∈ Finset.Iio (d + 1), (d.choose h : ℝ) * (-l) ^ (d - h) * x ^ h * (h : ℝ) ^ ((j : ℤ) - (i : ℕ))) := by
 -- proof
   exact MulOfPowNegChooseOfMulPow.eq.MulOfOfChooseSum
 

@@ -19,7 +19,7 @@ private lemma main
 -- given
   (n m : ℕ) :
 -- imply
-  (Tensor.eye n).hstack (0 : Tensor α [n, m]) ++ (0 : Tensor α [m, n]).hstack (Tensor.eye m) = Tensor.eye (n + m) := by
+  Tensor.vstack ((Tensor.eye n).hstack (0 : Tensor α [n, m])) ((0 : Tensor α [m, n]).hstack (Tensor.eye m)) = Tensor.eye (n + m) := by
 -- proof
   let In : Tensor α [n, n] := Tensor.eye n
   let Znm : Tensor α [n, m] := 0
@@ -33,7 +33,7 @@ private lemma main
   let row1 : Tensor α [m, n + m] := Zmn.hstack Im
   have hrow0 : row0 = In' ++ Znm' := rfl
   have hrow1 : row1 = Zmn' ++ Im' := rfl
-  change row0 ++ row1 = Tensor.eye (n + m)
+  change Tensor.vstack row0 row1 = Tensor.eye (n + m)
   rw [← Stack.eq.Eye (α := α) (n := n + m)]
   have hδ :
       [i < n + m] [j < n + m] (↑(KroneckerDelta i j) : Tensor α []) =

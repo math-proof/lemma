@@ -1,20 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Bool.NotAnd.is.OrNotS |
-| comm | Bool.OrNotS.is.NotAnd |
-| mp | Bool.OrNotS.of.NotAnd |
-| mpr | Bool.NotAnd.of.OrNotS |
--/
-@[path, comm, mp, mpr]
-private lemma main :
--- imply
-  ¬(p ∧ q) ↔ ¬p ∨ ¬q := by
--- proof
-  grind
+import Theorem.Bool.NotAnd.is.OrNotS
 
 
 -- created on 2024-07-01

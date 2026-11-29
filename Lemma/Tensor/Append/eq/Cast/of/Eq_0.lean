@@ -9,7 +9,7 @@ private lemma cons
 -- given
   (h : m = 0) :
 -- imply
-  X ++ O = cast (by simp_all) X := by
+  Tensor.vstack X O = cast (by simp_all) X := by
 -- proof
   apply Eq_Cast.of.SEq
   apply SEqAppend.of.Eq_0.cons h

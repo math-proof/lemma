@@ -103,7 +103,8 @@ private lemma main
             ·
               simp_all
           ·
-            apply MulProd_Mul_Prod.eq.ProdSet__Mul_Get.of.GtLength
+            symm
+            apply ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength
         ·
           simp
           rw [ProdTailSet.eq.Mul_ProdTailDrop.LtLength_0.Gt_0]

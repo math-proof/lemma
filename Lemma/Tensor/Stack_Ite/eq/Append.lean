@@ -9,11 +9,11 @@ private lemma main
 -- given
   (f g : ℕ → Tensor α s) :
 -- imply
-  ([i < n + m] if (i : ℕ) < n then f i else g i) = [i < n] f i ++ [i < m] g (n + i) := calc
+  ([i < n + m] if (i : ℕ) < n then f i else g i) = Tensor.vstack ([i < n] f i) ([i < m] g (n + i)) := calc
 -- proof
-  _ = [i < n] (if (i : ℕ) < n then f i else g i) ++ [i < m] (if n + (i : ℕ) < n then f (n + i) else g (n + i)) :=
+  _ = Tensor.vstack ([i < n] (if (i : ℕ) < n then f i else g i)) ([i < m] (if n + (i : ℕ) < n then f (n + i) else g (n + i))) :=
     Stack.eq.AppendStackS (n := n) (j := m) (fun i => if i < n then f i else g i)
-  _ = [i < n] f i ++ [i < m] g (n + i) := by
+  _ = Tensor.vstack ([i < n] f i) ([i < m] g (n + i)) := by
     apply congrArg₂ <;>
     ·
       apply Stack.of.All_Eq.fin

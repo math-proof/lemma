@@ -21,7 +21,7 @@ private lemma main
 -- imply
   let lhs : Tensor α s := A.sum 0
   let rhs : Tensor α s := B.sum 0
-  (A ++ B).sum 0 = lhs + rhs := by
+  (Tensor.vstack A B).sum 0 = lhs + rhs := by
 -- proof
   apply Eq.of.EqDataS
   erw [DataAdd.eq.AddDataS]

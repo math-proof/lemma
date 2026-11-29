@@ -22,8 +22,8 @@ private lemma vandermonde
       simp only [Finset.mem_range, not_lt] at hk'
       rw [Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero, mul_zero, mul_zero])]
   rw [mul_assoc, ← Finset.Sum.Binom.eq.Mul.Stirling, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun t ht => ?_
-  have ht := Finset.mem_range.mp ht
+  refine Finset.sum_congr (by rw [Nat.Iio_eq_range]) fun t ht => ?_
+  have ht := Finset.mem_Iio.mp ht
   rw [show (((j : ℕ) : ℤ) - (t : ℤ)) = (((j : ℕ) - t : ℕ) : ℤ) by push_cast [Nat.cast_sub (by omega : t ≤ (j : ℕ))]; ring,
     zpow_natCast, neg_pow, show x ^ (j : ℕ) = x ^ t * x ^ ((j : ℕ) - t) by rw [← pow_add]; congr 1; omega]
   ring

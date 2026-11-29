@@ -1,5 +1,6 @@
 import Lemma.Tensor.Dot.eq.SumMul__0
 import Lemma.Vector.Dot.eq.SumMul
+import Instance.Data.Tensor.Defs.Part3
 import Instance.Data.Vector.Basic.Dot
 open Tensor Vector
 

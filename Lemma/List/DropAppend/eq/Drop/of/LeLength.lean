@@ -1,20 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Lemma.List.Drop.eq.Nil.of.LeLength
 import Lemma.List.DropAppend.eq.AppendDropS
-open List
-
-
-@[path]
-private lemma main
--- given
-  (h : a.length ≤ i)
-  (b : List α) :
--- imply
-  (a ++ b).drop i = b.drop (i - a.length) := by
--- proof
-  rw [DropAppend.eq.AppendDropS]
-  rw [Drop.eq.Nil.of.LeLength h]
-  simp
+import Theorem.List.DropAppend.eq.Drop.of.LeLength
 
 
 -- created on 2025-10-03

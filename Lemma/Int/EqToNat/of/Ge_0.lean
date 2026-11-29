@@ -1,15 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm]
-private lemma main
-  {z : ℤ}
--- given
-  (h : z ≥ 0) :
--- imply
-  z.toNat = z :=
--- proof
-  Int.toNat_of_nonneg h
+import Theorem.Int.EqToNat.of.Ge_0
 
 
 -- created on 2025-06-07

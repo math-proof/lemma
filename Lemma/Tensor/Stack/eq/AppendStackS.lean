@@ -12,7 +12,7 @@ private lemma main
 -- given
   (f : ℕ → Tensor α s) :
 -- imply
-  [i < n + j] f i = [i < n] f i ++ [i < j] f (n + i) := by
+  [i < n + j] f i = Tensor.vstack ([i < n] f i) ([i < j] f (n + i)) := by
 -- proof
   have h_length := EqLengthStack f (n + j)
   apply Eq.of.All_EqGetS

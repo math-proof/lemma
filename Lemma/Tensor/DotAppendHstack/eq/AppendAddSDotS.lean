@@ -18,9 +18,9 @@ private lemma main
   (x : Tensor α [k])
   (y : Tensor α [l]) :
 -- imply
-  (A.hstack B ++ C.hstack D) ⬝ᵥ (x ++ y) = id (α := Tensor α [n]) (A ⬝ᵥ x) + id (α := Tensor α [n]) (B ⬝ᵥ y) ++ (id (α := Tensor α [m]) (C ⬝ᵥ x) + id (α := Tensor α [m]) (D ⬝ᵥ y)) := by
+  (Tensor.vstack (A.hstack B) (C.hstack D)) ⬝ᵥ (Tensor.vstack x y) = Tensor.vstack (id (α := Tensor α [n]) (A ⬝ᵥ x) + id (α := Tensor α [n]) (B ⬝ᵥ y)) ((id (α := Tensor α [m]) (C ⬝ᵥ x) + id (α := Tensor α [m]) (D ⬝ᵥ y))) := by
 -- proof
-  rw [DotAppend.eq.AppendDotS.mv (A.hstack B) (C.hstack D) (x ++ y)]
+  rw [DotAppend.eq.AppendDotS.mv (A.hstack B) (C.hstack D) (Tensor.vstack x y)]
   have h0 := DotHstack.eq.AddDotS.mv A B x y
   have h1 := DotHstack.eq.AddDotS.mv C D x y
   simp only [id] at h0 h1 ⊢

@@ -1,3 +1,4 @@
+import Def.Data.Tensor.VStack
 import Lemma.Tensor.DataAppend.as.AppendDataS
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData0'0
@@ -13,7 +14,7 @@ private lemma main
   (n m : ℕ)
   (s : List ℕ) :
 -- imply
-  (0 : Tensor α (n :: s)) ++ (0 : Tensor α (m :: s)) = (0 : Tensor α ((n + m) :: s)) := by
+  Tensor.vstack (0 : Tensor α (n :: s)) (0 : Tensor α (m :: s)) = (0 : Tensor α ((n + m) :: s)) := by
 -- proof
   apply Eq.of.EqDataS
   simp [EqData0'0]

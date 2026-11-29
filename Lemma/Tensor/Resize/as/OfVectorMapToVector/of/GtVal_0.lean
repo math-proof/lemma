@@ -4,6 +4,8 @@ import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
 import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Nat.ModMod.eq.Mod.of.Dvd
+import Lemma.Nat.LtMod.of.Lt_Mul
+import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.Ne_0.of.GtMul
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.List.DropTail.eq.Drop

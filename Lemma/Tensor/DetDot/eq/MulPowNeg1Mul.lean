@@ -48,9 +48,9 @@ private lemma main
 -- given
   (A : Tensor α [m + n, m + n]) :
 -- imply
-  (A ⬝ᵥ ((0 : Tensor α [m, n]).hstack (Tensor.eye m) ++ (Tensor.eye n).hstack (0 : Tensor α [n, m]))).det = (-1) ^ (m * n) * id (α := Tensor α []) A.det := by
+  (A ⬝ᵥ Tensor.vstack ((0 : Tensor α [m, n]).hstack (Tensor.eye m)) ((Tensor.eye n).hstack (0 : Tensor α [n, m]))).det = (-1) ^ (m * n) * id (α := Tensor α []) A.det := by
 -- proof
-  let P := (0 : Tensor α [m, n]).hstack (Tensor.eye m) ++ (Tensor.eye n).hstack (0 : Tensor α [n, m])
+  let P := Tensor.vstack ((0 : Tensor α [m, n]).hstack (Tensor.eye m)) ((Tensor.eye n).hstack (0 : Tensor α [n, m]))
   let Pcast : Tensor α [m + n, m + n] :=
     cast (congrArg (fun t => Tensor α [m + n, t]) (Nat.add_comm n m)) P
   have hs : [m + n, n + m] = [m + n, m + n] := by

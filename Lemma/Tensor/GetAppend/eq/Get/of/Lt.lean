@@ -12,7 +12,7 @@ private lemma main
   (B : Tensor α (m :: s)) :
 -- imply
   have : i < n + m := by linarith
-  (A ++ B)[i] = A[i] := by
+  (Tensor.vstack A B)[i] = A[i] := by
 -- proof
   let i : Fin n := ⟨i, h⟩
   have := GetAppend.eq.Get A B i

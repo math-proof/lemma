@@ -1,22 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm]
-private lemma main
-  [Decidable p]
-  [Sub α]
-  {a b c : α} :
--- imply
-  (if p then
-    a - c
-  else
-    b - c) = (if p then
-    a
-  else
-    b) - c := by
--- proof
-  split_ifs <;>
-    rfl
+import Theorem.Nat.Ite.eq.SubIte
 
 
 -- created on 2018-02-22

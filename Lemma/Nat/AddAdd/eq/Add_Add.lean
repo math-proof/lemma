@@ -1,28 +1,5 @@
-import Lemma.Nat.Add
-open Nat
-
-
-@[path, comm]
-private lemma main
-  [AddSemigroup α]
--- given
-  (a b c : α) :
--- imply
-  a + b + c = a + (b + c) :=
--- proof
-  add_assoc a b c
-
-
-@[path, comm]
-private lemma Comm
-  [AddCommSemigroup α]
--- given
-  (a b c : α) :
--- imply
-  a + b + c = a + (c + b) := by
--- proof
-  rw [main]
-  rw [Add.comm (a := b)]
+import Theorem.Nat.AddAdd.eq.Add_Add
+import Initialize.Tactic.Attr.Basic
 
 
 -- created on 2024-07-01

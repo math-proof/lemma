@@ -7,10 +7,7 @@ char2tex = {}
 word2tex = {}
 
 if not os.path.exists('json/abbreviations.json'):
-    if py.is_Linux():
-        print(os.popen('bash sh/unicode.sh').read())
-    else:
-        print(os.popen('powershell sh/unicode.ps1').read())
+    print(os.popen('bash sh/unicode.sh').read())
 
 with open('json/extra_unicode.json', 'r', encoding='utf8') as f:
     extra_unicode = json.load(f)

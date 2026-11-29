@@ -14,7 +14,7 @@ private lemma vandermonde_n2
 -- imply
   (Matrix.of (Matrix.vecCons (fun j : Fin (n + 2) => r ^ (j : ℕ)) (Matrix.vecCons (fun j : Fin (n + 2) => (j : ℝ) * r ^ (j : ℕ))
       (fun (i : Fin n) (j : Fin (n + 2)) => (j : ℝ) ^ (i : ℕ))))).det =
-    r * (1 - r) ^ (2 * n) * ∏ j ∈ Finset.range n, (j ! : ℝ) := by
+    r * (1 - r) ^ (2 * n) * ∏ j < n, (j ! : ℝ) := by
 -- proof
   have := DetOfVecCons2_FunPow.eq.MulMulMulPowSProd (n := n) (x₁ := r) (x₂ := 1)
   simp only [one_pow, mul_one] at this

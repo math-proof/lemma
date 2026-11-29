@@ -1,11 +1,5 @@
 {
-    "terminal.integrated.env.windows": {
+    "terminal.integrated.env.linux": {
         "LEAN_NUM_THREADS": "4"
-    },
-    "terminal.integrated.profiles.windows": {
-        "PowerShell 7": {
-            "path": "C:\\Program Files\\PowerShell\\7\\pwsh.exe",
-        }
-    },
-    "terminal.integrated.defaultProfile.windows": "PowerShell 7"
+    }
 }

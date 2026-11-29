@@ -1,43 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm, mp 8, mpr 4, mp.comm 8, mpr.comm 4, comm.is]
-private lemma left
-  [Add α]
-  [LE α]
-  [AddLeftReflectLE α]
-  [AddLeftMono α]
--- given
-  (a b c : α) :
--- imply
-  a + b ≤ a + c ↔ b ≤ c :=
--- proof
-  ⟨le_of_add_le_add_left, (add_le_add_right · a)⟩
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.LeAddS.is.Le |
-| comm | Nat.Le.is.LeAddS |
-| mp 8 | Nat.Le.of.LeAddS |
-| mpr 4| Nat.LeAddS.of.Le |
-| mp.comm 8| Nat.Ge.of.GeAddS |
-| mpr.comm 4| Nat.GeAddS.of.Ge |
-| comm.is | Nat.GeAddS.is.Ge |
--/
-@[path, comm, mp 8, mpr 4, mp.comm 8, mpr.comm 4, comm.is]
-private lemma main
-  [Add α]
-  [LE α]
-  [AddRightReflectLE α]
-  [AddRightMono α]
--- given
-  (a b c : α) :
--- imply
-  b + a ≤ c + a ↔ b ≤ c :=
--- proof
-  ⟨le_of_add_le_add_right, (add_le_add_left · a)⟩
+import Theorem.Nat.LeAddS.is.Le
 
 
 -- created on 2018-02-25

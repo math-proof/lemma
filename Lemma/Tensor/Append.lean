@@ -19,7 +19,7 @@ private lemma main
 -- imply
   let A' : Tensor α (m :: s) := A
   let B' : Tensor α (n :: s) := B
-  A ++ B = A' ++ B' := by
+  A ++ B = Tensor.vstack A' B' := by
 -- proof
   intro A' B'
   simp [A', B']

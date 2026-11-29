@@ -13,7 +13,7 @@ private lemma main
   (A : Tensor α [n + n, n + n])
   (B : Tensor α [n, n]) :
 -- imply
-  (A ⬝ᵥ ((Tensor.eye n).hstack B ++ (0 : Tensor α [n, n]).hstack (Tensor.eye n))).det = A.det := by
+  (A ⬝ᵥ Tensor.vstack ((Tensor.eye n).hstack B) ((0 : Tensor α [n, n]).hstack (Tensor.eye n))).det = A.det := by
 -- proof
   let I : Tensor α [n, n] := Tensor.eye n
   let P := I.hstack B ++ (0 : Tensor α [n, n]).hstack I

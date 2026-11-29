@@ -868,6 +868,66 @@ function pickSection(sigNode, sections, extra = {}) {
   }
   const hasVecMul = (n) => !!n && typeof n === "object" && (subscriptedMulAtom(n) !== null || (n.args || []).some(hasVecMul));
   if (hasVecMul(sigNode) && scores.has("Matrix")) scores.set("Matrix", scores.get("Matrix") + 2);
+  // A matrix identity / zero literal `(1 : Matrix …)` / `(0 : Matrix …)` names the
+  // subject even when the conclusion is a bare `*` / `•` over `Fin` indices.
+  const isMatrixType = (h) => {
+    const u = unwrapParen(h);
+    // `Matrix (Fin m) (Fin n) α`
+    if (cls(u) === "LeanArgsSpaceSeparated") {
+      const head = unwrapParen(u.args?.[0]);
+      return cls(head) === "LeanToken" && head.text === "Matrix";
+    }
+    // `α ^ [m, n]` sugar for `Matrix (Fin m) (Fin n) α`
+    if (cls(u) === "LeanPow") {
+      const tail = unwrapParen(u.rhs ?? u.args?.[1]);
+      if (cls(tail) !== "LeanBracket") return false;
+      const parts = unwrapParen(tail.arg ?? tail.args?.[0]);
+      return cls(parts) === "LeanArgsCommaSeparated" && (parts.args || []).length === 2;
+    }
+    return false;
+  };
+  const isMatrixLiteral = (n) => {
+    if (cls(n) !== "LeanParenthesis") return false;
+    const a = n.args?.[0];
+    if (cls(a) !== "LeanColon") return false;
+    const lit = a.args?.[0];
+    if (!(cls(lit) === "LeanToken" && /^(0|1)$/.test(lit.text || ""))) return false;
+    return isMatrixType(a.args?.[1]);
+  };
+  // A matrix identity / zero literal `(1 : Matrix …)` / `(0 : Matrix …)` in the
+  // conclusion names the subject even when the conclusion is a bare `*` / `•` and
+  // only an index section (`Fin` / `Nat`) was winning. Other sections (Tensor,
+  // Ideal, …) keep their own subject even if a matrix literal appears.
+  if (scores.has("Matrix") && hasNode(concl ?? sigNode, isMatrixLiteral)) {
+    const indexDominated = (scores.get("Fin") ?? 0) > 1 || (scores.get("Nat") ?? 0) > 1;
+    if (indexDominated) {
+      add("Matrix", 3);
+      if ((scores.get("Fin") ?? 0) > 1) scores.set("Fin", 1);
+      if ((scores.get("Nat") ?? 0) > 1) scores.set("Nat", 1);
+    }
+  }
+  // A binder whose whole type is a matrix (`Matrix …` or the `α ^ [m, n]` sugar), e.g.
+  // `(Q K V : ℝ ^ [n, d])`, names the subject when only a scalar/index section
+  // (`Real` / `Complex` / `Fin` / `Nat` …) leads. Other subjects are left alone.
+  const isMatrixBinder = (n) => {
+    const c = cls(n);
+    if (c !== "LeanParenthesis" && c !== "LeanBrace") return false;
+    const a = n.args?.[0];
+    if (cls(a) !== "LeanColon") return false;
+    const binder = a.args?.[0];
+    if (cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || "")) return false;
+    return isMatrixType(a.args?.[1]);
+  };
+  if (scores.has("Matrix") && hasNode(sigNode, isMatrixBinder)) {
+    const SCALAR_INDEX = ["Real", "Complex", "Rat", "Int", "Nat", "Fin"];
+    let topScore = -Infinity;
+    for (const v of scores.values()) if (v > topScore) topScore = v;
+    const scalarLeads = SCALAR_INDEX.some((s) => (scores.get(s) ?? -Infinity) >= topScore);
+    if (scalarLeads) {
+      add("Matrix", 3);
+      for (const s of SCALAR_INDEX) if ((scores.get(s) ?? 0) > 1) scores.set(s, 1);
+    }
+  }
   const LP_EMBED = new Set(["ofL1", "ofLp", "toL1", "toLp"]);
   if (LP_EMBED.has(conclusionLhsHeadToken(sigNode)) && scores.has("Matrix"))
     scores.set("Matrix", scores.get("Matrix") + 2);

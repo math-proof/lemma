@@ -17,9 +17,9 @@ private lemma main
   (X : Tensor α [k, p])
   (Y : Tensor α [k, q]) :
 -- imply
-  x ⬝ᵥ (X.hstack Y) = id (α := Tensor α [p]) (x ⬝ᵥ X) ++ id (α := Tensor α [q]) (x ⬝ᵥ Y) := by
+  x ⬝ᵥ (X.hstack Y) = Tensor.vstack (id (α := Tensor α [p]) (x ⬝ᵥ X)) (id (α := Tensor α [q]) (x ⬝ᵥ Y)) := by
 -- proof
-  change id (α := Tensor α [p + q]) (x ⬝ᵥ (X.hstack Y)) = id (α := Tensor α [p]) (x ⬝ᵥ X) ++ id (α := Tensor α [q]) (x ⬝ᵥ Y)
+  change id (α := Tensor α [p + q]) (x ⬝ᵥ (X.hstack Y)) = Tensor.vstack (id (α := Tensor α [p]) (x ⬝ᵥ X)) (id (α := Tensor α [q]) (x ⬝ᵥ Y))
   simp only [id]
   rw [Dot.eq.Stack_Sum_MulGetS.vm x (X.hstack Y), Dot.eq.Stack_Sum_MulGetS.vm x X, Dot.eq.Stack_Sum_MulGetS.vm x Y]
   let f : ℕ → Tensor α [] := fun j =>
@@ -34,11 +34,10 @@ private lemma main
       rw [EqGetStack.fin (fun j : Fin (p + q) => ∑ r : Fin k, (id (α := Tensor α []) x[r]) * (id (α := Tensor α []) (X.hstack Y)[r][j])) j]
       rw [EqGetStack.fin (fun j : Fin (p + q) => f j) j]
       simp [f, j.isLt, GetElem.getElem, id]
-    _ = [j < p] f j ++ [j < q] f (p + j) :=
+    _ = Tensor.vstack ([j < p] f j) ([j < q] f (p + j)) :=
       Stack.eq.AppendStackS (n := p) (j := q) f
-    _ = [j < p] ∑ r : Fin k, (id (α := Tensor α []) x[r]) * (id (α := Tensor α []) X[r][j]) ++
-        [j < q] ∑ r : Fin k, (id (α := Tensor α []) x[r]) * (id (α := Tensor α []) Y[r][j]) := by
-      apply congrArg₂ HAppend.hAppend
+    _ = Tensor.vstack ([j < p] ∑ r : Fin k, (id (α := Tensor α []) x[r]) * (id (α := Tensor α []) X[r][j])) ([j < q] ∑ r : Fin k, (id (α := Tensor α []) x[r]) * (id (α := Tensor α []) Y[r][j])) := by
+      apply congrArg₂ Tensor.vstack
       ·
         apply Eq.of.All_EqGetS.fin
         intro j

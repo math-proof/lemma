@@ -20,7 +20,7 @@ private lemma main
   (A C : Tensor α (n :: s))
   (B D : Tensor α (m :: s)) :
 -- imply
-  A ++ B + (C ++ D) = A + C ++ (B + D) := by
+  Tensor.vstack A B + Tensor.vstack C D = Tensor.vstack (A + C) (B + D) := by
 -- proof
   apply Eq.of.EqDataS
   apply Eq.of.SEq

@@ -11,7 +11,7 @@ private lemma main
   (B : Tensor α ([d] ++ m :: s))
   (i : Fin d) :
 -- imply
-  id (α := Tensor α ((n + m) :: s)) (A ++ B)[i] = id (α := Tensor α (n :: s)) A[i] ++ id (α := Tensor α (m :: s)) B[i] := by
+  id (α := Tensor α ((n + m) :: s)) (A ++ B)[i] = Tensor.vstack (id (α := Tensor α (n :: s)) A[i]) (id (α := Tensor α (m :: s)) B[i]) := by
 -- proof
   simp only [id]
   apply Eq.of.SEq

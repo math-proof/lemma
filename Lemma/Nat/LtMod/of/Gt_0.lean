@@ -1,18 +1,6 @@
 import Instance.Data.Int.Integers
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  [IntegerRing Z]
-  {d : Z}
--- given
-  (h : d > 0)
-  (n : Z) :
--- imply
-  n % d < d :=
--- proof
-  IntegerRing.mod_lt h n
+import Theorem.Nat.LtMod.of.Gt_0
 
 
 -- created on 2025-03-20

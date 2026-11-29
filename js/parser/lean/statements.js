@@ -353,6 +353,27 @@ export class LeanStatements extends LeanArgs {
                     return host;
                 }
             } else {
+                // `Matrix.vstack A⏎  B` — a deeper line continues the application, so the
+                // `ArgsSpaceSeparated` gains the next term as another argument (one
+                // application, not a second statement). Without this `A` was the whole
+                // first statement and `B = rhs` became a sibling (`[Matrix; A] [B] = rhs`).
+                let idx = this.args.length - 1;
+                while (idx >= 0 && (this.args[idx] instanceof L.LeanCaret || this.args[idx] instanceof L.LeanLineComment || this.args[idx] instanceof L.LeanBlockComment))
+                    idx--;
+                let host = idx >= 0 ? this.args[idx] : null;
+                // Only in proposition text (`lemma … :`) — inside a tactic block a deeper
+                // line is the next tactic (`echo hi⏎  if …`), not another argument.
+                if (this.parent instanceof L.LeanColon) {
+                    // `lhs = Matrix.vstack A⏎  B` — the continuation belongs to the
+                    // rightmost application (`= rhs`), not to the whole equality, which
+                    // would otherwise be wrapped in `ArgsIndented`.
+                    while (host && !(host instanceof L.LeanArgsSpaceSeparated) && host.rhs) host = host.rhs;
+                    if (host instanceof L.LeanArgsSpaceSeparated && host.args.length >= 2) {
+                        const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
+                        host.push(c);
+                        return c;
+                    }
+                }
                 const c = this.push_args_indented(indent, newline_count);
                 if (c) return c;
             }

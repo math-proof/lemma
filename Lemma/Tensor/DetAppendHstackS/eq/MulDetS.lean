@@ -15,7 +15,7 @@ private lemma get_blockUpper_castAdd_castAdd
   (C : Tensor α [m, n])
   (i j : Fin m) :
   id (α := Tensor α [])
-      (A.hstack C ++ (0 : Tensor α [n, m]).hstack B)[Fin.castAdd n i][Fin.castAdd n j] =
+      (Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B))[Fin.castAdd n i][Fin.castAdd n j] =
     id (α := Tensor α []) A[i][j] := by
   have hrow :=
     GetAppend.eq.Get.of.Lt (s := [m + n]) i.isLt (A.hstack C)
@@ -41,7 +41,7 @@ private lemma get_blockUpper_castAdd_natAdd
   (i : Fin m)
   (j : Fin n) :
   id (α := Tensor α [])
-      (A.hstack C ++ (0 : Tensor α [n, m]).hstack B)[Fin.castAdd n i][Fin.natAdd m j] =
+      (Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B))[Fin.castAdd n i][Fin.natAdd m j] =
     id (α := Tensor α []) C[i][j] := by
   have hrow :=
     GetAppend.eq.Get.of.Lt (s := [m + n]) i.isLt (A.hstack C)
@@ -69,7 +69,7 @@ private lemma get_blockUpper_natAdd_castAdd
   (i : Fin n)
   (j : Fin m) :
   id (α := Tensor α [])
-      (A.hstack C ++ (0 : Tensor α [n, m]).hstack B)[Fin.natAdd m i][Fin.castAdd n j] =
+      (Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B))[Fin.natAdd m i][Fin.castAdd n j] =
     0 := by
   have hrow :=
     GetAppend.eq.Get_Sub.of.GtAdd.Ge (s := [m + n]) (Nat.le_add_right m i.val)
@@ -100,7 +100,7 @@ private lemma get_blockUpper_natAdd_natAdd
   (C : Tensor α [m, n])
   (i j : Fin n) :
   id (α := Tensor α [])
-      (A.hstack C ++ (0 : Tensor α [n, m]).hstack B)[Fin.natAdd m i][Fin.natAdd m j] =
+      (Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B))[Fin.natAdd m i][Fin.natAdd m j] =
     id (α := Tensor α []) B[i][j] := by
   have hrow :=
     GetAppend.eq.Get_Sub.of.GtAdd.Ge (s := [m + n]) (Nat.le_add_right m i.val)
@@ -132,10 +132,10 @@ private lemma triu
   (B : Tensor α [n, n])
   (C : Tensor α [m, n]) :
 -- imply
-  id (α := Tensor α []) (A.hstack C ++ (0 : Tensor α [n, m]).hstack B).det =
+  id (α := Tensor α []) (Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B)).det =
     id (α := Tensor α []) A.det * id (α := Tensor α []) B.det := by
 -- proof
-  let T := A.hstack C ++ (0 : Tensor α [n, m]).hstack B
+  let T := Tensor.vstack (A.hstack C) ((0 : Tensor α [n, m]).hstack B)
   apply Eq.trans (congrArg (id (α := Tensor α [])) (Det.eq.DetToMatrix T))
   have hT :
       T.toMatrix =
@@ -171,7 +171,7 @@ private lemma get_blockLower_castAdd_castAdd
   (C : Tensor α [n, m])
   (i j : Fin m) :
   id (α := Tensor α [])
-      (A.hstack (0 : Tensor α [m, n]) ++ C.hstack B)[Fin.castAdd n i][Fin.castAdd n j] =
+      (Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B))[Fin.castAdd n i][Fin.castAdd n j] =
     id (α := Tensor α []) A[i][j] := by
   have hrow :=
     GetAppend.eq.Get.of.Lt (s := [m + n]) i.isLt (A.hstack (0 : Tensor α [m, n]))
@@ -197,7 +197,7 @@ private lemma get_blockLower_castAdd_natAdd
   (i : Fin m)
   (j : Fin n) :
   id (α := Tensor α [])
-      (A.hstack (0 : Tensor α [m, n]) ++ C.hstack B)[Fin.castAdd n i][Fin.natAdd m j] =
+      (Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B))[Fin.castAdd n i][Fin.natAdd m j] =
     0 := by
   have hrow :=
     GetAppend.eq.Get.of.Lt (s := [m + n]) i.isLt (A.hstack (0 : Tensor α [m, n]))
@@ -231,7 +231,7 @@ private lemma get_blockLower_natAdd_castAdd
   (i : Fin n)
   (j : Fin m) :
   id (α := Tensor α [])
-      (A.hstack (0 : Tensor α [m, n]) ++ C.hstack B)[Fin.natAdd m i][Fin.castAdd n j] =
+      (Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B))[Fin.natAdd m i][Fin.castAdd n j] =
     id (α := Tensor α []) C[i][j] := by
   have hrow :=
     GetAppend.eq.Get_Sub.of.GtAdd.Ge (s := [m + n]) (Nat.le_add_right m i.val)
@@ -256,7 +256,7 @@ private lemma get_blockLower_natAdd_natAdd
   (C : Tensor α [n, m])
   (i j : Fin n) :
   id (α := Tensor α [])
-      (A.hstack (0 : Tensor α [m, n]) ++ C.hstack B)[Fin.natAdd m i][Fin.natAdd m j] =
+      (Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B))[Fin.natAdd m i][Fin.natAdd m j] =
     id (α := Tensor α []) B[i][j] := by
   have hrow :=
     GetAppend.eq.Get_Sub.of.GtAdd.Ge (s := [m + n]) (Nat.le_add_right m i.val)
@@ -288,10 +288,10 @@ private lemma main
   (B : Tensor α [n, n])
   (C : Tensor α [n, m]) :
 -- imply
-  id (α := Tensor α []) (A.hstack (0 : Tensor α [m, n]) ++ C.hstack B).det =
+  id (α := Tensor α []) (Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B)).det =
     id (α := Tensor α []) A.det * id (α := Tensor α []) B.det := by
 -- proof
-  let T := A.hstack (0 : Tensor α [m, n]) ++ C.hstack B
+  let T := Tensor.vstack (A.hstack (0 : Tensor α [m, n])) (C.hstack B)
   apply Eq.trans (congrArg (id (α := Tensor α [])) (Det.eq.DetToMatrix T))
   have hT :
       T.toMatrix =

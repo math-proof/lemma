@@ -13,7 +13,7 @@ private lemma main
   (hA : A ≈ A')
   (hB : B ≈ B') :
 -- imply
-  A ++ B ≈ A' ++ B' := by
+  Tensor.vstack A B ≈ Tensor.vstack A' B' := by
 -- proof
   apply XEq.of.All_XEqGetS
   intro i

@@ -11,7 +11,7 @@ this is designed for `E:\github\py` or `~/github/py` project, ie: you're working
   failed = 0
   plausible = 0
 
-- Open the summary at http://localhost:8080/py/ and check that the unformalized list is empty. If it is not empty, some paths might have been neglected in a rename; repeat the previous steps.
+- Open the summary at http://localhost:8080/py/ and check that the unformalized list is empty. If it is not empty, some paths might have been neglected in a rename; If you couldn't find it the log of rename, please find the most similar lean path for the py lemma; repeat the previous steps
 - `git add .`, commit, and push.
 
 ## sync created date

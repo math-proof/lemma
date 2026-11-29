@@ -14,7 +14,7 @@ set_option maxHeartbeats 400000
 
 
 private abbrev blockSwap (α : Type*) [AddMonoidWithOne α] [CharZero α] (m n : ℕ) : Tensor α [m + n, n + m] :=
-  (0 : Tensor α [m, n]).hstack (Tensor.eye m) ++ (Tensor.eye n).hstack (0 : Tensor α [n, m])
+  Tensor.vstack ((0 : Tensor α [m, n]).hstack (Tensor.eye m)) ((Tensor.eye n).hstack (0 : Tensor α [n, m]))
 
 
 @[path]
@@ -22,7 +22,7 @@ private lemma main
   [CommRing α] [CharZero α]
   {m n : ℕ} :
 -- imply
-  ((0 : Tensor α [m, n]).hstack (Tensor.eye m) ++ (Tensor.eye n).hstack (0 : Tensor α [n, m])).det = (-1) ^ (m * n) := calc
+  (Tensor.vstack ((0 : Tensor α [m, n]).hstack (Tensor.eye m)) ((Tensor.eye n).hstack (0 : Tensor α [n, m]))).det = (-1) ^ (m * n) := calc
 -- proof
   _ = (cast (by grind) (blockSwap α m n) : Tensor α [n + m, n + m]).toMatrix.det := by
     unfold Tensor.det

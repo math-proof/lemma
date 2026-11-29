@@ -13,7 +13,7 @@ private lemma main
   (A : Tensor α (n :: s))
   (B : Tensor α (m :: s)) :
 -- imply
-  (A ++ B).cos = A.cos ++ B.cos :=
+  (Tensor.vstack A B).cos = Tensor.vstack A.cos B.cos :=
 -- proof
   MapAppend.eq.AppendMapS A B Cos.cos
 

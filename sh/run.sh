@@ -225,7 +225,7 @@ function echo_import {
         *'"'*|*'\'*|'') echo "ERROR: unexpected import name '$line' in $file" >&2; exit 1;;
       esac
     done
-    # compact JSON array, matching what run.ps1 and py/delete_import.py write
+    # compact JSON array, matching what py/delete_import.py writes
     imports_dict[$module]=$(json_array "${lines[@]}")
   fi
 }
@@ -573,9 +573,9 @@ while read -r file; do
   content=$(<"$file")
   # Extract the docstring directly preceding `@[path, ...]` and detect the
   # `constructor order` note. This uses parameter expansion rather than a
-  # regex because bash `.` never matches a newline (run.ps1 matches this group
-  # with `[\s\S]*`), so the multi-line table docstrings were being skipped
-  # and the `mt N` indices got reversed on constructor-order files.
+  # regex because bash `.` never matches a newline, so the multi-line table
+  # docstrings were being skipped and the `mt N` indices got reversed on
+  # constructor-order files.
   _prefix="${content%%$'\n@\['*path*}"
   if [[ "$_prefix" == *$'\n-/' ]]; then
     constructor_comment="${_prefix##*$'\n/--'$'\n'}"
@@ -587,10 +587,9 @@ while read -r file; do
   else
     continue
   fi
-  # Convert file path to module name. run.ps1 replaces the Windows `\`
-  # separator; on Linux the separator is `/`, so that translation alone left
-  # the whole path as a single token (no `.of.` / `.is.` ever matched and
-  # almost no synthetic rows were emitted).
+  # Convert file path to module name. Using `/` as the separator: a
+  # Windows-style `\` translation left the whole path as a single token
+  # (no `.of.` / `.is.` ever matched and almost no synthetic rows were emitted).
   module="${rel_file#Lemma/}"
   module="${module%.lean}"
   module="${module//\//.}"
@@ -600,7 +599,7 @@ while read -r file; do
     constructor_order=true
   fi
   # Handle comm attribute (`comm` / `comm N` / `comm and`, not `comm.is` / `mp.comm`).
-  # Word-boundary matching mirrors run.ps1: `\b(?<!\.)comm(?!\.)(?: ([0-9]+))?\b`.
+  # Word-boundary matching: `\b(?<!\.)comm(?!\.)(?: ([0-9]+))?\b`.
   re_comm='(^|[^[:alnum:].])comm([[:space:]]+([0-9]+))?([^[:alnum:].]|$)'
   if [[ $attributes =~ $re_comm ]]; then
     deBruijn="${BASH_REMATCH[3]}"
@@ -687,7 +686,7 @@ while read -r file; do
       emit_synthetic "$new_module"
     fi
   fi
-  # Handle mp attribute. Word-boundary matching mirrors run.ps1 `\b(?<!\.)mp(?!\.)\b`,
+  # Handle mp attribute. Word-boundary matching `\b(?<!\.)mp(?!\.)\b`,
   # so `mp 8` / `mp and` (parity/binder variants, same generated name) are included
   # but `mp.comm` / `mp.left` / `mp.mt` / `mpr` / `fin.mp` are not.
   re_mp='(^|[^[:alnum:].])mp([[:space:]]|,|$)'
@@ -842,7 +841,7 @@ while read -r file; do
       given="${BASH_REMATCH[3]}"
       IFS='.' read -ra given_array <<< "$given"
       if [[ -n "$mt_val" ]]; then
-        # floor(log2(mt_val)), matching BitOperations.Log2 in run.ps1
+        # floor(log2(mt_val)), matching BitOperations.Log2
         l2=0
         v=$mt_val
         while [ "$v" -gt 1 ]; do l2=$((l2 + 1)); v=$((v >> 1)); done
@@ -1037,8 +1036,8 @@ done
 
 # Invalidate meta.callee for affected modules and ALL their transitive callers.
 # Direct importer lists are built once from the normalized (unprefixed) import
-# sets, then walked outward — the same fixpoint run.ps1 computes, without
-# re-scanning the whole graph once per layer.
+# sets, then walked outward — the same fixpoint, without re-scanning the whole
+# graph once per layer.
 declare -A callers
 for m in "${!imports_dict[@]}"; do
   s=${imports_dict[$m]}

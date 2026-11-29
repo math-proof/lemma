@@ -33,7 +33,7 @@ private lemma main
   (B : Tensor α [n, n])
   (C : Tensor α [m, n]) :
 -- imply
-  (C.hstack A ++ B.hstack (0 : Tensor α [n, m])).det =
+  (Tensor.vstack (C.hstack A) (B.hstack (0 : Tensor α [n, m]))).det =
     (-1) ^ (m * n) * id (α := Tensor α []) A.det * id (α := Tensor α []) B.det := by
 -- proof
   let X := C.hstack A ++ B.hstack (0 : Tensor α [n, m])

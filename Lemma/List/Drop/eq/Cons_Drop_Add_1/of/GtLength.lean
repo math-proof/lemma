@@ -1,15 +1,4 @@
-import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  {s : List α}
--- given
-  (h : s.length > i) :
--- imply
-  s.drop i = s[i] :: s.drop (i + 1) :=
--- proof
-  List.drop_eq_getElem_cons h
+import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 
 
 -- created on 2025-06-14

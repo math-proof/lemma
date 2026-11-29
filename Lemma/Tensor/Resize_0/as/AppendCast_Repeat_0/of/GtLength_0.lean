@@ -34,7 +34,7 @@ private lemma main
   (X : Tensor α s)
   (n : ℕ) :
 -- imply
-  X.resize ⟨0, by grind⟩ n ≃ (cast (congrArg (Tensor α) (by simp [Set_0.eq.Cons_Tail.of.GtLength_0 h])) (X.repeat ⟨0, h⟩ (n / s[0])) : Tensor α (n / s[0] * s[0] :: s.tail)) ++ (0 : Tensor α (n % s[0] :: s.tail)) := by
+  X.resize ⟨0, by grind⟩ n ≃ Tensor.vstack (cast (congrArg (Tensor α) (by simp [Set_0.eq.Cons_Tail.of.GtLength_0 h])) (X.repeat ⟨0, h⟩ (n / s[0])) : Tensor α (n / s[0] * s[0] :: s.tail)) (0 : Tensor α (n % s[0] :: s.tail)) := by
 -- proof
   unfold Tensor.resize
   simp

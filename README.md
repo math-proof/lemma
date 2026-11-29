@@ -37,9 +37,6 @@ cd lemma
 # suppose you have installed lean already
 lake clean
 lake build
-# for Windows
-. sh/run.ps1
-# for Linux
 bash sh/run.sh
 ```
 

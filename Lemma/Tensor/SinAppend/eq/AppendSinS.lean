@@ -13,7 +13,7 @@ private lemma main
   (A : Tensor α (n :: s))
   (B : Tensor α (m :: s)) :
 -- imply
-  (A ++ B).sin = A.sin ++ B.sin :=
+  (Tensor.vstack A B).sin = Tensor.vstack A.sin B.sin :=
 -- proof
   MapAppend.eq.AppendMapS A B Sin.sin
 

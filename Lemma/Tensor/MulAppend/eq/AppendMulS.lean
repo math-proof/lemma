@@ -29,7 +29,7 @@ private lemma scalar
   (B : Tensor α (m :: s))
   (c : α) :
 -- imply
-  (A ++ B) * c = A * c ++ B * c := by
+  Tensor.vstack A B * c = Tensor.vstack (A * c) (B * c) := by
 -- proof
   apply Eq.of.EqDataS
   apply Eq.of.SEq
@@ -50,7 +50,7 @@ private lemma main
   (B : Tensor α (m :: s))
   (C : Tensor α []) :
 -- imply
-  (A ++ B) * C = A * C ++ B * C := by
+  Tensor.vstack A B * C = Tensor.vstack (A * C) (B * C) := by
 -- proof
   rw [Mul.eq.Mul_GetData_0]
   rw [Mul.eq.Mul_GetData_0 (X := A)]

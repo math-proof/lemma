@@ -116,8 +116,10 @@ export class LeanMul extends LeanArithmetic {
         if (
             (rhs instanceof L.LeanParenthesis && rhs.arg instanceof LeanDiv) ||
             (rhs instanceof L.LeanToken && /^\d+$/.test(rhs.text)) ||
-            (rhs instanceof LeanMul && rhs.command) ||
-            (lhs instanceof LeanMul && lhs.command) ||
+            // any operator with a visible symbol (`•`, `*ᵥ`, `^`, …): juxtaposing
+            // `a • 1` and `b • 1` would read as one term (`a • 1b • 1`)
+            (rhs instanceof LeanArithmetic && !!rhs.command) ||
+            (lhs instanceof LeanArithmetic && !!lhs.command) ||
             lhs.is_space_separated() ||
             lhs instanceof LeanFDiv ||
             rhs instanceof LeanPow ||
@@ -1086,7 +1088,8 @@ export class LeanConj extends LeanUnaryArithmeticPre {
 export class LeanSquare extends LeanUnaryArithmeticPost {
     static { this.register(); }
 
-    static input_priority = 66;
+    /** `notation:max x "²"` (Notation/Algebra/Power.lean): binds tighter than `*`. */
+    static input_priority = 1024;
 
     get operator() {
         return '²';
@@ -1157,6 +1160,9 @@ export class LeanUparrow extends LeanUnaryArithmeticPre {
 export class LeanCube extends LeanUnaryArithmeticPost {
     static { this.register(); }
 
+    /** Lean `postfix:max`: binds tighter than any binary (`a * b³` = `a * (b³)`). */
+    static input_priority = 1024;
+
     get operator() {
         return '³';
     }
@@ -1189,6 +1195,9 @@ export class LeanQuarticRoot extends LeanUnaryArithmeticPre {
 export class LeanTesseract extends LeanUnaryArithmeticPost {
     static { this.register(); }
 
+    /** Lean `postfix:max`. */
+    static input_priority = 1024;
+
     get operator() {
         return '⁴';
     }
@@ -1200,6 +1209,9 @@ export class LeanTesseract extends LeanUnaryArithmeticPost {
 /** Postfix transpose `ᵀ`. */
 export class LeanTranspose extends LeanUnaryArithmeticPost {
     static { this.register(); }
+
+    /** Mathlib `postfix:1024 "ᵀ"` — `u ⬝ᵥ Vᵀ` is `u ⬝ᵥ (Vᵀ)`, not `(u ⬝ᵥ V)ᵀ`. */
+    static input_priority = 1024;
 
     /** The LaTeX renders `ᵀ` as `T`, so the JSON head matches the visible notation. */
     get pathToken() {
@@ -1217,6 +1229,9 @@ export class LeanTranspose extends LeanUnaryArithmeticPost {
 /** Postfix hermitian adjoint / conjTranspose `ᴴ`. */
 export class LeanAdjoint extends LeanUnaryArithmeticPost {
     static { this.register(); }
+
+    /** Mathlib `postfix:1024 "ᴴ"`. */
+    static input_priority = 1024;
 
     get operator() {
         return 'ᴴ';

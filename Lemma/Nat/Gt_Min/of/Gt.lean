@@ -1,19 +1,6 @@
 import Lemma.Nat.LeMin
 import Lemma.Nat.Gt.of.Gt.Ge
-open Nat
-
-
-@[path]
-private lemma main
-  [LinearOrder α]
--- given
-  (h : c > a)
-  (b : α) :
--- imply
-  c > a ⊓ b := by
--- proof
-  have := LeMin.left a b
-  apply Gt.of.Gt.Ge h this
+import Theorem.Nat.Gt_Min.of.Gt
 
 
 -- created on 2025-05-14

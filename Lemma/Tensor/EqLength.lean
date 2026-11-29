@@ -1,14 +1,4 @@
-import Def.Data.Tensor.Defs
-
-
-@[path, grind =]
-private lemma main
--- given
-  (X : Tensor α (n :: s)) :
--- imply
-  X.length = n := by
--- proof
-  simp [Tensor.length]
+import Theorem.Tensor.EqLength
 
 
 -- created on 2025-12-08

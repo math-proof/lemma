@@ -2,6 +2,7 @@ import Lemma.Tensor.EqT0'0
 import Lemma.Tensor.EqUnsqueeze0'0
 import Lemma.Tensor.Repeat0.eq.Zero
 import Lemma.Tensor.EqMul_0'0
+import Theorem.Nat.EqMul_0'0
 import Lemma.Tensor.EqSum0_0
 import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 open Tensor

@@ -1,11 +1,10 @@
 /**
  * Node port of `request/rename` (POST `old`, `new` as dotted modules under `Lemma/`).
- * Runs `sh/rename.sh` (Linux) or `sh/rename.ps1` (Windows), then optional MySQL `update_axiom`-style updates.
+ * Runs `sh/rename.sh`, then optional MySQL `update_axiom`-style updates.
  * Folder rename via `package` is not implemented (use dotted `old` and `new`).
  */
 import path from 'path';
 import { spawnSync } from 'node:child_process';
-import os from 'os';
 import { REPO_ROOT, moduleToLeanPath, fileExists } from './modulePath.mjs';
 import { getMysqlPool } from './fetchLemmaMysql.mjs';
 
@@ -51,20 +50,6 @@ async function updateAxiomModuleRow(oldModule, newModule) {
  */
 function runRenameShell(old, new_) {
   const cwd = REPO_ROOT;
-  if (os.platform() === 'win32') {
-    const ps1 = path.join(REPO_ROOT, 'sh', 'rename.ps1');
-    return spawnSync(
-      'powershell.exe',
-      ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ps1, '-src', old, '-dst', new_],
-      {
-        cwd,
-        encoding: 'utf-8',
-        maxBuffer: 50 * 1024 * 1024,
-        /** Avoid a flashing console window when PowerShell runs the rename script (Windows). */
-        windowsHide: true,
-      }
-    );
-  }
   return spawnSync('bash', ['sh/rename.sh', old, new_], {
     cwd,
     encoding: 'utf-8',

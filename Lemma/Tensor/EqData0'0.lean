@@ -1,15 +1,4 @@
-import Instance.Data.Tensor.Defs.Part2
-
-
-@[path]
-private lemma main
-  [Zero α]
--- given
-  (s : List ℕ) :
--- imply
-  (0 : Tensor α s).data = 0 :=
--- proof
-  rfl
+import Theorem.Tensor.EqData0'0
 
 
 -- created on 2025-06-22

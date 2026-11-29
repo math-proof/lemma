@@ -1,22 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Nat.Lt.is.Le.Ne |
-| comm | Nat.Le.Ne.is.Lt |
-| mp | Nat.Le.Ne.of.Lt |
-| mpr | Nat.Lt.of.Le.Ne |
--/
-@[path, comm, mp, mpr]
-private lemma main
-  [LinearOrder α]
-  {a b : α} :
--- imply
-  a < b ↔ a ≤ b ∧ a ≠ b := by
--- proof
-  grind
+import Theorem.Nat.Lt.is.Le.Ne
 
 
 -- created on 2025-11-13

@@ -1,4 +1,5 @@
 import Lemma.Bool.SEq.is.Eq
+import Def.Data.Tensor.VStack
 import Instance.Data.Tensor.Defs.Part2
 open Bool
 
@@ -13,7 +14,7 @@ private lemma main
   (h : A ≃ B)
   (h' : A' ≃ B') :
 -- imply
-  A ++ A' ≃ B ++ B' := by
+  Tensor.vstack A A' ≃ Tensor.vstack B B' := by
 -- proof
   have h_s := h.left
   have h_s' := h'.left

@@ -9,12 +9,12 @@ private lemma main
   (B : Tensor α [d, m])
   (i : Fin d) :
 -- imply
-  (A.hstack B)[i] = id (α := Tensor α [n]) A[i] ++ id (α := Tensor α [m]) B[i] := by
+  (A.hstack B)[i] = Tensor.vstack (id (α := Tensor α [n]) A[i]) (id (α := Tensor α [m]) B[i]) := by
 -- proof
   let A' : Tensor α ([d] ++ n :: []) := A
   let B' : Tensor α ([d] ++ m :: []) := B
   apply (congrArg (fun X : Tensor α [d, n + m] => X[i]) (rfl : A.hstack B = A' ++ B')).trans
-  apply (GetAppend.eq.AppendGetS A' B' i).trans (by grind)
+  apply (GetAppend.eq.AppendGetS A' B' i).trans (by rw [Tensor.vstack])
 
 
 -- created on 2026-09-01

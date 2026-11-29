@@ -500,17 +500,17 @@ def update_module_after_prune(
     Reachability is unchanged (only redundant imports were removed), so callers
     need no invalidation.  ``module``'s own callee gains the removed imports:
     they are no longer direct but remain reachable.  Unknown (null) callee
-    stays null; a missing row is left for run.ps1 to insert.
+    stays null; a missing row is left for sh/run.sh to insert.
     """
     rows = list(MySQL.instance.query(
         f"SELECT JSON_EXTRACT(meta, '$.callee') FROM lemma WHERE module = {sql_str(module)}"
     ))
     if not rows:
         print(f"note: {module} not in lemma table; DB update skipped "
-              f"(run.ps1 will insert it)")
+              f"(sh/run.sh will insert it)")
         return False
 
-    # compact separators + raw unicode match what run.ps1's change detection
+    # compact separators + raw unicode match what sh/run.sh's change detection
     # expects, so it will not see a spurious imports modification
     imports_sql = sql_str(json.dumps(kept_imports, ensure_ascii=False, separators=(",", ":")))
     sets = [f"imports = {imports_sql}"]

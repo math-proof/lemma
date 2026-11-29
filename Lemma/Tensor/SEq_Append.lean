@@ -15,7 +15,7 @@ private lemma main
   (X : Tensor α (n :: s))
   (i : Fin (n + 1)) :
 -- imply
-  X ≃ X[:i] ++ X[i:] := by
+  X ≃ Tensor.vstack X[:i] X[i:] := by
 -- proof
   have h : (i : ℕ) ≤ n := Le.of.Lt_Add_1 i.isLt
   have h_Xn : X.length = n := by simp [Tensor.length]

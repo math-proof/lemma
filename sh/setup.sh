@@ -1,17 +1,16 @@
 #!/usr/bin/env bash
 # usage:
 #   bash sh/setup.sh [--clean|-clean] [vX.Y.Z]
-# default version: v4.34.1
 #
-# Full port of sh/setup.ps1 for Linux/WSL: Lean toolchain (manual tarball),
-# lean-toolchain, mathlib tag, lake-manifest sync, packages, clean, cache, build.
-# Note: sh/setup.ps1 calls .\sh\run.ps1 at the end; this script intentionally
-# does NOT call sh/run.sh (setup sets up/builds; leave run to the user).
+# Setup for Linux/WSL: Lean toolchain (manual tarball), lean-toolchain, mathlib
+# tag, lake-manifest sync, packages, clean, cache, build.
+# Note: this script intentionally does NOT call sh/run.sh
+# (setup sets up/builds; leave run to the user).
 
 set -euo pipefail
 
 CLEAN=false
-VERSION="v4.34.1"
+VERSION="v4.35.0"
 for arg in "$@"; do
   case "$arg" in
     --clean|-clean) CLEAN=true ;;
@@ -38,7 +37,7 @@ if ! command -v elan >/dev/null 2>&1; then
   exit 1
 fi
 
-# Manual Lean install (mirror sh/setup.ps1). Do NOT use `elan toolchain install`
+# Manual Lean install. Do NOT use `elan toolchain install`
 # — it downloads via elan and fails on this network; we fetch the Linux tarball ourselves.
 TOOLCHAIN_ROOT="$HOME/.elan/toolchains"
 TARGET_NAME="leanprover--lean4---${VERSION}"

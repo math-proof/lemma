@@ -1,18 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Def.Data.List.List.Basic
-
-
-@[path]
-private lemma main
-  {s : List α}
-  {i d : ℕ}
--- given
-  (h : s.length ≥ i + d) :
--- imply
-  (s.array_slice i d |>.length) = d := by
--- proof
-  simp [List.array_slice]
-  grind
+import Theorem.List.EqLengthArraySlice.of.GeLength_Add
 
 
 -- created on 2024-07-01

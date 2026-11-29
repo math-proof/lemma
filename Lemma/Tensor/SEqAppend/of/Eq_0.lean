@@ -15,7 +15,7 @@ private lemma cons
   (X : Tensor α (n :: s))
   (O : Tensor α (m :: s)) :
 -- imply
-  X ++ O ≃ X := by
+  Tensor.vstack X O ≃ X := by
 -- proof
   subst h
   apply SEq.of.All_SEqGetS.Eq.Eq

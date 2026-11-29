@@ -5,6 +5,7 @@ import Lemma.List.ProdTail.eq.MulProdTakeTailTake.of.Ge
 import Lemma.List.TailPermute__Neg.eq.PermuteTail.of.Gt
 import Lemma.List.TakeDropTake.eq.DropTake
 import Lemma.Nat.DivMod_Mul.eq.ModDiv
+import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Tensor.Get.of.Eq.GtLength_0
 import Lemma.Tensor.GetPermuteTail.as.PermuteTailGet.of.GtGet_0.GtLength
 import Lemma.Tensor.LengthPermute__Neg.eq.Get_0.of.Gt

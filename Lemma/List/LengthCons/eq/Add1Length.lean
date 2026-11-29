@@ -1,18 +1,6 @@
 import Lemma.List.LengthCons.eq.AddLength_1
 import Lemma.Nat.Add
-open List Nat
-
-
-@[path]
-private lemma main
--- given
-  (a : α)
-  (l : List α) :
--- imply
-  (a :: l).length = 1 + l.length := by
--- proof
-  have := LengthCons.eq.AddLength_1 a l
-  rwa [Add.comm] at this
+import Theorem.List.LengthCons.eq.Add1Length
 
 
 -- created on 2025-05-08

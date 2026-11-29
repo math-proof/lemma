@@ -1,17 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  {a b : List α}
--- given
-  (h₀ : a.length ≤ i)
-  (h₁ : i < (a ++ b).length) :
--- imply
-  have : i < a.length + b.length := by rwa [List.length_append] at h₁
-  (a ++ b)[i] = b[i - a.length] := by
--- proof
-  simp_all
+import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 
 
 -- created on 2025-05-15

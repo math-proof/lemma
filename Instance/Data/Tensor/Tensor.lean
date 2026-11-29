@@ -14,6 +14,7 @@ public import Def.Data.Tensor.Repeat
 public import Notation.Data.Tensor.Permute
 public import Def.Data.Tensor.Item
 public import Def.Data.Tensor.HStack
+public import Def.Data.Tensor.VStack
 public import Theorem.Bool.HEq.of.All_HEq
 public import Theorem.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
@@ -50,7 +51,6 @@ public import Theorem.Tensor.EqLength
 public import Theorem.Tensor.LengthMap.eq.Length
 public import Theorem.Tensor.Eq.is.Item
 public import Def.Data.Tensor.Tensor
-public import Def.Data.Tensor.Tensor.Part2
 
 @[expose] public section
 

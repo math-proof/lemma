@@ -33,7 +33,7 @@ private lemma main
   erw [GetMap.eq.UFnGet.fin]
   erw [GetMap.eq.UFnGet.fin]
   simp [Tensor.length]
-  rw [MapData.eq.DataMap]
+  erw [MapData.eq.DataMap]
   apply congrArg Tensor.data
   erw [MapGet.eq.GetMap]
   apply Eq.of.EqDataS

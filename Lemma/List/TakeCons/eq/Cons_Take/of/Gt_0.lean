@@ -1,16 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
--- given
-  (h : i > 0)
-  (a : α)
-  (b : List α) :
--- imply
-  (a :: b).take i = a :: b.take (i - 1) :=
--- proof
-  List.take_cons h
+import Theorem.List.TakeCons.eq.Cons_Take.of.Gt_0
 
 
 -- created on 2025-11-18

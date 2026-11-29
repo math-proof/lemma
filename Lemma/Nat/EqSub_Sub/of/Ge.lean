@@ -1,15 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  {a b : ℕ}
--- given
-  (h : a ≥ b) :
--- imply
-  a - (a - b) = b :=
--- proof
-  Nat.sub_sub_self h
+import Theorem.Nat.EqSub_Sub.of.Ge
 
 
 -- created on 2025-06-17

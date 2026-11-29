@@ -1,5 +1,4 @@
 import Lemma.Tensor.Eq.is.All_EqGetS
-import Lemma.Tensor.EqLength
 import Lemma.Tensor.GetAppend.eq.Get.of.Lt
 import Lemma.Tensor.GetAppend.eq.Get_Sub.of.GtAdd.Ge
 import Lemma.Tensor.GetMap.eq.MapGet
@@ -14,7 +13,7 @@ private lemma main
   (B : Tensor α (m :: s))
   (f : α → β) :
 -- imply
-  (A ++ B).map f = A.map f ++ B.map f := by
+  (Tensor.vstack A B).map f = Tensor.vstack (A.map f) (B.map f) := by
 -- proof
   apply Eq.of.All_EqGetS
   intro i

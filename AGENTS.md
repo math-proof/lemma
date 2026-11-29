@@ -4,7 +4,7 @@ Guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in thi
 
 ## AGENTS.md hierarchy
 - Agents form a DAG that mirrors the folder tree. An agent follows the `AGENTS.md` in its own folder **and** in every parent folder up to this root one; the nearest file wins on conflict.
-- An agent whose folder has no `AGENTS.md` follows its nearest ancestor's, so it still inherits this file.
+- Each agent has a file `AGENTS.md`.
 - A child file never restates a parent rule; it references the parent file instead.
 - To formalize a mathematical statement described in natural language, handle the informal content to [Lemma](Lemma/AGENTS.md) agent who will create a lemma path for this statement, visualize it with latex rendering via [vue](vue/AGENTS.md) agent and deploy via [mjs](mjs/AGENTS.md) agent using node.js .
 
@@ -13,7 +13,7 @@ Guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in thi
 - Each agent is assigned a folder (agent name = folder name, e.g. Nat → `Lemma/Nat` or `Theorem/Nat`), and is subordinate to its parent agents, thus the hierarchy of agents form a Directed Acyclic Graph.
 - To modify another folder, send the task to the agent named by that folder (see Inter-agent communication).
 - If multiple colleague agents should work cooperatively, ask its parent agent for help. 
-- If an agent required does not exist, ask the primary agent `md` for help.
+- If an agent can't accomplish a task due to priviledge, ask its parent agent or the primary agent `md` for help.
 
 ## Inter-agent communication
 - Inter-agent communication should forward necessary context to avoid misunderstanding.

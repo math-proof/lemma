@@ -15,10 +15,10 @@ private lemma main
 -- imply
   let AT : Tensor α ([d] ++ n :: []) := cast (congrArg (Tensor α) (EqSwap_0'1 n d)) Aᵀ
   let BT : Tensor α ([d] ++ m :: []) := cast (congrArg (Tensor α) (EqSwap_0'1 m d)) Bᵀ
-  (A ++ B)ᵀ ≃ AT ++ BT := by
+  (Tensor.vstack A B)ᵀ ≃ AT ++ BT := by
 -- proof
   extract_lets AT BT
-  apply (SEq_Cast.of.Eq (EqSwap_0'1 (n + m) d) (A ++ B)ᵀ).trans
+  apply (SEq_Cast.of.Eq (EqSwap_0'1 (n + m) d) (Tensor.vstack A B)ᵀ).trans
   apply SEq.of.Eq
   apply Eq.of.All_EqGetS
   intro i
@@ -30,13 +30,13 @@ private lemma main
       (s' := [d, n + m])
       (by simp)
       (EqSwap_0'1 (n + m) d)
-      (A ++ B)ᵀ
+      (Tensor.vstack A B)ᵀ
       i
   have hLj :=
     SEqGetS.of.SEq.GtLength (i := (j : ℕ))
       (h₀ := by simp [Tensor.length])
       hL
-  have hT := EqGetT.fin (A ++ B) (i := j) (j := i)
+  have hT := EqGetT.fin (Tensor.vstack A B) (i := j) (j := i)
   refine hLj.trans ((SEq.of.Eq hT).trans ?_)
   if hj : (j : ℕ) < n then
     have hAj := GetAppend.eq.Get.of.Lt (A := A) (B := B) hj

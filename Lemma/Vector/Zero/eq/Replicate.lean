@@ -1,20 +1,6 @@
 import Instance.Data.Vector.Basic.Arithmetic
 import Theorem.Data.Vector.Basic
-
-
-/--
-| attributes | lemma |
-| :---: | :---: |
-| path | Vector.Zero.eq.Replicate |
-| comm | Vector.Replicate.eq.Zero |
--/
-@[path, comm]
-private lemma main
-  [Zero α] :
--- imply
-  (0 : List.Vector α n) = List.Vector.replicate n 0 :=
--- proof
-  rfl
+import Theorem.Vector.Zero.eq.Replicate
 
 
 -- created on 2025-06-22

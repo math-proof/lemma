@@ -1,15 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, fin]
-private lemma main
-  {s : List α}
--- given
-  (h : i < s.length - 1) :
--- imply
-  s.tail[i]'(by simpa) = s[i + 1] := by
--- proof
-  grind
+import Theorem.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
 
 
 -- created on 2025-10-05
