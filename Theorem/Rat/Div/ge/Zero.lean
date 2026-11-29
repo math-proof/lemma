@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Rat.Div.ge.Zero.of.Ge_0.Ge_0
-public import Theorem.Int.Ge_0
+public import Lemma.Int.Ge_0
 
 public section
 

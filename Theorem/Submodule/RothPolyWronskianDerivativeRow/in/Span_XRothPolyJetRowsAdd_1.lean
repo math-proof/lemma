@@ -86,7 +86,7 @@ public import Lemma.MvPolynomial.RothMvL1_Monomial.eq.NatAbs.of.RothMvIndex
 public import Theorem.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le
 public import Theorem.MvPolynomial.Eval_LastCases.eq.Eval_Map_EvalRothLastEquiv
 public import Theorem.MvPolynomial.DerivativeRothKronecker.eq.Sum_MulMulCPowPowXSubPow1RothKronecker_Pderiv
-public import Theorem.Rat.MonicRothIntegralPolynomial.of.IsAlgebraic
+public import Lemma.Rat.MonicRothIntegralPolynomial.of.IsAlgebraic
 public import Theorem.Fin.RothDegreeBoundSMul
 public import Theorem.Fin.RothMvHasseAdd.eq.AddRothSMvHasse.of.RothMvIndex
 public import Theorem.Fin.RothMvL1_Sub.le.AddRothSMvL1

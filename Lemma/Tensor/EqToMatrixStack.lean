@@ -1,6 +1,6 @@
 import Lemma.Tensor.EqGetStack
 import Instance.LinearAlgebra.Matrix.Dense
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Tensor
 
 

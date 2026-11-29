@@ -2,11 +2,11 @@ module
 
 public import Lemma.List.EqAppendTake__Drop
 public import Theorem.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
-public import Theorem.List.LengthTake.eq.Min_Length
+public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.Nat.EqMin.of.Le
-public import Theorem.List.EqInsertIdx.of.LtLength
-public import Theorem.List.EqTake.of.LeLength
-public import Theorem.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.EqInsertIdx.of.LtLength
+public import Lemma.List.EqTake.of.LeLength
+public import Lemma.List.Drop.eq.Nil.of.LeLength
 public import Theorem.Nat.Ge.of.Gt
 public import Theorem.Nat.Gt.of.Gt.Gt
 public import Theorem.Nat.Ge_Min.of.Ge

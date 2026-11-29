@@ -117,7 +117,7 @@ private lemma main
     erw [Vector.GetMap.eq.UFnGet.fin]
     fin_cases k
     erw [EqData1'1]
-    erw [@Vector.EqGet1_1.fin]
+    erw [@_root_.List.EqGet__1.fin]
     simp only [neg_one_mul]
     erw [Add_Neg.eq.Sub]
     conv_rhs =>

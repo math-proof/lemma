@@ -1,5 +1,8 @@
-import Lemma.List.LengthMap.eq.Length
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthMap.eq.Length
 open List
+public section
 
 
 @[path]
@@ -14,3 +17,4 @@ private lemma main
 
 
 -- created on 2025-06-11
+-- updated on 2026-11-29

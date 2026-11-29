@@ -1,4 +1,4 @@
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Lemma.Tensor.GetToVector.eq.Get
 open Tensor List
 

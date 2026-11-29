@@ -1,7 +1,7 @@
 module
 
 public import Def.Data.List.List.Basic
-public import Theorem.List.ProductNil.eq.ListNil
+public import Lemma.List.ProductNil.eq.ListNil
 
 public section
 

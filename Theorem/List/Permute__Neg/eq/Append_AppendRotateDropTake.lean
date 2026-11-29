@@ -2,7 +2,7 @@ module
 
 public import Theorem.List.Cons_Append.eq.AppendCons
 public import Theorem.List.DropTake.eq.ListGet
-public import Theorem.List.LengthTake.eq.Min_Length
+public import Lemma.List.LengthTake.eq.Min_Length
 public import Theorem.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
 public import Theorem.List.SliceTake.eq.Slice.of.Ge
 public import Theorem.List.TakeDrop.eq.Slice
@@ -21,12 +21,12 @@ public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Theorem.Nat.EqAddSub.of.Ge
 public import Lemma.List.Cons.eq.Append
 public import Theorem.List.Append.of.Eq
-public import Theorem.List.TakeTake.eq.Take.of.Ge
-public import Theorem.List.LengthDrop.eq.SubLength
+public import Lemma.List.TakeTake.eq.Take.of.Ge
+public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.Nat.EqMin.of.Le
-public import Theorem.Nat.EqMin.of.Gt
+public import Lemma.Nat.EqMin.of.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt
-public import Theorem.List.Slice_0.eq.Take
+public import Lemma.List.Slice_0.eq.Take
 public import Theorem.Nat.Add
 public section
 

@@ -3,7 +3,7 @@ import Lemma.Nat.Sub.eq.Zero
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.GetSub.eq.SubGetS
 import Theorem.Data.Tensor.Functions
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Tensor Int Nat
 set_option maxHeartbeats 1000000
 

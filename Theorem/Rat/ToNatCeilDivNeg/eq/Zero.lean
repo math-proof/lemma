@@ -2,7 +2,7 @@ module
 
 public import Theorem.Int.LeCeil.is.Le
 public import Theorem.Rat.Div.ge.Zero.of.Ge_0.Ge_0
-public import Theorem.Rat.DivNeg.eq.NegDiv
+public import Lemma.Rat.DivNeg.eq.NegDiv
 
 public section
 

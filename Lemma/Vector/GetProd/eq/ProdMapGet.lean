@@ -1,5 +1,5 @@
-import Theorem.Vector.EqGet1_1
-import Theorem.Vector.GetMul.eq.MulGetS
+import Lemma.List.EqGet__1
+import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.ProdCons.eq.Mul_Prod
 open Vector
 
@@ -23,7 +23,7 @@ private lemma main
   induction x using List.Vector.inductionOn with
   | nil =>
     simp [List.Vector.prod]
-    apply EqGet1_1
+    apply List.EqGet__1
   | cons ih =>
     rw [ProdCons.eq.Mul_Prod, GetMul.eq.MulGetS, ih]
     congr 1

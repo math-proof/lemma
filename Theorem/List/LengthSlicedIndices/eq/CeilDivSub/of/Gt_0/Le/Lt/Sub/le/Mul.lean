@@ -5,7 +5,7 @@ public import Mathlib
 public import Def.Data.List.Slice
 public import Theorem.Nat.NotLt.is.Ge
 public import Theorem.Nat.LeCoeS.is.Le
-public import Theorem.Nat.CoeAdd.eq.AddCoeS
+public import Lemma.Nat.CoeAdd.eq.AddCoeS
 public import Theorem.Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
 public import Theorem.Nat.LtCoeS.is.Lt
 public import Theorem.Nat.LeSubS.of.Le

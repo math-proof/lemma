@@ -10,12 +10,12 @@ import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 import Lemma.List.LengthDrop.eq.SubLength
 import Lemma.Nat.EqSub_Sub.of.Ge
 import Lemma.Nat.SubSub
-import Theorem.Nat.EqMin.of.Gt
+import Lemma.Nat.EqMin.of.Gt
 import Theorem.Nat.Sub.eq.Zero.of.Lt
-import Theorem.List.Slice_0.eq.Take
+import Lemma.List.Slice_0.eq.Take
 import Theorem.Nat.AddSub.eq.Sub_Sub.of.Ge.Ge
 import Theorem.Nat.LeSubS.of.Le
-import Theorem.Nat.LtSubS.of.Lt.Le
+import Lemma.Nat.LtSubS.of.Lt.Le
 import Theorem.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
 
 

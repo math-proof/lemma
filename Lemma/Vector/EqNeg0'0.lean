@@ -16,5 +16,17 @@ private lemma main
   rw [EqGet0_0.fin]
   apply EqNeg0'0
 
+@[path]
+private lemma Fun
+  [AddGroupWithOne α]
+  {n : ℕ} :
+-- imply
+  -((0 : ℕ) : Fin n → α) = 0 := by
+-- proof
+  rw [Nat.cast_zero]
+  ext i
+  simp
+
 
 -- created on 2026-09-04
+-- updated on 2026-11-29

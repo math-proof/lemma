@@ -1,7 +1,7 @@
 import Def.Data.Vector.Basic
 import Lemma.Vector.EqCons_Tail
 import Lemma.List.DropDrop.eq.Drop_Add
-import Theorem.Bool.UFn.of.Eq
+import Lemma.Bool.UFn.of.Eq
 open Vector List Bool
 
 

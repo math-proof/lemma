@@ -81,7 +81,7 @@ public theorem List.LengthRange.eq.Length
         (show (start.toNat : ℚ) ⊓ (n : ℚ) = start.toNat.min n by simp),
         (show (step : ℚ) + 1 = step.succ by simp)
       ]
-      rw [← Eq_Sub.of.EqAdd h_start_def] at h_Le
+      rw [Eq_Sub.of.EqAdd h_start_def] at h_Le
       let start := start.toNat.min n
       let stop := stop.toNat
       let step := step.succ

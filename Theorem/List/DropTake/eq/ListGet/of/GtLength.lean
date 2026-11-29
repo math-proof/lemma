@@ -2,7 +2,7 @@ module
 
 public import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 public import Lemma.List.TakeCons.eq.List
-public import Theorem.List.DropTake.eq.TakeDrop
+public import Lemma.List.DropTake.eq.TakeDrop
 
 public section
 

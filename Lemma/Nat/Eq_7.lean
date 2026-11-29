@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 open Chapter3.SetTheory.Set Set
 public section
 
@@ -18,7 +18,7 @@ private lemma main
   f_3_3_5 x = 7 := by
 -- proof
   symm
-  rw [EqIffP]
+  rw [Eq.is.P]
 
 
 -- created on 2026-10-22

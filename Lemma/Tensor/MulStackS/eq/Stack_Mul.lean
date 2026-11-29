@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Tensor
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Lemma.Vector.FlattenMul.eq.MulFlattenS
 import Lemma.Vector.MulMapS.eq.Map_FunMul
 import Lemma.Vector.MapMap.eq.Map_Comp

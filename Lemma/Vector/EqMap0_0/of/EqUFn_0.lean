@@ -1,4 +1,4 @@
-import Theorem.Vector.Zero.eq.Replicate
+import Lemma.Vector.Zero.eq.Replicate
 
 
 @[path]

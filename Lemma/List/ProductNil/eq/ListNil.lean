@@ -1,9 +1,11 @@
-import Initialize.Tactic.Attr.Basic
-import Def.Data.List.List.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.List.Basic
+public section
 
 
 @[path]
-private lemma main:
+private lemma main :
 -- imply
   itertools.product ([] : List (List α)) = [[]] := by
 -- proof
@@ -12,4 +14,4 @@ private lemma main:
 
 
 -- created on 2025-06-14
--- updated on 2026-11-18
+-- updated on 2026-11-29

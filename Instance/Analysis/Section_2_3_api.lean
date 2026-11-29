@@ -10,7 +10,7 @@ public import Theorem.Nat.MulAddEqAddMulS
 public import Theorem.Nat.EqAddMulAddMulS
 public import Theorem.Nat.Mul.lt.Mul.of.IsPos.Lt
 public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
-public import Theorem.Nat.LtMul.of.IsPos.Lt
+public import Lemma.Nat.LtMulS.of.IsPos.Lt
 public import Lemma.Nat.GtMul.of.IsPos.Gt
 public import Theorem.Nat.Eq.of.IsPos.Mul
 public import Lemma.Nat.EqPow_01

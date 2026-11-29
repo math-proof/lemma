@@ -1,7 +1,7 @@
 import Def.Data.Tensor.Reshape
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS
-import Theorem.Vector.Zero.eq.Replicate
+import Lemma.Vector.Zero.eq.Replicate
 import Lemma.Vector.EqCast_0'0.of.Eq
 open Tensor Vector
 

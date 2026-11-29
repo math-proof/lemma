@@ -1,5 +1,8 @@
-import Instance.Data.Vector.Basic.Arithmetic
-import Theorem.Data.Vector.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Data.Vector.Basic
+public import Instance.Data.Vector.Basic.Arithmetic
+public section
 
 
 @[path]
@@ -14,4 +17,4 @@ private lemma main
 
 
 -- created on 2025-06-22
--- updated on 2026-11-20
+-- updated on 2026-11-29

@@ -1,5 +1,8 @@
-import Instance.Data.Vector.Basic.Arithmetic
-import Theorem.Data.Vector.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Data.Vector.Basic
+public import Instance.Data.Vector.Basic.Arithmetic
+public section
 
 
 @[path]

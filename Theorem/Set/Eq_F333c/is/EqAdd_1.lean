@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 
 public section
 
@@ -24,7 +24,7 @@ private theorem main
 -- imply
   y = f_3_3_3c x ↔ ((y+1:ℕ):Object) = x :=
 -- proof
-  EqIffP
+  Eq.is.P
 
 
 -- created on 2026-10-22

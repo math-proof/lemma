@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
-public import Theorem.Nat.EqF333c_CoeNonzeroAdd_1
+public import Lemma.Nat.EqF333c_CoeNonzeroAdd_1
 
 public section
 

@@ -1,5 +1,5 @@
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Theorem.Vector.GetDiv.eq.DivGetS
+import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 open Vector
 

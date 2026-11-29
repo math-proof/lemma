@@ -1,7 +1,7 @@
 module
 
-public import Theorem.List.GetElem.eq.SomeGet.of.GtLength
-public import Theorem.List.LengthEnumerate.eq.Length
+public import Lemma.List.GetElem.eq.SomeGet.of.GtLength
+public import Lemma.List.LengthEnumerate.eq.Length
 
 public section
 

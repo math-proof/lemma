@@ -2,7 +2,7 @@ module
 
 public import Def.Data.List.Slice
 public import Theorem.Int.InAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
-public import Theorem.Int.EqToNat.of.Ge_0
+public import Lemma.Int.EqToNat.of.Ge_0
 
 public section
 

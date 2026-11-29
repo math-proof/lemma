@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Theorem.Set.Eq.is.All_Eq
-public import Theorem.Set.Eq
+public import Lemma.Set.Eq
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
 open Chapter3.SetTheory.Set

@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Arithmetic
 import Instance.Data.Vector.Vector
 
 
@@ -13,6 +14,17 @@ private lemma main
 -- proof
   aesop
 
+@[path]
+private lemma Fun
+  [Div α]
+-- given
+  (h : n = n')
+  (a b : Fin n → α) :
+-- imply
+  have h := congrArg (fun k => Fin k → α) h
+  cast h (a / b) = cast h a / cast h b := by
+-- proof
+  aesop
 
 @[path]
 private lemma scalar
@@ -27,5 +39,19 @@ private lemma scalar
 -- proof
   aesop
 
+@[path]
+private lemma Fun_scalar
+  [Div α]
+-- given
+  (h : n = n')
+  (a : Fin n → α)
+  (c : α) :
+-- imply
+  have h := congrArg (fun k => Fin k → α) h
+  cast h (a / c) = cast h a / c := by
+-- proof
+  aesop
+
 
 -- created on 2025-09-21
+-- updated on 2026-11-29

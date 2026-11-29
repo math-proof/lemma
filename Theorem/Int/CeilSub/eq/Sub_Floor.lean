@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Int.CeilAdd.eq.Add_Ceil
-public import Theorem.Int.CeilNeg.eq.NegFloor
+public import Lemma.Int.CeilNeg.eq.NegFloor
 public import Theorem.Int.Sub.eq.Add_Neg
 
 public section

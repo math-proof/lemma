@@ -1,17 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path, comm 1]
-private lemma main
-  [Mul α] [Zero α] [Preorder α] [PosMulMono α]
-  {x a b : α}
--- given
-  (h₀ : x ≥ 0)
-  (h₁ : a ≤ b) :
--- imply
-  x * a ≤ x * b := by
--- proof
-  exact mul_le_mul_of_nonneg_left h₁ h₀
+import Theorem.Nat.LeMulS.of.Ge_0.Le
 
 
 -- created on 2018-06-17

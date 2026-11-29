@@ -1,7 +1,7 @@
 module
 
 public import Instance.LinearAlgebra.Matrix.Dense
-public import Def.Data.Tensor.Stack.Part2
+public import Syntax.Data.Tensor.Stack
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section

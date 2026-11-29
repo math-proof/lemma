@@ -1,18 +1,18 @@
 module
 
 public import Theorem.Data.Vector.Basic
-public import Theorem.Vector.Zero.eq.Replicate
-public import Theorem.Vector.One.eq.Replicate
-public import Theorem.Vector.Add.eq.Map₂
-public import Theorem.Vector.Mul.eq.Map₂
-public import Theorem.Vector.GetDiv.eq.DivGetS
-public import Theorem.Vector.GetMul.eq.MulGetS
-public import Theorem.Vector.GetAdd.eq.AddGetS
-public import Theorem.Vector.GetInv.eq.InvGet
-public import Theorem.Vector.GetNeg.eq.NegGet
+public import Lemma.Vector.Zero.eq.Replicate
+public import Lemma.Vector.Eq_ReplicateVector__1
+public import Lemma.Vector.Add.eq.Map₂
+public import Lemma.Vector.Mul.eq.Map₂
+public import Lemma.Vector.GetDiv.eq.DivGetS
+public import Lemma.Vector.GetMul.eq.MulGetS
+public import Lemma.Vector.GetAdd.eq.AddGetS
+public import Lemma.Vector.GetInv.eq.InvGet
+public import Lemma.Vector.GetNeg.eq.NegGet
 public import Theorem.Vector.NeReplicateS.of.Ne.Gt_0
-public import Theorem.Vector.EqGet1_1
-public import Theorem.Vector.EqGet0_0
+public import Lemma.List.EqGet__1
+public import Lemma.Vector.EqGet0_0
 
 @[expose] public section
 
@@ -129,11 +129,11 @@ instance [MulOneClass α] : MulOneClass (Vector α n) where
   one_mul a := by
     rw [Mul.eq.Map₂]
     ext i
-    simp [One.eq.Replicate]
+    simp [_root_.Vector.Eq_ReplicateVector__1]
   mul_one a := by
     rw [Mul.eq.Map₂]
     ext i
-    simp [One.eq.Replicate]
+    simp [_root_.Vector.Eq_ReplicateVector__1]
 
 instance [MulZeroOneClass α] : MulZeroOneClass (Vector α n) where
   one_mul
@@ -149,7 +149,7 @@ instance [AddMonoidWithOne α] : AddMonoidWithOne (Vector α n) where
     simp [NatCast.natCast]
     ext i
     rw [GetAdd.eq.AddGetS.fin]
-    rw [EqGet1_1.fin]
+    rw [_root_.List.EqGet__1.fin]
     simp [get_replicate]
 
 instance [AddCommMonoidWithOne α] : AddCommMonoidWithOne (Vector α n) where

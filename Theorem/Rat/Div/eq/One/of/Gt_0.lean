@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Ne.of.Gt
+public import Lemma.Nat.Ne.of.Gt
 public import Lemma.Rat.Div.eq.One.of.Ne_0
 
 public section

@@ -24,7 +24,7 @@ set_option maxHeartbeats 999999
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean -/
 /-

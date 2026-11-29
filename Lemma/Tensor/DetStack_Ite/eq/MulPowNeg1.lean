@@ -4,7 +4,7 @@ import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Lemma.Tensor.Det.eq.DetToMatrix
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.Pow.eq.TensorListPow
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Tensor
 
 

@@ -27,6 +27,15 @@ instance instGetElemFinNat {n : ℕ} {α : Type*} : GetElem (Fin n → α) ℕ �
     f[i] = f ⟨i, h⟩ :=
   rfl
 
+/-- `f[i]` with `i : Fin n` on `f : Fin n → α` is `f i`.
+
+This holds definitionally through core's `Fin.instGetElemFinVal` lift of the Nat instance together
+with `get_elem_tactic` discharging `i.1 < n` by `i.2`; no dedicated `Fin n`-indexed instance is
+needed (adding one clashes with the core lift and breaks `(Fin.castAdd d)[a]`-style reads). -/
+@[simp] theorem getElem_fin_fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : Fin n) :
+    f[i] = f i :=
+  rfl
+
 /-- `f i` with `i : Fin n` equals the `GetElem` read `f[i]`; the `Fin n` index is coerced to
 `ℕ` and discharged by `get_elem_tactic`.
 

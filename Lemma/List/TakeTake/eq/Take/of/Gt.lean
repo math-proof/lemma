@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.List.TakeTake.eq.Take.of.Ge
+import Lemma.List.TakeTake.eq.Take.of.Ge
 open List
 
 

@@ -1,4 +1,4 @@
-import Theorem.Nat.OfNat.eq.Cast
+import Lemma.Nat.OfNat.eq.Cast
 import Lemma.Int.Div.eq.FloorDiv.of.Gt_0
 open Int Nat
 

@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 
 
@@ -10,5 +11,15 @@ private lemma main
 -- proof
   aesop
 
+@[path, comm, mp, mpr]
+private lemma Fun
+-- given
+  (a b : Fin n → α) :
+-- imply
+  a = b ↔ ∀ i : Fin n, a[i] = b[i] := by
+-- proof
+  aesop
+
 
 -- created on 2025-07-11
+-- updated on 2026-11-29

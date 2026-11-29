@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Data.Matrix.Basic
-public import Def.Data.Tensor.Stack.Part2
+public import Syntax.Data.Tensor.Stack
 public import Def.Data.Tensor.Tensor
 public import Def.Data.Tensor.Item
 public import Instance.Data.Tensor.Defs.Part3

@@ -6,7 +6,7 @@ public import Theorem.Rat.EqMul_Div.of.Ne_0
 public import Theorem.Nat.LtMulS.of.Gt_0.Lt
 public import Theorem.Rat.LtDivS.of.Lt.Gt_0
 public import Theorem.Nat.EqDivMul.of.Ne_0
-public import Theorem.Nat.Ne.of.Gt
+public import Lemma.Nat.Ne.of.Gt
 
 public section
 

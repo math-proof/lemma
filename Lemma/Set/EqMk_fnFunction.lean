@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 open Set
 public section
 
@@ -20,7 +20,7 @@ private lemma main
   (Chapter3.Function.mk_fn f) x = f x := by
 -- proof
   symm
-  rw [EqIffP]
+  rw [Eq.is.P]
 
 
 -- created on 2026-10-22

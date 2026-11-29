@@ -3,11 +3,11 @@ module
 public import Lemma.List.Cons.eq.Append
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
-public import Theorem.List.LengthTake.eq.Min_Length
+public import Lemma.List.LengthTake.eq.Min_Length
 public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Theorem.Nat.Le_Min.is.Le.Le
-public import Theorem.List.TakeTake.eq.Take.of.Ge
-public import Theorem.List.Append.of.Eq.Eq
+public import Lemma.List.TakeTake.eq.Take.of.Ge
+public import Lemma.List.Append.of.Eq.Eq
 public import Theorem.List.Take_1.eq.ListGet_0.of.GtLength_0
 public import Theorem.List.TailTake.eq.TakeTail
 

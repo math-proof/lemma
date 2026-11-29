@@ -5,8 +5,8 @@ public import Initialize.Tactic.Attr.Basic
 public section
 
 
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm, mp.mt, mpr.mt]
-public theorem Int.EqSub.is.Eq_Add.left
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm, mp.mt, mpr.mt]
+private lemma left
   [AddCommGroup α]
 -- given
   (d x y : α) :
@@ -30,8 +30,8 @@ public theorem Int.EqSub.is.Eq_Add.left
 | mp.mt | Int.NeSub.of.Ne_Add |
 | mpr.mt | Int.Ne_Add.of.NeSub |
 -/
-@[comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm, mp.mt, mpr.mt]
-public theorem Int.EqSub.is.Eq_Add
+@[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is, is.comm, mp.mt, mpr.mt]
+private lemma main
   [AddGroup α]
 -- given
   (d x y : α) :
@@ -39,14 +39,5 @@ public theorem Int.EqSub.is.Eq_Add
   y - x = d ↔ y = d + x := by
 -- proof
   aesop
-
-
-
-public theorem Int.Eq_Sub.of.EqAdd
-  [AddGroup α]
-  {d x y : α}
-  (h : y = x + d) :
-  y - d = x :=
-  (Int.EqSub.is.Eq_Add x d y).mpr h
 
 -- created on 2025-04-26

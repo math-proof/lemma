@@ -3,7 +3,7 @@ import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix
 open scoped Matrix
-set_option maxHeartbeats 1000000
+set_option maxHeartbeats 500000
 
 
 /--
@@ -19,7 +19,7 @@ softmax average over the window `[i + 1 - l, i + 1)`,
 \]
 -/
 @[path]
-private lemma gpt
+private lemma main
   [NeZero (l : ℕ)]
   {n d_z : ℕ}
 -- given
@@ -42,8 +42,8 @@ private lemma gpt
 -- proof
   intro A Ξ i a
   exact DotSoftmaxAdd_Mul_Infty.eq.Stack_Dotsoftmax.of.Eq_Stack_Sub.Eq_Stack_Add
-    (l := l) (u := 1) (β := fun i => (i : ℕ) + 1 - l) (ζ := fun i => (i : ℕ) + 1)
-    rfl rfl A V i a
+    (l := l) (u := 1) (β := fun i : Fin n => (i : ℕ) + 1 - l)
+    (ζ := fun i : Fin n => (i : ℕ) + 1) rfl rfl A V i a
 
 
 -- created on 2026-11-29

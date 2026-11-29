@@ -1,5 +1,5 @@
-import Theorem.Vector.EqGet0_0
-import Theorem.Vector.GetAdd.eq.AddGetS
+import Lemma.Vector.EqGet0_0
+import Lemma.Vector.GetAdd.eq.AddGetS
 import Lemma.Vector.SumCons.eq.Add_Sum
 open Vector
 

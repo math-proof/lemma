@@ -1,4 +1,6 @@
 import Initialize.Tactic.Attr.Basic
+import Instance.Data.Fin.Fun
+import Notation.Data.Vector.Cons
 
 
 @[path]
@@ -11,5 +13,16 @@ private lemma main
 -- proof
   simp [GetElem.getElem]
 
+@[path]
+private lemma Fun
+-- given
+  (head : Fin n → α)
+  (tail : Fin m → Fin n → α) :
+-- imply
+  (head ::ᵥ tail)[0] = head := by
+-- proof
+  simp
+
 
 -- created on 2025-05-08
+-- updated on 2026-11-29

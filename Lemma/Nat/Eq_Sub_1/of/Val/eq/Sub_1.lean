@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -9,7 +11,9 @@ private lemma main
 -- imply
   i = ⟨n - 1, by linarith [i.isLt]⟩ := by
 -- proof
-  aesop
+  apply Fin.eq_of_val_eq
+  apply h
 
 
 -- created on 2025-06-17
+-- updated on 2026-11-29

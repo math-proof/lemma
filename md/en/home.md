@@ -25,7 +25,7 @@ The library currently contains <label id=count>5000</label> proved theorems (<la
 * [Matrix](../?module=Matrix) Matrix theory, e.g.:
   - [Okishio's theorem](../?module=Matrix.Any_And_EqSMul_VecMul_UpdateCol.of.IsIrreducibleUpdateColAdd_Dot.LtDot_Add_SMul.EqSMul.All_Gt_0)
   - [Cholesky decomposition](../?module=Matrix.Eq_Mul_Adjoint.of.All_Eq_Ite__Ite_Sqrt_0.All_Lt0Dot_MulVec.EqAdjoint), [PLU decomposition](../?module=Matrix.EqMul_T_1.IsLowerTriangular.IsUpperTriangular.EqMulS)
-  - [kv_cache](../?module=Matrix.XEq_Append_MulSoftmaxDivMul_AppendTSGetSlice.of.All_XEq_MulSoftmaxAddDivMul_T)
+  - [kv_cache](../?module=Matrix.XEq_Vstack_ArgsIndentedMulSoftmaxArgsIndentedMulGet_Slice__Hstack_TGet_SliceSubAdd_1__DivT_Sqrt_Vstack_Get__Get.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBand_partGet__Sub_10__Get_Slice)
 * [Tensor](../?module=Tensor) Formal tensor calculus, semantically equivalent to **torch.Tensor**, for formal verification of deep-learning algorithms, e.g.:
   - [Rotary Position Embedding](../?module=Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS)
 * [Random](../?module=Random) Probability theory and stochastic processes, e.g.:

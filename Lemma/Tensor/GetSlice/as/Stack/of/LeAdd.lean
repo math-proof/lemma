@@ -2,7 +2,7 @@ import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Eq
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Lemma.Bool.SEq.is.Eq
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Instance.Data.Tensor.Tensor
 open Tensor List Bool Nat
 

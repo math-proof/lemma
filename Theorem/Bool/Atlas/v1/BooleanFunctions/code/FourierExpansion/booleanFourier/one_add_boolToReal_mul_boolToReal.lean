@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierExpansion.booleanFourier.boolToReal_not
+public import Lemma.Bool.BoolToReal.eq.NegBoolToReal
 open Finset BigOperators BooleanFourier Bool
 
 

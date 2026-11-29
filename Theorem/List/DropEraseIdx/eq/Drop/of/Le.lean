@@ -3,7 +3,7 @@ module
 public import Theorem.List.EqEraseIdx.of.LeLength
 public import Theorem.List.EraseIdx.eq.Append_Drop_Add_1
 public import Theorem.List.DropAppend.eq.Drop.of.LeLength
-public import Theorem.List.LengthTake.eq.Min_Length
+public import Lemma.List.LengthTake.eq.Min_Length
 public import Theorem.Nat.Ge_Min.of.Ge
 public import Theorem.Nat.EqMin.of.Lt
 public import Theorem.Nat.AddAdd

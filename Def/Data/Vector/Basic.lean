@@ -90,3 +90,57 @@ The function type comes after the first argument so that `a.map₂ f b` reads th
 on `List.Vector`; with `f` first, dot notation would unify `a : Fin n → α` with `α → β → γ`. -/
 def Function.map₂ (a : Fin n → α) (f : α → β → γ) (b : Fin n → β) : Fin n → γ :=
   fun i => f (a i) (b i)
+
+/-- Elementwise application of a unary function to a finitely indexed function, the function view
+of `List.Vector.map`. The function comes after the vector so that `v.map f` reads the same as on
+`List.Vector`. -/
+def Function.map (v : Fin n → α) (f : α → β) : Fin n → β :=
+  fun i => f (v i)
+
+/-- Prepend an element to a function on `Fin n`, the function view of `List.Vector.cons`. The
+element type of the result is constant, so the family argument of `Fin.cons` is pinned here. -/
+def Function.cons (a : α) {n : ℕ} (v : Fin n → α) : Fin (n + 1) → α :=
+  Fin.cons a v
+
+/-- `Function.cons a v` at `0` is `a`, the function view of `List.Vector.get` at the head. -/
+@[simp] theorem Function.cons_zero (a : α) {n : ℕ} (v : Fin n → α) :
+    Function.cons a v (0 : Fin (n + 1)) = a :=
+  rfl
+
+/-- The first `m` entries of a function on `Fin (m + n)`, the function view of
+`List.Vector.take`. -/
+def Function.take (m : ℕ) {n : ℕ} (v : Fin (m + n) → α) : Fin m → α :=
+  fun i => v (Fin.castAdd n i)
+
+/-- The last `n` entries of a function on `Fin (m + n)`, the function view of
+`List.Vector.drop`. -/
+def Function.drop (m : ℕ) {n : ℕ} (v : Fin (m + n) → α) : Fin n → α :=
+  fun j => v (Fin.natAdd m j)
+
+/-- The function view of `List.Vector.range`: the identity map on `Fin n`. -/
+def Function.range (n : ℕ) : Fin n → Fin n :=
+  fun i => i
+
+/-- The function view of `List.Vector.replicate`: the constant map. -/
+def Function.replicate (n : ℕ) (a : α) : Fin n → α :=
+  fun _ => a
+
+/-- The function view of `List.Vector.headD`: the first entry, or `d` when `n = 0`. -/
+def Function.headD {n : ℕ} {α : Type*} (v : Fin n → α) (d : α) : α :=
+  if h : 0 < n then v ⟨0, h⟩ else d
+
+/-- The function view of `List.Vector.array_slice`: the slice as a function on
+`Fin (min step (k - start))`. -/
+def Function.array_slice {k : ℕ} {α : Type*} (L : Fin k → α) (start : ℕ) (step : ℕ) :
+    Fin (min step (k - start)) → α :=
+  fun i => L ⟨start + i, by omega⟩
+
+
+namespace Slice
+
+/-- The function view of `List.Vector.indices`: the entry at `i` is the `i`-th index of the
+slice. -/
+def indices (s : Slice) (n : ℕ) : Fin (s.length n) → Fin n :=
+  fun i => (List.Vector.indices s n).get i
+
+end Slice

@@ -1,6 +1,6 @@
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData1'1
-import Lemma.Vector.EqGet1_1
+import Lemma.List.EqGet__1
 import Theorem.Analysis.Real.Relational
 import Instance.Data.Tensor.Defs.Part3
 open Tensor Vector
@@ -17,7 +17,7 @@ private lemma main
   simp [Tensor.map]
   simp [EqData1'1]
   ext i
-  simp [EqGet1_1.fin]
+  simp [List.EqGet__1.fin]
 
 
 -- created on 2026-07-29

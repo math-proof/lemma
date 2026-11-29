@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.DropTake.eq.TakeDrop
+public import Lemma.List.DropTake.eq.TakeDrop
 public import Def.Data.List.List.Basic
 
 public section

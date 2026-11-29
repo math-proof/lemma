@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -8,10 +10,11 @@ private lemma main
 -- given
   (h : a > b) :
 -- imply
-  a ⊓ b = b :=
+  a ⊓ b = b := by
 -- proof
-  min_eq_right (le_of_lt h)
+  apply min_eq_right
+  apply le_of_lt h
 
 
 -- created on 2018-09-09
--- updated on 2026-11-23
+-- updated on 2026-11-29

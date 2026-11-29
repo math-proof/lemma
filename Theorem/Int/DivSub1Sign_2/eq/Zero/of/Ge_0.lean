@@ -2,7 +2,7 @@ module
 
 public import Def.Data.List.Slice
 public import Theorem.Nat.Gt.is.Ge.Ne
-public import Theorem.Int.EqSign_1.of.Gt_0
+public import Lemma.Int.EqSign_1.of.Gt_0
 
 public section
 

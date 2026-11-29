@@ -59,6 +59,7 @@ const METHOD_HEAD = {
   deriv: 'Deriv',
   grad: 'Grad',
   integral: 'Integral',
+  band_part: 'BandPart',
 };
 
 /** Coercions introduced by elaboration; the source fingerprint never has them. */
@@ -89,6 +90,7 @@ const OP_HEAD = {
 const PROPERTY_HEAD = {
   transpose: 'T',
   adjoint: 'Adj',
+  band_part: 'BandPart',
 };
 
 const lastSegment = (name) => String(name ?? '').split('.').pop() || '';

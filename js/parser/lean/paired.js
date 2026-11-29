@@ -15,6 +15,21 @@ import { Lean } from './base.js';
 const L = Lean.classes;
 
 /**
+ * `a * Matrix.hstack` → the trailing `Matrix.hstack` property; an ongoing call
+ * (`Matrix.hstack (A)`) → that `ArgsSpaceSeparated`. `null` when the rightmost
+ * term is not a namespace/class function.
+ * @param {Lean | null} node
+ * @returns {Lean | null}
+ */
+function trailing_namespace_call(node) {
+    const isCall = (n) => n instanceof L.LeanArgsSpaceSeparated && n.args[0] instanceof L.LeanProperty
+        && L.LeanProperty.isNamespace(n.args[0].lhs);
+    while (node && !(node instanceof L.LeanProperty) && !isCall(node) && node.rhs) node = node.rhs;
+    if (node instanceof L.LeanProperty) return L.LeanProperty.isNamespace(node.lhs) ? node : null;
+    return isCall(node) ? node : null;
+}
+
+/**
  * Abstract paired delimiters. Uses `Closable(LeanUnary)` like `MarkdownLink extends Closable(MarkdownArgs)` in `markdown.js`.
  */
 export class LeanPairedGroup extends Closable(LeanUnary) {
@@ -272,6 +287,26 @@ export class LeanParenthesis extends LeanPairedGroup {
                 if (next != ')')
                     // excluding next = ')' so that the parentheses can balance vertically
                     indent = this.indent + 2;
+            }
+            // `𝔼[…](
+            //   body)`: the group just opened, so the next line is its content,
+            // not an indented argument list of an empty slot.
+            if (caret instanceof L.LeanCaret) return caret;
+            // `(a * Matrix.hstack
+            //    (A)
+            //    (B))`: the indented `(` continues the trailing namespace
+            // function, not the whole parenthesised expression (which would
+            // become `ArgsIndented(Mul …)` and swallow the type ascriptions).
+            const host = next === '(' && newline_count === 1 ? trailing_namespace_call(caret) : null;
+            if (host instanceof L.LeanArgsSpaceSeparated) {
+                const c = new L.LeanCaret(indent, caret.level);
+                host.push(c);
+                return c;
+            }
+            if (host && host.parent) {
+                const c = new L.LeanCaret(indent, caret.level);
+                host.parent.replace(host, new L.LeanArgsSpaceSeparated([host, c], host.indent, caret.level));
+                return c;
             }
             return this.push_args_indented(indent, newline_count, false);
         }

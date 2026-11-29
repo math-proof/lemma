@@ -1,7 +1,7 @@
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Lt.is.LtDataS
 import Lemma.Tensor.MapData.eq.DataMap
-import Theorem.Vector.EqGet0_0
+import Lemma.Vector.EqGet0_0
 import Lemma.Vector.Lt.is.All_Lt
 open Tensor Vector
 

@@ -2,7 +2,7 @@ module
 
 public import Theorem.Nat.Le.of.Prod.eq.IteGt
 public import Theorem.Nat.Lt.is.Le.Ne
-public import Theorem.Bool.UFn.of.Eq
+public import Lemma.Bool.UFn.of.Eq
 
 public section
 

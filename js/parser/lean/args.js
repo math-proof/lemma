@@ -186,7 +186,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         return rows;
     }
 
-    /** A stack builder is a block matrix, alongside `++` chains. */
+    /** A stack builder is a block matrix. */
     matrixLatexSpec() {
         return this.stackBlockSpec() ?? super.matrixLatexSpec();
     }

@@ -1,5 +1,5 @@
 import Lemma.Vector.UnflattenReplicate.eq.ReplicateReplicate
-import Theorem.Vector.Zero.eq.Replicate
+import Lemma.Vector.Zero.eq.Replicate
 open Vector
 
 

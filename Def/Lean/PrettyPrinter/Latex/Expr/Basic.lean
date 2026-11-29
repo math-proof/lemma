@@ -103,38 +103,7 @@ where
 
 
 /-- Flatten a `++` chain, skipping `id`. -/
-def Expr.flattenAppend : Expr → List Expr
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ =>
-    e.flattenAppend
-  | Basic (.BinaryInfix ⟨`HAppend.hAppend⟩) [l, r] _ =>
-    l.flattenAppend ++ r.flattenAppend
-  | e =>
-    [e]
-
-/-- `A.hstack B` → row `[A B]` (not a comma list). -/
-def Expr.hstackBlocks : Expr → Option (List Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ =>
-    e.hstackBlocks
-  | Basic (.ExprWithAttr (.LeanMethod `Tensor.hstack _)) [a, b] _ =>
-    some [a, b]
-  | Basic (.ExprWithAttr (.LeanMethod `Matrix.hstack _)) [a, b] _ =>
-    some [a, b]
-  | _ =>
-    none
-
-/-- `hstack` rows stacked with `++` → rectangular block cells. -/
-def Expr.blockMatrixRows (e : Expr) : Option (List (List Expr)) :=
-  match e.flattenAppend.mapM Expr.hstackBlocks with
-  | some rows@(row0 :: rest) =>
-    let cols := row0.length
-    if cols ≥ 1 && rest.all (fun r => r.length == cols) then
-      some rows
-    else
-      none
-  | _ =>
-    none
-
-/-- `hstack` / `vstack` builder: `(kind, operands)` for `Matrix.hstack A B`, `A.hstack B`, etc. -/
+/-- `hstack` builder: `(kind, operands)` for `Matrix.hstack A B`, `A.hstack B`, etc. -/
 def Expr.stackOperands : Expr → Option (String × List Expr)
   | Basic (.ExprWithAttr (.LeanMethod name idx)) args _ =>
     let suffix := name.getLast.toString
@@ -161,9 +130,9 @@ partial def Expr.stackBlockRows (e : Expr) : Option (List (List Expr)) :=
       some (operands.flatMap fun op => op.stackBlockRows.getD [[op]])
     | _ => none
 
-/-- Block cells of any block matrix (`hstack`/`vstack` builder or `++` row stack). -/
+/-- Block cells of a block matrix (`hstack`/`vstack` builder). -/
 def Expr.blockCells (e : Expr) : Option (List (List Expr)) :=
-  match (e.stackBlockRows <|> e.blockMatrixRows) with
+  match e.stackBlockRows with
   | some rows@(row0 :: _) =>
     let cols := row0.length
     if cols ≥ 1 && rows.all (fun r => r.length == cols) then some rows else none
@@ -172,8 +141,6 @@ def Expr.blockCells (e : Expr) : Option (List (List Expr)) :=
 def Expr.is_BlockMatrix : Expr → Bool
   | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ =>
     e.is_BlockMatrix
-  | e@(Basic (.BinaryInfix ⟨`HAppend.hAppend⟩) ..) =>
-    e.blockCells != none
   | e@(Basic (.ExprWithAttr (.LeanMethod `Tensor.hstack _)) ..) =>
     e.blockCells != none
   | e@(Basic (.ExprWithAttr (.LeanMethod `Matrix.hstack _)) ..) =>

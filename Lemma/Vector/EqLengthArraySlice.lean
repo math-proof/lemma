@@ -19,6 +19,17 @@ private lemma main
   rw [Mul.comm (b := n)]
   apply Le_SubMulS.left
 
+@[path]
+private lemma Fun
+  (i : Fin m) :
+-- imply
+  n ⊓ (m * n - i * n) = n := by
+-- proof
+  apply EqMin.of.Le
+  rw [Mul.comm]
+  rw [Mul.comm (b := n)]
+  apply Le_SubMulS.left
+
 
 -- created on 2025-05-07
--- updated on 2026-11-20
+-- updated on 2026-11-29

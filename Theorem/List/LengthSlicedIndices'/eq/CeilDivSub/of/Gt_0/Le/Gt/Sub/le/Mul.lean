@@ -17,7 +17,7 @@ public import Theorem.Nat.Gt.of.GtSub
 public import Theorem.Rat.DivSub.eq.SubDivS
 public import Theorem.Rat.CeilSub_1.eq.SubCeil_1
 public import Theorem.Nat.LeSub.is.Le_Add
-public import Theorem.Nat.CoeAdd.eq.AddCoeS
+public import Lemma.Nat.CoeAdd.eq.AddCoeS
 
 public section
 

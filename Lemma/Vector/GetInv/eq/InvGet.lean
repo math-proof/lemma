@@ -1,14 +1,17 @@
-import Instance.Data.Vector.Basic.Arithmetic
-import Theorem.Data.Vector.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Data.Vector.Basic
+public import Instance.Data.Vector.Basic.Arithmetic
+public section
 
 
 /--
 | attributes | lemma |
 | :---: | :---: |
-| path | Vector.GetInv.eq.InvGet |
-| comm | Vector.InvGet.eq.GetInv |
-| fin | Vector.GetInv.eq.InvGet.fin |
-| fin.comm | Vector.InvGet.eq.GetInv.fin |
+| path | [Vector.GetInv.eq.InvGet](?lemma=Vector.GetInv.eq.InvGet) |
+| comm | [Vector.InvGet.eq.GetInv](?lemma=Vector.GetInv.eq.InvGet) |
+| fin | [Vector.GetInv.eq.InvGet.fin](?lemma=Vector.GetInv.eq.InvGet) |
+| fin.comm | [Vector.InvGet.eq.GetInv.fin](?lemma=Vector.GetInv.eq.InvGet) |
 -/
 @[path, comm, fin, fin.comm]
 private lemma main
@@ -23,4 +26,4 @@ private lemma main
 
 
 -- created on 2025-09-23
--- updated on 2026-11-20
+-- updated on 2026-11-29

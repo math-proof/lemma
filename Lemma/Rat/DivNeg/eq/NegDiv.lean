@@ -1,6 +1,14 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
+/--
+| attributes | lemma |
+| :---: | :---: |
+| path | [Rat.DivNeg.eq.NegDiv](?lemma=Rat.DivNeg.eq.NegDiv) |
+| comm | [Rat.NegDiv.eq.DivNeg](?lemma=Rat.DivNeg.eq.NegDiv) |
+-/
 @[path, comm]
 private lemma main
   [DivisionMonoid α] [HasDistribNeg α]
@@ -13,3 +21,4 @@ private lemma main
 
 
 -- created on 2024-07-01
+-- updated on 2026-11-29

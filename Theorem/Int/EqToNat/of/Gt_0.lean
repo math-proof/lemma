@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.Int.EqToNat.of.Ge_0
+public import Lemma.Int.EqToNat.of.Ge_0
 public import Theorem.Nat.Ge.of.Gt
 
 public section

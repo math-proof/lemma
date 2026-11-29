@@ -1,4 +1,4 @@
-import Theorem.Vector.GetMul.eq.MulGetS
+import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.GetRepeat.eq.Get_Mod.of.Lt_Mul
 open Vector
 

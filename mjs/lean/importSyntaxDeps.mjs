@@ -147,7 +147,7 @@ const PRUNABLE_SYNTAX_IMPORTS = [
   'Theorem.Algebra.Power.Part2',
   'Theorem.Data.Set.Sets',
   'Macro.Logic.Quantifier.Part4',
-  'Def.Data.Tensor.Stack.Part2',
+  'Syntax.Data.Tensor.Stack',
   'Def.Data.Tensor.Defs.Part4',
   'Instance.Data.Int.Integers',
   'Def.Analysis.SpecialFunctions.TensorFunctions',

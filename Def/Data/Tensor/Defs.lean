@@ -18,3 +18,8 @@ def Tensor.length  (X : Tensor α shape)  : ℕ :=
   | [] => 0
   | length :: _ => length
 
+def NDArray.length (X : NDArray α shape) : ℕ :=
+  match shape with
+  | [] => 0
+  | length :: _ => length
+

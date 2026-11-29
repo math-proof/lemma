@@ -1,4 +1,4 @@
-import Theorem.Vector.GetNeg.eq.NegGet
+import Lemma.Vector.GetNeg.eq.NegGet
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 open Vector
 

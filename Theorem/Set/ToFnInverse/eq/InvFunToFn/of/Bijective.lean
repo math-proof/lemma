@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_inv
-public import Theorem.Set.Eq_GetInverse.is.Eq.of.Bijective
+public import Lemma.Set.Eq_Inverse.is.Eq.of.Bijective
 public import Theorem.Set.Bijective.is.BijectiveToFn
 open Chapter3 hiding Nat Set
 open Chapter3.Function
@@ -26,7 +26,7 @@ private theorem main
 -- proof
   by
     ext y; congr; symm
-    rw [Eq_GetInverse.is.Eq.of.Bijective]
+    rw [Eq_Inverse.is.Eq.of.Bijective]
     apply Function.rightInverse_invFun ((Bijective.is.BijectiveToFn (f := f)).mp h).2
 
 

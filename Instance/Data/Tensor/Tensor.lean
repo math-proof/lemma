@@ -19,7 +19,7 @@ public import Theorem.Bool.HEq.of.All_HEq
 public import Theorem.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
 public import Theorem.Nat.GtVal_0.of.Ne_0
-public import Theorem.Nat.LtSubS_1.of.Lt.Ne_0
+public import Lemma.Nat.LtSubS_1.of.Lt.Ne_0
 public import Theorem.Nat.Ge_1.of.Gt_0
 public import Theorem.Nat.EqAddSub.of.Ge
 public import Theorem.Nat.EqAddMulDiv
@@ -58,6 +58,9 @@ open Bool Nat Int List Tensor
 
 
 instance : GetElem (Tensor α s) ℕ (Tensor α s.tail) fun X i => i < X.length where
+  getElem X i h := X.get ⟨i, h⟩
+
+instance : GetElem (NDArray α s) ℕ (NDArray α s.tail) fun X i => i < X.length where
   getElem X i h := X.get ⟨i, h⟩
 
 instance : GetElem (Tensor α s) ℤ (Tensor α s.tail) fun X i => i ∈ Ico (-X.length : ℤ) X.length where

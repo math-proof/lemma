@@ -4,7 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 
 public import Theorem.Nat.NotLe.is.Gt
 public import Theorem.Nat.Le_Sub_1.of.Lt
-public import Theorem.Nat.Lt.of.Lt.Le
+public import Lemma.Nat.Lt.of.Lt.Le
 
 public section
 

@@ -2,7 +2,7 @@ module
 
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Analysis.SpecialFunctions.TensorFunctions
-public import Def.Data.Tensor.Stack.Part2
+public import Syntax.Data.Tensor.Stack
 
 @[expose] public section
 

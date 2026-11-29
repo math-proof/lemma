@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.Drop.eq.Nil.of.LeLength
+public import Lemma.List.Drop.eq.Nil.of.LeLength
 public import Theorem.List.DropAppend.eq.AppendDropS
 
 public section

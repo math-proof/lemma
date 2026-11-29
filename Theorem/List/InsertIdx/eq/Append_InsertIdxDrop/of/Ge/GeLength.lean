@@ -2,7 +2,7 @@ module
 
 public import Theorem.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
 public import Theorem.Nat.Gt.is.Ge.Ne
-public import Theorem.Nat.LtSubS.of.Lt.Le
+public import Lemma.Nat.LtSubS.of.Lt.Le
 
 public section
 

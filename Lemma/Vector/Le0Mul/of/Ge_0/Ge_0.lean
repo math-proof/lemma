@@ -1,6 +1,6 @@
 import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
-import Theorem.Vector.EqGet0_0
-import Theorem.Vector.GetMul.eq.MulGetS
+import Lemma.Vector.EqGet0_0
+import Lemma.Vector.GetMul.eq.MulGetS
 open Int Vector
 
 

@@ -74,10 +74,10 @@ export async function mergeSyntaxDrivenImports(imports, leanSource) {
         await maybeUnshift('Macro.Logic.Quantifier.Part4');
         break;
       case 'LeanStack':
-        await maybeUnshift('Def.Data.Tensor.Stack.Part2');
+        await maybeUnshift('Syntax.Data.Tensor.Stack');
         break;
       case 'Tensor':
-        if (!has('Instance.Data.Tensor.Tensor') && !has('Def.Data.Tensor.Stack.Part2')) {
+        if (!has('Instance.Data.Tensor.Tensor') && !has('Syntax.Data.Tensor.Stack')) {
           await maybeUnshift('Def.Data.Tensor.Defs.Part4');
         }
         break;

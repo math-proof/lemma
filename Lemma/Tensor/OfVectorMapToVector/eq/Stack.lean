@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Tensor
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Lemma.Vector.EqGetRange
 import Lemma.Vector.GetMap.eq.UFnGet
 open Vector

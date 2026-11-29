@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.LengthProduct.eq.ProdMap
-public import Theorem.List.EqMapMap
+public import Lemma.List.EqMapMap
 
 public section
 

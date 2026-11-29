@@ -690,20 +690,6 @@ export class LeanAppend extends LeanArithmetic {
         return '++';
     }
 
-    flattenAppend() {
-        return this.lhs.flattenAppend().concat(this.rhs.flattenAppend());
-    }
-
-    latexArgs(syntax) {
-        return this.matrixLatexArgs(syntax) ?? super.latexArgs(syntax);
-    }
-
-    latexFormat() {
-        const rows = this.matrixLatexSpec();
-        if (rows) return LeanAppend.bmatrixFormat(rows.length, rows[0].length);
-        return super.latexFormat();
-    }
-
     static bmatrixFormat(nrows, ncols) {
         const row = Array(ncols).fill('%s').join(' & ');
         return '\\begin{bmatrix} ' + Array(nrows).fill(row).join(' \\\\ ') + ' \\end{bmatrix}';

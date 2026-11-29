@@ -18,6 +18,7 @@ const INFIX = {
   Cons: { op: '::', prec: 65, assoc: 'right' },
   Construct: { op: '::', prec: 65, assoc: 'right' },
   Eq: { op: '=', prec: 50, assoc: 'none' },
+  XEq: { op: '≈', prec: 50, assoc: 'none' },
   Ne: { op: '≠', prec: 50, assoc: 'none' },
   Lt: { op: '<', prec: 50, assoc: 'none' },
   Gt: { op: '>', prec: 50, assoc: 'none' },

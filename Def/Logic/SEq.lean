@@ -7,7 +7,7 @@ public import Mathlib.Tactic
 /--
 heterogeneous/asymptotic equality
 -/
-def SEq {α : Type u} {Vector : α → Sort v} {n m : α} (a : Vector n) (b : Vector m) : Prop :=
+def SEq {α : Sort u} {Vector : α → Sort v} {n m : α} (a : Vector n) (b : Vector m) : Prop :=
   n = m ∧ HEq a b
 
 /-- Recover the index type, the family and the index of a vector-like type, so that `a ≃ b` can

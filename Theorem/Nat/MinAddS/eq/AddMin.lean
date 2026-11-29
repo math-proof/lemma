@@ -2,7 +2,7 @@ module
 
 public import Lemma.Nat.EqMin.of.Le
 public import Theorem.Nat.LeAddS.is.Le
-public import Theorem.Nat.EqMin.of.Gt
+public import Lemma.Nat.EqMin.of.Gt
 public import Theorem.Nat.LtAddS.is.Lt
 
 public section

@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 
 public section
 
@@ -29,8 +29,8 @@ private theorem main
       simp [h]
     ext x y; constructor <;> intros
     ·
-      rwa [←EqIffP, ←h x, EqIffP]
-    rwa [←EqIffP, h x, EqIffP]
+      rwa [←Eq.is.P, ←h x, Eq.is.P]
+    rwa [←Eq.is.P, h x, Eq.is.P]
 
 
 -- created on 2026-10-22

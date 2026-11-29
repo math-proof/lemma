@@ -1,4 +1,4 @@
-import Theorem.Vector.GetAdd.eq.AddGetS
+import Lemma.Vector.GetAdd.eq.AddGetS
 open Vector
 
 

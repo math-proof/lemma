@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -8,9 +10,10 @@ private lemma main
   (h₀ : c ≤ a)
   (h₁ : a < b) :
 -- imply
-  a - c < b - c :=
+  a - c < b - c := by
 -- proof
-  Nat.sub_lt_sub_right h₀ h₁
+  apply Nat.sub_lt_sub_right h₀ h₁
 
 
 -- created on 2025-06-19
+-- updated on 2026-11-29

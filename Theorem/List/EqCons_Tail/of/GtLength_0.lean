@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Theorem.List.EqCons_Tail.of.NeLength_0
-public import Theorem.Nat.Ne.of.Gt
+public import Lemma.Nat.Ne.of.Gt
 
 public section
 

@@ -1,6 +1,6 @@
 import Lemma.Tensor.EqStack_0'0
 import Lemma.Tensor.LeStackS.of.All_Le
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Tensor
 
 

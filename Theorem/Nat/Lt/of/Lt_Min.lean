@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.LeMin
-public import Theorem.Nat.Lt.of.Lt.Le
+public import Lemma.Nat.Lt.of.Lt.Le
 
 public section
 

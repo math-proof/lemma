@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Data.Set.Sets
-public import Theorem.Nat.LtSubS.of.Lt.Le
+public import Lemma.Nat.LtSubS.of.Lt.Le
 
 public section
 

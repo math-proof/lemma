@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -7,9 +9,10 @@ private lemma main
   [FloorRing α]
   {x : α} :
 -- imply
-  ⌈-x⌉ = -⌊x⌋ := 
+  ⌈-x⌉ = -⌊x⌋ := by
 -- proof
-  Int.ceil_neg
+  apply Int.ceil_neg
 
 
 -- created on 2025-11-07
+-- updated on 2026-11-29

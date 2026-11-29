@@ -817,7 +817,7 @@ function pickSection(sigNode, sections, extra = {}) {
   for (const [t, w] of weights) {
     let sec;
     let raw;
-    if (t.startsWith(".")) { sec = TYPE_TO_SECTION[t.slice(1)]; raw = 2; }
+    if (t.startsWith(".")) { sec = TYPE_TO_SECTION[t.slice(1)]; raw = 3; }
     else if (t.startsWith("ns:")) { sec = TYPE_TO_SECTION[t.slice(3)]; raw = 1; }
     else if (t.startsWith("st:")) { sec = structSection(t.slice(3)); raw = STRUCT_BINDER_WEIGHT; }
     else if (!TYPE_TO_SECTION[t] && structTypes.has(t)) { sec = structTypes.get(t); raw = STRUCT_BINDER_WEIGHT; }

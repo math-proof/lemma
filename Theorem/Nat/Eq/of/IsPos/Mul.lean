@@ -2,8 +2,8 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
-public import Theorem.Nat.Mul.lt.Mul.of.IsPos.Lt
-public import Theorem.Nat.Mul.gt.Mul.of.IsPos.Gt
+public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
+public import Theorem.Nat.GtIffLt
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat
@@ -24,17 +24,16 @@ private theorem main
   a = b :=
 -- proof
   by
-    have := trichotomous a b
+    have := lt_trichotomy a b
     obtain hlt | rfl | hgt := this
     ·
-      replace hlt := Mul.lt.Mul.of.IsPos.Lt hlt hc
-      apply Chapter2.Nat.ne_of_lt at hlt
-      contradiction
+      rw [← GtIffLt] at hlt
+      replace hlt := Mul.gt.Mul.of.IsPos.Gt hlt hc
+      exact False.elim (ne_of_gt hlt h.symm)
     · rfl
     replace hgt := Mul.gt.Mul.of.IsPos.Gt hgt hc
-    apply Chapter2.Nat.ne_of_gt at hgt
-    contradiction
+    exact False.elim (ne_of_gt hgt h)
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

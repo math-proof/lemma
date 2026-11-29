@@ -1,8 +1,8 @@
 import Lemma.Tensor.DataAdd.eq.AddDataS
 import Lemma.Tensor.DataDiv.eq.DivDataS
 import Lemma.Tensor.Eq.is.EqDataS
-import Theorem.Vector.GetAdd.eq.AddGetS
-import Theorem.Vector.GetDiv.eq.DivGetS
+import Lemma.Vector.GetAdd.eq.AddGetS
+import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.Eq.is.All_EqGetS
 open Tensor Vector
 

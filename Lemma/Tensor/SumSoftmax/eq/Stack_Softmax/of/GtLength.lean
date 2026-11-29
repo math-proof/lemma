@@ -1,5 +1,5 @@
 import Lemma.Tensor.GetSoftmax.eq.SoftmaxGet.of.GtGet_0.LtAdd_1Length
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Bool Tensor
 
 

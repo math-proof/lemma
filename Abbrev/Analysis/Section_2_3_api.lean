@@ -10,7 +10,7 @@ public import Theorem.Nat.MulAddEqAddMulS
 public import Theorem.Nat.EqAddMulAddMulS
 public import Theorem.Nat.Mul.lt.Mul.of.IsPos.Lt
 public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
-public import Theorem.Nat.LtMul.of.IsPos.Lt
+public import Lemma.Nat.LtMulS.of.IsPos.Lt
 public import Lemma.Nat.GtMul.of.IsPos.Gt
 public import Theorem.Nat.Eq.of.IsPos.Mul
 public import Lemma.Nat.EqPow_01
@@ -46,7 +46,7 @@ abbrev Nat.mul_gt_mul_of_pos_right {a b c : Nat} (h : a > b) (hc : c.IsPos) : a 
   _root_.Nat.Mul.gt.Mul.of.IsPos.Gt h hc
 
 abbrev Nat.mul_lt_mul_of_pos_left {a b c : Nat} (h : a < b) (hc : c.IsPos) : c * a < c * b :=
-  _root_.Nat.LtMul.of.IsPos.Lt h hc
+  _root_.Nat.LtMulS.of.IsPos.Lt h hc
 
 abbrev Nat.mul_gt_mul_of_pos_left {a b c : Nat} (h : a > b) (hc : c.IsPos) : c * a > c * b :=
   _root_.Nat.GtMul.of.IsPos.Gt h hc

@@ -447,7 +447,24 @@ function dropPathLeaf(regex, previousToken) {
   return null;
 }
 
+/** Comparison relations whose two identical sides collapse to one infix token. */
+const SELF_INFIX_RELATIONS = new Set(["lt", "le", "gt", "ge", "ne"]);
+
+/** `Mul.lt.Mul` (same token on both sides, non-`eq`) → a single `LtMulS` token. */
+function isSelfInfix(part) {
+  return !!part.relation
+    && SELF_INFIX_RELATIONS.has(part.relation)
+    && isRealPathToken(part.left?.token)
+    && isRealPathToken(part.right?.token)
+    && part.left.token === part.right.token;
+}
+
+function selfInfixToken(part) {
+  return part.relation[0].toUpperCase() + part.relation.slice(1) + part.left.token + "S";
+}
+
 function implyToken(part) {
+  if (isSelfInfix(part)) return selfInfixToken(part);
   const split = part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)
     ? [part.left.token, part.relation, part.right.token].join(".")
     : "";
@@ -808,8 +825,14 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
   let ok = section === suggestion.section;
   if (!ok) notes.push(`section "${section}" ≠ "${suggestion.section}"`);
   let index = 0;
-  suggestion.implyParts.forEach(({ flat, relation, left, right }, i) => {
+  suggestion.implyParts.forEach((part, i) => {
+    const { flat, relation, left, right } = part;
     const label = `Conclusion ${i + 1}`;
+    if (isSelfInfix(part)) {
+      const got = imply[index++];
+      row(label, got, left?.regex, got === selfInfixToken(part), left?.node);
+      return;
+    }
     const infix = isRealPathToken(left?.token) && isRealPathToken(right?.token);
     if (relation && (infix || EXPRESSION_RELATION_TOKENS.has(imply[index + 1]))) {
       match(label + " LHS", imply[index++], left);
@@ -874,8 +897,14 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
     rows.push({ token: segment, lean: "(unexpected segment)", regex: undefined, ok: false, mode: "surplus", detail: "surplus segment" });
   };
 
-  suggestion.implyParts.forEach(({ flat, relation, left, right }, i) => {
+  suggestion.implyParts.forEach((part, i) => {
+    const { flat, relation, left, right } = part;
     const label = `conclusion ${i + 1}`;
+    if (isSelfInfix(part) && implySegments[index] === selfInfixToken(part)) {
+      const seg = implySegments[index++];
+      rows.push({ token: seg, lean: lean(part), regex: part.left?.patterns?.[0]?.regex, ok: true, mode: "self" });
+      return;
+    }
     const infix = isRealPathToken(left?.token) && isRealPathToken(right?.token);
     if (relation && (infix || EXPRESSION_RELATION_TOKENS.has(implySegments[index + 1]))) {
       addRow(implySegments[index++], left, label + " LHS");

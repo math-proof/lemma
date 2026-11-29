@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.EqMulDiv.of.Ne_0
-public import Theorem.Nat.Ne.of.Gt
+public import Lemma.Nat.Ne.of.Gt
 
 public section
 

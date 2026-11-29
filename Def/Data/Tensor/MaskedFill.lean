@@ -1,6 +1,6 @@
 module
 
-public import Def.Data.Tensor.Stack.Part2
+public import Syntax.Data.Tensor.Stack
 public import Theorem.List.EqCons_Tail.of.NeLength_0
 
 @[expose] public section

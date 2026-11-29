@@ -126,7 +126,7 @@ private lemma main
   erw [DataSub.eq.SubDataS]
   erw [Vector.GetSub.eq.SubGetS.fin]
   erw [EqData1'1]
-  erw [Vector.EqGet1_1.fin]
+  erw [List.EqGet__1.fin]
   if h : p i j then
     have hcast :
       (↑(p i j).toNat : Tensor ℝ* []).data.get ⟨0, Nat.zero_lt_one⟩ = ((1 : ℕ) : ℝ*) :=

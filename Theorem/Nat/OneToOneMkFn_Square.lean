@@ -4,7 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 public import Lemma.Set.EqMk_fnFunction
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
 open Chapter3.SetTheory.Set
@@ -26,7 +26,7 @@ private theorem main
   by
     rw [One_to_one.is.All_RightarrowEqS]
     intro _ _ h
-    simpa [EqIffP, EqMk_fnFunction] using h
+    simpa [Eq.is.P, EqMk_fnFunction] using h
 
 
 -- created on 2026-10-22

@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Tensor
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Lemma.Vector.AddFlattenS.eq.FlattenAdd
 import Lemma.Vector.AddMapS.eq.Map_FunAdd
 import Lemma.Vector.MapMap.eq.Map_Comp
@@ -27,6 +27,16 @@ private lemma main
   congr
   apply AddMapS.eq.Map_FunAdd
 
+@[path]
+private lemma ndarray
+  [Add α]
+-- given
+  (A B : NDArray α (s₀ :: s)) :
+-- imply
+  [i : s₀] A[i] + [i : s₀] B[i] = [i : s₀] (A[i] + B[i]) :=
+-- proof
+  rfl
+
 
 -- created on 2025-07-20
--- updated on 2026-11-21
+-- updated on 2026-11-29

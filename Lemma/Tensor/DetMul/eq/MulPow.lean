@@ -5,7 +5,7 @@ import Lemma.Tensor.GetMul.eq.MulGet
 import Lemma.Tensor.Pow.eq.TensorListPow
 import Lemma.Vector.GetMul.eq.MulGet
 import Lemma.Vector.GetMul.eq.Mul_Get
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Instance.Data.Tensor.Tensor
 open Tensor
 

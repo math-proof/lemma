@@ -3,7 +3,7 @@ import Lemma.Tensor.Eq.is.All_EqGetS
 import Lemma.Tensor.EqGetStack
 import Lemma.Tensor.GetReshape.as.Reshape.of.GtLength_0
 import Lemma.Tensor.SEqReshape.of.Eq
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Bool Tensor
 
 

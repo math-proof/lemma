@@ -42,10 +42,10 @@ private lemma main
 -- proof
   intro Ξ i a
   have hone :
-      (𝟙[n, n] : ℝ* ^ [n, n]) = Matrix.of (fun (_ : Fin n) (_ : Fin n) => (1 : ℝ*)) := by
+    (𝟙[n, n] : ℝ* ^ [n, n]) = Matrix.of (fun (_ : Fin n) (_ : Fin n) => (1 : ℝ*)) := by
     simp
   have h :=
-    DotSoftmaxAdd_Mul_Infty.eq.Stack_Dotsoftmax (l := n) (u := 1) (n := n) (d_z := d_z) A V i a
+    DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax (l := n) (u := 1) (n := n) (d_z := d_z) A V i a
   rw [hone] at h
   simp only [Ξ, hone, BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)]
   refine h.trans (XEq.of.Eq ?_)
@@ -60,15 +60,14 @@ private lemma main
       norm_num
     omega
   have hiff (j : Fin n) :
-      decide (-((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
-          (j : ℤ) - (i : ℤ) ≤ ((1 - 1 : ℕ) : ℤ)) =
-        decide ((j : ℤ) - (i : ℤ) ≤ 0) := by
-    by_cases hq : (j : ℤ) - (i : ℤ) ≤ 0
-    ·
+    decide (-((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
+        (j : ℤ) - (i : ℤ) ≤ ((1 - 1 : ℕ) : ℤ)) =
+      decide ((j : ℤ) - (i : ℤ) ≤ 0) := by
+    if hq : (j : ℤ) - (i : ℤ) ≤ 0 then
       rw [decide_eq_true hq,
         decide_eq_true (show -((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
           (j : ℤ) - (i : ℤ) ≤ ((1 - 1 : ℕ) : ℤ) from ⟨hP j, by simpa using hq⟩)]
-    ·
+    else
       rw [decide_eq_false hq,
         decide_eq_false (fun hc => hq (by simpa using hc.2))]
   simp only [hiff]

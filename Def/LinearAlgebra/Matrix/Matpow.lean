@@ -1,7 +1,7 @@
 module
 
 public import Def.Algebra.BigOperators.Products
-public import Def.Data.Tensor.Stack.Part2
+public import Syntax.Data.Tensor.Stack
 public import Def.Data.Tensor.Inv
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 

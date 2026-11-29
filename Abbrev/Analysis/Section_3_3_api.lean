@@ -2,7 +2,7 @@ module
 public import Abbrev.Analysis.Section_3_3_fn
 public import Abbrev.Analysis.Section_3_3_inv
 public import Lemma.Set.EqToFn
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 public import Lemma.Set.EqMk_fnFunction
 public import Theorem.Nat.P333a.Unique
 public import Theorem.Nat.Eq_F333a.is.Eq_Add_1
@@ -12,26 +12,26 @@ public import Theorem.Nat.F333a_AddMul2'3.eq.AddMul2'4
 public import Theorem.Nat.NotP333b.Unique
 public import Theorem.Set.P333c.Unique
 public import Theorem.Set.Eq_F333c.is.EqAdd_1
-public import Theorem.Nat.EqF333c_CoeNonzeroAdd_1
-public import Theorem.Nat.F333c_CoeNonzero4.eq.Three
+public import Lemma.Nat.EqF333c_CoeNonzeroAdd_1
+public import Lemma.Nat.Eq_3
 public import Theorem.Nat.F333c_CoeNonzeroAddMul2'3.eq.AddMul2'2
 public import Theorem.Nat.P335.Unique
 public import Lemma.Nat.Eq_7
 public import Theorem.Set.Eq.is.All_Eq
 public import Theorem.Nat.F3310a.eq.F3310b
-public import Theorem.Set.Eq
-public import Theorem.Set.ToFn.eq.ToFnToFn
+public import Lemma.Set.Eq
+public import Lemma.Set.To_fnCompFunction.eq.To_fnProperty_Circ
 public import Theorem.Nat.G3314F3314.eq.MkFn_AddMul2'3
 public import Theorem.Nat.F3314G3314.eq.MkFn_AddMul2'6
 public import Theorem.Set.Eq_SetTheory_Set_comp_assoc
 public import Lemma.Set.One_to_one.is.All_RightarrowEqS
 public import Theorem.Set.OneToOne.is.InjectiveToFn
 public import Theorem.Nat.OneToOneMkFn_Square
-public import Theorem.Set.Any_And_Eq.of.NotOneToOne
+public import Lemma.Set.Any_AndNe__Eq.of.One_to_one
 public import Lemma.Set.Onto.is.SurjectiveTo_fn
 public import Theorem.Set.Bijective.is.BijectiveToFn
 public import Theorem.Set.Any_Any_And_NotBijective
-public import Theorem.Set.Eq_GetInverse.is.Eq.of.Bijective
+public import Lemma.Set.Eq_Inverse.is.Eq.of.Bijective
 public import Theorem.Set.ToFnInverse.eq.InvFunToFn.of.Bijective
 
 
@@ -51,7 +51,7 @@ abbrev Function.to_fn_eval {X Y: Set} (f: Function X Y) (x:X) : f.to_fn x = f x 
   _root_.Set.EqToFn (X := X) (Y := Y) (f := f) (x := x)
 
 abbrev Function.eval {X Y: Set} (f: Function X Y) (x: X) (y: Y) : y = f x ↔ f.P x y  :=
-  _root_.Set.EqIffP (X := X) (Y := Y) (f := f) (x := x) (y := y)
+  _root_.Set.Eq.is.P (X := X) (Y := Y) (f := f) (x := x) (y := y)
 
 @[simp]
 abbrev Function.eval_of {X Y: Set} (f: X → Y) (x:X) : (Function.mk_fn f) x = f x  :=
@@ -87,7 +87,7 @@ abbrev SetTheory.Set.f_3_3_3c_eval' (n: ℕ) : f_3_3_3c (coe_nonzero (n+1) (by p
   _root_.Nat.EqF333c_CoeNonzeroAdd_1 (n := n)
 
 abbrev SetTheory.Set.f_3_3_3c_eval'' : f_3_3_3c (coe_nonzero 4 (by positivity)) = 3  :=
-  _root_.Nat.F333c_CoeNonzero4.eq.Three
+  _root_.Nat.Eq_3
 
 abbrev SetTheory.Set.f_3_3_3c_eval''' (n:ℕ) :
     f_3_3_3c (coe_nonzero (2*n+3) (by positivity)) = (2*n+2:ℕ)  :=
@@ -111,7 +111,7 @@ abbrev Function.comp_eval {X Y Z: Set} (g: Function Y Z) (f: Function X Y) (x: X
 
 abbrev Function.comp_eq_comp {X Y Z: Set} (g: Function Y Z) (f: Function X Y) :
     (g ○ f).to_fn = g.to_fn ∘ f.to_fn  :=
-  _root_.Set.ToFn.eq.ToFnToFn (X := X) (Y := Y) (Z := Z) (g := g) (f := f)
+  _root_.Set.To_fnCompFunction.eq.To_fnProperty_Circ (X := X) (Y := Y) (Z := Z) (g := g) (f := f)
 
 abbrev SetTheory.Set.g_circ_f_3_3_14 :
     g_3_3_14 ○ f_3_3_14 = Function.mk_fn (fun x ↦ ((2*(x:ℕ)+3:ℕ):Nat))  :=
@@ -140,7 +140,7 @@ abbrev SetTheory.Set.f_3_3_18_one_to_one :
 
 abbrev SetTheory.Set.two_to_one {X Y: Set} {f: Function X Y} (h: ¬ f.one_to_one) :
     ∃ x x': X, x ≠ x' ∧ f x = f x'  :=
-  _root_.Set.Any_And_Eq.of.NotOneToOne (X := X) (Y := Y) (f := f) (h := h)
+  _root_.Set.Any_AndNe__Eq.of.One_to_one (X := X) (Y := Y) (f := f) (h := h)
 
 abbrev Function.onto_iff {X Y: Set} (f: Function X Y) : f.onto ↔ Function.Surjective f.to_fn  :=
   _root_.Set.Onto.is.SurjectiveTo_fn (X := X) (Y := Y) (f := f)
@@ -155,7 +155,7 @@ abbrev Function.bijective_incorrect_def :
 
 abbrev Function.inverse_eval {X Y: Set} {f: Function X Y} (h: f.bijective) (y: Y) (x: X) :
     x = (f.inverse h) y ↔ f x = y  :=
-  _root_.Set.Eq_GetInverse.is.Eq.of.Bijective (X := X) (Y := Y) (f := f) (y := y) (x := x) (h := h)
+  _root_.Set.Eq_Inverse.is.Eq.of.Bijective (X := X) (Y := Y) (f := f) (y := y) (x := x) (h := h)
 
 abbrev Function.inverse_eq {X Y: Set} [Nonempty X] {f: Function X Y} (h: f.bijective) :
     (f.inverse h).to_fn = Function.invFun f.to_fn  :=

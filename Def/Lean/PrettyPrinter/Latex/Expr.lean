@@ -434,11 +434,6 @@ def Expr.latexFormat : Expr → String
             s!"\\left[{format}\\right]"
           else
             binop.latexFormat left right level
-        | `HAppend.hAppend =>
-          if let some rows@(row0 :: _) := e.blockCells then
-            Expr.bmatrixFormat rows.length row0.length
-          else
-            binop.latexFormat left right level
         | _ =>
           binop.latexFormat left right level
       | _ =>
@@ -1358,11 +1353,6 @@ where
     | .BinaryInfix ⟨`List.cons⟩ =>
       if let some args := e.toList then
         map args
-      else
-        map args
-    | .BinaryInfix ⟨`HAppend.hAppend⟩ =>
-      if let some rows := e.blockCells then
-        map rows.flatten
       else
         map args
     | .ExprWithAttr op =>

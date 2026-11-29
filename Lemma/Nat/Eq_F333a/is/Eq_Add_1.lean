@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
 open Chapter3.SetTheory.Set
@@ -21,7 +21,7 @@ private lemma main
 -- imply
   y = f_3_3_3a x ↔ (y:ℕ) = (x+1:ℕ) :=
 -- proof
-  EqIffP
+  Eq.is.P
 
 
 -- created on 2026-10-22

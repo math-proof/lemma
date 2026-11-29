@@ -5,7 +5,7 @@ import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Mul.eq.Mul_GetData_0
 import Lemma.Vector.EqDivMul.of.Ne_0
-import Theorem.Vector.EqGet0_0
+import Lemma.Vector.EqGet0_0
 open Tensor Vector
 
 

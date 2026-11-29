@@ -1,5 +1,5 @@
 import Lemma.Vector.GetMul.eq.MulGet
-import Theorem.Vector.GetMul.eq.MulGetS
+import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 open Vector
 

@@ -6,7 +6,7 @@ public import Theorem.List.Eq.of.GetElemRange.eq.Some
 public import Theorem.List.GetElemEnumerate.eq.Some.of.GtLength
 public import Lemma.Nat.EqMod.of.Lt
 public import Lemma.Fin.Eq.of.Val
-public import Theorem.Nat.EqCast_1'1
+public import Lemma.Nat.EqCast_1'1
 public section
 
 open List Nat Fin Set

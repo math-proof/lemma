@@ -3,7 +3,7 @@ import Lemma.List.Prod.eq.Foldr
 import Lemma.Tensor.DataOfVector.eq.FlattenMapData
 import Lemma.Vector.EqGetRange
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Fin List Tensor Vector
 
 

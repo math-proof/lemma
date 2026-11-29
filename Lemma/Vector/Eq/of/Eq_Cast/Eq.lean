@@ -21,5 +21,22 @@ private lemma main
   .
     apply HEq.of.Eq_Cast h₁
 
+@[path]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin n' → α}
+-- given
+  (h₀ : n = n')
+  (h₁ : b = cast (by rw [h₀]) a) :
+-- imply
+  b ≃ a := by
+-- proof
+  constructor
+  .
+    simp_all
+  .
+    apply HEq.of.Eq_Cast h₁
+
 
 -- created on 2025-07-07
+-- updated on 2026-11-29

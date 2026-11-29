@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.Prod.eq.MulProdS
-public import Theorem.List.TakeTake.eq.Take.of.Ge
+public import Lemma.List.TakeTake.eq.Take.of.Ge
 
 public section
 

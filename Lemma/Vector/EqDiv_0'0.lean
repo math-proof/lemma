@@ -1,6 +1,6 @@
 import Lemma.Rat.EqDiv_0'0
 import Lemma.Vector.Eq.is.All_EqGetS
-import Theorem.Vector.EqGet0_0
+import Lemma.Vector.EqGet0_0
 open Vector Rat
 
 

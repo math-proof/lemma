@@ -1,4 +1,4 @@
-import Theorem.Nat.EqMulDiv.of.Dvd
+import Lemma.Nat.EqMulDiv.of.Dvd
 import Instance.Data.Int.Integers
 import Initialize.Tactic.Attr.Basic
 open Nat

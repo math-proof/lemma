@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Ne.of.Gt
+public import Lemma.Nat.Ne.of.Gt
 public import Theorem.List.HeadD.eq.Get_0.of.NeLength_0
 
 public section

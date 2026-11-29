@@ -2,7 +2,7 @@ import Lemma.Tensor.GetUnflattenDataStack.eq.Data
 import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.EqGetRange
 import Lemma.Vector.EqUnflatten.is.Eq_Flatten
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 open Tensor Vector
 
 

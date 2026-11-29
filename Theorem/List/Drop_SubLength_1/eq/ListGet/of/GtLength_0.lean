@@ -2,7 +2,7 @@ module
 
 public import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 public import Theorem.Nat.EqAddSub.of.Ge
-public import Theorem.List.Drop.eq.Nil
+public import Lemma.List.Drop.eq.Nil
 
 public section
 

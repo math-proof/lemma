@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Data.Vector.Basic
-import Theorem.Bool.UFn.of.Eq
+import Lemma.Bool.UFn.of.Eq
 open Bool
 
 
@@ -15,6 +15,16 @@ private lemma main
   List.Vector.eq a b h
 
 @[path]
+private lemma Fun
+  {a b : Fin n → α}
+-- given
+  (h : List.ofFn a = List.ofFn b) :
+-- imply
+  a = b :=
+-- proof
+  List.ofFn_inj.mp h
+
+@[path]
 private lemma nat
   {a : List.Vector α n}
   {b : List.Vector α n'}
@@ -27,6 +37,19 @@ private lemma nat
   simp at this
   assumption
 
+@[path]
+private lemma Fun_nat
+  {a : Fin n → α}
+  {b : Fin n' → α}
+-- given
+  (h : List.ofFn a = List.ofFn b) :
+-- imply
+  n = n' := by
+-- proof
+  have := UFn.of.Eq h List.length
+  simp at this
+  assumption
+
 
 -- created on 2025-10-03
--- updated on 2026-11-20
+-- updated on 2026-11-29

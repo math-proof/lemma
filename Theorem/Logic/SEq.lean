@@ -7,13 +7,13 @@ public section
 
 @[symm]
 lemma SEq.symm
-  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
+  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
   (h : SEq a b) :
   SEq b a :=
   ⟨h.1.symm, h.2.symm⟩
 
 lemma SEq.comm
-  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m} :
+  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m} :
   a ≃ b ↔ b ≃ a :=
   Iff.intro SEq.symm SEq.symm
 
@@ -25,27 +25,27 @@ lemma SEq.trans
 
 @[refl]
 lemma SEq.rfl
-  {α : Type u} {Vector : α → Sort v} {n : α}
+  {α : Sort u} {Vector : α → Sort v} {n : α}
   (a : Vector n) :
   a ≃ a :=
   ⟨by rfl, HEq.rfl⟩
 
 lemma SEq.cast.comm
-  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
+  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
   (h : SEq a b) :
   a = cast (congrArg Vector h.left.symm) b :=
   match h with
   | ⟨Eq.refl _, h⟩ => h.eq
 
 lemma SEq.cast
-  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
+  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
   (h : SEq a b) :
   cast (congrArg Vector h.left) a = b :=
   match h with
   | ⟨Eq.refl _, h⟩ => h.eq
 
 lemma Not.SEq.symm
-  {α : Type u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
+  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
   (h : ¬SEq a b) :
   ¬SEq b a :=
   fun h' => h h'.symm

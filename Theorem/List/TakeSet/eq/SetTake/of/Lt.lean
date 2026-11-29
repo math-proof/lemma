@@ -1,12 +1,12 @@
 module
 
-public import Theorem.List.EqTake.of.LeLength
+public import Lemma.List.EqTake.of.LeLength
 public import Lemma.List.LengthSet.eq.Length
 public import Theorem.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
 public import Theorem.List.TakeAppend.eq.Append_Take.of.LeLength
 public import Theorem.List.TakeCons.eq.Cons_Take.of.Gt_0
-public import Theorem.List.TakeDrop.eq.DropTake
-public import Theorem.List.TakeTake.eq.Take.of.Ge
+public import Lemma.List.TakeDrop.eq.DropTake
+public import Lemma.List.TakeTake.eq.Take.of.Ge
 public import Theorem.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.EqMin.of.Le
 public import Theorem.Nat.Sub_Add.eq.SubSub

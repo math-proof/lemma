@@ -2,8 +2,8 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.Nat.Ne.of.Gt
-public import Theorem.List.Ne_Nil.of.NeLength_0
+public import Lemma.Nat.Ne.of.Gt
+public import Lemma.List.Ne_Nil.of.NeLength_0
 
 public section
 

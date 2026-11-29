@@ -43,7 +43,10 @@ export class LeanProperty extends LeanBinary {
 
     get pathToken() {
         const field = this.fieldName;
-        return field ? field.charAt(0).toUpperCase() + field.slice(1) : super.pathToken;
+        // `band_part` → `BandPart`: snake_case members are PascalCase in fingerprints.
+        return field
+            ? field.split('_').map((s) => s.charAt(0).toUpperCase() + s.slice(1)).join('')
+            : super.pathToken;
     }
 
     /**

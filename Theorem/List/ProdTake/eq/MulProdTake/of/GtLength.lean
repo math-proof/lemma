@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.ProdAppend.eq.MulProdS
-public import Theorem.List.Take.eq.AppendTake.of.GtLength
+public import Lemma.List.Take.eq.AppendTake.of.GtLength
 
 public section
 

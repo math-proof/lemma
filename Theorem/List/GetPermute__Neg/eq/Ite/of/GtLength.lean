@@ -13,7 +13,7 @@ public import Theorem.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Theorem.Nat.LeSub.is.Le_Add
 public import Theorem.Nat.Lt.is.Le.Ne
 public import Theorem.Nat.Sub.ge.One.of.Gt
-public import Theorem.Nat.LtSub
+public import Lemma.Nat.LtSub
 
 public import Theorem.List.LengthSlice.eq.SubMin_Length
 public section

@@ -1,6 +1,6 @@
 import Lemma.Tensor.Eq.is.All_EqGetS
 import Lemma.Tensor.GetSum.as.SumGet.of.GtGet_0.LtAdd_1Length
-import Def.Data.Tensor.Stack.Part2
+import Syntax.Data.Tensor.Stack
 import Def.Data.Tensor.Sum
 open Bool Tensor
 set_option maxHeartbeats 200000

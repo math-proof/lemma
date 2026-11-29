@@ -6,7 +6,7 @@ import Lemma.Vector.UnflattenDiv.eq.DivUnflatten_Replicate
 import Lemma.Vector.SumMul.eq.MulSum
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.List.EraseIdx_0.eq.Drop_1
-import Theorem.Vector.GetMul.eq.MulGetS
+import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.InvReplicate.eq.ReplicateInv
 open Vector List Bool Rat
 

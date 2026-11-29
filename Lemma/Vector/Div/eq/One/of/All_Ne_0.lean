@@ -20,7 +20,7 @@ private lemma main
 -- proof
   apply Eq.of.All_EqGetS
   intro i
-  rw [EqGet1_1]
+  rw [List.EqGet__1]
   rw [GetDiv.eq.DivGetS]
   apply div_self (h i)
 

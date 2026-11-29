@@ -34,7 +34,7 @@ instance [Exp α] : Exp (Vector α n) where
   exp_zero := by
     ext i
     simp [Zero.eq.Replicate]
-    simp [One.eq.Replicate]
+    simp [_root_.Vector.Eq_ReplicateVector__1]
     apply Exp.exp_zero
   exp_neg x := by
     ext i
@@ -59,7 +59,7 @@ instance [Log α] : Log (Vector α n) where
     apply Log.log_zero
   log_one := by
     ext i
-    simp [One.eq.Replicate]
+    simp [_root_.Vector.Eq_ReplicateVector__1]
     simp [EqGet0_0.fin]
     apply Log.log_one
   log_div_self x := by

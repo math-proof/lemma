@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 
 
@@ -19,6 +20,15 @@ private lemma main
   ext i a
   grind
 
+@[path]
+private lemma Fun
+  (v : Fin m → α) :
+-- imply
+  v = (Function.range m).map (fun i : Fin m => v[i]) := by
+-- proof
+  funext i
+  simp [Function.range, Function.map]
+
 
 -- created on 2025-05-10
--- updated on 2026-11-20
+-- updated on 2026-11-29

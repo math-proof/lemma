@@ -1,5 +1,5 @@
 import Lemma.Vector.Replicate.eq.MapRange
-import Theorem.Vector.Zero.eq.Replicate
+import Lemma.Vector.Zero.eq.Replicate
 open Vector
 
 

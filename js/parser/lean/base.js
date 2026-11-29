@@ -584,31 +584,10 @@ export class Lean extends IndentedNode {
     matrixLatexSpec() {
         const rows = this.blockMatrixRows();
         if (rows) return rows;
-        const block = this.appendBlockSpec();
-        if (block) return block;
         if (this.isMatMulOperand()) {
             const parts = this.flattenAppend();
             if (parts.length >= 2) return parts.map((p) => [p]);
         }
-        return null;
-    }
-
-    /**
-     * Rectangular `++` from cast axes. `null` when a factor has no `Matrix` cast.
-     * @returns {Lean[][] | null}
-     */
-    appendBlockSpec() {
-        const parts = this.flattenAppend();
-        if (parts.length < 2) return null;
-        const shapes = parts.map((p) => p.matrixAppendShape());
-        if (shapes.some((s) => !s)) return null;
-        const same = (which) => shapes.every((s) => s[which] === shapes[0][which]);
-        const colsSame = same('cols');
-        const rowsSame = same('rows');
-        // Row append: shared column type, different heights → one column.
-        if (colsSame && !rowsSame) return parts.map((p) => [p]);
-        // Column append: shared row type, different widths → one row.
-        if (rowsSame && !colsSame) return [parts];
         return null;
     }
 
@@ -642,17 +621,6 @@ export class Lean extends IndentedNode {
             const left = n.lhs?.matrixAppendShape();
             const rows = left?.rows ?? String(n.lhs).replace(/\s+/g, ' ').trim();
             return { rows, cols: right.cols };
-        }
-        if (n instanceof L.LeanAppend) {
-            const parts = n.flattenAppend();
-            if (parts.length < 2) return null;
-            const shapes = parts.map((p) => p.matrixAppendShape());
-            if (shapes.some((s) => !s)) return null;
-            const same = (which) => shapes.every((s) => s[which] === shapes[0][which]);
-            if (same('cols') && !same('rows'))
-                return { rows: shapes.map((s) => s.rows).join(' ++ '), cols: shapes[0].cols };
-            if (same('rows') && !same('cols'))
-                return { rows: shapes[0].rows, cols: shapes.map((s) => s.cols).join(' ++ ') };
         }
         return null;
     }

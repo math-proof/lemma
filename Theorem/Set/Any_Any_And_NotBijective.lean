@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Lemma.Set.One_to_one.is.All_RightarrowEqS
-public import Theorem.Set.EqIffP
+public import Lemma.Set.Eq.is.P
 public import Lemma.Set.EqToFn
 public import Lemma.Set.EqMk_fnFunction
 open Chapter3 hiding Nat Set
@@ -31,8 +31,8 @@ private theorem main
       apply existsUnique_of_exists_of_unique
       ·
         use 0
-        rw [EqIffP]
-      intros; rw [EqIffP] at *; aesop
+        rw [Eq.is.P]
+      intros; rw [Eq.is.P] at *; aesop
     rw [Function.bijective]
     suffices h : ¬ f.one_to_one by tauto
     rw [One_to_one.is.All_RightarrowEqS]

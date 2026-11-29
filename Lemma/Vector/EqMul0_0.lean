@@ -1,5 +1,5 @@
 import Lemma.Nat.EqMul0_0
-import Theorem.Vector.EqGet0_0
+import Lemma.Vector.EqGet0_0
 import Lemma.Vector.GetMul.eq.MulGet
 open Vector Nat
 

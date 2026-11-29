@@ -1,6 +1,6 @@
 import Lemma.Fin.Eq_Fin.of.EqVal
-import Theorem.List.EqTake.of.LeLength
-import Theorem.List.Drop.eq.Nil.of.LeLength
+import Lemma.List.EqTake.of.LeLength
+import Lemma.List.Drop.eq.Nil.of.LeLength
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetMap.eq.UFnGet

@@ -1,6 +1,6 @@
 import Lemma.Nat.EqAdd0
 import Lemma.Vector.EqCons_Tail
-import Theorem.Vector.EqGet0_0
+import Lemma.Vector.EqGet0_0
 import Lemma.Vector.SumCons.eq.Add_Sum
 open Nat Vector
 

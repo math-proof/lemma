@@ -4,7 +4,7 @@ public import Theorem.Data.List.List.Part2
 public import Theorem.List.Permute.eq.Ite
 public import Theorem.List.GetAppend.eq.Get.of.GtLength
 public import Theorem.List.GetTake.eq.Get.of.GtLengthTake
-public import Theorem.List.LengthTake.eq.Min_Length
+public import Lemma.List.LengthTake.eq.Min_Length
 public import Theorem.Nat.EqMin.of.Lt
 public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Theorem.List.GetSlice.eq.Get_Add.of.GtLengthSlice
@@ -14,7 +14,7 @@ public import Theorem.Nat.EqSubAdd
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
 public import Theorem.List.LengthAppend.eq.AddLengthS
 public import Theorem.List.LengthCons.eq.Add1Length
-public import Theorem.List.LengthDrop.eq.SubLength
+public import Lemma.List.LengthDrop.eq.SubLength
 public import Theorem.Nat.EqAdd_Sub.of.Ge
 public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Theorem.List.GetDrop.eq.Get_Add.of.GtLength_Add

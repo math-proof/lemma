@@ -1,6 +1,6 @@
 import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
 import Theorem.Nat.Gt.is.Ge.Ne
-import Theorem.Nat.LtSubS.of.Lt.Le
+import Lemma.Nat.LtSubS.of.Lt.Le
 open List Nat
 
 

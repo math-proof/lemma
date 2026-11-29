@@ -1,5 +1,5 @@
 import Lemma.Nat.LtVal
-import Theorem.Nat.LtSubS.of.Lt.Le
+import Lemma.Nat.LtSubS.of.Lt.Le
 import Lemma.List.GetSet.eq.Get.of.Gt.GtLength
 import Lemma.Tensor.GetToVector.eq.Get.of.GtLength_0
 import Lemma.Bool.EqCast.of.SEq

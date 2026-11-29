@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.LengthGetProduct.eq.Length.of.GtLengthProduct
-public import Theorem.List.LengthMap.eq.Length
+public import Lemma.List.LengthMap.eq.Length
 
 public section
 
