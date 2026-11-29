@@ -62,7 +62,7 @@ def band_part(X, l, u, d=1):
     return Y.masked_fill((delta + l) % d != 0, 0)
 ```
 
-此处 `j - i` 为最后两轴上的对角指标 \(j-i\)（见本库 `special.lean`）。保留 \((i,j)\) 当且仅当 \(j-i\in[-l,u]\)；当 \(d>1\) 时还要求 \(d\mid(j-i+l)\)（dilated band；默认 \(d=1\)）。引理 `Tensor.BandPart.eq.Stack_BoolIn_Icc` 证明 \(d=1\) 时这等于 \(j-i\in[-l,u]\) 的布尔示性。记 \(\operatorname{band\_part}(l,u)\) 为 `band_part(ones(n,n), l, u)`。
+此处 `j - i` 为最后两轴上的对角指标 \(j-i\)（见本库 `special.lean`）。保留 \((i,j)\) 当且仅当 \(j-i\in[-l,u]\)；当 \(d>1\) 时还要求 \(d\mid(j-i+l)\)（dilated band；默认 \(d=1\)）。引理 `Matrix.BandPart.eq.Stack_BoolIn_Icc` 证明 \(d=1\) 时这等于 \(j-i\in[-l,u]\) 的布尔示性。记 \(\operatorname{band\_part}(l,u)\) 为 `band_part(ones(n,n), l, u)`。
 
 *勿混淆* band 参数 \((l,u)\) 与下文*滑动窗口宽度* \(\ell\)：因果窗口 mask 用 \(\operatorname{band\_part}(\ell-1,0)\)，每行恰保留最近 \(\ell\) 个 key（\(j-i\in[1-\ell,0]\)）。
 
@@ -103,7 +103,7 @@ a\approx b
 
 ## 3.3 超实数 band-part 掩码
 
-**引理 3.3**（Mask exponential，[`lemma_gpt`](?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
+**引理 3.3**（Mask exponential，[`lemma_gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
 
 \[
 \exp\bigl(A_{ij}+(\Xi_{ij}-1)\infty\bigr)\approx e^{A_{ij}}\Xi_{ij}.
@@ -120,9 +120,9 @@ a\approx b
 
 ## 3.4 堆叠分解（引理 `gpt`）
 
-引理 [`gpt`](?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
+引理 [`gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
 
-**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[`lemma_gpt`](?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\operatorname{Tensor}\mathbb{R}[n,d_z]\)，
+**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[`lemma_gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\operatorname{Tensor}\mathbb{R}[n,d_z]\)，
 
 \[
 \begin{align*}
@@ -245,9 +245,9 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 **图 3** 定理 4.1 的 Lean 证明主要导入引理（同文件 private 辅助引理未列出）。
 
 - **[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)** — `Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice`
-  - **[gpt](?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T)** — `Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T`
-    - [Stack_DotSoftmax](?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax) — `Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
-      - [Stack_BoolIn_Icc](?lemma=Tensor.BandPart.eq.Stack_BoolIn_Icc) — `Tensor.BandPart.eq.Stack_BoolIn_Icc`
+  - **[gpt](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T)** — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T`
+    - [Stack_DotSoftmax](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax) — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
+      - [Stack_BoolIn_Icc](?lemma=Matrix.BandPart.eq.Stack_BoolIn_Icc) — `Matrix.BandPart.eq.Stack_BoolIn_Icc`
       - [Mul_Stack_Bool](?lemma=Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool) — `Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool`
       - [DivExp_KeepdimSumExp](?lemma=Tensor.Softmax.eq.DivExp_KeepdimSumExp) — `Tensor.Softmax.eq.DivExp_KeepdimSumExp`
     - [Dot_Get](?lemma=Tensor.GetDot_TGetSlice.as.Dot_Get) — `Tensor.GetDot_TGetSlice.as.Dot_Get`

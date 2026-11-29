@@ -404,7 +404,7 @@ export function openPrefix(ctx) {
 
 /**
  * `attr-docstring`: `@[path, <other attrs>]` on `lemma main` without the `/-- attribute generated: … -/` list
- * (exactly the precondition of `py/docstring.py`).  The legacy `| attributes | lemma |` table is accepted too.
+ * (exactly the precondition of `py/docstring.py`).  The legacy `| attributes | lemma |` table is not accepted.
  */
 const CUSTOM_ATTR_HEADS = new Set([
     'main', 'comm', 'mp', 'mpr', 'mp.comm', 'mpr.comm', 'comm.is', 'is.comm',
@@ -423,7 +423,7 @@ function attrHeadToken(t) {
 
 export function attrDocstring(ctx) {
     const src = ctx.source.replace(/\r\n?/g, '\n');
-    const re = /@\[main,\s*([^\]]+)\]\s*\nprivate lemma main\b/g;
+    const re = /@\[path,\s*([^\]]+)\]\s*\nprivate lemma main\b/g;
     let m;
     while ((m = re.exec(src))) {
         const custom = m[1].split(',').map((t) => t.trim()).filter(Boolean)
@@ -431,7 +431,7 @@ export function attrDocstring(ctx) {
             .filter((t) => t !== 'main' && CUSTOM_ATTR_HEADS.has(t));
         if (!custom.length) continue;
         const before = src.slice(0, m.index);
-        if (/\/--\s*\n(?:\| attributes \| lemma \||attribute generated:)[\s\S]*?\n-\/\s*\n+$/.test(before)) continue;
+        if (/\/--\s*\nattribute generated:[\s\S]*?\n-\/\s*\n+$/.test(before)) continue;
         const line = before.split('\n').length;
         ctx.warn('attr-docstring', line, 1,
             `\`@[path, ${m[1].trim()}]\` has no attribute docstring list; run \`python py/docstring.py ${ctx.file ?? '<file>'}\``);

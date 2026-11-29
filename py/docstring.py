@@ -262,7 +262,7 @@ def process_docstrings(
     names = generate_names(rel, attrs)
     print(f"generated docstring for {rel}:")
     for line in doc.splitlines():
-        if line.startswith("| "):
+        if line.startswith("- "):
             print(f"  {line.strip()}")
 
     print("checking generated lemma names ...")
@@ -322,7 +322,7 @@ def process_file(
         print(f"updated {rel}")
     elif not changed:
         print(f"unchanged: {rel}")
-        print("  please don't add the markdown table manually yourself")
+        print("  please don't add the markdown list manually yourself")
 
 
 def main() -> None:

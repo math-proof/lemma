@@ -63,8 +63,6 @@ partial def commRunSh (tokens : List String) (n : Nat) : List String :=
 def parityBits (n : Nat) : List Bool :=
   (List.range (Nat.log2 n + 1)).map fun i => (n >>> i) % 2 == 1
 
-def escapeMd (s : String) : String := s
-
 /-- Strip Lean «ident» escapes (needed for keyword attrs like «fun»). -/
 def stripGuillemets (s : String) : String :=
   if s.startsWith "«" && s.endsWith "»" && s.length ≥ 2 then
@@ -317,9 +315,8 @@ def docstringFor (relPath : String) (attrs : List String) : IO String := do
   let customAttrs := attrs.filter (· != "path") |>.filter isCustomAttr
   let rows ← ("path" :: customAttrs).mapM fun attr => do
     let label := formatAttrLabel attr
-    let name ← attrLemmaNameIO relPath tokens attr
-    pure s!"| {label} | [{escapeMd name}](?lemma={pathModule}) |"
-  return "/--\n| attributes | lemma |\n| :---: | :---: |\n" ++ String.intercalate "\n" rows ++ "\n-/"
+    pure s!"- [{label}](?lemma={pathModule})"
+  return "/--\nattribute generated:\n" ++ String.intercalate "\n" rows ++ "\n-/"
 
 /-- Resolved lemma names, one per attribute, for `#check` verification in `py/docstring.py`. -/
 def namesFor (relPath : String) (attrs : List String) : IO (List String) := do

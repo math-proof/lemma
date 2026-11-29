@@ -72,6 +72,9 @@ instance [Sub α] : HSub (Tensor α s) (Tensor α []) (Tensor α s) where
 instance [Mul α] : Mul (Tensor α s) where
   mul A B := ⟨A.data * B.data⟩
 
+instance [Mul α] : Mul (NDArray α s) where
+  mul A B := ⟨fun i => A.data i * B.data i⟩
+
 instance [Mul α] : HMul (Tensor α s) (Tensor α []) (Tensor α s) where
   hMul A b := ⟨A.data * b.data[0]⟩
 

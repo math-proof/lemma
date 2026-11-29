@@ -19,6 +19,19 @@ private lemma main
   subst s'
   rfl
 
+@[path, comm]
+private lemma ndarray
+  [Mul α]
+-- given
+  (h : s = s')
+  (A B : NDArray α s) :
+-- imply
+  have h := congrArg (NDArray α) h
+  cast h (A * B) = cast h A * cast h B := by
+-- proof
+  subst s'
+  rfl
+
 
 -- created on 2025-12-01
--- updated on 2026-11-20
+-- updated on 2026-11-29

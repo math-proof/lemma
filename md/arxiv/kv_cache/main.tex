@@ -338,9 +338,9 @@ Figure~\ref{fig:deps} lists major imported lemmas (private helpers in the same f
 \small
 \begin{verbatim}
 Tensor.GetSlice.eq...All_Eq_DotSoftmaxAdd_DivDot_T  (kv_cache)
-|-- Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T  (gpt)
-|   |-- Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax
-|   |   |-- Tensor.BandPart.eq.Stack_BoolIn_Icc
+|-- Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T  (gpt)
+|   |-- Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax
+|   |   |-- Matrix.BandPart.eq.Stack_BoolIn_Icc
 |   |   |-- Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool
 |   |   `-- Tensor.Softmax.eq.DivExp_KeepdimSumExp
 |   |-- Tensor.GetDot_TGetSlice.as.Dot_Get

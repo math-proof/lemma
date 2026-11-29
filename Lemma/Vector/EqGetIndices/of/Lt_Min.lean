@@ -5,6 +5,11 @@ import Lemma.List.EqGetSlicedIndices.of.Lt.Le.Gt_0
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.EqGetIndices.of.Lt_Min)
+- [fin](?lemma=Vector.EqGetIndices.of.Lt_Min)
+-/
 @[path, fin]
 private lemma main
   {i n m : ℕ}

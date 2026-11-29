@@ -2,6 +2,17 @@ import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.Eq.is.All_EqGetS)
+- [comm](?lemma=Vector.Eq.is.All_EqGetS)
+- [mp](?lemma=Vector.Eq.is.All_EqGetS)
+- [mpr](?lemma=Vector.Eq.is.All_EqGetS)
+- [fin](?lemma=Vector.Eq.is.All_EqGetS)
+- [fin.comm](?lemma=Vector.Eq.is.All_EqGetS)
+- [fin.mp](?lemma=Vector.Eq.is.All_EqGetS)
+- [fin.mpr](?lemma=Vector.Eq.is.All_EqGetS)
+-/
 @[path, comm, mp, mpr, fin, fin.comm, fin.mp, fin.mpr]
 private lemma main
 -- given
