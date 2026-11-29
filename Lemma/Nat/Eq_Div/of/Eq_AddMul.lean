@@ -1,6 +1,6 @@
 import Lemma.Nat.EqAddMulDiv
 import Lemma.Nat.Div.of.Eq
-import Theorem.Nat.Coe.is.Eq
+import Lemma.Nat.Coe.is.Eq
 import Lemma.Nat.Div.eq.FloorDiv
 import Lemma.Rat.DivAdd.eq.AddDivS
 import Lemma.Nat.Ne_0

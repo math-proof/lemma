@@ -6,13 +6,13 @@ public import Theorem.Rat.LtDivS.of.Lt.Gt_0
 public import Theorem.Int.GeCeil
 public import Theorem.Nat.LeMulS.of.Le.Gt_0
 public import Theorem.Rat.EqMulDiv.of.Gt_0
-public import Theorem.Nat.Sub.gt.Zero.is.Gt
+public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Theorem.Nat.CoeSub.eq.SubCoeS.of.Gt
 public import Theorem.Nat.Gt.of.Ge.Gt
 public import Theorem.Int.LtCoeS.is.Lt
 public import Theorem.Int.EqToNat.of.Gt_0
 public import Theorem.List.LengthSlicedIndices.eq.CeilDivSub.of.Gt_0.Le.Lt.Sub.le.Mul
-public import Theorem.Nat.Coe.is.Eq
+public import Lemma.Nat.Coe.is.Eq
 open List Int Nat Rat
 
 public section

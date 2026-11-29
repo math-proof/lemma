@@ -10,7 +10,7 @@ public import Lemma.List.Drop.eq.Nil.of.LeLength
 public import Theorem.Nat.Ge.of.Gt
 public import Theorem.Nat.Gt.of.Gt.Gt
 public import Theorem.Nat.Ge_Min.of.Ge
-public import Theorem.Nat.Sub.gt.Zero.is.Gt
+public import Lemma.Nat.Sub.gt.Zero.is.Gt
 
 public section
 

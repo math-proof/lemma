@@ -1,11 +1,14 @@
-import Lemma.Nat.LeAdd_1.of.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.LeAdd_1.of.Lt
 open Nat
+public section
 
 
 @[path]
 private lemma main
   {n : ℕ}
-  -- given
+-- given
   (i : Fin n) :
 -- imply
   i + 1 ≤ n := by
@@ -15,4 +18,4 @@ private lemma main
 
 
 -- created on 2025-05-06
--- updated on 2025-06-18
+-- updated on 2026-11-29

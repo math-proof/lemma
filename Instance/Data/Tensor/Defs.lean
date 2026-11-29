@@ -32,7 +32,7 @@ public import Theorem.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 public import Theorem.List.ProdPermute.eq.MulProd_ProdAppend
 public import Theorem.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
 public import Theorem.List.ProdPermute__Neg.eq.MulProd_ProdDrop
-public import Theorem.List.ProdTake_1.eq.HeadD_1
+public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Theorem.List.Rotate.eq.AppendDrop__Take
 public import Def.Data.Tensor.Defs
 @[expose] public section

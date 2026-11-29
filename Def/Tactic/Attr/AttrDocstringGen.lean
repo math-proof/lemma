@@ -85,7 +85,7 @@ def customAttrHeads : List String :=
    "Or.inl", "Or.inr", "mpr.left", "mpr.right", "mp.left", "mp.right",
    "And.left", "And.right", "And.right.left", "And.right.right",
    "fin", "fin.comm", "fin.mp", "fin.mpr",
-   "val", "Fun", "subst", "cast", "cast.fin", "cast.comm", "mp and", "mpr and", "mp.comm and", "mpr.comm and"]
+   "val", "Fun", "Fun.comm", "Fun.mp", "Fun.mpr", "subst", "cast", "cast.fin", "cast.Fun", "cast.comm", "mp and", "mpr and", "mp.comm and", "mpr.comm and"]
 
 /-- Generated module name for an `And.left`/`And.right` projection
     (mirrors `Name.andProjName`): drop the other conjunct segment; append
@@ -256,6 +256,8 @@ def attrLemmaName (tokens : List String) (attr : String) : String :=
   | ["cast", "false"] => moduleName (List.castPath tokens false)
   | ["cast.fin"] => moduleName (List.castPath tokens true ++ ["fin"])
   | ["cast", "fin"] => moduleName (List.castPath tokens true ++ ["fin"])
+  | ["cast.Fun"] => moduleName (List.castPath tokens true ++ ["fun"])
+  | ["cast", "Fun"] => moduleName (List.castPath tokens true ++ ["fun"])
   | ["cast.comm"] => moduleName (List.comm (List.castPath tokens true) (ofParityFromTokens tokens))
   | ["cast.comm", n] => moduleName (List.comm (List.castPath tokens true) (parityBits n.toNat!))
   | ["Or.inl"] => nameToModule (tokens.left : Lean.Name)
@@ -270,6 +272,9 @@ def attrLemmaName (tokens : List String) (attr : String) : String :=
   | ["And.right.right"] => andRightProjModuleName tokens false
   | ["val"] => moduleName (tokens ++ ["val"])
   | ["Fun"] => moduleName (tokens ++ ["fun"])
+  | ["Fun.comm"] => moduleName (List.comm tokens [] ++ ["fun"])
+  | ["Fun.mp"] => moduleName (List.mp tokens ++ ["fun"])
+  | ["Fun.mpr"] => moduleName (List.mpr tokens ++ ["fun"])
   | ["mt"] => nameToModule (List.mt tokens : Lean.Name)
   | ["mt", n] => nameToModule (List.mt tokens false n.toNat! : Lean.Name)
   | ["mp.mt"] => nameToModule (List.mt (List.mp tokens) : Lean.Name)

@@ -7,7 +7,7 @@ import Lemma.List.EqTake.of.LeLength
 import Lemma.List.Drop.eq.Nil.of.LeLength
 import Lemma.Nat.Gt.of.Gt.Gt
 import Lemma.Nat.Ge_Min.of.Ge
-import Theorem.Nat.Sub.gt.Zero.is.Gt
+import Lemma.Nat.Sub.gt.Zero.is.Gt
 open List Nat
 
 

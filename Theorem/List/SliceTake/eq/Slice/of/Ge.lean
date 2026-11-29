@@ -9,7 +9,7 @@ public import Theorem.Bool.NotAnd.is.OrNotS
 public import Theorem.Nat.Ge.of.Gt.Ge
 public import Lemma.List.EqTake.of.LeLength
 public import Lemma.List.TakeTake.eq.Take.of.Ge
-public import Theorem.Nat.LeSubS.of.Le
+public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.List.DropTake.eq.TakeDrop
 
 public section

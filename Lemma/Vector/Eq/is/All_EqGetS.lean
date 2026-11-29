@@ -22,7 +22,7 @@ private lemma main
 -- proof
   aesop
 
-@[path, comm, mp, mpr, Fun]
+@[path, comm, mp, mpr, Fun, Fun.comm, Fun.mp, Fun.mpr]
 private lemma Fun
 -- given
   (a b : Fin n → α) :

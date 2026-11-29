@@ -32,7 +32,7 @@ public import Theorem.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 public import Theorem.List.ProdPermute.eq.MulProd_ProdAppend
 public import Theorem.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
 public import Theorem.List.ProdPermute__Neg.eq.MulProd_ProdDrop
-public import Theorem.List.ProdTake_1.eq.HeadD_1
+public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Theorem.List.Rotate.eq.AppendDrop__Take
 public import Def.Data.Tensor.Defs.Part2
 
@@ -47,6 +47,9 @@ instance [One α] : One (Tensor α s) := ⟨⟨One.one⟩⟩
 
 instance [AddMonoidWithOne α] [CharZero α] : NatCast (Tensor α []) where
   natCast n := ⟨[n], by simp⟩
+
+instance [AddMonoidWithOne α] [CharZero α] : NatCast (NDArray α []) where
+  natCast n := ⟨fun _ => n⟩
 
 instance [NNRatCast α] : NNRatCast (Tensor α s) where
   nnratCast q := ⟨NNRatCast.nnratCast q⟩

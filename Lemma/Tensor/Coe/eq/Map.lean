@@ -17,6 +17,17 @@ private lemma main
   cases X
   simp [Tensor.map]
 
+@[path, comm]
+private lemma ndarray
+  [Coe α β]
+-- given
+  (X : NDArray α s) :
+-- imply
+  (X : NDArray β s) = X.map Coe.coe := by
+-- proof
+  cases X
+  simp [NDArray.map]
+
 
 -- created on 2026-07-28
--- updated on 2026-11-20
+-- updated on 2026-11-29

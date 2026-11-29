@@ -1,5 +1,5 @@
 import Lemma.Nat.EqAddMulDiv
-import Theorem.Nat.Coe.is.Eq
+import Lemma.Nat.Coe.is.Eq
 import Lemma.Nat.Mod.of.Eq
 import Lemma.Nat.EqMod
 open Nat

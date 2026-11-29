@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Le_Sub_1
+public import Lemma.Nat.Le_Sub_1
 public import Theorem.Nat.Lt.is.Le.Ne
 
 public section

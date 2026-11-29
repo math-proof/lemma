@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Int.Sign.eq.Neg1.of.Lt_0
+public import Lemma.Int.Sign.eq.Neg1.of.Lt_0
 
 public section
 

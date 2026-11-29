@@ -1,5 +1,5 @@
 import Lemma.Rat.Div.eq.Mul_Inv
-import Theorem.Nat.MulAdd.eq.AddMulS
+import Lemma.Nat.MulAdd.eq.AddMulS
 open Nat Rat
 
 

@@ -1,6 +1,13 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
+/--
+attribute generated:
+- [path](?lemma=List.ProdTake_1.eq.HeadD_1)
+- [comm](?lemma=List.ProdTake_1.eq.HeadD_1)
+-/
 @[path, comm]
 private lemma main
   [Monoid α]
@@ -14,3 +21,4 @@ private lemma main
 
 
 -- created on 2025-07-15
+-- updated on 2026-11-29

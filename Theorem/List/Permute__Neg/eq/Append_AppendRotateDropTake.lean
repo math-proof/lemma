@@ -10,7 +10,7 @@ public import Theorem.Nat.EqSub.of.EqAdd
 public import Lemma.Fin.Eq_Fin.of.EqVal
 public import Lemma.Nat.Ge_1
 public import Lemma.Nat.Gt_0
-public import Theorem.Nat.LeAdd_1
+public import Lemma.Nat.LeAdd_1
 public import Theorem.Nat.NotLe.is.Gt
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.SubAdd.eq.Sub_Sub.of.Ge

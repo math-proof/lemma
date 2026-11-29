@@ -1,6 +1,9 @@
-import Lemma.Nat.Add
-import Lemma.Int.CeilAdd.eq.AddCeil
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.Add
+public import Theorem.Int.CeilAdd.eq.AddCeil
 open Nat Int
+public section
 
 
 @[path]
@@ -18,3 +21,4 @@ private lemma main
 
 
 -- created on 2025-03-15
+-- updated on 2026-11-29

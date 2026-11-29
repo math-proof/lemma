@@ -1,5 +1,7 @@
-import Instance.Data.Int.Integers
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Data.Int.Integers
+public section
 
 
 @[path]
@@ -8,10 +10,10 @@ private lemma main
 -- given
   (h : x < 0) :
 -- imply
-  sign x = -1 :=
+  sign x = -1 := by
 -- proof
-  Int.sign_eq_neg_one_of_neg h
+  apply Int.sign_eq_neg_one_of_neg h
 
 
 -- created on 2025-03-30
--- updated on 2026-10-26
+-- updated on 2026-11-29

@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Le_Sub_1
+public import Lemma.Nat.Le_Sub_1
 public import Theorem.Nat.LeMulS.of.Le.Ge_0
 public import Theorem.Nat.LeAddS.of.Le.Le
 public import Theorem.Nat.Lt.of.Le_Sub_1.Gt_0

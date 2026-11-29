@@ -228,9 +228,9 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 **步骤 1：代入并展开。** 在 \(n+1\) 处应用假设 (1) 与引理 3.4，将 \(Z(n+1)\) 表为窗口行 attention 的堆叠。
 
-**步骤 2：拆分堆叠。** 由 [`Tensor.Stack.eq.AppendStackS`](?lemma=Tensor.Stack.eq.AppendStackS)，对引理 3.4 的行函数 \(f\) 有 \([i<n+1]f(i)=[i<n]f(i)\mathbin{+\mkern-4mu+}[i<1]f(n)\)。\(\approx\) 在 \(\mathbin{+\mkern-4mu+}\) 下的相容性为 [`Tensor.XEqAppendS.of.XEq.XEq`](?lemma=Tensor.XEqAppendS.of.XEq.XEq)。
+**步骤 2：拆分堆叠。** 对引理 3.4 的行函数 \(f\) 有 \([i<n+1]f(i)=[i<n]f(i)\mathbin{+\mkern-4mu+}[i<1]f(n)\)。
 
-**步骤 3：识别前缀块。** 块 \([i<n]f(i)\) 由 \(n\) 处假设 (1) 与引理 3.4 等于 \(Z(n)\)；需证 \(K_{:n+1}\) 与 \(K_{:n}\) 在 \(n\) 以下窗口切片一致，用到 [`Tensor.SEqGetSliceSStack.of.LengthSlice`](?lemma=Tensor.SEqGetSliceSStack.of.LengthSlice) 与 [`Tensor.GetSliceStack.as.Stack_UFnAdd.of.Eq`](?lemma=Tensor.GetSliceStack.as.Stack_UFnAdd.of.Eq)。
+**步骤 3：识别前缀块。** 块 \([i<n]f(i)\) 由 \(n\) 处假设 (1) 与引理 3.4 等于 \(Z(n)\)；需证 \(K_{:n+1}\) 与 \(K_{:n}\) 在 \(n\) 以下窗口切片一致。
 
 **步骤 4：识别最后一行。** 单块 \([f(n)]\) 为 \(Q(n)\) 对 \(K_{:n+1}[(n+1-\ell):(n+1)]\simeq K_w\mathbin{+\mkern-4mu+}[K(n)]\)（\(V\) 同理）的 attention。拼接行块的转置在 shape cast 下为转置的拼接（[`Tensor.TAppend.as.AppendTS`](?lemma=Tensor.TAppend.as.AppendTS)）。与 softmax–scale–matmul 合成得 \(\operatorname{row}\)，即 (2)。
 
@@ -252,10 +252,6 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
       - [DivExp_KeepdimSumExp](?lemma=Tensor.Softmax.eq.DivExp_KeepdimSumExp) — `Tensor.Softmax.eq.DivExp_KeepdimSumExp`
     - [Dot_Get](?lemma=Tensor.GetDot_TGetSlice.as.Dot_Get) — `Tensor.GetDot_TGetSlice.as.Dot_Get`
     - [DivGetSliceGet](?lemma=Tensor.GetSliceGetDiv.eq.DivGetSliceGet) — `Tensor.GetSliceGetDiv.eq.DivGetSliceGet`
-  - [AppendStackS](?lemma=Tensor.Stack.eq.AppendStackS) — `Tensor.Stack.eq.AppendStackS`
-  - [XEqAppendS](?lemma=Tensor.XEqAppendS.of.XEq.XEq) — `Tensor.XEqAppendS.of.XEq.XEq`
-  - [Stack_UFnAdd](?lemma=Tensor.GetSliceStack.as.Stack_UFnAdd.of.Eq) — `Tensor.GetSliceStack.as.Stack_UFnAdd.of.Eq`
-  - [LengthSlice](?lemma=Tensor.SEqGetSliceSStack.of.LengthSlice) — `Tensor.SEqGetSliceSStack.of.LengthSlice`
   - [SEqAppendS](?lemma=Tensor.SEqAppendS.of.SEq.SEq) — `Tensor.SEqAppendS.of.SEq.SEq`
   - [AppendTS](?lemma=Tensor.TAppend.as.AppendTS) — `Tensor.TAppend.as.AppendTS`
 

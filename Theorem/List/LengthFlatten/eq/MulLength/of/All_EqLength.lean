@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.MulAdd.eq.AddMulS
+public import Lemma.Nat.MulAdd.eq.AddMulS
 public import Theorem.Nat.Add
 
 public section

@@ -33,7 +33,7 @@ public import Theorem.List.Permute.eq.AppendRotateTake___Drop.of.EqVal_0
 public import Theorem.List.ProdPermute.eq.MulProd_ProdAppend
 public import Theorem.List.Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1
 public import Theorem.List.ProdPermute__Neg.eq.MulProd_ProdDrop
-public import Theorem.List.ProdTake_1.eq.HeadD_1
+public import Lemma.List.ProdTake_1.eq.HeadD_1
 public import Theorem.List.Rotate.eq.AppendDrop__Take
 
 @[expose] public section
@@ -73,6 +73,9 @@ def Tensor.logicalIndices (index : ℕ) (shape : List ℕ) : List ℕ :=
 
 def Tensor.map (f : α → β) (X : Tensor α s) : Tensor β s :=
   ⟨X.data.map f⟩
+
+def NDArray.map (f : α → β) (X : NDArray α s) : NDArray β s :=
+  ⟨fun i => f (X.data i)⟩
 
 -- Helper: Element-wise zip with function
 def Tensor.map₂ (f : α → β → γ) (X : Tensor α s) (Y : Tensor β s) : Tensor γ s :=

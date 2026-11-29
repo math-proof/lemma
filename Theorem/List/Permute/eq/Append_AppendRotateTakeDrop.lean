@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Sub.gt.Zero.is.Gt
+public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Theorem.List.Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0
 public import Theorem.List.SliceDrop.eq.Slice_AddS

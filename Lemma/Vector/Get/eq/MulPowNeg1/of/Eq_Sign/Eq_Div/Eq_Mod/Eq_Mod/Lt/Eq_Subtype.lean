@@ -1,4 +1,5 @@
 import Instance.Data.Int.Integers
+import Instance.Data.Fin.Fun
 import Initialize.Tactic.Attr.Basic
 
 
@@ -34,5 +35,31 @@ private lemma mxfp4
     simp [List.Vector.get]
     try norm_num
 
+@[path]
+private lemma Fun
+  [Field R] [CharZero R]
+  {FP4_VALUES : Fin 16 → R}
+  {n : ℕ}
+-- given
+  -- explicit float definition of mxfp4
+  (h₀ : FP4_VALUES = ![0.0, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 6.0, -0.0, -0.5, -1.0, -1.5, -2.0, -3.0, -4.0, -6.0])
+  (h₁ : n < 16)
+  -- one bit for Mantissa/significand
+  (h₂ : M = n &&& 1)
+  -- two bits for Exponent
+  (h₃ : E = n >>> 1 &&& 3)
+  -- one bit for Sign
+  (h₄ : S = n >>> 3)
+  -- Exponent bias (or normalization adjustment)
+  (h₅ : b = sign E) :
+-- imply
+  FP4_VALUES[n] = (-1) ^ S * 2 ^ (E - b) * (M / 2 + b) := by
+-- proof
+  rw [h₀, h₂, h₃, h₄, h₅, h₃]
+  interval_cases n
+  all_goals norm_num [Int.sign]
+  all_goals simp
+
 
 -- created on 2025-08-29
+-- updated on 2026-11-29

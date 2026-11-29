@@ -14,7 +14,7 @@ import Lemma.Nat.EqMin.of.Gt
 import Theorem.Nat.Sub.eq.Zero.of.Lt
 import Lemma.List.Slice_0.eq.Take
 import Theorem.Nat.AddSub.eq.Sub_Sub.of.Ge.Ge
-import Theorem.Nat.LeSubS.of.Le
+import Lemma.Nat.LeSubS.of.Le
 import Lemma.Nat.LtSubS.of.Lt.Le
 import Theorem.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
 

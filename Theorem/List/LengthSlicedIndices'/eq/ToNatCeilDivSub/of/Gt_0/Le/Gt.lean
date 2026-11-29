@@ -8,7 +8,7 @@ public import Theorem.Nat.Gt.of.Ge.Gt
 public import Theorem.Int.EqToNat.of.Gt_0
 public import Theorem.Nat.LeMulS.of.Le.Gt_0
 public import Theorem.Rat.EqMulDiv.of.Gt_0
-public import Theorem.Nat.Coe.is.Eq
+public import Lemma.Nat.Coe.is.Eq
 public import Theorem.List.LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul
 
 public section

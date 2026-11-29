@@ -307,12 +307,10 @@ Z(n+1)\;\XEq\; Z(n)\concat[\rowop]
 Apply hypothesis~\eqref{eq:hyp} at $n+1$ and Lemma~\ref{lem:gpt} to express $Z(n+1)$ as a stack of windowed row attentions.
 
 \paragraph{Step 2: split the stack.}
-By \texttt{Tensor.Stack.eq.AppendStackS},
 $[i<n+1]f(i)=[i<n]f(i)\concat[i<1]f(n)$ for the row function $f$ from Lemma~\ref{lem:gpt}.
-Congruence of $\XEq$ under $\concat$ is \texttt{Tensor.XEqAppendS.of.XEq.XEq}.
 
 \paragraph{Step 3: identify the prefix block.}
-The block $[i<n]f(i)$ equals $Z(n)$ by the hypothesis at $n$ and Lemma~\ref{lem:gpt}, after proving window slices of $K_{:n+1}$ and $K_{:n}$ agree below $n$ via \texttt{Tensor.SEqGetSliceSStack.of.LengthSlice} and \texttt{Tensor.GetSliceStack.as.Stack\_UFnAdd.of.Eq}.
+The block $[i<n]f(i)$ equals $Z(n)$ by the hypothesis at $n$ and Lemma~\ref{lem:gpt}, after proving window slices of $K_{:n+1}$ and $K_{:n}$ agree below $n$.
 
 \paragraph{Step 4: identify the last row.}
 The singleton $[f(n)]$ is attention of $Q(n)$ against
@@ -345,10 +343,6 @@ Tensor.GetSlice.eq...All_Eq_DotSoftmaxAdd_DivDot_T  (kv_cache)
 |   |   `-- Tensor.Softmax.eq.DivExp_KeepdimSumExp
 |   |-- Tensor.GetDot_TGetSlice.as.Dot_Get
 |   `-- Tensor.GetSliceGetDiv.eq.DivGetSliceGet
-|-- Tensor.Stack.eq.AppendStackS
-|-- Tensor.XEqAppendS.of.XEq.XEq
-|-- Tensor.GetSliceStack.as.Stack_UFnAdd.of.Eq
-|-- Tensor.SEqGetSliceSStack.of.LengthSlice
 |-- Tensor.SEqAppendS.of.SEq.SEq
 `-- Tensor.TAppend.as.AppendTS
 \end{verbatim}

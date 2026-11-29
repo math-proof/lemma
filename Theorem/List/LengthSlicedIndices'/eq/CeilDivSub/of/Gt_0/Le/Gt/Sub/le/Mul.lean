@@ -5,8 +5,8 @@ public import Def.Data.List.List.Basic
 public import Theorem.Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
 public import Theorem.Nat.LtCoeS.is.Lt
 public import Theorem.Nat.Le.of.Sub.eq.Zero
-public import Theorem.Nat.LeSubS.of.Le
-public import Theorem.Nat.AddMul.eq.MulAdd_1
+public import Lemma.Nat.LeSubS.of.Le
+public import Lemma.Nat.AddMul.eq.MulAdd_1
 public import Theorem.Nat.NotLt.is.Ge
 public import Theorem.Nat.LeCoeS.is.Le
 public import Theorem.Nat.EqSubAdd
@@ -15,7 +15,7 @@ public import Lemma.Nat.SubSub
 public import Theorem.Nat.CoeSub.eq.SubCoeS.of.Gt
 public import Theorem.Nat.Gt.of.GtSub
 public import Theorem.Rat.DivSub.eq.SubDivS
-public import Theorem.Rat.CeilSub_1.eq.SubCeil_1
+public import Lemma.Rat.CeilSub_1.eq.SubCeil_1
 public import Theorem.Nat.LeSub.is.Le_Add
 public import Lemma.Nat.CoeAdd.eq.AddCoeS
 

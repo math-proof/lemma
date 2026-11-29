@@ -16,7 +16,7 @@ public import Lemma.Nat.EqMin.of.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt
 public import Lemma.List.Slice_0.eq.Take
 public import Theorem.Nat.AddSub.eq.Sub_Sub.of.Ge.Ge
-public import Theorem.Nat.LeSubS.of.Le
+public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.Nat.LtSubS.of.Lt.Le
 
 public section

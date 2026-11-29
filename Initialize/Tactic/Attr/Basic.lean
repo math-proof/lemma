@@ -93,6 +93,58 @@ initialize registerBuiltinAttribute {
     }
 }
 
+initialize registerBuiltinAttribute {
+  name := `Fun.comm
+  descr := "Automatically generate the comm theorem with .getElem substituted by function application"
+  applicationTime := .afterCompilation
+  add := fun declName stx kind => do
+    let decl ← withoutExporting do getConstInfo declName
+    let levelParams := decl.levelParams
+    let ⟨type, value⟩ := Expr.subst decl.type (.const declName (levelParams.map .param)) Expr.getElem2fun stx.getNum
+    let ⟨parity, type, value⟩ := Expr.comm type value
+    let ⟨moduleTokens, parity⟩ ← parity.extractParity
+    addAndCompile <| .thmDecl {
+      name := (((moduleTokens.comm parity).foldl Name.str default).lemmaName declName).str "fun"
+      levelParams := levelParams
+      type := type
+      value := value
+    }
+}
+
+initialize registerBuiltinAttribute {
+  name := `Fun.mp
+  descr := "Automatically generate the mp theorem with .getElem substituted by function application"
+  applicationTime := .afterCompilation
+  add := fun declName stx kind => do
+    let decl ← withoutExporting do getConstInfo declName
+    let levelParams := decl.levelParams
+    let ⟨type, value⟩ := Expr.subst decl.type (.const declName (levelParams.map .param)) Expr.getElem2fun stx.getNum
+    let ⟨_, type, value⟩ := Expr.mp type value
+    addAndCompile <| .thmDecl {
+      name := (((← getEnv).moduleTokens.mp.foldl Name.str default).lemmaName declName).str "fun"
+      levelParams := levelParams
+      type := type
+      value := value
+    }
+}
+
+initialize registerBuiltinAttribute {
+  name := `Fun.mpr
+  descr := "Automatically generate the mpr theorem with .getElem substituted by function application"
+  applicationTime := .afterCompilation
+  add := fun declName stx kind => do
+    let decl ← withoutExporting do getConstInfo declName
+    let levelParams := decl.levelParams
+    let ⟨type, value⟩ := Expr.subst decl.type (.const declName (levelParams.map .param)) Expr.getElem2fun stx.getNum
+    let ⟨_, type, value⟩ := Expr.mpr type value
+    addAndCompile <| .thmDecl {
+      name := (((← getEnv).moduleTokens.mpr.foldl Name.str default).lemmaName declName).str "fun"
+      levelParams := levelParams
+      type := type
+      value := value
+    }
+}
+
 /--
 `@[comm]` (abbreviated from `law of commutativity` : 交换律) attribute automatically generates the symmetric version of a theorem if it proves an equality.
 
@@ -892,6 +944,26 @@ initialize registerBuiltinAttribute {
     let ⟨type, value⟩ := Expr.subst type value Lean.Expr.getElem2get stx.getNum
     let name := (List.castPath (← getEnv).moduleTokens comm).foldl Name.str default |>.lemmaName declName
     let name := name.str "fin"
+    addAndCompile <| .thmDecl {
+      name := name
+      levelParams := levelParams
+      type := type
+      value := value
+    }
+}
+
+initialize registerBuiltinAttribute {
+  name := `cast.Fun
+  descr := "Automatically generate the cast.fun equality from an as / ≃ theorem."
+  applicationTime := .afterCompilation
+  add := fun declName stx kind => do
+    let decl ← withoutExporting do getConstInfo declName
+    let levelParams := decl.levelParams
+    let comm := stx.getIdent != `false
+    let ⟨parity, type, value⟩ := Expr.cast decl.type (.const declName (levelParams.map .param)) stx.getNum comm
+    let ⟨type, value⟩ := Expr.subst type value Lean.Expr.getElem2fun stx.getNum
+    let name := (List.castPath (← getEnv).moduleTokens comm).foldl Name.str default |>.lemmaName declName
+    let name := name.str "fun"
     addAndCompile <| .thmDecl {
       name := name
       levelParams := levelParams

@@ -11,7 +11,7 @@ import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
 import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
 import Lemma.List.ProdTake.eq.Mul_ProdTakeTail.of.Gt_0.GtLength_0
 import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
-import Theorem.List.ProdTake_1.eq.HeadD_1
+import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.List.TailSet.eq.SetTail.of.Gt_0
 import Lemma.Nat.Gt_0
 import Lemma.Tensor.GtLength.of.GtLength_0

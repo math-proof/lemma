@@ -577,6 +577,31 @@ def Lean.Expr.getElem2get : Expr → Expr
   | mdata data expr => mdata data expr.getElem2get
   | expr => expr
 
+/-- Rewrite a `GetElem.getElem` on a `Fin n → α` function into a direct application.
+`Fin`-indexed reads `f[i]` become `f i`; Nat-indexed reads `f[i]` become `f ⟨i, h⟩`. -/
+def Lean.Expr.getElem2fun : Expr → Expr
+  | expr@(app (app (app (app (app (app (app (app (const `GetElem.getElem _) _) _) _) _) inst) xs) i) isLt) =>
+    if inst.isAppOfArity `Fin.instGetElemFinVal 5 &&
+        inst.getAppArgs[4]!.isAppOfArity `instGetElemFinNat 2 then
+      xs.mkApp [i]
+    else if inst.isAppOfArity `instGetElemFinNat 2 then
+      let n := inst.getAppArgs[0]!
+      match i with
+      | .proj `Fin 0 i' => xs.mkApp [i']
+      | .app (.app (.const `Fin.val _) _) i' => xs.mkApp [i']
+      | _ => xs.mkApp [(const `Fin.mk []).mkApp [n, i, isLt]]
+    else expr
+  | app fn arg => app fn.getElem2fun arg.getElem2fun
+  | forallE binderName binderType body binderInfo =>
+    forallE binderName binderType.getElem2fun body.getElem2fun binderInfo
+  | lam binderName binderType body binderInfo =>
+    lam binderName binderType.getElem2fun body.getElem2fun binderInfo
+  | letE declName type value body nondep =>
+    letE declName type.getElem2fun value.getElem2fun body.getElem2fun nondep
+  | proj typeName idx struct => proj typeName idx struct.getElem2fun
+  | mdata data expr => mdata data expr.getElem2fun
+  | expr => expr
+
 def Lean.Expr.fin2val : Expr → Expr
   | expr@(app (app (app (app (app (app (app (app (const `GetElem.getElem us) coll) idx) elem) _) self) xs) i) isLt) =>
     match idx, self with

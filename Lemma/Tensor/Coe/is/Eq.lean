@@ -31,6 +31,25 @@ private lemma main
     intro h
     rw [h]
 
+@[path, comm, mp, mpr]
+private lemma ndarray
+  [Semiring α] [CharZero α]
+  {m k : ℕ} :
+-- imply
+  (m : NDArray α []) = (k : NDArray α []) ↔ m = k := by
+-- proof
+  constructor
+  ·
+    intro h
+    have hd := congrArg (fun t : NDArray α [] => t.data ⟨0, by simp⟩) h
+    have hm : (m : NDArray α []).data ⟨0, by simp⟩ = (m : α) := rfl
+    have hk : (k : NDArray α []).data ⟨0, by simp⟩ = (k : α) := rfl
+    rw [hm, hk] at hd
+    exact CharZero.cast_injective hd
+  ·
+    intro h
+    rw [h]
+
 
 -- created on 2026-09-10
--- updated on 2026-11-20
+-- updated on 2026-11-29

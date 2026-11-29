@@ -2,7 +2,7 @@ module
 
 public import Structure.Data.Tensor.Defs
 public import Def.Data.Vector.Basic.Part2
-public import Theorem.List.ProdTake_1.eq.HeadD_1
+public import Lemma.List.ProdTake_1.eq.HeadD_1
 
 @[expose] public section
 open Bool Nat Int List Lean
