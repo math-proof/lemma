@@ -27,8 +27,8 @@ private theorem main
   by
     ext y; congr; symm
     rw [Eq_GetInverse.is.Eq.of.Bijective]
-    apply Function.rightInverse_invFun (Bijective.is.BijectiveToFn (f := f)).mp h |>.2
+    apply Function.rightInverse_invFun ((Bijective.is.BijectiveToFn (f := f)).mp h).2
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

@@ -10,9 +10,7 @@ import { collectDocstringLinkWarnings } from './docstringLinks.mjs';
  * Text rules run on the comment / string-blanked source (see `scan.mjs`); AST rules use the 1-based
  * `node.line` stamped by `compile` (`js/parser/lean.js`).
  */
-import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../lemmaSections.mjs';
 import { prepare, findDecls } from './scan.mjs';
 import { scanImportsAndOpens, headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.mjs';
@@ -169,7 +167,6 @@ export const RULES = {
     'hole-question': Q.hole,
     'binder-underscore-name': Q.hole,
     'date-created-missing': Q.date,
-    'date-created-today': Q.date,
     'date-updated-same': Q.date,
     'date-order': Q.date,
     'date-spacing': Q.dateSp,
@@ -206,7 +203,6 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
  *   root?: string,          // repo root: enables `attr-mp` / `attr-comm` (reads the cited lemma files)
  *   sections?: Iterable<string>,
  *   today?: string,         // YYYY-MM-DD (default: local date)
- *   isNew?: boolean,        // truly new in git (`??`/`A` with no matching delete/rename; enables `date-created-today`)
  *   rules?: Iterable<string>, // only these rule ids
  *   ast?: boolean,          // false: skip the lean.js AST pass (text-scan fallbacks run instead)
  * }} [opts]
@@ -221,7 +217,6 @@ export function lintLean(source, opts = {}) {
         file: opts.file,
         root: opts.root,
         today: opts.today ?? ymd(new Date()),
-        isNew: !!opts.isNew,
         isLemmaFile: opts.file ? /(^|\/)Lemma\//.test(opts.file.replace(/\\/g, '/')) : true,
         sections: new Set(opts.sections ?? listLemmaTopLevelDirs()),
         decls: findDecls(P),
@@ -310,166 +305,7 @@ export function lintLean(source, opts = {}) {
     return warnings;
 }
 
-const GIT_OPTS = { encoding: 'utf8', timeout: 5000, stdio: ['ignore', 'pipe', 'ignore'] };
 
-function gitOut(cwd, args) {
-    return execFileSync('git', args, { cwd, ...GIT_OPTS });
-}
-
-/** Resolve symlinks so `/home/…/src/lean` and `/home/…/github/lean` share one relative path. */
-function realpath(p) {
-    try {
-        return fs.realpathSync(p);
-    } catch {
-        return path.resolve(p);
-    }
-}
-
-function repoRel(gitRoot, abs) {
-    return path.relative(realpath(gitRoot), realpath(abs)).split(path.sep).join('/');
-}
-
-function createdOnDate(src) {
-    const m = /(?:^|\n)\s*--\s*created on\s+(\d{4}-\d{2}-\d{2})\s*(?:\n|$)/.exec(src);
-    return m ? m[1] : null;
-}
-
-function lineOverlap(a, b) {
-    const lines = (s) => new Set(s.split('\n').map((l) => l.trim()).filter(Boolean));
-    const sa = lines(a);
-    const sb = lines(b);
-    if (!sa.size && !sb.size) return 1;
-    let n = 0;
-    for (const x of sa) if (sb.has(x)) n++;
-    return n / Math.max(sa.size, sb.size);
-}
-
-function porcelainPath(line) {
-    if (!line || line.length < 4) return '';
-    let rest = line.slice(3);
-    const xy = line.slice(0, 2);
-    if (xy[0] === 'R' || xy[0] === 'C') {
-        const i = rest.indexOf(' -> ');
-        if (i >= 0) rest = rest.slice(i + 4);
-    }
-    return rest.replace(/^"(.*)"$/, '$1').replace(/\\/g, '/');
-}
-
-function isAddedOrUntracked(line) {
-    return line.startsWith('??') || line[0] === 'A' || line[1] === 'A';
-}
-
-function isLemmaLean(p) {
-    return p.startsWith('Lemma/') && p.endsWith('.lean') && !p.endsWith('.echo.lean');
-}
-
-/**
- * Lemmas that moved away: deleted in the worktree, deleted in the index, or renamed in the index.
- * A staged rename is invisible to `--name-only --diff-filter=D` (git reports it as `R`, not `D`),
- * so `--name-status -M` is used to reach its **source** path.
- */
-function deletedLemmaPaths(gitRoot) {
-    const out = gitOut(gitRoot, ['ls-files', '-z', '--deleted', '--', 'Lemma']).split('\0');
-    // `-z --name-status`: `<status>\0<path>\0`, and `<status>\0<old>\0<new>\0` for a rename
-    const staged = gitOut(gitRoot, ['diff', '-z', '--name-status', '-M', '--diff-filter=DR', '--cached', '--', 'Lemma']).split('\0');
-    for (let i = 0; i < staged.length; ) {
-        const st = staged[i++];
-        if (!st) continue;
-        out.push(staged[i]); // the path for `D`; the old path for `R<score>`
-        i += st[0] === 'R' ? 2 : 1;
-    }
-    return [...new Set(out.filter(isLemmaLean))];
-}
-
-/** `Lemma/Foo/Bar/Baz.lean` → `Foo.Bar.Baz` (rename.sh module form). */
-function lemmaPathToModule(rel) {
-    return String(rel)
-        .replace(/\\/g, '/')
-        .replace(/^Lemma\//, '')
-        .replace(/\.lean$/, '')
-        .split('/')
-        .filter(Boolean)
-        .join('.');
-}
-
-/**
- * `sh/rename.sh` often shortens/lengthens the module path while also editing the body
- * (e.g. CountableMeasure rewrite). Same created date + module prefix is enough then:
- * `Measure.Measure.eq.Count.of.…` ↔ `Measure.Measure.eq.Count`.
- */
-function relatedLemmaModules(a, b) {
-    if (!a || !b) return false;
-    return a === b || a.startsWith(b + '.') || b.startsWith(a + '.');
-}
-
-/**
- * Radical `lemmaPath` renames (e.g. `Eq.ArgMax.Mul.…` → `GetArgMaxProbCond.eq.ArgMax.…`) share
- * tokens even when neither module is a prefix of the other.
- */
-function moduleTokenOverlap(a, b) {
-    const toks = (m) => new Set(String(m).split('.').filter((t) => t.length >= 3));
-    const sa = toks(a);
-    const sb = toks(b);
-    if (!sa.size || !sb.size) return 0;
-    let n = 0;
-    for (const t of sa) if (sb.has(t)) n++;
-    return n / Math.max(sa.size, sb.size);
-}
-
-/**
- * `mv` / `rename.sh`: old lemma gone (deleted in the worktree or index, or the source of a staged
- * rename) + untracked/added dest with the same blob, same created date + body overlap, same created
- * date + related module path, same created date + shared module tokens, or a **unique** old lemma
- * with the same `-- created on` (covers radical renames when HEAD still has a tiny axiom stub so
- * line overlap is low).
- */
-function isMoveOfExistingLemma(gitRoot, abs) {
-    const now = fs.readFileSync(abs, 'utf8');
-    const nowCreated = createdOnDate(now);
-    const nowMod = lemmaPathToModule(repoRel(gitRoot, abs));
-    let nowHash = null;
-    try {
-        nowHash = gitOut(gitRoot, ['hash-object', abs]).trim();
-    } catch { /* ignore */ }
-    const sameDateOlds = [];
-    for (const old of deletedLemmaPaths(gitRoot)) {
-        try {
-            if (nowHash && gitOut(gitRoot, ['rev-parse', `HEAD:${old}`]).trim() === nowHash) return true;
-            const oldSrc = gitOut(gitRoot, ['show', `HEAD:${old}`]);
-            if (!(nowCreated && nowCreated === createdOnDate(oldSrc))) continue;
-            sameDateOlds.push(old);
-            if (lineOverlap(now, oldSrc) >= 0.7) return true;
-            const oldMod = lemmaPathToModule(old);
-            if (relatedLemmaModules(nowMod, oldMod)) return true;
-            if (moduleTokenOverlap(nowMod, oldMod) >= 0.25) return true;
-        } catch {
-            continue;
-        }
-    }
-    // Unique `-- created on` among old paths ⇒ rename kept its birth date (do not demand today).
-    if (sameDateOlds.length === 1) return true;
-    return false;
-}
-
-/**
- * Is `abs` a truly new git file (untracked or staged as added), not a path move of an existing lemma?
- * Read-only `git status`; false when git is unavailable. Uses the repo-relative path (not the basename).
- * @param {string} abs absolute path of the file
- */
-export function isNewInGit(abs) {
-    try {
-        const gitRoot = realpath(gitOut(path.dirname(abs), ['rev-parse', '--show-toplevel']).trim());
-        const rel = repoRel(gitRoot, abs);
-        if (rel.startsWith('..')) return false;
-        const out = gitOut(gitRoot, ['status', '--porcelain', '--untracked-files=all', '--', rel]);
-        const hit = out.split('\n').filter(Boolean).find((l) => porcelainPath(l) === rel);
-        if (!hit || !isAddedOrUntracked(hit)) return false;
-        if (isMoveOfExistingLemma(gitRoot, abs)) return false;
-        return true;
-    } catch {
-        return false;
-    }
-}
 
 /**
  * Lint a file on disk the way the compiler does (repo root derived from the `Lemma/` component of the path).
@@ -489,7 +325,7 @@ export async function lintLeanFile(source, leanAbsPath, opts = {}) {
             console.warn('[lemmaLint] Docstring link lookup failed: ' + error.message);
         }
     }
-    return lintLean(source, { file, root, isNew: isNewInGit(leanAbsPath), docstringLinkWarnings, ...opts });
+    return lintLean(source, { file, root, docstringLinkWarnings, ...opts });
 }
 
 /** Whitespace-free text. */

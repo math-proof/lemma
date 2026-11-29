@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.ThicknessHypAssembly
 public import Theorem.Set.Any_EqToSimplicialComplexAndAny_And_All_Any_And_EqAndAll_ChamberAdjacentAndIsThin.of.In_Apartments.IsThick
-public import Theorem.Fin.TitsTheoremHypV
+public import Lemma.Nat.TitsTheoremHyp
 public import Theorem.v1.Atlas.Buildings.code.Building.TitsTheoremAssembly
 open ChamberComplex
 

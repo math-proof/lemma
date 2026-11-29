@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Rat.LeDivS.of.Le.Ge_0
-public import Theorem.Rat.EqDiv0_0
+public import Lemma.Rat.EqDiv0_0
 
 public section
 

@@ -14,8 +14,8 @@ public section
 | mp | Nat.Gt.of.NotLe |
 | mp.comm | Nat.Lt.of.NotGe |
 -/
-@[comm, mp, mp.comm]
-public theorem Nat.NotLe.is.Gt
+@[path, comm, mp, mp.comm]
+private theorem main
   [LinearOrder α]
   {a b : α} :
 -- imply
@@ -23,14 +23,6 @@ public theorem Nat.NotLe.is.Gt
 -- proof
   not_le
 
-
-
-public theorem Nat.Gt.of.NotLe
-  [LinearOrder α]
-  {a b : α}
-  (h : ¬a ≤ b) :
-  a > b :=
-  (Nat.NotLe.is.Gt).mp h
 
 -- created on 2025-03-29
 -- updated on 2026-10-26

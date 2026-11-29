@@ -11,7 +11,7 @@ public import Theorem.Nat.EqMin.of.Le
 public import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 public import Theorem.List.LengthDrop.eq.SubLength
 public import Theorem.Nat.EqSub_Sub.of.Ge
-public import Theorem.Nat.SubSub
+public import Lemma.Nat.SubSub
 public import Theorem.Nat.EqMin.of.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt
 public import Theorem.List.Slice_0.eq.Take
@@ -74,7 +74,7 @@ public theorem List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
           simp
           unfold List.slice List.array_slice Function.comp
           congr
-          rw [Nat.SubSub.Comm]
+          rw [Nat.SubSub.comm]
           rw [EqSub_Sub.of.Ge (by assumption)]
           simp
         ·

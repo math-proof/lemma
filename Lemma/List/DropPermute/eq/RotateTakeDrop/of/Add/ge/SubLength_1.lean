@@ -1,4 +1,5 @@
 import Lemma.List.DropTakePermute.eq.RotateTakeDrop
+import Lemma.List.EqTake.of.LeLength
 open List
 
 
@@ -13,10 +14,7 @@ private lemma main
   (s.permute i d).drop i = ((s.drop i).take (d + 1)).rotate 1 := by
 -- proof
   rw [RotateTakeDrop.eq.DropTakePermute]
-  apply congrArg
-  apply Eq_Take.of.LeLength
-  simp
-  omega
+  rw [EqTake.of.LeLength (by simp; omega)]
 
 
 -- created on 2025-10-27

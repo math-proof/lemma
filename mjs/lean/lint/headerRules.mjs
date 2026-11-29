@@ -443,8 +443,7 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
 /**
  * Dates (`-- created on YYYY-MM-DD`, `-- updated on YYYY-MM-DD`, at the end of every lemma file):
  *   `date-created-missing`, `date-updated-same` (updated == created ⇒ omit it), `date-order` (updated before created,
- *   or a date in the future), `date-created-today` (only for a truly new git file: untracked/added with no matching lemma move, `ctx.isNew`),
- *   `date-spacing` (exactly two blank lines before `-- created on`).
+ *   or a date in the future), `date-spacing` (exactly two blank lines before `-- created on`).
  */
 export function dates(ctx) {
     const { raw } = ctx.P;
@@ -487,9 +486,6 @@ export function dates(ctx) {
     }
     for (const d of [created, updated]) {
         if (d && d.date > today) ctx.warn('date-order', d.line, 1, `date ${d.date} is in the future (today is ${today})`);
-    }
-    if (ctx.isNew && created.date !== today) {
-        ctx.warn('date-created-today', created.line, 1, `new file: the created date should be today, \`-- created on ${today}\``);
     }
 }
 

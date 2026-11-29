@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -6,9 +8,10 @@ private lemma Comm
   [LinearOrder α]
   {a b : α} :
 -- imply
-  a ⊔ b = b ⊔ a :=
+  a ⊔ b = b ⊔ a := by
 -- proof
-  max_comm a b
+  apply max_comm
 
 
 -- created on 2025-06-06
+-- updated on 2026-11-29

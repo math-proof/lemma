@@ -8,7 +8,7 @@ public import Theorem.Nat.LeSubS.is.Le.of.Le
 public import Theorem.Nat.NotLe.is.Gt
 public import Theorem.Nat.Sub.eq.Zero.of.Lt
 public import Theorem.Nat.Gt_Min.of.Gt
-public import Theorem.Nat.Min
+public import Lemma.Nat.Min
 
 public section
 

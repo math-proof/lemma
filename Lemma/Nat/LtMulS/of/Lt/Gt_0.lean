@@ -1,18 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.Lean.Meta.Expr
-
-
-@[path, comm 2]
-private lemma main
-  [Mul α] [Zero α] [Preorder α] [MulPosStrictMono α]
-  {x a b : α}
--- given
-  (h₀ : a < b)
-  (h₁ : x > 0) :
--- imply
-  a * x < b * x :=
--- proof
-  mul_lt_mul_of_pos_right h₀ h₁
+import Theorem.Nat.LtMulS.of.Lt.Gt_0
 
 
 -- created on 2024-07-01

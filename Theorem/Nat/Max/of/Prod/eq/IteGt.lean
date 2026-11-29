@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Max
+public import Lemma.Nat.Max
 
 public section
 

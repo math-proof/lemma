@@ -1,16 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  [LinearOrder α]
-  {a b : α}
--- given
-  (h : a ≥ b) :
--- imply
-  a ⊓ b = b := by
--- proof
-  simp [h]
+import Theorem.Nat.EqMin.of.Ge
 
 
 -- created on 2018-09-04

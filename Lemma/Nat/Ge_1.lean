@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -8,8 +10,8 @@ private lemma main
 -- imply
   n ≥ 1 := by
 -- proof
-  have := i.isLt
-  linarith
+  linarith [i.isLt]
 
 
 -- created on 2025-06-07
+-- updated on 2026-11-29

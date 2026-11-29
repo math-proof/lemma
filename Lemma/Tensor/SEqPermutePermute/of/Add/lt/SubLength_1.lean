@@ -10,6 +10,7 @@ import Lemma.List.ProdTakeDrop.eq.Get.of.GtLength
 import Lemma.List.ProdTakeDrop.eq.MulProdTakeDrop.of.GtLength
 import Lemma.List.TakeDropTakePermute.eq.TakeDrop.of.GtLength_Add
 import Lemma.List.TakePermute.eq.Take
+import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Nat.Div.eq.Zero.of.Lt
 import Lemma.Nat.DivAddMul.eq.Add_Div.of.Gt_0

@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path]
@@ -9,7 +11,8 @@ private lemma main
 -- imply
   a ≥ 1 := by
 -- proof
-  linarith
+  linarith [h]
 
 
 -- created on 2025-06-21
+-- updated on 2026-11-29

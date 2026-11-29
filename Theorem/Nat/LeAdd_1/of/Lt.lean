@@ -19,4 +19,12 @@ public theorem Nat.LeAdd_1.of.Lt
   IntegerRing.succ_le_of_lt h
 
 
+public theorem Nat.Ge_Add_1.of.Gt
+  [IntegerRing Z]
+  {x y : Z}
+  (h : x > y) :
+  x ≥ y + 1 :=
+  IntegerRing.succ_le_of_lt h
+
+
 -- created on 2018-10-14

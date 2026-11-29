@@ -10,7 +10,7 @@ import Lemma.Int.Mul_Neg.eq.NegSquare
 import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.MulMul
 import Lemma.Nat.LtMulS.of.Lt.Gt_0
-import Theorem.Nat.EqMul0_0
+import Lemma.Nat.EqMul0_0
 import Lemma.Int.LeNegSquare_0
 import Lemma.Int.Add.ne.Zero.of.Lt0Mul
 import Lemma.Nat.GtSquare_0.of.Ne_0
@@ -71,7 +71,7 @@ private lemma main
   rw [MulMul.comm (a := P + N)] at h
   rw [Mul.eq.Square] at h
   rw [MulMul.eq.Mul_Mul] at h
-  have h_pos := GtMulS.of.Gt.Gt_0 (GtSquare_0.of.Ne_0 h_Add_ne_Zero) h₀
+  have h_pos := LtMulS.of.Lt.Gt_0 (GtSquare_0.of.Ne_0 h_Add_ne_Zero) h₀
   simp only [EqMul0_0] at h_pos
   have h_le_0 := LeNegSquare_0 (a := TN * P - TP * N)
   have h_le_0 := LeDivS.of.Le.Gt_0 h_le_0 h_pos

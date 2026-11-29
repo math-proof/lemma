@@ -4,7 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Theorem.Nat.PowNat.eq.MulPow
 public import Theorem.Nat.Pow_0.eq.One
-public import Theorem.Nat.Eq1Mul
+public import Lemma.Nat.Eq1Mul
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat

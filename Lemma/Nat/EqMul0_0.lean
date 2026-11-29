@@ -1,11 +1,10 @@
 module
-
-public import Mathlib
-
+public import Initialize.Tactic.Attr.Basic
 public section
 
 
-public theorem Nat.EqMul0_0
+@[path]
+private lemma main
   [MulZeroClass α]
   {a : α} :
 -- imply
@@ -15,3 +14,4 @@ public theorem Nat.EqMul0_0
 
 
 -- created on 2024-11-25
+-- updated on 2026-11-29

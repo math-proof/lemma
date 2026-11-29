@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.EqTakeAppend
+public import Lemma.List.EqTakeAppend
 
 public section
 

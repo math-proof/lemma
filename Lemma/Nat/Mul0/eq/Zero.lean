@@ -3,19 +3,16 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Theorem.Nat.EqRecurseNat0
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
-
-
+open Chapter2.Nat Nat
 public section
+
 
 /--
 [Nat.zero_mul](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_3.lean)
 -/
 @[path]
-private theorem main
-  {m: Chapter2.Nat} :
+private lemma main
+  {m : Chapter2.Nat} :
 -- imply
   0 * m = 0 :=
 -- proof
@@ -23,4 +20,4 @@ private theorem main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

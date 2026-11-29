@@ -2,7 +2,7 @@ module
 
 public import Theorem.Hyperreal.EqSt_0.of.Infinitesimal
 public import Theorem.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
-public import Theorem.Hyperreal.Coe
+public import Lemma.Hyperreal.Coe
 
 public section
 

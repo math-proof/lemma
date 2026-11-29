@@ -1,20 +1,5 @@
-import Lemma.List.ProdAppend.eq.MulProdS
-import Lemma.List.Take.eq.AppendTake.of.GtLength
-open List
-
-
-@[path]
-private lemma main
-  [Monoid α]
-  {s : List α}
--- given
-  (h : s.length > i) :
--- imply
-  (s.take (i + 1)).prod = (s.take i).prod * s[i] := by
--- proof
-  rw [Take.eq.AppendTake.of.GtLength h]
-  rw [ProdAppend.eq.MulProdS]
-  simp
+import Initialize.Tactic.Attr.Basic
+import Theorem.List.ProdTake.eq.MulProdTake.of.GtLength
 
 
 -- created on 2025-10-27

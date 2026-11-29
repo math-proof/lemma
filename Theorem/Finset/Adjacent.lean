@@ -30,7 +30,7 @@ public theorem galleryDist_comm
   by_cases hCD : C = D
   · subst hCD; simp
   · have hDC : D ≠ C := hCD ∘ Eq.symm
-    simp [hCD, hDC, ite_false]
+    simp [hCD, hDC]
     congr 1
     ext n
     constructor
@@ -42,7 +42,7 @@ public theorem galleryDist_comm
         exact g.all_maximal E (List.mem_reverse.mp hE)
       have hrev_chain : List.IsChain K.Adjacent g.chambers.reverse := by
         rw [List.isChain_reverse]
-        exact g.adjacent_consecutive.imp (fun _ _ h => K.adjacent_symm _ _ h)
+        exact g.adjacent_consecutive.imp (fun _ _ h => K.adjacent_symm h)
       refine ⟨⟨g.chambers.reverse, hrev_len, hrev_max, hrev_chain⟩, ?_, ?_⟩
       · constructor
         · rw [List.head?_reverse]
@@ -58,7 +58,7 @@ public theorem galleryDist_comm
         exact g.all_maximal E (List.mem_reverse.mp hE)
       have hrev_chain : List.IsChain K.Adjacent g.chambers.reverse := by
         rw [List.isChain_reverse]
-        exact g.adjacent_consecutive.imp (fun _ _ h => K.adjacent_symm _ _ h)
+        exact g.adjacent_consecutive.imp (fun _ _ h => K.adjacent_symm h)
       refine ⟨⟨g.chambers.reverse, hrev_len, hrev_max, hrev_chain⟩, ?_, ?_⟩
       · constructor
         · rw [List.head?_reverse]

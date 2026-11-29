@@ -25,10 +25,10 @@ private theorem main
   X ≠ ∅ :=
 -- proof
   by
-    contrapose! h
-    rw [eq_empty_iff_forall_notMem] at h
-    exact h x
+    intro hX
+    rw [hX] at h
+    exact emptyset_mem x h
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

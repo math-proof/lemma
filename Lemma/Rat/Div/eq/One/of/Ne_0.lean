@@ -1,16 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  [GroupWithZero α]
-  {a : α}
--- given
-  (h : a ≠ 0) :
--- imply
-  a / a = 1 := by
--- proof
-  simp [h]
+import Theorem.Rat.Div.eq.One.of.Ne_0
 
 
 -- created on 2024-07-01

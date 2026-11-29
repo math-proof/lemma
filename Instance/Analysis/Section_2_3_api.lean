@@ -1,9 +1,9 @@
 module
 public import Instance.Analysis.Section_2_3.Part2
-public import Theorem.Nat.Mul0.eq.Zero
+public import Lemma.Nat.Mul0.eq.Zero
 public import Theorem.Nat.Mul.eq.AddMul
 public import Theorem.Nat.Mul1.eq.Add0
-public import Theorem.Nat.Eq1Mul
+public import Lemma.Nat.Eq1Mul
 public import Theorem.Nat.Mul2.eq.AddAdd0
 public import Lemma.Nat.Eq_Mul1
 public import Theorem.Nat.MulAddEqAddMulS

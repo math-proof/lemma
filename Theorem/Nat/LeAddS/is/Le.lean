@@ -6,8 +6,8 @@ public import Theorem.Lean.Meta.Expr
 public section
 
 
-@[comm, mp 8, mpr 4, mp.comm 8, mpr.comm 4, comm.is]
-public theorem Nat.LeAddS.is.Le.left
+@[path, comm, mp.comm 8, mpr.comm 4, comm.is]
+private theorem left
   [Add α]
   [LE α]
   [AddLeftReflectLE α]
@@ -31,8 +31,8 @@ public theorem Nat.LeAddS.is.Le.left
 | mpr.comm 4| Nat.GeAddS.of.Ge |
 | comm.is | Nat.GeAddS.is.Ge |
 -/
-@[comm, mp 8, mpr 4, mp.comm 8, mpr.comm 4, comm.is]
-public theorem Nat.LeAddS.is.Le
+@[path, comm, mp.comm 8, mpr.comm 4, comm.is]
+private theorem main
   [Add α]
   [LE α]
   [AddRightReflectLE α]

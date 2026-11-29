@@ -11,7 +11,7 @@ public import Theorem.Nat.NotLt.is.Ge
 public import Theorem.Nat.LeCoeS.is.Le
 public import Theorem.Nat.EqSubAdd
 public import Theorem.Int.SubSub
-public import Theorem.Nat.SubSub
+public import Lemma.Nat.SubSub
 public import Theorem.Nat.CoeSub.eq.SubCoeS.of.Gt
 public import Theorem.Nat.Gt.of.GtSub
 public import Theorem.Rat.DivSub.eq.SubDivS
@@ -45,7 +45,7 @@ public theorem List.LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul
     ·
       have h' := LeSubS.of.Le h step
       rw [MulAdd_1.eq.AddMul] at h'
-      rw [Nat.SubSub.Comm] at h'
+      rw [Nat.SubSub.comm] at h'
       rw [EqSubAdd] at h'
       have h_Eq := ih h' h_start'
       rw [h_Eq]

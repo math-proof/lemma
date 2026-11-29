@@ -48,12 +48,11 @@ theorem canonical_retraction_onto_apartment
     rfl
 
 public theorem list_boundary_crossing
-  [DecidableEq V]
   {R : α → α → Prop}
   {l : List α}
-  [DecidablePred P]
 -- given
   (P : α → Prop)
+  [DecidablePred P]
   (hl : l ≠ [])
   (hchain : List.IsChain R l)
   (hhead : P (l.head hl))
@@ -111,10 +110,12 @@ public theorem ApartmentSystem.apt_gallery_boundary
   have hchain := g.adjacent_consecutive
   have hhead_P : (g.chambers.head hg_ne) ∈ Y₀ := hg_head_val ▸ hC_in
   have hlast_nP : (g.chambers.getLast hg_ne) ∉ Y₀ := hg_last_val ▸ hD_out_not
+  have : DecidablePred (fun C : Finset V => C ∈ Y₀) := Classical.decPred _
   obtain ⟨a, b, _ha_mem, _hb_mem, ha_in, hb_not, hab_adj⟩ :=
-    list_boundary_crossing g.chambers (· ∈ Y₀) hg_ne hchain hhead_P hlast_nP
+    list_boundary_crossing (α := Finset V) (l := g.chambers)
+      (fun C : Finset V => C ∈ Y₀) hg_ne hchain hhead_P hlast_nP
   have hb_max : cc.toSimplicialComplex.IsMaximal b := hab_adj.2.1
-  exact ⟨b, hb_max, hb_not, a, ha_in, cc.toSimplicialComplex.adjacent_symm _ _ hab_adj⟩
+  exact ⟨b, hb_max, hb_not, a, ha_in, cc.toSimplicialComplex.adjacent_symm hab_adj⟩
 
 public theorem nonmaximal_galleryDist_zero
   [DecidableEq V]
@@ -132,7 +133,7 @@ public theorem nonmaximal_galleryDist_zero
     simp only [hCD, ↓reduceIte]
     have hempty : {n | ∃ g : Gallery K, g.Connects C D ∧ g.length = n} = ∅ := by
       ext n
-      simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false]
+      simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
       rintro ⟨g, hconn, -⟩
       apply hnomax
       have hne_nil : g.chambers ≠ [] := by
@@ -144,7 +145,8 @@ public theorem nonmaximal_galleryDist_zero
       have heq := Option.some_injective _ hhead
       rw [← heq]
       exact g.all_maximal _ (List.head_mem hne_nil)
-    rwa [hempty]
+    rw [hempty]
+    exact Nat.sInf_empty
 
 public theorem galleryDist_pos_of_maximal_ne
   [DecidableEq V]

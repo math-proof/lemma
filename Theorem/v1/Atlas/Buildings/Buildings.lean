@@ -87,7 +87,7 @@ public import Theorem.List.LengthMulHeadGetLast.le.SubLength1.of.IsChain_Any_Eq_
 public import Theorem.Finset.Any_All_In_FacesAndIsMaximalAndAll_EqAndAll_EqDeltaSAndAll_EqDeltaSAndAll_EqOrAdjacent.of.IsMaximal.In_ApartmentsApartmentSystem
 public import Theorem.List.Any.of.Any_Not.Ne.IsChain
 public import Theorem.Set.Any_EqToSimplicialComplexAndAny_And_All_Any_And_EqAndAll_ChamberAdjacentAndIsThin.of.In_Apartments.IsThick
-public import Theorem.Fin.TitsTheoremHypV
+public import Lemma.Nat.TitsTheoremHyp
 public import Theorem.Finset.Any_And_EqImageToFunMorph.of.AdjacentToSimplicialComplex.HasSufficientFoldings
 public import Theorem.Equiv.Any_And_In_Faces.is.Image.in.FacesAndEqImage.of.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Apartments.In_Apartments
 public import Theorem.Finset.EqImageRefl.of.Ne.EqImageToFun.EqImageToFun.IsMaximalToSimplicialComplex

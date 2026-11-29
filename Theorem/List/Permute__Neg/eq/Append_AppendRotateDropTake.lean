@@ -8,7 +8,7 @@ public import Theorem.List.SliceTake.eq.Slice.of.Ge
 public import Theorem.List.TakeDrop.eq.Slice
 public import Theorem.Nat.EqSub.of.EqAdd
 public import Theorem.Fin.Eq_Fin.of.EqVal
-public import Theorem.Nat.Ge_1
+public import Lemma.Nat.Ge_1
 public import Lemma.Nat.Gt_0
 public import Theorem.Nat.LeAdd_1
 public import Theorem.Nat.NotLe.is.Gt

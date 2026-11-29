@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.CeilSub.eq.Sub_Floor
-public import Theorem.Nat.Ne_0.of.Gt
+public import Lemma.Nat.Ne_0.of.Gt
 public import Theorem.Rat.FloorDiv.eq.Zero.of.Lt
 public import Theorem.Rat.Sub_Div.eq.DivSubMul.of.Ne_0
 

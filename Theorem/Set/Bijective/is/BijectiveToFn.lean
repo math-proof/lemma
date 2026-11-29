@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Theorem.Set.OneToOne.is.InjectiveToFn
-public import Theorem.Set.Onto.is.SurjectiveToFn
+public import Lemma.Set.Onto.is.SurjectiveTo_fn
 open Chapter3 hiding Nat Set
 open Chapter3.Function
 open Set
@@ -23,7 +23,7 @@ private theorem main
   f.bijective ↔ Function.Bijective f.to_fn :=
 -- proof
   by
-    rw [Function.bijective, Function.Bijective, OneToOne.is.InjectiveToFn, Onto.is.SurjectiveToFn]
+    rw [Function.bijective, Function.Bijective, OneToOne.is.InjectiveToFn, Onto.is.SurjectiveTo_fn]
 
 
 -- created on 2026-10-22

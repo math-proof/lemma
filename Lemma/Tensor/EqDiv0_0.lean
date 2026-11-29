@@ -1,7 +1,7 @@
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData0'0
 import Lemma.Vector.EqDiv0_0
-import Theorem.Rat.EqDiv0_0
+import Lemma.Rat.EqDiv0_0
 open Tensor Vector Rat
 
 

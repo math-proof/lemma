@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Int.NegSucc.eq.NegCoeAdd_1
+public import Lemma.Int.NegSucc.eq.NegCoeAdd_1
 
 public section
 

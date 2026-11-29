@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Theorem.Nat.Mul.eq.AddMul
-public import Theorem.Nat.Mul0.eq.Zero
+public import Lemma.Nat.Mul0.eq.Zero
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat

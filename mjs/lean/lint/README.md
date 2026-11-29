@@ -112,16 +112,7 @@ rule (no quote). It takes precedence over AGENTS.md's "prefer `apply` instead of
 
 `axioms` (echo pipeline, not a source scan): after `@[path]` is rewritten to `@[path, axioms]` on the `*.echo.lean` sidecar, Lean's `depends on axioms:` info is removed from `code.error`. `collectAxioms` is transitive, so a lemma with no `sorry` still reports `sorryAx` when a used import depends on it. Lean often prints that report as a bare `'decl' depends on axioms: […]` line with no `file:line:col` prefix; that line is still collected. An empty list, or only `propext`, `Classical.choice`, and `Quot.sound`, stays silent. Any other name (`sorryAx`, …) is one `[axioms]` style warning listing those names. It is printed by `node mjs/run.mjs` and does not change the exit status.
 
-Offline: `lintLean(source, { file, root, sections, today, isNew, ast })` (`ast: false` forces the text fallbacks); `lintLeanFile(source, abs)` derives `root` / `file`
-from the path and `isNew` from a read-only `git status` (for `date-created-today`). A plain `mv` / `sh/rename.sh`
-(deleted old `Lemma/` path + untracked new path of the same lemma) is not new: keep `-- created on` from first creation.
-The old path counts as gone when it is deleted in the worktree, deleted in the index, or the **source of a staged
-rename** (`git diff --cached --name-status -M`, since `--name-only --diff-filter=D` never reports an `R` entry).
-Match by same blob, or same created date with body overlap ≥ 0.7, or same created date with a related module path
-(prefix shorten/lengthen such as `…/Count/of/EqMeasureCount/EqMeasureCount` → `…/Count`), or shared module tokens
-(radical `lemmaPath` renames), or a **unique** old lemma with the same `-- created on` (when HEAD still has a tiny
-axiom stub so overlap is low). Paths are `realpath`'d so `src/lean` ↔ `github/lean` symlinks do not break detection.
-Never rewrite `-- created on` on a rename — only `-- updated on`.
+Offline: `lintLean(source, { file, root, sections, today, ast })` (`ast: false` forces the text fallbacks); `lintLeanFile(source, abs)` derives `root` / `file` from the path.
 
 Known limits of the AST pass (false negatives only): a few constructs make the parser nest statements wrongly — a
 multi-line `exact` can split into siblings, `{ … with … }` structure instances — so `have-inline-once` can miss a hit

@@ -28,7 +28,7 @@ public import Theorem.Set.OneToOne.is.All_Eq
 public import Theorem.Set.OneToOne.is.InjectiveToFn
 public import Theorem.Nat.OneToOneMkFn_Square
 public import Theorem.Set.Any_And_Eq.of.NotOneToOne
-public import Theorem.Set.Onto.is.SurjectiveToFn
+public import Lemma.Set.Onto.is.SurjectiveTo_fn
 public import Theorem.Set.Bijective.is.BijectiveToFn
 public import Theorem.Set.Any_Any_And_NotBijective
 public import Theorem.Set.Eq_GetInverse.is.Eq.of.Bijective
@@ -143,7 +143,7 @@ abbrev SetTheory.Set.two_to_one {X Y: Set} {f: Function X Y} (h: ¬ f.one_to_one
   _root_.Set.Any_And_Eq.of.NotOneToOne (X := X) (Y := Y) (f := f) (h := h)
 
 abbrev Function.onto_iff {X Y: Set} (f: Function X Y) : f.onto ↔ Function.Surjective f.to_fn  :=
-  _root_.Set.Onto.is.SurjectiveToFn (X := X) (Y := Y) (f := f)
+  _root_.Set.Onto.is.SurjectiveTo_fn (X := X) (Y := Y) (f := f)
 
 abbrev Function.bijective_iff {X Y: Set} (f: Function X Y) :
     f.bijective ↔ Function.Bijective f.to_fn  :=

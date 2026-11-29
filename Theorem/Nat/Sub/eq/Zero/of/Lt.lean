@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Nat.Le.of.Lt
-public import Theorem.Nat.Sub.eq.Zero.of.Le
+public import Lemma.Nat.Sub.eq.Zero.of.Le
 
 public section
 

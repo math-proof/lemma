@@ -845,8 +845,8 @@ Module & Content \\
 \end{tabular}
 \end{table}
 
-The cosine and sine facts used above are proved first on \(\R\), then on \texttt{List.Vector}, then on tensors by transport along \texttt{.data}.
-That stratification is deliberate: the rotary proofs never unfold the tensor implementation past the corresponding vector lemma.
+The cosine and sine facts used above are proved first on \(\R\) and are consumed directly by the matrix lemmas over \(\mathrm{Fin}\,d \to \R\).
+That stratification is deliberate: the rotary proofs never unfold the matrix implementation past the corresponding vector lemma.
 
 Figure~\ref{fig:deps} lists the import graph of the headline modules.
 
@@ -908,14 +908,6 @@ gives the same \(\rot\).
 Axial or multi-axis rotary embeddings reuse Definition~\ref{def:rot} on several index streams.
 The additive and orthogonal theorems apply unchanged to each stream; a relative-index lemma needs a linearity hypothesis per axis.
 We leave that packaging to later work.
-
-\paragraph{Typing of the scalar inner product.}
-A one-dimensional \texttt{@} elaborates as a tensor whose shape is
-\(\mathrm{matmul\_shape}\,[d]\,[d]\),
-which is not definitionally \(\Tensor\,\R\,[]\).
-The Lean statements therefore wrap those scalars in
-\texttt{id ($\alpha$ := Tensor \(\R\) [])}.
-This is a library elaboration fact, not a mathematical hypothesis.
 
 \section{Conclusion}
 \label{sec:conclusion}

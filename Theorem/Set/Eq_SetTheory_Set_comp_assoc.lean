@@ -3,6 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Theorem.Set.Eq.is.All_Eq
+public import Theorem.Set.Eq
 open Chapter3 hiding Nat Set
 open Chapter3.SetTheory
 open Chapter3.SetTheory.Set
@@ -26,8 +27,10 @@ private theorem main
   h ○ (g ○ f) = (h ○ g) ○ f :=
 -- proof
   by
-    simp [Eq.is.All_Eq]
+    rw [Eq.is.All_Eq]
+    intro x
+    rw [_root_.Set.Eq, _root_.Set.Eq, _root_.Set.Eq, _root_.Set.Eq]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29
