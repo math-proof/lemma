@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.Bool.Eq.of.HEq
+public import Lemma.Bool.Eq.of.HEq
 public import Theorem.Bool.HEq.is.EqCast.of.Eq
 
 public section

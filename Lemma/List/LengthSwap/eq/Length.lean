@@ -1,16 +1,5 @@
-import Batteries.Data.List.Lemmas
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
--- given
-  (s : List α)
-  (i j : ℕ) :
--- imply
-  (s.swap i j).length = s.length :=
--- proof
-  List.length_swap
+import Theorem.List.LengthSwap.eq.Length
 
 
 -- created on 2025-05-12

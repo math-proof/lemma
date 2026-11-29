@@ -15,9 +15,13 @@ export class LeanProperty extends LeanBinary {
 
     static input_priority = 81; // LeanPow::$input_priority + 1
 
-    /** `Matrix.softmax A` / `Tensor.softmax x`: a namespace call, not the `x.softmax` method. */
-    static isSoftmaxNamespace(lhs) {
-        return lhs instanceof L.LeanToken && (lhs.text === 'Matrix' || lhs.text === 'Tensor');
+    /**
+     * `Matrix.softmax A` / `Function.softmax x` / `Foo.bar x`: a
+     * `Capitalised.member` token is a namespace/class call, not the `x.member`
+     * method. Single-letter tokens (`Kᵀ`, `Vᵀ`, `A`, `M`) are variables.
+     */
+    static isNamespace(lhs) {
+        return lhs instanceof L.LeanToken && /^\p{Lu}[\p{L}\p{N}_]+$/u.test(lhs.text || '');
     }
 
     get stack_priority() {
@@ -230,10 +234,11 @@ export class LeanProperty extends LeanBinary {
                     break;
                 case 'softmax':
                     if (syntax) syntax.softmax = true;
-                    // `x.softmax` is a method; `Matrix.softmax A` keeps the namespace.
-                    if (!LeanProperty.isSoftmaxNamespace(this.lhs))
-                        return [this.lhs.toLatex(syntax)];
-                    break;
+                    // `x.softmax` is a method; `Matrix.softmax A` / `Function.softmax x` is a
+                    // namespace call: print `\operatorname{softmax}` and let the surrounding
+                    // application supply the argument (never `softmax(Function)`).
+                    if (LeanProperty.isNamespace(this.lhs)) return [];
+                    return [this.lhs.toLatex(syntax)];
                 case 'sigmoid':
                     return [this.lhs.toLatex(syntax)];
                 case 'factorial':
@@ -363,10 +368,10 @@ export class LeanProperty extends LeanBinary {
                     }
                     break;
                 case 'softmax':
-                    // `x.softmax` → `softmax(x)`; an axis is folded in by LeanArgsSpaceSeparated.
-                    if (!LeanProperty.isSoftmaxNamespace(lhs))
-                        return '\\operatorname{softmax}\\left({%s}\\right)';
-                    break;
+                    // `x.softmax` → `softmax(x)`; namespace `Matrix.softmax` / `Function.softmax`
+                    // → bare `softmax`, with the argument supplied by the application.
+                    if (LeanProperty.isNamespace(lhs)) return '\\operatorname{softmax}';
+                    return '\\operatorname{softmax}\\left({%s}\\right)';
                 case 'sign':
                     // `x.sign` → `sign(x)`; `Int.sign x` / `Complex.sign z` keep the namespace.
                     if (!(lhs instanceof L.LeanToken && this.parent instanceof L.LeanArgsSpaceSeparated && this.parent.args[0] === this))

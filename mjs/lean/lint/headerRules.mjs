@@ -73,6 +73,7 @@ export function scanImportsAndOpens(P) {
  * ```
  * module            -- no blank after it
  * public import …   -- contiguous
+ * public section    -- no blank between the import and `public section`
  * open …            -- no blank between import and open
  *
  *                   -- exactly two blanks
@@ -82,7 +83,8 @@ export function scanImportsAndOpens(P) {
 export function headerSpacing(ctx) {
     const { raw } = ctx.P;
     const isModule = (s) => /^module\b/.test(s);
-    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option)\b/.test(s);
+    const isPublicSection = (s) => /^public\s+section\b/.test(s);
+    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option)\b/.test(s) || isPublicSection(s);
     const isCont = (s) => /^\s+\S/.test(s); // indented continuation of a multi-line `open`
     // preamble = leading run of cmds / blanks / open-continuations, stopped by any other non-blank
     let i = 0;
@@ -115,16 +117,23 @@ export function headerSpacing(ctx) {
     // blank line(s) between preamble commands
     for (let k = first; k < last; k++) {
         if (/^\s*$/.test(raw[k]) && !cmds.includes(k)) {
-            // `module` + blank + import: a pure line deletion, so `--fix` can take it
+            // `module` + blank + import, or a blank before `public section`: a pure line deletion.
             const afterModule = k === 1 && isModule(raw[0]);
+            let next = '';
+            for (let t = k + 1; t < raw.length; t++) {
+                if (!/^\s*$/.test(raw[t])) { next = raw[t]; break; }
+            }
+            const beforePublicSection = isPublicSection(next);
             ctx.warn(
                 'header-spacing',
                 k + 1,
                 1,
-                afterModule
-                    ? 'no blank line after `module`: the `module` header and its imports are one contiguous preamble'
-                    : 'no blank line between `import` / `open` / `set_option`; keep the preamble contiguous',
-                afterModule ? { fix: { blankLines: 0 } } : {},
+                beforePublicSection
+                    ? 'no blank line before `public section`:\n```\nmodule\npublic import …\n\n\npublic section\n```\nshould be written as:\n```\nmodule\npublic import …\npublic section\n```'
+                    : afterModule
+                        ? 'no blank line after `module`: the `module` header and its imports are one contiguous preamble'
+                        : 'no blank line between `import` / `open` / `set_option`; keep the preamble contiguous',
+                afterModule || beforePublicSection ? { fix: { blankLines: 0 } } : {},
             );
             break; // one finding for the internal gap
         }

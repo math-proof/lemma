@@ -44,7 +44,7 @@ namespace Chapter2
     textbook. -/
 def Nat.IsPos (n:Nat) : Prop := n ≠ 0
 
-private theorem add_zero_for_decLe (n : Nat) : n + 0 = n := by
+theorem add_zero_for_decLe (n : Nat) : n + 0 = n := by
   revert n
   apply Nat.induction (fun n => n + 0 = n)
   · exact Nat.recurse_zero (fun _ sum ↦ sum++) 0
@@ -53,7 +53,7 @@ private theorem add_zero_for_decLe (n : Nat) : n + 0 = n := by
       (n++) + 0 = (n + 0)++ := Nat.recurse_succ (fun _ sum ↦ sum++) 0 n
       _ = n++ := by rw [ih]
 
-private theorem add_succ_for_decLe (n m : Nat) : n + (m++) = (n + m)++ := by
+theorem add_succ_for_decLe (n m : Nat) : n + (m++) = (n + m)++ := by
   revert n
   apply Nat.induction (fun n => n + (m++) = (n + m)++)
   · calc
@@ -65,7 +65,7 @@ private theorem add_succ_for_decLe (n m : Nat) : n + (m++) = (n + m)++ := by
       _ = ((n + m)++)++ := by rw [ih]
       _ = ((n++) + m)++ := by rw [show (n++) + m = (n + m)++ from Nat.recurse_succ (fun _ sum ↦ sum++) m n]
 
-private theorem ne_succ_add_for_decLe (n k : Nat) : n ≠ (n + k)++ := by
+theorem ne_succ_add_for_decLe (n k : Nat) : n ≠ (n + k)++ := by
   revert n
   apply Nat.induction (fun n => n ≠ (n + k)++)
   · intro h

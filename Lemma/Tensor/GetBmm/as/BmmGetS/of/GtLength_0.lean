@@ -1,4 +1,5 @@
 import Lemma.Tensor.GetBmm.as.BmmGetS.of.Eq
+import Lemma.Tensor.LengthBmm.eq.Length
 import Def.Data.Tensor.Bmm
 open List Tensor
 

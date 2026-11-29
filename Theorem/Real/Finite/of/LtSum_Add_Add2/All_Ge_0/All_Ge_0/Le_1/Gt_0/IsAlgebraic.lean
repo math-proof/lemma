@@ -9,7 +9,7 @@ public import Theorem.Real.Any_AndLe__Dvd_RothClearEvalRothMvHasse_RothMvOfCoeff
 public import Theorem.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
 public import Theorem.Real.Pow.le.RpowMul.of.LeSquare_Rpow.Le_Mul2.Ge_0.Ge_1
 public import Theorem.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0
-public import Theorem.Real.RothCoordinateBase.Gt_0
+public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Theorem.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
 public import Theorem.Real.RothFiniteDeps
 open MathlibExt.NumberTheory.RothAuxiliary

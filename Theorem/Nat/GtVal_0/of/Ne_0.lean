@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Gt_0
+public import Lemma.Nat.Gt_0
 public import Theorem.Nat.Gt_0.of.Ne_0
 
 public section

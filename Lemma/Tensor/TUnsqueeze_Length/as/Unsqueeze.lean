@@ -83,7 +83,7 @@ private lemma main
         intro t
         have h_t := t.isLt
         have h_s := congrArg List.prod h_s
-        rw [ProdAppend.eq.MulProdS, ProdPermute.eq.Prod, ProdCons.eq.Mul_Prod, ProdInsertIdx.eq.Prod, Mul_Prod.eq.ProdCons] at h_s
+        rw [ProdAppend.eq.MulProdS, ProdPermute.eq.Prod, ProdCons.eq.Mul_Prod, ProdInsertIdx.eq.Prod, ← ProdCons.eq.Mul_Prod] at h_s
         conv_rhs at h_t => rw [h_s]
         let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
         let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr

@@ -46,11 +46,15 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     /**
-     * `obj.attribute a b` → `{Attribute: [obj?, a, b]}` (a capitalised object is a
-     * namespace and is dropped); `Finset.range n` → `{Range: [n]}` for a capitalised
+     * `obj.attribute a b` → `{Attribute: [obj?, a, b]}` (a capitalised multi-letter
+     * object is a namespace and is dropped; a variable or compound object is kept). `Finset.range n` → `{Range: [n]}` for a capitalised
      * token head. A multi-letter token head keeps its capitalised name regardless of
      * source casing: `range n` → `{Range: [n]}`. Single-letter heads (`f x`, `R x`,
      * `Δ x`) are variables, not global functions, and stay anonymous: `"_"`.
+     *
+     * A compound head (`(Q * Kᵀ / √d) i`) is an application of an expression, not a
+     * named function: juxtapose `[head, ...rest]`. This mirrors `funLikeCoe` in
+     * `mjs/lean/structToFingerprint.mjs`; a leaf or hole head stays `"_"`.
      */
     toJSON(ctx = { leaves: new Map() }) {
         const head = this.args[0];
@@ -58,9 +62,10 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         if (head instanceof L.LeanProperty) {
             if (head.fieldName) {
                 const obj = head.lhs;
-                const objJson = obj instanceof L.LeanToken && /^[\p{Ll}_]/u.test(obj.text || "")
-                    ? obj.toJSON(ctx)
-                    : null;
+                // `Foo.bar x` — a namespace/class receiver (capitalised multi-letter)
+                // is dropped. A variable (`x.bar y`) or compound (`(F x).bar y`)
+                // receiver is a real first argument.
+                const objJson = obj && !L.LeanProperty.isNamespace(obj) ? obj.toJSON(ctx) : null;
                 return { [head.pathToken]: objJson !== null ? [objJson, ...rest()] : rest() };
             }
             return "_";
@@ -69,6 +74,13 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             const raw = head.text || "";
             if (raw && !/^_/u.test(raw) && !isVariableHead(raw))
                 return { [raw.charAt(0).toUpperCase() + raw.slice(1)]: rest() };
+            return "_";
+        }
+        if (head) {
+            const headJson = head.toJSON(ctx);
+            if (headJson === "" || headJson == null || typeof headJson === "string") return "_";
+            const args = rest().filter((arg) => arg !== "" && arg != null);
+            return args.length ? [headJson, ...args] : headJson;
         }
         return "_";
     }
@@ -948,7 +960,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 func instanceof L.LeanProperty &&
                 func.rhs instanceof L.LeanToken && func.rhs.text === 'softmax' &&
                 axis instanceof L.LeanToken && /^\d+$/u.test(axis.text || '') &&
-                !L.LeanProperty.isSoftmaxNamespace(func.lhs)
+                !L.LeanProperty.isNamespace(func.lhs)
             ) {
                 if (syntax) syntax.softmax = true;
                 return [axis.toLatex(syntax), func.lhs.toLatex(syntax)];
@@ -1274,7 +1286,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             if (
                 func.rhs.text === 'softmax' && args.length === 2 &&
                 args[1] instanceof L.LeanToken && /^\d+$/u.test(args[1].text || '') &&
-                !L.LeanProperty.isSoftmaxNamespace(func.lhs)
+                !L.LeanProperty.isNamespace(func.lhs)
             )
                 return '\\operatorname{softmax}_{%s}\\left({%s}\\right)';
             // `Real.chiSquare n` -> glued mathcal X^2 (Def Part2).

@@ -1,4 +1,4 @@
-import Theorem.Nat.Gt_0
+import Lemma.Nat.Gt_0
 import Theorem.Tensor.GtLength_0.of.GtLength_0
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 open Nat Tensor

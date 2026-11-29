@@ -1,18 +1,5 @@
-import Lemma.Nat.Ge.of.Ge.Ge
-open Nat
-
-
-@[path]
-private lemma main
-  [Preorder α]
-  {a b c : α}
--- given
-  (h₀ : a ≥ b)
-  (h₁ : b > c) :
--- imply
-  a ≥ c := by
--- proof
-  apply Ge.of.Ge.Ge h₀ (le_of_lt h₁)
+import Initialize.Tactic.Attr.Basic
+import Theorem.Nat.Ge.of.Gt.Ge
 
 
 -- created on 2025-06-20

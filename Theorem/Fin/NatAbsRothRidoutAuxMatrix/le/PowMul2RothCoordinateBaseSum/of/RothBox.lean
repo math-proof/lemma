@@ -4,7 +4,7 @@ public import Theorem.Fin.NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBaseSum.of
 public import Theorem.Fin.RothRidoutAuxMatrix_CastSuccCastSucc.eq.RothAuxMatrix.of.RothBox.RothLowIndex
 public import Theorem.Fin.RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox
 public import Theorem.Fin.RothRidoutAuxMatrix_LastAddNatDegreeRothIntegralPolynomial1.eq.Eq_RothRidoutBoxComplement1.of.RothBox
-public import Theorem.Real.RothCoordinateBase.Gt_0
+public import Lemma.Real.RothCoordinateBase.Gt_0
 open MathlibExt.NumberTheory.RothAuxiliary
 open Fin Real
 

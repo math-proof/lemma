@@ -11,8 +11,8 @@ public section
 open Int ArchimedeanClass
 
 
-@[comm, mp, mpr]
-public theorem Hyperreal.Infinitesimal.is.All_LtAbs
+@[path, comm, mp, mpr]
+private theorem main
 -- given
   (x : ℝ*) :
 -- imply

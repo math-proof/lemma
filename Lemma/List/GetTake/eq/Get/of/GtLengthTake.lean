@@ -1,16 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-
-
-@[path]
-private lemma main
-  {s : List α}
--- given
-  (h : j < (s.take n).length) :
--- imply
-  have : j < s.length := by simp_all
-  (s.take n)[j] = s[j] := by
--- proof
-  simp
+import Theorem.List.GetTake.eq.Get.of.GtLengthTake
 
 
 -- created on 2025-06-07

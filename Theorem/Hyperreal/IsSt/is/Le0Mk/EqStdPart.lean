@@ -9,8 +9,8 @@ public section
 open Hyperreal Int ArchimedeanClass
 
 
-@[comm, mp, mpr]
-public theorem Hyperreal.IsSt.is.Le0Mk.EqStdPart
+@[path, comm, mp, mpr]
+private theorem main
 -- given
   (x : ℝ*)
   (r : ℝ) :

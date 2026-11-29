@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part7
 public import Theorem.Fin.CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0
-public import Theorem.Real.RothCoordinateBase.Gt_0
+public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Theorem.Fin.CardRothBox.le.Pow2Sum.of.All_Gt_0
 public import Theorem.Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff
 public import Theorem.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum

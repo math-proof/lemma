@@ -10,8 +10,8 @@ public section
 open Hyperreal Bool
 
 
-@[comm, mp, mpr]
-public theorem Hyperreal.NotInfinitesimal.is.Any_GeAbs
+@[path, comm, mp, mpr]
+private theorem main
 -- given
   (x : ℝ*) :
 -- imply

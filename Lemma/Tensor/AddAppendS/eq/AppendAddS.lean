@@ -3,7 +3,7 @@ import Lemma.Bool.SEqBFnS.of.SEq.SEq
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataAdd.eq.AddDataS
 import Lemma.Tensor.DataAppend.as.AppendDataS
-import Theorem.Vector.AddAppendS.eq.AppendAddS
+import Lemma.Vector.AddAppendS.eq.AppendAddS
 open Bool Tensor Vector
 
 

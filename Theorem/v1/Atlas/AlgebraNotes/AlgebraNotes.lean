@@ -18,7 +18,7 @@ public import Theorem.Polynomial.IsNoetherianRingPolynomial
 public import Theorem.Set.Normal.is.All_EqSSMul
 public import Theorem.Nat.Nontrivial_CenterG.of.IsPGroupG
 public import Theorem.Int.Any_Nonempty.is.Any_And_Ne_0AndNe_1
-public import Theorem.Nat.Surjective_Mk'AndEqKer_Mk'
+public import Lemma.Nat.SurjectiveMk'.EqKerMk'
 public import Theorem.Matrix.MulMulStar.eq.Diagonal.of.IsStarNormal
 public import Def.v1.Atlas.AlgebraNotes.code.AdjointOperators
 public import Theorem.Matrix.inner.eq.inner_Adjoint

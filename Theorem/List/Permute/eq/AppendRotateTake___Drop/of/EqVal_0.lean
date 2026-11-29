@@ -1,8 +1,8 @@
 module
 
 public import Theorem.List.Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0
-public import Theorem.Nat.Gt_0
-public import Theorem.Fin.Eq_Fin
+public import Lemma.Nat.Gt_0
+public import Lemma.Fin.Eq_Fin
 
 public section
 

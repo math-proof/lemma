@@ -1,4 +1,4 @@
-import Theorem.Nat.Ne_0.of.Mul.ne.Zero
+import Lemma.Nat.Ne_0.of.Mul.ne.Zero
 import Instance.Data.Tensor.Tensor
 open Nat
 

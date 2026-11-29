@@ -48,7 +48,7 @@ const Q = {
     openSec: 'use `open Section` if lemmas from that Section are imported',
     openDup: 'simplify `open` statements',
     openPrefix: 'after `open Section`, prefer the short lemma name when unambiguous',
-    headerSp: '`import` / `open` / `set_option` are contiguous (no blank lines between them), then exactly two blank lines before the rest of the file',
+    headerSp: '`import` / `open` / `set_option` / `public section` are contiguous (no blank lines between them), then exactly two blank lines before the rest of the file',
     heartbeats: '`set_option maxHeartbeats` (and other elaborator heartbeat budgets) may be set or raised to any value strictly below 1000000. 1000000 and above stay disallowed.',
     mp: 'For `LHS.is.RHS` tagged with `@[mp]` / `@[mpr]`, prefer the generated one-direction lemmas `RHS.of.LHS` / `LHS.of.RHS` over calling `.mp` / `.mpr` on the iff.',
     comm: 'For `LHS.eq.RHS` tagged with `@[comm]`, prefer the generated commutative lemma `RHS.eq.LHS` over `simp [← LHS.eq.RHS]` or `rw [LHS.eq.RHS.symm]`.',

@@ -1,15 +1,5 @@
-import Instance.Data.Tensor.Defs.Part2
-
-
-@[path]
-private lemma main
-  [Mul α]
--- given
-  (A B : Tensor α s) :
--- imply
-  (A * B).data = A.data * B.data :=
--- proof
-  rfl
+import Initialize.Tactic.Attr.Basic
+import Theorem.Tensor.DataMul.eq.MulDataS
 
 
 -- created on 2025-05-02

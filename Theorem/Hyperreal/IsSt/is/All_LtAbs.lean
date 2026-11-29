@@ -9,8 +9,8 @@ public section
 open Hyperreal
 
 
-@[comm, mp, mpr]
-public theorem Hyperreal.IsSt.is.All_LtAbs
+@[path, comm, mp, mpr]
+private theorem main
 -- given
   (x : ℝ*)
   (r : ℝ) :

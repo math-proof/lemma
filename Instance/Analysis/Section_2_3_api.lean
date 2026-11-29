@@ -5,7 +5,7 @@ public import Theorem.Nat.Mul.eq.AddMul
 public import Theorem.Nat.Mul1.eq.Add0
 public import Theorem.Nat.Eq1Mul
 public import Theorem.Nat.Mul2.eq.AddAdd0
-public import Theorem.Nat.Eq_Mul1
+public import Lemma.Nat.Eq_Mul1
 public import Theorem.Nat.MulAddEqAddMulS
 public import Theorem.Nat.EqAddMulAddMulS
 public import Theorem.Nat.Mul.lt.Mul.of.IsPos.Lt

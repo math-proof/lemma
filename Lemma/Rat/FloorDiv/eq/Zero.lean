@@ -1,5 +1,5 @@
 import Lemma.Rat.FloorDiv.eq.Zero.of.Lt
-import Theorem.Nat.Gt_0
+import Lemma.Nat.Gt_0
 open Rat
 
 

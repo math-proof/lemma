@@ -12,7 +12,9 @@ import Lemma.Nat.LtAddMulAddMul.of.Lt.Lt.Lt.Eq
 import Lemma.Nat.SubAdd.eq.AddSub.of.Ge
 import Lemma.Nat.ToNatSub_Neg.eq.Add1
 import Lemma.Tensor.Permute.eq.Ite
+import Lemma.Nat.EqSub.of.EqAdd
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
@@ -121,13 +123,20 @@ private lemma main
                   apply congrArg
                   simp [h_z] at h_zq₀
                   simp [h_qr, h_zq₀, h_q'r']
-                  have h_qₚrₚ := Eq_Sub.of.EqAdd.left h_qₚrₚ
-                  rw [SubAdd.eq.AddSub.of.Ge] at h_qₚrₚ
+                  have h_qₚrₚ : (r : ℕ) = (rₚ : ℕ) := by
+                    have hD : ((s.permute ⟨0, by grind⟩ d).drop (d + 1)).prod = (s.drop (d + 1)).prod := by
+                      rw [h_drop d]
+                    have hmul :
+                        (↑r' * (((s.permute ⟨0, by grind⟩ d).take (d + 1)).drop d).prod + ↑q') *
+                            ((s.permute ⟨0, by grind⟩ d).drop (d + 1)).prod
+                          = ↑qₚ * (s.drop (d + 1)).prod := by
+                      rw [h_qₚ_div, hD]
+                    rw [hmul] at h_qₚrₚ
+                    exact Nat.add_left_cancel h_qₚrₚ
                   ·
                     simp [h_qₚrₚ]
                     simp [EqMin.of.Lt h_lt_add_1]
-                    simp [Add_Add.eq.AddAdd, h_drop]
-                    simp [h_qₚ_div]
+                    simp [h_drop]
                     left
                     rw [ProdDropTakePermute.eq.Get_0.of.GtLength (by omega)] at h_qₚ_div
                     simp [h_qₜ_div, h_rₜ_mod, h_qₚ_div]
@@ -136,8 +145,6 @@ private lemma main
                     left
                     rw [TakeTake.eq.Take.of.Ge (by omega)]
                     rw [TakePermute.eq.TailTake.of.GtLength (by omega)]
-                  ·
-                    simp [h_qₚ_div, h_drop]
                 ·
                   simp [Rotate.eq.AppendDrop__Take]
               ·

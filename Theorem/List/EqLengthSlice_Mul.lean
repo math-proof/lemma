@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Int.EqToNat
+public import Lemma.Int.EqToNat
 public import Theorem.Nat.CoeMul.eq.MulCoeS
 public import Theorem.Nat.EqAdd_Mul_DivSub1Sign_2
 public import Theorem.Rat.EqToNatCeilDivSubMul.of.Lt

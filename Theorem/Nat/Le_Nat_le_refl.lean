@@ -3,11 +3,13 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2.Part2
+public import Theorem.Nat.Eq_Add0
 
 public section
 
 open Chapter2 hiding Nat
 open Chapter2.Nat
+open Nat
 
 
 /--
@@ -19,8 +21,8 @@ private theorem main
 -- imply
   a ≤ a :=
 -- proof
-  a.ge_refl
+  ⟨0, (Eq_Add0 (n := a)).symm⟩
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

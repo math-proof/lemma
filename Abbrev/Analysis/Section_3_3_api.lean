@@ -1,7 +1,7 @@
 module
 public import Abbrev.Analysis.Section_3_3_fn
 public import Abbrev.Analysis.Section_3_3_inv
-public import Theorem.Set.EqToFn
+public import Lemma.Set.EqToFn
 public import Theorem.Set.EqIffP
 public import Theorem.Set.EqGetMkFn
 public import Theorem.Nat.P333a.Unique

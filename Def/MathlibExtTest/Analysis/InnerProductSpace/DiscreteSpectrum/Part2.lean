@@ -1,7 +1,7 @@
 module
 public import Theorem.Analysis.InnerProductSpace.DiscreteSpectrum.Part4
 public import Theorem.Matrix.FiniteSublevelSet
-public import Theorem.Matrix.Eq.of.All_Eq
+public import Lemma.Matrix.Eq.of.All_Eq
 public import Theorem.Matrix.In_SublevelFinset.is.Lt
 public import Theorem.Matrix.RieszMean0.eq.CountingFunction
 public import Theorem.MathlibExtTest.Analysis.InnerProductSpace.DiscreteSpectrum

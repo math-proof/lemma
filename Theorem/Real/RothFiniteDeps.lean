@@ -12,7 +12,7 @@ public import Theorem.Real.Any_Ge_2AndAll_Le2Rpow.of.Gt_0
 public import Theorem.Real.Any_Lt_Den.of.Infinite.Subset_SetOfLtAbsSub_Div1RpowDen.Gt_0
 public import Theorem.Real.MulPowS.le.RpowMulMulAdd_Mul.of.Le_MulMul.Le_RpowMul.Le_Rpow.Ge_0.Ge
 public import Theorem.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
-public import Theorem.Real.RothCoordinateBase.Gt_0
+public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Theorem.Real.RpowMul.le.RpowMul.of.LePow_Pow.Ge_0
 
 public section

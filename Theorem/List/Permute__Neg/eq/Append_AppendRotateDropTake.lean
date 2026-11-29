@@ -9,7 +9,7 @@ public import Theorem.List.TakeDrop.eq.Slice
 public import Theorem.Nat.EqSub.of.EqAdd
 public import Theorem.Fin.Eq_Fin.of.EqVal
 public import Theorem.Nat.Ge_1
-public import Theorem.Nat.Gt_0
+public import Lemma.Nat.Gt_0
 public import Theorem.Nat.LeAdd_1
 public import Theorem.Nat.NotLe.is.Gt
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge

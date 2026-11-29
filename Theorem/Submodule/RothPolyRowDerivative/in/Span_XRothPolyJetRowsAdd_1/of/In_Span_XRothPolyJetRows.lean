@@ -52,7 +52,7 @@ public import Theorem.Fin.LeNatDegreeRothLastEquiv
 public import Theorem.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
 public import Theorem.Fin.RothMvVanishesBelow
 public import Theorem.Submodule.RothPolyWronskianRow.in.Span_XRothPolyJetRows1
-public import Theorem.Real.RothCoordinateBase.Gt_0
+public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Theorem.Fin.RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox
 public import Theorem.Fin.MapRothHasseDet.eq.RothHasseDet_Map
 public import Theorem.Polynomial.RothPolyL1_RothPowerCoordAdd_1.le.MulAddRothPolyL1'1RothPolyL1_RothPowerCoord
@@ -83,7 +83,7 @@ public import Theorem.Polynomial.NatAbsCoeff.le.RothPolyL1
 public import Theorem.Fin.Nonempty_RothIntegralFactorData.of.RothDeterminantData
 public import Theorem.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
 public import Theorem.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
-public import Theorem.MvPolynomial.RothMvL1_Monomial.eq.NatAbs.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvL1_Monomial.eq.NatAbs.of.RothMvIndex
 public import Theorem.MvPolynomial.Eval_LastCases.eq.Eval_Map_EvalRothLastEquiv
 public import Theorem.MvPolynomial.DerivativeRothKronecker.eq.Sum_MulMulCPowPowXSubPow1RothKronecker_Pderiv
 public import Theorem.Submodule.RothPolyWronskianDerivativeRow.in.Span_XRothPolyJetRowsAdd_1

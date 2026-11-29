@@ -9,8 +9,8 @@ public section
 open List
 
 
-@[comm]
-public theorem List.EqPermute
+@[path, comm]
+private theorem main
   {s : List α}
 -- given
   (i : Fin s.length) :
