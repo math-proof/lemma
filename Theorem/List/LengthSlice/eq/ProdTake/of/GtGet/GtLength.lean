@@ -1,7 +1,7 @@
 module
 
-public import Theorem.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
-public import Theorem.List.ProdTake.eq.MulProdTake.of.GtLength
+public import Lemma.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
+public import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
 
 public section
 

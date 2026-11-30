@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compile } from '../js/parser/lean.js';
 import { getMysqlPool } from './lean/fetchLemmaMysql.mjs';
-import { get_lake_path, get_lean_env, spawnLakeLean } from './lean/echo2vue.mjs';
+import { get_lake_path, get_lean_env, readEchoEvents, spawnLakeLean } from './lean/echo2vue.mjs';
 import { REPO_ROOT, leanPathToModule, moduleToLeanPath } from './lean/modulePath.mjs';
 import { fingerprintFormat, fingerprintSignature, parseFingerprint } from './leanInvertedIndex.mjs';
 import { structToFingerprint } from './lean/structToFingerprint.mjs';
@@ -48,21 +48,6 @@ function instrument(source) {
     throw Object.assign(new Error('Expected an automatically generated goal Echo after intros'), { probe: true });
   }
   return { source: generated.join('\n'), echoLine: proof + 3 };
-}
-
-function readEcho(output, line) {
-  for (const text of output.split(/\r?\n/)) {
-    const payload = text.replace(/^.*?\.lean:\d+:\d+: info: /, '');
-    if (!payload.startsWith('{')) continue;
-    let message;
-    try {
-      message = JSON.parse(payload);
-    } catch {
-      continue;
-    }
-    if (typeof message?.[line] === 'string') return message;
-  }
-  throw Object.assign(new Error('No Echo message found at scratch line ' + line), { probe: true });
 }
 
 /** Build the Echo tactic once per process; every probe needs it. */
@@ -113,12 +98,13 @@ export async function probeLemma(input, { pool, lean } = {}) {
   try {
     const scratch = path.join(dir, 'Probe.lean');
     await fs.writeFile(scratch, probe.source);
-    const result = await spawnLakeLean(lake, ['env', 'lean', scratch], { cwd, env });
+    const result = await spawnLakeLean(lake, ['env', 'lean', scratch], { cwd, env: { ...env, LEAN_ECHO_JSON_DIR: dir } });
     if (result.error) throw result.error;
     if (result.status !== 0) {
       throw Object.assign(new Error((result.stdout + result.stderr).trim() || 'Lean compilation failed'), { probe: true });
     }
-    const echo = readEcho(result.stdout + '\n' + result.stderr, probe.echoLine);
+    const echo = readEchoEvents(dir, scratch).find(event => typeof event?.[probe.echoLine] === 'string');
+    if (!echo) throw Object.assign(new Error('No Echo message found at scratch line ' + probe.echoLine), { probe: true });
     if (echo.struct == null) {
       throw Object.assign(new Error('Echo returned LaTeX only. The structural payload is missing.'), { probe: true });
     }

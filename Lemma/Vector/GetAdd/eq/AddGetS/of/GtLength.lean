@@ -16,6 +16,17 @@ private lemma main
   have := GetAdd.eq.AddGetS a b i'
   simp_all
 
+@[path]
+private lemma Fun
+  [Add α]
+  {i : Fin n}
+-- given
+  (a b : Fin n → α) :
+-- imply
+  (a + b)[i] = a[i] + b[i] := by
+-- proof
+  rfl
+
 
 -- created on 2025-07-20
--- updated on 2026-11-20
+-- updated on 2026-11-29

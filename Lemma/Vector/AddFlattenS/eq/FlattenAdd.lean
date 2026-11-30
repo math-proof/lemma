@@ -1,4 +1,4 @@
-import Theorem.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Vector.GetVal.eq.Get.of.Lt
 import Lemma.Vector.GetAdd.eq.AddGetS.of.GtLength

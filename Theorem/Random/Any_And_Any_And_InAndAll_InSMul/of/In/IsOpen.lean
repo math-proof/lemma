@@ -1,8 +1,8 @@
 module
 
-public import Theorem.Random.Any_And.of.In.IsOpen
-public import Theorem.Random.Any_And_Any_And_InToRealMapMeasureAndAll_LtToNNRealIntegral_ENNReal.of.Gt_0
-public import Theorem.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.Any_And.of.In.IsOpen
+public import Lemma.Random.Any_And_Any_And_InToRealMapMeasureAndAll_LtToNNRealIntegral_ENNReal.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Topology.MetricSpace.Polish
 

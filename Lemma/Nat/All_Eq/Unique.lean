@@ -1,25 +1,23 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_2_1
-import Theorem.Nat.EqRecurseNat0
-import Theorem.Nat.EqRecurse
-import Lemma.Nat.EqAndAll_Eq.is.Eq_Recurse
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Abbrev.Analysis.Section_2_1
+public import Lemma.Nat.EqRecurseNat0
+public import Lemma.Nat.EqRecurse
+public import Lemma.Nat.EqAndAll_Eq.is.Eq_Recurse
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat
+public section
 
 
-/--
-[Nat.recurse_uniq](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
--/
 @[path]
 private lemma main
   {f: Chapter2.Nat → Chapter2.Nat → Chapter2.Nat}
   {c: Chapter2.Nat} :
 -- imply
-  ∃! (a: Chapter2.Nat → Chapter2.Nat), a 0 = c ∧ ∀ n, a (n++) = f n (a n) :=
+  ∃! (a: Chapter2.Nat → Chapter2.Nat), a 0 = c ∧ ∀ n, a (n++) = f n (a n) := by
 -- proof
-  by
     apply ExistsUnique.intro (recurse f c)
     ·
       constructor
@@ -30,4 +28,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

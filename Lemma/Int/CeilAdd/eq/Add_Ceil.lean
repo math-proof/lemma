@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.Add
-public import Theorem.Int.CeilAdd.eq.AddCeil
+public import Lemma.Int.CeilAdd.eq.AddCeil
 open Nat Int
 public section
 

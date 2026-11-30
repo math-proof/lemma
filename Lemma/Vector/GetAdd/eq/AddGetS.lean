@@ -2,6 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Vector.Basic
 public import Instance.Data.Vector.Basic.Arithmetic
+public import Instance.Data.Fin.Fun
 public section
 
 
@@ -23,6 +24,17 @@ private lemma main
     simp [HAdd.hAdd]
   simp [Add.add]
   simp [GetElem.getElem]
+
+@[path, Fun]
+private lemma Fun
+  [Add α]
+-- given
+  (a b : Fin n → α)
+  (i : Fin n) :
+-- imply
+  (a + b)[i] = a[i] + b[i] := by
+-- proof
+  rfl
 
 
 -- created on 2025-07-14

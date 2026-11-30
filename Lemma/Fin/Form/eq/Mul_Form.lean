@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Valuation.MaximalLattice
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Valuation.MaximalLattice
 open DVRContext DVRContext.AnisotropicQuadSpace
+public section
 
 
 /--
@@ -346,6 +348,5 @@ private lemma unique_maximal_oValued_lattice
     fun _ hΛ => oValued_subset_integralCarrier hΛ⟩
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-11-30

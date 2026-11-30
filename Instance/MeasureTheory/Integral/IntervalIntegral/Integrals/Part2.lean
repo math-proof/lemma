@@ -7,7 +7,7 @@ public import Mathlib.Data.Vector.Basic
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Lemma.Vector.Zero.eq.Replicate
-public import Theorem.Tensor.Eq.is.EqDataS
+public import Lemma.Tensor.Eq.is.EqDataS
 public import Instance.Data.Tensor.Tensor
 public import Def.MeasureTheory.Integral.IntervalIntegral.Integrals.Part2
 @[expose] public section

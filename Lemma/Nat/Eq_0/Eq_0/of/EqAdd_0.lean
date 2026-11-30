@@ -1,12 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.IsPos.is.Ne_0
-import Lemma.Nat.IsPosAdd.of.IsPos
-import Lemma.Nat.Add.of.IsPos
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.IsPos.is.Ne_0
+public import Lemma.Nat.IsPosAdd.of.IsPos
+public import Lemma.Nat.Add.of.IsPos
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -18,9 +18,8 @@ private lemma main
 -- given
   (hab: a + b = 0) :
 -- imply
-  a = 0 ∧ b = 0 :=
+  a = 0 ∧ b = 0 := by
 -- proof
-  by
     by_contra h
     simp only [not_and_or, ← ne_eq] at h
     obtain ha | hb := h
@@ -34,4 +33,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

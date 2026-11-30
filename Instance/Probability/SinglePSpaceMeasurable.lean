@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Random.SinglePSpace.of.Measurable
-public import Theorem.Random.SinglePSpace.of.Measurable.Measurable
+public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
 
 @[expose] public section
 

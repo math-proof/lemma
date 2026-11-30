@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
 open GeometricAlgebra GeometricAlgebra.Flag
+public section
 
 
 /--
@@ -539,4 +541,4 @@ private lemma unique_decomp_linear_proof_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-11-30

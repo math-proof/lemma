@@ -1,14 +1,17 @@
-import Lemma.List.EqTake.of.LeLength
-import Lemma.List.LengthSet.eq.Length
-import Theorem.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
-import Lemma.List.TakeAppend.eq.Append_Take.of.LeLength
-import Lemma.List.TakeCons.eq.Cons_Take.of.Gt_0
-import Lemma.List.TakeDrop.eq.DropTake
-import Lemma.List.TakeTake.eq.Take.of.Ge
-import Lemma.Nat.EqAdd_Sub.of.Ge
-import Lemma.Nat.EqMin.of.Le
-import Lemma.Nat.Sub_Add.eq.SubSub
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.EqTake.of.LeLength
+public import Lemma.List.LengthSet.eq.Length
+public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.TakeAppend.eq.Append_Take.of.LeLength
+public import Lemma.List.TakeCons.eq.Cons_Take.of.Gt_0
+public import Lemma.List.TakeDrop.eq.DropTake
+public import Lemma.List.TakeTake.eq.Take.of.Ge
+public import Lemma.Nat.EqAdd_Sub.of.Ge
+public import Lemma.Nat.EqMin.of.Le
+public import Theorem.Nat.Sub_Add.eq.SubSub
 open List Nat
+public section
 
 
 @[path]
@@ -46,3 +49,4 @@ private lemma main
 
 
 -- created on 2025-11-18
+-- updated on 2026-11-29

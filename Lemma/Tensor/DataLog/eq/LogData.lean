@@ -1,4 +1,4 @@
-import Theorem.Data.Tensor.Functions
+import Instance.Data.Tensor.Log
 
 
 @[path]
@@ -6,6 +6,16 @@ private lemma main
   [Log α]
 -- given
   (X : Tensor α s) :
+-- imply
+  (Log.log X).data = Log.log X.data :=
+-- proof
+  rfl
+
+@[path]
+private lemma ndarray
+  [Log α]
+-- given
+  (X : NDArray α s) :
 -- imply
   (Log.log X).data = Log.log X.data :=
 -- proof

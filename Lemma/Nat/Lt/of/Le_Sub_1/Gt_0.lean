@@ -1,4 +1,7 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Lean.Meta.Expr
+public section
 
 
 @[path, comm 2]
@@ -14,3 +17,4 @@ private lemma main
 
 
 -- created on 2025-05-07
+-- updated on 2026-11-29

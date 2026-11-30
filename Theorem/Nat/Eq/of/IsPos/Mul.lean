@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Lemma.Nat.Mul.gt.Mul.of.IsPos.Gt
-public import Theorem.Nat.GtIffLt
+public import Lemma.Nat.GtIffLt
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat

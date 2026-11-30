@@ -1,14 +1,14 @@
-import Theorem.Tensor.Length.eq.Get_0.of.GtLength_0
-import Theorem.Tensor.Length.eq.Get_0.of.Ne_Nil
-open Tensor
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.Tensor.Defs
+public import Def.Data.Tensor.Defs.Part4
+public import Lemma.Tensor.Length.eq.Get_0.of.Ne_Nil
+public import Theorem.List.Ne_Nil.is.GtLength_0
+open Tensor List
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Tensor.Length.eq.Get_0.of.GtLength_0)
-- [comm](?lemma=Tensor.Length.eq.Get_0.of.GtLength_0)
--/
-@[comm]
+@[path, comm]
 private lemma main
 -- given
   (h : s.length > 0)
@@ -16,8 +16,9 @@ private lemma main
 -- imply
   X.length = s[0] := by
 -- proof
-  simp [Length.eq.Get_0.of.Ne_Nil (List.length_pos_iff.mp h)]
+  rw [Length.eq.Get_0.of.Ne_Nil ((List.Ne_Nil.is.GtLength_0 s).mpr h)]
+  dsimp only [GetElem.getElem]
 
 
 -- created on 2025-06-14
--- updated on 2026-11-20
+-- updated on 2026-11-29

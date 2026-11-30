@@ -11,3 +11,6 @@ open Tensor
 instance [Cos α] : Cos (Tensor α s) where
   cos := Tensor.cos
 
+instance [Cos α] : Cos (NDArray α s) where
+  cos := NDArray.cos
+

@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Bool.HEq.of.All_HEq.Eq
+public import Lemma.Bool.HEq.of.All_HEq.Eq
 
 public section
 

@@ -15,6 +15,18 @@ private lemma main
   apply Eq.of.FlattenMap.Length (by simp)
   apply congrArg Subtype.val h
 
+@[path]
+private lemma Fun
+  {a b : Fin m → Fin n → α}
+-- given
+  (h : a.flatten = b.flatten) :
+-- imply
+  a = b := by
+-- proof
+  funext i j
+  have := congrFun h (finProdFinEquiv (i, j))
+  simpa [Function.flatten] using this
+
 
 -- created on 2025-05-11
--- updated on 2026-11-20
+-- updated on 2026-11-29

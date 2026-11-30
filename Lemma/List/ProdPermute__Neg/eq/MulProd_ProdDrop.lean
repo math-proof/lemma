@@ -1,10 +1,15 @@
-import Lemma.List.Permute__Neg.eq.Append_AppendRotateDropTake
-import Lemma.Nat.EqMin.of.Lt
-import Lemma.Nat.LtAdd.of.Lt_Sub
-import Lemma.List.ProdAppend.eq.MulProdS
-import Lemma.Nat.MinAddS.eq.AddMin
-import Lemma.Nat.Val.lt.Sub_1.of.Val.ne.Sub_1
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.Permute__Neg.eq.Append_AppendRotateDropTake
+public import Lemma.Nat.EqMin.of.Lt
+public import Theorem.Nat.LtAdd.of.Lt_Sub
+public import Theorem.List.ProdAppend.eq.MulProdS
+public import Lemma.Nat.MinAddS.eq.AddMin
+public import Lemma.Nat.Val.lt.Sub_1.of.Val.ne.Sub_1
+public import Lemma.Bool.UFn.of.Eq
+public import Theorem.List.AppendAppend.eq.Append_Append
 open List Bool Nat Int
+public section
 
 
 @[path]
@@ -25,3 +30,4 @@ private lemma main
 
 
 -- created on 2025-07-14
+-- updated on 2026-11-29

@@ -1,10 +1,14 @@
-import Lemma.Nat.LtAddS.is.Lt
-import Lemma.List.Eq.of.GetElemRange.eq.Some
-import Lemma.List.GetElemEnumerate.eq.Some.of.GtLength
-import Lemma.Nat.EqMod.of.Lt
-import Lemma.Fin.Eq.of.Val
-import Lemma.Nat.EqCast_1'1
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Theorem.Nat.LtAddS.is.Lt
+public import Lemma.List.Eq.of.GetElemRange.eq.Some
+public import Lemma.List.GetElemEnumerate.eq.Some.of.GtLength
+public import Lemma.Nat.EqMod.of.Lt
+public import Lemma.Fin.Eq.of.Val
+public import Lemma.Nat.EqCast_1'1
 open List Nat Fin Set
+public section
 
 
 @[path]
@@ -13,7 +17,7 @@ private lemma main
   {f : Fin (tail.length + 1) × α → β}
   {g : Fin tail.length × α → β}
 -- given
-  (h : ∀ (i : Fin tail.length) (a : α), f ⟨⟨i + 1, by apply LtAddS.of.Lt; simp_all⟩, a⟩ = g ⟨i, a⟩)
+  (h : ∀ (i : Fin tail.length) (a : α), f ⟨⟨i + 1, by exact Nat.add_lt_add_right i.isLt 1⟩, a⟩ = g ⟨i, a⟩)
   (head : α) :
 -- imply
   (head :: tail).enumerate.map f = f ⟨0, head⟩ :: tail.enumerate.map g := by
@@ -94,4 +98,4 @@ private lemma main
 
 
 -- created on 2025-06-02
--- updated on 2025-06-08
+-- updated on 2026-11-29

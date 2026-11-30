@@ -1,5 +1,5 @@
 module
-public import Theorem.Hyperreal.EqSt_0.of.Infinitesimal
+public import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
 open Hyperreal ArchimedeanClass
 public section
 

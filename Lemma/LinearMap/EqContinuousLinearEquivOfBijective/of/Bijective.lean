@@ -1,8 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.Admissible.Part3
-import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
+public import Theorem.v1.Atlas.LieGroups.code.SmoothVectorsProps
 open scoped ComplexOrder Manifold
+public section
 
 
 private lemma continuousLinearEquivOfBijective_apply
@@ -289,4 +291,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

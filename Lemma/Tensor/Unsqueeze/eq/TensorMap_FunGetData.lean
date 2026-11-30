@@ -1,5 +1,5 @@
 import Lemma.Tensor.DataUnsqueeze.eq.Map_FunGetData
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 open List Tensor
 
 

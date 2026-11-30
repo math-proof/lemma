@@ -1,4 +1,4 @@
-import Theorem.Nat.LeMulS.of.Le.Ge_0
+import Lemma.Nat.LeMulS.of.Le.Ge_0
 import Lemma.Int.GeNeg_0.of.Le_0
 import Lemma.Int.Mul_Neg.eq.NegMul
 import Lemma.Int.Le.of.GeNegS

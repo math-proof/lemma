@@ -1,7 +1,7 @@
 module
 
 public import Def.Data.Vector.Basic
-public import Theorem.Nat.EqAddMulDiv
+public import Lemma.Nat.EqAddMulDiv
 
 @[expose] public section
 open Nat Lean

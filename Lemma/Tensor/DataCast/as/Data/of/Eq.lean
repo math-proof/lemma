@@ -2,6 +2,12 @@ import Theorem.Logic.SEq
 import Def.Data.Tensor.Defs.Part4
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.DataCast.as.Data.of.Eq)
+- [comm 1](?lemma=Tensor.DataCast.as.Data.of.Eq)
+- [cast](?lemma=Tensor.DataCast.as.Data.of.Eq)
+-/
 @[path, comm 1, cast]
 private lemma main
 -- given
@@ -12,5 +18,17 @@ private lemma main
 -- proof
   aesop
 
+@[path, comm 1, cast]
+private lemma ndarray
+-- given
+  (h : s = s')
+  (X : NDArray α s) :
+-- imply
+  (cast (congrArg (NDArray α) h) X).data ≃ X.data := by
+-- proof
+  cases h
+  exact SEq.rfl _
+
 
 -- created on 2025-07-24
+-- updated on 2026-11-29

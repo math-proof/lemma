@@ -1,5 +1,8 @@
-import Lemma.Int.Sign.eq.Neg1.of.Lt_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Int.Sign.eq.Neg1.of.Lt_0
 open Int
+public section
 
 
 @[path]
@@ -16,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-06-26
+-- updated on 2026-11-29

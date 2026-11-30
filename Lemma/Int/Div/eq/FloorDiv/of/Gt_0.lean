@@ -1,5 +1,5 @@
 import Lemma.Int.Div.lt.One.of.Gt_0
-import Theorem.Int.EqFloor.is.Le.Lt
+import Lemma.Int.EqFloor.is.Le.Lt
 import Lemma.Int.GeDivS.of.Gt_0
 open Int
 

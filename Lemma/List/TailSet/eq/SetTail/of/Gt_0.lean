@@ -1,4 +1,4 @@
-import Theorem.Nat.EqAddSub.of.Ge
+import Lemma.Nat.EqAddSub.of.Ge
 import Initialize.Tactic.Attr.Basic
 open Nat
 

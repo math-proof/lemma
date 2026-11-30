@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.List.DropTake.eq.ListGet.of.GtLength
+import Lemma.List.DropTake.eq.ListGet.of.GtLength
 open List
 
 

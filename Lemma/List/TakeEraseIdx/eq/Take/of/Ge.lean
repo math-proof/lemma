@@ -1,6 +1,9 @@
-import Lemma.List.EqEraseIdx.of.LeLength
-import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 open List
+public section
 
 
 @[path]
@@ -22,4 +25,4 @@ private lemma main
 
 
 -- created on 2025-10-03
--- updated on 2025-11-04
+-- updated on 2026-11-29

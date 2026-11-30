@@ -1,6 +1,9 @@
-import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
-import Lemma.List.LengthMap.eq.Length
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
+public import Lemma.List.LengthMap.eq.Length
 open List
+public section
 
 
 @[path]
@@ -17,4 +20,4 @@ private lemma main
 
 
 -- created on 2025-06-29
--- updated on 2026-08-24
+-- updated on 2026-11-29

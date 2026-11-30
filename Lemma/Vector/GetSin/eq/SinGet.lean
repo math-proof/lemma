@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Trigonometric
 import Instance.Data.Vector.Functions
 
 
@@ -19,5 +20,17 @@ private lemma main
 -- proof
   simp [List.Vector.sin]
 
+@[path, Fun, comm, Fun.comm]
+private lemma Fun
+  [Sin α]
+-- given
+  (x : Fin n → α)
+  (i : Fin n) :
+-- imply
+  x.sin[i] = Sin.sin x[i] := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-02
+-- updated on 2026-11-29

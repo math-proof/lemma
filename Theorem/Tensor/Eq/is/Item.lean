@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Tensor.Item
-public import Theorem.Tensor.Eq.is.EqDataS
+public import Lemma.Tensor.Eq.is.EqDataS
 
 public section
 open Tensor

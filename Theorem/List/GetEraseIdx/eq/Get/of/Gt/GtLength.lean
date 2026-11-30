@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
+public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 
 public section
 

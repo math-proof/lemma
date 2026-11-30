@@ -1,13 +1,9 @@
-import Initialize.Tactic.Attr.Basic
-import Instance.Data.Fin.Fun
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Vector.Get.of.Eq)
-- [fin](?lemma=Vector.Get.of.Eq)
--/
-@[path, fin]
+@[path]
 private lemma main
   {a b : List.Vector α n}
 -- given
@@ -18,15 +14,14 @@ private lemma main
 -- proof
   rw [h]
 
-@[path, Fun]
-private lemma Fun
-  {a b : Fin n → α}
--- given
+
+
+public theorem Vector.Get.of.Eq.fin
+  {a b : List.Vector α n}
   (h : a = b)
-  (i : Fin n) :
--- imply
+  (i : ℕ)
+  (hi : i < n) :
   a[i] = b[i] := by
--- proof
   rw [h]
 
 

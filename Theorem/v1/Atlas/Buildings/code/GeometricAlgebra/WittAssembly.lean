@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
-public import Theorem.Fin.Eq.of.Ne_0.All_Eq
-public import Theorem.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceIso.IsNondegenerate'
+public import Lemma.Fin.Eq.of.Ne_0.All_Eq
+public import Lemma.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceIso.IsNondegenerate'
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittCancellationDirectSum.Part3
 set_option maxHeartbeats 800000
 

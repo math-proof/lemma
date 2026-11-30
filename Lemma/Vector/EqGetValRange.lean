@@ -14,5 +14,16 @@ private lemma main
   simp_all [GetVal.eq.Get.of.Lt]
   apply EqGetRange
 
+@[path]
+private lemma Fun
+  {n : ℕ}
+-- given
+  (i : Fin n) :
+-- imply
+  (Function.range n).val[i]'(by simp [Function.val]) = i := by
+-- proof
+  simp [Function.val, Function.range, List.getElem_ofFn]
+
 
 -- created on 2025-07-05
+-- updated on 2026-11-29

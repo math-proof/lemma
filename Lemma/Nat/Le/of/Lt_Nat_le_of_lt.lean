@@ -1,8 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-open Chapter2 hiding Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
 open Chapter2.Nat
+public section
 
 
 /--
@@ -20,4 +21,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

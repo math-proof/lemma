@@ -1,6 +1,10 @@
-import Def.Data.List.List.Basic
-import Lemma.List.SwapAppend.eq.Append_Swap
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.List.Basic
+public import Theorem.List.SwapAppend.eq.Append_Swap
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 open List Nat
+public section
 
 
 @[path]
@@ -20,3 +24,4 @@ private lemma main
 
 
 -- created on 2025-06-10
+-- updated on 2026-11-29

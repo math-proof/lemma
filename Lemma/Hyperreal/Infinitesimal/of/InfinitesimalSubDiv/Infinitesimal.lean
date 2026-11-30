@@ -1,10 +1,13 @@
-import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
-import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
-import Lemma.Hyperreal.Coe
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
+public import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+public import Lemma.Hyperreal.Coe
 open Hyperreal
+public section
 
 
-@[path, mt]
+@[path]
 private lemma main
   [NeZero (d : ℕ)]
   {a b : ℝ*}
@@ -27,3 +30,4 @@ private lemma main
 
 
 -- created on 2025-12-09
+-- updated on 2026-11-29

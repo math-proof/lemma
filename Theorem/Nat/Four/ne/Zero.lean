@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Abbrev.Analysis.Section_2_1
-public import Theorem.Nat.Ne0
+public import Lemma.Nat.Ne0
 
 public section
 

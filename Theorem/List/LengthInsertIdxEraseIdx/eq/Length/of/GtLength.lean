@@ -1,9 +1,9 @@
 module
 
-public import Theorem.List.LengthInsertIdx.eq.Add1Length.of.GeLength
+public import Lemma.List.LengthInsertIdx.eq.Add1Length.of.GeLength
 public import Theorem.Nat.Le_Sub_1.of.Lt
-public import Theorem.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
-public import Theorem.Nat.EqAdd_Sub.of.Ge
+public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.Ge_1.of.Gt
 
 public section

@@ -1,19 +1,19 @@
-import Def.Data.Tensor.Defs
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.Tensor.Defs
+public import Def.Data.Tensor.Defs.Part4
+public import Theorem.List.Ne_Nil.is.GtLength_0
+open List
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Tensor.Length.eq.Get_0.of.Ne_Nil)
-- [comm](?lemma=Tensor.Length.eq.Get_0.of.Ne_Nil)
--/
 @[path, comm]
 private lemma main
 -- given
   (h : s ≠ [])
   (X : Tensor α s) :
 -- imply
-  X.length = s.get ⟨0, List.length_pos_iff.mpr h⟩ := by
+  X.length = s.get ⟨0, GtLength_0.of.Ne_Nil h⟩ := by
 -- proof
   simp [Tensor.length]
   cases s
@@ -25,4 +25,4 @@ private lemma main
 
 
 -- created on 2025-10-10
--- updated on 2026-11-20
+-- updated on 2026-11-29

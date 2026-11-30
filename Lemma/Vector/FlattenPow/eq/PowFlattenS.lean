@@ -1,5 +1,5 @@
 import Lemma.Fin.Eq_Fin.of.EqVal
-import Theorem.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Vector.GetPow.eq.PowGetS
 open Vector Nat Fin

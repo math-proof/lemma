@@ -1,6 +1,9 @@
-import Lemma.List.LengthFlatten.eq.MulLength.of.All_EqLength
-import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthFlatten.eq.MulLength.of.All_EqLength
+public import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
 open List Nat
+public section
 
 
 @[path]
@@ -20,3 +23,4 @@ private lemma main
 
 
 -- created on 2025-06-28
+-- updated on 2026-11-29

@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.EReal.Basic
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
-public import Theorem.Real.Sum_Mul_LogDiv.ge.Zero.of.EqSum_1.All_Gt_0.EqSum_1.All_Ge_0
+public import Lemma.Real.Sum_Mul_LogDiv.ge.Zero.of.EqSum_1.All_Gt_0.EqSum_1.All_Ge_0
 
 public section
 

@@ -2,8 +2,8 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
-public import Theorem.List.ProdCons.eq.Mul_Prod
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.ProdCons.eq.Mul_Prod
 
 public section
 

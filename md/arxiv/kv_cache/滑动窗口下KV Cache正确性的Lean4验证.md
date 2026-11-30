@@ -232,7 +232,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 **步骤 3：识别前缀块。** 块 \([i<n]f(i)\) 由 \(n\) 处假设 (1) 与引理 3.4 等于 \(Z(n)\)；需证 \(K_{:n+1}\) 与 \(K_{:n}\) 在 \(n\) 以下窗口切片一致。
 
-**步骤 4：识别最后一行。** 单块 \([f(n)]\) 为 \(Q(n)\) 对 \(K_{:n+1}[(n+1-\ell):(n+1)]\simeq K_w\mathbin{+\mkern-4mu+}[K(n)]\)（\(V\) 同理）的 attention。拼接行块的转置在 shape cast 下为转置的拼接（[`Tensor.TAppend.as.AppendTS`](?lemma=Tensor.TAppend.as.AppendTS)）。与 softmax–scale–matmul 合成得 \(\operatorname{row}\)，即 (2)。
+**步骤 4：识别最后一行。** 单块 \([f(n)]\) 为 \(Q(n)\) 对 \(K_{:n+1}[(n+1-\ell):(n+1)]\simeq K_w\mathbin{+\mkern-4mu+}[K(n)]\)（\(V\) 同理）的 attention。拼接行块的转置在 shape cast 下为转置的拼接（[`Matrix.TVstack.eq.Hstack_T`](?lemma=Matrix.TVstack.eq.Hstack_T)）。与 softmax–scale–matmul 合成得 \(\operatorname{row}\)，即 (2)。
 
 # 6 形式化工件
 
@@ -253,7 +253,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
     - [Dot_Get](?lemma=Tensor.GetDot_TGetSlice.as.Dot_Get) — `Tensor.GetDot_TGetSlice.as.Dot_Get`
     - [DivGetSliceGet](?lemma=Tensor.GetSliceGetDiv.eq.DivGetSliceGet) — `Tensor.GetSliceGetDiv.eq.DivGetSliceGet`
   - [SEqAppendS](?lemma=Tensor.SEqAppendS.of.SEq.SEq) — `Tensor.SEqAppendS.of.SEq.SEq`
-  - [AppendTS](?lemma=Tensor.TAppend.as.AppendTS) — `Tensor.TAppend.as.AppendTS`
+  - [Hstack_T](?lemma=Matrix.TVstack.eq.Hstack_T) — `Matrix.TVstack.eq.Hstack_T`
 
 # 7 讨论与局限
 

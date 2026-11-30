@@ -1,4 +1,4 @@
-import Theorem.List.DropAppend.eq.AppendDrop.of.GeLength
+import Lemma.List.DropAppend.eq.AppendDrop.of.GeLength
 import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
 open List
 

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Hyperreal.Infinitesimal.is.All_LtAbs
+public import Lemma.Hyperreal.Infinitesimal.is.All_LtAbs
 open Hyperreal
 public section
 

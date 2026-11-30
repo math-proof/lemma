@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.InsertIdxAppend.eq.Append_InsertIdx
-public import Theorem.Nat.EqAdd_Sub.of.Ge
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 
 public section
 

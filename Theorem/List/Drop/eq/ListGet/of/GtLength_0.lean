@@ -1,7 +1,7 @@
 module
 
 public import Def.Data.List.List.Basic
-public import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 public import Lemma.List.Drop.eq.Nil
 
 public section

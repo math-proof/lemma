@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.List.Drop.eq.ListGet.of.GeLength_1
+public import Lemma.List.Drop.eq.ListGet.of.GeLength_1
 public import Lemma.List.Cons.is.Eq.Eq
 
 public section

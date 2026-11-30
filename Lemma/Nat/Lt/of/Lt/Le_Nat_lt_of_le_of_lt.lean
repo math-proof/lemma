@@ -1,10 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.Add.of.IsPos
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.Add.of.IsPos
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -17,9 +17,8 @@ private lemma main
   (hab: a ≤ b)
   (hbc: b < c) :
 -- imply
-  a < c :=
+  a < c := by
 -- proof
-  by
     rw [lt_iff_add_pos] at *
     choose d hd using hab
     choose e he1 he2 using hbc
@@ -30,4 +29,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

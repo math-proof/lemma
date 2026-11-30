@@ -1,12 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.All.of.All_Nat_induction
-import Lemma.Nat.Eq_Add0
-import Lemma.Nat.AddEqAdd
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.Eq_Add0
+public import Lemma.Nat.AddEqAdd
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -18,9 +18,8 @@ private lemma main
 -- given
   (ha: a.IsPos) :
 -- imply
-  (a + b).IsPos :=
+  (a + b).IsPos := by
 -- proof
-  by
     revert b
     apply All.of.All_Nat_induction
     · rwa [Eq_Add0]
@@ -31,4 +30,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

@@ -1,5 +1,8 @@
-import Lemma.Nat.AddMul.le.Mul.of.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.AddMul.le.Mul.of.Lt
 open Nat
+public section
 
 
 @[path]
@@ -14,4 +17,4 @@ private lemma main
 
 
 -- created on 2025-05-06
--- updated on 2025-05-31
+-- updated on 2026-11-29

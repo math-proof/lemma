@@ -1,6 +1,6 @@
 import Lemma.Tensor.DataMul.eq.MulData
 import Lemma.Tensor.DataSub.eq.SubDataS
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Vector
 
 

@@ -16,5 +16,19 @@ private lemma main
 -- proof
   SEqBFnS.of.SEq.SEq h_a h_b (· * ·)
 
+@[path]
+private lemma Fun
+  [Mul α]
+  {a b : Fin n → α}
+  {a' b' : Fin n' → α}
+-- given
+  (h_a : a ≃ a')
+  (h_b : b ≃ b') :
+-- imply
+  a * b ≃ a' * b' :=
+-- proof
+  SEqBFnS.of.SEq.SEq h_a h_b (· * ·)
+
 
 -- created on 2026-07-11
+-- updated on 2026-11-29

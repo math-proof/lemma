@@ -1,7 +1,7 @@
 module
 
-public import Theorem.Nat.EqAddSub.of.Ge
-public import Theorem.Nat.Gt.of.Ge.Gt
+public import Lemma.Nat.EqAddSub.of.Ge
+public import Lemma.Nat.Gt.of.Ge.Gt
 
 open Nat
 

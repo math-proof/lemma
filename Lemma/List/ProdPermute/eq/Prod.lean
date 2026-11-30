@@ -1,5 +1,5 @@
 import Lemma.List.Append_DropTake.eq.Take.of.Ge
-import Theorem.List.ProdPermute.eq.MulProd_ProdAppend
+import Lemma.List.ProdPermute.eq.MulProd_ProdAppend
 import Lemma.List.ProdPermute__Neg.eq.MulProd_ProdAppend
 import Lemma.List.ProdRotate.eq.Prod
 open Int List

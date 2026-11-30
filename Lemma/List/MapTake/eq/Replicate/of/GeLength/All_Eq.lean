@@ -1,5 +1,8 @@
-import Lemma.List.Eq_Replicate.is.EqLength.All_Eq
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.Eq_Replicate.is.EqLength.All_Eq
 open List
+public section
 
 
 @[path]
@@ -24,4 +27,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2025-08-02
+-- updated on 2026-11-29

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Matrix.Any_EqComapAsIdealAsIdeal
+public import Lemma.Matrix.Any_EqComapAsIdealAsIdeal
 public import Def.NumberField_PlaceAbove
 
 public section

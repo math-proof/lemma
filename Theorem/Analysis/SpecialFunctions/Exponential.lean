@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Hyperreal.UFn.of.All_UFn
+public import Lemma.Hyperreal.UFn.of.All_UFn
 public import Lemma.Int.Abs.eq.Max_Neg
 public import Def.Analysis.SpecialFunctions.Exponential
 public section

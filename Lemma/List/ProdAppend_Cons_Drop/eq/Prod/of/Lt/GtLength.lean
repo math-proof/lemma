@@ -1,10 +1,12 @@
-import Lemma.List.ProdAppend.eq.MulProdS
-import Lemma.Nat.MulMul
-import Lemma.List.ProdTake_Add_1.eq.MulProdTake.of.GtLength
-import Lemma.Nat.MulMul.eq.Mul_Mul
-import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
-import Lemma.List.ProdTake.eq.MulProdS.of.Ge
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.ProdAppend.eq.MulProdS
+public import Lemma.Nat.MulMul
+public import Lemma.List.ProdTake_Add_1.eq.MulProdTake.of.GtLength
+public import Theorem.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
+public import Lemma.List.ProdTake.eq.MulProdS.of.Ge
 open List Nat
+public section
 
 
 @[path]
@@ -20,15 +22,16 @@ private lemma main
 -- proof
   repeat rw [ProdAppend.eq.MulProdS]
   repeat rw [ProdCons.eq.Mul_Prod]
-  rw [Mul_Mul.eq.MulMul]
+  rw [← mul_assoc]
   rw [MulMul.comm (c := s[i])]
   rw [← ProdTake_Add_1.eq.MulProdTake.of.GtLength (by linarith)]
-  rw [Mul_Mul.eq.MulMul]
+  rw [← mul_assoc]
   rw [MulMul.comm (b := s[j])]
-  rw [MulMul.eq.Mul_Mul]
+  rw [mul_assoc]
   rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength (by assumption)]
   rw [← ProdTake.eq.MulProdS.of.Ge (by assumption)]
   simp
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

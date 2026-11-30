@@ -1,21 +1,25 @@
-import Def.Data.List.List.Basic
-import Lemma.Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
-import Lemma.Nat.LtCoeS.is.Lt
-import Lemma.Nat.Le.of.Sub.eq.Zero
-import Lemma.Nat.LeSubS.of.Le
-import Lemma.Nat.AddMul.eq.MulAdd_1
-import Lemma.Nat.NotLt.is.Ge
-import Lemma.Nat.LeCoeS.is.Le
-import Lemma.Nat.EqSubAdd
-import Lemma.Int.SubSub
-import Lemma.Nat.SubSub
-import Lemma.Nat.CoeSub.eq.SubCoeS.of.Gt
-import Lemma.Nat.Gt.of.GtSub
-import Lemma.Rat.DivSub.eq.SubDivS
-import Lemma.Rat.CeilSub_1.eq.SubCeil_1
-import Lemma.Nat.LeSub.is.Le_Add
-import Lemma.Nat.CoeAdd.eq.AddCoeS
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.Data.List.List.Basic
+public import Lemma.Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
+public import Lemma.Nat.LtCoeS.is.Lt
+public import Lemma.Nat.Le.of.Sub.eq.Zero
+public import Lemma.Nat.LeSubS.of.Le
+public import Lemma.Nat.AddMul.eq.MulAdd_1
+public import Lemma.Nat.NotLt.is.Ge
+public import Lemma.Nat.LeCoeS.is.Le
+public import Theorem.Nat.EqSubAdd
+public import Theorem.Int.SubSub
+public import Lemma.Nat.SubSub
+public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Gt
+public import Lemma.Nat.Gt.of.GtSub
+public import Lemma.Rat.DivSub.eq.SubDivS
+public import Lemma.Rat.CeilSub_1.eq.SubCeil_1
+public import Lemma.Nat.LeSub.is.Le_Add
+public import Lemma.Nat.CoeAdd.eq.AddCoeS
 open Nat Int Rat Matrix
+public section
 
 
 @[path]
@@ -46,7 +50,7 @@ private lemma main
       rw [h_Eq]
       have h_Gt := Gt.of.GtSub h_start'
       rw [CoeSub.eq.SubCoeS.of.Gt h_Gt]
-      rw [@Int.SubSub.comm]
+      rw [Int.SubSub.Comm]
       rw [DivSub.eq.SubDivS]
       rw [Div.eq.One.of.Gt_0 (by simp [h_step])]
       rw [CeilSub_1.eq.SubCeil_1]
@@ -63,4 +67,4 @@ private lemma main
 
 
 -- created on 2025-05-04
--- updated on 2026-10-26
+-- updated on 2026-11-29

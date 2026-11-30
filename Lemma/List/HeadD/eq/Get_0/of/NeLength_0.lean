@@ -1,4 +1,7 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
 @[path]
@@ -18,4 +21,4 @@ private lemma main
 
 
 -- created on 2024-07-01
--- updated on 2026-10-26
+-- updated on 2026-11-29

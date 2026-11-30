@@ -1,7 +1,10 @@
-import Def.Data.List.Slice
-import Lemma.Int.InAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
-import Lemma.Int.EqToNat.of.Ge_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.Slice
+public import Lemma.Int.InAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
+public import Lemma.Int.EqToNat.of.Ge_0
 open Int
+public section
 
 
 @[path]
@@ -20,3 +23,4 @@ private lemma main
 
 
 -- created on 2025-06-26
+-- updated on 2026-11-29

@@ -1,11 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
-import Lemma.Nat.Ne_Nat_ne_of_lt
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.Le.of.Lt_Nat_le_of_lt
+public import Lemma.Nat.Ne_Nat_ne_of_lt
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -15,9 +15,8 @@ open Nat
 private lemma main
   {a b:Chapter2.Nat} :
 -- imply
-  a < b ∧ a > b → False :=
+  a < b ∧ a > b → False := by
 -- proof
-  by
     intro h
     have := (ge_antisymm (Le.of.Lt_Nat_le_of_lt h.1) (Le.of.Lt_Nat_le_of_lt h.2)).symm
     have := Ne_Nat_ne_of_lt h.1
@@ -25,4 +24,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

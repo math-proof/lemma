@@ -1,12 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.All.of.All_Nat_induction
-import Lemma.Nat.Eq0Add
-import Lemma.Nat.Eq_Add
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.Eq0Add
+public import Lemma.Nat.Eq_Add
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -16,9 +16,8 @@ open Nat
 private lemma main
   {n m:Chapter2.Nat} :
 -- imply
-  n + (m++) = (n + m)++ :=
+  n + (m++) = (n + m)++ := by
 -- proof
-  by
     revert n
     apply All.of.All_Nat_induction
     · rw [Eq0Add, Eq0Add]
@@ -28,4 +27,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_3_1.Part5
-import Lemma.Set.In_Set.is.Eq
-import Lemma.Set.In_Union.is.InOrIn
-open Chapter3.SetTheory.Set
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Set
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_3_1.Part5
+public import Lemma.Set.In_Set.is.Eq
+public import Lemma.Set.In_Union.is.InOrIn
+open Chapter3.SetTheory.Set Chapter3.SetTheory Set
+public section
 
 
 /--
@@ -14,14 +13,13 @@ open Set
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {x a b c:Object} :
 -- imply
-  x ∈ ({a,b,c}:Chapter3.Set) ↔ (x = a ∨ x = b ∨ x = c) :=
+  x ∈ ({a,b,c}:Chapter3.Set) ↔ (x = a ∨ x = b ∨ x = c) := by
 -- proof
-  by
     simp [Insert.insert, In_Union.is.InOrIn, In_Set.is.Eq]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

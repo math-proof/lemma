@@ -1,31 +1,33 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.Le_Sub.is.LeAdd.of.Le
+open Nat
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Nat.Le_Sub.of.LeAdd)
-- [comm 1](?lemma=Nat.Le_Sub.of.LeAdd)
--/
 @[path, comm 1]
 private lemma main
   {a b c : ℕ}
 -- given
   (h : a + b ≤ c) :
 -- imply
-  a ≤ c - b :=
+  a ≤ c - b := by
 -- proof
-  Nat.le_sub_of_add_le h
+  have : b ≤ c := by linarith
+  exact (Nat.Le_Sub.is.LeAdd.of.Le this a).mpr h
 
-@[path, comm 1]
-private lemma left
+
+@[comm 1]
+public theorem Nat.Le_Sub.of.LeAdd.left
   {a b c : ℕ}
 -- given
   (h : a + b ≤ c) :
 -- imply
-  b ≤ c - a :=
+  b ≤ c - a := by
 -- proof
-  Nat.le_sub_of_add_le' h
+  have : a ≤ c := by linarith
+  exact (Nat.Le_Sub.is.LeAdd.of.Le.left this b).mpr h
 
 
 -- created on 2025-08-02
--- updated on 2026-11-23
+-- updated on 2026-11-29

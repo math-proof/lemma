@@ -4,17 +4,17 @@ public import Abbrev.Analysis.Section_2_1
 public import Theorem.Nat.Zero.eq.One
 public import Theorem.Nat.One.eq.Two
 public import Theorem.Nat.Two.eq.Three
-public import Theorem.Nat.Ne0
+public import Lemma.Nat.Ne0
 public import Theorem.Nat.Four.ne.Zero
-public import Theorem.Nat.Eq.of.Eq_Nat_succ_cancel
-public import Theorem.Nat.Ne_Nat_succ_ne_succ
+public import Lemma.Nat.Eq.of.Eq_Nat_succ_cancel
+public import Lemma.Nat.Ne_Nat_succ_ne_succ
 public import Theorem.Nat.Six.ne.Two
 public import Theorem.Nat.Ne62
-public import Theorem.Nat.All.of.All_Nat_induction
-public import Theorem.Nat.EqRecurseNat0
-public import Theorem.Nat.EqRecurse
-public import Theorem.Nat.EqAndAll_Eq.is.Eq_Recurse
-public import Theorem.Nat.All_Eq.Unique
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.EqRecurseNat0
+public import Lemma.Nat.EqRecurse
+public import Lemma.Nat.EqAndAll_Eq.is.Eq_Recurse
+public import Lemma.Nat.All_Eq.Unique
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
-public import Theorem.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
+public import Lemma.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
 public import Theorem.Submodule.Any_And_All_Eq_GetToMonoidHomAndAll_In_Span.of.IsMaximalCompactSubgroup.IsSemisimpleLieGroupG
 public import Theorem.Int.All_Eq_0.of.EqCompositionLengthO_0.IsCategoryO
 public import Theorem.Int.ExtVanishesCategoryO1.of.IsCategoryO.IsProjectiveInO.IsCategoryO
@@ -25,12 +25,12 @@ public import Theorem.Int.GetVermaHomBackwardHighestWeightVec.eq.Val.of.IsVermaM
 public import Theorem.Submodule.Any_And_Le_Aleph0.of.IsIrreducibleGKModule
 public import Theorem.Nat.CoeffKazhdanLusztigPoly.ge.Zero
 public import Theorem.Finset.Zero.le.Form.of.In_PosRoots
-public import Theorem.Fin.All_Eq.of.All_Eq.All_Eq_RightAction.All_Eq_RightAction.All_Any_Eq_Sum_RightAction
+public import Lemma.Fin.All_Eq.of.All_Eq.All_Eq_RightAction.All_Eq_RightAction.All_Any_Eq_Sum_RightAction
 public import Theorem.Complex.Any_Any_And_All_Eq_AdjointAction.All_Finite.of.IsHarishChandraBimodule.IsIrreducible
 public import Theorem.Set.Dense_KFiniteSubspace.of.IsAdmissible
 public import Theorem.Int.Any_All_Eq.of.LeKer_Ker.Surjective
 public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections
-public import Theorem.Fin.Any_Eq.of.Ne_0
+public import Lemma.Fin.Any_Eq.of.Ne_0
 public import Theorem.Int.IsIntegral
 public import Theorem.Complex.DenseRange_ι
 public import Theorem.Submodule.All_NormSubtype.of.All_EqinnerS

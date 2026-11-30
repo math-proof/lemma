@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Measure.IsFiniteMeasureOnCompacts_Comap.of.IsOpenEmbedding
+public import Lemma.Measure.IsFiniteMeasureOnCompacts_Comap.of.IsOpenEmbedding
 
 public section
 

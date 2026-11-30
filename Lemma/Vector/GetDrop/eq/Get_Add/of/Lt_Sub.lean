@@ -1,6 +1,12 @@
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.GetDrop.eq.Get_Add.of.Lt_Sub)
+- [fin](?lemma=Vector.GetDrop.eq.Get_Add.of.Lt_Sub)
+-/
 @[path, fin]
 private lemma main
 -- given
@@ -15,5 +21,16 @@ private lemma main
   cases v
   simp
 
+@[path, Fun]
+private lemma Fun
+-- given
+  (h_j : j < m - n)
+  (v : Fin m → α) :
+-- imply
+  (Function.drop n (n := m - n) (fun i => v ⟨i.1, by omega⟩))[j]'(h_j) = v[n + j] := by
+-- proof
+  simp [Function.drop]
+
 
 -- created on 2025-05-31
+-- updated on 2026-11-29

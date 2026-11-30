@@ -3,7 +3,7 @@ module
 public import Mathlib.MeasureTheory.Measure.Count
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Theorem.Measure.Count.eq.ProdCountS
+public import Lemma.Measure.Count.eq.ProdCountS
 public import Class.Probability.Rv
 public import Instance.Probability.Rv
 @[expose] public section

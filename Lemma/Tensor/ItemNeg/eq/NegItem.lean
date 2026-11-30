@@ -1,6 +1,6 @@
 import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Item
-import Theorem.Tensor.DataNeg.eq.NegData
+import Lemma.Tensor.DataNeg.eq.NegData
 open Tensor Vector
 
 

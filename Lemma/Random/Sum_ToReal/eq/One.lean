@@ -1,7 +1,9 @@
-import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-import Mathlib.MeasureTheory.Measure.Real
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
+public import Mathlib.MeasureTheory.Measure.Real
 open MeasureTheory
+public section
 
 
 @[path]
@@ -15,3 +17,4 @@ private lemma main
 
 
 -- created on 2026-09-26
+-- updated on 2026-11-29

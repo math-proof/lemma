@@ -15,3 +15,6 @@ Elementwise sine. Available for `Tensor ℝ s` and `Tensor ℂ s` via `Sin`.
 def Tensor.sin [Sin α] (x : Tensor α s) : Tensor α s :=
   x.map Sin.sin
 
+def NDArray.sin [Sin α] (x : NDArray α s) : NDArray α s :=
+  x.map Sin.sin
+

@@ -1,6 +1,6 @@
 import Lemma.Tensor.DataSum_0.eq.SumSplitAtData
 import Def.Data.Tensor.Sum
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.Sum.of.SEq
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 open Tensor Vector

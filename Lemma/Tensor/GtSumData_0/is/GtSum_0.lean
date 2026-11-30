@@ -1,6 +1,6 @@
 import Lemma.Tensor.Lt.is.LtDataS
 import Lemma.Tensor.Sum.eq.MkListSumData
-import Theorem.Tensor.EqData0'0
+import Lemma.Tensor.EqData0'0
 import Lemma.Vector.Lt.is.All_Lt
 open Tensor Vector
 

@@ -3,7 +3,7 @@ import Lemma.Tensor.DataAdd.eq.AddData
 import Lemma.Tensor.DataAdd.eq.AddDataS
 import Lemma.Tensor.DataNeg.eq.NegData
 import Lemma.Tensor.DataSub.eq.SubData
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 open Vector Tensor
 
 

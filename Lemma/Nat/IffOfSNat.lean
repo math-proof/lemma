@@ -1,15 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_3_1.Part5
-import Lemma.Nat.Nat.is.Eq
-import Lemma.Nat.OfNat.eq.Object
-import Lemma.Nat.Nat.eq.Object
-import Lemma.Set.Val.is.Eq
-open Chapter3.SetTheory.Set
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Nat
-open Set
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_3_1.Part5
+public import Lemma.Nat.Nat.is.Eq
+public import Lemma.Nat.OfNat.eq.Object
+public import Lemma.Nat.Nat.eq.Object
+public import Lemma.Set.Val.is.Eq
+open Chapter3.SetTheory.Set Chapter3.SetTheory Nat Set
+public section
 
 
 /--
@@ -17,15 +15,14 @@ open Set
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {n m:ℕ} :
 -- imply
-  (OfNat.ofNat n : Object) = (OfNat.ofNat m : Object) ↔ OfNat.ofNat n = OfNat.ofNat m :=
+  (OfNat.ofNat n : Object) = (OfNat.ofNat m : Object) ↔ OfNat.ofNat n = OfNat.ofNat m := by
 -- proof
-  by
     simp only [←Nat.eq.Object, OfNat.eq.Object, Val.is.Eq, Nat.is.Eq]
     rfl
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

@@ -1,10 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.False_Nat_not_lt_of_gt
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.False_Nat_not_lt_of_gt
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -16,12 +16,11 @@ private lemma main
 -- given
   (h : a < a) :
 -- imply
-  False :=
+  False := by
 -- proof
-  by
     apply False_Nat_not_lt_of_gt (a := a) (b := a)
     simp [h]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

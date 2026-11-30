@@ -1,6 +1,8 @@
-import Initialize.Tactic.Attr.Basic
-import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 open List
+public section
 
 
 @[path]
@@ -17,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

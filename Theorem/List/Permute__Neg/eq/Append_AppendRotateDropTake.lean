@@ -3,29 +3,29 @@ module
 public import Theorem.List.Cons_Append.eq.AppendCons
 public import Theorem.List.DropTake.eq.ListGet
 public import Lemma.List.LengthTake.eq.Min_Length
-public import Theorem.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
-public import Theorem.List.SliceTake.eq.Slice.of.Ge
-public import Theorem.List.TakeDrop.eq.Slice
+public import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
+public import Lemma.List.SliceTake.eq.Slice.of.Ge
+public import Lemma.List.TakeDrop.eq.Slice
 public import Theorem.Nat.EqSub.of.EqAdd
 public import Lemma.Fin.Eq_Fin.of.EqVal
 public import Lemma.Nat.Ge_1
 public import Lemma.Nat.Gt_0
 public import Lemma.Nat.LeAdd_1
-public import Theorem.Nat.NotLe.is.Gt
+public import Lemma.Nat.NotLe.is.Gt
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.SubAdd.eq.Sub_Sub.of.Ge
 
-public import Theorem.List.Slice.eq.Nil
+public import Lemma.List.Slice.eq.Nil
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
-public import Theorem.Nat.EqAddSub.of.Ge
+public import Lemma.Nat.EqAddSub.of.Ge
 public import Lemma.List.Cons.eq.Append
 public import Theorem.List.Append.of.Eq
 public import Lemma.List.TakeTake.eq.Take.of.Ge
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.Nat.EqMin.of.Gt
-public import Theorem.Nat.Sub.eq.Zero.of.Lt
+public import Lemma.Nat.Sub.eq.Zero.of.Lt
 public import Lemma.List.Slice_0.eq.Take
 public import Theorem.Nat.Add
 public section

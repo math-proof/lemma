@@ -1,7 +1,9 @@
-import Initialize.Tactic.Attr.Basic
-import Def.Data.List.List.Basic
-import Lemma.Nat.EqSubAdd
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.List.Basic
+public import Theorem.Nat.EqSubAdd
 open Nat
+public section
 
 
 @[path]
@@ -16,3 +18,4 @@ private lemma main
 
 
 -- created on 2025-06-18
+-- updated on 2026-11-29

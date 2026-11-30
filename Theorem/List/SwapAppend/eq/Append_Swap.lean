@@ -1,19 +1,19 @@
 module
 
-public import Theorem.Bool.IffEqS.of.Eq
+public import Lemma.Bool.IffEqS.of.Eq
 public import Theorem.List.LengthAppend.eq.AddLengthS
-public import Theorem.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
+public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
 public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Theorem.Nat.EqSubAdd
-public import Theorem.List.GetAppend.eq.Get.of.GtLength
+public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
 public import Theorem.Nat.Ne_Sub.of.NeAdd.Ge
-public import Theorem.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
+public import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
 public import Lemma.List.GetElem.eq.None.of.LeLength
 public import Theorem.Bool.NotAnd.is.OrNotS
 public import Theorem.List.EqSwap.of.LeLength
 
-public import Theorem.List.LengthSwap.eq.Length
+public import Lemma.List.LengthSwap.eq.Length
 public section
 
 open List Bool Nat

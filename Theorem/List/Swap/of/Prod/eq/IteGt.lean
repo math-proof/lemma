@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.Swap
+public import Lemma.List.Swap
 
 public section
 

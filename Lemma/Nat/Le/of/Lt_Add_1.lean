@@ -1,9 +1,12 @@
-import Lemma.Nat.LeAdd_1.of.Lt
-import Lemma.Nat.NotLe.is.Gt
-import Lemma.Nat.LtAddS.is.Lt
-import Lemma.Nat.Gt.of.Gt.Ge
-import Lemma.Nat.NotGt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.LeAdd_1.of.Lt
+public import Lemma.Nat.NotLe.is.Gt
+public import Theorem.Nat.LtAddS.is.Lt
+public import Lemma.Nat.Gt.of.Gt.Ge
+public import Lemma.Nat.NotGt
 open Nat
+public section
 
 
 @[path, comm 1]
@@ -25,3 +28,4 @@ private lemma main
 
 
 -- created on 2025-03-29
+-- updated on 2026-11-29

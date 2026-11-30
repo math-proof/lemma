@@ -1,6 +1,9 @@
-import Lemma.Nat.Le_Sub_1
-import Lemma.Nat.Lt.is.Le.Ne
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Le_Sub_1
+public import Theorem.Nat.Lt.is.Le.Ne
 open Nat
+public section
 
 
 @[path]
@@ -16,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-06-18
+-- updated on 2026-11-29

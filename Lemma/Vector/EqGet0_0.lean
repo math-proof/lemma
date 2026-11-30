@@ -2,6 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Vector.Basic
 public import Instance.Data.Vector.Basic.Arithmetic
+public import Instance.Data.Fin.Fun
 public section
 
 
@@ -22,6 +23,16 @@ private lemma main
 -- proof
   simp [GetElem.getElem]
   erw [List.Vector.get_replicate]
+
+@[path, val, Fun, subst 0]
+private lemma Fun
+  [Zero α]
+-- given
+  (i : Fin n) :
+-- imply
+  (0 : Fin n → α)[i] = 0 := by
+-- proof
+  rfl
 
 
 -- created on 2025-09-04

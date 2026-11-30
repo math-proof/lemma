@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Theorem.List.LengthSlice.eq.ProdTake.of.GtGet.GtLength
-public import Theorem.List.ProdEraseIdx.eq.MulProdS
+public import Lemma.List.ProdEraseIdx.eq.MulProdS
 
 public section
 

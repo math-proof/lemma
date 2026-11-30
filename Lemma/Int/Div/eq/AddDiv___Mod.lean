@@ -1,5 +1,5 @@
 import Lemma.Nat.Mod.eq.Sub_MulDiv
-import Theorem.Rat.DivSub.eq.SubDivS
+import Lemma.Rat.DivSub.eq.SubDivS
 import Theorem.Nat.EqDivMul.of.Ne_0
 import Lemma.Int.EqAdd_Sub
 open Nat Rat Int

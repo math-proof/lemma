@@ -1,7 +1,10 @@
-import Def.Data.List.Slice
-import Lemma.Nat.Gt.is.Ge.Ne
-import Lemma.Int.EqSign_1.of.Gt_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.Slice
+public import Theorem.Nat.Gt.is.Ge.Ne
+public import Lemma.Int.EqSign_1.of.Gt_0
 open Nat Int
+public section
 
 
 @[path]
@@ -23,3 +26,4 @@ private lemma main
 
 
 -- created on 2025-06-26
+-- updated on 2026-11-29

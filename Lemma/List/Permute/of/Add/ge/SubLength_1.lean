@@ -1,6 +1,6 @@
 import Lemma.Int.NegSucc.eq.NegAdd_1
 import Lemma.List.Drop.eq.Nil.of.LeLength
-import Theorem.List.Permute.eq.Append_AppendRotateTakeDrop
+import Lemma.List.Permute.eq.Append_AppendRotateTakeDrop
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 open List Int Nat
 

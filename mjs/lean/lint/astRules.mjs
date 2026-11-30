@@ -560,6 +560,10 @@ function finMatrixRowType(type) {
  * LaTeX). When the file does not import `Instance.Data.Fin.Fun` yet, the warning additionally
  * asks for that import so the simplification becomes available.
  *
+ * An anonymous-constructor index is exempt for functions: `f ⟨i, h⟩` (the function-view
+ * translation of `v.get ⟨i, h⟩`) stays applied, because the bracket form needs an ascription
+ * (`f[(⟨i, h⟩ : Fin n)]`) and reads worse than the applied Fin literal.
+ *
  * The same style applies to a `Fin`-indexed matrix binder (`A : Matrix (Fin m) (Fin n) α`,
  * written `α ^ [m, n]`), whose shipped `GetElem (Matrix m n α) m (n → α)` instance reads a row
  * with `A[i]`. That instance lives in `Instance.LinearAlgebra.Matrix.GetElem`; without the
@@ -647,6 +651,10 @@ function finGetElemApp(ctx, sink, decl) {
         // `det M fun …`: the parser groups a trailing `fun` with the preceding argument, so `M` is
         // a tail argument of the outer application, not the applied function
         if (n.parent instanceof LeanArgsSpaceSeparated && n.parent.args[0] !== n) continue;
+        // `f ⟨i, h⟩`: the function-view translation of `v.get ⟨i, h⟩` keeps the application form —
+        // the bracket needs an ascription (`f[(⟨i, h⟩ : Fin n)]`) and reads worse than the applied
+        // Fin literal, so an anonymous-constructor index is exempt for functions.
+        if (unwrapParens(n.args[1]) instanceof LeanAngleBracket) continue;
         const info = binders.get(head.text);
         if (info.kind === 'matrix') {
             // `A ⟨…⟩` must become `A[(⟨…⟩ : Fin m)]`, not `A[⟨…⟩]`: the bare constructor is

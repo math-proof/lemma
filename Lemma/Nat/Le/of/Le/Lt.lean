@@ -1,6 +1,9 @@
-import Lemma.Nat.Lt.of.Lt.Le
-import Lemma.Nat.Le.of.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Lt.of.Lt.Le
+public import Theorem.Nat.Le.of.Lt
 open Nat
+public section
 
 
 @[path]
@@ -17,8 +20,7 @@ private lemma main
   apply Le.of.Lt this
 
 
-@[path]
-private lemma relax
+public theorem relax
   {a b x : ℝ}
 -- given
   (h₀ : a ≤ x)
@@ -29,8 +31,7 @@ private lemma relax
   exact le_trans h₀ h₁.le
 
 
-@[path]
-private lemma subst
+public theorem Nat.Le.of.Le.Lt.subst
   {t x y b k : ℝ}
 -- given
   (hk : k ≥ 0)
@@ -43,4 +44,4 @@ private lemma subst
 
 
 -- created on 2019-11-24
--- updated on 2026-09-27
+-- updated on 2026-11-29

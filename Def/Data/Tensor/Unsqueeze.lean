@@ -1,7 +1,7 @@
 module
 
 public import Def.Data.Tensor.Reshape
-public import Theorem.List.ProdInsertIdx.eq.Prod
+public import Lemma.List.ProdInsertIdx.eq.Prod
 
 @[expose] public section
 open Tensor List

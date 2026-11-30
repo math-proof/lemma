@@ -22,6 +22,16 @@ private lemma main
   simp [GetExp.eq.ExpGet.fin]
   rw [ExpAdd.eq.MulExpS]
 
+@[path]
+private lemma Fun
+  [Exp α]
+-- given
+  (a b : Fin n → α) :
+-- imply
+  exp (a + b) = exp a * exp b := by
+-- proof
+  ext i
+  exact ExpAdd.eq.MulExpS
 
 @[path]
 private lemma scalar
@@ -39,5 +49,18 @@ private lemma scalar
   simp [GetExp.eq.ExpGet.fin]
   rw [@Real.ExpAdd.eq.MulExpS]
 
+@[path]
+private lemma Fun_scalar
+  [Exp α]
+-- given
+  (x : Fin n → α)
+  (a : α) :
+-- imply
+  exp (x + a) = exp x * exp a := by
+-- proof
+  ext i
+  exact ExpAdd.eq.MulExpS
+
 
 -- created on 2025-11-30
+-- updated on 2026-11-29

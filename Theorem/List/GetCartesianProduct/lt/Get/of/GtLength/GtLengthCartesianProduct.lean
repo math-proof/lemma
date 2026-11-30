@@ -1,8 +1,8 @@
 module
 
-public import Theorem.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
+public import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
 public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
-public import Theorem.List.LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct
+public import Lemma.List.LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct
 
 public section
 

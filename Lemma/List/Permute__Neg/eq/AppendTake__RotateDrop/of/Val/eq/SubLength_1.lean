@@ -1,7 +1,12 @@
-import Lemma.Nat.Eq_Sub_1.of.Val.eq.Sub_1
-import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
-import Lemma.Nat.MinSubS.eq.SubMin.of.Ge.Ge
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Eq_Sub_1.of.Val.eq.Sub_1
+public import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
+public import Theorem.Nat.MinSubS.eq.SubMin.of.Ge.Ge
+public import Theorem.Nat.Sub_Add.eq.SubSub
+public import Theorem.Nat.Add
 open List Nat Int
+public section
 
 
 @[path]
@@ -27,3 +32,4 @@ private lemma main
 
 
 -- created on 2025-07-14
+-- updated on 2026-11-29

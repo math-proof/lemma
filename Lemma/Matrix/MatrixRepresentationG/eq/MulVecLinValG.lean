@@ -1,13 +1,11 @@
-import Initialize.Tactic.Attr.Basic
-import Mathlib
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Matrix
+public section
 
 
-namespace Deformation
-
-def matrixRepresentation {n : Type} [Fintype n] [DecidableEq n] [Group G] [Field k] (rho : MonoidHom G (GL n k)) : Representation k G (n → k) := (Units.coeHom _).comp (GeneralLinearGroup.toLin.toMonoidHom.comp rho)
-
-end Deformation
+def Deformation.matrixRepresentation {n : Type} [Fintype n] [DecidableEq n] [Group G] [Field k] (rho : MonoidHom G (GL n k)) : Representation k G (n → k) := (Units.coeHom _).comp (GeneralLinearGroup.toLin.toMonoidHom.comp rho)
 
 open Deformation
 
@@ -27,3 +25,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-30

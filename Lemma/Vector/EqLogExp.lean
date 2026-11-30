@@ -17,5 +17,17 @@ private lemma main
   rw [GetExp.eq.ExpGet.fin]
   apply Real.EqLogExp
 
+@[path]
+private lemma Fun
+  [LogPos α]
+-- given
+  (x : Fin n → α) :
+-- imply
+  log (exp x) = x := by
+-- proof
+  funext i
+  exact Real.EqLogExp x[i]
+
 
 -- created on 2025-12-04
+-- updated on 2026-11-29

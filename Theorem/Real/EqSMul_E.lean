@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.InversionSet
-public import Theorem.List.In_BilinInversions_ListB.is.Lt_0
+public import Lemma.List.In_BilinInversions_ListB.is.Lt_0
 
 public section
 

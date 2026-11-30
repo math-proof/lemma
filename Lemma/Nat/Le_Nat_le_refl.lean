@@ -1,8 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-open Chapter2 hiding Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.EqRecurse
+public import Lemma.Nat.EqRecurseNat0
+public import Abbrev.Analysis.Section_2_2
+public import Instance.Analysis.Section_2_2.Part2
 open Chapter2.Nat
+public section
 
 
 /--
@@ -12,10 +17,19 @@ open Chapter2.Nat
 private lemma main
   {a:Chapter2.Nat} :
 -- imply
-  a ≤ a :=
+  a ≤ a := by
 -- proof
-  a.ge_refl
+  refine ⟨0, ?_⟩
+  show a = Chapter2.Nat.recurse (fun _ sum ↦ sum++) 0 a
+  revert a
+  apply _root_.Nat.All.of.All_Nat_induction
+  ·
+    rw [_root_.Nat.EqRecurseNat0]
+  ·
+    intro n ih
+    rw [_root_.Nat.EqRecurse]
+    rw [← ih]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

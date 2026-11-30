@@ -1,6 +1,12 @@
 import Initialize.Tactic.Attr.Basic
+import Instance.Data.Fin.Fun
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.GetCast.eq.Get.of.Eq)
+- [fin](?lemma=Vector.GetCast.eq.Get.of.Eq)
+-/
 @[path, fin]
 private lemma main
 -- given
@@ -14,5 +20,18 @@ private lemma main
   simp [List.Vector.get]
   aesop
 
+@[path, Fun]
+private lemma Fun
+-- given
+  (h : n = n')
+  (v : Fin n → α)
+  (i : Fin n') :
+-- imply
+  (cast (congrArg (fun n => Fin n → α) h) v)[i] = v[i.cast h.symm] := by
+-- proof
+  simp
+  aesop
+
 
 -- created on 2025-07-06
+-- updated on 2026-11-29

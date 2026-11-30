@@ -14,10 +14,19 @@ set_option linter.unusedVariables false
 
 def logInfo (hypId : Name) (hypType : TacticM Lean.Expr) (goal : Bool := false) := do
   let expr ← Expr.toExpr (← hypType) [] 0
-  let latex := expr.latex_tagged hypId (if goal then "red" else "green")
   let line := ((← getFileMap).toPosition ((← getRef).getPos?.getD 0)).line
-  -- `struct` is `toJson` of the same `expr` that `toLatex` just printed.
-  -- The proof fingerprint is this tree, not the source syntax of the tactic.
-  let fields := [(toString line, toJson latex), ("struct", expr.toJson)]
-  Lean.logInfo m!"{Json.compress (Json.mkObj fields)}"
-
+  let source : System.FilePath := ← getFileName
+  let outputDir ← IO.getEnv "LEAN_ECHO_JSON_DIR"
+  let stem := match outputDir with
+    | some dir => (System.FilePath.mk dir / source.fileName.getD source.toString).toString
+    | none => source.toString
+  let outputStem := s!"{stem}.{line}"
+  let mut eventStem := outputStem
+  let mut index := 1
+  while (← (System.FilePath.mk s!"{eventStem}.txt").pathExists) ||
+      (← (System.FilePath.mk s!"{eventStem}.json").pathExists) do
+    eventStem := s!"{outputStem}.{index}"
+    index := index + 1
+  IO.FS.writeFile (System.FilePath.mk s!"{eventStem}.txt")
+    (expr.latex_tagged hypId (if goal then "red" else "green"))
+  IO.FS.writeFile (System.FilePath.mk s!"{eventStem}.json") expr.toJson.compress

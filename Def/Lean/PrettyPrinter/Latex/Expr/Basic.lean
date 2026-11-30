@@ -102,7 +102,6 @@ where
     | _ => false
 
 
-/-- Flatten a `++` chain, skipping `id`. -/
 /-- `hstack` builder: `(kind, operands)` for `Matrix.hstack A B`, `A.hstack B`, etc. -/
 def Expr.stackOperands : Expr → Option (String × List Expr)
   | Basic (.ExprWithAttr (.LeanMethod name idx)) args _ =>

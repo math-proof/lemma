@@ -21,6 +21,17 @@ private lemma main
   right
   rw [EqGet0_0.fin]
 
+@[path]
+private lemma Fun
+  [GroupWithZero α]
+-- given
+  (x : Fin n → α) :
+-- imply
+  x / 0 = 0 := by
+-- proof
+  ext i
+  exact div_zero x[i]
+
 
 -- created on 2025-11-30
--- updated on 2026-11-20
+-- updated on 2026-11-29

@@ -1,3 +1,5 @@
+import Def.Data.Vector.Basic
+import Instance.Data.Fin.Fun
 import Initialize.Tactic.Attr.Basic
 
 
@@ -18,5 +20,16 @@ private lemma main
 -- proof
   simp [GetElem.getElem]
 
+@[path, comm, Fun, Fun.comm]
+private lemma Fun
+  {n : ℕ}
+-- given
+  (v : Fin n.succ → α) :
+-- imply
+  v.head = v[0] := by
+-- proof
+  simp [Function.head]
+
 
 -- created on 2025-07-11
+-- updated on 2026-11-29

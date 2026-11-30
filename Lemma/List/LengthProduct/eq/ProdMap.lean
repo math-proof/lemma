@@ -1,5 +1,7 @@
-import Initialize.Tactic.Attr.Basic
-import Def.Data.List.List.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.List.Basic
+public section
 
 
 @[path]
@@ -15,4 +17,4 @@ private lemma main
 
 
 -- created on 2025-06-11
--- updated on 2026-11-18
+-- updated on 2026-11-29

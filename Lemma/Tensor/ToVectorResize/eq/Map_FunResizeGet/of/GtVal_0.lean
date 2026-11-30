@@ -6,7 +6,7 @@ import Lemma.Bool.EqCast.of.SEq
 import Lemma.Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0
 import Lemma.Bool.SEqCast.of.Eq
 import Lemma.Bool.SEqCast.of.Eq.Eq
-import Theorem.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
+import Lemma.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
 import Lemma.Vector.EqGetRange
 open Tensor List Vector Bool Nat
 

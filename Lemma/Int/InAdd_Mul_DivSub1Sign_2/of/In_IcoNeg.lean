@@ -1,9 +1,12 @@
-import Def.Data.List.Slice
-import Theorem.Data.Set.Sets
-import Lemma.Int.DivSub1Sign_2.eq.Zero.of.Ge_0
-import Lemma.Int.DivSub1Sign_2.eq.One.of.Lt_0
-import Lemma.Int.Le0Sub.is.Ge
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.List.Slice
+public import Theorem.Data.Set.Sets
+public import Lemma.Int.DivSub1Sign_2.eq.Zero.of.Ge_0
+public import Lemma.Int.DivSub1Sign_2.eq.One.of.Lt_0
+public import Theorem.Int.Le0Sub.is.Ge
 open Int
+public section
 
 
 @[path]
@@ -30,3 +33,4 @@ private lemma main
 
 
 -- created on 2025-06-26
+-- updated on 2026-11-29

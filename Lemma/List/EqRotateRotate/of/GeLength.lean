@@ -1,5 +1,5 @@
 import Lemma.List.EqRotate_Length
-import Theorem.Nat.EqAdd_Sub.of.Ge
+import Lemma.Nat.EqAdd_Sub.of.Ge
 import Lemma.List.RotateRotate.eq.Rotate_Add
 open List Nat
 

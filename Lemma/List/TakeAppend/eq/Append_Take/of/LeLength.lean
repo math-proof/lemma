@@ -1,5 +1,8 @@
-import Lemma.List.TakeAppend.eq.AppendTakeS
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.TakeAppend.eq.AppendTakeS
 open List
+public section
 
 
 @[path]
@@ -15,3 +18,4 @@ private lemma main
 
 
 -- created on 2025-11-03
+-- updated on 2026-11-29

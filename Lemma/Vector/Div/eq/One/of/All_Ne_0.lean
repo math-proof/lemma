@@ -23,6 +23,18 @@ private lemma main
   rw [GetDiv.eq.DivGetS]
   apply div_self (h i)
 
+@[path, Fun 1]
+private lemma Fun
+  [GroupWithZero α]
+  {x : Fin n → α}
+-- given
+  (h : ∀ i : Fin n, x[i] ≠ 0) :
+-- imply
+  x / x = 1 := by
+-- proof
+  ext i
+  exact div_self (h i)
+
 
 -- created on 2025-11-28
--- updated on 2026-11-20
+-- updated on 2026-11-29

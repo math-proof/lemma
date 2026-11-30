@@ -1,6 +1,9 @@
-import Lemma.Nat.Gt_0.of.Gt
-import Lemma.Nat.Sub.gt.Zero.is.Gt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.Gt_0.of.Gt
+public import Lemma.Nat.Sub.gt.Zero.is.Gt
 open Nat
+public section
 
 
 @[path]
@@ -16,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-05-04
+-- updated on 2026-11-29

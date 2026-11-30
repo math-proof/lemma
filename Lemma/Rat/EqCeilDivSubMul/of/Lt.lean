@@ -1,8 +1,11 @@
-import Lemma.Nat.CeilSub.eq.Sub_Floor
-import Lemma.Nat.Ne_0.of.Gt
-import Lemma.Rat.FloorDiv.eq.Zero.of.Lt
-import Lemma.Rat.Sub_Div.eq.DivSubMul.of.Ne_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.CeilSub.eq.Sub_Floor
+public import Lemma.Nat.Ne_0.of.Gt
+public import Lemma.Rat.FloorDiv.eq.Zero.of.Lt
+public import Theorem.Rat.Sub_Div.eq.DivSubMul.of.Ne_0
 open Nat Rat
+public section
 
 
 @[path]
@@ -24,3 +27,4 @@ private lemma main
 
 
 -- created on 2025-11-08
+-- updated on 2026-11-29

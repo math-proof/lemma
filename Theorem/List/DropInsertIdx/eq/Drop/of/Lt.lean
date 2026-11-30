@@ -1,11 +1,11 @@
 module
 
 public import Theorem.Nat.Le_Sub_1.of.Lt
-public import Theorem.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
-public import Theorem.List.DropAppend.eq.Drop.of.LeLength
-public import Theorem.List.DropCons.eq.Drop_Sub_1.of.Gt_0
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
+public import Lemma.List.DropAppend.eq.Drop.of.LeLength
+public import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
-public import Theorem.Nat.EqAdd_Sub.of.Gt
+public import Lemma.Nat.EqAdd_Sub.of.Gt
 
 public section
 

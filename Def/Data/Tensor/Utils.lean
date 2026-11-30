@@ -1,10 +1,10 @@
 module
 
 public import Instance.Data.Tensor.Tensor
-public import Theorem.Nat.NotLt.is.Ge
-public import Theorem.List.EqSetInsertIdxEraseIdx.of.GtLength
+public import Lemma.Nat.NotLt.is.Ge
+public import Lemma.List.EqSetInsertIdxEraseIdx.of.GtLength
 public import Theorem.List.GtLengthInsertIdxEraseIdx.of.GtLength
-public import Theorem.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EqEraseIdx.of.LeLength
 
 @[expose] public section
 

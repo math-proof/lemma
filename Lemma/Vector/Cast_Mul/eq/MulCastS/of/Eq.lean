@@ -18,6 +18,19 @@ private lemma main
   simp [GetCast.eq.Get.of.Eq.fin h]
   rw [GetMul.eq.MulGetS.fin]
 
+@[path]
+private lemma Fun
+  [Mul α]
+-- given
+  (h : n = n')
+  (a b : Fin n → α) :
+-- imply
+  have h := congrArg (fun k => Fin k → α) h
+  cast h (a * b) = cast h a * cast h b := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2025-12-01
--- updated on 2026-11-20
+-- updated on 2026-11-29

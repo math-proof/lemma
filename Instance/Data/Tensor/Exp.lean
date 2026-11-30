@@ -2,6 +2,7 @@ module
 
 public import Instance.Data.Tensor.Tensor
 public import Instance.Data.Vector.Functions
+public import Instance.Data.Fin.Exp
 public import Instance.Analysis.SpecialFunctions.Exponential
 @[expose] public section
 
@@ -26,6 +27,21 @@ instance [Exp α] : Exp (Tensor α s) where
     rw [DataNeg.eq.NegData]
     rw [DataInv.eq.InvData]
     apply Exp.exp_neg
+
+instance [Exp α] : Exp (NDArray α s) where
+  exp X := ⟨Exp.exp X.data⟩
+  exp_add x y := by
+    apply congrArg NDArray.mk
+    funext i
+    exact Exp.exp_add (x.data i) (y.data i)
+  exp_zero := by
+    apply congrArg NDArray.mk
+    funext i
+    exact Exp.exp_zero
+  exp_neg x := by
+    apply congrArg NDArray.mk
+    funext i
+    exact Exp.exp_neg (x.data i)
 
 instance [NeZero s.prod] [ExpNeZero α] : ExpNeZero (Tensor α s) where
   exp_ne_zero x := by

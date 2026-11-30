@@ -1,6 +1,9 @@
-import Theorem.List.Permute.eq.Append_AppendRotateTakeDrop
-import Lemma.List.ProdAppend.eq.MulProdS
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.Permute.eq.Append_AppendRotateTakeDrop
+public import Theorem.List.ProdAppend.eq.MulProdS
 open List
+public section
 
 
 @[path]
@@ -17,4 +20,4 @@ private lemma main
 
 
 -- created on 2025-07-14
--- updated on 2026-11-23
+-- updated on 2026-11-29

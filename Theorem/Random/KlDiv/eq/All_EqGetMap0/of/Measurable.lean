@@ -1,6 +1,6 @@
 module
 
-public import Theorem.ENNReal.KlDiv.eq.All_Eq_0
+public import Lemma.ENNReal.KlDiv.eq.All_Eq_0
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import Mathlib.Probability.ProbabilityMassFunction.Basic
 

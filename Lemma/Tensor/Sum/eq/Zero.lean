@@ -1,7 +1,7 @@
 import Lemma.Tensor.DataSum_0.eq.SumSplitAtData
 import Def.Data.Tensor.Sum
-import Theorem.Tensor.Eq.is.EqDataS
-import Theorem.Tensor.EqData0'0
+import Lemma.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.EqData0'0
 open Tensor Vector
 
 

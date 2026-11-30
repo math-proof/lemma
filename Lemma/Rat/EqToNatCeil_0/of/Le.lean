@@ -1,10 +1,13 @@
-import Lemma.Nat.OfNat.eq.Cast
-import Lemma.Nat.LeCoeS.is.Le
-import Lemma.Int.Ge0Sub.is.Le
-import Lemma.Rat.Div.le.Zero.of.Le_0.Ge_0
-import Lemma.Nat.LeCeil.is.Le
-import Lemma.Int.EqToNat_0.of.Le_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.OfNat.eq.Cast
+public import Lemma.Nat.LeCoeS.is.Le
+public import Lemma.Int.Ge0Sub.is.Le
+public import Lemma.Rat.Div.le.Zero.of.Le_0.Ge_0
+public import Lemma.Nat.LeCeil.is.Le
+public import Lemma.Int.EqToNat_0.of.Le_0
 open Int Nat Rat
+public section
 
 
 @[path]
@@ -27,3 +30,4 @@ private lemma main
 
 
 -- created on 2025-05-05
+-- updated on 2026-11-29

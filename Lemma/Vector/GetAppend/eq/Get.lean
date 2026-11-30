@@ -1,3 +1,5 @@
+import Instance.Data.Fin.Append
+import Instance.Data.Fin.Fun
 import Lemma.Vector.ValAppend.eq.AppendValS
 open Vector
 
@@ -15,6 +17,18 @@ private lemma main
   simp [List.Vector.get]
   simp [ValAppend.eq.AppendValS]
 
+@[path]
+private lemma Fun
+-- given
+  (a : Fin n → α)
+  (b : Fin m → α)
+  (i : Fin n) :
+-- imply
+  (a ++ b)[i] = a[i] := by
+-- proof
+  show Fin.append a b ⟨i.val, by omega⟩ = a[i]
+  simp [Fin.append, Fin.addCases, i.isLt]
+
 
 -- created on 2025-05-30
--- updated on 2025-05-31
+-- updated on 2026-11-29

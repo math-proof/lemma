@@ -1,5 +1,5 @@
 module
-public import Theorem.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
+public import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalSubDiv.Infinitesimal
 open Hyperreal
 public section
 

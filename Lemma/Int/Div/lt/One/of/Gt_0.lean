@@ -1,4 +1,4 @@
-import Theorem.Nat.LtMod.of.Gt_0
+import Lemma.Nat.LtMod.of.Gt_0
 import Instance.Data.Int.Integers
 import Lemma.Rat.LtDivS.of.Lt.Gt_0
 import Lemma.Rat.Div.eq.One.of.Gt_0

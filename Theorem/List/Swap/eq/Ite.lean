@@ -3,12 +3,12 @@ module
 public import Mathlib
 
 public import Batteries.Data.List.Lemmas
-public import Theorem.List.DropSet.eq.Drop.of.Lt
-public import Theorem.List.TakeSet.eq.SetTake.of.Lt
-public import Theorem.List.Slice.eq.DropTake
+public import Lemma.List.DropSet.eq.Drop.of.Lt
+public import Lemma.List.TakeSet.eq.SetTake.of.Lt
+public import Lemma.List.Slice.eq.DropTake
 public import Theorem.Nat.Lt.of.Lt.Lt
 public import Theorem.Nat.Le.of.Lt
-public import Theorem.Nat.NotLt.is.Ge
+public import Lemma.Nat.NotLt.is.Ge
 public import Theorem.Nat.Lt.is.Le.Ne
 
 public section

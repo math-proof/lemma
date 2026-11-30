@@ -1,7 +1,10 @@
-import Lemma.Int.LeCeil.is.Le
-import Lemma.Rat.Div.ge.Zero.of.Ge_0.Ge_0
-import Lemma.Rat.DivNeg.eq.NegDiv
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Int.LeCeil.is.Le
+public import Lemma.Rat.Div.ge.Zero.of.Ge_0.Ge_0
+public import Lemma.Rat.DivNeg.eq.NegDiv
 open Rat Int
+public section
 
 
 @[path]
@@ -23,3 +26,4 @@ private lemma main
 
 
 -- created on 2025-05-05
+-- updated on 2026-11-29

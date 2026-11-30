@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
-public import Theorem.Fin.All_All_Any_And_InAndAll_In_Vertices
+public import Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
 public import Theorem.Fin.SameDirection.of.Parallel
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.SimplexAtInfinity
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.SectorParallelism

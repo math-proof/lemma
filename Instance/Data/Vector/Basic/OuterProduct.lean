@@ -5,7 +5,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Theorem.Nat.EqMin_SubMulS
-public import Theorem.Nat.EqAddMulDiv
+public import Lemma.Nat.EqAddMulDiv
 public import Theorem.List.Prod.eq.MulProdS
 public import Theorem.Algebra.Power.Part2
 public import Class.Data.Vector.Basic.Part2

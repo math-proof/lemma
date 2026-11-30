@@ -1,4 +1,4 @@
-import Theorem.Tensor.Length.eq.Get_0.of.GtLength_0
+import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 import Lemma.Tensor.EqTFnS.of.Eq.GtLength
 open Tensor
 

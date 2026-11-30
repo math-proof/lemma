@@ -1,5 +1,7 @@
-import Batteries.Data.List.Lemmas
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Batteries.Data.List.Lemmas
+public section
 
 
 @[path]
@@ -8,10 +10,10 @@ private lemma main
   (s : List α)
   (i j : ℕ) :
 -- imply
-  s.swap i j = s.swap j i :=
+  s.swap i j = s.swap j i := by
 -- proof
-  List.swap_comm
+  apply List.swap_comm
 
 
 -- created on 2025-05-16
--- updated on 2026-10-26
+-- updated on 2026-11-29

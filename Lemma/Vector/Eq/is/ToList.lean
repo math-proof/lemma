@@ -25,6 +25,20 @@ private lemma main
     simp [List.Vector.toList] at h
     apply Eq.of.Val h
 
+@[path, comm, mp, mpr]
+private lemma Fun
+  {a b : Fin n → α} :
+-- imply
+  a = b ↔ a.val = b.val := by
+-- proof
+  constructor
+  ·
+    intro h
+    rw [h]
+  ·
+    intro h
+    simpa [Function.val] using h
+
 
 -- created on 2025-05-11
--- updated on 2026-10-26
+-- updated on 2026-11-29

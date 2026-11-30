@@ -1,11 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_2_2.Part2
-import Lemma.Nat.Eq_Add
-import Lemma.Nat.Eq0Add
-open Chapter2 hiding Nat
-open Chapter2.Nat
-open Nat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_2.Part2
+public import Lemma.Nat.Eq_Add
+public import Lemma.Nat.Eq0Add
+open Chapter2.Nat Nat
+public section
 
 
 /--
@@ -15,11 +15,10 @@ open Nat
 private lemma main
   {m:Chapter2.Nat} :
 -- imply
-  1 + m = m++ :=
+  1 + m = m++ := by
 -- proof
-  by
     rw [show 1 = 0++ from rfl, Eq_Add, Eq0Add]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

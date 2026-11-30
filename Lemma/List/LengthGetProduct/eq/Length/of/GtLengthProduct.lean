@@ -1,8 +1,11 @@
-import Lemma.List.ProductCons.eq.FlatMap_FunMapProduct
-import Lemma.List.LengthProductCons.eq.MulLengthS
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
-import Lemma.List.GetFlatten_AddMul.eq.Get.of.Lt.GtLength.All_EqLength
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.ProductCons.eq.FlatMap_FunMapProduct
+public import Lemma.List.LengthProductCons.eq.MulLengthS
+public import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+public import Lemma.List.GetFlatten_AddMul.eq.Get.of.Lt.GtLength.All_EqLength
 open List Fin
+public section
 
 
 @[path]
@@ -29,4 +32,4 @@ private lemma main
 
 
 -- created on 2025-06-12
--- updated on 2025-06-14
+-- updated on 2026-11-29

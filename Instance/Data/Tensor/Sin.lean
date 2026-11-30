@@ -11,3 +11,6 @@ open Tensor
 instance [Sin α] : Sin (Tensor α s) where
   sin := Tensor.sin
 
+instance [Sin α] : Sin (NDArray α s) where
+  sin := NDArray.sin
+

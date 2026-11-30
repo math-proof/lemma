@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.Nat.EqAdd_Sub.of.Ge
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 
 public section
 

@@ -4,7 +4,7 @@ public import Mathlib.Probability.Kernel.Composition.Comp
 public import Mathlib.Probability.Kernel.Composition.MapComap
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Order.Interval.Finset.Nat
-public import Theorem.Random.Sum_ToReal.eq.One
+public import Lemma.Random.Sum_ToReal.eq.One
 public section
 
 open MeasureTheory ProbabilityTheory Finset

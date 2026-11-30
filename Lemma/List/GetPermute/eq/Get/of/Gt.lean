@@ -1,5 +1,5 @@
 import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
-import Theorem.List.Permute.eq.Append_AppendRotateTakeDrop
+import Lemma.List.Permute.eq.Append_AppendRotateTakeDrop
 import Lemma.List.Drop.eq.Nil.of.LeLength
 open List Nat
 

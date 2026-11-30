@@ -1,5 +1,8 @@
-import Lemma.Hyperreal.StInv.eq.InvSt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Hyperreal.StInv.eq.InvSt
 open Hyperreal ArchimedeanClass
+public section
 
 
 @[path]
@@ -17,4 +20,4 @@ private lemma main
 
 
 -- created on 2025-12-08
--- updated on 2026-10-26
+-- updated on 2026-11-29

@@ -1,11 +1,11 @@
 module
 
-public import Theorem.Random.SinglePSpace.of.Measurable.Measurable
+public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
 public import Instance.Probability.Process.HiddenMarkovSequence
 public import Syntax.Data.List
 public import Instance.Probability.Rv
 public import Instance.Probability.JointRv
-public import Theorem.Measure.Count.eq.ProdCountS
+public import Lemma.Measure.Count.eq.ProdCountS
 import all Notation.Fun
 
 public section

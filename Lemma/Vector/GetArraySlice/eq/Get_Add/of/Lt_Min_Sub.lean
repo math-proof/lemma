@@ -25,6 +25,17 @@ private lemma main
   simp [GetElem.getElem] at this
   assumption
 
+@[path, Fun]
+private lemma Fun
+  {N i n : ℕ}
+  {j : Fin (n ⊓ (N - i))}
+-- given
+  (v : Fin N → α) :
+-- imply
+  (v.array_slice i n)[j] = v[i + j] := by
+-- proof
+  rfl
+
 
 -- created on 2025-05-31
--- updated on 2026-11-21
+-- updated on 2026-11-29

@@ -1,5 +1,8 @@
-import Lemma.Set.In_CartesianProduct.is.EqLengthS.All_LtGetS
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Set.In_CartesianProduct.is.EqLengthS.All_LtGetS
 open Set List
+public section
 
 
 @[path]
@@ -23,3 +26,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

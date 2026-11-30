@@ -16,6 +16,18 @@ private lemma main
 -- proof
   apply SEqUFnS.of.SEq h
 
+@[path]
+private lemma Fun
+  [Neg α]
+  {x : Fin n → α}
+  {y : Fin n' → α}
+-- given
+  (h : x ≃ y) :
+-- imply
+  -x ≃ -y := by
+-- proof
+  apply SEqUFnS.of.SEq h
+
 
 -- created on 2025-12-04
--- updated on 2026-11-20
+-- updated on 2026-11-29

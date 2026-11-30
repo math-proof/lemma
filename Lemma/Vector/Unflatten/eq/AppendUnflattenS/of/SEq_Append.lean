@@ -1,5 +1,5 @@
 import Lemma.Vector.GetVal.eq.Get.of.Lt
-import Theorem.Nat.NotLt.is.Ge
+import Lemma.Nat.NotLt.is.Ge
 import Lemma.Vector.GetAppend.eq.Get.of.Lt
 import Lemma.Vector.Get_AddMul.eq.GetUnflatten.of.Lt
 import Lemma.Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge

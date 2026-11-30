@@ -1,4 +1,4 @@
-import Lemma.Nat.Le_SubMulS.of.Lt
+import Theorem.Nat.Le_SubMulS.of.Lt
 open Nat
 
 

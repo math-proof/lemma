@@ -23,6 +23,18 @@ private lemma main
   rw [EqGet0_0.fin]
   apply EqMul0_0
 
+@[path, subst 0]
+private lemma Fun
+  [MulZeroClass α]
+  {n : ℕ}
+-- given
+  (a : α) :
+-- imply
+  (0 : Fin n → α) * a = 0 := by
+-- proof
+  ext i
+  exact EqMul0_0
+
 
 -- created on 2025-12-08
--- updated on 2026-11-20
+-- updated on 2026-11-29

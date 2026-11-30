@@ -13,5 +13,18 @@ private lemma main
   subst h
   rfl
 
+@[path]
+private lemma Fun
+  {n m : ℕ}
+-- given
+  (h : n = m)
+  (v : Fin n → α) :
+-- imply
+  (v.cast h).val = v.val := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2026-10-07
+-- updated on 2026-11-29

@@ -1,9 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Analysis.Section_3_1.Part5
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Chapter3.SetTheory.Set
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_3_1.Part5
+open Chapter3.SetTheory Chapter3.SetTheory.Set
+public section
 
 
 /--
@@ -11,7 +11,7 @@ open Chapter3.SetTheory.Set
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {X Y:Chapter3.Set}
 -- given
   (h: (X: Object) = (Y: Object)) :
@@ -22,4 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

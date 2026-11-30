@@ -3,7 +3,7 @@ import Lemma.Fin.HEq.of.All_Eq.Eq
 import Def.Data.Tensor.Sum
 import Lemma.Tensor.DataSum.eq.Sum_Data
 import Lemma.Tensor.DataSum_0.eq.SumSplitAtData
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Vector.Sum.eq.Sum_Get
 open Fin Tensor Vector Set

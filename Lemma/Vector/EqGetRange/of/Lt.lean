@@ -15,5 +15,17 @@ private lemma main
   have := EqGetRange i'
   simp_all
 
+@[path]
+private lemma Fun
+  {n : ℕ}
+-- given
+  (h : i < n) :
+-- imply
+  (Function.range n)[i] = i := by
+-- proof
+  rw [getElem_fin_apply (Function.range n) i h]
+  simp [Function.range]
+
 
 -- created on 2025-06-03
+-- updated on 2026-11-29

@@ -2,15 +2,15 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
-public import Theorem.Nat.Lt.is.Any_Eq_AddAndNe
-public import Theorem.Nat.GtIffLt
-public import Theorem.Nat.IsPos.is.Ne_0
-public import Theorem.Nat.Eq_Add0
-public import Theorem.Nat.AddEqAdd
+public import Lemma.Nat.Lt.is.Any_Eq_AddAndNe
+public import Lemma.Nat.GtIffLt
+public import Lemma.Nat.IsPos.is.Ne_0
+public import Lemma.Nat.Eq_Add0
+public import Lemma.Nat.AddEqAdd
 public import Theorem.Nat.MulAddEqAddMulS
 public import Lemma.Nat.Eq_Mul1
-public import Theorem.Nat.Eq_0.Eq_0.of.EqAdd_0
-public import Theorem.Nat.Eq.of.Add
+public import Lemma.Nat.Eq_0.Eq_0.of.EqAdd_0
+public import Lemma.Nat.Eq.of.Add
 open Chapter2.Nat Nat
 public section
 

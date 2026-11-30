@@ -2,7 +2,7 @@ module
 
 public import Theorem.Set.In.is.Any_Eq_Get
 public import Lemma.Bool.UFn.of.Eq
-public import Theorem.List.LengthGetProduct.eq.Length.of.GtLengthProduct
+public import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
 
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Tensor.Length.eq.Get_0.of.GtLength_0
+public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Def.Data.Tensor.Defs
 
 public section

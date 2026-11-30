@@ -1,26 +1,24 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_2_1
-import Lemma.Nat.All.of.All_Nat_induction
-import Theorem.Nat.EqRecurse
-import Theorem.Nat.EqRecurseNat0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Abbrev.Analysis.Section_2_1
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.EqRecurse
+public import Lemma.Nat.EqRecurseNat0
 open Chapter2 hiding Nat
 open Chapter2.Nat
 open Nat
+public section
 
 
-/--
-[Nat.eq_recurse](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
--/
 @[path]
 private lemma main
   {f: Chapter2.Nat → Chapter2.Nat → Chapter2.Nat}
   {c: Chapter2.Nat}
   {a: Chapter2.Nat → Chapter2.Nat} :
 -- imply
-  (a 0 = c ∧ ∀ n, a (n++) = f n (a n)) ↔ a = recurse f c :=
+  (a 0 = c ∧ ∀ n, a (n++) = f n (a n)) ↔ a = recurse f c := by
 -- proof
-  by
     constructor
     ·
       intro ⟨h0, hsucc⟩
@@ -37,4 +35,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

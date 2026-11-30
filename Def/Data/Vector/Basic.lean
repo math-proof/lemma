@@ -125,9 +125,60 @@ def Function.range (n : ℕ) : Fin n → Fin n :=
 def Function.replicate (n : ℕ) (a : α) : Fin n → α :=
   fun _ => a
 
+/-- The function view of `List.Vector.head`: the first entry of `v : Fin (n + 1) → α`. -/
+def Function.head {n : ℕ} {α : Type*} (v : Fin (n + 1) → α) : α :=
+  v ⟨0, Nat.succ_pos n⟩
+
 /-- The function view of `List.Vector.headD`: the first entry, or `d` when `n = 0`. -/
 def Function.headD {n : ℕ} {α : Type*} (v : Fin n → α) (d : α) : α :=
   if h : 0 < n then v ⟨0, h⟩ else d
+
+namespace Slice
+
+/-- The function view of `List.Vector.indices`: the entry at `i` is the `i`-th index of the
+slice. -/
+def indices (s : Slice) (n : ℕ) : Fin (s.length n) → Fin n :=
+  fun i => (List.Vector.indices s n).get i
+
+end Slice
+
+/-- The function view of `List.Vector.tail`: drop the first entry, so the entry at `i` is
+`v (i + 1)`. -/
+def Function.tail {n : ℕ} {α : Type*} (v : Fin (n + 1) → α) : Fin n → α :=
+  fun i => v i.succ
+
+/-- The function view of `List.Vector.push`: append `a`, giving a function on `Fin (n + 1)`. -/
+def Function.push {n : ℕ} {α : Type*} (v : Fin n → α) (a : α) : Fin (n + 1) → α :=
+  fun i => if h : (i : ℕ) < n then v ⟨i, h⟩ else a
+
+/-- The function view of `List.Vector.cast`: transport `v` along an equality `n = n'`. -/
+def Function.cast {n n' : ℕ} {α : Type*} (v : Fin n → α) (h : n = n') : Fin n' → α :=
+  fun i => v (Fin.cast h.symm i)
+
+/-- The function view of `List.Vector.unflatten`: read `Fin m → Fin n → α` by pairing the
+indices through `finProdFinEquiv`, mirroring `Function.flatten`. -/
+def Function.unflatten {m n : ℕ} {α : Type*} (v : Fin (m * n) → α) : Fin m → Fin n → α :=
+  fun i j => v (finProdFinEquiv (i, j))
+
+/-- The function view of `List.Vector.getSlice`: the slice entries as a function on
+`Fin (s.length n)`. Named `getSliceFin` because `Function.getSlice` is already the `ℕ`-indexed
+slicing def in `Notation.Fun`. -/
+def Function.getSliceFin {n : ℕ} {α : Type*} (v : Fin n → α) (s : Slice) : Fin (s.length n) → α :=
+  fun i => v (Slice.indices s n i)
+
+/-- The function view of `List.Vector.sum`: sum the entries of `v : Fin n → α` in order. -/
+def Function.sumFin {n : ℕ} {α : Type*} [Add α] [Zero α] (v : Fin n → α) : α :=
+  (List.ofFn v).sum
+
+/-- The function view of `List.Vector.prod`: multiply the entries of `v : Fin n → α` in order. -/
+def Function.prodFin {n : ℕ} {α : Type*} [Mul α] [One α] (v : Fin n → α) : α :=
+  (List.ofFn v).prod
+
+/-- The function view of `List.Vector.val`: the entries of `v : Fin n → α` as a list. -/
+def Function.val {n : ℕ} {α : Type*} (v : Fin n → α) : List α := List.ofFn v
+
+/-- The function view of `List.Vector.length`: a function on `Fin n` has length `n`. -/
+def Function.length {n : ℕ} {α : Type*} (_ : Fin n → α) : ℕ := n
 
 /-- The function view of `List.Vector.array_slice`: the slice as a function on
 `Fin (min step (k - start))`. -/
@@ -139,13 +190,3 @@ def Function.array_slice {k : ℕ} {α : Type*} (L : Fin k → α) (start : ℕ)
 `finProdFinEquiv` as a pair in `Fin m × Fin n` and apply the curried function. -/
 def Function.flatten {m n : ℕ} {α : Type*} (v : Fin m → Fin n → α) : Fin (m * n) → α :=
   fun i => v (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
-
-
-namespace Slice
-
-/-- The function view of `List.Vector.indices`: the entry at `i` is the `i`-th index of the
-slice. -/
-def indices (s : Slice) (n : ℕ) : Fin (s.length n) → Fin n :=
-  fun i => (List.Vector.indices s n).get i
-
-end Slice

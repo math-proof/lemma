@@ -4,6 +4,11 @@ import Lemma.Vector.All_EqGetS.of.SEq
 open Vector Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.Get.of.SEq.Lt)
+- [fin](?lemma=Vector.Get.of.SEq.Lt)
+-/
 @[path, fin]
 private lemma main
   {a : List.Vector α n}
@@ -33,5 +38,20 @@ private lemma main
   simp [List.Vector.get]
   simp_all
 
+@[path, Fun]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin m → α}
+  {i : Fin n}
+-- given
+  (h : a ≃ b) :
+-- imply
+  a[i] = b[Fin.cast h.left i] := by
+-- proof
+  let ⟨h_n, h⟩ := h
+  subst h_n
+  simp [HEq.eq h]
+
 
 -- created on 2025-11-02
+-- updated on 2026-11-29

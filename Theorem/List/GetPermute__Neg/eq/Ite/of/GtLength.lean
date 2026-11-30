@@ -2,20 +2,20 @@ module
 
 public import Theorem.Data.List.List.Part2
 public import Theorem.List.Permute.eq.Ite
-public import Theorem.List.GetAppend.eq.Get.of.GtLength
-public import Theorem.Nat.EqMin.of.Lt
+public import Lemma.List.GetAppend.eq.Get.of.GtLength
+public import Lemma.Nat.EqMin.of.Lt
 public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Theorem.List.LengthAppend.eq.AddLengthS
-public import Theorem.List.LengthCons.eq.Add1Length
-public import Theorem.List.Slice.eq.Nil
+public import Lemma.List.LengthCons.eq.Add1Length
+public import Lemma.List.Slice.eq.Nil
 public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
-public import Theorem.List.GetSlice.eq.Get_Add.of.GtLengthSlice
-public import Theorem.Nat.LeSub.is.Le_Add
+public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
+public import Lemma.Nat.LeSub.is.Le_Add
 public import Theorem.Nat.Lt.is.Le.Ne
-public import Theorem.Nat.Sub.ge.One.of.Gt
+public import Lemma.Nat.Sub.ge.One.of.Gt
 public import Lemma.Nat.LtSub
 
-public import Theorem.List.LengthSlice.eq.SubMin_Length
+public import Lemma.List.LengthSlice.eq.SubMin_Length
 public section
 
 open List Nat Matrix

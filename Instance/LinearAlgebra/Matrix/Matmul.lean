@@ -3,12 +3,12 @@ module
 public import Theorem.List.Append.of.Eq
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Drop.eq.ListGet.of.GtLength_0
-public import Theorem.List.DropLast.eq.Take_SubLength_1
+public import Lemma.List.DropLast.eq.Take_SubLength_1
 public import Theorem.List.EqAppendTake__ListGet.of.GeLength_2
-public import Theorem.List.EraseIdx.eq.Append_Drop_Add_1
+public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
 public import Theorem.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
-public import Theorem.List.ZipWith_Append.eq.AppendZipWithS
-public import Theorem.List.ZipWith__Append.eq.AppendZipWithS
+public import Lemma.List.ZipWith_Append.eq.AppendZipWithS
+public import Lemma.List.ZipWith__Append.eq.AppendZipWithS
 public import Instance.Data.Tensor.Tensor
 public import Def.LinearAlgebra.Matrix.Matmul
 @[expose] public section

@@ -1,11 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Topology MeasureTheory Measure
+public section
 
 
-/--
-IsFiniteMeasureOnCompacts is preserved under Measure.comap along an open embedding.
--/
 @[path]
 private lemma main
   [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
@@ -26,3 +25,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-29

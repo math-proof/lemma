@@ -1,5 +1,5 @@
 import Def.Data.Vector.Basic.Part2
-import Theorem.List.ProdTake_1.eq.Get_0.of.GtLength_0
+import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Nat.EqMin.of.Le
 import Theorem.Nat.Le_SubMulS.of.Lt

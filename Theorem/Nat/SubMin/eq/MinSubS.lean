@@ -4,10 +4,10 @@ public import Initialize.Tactic.Attr.Basic
 
 public import Lemma.Nat.Min.eq.IteLe
 public import Theorem.Nat.Ite.eq.SubIte
-public import Theorem.Nat.LeSubS.is.Le.of.Le
-public import Theorem.Nat.NotLe.is.Gt
-public import Theorem.Nat.Sub.eq.Zero.of.Lt
-public import Theorem.Nat.Gt_Min.of.Gt
+public import Lemma.Nat.LeSubS.is.Le.of.Le
+public import Lemma.Nat.NotLe.is.Gt
+public import Lemma.Nat.Sub.eq.Zero.of.Lt
+public import Lemma.Nat.Gt_Min.of.Gt
 public import Lemma.Nat.Min
 
 public section

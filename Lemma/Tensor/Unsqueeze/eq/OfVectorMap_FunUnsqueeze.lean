@@ -1,4 +1,4 @@
-import Theorem.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Def.Data.Tensor.Defs.Part2
 import Lemma.Bool.EqCast.of.HEq
 import Lemma.Fin.HEqFinS.of.Eq.Eq.Lt

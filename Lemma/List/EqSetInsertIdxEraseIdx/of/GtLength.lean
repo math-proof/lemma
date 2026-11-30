@@ -1,10 +1,13 @@
-import Lemma.List.GtLengthInsertIdxEraseIdx.of.GtLength
-import Theorem.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
-import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
-import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
-import Lemma.List.DropInsertIdx.eq.Drop.of.Lt
-import Lemma.List.DropEraseIdx.eq.Drop.of.Le
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.GtLengthInsertIdxEraseIdx.of.GtLength
+public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
+public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
+public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
+public import Theorem.List.DropInsertIdx.eq.Drop.of.Lt
+public import Theorem.List.DropEraseIdx.eq.Drop.of.Le
 open List Nat
+public section
 
 
 @[path]
@@ -28,4 +31,6 @@ private lemma main
   .
     apply GtLengthInsertIdxEraseIdx.of.GtLength h
 
+
 -- created on 2025-10-04
+-- updated on 2026-11-29

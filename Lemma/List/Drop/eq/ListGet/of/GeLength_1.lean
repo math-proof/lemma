@@ -1,5 +1,8 @@
-import Lemma.List.Drop.eq.ListGet.of.GtLength_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.Drop.eq.ListGet.of.GtLength_0
 open List
+public section
 
 
 @[path]
@@ -15,3 +18,4 @@ private lemma main
 
 
 -- created on 2026-01-03
+-- updated on 2026-11-29

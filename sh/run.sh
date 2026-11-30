@@ -55,7 +55,7 @@ while [ $# -gt 0 ]; do
 done
 
 if [ -z "$LEAN_NUM_THREADS" ]; then
-  export LEAN_NUM_THREADS=8
+  export LEAN_NUM_THREADS=4
 fi
 
 # SQL string-literal list ('v1','v2', ...) with ' doubled; empty when no args.

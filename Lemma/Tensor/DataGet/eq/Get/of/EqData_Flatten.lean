@@ -34,6 +34,49 @@ private lemma main
   conv_rhs => rw [Eq_UnflattenFlatten v]
   congr
 
+@[path]
+private lemma ndarray
+  {v : Fin n → (Fin s.prod → α)}
+  {X : NDArray α (n :: s)}
+-- given
+  (h : X.data = fun k => v[k.divNat][k.modNat])
+  (i : Fin n) :
+-- imply
+  X[i].data = v[i] := by
+-- proof
+  funext j
+  simp only [GetElem.getElem, NDArray.get]
+  rw [h]
+  obtain hs | hs := Nat.eq_zero_or_pos s.prod
+  ·
+    exact Fin.elim0 (hs ▸ j)
+  ·
+    have hlt : i.val * s.prod + j.val < n * s.prod := by
+      have h1 : i.val * s.prod + j.val < i.val * s.prod + s.prod :=
+        Nat.add_lt_add_left j.isLt _
+      have h2 : i.val * s.prod + s.prod = (i.val + 1) * s.prod :=
+        (Nat.succ_mul i.val s.prod).symm
+      have h3 : (i.val + 1) * s.prod ≤ n * s.prod :=
+        Nat.mul_le_mul_right _ (Nat.succ_le_of_lt i.isLt)
+      calc
+        _ < i.val * s.prod + s.prod := h1
+        _ = (i.val + 1) * s.prod := h2
+        _ ≤ n * s.prod := h3
+    let k : Fin (n * s.prod) := ⟨i.val * s.prod + j.val, hlt⟩
+    have hdiv : k.divNat = i := by
+      apply Fin.ext
+      simp only [Fin.divNat, k, Fin.val_mk]
+      rw [Nat.mul_comm i.val s.prod, Nat.mul_add_div hs,
+        Nat.div_eq_of_lt (show j.val < s.prod from j.isLt), Nat.add_zero]
+    have hmod : k.modNat = j := by
+      apply Fin.ext
+      simp only [Fin.modNat, k, Fin.val_mk]
+      rw [Nat.mul_comm i.val s.prod, Nat.mul_add_mod,
+        Nat.mod_eq_of_lt (show j.val < s.prod from j.isLt)]
+    change v[k.divNat][k.modNat] = v[i][j]
+    simp only [hdiv, hmod]
+    rfl
+
 
 -- created on 2025-05-26
--- updated on 2026-10-26
+-- updated on 2026-11-29

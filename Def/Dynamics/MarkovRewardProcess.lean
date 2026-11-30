@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Structure.Dynamics.MarkovRewardProcess
-public import Theorem.Matrix.Sum_Mul.eq.One.of.StochasticVec.RowStochastic
+public import Lemma.Matrix.Sum_Mul.eq.One.of.StochasticVec.RowStochastic
 
 @[expose] public section
 

@@ -1,6 +1,6 @@
 import Lemma.Int.Mod.ge.Zero.of.Gt_0
 import Lemma.Int.Div.eq.AddDiv___Mod
-import Theorem.Rat.LeDivS.of.Le.Gt_0
+import Lemma.Rat.LeDivS.of.Le.Gt_0
 import Lemma.Int.Le.of.EqAdd.Ge_0
 open Int Rat
 

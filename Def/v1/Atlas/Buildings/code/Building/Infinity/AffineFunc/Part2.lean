@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
-public import Theorem.Fin.All_All_Any_And_InAndAll_In_Vertices
+public import Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
 public import Structure.v1.Atlas.Buildings.code.Building.Infinity.AffineFunc
 set_option linter.unusedSectionVars false
 open ChamberComplex

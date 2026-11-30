@@ -222,6 +222,25 @@ const SPAWN_MAX_BUFFER = 64 * 1024 * 1024;
  * @param {{ cwd: string; env: NodeJS.ProcessEnv; windowsHide?: boolean }}
  * @returns {Promise<{ stdout: string; stderr: string; error: Error | null; status?: number | null }>}
  */
+export function readEchoEvents(dir, source) {
+  const prefix = path.basename(source) + '.';
+  return fs.readdirSync(dir).flatMap(name => {
+    if (!name.startsWith(prefix)) return [];
+    const parts = /^(\d+)(?:\.(\d+))?\.json$/.exec(name.slice(prefix.length));
+    return parts ? [{ name, line: Number(parts[1]), index: Number(parts[2] ?? 0) }] : [];
+  }).sort((a, b) => a.line - b.line || a.index - b.index)
+    .map(({ name, line }) => {
+      const json = JSON.parse(fs.readFileSync(path.join(dir, name), 'utf8'));
+      const latexPath = path.join(dir, name.slice(0, -5) + '.txt');
+      if (fs.existsSync(latexPath)) {
+        return { [line]: fs.readFileSync(latexPath, 'utf8'), struct: json };
+      }
+      // Older Echo builds stored both fields in the JSON event.
+      if (typeof json?.[line] === 'string' && Object.hasOwn(json, 'struct')) return json;
+      throw new Error('Missing Echo LaTeX file: ' + latexPath);
+    });
+}
+
 export function spawnLakeLean(command, args, { cwd, env, windowsHide = true }) {
   return new Promise((resolve) => {
     const child = spawn(command, args, {
@@ -446,13 +465,23 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
     '-DmaxHeartbeats=4000000',
     echoArg,
   ];
-  const r = codeStr
-    ? await spawnLakeLean(lakePath, leanArgs, {
-      cwd: repoRoot,
-      env,
-      windowsHide: true,
-    })
-    : { stdout: '', stderr: '', error: null, status: 0 };
+  let r = { stdout: '', stderr: '', error: null, status: 0 };
+  let events = [];
+  if (codeStr) {
+    const tmp = path.join(repoRoot, 'tmp');
+    fs.mkdirSync(tmp, { recursive: true });
+    const dir = fs.mkdtempSync(path.join(tmp, 'echo-json-'));
+    try {
+      r = await spawnLakeLean(lakePath, leanArgs, {
+        cwd: repoRoot,
+        env: { ...env, LEAN_ECHO_JSON_DIR: dir },
+        windowsHide: true,
+      });
+      events = readEchoEvents(dir, echoArg);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
   if (r.error) {
     console.warn('[echo2vue] spawn lean:', r.error.message);
   }
@@ -465,6 +494,7 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
 
   const latex = {};
   const structs = {};
+  for (const event of events) tree.decode(event, latex, structs);
   const error = [];
 
   let echo_codes = null;
@@ -479,16 +509,6 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
     const jsonline = outputLines[i];
     // lake noise (e.g. `warning: proofwidgets: repository '…' has local changes`) is not a Lean diagnostic
     if (/^warning: [^:]+: repository .* has local changes/.test(jsonline)) continue;
-    let parsed = null;
-    try {
-      parsed = JSON.parse(jsonline);
-    } catch {
-      parsed = null;
-    }
-    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
-      tree.decode(parsed, latex, structs);
-      continue;
-    }
     const m = jsonline.match(/^(.+\.lean):(\d+):(\d+): (\w+)(\([^()]+\))?: (.+)$/);
     if (m) {
       const lineNum = parseInt(m[2], 10);

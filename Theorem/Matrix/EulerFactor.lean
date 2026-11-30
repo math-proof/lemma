@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.WeierstrassCurve.FrobeniusTrace
-public import Theorem.Matrix.MatrixRepresentationG.eq.MulVecLinValG
+public import Lemma.Matrix.MatrixRepresentationG.eq.MulVecLinValG
 public import Notation.ArtinL_EulerFactor
 
 public noncomputable section

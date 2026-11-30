@@ -1,7 +1,10 @@
-import Lemma.Nat.Le.of.Prod.eq.IteGt
-import Lemma.Nat.Lt.is.Le.Ne
-import Lemma.Bool.UFn.of.Eq
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Le.of.Prod.eq.IteGt
+public import Theorem.Nat.Lt.is.Le.Ne
+public import Lemma.Bool.UFn.of.Eq
 open Bool Nat
+public section
 
 
 @[path]
@@ -31,3 +34,4 @@ private lemma main
 
 
 -- created on 2025-06-20
+-- updated on 2026-11-29

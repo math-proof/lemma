@@ -22,5 +22,16 @@ private lemma main
 -- proof
   aesop
 
+@[path, comm, mp, mpr, Fun, Fun.comm, Fun.mp, Fun.mpr]
+private lemma Fun
+  [XEq α]
+-- given
+  (a b : Fin n → α) :
+-- imply
+  a ≈ b ↔ ∀ i : Fin n, a[i] ≈ b[i] := by
+-- proof
+  rfl
+
 
 -- created on 2025-12-23
+-- updated on 2026-11-29

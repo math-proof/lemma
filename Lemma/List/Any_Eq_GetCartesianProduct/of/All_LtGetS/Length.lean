@@ -1,8 +1,11 @@
-import Lemma.List.LengthCartesianProduct.eq.Prod
-import Lemma.List.CartesianProductNil.eq.ListNil
-import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
-import Lemma.List.GetFlatten_AddMul.eq.Get.of.Lt.GtLength.All_EqLength
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthCartesianProduct.eq.Prod
+public import Theorem.List.CartesianProductNil.eq.ListNil
+public import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
+public import Lemma.List.GetFlatten_AddMul.eq.Get.of.Lt.GtLength.All_EqLength
 open List Nat
+public section
 
 
 @[path]
@@ -52,3 +55,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

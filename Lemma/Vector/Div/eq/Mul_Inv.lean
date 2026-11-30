@@ -23,6 +23,18 @@ private lemma main
   rw [GetMul.eq.MulGet.fin]
   apply div_eq_mul_inv
 
+@[path, comm]
+private lemma Fun
+  [DivInvMonoid α]
+-- given
+  (X : Fin m → Fin n → α)
+  (A : Fin n → α) :
+-- imply
+  X / A = X * A⁻¹ := by
+-- proof
+  ext i j
+  exact div_eq_mul_inv X[i][j] A[j]
+
 
 -- created on 2025-09-24
--- updated on 2026-11-20
+-- updated on 2026-11-29

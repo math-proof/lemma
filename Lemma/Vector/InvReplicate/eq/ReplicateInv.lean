@@ -14,6 +14,17 @@ private lemma main
   ext i
   simp
 
+@[path, Fun]
+private lemma Fun
+  [Inv α]
+-- given
+  (a : α) :
+-- imply
+  (Function.replicate n a)⁻¹ = Function.replicate n a⁻¹ := by
+-- proof
+  ext i
+  simp [Function.replicate]
+
 
 -- created on 2025-09-24
--- updated on 2026-11-20
+-- updated on 2026-11-29

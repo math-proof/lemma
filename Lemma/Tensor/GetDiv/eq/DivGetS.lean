@@ -1,7 +1,7 @@
 import Instance.Data.Tensor.Tensor
 import Lemma.Tensor.LengthDiv.eq.Length
 import Lemma.Tensor.Length
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.Vector.DivCastS.as.Div.of.Eq
 import Lemma.Vector.SplitAtDiv.eq.DivSplitAtS

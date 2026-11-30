@@ -3,10 +3,10 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Theorem.Nat.MulAddEqAddMulS
-public import Theorem.Nat.All.of.All_Nat_induction
-public import Theorem.Nat.Eq0Add
-public import Theorem.Nat.Eq_Add
-public import Lemma.Nat.Mul.eq.AddMul
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.Eq0Add
+public import Lemma.Nat.Eq_Add
+public import Theorem.Nat.Mul.eq.AddMul
 public import Lemma.Nat.EqMul__0
 open Chapter2 hiding Nat
 open Chapter2.Nat

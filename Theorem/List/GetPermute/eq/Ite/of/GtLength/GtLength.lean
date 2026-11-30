@@ -2,29 +2,29 @@ module
 
 public import Theorem.Data.List.List.Part2
 public import Theorem.List.Permute.eq.Ite
-public import Theorem.List.GetAppend.eq.Get.of.GtLength
-public import Theorem.List.GetTake.eq.Get.of.GtLengthTake
+public import Lemma.List.GetAppend.eq.Get.of.GtLength
+public import Lemma.List.GetTake.eq.Get.of.GtLengthTake
 public import Lemma.List.LengthTake.eq.Min_Length
-public import Theorem.Nat.EqMin.of.Lt
+public import Lemma.Nat.EqMin.of.Lt
 public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-public import Theorem.List.GetSlice.eq.Get_Add.of.GtLengthSlice
+public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.AddAdd.eq.Add_Add
 public import Theorem.Nat.EqSubAdd
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
 public import Theorem.List.LengthAppend.eq.AddLengthS
-public import Theorem.List.LengthCons.eq.Add1Length
+public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.LengthDrop.eq.SubLength
-public import Theorem.Nat.EqAdd_Sub.of.Ge
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Theorem.List.GetDrop.eq.Get_Add.of.GtLength_Add
 public import Theorem.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Theorem.Nat.Gt.is.Ge.Ne
 public import Theorem.Nat.LeAdd_1.of.Lt
-public import Theorem.Nat.Le_Sub.of.LeAdd
+public import Lemma.Nat.Le_Sub.of.LeAdd
 
-public import Theorem.List.LengthSlice.eq.SubMin_Length
+public import Lemma.List.LengthSlice.eq.SubMin_Length
 public import Theorem.Nat.Le_Sub.is.LeAdd.of.Le
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.Nat.LeAdd_1

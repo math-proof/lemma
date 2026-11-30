@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.LieGroups.code.KFinite.Part3
 public import Theorem.Complex.IsKFinite0
 public import Theorem.Fin.Any_Eq_SMul.of.All_ToMonoidHom.IsIrreducible
-public import Theorem.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
+public import Lemma.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
 public import Def.v1.Atlas.LieGroups.code.SchurLemma
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic

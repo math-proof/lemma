@@ -1,6 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Vector.Basic
+public import Instance.Data.Fin.Fun
 public import Instance.Data.Vector.Basic.Arithmetic
 public import Lemma.Vector.Div.eq.Map₂
 open Vector
@@ -24,6 +25,17 @@ private lemma main
   simp [GetElem.getElem]
   rw [Div.eq.Map₂]
   rw [List.Vector.get_map₂]
+
+@[path, Fun]
+private lemma Fun
+  [Div α]
+-- given
+  (a b : Fin n → α)
+  (i : Fin n) :
+-- imply
+  (a / b)[i] = a[i] / b[i] := by
+-- proof
+  rfl
 
 
 -- created on 2025-09-23

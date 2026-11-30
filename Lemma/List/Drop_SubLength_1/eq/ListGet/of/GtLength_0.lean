@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Theorem.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
+import Lemma.List.Drop.eq.Cons_Drop_Add_1.of.GtLength
 import Lemma.Nat.EqAddSub.of.Ge
 import Lemma.List.Drop.eq.Nil
 import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0

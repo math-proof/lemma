@@ -1,4 +1,5 @@
 import Instance.Data.Tensor.Defs.Part2
+import Instance.Data.Fin.Arithmetic
 
 
 /--
@@ -21,6 +22,21 @@ private lemma main
   simp only [List.Vector.get_map₂]
   apply (div_div_div_cancel_right₀ h _ _).symm
 
+@[path, comm]
+private lemma ndarray
+  [CommGroupWithZero α]
+  {A : α}
+-- given
+  (h : A ≠ 0)
+  (X Y : NDArray α s) :
+-- imply
+  X / Y = X / A / (Y / A) := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  simp only [HDiv.hDiv]
+  apply (div_div_div_cancel_right₀ h _ _).symm
+
 
 -- created on 2025-09-26
--- updated on 2026-11-20
+-- updated on 2026-11-29

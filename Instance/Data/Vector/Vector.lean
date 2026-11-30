@@ -10,7 +10,7 @@ public import Lemma.Vector.GetMul.eq.MulGetS
 public import Lemma.Vector.GetAdd.eq.AddGetS
 public import Lemma.Vector.GetInv.eq.InvGet
 public import Lemma.Vector.GetNeg.eq.NegGet
-public import Theorem.Vector.NeReplicateS.of.Ne.Gt_0
+public import Lemma.Vector.NeReplicateS.of.Ne.Gt_0
 public import Lemma.List.EqGet__1
 public import Lemma.Vector.EqGet0_0
 

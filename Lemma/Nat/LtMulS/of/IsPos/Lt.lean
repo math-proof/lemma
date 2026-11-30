@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_3.Part2
 public import Lemma.Nat.GtMul.of.IsPos.Gt
-public import Theorem.Nat.GtIffLt
+public import Lemma.Nat.GtIffLt
 open Chapter2.Nat Nat
 public section
 

@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.DropTake.eq.ListGet.of.GtLength
+public import Lemma.List.DropTake.eq.ListGet.of.GtLength
 
 public section
 

@@ -1,8 +1,8 @@
 module
 
-public import Theorem.Nat.EqAddMulDiv
+public import Lemma.Nat.EqAddMulDiv
 public import Theorem.Nat.LtDiv.of.Lt_Mul
-public import Theorem.Nat.LtMod.of.Gt_0
+public import Lemma.Nat.LtMod.of.Gt_0
 public import Theorem.Nat.Gt_0.of.GtMul
 
 public section

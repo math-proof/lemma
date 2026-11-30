@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
 open Garrett
+public section
 
 
 /--
@@ -1086,4 +1088,4 @@ private lemma bilinReflect_invol_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-11-30

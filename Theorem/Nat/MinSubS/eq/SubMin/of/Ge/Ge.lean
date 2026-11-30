@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Theorem.Nat.EqSubAdd
-public import Theorem.Nat.MinAddS.eq.AddMin
+public import Lemma.Nat.MinAddS.eq.AddMin
 
 public section
 

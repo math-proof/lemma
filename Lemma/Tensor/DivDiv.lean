@@ -19,6 +19,20 @@ private lemma main
   simp [h_fun]
   simp [div_div, mul_comm a b]
 
+@[path]
+private lemma ndarray
+  [DivisionCommMonoid α]
+-- given
+  (X : NDArray α s)
+  (a b : α) :
+-- imply
+  X / a / b = X / b / a := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  change X.data i / a / b = X.data i / b / a
+  simp [div_div, mul_comm a b]
+
 
 -- created on 2025-09-26
--- updated on 2026-11-20
+-- updated on 2026-11-29

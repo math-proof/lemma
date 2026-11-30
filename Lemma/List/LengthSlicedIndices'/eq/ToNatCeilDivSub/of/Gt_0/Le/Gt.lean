@@ -1,12 +1,17 @@
-import Lemma.Int.LtCoeS.is.Lt
-import Lemma.Int.GeCeil
-import Lemma.Nat.Gt.of.Ge.Gt
-import Lemma.Int.EqToNat.of.Gt_0
-import Lemma.Nat.LeMulS.of.Le.Gt_0
-import Lemma.Rat.EqMulDiv.of.Gt_0
-import Lemma.Nat.Coe.is.Eq
-import Lemma.List.LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Theorem.Rat.LtDivS.of.Lt.Gt_0
+public import Lemma.Int.LtCoeS.is.Lt
+public import Lemma.Int.GeCeil
+public import Lemma.Nat.Gt.of.Ge.Gt
+public import Lemma.Int.EqToNat.of.Gt_0
+public import Lemma.Nat.LeMulS.of.Le.Gt_0
+public import Lemma.Rat.EqMulDiv.of.Gt_0
+public import Lemma.Nat.Coe.is.Eq
+public import Lemma.List.LengthSlicedIndices'.eq.CeilDivSub.of.Gt_0.Le.Gt.Sub.le.Mul
 open List Int Nat Rat
+public section
 
 
 @[path]
@@ -40,4 +45,4 @@ private lemma main
 
 
 -- created on 2025-05-04
--- updated on 2025-05-05
+-- updated on 2026-11-29

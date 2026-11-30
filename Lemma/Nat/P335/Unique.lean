@@ -1,9 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_3_3.Part2
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Chapter3.SetTheory.Set
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.Analysis.Section_3_3.Part2
+open Chapter3.SetTheory Chapter3.SetTheory.Set
+public section
 
 
 /--
@@ -11,14 +11,13 @@ open Chapter3.SetTheory.Set
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {x: Chapter3.Nat} :
 -- imply
-  ∃! y: Chapter3.Nat, P_3_3_5 x y :=
+  ∃! y: Chapter3.Nat, P_3_3_5 x y := by
 -- proof
-  by
     apply ExistsUnique.intro 7 <;> simp [P_3_3_5]
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

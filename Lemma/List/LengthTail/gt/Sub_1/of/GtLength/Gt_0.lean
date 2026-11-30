@@ -1,6 +1,9 @@
-import Lemma.Nat.Le.of.Lt_Add_1
-import Lemma.Nat.LtSub_1.of.Le.Gt_0
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Le.of.Lt_Add_1
+public import Theorem.Nat.LtSub_1.of.Le.Gt_0
 open Nat
+public section
 
 
 @[path]
@@ -22,3 +25,4 @@ private lemma main
 
 
 -- created on 2025-05-05
+-- updated on 2026-11-29

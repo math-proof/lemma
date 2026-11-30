@@ -1,6 +1,9 @@
-import Lemma.List.EqLengthSlice_Mul.of.Lt
-import Lemma.List.ProdTakeMapCast.eq.ProdTake
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.EqLengthSlice_Mul.of.Lt
+public import Lemma.List.ProdTakeMapCast.eq.ProdTake
 open List
+public section
 
 
 @[path]
@@ -17,3 +20,4 @@ private lemma main
 
 
 -- created on 2025-11-15
+-- updated on 2026-11-29

@@ -1,9 +1,9 @@
 module
 
 public import Abbrev.Analysis.Section_3_3.Part2
-public import Theorem.Nat.P333a.Unique
-public import Theorem.Set.P333c.Unique
-public import Theorem.Nat.P335.Unique
+public import Lemma.Nat.P333a.Unique
+public import Lemma.Set.P333c.Unique
+public import Lemma.Nat.P335.Unique
 
 @[expose] public section
 

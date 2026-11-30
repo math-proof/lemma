@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Class.v1.Atlas.Buildings.code.GeometricAlgebra.FlagsParabolics.Part3
-public import Theorem.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
+public import Lemma.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.LinearAlgebra.Projection
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas

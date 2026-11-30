@@ -1,6 +1,9 @@
-import Lemma.List.ProdTake.eq.Mul_ProdDropTake.of.Ge
-import Lemma.List.Slice.eq.DropTake
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.ProdTake.eq.Mul_ProdDropTake.of.Ge
+public import Lemma.List.Slice.eq.DropTake
 open List
+public section
 
 
 @[path]
@@ -17,4 +20,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2025-11-28
+-- updated on 2026-11-29

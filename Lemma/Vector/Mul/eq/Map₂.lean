@@ -15,6 +15,16 @@ private lemma main
 -- proof
   rfl
 
+@[path, Fun]
+private lemma Fun
+  [Mul α]
+-- given
+  (a b : Fin n → α) :
+-- imply
+  a * b = a.map₂ HMul.hMul b :=
+-- proof
+  rfl
+
 
 -- created on 2025-06-22
 -- updated on 2026-11-29

@@ -1,10 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.CoxeterComplexFoldings
-open ChamberComplex Garrett.ExchangeDeletion AptIsCoxeterProof CoxeterComplexData
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.CoxeterComplexFoldings
 open scoped Classical
-open Garrett.ExchangeDeletion
-open AptIsCoxeterProof
+open ChamberComplex Garrett.ExchangeDeletion AptIsCoxeterProof CoxeterComplexData
+public section
 
 
 /--
@@ -632,4 +632,4 @@ private lemma conjugatedF_eq_6
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

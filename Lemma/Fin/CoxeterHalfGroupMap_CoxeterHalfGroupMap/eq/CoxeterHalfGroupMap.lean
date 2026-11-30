@@ -1,8 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterFoldingHelpers
-open ChamberComplex
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterFoldingHelpers
 open scoped Classical
+open ChamberComplex
+public section
 
 
 /--
@@ -78,6 +80,5 @@ private lemma coxeterHalfChamberMap_maximal
   · exact (hsurj (M.toCoxeterSystem.simple i * φ E)).choose_spec.1
 
 
-
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

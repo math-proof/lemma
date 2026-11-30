@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Random.SinglePSpace.of.AEMeasurable
+public import Lemma.Random.SinglePSpace.of.AEMeasurable
 
 public section
 

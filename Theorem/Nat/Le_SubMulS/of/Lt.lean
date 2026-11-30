@@ -1,7 +1,7 @@
 module
 
-public import Theorem.Nat.AddMul.le.Mul
-public import Theorem.Nat.Le_Sub.of.LeAdd
+public import Lemma.Nat.AddMul.le.Mul
+public import Lemma.Nat.Le_Sub.of.LeAdd
 public import Mathlib
 
 public section

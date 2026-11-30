@@ -1,3 +1,4 @@
+import Def.Data.Tensor.Stack
 import Instance.Data.Tensor.Tensor
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Nat.Eq_0.of.Le_0
@@ -31,6 +32,20 @@ private lemma main
   simp [GetElem.getElem]
   rfl
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α (s₀ :: s)) :
+-- imply
+  X.data = (NDArray.Stack s₀ fun i => X[i]).data := by
+-- proof
+  funext j
+  simp only [NDArray.Stack, List.tail_cons]
+  congr 1
+  simp only [Fin.ext_iff]
+  rw [Nat.mul_comm (j.val / s.prod) s.prod, Nat.add_comm]
+  exact (Nat.mod_add_div j.val s.prod).symm
+
 
 -- created on 2025-05-06
--- updated on 2026-10-26
+-- updated on 2026-11-29

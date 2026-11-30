@@ -1,4 +1,5 @@
 import Instance.Data.Tensor.Defs.Part2
+import Instance.Data.Fin.Arithmetic
 
 
 @[path]
@@ -12,6 +13,17 @@ private lemma main
 -- proof
   rfl
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (a : α)
+  (X : NDArray α s) :
+-- imply
+  (a * X).data = a * X.data :=
+-- proof
+  rfl
+
 
 -- created on 2026-01-06
--- updated on 2026-11-20
+-- updated on 2026-11-29

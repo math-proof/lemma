@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path, comm]
@@ -8,10 +10,10 @@ private lemma main
 -- given
   (a b : ℚ) :
 -- imply
-  ↑(a + b) = (a + b : α) :=
+  ↑(a + b) = (a + b : α) := by
 -- proof
-  Rat.cast_add a b
+  apply Rat.cast_add a b
 
 
 -- created on 2025-03-25
--- updated on 2026-10-26
+-- updated on 2026-11-29

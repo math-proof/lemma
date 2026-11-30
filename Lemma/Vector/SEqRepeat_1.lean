@@ -1,5 +1,5 @@
 import Def.Data.Vector.Basic.Part2
-import Theorem.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Fin.Eq_Fin.of.EqVal
 import Lemma.Vector.EqGetReplicate
 import Lemma.Vector.GetFlatten_AddMul.eq.Get

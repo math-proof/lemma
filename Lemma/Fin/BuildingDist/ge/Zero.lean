@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.AffineCurvature.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.AffineCurvature.Part2
 open ChamberComplex AffineBuilding
+public section
 
 
 /--
@@ -194,6 +196,5 @@ private lemma negCurvatureIneq
   linarith
 
 
-
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

@@ -1,6 +1,8 @@
-import Initialize.Tactic.Attr.Basic
-import Mathlib
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open IsDedekindDomain NumberField
+public section
 
 
 @[path]
@@ -31,3 +33,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-29

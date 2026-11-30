@@ -1,7 +1,10 @@
-import Lemma.List.EqTakeAppend.of.Eq_Length
-import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
-import Lemma.Nat.Le.of.Le.Le
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.EqTakeAppend.of.Eq_Length
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
+public import Theorem.Nat.Le.of.Le.Le
 open List Nat
+public section
 
 
 @[path]
@@ -25,4 +28,4 @@ private lemma main
 
 
 -- created on 2025-10-03
--- updated on 2025-11-27
+-- updated on 2026-11-29

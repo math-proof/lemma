@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.LieGroups.code.Admissible.Part3
-public import Theorem.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
+public import Lemma.LinearMap.EqContinuousLinearEquivOfBijective.of.Bijective
 public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
 public import Theorem.Complex.IsKFinite0
 public import Def.v1.Atlas.LieGroups.code.SmoothVectors

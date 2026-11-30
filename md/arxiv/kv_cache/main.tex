@@ -315,7 +315,7 @@ The block $[i<n]f(i)$ equals $Z(n)$ by the hypothesis at $n$ and Lemma~\ref{lem:
 \paragraph{Step 4: identify the last row.}
 The singleton $[f(n)]$ is attention of $Q(n)$ against
 $K_{:n+1}[(n+1-\ell):(n+1)]\SEq K_w\concat[K(n)]$ (and likewise for $V$).
-Transposing concatenated row-blocks is concatenation of transposes up to shape cast (\texttt{Tensor.TAppend.as.AppendTS}).
+Transposing concatenated row-blocks is concatenation of transposes up to shape cast (\texttt{Matrix.TVstack.eq.Hstack\_T}).
 Composing with softmax-scale-matmul yields $\rowop$, giving~\eqref{eq:conc}.
 
 \section{Formalization artifact}
@@ -344,7 +344,7 @@ Tensor.GetSlice.eq...All_Eq_DotSoftmaxAdd_DivDot_T  (kv_cache)
 |   |-- Tensor.GetDot_TGetSlice.as.Dot_Get
 |   `-- Tensor.GetSliceGetDiv.eq.DivGetSliceGet
 |-- Tensor.SEqAppendS.of.SEq.SEq
-`-- Tensor.TAppend.as.AppendTS
+`-- Matrix.TVstack.eq.Hstack\_T
 \end{verbatim}
 \caption{Import graph for the Lean proof of Theorem~\ref{thm:kv-cache}.}
 \label{fig:deps}

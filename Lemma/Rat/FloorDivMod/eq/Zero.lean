@@ -1,5 +1,5 @@
 import Lemma.Rat.FloorDiv.eq.Zero.of.Lt
-import Theorem.Nat.LtCoeS.is.Lt
+import Lemma.Nat.LtCoeS.is.Lt
 import Lemma.Nat.LtMod.of.Ne_0
 open Nat Rat
 

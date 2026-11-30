@@ -1,11 +1,11 @@
 module
 
-public import Theorem.Int.EqSub.is.Eq_Add
-public import Theorem.Rat.EqToNatCeil_0.of.Le
-public import Theorem.Rat.ToNatCeilDivNeg.eq.Zero
-public import Theorem.Rat.CoeAdd.eq.AddCoeS
-public import Theorem.List.LengthSlicedIndices'.eq.ToNatCeilDivSub.of.Gt_0.Le.Gt
-public import Theorem.List.LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt
+public import Lemma.Int.EqSub.is.Eq_Add
+public import Lemma.Rat.EqToNatCeil_0.of.Le
+public import Lemma.Rat.ToNatCeilDivNeg.eq.Zero
+public import Lemma.Rat.CoeAdd.eq.AddCoeS
+public import Lemma.List.LengthSlicedIndices'.eq.ToNatCeilDivSub.of.Gt_0.Le.Gt
+public import Lemma.List.LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt
 public import Def.Data.List.Slice
 
 public section

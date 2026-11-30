@@ -1,5 +1,5 @@
 import Def.Data.Tensor.Prod
-import Theorem.Tensor.Eq.is.EqDataS
+import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.Map₂.eq.Map.of.Eq_1
 import Instance.Data.Tensor.Defs.Part2
 open Tensor Vector

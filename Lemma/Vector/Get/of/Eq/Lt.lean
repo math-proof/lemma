@@ -15,6 +15,16 @@ private lemma main
 -- proof
   rw [h]
 
+@[path]
+private lemma Fun
+  {a b : Fin n → α}
+  {i : Fin n}
+-- given
+  (h : a = b) :
+-- imply
+  a[i] = b[i] := by
+-- proof
+  rw [h]
 
 @[path]
 private lemma nat
@@ -28,5 +38,17 @@ private lemma nat
 -- proof
   simp [h]
 
+@[path]
+private lemma Fun_nat
+  {v : Fin n → α}
+  {i j : Fin n}
+-- given
+  (h : i = j) :
+-- imply
+  v[i] = v[j] := by
+-- proof
+  simp [h]
+
 
 -- created on 2025-07-06
+-- updated on 2026-11-29

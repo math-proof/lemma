@@ -5,7 +5,7 @@ public import Mathlib.Probability.Kernel.Composition.MapComap
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Mathlib.Order.Interval.Finset.Nat
 public import Instance.Probability.Process.StochasticProcessTypes.Part3
-public import Theorem.Random.Sum_ToReal.eq.One
+public import Lemma.Random.Sum_ToReal.eq.One
 public import Def.Probability.Process.MarkovChain.Part2
 
 /-!

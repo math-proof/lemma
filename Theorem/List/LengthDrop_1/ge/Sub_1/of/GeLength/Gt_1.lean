@@ -1,7 +1,7 @@
 module
 
 public import Theorem.List.Tail.eq.Drop_1
-public import Theorem.List.LengthTail.ge.Sub_1.of.GeLength.Gt_0
+public import Lemma.List.LengthTail.ge.Sub_1.of.GeLength.Gt_0
 
 public section
 

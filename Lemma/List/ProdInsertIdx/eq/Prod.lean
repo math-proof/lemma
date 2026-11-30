@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 @[path, comm]
@@ -16,3 +18,4 @@ private lemma main
 
 
 -- created on 2025-06-08
+-- updated on 2026-11-29

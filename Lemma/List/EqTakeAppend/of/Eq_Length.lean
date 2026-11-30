@@ -1,6 +1,8 @@
-import Initialize.Tactic.Attr.Basic
-import Lemma.List.EqTakeAppend
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.EqTakeAppend
 open List
+public section
 
 
 @[path]
@@ -17,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-05-17
+-- updated on 2026-11-29

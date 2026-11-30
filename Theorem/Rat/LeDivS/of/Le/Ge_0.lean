@@ -4,7 +4,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Rat.Div.eq.Mul_Inv
 public import Theorem.Rat.GeInv_0.is.Ge_0
-public import Theorem.Nat.LeMulS.of.Le.Ge_0
+public import Lemma.Nat.LeMulS.of.Le.Ge_0
 
 public section
 

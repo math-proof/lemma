@@ -1,9 +1,9 @@
 module
 
-public import Theorem.Random.Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top
-public import Theorem.Random.Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0
-public import Theorem.Random.IsProbabilityMeasure.of.Gt_0
-public import Theorem.Random.Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral
+public import Lemma.Random.Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top
+public import Lemma.Random.Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0
+public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.EReal.Operations

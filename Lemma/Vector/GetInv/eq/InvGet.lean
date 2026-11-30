@@ -2,6 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Vector.Basic
 public import Instance.Data.Vector.Basic.Arithmetic
+public import Instance.Data.Fin.Fun
 public section
 
 
@@ -17,6 +18,17 @@ private lemma main
   [Inv α]
 -- given
   (x : List.Vector α n)
+  (i : Fin n) :
+-- imply
+  x⁻¹[i] = x[i]⁻¹ := by
+-- proof
+  simp [Inv.inv]
+
+@[path, comm, Fun, Fun.comm]
+private lemma Fun
+  [Inv α]
+-- given
+  (x : Fin n → α)
   (i : Fin n) :
 -- imply
   x⁻¹[i] = x[i]⁻¹ := by

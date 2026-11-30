@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.ExtendingIsometries
 public import Theorem.Submodule.OfEq.eq.M.of.Eq
-public import Theorem.Fin.Eq.of.Ne_0.All_Eq
+public import Lemma.Fin.Eq.of.Ne_0.All_Eq
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
 
 @[expose] public section

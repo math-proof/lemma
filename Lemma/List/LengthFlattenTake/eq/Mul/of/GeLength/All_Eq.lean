@@ -1,5 +1,8 @@
-import Lemma.List.MapTake.eq.Replicate.of.GeLength.All_Eq
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.MapTake.eq.Replicate.of.GeLength.All_Eq
 open List
+public section
 
 
 @[path]
@@ -18,4 +21,4 @@ private lemma main
 
 
 -- created on 2025-06-13
--- updated on 2025-06-14
+-- updated on 2026-11-29

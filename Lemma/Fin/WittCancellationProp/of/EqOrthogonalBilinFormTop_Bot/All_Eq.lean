@@ -1,8 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
-import Lemma.Fin.Eq.of.Ne_0.All_Eq
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
+public import Lemma.Fin.Eq.of.Ne_0.All_Eq
 open Garrett
+public section
+
 
 /--
 [bilinReflect_preserves](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
@@ -1084,6 +1087,5 @@ private lemma main
   wittCancellationProp_of_symmetric_local hSym hNd
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-11-30

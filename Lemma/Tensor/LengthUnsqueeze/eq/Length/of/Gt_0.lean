@@ -1,6 +1,6 @@
-import Theorem.Tensor.Length.eq.Get_0.of.GtLength_0
+import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 import Def.Data.Tensor.Unsqueeze
-import Theorem.List.LengthInsertIdx.eq.Add1Length.of.GeLength
+import Lemma.List.LengthInsertIdx.eq.Add1Length.of.GeLength
 import Lemma.List.LengthInsertIdx.eq.Length.of.LtLength
 import Lemma.List.InsertIdxCons.eq.Cons_InsertIdx.of.Gt_0
 open Tensor List Bool Nat

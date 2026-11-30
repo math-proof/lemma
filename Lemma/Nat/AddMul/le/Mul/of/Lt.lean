@@ -1,6 +1,9 @@
-import Lemma.Nat.AddMul.eq.Mul_Add_1
-import Lemma.Nat.LeMulS.of.Ge_0.Le
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.AddMul.eq.Mul_Add_1
+public import Lemma.Nat.LeMulS.of.Ge_0.Le
 open Nat
+public section
 
 
 @[path]
@@ -17,3 +20,4 @@ private lemma main
 
 
 -- created on 2025-05-31
+-- updated on 2026-11-29

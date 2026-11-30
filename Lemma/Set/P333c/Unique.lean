@@ -1,9 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_3_3.Part2
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Chapter3.SetTheory.Set
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.Analysis.Section_3_3.Part2
+open Chapter3.SetTheory Chapter3.SetTheory.Set
+public section
 
 
 /--
@@ -11,12 +11,11 @@ open Chapter3.SetTheory.Set
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {x: (Chapter3.Nat \ {(0:Object)}: Chapter3.Set)} :
 -- imply
-  ∃! y: Chapter3.Nat, P_3_3_3c x y :=
+  ∃! y: Chapter3.Nat, P_3_3_3c x y := by
 -- proof
-  by
     -- Some technical unpacking here due to the subtle distinctions between the `Object` type,
     -- sets converted to subtypes of `Object`, and subsets of those sets.
     obtain ⟨ x, hx ⟩ := x
@@ -41,4 +40,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

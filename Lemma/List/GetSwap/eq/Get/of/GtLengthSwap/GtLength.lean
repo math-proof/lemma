@@ -1,6 +1,10 @@
-import Lemma.List.LengthSwap.eq.Length
-import Lemma.List.GetElemSwap.eq.SomeGet
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthSwap.eq.Length
+public import Theorem.List.GetElemSwap.eq.SomeGet
+public import Mathlib
 open List
+public section
 
 
 @[path]
@@ -20,8 +24,7 @@ private lemma main
   aesop
 
 
-@[path]
-private lemma left
+public theorem List.GetSwap.eq.Get.of.GtLengthSwap.GtLength.left
   {s : List α}
   {i j : ℕ}
 -- given
@@ -39,3 +42,4 @@ private lemma left
 
 
 -- created on 2025-05-17
+-- updated on 2026-11-29

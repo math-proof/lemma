@@ -18,36 +18,36 @@ public import Def.Data.Tensor.VStack
 public import Theorem.Bool.HEq.of.All_HEq
 public import Theorem.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
-public import Theorem.Nat.GtVal_0.of.Ne_0
+public import Lemma.Nat.GtVal_0.of.Ne_0
 public import Lemma.Nat.LtSubS_1.of.Lt.Ne_0
-public import Theorem.Nat.Ge_1.of.Gt_0
-public import Theorem.Nat.EqAddSub.of.Ge
-public import Theorem.Nat.EqAddMulDiv
-public import Theorem.Int.LtToNatAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
-public import Theorem.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
+public import Lemma.Nat.Ge_1.of.Gt_0
+public import Lemma.Nat.EqAddSub.of.Ge
+public import Lemma.Nat.EqAddMulDiv
+public import Lemma.Int.LtToNatAdd_Mul_DivSub1Sign_2.of.In_IcoNeg
+public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
 public import Theorem.List.HeadD.eq.Get_0.of.GtLength_0
 public import Theorem.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
 public import Theorem.List.GtLength_0.of.Cons.in.CartesianProduct
 public import Theorem.List.EqCons_Tail.of.GtLength_0
-public import Theorem.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
+public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
 public import Theorem.List.EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1
 public import Theorem.List.Sub_1.lt.LengthTail.of.In_Ioo0Length
-public import Theorem.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
-public import Theorem.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
+public import Lemma.List.GetTail.eq.Get_Add_1.of.Lt_SubLength_1
+public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 public import Theorem.List.GetEraseIdx.eq.Get.of.Gt.GtLength
-public import Theorem.List.In_CartesianProduct.of.In_CartesianProductCons
+public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
 public import Theorem.List.Lt.of.In_CartesianProductCons
-public import Theorem.Tensor.Length.eq.Get_0.of.GtLength_0
+public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Theorem.Tensor.GtLength_0.of.GtLength_0
-public import Theorem.Tensor.Eq.is.EqDataS
-public import Theorem.Tensor.DataAdd.eq.AddDataS
-public import Theorem.Tensor.DataMul.eq.MulDataS
-public import Theorem.Tensor.DataDiv.eq.DivDataS
-public import Theorem.Tensor.DataNeg.eq.NegData
-public import Theorem.Tensor.DataInv.eq.InvData
-public import Theorem.Tensor.EqData0'0
+public import Lemma.Tensor.Eq.is.EqDataS
+public import Lemma.Tensor.DataAdd.eq.AddDataS
+public import Lemma.Tensor.DataMul.eq.MulDataS
+public import Lemma.Tensor.DataDiv.eq.DivDataS
+public import Lemma.Tensor.DataNeg.eq.NegData
+public import Lemma.Tensor.DataInv.eq.InvData
+public import Lemma.Tensor.EqData0'0
 public import Theorem.Tensor.Length.eq.Get_0.of.GtLength
-public import Theorem.Tensor.EqLength
+public import Lemma.Tensor.EqLength
 public import Theorem.Tensor.LengthMap.eq.Length
 public import Theorem.Tensor.Eq.is.Item
 public import Def.Data.Tensor.Tensor
@@ -273,6 +273,17 @@ instance [DivInvMonoid α] : DivInvMonoid (Tensor α s) where
     rw [DataInv.eq.InvData]
     rw [DivInvMonoid.div_eq_mul_inv]
 
+theorem ndarray_data_injective : Function.Injective (NDArray.data : NDArray α s → Fin s.prod → α) := by
+  intro A B h
+  cases A
+  cases B
+  cases h
+  rfl
+
+instance [DivInvMonoid α] : DivInvMonoid (NDArray α s) :=
+  Function.Injective.divInvMonoid NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
 instance [NeZero s.prod] [Nontrivial α] : Nontrivial (Tensor α s) where
   exists_pair_ne := by
     let ⟨a, b, h_eq⟩ := Nontrivial.exists_pair_ne (α := List.Vector α s.prod)
@@ -297,6 +308,14 @@ instance [CommSemiring α] : CommSemiring (Tensor α s) where
 
 instance [AddCommGroup α] : AddCommGroup (Tensor α s) where
   add_comm := add_comm
+
+instance [AddCommGroup α] : AddCommGroup (NDArray α s) :=
+  Function.Injective.addCommGroup NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
+instance [AddCommMonoid α] : AddCommMonoid (NDArray α s) :=
+  Function.Injective.addCommMonoid NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl)
 
 instance [AddGroupWithOne α] : AddGroupWithOne (Tensor α s) where
 

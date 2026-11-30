@@ -1,4 +1,4 @@
-import Theorem.List.TakeCons.eq.Cons_Take.of.Gt_0
+import Lemma.List.TakeCons.eq.Cons_Take.of.Gt_0
 import Initialize.Tactic.Attr.Basic
 open List
 

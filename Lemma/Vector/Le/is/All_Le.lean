@@ -1,3 +1,5 @@
+import Instance.Data.Fin.Arithmetic
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Basic.Arithmetic
 import Theorem.Data.Vector.Basic
 
@@ -19,6 +21,16 @@ private lemma main
 -- proof
   rfl
 
+@[path, comm, Fun, mp, mpr]
+private lemma Fun
+  [LE α]
+-- given
+  (a b : Fin n → α) :
+-- imply
+  a ≤ b ↔ ∀ i : Fin n, a[i] ≤ b[i] := by
+-- proof
+  rfl
+
 
 -- created on 2026-07-27
--- updated on 2026-11-20
+-- updated on 2026-11-29

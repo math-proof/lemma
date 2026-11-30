@@ -3,7 +3,7 @@ module
 public import Mathlib
 
 public import Batteries.Data.List.Lemmas
-public import Theorem.List.Swap
+public import Lemma.List.Swap
 
 public section
 

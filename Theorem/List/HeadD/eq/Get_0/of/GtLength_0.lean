@@ -1,7 +1,7 @@
 module
 
 public import Lemma.Nat.Ne.of.Gt
-public import Theorem.List.HeadD.eq.Get_0.of.NeLength_0
+public import Lemma.List.HeadD.eq.Get_0.of.NeLength_0
 
 public section
 

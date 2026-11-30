@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Arithmetic
 import Instance.Data.Tensor.Defs.Part2
 
 
@@ -12,6 +13,17 @@ private lemma main
 -- proof
   aesop
 
+@[path]
+private lemma ndarray
+  [Div α]
+-- given
+  (X : NDArray α s)
+  (n : NDArray α []) :
+-- imply
+  (X / n).data = X.data / n.data ⟨0, by simp⟩ := by
+-- proof
+  rfl
+
 
 -- created on 2025-09-24
--- updated on 2026-11-20
+-- updated on 2026-11-29

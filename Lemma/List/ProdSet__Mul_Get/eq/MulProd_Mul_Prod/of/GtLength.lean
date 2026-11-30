@@ -1,6 +1,9 @@
-import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
-import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
+public import Theorem.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
 open List Nat
+public section
 
 
 @[path, comm]
@@ -21,3 +24,4 @@ private lemma main
 
 
 -- created on 2025-07-17
+-- updated on 2026-11-29
