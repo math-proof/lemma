@@ -24,8 +24,8 @@ private lemma main
     ·
       rw [EqMin.of.Lt h_i]
       simp
-      rw [AddAdd.comm]
-      rw [EqAdd_Sub.of.Ge h]
+      have hi : i + 1 + (j - i) = j + 1 := by omega
+      rw [hi]
     ·
       apply Ge_Min.of.Ge h
   else

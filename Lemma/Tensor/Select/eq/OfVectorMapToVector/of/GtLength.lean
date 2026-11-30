@@ -47,7 +47,7 @@ private lemma main
     erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
     erw [GetMap.eq.UFnGet.of.Lt.fin (by grind)]
     erw [GetMap.eq.UFnGet.of.Lt.fin (by grind)]
-    erw [GetToVector.eq.Get.fin (i := ⟨q', by grind⟩)]
+    erw [GetToVector.eq.Get.fin (i := ⟨q', by exact q'.isLt⟩)]
     unfold Tensor.select
     simp
     erw [DataGet.eq.GetUnflattenData.fin (X := X)]

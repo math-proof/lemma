@@ -22,12 +22,12 @@ private lemma main
 
 @[path, comm]
 private lemma Fun
-  [AddMonoid α]
+  [AddCommMonoid α]
 -- given
   (a : Fin m → α)
   (b : Fin n → α) :
 -- imply
-  (a ++ b).sumFin = a.sumFin + b.sumFin := by
+  (a ++ b).sum = a.sum + b.sum := by
 -- proof
   simp [Sum.eq.SumVal.fun]
   simp [ValAppend.eq.AppendValS.fun]

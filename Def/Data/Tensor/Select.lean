@@ -2,7 +2,7 @@ module
 
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Vector.Basic.Part2
-public import Theorem.List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength
+public import Lemma.List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength
 
 @[expose] public section
 open List Tensor

@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Lemma.Vector.SumMapVal.eq.SumMap
 open Vector
 
@@ -20,22 +21,18 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add β] [MulZeroClass β] [RightDistribClass β]
+  [NonUnitalNonAssocSemiring β]
   {α : Type u}
 -- given
   (s : Fin n → α)
   (f : α → β)
   (const : β) :
 -- imply
-  (s.map fun x => f x * const).sumFin = (s.map f).sumFin * const := by
+  (s.map fun x => f x * const).sum = (s.map f).sum * const := by
 -- proof
-  have h₁ := SumMapVal.eq.SumMap.fun (s := s) (f := fun x => f x * const)
-  have h₂ := SumMapVal.eq.SumMap.fun (s := s) (f := f)
-  rw [← h₁, ← h₂]
-  induction s.val with
-  | nil => simp
-  | cons head tail ih =>
-    simp [ih, add_mul]
+  rw [Function.sum, Function.sum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+  rw [Finset.sum_mul]
+  simp [Function.map]
 
 
 -- created on 2025-10-03

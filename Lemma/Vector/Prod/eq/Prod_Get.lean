@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 import Lemma.List.Prod.eq.ProdFinLength_Get
@@ -31,10 +32,11 @@ private lemma Fun
 -- given
   (v : Fin n → α) :
 -- imply
-  v.prodFin = ∏ i : Fin n, v[i] := by
+  v.finprod = ∏ i : Fin n, v[i] := by
 -- proof
-  simp [Function.prodFin, List.prod_ofFn]
+  rw [Function.finprod, finprod_eq_prod_of_fintype]
+  simp only [getElem_fin_fin_apply]
 
 
 -- created on 2026-09-06
--- updated on 2026-11-29
+-- updated on 2026-11-30

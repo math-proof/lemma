@@ -27,9 +27,10 @@ private lemma Fun
 -- given
   (h₀ : i = i')
   (h₁ : s = s')
-  (h₂ : v ≃ v') :
+  (h₂ : @SEq ℕ (fun k => Fin k → α) n n' v v') :
 -- imply
-  Function.array_slice v i s ≃ Function.array_slice v' i' s' := by
+  @SEq ℕ (fun k => Fin k → α) (min s (n - i)) (min s' (n' - i'))
+    (Function.array_slice v i s) (Function.array_slice v' i' s') := by
 -- proof
   subst h₀ h₁
   simp [SEq] at h₂ ⊢

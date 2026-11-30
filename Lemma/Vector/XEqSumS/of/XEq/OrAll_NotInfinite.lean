@@ -17,9 +17,10 @@ private lemma main
   a.sum ≈ b.sum := by
 -- proof
   rw [Sum.eq.Sum_Get, Sum.eq.Sum_Get (v := b)]
-  apply Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
+  apply XEqSumS.of.All_XEq.OrAll_NotInfinite
   ·
-    obtain h_fin | h_ge | h_le := h_or
+    have h := h_or
+    obtain h_fin | h_ge | h_le := h
     ·
       exact Or.inl fun i => h_fin i
     ·
@@ -39,5 +40,33 @@ private lemma main
     intro i
     exact All_XEqGetS.of.XEq h_xeq i
 
+@[path]
+private lemma Fun
+  {a b : Fin n → ℝ*}
+-- given
+  (h_or :
+    (∀ i : Fin n, ¬(b[i] → ∞)) ∨
+    (b ≥ 0) ∨
+    (b ≤ 0))
+  (h_xeq : a ≈ b) :
+-- imply
+  a.sum ≈ b.sum := by
+-- proof
+  simp only [Function.sum, finsum_eq_sum_of_fintype]
+  apply XEqSumS.of.All_XEq.OrAll_NotInfinite
+  ·
+    have h := h_or
+    obtain h_fin | h_ge | h_le := h
+    ·
+      exact Or.inl h_fin
+    ·
+      exact Or.inr (Or.inl h_ge)
+    ·
+      exact Or.inr (Or.inr h_le)
+  ·
+    intro i
+    exact h_xeq i
+
 
 -- created on 2026-07-26
+-- updated on 2026-11-30

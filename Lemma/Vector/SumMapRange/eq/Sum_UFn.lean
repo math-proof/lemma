@@ -27,7 +27,7 @@ private lemma Fun
 -- given
   (v : Fin n → α) :
 -- imply
-  ((Function.range n).map v).sumFin = ∑ i : Fin n, v[i] := by
+  ((Function.range n).map v).sum = ∑ i : Fin n, v[i] := by
 -- proof
   rw [Sum.eq.Sum_Get.fun]
   congr 1

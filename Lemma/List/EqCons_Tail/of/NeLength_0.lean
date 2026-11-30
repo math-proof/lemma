@@ -9,7 +9,7 @@ private lemma main
 -- given
   (h : s.length ≠ 0) :
 -- imply
-  s[0] :: s.tail = s:= by
+  s.get ⟨0, Nat.pos_of_ne_zero h⟩ :: s.tail = s:= by
 -- proof
   cases s
   ·

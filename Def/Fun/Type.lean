@@ -14,6 +14,14 @@ noncomputable def Function.sum {α β : Type*} [AddCommMonoid β] (v : α → β
   ∑ᶠ a, v a
 
 /--
+Product over the first index using the finite support of the input. An input
+with infinitely many non-one values gives one. For a matrix, support is
+the set of non-one rows, and a finite product of rows is computed pointwise.
+-/
+noncomputable def Function.finprod {α β : Type*} [CommMonoid β] (v : α → β) : β :=
+  ∏ᶠ a, v a
+
+/--
 Supremum over the first index of a function. An empty index type gives
 the least value of the codomain. Function-valued codomains use pointwise suprema.
 -/

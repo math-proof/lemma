@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Instance.Data.Fin.Fun
 import Lemma.Vector.Sum.eq.Zero
 import Lemma.Vector.SumCons.eq.Add_Sum
@@ -38,21 +39,23 @@ private lemma Fun
   (hf : ∀ x y, f (x + y) = f x + f y)
   (v : Fin n → α) :
 -- imply
-  f v.sumFin = (v.map f).sumFin := by
+  f v.sum = (v.map f).sum := by
 -- proof
-  revert v
-  induction n with
-  | zero =>
-    intro v
-    have h := hf 0 0
-    have h₀ : f 0 = 0 := by grind
-    simp [Function.sumFin, List.ofFn_zero, List.sum_nil, h₀]
-  | succ n ih =>
-    intro v
-    have htail := ih (fun k => v[k.succ])
-    simp only [Function.sumFin, getElem_fin_fin_apply, List.ofFn_succ, List.sum_cons] at htail ⊢
-    rw [hf]
-    congr 1
+  have h := hf 0 0
+  have h₀ : f 0 = 0 := by grind
+  have key : ∀ (m : ℕ) (g : Fin m → α), f (∑ i : Fin m, g[i]) = ∑ i : Fin m, f g[i] := by
+    intro m
+    induction m with
+    | zero =>
+      intro g
+      simp [h₀]
+    | succ m ih =>
+      intro g
+      rw [Fin.sum_univ_succ, Fin.sum_univ_succ, hf]
+      simpa using ih (fun k => g[k.succ])
+  rw [Function.sum, Function.sum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+  simp only [Function.map]
+  exact key n v
 
 
 -- created on 2026-07-29

@@ -12,7 +12,7 @@ private lemma main
   (h₁ : i > 0)
   (head : α) :
 -- imply
-  (head :: tail)[i] = tail[i - 1] :=
+  (head :: tail)[i] = tail[i - 1]'((Nat.sub_lt_iff_lt_add (Nat.succ_le_of_lt h₁)).mpr h₀) :=
 -- proof
   Nat.rec
     (motive := fun n => ∀ (hn : n < tail.length + 1) (hgt : n > 0),

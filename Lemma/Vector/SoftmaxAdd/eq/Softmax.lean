@@ -4,7 +4,7 @@ import Lemma.Vector.GetDiv.eq.DivGet
 import Lemma.Vector.ExpAdd.eq.MulExpS
 import Lemma.Vector.Softmax.eq.Div_SumExp
 import Lemma.Vector.SumMul.eq.MulSum
-open Rat Vector
+open Rat Real Vector
 
 
 @[path]
@@ -27,3 +27,4 @@ private lemma main
 
 
 -- created on 2025-11-30
+-- updated on 2026-11-30

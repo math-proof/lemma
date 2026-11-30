@@ -167,8 +167,8 @@ private lemma main
                 simp [h_rₑ_mod]
                 repeat rw [MulAdd.eq.AddMulS]
                 repeat rw [Add_Add.eq.AddAdd]
-                rw [AddAdd.comm]
-                conv_rhs => rw [AddAdd.comm]
+                rw [AddAdd.eq.Add_Add.comm]
+                conv_rhs => rw [AddAdd.eq.Add_Add.comm]
                 simp
                 rw [Mul_Mul.eq.MulMul] at h_qₐ_div h_rₐ_mod
                 rw [DivAddMul.eq.Add_Div.of.Ne_0 (by grind)] at h_qₐ_div
@@ -186,8 +186,8 @@ private lemma main
                 left
                 simp [h_qₐ_div]
                 repeat rw [MulAdd.eq.AddMulS]
-                rw [AddAdd.comm]
-                conv_rhs => rw [AddAdd.comm]
+                rw [AddAdd.eq.Add_Add.comm]
+                conv_rhs => rw [AddAdd.eq.Add_Add.comm]
                 simp [h_q_div, h_r_mod]
                 simp [h_qₑ_div]
                 simp [h_q'_div, h_r'_mod]

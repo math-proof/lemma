@@ -1,5 +1,7 @@
-import Lemma.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
-import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
+module
+public import Lemma.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
+public import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
+public section
 open List
 
 

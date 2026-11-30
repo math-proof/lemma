@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 import Lemma.List.Sum.eq.SumFinLength_Get
@@ -31,10 +32,10 @@ private lemma Fun
 -- given
   (v : Fin n → α) :
 -- imply
-  v.sumFin = ∑ i : Fin n, v[i] := by
+  v.sum = ∑ i : Fin n, v[i] := by
 -- proof
-  simp [Function.sumFin, List.sum_ofFn]
+  simp [Function.sum, finsum_eq_sum_of_fintype]
 
 
 -- created on 2019-11-10
--- updated on 2026-11-29
+-- updated on 2026-11-30

@@ -42,10 +42,10 @@ private lemma Fun
   (s : Fin n → α)
   (f₁ f₂ : α → β) :
 -- imply
-  (s.map fun x => f₁ x * f₂ x).sumFin = (s.map f₁) ⬝ᵥ s.map f₂ := by
+  (s.map fun x => f₁ x * f₂ x).sum = (s.map f₁) ⬝ᵥ s.map f₂ := by
 -- proof
-  rw [show ((s.map f₁) ⬝ᵥ s.map f₂) = ∑ i, (s.map f₁) i * (s.map f₂) i from rfl]
-  rw [Function.sumFin, List.sum_ofFn]
+  rw [show ((s.map f₁) ⬝ᵥ s.map f₂) = ∑ i, (s.map f₁)[i] * (s.map f₂)[i] from rfl]
+  rw [Function.sum, finsum_eq_sum_of_fintype]
   simp [Function.map]
 
 

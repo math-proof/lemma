@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Instance.Data.Vector.Vector
 
 
@@ -17,14 +18,14 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add α] [Zero α]
+  [AddCommMonoid α]
 -- given
   (s : Fin 0 → α) :
 -- imply
-  s.sumFin = 0 := by
+  s.sum = 0 := by
 -- proof
-  simp [Function.sumFin]
+  simp [Function.sum, finsum_eq_sum_of_fintype]
 
 
 -- created on 2024-07-01
--- updated on 2026-11-29
+-- updated on 2026-11-30

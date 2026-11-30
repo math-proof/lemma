@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Theorem.Data.Vector.Basic
 
 
@@ -14,16 +15,17 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add β] [Zero β]
+  [AddCommMonoid β]
   {s : Fin n → α}
   {f : α → β} :
 -- imply
-  (s.val.map f).sum = (s.map f).sumFin := by
+  (s.val.map f).sum = (s.map f).sum := by
 -- proof
-  simp only [Function.sumFin, Function.val]
-  rw [List.map_ofFn]
+  rw [Function.sum, finsum_eq_sum_of_fintype]
+  simp only [Function.val, Function.map]
+  rw [List.map_ofFn, List.sum_ofFn]
   rfl
 
 
 -- created on 2024-07-01
--- updated on 2026-11-29
+-- updated on 2026-11-30

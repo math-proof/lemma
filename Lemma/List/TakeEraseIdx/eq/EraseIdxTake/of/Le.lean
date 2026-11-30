@@ -25,9 +25,8 @@ private lemma main
     simp
     rw [TakeDrop.eq.DropTake]
     rw [EqMin.of.Le (by omega)]
-    rw [AddAdd.comm]
-    congr
-    omega
+    have hi : i + 1 + (j - i) = j + 1 := by omega
+    rw [hi]
   else
     simp at h_i
     repeat rw [EqEraseIdx.of.LeLength]

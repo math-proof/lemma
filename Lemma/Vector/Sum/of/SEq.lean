@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Lemma.Vector.Val.of.SEq
 open Vector
 
@@ -20,13 +21,13 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add α] [Zero α]
+  [AddCommMonoid α]
   {a : Fin n → α}
   {b : Fin m → α}
 -- given
-  (h : a ≃ b) :
+  (h : a.SEq b) :
 -- imply
-  a.sumFin = b.sumFin := by
+  a.sum = b.sum := by
 -- proof
   obtain ⟨rfl, hh⟩ := h
   rw [eq_of_heq hh]

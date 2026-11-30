@@ -29,9 +29,8 @@ private lemma main
       rw [EqMin.of.Lt h_i]
       rw [EraseIdx.eq.Append_Drop_Add_1]
       simp
-      rw [AddAdd.comm]
-      rw [Add_Add.eq.AddAdd]
-      rw [EqAdd_Sub.of.Ge (by omega)]
+      have hi : i + 1 + (j - i + 1) = j + 1 + 1 := by omega
+      rw [hi]
       simp
       rw [DropTake.eq.TakeDrop]
       rw [SubAddS.eq.Sub]

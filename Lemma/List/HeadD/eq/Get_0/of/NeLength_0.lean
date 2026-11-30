@@ -11,13 +11,11 @@ private lemma main
   (h : s.length ≠ 0)
   (default : α):
 -- imply
-  s.headD default = s[0] := by
+  s.headD default = s.get ⟨0, Nat.pos_of_ne_zero h⟩ := by
 -- proof
-  match s with
-  | .nil =>
-    contradiction
-  | .cons hd tl =>
-    simp
+  cases s with
+  | nil => simp at h
+  | cons hd tl => rfl
 
 
 -- created on 2024-07-01

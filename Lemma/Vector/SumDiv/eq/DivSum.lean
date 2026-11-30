@@ -25,7 +25,7 @@ private lemma Fun
   (x : Fin n → α)
   (a : α) :
 -- imply
-  (x / a).sumFin = x.sumFin / a := by
+  (x / a).sum = x.sum / a := by
 -- proof
   repeat rw [Sum.eq.Sum_Get.fun]
   simp only [GetDiv.eq.DivGet.fun]

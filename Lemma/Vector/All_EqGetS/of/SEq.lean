@@ -22,7 +22,7 @@ private lemma Fun
   {a : Fin n → α}
   {b : Fin m → α}
 -- given
-  (h : a ≃ b) :
+  (h : @SEq ℕ (fun k => Fin k → α) n m a b) :
 -- imply
   ∀ i : Fin n, a[i] = b[Fin.cast h.left i] := by
 -- proof

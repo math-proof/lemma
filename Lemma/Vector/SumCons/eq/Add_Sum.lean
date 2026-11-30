@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Notation.Data.Vector.Cons
 import Instance.Data.Vector.Vector
 import Lemma.List.SumCons.eq.Add_Sum
@@ -18,15 +19,17 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add α] [Zero α]
+  [AddCommMonoid α]
 -- given
   (a : α)
   (l : Fin n → α) :
 -- imply
-  (a ::ᵥ l).sumFin = a + l.sumFin := by
+  (a ::ᵥ l).sum = a + l.sum := by
 -- proof
-  simp [Function.sumFin, Function.cons, List.ofFn_succ, List.sum_cons]
+  rw [Function.sum, Function.sum, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype]
+  rw [Fin.sum_univ_succ]
+  simp [Function.cons]
 
 
 -- created on 2025-10-03
--- updated on 2026-11-29
+-- updated on 2026-11-30

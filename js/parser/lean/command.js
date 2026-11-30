@@ -61,6 +61,26 @@ export class LeanCommand extends LeanUnary {
     }
 }
 
+/**
+ * A command that opens a scope closed by a matching `end` (`namespace` / `section`).
+ * These are keyword blocks, not punctuation pairs, so this extends `LeanCommand`
+ * rather than `LeanPairedGroup`: the body stays a flat list of sibling commands and
+ * `Lean_end` closes the nearest open block. `blockKind` is the opening keyword.
+ */
+export class LeanScopedBlock extends LeanCommand {
+    static { this.register(); }
+
+    /** True: this command opens a scope that a later `end` closes. */
+    get opensScope() {
+        return true;
+    }
+
+    /** The opening keyword (`'namespace'` / `'section'`). */
+    get blockKind() {
+        return this.operator;
+    }
+}
+
 /** `import %s` (`public import %s` when the accessibility is not `public`). */
 export class Lean_import extends LeanCommand {
     static { this.register(); }
@@ -167,7 +187,7 @@ export class Lean_set_option extends LeanCommand {
 }
 
 /** `namespace %s`. */
-export class Lean_namespace extends LeanCommand {
+export class Lean_namespace extends LeanScopedBlock {
     static { this.register(); }
 
     get operator() {
@@ -179,7 +199,7 @@ export class Lean_namespace extends LeanCommand {
  *  Accessibility modifiers (`noncomputable`, `partial`, `unsafe`, ...) are legal on sections
  *  in Lean; `push_accessibility` constructs via `(accessibility, caret, indent, level)`.
  */
-export class Lean_section extends LeanCommand {
+export class Lean_section extends LeanScopedBlock {
     static { this.register(); }
 
     /**

@@ -31,7 +31,7 @@ private lemma Fun
   (h_n : n = m)
   (h : ∀ i : Fin n, a[i] = b[i.cast h_n]) :
 -- imply
-  a ≃ b := by
+  @SEq ℕ (fun k => Fin k → α) n m a b := by
 -- proof
   subst h_n
   refine ⟨rfl, ?_⟩

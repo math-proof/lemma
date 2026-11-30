@@ -29,7 +29,7 @@ private lemma Fun
   (h₀ : n = n')
   (h₁ : b = cast (by rw [h₀]) a) :
 -- imply
-  b ≃ a := by
+  @SEq ℕ (fun k => Fin k → α) n' n b a := by
 -- proof
   constructor
   .

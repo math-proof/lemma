@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Instance.Data.Fin.Fun
 import Lemma.Vector.EqGet0_0
 import Lemma.Vector.GetAdd.eq.AddGetS
@@ -30,22 +31,15 @@ private lemma main
 
 @[path, Fun, val]
 private lemma Fun
-  [Add α] [Zero α]
+  [AddCommMonoid α]
 -- given
   (x : Fin m → Fin n → α)
   (i : Fin n) :
 -- imply
-  x.sumFin[i] = (fun j => x[j][i]).sumFin := by
+  x.sum[i] = (fun j : Fin m => x[j][i]).sum := by
 -- proof
-  induction m with
-  | zero =>
-    simp [Function.sumFin]
-  | succ m ih =>
-    have htail := ih (fun k => x[k.succ])
-    simp only [Function.sumFin, getElem_fin_fin_apply] at htail
-    simp only [Function.sumFin, List.ofFn_succ, List.sum_cons, getElem_fin_fin_apply, Pi.add_apply]
-    rw [htail]
+  simp only [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply, getElem_fin_fin_apply]
 
 
 -- created on 2025-10-11
--- updated on 2026-11-29
+-- updated on 2026-11-30

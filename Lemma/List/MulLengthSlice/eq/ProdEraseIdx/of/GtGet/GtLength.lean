@@ -1,5 +1,8 @@
-import Lemma.List.LengthSlice.eq.ProdTake.of.GtGet.GtLength
-import Lemma.List.ProdEraseIdx.eq.MulProdS
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.List.LengthSlice.eq.ProdTake.of.GtGet.GtLength
+public import Lemma.List.ProdEraseIdx.eq.MulProdS
+public section
 open List
 
 

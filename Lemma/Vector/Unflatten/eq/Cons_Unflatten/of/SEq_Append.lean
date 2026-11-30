@@ -40,7 +40,7 @@ private lemma main
     simp [AddAdd.eq.Add_Add]
     simp [← h_eq_i] at hij
     rw [MulAdd_1.eq.AddMul, MulAdd_1.eq.AddMul] at hij
-    rw [AddAdd.comm] at hij
+    rw [AddAdd.eq.Add_Add.comm] at hij
     have hij : i * n + j < m * n := by omega
     have h_eq := Get_Add.eq.Get.of.SEq_Append.Lt.LtAdd (show n + (i * n + j) < (m + 1) * n by linarith) hij h
     erw [GetUnflatten.eq.Get_AddMul tail ⟨i, by grind⟩]

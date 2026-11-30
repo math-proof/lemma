@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Instance.Data.Fin.Fun
 import Lemma.List.EqGet__1
 import Lemma.Vector.GetMul.eq.MulGetS
@@ -30,21 +31,16 @@ private lemma main
 
 @[path, Fun, val]
 private lemma Fun
-  [Mul α] [One α]
+  [CommMonoid α]
 -- given
   (x : Fin m → Fin n → α)
   (i : Fin n) :
 -- imply
-  x.prodFin[i] = (fun j => x[j][i]).prodFin := by
+  x.finprod[i] = (fun j : Fin m => x[j][i]).finprod := by
 -- proof
-  induction m with
-  | zero =>
-    simp [Function.prodFin]
-  | succ m ih =>
-    have htail := ih (fun k => x[k.succ])
-    simp only [Function.prodFin, getElem_fin_fin_apply] at htail
-    simp only [Function.prodFin, List.ofFn_succ, List.prod_cons, getElem_fin_fin_apply, Pi.mul_apply]
-    rw [htail]
+  rw [Function.finprod, Function.finprod, finprod_eq_prod_of_fintype, finprod_eq_prod_of_fintype]
+  simp only [getElem_fin_fin_apply]
+  rw [Finset.prod_apply]
 
 
 -- created on 2026-09-06

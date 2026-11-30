@@ -16,6 +16,11 @@ export class LeanRightarrow extends LeanBinary {
 
     static input_priority = 19;
 
+    /** An arrow forms a function, so the fingerprint head is `Function`. */
+    get pathToken() {
+        return 'Function';
+    }
+
     get operator() {
         return '=>';
     }
@@ -156,6 +161,11 @@ export class Lean_rightarrow extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 25;
+
+    /** `α → β` is the function former: the fingerprint head is `Function`, not `Rightarrow`. */
+    get pathToken() {
+        return 'Function';
+    }
 
     /** `→ₗ` / `→L` / `→ₐ` / `→+*` — subscript letter or bundled-hom suffix. */
     subscript = '';

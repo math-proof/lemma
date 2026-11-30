@@ -29,7 +29,7 @@ private lemma Fun
 -- given
   (h : List.ofFn a = List.ofFn b) :
 -- imply
-  a ≃ b := by
+  @SEq ℕ (fun k => Fin k → α) n m a b := by
 -- proof
   have hn : n = m := by
     simpa [List.length_ofFn] using congrArg List.length h

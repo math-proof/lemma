@@ -203,6 +203,9 @@ instance [MulZeroOneClass α] : MulZeroOneClass (Tensor α s) where
 instance [NatCast α] : NatCast (Tensor α n) where
   natCast a := ⟨NatCast.natCast a⟩
 
+instance [NatCast α] : NatCast (NDArray α s) where
+  natCast a := ⟨fun _ => NatCast.natCast a⟩
+
 instance [AddMonoidWithOne α] : AddMonoidWithOne (Tensor α s) where
   natCast_zero := by
     simp [NatCast.natCast]

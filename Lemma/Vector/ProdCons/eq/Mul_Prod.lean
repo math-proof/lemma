@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Notation.Data.Vector.Cons
 import Instance.Data.Vector.Vector
 
@@ -18,15 +19,17 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Mul α] [One α]
+  [CommMonoid α]
 -- given
   (a : α)
   (l : Fin n → α) :
 -- imply
-  (a ::ᵥ l).prodFin = a * l.prodFin := by
+  (a ::ᵥ l).finprod = a * l.finprod := by
 -- proof
-  simp [Function.prodFin, Function.cons, List.ofFn_succ, List.prod_cons]
+  rw [Function.finprod, Function.finprod, finprod_eq_prod_of_fintype, finprod_eq_prod_of_fintype]
+  rw [Fin.prod_univ_succ]
+  simp [Function.cons]
 
 
 -- created on 2026-09-06
--- updated on 2026-11-29
+-- updated on 2026-11-30

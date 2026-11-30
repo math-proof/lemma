@@ -1,3 +1,4 @@
+import Def.Fun.Type
 import Instance.Data.Vector.Basic.Dot
 import Lemma.Nat.EqMax
 import Lemma.Vector.EqResize
@@ -28,9 +29,9 @@ private lemma Fun
 -- given
   (x y : Fin n → α) :
 -- imply
-  x ⬝ᵥ y = Function.sumFin (Function.map₂ x (fun a b => a * b) y) := by
+  x ⬝ᵥ y = (x * y).sum := by
 -- proof
-  rw [Function.sumFin, List.sum_ofFn]
+  rw [Function.sum, finsum_eq_sum_of_fintype]
   rfl
 
 

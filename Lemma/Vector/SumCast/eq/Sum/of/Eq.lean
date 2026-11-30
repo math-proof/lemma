@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.Fun.Type
 import Theorem.Data.Vector.Basic
 
 
@@ -16,16 +17,16 @@ private lemma main
 
 @[path]
 private lemma Fun
-  [Add α] [Zero α]
+  [AddCommMonoid α]
 -- given
   (h : n = n')
   (v : Fin n → α) :
 -- imply
-  (v.cast h).sumFin = v.sumFin := by
+  (v.cast h).sum = v.sum := by
 -- proof
   subst h
   rfl
 
 
 -- created on 2025-11-01
--- updated on 2026-11-29
+-- updated on 2026-11-30

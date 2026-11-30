@@ -34,7 +34,7 @@ private lemma Fun
   (h_n : n = n')
   (h : ∀ i : Fin n, x[i] = y[i.cast h_n]) :
 -- imply
-  x.sumFin = y.sumFin := by
+  x.sum = y.sum := by
 -- proof
   subst h_n
   rw [Sum.eq.Sum_Get.fun, Sum.eq.Sum_Get.fun]
