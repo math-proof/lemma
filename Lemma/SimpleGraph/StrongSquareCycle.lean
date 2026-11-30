@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.StrongSquareCycle
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 open SimpleGraph
+public section
 
-
-namespace SimpleGraph
 
 /--
 [hasStrongSquareCycle_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/StrongSquareCycle.lean)
 -/
 @[path]
-lemma hasStrongSquareCycle_iff
+private lemma main
   [Fintype V] [DecidableEq V]
   {G : SimpleGraph V}
   {x : V} :
@@ -21,8 +21,6 @@ lemma hasStrongSquareCycle_iff
 -- proof
   Iff.rfl
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-30

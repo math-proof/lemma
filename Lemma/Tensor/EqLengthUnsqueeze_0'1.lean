@@ -15,6 +15,15 @@ private lemma main
   rw [Length.eq.Get_0.of.GtLength_0]
   aesop
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α s) :
+-- imply
+  (X.unsqueeze 0).length = 1 := by
+-- proof
+  rfl
+
 
 -- created on 2025-10-10
--- updated on 2026-11-20
+-- updated on 2026-11-30

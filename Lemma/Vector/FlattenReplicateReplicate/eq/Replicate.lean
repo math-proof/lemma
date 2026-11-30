@@ -17,6 +17,19 @@ private lemma main
   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   simp
 
+/-- The function view of `FlattenReplicateReplicate`: flattening repeated rows of `x` is the
+repeat of `x`. -/
+@[path]
+private lemma Fun
+-- given
+  (m n : ℕ)
+  (x : α) :
+-- imply
+  Function.flatten (Function.replicate m (Function.replicate n x)) = Function.replicate (m * n) x := by
+-- proof
+  funext i
+  simp [Function.flatten, Function.replicate]
+
 
 -- created on 2025-11-30
--- updated on 2026-11-20
+-- updated on 2026-11-30

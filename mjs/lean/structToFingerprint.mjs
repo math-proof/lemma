@@ -7,6 +7,7 @@
  *   - nodes: `{ Head: [children] }`
  *   - leaves: `"$n"` (free name, numbered by first appearance), `"?n"`
  *     (De Bruijn, `?0` nearest), numerals (`"0"`, `"1"`), or `""` (dropped).
+ *     `𝟙` and `∞` are the nullary heads `{ One: [] }` and `{ Infty: [] }`.
  *
  * The Lean and JS trees are produced from different provenance (elaborated
  * `Lean.Expr` vs source syntax), so this is a best-effort tree mapping:
@@ -114,7 +115,11 @@ const isBinderName = (s) => /^[\p{L}_][\p{L}\p{N}_]*$/u.test(s);
 function leaf(text, ctx) {
   const name = String(text ?? '');
   if (name === '') return '';
-  if (isNumeral(name)) return name;
+  // `𝟙` and `∞` are the nullary heads `One` and `Infty`, mirroring `LeanToken.toJSON`.
+  if (name === '𝟙') return { One: [] };
+  if (name === '∞') return { Infty: [] };
+  // ASCII numerals and the other double-struck digits are constants, like `Complex.I`.
+  if (isNumeral(name) || /^[\u{1D7D8}\u{1D7DA}-\u{1D7E1}]$/u.test(name)) return name;
   for (let i = ctx.binders.length - 1; i >= 0; i--) {
     if (ctx.binders[i] === name) return `?${ctx.binders.length - 1 - i}`;
   }

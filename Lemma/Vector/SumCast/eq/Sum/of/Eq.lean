@@ -14,6 +14,18 @@ private lemma main
   subst h
   rfl
 
+@[path]
+private lemma Fun
+  [Add α] [Zero α]
+-- given
+  (h : n = n')
+  (v : Fin n → α) :
+-- imply
+  (v.cast h).sumFin = v.sumFin := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2025-11-01
--- updated on 2026-11-20
+-- updated on 2026-11-29

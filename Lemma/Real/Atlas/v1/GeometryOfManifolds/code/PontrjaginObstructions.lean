@@ -1,14 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions.Part7
 open scoped Manifold
+public section
 
 
-/--
-[HasChernPontrjaginData.chern_pontrjagin_rel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/PontrjaginObstructions.lean)
--/
 @[path]
-lemma HasChernPontrjaginData.chern_pontrjagin_rel
+private lemma main
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [IsManifold (𝓡 4) ⊤ M]
@@ -25,8 +24,7 @@ lemma HasChernPontrjaginData.chern_pontrjagin_rel
 /--
 [ChernPontrjaginDataClosed.chern_pontrjagin_rel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/PontrjaginObstructions.lean)
 -/
-@[path]
-lemma ChernPontrjaginDataClosed.chern_pontrjagin_rel
+public theorem ChernPontrjaginDataClosed.chern_pontrjagin_rel
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin 4)) M]
   [IsManifold (𝓡 4) ⊤ M]
@@ -40,8 +38,7 @@ lemma ChernPontrjaginDataClosed.chern_pontrjagin_rel
 /--
 [not_sum_of_two_squares_14](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/PontrjaginObstructions.lean)
 -/
-@[path]
-lemma not_sum_of_two_squares_14 :
+public theorem not_sum_of_two_squares_14 :
 -- imply
   ∀ a b : ℤ, a ^ 2 + b ^ 2 ≠ 14 := by
 -- proof
@@ -59,3 +56,4 @@ lemma not_sum_of_two_squares_14 :
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

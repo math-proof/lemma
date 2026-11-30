@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.RothDegreeBound.of.All_RothDegreeBound
+public import Lemma.Fin.RothDegreeBound.of.All_RothDegreeBound
 public import Theorem.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
 
 public section

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.AlgebraicTopologyI.code.Prop30_6
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Prop30_6
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Prop30_6
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 
 

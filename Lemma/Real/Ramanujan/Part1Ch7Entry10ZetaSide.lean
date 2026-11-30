@@ -1,20 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Ramanujan.Part1Ch7Entry10ZetaSide
-open MathlibExt.Analysis.Ramanujan.Part1Ch7
-open Entry10Zeta4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.Ramanujan.Part1Ch7Entry10ZetaSide
+open MathlibExt.Analysis.Ramanujan.Part1Ch7 Entry10Zeta4
+public section
 
-
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry10Zeta4
 
 /--
 [meromorphicOn_chapter7Entry10ZetaSide](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry10ZetaSide.lean)
 -/
 @[path]
-lemma meromorphicOn_chapter7Entry10ZetaSide
+private lemma main
   {n : ℕ}
 -- given
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
   MeromorphicOn (chapter7Entry10ZetaSide n) Set.univ := by
 -- proof
@@ -23,8 +22,16 @@ lemma meromorphicOn_chapter7Entry10ZetaSide
       (Or.inl (Nat.cast_ne_zero.mpr hn.ne'))).analyticAt r
   exact (analyticOnNhd_const.sub hpow).meromorphicOn.mul
     (meromorphicOn_riemannZeta.comp_analyticOnNhd analyticOnNhd_id.neg (Set.mapsTo_univ _ _))
-end Entry10Zeta4
 
+
+lemma MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry10Zeta4.meromorphicOn_chapter7Entry10ZetaSide
+  {n : ℕ}
+-- given
+  (hn : n > 0) :
+-- imply
+  MeromorphicOn (chapter7Entry10ZetaSide n) Set.univ :=
+-- proof
+  main hn
 
 
 -- created on 2026-10-20

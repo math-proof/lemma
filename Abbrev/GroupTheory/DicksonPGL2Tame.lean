@@ -16,7 +16,7 @@ public import Mathlib.LinearAlgebra.Projectivization.Action
 public import Mathlib.RepresentationTheory.Maschke
 public import Mathlib.Tactic.NormNum.Prime
 public import Mathlib.Tactic.Simproc.Factors
-public import Theorem.Nat.AddCardMul_SubCard1.eq.MulCard_QuotientOrbitRelCard
+public import Lemma.Nat.AddCardMul_SubCard1.eq.MulCard_QuotientOrbitRelCard
 public import Theorem.GroupTheory.DicksonPGL2Tame.Part3
 
 

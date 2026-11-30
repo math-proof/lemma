@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.RothRidoutComplement.eq.Sub.of.RothMvIndex
+public import Lemma.Fin.RothRidoutComplement.eq.Sub.of.RothMvIndex
 
 public section
 

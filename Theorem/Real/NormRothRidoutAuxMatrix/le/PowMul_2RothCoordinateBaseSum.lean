@@ -2,11 +2,11 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
-public import Theorem.Polynomial.NatAbsCoeff.le.RothPolyL1
+public import Lemma.Polynomial.NatAbsCoeff.le.RothPolyL1
 public import Theorem.Polynomial.RothPolyL1Mul.le.MulRothSPolyL1
-public import Theorem.Polynomial.RothPolyL1_C.eq.NatAbs
+public import Lemma.Polynomial.RothPolyL1_C.eq.NatAbs
 public import Lemma.Real.RothCoordinateBase.Gt_0
-public import Theorem.Real.RothPolyL1_RothScaledPowerCoord.le.PowRothCoordinateBase.of.Le
+public import Lemma.Real.RothPolyL1_RothScaledPowerCoord.le.PowRothCoordinateBase.of.Le
 open MathlibExt.NumberTheory.RothAuxiliary
 open Real Polynomial
 set_option maxHeartbeats 800000

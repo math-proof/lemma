@@ -2,7 +2,7 @@
 module
 
 public import Abbrev.GroupTheory.TwoPowerRank.Part2
-public import Theorem.Int.LeTwoPowerImage
+public import Lemma.Int.LeTwoPowerImage
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Module.Torsion.Field
 public import Mathlib.LinearAlgebra.Dimension.Finite

@@ -115,7 +115,7 @@ const self = new Vue({
 			setTimeout(async seconds => {
 				await sleep(seconds);
 				window.open(
-					location.origin + location.pathname + `?module=${module}#window.close`,
+					location.origin + location.pathname + `?lemma=${module}#window.close`,
 					'_blank'
 				);
 			}, 1000, 1);

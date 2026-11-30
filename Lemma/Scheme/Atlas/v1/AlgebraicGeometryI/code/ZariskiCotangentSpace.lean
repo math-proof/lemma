@@ -1,17 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.ZariskiCotangentSpace.Part2
 open IsLocalRing
+public section
 
 
 /--
 [ZariskiCotangentSpace.eq_maximalIdeal_cotangent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiCotangentSpace.lean)
 -/
 @[path]
-lemma ZariskiCotangentSpace.eq_maximalIdeal_cotangent
-  {R : Type u}
-  [CommRing R]
-  [IsLocalRing R] :
+private lemma main
+  {R : Type u} [CommRing R] [IsLocalRing R] :
 -- imply
   ZariskiCotangentSpace R = (maximalIdeal R).Cotangent :=
 -- proof
@@ -21,10 +21,8 @@ lemma ZariskiCotangentSpace.eq_maximalIdeal_cotangent
 [ZariskiTangentSpace.eq_dual](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ZariskiCotangentSpace.lean)
 -/
 @[path]
-lemma ZariskiTangentSpace.eq_dual
-  {R : Type u}
-  [CommRing R]
-  [IsLocalRing R] :
+private lemma eq_dual
+  {R : Type u} [CommRing R] [IsLocalRing R] :
 -- imply
   ZariskiTangentSpace R = Module.Dual (ResidueField R) (CotangentSpace R) :=
 -- proof
@@ -32,3 +30,4 @@ lemma ZariskiTangentSpace.eq_dual
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

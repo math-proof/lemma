@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Fun
 import Lemma.Vector.GetIndices.eq.Add
 open Vector
 
@@ -18,7 +19,6 @@ private lemma nat
   have := GetIndices.eq.Add j n i
   assumption
 
-
 @[path]
 private lemma main
   {j n i : ℕ}
@@ -30,7 +30,30 @@ private lemma main
   let slice : Slice := ⟨j, (n + j : ℕ), 1⟩
   have h_nj : slice.length (n + j) = (List.Vector.indices slice (n + j)).val.length := by
     simp
-  apply nat
+  apply nat h
+
+@[path]
+private lemma Fun_nat
+  {j n i : ℕ}
+-- given
+  (h : i < _) :
+-- imply
+  (Slice.indices ⟨j, (n + j : ℕ), 1⟩ (n + j))[i] = i + j := by
+-- proof
+  unfold Slice.indices
+  rw [getElem_fin_apply]
+  exact GetIndices.eq.Add j n ⟨i, h⟩
+
+@[path]
+private lemma Fun
+  {j n i : ℕ}
+-- given
+  (h : i < _) :
+-- imply
+  (Slice.indices ⟨j, n + j, 1⟩ (n + j))[i] = i + j := by
+-- proof
+  apply Fun_nat h
 
 
 -- created on 2025-05-28
+-- updated on 2026-11-30

@@ -39,7 +39,7 @@ private lemma ndarray
   {v : Fin n → (Fin s.prod → α)}
   {X : NDArray α (n :: s)}
 -- given
-  (h : X.data = fun k => v[k.divNat][k.modNat])
+  (h : X.data = v.flatten)
   (i : Fin n) :
 -- imply
   X[i].data = v[i] := by
@@ -73,8 +73,9 @@ private lemma ndarray
       simp only [Fin.modNat, k, Fin.val_mk]
       rw [Nat.mul_comm i.val s.prod, Nat.mul_add_mod,
         Nat.mod_eq_of_lt (show j.val < s.prod from j.isLt)]
-    change v[k.divNat][k.modNat] = v[i][j]
-    simp only [hdiv, hmod]
+    change Function.flatten v k = v[i][j]
+    rw [Function.flatten]
+    simp only [finProdFinEquiv_symm_apply, hdiv, hmod]
     rfl
 
 

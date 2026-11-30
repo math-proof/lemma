@@ -18,15 +18,15 @@ private lemma main
 -- given
   (ha: a.IsPos) :
 -- imply
-  (a + b).IsPos := by
+  IsPos (a + b) := by
 -- proof
     revert b
     apply All.of.All_Nat_induction
-    · rwa [Eq_Add0]
-    intro b hab
+    ·
+      simpa [Eq_Add0] using ha
+    intro b _
     rw [AddEqAdd]
-    have : (a + b)++ ≠ 0 := succ_ne _
-    exact this
+    exact succ_ne (a + b)
 
 
 -- created on 2026-10-22

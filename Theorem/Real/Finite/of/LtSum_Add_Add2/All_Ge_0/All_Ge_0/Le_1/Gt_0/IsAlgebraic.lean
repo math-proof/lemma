@@ -3,14 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
 public import Theorem.MvPolynomial.All_RightarrowLe_Eval₂AlgebraMap__Fun__EqRothMvHasse__0.of.LtMulRothDenProduct__MulMulPow8Sum__RothMvL1_Prod_PowMax__Rpow_Add_Mul_Sub.All_RightarrowLe__Any_AndLe__Dvd_RothClearEval.All_LeProd_PowAbs_Rpow_MulNeg_RothMvWeight.Lt.Le.All_Lt
-public import Theorem.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul2AndAll_LePowRpow.of.GeMul_2.LeMul_1.Gt_0.Le.Gt_0.All_LtPow.Monotone.All_Ge_2
-public import Theorem.Real.Any_All_Le_Rpow.of.Gt_0
+public import Lemma.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul2AndAll_LePowRpow.of.GeMul_2.LeMul_1.Gt_0.Le.Gt_0.All_LtPow.Monotone.All_Ge_2
+public import Lemma.Real.Any_All_Le_Rpow.of.Gt_0
 public import Theorem.Real.Any_AndLe__Dvd_RothClearEvalRothMvHasse_RothMvOfCoeff.of.LeRothMvWeight.All_RightarrowNe_0AndLeS.All_RightarrowIn__LeRpowDen__Pow.All_RightarrowIn__LeRpowDen__Pow.All_DvdProd_Pow__Den.All_DvdProd_Pow__Num.All_Le_PowDen.All_Le0.All_Le0.Le0.Lt1.All_Lt0
 public import Theorem.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
 public import Theorem.Real.Pow.le.RpowMul.of.LeSquare_Rpow.Le_Mul2.Ge_0.Ge_1
-public import Theorem.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0
+public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0
 public import Lemma.Real.RothCoordinateBase.Gt_0
-public import Theorem.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
+public import Lemma.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
 public import Theorem.Real.RothFiniteDeps
 open MathlibExt.NumberTheory.RothAuxiliary
 open scoped BigOperators

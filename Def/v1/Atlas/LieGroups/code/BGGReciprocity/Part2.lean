@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.CompositionSeries
-public import Theorem.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
+public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
 public import Def.v1.Atlas.LieGroups.code.DualityFunctorDefs
 public import Theorem.v1.Atlas.LieGroups.code.BGGReciprocity
 

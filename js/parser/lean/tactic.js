@@ -1589,6 +1589,14 @@ export class LeanTacticBlock extends LeanUnary {
                             );
                             tokens = tokens.tactic_block_info()[tacticBlockCount] ?? null;
                             if (tokens) {
+                                // A cloned `with` name keeps the `split_ifs` line. Once it is
+                                // printed inside an echo that already has a line, restamp it
+                                // or the echo line assertion reports that name off-stamp.
+                                const adopt = (echo) => {
+                                    const line = echo?.kwargs?.line;
+                                    if (echo instanceof LeanTactic && echo.tacticName === 'echo' && typeof line === 'number')
+                                        echo.setEchoLine(line);
+                                };
                                 const span = tokens.map(token => token.cache.size);
                                 let args = parent.args.slice(index);
                                 const {length} = args;
@@ -1610,6 +1618,7 @@ export class LeanTacticBlock extends LeanUnary {
                                                 token.level,
                                             );
                                         else first.arg.unshift(token);
+                                        adopt(first);
                                     } else {
                                         new_list.unshift(
                                             new LeanTactic('echo', token, this.indent, token.level),
@@ -1624,6 +1633,7 @@ export class LeanTacticBlock extends LeanUnary {
                                                 tail.level,
                                             );
                                         else last.arg.push(tail);
+                                        adopt(last);
                                     } else {
                                         new_list.push(new LeanTactic('echo', tail, this.indent, tail.level));
                                     }
@@ -1650,6 +1660,7 @@ export class LeanTacticBlock extends LeanUnary {
                                             if (first.arg instanceof L.LeanToken) prev.arg.push(first.arg);
                                             else for (const arg of first.arg.args) prev.arg.push(arg);
                                         }
+                                        adopt(prev);
                                     }
                                 }
                                 return [length, ...args];

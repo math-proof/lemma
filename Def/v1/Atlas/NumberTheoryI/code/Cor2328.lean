@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.NumberTheoryI.code.Lem2326
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem2326
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Lem2326
 public import Abbrev.v1.Atlas.NumberTheoryI.code.Lem2327
 
 

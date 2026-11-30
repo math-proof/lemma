@@ -1,5 +1,6 @@
 import Syntax.Data.Tensor.Stack
 import Lemma.Vector.MapMap.eq.Map_Comp
+import Instance.Data.Fin.Fun
 open Vector
 
 
@@ -8,13 +9,21 @@ private lemma fin
 -- given
   (f : Fin n → Tensor α s) :
 -- imply
-  ([i < n] f i).length = n := by
+  ([i < n] f[i]).length = n := by
 -- proof
   unfold Stack Tensor.OfVector
   rw [MapMap.eq.Map_Comp]
   unfold Function.comp
   aesop
 
+@[path]
+private lemma ndarray_fin
+-- given
+  (f : Fin n → NDArray α s) :
+-- imply
+  ([i : n] f[i]).length = n :=
+-- proof
+  rfl
 
 @[path]
 private lemma main
@@ -22,10 +31,20 @@ private lemma main
   (f : ℕ → Tensor α s)
   (n : ℕ) :
 -- imply
-  ([i < n] f i).length = n := by
+  ([i < n] f i).length = n :=
 -- proof
-  apply fin
+  fin (fun i => f i)
+
+@[path]
+private lemma ndarray
+-- given
+  (f : ℕ → NDArray α s)
+  (n : ℕ) :
+-- imply
+  ([i : n] f i).length = n :=
+-- proof
+  ndarray_fin (fun i => f i)
 
 
 -- created on 2025-05-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

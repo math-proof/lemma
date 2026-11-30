@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.Drop.eq.ListGet.of.GtLength_0
+public import Lemma.List.Drop.eq.ListGet.of.GtLength_0
 open List
 public section
 

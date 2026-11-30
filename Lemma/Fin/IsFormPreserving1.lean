@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.GeometricAlgebra.CoordinateExamples
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Structure.v1.Atlas.Buildings.code.GeometricAlgebra.CoordinateExamples
 open Matrix CoordinateExamples
+public section
 
 
-/--
-[isFormPreserving_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/CoordinateExamples.lean)
--/
 @[path]
 private lemma main
   {m : ℕ}
@@ -19,6 +18,5 @@ private lemma main
   simp [Matrix.transpose_one]
 
 
-
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

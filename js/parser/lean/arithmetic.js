@@ -255,7 +255,8 @@ export class Lean_bullet extends LeanArithmetic {
 export class Lean_odot extends LeanArithmetic {
     static { this.register(); }
 
-    static input_priority = 73;
+    /** `infixl:100 " ⊙ " => ODot.odot` (Mathlib `Matrix.hadamard` uses the same `infixl:100`). */
+    static input_priority = 100;
 
     get operator() {
         return '⊙';

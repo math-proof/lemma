@@ -14,7 +14,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22NormGroup
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22WeberLFunction
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.IntegralClosure
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.Valuations
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.Valuations
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter14.ClassGroupFinite
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter3.DedekindProperties
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.SepClosedDecomp
@@ -26,10 +26,10 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ConductorOrders
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1015
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1015IntegralClosureDVR
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1126
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1816
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Cor1816
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2222
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor227
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2322
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Cor2322
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2328
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2344
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CyclotomicDVRInstances
@@ -46,7 +46,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletSeries
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletUnits
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EisensteinRamified
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EtaleAlgebrasProps
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FourierAnalysis
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FractionalIdeals
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FunctionalEquation
@@ -72,7 +72,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.KroneckerWeberLocal2
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem168
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem2226
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem225
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem2326
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Lem2326
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lemma188
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalCFT
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
@@ -90,7 +90,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop2221
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop2225
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop226
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop229
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop22_4_RayClassGroup
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Prop22_4_RayClassGroup
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Prop255
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.RamificationTypes
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.RayClassFields
@@ -105,7 +105,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Thm1023
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Thm2214
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Thm2321
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.TracePairing
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.UnramBridge
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.UnramBridge
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ValuationBijection
 public import Theorem.v1.Atlas.NumberTheoryI.code.AdicCompletionAlgebra.Part3
 public import Instance.v1.Atlas.NumberTheoryI.code.AnalyticClassNumber.Part3
@@ -127,7 +127,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1815
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1838
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2360
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2365
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor913
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Cor913
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DedekindUFDPID
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EtaleAlgebras
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.GammaFunction

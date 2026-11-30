@@ -1,3 +1,5 @@
+import Instance.Data.Fin.Append
+import Instance.Data.Fin.Fun
 import Lemma.Bool.UFn.of.Eq
 import Lemma.Vector.ValAppend.eq.AppendValS
 import Lemma.List.LengthAppend.eq.AddLengthS
@@ -15,11 +17,43 @@ private lemma main
   (h₁ : i < n)
   (h₂ : a.val = (b ++ c).val) :
 -- imply
-  a[m + i] = c[i] := by
+  (a)[m + i] = (c)[i] := by
 -- proof
   rw [ValAppend.eq.AppendValS] at h₂
   simp only [GetElem.getElem]
+  have h₀ := h₀
+  have h₁ := h₁
   simp_all [List.Vector.get]
+
+@[path]
+private lemma Fun
+  {a : Fin N → α}
+  {b : Fin m → α}
+  {c : Fin n → α}
+-- given
+  (h₀ : m + i < N)
+  (h₁ : i < n)
+  (h₂ : List.ofFn a = List.ofFn (b ++ c)) :
+-- imply
+  (a)[m + i] = (c)[i] := by
+-- proof
+  rw [getElem_fin_apply a (m + i) h₀, getElem_fin_apply c i h₁]
+  have h₂' : List.ofFn a = List.ofFn b ++ List.ofFn c := by
+    rw [show b ++ c = Fin.append b c from rfl] at h₂
+    simpa [List.ofFn_fin_append] using h₂
+  have hlen : m + i < (List.ofFn b ++ List.ofFn c).length := by
+    rw [← h₂']
+    simpa [List.length_ofFn] using h₀
+  calc
+    _ = (List.ofFn a)[m + i]'(by simpa [List.length_ofFn] using h₀) := by
+      simp [List.getElem_ofFn]
+    _ = (List.ofFn b ++ List.ofFn c)[m + i]'hlen := by
+      simp [h₂']
+    _ = (List.ofFn c)[i]'(by simpa [List.length_ofFn] using h₁) := by
+      simp [List.getElem_append_right, List.length_ofFn]
+    _ = c ⟨i, h₁⟩ := by
+      simp [List.getElem_ofFn]
 
 
 -- created on 2025-05-31
+-- updated on 2026-11-30

@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.HilbertBilinear
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertBilinear
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertBilinear
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertFormulaOdd
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertSymbol2Adic
 public import Def.v1.Atlas.ArithmeticGeometry.code.HilbertFormulaOdd

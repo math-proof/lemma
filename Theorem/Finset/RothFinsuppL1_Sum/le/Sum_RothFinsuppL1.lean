@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Finset.RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport
+public import Lemma.Finset.RothFinsuppL1.eq.Sum_NatAbs.of.SubsetSupport
 
 public section
 

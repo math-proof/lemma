@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Topology/Connected/Frontier.lean -/
 module
 
-public import Theorem.Set.Connected.Frontier
+public import Lemma.Set.Connected.Frontier
 public import Mathlib.Topology.Algebra.Ring.Real
 public import Mathlib.Topology.Order.IntermediateValue
 open Set Topology

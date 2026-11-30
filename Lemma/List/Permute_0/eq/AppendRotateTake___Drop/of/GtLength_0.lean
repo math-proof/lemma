@@ -4,8 +4,8 @@ public import Lemma.List.Cons.eq.Append
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
 public import Lemma.List.LengthTake.eq.Min_Length
-public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
-public import Theorem.Nat.Le_Min.is.Le.Le
+public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
+public import Lemma.Nat.Le_Min.is.Le.Le
 public import Lemma.List.TakeTake.eq.Take.of.Ge
 public import Lemma.List.Append.of.Eq.Eq
 public import Lemma.List.Take_1.eq.ListGet_0.of.GtLength_0

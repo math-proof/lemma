@@ -7,7 +7,7 @@ public section
 
 
 /--
-[SetTheory.Set.replacement_axiom](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
+[Chapter3.SetTheory.Set.replacement_axiom](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
 -/
 @[path]
 private lemma main
@@ -20,7 +20,7 @@ private lemma main
 -- imply
   y ∈ A.replace hP ↔ ∃ x, P x y :=
 -- proof
-  SetTheory.replacement_axiom A P hP y
+  Chapter3.SetTheory.replacement_axiom A P hP y
 
 
 -- created on 2026-10-22

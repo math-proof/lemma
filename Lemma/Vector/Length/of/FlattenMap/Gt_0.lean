@@ -27,5 +27,28 @@ private lemma main
     rw [h_Eq_0] at h₀
     contradiction
 
+@[path]
+private lemma Fun
+  {a b : List (Fin n → α)}
+-- given
+  (h₀ : n > 0)
+  (h₁ : (a.map Function.val).flatten = (b.map Function.val).flatten) :
+-- imply
+  a.length = b.length := by
+-- proof
+  have h_comp : (List.length ∘ Function.val : (Fin n → α) → ℕ) = Function.length := by
+    ext x
+    simp [Function.val, Function.length, List.length_ofFn]
+  have hlen (l : List (Fin n → α)) : (l.map Function.val).flatten.length = l.length * n := by
+    rw [LengthFlatten.eq.SumMapLength, List.map_map, h_comp]
+    rw [show Function.length = (fun _ : Fin n → α => n) by funext x; simp [Function.length]]
+    simp [List.map_const', List.sum_replicate, Nat.mul_comm]
+  have hL := hlen a
+  have hR := hlen b
+  rw [h₁] at hL
+  rw [hL] at hR
+  exact Nat.mul_right_cancel h₀ hR
+
 
 -- created on 2025-05-11
+-- updated on 2026-11-30

@@ -11,9 +11,9 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.ExtendingIsometries
-public import Theorem.Submodule.OfEq.eq.M.of.Eq
+public import Lemma.Submodule.OfEq.eq.M.of.Eq
 public import Theorem.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
-public import Theorem.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop
+public import Lemma.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop
 public import Theorem.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem
 
 @[expose] public section

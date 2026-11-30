@@ -2,11 +2,11 @@
 module
 
 public import Def.AlgebraicGeometry.Curve.Evaluation
-public import Theorem.Finsupp.Eval.eq.Prod_Pow
-public import Theorem.Finsupp.Eval0.eq.One
-public import Theorem.Finsupp.Eval_Single.eq.Pow
-public import Theorem.Finsupp.EvalAdd.eq.MulEvalS
-public import Theorem.Finsupp.Eval.eq.PowEval
+public import Lemma.Finsupp.Eval.eq.Prod_Pow
+public import Lemma.Finsupp.Eval0.eq.One
+public import Lemma.Finsupp.Eval_Single.eq.Pow
+public import Lemma.Finsupp.EvalAdd.eq.MulEvalS
+public import Lemma.Finsupp.Eval.eq.PowEval
 open Finsupp
 
 public section

@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Algebra/ContinuedFractions/Computation/Approximations.lean -/
 module
 
-public import Theorem.Real.ContinuedFractions.Computation.Approximations
+public import Lemma.Real.ContinuedFractions.Computation.Approximations
 
 public section
 

@@ -1,11 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Module
+public section
 
 
-/--
-[sup_eq_top_of_finrank_add_eq_and_inf_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/DirectSum.lean)
--/
 @[path]
 private lemma main
   [DivisionRing F]
@@ -23,4 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

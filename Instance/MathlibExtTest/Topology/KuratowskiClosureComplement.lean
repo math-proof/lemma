@@ -2,11 +2,13 @@
 
 module
 
+public import Mathlib
+public import Archive.Kuratowski
+
 @[expose] public section
 
 open Set
 open Topology.ClosureCompl
-open MathlibExt.Topology.KuratowskiClosureComplement
 
 
 /-- Discrete topology on `Fin 2` for the concrete examples below. -/

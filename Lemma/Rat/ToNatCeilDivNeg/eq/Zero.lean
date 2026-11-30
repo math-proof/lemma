@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Int.LeCeil.is.Le
+public import Lemma.Int.LeCeil.is.Le
 public import Lemma.Rat.Div.ge.Zero.of.Ge_0.Ge_0
 public import Lemma.Rat.DivNeg.eq.NegDiv
 open Rat Int

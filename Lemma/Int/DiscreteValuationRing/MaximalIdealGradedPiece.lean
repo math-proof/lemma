@@ -1,0 +1,25 @@
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.DiscreteValuationRing.MaximalIdealGradedPiece
+open IsDiscreteValuationRing
+public section
+
+
+/--
+[finrank_maximalIdealGradedPiece](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DiscreteValuationRing/MaximalIdealGradedPiece.lean)
+-/
+@[path]
+private lemma main
+  [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
+  {i : ℕ} :
+-- imply
+  Module.finrank (IsLocalRing.ResidueField R)
+    (MaximalIdealGradedPiece R i) = 1 := by
+-- proof
+  rw [← (residueFieldLinearEquivMaximalIdealGradedPiece R i).finrank_eq]
+  exact Module.finrank_self _
+
+
+-- created on 2026-10-20
+-- updated on 2026-11-30

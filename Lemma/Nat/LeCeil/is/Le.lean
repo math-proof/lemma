@@ -1,4 +1,7 @@
-import Lemma.Int.LeCeil.is.Le
+module
+public import Lemma.Int.LeCeil.is.Le
+public section
+
 open Int
 
 

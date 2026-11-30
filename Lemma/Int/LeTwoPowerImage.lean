@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.GroupTheory.TwoPowerRank.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.GroupTheory.TwoPowerRank.Part2
 open AbelianGroup
+public section
 
-
-namespace AbelianGroup
 
 /--
 [twoPowerImage_succ_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/TwoPowerRank.lean)
 -/
 @[path]
-private lemma twoPowerImage_succ_le
+private lemma main
   [AddCommGroup A]
   {k : ℕ} :
 -- imply
@@ -23,8 +23,6 @@ private lemma twoPowerImage_succ_le
   rw [smul_smul]
   norm_num [pow_succ, mul_comm]
 
-end AbelianGroup
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-30

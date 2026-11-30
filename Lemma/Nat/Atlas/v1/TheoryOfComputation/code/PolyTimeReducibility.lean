@@ -1,7 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TheoryOfComputation.code.PolyTimeReducibility
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TheoryOfComputation.code.PolyTimeReducibility
 open TuringMachine
+public section
 
 
 /--
@@ -21,3 +23,4 @@ lemma inP_of_polyTimeReducible
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

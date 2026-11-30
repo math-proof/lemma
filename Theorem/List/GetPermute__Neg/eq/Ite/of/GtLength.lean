@@ -8,7 +8,7 @@ public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLengt
 public import Theorem.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.Slice.eq.Nil
-public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
+public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Lemma.Nat.LeSub.is.Le_Add
 public import Theorem.Nat.Lt.is.Le.Ne
@@ -63,7 +63,7 @@ public theorem List.GetPermute__Neg.eq.Ite.of.GtLength
       have h_i'' := Sub.ge.One.of.Gt h_i'
       rw [GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength (by simp_all) (by simp_all)]
       simp [EqMin.of.Lt h_sub]
-      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (by linarith)]
+      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (h₁ := by linarith)]
       rw [GetAppend.eq.Get.of.GtLength]
       rw [GetSlice.eq.Get_Add.of.GtLengthSlice]
       ·

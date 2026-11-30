@@ -2,11 +2,11 @@ module
 
 public import Theorem.List.Append.of.Eq
 public import Theorem.List.AppendAppend.eq.Append_Append
-public import Theorem.List.Drop.eq.ListGet.of.GtLength_0
+public import Lemma.List.Drop.eq.ListGet.of.GtLength_0
 public import Lemma.List.DropLast.eq.Take_SubLength_1
-public import Theorem.List.EqAppendTake__ListGet.of.GeLength_2
+public import Lemma.List.EqAppendTake__ListGet.of.GeLength_2
 public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
-public import Theorem.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
+public import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx.of.LeLength
 public import Lemma.List.ZipWith_Append.eq.AppendZipWithS
 public import Lemma.List.ZipWith__Append.eq.AppendZipWithS
 public import Instance.Data.Tensor.Tensor
@@ -114,7 +114,9 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
         let k' := s'[s'.length - 1]
         let X : Tensor α [n ⊔ n'] := X.resize ⟨0, by grind⟩ (n ⊔ n')
         let X := X.reshape ((batch_size' ++ [1, n ⊔ n'])) (by simp)
-        let Y : Tensor α (batch_size' ++ [n', k']) := cast (by rwa [EqAppendTake__ListGet.of.GeLength_2]) Y
+        let Y : Tensor α (batch_size' ++ [n', k']) := cast (by
+          rw [← List.take_append_drop (s'.length - 2) s']
+          rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
         let Y : Tensor α (batch_size' ++ [n ⊔ n', k']) := cast (congrArg (Tensor α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
         cast
           (by
@@ -125,7 +127,8 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
             rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
             simp [EraseIdx.eq.Append_Drop_Add_1]
             simp [show s'.length - 2 + 1 = s'.length - 1 by omega]
-            rw [Drop.eq.ListGet.of.GtLength_0 (by omega)]
+            rw [List.drop_eq_getElem_cons (by omega : s'.length - 1 < s'.length)]
+            simp [show s'.length - 1 + 1 = s'.length by omega]
           )
           ((X.bmm Y).select ⟨s'.length - 2, by simp [batch_size']⟩ ⟨0, by grind⟩)
   else if h_s' : s'.length = 1 then
@@ -135,7 +138,9 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
       let batch_size := s.take (s.length - 2)
       let k := s[s.length - 2]
       let n := s[s.length - 1]
-      let X : Tensor α (batch_size ++ [k, n]) := cast (by rwa [EqAppendTake__ListGet.of.GeLength_2]) X
+      let X : Tensor α (batch_size ++ [k, n]) := cast (by
+        rw [← List.take_append_drop (s.length - 2) s]
+        rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
       let X : Tensor α (batch_size ++ [k, n ⊔ n']) := cast (congrArg (Tensor α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
       let Y : Tensor α [n ⊔ n'] := Y.resize ⟨0, by grind⟩ (n ⊔ n')
       let Y := Y.reshape ((batch_size ++ [n ⊔ n', 1])) (by simp)
@@ -163,9 +168,13 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
     let n := s[s.length - 1]
     let n' := s'[s'.length - 2]
     let k := s'[s'.length - 1]
-    let X : Tensor α (batch_size ++ [m, n]) := cast (by rwa [EqAppendTake__ListGet.of.GeLength_2]) X
+    let X : Tensor α (batch_size ++ [m, n]) := cast (by
+      rw [← List.take_append_drop (s.length - 2) s]
+      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
     let X : Tensor α (batch_size ++ [m, n ⊔ n']) := cast (congrArg (Tensor α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
-    let Y : Tensor α (batch_size' ++ [n', k]) := cast (by rwa [EqAppendTake__ListGet.of.GeLength_2]) Y
+    let Y : Tensor α (batch_size' ++ [n', k]) := cast (by
+      rw [← List.take_append_drop (s'.length - 2) s']
+      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
     let Y : Tensor α (batch_size' ++ [n ⊔ n', k]) := cast (congrArg (Tensor α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
     cast
       (by
@@ -174,4 +183,11 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
         grind
       )
       (tensordot X Y)
+
+/-- Same contraction as `Tensor.einsum`, indexed by `Fin`. -/
+def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α s) (Y : NDArray α s') :
+    NDArray α (matmul_shape s s') :=
+  let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
+  let Yt : Tensor α s' := ⟨List.Vector.ofFn Y.data⟩
+  ⟨fun i => (Tensor.einsum Xt Yt).data.get i⟩
 

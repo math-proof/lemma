@@ -38,7 +38,6 @@ private lemma main
       simp only [EqToNat]
       simp
 
-
 @[path]
 private lemma coe
 -- given
@@ -49,6 +48,26 @@ private lemma coe
 -- proof
   main j n i
 
+@[path]
+private lemma Fun
+-- given
+  (j n : ℕ)
+  (i : Fin _) :
+-- imply
+  (Slice.indices ⟨j, n + j, 1⟩ (n + j))[i] = (i : ℕ) + j := by
+-- proof
+  simpa [Slice.indices, GetElem.getElem] using main j n i
+
+@[path]
+private lemma Fun_coe
+-- given
+  (j n : ℕ)
+  (i : Fin _) :
+-- imply
+  (Slice.indices ⟨j, (n + j : ℕ), 1⟩ (n + j))[i] = (i : ℕ) + j :=
+-- proof
+  Fun j n i
+
 
 -- created on 2025-05-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

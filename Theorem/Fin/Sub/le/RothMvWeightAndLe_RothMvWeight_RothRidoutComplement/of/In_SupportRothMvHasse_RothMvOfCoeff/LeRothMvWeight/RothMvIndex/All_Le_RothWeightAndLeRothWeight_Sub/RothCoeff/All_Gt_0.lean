@@ -2,9 +2,9 @@ module
 
 public import Mathlib
 public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
-public import Theorem.Fin.RothDegreeBound_RothMvOfCoeff.of.RothCoeff
-public import Theorem.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
-public import Theorem.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
+public import Lemma.Fin.RothDegreeBound_RothMvOfCoeff.of.RothCoeff
+public import Lemma.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
+public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 public import Theorem.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
 
 public section

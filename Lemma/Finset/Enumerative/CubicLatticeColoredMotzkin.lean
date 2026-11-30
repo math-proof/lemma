@@ -49,7 +49,7 @@ private lemma card_eq_uldMotzkinNumber {α : Type*} [Fintype α] (n k : ℕ) (w 
     (∀ t : Fin (k + 1), 0 ≤ ∑ i : Fin t.val, w (p (Fin.castLE (Nat.le_of_lt_succ t.isLt) i))) ∧
     ∑ i : Fin k, w (p i) = 0 } =
   ULDMotzkin.uldMotzkinNumber 1 (fun _ => 1) (2 * n) (fun _ => 1) le_rfl k := by
-  rw [ULDMotzkin.uldMotzkinNumber_eq_card]
+  rw [Finset.Enumerative.ULDMotzkinNumberOfRankR]
   refine Fintype.card_congr (Equiv.subtypeEquiv (Equiv.piCongrRight fun _ => e) fun p => ?_)
   have hpre : ∀ (m : ℕ) (hm : m ≤ k), ∑ i : Fin m, w (p (Fin.castLE hm i)) =
     ULDMotzkin.pathHeight 1 (fun _ => 1) (2 * n) (fun _ => 1) k

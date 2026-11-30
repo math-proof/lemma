@@ -1,7 +1,7 @@
 module
 public import Structure.v1.Atlas.AlgebraicGeometryI.code.BertiniDimensionCount.Part2
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BertiniDimensionCount
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
 set_option linter.unusedVariables false in
 
 

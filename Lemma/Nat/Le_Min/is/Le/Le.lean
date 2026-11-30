@@ -1,14 +1,10 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Nat.Le_Min.is.Le.Le)
-- [comm](?lemma=Nat.Le_Min.is.Le.Le)
-- [mp](?lemma=Nat.Le_Min.is.Le.Le)
-- [mpr](?lemma=Nat.Le_Min.is.Le.Le)
--/
-@[path, comm, mp, mpr]
+@[path, comm]
 private lemma main
   [LinearOrder α]
 -- given
@@ -23,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-09-29
+-- updated on 2026-11-29

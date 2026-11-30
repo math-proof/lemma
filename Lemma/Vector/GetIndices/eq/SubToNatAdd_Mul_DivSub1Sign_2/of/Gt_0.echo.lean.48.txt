@@ -1,0 +1,1 @@
+{\uparrow\colorbox{#9f9}{$\mathord{\left({\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt'}}\ {{h}_{start'}}\ {{h}_{d}}}\right)}$}_{{i}}}\right)}$}} = {{{{start} - {d}} - {1}} - {{i} \cdot {d}}}\tag*{$\color{green}ih'$}

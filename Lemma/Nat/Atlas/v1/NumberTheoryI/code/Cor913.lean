@@ -1,13 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Polynomial
+public section
 
 
-/--
-[Polynomial.eval_and_derivative_eval_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor913.lean)
--/
 @[path]
-lemma Polynomial.eval_and_derivative_eval_eq_zero_iff
+private lemma main
   [CommRing R]
   {f : R[X]}
   {a : R} :
@@ -38,3 +37,4 @@ lemma Polynomial.eval_and_derivative_eval_eq_zero_iff
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

@@ -4,7 +4,7 @@ public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.NormalOrderCoe
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.HasseWalks
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountOps
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountBridge
-public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas
+public import Lemma.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas
 public import Theorem.v1.Atlas.AlgebraicCombinatorics.code.HasseWalks
 public import Def.v1.Atlas.AlgebraicCombinatorics.code.WalkCountOps
 public import Theorem.v1.Atlas.AlgebraicCombinatorics.code.WalkCountBridge.Part2

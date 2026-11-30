@@ -29,7 +29,7 @@
 \author{LiZhi Zhou\\[0.3em]
 \small Project artifact: \url{https://github.com/math-proof/lemma}\\[0.2em]
 \small KV-cache:
-\href{http://www.lemma.cn/lean/?module=Tensor.GetSlice.eq.Append_DotSoftmaxDivDot_Append.of.All_Eq_DotSoftmaxAdd_DivDot_T}{Lean~4}}
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice}{Lean~4}}
 \date{}
 
 \begin{document}
@@ -322,8 +322,8 @@ Composing with softmax-scale-matmul yields $\rowop$, giving~\eqref{eq:conc}.
 \label{sec:artifact}
 
 The interactive visualization is
-\href{http://www.lemma.cn/lean/?module=Tensor.GetSlice.eq.Append_DotSoftmaxDivDot_Append.of.All_Eq_DotSoftmaxAdd_DivDot_T}{\texttt{Tensor.GetSlice.eq.Append\_DotSoftmaxDivDot\_Append.of.All\_Eq\_DotSoftmaxAdd\_DivDot\_T}}.
-The Lean page displays \texttt{@[main] private lemma kv\_cache} with \texttt{[NeZero (l : $\mathbb{N}$)]}, universal hypothesis on $Z(n)$, the \texttt{let} chain \texttt{Kn, Vn, Kw, Vw, KT, kT, row}, and conclusion $Z(n+1)\XEq Z(n)\concat[\rowop]$.
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice}{\texttt{Matrix.XEq\_\allowbreak Vstack\_\allowbreak MulSoftmaxDivMulGet\_\allowbreak Slice\_\allowbreak Add\_\allowbreak 1HstackTSGet\_\allowbreak Slice\_\allowbreak \_Sqrt\_\allowbreak VstackGetS.of.All\_\allowbreak XEq\_\allowbreak MulSoftmaxAddDivMul\_\allowbreak T\_\allowbreak Sqrt\_\allowbreak MulSubBandPartGet\_\allowbreak \_Sub\_\allowbreak 10\_\allowbreak Get\_\allowbreak Slice}}.
+The Lean page displays \texttt{@[path] private lemma main} with \texttt{[NeZero (l : $\mathbb{N}$)]}, universal hypothesis on $Z(n)$, the \texttt{let} chain \texttt{KT, kT, block}, and conclusion $Z(n+1)\;\XEq\;\operatorname{vstack}(Z(n),\,\operatorname{block})$.
 
 Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
 
@@ -335,16 +335,14 @@ Figure~\ref{fig:deps} lists major imported lemmas (private helpers in the same f
 \begin{figure}[ht]
 \small
 \begin{verbatim}
-Tensor.GetSlice.eq...All_Eq_DotSoftmaxAdd_DivDot_T  (kv_cache)
+Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS
+  .of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice  (kv_cache)
 |-- Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T  (gpt)
 |   |-- Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax
 |   |   |-- Matrix.BandPart.eq.Stack_BoolIn_Icc
-|   |   |-- Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool
-|   |   `-- Tensor.Softmax.eq.DivExp_KeepdimSumExp
-|   |-- Tensor.GetDot_TGetSlice.as.Dot_Get
-|   `-- Tensor.GetSliceGetDiv.eq.DivGetSliceGet
-|-- Tensor.SEqAppendS.of.SEq.SEq
-`-- Matrix.TVstack.eq.Hstack\_T
+|   |   `-- Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp
+|   `-- Matrix.Mul_TGet_Slice.eq.Dot
+`-- Matrix.TVstack.eq.Hstack_T
 \end{verbatim}
 \caption{Import graph for the Lean proof of Theorem~\ref{thm:kv-cache}.}
 \label{fig:deps}

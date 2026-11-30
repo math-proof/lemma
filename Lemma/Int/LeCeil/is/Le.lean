@@ -1,4 +1,6 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public section
 
 
 /--

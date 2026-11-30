@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Convolution.booleanFourier.boolMul_comm
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Convolution.booleanFourier.boolMul_comm
 open Finset BigOperators BooleanFourier Bool
 
 

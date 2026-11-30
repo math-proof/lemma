@@ -1,6 +1,6 @@
 module
 public import Theorem.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
-public import Theorem.Int.GradedAlgebra.MultigradedPoincareFiniteSupport
+public import Lemma.Int.GradedAlgebra.MultigradedPoincareFiniteSupport
 public import Abbrev.MathlibExtTest.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport.Part2
 open scoped DirectSum
 open CategoryTheory CategoryTheory.Limits

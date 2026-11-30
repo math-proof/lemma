@@ -5,15 +5,15 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
 public import Structure.NumberTheory.RothAuxiliary
 public import Structure.NumberTheory.RothAuxiliary.Part2
-public import Theorem.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
-public import Theorem.Matrix.Mul_SubDiv1'2.le.RothWeightAndRothWeight.le.Sub_Mul_SubDiv1'2.of.Ne_0.RothBox.EqMulVecRothRidoutAuxMatrix_0.All_Gt_0.RothCoeff
+public import Lemma.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
+public import Lemma.Matrix.Mul_SubDiv1'2.le.RothWeightAndRothWeight.le.Sub_Mul_SubDiv1'2.of.Ne_0.RothBox.EqMulVecRothRidoutAuxMatrix_0.All_Gt_0.RothCoeff
 public import Theorem.Matrix.RothHasseEval_1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
-public import Theorem.Real.Any_Ge_2AndAll_Le2Rpow.of.Gt_0
-public import Theorem.Real.Any_Lt_Den.of.Infinite.Subset_SetOfLtAbsSub_Div1RpowDen.Gt_0
-public import Theorem.Real.MulPowS.le.RpowMulMulAdd_Mul.of.Le_MulMul.Le_RpowMul.Le_Rpow.Ge_0.Ge
+public import Lemma.Real.Any_Ge_2AndAll_Le2Rpow.of.Gt_0
+public import Lemma.Real.Any_Lt_Den.of.Infinite.Subset_SetOfLtAbsSub_Div1RpowDen.Gt_0
+public import Lemma.Real.MulPowS.le.RpowMulMulAdd_Mul.of.Le_MulMul.Le_RpowMul.Le_Rpow.Ge_0.Ge
 public import Theorem.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
 public import Lemma.Real.RothCoordinateBase.Gt_0
-public import Theorem.Real.RpowMul.le.RpowMul.of.LePow_Pow.Ge_0
+public import Lemma.Real.RpowMul.le.RpowMul.of.LePow_Pow.Ge_0
 
 public section
 

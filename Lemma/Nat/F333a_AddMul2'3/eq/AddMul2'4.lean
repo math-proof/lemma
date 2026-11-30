@@ -2,13 +2,13 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
-public import Theorem.Nat.F333aNat.eq.Add_1
+public import Lemma.Nat.F333aNat.eq.Add_1
 open Chapter3.SetTheory Chapter3.SetTheory.Set Nat
 public section
 
 
 /--
-[SetTheory.Set.f_3_3_3a_eval'''](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
+[Chapter3.SetTheory.Set.f_3_3_3a_eval'''](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main

@@ -20,5 +20,19 @@ private lemma main
   repeat rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   repeat rw [GetExp.eq.ExpGet.fin]
 
+/-- The function view of `ExpFlatten`: exponentiating a flattened matrix is flattening its
+entrywise exponential. -/
+@[path]
+private lemma Fun
+  [Exp α]
+-- given
+  (x : Fin m → Fin n → α) :
+-- imply
+  Exp.exp x.flatten = Function.flatten (Function.map x Exp.exp) := by
+-- proof
+  funext i
+  rfl
+
 
 -- created on 2025-11-29
+-- updated on 2026-11-30

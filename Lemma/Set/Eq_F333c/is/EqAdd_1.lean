@@ -3,20 +3,16 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3_fn
 public import Lemma.Set.Eq.is.P
-open Chapter3 hiding Nat Set
-open Chapter3.SetTheory
-open Chapter3.SetTheory.Set
-open Set
-
-
+open Chapter3.SetTheory Chapter3.SetTheory.Set Set
 public section
+
 
 /--
 [SetTheory.Set.f_3_3_3c_eval](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main
-  [SetTheory]
+  [Chapter3.SetTheory]
   {x: (Chapter3.Nat \ {(0:Object)}: Chapter3.Set)}
   {y: Chapter3.Nat} :
 -- imply
@@ -26,4 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-10-26
+-- updated on 2026-11-30

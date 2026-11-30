@@ -14,6 +14,7 @@ import Lemma.Rat.Div.eq.DivDivS.of.Ne_0
 import Lemma.Rat.Div.eq.One.of.Ne_0
 import Lemma.Rat.DivAdd.eq.AddDivS
 import Lemma.Rat.DivSub.eq.SubDivS
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Nat Rat Int ArchimedeanClass
 
 

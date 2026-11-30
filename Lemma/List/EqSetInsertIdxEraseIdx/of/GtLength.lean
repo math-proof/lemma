@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.GtLengthInsertIdxEraseIdx.of.GtLength
+public import Lemma.List.GtLengthInsertIdxEraseIdx.of.GtLength
 public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
 public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
 public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge

@@ -1,7 +1,7 @@
 module
 public import Structure.v1.Atlas.TensorCategories.code.UnitSemisimplicity.UnitSimple
 public import Theorem.Category.Atlas.v1.TensorCategories.code.UnitSemisimplicity.UnitSimple
-public import Theorem.Category.Atlas.v1.TensorCategories.code.FittingLemmaInstance
+public import Lemma.Category.Atlas.v1.TensorCategories.code.FittingLemmaInstance
 public import Instance.v1.Atlas.TensorCategories.code.FittingLemmaInstance
 
 

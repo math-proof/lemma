@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Random.SinglePSpace.of.Measurable
+public import Lemma.Random.SinglePSpace.of.Measurable
 public import Lemma.Measure.Count.eq.ProdCountS
 public import Instance.Probability.Rv
 public import Instance.Probability.JointRv

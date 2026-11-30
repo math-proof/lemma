@@ -99,6 +99,10 @@ def Function.sin [Sin α] (x : Fin n → α) : Fin n → α :=
 def Function.cos [Cos α] (x : Fin n → α) : Fin n → α :=
   fun j => Cos.cos (x j)
 
+/-- Elementwise sigmoid on a finitely indexed function. -/
+def Function.sigmoid [Exp α] (x : Fin n → α) : Fin n → α :=
+  fun j => 1 / (1 + Exp.exp (-(x j)))
+
 /-- Normalize the exponentials of a finitely indexed function by their sum. -/
 def Function.softmax [Exp α] (x : Fin n → α) : Fin n → α :=
   fun j => Exp.exp (x j) / ∑ i, Exp.exp (x i)

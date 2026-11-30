@@ -8,7 +8,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Analysis.Normed.Lp.WithLp
 public import Mathlib.Analysis.Normed.Lp.PiLp
-public import Theorem.Matrix.L1Norm.eq.One.of.StochasticVec
+public import Lemma.Matrix.L1Norm.eq.One.of.StochasticVec
 public import Mathlib.Topology.Instances.Matrix
 public import Instance.Probability.Process.StochasticProcess
 open Finset WithLp Matrix Filter Metric Bornology Topology Function PiLp

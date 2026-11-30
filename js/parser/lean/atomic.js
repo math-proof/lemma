@@ -296,15 +296,20 @@ export class LeanToken extends Lean {
     }
 
     /**
-     * Numeric literals stay literal; every other free leaf becomes `$n`, numbered by first appearance
-     * (`√a + a²` → `Add(Sqrt($1))(Square($1))`). Names bound by a surrounding big operator or
-     * quantifier become De Bruijn `?0`, `?1`, … when `ctx.binders` is present (`?0` is nearest).
-     * Regex generation turns `$n` back into `_`.
+     * Numeric literals and double-struck digits `𝟘`, `𝟚`–`𝟡` stay literal.
+     * `𝟙` and `∞` are the nullary heads `One` and `Infty`. Every other free leaf
+     * becomes `$n`, numbered by first appearance (`√a + a²` → `Add(Sqrt($1))(Square($1))`).
+     * Names bound by a surrounding big operator or quantifier become De Bruijn `?0`, `?1`, …
+     * when `ctx.binders` is present (`?0` is nearest). Regex generation turns `$n` back into `_`.
      * @param {{ leaves: Map<string, number>, binders?: string[] }} [ctx]
      */
     toJSON(ctx = { leaves: new Map() }) {
         if (this.text === '') return '';
-        if (/^\d+$/.test(this.text)) return this.text;
+        // Canonical heads. A path token cannot contain `𝟙` or `∞`.
+        if (this.text === '𝟙') return { One: [] };
+        if (this.text === '∞') return { Infty: [] };
+        // ASCII numerals and the other double-struck digits are constants, like `Complex.I`.
+        if (/^\d+$/.test(this.text) || /^[\u{1D7D8}\u{1D7DA}-\u{1D7E1}]$/u.test(this.text)) return this.text;
         const binders = ctx.binders;
         if (Array.isArray(binders)) {
             for (let i = binders.length - 1; i >= 0; i--) {

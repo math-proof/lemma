@@ -1,6 +1,9 @@
-import Lemma.Set.In.is.Any_Eq_Get
-import Lemma.List.GetCartesianProduct.lt.Get.of.GtLength.GtLengthCartesianProduct
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Set.In.is.Any_Eq_Get
+public import Theorem.List.GetCartesianProduct.lt.Get.of.GtLength.GtLengthCartesianProduct
 open Set List
+public section
 
 
 @[path]
@@ -19,3 +22,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

@@ -1,0 +1,1 @@
+{\uparrow\colorbox{#9f9}{$\mathord{\left({\colorbox{#9f9}{$\mathord{\left({\operatorname{indices}\ {\langle {a}, {b}, {-{\uparrow{d}}} \rangle}\ {N}}\right)}$}_{{i}}}\right)}$}} = {{{{\colorbox{#f9f}{$\mathord{\left({{\operatorname{{Add}\_Mul\_DivSub1Sign\_2}\ {N}\ {a}} + {1}}\right)}$}.toNat}.min\ {N}} - {1}} - {{d} \cdot {\uparrow{i}}}}\tag*{$\color{red}⊢$}

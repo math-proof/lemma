@@ -1,11 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open GenContFract
+public section
 
-/--
-[of_den_succ_lt_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/ContinuedFractions/Computation/Approximations.lean)
--/
+
 @[path]
 private lemma main
   [Field K] [LinearOrder K] [IsStrictOrderedRing K] [FloorRing K]
@@ -36,3 +35,4 @@ private lemma main
 
 
 -- created on 2026-10-09
+-- updated on 2026-11-29

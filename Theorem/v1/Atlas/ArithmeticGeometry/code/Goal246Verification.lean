@@ -1,5 +1,5 @@
 module
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_14
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_14
 
 
 public section

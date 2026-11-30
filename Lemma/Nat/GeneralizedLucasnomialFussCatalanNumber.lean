@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.GeneralizedLucasnomialFussCatalanNumber
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.GeneralizedLucasnomialFussCatalanNumber
 open MetaMathlibExt
+public section
 
-
-namespace MetaMathlibExt
 
 /--
 [generalizedLucasnomialFussCatalan_vol24_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/GeneralizedLucasnomialFussCatalanNumber.lean)
 -/
 @[path]
-lemma generalizedLucasnomialFussCatalan_vol24_eq
+private lemma main
   {P : LucasParameters}
   {a r n : ℕ} :
 -- imply
@@ -19,8 +19,6 @@ lemma generalizedLucasnomialFussCatalan_vol24_eq
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-30

@@ -3,13 +3,13 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Abbrev.Analysis.Section_3_3.Part2
 public import Lemma.Set.EqMk_fnFunction
-public import Theorem.Set.Eq.is.All_Eq
+public import Lemma.Set.Eq.is.All_Eq
 open Chapter3.SetTheory Chapter3.SetTheory.Set Set
 public section
 
 
 /--
-[SetTheory.Set.f_circ_g_3_3_14](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
+[Chapter3.SetTheory.Set.f_circ_g_3_3_14](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main

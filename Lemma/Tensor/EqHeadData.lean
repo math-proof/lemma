@@ -12,6 +12,15 @@ private lemma main
   rfl
 
 @[path]
+private lemma ndarray
+-- given
+  (x : α) :
+-- imply
+  (x : NDArray α []).data ⟨0, by simp⟩ = x := by
+-- proof
+  rfl
+
+@[path]
 private lemma nat
   [NatCast α]
 -- given
@@ -21,6 +30,16 @@ private lemma nat
 -- proof
   rfl
 
+@[path]
+private lemma ndarray_nat
+  [NatCast α]
+-- given
+  (x : ℕ) :
+-- imply
+  (⟨fun _ => (x : α)⟩ : NDArray α []).data ⟨0, by simp⟩ = x := by
+-- proof
+  rfl
+
 
 -- created on 2025-12-30
--- updated on 2026-11-20
+-- updated on 2026-11-30

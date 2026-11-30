@@ -21,3 +21,11 @@ def Tensor.bmm [Mul α] [Add α] [Zero α] (A : Tensor α (batch_size ++ [m, k])
   let B : Tensor α (batch_size ++ [m, n, k]) := cast (by simp) (B.repeat ⟨batch_size.length, by simp⟩ m)
   cast (by simp_all [EraseIdxAppend.eq.Append_EraseIdx]) ((A * B).sum (batch_size.length + 2))
 
+/-- Same batch matmul as `Tensor.bmm`, indexed by `Fin`. -/
+def NDArray.bmm [Mul α] [Add α] [Zero α]
+    (A : NDArray α (batch_size ++ [m, k])) (B : NDArray α (batch_size ++ [k, n])) :
+    NDArray α (batch_size ++ [m, n]) :=
+  let At : Tensor α (batch_size ++ [m, k]) := ⟨List.Vector.ofFn A.data⟩
+  let Bt : Tensor α (batch_size ++ [k, n]) := ⟨List.Vector.ofFn B.data⟩
+  ⟨fun i => (At.bmm Bt).data.get i⟩
+

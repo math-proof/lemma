@@ -1,10 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-[idealToSubmoduleMap_order_reflecting](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/TranslationFunctors.lean)
--/
 @[path]
 private lemma main
   {R : Type u} [CommRing R]
@@ -66,4 +65,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

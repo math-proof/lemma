@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-[HenselianLocalRing.of_isAdicComplete_maximalIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/LocalRing/Henselian.lean)
--/
 @[path]
-lemma HenselianLocalRing.of_isAdicComplete_maximalIdeal
+private lemma main
   [CommRing R] [IsLocalRing R] [IsAdicComplete (IsLocalRing.maximalIdeal R) R] :
 -- imply
   HenselianLocalRing R := by
@@ -23,4 +22,4 @@ lemma HenselianLocalRing.of_isAdicComplete_maximalIdeal
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

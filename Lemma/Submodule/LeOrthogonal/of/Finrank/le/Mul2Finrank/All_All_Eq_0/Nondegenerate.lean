@@ -1,11 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Module FiniteDimensional
+public section
 
 
-/--
-[orthogonal_le_of_isotropic_of_finrank_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/MaximalIsotropicHelper.lean)
--/
 @[path]
 private lemma main
   [Field k]
@@ -37,4 +36,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

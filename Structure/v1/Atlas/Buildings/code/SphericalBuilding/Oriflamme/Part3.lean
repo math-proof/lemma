@@ -19,7 +19,7 @@ public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 public import Mathlib.LinearAlgebra.Matrix.BilinearForm
 public import Mathlib.LinearAlgebra.Determinant
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.ExtendingIsometries
-public import Theorem.Submodule.OfEq.eq.M.of.Eq
+public import Lemma.Submodule.OfEq.eq.M.of.Eq
 public import Theorem.Submodule.Any_EqAndAll_Eq_V.of.IsSubspaceIsometry.EqOrthogonalBilinFormTop_Bot.All_Eq
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.Oriflamme.Part4
 

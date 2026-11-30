@@ -190,3 +190,7 @@ def Function.array_slice {k : ℕ} {α : Type*} (L : Fin k → α) (start : ℕ)
 `finProdFinEquiv` as a pair in `Fin m × Fin n` and apply the curried function. -/
 def Function.flatten {m n : ℕ} {α : Type*} (v : Fin m → Fin n → α) : Fin (m * n) → α :=
   fun i => v (finProdFinEquiv.symm i).1 (finProdFinEquiv.symm i).2
+
+/-- The function view of `List.Vector.repeat`: tile `v` `m` times, giving `Fin (m * n) → α`. -/
+def Function.repeat {n : ℕ} {α : Type*} (v : Fin n → α) (m : ℕ) : Fin (m * n) → α :=
+  Function.flatten (Function.replicate m v)

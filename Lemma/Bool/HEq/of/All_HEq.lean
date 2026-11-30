@@ -1,5 +1,8 @@
-import Lemma.Bool.HEq.of.All_HEq.Eq
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Bool.HEq.of.All_HEq.Eq
 open Bool
+public section
 
 
 @[path]
@@ -16,3 +19,4 @@ private lemma main
 
 
 -- created on 2025-07-16
+-- updated on 2026-11-29

@@ -1,13 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.CompositionSeries
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.CompositionSeries
+public section
 
 
 /--
 [stdFiltMult_eq_dimHom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/CompositionSeries.lean)
 -/
 @[path]
-private lemma stdFiltMult_eq_dimHom_eq
+private lemma main
   {R : Type*}
   [CommRing R]
   {𝔤 : Type*}
@@ -24,4 +26,4 @@ private lemma stdFiltMult_eq_dimHom_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

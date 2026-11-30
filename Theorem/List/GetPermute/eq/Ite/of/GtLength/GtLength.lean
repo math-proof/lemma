@@ -16,7 +16,7 @@ public import Theorem.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.Nat.EqAdd_Sub.of.Ge
-public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
+public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Theorem.List.GetDrop.eq.Get_Add.of.GtLength_Add
 public import Theorem.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub.gt.Zero.is.Gt

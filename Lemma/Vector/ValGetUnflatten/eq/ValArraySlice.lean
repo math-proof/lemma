@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 open Nat
 
@@ -21,6 +22,25 @@ private lemma main
   ·
     grind
 
+@[path]
+private lemma Fun
+-- given
+  (v : Fin (m * n) → α)
+  (i : Fin m) :
+-- imply
+  v.unflatten[i].val = (v.array_slice (i * n) n).val := by
+-- proof
+  have h : min n (m * n - ↑i * n) = n := by
+    rw [Nat.mul_comm m n, Nat.mul_comm (↑i) n, Nat.EqMin_SubMulS.left]
+  simp only [Function.val]
+  rw [List.ofFn_congr h, List.ofFn_inj]
+  funext j
+  simp only [Function.array_slice]
+  apply congrArg v
+  apply Fin.ext
+  simp [finProdFinEquiv, Nat.mul_comm]
+  omega
+
 
 -- created on 2025-05-10
--- updated on 2026-11-20
+-- updated on 2026-11-29

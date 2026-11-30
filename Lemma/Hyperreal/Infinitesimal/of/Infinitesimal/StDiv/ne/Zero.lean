@@ -2,6 +2,7 @@ import Lemma.Rat.Eq_0.is.EqInv_0
 import Lemma.Hyperreal.InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
 import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
 import Lemma.Hyperreal.StDiv.eq.InvStInv
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Rat ArchimedeanClass
 
 

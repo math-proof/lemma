@@ -1,5 +1,5 @@
 module
-public import Theorem.Matrix.Simplex.sub.ClosedBall
+public import Lemma.Matrix.Simplex.sub.ClosedBall
 open Metric Matrix
 
 

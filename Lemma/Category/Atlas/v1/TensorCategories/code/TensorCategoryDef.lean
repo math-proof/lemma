@@ -1,15 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
-open CategoryTheory MonoidalCategory Limits
-open TensorCategories
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
+open CategoryTheory MonoidalCategory Limits TensorCategories
+public section
 
 
 /--
 [schur_hom_eq_zero_of_not_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/TensorCategoryDef.lean)
 -/
 @[path]
-lemma schur_hom_eq_zero_of_not_iso
+private lemma main
   [Field k]
   [IsAlgClosed k]
   {C : Type u}
@@ -35,3 +36,4 @@ lemma schur_hom_eq_zero_of_not_iso
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

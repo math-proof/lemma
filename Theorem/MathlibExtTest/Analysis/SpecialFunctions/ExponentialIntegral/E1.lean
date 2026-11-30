@@ -1,6 +1,6 @@
 module
 public import Theorem.Analysis.SpecialFunctions.ExponentialIntegral.E1.DLMF
-public import Theorem.Complex.SpecialFunctions.ExponentialIntegral.E1.DLMF
+public import Lemma.Complex.SpecialFunctions.ExponentialIntegral.E1.DLMF
 
 
 public section
@@ -12,7 +12,7 @@ example (z : ℂ) (hz : z ≠ 0) (hargLower : Real.pi / 2 ≤ |z.arg|)
     (hargUpper : |z.arg| < Real.pi) :
     ‖e1AsymptoticRemainder 2 z hz‖ ≤
       (Real.sin |z.arg|)⁻¹ * ‖e1AsymptoticTerm 2 z hz‖ :=
-  principal_exponential_integral_e1_two_term_remainder_dlmf
+  _root_.Complex.SpecialFunctions.ExponentialIntegral.E1.DLMF
     z hz hargLower hargUpper
 
 /-- Regression: the raw kernel at `0` is `-γ` by junk values

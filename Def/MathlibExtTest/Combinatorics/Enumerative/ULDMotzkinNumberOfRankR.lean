@@ -3,7 +3,7 @@
 module
 
 public import Def.Combinatorics.Enumerative.ULDMotzkinNumberOfRankR.Part2
-public import Theorem.Finset.Enumerative.ULDMotzkinNumberOfRankR
+public import Lemma.Finset.Enumerative.ULDMotzkinNumberOfRankR
 
 @[expose] public section
 

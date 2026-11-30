@@ -1,9 +1,9 @@
 module
 
 public import Theorem.Matrix.UnitFactorizableOfType
-public import Theorem.ContinuousMap.topologicalRing
-public import Theorem.LinearMap.t2Space
-public import Theorem.ContinuousMap.locallyCompactSpaceOfFinite
+public import Lemma.ContinuousMap.topologicalRing
+public import Lemma.LinearMap.t2Space
+public import Lemma.ContinuousMap.locallyCompactSpaceOfFinite
 public import Instance.DedekindDomain_Completion_BaseChange
 public import Theorem.Kernel.SigmaCentralizer
 public import Def.M4aHerbrand_ArchSemilocal

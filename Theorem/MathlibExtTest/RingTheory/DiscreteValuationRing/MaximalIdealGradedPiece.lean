@@ -6,7 +6,7 @@ Author: Muse Code
 module
 
 public import Def.RingTheory.DiscreteValuationRing.MaximalIdealGradedPiece
-public import Theorem.Int.DiscreteValuationRing.MaximalIdealGradedPiece
+public import Lemma.Int.DiscreteValuationRing.MaximalIdealGradedPiece
 open IsLocalRing IsDiscreteValuationRing
 
 public section
@@ -41,7 +41,7 @@ noncomputable example (i : ℕ) :
 /-- The finrank theorem applies as stated. -/
 example (i : ℕ) :
     Module.finrank (ResidueField R) (MaximalIdealGradedPiece R i) = 1 :=
-  finrank_maximalIdealGradedPiece R i
+  Int.DiscreteValuationRing.MaximalIdealGradedPiece R i
 
 /-- Degree-zero specialization: the equivalence out of the residue field. -/
 noncomputable example : ResidueField R ≃ₗ[ResidueField R] MaximalIdealGradedPiece R 0 :=
@@ -49,5 +49,5 @@ noncomputable example : ResidueField R ≃ₗ[ResidueField R] MaximalIdealGraded
 
 /-- Degree-zero specialization: the finrank statement. -/
 example : Module.finrank (ResidueField R) (MaximalIdealGradedPiece R 0) = 1 :=
-  finrank_maximalIdealGradedPiece R 0
+  Int.DiscreteValuationRing.MaximalIdealGradedPiece R 0
 

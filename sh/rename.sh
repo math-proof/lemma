@@ -195,7 +195,7 @@ fi
 src=$(normalize $1)
 
 # Append-only rename history (old → new). Survives as sh/rename.tsv (not *.log,
-# which is gitignored) so stale ?module= links can be remapped later.
+# which is gitignored) so stale ?lemma= links can be remapped later.
 # Columns: timestamp, src, real_dst, dst, note
 # Override path with RENAME_LOG=/path/to/file.
 log_rename() {

@@ -17,7 +17,7 @@ public import Theorem.Nat.SubAdd.eq.Sub_Sub.of.Ge
 
 public import Lemma.List.Slice.eq.Nil
 public import Theorem.List.AppendAppend.eq.Append_Append
-public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
+public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Lemma.Nat.EqAddSub.of.Ge
 public import Lemma.List.Cons.eq.Append
 public import Theorem.List.Append.of.Eq

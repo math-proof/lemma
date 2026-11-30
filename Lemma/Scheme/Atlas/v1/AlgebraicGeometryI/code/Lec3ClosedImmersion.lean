@@ -1,13 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open AlgebraicGeometry CategoryTheory Topology
+public section
 
 
-/--
-[isClosedImmersion_iff_closedRange_embedding_surjectiveOnStalks](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3ClosedImmersion.lean)
--/
 @[path]
-lemma isClosedImmersion_iff_closedRange_embedding_surjectiveOnStalks
+private lemma main
   {X Y : Scheme.{u}}
   {f : X ⟶ Y} :
 -- imply
@@ -23,8 +22,7 @@ lemma isClosedImmersion_iff_closedRange_embedding_surjectiveOnStalks
 /--
 [IsClosedImmersion.isClosed_range'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3ClosedImmersion.lean)
 -/
-@[path]
-lemma IsClosedImmersion.isClosed_range'
+public theorem IsClosedImmersion.isClosed_range'
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
   [IsClosedImmersion f] :
@@ -36,8 +34,7 @@ lemma IsClosedImmersion.isClosed_range'
 /--
 [IsClosedImmersion.isEmbedding'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3ClosedImmersion.lean)
 -/
-@[path]
-lemma IsClosedImmersion.isEmbedding'
+public theorem IsClosedImmersion.isEmbedding'
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
   [IsClosedImmersion f] :
@@ -49,8 +46,7 @@ lemma IsClosedImmersion.isEmbedding'
 /--
 [IsClosedImmersion.stalkMap_surjective'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3ClosedImmersion.lean)
 -/
-@[path]
-lemma IsClosedImmersion.stalkMap_surjective'
+public theorem IsClosedImmersion.stalkMap_surjective'
   {X Y : Scheme.{u}}
   {f : X ⟶ Y}
   [IsClosedImmersion f]
@@ -62,3 +58,4 @@ lemma IsClosedImmersion.stalkMap_surjective'
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

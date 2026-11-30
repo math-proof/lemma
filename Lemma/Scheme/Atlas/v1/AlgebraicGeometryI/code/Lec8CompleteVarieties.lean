@@ -1,34 +1,42 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec8CompleteVarieties
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec8CompleteVarieties
 open AlgebraicGeometry CategoryTheory Limits Formalization Formalization.Lec8CompleteVarieties
+public section
 
-
-namespace Formalization.Lec8CompleteVarieties
 
 /--
 [lemma19_ii_image_complete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec8CompleteVarieties.lean)
 -/
 @[path]
-lemma lemma19_ii_image_complete
+private lemma main
   {X Z S : Scheme.{u}}
   {f : X ⟶ Z}
-  [hXp : IsProper hX]
-  [IsSeparated hZ]
+  {hX : X ⟶ S} [IsProper hX]
+  {hZ : Z ⟶ S} [IsSeparated hZ]
 -- given
-  (hX : X ⟶ S)
-  (hZ : Z ⟶ S)
   (hcomm : f ≫ hZ = hX) :
 -- imply
   IsClosedImmersion f.imageι ∧ IsProper f.toImage := by
 -- proof
-  have hfhZ_proper : IsProper (f ≫ hZ) := hcomm ▸ hXp
+  have hfhZ_proper : IsProper (f ≫ hZ) := hcomm ▸ ‹IsProper hX›
   have hf_proper : IsProper f := @IsProper.of_comp _ _ _ f hZ hfhZ_proper _
-  have hfi : IsProper (f.toImage ≫ f.imageι) := by
-    rwa [f.toImage_imageι]
-  exact ⟨inferInstance, @IsProper.of_comp _ _ _ f.toImage f.imageι hfi inferInstance⟩
+  refine ⟨inferInstance, @IsProper.of_comp _ _ _ f.toImage f.imageι ?_ inferInstance⟩
+  rwa [f.toImage_imageι]
 
-end Formalization.Lec8CompleteVarieties
+
+lemma Formalization.Lec8CompleteVarieties.lemma19_ii_image_complete
+  {X Z S : Scheme.{u}}
+  {f : X ⟶ Z}
+  {hX : X ⟶ S} [IsProper hX]
+  {hZ : Z ⟶ S} [IsSeparated hZ]
+-- given
+  (hcomm : f ≫ hZ = hX) :
+-- imply
+  IsClosedImmersion f.imageι ∧ IsProper f.toImage :=
+-- proof
+  main hcomm
 
 
 -- created on 2026-10-23

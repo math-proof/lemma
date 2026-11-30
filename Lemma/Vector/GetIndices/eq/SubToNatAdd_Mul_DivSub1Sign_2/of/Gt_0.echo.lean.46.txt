@@ -1,0 +1,1 @@
+{\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt}}\ {{h}_{start\_le}}\ {{h}_{d}}}\right)}$}.length} = {{\colorbox{#9ff}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt'}}\ {{h}_{start'}}\ {{h}_{d}}}\right)}$}.length} + {1}}\tag*{$\color{green}{h}_{len}$}

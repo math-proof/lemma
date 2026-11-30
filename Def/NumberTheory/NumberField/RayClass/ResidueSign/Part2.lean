@@ -1,7 +1,7 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.WeakApproximation
 public import Theorem.Nat.NumberField.RayClass.WeakApproximation
-public import Theorem.Nat.NumberField.RayClass.InfiniteSign
+public import Lemma.Nat.NumberField.RayClass.InfiniteSign
 public import Theorem.NumberTheory.NumberField.RayClass.InfiniteSign.Part4
 public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign
 

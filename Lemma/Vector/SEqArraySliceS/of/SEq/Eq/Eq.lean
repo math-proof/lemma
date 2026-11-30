@@ -19,6 +19,22 @@ private lemma main
   simp [SEq] at h₂ ⊢
   aesop
 
+@[path]
+private lemma Fun
+  {v : Fin n → α}
+  {v' : Fin n' → α}
+  {i s i' s' : ℕ}
+-- given
+  (h₀ : i = i')
+  (h₁ : s = s')
+  (h₂ : v ≃ v') :
+-- imply
+  Function.array_slice v i s ≃ Function.array_slice v' i' s' := by
+-- proof
+  subst h₀ h₁
+  simp [SEq] at h₂ ⊢
+  aesop
+
 
 -- created on 2025-05-31
--- updated on 2026-11-20
+-- updated on 2026-11-30

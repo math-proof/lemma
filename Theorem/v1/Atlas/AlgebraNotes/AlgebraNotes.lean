@@ -1,12 +1,12 @@
 module
 public import Theorem.ZMod.Any_Nonempty_ZModPow
 public import Theorem.Ideal.Any_And_Le.of.Ne_Top
-public import Theorem.Fin.Any_EqToBilin'AndIsSymm.is.IsSymmToMatrix'
+public import Lemma.Fin.Any_EqToBilin'AndIsSymm.is.IsSymmToMatrix'
 public import Theorem.Nat.IsPGroupG.is.CardG.eq.Pow
 public import Theorem.Set.SMul.of.In_SMul
 public import Theorem.Int.OrderOf.eq.ZeroAndInjectiveOrOrderOf.Gt_0AndCard.eq.OrderOf
-public import Theorem.Fin.AddFinrankS.eq.Finrank
-public import Theorem.Submodule.Eq_Top.of.Eq_Bot.AddFinrankS.eq.Finrank
+public import Lemma.Fin.AddFinrankS.eq.Finrank
+public import Lemma.Submodule.Eq_Top.of.Eq_Bot.AddFinrankS.eq.Finrank
 public import Theorem.Matrix.In_SpectrumF.is.IsRootCharpoly
 public import Theorem.Nat.Any_Eq_AddSquareS.is.All_Even_PadicValNat
 public import Theorem.Rat.IsCyclicG
@@ -24,7 +24,7 @@ public import Def.v1.Atlas.AlgebraNotes.code.AdjointOperators
 public import Theorem.Matrix.inner.eq.inner_Adjoint
 public import Theorem.Representation.FinrankHomG.eq.Nonempty_Equiv
 public import Theorem.Ideal.IsMaximal.is.Any_Eq_VanishingIdeal
-public import Theorem.Submodule.All_EqTmul0AndEqTmul0.All_EqTmulSMulAndEqTmulSMulAndAll_EqSpanTop
+public import Lemma.Submodule.All_EqTmul0AndEqTmul0.All_EqTmulSMulAndEqTmulSMulAndAll_EqSpanTop
 public import Theorem.Fin.IsSemisimple.of.SquarefreeCharpoly
 public import Theorem.Matrix.MulMul_ConstVAdd.eq.ConstVAdd
 public import Theorem.Nat.Associated.is.Any_Eq_Mul
@@ -36,14 +36,14 @@ public import Theorem.Nat.Eq_1.of.All_Eq_Mul
 public import Theorem.Ideal.All_PrimeAndAssociatedProdNormalizedFactors.of.Ne_Bot
 public import Theorem.Ideal.IsMaximal.is.Ne_TopAndAll_EqOrEq_Top
 public import Theorem.Real.Plane.eq.AddLinearIsometryEquiv
-public import Theorem.MvPolynomial.All_Eq.Unique
+public import Lemma.MvPolynomial.All_Eq.Unique
 public import Theorem.Nat.EqMulS
 public import Theorem.MonoidAlgebra.Any_IsCompl
 public import Theorem.Int.Eq_1.of.IsUnit
 public import Theorem.Matrix.A.eq.SubMulS
 public import Theorem.Nat.Any_EqCardPow_FactorizationCard.All_EqToSubgroupMapToSubgroupAndAll_All_Any_Le_MapToSubgroupAndCard.dvd.DivCardPow_FactorizationCardAndCard
-public import Theorem.Fin.IsConj.is.CycleType
-public import Theorem.Submodule.Any_Eq.is.LinearIndependentAndSpan.eq.Top
+public import Lemma.Fin.IsConj.is.CycleType
+public import Lemma.Submodule.Any_Eq.is.LinearIndependentAndSpan.eq.Top
 public import Def.v1.Atlas.AlgebraNotes.code.Characters
 public import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebra
 public import Theorem.v1.Atlas.AlgebraNotes.code.CommutativeAlgebraFacts

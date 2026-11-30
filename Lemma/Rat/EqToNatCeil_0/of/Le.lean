@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.OfNat.eq.Cast
 public import Lemma.Nat.LeCoeS.is.Le
-public import Lemma.Int.Ge0Sub.is.Le
+public import Theorem.Int.Ge0Sub.is.Le
 public import Lemma.Rat.Div.le.Zero.of.Le_0.Ge_0
 public import Lemma.Nat.LeCeil.is.Le
 public import Lemma.Int.EqToNat_0.of.Le_0

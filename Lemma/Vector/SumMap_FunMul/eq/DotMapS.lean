@@ -1,4 +1,3 @@
-import Instance.Data.Vector.Basic.Dot
 import Lemma.Vector.Cons_ValTail.eq.Val
 import Lemma.Vector.Dot.eq.Add_Dot
 import Lemma.Vector.Dot.eq.Zero
@@ -36,6 +35,19 @@ private lemma main
     apply congr_arg₂ (· + ·) rfl
     apply ih
 
+@[path]
+private lemma Fun
+  [AddCommMonoid β] [Mul β]
+-- given
+  (s : Fin n → α)
+  (f₁ f₂ : α → β) :
+-- imply
+  (s.map fun x => f₁ x * f₂ x).sumFin = (s.map f₁) ⬝ᵥ s.map f₂ := by
+-- proof
+  rw [show ((s.map f₁) ⬝ᵥ s.map f₂) = ∑ i, (s.map f₁) i * (s.map f₂) i from rfl]
+  rw [Function.sumFin, List.sum_ofFn]
+  simp [Function.map]
+
 
 -- created on 2024-07-01
--- updated on 2026-07-15
+-- updated on 2026-11-30

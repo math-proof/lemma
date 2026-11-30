@@ -22,7 +22,7 @@ private lemma main
     · exact Eq0Add
     intro n ih
     calc
-      _ = (n + 0)++ := by rfl
+      _ = Chapter2.Nat.succ (n + 0) := by rfl
       _ = n++ := by rw [ih]
 
 

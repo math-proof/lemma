@@ -1,11 +1,11 @@
 module
 public import Theorem.Complex.Wiman.CorrectedEstimateAbsorption
 public import Theorem.Measure.Lebesgue.Finite
-public import Theorem.Complex.Wiman.MaximumTermTendsToInfinity
+public import Lemma.Complex.Wiman.MaximumTermTendsToInfinity
 public import Theorem.Analysis.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
 public import Theorem.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
-public import Theorem.Complex.Wiman.MaximumModulusLeMajorant
-public import Theorem.Complex.Wiman.MaximumTermLeModulus
+public import Lemma.Complex.Wiman.MaximumModulusLeMajorant
+public import Lemma.Complex.Wiman.MaximumTermLeModulus
 public import Theorem.Analysis.Complex.Wiman.MaximumModulusLeMajorant
 public import Theorem.Analysis.Complex.Wiman.MaximumTermLeModulus
 

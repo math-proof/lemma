@@ -1,7 +1,9 @@
+import Def.Tactic.Logic.Part4
 import Lemma.Int.EqToNat
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
 import Lemma.Rat.LeToNatCeil_1.of.Ge_Sub
 import Instance.Data.Vector.Vector
+import Instance.Data.Fin.Fun
 open Int Nat Rat Slice List
 
 
@@ -28,8 +30,8 @@ private lemma get_sliced_indices_sub
       have h_gt' : start - d > stop := h_tail
       have h_start' : start - d ≤ N := by omega
       have h_len :
-          (Nat.sliced_indices' h_gt h_start_le h_d).length =
-            (Nat.sliced_indices' h_gt' h_start' h_d).length + 1 := by
+        (Nat.sliced_indices' h_gt h_start_le h_d).length =
+          (Nat.sliced_indices' h_gt' h_start' h_d).length + 1 := by
         conv_lhs =>
           unfold Nat.sliced_indices'
           simp only [h_tail, dite_true, List.length_cons]
@@ -45,7 +47,6 @@ private lemma get_sliced_indices_sub
           (start := start) (stop := stop) (n := N) h_gt h_start_le h_d]
         apply LeToNatCeil_1.of.Ge_Sub (by omega)
       apply absurd (Nat.succ_le_of_lt h_i) (Nat.not_le_of_gt (by omega))
-
 
 @[path]
 private lemma main
@@ -67,13 +68,13 @@ private lemma main
       rw [Slice.mk.injEq]
       exact ⟨rfl, rfl, h_neg⟩
     have h_len :
-        ((⟨a, b, -(Nat.succ step : ℤ)⟩ : Slice).length N) =
-          ((⟨a, b, Int.negSucc step⟩ : Slice).length N) := by
+      ((⟨a, b, -(Nat.succ step : ℤ)⟩ : Slice).length N) =
+        ((⟨a, b, Int.negSucc step⟩ : Slice).length N) := by
       rw [h_slice]
     let i' : Fin ((⟨a, b, Int.negSucc step⟩ : Slice).length N) := Fin.cast h_len.symm i
     have h_main :
-        ↑(List.Vector.indices ⟨a, b, Int.negSucc step⟩ N)[i'] =
-          (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - (step + 1) * ↑i' := by
+      ↑(List.Vector.indices ⟨a, b, Int.negSucc step⟩ N)[i'] =
+        (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - (step + 1) * ↑i' := by
       unfold List.Vector.indices Slice.range
       simp
       have hi := i'.isLt
@@ -82,9 +83,7 @@ private lemma main
         have h_nil : (⟨a, b, Int.negSucc step⟩ : Slice).range N = [] := by
           unfold Slice.range
           grind
-        have h_len_zero : ((⟨a, b, Int.negSucc step⟩ : Slice).length N) = 0 := by
-          rw [← LengthRange.eq.Length (s := ⟨a, b, Int.negSucc step⟩) (n := N), h_nil, List.length_nil]
-        rw [h_len_zero] at i'
+        simp [← LengthRange.eq.Length (s := ⟨a, b, Int.negSucc step⟩) (n := N), h_nil, List.length_nil] at i'
         exact i'.elim0
       ·
         denote h_start_eq : start = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N
@@ -92,32 +91,44 @@ private lemma main
         simp only [← h_start_eq, GetElem.getElem, List.Vector.get]
         have h_gt : start > stop := by grind
         have h_start_le : start ≤ N := by simp [h_start_eq]
+        have h_i : ↑i' < (Nat.sliced_indices' h_gt h_start_le (Nat.succ_pos step)).length := by
+          unfold Slice.length at hi
+          simpa [h_start_eq, h_stop_eq,
+            LengthSlicedIndices'.eq.ToNatCeilDivSub.of.Gt_0.Le.Gt
+              (start := start) (stop := stop) (n := N) h_gt h_start_le (Nat.succ_pos step),
+            EqAdd_Mul_DivSub1Sign_2, Nat.min_eq_left, EqToNat] using hi
         have h_val := get_sliced_indices_sub
           (i := i')
           (Nat.succ_pos step)
           h_gt
           h_start_le
-          (by
-            unfold Slice.length at hi
-            simpa [h_start_eq, h_stop_eq,
-              LengthSlicedIndices'.eq.ToNatCeilDivSub.of.Gt_0.Le.Gt
-                (start := start) (stop := stop) (n := N) h_gt h_start_le (Nat.succ_pos step),
-              EqAdd_Mul_DivSub1Sign_2, Nat.min_eq_left, EqToNat] using hi)
+          h_i
         convert h_val using 1
         · rfl
         · simp [Nat.mul_comm]
     have h_get_val :
-        (List.Vector.indices ⟨a, b, -(Nat.succ step : ℤ)⟩ N)[i] =
-          (List.Vector.indices ⟨a, b, Int.negSucc step⟩ N)[i'] := by
+      (List.Vector.indices ⟨a, b, -(Nat.succ step : ℤ)⟩ N)[i] =
+        (List.Vector.indices ⟨a, b, Int.negSucc step⟩ N)[i'] := by
       dsimp [i']
-      rcases h_slice with ⟨⟩
+      cases h_slice
       rfl
-    calc
-      ↑(List.Vector.indices ⟨a, b, -(Nat.succ step : ℤ)⟩ N)[i]
-          = ↑(List.Vector.indices ⟨a, b, Int.negSucc step⟩ N)[i'] := congrArg Fin.val h_get_val
-      _ = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - (step + 1) * ↑i' := h_main
-      _ = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - Nat.succ step * ↑i := by
-        simp [i', Nat.succ_eq_add_one]
+    rw [congrArg Fin.val h_get_val, h_main]
+    simp [i', Nat.succ_eq_add_one]
+
+@[path]
+private lemma Fun
+  {a b : ℤ}
+  {N d : ℕ}
+-- given
+  (h_d : d > 0)
+  (i : Fin _) :
+-- imply
+  ↑(Slice.indices ⟨a, b, -(d : ℤ)⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - d * ↑i := by
+-- proof
+  unfold Slice.indices
+  rw [getElem_fin_fin_apply]
+  exact main h_d i
 
 
 -- created on 2026-08-07
+-- updated on 2026-11-30

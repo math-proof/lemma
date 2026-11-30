@@ -6,8 +6,8 @@ public import Notation.LocalGL2_Kirillov
 public import Def.LocalGL2_Kirillov
 public import Def.AutomorphicForm_ConstantTerm
 public import Instance.NumberField_Completion_Finite
-public import Theorem.Nat.IsCompactIntegers
-public import Theorem.Int.IsOpenUnitBall
+public import Lemma.Nat.IsCompactIntegers
+public import Lemma.Int.IsOpenUnitBall
 
 public noncomputable section
 

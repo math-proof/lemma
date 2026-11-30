@@ -1,8 +1,8 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
-public import Theorem.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
+public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
+public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
 
 public section
 

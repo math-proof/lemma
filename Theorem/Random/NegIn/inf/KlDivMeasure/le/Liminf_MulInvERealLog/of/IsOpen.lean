@@ -1,5 +1,5 @@
 module
-public import Theorem.Fin.GetMapSMul.eq.DivCountVec.of.Measurable
+public import Lemma.Fin.GetMapSMul.eq.DivCountVec.of.Measurable
 public import Theorem.Random.Any_And_Any_And_InAndAll_InSMul.of.In.IsOpen
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Theorem.Random.KlDiv.eq.All_EqGetMap0.of.Measurable

@@ -2,8 +2,8 @@ module
 
 public import Mathlib
 public import Def.NumberTheory.RothAuxiliary
-public import Theorem.Int.RothFinsuppL1_Single.eq.NatAbs
-public import Theorem.Int.RothFinsuppL1Add.le.AddRothSFinsuppL1
+public import Lemma.Int.RothFinsuppL1_Single.eq.NatAbs
+public import Lemma.Int.RothFinsuppL1Add.le.AddRothSFinsuppL1
 
 public section
 

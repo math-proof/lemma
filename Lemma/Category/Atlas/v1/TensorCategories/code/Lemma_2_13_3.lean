@@ -1,17 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.TensorCategories.code.ModuleFunctorDefs
-import Lemma.Category.Atlas.v1.TensorCategories.code.ModuleFunctorDefs
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.TensorCategories.code.ModuleFunctorDefs
+public import Theorem.Category.Atlas.v1.TensorCategories.code.ModuleFunctorDefs
 open Category MonoidalCategory LeftModCat
+public section
 
-
-namespace CategoryTheory
 
 /--
 [Lemma_2_13_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Lemma_2_13_3.lean)
 -/
 @[path]
-lemma Lemma_2_13_3
+private lemma main
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -27,7 +27,6 @@ lemma Lemma_2_13_3
 -- proof
   moduleFunctorHasAdjoints F
 
-end CategoryTheory
-
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

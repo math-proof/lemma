@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.Completion.FiniteLiesOverValuation
-public import Theorem.Nat.NumberField.Completion.FiniteLiesOverValuation
+public import Lemma.Nat.NumberField.Completion.FiniteLiesOverValuation
 
 
 public section

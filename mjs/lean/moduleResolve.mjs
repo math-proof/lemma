@@ -228,7 +228,7 @@ export function resolveMissingModuleRedirect(moduleDot) {
   if (lastDot !== -1) {
     const parent = module.slice(0, lastDot);
     const lastToken = module.slice(lastDot + 1);
-    /** Lowercase suffix → private lemma anchor in the parent `.lean` (`?module=Foo#bar`). */
+    /** Lowercase suffix → private lemma anchor in the parent `.lean` (`?lemma=Foo#bar`). */
     if (/^[a-z]+$/.test(lastToken)) {
       if (existsSync(parent)) {
         return `${parent}#${lastToken}`;
@@ -495,7 +495,7 @@ export function resolveMissingModuleRedirect(moduleDot) {
 }
 
 /**
- * Some `?module=` URLs use `_` between name parts (`Eq_Cast`); on-disk Lean modules are camelCase (`EqCast`).
+ * Some `?lemma=` URLs use `_` between name parts (`Eq_Cast`); on-disk Lean modules are camelCase (`EqCast`).
  * When the requested path has no `.lean` file, try folding each dotted segment that contains `_` by merging
  * pieces with capitalized tails (`a_b_c` → `aBC`), and return the first variant whose `Lemma/…/.lean` exists.
  * @param {string} moduleDot

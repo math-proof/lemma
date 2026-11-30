@@ -2,23 +2,43 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2.Part2
-open Chapter2.Nat
+public import Lemma.Nat.AddEqAdd
+public import Lemma.Nat.All.of.All_Nat_induction
+public import Lemma.Nat.Eq_Add0
+public import Lemma.Nat.Le.is.Any_Eq_Add
+open Chapter2.Nat Nat
 public section
 
+
+private lemma assoc
+  {a b c : Chapter2.Nat} :
+-- imply
+  a + (b + c) = a + b + c := by
+-- proof
+  revert c
+  apply All.of.All_Nat_induction
+  ·
+    rw [Eq_Add0, Eq_Add0]
+  ·
+    intro c ih
+    rw [AddEqAdd, AddEqAdd, ih, ← AddEqAdd]
 
 /--
 [Nat.le_trans](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_2.lean)
 -/
 @[path]
 private lemma main
-  {a b c:Chapter2.Nat}
+  {a b c : Chapter2.Nat}
 -- given
-  (hab: a ≤ b)
-  (hbc: b ≤ c) :
+  (hab : a ≤ b)
+  (hbc : b ≤ c) :
 -- imply
-  a ≤ c :=
+  a ≤ c := by
 -- proof
-  ge_trans hbc hab
+  obtain ⟨k, hk⟩ := (Le.is.Any_Eq_Add).mp hab
+  obtain ⟨m, hm⟩ := (Le.is.Any_Eq_Add).mp hbc
+  refine (Le.is.Any_Eq_Add).mpr ⟨k + m, ?_⟩
+  rw [hm, hk, ← assoc]
 
 
 -- created on 2026-10-22

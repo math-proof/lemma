@@ -1,6 +1,6 @@
 module
 public import Theorem.Analysis.FunctionalAnalysis.BanachLimit.Part5
-public import Theorem.Filter.Any_And_Eq_1AndAll_EqAndAll_Eq
+public import Lemma.Filter.Any_And_Eq_1AndAll_EqAndAll_Eq
 public import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic
 public import Def.MathlibExtTest.Analysis.FunctionalAnalysis.BanachLimit
 

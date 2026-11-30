@@ -1,10 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-[norm_of_inner_preserving](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/InfinitesimalEquivalenceProposition71.lean)
--/
 @[path]
 private lemma main
   [NormedAddCommGroup V₁]
@@ -32,4 +31,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

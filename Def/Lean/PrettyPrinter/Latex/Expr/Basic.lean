@@ -40,6 +40,53 @@ def Expr.peelLatexCoe : Expr → Expr
   | e =>
     e
 
+/-- Left-nested juxtaposition `A i j` → `(A, [i, j])`. -/
+partial def Expr.appSpine : Expr → Expr × List Expr
+  | Basic (.Special ⟨.anonymous⟩) [f, a] _ =>
+    let (base, args) := f.appSpine
+    (base, args ++ [a])
+  | e =>
+    (e, [])
+
+def Expr.isBareSymbol (n : Name) : Expr → Bool
+  | Symbol name _ => name == n
+  | _ => false
+
+/-- `Matrix.of (fun i j ↦ ↑ (A i j))` is the entrywise coercion of the matrix `A`. -/
+partial def Expr.asMatrixEntryCoe? : Expr → Option Expr
+  | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe)) [ofFn, lam] _ =>
+    if isMatrixOfConst ofFn then asEntrywiseMatrix? lam else none
+  | Basic (.ExprWithAttr (.Lean_operatorname `Matrix.of)) [lam] _ =>
+    asEntrywiseMatrix? lam
+  | _ => none
+where
+  isMatrixOfConst : Expr → Bool
+    | const (.ident `Matrix.of) => true
+    | _ => false
+
+  asEntrywiseMatrix? : Expr → Option Expr
+    | Basic (.ExprWithLimits .Lean_lambda) (body :: binders) _ =>
+      let names := binders.flatMap binderNames
+      let (base, args) := body.peelLatexCoe.appSpine
+      let sameIndex := args.zip names |>.all (fun (arg, n) => arg.isBareSymbol n)
+      let entrywise := args.length == names.length && sameIndex && !mentions names base
+      if entrywise then
+        some (base.asMatrixEntryCoe?.getD base)
+      else
+        none
+    | _ => none
+
+  binderNames : Expr → List Name
+    | Binder _ name _ _ => name.components
+    | _ => []
+
+  mentions (names : List Name) : Expr → Bool
+    | Symbol name _ => names.contains name
+    | Basic _ args _ => args.any (mentions names)
+    | Binder _ name type value =>
+      names.contains name || mentions names type || mentions names value
+    | _ => false
+
 
 def Expr.is_Mem : Expr → Bool
   | Basic (.BinaryInfix ⟨op⟩) args _ =>

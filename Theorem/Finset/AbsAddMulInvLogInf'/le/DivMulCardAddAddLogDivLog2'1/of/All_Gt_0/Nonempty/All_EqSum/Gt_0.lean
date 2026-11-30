@@ -3,7 +3,7 @@ public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Finset.Lattice.Fold
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Theorem.Finset.CardFilterUniv.le.PowAdd_1Card
+public import Lemma.Finset.CardFilterUniv.le.PowAdd_1Card
 public import Theorem.Real.AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0
 open Finset Real
 

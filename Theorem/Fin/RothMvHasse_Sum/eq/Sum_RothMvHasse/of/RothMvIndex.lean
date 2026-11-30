@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
+public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
 public import Theorem.Fin.RothMvHasseAdd.eq.AddRothSMvHasse.of.RothMvIndex
 
 public section

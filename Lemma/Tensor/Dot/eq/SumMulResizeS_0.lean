@@ -1,6 +1,8 @@
 import Instance.LinearAlgebra.Matrix.Matmul
 import Def.Data.Tensor.Sum
 import Instance.Data.Vector.Basic.Dot
+
+
 @[path]
 private lemma main
   [Mul α] [Add α] [Zero α]
@@ -18,5 +20,21 @@ private lemma main
   simp
   rfl
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (A : NDArray α [n])
+  (B : NDArray α [n']) :
+-- imply
+  let n := n ⊔ n'
+  let A' : NDArray α [n] := A.resize ⟨0, by grind⟩ n
+  let B' : NDArray α [n] := B.resize ⟨0, by grind⟩ n
+  A ⬝ᵥ B = (A' * B').sum 0 := by
+-- proof
+  simp [Dot.dot]
+  rfl
+
 
 -- created on 2026-08-13
+-- updated on 2026-11-30

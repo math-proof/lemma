@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TheoryOfComputation.code.Complexity.Part2
 open TuringMachine
+public section
 
-
-namespace TuringMachine
 
 /--
 [IsBigO.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Complexity.lean)
 -/
 @[path]
-lemma IsBigO.trans
+private lemma main
   {Q : Type}
   [DecidableEq Q]
   {f g h : ℕ → ℕ}
@@ -29,7 +29,6 @@ lemma IsBigO.trans
     _ ≤ c₁ * (c₂ * h n) := Nat.mul_le_mul_left c₁ h2
     _ = c₁ * c₂ * h n := by rw [Nat.mul_assoc]
 
-end TuringMachine
-
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

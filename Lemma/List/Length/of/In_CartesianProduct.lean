@@ -1,7 +1,10 @@
-import Lemma.Set.In.is.Any_Eq_Get
-import Lemma.Bool.UFn.of.Eq
-import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Set.In.is.Any_Eq_Get
+public import Lemma.Bool.UFn.of.Eq
+public import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
 open Set List Bool
+public section
 
 
 @[path]
@@ -24,3 +27,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

@@ -1,4 +1,4 @@
-import Theorem.List.Rotate.eq.AppendDrop__Take
+import Lemma.List.Rotate.eq.AppendDrop__Take
 import Theorem.List.Prod.eq.MulProdS
 open List
 

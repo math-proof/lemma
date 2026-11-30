@@ -1,4 +1,7 @@
 import Initialize.Tactic.Attr.Basic
+import Instance.Data.Fin.Fun
+import Def.Data.Vector.Basic
+
 
 @[path]
 private lemma main
@@ -21,4 +24,21 @@ private lemma main
   have b_eq : b = ⟨[y], by simp⟩ := Subtype.ext hy
   aesop
 
+@[path]
+private lemma Fun
+-- given
+  (h : n = 1)
+  (a : Fin n → α)
+  (b : Fin n → β)
+  (f : α → β → γ) :
+-- imply
+  a.map₂ f b = a.map fun x => f x b[0] := by
+-- proof
+  subst h
+  funext i
+  fin_cases i
+  rfl
+
+
 -- created on 2025-09-21
+-- updated on 2026-11-29

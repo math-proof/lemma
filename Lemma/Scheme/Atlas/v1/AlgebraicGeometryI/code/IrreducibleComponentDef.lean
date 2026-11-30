@@ -1,14 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.IrreducibleComponentDef
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.v1.Atlas.AlgebraicGeometryI.code.IrreducibleComponentDef
 open TopologicalSpace
+public section
 
 
-/--
-[isIrreducibleComponentOf_iff_maximal_closed_irreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IrreducibleComponentDef.lean)
--/
 @[path]
-lemma isIrreducibleComponentOf_iff_maximal_closed_irreducible
+private lemma main
   [TopologicalSpace X]
   {s : Set X} :
 -- imply
@@ -24,8 +23,7 @@ lemma isIrreducibleComponentOf_iff_maximal_closed_irreducible
 /--
 [IsIrreducibleComponentOf.isIrreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IrreducibleComponentDef.lean)
 -/
-@[path]
-lemma IsIrreducibleComponentOf.isIrreducible
+public theorem IsIrreducibleComponentOf.isIrreducible
   [TopologicalSpace X]
   {s : Set X}
 -- given
@@ -38,8 +36,7 @@ lemma IsIrreducibleComponentOf.isIrreducible
 /--
 [IsIrreducibleComponentOf.isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IrreducibleComponentDef.lean)
 -/
-@[path]
-lemma IsIrreducibleComponentOf.isClosed
+public theorem IsIrreducibleComponentOf.isClosed
   [TopologicalSpace X]
   {s : Set X}
 -- given
@@ -52,8 +49,7 @@ lemma IsIrreducibleComponentOf.isClosed
 /--
 [exists_irreducibleComponent_superset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IrreducibleComponentDef.lean)
 -/
-@[path]
-lemma exists_irreducibleComponent_superset
+public theorem exists_irreducibleComponent_superset
   [TopologicalSpace X]
   {s : Set X}
 -- given
@@ -67,8 +63,7 @@ lemma exists_irreducibleComponent_superset
 /--
 [exists_irreducibleComponent_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IrreducibleComponentDef.lean)
 -/
-@[path]
-lemma exists_irreducibleComponent_of_mem
+public theorem exists_irreducibleComponent_of_mem
   [TopologicalSpace X]
   {x : X} :
 -- imply
@@ -80,3 +75,4 @@ lemma exists_irreducibleComponent_of_mem
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

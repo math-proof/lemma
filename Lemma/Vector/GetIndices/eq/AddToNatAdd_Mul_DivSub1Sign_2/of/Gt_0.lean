@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Fun
 import Lemma.Int.EqToNat
 import Lemma.List.GetSlicedIndices.eq.AddMul.of.GtLength.Gt_0.Le.Lt
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
@@ -5,6 +6,11 @@ import Instance.Data.Vector.Vector
 open Int Nat Slice List
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0)
+- [comm](?lemma=Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0)
+-/
 @[path, comm]
 private lemma main
   {a b : ℤ}
@@ -37,5 +43,20 @@ private lemma main
     · rfl
     · simp [mul_comm]
 
+@[path, comm]
+private lemma Fun
+  {a b : ℤ}
+  {N d : ℕ}
+-- given
+  (h_d : d > 0)
+  (i : Fin _) :
+-- imply
+  ↑(Slice.indices ⟨a, b, d⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a).toNat + d * ↑i := by
+-- proof
+  unfold Slice.indices
+  rw [getElem_fin_fin_apply]
+  exact main h_d i
+
 
 -- created on 2026-08-07
+-- updated on 2026-11-30

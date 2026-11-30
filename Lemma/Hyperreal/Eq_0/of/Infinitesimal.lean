@@ -1,5 +1,6 @@
 import Lemma.Hyperreal.EqSt
 import Lemma.Hyperreal.EqSt_0.of.Infinitesimal
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal
 
 

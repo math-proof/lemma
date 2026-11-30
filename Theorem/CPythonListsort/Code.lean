@@ -35,7 +35,7 @@ public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopRightSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.TempStorageLiveness
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.ListSortSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Correctness.ReverseRangeSupport
-public import Theorem.List.Atlas.CPythonListsort.Code.Correctness.MergeTargetConsistency
+public import Lemma.List.Atlas.CPythonListsort.Code.Correctness.MergeTargetConsistency
 public import Def.CPythonListsort.Code.Policy.BoundaryPowerGeometry
 public import Theorem.CPythonListsort.Code.Policy.PushRunPreservation
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part9

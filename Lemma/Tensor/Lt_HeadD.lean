@@ -1,5 +1,5 @@
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
-import Theorem.List.HeadD.eq.Get_0.of.GtLength_0
+import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
 import Lemma.Tensor.GtLength_0
 open Tensor List
 

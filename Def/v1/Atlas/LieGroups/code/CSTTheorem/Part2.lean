@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.LieGroups.code.ChevalleyRestriction.Part7
 public import Theorem.Rat.EqProjectToH.of.Given
-public import Theorem.Ideal.IsHomogeneous_AugmentationIdealGraded
+public import Lemma.Ideal.IsHomogeneous_AugmentationIdealGraded
 public import Instance.v1.Atlas.LieGroups.code.SyzygiesKoszul.Part2
 public import Mathlib.Data.Complex.Basic
 public import Mathlib.Analysis.Complex.Polynomial.Basic

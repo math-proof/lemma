@@ -10,7 +10,7 @@ public import Lemma.Nat.AddMul.eq.MulAdd_1
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.Nat.LeCoeS.is.Le
 public import Theorem.Nat.EqSubAdd
-public import Theorem.Int.SubSub
+public import Lemma.Int.SubSub
 public import Lemma.Nat.SubSub
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Gt
 public import Lemma.Nat.Gt.of.GtSub
@@ -50,7 +50,7 @@ private lemma main
       rw [h_Eq]
       have h_Gt := Gt.of.GtSub h_start'
       rw [CoeSub.eq.SubCoeS.of.Gt h_Gt]
-      rw [Int.SubSub.Comm]
+      rw [Int.SubSub.comm]
       rw [DivSub.eq.SubDivS]
       rw [Div.eq.One.of.Gt_0 (by simp [h_step])]
       rw [CeilSub_1.eq.SubCeil_1]

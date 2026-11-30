@@ -25,7 +25,9 @@ export class LeanProperty extends LeanBinary {
     }
 
     get stack_priority() {
-        return 87;
+        // Field projection is an atom: tighter than `infixl:100` (`⊙`, `⊗`), so
+        // `A.exp ⊙ M` is `(A.exp) ⊙ M`, not `A.(exp ⊙ M)`.
+        return 101;
     }
 
     get operator() {
@@ -195,8 +197,12 @@ export class LeanProperty extends LeanBinary {
                         }
                     }
                     if (arg) {
-                        const exponent = L.LeanParenthesis.peelLatex(this.lhs);
-                        return [exponent.toLatex(syntax)];
+                        let base = this.lhs;
+                        if (base instanceof L.LeanParenthesis && base.isLatexArgAscription())
+                            base = L.LeanParenthesis.peelNestedTermAscription(base.latexContentArg().lhs);
+                        else
+                            base = L.LeanParenthesis.peelLatex(base);
+                        return [base.toLatex(syntax)];
                     }
                     break;
                 case 'cos':

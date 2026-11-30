@@ -1,10 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-Mathlib `Submonoid.units_isOpen`
--/
 @[path]
 private lemma main
   [TopologicalSpace M] [Monoid M]
@@ -20,3 +19,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-29

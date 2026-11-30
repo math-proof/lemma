@@ -134,6 +134,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `OPlus.oplus
     | `OTimes.otimes
     | `ODot.odot
+    | `Matrix.hadamard
     | `HSMul.hSMul
     | `Bullet.bullet
     | `Matrix.mulVec

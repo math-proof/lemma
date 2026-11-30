@@ -26,6 +26,18 @@ private lemma main
   repeat rw [GetMul.eq.MulGet]
   rw [MulSub.eq.SubMulS]
 
+@[path, comm]
+private lemma Fun
+  [NonUnitalNonAssocRing α]
+-- given
+  (a b : Fin n → α)
+  (x : α) :
+-- imply
+  (a - b) * x = a * x - b * x := by
+-- proof
+  ext i
+  exact MulSub.eq.SubMulS x a[i] b[i]
+
 
 -- created on 2025-12-29
--- updated on 2026-11-20
+-- updated on 2026-11-30

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.VermaModules.Part7
-public import Theorem.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
+public import Lemma.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
 public import Theorem.v1.Atlas.LieGroups.code.PBW
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.Lie.OfAssociative

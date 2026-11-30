@@ -1,0 +1,1 @@
+{\colorbox{#9f9}{$\mathord{\left({\left\lceil{\frac {{\uparrow{start}} - {\uparrow{stop}}} {\uparrow{d}}}\right\rceil}\right)}$}.toNat} \le {1}\tag*{$\color{red}⊢$}

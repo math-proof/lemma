@@ -755,7 +755,7 @@ async function renderTheoremPage(res, abs, userSegment) {
     );
     return;
   }
-  // Same cache logic as `?module=` (`renderLemmaPage`): serve the MySQL row while the
+  // Same cache logic as `?lemma=` (`renderLemmaPage`): serve the MySQL row while the
   // echo file is stale/missing, otherwise parse-only; the client's echo POST fills proof LaTeX.
   const echoAbs = leanEchoPath(abs);
   let code = null;
@@ -786,7 +786,7 @@ function escapeHtml(s) {
 }
 
 /**
- * Redirect to `?module=`; put `#suffix` in the URL fragment (not `%23` in the query value).
+ * Redirect to `?lemma=`; put `#suffix` in the URL fragment (not `%23` in the query value).
  * Put `#suffix` in the URL fragment when the module contains `#`.
  */
 function redirectToModule(res, userSegment, module) {
@@ -1141,7 +1141,7 @@ async function handleLeanGet(req, res) {
     return;
   }
 
-  /** `?lemma=<namespace>` — where `?module=Lemma.…` redirects to. */
+  /** `?lemma=<namespace>` — where `?lemma=Lemma.…` redirects to. */
   if (req.query.lemma != null && String(req.query.lemma).trim() !== '') {
     try {
       let raw = String(req.query.lemma).trim();
@@ -1298,16 +1298,16 @@ async function handleLeanGet(req, res) {
   if (hashInQuery !== -1) {
     module = module.slice(0, hashInQuery);
   }
-  /** `?module=Lemma.…` → `?lemma=…`, `?module=Theorem.…` → `?theorem=…`. */
+  /** `?lemma=Lemma.…` → `?lemma=…`, `?lemma=Theorem.…` → `?theorem=…`. */
   const canonical = canonicalDeclParam(module);
   if (canonical) {
     res.redirect(302, `/${userSeg}/?${canonical.param}=${encodeURIComponent(canonical.value)}`);
     return;
   }
   /**
-   * Legacy `?module=<Lemma-relative module>`: without a top-level prefix the module
+   * Legacy `?lemma=<Lemma-relative module>`: without a top-level prefix the module
    * resolves under `Lemma/`, so it is a lemma address — canonicalise it to `?lemma=`
-   * e.g. `?module=Matrix.Grad_Softmax.…` → `?lemma=Matrix.Grad_Softmax.…`.
+   * e.g. `?lemma=Matrix.Grad_Softmax.…` → `?lemma=Matrix.Grad_Softmax.…`.
    */
   if (!isTopLevelFolder(module.split('.')[0])) {
     res.redirect(302, `/${userSeg}/?lemma=${encodeURIComponent(module)}`);

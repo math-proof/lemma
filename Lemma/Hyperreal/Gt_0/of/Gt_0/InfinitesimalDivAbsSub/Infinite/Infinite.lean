@@ -11,6 +11,7 @@ import Lemma.Int.AbsSub
 import Lemma.Int.Gt0Add.of.Lt_0.Lt_0
 import Lemma.Rat.DivSquareSub.eq.DivSubAddDivS.Ne_0.Ne_0
 import Lemma.Rat.Gt0Div.of.Lt_0
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Int Nat Rat
 
 

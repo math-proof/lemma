@@ -2,10 +2,10 @@ module
 
 public import Mathlib
 public import Def.NumberTheory.RothAuxiliary
-public import Theorem.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le
-public import Theorem.Polynomial.RothPolyRowDerivative_RothPolyDerivativeRow.eq.RothPolyDerivativeRowAdd_1
-public import Theorem.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero
-public import Theorem.Polynomial.LinearIndependent_J.of.LinearIndependent
+public import Lemma.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le
+public import Lemma.Polynomial.RothPolyRowDerivative_RothPolyDerivativeRow.eq.RothPolyDerivativeRowAdd_1
+public import Lemma.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero
+public import Lemma.Polynomial.LinearIndependent_J.of.LinearIndependent
 
 public section
 

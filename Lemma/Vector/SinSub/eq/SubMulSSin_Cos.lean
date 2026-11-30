@@ -27,5 +27,16 @@ private lemma main
   simp [Sin.sin, Cos.cos]
   rw [SinSub.eq.SubMulSSin_Cos]
 
+@[path, comm]
+private lemma Fun
+-- given
+  (x y : Fin n → ℝ) :
+-- imply
+  (x - y).sin = x.sin * y.cos - y.sin * x.cos := by
+-- proof
+  funext i
+  simp [Sin.sin, Cos.cos, Function.sin, Function.cos, Real.SinSub.eq.SubMulSSin_Cos]
+
 
 -- created on 2026-09-02
+-- updated on 2026-11-30

@@ -22,5 +22,20 @@ private lemma main
     simp
     apply Eq.of.Val h
 
+@[path]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin m → α}
+-- given
+  (h : List.ofFn a = List.ofFn b) :
+-- imply
+  a ≃ b := by
+-- proof
+  have hn : n = m := by
+    simpa [List.length_ofFn] using congrArg List.length h
+  subst hn
+  exact ⟨rfl, heq_of_eq (List.ofFn_injective h)⟩
+
 
 -- created on 2025-07-25
+-- updated on 2026-11-30

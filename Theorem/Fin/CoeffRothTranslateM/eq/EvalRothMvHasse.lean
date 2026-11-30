@@ -2,8 +2,8 @@ module
 
 public import Mathlib
 public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
-public import Theorem.Fin.EqRothMvHasse0
-public import Theorem.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
+public import Lemma.Fin.EqRothMvHasse0
+public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
 
 public section
 

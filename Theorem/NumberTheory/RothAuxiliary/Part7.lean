@@ -21,7 +21,7 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Structure.NumberTheory.RothAuxiliary.Part3
 public import Lemma.Real.RothCoordinateBase.Gt_0
-public import Theorem.Rat.NatDegreeRothIntegralPolynomial.Gt_0.of.IsAlgebraic
+public import Lemma.Rat.NatDegreeRothIntegralPolynomial.Gt_0.of.IsAlgebraic
 public import Theorem.Fin.AbsEval.le.MulRothMvL1Prod_PowMax
 public import Theorem.NumberTheory.RothAuxiliary.Part6
 set_option maxHeartbeats 999999

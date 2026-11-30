@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.AptIsCoxeterProof
-public import Theorem.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
+public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 
 public section
 

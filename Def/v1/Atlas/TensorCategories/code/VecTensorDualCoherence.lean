@@ -12,7 +12,7 @@ module
 
 public import Mathlib
 public import Theorem.v1.Atlas.TensorCategories.code.VecDualMapBridge
-public import Theorem.Category.Atlas.v1.TensorCategories.code.VecDualMapBridge
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecDualMapBridge
 
 @[expose] public section
 

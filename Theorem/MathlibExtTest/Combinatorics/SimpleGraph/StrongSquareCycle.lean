@@ -1,6 +1,6 @@
 module
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
-public import Theorem.SimpleGraph.StrongSquareCycle
+public import Lemma.SimpleGraph.StrongSquareCycle
 
 
 public section

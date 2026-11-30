@@ -1,0 +1,1 @@
+{{start} - {d}} \le {N}\tag*{$\color{green}{h}_{start'}$}

@@ -1,3 +1,4 @@
+import Instance.Data.Fin.Fun
 import Lemma.Vector.GetMul.eq.MulGetS
 open Vector
 
@@ -16,6 +17,18 @@ private lemma main
   have := GetMul.eq.MulGetS a b i'
   simp_all
 
+@[path]
+private lemma Fun
+  [Mul α]
+-- given
+  (h : i < n)
+  (a b : Fin n → α) :
+-- imply
+  (a * b)[i] = a[i] * b[i] := by
+-- proof
+  change (a * b) ⟨i, h⟩ = a ⟨i, h⟩ * b ⟨i, h⟩
+  rfl
+
 
 -- created on 2025-07-03
--- updated on 2026-11-20
+-- updated on 2026-11-30

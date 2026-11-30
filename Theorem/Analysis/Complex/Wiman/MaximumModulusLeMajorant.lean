@@ -3,7 +3,7 @@ module
 
 public import Theorem.Analysis.Complex.Wiman.MaximumModulusAttained
 public import Theorem.Complex.Wiman.MaximumModulusAttained
-public import Theorem.Complex.Wiman.RadialMajorant
+public import Lemma.Complex.Wiman.RadialMajorant
 public import Def.Analysis.Complex.Wiman.RadialMajorant
 
 public section

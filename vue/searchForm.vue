@@ -5,7 +5,7 @@
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.48-4.24A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.24-1.48l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
 				</svg>
-				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder title="a space commits the latex command" @input=input>
+				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder :title=title @input=input>
 				<button tabindex=1 class="submit" type=submit>Search</button>
 			</div>
 			<details class="options">
@@ -84,10 +84,38 @@ const self = new Vue({
 
 		placeholder() {
 			if (this.mode == 'word')
-				return 'search a sentence, e.g. 悬链线';
+				return 'search a docstring sentence, e.g. 悬链线';
 			if (this.mode == 'path')
 				return 'search a path token, e.g. Cosh';
-			return '\\sqrt\\sum\\int\\prod\\McB\\MfD\\bbP\\pi\\in\\ge\\le\\ne\\subset\\supset\\^2\\^m\\cup\\cap\\union\\inter...';
+			return 'search a latex structure, e.g. a²+b²';
+		},
+
+		/** Tooltip: the latex commands this box accepts, one `command => symbol` per line. */
+		title() {
+			var commands = [
+				['\\sqrt', '√'],
+				['\\sum', '∑'],
+				['\\int', '∫'],
+				['\\prod', '∏'],
+				['\\McB', 'ℬ'],
+				['\\MfD', '𝔇'],
+				['\\bbP', 'ℙ'],
+				['\\b0', '𝟎'],
+				['\\pi', 'π'],
+				['\\in', '∈'],
+				['\\ge', '≥'],
+				['\\le', '≤'],
+				['\\ne', '≠'],
+				['\\subset', '⊂'],
+				['\\supset', '⊃'],
+				['\\^2', '²'],
+				['\\^m', 'ᵐ'],
+				['\\cup', '∪'],
+				['\\cap', '∩'],
+				['\\union', '∪'],
+				['\\inter', '∩'],
+			];
+			return commands.map(([command, symbol]) => `${command} => ${symbol}`).join('\n');
 		},
 
 		action() {
@@ -208,7 +236,7 @@ const self = new Vue({
 	},
 });
 
-const { action, keydown, input, change, replace, replaceAll, sectionList, placeholder } = self.globals;
+const { action, keydown, input, change, replace, replaceAll, sectionList, placeholder, title } = self.globals;
 </script>
 
 <style scoped>

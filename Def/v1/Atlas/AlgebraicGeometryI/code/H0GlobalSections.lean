@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.AlgebraicGeometryI.code.ZariskiSheafCohomology.Part4
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ZariskiSheafCohomology
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ZariskiSheafCohomology
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DedekindCurve
 public import Def.v1.Atlas.AlgebraicGeometryI.code.DedekindCurve
 open AlgebraicGeometry CategoryTheory CategoryTheory.Abelian TopologicalSpace

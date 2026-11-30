@@ -33,6 +33,22 @@ private lemma main
     grind
   repeat simp
 
+@[path, comm, Fun, Fun.comm]
+private lemma Fun
+-- given
+  (v : Fin (n :: s).prod → α)
+  (i : Fin n) :
+-- imply
+  (v.splitAt 1) ⟨i, by
+    simp [List.take_succ_cons, List.take_zero, List.prod_cons, List.prod_nil]⟩ = v.unflatten[i] := by
+-- proof
+  funext j
+  unfold Function.splitAt Function.unflatten finProdFinEquiv
+  dsimp
+  apply congrArg v
+  apply Fin.ext
+  simp [List.drop_succ_cons, List.drop_zero, List.prod]
+
 
 -- created on 2025-07-16
--- updated on 2026-11-20
+-- updated on 2026-11-30

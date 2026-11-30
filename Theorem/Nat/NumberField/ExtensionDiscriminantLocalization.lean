@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.NumberField.ExtensionDiscriminant.Part2
-public import Theorem.Nat.NumberField.ExtensionDiscriminant
+public import Lemma.Nat.NumberField.ExtensionDiscriminant
 
 
 public section

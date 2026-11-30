@@ -6,7 +6,7 @@ public import Theorem.Nat.Simple.ne.One
 public import Theorem.Set.SetMul_SetMul
 public import Theorem.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
 public import Theorem.Nat.B.le.Closure_BruhatCell
-public import Theorem.Set.All_In_StandardParabolic
+public import Lemma.Set.All_In_StandardParabolic
 public import Theorem.Nat.NonemptyBruhatCell
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellInvProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellDisjointProof

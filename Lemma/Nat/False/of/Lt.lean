@@ -2,8 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2.Part2
-public import Lemma.Nat.False_Nat_not_lt_of_gt
-open Chapter2.Nat Nat
+open Chapter2.Nat
 public section
 
 
@@ -12,14 +11,13 @@ public section
 -/
 @[path]
 private lemma main
-  {a: Chapter2.Nat}
+  {a : Chapter2.Nat}
 -- given
   (h : a < a) :
 -- imply
-  False := by
+  False :=
 -- proof
-    apply False_Nat_not_lt_of_gt (a := a) (b := a)
-    simp [h]
+  h.2 rfl
 
 
 -- created on 2026-10-22

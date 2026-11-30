@@ -15,7 +15,7 @@ public import Theorem.v1.Atlas.ComplexVariables.code.BridgeSingleSingularityBase
 public import Theorem.v1.Atlas.ComplexVariables.code.CauchyTransformContinuity
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.CauchyTransformDiff
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture11
-public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture18
+public import Lemma.Complex.Atlas.v1.ComplexVariables.code.Lecture18
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture19
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture3
 public import Theorem.v1.Atlas.ComplexVariables.code.CircleIntegralTsum

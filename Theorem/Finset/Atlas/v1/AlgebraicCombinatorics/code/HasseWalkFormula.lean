@@ -582,7 +582,7 @@ theorem WalkCountFormula.iterU_emptyBasis_support_card
     simp [WalkCountFormula.iterU_zero, WalkCountFormula.emptyBasis, this]
   | succ n ih =>
     rw [WalkCountFormula.iterU_succ, LinearMap.comp_apply,
-      WalkCountFormula.iterU_liftU_comm]
+      Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas]
     set f := WalkCountFormula.iterU n WalkCountFormula.emptyBasis with hf_def
     simp only [WalkCountFormula.liftU, Finsupp.lsum_apply]
     unfold Finsupp.sum
@@ -744,7 +744,7 @@ theorem HasseWalkFormula.upWalkCount_eq_iterU_apply
     | succ n ih_n =>
       intro lam hlam
       rw [WalkCountFormula.iterU_succ, LinearMap.comp_apply,
-        WalkCountFormula.iterU_liftU_comm]
+        Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas]
       simp only [WalkCountFormula.liftU, Finsupp.lsum_apply]
       unfold Finsupp.sum
       rw [Finset.sum_apply']

@@ -1,14 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.GeometryOfManifolds.code.VectorFieldFlow
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Structure.v1.Atlas.GeometryOfManifolds.code.VectorFieldFlow
 open Manifold Topology Metric Set
+public section
 
 
-/--
-[SmoothFlow.toFun_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/VectorFieldFlow.lean)
--/
 @[path]
-lemma SmoothFlow.toFun_zero
+private lemma main
   {n : ℕ}
   [TopologicalSpace M]
   [ChartedSpace (EuclideanSpace ℝ (Fin n)) M]
@@ -16,9 +15,10 @@ lemma SmoothFlow.toFun_zero
   {φ : SmoothFlow n M}
   {x : M} :
 -- imply
-  φ.toFun 0 x = x :=
+  φ.toFun 0 x = x := by
 -- proof
-  φ.map_zero x
+  apply φ.map_zero x
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

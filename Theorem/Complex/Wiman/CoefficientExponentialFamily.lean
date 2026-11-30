@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Analysis.Complex.Wiman.CoefficientExponentialFamily
-public import Theorem.Complex.Wiman.RadialMajorant
+public import Lemma.Complex.Wiman.RadialMajorant
 
 @[expose] public section
 

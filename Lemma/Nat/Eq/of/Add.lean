@@ -20,15 +20,14 @@ private lemma main
 -- imply
   b = c := by
 -- proof
-    revert a
+    suffices ∀ a, a + b = a + c → b = c from this a habc
     apply All.of.All_Nat_induction
     ·
       intro hbc
       rwa [Eq0Add, Eq0Add] at hbc
     intro a ih hbc
     rw [Eq_Add, Eq_Add] at hbc
-    replace hbc := succ_cancel hbc
-    exact ih hbc
+    exact ih (succ_cancel hbc)
 
 
 -- created on 2026-10-22

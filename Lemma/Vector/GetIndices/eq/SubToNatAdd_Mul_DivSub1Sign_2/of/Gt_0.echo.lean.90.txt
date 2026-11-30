@@ -1,0 +1,1 @@
+{\langle {a}, {b}, {-{\uparrow\colorbox{#9ff}{$\mathord{\left({{step}.succ}\right)}$}}} \rangle} = {\langle {a}, {b}, {\operatorname{negSucc}\ {step}} \rangle}\tag*{$\color{green}{h}_{slice}$}

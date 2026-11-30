@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveIntersection
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersection
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionBound
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionBound
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.ProjectiveIntersectionBound
 public import Mathlib.RingTheory.KrullDimension.Polynomial
 public import Mathlib.RingTheory.KrullDimension.Field

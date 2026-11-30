@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.Enumerative.NarayanaPolynomial
-public import Theorem.Finset.Enumerative.NarayanaPolynomial
+public import Lemma.Finset.Enumerative.NarayanaPolynomial
 public import Mathlib.Tactic.Ring
 
 public section

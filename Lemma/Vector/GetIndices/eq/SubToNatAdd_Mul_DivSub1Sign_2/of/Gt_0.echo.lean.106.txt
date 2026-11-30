@@ -1,0 +1,1 @@
+{\uparrow{i'}} < {{\langle {a}, {b}, {\operatorname{negSucc}\ {step}} \rangle}.length\ {N}}\tag*{$\color{green}hi$}

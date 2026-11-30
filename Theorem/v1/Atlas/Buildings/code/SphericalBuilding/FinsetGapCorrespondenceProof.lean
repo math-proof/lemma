@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnGapAnalysis.Part2
-public import Theorem.List.InsertIdx.eq.Take.of.Le_Length
+public import Lemma.List.InsertIdx.eq.Take.of.Le_Length
 public import Mathlib.LinearAlgebra.Dimension.Finite
 
 public section

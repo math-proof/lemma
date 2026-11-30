@@ -1,12 +1,12 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.RothMvVanishesBelowNeg
-public import Theorem.Fin.RothMvVanishesBelow.of.Le
-public import Theorem.Fin.RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow
-public import Theorem.Fin.RothMvVanishesBelow.of.All_RothMvVanishesBelow
+public import Lemma.Fin.RothMvVanishesBelowNeg
+public import Lemma.Fin.RothMvVanishesBelow.of.Le
+public import Lemma.Fin.RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow
+public import Lemma.Fin.RothMvVanishesBelow.of.All_RothMvVanishesBelow
 public import Theorem.Fin.RothMvVanishesBelow_Sub.of.RothMvIndex
-public import Theorem.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
+public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 
 public section
 

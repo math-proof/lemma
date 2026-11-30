@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.Completion.FiniteLiesOverMaximalIdeal
-public import Theorem.Nat.NumberField.Completion.FiniteLiesOverMaximalIdeal
+public import Lemma.Nat.NumberField.Completion.FiniteLiesOverMaximalIdeal
 
 
 public section

@@ -1,0 +1,1 @@
+{\uparrow{i'}} < {\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt}}\ {{h}_{start\_le}}\ {{step}.succ_pos}}\right)}$}.length}\tag*{$\color{green}{h}_{i}$}

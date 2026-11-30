@@ -12,7 +12,7 @@ module
 
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.RiemannRochEulerCurves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannRochEulerCurves
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannFormRR
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannFormRR

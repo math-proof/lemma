@@ -1,15 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.HewittSavage
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.Probability.HewittSavage
 open MeasureTheory MeasurableSpace ProbabilityTheory Filter Set
 open scoped ENNReal MeasureTheory
+public section
 
 
-/--
-[IsExchangeableEventWrt.measurableSet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HewittSavage.lean)
--/
 @[path]
-lemma IsExchangeableEventWrt.measurableSet
+private lemma main
   [MeasurableSpace Ω]
   [MeasurableSpace S]
   {X : ℕ → Ω → S}
@@ -28,3 +27,4 @@ and identically distributed) and `E` is an exchangeable event (i.e. `E ∈ ℰ`,
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

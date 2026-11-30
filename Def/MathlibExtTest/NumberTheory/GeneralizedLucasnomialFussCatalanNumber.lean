@@ -3,7 +3,7 @@
 module
 
 public import Def.NumberTheory.GeneralizedLucasnomialFussCatalanNumber
-public import Theorem.Nat.GeneralizedLucasnomialFussCatalanNumber
+public import Lemma.Nat.GeneralizedLucasnomialFussCatalanNumber
 public import Mathlib.Tactic
 public import Theorem.MathlibExtTest.NumberTheory.GeneralizedLucasnomialFussCatalanNumber
 

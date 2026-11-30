@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.TensorHomAxiom
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.TensorHomAxiom
 open scoped TensorProduct
+public section
 
 
 /--
 [postcomp_surjective_of_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/TensorHomAxiom.lean)
 -/
 @[path]
-private lemma postcomp_surjective_of_free
+private lemma main
   {R : Type u}
   [CommRing R]
   {V : Type u}
@@ -34,4 +36,4 @@ private lemma postcomp_surjective_of_free
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

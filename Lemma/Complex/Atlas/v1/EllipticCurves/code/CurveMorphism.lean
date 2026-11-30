@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.EllipticCurves.code.CurveMorphism.Part3
-open Polynomial CurveMorphism
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.EllipticCurves.code.CurveMorphism.Part3
+open Polynomial CurveMorphism ProjectiveCurve
 open scoped Polynomial.Bivariate
-open ProjectiveCurve
+public section
 
-
-namespace CurveMorphism
 
 /--
 [Morphism.isMorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/CurveMorphism.lean)
 -/
 @[path]
-lemma Morphism.isMorphism
+private lemma main
   {k : Type u}
   [Field k]
   {f₁ f₂ : k[X][Y]}
@@ -23,7 +22,6 @@ lemma Morphism.isMorphism
 -- proof
   φ.regular_everywhere
 
-end CurveMorphism
-
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

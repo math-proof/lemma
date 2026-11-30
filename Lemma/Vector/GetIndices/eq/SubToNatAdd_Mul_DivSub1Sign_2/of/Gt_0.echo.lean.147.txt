@@ -1,0 +1,1 @@
+{\uparrow\colorbox{#9f9}{$\mathord{\left({\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt}}\ {{h}_{start\_le}}\ {{step}.succ_pos}}\right)}$}_{{\uparrow{i'}}}}\right)}$}} = {{{start} - {1}} - {{\uparrow{i'}} \cdot {{step}.succ}}}\tag*{$\color{green}{h}_{val}$}

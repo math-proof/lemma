@@ -1,0 +1,1 @@
+{stop} = {\colorbox{#9f9}{$\mathord{\left({{\operatorname{{Add}\_Mul\_DivSub1Sign\_2}\ {N}\ {b}} + {1}}\right)}$}.toNat}\tag*{$\color{green}{h}_{stop\_eq}$}

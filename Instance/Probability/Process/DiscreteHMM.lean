@@ -1,6 +1,6 @@
 module
 public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
-public import Theorem.Random.SinglePSpace.of.Measurable
+public import Lemma.Random.SinglePSpace.of.Measurable
 public import Def.Probability.Process.HiddenMarkovSequence.Part2
 public import Theorem.Probability.Process.DiscreteHMM
 open MeasureTheory

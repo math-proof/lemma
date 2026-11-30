@@ -8,7 +8,7 @@ public section
 
 
 /--
-[SetTheory.Set.subset_trans](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
+[Chapter3.SetTheory.Set.subset_trans](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
 -/
 @[path]
 private lemma main

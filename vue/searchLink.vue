@@ -71,7 +71,7 @@ const self = new Vue({
 
 		href() {
 			var {line, module, section, lemmaId, latexId} = this.data;
-			var href = `?module=${module}`;
+			var href = `?lemma=${module}`;
 			if (section && lemmaId != null && latexId != null)
 				href += `#${lemmaId}:${section}:${latexId}`;
 			else if (line)

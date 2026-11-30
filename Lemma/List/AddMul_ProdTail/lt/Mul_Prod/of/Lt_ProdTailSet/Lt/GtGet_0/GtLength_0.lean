@@ -1,6 +1,6 @@
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
 import Lemma.List.TailSet_0.eq.Tail
-import Theorem.List.Prod.eq.Mul_ProdTail.of.GtLength_0
+import Lemma.List.Prod.eq.Mul_ProdTail.of.GtLength_0
 open List Nat
 
 

@@ -1,4 +1,5 @@
 import Theorem.Logic.SEq
+import Def.Data.Vector.Basic
 import Instance.Data.Vector.Vector
 
 
@@ -14,5 +15,18 @@ private lemma main
   simp [SEq] at h
   aesop
 
+@[path]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin m → α}
+-- given
+  (h : a ≃ b) :
+-- imply
+  a.val = b.val := by
+-- proof
+  obtain ⟨rfl, hh⟩ := h
+  rw [eq_of_heq hh]
+
 
 -- created on 2025-05-23
+-- updated on 2026-11-29

@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.ChowLemmaAssembly
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ChowLemmaAssembly
 open AlgebraicGeometry CategoryTheory Limits ChowLemma
+public section
 
-
-namespace ChowLemma
 
 /--
 [chow_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChowLemmaAssembly.lean)
 -/
 @[path]
-lemma chow_lemma
+private lemma main
   {X : Scheme.{u}}
   [IsProper X]
   [AlgebraicGeometry.IsIntegral X] :
@@ -23,7 +23,6 @@ lemma chow_lemma
     ChowHelperBlowupProjective.chow_helper_blowup_projective f
   exact ⟨X', hproj, ChowHelperBlowupProjective.isBirational_symm hbir⟩
 
-end ChowLemma
-
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

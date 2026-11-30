@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterHomomorphism.Part2
-public import Theorem.Nat.IsLiftable_SigmaLinearEquiv
+public import Lemma.Nat.IsLiftable_SigmaLinearEquiv
 
 public section
 

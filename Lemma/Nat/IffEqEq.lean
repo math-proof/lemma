@@ -7,7 +7,7 @@ public section
 
 
 /--
-[SetTheory.Set.nat_equiv_symm_inj](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
+[Chapter3.SetTheory.Set.nat_equiv_symm_inj](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
 -/
 @[path]
 private lemma main

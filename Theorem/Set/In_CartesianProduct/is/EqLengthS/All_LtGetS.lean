@@ -3,8 +3,8 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Lemma.List.Any_Eq_GetCartesianProduct.of.All_LtGetS.Length
-public import Theorem.List.Length.of.In_CartesianProduct
-public import Theorem.Set.All_LtGetS.of.In_CartesianProduct
+public import Lemma.List.Length.of.In_CartesianProduct
+public import Lemma.Set.All_LtGetS.of.In_CartesianProduct
 public import Theorem.Set.In.is.Any_Eq_Get
 
 public section

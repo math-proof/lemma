@@ -1,5 +1,8 @@
-import Lemma.List.CartesianProductNil.eq.ListNil
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.List.CartesianProductNil.eq.ListNil
 open List
+public section
 
 
 @[path]
@@ -19,3 +22,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-11-29

@@ -1,0 +1,1 @@
+{"args":[{"args":[{"kind":"symbol","name":"start","type":{"kind":"const","value":"ℕ"}},{"kind":"symbol","name":"d","type":{"kind":"const","value":"ℕ"}}],"kind":"infix","op":"HSub.hSub"},{"kind":"symbol","name":"N","type":{"kind":"const","value":"ℕ"}}],"kind":"le","op":"LE.le"}

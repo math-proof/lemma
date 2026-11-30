@@ -3,7 +3,7 @@ public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Theorem.Real.AbsAddMulInvLogSum_MulDivLog.le.DivMulCardAddDivLog2'1.of.All_Gt_0.EqSum.Gt_0
-public import Theorem.Real.Nhds_Sum_Mul_LogDiv.of.All_Gt_0.All_LeAbsSub_DivCard.All_Ge_0
+public import Lemma.Real.Nhds_Sum_Mul_LogDiv.of.All_Gt_0.All_LeAbsSub_DivCard.All_Ge_0
 public import Initialize.Tactic.Attr.Basic
 open Asymptotics Filter Finset Real
 

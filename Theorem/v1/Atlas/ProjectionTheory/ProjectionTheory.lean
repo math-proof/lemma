@@ -8,7 +8,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BSGProposition
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BorsukUlam
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BourgainCorollary
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.CellDecomposition
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DilatedSumsetExpansion
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.DilatedSumsetExpansion
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingLower
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingReal
@@ -25,7 +25,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2MixingSigma1
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LMWY
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LargeSieveCorollary
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.LargeSieveCorollary
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LargeSieveSize
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LinnikLargeSieve
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MainLemma2F

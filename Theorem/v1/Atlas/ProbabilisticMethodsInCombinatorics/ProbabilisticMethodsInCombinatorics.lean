@@ -19,7 +19,7 @@ public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.C
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter10.SteinerTriple
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter10.TriangleIntersecting
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter11.EKR
-public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.HamiltonTournaments
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.HamiltonTournaments
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.Sampling
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.SumFree
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.UnbalancingLights

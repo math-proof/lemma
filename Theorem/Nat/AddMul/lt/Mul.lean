@@ -2,7 +2,7 @@ module
 
 public import Lemma.Nat.Le_Sub_1
 public import Lemma.Nat.LeMulS.of.Le.Ge_0
-public import Theorem.Nat.LeAddS.of.Le.Le
+public import Lemma.Nat.LeAddS.of.Le.Le
 public import Lemma.Nat.Lt.of.Le_Sub_1.Gt_0
 public import Lemma.Nat.MulSub.eq.SubMulS
 public import Theorem.Int.SubAdd.eq.Add_Sub

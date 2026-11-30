@@ -1255,7 +1255,7 @@ function parenRedundantBinder(ctx, node) {
 function parenRedundantArith(ctx, node) {
     const {
         LeanParenthesis, LeanArithmetic, LeanBigOperator, LeanDiv, LeanColon,
-        Lean_sqrt, LeanPow, LeanUnaryArithmeticPost,
+        Lean_sqrt, LeanPow, LeanUnaryArithmeticPost, LeanNeg, LeanPlus,
     } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
     const arg = node.arg;
@@ -1273,6 +1273,21 @@ function parenRedundantArith(ctx, node) {
     if (typeof node.latexParenRequired === 'function' && node.latexParenRequired()) return;
     // `(μ : ℝ*)` ascriptions stay
     if (arg instanceof LeanColon) return;
+    // Unary prefix: `-(∞)` → `-∞`; keep `-(a + b)` (`-a + b` is a different tree).
+    if (parent instanceof LeanNeg || parent instanceof LeanPlus) {
+        const op = parent.operator;
+        const inner = String(arg).trim();
+        if (!inner) return;
+        const withParens = parseTermNode(`${op}(${inner})`);
+        const withoutParens = parseTermNode(`${op}${inner}`);
+        if (!withParens || !withoutParens || !sameShape(withParens, withoutParens)) return;
+        const text = inner.replace(/\s+/g, ' ');
+        const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
+        ctx.warnAst('paren-redundant-arith', node,
+            `\`${op}(${show(text)})\` → \`${op}${show(text)}\`: parentheses are redundant after a prefix operator`,
+            1, null, null, { fix: { text: String(node), mode: 'outer' } });
+        return;
+    }
     // `if` / `fun` / `let` / `match` / `by` / tuples: the extent of these forms is not captured by
     // the parser's arithmetic insert below, so keep the parens (also covers `(fun y => f y) - g`).
     const head = unwrapParens(arg);

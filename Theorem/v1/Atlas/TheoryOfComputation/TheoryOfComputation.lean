@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.TheoryOfComputation.code.BPP.Part3
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFGPDAEquiv
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.LadderPSPACE
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.CFGPDAEquiv
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.LadderPSPACE
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLStrictPSPACE
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NLSubsetSpaceLog2
@@ -10,7 +10,7 @@ public import Inductive.v1.Atlas.TheoryOfComputation.code.CFGtoPDA.Part2
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFGtoPDA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFLInterRegular
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Clique
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ConfigReachability
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ContextFree
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Decidability
@@ -22,7 +22,7 @@ public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.LogSpace
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NFA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.NPCompleteness
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.PolyEquivProb
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.PolyTimeReducibility
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.PolyTimeReducibility
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Probabilistic
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RecursionTheorem
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegularIsCFL
@@ -31,7 +31,7 @@ public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SelfReference
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATCoNPHard
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATInIP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SpaceComplexity
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TMCodingInstance
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TMCodingInstance
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TMComposition
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular

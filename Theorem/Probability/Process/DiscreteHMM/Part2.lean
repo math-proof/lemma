@@ -1,7 +1,7 @@
 module
 public import Theorem.Random.SinglePSpace.of.All_Measurable.All_Measurable
 public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
-public import Theorem.Random.SinglePSpace.of.Measurable
+public import Lemma.Random.SinglePSpace.of.Measurable
 public import Def.Probability.Process.HiddenMarkovSequence.Part2
 public import Instance.Probability.Process.DiscreteHMM
 public import Instance.Probability.Rv

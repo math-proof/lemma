@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.FinitePlaceAbsValue
 open NumberField IsDedekindDomain FinitePlace
+public section
 
 
 /--
 [toAbsoluteValue_isNontrivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/FinitePlaceAbsValue.lean)
 -/
 @[path]
-private lemma toAbsoluteValue_isNontrivial_eq
+private lemma main
   [Field K]
   [NumberField K]
   {v : HeightOneSpectrum (𝓞 K)} :
@@ -21,7 +23,7 @@ private lemma toAbsoluteValue_isNontrivial_eq
 [toAbsoluteValue_pairwise_inequiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/FinitePlaceAbsValue.lean)
 -/
 @[path]
-private lemma toAbsoluteValue_pairwise_inequiv_eq
+private lemma left
   [Field K]
   [NumberField K]
   {v₁ v₂ : HeightOneSpectrum (𝓞 K)}

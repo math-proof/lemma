@@ -1,0 +1,1 @@
+{{a} = {a}} \land {{{b} = {b}} \land {{-{\uparrow\colorbox{#f99}{$\mathord{\left({{step}.succ}\right)}$}}} = {\operatorname{negSucc}\ {step}}}}\tag*{$\color{red}⊢$}

@@ -1,17 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
-import Lemma.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 open Real
+public section
 
-
-namespace FusionRing
 
 /--
 [corollary_1_45_16_fpdim_cosine](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Corollary_1_45_16.lean)
 -/
 @[path]
-lemma corollary_1_45_16_fpdim_cosine
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -20,11 +20,10 @@ lemma corollary_1_45_16_fpdim_cosine
 -- given
   (hi : fpd.d i < 2) :
 -- imply
-  ∃ n : ℕ, n ≥ 3 ∧ fpd.d i = 2 * Real.cos (Real.pi / (n : ℝ)) :=
+  ∃ n : ℕ, n ≥ 3 ∧ fpd.d i = 2 * cos (pi / (n : ℝ)) :=
 -- proof
   fpd.FPdim_lt_two_eq_cos i hi
 
-end FusionRing
-
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

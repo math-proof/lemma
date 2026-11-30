@@ -1,13 +1,13 @@
 module
 public import Instance.v1.Atlas.GeometryOfManifolds.code.PolynomialDFS.Part3
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.PolynomialDFS
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PolynomialDFS
 public import Lemma.MvPolynomial.Pderiv_Pderiv.eq.Pderiv_Pderiv
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AlmostComplexManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.FourManifoldsSW
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ArnoldConjecture
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.ArnoldConjecture
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheory
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ChernClassProperties
 public import Instance.v1.Atlas.GeometryOfManifolds.code.TrivialDFS

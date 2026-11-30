@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Cons.eq.Append
 public import Theorem.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
-public import Theorem.List.Rotate.eq.AppendDrop__Take.of.GeLength
+public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Lemma.List.EqPermute
 public import Lemma.Int.NegSucc.eq.NegAdd_1
 public import Theorem.Nat.AddAdd.eq.Add_Add

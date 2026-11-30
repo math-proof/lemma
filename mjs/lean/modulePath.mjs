@@ -12,7 +12,7 @@ export function leanPathToModule(input, repoRoot = REPO_ROOT) {
   }
   // Walk parents until the basename is Lemma, then join the collected segments.
   // Do not require the path to live under this machine's REPO_ROOT — VS Code / remote copy-paste
-  // often hands `/home/.../Lemma/...` to `?module=`.
+  // often hands `/home/.../Lemma/...` to `?lemma=`.
   const segs = trimmed.replace(/\\/g, "/").split("/").filter(Boolean);
   let lemmaAt = -1;
   for (let i = segs.length - 2; i >= 0; i--) {

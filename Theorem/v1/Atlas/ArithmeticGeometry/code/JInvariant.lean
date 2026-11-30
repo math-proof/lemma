@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.TateShafarevich.Part2
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TateShafarevich
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TateShafarevich
 public import Def.v1.Atlas.ArithmeticGeometry.code.JInvariant
 
 

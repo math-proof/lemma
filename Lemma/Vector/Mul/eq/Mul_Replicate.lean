@@ -16,6 +16,17 @@ private lemma main
   rw [GetMul.eq.MulGet.fin]
   simp [GetMul.eq.MulGetS.fin]
 
+@[path]
+private lemma Fun
+  [Mul α]
+-- given
+  (x : Fin n → α)
+  (a : α) :
+-- imply
+  x * a = x * Function.replicate n a :=
+-- proof
+  rfl
+
 
 -- created on 2025-12-01
--- updated on 2026-11-20
+-- updated on 2026-11-30

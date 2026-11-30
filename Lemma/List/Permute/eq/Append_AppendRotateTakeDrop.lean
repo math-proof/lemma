@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.List.Permute_0.eq.AppendRotateTake___Drop.of.GtLength_0
-public import Theorem.List.SliceDrop.eq.Slice_AddS
+public import Lemma.List.SliceDrop.eq.Slice_AddS
 open List Nat
 public section
 

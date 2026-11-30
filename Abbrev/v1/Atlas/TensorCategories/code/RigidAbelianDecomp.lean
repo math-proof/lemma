@@ -3,7 +3,7 @@ public import Theorem.v1.Atlas.TensorCategories.code.MacLaneCoherence
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneCoherence
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
 public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
-public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
+public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorExact
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
 public import Instance.v1.Atlas.TensorCategories.code.MacLaneStrictness.Part2

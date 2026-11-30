@@ -1,17 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineWeylBook.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineWeylBook.Part2
 open Set AffineReflectionGroup AffineWeylGroup AffineWeylGroupData
 open scoped InnerProductSpace
+public section
 
-
-namespace AffineReflectionGroup
 
 /--
 [translation_subgroup_discrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/AffineWeylBook.lean)
 -/
 @[path]
-private lemma translation_subgroup_discrete
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -30,16 +30,25 @@ private lemma translation_subgroup_discrete
   intro w hw hw_ne
   by_contra h_small
   push Not at h_small
-  have h_wx0 : (w : AffineIsometryEquiv ℝ E E) x0 ∈ Metric.ball x0 ε := by
-    rwa [Metric.mem_ball, dist_eq_norm, htransl w hw x0, add_sub_cancel_left]
-  exact Set.disjoint_iff.mp (hdisjoint w hw hw_ne)
-    ⟨hball h_wx0, x0, hx0, rfl⟩
+  apply Set.disjoint_iff.mp (hdisjoint w hw hw_ne)
+  exact ⟨hball (by rwa [Metric.mem_ball, dist_eq_norm, htransl w hw x0, add_sub_cancel_left]),
+    x0, hx0, rfl⟩
 
-end AffineReflectionGroup
 
-namespace AffineReflectionGroup
-
-end AffineReflectionGroup
+lemma AffineReflectionGroup.translation_subgroup_discrete
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  {W : AffineReflectionGroup E}
+  {C : W.Alcove}
+-- given
+  (hC_open : IsOpen C.set)
+  (hC_nonempty : C.set.Nonempty)
+  (hdisjoint : ∀ w ∈ W.TranslationSubgroup, w ≠ 1 → Disjoint C.set ((w : AffineIsometryEquiv ℝ E E) '' C.set))
+  (htransl : ∀ w ∈ W.TranslationSubgroup, ∀ y : E, (w : AffineIsometryEquiv ℝ E E) y = y + (w : AffineIsometryEquiv ℝ E E) 0) :
+-- imply
+  ∃ ε > 0, ∀ w ∈ W.TranslationSubgroup, w ≠ 1 → ‖((w : AffineIsometryEquiv ℝ E E) 0 : E)‖ ≥ ε :=
+-- proof
+  main hC_open hC_nonempty hdisjoint htransl
 
 
 -- created on 2026-10-23

@@ -2,11 +2,11 @@
 module
 
 public import Def.AlgebraicGeometry.Curve.EffectiveParts
-public import Theorem.Finsupp.DivZeros.eq.Max0
-public import Theorem.Finsupp.DivPoles.eq.Max
-public import Theorem.Finsupp.DivZeros.ge.Zero
-public import Theorem.Finsupp.DivPoles.ge.Zero
-public import Theorem.Finsupp.EqSubDivZerosDivPoles
+public import Lemma.Finsupp.DivZeros.eq.Max0
+public import Lemma.Finsupp.DivPoles.eq.Max
+public import Lemma.Finsupp.DivZeros.ge.Zero
+public import Lemma.Finsupp.DivPoles.ge.Zero
+public import Lemma.Finsupp.EqSubDivZerosDivPoles
 open Finsupp
 
 public section

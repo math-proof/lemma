@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.SchurOrthogonality
-public import Theorem.Matrix.EqGetTraceSum
+public import Lemma.Matrix.EqGetTraceSum
 public import Theorem.Complex.ConvolutionOp.eq.Integral_MulConvolutionKernel
 public import Abbrev.v1.Atlas.LieGroups.code.PlancherelCompact.Part3
 

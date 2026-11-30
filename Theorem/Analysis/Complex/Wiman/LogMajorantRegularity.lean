@@ -4,7 +4,7 @@ module
 
 public import Theorem.Analysis.Complex.Wiman.CumulantMoments
 public import Theorem.Complex.Wiman.CumulantMoments
-public import Theorem.Complex.Wiman.MaximumTermTendsToInfinity
+public import Lemma.Complex.Wiman.MaximumTermTendsToInfinity
 public import Mathlib.Analysis.Convex.Deriv
 
 @[expose] public section

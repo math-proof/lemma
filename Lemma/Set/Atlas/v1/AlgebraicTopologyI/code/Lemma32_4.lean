@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicTopologyI.code.Lemma32_4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Lemma32_4
 open Set Function OrientationTheorem
+public section
 
 
 /--
 [compact_subset_complement_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Lemma32_4.lean)
 -/
 @[path]
-private lemma compact_subset_complement_eventually_eq
+private lemma main
   [TopologicalSpace X]
   {A : ℕ → Set X}
   {K : Set X}
@@ -24,3 +26,4 @@ private lemma compact_subset_complement_eventually_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

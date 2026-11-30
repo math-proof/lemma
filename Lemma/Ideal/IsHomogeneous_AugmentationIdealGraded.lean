@@ -1,16 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-set_option maxHeartbeats 999999
-set_option synthInstance.maxHeartbeats 800000
-set_option backward.isDefEq.respectTransparency false
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-Homogeneous of the graded augmentation ideal
-Ideal.span (⋃ i > 0, 𝒮 i) (atlas ugmentationIdealGraded).
-
-[isHomogeneous_augmentationIdealGraded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SyzygiesKoszul.lean)
--/
 @[path]
 private lemma main
   [CommRing k]
@@ -29,3 +22,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-29

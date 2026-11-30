@@ -1,0 +1,1 @@
+{"args":[{"args":[{"args":[{"args":[{"kind":"symbol","name":"step","type":{"kind":"const","value":"ℕ"}}],"kind":"property","name":"Nat.succ"}],"kind":"prefix","op":"Nat.cast"}],"kind":"prefix","op":"Neg.neg"},{"args":[{"kind":"symbol","name":"step","type":{"kind":"const","value":"ℕ"}}],"kind":"operatorname","name":"Int.negSucc"}],"kind":"eq","op":"Eq"}

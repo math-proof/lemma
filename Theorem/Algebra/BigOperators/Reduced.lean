@@ -9,6 +9,7 @@ public import Def.Algebra.BigOperators.Reduced
 public import Instance.Algebra.BigOperators.Reduced
 public import Instance.Algebra.BigOperators.Reduced.Part2
 public import Instance.Algebra.BigOperators.Reduced.Part3
+public import Instance.Analysis.SpecialFunctions.Exponential
 
 public section
 

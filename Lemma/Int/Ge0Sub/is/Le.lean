@@ -1,5 +1,7 @@
-import Initialize.Tactic.Attr.Basic
-import Theorem.Lean.Meta.Expr
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Lean.Meta.Expr
+public section
 
 
 /--

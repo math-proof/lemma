@@ -1,7 +1,7 @@
 module
 public import Instance.NumberTheory.NumberField.AdeleLocallyCompact.Part2
-public import Theorem.Nat.NumberField.AdeleLocallyCompact
-public import Theorem.Int.DedekindDomain.AdicCompletionResidueField
+public import Lemma.Nat.NumberField.AdeleLocallyCompact
+public import Lemma.Int.DedekindDomain.AdicCompletionResidueField
 public import Def.RingTheory.DedekindDomain.AdicCompletionResidueField.Part2
 
 

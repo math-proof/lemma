@@ -8,7 +8,7 @@ public section
 
 
 /--
-[SetTheory.Set.f_3_3_3c_eval'''](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
+[Chapter3.SetTheory.Set.f_3_3_3c_eval'''](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main

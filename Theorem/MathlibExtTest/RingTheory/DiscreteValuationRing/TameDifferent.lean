@@ -1,6 +1,6 @@
 module
 public import Theorem.RingTheory.DiscreteValuationRing.TameDifferent
-public import Theorem.Int.DiscreteValuationRing.TameDifferent
+public import Lemma.Int.DiscreteValuationRing.TameDifferent
 open IsLocalRing
 open scoped nonZeroDivisors
 

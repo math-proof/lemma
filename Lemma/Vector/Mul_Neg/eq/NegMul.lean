@@ -7,8 +7,6 @@ open Int Vector
 attribute generated:
 - [path](?lemma=Vector.Mul_Neg.eq.NegMul)
 - [comm](?lemma=Vector.Mul_Neg.eq.NegMul)
-- [scalar](?lemma=Vector.Mul_Neg.eq.NegMul)
-- [comm.scalar](?lemma=Vector.Mul_Neg.eq.NegMul)
 -/
 @[path, comm]
 private lemma main
@@ -25,6 +23,16 @@ private lemma main
   rw [GetNeg.eq.NegGet.fin]
   rw [GetMul.eq.MulGetS.fin]
 
+@[path, comm]
+private lemma Fun
+  [Mul α] [HasDistribNeg α]
+-- given
+  (x y : Fin n → α) :
+-- imply
+  x * -y = -(x * y) := by
+-- proof
+  ext k
+  exact Mul_Neg.eq.NegMul x[k] y[k]
 
 @[path, comm]
 private lemma scalar
@@ -41,5 +49,18 @@ private lemma scalar
   rw [GetNeg.eq.NegGet.fin]
   rw [GetMul.eq.MulGet.fin]
 
+@[path, comm]
+private lemma Fun_scalar
+  [Mul α] [HasDistribNeg α]
+-- given
+  (x : Fin n → α)
+  (a : α) :
+-- imply
+  x * -a = -(x * a) := by
+-- proof
+  ext k
+  exact Mul_Neg.eq.NegMul x[k] a
+
 
 -- created on 2026-09-02
+-- updated on 2026-11-30

@@ -1,13 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open Set Topology
+public section
 
 
-/--
-[IsPreconnected.inter_frontier_nonempty_of_inter_compl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/Connected/Frontier.lean)
--/
 @[path]
-lemma IsPreconnected.inter_frontier_nonempty_of_inter_compl
+private lemma main
   [TopologicalSpace α]
   {s A : Set α}
 -- given
@@ -55,4 +54,4 @@ lemma IsPreconnected.inter_frontier_nonempty_of_inter_compl
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

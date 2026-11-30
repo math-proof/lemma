@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Enumerative.NarayanaPolynomial
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Enumerative.NarayanaPolynomial
 open MetaMathlibExt
+public section
 
-
-namespace MetaMathlibExt
 
 /--
 [narayanaPolynomialCoeff_succ_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/NarayanaPolynomial.lean)
 -/
 @[path]
-lemma narayanaPolynomialCoeff_succ_succ
+lemma MetaMathlibExt.narayanaPolynomialCoeff_succ_succ
   {n k : ℕ} :
 -- imply
   narayanaPolynomialCoeff (n + 1) (k + 1) =
@@ -18,8 +18,6 @@ lemma narayanaPolynomialCoeff_succ_succ
 -- proof
   rfl
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-30

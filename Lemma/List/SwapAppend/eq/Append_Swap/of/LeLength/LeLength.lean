@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.List.List.Basic
-public import Theorem.List.SwapAppend.eq.Append_Swap
+public import Lemma.List.SwapAppend.eq.Append_Swap
 public import Lemma.Nat.EqAdd_Sub.of.Ge
 open List Nat
 public section

@@ -2,13 +2,12 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Probability.Process.StochasticProcessTypes.Part3
 open NNReal WithLp
-
-
 public section
+
 
 @[path]
 private lemma main
-  {S : Type*} [Fintype S]
+  [Fintype S]
   {x : S → ℝ}
 -- given
   (hx : StochasticVec x) :
@@ -26,5 +25,6 @@ private lemma main
     intro s _
     rw [abs_of_nonneg (hx.nonneg s)]
   rw [hsum, hx.rowsum]
+
 
 -- created on 2026-09-19

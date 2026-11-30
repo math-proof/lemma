@@ -1,11 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open scoped Pointwise
+public section
 
-/--
-[closure_eq_iUnion_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Group/Subgroup/Pointwise.lean)
--/
+
 @[path]
 private lemma main
   [Group G]
@@ -65,3 +64,4 @@ private lemma main
 
 
 -- created on 2026-10-09
+-- updated on 2026-11-29

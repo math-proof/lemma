@@ -12,3 +12,9 @@ open Tensor
 def Tensor.item (X : Tensor α []) : α :=
   X.data[0]
 
+/--
+The `NDArray` counterpart of `Tensor.item`.
+-/
+def NDArray.item (X : NDArray α []) : α :=
+  X.data ⟨0, Nat.zero_lt_one⟩
+

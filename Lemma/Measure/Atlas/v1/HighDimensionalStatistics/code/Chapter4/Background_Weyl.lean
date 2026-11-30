@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Background_Weyl
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Background_Weyl
 open Matrix Real Finset
+public section
 
 
 /--
 [matrixOpNorm_neg_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Weyl.lean)
 -/
 @[path]
-lemma matrixOpNorm_neg_sub
+private lemma main
   {d T : ℕ}
   {A B : Matrix (Fin d) (Fin T) ℝ} :
 -- imply
@@ -20,4 +22,6 @@ lemma matrixOpNorm_neg_sub
       -(toEuclideanLin (A - B)).toContinuousLinearMap from map_neg _ _,
     ContinuousLinearMap.opNorm_neg]
 
+
 -- created on 2026-10-23
+-- updated on 2026-11-30

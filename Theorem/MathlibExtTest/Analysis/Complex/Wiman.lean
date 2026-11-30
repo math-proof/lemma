@@ -1,6 +1,6 @@
 module
 public import Theorem.Analysis.Complex.Wiman.Filevych
-public import Theorem.Complex.Wiman.Filevych
+public import Lemma.Complex.Wiman.Filevych
 
 
 public section

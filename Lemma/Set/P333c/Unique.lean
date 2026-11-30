@@ -7,7 +7,7 @@ public section
 
 
 /--
-[SetTheory.Set.P_3_3_3c_existsUnique](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
+[Chapter3.SetTheory.Set.P_3_3_3c_existsUnique](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main
@@ -19,7 +19,7 @@ private lemma main
     -- Some technical unpacking here due to the subtle distinctions between the `Object` type,
     -- sets converted to subtypes of `Object`, and subsets of those sets.
     obtain ⟨ x, hx ⟩ := x
-    rw [SetTheory.Set.mem_sdiff, SetTheory.Set.mem_singleton] at hx
+    rw [Chapter3.SetTheory.Set.mem_sdiff, Chapter3.SetTheory.Set.mem_singleton] at hx
     obtain ⟨ hx1, hx2 ⟩ := hx
     set n := ((⟨ x, hx1 ⟩:Chapter3.Nat):ℕ)
     have hnobj : x = (n:Object) := by simp [n]

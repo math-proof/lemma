@@ -1,7 +1,7 @@
 module
 public import Theorem.NumberTheory.NumberField.Completion.FiniteLiesOverResidueField
 public import Theorem.Nat.NumberField.Completion.FiniteLiesOverResidueField
-public import Theorem.Int.DedekindDomain.AdicCompletionResidueField
+public import Lemma.Int.DedekindDomain.AdicCompletionResidueField
 public import Def.RingTheory.DedekindDomain.AdicCompletionResidueField.Part2
 
 

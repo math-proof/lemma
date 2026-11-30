@@ -1,12 +1,16 @@
+import Def.LinearAlgebra.Matrix.Exp
+import Instance.LinearAlgebra.Matrix.Div
+import Instance.LinearAlgebra.Matrix.GetElem
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Lemma.Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T
+import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
 import Lemma.Hyperreal.XEq.of.Eq
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Analysis.Real.Hyperreal
 import Syntax.LinearAlgebra.Matrix.Ones
 import Syntax.LinearAlgebra.Matrix.Pow
-open Matrix Hyperreal
+open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 500000
 
@@ -52,46 +56,24 @@ private lemma main
     DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T (l := n) Q K V i a
   simp only [A, Ξ, hband]
   refine h.trans (XEq.of.Eq ?_)
+  simp only [decide_eq_true_eq, Matrix.exp, Exp.exp]
   have hwin (j : Fin n) :
-    decide ((i : ℕ) + 1 - n ≤ (j : ℕ) ∧ (j : ℕ) < (i : ℕ) + 1) =
-      decide ((j : ℤ) - (i : ℤ) ≤ 0) := by
+    (i : ℕ) + 1 - n ≤ (j : ℕ) ∧ (j : ℕ) < (i : ℕ) + 1 ↔ (j : ℤ) - (i : ℤ) ≤ 0 := by
     have hi : (i : ℕ) < n := i.isLt
-    if hq : (j : ℤ) - (i : ℤ) ≤ 0 then
-      rw [decide_eq_true hq,
-        decide_eq_true (show (i : ℕ) + 1 - n ≤ (j : ℕ) ∧ (j : ℕ) < (i : ℕ) + 1 by omega)]
-    else
-      rw [decide_eq_false hq,
-        decide_eq_false (fun hc => hq (by omega))]
-  simp only [hwin]
-  have halg :
-    (∑ j : Fin n,
-          (if decide ((j : ℤ) - (i : ℤ) ≤ 0) then
-              Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j)
-            else 0) /
-          (∑ j' : Fin n,
-            if decide ((j' : ℤ) - (i : ℤ) ≤ 0) then
-                Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j')
-              else 0) *
-          V j a) =
-        (∑ j : Fin n,
-            if decide ((j : ℤ) - (i : ℤ) ≤ 0) then
-                Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j) * V j a
-              else 0) /
-          (∑ j' : Fin n,
-            if decide ((j' : ℤ) - (i : ℤ) ≤ 0) then
-                Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j')
-              else 0) := by
-    simp only [div_mul_eq_mul_div, ite_mul, zero_mul]
-    exact (Finset.sum_div Finset.univ
-      (fun j : Fin n =>
-        if decide ((j : ℤ) - (i : ℤ) ≤ 0) then
-            Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j) * V j a
-          else 0)
-      (∑ j' : Fin n,
-        if decide ((j' : ℤ) - (i : ℤ) ≤ 0) then
-            Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i j')
-          else 0)).symm
-  rw [halg]
+    constructor <;> intro hq <;> omega
+  simp only [hwin, ite_mul, MulZeroClass.zero_mul]
+  rw [← Sum_IteIn_Ico.eq.SumGetSlice
+    (List.Vector.ofFn (Q * Kᵀ / √(d_z : ℝ)).exp[i])
+    ((i : ℕ) + 1 - n) ((i : ℕ) + 1)]
+  have hdiv :
+    (∑ k : Fin n, if ↑k ∈ Ico ((i : ℕ) + 1 - n) ((i : ℕ) + 1) then
+      (List.Vector.ofFn (Q * Kᵀ / √(d_z : ℝ)).exp[i])[k] else 0) =
+      ∑ x : Fin n, if (x : ℤ) - (i : ℤ) ≤ 0 then
+        Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i x) else 0 := by
+    refine Finset.sum_congr (M := ℝ) rfl fun k _ => ?_
+    exact ite_congr (propext ((Set.mem_Ico).trans (hwin k))) (fun _ => by simp [List.Vector.getElem_def, List.Vector.toList_ofFn, List.getElem_ofFn, Matrix.exp, Exp.exp, Matrix.div_apply]) (fun _ => rfl)
+  rw [hdiv]
 
 
 -- created on 2026-11-29
+-- updated on 2026-11-30

@@ -6,7 +6,7 @@ public import Lemma.Nat.Lt.is.Any_Eq_AddAndNe
 public import Lemma.Nat.GtIffLt
 public import Lemma.Nat.IsPos.is.Ne_0
 public import Lemma.Nat.Eq_Add0
-public import Theorem.Nat.EqAddMulAddMulS
+public import Lemma.Nat.EqAddMulAddMulS
 public import Lemma.Nat.Mul.eq.AddMul
 public import Lemma.Nat.Eq_0.Eq_0.of.EqAdd_0
 public import Lemma.Nat.Eq.of.Add

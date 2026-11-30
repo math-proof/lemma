@@ -20,7 +20,7 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part4
-public import Theorem.Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0
+public import Lemma.Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0
 set_option maxHeartbeats 999999
 open scoped BigOperators
 

@@ -1,0 +1,1 @@
+{\uparrow\colorbox{#9f9}{$\mathord{\left({\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt}}\ {{h}_{start\_le}}\ {{h}_{d}}}\right)}$}_{{0}}}\right)}$}} = {{{start} - {1}} - {{0} \cdot {d}}}\tag*{$\color{red}zero$}

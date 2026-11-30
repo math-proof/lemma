@@ -7,7 +7,7 @@ public section
 
 
 /--
-[SetTheory.Set.P_3_3_5_existsUnique](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
+[Chapter3.SetTheory.Set.P_3_3_5_existsUnique](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_3.lean)
 -/
 @[path]
 private lemma main

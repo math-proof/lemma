@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Cor2322
-open CategoryTheory Limits in
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Cor2322
+open CategoryTheory Limits
+public section
 
 
 /--
 [mapRange_linearMap_add_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Cor2322.lean)
 -/
 @[path]
-private lemma mapRange_linearMap_add_apply_eq
+private lemma main
   {k : Type u}
   [CommRing k]
   {α M N : Type u}
@@ -25,3 +27,4 @@ private lemma mapRange_linearMap_add_apply_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

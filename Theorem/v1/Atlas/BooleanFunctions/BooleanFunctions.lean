@@ -4,7 +4,7 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Arrow
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Boltzmann
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Borel
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.BorelCoordSymmetrization
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.BorelOneD
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.BorelOneD
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Claim21Lec10
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Convolution
@@ -47,7 +47,7 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.BonamilBeckner
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Corollary12Lec11
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Corollary42Majority
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Corollary43Majority
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierCoeffBasic
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.FourierCoeffBasic
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierConcentration
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierSampling
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FriedgutLevelConcentration

@@ -1,0 +1,1 @@
+{-\colorbox{#9f9}{$\mathord{\left({{\uparrow{step}} + {1}}\right)}$}} = {\operatorname{negSucc}\ {step}}\tag*{$\color{red}⊢$}

@@ -34,7 +34,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.L
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_4
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_5
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_7
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_7
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_14
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_16
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_19
@@ -51,7 +51,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.T
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter2.Thm_2_4
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Cor_3_16
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Cor_3_7
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Def_3_10
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Def_3_10
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Ex_3_8
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Ex_3_9
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Lemma_3_13
@@ -64,10 +64,10 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.T
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Thm_3_4
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Thm_3_5
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Holder_Schatten
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Weyl
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Weyl
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Cor_4_9
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Def_4_7
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.EuclideanBridge
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.EuclideanBridge
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.ExpCauchySchwarz
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Lemma_4_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Problem_4_1
@@ -86,7 +86,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.C
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.DefProp_5_4_Helpers
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Def_5_5
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.InfoTheory
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Lemma_5_12
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Lemma_5_12
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Lemma_5_14
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Lemma_5_3_5_4_5_8
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.Problem_5_1

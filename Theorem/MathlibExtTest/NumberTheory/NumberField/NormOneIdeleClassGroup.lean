@@ -1,6 +1,6 @@
 module
 public import Abbrev.NumberTheory.NumberField.NormOneIdeleClassGroup
-public import Theorem.Nat.NumberField.NormOneIdeleClassGroup
+public import Lemma.Nat.NumberField.NormOneIdeleClassGroup
 
 
 public section
@@ -24,12 +24,12 @@ example (x : Kˣ) :
     QuotientGroup.mk (s := TopologicalIdeleGroup.normOnePrincipalIdeles K)
         ⟨TopologicalIdeleGroup.principalEmbedding (NumberField.RingOfIntegers K) K x,
           TopologicalIdeleGroup.principalIdeles_le_normOneIdeles K ⟨x, rfl⟩⟩ = 1 :=
-  TopologicalIdeleGroup.normOne_mk_principalEmbedding K x
+  Nat.NumberField.NormOneIdeleClassGroup (K := K) x
 
 example :
     QuotientGroup.mk (s := TopologicalIdeleGroup.normOnePrincipalIdeles ℚ)
         ⟨TopologicalIdeleGroup.principalEmbedding (NumberField.RingOfIntegers ℚ) ℚ 1,
           TopologicalIdeleGroup.principalIdeles_le_normOneIdeles ℚ ⟨1, rfl⟩⟩ = 1 :=
-  TopologicalIdeleGroup.normOne_mk_principalEmbedding ℚ 1
+  Nat.NumberField.NormOneIdeleClassGroup (K := ℚ) 1
 
 end

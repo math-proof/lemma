@@ -644,6 +644,9 @@ def Expr.latexFormat : Expr → String
       -- Pre-check foldings first (work for both Lean_function and Lean_operatorname)
       if e.unwrapAsRV?.isSome then
         "%s"
+      else if let some _ := e.asMatrixEntryCoe? then
+        -- `Matrix.of (fun i j ↦ ↑ (A i j))` is the entrywise coercion of `A`
+        "%s"
       else if let some ("toReal", _) := e.asNamedApp? then
         -- lean.js `toReal` → `%s` (ENNReal→ℝ); also lets inner `condProb` hit `asCondProb?`
         "%s"
@@ -737,7 +740,8 @@ def Expr.latexFormat : Expr → String
             Expr.bmatrixFormat rows.length row0.length
           else if args.isEmpty then opStr else "%s"
         | `Exp.exp
-        | `Real.exp => "{\\color{RoyalBlue} e} ^ %s"
+        | `Real.exp
+        | `Matrix.exp => "{\\color{RoyalBlue} e} ^ %s"
         | `Finset.Ioo
         | `Set.Ioo => "\\left(%s, %s\\right)"
         | `Finset.Ico
@@ -973,7 +977,8 @@ def Expr.latexFormat : Expr → String
               name.toString.escape_specials
         else
           match name with
-          | `Complex.exp =>
+          | `Complex.exp
+          | `Matrix.exp =>
             "{\\color{RoyalBlue} e} ^ %s"
           | `Hyperreal.sin
           | `Hyperreal.cos
@@ -1359,6 +1364,8 @@ where
       -- Pre-check foldings first (work for both Lean_function and Lean_operatorname)
       if let some x := e.unwrapAsRV? then
         [x.toLatex]
+      else if let some base := e.asMatrixEntryCoe? then
+        map [base]
       else if let some ("toReal", [x]) := e.asNamedApp? then
         [x.toLatex]
       else if let some ("RandomVariable", [inner]) := e.asNamedApp? then

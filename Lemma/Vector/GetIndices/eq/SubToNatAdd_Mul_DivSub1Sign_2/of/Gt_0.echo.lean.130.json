@@ -1,0 +1,1 @@
+{"args":[{"kind":"symbol","name":"start","type":{"kind":"const","value":"ℕ"}},{"kind":"symbol","name":"stop","type":{"kind":"const","value":"ℕ"}}],"kind":"gt","op":"GT.gt"}

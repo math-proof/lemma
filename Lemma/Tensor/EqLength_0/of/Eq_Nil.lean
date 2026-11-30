@@ -9,12 +9,20 @@ private lemma main
 -- imply
   X.length = 0 := by
 -- proof
+  subst h
   simp [Tensor.length]
-  split
-  ·
-    rfl
-  ·
-    contradiction
+
+@[path]
+private lemma ndarray
+-- given
+  (h : s = [])
+  (X : NDArray α s) :
+-- imply
+  X.length = 0 := by
+-- proof
+  subst h
+  simp [NDArray.length]
 
 
 -- created on 2025-06-24
+-- updated on 2026-11-30

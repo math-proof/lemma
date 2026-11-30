@@ -1,13 +1,11 @@
-import Lemma.Nat.LeAddS.is.Le
-import Lemma.Nat.Le.of.Le.Le
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.LeAddS.is.Le
+public import Theorem.Nat.Le.of.Le.Le
 open Nat
+public section
 
 
-/--
-attribute generated:
-- [path](?lemma=Nat.LeAddS.of.Le.Le)
-- [comm 3](?lemma=Nat.LeAddS.of.Le.Le)
--/
 @[path, comm 3]
 private lemma main
   [Add α]
@@ -26,4 +24,4 @@ private lemma main
 
 
 -- created on 2024-11-25
--- updated on 2025-04-30
+-- updated on 2026-11-29

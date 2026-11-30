@@ -1,0 +1,1 @@
+{\colorbox{#9f9}{$\mathord{\left({\operatorname{{sliced}\_indices'}\ {{h}_{gt}}\ {{h}_{start\_le}}\ {{h}_{d}}}\right)}$}.length} \le {1}\tag*{$\color{green}{h}_{len\_le}$}

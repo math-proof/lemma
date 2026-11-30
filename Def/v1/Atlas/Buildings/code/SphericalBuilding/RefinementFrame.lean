@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Theorem.v1.Atlas.Buildings.code.SphericalBuilding.RefinementDimJumps
-public import Theorem.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
+public import Lemma.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 

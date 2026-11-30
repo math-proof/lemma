@@ -1,7 +1,7 @@
 module
 
 public import Def.NumberTheory.RothAuxiliary
-public import Theorem.Real.RpowDivMul.le.PowRpow.of.Le_Pow.Ge_0.Gt_0.Gt_0.Gt_0
+public import Lemma.Real.RpowDivMul.le.PowRpow.of.Le_Pow.Ge_0.Gt_0.Gt_0.Gt_0
 
 public section
 

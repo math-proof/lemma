@@ -13,7 +13,7 @@ module
 public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCategorical
-public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
+public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part4
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
 

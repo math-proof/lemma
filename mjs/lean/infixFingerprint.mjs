@@ -7,6 +7,8 @@
 const INFIX = {
   Pow: { op: '^', prec: 85, assoc: 'right' },
   SMul: { op: '•', prec: 83, assoc: 'left' },
+  // `infixl:100`, tighter than application, so `Exp f₁ ⊙ f₂` is `(Exp f₁) ⊙ f₂`.
+  Odot: { op: '⊙', prec: 92, assoc: 'left' },
   Dot: { op: '⬝', prec: 82, assoc: 'left' },
   Mul: { op: '*', prec: 80, assoc: 'left' },
   Div: { op: '/', prec: 80, assoc: 'left' },
@@ -20,6 +22,7 @@ const INFIX = {
   Eq: { op: '=', prec: 50, assoc: 'none' },
   XEq: { op: '≈', prec: 50, assoc: 'none' },
   Ne: { op: '≠', prec: 50, assoc: 'none' },
+  Simeq: { op: '≃', prec: 50, assoc: 'none' },
   Lt: { op: '<', prec: 50, assoc: 'none' },
   Gt: { op: '>', prec: 50, assoc: 'none' },
   Le: { op: '≤', prec: 50, assoc: 'none' },
@@ -99,6 +102,8 @@ const SUBSCRIPT = '₀₁₂₃₄₅₆₇₈₉';
  * and numerals are unchanged.
  */
 function leafText(text) {
+  if (text === 'One') return '𝟙';
+  if (text === 'Infty') return '∞';
   const match = /^([$?])(\d+)$/.exec(text);
   if (!match) return text;
   const digits = [...match[2]].map((digit) => SUBSCRIPT[Number(digit)]).join('');
@@ -207,6 +212,9 @@ function infix(json) {
   }
   const head = Object.keys(json)[0];
   const rawChildren = Array.isArray(json[head]) ? json[head] : [json[head]];
+  // Nullary heads keep their source spelling in the readable fingerprint.
+  if (head === 'One' && rawChildren.length === 0) return { text: '𝟙', prec: ATOM };
+  if (head === 'Infty' && rawChildren.length === 0) return { text: '∞', prec: ATOM };
   if (head === 'Stack') return stackText(rawChildren);
   const children = rawChildren.map((part) => infix(part)).filter((part) => part.text);
   const delim = DELIM[head];
@@ -229,10 +237,24 @@ function infix(json) {
   }
   if (head === 'T' && children.length === 1) return postfix(children[0], 'ᵀ');
   if (head === 'Inv' && children.length === 1) return postfix(children[0], '⁻¹', CALL);
-  if (head === 'Get' && children.length >= 2) {
-    const [base, ...idx] = children;
+  if (head === 'Get' && rawChildren.length >= 2) {
+    const base = infix(rawChildren[0]);
+    const indexParts = [];
+    for (const part of rawChildren.slice(1)) {
+      // `𝟙[n, n]` is stored as `["$n", "$n"]`. A plain array is that comma list,
+      // not an application (`f a`).
+      if (Array.isArray(part)) {
+        for (const item of part) {
+          const rendered = infix(item);
+          if (rendered.text) indexParts.push(rendered.text);
+        }
+      } else {
+        const rendered = infix(part);
+        if (rendered.text) indexParts.push(rendered.text);
+      }
+    }
     // Indexing binds tighter than application, so `f a[i]` needs no parentheses.
-    return { text: `${parenthesize(base, false)}[${idx.map((part) => part.text).join(', ')}]`, prec: POST };
+    return { text: `${parenthesize(base, false)}[${indexParts.join(', ')}]`, prec: POST };
   }
   if (head === 'Fun' && rawChildren.length >= 2) {
     const binders = rawChildren.slice(0, -1);

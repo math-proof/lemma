@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Background_Weyl
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Weyl
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Weyl
 open Matrix Real Finset
 
 public section

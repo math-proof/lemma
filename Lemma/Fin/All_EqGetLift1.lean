@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.TypeAInjectivityHelper
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.TypeAInjectivityHelper
 open Equiv Fin Function
+public section
 
 
-/--
-[typeA_relations_satisfied](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeAInjectivityHelper.lean)
--/
 @[path]
 private lemma main
   {n : ℕ} :
@@ -21,7 +20,7 @@ private lemma main
 /--
 [typeA_toPermHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeAInjectivityHelper.lean)
 -/
-private lemma typeA_toPermHom_surjective
+public theorem typeA_toPermHom_surjective
   {n : ℕ}
 -- given
   (h : ∀ r ∈ (CoxeterMatrix.A n).relationsSet, (FreeGroup.lift (fun (i : Fin n) => swap (castSucc i) (succ i))) r = 1) :
@@ -46,7 +45,7 @@ private lemma typeA_toPermHom_surjective
 /--
 [swap_mul_swap_cube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeAInjectivityHelper.lean)
 -/
-private lemma swap_mul_swap_cube_eq
+public theorem swap_mul_swap_cube_eq
   [DecidableEq α]
   {a b c : α}
 -- given
@@ -61,7 +60,7 @@ private lemma swap_mul_swap_cube_eq
 /--
 [swap_mul_swap_cube'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeAInjectivityHelper.lean)
 -/
-private lemma swap_mul_swap_cube'_eq
+public theorem swap_mul_swap_cube'_eq
   [DecidableEq α]
   {a b c : α}
 -- given
@@ -76,7 +75,7 @@ private lemma swap_mul_swap_cube'_eq
 /--
 [adjTransp_isLiftable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeAInjectivityHelper.lean)
 -/
-private lemma adjTransp_isLiftable_eq
+public theorem adjTransp_isLiftable_eq
   {n : ℕ} :
 -- imply
   (CoxeterMatrix.A n).IsLiftable (fun i : Fin n => swap (castSucc i) (succ i)) := by
@@ -85,4 +84,4 @@ private lemma adjTransp_isLiftable_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-11-29

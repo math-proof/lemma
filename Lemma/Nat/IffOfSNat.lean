@@ -11,7 +11,7 @@ public section
 
 
 /--
-[SetTheory.Set.ofNat_inj'](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
+[Chapter3.SetTheory.Set.ofNat_inj'](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
 -/
 @[path]
 private lemma main

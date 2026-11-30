@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.AlgebraicGeometry.Curve.Evaluation
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.AlgebraicGeometry.Curve.Evaluation
 open CurveDivisor
+public section
 
 
-/--
-[eval_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/Curve/Evaluation.lean)
--/
 @[path]
 private lemma main
   [CommGroup G]
@@ -21,4 +20,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

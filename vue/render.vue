@@ -369,8 +369,8 @@ const self = new Vue({
             if (pathname.match(/\/lean\//)) {
                 pathname = '/py/';
                 search = search.replace(/(?<=[.\/\\])(in|is)(?=[.\/\\])/g, m => m.capitalize());
-                // The py project has no lemma/theorem distinction: both routes are `?module=`.
-                search = search.replace(/^\?(lemma|theorem)=/, '?module=');
+                // The py project has no lemma/theorem distinction: both routes are `?lemma=`.
+                search = search.replace(/^\?(lemma|theorem)=/, '?lemma=');
             }
 			return `${protocol}\/\/${host}${pathname}${search}${hash}`;
         },
@@ -929,7 +929,7 @@ where
             setTimeout(async seconds => {
                 await sleep(seconds);
                 window.open(
-                    location.origin + location.pathname + `?module=${module}#window.close`,
+                    location.origin + location.pathname + `?lemma=${module}#window.close`,
                     '_blank'
                 );
             }, 1000, this.seconds);

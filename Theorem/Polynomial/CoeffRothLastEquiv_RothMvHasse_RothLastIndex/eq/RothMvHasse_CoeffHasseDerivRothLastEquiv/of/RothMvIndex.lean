@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.NumberTheory.RothAuxiliary
-public import Theorem.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
+public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
 
 public section
 

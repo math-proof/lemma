@@ -9,6 +9,7 @@ import Lemma.Hyperreal.StAdd.eq.Add_St.of.NotInfinite
 import Lemma.Hyperreal.St.of.XEq
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalAdd.Infinitesimal
 import Lemma.Hyperreal.EqStDiv.is.InfiniteDiv_Add.of.Ne_Neg.Infinite
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 import Lemma.Nat.EqAdd0
 import Lemma.Rat.DivMul.eq.Mul_Div
 import Lemma.Rat.DivNeg.eq.NegDiv

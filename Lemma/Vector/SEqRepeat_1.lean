@@ -34,6 +34,25 @@ private lemma main
   ·
     simp
 
+/-- The function view of `SEqRepeat_1`: repeating a function once is the function itself. -/
+@[path, cast, subst 1]
+private lemma Fun
+-- given
+  (x : Fin m → α) :
+-- imply
+  Function.repeat x 1 ≃ x := by
+-- proof
+  apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
+  intro i
+  have hi : (i : ℕ) < m := by
+    have := i.isLt
+    simpa using this
+  show Function.repeat x 1 i = x ⟨(i : ℕ), hi⟩
+  unfold Function.repeat Function.flatten Function.replicate
+  apply congrArg x
+  apply Fin.ext
+  simp [Nat.mod_eq_of_lt hi]
+
 
 -- created on 2026-01-10
--- updated on 2026-11-20
+-- updated on 2026-11-30

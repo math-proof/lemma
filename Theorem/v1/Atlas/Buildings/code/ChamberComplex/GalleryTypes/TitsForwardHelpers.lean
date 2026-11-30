@@ -3,7 +3,7 @@ public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Theorem.List.All.of.All.IsChain.Ne
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
 public import Lemma.Fin.Simple
-public import Theorem.Set.InjectiveDeletionCanonicalHom.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
+public import Lemma.Set.InjectiveDeletionCanonicalHom.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.UniquenessBook
 public import Def.v1.Atlas.Buildings.code.Building.CoxeterComplexFoldings
 public import Theorem.Finset.Any_All_RightarrowIsMaximal_RightarrowEq_IsFacet.of.IsMaximal.IsFacet.All_RightarrowIsFacet__RightarrowIsMaximal_Any_And.All_RightarrowIsMaximal_Rightarrow_Rightarrow.All_Rightarrow.All_Any_And.All_RightarrowIsMaximal_All_Rightarrow

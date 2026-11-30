@@ -1,6 +1,9 @@
-import Theorem.Data.Set.Sets
-import Lemma.Nat.LtSubS.of.Lt.Le
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Data.Set.Sets
+public import Lemma.Nat.LtSubS.of.Lt.Le
 open Nat
+public section
 
 
 @[path]
@@ -17,4 +20,4 @@ private lemma main
 
 
 -- created on 2025-06-22
--- updated on 2026-10-26
+-- updated on 2026-11-29

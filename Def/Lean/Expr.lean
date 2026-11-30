@@ -61,7 +61,8 @@ def BinaryInfix.func : BinaryInfix → Func
     | `Inter.inter => ⟨70, "∩", "\\cap"⟩  -- Lean_cap
     | `OPlus.oplus => ⟨30, "⊕", "\\oplus"⟩  -- Lean_oplus
     | `OTimes.otimes => ⟨32, "⊗", "\\otimes"⟩  -- Lean_otimes
-    | `ODot.odot => ⟨73, "⊙", "\\odot"⟩  -- Lean_odot
+    | `ODot.odot
+    | `Matrix.hadamard => ⟨100, "⊙", "\\odot"⟩  -- Lean_odot
     | `Bullet.bullet
     | `HSMul.hSMul => ⟨73, "•", "\\bullet"⟩  -- Lean_bullet
     | `List.cons => ⟨67, "::", "::"⟩  -- LeanConstruct

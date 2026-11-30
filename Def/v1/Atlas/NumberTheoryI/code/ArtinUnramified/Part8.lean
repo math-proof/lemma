@@ -22,7 +22,7 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.GroupTheory.Index
 public import Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90
-public import Theorem.Set.Closure.eq.N.of.Eq
+public import Lemma.Set.Closure.eq.N.of.Eq
 public import Mathlib.RingTheory.Trace.Basic
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Ideal.Norm.RelNorm

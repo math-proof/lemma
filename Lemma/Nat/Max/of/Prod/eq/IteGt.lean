@@ -1,5 +1,8 @@
-import Lemma.Nat.Max
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.Max
 open Nat
+public section
 
 
 @[path]
@@ -21,4 +24,4 @@ private lemma main
 
 
 -- created on 2025-06-20
--- updated on 2025-06-21
+-- updated on 2026-11-29

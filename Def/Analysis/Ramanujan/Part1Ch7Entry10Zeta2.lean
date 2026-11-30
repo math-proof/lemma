@@ -10,7 +10,7 @@ public import Mathlib.Analysis.CStarAlgebra.Classes
 public import Mathlib.Analysis.Meromorphic.Basic
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
 public import Def.Analysis.Ramanujan.Part1Ch7Entry10ZetaSide
-public import Theorem.Real.Ramanujan.Part1Ch7Entry10ZetaSide
+public import Lemma.Real.Ramanujan.Part1Ch7Entry10ZetaSide
 public import Theorem.Complex.Part1Ch7PowerDifference
 public import Def.Analysis.Ramanujan.Part1Ch7PowerDifference
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected

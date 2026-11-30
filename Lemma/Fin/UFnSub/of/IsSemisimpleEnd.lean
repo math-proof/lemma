@@ -1,8 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.LieGroups.code.SL2Basics.Part4
-import Lemma.Nat.basisHC.eq.SMul
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.LieGroups.code.SL2Basics.Part4
+public import Theorem.Nat.basisHC.eq.SMul
 open Polynomial
+public section
 
 
 /--
@@ -20,10 +22,12 @@ private lemma main
 -- imply
   Module.End.IsSemisimple (f - c • LinearMap.id) := by
 -- proof
-  rw [show c • (LinearMap.id : V →ₗ[K] V) = algebraMap K _ c from by
-    simp [Algebra.algebraMap_eq_smul_one]; rfl]
+  have hsmul : c • (LinearMap.id : V →ₗ[K] V) = algebraMap K _ c := by
+    simp [Algebra.algebraMap_eq_smul_one]
+    rfl
+  rw [hsmul]
   exact Module.End.isSemisimple_sub_algebraMap_iff.mpr hf
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

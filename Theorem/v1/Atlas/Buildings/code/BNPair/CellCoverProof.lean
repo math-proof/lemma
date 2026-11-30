@@ -11,7 +11,7 @@ module
 
 public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
 public import Mathlib.Tactic.Group
-public import Theorem.Set.Closure.eq.N.of.Eq
+public import Lemma.Set.Closure.eq.N.of.Eq
 set_option linter.unusedSectionVars false
 
 public section

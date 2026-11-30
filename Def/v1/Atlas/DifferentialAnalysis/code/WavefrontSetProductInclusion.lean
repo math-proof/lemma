@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.DifferentialAnalysis.code.WavefrontProducts.Part2
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontProducts
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontProducts
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontSetCorollaries
 public import Def.v1.Atlas.DifferentialAnalysis.code.WavefrontSetCorollaries
 

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.AptIsCoxeterProof
-public import Theorem.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
+public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 public import Def.v1.Atlas.Buildings.code.Building.AptThinness
 open ChamberComplex
 

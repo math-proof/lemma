@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 import Lemma.List.Sum.eq.SumFinLength_Get
 open List
@@ -24,6 +25,16 @@ private lemma main
   congr
   aesop
 
+@[path, Fun]
+private lemma Fun
+  [AddCommMonoid α]
+-- given
+  (v : Fin n → α) :
+-- imply
+  v.sumFin = ∑ i : Fin n, v[i] := by
+-- proof
+  simp [Function.sumFin, List.sum_ofFn]
+
 
 -- created on 2019-11-10
--- updated on 2026-11-20
+-- updated on 2026-11-29

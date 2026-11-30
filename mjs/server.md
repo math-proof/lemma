@@ -9,7 +9,7 @@ npm start
 
 Open:
 
-`http://127.0.0.1/lean/?module=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
+`http://127.0.0.1/lean/?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
 
 Static assets: `/lean/static/...` (served from `./static`).
 

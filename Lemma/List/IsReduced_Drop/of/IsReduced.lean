@@ -3,9 +3,8 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.RootSignChangeProof
 open Finset BigOperators CoxeterGroup CoxeterExchangeGenuine CoxeterRootSignChange
-
-
 public section
+
 
 /--
 [isReduced_drop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/RootSignChangeProof.lean)
@@ -38,4 +37,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-30

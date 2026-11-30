@@ -2,7 +2,7 @@ module
 public import Theorem.v1.Atlas.NumberTheoryI.code.LocalExtensions.Part2
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ResidueFieldFunctor
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.UnramBridge
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.UnramBridge
 public import Def.v1.Atlas.NumberTheoryI.code.ResidueFieldFunctor
 public import Theorem.v1.Atlas.NumberTheoryI.code.UnramBridge
 public import Mathlib.RingTheory.Invariant.Basic

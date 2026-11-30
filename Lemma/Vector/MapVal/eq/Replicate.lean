@@ -14,5 +14,18 @@ private lemma main
   | cons ih =>
     simp_all [List.Vector.toList, List.replicate]
 
+@[path]
+private lemma Fun
+-- given
+  (v : Fin m → Fin n → α) :
+-- imply
+  v.val.map Function.length = List.replicate m n := by
+-- proof
+  simp only [Function.val]
+  rw [List.map_ofFn]
+  change List.ofFn (fun _ => n) = List.replicate m n
+  rw [List.ofFn_const]
+
 
 -- created on 2025-05-27
+-- updated on 2026-11-29

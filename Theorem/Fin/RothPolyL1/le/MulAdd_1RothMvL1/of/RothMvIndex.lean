@@ -1,10 +1,10 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.CoeffRothLastSlice.eq.CoeffRothLastIndex.of.RothMvIndex
-public import Theorem.Fin.LeNatDegreeRothLastSlice.of.RothMvIndex
-public import Theorem.Fin.NatAbsCoeff.le.RothMvL1.of.RothMvIndex
-public import Theorem.Polynomial.RothPolyL1.le.MulAddNatDegree1.of.All_LeNatAbsCoeff
+public import Lemma.Fin.CoeffRothLastSlice.eq.CoeffRothLastIndex.of.RothMvIndex
+public import Lemma.Fin.LeNatDegreeRothLastSlice.of.RothMvIndex
+public import Lemma.Fin.NatAbsCoeff.le.RothMvL1.of.RothMvIndex
+public import Lemma.Polynomial.RothPolyL1.le.MulAddNatDegree1.of.All_LeNatAbsCoeff
 
 public section
 

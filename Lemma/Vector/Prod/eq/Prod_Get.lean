@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 import Lemma.List.Prod.eq.ProdFinLength_Get
 open List
@@ -24,6 +25,16 @@ private lemma main
   congr
   aesop
 
+@[path, Fun]
+private lemma Fun
+  [CommMonoid α]
+-- given
+  (v : Fin n → α) :
+-- imply
+  v.prodFin = ∏ i : Fin n, v[i] := by
+-- proof
+  simp [Function.prodFin, List.prod_ofFn]
+
 
 -- created on 2026-09-06
--- updated on 2026-11-20
+-- updated on 2026-11-29

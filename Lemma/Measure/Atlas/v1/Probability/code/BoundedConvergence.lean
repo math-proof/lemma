@@ -1,13 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open MeasureTheory Filter Topology
+public section
 
 
-/--
-[MeasureTheory.tendsto_integral_of_bounded_convergence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/BoundedConvergence.lean)
--/
 @[path]
-lemma MeasureTheory.tendsto_integral_of_bounded_convergence
+private lemma main
   {m : MeasurableSpace α}
   {μ : Measure α}
   [IsProbabilityMeasure μ]
@@ -37,3 +36,4 @@ lemma MeasureTheory.tendsto_integral_of_bounded_convergence
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-29

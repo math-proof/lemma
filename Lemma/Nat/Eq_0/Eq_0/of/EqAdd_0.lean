@@ -25,11 +25,13 @@ private lemma main
     obtain ha | hb := h
     ·
       rw [← IsPos.is.Ne_0] at ha
-      observe : (a + b).IsPos
-      contradiction
+      have hpos : IsPos (a + b) := IsPosAdd.of.IsPos ha
+      rw [hab] at hpos
+      exact hpos rfl
     rw [← IsPos.is.Ne_0] at hb
-    observe : (a + b).IsPos
-    contradiction
+    have hpos : IsPos (a + b) := Add.of.IsPos (a := b) (b := a) hb
+    rw [hab] at hpos
+    exact hpos rfl
 
 
 -- created on 2026-10-22

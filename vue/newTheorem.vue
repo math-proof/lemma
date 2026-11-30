@@ -42,7 +42,7 @@ const self = new Vue({
 
 		action() {
 			var module = this.module.replace(/\./g, '/');
-			return `/${this.user}/?module=${module}`;
+			return `/${this.user}/?lemma=${module}`;
 		},
 	},
 

@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Class.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Class.v1.Atlas.GeometryOfManifolds.code.ArnoldConjecture.Part4
 open DifferentialFormSpace
+public section
 
 
 /--
 [HamiltonianDiffeomorphism.preserves_symplectic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/ArnoldConjecture.lean)
 -/
 @[path]
-lemma HamiltonianDiffeomorphism.preserves_symplectic
+private lemma main
   {Ω : ℕ → Type*}
   [inst : DifferentialFormSpace Ω VF]
   {S : SymplecticManifold Ω VF}
@@ -20,3 +22,4 @@ lemma HamiltonianDiffeomorphism.preserves_symplectic
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

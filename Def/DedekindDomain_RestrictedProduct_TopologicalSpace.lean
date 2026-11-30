@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.Mathlib_Topology_Algebra_ContinuousMonoidHom
-public import Theorem.Set.IsOpenUnits.of.IsOpenSet
+public import Lemma.Set.IsOpenUnits.of.IsOpenSet
 public import Theorem.Filter.Algebra.RestrictedProduct.Equiv
 public import Theorem.Filter.CountableSetsCofinite
 public import Theorem.Filter.SecondCountableBases

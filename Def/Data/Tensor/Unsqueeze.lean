@@ -25,3 +25,6 @@ X[i₀, i₁, i₂, i₃, i₄, i₅, i₆, i₇, i₈, i₉] = t'[i₀, i₁, i
 def Tensor.unsqueeze (X : Tensor α s) (dim : ℕ) : Tensor α (s.insertIdx dim 1) :=
   X.reshape (s.insertIdx dim 1) (by simp [ProdInsertIdx.eq.Prod s dim])
 
+def NDArray.unsqueeze (X : NDArray α s) (dim : ℕ) : NDArray α (s.insertIdx dim 1) :=
+  X.reshape (s.insertIdx dim 1) (by simp [ProdInsertIdx.eq.Prod s dim])
+

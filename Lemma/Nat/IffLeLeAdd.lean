@@ -3,6 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2.Part2
 public import Lemma.Nat.Ge.is.Add.ge.Add
+public import Lemma.Nat.GeIffLe
 open Chapter2.Nat Nat
 public section
 
@@ -12,11 +13,12 @@ public section
 -/
 @[path]
 private lemma main
-  {a b c:Chapter2.Nat} :
+  {a b c : Chapter2.Nat} :
 -- imply
-  a ≤ b ↔ c + a ≤ c + b :=
+  a ≤ b ↔ c + a ≤ c + b := by
 -- proof
-  Ge.is.Add.ge.Add
+  rw [← GeIffLe, ← GeIffLe]
+  exact Ge.is.Add.ge.Add (a := b) (b := a)
 
 
 -- created on 2026-10-22

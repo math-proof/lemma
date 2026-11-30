@@ -1,7 +1,7 @@
 module
 public import Abbrev.Analysis.Section_3_2
-public import Theorem.Nat.NotAxiomOfUniversalSpecification
-public import Theorem.Set.Any_All_Disjoint.of.Ne_Empty
+public import Lemma.Nat.NotAxiomOfUniversalSpecification
+public import Lemma.Set.Any_All_Disjoint.of.Ne_Empty
 
 
 public section

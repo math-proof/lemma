@@ -15,6 +15,16 @@ private lemma main
     simp at property
     simp [List.Vector.sum, property]
 
+@[path]
+private lemma Fun
+  [Add α] [Zero α]
+-- given
+  (s : Fin 0 → α) :
+-- imply
+  s.sumFin = 0 := by
+-- proof
+  simp [Function.sumFin]
+
 
 -- created on 2024-07-01
--- updated on 2026-11-20
+-- updated on 2026-11-29

@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.AlgebraicGeometry.Curve.EffectiveParts
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.AlgebraicGeometry.Curve.EffectiveParts
 open CurveDivisor
+public section
 
 
-/--
-[divZeros_sub_divPoles](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/Curve/EffectiveParts.lean)
--/
 @[path]
 private lemma main
   {D : CurveDivisor C} :
@@ -18,4 +17,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

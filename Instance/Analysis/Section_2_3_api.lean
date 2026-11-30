@@ -6,17 +6,17 @@ public import Theorem.Nat.Mul1.eq.Add0
 public import Lemma.Nat.Eq1Mul
 public import Theorem.Nat.Mul2.eq.AddAdd0
 public import Lemma.Nat.Eq_Mul1
-public import Theorem.Nat.MulAddEqAddMulS
-public import Theorem.Nat.EqAddMulAddMulS
-public import Theorem.Nat.Mul.lt.Mul.of.IsPos.Lt
+public import Lemma.Nat.MulAddEqAddMulS
+public import Lemma.Nat.EqAddMulAddMulS
+public import Lemma.Nat.Mul.lt.Mul.of.IsPos.Lt
 public import Theorem.Nat.Mul.gt.Mul.of.IsPos.Gt
 public import Lemma.Nat.LtMulS.of.IsPos.Lt
 public import Lemma.Nat.GtMul.of.IsPos.Gt
-public import Theorem.Nat.Eq.of.IsPos.Mul
+public import Lemma.Nat.Eq.of.IsPos.Mul
 public import Lemma.Nat.EqPow_01
 public import Lemma.Nat.EqPow0_1
 public import Lemma.Nat.AppendPow.eq.MulPow
-public import Theorem.Nat.EqPow_1
+public import Lemma.Nat.EqPow_1
 public import Abbrev.Analysis.Section_2_3_api
 
 

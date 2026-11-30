@@ -30,7 +30,7 @@ lemma normal_codim2_extension
     apply le_iInf
     intro q
     apply iInf_le_of_le ⟨q.asIdeal, q.isPrime⟩
-    apply iInf_le_of_le (not_le_heightOnePrime_of_height_ge_two I hI q)
+    apply iInf_le_of_le (Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension I hI q)
     exact le_refl _
   · exact bot_le
 

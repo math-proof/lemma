@@ -1,13 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
 open scoped TensorProduct
+public section
 
 
-/--
-[Algebra.Etale.of_isSemisimpleRing_tensorProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/Etale/SemisimpleBaseChange.lean)
--/
 @[path]
-lemma Algebra.Etale.of_isSemisimpleRing_tensorProduct
+private lemma main
   [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] [CommRing A] [Algebra K A] [Module.Finite K A]
 -- given
   (h : IsSemisimpleRing (Ω ⊗[K] A)) :
@@ -33,4 +32,4 @@ lemma Algebra.Etale.of_isSemisimpleRing_tensorProduct
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

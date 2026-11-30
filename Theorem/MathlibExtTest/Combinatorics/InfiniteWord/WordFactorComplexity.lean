@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.InfiniteWord.WordFactorComplexity
-public import Theorem.Finset.InfiniteWord.WordFactorComplexity
+public import Lemma.Finset.InfiniteWord.WordFactorComplexity
 open MetaMathlibExt
 
 public section
@@ -23,5 +23,5 @@ example : wordFactorComplexity (fun _ : ℕ => false) 2 = 1 := by
   rw [hsingle, Set.ncard_singleton]
 
 example (w : ℕ → Bool) : wordFactorComplexity w 0 = 1 :=
-  wordFactorComplexity_zero w
+  Finset.InfiniteWord.WordFactorComplexity (w := w)
 

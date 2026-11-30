@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.BooleanFunctions.code.BorelOneD
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.BorelOneD
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.BorelOneD
 
 
 public section

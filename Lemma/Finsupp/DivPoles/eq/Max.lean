@@ -1,21 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.AlgebraicGeometry.Curve.EffectiveParts
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.AlgebraicGeometry.Curve.EffectiveParts
 open CurveDivisor
+public section
 
 
-/--
-[divPoles_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/Curve/EffectiveParts.lean)
--/
 @[path]
 private lemma main
   {D : CurveDivisor C}
   {P : C} :
 -- imply
-  divPoles D P = max (-(D P)) 0 :=
+  divPoles D P = max (-(D P)) 0 := by
 -- proof
   rfl
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

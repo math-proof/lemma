@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.Lec3Thm1
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.AlgebraicGeometryI.code.Lec3Thm1
 open AlgebraicGeometry CategoryTheory
+public section
 
 
 /--
 [thm3_1_affine_iff_spec_g16](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3Thm1.lean)
 -/
 @[path]
-lemma thm3_1_affine_iff_spec_g16
+private lemma main
   {k : Type v}
   [Field k]
   [IsAlgClosed k] :
@@ -19,3 +21,4 @@ lemma thm3_1_affine_iff_spec_g16
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

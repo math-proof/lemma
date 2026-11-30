@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorem.Rat.RothIntPolynomial.ne.Zero.of.IsAlgebraic
+public import Lemma.Rat.RothIntPolynomial.ne.Zero.of.IsAlgebraic
 open MathlibExt.NumberTheory.RothAuxiliary Rat
 open scoped Polynomial
 public section

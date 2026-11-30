@@ -14,7 +14,7 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityLinear.Part4
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityLinear
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityCurves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ResidueSum
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CanonicalSheafCurves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityGeneral
 public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityCurves.Part2

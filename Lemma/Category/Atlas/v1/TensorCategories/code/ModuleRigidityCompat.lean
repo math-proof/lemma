@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.TensorCategories.code.ModuleRigidityCompat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.TensorCategories.code.ModuleRigidityCompat
 open CategoryTheory CategoryTheory.ExactModuleCategory
+public section
 
 
 /--
 [actWhiskerLeft_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ModuleRigidityCompat.lean)
 -/
 @[path]
-private lemma actWhiskerLeft_comp_eq
+private lemma main
   {C : Type u₁}
   [Category.{v₁} C]
   [MonoidalCategory C]
@@ -24,3 +26,4 @@ private lemma actWhiskerLeft_comp_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

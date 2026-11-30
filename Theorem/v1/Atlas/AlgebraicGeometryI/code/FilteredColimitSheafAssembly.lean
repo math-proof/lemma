@@ -11,7 +11,7 @@ module
 
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherianCoverFinite
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FilteredColimitFiniteLimits
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FilteredColimitFiniteLimits
 public import Mathlib.Topology.Sheaves.Limits
 public import Mathlib.Topology.Sheaves.SheafCondition.EqualizerProducts
 public import Mathlib.Topology.NoetherianSpace

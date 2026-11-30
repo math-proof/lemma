@@ -7,15 +7,15 @@ public import Instance.NumberField_Completion_Finite
 public import Def.LocalGL2_Kirillov
 public import Notation.LocalGL2_Kirillov
 public import Abbrev.LocalGL2_Kirillov
-public import Theorem.Int.V.eq.R
-public import Theorem.Nat.IsCompactIntegers
+public import Lemma.Int.V.eq.R
+public import Lemma.Nat.IsCompactIntegers
 public import Theorem.Nat.IsCompactValuationEqOne
 public import Theorem.Complex.isOpen_radiusBall
-public import Theorem.Int.IsOpenUnitBall
-public import Theorem.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
+public import Lemma.Int.IsOpenUnitBall
+public import Lemma.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
 public import Theorem.Int.X.eq.U
-public import Theorem.Int.SetOfLtUFnSubR.in.NhdsY
-public import Theorem.Nat.VU.eq.One
+public import Lemma.Int.SetOfLtUFnSubR.in.NhdsY
+public import Lemma.Nat.VU.eq.One
 @[expose] public section
 
 set_option autoImplicit false

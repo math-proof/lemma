@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 public import Theorem.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
-public import Theorem.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
+public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 
 public section
 

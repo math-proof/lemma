@@ -3,7 +3,7 @@ public import Mathlib.NumberTheory.NumberField.AdeleRing
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.Topology.Algebra.Valued.LocallyCompact
 public import Def.RingTheory.DedekindDomain.AdicCompletionResidueField.Part2
-public import Theorem.Int.DedekindDomain.AdicCompletionResidueField
+public import Lemma.Int.DedekindDomain.AdicCompletionResidueField
 public import Mathlib.Topology.Algebra.Module.Compact
 public import Instance.NumberTheory.NumberField.AdeleLocallyCompact
 

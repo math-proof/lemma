@@ -20,7 +20,7 @@ theorem noiseStability_eq_fourier_sum
 -- imply
   noiseStability ρ f = ∑ S : Finset (Fin n), ρ ^ S.card * fourierCoeff f S ^ 2 :=
 -- proof
-  noiseStability_eq_sum ρ f
+  noiseStability_eq_sum
 
 end BooleanFourier
 

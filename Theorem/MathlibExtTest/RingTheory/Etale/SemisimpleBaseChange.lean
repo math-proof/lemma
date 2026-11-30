@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/Etale/SemisimpleBaseChange.lean -/
 module
 
-public import Theorem.Int.Etale.SemisimpleBaseChange
+public import Lemma.Int.Etale.SemisimpleBaseChange
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 open scoped TensorProduct
 

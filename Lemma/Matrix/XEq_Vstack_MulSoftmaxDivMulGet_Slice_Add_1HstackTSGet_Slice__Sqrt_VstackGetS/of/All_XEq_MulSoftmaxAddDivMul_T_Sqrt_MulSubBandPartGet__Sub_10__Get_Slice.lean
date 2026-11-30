@@ -11,14 +11,12 @@ import Instance.LinearAlgebra.Matrix.IsClose
 import Instance.LinearAlgebra.Matrix.Div
 import Lemma.Hyperreal.NotInfinite
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
-import Lemma.Hyperreal.InfiniteNeg.is.XEqExp_0
-import Lemma.Hyperreal.InfinitePos.is.InfiniteNegSub
-import Lemma.Hyperreal.InfinitePosInfty
 import Lemma.Hyperreal.NeInfty0
 import Lemma.Hyperreal.XEq.of.Eq
 import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEqDivS.of.XEq.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
+import Lemma.Hyperreal.XEqExpAdd_NegInfty0
 open Matrix Hyperreal
 open scoped Matrix
 set_option maxHeartbeats 800000
@@ -52,20 +50,6 @@ private lemma score_coe
     exact (map_sum Hyperreal.coeRingHom.toRingHom (fun a => q[a] * k[a]) Finset.univ).symm
   rw [hsum, sqrt_coe]
   exact (map_div₀ Hyperreal.coeRingHom.toRingHom _ _).symm
-
-private lemma exp_neg_infty
--- given
-  (r : ℝ) :
--- imply
-  Exp.exp ((r : ℝ*) + -(∞)) ≈ 0 := by
--- proof
-  have hneg : ((r : ℝ) - ∞) → -∞ :=
-    (InfinitePos.is.InfiniteNegSub ∞ r).mp InfinitePosInfty
-  have hexp : Exp.exp ((r : ℝ) - ∞) ≈ 0 := by
-    simpa [Exp.exp] using (InfiniteNeg.is.XEqExp_0 ((r : ℝ) - ∞)).mp hneg
-  have hsub : (r : ℝ*) + -(∞) = (r : ℝ) - ∞ := by
-    simp [sub_eq_add_neg]
-  rwa [hsub]
 
 private lemma mask_eq
   {k : ℕ}
@@ -255,7 +239,7 @@ private lemma main
         simp only [add_zero]
         exact XEq.of.Eq (by simpa [Exp.exp] using ExpOfReal.eq.OfRealExp (raw (i : ℕ) (j : ℕ)))
       ·
-        exact exp_neg_infty (raw (i : ℕ) (j : ℕ))
+        exact XEqExpAdd_NegInfty0 (raw (i : ℕ) (j : ℕ))
     have hdiag : keep ((i : ℕ) : ℤ) ((i : ℕ) : ℤ) = true := by
       simp only [keep, decide_eq_true_iff]
       omega

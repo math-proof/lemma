@@ -11,6 +11,7 @@ import Lemma.Hyperreal.NotInfinitesimalDivAbsSub.of.Infinite.NotInfinite
 import Lemma.Hyperreal.NotInfinitesimalDivSquareSub.of.Infinite.NotInfinite
 import Lemma.Hyperreal.XEq.is.InfinitesimalDivSquareSub
 import Lemma.Real.Eq_1.of.AddInv.eq.Two
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Int Nat Rat Real ArchimedeanClass
 
 

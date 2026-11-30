@@ -20,7 +20,7 @@ public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.SubsetSum
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.SumSquaresFactorial
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountBridge
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkCountOps
-public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas
+public import Lemma.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkOperatorLemmas
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WalkTypeCount
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.WreathOrbits
 public import Theorem.Finset.Atlas.v1.AlgebraicCombinatorics.code.YoungDiagrams

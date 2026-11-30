@@ -1,7 +1,7 @@
 module
 
 public import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
-public import Theorem.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
+public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct
 
 public section
@@ -45,9 +45,9 @@ public theorem List.GetCartesianProduct.lt.Get.of.GtLength.GtLengthCartesianProd
       simp_all
     else
       have h := Gt_0.of.Ne_0 h
-      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (by assumption)]
+      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (h₁ := by assumption)]
       simp [v]
-      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (by assumption)]
+      rw [GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0 (h₁ := by assumption)]
       simp [ih]
 
 

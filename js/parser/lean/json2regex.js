@@ -45,8 +45,10 @@ function convert(node, format = regexFormat) {
     if (entries.length !== 1) return null;
     const [head, args0] = entries[0];
     const args = Array.isArray(args0) ? args0 : [args0];
+    // `𝟙` is the nullary head `One`. A path token spells it `1` (`Get1`, not `GetOne`).
+    const spelled = head === "One" && args.length === 0 ? "1" : head;
 
-    const parts = [format.literal(head)];
+    const parts = [format.literal(spelled)];
     for (const arg of args) {
         const frag = convert(arg, format);
         if (frag === "") continue;

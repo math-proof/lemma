@@ -1,0 +1,23 @@
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.NumberTheory.RothAuxiliary
+open MathlibExt.NumberTheory.RothAuxiliary
+public section
+
+
+@[path]
+private lemma main
+  (f : Finsupp α ℤ) :
+-- imply
+  rothFinsuppL1 (-f) = rothFinsuppL1 f := by
+-- proof
+  classical
+  unfold rothFinsuppL1
+  rw [Finsupp.support_neg]
+  congr with a
+  apply Int.natAbs_neg
+
+
+-- created on 2026-10-21
+-- updated on 2026-11-29

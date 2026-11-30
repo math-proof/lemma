@@ -1,16 +1,20 @@
-import Lemma.Bool.IffEqS.of.Eq
-import Lemma.List.LengthAppend.eq.AddLengthS
-import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
-import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-import Lemma.Nat.EqSubAdd
-import Lemma.List.GetAppend.eq.Get.of.GtLength
-import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
-import Lemma.Nat.Ne_Sub.of.NeAdd.Ge
-import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
-import Lemma.List.GetElem.eq.None.of.LeLength
-import Lemma.Bool.NotAnd.is.OrNotS
-import Lemma.List.EqSwap.of.LeLength
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Bool.IffEqS.of.Eq
+public import Theorem.List.LengthAppend.eq.AddLengthS
+public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
+public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
+public import Theorem.Nat.EqSubAdd
+public import Lemma.List.GetAppend.eq.Get.of.GtLength
+public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
+public import Theorem.Nat.Ne_Sub.of.NeAdd.Ge
+public import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
+public import Lemma.List.GetElem.eq.None.of.LeLength
+public import Theorem.Bool.NotAnd.is.OrNotS
+public import Theorem.List.EqSwap.of.LeLength
+public import Lemma.List.LengthSwap.eq.Length
 open List Bool Nat
+public section
 
 
 @[path]
@@ -56,9 +60,9 @@ private lemma main
           simp_all
           rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp_all) (by simp_all)]
           ·
-            have h_ki := NeSub.of.Ne_Add.Ge.left (by assumption) h_ki
-            have h_kj := NeSub.of.Ne_Add.Ge.left (by assumption) h_kj
-            simp_all
+            have h_ki := Ne_Sub.of.NeAdd.Ge.left (by assumption) (Ne.symm h_ki)
+            have h_kj := Ne_Sub.of.NeAdd.Ge.left (by assumption) (Ne.symm h_kj)
+            simp_all [eq_comm]
           ·
             apply LtSub.of.Lt_Add.Ge (by assumption) (by assumption)
     else
@@ -81,4 +85,4 @@ private lemma main
 
 
 -- created on 2025-06-10
--- updated on 2025-06-11
+-- updated on 2026-11-29

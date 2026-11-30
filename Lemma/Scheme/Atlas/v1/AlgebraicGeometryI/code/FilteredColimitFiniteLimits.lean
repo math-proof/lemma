@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.AlgebraicGeometryI.code.FilteredColimitFiniteLimits.Part2
 open CategoryTheory CategoryTheory.Limits
+public section
 
 
 /--
 [filteredColimit_finiteLimits_iso_components](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FilteredColimitFiniteLimits.lean)
 -/
 @[path]
-lemma filteredColimit_finiteLimits_iso_components
+private lemma main
   {C : Type u}
   [Category.{v} C]
   {J : Type u₁}
@@ -28,3 +30,4 @@ lemma filteredColimit_finiteLimits_iso_components
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

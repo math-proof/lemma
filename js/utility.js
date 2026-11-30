@@ -3,7 +3,7 @@
  * live in `py.js`; DOM/HTTP/Vue helpers live in `std.js`. Load order: py.js then std.js.
  */
 
-/** First path segment (e.g. `lean` for `/lean` or `/lean/`). Used in `/${user}/?module=…` links. */
+/** First path segment (e.g. `lean` for `/lean` or `/lean/`). Used in `/${user}/?lemma=…` links. */
 function axiom_user() {
   if (typeof location === 'undefined' || !location.pathname) return '';
   var path = location.pathname.replace(/\/+$/, '') || '/';
@@ -30,9 +30,9 @@ function find_and_jump(event, sections) {
       module = module.slice(0, indexOfDot);
       module += "&apply=0";
     }
-    search = `?module=${module}`;
+    search = `?lemma=${module}`;
   } else {
-    if (sections.includes(module)) search = `?module=${module}`;
+    if (sections.includes(module)) search = `?lemma=${module}`;
     else search = `?mathlib=${module}`;
   }
 

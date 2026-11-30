@@ -907,8 +907,9 @@ function pickSection(sigNode, sections, extra = {}) {
     }
   }
   // A binder whose whole type is a matrix (`Matrix …` or the `α ^ [m, n]` sugar), e.g.
-  // `(Q K V : ℝ ^ [n, d])`, names the subject when only a scalar/index section
-  // (`Real` / `Complex` / `Fin` / `Nat` …) leads. Other subjects are left alone.
+  // `(Q K V : ℝ ^ [n, d])` or `(𝔐 : Bool ^ [n, n])`, names the subject when only a
+  // scalar/index or matrix-entry section (`Real` / `Bool` / `Hyperreal` / `Fin` …)
+  // leads. Other subjects are left alone.
   const isMatrixBinder = (n) => {
     const c = cls(n);
     if (c !== "LeanParenthesis" && c !== "LeanBrace") return false;
@@ -919,7 +920,7 @@ function pickSection(sigNode, sections, extra = {}) {
     return isMatrixType(a.args?.[1]);
   };
   if (scores.has("Matrix") && hasNode(sigNode, isMatrixBinder)) {
-    const SCALAR_INDEX = ["Real", "Complex", "Rat", "Int", "Nat", "Fin"];
+    const SCALAR_INDEX = ["Real", "Complex", "Rat", "Int", "Nat", "Fin", "Bool", "Hyperreal"];
     let topScore = -Infinity;
     for (const v of scores.values()) if (v > topScore) topScore = v;
     const scalarLeads = SCALAR_INDEX.some((s) => (scores.get(s) ?? -Infinity) >= topScore);
@@ -1115,7 +1116,7 @@ const TOKEN_ALIAS = {
 };
 
 const SYMBOL_NAME = {
-  "𝔼": "Expect", "𝕍𝕒𝕣": "Var", "∇": "Grad", "∅": "Empty", "⊤": "Top", "⊥": "Bot", "∞": "Infty", "π": "Pi", "√": "Sqrt", "𝓝": "",
+  "𝔼": "Expect", "𝕍𝕒𝕣": "Var", "∇": "Grad", "∅": "Empty", "⊤": "Top", "⊥": "Bot", "∞": "Infty", "𝟙": "One", "π": "Pi", "√": "Sqrt", "𝓝": "",
   "𝒩": "Gaussian",
 
   "max⁻¹": "ArgMax", "min⁻¹": "ArgMin",

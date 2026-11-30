@@ -13,5 +13,17 @@ private lemma main
   apply Eq.of.Flatten
   apply EqFlattenUnflatten
 
+/-- The function view of `EqUnflattenFlatten`: unflattening after flattening is the identity. -/
+@[path, comm, Fun]
+private lemma Fun
+-- given
+  (v : Fin m → Fin n → α) :
+-- imply
+  Function.unflatten (Function.flatten v) = v := by
+-- proof
+  funext i j
+  simp [Function.unflatten, Function.flatten]
+
 
 -- created on 2025-05-31
+-- updated on 2026-11-30

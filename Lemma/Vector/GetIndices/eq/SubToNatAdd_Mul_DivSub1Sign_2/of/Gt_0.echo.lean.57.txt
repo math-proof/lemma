@@ -1,0 +1,1 @@
+{start} \le {{stop} + {d}}\tag*{$\color{green}h$}

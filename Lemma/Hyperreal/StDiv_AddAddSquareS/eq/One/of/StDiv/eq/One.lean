@@ -11,6 +11,7 @@ import Lemma.Hyperreal.StPow.eq.PowSt.of.NotInfinite
 import Lemma.Nat.Ne_0.of.Eq
 import Lemma.Rat.Div.eq.One.of.Ne_0
 import Lemma.Rat.Div_AddAddSquareS.eq.Div_Add_AddDivS.of.Ne_0.Ne_0
+import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Nat Rat ArchimedeanClass
 
 

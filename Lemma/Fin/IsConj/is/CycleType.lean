@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.SymmetricGroups
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Def.v1.Atlas.AlgebraNotes.code.SymmetricGroups
 open Equiv Equiv.Perm SymmetricGroups
+public section
 
 
-/--
-[conjugate_iff_same_cycleType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/SymmetricGroups.lean)
--/
 @[path]
 private lemma main
   [Fintype α]
@@ -14,11 +13,10 @@ private lemma main
   {n : ℕ}
   {σ τ : Perm (Fin n)} :
 -- imply
-  IsConj σ τ ↔ σ.cycleType = τ.cycleType :=
+  IsConj σ τ ↔ σ.cycleType = τ.cycleType := by
 -- proof
-  Equiv.Perm.isConj_iff_cycleType_eq
-
+  apply Equiv.Perm.isConj_iff_cycleType_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-11-29

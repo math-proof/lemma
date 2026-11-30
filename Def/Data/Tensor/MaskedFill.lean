@@ -1,7 +1,7 @@
 module
 
 public import Syntax.Data.Tensor.Stack
-public import Theorem.List.EqCons_Tail.of.NeLength_0
+public import Lemma.List.EqCons_Tail.of.NeLength_0
 
 @[expose] public section
 

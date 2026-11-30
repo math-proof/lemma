@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.Basic.Part3
-open Finset BigOperators CoxeterGroup
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.Basic.Part3
+open CoxeterGroup
+public section
 
 
-namespace Definitions
-end Definitions
 /--
 [formVal_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Basic.lean)
 -/
 @[path]
-private lemma formVal_symm_eq
+private lemma main
   {M : CoxeterMatrix B}
   {s t : B} :
 -- imply
@@ -22,7 +22,7 @@ private lemma formVal_symm_eq
 [formVal_diag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Basic.lean)
 -/
 @[path]
-private lemma formVal_diag_eq
+private lemma formVal_diag_eq_aux
   {M : CoxeterMatrix B}
   {s : B} :
 -- imply
@@ -34,7 +34,7 @@ private lemma formVal_diag_eq
 [bilinForm_e_e](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Basic.lean)
 -/
 @[path]
-private lemma bilinForm_e_e_eq
+private lemma bilinForm_e_e_eq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -48,15 +48,55 @@ private lemma bilinForm_e_e_eq
 [sigma_e_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Basic.lean)
 -/
 @[path]
-private lemma sigma_e_self_eq
+private lemma sigma_e_self_eq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
   {s : B} :
 -- imply
-  sigma M s (e s) = fun t => -(e s t) := by
+  sigma M s (e s) = fun t => -e s t := by
 -- proof
   apply CoxeterGroup.sigma_e_self M s
+
+
+lemma formVal_symm_eq
+  {M : CoxeterMatrix B}
+  {s t : B} :
+-- imply
+  formVal M s t = formVal M t s :=
+-- proof
+  main
+
+
+lemma formVal_diag_eq
+  {M : CoxeterMatrix B}
+  {s : B} :
+-- imply
+  formVal M s s = 1 :=
+-- proof
+  formVal_diag_eq_aux
+
+
+lemma bilinForm_e_e_eq
+  [DecidableEq B]
+  [Fintype B]
+  {M : CoxeterMatrix B}
+  {s t : B} :
+-- imply
+  bilinForm M (e s) (e t) = formVal M s t :=
+-- proof
+  bilinForm_e_e_eq_aux
+
+
+lemma sigma_e_self_eq
+  [DecidableEq B]
+  [Fintype B]
+  {M : CoxeterMatrix B}
+  {s : B} :
+-- imply
+  sigma M s (e s) = fun t => -e s t :=
+-- proof
+  sigma_e_self_eq_aux
 
 
 -- created on 2026-10-24

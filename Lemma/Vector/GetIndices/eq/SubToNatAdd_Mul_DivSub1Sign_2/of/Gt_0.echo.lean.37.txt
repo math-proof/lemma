@@ -1,0 +1,1 @@
+{{start} - {d}} > {stop}\tag*{$\color{green}{h}_{gt'}$}

@@ -1,6 +1,6 @@
 module
 public import Mathlib
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_le_of_true
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_le_of_true
 open BooleanFourier Bool
 
 

@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/LocalRing/Henselian.lean -/
 module
 
-public import Theorem.Int.LocalRing.Henselian
+public import Lemma.Int.LocalRing.Henselian
 open IsLocalRing Polynomial
 
 public section

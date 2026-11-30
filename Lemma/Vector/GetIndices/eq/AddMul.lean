@@ -63,7 +63,6 @@ private lemma main
       apply GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt _ h_j
       repeat linarith
 
-
 @[path]
 private lemma Comm
 -- given
@@ -118,6 +117,28 @@ private lemma Comm
       apply GetSlicedIndices.eq.AddMul.of.Gt_0.Gt_0.Lt.Lt.comm _ h_j
       repeat linarith
 
+@[path]
+private lemma Fun
+-- given
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  (Slice.indices ⟨j, m * n, n⟩ (m * n)) ⟨i, by simp [EqLengthSlice_Mul.of.Lt j.isLt]⟩ = ↑i * n + j := by
+-- proof
+  unfold Slice.indices
+  exact main i j
+
+@[path]
+private lemma Fun_Comm
+-- given
+  (i : Fin m)
+  (j : Fin n) :
+-- imply
+  (Slice.indices ⟨j, n * m, n⟩ (n * m)) ⟨i, by simp [EqLengthSlice_Mul.of.Lt.comm j.isLt]⟩ = ↑i * n + j := by
+-- proof
+  unfold Slice.indices
+  exact Comm i j
+
 
 -- created on 2025-11-07
--- updated on 2026-10-26
+-- updated on 2026-11-30

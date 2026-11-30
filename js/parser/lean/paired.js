@@ -795,8 +795,13 @@ export class LeanParenthesis extends LeanPairedGroup {
             (p.parent instanceof L.LeanRightarrow || p.parent instanceof L.Lean_mapsto) &&
             p.parent.lhs === p && p.parent.parent instanceof L.Lean_fun
         ) return false;
+        // A declaration telescope `(A : T)` sits in `name (A : T) : …`. That is a
+        // binder, not a function argument, so the type stays.
+        if (p instanceof L.LeanArgsSpaceSeparated && p.parent instanceof L.LeanColon && p.parent.lhs === p)
+            return false;
         // Term cast `(e : T)` in expression position: show only `e` (any T — token or
-        // structured). Binders keep ascriptions (paren parent is binder construct).
+        // structured). This covers `(e : T).method` and a function argument `f (e : T)`.
+        // Binders keep ascriptions (paren parent is the binder construct).
         if (
             p instanceof L.LeanArgsSpaceSeparated ||
             p instanceof L.LeanArgsCommaSeparated ||
@@ -806,6 +811,9 @@ export class LeanParenthesis extends LeanPairedGroup {
             p instanceof L.LeanRelational ||
             p instanceof L.LeanArithmetic ||
             p instanceof L.LeanUnaryArithmetic ||
+            // `(A : ℝ* ^ [n, n]).exp` — a receiver cast is not part of the projection.
+            // `.toNat` is excluded above (`feedsToNat`).
+            p instanceof L.LeanProperty ||
             // `if` / `then` / `else` branches are expressions (`(0 : ℝ*)`).
             p instanceof L.LeanIte ||
             // `(𝟙[n, n] : Matrix …).band_part` — `band_part` is already valid on 𝟙.

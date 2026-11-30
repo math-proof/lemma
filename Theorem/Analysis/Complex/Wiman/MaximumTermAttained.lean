@@ -2,7 +2,7 @@
 module
 
 public import Def.Analysis.Complex.Wiman.RadialMajorant
-public import Theorem.Complex.Wiman.RadialMajorant
+public import Lemma.Complex.Wiman.RadialMajorant
 public import Mathlib.Topology.Algebra.InfiniteSum.Group
 public import Mathlib.Topology.Instances.Nat
 public import Mathlib.Topology.Order.Compact

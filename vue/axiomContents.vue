@@ -510,7 +510,7 @@ function moduleQueryKey() {
   return 'module';
 }
 
-/** Match `?module=` URL rules (slash vs dotted path segments). */
+/** Match `?lemma=` URL rules (slash vs dotted path segments). */
 function appendModuleSegment(segment, asFolder) {
   const u = new URL(location.href);
   const key = moduleQueryKey();
@@ -557,9 +557,9 @@ function isEventFromFolderSearchInput(event) {
 
 /**
  * Same contract as `request/delete/lemma`:
- * `package` = dotted path from `?module=` (strip trailing `.`), `lemma` = basename without `.lean`.
+ * `package` = dotted path from `?lemma=` (strip trailing `.`), `lemma` = basename without `.lean`.
  */
-/** Parent dotted module (strip a trailing `.` from `?module=`). */
+/** Parent dotted module (strip a trailing `.` from `?lemma=`). */
 function packageFromModuleQuery() {
   const u = new URL(location.href);
   let pkg = (u.searchParams.get('module') || '').replace(/\//g, '.').trim();

@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Algebra/Group/Subgroup/Pointwise.lean -/
 module
 
-public import Theorem.Set.Closure.eq.N.of.Eq
+public import Lemma.Set.Closure.eq.N.of.Eq
 public import Mathlib.Algebra.Group.Pointwise.Set.Basic
 open scoped Pointwise
 

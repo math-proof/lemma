@@ -28,7 +28,7 @@ public theorem corollary_23_28_homology_ind_vanishing
 -- imply
   Limits.IsZero (groupHomology (Rep.ind.{u, u, u, u} (⊥ : Subgroup G).subtype A) (n + 1)) :=
 -- proof
-  homology_induced_vanishing A n
+  Nat.Atlas.v1.NumberTheoryI.code.Lem2326 A n
 
 end GroupCohomology
 
@@ -95,7 +95,7 @@ public theorem corollary_23_28_homology_coind_vanishing
   Limits.IsZero (groupHomology (Rep.coind.{u, u, u, u} (⊥ : Subgroup G).subtype A) (n + 1)) := by
 -- proof
   classical
-  exact (homology_induced_vanishing A n).of_iso
+  exact (Nat.Atlas.v1.NumberTheoryI.code.Lem2326 A n).of_iso
     ((groupHomology.functor k G (n + 1)).mapIso (lemma_23_27 A).symm)
 
 end GroupCohomology

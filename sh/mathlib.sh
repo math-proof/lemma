@@ -3,9 +3,15 @@
 if [ ! -f "json/mathlib.jsonl" ]; then
   time lake build Mathlib
   # each lean process needs ~7GB RAM; keep parallel chunks low
+  # JSONL is written by the Lean process (LEAN_MATHLIB_JSONL), one object per line.
+  # Do not redirect stdout: lake warnings would land in the JSONL, and the
+  # redirect buffer holds the whole chunk until the process exits.
+  mkdir -p json
   chunks=${MATHLIB_CHUNKS:-2}
   for ((i = 0; i < chunks; i++)); do
-    CHUNK_IDX=$i NUM_CHUNKS=$chunks lake env lean Def/Lean/Meta/Mathlib.lean > "json/mathlib.$i.jsonl" &
+    CHUNK_IDX=$i NUM_CHUNKS=$chunks \
+      LEAN_MATHLIB_JSONL="json/mathlib.$i.jsonl" \
+      lake env lean Def/Lean/Meta/Mathlib.lean &
   done
   wait
   cat $(seq -f "json/mathlib.%g.jsonl" 0 $((chunks - 1))) > json/mathlib.jsonl

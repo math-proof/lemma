@@ -16,7 +16,7 @@ public section
 private lemma main
   {n m:Chapter2.Nat} :
 -- imply
-  n + (m++) = (n + m)++ := by
+  n + (m++) = succ (n + m) := by
 -- proof
     revert n
     apply All.of.All_Nat_induction

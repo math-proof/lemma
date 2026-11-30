@@ -4,15 +4,11 @@ import Def.v1.Atlas.Buildings.code.CoxeterGroup.TypeABridge
 open TypeABridge
 
 
-namespace Definitions
-end Definitions
-namespace TypeABridge
-
 /--
 [glnCoxeterMatrixA_eq_typeA](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/TypeABridge.lean)
 -/
 @[path]
-private lemma glnCoxeterMatrixA_eq_typeA
+private lemma main
   {n : ℕ} :
 -- imply
   glnCoxeterMatrixA n = (CoxeterMatrix.A n).M := by
@@ -29,7 +25,13 @@ private lemma glnCoxeterMatrixA_eq_typeA
       intro h; exact hadj h.symm
       simp [hadj, hadj']
 
-end TypeABridge
+
+lemma TypeABridge.glnCoxeterMatrixA_eq_typeA
+  {n : ℕ} :
+-- imply
+  glnCoxeterMatrixA n = (CoxeterMatrix.A n).M := by
+-- proof
+  apply main
 
 
 -- created on 2026-10-24

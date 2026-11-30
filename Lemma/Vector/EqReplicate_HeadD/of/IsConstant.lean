@@ -1,4 +1,5 @@
 import Instance.Data.Vector.Basic
+import Instance.Data.Fin.Constant
 import Def.Data.Vector.Basic
 import Lemma.Vector.Eq.of.Val
 import Lemma.List.EqReplicate_HeadD.of.IsConstant
@@ -40,6 +41,22 @@ private lemma main
   have h_eq_s : s = vec' := rfl
   rw [h_eq_vector, h_eq_vec, h_eq_s]
 
+@[path, comm]
+private lemma Fun
+  {s : Fin n → α}
+-- given
+  (h : s is constant)
+  (default : α) :
+-- imply
+  Function.replicate n (s.headD default) = s := by
+-- proof
+  funext i
+  simp only [Function.replicate, Function.headD]
+  split_ifs with h0
+  · exact h ⟨0, h0⟩ i
+  · exfalso
+    exact h0 (Nat.lt_of_le_of_lt (Nat.zero_le _) i.isLt)
+
 
 -- created on 2025-10-03
--- updated on 2026-11-20
+-- updated on 2026-11-29

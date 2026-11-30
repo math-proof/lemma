@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
+public import Lemma.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
 
 public section
 

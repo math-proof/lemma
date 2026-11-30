@@ -7,7 +7,7 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 module
 
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
-public import Theorem.SimpleGraph.StrongSquareCycle
+public import Lemma.SimpleGraph.StrongSquareCycle
 public import Theorem.SimpleGraph.VertexConnectivity
 public import Theorem.SimpleGraph.Contraction
 public import Theorem.SimpleGraph.EdgeIndexedMultigraph

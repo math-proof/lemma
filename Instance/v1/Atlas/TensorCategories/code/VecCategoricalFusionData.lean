@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Instance.v1.Atlas.TensorCategories.code.VecSemisimple.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.VecSemisimple
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSemisimple
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCategorical
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part4
 public import Theorem.v1.Atlas.TensorCategories.code.VecCategoricalFusionData

@@ -13,5 +13,15 @@ private lemma main
   intro i
   simp
 
+@[path]
+private lemma Fun
+  {s : Fin n → α}
+  {default : α} :
+-- imply
+  (s.map fun _ => default) = Function.replicate n default :=
+-- proof
+  rfl
+
 
 -- created on 2024-07-01
+-- updated on 2026-11-30

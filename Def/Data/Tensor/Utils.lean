@@ -3,7 +3,7 @@ module
 public import Instance.Data.Tensor.Tensor
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.List.EqSetInsertIdxEraseIdx.of.GtLength
-public import Theorem.List.GtLengthInsertIdxEraseIdx.of.GtLength
+public import Lemma.List.GtLengthInsertIdxEraseIdx.of.GtLength
 public import Lemma.List.EqEraseIdx.of.LeLength
 
 @[expose] public section

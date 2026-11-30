@@ -12,7 +12,7 @@ module
 
 public import Mathlib
 public import Abbrev.v1.Atlas.TensorCategories.code.TensorCategoryDef.Part3
-public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
+public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Theorem.v1.Atlas.TensorCategories.code.VecInstances.Part3
 
 @[expose] public section

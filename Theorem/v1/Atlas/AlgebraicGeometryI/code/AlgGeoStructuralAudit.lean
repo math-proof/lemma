@@ -19,7 +19,7 @@ public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityCurves.Part2
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRochRiemannForm
 public import Def.v1.Atlas.AlgebraicGeometryI.code.GrothendieckBirkhoffGeometric.Part2
 public import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveIntersection
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
 
 
 public section

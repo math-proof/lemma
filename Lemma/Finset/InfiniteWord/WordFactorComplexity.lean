@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.InfiniteWord.WordFactorComplexity
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.InfiniteWord.WordFactorComplexity
 open MetaMathlibExt
+public section
 
-
-namespace MetaMathlibExt
 
 /--
 [wordFactorComplexity_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/InfiniteWord/WordFactorComplexity.lean)
 -/
 @[path]
-lemma wordFactorComplexity_zero
+private lemma main
   [Finite A]
   {w : ℕ → A} :
 -- imply
@@ -30,8 +30,6 @@ lemma wordFactorComplexity_zero
       exact ⟨0, rfl⟩
   rw [hsingle, Set.ncard_singleton]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-30

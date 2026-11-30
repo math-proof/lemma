@@ -8,7 +8,7 @@ module
 
 public import Mathlib.RingTheory.Trace.Defs
 public import Def.RingTheory.DiscreteValuationRing.MaximalIdealGradedPiece
-public import Theorem.Int.DiscreteValuationRing.MaximalIdealGradedPiece
+public import Lemma.Int.DiscreteValuationRing.MaximalIdealGradedPiece
 
 @[expose] public section
 

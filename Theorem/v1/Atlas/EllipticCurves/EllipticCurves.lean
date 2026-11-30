@@ -9,7 +9,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CMTorsor
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexAnalysis
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexMultiplication
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexTorus
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CurveMorphism
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.CurveMorphism
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CyclicSublattices
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DiscreteValuation
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DivisionPolynomials
@@ -41,8 +41,8 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Lattice
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.LocalRingAtPoint
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularCurves
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularForms
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularFunctionField
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularInvariants
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.ModularFunctionField
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.ModularInvariants
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularPolynomial
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.OrdinaryIsogenyGraph
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.OrdinarySupersingular
@@ -52,7 +52,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.PrimalityProving
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ProjectiveSpace
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ProjectiveVariety
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.RingClassField
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TateModuleTrace
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.TateModuleTrace
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem136
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem151
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Theorem161

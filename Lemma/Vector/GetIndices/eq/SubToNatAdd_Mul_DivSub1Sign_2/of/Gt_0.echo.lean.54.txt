@@ -1,0 +1,1 @@
+{{start} - \colorbox{#9f9}{$\mathord{\left({{{d} + {1}} + {{i} \cdot {d}}}\right)}$}} = {{start} - \colorbox{#9f9}{$\mathord{\left({{1} + {\colorbox{#f99}{$\mathord{\left({{i} + {1}}\right)}$} \cdot {d}}}\right)}$}}\tag*{$\color{red}succ.inl$}

@@ -7,12 +7,12 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ContractibleHomology
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.ConvexAcyclicity
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.CrossProductExistence
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.FundamentalThm
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Lemma32_4
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Lemma32_4
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.LocalityPrinciple
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.MayerVietoris
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Prop30_6
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Prop30_6
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.SecondIsomorphism
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section1
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section10
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section12
@@ -22,7 +22,7 @@ public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section16
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section17
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section18
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section20
-public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section22
+public import Lemma.Set.Atlas.v1.AlgebraicTopologyI.code.Section22
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section23
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section24
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section25

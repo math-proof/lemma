@@ -1,20 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
-open AlgebraicTopologyI
-open Finset AlgebraicTopology CategoryTheory
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section1.Part3
+open AlgebraicTopologyI Finset AlgebraicTopology CategoryTheory
+public section
 
-
-namespace AlgebraicTopologyI
 
 /--
 [singularChainsZ_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section1.lean)
 -/
 @[path]
-lemma singularChainsZ_neg
-  {n : ℤ}
-  {X : Type*}
+private lemma main
   [TopologicalSpace X]
+  {n : ℤ}
 -- given
   (hn : n < 0) :
 -- imply
@@ -22,15 +20,11 @@ lemma singularChainsZ_neg
 -- proof
   simp [SingularChainsZ, show ¬(n ≥ 0) from not_le.mpr hn]
 
-end AlgebraicTopologyI
-
-namespace AlgebraicTopologyI
-
 /--
 [singular_d_comp_d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section1.lean)
 -/
 @[path]
-lemma singular_d_comp_d
+private lemma singular_d_comp_d_aux
   {X : TopCat.{0}}
   {i j k : ℕ} :
 -- imply
@@ -38,24 +32,46 @@ lemma singular_d_comp_d
 -- proof
   (singularChainComplexZ X).d_comp_d i j k
 
-end AlgebraicTopologyI
-
-namespace AlgebraicTopologyI
-
 /--
 [singularHomologyGroup_eq_homology](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section1.lean)
 -/
 @[path]
-lemma singularHomologyGroup_eq_homology
-  {n : ℕ}
-  {X : Type}
-  [TopologicalSpace X] :
+private lemma singularHomologyGroup_eq_homology_aux
+  {X : Type} [TopologicalSpace X]
+  {n : ℕ} :
 -- imply
   SingularHomologyGroup n X = (singularChainComplexZ (TopCat.of X)).homology n :=
 -- proof
   rfl
 
-end AlgebraicTopologyI
+
+lemma AlgebraicTopologyI.singularChainsZ_neg
+  [TopologicalSpace X]
+  {n : ℤ}
+-- given
+  (hn : n < 0) :
+-- imply
+  SingularChainsZ n X = PUnit :=
+-- proof
+  main hn
+
+
+lemma AlgebraicTopologyI.singular_d_comp_d
+  {X : TopCat.{0}}
+  {i j k : ℕ} :
+-- imply
+  (singularChainComplexZ X).d i j ≫ (singularChainComplexZ X).d j k = 0 :=
+-- proof
+  singular_d_comp_d_aux
+
+
+lemma AlgebraicTopologyI.singularHomologyGroup_eq_homology
+  {X : Type} [TopologicalSpace X]
+  {n : ℕ} :
+-- imply
+  SingularHomologyGroup n X = (singularChainComplexZ (TopCat.of X)).homology n :=
+-- proof
+  singularHomologyGroup_eq_homology_aux
 
 
 -- created on 2026-10-23

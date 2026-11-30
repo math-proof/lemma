@@ -1,0 +1,1 @@
+{start} = {{\colorbox{#9ff}{$\mathord{\left({{\operatorname{{Add}\_Mul\_DivSub1Sign\_2}\ {N}\ {a}} + {1}}\right)}$}.toNat}.min\ {N}}\tag*{$\color{green}{h}_{start\_eq}$}

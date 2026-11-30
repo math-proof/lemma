@@ -2,7 +2,10 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.Analysis.Section_2_2.Part2
-open Chapter2.Nat
+public import Lemma.Nat.EqAddAdd
+public import Lemma.Nat.Ge.is.Add.ge.Add
+public import Lemma.Nat.GeIffLe
+open Chapter2.Nat Nat
 public section
 
 
@@ -11,11 +14,13 @@ public section
 -/
 @[path]
 private lemma main
-  {a b c:Chapter2.Nat} :
+  {a b c : Chapter2.Nat} :
 -- imply
-  a ≤ b ↔ a + c ≤ b + c :=
+  a ≤ b ↔ a + c ≤ b + c := by
 -- proof
-  add_ge_add_right b a c
+  rw [← GeIffLe, ← GeIffLe]
+  rw [EqAddAdd (n := a) (m := c), EqAddAdd (n := b) (m := c)]
+  exact Ge.is.Add.ge.Add (a := b) (b := a)
 
 
 -- created on 2026-10-22

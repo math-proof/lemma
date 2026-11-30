@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec21NormalExtension
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension
 
 public section
 

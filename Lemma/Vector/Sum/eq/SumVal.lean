@@ -12,6 +12,16 @@ private lemma main
 -- proof
   rfl
 
+@[path]
+private lemma Fun
+  [Add α] [Zero α]
+-- given
+  (a : Fin n → α) :
+-- imply
+  a.sumFin = a.val.sum :=
+-- proof
+  rfl
+
 
 -- created on 2026-07-22
--- updated on 2026-11-20
+-- updated on 2026-11-29

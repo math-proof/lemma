@@ -6,8 +6,8 @@ public import Notation.LocalGL2_Kirillov
 public import Def.LocalGL2_Kirillov
 public import Def.AutomorphicForm_ConstantTerm
 public import Instance.NumberField_Completion_Finite
-public import Theorem.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
-public import Theorem.Nat.VU.eq.One
+public import Lemma.Int.U.in.UmV.is.UFnSub.lt.WithZero_Multiplicative
+public import Lemma.Nat.VU.eq.One
 
 public noncomputable section
 

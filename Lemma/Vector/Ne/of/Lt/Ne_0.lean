@@ -22,5 +22,21 @@ private lemma main
   rw [Lt.is.All_Lt] at h
   exact (lt_irrefl _ (h ⟨0, Nat.pos_of_ne_zero h_n⟩)).elim
 
+@[path, comm 2]
+private lemma Fun
+  [Preorder α]
+  {x y : Fin n → α}
+-- given
+  (h_n : n ≠ 0)
+  (h : x < y) :
+-- imply
+  x ≠ y := by
+-- proof
+  intro heq
+  subst heq
+  rw [Lt.is.All_Lt.fun] at h
+  exact (lt_irrefl _ (h ⟨0, Nat.pos_of_ne_zero h_n⟩)).elim
+
 
 -- created on 2026-08-16
+-- updated on 2026-11-30

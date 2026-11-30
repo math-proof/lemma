@@ -1,5 +1,5 @@
 import Lemma.Nat.AddMul.eq.MulAdd_1
-import Theorem.Nat.AddAdd
+import Lemma.Nat.AddAdd
 import Lemma.Vector.Get_AddMul.eq.GetUnflatten.of.Lt
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
 import Lemma.Vector.Get.of.SEq_Append.Lt.Lt

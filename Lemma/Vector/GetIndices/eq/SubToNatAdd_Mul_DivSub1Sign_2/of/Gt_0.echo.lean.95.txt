@@ -1,0 +1,1 @@
+{{\langle {a}, {b}, {-{\uparrow\colorbox{#f99}{$\mathord{\left({{step}.succ}\right)}$}}} \rangle}.length\ {N}} = {{\langle {a}, {b}, {\operatorname{negSucc}\ {step}} \rangle}.length\ {N}}\tag*{$\color{green}{h}_{len}$}

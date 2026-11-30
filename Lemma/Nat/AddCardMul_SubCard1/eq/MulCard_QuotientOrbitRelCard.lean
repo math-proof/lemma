@@ -1,10 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public section
 
 
-/--
-[card_add_mul_card_sub_one_eq_card_orbits_mul_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupAction/UniformFixedPoints.lean)
--/
 @[path]
 private lemma main
   (G X : Type*) [Group G] [MulAction G X] [Finite G] [Finite X]
@@ -43,4 +42,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-11-29

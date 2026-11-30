@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Measure.IsHaarMeasure_Comap.of.IsOpenEmbedding
+public import Lemma.Measure.IsHaarMeasure_Comap.of.IsOpenEmbedding
 public import Instance.Mathlib_Topology_Algebra_RestrictedProduct_TopologicalSpace
 public import Instance.Mathlib_MeasureTheory_Constructions_BorelSpace_RestrictedProduct
 

@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.Building.AptFoldingFromRetraction
 public import Theorem.Finset.Any_And_All_EqAndAll_IsMaximalAndAll_EqImageSOrAdjacentAndAll_Eq.of.IsMaximal.In_Apartments
-public import Theorem.Finset.Any_And_Subset.of.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_Subset.of.In_Faces.In_Apartments
 public import Theorem.v1.Atlas.Buildings.code.Building.AptThinness.Part2
 open scoped Classical
 open ChamberComplex AptIsCoxeterProof

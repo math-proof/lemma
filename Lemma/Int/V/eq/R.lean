@@ -1,14 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Notation.LocalGL2_Kirillov
-import Def.LocalGL2_Kirillov
-import Def.AutomorphicForm_ConstantTerm
-import Instance.NumberField_Completion_Finite
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Notation.LocalGL2_Kirillov
+public import Def.LocalGL2_Kirillov
+public import Def.AutomorphicForm_ConstantTerm
+public import Instance.NumberField_Completion_Finite
 open scoped Classical LocalGL2_Kirillov
 open AutomorphicForm IsDedekindDomain NumberField
+public noncomputable section
 
-
-noncomputable section
 
 namespace LocalGL2.Kirillov
 

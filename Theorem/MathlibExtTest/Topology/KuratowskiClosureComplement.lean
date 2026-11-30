@@ -1,9 +1,8 @@
 module
-public import Theorem.Set.KuratowskiClosureComplement
+public import Lemma.Set.KuratowskiClosureComplement
 public import Instance.MathlibExtTest.Topology.KuratowskiClosureComplement
 open Set
 open Topology.ClosureCompl
-open MathlibExt.Topology.KuratowskiClosureComplement
 
 
 public section
@@ -34,5 +33,5 @@ example : {t : Set (Fin 2) | IsObtainable ({0} : Set (Fin 2)) t}.ncard ≤ 14 :=
 /-- The finite-and-cardinality wrapper holds on a concrete space and set. -/
 example : {t : Set (Fin 2) | IsObtainable ({0} : Set (Fin 2)) t}.Finite ∧
     {t : Set (Fin 2) | IsObtainable ({0} : Set (Fin 2)) t}.ncard ≤ 14 :=
-  kuratowski_closure_complement _
+  MathlibExt.Topology.KuratowskiClosureComplement.kuratowski_closure_complement
 

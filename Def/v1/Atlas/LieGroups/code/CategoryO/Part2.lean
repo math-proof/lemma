@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.LieGroups.code.VermaModules.Part7
-public import Theorem.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
+public import Lemma.Int.WeightSubspace.eq.ToSubmoduleWeightSpace
 public import Theorem.Int.Any_All_Eq.of.LeKer_Ker.Surjective
 public import Theorem.Int.IsIntegral
 public import Structure.v1.Atlas.LieGroups.code.HarishChandraIsomorphism.Part2

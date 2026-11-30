@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.ExtensionDiscriminant.Part2
-public import Theorem.Nat.NumberField.ExtensionDiscriminant
+public import Lemma.Nat.NumberField.ExtensionDiscriminant
 set_option autoImplicit false
 
 

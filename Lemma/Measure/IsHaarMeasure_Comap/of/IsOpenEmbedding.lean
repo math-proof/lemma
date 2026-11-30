@@ -1,12 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Lemma.Measure.IsFiniteMeasureOnCompacts_Comap.of.IsOpenEmbedding
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+public import Lemma.Measure.IsFiniteMeasureOnCompacts_Comap.of.IsOpenEmbedding
 open Topology MeasureTheory Measure
+public section
 
 
-/--
-IsHaarMeasure is preserved under Measure.comap along an open embedding of topological groups.
--/
 @[path]
 private lemma main
   [Group G] [TopologicalSpace G] [MeasurableSpace G] [MeasurableMul G] [BorelSpace G]
@@ -26,3 +25,4 @@ private lemma main
 
 
 -- created on 2026-10-24
+-- updated on 2026-11-29

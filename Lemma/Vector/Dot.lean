@@ -1,4 +1,3 @@
-import Instance.Data.Vector.Basic.Dot
 import Lemma.Vector.Dot.eq.SumMul
 open Nat Vector
 
@@ -13,5 +12,19 @@ private lemma Comm
 -- proof
   rw [Dot.eq.SumMul, Dot.eq.SumMul, Mul.comm]
 
+/-- The function view of `Comm`: the dot product is commutative. -/
+@[path]
+private lemma Fun_Comm
+  [CommMagma α] [AddCommMonoid α]
+-- given
+  (a b : Fin n → α) :
+-- imply
+  a ⬝ᵥ b = b ⬝ᵥ a := by
+-- proof
+  rw [show (a ⬝ᵥ b) = ∑ i, a[i] * b[i] from rfl]
+  rw [show (b ⬝ᵥ a) = ∑ i, b[i] * a[i] from rfl]
+  exact Finset.sum_congr rfl (fun i _ => mul_comm _ _)
+
 
 -- created on 2026-07-29
+-- updated on 2026-11-30

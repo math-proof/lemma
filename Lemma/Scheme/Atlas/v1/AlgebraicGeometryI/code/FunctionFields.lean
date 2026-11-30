@@ -1,14 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.FunctionFields
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.FunctionFields
 open Module Ideal
+public section
 
 
 /--
 [morphismDegree_eq_finrank](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FunctionFields.lean)
 -/
 @[path]
-lemma morphismDegree_eq_finrank
+private lemma main
   {B A : Type*}
   [CommRing B]
   [IsDomain B]
@@ -19,9 +21,7 @@ lemma morphismDegree_eq_finrank
   morphismDegree B A = finrank B A :=
 -- proof
   Algebra.IsAlgebraic.finrank_of_isFractionRing B (FractionRing B) A (FractionRing A)
-end FiberBound
-section Ramification
-end Ramification
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

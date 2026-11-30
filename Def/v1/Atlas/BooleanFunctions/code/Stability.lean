@@ -14,7 +14,7 @@ set_option maxHeartbeats 1600000
 open Finset BigOperators Real
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Stability.lean -/
 /-

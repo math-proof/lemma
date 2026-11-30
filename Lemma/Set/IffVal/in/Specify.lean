@@ -7,7 +7,7 @@ public section
 
 
 /--
-[SetTheory.Set.specification_axiom'](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
+[Chapter3.SetTheory.Set.specification_axiom'](https://github.com/teorth/analysis/blob/main/Analysis/Section_3_1.lean)
 -/
 @[path]
 private lemma main
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   x.val ∈ A.specify P ↔ P x :=
 -- proof
-  (SetTheory.specification_axiom A P).2 x
+  (Chapter3.SetTheory.specification_axiom A P).2 x
 
 
 -- created on 2026-10-22

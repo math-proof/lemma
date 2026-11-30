@@ -3,15 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.Building.AptIsCoxeterProof
 open ChamberComplex AptIsCoxeterProof
-
-
 public section
+
 
 /--
 [PreApartmentData.toApartmentSystem_apartments](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/AptIsCoxeterProof.lean)
 -/
 @[path]
-private lemma toApartmentSystem_apartments_eq
+private lemma main
   [DecidableEq V]
   {K : ChamberComplex V}
   {pre : PreApartmentData K}
@@ -26,3 +25,4 @@ private lemma toApartmentSystem_apartments_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-11-30

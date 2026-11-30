@@ -1,7 +1,8 @@
+import Instance.Data.Fin.Fun
 import Lemma.List.EqGet__1
 import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.ProdCons.eq.Mul_Prod
-open Vector
+open List Vector
 
 
 /--
@@ -27,6 +28,24 @@ private lemma main
     rw [ProdCons.eq.Mul_Prod, GetMul.eq.MulGetS, ih]
     congr 1
 
+@[path, Fun, val]
+private lemma Fun
+  [Mul α] [One α]
+-- given
+  (x : Fin m → Fin n → α)
+  (i : Fin n) :
+-- imply
+  x.prodFin[i] = (fun j => x[j][i]).prodFin := by
+-- proof
+  induction m with
+  | zero =>
+    simp [Function.prodFin]
+  | succ m ih =>
+    have htail := ih (fun k => x[k.succ])
+    simp only [Function.prodFin, getElem_fin_fin_apply] at htail
+    simp only [Function.prodFin, List.ofFn_succ, List.prod_cons, getElem_fin_fin_apply, Pi.mul_apply]
+    rw [htail]
+
 
 -- created on 2026-09-06
--- updated on 2026-11-20
+-- updated on 2026-11-30
