@@ -1,6 +1,10 @@
 import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
 import Syntax.Order.Max
-import Lemma.Finset.Max.eq.SupUniv
+import Def.Function.Type
+import Def.Algebra.BigOperators.Reduced
+import Instance.Algebra.BigOperators.Reduced.Part3
+import Instance.Analysis.SpecialFunctions.Exponential
+import Mathlib.Data.Matrix.Basic
 import Lemma.Fin.IteSnoc.eq.Ite.of.Le
 import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Finset.SupUniv.eq.SupUnivSupUnivSnoc
@@ -39,7 +43,7 @@ private lemma main
 -- imply
   let x' : ℕ → Y → ℝ :=
     fun t a => max[«\sf{y}» : Fin t → Y] s t (fun i => if h : i < t then «\sf{y}» ⟨i, h⟩ else a);
-  (∀ t, x'[t + 1] = e (t + 1) + (G + x'[t]).max) ∧
+  (∀ t, x'[t + 1] = e (t + 1) + Function.max (Matrix.transpose (G + x'[t]))) ∧
     max[«\sf{y}» : Fin n → Y] (ℙ[π](x[:n] = «\sf{x}»[:n] ∧ y[:n] = «\sf{y}») : ℝ) =
       x'[n - 1].max.exp := by
 -- proof
@@ -115,7 +119,9 @@ private lemma main
   refine ⟨fun t => ?_, ?_⟩
   ·
     funext a
-    show x'[t + 1] a = e (t + 1) a + Finset.univ.sup' Finset.univ_nonempty (fun b => G a b + x'[t] b)
+    change x'[t + 1] a = e (t + 1) a +
+      (Function.max fun b : Y => fun c : Y => G c b + x'[t] b) a
+    rw [Function.max, Finset.sup'_apply]
     rw [h₅, SupUniv.eq.SupUnivSupUnivSnoc]
     simp only [hstep, SupAdd.eq.AddSup]
     rw [add_comm]
@@ -136,7 +142,7 @@ private lemma main
       rw [Nat.add_sub_cancel, hPdef]
       exact congrArg (fun w => (ℙ[π](x[:(m + 1 : ℕ)] = «\sf{x}»[:(m + 1 : ℕ)] ∧ y[:(m + 1 : ℕ)] = w) : ℝ)) (pad (m + 1) (Classical.arbitrary Y) «\sf{y}»).symm
     simp only [e, Nat.add_sub_cancel]
-    rw [SupUniv.eq.SupUnivSupUnivSnoc, Max.eq.SupUniv,
+    rw [SupUniv.eq.SupUnivSupUnivSnoc, Function.max,
       Finset.apply_sup'_eq_sup'_comp _ Real.exp (fun u v => Real.exp_monotone.map_sup u v)]
     refine Finset.sup'_congr _ rfl fun b _ => ?_
     rw [Function.comp_apply]
@@ -148,4 +154,4 @@ private lemma main
 
 
 -- created on 2020-12-20
--- updated on 2026-11-23
+-- updated on 2026-11-30

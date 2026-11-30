@@ -1,14 +1,17 @@
 import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
 import Lemma.Random.Sum.eq.Prob
-import Lemma.Real.Sum.eq.Sum
+import Def.Function.Type
+import Def.Algebra.BigOperators.Reduced
+import Mathlib.Data.Matrix.Basic
 import Lemma.Fin.IteSnoc.eq.Ite.of.Le
 import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Fin.Sum.eq.SumSumSnoc
 import Lemma.Random.All_Imp_Eq.of.IsHiddenMarkovFac
 import Lemma.Random.IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr
 import Instance.Algebra.BigOperators.Reduced
-import Instance.Algebra.BigOperators.Reduced.Part2
 import Instance.Algebra.BigOperators.Reduced.Part3
+import Instance.Analysis.SpecialFunctions.Exponential
+import Instance.Data.Fin.Exp
 import Initialize.Tactic.Attr.Basic
 import Instance.Data.Nat.Fun
 open MeasureTheory Measure Random ENNReal.ToRealCoe Fin IsDiscreteHMM Fun
@@ -48,7 +51,7 @@ private lemma main
   have : SinglePSpace π ((y)[:n], (x)[:n]) := PSpace_Joint.comm (π := π) (x := (x)[:n]) (y := (y)[:n]) inferInstance
   let z : ℕ → Y → ℝ := fun t a => ∑ ys : Fin t → Y, (s t (fun i => if h : i < t then ys ⟨i, h⟩ else a)).exp;
   let x' : ℕ → Y → ℝ := (z).log;
-  (∀ t, t + 1 < n → x' (t + 1) = (G + x' (t)).exp.sum.log + e (t + 1)) ∧
+  (∀ t, t + 1 < n → x' (t + 1) = (Function.sum (Matrix.transpose (G + x' (t)).exp)).log + e (t + 1)) ∧
     ∀ («\sf{y}» : ℕ → Y), -(ℙ[π](y[:n] = «\sf{y}»[:n] | x[:n] = «\sf{x}»[:n]) : ℝ).log = (x' (n - 1)).exp.sum.log - s (n - 1) «\sf{y}» := by
 -- proof
   intro hYX z x'
@@ -147,11 +150,13 @@ private lemma main
     have ht : t < m := by omega
     funext a
     have : Nonempty Y := ⟨a⟩
-    show x' (t + 1) a = Real.log ((G + x' (t)).exp.sum a) + e (t + 1) a
-    have hs : (G + x' (t)).exp.sum a = ∑ b, z (t) b * (ℙ[π]((y (t + 1)) = a | (y (t)) = b) : ℝ) :=
-      Finset.sum_congr rfl fun b _ => by
-        show Real.exp (G a b + x' (t) b) = _
-        rw [add_comm (G a b), Real.exp_add, hx' t b, h₄' t a b, Real.exp_log (hzpos t ht.le b), Real.exp_log (hT' t ht a b)]
+    show x' (t + 1) a = Real.log ((Function.sum (Matrix.transpose (G + x' (t)).exp)) a) + e (t + 1) a
+    have hs : (Function.sum (Matrix.transpose (G + x' (t)).exp)) a = ∑ b, z (t) b * (ℙ[π]((y (t + 1)) = a | (y (t)) = b) : ℝ) := by
+      change (Function.sum (fun b : Y => fun a : Y => Real.exp (G a b + x' t b))) a = _
+      rw [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply]
+      refine Finset.sum_congr rfl fun b _ => ?_
+      show Real.exp (G a b + x' (t) b) = _
+      rw [add_comm (G a b), Real.exp_add, hx' t b, h₄' t a b, Real.exp_log (hzpos t ht.le b), Real.exp_log (hT' t ht a b)]
     rw [hx' (t + 1) a, hrec t ht a, Real.log_mul (Finset.sum_pos (fun b _ => mul_pos (hzpos t ht.le b) (hT' t ht a b)) Finset.univ_nonempty).ne' (hE' (t + 1) ht a).ne', hs, h₃']
   ·
     have : Nonempty Y := ⟨«\sf{y}» 0⟩
@@ -165,12 +170,14 @@ private lemma main
       rw [hPdef]
       exact congrArg (fun w => (ℙ[π](x[:m + 1] = «\sf{x}»[:m + 1] ∧ y[:m + 1] = w) : ℝ)) (pad (m + 1) («\sf{y}» 0) ys').symm
     have hD : ∑ ys' : Fin (m + 1) → Y, P m (fun i => if h : i < m + 1 then ys' ⟨i, h⟩ else «\sf{y}» 0) = (x' (m)).exp.sum := by
-      rw [Real.Sum.eq.Sum, Sum.eq.SumSumSnoc]
+      rw [Function.sum, finsum_eq_sum_of_fintype, Sum.eq.SumSumSnoc]
       refine Finset.sum_congr rfl fun b _ => ?_
       show _ = Real.exp (x' (m) b)
       rw [hx' m b, Real.exp_log (hzpos m le_rfl b), hz m le_rfl]
       exact Finset.sum_congr rfl fun ys0 _ => hpre m _ _ fun i hi => IteSnoc.eq.Ite.of.Le hi ys0 b («\sf{y}» 0)
-    have hDpos : 0 < (x' (m)).exp.sum := Finset.sum_pos (fun b _ => Real.exp_pos _) Finset.univ_nonempty
+    have hDpos : 0 < (x' (m)).exp.sum := by
+      rw [Function.sum, finsum_eq_sum_of_fintype]
+      apply Finset.sum_pos (fun b _ => Real.exp_pos _) Finset.univ_nonempty
     -- Bayes: ℙ(y | x) = ℙ(x ∧ y) / ℙ(x), with ℙ(x) = ∑ over the finite label space (total probability)
     have hrefXY : ReferenceMeasure.measure (α := (Fin (m + 1) → X) × (Fin (m + 1) → Y)) = Measure.count :=
       CountableMeasure.measure_eq_count
@@ -206,4 +213,4 @@ private lemma main
 
 
 -- created on 2026-10-22
--- updated on 2026-11-23
+-- updated on 2026-11-30

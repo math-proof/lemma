@@ -19,6 +19,6 @@ public section
 
 
 @[simp] theorem Function.max_apply {α β : Type*} [Fintype β] [Nonempty β] (v : α → β → ℝ) (a : α) :
-    v.max a = (v a).max := rfl
+    v.max' a = (v a).max' := rfl
 
 

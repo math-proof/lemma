@@ -25,6 +25,25 @@ private lemma main
   .
     apply GetFlatten.eq.Get.of.Eq_AddMul h
 
+/-- The function view of `Any_And_EqGetFlatten`: every flattened entry is a matrix entry. -/
+@[path, Fun, val]
+private lemma Fun
+-- given
+  (h : t < m * n)
+  (v : Fin m → Fin n → α) :
+-- imply
+  ∃ (i : Fin m) (j : Fin n), t = i * n + j ∧ v.flatten[t] = v[i][j] := by
+-- proof
+  let ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul h
+  refine ⟨q, r, hqr, ?_⟩
+  subst hqr
+  have h1 : (⟨↑q * n + ↑r, by grind⟩ : Fin (m * n)) = finProdFinEquiv (q, r) := by
+    apply Fin.ext
+    show ↑q * n + ↑r = ↑r + n * ↑q
+    rw [Nat.mul_comm ↑q n, Nat.add_comm]
+  rw [getElem_fin_apply, h1]
+  simp [Function.flatten]
+
 
 -- created on 2025-11-02
--- updated on 2026-11-20
+-- updated on 2026-11-30

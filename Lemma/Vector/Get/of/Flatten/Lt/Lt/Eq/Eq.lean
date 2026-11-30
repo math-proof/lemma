@@ -26,5 +26,26 @@ private lemma main
   simp [List.Vector.get]
   simp [Val.of.SEq h]
 
+/-- The function view of `Get`: entries of flattened functions that are equal agree pointwise. -/
+@[path]
+private lemma Fun
+  {X : Fin m → Fin n → α}
+  {X' : Fin m' → Fin n' → α}
+-- given
+  (h_n : n' = n)
+  (h_m : m' = m)
+  (i : Fin m')
+  (j : Fin n')
+  (h : X'.flatten ≃ X.flatten) :
+-- imply
+  X'[i][j] = X[Fin.cast h_m i][Fin.cast h_n j] := by
+-- proof
+  subst h_n
+  subst h_m
+  obtain ⟨_, h_heq⟩ := h
+  have h_eq : X'.flatten = X.flatten := eq_of_heq h_heq
+  simpa [Function.flatten] using congrFun h_eq (finProdFinEquiv (i, j))
+
 
 -- created on 2025-07-09
+-- updated on 2026-11-30

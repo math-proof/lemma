@@ -9,9 +9,10 @@ private lemma main
 -- given
   (v : α → ℝ) :
 -- imply
-  v.max = Finset.univ.sup' Finset.univ_nonempty v := by
+  v.max' = Finset.univ.sup' Finset.univ_nonempty v := by
 -- proof
   exact rfl
 
 
 -- created on 2026-10-07
+-- updated on 2026-11-30

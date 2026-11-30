@@ -21,7 +21,7 @@ theorem ReducedArgMax.le_of_forall_le {α : Type*} [LinearOrder α] [Fintype α]
   Finset.min'_le _ _ (by simp only [Finset.mem_filter, Finset.mem_univ, true_and]; exact hi)
 
 theorem ReducedArgMax.eq_max {α : Type*} [LinearOrder α] [Fintype α] [Nonempty α]
-    (v : α → ℝ) : v (ReducedArgMax v) = Function.max v := by
+    (v : α → ℝ) : v (ReducedArgMax v) = Function.max' v := by
   show v (ReducedArgMax v) = Finset.univ.sup' Finset.univ_nonempty v
   refine le_antisymm ?_ ?_
   · exact Finset.le_sup' v (Finset.mem_univ _)
@@ -33,15 +33,15 @@ theorem ReducedArgMax.append_eq_ite {m n : ℕ} [NeZero m] [NeZero n]
     {x : Fin m → ℝ}
     {y : Fin n → ℝ} :
     ReducedArgMax (Fin.append x y) =
-      if Function.max y > Function.max x then Fin.natAdd m (ReducedArgMax y)
+      if Function.max' y > Function.max' x then Fin.natAdd m (ReducedArgMax y)
       else Fin.castAdd n (ReducedArgMax x) := by
-  have hx_le : ∀ i, x i ≤ Function.max x :=
+  have hx_le : ∀ i, x i ≤ Function.max' x :=
     fun i => Finset.le_sup' x (Finset.mem_univ i)
-  have hy_le : ∀ j, y j ≤ Function.max y :=
+  have hy_le : ∀ j, y j ≤ Function.max' y :=
     fun j => Finset.le_sup' y (Finset.mem_univ j)
-  have hrx_eq : x (ReducedArgMax x) = Function.max x := ReducedArgMax.eq_max x
-  have hry_eq : y (ReducedArgMax y) = Function.max y := ReducedArgMax.eq_max y
-  if hgt : Function.max y > Function.max x then
+  have hrx_eq : x (ReducedArgMax x) = Function.max' x := ReducedArgMax.eq_max x
+  have hry_eq : y (ReducedArgMax y) = Function.max' y := ReducedArgMax.eq_max y
+  if hgt : Function.max' y > Function.max' x then
     have hry_le : ∀ j, y j ≤ y (ReducedArgMax y) := fun j => by rw [hry_eq]; exact hy_le j
     have hc_val : (Fin.append x y) (Fin.natAdd m (ReducedArgMax y)) = y (ReducedArgMax y) := by
       simp only [Fin.append_right]
@@ -86,7 +86,7 @@ theorem ReducedArgMax.append_eq_ite {m n : ℕ} [NeZero m] [NeZero n]
     · exact ReducedArgMax.le_of_forall_le _ hc_max'
     · exact hc_first _ (ReducedArgMax.le _)
   else
-    have hle : Function.max y ≤ Function.max x := not_lt.mp hgt
+    have hle : Function.max' y ≤ Function.max' x := not_lt.mp hgt
     have hrx_le : ∀ i, x i ≤ x (ReducedArgMax x) := fun i => by rw [hrx_eq]; exact hx_le i
     have hry_le : ∀ j, y j ≤ y (ReducedArgMax y) := fun j => by rw [hry_eq]; exact hy_le j
     have hc_val : (Fin.append x y) (Fin.castAdd n (ReducedArgMax x)) = x (ReducedArgMax x) := by
