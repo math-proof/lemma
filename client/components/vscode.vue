@@ -57,8 +57,8 @@
               Sync Changes {{ status.ahead }} <span class="sync-arrow">↑</span>
             </button>
           </div>
-          <div v-else class="commit-row">
-            <button class="commit-btn" @click="doCommit()">✓ Commit</button>
+          <div v-else class="commit-row" :class="{ 'row-disabled': !hasChanges }">
+            <button class="commit-btn" :disabled="!hasChanges" @click="doCommit()">✓ Commit</button>
             <div class="commit-dropdown">
               <button class="commit-more" :class="{ open: menuOpen }" @click.stop="menuOpen = !menuOpen" title="More Actions">⌄</button>
               <div v-if="menuOpen" class="commit-menu" @click.stop>
@@ -1504,6 +1504,10 @@ const {
   overflow: hidden;
 }
 .commit-row:hover { background: #1177bb; border-color: #1177bb; }
+/* Nothing to commit: VSCode dims the whole bar (button + chevron) to 40%. */
+.commit-row.row-disabled { opacity: 0.4; pointer-events: none; }
+.commit-row.row-disabled .commit-btn,
+.commit-row.row-disabled .commit-more { cursor: default; }
 .commit-btn {
   flex: 1;
   background: transparent;
