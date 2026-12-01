@@ -1,0 +1,326 @@
+/**
+ * Git status + diff backend for the `/lean/vscode` Vue page (VSCode-like).
+ *
+ * Everything here shells out to the system `git` in REPO_ROOT — no extra deps:
+ *   - `git status --porcelain=v2 --branch`  → structured staged / unstaged / untracked
+ *   - `git diff [--cached] -- <path>`        → unified diff text
+ *   - `git diff --no-index -- /dev/null <p>` → untracked file shown as all-added
+ *
+ * The diff is parsed into side-by-side rows (left = old, right = new) so the
+ * Vue page can render a two-pane diff without pulling in a diff library.
+ */
+import { spawn } from 'node:child_process';
+import path from 'node:path';
+import { writeFile as fsWriteFile, mkdir } from 'node:fs/promises';
+import { REPO_ROOT } from './lean/modulePath.mjs';
+
+const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat' };
+
+function runGit(args) {
+  return new Promise((resolve) => {
+    const p = spawn('git', args, { cwd: REPO_ROOT, env: GIT_ENV });
+    let stdout = '';
+    let stderr = '';
+    p.stdout.on('data', (d) => { stdout += d.toString(); });
+    p.stderr.on('data', (d) => { stderr += d.toString(); });
+    p.on('close', (code) => resolve({ code: code ?? -1, stdout, stderr }));
+  });
+}
+
+/** Reject anything escaping REPO_ROOT (`..`, absolute paths, symlink tricks). */
+function safeRelPath(p) {
+  if (typeof p !== 'string' || p === '') return '';
+  const decoded = p.startsWith('/') ? p : path.normalize(p);
+  if (path.isAbsolute(decoded)) return '';
+  if (decoded.startsWith('..') || decoded.includes('/../') || decoded.endsWith('/..')) return '';
+  return decoded.replace(/^\.\//, '');
+}
+
+const STATUS_LABEL = {
+  M: 'modified', A: 'added', D: 'deleted', R: 'renamed',
+  C: 'copied', T: 'type-changed', U: 'unmerged',
+};
+
+function fileEntry(path, x, y, renameFrom) {
+  const staged = x !== '.' && x !== '?';
+  const unstaged = y !== '.';
+  const primary = staged ? x : y;
+  return {
+    path,
+    x: x === '.' ? '' : x,
+    y: y === '.' ? '' : y,
+    status: `${x}${y}`,
+    label: STATUS_LABEL[primary] || 'modified',
+    staged,
+    unstaged,
+    untracked: false,
+    renameFrom: renameFrom || '',
+  };
+}
+
+/** Parse `git status --porcelain=v2 --branch` into VSCode-like groups. */
+export function parseStatus(text) {
+  const lines = text.split('\n');
+  let branch = '';
+  let upstream = '';
+  let ahead = 0;
+  let behind = 0;
+
+  const staged = [];
+  const changes = [];
+  const untracked = [];
+
+  for (const line of lines) {
+    if (!line) continue;
+    if (line.startsWith('# ')) {
+      const rest = line.slice(2);
+      if (rest.startsWith('branch.head ')) branch = rest.slice('branch.head '.length).trim();
+      else if (rest.startsWith('branch.upstream ')) upstream = rest.slice('branch.upstream '.length).trim();
+      else if (rest.startsWith('branch.ab ')) {
+        const m = rest.match(/\+(\d+)\s+-(\d+)/);
+        if (m) { ahead = Number(m[1]); behind = Number(m[2]); }
+      }
+      continue;
+    }
+    const kind = line[0];
+    if (kind === '?') {
+      const p = line.slice(2);
+      const entry = { path: p, x: '', y: '', status: '??', label: 'untracked', staged: false, unstaged: true, untracked: true, renameFrom: '' };
+      // VSCode lists untracked files in the CHANGES group (green "U"), so they
+      // must appear in `changes` too — not only in the separate `untracked` array.
+      untracked.push(entry);
+      changes.push(entry);
+      continue;
+    }
+    if (kind !== '1' && kind !== 'u') continue;
+
+    // Fields: 1 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <path>   (or u has more mode fields)
+    // The path is the last field; for renames it is "<orig>\t<new>".
+    const sp = line.split(' ');
+    const xy = sp[1] || '';
+    const x = xy[0] || '.';
+    const y = xy[1] || '.';
+    const rawPath = sp.slice(kind === 'u' ? 10 : 8).join(' ');
+    let renameFrom = '';
+    let filePath = rawPath;
+    if (rawPath.includes('\t')) {
+      const [orig, neu] = rawPath.split('\t');
+      renameFrom = orig;
+      filePath = neu;
+    }
+    const entry = fileEntry(filePath, x, y, renameFrom);
+    if (entry.staged) staged.push(entry);
+    if (entry.unstaged || entry.untracked) changes.push(entry);
+  }
+
+  return { branch, upstream, ahead, behind, staged, changes, untracked };
+}
+
+export async function getGitStatus() {
+  const { code, stdout, stderr } = await runGit(['status', '--porcelain=v2', '--branch', '--untracked-files=all']);
+  if (code !== 0) {
+    return { ok: false, error: stderr || `git status failed (code ${code})` };
+  }
+  return { ok: true, ...parseStatus(stdout) };
+}
+
+/**
+ * Parse a unified diff into side-by-side rows.
+ * Each row: { left: {no, text} | null, right: {no, text} | null, kind }
+ *   kind: 'context' | 'add' | 'del' | 'mod' (paired old↔new on one row).
+ */
+export function parseDiffRows(raw) {
+  const rows = [];
+  let oldPath = '';
+  let newPath = '';
+  let binary = false;
+
+  // Buffer a run of deletes/adds so we can pair them on one row (side-by-side),
+  // then flush when we hit a context line or a hunk boundary.
+  let del = [];
+  let add = [];
+  let oldNo = 0;
+  let newNo = 0;
+
+  const flush = () => {
+    const n = Math.min(del.length, add.length);
+    for (let i = 0; i < n; i++) {
+      rows.push({ left: del[i], right: add[i], kind: 'mod' });
+    }
+    for (let i = n; i < del.length; i++) rows.push({ left: del[i], right: null, kind: 'del' });
+    for (let i = n; i < add.length; i++) rows.push({ left: null, right: add[i], kind: 'add' });
+    del = [];
+    add = [];
+  };
+
+  for (const line of raw.split('\n')) {
+    if (line.startsWith('diff --git ')) { flush(); continue; }
+    if (line.startsWith('--- ')) { oldPath = line.slice(4); continue; }
+    if (line.startsWith('+++ ')) { newPath = line.slice(4); continue; }
+    if (line.startsWith('Binary files ')) { binary = true; continue; }
+    if (line.startsWith('\\')) continue; // "\ No newline at end of file"
+    const m = line.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@/);
+    if (m) {
+      flush();
+      oldNo = Number(m[1]);
+      newNo = Number(m[3]);
+      continue;
+    }
+    if (binary) continue;
+    const c = line[0];
+    if (c === '-') { del.push({ no: oldNo++, text: line.slice(1) }); }
+    else if (c === '+') { add.push({ no: newNo++, text: line.slice(1) }); }
+    else if (c === ' ') {
+      flush();
+      rows.push({ left: { no: oldNo++, text: line.slice(1) }, right: { no: newNo++, text: line.slice(1) }, kind: 'context' });
+    }
+  }
+  flush();
+
+  // Normalize paths: drop "a/" / "b/" prefixes and "/dev/null".
+  const norm = (s) => s === '/dev/null' ? '' : s.replace(/^[ab]\//, '');
+  return { oldPath: norm(oldPath), newPath: norm(newPath), rows, binary };
+}
+
+/** Diff one file. staged=true → index vs HEAD; false → worktree vs index. */
+export async function getGitDiff(relPath, staged = false) {
+  const p = safeRelPath(relPath);
+  if (!p) return { ok: false, error: 'invalid path' };
+
+  // Untracked files have no index entry → show the whole file as added.
+  const stat = await getGitStatus();
+  const isUntracked = stat.ok && stat.untracked.some((f) => f.path === p);
+
+  let raw = '';
+  if (isUntracked && !staged) {
+    const r = await runGit(['diff', '--no-index', '--', '/dev/null', p]);
+    raw = r.stdout; // exit code 1 is normal for --no-index
+  } else {
+    // --unified=999999 includes ALL unchanged lines (leading, inter-hunk, and
+    // trailing) so the frontend can collapse them into "N hidden lines" folds
+    // (VSCode-style). The default -U3 only keeps 3 lines of context, which
+    // silently drops line 1 and everything beyond the first/last change.
+    // --inter-hunk-context guarantees adjacent hunks merge into one stream.
+    const args = staged
+      ? ['diff', '--cached', '--unified=999999', '--inter-hunk-context=999999', '--', p]
+      : ['diff', '--unified=999999', '--inter-hunk-context=999999', '--', p];
+    const r = await runGit(args);
+    raw = r.stdout;
+    if (!raw && r.stderr) return { ok: false, error: r.stderr };
+  }
+
+  const parsed = parseDiffRows(raw);
+  return { ok: true, path: p, staged, raw, ...parsed };
+}
+
+/* ------------------------------------------------------------------ *
+ * Write actions (mirror VSCode's Source Control panel).
+ * All paths go through safeRelPath(); args are passed as an array to
+ * spawn(), so there is no shell-injection surface.
+ * ------------------------------------------------------------------ */
+
+function okOr(r, label) {
+  return r.code === 0
+    ? { ok: true }
+    : { ok: false, error: (r.stderr || r.stdout || `${label} failed`).trim() || `${label} failed (code ${r.code})` };
+}
+
+/**
+ * Write `content` to a worktree file (used by the editable right side of the
+ * diff editor, VSCode-style). Path is validated against REPO_ROOT; parent
+ * directories are created as needed. Returns { ok } / { ok:false, error }.
+ */
+export async function writeFileContent(relPath, content) {
+  const p = safeRelPath(relPath);
+  if (!p) return { ok: false, error: 'invalid path' };
+  const abs = path.resolve(REPO_ROOT, p);
+  // defense in depth: ensure the resolved path stays inside REPO_ROOT
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
+    return { ok: false, error: 'invalid path' };
+  }
+  try {
+    await mkdir(path.dirname(abs), { recursive: true });
+    await fsWriteFile(abs, String(content ?? ''), 'utf8');
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/** Stage a single file (worktree → index). Works for modified and untracked. */
+export async function stageFile(relPath) {
+  const p = safeRelPath(relPath);
+  if (!p) return { ok: false, error: 'invalid path' };
+  return okOr(await runGit(['add', '--', p]), 'git add');
+}
+
+/** Unstage a single file (index → HEAD), keeping worktree changes. */
+export async function unstageFile(relPath) {
+  const p = safeRelPath(relPath);
+  if (!p) return { ok: false, error: 'invalid path' };
+  return okOr(await runGit(['restore', '--staged', '--', p]), 'git restore --staged');
+}
+
+/** Stage every worktree change + untracked file (git add -A). */
+export async function stageAll() {
+  return okOr(await runGit(['add', '-A']), 'git add -A');
+}
+
+/** Unstage everything (mixed reset), keeping the worktree intact. */
+export async function unstageAll() {
+  return okOr(await runGit(['reset']), 'git reset');
+}
+
+/**
+ * Discard unstaged changes for one file.
+ *   - untracked  → `git clean -fd -- <path>` (delete it)
+ *   - tracked    → restore the worktree from HEAD (index left untouched)
+ */
+export async function discardFile(relPath) {
+  const p = safeRelPath(relPath);
+  if (!p) return { ok: false, error: 'invalid path' };
+  const stat = await getGitStatus();
+  const isUntracked = stat.ok && stat.untracked.some((f) => f.path === p);
+  const r = isUntracked
+    ? await runGit(['clean', '-fd', '--', p])
+    : await runGit(['restore', '--source=HEAD', '--worktree', '--', p]);
+  return okOr(r, 'discard');
+}
+
+/** Discard ALL unstaged changes (restore tracked from HEAD + clean untracked). */
+export async function discardAll() {
+  const r1 = await runGit(['restore', '--source=HEAD', '--worktree', ':/']);
+  if (r1.code !== 0) return okOr(r1, 'git restore');
+  const r2 = await runGit(['clean', '-fd']);
+  return okOr(r2, 'git clean');
+}
+
+/**
+ * Commit the currently-staged changes with `message`.
+ * Returns { ok, branch, commit } on success. An empty message or "nothing
+ * staged" is reported as an error rather than silently creating a commit.
+ */
+export async function commit(message, amend = false) {
+  const msg = String(message ?? '').trim();
+  if (!msg) return { ok: false, error: 'commit message is empty' };
+  const args = amend ? ['commit', '--amend', '-m', msg] : ['commit', '-m', msg];
+  const r = await runGit(args);
+  if (r.code !== 0) {
+    const both = (r.stdout + r.stderr).toLowerCase();
+    if (/nothing (added )?to commit|no changes added|nothing to commit/i.test(both)) {
+      return { ok: false, error: 'nothing staged to commit' };
+    }
+    return { ok: false, error: (r.stderr || r.stdout || `commit failed (code ${r.code})`).trim() };
+  }
+  const m = r.stdout.match(/\[([^\]]+?)\s+([0-9a-f]{7,})\]/);
+  return { ok: true, branch: m?.[1] || '', commit: m?.[2] || '' };
+}
+
+/** Push the current branch to its upstream remote (`git push`). */
+export async function push() {
+  const r = await runGit(['push']);
+  if (r.code !== 0) {
+    return { ok: false, error: (r.stderr || r.stdout || `push failed (code ${r.code})`).trim() };
+  }
+  return { ok: true };
+}

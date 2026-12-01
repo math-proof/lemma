@@ -5,7 +5,7 @@
 # corresponding .lean sources no longer exist, leftover *.echo.lean files,
 # and empty directories.
 #
-# Sourced by sh/run.sh after a run. Section runs skip the repo-wide .lake
+# When sourced after a section run, skip the repo-wide .lake
 # sweep and empty-dir cleanup: remove_invalid_* strips at the first dot, so
 # Lemma/test.Nat.0.olean is treated as Lemma/test.lean and would be deleted
 # (or would delete another run's in-progress test artifacts).

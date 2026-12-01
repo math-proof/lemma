@@ -4,8 +4,7 @@
 #
 # Setup for Linux/WSL: Lean toolchain (manual tarball), lean-toolchain, mathlib
 # tag, lake-manifest sync, packages, clean, cache, build.
-# Note: this script intentionally does NOT call sh/run.sh
-# (setup sets up/builds; leave run to the user).
+# After setup, run `node scripts/run.mjs` separately to refresh lemma metadata.
 
 set -euo pipefail
 

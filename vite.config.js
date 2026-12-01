@@ -13,8 +13,8 @@ export default defineConfig({
 		cssCodeSplit: false,
 		rollupOptions: {
 			input: {
-				vuePages: path.join(root, "js/vuePages.js"),
-				codemirrorBoot: path.join(root, "js/codemirrorBoot.js"),
+				vuePages: path.join(root, "client/js/vuePages.js"),
+				codemirrorBoot: path.join(root, "client/js/codemirrorBoot.js"),
 			},
 			output: {
 				format: "es",

@@ -9,7 +9,7 @@ for d in "$HOME"/.local/node-v*/bin; do
   fi
 done
 
-# Optional MySQL (see mjs/lean/fetchLemmaMysql.mjs, mjs/app.mjs):
+# Optional MySQL (see server/lean/fetchLemmaMysql.mjs, server/app.mjs):
 
 # Multi-processing: default 4 workers; set LEAN_NUM_THREADS=max, 4, 1, etc.
 # One stuck request blocks one worker; others keep serving. Change count: pm2 delete lemma; ./sh/start.sh
@@ -43,7 +43,7 @@ fi
 if run_pm2 describe lemma &>/dev/null; then
   run_pm2 restart lemma
 else
-  run_pm2 start mjs/app.mjs --name lemma -i "$PM2_INSTANCES"
+  run_pm2 start server/app.mjs --name lemma -i "$PM2_INSTANCES"
 fi
 run_pm2 save
 

@@ -1,11 +1,12 @@
 import Lemma.Vector.GetDiv.eq.DivGetS
+import Instance.Data.Fin.Arithmetic
 open Vector
 
 
 /--
 attribute generated:
 - [path](?lemma=Vector.Div.eq.DivDivS.of.Ne_0)
-- [comm](?lemma=Vector.Div.eq.DivDivS.of.Ne_0)
+- [comm](?lemma=Vector.DivDivS.eq.Div.of.Ne_0)
 -/
 @[path, comm]
 private lemma main
@@ -21,6 +22,20 @@ private lemma main
   simp only [HDiv.hDiv, Div.div, List.Vector.get_map₂, List.Vector.get_map]
   apply (div_div_div_cancel_right₀ h _ _).symm
 
+@[path, comm]
+private lemma Fun
+  [CommGroupWithZero α]
+  {a : α}
+-- given
+  (h : a ≠ 0)
+  (x y : Fin n → α) :
+-- imply
+  x / y = x / a / (y / a) := by
+-- proof
+  ext i
+  simp only [HDiv.hDiv, Div.div]
+  apply (div_div_div_cancel_right₀ h _ _).symm
+
 
 -- created on 2025-12-17
--- updated on 2026-11-20
+-- updated on 2026-12-01

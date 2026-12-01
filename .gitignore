@@ -4,10 +4,10 @@ dist/
 test.*
 *.log
 *.sql
-# Schema DDL is source, not scratch: keep /sql versioned
-!/sql/**/*.sql
+# Schema DDL is source, not scratch: keep /server/sql versioned
+!/server/sql/**/*.sql
 # generated per-section test dumps stay local
-/sql/test*
+/server/sql/test*
 __pycache__
 *.echo.lean
 .vscode/PythonImportHelper-v2-Completion.json

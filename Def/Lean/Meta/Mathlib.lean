@@ -1,4 +1,4 @@
--- LEAN_MATHLIB_JSONL=json/mathlib.jsonl lake env lean Def/Lean/Meta/Mathlib.lean
+-- LEAN_MATHLIB_JSONL=server/json/mathlib.jsonl lake env lean Def/Lean/Meta/Mathlib.lean
 -- stdout receives the same JSONL when LEAN_MATHLIB_JSONL is unset.
 
 module
@@ -31,7 +31,7 @@ def hasStrValLiteral: Expr → Bool
 #eval Meta.MetaM.run' do
   let env ← getEnv
   -- optional strided chunking for parallel runs:
-  -- CHUNK_IDX=i NUM_CHUNKS=n LEAN_MATHLIB_JSONL=json/mathlib.$i.jsonl lake env lean Def/Lean/Meta/Mathlib.lean
+  -- CHUNK_IDX=i NUM_CHUNKS=n LEAN_MATHLIB_JSONL=server/json/mathlib.$i.jsonl lake env lean Def/Lean/Meta/Mathlib.lean
   let chunkIdx := (← IO.getEnv "CHUNK_IDX").map String.toNat! |>.getD 0
   let numChunks := (← IO.getEnv "NUM_CHUNKS").map String.toNat! |>.getD 1
   -- Same idea as `Echo.logInfo`: emit one compressed JSON object and drop it.

@@ -80,7 +80,7 @@ export MYSQL_USER=yourName
 export MYSQL_PWD=yourPassword
 export MYSQL_HOST=yourIPAddress
 
-Credential order matches mjs/run.mjs: optional env user+MYSQL_PWD when
+Credential order matches scripts/echo.mjs: optional env user+MYSQL_PWD when
 MYSQL_HOST is set, then prod/prod, then user/user.
     '''
 
@@ -92,7 +92,7 @@ MYSQL_HOST is set, then prod/prod, then user/user.
             print("Failed creating database: {}".format(err))
 
     def _auth_candidates(self):
-        """(user, password) pairs; same order as ``mjs/run.mjs`` ``connectMysql``."""
+        """(user, password) pairs; same order as ``scripts/echo.mjs`` ``connectMysql``."""
         candidates = []
         host_set = bool((os.environ.get('MYSQL_HOST') or '').strip())
         pwd = os.environ.get('MYSQL_PWD')
@@ -124,7 +124,7 @@ MYSQL_HOST is set, then prod/prod, then user/user.
             'charset': self.charset,
             'port': self.port,
             'auth_plugin': 'mysql_native_password',
-            # Match mjs/lean/fetchLemmaMysql.mjs probe timeout (ms → s for connector).
+            # Match server/lean/fetchLemmaMysql.mjs probe timeout (ms → s for connector).
             'connection_timeout': 3,
         }
 
@@ -177,7 +177,7 @@ MYSQL_HOST is set, then prod/prod, then user/user.
                 f"MySQL connect failed for database {self.database!r} at "
                 f"{self.host}:{self.port} ({detail}). "
                 f"Set MYSQL_HOST/MYSQL_PWD, or ensure prod/prod or user/user works "
-                f"(same fallbacks as mjs/run.mjs)."
+                f"(same fallbacks as scripts/echo.mjs)."
             )
 
         self.execute('SET NAMES utf8mb4')

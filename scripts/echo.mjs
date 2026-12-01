@@ -1,0 +1,119 @@
+#!/usr/bin/env node
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import mysql from 'mysql2/promise';
+import { echo2vueFromSource } from '../server/lean/compiler/index.mjs';
+import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.mjs';
+import { fileExists } from '../server/lean/modulePath.mjs';
+import { replaceLemmaRow } from '../server/lean/replaceLemmaRow.mjs';
+
+async function connectMysql() {
+  const host = (process.env.MYSQL_HOST || '127.0.0.1').trim();
+  const port = Number(process.env.MYSQL_PORT || 3306);
+  const database = 'axiom';
+  const candidates = [];
+  if (process.env.MYSQL_HOST && process.env.MYSQL_PWD != null) {
+    candidates.push({
+      host,
+      port,
+      database,
+      user: process.env.USER || process.env.USERNAME || 'prod',
+      password: process.env.MYSQL_PWD,
+    });
+  }
+  candidates.push({ host, port, database, user: 'prod', password: 'prod' });
+  candidates.push({ host, port, database, user: 'user', password: 'user' });
+  let last = null;
+  for (const cfg of candidates) {
+    try {
+      const conn = await mysql.createConnection({ ...cfg, charset: 'utf8mb4' });
+      return conn;
+    } catch (e) {
+      last = e;
+    }
+  }
+  throw last ?? new Error('mysql connect failed');
+}
+
+export async function echoLeanFile(leanInput) {
+  const { abs, module, theorem } = resolveLeanFile(leanInput);
+  if (!fileExists(abs)) throw new Error(`file not found: ${abs}`);
+  // Logical start of this build; stored as meta.revision so a slower, older
+  // build that acquires the row lock last can detect that it lost the race.
+  const startedAt = Date.now();
+  const source = fs.readFileSync(abs, 'utf8');
+  if (theorem) throw new Error('Echo requires a Lemma/ file');
+  const code = await echo2vueFromSource(source, { leanAbsPath: abs, module, lint: false });
+  const conn = await connectMysql();
+  try {
+    await replaceLemmaRow(conn, module, code, abs, startedAt);
+  } finally {
+    await conn.end();
+  }
+  return { module, abs, code };
+}
+
+async function main() {
+  const args = process.argv.slice(2).filter((a) => a !== '--');
+  if (args.includes('-h') || args.includes('--help')) {
+    console.error('usage: node scripts/echo.mjs <lean-file-or-module>');
+    process.exit(0);
+  }
+  if (args.some(arg => arg.startsWith('-'))) throw new Error('Unknown Echo option');
+
+  const leanInput = args.find((a) => !a.startsWith('-')) || (await promptLeanInput());
+  if (!leanInput) {
+    console.error('usage: node scripts/echo.mjs <lean-file-or-module>');
+    process.exit(2);
+  }
+
+  const { module, abs, code } = await echoLeanFile(leanInput);
+  console.log(abs);
+  // MySQL write is persistence, not success — Lean errors decide the exit status.
+  const errors = Array.isArray(code?.error) ? code.error : [];
+  const isCrlf = (e) => /Carriage return/i.test(String(e?.info ?? ''));
+  const crlf = errors.filter(isCrlf);
+  const real = errors.filter((e) => !isCrlf(e));
+
+  if (crlf.length) {
+    console.error(
+      `(note: ${crlf.length}× "Carriage return is not allowed in Lean" — convert the .lean file to LF)`,
+    );
+  }
+  const isParser = (e) => String(e?.info ?? '').startsWith('internal parser error:');
+  const parser = real.filter(isParser);
+  const leanErr = real.filter((e) => !isParser(e));
+  if (parser.length) {
+    console.error(`\n${parser.length} internal parser error(s):`);
+    for (const err of parser) console.error(err.info);
+  }
+  if (leanErr.length) {
+    console.error(`\n${leanErr.length} Lean error(s):`);
+    for (const err of leanErr) {
+      const loc = err.line != null ? `:${err.line}` : '';
+      const col = err.col != null ? `:${err.col}` : '';
+      const typ = err.type || 'error';
+      console.error(`--- ${typ}${loc}${col} ---`);
+      if (err.code) console.error(err.code);
+      if (err.info) console.error(err.info);
+    }
+  }
+
+  if (errors.length) {
+    console.error(
+      `FAILED: wrote axiom.lemma module=${module} (${errors.length} Lean error(s))`,
+    );
+    process.exitCode = 1;
+  } else {
+    console.log(`OK: replaced axiom.lemma module=${module}`);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main().catch((e) => {
+    console.error(e.message || e);
+    process.exit(1);
+  });
+}
+

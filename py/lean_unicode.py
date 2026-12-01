@@ -6,12 +6,12 @@ char2tex = {}
 
 word2tex = {}
 
-if not os.path.exists('json/abbreviations.json'):
+if not os.path.exists('server/json/abbreviations.json'):
     print(os.popen('bash sh/unicode.sh').read())
 
-with open('json/extra_unicode.json', 'r', encoding='utf8') as f:
+with open('server/json/extra_unicode.json', 'r', encoding='utf8') as f:
     extra_unicode = json.load(f)
-with open('json/abbreviations.json', 'r', encoding='utf8') as f:
+with open('server/json/abbreviations.json', 'r', encoding='utf8') as f:
     abbreviations = json.load(f)
 
 abbreviations |= extra_unicode
@@ -50,7 +50,7 @@ for word, latex in word2tex.items():
 
 [*check_if_table_exists] = MySQL.instance.query('show tables like "unicode"')
 if not check_if_table_exists:
-    MySQL.instance.execute(open('sql/create/unicode.sql', 'r').read())
+    MySQL.instance.execute(open('server/sql/create/unicode.sql', 'r').read())
 
 rowcount = MySQL.instance.load_data('unicode', data)
 print(f'{rowcount} rows loaded into table unicode')
@@ -61,7 +61,7 @@ print(f'{rowcount} rows were updated')
 rowcount = MySQL.instance.execute("update unicode set name = NULL where name like 'null'")
 print(f'{rowcount} rows were updated')
 
-[*data] = MySQL.instance.query(open('sql/select/unicode.sql', 'r').read())
+[*data] = MySQL.instance.query(open('server/sql/select/unicode.sql', 'r').read())
 for row in data:
     print(row, 'is duplicate')
 else:

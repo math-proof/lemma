@@ -3,7 +3,7 @@
 this is designed for `E:\github\py` or `~/github/py` project, ie: you're working under `E:\github\py` or `~/github/py`
 
 ## Lemma rename
-- Rename a py lemma using `sh/rename.sh`.
+- Rename a py lemma using `node scripts/rename.mjs`.
 - Execute `ps1/run.ps1`, fixing errors if necessary. Do not modify the given, imply, or proof body. The result should be like:
 
   proved = 4043

@@ -111,7 +111,7 @@ rules in order:
 FLT extraction (``S_<key>.lean``)
 ---------------------------------
 Sources from ``fermats-last-theorem`` are parsed with the canonical lean.js
-AST parser ``mjs/port_flt_lemma.mjs`` (:func:`parse_flt_solution`) instead
+AST parser ``scripts/port_flt_lemma.mjs`` (:func:`parse_flt_solution`) instead
 of the regex extractors.  Per FLT's ``PROOF-PATH.md``, ``S_<key>.lean``
 proves the ``solution`` theorem and the AST returns its exact
 ``{imports, namespace, theoremName, binders, conclusion, proof,
@@ -129,13 +129,13 @@ cleanup after scaffolding.
 
 Path derivation (two phases)
 ----------------------------
-Lemma naming is intentionally two-phase; both call ``mjs/lemmaPath.mjs``:
+Lemma naming is intentionally two-phase; both call ``server/lemmaPath.mjs``:
 
-1. **Rough** — ``node mjs/lemmaPath.mjs --json`` on a temp file of the
+1. **Rough** — ``node server/lemmaPath.mjs --json`` on a temp file of the
    skeleton source proposes a provisional ``Lemma/…`` path *before* a
    finished proof.  Used when scaffolding (falls back to :func:`key_to_path`
    on failure).
-2. **Finalize** — ``node mjs/lemmaPath.mjs --json --check`` re-checks an existing
+2. **Finalize** — ``node server/lemmaPath.mjs --json --check`` re-checks an existing
    ``Lemma/…`` path against the statement AST.  Used by ``--finalize``.
 
 Usage
@@ -182,8 +182,8 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PORTED_ROOT = ROOT / "Lemma"
 DEFAULT_DATE = date.today().isoformat()
 
-# Path suggester for phase 1 (scaffold) and phase 2 (finalize); naming lives in mjs/.
-SUGGEST_LEMMAPATH = ROOT / "mjs" / "lemmaPath.mjs"
+# Path suggester for phase 1 (scaffold) and phase 2 (finalize); naming lives in server/.
+SUGGEST_LEMMAPATH = ROOT / "server" / "lemmaPath.mjs"
 
 # --- Regex patterns ---------------------------------------------------------
 
@@ -327,7 +327,7 @@ def _run_node_json(script: Path, *args: str, allow_mismatch: bool = False) -> di
 # sources this is the authoritative extractor: regex extraction drops
 # universe-pinned type binders and can reorder binders past their
 # dependencies; the AST returns the exact signature pieces.
-SUGGEST_FLT_PARSE = ROOT / "mjs" / "port_flt_lemma.mjs"
+SUGGEST_FLT_PARSE = ROOT / "scripts" / "port_flt_lemma.mjs"
 
 
 def parse_flt_solution(source: Path) -> dict | None:
@@ -403,7 +403,7 @@ def rough_path_from_source(source: str, ported_root: Path) -> Path | None:
     """Phase 1: lean.js rough path from skeleton source text.
 
     Writes ``source`` to a temp ``.lean`` file, runs
-    ``mjs/lemmaPath.mjs --json``, and maps the suggested path under
+    ``server/lemmaPath.mjs --json``, and maps the suggested path under
     ``ported_root``.  Returns ``None`` on any failure (caller falls back to
     :func:`key_to_path`).
     """
@@ -1418,7 +1418,7 @@ def main() -> int:
         description=(
             "Scaffold port skeletons from any source Lean file "
             "(phase-1 lean.js rough path) and/or finalize paths with "
-            "mjs/lemmaPath.mjs."
+            "server/lemmaPath.mjs."
         ),
     )
     ap.add_argument(
@@ -1443,7 +1443,7 @@ def main() -> int:
     ap.add_argument(
         "--finalize",
         action="store_true",
-        help="Phase 2: check existing .lean paths with mjs/lemmaPath.mjs.",
+        help="Phase 2: check existing .lean paths with server/lemmaPath.mjs.",
     )
     ap.add_argument(
         "--apply-rename",
@@ -1486,7 +1486,7 @@ def _cmd_scaffold(args: argparse.Namespace, ported_root: Path) -> int:
         text = transform_source(text)
 
     # FLT ``S_<key>.lean`` solutions: prefer the canonical lean.js AST
-    # extractor (mjs/port_flt_lemma.mjs) over regexes.  The AST returns the
+    # extractor (scripts/port_flt_lemma.mjs) over regexes.  The AST returns the
     # exact binders / conclusion / proof / proofStyle, avoiding dropped
     # universe-pinned type binders and binder reordering.  Fall back to
     # regex extraction when the parser rejects the file.

@@ -7,7 +7,7 @@ open Vector
 /--
 attribute generated:
 - [path](?lemma=Vector.DivCastS.as.Div.of.Eq)
-- [cast](?lemma=Vector.DivCastS.as.Div.of.Eq)
+- [cast](?lemma=Vector.DivCastS.eq.Cast_Div.of.Eq)
 -/
 @[path, cast]
 private lemma main
@@ -26,6 +26,23 @@ private lemma main
   repeat rw [GetCast.eq.Get.of.Eq.fin (by assumption)]
   rw [GetDiv.eq.DivGetS.fin]
 
+@[path]
+private lemma Fun
+  [Div α]
+-- given
+  (h : n = n')
+  (a b : Fin n → α) :
+-- imply
+  have h := (congrArg (fun n => Fin n → α) h)
+  Function.SEq (cast h a / cast h b) (a / b) := by
+-- proof
+  intro h
+  apply Vector.SEq.of.All_EqGetS.Eq.fun (by aesop)
+  intro i
+  rw [GetDiv.eq.DivGetS.fun]
+  repeat rw [GetCast.eq.Get.of.Eq.fun (by assumption)]
+  rw [GetDiv.eq.DivGetS.fun]
+
 
 -- created on 2025-10-08
--- updated on 2026-11-20
+-- updated on 2026-12-01

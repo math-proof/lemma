@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<base href="/<%= userSegment %>/">
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Full-bleed VSCode page: reset the site-wide body (mint bg + 1.5em margin).
+   Kept in this page's template so the shared dist/vue CSS never leaks it to
+   other pages (e.g. the lemma page). */
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  background-color: #1e1e1e !important;
+}
+</style>
+<title>vscode</title>
+<body></body>
+
+<script src="node_modules/axios/dist/axios.min.js" defer></script>
+<script src="js/py.js" defer></script>
+<script src="js/std.js" defer></script>
+<link rel="stylesheet" href="dist/vue/assets/style.css">
+<script type="module" src="dist/vue/pages.js"></script>
+<script type="module" src="js/utility.js"></script>
+
+<script type="module">
+createApp('vscode', {});
+</script>

@@ -17,8 +17,8 @@ while true; do
         break
     fi
 
-    echo "[$(date)] $remaining unbuilt theorems remaining — starting node mjs/run_mathlib_latex.mjs"
-    node mjs/run_mathlib_latex.mjs --batch 50 --concurrency 2 >> /tmp/mathlib_latex.log 2>&1
+    echo "[$(date)] $remaining unbuilt theorems remaining — starting node scripts/run_mathlib_latex.mjs"
+    node scripts/run_mathlib_latex.mjs --batch 50 --concurrency 2 >> /tmp/mathlib_latex.log 2>&1
     exit_code=$?
     echo "[$(date)] node exited with code $exit_code"
 

@@ -31,7 +31,7 @@
 * [Random](../?lemma=Random) 概率论与随机过程，例：
   - [独立高斯之和](../?lemma=Random.DistributedSum.of.All_Distributed_Gaussian.All_Indep)、[𝒳²(n)](../?lemma=Random.Distributed_ChiSquared.of.All_Distributed_Gaussian.All_Indep)、[Fisher](../?lemma=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1)、[弱大数定律](../?lemma=Random.Lim_ProbLtAbsSubDivSum.eq.One.of.All_EqVar.All_EqExpect.All_Indep.All_MemLp2.All_PSpace)、[克拉默](../?lemma=Random.SatisfiesLDP_EmpiricalMeanLawPi.of.HasFiniteMGF.ForallBddAbove)
   - [朴素贝叶斯文档分类](../?lemma=Random.ArgMax_ProbCond.eq.ArgMax_Mul_Prod_ProbCond.of.NeProbJoint__0.All_CondIndep)
-  - [Markov 模型：从 CRF 到 PPO](md/arxiv/ppo/Markov模型的Lean4描述：从CRF到PPO.md)
+  - [Markov 模型：从 CRF 到 PPO](/md/arxiv/ppo/Markov模型的Lean4描述：从CRF到PPO.md)
 
 -------
 
