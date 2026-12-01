@@ -16,11 +16,12 @@
           </svg>
         </div>
         <div class="ab-icon" :class="{ active: activity === 'scm' }" title="Source Control (Ctrl+Shift+G)" @click="setActivity('scm')">
-          <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="4" cy="3.2" r="1.5"/>
-            <circle cx="4" cy="12.8" r="1.5"/>
-            <circle cx="12.5" cy="8" r="1.5"/>
-            <path d="M4 4.7v6.6M5.3 4c2 .5 3.2 1.9 3.2 4s-1.2 3.5-3.2 4"/>
+          <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="4.5" cy="3.7" r="1.6"/>
+            <circle cx="4.5" cy="12.3" r="1.6"/>
+            <circle cx="11.5" cy="8" r="1.6"/>
+            <path d="M4.5 5.3v5.4"/>
+            <path d="M11.5 9.6c0 1.5-1.2 2.7-2.7 2.7H6.1"/>
           </svg>
           <span v-if="totalChanges" class="ab-badge">{{ totalChanges }}</span>
         </div>
