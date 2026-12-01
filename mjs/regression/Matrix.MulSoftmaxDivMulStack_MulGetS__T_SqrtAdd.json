@@ -1,16 +1,16 @@
 {
   "lean": "(([i < n] (R[i] *ᵥ Q[i])) * ([i < n] (R[i] *ᵥ K[i]))ᵀ / √(d + d : ℝ)).softmax * V",
   "regex": [
-    "Mul(Softmax(Div(Mul(Stack_(MulGetS__))(T(Stack_(MulGetS__))))(Sqrt(Add__))))_",
-    "Mul(Softmax(Div(Mul(Stack_(Mul(Get__)(Get__)))(T(Stack_(MulGetS__))))(Sqrt(Add__))))_",
-    "Mul(Softmax(Div(Mul(Stack_(MulGetS__))(T(Stack_(Mul(Get__)(Get__)))))(Sqrt(Add__))))_",
-    "Mul(Softmax(Div(Mul(Stack_(Mul(Get__)(Get__)))(T(Stack_(Mul(Get__)(Get__)))))(Sqrt(Add__))))_"
+    "Mul(Softmax(Div(Mul(Stack_(MulVecGetS__))(T(Stack_(MulVecGetS__))))(Sqrt(Add__))))_",
+    "Mul(Softmax(Div(Mul(Stack_(MulVec(Get__)(Get__)))(T(Stack_(MulVecGetS__))))(Sqrt(Add__))))_",
+    "Mul(Softmax(Div(Mul(Stack_(MulVecGetS__))(T(Stack_(MulVec(Get__)(Get__)))))(Sqrt(Add__))))_",
+    "Mul(Softmax(Div(Mul(Stack_(MulVec(Get__)(Get__)))(T(Stack_(MulVec(Get__)(Get__)))))(Sqrt(Add__))))_"
   ],
   "suggestion": [
-    "MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd",
-    "MulSoftmaxDivMulStack_Mul_Get__TStack_MulGetS__SqrtAdd",
-    "MulSoftmaxDivMulStack_MulGetS__TStack_Mul_Get__SqrtAdd",
-    "MulSoftmaxDivMulStack_Mul_Get__T_SqrtAdd"
+    "MulSoftmaxDivMulStack_MulVecGetS__T_SqrtAdd",
+    "MulSoftmaxDivMulStack_MulVec_Get__TStack_MulVecGetS__SqrtAdd",
+    "MulSoftmaxDivMulStack_MulVecGetS__TStack_MulVec_Get__SqrtAdd",
+    "MulSoftmaxDivMulStack_MulVec_Get__T_SqrtAdd"
   ],
   "dag": [
     [
@@ -30,7 +30,7 @@
         "token": "_"
       },
       {
-        "token": "MulGetS"
+        "token": "MulVecGetS"
       },
       {
         "group": [
@@ -119,38 +119,41 @@
         "token": "_"
       },
       {
+        "token": "MulVec"
+      },
+      {
         "token": "Get"
       },
       {
         "group": [
-          5,
+          6,
           4,
           4
         ]
       },
       {
         "group": [
-          0,
-          6,
-          6
+          5,
+          7,
+          7
         ]
       },
       {
         "group": [
           3,
           4,
-          7
+          8
         ]
       },
       {
         "token": "T"
       },
       {
-        "token": "MulGetS"
+        "token": "MulVecGetS"
       },
       {
         "group": [
-          10,
+          11,
           4,
           4
         ]
@@ -159,20 +162,20 @@
         "group": [
           3,
           4,
-          11
-        ]
-      },
-      {
-        "group": [
-          9,
           12
         ]
       },
       {
         "group": [
-          0,
-          8,
+          10,
           13
+        ]
+      },
+      {
+        "group": [
+          0,
+          9,
+          14
         ]
       },
       {
@@ -183,34 +186,34 @@
       },
       {
         "group": [
-          16,
+          17,
           4,
           4
         ]
       },
       {
         "group": [
-          15,
-          17
-        ]
-      },
-      {
-        "group": [
-          2,
-          14,
+          16,
           18
         ]
       },
       {
         "group": [
-          1,
+          2,
+          15,
           19
+        ]
+      },
+      {
+        "group": [
+          1,
+          20
         ]
       },
       {
         "sequence": [
           0,
-          20,
+          21,
           4
         ]
       }
@@ -232,7 +235,7 @@
         "token": "_"
       },
       {
-        "token": "MulGetS"
+        "token": "MulVecGetS"
       },
       {
         "group": [
@@ -252,40 +255,43 @@
         "token": "T"
       },
       {
+        "token": "MulVec"
+      },
+      {
         "token": "Get"
       },
       {
         "group": [
-          9,
+          10,
           4,
           4
         ]
       },
       {
         "group": [
-          0,
-          10,
-          10
+          9,
+          11,
+          11
         ]
       },
       {
         "group": [
           3,
           4,
-          11
+          12
         ]
       },
       {
         "group": [
           8,
-          12
+          13
         ]
       },
       {
         "group": [
           0,
           7,
-          13
+          14
         ]
       },
       {
@@ -296,34 +302,34 @@
       },
       {
         "group": [
-          16,
+          17,
           4,
           4
         ]
       },
       {
         "group": [
-          15,
-          17
-        ]
-      },
-      {
-        "group": [
-          2,
-          14,
+          16,
           18
         ]
       },
       {
         "group": [
-          1,
+          2,
+          15,
           19
+        ]
+      },
+      {
+        "group": [
+          1,
+          20
         ]
       },
       {
         "sequence": [
           0,
-          20,
+          21,
           4
         ]
       }
@@ -345,27 +351,30 @@
         "token": "_"
       },
       {
+        "token": "MulVec"
+      },
+      {
         "token": "Get"
       },
       {
         "group": [
-          5,
+          6,
           4,
           4
         ]
       },
       {
         "group": [
-          0,
-          6,
-          6
+          5,
+          7,
+          7
         ]
       },
       {
         "group": [
           3,
           4,
-          7
+          8
         ]
       },
       {
@@ -373,15 +382,15 @@
       },
       {
         "group": [
-          9,
-          8
+          10,
+          9
         ]
       },
       {
         "group": [
           0,
-          8,
-          10
+          9,
+          11
         ]
       },
       {
@@ -392,34 +401,34 @@
       },
       {
         "group": [
-          13,
+          14,
           4,
           4
         ]
       },
       {
         "group": [
-          12,
-          14
-        ]
-      },
-      {
-        "group": [
-          2,
-          11,
+          13,
           15
         ]
       },
       {
         "group": [
-          1,
+          2,
+          12,
           16
+        ]
+      },
+      {
+        "group": [
+          1,
+          17
         ]
       },
       {
         "sequence": [
           0,
-          17,
+          18,
           4
         ]
       }
@@ -442,7 +451,7 @@
                         ]
                       },
                       {
-                        "Mul": [
+                        "MulVec": [
                           {
                             "Get": [
                               "$2",
@@ -470,7 +479,7 @@
                             ]
                           },
                           {
-                            "Mul": [
+                            "MulVec": [
                               {
                                 "Get": [
                                   "$2",
@@ -508,5 +517,5 @@
       "$6"
     ]
   },
-  "fingerprint": "Softmax (([b₀ < f₁] f₂[b₀] * f₃[b₀]) * ([b₀ < f₁] f₂[b₀] * f₄[b₀])ᵀ / √(f₅ + f₅)) * f₆"
+  "fingerprint": "Softmax (([b₀ < f₁] f₂[b₀] *ᵥ f₃[b₀]) * ([b₀ < f₁] f₂[b₀] *ᵥ f₄[b₀])ᵀ / √(f₅ + f₅)) * f₆"
 }

@@ -1,0 +1,48 @@
+{
+  "lean": "(x, y) ⟂ᵢ[π] z",
+  "regex": [
+    "Indep(Joint__)_"
+  ],
+  "suggestion": [
+    "IndepJoint"
+  ],
+  "dag": [
+    [
+      {
+        "token": "Indep"
+      },
+      {
+        "token": "Joint"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "group": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          3,
+          2
+        ]
+      }
+    ]
+  ],
+  "json": {
+    "Indep": [
+      {
+        "Joint": [
+          "$1",
+          "$2"
+        ]
+      },
+      "$3"
+    ]
+  },
+  "fingerprint": "(f₁, f₂) ⟂ᵢ f₃"
+}

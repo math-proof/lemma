@@ -286,7 +286,9 @@ export class LeanParenthesis extends LeanPairedGroup {
      */
     toJSON(ctx = { leaves: new Map() }) {
         const inner = this.arg.toJSON(ctx);
-        return this.parent instanceof L.Lean_perp ? { Joint: [inner] } : inner;
+        if (!(this.parent instanceof L.Lean_perp)) return inner;
+        // `(x, y)` → `{"Joint":["$1","$2"]}`: one child per tuple component.
+        return { Joint: Array.isArray(inner) ? inner : [inner] };
     }
 
     argFormat() {

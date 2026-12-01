@@ -1,10 +1,10 @@
 {
   "lean": "(F x).softmax • ((∇[x] F x) - (F x).softmax ᵥ* (∇[x] F x : Matrix (Fin n) (Fin n) ℝ))",
   "regex": [
-    "SMul(Softmax_)(Sub(Grad__)(Mul(Softmax_)(Grad__)))"
+    "SMul(Softmax_)(Sub(Grad__)(VecMul(Softmax_)(Grad__)))"
   ],
   "suggestion": [
-    "SMulSoftmax_SubGrad__Mul"
+    "SMulSoftmax_SubGrad__VecMul"
   ],
   "dag": [
     [
@@ -37,7 +37,7 @@
         ]
       },
       {
-        "token": "Mul"
+        "token": "VecMul"
       },
       {
         "group": [
@@ -78,7 +78,7 @@
             ]
           },
           {
-            "Mul": [
+            "VecMul": [
               {
                 "Softmax": [
                   "_"
@@ -96,5 +96,5 @@
       }
     ]
   },
-  "fingerprint": "Softmax _ • ((∇[f₁] _) - Softmax _ * (∇[f₁] _))"
+  "fingerprint": "Softmax _ • ((∇[f₁] _) - Softmax _ ᵥ* (∇[f₁] _))"
 }

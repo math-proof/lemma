@@ -99,6 +99,15 @@ export class LeanMul extends LeanArithmetic {
         return LeanMul.input_priorities[this.subscript] ?? super.stack_priority;
     }
 
+    /**
+     * `A *ᵥ v` (mulVec) and `v ᵥ* A` (vecMul) are distinct heads; a plain `*`
+     * stays `Mul`. Same naming as `subscriptedMulAtom` in mjs/lemmaSection.mjs.
+     */
+    get pathToken() {
+        if (this.subscript === 'ᵥ') return this.isLeftSubscript ? 'VecMul' : 'MulVec';
+        return 'Mul';
+    }
+
     get command() {
         if (this.subscript) {
             const map = L.LeanToken.subscript;
