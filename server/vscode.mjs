@@ -121,7 +121,7 @@ export async function getGitStatus() {
   if (code !== 0) {
     return { ok: false, error: stderr || `git status failed (code ${code})` };
   }
-  return { ok: true, ...parseStatus(stdout) };
+  return { ok: true, root: REPO_ROOT, ...parseStatus(stdout) };
 }
 
 /**

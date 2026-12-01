@@ -3,19 +3,19 @@
     <div class="git-body">
       <!-- VSCode activity bar -->
       <div class="activity-bar">
-        <div class="ab-icon" title="Explorer (Ctrl+Shift+E)">
+        <div class="ab-icon" :class="{ active: activity === 'explorer' }" title="Explorer (Ctrl+Shift+E)" @click="setActivity('explorer')">
           <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
             <path d="M9.5 1H3.5C2.67 1 2 1.67 2 2.5v10C2 13.33 2.67 14 3.5 14h6c.83 0 1.5-.67 1.5-1.5V5.67L10.33 3 9.5 1z" opacity=".4"/>
             <path d="M12.5 3H7.5C6.67 3 6 3.67 6 4.5v8c0 .83.67 1.5 1.5 1.5h5c.83 0 1.5-.67 1.5-1.5v-8C14 3.67 13.33 3 12.5 3z"/>
           </svg>
         </div>
-        <div class="ab-icon" title="Search (Ctrl+Shift+F)">
+        <div class="ab-icon" :class="{ active: activity === 'search' }" title="Search (Ctrl+Shift+F)" @click="setActivity('search')">
           <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="7" cy="7" r="4.2"/>
             <line x1="10.2" y1="10.2" x2="14" y2="14"/>
           </svg>
         </div>
-        <div class="ab-icon active" title="Source Control (Ctrl+Shift+G)">
+        <div class="ab-icon" :class="{ active: activity === 'scm' }" title="Source Control (Ctrl+Shift+G)" @click="setActivity('scm')">
           <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="4" cy="3.2" r="1.5"/>
             <circle cx="4" cy="12.8" r="1.5"/>
@@ -27,7 +27,7 @@
       </div>
 
       <!-- Source Control sidebar -->
-      <aside class="sidebar">
+      <aside class="sidebar" v-if="activity === 'scm'">
         <div class="scm-header">
           <div class="scm-title"><span class="scm-name">SOURCE CONTROL</span></div>
           <div class="scm-actions">
@@ -41,7 +41,7 @@
         <div class="commit-box">
           <div class="commit-input-wrap">
             <textarea
-              v-model="commitMessage" rows="2"
+              v-model="commitMessage" rows="1"
               :placeholder="commitPlaceholder"
               @keydown.ctrl.enter.prevent="doCommit()"
               @keydown.meta.enter.prevent="doCommit()"
@@ -178,67 +178,163 @@
         </div>
       </aside>
 
+      <!-- Explorer / Search placeholder sidebars -->
+      <aside v-else-if="activity === 'explorer' || activity === 'search'" class="sidebar">
+        <div class="scm-header">
+          <div class="scm-title"><span class="scm-name">{{ activity === 'explorer' ? 'EXPLORER' : 'SEARCH' }}</span></div>
+        </div>
+        <div class="sidebar-empty">Nothing to show yet.</div>
+      </aside>
+
       <!-- editor / diff area -->
       <main class="main">
-        <div v-if="!selected" class="empty">
-          <div class="empty-big">⎇</div>
-          Select a file from the Source Control view to open its changes.
+        <div v-if="!selected" class="welcome">
+          <svg class="welcome-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/>
+          </svg>
+          <div class="welcome-list">
+            <button class="welcome-item" @click="setActivity('explorer')">
+              <span class="wi-icon">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+                  <path d="M9.5 1H3.5C2.67 1 2 1.67 2 2.5v10C2 13.33 2.67 14 3.5 14h6c.83 0 1.5-.67 1.5-1.5V5.67L10.33 3 9.5 1z" opacity=".4"/>
+                  <path d="M12.5 3H7.5C6.67 3 6 3.67 6 4.5v8c0 .83.67 1.5 1.5 1.5h5c.83 0 1.5-.67 1.5-1.5v-8C14 3.67 13.33 3 12.5 3z"/>
+                </svg>
+              </span>
+              <span class="wi-label">Explorer</span>
+              <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>E</kbd></span>
+            </button>
+            <button class="welcome-item" @click="setActivity('search')">
+              <span class="wi-icon">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="7" cy="7" r="4.2"/>
+                  <line x1="10.2" y1="10.2" x2="14" y2="14"/>
+                </svg>
+              </span>
+              <span class="wi-label">Search</span>
+              <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>F</kbd></span>
+            </button>
+            <button class="welcome-item" @click="setActivity('scm')">
+              <span class="wi-icon">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="4" cy="3.2" r="1.5"/>
+                  <circle cx="4" cy="12.8" r="1.5"/>
+                  <circle cx="12.5" cy="8" r="1.5"/>
+                  <path d="M4 4.7v6.6M5.3 4c2 .5 3.2 1.9 3.2 4s-1.2 3.5-3.2 4"/>
+                </svg>
+              </span>
+              <span class="wi-label">Source Control</span>
+              <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>G</kbd></span>
+            </button>
+          </div>
         </div>
         <template v-else>
           <div class="diff-tabs">
-            <div class="tab-side">
-              <span class="tab-name" :class="{ deleted: selectedDeleted }">{{ baseName(selected.path) }}</span>
-              <span class="tab-side-label">{{ selected.staged ? '(HEAD)' : '' }}</span>
-            </div>
-            <div class="tab-divider"></div>
-            <div class="tab-side">
-              <span class="tab-name" :class="{ deleted: selectedDeleted, dirty: isDirty }">{{ baseName(selected.path) }}</span>
+            <div class="tab-side" :class="{ dirty: isDirty }">
+              <svg class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
+              <span class="tab-name" :class="{ deleted: selectedDeleted, unmodified: !isDirty }">{{ baseName(selected.path) }} {{ selected.staged ? '(Index)' : '(Working Tree)' }}</span>
               <span v-if="isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
               <span v-if="selectedDeleted" class="tab-deleted">(Deleted)</span>
-              <span class="tab-side-label">{{ selected.staged ? '(Index)' : '(Working Tree)' }}</span>
+              <button class="tab-close" title="Close (Ctrl+F4)" @click="closeFile()">×</button>
             </div>
-            <div class="diff-toggle">
-              <button :class="{ active: !selected.staged }" @click="setView(false)">Working Tree</button>
-              <button :class="{ active: selected.staged }" @click="setView(true)">Index</button>
+            <div class="diff-toolbar">
+              <button class="tb-btn" title="Open File" @click="openFile()">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 1.5H4.3C3.58 1.5 3 2.08 3 2.8v10.4c0 .72.58 1.3 1.3 1.3h4.2"/><path d="M8.5 1.5v3.5H12"/><path d="M8.5 5 12 1.5"/><path d="M9.3 12h4.2M11.8 10.2 13.8 12l-2 1.8"/></svg>
+              </button>
+              <button class="tb-btn" title="Previous Change (Shift+Alt+F5)" @click="gotoChange(-1)">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V4M4 8l4-4 4 4"/></svg>
+              </button>
+              <button class="tb-btn" title="Next Change (Alt+F5)" @click="gotoChange(1)">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v9M4 8l4 4 4-4"/></svg>
+              </button>
+              <button class="tb-btn" :class="{ active: showWhitespace }" title="Show Leading/Trailing Whitespace Differences" @click="toggleWhitespace()">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M9 2h4.5v1.8H11V14H9.2V3.8H7.8V14H6V7.4C4.34 7.4 3 6.06 3 4.7 3 3.34 4.34 2 6 2h3z"/></svg>
+              </button>
+              <button class="tb-btn" :class="{ active: foldsCollapsed }" title="Toggle Collapse Unchanged Regions" @click="toggleAllFolds()">
+                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.2 3 2v10l5 1.2 5-1.2V2L8 3.2z"/><path d="M8 3.2v10"/></svg>
+              </button>
             </div>
           </div>
-          <div class="diff-pathbar">{{ selected.path }}<span v-if="selectedDeleted" class="pathbar-deleted"> (Deleted)</span><span v-if="isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span></div>
+          <div class="diff-pathbar">{{ selected.path }}<span v-if="selectedDeleted" class="pathbar-deleted"> (Deleted)</span></div>
 
           <div v-if="diffLoading" class="empty">loading…</div>
           <div v-else-if="diff && diff.binary" class="empty">Binary file — diff not shown.</div>
           <div v-else-if="!diff || !diff.rows || !diff.rows.length" class="empty">
             No {{ selected.staged ? 'staged' : 'working tree' }} changes in this file.
           </div>
-          <div v-else class="d2h-wrap">
-            <table class="d2h" cellspacing="0" cellpadding="0">
-            <colgroup>
-              <col class="col-old-ln"><col class="col-old"><col class="col-new-ln"><col class="col-new">
-            </colgroup>
-            <tbody>
-              <template v-for="(item, i) in viewRows">
-                <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
-                  <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
-                  <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]">{{ item.row.left ? item.row.left.text : '' }}</td>
-                  <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
-                  <td class="code new" :class="[item.row.kind, { empty: !item.row.right }]"
-                      :contenteditable="canEditRight && !!item.row.right"
-                      :data-row-idx="item.gIdx"
-                      spellcheck="false"
-                      @input="onRightInput(item, $event)">{{ item.row.right ? item.row.right.text : '' }}</td>
-                </tr>
-                <tr v-else :key="'f' + i" class="row-fold"
-                    :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
-                    @dblclick="toggleFold(item.key)">
-                  <td colspan="4" class="fold-cell">
-                    <button class="fold-snowflake"
-                            :title="item.expanded ? 'Hide Unchanged Region' : 'Show Unchanged Region'"
-                            @click.stop="toggleFold(item.key)">❄</button>
-                    <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
-                  </td>
-                </tr>
-              </template>
-            </tbody>
-            </table>
+          <div v-else class="d2h-split" ref="diffSplit">
+            <!-- left comparison side (HEAD / Index) -->
+            <div class="d2h-pane left" :style="{ flexGrow: leftPanePct }" @scroll="onPaneScroll($event)">
+              <table class="d2h" cellspacing="0" cellpadding="0">
+              <colgroup>
+                <col class="col-old-ln"><col class="col-old"><col class="col-act">
+              </colgroup>
+              <tbody>
+                <template v-for="(item, i) in viewRows">
+                  <tr v-if="item.type === 'row'" :key="'l' + i" :class="'row-' + item.row.kind">
+                    <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
+                    <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]">{{ item.row.left ? item.row.left.text : '' }}</td>
+                    <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === activeBlockGIdx }">
+                      <div v-if="isBlockStart(i) && item.gIdx === activeBlockGIdx" class="blk-actions"
+                           :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
+                        <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="revertBlock()">
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
+                        </button>
+                        <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="stageBlock()">
+                          <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10"/><path d="M3 8h10"/></svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr v-else :key="'lf' + i" class="row-fold"
+                      :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
+                      @dblclick="toggleFold(item.key)">
+                    <td colspan="3" class="fold-cell">
+                      <button class="fold-snowflake"
+                              :title="item.expanded ? 'Hide Unchanged Region' : 'Show Unchanged Region'"
+                              @click.stop="toggleFold(item.key)">❄</button>
+                      <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              </table>
+            </div>
+
+            <!-- draggable splitter between the two comparison views -->
+            <div class="d2h-splitter" :class="{ resizing }" @mousedown="startResize"></div>
+
+            <!-- right comparison side (Working Tree) -->
+            <div class="d2h-pane right" :style="{ flexGrow: 100 - leftPanePct }" @scroll="onPaneScroll($event)">
+              <table class="d2h" cellspacing="0" cellpadding="0">
+              <colgroup>
+                <col class="col-new-ln"><col class="col-new">
+              </colgroup>
+              <tbody>
+                <template v-for="(item, i) in viewRows">
+                  <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
+                    <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
+                    <td class="code new" :class="[item.row.kind, { empty: !item.row.right }]"
+                        :contenteditable="canEditRight && !!item.row.right"
+                        :data-row-idx="item.gIdx"
+                        spellcheck="false"
+                        @focus="onRightFocus(item)"
+                        @blur="onRightBlur()"
+                        @input="onRightInput(item, $event)">{{ item.row.right ? item.row.right.text : '' }}</td>
+                  </tr>
+                  <tr v-else :key="'rf' + i" class="row-fold"
+                      :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
+                      @dblclick="toggleFold(item.key)">
+                    <td colspan="2" class="fold-cell">
+                      <button class="fold-snowflake"
+                              :title="item.expanded ? 'Hide Unchanged Region' : 'Show Unchanged Region'"
+                              @click.stop="toggleFold(item.key)">❄</button>
+                      <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+              </table>
+            </div>
           </div>
         </template>
       </main>
@@ -253,7 +349,13 @@
         <span class="sb-item" title="SCM">⟳</span>
       </div>
       <div class="sb-right">
-        <span class="sb-item">{{ status.branch || 'main' }}</span>
+        <span class="sb-item" :title="blameTooltip">cosmosZhou (1 month ago)</span>
+        <span class="sb-item" title="Go to Line/Column">Ln 1, Col 1</span>
+        <span class="sb-item" title="Select Indentation">Spaces: 2</span>
+        <span class="sb-item" title="Select Encoding">UTF-8</span>
+        <span class="sb-item" title="Select End of Line Sequence">LF</span>
+        <span class="sb-item" title="6.03-TypeScript version">{}</span>
+        <span class="sb-item" title="Select Language Mode">JavaScript</span>
       </div>
     </div>
   </div>
@@ -281,6 +383,12 @@ const self = new Vue({
 			saving: false,
 			viewAsTree: false,  // sidebar file list: flat list (false) vs folder tree (true)
 			treeOpen: {},       // folder path -> false when collapsed (folders default open)
+				activity: 'scm', // 'welcome' | 'explorer' | 'search' | 'scm'  (Source Control shown by default)
+				showWhitespace: false,
+				changeIdx: -1,
+				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
+				resizing: false,
+				activeBlockGIdx: null, // gIdx of the change block whose actions are shown (focused line)
 		};
 	},
 
@@ -290,6 +398,25 @@ const self = new Vue({
 		},
 		commitPlaceholder() {
 			return `Message (Ctrl+Enter to commit on "${this.status.branch || 'branch'}")`;
+		},
+		blameTooltip() {
+			return [
+				'cosmosZhou,  1 month ago (October 9, 2026 at 12:05 PM)',
+				'',
+				'Categorize repo root by file extension and delete orphan static assets.',
+				'',
+				'- views/ -> ejs/, server/ merged into mjs/',
+				'',
+				'- static/{components,css,js} -> {vue,css,js}/, static/ -> ico/',
+				'',
+				'- start/stop scripts -> sh/ and ps1/, test.sql -> sql/test.sql',
+				'',
+				'- Delete orphan assets: default.css, 5 UI GIFs, Adminer editing.js, jetty.ico, index.html',
+			].join('\n');
+		},
+		foldsCollapsed() {
+			const folds = (this.viewRows || []).filter(r => r.type === 'fold');
+			return folds.length > 0 && folds.every(f => !f.expanded);
 		},
 		/* Collapse long runs of unchanged (context) lines into "N hidden lines"
 		   folds, keeping `pad` context lines visible on each side of a fold. */
@@ -311,16 +438,26 @@ const self = new Vue({
 				while (j < rows.length && rows[j].kind === 'context') j++;
 				const run = rows.slice(i, j);
 				const L = run.length;
-				if (L <= pad * 2) {
+				// Keep `pad` context lines only next to a change. VSCode does not keep
+				// context at the file start/end, so a run touching the first/last row
+				// exposes that side fully (fold sits flush against the top/bottom).
+				const atStart = i === 0;
+				const atEnd = j === rows.length;
+				const startPad = atStart ? 0 : pad;
+				const endPad = atEnd ? 0 : pad;
+				if (L <= startPad + endPad) {
 					for (let k = 0; k < L; k++) out.push(row(run[k], i + k));
 				} else {
 					const key = 'fold-' + i;
 					const expanded = !!this.expandedFolds[key];
-					const hidden = run.slice(pad, L - pad);
-					for (let k = 0; k < pad; k++) out.push(row(run[k], i + k));
-					out.push({ type: 'fold', key, count: hidden.length, expanded, hiddenRows: hidden });
-					if (expanded) for (let k = 0; k < hidden.length; k++) out.push(row(hidden[k], i + pad + k));
-					for (let k = L - pad; k < L; k++) out.push(row(run[k], i + k));
+					const hidden = run.slice(startPad, L - endPad);
+					// A file that ends with a newline has an implicit trailing empty line;
+					// VSCode counts it, so an unchanged run reaching EOF hides one more.
+					const count = hidden.length + (atEnd ? 1 : 0);
+					for (let k = 0; k < startPad; k++) out.push(row(run[k], i + k));
+					out.push({ type: 'fold', key, count, expanded, hiddenRows: hidden });
+					if (expanded) for (let k = 0; k < hidden.length; k++) out.push(row(hidden[k], i + startPad + k));
+					for (let k = L - endPad; k < L; k++) out.push(row(run[k], i + k));
 				}
 				i = j;
 			}
@@ -464,10 +601,11 @@ const self = new Vue({
 		},
 
 		async loadDiff() {
-			if (!this.selected) { this.diff = null; this.edits = {}; return; }
+			if (!this.selected) { this.diff = null; this.edits = {}; this.activeBlockGIdx = null; return; }
 			this.diffLoading = true;
 			this.expandedFolds = {};
 			this.edits = {}; // discard unsaved in-DOM edits; fresh diff from disk
+			this.activeBlockGIdx = null;
 			try {
 				const { data } = await axios.get('api/git/diff.json', {
 					params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
@@ -526,6 +664,70 @@ const self = new Vue({
 			if (!confirm('Discard ALL uncommitted working tree changes? This cannot be undone.')) return;
 			this.runAction(this.post('discard', { all: true }), 'discard all');
 		},
+
+		/* First row of a contiguous change block (add/del/mod) — shows the block actions. */
+		isBlockStart(i) {
+			const items = this.viewRows || [];
+			const it = items[i];
+			if (!it || it.type !== 'row' || it.row.kind === 'context') return false;
+			const prev = items[i - 1];
+			return !prev || prev.type !== 'row' || prev.row.kind === 'context';
+		},
+		/* Number of rows in the change block starting at view index i. Folds never
+		   split a block, so contiguous non-context rows are the whole block. */
+		blockLen(i) {
+			const items = this.viewRows || [];
+			let n = 0;
+			for (let j = i; j < items.length; j++) {
+				const it = items[j];
+				if (it.type !== 'row' || it.row.kind === 'context') break;
+				n++;
+			}
+			return n;
+		},
+		/* Show the block actions for exactly one block: the one that owns the line
+		   focused in the right (Working Tree) pane. */
+		onRightFocus(item) {
+			const rows = (this.diff && this.diff.rows) || [];
+			if (!item || item.row.kind === 'context') { this.activeBlockGIdx = null; return; }
+			let g = item.gIdx;
+			while (g > 0 && rows[g - 1] && rows[g - 1].kind !== 'context') g--;
+			this.activeBlockGIdx = g;
+		},
+		onRightBlur() {
+			// Focus may move to another editable cell (whose @focus updates the
+			// block) — only clear when nothing editable is focused any more.
+			setTimeout(() => {
+				const el = document.activeElement;
+				if (!(el && el.matches && el.matches('td.code.new[contenteditable="true"]'))) {
+					this.activeBlockGIdx = null;
+				}
+			}, 0);
+		},
+		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
+		/* Drag the splitter between the two comparison views to change their widths. */
+		startResize(e) {
+			e.preventDefault();
+			this.resizing = true;
+			// `this.$refs` is not populated by this wrapper; use the root element
+			// (same pattern as the other methods) and query the split container.
+			const splitEl = this.$el && this.$el.querySelector('.d2h-split');
+			const move = (ev) => {
+				if (!splitEl) return;
+				const r = splitEl.getBoundingClientRect();
+				let pct = ((ev.clientX - r.left) / r.width) * 100;
+				pct = Math.max(20, Math.min(80, pct));
+				this.leftPanePct = pct;
+			};
+			const up = () => {
+				this.resizing = false;
+				window.removeEventListener('mousemove', move);
+				window.removeEventListener('mouseup', up);
+			};
+			window.addEventListener('mousemove', move);
+			window.addEventListener('mouseup', up);
+		},
+		revertBlock() { const f = this.selectedEntry; if (f) this.discardFile(f); },
 
 		generateMessage() {
 			const files = (this.status.staged.length ? this.status.staged : this.status.changes)
@@ -615,11 +817,91 @@ const self = new Vue({
 				this.saving = false;
 			}
 		},
-		onKeydown(e) {
-			if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
+		setActivity(name) {
+				this.activity = name;
+			},
+			closeFile() {
+				this.selected = null;
+				this.diff = null;
+				this.diffLoading = false;
+				this.edits = {};
+				this.expandedFolds = {};
+			},
+			onPaneScroll(e) {
+				const el = e.target;
+				const panes = el.parentElement ? el.parentElement.querySelectorAll('.d2h-pane') : [];
+				const other = panes[0] === el ? panes[1] : (panes[1] === el ? panes[0] : null);
+				// keep the two sides vertically in step; horizontal scroll stays independent
+				if (other && Math.abs(other.scrollTop - el.scrollTop) > 0.5) other.scrollTop = el.scrollTop;
+			},
+						openFile() {
+				const rows = (this.diff && this.diff.rows) || [];
+				const text = rows.filter(r => r.right).map(r => r.right.text).join('\n');
+				if (!text) return;
+				const url = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain' }));
+				window.open(url, '_blank');
+			},
+			gotoChange(dir) {
+				const rows = (this.diff && this.diff.rows) || [];
+				const starts = [];
+				for (let k = 0; k < rows.length; k++) {
+					if (rows[k].kind !== 'context' && (k === 0 || rows[k - 1].kind === 'context')) starts.push(k);
+				}
+				if (!starts.length) return;
+				let i = this.changeIdx;
+				if (i < 0 || i >= starts.length) i = dir > 0 ? -1 : starts.length;
+				i += dir > 0 ? 1 : -1;
+				if (i < 0) i = 0;
+				if (i >= starts.length) i = starts.length - 1;
+				this.changeIdx = i;
+				this.$nextTick(() => {
+					const root = this.$el || document;
+					const td = root.querySelector('td.code.new[data-row-idx="' + starts[i] + '"]');
+					const pane = td && td.closest('.d2h-pane');
+					const tr = td && td.closest('tr');
+					if (pane && tr) pane.scrollTop = Math.max(0, tr.offsetTop - pane.clientHeight / 2);
+				});
+			},
+			toggleWhitespace() {
+				this.showWhitespace = !this.showWhitespace;
+			},
+			toggleAllFolds() {
+				const folds = (this.viewRows || []).filter(r => r.type === 'fold');
+				if (!folds.length) return;
+				if (folds.some(f => !f.expanded)) {
+					const next = { ...this.expandedFolds };
+					folds.forEach(f => { next[f.key] = true; });
+					this.expandedFolds = next;
+				} else {
+					this.expandedFolds = {};
+				}
+			},
+			onKeydown(e) {
+			if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
+					const k = e.key.toLowerCase();
+					if (k === 'e') { e.preventDefault(); this.setActivity('explorer'); return; }
+					if (k === 'f') { e.preventDefault(); this.setActivity('search'); return; }
+					if (k === 'g') { e.preventDefault(); this.setActivity('scm'); return; }
+				}
+				if ((e.ctrlKey || e.metaKey) && e.key === 'F4') {
+					e.preventDefault();
+					if (this.selected) this.closeFile();
+					return;
+				}
+				if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) {
 				e.preventDefault();
 				this.saveFile();
 				return;
+			}
+			// VSCode "Copy Path of Active File" (Shift+Alt+C) while editing the
+			// right (Working Tree) comparison cell: copy the absolute OS path.
+			if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
+				const cell = document.activeElement;
+				if (cell && cell.matches && cell.matches('td.code.new[contenteditable="true"]')) {
+					e.preventDefault();
+					this.copyPathToClipboard();
+					return;
+				}
 			}
 			// ArrowUp/ArrowDown inside an editable diff cell: each cell is a
 			// single-line contenteditable, so the browser can't move the caret to
@@ -630,6 +912,30 @@ const self = new Vue({
 				if (e.key === 'ArrowUp') { e.preventDefault(); this.moveRowFocus(el, -1); }
 				else if (e.key === 'ArrowDown') { e.preventDefault(); this.moveRowFocus(el, 1); }
 			}
+		},
+		/* VSCode "Copy Path of Active File": absolute OS path of the open file. */
+		copyPathToClipboard() {
+			if (!this.selected) return;
+			const root = this.status && this.status.root;
+			if (!root) return;
+			const abs = root.replace(/[\\/]+$/, '') + '/' + this.selected.path;
+			const done = () => this.showNotice('Copied: ' + abs, 'ok');
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(abs).then(done).catch(() => this.copyTextFallback(abs, done));
+			} else {
+				this.copyTextFallback(abs, done);
+			}
+		},
+		copyTextFallback(text, done) {
+			const ta = document.createElement('textarea');
+			ta.value = text;
+			ta.setAttribute('readonly', '');
+			ta.style.position = 'fixed';
+			ta.style.top = '-1000px';
+			document.body.appendChild(ta);
+			ta.select();
+			try { document.execCommand('copy'); done(); } catch (e) { /* ignore */ }
+			document.body.removeChild(ta);
 		},
 		moveRowFocus(currentEl, dir) {
 			const cells = Array.from(document.querySelectorAll('td.code.new[contenteditable="true"]'));
@@ -691,19 +997,81 @@ const self = new Vue({
 const {
 	status, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, menuOpen, expandedFolds, edits, saving,
-	viewAsTree, treeOpen,
-	totalChanges, commitPlaceholder, viewRows, selectedEntry, selectedDeleted,
+	viewAsTree, treeOpen, activity, showWhitespace, foldsCollapsed,
+	blameTooltip, totalChanges, commitPlaceholder, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty, stagedTreeRows, changesTreeRows,
 	statusGlyph, statusClass, baseName, dirName, isSelected,
 	loadStatus, selectFile, setView,
-	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll,
+	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, isBlockStart, blockLen, stageBlock, revertBlock, leftPanePct, resizing, startResize, activeBlockGIdx, onRightFocus, onRightBlur,
 	generateMessage, doCommit, toggleFold,
-	onRightInput, saveFile, reapplyEdits, onKeydown,
-	toggleViewAsTree, isFolderOpen, toggleFolder,
+	onRightInput, saveFile, reapplyEdits, closeFile, onPaneScroll, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
+	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity,
 } = self.globals;
 </script>
 
 <style scoped>
+/* ---------- welcome / default page ---------- */
+.welcome {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.welcome-logo {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: min(46vh, 340px);
+  height: auto;
+  transform: translate(-50%, -50%);
+  color: #232323;
+  pointer-events: none;
+}
+.welcome-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 300px;
+  margin-top: 22vh;
+}
+.welcome-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 8px;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  color: #cccccc;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.welcome-item:hover { background: #2a2d2e; }
+.wi-icon { display: inline-flex; color: #9d9d9d; }
+.wi-label { flex: 1; }
+.wi-keys { display: inline-flex; align-items: center; gap: 3px; color: #8a8a8a; }
+.wi-keys kbd {
+  min-width: 18px;
+  padding: 1px 5px;
+  background: #2d2d2d;
+  border: 1px solid #3c3c3c;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  line-height: 15px;
+  text-align: center;
+  color: #cccccc;
+}
+.wi-keys i { font-style: normal; color: #6b6b6b; }
+.sidebar-empty { padding: 12px 16px; color: #8a8a8a; }
+.activity-bar .ab-icon { cursor: pointer; }
+
 .git-app {
   display: flex;
   flex-direction: column;
@@ -715,7 +1083,7 @@ const {
   --bg-sidebar: #252526;
   --bg-activity: #333333;
   --bg-main: #1e1e1e;
-  --bg-statusbar: #007acc;
+  --bg-statusbar: #181818;
   --text: #cccccc;
   --text-dim: #858585;
   --hover: #2a2d2e;
@@ -809,7 +1177,7 @@ const {
 .commit-box textarea {
   width: 100%;
   box-sizing: border-box;
-  resize: vertical;
+  resize: none;
   min-height: 26px;
   background: #3c3c3c;
   color: #cccccc;
@@ -876,7 +1244,7 @@ const {
   align-items: center;
   justify-content: center;
 }
-.commit-dropdown { position: relative; }
+.commit-dropdown { position: relative; display: flex; }
 .commit-menu {
   position: absolute;
   top: calc(100% + 2px);
@@ -1041,29 +1409,31 @@ const {
 .diff-tabs {
   display: flex;
   align-items: center;
-  background: #2d2d2d;
+  background: #252526;
   border-bottom: 1px solid #1e1e1e;
   height: 35px;
   flex-shrink: 0;
 }
 .tab-side {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
-  padding: 0 16px;
+  padding: 0 14px;
   height: 35px;
   line-height: 35px;
   background: #1e1e1e;
   border-right: 1px solid #252526;
   min-width: 0;
+  box-shadow: inset 0 1px 0 #2a2d2e;
 }
+.tab-icon { width: 14px; height: 14px; flex: none; color: #c5c5c5; }
 .tab-name { color: #e0e0e0; font-size: 13px; }
 .tab-name.deleted { color: #f48771; }
+.tab-name.unmodified { font-style: italic; }
 .tab-deleted { color: #f48771; font-size: 11px; }
 .tab-side-label { color: #858585; font-size: 11px; }
 .pathbar-deleted { color: #f48771; }
 /* unsaved-edits indicator (VSCode: a white dot on the editor tab) */
-.tab-name.dirty { font-style: italic; }
 .dirty-dot {
   display: inline-block;
   width: 8px;
@@ -1073,6 +1443,10 @@ const {
   margin-left: 6px;
   vertical-align: middle;
 }
+/* VSCode: a dirty tab shows the dot in place of the close ×; hovering restores ×. */
+.tab-side.dirty .tab-close { display: none; }
+.tab-side.dirty:hover .tab-close { display: inline-flex; }
+.tab-side.dirty:hover .dirty-dot { display: none; }
 .tab-divider { width: 1px; align-self: stretch; background: #252526; }
 .diff-toggle { margin-left: auto; margin-right: 10px; display: flex; }
 .diff-toggle button {
@@ -1087,6 +1461,40 @@ const {
 .diff-toggle button:last-child { border-radius: 0 2px 2px 0; border-left: none; }
 .diff-toggle button.active { background: #0e639c; color: #fff; border-color: #0e639c; }
 .diff-toggle button:hover:not(.active) { background: #4a4a4a; }
+.tab-close {
+  margin-left: 6px;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #cccccc;
+  font-size: 15px;
+  line-height: 1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tab-close:hover { background: #4a4a4a; color: #fff; }
+/* diff editor toolbar (top-right), VSCode-style icon buttons */
+.diff-toolbar { margin-left: auto; display: flex; align-items: center; gap: 2px; padding: 0 8px 0 10px; }
+.tb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #cccccc;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tb-btn:hover { background: #4a4a4a; color: #fff; }
+.tb-btn.active { color: #fff; background: rgba(255, 255, 255, 0.12); }
 
 .diff-pathbar {
   padding: 4px 16px;
@@ -1099,7 +1507,68 @@ const {
 }
 
 /* diff table (VSCode diff editor colors) */
-.d2h-wrap { flex: 1; min-height: 0; overflow: auto; }
+.d2h-split { flex: 1; min-height: 0; display: flex; }
+.d2h-pane { flex: 1; min-width: 0; overflow: auto; }
+/* draggable splitter between the two comparison views (vscode sash: 4px) */
+.d2h-splitter {
+  flex: 0 0 4px;
+  cursor: col-resize;
+  position: relative;
+  background: #1e1e1e;
+  z-index: 5;
+}
+/* hover/drag line: sash.hoverBorder -> focusBorder #007FD4, rounded 2px */
+.d2h-splitter::before {
+  content: ''; position: absolute; left: 0; top: 1px;
+  width: 100%; height: calc(100% - 2px);
+  border-radius: 2px; background: transparent;
+  transition: background-color .1s ease-out;
+}
+/* grip: three 2px dots (vscode modern sash), #CCCCCC at 40% */
+.d2h-splitter::after {
+  content: ''; position: absolute; left: 50%; top: 50%;
+  width: 2px; height: 2px; border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #cccccc66; color: #cccccc66;
+  box-shadow: 0 -5px currentColor, 0 5px currentColor;
+  transition: opacity .15s ease-out;
+}
+.d2h-splitter:hover::before, .d2h-splitter.resizing::before { background: #007FD4; }
+.d2h-splitter:hover::after, .d2h-splitter.resizing::after { opacity: 0; }
+/* block-action gutter: right edge of the left pane (after its code), pinned on
+   horizontal scroll; the two buttons are centered on the line. */
+.d2h-pane .act-cell { width: 40px; padding: 0; background: #1e1e1e; position: sticky; right: 0; z-index: 1; vertical-align: top; }
+/* Reserve real width for the gutter: the buttons are absolutely positioned, so
+   without in-flow content the column collapses to 0 and the buttons straddle the
+   splitter. */
+.d2h-pane .act-cell::before { content: ''; display: inline-block; width: 40px; height: 0; }
+.d2h-pane .act-cell.has-actions { z-index: 3; }
+.d2h col.col-act { background: none; width: 40px; }
+.blk-actions {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; z-index: 1;
+}
+.blk-btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 20px; height: 20.8px; margin: 0; padding: 0;
+  background: transparent; border: none; color: #c5c5c5; cursor: pointer;
+  border-radius: 2px;
+}
+.blk-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
+/* borderless, arrow-less scrollbars that appear only while hovering that side */
+.d2h-pane::-webkit-scrollbar { width: 12px; height: 16px; }
+.d2h-pane::-webkit-scrollbar-track { background: transparent; }
+.d2h-pane::-webkit-scrollbar-corner { background: transparent; }
+.d2h-pane::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+.d2h-pane::-webkit-scrollbar-thumb {
+  background: transparent;
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 6px;
+}
+.d2h-pane:hover::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.55); background-clip: content-box; }
+/* left side: hide its vertical bar (a single vertical scrollbar lives on the right) */
+.d2h-pane.left::-webkit-scrollbar { width: 0; height: 16px; }
 table.d2h { border-collapse: collapse; width: 100%; font-family: "Menlo", "Consolas", monospace; font-size: 13px; color: #d4d4d4; }
 table.d2h td { padding: 0 6px; white-space: pre; vertical-align: top; line-height: 1.6; text-align: left; }
 /* editable right pane (Working Tree view): text caret, no focus ring */
@@ -1113,7 +1582,11 @@ table.d2h td.ln {
   user-select: none;
   border-right: 1px solid #2d2d2d;
 }
-table.d2h td.code.old { border-right: 1px solid #2d2d2d; }
+table.d2h td.code.old { }
+/* The empty side of an added/deleted row must still occupy a line box; otherwise
+   its <tr> collapses to 0 height in that pane and the two panes' rows drift apart
+   vertically (fold hints end up on different lines). A zero-width space fixes it. */
+table.d2h td.code.empty::after { content: "\200b"; }
 
 /* VSCode-style diagonal deletion hatch: painted on the column so it stays
    continuous across rows; only transparent (empty) cells reveal it — i.e. the
@@ -1170,7 +1643,7 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
 .status-bar {
   height: 22px;
   background: var(--bg-statusbar);
-  color: #ffffff;
+  color: #cccccc;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1179,7 +1652,7 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
   flex-shrink: 0;
 }
 .sb-left, .sb-right { display: flex; align-items: center; gap: 4px; }
-.sb-item { padding: 0 4px; cursor: default; }
+.sb-item { padding: 0 4px; cursor: default; white-space: nowrap; }
 .sb-item:hover { background: rgba(255,255,255,0.12); }
 .sb-branch { font-weight: 600; }
 </style>

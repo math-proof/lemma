@@ -674,6 +674,14 @@ app.use('/:userSegment/vue', ensureProjectUser, express.static(path.join(REPO_RO
 app.use('/:userSegment/dist', ensureProjectUser, express.static(path.join(REPO_ROOT, 'dist'), {
   fallthrough: true,
   maxAge: STATIC_MAX_AGE,
+  // Stable-named entry files (pages.js, assets/style.css) must revalidate, otherwise
+  // a fresh `npm run build:vue` is masked by the browser cache until a hard reload.
+  // Hashed chunks (chunks/*-<hash>.js) keep the long cache since their name changes per build.
+  setHeaders(res, filePath) {
+    if (/[\\/]pages\.js$/.test(filePath) || /[\\/]assets[\\/][^\\/]+\.css$/.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  },
 }));
 app.use('/:userSegment/js', ensureProjectUser, express.static(path.join(REPO_ROOT, 'client', 'js'), {
   fallthrough: true,
