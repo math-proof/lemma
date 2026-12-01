@@ -14,7 +14,7 @@ import path from 'node:path';
 import { writeFile as fsWriteFile, mkdir, readdir, readFile } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.mjs';
 
-const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat' };
+const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat', GIT_TERMINAL_PROMPT: '0' };
 
 function runGit(args) {
   return new Promise((resolve) => {
@@ -24,6 +24,29 @@ function runGit(args) {
     p.stdout.on('data', (d) => { stdout += d.toString(); });
     p.stderr.on('data', (d) => { stderr += d.toString(); });
     p.on('close', (code) => resolve({ code: code ?? -1, stdout, stderr }));
+  });
+}
+
+/** Like runGit, but kills the child if it runs longer than `timeoutMs` (network ops). */
+function runGitTimed(args, timeoutMs) {
+  return new Promise((resolve) => {
+    const p = spawn('git', args, { cwd: REPO_ROOT, env: GIT_ENV });
+    let stdout = '';
+    let stderr = '';
+    let settled = false;
+    const finish = (code) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve({ code, stdout, stderr });
+    };
+    const timer = setTimeout(() => {
+      try { p.kill('SIGKILL'); } catch { /* already gone */ }
+      finish(-2);
+    }, timeoutMs);
+    p.stdout.on('data', (d) => { stdout += d.toString(); });
+    p.stderr.on('data', (d) => { stderr += d.toString(); });
+    p.on('close', (code) => finish(code ?? -1));
   });
 }
 
@@ -387,7 +410,12 @@ export async function commit(message, amend = false) {
 
 /** Push the current branch to its upstream remote (`git push`). */
 export async function push() {
-  const r = await runGit(['push']);
+  // HTTP/2 to GitHub can fail here ("stream not closed cleanly"); HTTP/1.1 works.
+  // Network can also hang indefinitely, so cap it and report instead of blocking.
+  const r = await runGitTimed(['-c', 'http.version=HTTP/1.1', 'push'], 60000);
+  if (r.code === -2) {
+    return { ok: false, error: 'push timed out after 60s — cannot reach the remote' };
+  }
   if (r.code !== 0) {
     return { ok: false, error: (r.stderr || r.stdout || `push failed (code ${r.code})`).trim() };
   }
