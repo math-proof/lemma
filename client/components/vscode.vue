@@ -1301,31 +1301,28 @@ const {
 <style scoped>
 /* ---------- welcome / default page ---------- */
 .welcome {
-  position: relative;
   height: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 34px;
+  padding: 24px 0;
   overflow: hidden;
 }
 .welcome-logo {
-  position: absolute;
-  top: 44%;
-  left: 50%;
-  width: min(46vh, 340px);
+  width: min(40vh, 380px);
   height: auto;
-  transform: translate(-50%, -50%);
+  flex-shrink: 0;
   color: #232323;
   pointer-events: none;
 }
 .welcome-list {
-  position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  width: 300px;
-  margin-top: 22vh;
+  gap: 4px;
+  width: 340px;
+  flex-shrink: 0;
 }
 .welcome-item {
   display: flex;

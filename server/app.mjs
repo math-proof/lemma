@@ -420,7 +420,7 @@ app.get('/:userSegment/api/dir-list.json', ensureProjectUser, async (req, res) =
 // VSCode-style shell (Explorer / Search / Source Control). The old `/git`
 // URL permanently redirects here so existing bookmarks keep working.
 app.get('/:userSegment/vscode', ensureProjectUser, (_req, res) => {
-  res.render('vscode', { userSegment: PROJECT_USER });
+  res.render('vscode', { userSegment: PROJECT_USER, title: `${path.basename(REPO_ROOT)} [WSL: Ubuntu-22.04]` });
 });
 app.get('/:userSegment/git', ensureProjectUser, (req, res) => {
   res.redirect(301, `/${req.params.userSegment}/vscode`);
