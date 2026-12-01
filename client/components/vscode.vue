@@ -48,8 +48,8 @@
             ></textarea>
             <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
           </div>
-          <div v-if="status.ahead > 0 && !hasChanges" class="commit-row">
-            <button class="commit-btn sync-btn" @click="syncChanges()">
+          <div v-if="status.ahead > 0 && !hasChanges" class="commit-row" :class="{ 'row-disabled': syncing }">
+            <button class="commit-btn sync-btn" :disabled="syncing" @click="syncChanges()">
               <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
                 <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
@@ -462,6 +462,7 @@ const self = new Vue({
 				changeIdx: -1,
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
 				resizing: false,
+				syncing: false,        // a "Sync Changes" push is in flight (button dims)
 				activeBlockGIdx: null, // gIdx of the change block whose actions are shown (focused line)
 				pathMenuIdx: null,     // breadcrumb segment whose dropdown is open
 				menuDir: null,         // folder currently listed in that dropdown
@@ -947,11 +948,15 @@ const self = new Vue({
 
 		/* Source Control "Sync Changes" button: push the outgoing commits. */
 		async syncChanges() {
+			if (this.syncing) return;
+			this.syncing = true;
 			try {
 				const p = await this.post('push');
 				this.showNotice(p.ok ? 'Pushed to remote' : (p.error || 'push failed'), p.ok ? 'ok' : 'err');
 			} catch (e) {
 				this.showNotice(`sync failed: ${String(e?.message || e)}`, 'err');
+			} finally {
+				this.syncing = false;
 			}
 			await this.afterMutation();
 		},
@@ -1284,7 +1289,7 @@ const {
 	statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
 	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, isBlockStart, blockLen, stageBlock, revertBlock, leftPanePct, resizing, startResize, activeBlockGIdx, onRightFocus, onRightBlur,
-	generateMessage, doCommit, syncChanges, toggleFold,
+	generateMessage, doCommit, syncChanges, syncing, toggleFold,
 	onRightInput, saveFile, reapplyEdits, closeFile, onPaneScroll, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
 	pathParts, pathMenuIdx, dirFiles, dirDirs, menuActiveName, togglePathMenu, enterMenuDir, pickPathFile,
 	isPlainFile, plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
