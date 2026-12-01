@@ -3,6 +3,14 @@
 <base href="/<%= userSegment %>/">
 <link rel="stylesheet" href="css/style.css">
 <style>
+/* Official VSCode codicon font (copied from the VSCode install). Loaded here so
+   its URL resolves against the page <base> (client/public is mounted at /ico). */
+@font-face {
+  font-family: 'codicon';
+  src: url(ico/codicon.ttf) format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
 /* Full-bleed VSCode page: reset the site-wide body (mint bg + 1.5em margin).
    Kept in this page's template so the shared dist/vue CSS never leaks it to
    other pages (e.g. the lemma page). */

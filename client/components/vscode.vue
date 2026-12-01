@@ -4,25 +4,13 @@
       <!-- VSCode activity bar -->
       <div class="activity-bar">
         <div class="ab-icon" :class="{ active: activity === 'explorer' }" title="Explorer (Ctrl+Shift+E)" @click="setActivity('explorer')">
-          <svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M9.5 1H3.5C2.67 1 2 1.67 2 2.5v10C2 13.33 2.67 14 3.5 14h6c.83 0 1.5-.67 1.5-1.5V5.67L10.33 3 9.5 1z" opacity=".4"/>
-            <path d="M12.5 3H7.5C6.67 3 6 3.67 6 4.5v8c0 .83.67 1.5 1.5 1.5h5c.83 0 1.5-.67 1.5-1.5v-8C14 3.67 13.33 3 12.5 3z"/>
-          </svg>
+          <span class="codicon codicon-files" aria-hidden="true"></span>
         </div>
         <div class="ab-icon" :class="{ active: activity === 'search' }" title="Search (Ctrl+Shift+F)" @click="setActivity('search')">
-          <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.2"/>
-            <line x1="10.2" y1="10.2" x2="14" y2="14"/>
-          </svg>
+          <span class="codicon codicon-search" aria-hidden="true"></span>
         </div>
         <div class="ab-icon" :class="{ active: activity === 'scm' }" title="Source Control (Ctrl+Shift+G)" @click="setActivity('scm')">
-          <svg viewBox="0 0 16 16" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="4.5" cy="3.7" r="1.6"/>
-            <circle cx="4.5" cy="12.3" r="1.6"/>
-            <circle cx="11.5" cy="8" r="1.6"/>
-            <path d="M4.5 5.3v5.4"/>
-            <path d="M11.5 9.6c0 1.5-1.2 2.7-2.7 2.7H6.1"/>
-          </svg>
+          <span class="codicon codicon-source-control" aria-hidden="true"></span>
           <span v-if="totalChanges" class="ab-badge">{{ totalChanges }}</span>
         </div>
       </div>
@@ -213,32 +201,21 @@
           <div class="welcome-list">
             <button class="welcome-item" @click="setActivity('explorer')">
               <span class="wi-icon">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
-                  <path d="M9.5 1H3.5C2.67 1 2 1.67 2 2.5v10C2 13.33 2.67 14 3.5 14h6c.83 0 1.5-.67 1.5-1.5V5.67L10.33 3 9.5 1z" opacity=".4"/>
-                  <path d="M12.5 3H7.5C6.67 3 6 3.67 6 4.5v8c0 .83.67 1.5 1.5 1.5h5c.83 0 1.5-.67 1.5-1.5v-8C14 3.67 13.33 3 12.5 3z"/>
-                </svg>
+                <span class="codicon codicon-files" aria-hidden="true"></span>
               </span>
               <span class="wi-label">Explorer</span>
               <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>E</kbd></span>
             </button>
             <button class="welcome-item" @click="setActivity('search')">
               <span class="wi-icon">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="7" cy="7" r="4.2"/>
-                  <line x1="10.2" y1="10.2" x2="14" y2="14"/>
-                </svg>
+                <span class="codicon codicon-search" aria-hidden="true"></span>
               </span>
               <span class="wi-label">Search</span>
               <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>F</kbd></span>
             </button>
             <button class="welcome-item" @click="setActivity('scm')">
               <span class="wi-icon">
-                <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <circle cx="4" cy="3.2" r="1.5"/>
-                  <circle cx="4" cy="12.8" r="1.5"/>
-                  <circle cx="12.5" cy="8" r="1.5"/>
-                  <path d="M4 4.7v6.6M5.3 4c2 .5 3.2 1.9 3.2 4s-1.2 3.5-3.2 4"/>
-                </svg>
+                <span class="codicon codicon-source-control" aria-hidden="true"></span>
               </span>
               <span class="wi-label">Source Control</span>
               <span class="wi-keys"><kbd>Ctrl</kbd><i>+</i><kbd>Shift</kbd><i>+</i><kbd>G</kbd></span>
@@ -1300,6 +1277,20 @@ const {
 </script>
 
 <style scoped>
+/* Activity-bar glyphs use the official VSCode codicon font (loaded from
+   vscode.ejs, where the page <base> makes the font URL resolve correctly). */
+.codicon {
+  font: normal normal normal 24px/1 codicon;
+  display: inline-block;
+  text-align: center;
+  text-transform: none;
+  text-rendering: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+.codicon-source-control::before { content: "\ea68"; }
+.codicon-search::before { content: "\ea6d"; }
+.codicon-files::before { content: "\eaf0"; }
 /* ---------- welcome / default page ---------- */
 .welcome {
   height: 100%;
@@ -1341,6 +1332,7 @@ const {
 }
 .welcome-item:hover { background: #2a2d2e; }
 .wi-icon { display: inline-flex; color: #9d9d9d; }
+.wi-icon .codicon { font-size: 16px; }
 .wi-label { flex: 1; }
 .wi-keys { display: inline-flex; align-items: center; gap: 3px; color: #8a8a8a; }
 .wi-keys kbd {
