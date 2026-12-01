@@ -1,6 +1,6 @@
 import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
 import Lemma.Random.Sum.eq.Prob
-import Def.Fun.Type
+import Def.Function.Type
 import Def.Algebra.BigOperators.Reduced
 import Mathlib.Data.Matrix.Basic
 import Lemma.Fin.IteSnoc.eq.Ite.of.Le

@@ -1,4 +1,4 @@
-import Def.Fun.Type
+import Def.Function.Type
 import Instance.Data.Vector.Basic.Dot
 import Lemma.Nat.EqMax
 import Lemma.Vector.EqResize

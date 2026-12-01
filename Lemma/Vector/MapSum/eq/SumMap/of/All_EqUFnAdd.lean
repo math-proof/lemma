@@ -1,4 +1,4 @@
-import Def.Fun.Type
+import Def.Function.Type
 import Instance.Data.Fin.Fun
 import Lemma.Vector.Sum.eq.Zero
 import Lemma.Vector.SumCons.eq.Add_Sum

@@ -727,27 +727,49 @@ export class Lean extends IndentedNode {
         return Lean.unicodeSpecial.has(tok);
     }
 
+    parseDoubleQuotes(token, self, interpolated) {
+        const { tokens } = self;
+        const count = tokens.length;
+        const start = self.start_idx;
+        const bodyStart = start + (interpolated ? 2 : 1);
+        let end = bodyStart;
+        let braceDepth = 0;
+        let closed = false;
+        while (end < count) {
+            const next = tokens[end++];
+            if (next === '\\') {
+                end = Math.min(end + 1, count);
+            } else if (next === '"' && braceDepth === 0) {
+                closed = true;
+                break;
+            } else if (interpolated && next === '{') {
+                if (braceDepth === 0 && tokens[end] === '{') end++;
+                else braceDepth++;
+            } else if (braceDepth > 0 && next === '}') {
+                braceDepth--;
+            }
+        }
+        const caret = this.parent.insert_unary(this, 'LeanDoubleQuotes');
+        const group = caret.parent;
+        group.prefix = interpolated ? token : '';
+        group.arg = new L.LeanToken(tokens.slice(bodyStart, closed ? end - 1 : end).join(''), caret.indent, caret.level);
+        if (closed) group.is_closed = true;
+        self.start_idx = end - 1;
+        return group;
+    }
+
+    isBracketedRelation(self) {
+        const { tokens, start_idx: index } = self;
+        return this instanceof L.LeanCaret && tokens[index - 1] === '[' && tokens[index + 1] === ']';
+    }
+
     parse(token, self) {
         const tokens = self.tokens;
         const count = tokens.length;
 
-        // `ℕ∞` (ENat) and any run of adjacent non-ASCII symbols with no space in
-        // between glue into one token — unless a symbol is an operator/delimiter/
-        // bigop/postfix that `parse` keeps separate (`a ≤ b` needs `≤`, `→ₗ` needs
-        // `→`, `x⁻¹` needs `⁻¹`).
-        if (Lean.isNonAsciiSymbol(token) && !Lean.isUnicodeSpecial(token)) {
-            while (Lean.isNonAsciiSymbol(tokens[self.start_idx + 1]) &&
-                   !Lean.isUnicodeSpecial(tokens[self.start_idx + 1])) {
-                token += tokens[self.start_idx + 1];
-                self.start_idx++;
-            }
-        }
-        // `𝓝[>] x` / `𝓝[≠] x` — a lone relation symbol as the whole bracket content is a word.
-        if (this instanceof L.LeanCaret && tokens[self.start_idx - 1] === '[' && tokens[self.start_idx + 1] === ']' &&
-            (token === '>' || token === '<' || token === '≠' || token === '≥' || token === '≤'))
-            return this.parent.insert_word(this, token);
-
         switch (token) {
+            case '"':
+                return this.parseDoubleQuotes(token, self, false);
             case 'import':
             case 'namespace':
             case 'section':
@@ -882,8 +904,9 @@ export class Lean extends IndentedNode {
                     tokens[self.start_idx + k + 1] !== '|' &&
                     tokens[self.start_idx + k + 1] !== '>'
                 ) {
-                    caret = L.LeanWith.findAlternativeCaret(this.parent, indent);
+                    caret = L.LeanDeclarationEquations.findAlternativeCaret(this.parent, indent);
                     caret ??= L.Lean_fun.findAlternativeCaret(this.parent, indent, newline_count);
+                    if (!caret && k === j) caret = L.Lean_def.openEquations(this.parent, indent, newline_count);
                 }
                 if (!caret && tokens[self.start_idx + k] === '∂' && indent > 0)
                     caret = L.Lean_int.continueMeasure(this, indent);
@@ -905,6 +928,16 @@ export class Lean extends IndentedNode {
                 // caret under the shown term stays empty and reprints before `from`.
                 if (!caret && indent > 0 && tokens[self.start_idx + k] === 'from')
                     caret = L.Lean_show.continueFrom(this, indent, newline_count);
+                if (!caret && k === j && tokens[self.start_idx + j] === ')') {
+                    for (let group = this.parent; group; group = group.parent) {
+                        if (!(group instanceof L.LeanPairedGroup)) continue;
+                        if (group instanceof L.LeanParenthesis && group.arg instanceof L.LeanArgsIndented) {
+                            group.closingBreak = '\n'.repeat(newline_count) + ' '.repeat(indent);
+                            caret = this;
+                        }
+                        break;
+                    }
+                }
                 if (!caret)
                     caret = this.parent.insert_newline(this, newline_count, indent, tokens[self.start_idx + k]);
                 self.start_idx += j - 1;
@@ -1071,6 +1104,7 @@ export class Lean extends IndentedNode {
                 }
                 return this.parent.insert_word(this, token);
             case '<':
+                if (this.isBracketedRelation(self)) return this.parent.insert_word(this, token);
                 if (tokens[self.start_idx + 1] === '=') {
                     self.start_idx++;
                     return this.push_binary(L.Lean_le);
@@ -1095,6 +1129,7 @@ export class Lean extends IndentedNode {
                 }
                 return this.push_arithmetic(token);
             case '>':
+                if (this.isBracketedRelation(self)) return this.parent.insert_word(this, token);
                 if (tokens[self.start_idx + 1] === '=') {
                     self.start_idx++;
                     token += '=';
@@ -1105,6 +1140,7 @@ export class Lean extends IndentedNode {
                 return this.push_arithmetic(token);
             case '≤':
             case '≥': {
+                if (this.isBracketedRelation(self)) return this.parent.insert_word(this, token);
                 // `≤ᵐ[μ]` / `≥ᶠ[l]` — optional unicode superscript + optional [modifier], like `=ᵐ[μ]`.
                 const Ctor = token === '≤' ? L.Lean_le : L.Lean_ge;
                 let superscript = '';
@@ -1308,6 +1344,9 @@ export class Lean extends IndentedNode {
                 if (next === '>') {
                     self.start_idx++;
                     if (tokens[self.start_idx + 1] === '.') {
+                        let i = self.start_idx - 2;
+                        while (tokens[i] === ' ') i--;
+                        if (tokens[i] === '\n') this.pendingOpLead = self.start_idx - i - 2;
                         self.start_idx++;
                         return this.push_arithmetic('|>.');
                     }
@@ -1537,13 +1576,14 @@ export class Lean extends IndentedNode {
             case '↔':
             case '∧':
             case '∨':
-            case '≠':
             case '≡':
             case '≢':
             case '≍':
             case '≈':
             case '∣':
                 return this.push_arithmetic(token);
+            case '≠':
+                return this.isBracketedRelation(self) ? this.parent.insert_word(this, token) : this.push_arithmetic(token);
             case '≃': {
                 // `≃ᵐ`, `≃L[ℝ]` / `≃ₐ[R]` (AlgEquiv), `≃+` / `≃*` / `≃+*` (Add/Mul/RingEquiv).
                 const ae = tokens[self.start_idx + 1] === 'ᵐ';
@@ -1807,7 +1847,22 @@ export class Lean extends IndentedNode {
                     }
                     return node;
                 }
+            case 's!':
+            case 'm!':
+                if (tokens[self.start_idx + 1] === '"') return this.parseDoubleQuotes(token, self, true);
+                // Without an adjacent quote these are ordinary identifiers.
             default: {
+                // `ℕ∞` (ENat) and any run of adjacent non-ASCII symbols with no space in
+                // between glue into one token — unless a symbol is an operator/delimiter/
+                // bigop/postfix that `parse` keeps separate (`a ≤ b` needs `≤`, `→ₗ` needs
+                // `→`, `x⁻¹` needs `⁻¹`).
+                if (Lean.isNonAsciiSymbol(token) && !Lean.isUnicodeSpecial(token)) {
+                    while (Lean.isNonAsciiSymbol(tokens[self.start_idx + 1]) &&
+                           !Lean.isUnicodeSpecial(tokens[self.start_idx + 1])) {
+                        token += tokens[self.start_idx + 1];
+                        self.start_idx++;
+                    }
+                }
                 const tokenOrig = token;
                 const index = tactics.binary_search(tokenOrig, (a, b) =>
                     a < b ? -1 : a > b ? 1 : 0

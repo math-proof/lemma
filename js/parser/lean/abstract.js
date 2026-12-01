@@ -81,6 +81,23 @@ export class LeanArgs extends Lean {
         throw new Error(`insert_calc: unexpected for ${this.constructor.name}`);
     }
 
+    /**
+     * An `if` arriving at the trailing caret of any argument list starts an
+     * `LeanIte` there (`f [a, if p then x else y]`, `g (if p then x else y)`).
+     * Only the last caret is consumed; otherwise the keyword is not at a hole
+     * and we defer to an enclosing handler. `LeanArgsNewLineSeparated` overrides
+     * this identically; the base definition covers comma-/space-separated lists
+     * (and any other `LeanArgs` subclass) so an `if` inside a bracket that is a
+     * function argument no longer falls through to `LeanBracket` and throws.
+     */
+    insert_if(caret) {
+        if (!(caret instanceof L.LeanCaret)) return undefined;
+        const last = this.args[this.args.length - 1];
+        if (last !== caret) return undefined;
+        this.replace(caret, new L.LeanIte([caret], caret.indent, caret.level));
+        return caret;
+    }
+
     insert_tactic(caret, func) {
         if (caret instanceof L.LeanCaret) {
             // A nullary tactic (`simp`) reuses the statement caret opened on the

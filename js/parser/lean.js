@@ -134,6 +134,8 @@ export {
 } from './lean/args.js';
 export {
     LeanSyntax,
+    LeanDeclarationEquations,
+    LeanWith,
     LeanTactic,
     LeanBy,
     LeanAt,
@@ -149,7 +151,7 @@ export {
     Lean_syntax,
     Lean_lemma,
 } from './lean/decl.js';
-export { LeanParenthesis } from './lean/paired.js';
+export { LeanDoubleQuotes, LeanParenthesis } from './lean/paired.js';
 export {
     LeanArithmetic,
     LeanAdd,
@@ -182,6 +184,10 @@ export {
     LeanUnaryArithmeticPost,
 } from './lean/arithmetic.js';
 
+function tokenize(text) {
+    return text.match(/[A-Za-z_](?:[\w'?]|!(?!=))*|\w+|\W/gu) ?? [];
+}
+
 export class LeanParser extends AbstractParser {
     constructor() {
         super(null);
@@ -213,10 +219,9 @@ export class LeanParser extends AbstractParser {
         this.init();
         const appendedNewline = !text.endsWith('\n');
         if (appendedNewline) text += '\n';
-        this.tokens = Array.from(text.matchAll(/\w+|\W/gu), (m) => m[0]);
+        this.tokens = tokenize(text);
         const { tokens } = this;
         const length = tokens.length;
-        // `\n` is a token of its own, so the token line is available before parsing.
         this.tokenLine = new Int32Array(length);
         let line = 1;
         for (let i = 0; i < length; i++) {

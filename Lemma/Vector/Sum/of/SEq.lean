@@ -1,4 +1,4 @@
-import Def.Fun.Type
+import Def.Function.Type
 import Lemma.Vector.Val.of.SEq
 open Vector
 

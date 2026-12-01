@@ -153,7 +153,7 @@ export class Lean_fun extends LeanArgs {
 
     /**
      * Newline before another `|` arm: find the match lambda owning this indent and
-     * append a blank arm slot. Mirrors `LeanWith.findAlternativeCaret`.
+     * append a blank arm slot. Mirrors `LeanDeclarationEquations.findAlternativeCaret`.
      */
     static findAlternativeCaret(node, indent, newline_count = 1) {
         for (let p = node; p; p = p.parent) {

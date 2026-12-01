@@ -4,9 +4,14 @@ import Initialize.Tactic.Attr.Basic
 open ProbabilityTheory MeasureTheory
 
 
+/--
+attribute generated:
+- [path](?lemma=Random.Indep.et.Indep.IndepJoint)
+- [And.left](?lemma=Random.Indep.IndepJoint.fst)
+- [And.right](?lemma=Random.Indep.IndepJoint.snd)
+-/
 @[path, And.left, And.right]
 private lemma main
-  {Ω α β γ : Type*}
   [MeasurableSpace Ω]
   [ReferenceMeasure α] [ReferenceMeasure β] [ReferenceMeasure γ]
   {π : Measure Ω}

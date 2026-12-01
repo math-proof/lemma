@@ -1,5 +1,5 @@
 import Lemma.Random.All_EqProb_Cond.of.Indep
-import Lemma.Random.Indep.Indep.of.IndepJoint
+import Lemma.Random.Indep.et.Indep.IndepJoint
 import Lemma.Random.SinglePSpace.of.IndepFun
 import Initialize.Tactic.Attr.Basic
 open Random MeasureTheory ProbabilityTheory
@@ -22,9 +22,9 @@ private lemma main
   (h : (x, y) ⟂ᵢ[π] z) :
 -- imply
   have : SinglePSpace π (x, z) :=
-    SinglePSpace.of.IndepFun (Indep.Indep.of.IndepJoint h).left
+    SinglePSpace.of.IndepFun (Indep.et.Indep.IndepJoint h).left
   have : SinglePSpace π (y, z) :=
-    SinglePSpace.of.IndepFun (Indep.Indep.of.IndepJoint h).right
+    SinglePSpace.of.IndepFun (Indep.et.Indep.IndepJoint h).right
   (∀ᵐ «\sf{x}» ∂ReferenceMeasure.measure,
     ∀ᵐ «\sf{z}» ∂π.map z,
       ℙ[π](x = «\sf{x}» | z = «\sf{z}») = ℙ[π](x = «\sf{x}»)) ∧
@@ -32,8 +32,8 @@ private lemma main
     ∀ᵐ «\sf{z}» ∂π.map z,
       ℙ[π](y = «\sf{y}» | z = «\sf{z}») = ℙ[π](y = «\sf{y}»)) :=
 -- proof
-  ⟨All_EqProb_Cond.of.Indep (Indep.Indep.of.IndepJoint h).left,
-    All_EqProb_Cond.of.Indep (Indep.Indep.of.IndepJoint h).right⟩
+  ⟨All_EqProb_Cond.of.Indep (Indep.et.Indep.IndepJoint h).left,
+    All_EqProb_Cond.of.Indep (Indep.et.Indep.IndepJoint h).right⟩
 
 
 -- created on 2023-03-23

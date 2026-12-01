@@ -1749,12 +1749,12 @@ export class LeanTacticBlock extends LeanUnary {
 
 }
 
-export class LeanWith extends LeanArgs {
+export class LeanDeclarationEquations extends LeanArgs {
     static { this.register(); }
 
     static findAlternativeCaret(node, indent) {
         for (let p = node; p; p = p.parent) {
-            if (p instanceof LeanWith && p.indent === indent) {
+            if (p instanceof LeanDeclarationEquations && p.indent === indent) {
                 const cases = p.args;
                 if (cases.length > 0) {
                     const c = cases[cases.length - 1];
@@ -1783,6 +1783,101 @@ export class LeanWith extends LeanArgs {
     is_indented() {
         return false;
     }
+
+    get stack_priority() {
+        return 17;
+    }
+
+    strFormat() {
+        return this.args.map(() => '%s').join('\n');
+    }
+
+    relocate_last_comment() {
+        const a = this.args[this.args.length - 1];
+        a.relocate_last_comment();
+    }
+
+    insert_newline(caret, newline_count, indent, next) {
+        if (this.indent > indent) {
+            return super.insert_newline(caret, newline_count, indent, next);
+        }
+        const cases = this.args;
+        if (cases.length > 0) {
+            let c = cases[cases.length - 1];
+            if (c instanceof L.LeanCaret) return c;
+            if (next === '|') {
+                if (c instanceof L.LeanBar || c.is_comment()) {
+                    const nc = new L.LeanCaret(this.indent, c.level);
+                    this.push(nc);
+                    return nc;
+                }
+            }
+        }
+        return super.insert_newline(caret, newline_count, indent, next);
+    }
+
+    insert_bar(caret, prevToken, next) {
+        const cases = this.args;
+        const last = cases[cases.length - 1];
+        if (last === caret) {
+            if (caret instanceof L.LeanCaret) {
+                this.replace(caret, new L.LeanBar(caret, this.indent, caret.level));
+                return caret;
+            }
+            const $new = new L.LeanCaret(this.indent, caret.level);
+            this.replace(caret, new L.LeanCond(caret, $new, this.indent, caret.level));
+            return $new;
+        }
+        throw new Error(`LeanDeclarationEquations.insert_bar: unexpected for ${this.constructor.name}`);
+    }
+
+    insert_tactic(caret, token) {
+        if (caret instanceof L.LeanCaret) return this.insert_word(caret, token);
+        return super.insert_tactic(caret, token);
+    }
+
+    insert_comma(caret) {
+        if (caret === this.args[this.args.length - 1]) {
+            const $new = new L.LeanCaret(this.indent, caret.level);
+            this.replace(caret, new L.LeanArgsCommaSeparated([caret, $new], this.indent, caret.level));
+            return $new;
+        }
+        throw new Error(`LeanDeclarationEquations.insert_comma: unexpected for ${this.constructor.name}`);
+    }
+
+    tokens_bar_separated() {
+        if (this.args.length === 1 && this.args[0] instanceof L.LeanCond) {
+            return this.args[0].tokens_bar_separated();
+        }
+        return [];
+    }
+
+    unique_token(indent) {
+        if (this.args.length === 1) {
+            const stmt = this.args[0];
+            if (stmt instanceof L.LeanCond || stmt instanceof L.LeanArgsSpaceSeparated) {
+                return stmt.unique_token(indent);
+            }
+        }
+        return undefined;
+    }
+
+    tokens_space_separated() {
+        if (this.args.length === 1 && this.args[0] instanceof L.LeanArgsSpaceSeparated) {
+            return this.args[0].tokens_space_separated();
+        }
+        return [];
+    }
+
+    echo() {
+        for (var arg of this.args) {
+            arg.echo();
+        }
+    }
+}
+
+export class LeanWith extends LeanDeclarationEquations {
+    static { this.register(); }
 
     /** `{ s with … }`: a structure update (the `with` closes a brace's space-separated head). */
     isStructUpdate() {
@@ -1825,11 +1920,6 @@ export class LeanWith extends LeanArgs {
         return `${this.operator}${s}${Array(this.args.length).fill('%s').join('\n')}`;
     }
 
-    relocate_last_comment() {
-        const a = this.args[this.args.length - 1];
-        a.relocate_last_comment();
-    }
-
     insert_newline(caret, newline_count, indent, next) {
         if (this.args.length === 1 && caret === this.args[0] && this.isStructUpdate()) {
             const brace = this.parent.parent;
@@ -1853,81 +1943,7 @@ export class LeanWith extends LeanArgs {
                 }
             }
         }
-        if (this.indent > indent) {
-            return super.insert_newline(caret, newline_count, indent, next);
-        }
-        const cases = this.args;
-        if (cases.length > 0) {
-            let c = cases[cases.length - 1];
-            if (c instanceof L.LeanCaret) return c;
-            if (next === '|') {
-                if (c instanceof L.LeanBar || c.is_comment()) {
-                    const nc = new L.LeanCaret(this.indent, c.level);
-                    this.push(nc);
-                    return nc;
-                }
-            }
-        }
         return super.insert_newline(caret, newline_count, indent, next);
-    }
-
-    insert_bar(caret, prevToken, next) {
-        const cases = this.args;
-        const last = cases[cases.length - 1];
-        if (last === caret) {
-            if (caret instanceof L.LeanCaret) {
-                this.replace(caret, new L.LeanBar(caret, this.indent, caret.level));
-                return caret;
-            }
-            const $new = new L.LeanCaret(this.indent, caret.level);
-            this.replace(caret, new L.LeanCond(caret, $new, this.indent, caret.level));
-            return $new;
-        }
-        throw new Error(`LeanWith.insert_bar: unexpected for ${this.constructor.name}`);
-    }
-
-    insert_tactic(caret, token) {
-        if (caret instanceof L.LeanCaret) return this.insert_word(caret, token);
-        return super.insert_tactic(caret, token);
-    }
-
-    insert_comma(caret) {
-        if (caret === this.args[this.args.length - 1]) {
-            const $new = new L.LeanCaret(this.indent, caret.level);
-            this.replace(caret, new L.LeanArgsCommaSeparated([caret, $new], this.indent, caret.level));
-            return $new;
-        }
-        throw new Error(`LeanWith.insert_comma: unexpected for ${this.constructor.name}`);
-    }
-
-    tokens_bar_separated() {
-        if (this.args.length === 1 && this.args[0] instanceof L.LeanCond) {
-            return this.args[0].tokens_bar_separated();
-        }
-        return [];
-    }
-
-    unique_token(indent) {
-        if (this.args.length === 1) {
-            const stmt = this.args[0];
-            if (stmt instanceof L.LeanCond || stmt instanceof L.LeanArgsSpaceSeparated) {
-                return stmt.unique_token(indent);
-            }
-        }
-        return undefined;
-    }
-
-    tokens_space_separated() {
-        if (this.args.length === 1 && this.args[0] instanceof L.LeanArgsSpaceSeparated) {
-            return this.args[0].tokens_space_separated();
-        }
-        return [];
-    }
-
-    echo() {
-        for (var arg of this.args) {
-            arg.echo();
-        }
     }
 }
 
@@ -1964,23 +1980,20 @@ export class LeanAttribute extends LeanUnary {
     }
 
     push_accessibility($new, accessibility) {
-        switch ($new) {
-            case 'Lean_theorem':
-            case 'Lean_lemma':
-            case 'Lean_def':
-            case 'Lean_abbrev':
-            case 'Lean_instance': {
-                $new = L[$new];
-                const {level, indent} = this;
-                const caret = new L.LeanCaret(indent, level);
-                const replacement = new $new(accessibility, caret, indent, level);
-                this.parent.replace(this, replacement);
-                replacement.attribute = this;
-                return caret;
-            }
-            default:
-                throw new Error(`push_accessibility is unexpected for ${this.constructor.name}`);
-        }
+        // An attribute can attach to any following declaration (`@[simp] theorem`,
+        // `@[expose] public section`, `@[reducible] def`, …). Build the declaration
+        // node and swap it in for the attribute, stashing the attribute on the
+        // declaration so it round-trips. Every declaration constructor accepts the
+        // `(accessibility, caret, indent, level)` form (see `Lean_def` / `Lean_section`
+        // / `LeanCommand`), with `accessibility = null` for the no-modifier case.
+        const Ctor = L[$new];
+        if (!Ctor) throw new Error(`push_accessibility: unknown declaration ${$new} for ${this.constructor.name}`);
+        const {level, indent} = this;
+        const caret = new L.LeanCaret(indent, level);
+        const replacement = new Ctor(accessibility, caret, indent, level);
+        this.parent.replace(this, replacement);
+        replacement.attribute = this;
+        return caret;
     }
 
     sep() {

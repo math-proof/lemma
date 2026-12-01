@@ -36,7 +36,3 @@ the join of the values. For a matrix it gives the column maxima pointwise.
 def Function.max {α β : Type*} [Fintype α] [Nonempty α] [SemilatticeSup β]
     (v : α → β) : β :=
   Finset.univ.sup' Finset.univ_nonempty v
-
-/-- `v.max' = max_b v b` for a vector, and the row maxima (over the last axis) for a matrix (py `ReducedMax`). -/
-def Function.max' {α β δ : Type*} [Function.ReduceMax (α → β) δ] (v : α → β) : δ :=
-  Function.ReduceMax.reduce v

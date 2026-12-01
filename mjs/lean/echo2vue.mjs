@@ -308,6 +308,9 @@ export function prepareEchoSource(tree) {
     tree.kwargs.moduleFile = true;
     tree.args.shift();
     Lean.shiftLines(tree, headerLine + 1, -1);
+    // The gap after the removed header can leave the first statement below line 1.
+    const firstStatement = tree.args.find(stmt => stmt?.height > 0);
+    if (firstStatement) tree.line = firstStatement.line;
     for (const stmt of tree.args) {
       if (isLeanImport(stmt)) stmt.kwargs.accessibility = undefined;
     }

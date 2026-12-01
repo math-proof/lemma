@@ -16,11 +16,15 @@ import { Lean } from './base.js';
 const L = Lean.classes;
 
 /**
- * Conjuncts of a `∧` chain whose source breaks a line after some `∧`, else null.
+ * Conjuncts of a `∧` chain, else null. Only splits when the source breaks a
+ * line after some `∧`, unless `force` (a top-level conclusion: one conjunct
+ * per line regardless of the source layout).
  * @param {unknown} node
+ * @param {boolean} [force]
  */
-function landMultilineConjuncts(node) {
+function landMultilineConjuncts(node, force = false) {
     if (!(node instanceof L.Lean_land)) return null;
+    if (force && node.isEqChain()) return null;
     const out = [];
     let multiline = false;
     const walk = (n) => {
@@ -31,7 +35,7 @@ function landMultilineConjuncts(node) {
         } else out.push(L.LeanParenthesis.peelLatex(n)); // own line: parentheses are redundant (unless a tuple / `·` section)
     };
     walk(node);
-    return multiline && out.length > 1 ? out : null;
+    return (multiline || force) && out.length > 1 ? out : null;
 }
 
 /**
@@ -40,7 +44,7 @@ function landMultilineConjuncts(node) {
  * @param {any} syntax
  */
 function implyConclusionLatex(node, syntax) {
-    const parts = landMultilineConjuncts(node);
+    const parts = landMultilineConjuncts(node, true);
     if (!parts) return node.toLatex ? node.toLatex(syntax) : strStmt(node);
     const rows = parts.map(
         (c, i) => `&${c.toLatex ? c.toLatex(syntax) : strStmt(c)}${i < parts.length - 1 ? ' \\land' : ''}`,

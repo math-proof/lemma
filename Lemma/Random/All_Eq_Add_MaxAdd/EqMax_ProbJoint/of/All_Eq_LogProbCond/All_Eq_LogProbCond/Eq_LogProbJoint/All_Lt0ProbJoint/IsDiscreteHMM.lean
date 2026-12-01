@@ -1,6 +1,6 @@
 import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
 import Syntax.Order.Max
-import Def.Fun.Type
+import Def.Function.Type
 import Def.Algebra.BigOperators.Reduced
 import Instance.Algebra.BigOperators.Reduced.Part3
 import Instance.Analysis.SpecialFunctions.Exponential

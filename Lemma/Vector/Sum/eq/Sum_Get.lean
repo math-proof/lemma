@@ -1,5 +1,5 @@
 import Def.Data.Vector.Basic
-import Def.Fun.Type
+import Def.Function.Type
 import Instance.Data.Fin.Fun
 import Instance.Data.Vector.Vector
 import Lemma.List.Sum.eq.SumFinLength_Get

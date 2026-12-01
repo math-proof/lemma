@@ -1,5 +1,5 @@
 import Def.Data.Vector.Basic
-import Def.Fun.Type
+import Def.Function.Type
 import Notation.Data.Vector.Cons
 import Instance.Data.Vector.Vector
 import Lemma.List.SumCons.eq.Add_Sum

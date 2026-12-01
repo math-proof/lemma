@@ -539,33 +539,34 @@ def Expr.andProj (type value : Expr) (left : Bool) : Expr × Expr :=
   (typeTelescope, valueTelescope)
 
 /--
-Generated declaration name for an `And.left`/`And.right` projection.
-
-`Section.Type1.Type2.of.Givens` maps to `Section.Type1.of.Givens` (left) or
-`Section.Type2.of.Givens` (right). When `Type1 = Type2` both targets coincide, so a
-`.fst` / `.snd` suffix is appended.
-
-For a triple `Type1.Type2.Type3.of.Givens`, `And.left` keeps Type1 only and appends
-`.fst` when `Type1 = Type2` (not when Type1 merely equals Type3).
+Projection tokens for binary `Section.Type1.et.Type2.Givens` and legacy
+`Section.Type1.Type2.of.Givens` paths. Equal conjunct names get `.fst` and
+`.snd` suffixes. For a legacy triple, the left projection compares the
+first two conjuncts when deciding whether to append `.fst`.
 -/
-def Name.andProjName (moduleTokens : List String) (declName : Name) (left : Bool) : Name :=
+def List.andProjTokens (moduleTokens : List String) (left : Bool) : List String := Id.run do
+  if let some i := moduleTokens.splitAtOf.1.idxOf? "et" then
+    let (pre, rest) := moduleTokens.splitAt i
+    if let (lhs :: ns, _ :: rhs :: givens) := (pre.reverse, rest) then
+      let base := ns.reverse ++ [(if left then lhs else rhs)] ++ givens
+      return if lhs == rhs then base ++ [if left then "fst" else "snd"] else base
   let leftTokens := moduleTokens.andLeftTokens
   let rightTokens := moduleTokens.andRightTokens
-  let base := (if left then leftTokens else rightTokens).foldl Name.str default
+  let base := if left then leftTokens else rightTokens
   let (pre, _) := moduleTokens.splitAtOf
-  let base :=
-    if left then
-      -- And.left: `.fst` when Type1 = Type2
-      if pre.length ≥ 4 then
-        if leftTokens == moduleTokens.andRightLeftTokens then base.str "fst" else base
-      else if leftTokens == rightTokens then
-        base.str "fst"
-      else
-        base
+  return if left then
+    if pre.length ≥ 4 then
+      if leftTokens == moduleTokens.andRightLeftTokens then base ++ ["fst"] else base
+    else if leftTokens == rightTokens then
+      base ++ ["fst"]
     else
-      -- And.right (binary): `.snd` when Type1 = Type2
-      if leftTokens == rightTokens then base.str "snd" else base
-  base.lemmaName declName
+      base
+  else
+    if leftTokens == rightTokens then base ++ ["snd"] else base
+
+/-- Generated declaration name for an `And.left` or `And.right` projection. -/
+def Name.andProjName (moduleTokens : List String) (declName : Name) (left : Bool) : Name :=
+  ((moduleTokens.andProjTokens left).foldl Name.str default).lemmaName declName
 
 /--
 Generated declaration name for an `And.right.left` / `And.right.right` projection.

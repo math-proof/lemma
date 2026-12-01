@@ -26,6 +26,7 @@ export class LeanMethodChaining extends LeanBinary {
     }
 
     strFormat() {
-        return '%s |>.%s';
+        const lead = this.opLeadIndent;
+        return typeof lead === 'number' ? `%s\n${' '.repeat(lead)}|>.%s` : '%s |>.%s';
     }
 }

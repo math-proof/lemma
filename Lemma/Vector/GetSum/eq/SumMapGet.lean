@@ -1,4 +1,4 @@
-import Def.Fun.Type
+import Def.Function.Type
 import Instance.Data.Fin.Fun
 import Lemma.Vector.EqGet0_0
 import Lemma.Vector.GetAdd.eq.AddGetS

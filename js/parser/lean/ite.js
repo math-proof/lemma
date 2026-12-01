@@ -7,6 +7,7 @@
  */
 import { LeanArgs } from './abstract.js';
 import { Lean } from './base.js';
+import { leanSubtreeContains } from './utility.js';
 
 const L = Lean.classes;
 
@@ -124,11 +125,22 @@ export class LeanIte extends LeanArgs {
                 return caret;
             }
         }
+        // A nested `if` that extends a branch term already in place, e.g.
+        // `then\n  return if p then x else y`. The branch holds a completed
+        // term (not its caret), so start a nested `LeanIte` and join it to that
+        // term as space-separated application — the same construction
+        // `Lean.insert_ite` produces for `term if …` at statement level.
+        if (this.then != null && (this.then === caret || leanSubtreeContains(this.then, caret)))
+            return caret.parent.insert_ite(caret);
+        if (this.else != null && (this.else === caret || leanSubtreeContains(this.else, caret)))
+            return caret.parent.insert_ite(caret);
         throw new Error(`LeanIte.insert_if: unexpected for ${this.constructor.name}`);
     }
 
     insert_newline(caret, newline_count, indent, next) {
         if (caret === this.then) {
+            if (indent <= this.indent && next !== 'else' && !(caret instanceof L.LeanCaret))
+                return super.insert_newline(caret, newline_count, indent, next);
             if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.Lean_let || next === 'else')
                 this.not_inline();
             if (caret instanceof L.LeanTactic || caret instanceof L.Lean_let) {
@@ -171,6 +183,11 @@ export class LeanIte extends LeanArgs {
     }
 
     insert_tactic(caret, func) {
+        if (caret instanceof L.LeanCaret && Lean.currentLine === this.line) {
+            let scope = this.parent;
+            while (scope && !(scope instanceof L.LeanBy || scope instanceof L.Lean_def)) scope = scope.parent;
+            if (!(scope instanceof L.LeanBy)) return this.insert_word(caret, func);
+        }
         if (caret instanceof L.LeanCaret) {
             this.replace(
                 caret,
@@ -290,6 +307,7 @@ export class LeanIte extends LeanArgs {
             if ($else === 0) return 'else if %s then';
             return 'if %s then';
         }
+        if (!$else) return this.inline ? 'if %s then %s' : 'if %s then\n%s';
         if (this.inline) return 'if %s then %s else %s';
         // `then\n  p / q else 0` — `else` stays on the branch line. A break here
         // prints `else` one line later than the stamps on `else` and its body.

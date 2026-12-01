@@ -3,29 +3,31 @@
  *
  * The path scheme is
  *
- *   Def/ClassType/ReturnType/Arg1Type/Arg2Type/…/<Last>.lean
+ *   Def/ClassType/ReturnType/Arg0Type/Arg1Type/….lean
  *
- * where the file name is the last class of the chain (the last argument's class,
- * or the return type when the ClassType argument is the last one).
+ * `Arg0Type` is the type of the explicit argument with De Bruijn index 0 (the
+ * last explicit argument), `Arg1Type` the type of the one with index 1, and so
+ * on. The file name is therefore the highest-index argument (`Arg1Type` for a
+ * two-argument declaration, `ReturnType` when there is no extra argument).
  *
  * ClassType is the first explicit argument whose type belongs to the namespace
- * the function is defined in. Every other explicit argument is an extra argument
- * and is appended after the return type in source order:
+ * the function is defined in; it takes the first path component and is not
+ * repeated among the argument components:
  *
  *   namespace Vector
  *   def sum (v : Vector α n) : α            -- ClassType = Vector
  *
  * For the function-view namespace `Function` every function type counts, and a
- * function type is named `Fun` + the class of its domain (`Fin` ⇒ `FunFin`,
- * `α` ⇒ `Fun`, `α → β → γ` ⇒ `Fun_Fun`). `Fun` is binary: when the codomain has
- * the same class as the domain both are kept and the name ends in `S`
- * (`Fin n → Fin n` ⇒ `FunFinS`).
+ * function type is named `Function` + the class of its domain (`Fin` ⇒
+ * `FunctionFin`, `α` ⇒ `Function`, `α → β → γ` ⇒ `Function_Function`).
+ * `Function` is binary: when the codomain has the same class as the domain both
+ * are kept and the name ends in `S` (`Fin n → Fin n` ⇒ `FunctionFinS`).
  *
  * When no explicit argument has such a type there is no ClassType: the
  * declaration is a static method of its namespace and the path starts with the
  * namespace instead:
  *
- *   Def/<Namespace>/<ReturnType>/<Arg1Type>/…
+ *   Def/<Namespace>/<ReturnType>/<Arg0Type>/…
  *
  * Usage:
  *   node mjs/defPath.mjs [--json|--table] [--def <name>] [--move] <file.lean>
@@ -156,7 +158,7 @@ function arithOperand(node) {
 /**
  * Structural class token of a type: constructor heads are concatenated and type
  * variables are elided, mirroring the fingerprint spelling. `Fin (m * n) → α`
- * is `Fun(Fin(Mul__))_` ⇒ `FunFinMul`; `Vector α n` ⇒ `Vector`; `n = n'` ⇒ `Eq`.
+ * is `Function(Fin(Mul__))_` ⇒ `FunctionFinMul`; `Vector α n` ⇒ `Vector`; `n = n'` ⇒ `Eq`.
  */
 function structToken(node) {
   const n = ungroup(node);
@@ -192,17 +194,17 @@ function functionClassName(node) {
   const arrow = ungroup(node);
   const [domain, codomain] = arrow.args || [];
   const suffix = domainSuffix(domain);
-  if (isArrow(codomain)) return `Fun${suffix}_${functionClassName(codomain)}`;
-  // Binary `Fun`: `Fin n → Fin n` keeps both arguments and is spelled `FunFinS`.
-  if (suffix && classNameOfType(codomain) === suffix) return `Fun${suffix}S`;
-  return `Fun${suffix}`;
+  if (isArrow(codomain)) return `Function${suffix}_${functionClassName(codomain)}`;
+  // Binary `Function`: `Fin n → Fin n` keeps both arguments and is spelled `FunctionFinS`.
+  if (suffix && classNameOfType(codomain) === suffix) return `Function${suffix}S`;
+  return `Function${suffix}`;
 }
 
 /**
  * Class token used as a path component for a type expression.
- * `Fin n → α` ⇒ `FunFin`, `Fin (m * n) → α` ⇒ `FunFinMul`, `α → β` ⇒ `Fun`,
- * `α → β → γ` ⇒ `Fun_Fun`, `List α` ⇒ `List`, `n = n'` ⇒ `Eq`; a bare type
- * variable ⇒ `Type`, `ℕ` ⇒ `Nat`.
+ * `Fin n → α` ⇒ `FunctionFin`, `Fin (m * n) → α` ⇒ `FunctionFinMul`, `α → β` ⇒
+ * `Function`, `α → β → γ` ⇒ `Function_Function`, `List α` ⇒ `List`,
+ * `n = n'` ⇒ `Eq`; a bare type variable ⇒ `Type`, `ℕ` ⇒ `Nat`.
  */
 export function classNameOfType(node) {
   if (!node) return "";
@@ -285,7 +287,7 @@ function namespaceName(node) {
 
 function namespacesMatch(qualifier, classToken) {
   if (!qualifier || !classToken) return false;
-  if (qualifier === "Function") return classToken === "Fun" || classToken.startsWith("Fun_") || /^Fun[A-Z]/.test(classToken);
+  if (qualifier === "Function") return classToken === "Function" || classToken.startsWith("Function_") || /^Function[A-Z]/.test(classToken);
   return classToken === qualifier || classToken === TYPE_TO_SECTION[qualifier];
 }
 
@@ -295,22 +297,22 @@ function componentsFor(qualifier, signature) {
   const returnClass = classNameOfType(returnNode);
   const argClass = (binder) => classNameOfType(binder.typeNode);
   const classAt = explicit.findIndex((binder) => namespacesMatch(qualifier, argClass(binder)));
+  // De Bruijn order: index 0 is the last explicit argument, so reversing the
+  // source order lists Arg0Type, Arg1Type, ….
+  const argClasses = (binders) => binders.map(argClass).reverse();
   if (classAt < 0) {
-    const parts = [qualifier, returnClass, ...explicit.map(argClass)].filter(Boolean);
+    const parts = [qualifier, returnClass, ...argClasses(explicit)].filter(Boolean);
     return { components: parts, classType: null };
   }
   const classType = argClass(explicit[classAt]);
   // Every other explicit argument is an extra argument, including ones written
   // before the ClassType (`Function.cons (a : α) … (v : Fin n → α)` ⇒ `/Type`).
-  const parts = [
-    classType,
-    returnClass,
-    ...explicit.filter((_, index) => index !== classAt).map(argClass),
-  ].filter(Boolean);
+  const extras = explicit.filter((_, index) => index !== classAt);
+  const parts = [classType, returnClass, ...argClasses(extras)].filter(Boolean);
   return { components: parts, classType };
 }
 
-/** `Def/FunFin/FunFin/Fun.lean` for `Function.map (v : Fin n → α) (f : α → β) : Fin n → β`. */
+/** `Def/FunctionFin/FunctionFin/Function.lean` for `Function.map (v : Fin n → α) (f : α → β) : Fin n → β`. */
 export function suggestedDefPath(qualifier, signature) {
   const result = componentsFor(qualifier, signature);
   if (!result || !result.components.length) return null;

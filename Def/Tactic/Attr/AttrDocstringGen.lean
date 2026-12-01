@@ -87,26 +87,9 @@ def customAttrHeads : List String :=
    "fin", "fin.comm", "fin.mp", "fin.mpr",
    "val", "Fun", "Fun.comm", "Fun.mp", "Fun.mpr", "subst", "cast", "cast.fin", "cast.Fun", "cast.comm", "mp and", "mpr and", "mp.comm and", "mpr.comm and"]
 
-/-- Generated module name for an `And.left`/`And.right` projection
-    (mirrors `Name.andProjName`): drop the other conjunct segment; append
-    `.fst` / `.snd` when Type1 = Type2. For a triple path, `And.left`
-    keeps Type1 only and appends `.fst` when Type1 = Type2 (not Type1 = Type3). -/
+/-- Generated module name for an `And.left` or `And.right` projection. -/
 def andProjModuleName (tokens : List String) (left : Bool) : String :=
-  let leftTokens := tokens.andLeftTokens
-  let rightTokens := tokens.andRightTokens
-  let base := if left then leftTokens else rightTokens
-  let (pre, _) := tokens.splitAtOf
-  let base :=
-    if left then
-      if pre.length ≥ 4 then
-        if leftTokens == tokens.andRightLeftTokens then base ++ ["fst"] else base
-      else if leftTokens == rightTokens then
-        base ++ ["fst"]
-      else
-        base
-    else
-      if leftTokens == rightTokens then base ++ ["snd"] else base
-  moduleName base
+  moduleName (tokens.andProjTokens left)
 
 /-- Generated module name for an `And.right.left`/`And.right.right` projection
     (mirrors `Name.andRightProjName`). When Type2 = Type3, nest under `.snd.fst` /
@@ -316,11 +299,11 @@ def formatAttrLabel (attr : String) : String :=
 
 def docstringFor (relPath : String) (attrs : List String) : IO String := do
   let tokens := tokensFromRelPath relPath
-  let pathModule := moduleName tokens
   let customAttrs := attrs.filter (· != "path") |>.filter isCustomAttr
   let rows ← ("path" :: customAttrs).mapM fun attr => do
     let label := formatAttrLabel attr
-    pure s!"- [{label}](?lemma={pathModule})"
+    let name ← attrLemmaNameIO relPath tokens attr
+    pure s!"- [{label}](?lemma={name})"
   return "/--\nattribute generated:\n" ++ String.intercalate "\n" rows ++ "\n-/"
 
 /-- Resolved lemma names, one per attribute, for `#check` verification in `py/docstring.py`. -/

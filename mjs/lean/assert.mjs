@@ -102,6 +102,18 @@ export function assertEchoSourceLines(tree, codeStr, trace = traceEchoSource(tre
     const anchor = occurrences[0]?.start ?? anchors.get(parents.get(node)) ?? 1;
     anchors.set(node, anchor);
     if (height === 0 && occurrences.length === 0) {
+      // Degenerate trailing newline placeholder (a bare caret under a one-arg
+      // `LeanArgsNewLineSeparated`, e.g. the break before `|` of a conditional
+      // probability `𝔼[…](body | cond)`): it prints no text, so the reprint drops it.
+      const parent = parents.get(node);
+      if (
+        node instanceof Lean.classes.LeanArgsNewLineSeparated &&
+        node.args.length === 1 && node.args[0] instanceof Lean.classes.LeanCaret
+      ) continue;
+      if (
+        node instanceof Lean.classes.LeanCaret &&
+        parent instanceof Lean.classes.LeanArgsNewLineSeparated && parent.args.length === 1
+      ) continue;
       const expected = blankLines.get(node) ?? (node === eofCaret ? fileLines : anchor);
       if (actual !== expected) {
         problems.push(node.constructor.name + ' stamped ' + actual + ', empty at ' + expected);

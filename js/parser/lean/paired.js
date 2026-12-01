@@ -185,6 +185,8 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
     push_right(funcName) {
         if (this.constructor.name === funcName) {
             this.is_closed = true;
+            if (this.arg instanceof L.LeanCaret && Lean.currentLine === this.line)
+                this.arg.line = this.line;
             // `a[i]'(proof)` is a complete term; stay on the get-elem so `*`, `.`, `[` bind outside the proof.
             if (this.parent instanceof L.LeanGetElemQuote && this.parent.args[2] === this)
                 return this.parent;
@@ -218,6 +220,22 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
             format += close;
         }
         return format;
+    }
+}
+
+export class LeanDoubleQuotes extends LeanPairedGroup {
+    static { this.register(); }
+
+    get operator() {
+        return [this.prefix + '"', '"'];
+    }
+
+    prefix = '';
+
+    toJSON(ctx = { leaves: new Map() }) {
+        const literal = String(this);
+        if (!ctx.leaves.has(literal)) ctx.leaves.set(literal, ctx.leaves.size + 1);
+        return '$' + ctx.leaves.get(literal);
     }
 }
 
@@ -260,8 +278,20 @@ export class LeanParenthesis extends LeanPairedGroup {
         return '()';
     }
 
+    /**
+     * A parenthesized operand of `⟂ᵢ` is a *joint* random variable: give it the
+     * head `Joint` in the fingerprint instead of being transparent.
+     * `(x, y) ⟂ᵢ[π] z` → `{"Indep":[{"Joint":["$1","$2"]},"$3"]}`.
+     * @param {{leaves: Map<string, number>, binders: string[]}} [ctx]
+     */
+    toJSON(ctx = { leaves: new Map() }) {
+        const inner = this.arg.toJSON(ctx);
+        return this.parent instanceof L.Lean_perp ? { Joint: [inner] } : inner;
+    }
+
     argFormat() {
         const arg = this.arg;
+        if (this.closingBreak) return '%s' + this.closingBreak;
         if (arg instanceof L.LeanBy) {
             const stmt = arg.arg;
             if (stmt instanceof L.LeanStatements) {
@@ -270,6 +300,11 @@ export class LeanParenthesis extends LeanPairedGroup {
                     return `%s${' '.repeat(this.indent)}`;
                 }
             }
+        }
+        // `𝔼[…](` ⏎ `body)` / `(` ⏎ `…`: the content starts on a later source line, so
+        // the reprint keeps that break instead of pulling it onto the opening line.
+        if (typeof arg?.line === 'number' && typeof this.line === 'number' && arg.line > this.line) {
+            return `\n${' '.repeat(this.indent + 2)}%s`;
         }
         return '%s';
     }

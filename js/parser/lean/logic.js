@@ -273,6 +273,11 @@ export class Lean_land extends LeanLogic {
         return super.toLatex(syntax);
     }
 
+    /** Connected plain-eq chain (`a = b ∧ b = c`) — one chained equality, never one row per conjunct. */
+    isEqChain() {
+        return eqChainSides(this) !== null;
+    }
+
     insert_newline(caret, newline_count, indent, next) {
         if (caret === this.rhs && caret instanceof L.LeanCaret) {
             if (indent >= this.indent) {

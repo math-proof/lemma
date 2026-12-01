@@ -8,7 +8,7 @@
  * call time, so the import graph follows the inheritance tree.
  */
 import { LeanArgs, LeanBinary } from './abstract.js';
-import { LeanSyntax } from './tactic.js';
+import { LeanDeclarationEquations, LeanSyntax } from './tactic.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
@@ -77,6 +77,30 @@ export class Lean_def extends LeanArgs {
 
     get assignment() {
         return this.args[1];
+    }
+
+    static openEquations(node, indent, newlineCount) {
+        for (let p = node; p; p = p.parent) {
+            if (p instanceof L.LeanAssign || p instanceof LeanDeclarationEquations) return null;
+            const declaration = p instanceof Lean_def;
+            const local = p instanceof L.Lean_let;
+            if (!declaration && !local) continue;
+            if (indent <= p.indent) return null;
+            const header = declaration ? p.assignment : p.arg;
+            if (declaration ? p.operator !== 'def' : p.operator !== 'let' || header.firstToken()?.text !== 'rec')
+                return null;
+            const equations = new LeanDeclarationEquations(header, indent, header.level);
+            equations.line = header.line;
+            if (declaration) p.assignment = equations;
+            else p.arg = equations;
+            let caret;
+            for (let i = 1; i <= newlineCount; i++) {
+                caret = new L.LeanCaret(indent, header.level).stampFollowingLine(i);
+                equations.push(caret);
+            }
+            return caret;
+        }
+        return null;
     }
 
     set assignment(v) {

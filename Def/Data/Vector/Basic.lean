@@ -3,17 +3,17 @@ module
 public import Mathlib.Data.Vector.MapLemmas
 public import Theorem.List.LengthRange.eq.Length
 public import Def.Data.List.List.Basic
-public import Def.FunFin.List
+public import Def.FunctionFin.List
 public import Def.Function.FunFinS.Nat
 public import Def.Function.FunFin.Nat.Type
-public import Def.FunFin.Nat
-public import Def.FunFin.Type
-public import Def.FunFin.Type.Type
-public import Def.FunFin.FunFin.Fun_Fun.FunFin
-public import Def.FunFin.FunFin.Fun
-public import Def.FunFin.FunFin.Type
-public import Def.FunFin.FunFin.Nat
-public import Def.FunFin.FunFin
+public import Def.FunctionFin.Nat
+public import Def.FunctionFin.Type
+public import Def.FunctionFin.Type.Type
+public import Def.FunctionFin.FunctionFin.FunctionFin.Function_Function
+public import Def.FunctionFin.FunctionFin.Function
+public import Def.FunctionFin.FunctionFinAdd_1.Type
+public import Def.FunctionFin.FunctionFin.Nat
+public import Def.FunctionFin.FunctionFin
 
 public import Def.Vector.Vector.Slice.Nat
 public import Def.Slice.FunFinS.Nat

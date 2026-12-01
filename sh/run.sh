@@ -422,41 +422,51 @@ Not() {
 }
 
 emit_synthetic() {
-  # Record synthetic dual rows so the orphan DELETE and the
-  # deleted-module detection below do not treat them as gone.
-  syntheticModules[$1]=1
-  echo "  (\"$1\", '[]', '[]', '[]', '[]', '[]', '{\"error\":[]}', '[]')," >> "$TEST_SQL"
+  local target=$1
+  # Keep real modules authoritative, including ones outside a filtered run.
+  if [[ -n "${syntheticModules[$target]+x}" || -f "Lemma/${target//./\/}.lean" ]]; then
+    return
+  fi
+  syntheticModules[$target]=1
+  echo "  (\"$target\", '[]', '[]', '[]', '[]', '[]', '{\"error\":[]}', '[]')," >> "$TEST_SQL"
 }
 
-# Mirror List.andLeftTokens / List.andRightTokens / Name.andProjName from Def/Tactic/Attr/Basic.lean:
-# Section.Type1.Type2.of.Givens -> Section.Type1.of.Givens (left) or Section.Type2.of.Givens (right);
-# when Type1 = Type2, append .fst / .snd.
+# Mirror List.andProjTokens from Def/Tactic/Attr/Basic/Part2.lean.
 and_proj_module() {
   local module=$1 left=$2
-  local -a tokens pre rest leftTokens rightTokens
+  local -a tokens pre rest leftTokens rightTokens middleTokens
   IFS='.' read -ra tokens <<< "$module"
-  local ofIdx=-1 i
+  local ofIdx=${#tokens[@]} etIdx=-1 i lhs rhs
   for i in "${!tokens[@]}"; do
     if [[ "${tokens[$i]}" == "of" ]]; then ofIdx=$i; break; fi
+    if [[ "${tokens[$i]}" == "et" && $etIdx -lt 0 ]]; then etIdx=$i; fi
   done
-  if [ "$ofIdx" -lt 2 ]; then return 1; fi
-  pre=("${tokens[@]:0:$ofIdx}")
-  rest=("${tokens[@]:$ofIdx}")
-  if [ "${#pre[@]}" -lt 3 ]; then return 1; fi
-  leftTokens=("${pre[@]:0:$((${#pre[@]} - 1))}" "${rest[@]}")
-  rightTokens=("${pre[@]:0:$((${#pre[@]} - 2))}" "${pre[@]:$((${#pre[@]} - 1))}" "${rest[@]}")
+  if (( etIdx >= 2 && etIdx + 1 < ${#tokens[@]} )); then
+    lhs=${tokens[etIdx-1]}
+    rhs=${tokens[etIdx+1]}
+    leftTokens=("${tokens[@]:0:$((etIdx - 1))}" "$lhs" "${tokens[@]:$((etIdx + 2))}")
+    rightTokens=("${tokens[@]:0:$((etIdx - 1))}" "$rhs" "${tokens[@]:$((etIdx + 2))}")
+  else
+    (( ofIdx >= 3 )) || return 1
+    pre=("${tokens[@]:0:$ofIdx}")
+    rest=("${tokens[@]:$ofIdx}")
+    rightTokens=("${pre[@]:0:$((ofIdx - 2))}" "${pre[ofIdx-1]}" "${rest[@]}")
+    if (( ofIdx >= 4 )); then
+      leftTokens=("${pre[@]:0:$((ofIdx - 2))}" "${rest[@]}")
+      middleTokens=("${pre[@]:0:$((ofIdx - 3))}" "${pre[ofIdx-2]}" "${rest[@]}")
+    else
+      leftTokens=("${pre[@]:0:$((ofIdx - 1))}" "${rest[@]}")
+    fi
+  fi
   local IFS=.
   local leftModule="${leftTokens[*]}" rightModule="${rightTokens[*]}"
-  if [ "$leftModule" == "$rightModule" ]; then
-    if [ "$left" == "true" ]; then
-      echo "${leftModule}.fst"
-    else
-      echo "${rightModule}.snd"
-    fi
-  elif [ "$left" == "true" ]; then
-    echo "$leftModule"
+  if [[ "$left" == true ]]; then
+    local otherModule="${middleTokens[*]:-$rightModule}"
+    if [[ "$leftModule" == "$otherModule" ]]; then leftModule+=.fst; fi
+    printf '%s\n' "$leftModule"
   else
-    echo "$rightModule"
+    if [[ "$leftModule" == "$rightModule" ]]; then rightModule+=.snd; fi
+    printf '%s\n' "$rightModule"
   fi
 }
 
