@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame } from './vscode.mjs';
 
 const VIEWS = path.join(REPO_ROOT, 'server', 'views');
 
@@ -407,6 +407,16 @@ app.get('/:userSegment/api/git/diff.json', ensureProjectUser, async (req, res) =
   }
 });
 
+/** Files in a folder — powers the diff breadcrumb's filename dropdown. */
+app.get('/:userSegment/api/dir-list.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await listDirFiles(String(req.query.dir ?? '')));
+  } catch (e) {
+    console.error('[dir list]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
 // VSCode-style shell (Explorer / Search / Source Control). The old `/git`
 // URL permanently redirects here so existing bookmarks keep working.
 app.get('/:userSegment/vscode', ensureProjectUser, (_req, res) => {
@@ -473,6 +483,26 @@ app.post('/:userSegment/api/git/write', ensureProjectUser, async (req, res) => {
   } catch (e) {
     console.error('[git write]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Read a worktree file — single-editor view for files with no git changes. */
+app.get('/:userSegment/api/git/file.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await readFileContent(String(req.query.path ?? '')));
+  } catch (e) {
+    console.error('[git file]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Per-line blame for the status bar's author/time item. */
+app.get('/:userSegment/api/git/blame.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await getGitBlame(String(req.query.path ?? '')));
+  } catch (e) {
+    console.error('[git blame]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e), lines: {} });
   }
 });
 

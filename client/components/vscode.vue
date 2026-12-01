@@ -48,7 +48,16 @@
             ></textarea>
             <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
           </div>
-          <div class="commit-row">
+          <div v-if="status.ahead > 0 && !hasChanges" class="commit-row">
+            <button class="commit-btn sync-btn" @click="syncChanges()">
+              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
+                <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
+              </svg>
+              Sync Changes {{ status.ahead }} <span class="sync-arrow">↑</span>
+            </button>
+          </div>
+          <div v-else class="commit-row">
             <button class="commit-btn" @click="doCommit()">✓ Commit</button>
             <div class="commit-dropdown">
               <button class="commit-more" :class="{ open: menuOpen }" @click.stop="menuOpen = !menuOpen" title="More Actions">⌄</button>
@@ -83,15 +92,17 @@
                   class="file-item" :class="{ active: isSelected(f.path, true) }"
                   @click="selectFile(f, true)"
                 >
-                  <span class="status" :class="'s-' + (f.x || 'M')">{{ f.x || 'M' }}</span>
                   <span class="file-name" :class="{ deleted: f.x === 'D' }">
                     <span class="basename">{{ baseName(f.path) }}</span>
                     <span class="dirname">{{ dirName(f.path) }}</span>
                   </span>
                   <div class="file-actions" @click.stop>
-                    <button class="icon-btn" title="Open File" @click="selectFile(f, true)">↗</button>
+                    <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
+                    </button>
                     <button class="icon-btn" title="Unstage Changes" @click="unstageFile(f)">−</button>
                   </div>
+                  <span class="status" :class="'s-' + (f.x || 'M')" :title="statusTitle(f)">{{ f.x || 'M' }}</span>
                 </div>
               </template>
               <template v-else>
@@ -105,14 +116,16 @@
                   <div v-else class="file-item" :class="{ active: isSelected(row.file.path, true) }"
                        :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
                        @click="selectFile(row.file, true)">
-                    <span class="status" :class="'s-' + (row.file.x || 'M')">{{ row.file.x || 'M' }}</span>
                     <span class="file-name" :class="{ deleted: row.file.x === 'D' }">
                       <span class="basename">{{ baseName(row.file.path) }}</span>
                     </span>
                     <div class="file-actions" @click.stop>
-                      <button class="icon-btn" title="Open File" @click="selectFile(row.file, true)">↗</button>
+                      <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
+                      </button>
                       <button class="icon-btn" title="Unstage Changes" @click="unstageFile(row.file)">−</button>
                     </div>
+                    <span class="status" :class="'s-' + (row.file.x || 'M')" :title="statusTitle(row.file)">{{ row.file.x || 'M' }}</span>
                   </div>
                 </template>
               </template>
@@ -138,16 +151,18 @@
                   class="file-item" :class="{ active: isSelected(f.path, false) }"
                   @click="selectFile(f, false)"
                 >
-                  <span class="status" :class="statusClass(f)">{{ statusGlyph(f) }}</span>
                   <span class="file-name" :class="{ deleted: f.y === 'D' }">
                     <span class="basename">{{ baseName(f.path) }}</span>
                     <span class="dirname">{{ dirName(f.path) }}</span>
                   </span>
                   <div class="file-actions" @click.stop>
-                    <button class="icon-btn" title="Stage Changes" @click="stageFile(f)">＋</button>
-                    <button class="icon-btn" title="Open File" @click="selectFile(f, false)">↗</button>
+                    <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
+                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
+                    </button>
                     <button class="icon-btn" title="Discard Changes" @click="discardFile(f)">↶</button>
+                    <button class="icon-btn" title="Stage Changes" @click="stageFile(f)">＋</button>
                   </div>
+                  <span class="status" :class="statusClass(f)" :title="statusTitle(f)">{{ statusGlyph(f) }}</span>
                 </div>
               </template>
               <template v-else>
@@ -161,15 +176,17 @@
                   <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
                        :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
                        @click="selectFile(row.file, false)">
-                    <span class="status" :class="statusClass(row.file)">{{ statusGlyph(row.file) }}</span>
                     <span class="file-name" :class="{ deleted: row.file.y === 'D' }">
                       <span class="basename">{{ baseName(row.file.path) }}</span>
                     </span>
                     <div class="file-actions" @click.stop>
-                      <button class="icon-btn" title="Stage Changes" @click="stageFile(row.file)">＋</button>
-                      <button class="icon-btn" title="Open File" @click="selectFile(row.file, false)">↗</button>
+                      <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
+                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
+                      </button>
                       <button class="icon-btn" title="Discard Changes" @click="discardFile(row.file)">↶</button>
+                      <button class="icon-btn" title="Stage Changes" @click="stageFile(row.file)">＋</button>
                     </div>
+                    <span class="status" :class="statusClass(row.file)" :title="statusTitle(row.file)">{{ statusGlyph(row.file) }}</span>
                   </div>
                 </template>
               </template>
@@ -231,12 +248,12 @@
           <div class="diff-tabs">
             <div class="tab-side" :class="{ dirty: isDirty }">
               <svg class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
-              <span class="tab-name" :class="{ deleted: selectedDeleted, unmodified: !isDirty }">{{ baseName(selected.path) }} {{ selected.staged ? '(Index)' : '(Working Tree)' }}</span>
+              <span class="tab-name" :class="{ deleted: selectedDeleted, unmodified: !isDirty }">{{ baseName(selected.path) }}<template v-if="!isPlainFile"> {{ selected.staged ? '(Index)' : '(Working Tree)' }}</template></span>
               <span v-if="isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
               <span v-if="selectedDeleted" class="tab-deleted">(Deleted)</span>
               <button class="tab-close" title="Close (Ctrl+F4)" @click="closeFile()">×</button>
             </div>
-            <div class="diff-toolbar">
+            <div v-if="!isPlainFile" class="diff-toolbar">
               <button class="tb-btn" title="Open File" @click="openFile()">
                 <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 1.5H4.3C3.58 1.5 3 2.08 3 2.8v10.4c0 .72.58 1.3 1.3 1.3h4.2"/><path d="M8.5 1.5v3.5H12"/><path d="M8.5 5 12 1.5"/><path d="M9.3 12h4.2M11.8 10.2 13.8 12l-2 1.8"/></svg>
               </button>
@@ -254,9 +271,35 @@
               </button>
             </div>
           </div>
-          <div class="diff-pathbar">{{ selected.path }}<span v-if="selectedDeleted" class="pathbar-deleted"> (Deleted)</span></div>
+          <div class="diff-pathbar">
+            <template v-for="(seg, idx) in pathParts" :key="idx">
+              <span v-if="idx" class="pb-sep">›</span>
+              <span class="pb-file-wrap">
+                <button class="pb-file" :title="selected.path" @click.stop="togglePathMenu(idx)">{{ seg }}<span v-if="idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
+                <div v-if="pathMenuIdx === idx" class="path-menu" @click.stop>
+                  <div v-for="d in dirDirs" :key="'d:' + d" class="path-menu-item path-menu-dir"
+                       :class="{ active: d === menuActiveName }" @click="enterMenuDir(d)">
+                    <span class="pm-chevron">›</span>{{ d }}
+                  </div>
+                  <div v-for="f in dirFiles" :key="'f:' + f" class="path-menu-item"
+                       :class="{ active: f === menuActiveName }" @click="pickPathFile(f)">{{ f }}</div>
+                  <div v-if="!dirDirs.length && !dirFiles.length" class="path-menu-empty">No entries</div>
+                </div>
+              </span>
+            </template>
+            <span v-if="selectedDeleted" class="pathbar-deleted"> (Deleted)</span>
+          </div>
 
-          <div v-if="diffLoading" class="empty">loading…</div>
+          <!-- file with no git changes: plain single editor (editable) -->
+          <div v-if="isPlainFile" class="plain-editor">
+            <div class="plain-gutter">
+              <div v-for="n in plainLineCount" :key="n">{{ n }}</div>
+            </div>
+            <textarea class="plain-code" :value="plainText" wrap="off" spellcheck="false"
+                      @input="onPlainInput" @scroll="onPlainScroll"
+                      @click="onPlainCursor" @keyup="onPlainCursor"></textarea>
+          </div>
+          <div v-else-if="diffLoading" class="empty">loading…</div>
           <div v-else-if="diff && diff.binary" class="empty">Binary file — diff not shown.</div>
           <div v-else-if="!diff || !diff.rows || !diff.rows.length" class="empty">
             No {{ selected.staged ? 'staged' : 'working tree' }} changes in this file.
@@ -289,9 +332,16 @@
                       :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
                       @dblclick="toggleFold(item.key)">
                     <td colspan="3" class="fold-cell">
-                      <button class="fold-snowflake"
-                              :title="item.expanded ? 'Hide Unchanged Region' : 'Show Unchanged Region'"
-                              @click.stop="toggleFold(item.key)">❄</button>
+                      <button class="fold-toggle"
+                              :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
+                              @click.stop="toggleFold(item.key)">
+                        <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
+                        </svg>
+                        <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
+                        </svg>
+                      </button>
                       <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
                     </td>
                   </tr>
@@ -319,15 +369,24 @@
                         spellcheck="false"
                         @focus="onRightFocus(item)"
                         @blur="onRightBlur()"
+                        @click="onRightCursor(item)"
+                        @keyup="onRightCursor(item)"
                         @input="onRightInput(item, $event)">{{ item.row.right ? item.row.right.text : '' }}</td>
                   </tr>
                   <tr v-else :key="'rf' + i" class="row-fold"
                       :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
                       @dblclick="toggleFold(item.key)">
                     <td colspan="2" class="fold-cell">
-                      <button class="fold-snowflake"
-                              :title="item.expanded ? 'Hide Unchanged Region' : 'Show Unchanged Region'"
-                              @click.stop="toggleFold(item.key)">❄</button>
+                      <button class="fold-toggle"
+                              :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
+                              @click.stop="toggleFold(item.key)">
+                        <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
+                        </svg>
+                        <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
+                        </svg>
+                      </button>
                       <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
                     </td>
                   </tr>
@@ -343,19 +402,34 @@
     <!-- VSCode status bar -->
     <div class="status-bar">
       <div class="sb-left">
-        <span class="sb-item sb-branch" title="Checkout branch">⎇ {{ status.branch || '(no branch)' }}</span>
-        <span v-if="status.ahead" class="sb-item" title="ahead">↑{{ status.ahead }}</span>
-        <span v-if="status.behind" class="sb-item" title="behind">↓{{ status.behind }}</span>
-        <span class="sb-item" title="SCM">⟳</span>
+        <span class="sb-item sb-branch" title="Checkout branch">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="5" cy="3" r="1.6"/><circle cx="5" cy="13" r="1.6"/><circle cx="11" cy="5.5" r="1.6"/>
+            <path d="M5 4.6v6.8M5 7.5c0-1.6 1.2-2.4 3-2.4h1.4"/>
+          </svg>
+          {{ status.branch || '(no branch)' }}{{ hasChanges ? '*' : '' }}
+        </span>
+        <span v-if="status.ahead || status.behind" class="sb-item sb-sync" title="Synchronize Changes">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
+            <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
+          </svg>
+          {{ status.behind }}↓ {{ status.ahead }}↑
+        </span>
       </div>
       <div class="sb-right">
-        <span class="sb-item" :title="blameTooltip">cosmosZhou (1 month ago)</span>
-        <span class="sb-item" title="Go to Line/Column">Ln 1, Col 1</span>
+        <span class="sb-item sb-blame" :title="blameTooltip">
+          <svg class="sb-blame-icon" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+            <circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v3.7M8 10.9v3.7"/>
+          </svg>
+          {{ blameText }}
+        </span>
+        <span class="sb-item" title="Go to Line/Column">Ln {{ cursorLine }}, Col {{ cursorCol }}</span>
         <span class="sb-item" title="Select Indentation">Spaces: 2</span>
         <span class="sb-item" title="Select Encoding">UTF-8</span>
         <span class="sb-item" title="Select End of Line Sequence">LF</span>
-        <span class="sb-item" title="6.03-TypeScript version">{}</span>
-        <span class="sb-item" title="Select Language Mode">JavaScript</span>
+        <span class="sb-item" title="Language Mode">{}</span>
+        <span class="sb-item" title="Select Language Mode">{{ fileLanguage }}</span>
       </div>
     </div>
   </div>
@@ -389,30 +463,62 @@ const self = new Vue({
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
 				resizing: false,
 				activeBlockGIdx: null, // gIdx of the change block whose actions are shown (focused line)
+				pathMenuIdx: null,     // breadcrumb segment whose dropdown is open
+				menuDir: null,         // folder currently listed in that dropdown
+				dirFiles: [],          // files in menuDir
+				dirDirs: [],           // subfolders in menuDir
+				plainText: '',         // single-editor content (file with no git changes)
+				plainOriginal: '',     // content as loaded/saved (dirty check)
+				cursorLine: 1,         // status bar Ln/Col of the focused editor
+				cursorCol: 1,
+				blame: {},             // per-line blame: { [lineNo]: { author, time, summary } }
+				pinnedPath: null,      // breadcrumb-picked file (may have no git changes)
 		};
 	},
 
 	computed: {
+		/* Breadcrumb segments for the file path shown above the diff. */
+		pathParts() {
+			return this.selected && this.selected.path ? this.selected.path.split('/') : [];
+		},
+		/* Name to highlight in the open breadcrumb dropdown (the current segment
+		   when the dropdown shows that segment's own parent folder). */
+		menuActiveName() {
+			if (this.pathMenuIdx == null) return null;
+			const parent = this.pathParts.slice(0, this.pathMenuIdx).join('/');
+			return this.menuDir === parent ? this.pathParts[this.pathMenuIdx] : null;
+		},
 		totalChanges() {
 			return this.status.staged.length + this.status.changes.length;
 		},
 		commitPlaceholder() {
 			return `Message (Ctrl+Enter to commit on "${this.status.branch || 'branch'}")`;
 		},
+		/* Any local changes left to commit? (staged + working tree) */
+		hasChanges() {
+			return (this.status.staged.length + this.status.changes.length) > 0;
+		},
+		/* Blame entry for the line under the caret (nearest earlier line as fallback). */
+		blameEntry() {
+			const b = this.blame || {};
+			if (b[this.cursorLine]) return b[this.cursorLine];
+			for (let n = this.cursorLine - 1; n >= 1; n--) if (b[n]) return b[n];
+			return null;
+		},
+		blameText() {
+			const e = this.blameEntry;
+			if (!e) return 'Not Committed Yet';
+			// Uncommitted working-tree lines have no commit — no "(just now)" suffix.
+			if (e.author === 'Not Committed Yet' || /^0+$/.test(e.commit || '')) return 'Not Committed Yet';
+			return `${e.author || 'Unknown'} (${this.relTime(e.time)})`;
+		},
 		blameTooltip() {
-			return [
-				'cosmosZhou,  1 month ago (October 9, 2026 at 12:05 PM)',
-				'',
-				'Categorize repo root by file extension and delete orphan static assets.',
-				'',
-				'- views/ -> ejs/, server/ merged into mjs/',
-				'',
-				'- static/{components,css,js} -> {vue,css,js}/, static/ -> ico/',
-				'',
-				'- start/stop scripts -> sh/ and ps1/, test.sql -> sql/test.sql',
-				'',
-				'- Delete orphan assets: default.css, 5 UI GIFs, Adminer editing.js, jetty.ico, index.html',
-			].join('\n');
+			const e = this.blameEntry;
+			if (!e) return 'No blame information';
+			const when = e.time
+				? new Date(e.time * 1000).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })
+				: '';
+			return [`${e.author || 'Unknown'},  ${this.relTime(e.time)} (${when})`, '', e.summary || ''].join('\n');
 		},
 		foldsCollapsed() {
 			const folds = (this.viewRows || []).filter(r => r.type === 'fold');
@@ -481,9 +587,29 @@ const self = new Vue({
 		canEditRight() {
 			return !!this.selected && !this.selected.staged && !this.selectedDeleted;
 		},
+		/* A file with no git changes is opened as a plain single editor, not a diff. */
+		isPlainFile() {
+			return !!(this.selected && this.selected.plain);
+		},
+		/* Status bar language id, derived from the open file's extension. */
+		fileLanguage() {
+			const p = (this.selected && this.selected.path) || '';
+			const ext = p.slice(p.lastIndexOf('.') + 1).toLowerCase();
+			const map = {
+				vue: 'vue', js: 'JavaScript', mjs: 'JavaScript', cjs: 'JavaScript',
+				jsx: 'JavaScript', ts: 'TypeScript', tsx: 'TypeScript', json: 'JSON',
+				css: 'CSS', scss: 'SCSS', html: 'HTML', md: 'Markdown',
+				py: 'Python', sh: 'Shell Script', yml: 'YAML', yaml: 'YAML', sql: 'SQL',
+			};
+			return map[ext] || 'Plain Text';
+		},
+		plainLineCount() {
+			return (this.plainText || '').split('\n').length;
+		},
 		/* True when any right-pane cell has been edited since the last load/save,
 		   i.e. an entry in `edits` differs from the row's original right text. */
 		isDirty() {
+			if (this.isPlainFile) return this.plainText !== this.plainOriginal;
 			const rows = (this.diff && this.diff.rows) || [];
 			for (const k in this.edits) {
 				const r = rows[k];
@@ -511,6 +637,14 @@ const self = new Vue({
 		},
 		statusClass(f) {
 			return f.untracked ? 's-untracked' : ('s-' + (this.statusGlyph(f) || 'M'));
+		},
+		/* Tooltip for the trailing status letter, e.g. "~/github/lean/server/vscode.mjs•modified". */
+		statusTitle(f) {
+			if (!f) return '';
+			const root = (this.status && this.status.root) || '';
+			const home = root ? root.replace(/^\/(?:home|Users)\/[^/]+/, '~') : '';
+			const abs = home ? `${home}/${f.path}` : f.path;
+			return `${abs}•${f.label || 'modified'}`;
 		},
 		baseName(p) {
 			const i = p.lastIndexOf('/');
@@ -591,7 +725,8 @@ const self = new Vue({
 						(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
 						(!sel.staged && data.changes.some((f) => f.path === sel.path))
 					);
-					if (!stillThere) {
+					// A file picked from the breadcrumb may have no pending changes; keep it.
+					if (!stillThere && !(sel && sel.path === this.pinnedPath)) {
 						const first = data.changes[0] || data.staged[0];
 						if (first) { this.selected = { path: first.path, staged: !!first.staged }; this.loadDiff(); }
 						else { this.selected = null; this.diff = null; }
@@ -601,11 +736,34 @@ const self = new Vue({
 		},
 
 		async loadDiff() {
-			if (!this.selected) { this.diff = null; this.edits = {}; this.activeBlockGIdx = null; return; }
+			if (!this.selected) { this.diff = null; this.edits = {}; this.activeBlockGIdx = null; this.pathMenuIdx = null; return; }
 			this.diffLoading = true;
 			this.expandedFolds = {};
 			this.edits = {}; // discard unsaved in-DOM edits; fresh diff from disk
 			this.activeBlockGIdx = null;
+			this.pathMenuIdx = null;
+			this.cursorLine = 1;
+			this.cursorCol = 1;
+			this.loadBlame();
+			if (this.selected.plain) {
+				// No git changes → plain single-editor view: load the worktree file.
+				this.diff = null;
+				this.plainText = '';
+				this.plainOriginal = '';
+				try {
+					const { data } = await axios.get('api/git/file.json', { params: { path: this.selected.path } });
+					if (data && data.ok) {
+						this.plainText = data.content;
+						this.plainOriginal = data.content;
+					}
+				} catch (e) {
+					this.plainText = '';
+					this.plainOriginal = '';
+				} finally {
+					this.diffLoading = false;
+				}
+				return;
+			}
 			try {
 				const { data } = await axios.get('api/git/diff.json', {
 					params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
@@ -625,13 +783,62 @@ const self = new Vue({
 
 		selectFile(f, staged) {
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.pinnedPath = null;
 			this.selected = { path: f.path, staged: !!staged };
 			this.loadDiff();
 		},
 		setView(staged) {
 			if (!this.selected) return;
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch view?')) return;
+			this.pinnedPath = null;
 			this.selected = { ...this.selected, staged };
+			this.loadDiff();
+		},
+		/* SCM "Open File": open the file itself in a plain editor (not a diff). */
+		openFileForEdit(f) {
+			if (!f) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.pinnedPath = f.path;
+			this.selected = { path: f.path, staged: false, plain: true };
+			this.loadDiff();
+		},
+
+		/* Breadcrumb dropdowns: each segment lists its sibling entries (folders +
+		   files) in the segment's parent folder — like VSCode's breadcrumb. */
+		togglePathMenu(idx) {
+			if (this.pathMenuIdx === idx) { this.pathMenuIdx = null; return; }
+			this.pathMenuIdx = idx;
+			this.menuDir = this.pathParts.slice(0, idx).join('/');
+			this.loadMenuDir();
+		},
+		loadMenuDir() {
+			this.dirFiles = [];
+			this.dirDirs = [];
+			axios.get('api/dir-list.json', { params: { dir: this.menuDir || '' } })
+				.then(({ data }) => {
+					if (data && data.ok) {
+						this.dirFiles = data.files || [];
+						this.dirDirs = data.dirs || [];
+					}
+				})
+				.catch(() => {});
+		},
+		enterMenuDir(name) {
+			this.menuDir = this.menuDir ? `${this.menuDir}/${name}` : name;
+			this.loadMenuDir();
+		},
+		pickPathFile(name) {
+			if (!this.selected) return;
+			const p = this.menuDir ? `${this.menuDir}/${name}` : name;
+			this.pathMenuIdx = null;
+			if (p === this.selected.path) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.pinnedPath = p;
+			// No git changes for this file → open it as a plain editable editor.
+			const inStaged = this.status.staged.some((f) => f.path === p);
+			const inChanges = this.status.changes.some((f) => f.path === p);
+			const plain = !inStaged && !inChanges;
+			this.selected = { path: p, staged: plain ? false : (inStaged && !inChanges), plain };
 			this.loadDiff();
 		},
 
@@ -738,6 +945,17 @@ const self = new Vue({
 			this.commitMessage = `Update ${list}`;
 		},
 
+		/* Source Control "Sync Changes" button: push the outgoing commits. */
+		async syncChanges() {
+			try {
+				const p = await this.post('push');
+				this.showNotice(p.ok ? 'Pushed to remote' : (p.error || 'push failed'), p.ok ? 'ok' : 'err');
+			} catch (e) {
+				this.showNotice(`sync failed: ${String(e?.message || e)}`, 'err');
+			}
+			await this.afterMutation();
+		},
+
 		async doCommit(mode = 'commit') {
 			this.menuOpen = false;
 			const msg = this.commitMessage.trim();
@@ -763,6 +981,7 @@ const self = new Vue({
 
 		onDocClick(e) {
 			if (this.menuOpen && !e.target.closest('.commit-dropdown')) this.menuOpen = false;
+			if (this.pathMenuIdx != null && !e.target.closest('.diff-pathbar')) this.pathMenuIdx = null;
 		},
 		toggleFold(key) {
 			this.expandedFolds = { ...this.expandedFolds, [key]: !this.expandedFolds[key] };
@@ -797,17 +1016,24 @@ const self = new Vue({
 			if (!this.isDirty || this.saving) return;
 			this.saving = true;
 			try {
-				const rows = (this.diff && this.diff.rows) || [];
-				const lines = [];
-				rows.forEach((r, gIdx) => {
-					if (r.right) {
-						lines.push(Object.prototype.hasOwnProperty.call(this.edits, gIdx)
-							? this.edits[gIdx]
-							: r.right.text);
-					}
-				});
-				const data = await this.post('write', { path: this.selected.path, content: lines.join('\n') });
+				let content;
+				if (this.isPlainFile) {
+					content = this.plainText;
+				} else {
+					const rows = (this.diff && this.diff.rows) || [];
+					const lines = [];
+					rows.forEach((r, gIdx) => {
+						if (r.right) {
+							lines.push(Object.prototype.hasOwnProperty.call(this.edits, gIdx)
+								? this.edits[gIdx]
+								: r.right.text);
+						}
+					});
+					content = lines.join('\n');
+				}
+				const data = await this.post('write', { path: this.selected.path, content });
 				if (!data.ok) { this.showNotice(data.error || 'save failed', 'err'); return; }
+				if (this.isPlainFile) this.plainOriginal = this.plainText;
 				this.edits = {};
 				this.showNotice(`Saved ${this.baseName(this.selected.path)}`, 'ok');
 				await this.afterMutation();
@@ -815,6 +1041,58 @@ const self = new Vue({
 				this.showNotice(`save failed: ${String(e?.message || e)}`, 'err');
 			} finally {
 				this.saving = false;
+			}
+		},
+		onPlainInput(e) {
+			this.plainText = e.target.value;
+		},
+		onPlainScroll(e) {
+			const g = this.$el && this.$el.querySelector('.plain-gutter');
+			if (g) g.scrollTop = e.target.scrollTop;
+		},
+		onPlainCursor(e) {
+			const el = e.target;
+			const pos = el.selectionStart || 0;
+			const upto = el.value.slice(0, pos);
+			const nl = upto.lastIndexOf('\n');
+			this.cursorLine = upto.split('\n').length;
+			this.cursorCol = pos - nl;
+		},
+		/* Status bar Ln/Col while the caret is in an editable diff cell. */
+		onRightCursor(item) {
+			const r = item && item.row && item.row.right;
+			if (r && r.no != null) this.cursorLine = r.no;
+			const sel = window.getSelection();
+			if (sel && sel.rangeCount) {
+				const node = sel.anchorNode;
+				if (node && node.nodeType === 3) this.cursorCol = sel.anchorOffset + 1;
+				else if (node && node.nodeType === 1) this.cursorCol = (sel.anchorOffset || 0) + 1;
+			}
+		},
+		/* Human-readable age for a commit time (epoch seconds). */
+		relTime(sec) {
+			if (!sec) return 'unknown';
+			const diff = Math.max(0, Math.floor(Date.now() / 1000) - sec);
+			if (diff < 60) return 'just now';
+			const m = Math.floor(diff / 60);
+			if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`;
+			const h = Math.floor(m / 60);
+			if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`;
+			const d = Math.floor(h / 24);
+			if (d < 30) return `${d} day${d === 1 ? '' : 's'} ago`;
+			const mo = Math.floor(d / 30);
+			if (mo < 12) return `${mo} month${mo === 1 ? '' : 's'} ago`;
+			const y = Math.floor(mo / 12);
+			return `${y} year${y === 1 ? '' : 's'} ago`;
+		},
+		async loadBlame() {
+			this.blame = {};
+			if (!this.selected) return;
+			try {
+				const { data } = await axios.get('api/git/blame.json', { params: { path: this.selected.path } });
+				if (data && data.ok) this.blame = data.lines || {};
+			} catch (e) {
+				this.blame = {};
 			}
 		},
 		setActivity(name) {
@@ -894,10 +1172,13 @@ const self = new Vue({
 				return;
 			}
 			// VSCode "Copy Path of Active File" (Shift+Alt+C) while editing the
-			// right (Working Tree) comparison cell: copy the absolute OS path.
+			// right (Working Tree) comparison cell or a plain single-file editor:
+			// copy the absolute OS path.
 			if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
-				const cell = document.activeElement;
-				if (cell && cell.matches && cell.matches('td.code.new[contenteditable="true"]')) {
+				const el = document.activeElement;
+				const inDiffCell = el && el.matches && el.matches('td.code.new[contenteditable="true"]');
+				const inPlain = !!(el && el.closest && el.closest('.plain-editor'));
+				if (inDiffCell || inPlain) {
 					e.preventDefault();
 					this.copyPathToClipboard();
 					return;
@@ -998,13 +1279,16 @@ const {
 	status, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, menuOpen, expandedFolds, edits, saving,
 	viewAsTree, treeOpen, activity, showWhitespace, foldsCollapsed,
-	blameTooltip, totalChanges, commitPlaceholder, viewRows, selectedEntry, selectedDeleted,
+	blameTooltip, blameText, totalChanges, commitPlaceholder, hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty, stagedTreeRows, changesTreeRows,
-	statusGlyph, statusClass, baseName, dirName, isSelected,
-	loadStatus, selectFile, setView,
+	statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
+	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, isBlockStart, blockLen, stageBlock, revertBlock, leftPanePct, resizing, startResize, activeBlockGIdx, onRightFocus, onRightBlur,
-	generateMessage, doCommit, toggleFold,
+	generateMessage, doCommit, syncChanges, toggleFold,
 	onRightInput, saveFile, reapplyEdits, closeFile, onPaneScroll, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
+	pathParts, pathMenuIdx, dirFiles, dirDirs, menuActiveName, togglePathMenu, enterMenuDir, pickPathFile,
+	isPlainFile, plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
+	cursorLine, cursorCol, fileLanguage, onRightCursor,
 	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity,
 } = self.globals;
 </script>
@@ -1231,6 +1515,8 @@ const {
   cursor: pointer;
   font-weight: 600;
 }
+.commit-btn.sync-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.sync-arrow { font-weight: 700; }
 .commit-more {
   width: 24px;
   background: transparent;
@@ -1334,6 +1620,7 @@ const {
   text-align: center;
   font-weight: 700;
   font-size: 12px;
+  margin-left: 4px;
 }
 .file-name {
   flex: 1;
@@ -1497,6 +1784,10 @@ const {
 .tb-btn.active { color: #fff; background: rgba(255, 255, 255, 0.12); }
 
 .diff-pathbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
   padding: 4px 16px;
   background: #1e1e1e;
   border-bottom: 1px solid #252526;
@@ -1505,9 +1796,67 @@ const {
   font-family: monospace;
   flex-shrink: 0;
 }
+.pb-sep { color: #6e6e6e; }
+.pb-dir { color: #858585; }
+.pb-file-wrap { position: relative; display: inline-flex; }
+.pb-file {
+  display: inline-flex; align-items: center; gap: 3px;
+  margin: 0; padding: 1px 4px; background: transparent; border: none;
+  color: #cccccc; font: inherit; cursor: pointer; border-radius: 2px;
+}
+.pb-file:hover { background: #2a2d2e; color: #ffffff; }
+.pb-caret { font-size: 9px; color: #858585; }
+.path-menu {
+  position: absolute; top: 100%; left: 0; margin-top: 2px; z-index: 60;
+  width: 260px; max-width: calc(100vw - 40px); max-height: 320px;
+  overflow-y: auto; overflow-x: hidden;
+  background: #252526; border: 1px solid #454545;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); padding: 4px 0;
+  font-family: monospace; font-size: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #4a4a4a #252526;
+}
+/* dark scrollbar that blends with the menu background (no horizontal bar) */
+.path-menu::-webkit-scrollbar { width: 10px; height: 10px; }
+.path-menu::-webkit-scrollbar-track { background: #252526; }
+.path-menu::-webkit-scrollbar-thumb { background: #4a4a4a; border: 2px solid #252526; border-radius: 6px; }
+.path-menu::-webkit-scrollbar-thumb:hover { background: #5f5f5f; }
+.path-menu::-webkit-scrollbar-corner { background: #252526; }
+.path-menu-item {
+  padding: 4px 12px; color: #cccccc; cursor: pointer; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.pm-chevron { color: #858585; margin-right: 4px; font-size: 11px; }
+.path-menu-item:hover { background: #04395e; color: #ffffff; }
+.path-menu-item.active { background: #094771; color: #ffffff; }
+.path-menu-empty { padding: 4px 12px; color: #858585; }
 
 /* diff table (VSCode diff editor colors) */
 .d2h-split { flex: 1; min-height: 0; display: flex; }
+/* plain single-file editor (file with no git changes) */
+.plain-editor {
+  flex: 1; min-height: 0; display: flex; overflow: hidden;
+  background: #1e1e1e; color: #d4d4d4;
+  font-family: "Menlo", "Consolas", monospace; font-size: 13px; line-height: 1.6;
+}
+.plain-gutter {
+  flex: 0 0 48px; overflow: hidden; padding: 0 6px;
+  text-align: right; color: #858585; user-select: none;
+  border-right: 1px solid #2d2d2d; background: #1e1e1e;
+}
+.plain-gutter > div { height: 20.8px; }
+.plain-code {
+  flex: 1; min-width: 0; margin: 0; padding: 0 6px;
+  border: none; outline: none; resize: none;
+  background: #1e1e1e; color: #d4d4d4;
+  font: inherit; line-height: 1.6;
+  white-space: pre; overflow: auto; caret-color: #aeafad;
+  scrollbar-width: thin; scrollbar-color: #4a4a4a #1e1e1e;
+}
+.plain-code::-webkit-scrollbar { width: 12px; height: 12px; }
+.plain-code::-webkit-scrollbar-track { background: #1e1e1e; }
+.plain-code::-webkit-scrollbar-thumb { background: #4a4a4a; border: 2px solid #1e1e1e; border-radius: 6px; }
+.plain-code::-webkit-scrollbar-corner { background: #1e1e1e; }
 .d2h-pane { flex: 1; min-width: 0; overflow: auto; }
 /* draggable splitter between the two comparison views (vscode sash: 4px) */
 .d2h-splitter {
@@ -1625,18 +1974,20 @@ tr.row-fold td.fold-cell {
   white-space: nowrap;
 }
 tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
-.fold-snowflake {
-  background: #1e1e1e;
-  border: 1px solid #3c3c3c;
+.fold-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
   border-radius: 2px;
-  color: #c5c5c5;
+  color: #a0a0a0;
   cursor: pointer;
-  font-size: 12px;
-  line-height: 1;
   margin-right: 8px;
-  padding: 1px 4px;
+  padding: 0;
+  vertical-align: middle;
 }
-.fold-snowflake:hover { color: #3794ff; border-color: #3794ff; }
+.fold-toggle:hover { color: #3794ff; }
 .fold-label { vertical-align: middle; }
 
 /* ---------- status bar ---------- */
@@ -1654,5 +2005,8 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
 .sb-left, .sb-right { display: flex; align-items: center; gap: 4px; }
 .sb-item { padding: 0 4px; cursor: default; white-space: nowrap; }
 .sb-item:hover { background: rgba(255,255,255,0.12); }
+.sb-branch, .sb-sync { display: inline-flex; align-items: center; gap: 4px; }
+.sb-blame { display: inline-flex; align-items: center; gap: 4px; }
+.sb-blame-icon { flex-shrink: 0; opacity: 0.9; }
 .sb-branch { font-weight: 600; }
 </style>

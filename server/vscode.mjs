@@ -11,7 +11,7 @@
  */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { writeFile as fsWriteFile, mkdir } from 'node:fs/promises';
+import { writeFile as fsWriteFile, mkdir, readdir, readFile } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.mjs';
 
 const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat' };
@@ -245,6 +245,75 @@ export async function writeFileContent(relPath, content) {
   } catch (e) {
     return { ok: false, error: String(e?.message || e) };
   }
+}
+
+/** List non-hidden files directly inside `relDir` (breadcrumb filename dropdown). */
+export async function listDirFiles(relDir) {
+  const dir = safeRelPath(String(relDir ?? ''));
+  const abs = path.resolve(REPO_ROOT, dir || '.');
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
+    return { ok: false, error: 'invalid path' };
+  }
+  try {
+    const entries = await readdir(abs, { withFileTypes: true });
+    const files = entries
+      .filter((e) => e.isFile() && !e.name.startsWith('.'))
+      .map((e) => e.name)
+      .sort((a, b) => a.localeCompare(b));
+    const dirs = entries
+      .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+      .map((e) => e.name)
+      .sort((a, b) => a.localeCompare(b));
+    return { ok: true, dir, files, dirs };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/** Read a worktree file (single-editor view for files with no git changes). */
+export async function readFileContent(relPath) {
+  const p = safeRelPath(String(relPath ?? ''));
+  if (!p) return { ok: false, error: 'invalid path' };
+  const abs = path.resolve(REPO_ROOT, p);
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
+    return { ok: false, error: 'invalid path' };
+  }
+  try {
+    const content = await readFile(abs, 'utf8');
+    return { ok: true, path: p, content };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/** Per-line blame (author + commit time + summary) for the status bar. */
+export async function getGitBlame(relPath) {
+  const p = safeRelPath(String(relPath ?? ''));
+  if (!p) return { ok: false, error: 'invalid path', lines: {} };
+  const { code, stdout, stderr } = await runGit(['blame', '--line-porcelain', '--', p]);
+  if (code !== 0) return { ok: false, error: stderr.trim() || 'blame failed', lines: {} };
+  const lines = {};
+  let cur = null;
+  let finalLine = 0;
+  for (const raw of stdout.split('\n')) {
+    if (raw === '') continue;
+    if (raw[0] === '\t') { // content line ends the block for the current final line
+      if (cur && finalLine) lines[finalLine] = cur;
+      cur = null;
+      continue;
+    }
+    const m = raw.match(/^([0-9a-f]{40}) \d+ (\d+)/);
+    if (m) {
+      finalLine = Number(m[2]);
+      cur = { commit: m[1], author: '', time: 0, summary: '' };
+      continue;
+    }
+    if (!cur) continue;
+    if (raw.startsWith('author ')) cur.author = raw.slice(7);
+    else if (raw.startsWith('author-time ')) cur.time = Number(raw.slice(12));
+    else if (raw.startsWith('summary ')) cur.summary = raw.slice(8);
+  }
+  return { ok: true, lines };
 }
 
 /** Stage a single file (worktree → index). Works for modified and untracked. */
