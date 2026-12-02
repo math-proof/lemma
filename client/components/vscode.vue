@@ -209,7 +209,6 @@
               <span class="codicon codicon-file ex-icon" aria-hidden="true"></span>
               <span class="file-name" :class="{ preview: tab.kind === 'preview', deleted: tabMissing(tab) }">
                 <span class="basename">{{ baseName(tab.path) }}</span>
-                <span v-if="tab.kind === 'plain' && tab.path.includes('/')" class="dirname">{{ dirName(tab.path) }}</span>
               </span>
               <button class="icon-btn ex-close" title="Close Editor" @click.stop="closeTab(tab)"><span class="codicon codicon-close" aria-hidden="true"></span></button>
             </div>
