@@ -19,7 +19,7 @@ private lemma Fun
   [Zero α]
   {a : Fin n → α}
 -- given
-  (h : ∀ i, a i = 0) :
+  (h : ∀ i, a[i] = 0) :
 -- imply
   a = 0 := by
 -- proof
