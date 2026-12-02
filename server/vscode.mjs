@@ -307,6 +307,64 @@ export async function listDirFiles(relDir) {
   }
 }
 
+/**
+ * Explorer tree listing: unlike listDirFiles() this keeps dotfiles (VSCode shows
+ * .gitattributes/.gitignore) and skips only `.git`. Returns folders first.
+ */
+export async function listExplorerDir(relDir) {
+  const dir = safeRelPath(String(relDir ?? ''));
+  const abs = path.resolve(REPO_ROOT, dir || '.');
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
+    return { ok: false, error: 'invalid path' };
+  }
+  const distro = process.env.WSL_DISTRO_NAME || '';
+  // VSCode window title style: "lean [WSL: Ubuntu-22.04]" (WSL_DISTRO_NAME is lowercase).
+  const niceDistro = distro ? distro.charAt(0).toUpperCase() + distro.slice(1) : '';
+  const rootName = distro
+    ? `${path.basename(REPO_ROOT)} [WSL: ${niceDistro}]`
+    : path.basename(REPO_ROOT);
+  try {
+    const dirents = await readdir(abs, { withFileTypes: true });
+    const entries = dirents
+      .filter((e) => e.name !== '.git' && (e.isDirectory() || e.isFile()))
+      .map((e) => ({
+        name: e.name,
+        path: dir ? `${dir}/${e.name}` : e.name,
+        dir: e.isDirectory(),
+        ignored: false,
+      }))
+      .sort((a, b) => (a.dir === b.dir ? a.name.localeCompare(b.name) : a.dir ? -1 : 1));
+    // VSCode greys out git-ignored paths; ask git once for the whole folder.
+    if (entries.length) {
+      const r = await runGit(['check-ignore', '--', ...entries.map((e) => e.path)]);
+      if (r.code === 0) {
+        const ignored = new Set(r.stdout.split('\n').filter(Boolean));
+        for (const e of entries) e.ignored = ignored.has(e.path);
+      }
+    }
+    return { ok: true, dir, entries, rootName };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/** Batch existence check for open editors (VSCode strikes through deleted files). */
+export async function pathsExist(paths) {
+  const out = {};
+  for (const p of (Array.isArray(paths) ? paths : [])) {
+    const key = String(p ?? '');
+    const rel = safeRelPath(key);
+    if (!rel) { out[key] = false; continue; }
+    try {
+      await stat(path.resolve(REPO_ROOT, rel));
+      out[key] = true;
+    } catch {
+      out[key] = false;
+    }
+  }
+  return { ok: true, exists: out };
+}
+
 /** Pad a git status label to the column git uses in COMMIT_EDITMSG. */
 function commitLabel(label) {
   return label.padEnd(12, ' ');

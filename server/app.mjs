@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -463,6 +463,26 @@ app.get('/:userSegment/api/dir-list.json', ensureProjectUser, async (req, res) =
     res.json(await listDirFiles(String(req.query.dir ?? '')));
   } catch (e) {
     console.error('[dir list]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Explorer tree (folders first, dotfiles kept, .git skipped). */
+app.get('/:userSegment/api/explorer.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await listExplorerDir(String(req.query.dir ?? '')));
+  } catch (e) {
+    console.error('[explorer]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Batch existence check for open editor tabs (deleted files get struck through). */
+app.post('/:userSegment/api/exists.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await pathsExist(req.body?.paths));
+  } catch (e) {
+    console.error('[exists]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
