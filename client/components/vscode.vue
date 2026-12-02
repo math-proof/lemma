@@ -852,7 +852,7 @@ const self = new Vue({
 				leftPanePct: this.leftPanePct,
 				searchHistory: this.searchHistory,
 				previewFile: this.previewTab ? { path: this.previewTab.path, staged: !!this.previewTab.staged } : null,
-				openFiles: this.plainTabs.map((t) => t.path),
+				openFiles: this.plainTabs.map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
 				activeTab: this.selected
 					? { kind: this.selected.plain ? 'plain' : 'preview', path: this.selected.path }
 					: null,
@@ -1127,7 +1127,6 @@ const self = new Vue({
 		closeTab(tab) {
 			if (!tab) return;
 			if (!this.tabActive(tab)) {
-				if (tab.kind === 'plain' && this.isCommitMsgPath(tab.path)) this._commitEditorArmed = false;
 				if (tab.kind === 'plain') this.plainTabs = this.plainTabs.filter((t) => t.path !== tab.path);
 				else if (this.previewTab && this.previewTab.path === tab.path) this.previewTab = null;
 				return;
@@ -1216,7 +1215,7 @@ const self = new Vue({
 				const pf = s.previewFile;
 				this.previewTab = pf && pf.path ? { path: pf.path, staged: !!pf.staged } : null;
 				this.plainTabs = Array.isArray(s.openFiles)
-					? s.openFiles.filter((p) => typeof p === 'string' && p).map((p) => ({ path: p }))
+					? s.openFiles.filter((p) => typeof p === 'string' && p && !this.isCommitMsgPath(p)).map((p) => ({ path: p }))
 					: [];
 				const act = s.activeTab;
 				if (act && act.kind === 'plain' && act.path && this.plainTabs.some((t) => t.path === act.path)) {
@@ -1707,8 +1706,6 @@ const self = new Vue({
 					const { data } = await axios.get('api/git/commit-msg.json');
 					if (data && data.ok) {
 						this.openFileForEdit({ path: data.path });
-						// Only a tab opened by this flow commits when closed.
-						this._commitEditorArmed = true;
 						return;
 					}
 				} catch (e) { /* fall through */ }
@@ -2158,14 +2155,14 @@ const self = new Vue({
 			isCommitMsgPath(p) {
 				return typeof p === 'string' && p.includes('COMMIT_EDITMSG');
 			},
-			/* Message text from the temporary COMMIT_EDITMSG editor (comments and
-			   git's status-label lines removed). */
+			/* Message text from the temporary COMMIT_EDITMSG editor: exactly what
+			   `git commit` does — drop lines starting with '#' (comments), keep
+			   everything else (even a status-looking line whose '#' was removed). */
 			commitMessageFromEditorText(text) {
 				return String(text || '').split('\n')
 					.filter((l) => {
 						const t = l.trim();
-						if (!t || t.startsWith('#')) return false;
-						return !/^(modified|new file|deleted|renamed|copied|typechange):\s/.test(t);
+						return t && !t.startsWith('#');
 					})
 					.join('\n').trim();
 			},
@@ -2174,8 +2171,7 @@ const self = new Vue({
 				// Closing the temporary commit-message editor commits its message
 				// (like finishing `git commit`); an empty message aborts.
 				let commitFromEditor = false;
-				if (sel && this.isCommitMsgPath(sel.path) && this._commitEditorArmed) {
-					this._commitEditorArmed = false;
+				if (sel && this.isCommitMsgPath(sel.path)) {
 					let m = this.commitMessageFromEditorText(this.plainText);
 					if (!m) {
 						// No unsaved text in the active editor: read the saved file.

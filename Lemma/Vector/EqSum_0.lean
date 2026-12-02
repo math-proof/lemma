@@ -24,6 +24,16 @@ private lemma main
     erw [ih]
     apply EqAdd0
 
+@[path]
+private lemma Fun
+  [AddCommMonoid α]
+-- given
+  (n : ℕ) :
+-- imply
+  (0 : Fin n → α).sum = 0 := by
+-- proof
+  simp [Function.sum]
+
 
 -- created on 2026-07-23
--- updated on 2026-11-20
+-- updated on 2026-12-02
