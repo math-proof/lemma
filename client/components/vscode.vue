@@ -15,171 +15,37 @@
         </div>
       </div>
 
-      <!-- Source Control sidebar -->
-      <aside class="sidebar" v-if="activity === 'scm'" :style="{ width: sidebarWidth + 'px' }">
-        <div class="scm-header">
-          <div class="scm-title"><span class="scm-name">Source Control</span></div>
-          <div class="scm-actions">
-            <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'View as List' : 'View as Tree'" @click="toggleViewAsTree"><span class="codicon" :class="viewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
-            <button class="icon-btn" title="Commit" @click="doCommit()">✓</button>
-            <button class="icon-btn" title="Refresh" @click="loadStatus">↻</button>
-            <button class="icon-btn" title="Views and More Actions...">⋯</button>
-          </div>
-        </div>
-
-        <div class="commit-box">
-          <div class="commit-input-wrap">
-            <textarea
-              v-model="commitMessage" rows="1"
-              :placeholder="commitPlaceholder"
-              @keydown.ctrl.enter.prevent="doCommit()"
-              @keydown.meta.enter.prevent="doCommit()"
-            ></textarea>
-            <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
-          </div>
-          <div v-if="status.ahead > 0 && !hasChanges" class="commit-row" :class="{ 'row-disabled': syncing }">
-            <button class="commit-btn sync-btn" :disabled="syncing" @click="syncChanges()">
-              <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
-                <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
-              </svg>
-              Sync Changes {{ status.ahead }} <span class="sync-arrow">↑</span>
-            </button>
-          </div>
-          <div v-else class="commit-row" :class="{ 'row-disabled': !hasChanges }">
-            <button class="commit-btn" :disabled="!hasChanges" :title="commitTooltip" @click="doCommit()">✓ Commit</button>
-            <div class="commit-dropdown">
-              <button class="commit-more" :class="{ open: menuOpen }" @click.stop="menuOpen = !menuOpen" title="More Actions">⌄</button>
-              <div v-if="menuOpen" class="commit-menu" @click.stop>
-                <div class="menu-item" @click="doCommit('commit')">Commit</div>
-                <div class="menu-item" @click="doCommit('amend')">Commit (Amend)</div>
-                <div class="menu-item" @click="doCommit('push')">Commit &amp; Push</div>
-                <div class="menu-item" @click="doCommit('sync')">Commit &amp; Sync</div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="groups">
-          <!-- STAGED CHANGES -->
-          <div v-if="status.staged.length" class="group">
-            <div class="group-title" @click="stagedOpen = !stagedOpen">
-              <span class="caret" :class="{ collapsed: !stagedOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
-              <span class="gt-label">Staged Changes</span>
-              <div class="group-actions" @click.stop>
-                <button class="icon-btn" title="Unstage All Changes" @click="unstageAll()">−</button>
-              </div>
-              <span class="gt-count">{{ status.staged.length }}</span>
-            </div>
-            <div v-show="stagedOpen" class="file-list">
-              <template v-if="!viewAsTree">
-                <div
-                  v-for="f in status.staged" :key="'s:' + f.path"
-                  class="file-item" :class="{ active: isSelected(f.path, true) }"
-                  @click="selectFile(f, true)"
-                >
-                  <span class="file-name" :class="{ deleted: f.x === 'D' }">
-                    <span class="basename">{{ baseName(f.path) }}</span>
-                    <span class="dirname">{{ dirName(f.path) }}</span>
-                  </span>
-                  <div class="file-actions" @click.stop>
-                    <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
-                    </button>
-                    <button class="icon-btn" title="Unstage Changes" @click="unstageFile(f)">−</button>
-                  </div>
-                  <span class="status" :class="'s-' + (f.x || 'M')" :title="statusTitle(f)">{{ f.x || 'M' }}</span>
-                </div>
-              </template>
-              <template v-else>
-                <template v-for="row in stagedTreeRows" :key="'st:' + (row.kind === 'folder' ? row.path : row.file.path)">
-                  <div v-if="row.kind === 'folder'" class="tree-folder"
-                       :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
-                       @click="toggleFolder(row.path)">
-                    <span class="caret" :class="{ collapsed: !isFolderOpen(row.path) }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
-                    <span class="folder-name">{{ row.name }}</span>
-                  </div>
-                  <div v-else class="file-item" :class="{ active: isSelected(row.file.path, true) }"
-                       :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                       @click="selectFile(row.file, true)">
-                    <span class="file-name" :class="{ deleted: row.file.x === 'D' }">
-                      <span class="basename">{{ baseName(row.file.path) }}</span>
-                    </span>
-                    <div class="file-actions" @click.stop>
-                      <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
-                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
-                      </button>
-                      <button class="icon-btn" title="Unstage Changes" @click="unstageFile(row.file)">−</button>
-                    </div>
-                    <span class="status" :class="'s-' + (row.file.x || 'M')" :title="statusTitle(row.file)">{{ row.file.x || 'M' }}</span>
-                  </div>
-                </template>
-              </template>
-            </div>
-          </div>
-
-          <!-- CHANGES -->
-          <div class="group">
-            <div class="group-title" @click="changesOpen = !changesOpen">
-              <span class="caret" :class="{ collapsed: !changesOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
-              <span class="gt-label">Changes</span>
-              <div class="group-actions" @click.stop>
-                <button class="icon-btn" title="Stage All Changes" @click="stageAll()">＋</button>
-                <button class="icon-btn" title="Discard All Changes" @click="discardAll()">↶</button>
-              </div>
-              <span class="gt-count">{{ status.changes.length }}</span>
-            </div>
-            <div v-show="changesOpen" class="file-list">
-              <div v-if="!status.changes.length" class="file-item empty">no changes</div>
-              <template v-else-if="!viewAsTree">
-                <div
-                  v-for="f in status.changes" :key="'c:' + f.path"
-                  class="file-item" :class="{ active: isSelected(f.path, false) }"
-                  @click="selectFile(f, false)"
-                >
-                  <span class="file-name" :class="{ deleted: f.y === 'D' }">
-                    <span class="basename">{{ baseName(f.path) }}</span>
-                    <span class="dirname">{{ dirName(f.path) }}</span>
-                  </span>
-                  <div class="file-actions" @click.stop>
-                    <button class="icon-btn" title="Open File" @click="openFileForEdit(f)">
-                      <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
-                    </button>
-                    <button class="icon-btn" title="Discard Changes" @click="discardFile(f)">↶</button>
-                    <button class="icon-btn" title="Stage Changes" @click="stageFile(f)">＋</button>
-                  </div>
-                  <span class="status" :class="statusClass(f)" :title="statusTitle(f)">{{ statusGlyph(f) }}</span>
-                </div>
-              </template>
-              <template v-else>
-                <template v-for="row in changesTreeRows" :key="'ch:' + (row.kind === 'folder' ? row.path : row.file.path)">
-                  <div v-if="row.kind === 'folder'" class="tree-folder"
-                       :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
-                       @click="toggleFolder(row.path)">
-                    <span class="caret" :class="{ collapsed: !isFolderOpen(row.path) }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
-                    <span class="folder-name">{{ row.name }}</span>
-                  </div>
-                  <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
-                       :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                       @click="selectFile(row.file, false)">
-                    <span class="file-name" :class="{ deleted: row.file.y === 'D' }">
-                      <span class="basename">{{ baseName(row.file.path) }}</span>
-                    </span>
-                    <div class="file-actions" @click.stop>
-                      <button class="icon-btn" title="Open File" @click="openFileForEdit(row.file)">
-                        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5H4.4c-.77 0-1.4.63-1.4 1.4v7.2c0 .77.63 1.4 1.4 1.4h7.2c.77 0 1.4-.63 1.4-1.4V9"/><path d="M6.6 7.1c0-2.1 1.5-3.4 3.8-3.4"/><path d="M8.7 1.9l2.4 1.8-2.4 1.8"/></svg>
-                      </button>
-                      <button class="icon-btn" title="Discard Changes" @click="discardFile(row.file)">↶</button>
-                      <button class="icon-btn" title="Stage Changes" @click="stageFile(row.file)">＋</button>
-                    </div>
-                    <span class="status" :class="statusClass(row.file)" :title="statusTitle(row.file)">{{ statusGlyph(row.file) }}</span>
-                  </div>
-                </template>
-              </template>
-            </div>
-          </div>
-        </div>
-      </aside>
+      <!-- Source Control sidebar (SCM view) -->
+      <SourceControl
+        v-if="activity === 'scm'"
+        :sidebar-width="sidebarWidth"
+        :status="status"
+        :selected="selected"
+        :staged-rows="stagedTreeRows"
+        :changes-rows="changesTreeRows"
+        :view-as-tree="viewAsTree"
+        :staged-open="stagedOpen"
+        :changes-open="changesOpen"
+        :commit-message="commitMessage"
+        :syncing="syncing"
+        @select="selectFile"
+        @open="openFileForEdit"
+        @stage="stageFile"
+        @unstage="unstageFile"
+        @stage-all="stageAll"
+        @unstage-all="unstageAll"
+        @discard="discardFile"
+        @discard-all="discardAll"
+        @commit="doCommit"
+        @sync="syncChanges"
+        @refresh="loadStatus"
+        @generate="generateMessage"
+        @toggle-view="toggleViewAsTree"
+        @toggle-folder="toggleFolder"
+        @staged-open="stagedOpen = $event"
+        @changes-open="changesOpen = $event"
+        @commit-message="commitMessage = $event"
+      />
 
       <!-- Explorer placeholder sidebar -->
       <!-- Explorer sidebar (VSCode file tree) -->
@@ -585,23 +451,12 @@
 
         <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`) -->
         <div v-if="panelOpen" class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
-        <div v-if="panelOpen" class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
-          <div class="panel-header">
-            <div class="panel-tabs">
-              <div class="panel-tab active" title="Terminal (Ctrl+`)">Terminal</div>
-            </div>
-            <div class="panel-actions">
-              <button class="panel-act" title="New Terminal (Ctrl+Shift+`)" @click="newTerminal"><span class="codicon codicon-add" aria-hidden="true"></span></button>
-              <button class="panel-act" title="Kill Terminal" @click="clearTerminal"><span class="codicon codicon-trash" aria-hidden="true"></span></button>
-              <button class="panel-act" :title="panelMaximized ? 'Restore Panel Size' : 'Maximize Panel Size'" @click="togglePanelMaximized"><span class="codicon" :class="panelMaximized ? 'codicon-screen-normal' : 'codicon-screen-full'" aria-hidden="true"></span></button>
-              <button class="panel-act" title="Close Panel (Ctrl+J)" @click="togglePanel"><span class="codicon codicon-close" aria-hidden="true"></span></button>
-            </div>
-          </div>
-          <div class="panel-body" @click="focusTerminalInput">
-            <div class="xterm-host"><div class="term-gutter"></div></div>
-            <div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
-          </div>
-        </div>
+        <TerminalPanel
+          v-if="panelOpen"
+          :height="panelHeight"
+          :maximized="panelMaximized"
+          @close="togglePanel()"
+          @toggle-maximize="togglePanelMaximized()" />
       </main>
     </div>
 
@@ -670,9 +525,10 @@
 
 <script setup>
 import Vue from "../js/vue.js";
-import { Terminal } from '@xterm/xterm';
-import { FitAddon } from 'xterm-addon-fit';
-import '@xterm/xterm/css/xterm.css';
+// Bottom panel (xterm.js PTY terminal) lives in its own SFC.
+import TerminalPanel from "./TerminalPanel.vue";
+// Source Control sidebar lives in its own SFC.
+import SourceControl from "./SourceControl.vue";
 // VSCode-style extension host + language extensions (client/extensions).
 import ExtensionHost from '../extensions/host.js';
 import lean4 from '../extensions/lean4.js';
@@ -696,7 +552,6 @@ const self = new Vue({
 			quickIndex: 0,
 			quickLoading: false,
 			notice: null,       // { text, type: 'ok'|'err' }
-			menuOpen: false,    // commit "More Actions" dropdown
 			expandedFolds: {},  // fold-key -> true for unfolded unchanged regions
 			edits: {},          // diff.rows index -> edited text (right pane, unsaved)
 			saving: false,
@@ -743,7 +598,6 @@ const self = new Vue({
 				welcomeListHidden: false, // hide the welcome hint list when it would be clipped
 				settingsLoaded: false,  // true once api/settings.json has been applied
 				settingsTimer: null,
-				termConnecting: false,
 				// Search view (activity === 'search')
 				searchQuery: '',
 				searchLoading: false,
@@ -772,8 +626,6 @@ const self = new Vue({
 				searchHistoryIndex: -1,
 				searchDraft: '',
 				searchError: '',
-				// Real PTY terminal (xterm.js). Instances live on non-reactive
-				// instance props: this._xterm, this._fit, this._ws.
 		};
 	},
 
@@ -811,16 +663,6 @@ const self = new Vue({
 		totalChanges() {
 			return this.status.staged.length + this.status.changes.length;
 		},
-		commitPlaceholder() {
-			return `Message (Ctrl+Enter to commit on "${this.status.branch || 'branch'}")`;
-		},
-		/* VSCode tooltip for the commit button: Commit Changes on "branch". */
-		commitTooltip() {
-			return this.status.branch
-				? `Commit Changes on "${this.status.branch}"`
-				: 'Commit Changes';
-		},
-		/* Any local changes left to commit? (staged + working tree) */
 		hasChanges() {
 			return (this.status.staged.length + this.status.changes.length) > 0;
 		},
@@ -1115,22 +957,6 @@ const self = new Vue({
 
 	methods: {
 		/* ---- helpers ---- */
-		statusGlyph(f) {
-			// In the Changes group we show the WORKTREE status (f.y); a file that
-			// is also staged (e.g. "MD") must still render its worktree deletion here.
-			return f.untracked ? 'U' : (f.y || 'M');
-		},
-		statusClass(f) {
-			return f.untracked ? 's-untracked' : ('s-' + (this.statusGlyph(f) || 'M'));
-		},
-		/* Tooltip for the trailing status letter, e.g. "~/github/lean/server/vscode.mjs•modified". */
-		statusTitle(f) {
-			if (!f) return '';
-			const root = (this.status && this.status.root) || '';
-			const home = root ? root.replace(/^\/(?:home|Users)\/[^/]+/, '~') : '';
-			const abs = home ? `${home}/${f.path}` : f.path;
-			return `${abs}•${f.label || 'modified'}`;
-		},
 		baseName(p) {
 			const i = p.lastIndexOf('/');
 			return i >= 0 ? p.slice(i + 1) : p;
@@ -1138,9 +964,6 @@ const self = new Vue({
 		dirName(p) {
 			const i = p.lastIndexOf('/');
 			return i >= 0 ? p.slice(0, i) : '';
-		},
-		isSelected(path, staged) {
-			return this.selected?.path === path && this.selected?.staged === staged;
 		},
 
 		/* ---- sidebar tree view (View as Tree) ---- */
@@ -1186,7 +1009,7 @@ const self = new Vue({
 				if (n.type === 'file') {
 					out.push({ kind: 'file', file: n.file, depth });
 				} else {
-					out.push({ kind: 'folder', name: n.name, path: n.path, depth });
+					out.push({ kind: 'folder', name: n.name, path: n.path, depth, open: this.isFolderOpen(n.path) });
 					if (this.isFolderOpen(n.path)) out.push(...this.flattenTree(n.children, depth + 1));
 				}
 			}
@@ -1666,10 +1489,6 @@ const self = new Vue({
 			} catch { /* file missing / invalid → keep defaults */ }
 			this.settingsLoaded = true;
 			if (this.activity === 'explorer') this.ensureExplorerLoaded();
-			// If the panel was left open, create the terminal + focus it.
-			if (this.panelOpen) {
-				this.$nextTick(() => this.ensureTerminal());
-			}
 		},
 		/* If the welcome hint list is too tall to fit the editor area (e.g. the
 		   terminal panel is open or the window is short), hide it so it is never
@@ -1714,7 +1533,6 @@ const self = new Vue({
 				this.panelResizing = false;
 				window.removeEventListener('mousemove', onMove);
 				window.removeEventListener('mouseup', onUp);
-				this.$nextTick(() => this.fitTerminal());
 			};
 			window.addEventListener('mousemove', onMove);
 			window.addEventListener('mouseup', onUp);
@@ -1722,7 +1540,6 @@ const self = new Vue({
 		},
 		togglePanelMaximized() {
 			this.panelMaximized = !this.panelMaximized;
-			this.$nextTick(() => this.fitTerminal());
 		},
 		/* Opening a file while the panel is maximized must reveal the editor
 		   (real VSCode restores the editor area when a file is opened). The
@@ -1730,291 +1547,11 @@ const self = new Vue({
 		restorePanelForEditor() {
 			if (!this.panelOpen || !this.panelMaximized) return;
 			this.panelMaximized = false;
-			this.$nextTick(() => this.fitTerminal());
 		},
-		/* Open/close the bottom panel. Opening lazily creates the xterm.js
-		   terminal (a real PTY shell over WebSocket) the first time the panel
-		   becomes visible; closing tears it down so the shell process is freed. */
-		async togglePanel() {
+		/* Open/close the bottom panel. The terminal panel is mounted only while
+		   open, so opening creates the PTY shell and closing frees it. */
+		togglePanel() {
 			this.panelOpen = !this.panelOpen;
-			if (this.panelOpen) {
-				this.$nextTick(() => this.ensureTerminal());
-			} else {
-				this.destroyTerminal();
-			}
-		},
-		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
-		ensureTerminal() {
-			const host = this.$el && this.$el.querySelector('.xterm-host');
-			if (!host) return;
-			if (!this._xterm) this.createTerminal(host);
-			this.fitTerminal();
-			this.focusTerminalInput();
-		},
-		createTerminal(host) {
-			this.destroyTerminal();
-			this.termConnecting = true;
-
-			const term = new Terminal({
-				cols: 80, rows: 24,
-				convertEol: false,
-				scrollback: 5000,
-				fontFamily: 'Menlo, Consolas, "Courier New", monospace',
-				fontSize: 12.5,
-				lineHeight: 1.15,
-				theme: {
-					background: '#181818', foreground: '#cccccc', cursor: '#cccccc',
-					black: '#000000', red: '#cd3131', green: '#0dbc79', yellow: '#e5e510',
-					blue: '#2472c8', magenta: '#bc3fbc', cyan: '#11a8cd', white: '#e5e5e5',
-					brightBlack: '#666666', brightRed: '#f14c4c', brightGreen: '#23d18b',
-					brightYellow: '#f5f543', brightBlue: '#3b8eea', brightMagenta: '#d670d6',
-					brightCyan: '#29b8db', brightWhite: '#ffffff',
-				},
-			});
-			const fit = new FitAddon();
-			term.loadAddon(fit);
-			term.open(host);
-			this._xterm = term;
-			this._fit = fit;
-			this._setupTermDecorations(term);
-
-			// Report the viewport size so the PTY launches at the right dimensions
-			// (sets COLUMNS/LINES; ncurses apps like htop draw to that grid).
-			const dims = (fit.proposeDimensions && fit.proposeDimensions()) || { cols: 80, rows: 24 };
-			const base = document.baseURI || window.location.href;
-			const url = new URL('api/terminal/ws', base);
-			url.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-			url.search = `?cols=${dims.cols}&rows=${dims.rows}`;
-			const ws = new WebSocket(url);
-			ws.binaryType = 'arraybuffer';
-			this._ws = ws;
-
-			ws.onopen = () => { this.termConnecting = false; this.fitTerminal(); };
-			ws.onmessage = (e) => {
-				const data = e.data;
-				if (typeof data === 'string') term.write(data);
-				else term.write(new Uint8Array(data));
-				this._schedulePromptScan();
-			};
-			ws.onerror = () => {
-				this.termConnecting = false;
-				term.write('\r\n[terminal connection error — reload the page]\r\n');
-			};
-			ws.onclose = () => {
-				this.termConnecting = false;
-				if (this._ws === ws) this._ws = null;
-			};
-			term.onData((data) => {
-				if (this._ws && this._ws.readyState === 1) this._ws.send(data);
-				this._trackTermInput(data);
-			});
-		},
-		destroyTerminal() {
-			this._clearTermDots();
-			if (this._ws) { try { this._ws.close(); } catch { /* noop */ } this._ws = null; }
-			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
-			this._fit = null;
-			this.termConnecting = false;
-		},
-		/* Reflow xterm to the panel viewport. Called on open, panel-resize-end,
-		   maximize toggle, and window resize. */
-		fitTerminal() {
-			if (this._fit && this._xterm) {
-				try { this._fit.fit(); } catch { /* host not laid out yet */ }
-				this._renderTermDots();
-			}
-		},
-		/* "+" button → fresh shell; trash button → clear the screen. */
-		newTerminal() {
-			this.destroyTerminal();
-			this.$nextTick(() => this.ensureTerminal());
-		},
-		clearTerminal() {
-			if (this._xterm) this._xterm.clear();
-			else this.ensureTerminal();
-		},
-		focusTerminalInput() {
-			if (this._xterm) this._xterm.focus();
-		},
-
-		/* ---- Terminal command decorations (left-gutter blue dot / current circle) ----
-		   xterm.js draws its own grid, so VSCode-style command markers can't come from
-		   DOM rows. Instead we overlay an absolutely-positioned gutter and place dots
-		   with xterm markers (which track their line as the buffer scrolls). A prompt
-		   line is detected by scanning buffer text for the bash PS1 pattern; the latest
-		   prompt is the "current" (hollow circle) and a prompt that had a command
-		   submitted flips to "executed" (blue dot). Hidden while an app holds the
-		   alternate screen buffer (htop/vim/less). */
-		_setupTermDecorations(term) {
-			this._termGutterEl = this.$el && this.$el.querySelector('.term-gutter');
-			if (this._termGutterEl) this._termGutterEl.innerHTML = '';
-			this._termDots = [];
-			this._currentDot = null;
-			this._termTyped = false;
-			this._termPendingExecute = false;
-			this._termDisp = [];
-			const push = (d) => { if (d && typeof d.dispose === 'function') this._termDisp.push(d); };
-			push(term.onScroll(() => this._renderTermDots()));
-			if (term.buffer && term.buffer.onBufferChange) {
-				push(term.buffer.onBufferChange((b) => {
-					this._renderTermDots();
-					if (b && b.type === 'normal') this._schedulePromptScan();
-				}));
-			}
-			this._schedulePromptScan();
-		},
-		_trackTermInput(data) {
-			// Detect a submitted line (Enter) with printable input since the current
-			// prompt → flag the current prompt to flip to "executed" on the next prompt.
-			if (data.indexOf('\r') !== -1 || data.indexOf('\n') !== -1) {
-				if (this._termTyped) this._termPendingExecute = true;
-				this._termTyped = false;
-				return;
-			}
-			if (data && Array.from(data).some((c) => { const x = c.charCodeAt(0); return x >= 0x20 && x <= 0x7e; })) {
-				this._termTyped = true;
-			}
-		},
-		_schedulePromptScan() {
-			if (this._termScanT) clearTimeout(this._termScanT);
-			this._termScanT = setTimeout(() => { this._termScanT = null; this._scanPrompts(); }, 110);
-		},
-		_termCellHeight() {
-			const t = this._xterm;
-			if (!t) return 0;
-			const core = t._core;
-			const d = core && core._renderService && core._renderService.dimensions;
-			if (d && d.css && d.css.cell && d.css.cell.height) return d.css.cell.height;
-			if (t.element && t.rows) return t.element.clientHeight / t.rows;
-			return 18;
-		},
-		_findPromptY() {
-			const t = this._xterm;
-			if (!t) return -1;
-			const buf = t.buffer.active;
-			if (buf.type === 'alternate') return -1;
-			// Absolute indices: a line's index is buf.baseY + its local y; the last
-			// line in the buffer is buf.length - 1. Scan the recent tail bottom-up.
-			const bottom = buf.length - 1;
-			const top = Math.max(0, bottom - 400);
-			// Match the interactive bash PS1: "user@host:path$ " (with optional command).
-			const re = /^[\w.-]+@[\w.-]+:.*\$(\s|$)/;
-			for (let y = bottom; y >= top; y--) {
-				const line = buf.getLine(y);
-				if (!line) continue;
-				const txt = line.translateToString(true);
-				if (txt && re.test(txt)) return y;
-			}
-			return -1;
-		},
-		_addTermDot(absY, type) {
-			const t = this._xterm;
-			if (!t) return null;
-			const buf = t.buffer.active;
-			// registerMarker(offset) anchors to absolute line (baseY + cursorY) + offset.
-			const offset = absY - (buf.baseY + buf.cursorY);
-			const marker = t.registerMarker(offset);
-			if (!marker) return null;
-			const el = document.createElement('div');
-			el.className = 't-dot ' + type;
-			// Dots are created imperatively, so they never receive the SFC
-			// scope attribute — style them inline instead of via scoped CSS.
-			this._styleTermDot(el, type);
-			if (this._termGutterEl) this._termGutterEl.appendChild(el);
-			const dot = { marker, type, el };
-			this._termDots.push(dot);
-			this._renderTermDots();
-			return dot;
-		},
-		_styleTermDot(el, type) {
-			el.style.position = 'absolute';
-			el.style.left = '7px';
-			el.style.width = '8px';
-			el.style.height = '8px';
-			el.style.borderRadius = '50%';
-			el.style.boxSizing = 'border-box';
-			if (type === 'executed') {
-				el.style.background = '#3fc6ff';
-				el.style.border = 'none';
-			} else {
-				el.style.background = 'transparent';
-				el.style.border = '2px solid #cccccc';
-			}
-		},
-		_setTermDotType(dot, type) {
-			if (!dot || dot.type === type) return;
-			dot.type = type;
-			dot.el.className = 't-dot ' + type;
-			this._styleTermDot(dot.el, type);
-		},
-		_removeTermDot(dot) {
-			if (!dot) return;
-			const idx = this._termDots.indexOf(dot);
-			if (idx !== -1) this._termDots.splice(idx, 1);
-			try { dot.marker.dispose(); } catch { /* noop */ }
-			if (dot.el && dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
-			if (this._currentDot === dot) this._currentDot = null;
-		},
-		_scanPrompts() {
-			const t = this._xterm;
-			if (!t) return;
-			const py = this._findPromptY();
-			if (py < 0) return;
-			if (!this._currentDot) {
-				this._currentDot = this._addTermDot(py, 'current');
-				return;
-			}
-			const curLine = this._currentDot.marker.isDisposed ? -2 : this._currentDot.marker.line;
-			if (curLine === py) return; // same prompt line, user still typing
-			// A new prompt appeared on a different line.
-			if (this._termPendingExecute) {
-				this._setTermDotType(this._currentDot, 'executed');
-				this._termPendingExecute = false;
-			} else {
-				// Moved without a submitted command (Ctrl+C / clear / redraw): drop the
-				// stale marker rather than leave a stray circle above.
-				this._removeTermDot(this._currentDot);
-			}
-			this._currentDot = this._addTermDot(py, 'current');
-		},
-		_renderTermDots() {
-			const t = this._xterm;
-			const gutter = this._termGutterEl;
-			if (!t || !gutter) return;
-			// Align the gutter overlay with the actual .xterm element (respects host padding).
-			const xel = t.element;
-			if (xel) { gutter.style.top = xel.offsetTop + 'px'; gutter.style.height = xel.clientHeight + 'px'; }
-			const alt = t.buffer.active.type === 'alternate';
-			const cellH = this._termCellHeight() || 18;
-			const vpy = t.buffer.active.viewportY;
-			const visibleH = t.rows * cellH;
-			for (let i = this._termDots.length - 1; i >= 0; i--) {
-				const dot = this._termDots[i];
-				if (dot.marker.isDisposed || dot.marker.line < 0) {
-					if (dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
-					if (this._currentDot === dot) this._currentDot = null;
-					this._termDots.splice(i, 1);
-					continue;
-				}
-				if (alt) { dot.el.style.display = 'none'; continue; }
-				const top = (dot.marker.line - vpy) * cellH + (cellH - 8) / 2;
-				if (top < -8 || top > visibleH) { dot.el.style.display = 'none'; }
-				else { dot.el.style.display = ''; dot.el.style.top = top + 'px'; }
-			}
-		},
-		_clearTermDots() {
-			if (this._termScanT) { clearTimeout(this._termScanT); this._termScanT = null; }
-			if (this._termDisp) { for (const d of this._termDisp) { try { d.dispose(); } catch { /* noop */ } } }
-			this._termDisp = [];
-			for (const dot of this._termDots || []) {
-				try { dot.marker.dispose(); } catch { /* noop */ }
-				if (dot.el && dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
-			}
-			this._termDots = [];
-			this._currentDot = null;
-			this._termTyped = false;
-			this._termPendingExecute = false;
-			if (this._termGutterEl) this._termGutterEl.innerHTML = '';
 		},
 
 		async post(endpoint, body = {}) {
@@ -2135,7 +1672,6 @@ const self = new Vue({
 		},
 
 		async doCommit(mode = 'commit') {
-			this.menuOpen = false;
 			const msg = this.commitMessage.trim();
 			if (!msg) {
 				// Like `git commit` / VSCode: open a temporary COMMIT_EDITMSG editor.
@@ -2285,7 +1821,6 @@ const self = new Vue({
 		},
 
 		onDocClick(e) {
-			if (this.menuOpen && !e.target.closest('.commit-dropdown')) this.menuOpen = false;
 			if (this.pathMenuIdx != null && !e.target.closest('.diff-pathbar')) this.pathMenuIdx = null;
 		},
 		toggleFold(key) {
@@ -3124,9 +2659,6 @@ const self = new Vue({
 			if (this.isDirty) { e.preventDefault(); e.returnValue = ''; }
 		};
 		window.addEventListener('beforeunload', this._beforeUnload);
-		// Keep xterm fitted to the viewport when the window is resized.
-		this._termResize = () => { clearTimeout(this._termResizeT); this._termResizeT = setTimeout(() => this.fitTerminal(), 100); };
-		window.addEventListener('resize', this._termResize);
 		// Re-evaluate welcome-list visibility whenever the editor area resizes
 		// (panel open/close/maximize/resize, window resize).
 		this.setupWelcomeObserver();
@@ -3140,23 +2672,20 @@ const self = new Vue({
 		if (this.pollTimer) clearInterval(this.pollTimer);
 		if (this.noticeTimer) clearTimeout(this.noticeTimer);
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
-		if (this._termResizeT) clearTimeout(this._termResizeT);
 		if (this.welcomeRO) this.welcomeRO.disconnect();
 		document.removeEventListener('mousedown', this.onDocClick);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
 		window.removeEventListener('keydown', this.onKeydown);
-		if (this._termResize) window.removeEventListener('resize', this._termResize);
-		this.destroyTerminal();
 	},
 });
 
 const {
 	status, selected, diff, diffLoading, stagedOpen, changesOpen,
-	commitMessage, notice, menuOpen, expandedFolds, edits, saving,
+	commitMessage, notice, expandedFolds, edits, saving,
 	viewAsTree, treeOpen, activity, showWhitespace, foldsCollapsed,
-	blameTooltip, blameText, totalChanges, commitPlaceholder, commitTooltip, hasChanges, viewRows, selectedEntry, selectedDeleted,
+	blameTooltip, blameText, totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty, stagedTreeRows, changesTreeRows,
-	statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
+	baseName, dirName,
 	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, isBlockStart, blockLen, stageBlock, revertBlock, leftPanePct, resizing, startResize, activeBlockGIdx, onRightFocus, onRightBlur,
 	generateMessage, doCommit, syncChanges, syncing, toggleFold,
@@ -3186,7 +2715,7 @@ const {
 	quickOpen, quickQuery, quickFiles, quickIndex, quickLoading, quickRows,
 	openQuickOpen, closeQuickOpen, onQuickKeydown, pickQuick, quickBase, quickDir,
 	isInTextSel, clearRightSelection, intraSegments,
-	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, termConnecting, togglePanel, newTerminal, clearTerminal, focusTerminalInput, welcomeListHidden,
+	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, togglePanel, welcomeListHidden,
 } = self.globals;
 </script>
 
@@ -3231,7 +2760,6 @@ const {
 .codicon-ellipsis::before { content: "\ea7c"; }
 .codicon-preserve-case::before { content: "\eb2e"; }
 .codicon-replace-all::before { content: "\eb3c"; }
-.panel-act .codicon { font-size: 16px; }
 /* ---------- welcome / default page ---------- */
 .welcome {
   height: 100%;
@@ -3635,111 +3163,6 @@ const {
 }
 .scm-actions { display: flex; gap: 2px; }
 
-/* commit box */
-.commit-box { padding: 4px 12px 8px; display: flex; flex-direction: column; gap: 6px; }
-.commit-box textarea {
-  width: 100%;
-  box-sizing: border-box;
-  resize: none;
-  min-height: 26px;
-  background: #3c3c3c;
-  color: #cccccc;
-  border: 1px solid #3c3c3c;
-  border-radius: 2px;
-  padding: 4px 6px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-}
-.commit-box textarea:focus { border-color: #007acc; }
-.commit-box textarea::placeholder { color: #858585; }
-.commit-input-wrap { position: relative; }
-.commit-input-wrap textarea {
-  padding-right: 30px;
-  /* Scroll stays possible (wheel/keys) but no visible scrollbar, like VSCode. */
-  overflow-y: auto;
-  scrollbar-width: none;
-}
-.commit-input-wrap textarea::-webkit-scrollbar { width: 0; height: 0; display: none; }
-.gen-msg-btn {
-  position: absolute;
-  right: 4px;
-  top: 4px;
-  width: 22px;
-  height: 22px;
-  background: transparent;
-  border: none;
-  color: #c5c5c5;
-  cursor: pointer;
-  font-size: 13px;
-  border-radius: 2px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.gen-msg-btn:hover { background: rgba(255,255,255,0.12); color: #ffffff; }
-/* The Commit bar is one continuous blue bar: the row owns the background, and
-   both the main button and the ⌄ dropdown are transparent on top of it — so the
-   right corner shares the exact same background as the rest of the bar. */
-.commit-row {
-  display: flex;
-  background: #0e639c;
-  border: 1px solid #0e639c;
-  border-radius: 2px;
-  overflow: hidden;
-}
-.commit-row:hover { background: #1177bb; border-color: #1177bb; }
-/* Nothing to commit: VSCode dims the whole bar (button + chevron) to 40%. */
-.commit-row.row-disabled { opacity: 0.4; pointer-events: none; }
-.commit-row.row-disabled .commit-btn,
-.commit-row.row-disabled .commit-more { cursor: default; }
-.commit-btn {
-  flex: 1;
-  background: transparent;
-  color: #ffffff;
-  border: none;
-  border-radius: 0;
-  padding: 4px 8px;
-  font-size: 13px;
-  cursor: pointer;
-  font-weight: 600;
-}
-.commit-btn.sync-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
-.sync-arrow { font-weight: 700; }
-.commit-more {
-  width: 24px;
-  background: transparent;
-  color: #ffffff;
-  border: none;
-  border-left: 1px solid rgba(255,255,255,0.25);
-  border-radius: 0;
-  cursor: pointer;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.commit-dropdown { position: relative; display: flex; }
-.commit-menu {
-  position: absolute;
-  top: calc(100% + 2px);
-  right: 0;
-  z-index: 50;
-  min-width: 170px;
-  background: #252526;
-  border: 1px solid #454545;
-  border-radius: 4px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
-  padding: 4px 0;
-}
-.commit-menu .menu-item {
-  padding: 5px 14px;
-  font-size: 13px;
-  color: #cccccc;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.commit-menu .menu-item:hover { background: #094771; color: #ffffff; }
 .notice { font-size: 12px; padding: 3px 6px; border-radius: 2px; }
 .notice.ok { background: rgba(155,185,85,0.15); color: #81b88b; }
 .notice.err { background: rgba(239,68,68,0.15); color: #f48771; }
@@ -3756,8 +3179,6 @@ const {
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
 /* groups */
-.groups { flex: 1; min-height: 0; overflow-y: auto; }
-.group { border-bottom: 1px solid #1e1e1e; }
 .group-title {
   display: flex;
   align-items: center;
@@ -3822,14 +3243,6 @@ const {
 }
 .file-item:hover { background: var(--hover); }
 .file-item.active { background: var(--selected); }
-.file-item .status {
-  width: 16px;
-  flex-shrink: 0;
-  text-align: center;
-  font-weight: 700;
-  font-size: 12px;
-  margin-left: 4px;
-}
 .file-name {
   flex: 1;
   min-width: 0;
@@ -3850,24 +3263,6 @@ const {
   flex-shrink: 0;
 }
 .file-item:hover .file-actions { display: flex; }
-.file-item.empty { color: #6e6e6e; font-style: italic; justify-content: center; padding-left: 12px; }
-
-/* sidebar folder-tree rows (View as Tree mode) */
-.tree-folder {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 22px;
-  padding: 0 8px;
-  cursor: pointer;
-  color: #cccccc;
-  font-size: 13px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.tree-folder:hover { background: #2a2d2e; }
-.tree-folder .caret { flex-shrink: 0; }
-.folder-name { color: #cccccc; overflow: hidden; text-overflow: ellipsis; }
 
 /* shared icon button */
 .icon-btn {
@@ -3887,15 +3282,6 @@ const {
 .icon-btn:hover { background: rgba(255,255,255,0.12); }
 .icon-btn.active { color: #ffffff; background: #0e639c; }
 .icon-btn .codicon { font-size: 16px; }
-
-/* status colors (VSCode Dark+) */
-.s-M { color: #e2c08d; }   /* modified */
-.s-A { color: #81b88b; }   /* added */
-.s-D { color: #f48771; }   /* deleted */
-.s-R { color: #73c991; }   /* renamed */
-.s-C { color: #81b88b; }   /* copied */
-.s-U { color: #f48771; }   /* conflict/unmerged */
-.s-untracked { color: #81b88b; }
 
 /* ---------- main / diff editor ---------- */
 .main { flex: 1; min-width: 0; background: var(--bg-main); display: flex; flex-direction: column; overflow: hidden; }
@@ -4256,73 +3642,11 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
 }
 .panel-sash:hover::before,
 .panel-sash.active::before { background: #007FD4; }
-.panel {
-  flex-shrink: 0;
-  height: 220px;
-  display: flex;
-  flex-direction: column;
-  background: #181818;
-}
-.panel.maximized { flex: 1; height: auto; min-height: 0; }
 /* Maximized panel: hide the entire editor group (file tab, breadcrumb,
    content) so the panel fills the main area — matches real VSCode. */
 .main.panel-maximized .editor-group { display: none; }
-.panel-header {
-  height: 30px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 8px 0 12px;
-  border-bottom: 1px solid #2b2b2b;
-}
-.panel-tabs { height: 100%; display: flex; }
-.panel-tab {
-  display: flex;
-  align-items: center;
-  padding: 0 2px;
-  font-size: 11px;
-  letter-spacing: 0.3px;
-  color: #bbbbbb;
-  border-bottom: 1px solid transparent;
-  cursor: default;
-}
-.panel-tab.active { color: #e7e7e7; border-bottom-color: #007acc; }
-.panel-actions { display: flex; align-items: center; gap: 4px; }
-.panel-act {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  background: transparent;
-  color: #cccccc;
-  border: none;
-  border-radius: 3px;
-  cursor: pointer;
-  font-size: 14px;
-}
-.panel-act:hover { background: rgba(255, 255, 255, 0.1); }
-.panel-body {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  padding: 6px 12px 10px;
-  font-family: Menlo, Consolas, "Courier New", monospace;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: #cccccc;
-}
-/* xterm.js fills the panel body; it manages its own scrolling/viewport.
-   Left padding reserves the command-decoration gutter (blue dot / circle). */
-.xterm-host { position: relative; height: 100%; padding: 4px 6px 4px 22px; box-sizing: border-box; }
-.term-connecting { padding: 8px 12px; color: #858585; }
-/* Left-gutter command decorations (real VSCode parity): a BLUE filled dot marks
-   an already-executed command; a hollow circle marks the current prompt line. */
-.term-gutter { position: absolute; left: 0; pointer-events: none; z-index: 5; }
 /* .t-dot elements are created imperatively in JS and therefore carry no SFC
-   scope attribute; their size/colour are set inline by _styleTermDot(). */
+   scope attribute; their size/colour are set inline by TerminalPanel._styleTermDot(). */
 /* Left-gutter command decorations, matching real VSCode's terminal:
    a BLUE filled dot marks an already-executed command; a GRAY (non-blue)
    outline circle marks the current prompt line ready to execute. Output
