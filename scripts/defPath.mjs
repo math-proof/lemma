@@ -466,15 +466,33 @@ function* withoutOneOpen(source) {
   }
 }
 
-// Elaborated declarations carry two module-dependent artifacts: hygienic
-// macro-scope names (erased below) and `panic!`'s baked-in `env.mainModule`
-// string (normalized by `normalizeModuleName`). Neither affects behavior.
+// Elaborated declarations carry three module/position-dependent artifacts that
+// are invisible to behavior: hygienic macro-scope names, `panic!`'s baked-in
+// module name, and `panic!`'s source line/column. Erase or normalize each so
+// the same declaration fingerprints identically in the source and target files.
 const openProbe = `
 partial def eraseScopes : Lean.Expr → Lean.Expr
   | .lam n t b bi => .lam n.eraseMacroScopes (eraseScopes t) (eraseScopes b) bi
   | .forallE n t b bi => .forallE n.eraseMacroScopes (eraseScopes t) (eraseScopes b) bi
   | .letE n t v b nd => .letE n.eraseMacroScopes (eraseScopes t) (eraseScopes v) (eraseScopes b) nd
-  | .app f a => .app (eraseScopes f) (eraseScopes a)
+  | e@(.app _ _) =>
+    let head := eraseScopes (Lean.Expr.getAppFn e)
+    let args := Lean.Expr.getAppArgs e |>.map eraseScopes
+    let args :=
+      if head.isConstOf \`panicWithPosWithDecl && args.size == 7 then
+        args.set! 2 (.lit (.strVal "")) |>.set! 4 (.lit (.natVal 0)) |>.set! 5 (.lit (.natVal 0))
+      else if head.isConstOf \`panicWithPos && args.size == 6 then
+        args.set! 2 (.lit (.strVal "")) |>.set! 3 (.lit (.natVal 0)) |>.set! 4 (.lit (.natVal 0))
+      else args
+    Lean.mkAppN head args
+  | .const n us =>
+    -- Equation-compiler match auxiliaries are shared between declarations and
+    -- their owning prefix and counter change as declarations move; keep only
+    -- the stable "match_N" shape.
+    let n := match n.componentsRev with
+      | c :: _ => if c.toString.startsWith "match_" then Lean.Name.str Lean.Name.anonymous "match_N" else n
+      | [] => n
+    .const n us
   | .mdata d b => .mdata d (eraseScopes b)
   | .proj s i b => .proj s i (eraseScopes b)
   | e => e
@@ -535,11 +553,13 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
       "defPath", artifacts, `--root=${dir}`, ...args, probe,
     ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
   };
-  // `panic!` bakes the current module name into the elaborated value, so a
-  // declaration elaborated in the target module differs from the source only by
-  // that literal. Hygienic scopes are already erased by `openProbe`.
-  const normalizeModuleName = (row, file) =>
-    row.replaceAll(file.replace(/\.lean$/, "").split(/[\\/]/).join("."), "<module>");
+  // Normalize the module-name literal that `panic!` bakes into the elaborated
+  // value, then flatten the pretty-printed repr: its line breaks depend on the
+  // string widths, so source and target otherwise differ only by layout.
+  const normalizeFingerprintRow = (row, file) =>
+    row.replaceAll(file.replace(/\.lean$/, "").split(/[\\/]/).join("."), "<module>")
+      .replace(/\\n[ \t]*/g, " ")
+      .replace(/\s+/g, " ");
   const probe = (file, text) => {
     const key = file + "\0" + text;
     if (fingerprints.has(key)) return fingerprints.get(key);
@@ -549,7 +569,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
         .filter(line => !line.startsWith("DEF_PATH_OPEN ")).join("\n").trim() || result.stderr,
     } : { rows: result.stdout.split("\n")
       .filter(line => line.startsWith("DEF_PATH_OPEN "))
-      .map(line => normalizeModuleName(line, file))
+      .map(line => normalizeFingerprintRow(line, file))
       .sort().join("\n") };
     fingerprints.set(key, fingerprint);
     return fingerprint;
@@ -614,10 +634,23 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     const built = run(targetRel, target, ["-o", artifact(targetRel)]);
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
+    // Rows of the moved declaration (including its `name.*` auxiliaries) and of
+    // compiler-generated `match_N` auxiliaries are not stable across the move:
+    // Lean shares those auxiliaries between declarations, so their owning prefix
+    // and counter shift when the declaration leaves the module.
+    const rowName = row => {
+      const match = /^DEF_PATH_OPEN ("(?:[^"\\]|\\.)*") /.exec(row);
+      return match ? JSON.parse(match[1]) : "";
+    };
+    const ignoredRow = row => {
+      const rowDef = rowName(row);
+      return rowDef === name || rowDef.startsWith(name + ".") ||
+        rowDef.split(".").some(part => part.startsWith("match_"));
+    };
     const originalRows = new Set(before.split("\n"));
     const remainingRows = new Set(sourceRows ? sourceRows.split("\n") : []);
-    if ([...remainingRows].some(row => !originalRows.has(row)) ||
-        [...originalRows].some(row => row && !row.startsWith(prefix) && !remainingRows.has(row))) {
+    if ([...remainingRows].some(row => !originalRows.has(row) && !ignoredRow(row)) ||
+        [...originalRows].some(row => row && !ignoredRow(row) && !remainingRows.has(row))) {
       throw new Error("Moving the declaration changes elaborated declarations in the source file");
     }
     source = pruneOpens(source, text => probe(sourceRel, text).rows, sourceRows);

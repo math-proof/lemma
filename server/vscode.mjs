@@ -117,6 +117,18 @@ export function parseStatus(text) {
       changes.push(entry);
       continue;
     }
+    // Renames/copies: `2 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <X><score> <path>\t<origPath>`
+    // The score field exists only on `2` lines, so the path starts at field 9.
+    if (kind === '2') {
+      const sp = line.split(' ');
+      const xy = sp[1] || '';
+      const rawPath = sp.slice(9).join(' ');
+      const [filePath, origPath] = rawPath.split('\t');
+      const entry = fileEntry(filePath, xy[0] || '.', xy[1] || '.', origPath);
+      if (entry.staged) staged.push(entry);
+      if (entry.unstaged) changes.push(entry);
+      continue;
+    }
     if (kind !== '1' && kind !== 'u') continue;
 
     // Fields: 1 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <path>   (or u has more mode fields)
@@ -782,22 +794,69 @@ function runRg(bin, args) {
   });
 }
 
-/** Search via ripgrep exactly like VSCode (`--json`, `--engine auto`). */
-async function searchWithRipgrep(bin, q, options) {
+/** Split a VSCode search-details glob list: commas outside `{}` separate patterns. */
+function splitGlobList(s) {
+  const out = [];
+  let cur = '';
+  let depth = 0;
+  for (const ch of String(s || '')) {
+    if (ch === '{') depth += 1;
+    else if (ch === '}') depth = Math.max(0, depth - 1);
+    if (ch === ',' && depth === 0) {
+      if (cur.trim()) out.push(cur.trim());
+      cur = '';
+      continue;
+    }
+    cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+
+/**
+ * VSCode "files to include" semantics: a bare name like `Def` means the path
+ * contains that segment (file or directory contents), not just a file named
+ * `Def`. ripgrep's `--glob Def` only matches a basename, so expand it.
+ */
+function expandIncludeGlob(g) {
+  const pat = g.trim();
+  if (!pat || pat.startsWith('!')) return pat ? [pat] : [];
+  const hasSlash = pat.includes('/');
+  const hasWild = /[*?[\]]/.test(pat) || pat.includes('{') || pat.includes('}');
+  if (!hasWild && !hasSlash) return [pat, `${pat}/**`, `**/${pat}`, `**/${pat}/**`];
+  if (!hasWild && hasSlash) return [pat, `${pat}/**`];
+  return [pat];
+}
+
+/** Shared ripgrep argument list for the Search view (query + filters). */
+function buildSearchArgs(q, options, extra) {
   // VSCode enables multiline matching when the regex can span lines.
   const multiline = !!options.regex && /\\[nr]/.test(q);
   const args = ['--hidden', '--no-require-git', '--crlf',
     // --hidden would also search inside the .git directory; exclude it.
     '--glob', '!.git/**',
     options.caseSensitive ? '--case-sensitive' : '--ignore-case'];
+  // "Use Exclude Settings and Ignore Files" off → also search ignored files.
+  if (options.noIgnore) args.push('--no-ignore');
+  // files to include / files to exclude (VSCode search details).
+  for (const g of splitGlobList(options.include)) {
+    for (const p of expandIncludeGlob(g)) args.push('--glob', p);
+  }
+  for (const g of splitGlobList(options.exclude)) args.push('--glob', g.startsWith('!') ? g : `!${g}`);
   if (options.wholeWord) args.push('-w');
-  args.push('--json');
+  args.push(...extra);
   if (options.regex) {
     args.push('--engine', 'auto');
     if (multiline) args.push('--multiline');
   } else {
     args.push('--fixed-strings');
   }
+  return args;
+}
+
+/** Search via ripgrep exactly like VSCode (`--json`, `--engine auto`). */
+async function searchWithRipgrep(bin, q, options) {
+  const args = buildSearchArgs(q, options, ['--json']);
   args.push('--', q, '.');
   const { code, stdout, stderr } = await runRg(bin, args);
   if (code === -1) return null; // binary unusable → git-grep fallback
@@ -890,4 +949,63 @@ export async function searchRepoContent(query, options = {}) {
   const viaRg = await searchWithRipgrep(findRipgrep(), q, options);
   if (viaRg) return viaRg;
   return searchWithGitGrep(q, options);
+}
+
+/** Match the case shape of the matched text in the replacement (Preserve Case). */
+function withPreservedCase(matched, replacement) {
+  if (!replacement) return replacement;
+  if (matched === matched.toUpperCase() && matched !== matched.toLowerCase()) return replacement.toUpperCase();
+  if (/^[A-Z]/.test(matched)) return replacement.charAt(0).toUpperCase() + replacement.slice(1);
+  return replacement;
+}
+
+/**
+ * Replace All for the Search view: re-run the same search filters, then rewrite
+ * each matching file (literal or regex, optional whole-word / preserve case).
+ */
+export async function replaceRepoContent(query, replacement, options = {}) {
+  const q = String(query ?? '');
+  if (!q) return { ok: false, error: 'empty query' };
+  const bin = findRipgrep();
+  if (!bin) return { ok: false, error: 'ripgrep unavailable; replace is not supported' };
+  const args = buildSearchArgs(q, options, ['--files-with-matches']);
+  args.push('--', q, '.');
+  const r = await runRg(bin, args);
+  if (r.code !== 0 && r.code !== 1) {
+    return { ok: false, error: (r.stderr || 'search failed').trim() || 'search failed' };
+  }
+
+  let pattern;
+  try {
+    let src = options.regex ? q : q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (options.wholeWord) src = `\\b(?:${src})\\b`;
+    pattern = new RegExp(src, options.caseSensitive ? 'g' : 'gi');
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+
+  const repl = String(replacement ?? '');
+  let changedFiles = 0;
+  let replacements = 0;
+  const paths = [];
+  for (const raw of r.stdout.split('\n')) {
+    const p = safeRelPath(raw.trim().replace(/^\.\//, ''));
+    if (!p) continue;
+    const abs = path.resolve(REPO_ROOT, p);
+    if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) continue;
+    let text;
+    try { text = await readFile(abs, 'utf8'); } catch { continue; }
+    if (text.includes('\0')) continue; // binary
+    let n = 0;
+    const next = text.replace(pattern, (m) => {
+      n += 1;
+      return options.preserveCase ? withPreservedCase(m, repl) : repl;
+    });
+    if (!n) continue;
+    await fsWriteFile(abs, next, 'utf8');
+    changedFiles += 1;
+    replacements += n;
+    paths.push(p);
+  }
+  return { ok: true, changedFiles, replacements, files: paths };
 }

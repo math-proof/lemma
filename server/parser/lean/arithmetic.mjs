@@ -203,6 +203,25 @@ export class Lean_times extends LeanArithmetic {
         return 'Prod';
     }
 
+    /**
+     * Lean declares `×` as `infixr:35`, so `a × b × c` means `a × (b × c)`.
+     * The generic binary path nests equal-precedence operators to the left;
+     * for a plain `×` that follows a plain `×`, wrap the current right operand
+     * instead so the AST itself is right-associative. `×ˢ` / `×ₖ` are excluded
+     * (their nodes carry a superscript/subscript and keep the old shape).
+     */
+    push_binary(Ctor, skipBraceShortcut = false, script, opts = {}) {
+        if (opts?.rightAssoc && Ctor === Lean_times && this.rhs
+            && !this.superscript && !this.subscript) {
+            const indent = this.rhs.indent;
+            const level = this.rhs.level;
+            const caret = new L.LeanCaret(indent, level);
+            this.rhs = new Ctor(this.rhs, caret, indent, level);
+            return caret;
+        }
+        return super.push_binary(Ctor, skipBraceShortcut, script, opts);
+    }
+
     /** @type {string | null} */
     superscript = null;
 

@@ -1491,7 +1491,9 @@ export class Lean extends IndentedNode {
                 const sprod = nextTok === 'ˢ';
                 const hasSub = nextTok === 'ₖ';
                 if (sprod || hasSub) self.start_idx++;
-                const caret = this.push_arithmetic('×');
+                // `×` is `infixr:35` in Lean; `×ˢ` / `×ₖ` keep the old shape.
+                const caret = this.push_arithmetic('×', undefined,
+                    (sprod || hasSub) ? {} : { rightAssoc: true });
                 if (sprod) {
                     let p = caret;
                     while (p && !(p instanceof L.Lean_times)) p = p.parent;
@@ -2116,10 +2118,10 @@ export class Lean extends IndentedNode {
         if (this.parent) return this.parent.push_accessibility($new, accessibility);
     }
 
-    push_arithmetic(token, script) {
+    push_arithmetic(token, script, opts = {}) {
         const cls = token2classname[token];
         if (!cls) throw new Error(`push_arithmetic: unknown token ${JSON.stringify(token)}`);
-        const caret = this.push_binary(L[cls], false, script);
+        const caret = this.push_binary(L[cls], false, script, opts);
         // `script` already selects precedence (`Ctor.input_priorities`); store it on the
         // created operator so `*ᵥ` / `ᵥ*` render and bind with the subscript, without each
         // caller re-deriving the node from `caret.parent`.
@@ -2136,10 +2138,10 @@ export class Lean extends IndentedNode {
      * @param {boolean} [skipBraceShortcut] see `insert_assign` / `insert_colon`
      * @param {string} [script] operator suffix or prefix used to select precedence
      */
-    push_binary(Ctor, skipBraceShortcut = false, script) {
+    push_binary(Ctor, skipBraceShortcut = false, script, opts = {}) {
         const parent = this.parent;
         if (!parent) return undefined;
-        if (parent instanceof L.LeanStatements) return parent.push_binary(Ctor, skipBraceShortcut, script);
+        if (parent instanceof L.LeanStatements) return parent.push_binary(Ctor, skipBraceShortcut, script, opts);
         // `fun x : T ↦ e` — the arrow wraps the whole typed binder, exactly like the
         // parenthesized form `fun (x : T) ↦ e`, instead of becoming the colon's rhs
         // (`fun (x : (T ↦ e))`), which broke `Lean.headTokens`.
@@ -2177,7 +2179,7 @@ export class Lean extends IndentedNode {
             parent.args.pop();
             this.parent = null;
         }
-        return parent.push_binary(Ctor, skipBraceShortcut, script);
+        return parent.push_binary(Ctor, skipBraceShortcut, script, opts);
     }
 
     push_block_comment(comment, docstring, _commentLine = null) {

@@ -96,7 +96,7 @@ export class LeanStatements extends LeanArgs {
         return L.LeanColon.input_priority;
     }
 
-    push_binary(Ctor, skipBraceShortcut = false, script) {
+    push_binary(Ctor, skipBraceShortcut = false, script, opts = {}) {
         const parent = this.parent;
         if (!parent) {
             // Module-level `surj y := by` (a `where` field that dedented out of the
@@ -137,7 +137,7 @@ export class LeanStatements extends LeanArgs {
                 this.replace(origin, new Ctor(origin, caret, origin.indent, origin.level));
                 return caret;
             }
-            return super.push_binary(Ctor, skipBraceShortcut, script);
+            return super.push_binary(Ctor, skipBraceShortcut, script, opts);
         }
 
         // `skipBraceShortcut` (from `insert_assign` / `insert_colon`) keeps the old parse for every `:` and for `:=`
@@ -145,8 +145,8 @@ export class LeanStatements extends LeanArgs {
         // / `{ s with⏎ … }`) `x := v` starts the next structure-instance field.
         const structField = Ctor === L.LeanAssign && (this.structInst === true || parent instanceof L.LeanBrace);
         if ((skipBraceShortcut && !structField) || (Ctor !== L.LeanAssign && Ctor !== L.LeanColon) || !(parent instanceof L.LeanBrace || structField))
-            return super.push_binary(Ctor, skipBraceShortcut, script);
-        if (idx < 0) return super.push_binary(Ctor, skipBraceShortcut, script);
+            return super.push_binary(Ctor, skipBraceShortcut, script, opts);
+        if (idx < 0) return super.push_binary(Ctor, skipBraceShortcut, script, opts);
         if (structField) this.structInst = true;
         const origin = this.args[idx];
         const caret = new L.LeanCaret(origin.indent, origin.level);

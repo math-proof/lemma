@@ -1,7 +1,7 @@
 # mjs
 
 - Owns the Node.js toolchain:
-  - `app.mjs` — HTTP server rendering `?lemma=` / `?theorem=` pages: resolve module or theorem path → Lean file → `.echo.lean` → Vue payload via `server/lean/compiler` → `server/views/lemma.ejs`; run with `npm start`.
+  - `app.mjs` — HTTP server rendering `?lemma=` / `?theorem=` pages: resolve module or theorem path → Lean file → `.echo.lean` → Vue payload via `server/lean` → `server/views/lemma.ejs`; run with `npm start`.
   - `lean/` — the lean.js parser, `render2vue`, and the lint rules behind `lint.mjs` style warnings.
     - `unicode-type-notation`: the disallowed Unicode type notations `ℝ≥0` / `ℝ≥0∞` / `ℚ≥0` / `ℕ+` must be written as `NNReal` / `ENNReal` / `NNRat` / `ℕ⁺`.
   - CLI tools — `lint.mjs` (compile + style warnings), `lemmaPath.mjs`, `regression.mjs`, `lemmaSectionKind.mjs`, `scanLemmaPaths.mjs`.

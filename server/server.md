@@ -16,10 +16,10 @@ Static assets: `/lean/static/...` (served from `./static`).
 ### What runs in Node
 
 - Resolves `module` → `Lemma/<path>.lean`.
-- Builds the `render` Vue payload via **`server/lean/compiler/index.mjs`** (JS `compile()` + `render2vue.mjs`; falls back to regex stub when parse fails).
+- Builds the `render` Vue payload via **`server/lean/index.mjs`** (JS `compile()` + `render2vue.mjs`; falls back to regex stub when parse fails).
 - Renders **`server/views/lemma.ejs`**.
 
-See **`server/lean/compiler/README.md`** for details.
+See **`server/lean/README.md`** for details.
 
 ---
 

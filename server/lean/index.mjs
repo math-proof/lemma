@@ -3,7 +3,7 @@
  * Uses `compile()` / `LeanModule.render2vue` from `server/parser/lean.mjs`; `render2vue.mjs` re-exports helpers.
  * Falls back to regex stub (`parseLeanStub.mjs`) when JS parse fails.
  *
- * See `server/lean/compiler/README.md`.
+ * See `server/lean/README.md`.
  */
 
 import { render2vueFromSource as render2vueFromCompiledTree } from './render2vue.mjs';

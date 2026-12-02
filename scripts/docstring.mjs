@@ -110,6 +110,28 @@ function insertDocstring(content, index, doc) {
   return before + '\n\n\n' + doc + '\n' + after;
 }
 
+/**
+ * `docstring.mjs` owns the attribute list; link targets are validated by
+ * `scripts/lint.mjs` (`docstring-link-dangling`). Accept an existing target
+ * that links this run's generated declaration, the source module, or an
+ * attribute-generated name under the source module (how older docstrings link).
+ */
+function sameDocstring(existing, doc, sourceModule) {
+  const lines = text => text.trim().split(LINE_BREAK).map(line => line.trim());
+  const want = lines(doc);
+  const have = lines(existing);
+  if (have.length !== want.length) return false;
+  const LINK = /^(- \[[^\]]*\]\(\?lemma=)([^\s)]*)(\))$/;
+  return want.every((line, i) => {
+    const w = LINK.exec(line);
+    const h = LINK.exec(have[i]);
+    if (!w || !h) return line === have[i];
+    if (w[1] !== h[1]) return false;
+    const target = h[2];
+    return target === w[2] || target === sourceModule || target.startsWith(sourceModule + '.');
+  });
+}
+
 function updateDocstring(content, rel, options) {
   if (!rel.startsWith('Lemma/') || !rel.endsWith('.lean')) {
     throw new Error('expected a Lemma/*.lean path, got ' + rel);
@@ -140,7 +162,8 @@ function updateDocstring(content, rel, options) {
   console.log('ok: #check passed for ' + names.length + ' name(s)');
 
   const existing = ATTR_DOCSTRING.exec(content);
-  if (existing && existing[0].trim() === doc && !options.has('--refresh')) {
+  const sourceModule = rel.replace(/^Lemma\//, '').slice(0, -5).replaceAll('/', '.');
+  if (existing && sameDocstring(existing[0], doc, sourceModule) && !options.has('--refresh')) {
     console.log('docstring unchanged: ' + rel);
     return null;
   }

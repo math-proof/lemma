@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
-import { echo2vueFromSource } from '../server/lean/compiler/index.mjs';
+import { echo2vueFromSource } from '../server/lean/index.mjs';
 import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.mjs';
 import { fileExists } from '../server/lean/modulePath.mjs';
 import { replaceLemmaRow } from '../server/lean/replaceLemmaRow.mjs';

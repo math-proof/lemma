@@ -21,7 +21,7 @@ import {
   listLemmaPackageContents,
   stripDeclFolderPrefix,
 } from './lean/modulePath.mjs';
-import { echo2vueFromSource, render2vueFromSource } from './lean/compiler/index.mjs';
+import { echo2vueFromSource, render2vueFromSource } from './lean/index.mjs';
 import { compile, LeanModule, LeanCaret } from '../server/parser/lean.mjs';
 import { jsonForScriptEmbed } from './lean/jsonForScriptEmbed.mjs';
 import { listLemmaTopLevelDirs } from './lean/lemmaSections.mjs';
@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -408,10 +408,32 @@ app.get('/:userSegment/api/search.json', ensureProjectUser, async (req, res) => 
       caseSensitive: String(req.query.case ?? '') === '1',
       wholeWord: String(req.query.word ?? '') === '1',
       regex: String(req.query.regex ?? '') === '1',
+      include: String(req.query.inc ?? ''),
+      exclude: String(req.query.exc ?? ''),
+      noIgnore: String(req.query.noIgnore ?? '') === '1',
     }));
   } catch (e) {
     console.error('[search]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e), files: [], total: 0, fileCount: 0, truncated: false });
+  }
+});
+
+/** VSCode Search view "Replace All": rewrite matching files in the worktree. */
+app.post('/:userSegment/api/search-replace.json', ensureProjectUser, async (req, res) => {
+  try {
+    const b = req.body || {};
+    res.json(await replaceRepoContent(String(b.q ?? ''), String(b.replace ?? ''), {
+      caseSensitive: !!b.case,
+      wholeWord: !!b.word,
+      regex: !!b.regex,
+      include: String(b.inc ?? ''),
+      exclude: String(b.exc ?? ''),
+      noIgnore: !!b.noIgnore,
+      preserveCase: !!b.preserveCase,
+    }));
+  } catch (e) {
+    console.error('[search-replace]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
 

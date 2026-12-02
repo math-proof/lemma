@@ -1,6 +1,22 @@
 import mysql from 'mysql2/promise';
 import { getMysqlConfig } from '../../server/lean/fetchLemmaMysql.mjs';
 
+/**
+ * A docstring may link an attribute-generated lemma (`<module>.<attr>`, e.g.
+ * `Vector.Head.eq.Get_0.fin`) while `axiom.lemma` only indexes path modules.
+ * Accept the target when its longest known module prefix is indexed; a target
+ * with no known prefix is still reported as dangling.
+ */
+function resolvesModule(name, modules) {
+    for (let candidate = name; candidate;) {
+        if (modules.has(candidate)) return true;
+        const dot = candidate.lastIndexOf('.');
+        if (dot < 0) return false;
+        candidate = candidate.slice(0, dot);
+    }
+    return false;
+}
+
 export function docstringFindings(text, modules, checkRaw = true) {
     const findings = [];
     const masked = text.split('');
@@ -15,7 +31,7 @@ export function docstringFindings(text, modules, checkRaw = true) {
         const start = brackets.pop();
         const link = /^\(\?lemma=([^\s)]*)\)/.exec(prose.slice(i + 1));
         if (!link) continue;
-        if (!modules.has(link[1]))
+        if (!resolvesModule(link[1], modules))
             findings.push(['docstring-link-dangling', i + 2, 'unknown module ' + JSON.stringify(link[1])]);
         mask(start, i + 1 + link[0].length);
         i += link[0].length;

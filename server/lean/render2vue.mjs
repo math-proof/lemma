@@ -2,9 +2,9 @@
  * `LeanModule::render2vue` / `merge_proof` — implementation lives in `server/parser/lean.mjs`.
  */
 
-import '../../../client/js/py.js';
-import { compile, LeanModule } from '../../../server/parser/lean.mjs';
-import { runEcho2Vue } from '../echo2vue.mjs';
+import '../../client/js/py.js';
+import { compile, LeanModule } from '../parser/lean.mjs';
+import { runEcho2Vue } from './echo2vue.mjs';
 
 export function mergeProof(proof, echo, syntax = {}) {
     return LeanModule.merge_proof(proof, echo, syntax);

@@ -1,4 +1,4 @@
-# Lean compiler (`server/lean/compiler/`)
+# Lean compiler (`server/lean/`)
 
 ## compile → render2vue
 
