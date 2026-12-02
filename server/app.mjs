@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, ensureCommitMsgTemplate } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -388,6 +388,16 @@ app.get('/:userSegment/api/folder-search.json', ensureProjectUser, (req, res) =>
   } catch (e) {
     console.error('[folder-search]', e);
     res.status(500).json({ error: String(e?.message || e) });
+  }
+});
+
+/** Ctrl+P quick-open: flat repo file list. */
+app.get('/:userSegment/api/files.json', ensureProjectUser, async (_req, res) => {
+  try {
+    res.json(await listRepoFiles());
+  } catch (e) {
+    console.error('[files]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
 

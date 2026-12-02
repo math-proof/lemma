@@ -116,6 +116,31 @@ export class Lean_import extends LeanCommand {
 export class Lean_open extends LeanCommand {
     static { this.register(); }
 
+    get localCommand() {
+        return this.local && this.args.length > 1 ? this.args.at(-1) : null;
+    }
+
+    echo() {
+        this.localCommand?.echo();
+    }
+
+    strFormat() {
+        if (!this.local) return super.strFormat();
+        let format = super.strFormat() + ' in';
+        let line = this.localLine;
+        for (const node of this.args.slice(1)) {
+            const gap = Math.max(0, node.line - line);
+            format += gap ? '\n'.repeat(gap) + '%s' : ' %s';
+            line = node.line + Math.max(0, node.height - 1);
+        }
+        return format;
+    }
+
+    toJSON() {
+        if (!this.localCommand) return super.toJSON();
+        return { OpenIn: [super.toJSON(), this.localCommand.toJSON()] };
+    }
+
     get stack_priority() {
         return 27;
     }

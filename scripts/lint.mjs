@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.mjs';
 import { REPO_ROOT, fileExists } from '../server/lean/modulePath.mjs';
-import { applyLintFixes, lintLeanFile } from '../server/lean/lint/index.mjs';
+import { applyLintFixes, lintLeanFile } from './lint/index.mjs';
 import { get_lake_path, get_lean_env, spawnLakeLean } from '../server/lean/echo2vue.mjs';
 
 async function main() {
@@ -56,7 +56,7 @@ async function main() {
   }
   const source = fs.readFileSync(abs, 'utf8');
   const code = { warning: await lintLeanFile(source, abs, { file: path.relative(REPO_ROOT, abs), root: REPO_ROOT }) };
-  // lint warnings (`code.warning`: AGENTS.md style rules, server/lean/lint/): printed only — not Lean errors, not saved,
+  // lint warnings (`code.warning`: AGENTS.md style rules, scripts/lint/): printed only — not Lean errors, not saved,
   // no effect on the exit status
   const warnings = Array.isArray(code?.warning) ? code.warning : [];
   for (const w of warnings) {

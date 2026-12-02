@@ -168,7 +168,7 @@ function updateMysql(src, dst, sublemma) {
 }
 
 function logRename(src, realDst, dst, sublemma, now, today) {
-  const logFile = process.env.RENAME_LOG || path.join(root, 'sh', 'rename.tsv');
+  const logFile = process.env.RENAME_LOG || path.join(root, 'scripts', 'rename.tsv');
   const offset = -now.getTimezoneOffset();
   const zone = (offset < 0 ? '-' : '+') + datePart(Math.floor(Math.abs(offset) / 60)) + datePart(Math.abs(offset) % 60);
   const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(datePart).join(':');

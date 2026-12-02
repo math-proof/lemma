@@ -44,7 +44,7 @@ export async function echoLeanFile(leanInput) {
   const startedAt = Date.now();
   const source = fs.readFileSync(abs, 'utf8');
   if (theorem) throw new Error('Echo requires a Lemma/ file');
-  const code = await echo2vueFromSource(source, { leanAbsPath: abs, module, lint: false });
+  const code = await echo2vueFromSource(source, { leanAbsPath: abs, module });
   const conn = await connectMysql();
   try {
     await replaceLemmaRow(conn, module, code, abs, startedAt);

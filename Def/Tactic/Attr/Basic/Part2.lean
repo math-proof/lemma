@@ -1,103 +1,12 @@
 module
 
-public import Mathlib.Tactic
-public import Def.Lean.Syntax
-public import Def.Lean.Environment
-public import Def.Lean.Meta.Expr
-public import Def.Lean.ConstantInfo.Part5
-public import Structure.Tactic.Attr.Basic
-public import Def.Tactic.Attr.Basic
+public import Def.ListEventuallyLayer.Expr.Bool.Expr.ListLevel.Expr
+public import Def.ListString.OptionListString.String
 
 @[expose] public section
 
 open Lean
 open Lean.Meta
-
-
-/-- Peel nested `Filter.Eventually` (`∀ᵐ`) wrappers. Layers are outer-first; core is the innermost body. -/
-partial def Lean.Expr.decomposeEventually : Lean.Expr → List EventuallyLayer × Lean.Expr
-  | .app (.app (.app (.const `Filter.Eventually us) α) (.lam binderName binderType body binderInfo)) f =>
-    let ⟨layers, core⟩ := body.decomposeEventually
-    (⟨us, α, binderName, binderType, binderInfo, f⟩ :: layers, core)
-  | e =>
-    ([], e)
-
-def EventuallyLayer.wrap (layer : EventuallyLayer) (body : Lean.Expr) : Lean.Expr :=
-  let p := Lean.Expr.lam layer.binderName layer.binderType body layer.binderInfo
-  (Lean.Expr.const `Filter.Eventually layer.us).mkApp [layer.α, p, layer.f]
-
-def List.wrapEventually (layers : List EventuallyLayer) (body : Lean.Expr) : Lean.Expr :=
-  layers.foldr (fun layer body => layer.wrap body) body
-
-/--
-Under `n` pairs `(xᵢ, hᵢ)` as `x₀,h₀,…,xₙ₋₁,hₙ₋₁`, map bvars from an `n`-deep
-Eventually body (`bvar k` = `xₙ₋₁₋ₖ`) to `bvar (2*k+1)`, and shift outer free bvars by `n`.
--/
-partial def Lean.Expr.liftAeIffBVars (n : Nat) : Lean.Expr → Lean.Expr
-  | .bvar i => if i < n then .bvar (2 * i + 1) else .bvar (i + n)
-  | .app f a => .app (f.liftAeIffBVars n) (a.liftAeIffBVars n)
-  | .lam n' t b bi => .lam n' (t.liftAeIffBVars n) (b.liftAeIffBVars n) bi
-  | .forallE n' t b bi => .forallE n' (t.liftAeIffBVars n) (b.liftAeIffBVars n) bi
-  | .letE n' t v b nd =>
-      .letE n' (t.liftAeIffBVars n) (v.liftAeIffBVars n) (b.liftAeIffBVars n) nd
-  | .mdata m e => .mdata m (e.liftAeIffBVars n)
-  | .proj N i e => .proj N i (e.liftAeIffBVars n)
-  | e => e
-
-/--
-`hAeIff` proves `wrapEventually layers (Iff …)`.
-Proof of `wrapEventually layers (Imp)` via nested `Filter.Eventually.mono`.
-Uses `Iff` projections at the core, and `incDeBruijnIndex 1 1` when crossing each `(x,hx)` pair
-so remaining Eventually-bvars stay aligned.
--/
-def List.buildEventuallyMp (layers : List EventuallyLayer) (hAeIff : Lean.Expr)
-    (usIff : List Level) (lhs rhs : Lean.Expr) (reverse : Bool) : Lean.Expr :=
-  let iffCore := (Lean.Expr.const `Iff usIff).mkApp [lhs, rhs]
-  let given := if reverse then rhs else lhs
-  let imply := (if reverse then lhs else rhs).incDeBruijnIndex 1
-  let impCore := Lean.Expr.forallE `h given imply .default
-  let mpIdx : Nat := if reverse then 1 else 0
-  -- `shift` = how many (x,hx) pairs we have crossed; remaining Eventually-relative exprs
-  -- are adjusted with repeated `incDeBruijnIndex 1 1`.
-  let adjust (e : Lean.Expr) (pairs : Nat) : Lean.Expr :=
-    (List.range pairs).foldl (fun e _ => e.incDeBruijnIndex 1 1) e
-  let rec go (rest : List EventuallyLayer) (h : Lean.Expr) (pairs : Nat) : Lean.Expr :=
-    match rest with
-    | [] =>
-      .proj ``Iff mpIdx h
-    | layer :: rest' =>
-      let iffU := adjust iffCore pairs
-      let impU := adjust impCore pairs
-      let pBody := rest'.wrapEventually iffU
-      let qBody := rest'.wrapEventually impU
-      -- also adjust layer α/f/binderType for surrounding pairs
-      let α := adjust layer.α pairs
-      let binderType := adjust layer.binderType pairs
-      let f := adjust layer.f pairs
-      let pPred := Lean.Expr.lam layer.binderName binderType pBody layer.binderInfo
-      let qPred := Lean.Expr.lam layer.binderName binderType qBody layer.binderInfo
-      let inner := go rest' (.bvar 0) (pairs + 1)
-      let hq :=
-        Lean.Expr.lam layer.binderName binderType
-          (Lean.Expr.lam `hx pBody inner .default)
-          layer.binderInfo
-      (Lean.Expr.const `Filter.Eventually.mono layer.us).mkApp [
-        α, pPred, qPred, f, h, hq
-      ]
-  go layers hAeIff 0
-
-
-/-- Replace the first module token containing substring `Iff` by substituting that substring with `replacement`. -/
-def List.replaceIffToken (tokens : List String) (replacement : String) : Option (List String) :=
-  let rec loop (acc : List String) : List String → Option (List String)
-    | [] => none
-    | t :: ts =>
-      let parts := t.splitOn "Iff"
-      if parts.length ≥ 2 then
-        some (acc.reverse ++ (parts.head! ++ replacement ++ String.intercalate "Iff" parts.tail!) :: ts)
-      else
-        loop (t :: acc) ts
-  loop [] tokens
 
 def Expr.mp (type value : Expr) (parity : ℕ := 0) (reverse : Bool := false) (and : Bool := false) : ℕ × Expr × Expr :=
   let ⟨binders, type⟩ := type.decompose_forallE

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # usage:
-#   bash sh/setup.sh [--clean|-clean] [vX.Y.Z]
+#   bash scripts/setup.sh [--clean|-clean] [vX.Y.Z]
 #
 # Setup for Linux/WSL: Lean toolchain (manual tarball), lean-toolchain, mathlib
 # tag, lake-manifest sync, packages, clean, cache, build.
@@ -15,7 +15,7 @@ for arg in "$@"; do
     --clean|-clean) CLEAN=true ;;
     v[0-9]*) VERSION="$arg" ;;
     *)
-      echo "usage: bash sh/setup.sh [--clean|-clean] [vX.Y.Z]" >&2
+      echo "usage: bash scripts/setup.sh [--clean|-clean] [vX.Y.Z]" >&2
       exit 1
       ;;
   esac

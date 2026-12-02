@@ -1768,13 +1768,28 @@ export class Lean extends IndentedNode {
             case 'from': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);
                 if (asPropertyField) return asPropertyField;
-                // `variable (R) in` / `open NS in`: the keyword is the last word of the command.
-                // The space-separated insert drops a modifier here, so the echo used to delete `in`.
+                if (token === 'in') {
+                    let open = this;
+                    while (open.parent && !(open.parent instanceof L.LeanModule)) open = open.parent;
+                    if (open instanceof L.Lean_open && !open.local) {
+                        open.local = true;
+                        open.localLine = self.tokenLine[self.start_idx];
+                        let next = self.start_idx + 1;
+                        while (tokens[next] === ' ') next++;
+                        if (tokens[next] !== '\n' && tokens[next] !== '-') {
+                            self.start_idx = next - 1;
+                            const caret = new L.LeanCaret(open.indent, open.level);
+                            open.parent.push(caret);
+                            return caret;
+                        }
+                        return this;
+                    }
+                }
                 if (token === 'in' && this.parent instanceof L.LeanArgsSpaceSeparated) {
                     const head = this.parent.args[0];
-                    // `variable (R) in` / `open NS in` / `omit [inst] in`: the keyword
+                    // `variable (R) in` / `omit [inst] in`: the keyword
                     // closes the command. A modifier `in` is dropped on reprint.
-                    if (head instanceof L.LeanToken && (head.text === 'variable' || head.text === 'open' || head.text === 'omit'))
+                    if (head instanceof L.LeanToken && (head.text === 'variable' || head.text === 'omit'))
                         return this.parent.insert_word(this, 'in');
                 }
                 return this.parent.insert(this, `Lean${token[0].toUpperCase() + token.slice(1)}`, 'modifier');

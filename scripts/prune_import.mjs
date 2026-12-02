@@ -2,7 +2,7 @@
 /** Prune Lean imports and maintain lemma.meta.callee. */
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
@@ -12,11 +12,6 @@ const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
 const write = (file, text) => fs.writeFileSync(file, text, 'utf8');
 const log = console.log;
 const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
-const BREAK = /[\n\v\f\x1c-\x1e\x85\u2028\u2029]/u;
-const SYNTAX = ['Syntax.', 'Macro.', 'Notation.'];
-const LOCAL = ['Lemma', 'Def.', 'Theorem.', 'Instance.', 'Class.', 'Structure.', 'Abbrev.',
-  'Inductive.', 'Initialize.', ...SYNTAX];
-const startsWithAny = (name, prefixes) => prefixes.some(prefix => name.startsWith(prefix));
 const source = name => path.join(ROOT, name.replaceAll('.', '/') + '.lean');
 const isFile = file => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
 const sorted = values => [...values].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
@@ -194,41 +189,6 @@ async function rebuild() {
   log('rebuilt meta.callee for ' + modules.size + ' module(s)');
 }
 
-async function loadDeps(modules) {
-  const direct = new Map();
-  const indirect = new Map();
-  const unknown = new Set();
-  if (!modules.length) return { direct, indirect, unknown };
-
-  const originals = new Map(modules.map(m => [normalize(m), m]));
-  const keys = [...originals.keys()];
-  const where = 'WHERE module IN (' + placeholders(keys) + ')';
-  const rows = await sql('SELECT module, jt.import ' + IMPORT_ROWS + where + ' AND jt.import IS NOT NULL', keys);
-  for (const [module, imp] of rows) {
-    if (module && imp) addEdge(direct, originals.get(module), imp);
-  }
-  const meta = await sql('SELECT module, ' + CALLEE + ' FROM lemma ' + where, keys);
-  const seen = new Set();
-  const siblings = new Set(modules);
-  for (const [module, value] of meta) {
-    const original = originals.get(module);
-    seen.add(original);
-    const deps = decodeCallee(value);
-    if (deps === null) {
-      unknown.add(original);
-      continue;
-    }
-    for (const dep of deps) {
-      const prefixed = 'Lemma.' + normalize(dep);
-      if (siblings.has(prefixed)) addEdge(indirect, original, prefixed);
-    }
-  }
-  for (const module of modules) {
-    if (!seen.has(module)) unknown.add(module);
-  }
-  return { direct, indirect, unknown };
-}
-
 const fileImports = new Map();
 
 function fileDirect(module) {
@@ -260,65 +220,6 @@ function fileClosure(module) {
   return seen;
 }
 
-function enrichUnknown(modules, { direct, indirect, unknown }) {
-  const siblings = new Set(modules);
-  for (const module of unknown) {
-    for (const dep of fileDirect(module)) {
-      if (dep !== module && siblings.has(dep)) addEdge(direct, module, dep);
-    }
-    for (const dep of fileClosure(module)) {
-      if (dep !== module && siblings.has(dep) && !direct.get(module)?.has(dep)) {
-        addEdge(indirect, module, dep);
-      }
-    }
-  }
-}
-
-function redundantLemmaImports(modules, { direct, indirect, unknown }) {
-  const redundant = new Set();
-  for (let i = 0; i < modules.length; i++) {
-    const a = modules[i];
-    for (let j = i + 1; j < modules.length; j++) {
-      const b = modules[j];
-      if (direct.get(a)?.has(b) || indirect.get(a)?.has(b)) {
-        if (!unknown.has(a) || direct.get(a)?.has(b)) redundant.add(b);
-      } else if (direct.get(b)?.has(a) || indirect.get(b)?.has(a)) {
-        if (!unknown.has(b) || direct.get(b)?.has(a)) redundant.add(a);
-      }
-    }
-  }
-  return modules.filter(m => redundant.has(m));
-}
-
-function redundantFileImports(imports) {
-  const modules = [...new Set(names(imports))];
-  const closures = new Map();
-  return modules.filter(b => startsWithAny(b, LOCAL) && modules.some(a => {
-    if (a === b || (isLemma(a) && isLemma(b))) return false;
-    if (!closures.has(a)) closures.set(a, fileClosure(a));
-    return closures.get(a).has(b);
-  }));
-}
-
-const PUNCTUATION = new Set(['∞', '<', '>', '=', '|', ',', ':', ';', '(', ')', '[', ']', '{', '}']);
-
-function usedInBody(module, body) {
-  const bare = normalize(module);
-  const short = bare.split('.').slice(1).join('.');
-  if ((bare && body.includes(bare)) || (short && body.includes(short))) return true;
-  if (!startsWithAny(module, SYNTAX)) return false;
-
-  const file = source(module);
-  if (!isFile(file)) return true;
-  const atoms = [];
-  for (const [, atom] of read(file).matchAll(/"((?:\\[^\n]|[^"\\])*)"/g)) {
-    const stripped = atom.trim();
-    if (!stripped || PUNCTUATION.has(stripped)) continue;
-    if (/[^\x00-\x7f]/.test(atom) || (atom.includes('[') && /[a-z]/i.test(atom))) atoms.push(atom);
-  }
-  return !atoms.length || atoms.some(atom => body.includes(atom));
-}
-
 async function syncPrune(module, kept, removed) {
   const rows = await sql('SELECT ' + CALLEE + ' FROM lemma WHERE module = ?', [module]);
   if (!rows.length) {
@@ -338,80 +239,120 @@ async function syncPrune(module, kept, removed) {
   return true;
 }
 
-function pruneList(imports, redundant) {
-  const seen = new Set(redundant);
-  return imports.filter(([module]) => {
-    if (seen.has(module)) return false;
-    seen.add(module);
-    return true;
+// Replace a repo-local umbrella with its direct imports. For a module
+// header, only public children can replace a public dependency.
+function narrowerImports(candidate, line) {
+  const file = source(candidate);
+  if (!isFile(file)) return [];
+  const { prefix, imports } = parseImports(read(file));
+  const modifiers = line.slice(0, line.indexOf('import'));
+  if (/\bmeta\b/.test(modifiers)) return [];
+  const publicOnly = /\bpublic\b/.test(modifiers) && /^\s*module\s*$/m.test(prefix);
+  return imports
+    .filter(([, childLine]) => !/\bmeta\b/.test(childLine) &&
+      (!publicOnly || /^public\s+import\b/.test(childLine)))
+    .map(([child]) => child);
+}
+
+const importLine = /^(\s*)((?:(?:public|meta)[ \t]+)*import)[ \t]+([\p{L}\p{N}_.'₀-₉]+)(?:[ \t]*--.*)?[ \t]*\r?$/u;
+
+export function importEntries(source) {
+  return source.split("\n").flatMap((line, index) => {
+    const match = importLine.exec(line);
+    return match ? [{ index, prefix: match[2], module: match[3], line }] : [];
   });
 }
 
-async function pruneUnused(file, rel, module, imports, prefix, rest, dryRun) {
-  const candidates = [...new Set(names(imports).filter(m => !isLemma(m)))];
-  if (!candidates.length) {
-    log('unused imports: no non-Lemma import candidates');
-    return;
-  }
-
-  log('checking ' + candidates.length + ' non-Lemma import(s) for ' + rel + ' with lake env lean ...');
-  let current = imports;
-  const removed = [];
-  const tmp = path.join(ROOT, 'tmp');
-  fs.mkdirSync(tmp, { recursive: true });
-  const dir = fs.mkdtempSync(path.join(tmp, 'delete_import_'));
-  try {
-    const probe = path.join(dir, path.basename(file));
-    const diagnostics = path.join(dir, 'compiler.log');
-    for (const candidate of candidates) {
-      const trial = current.filter(([m]) => m !== candidate);
-      write(probe, render(prefix, trial, rest));
-      log('  import ' + candidate + ': testing removal ...');
-      const fd = fs.openSync(diagnostics, 'w');
-      let result;
-      try {
-        result = spawnSync('lake', ['env', 'lean', probe], { cwd: ROOT, stdio: ['inherit', fd, fd] });
-      } finally {
-        fs.closeSync(fd);
-      }
-      if (result.error) {
-        console.error('error: could not run lake env lean: ' + result.error.message);
-        console.error('warning: unused-import compile checks stopped; all unverified imports were kept');
+/**
+ * The crack-down algorithm is greedy import minimization with dependency
+ * expansion. It tries deleting an import first. If deletion fails, it tries
+ * replacing a repo-local umbrella import, which groups several modules, with
+ * its direct dependencies. Later passes can remove the children the file
+ * does not need.
+ *
+ * The algorithm is greedy because it accepts the first edit that passes
+ * the caller's validation and repeats until no supported edit succeeds.
+ */
+export function minimizeImports(source, accepts, { dependencies = () => [], keep = () => false } = {}) {
+  // A rejected deletion can succeed after another edit changes the available imports.
+  for (;;) {
+    const imports = importEntries(source);
+    let changed = false;
+    for (const entry of imports) {
+      if (keep(entry)) continue;
+      const replace = modules => {
+        const lines = source.split("\n");
+        lines.splice(entry.index, 1, ...modules.map(module => `${entry.prefix} ${module}`));
+        const trial = lines.join("\n");
+        if (!accepts(trial)) return false;
+        source = trial;
+        return true;
+      };
+      if (replace([])) {
+        changed = true;
         break;
       }
-      if (result.status === 0) {
-        current = trial;
-        removed.push(candidate);
-        log('    unused: compile succeeded');
-      } else {
-        log('    needed: compile failed; keeping import');
-        const output = read(diagnostics).trim();
-        if (output) {
-          for (const line of output.split(BREAK).slice(-8)) log('      ' + line);
-        }
+      const deps = dependencies(entry);
+      if (!deps?.length || deps.includes(entry.module)) continue;
+      const duplicates = new Set(imports.filter(other => other.prefix === entry.prefix).map(other => other.module));
+      const replacement = [...new Set(deps)].filter(module => !duplicates.has(module));
+      if (replacement.length && replace(replacement)) {
+        changed = true;
+        break;
       }
     }
+    if (!changed) return source;
+  }
+}
+
+async function pruneUnused(file, rel, module, imports, prefix, rest, dryRun) {
+  if (!imports.length) return;
+  const original = render(prefix, imports, rest);
+  let current;
+  const tmp = path.join(ROOT, 'tmp');
+  fs.mkdirSync(tmp, { recursive: true });
+  const dir = fs.mkdtempSync(path.join(tmp, 'prune_import_'));
+  const probe = path.join(dir, path.basename(file));
+  const checked = new Map();
+  const compiles = body => {
+    if (checked.has(body)) return checked.get(body);
+    write(probe, body);
+    const result = spawnSync('lake', ['env', 'lean', probe], {
+      cwd: ROOT, encoding: 'utf8', maxBuffer: 20 * 1024 * 1024,
+    });
+    if (result.error || result.signal || result.status == null) {
+      throw new Error(result.error?.message ?? `Lean terminated: ${result.signal}`);
+    }
+    const ok = result.status === 0;
+    checked.set(body, ok);
+    return ok;
+  };
+  try {
+    if (!compiles(original)) throw new Error(`Original file failed the Lean probe: ${rel}`);
+    current = minimizeImports(original, compiles, {
+      dependencies: entry => {
+        const children = narrowerImports(entry.module, entry.line);
+        return children.some(child => child === module || child === 'Lemma.' + module ||
+          fileClosure(child).has(entry.module)) ? [] : children;
+      },
+    });
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 
-  if (removed.length) {
-    log('unused imports (compile-verified):');
-    for (const candidate of removed) log('  import ' + candidate);
+  if (current === original) {
+    log('unused imports: no supported import changes');
+  } else if (dryRun) {
+    log(`dry-run: final imports for ${rel}\n${importEntries(current).map(entry => entry.line.trim()).join('\n')}`);
   } else {
-    log('unused imports: no imports can be removed');
-  }
-  if (dryRun) {
-    log('dry-run: would remove ' + removed.length + ' unused import(s) from ' + rel);
-  } else if (removed.length) {
-    write(file, render(prefix, current, rest));
-    log('removed ' + removed.length + ' unused import(s) from ' + rel);
-    if (await syncPrune(module, current, [])) await updateModule(module);
-    log('note: re-run \x60node scripts/echo.mjs ' + rel + '\x60 after this import removal');
+    write(file, current);
+    const kept = importEntries(current).map(entry => [entry.module, entry.line]);
+    if (isLemma(rel.replaceAll('/', '.')) && await syncPrune(module, kept, [])) await updateModule(module);
+    log(`updated imports in ${rel}`);
   }
 }
 
-async function processFile(file, { dryRun, unused }) {
+async function processFile(file, { dryRun }) {
   const content = read(file);
   const relative = path.relative(ROOT, file);
   if (relative === '..' || relative.startsWith('..' + path.sep) || path.isAbsolute(relative)) {
@@ -419,58 +360,13 @@ async function processFile(file, { dryRun, unused }) {
   }
   const rel = relative.split(path.sep).join('/');
   const module = normalize(rel.slice(0, -'.lean'.length).replaceAll('/', '.'));
-  let { imports, prefix, rest } = parseImports(content);
-  const lemmaModules = names(imports).filter(isLemma);
-  log('checking ' + lemmaModules.length + ' Lemma imports for ' + rel + ' ...');
-  const deps = await loadDeps(lemmaModules);
-  if (deps.unknown.size) {
-    log('warning: ' + deps.unknown.size + ' import(s) have unknown meta.callee (run --update first); ' +
-      'using file-closure for those, and not dropping siblings on incomplete transitive data');
-    for (const name of deps.unknown) log('  ' + name);
-    enrichUnknown(lemmaModules, deps);
-  }
-
-  let redundant = redundantLemmaImports(lemmaModules, deps);
-  redundant.push(...redundantFileImports(imports).filter(m => !redundant.includes(m)));
-  const keptUsed = redundant.filter(m => usedInBody(m, rest));
-  if (keptUsed.length) {
-    log('note: keeping ' + keptUsed.length + ' reachable import(s) still referenced in the file body:');
-    for (const name of keptUsed) log('  import ' + name);
-    redundant = redundant.filter(m => !keptUsed.includes(m));
-  }
-  const seen = new Set();
-  const repeated = new Set();
-  for (const [name] of imports) {
-    if (seen.has(name)) repeated.add(name);
-    seen.add(name);
-  }
-  const duplicates = sorted([...repeated].filter(m => !redundant.includes(m)));
-
-  if (!redundant.length && !duplicates.length) {
-    log('imports ok: no redundant imports');
-  } else {
-    log('redundant imports:');
-    for (const name of redundant) log('  import ' + name);
-    for (const name of duplicates) log('  import ' + name + '  (duplicate)');
-    if (dryRun) {
-      log('dry-run: would remove ' + (redundant.length + duplicates.length) + ' import(s) from ' + rel);
-    } else {
-      const kept = pruneList(imports, redundant);
-      write(file, render(prefix, kept, rest));
-      log('removed ' + (imports.length - kept.length) + ' import(s) from ' + rel);
-      await syncPrune(module, kept, redundant);
-      imports = kept;
-    }
-  }
-  if (unused) {
-    if (dryRun) imports = pruneList(imports, redundant);
-    await pruneUnused(file, rel, module, imports, prefix, rest, dryRun);
-  }
+  const { imports, prefix, rest } = parseImports(content);
+  await pruneUnused(file, rel, module, imports, prefix, rest, dryRun);
 }
 
-const USAGE = 'usage: delete_import.mjs [-h] [--dry-run] [--unused] [--update MODULE] [--rebuild] [lean_file]';
+const USAGE = 'usage: prune_import.mjs [-h] [--dry-run] [--update MODULE] [--rebuild] [lean_file]';
 const OPTIONS = new Map([
-  ['--help', 'help'], ['--dry-run', 'dryRun'], ['--unused', 'unused'],
+  ['--help', 'help'], ['--dry-run', 'dryRun'],
   ['--update', 'update'], ['--rebuild', 'rebuild'],
 ]);
 class UsageError extends Error {}
@@ -512,11 +408,10 @@ function parseArgs(args) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    log(USAGE + '\n\nDelete unnecessary Lemma imports from a .lean file (meta.callee in lemma table).\n\n' +
+    log(USAGE + '\n\nCompile-check import deletions and narrower local replacements.\n\n' +
       '  lean_file       path to a .lean file\n' +
       '  -h, --help      show this help message and exit\n' +
       '  --dry-run       analyze but do not write the file\n' +
-      '  --unused        also drop non-Lemma imports when lake env lean verifies removal\n' +
       '  --update MODULE incrementally update meta.callee for a changed module and its callers\n' +
       '  --rebuild       recompute meta.callee for every module from current direct imports');
     return;
@@ -558,11 +453,15 @@ async function main() {
   }
 }
 
-try {
-  await main();
-} catch (err) {
-  if (!(err instanceof UsageError)) throw err;
-  console.error(USAGE + '\ndelete_import.mjs: error: ' + err.message);
-  process.exitCode = 2;
+const entryPoint = process.argv[1];
+if (entryPoint && fs.existsSync(entryPoint) &&
+  pathToFileURL(fs.realpathSync(entryPoint)).href === import.meta.url) {
+  try {
+    await main();
+  } catch (err) {
+    if (!(err instanceof UsageError)) throw err;
+    console.error(USAGE + '\nprune_import.mjs: error: ' + err.message);
+    process.exitCode = 2;
+  }
 }
 

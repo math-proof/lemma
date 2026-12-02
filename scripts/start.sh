@@ -12,7 +12,7 @@ done
 # Optional MySQL (see server/lean/fetchLemmaMysql.mjs, server/app.mjs):
 
 # Multi-processing: default 4 workers; set LEAN_NUM_THREADS=max, 4, 1, etc.
-# One stuck request blocks one worker; others keep serving. Change count: pm2 delete lemma; ./sh/start.sh
+# One stuck request blocks one worker; others keep serving. Change count: pm2 delete lemma; ./scripts/start.sh
 #
 # PM2: use global if present; otherwise local via npx (install if missing).
 # Prefer project-local PM2 (no sudo for global npm; version pinned in package.json).
@@ -48,7 +48,7 @@ fi
 run_pm2 save
 
 # A systemd unit only runs when systemd is pid 1. This WSL distro boots with /init,
-# so the Windows logon task in sh/boot.sh is what starts the server after a reboot.
+# so the Windows logon task in scripts/boot.sh is what starts the server after a reboot.
 if [ "$(ps -p 1 -o comm= 2>/dev/null || true)" = systemd ]; then
   run_pm2 startup || true
 fi

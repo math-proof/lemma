@@ -1,5 +1,5 @@
 import mysql from 'mysql2/promise';
-import { getMysqlConfig } from '../fetchLemmaMysql.mjs';
+import { getMysqlConfig } from '../../server/lean/fetchLemmaMysql.mjs';
 
 export function docstringFindings(text, modules, checkRaw = true) {
     const findings = [];

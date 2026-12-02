@@ -5,8 +5,8 @@
 # Synchronize local MySQL (axiom) data to the remote server. Two modes:
 #
 # 1. lemma mode (scoped upsert of axiom.lemma rows):
-#   bash sh/synchronize.sh Real.Eq_0.Lim.of.LtAbs.GtInftySup Lemma/Tensor/Eq/Foo/of/Bar.lean ...
-#   bash sh/synchronize.sh -n <modules...>     # dry run: only report what would change
+#   bash scripts/synchronize.sh Real.Eq_0.Lim.of.LtAbs.GtInftySup Lemma/Tensor/Eq/Foo/of/Bar.lean ...
+#   bash scripts/synchronize.sh -n <modules...>     # dry run: only report what would change
 #   The bare names lemma, mathlib, fingerprint, inverted, docstring, and unicode are
 #   whole-table replaces, not module names.
 #   - modules: dotted names or Lemma/....lean paths (*.echo.lean is rejected)
@@ -16,16 +16,16 @@
 #   - after the push the row checksums (MD5 over all non-key columns, and over `lemma`) of the
 #     remote rows are compared with the local ones; the exit status is 1 on any mismatch.
 #
-# 2. mathlib mode (whole-table push of axiom.mathlib, built by sh/mathlib.sh + scripts/run_mathlib_latex.mjs):
-#   bash sh/synchronize.sh mathlib           # full push + verify
-#   bash sh/synchronize.sh mathlib -n        # dry run: only compare local/remote state
+# 2. mathlib mode (whole-table push of axiom.mathlib, built by scripts/mathlib.sh + scripts/run_mathlib_latex.mjs):
+#   bash scripts/synchronize.sh mathlib           # full push + verify
+#   bash scripts/synchronize.sh mathlib -n        # dry run: only compare local/remote state
 #   - replaces the whole remote table: mysqldump (DROP+CREATE+INSERT) streamed gzipped through ssh.
 #   - both sides are fingerprinted (row count + BIT_XOR(CRC32(all columns))); equal fingerprints
 #     skip the push, mismatched fingerprints after the push fail with exit 1.
 #
 # 3. axiom mode (site tables the Node app reads):
-#   bash sh/synchronize.sh axiom
-#   bash sh/synchronize.sh axiom -n
+#   bash scripts/synchronize.sh axiom
+#   bash scripts/synchronize.sh axiom -n
 #   - tables: lemma, docstring, fingerprint, inverted, unicode, mathlib
 #   - CHECKSUM TABLE on both sides; a mismatch replaces those tables from a mysqldump.
 #   - a missing remote table is a mismatch, so the dump creates it.

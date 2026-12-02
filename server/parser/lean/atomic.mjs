@@ -123,7 +123,7 @@ function moduleOpens(node, namespace) {
             let p = n.parent;
             while (p && !(p instanceof L.LeanModule)) {
                 if (p instanceof L.Lean_open) {
-                    yes = true;
+                    yes = !p.local;
                     break;
                 }
                 if (p instanceof L.Lean_def || p instanceof L.Lean_lemma || p instanceof L.Lean_theorem) break;

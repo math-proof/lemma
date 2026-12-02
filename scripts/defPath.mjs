@@ -39,14 +39,16 @@
  * path (the file is created with `module` + the source's imports +
  * `@[expose] public section` when missing) and verified with
  * `lake build <source> <target>`. Add `--build-all` to build the whole repo,
- * `--no-build` to skip the build, or `--dry-run` to print the plan without
- * writing.
+ * `--no-build` to skip the final build, or `--dry-run` to print the plan without
+ * writing. Moves involving opens compare elaborated declarations in temporary
+ * files before writing.
  */
 import fs from "fs";
 import path from "path";
 import { pathToFileURL } from "url";
 import { spawnSync } from "node:child_process";
 import { compile } from "../server/parser/lean.mjs";
+import { importEntries, minimizeImports } from "./prune_import.mjs";
 import { REPO_ROOT, fileExists, leanFilePathToModule } from "../server/lean/modulePath.mjs";
 import { cls, unwrapParen } from "../server/lemmaSection.mjs";
 import { json2dag, dag2suggession, json2pathPatterns } from "../server/parser/lean/json2regex.mjs";
@@ -337,10 +339,16 @@ function walkModule(ast, visit) {
       stack.push("");
     } else if (c === "Lean_end") {
       stack.pop();
-    } else if (c === "Lean_def") {
-      visit(node, stack.filter(Boolean));
+    } else {
+      const declaration = unwrappedCommand(node);
+      if (cls(declaration) === "Lean_def") visit(declaration, stack.filter(Boolean));
     }
   }
+}
+
+function unwrappedCommand(node) {
+  while (node.localCommand) node = node.localCommand;
+  return node;
 }
 
 /**
@@ -402,6 +410,248 @@ function topChildren(ast) {
   return ast?.args || [];
 }
 
+function moveContext(children, defIndex) {
+  const scopes = [{ opens: [] }];
+  for (const node of children.slice(0, defIndex)) {
+    switch (cls(node)) {
+      case "Lean_namespace":
+        scopes.push({ namespace: namespaceName(node), opens: [] });
+        break;
+      case "Lean_section":
+        scopes.push({ opens: [] });
+        break;
+      case "Lean_end":
+        if (scopes.length > 1) scopes.pop();
+        break;
+      case "Lean_open":
+        if (!node.local) scopes.at(-1).opens.push(String(node));
+        break;
+    }
+  }
+  return {
+    opens: scopes.flatMap(scope => scope.opens),
+    namespace: scopes.map(scope => scope.namespace).filter(Boolean).join("."),
+  };
+}
+
+/** Yield single-directive removals. Use AST command boundaries and leave
+ * directives with unrecognized source formatting in place. */
+function* withoutOneOpen(source) {
+  const lines = source.split("\n");
+  for (let node of topChildren(compile(stripAttributes(source)))) {
+    let offset = 0;
+    while (cls(node) === "Lean_open") {
+      const line = node.line - 1;
+      const text = lines[line];
+      if (text === undefined) break;
+      const directive = `${node.operator} ${node.arg}`;
+      const escaped = directive.trim().split(/\s+/)
+        .map(part => part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+        .join("[ \\t]+");
+      const tail = node.local
+        ? "[ \\t]+in(?=[ \\t\\r]|$)[ \\t]*"
+        : "[ \\t]*(?=--|\\r?$)";
+      const prefix = new RegExp(`^[ \\t]*${escaped}${tail}`).exec(text.slice(offset));
+      if (!prefix) break;
+      const end = offset + prefix[0].length;
+      const candidate = lines.slice();
+      candidate[line] = text.slice(0, offset) + text.slice(end);
+      if (!candidate[line].trim()) candidate.splice(line, 1);
+      yield candidate.join("\n");
+      const command = node.localCommand;
+      if (!command) break;
+      offset = command.line === node.line ? end : 0;
+      node = command;
+    }
+  }
+}
+
+// Elaborated declarations carry two module-dependent artifacts: hygienic
+// macro-scope names (erased below) and `panic!`'s baked-in `env.mainModule`
+// string (normalized by `normalizeModuleName`). Neither affects behavior.
+const openProbe = `
+partial def eraseScopes : Lean.Expr → Lean.Expr
+  | .lam n t b bi => .lam n.eraseMacroScopes (eraseScopes t) (eraseScopes b) bi
+  | .forallE n t b bi => .forallE n.eraseMacroScopes (eraseScopes t) (eraseScopes b) bi
+  | .letE n t v b nd => .letE n.eraseMacroScopes (eraseScopes t) (eraseScopes v) (eraseScopes b) nd
+  | .app f a => .app (eraseScopes f) (eraseScopes a)
+  | .mdata d b => .mdata d (eraseScopes b)
+  | .proj s i b => .proj s i (eraseScopes b)
+  | e => e
+
+run_cmd do
+  let env ← Lean.getEnv
+  for (name, info) in env.constants.map₂.toList do
+    let exprs := reprStr (eraseScopes info.type, info.value?.map eraseScopes)
+    IO.println ("DEF_PATH_OPEN " ++ reprStr name.toString ++ " " ++ reprStr exprs)
+`;
+
+function pruneOpens(source, fingerprint, baseline) {
+  for (;;) {
+    let reduced = false;
+    for (const candidate of withoutOneOpen(source)) {
+      if (fingerprint(candidate) === baseline) {
+        source = candidate;
+        reduced = true;
+        break;
+      }
+    }
+    if (!reduced) return source;
+  }
+}
+
+
+// Lean resolves each top-level module prefix from a single search root.
+// Overlay the existing artifacts alongside the two modules rebuilt by the probe.
+function linkProbeArtifacts(build, artifacts, replaced) {
+  if (!fs.existsSync(build)) return;
+  fs.mkdirSync(artifacts, { recursive: true });
+  for (const entry of fs.readdirSync(build, { withFileTypes: true })) {
+    const input = path.join(build, entry.name);
+    const output = path.join(artifacts, entry.name);
+    const descendants = replaced.filter(file => file.startsWith(entry.name + path.sep));
+    if (descendants.length) {
+      linkProbeArtifacts(input, output, descendants.map(file => file.slice(entry.name.length + 1)));
+    } else if (!replaced.some(file => entry.name === file || entry.name.startsWith(file + "."))) {
+      fs.symlinkSync(input, output, entry.isDirectory() ? "dir" : "file");
+    }
+  }
+}
+
+function verifyMove(original, source, target, sourceRel, targetRel, name, existingTarget, targetModule) {
+  if (path.isAbsolute(sourceRel) || sourceRel.split(path.sep).includes("..")) {
+    throw new Error("Open-context verification requires a source file inside the repository");
+  }
+  const dir = fs.mkdtempSync(path.join(REPO_ROOT, "tmp", "def-path-open-"));
+  const artifacts = path.join(dir, "artifacts");
+  const artifact = file => path.join(artifacts, file.replace(/\.lean$/, ".olean"));
+  const fingerprints = new Map();
+  const run = (file, text, args = []) => {
+    const probe = path.join(dir, file);
+    fs.mkdirSync(path.dirname(probe), { recursive: true });
+    fs.writeFileSync(probe, text, "utf8");
+    return spawnSync("lake", [
+      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
+      "defPath", artifacts, `--root=${dir}`, ...args, probe,
+    ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+  };
+  // `panic!` bakes the current module name into the elaborated value, so a
+  // declaration elaborated in the target module differs from the source only by
+  // that literal. Hygienic scopes are already erased by `openProbe`.
+  const normalizeModuleName = (row, file) =>
+    row.replaceAll(file.replace(/\.lean$/, "").split(/[\\/]/).join("."), "<module>");
+  const probe = (file, text) => {
+    const key = file + "\0" + text;
+    if (fingerprints.has(key)) return fingerprints.get(key);
+    const result = run(file, text + "\n" + openProbe);
+    const fingerprint = result.status !== 0 ? {
+      error: result.error?.message || result.stdout?.split("\n")
+        .filter(line => !line.startsWith("DEF_PATH_OPEN ")).join("\n").trim() || result.stderr,
+    } : { rows: result.stdout.split("\n")
+      .filter(line => line.startsWith("DEF_PATH_OPEN "))
+      .map(line => normalizeModuleName(line, file))
+      .sort().join("\n") };
+    fingerprints.set(key, fingerprint);
+    return fingerprint;
+  };
+  const requireRows = (file, text) => {
+    const result = probe(file, text);
+    if (result.rows == null) throw new Error(`Could not verify the move in ${file}: ${result.error}`);
+    return result.rows;
+  };
+  try {
+    const outputFiles = [sourceRel, targetRel].map(file => file.replace(/\.lean$/, ""));
+    const build = path.join(REPO_ROOT, ".lake", "build", "lib", "lean");
+    for (const root of new Set(outputFiles.map(file => file.split(path.sep)[0]))) {
+      const nested = outputFiles.filter(file => file.startsWith(root + path.sep));
+      if (nested.length) linkProbeArtifacts(path.join(build, root), path.join(artifacts, root),
+        nested.map(file => file.slice(root.length + 1)));
+    }
+    for (const file of [sourceRel, targetRel]) fs.mkdirSync(path.dirname(artifact(file)), { recursive: true });
+    const before = requireRows(sourceRel, original);
+    const targetRows = requireRows(targetRel, target);
+    const prefix = `DEF_PATH_OPEN ${JSON.stringify(name)} `;
+    const moved = targetRows.split("\n").find(row => row.startsWith(prefix));
+    if (!moved || !before.split("\n").includes(moved)) {
+      throw new Error(`Moving ${name} changes its elaborated type or value`);
+    }
+    if (existingTarget != null) {
+      const oldRows = requireRows(targetRel, existingTarget);
+      const newRows = new Set(targetRows.split("\n"));
+      if (oldRows && oldRows.split("\n").some(row => !newRows.has(row))) {
+        throw new Error("Moving the declaration changes existing target declarations");
+      }
+      const bridge = importEntries(source).find(entry => entry.module === targetModule);
+      const legacy = !/^\s*module\s*$/m.test(original);
+      const alreadyReexported = importEntries(original).some(entry =>
+        entry.module === targetModule && (legacy || entry.prefix === "public import"));
+      if (oldRows && (legacy || bridge?.prefix === "public import") && !alreadyReexported) {
+        throw new Error("The compatibility import could expose existing target declarations to source callers");
+      }
+    }
+    target = pruneOpens(target, text => probe(targetRel, text).rows, targetRows);
+    const sourceModule = sourceRel.replace(/\.lean$/, "").split(path.sep).join(".");
+    const oldTargetImports = new Set(importEntries(existingTarget ?? "")
+      .filter(entry => entry.prefix.includes("public")).map(entry => entry.module));
+    const dependsOnSource = text => {
+      const seen = new Set();
+      const pending = importEntries(text).map(entry => entry.module);
+      while (pending.length) {
+        const module = pending.pop();
+        if (module === sourceModule) return true;
+        if (seen.has(module)) continue;
+        seen.add(module);
+        pending.push(...(repoLocalImports(module) ?? []));
+      }
+      return false;
+    };
+    if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
+    target = minimizeImports(target, text => !dependsOnSource(text) && probe(targetRel, text).rows === targetRows, {
+      dependencies: entry => entry.prefix.includes("meta") ? [] :
+        repoLocalImports(entry.module, { publicOnly: entry.prefix === "public import" }),
+      keep: entry => entry.prefix.includes("public") && oldTargetImports.has(entry.module),
+    });
+    const built = run(targetRel, target, ["-o", artifact(targetRel)]);
+    if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
+    const sourceRows = requireRows(sourceRel, source);
+    const originalRows = new Set(before.split("\n"));
+    const remainingRows = new Set(sourceRows ? sourceRows.split("\n") : []);
+    if ([...remainingRows].some(row => !originalRows.has(row)) ||
+        [...originalRows].some(row => row && !row.startsWith(prefix) && !remainingRows.has(row))) {
+      throw new Error("Moving the declaration changes elaborated declarations in the source file");
+    }
+    source = pruneOpens(source, text => probe(sourceRel, text).rows, sourceRows);
+    const targetPublic = new Set(importEntries(target)
+      .filter(entry => entry.prefix === "public import").map(entry => entry.module));
+    const publicBridge = importEntries(source).some(entry =>
+      entry.module === targetModule && entry.prefix === "public import");
+    const legacySource = !/^\s*module\s*$/m.test(original);
+    if (legacySource && !/^\s*module\s*$/m.test(target)) {
+      for (const entry of importEntries(target)) targetPublic.add(entry.module);
+    }
+    source = minimizeImports(source, text => probe(sourceRel, text).rows === sourceRows, {
+      keep: entry => (entry.prefix.includes("public") || (legacySource && !entry.prefix.includes("meta"))) &&
+        (entry.module === targetModule || (!legacySource && !publicBridge) ||
+          entry.prefix.includes("meta") || !targetPublic.has(entry.module)),
+    });
+    if (legacySource || publicBridge) {
+      const builtSource = run(sourceRel, source, ["-o", artifact(sourceRel)]);
+      if (builtSource.status !== 0) {
+        throw new Error(`Could not build temporary source: ${builtSource.error?.message || builtSource.stdout || builtSource.stderr}`);
+      }
+      const header = legacySource ? "import" : "module\npublic import";
+      const caller = run("DefPathCaller.lean",
+        `${header} ${sourceModule}\n\n#check _root_.${name}\n`);
+      if (caller.status !== 0) {
+        throw new Error(`Source callers cannot reach ${name}: ${caller.error?.message || caller.stdout || caller.stderr}`);
+      }
+    }
+    return { source, target };
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /** 1-indexed line of the docstring sitting directly above a top-level def.
  *  Blank lines left by stripped `@[...]` attributes are skipped. Null when none. */
 function precedingDocLine(children, defIndex) {
@@ -444,59 +694,33 @@ function collapseBlankRun(lines, seam) {
   return lines;
 }
 
-/**
- * Move one `def` to the path `defPath` prescribes for it.
- *
- * - Extracts the docstring + declaration from `filePath` using the parsed AST
- *   for exact boundaries.
- * - Appends it to the target file (creating it with `module` + the source's
- *   imports + `@[expose] public section` when absent).
- * - By default verifies with `lake build <source> <target>`; pass
- *   `build: false` to skip. `dryRun: true` reports the plan without writing.
- *
- * @param {string} filePath
- * @param {string} defName
- * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean }} [options]
- */
 /** Insert `(public) import <module>` into the leading import block if absent. */
-function ensureImport(source, moduleName) {
+function ensureImport(source, moduleName, publicly = false) {
   const lines = source.split("\n");
-  const esc = moduleName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  if (new RegExp(`^\\s*(?:(?:public|meta)\\s+)*import\\s+${esc}\\s*$`).test(source)) return source;
-  let last = -1;
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    if (/^\s*(?:(?:public|meta)\s+)*import\s+/.test(line)) {
-      last = i;
-    } else if (line.trim() === "" || line.trim() === "module" || line.trimStart().startsWith("--")) {
-      // header / blank / comment — allowed around the import block
-    } else if (last >= 0) {
-      break;
-    } else {
-      return source; // no leading import block to extend
-    }
+  const imports = importEntries(source);
+  const existing = imports.find(entry => entry.module === moduleName && !entry.prefix.includes("meta"));
+  if (existing) {
+    if (!publicly || existing.prefix.includes("public")) return source;
+    lines[existing.index] = existing.line.replace(/^(\s*)import\b/, "$1public import");
+    return lines.join("\n");
   }
-  if (last < 0) return source;
-  const isPublic = /\bpublic\b/.test(lines[last]);
-  lines.splice(last + 1, 0, `${isPublic ? "public " : ""}import ${moduleName}`);
+  const last = imports.at(-1)?.index ?? lines.findIndex(line => /^\s*module\s*$/.test(line));
+  lines.splice(last + 1, 0, `${publicly ? "public " : ""}import ${moduleName}`);
   return lines.join("\n");
 }
 
 /** Direct imports of a repo-local module, or null when it has no file (a leaf). */
-function repoLocalImports(moduleName) {
+function repoLocalImports(moduleName, { publicOnly = false } = {}) {
   // Stop at the Lean/Mathlib boundary — never drill into the libraries.
   if (/^(Lean|Mathlib)(\.|$)/.test(moduleName)) return null;
   const file = path.join(REPO_ROOT, moduleName.replace(/\./g, "/") + ".lean");
   if (!fs.existsSync(file)) return null;
-  const imports = [];
-  for (const line of fs.readFileSync(file, "utf8").split("\n")) {
-    const m = /^\s*(?:(?:public|meta)\s+)*import\s+([\w.']+)\s*$/.exec(line);
-    if (m) { imports.push(m[1]); continue; }
-    const t = line.trim();
-    if (t === "" || t === "module" || line.trimStart().startsWith("--")) continue;
-    break;
-  }
-  return imports;
+  const source = fs.readFileSync(file, "utf8");
+  const legacy = !/^\s*module\s*$/m.test(source);
+  return importEntries(source)
+    .filter(entry => !publicOnly || (!entry.prefix.includes("meta") &&
+      (legacy || entry.prefix === "public import")))
+    .map(entry => entry.module);
 }
 
 function moduleSourceFor(imports, block) {
@@ -509,43 +733,68 @@ function moduleSourceFor(imports, block) {
  * replace an import with the imports it hides (the `public import`s in its own
  * file) whenever the narrower set still compiles. Descends until an import is a
  * leaf (no repo-local file) or cannot be narrowed without breaking the build.
- * A final `node scripts/delete_import.mjs --unused` then drops any jointly-redundant members.
+ * A separate `node scripts/prune_import.mjs <file>` run can remove unused imports.
  */
 export function crackDownImports(seed, block) {
-  let set = [...new Set(seed)];
   const dir = fs.mkdtempSync(path.join(REPO_ROOT, "tmp", "crackdown-"));
   const probe = path.join(dir, "Probe.lean");
-  const write = (s) => fs.writeFileSync(probe, moduleSourceFor(s, block), "utf8");
-  const compiles = () =>
-    spawnSync("lake", ["env", "lean", probe], {
+  const original = moduleSourceFor([...new Set(seed)], block);
+  const compiles = text => {
+    fs.writeFileSync(probe, text, "utf8");
+    return spawnSync("lake", ["env", "lean", probe], {
       cwd: REPO_ROOT,
       encoding: "utf8",
       maxBuffer: 200 * 1024 * 1024,
     }).status === 0;
+  };
   try {
-    write(set);
-    if (!compiles()) return set;
-    for (let changed = true; changed; ) {
-      changed = false;
-      for (const mod of [...set]) {
-        const children = repoLocalImports(mod);
-        if (!children || !children.length) continue;
-        const trial = [...new Set([...set.filter((x) => x !== mod), ...children])];
-        write(trial);
-        if (compiles()) {
-          set = trial;
-          changed = true;
-        } else {
-          write(set);
-        }
-      }
-    }
-    return set;
+    const minimized = compiles(original) ? minimizeImports(original, compiles, {
+      dependencies: entry => repoLocalImports(entry.module),
+    }) : original;
+    return importEntries(minimized).map(entry => entry.module);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 }
 
+/**
+ * Move one definition from its source file to the canonical target file.
+ *
+ * H assumes the source's original imports are sufficient and each is
+ * individually necessary. H' requires the move to preserve the source
+ * module's observable behavior for callers, including access to its public
+ * declarations, instances, notation, and other re-exports.
+ *
+ * Finalize the target first. Seed it with the source's import statements,
+ * preserving modifiers such as `public` and `meta`. If the target exists,
+ * retain its imports as well. Use crack-down to try replacing imports with
+ * narrower dependencies and deleting redundant imports. Accept a change only
+ * when the target elaborates, the moved declaration retains its elaborated
+ * type and body, and the existing target's behavior is preserved.
+ *
+ * For the source, start with its original imports and remove the moved
+ * declaration. Add an import of the finalized target if the remaining source
+ * needs it. Use `public import` if callers must still reach the moved
+ * declaration through the source, even when the source has no local use of it.
+ * Reject an import cycle. Under H, each original import is worth testing for
+ * removal because the moved declaration may have been its only consumer, or
+ * the target import may now supply what it provided. Accept a deletion only
+ * when the remaining source declarations elaborate identically and H' holds.
+ * Preserve original re-exports conservatively, and probe that an importing
+ * module can still resolve the moved declaration through the source.
+ *
+ * Repeat the supported import edits to a fixed point. Sufficiency means the
+ * elaboration and compatibility checks pass. Individual necessity means
+ * removing any one remaining import would fail those checks. Prefer keeping
+ * the original source modifiers and order for imports that survive. Validate
+ * the final pair in temporary files before writing. The caller probe covers
+ * visibility of the moved declaration. H' also covers downstream behavior
+ * beyond that probe, so preserve imports whose re-export safety is unknown.
+ *
+ * @param {string} filePath
+ * @param {string} defName
+ * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean }} [options]
+ */
 export function moveDef(filePath, defName, options = {}) {
   const abs = path.resolve(filePath);
   const source = fs.readFileSync(abs, "utf8");
@@ -560,14 +809,23 @@ export function moveDef(filePath, defName, options = {}) {
 
   const ast = compile(stripAttributes(source));
   const children = topChildren(ast);
-  const defIndex = children.findIndex((c) => cls(c) === "Lean_def" && c.line === info.line);
+  const defIndex = children.findIndex((command) => {
+    const def = unwrappedCommand(command);
+    return cls(def) === "Lean_def" && def.line === info.line;
+  });
   if (defIndex < 0) {
     return { moved: false, reason: `def ${defName} not found at line ${info.line}`, info };
   }
   const docLine = precedingDocLine(children, defIndex);
   const nextLine = nextSiblingLine(children, defIndex);
-  const { startIdx, endIdx, block } = extractDefBlock(source, info.line, docLine, nextLine);
-  const trimmedBlock = block.replace(/\s+$/, "");
+  const { startIdx, endIdx, block } = extractDefBlock(source, children[defIndex].line, docLine, nextLine);
+  const context = moveContext(children, defIndex);
+  const trimmedBlock = [
+    ...(context.namespace ? [`namespace ${context.namespace}`, ""] : []),
+    ...context.opens.map(open => `${open} in`),
+    block.trimEnd(),
+    ...(context.namespace ? ["", `end ${context.namespace}`] : []),
+  ].join("\n");
 
   const lines = source.split("\n");
   const newSourceLines = collapseBlankRun(
@@ -577,64 +835,36 @@ export function moveDef(filePath, defName, options = {}) {
   const newSource = newSourceLines.join("\n");
 
   const tgtModule = info.expected.replace(/\.lean$/, "").replace(/\//g, ".");
-  // The source may still call the moved def; ensure it can still see it.
-  const shortName = defName.slice(defName.lastIndexOf(".") + 1);
-  const refRe = new RegExp(`\\b${shortName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`);
-  const sourceWithImport = refRe.test(newSource)
-    ? ensureImport(newSource, tgtModule)
-    : newSource;
+  const sourceIsModule = /^\s*module\s*$/m.test(source);
+  const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*def\b/.test(block);
+  let sourceWithImport = ensureImport(newSource, tgtModule, sourceIsModule && !isPrivate);
 
-  let targetSource;
-  let created = false;
-  if (fileExists(targetAbs)) {
-    targetSource = fs.readFileSync(targetAbs, "utf8");
-  } else {
-    created = true;
-    const seed = source
-      .split("\n")
-      .map((l) => /^\s*(?:(?:public|meta)\s+)*import\s+([\w.']+)\s*$/.exec(l))
-      .filter(Boolean)
-      .map((m) => m[1]);
-    // Crack-down from the copied imports to a sufficient-and-necessary set.
-    const minimized = options.dryRun ? seed : crackDownImports(seed, trimmedBlock);
-    targetSource = [
-      "module",
-      "",
-      minimized.map((m) => `public import ${m}`).join("\n"),
-      "",
-      "@[expose] public section",
-      "",
-      "",
-    ].join("\n");
+  const created = !fileExists(targetAbs);
+  const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
+  let targetSource = existingTarget ?? (sourceIsModule ? "module\n\n@[expose] public section\n" : "");
+  for (const entry of importEntries(source)) {
+    if (importEntries(targetSource).some(other =>
+      other.module === entry.module && other.prefix === entry.prefix)) continue;
+    const lines = targetSource.split("\n");
+    const last = importEntries(targetSource).at(-1)?.index ??
+      lines.findIndex(line => /^\s*module\s*$/.test(line));
+    lines.splice(last + 1, 0, entry.line);
+    targetSource = lines.join("\n");
   }
-  let tgt = targetSource.replace(/\s+$/, "");
-  tgt += (tgt.endsWith("\n") ? "" : "\n") + "\n" + trimmedBlock + "\n";
+  let tgt = targetSource.trimEnd() + "\n\n" + trimmedBlock + "\n";
+  if (!options.dryRun) {
+    const verified = verifyMove(
+      source, sourceWithImport, tgt, path.relative(REPO_ROOT, abs), info.expected,
+      info.name, existingTarget, tgtModule,
+    );
+    sourceWithImport = verified.source;
+    tgt = verified.target;
+  }
 
   if (!options.dryRun) {
     fs.mkdirSync(path.dirname(targetAbs), { recursive: true });
     fs.writeFileSync(abs, sourceWithImport, "utf8");
     fs.writeFileSync(targetAbs, tgt, "utf8");
-  }
-
-  // Removing a def can leave unused imports in both files: the target (when it
-  // was just created, its imports were copied from the source) and the source
-  // (the moved def may have been the only user of some import). Prune both.
-  const pruneResults = [];
-  if (!options.dryRun) {
-    for (const absPath of [targetAbs, abs]) {
-      const rel = path.relative(REPO_ROOT, absPath);
-      const r = spawnSync(process.execPath, ["scripts/delete_import.mjs", "--unused", rel], {
-        cwd: REPO_ROOT,
-        encoding: "utf8",
-        maxBuffer: 200 * 1024 * 1024,
-      });
-      pruneResults.push({
-        file: rel,
-        ok: r.status === 0,
-        status: r.status,
-        output: [r.stdout, r.stderr].filter(Boolean).join("\n"),
-      });
-    }
   }
 
   const srcModule = leanFilePathToModule(abs) ?? info.actual.replace(/\.lean$/, "").replace(/\//g, ".");
@@ -662,7 +892,6 @@ export function moveDef(filePath, defName, options = {}) {
     to: info.expected,
     block: trimmedBlock,
     build: buildResult,
-    prune: pruneResults,
   };
 }
 

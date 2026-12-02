@@ -1,4 +1,4 @@
-# usage: bash sh/mathlib.sh
+# usage: bash scripts/mathlib.sh
 
 if [ ! -f "server/json/mathlib.jsonl" ]; then
   time lake build Mathlib

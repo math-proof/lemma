@@ -240,6 +240,7 @@ export class LeanParser extends AbstractParser {
                 // the line after the last source line.
                 this.caret.line = line;
             }
+            this.root.attachLocalOpens();
             return this.root;
         } finally {
             Lean.currentLine = null;

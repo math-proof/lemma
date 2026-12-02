@@ -15,7 +15,7 @@ Applies to every `lemma` / `theorem` source in this repository. Agents under `Le
     Compile the lemma and report Lean errors and style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
   - node server/echo.mjs
     Register the verified lemma in MySQL.
-  - node server/delete_import.mjs
+  - node scripts/prune_import.mjs
     simplify `import` statements
   - node server/docstring.mjs
     add attribute docstrings for `@[path, ...]` private lemma main

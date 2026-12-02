@@ -1,6 +1,6 @@
 ## Quick orientation
 
-This repo is a Lean 4 / mathlib-derived project that builds a large theorem library (under `Lemma/`) and a Node website that visualizes Lean code with KaTeX. Key tools: `lean` / `elan`, `lake` (build tool), and standard shell scripts under `sh/`.
+This repo is a Lean 4 / mathlib-derived project that builds a large theorem library (under `Lemma/`) and a Node website that visualizes Lean code with KaTeX. Key tools: `lean` / `elan`, `lake` (build tool), and maintenance scripts under `scripts/`.
 
 Keep changes small and local: many files are interdependent (imports are computed from file paths). Use the project's scripts to recompute imports and update downstream artifacts.
 
@@ -10,7 +10,7 @@ Keep changes small and local: many files are interdependent (imports are compute
 - Recompute import/test SQL and push lemma metadata into MySQL (requires env vars `MYSQL_PWD`):
   - `node scripts/run.mjs`
 - Update pinned package dependencies (mathlib and other packages):
-  - `bash sh/update.sh`
+  - `lake update`
 - Quick local check used by CI locally:
   - `lake setup-file test.lean`
 
@@ -20,7 +20,7 @@ Keep changes small and local: many files are interdependent (imports are compute
 - `lake-manifest.json`, `lakefile.toml`, `.lake/` — lake packages are pinned here (mathlib, aesop, Qq, etc.). Use `lake` commands to change/update.
 - `server/json/` — precomputed indices like `mathlib.jsonl`, `mathlib.tsv`, and other JSON used by the website. If you change export formats, update these.
 - `server/`, `website/`, and `static/` — the Node server, docs site, and static assets. Search pages and KaTeX rendering read Lean-sourced data.
-- `sh/` — repository maintenance scripts (`update.sh`, `utility.sh`). Read them before automating changes.
+- `scripts/` — repository maintenance scripts (including `run.mjs` and `utility.sh`). Read them before automating changes.
 
 ## Naming and code conventions (explicit project rules)
 - CamelCase is used for unary functions/lemmas (examples: `LogSumExp` in `README.md`).
@@ -34,7 +34,7 @@ Keep changes small and local: many files are interdependent (imports are compute
 - Avoid mass renames of modules without updating import paths — `scripts/run.mjs` and `lake` build rely on module ↔ file path mapping (module = path under `Lemma/` with `.` separators). Use `lake` tooling and `git mv` for renames.
 
 ## Integration points & external deps
-- mathlib4 and other third-party lean packages are pinned in `lake-manifest.json` (do not change pinned revisions without coordinating updates). Use `sh/update.sh` to incrementally update dependencies.
+
 - The metadata runner uses MySQL (database `axiom`). Set `MYSQL_PWD` and, if needed, `MYSQL_PORT`.
 - Frontend visualization depends on static assets in `static/` and the Node routes under `request/`. If you change Lean AST->HTML output, update these components and re-generate any JSON indices in `server/json/`.
 
@@ -50,6 +50,6 @@ Keep changes small and local: many files are interdependent (imports are compute
 
 ## If something breaks
 - Check runner output and `.lake/build` for failing module builds or `sorry` warnings.
-- If CI pins fail, inspect `lake-manifest.json` and run `sh/update.sh` to update dependencies incrementally.
+- If CI pins fail, inspect `lake-manifest.json` and run `lake update` to update dependencies incrementally.
 
 If any of these areas are unclear or you'd like more examples (renaming modules, attribute handling in `scripts/run.mjs`, or how the website consumes `server/json/` artifacts), tell me which area to expand and I'll iterate.

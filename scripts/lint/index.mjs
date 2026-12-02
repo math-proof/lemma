@@ -11,7 +11,7 @@ import { collectDocstringLinkWarnings } from './docstringLinks.mjs';
  * `node.line` stamped by `compile` (`server/parser/lean.mjs`).
  */
 import path from 'node:path';
-import { listLemmaTopLevelDirs } from '../lemmaSections.mjs';
+import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.mjs';
 import { prepare, findDecls } from './scan.mjs';
 import { scanImportsAndOpens, headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.mjs';
 import { signatureRules } from './signatureRules.mjs';

@@ -6,8 +6,8 @@
  * A text search (`locate`) remains only as a fallback for synthetic quotes / `paren-redundant-arith`.
  * A parse failure disables the AST rules silently and the text-scan fallbacks run instead (see `AST_RULES`).
  */
-import '../../../client/js/py.js';
-import { compile, Lean, LeanModule } from '../../../server/parser/lean.mjs';
+import '../../client/js/py.js';
+import { compile, Lean, LeanModule } from '../../server/parser/lean.mjs';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
@@ -808,8 +808,8 @@ function parenAppArg(ctx, node) {
     // only a trailing arg of a space-separated application (not the head, not binders/tuples)
     if (!(parent instanceof LeanArgsSpaceSeparated) || parent.args[0] === node) return;
     // `open Finset (range)`: the only-import list parens are required
-    for (let p = parent; p; p = p.parent) {
-        if (Lean_open && p instanceof Lean_open) return;
+    for (let p = parent, child = node; p; child = p, p = p.parent) {
+        if (Lean_open && p instanceof Lean_open && p.localCommand !== child) return;
     }
     if (typeof node.latexParenRequired === 'function' && node.latexParenRequired()) return;
     const arg = node.arg;
@@ -1524,9 +1524,10 @@ function sumPatternBindings(value, type) {
 /**
  * Generalized field notation: `Ns.f obj` → `obj.f` (`Fin.ropeEven t` → `t.ropeEven`), and for 3+
  * explicit args `Ns.f a1 … ak obj` → `obj.f a1 … ak` (`Fin.castAdd d t` → `t.castAdd d`) when `obj`
- * is the LAST bare-identifier arg whose declared type head is `Ns`, every earlier explicit arg is
- * also a bare identifier, and none of them shares `Ns` as its type head (the receiver slot must be
- * unambiguous — `Fin.h t u` with two `Fin` args is skipped).
+ * is the FIRST explicit argument whose declared type head is `Ns`, every earlier explicit arg is a
+ * bare identifier that does not share `Ns` as its type head (the receiver slot must be unambiguous —
+ * `Fin.h t u` with two `Fin` args is skipped), and later arguments pass through unchanged so they may
+ * be non-bare (`Function.SEq a (b ++ c)` → `a.SEq (b ++ c)`).
  * A 2-arg receiver may also be a GetElem (`α.f θ[j]` → `θ[j].f`) when the base is a binder
  * `(θ : Fin n → α)`. The codomain may be the Unicode type of `Ns` (`ℝ` for `Real`).
  * A receiver whose declared type is itself an arrow or `∀` (`u : α → β`, `f : ∀ i, P i`) is treated
@@ -1585,21 +1586,24 @@ function dotNotation(ctx, decl) {
             return;
         }
 
-        // 3+-arg: the receiver is the LAST explicit argument. Generalized field notation only rewrites
-        // when the receiver slot is unambiguous: every explicit argument must be a bare identifier (so
-        // its declared type head is statically known) and exactly one — the last — has type head `Ns`
-        // (`Fin.castAdd d t` → `t.castAdd d`; `Fin.h t u` is skipped because both `t` and `u` are `Fin`).
+        // 2+ explicit args: Lean's `addLValArg` inserts the receiver at the FIRST explicit parameter
+        // whose type head matches `Ns` (for `Function`, any arrow / `∀` type), not necessarily the last.
+        // `Function.SEq a (b ++ c)` → `a.SEq (b ++ c)`; `Fin.castAdd d t` → `t.castAdd d`.
+        // Keep the ambiguity guard: exactly one `Ns`-typed bare argument may match (so `Fin.h t u`
+        // and `Function.comp f g` stay silent), and every earlier argument must be a bare, known
+        // non-`Ns` argument. Later arguments pass through unchanged, so they may be non-bare (`b ++ c`).
         const rest = args.slice(1);
-        if (!rest.every(bareToken)) return;
         const headOf = (t) => (t == null ? null : typeHeadName(t) ?? functionTypeHead(t));
-        const obj = rest[rest.length - 1];
-        if (headOf(scope.get(obj.text)) !== ns) return;
-        for (const a of rest.slice(0, -1)) {
-            if (headOf(scope.get(a.text)) === ns) return; // two `Ns`-typed explicit args: ambiguous
+        const matches = [];
+        for (let i = 0; i < rest.length; i++) {
+            if (bareToken(rest[i]) && dotTypeHeadMatches(headOf(scope.get(rest[i].text)), ns, false)) matches.push(i);
         }
-        const front = rest.slice(0, -1).map((a) => String(a).replace(/\s+/g, ' ').trim());
+        if (matches.length !== 1) return;
+        const r = matches[0];
+        if (!rest.slice(0, r).every((a) => bareToken(a) && headOf(scope.get(a.text)) !== ns)) return;
+        const others = rest.filter((_, i) => i !== r).map((a) => String(a).replace(/\s+/g, ' ').trim());
         const shown = String(node).replace(/\s+/g, ' ').trim();
-        const rewritten = `${obj.text}.${field}${front.length ? ` ${front.join(' ')}` : ''}`;
+        const rewritten = `${rest[r].text}.${field}${others.length ? ` ${others.join(' ')}` : ''}`;
         ctx.warnAst('dot-notation', node, `\`${shown}\` can be written \`${rewritten}\``, 1, null, shown, null, true);
     };
 

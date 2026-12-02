@@ -1,5 +1,5 @@
 # usage:
-# bash sh/clean.sh
+# bash scripts/clean.sh
 #
 # Remove unused lake artifacts (.olean, .ilean, .trace, .hash, .c) whose
 # corresponding .lean sources no longer exist, leftover *.echo.lean files,

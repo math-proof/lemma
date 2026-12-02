@@ -5,10 +5,10 @@
 # .git, node_modules, tmp, and env files are left in place. .lake is not
 # uploaded: the remote has no Lean compiler. The Node app listens on port 80.
 #
-#   bash sh/deploy.sh
-#   bash sh/deploy.sh -n
+#   bash scripts/deploy.sh
+#   bash scripts/deploy.sh -n
 #
-# Steps: build dist/vue (pages.js and codemirror.js), rsync via sh/rsync.sh,
+# Steps: build dist/vue (pages.js and codemirror.js), rsync via scripts/rsync.sh,
 # npm ci --omit=dev when the lockfile changed, apply server/sql/create/*.sql
 # (CREATE TABLE when missing, ALTER TABLE when the live columns differ),
 # then load local rows without replacing that schema. Point lemma-node at
@@ -78,7 +78,7 @@ rsync_args=(github/lean --host "$R_USER@$R_HOST" --delete --times --no-owner)
 rsync_args+=(--exclude '.git/,node_modules/,.lake/,tmp/,.env,*.env')
 [ "$DRY" -eq 1 ] && rsync_args+=(--dry-run)
 echo "rsync ~/github/lean -> $R_USER@$R_HOST:~/github/lean"
-bash sh/rsync.sh "${rsync_args[@]}"
+bash scripts/rsync.sh "${rsync_args[@]}"
 
 if [ "$DRY" -eq 0 ]; then
   echo "remote npm ci"

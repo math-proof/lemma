@@ -529,6 +529,7 @@ export async function push() {
 const WEB_SETTINGS_PATH = path.join(REPO_ROOT, '.vscode', 'frontend.json');
 
 const SETTING_DEFAULTS = {
+  activity: 'scm',
   panelOpen: false,
   panelHeight: 220,
   panelMaximized: false,
@@ -580,6 +581,11 @@ function sanitizeSettings(raw) {
       else if (v && typeof v === 'object' && typeof v.path === 'string' && v.path) {
         out[key] = { kind: v.kind === 'plain' ? 'plain' : 'preview', path: v.path };
       }
+      continue;
+    }
+    if (key === 'activity') {
+      // '' = sidebar hidden (Ctrl+B), otherwise the last visible view.
+      if (v === '' || v === 'explorer' || v === 'search' || v === 'scm') out[key] = v;
       continue;
     }
     if (v !== null && typeof v === typeof def) out[key] = v;
@@ -781,6 +787,8 @@ async function searchWithRipgrep(bin, q, options) {
   // VSCode enables multiline matching when the regex can span lines.
   const multiline = !!options.regex && /\\[nr]/.test(q);
   const args = ['--hidden', '--no-require-git', '--crlf',
+    // --hidden would also search inside the .git directory; exclude it.
+    '--glob', '!.git/**',
     options.caseSensitive ? '--case-sensitive' : '--ignore-case'];
   if (options.wholeWord) args.push('-w');
   args.push('--json');
@@ -862,6 +870,18 @@ async function searchWithGitGrep(q, options) {
   }
   const files = [...byFile.values()].sort((a, b) => a.path.localeCompare(b.path));
   return { ok: true, query: q, files, total, fileCount: files.length, truncated };
+}
+
+/** Flat list of repo files (tracked + untracked, .gitignore respected) for Ctrl+P. */
+export async function listRepoFiles() {
+  // -z: NUL-separated, raw UTF-8 — avoids git's default core.quotePath
+  // quoting/octal-escaping of non-ASCII file names.
+  const r = await runGit(['ls-files', '-z', '--cached', '--others', '--exclude-standard']);
+  if (r.code !== 0) return { ok: false, error: (r.stderr || 'git ls-files failed').trim() };
+  const files = [...new Set(r.stdout.split('\0').filter(Boolean))].sort();
+  // Do not truncate: this repo has ~73k tracked files, and a cap silently
+  // hides paths late in the alphabet from Ctrl+P (e.g. Lemma/…).
+  return { ok: true, files };
 }
 
 export async function searchRepoContent(query, options = {}) {

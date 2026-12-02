@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Stop the PM2 app named `lemma` (opposite of sh/start.sh).
-# Usage: bash sh/stop.sh
+# Stop the PM2 app named `lemma` (opposite of scripts/start.sh).
+# Usage: bash scripts/stop.sh
 # Use `npx pm2 delete lemma` instead if you want it removed from PM2's list entirely.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -24,4 +24,4 @@ fi
 run_pm2 stop lemma
 run_pm2 save
 
-echo "lemma stopped. Start again with bash sh/start.sh"
+echo "lemma stopped. Start again with bash scripts/start.sh"

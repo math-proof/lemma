@@ -6,4 +6,4 @@ cd "$(dirname "$0")/.."
 if curl -sf -o /dev/null --max-time 3 http://127.0.0.1/lean/; then
   exit 0
 fi
-exec bash sh/start.sh
+exec bash scripts/start.sh

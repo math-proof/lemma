@@ -1292,6 +1292,10 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
         } else if (stmt instanceof L.Lean_def) {
             preamble.push(strStmt(stmt));
         } else if (stmt instanceof L.Lean_open) {
+            if (stmt.local) {
+                preamble.push(strStmt(stmt));
+                continue;
+            }
             let o = stmt.arg;
             if (o instanceof L.LeanArgsSpaceSeparated) {
                 if (o.args.length === 2 && o.args[1] instanceof L.LeanParenthesis) {
@@ -1327,6 +1331,23 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
     };
 }
 export class LeanModule extends LeanStatements {
+    attachLocalOpens() {
+        // Parse commands in their normal module context, then bind local opens
+        // from right to left so an inner local open is one command.
+        for (let i = this.args.length - 2; i >= 0; i--) {
+            const open = this.args[i];
+            if (!(open instanceof L.Lean_open) || !open.local) continue;
+            let end = i + 1;
+            while (end < this.args.length &&
+                (this.args[end] instanceof L.LeanCaret ||
+                 this.args[end] instanceof L.LeanLineComment ||
+                 this.args[end] instanceof L.LeanBlockComment)) end++;
+            if (end === this.args.length) continue;
+            for (const node of this.args.splice(i + 1, end - i)) {
+                if (!(node instanceof L.LeanCaret)) open.push(node);
+            }
+        }
+    }
     static { this.register(); }
 
     /**

@@ -18,7 +18,7 @@
       <!-- Source Control sidebar -->
       <aside class="sidebar" v-if="activity === 'scm'" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
-          <div class="scm-title"><span class="scm-name">SOURCE CONTROL</span></div>
+          <div class="scm-title"><span class="scm-name">Source Control</span></div>
           <div class="scm-actions">
             <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'View as List' : 'View as Tree'" @click="toggleViewAsTree"><span class="codicon" :class="viewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
             <button class="icon-btn" title="Commit" @click="doCommit()">✓</button>
@@ -58,9 +58,6 @@
               </div>
             </div>
           </div>
-          <transition name="fade">
-            <div v-if="notice" class="notice" :class="notice.type">{{ notice.text }}</div>
-          </transition>
         </div>
 
         <div class="groups">
@@ -187,7 +184,7 @@
       <!-- Explorer placeholder sidebar -->
       <aside v-else-if="activity === 'explorer'" class="sidebar" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
-          <div class="scm-title"><span class="scm-name">EXPLORER</span></div>
+          <div class="scm-title"><span class="scm-name">Explorer</span></div>
         </div>
         <div class="sidebar-empty">Nothing to show yet.</div>
       </aside>
@@ -195,7 +192,7 @@
       <!-- Search sidebar (VSCode Search view) -->
       <aside v-else-if="activity === 'search'" class="sidebar search-view" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
-          <div class="scm-title"><span class="scm-name">SEARCH</span></div>
+          <div class="scm-title"><span class="scm-name">Search</span></div>
           <div class="scm-actions">
             <button class="icon-btn" title="Refresh" @click="runSearch()"><span class="codicon codicon-refresh" aria-hidden="true"></span></button>
             <button class="icon-btn" title="Clear Search Results" @click="clearSearchResults()"><span class="codicon codicon-clear-all" aria-hidden="true"></span></button>
@@ -234,13 +231,13 @@
               <span class="sr-folder-name">{{ row.name }}</span>
               <span class="sr-count">{{ row.count }}</span>
             </div>
-            <div v-else-if="row.type === 'file'" class="sr-file" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleSearchFile(row.file.path)">
+            <div v-else-if="row.type === 'file'" class="sr-file" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleSearchFile(row.file.path)" @mousemove="searchFocusPath = row.file.path">
               <span class="sr-chevron">{{ searchCollapsed[row.file.path] ? '▸' : '▾' }}</span>
               <span class="sr-file-name">{{ baseName(row.file.path) }}</span>
               <span class="sr-file-dir">{{ dirName(row.file.path) }}</span>
               <span class="sr-count">{{ row.file.matches.length }}</span>
             </div>
-            <div v-else class="sr-match" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="openSearchResult(row.file.path, row.match.line)">
+            <div v-else class="sr-match" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="openSearchResult(row.file.path, row.match.line)" @mousemove="searchFocusPath = row.file.path">
               <span class="sr-line">{{ row.match.line }}</span>
               <span class="sr-text"><template v-for="(p, j) in highlightParts(row.match.text)" :key="j"><mark v-if="p.hit">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
             </div>
@@ -316,6 +313,7 @@
         </div>
         <template v-else>
           <div class="diff-tabs">
+            <div class="tabs-strip">
             <div v-for="tab in editorTabs" :key="tab.kind + ':' + tab.path"
                  class="tab-side" :class="{ active: tabActive(tab), dirty: tabActive(tab) && isDirty }"
                  @click="activateTab(tab)">
@@ -325,6 +323,7 @@
               <span v-if="tabActive(tab) && isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
               <span v-if="tabActive(tab) && selectedDeleted" class="tab-deleted">(Deleted)</span>
               <button class="tab-close" title="Close (Ctrl+Alt+W)" @click.stop="closeTab(tab)">×</button>
+            </div>
             </div>
             <div v-if="!isPlainFile" class="diff-toolbar">
               <button class="tb-btn" title="Open File" @click="openFile()">
@@ -389,7 +388,7 @@
                 <template v-for="(item, i) in viewRows">
                   <tr v-if="item.type === 'row'" :key="'l' + i" :class="'row-' + item.row.kind">
                     <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
-                    <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]">{{ item.row.left ? item.row.left.text : '' }}</td>
+                    <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
                     <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === activeBlockGIdx }">
                       <div v-if="isBlockStart(i) && item.gIdx === activeBlockGIdx" class="blk-actions"
                            :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
@@ -446,7 +445,7 @@
                         @mousedown="clearRightSelection()"
                         @click="onRightCursor(item)"
                         @keyup="onRightCursor(item)"
-                        @input="onRightInput(item, $event)">{{ item.row.right ? item.row.right.text : '' }}</td>
+                        @input="onRightInput(item, $event)"><template v-if="intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.right ? item.row.right.text : '' }}</template></td>
                   </tr>
                   <tr v-else :key="'rf' + i" class="row-fold"
                       :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
@@ -529,6 +528,33 @@
         <span class="sb-item" title="Select Language Mode">{{ fileLanguage }}</span>
       </div>
     </div>
+
+    <!-- Ctrl+P quick open (VSCode quick pick) -->
+    <div v-if="quickOpen" class="quick-open-backdrop" @click="closeQuickOpen()">
+      <div class="quick-open" @click.stop>
+        <div class="quick-open-field">
+          <input class="quick-open-input" v-model="quickQuery" spellcheck="false"
+                 placeholder="Search files by name (append : to go to line or @ to go to symbol), or paste a link"
+                 @input="quickIndex = 0" @keydown="onQuickKeydown" />
+        </div>
+        <div class="quick-open-list">
+          <div v-for="(row, i) in quickRows" :key="row" class="quick-open-item"
+               :class="{ active: i === quickIndex }" @mousemove="quickIndex = i" @click="pickQuick(row)">
+            <span class="codicon codicon-file qo-icon" aria-hidden="true"></span>
+            <span class="qo-name">{{ quickBase(row) }}</span>
+            <span class="qo-dir">{{ quickDir(row) }}</span>
+          </div>
+          <div v-if="!quickRows.length" class="quick-open-empty">
+            {{ quickLoading ? 'Loading…' : 'No matching files' }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Global notification toast (visible from every sidebar/view). -->
+    <transition name="fade">
+      <div v-if="notice" class="notice global-notice" :class="notice.type">{{ notice.text }}</div>
+    </transition>
   </div>
 </template>
 
@@ -553,6 +579,12 @@ const self = new Vue({
 			stagedOpen: true,
 			changesOpen: true,
 			commitMessage: '',
+			// Ctrl+P quick open
+			quickOpen: false,
+			quickQuery: '',
+			quickFiles: [],
+			quickIndex: 0,
+			quickLoading: false,
 			notice: null,       // { text, type: 'ok'|'err' }
 			menuOpen: false,    // commit "More Actions" dropdown
 			expandedFolds: {},  // fold-key -> true for unfolded unchanged regions
@@ -596,6 +628,7 @@ const self = new Vue({
 				searchQuery: '',
 				searchLoading: false,
 				searchResults: null,      // { files:[{path,matches:[{line,text}]}], total, fileCount }
+				searchFocusPath: '',      // result row under the pointer, for Shift+Alt+C copy path
 				searchViewAsTree: false,
 				searchCollapsed: {},      // file/folder path -> true when collapsed
 				searchEditorOpen: false,
@@ -775,7 +808,40 @@ const self = new Vue({
 			};
 			return map[ext] || 'Plain Text';
 		},
-		/* Flattened rows for the Search view: flat file groups, or a nested folder
+		/* Filtered file list for Ctrl+P quick open (VSCode "Go to File").
+		   Ranking: basename prefix > basename substring > full-path substring
+		   > fuzzy subsequence. Empty query lists every file, path-sorted. */
+			quickRows() {
+				const files = this.quickFiles;
+				const q = String(this.quickQuery || '').trim().toLowerCase();
+				if (!q) return files.slice(0, 100);
+				const score = (p) => {
+					const lower = p.toLowerCase();
+					const base = lower.slice(lower.lastIndexOf('/') + 1);
+					if (base.startsWith(q)) return 0;
+					if (base.includes(q)) return 1;
+					if (lower.includes(q)) return 2;
+					// An absolute path pasted from the OS (e.g.
+					// /home/user/repo/Lemma/.../Lt.lean) ends with the repo-relative
+					// path, so match the suffix instead of requiring substring.
+					if (q.endsWith(lower)) return 2;
+					// subsequence match ("vsc" → "vue/vscode.vue")
+					let i = 0;
+					for (const ch of lower) {
+						if (ch === q[i]) i++;
+						if (i === q.length) break;
+					}
+					return i === q.length ? 3 : -1;
+				};
+				const scored = [];
+				for (const p of files) {
+					const s = score(p);
+					if (s >= 0) scored.push({ p, s, len: p.length });
+				}
+				scored.sort((a, b) => (a.s - b.s) || (a.len - b.len) || a.p.localeCompare(b.p));
+				return scored.slice(0, 100).map((x) => x.p);
+			},
+			/* Flattened rows for the Search view: flat file groups, or a nested folder
 			   tree, with each file's matches expanded unless collapsed. */
 			searchRows() {
 				const res = this.searchResults;
@@ -840,6 +906,7 @@ const self = new Vue({
 		/* UI state persisted to .vscode/frontend.json (gitignored). */
 		persistentSettings() {
 			return {
+				activity: this.activity,
 				panelOpen: this.panelOpen,
 				panelHeight: this.panelHeight,
 				panelMaximized: this.panelMaximized,
@@ -1014,6 +1081,7 @@ const self = new Vue({
 			this.diffLoading = true;
 			this.expandedFolds = {};
 			this.edits = {}; // discard unsaved in-DOM edits; fresh diff from disk
+			this._intraCache = {}; // word-level diff segments per modified row
 			this.activeBlockGIdx = null;
 			this.pathMenuIdx = null;
 			this.cursorLine = 1;
@@ -1206,7 +1274,7 @@ const self = new Vue({
 			e.preventDefault();
 		},
 		async loadSettings() {
-			const keys = ['panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory'];
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
@@ -1733,6 +1801,120 @@ const self = new Vue({
 			await this.afterMutation();
 		},
 
+		/* ---- Ctrl+P quick open (VSCode "Go to File") ---- */
+		async openQuickOpen() {
+			this.quickOpen = true;
+			this.quickQuery = '';
+			this.quickIndex = 0;
+			this.$nextTick(() => {
+				const input = this.$el.querySelector('.quick-open-input');
+				if (input) input.focus();
+			});
+			if (!this.quickFiles.length) await this.loadQuickFiles();
+		},
+		closeQuickOpen() {
+			this.quickOpen = false;
+			this.quickQuery = '';
+			this.quickIndex = 0;
+		},
+		async loadQuickFiles() {
+			this.quickLoading = true;
+			try {
+				const { data } = await axios.get('api/files.json');
+				if (data && data.ok && Array.isArray(data.files)) this.quickFiles = data.files;
+			} catch (e) {
+				/* leave empty; the overlay shows "No matching files" */
+			} finally {
+				this.quickLoading = false;
+			}
+		},
+		onQuickKeydown(e) {
+			const n = this.quickRows.length;
+			if (e.key === 'ArrowDown') {
+				e.preventDefault();
+				if (n) this.quickIndex = (this.quickIndex + 1) % n;
+				this.scrollQuickIntoView();
+			} else if (e.key === 'ArrowUp') {
+				e.preventDefault();
+				if (n) this.quickIndex = (this.quickIndex - 1 + n) % n;
+				this.scrollQuickIntoView();
+			} else if (e.key === 'Enter') {
+				e.preventDefault();
+				const p = this.quickRows[this.quickIndex] || this.quickRows[0];
+				if (p) this.pickQuick(p);
+			} else if (e.key === 'Escape') {
+				e.preventDefault();
+				this.closeQuickOpen();
+			}
+		},
+		scrollQuickIntoView() {
+			this.$nextTick(() => {
+				const el = this.$el.querySelector('.quick-open-item.active');
+				if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
+			});
+		},
+		pickQuick(p) {
+			if (!p) return;
+			this.closeQuickOpen();
+			this.openFileForEdit({ path: p });
+		},
+		quickBase(p) {
+			const s = String(p || '');
+			return s.slice(s.lastIndexOf('/') + 1);
+		},
+		quickDir(p) {
+			const s = String(p || '');
+			const i = s.lastIndexOf('/');
+			return i >= 0 ? s.slice(0, i) : '';
+		},
+
+		/* Word-level diff for a modified row pair: like VSCode, highlight only the
+		   replaced words inside the line instead of tinting the whole text. */
+		intraSegments(item, side) {
+			if (!item || !item.row || item.row.kind !== 'mod' || !item.row.left || !item.row.right) return null;
+			const key = item.gIdx + ':' + side;
+			if (!this._intraCache) this._intraCache = {};
+			if (this._intraCache[key] !== undefined) return this._intraCache[key];
+			const seg = this.wordDiff(item.row.left.text, item.row.right.text);
+			this._intraCache[key] = seg ? seg[side] : null;
+			return this._intraCache[key];
+		},
+		/* Token LCS → per-side [{ text, changed }] runs. */
+		wordDiff(a, b) {
+			const tok = (s) => String(s || '').match(/\s+|[A-Za-z0-9_]+|[^\sA-Za-z0-9_]/g) || [];
+			const A = tok(a);
+			const B = tok(b);
+			const n = A.length;
+			const m = B.length;
+			if (n * m > 250000) return null; // too large: fall back to the whole-line tint
+			const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+			for (let i = n - 1; i >= 0; i--) {
+				for (let j = m - 1; j >= 0; j--) {
+					dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+				}
+			}
+			const keepA = new Array(n).fill(false);
+			const keepB = new Array(m).fill(false);
+			let i = 0;
+			let j = 0;
+			while (i < n && j < m) {
+				if (A[i] === B[j]) { keepA[i++] = true; keepB[j++] = true; }
+				else if (dp[i + 1][j] >= dp[i][j + 1]) i++;
+				else j++;
+			}
+			const segs = (T, keep) => {
+				const out = [];
+				for (let k = 0; k < T.length; k++) {
+					const changed = !keep[k];
+					const last = out[out.length - 1];
+					if (last && last.changed === changed) last.text += T[k];
+					else out.push({ text: T[k], changed });
+				}
+				return out;
+			};
+			return { left: segs(A, keepA), right: segs(B, keepB) };
+		},
+
 		onDocClick(e) {
 			if (this.menuOpen && !e.target.closest('.commit-dropdown')) this.menuOpen = false;
 			if (this.pathMenuIdx != null && !e.target.closest('.diff-pathbar')) this.pathMenuIdx = null;
@@ -2070,6 +2252,7 @@ const self = new Vue({
 				this.searchResults = null;
 				this.searchError = '';
 				this.searchCollapsed = {};
+				this.searchFocusPath = '';
 				if (this.searchEditorOpen) this.searchEditorResults = null;
 			},
 			toggleSearchViewAsTree() {
@@ -2267,6 +2450,15 @@ const self = new Vue({
 					this.toggleSidebar();
 					return;
 				}
+				// Quick open (VSCode: Go to File, Ctrl+P). Intercepting Ctrl+P
+				// also suppresses the browser's print dialog.
+				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
+					&& (e.key === 'p' || e.key === 'P')) {
+					e.preventDefault();
+					if (this.quickOpen) this.closeQuickOpen();
+					else this.openQuickOpen();
+					return;
+				}
 				// When the xterm.js terminal owns focus, let every other keystroke
 				// reach the shell (Ctrl+C, arrows, Ctrl+S/XOFF, function keys…)
 				// instead of hijacking them for editor/view shortcuts.
@@ -2278,8 +2470,9 @@ const self = new Vue({
 					e.preventDefault();
 					return;
 				}
-				// Search view option toggles (VSCode keybindings).
-				if (this.activity === 'search' && e.altKey && !e.ctrlKey && !e.metaKey) {
+				// Search view option toggles (VSCode keybindings). Shift is excluded
+				// so Shift+Alt+C stays "Copy Path" instead of toggling Match Case.
+				if (this.activity === 'search' && e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
 					if (e.code === 'KeyC') { this.toggleSearchCase(); e.preventDefault(); return; }
 					if (e.code === 'KeyW') { this.toggleSearchWholeWord(); e.preventDefault(); return; }
 					if (e.code === 'KeyR') { this.toggleSearchRegex(); e.preventDefault(); return; }
@@ -2310,14 +2503,18 @@ const self = new Vue({
 			}
 			// VSCode "Copy Path of Active File" (Shift+Alt+C) while editing the
 			// right (Working Tree) comparison cell or a plain single-file editor:
-			// copy the absolute OS path.
+			// copy the absolute OS path. In the Search sidebar it copies the path
+			// of the result row under the pointer (or the active editor if none).
 			if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
 				const el = document.activeElement;
 				const inDiffCell = el && el.matches && el.matches('td.code.new[contenteditable="true"]');
 				const inPlain = !!(el && el.closest && el.closest('.plain-editor'));
-				if (inDiffCell || inPlain) {
+				const inSearch = this.activity === 'search';
+				const target = (inSearch && this.searchFocusPath)
+					|| ((inDiffCell || inPlain || inSearch) && this.selected ? this.selected.path : null);
+				if (target) {
 					e.preventDefault();
-					this.copyPathToClipboard();
+					this.copyPathToClipboard(target);
 					return;
 				}
 			}
@@ -2337,20 +2534,57 @@ const self = new Vue({
 			const el = document.activeElement;
 			if (el && el.matches && el.matches('td.code.new[contenteditable="true"]')) {
 				if (e.key === 'Escape' && this.textSel) { e.preventDefault(); this.clearRightSelection(); return; }
+				// Ctrl+Home / Ctrl+End: jump to the very start / end of the document.
+				// Each row is its own contenteditable, so the browser default only
+				// moves inside the current cell; move focus to the first/last cell.
+				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
+					&& (e.key === 'Home' || e.key === 'End')) {
+					const cells = Array.from(document.querySelectorAll('td.code.new[contenteditable="true"]'));
+					if (cells.length) {
+						e.preventDefault();
+						this.clearRightSelection();
+						const toEnd = e.key === 'End';
+						const target = toEnd ? cells[cells.length - 1] : cells[0];
+						target.focus();
+						target.scrollIntoView({ block: 'nearest' });
+						requestAnimationFrame(() => {
+							this.setCaretOffset(target, toEnd ? target.textContent.length : 0);
+						});
+						return;
+					}
+				}
 				if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
 					e.preventDefault();
 					const dir = e.key === 'ArrowDown' ? 1 : -1;
 					if (e.shiftKey) this.extendRightSelection(el, dir);
 					else { this.clearRightSelection(); this.moveRowFocus(el, dir); }
+					return;
+				}
+				// ArrowRight at the end / ArrowLeft at the start of a line: each cell
+				// is its own contenteditable, so the browser can't cross into the
+				// adjacent row. Move the caret to the next/previous line's edge.
+				if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+					const off = this.getCaretOffset(el);
+					const len = el.textContent.length;
+					const atEdge = e.key === 'ArrowRight' ? off >= len : off <= 0;
+					if (atEdge) {
+						const dir = e.key === 'ArrowRight' ? 1 : -1;
+						const edge = e.key === 'ArrowRight' ? 'start' : 'end';
+						if (this.moveRowFocusEdge(el, dir, edge)) {
+							e.preventDefault();
+							this.clearRightSelection();
+						}
+					}
 				}
 			}
 		},
 		/* VSCode "Copy Path of Active File": absolute OS path of the open file. */
-		copyPathToClipboard() {
-			if (!this.selected) return;
+		copyPathToClipboard(pathOverride) {
+			const rel = pathOverride || (this.selected && this.selected.path);
+			if (!rel) return;
 			const root = this.status && this.status.root;
 			if (!root) return;
-			const abs = root.replace(/[\\/]+$/, '') + '/' + this.selected.path;
+			const abs = root.replace(/[\\/]+$/, '') + '/' + rel;
 			const done = () => this.showNotice('Copied: ' + abs, 'ok');
 			if (navigator.clipboard && navigator.clipboard.writeText) {
 				navigator.clipboard.writeText(abs).then(done).catch(() => this.copyTextFallback(abs, done));
@@ -2380,6 +2614,20 @@ const self = new Vue({
 			// Defer until after focus settles: focus() can reset the selection,
 			// so placing the caret on the next frame preserves the intended column.
 			requestAnimationFrame(() => this.setCaretOffset(target, col));
+		},
+		/* Horizontal line wrap: move to the neighbouring editable row and put the
+		   caret at its start ('start') or end ('end'). Returns false if no row. */
+		moveRowFocusEdge(currentEl, dir, edge) {
+			const cells = Array.from(document.querySelectorAll('td.code.new[contenteditable="true"]'));
+			const idx = cells.indexOf(currentEl);
+			if (idx < 0) return false;
+			const target = cells[idx + dir];
+			if (!target) return false;
+			target.focus();
+			requestAnimationFrame(() => {
+				this.setCaretOffset(target, edge === 'end' ? target.textContent.length : 0);
+			});
+			return true;
 		},
 		getCaretOffset(el) {
 			const sel = window.getSelection();
@@ -2470,7 +2718,7 @@ const {
 	isPlainFile, editorTabs, tabActive, activateTab, closeTab,
 	plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
-	searchQuery, searchLoading, searchResults, searchRows, searchViewAsTree, searchCollapsed,
+	searchQuery, searchLoading, searchResults, searchRows, searchViewAsTree, searchCollapsed, searchFocusPath,
 	searchCaseSensitive, searchWholeWord, searchRegex,
 	toggleSearchCase, toggleSearchWholeWord, toggleSearchRegex,
 	searchHistoryPrev, searchHistoryNext, onSearchInput,
@@ -2479,7 +2727,9 @@ const {
 	runSearch, clearSearchResults, toggleSearchViewAsTree, toggleSearchFile, toggleSearchFolder,
 	collapseAllSearch, openSearchEditor, closeSearchEditor, openSearchResult, highlightParts,
 	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity,
-	isInTextSel, clearRightSelection,
+	quickOpen, quickQuery, quickFiles, quickIndex, quickLoading, quickRows,
+	openQuickOpen, closeQuickOpen, onQuickKeydown, pickQuick, quickBase, quickDir,
+	isInTextSel, clearRightSelection, intraSegments,
 	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, termConnecting, togglePanel, newTerminal, clearTerminal, focusTerminalInput, welcomeListHidden,
 } = self.globals;
 </script>
@@ -2499,6 +2749,7 @@ const {
 .codicon-source-control::before { content: "\ea68"; }
 .codicon-search::before { content: "\ea6d"; }
 .codicon-files::before { content: "\eaf0"; }
+.codicon-file::before { content: "\ea7b"; }
 .codicon-add::before { content: "\ea60"; }
 .codicon-trash::before { content: "\ea81"; }
 .codicon-close::before { content: "\ea76"; }
@@ -2609,7 +2860,7 @@ const {
 }
 .search-open-editor { color: #3794ff; cursor: pointer; }
 .search-open-editor:hover { text-decoration: underline; }
-.search-results { flex: 1; min-height: 0; overflow: auto; padding-bottom: 8px; }
+.search-results { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 8px; }
 .search-error { padding: 4px 12px; color: #f48771; font-size: 12px; white-space: pre-wrap; }
 .sr-folder, .sr-file, .sr-match {
   display: flex; align-items: center; gap: 6px;
@@ -2676,55 +2927,34 @@ const {
 .git-body { display: flex; flex: 1; min-height: 0; }
 
 /* ---------- VSCode-style borderless scrollbars ----------
-   Match real VSCode (workbench.desktop.main.css): a transparent track and a
-   slider painted with background-clip:padding-box over a transparent border,
-   so it floats inset and never touches the edge (borderless). 14px gutter
-   with a 4px transparent border yields a ~6px slider. Colors are the dark
-   defaults of --vscode-scrollbarSlider.* (see --sb-* vars above). */
-.groups, .path-menu, .plain-code, .panel-body, .d2h-pane {
-  scrollbar-width: thin;
-  scrollbar-color: var(--sb-thumb) transparent;
+   Every scroll container on the page shares ONE style, matching real VSCode
+   (workbench.desktop.main.css): a transparent track and a slider painted with
+   background-clip:padding-box over a 4px transparent border, so it floats
+   inset and never touches the edge (borderless), with no arrow buttons at
+   either end. Colors are the dark defaults of --vscode-scrollbarSlider.*
+   (see --sb-* vars above). :deep() is used because some descendants (xterm.js)
+   are created at runtime and carry no scoped-style attribute. */
+/* Firefox only: setting scrollbar-width/color in Chrome makes it ignore all
+   ::-webkit-scrollbar-* rules and fall back to the OS scrollbar with arrow
+   buttons. Keep the standard properties for Firefox, webkit rules for Chrome. */
+@supports (-moz-appearance: none) {
+  :deep(*) {
+    scrollbar-width: thin;
+    scrollbar-color: var(--sb-thumb) transparent;
+  }
 }
-.groups::-webkit-scrollbar,
-.path-menu::-webkit-scrollbar,
-.plain-code::-webkit-scrollbar,
-.panel-body::-webkit-scrollbar,
-.d2h-pane::-webkit-scrollbar { width: 14px; height: 14px; }
-.groups::-webkit-scrollbar-track,
-.path-menu::-webkit-scrollbar-track,
-.plain-code::-webkit-scrollbar-track,
-.panel-body::-webkit-scrollbar-track,
-.d2h-pane::-webkit-scrollbar-track { background: transparent; }
-.groups::-webkit-scrollbar-thumb,
-.path-menu::-webkit-scrollbar-thumb,
-.plain-code::-webkit-scrollbar-thumb,
-.panel-body::-webkit-scrollbar-thumb,
-.d2h-pane::-webkit-scrollbar-thumb {
+:deep(*)::-webkit-scrollbar { width: 14px; height: 14px; }
+:deep(*)::-webkit-scrollbar-track { background: transparent; }
+:deep(*)::-webkit-scrollbar-thumb {
   background: var(--sb-thumb);
   background-clip: padding-box;
   border: 4px solid transparent;
   border-radius: 8px;
 }
-.groups:hover::-webkit-scrollbar-thumb,
-.path-menu:hover::-webkit-scrollbar-thumb,
-.plain-code:hover::-webkit-scrollbar-thumb,
-.panel-body:hover::-webkit-scrollbar-thumb,
-.d2h-pane:hover::-webkit-scrollbar-thumb { background: var(--sb-thumb-hover); background-clip: padding-box; }
-.groups::-webkit-scrollbar-thumb:active,
-.path-menu::-webkit-scrollbar-thumb:active,
-.plain-code::-webkit-scrollbar-thumb:active,
-.panel-body::-webkit-scrollbar-thumb:active,
-.d2h-pane::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-active); background-clip: padding-box; }
-.groups::-webkit-scrollbar-corner,
-.path-menu::-webkit-scrollbar-corner,
-.plain-code::-webkit-scrollbar-corner,
-.panel-body::-webkit-scrollbar-corner,
-.d2h-pane::-webkit-scrollbar-corner { background: transparent; }
-.groups::-webkit-scrollbar-button,
-.path-menu::-webkit-scrollbar-button,
-.plain-code::-webkit-scrollbar-button,
-.panel-body::-webkit-scrollbar-button,
-.d2h-pane::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+:deep(*)::-webkit-scrollbar-thumb:hover,
+:deep(*)::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-hover); background-clip: padding-box; }
+:deep(*)::-webkit-scrollbar-corner { background: transparent; }
+:deep(*)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
 /* left diff pane keeps no vertical bar (one shared vertical scrollbar on the right) */
 .d2h-pane.left::-webkit-scrollbar { width: 0; }
 
@@ -2937,6 +3167,15 @@ const {
 .notice { font-size: 12px; padding: 3px 6px; border-radius: 2px; }
 .notice.ok { background: rgba(155,185,85,0.15); color: #81b88b; }
 .notice.err { background: rgba(239,68,68,0.15); color: #f48771; }
+/* Global toast: bottom-right, above every view (copy path, save, … feedback). */
+.global-notice {
+  position: fixed; right: 16px; bottom: 30px; z-index: 3200;
+  padding: 7px 12px; border: 1px solid #454545; border-radius: 3px;
+  background: #252526; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  font-size: 12px;
+}
+.global-notice.ok { background: #252526; color: #89d185; border-color: #454545; }
+.global-notice.err { background: #252526; color: #f48771; border-color: #454545; }
 .fade-enter-active, .fade-leave-active { transition: opacity .2s; }
 .fade-enter-from, .fade-leave-to { opacity: 0; }
 
@@ -3097,6 +3336,17 @@ const {
   border-bottom: 1px solid #1e1e1e;
   height: 35px;
   flex-shrink: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+/* Tab strip: tabs keep their full width and never wrap; tabs that don't fit
+   are clipped (hidden) and reappear when other tabs are closed. */
+.tabs-strip {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
 }
 .tab-side {
   display: flex;
@@ -3108,11 +3358,13 @@ const {
   background: #252526;
   cursor: pointer;
   border-right: 1px solid #1e1e1e;
-  min-width: 0;
+  flex: 0 0 auto;
+  max-width: 240px;
+  overflow: hidden;
 }
 .tab-side.active { background: #1e1e1e; }
 .tab-icon { width: 14px; height: 14px; flex: none; color: #c5c5c5; }
-.tab-name { color: #e0e0e0; font-size: 13px; }
+.tab-name { color: #e0e0e0; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
 .tab-name.deleted { color: #f48771; }
 .tab-name.preview { font-style: italic; }
 .tab-deleted { color: #f48771; font-size: 11px; }
@@ -3167,7 +3419,7 @@ const {
 }
 .tab-close:hover { background: #4a4a4a; color: #fff; }
 /* diff editor toolbar (top-right), VSCode-style icon buttons */
-.diff-toolbar { margin-left: auto; display: flex; align-items: center; gap: 2px; padding: 0 8px 0 10px; }
+.diff-toolbar { margin-left: auto; display: flex; align-items: center; gap: 2px; padding: 0 8px 0 10px; flex: none; }
 .tb-btn {
   display: inline-flex;
   align-items: center;
@@ -3340,6 +3592,9 @@ tr.row-mod td.code.old { background: rgba(239,68,68,0.12); box-shadow: inset 2px
 tr.row-mod td.code.new { background: rgba(155,185,85,0.12); box-shadow: inset 2px 0 0 #89b153; }
 tr.row-mod td.ln.old { background: rgba(239,68,68,0.12); }
 tr.row-mod td.ln.new { background: rgba(155,185,85,0.12); }
+/* Intra-line (word) diff: brighter tint on the replaced words only. */
+td.code .intra-del { background: rgba(239, 68, 68, 0.42); }
+td.code .intra-add { background: rgba(78, 160, 82, 0.45); }
 tr.row-context td.code { background: #1e1e1e; }
 
 /* collapsed unchanged regions (VSCode-style "N hidden lines" fold) */
@@ -3528,5 +3783,77 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
   color: #cccccc;
   font: inherit;
   caret-color: #aeafad;
+}
+
+/* Ctrl+P quick open — VSCode-style dropdown anchored near the top. */
+.quick-open-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  background: rgba(0, 0, 0, 0.18);
+}
+.quick-open {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  max-width: calc(100vw - 40px);
+  display: flex;
+  flex-direction: column;
+  background: #252526;
+  border: 1px solid #454545;
+  border-radius: 5px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+.quick-open-field {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-bottom: 1px solid #454545;
+  background: #252526;
+}
+.quick-open-input {
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 0 4px;
+  background: #3c3c3c;
+  border: 1px solid #3c3c3c;
+  border-radius: 2px;
+  outline: none;
+  color: #cccccc;
+  font: 13px/24px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.quick-open-input:focus { border-color: #007fd4; }
+.quick-open-input::placeholder { color: #8b8b8b; }
+.quick-open-list {
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 4px 0;
+}
+.quick-open-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 10px;
+  cursor: pointer;
+  color: #cccccc;
+  font: 13px/22px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.quick-open-item.active { background: #04395e; color: #ffffff; }
+.qo-icon { flex-shrink: 0; font-size: 16px; color: #c5c5c5; }
+.quick-open-item.active .qo-icon { color: #ffffff; }
+.qo-name { flex-shrink: 0; }
+.qo-dir { color: #8b8b8b; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+.quick-open-item.active .qo-dir { color: #c8d9ea; }
+.quick-open-empty {
+  padding: 8px 12px;
+  color: #8b8b8b;
+  font: 13px/18px -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 </style>

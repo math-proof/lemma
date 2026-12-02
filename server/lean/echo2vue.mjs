@@ -11,7 +11,7 @@ import { REPO_ROOT } from './modulePath.mjs';
 import { leanEchoPath } from './fetchLemmaMysql.mjs';
 import { Lean, LeanModule, LeanTactic, LeanToken } from '../../server/parser/lean.mjs';
 import { assertEchoSourceLines, traceEchoSource, withEchoAxiomsAttr } from './assert.mjs';
-import { completeAxiomMessage, extractBareAxiomReports, splitAxiomReports } from './lint/axiomRules.mjs';
+import { completeAxiomMessage, extractBareAxiomReports, splitAxiomReports } from './axiomRules.mjs';
 
 const execAsync = promisify(exec);
 

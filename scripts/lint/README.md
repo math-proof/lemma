@@ -1,4 +1,4 @@
-# Lemma linter (`server/lean/lint/`)
+# Lemma linter (`scripts/lint/`)
 
 The mechanically checkable style rules of `AGENTS.md`, reported as **warnings** (never errors) by the compiler:
 

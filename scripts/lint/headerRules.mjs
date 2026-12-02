@@ -3,11 +3,15 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { splitTop } from './scan.mjs';
+import { findTop, splitTop } from './scan.mjs';
+
+function localOpenBoundary(text) {
+    return findTop(text, (s, i) => /\s/.test(s[i - 1] ?? '') && /^in(?:\s|$)/.test(s.slice(i)));
+}
 
 /**
  * Top-level `import` / `open` / `namespace` commands of a Lean file.
- * `opened`: names opened by a plain / selective / `in` open or a `namespace` (for `open-section`);
+ * `opened`: names opened by a plain / selective open or a `namespace` (for `open-section`);
  * `plainOpens`: every plain `open … X …` entry ({ name, line, selective, scoped, local }) for `open-duplicate`.
  */
 export function scanImportsAndOpens(P) {
@@ -37,7 +41,7 @@ export function scanImportsAndOpens(P) {
         const line0 = i;
         // an `open` command may continue on indented lines
         let text = line.replace(/^open\b/, '');
-        while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) text += ` ${lines[++i]}`;
+        while (localOpenBoundary(text) < 0 && i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) text += ` ${lines[++i]}`;
         text = text.trim();
         let target = opened;
         const sc = /^scoped\b/.exec(text);
@@ -45,7 +49,9 @@ export function scanImportsAndOpens(P) {
             target = scoped;
             text = text.slice(sc[0].length);
         }
-        const isIn = /\bin\s*$/.test(text);
+        const boundary = localOpenBoundary(text);
+        const isIn = boundary >= 0;
+        if (isIn) text = text.slice(0, boundary);
         // entries in order, noting a selective `X (a b)` / `hiding` / `renaming` tail
         const tail = /\b(hiding|renaming)\b/.exec(text);
         const head = tail ? text.slice(0, tail.index) : text;
@@ -59,7 +65,7 @@ export function scanImportsAndOpens(P) {
             .replace(/\([^()]*\)/g, ' ') // `open X (a b)`: X is opened (selected names only)
             .replace(/\b(hiding|renaming)\b.*$/, ' ') // `open X hiding a` / `open X renaming a → b`
             .replace(/\bin\s*$/, ' '); // `open X in` (applies to the next command — the lemma here)
-        for (const name of text.split(/\s+/)) if (name) target.add(name);
+        if (!isIn) for (const name of text.split(/\s+/)) if (name) target.add(name);
     }
     return { imports, opened, scoped, namespaces, openEntries };
 }
@@ -234,11 +240,13 @@ export function openMerge(ctx) {
         if (!/^open\b/.test(line)) continue;
         const start = i;
         let text = line.replace(/^open\b/, '');
-        while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) text += ` ${lines[++i]}`;
+        while (localOpenBoundary(text) < 0 && i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) text += ` ${lines[++i]}`;
         text = text.trim();
         const sc = /^scoped\b/.exec(text);
         if (sc) text = text.slice(sc[0].length).trim();
-        const isIn = /\bin\s*$/.test(text);
+        const boundary = localOpenBoundary(text);
+        const isIn = boundary >= 0;
+        if (isIn) text = text.slice(0, boundary);
         const tail = /\b(hiding|renaming)\b/.exec(text);
         const head = tail ? text.slice(0, tail.index) : text;
         const body = head.replace(/\bin\s*$/, ' ');
@@ -350,7 +358,7 @@ export function openPrefix(ctx) {
     // sections brought into scope by a plain (non-selective, non-scoped) `open` or by `namespace`
     const isOpened = (s) => {
         if (namespaces.has(s)) return true;
-        return openEntries.some((e) => e.name === s && !e.scoped && !e.selective);
+        return openEntries.some((e) => e.name === s && !e.scoped && !e.selective && !e.local);
     };
     const warnSecs = [...ctx.sections].filter(isOpened);
     if (!warnSecs.length) return;
@@ -590,7 +598,7 @@ export function openHiding(ctx) {
         if (!/^open\b/.test(line)) continue;
         let textOpen = line.replace(/^open\b/, '');
         const start = i;
-        while (i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) textOpen += ' ' + lines[++i];
+        while (localOpenBoundary(text) < 0 && i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) textOpen += ' ' + lines[++i];
         textOpen = textOpen.trim();
         const kind = /\b(hiding|renaming)\b/.exec(textOpen);
         if (!kind) continue;
