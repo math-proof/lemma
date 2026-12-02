@@ -106,12 +106,30 @@ function isArrow(node) {
   return cls(ungroup(node)) === "Lean_rightarrow";
 }
 
+/** Unicode type heads must never reach a path component: they normalize to the
+ *  ASCII class name. `ℂ` and `ℝ*` are listed too because the parser hands them
+ *  to `tokenClassName` as bare tokens (`(s : ℂ)`, `(x : ℝ*)`). */
+const UNICODE_TYPE_ALIASES = {
+  "ℕ": "Nat",
+  "ℤ": "Int",
+  "ℝ": "Real",
+  "ℚ": "Rat",
+  "ℂ": "Complex",
+  "ℝ*": "Hyperreal",
+};
+
 function tokenClassName(text) {
   if (!text) return "";
   if (text === "Prop") return "Prop";
   if (/^(Type|Sort)\*?$/.test(text)) return "Type";
   if (isTypeVariable(text)) return "Type";
-  return text;
+  return UNICODE_TYPE_ALIASES[text] ?? text;
+}
+
+/** `ℝ*` also appears embedded in a compound fingerprint token (`Functionℝ*`),
+ *  which the bare-token map above cannot match, so rewrite it there as well. */
+function normalizeFingerprintToken(token) {
+  return String(token).replace(/ℝ\*/g, "Hyperreal");
 }
 
 /**
@@ -123,12 +141,12 @@ function fingerprintToken(node) {
   const json = node.toJSON();
   try {
     const token = json2pathPatterns(json)[0]?.token;
-    if (token) return token;
+    if (token) return normalizeFingerprintToken(token);
   } catch {
     // A degenerate curried arrow yields an invalid validation regex (`(_|*_)`);
     // fall back to the raw suggestion, which is still the fingerprint token.
   }
-  return dag2suggession(json2dag(json));
+  return normalizeFingerprintToken(dag2suggession(json2dag(json)));
 }
 
 /**

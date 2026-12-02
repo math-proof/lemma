@@ -12,7 +12,7 @@ public import Def.FunctionFin.Type.Type
 public import Def.FunctionFin.FunctionFin.FunctionFin.Function_Function
 public import Def.FunctionFin.FunctionFin.Function
 public import Def.FunctionFin.FunctionFinAdd_1.Type
-public import Def.FunctionFin.FunctionFin.Nat
+public import Def.Function.FunctionFin.FunctionFinAdd.Nat
 public import Def.FunctionFin.FunctionFin
 
 public import Def.Vector.Vector.Slice.Nat

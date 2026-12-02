@@ -65,7 +65,12 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory } from './vscode.mjs';
+import wsPkg from 'ws';
+// ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
+// `.WebSocketServer`. Support both so the named import works across versions.
+const WebSocketServer = wsPkg.WebSocketServer || wsPkg.Server;
+import { attachTerminalPty } from './terminalPty.mjs';
 
 const VIEWS = path.join(REPO_ROOT, 'server', 'views');
 
@@ -413,6 +418,45 @@ app.get('/:userSegment/api/dir-list.json', ensureProjectUser, async (req, res) =
     res.json(await listDirFiles(String(req.query.dir ?? '')));
   } catch (e) {
     console.error('[dir list]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/* ---- Web UI settings (.vscode/frontend.json, gitignored) ---- */
+app.get('/:userSegment/api/settings.json', ensureProjectUser, async (_req, res) => {
+  res.json(await getVscodeSettings());
+});
+app.post('/:userSegment/api/settings', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await saveVscodeSettings(req.body));
+  } catch (e) {
+    console.error('[settings]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/* ---- Web UI terminal history (.vscode/terminal-history.json, gitignored) ---- */
+app.get('/:userSegment/api/terminal/history.json', ensureProjectUser, async (_req, res) => {
+  res.json(await getTerminalHistory());
+});
+app.post('/:userSegment/api/terminal/history', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await saveTerminalHistory(req.body?.history));
+  } catch (e) {
+    console.error('[terminal-history]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/* ---- Integrated terminal (bottom panel, Ctrl+J) ---- */
+app.get('/:userSegment/api/terminal/info.json', ensureProjectUser, (_req, res) => {
+  res.json(getTerminalInfo());
+});
+app.post('/:userSegment/api/terminal/exec', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await runTerminalCommand(req.body?.sid, req.body?.cmd));
+  } catch (e) {
+    console.error('[terminal]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
@@ -1478,7 +1522,7 @@ app.get('/', (req, res) => {
   res.redirect(302, `/${PROJECT_USER}/${q}`);
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   const origin =
     PORT === 80 ? 'http://127.0.0.1' : `http://127.0.0.1:${PORT}`;
   console.log(`Lemma server  ${origin}/${PROJECT_USER}/`);
@@ -1491,3 +1535,18 @@ app.listen(PORT, '0.0.0.0', () => {
     console.warn('[repo-stats warm]', e?.message || e)
   );
 });
+
+/* ---- Integrated terminal: real PTY streamed over WebSocket ----
+   One connection == one persistent interactive shell running inside a PTY
+   (see server/terminalPty.mjs). Lets ncurses apps like `htop` render live. */
+const termWss = new WebSocketServer({ noServer: true });
+server.on('upgrade', (req, socket, head) => {
+  let pathname = '/';
+  try { pathname = new URL(req.url, 'http://localhost').pathname; } catch { /* malformed */ }
+  // Match /:userSegment/api/terminal/ws (same prefix as the HTTP terminal routes).
+  const parts = pathname.split('/').filter(Boolean);
+  const isTerminal = parts.length === 4 && parts[1] === 'api' && parts[2] === 'terminal' && parts[3] === 'ws';
+  if (!isTerminal || parts[0] !== PROJECT_USER) { socket.destroy(); return; }
+  termWss.handleUpgrade(req, socket, head, (ws) => termWss.emit('connection', ws, req));
+});
+termWss.on('connection', (ws, req) => attachTerminalPty(ws, req));

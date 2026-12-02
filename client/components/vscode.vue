@@ -16,7 +16,7 @@
       </div>
 
       <!-- Source Control sidebar -->
-      <aside class="sidebar" v-if="activity === 'scm'">
+      <aside class="sidebar" v-if="activity === 'scm'" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
           <div class="scm-title"><span class="scm-name">SOURCE CONTROL</span></div>
           <div class="scm-actions">
@@ -67,7 +67,7 @@
           <!-- STAGED CHANGES -->
           <div v-if="status.staged.length" class="group">
             <div class="group-title" @click="stagedOpen = !stagedOpen">
-              <span class="caret">{{ stagedOpen ? '⌄' : '›' }}</span>
+              <span class="caret" :class="{ collapsed: !stagedOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
               <span class="gt-label">Staged Changes</span>
               <div class="group-actions" @click.stop>
                 <button class="icon-btn" title="Unstage All Changes" @click="unstageAll()">−</button>
@@ -99,7 +99,7 @@
                   <div v-if="row.kind === 'folder'" class="tree-folder"
                        :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
                        @click="toggleFolder(row.path)">
-                    <span class="caret">{{ isFolderOpen(row.path) ? '⌄' : '›' }}</span>
+                    <span class="caret" :class="{ collapsed: !isFolderOpen(row.path) }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                     <span class="folder-name">{{ row.name }}</span>
                   </div>
                   <div v-else class="file-item" :class="{ active: isSelected(row.file.path, true) }"
@@ -124,7 +124,7 @@
           <!-- CHANGES -->
           <div class="group">
             <div class="group-title" @click="changesOpen = !changesOpen">
-              <span class="caret">{{ changesOpen ? '⌄' : '›' }}</span>
+              <span class="caret" :class="{ collapsed: !changesOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
               <span class="gt-label">Changes</span>
               <div class="group-actions" @click.stop>
                 <button class="icon-btn" title="Stage All Changes" @click="stageAll()">＋</button>
@@ -159,7 +159,7 @@
                   <div v-if="row.kind === 'folder'" class="tree-folder"
                        :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
                        @click="toggleFolder(row.path)">
-                    <span class="caret">{{ isFolderOpen(row.path) ? '⌄' : '›' }}</span>
+                    <span class="caret" :class="{ collapsed: !isFolderOpen(row.path) }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                     <span class="folder-name">{{ row.name }}</span>
                   </div>
                   <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
@@ -185,20 +185,23 @@
       </aside>
 
       <!-- Explorer / Search placeholder sidebars -->
-      <aside v-else-if="activity === 'explorer' || activity === 'search'" class="sidebar">
+      <aside v-else-if="activity === 'explorer' || activity === 'search'" class="sidebar" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
           <div class="scm-title"><span class="scm-name">{{ activity === 'explorer' ? 'EXPLORER' : 'SEARCH' }}</span></div>
         </div>
         <div class="sidebar-empty">Nothing to show yet.</div>
       </aside>
 
+      <!-- vertical sash: drag to resize the sidebar (Source Control) -->
+      <div class="sidebar-sash" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
+
       <!-- editor / diff area -->
-      <main class="main">
+      <main class="main" :class="{ 'panel-maximized': panelOpen && panelMaximized }">
         <div v-if="!selected" class="welcome">
           <svg class="welcome-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/>
           </svg>
-          <div class="welcome-list">
+          <div class="welcome-list" :class="{ hidden: welcomeListHidden }">
             <button class="welcome-item" @click="setActivity('explorer')">
               <span class="wi-icon">
                 <span class="codicon codicon-files" aria-hidden="true"></span>
@@ -227,6 +230,7 @@
             <div class="tab-side" :class="{ dirty: isDirty }">
               <svg class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
               <span class="tab-name" :class="{ deleted: selectedDeleted, unmodified: !isDirty }">{{ baseName(selected.path) }}<template v-if="!isPlainFile"> {{ selected.staged ? '(Index)' : '(Working Tree)' }}</template></span>
+              <span v-if="selected.staged" class="tab-lock codicon codicon-lock" title="Read Only (staged)" aria-hidden="true"></span>
               <span v-if="isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
               <span v-if="selectedDeleted" class="tab-deleted">(Deleted)</span>
               <button class="tab-close" title="Close (Ctrl+F4)" @click="closeFile()">×</button>
@@ -341,12 +345,13 @@
                 <template v-for="(item, i) in viewRows">
                   <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
                     <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
-                    <td class="code new" :class="[item.row.kind, { empty: !item.row.right }]"
+                    <td class="code new" :class="[item.row.kind, { empty: !item.row.right, 'text-sel': isInTextSel(item.gIdx) }]"
                         :contenteditable="canEditRight && !!item.row.right"
                         :data-row-idx="item.gIdx"
                         spellcheck="false"
                         @focus="onRightFocus(item)"
                         @blur="onRightBlur()"
+                        @mousedown="clearRightSelection()"
                         @click="onRightCursor(item)"
                         @keyup="onRightCursor(item)"
                         @input="onRightInput(item, $event)">{{ item.row.right ? item.row.right.text : '' }}</td>
@@ -374,6 +379,26 @@
             </div>
           </div>
         </template>
+
+        <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`) -->
+        <div v-if="panelOpen" class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
+        <div v-if="panelOpen" class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
+          <div class="panel-header">
+            <div class="panel-tabs">
+              <div class="panel-tab active" title="Terminal (Ctrl+`)">Terminal</div>
+            </div>
+            <div class="panel-actions">
+              <button class="panel-act" title="New Terminal (Ctrl+Shift+`)" @click="newTerminal"><span class="codicon codicon-add" aria-hidden="true"></span></button>
+              <button class="panel-act" title="Kill Terminal" @click="clearTerminal"><span class="codicon codicon-trash" aria-hidden="true"></span></button>
+              <button class="panel-act" :title="panelMaximized ? 'Restore Panel Size' : 'Maximize Panel Size'" @click="togglePanelMaximized"><span class="codicon" :class="panelMaximized ? 'codicon-screen-normal' : 'codicon-screen-full'" aria-hidden="true"></span></button>
+              <button class="panel-act" title="Close Panel (Ctrl+J)" @click="togglePanel"><span class="codicon codicon-close" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div class="panel-body" @click="focusTerminalInput">
+            <div class="xterm-host"></div>
+            <div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
+          </div>
+        </div>
       </main>
     </div>
 
@@ -395,7 +420,7 @@
           {{ status.behind }}↓ {{ status.ahead }}↑
         </span>
       </div>
-      <div class="sb-right">
+      <div class="sb-right" v-if="selected">
         <span class="sb-item sb-blame" :title="blameTooltip">
           <svg class="sb-blame-icon" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
             <circle cx="8" cy="8" r="2.9"/><path d="M8 1.4v3.7M8 10.9v3.7"/>
@@ -415,6 +440,9 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import { Terminal } from '@xterm/xterm';
+import { FitAddon } from 'xterm-addon-fit';
+import '@xterm/xterm/css/xterm.css';
 
 console.log('import vscode.vue');
 
@@ -452,6 +480,20 @@ const self = new Vue({
 				cursorCol: 1,
 				blame: {},             // per-line blame: { [lineNo]: { author, time, summary } }
 				pinnedPath: null,      // breadcrumb-picked file (may have no git changes)
+				// Bottom panel (integrated terminal, Ctrl+J)
+				panelOpen: false,
+				panelHeight: 220,
+				panelResizing: false,
+				panelMaximized: false,
+				sidebarWidth: 320,
+				sidebarResizing: false,
+				textSel: null,          // cross-row selection in the editable diff pane: { anchor, focus } gIdx
+				welcomeListHidden: false, // hide the welcome hint list when it would be clipped
+				settingsLoaded: false,  // true once api/settings.json has been applied
+				settingsTimer: null,
+				termConnecting: false,
+				// Real PTY terminal (xterm.js). Instances live on non-reactive
+				// instance props: this._xterm, this._fit, this._ws.
 		};
 	},
 
@@ -579,12 +621,15 @@ const self = new Vue({
 				jsx: 'JavaScript', ts: 'TypeScript', tsx: 'TypeScript', json: 'JSON',
 				css: 'CSS', scss: 'SCSS', html: 'HTML', md: 'Markdown',
 				py: 'Python', sh: 'Shell Script', yml: 'YAML', yaml: 'YAML', sql: 'SQL',
+				lean: 'lean',
 			};
 			return map[ext] || 'Plain Text';
 		},
 		plainLineCount() {
 			return (this.plainText || '').split('\n').length;
 		},
+		/* The terminal prompt now comes from the real shell (xterm.js PTY),
+		   which renders ~/.bashrc's colored PS1 (green user@host, blue cwd). */
 		/* True when any right-pane cell has been edited since the last load/save,
 		   i.e. an entry in `edits` differs from the row's original right text. */
 		isDirty() {
@@ -600,10 +645,42 @@ const self = new Vue({
 		/* Flattened folder-tree rows for the sidebar file list (only non-empty
 		   when viewAsTree is on). Empty array keeps the flat list rendered. */
 		stagedTreeRows() {
-			return this.viewAsTree ? this.flattenTree(this.buildTree(this.status.staged), 0) : [];
+			return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.staged)), 0) : [];
 		},
 		changesTreeRows() {
-			return this.viewAsTree ? this.flattenTree(this.buildTree(this.status.changes), 0) : [];
+			return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.changes)), 0) : [];
+		},
+		/* UI state persisted to .vscode/frontend.json (gitignored). */
+		persistentSettings() {
+			return {
+				panelOpen: this.panelOpen,
+				panelHeight: this.panelHeight,
+				panelMaximized: this.panelMaximized,
+				sidebarWidth: this.sidebarWidth,
+				viewAsTree: this.viewAsTree,
+				showWhitespace: this.showWhitespace,
+				foldsCollapsed: this.foldsCollapsed,
+				stagedOpen: this.stagedOpen,
+				changesOpen: this.changesOpen,
+				leftPanePct: this.leftPanePct,
+			};
+		},
+	},
+
+	watch: {
+		/* Re-check whether the welcome hint list fits after a file is closed and
+		   the welcome page becomes visible again. */
+		selected() { this.$nextTick(() => { this.setupWelcomeObserver(); this.checkWelcomeFit(); }); },
+		/* Save (debounced) whenever one of the persisted settings changes. */
+		persistentSettings: {
+			deep: true,
+			handler() {
+				if (!this.settingsLoaded) return;
+				clearTimeout(this.settingsTimer);
+				this.settingsTimer = setTimeout(() => {
+					axios.post('api/settings', this.persistentSettings).catch(() => {});
+				}, 400);
+			},
 		},
 	},
 
@@ -686,6 +763,28 @@ const self = new Vue({
 			}
 			return out;
 		},
+		/* Compact single-child folder chains into one breadcrumb row, matching
+		   real VSCode: a folder with exactly one child that is itself a folder is
+		   merged into the parent's label ("Lemma / Vector / Drop0 / eq"). The
+		   resulting virtual node keeps the deepest folder's path so its open/
+		   collapse state maps to a real key in `treeOpen`. */
+		compactTree(nodes) {
+			const out = [];
+			for (const n of nodes) {
+				if (n.type === 'file') { out.push(n); continue; }
+				let name = n.name;
+				let path = n.path;
+				let children = n.children;
+				while (children.length === 1 && children[0].type === 'folder') {
+					const c = children[0];
+					name = name + ' / ' + c.name;
+					path = c.path;
+					children = c.children;
+				}
+				out.push({ type: 'folder', name, path, children: this.compactTree(children) });
+			}
+			return out;
+		},
 
 		showNotice(text, type = 'ok') {
 			this.notice = { text, type };
@@ -705,7 +804,9 @@ const self = new Vue({
 						(!sel.staged && data.changes.some((f) => f.path === sel.path))
 					);
 					// A file picked from the breadcrumb may have no pending changes; keep it.
-					if (!stillThere && !(sel && sel.path === this.pinnedPath)) {
+					// On first load (no selection yet) stay on the empty welcome page —
+					// don't auto-open a comparative view.
+					if (sel && !stillThere && sel.path !== this.pinnedPath) {
 						const first = data.changes[0] || data.staged[0];
 						if (first) { this.selected = { path: first.path, staged: !!first.staged }; this.loadDiff(); }
 						else { this.selected = null; this.diff = null; }
@@ -822,6 +923,190 @@ const self = new Vue({
 		},
 
 		/* ---- actions (POST to api/git/*) ---- */
+		/* ---- bottom panel: integrated terminal ---- */
+		startSidebarResize(e) {
+			const startX = e.clientX;
+			const startW = this.sidebarWidth;
+			this.sidebarResizing = true;
+			const onMove = (ev) => {
+				const w = startW + (ev.clientX - startX);
+				this.sidebarWidth = Math.max(200, Math.min(w, 600));
+			};
+			const onUp = () => {
+				this.sidebarResizing = false;
+				window.removeEventListener('mousemove', onMove);
+				window.removeEventListener('mouseup', onUp);
+			};
+			window.addEventListener('mousemove', onMove);
+			window.addEventListener('mouseup', onUp);
+			e.preventDefault();
+		},
+		async loadSettings() {
+			const keys = ['panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct'];
+			try {
+				const { data } = await axios.get('api/settings.json');
+				const s = (data && data.settings) || {};
+				for (const k of keys) if (s[k] !== undefined) this[k] = s[k];
+			} catch { /* file missing / invalid → keep defaults */ }
+			this.settingsLoaded = true;
+			// If the panel was left open, create the terminal + focus it.
+			if (this.panelOpen) {
+				this.$nextTick(() => this.ensureTerminal());
+			}
+		},
+		/* If the welcome hint list is too tall to fit the editor area (e.g. the
+		   terminal panel is open or the window is short), hide it so it is never
+		   shown clipped through the middle — only the VSCode logo remains. */
+		checkWelcomeFit() {
+			const w = this.$el.querySelector('.welcome');
+			if (!w) return;
+			const list = w.querySelector('.welcome-list');
+			if (!list) return;
+			// Measure with the list visible; paint happens after this frame, so
+			// there is no flicker before Vue re-applies the hidden class.
+			list.classList.remove('hidden');
+			this.welcomeListHidden = w.scrollHeight > w.clientHeight + 1;
+		},
+		/* Observe the .welcome element itself — when the panel opens/closes or
+		   resizes, .welcome shrinks/grows (its parent .main keeps the same size),
+		   so the observer must be on .welcome. Re-run whenever .welcome re-enters
+		   the DOM (file closed). */
+		setupWelcomeObserver() {
+			if (!('ResizeObserver' in window)) return;
+			if (this.welcomeRO) this.welcomeRO.disconnect();
+			const w = this.$el.querySelector('.welcome');
+			if (!w) return;
+			this.welcomeRO = new ResizeObserver(() => this.checkWelcomeFit());
+			this.welcomeRO.observe(w);
+		},
+		startPanelResize(e) {
+			const startY = e.clientY;
+			let startH = this.panelHeight;
+			if (this.panelMaximized) {
+				const el = this.$el.querySelector('.panel');
+				startH = el ? el.offsetHeight : this.panelHeight;
+				this.panelMaximized = false;
+				this.panelHeight = startH;
+			}
+			this.panelResizing = true;
+			const onMove = (ev) => {
+				const h = startH + (startY - ev.clientY);
+				this.panelHeight = Math.max(60, Math.min(h, window.innerHeight - 120));
+			};
+			const onUp = () => {
+				this.panelResizing = false;
+				window.removeEventListener('mousemove', onMove);
+				window.removeEventListener('mouseup', onUp);
+				this.$nextTick(() => this.fitTerminal());
+			};
+			window.addEventListener('mousemove', onMove);
+			window.addEventListener('mouseup', onUp);
+			e.preventDefault();
+		},
+		togglePanelMaximized() {
+			this.panelMaximized = !this.panelMaximized;
+			this.$nextTick(() => this.fitTerminal());
+		},
+		/* Open/close the bottom panel. Opening lazily creates the xterm.js
+		   terminal (a real PTY shell over WebSocket) the first time the panel
+		   becomes visible; closing tears it down so the shell process is freed. */
+		async togglePanel() {
+			this.panelOpen = !this.panelOpen;
+			if (this.panelOpen) {
+				this.$nextTick(() => this.ensureTerminal());
+			} else {
+				this.destroyTerminal();
+			}
+		},
+		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
+		ensureTerminal() {
+			const host = this.$el && this.$el.querySelector('.xterm-host');
+			if (!host) return;
+			if (!this._xterm) this.createTerminal(host);
+			this.fitTerminal();
+			this.focusTerminalInput();
+		},
+		createTerminal(host) {
+			this.destroyTerminal();
+			this.termConnecting = true;
+
+			const term = new Terminal({
+				cols: 80, rows: 24,
+				convertEol: false,
+				scrollback: 5000,
+				fontFamily: 'Menlo, Consolas, "Courier New", monospace',
+				fontSize: 12.5,
+				lineHeight: 1.15,
+				theme: {
+					background: '#181818', foreground: '#cccccc', cursor: '#cccccc',
+					black: '#000000', red: '#cd3131', green: '#0dbc79', yellow: '#e5e510',
+					blue: '#2472c8', magenta: '#bc3fbc', cyan: '#11a8cd', white: '#e5e5e5',
+					brightBlack: '#666666', brightRed: '#f14c4c', brightGreen: '#23d18b',
+					brightYellow: '#f5f543', brightBlue: '#3b8eea', brightMagenta: '#d670d6',
+					brightCyan: '#29b8db', brightWhite: '#ffffff',
+				},
+			});
+			const fit = new FitAddon();
+			term.loadAddon(fit);
+			term.open(host);
+			this._xterm = term;
+			this._fit = fit;
+
+			// Report the viewport size so the PTY launches at the right dimensions
+			// (sets COLUMNS/LINES; ncurses apps like htop draw to that grid).
+			const dims = (fit.proposeDimensions && fit.proposeDimensions()) || { cols: 80, rows: 24 };
+			const base = document.baseURI || window.location.href;
+			const url = new URL('api/terminal/ws', base);
+			url.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+			url.search = `?cols=${dims.cols}&rows=${dims.rows}`;
+			const ws = new WebSocket(url);
+			ws.binaryType = 'arraybuffer';
+			this._ws = ws;
+
+			ws.onopen = () => { this.termConnecting = false; this.fitTerminal(); };
+			ws.onmessage = (e) => {
+				const data = e.data;
+				if (typeof data === 'string') term.write(data);
+				else term.write(new Uint8Array(data));
+			};
+			ws.onerror = () => {
+				this.termConnecting = false;
+				term.write('\r\n[terminal connection error — reload the page]\r\n');
+			};
+			ws.onclose = () => {
+				this.termConnecting = false;
+				if (this._ws === ws) this._ws = null;
+			};
+			term.onData((data) => {
+				if (this._ws && this._ws.readyState === 1) this._ws.send(data);
+			});
+		},
+		destroyTerminal() {
+			if (this._ws) { try { this._ws.close(); } catch { /* noop */ } this._ws = null; }
+			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
+			this._fit = null;
+			this.termConnecting = false;
+		},
+		/* Reflow xterm to the panel viewport. Called on open, panel-resize-end,
+		   maximize toggle, and window resize. */
+		fitTerminal() {
+			if (this._fit && this._xterm) {
+				try { this._fit.fit(); } catch { /* host not laid out yet */ }
+			}
+		},
+		/* "+" button → fresh shell; trash button → clear the screen. */
+		newTerminal() {
+			this.destroyTerminal();
+			this.$nextTick(() => this.ensureTerminal());
+		},
+		clearTerminal() {
+			if (this._xterm) this._xterm.clear();
+			else this.ensureTerminal();
+		},
+		focusTerminalInput() {
+			if (this._xterm) this._xterm.focus();
+		},
+
 		async post(endpoint, body = {}) {
 			const { data } = await axios.post('api/git/' + endpoint, body);
 			return data;
@@ -977,7 +1262,66 @@ const self = new Vue({
 		   cursor never jumps); edits are tracked in `edits[gIdx]` purely for dirty
 		   detection, save reconstruction, and restoring after a fold re-render. */
 		onRightInput(item, e) {
+			this.clearRightSelection();
 			this.edits[item.gIdx] = e.target.innerText;
+		},
+		/* Cross-row text selection in the editable right pane. Each line is its
+		   own contenteditable cell, so the browser cannot extend a native
+		   selection across lines; track the row range here instead and paint it
+		   with the .text-sel class (Shift+ArrowUp/Down, Ctrl+C copies).
+		   If the caret sat at the end of the anchor line, that line is excluded
+		   (like a native selection that only spans the line break). */
+		rowRightText(gIdx) {
+			const r = this.diff && this.diff.rows && this.diff.rows[gIdx];
+			if (!r || !r.right) return '';
+			return Object.prototype.hasOwnProperty.call(this.edits, gIdx) ? this.edits[gIdx] : r.right.text;
+		},
+		selectionRange() {
+			const s = this.textSel;
+			if (!s) return null;
+			let lo = Math.min(s.anchor, s.focus);
+			let hi = Math.max(s.anchor, s.focus);
+			if (s.anchorOff >= this.rowRightText(s.anchor).length) {
+				if (s.anchor < s.focus) lo = s.anchor + 1;
+				else if (s.anchor > s.focus) hi = s.anchor - 1;
+			}
+			return lo <= hi ? { lo, hi } : null;
+		},
+		isInTextSel(gIdx) {
+			const r = this.selectionRange();
+			return !!r && gIdx >= r.lo && gIdx <= r.hi;
+		},
+		clearRightSelection() {
+			this.textSel = null;
+		},
+		extendRightSelection(el, dir) {
+			const cells = Array.from(this.$el.querySelectorAll('td.code.new[contenteditable="true"]'));
+			const idx = cells.indexOf(el);
+			const target = cells[idx + dir];
+			if (idx < 0 || !target) return;
+			const anchor = this.textSel ? this.textSel.anchor : Number(el.dataset.rowIdx);
+			const anchorOff = this.textSel ? this.textSel.anchorOff : this.getCaretOffset(el);
+			const focus = Number(target.dataset.rowIdx);
+			if (Number.isNaN(anchor) || Number.isNaN(focus)) return;
+			this.textSel = { anchor, anchorOff, focus };
+			target.focus();
+			requestAnimationFrame(() => this.setCaretOffset(target, target.textContent.length));
+		},
+		copySelectedRows() {
+			const range = this.selectionRange();
+			if (!range) return;
+			const lines = [];
+			const rows = (this.diff && this.diff.rows) || [];
+			for (let i = range.lo; i <= range.hi; i++) {
+				if (!rows[i] || !rows[i].right) continue;
+				lines.push(this.rowRightText(i));
+			}
+			const text = lines.join('\n');
+			if (navigator.clipboard && navigator.clipboard.writeText) {
+				navigator.clipboard.writeText(text).catch(() => this.copyTextFallback(text, () => {}));
+			} else {
+				this.copyTextFallback(text, () => {});
+			}
 		},
 		/* After a fold toggle re-renders the table, re-paint saved edits into the
 		   DOM cells. The focused cell is skipped so the caret doesn't jump. */
@@ -1138,7 +1482,20 @@ const self = new Vue({
 				}
 			},
 			onKeydown(e) {
-			if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
+				// Bottom panel toggle (VSCode: Ctrl+`); Ctrl+J also accepted.
+				// These stay global so they work even while the terminal is focused.
+				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
+					&& (e.key === '`' || e.key === '~' || e.key === 'j' || e.key === 'J')) {
+					e.preventDefault();
+					this.togglePanel();
+					return;
+				}
+				// When the xterm.js terminal owns focus, let every other keystroke
+				// reach the shell (Ctrl+C, arrows, Ctrl+S/XOFF, function keys…)
+				// instead of hijacking them for editor/view shortcuts.
+				const ae = document.activeElement;
+				if (ae && typeof ae.closest === 'function' && ae.closest('.xterm-host')) return;
+				if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
 					const k = e.key.toLowerCase();
 					if (k === 'e') { e.preventDefault(); this.setActivity('explorer'); return; }
 					if (k === 'f') { e.preventDefault(); this.setActivity('search'); return; }
@@ -1167,14 +1524,28 @@ const self = new Vue({
 					return;
 				}
 			}
+			// Ctrl+C with a cross-row selection in the editable diff pane: native
+			// copy has nothing selected (each line is its own contenteditable),
+			// so copy the tracked row range instead.
+			if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'c' || e.key === 'C') && this.textSel) {
+				e.preventDefault();
+				this.copySelectedRows();
+				return;
+			}
 			// ArrowUp/ArrowDown inside an editable diff cell: each cell is a
 			// single-line contenteditable, so the browser can't move the caret to
 			// the row above/below. Move focus to the adjacent editable cell and
 			// keep the caret at the same column (VSCode-style vertical movement).
+			// Shift extends a painted row-range selection instead.
 			const el = document.activeElement;
 			if (el && el.matches && el.matches('td.code.new[contenteditable="true"]')) {
-				if (e.key === 'ArrowUp') { e.preventDefault(); this.moveRowFocus(el, -1); }
-				else if (e.key === 'ArrowDown') { e.preventDefault(); this.moveRowFocus(el, 1); }
+				if (e.key === 'Escape' && this.textSel) { e.preventDefault(); this.clearRightSelection(); return; }
+				if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+					e.preventDefault();
+					const dir = e.key === 'ArrowDown' ? 1 : -1;
+					if (e.shiftKey) this.extendRightSelection(el, dir);
+					else { this.clearRightSelection(); this.moveRowFocus(el, dir); }
+				}
 			}
 		},
 		/* VSCode "Copy Path of Active File": absolute OS path of the open file. */
@@ -1245,16 +1616,32 @@ const self = new Vue({
 
 	mounted() {
 		this.loadStatus();
+		this.loadSettings();
 		this.pollTimer = setInterval(() => this.loadStatus(), 5000);
 		document.addEventListener('mousedown', this.onDocClick);
 		window.addEventListener('keydown', this.onKeydown);
+		// Keep xterm fitted to the viewport when the window is resized.
+		this._termResize = () => { clearTimeout(this._termResizeT); this._termResizeT = setTimeout(() => this.fitTerminal(), 100); };
+		window.addEventListener('resize', this._termResize);
+		// Re-evaluate welcome-list visibility whenever the editor area resizes
+		// (panel open/close/maximize/resize, window resize).
+		this.setupWelcomeObserver();
+		this.$nextTick(() => this.checkWelcomeFit());
+		if (document.fonts && document.fonts.ready) {
+			document.fonts.ready.then(() => this.checkWelcomeFit());
+		}
 	},
 
 	unmounted() {
 		if (this.pollTimer) clearInterval(this.pollTimer);
 		if (this.noticeTimer) clearTimeout(this.noticeTimer);
+		if (this.settingsTimer) clearTimeout(this.settingsTimer);
+		if (this._termResizeT) clearTimeout(this._termResizeT);
+		if (this.welcomeRO) this.welcomeRO.disconnect();
 		document.removeEventListener('mousedown', this.onDocClick);
 		window.removeEventListener('keydown', this.onKeydown);
+		if (this._termResize) window.removeEventListener('resize', this._termResize);
+		this.destroyTerminal();
 	},
 });
 
@@ -1273,6 +1660,8 @@ const {
 	isPlainFile, plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
 	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity,
+	isInTextSel, clearRightSelection,
+	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, termConnecting, togglePanel, newTerminal, clearTerminal, focusTerminalInput, welcomeListHidden,
 } = self.globals;
 </script>
 
@@ -1291,6 +1680,13 @@ const {
 .codicon-source-control::before { content: "\ea68"; }
 .codicon-search::before { content: "\ea6d"; }
 .codicon-files::before { content: "\eaf0"; }
+.codicon-add::before { content: "\ea60"; }
+.codicon-trash::before { content: "\ea81"; }
+.codicon-close::before { content: "\ea76"; }
+.codicon-screen-full::before { content: "\eb4c"; }
+.codicon-screen-normal::before { content: "\eb4d"; }
+.codicon-lock::before { content: "\ea75"; }
+.panel-act .codicon { font-size: 16px; }
 /* ---------- welcome / default page ---------- */
 .welcome {
   height: 100%;
@@ -1300,8 +1696,13 @@ const {
   justify-content: center;
   gap: 34px;
   padding: 24px 0;
+  /* If the hint list can't fully fit, checkWelcomeFit() hides it entirely so
+     only the VSCode logo shows — never a list clipped through the middle.
+     When the panel is maximized the whole welcome is hidden via
+     .main.panel-maximized .welcome below. */
   overflow: hidden;
 }
+.welcome-list.hidden { display: none; }
 .welcome-logo {
   width: min(40vh, 380px);
   height: auto;
@@ -1368,8 +1769,65 @@ const {
   --hover: #2a2d2e;
   --selected: #094771;
   --border: #1e1e1e;
+  /* VSCode dark scrollbar slider colors (defaults of --vscode-scrollbarSlider.*) */
+  --sb-thumb: rgba(121, 121, 121, 0.4);
+  --sb-thumb-hover: rgba(100, 100, 100, 0.7);
+  --sb-thumb-active: rgba(191, 191, 191, 0.4);
 }
 .git-body { display: flex; flex: 1; min-height: 0; }
+
+/* ---------- VSCode-style borderless scrollbars ----------
+   Match real VSCode (workbench.desktop.main.css): a transparent track and a
+   slider painted with background-clip:padding-box over a transparent border,
+   so it floats inset and never touches the edge (borderless). 14px gutter
+   with a 4px transparent border yields a ~6px slider. Colors are the dark
+   defaults of --vscode-scrollbarSlider.* (see --sb-* vars above). */
+.groups, .path-menu, .plain-code, .panel-body, .d2h-pane {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sb-thumb) transparent;
+}
+.groups::-webkit-scrollbar,
+.path-menu::-webkit-scrollbar,
+.plain-code::-webkit-scrollbar,
+.panel-body::-webkit-scrollbar,
+.d2h-pane::-webkit-scrollbar { width: 14px; height: 14px; }
+.groups::-webkit-scrollbar-track,
+.path-menu::-webkit-scrollbar-track,
+.plain-code::-webkit-scrollbar-track,
+.panel-body::-webkit-scrollbar-track,
+.d2h-pane::-webkit-scrollbar-track { background: transparent; }
+.groups::-webkit-scrollbar-thumb,
+.path-menu::-webkit-scrollbar-thumb,
+.plain-code::-webkit-scrollbar-thumb,
+.panel-body::-webkit-scrollbar-thumb,
+.d2h-pane::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb);
+  background-clip: padding-box;
+  border: 4px solid transparent;
+  border-radius: 8px;
+}
+.groups:hover::-webkit-scrollbar-thumb,
+.path-menu:hover::-webkit-scrollbar-thumb,
+.plain-code:hover::-webkit-scrollbar-thumb,
+.panel-body:hover::-webkit-scrollbar-thumb,
+.d2h-pane:hover::-webkit-scrollbar-thumb { background: var(--sb-thumb-hover); background-clip: padding-box; }
+.groups::-webkit-scrollbar-thumb:active,
+.path-menu::-webkit-scrollbar-thumb:active,
+.plain-code::-webkit-scrollbar-thumb:active,
+.panel-body::-webkit-scrollbar-thumb:active,
+.d2h-pane::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-active); background-clip: padding-box; }
+.groups::-webkit-scrollbar-corner,
+.path-menu::-webkit-scrollbar-corner,
+.plain-code::-webkit-scrollbar-corner,
+.panel-body::-webkit-scrollbar-corner,
+.d2h-pane::-webkit-scrollbar-corner { background: transparent; }
+.groups::-webkit-scrollbar-button,
+.path-menu::-webkit-scrollbar-button,
+.plain-code::-webkit-scrollbar-button,
+.panel-body::-webkit-scrollbar-button,
+.d2h-pane::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+/* left diff pane keeps no vertical bar (one shared vertical scrollbar on the right) */
+.d2h-pane.left::-webkit-scrollbar { width: 0; }
 
 /* ---------- activity bar ---------- */
 .activity-bar {
@@ -1422,15 +1880,36 @@ const {
 /* ---------- sidebar ---------- */
 .sidebar {
   width: 320px;
-  min-width: 300px;
-  max-width: 420px;
   flex-shrink: 0;
   background: var(--bg-sidebar);
   display: flex;
   flex-direction: column;
-  border-right: 1px solid #1e1e1e;
   overflow: hidden;
 }
+/* VSCode grid sash between sidebar and editor: 4px hit area, transparent at
+   rest and painted #007FD4 (focusBorder) on hover/drag. */
+.sidebar-sash {
+  flex-shrink: 0;
+  width: 4px;
+  box-sizing: border-box;
+  position: relative;
+  cursor: ew-resize;
+  background: var(--bg-sidebar);
+  border-left: 1px solid #1e1e1e;
+}
+.sidebar-sash::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color .1s ease-out;
+}
+.sidebar-sash:hover::before,
+.sidebar-sash.active::before { background: #007FD4; }
 .scm-header {
   display: flex;
   align-items: center;
@@ -1470,7 +1949,13 @@ const {
 .commit-box textarea:focus { border-color: #007acc; }
 .commit-box textarea::placeholder { color: #858585; }
 .commit-input-wrap { position: relative; }
-.commit-input-wrap textarea { padding-right: 30px; }
+.commit-input-wrap textarea {
+  padding-right: 30px;
+  /* Scroll stays possible (wheel/keys) but no visible scrollbar, like VSCode. */
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.commit-input-wrap textarea::-webkit-scrollbar { width: 0; height: 0; display: none; }
 .gen-msg-btn {
   position: absolute;
   right: 4px;
@@ -1573,7 +2058,17 @@ const {
   position: relative;
 }
 .group-title:hover { background: #2a2d2e; }
-.caret { width: 10px; color: #cccccc; }
+.caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #cccccc;
+}
+.caret svg { transition: transform 0.1s ease; }
+.caret.collapsed svg { transform: rotate(-90deg); }
 .gt-label { flex: 0 0 auto; }
 .gt-count {
   margin-left: 4px;
@@ -1717,6 +2212,9 @@ const {
 .tab-name.deleted { color: #f48771; }
 .tab-name.unmodified { font-style: italic; }
 .tab-deleted { color: #f48771; font-size: 11px; }
+/* read-only indicator for staged (Index) files, VSCode uses codicon "lock" */
+.tab-lock { font-size: 13px; color: #858585; line-height: 1; }
+.tab-side:hover .tab-lock { color: #cccccc; }
 .tab-side-label { color: #858585; font-size: 11px; }
 .pathbar-deleted { color: #f48771; }
 /* unsaved-edits indicator (VSCode: a white dot on the editor tab) */
@@ -1812,15 +2310,7 @@ const {
   background: #252526; border: 1px solid #454545;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45); padding: 4px 0;
   font-family: monospace; font-size: 12px;
-  scrollbar-width: thin;
-  scrollbar-color: #4a4a4a #252526;
 }
-/* dark scrollbar that blends with the menu background (no horizontal bar) */
-.path-menu::-webkit-scrollbar { width: 10px; height: 10px; }
-.path-menu::-webkit-scrollbar-track { background: #252526; }
-.path-menu::-webkit-scrollbar-thumb { background: #4a4a4a; border: 2px solid #252526; border-radius: 6px; }
-.path-menu::-webkit-scrollbar-thumb:hover { background: #5f5f5f; }
-.path-menu::-webkit-scrollbar-corner { background: #252526; }
 .path-menu-item {
   padding: 4px 12px; color: #cccccc; cursor: pointer; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
@@ -1850,12 +2340,7 @@ const {
   background: #1e1e1e; color: #d4d4d4;
   font: inherit; line-height: 1.6;
   white-space: pre; overflow: auto; caret-color: #aeafad;
-  scrollbar-width: thin; scrollbar-color: #4a4a4a #1e1e1e;
 }
-.plain-code::-webkit-scrollbar { width: 12px; height: 12px; }
-.plain-code::-webkit-scrollbar-track { background: #1e1e1e; }
-.plain-code::-webkit-scrollbar-thumb { background: #4a4a4a; border: 2px solid #1e1e1e; border-radius: 6px; }
-.plain-code::-webkit-scrollbar-corner { background: #1e1e1e; }
 .d2h-pane { flex: 1; min-width: 0; overflow: auto; }
 /* draggable splitter between the two comparison views (vscode sash: 4px) */
 .d2h-splitter {
@@ -1903,25 +2388,13 @@ const {
   border-radius: 2px;
 }
 .blk-btn:hover { background: rgba(255, 255, 255, 0.12); color: #ffffff; }
-/* borderless, arrow-less scrollbars that appear only while hovering that side */
-.d2h-pane::-webkit-scrollbar { width: 12px; height: 16px; }
-.d2h-pane::-webkit-scrollbar-track { background: transparent; }
-.d2h-pane::-webkit-scrollbar-corner { background: transparent; }
-.d2h-pane::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-.d2h-pane::-webkit-scrollbar-thumb {
-  background: transparent;
-  border: 3px solid transparent;
-  background-clip: content-box;
-  border-radius: 6px;
-}
-.d2h-pane:hover::-webkit-scrollbar-thumb { background: rgba(121, 121, 121, 0.55); background-clip: content-box; }
-/* left side: hide its vertical bar (a single vertical scrollbar lives on the right) */
-.d2h-pane.left::-webkit-scrollbar { width: 0; height: 16px; }
 table.d2h { border-collapse: collapse; width: 100%; font-family: "Menlo", "Consolas", monospace; font-size: 13px; color: #d4d4d4; }
 table.d2h td { padding: 0 6px; white-space: pre; vertical-align: top; line-height: 1.6; text-align: left; }
 /* editable right pane (Working Tree view): text caret, no focus ring */
 table.d2h td.code.new[contenteditable="true"] { cursor: text; caret-color: #aeafad; }
 table.d2h td.code.new[contenteditable="true"]:focus { outline: none; }
+/* Cross-row selection (Shift+Arrow) in the editable pane: VSCode selection blue. */
+table.d2h td.code.new.text-sel { background: #264f78; }
 table.d2h td.ln {
   width: 48px;
   text-align: right;
@@ -2008,4 +2481,136 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
 .sb-blame { display: inline-flex; align-items: center; gap: 4px; }
 .sb-blame-icon { flex-shrink: 0; opacity: 0.9; }
 .sb-branch { font-weight: 600; }
+
+/* ---------- bottom panel: integrated terminal ---------- */
+/* VSCode grid sash: 4px hit area between the editor and panel, transparent at
+   rest and painted with the focusBorder color (#007FD4) on hover/drag. */
+.panel-sash {
+  flex-shrink: 0;
+  height: 4px;
+  box-sizing: border-box;
+  position: relative;
+  cursor: ns-resize;
+  background: #181818;
+  border-top: 1px solid #2b2b2b;
+}
+.panel-sash::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color .1s ease-out;
+}
+.panel-sash:hover::before,
+.panel-sash.active::before { background: #007FD4; }
+.panel {
+  flex-shrink: 0;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  background: #181818;
+}
+.panel.maximized { flex: 1; height: auto; min-height: 0; }
+.main.panel-maximized .welcome,
+.main.panel-maximized .d2h-split { display: none; }
+.panel-header {
+  height: 30px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid #2b2b2b;
+}
+.panel-tabs { height: 100%; display: flex; }
+.panel-tab {
+  display: flex;
+  align-items: center;
+  padding: 0 2px;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  color: #bbbbbb;
+  border-bottom: 1px solid transparent;
+  cursor: default;
+}
+.panel-tab.active { color: #e7e7e7; border-bottom-color: #007acc; }
+.panel-actions { display: flex; align-items: center; gap: 4px; }
+.panel-act {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  background: transparent;
+  color: #cccccc;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.panel-act:hover { background: rgba(255, 255, 255, 0.1); }
+.panel-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 6px 12px 10px;
+  font-family: Menlo, Consolas, "Courier New", monospace;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #cccccc;
+}
+/* xterm.js fills the panel body; it manages its own scrolling/viewport. */
+.xterm-host { height: 100%; padding: 4px 6px; box-sizing: border-box; }
+.term-connecting { padding: 8px 12px; color: #858585; }
+/* Left-gutter command decorations, matching real VSCode's terminal:
+   a BLUE filled dot marks an already-executed command; a GRAY (non-blue)
+   outline circle marks the current prompt line ready to execute. Output
+   lines reserve the same gutter (padding-left) so command + output text
+   stay aligned. */
+.term-line { position: relative; white-space: pre-wrap; word-break: break-word; padding-left: 18px; }
+.term-line.cmd::before {
+	content: '';
+	position: absolute;
+	left: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #3fc6ff;
+}
+.term-input-row { position: relative; display: flex; align-items: center; gap: 6px; padding-left: 18px; }
+.term-input-row::before {
+	content: '';
+	position: absolute;
+	left: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	border: 2px solid #cccccc;
+	background: transparent;
+}
+.term-prompt { white-space: nowrap; }
+/* VSCode maps the bashrc bold color codes to bright ANSI colors (not bold weight). */
+.pp-user { color: #23d18b; }  /* terminal.ansiBrightGreen — 01;32 (user@host) */
+.pp-dir  { color: #3b8eea; }  /* terminal.ansiBrightBlue  — 01;34 (cwd)        */
+.pp-sep  { color: #cccccc; }  /* : and $ use the default foreground          */
+.term-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #cccccc;
+  font: inherit;
+  caret-color: #aeafad;
+}
 </style>

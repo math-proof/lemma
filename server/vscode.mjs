@@ -11,7 +11,8 @@
  */
 import { spawn } from 'node:child_process';
 import path from 'node:path';
-import { writeFile as fsWriteFile, mkdir, readdir, readFile } from 'node:fs/promises';
+import os from 'node:os';
+import { writeFile as fsWriteFile, mkdir, readdir, readFile, stat } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.mjs';
 
 const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat', GIT_TERMINAL_PROMPT: '0' };
@@ -420,4 +421,182 @@ export async function push() {
     return { ok: false, error: (r.stderr || r.stdout || `push failed (code ${r.code})`).trim() };
   }
   return { ok: true };
+}
+
+/* ---------- Web UI settings (.vscode/frontend.json) ----------
+ * Persists layout/UI toggles (panel/sidebar sizes, tree view, folds, split
+ * position) the way VSCode stores its workspace settings. The file is
+ * gitignored, so it is per-checkout and never committed.
+ */
+
+const WEB_SETTINGS_PATH = path.join(REPO_ROOT, '.vscode', 'frontend.json');
+
+const SETTING_DEFAULTS = {
+  panelOpen: false,
+  panelHeight: 220,
+  panelMaximized: false,
+  sidebarWidth: 320,
+  viewAsTree: false,
+  showWhitespace: false,
+  foldsCollapsed: false,
+  stagedOpen: true,
+  changesOpen: true,
+  leftPanePct: 50,
+};
+
+/** Keep only known keys whose value has the same primitive type as the default. */
+function sanitizeSettings(raw) {
+  const out = {};
+  if (!raw || typeof raw !== 'object') return out;
+  for (const [key, def] of Object.entries(SETTING_DEFAULTS)) {
+    const v = raw[key];
+    if (v !== null && typeof v === typeof def) out[key] = v;
+  }
+  return out;
+}
+
+export async function getVscodeSettings() {
+  let stored = {};
+  try {
+    stored = JSON.parse(await readFile(WEB_SETTINGS_PATH, 'utf8'));
+  } catch { /* missing or invalid file → defaults */ }
+  return { ok: true, settings: { ...SETTING_DEFAULTS, ...sanitizeSettings(stored) } };
+}
+
+export async function saveVscodeSettings(patch) {
+  const { settings } = await getVscodeSettings();
+  const next = { ...settings, ...sanitizeSettings(patch) };
+  try {
+    await mkdir(path.dirname(WEB_SETTINGS_PATH), { recursive: true });
+    await fsWriteFile(WEB_SETTINGS_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
+    return { ok: true, settings: next };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/* ---------- Web UI terminal history (.vscode/terminal-history.json) ----------
+ * Persists the bottom-panel command history across reloads, mirroring a real
+ * shell's ~/.bash_history. Gitignored → per-checkout, never committed.
+ */
+
+const TERMINAL_HISTORY_PATH = path.join(REPO_ROOT, '.vscode', 'terminal-history.json');
+const TERMINAL_HISTORY_LIMIT = 1000;
+
+/** Keep only strings, drop empties, and cap to the newest LIMIT entries. */
+function sanitizeHistory(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const v of raw) {
+    if (typeof v === 'string' && v.trim()) out.push(v);
+  }
+  return out.length > TERMINAL_HISTORY_LIMIT ? out.slice(-TERMINAL_HISTORY_LIMIT) : out;
+}
+
+export async function getTerminalHistory() {
+  let stored = [];
+  try {
+    stored = JSON.parse(await readFile(TERMINAL_HISTORY_PATH, 'utf8'));
+  } catch { /* missing or invalid file → empty */ }
+  return { ok: true, history: sanitizeHistory(stored) };
+}
+
+export async function saveTerminalHistory(history) {
+  const next = sanitizeHistory(history);
+  try {
+    await mkdir(path.dirname(TERMINAL_HISTORY_PATH), { recursive: true });
+    await fsWriteFile(TERMINAL_HISTORY_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
+    return { ok: true, history: next };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/* ---------- Integrated terminal (bottom panel) ---------- */
+
+const TERM_TIMEOUT_MS = 30000;
+const TERM_MAX_OUTPUT = 200000;
+// PM2 runs 4 cluster workers, so the session cwd must live outside the process
+// (in-memory Maps would make `cd` appear to work only on some requests).
+const TERM_SESSION_DIR = path.join(os.tmpdir(), 'lean-terminal-sessions');
+
+function termSessionKey(sid) {
+  return String(sid || 'default').replace(/[^A-Za-z0-9_-]/g, '');
+}
+
+async function readTermCwd(key) {
+  try {
+    const v = (await readFile(path.join(TERM_SESSION_DIR, key), 'utf8')).trim();
+    if (v && path.isAbsolute(v)) return v;
+  } catch { /* no session yet */ }
+  return REPO_ROOT;
+}
+
+async function writeTermCwd(key, dir) {
+  try {
+    await mkdir(TERM_SESSION_DIR, { recursive: true });
+    await fsWriteFile(path.join(TERM_SESSION_DIR, key), dir, 'utf8');
+  } catch { /* non-fatal: next command starts from the repo root */ }
+}
+
+/** user@HOST and the starting directory, for the terminal prompt. */
+export function getTerminalInfo() {
+  return { user: os.userInfo().username, host: os.hostname(), cwd: REPO_ROOT };
+}
+
+/** Print a path the way bash PS1 would: ~ for the home directory. */
+function displayCwd(dir) {
+  const home = os.homedir();
+  return dir === home || dir.startsWith(home + path.sep) ? '~' + dir.slice(home.length) : dir;
+}
+
+/**
+ * Run one command in the session's directory (bottom-panel terminal).
+ * `cd` is handled in-process so the session keeps a persistent working directory.
+ */
+export async function runTerminalCommand(sid, cmd) {
+  const key = termSessionKey(sid);
+  const cwd = await readTermCwd(key);
+  const input = String(cmd ?? '');
+
+  const cdMatch = input.trim().match(/^cd(?:\s+(.*))?$/);
+  if (cdMatch) {
+    const arg = (cdMatch[1] || '').trim().replace(/^(['"])(.*)\1$/, '$2');
+    let target;
+    if (!arg) target = os.homedir();
+    else if (arg === '~' || arg.startsWith('~/')) target = path.join(os.homedir(), arg.slice(1));
+    else target = path.resolve(cwd, arg);
+    try {
+      const st = await stat(target);
+      if (!st.isDirectory()) return { ok: false, cwd, output: `cd: not a directory: ${arg}` };
+      await writeTermCwd(key, target);
+      return { ok: true, cwd: target, output: '', cwdDisplay: displayCwd(target) };
+    } catch {
+      return { ok: false, cwd, output: `cd: no such file or directory: ${arg}` };
+    }
+  }
+
+  return new Promise((resolve) => {
+    const child = spawn('/bin/bash', ['-lc', input], {
+      cwd,
+      env: { ...process.env, TERM: 'xterm-256color', GIT_PAGER: 'cat' },
+    });
+    let out = '';
+    let settled = false;
+    const finish = (code, note) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      if (note) out += note;
+      resolve({ ok: code === 0, cwd, code, output: out.slice(0, TERM_MAX_OUTPUT), cwdDisplay: displayCwd(cwd) });
+    };
+    const timer = setTimeout(() => {
+      try { child.kill('SIGKILL'); } catch { /* already gone */ }
+      finish(-1, `\n[command timed out after ${TERM_TIMEOUT_MS / 1000}s]`);
+    }, TERM_TIMEOUT_MS);
+    child.stdout.on('data', (d) => { out += d.toString(); });
+    child.stderr.on('data', (d) => { out += d.toString(); });
+    child.on('error', (e) => finish(-1, String(e?.message || e)));
+    child.on('close', (code) => finish(code ?? -1));
+  });
 }
