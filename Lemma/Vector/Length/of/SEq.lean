@@ -18,7 +18,7 @@ private lemma Fun
   {a : Fin n → α}
   {b : Fin m → α}
 -- given
-  (h : a ≃ b) :
+  (h : Function.SEq a b) :
 -- imply
   a.length = b.length := by
 -- proof
@@ -26,4 +26,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-11-29
+-- updated on 2026-12-02

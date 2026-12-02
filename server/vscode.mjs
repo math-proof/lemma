@@ -12,6 +12,7 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
+import { existsSync, readdirSync } from 'node:fs';
 import { writeFile as fsWriteFile, mkdir, readdir, readFile, stat } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.mjs';
 
@@ -294,6 +295,102 @@ export async function listDirFiles(relDir) {
   }
 }
 
+/** Pad a git status label to the column git uses in COMMIT_EDITMSG. */
+function commitLabel(label) {
+  return label.padEnd(12, ' ');
+}
+
+/** Staged changes as COMMIT_EDITMSG-style lines ("modified:   path", ...). */
+async function stagedNameStatusLines() {
+  const { stdout } = await runGit(['diff', '--cached', '--name-status', '-M']);
+  const out = [];
+  for (const raw of stdout.split('\n')) {
+    if (!raw.trim()) continue;
+    const parts = raw.split('\t');
+    const code = (parts[0] || '').trim();
+    if (code.startsWith('R') && parts.length >= 3) {
+      out.push(`${commitLabel('renamed:')}${parts[1]} -> ${parts[2]}`);
+    } else if (code.startsWith('C') && parts.length >= 3) {
+      out.push(`${commitLabel('copied:')}${parts[1]} -> ${parts[2]}`);
+    } else if (parts.length >= 2) {
+      const label = { A: 'new file:', M: 'modified:', D: 'deleted:', T: 'typechange:' }[code[0]];
+      if (label) out.push(`${commitLabel(label)}${parts[1]}`);
+    }
+  }
+  return out;
+}
+
+/** Working-tree changes (used when nothing is staged yet). */
+async function worktreeNameStatusLines() {
+  const { stdout } = await runGit(['status', '--porcelain', '-M', '-uall']);
+  const out = [];
+  for (const raw of stdout.split('\n')) {
+    if (raw.length < 4) continue;
+    const xy = raw.slice(0, 2);
+    const rest = raw.slice(3);
+    if (xy === '??') { out.push(`${commitLabel('new file:')}${rest}`); continue; }
+    if (rest.includes(' -> ')) {
+      const [oldPath, newPath] = rest.split(' -> ');
+      out.push(`${commitLabel('renamed:')}${oldPath} -> ${newPath}`);
+      continue;
+    }
+    const x = xy[0] !== ' ' ? xy[0] : xy[1];
+    const label = { A: 'new file:', M: 'modified:', D: 'deleted:', T: 'typechange:' }[x];
+    if (label) out.push(`${commitLabel(label)}${rest}`);
+  }
+  return out;
+}
+
+/**
+ * Create (or keep) the temporary commit-message file used when committing with
+ * an empty message — same file and template real VSCode / `git commit` uses.
+ */
+export async function ensureCommitMsgTemplate() {
+  const rel = '.git/COMMIT_EDITMSG';
+  const abs = path.resolve(REPO_ROOT, rel);
+  let existing = '';
+  try { existing = await readFile(abs, 'utf8'); } catch { /* new file */ }
+  let branch = 'HEAD';
+  let upstream = '';
+  let ahead = 0;
+  let behind = 0;
+  try {
+    const st = await getGitStatus();
+    branch = st.branch || 'HEAD';
+    upstream = st.upstream || '';
+    ahead = st.ahead || 0;
+    behind = st.behind || 0;
+  } catch { /* no git info */ }
+  // Keep an existing draft (non-comment text) so a retry doesn't clobber it.
+  const draft = existing.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n').trim();
+  if (!draft) {
+    const lines = [
+      '',
+      '# Please enter the commit message for your changes. Lines starting',
+      "# with '#' will be ignored, and an empty message aborts the commit.",
+      '#',
+      `# On branch ${branch}`,
+    ];
+    if (upstream) {
+      if (!ahead && !behind) lines.push(`# Your branch is up to date with '${upstream}'.`);
+      else if (ahead && !behind) lines.push(`# Your branch is ahead of '${upstream}' by ${ahead} commit${ahead === 1 ? '' : 's'}.`);
+      else if (behind && !ahead) lines.push(`# Your branch is behind '${upstream}' by ${behind} commit${behind === 1 ? '' : 's'}, and can be fast-forwarded.`);
+      else lines.push(`# Your branch and '${upstream}' have diverged,`, `# and have ${ahead} and ${behind} different commits each, respectively.`);
+    }
+    lines.push('#');
+    let entries = await stagedNameStatusLines();
+    if (!entries.length) entries = await worktreeNameStatusLines();
+    if (entries.length) {
+      lines.push('# Changes to be committed:');
+      for (const e of entries.slice(0, 100)) lines.push(`#\t${e}`);
+    }
+    lines.push('#');
+    await mkdir(path.dirname(abs), { recursive: true });
+    await fsWriteFile(abs, lines.join('\n') + '\n', 'utf8');
+  }
+  return { ok: true, path: rel };
+}
+
 /** Read a worktree file (single-editor view for files with no git changes). */
 export async function readFileContent(relPath) {
   const p = safeRelPath(String(relPath ?? ''));
@@ -442,6 +539,12 @@ const SETTING_DEFAULTS = {
   stagedOpen: true,
   changesOpen: true,
   leftPanePct: 50,
+  searchHistory: [],
+  openFile: null,
+  openFiles: [],
+  previewFile: null,
+  activeTab: null,
+  openCursorOffset: 0,
 };
 
 /** Keep only known keys whose value has the same primitive type as the default. */
@@ -450,6 +553,35 @@ function sanitizeSettings(raw) {
   if (!raw || typeof raw !== 'object') return out;
   for (const [key, def] of Object.entries(SETTING_DEFAULTS)) {
     const v = raw[key];
+    if (key === 'searchHistory') {
+      if (Array.isArray(v)) out[key] = v.filter((x) => typeof x === 'string' && x.trim()).slice(0, 50);
+      continue;
+    }
+    if (key === 'openFile') {
+      if (v === null) out[key] = null;
+      else if (v && typeof v === 'object' && typeof v.path === 'string' && v.path) {
+        out[key] = { path: v.path, staged: !!v.staged, plain: !!v.plain };
+      }
+      continue;
+    }
+    if (key === 'previewFile') {
+      if (v === null) out[key] = null;
+      else if (v && typeof v === 'object' && typeof v.path === 'string' && v.path) {
+        out[key] = { path: v.path, staged: !!v.staged };
+      }
+      continue;
+    }
+    if (key === 'openFiles') {
+      if (Array.isArray(v)) out[key] = v.filter((p) => typeof p === 'string' && p).slice(0, 30);
+      continue;
+    }
+    if (key === 'activeTab') {
+      if (v === null) out[key] = null;
+      else if (v && typeof v === 'object' && typeof v.path === 'string' && v.path) {
+        out[key] = { kind: v.kind === 'plain' ? 'plain' : 'preview', path: v.path };
+      }
+      continue;
+    }
     if (v !== null && typeof v === typeof def) out[key] = v;
   }
   return out;
@@ -599,4 +731,143 @@ export async function runTerminalCommand(sid, cmd) {
     child.on('error', (e) => finish(-1, String(e?.message || e)));
     child.on('close', (code) => finish(code ?? -1));
   });
+}
+
+/* ---- VSCode-like Search view ---- */
+const SEARCH_MAX_MATCH_FILES = 200;
+const SEARCH_MAX_MATCHES_PER_FILE = 20;
+const SEARCH_MAX_TOTAL_MATCHES = 500;
+
+/**
+ * Locate the ripgrep binary shipped with the local VS Code server/installation.
+ * Using it reproduces VSCode's algorithm exactly: `--engine auto` selects the
+ * Rust regex engine (linear time) and automatically falls back to PCRE2 only
+ * when the pattern needs it (lookaround, backreferences, …).
+ */
+let rgPathCache;
+function findRipgrep() {
+  if (rgPathCache !== undefined) return rgPathCache;
+  const candidates = [];
+  if (process.env.RG_PATH) candidates.push(process.env.RG_PATH);
+  const binRoot = path.join(os.homedir(), '.vscode-server', 'bin');
+  const platArch = `${process.platform}-${process.arch}`;
+  try {
+    for (const commit of readdirSync(binRoot)) {
+      candidates.push(path.join(binRoot, commit, 'node_modules', '@vscode', 'ripgrep-universal', 'bin', platArch, 'rg'));
+      candidates.push(path.join(binRoot, commit, 'node_modules', '@vscode', 'ripgrep', 'bin', 'rg'));
+    }
+  } catch { /* no VS Code server install */ }
+  rgPathCache = candidates.find((p) => { try { return existsSync(p); } catch { return false; } }) || 'rg';
+  return rgPathCache;
+}
+
+function runRg(bin, args) {
+  return new Promise((resolve) => {
+    let p;
+    try { p = spawn(bin, args, { cwd: REPO_ROOT }); } catch (e) { resolve({ code: -1, stdout: '', stderr: String(e?.message || e) }); return; }
+    let stdout = '';
+    let stderr = '';
+    let settled = false;
+    const finish = (code) => { if (settled) return; settled = true; resolve({ code, stdout, stderr }); };
+    p.on('error', (e) => { stderr += String(e?.message || e); finish(-1); });
+    p.stdout.on('data', (d) => { stdout += d.toString(); });
+    p.stderr.on('data', (d) => { stderr += d.toString(); });
+    p.on('close', (code) => finish(code ?? -1));
+  });
+}
+
+/** Search via ripgrep exactly like VSCode (`--json`, `--engine auto`). */
+async function searchWithRipgrep(bin, q, options) {
+  // VSCode enables multiline matching when the regex can span lines.
+  const multiline = !!options.regex && /\\[nr]/.test(q);
+  const args = ['--hidden', '--no-require-git', '--crlf',
+    options.caseSensitive ? '--case-sensitive' : '--ignore-case'];
+  if (options.wholeWord) args.push('-w');
+  args.push('--json');
+  if (options.regex) {
+    args.push('--engine', 'auto');
+    if (multiline) args.push('--multiline');
+  } else {
+    args.push('--fixed-strings');
+  }
+  args.push('--', q, '.');
+  const { code, stdout, stderr } = await runRg(bin, args);
+  if (code === -1) return null; // binary unusable → git-grep fallback
+  if (code === 2) {
+    return { ok: false, error: stderr.trim() || 'search failed', files: [], total: 0, fileCount: 0, truncated: false };
+  }
+  const byFile = new Map();
+  let total = 0;
+  let truncated = false;
+  for (const raw of stdout.split('\n')) {
+    if (!raw) continue;
+    let ev;
+    try { ev = JSON.parse(raw); } catch { continue; }
+    if (ev.type !== 'match') continue;
+    const d = ev.data || {};
+    const p = d.path || {};
+    const filePath = p.text ? p.text.replace(/^\.\//, '') : '';
+    if (!filePath) continue;
+    const text = ((d.lines && d.lines.text) || '').replace(/\r?\n$/, '').replace(/\r?\n/g, ' ⏎ ').trim().slice(0, 400);
+    let rec = byFile.get(filePath);
+    if (!rec) {
+      if (byFile.size >= SEARCH_MAX_MATCH_FILES) { truncated = true; break; }
+      rec = { path: filePath, matches: [] };
+      byFile.set(filePath, rec);
+    }
+    if (rec.matches.length >= SEARCH_MAX_MATCHES_PER_FILE) continue;
+    rec.matches.push({ line: Number(d.line_number) || 0, text });
+    total += 1;
+    if (total >= SEARCH_MAX_TOTAL_MATCHES) { truncated = true; break; }
+  }
+  const files = [...byFile.values()].sort((a, b) => a.path.localeCompare(b.path));
+  return { ok: true, query: q, files, total, fileCount: files.length, truncated };
+}
+
+/** Fallback without ripgrep: git grep with an ERE→PCRE "auto" attempt. */
+async function searchWithGitGrep(q, options) {
+  const base = ['grep', '-n', '-I', '--untracked', '--no-color'];
+  if (!options.caseSensitive) base.push('-i');
+  if (options.wholeWord) base.push('-w');
+  let { code, stdout, stderr } = await runGit([...base, options.regex ? '-E' : '-F', '-e', q]);
+  // Mimic `--engine auto`: retry with PCRE2 when ERE cannot compile the pattern.
+  if (options.regex && code !== 0 && code !== 1) {
+    ({ code, stdout, stderr } = await runGit([...base, '-P', '-e', q]));
+  }
+  if (code !== 0 && code !== 1) {
+    return { ok: false, error: stderr.trim() || 'search failed', files: [], total: 0, fileCount: 0, truncated: false };
+  }
+  const byFile = new Map();
+  let total = 0;
+  let truncated = false;
+  for (const raw of stdout.split('\n')) {
+    if (!raw) continue;
+    const i = raw.indexOf(':');
+    if (i < 0) continue;
+    const j = raw.indexOf(':', i + 1);
+    if (j < 0) continue;
+    const filePath = raw.slice(0, i);
+    const lineNo = Number(raw.slice(i + 1, j));
+    if (!Number.isFinite(lineNo)) continue;
+    let rec = byFile.get(filePath);
+    if (!rec) {
+      if (byFile.size >= SEARCH_MAX_MATCH_FILES) { truncated = true; break; }
+      rec = { path: filePath, matches: [] };
+      byFile.set(filePath, rec);
+    }
+    if (rec.matches.length >= SEARCH_MAX_MATCHES_PER_FILE) continue;
+    rec.matches.push({ line: lineNo, text: raw.slice(j + 1).trim().slice(0, 400) });
+    total += 1;
+    if (total >= SEARCH_MAX_TOTAL_MATCHES) { truncated = true; break; }
+  }
+  const files = [...byFile.values()].sort((a, b) => a.path.localeCompare(b.path));
+  return { ok: true, query: q, files, total, fileCount: files.length, truncated };
+}
+
+export async function searchRepoContent(query, options = {}) {
+  const q = String(query ?? '').trim();
+  if (!q) return { ok: false, error: 'empty query', files: [], total: 0, fileCount: 0, truncated: false };
+  const viaRg = await searchWithRipgrep(findRipgrep(), q, options);
+  if (viaRg) return viaRg;
+  return searchWithGitGrep(q, options);
 }

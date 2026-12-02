@@ -205,6 +205,9 @@ function headClassOf(node) {
   if (kind === "LeanStatements" || kind.startsWith("LeanArgs")) {
     return headClassOf(firstMeaningful(n.args));
   }
+  // The arrow type constructor is `Function`, so an arrow-typed binder
+  // (`v : Fin n → α`) belongs to `namespace Function`.
+  if (kind === "Lean_rightarrow") return "Function";
   return "";
 }
 

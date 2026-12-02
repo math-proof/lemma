@@ -1,0 +1,3 @@
+*.echo.lean
+*.echo.lean.*.txt
+*.echo.lean.*.json

@@ -26,9 +26,10 @@ private lemma Fun
   (h : j < d ⊓ n)
   (v : Fin n → α) :
 -- imply
-  (Function.take (d ⊓ n) (n := n - d ⊓ n) (fun i => v ⟨i.1, by omega⟩))[j]'(h) = v[j] := by
+  (Function.take (d ⊓ n) (n := n) (fun i => v ⟨i.1, by omega⟩))[j]'(by omega) = v[j] := by
 -- proof
-  simp [Function.take]
+  simp [Function.take, List.Vector.get_eq_get_toList, List.Vector.toList_take,
+    List.Vector.toList_ofFn, List.getElem_take]
 
 
 -- created on 2025-05-31

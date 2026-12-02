@@ -26,6 +26,22 @@ private lemma main
   rw [GetDiv.eq.DivGetS]
   rw [EqMulDiv.of.Ne_0 (h i)]
 
+@[path, Fun 1]
+private lemma Fun
+  [GroupWithZero α]
+  {b : Fin n → α}
+-- given
+  (h : ∀ i : Fin n, b[i] ≠ 0)
+  (a : Fin n → α) :
+-- imply
+  a / b * b = a := by
+-- proof
+  apply Eq.of.All_EqGetS.fun
+  intro i
+  rw [GetMul.eq.MulGetS.fun]
+  rw [GetDiv.eq.DivGetS.fun]
+  rw [EqMulDiv.of.Ne_0 (h i)]
+
 
 -- created on 2025-12-30
--- updated on 2026-11-20
+-- updated on 2026-12-02

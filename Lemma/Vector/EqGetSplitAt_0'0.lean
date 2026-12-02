@@ -1,4 +1,3 @@
-import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Nat.EqMin.of.Le
 import Lemma.Vector.EqGetRange.of.Lt
@@ -42,6 +41,21 @@ private lemma main
     rw [EqGetRange.of.Lt]
     simp
 
+@[path, Fun]
+private lemma Fun
+  {s : List ℕ}
+-- given
+  (v : Fin s.prod → α) :
+-- imply
+  (v.splitAt 0)[0] = v := by
+-- proof
+  funext i
+  unfold Function.splitAt
+  dsimp
+  apply congrArg v
+  apply Fin.ext
+  simp
+
 
 -- created on 2025-07-12
--- updated on 2026-11-21
+-- updated on 2026-12-02

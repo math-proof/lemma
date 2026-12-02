@@ -10,6 +10,8 @@ test.*
 /server/sql/test*
 __pycache__
 *.echo.lean
+*.echo.lean.*.txt
+*.echo.lean.*.json
 *.zip
 *.aux
 *.out

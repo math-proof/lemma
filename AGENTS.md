@@ -11,7 +11,6 @@ Guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in thi
 ## Sub-agents
 - Work on https://github.com/math-proof/lemma.
 - Each agent is assigned a folder (agent name = folder name, e.g. Nat → `Lemma/Nat` or `Theorem/Nat`), and is subordinate to its parent agents, thus the hierarchy of agents form a Directed Acyclic Graph.
-- To modify another folder, send the task to the agent named by that folder (see Inter-agent communication).
 - If multiple colleague agents should work cooperatively, ask its parent agent for help. 
 - If an agent can't accomplish a task due to priviledge, ask its parent agent or the primary agent `md` for help.
 
@@ -41,3 +40,7 @@ Returning a report (A ← B): when B finishes A's task, B sends the report back 
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.
 - Never edit `lean-toolchain` or `lakefile.toml` manually.
+- An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
+- Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
+  - coordinate with the agent that owns that scope (via inter-agent communication above), or
+  - run a prebuilt `scripts/` tool that applies the change algorithmically. 

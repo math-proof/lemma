@@ -20,7 +20,7 @@
         <div class="scm-header">
           <div class="scm-title"><span class="scm-name">SOURCE CONTROL</span></div>
           <div class="scm-actions">
-            <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'List View' : 'View as Tree'" @click="toggleViewAsTree">≡</button>
+            <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'View as List' : 'View as Tree'" @click="toggleViewAsTree"><span class="codicon" :class="viewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
             <button class="icon-btn" title="Commit" @click="doCommit()">✓</button>
             <button class="icon-btn" title="Refresh" @click="loadStatus">↻</button>
             <button class="icon-btn" title="Views and More Actions...">⋯</button>
@@ -47,7 +47,7 @@
             </button>
           </div>
           <div v-else class="commit-row" :class="{ 'row-disabled': !hasChanges }">
-            <button class="commit-btn" :disabled="!hasChanges" @click="doCommit()">✓ Commit</button>
+            <button class="commit-btn" :disabled="!hasChanges" :title="commitTooltip" @click="doCommit()">✓ Commit</button>
             <div class="commit-dropdown">
               <button class="commit-more" :class="{ open: menuOpen }" @click.stop="menuOpen = !menuOpen" title="More Actions">⌄</button>
               <div v-if="menuOpen" class="commit-menu" @click.stop>
@@ -184,19 +184,108 @@
         </div>
       </aside>
 
-      <!-- Explorer / Search placeholder sidebars -->
-      <aside v-else-if="activity === 'explorer' || activity === 'search'" class="sidebar" :style="{ width: sidebarWidth + 'px' }">
+      <!-- Explorer placeholder sidebar -->
+      <aside v-else-if="activity === 'explorer'" class="sidebar" :style="{ width: sidebarWidth + 'px' }">
         <div class="scm-header">
-          <div class="scm-title"><span class="scm-name">{{ activity === 'explorer' ? 'EXPLORER' : 'SEARCH' }}</span></div>
+          <div class="scm-title"><span class="scm-name">EXPLORER</span></div>
         </div>
         <div class="sidebar-empty">Nothing to show yet.</div>
       </aside>
 
+      <!-- Search sidebar (VSCode Search view) -->
+      <aside v-else-if="activity === 'search'" class="sidebar search-view" :style="{ width: sidebarWidth + 'px' }">
+        <div class="scm-header">
+          <div class="scm-title"><span class="scm-name">SEARCH</span></div>
+          <div class="scm-actions">
+            <button class="icon-btn" title="Refresh" @click="runSearch()"><span class="codicon codicon-refresh" aria-hidden="true"></span></button>
+            <button class="icon-btn" title="Clear Search Results" @click="clearSearchResults()"><span class="codicon codicon-clear-all" aria-hidden="true"></span></button>
+            <button class="icon-btn" title="Open New Search Editor" @click="openSearchEditor()"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
+            <button class="icon-btn" :class="{ active: searchViewAsTree }" :title="searchViewAsTree ? 'View as List' : 'View as Tree'" @click="toggleSearchViewAsTree()"><span class="codicon" :class="searchViewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
+            <button class="icon-btn" title="Collapse All" @click="collapseAllSearch()"><span class="codicon codicon-collapse-all" aria-hidden="true"></span></button>
+          </div>
+        </div>
+
+        <div class="search-box">
+          <div class="search-input-wrap">
+            <input class="search-input" v-model="searchQuery" @keydown.enter.prevent="runSearch()"
+                   @keydown.up.prevent="searchHistoryPrev()" @keydown.down.prevent="searchHistoryNext()"
+                   @input="onSearchInput()"
+                   placeholder="Search (↑↓ for history)" spellcheck="false" autocomplete="off">
+            <div class="search-options">
+              <button class="search-opt" :class="{ active: searchCaseSensitive }" title="Match Case (Alt+C)" @click="toggleSearchCase()"><span class="codicon codicon-case-sensitive" aria-hidden="true"></span></button>
+              <button class="search-opt" :class="{ active: searchWholeWord }" title="Match Whole Word (Alt+W)" @click="toggleSearchWholeWord()"><span class="codicon codicon-whole-word" aria-hidden="true"></span></button>
+              <button class="search-opt" :class="{ active: searchRegex }" title="Use Regular Expression (Alt+R)" @click="toggleSearchRegex()"><span class="codicon codicon-regex" aria-hidden="true"></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div v-if="searchLoading" class="search-summary">Searching…</div>
+        <div v-else-if="searchResults" class="search-summary">
+          <span>{{ searchResults.total }} {{ searchResults.total === 1 ? 'result' : 'results' }} in {{ searchResults.fileCount }} {{ searchResults.fileCount === 1 ? 'file' : 'files' }}</span>
+          <a class="search-open-editor" @click.prevent="openSearchEditor()">Open in editor</a>
+        </div>
+
+        <div class="search-results">
+          <div v-if="searchError" class="search-error">{{ searchError }}</div>
+          <div v-if="searchResults && !searchResults.files.length" class="sidebar-empty">No results found.</div>
+          <template v-for="(row, i) in searchRows" :key="i">
+            <div v-if="row.type === 'folder'" class="sr-folder" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleSearchFolder(row.path)">
+              <span class="sr-chevron">{{ searchCollapsed[row.path] ? '▸' : '▾' }}</span>
+              <span class="sr-folder-name">{{ row.name }}</span>
+              <span class="sr-count">{{ row.count }}</span>
+            </div>
+            <div v-else-if="row.type === 'file'" class="sr-file" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleSearchFile(row.file.path)">
+              <span class="sr-chevron">{{ searchCollapsed[row.file.path] ? '▸' : '▾' }}</span>
+              <span class="sr-file-name">{{ baseName(row.file.path) }}</span>
+              <span class="sr-file-dir">{{ dirName(row.file.path) }}</span>
+              <span class="sr-count">{{ row.file.matches.length }}</span>
+            </div>
+            <div v-else class="sr-match" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="openSearchResult(row.file.path, row.match.line)">
+              <span class="sr-line">{{ row.match.line }}</span>
+              <span class="sr-text"><template v-for="(p, j) in highlightParts(row.match.text)" :key="j"><mark v-if="p.hit">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
+            </div>
+          </template>
+        </div>
+      </aside>
+
       <!-- vertical sash: drag to resize the sidebar (Source Control) -->
-      <div class="sidebar-sash" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
+      <div class="sidebar-sash" v-if="activity === 'explorer' || activity === 'search' || activity === 'scm'" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
 
       <!-- editor / diff area -->
       <main class="main" :class="{ 'panel-maximized': panelOpen && panelMaximized }">
+        <!-- Editor group: file tab + breadcrumb + content. Hidden as a whole
+             when the bottom panel is maximized (VSCode hides the entire editor
+             so the panel fills the area), and fully restored on unmaximize. -->
+        <div class="editor-group">
+        <!-- Search editor tab (VSCode "Open New Search Editor") -->
+        <template v-if="searchEditorOpen">
+          <div class="search-editor">
+            <div class="se-tabbar">
+              <div class="se-tab">
+                <span class="codicon codicon-search se-tab-icon" aria-hidden="true"></span>
+                <span class="se-tab-name">{{ searchEditorQuery || 'Search' }}</span>
+                <button class="tab-close" title="Close" @click="closeSearchEditor()">×</button>
+              </div>
+            </div>
+            <div class="se-body">
+              <div v-if="searchEditorResults" class="se-summary">
+                {{ searchEditorResults.total }} results in {{ searchEditorResults.fileCount }} files
+              </div>
+              <div v-for="f in (searchEditorResults ? searchEditorResults.files : [])" :key="f.path" class="se-file">
+                <div class="se-file-head">
+                  <span class="se-file-name">{{ f.path }}</span>
+                  <span class="sr-count">{{ f.matches.length }}</span>
+                </div>
+                <div v-for="m in f.matches" :key="m.line" class="se-match" @click="openSearchResult(f.path, m.line)">
+                  <span class="sr-line">{{ m.line }}</span>
+                  <span class="sr-text">{{ m.text }}</span>
+                </div>
+              </div>
+              <div v-if="!searchEditorResults || !searchEditorResults.files.length" class="empty">No results found.</div>
+            </div>
+          </div>
+        </template>
+        <template v-else>
         <div v-if="!selected" class="welcome">
           <svg class="welcome-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M23.15 2.587 18.21.21a1.494 1.494 0 0 0-1.705.29l-9.46 8.63-4.12-3.128a.999.999 0 0 0-1.276.057L.327 7.261A1 1 0 0 0 .326 8.74L3.899 12 .326 15.26a1 1 0 0 0 .001 1.479L1.65 17.94a.999.999 0 0 0 1.276.057l4.12-3.128 9.46 8.63a1.492 1.492 0 0 0 1.704.29l4.942-2.377A1.5 1.5 0 0 0 24 20.06V3.939a1.5 1.5 0 0 0-.85-1.352zm-5.146 14.861L10.826 12l7.178-5.448v10.896z"/>
@@ -227,13 +316,15 @@
         </div>
         <template v-else>
           <div class="diff-tabs">
-            <div class="tab-side" :class="{ dirty: isDirty }">
+            <div v-for="tab in editorTabs" :key="tab.kind + ':' + tab.path"
+                 class="tab-side" :class="{ active: tabActive(tab), dirty: tabActive(tab) && isDirty }"
+                 @click="activateTab(tab)">
               <svg class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
-              <span class="tab-name" :class="{ deleted: selectedDeleted, unmodified: !isDirty }">{{ baseName(selected.path) }}<template v-if="!isPlainFile"> {{ selected.staged ? '(Index)' : '(Working Tree)' }}</template></span>
-              <span v-if="selected.staged" class="tab-lock codicon codicon-lock" title="Read Only (staged)" aria-hidden="true"></span>
-              <span v-if="isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
-              <span v-if="selectedDeleted" class="tab-deleted">(Deleted)</span>
-              <button class="tab-close" title="Close (Ctrl+F4)" @click="closeFile()">×</button>
+              <span class="tab-name" :class="{ preview: tab.kind === 'preview', deleted: tabActive(tab) && selectedDeleted }">{{ baseName(tab.path) }}<template v-if="tab.kind === 'preview'"> {{ tab.staged ? '(Index)' : '(Working Tree)' }}</template></span>
+              <span v-if="tabActive(tab) && selected.staged" class="tab-lock codicon codicon-lock" title="Read Only (staged)" aria-hidden="true"></span>
+              <span v-if="tabActive(tab) && isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
+              <span v-if="tabActive(tab) && selectedDeleted" class="tab-deleted">(Deleted)</span>
+              <button class="tab-close" title="Close (Ctrl+Alt+W)" @click.stop="closeTab(tab)">×</button>
             </div>
             <div v-if="!isPlainFile" class="diff-toolbar">
               <button class="tb-btn" title="Open File" @click="openFile()">
@@ -259,13 +350,14 @@
               <span class="pb-file-wrap">
                 <button class="pb-file" :title="selected.path" @click.stop="togglePathMenu(idx)">{{ seg }}<span v-if="idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
                 <div v-if="pathMenuIdx === idx" class="path-menu" @click.stop>
-                  <div v-for="d in dirDirs" :key="'d:' + d" class="path-menu-item path-menu-dir"
-                       :class="{ active: d === menuActiveName }" @click="enterMenuDir(d)">
-                    <span class="pm-chevron">›</span>{{ d }}
+                  <div v-for="row in menuRows" :key="row.kind + ':' + row.path"
+                       class="path-menu-item" :class="{ 'path-menu-dir': row.kind === 'dir', active: row.kind === 'file' && row.path === selected.path }"
+                       :style="{ paddingLeft: (8 + row.depth * 14) + 'px' }"
+                       @click="row.kind === 'dir' ? toggleMenuFolder(row.path) : pickMenuFile(row)">
+                    <span v-if="row.kind === 'dir'" class="pm-chevron" :class="{ open: row.open }">›</span>
+                    {{ row.name }}
                   </div>
-                  <div v-for="f in dirFiles" :key="'f:' + f" class="path-menu-item"
-                       :class="{ active: f === menuActiveName }" @click="pickPathFile(f)">{{ f }}</div>
-                  <div v-if="!dirDirs.length && !dirFiles.length" class="path-menu-empty">No entries</div>
+                  <div v-if="!menuRows.length" class="path-menu-empty">No entries</div>
                 </div>
               </span>
             </template>
@@ -379,6 +471,8 @@
             </div>
           </div>
         </template>
+        </template>
+        </div>
 
         <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`) -->
         <div v-if="panelOpen" class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
@@ -395,7 +489,7 @@
             </div>
           </div>
           <div class="panel-body" @click="focusTerminalInput">
-            <div class="xterm-host"></div>
+            <div class="xterm-host"><div class="term-gutter"></div></div>
             <div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
           </div>
         </div>
@@ -443,6 +537,9 @@ import Vue from "../js/vue.js";
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import '@xterm/xterm/css/xterm.css';
+// VSCode-style extension host + language extensions (client/extensions).
+import ExtensionHost from '../extensions/host.js';
+import lean4 from '../extensions/lean4.js';
 
 console.log('import vscode.vue');
 
@@ -471,15 +568,18 @@ const self = new Vue({
 				syncing: false,        // a "Sync Changes" push is in flight (button dims)
 				activeBlockGIdx: null, // gIdx of the change block whose actions are shown (focused line)
 				pathMenuIdx: null,     // breadcrumb segment whose dropdown is open
-				menuDir: null,         // folder currently listed in that dropdown
-				dirFiles: [],          // files in menuDir
-				dirDirs: [],           // subfolders in menuDir
+				menuRoot: '',           // root folder of the open breadcrumb dropdown
+				menuData: {},           // lazily loaded children: dir path -> { dirs, files }
+				menuTreeOpen: {},       // expanded folder paths inside the dropdown tree
 				plainText: '',         // single-editor content (file with no git changes)
 				plainOriginal: '',     // content as loaded/saved (dirty check)
+				cursorOffset: 0,       // caret offset in the plain editor (persisted)
 				cursorLine: 1,         // status bar Ln/Col of the focused editor
 				cursorCol: 1,
 				blame: {},             // per-line blame: { [lineNo]: { author, time, summary } }
 				pinnedPath: null,      // breadcrumb-picked file (may have no git changes)
+				plainTabs: [],         // pinned (non-italic) editor tabs: [{ path }]
+				previewTab: null,      // single italic preview tab: { path, staged }
 				// Bottom panel (integrated terminal, Ctrl+J)
 				panelOpen: false,
 				panelHeight: 220,
@@ -492,6 +592,22 @@ const self = new Vue({
 				settingsLoaded: false,  // true once api/settings.json has been applied
 				settingsTimer: null,
 				termConnecting: false,
+				// Search view (activity === 'search')
+				searchQuery: '',
+				searchLoading: false,
+				searchResults: null,      // { files:[{path,matches:[{line,text}]}], total, fileCount }
+				searchViewAsTree: false,
+				searchCollapsed: {},      // file/folder path -> true when collapsed
+				searchEditorOpen: false,
+				searchEditorQuery: '',
+				searchEditorResults: null,
+				searchCaseSensitive: false,
+				searchWholeWord: false,
+				searchRegex: false,
+				searchHistory: [],
+				searchHistoryIndex: -1,
+				searchDraft: '',
+				searchError: '',
 				// Real PTY terminal (xterm.js). Instances live on non-reactive
 				// instance props: this._xterm, this._fit, this._ws.
 		};
@@ -507,13 +623,38 @@ const self = new Vue({
 		menuActiveName() {
 			if (this.pathMenuIdx == null) return null;
 			const parent = this.pathParts.slice(0, this.pathMenuIdx).join('/');
-			return this.menuDir === parent ? this.pathParts[this.pathMenuIdx] : null;
+			return this.menuRoot === parent ? this.pathParts[this.pathMenuIdx] : null;
+		},
+		/* Flattened rows of the breadcrumb dropdown tree (folders expand inline). */
+		menuRows() {
+			const rows = [];
+			const walk = (dir, depth) => {
+				const d = this.menuData[dir];
+				if (!d) return;
+				for (const name of d.dirs || []) {
+					const path = dir ? `${dir}/${name}` : name;
+					const open = !!this.menuTreeOpen[path];
+					rows.push({ kind: 'dir', name, path, depth, open });
+					if (open) walk(path, depth + 1);
+				}
+				for (const name of d.files || []) {
+					rows.push({ kind: 'file', name, path: dir ? `${dir}/${name}` : name, depth, open: false });
+				}
+			};
+			walk(this.menuRoot, 0);
+			return rows;
 		},
 		totalChanges() {
 			return this.status.staged.length + this.status.changes.length;
 		},
 		commitPlaceholder() {
 			return `Message (Ctrl+Enter to commit on "${this.status.branch || 'branch'}")`;
+		},
+		/* VSCode tooltip for the commit button: Commit Changes on "branch". */
+		commitTooltip() {
+			return this.status.branch
+				? `Commit Changes on "${this.status.branch}"`
+				: 'Commit Changes';
 		},
 		/* Any local changes left to commit? (staged + working tree) */
 		hasChanges() {
@@ -612,6 +753,15 @@ const self = new Vue({
 		isPlainFile() {
 			return !!(this.selected && this.selected.plain);
 		},
+		/* Editor tab strip: one italic preview (diff) + any pinned plain files. */
+		editorTabs() {
+			const tabs = [];
+			if (this.previewTab && this.previewTab.path) {
+				tabs.push({ kind: 'preview', path: this.previewTab.path, staged: !!this.previewTab.staged });
+			}
+			for (const t of this.plainTabs) tabs.push({ kind: 'plain', path: t.path });
+			return tabs;
+		},
 		/* Status bar language id, derived from the open file's extension. */
 		fileLanguage() {
 			const p = (this.selected && this.selected.path) || '';
@@ -625,7 +775,44 @@ const self = new Vue({
 			};
 			return map[ext] || 'Plain Text';
 		},
-		plainLineCount() {
+		/* Flattened rows for the Search view: flat file groups, or a nested folder
+			   tree, with each file's matches expanded unless collapsed. */
+			searchRows() {
+				const res = this.searchResults;
+				if (!res || !res.files || !res.files.length) return [];
+				const rows = [];
+				const pushMatches = (file, depth) => {
+					if (this.searchCollapsed[file.path]) return;
+					for (const m of file.matches) rows.push({ type: 'match', depth, file, match: m });
+				};
+				if (!this.searchViewAsTree) {
+					for (const f of res.files) {
+						rows.push({ type: 'file', depth: 0, file: f });
+						pushMatches(f, 1);
+					}
+					return rows;
+				}
+				const tree = this.compactTree(this.buildTree(res.files));
+				// Total matches in a subtree, shown as the folder row's badge
+				// (real VSCode: "Lemma / Vector  7").
+				const countOf = (nodes) => nodes.reduce((sum, n) => (
+					sum + (n.type === 'file' ? n.file.matches.length : countOf(n.children))
+				), 0);
+				const walk = (nodes, depth) => {
+					for (const n of nodes) {
+						if (n.type === 'file') {
+							rows.push({ type: 'file', depth, file: n.file });
+							pushMatches(n.file, depth + 1);
+						} else {
+							rows.push({ type: 'folder', depth, name: n.name, path: n.path, count: countOf(n.children) });
+							if (!this.searchCollapsed[n.path]) walk(n.children, depth + 1);
+						}
+					}
+				};
+				walk(tree, 0);
+				return rows;
+			},
+			plainLineCount() {
 			return (this.plainText || '').split('\n').length;
 		},
 		/* The terminal prompt now comes from the real shell (xterm.js PTY),
@@ -663,6 +850,13 @@ const self = new Vue({
 				stagedOpen: this.stagedOpen,
 				changesOpen: this.changesOpen,
 				leftPanePct: this.leftPanePct,
+				searchHistory: this.searchHistory,
+				previewFile: this.previewTab ? { path: this.previewTab.path, staged: !!this.previewTab.staged } : null,
+				openFiles: this.plainTabs.map((t) => t.path),
+				activeTab: this.selected
+					? { kind: this.selected.plain ? 'plain' : 'preview', path: this.selected.path }
+					: null,
+				openCursorOffset: this.isPlainFile ? this.cursorOffset : 0,
 			};
 		},
 	},
@@ -808,7 +1002,7 @@ const self = new Vue({
 					// don't auto-open a comparative view.
 					if (sel && !stillThere && sel.path !== this.pinnedPath) {
 						const first = data.changes[0] || data.staged[0];
-						if (first) { this.selected = { path: first.path, staged: !!first.staged }; this.loadDiff(); }
+						if (first) { this.selectFile(first, !!first.staged); }
 						else { this.selected = null; this.diff = null; }
 					}
 				}
@@ -835,6 +1029,24 @@ const self = new Vue({
 					if (data && data.ok) {
 						this.plainText = data.content;
 						this.plainOriginal = data.content;
+						// Restore the saved caret position once the textarea renders.
+						if (this._pendingCursorOffset != null) {
+							const off = this._pendingCursorOffset;
+							this._pendingCursorOffset = null;
+							this.$nextTick(() => {
+								const el = this.$el && this.$el.querySelector('textarea.plain-code');
+								if (!el) return;
+								const pos = Math.min(off, el.value.length);
+								el.focus();
+								el.setSelectionRange(pos, pos);
+								const line = el.value.slice(0, pos).split('\n').length - 1;
+								const lh = parseFloat(window.getComputedStyle(el).lineHeight) || 18;
+								el.scrollTop = Math.max(0, line * lh - el.clientHeight / 3);
+								const gutter = this.$el.querySelector('.plain-gutter');
+								if (gutter) gutter.scrollTop = el.scrollTop;
+								this.onPlainCursor({ target: el });
+							});
+						}
 					}
 				} catch (e) {
 					this.plainText = '';
@@ -862,8 +1074,14 @@ const self = new Vue({
 		},
 
 		selectFile(f, staged) {
+			if (!f) return;
+			// Untracked files have no baseline to compare against — open them as
+			// a normal editable file instead of a diff.
+			if (f.untracked) { this.openFileForEdit(f); return; }
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.restorePanelForEditor();
 			this.pinnedPath = null;
+			this.previewTab = { path: f.path, staged: !!staged };
 			this.selected = { path: f.path, staged: !!staged };
 			this.loadDiff();
 		},
@@ -878,9 +1096,43 @@ const self = new Vue({
 		openFileForEdit(f) {
 			if (!f) return;
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
-			this.pinnedPath = f.path;
-			this.selected = { path: f.path, staged: false, plain: true };
+			this.restorePanelForEditor();
+			this.openPlainTab(f.path);
+		},
+		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
+		openPlainTab(path, cursorOffset = 0) {
+			if (!path) return;
+			if (!this.plainTabs.some((t) => t.path === path)) this.plainTabs.push({ path });
+			this.pinnedPath = path;
+			this.cursorOffset = 0;
+			this._pendingCursorOffset = cursorOffset;
+			this.selected = { path, staged: false, plain: true };
+			return this.loadDiff();
+		},
+		tabActive(tab) {
+			if (!this.selected) return false;
+			return this.selected.path === tab.path &&
+				(tab.kind === 'plain' ? !!this.selected.plain : !this.selected.plain);
+		},
+		activateTab(tab) {
+			if (!tab || this.tabActive(tab)) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			if (tab.kind === 'plain') { this.openPlainTab(tab.path); return; }
+			this.pinnedPath = null;
+			this.cursorOffset = 0;
+			this._pendingCursorOffset = null;
+			this.selected = { path: tab.path, staged: !!tab.staged };
 			this.loadDiff();
+		},
+		closeTab(tab) {
+			if (!tab) return;
+			if (!this.tabActive(tab)) {
+				if (tab.kind === 'plain' && this.isCommitMsgPath(tab.path)) this._commitEditorArmed = false;
+				if (tab.kind === 'plain') this.plainTabs = this.plainTabs.filter((t) => t.path !== tab.path);
+				else if (this.previewTab && this.previewTab.path === tab.path) this.previewTab = null;
+				return;
+			}
+			this.closeFile();
 		},
 
 		/* Breadcrumb dropdowns: each segment lists its sibling entries (folders +
@@ -888,37 +1140,50 @@ const self = new Vue({
 		togglePathMenu(idx) {
 			if (this.pathMenuIdx === idx) { this.pathMenuIdx = null; return; }
 			this.pathMenuIdx = idx;
-			this.menuDir = this.pathParts.slice(0, idx).join('/');
-			this.loadMenuDir();
+			this.menuRoot = this.pathParts.slice(0, idx).join('/');
+			this.menuTreeOpen = {};
+			this.menuData = {};
+			this.loadMenuDir(this.menuRoot);
 		},
-		loadMenuDir() {
-			this.dirFiles = [];
-			this.dirDirs = [];
-			axios.get('api/dir-list.json', { params: { dir: this.menuDir || '' } })
+		loadMenuDir(dir) {
+			axios.get('api/dir-list.json', { params: { dir: dir || '' } })
 				.then(({ data }) => {
-					if (data && data.ok) {
-						this.dirFiles = data.files || [];
-						this.dirDirs = data.dirs || [];
-					}
+					const children = (data && data.ok)
+						? { dirs: data.dirs || [], files: data.files || [] }
+						: { dirs: [], files: [] };
+					this.menuData = { ...this.menuData, [dir]: children };
 				})
-				.catch(() => {});
+				.catch(() => {
+					this.menuData = { ...this.menuData, [dir]: { dirs: [], files: [] } };
+				});
 		},
-		enterMenuDir(name) {
-			this.menuDir = this.menuDir ? `${this.menuDir}/${name}` : name;
-			this.loadMenuDir();
+		/* Expand/collapse a folder inside the dropdown (VSCode: tree, not list). */
+		toggleMenuFolder(path) {
+			const open = { ...this.menuTreeOpen };
+			if (open[path]) delete open[path];
+			else {
+				open[path] = true;
+				if (!this.menuData[path]) this.loadMenuDir(path);
+			}
+			this.menuTreeOpen = open;
 		},
+		pickMenuFile(row) { this.pickPathFile(row.path); },
 		pickPathFile(name) {
 			if (!this.selected) return;
-			const p = this.menuDir ? `${this.menuDir}/${name}` : name;
+			const p = name;
 			this.pathMenuIdx = null;
 			if (p === this.selected.path) return;
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.pinnedPath = p;
-			// No git changes for this file → open it as a plain editable editor.
+			// No git baseline (unknown or untracked) → plain editable editor.
 			const inStaged = this.status.staged.some((f) => f.path === p);
-			const inChanges = this.status.changes.some((f) => f.path === p);
-			const plain = !inStaged && !inChanges;
-			this.selected = { path: p, staged: plain ? false : (inStaged && !inChanges), plain };
+			const entry = [...this.status.changes, ...this.status.staged].find((f) => f.path === p);
+			const plain = !entry || !!entry.untracked;
+			if (plain) { this.openPlainTab(p); return; }
+			this.cursorOffset = 0;
+			this._pendingCursorOffset = null;
+			this.previewTab = { path: p, staged: (inStaged && !entry) };
+			this.selected = { path: p, staged: (inStaged && !entry) };
 			this.loadDiff();
 		},
 
@@ -942,11 +1207,27 @@ const self = new Vue({
 			e.preventDefault();
 		},
 		async loadSettings() {
-			const keys = ['panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct'];
+			const keys = ['panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
 				for (const k of keys) if (s[k] !== undefined) this[k] = s[k];
+				// Restore the editor tabs: one italic preview (diff) plus pinned files.
+				const pf = s.previewFile;
+				this.previewTab = pf && pf.path ? { path: pf.path, staged: !!pf.staged } : null;
+				this.plainTabs = Array.isArray(s.openFiles)
+					? s.openFiles.filter((p) => typeof p === 'string' && p).map((p) => ({ path: p }))
+					: [];
+				const act = s.activeTab;
+				if (act && act.kind === 'plain' && act.path && this.plainTabs.some((t) => t.path === act.path)) {
+					this.pinnedPath = act.path;
+					this.selected = { path: act.path, staged: false, plain: true };
+					this._pendingCursorOffset = Number(s.openCursorOffset) || 0;
+					this.loadDiff();
+				} else if (this.previewTab) {
+					this.selected = { path: this.previewTab.path, staged: !!this.previewTab.staged };
+					this.loadDiff();
+				}
 			} catch { /* file missing / invalid → keep defaults */ }
 			this.settingsLoaded = true;
 			// If the panel was left open, create the terminal + focus it.
@@ -1007,6 +1288,14 @@ const self = new Vue({
 			this.panelMaximized = !this.panelMaximized;
 			this.$nextTick(() => this.fitTerminal());
 		},
+		/* Opening a file while the panel is maximized must reveal the editor
+		   (real VSCode restores the editor area when a file is opened). The
+		   terminal stays open at its normal size. */
+		restorePanelForEditor() {
+			if (!this.panelOpen || !this.panelMaximized) return;
+			this.panelMaximized = false;
+			this.$nextTick(() => this.fitTerminal());
+		},
 		/* Open/close the bottom panel. Opening lazily creates the xterm.js
 		   terminal (a real PTY shell over WebSocket) the first time the panel
 		   becomes visible; closing tears it down so the shell process is freed. */
@@ -1051,6 +1340,7 @@ const self = new Vue({
 			term.open(host);
 			this._xterm = term;
 			this._fit = fit;
+			this._setupTermDecorations(term);
 
 			// Report the viewport size so the PTY launches at the right dimensions
 			// (sets COLUMNS/LINES; ncurses apps like htop draw to that grid).
@@ -1068,6 +1358,7 @@ const self = new Vue({
 				const data = e.data;
 				if (typeof data === 'string') term.write(data);
 				else term.write(new Uint8Array(data));
+				this._schedulePromptScan();
 			};
 			ws.onerror = () => {
 				this.termConnecting = false;
@@ -1079,9 +1370,11 @@ const self = new Vue({
 			};
 			term.onData((data) => {
 				if (this._ws && this._ws.readyState === 1) this._ws.send(data);
+				this._trackTermInput(data);
 			});
 		},
 		destroyTerminal() {
+			this._clearTermDots();
 			if (this._ws) { try { this._ws.close(); } catch { /* noop */ } this._ws = null; }
 			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
 			this._fit = null;
@@ -1092,6 +1385,7 @@ const self = new Vue({
 		fitTerminal() {
 			if (this._fit && this._xterm) {
 				try { this._fit.fit(); } catch { /* host not laid out yet */ }
+				this._renderTermDots();
 			}
 		},
 		/* "+" button → fresh shell; trash button → clear the screen. */
@@ -1105,6 +1399,186 @@ const self = new Vue({
 		},
 		focusTerminalInput() {
 			if (this._xterm) this._xterm.focus();
+		},
+
+		/* ---- Terminal command decorations (left-gutter blue dot / current circle) ----
+		   xterm.js draws its own grid, so VSCode-style command markers can't come from
+		   DOM rows. Instead we overlay an absolutely-positioned gutter and place dots
+		   with xterm markers (which track their line as the buffer scrolls). A prompt
+		   line is detected by scanning buffer text for the bash PS1 pattern; the latest
+		   prompt is the "current" (hollow circle) and a prompt that had a command
+		   submitted flips to "executed" (blue dot). Hidden while an app holds the
+		   alternate screen buffer (htop/vim/less). */
+		_setupTermDecorations(term) {
+			this._termGutterEl = this.$el && this.$el.querySelector('.term-gutter');
+			if (this._termGutterEl) this._termGutterEl.innerHTML = '';
+			this._termDots = [];
+			this._currentDot = null;
+			this._termTyped = false;
+			this._termPendingExecute = false;
+			this._termDisp = [];
+			const push = (d) => { if (d && typeof d.dispose === 'function') this._termDisp.push(d); };
+			push(term.onScroll(() => this._renderTermDots()));
+			if (term.buffer && term.buffer.onBufferChange) {
+				push(term.buffer.onBufferChange((b) => {
+					this._renderTermDots();
+					if (b && b.type === 'normal') this._schedulePromptScan();
+				}));
+			}
+			this._schedulePromptScan();
+		},
+		_trackTermInput(data) {
+			// Detect a submitted line (Enter) with printable input since the current
+			// prompt → flag the current prompt to flip to "executed" on the next prompt.
+			if (data.indexOf('\r') !== -1 || data.indexOf('\n') !== -1) {
+				if (this._termTyped) this._termPendingExecute = true;
+				this._termTyped = false;
+				return;
+			}
+			if (data && Array.from(data).some((c) => { const x = c.charCodeAt(0); return x >= 0x20 && x <= 0x7e; })) {
+				this._termTyped = true;
+			}
+		},
+		_schedulePromptScan() {
+			if (this._termScanT) clearTimeout(this._termScanT);
+			this._termScanT = setTimeout(() => { this._termScanT = null; this._scanPrompts(); }, 110);
+		},
+		_termCellHeight() {
+			const t = this._xterm;
+			if (!t) return 0;
+			const core = t._core;
+			const d = core && core._renderService && core._renderService.dimensions;
+			if (d && d.css && d.css.cell && d.css.cell.height) return d.css.cell.height;
+			if (t.element && t.rows) return t.element.clientHeight / t.rows;
+			return 18;
+		},
+		_findPromptY() {
+			const t = this._xterm;
+			if (!t) return -1;
+			const buf = t.buffer.active;
+			if (buf.type === 'alternate') return -1;
+			// Absolute indices: a line's index is buf.baseY + its local y; the last
+			// line in the buffer is buf.length - 1. Scan the recent tail bottom-up.
+			const bottom = buf.length - 1;
+			const top = Math.max(0, bottom - 400);
+			// Match the interactive bash PS1: "user@host:path$ " (with optional command).
+			const re = /^[\w.-]+@[\w.-]+:.*\$(\s|$)/;
+			for (let y = bottom; y >= top; y--) {
+				const line = buf.getLine(y);
+				if (!line) continue;
+				const txt = line.translateToString(true);
+				if (txt && re.test(txt)) return y;
+			}
+			return -1;
+		},
+		_addTermDot(absY, type) {
+			const t = this._xterm;
+			if (!t) return null;
+			const buf = t.buffer.active;
+			// registerMarker(offset) anchors to absolute line (baseY + cursorY) + offset.
+			const offset = absY - (buf.baseY + buf.cursorY);
+			const marker = t.registerMarker(offset);
+			if (!marker) return null;
+			const el = document.createElement('div');
+			el.className = 't-dot ' + type;
+			// Dots are created imperatively, so they never receive the SFC
+			// scope attribute — style them inline instead of via scoped CSS.
+			this._styleTermDot(el, type);
+			if (this._termGutterEl) this._termGutterEl.appendChild(el);
+			const dot = { marker, type, el };
+			this._termDots.push(dot);
+			this._renderTermDots();
+			return dot;
+		},
+		_styleTermDot(el, type) {
+			el.style.position = 'absolute';
+			el.style.left = '7px';
+			el.style.width = '8px';
+			el.style.height = '8px';
+			el.style.borderRadius = '50%';
+			el.style.boxSizing = 'border-box';
+			if (type === 'executed') {
+				el.style.background = '#3fc6ff';
+				el.style.border = 'none';
+			} else {
+				el.style.background = 'transparent';
+				el.style.border = '2px solid #cccccc';
+			}
+		},
+		_setTermDotType(dot, type) {
+			if (!dot || dot.type === type) return;
+			dot.type = type;
+			dot.el.className = 't-dot ' + type;
+			this._styleTermDot(dot.el, type);
+		},
+		_removeTermDot(dot) {
+			if (!dot) return;
+			const idx = this._termDots.indexOf(dot);
+			if (idx !== -1) this._termDots.splice(idx, 1);
+			try { dot.marker.dispose(); } catch { /* noop */ }
+			if (dot.el && dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
+			if (this._currentDot === dot) this._currentDot = null;
+		},
+		_scanPrompts() {
+			const t = this._xterm;
+			if (!t) return;
+			const py = this._findPromptY();
+			if (py < 0) return;
+			if (!this._currentDot) {
+				this._currentDot = this._addTermDot(py, 'current');
+				return;
+			}
+			const curLine = this._currentDot.marker.isDisposed ? -2 : this._currentDot.marker.line;
+			if (curLine === py) return; // same prompt line, user still typing
+			// A new prompt appeared on a different line.
+			if (this._termPendingExecute) {
+				this._setTermDotType(this._currentDot, 'executed');
+				this._termPendingExecute = false;
+			} else {
+				// Moved without a submitted command (Ctrl+C / clear / redraw): drop the
+				// stale marker rather than leave a stray circle above.
+				this._removeTermDot(this._currentDot);
+			}
+			this._currentDot = this._addTermDot(py, 'current');
+		},
+		_renderTermDots() {
+			const t = this._xterm;
+			const gutter = this._termGutterEl;
+			if (!t || !gutter) return;
+			// Align the gutter overlay with the actual .xterm element (respects host padding).
+			const xel = t.element;
+			if (xel) { gutter.style.top = xel.offsetTop + 'px'; gutter.style.height = xel.clientHeight + 'px'; }
+			const alt = t.buffer.active.type === 'alternate';
+			const cellH = this._termCellHeight() || 18;
+			const vpy = t.buffer.active.viewportY;
+			const visibleH = t.rows * cellH;
+			for (let i = this._termDots.length - 1; i >= 0; i--) {
+				const dot = this._termDots[i];
+				if (dot.marker.isDisposed || dot.marker.line < 0) {
+					if (dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
+					if (this._currentDot === dot) this._currentDot = null;
+					this._termDots.splice(i, 1);
+					continue;
+				}
+				if (alt) { dot.el.style.display = 'none'; continue; }
+				const top = (dot.marker.line - vpy) * cellH + (cellH - 8) / 2;
+				if (top < -8 || top > visibleH) { dot.el.style.display = 'none'; }
+				else { dot.el.style.display = ''; dot.el.style.top = top + 'px'; }
+			}
+		},
+		_clearTermDots() {
+			if (this._termScanT) { clearTimeout(this._termScanT); this._termScanT = null; }
+			if (this._termDisp) { for (const d of this._termDisp) { try { d.dispose(); } catch { /* noop */ } } }
+			this._termDisp = [];
+			for (const dot of this._termDots || []) {
+				try { dot.marker.dispose(); } catch { /* noop */ }
+				if (dot.el && dot.el.parentNode) dot.el.parentNode.removeChild(dot.el);
+			}
+			this._termDots = [];
+			this._currentDot = null;
+			this._termTyped = false;
+			this._termPendingExecute = false;
+			if (this._termGutterEl) this._termGutterEl.innerHTML = '';
 		},
 
 		async post(endpoint, body = {}) {
@@ -1227,7 +1701,20 @@ const self = new Vue({
 		async doCommit(mode = 'commit') {
 			this.menuOpen = false;
 			const msg = this.commitMessage.trim();
-			if (!msg) { this.showNotice('Please enter a commit message', 'err'); return; }
+			if (!msg) {
+				// Like `git commit` / VSCode: open a temporary COMMIT_EDITMSG editor.
+				try {
+					const { data } = await axios.get('api/git/commit-msg.json');
+					if (data && data.ok) {
+						this.openFileForEdit({ path: data.path });
+						// Only a tab opened by this flow commits when closed.
+						this._commitEditorArmed = true;
+						return;
+					}
+				} catch (e) { /* fall through */ }
+				this.showNotice('Please enter a commit message', 'err');
+				return;
+			}
 			try {
 				if (mode !== 'amend' && !this.status.staged.length) {
 					const s = await this.post('stage', { all: true });
@@ -1236,6 +1723,8 @@ const self = new Vue({
 				const data = await this.post('commit', { message: msg, amend: mode === 'amend' });
 				if (!data.ok) { this.showNotice(data.error || 'commit failed', 'err'); await this.afterMutation(); return; }
 				this.commitMessage = '';
+				// Reset the temporary message file so the next commit starts fresh.
+				this.post('write', { path: '.git/COMMIT_EDITMSG', content: '' }).catch(() => {});
 				this.showNotice(`Committed ${data.commit ? data.commit.slice(0, 8) : ''}`.trim(), 'ok');
 				if (mode === 'push' || mode === 'sync') {
 					const p = await this.post('push');
@@ -1342,6 +1831,12 @@ const self = new Vue({
 		async saveFile() {
 			if (!this.isDirty || this.saving) return;
 			this.saving = true;
+			// Preserve caret/focus across the save. The plain view is reloaded from
+			// disk by afterMutation(), which resets the textarea (caret lost).
+			const ta = this.isPlainFile ? this.$el.querySelector('textarea.plain-code') : null;
+			const selStart = ta ? ta.selectionStart : 0;
+			const selEnd = ta ? ta.selectionEnd : 0;
+			const scrollTop = ta ? ta.scrollTop : 0;
 			try {
 				let content;
 				if (this.isPlainFile) {
@@ -1361,9 +1856,31 @@ const self = new Vue({
 				const data = await this.post('write', { path: this.selected.path, content });
 				if (!data.ok) { this.showNotice(data.error || 'save failed', 'err'); return; }
 				if (this.isPlainFile) this.plainOriginal = this.plainText;
+				// Saving the temporary commit-message file feeds the SCM input.
+				if (this.isCommitMsgPath(this.selected.path)) {
+					const m = this.commitMessageFromEditorText(this.plainText);
+					if (m) {
+						this.commitMessage = m;
+						this.showNotice('Commit message ready — click ✓ Commit.', 'ok');
+					}
+				}
 				this.edits = {};
 				this.showNotice(`Saved ${this.baseName(this.selected.path)}`, 'ok');
-				await this.afterMutation();
+				if (this.isPlainFile) {
+					// Refresh SCM state only — don't reload the editor content.
+					await this.loadStatus();
+					const el = this.$el.querySelector('textarea.plain-code');
+					if (el) {
+						el.focus();
+						el.setSelectionRange(selStart, selEnd);
+						el.scrollTop = scrollTop;
+						const gutter = this.$el.querySelector('.plain-gutter');
+						if (gutter) gutter.scrollTop = scrollTop;
+						this.onPlainCursor({ target: el });
+					}
+				} else {
+					await this.afterMutation();
+				}
 			} catch (e) {
 				this.showNotice(`save failed: ${String(e?.message || e)}`, 'err');
 			} finally {
@@ -1380,6 +1897,7 @@ const self = new Vue({
 		onPlainCursor(e) {
 			const el = e.target;
 			const pos = el.selectionStart || 0;
+			this.cursorOffset = pos;
 			const upto = el.value.slice(0, pos);
 			const nl = upto.lastIndexOf('\n');
 			this.cursorLine = upto.split('\n').length;
@@ -1396,8 +1914,51 @@ const self = new Vue({
 				else if (node && node.nodeType === 1) this.cursorCol = (sel.anchorOffset || 0) + 1;
 			}
 		},
-		/* Human-readable age for a commit time (epoch seconds). */
-		relTime(sec) {
+		/* Extension host API (client/extensions). */
+		extensionContext() {
+				return {
+					languageId: this.fileLanguage,
+					path: this.selected && this.selected.path,
+					getCurrentLine: () => this.currentEditorLine(),
+					openFile: (rel) => this.openExtensionFile(rel),
+					showError: (text) => this.showNotice(text, 'err'),
+				};
+			},
+			/* Text of the line the caret sits on: the plain editor's textarea or
+			   the focused editable diff cell. */
+			currentEditorLine() {
+				const ta = this.$el && this.$el.querySelector('.plain-code');
+				const ae = document.activeElement;
+				if (ta && (!ae || ae === ta || ae === document.body)) {
+					return this.lineAtOffset(ta.value || '', ta.selectionStart || 0);
+				}
+				if (ae && ae.matches && ae.matches('td.code.new[contenteditable="true"]')) {
+					return ae.textContent || '';
+				}
+				if (ta && this.isPlainFile) {
+					return this.lineAtOffset(ta.value || '', ta.selectionStart || 0);
+				}
+				return '';
+			},
+			lineAtOffset(text, pos) {
+				const start = text.lastIndexOf('\n', Math.max(0, pos - 1)) + 1;
+				let end = text.indexOf('\n', pos);
+				if (end < 0) end = text.length;
+				return text.slice(start, end);
+			},
+			/* Open a repo-relative file contributed by an extension as a plain
+			   (editable) editor. Returns false when the file does not exist. */
+			async openExtensionFile(rel) {
+				try {
+					const { data } = await axios.get('api/git/file.json', { params: { path: rel } });
+					if (!data || !data.ok) return false;
+				} catch (e) {
+					return false;
+				}
+				this.openFileForEdit({ path: rel });
+				return true;
+			},
+			relTime(sec) {
 			if (!sec) return 'unknown';
 			const diff = Math.max(0, Math.floor(Date.now() / 1000) - sec);
 			if (diff < 60) return 'just now';
@@ -1425,12 +1986,222 @@ const self = new Vue({
 		setActivity(name) {
 				this.activity = name;
 			},
-			closeFile() {
+			toggleSidebar() {
+				// VSCode "View: Toggle Side Bar Visibility" (Ctrl+B). The sidebar is
+				// open whenever an activity-bar view (explorer/search/scm) is active.
+				// Closing remembers the last view so reopening restores it; a bare
+				// reopen with no memory falls back to Explorer.
+				const views = ['explorer', 'search', 'scm'];
+				if (views.indexOf(this.activity) !== -1) {
+					this._lastActivity = this.activity;
+					this.activity = '';
+				} else {
+					this.activity = this._lastActivity || 'explorer';
+				}
+			},
+			/* ---- Search view (VSCode Search) ---- */
+			async runSearch(record = true) {
+				const q = this.searchQuery.trim();
+				if (!q) { this.clearSearchResults(); return; }
+				if (record) this.rememberSearch(q);
+				this.searchLoading = true;
+				try {
+					const { data } = await axios.get('api/search.json', { params: {
+						q,
+						case: this.searchCaseSensitive ? 1 : 0,
+						word: this.searchWholeWord ? 1 : 0,
+						regex: this.searchRegex ? 1 : 0,
+					} });
+					if (data && data.ok) {
+						this.searchResults = data;
+						this.searchError = '';
+					} else {
+						this.searchResults = null;
+						this.searchError = (data && data.error) || 'Search failed';
+					}
+				} catch (e) {
+					this.searchResults = null;
+					this.searchError = `Search failed: ${String(e?.message || e)}`;
+				} finally {
+					this.searchLoading = false;
+					if (this.searchEditorOpen) {
+						this.searchEditorQuery = this.searchQuery;
+						this.searchEditorResults = this.searchResults;
+					}
+				}
+			},
+			/* Query history: ArrowUp walks back through previous searches,
+			   ArrowDown returns toward the current draft (VSCode behaviour). */
+			rememberSearch(q) {
+				const hist = this.searchHistory.filter((h) => h !== q);
+				hist.unshift(q);
+				this.searchHistory = hist.slice(0, 50);
+				this.searchHistoryIndex = -1;
+				this.searchDraft = '';
+			},
+			onSearchInput() {
+				this.searchHistoryIndex = -1;
+			},
+			searchHistoryPrev() {
+				if (!this.searchHistory.length) return;
+				if (this.searchHistoryIndex === -1) this.searchDraft = this.searchQuery;
+				const next = Math.min(this.searchHistoryIndex + 1, this.searchHistory.length - 1);
+				this.searchHistoryIndex = next;
+				this.searchQuery = this.searchHistory[next];
+				this.runSearch(false);
+			},
+			searchHistoryNext() {
+				if (this.searchHistoryIndex === -1) return;
+				const next = this.searchHistoryIndex - 1;
+				this.searchHistoryIndex = next;
+				this.searchQuery = next === -1 ? this.searchDraft : this.searchHistory[next];
+				this.runSearch(false);
+			},
+			toggleSearchCase() {
+				this.searchCaseSensitive = !this.searchCaseSensitive;
+				if (this.searchQuery.trim()) this.runSearch(false);
+			},
+			toggleSearchWholeWord() {
+				this.searchWholeWord = !this.searchWholeWord;
+				if (this.searchQuery.trim()) this.runSearch(false);
+			},
+			toggleSearchRegex() {
+				this.searchRegex = !this.searchRegex;
+				if (this.searchQuery.trim()) this.runSearch(false);
+			},
+			clearSearchResults() {
+				this.searchResults = null;
+				this.searchError = '';
+				this.searchCollapsed = {};
+				if (this.searchEditorOpen) this.searchEditorResults = null;
+			},
+			toggleSearchViewAsTree() {
+				this.searchViewAsTree = !this.searchViewAsTree;
+			},
+			toggleSearchFile(path) {
+				this.searchCollapsed = { ...this.searchCollapsed, [path]: !this.searchCollapsed[path] };
+			},
+			toggleSearchFolder(path) {
+				this.searchCollapsed = { ...this.searchCollapsed, [path]: !this.searchCollapsed[path] };
+			},
+			collapseAllSearch() {
+				const next = {};
+				const files = (this.searchResults && this.searchResults.files) || [];
+				for (const f of files) {
+					next[f.path] = true;
+					const parts = f.path.split('/');
+					for (let i = 1; i < parts.length; i++) next[parts.slice(0, i).join('/')] = true;
+				}
+				this.searchCollapsed = next;
+			},
+			openSearchEditor() {
+				this.searchEditorQuery = this.searchQuery;
+				this.searchEditorResults = this.searchResults;
+				this.searchEditorOpen = true;
+				this.restorePanelForEditor();
+				if (this.searchQuery.trim() && !this.searchResults) this.runSearch();
+			},
+			closeSearchEditor() {
+				this.searchEditorOpen = false;
+			},
+			/* Split a result line into normal/highlighted parts, honouring the
+			   match-case / whole-word / regex options. */
+			highlightParts(text) {
+				const q = this.searchQuery.trim();
+				if (!q) return [{ text, hit: false }];
+				let re;
+				try {
+					if (this.searchRegex) {
+						re = new RegExp(q, this.searchCaseSensitive ? 'g' : 'gi');
+					} else {
+						let src = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+						if (this.searchWholeWord) src = `\\b${src}\\b`;
+						re = new RegExp(src, this.searchCaseSensitive ? 'g' : 'gi');
+					}
+				} catch (e) {
+					return [{ text, hit: false }];
+				}
+				const parts = [];
+				let last = 0;
+				let m;
+				while ((m = re.exec(text)) !== null) {
+					if (m.index > last) parts.push({ text: text.slice(last, m.index), hit: false });
+					if (m[0]) parts.push({ text: m[0], hit: true });
+					last = m.index + m[0].length;
+					if (!m[0]) re.lastIndex += 1;
+				}
+				if (last < text.length) parts.push({ text: text.slice(last), hit: false });
+				return parts;
+			},
+			/* Open a search hit as a plain editor and reveal the matched line. */
+			async openSearchResult(filePath, line) {
+				if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+				this.restorePanelForEditor();
+				this.searchEditorOpen = false;
+				this.pinnedPath = filePath;
+				await this.openPlainTab(filePath);
+				this.$nextTick(() => this.revealLineInPlainEditor(line));
+			},
+			revealLineInPlainEditor(line) {
+				const ta = this.$el && this.$el.querySelector('.plain-code');
+				if (!ta || !line) return;
+				const lines = (ta.value || '').split('\n');
+				if (line < 1 || line > lines.length) return;
+				let pos = 0;
+				for (let i = 0; i < line - 1; i++) pos += lines[i].length + 1;
+				ta.focus();
+				ta.setSelectionRange(pos, pos + lines[line - 1].length);
+				ta.scrollTop = Math.max(0, (line - 3) * 18);
+				this.cursorLine = line;
+			},
+			/* The temporary commit-message editor (path may be prefixed). */
+			isCommitMsgPath(p) {
+				return typeof p === 'string' && p.includes('COMMIT_EDITMSG');
+			},
+			/* Message text from the temporary COMMIT_EDITMSG editor (comments and
+			   git's status-label lines removed). */
+			commitMessageFromEditorText(text) {
+				return String(text || '').split('\n')
+					.filter((l) => {
+						const t = l.trim();
+						if (!t || t.startsWith('#')) return false;
+						return !/^(modified|new file|deleted|renamed|copied|typechange):\s/.test(t);
+					})
+					.join('\n').trim();
+			},
+			async closeFile() {
+				const sel = this.selected;
+				// Closing the temporary commit-message editor commits its message
+				// (like finishing `git commit`); an empty message aborts.
+				let commitFromEditor = false;
+				if (sel && this.isCommitMsgPath(sel.path) && this._commitEditorArmed) {
+					this._commitEditorArmed = false;
+					let m = this.commitMessageFromEditorText(this.plainText);
+					if (!m) {
+						// No unsaved text in the active editor: read the saved file.
+						try {
+							const { data } = await axios.get('api/git/file.json', { params: { path: sel.path } });
+							if (data && data.ok) m = this.commitMessageFromEditorText(data.content || '');
+						} catch (e) { /* ignore */ }
+					}
+					if (m) { this.commitMessage = m; commitFromEditor = true; }
+					else this.showNotice('Commit aborted — empty message', 'err');
+				} else if (this.isDirty && !confirm('You have unsaved changes. Close without saving?')) return;
+				if (sel) {
+					if (sel.plain) this.plainTabs = this.plainTabs.filter((t) => t.path !== sel.path);
+					else if (this.previewTab && this.previewTab.path === sel.path) this.previewTab = null;
+				}
+				this.cursorOffset = 0;
+				this._pendingCursorOffset = null;
 				this.selected = null;
 				this.diff = null;
 				this.diffLoading = false;
 				this.edits = {};
 				this.expandedFolds = {};
+				const next = this.editorTabs[0];
+				if (next && next.kind === 'plain') this.openPlainTab(next.path);
+				else if (next) { this.selected = { path: next.path, staged: !!next.staged }; this.loadDiff(); }
+				if (commitFromEditor) this.doCommit();
 			},
 			onPaneScroll(e) {
 				const el = e.target;
@@ -1490,16 +2261,46 @@ const self = new Vue({
 					this.togglePanel();
 					return;
 				}
+				// Side bar visibility toggle (VSCode "View: Toggle Side Bar
+				// Visibility", Ctrl+B). Kept global — like Ctrl+`/Ctrl+J above —
+				// so it works even while the terminal is focused; preventDefault
+				// keeps it out of the shell.
+				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey
+					&& (e.key === 'b' || e.key === 'B')) {
+					e.preventDefault();
+					this.toggleSidebar();
+					return;
+				}
 				// When the xterm.js terminal owns focus, let every other keystroke
 				// reach the shell (Ctrl+C, arrows, Ctrl+S/XOFF, function keys…)
 				// instead of hijacking them for editor/view shortcuts.
 				const ae = document.activeElement;
 				if (ae && typeof ae.closest === 'function' && ae.closest('.xterm-host')) return;
+				// Language extensions (e.g. Lean 4's F12 "Go to Definition" on
+				// imports). Ctrl+F12 is accepted because browsers reserve F12.
+				if (this._extensions && this._extensions.handleKeydown(e, this.extensionContext())) {
+					e.preventDefault();
+					return;
+				}
+				// Search view option toggles (VSCode keybindings).
+				if (this.activity === 'search' && e.altKey && !e.ctrlKey && !e.metaKey) {
+					if (e.code === 'KeyC') { this.toggleSearchCase(); e.preventDefault(); return; }
+					if (e.code === 'KeyW') { this.toggleSearchWholeWord(); e.preventDefault(); return; }
+					if (e.code === 'KeyR') { this.toggleSearchRegex(); e.preventDefault(); return; }
+				}
 				if ((e.ctrlKey || e.metaKey) && e.shiftKey) {
 					const k = e.key.toLowerCase();
 					if (k === 'e') { e.preventDefault(); this.setActivity('explorer'); return; }
 					if (k === 'f') { e.preventDefault(); this.setActivity('search'); return; }
 					if (k === 'g') { e.preventDefault(); this.setActivity('scm'); return; }
+				}
+				// Close Editor. Ctrl+W is usually reserved by the browser, so
+				// Ctrl+Alt+W is the reliable binding here; Ctrl+F4 also works where
+				// the browser doesn't claim it.
+				if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'w' || e.key === 'W')) {
+					e.preventDefault();
+					if (this.selected) this.closeFile();
+					return;
 				}
 				if ((e.ctrlKey || e.metaKey) && e.key === 'F4') {
 					e.preventDefault();
@@ -1614,12 +2415,24 @@ const self = new Vue({
 		},
 	},
 
+	created() {
+		// Extension host: language extensions contribute commands + keybindings
+		// (see client/extensions/). Registered before mount so the first
+		// keydown already dispatches to them.
+		this._extensions = new ExtensionHost().register(lean4);
+	},
+
 	mounted() {
 		this.loadStatus();
 		this.loadSettings();
 		this.pollTimer = setInterval(() => this.loadStatus(), 5000);
 		document.addEventListener('mousedown', this.onDocClick);
 		window.addEventListener('keydown', this.onKeydown);
+		// Warn before the browser closes the tab (Ctrl+W) with unsaved edits.
+		this._beforeUnload = (e) => {
+			if (this.isDirty) { e.preventDefault(); e.returnValue = ''; }
+		};
+		window.addEventListener('beforeunload', this._beforeUnload);
 		// Keep xterm fitted to the viewport when the window is resized.
 		this._termResize = () => { clearTimeout(this._termResizeT); this._termResizeT = setTimeout(() => this.fitTerminal(), 100); };
 		window.addEventListener('resize', this._termResize);
@@ -1639,6 +2452,7 @@ const self = new Vue({
 		if (this._termResizeT) clearTimeout(this._termResizeT);
 		if (this.welcomeRO) this.welcomeRO.disconnect();
 		document.removeEventListener('mousedown', this.onDocClick);
+		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
 		window.removeEventListener('keydown', this.onKeydown);
 		if (this._termResize) window.removeEventListener('resize', this._termResize);
 		this.destroyTerminal();
@@ -1649,16 +2463,25 @@ const {
 	status, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, menuOpen, expandedFolds, edits, saving,
 	viewAsTree, treeOpen, activity, showWhitespace, foldsCollapsed,
-	blameTooltip, blameText, totalChanges, commitPlaceholder, hasChanges, viewRows, selectedEntry, selectedDeleted,
+	blameTooltip, blameText, totalChanges, commitPlaceholder, commitTooltip, hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty, stagedTreeRows, changesTreeRows,
 	statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
 	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, isBlockStart, blockLen, stageBlock, revertBlock, leftPanePct, resizing, startResize, activeBlockGIdx, onRightFocus, onRightBlur,
 	generateMessage, doCommit, syncChanges, syncing, toggleFold,
 	onRightInput, saveFile, reapplyEdits, closeFile, onPaneScroll, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
-	pathParts, pathMenuIdx, dirFiles, dirDirs, menuActiveName, togglePathMenu, enterMenuDir, pickPathFile,
-	isPlainFile, plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
+	pathParts, pathMenuIdx, menuRows, menuActiveName, togglePathMenu, toggleMenuFolder, pickMenuFile, pickPathFile,
+	isPlainFile, editorTabs, tabActive, activateTab, closeTab,
+	plainText, plainLineCount, onPlainInput, onPlainScroll, onPlainCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
+	searchQuery, searchLoading, searchResults, searchRows, searchViewAsTree, searchCollapsed,
+	searchCaseSensitive, searchWholeWord, searchRegex,
+	toggleSearchCase, toggleSearchWholeWord, toggleSearchRegex,
+	searchHistoryPrev, searchHistoryNext, onSearchInput,
+	searchEditorOpen, searchEditorQuery, searchEditorResults,
+	searchError,
+	runSearch, clearSearchResults, toggleSearchViewAsTree, toggleSearchFile, toggleSearchFolder,
+	collapseAllSearch, openSearchEditor, closeSearchEditor, openSearchResult, highlightParts,
 	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity,
 	isInTextSel, clearRightSelection,
 	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, termConnecting, togglePanel, newTerminal, clearTerminal, focusTerminalInput, welcomeListHidden,
@@ -1686,6 +2509,15 @@ const {
 .codicon-screen-full::before { content: "\eb4c"; }
 .codicon-screen-normal::before { content: "\eb4d"; }
 .codicon-lock::before { content: "\ea75"; }
+.codicon-refresh::before { content: "\eb37"; }
+.codicon-clear-all::before { content: "\eabf"; }
+.codicon-new-file::before { content: "\ea7f"; }
+.codicon-list-tree::before { content: "\eb86"; }
+.codicon-list-flat::before { content: "\eb84"; }
+.codicon-case-sensitive::before { content: "\eab1"; }
+.codicon-whole-word::before { content: "\eb7e"; }
+.codicon-regex::before { content: "\eb38"; }
+.codicon-collapse-all::before { content: "\eac5"; }
 .panel-act .codicon { font-size: 16px; }
 /* ---------- welcome / default page ---------- */
 .welcome {
@@ -1698,8 +2530,8 @@ const {
   padding: 24px 0;
   /* If the hint list can't fully fit, checkWelcomeFit() hides it entirely so
      only the VSCode logo shows — never a list clipped through the middle.
-     When the panel is maximized the whole welcome is hidden via
-     .main.panel-maximized .welcome below. */
+     When the panel is maximized the whole editor group (welcome included) is
+     hidden via .main.panel-maximized .editor-group below. */
   overflow: hidden;
 }
 .welcome-list.hidden { display: none; }
@@ -1750,6 +2582,77 @@ const {
 }
 .wi-keys i { font-style: normal; color: #6b6b6b; }
 .sidebar-empty { padding: 12px 16px; color: #8a8a8a; }
+
+/* ---------- Search view (activity === 'search') ---------- */
+.search-view .scm-actions { gap: 2px; }
+.search-view .icon-btn.active { color: #ffffff; background: #37373d; }
+.search-box { padding: 8px 12px 4px; flex-shrink: 0; }
+.search-input {
+  width: 100%; box-sizing: border-box; height: 28px; padding: 0 82px 0 8px;
+  background: #313131; color: #cccccc;
+  border: 1px solid #3c3c3c; border-radius: 2px;
+  font: inherit; font-size: 12px; outline: none;
+}
+.search-input:focus { border-color: #007fd4; }
+.search-input-wrap { position: relative; }
+.search-options {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 2px;
+}
+.search-opt {
+  width: 20px; height: 20px; padding: 0; border: 1px solid transparent; border-radius: 2px;
+  background: transparent; color: #cccccc; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.search-opt .codicon { font-size: 14px; }
+.search-opt:hover { background: rgba(255, 255, 255, 0.12); }
+.search-opt.active { background: rgba(0, 127, 212, 0.2); border-color: #007fd4; color: #ffffff; }
+.search-summary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 12px; color: #858585; font-size: 12px; flex-shrink: 0;
+}
+.search-open-editor { color: #3794ff; cursor: pointer; }
+.search-open-editor:hover { text-decoration: underline; }
+.search-results { flex: 1; min-height: 0; overflow: auto; padding-bottom: 8px; }
+.search-error { padding: 4px 12px; color: #f48771; font-size: 12px; white-space: pre-wrap; }
+.sr-folder, .sr-file, .sr-match {
+  display: flex; align-items: center; gap: 6px;
+  height: 22px; padding-right: 10px; cursor: pointer;
+  font-size: 12px; white-space: nowrap;
+}
+.sr-folder:hover, .sr-file:hover, .sr-match:hover { background: #2a2d2e; }
+.sr-chevron { width: 12px; flex-shrink: 0; text-align: center; color: #cccccc; }
+.sr-folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #cccccc; font-weight: 600; }
+.sr-file-name { flex-shrink: 0; color: #cccccc; }
+.sr-file-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #8a8a8a; }
+.sr-count {
+  flex-shrink: 0; margin-left: auto;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: #4d4d4d; color: #ffffff;
+  font-size: 11px; line-height: 16px; text-align: center;
+}
+.sr-match { font-family: Menlo, Consolas, monospace; color: #cccccc; }
+.sr-line { flex-shrink: 0; min-width: 28px; text-align: right; color: #858585; }
+.sr-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sr-text mark { background: rgba(234, 92, 0, 0.33); color: #ffffff; }
+
+/* ---------- Search editor tab ---------- */
+.search-editor { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #1e1e1e; }
+.se-tabbar { display: flex; align-items: center; height: 35px; flex-shrink: 0; background: #252526; border-bottom: 1px solid #1e1e1e; }
+.se-tab { display: flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; background: #1e1e1e; border-right: 1px solid #252526; color: #cccccc; }
+.se-tab-icon { font-size: 14px; }
+.se-tab-name { max-width: 320px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-body { flex: 1; min-height: 0; overflow: auto; padding: 8px 0; }
+.se-summary { padding: 4px 16px 8px; color: #858585; font-size: 12px; }
+.se-file { margin-bottom: 6px; }
+.se-file-head { display: flex; align-items: center; gap: 8px; padding: 2px 16px; color: #cccccc; font-size: 12px; font-weight: 600; }
+.se-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.se-match {
+  display: flex; gap: 10px; padding: 1px 16px 1px 28px;
+  font-family: Menlo, Consolas, monospace; font-size: 12px; color: #cccccc;
+  cursor: pointer; white-space: nowrap;
+}
+.se-match:hover { background: #2a2d2e; }
 .activity-bar .ab-icon { cursor: pointer; }
 
 .git-app {
@@ -2172,6 +3075,7 @@ const {
 }
 .icon-btn:hover { background: rgba(255,255,255,0.12); }
 .icon-btn.active { color: #ffffff; background: #0e639c; }
+.icon-btn .codicon { font-size: 16px; }
 
 /* status colors (VSCode Dark+) */
 .s-M { color: #e2c08d; }   /* modified */
@@ -2184,6 +3088,9 @@ const {
 
 /* ---------- main / diff editor ---------- */
 .main { flex: 1; min-width: 0; background: var(--bg-main); display: flex; flex-direction: column; overflow: hidden; }
+/* Contains the file tab, breadcrumb and editor content; hidden as a unit when
+   the bottom panel is maximized so the panel can fill the whole main area. */
+.editor-group { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .empty { margin: auto; text-align: center; color: #858585; padding: 60px 20px; }
 .empty-big { font-size: 56px; color: #3c3c3c; margin-bottom: 12px; }
 
@@ -2202,15 +3109,16 @@ const {
   padding: 0 14px;
   height: 35px;
   line-height: 35px;
-  background: #1e1e1e;
-  border-right: 1px solid #252526;
+  background: #252526;
+  cursor: pointer;
+  border-right: 1px solid #1e1e1e;
   min-width: 0;
-  box-shadow: inset 0 1px 0 #2a2d2e;
 }
+.tab-side.active { background: #1e1e1e; }
 .tab-icon { width: 14px; height: 14px; flex: none; color: #c5c5c5; }
 .tab-name { color: #e0e0e0; font-size: 13px; }
 .tab-name.deleted { color: #f48771; }
-.tab-name.unmodified { font-style: italic; }
+.tab-name.preview { font-style: italic; }
 .tab-deleted { color: #f48771; font-size: 11px; }
 /* read-only indicator for staged (Index) files, VSCode uses codicon "lock" */
 .tab-lock { font-size: 13px; color: #858585; line-height: 1; }
@@ -2315,7 +3223,12 @@ const {
   padding: 4px 12px; color: #cccccc; cursor: pointer; white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis;
 }
-.pm-chevron { color: #858585; margin-right: 4px; font-size: 11px; }
+.pm-chevron {
+  color: #858585; margin-right: 4px; font-size: 11px;
+  display: inline-block; width: 10px; text-align: center;
+  transition: transform 0.12s ease;
+}
+.pm-chevron.open { transform: rotate(90deg); }
 .path-menu-item:hover { background: #04395e; color: #ffffff; }
 .path-menu-item.active { background: #094771; color: #ffffff; }
 .path-menu-empty { padding: 4px 12px; color: #858585; }
@@ -2515,8 +3428,9 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
   background: #181818;
 }
 .panel.maximized { flex: 1; height: auto; min-height: 0; }
-.main.panel-maximized .welcome,
-.main.panel-maximized .d2h-split { display: none; }
+/* Maximized panel: hide the entire editor group (file tab, breadcrumb,
+   content) so the panel fills the main area — matches real VSCode. */
+.main.panel-maximized .editor-group { display: none; }
 .panel-header {
   height: 30px;
   flex-shrink: 0;
@@ -2564,9 +3478,15 @@ tr.row-fold:hover td.fold-cell { background: #2a2d2e; }
   line-height: 1.5;
   color: #cccccc;
 }
-/* xterm.js fills the panel body; it manages its own scrolling/viewport. */
-.xterm-host { height: 100%; padding: 4px 6px; box-sizing: border-box; }
+/* xterm.js fills the panel body; it manages its own scrolling/viewport.
+   Left padding reserves the command-decoration gutter (blue dot / circle). */
+.xterm-host { position: relative; height: 100%; padding: 4px 6px 4px 22px; box-sizing: border-box; }
 .term-connecting { padding: 8px 12px; color: #858585; }
+/* Left-gutter command decorations (real VSCode parity): a BLUE filled dot marks
+   an already-executed command; a hollow circle marks the current prompt line. */
+.term-gutter { position: absolute; left: 0; pointer-events: none; z-index: 5; }
+/* .t-dot elements are created imperatively in JS and therefore carry no SFC
+   scope attribute; their size/colour are set inline by _styleTermDot(). */
 /* Left-gutter command decorations, matching real VSCode's terminal:
    a BLUE filled dot marks an already-executed command; a GRAY (non-blue)
    outline circle marks the current prompt line ready to execute. Output

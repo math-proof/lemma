@@ -19,10 +19,11 @@ private lemma Fun
 -- given
   (n : ℕ) :
 -- imply
-  (0 : Fin (d + (n - d)) → α).drop d = (0 : Fin (n - d) → α) := by
+  (0 : Fin n → α).drop d = (0 : Fin (n - d) → α) := by
 -- proof
   ext i
-  simp [Function.drop]
+  simp [Function.drop, List.Vector.get_eq_get_toList, List.Vector.toList_drop,
+    List.Vector.toList_ofFn, List.getElem_drop]
 
 
 -- created on 2025-11-30

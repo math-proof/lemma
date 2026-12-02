@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, ensureCommitMsgTemplate } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -391,7 +391,20 @@ app.get('/:userSegment/api/folder-search.json', ensureProjectUser, (req, res) =>
   }
 });
 
-/** VSCode-like git GUI: status + side-by-side diff for this repo. */
+/** VSCode-like Search view: recursive literal text search across the worktree. */
+app.get('/:userSegment/api/search.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await searchRepoContent(String(req.query.q ?? ''), {
+      caseSensitive: String(req.query.case ?? '') === '1',
+      wholeWord: String(req.query.word ?? '') === '1',
+      regex: String(req.query.regex ?? '') === '1',
+    }));
+  } catch (e) {
+    console.error('[search]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e), files: [], total: 0, fileCount: 0, truncated: false });
+  }
+});
+
 app.get('/:userSegment/api/git/status.json', ensureProjectUser, async (_req, res) => {
   try {
     res.json(await getGitStatus());
@@ -536,6 +549,16 @@ app.get('/:userSegment/api/git/file.json', ensureProjectUser, async (req, res) =
     res.json(await readFileContent(String(req.query.path ?? '')));
   } catch (e) {
     console.error('[git file]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Temporary commit-message editor (empty commit message → like `git commit`). */
+app.get('/:userSegment/api/git/commit-msg.json', ensureProjectUser, async (_req, res) => {
+  try {
+    res.json(await ensureCommitMsgTemplate());
+  } catch (e) {
+    console.error('[git commit-msg]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
