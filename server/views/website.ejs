@@ -75,8 +75,6 @@
 
 <script	src="../node_modules/highlight.js/lib/highlight.js"></script>
 <script src="../node_modules/marked/marked.min.js"></script>
-<script src="../node_modules/axios/dist/axios.min.js"></script>
-<script src="../node_modules/qs/dist/qs.js"></script>
 <script src="../js/py.js"></script>
 <script src="../js/std.js"></script>
 <script type=module>
@@ -85,7 +83,7 @@ hljs.initHighlightingOnLoad();
 
 var url = `../md/<%= lang %>/<%= section %>.md`;
 
-var text = await get(url);
+var text = await (await fetch(url)).text();
 url = url.slice(0, -3);
 
 text = text.transform(/(?<=\n)!\[(.+)\]\((.+)\)/g, m=>{

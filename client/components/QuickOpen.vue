@@ -23,6 +23,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 
 const emit = defineEmits(['close', 'open-file']);
 

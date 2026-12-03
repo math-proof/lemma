@@ -65,6 +65,7 @@ export const activity = {
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 import OpenEditors from "./OpenEditors.vue";
 
 const props = defineProps({

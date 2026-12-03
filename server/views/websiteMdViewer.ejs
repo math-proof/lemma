@@ -20,14 +20,12 @@ body {
 
 <script src="node_modules/highlight.js/lib/highlight.js" defer></script>
 <script src="node_modules/marked/marked.min.js" defer></script>
-<script src="node_modules/axios/dist/axios.min.js" defer></script>
-<script src="node_modules/qs/dist/qs.js" defer></script>
 <script src="js/py.js" defer></script>
 <script src="js/std.js" defer></script>
 <script type="module">
 	hljs.initHighlightingOnLoad();
 	var url = '<%= fetchPath %>';
-	get(url).then(text =>{
+	fetch(url).then(r => r.text()).then(text =>{
     	url = url.slice(0, -3);
     	var newText = [];
     	var start = 0;

@@ -40,6 +40,7 @@
 import lemma from "./lemma.vue"
 import preamble from "./preamble.vue"
 import Vue from "../js/vue.js";
+import { form_post } from "../js/http.js";
 import { mounted, click_left as clickLeftDocument, fetch_lemma } from "../js/lemma.js";
 import { flattenOpens } from "../js/codeMirrorEditor.js";
 import { tactics } from "../js/lean-tactics.js";

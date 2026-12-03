@@ -6,6 +6,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import { form_post } from "../js/http.js";
 import render from "./render.vue";
 import newInput from "./newInput.vue";
 

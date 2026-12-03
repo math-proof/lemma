@@ -7,6 +7,7 @@
 <script setup>
 import lemma from "./lemma.vue"
 import Vue from "../js/vue.js"
+import { form_post } from "../js/http.js";
 import { mounted, click_left } from "../js/lemma.js"
 
 console.log('import mathlib.vue');

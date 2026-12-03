@@ -7,7 +7,10 @@
              :class="{ active: activity === item.id }" :title="item.title"
              @click="clickActivity(item.id)">
           <span class="codicon" :class="item.icon" aria-hidden="true"></span>
-          <span v-if="item.badge && totalChanges" class="ab-badge">{{ totalChanges }}</span>
+          <span v-if="item.badge && (totalChanges || (syncing && item.id === 'scm'))" class="ab-badge" :class="{ 'ab-badge-spin': syncing && item.id === 'scm' }">
+            <template v-if="syncing && item.id === 'scm'"><span class="ab-spinner"></span></template>
+            <template v-else>{{ totalChanges }}</template>
+          </span>
         </div>
       </div>
 
@@ -187,6 +190,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 // Bottom panel (xterm.js PTY terminal) lives in its own SFC.
 import TerminalPanel from "./TerminalPanel.vue";
 // Source Control sidebar lives in its own SFC.
@@ -1964,6 +1968,26 @@ const {
   text-align: center;
   pointer-events: none;
 }
+/* While syncing, the SCM count badge turns into a small spinning circle (VSCode). */
+.ab-icon .ab-badge.ab-badge-spin {
+  border-radius: 50%;
+  width: 16px;
+  min-width: 16px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.ab-icon .ab-badge .ab-spinner {
+  width: 10px;
+  height: 10px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: ab-badge-spin 0.8s linear infinite;
+}
+@keyframes ab-badge-spin { to { transform: rotate(360deg); } }
 
 /* ---------- sidebar ---------- */
 .sidebar {

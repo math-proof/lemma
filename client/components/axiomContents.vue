@@ -139,6 +139,7 @@
 
 <script setup>
 import Vue from '../js/vue.js';
+import { form_post } from '../js/http.js';
 import searchForm from './searchForm.vue';
 
 const props = defineProps(['packages', 'theorems']);

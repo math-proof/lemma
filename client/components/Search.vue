@@ -114,6 +114,7 @@ export const activity = {
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 
 const props = defineProps({
   sidebarWidth: Number,

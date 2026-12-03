@@ -12,6 +12,8 @@ function ensureCodeMirror() {
 }
 
 /** CM5-compat API from `codemirrorBoot.js` (ready once any editor has mounted). */
+import { form_post } from "./http.js";
+
 function cmBoot() {
 	return window.cmBoot;
 }

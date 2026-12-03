@@ -79,6 +79,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import { form_post } from "../js/http.js";
 import renderLean from "./renderLean.vue";
 import MarkdownParser from "../../server/parser/markdown.mjs";
 

@@ -21,9 +21,9 @@
         ></textarea>
         <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
       </div>
-      <div v-if="status.ahead > 0 && !hasChanges" class="commit-row" :class="{ 'row-disabled': syncing }">
-        <button class="commit-btn sync-btn" :disabled="syncing" @click="syncChanges()">
-          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div v-if="status.ahead > 0 && !hasChanges" class="commit-row">
+        <button class="commit-btn sync-btn" :disabled="syncing" :title="syncing ? 'Synchronizing Changes...' : syncTooltip" @click="syncChanges()">
+          <svg class="sync-icon" :class="{ spinning: syncing }" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
             <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
           </svg>
@@ -233,6 +233,11 @@ const self = new Vue({
         ? `Commit Changes on "${this.status.branch}"`
         : 'Commit Changes';
     },
+    /* Rest tooltip for the "Sync Changes" button (becomes "Synchronizing Changes..." mid-flight). */
+    syncTooltip() {
+      const n = this.status.ahead || 0;
+      return n > 0 ? `Sync Changes ${n}` : 'Sync Changes';
+    },
   },
 
   methods: {
@@ -290,7 +295,7 @@ const self = new Vue({
 });
 
 const {
-  menuOpen, hasChanges, commitPlaceholder, commitTooltip,
+  menuOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
   toggleViewAsTree, toggleStagedOpen, toggleChangesOpen, toggleFolder,
   onCommitInput, selectFile, openFileForEdit, stageFile, unstageFile,
@@ -395,6 +400,12 @@ const {
 }
 .commit-btn.sync-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .sync-arrow { font-weight: 700; }
+/* While a sync is in flight VSCode spins the circular-arrows icon clockwise and
+   keeps the bar at full opacity (only re-clicks are suppressed). */
+.sync-icon { transform-origin: 50% 50%; }
+.sync-icon.spinning { animation: scm-sync-spin 1s linear infinite; }
+@keyframes scm-sync-spin { to { transform: rotate(360deg); } }
+.sync-btn:disabled { cursor: default; opacity: 1; color: #ffffff; }
 .commit-more {
   width: 24px;
   background: transparent;
