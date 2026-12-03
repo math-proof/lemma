@@ -1,11 +1,17 @@
 <template>
   <div class="plain-editor">
+    <FilePathSelector
+      :selected-path="path"
+      :selected-deleted="selectedDeleted"
+      :missing-paths="missingPaths"
+      @pick-file="$emit('pick-file', $event)" />
     <div class="cm-host"></div>
   </div>
 </template>
 
 <script setup>
 import Vue from "../js/vue.js";
+import FilePathSelector from "./FilePathSelector.vue";
 import { EditorState, Compartment } from "@codemirror/state";
 import {
   EditorView, lineNumbers, keymap, drawSelection, highlightSpecialChars,
@@ -28,8 +34,11 @@ const props = defineProps({
   path: String,
   // { offset, end, nonce } — parent-driven caret/focus request.
   caret: Object,
+  // Breadcrumb context (the path bar lives inside this editor).
+  selectedDeleted: Boolean,
+  missingPaths: { type: Object, default: () => ({}) },
 });
-const emit = defineEmits(['input', 'cursor']);
+const emit = defineEmits(['input', 'cursor', 'pick-file']);
 
 /* Language by file extension. .vue is highlighted as HTML (Markup + embedded
    <script>/<style>), .sh/.lean via CodeMirror StreamLanguage modes. */
@@ -192,7 +201,7 @@ const { applyCaret, reportCursor } = self.globals;
 
 <style scoped>
 .plain-editor {
-  flex: 1; min-height: 0; display: flex; overflow: hidden;
+  flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden;
   background: #1e1e1e; color: #d4d4d4;
 }
 .cm-host {

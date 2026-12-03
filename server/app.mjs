@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -496,19 +496,6 @@ app.post('/:userSegment/api/settings', ensureProjectUser, async (req, res) => {
     res.json(await saveVscodeSettings(req.body));
   } catch (e) {
     console.error('[settings]', e);
-    res.status(500).json({ ok: false, error: String(e?.message || e) });
-  }
-});
-
-/* ---- Web UI terminal history (.vscode/terminal-history.json, gitignored) ---- */
-app.get('/:userSegment/api/terminal/history.json', ensureProjectUser, async (_req, res) => {
-  res.json(await getTerminalHistory());
-});
-app.post('/:userSegment/api/terminal/history', ensureProjectUser, async (req, res) => {
-  try {
-    res.json(await saveTerminalHistory(req.body?.history));
-  } catch (e) {
-    console.error('[terminal-history]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });

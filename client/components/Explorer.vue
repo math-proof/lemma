@@ -7,30 +7,16 @@
       </div>
     </div>
 
-    <!-- Open Editors -->
-    <div class="ex-section">
-      <div class="group-title" @click="openEditorsOpen = !openEditorsOpen">
-        <span class="caret" :class="{ collapsed: !openEditorsOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
-        <span class="gt-label">Open Editors</span>
-        <div class="group-actions" @click.stop>
-          <button class="icon-btn" title="New Untitled Text File" @click="newUntitled"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
-          <button class="icon-btn" title="Save All" @click="saveAll"><span class="codicon codicon-save-all" aria-hidden="true"></span></button>
-          <button class="icon-btn" title="Close All Editors" @click="closeAll"><span class="codicon codicon-close-all" aria-hidden="true"></span></button>
-        </div>
-      </div>
-      <div v-show="openEditorsOpen" class="file-list">
-        <div v-for="tab in editorTabs" :key="tab.kind + ':' + tab.path"
-             class="file-item ex-row" :class="{ active: tabActive(tab) }"
-             @click="activateTab(tab)">
-          <span class="codicon codicon-file ex-icon" aria-hidden="true"></span>
-          <span class="file-name" :class="{ preview: tab.kind === 'preview', deleted: tabMissing(tab) }">
-            <span class="basename">{{ baseName(tab.path) }}</span>
-          </span>
-          <button class="icon-btn ex-close" title="Close Editor" @click.stop="closeTab(tab)"><span class="codicon codicon-close" aria-hidden="true"></span></button>
-        </div>
-        <div v-if="!editorTabs.length" class="ex-empty">No open editors</div>
-      </div>
-    </div>
+    <!-- Open Editors (own SFC; order comes from vscode.vue's editorTabs) -->
+    <OpenEditors :tabs="editorTabs"
+                 :selected="selected"
+                 :missing-paths="missingPaths"
+                 :search-editor-active="searchEditorActive"
+                 @activate-tab="$emit('activate-tab', $event)"
+                 @close-tab="$emit('close-tab', $event)"
+                 @new-untitled="$emit('new-untitled')"
+                 @save-all="$emit('save-all')"
+                 @close-all="$emit('close-all')" />
 
     <!-- Workspace folder -->
     <div class="ex-section">
@@ -68,8 +54,18 @@
   </aside>
 </template>
 
+<script>
+/* Activity-bar entry contributed by this view (rendered generically by vscode.vue). */
+export const activity = {
+  id: 'explorer',
+  title: 'Explorer (Ctrl+Shift+E)',
+  icon: 'codicon-files',
+};
+</script>
+
 <script setup>
 import Vue from "../js/vue.js";
+import OpenEditors from "./OpenEditors.vue";
 
 const props = defineProps({
   sidebarWidth: Number,
@@ -78,6 +74,7 @@ const props = defineProps({
   selected: Object,
   missingPaths: Object,
   refreshKey: Number,
+  searchEditorActive: Boolean,
 });
 const emit = defineEmits([
   'open-file', 'open-created', 'activate-tab', 'close-tab',
@@ -91,7 +88,6 @@ const self = new Vue({
     return {
       explorerRootName: '',
       explorerRootOpen: true,
-      openEditorsOpen: true,
       explorerOpen: {},      // folder path -> true when expanded
       explorerData: {},      // dir path -> [{ name, path, dir }]
       explorerLoading: false,
@@ -151,19 +147,6 @@ const self = new Vue({
   },
 
   methods: {
-    baseName(p) {
-      const i = p.lastIndexOf('/');
-      return i >= 0 ? p.slice(i + 1) : p;
-    },
-    tabActive(tab) {
-      if (!this.selected) return false;
-      return this.selected.path === tab.path &&
-        (tab.kind === 'plain' ? !!this.selected.plain : !this.selected.plain);
-    },
-    tabMissing(tab) {
-      return !!(tab && this.missingPaths && this.missingPaths[tab.path]);
-    },
-
     /* ---- lazily loaded tree ---- */
     loadExplorerDir(dir = '') {
       this.explorerLoading = true;
@@ -261,9 +244,9 @@ const self = new Vue({
 });
 
 const {
-  explorerRootName, explorerRootOpen, openEditorsOpen, explorerOpen,
+  explorerRootName, explorerRootOpen, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft,
-  explorerRows, baseName, tabActive, tabMissing,
+  explorerRows,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
   activateTab, closeTab, newUntitled, saveAll, closeAll,
@@ -338,28 +321,6 @@ const {
 .group-title:hover .group-actions { opacity: 1; }
 
 .file-list { font-size: 13px; }
-.file-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 12px 2px 22px;
-  height: 22px;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  position: relative;
-}
-.file-item:hover { background: var(--hover); }
-.file-item.active { background: var(--selected); }
-.file-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.file-name .basename { color: #cccccc; }
-.file-name.deleted, .file-name.deleted .basename { text-decoration: line-through; text-decoration-color: #f48771; }
 
 /* shared icon button */
 .icon-btn {
@@ -431,15 +392,6 @@ const {
 .explorer-view .ex-name.status-untracked,
 .explorer-view .ex-name.status-staged { color: #73c991; }
 .explorer-view .ex-name.status-ignored { color: #8c8c8c; }
-.explorer-view .file-item .file-name.preview .basename { font-style: italic; }
-.explorer-view .ex-close {
-  display: none;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-}
-.explorer-view .ex-row:hover .ex-close { display: inline-flex; }
-.explorer-view .ex-close .codicon { font-size: 14px; }
 .explorer-view .ex-empty {
   padding: 4px 12px;
   font-size: 12px;

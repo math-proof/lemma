@@ -655,6 +655,9 @@ const SETTING_DEFAULTS = {
   openFiles: [],
   previewFile: null,
   activeTab: null,
+  // Search editors are editor tabs too: persist each query + its search options.
+  searchEditors: [],
+  searchEditorActiveId: null,
   openCursorOffset: 0,
 };
 
@@ -693,6 +696,35 @@ function sanitizeSettings(raw) {
       }
       continue;
     }
+    if (key === 'searchEditors') {
+      if (Array.isArray(v)) {
+        out[key] = v
+          .filter((e) => e && typeof e === 'object' && typeof e.query === 'string' && e.query.trim())
+          .slice(0, 10)
+          .map((e, i) => {
+            const o = (e.options && typeof e.options === 'object') ? e.options : {};
+            return {
+              id: (typeof e.id === 'string' && e.id) ? e.id : `se-${i + 1}`,
+              query: e.query,
+              options: {
+                caseSensitive: !!o.caseSensitive,
+                wholeWord: !!o.wholeWord,
+                regex: !!o.regex,
+                include: typeof o.include === 'string' ? o.include : '',
+                exclude: typeof o.exclude === 'string' ? o.exclude : '',
+                useExcludeSettings: o.useExcludeSettings !== false,
+                onlyOpenEditors: !!o.onlyOpenEditors,
+                onlyChangedFiles: !!o.onlyChangedFiles,
+              },
+            };
+          });
+      }
+      continue;
+    }
+    if (key === 'searchEditorActiveId') {
+      if (v === null || (typeof v === 'string' && v)) out[key] = v;
+      continue;
+    }
     if (key === 'activity') {
       // '' = sidebar hidden (Ctrl+B), otherwise the last visible view.
       if (v === '' || v === 'explorer' || v === 'search' || v === 'scm') out[key] = v;
@@ -718,43 +750,6 @@ export async function saveVscodeSettings(patch) {
     await mkdir(path.dirname(WEB_SETTINGS_PATH), { recursive: true });
     await fsWriteFile(WEB_SETTINGS_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
     return { ok: true, settings: next };
-  } catch (e) {
-    return { ok: false, error: String(e?.message || e) };
-  }
-}
-
-/* ---------- Web UI terminal history (.vscode/terminal-history.json) ----------
- * Persists the bottom-panel command history across reloads, mirroring a real
- * shell's ~/.bash_history. Gitignored → per-checkout, never committed.
- */
-
-const TERMINAL_HISTORY_PATH = path.join(REPO_ROOT, '.vscode', 'terminal-history.json');
-const TERMINAL_HISTORY_LIMIT = 1000;
-
-/** Keep only strings, drop empties, and cap to the newest LIMIT entries. */
-function sanitizeHistory(raw) {
-  if (!Array.isArray(raw)) return [];
-  const out = [];
-  for (const v of raw) {
-    if (typeof v === 'string' && v.trim()) out.push(v);
-  }
-  return out.length > TERMINAL_HISTORY_LIMIT ? out.slice(-TERMINAL_HISTORY_LIMIT) : out;
-}
-
-export async function getTerminalHistory() {
-  let stored = [];
-  try {
-    stored = JSON.parse(await readFile(TERMINAL_HISTORY_PATH, 'utf8'));
-  } catch { /* missing or invalid file → empty */ }
-  return { ok: true, history: sanitizeHistory(stored) };
-}
-
-export async function saveTerminalHistory(history) {
-  const next = sanitizeHistory(history);
-  try {
-    await mkdir(path.dirname(TERMINAL_HISTORY_PATH), { recursive: true });
-    await fsWriteFile(TERMINAL_HISTORY_PATH, JSON.stringify(next, null, 2) + '\n', 'utf8');
-    return { ok: true, history: next };
   } catch (e) {
     return { ok: false, error: String(e?.message || e) };
   }

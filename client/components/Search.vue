@@ -103,6 +103,15 @@
   </aside>
 </template>
 
+<script>
+/* Activity-bar entry contributed by this view (rendered generically by vscode.vue). */
+export const activity = {
+  id: 'search',
+  title: 'Search (Ctrl+Shift+F)',
+  icon: 'codicon-search',
+};
+</script>
+
 <script setup>
 import Vue from "../js/vue.js";
 
@@ -112,10 +121,9 @@ const props = defineProps({
   openPaths: Array,
   history: Array,
   detailsOpen: Boolean,
-  editorOpen: Boolean,
 });
 const emit = defineEmits([
-  'open-result', 'open-editor', 'editor-sync', 'focus-path',
+  'open-result', 'open-editor', 'focus-path',
   'history', 'details-open', 'after-mutation', 'notice',
 ]);
 
@@ -318,7 +326,6 @@ const self = new Vue({
         this.error = `Search failed: ${String(e?.message || e)}`;
       } finally {
         this.loading = false;
-        if (this.editorOpen) emit('editor-sync', { query: this.query, results: this.results });
       }
     },
     /* Replace All across the repo, using the current query + filters
@@ -421,7 +428,6 @@ const self = new Vue({
       this.results = null;
       this.error = '';
       this.collapsed = {};
-      if (this.editorOpen) emit('editor-sync', { query: this.query, results: null });
     },
     toggleViewAsTree() {
       this.viewAsTree = !this.viewAsTree;
@@ -449,7 +455,21 @@ const self = new Vue({
     openResult(filePath, line) { emit('open-result', filePath, line); },
     async openEditor() {
       if (this.query.trim() && !this.results) await this.runSearch();
-      emit('open-editor', { query: this.query, results: this.results });
+      emit('open-editor', { query: this.query, results: this.results, options: this.searchOptions() });
+    },
+    /* Search options captured with the search-editor tab, so it can be
+       persisted (and re-run on restore) like a real editor. */
+    searchOptions() {
+      return {
+        caseSensitive: this.caseSensitive,
+        wholeWord: this.wholeWord,
+        regex: this.regex,
+        include: this.include,
+        exclude: this.exclude,
+        useExcludeSettings: this.useExcludeSettings,
+        onlyOpenEditors: this.onlyOpenEditors,
+        onlyChangedFiles: this.onlyChangedFiles,
+      };
     },
   },
 });
@@ -573,7 +593,7 @@ const {
   font: inherit; font-size: 12px; outline: none;
 }
 .search-input:focus { border-color: #007fd4; }
-.search-input-wrap { position: relative; }
+.search-input-wrap { position: relative; flex: 1; min-width: 0; }
 .search-options {
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
   display: flex; gap: 2px;

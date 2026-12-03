@@ -166,6 +166,17 @@
   </aside>
 </template>
 
+<script>
+/* Activity-bar entry contributed by this view (rendered generically by vscode.vue).
+   The badge shows the number of changed files. */
+export const activity = {
+  id: 'scm',
+  title: 'Source Control (Ctrl+Shift+G)',
+  icon: 'codicon-source-control',
+  badge: true,
+};
+</script>
+
 <script setup>
 import Vue from "../js/vue.js";
 

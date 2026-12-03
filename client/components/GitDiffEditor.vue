@@ -1,100 +1,115 @@
 <template>
-  <div class="d2h-split">
-    <!-- left comparison side (HEAD / Index) -->
-    <div class="d2h-pane left" :style="{ flexGrow: leftPanePct }" @scroll="syncScroll($event)">
-      <table class="d2h" cellspacing="0" cellpadding="0">
-      <colgroup>
-        <col class="col-old-ln"><col class="col-old"><col class="col-act">
-      </colgroup>
-      <tbody>
-        <template v-for="(item, i) in rows">
-          <tr v-if="item.type === 'row'" :key="'l' + i" :class="'row-' + item.row.kind">
-            <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
-            <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
-            <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === activeBlockGIdx }">
-              <div v-if="isBlockStart(i) && item.gIdx === activeBlockGIdx" class="blk-actions"
-                   :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
-                <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="$emit('revert-block')">
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
-                </button>
-                <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="$emit('stage-block')">
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10"/><path d="M3 8h10"/></svg>
-                </button>
-              </div>
-            </td>
-          </tr>
-          <tr v-else :key="'lf' + i" class="row-fold"
-              :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
-              @dblclick="$emit('fold-toggle', item.key)">
-            <td colspan="3" class="fold-cell">
-              <button class="fold-toggle"
-                      :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
-                      @click.stop="$emit('fold-toggle', item.key)">
-                <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
-                </svg>
-                <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
-                </svg>
-              </button>
-              <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
-            </td>
-          </tr>
-        </template>
-      </tbody>
-      </table>
+  <div class="git-diff-editor">
+    <FilePathSelector
+      :selected-path="selectedPath"
+      :selected-deleted="selectedDeleted"
+      :missing-paths="missingPaths"
+      @pick-file="$emit('pick-file', $event)" />
+
+    <div v-if="loading" class="empty">loading…</div>
+    <div v-else-if="binary" class="empty">Binary file — diff not shown.</div>
+    <div v-else-if="!rows || !rows.length" class="empty">
+      No {{ staged ? 'staged' : 'working tree' }} changes in this file.
     </div>
 
-    <!-- draggable splitter between the two comparison views -->
-    <div class="d2h-splitter" :class="{ resizing }" @mousedown="startResize"></div>
+    <div v-else class="d2h-split">
+      <!-- left comparison side (HEAD / Index) -->
+      <div class="d2h-pane left" :style="{ flexGrow: leftPanePct }" @scroll="syncScroll($event)">
+        <table class="d2h" cellspacing="0" cellpadding="0">
+        <colgroup>
+          <col class="col-old-ln"><col class="col-old"><col class="col-act">
+        </colgroup>
+        <tbody>
+          <template v-for="(item, i) in rows">
+            <tr v-if="item.type === 'row'" :key="'l' + i" :class="'row-' + item.row.kind">
+              <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
+              <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
+              <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === activeBlockGIdx }">
+                <div v-if="isBlockStart(i) && item.gIdx === activeBlockGIdx" class="blk-actions"
+                     :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
+                  <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="$emit('revert-block')">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
+                  </button>
+                  <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="$emit('stage-block')">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10"/><path d="M3 8h10"/></svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr v-else :key="'lf' + i" class="row-fold"
+                :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
+                @dblclick="$emit('fold-toggle', item.key)">
+              <td colspan="3" class="fold-cell">
+                <button class="fold-toggle"
+                        :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
+                        @click.stop="$emit('fold-toggle', item.key)">
+                  <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
+                  </svg>
+                  <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
+                  </svg>
+                </button>
+                <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+        </table>
+      </div>
 
-    <!-- right comparison side (Working Tree) -->
-    <div class="d2h-pane right" :style="{ flexGrow: 100 - leftPanePct }" @scroll="syncScroll($event)">
-      <table class="d2h" cellspacing="0" cellpadding="0">
-      <colgroup>
-        <col class="col-new-ln"><col class="col-new">
-      </colgroup>
-      <tbody>
-        <template v-for="(item, i) in rows">
-          <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
-            <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
-            <td class="code new" :class="[item.row.kind, { empty: !item.row.right, 'text-sel': inSel(item.gIdx) }]"
-                :contenteditable="canEditRight && !!item.row.right"
-                :data-row-idx="item.gIdx"
-                spellcheck="false"
-                @focus="$emit('right-focus', item)"
-                @blur="$emit('right-blur')"
-                @mousedown="$emit('clear-selection')"
-                @click="$emit('right-cursor', item)"
-                @keyup="$emit('right-cursor', item)"
-                @input="$emit('edit', item, $event)"><template v-if="intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.right ? item.row.right.text : '' }}</template></td>
-          </tr>
-          <tr v-else :key="'rf' + i" class="row-fold"
-              :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
-              @dblclick="$emit('fold-toggle', item.key)">
-            <td colspan="2" class="fold-cell">
-              <button class="fold-toggle"
-                      :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
-                      @click.stop="$emit('fold-toggle', item.key)">
-                <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
-                </svg>
-                <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
-                </svg>
-              </button>
-              <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
-            </td>
-          </tr>
-        </template>
-      </tbody>
-      </table>
+      <!-- draggable splitter between the two comparison views -->
+      <div class="d2h-splitter" :class="{ resizing }" @mousedown="startResize"></div>
+
+      <!-- right comparison side (Working Tree) -->
+      <div class="d2h-pane right" :style="{ flexGrow: 100 - leftPanePct }" @scroll="syncScroll($event)">
+        <table class="d2h" cellspacing="0" cellpadding="0">
+        <colgroup>
+          <col class="col-new-ln"><col class="col-new">
+        </colgroup>
+        <tbody>
+          <template v-for="(item, i) in rows">
+            <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
+              <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
+              <td class="code new" :class="[item.row.kind, { empty: !item.row.right, 'text-sel': inSel(item.gIdx) }]"
+                  :contenteditable="canEditRight && !!item.row.right"
+                  :data-row-idx="item.gIdx"
+                  spellcheck="false"
+                  @focus="$emit('right-focus', item)"
+                  @blur="$emit('right-blur')"
+                  @mousedown="$emit('clear-selection')"
+                  @click="$emit('right-cursor', item)"
+                  @keyup="$emit('right-cursor', item)"
+                  @input="$emit('edit', item, $event)"><template v-if="intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.right ? item.row.right.text : '' }}</template></td>
+            </tr>
+            <tr v-else :key="'rf' + i" class="row-fold"
+                :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
+                @dblclick="$emit('fold-toggle', item.key)">
+              <td colspan="2" class="fold-cell">
+                <button class="fold-toggle"
+                        :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
+                        @click.stop="$emit('fold-toggle', item.key)">
+                  <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
+                  </svg>
+                  <svg v-else viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6.2l4-4 4 4"/><path d="M4 9.8l4 4 4-4"/>
+                  </svg>
+                </button>
+                <span class="fold-label">{{ item.expanded ? (item.count + ' lines') : (item.count + ' hidden lines') }}</span>
+              </td>
+            </tr>
+          </template>
+        </tbody>
+        </table>
+      </div>
     </div>
   </div>
 </template>
 
 <script setup>
 import Vue from "../js/vue.js";
+import FilePathSelector from "./FilePathSelector.vue";
 
 const props = defineProps({
   rows: Array,               // flattened view rows (viewRows in the parent)
@@ -103,10 +118,17 @@ const props = defineProps({
   leftPanePct: Number,
   canEditRight: Boolean,
   activeBlockGIdx: Number,
+  // Breadcrumb + diff-state context (fallback placeholders live here too).
+  selectedPath: { type: String, default: "" },
+  selectedDeleted: Boolean,
+  missingPaths: { type: Object, default: () => ({}) },
+  loading: Boolean,          // diff is being fetched
+  binary: Boolean,           // diff is a binary file
+  staged: Boolean,           // whether the current view is the staged (Index) side
 });
 const emit = defineEmits([
   'fold-toggle', 'edit', 'right-focus', 'right-blur', 'right-cursor',
-  'clear-selection', 'stage-block', 'revert-block', 'resize',
+  'clear-selection', 'stage-block', 'revert-block', 'resize', 'pick-file',
 ]);
 
 const self = new Vue({
@@ -249,6 +271,8 @@ const { inSel, isBlockStart, blockLen, intraSegments, syncScroll, startResize, r
 </script>
 
 <style scoped>
+.git-diff-editor { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.empty { margin: auto; text-align: center; color: #858585; padding: 60px 20px; }
 /* diff table (VSCode diff editor colors) */
 .d2h-split { flex: 1; min-height: 0; display: flex; }
 .d2h-pane { flex: 1; min-width: 0; overflow: auto; }
