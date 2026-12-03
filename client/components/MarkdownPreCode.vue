@@ -6,6 +6,7 @@
 
 <script setup>
 import Vue from "../js/vue.js"
+import { clipboard } from "../js/clipboard.js";
 // console.log('import MarkdownPreCode.vue');
 
 const props = defineProps({

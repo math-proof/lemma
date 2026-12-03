@@ -186,48 +186,6 @@ app.use((req, res, next) => {
   return katexFiles(req, res, next);
 });
 
-// axios is installed from npm (node_modules/axios). Same as katex: this package only,
-// and leftover `/unpkg.com/axios@0.24.0/` requests (including under /static/) still resolve.
-const AXIOS_PKG = path.join(REPO_ROOT, 'node_modules', 'axios');
-const axiosFiles = express.static(AXIOS_PKG, {
-  index: false,
-  fallthrough: false,
-  maxAge: STATIC_MAX_AGE,
-});
-app.use('/node_modules/axios', axiosFiles);
-app.use('/lean/node_modules/axios', axiosFiles);
-app.use((req, res, next) => {
-  const marker = '/unpkg.com/axios@0.24.0/';
-  const at = req.path.indexOf(marker);
-  if (at < 0) return next();
-  const rel = req.path.slice(at + marker.length);
-  if (!rel || rel.includes('..')) return res.status(400).end();
-  const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  req.url = '/' + rel + q;
-  return axiosFiles(req, res, next);
-});
-
-// clipboard is installed from npm (node_modules/clipboard). This package only;
-// leftover `/unpkg.com/clipboard@2.0.11/` requests still resolve.
-const CLIPBOARD_PKG = path.join(REPO_ROOT, 'node_modules', 'clipboard');
-const clipboardFiles = express.static(CLIPBOARD_PKG, {
-  index: false,
-  fallthrough: false,
-  maxAge: STATIC_MAX_AGE,
-});
-app.use('/node_modules/clipboard', clipboardFiles);
-app.use('/lean/node_modules/clipboard', clipboardFiles);
-app.use((req, res, next) => {
-  const marker = '/unpkg.com/clipboard@2.0.11/';
-  const at = req.path.indexOf(marker);
-  if (at < 0) return next();
-  const rel = req.path.slice(at + marker.length);
-  if (!rel || rel.includes('..')) return res.status(400).end();
-  const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  req.url = '/' + rel + q;
-  return clipboardFiles(req, res, next);
-});
-
 // file-saver is installed from npm (node_modules/file-saver). This package only;
 // leftover `/unpkg.com/file-saver@2.0.5/` requests still resolve.
 const FILE_SAVER_PKG = path.join(REPO_ROOT, 'node_modules', 'file-saver');
