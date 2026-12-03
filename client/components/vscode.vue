@@ -97,8 +97,10 @@
              when the bottom panel is maximized (VSCode hides the entire editor
              so the panel fills the area), and fully restored on unmaximize. -->
         <div class="editor-group">
-        <!-- No editor at all: welcome page (a search editor is a tab too) -->
-        <Welcome v-if="!selected && !searchEditors.length" @activity="setActivity" />
+        <!-- No editor at all: welcome page (a search editor is a tab too).
+             Pinned/preview tabs count even if their active selection was lost
+             (e.g. a closed diff after its git change disappeared). -->
+        <Welcome v-if="!selected && !searchEditors.length && !plainTabs.length && !previewTab" @activity="setActivity" />
         <template v-else>
           <div class="diff-tabs">
             <OpenEditorTabs :tabs="editorTabs"
@@ -184,6 +186,14 @@
     <!-- Ctrl+P quick open (VSCode quick pick) -->
     <QuickOpen v-if="quickOpen" @close="quickOpen = false" @open-file="openFileForEdit" />
 
+    <!-- Alt+Arrow held editor switcher (release Alt to commit) -->
+    <EditorSwitcher v-if="editorSwitch.open"
+                    :tabs="editorTabs"
+                    :index="editorSwitch.index"
+                    @hover="editorSwitch.index = $event"
+                    @select="selectEditorSwitch"
+                    @close="cancelEditorSwitch" />
+
     <!-- Global notification toast (visible from every sidebar/view). -->
     <transition name="fade">
       <div v-if="notice" class="notice global-notice" :class="notice.type">{{ notice.text }}</div>
@@ -214,6 +224,8 @@ import Welcome from "./Welcome.vue";
 import StatusBar from "./StatusBar.vue";
 // Ctrl+P "Go to File" quick pick lives in its own SFC.
 import QuickOpen from "./QuickOpen.vue";
+// Alt+Arrow held editor switcher lives in its own SFC.
+import EditorSwitcher from "./EditorSwitcher.vue";
 // Search editor tab lives in its own SFC.
 import SearchEditor from "./SearchEditor.vue";
 // Editor tab strip lives in its own SFC.
@@ -231,6 +243,8 @@ import { tabActive as sharedTabActive } from "../js/editorTabs.js";
 const self = new Vue({
 	data() {
 		return {
+			// Maximum entries in Open Editors (preview + pinned + search tabs).
+			openEditorsLimit: 20,
 			status: { branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
 			statusLoaded: false,
 			selected: null,     // { path, staged }
@@ -241,6 +255,8 @@ const self = new Vue({
 			commitMessage: '',
 			// Ctrl+P quick open (state/logic live in QuickOpen.vue)
 			quickOpen: false,
+			// Alt+Arrow switcher: open while Alt is held.
+			editorSwitch: { open: false, index: 0, openedAt: 0 },
 			notice: null,       // { text, type: 'ok'|'err' }
 			expandedFolds: {},  // fold-key -> true for unfolded unchanged regions
 			edits: {},          // diff.rows index -> edited text (right pane, unsaved)
@@ -617,7 +633,15 @@ const self = new Vue({
 					if (sel && !stillThere && sel.path !== this.pinnedPath) {
 						const first = data.changes[0] || data.staged[0];
 						if (first) { this.selectFile(first, !!first.staged); }
-						else { this.selected = null; this.diff = null; }
+						else {
+							// The diff preview no longer exists. Drop that stale preview
+							// and fall back to the first pinned file/search tab, if any.
+							if (!sel.plain && this.previewTab && this.previewTab.path === sel.path)
+								this.previewTab = null;
+							this.selected = null;
+							this.diff = null;
+							this.activateFirstOpenEditor();
+						}
 					}
 				}
 			} catch (e) { /* keep previous status; transient */ }
@@ -704,6 +728,7 @@ const self = new Vue({
 			this.pinnedPath = null;
 			this.previewTab = { path: f.path, staged: !!staged };
 			this.selected = { path: f.path, staged: !!staged };
+			this.trimOpenEditors();
 			this.loadDiff();
 		},
 		setView(staged) {
@@ -732,6 +757,7 @@ const self = new Vue({
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = cursorOffset;
 			this.selected = { path, staged: false, plain: true };
+			this.trimOpenEditors();
 			return this.loadDiff();
 		},
 		/* Explorer.vue created a new file: open it without a switch-file prompt. */
@@ -776,6 +802,7 @@ const self = new Vue({
 			const name = `Untitled-${n}`;
 			this.plainTabs.push({ path: name, untitled: true, text: '' });
 			this.activateUntitled(name);
+			this.trimOpenEditors();
 		},
 		activateUntitled(name) {
 			const t = this.plainTabs.find((x) => x.path === name);
@@ -829,6 +856,50 @@ const self = new Vue({
 		},
 		tabActive(tab) {
 			return sharedTabActive(tab, this.selected, this.searchEditorActive);
+		},
+		/* Keep Open Editors at most `openEditorsLimit`. editorTabs order is
+		   oldest-first, so evict from the front; never close the tab being
+		   activated. Returns evicted tab keys. */
+		trimOpenEditors() {
+			const limit = this.openEditorsLimit;
+			let excess = this.editorTabs.length - limit;
+			if (excess <= 0) return [];
+			const activeKey = this.activeSearchEditor
+				? `search:${this.searchEditorActiveId}`
+				: (this.selected ? `${this.selected.plain ? 'plain' : 'preview'}:${this.selected.path}` : '');
+			const removed = [];
+			const candidates = this.editorTabs.slice();
+			for (const tab of candidates) {
+				if (excess <= 0) break;
+				const key = `${tab.kind}:${tab.kind === 'search' ? tab.id : tab.path}`;
+				if (key === activeKey) continue;
+				if (tab.kind === 'plain') {
+					this.plainTabs = this.plainTabs.filter((t) => t.path !== tab.path);
+				} else if (tab.kind === 'search') {
+					this.searchEditors = this.searchEditors.filter((e) => e.id !== tab.id);
+				} else if (this.previewTab && this.previewTab.path === tab.path) {
+					this.previewTab = null;
+				}
+				removed.push(key);
+				excess--;
+			}
+			return removed;
+		},
+		/* Reveal the first Open Editors entry when tab state exists but no
+		   editor is active. editorTabs orders the preview first, then pinned
+		   files, then search editors, matching the Open Editors list. */
+		activateFirstOpenEditor() {
+			const first = this.editorTabs[0];
+			if (!first) return;
+			if (first.kind === 'search') {
+				this.searchEditorActiveId = first.id;
+				return;
+			}
+			this.searchEditorActiveId = null;
+			if (first.kind === 'plain') { this.openPlainTab(first.path); return; }
+			this.pinnedPath = null;
+			this.selected = { path: first.path, staged: !!first.staged };
+			this.loadDiff();
 		},
 		activateTab(tab) {
 			if (!tab) return;
@@ -957,6 +1028,12 @@ const self = new Vue({
 					.reduce((n, e) => Math.max(n, Number(String(e.id).replace(/^se-/, '')) || 0), 0);
 				const activeSid = s.searchEditorActiveId;
 				this.searchEditorActiveId = this.searchEditors.some((e) => e.id === activeSid) ? activeSid : null;
+				// A saved session can have tabs but no active selection (activeTab
+				// null, or a stale preview). Activate the first tab instead of
+				// leaving the welcome page up with a non-empty Open Editors list.
+				if (!this.selected && !this.activeSearchEditor && this.editorTabs.length)
+					this.activateFirstOpenEditor();
+				this.trimOpenEditors();
 				for (const e of this.searchEditors) this.runSearchEditorQuery(e.id);
 			} catch { /* file missing / invalid → keep defaults */ }
 			this.settingsLoaded = true;
@@ -998,6 +1075,70 @@ const self = new Vue({
 		   open, so opening creates the PTY shell and closing frees it. */
 		togglePanel() {
 			this.panelOpen = !this.panelOpen;
+		},
+
+		/* ---- Alt+Arrow editor switcher ---- */
+		openEditorSwitch(previous = false) {
+			const tabs = this.editorTabs;
+			if (!tabs.length) return;
+			this.quickOpen = false;
+			clearTimeout(this._editorSwitchCommitTimer);
+			this._editorSwitchCommitTimer = null;
+			if (!this.editorSwitch.open) {
+				// Anchor to the tab the user actually sees active. This also avoids
+				// restarting at the same index if selected/search state is briefly
+				// stale while an editor is loading.
+				let activeIdx = -1;
+				const strip = this.$el && this.$el.querySelector('.tabs-strip');
+				if (strip) {
+					activeIdx = Array.from(strip.children)
+						.findIndex((el) => el.classList && el.classList.contains('active'));
+				}
+				if (activeIdx < 0) {
+					activeIdx = tabs.findIndex((t) => (t.kind === 'search'
+						? t.id === this.searchEditorActiveId
+						: this.selected && t.path === this.selected.path &&
+							(t.kind === 'plain') === !!this.selected.plain));
+				}
+				// First arrow press selects the neighbouring entry.
+				this.editorSwitch.index = activeIdx < 0 ? 0 : (activeIdx + (previous ? -1 : 1) + tabs.length) % tabs.length;
+				this.editorSwitch.openedAt = Date.now();
+				this.editorSwitch.open = true;
+			} else {
+				this.advanceEditorSwitch(previous ? -1 : 1);
+			}
+		},
+		advanceEditorSwitch(delta) {
+			const n = this.editorTabs.length;
+			if (!n) return;
+			this.editorSwitch.index = (this.editorSwitch.index + delta + n) % n;
+		},
+		selectEditorSwitch(i = this.editorSwitch.index) {
+			clearTimeout(this._editorSwitchCommitTimer);
+			this._editorSwitchCommitTimer = null;
+			const tab = this.editorTabs[i];
+			this.editorSwitch.open = false;
+			if (tab) this.activateTab(tab);
+		},
+		commitEditorSwitch() {
+			if (!this.editorSwitch.open) return;
+			// A quick Alt tap would otherwise hide the menu between keydown and
+			// keyup. Keep the target visible briefly before activating it.
+			const remaining = 1200 - (Date.now() - (this.editorSwitch.openedAt || 0));
+			if (remaining > 0) {
+				clearTimeout(this._editorSwitchCommitTimer);
+				this._editorSwitchCommitTimer = setTimeout(() => {
+					this._editorSwitchCommitTimer = null;
+					this.selectEditorSwitch();
+				}, remaining);
+				return;
+			}
+			this.selectEditorSwitch();
+		},
+		cancelEditorSwitch() {
+			clearTimeout(this._editorSwitchCommitTimer);
+			this._editorSwitchCommitTimer = null;
+			this.editorSwitch.open = false;
 		},
 
 		async post(endpoint, body = {}) {
@@ -1377,6 +1518,7 @@ const self = new Vue({
 					this.searchEditors = [...this.searchEditors, { id, query, options: options || {}, results }];
 					this.searchEditorActiveId = id;
 				}
+				this.trimOpenEditors();
 				this.restorePanelForEditor();
 			},
 			/* Enter in the search editor: adopt the edited query/filters and re-run. */
@@ -1786,6 +1928,31 @@ const self = new Vue({
 		this.loadStatus();
 		this.loadSettings();
 		this.pollTimer = setInterval(() => this.loadStatus(), 5000);
+		// Capture phase: CodeMirror's keymap must not consume these chords.
+		// Alt+Left/Right preview the previous/next Open Editors entry and
+		// override the browser's Back/Forward navigation. Repeated arrows walk
+		// the list; releasing Alt activates the highlighted entry.
+		this._onEditorSwitchKeydown = (e) => {
+			const ctrl = e.ctrlKey || e.metaKey;
+			if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+				&& e.altKey && !ctrl && !e.shiftKey) {
+				e.preventDefault();
+				e.stopPropagation();
+				this.openEditorSwitch(e.key === 'ArrowLeft');
+				return;
+			}
+			if (e.key === 'Escape' && this.editorSwitch.open) {
+				e.preventDefault();
+				e.stopPropagation();
+				this.cancelEditorSwitch();
+			}
+		};
+		this._onEditorSwitchKeyup = (e) => {
+			if (e.key === 'Alt') this.commitEditorSwitch();
+		};
+		window.addEventListener('keydown', this._onEditorSwitchKeydown, true);
+		window.addEventListener('keyup', this._onEditorSwitchKeyup, true);
+		window.addEventListener('blur', this.commitEditorSwitch);
 		window.addEventListener('keydown', this.onKeydown);
 		// Warn before the browser closes the tab (Ctrl+W) with unsaved edits.
 		this._beforeUnload = (e) => {
@@ -1796,9 +1963,13 @@ const self = new Vue({
 
 	unmounted() {
 		if (this.pollTimer) clearInterval(this.pollTimer);
+		clearTimeout(this._editorSwitchCommitTimer);
 		if (this.noticeTimer) clearTimeout(this.noticeTimer);
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
+		if (this._onEditorSwitchKeydown) window.removeEventListener('keydown', this._onEditorSwitchKeydown, true);
+		if (this._onEditorSwitchKeyup) window.removeEventListener('keyup', this._onEditorSwitchKeyup, true);
+		window.removeEventListener('blur', this.commitEditorSwitch);
 		window.removeEventListener('keydown', this.onKeydown);
 	},
 });
@@ -1828,6 +1999,7 @@ const {
 	missingPaths, newUntitledFile, closeAllEditors,
 	openCreatedFile, explorerRefreshKey,
 	quickOpen,
+	editorSwitch, selectEditorSwitch, cancelEditorSwitch,
 	clearRightSelection,
 	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, togglePanel,
 } = self.globals;

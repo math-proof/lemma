@@ -1,4 +1,3 @@
-import Def.Data.Vector.Basic
 import Lemma.Vector.EqGet0_0
 import Lemma.Vector.Zero.eq.Replicate
 open Vector
@@ -17,6 +16,16 @@ private lemma main
   apply Subtype.ext
   simp [Zero.eq.Replicate, List.Vector.replicate, Subtype.coe_mk]
 
+@[path]
+private lemma Fun
+  [Zero α]
+-- given
+  (n : ℕ) (s : Slice) :
+-- imply
+  (0 : Fin n → α).getSliceFin s = 0 := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-16
--- updated on 2026-11-20
+-- updated on 2026-12-03
