@@ -186,27 +186,6 @@ app.use((req, res, next) => {
   return katexFiles(req, res, next);
 });
 
-// file-saver is installed from npm (node_modules/file-saver). This package only;
-// leftover `/unpkg.com/file-saver@2.0.5/` requests still resolve.
-const FILE_SAVER_PKG = path.join(REPO_ROOT, 'node_modules', 'file-saver');
-const fileSaverFiles = express.static(FILE_SAVER_PKG, {
-  index: false,
-  fallthrough: false,
-  maxAge: STATIC_MAX_AGE,
-});
-app.use('/node_modules/file-saver', fileSaverFiles);
-app.use('/lean/node_modules/file-saver', fileSaverFiles);
-app.use((req, res, next) => {
-  const marker = '/unpkg.com/file-saver@2.0.5/';
-  const at = req.path.indexOf(marker);
-  if (at < 0) return next();
-  const rel = req.path.slice(at + marker.length);
-  if (!rel || rel.includes('..')) return res.status(400).end();
-  const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  req.url = '/' + rel + q;
-  return fileSaverFiles(req, res, next);
-});
-
 // qs, vue, lz-string, prismjs, highlight.js, marked: npm packages only.
 // Relative page URLs are requested under /lean/node_modules/… as well as /node_modules/….
 function mountNpmPkg(name, unpkgMarker) {

@@ -559,21 +559,6 @@ order by depth desc`);
             return [await this.fetch_prequisite(topology, axiom), ...this.fetch_dependency(topology)];
         },
 
-		async click_download(event) {
-            var {ext, module} = this;
-            var data;
-            switch (ext) {
-            case 'lean':
-                data = await this.lean();
-                break;
-            case 'json':
-                data = this.json;
-                break;
-            }
-			module = module.replace(/[.\/\\]/g, '.');
-			saveFile(`${module}.${ext}`, data);
-		},
-
 		async click_lean4web(event) {
             var code = await this.lean();
             var codez = LZString.compressToEncodedURIComponent(code);

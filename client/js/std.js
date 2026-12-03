@@ -1907,22 +1907,6 @@ class TrapezoidV extends Trapezoid {
 	}
 }
 
-function saveFile(filename, data){
-	if (typeof data != 'string')
-		data = JSON.stringify(data, null, 4);
-
-	saveAs(
-		new Blob(
-			[data],
-			{
-				type: "text/plain;charset=utf-8",
-				endings: 'native'
-			}
-		),
-		filename
-	);
-}
-
 function partitionText(text, d){
 	var n = text.length;
 	var lengths = [n / d].repeat(d);
@@ -2268,7 +2252,6 @@ Object.assign(globalThis, {
 	rotatePoint,
 	rotateRight,
 	rotationMatrix,
-	saveFile,
 	solve_x,
 	solve_y,
 	split_filename,
