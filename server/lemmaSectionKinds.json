@@ -1,9 +1,429 @@
 [
   {
+    "resolved": null,
+    "reason": "no Mathlib constant whose last name component equals this folder",
+    "kind": "topic/unknown",
+    "folder": "_Fixture",
+    "decl": "missing"
+  },
+  {
+    "resolved": "AbsoluteValue",
+    "reason": "Mathlib `AbsoluteValue` is a structure",
+    "kind": "data type",
+    "folder": "AbsoluteValue",
+    "decl": "structure"
+  },
+  {
+    "resolved": "AdicCompletion",
+    "reason": "Mathlib `AdicCompletion` is a def of a type former",
+    "kind": "data type",
+    "folder": "AdicCompletion",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "AlgEquiv",
+    "reason": "Mathlib `AlgEquiv` is a structure",
+    "kind": "data type",
+    "folder": "AlgEquiv",
+    "decl": "structure"
+  },
+  {
+    "resolved": "AlgHom",
+    "reason": "Mathlib `AlgHom` is a structure",
+    "kind": "data type",
+    "folder": "AlgHom",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Bool",
+    "reason": "Mathlib `Bool` is an inductive (not a class)",
+    "kind": "data type",
+    "folder": "Bool",
+    "decl": "inductive"
+  },
+  {
+    "resolved": "Lean.Parser.Category",
+    "reason": "Mathlib `Lean.Parser.Category` is a structure",
+    "kind": "data type",
+    "folder": "Category",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ClassGroup",
+    "reason": "Mathlib `ClassGroup` is a def of a type former",
+    "kind": "data type",
+    "folder": "ClassGroup",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Complex",
+    "reason": "Mathlib `Complex` is a structure",
+    "kind": "data type",
+    "folder": "Complex",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ContinuousMap",
+    "reason": "Mathlib `ContinuousMap` is a structure",
+    "kind": "data type",
+    "folder": "ContinuousMap",
+    "decl": "structure"
+  },
+  {
+    "resolved": "CuspForm",
+    "reason": "Mathlib `CuspForm` is a structure",
+    "kind": "data type",
+    "folder": "CuspForm",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ENNReal",
+    "reason": "Mathlib `ENNReal` is a def of a type former",
+    "kind": "data type",
+    "folder": "ENNReal",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Equiv",
+    "reason": "Mathlib `Equiv` is a structure",
+    "kind": "data type",
+    "folder": "Equiv",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Filter",
+    "reason": "Mathlib `Filter` is a structure",
+    "kind": "data type",
+    "folder": "Filter",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Fin",
+    "reason": "Mathlib `Fin` is a structure",
+    "kind": "data type",
+    "folder": "Fin",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Finset",
+    "reason": "Mathlib `Finset` is a structure",
+    "kind": "data type",
+    "folder": "Finset",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Finsupp",
+    "reason": "Mathlib `Finsupp` is a structure",
+    "kind": "data type",
+    "folder": "Finsupp",
+    "decl": "structure"
+  },
+  {
+    "resolved": "FormalGroup",
+    "reason": "Mathlib `FormalGroup` is a structure",
+    "kind": "data type",
+    "folder": "FormalGroup",
+    "decl": "structure"
+  },
+  {
+    "resolved": "HahnSeries",
+    "reason": "Mathlib `HahnSeries` is a structure",
+    "kind": "data type",
+    "folder": "HahnSeries",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Hyperreal",
+    "reason": "Mathlib `Hyperreal` is a def of a type former",
+    "kind": "data type",
+    "folder": "Hyperreal",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Ideal",
+    "reason": "Mathlib `Ideal` is a def of a type former",
+    "kind": "data type",
+    "folder": "Ideal",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Int",
+    "reason": "Mathlib `Int` is an inductive (not a class)",
+    "kind": "data type",
+    "folder": "Int",
+    "decl": "inductive"
+  },
+  {
+    "resolved": "IntermediateField",
+    "reason": "Mathlib `IntermediateField` is a structure",
+    "kind": "data type",
+    "folder": "IntermediateField",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ProbabilityTheory.Kernel",
+    "reason": "Mathlib `ProbabilityTheory.Kernel` is a structure",
+    "kind": "data type",
+    "folder": "Kernel",
+    "decl": "structure"
+  },
+  {
+    "resolved": "LaurentSeries",
+    "reason": "Mathlib `LaurentSeries` is a def of a type former",
+    "kind": "data type",
+    "folder": "LaurentSeries",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "LinearMap",
+    "reason": "Mathlib `LinearMap` is a structure",
+    "kind": "data type",
+    "folder": "LinearMap",
+    "decl": "structure"
+  },
+  {
+    "resolved": "List",
+    "reason": "Mathlib `List` is an inductive (not a class)",
+    "kind": "data type",
+    "folder": "List",
+    "decl": "inductive"
+  },
+  {
     "resolved": "Matrix",
     "reason": "Mathlib `Matrix` is a def of a type former",
     "kind": "data type",
     "folder": "Matrix",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "MeasureTheory.Measure",
+    "reason": "Mathlib `MeasureTheory.Measure` is a structure",
+    "kind": "data type",
+    "folder": "Measure",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ModularForm",
+    "reason": "Mathlib `ModularForm` is a structure",
+    "kind": "data type",
+    "folder": "ModularForm",
+    "decl": "structure"
+  },
+  {
+    "resolved": "MonoidAlgebra",
+    "reason": "Mathlib `MonoidAlgebra` is a structure",
+    "kind": "data type",
+    "folder": "MonoidAlgebra",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Multiset",
+    "reason": "Mathlib `Multiset` is a def of a type former",
+    "kind": "data type",
+    "folder": "Multiset",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "MvPolynomial",
+    "reason": "Mathlib `MvPolynomial` is a def of a type former",
+    "kind": "data type",
+    "folder": "MvPolynomial",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "MvPowerSeries",
+    "reason": "Mathlib `MvPowerSeries` is a def of a type former",
+    "kind": "data type",
+    "folder": "MvPowerSeries",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Nat",
+    "reason": "Mathlib `Nat` is an inductive (not a class)",
+    "kind": "data type",
+    "folder": "Nat",
+    "decl": "inductive"
+  },
+  {
+    "resolved": "PadicAlgCl",
+    "reason": "Mathlib `PadicAlgCl` is a def of a type former",
+    "kind": "data type",
+    "folder": "PadicAlgCl",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "PadicInt",
+    "reason": "Mathlib `PadicInt` is a def of a type former",
+    "kind": "data type",
+    "folder": "PadicInt",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Partition",
+    "reason": "Mathlib `Partition` is a structure",
+    "kind": "data type",
+    "folder": "Partition",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Polynomial",
+    "reason": "Mathlib `Polynomial` is a structure",
+    "kind": "data type",
+    "folder": "Polynomial",
+    "decl": "structure"
+  },
+  {
+    "resolved": "PowerSeries",
+    "reason": "Mathlib `PowerSeries` is a def of a type former",
+    "kind": "data type",
+    "folder": "PowerSeries",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "QuaternionAlgebra",
+    "reason": "Mathlib `QuaternionAlgebra` is a structure",
+    "kind": "data type",
+    "folder": "QuaternionAlgebra",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Random",
+    "reason": "repo special case: Lemma/Random is treated as a data-type section (Mathlib: Mathlib `Random` is a type class (`Lean.isClass`))",
+    "kind": "data type",
+    "folder": "Random",
+    "decl": "typeclass"
+  },
+  {
+    "resolved": "Rat",
+    "reason": "Mathlib `Rat` is a structure",
+    "kind": "data type",
+    "folder": "Rat",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Real",
+    "reason": "Mathlib `Real` is a structure",
+    "kind": "data type",
+    "folder": "Real",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Rep",
+    "reason": "Mathlib `Rep` is a structure",
+    "kind": "data type",
+    "folder": "Rep",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Representation",
+    "reason": "Mathlib `Representation` is a def of a type former",
+    "kind": "data type",
+    "folder": "Representation",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Ideal.ResidueField",
+    "reason": "Mathlib `Ideal.ResidueField` is a def of a type former",
+    "kind": "data type",
+    "folder": "ResidueField",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "RingHom",
+    "reason": "Mathlib `RingHom` is a structure",
+    "kind": "data type",
+    "folder": "RingHom",
+    "decl": "structure"
+  },
+  {
+    "resolved": "AlgebraicGeometry.Scheme",
+    "reason": "Mathlib `AlgebraicGeometry.Scheme` is a structure",
+    "kind": "data type",
+    "folder": "Scheme",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Set",
+    "reason": "Mathlib `Set` is a def of a type former",
+    "kind": "data type",
+    "folder": "Set",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "SimpleGraph",
+    "reason": "Mathlib `SimpleGraph` is a structure",
+    "kind": "data type",
+    "folder": "SimpleGraph",
+    "decl": "structure"
+  },
+  {
+    "resolved": "SpecialLinearGroup",
+    "reason": "Mathlib `SpecialLinearGroup` is a def of a type former",
+    "kind": "data type",
+    "folder": "SpecialLinearGroup",
+    "decl": "def-type"
+  },
+  {
+    "resolved": "Subalgebra",
+    "reason": "Mathlib `Subalgebra` is a structure",
+    "kind": "data type",
+    "folder": "Subalgebra",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Submodule",
+    "reason": "Mathlib `Submodule` is a structure",
+    "kind": "data type",
+    "folder": "Submodule",
+    "decl": "structure"
+  },
+  {
+    "resolved": null,
+    "reason": "repo special case: Lemma/Tensor is treated as a data-type section (Mathlib: no Mathlib constant whose last name component equals this folder)",
+    "kind": "data type",
+    "folder": "Tensor",
+    "decl": "missing"
+  },
+  {
+    "resolved": "UpperHalfPlane",
+    "reason": "Mathlib `UpperHalfPlane` is a structure",
+    "kind": "data type",
+    "folder": "UpperHalfPlane",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Valuation",
+    "reason": "Mathlib `Valuation` is a structure",
+    "kind": "data type",
+    "folder": "Valuation",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ValuationSubring",
+    "reason": "Mathlib `ValuationSubring` is a structure",
+    "kind": "data type",
+    "folder": "ValuationSubring",
+    "decl": "structure"
+  },
+  {
+    "resolved": "Vector",
+    "reason": "Mathlib `Vector` is a structure",
+    "kind": "data type",
+    "folder": "Vector",
+    "decl": "structure"
+  },
+  {
+    "resolved": "WeierstrassCurve",
+    "reason": "Mathlib `WeierstrassCurve` is a structure",
+    "kind": "data type",
+    "folder": "WeierstrassCurve",
+    "decl": "structure"
+  },
+  {
+    "resolved": "ZMod",
+    "reason": "Mathlib `ZMod` is a def of a type former",
+    "kind": "data type",
+    "folder": "ZMod",
     "decl": "def-type"
   }
 ]

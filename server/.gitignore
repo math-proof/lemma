@@ -1,4 +1,4 @@
 *test*
-*.test.mjs
-# generated structural search index (node scripts/leanExprSearch.mjs --index)
+*.test.js
+# generated structural search index (node scripts/leanExprSearch.js --index)
 /leanIndex.json

@@ -9,10 +9,10 @@
 
 | Piece | Status |
 |--------|--------|
-| **`tokenize.mjs`** | Tokenizer regex `/\w+|\W/u`. |
-| **`render2vue.mjs`** | Walks the JS AST (`server/parser/lean.mjs`) into the Vue payload. |
-| **`index.mjs` → `render2vueFromSource`** | Always JS AST + `render2vue.mjs`. Falls back to regex stub when parse fails. |
+| **`tokenize.js`** | Tokenizer regex `/\w+|\W/u`. |
+| **`render2vue.js`** | Walks the JS AST (`server/parser/lean.js`) into the Vue payload. |
+| **`index.js` → `render2vueFromSource`** | Always JS AST + `render2vue.js`. Falls back to regex stub when parse fails. |
 
 ## Long-term
 
-The JS parser (`lean.js`) and `render2vue.mjs` can grow to cover more tactics and `toLatex` cases.
+The JS parser (`lean.js`) and `render2vue.js` can grow to cover more tactics and `toLatex` cases.

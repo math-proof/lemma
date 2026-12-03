@@ -1,7 +1,7 @@
 # Lemma path patterns
 
-`server/lemmaPath.mjs` takes the parsed expression's `toJSON()` output and uses
-`json2pathPatterns` in `server/parser/lean/json2regex.mjs` to generate base and plural
+`server/lemmaPath.js` takes the parsed expression's `toJSON()` output and uses
+`json2pathPatterns` in `server/parser/lean/json2regex.js` to generate base and plural
 patterns and DAG-based suggestions. The path checker uses `suggestionMatches`
 from the same module.
 
@@ -9,7 +9,7 @@ The parser represents binders and their bodies as follows.
 
 ## Expect / Prob / Var
 
-Binder sugars now promote to `LeanBigOperator` subclasses in `server/parser/lean/bigops.mjs`:
+Binder sugars now promote to `LeanBigOperator` subclasses in `server/parser/lean/bigops.js`:
 
 | Surface | AST class | bound | scope | pathToken |
 |---------|-----------|-------|-------|-----------|
@@ -21,7 +21,7 @@ Mathlib `Var[Y]` / `Var[x \| m]` (no body delimiter) stays plain `LeanGetElem` �
 
 ## Limits ops max/min/sup/inf/max⁻¹/min⁻¹
 
-Binder sugars promote to `LeanLimitsBigOp` subclasses in `server/parser/lean/bigops.mjs`:
+Binder sugars promote to `LeanLimitsBigOp` subclasses in `server/parser/lean/bigops.js`:
 
 | Surface | AST class | pathToken |
 |---------|-----------|-----------|

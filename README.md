@@ -37,7 +37,7 @@ cd lemma
 # suppose you have installed lean already
 lake clean
 lake build
-node scripts/run.mjs
+node scripts/run.js
 ```
 
 # install

@@ -1,10 +1,10 @@
-# lemmaPath.mjs
+# lemmaPath.js
 
 Suggest `Lemma/` path from `lean.js` AST + README naming.
 
-Usage: `node server/lemmaPath.mjs [--json] <path-to.lean>`
+Usage: `node server/lemmaPath.js [--json] <path-to.lean>`
 
-Section classification lives in `server/lemmaSection.mjs` (`pickSection`, the
+Section classification lives in `server/lemmaSection.js` (`pickSection`, the
 `TYPE_TO_SECTION` / `DATA_TYPE_SECTIONS` tables and their evidence collectors);
 this file imports it and assembles `section.imply.of.givens`.
 
@@ -17,16 +17,16 @@ only when both sides yield a real token; if either side is missing or is the
 used instead.
 
 Check a proposed dotted path or filename with
-`node server/lemmaPath.mjs --check <candidate-path> <path-to.lean>`. The command
+`node server/lemmaPath.js --check <candidate-path> <path-to.lean>`. The command
 prints a Markdown match table with `token`, `regex`, and `consistent` columns for each prefix path token
 and exits with status 1 on a mismatch.
 
 To evaluate a *proposed* path against the statement's semantic units, use
-`node server/lemmaPath.mjs --table --path=<dotted-path> <path-to.lean>`. It prints
+`node server/lemmaPath.js --table --path=<dotted-path> <path-to.lean>`. It prints
 one row per top-level unit — the conclusion LHS, the conclusion RHS, and every
 given — with `token`, `regex`, `correct`, and `lean` columns:
 
-    node server/lemmaPath.mjs --table \
+    node server/lemmaPath.js --table \
         --path=Real.Deriv_Softmax.eq.SMulSoftmax_Sub_Dot.of.DifferentiableAt \
         Lemma/Real/Deriv_Softmax/eq/SMulSoftmax_Sub_Dot/of/DifferentiableAt.lean
 
@@ -44,7 +44,7 @@ same four-column table (`token` / `regex` / `correct` / `lean`). The section and
 the `eq` / `of` markers are not rows but still count in the verdict; when one of
 them disagrees, a single `× …` line is printed under the table.
 
-procedures of lemmaPath.mjs, given a lean file:
+procedures of lemmaPath.js, given a lean file:
 - determine the section domain of the lean file, say, $section
 - the path tokens for its given assumptions, say, $givens, imploded with \`.\`
 - the path tokens for its imply conclusion, say $imply, considering the cases:

@@ -1128,8 +1128,6 @@ end AlgebraicCombinatorics
 end
 
 
-/-! Private helpers supporting full proofs (also @[path] for run.mjs). -/
-
 public theorem zpow_apply_sigma_eq
   {n : ℕ}
   (σ : AlgebraicCombinatorics.Sn n)

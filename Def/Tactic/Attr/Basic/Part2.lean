@@ -1,14 +1,13 @@
 module
 
 public import Def.ListString.OptionListString.String
-public import Def.Expr.ProdProd
+public import Def.Expr.ProdNatProdExprS.Bool.Bool.Nat.Expr
+public import Def.ListString.ListString
 
 @[expose] public section
 
 open Lean
 open Lean.Meta
-
-def List.mp (list : List String) : List String := list.decomposeOf [] (fun list _ => list.commutateIs "of") 1
 
 /--
 Module-name tokens for an `mp.left` / `mp.right` projection.

@@ -59,13 +59,13 @@ select
     'sed -i ''s/^@\\[main\\]/@[main, comm]/'' ', concat('Lemma/', replace(original_module, '.', '/'), '.lean'), '\n',
     'find Lemma sympy -type f -name "*.lean" -not -name "*.echo.lean" -exec sed -i -E "s/\\b', replace(module, '.', '\\.'), '(\\b[^.]|$)/', original_module, '\\1/g" {} +\n',
     concat('grep -Erl ''\\b', replace(original_module, '.', '\\.'), '(\\b[^.]|$)'' Lemma sympy | while read -r file; do gawk -i inplace ''/(^|[^[:alnum:]_])', replace(original_module, '.', '\\.'), '([^[:alnum:]_.]|$)/ { if (seen[$0]++) next } { print }'' "$file"; done\n'),
-    'node scripts/run.mjs\n\n',
+    'node scripts/run.js\n\n',
     -- 2nd option
     'rm Lemma/', replace(original_module, '.', '/'), '.lean\n', 
     'sed -i ''s/^@\\[main\\]/@[main, comm]/'' ', concat('Lemma/', replace(module, '.', '/'), '.lean'), '\n',
     'find Lemma sympy -type f -name "*.lean" -not -name "*.echo.lean" -exec sed -i -E "s/\\b', replace(original_module, '.', '\\.'), '(\\b[^.]|$)/', module, '\\1/g" {} +\n',
     concat('grep -Erl ''\\b', replace(module, '.', '\\.'), '(\\b[^.]|$)'' Lemma sympy | while read -r file; do gawk -i inplace ''/(^|[^[:alnum:]_])', replace(module, '.', '\\.'), '([^[:alnum:]_.]|$)/ { if (seen[$0]++) next } { print }'' "$file"; done\n'),
-    'node scripts/run.mjs\n\n'
+    'node scripts/run.js\n\n'
   )
 from
   lemma

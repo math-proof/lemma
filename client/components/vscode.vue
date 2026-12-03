@@ -1021,7 +1021,8 @@ const self = new Vue({
 		unstageAll() { this.runAction(this.post('unstage', { all: true }), 'unstage all'); },
 
 		discardFile(f) {
-			if (!confirm(`Discard changes to "${f.path}"? This cannot be undone.`)) return;
+			const target = f && f.directory ? `folder "${f.path}" and all its contents` : `"${f.path}"`;
+			if (!confirm(`Discard changes to ${target}? This cannot be undone.`)) return;
 			this.runAction(this.post('discard', { path: f.path }), 'discard');
 		},
 		discardAll() {
@@ -1848,33 +1849,11 @@ const {
 .codicon-search::before { content: "\ea6d"; }
 .codicon-files::before { content: "\eaf0"; }
 .codicon-file::before { content: "\ea7b"; }
-.codicon-add::before { content: "\ea60"; }
-.codicon-trash::before { content: "\ea81"; }
-.codicon-close::before { content: "\ea76"; }
 .codicon-close-all::before { content: "\eac1"; }
 .codicon-save-all::before { content: "\eb49"; }
-.codicon-screen-full::before { content: "\eb4c"; }
-.codicon-screen-normal::before { content: "\eb4d"; }
 .codicon-lock::before { content: "\ea75"; }
-.codicon-refresh::before { content: "\eb37"; }
-.codicon-clear-all::before { content: "\eabf"; }
-.codicon-new-file::before { content: "\ea7f"; }
-.codicon-list-tree::before { content: "\eb86"; }
-.codicon-list-flat::before { content: "\eb84"; }
-.codicon-case-sensitive::before { content: "\eab1"; }
-.codicon-whole-word::before { content: "\eb7e"; }
-.codicon-regex::before { content: "\eb38"; }
-.codicon-collapse-all::before { content: "\eac5"; }
-.codicon-chevron-right::before { content: "\eab6"; }
-.codicon-chevron-down::before { content: "\eab4"; }
-.codicon-edit::before { content: "\ea73"; }
-.codicon-open-preview::before { content: "\eb28"; }
-.codicon-settings-gear::before { content: "\eb51"; }
 .codicon-ellipsis::before { content: "\ea7c"; }
-.codicon-preserve-case::before { content: "\eb2e"; }
-.codicon-replace-all::before { content: "\eb3c"; }
 /* ---------- welcome / default page moved to Welcome.vue ---------- */
-.sidebar-empty { padding: 12px 16px; color: #8a8a8a; }
 
 /* ---------- Search editor tab moved to SearchEditor.vue ---------- */
 .activity-bar .ab-icon { cursor: pointer; }
@@ -2042,15 +2021,6 @@ const {
 }
 .scm-title { display: flex; align-items: baseline; gap: 8px; font-size: 11px; }
 .scm-name { color: #cccccc; font-weight: 700; letter-spacing: .04em; }
-.scm-repo { color: #858585; font-size: 11px; }
-.scm-badge {
-  background: #4d4d4d;
-  color: #cccccc;
-  border-radius: 10px;
-  padding: 0 6px;
-  font-size: 11px;
-  line-height: 16px;
-}
 .scm-actions { display: flex; gap: 2px; }
 
 .notice { font-size: 12px; padding: 3px 6px; border-radius: 2px; }
@@ -2095,20 +2065,6 @@ const {
 .caret svg { transition: transform 0.1s ease; }
 .caret.collapsed svg { transform: rotate(-90deg); }
 .gt-label { flex: 0 0 auto; }
-.gt-count {
-  margin-left: 4px;
-  background: #4d4d4d;
-  color: #cccccc;
-  border-radius: 10px;
-  padding: 0 6px;
-  font-size: 11px;
-  font-weight: 400;
-  line-height: 16px;
-  min-width: 16px;
-  text-align: center;
-  box-sizing: border-box;
-  flex-shrink: 0;
-}
 .group-actions {
   margin-left: auto;
   display: flex;
@@ -2141,18 +2097,10 @@ const {
   white-space: nowrap;
 }
 .file-name .basename { color: #cccccc; }
-.file-name .dirname { color: #858585; margin-left: 6px; font-size: 12px; }
 .file-name.deleted, .file-name.deleted .basename, .file-name.deleted .dirname {
   text-decoration: line-through;
   text-decoration-color: #f48771;
 }
-.file-actions {
-  margin-left: auto;
-  display: none;
-  gap: 2px;
-  flex-shrink: 0;
-}
-.file-item:hover .file-actions { display: flex; }
 
 /* shared icon button */
 .icon-btn {
@@ -2236,54 +2184,6 @@ const {
 /* Maximized panel: hide the entire editor group (file tab, breadcrumb,
    content) so the panel fills the main area — matches real VSCode. */
 .main.panel-maximized .editor-group { display: none; }
-/* .t-dot elements are created imperatively in JS and therefore carry no SFC
-   scope attribute; their size/colour are set inline by TerminalPanel._styleTermDot(). */
-/* Left-gutter command decorations, matching real VSCode's terminal:
-   a BLUE filled dot marks an already-executed command; a GRAY (non-blue)
-   outline circle marks the current prompt line ready to execute. Output
-   lines reserve the same gutter (padding-left) so command + output text
-   stay aligned. */
-.term-line { position: relative; white-space: pre-wrap; word-break: break-word; padding-left: 18px; }
-.term-line.cmd::before {
-	content: '';
-	position: absolute;
-	left: 4px;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: #3fc6ff;
-}
-.term-input-row { position: relative; display: flex; align-items: center; gap: 6px; padding-left: 18px; }
-.term-input-row::before {
-	content: '';
-	position: absolute;
-	left: 4px;
-	top: 50%;
-	transform: translateY(-50%);
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	border: 2px solid #cccccc;
-	background: transparent;
-}
-.term-prompt { white-space: nowrap; }
-/* VSCode maps the bashrc bold color codes to bright ANSI colors (not bold weight). */
-.pp-user { color: #23d18b; }  /* terminal.ansiBrightGreen — 01;32 (user@host) */
-.pp-dir  { color: #3b8eea; }  /* terminal.ansiBrightBlue  — 01;34 (cwd)        */
-.pp-sep  { color: #cccccc; }  /* : and $ use the default foreground          */
-.term-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0;
-  background: transparent;
-  border: none;
-  outline: none;
-  color: #cccccc;
-  font: inherit;
-  caret-color: #aeafad;
-}
 
 /* Ctrl+P quick open moved to QuickOpen.vue */
 </style>

@@ -302,7 +302,7 @@ if [ "$DRY" -eq 0 ]; then
 set -euo pipefail
 wd="$HOME/github/lean"
 unit=/etc/systemd/system/lemma-node.service
-test -f "$wd/server/app.mjs"
+test -f "$wd/server/app.js"
 case "$wd" in
   *[!A-Za-z0-9/_.-]*) echo "ERROR: unsafe remote home path" >&2; exit 1 ;;
 esac

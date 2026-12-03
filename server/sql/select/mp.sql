@@ -37,7 +37,7 @@ select
     'find Lemma sympy -type f -name "*.lean" -not -name "*.echo.lean" -exec sed -i -E "s/\\b', replace(module_mpr, '.', '\\.'), '(\\b[^.]|$)/', module, '\\1/g" {} +\n\n',
     -- postprocess
     concat('grep -Erl ''\\b', replace(module, '.', '\\.'), '(\\b[^.]|$)'' Lemma sympy | while read -r file; do gawk -i inplace ''/(^|[^[:alnum:]_])', replace(module, '.', '\\.'), '([^[:alnum:]_.]|$)/ { if (seen[$0]++) next } { print }'' "$file"; done\n'),
-    'node scripts/run.mjs\n\n'
+    'node scripts/run.js\n\n'
   )
 from
   distinct_mp

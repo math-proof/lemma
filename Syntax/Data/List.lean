@@ -8,10 +8,32 @@ public meta section
 open Lean
 
 
+syntax "slice% " term:max ", " term:max : term
+
+open Elab Term Meta in
+/-- Dispatch closed slices of finite functions when their defining module is imported.
+That module already imports this syntax through the list definitions. -/
+elab_rules : term <= expectedType?
+  | `(slice% $x, $s) => do
+    let finiteSlice := `Function.getSliceFin
+    if (← getEnv).contains finiteSlice then
+      let saved ← saveState
+      let type? ← try
+          let receiver ← withoutErrToSorry <| elabTerm x none
+          pure (some (← whnfR (← instantiateMVars (← inferType receiver))))
+        catch _ => pure none
+      saved.restore
+      if let some type := type? then
+        if type.isMVar then tryPostpone
+        if let .forallE _ domain body _ := type then
+          if !body.hasLooseBVars && (← whnfR domain).isAppOfArity ``Fin 1 then
+            return ← elabTerm (← `($(mkIdent finiteSlice) $x $s)) expectedType?
+    elabTerm (← `(($x).getSlice $s)) expectedType?
+
 syntax:max term noWs "[:" withoutPosition(term:60) "]" : term
 
 macro_rules
-  | `($x[:$stop]) => `(($x).getSlice ⟨(0 : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
+  | `($x[:$stop]) => `(slice% $x, ⟨(0 : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
 
 syntax:max term noWs "[::" withoutPosition(term:60) "]" : term
 
@@ -25,15 +47,15 @@ syntax:max term noWs "[" withoutPosition(term:60) ":" withoutPosition(term:80) "
 
 
 macro_rules
-  | `($x[$start :$stop]) => `(($x).getSlice ⟨($start : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
-  | `($x[$start :$stop :]) => `(($x).getSlice ⟨($start : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
+  | `($x[$start :$stop]) => `(slice% $x, ⟨($start : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
+  | `($x[$start :$stop :]) => `(slice% $x, ⟨($start : ℤ), ($stop : ℤ), (1 : ℤ)⟩)
 
 syntax:max term noWs "[:" withoutPosition(term:60) ":" withoutPosition(term:60) "]" : term
 
 
 
 macro_rules
-  | `($x[:$stop :$step]) => `(($x).getSlice ⟨(if $step < 0 then -1 else 0 : ℤ), ($stop : ℤ), ($step : ℤ)⟩)
+  | `($x[:$stop :$step]) => `(slice% $x, ⟨(if $step < 0 then -1 else 0 : ℤ), ($stop : ℤ), ($step : ℤ)⟩)
 
 syntax:max term noWs "[" withoutPosition(term:60) "::" withoutPosition(term:60) "]" : term
 
@@ -47,7 +69,7 @@ syntax:max term noWs "[" withoutPosition(term:60) ":" withoutPosition(term:60) "
 
 
 macro_rules
-  | `($x[$start :$stop :$step]) => `(($x).getSlice ⟨($start : ℤ), ($stop : ℤ), ($step : ℤ)⟩)
+  | `($x[$start :$stop :$step]) => `(slice% $x, ⟨($start : ℤ), ($stop : ℤ), ($step : ℤ)⟩)
 
 declare_syntax_cat slice_arg
 

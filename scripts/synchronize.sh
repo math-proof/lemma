@@ -16,7 +16,7 @@
 #   - after the push the row checksums (MD5 over all non-key columns, and over `lemma`) of the
 #     remote rows are compared with the local ones; the exit status is 1 on any mismatch.
 #
-# 2. mathlib mode (whole-table push of axiom.mathlib, built by scripts/mathlib.sh + scripts/run_mathlib_latex.mjs):
+# 2. mathlib mode (whole-table push of axiom.mathlib, built by scripts/mathlib.sh + scripts/run_mathlib_latex.js):
 #   bash scripts/synchronize.sh mathlib           # full push + verify
 #   bash scripts/synchronize.sh mathlib -n        # dry run: only compare local/remote state
 #   - replaces the whole remote table: mysqldump (DROP+CREATE+INSERT) streamed gzipped through ssh.
@@ -208,7 +208,7 @@ UNION ALL SELECT module, MD5(CONCAT_WS('#', $cols)), MD5(CAST(lemma AS CHAR)) FR
   fill L L_COUNT < <(printf '%s\n' "$checksum_sql" | local_mysql -N -B --raw)
   missing=0
   for m in "${MODULES[@]}"; do
-    if [ -z "${L_ROW[$m]+x}" ]; then echo "ERROR: no local row for module=$m (run: node scripts/echo.mjs $m)" >&2; missing=1; fi
+    if [ -z "${L_ROW[$m]+x}" ]; then echo "ERROR: no local row for module=$m (run: node scripts/echo.js $m)" >&2; missing=1; fi
   done
   [ $missing -eq 0 ] || exit 1
 

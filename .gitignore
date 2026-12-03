@@ -28,5 +28,5 @@ backup*
 tmp/
 
 # Node/lean.js unit tests (keep local; do not track)
-*.test.mjs
+*.test.js
 .trae

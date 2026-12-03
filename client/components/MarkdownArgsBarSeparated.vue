@@ -7,7 +7,7 @@
 
 <script setup>
 import Vue from "../js/vue.js"
-import MarkdownParser from "../../server/parser/markdown.mjs"
+import MarkdownParser from "../../server/parser/markdown.js"
 const {components} = MarkdownParser;
 // console.log('import MarkdownArgsBarSeparated.vue');
 

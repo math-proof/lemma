@@ -14,7 +14,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
-import { getMysqlConfig } from '../server/lean/fetchLemmaMysql.mjs';
+import { getMysqlConfig } from '../server/lean/fetchLemmaMysql.js';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
 const JSON_DIR = path.join(ROOT, 'server/json');

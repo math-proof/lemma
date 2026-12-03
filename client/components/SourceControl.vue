@@ -144,9 +144,16 @@
             <template v-for="row in changesRows" :key="'ch:' + (row.kind === 'folder' ? row.path : row.file.path)">
               <div v-if="row.kind === 'folder'" class="tree-folder"
                    :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
+                   :title="folderTitle(row.path)"
                    @click="toggleFolder(row.path)">
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
+                <div class="file-actions folder-actions" @click.stop>
+                  <button class="icon-btn" title="Discard Changes" @click="discardFolder(row.path)">↶</button>
+                  <button class="icon-btn" title="Stage Changes" @click="stageFolder(row.path)">＋</button>
+                </div>
+                <span class="folder-status-dot" :class="folderStatusClass(row.path)"
+                      :title="folderTitle(row.path)" aria-hidden="true"></span>
               </div>
               <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
@@ -256,13 +263,29 @@ const self = new Vue({
     statusClass(f) {
       return f.untracked ? 's-untracked' : ('s-' + (this.statusGlyph(f) || 'M'));
     },
-    /* Tooltip for the trailing status letter, e.g. "~/github/lean/server/vscode.mjs•modified". */
-    statusTitle(f) {
-      if (!f) return '';
+    /* Tooltip for the trailing status letter, e.g. "~/github/lean/server/vscode.js•modified". */
+    absolutePath(p) {
       const root = (this.status && this.status.root) || '';
       const home = root ? root.replace(/^\/(?:home|Users)\/[^/]+/, '~') : '';
-      const abs = home ? `${home}/${f.path}` : f.path;
-      return `${abs}•${f.label || 'modified'}`;
+      return home ? `${home}/${p}` : p;
+    },
+    statusTitle(f) {
+      if (!f) return '';
+      return `${this.absolutePath(f.path)}•${f.label || 'modified'}`;
+    },
+    /* Files directly/indirectly below a folder row. The tree may compress
+       single-child chains, so always test the real path prefix. */
+    filesUnderFolder(path) {
+      const prefix = String(path || '').replace(/\/$/, '') + '/';
+      return ((this.status && this.status.changes) || [])
+        .filter((f) => String(f.path || '').startsWith(prefix));
+    },
+    folderStatusClass(path) {
+      const files = this.filesUnderFolder(path);
+      return { modified: files.some((f) => !f.untracked), untracked: files.every((f) => f.untracked) };
+    },
+    folderTitle(path) {
+      return `${this.absolutePath(path)}•Contains emphasized items`;
     },
     baseName(p) {
       const i = p.lastIndexOf('/');
@@ -285,10 +308,12 @@ const self = new Vue({
     selectFile(f, staged) { emit('select', f, staged); },
     openFileForEdit(f) { emit('open', f); },
     stageFile(f) { emit('stage', f); },
+    stageFolder(path) { emit('stage', { path, directory: true }); },
     unstageFile(f) { emit('unstage', f); },
     stageAll() { emit('stage-all'); },
     unstageAll() { emit('unstage-all'); },
     discardFile(f) { emit('discard', f); },
+    discardFolder(path) { emit('discard', { path, directory: true }); },
     discardAll() { emit('discard-all'); },
     generateMessage() { emit('generate'); },
     syncChanges() { emit('sync'); },
@@ -302,10 +327,11 @@ const self = new Vue({
 
 const {
   menuOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
-  statusGlyph, statusClass, statusTitle, baseName, dirName, isSelected,
+  statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
+  baseName, dirName, isSelected,
   toggleViewAsTree, toggleStagedOpen, toggleChangesOpen, toggleFolder,
-  onCommitInput, selectFile, openFileForEdit, stageFile, unstageFile,
-  stageAll, unstageAll, discardFile, discardAll, generateMessage,
+  onCommitInput, selectFile, openFileForEdit, stageFile, stageFolder, unstageFile,
+  stageAll, unstageAll, discardFile, discardFolder, discardAll, generateMessage,
   syncChanges, refresh, doCommit,
 } = self.globals;
 </script>
@@ -333,6 +359,15 @@ const {
 }
 .scm-title { display: flex; align-items: baseline; gap: 8px; font-size: 11px; }
 .scm-name { color: #cccccc; font-weight: 700; letter-spacing: .04em; }
+.scm-repo { color: #858585; font-size: 11px; }
+.scm-badge {
+  background: #4d4d4d;
+  color: #cccccc;
+  border-radius: 10px;
+  padding: 0 6px;
+  font-size: 11px;
+  line-height: 16px;
+}
 .scm-actions { display: flex; gap: 2px; }
 
 /* commit box */
@@ -560,7 +595,28 @@ const {
 }
 .tree-folder:hover { background: #2a2d2e; }
 .tree-folder .caret { flex-shrink: 0; }
-.folder-name { color: #cccccc; overflow: hidden; text-overflow: ellipsis; }
+.folder-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: #cccccc;
+}
+/* VSCode keeps the status dot at the trailing edge; the action buttons appear
+   immediately to its left on hover. */
+.tree-folder .folder-actions { margin-left: auto; }
+.tree-folder:hover .folder-actions { display: flex; }
+.tree-folder .folder-status-dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  margin-left: 8px;
+  margin-right: 4px;
+  border-radius: 50%;
+  background: #8c8c8c;
+}
+.tree-folder .folder-status-dot.modified { background: #e2c08d; }
+.tree-folder .folder-status-dot.untracked { background: #73c991; }
 
 /* shared icon button */
 .icon-btn {

@@ -21,6 +21,7 @@ import {
   bracketMatching, indentOnInput, StreamLanguage,
   syntaxHighlighting, HighlightStyle, defaultHighlightStyle,
 } from "@codemirror/language";
+import { search, searchKeymap, highlightSelectionMatches } from "@codemirror/search";
 import { tags as t } from "@lezer/highlight";
 import { javascript } from "@codemirror/lang-javascript";
 import { html } from "@codemirror/lang-html";
@@ -83,6 +84,56 @@ const vscodeTheme = EditorView.theme({
     backgroundColor: '#264f78',
   },
   '.cm-selectionMatch': { backgroundColor: 'rgba(173, 214, 255, 0.15)' },
+  // In-file Find/Replace panel (VSCode dark colors).
+  '.cm-panels': {
+    backgroundColor: '#252526',
+    color: '#cccccc',
+    borderBottom: '1px solid #3c3c3c',
+    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
+    fontSize: '12px',
+  },
+  '.cm-panels.cm-panels-top': { borderBottom: '1px solid #3c3c3c' },
+  '.cm-search.cm-panel': { padding: '6px 28px 6px 8px' },
+  '.cm-search input': {
+    height: '24px',
+    boxSizing: 'border-box',
+    padding: '2px 6px',
+    border: '1px solid #3c3c3c',
+    borderRadius: '2px',
+    backgroundColor: '#313131',
+    color: '#cccccc',
+    fontSize: '12px',
+    outline: 'none',
+  },
+  '.cm-search input:focus': { borderColor: '#007fd4' },
+  '.cm-search input[type="checkbox"]': {
+    width: '13px', height: '13px', padding: 0, accentColor: '#007fd4',
+    verticalAlign: 'middle',
+  },
+  '.cm-search button': {
+    height: '24px',
+    padding: '0 8px',
+    border: '1px solid #3c3c3c',
+    borderRadius: '2px',
+    backgroundColor: '#3c3c3c',
+    color: '#cccccc',
+    fontSize: '11px',
+    cursor: 'pointer',
+  },
+  '.cm-search button:hover': { backgroundColor: '#4a4a4a' },
+  '.cm-search label': { color: '#cccccc', fontSize: '11px' },
+  '.cm-search [name="close"]': {
+    top: '4px !important', right: '6px !important',
+    width: '20px', height: '20px',
+    backgroundColor: 'transparent !important',
+    border: 'none !important', color: '#cccccc',
+    fontSize: '16px', lineHeight: '20px', cursor: 'pointer',
+  },
+  '.cm-searchMatch': { backgroundColor: 'rgba(234, 92, 0, 0.33)' },
+  '.cm-searchMatch-selected': {
+    backgroundColor: 'rgba(0, 127, 212, 0.55)',
+    outline: '1px solid #007fd4',
+  },
   '.cm-matchingBracket, &.cm-focused .cm-matchingBracket': {
     backgroundColor: 'rgba(0, 100, 0, 0.35)',
     outline: '1px solid #888',
@@ -146,12 +197,14 @@ const self = new Vue({
       highlightSpecialChars(),
       bracketMatching(),
       indentOnInput(),
+      highlightSelectionMatches(),
+      search({ top: true }),
       this._lang.of(languageFor(this.path)),
       syntaxHighlighting(vscodeHighlight),
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
       vscodeTheme,
       EditorState.allowMultipleSelections.of(true),
-      keymap.of([...defaultKeymap, ...historyKeymap, indentWithTab]),
+      keymap.of([...defaultKeymap, ...historyKeymap, ...searchKeymap, indentWithTab]),
       EditorView.updateListener.of((update) => {
         if (update.docChanged && !this._syncing) {
           emit('input', update.state.doc.toString());

@@ -1,0 +1,73 @@
+/**
+ * Node port of `request/delete/lemma`: unlink `Lemma/<module>.lean`, drop `.echo.lean`,
+ * optional MySQL `delete from lemma`.
+ */
+import fs from 'fs/promises';
+import path from 'path';
+import { REPO_ROOT, moduleToLeanPath } from './modulePath.js';
+import { leanEchoPath, getMysqlPool } from './fetchLemmaMysql.js';
+import { deleteLemmaRowsAndInverted } from '../leanInvertedIndex.js';
+
+function normalizePackage(pkg) {
+  let s = String(pkg ?? '')
+    .replace(/\//g, '.')
+    .trim();
+  if (s.endsWith('.')) s = s.slice(0, -1);
+  return s;
+}
+
+/**
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ */
+export async function handleDeleteLemma(req, res) {
+  const body = req.body && typeof req.body === 'object' ? req.body : {};
+  const lemma = String(body.lemma ?? '').trim();
+  const pkg = normalizePackage(body.package);
+  if (!lemma || !pkg) {
+    res.status(400).json({ error: 'missing package or lemma' });
+    return;
+  }
+
+  const module = `${pkg}.${lemma}`;
+  const leanPath = moduleToLeanPath(module);
+  if (!leanPath) {
+    res.status(400).json({ error: 'invalid module' });
+    return;
+  }
+
+  const lemmaRoot = path.join(REPO_ROOT, 'Lemma');
+  const rel = path.relative(path.resolve(lemmaRoot), path.resolve(leanPath));
+  if (!rel || rel.startsWith('..') || path.isAbsolute(rel)) {
+    res.status(400).json({ error: 'path outside Lemma/' });
+    return;
+  }
+
+  try {
+    await fs.unlink(leanPath);
+  } catch (e) {
+    if (e.code === 'ENOENT') {
+      res.status(404).json({ error: 'file not found' });
+      return;
+    }
+    throw e;
+  }
+
+  try {
+    await fs.unlink(leanEchoPath(leanPath));
+  } catch {
+    /* no sidecar */
+  }
+
+  const pool = getMysqlPool();
+  if (pool) {
+    try {
+      await deleteLemmaRowsAndInverted(pool, { modules: [module] });
+    } catch (err) {
+      console.warn('[delete-lemma mysql]', err.message);
+    }
+  }
+
+  // JSON string `"deleted!"` for the client.
+  res.json('deleted!');
+}

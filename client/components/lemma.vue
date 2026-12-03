@@ -83,7 +83,7 @@ import { form_post } from "../js/http.js";
 import { clipboard } from "../js/clipboard.js";
 import { renderMathInElement } from "../js/katex.js";
 import renderLean from "./renderLean.vue";
-import MarkdownParser from "../../server/parser/markdown.mjs";
+import MarkdownParser from "../../server/parser/markdown.js";
 
 console.log('import lemma.vue');
 
