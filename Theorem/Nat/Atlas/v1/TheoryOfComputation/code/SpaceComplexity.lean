@@ -16,7 +16,6 @@ namespace SpaceComplexity
 /--
 [step_halted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma step_halted
   {Q Γ : Type}
   [DecidableEq Q]
@@ -37,7 +36,6 @@ namespace SpaceComplexity
 /--
 [run_halted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma run_halted
   {Q Γ : Type}
   [DecidableEq Q]
@@ -70,7 +68,6 @@ namespace SpaceComplexity
 /--
 [tmSpaceUsed_le_steps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tmSpaceUsed_le_steps
   {Q Γ : Type}
   [DecidableEq Q]
@@ -92,7 +89,6 @@ namespace SpaceComplexity
 /--
 [tmSpaceUsed_halted_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tmSpaceUsed_halted_eq
   {Q Γ : Type}
   [DecidableEq Q]
@@ -128,7 +124,6 @@ namespace SpaceComplexity
 /--
 [TIME_subset_SPACE](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma TIME_subset_SPACE
   {Γ : Type}
   {t : ℕ → ℕ}
@@ -175,7 +170,6 @@ namespace SpaceComplexity
 /--
 [P_subset_PSPACE](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma P_subset_PSPACE
   {Γ : Type}
   {A : Set (List Γ)} :
@@ -209,7 +203,6 @@ namespace SpaceComplexity
 /--
 [run_periodic_of_config_repeat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma run_periodic_of_config_repeat
   {Q Γ : Type}
   [DecidableEq Q]
@@ -236,7 +229,6 @@ namespace SpaceComplexity
 /--
 [not_halts_of_config_repeat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma not_halts_of_config_repeat
   {Q Γ : Type}
   [DecidableEq Q]
@@ -292,7 +284,6 @@ namespace SpaceComplexity
 /--
 [tape_unchanged_at_unvisited](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tape_unchanged_at_unvisited
   {Q Γ : Type}
   [DecidableEq Q]
@@ -322,7 +313,6 @@ namespace SpaceComplexity
 /--
 [configs_eq_of_encode_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma configs_eq_of_encode_eq
   {Q Γ : Type}
   [DecidableEq Q]
@@ -355,7 +345,6 @@ end SpaceComplexity
 /--
 [SpaceComplexity.SPACE_subset_TIME_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma SpaceComplexity.SPACE_subset_TIME_exp
   {Γ : Type}
   [Fintype Γ]
@@ -475,7 +464,6 @@ namespace SpaceComplexity
 /--
 [TIME_SPACE_relationship](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma TIME_SPACE_relationship
   {Γ : Type}
   [Fintype Γ]
@@ -501,7 +489,6 @@ namespace SpaceComplexity
 /--
 [IsBigO_of_le_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma IsBigO_of_le_eventually
   {f g₁ g₂ : ℕ → ℕ}
 -- given
@@ -525,7 +512,6 @@ namespace SpaceComplexity
 /--
 [InNTIME_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma InNTIME_mono
   {Γ : Type}
   {t₁ t₂ : ℕ → ℕ}
@@ -546,7 +532,6 @@ namespace SpaceComplexity
 /--
 [le_pow_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma le_pow_of_pos
   {k : ℕ}
   {n : ℕ}
@@ -567,7 +552,6 @@ namespace SpaceComplexity
 /--
 [QBF.existsPlayerWins_iff_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma QBF.existsPlayerWins_iff_eval
   {σ : BoolAssignment}
   {ψ : QBF} :
@@ -592,7 +576,6 @@ namespace SpaceComplexity
 /--
 [QBF.existsPlayerWins_iff_isTrue](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma QBF.existsPlayerWins_iff_isTrue
   {ψ : QBF} :
 -- imply
@@ -607,7 +590,6 @@ namespace SpaceComplexity
 /--
 [formulaGameLanguage_eq_TQBF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma formulaGameLanguage_eq_TQBF :
 -- imply
   {ψ : QBF | ψ.IsFullyQuantified ∧ ψ.ExistsPlayerWins (fun _ => false)} = TQBF := by
@@ -627,7 +609,6 @@ namespace SpaceComplexity
 /--
 [NTM.canYield_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma NTM.canYield_zero
   {Q : Type}
   {Γ : Type}
@@ -646,7 +627,6 @@ namespace SpaceComplexity
 /--
 [NTM.canYield_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma NTM.canYield_succ
   {Q : Type}
   {Γ : Type}
@@ -675,7 +655,6 @@ namespace SpaceComplexity
 /--
 [NTM.canYield_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma NTM.canYield_of_le
   {Q : Type}
   {Γ : Type}
@@ -708,7 +687,6 @@ namespace SpaceComplexity
 /--
 [tqbfNTM_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tqbfNTM_language
   {Γ : Type}
   [Inhabited Γ]
@@ -894,7 +872,6 @@ namespace SpaceComplexity
 /--
 [tqbfNTM_runs_in_linear_space](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tqbfNTM_runs_in_linear_space
   {Γ : Type}
   [Inhabited Γ]
@@ -1046,7 +1023,6 @@ namespace SpaceComplexity
 /--
 [tqbfBaseBody_vars](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma tqbfBaseBody_vars
   {n : ℕ} :
 -- imply
@@ -1067,7 +1043,6 @@ namespace SpaceComplexity
 /--
 [freeVars_quantifyHalving](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma freeVars_quantifyHalving
   {q : QBF}
   {configSize : ℕ}
@@ -1102,7 +1077,6 @@ namespace SpaceComplexity
 /--
 [buildTQBFFormula_isFullyQuantified](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma buildTQBFFormula_isFullyQuantified
   {Q : Type}
   [DecidableEq Q]
@@ -1125,7 +1099,6 @@ namespace SpaceComplexity
 /--
 [ggNTM_language](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/SpaceComplexity.lean)
 -/
-@[path]
 lemma ggNTM_language
   {Γ : Type}
   [Inhabited Γ]

@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnInstance
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnThinApartmentUnconditional
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnApartmentIsoUnconditional.Part2
-public import Theorem.Nat.InjectiveJoinSub
+public import Lemma.Nat.InjectiveJoinSub
 public import Theorem.List.Lt.of.Lt.Lt_Length.Lt_Length.IsChainLt
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.GLnCommonApartmentUnconditional.Part3
 

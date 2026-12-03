@@ -17,8 +17,10 @@ public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
 public import Def.v1.Atlas.TheoryOfComputation.code.SharpSAT
 public import Def.v1.Atlas.TheoryOfComputation.code.GeographyGame.Part2
 public import Def.v1.Atlas.TheoryOfComputation.code.SpaceComplexity.Part2
+public import Inductive.v1.Atlas.TheoryOfComputation.code.NPCompleteness
 open Computability
 open TuringMachine
+open NPCompleteness
 
 namespace SpaceComplexity
 

@@ -24,6 +24,7 @@ public import Inductive.v1.Atlas.TheoryOfComputation.code.SpaceComplexity
 
 open Computability
 open TuringMachine
+open NPCompleteness
 
 
 namespace SpaceComplexity

@@ -27,7 +27,7 @@ theorem majorityFn_compl
   have hcard : (univ.filter (fun i : Fin n => !(x i) = true)).card = n - k := by
     have heq : (univ.filter (fun i : Fin n => !(x i) = true)).card =
       (univ.filter (fun i : Fin n => x i = false)).card := by
-      congr 1; ext i; simp
+      congr 1
     rw [heq]
     have hcomp : (univ.filter (fun i : Fin n => x i = false)).card +
       (univ.filter (fun i : Fin n => x i = true)).card =
@@ -88,7 +88,7 @@ theorem fourierCoeff_majorityFn_even_eq_zero
     rw [h, mul_zero]
   apply Finset.sum_involution (fun x _ => fun i => !(x i))
   · intro x _
-    rw [majorityFn_compl hn x, chi_compl S x, hS.neg_one_pow, one_mul]; ring
+    rw [majorityFn_compl hn, chi_compl, hS.neg_one_pow, one_mul]; ring
   · intro x _ hne
     intro heq
     have h0 : ∀ i, x i = !(x i) := fun i => congr_fun heq.symm i

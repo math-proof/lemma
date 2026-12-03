@@ -12,7 +12,6 @@ namespace BooleanFourier
 /--
 [disagreementProb_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/DisagreementStability.lean)
 -/
-@[path]
 theorem disagreementProb_eq
   {n : ℕ}
   {ρ : ℝ}
@@ -41,7 +40,6 @@ namespace BooleanFourier
 /--
 [noiseSensitivityReal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/DisagreementStability.lean)
 -/
-@[path]
 theorem noiseSensitivityReal_eq
   {n : ℕ}
   {δ : ℝ}
@@ -49,7 +47,7 @@ theorem noiseSensitivityReal_eq
 -- imply
   noiseSensitivityReal δ f = (1 - noiseStability (1 - 2 * δ) f) / 2 :=
 -- proof
-disagreementProb_eq (1 - 2 * δ) f
+disagreementProb_eq
 
 end BooleanFourier
 
@@ -58,7 +56,6 @@ namespace BooleanFourier
 /--
 [noiseSensitivity_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/DisagreementStability.lean)
 -/
-@[path]
 theorem noiseSensitivity_eq
   {n : ℕ}
   {δ : ℝ}

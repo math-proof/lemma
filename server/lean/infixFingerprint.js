@@ -4,6 +4,12 @@
  */
 
 import { isBinderDomain } from '../parser/lean/json2regex.js';
+import { constantHeads } from '../parser/lean/utility.js';
+
+/** Nullary JSON heads shown with their familiar mathematical spelling. */
+const CONSTANT_DISPLAY = new Map(
+  [...constantHeads].map(([source, head]) => [head, source]),
+);
 
 /** Tighter operators bind first. `assoc` decides which side keeps its parentheses. */
 const INFIX = {
@@ -221,6 +227,8 @@ function infix(json) {
   // Nullary heads keep their source spelling in the readable fingerprint.
   if (head === 'One' && rawChildren.length === 0) return { text: '𝟙', prec: ATOM };
   if (head === 'Infty' && rawChildren.length === 0) return { text: '∞', prec: ATOM };
+  if (rawChildren.length === 0 && CONSTANT_DISPLAY.has(head))
+    return { text: CONSTANT_DISPLAY.get(head), prec: ATOM };
   if (head === 'Stack') return stackText(rawChildren);
   const children = rawChildren.map((part) => infix(part)).filter((part) => part.text);
   const delim = DELIM[head];

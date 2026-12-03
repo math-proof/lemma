@@ -20,13 +20,10 @@
         :sidebar-width="sidebarWidth"
         :status="status"
         :selected="selected"
-        :staged-rows="stagedTreeRows"
-        :changes-rows="changesTreeRows"
         :view-as-tree="viewAsTree"
         :staged-open="stagedOpen"
         :changes-open="changesOpen"
         :commit-message="commitMessage"
-        :syncing="syncing"
         @select="selectFile"
         @open="openFileForEdit"
         @stage="stageFile"
@@ -36,11 +33,10 @@
         @discard="discardFile"
         @discard-all="discardAll"
         @commit="doCommit"
-        @sync="syncChanges"
         @refresh="loadStatus"
-        @generate="generateMessage"
-        @toggle-view="toggleViewAsTree"
-        @toggle-folder="toggleFolder"
+        @after-mutation="afterMutation"
+        @notice="showNotice"
+        @toggle-view="viewAsTree = !viewAsTree"
         @staged-open="stagedOpen = $event"
         @changes-open="changesOpen = $event"
         @commit-message="commitMessage = $event"
@@ -100,7 +96,7 @@
         <!-- No editor at all: welcome page (a search editor is a tab too).
              Pinned/preview tabs count even if their active selection was lost
              (e.g. a closed diff after its git change disappeared). -->
-        <Welcome v-if="!selected && !searchEditors.length && !plainTabs.length && !previewTab" @activity="setActivity" />
+        <Welcome v-if="!selected && !editorTabs?.length" @activity="setActivity" />
         <template v-else>
           <div class="diff-tabs">
             <OpenEditorTabs :tabs="editorTabs"
@@ -144,7 +140,6 @@
                          :sel-range="rightSelRange"
                          :left-pane-pct="leftPanePct"
                          :can-edit-right="canEditRight"
-                         :active-block-g-idx="activeBlockGIdx"
                          :selected-path="selected.path"
                          :selected-deleted="selectedDeleted"
                          :missing-paths="missingPaths"
@@ -153,9 +148,7 @@
                          :staged="!!selected.staged"
                          @fold-toggle="toggleFold"
                          @edit="onRightInput"
-                         @right-focus="onRightFocus"
-                         @right-blur="onRightBlur"
-                         @right-cursor="onRightCursor"
+                         @cursor="onRightCursor"
                          @clear-selection="clearRightSelection"
                          @stage-block="stageBlock"
                          @revert-block="revertBlock"
@@ -179,8 +172,8 @@
 
     <!-- VSCode status bar -->
     <StatusBar :status="status" :has-changes="hasChanges" :selected="selected"
-               :blame-tooltip="blameTooltip" :blame-text="blameText"
                :cursor-line="cursorLine" :cursor-col="cursorCol"
+               :blame-request="blameRequest"
                :file-language="fileLanguage" />
 
     <!-- Ctrl+P quick open (VSCode quick pick) -->
@@ -261,8 +254,7 @@ const self = new Vue({
 			expandedFolds: {},  // fold-key -> true for unfolded unchanged regions
 			edits: {},          // diff.rows index -> edited text (right pane, unsaved)
 			saving: false,
-			viewAsTree: false,  // sidebar file list: flat list (false) vs folder tree (true)
-			treeOpen: {},       // folder path -> false when collapsed (folders default open)
+			viewAsTree: false,  // persisted flat/tree preference; tree collapse state is local to SourceControl
 				activity: 'scm', // 'welcome' | 'explorer' | 'search' | 'scm'  (Source Control shown by default)
 				// Activity-bar entries: each view SFC exports its own icon/title.
 				activityItems: [explorerActivity, searchActivity, scmActivity],
@@ -270,15 +262,14 @@ const self = new Vue({
 				changeIdx: -1,
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
 				syncing: false,        // a "Sync Changes" push is in flight (button dims)
-				activeBlockGIdx: null, // gIdx of the change block whose actions are shown (focused line)
-				plainText: '',         // single-editor content (file with no git changes)
+					plainText: '',         // single-editor content (file with no git changes)
 				plainCaret: null,      // { offset, end, nonce } request for CodeEditor.vue
 				cursorSelectionEnd: 0,
 				plainOriginal: '',     // content as loaded/saved (dirty check)
 				cursorOffset: 0,       // caret offset in the plain editor (persisted)
 				cursorLine: 1,         // status bar Ln/Col of the focused editor
 				cursorCol: 1,
-				blame: {},             // per-line blame: { [lineNo]: { author, time, summary } }
+				blameRequest: 0,        // incremented on each diff load; StatusBar owns blame data/fetching
 				pinnedPath: null,      // breadcrumb-picked file (may have no git changes)
 				plainTabs: [],         // pinned (non-italic) editor tabs: [{ path }]
 				previewTab: null,      // single italic preview tab: { path, staged }
@@ -316,28 +307,6 @@ const self = new Vue({
 		},
 		hasChanges() {
 			return (this.status.staged.length + this.status.changes.length) > 0;
-		},
-		/* Blame entry for the line under the caret (nearest earlier line as fallback). */
-		blameEntry() {
-			const b = this.blame || {};
-			if (b[this.cursorLine]) return b[this.cursorLine];
-			for (let n = this.cursorLine - 1; n >= 1; n--) if (b[n]) return b[n];
-			return null;
-		},
-		blameText() {
-			const e = this.blameEntry;
-			if (!e) return 'Not Committed Yet';
-			// Uncommitted working-tree lines have no commit — no "(just now)" suffix.
-			if (e.author === 'Not Committed Yet' || /^0+$/.test(e.commit || '')) return 'Not Committed Yet';
-			return `${e.author || 'Unknown'} (${this.relTime(e.time)})`;
-		},
-		blameTooltip() {
-			const e = this.blameEntry;
-			if (!e) return 'No blame information';
-			const when = e.time
-				? new Date(e.time * 1000).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })
-				: '';
-			return [`${e.author || 'Unknown'},  ${this.relTime(e.time)} (${when})`, '', e.summary || ''].join('\n');
 		},
 		foldsCollapsed() {
 			const folds = (this.viewRows || []).filter(r => r.type === 'fold');
@@ -471,14 +440,6 @@ const self = new Vue({
 			}
 			return false;
 		},
-		/* Flattened folder-tree rows for the sidebar file list (only non-empty
-		   when viewAsTree is on). Empty array keeps the flat list rendered. */
-		stagedTreeRows() {
-			return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.staged)), 0) : [];
-		},
-		changesTreeRows() {
-			return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.changes)), 0) : [];
-		},
 		/* UI state persisted to .vscode/frontend.json (gitignored). */
 		persistentSettings() {
 			return {
@@ -532,83 +493,6 @@ const self = new Vue({
 			const i = p.lastIndexOf('/');
 			return i >= 0 ? p.slice(i + 1) : p;
 		},
-		dirName(p) {
-			const i = p.lastIndexOf('/');
-			return i >= 0 ? p.slice(0, i) : '';
-		},
-
-		/* ---- sidebar tree view (View as Tree) ---- */
-		toggleViewAsTree() {
-			this.viewAsTree = !this.viewAsTree;
-		},
-		isFolderOpen(path) {
-			return this.treeOpen[path] !== false;
-		},
-		toggleFolder(path) {
-			this.treeOpen = { ...this.treeOpen, [path]: !this.isFolderOpen(path) };
-		},
-		/* Build a nested folder tree from a flat list of file entries. */
-		buildTree(files) {
-			const root = { folders: {}, files: [] };
-			for (const f of files) {
-				const parts = String(f.path).split('/');
-				let node = root;
-				let acc = '';
-				for (let i = 0; i < parts.length - 1; i++) {
-					const seg = parts[i];
-					acc = acc ? acc + '/' + seg : seg;
-					if (!node.folders[seg]) node.folders[seg] = { name: seg, path: acc, folders: {}, files: [] };
-					node = node.folders[seg];
-				}
-				node.files.push(f);
-			}
-			const conv = (nd) => {
-				const folders = Object.keys(nd.folders).sort().map(k => ({
-					type: 'folder', name: k, path: nd.folders[k].path,
-					children: conv(nd.folders[k]),
-				}));
-				const fs = nd.files.slice().sort((a, b) => a.path.localeCompare(b.path))
-					.map(f => ({ type: 'file', file: f }));
-				return [...folders, ...fs];
-			};
-			return conv(root);
-		},
-		/* Flatten the tree into renderable rows, skipping collapsed folders. */
-		flattenTree(nodes, depth) {
-			const out = [];
-			for (const n of nodes) {
-				if (n.type === 'file') {
-					out.push({ kind: 'file', file: n.file, depth });
-				} else {
-					out.push({ kind: 'folder', name: n.name, path: n.path, depth, open: this.isFolderOpen(n.path) });
-					if (this.isFolderOpen(n.path)) out.push(...this.flattenTree(n.children, depth + 1));
-				}
-			}
-			return out;
-		},
-		/* Compact single-child folder chains into one breadcrumb row, matching
-		   real VSCode: a folder with exactly one child that is itself a folder is
-		   merged into the parent's label ("Lemma / Vector / Drop0 / eq"). The
-		   resulting virtual node keeps the deepest folder's path so its open/
-		   collapse state maps to a real key in `treeOpen`. */
-		compactTree(nodes) {
-			const out = [];
-			for (const n of nodes) {
-				if (n.type === 'file') { out.push(n); continue; }
-				let name = n.name;
-				let path = n.path;
-				let children = n.children;
-				while (children.length === 1 && children[0].type === 'folder') {
-					const c = children[0];
-					name = name + ' / ' + c.name;
-					path = c.path;
-					children = c.children;
-				}
-				out.push({ type: 'folder', name, path, children: this.compactTree(children) });
-			}
-			return out;
-		},
-
 		showNotice(text, type = 'ok') {
 			this.notice = { text, type };
 			if (this.noticeTimer) clearTimeout(this.noticeTimer);
@@ -649,15 +533,14 @@ const self = new Vue({
 		},
 
 		async loadDiff() {
-			if (!this.selected) { this.diff = null; this.edits = {}; this.activeBlockGIdx = null; return; }
+			if (!this.selected) { this.diff = null; this.edits = {}; return; }
 			this.diffLoading = true;
 			this.expandedFolds = {};
 			this.edits = {}; // discard unsaved in-DOM edits; fresh diff from disk
-			this.activeBlockGIdx = null;
 			this.cursorLine = 1;
 			this.cursorCol = 1;
 			this.plainCaret = null;
-			this.loadBlame();
+			this.blameRequest += 1;
 			if (this.selected.plain) {
 				// No git changes → plain single-editor view: load the worktree file.
 				this.diff = null;
@@ -1171,37 +1054,8 @@ const self = new Vue({
 			this.runAction(this.post('discard', { all: true }), 'discard all');
 		},
 
-		/* First row of a contiguous change block (add/del/mod) — shows the block actions. */
-		/* Show the block actions for exactly one block: the one that owns the line
-		   focused in the right (Working Tree) pane. */
-		onRightFocus(item) {
-			const rows = (this.diff && this.diff.rows) || [];
-			if (!item || item.row.kind === 'context') { this.activeBlockGIdx = null; return; }
-			let g = item.gIdx;
-			while (g > 0 && rows[g - 1] && rows[g - 1].kind !== 'context') g--;
-			this.activeBlockGIdx = g;
-		},
-		onRightBlur() {
-			// Focus may move to another editable cell (whose @focus updates the
-			// block) — only clear when nothing editable is focused any more.
-			setTimeout(() => {
-				const el = document.activeElement;
-				if (!(el && el.matches && el.matches('td.code.new[contenteditable="true"]'))) {
-					this.activeBlockGIdx = null;
-				}
-			}, 0);
-		},
 		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
 		revertBlock() { const f = this.selectedEntry; if (f) this.discardFile(f); },
-
-		generateMessage() {
-			const files = (this.status.staged.length ? this.status.staged : this.status.changes)
-				.map((f) => this.baseName(f.path));
-			const n = files.length;
-			if (!n) { this.showNotice('No changes to generate a message from', 'err'); return; }
-			const list = files.slice(0, 3).join(', ') + (n > 3 ? ` +${n - 3}` : '');
-			this.commitMessage = `Update ${list}`;
-		},
 
 		/* Source Control "Sync Changes" button: push the outgoing commits. */
 		async syncChanges() {
@@ -1229,7 +1083,7 @@ const self = new Vue({
 						this.openFileForEdit({ path: data.path });
 						return;
 					}
-				} catch (e) { /* fall through */ }
+				} catch { /* fall through for commit-message failures */ }
 				this.showNotice('Please enter a commit message', 'err');
 				return;
 			}
@@ -1391,16 +1245,9 @@ const self = new Vue({
 				nonce: (this._plainCaretNonce = (this._plainCaretNonce || 0) + 1),
 			};
 		},
-		/* Status bar Ln/Col while the caret is in an editable diff cell. */
-		onRightCursor(item) {
-			const r = item && item.row && item.row.right;
-			if (r && r.no != null) this.cursorLine = r.no;
-			const sel = window.getSelection();
-			if (sel && sel.rangeCount) {
-				const node = sel.anchorNode;
-				if (node && node.nodeType === 3) this.cursorCol = sel.anchorOffset + 1;
-				else if (node && node.nodeType === 1) this.cursorCol = (sel.anchorOffset || 0) + 1;
-			}
+		onRightCursor({ line, col } = {}) {
+			if (line != null) this.cursorLine = line;
+			if (col != null) this.cursorCol = col;
 		},
 		/* Extension host API (client/extensions). */
 		extensionContext() {
@@ -1455,31 +1302,6 @@ const self = new Vue({
 					return false;
 				}
 			},
-			relTime(sec) {
-			if (!sec) return 'unknown';
-			const diff = Math.max(0, Math.floor(Date.now() / 1000) - sec);
-			if (diff < 60) return 'just now';
-			const m = Math.floor(diff / 60);
-			if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`;
-			const h = Math.floor(m / 60);
-			if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`;
-			const d = Math.floor(h / 24);
-			if (d < 30) return `${d} day${d === 1 ? '' : 's'} ago`;
-			const mo = Math.floor(d / 30);
-			if (mo < 12) return `${mo} month${mo === 1 ? '' : 's'} ago`;
-			const y = Math.floor(mo / 12);
-			return `${y} year${y === 1 ? '' : 's'} ago`;
-		},
-		async loadBlame() {
-			this.blame = {};
-			if (!this.selected) return;
-			try {
-				const { data } = await axios.get('api/git/blame.json', { params: { path: this.selected.path } });
-				if (data && data.ok) this.blame = data.lines || {};
-			} catch (e) {
-				this.blame = {};
-			}
-		},
 		setActivity(name) {
 				this.activity = name;
 			},
@@ -1977,13 +1799,13 @@ const self = new Vue({
 const {
 	status, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, expandedFolds, edits, saving,
-	viewAsTree, treeOpen, activity, activityItems, showWhitespace, foldsCollapsed,
-	blameTooltip, blameText, totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
-	canEditRight, isDirty, stagedTreeRows, changesTreeRows,
-	baseName, dirName,
+	viewAsTree, activity, activityItems, showWhitespace, foldsCollapsed,
+	totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
+	canEditRight, isDirty,
+	baseName,
 	loadStatus, selectFile, setView, openFileForEdit,
-	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct, activeBlockGIdx, onRightFocus, onRightBlur,
-	generateMessage, doCommit, syncChanges, syncing, toggleFold,
+	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
+	doCommit, syncChanges, syncing, toggleFold,
 	onRightInput, saveFile, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
 	pickPathFile,
 	isPlainFile, editorTabs, activateTab, closeTab,
@@ -1995,7 +1817,7 @@ const {
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
 	searchOpenPaths, openSearchEditorFromChild,
 	openSearchResult, onSearchEditorRun,
-	toggleViewAsTree, isFolderOpen, toggleFolder, setActivity, clickActivity,
+	setActivity, clickActivity,
 	missingPaths, newUntitledFile, closeAllEditors,
 	openCreatedFile, explorerRefreshKey,
 	quickOpen,

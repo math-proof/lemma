@@ -12,11 +12,58 @@
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
-import { existsSync, readdirSync } from 'node:fs';
-import { writeFile as fsWriteFile, mkdir, readdir, readFile, stat } from 'node:fs/promises';
+import { existsSync, readdirSync, realpathSync } from 'node:fs';
+import { writeFile as fsWriteFile, mkdir, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.js';
 
 const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat', GIT_TERMINAL_PROMPT: '0' };
+const REPO_REAL_ROOT = (() => {
+  try { return realpathSync(REPO_ROOT); } catch { return path.resolve(REPO_ROOT); }
+})();
+
+/** Secret/VCS paths are never exposed through the public read-only APIs. */
+function isForbiddenRepoPath(relPath) {
+  const normalized = String(relPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
+  if (!normalized || normalized === '.') return false;
+  const parts = normalized.split('/');
+  return parts.some((part) => part === '.git') ||
+    parts.some((part) => /^\.env(?:\.|$)/i.test(part));
+}
+
+/** Lexical containment for paths that may not exist yet (writes). */
+function resolveInsideRepo(relPath) {
+  const rel = safeRelPath(relPath);
+  if (!rel || isForbiddenRepoPath(rel)) return null;
+  const abs = path.resolve(REPO_ROOT, rel);
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) return null;
+  return { rel, abs };
+}
+
+/** Real-path containment for reads, including existing symlink targets. */
+async function resolvePublicReadPath(relPath) {
+  const target = resolveInsideRepo(relPath);
+  if (!target) return null;
+  try {
+    const real = await realpath(target.abs);
+    if (real !== REPO_REAL_ROOT && !real.startsWith(REPO_REAL_ROOT + path.sep)) return null;
+  } catch {
+    // Missing paths are allowed to reach the normal not-found error handling.
+  }
+  return target;
+}
+
+function isPublicRepoPath(relPath) {
+  const rel = String(relPath || '').replace(/\\/g, '/').replace(/^\.\//, '');
+  return !!rel && rel !== '.' && !isForbiddenRepoPath(rel) &&
+    !path.posix.isAbsolute(rel) && !rel.split('/').includes('..');
+}
+
+function sanitizeSearchResult(result) {
+  if (!result || !Array.isArray(result.files)) return result;
+  const files = result.files.filter((f) => isPublicRepoPath(f?.path));
+  const total = files.reduce((n, f) => n + (Array.isArray(f.matches) ? f.matches.length : 0), 0);
+  return { ...result, files, fileCount: files.length, total };
+}
 
 function runGit(args) {
   return new Promise((resolve) => {
@@ -221,8 +268,9 @@ export function parseDiffRows(raw) {
 
 /** Diff one file. staged=true → index vs HEAD; false → worktree vs index. */
 export async function getGitDiff(relPath, staged = false) {
-  const p = safeRelPath(relPath);
-  if (!p) return { ok: false, error: 'invalid path' };
+  const target = await resolvePublicReadPath(relPath);
+  if (!target) return { ok: false, error: 'invalid path' };
+  const p = target.rel;
 
   // Untracked files have no index entry → show the whole file as added.
   const stat = await getGitStatus();
@@ -268,13 +316,9 @@ function okOr(r, label) {
  * directories are created as needed. Returns { ok } / { ok:false, error }.
  */
 export async function writeFileContent(relPath, content) {
-  const p = safeRelPath(relPath);
-  if (!p) return { ok: false, error: 'invalid path' };
-  const abs = path.resolve(REPO_ROOT, p);
-  // defense in depth: ensure the resolved path stays inside REPO_ROOT
-  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
-    return { ok: false, error: 'invalid path' };
-  }
+  const target = resolveInsideRepo(relPath);
+  if (!target) return { ok: false, error: 'invalid path' };
+  const { rel: p, abs } = target;
   try {
     await mkdir(path.dirname(abs), { recursive: true });
     await fsWriteFile(abs, String(content ?? ''), 'utf8');
@@ -284,21 +328,60 @@ export async function writeFileContent(relPath, content) {
   }
 }
 
+function escapeGitignorePath(relPath) {
+  return relPath.split('/').map((part) => part.replace(/[\\#!*?[\]]/g, '\\$&')).join('/');
+}
+
+/** Append one root-anchored path to the repository .gitignore. */
+export async function addToGitignore(relPath, isDirectory = false) {
+  const p = safeRelPath(String(relPath ?? ''));
+  if (!p || p === '.gitignore' || p.split('/').includes('.git') || /[\r\n\0]/.test(p)) {
+    return { ok: false, error: 'invalid path' };
+  }
+  const pattern = '/' + escapeGitignorePath(p) + (isDirectory ? '/' : '');
+  const abs = path.join(REPO_ROOT, '.gitignore');
+  let current = '';
+  try { current = await readFile(abs, 'utf8'); } catch (e) {
+    if (e?.code !== 'ENOENT') return { ok: false, error: String(e?.message || e) };
+  }
+  const existing = new Set(current.split(/\r?\n/).map((line) => line.trim()));
+  const alternatives = new Set([
+    pattern, pattern.replace(/^\//, ''),
+    pattern.replace(/\/$/, ''), pattern.replace(/^\//, '').replace(/\/$/, ''),
+  ]);
+  for (const line of existing) {
+    if (alternatives.has(line)) return { ok: true, changed: false, pattern };
+  }
+  try {
+    const prefix = current && !current.endsWith('\n') ? '\n' : '';
+    await fsWriteFile(abs, current + prefix + pattern + '\n', 'utf8');
+    return { ok: true, changed: true, pattern };
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e) };
+  }
+}
+
 /** List non-hidden files directly inside `relDir` (breadcrumb filename dropdown). */
 export async function listDirFiles(relDir) {
-  const dir = safeRelPath(String(relDir ?? ''));
+  const rawDir = String(relDir ?? '');
+  const dir = safeRelPath(rawDir);
+  if (rawDir && !dir || isForbiddenRepoPath(dir)) return { ok: false, error: 'invalid path' };
   const abs = path.resolve(REPO_ROOT, dir || '.');
   if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
     return { ok: false, error: 'invalid path' };
   }
   try {
+    const real = await realpath(abs);
+    if (real !== REPO_REAL_ROOT && !real.startsWith(REPO_REAL_ROOT + path.sep)) {
+      return { ok: false, error: 'invalid path' };
+    }
     const entries = await readdir(abs, { withFileTypes: true });
     const files = entries
-      .filter((e) => e.isFile() && !e.name.startsWith('.'))
+      .filter((e) => e.isFile() && !e.name.startsWith('.') && !isForbiddenRepoPath(e.name))
       .map((e) => e.name)
       .sort((a, b) => a.localeCompare(b));
     const dirs = entries
-      .filter((e) => e.isDirectory() && !e.name.startsWith('.'))
+      .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !isForbiddenRepoPath(e.name))
       .map((e) => e.name)
       .sort((a, b) => a.localeCompare(b));
     return { ok: true, dir, files, dirs };
@@ -312,11 +395,19 @@ export async function listDirFiles(relDir) {
  * .gitattributes/.gitignore) and skips only `.git`. Returns folders first.
  */
 export async function listExplorerDir(relDir) {
-  const dir = safeRelPath(String(relDir ?? ''));
+  const rawDir = String(relDir ?? '');
+  const dir = safeRelPath(rawDir);
+  if (rawDir && !dir) return { ok: false, error: 'invalid path' };
   const abs = path.resolve(REPO_ROOT, dir || '.');
-  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
+  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep) || isForbiddenRepoPath(dir)) {
     return { ok: false, error: 'invalid path' };
   }
+  try {
+    const real = await realpath(abs);
+    if (real !== REPO_REAL_ROOT && !real.startsWith(REPO_REAL_ROOT + path.sep)) {
+      return { ok: false, error: 'invalid path' };
+    }
+  } catch { /* normal missing-directory error below */ }
   const distro = process.env.WSL_DISTRO_NAME || '';
   // VSCode window title style: "lean [WSL: Ubuntu-22.04]" (WSL_DISTRO_NAME is lowercase).
   const niceDistro = distro ? distro.charAt(0).toUpperCase() + distro.slice(1) : '';
@@ -326,7 +417,7 @@ export async function listExplorerDir(relDir) {
   try {
     const dirents = await readdir(abs, { withFileTypes: true });
     const entries = dirents
-      .filter((e) => e.name !== '.git' && (e.isDirectory() || e.isFile()))
+      .filter((e) => !isForbiddenRepoPath(e.name) && (e.isDirectory() || e.isFile()))
       .map((e) => ({
         name: e.name,
         path: dir ? `${dir}/${e.name}` : e.name,
@@ -353,10 +444,10 @@ export async function pathsExist(paths) {
   const out = {};
   for (const p of (Array.isArray(paths) ? paths : [])) {
     const key = String(p ?? '');
-    const rel = safeRelPath(key);
-    if (!rel) { out[key] = false; continue; }
+    const target = await resolvePublicReadPath(key);
+    if (!target) { out[key] = false; continue; }
     try {
-      await stat(path.resolve(REPO_ROOT, rel));
+      await stat(target.abs);
       out[key] = true;
     } catch {
       out[key] = false;
@@ -503,12 +594,9 @@ export async function findLeanModule(moduleName) {
 
 /** Read a worktree file (single-editor view for files with no git changes). */
 export async function readFileContent(relPath) {
-  const p = safeRelPath(String(relPath ?? ''));
-  if (!p) return { ok: false, error: 'invalid path' };
-  const abs = path.resolve(REPO_ROOT, p);
-  if (abs !== REPO_ROOT && !abs.startsWith(REPO_ROOT + path.sep)) {
-    return { ok: false, error: 'invalid path' };
-  }
+  const target = await resolvePublicReadPath(String(relPath ?? ''));
+  if (!target) return { ok: false, error: 'invalid path' };
+  const { rel: p, abs } = target;
   try {
     const content = await readFile(abs, 'utf8');
     return { ok: true, path: p, content };
@@ -519,8 +607,9 @@ export async function readFileContent(relPath) {
 
 /** Per-line blame (author + commit time + summary) for the status bar. */
 export async function getGitBlame(relPath) {
-  const p = safeRelPath(String(relPath ?? ''));
-  if (!p) return { ok: false, error: 'invalid path', lines: {} };
+  const target = await resolvePublicReadPath(String(relPath ?? ''));
+  if (!target) return { ok: false, error: 'invalid path', lines: {} };
+  const p = target.rel;
   const { code, stdout, stderr } = await runGit(['blame', '--line-porcelain', '--', p]);
   if (code !== 0) return { ok: false, error: stderr.trim() || 'blame failed', lines: {} };
   const lines = {};
@@ -967,8 +1056,14 @@ function buildSearchArgs(q, options, extra) {
   // VSCode enables multiline matching when the regex can span lines.
   const multiline = !!options.regex && /\\[nr]/.test(q);
   const args = ['--hidden', '--no-require-git', '--crlf',
-    // --hidden would also search inside the .git directory; exclude it.
+    // Never search VCS internals or environment-secret files, even when
+    // "Use Exclude Settings and Ignore Files" is disabled.
     '--glob', '!.git/**',
+    '--glob', '!**/.git/**',
+    '--glob', '!.env',
+    '--glob', '!.env.*',
+    '--glob', '!**/.env',
+    '--glob', '!**/.env.*',
     options.caseSensitive ? '--case-sensitive' : '--ignore-case'];
   // "Use Exclude Settings and Ignore Files" off → also search ignored files.
   if (options.noIgnore) args.push('--no-ignore');
@@ -1071,7 +1166,7 @@ export async function listRepoFiles() {
   // quoting/octal-escaping of non-ASCII file names.
   const r = await runGit(['ls-files', '-z', '--cached', '--others', '--exclude-standard']);
   if (r.code !== 0) return { ok: false, error: (r.stderr || 'git ls-files failed').trim() };
-  const files = [...new Set(r.stdout.split('\0').filter(Boolean))].sort();
+  const files = [...new Set(r.stdout.split('\0').filter(isPublicRepoPath))].sort();
   // Do not truncate: this repo has ~73k tracked files, and a cap silently
   // hides paths late in the alphabet from Ctrl+P (e.g. Lemma/…).
   return { ok: true, files };
@@ -1081,8 +1176,8 @@ export async function searchRepoContent(query, options = {}) {
   const q = String(query ?? '').trim();
   if (!q) return { ok: false, error: 'empty query', files: [], total: 0, fileCount: 0, truncated: false };
   const viaRg = await searchWithRipgrep(findRipgrep(), q, options);
-  if (viaRg) return viaRg;
-  return searchWithGitGrep(q, options);
+  if (viaRg) return sanitizeSearchResult(viaRg);
+  return sanitizeSearchResult(await searchWithGitGrep(q, options));
 }
 
 /** Match the case shape of the matched text in the replacement (Preserve Case). */

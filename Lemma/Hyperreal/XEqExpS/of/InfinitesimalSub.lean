@@ -43,8 +43,7 @@ private lemma main
       have := EqSt_0.of.Infinite this
       linarith
   else if h_b_neg : b → -∞ then
-    have h_b := NotInfiniteNeg.of.NotInfiniteNeg.XEq h.symm h_b_neg.left h_a_neg
-    exact False.elim (h_b h_b_neg.right)
+    exact False.elim (NotInfiniteNeg.of.NotInfiniteNeg.XEq h.symm h_b_neg.left h_a_neg h_b_neg.right)
   else
     have h_a_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_a_neg
     have h_b_exp := NotInfinitesimalExp.of.NotInfiniteNeg h_b_neg

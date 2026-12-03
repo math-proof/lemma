@@ -25,8 +25,6 @@ namespace CategoryTheory
 
 open Category MonoidalCategory LeftModCat
 
-attribute [reassoc] ModuleFunctorHom.compat
-
 /-- The category structure on `ModuleFunctor C M N` with module functor homs as morphisms,
 identity and composition as defined by `ModuleFunctorHom.id` and `ModuleFunctorHom.comp`. -/
 instance moduleFunctorCategory

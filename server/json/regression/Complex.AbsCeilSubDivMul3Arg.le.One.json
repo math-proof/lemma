@@ -3,12 +3,12 @@
   "regex": [
     "Le(Abs(Ceil(SubDivS__)))(1)",
     "Le(Abs(Ceil(Sub(DivMulS__)(Div(1)(2)))))(1)",
-    "Le(Abs(Ceil(Sub(Div(Mul(3)(Arg_))(Mul(2)_))(Div(1)(2)))))(1)"
+    "Le(Abs(Ceil(Sub(Div(Mul(3)(Arg_))(Mul(2)(Pi)))(Div(1)(2)))))(1)"
   ],
   "suggestion": [
     "LeAbsCeilSubDivS__1",
     "LeAbsCeilSubDivMulS__Div_21",
-    "LeAbsCeilSubDivMul3Arg_Mul2_Div__1"
+    "LeAbsCeilSubDivMul3Arg_Mul2PiDiv__1"
   ],
   "dag": [
     [
@@ -196,17 +196,25 @@
         ]
       },
       {
+        "token": "Pi"
+      },
+      {
+        "group": [
+          14
+        ]
+      },
+      {
         "group": [
           5,
           13,
-          9
+          15
         ]
       },
       {
         "group": [
           4,
           11,
-          14
+          16
         ]
       },
       {
@@ -214,40 +222,40 @@
       },
       {
         "group": [
-          16
+          18
         ]
       },
       {
         "group": [
           4,
-          17,
+          19,
           13
         ]
       },
       {
         "group": [
           3,
-          15,
-          18
+          17,
+          20
         ]
       },
       {
         "group": [
           2,
-          19
+          21
         ]
       },
       {
         "group": [
           1,
-          20
+          22
         ]
       },
       {
         "sequence": [
           0,
-          21,
-          17
+          23,
+          19
         ]
       }
     ]
@@ -275,7 +283,9 @@
                       {
                         "Mul": [
                           "2",
-                          "$2"
+                          {
+                            "Pi": []
+                          }
                         ]
                       }
                     ]
@@ -295,5 +305,5 @@
       "1"
     ]
   },
-  "fingerprint": "|⌈3 * Arg f₁ / (2 * f₂) - 1 / 2⌉| ≤ 1"
+  "fingerprint": "|⌈3 * Arg f₁ / (2 * π) - 1 / 2⌉| ≤ 1"
 }

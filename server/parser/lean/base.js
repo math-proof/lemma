@@ -491,6 +491,157 @@ export class Lean extends IndentedNode {
         return caret.push_token(word);
     }
 
+    /**
+     * Parse `termination_by` / `decreasing_by` as the declaration-value suffix.
+     * At a dedented clause the current caret is usually a module-level caret after
+     * `Lean_def.insert_newline` bubbled; equation-style declarations behave the same way.
+     * Outside a declaration tail these words remain ordinary identifiers.
+     */
+    parseDeclarationSuffix(token, self) {
+        if (!(this instanceof L.LeanCaret)) return this.parent.insert_word(this, token);
+        // `Termination.suffix` starts with `ppDedent ppLine`: it is a new line,
+        // never a keyword in an expression (`f termination_by …`) or a field
+        // (`obj.termination_by`).
+        let prev = self.start_idx - 1;
+        while (prev >= 0 && self.tokens[prev] === ' ') prev--;
+        if (self.tokens[prev] !== '\n' && self.tokens[prev] !== '\r')
+            return this.parent.insert_word(this, token);
+        const T = L.LeanTerminationBy;
+        const D = L.LeanDecreasingBy;
+        const S = L.LeanTerminationSuffix;
+        if (!T || !D || !S) return this.parent.insert_word(this, token);
+
+        let def = null;
+        for (let p = this; p; p = p.parent) {
+            if (p instanceof L.Lean_def) {
+                def = p;
+                break;
+            }
+            // `let rec` has its own termination suffix; do not attach it to the
+            // enclosing top-level definition until let-rec suffixes are modeled.
+            if (p instanceof L.Lean_let) break;
+            if (p instanceof L.LeanModule) break;
+        }
+        const atModuleTail = this.parent instanceof L.LeanModule || this.parent instanceof L.LeanStatements;
+        if (!def && atModuleTail) {
+            const siblings = this.parent.args;
+            let i = siblings.indexOf(this);
+            if (i < 0) i = siblings.length;
+            for (i--; i >= 0; i--) {
+                const prev = siblings[i];
+                if (prev instanceof L.LeanCaret || prev?.is_comment?.()) continue;
+                if (prev instanceof L.Lean_def) def = prev;
+                break;
+            }
+        }
+        // The grammar's `ppDedent` is a pretty-printer instruction, not a
+        // parser column check: real sources put the hint at column 0 or at the
+        // body's indentation. Once the caret is inside a declaration, the
+        // newline plus keyword identifies its suffix regardless of column.
+        if (!def) return this.parent.insert_word(this, token);
+
+        const isDecreasing = token === 'decreasing_by';
+        let suffix = def.terminationSuffix;
+        if (!suffix) {
+            suffix = new S(def.indent, def.level);
+            def.terminationSuffix = suffix;
+        }
+        if (isDecreasing ? suffix.decreasingBy : suffix.terminationBy)
+            return this.parent.insert_word(this, token);
+
+        // Detach the reusable caret from its old container. A unary still needs
+        // an argument slot when the caret was directly its `arg`.
+        const oldParent = this.parent;
+        let blankCarets = 0;
+        if (oldParent) {
+            if (oldParent instanceof L.LeanUnary && oldParent.arg === this) {
+                const replacement = new L.LeanCaret(this.indent, this.level);
+                if (this.line != null) replacement.line = this.line;
+                oldParent.arg = replacement;
+            } else {
+                const i = oldParent.args.indexOf(this);
+                if (i >= 0) {
+                    oldParent.args.splice(i, 1);
+                    // Blank lines between the value and the suffix are separate
+                    // module carets. Move that gap into the suffix's format.
+                    if (atModuleTail) {
+                        let j = i - 1;
+                        while (j >= 0 && oldParent.args[j] instanceof L.LeanCaret) {
+                            oldParent.args.splice(j, 1);
+                            blankCarets++;
+                            j--;
+                        }
+                    }
+                }
+            }
+            this.parent = null;
+        }
+        // `insert_newline` can synthesize a column-0 caret after a clause
+        // bubbles to the module. Recover the keyword's real source column from
+        // the token stream so indented equation-style suffixes reprint exactly.
+        let column = 0;
+        for (let j = self.start_idx - 1; j >= 0 && self.tokens[j] !== '\n'; j--)
+            column += self.tokens[j].length;
+        this.indent = column;
+        const blanks = this.leadingBlanks || 0;
+        delete this.leadingBlanks;
+
+        if (isDecreasing) {
+            suffix.decreasingLeadingBlanks = blanks + blankCarets;
+            const clause = new D(this, this.indent, def.level);
+            suffix.decreasingBy = clause;
+            return this;
+        }
+
+        suffix.leadingBlanks = blanks + blankCarets;
+        const clause = new T(this, this.indent, def.level);
+        suffix.terminationBy = clause;
+        if (token === 'termination_by?') {
+            clause.question = true;
+            return this;
+        }
+
+        // Consume the optional `structural` and the leading `x y =>` binder list.
+        // The identifiers are clause binders, not part of the measure term.
+        const tokens = self.tokens;
+        let i = self.start_idx + 1;
+        const skipSpaces = () => {
+            while (tokens[i] === ' ') i++;
+        };
+        skipSpaces();
+        if (tokens[i] === 'structural') {
+            clause.structural = true;
+            self.start_idx = i;
+            i++;
+            skipSpaces();
+        }
+        // Look ahead to `=>` on the same line. Only a complete `x y =>` prefix
+        // is metadata; a single `n` followed by an operator stays the measure.
+        const names = [];
+        let arrow = -1;
+        while (i < tokens.length) {
+            const t = tokens[i];
+            // The tokenizer emits `=` and `>` separately; `parse` combines them.
+            if (t === '=>' || (t === '=' && tokens[i + 1] === '>')) {
+                if (names.length) arrow = t === '=>' ? i : i + 1;
+                break;
+            }
+            // `fun x => body` is a lambda measure, not the clause's binder list.
+            if (t === 'fun' || t == null || t === '\n' ||
+                !(t === '_' || /^[\p{L}_][\p{L}\p{N}_'!?]*$/u.test(t))) break;
+            names.push(t);
+            i++;
+            skipSpaces();
+        }
+        if (arrow >= 0) {
+            clause.vars = names;
+            // Skip both arrow tokens; the loop's own increment lands on the
+            // space before the measure body.
+            self.start_idx = arrow;
+        }
+        return this;
+    }
+
     is_comment() {
         return false;
     }
@@ -869,6 +1020,10 @@ export class Lean extends IndentedNode {
             case 'unsafe':
                 while (tokens[++self.start_idx] === ' ');
                 return this.push_accessibility(`Lean_${tokens[self.start_idx]}`, token);
+            case 'termination_by':
+            case 'termination_by?':
+            case 'decreasing_by':
+                return this.parseDeclarationSuffix(token, self);
             case ' ':
                 return this.parent.insert_space(this);
             case '\t':

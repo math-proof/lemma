@@ -1,5 +1,4 @@
 import Instance.Data.Tensor.Defs.Part2
-import Def.Data.Tensor.Prod
 
 
 @[path]
@@ -12,6 +11,16 @@ private lemma main
 -- proof
   rfl
 
+@[path]
+private lemma ndarray
+  [Zero α]
+-- given
+  (s : List ℕ) :
+-- imply
+  (⟨(0 : Fin s.prod → α)⟩ : NDArray α s) = 0 :=
+-- proof
+  rfl
+
 
 -- created on 2025-11-30
--- updated on 2026-11-20
+-- updated on 2026-12-03

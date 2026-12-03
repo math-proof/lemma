@@ -12,7 +12,17 @@
 			</div>
 		</div>
 		<div class="panel-body" @click="focusTerminalInput">
-			<div class="xterm-host"><div class="term-gutter"></div></div>
+			<div v-if="enabled" class="xterm-host"><div class="term-gutter"></div></div>
+			<div v-else-if="availabilityLoaded" class="terminal-locked" @click.stop>
+				<span class="terminal-lock-icon" aria-hidden="true">
+					<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+						<rect x="5" y="10" width="14" height="10" rx="2"></rect>
+						<path d="M8 10V7a4 4 0 0 1 8 0v3"></path>
+					</svg>
+				</span>
+				<div class="terminal-locked-title">Terminal disabled</div>
+				<div class="terminal-locked-hint">The integrated terminal is disabled by server configuration.</div>
+			</div>
 			<div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
 		</div>
 	</div>
@@ -20,6 +30,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from 'axios';
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import '@xterm/xterm/css/xterm.css';
@@ -35,6 +46,8 @@ const self = new Vue({
 
 	data() {
 		return {
+			enabled: false,
+			availabilityLoaded: false,
 			termConnecting: false,
 			// Real PTY terminal (xterm.js). Instances live on non-reactive
 			// instance props: this._xterm, this._fit, this._ws.
@@ -48,10 +61,18 @@ const self = new Vue({
 		maximized() { this.scheduleFit(); },
 	},
 
-	mounted() {
+	async mounted() {
 		this._onWindowResize = () => this.scheduleFit();
 		window.addEventListener('resize', this._onWindowResize);
-		this.$nextTick(() => this.ensureTerminal());
+		try {
+			const { data } = await axios.get('api/terminal/info.json');
+			this.enabled = data?.enabled === true;
+		} catch {
+			this.enabled = false;
+		} finally {
+			this.availabilityLoaded = true;
+			if (this.enabled) this.$nextTick(() => this.ensureTerminal());
+		}
 	},
 
 	unmounted() {
@@ -71,6 +92,7 @@ const self = new Vue({
 
 		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
 		ensureTerminal() {
+			if (!this.enabled) return;
 			const host = this.$el && this.$el.querySelector('.xterm-host');
 			if (!host) return;
 			if (!this._xterm) this.createTerminal(host);
@@ -160,7 +182,7 @@ const self = new Vue({
 			else this.ensureTerminal();
 		},
 		focusTerminalInput() {
-			if (this._xterm) this._xterm.focus();
+			if (this.enabled && this._xterm) this._xterm.focus();
 		},
 
 		/* ---- Terminal command decorations (left-gutter blue dot / current circle) ----
@@ -346,6 +368,7 @@ const self = new Vue({
 });
 
 const {
+	enabled, availabilityLoaded,
 	termConnecting, newTerminal, clearTerminal, focusTerminalInput, closePanel, toggleMaximize,
 } = self.globals;
 </script>
@@ -427,6 +450,24 @@ const {
    Left padding reserves the command-decoration gutter (blue dot / circle). */
 .xterm-host { position: relative; height: 100%; padding: 4px 6px 4px 22px; box-sizing: border-box; }
 .term-connecting { padding: 8px 12px; color: #858585; }
+.terminal-locked {
+  height: 100%;
+  min-height: 90px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #969696;
+  padding: 14px;
+  box-sizing: border-box;
+}
+.terminal-lock-icon { color: #858585; display: inline-flex; margin-bottom: 2px; }
+.terminal-locked-title { color: #d4d4d4; font-size: 13px; font-weight: 600; }
+.terminal-locked-hint { max-width: 520px; font-size: 12px; line-height: 1.45; }
+.terminal-locked-hint code { color: #ce9178; }
 /* Left-gutter command decorations: a BLUE filled dot marks an already-executed
    command; a hollow circle marks the current prompt line. */
 .term-gutter { position: absolute; left: 0; pointer-events: none; z-index: 5; }

@@ -26,8 +26,6 @@ namespace CategoryTheory
 
 open Category MonoidalCategory LeftModCat
 
-attribute [reassoc] ModuleFunctorHom.compat
-
 namespace ModuleFunctorHom
 
 variable {C : Type u₁} [Category.{v₁} C] [MonoidalCategory C]

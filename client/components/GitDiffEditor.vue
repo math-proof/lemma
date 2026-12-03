@@ -75,11 +75,11 @@
                   :contenteditable="canEditRight && !!item.row.right"
                   :data-row-idx="item.gIdx"
                   spellcheck="false"
-                  @focus="$emit('right-focus', item)"
-                  @blur="$emit('right-blur')"
+                  @focus="onRightFocus(item)"
+                  @blur="onRightBlur"
                   @mousedown="$emit('clear-selection')"
-                  @click="$emit('right-cursor', item)"
-                  @keyup="$emit('right-cursor', item)"
+                  @click="onRightCursor(item)"
+                  @keyup="onRightCursor(item)"
                   @input="$emit('edit', item, $event)"><template v-if="intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.right ? item.row.right.text : '' }}</template></td>
             </tr>
             <tr v-else :key="'rf' + i" class="row-fold"
@@ -117,7 +117,6 @@ const props = defineProps({
   selRange: Object,          // { lo, hi } | null — cross-row selection in the right pane
   leftPanePct: Number,
   canEditRight: Boolean,
-  activeBlockGIdx: Number,
   // Breadcrumb + diff-state context (fallback placeholders live here too).
   selectedPath: { type: String, default: "" },
   selectedDeleted: Boolean,
@@ -127,7 +126,7 @@ const props = defineProps({
   staged: Boolean,           // whether the current view is the staged (Index) side
 });
 const emit = defineEmits([
-  'fold-toggle', 'edit', 'right-focus', 'right-blur', 'right-cursor',
+  'fold-toggle', 'edit', 'cursor',
   'clear-selection', 'stage-block', 'revert-block', 'resize', 'pick-file',
 ]);
 
@@ -137,6 +136,7 @@ const self = new Vue({
   data() {
     return {
       resizing: false,
+      activeBlockGIdx: null,
     };
   },
 
@@ -150,6 +150,40 @@ const self = new Vue({
   },
 
   methods: {
+    onRightFocus(item) {
+      const rows = this.rows || [];
+      if (!item || item.row.kind === 'context') { this.activeBlockGIdx = null; return; }
+      let viewIndex = rows.indexOf(item);
+      if (viewIndex < 0) viewIndex = rows.findIndex((r) => r.type === 'row' && r.gIdx === item.gIdx);
+      if (viewIndex < 0) { this.activeBlockGIdx = item.gIdx; return; }
+      let start = item.gIdx;
+      for (let i = viewIndex - 1; i >= 0; i--) {
+        const prev = rows[i];
+        if (!prev || prev.type !== 'row' || prev.row.kind === 'context') break;
+        start = prev.gIdx;
+      }
+      this.activeBlockGIdx = start;
+    },
+    onRightBlur() {
+      setTimeout(() => {
+        const el = document.activeElement;
+        if (!(el && el.matches && el.matches('td.code.new[contenteditable="true"]'))) {
+          this.activeBlockGIdx = null;
+        }
+      }, 0);
+    },
+    onRightCursor(item) {
+      const r = item && item.row && item.row.right;
+      const line = r && r.no != null ? r.no : null;
+      let col = null;
+      const sel = window.getSelection();
+      if (sel && sel.rangeCount) {
+        const node = sel.anchorNode;
+        if (node && node.nodeType === 3) col = sel.anchorOffset + 1;
+        else if (node && node.nodeType === 1) col = (sel.anchorOffset || 0) + 1;
+      }
+      emit('cursor', { line, col });
+    },
     /* First row of a contiguous change block (add/del/mod) — shows the block actions. */
     isBlockStart(i) {
       const items = this.rows || [];
@@ -267,7 +301,7 @@ const self = new Vue({
   },
 });
 
-const { inSel, isBlockStart, blockLen, intraSegments, syncScroll, startResize, reapplyEdits, resizing } = self.globals;
+const { inSel, isBlockStart, blockLen, intraSegments, syncScroll, startResize, reapplyEdits, resizing, activeBlockGIdx, onRightFocus, onRightBlur, onRightCursor } = self.globals;
 </script>
 
 <style scoped>

@@ -42,32 +42,34 @@ theorem noiseSensitivity_eq_fourier_sum
   set g : (Fin n → Bool) → ℝ := fun x => boolToReal (f x) with hg_def
   have hstab : noiseStability (1 - 2 * δ) g =
     ∑ S : Finset (Fin n), (1 - 2 * δ) ^ S.card * fourierCoeff g S ^ 2 :=
-    noiseStability_eq_sum (1 - 2 * δ) g
+    noiseStability_eq_sum
   have hpars : ∑ S : Finset (Fin n), fourierCoeff g S ^ 2 = 1 :=
-    parseval_boolToReal f
-  calc noiseSensitivity δ f
-    = (1 - noiseStability (1 - 2 * δ) g) / 2 := by
-      rfl
+    parseval_boolToReal
+  calc
+    noiseSensitivity δ f
+      = (1 - noiseStability (1 - 2 * δ) g) / 2 := by
+        unfold noiseSensitivity
+        rw [hg_def]
     _ = (1 - ∑ S : Finset (Fin n),
       (1 - 2 * δ) ^ S.card * fourierCoeff g S ^ 2) / 2 := by
-      rw [hstab]
+        rw [hstab]
     _ = (∑ S : Finset (Fin n), fourierCoeff g S ^ 2 -
       ∑ S : Finset (Fin n),
         (1 - 2 * δ) ^ S.card * fourierCoeff g S ^ 2) / 2 := by
-      rw [← hpars]
+        rw [← hpars]
     _ = 1 / 2 * (∑ S : Finset (Fin n), fourierCoeff g S ^ 2 -
       ∑ S : Finset (Fin n),
         (1 - 2 * δ) ^ S.card * fourierCoeff g S ^ 2) := by
-      ring
+        ring
     _ = 1 / 2 * ∑ S : Finset (Fin n),
       (fourierCoeff g S ^ 2 -
         (1 - 2 * δ) ^ S.card * fourierCoeff g S ^ 2) := by
-      congr 1
-      rw [← Finset.sum_sub_distrib]
+        congr 1
+        rw [← Finset.sum_sub_distrib]
     _ = 1 / 2 * ∑ S : Finset (Fin n),
       (1 - (1 - 2 * δ) ^ S.card) * fourierCoeff g S ^ 2 := by
-      congr 1
-      exact Finset.sum_congr rfl (fun S _ => by ring)
+        congr 1
+        exact Finset.sum_congr rfl (fun S _ => by ring)
 
 end BooleanFourier
 

@@ -710,3 +710,22 @@ initialize registerBuiltinAttribute {
     }
 }
 
+initialize registerBuiltinAttribute {
+  name := `path'
+  descr := "Debug variant of @[path] that requires the decorated declaration to be private"
+  applicationTime := .afterCompilation
+  add := fun declName stx kind => do
+    unless isPrivateName declName do
+      throwErrorAt stx "public lemma is not allowed"
+    let decl ← withoutExporting do getConstInfo declName
+    let levelParams := decl.levelParams
+    addDecl <| .defnDecl {
+      name := (← getEnv).module.lemmaName declName
+      levelParams := levelParams
+      type := decl.type
+      value := .const declName (levelParams.map .param)
+      hints := .abbrev
+      safety := .safe
+    }
+}
+

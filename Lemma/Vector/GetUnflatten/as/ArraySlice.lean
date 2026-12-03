@@ -4,6 +4,12 @@ import Lemma.Vector.HEq.of.Val
 open Vector Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Vector.GetUnflatten.as.ArraySlice)
+- [comm](?lemma=Vector.ArraySlice.as.GetUnflatten)
+- [cast](?lemma=Vector.GetUnflatten.eq.Cast_ArraySlice)
+-/
 @[path, comm, cast]
 private lemma main
 -- given
@@ -20,5 +26,22 @@ private lemma main
     apply HEq.of.Val
     apply ValGetUnflatten.eq.ValArraySlice
 
+@[path]
+private lemma Fun
+-- given
+  (v : Fin (m * n) → α)
+  (i : Fin m) :
+-- imply
+  Function.SEq v.unflatten[i] (v.array_slice (i * n) n) := by
+-- proof
+  simp only [Function.SEq]
+  constructor
+  .
+    exact (EqMin_SubMulS m n i).symm
+  .
+    apply HEq.of.Val.fun
+    apply ValGetUnflatten.eq.ValArraySlice.fun
+
 
 -- created on 2025-05-31
+-- updated on 2026-12-03

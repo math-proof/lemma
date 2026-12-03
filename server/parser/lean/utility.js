@@ -111,6 +111,17 @@ export function leanIsInfixContinue(next) {
 }
 
 
+/** Mathematical constants stored as nullary JSON heads (`ℕ` → `Nat`). */
+export const constantHeads = Object.freeze(new Map([
+    ['ℕ', 'Nat'],
+    ['ℤ', 'Int'],
+    ['ℚ', 'Rat'],
+    ['ℂ', 'Complex'],
+    ['ℝ', 'Real'],
+    ['ℝ*', 'Hyperreal'],
+    ['π', 'Pi'],
+]));
+
 /** Lean identifier continuation token (supports Unicode letters like Ξ). */
 export function isIdentContinueToken(s) {
     if ('ᵀᴴ²³⁴'.includes(s)) return false;

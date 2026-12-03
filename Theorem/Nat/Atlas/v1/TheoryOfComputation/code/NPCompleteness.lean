@@ -17,7 +17,6 @@ namespace CookLevin
 /--
 [satNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma satNTM_runsInTime :
 -- imply
   satNTM.runsInTime (fun n => n + 2) := by
@@ -74,7 +73,6 @@ namespace CookLevin
 /--
 [satNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma satNTM_time_bound :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 1) := by
@@ -96,7 +94,6 @@ open TuringMachine NPCompleteness CookLevin
 /--
 [threeSATNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma threeSATNTM_runsInTime :
 -- imply
   threeSATNTM.runsInTime (fun n => n + 2) := by
@@ -153,7 +150,6 @@ namespace ThreeSATComplete
 /--
 [threeSATNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma threeSATNTM_time_bound :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 1) := by
@@ -170,7 +166,6 @@ namespace ThreeSATComplete
 /--
 [literal_clauseLength_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma literal_clauseLength_eq_one
   {l : BoolFormula}
 -- given
@@ -193,7 +188,6 @@ namespace ThreeSATComplete
 /--
 [mk3Clause_isClause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma mk3Clause_isClause
   {l₁ l₂ l₃ : BoolFormula}
 -- given
@@ -223,7 +217,6 @@ namespace ThreeSATComplete
 /--
 [mk3Clause_clauseLength](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma mk3Clause_clauseLength
   {l₁ l₂ l₃ : BoolFormula}
 -- given
@@ -244,7 +237,6 @@ namespace ThreeSATComplete
 /--
 [mk3Clause_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma mk3Clause_is3Clause
   {l₁ l₂ l₃ : BoolFormula}
 -- given
@@ -263,7 +255,6 @@ namespace ThreeSATComplete
 /--
 [var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma var_isLiteral
   {n : ℕ} :
 -- imply
@@ -278,7 +269,6 @@ namespace ThreeSATComplete
 /--
 [not_var_isLiteral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma not_var_isLiteral
   {n : ℕ} :
 -- imply
@@ -293,7 +283,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_clauses_are_3clauses](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_clauses_are_3clauses
   {φ : BoolFormula}
   {fresh : ℕ} :
@@ -378,7 +367,6 @@ namespace ThreeSATComplete
 /--
 [is3CNF_of_is3Clause](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma is3CNF_of_is3Clause
   {φ : BoolFormula}
 -- given
@@ -398,7 +386,6 @@ namespace ThreeSATComplete
 /--
 [conjoinClauses_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma conjoinClauses_is3CNF
   {cs : List BoolFormula}
 -- given
@@ -427,7 +414,6 @@ namespace ThreeSATComplete
 /--
 [tseitinTransform_is3CNF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinTransform_is3CNF
   {φ : BoolFormula} :
 -- imply
@@ -455,7 +441,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_fresh_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_fresh_mono (φ : BoolFormula) (fresh : ℕ) :
 -- imply
   fresh ≤ (tseitinAux φ fresh).2.2 := by
@@ -501,7 +486,6 @@ namespace ThreeSATComplete
 /--
 [eval_eq_of_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma eval_eq_of_ge
   {c : BoolFormula}
   {σ₁ σ₂ : BoolAssignment}
@@ -526,7 +510,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_root_bound
   {φ : BoolFormula}
   {fresh : ℕ}
@@ -550,7 +533,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_clause_fmv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_clause_fmv
   {φ : BoolFormula}
   {fresh : ℕ}
@@ -606,7 +588,6 @@ namespace ThreeSATComplete
 /--
 [eval_maxVarSucc_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma eval_maxVarSucc_le
   {φ : BoolFormula}
   {fresh : ℕ}
@@ -634,7 +615,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_completeness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_completeness
   {φ : BoolFormula}
   {fresh : ℕ}
@@ -729,7 +709,6 @@ namespace ThreeSATComplete
 /--
 [tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinAux_soundness (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment) :
 -- imply
   (∀ c ∈ (tseitinAux φ fresh).2.1, c.eval σ = true) →
@@ -807,7 +786,6 @@ namespace ThreeSATComplete
 /--
 [conjoinClauses_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma conjoinClauses_eval (cs : List BoolFormula) (hne : cs ≠ []) (σ : BoolAssignment) :
 -- imply
   (conjoinClauses cs).eval σ = true ↔ ∀ c ∈ cs, c.eval σ = true := by
@@ -832,7 +810,6 @@ namespace ThreeSATComplete
 /--
 [tseitinTransform_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma tseitinTransform_correct
   {φ : BoolFormula} :
 -- imply
@@ -876,7 +853,6 @@ namespace ThreeSATComplete
 /--
 [satTo3SATFn_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma satTo3SATFn_correct :
 -- imply
   ∀ w : List BoolFormula, w ∈ SATLang ↔ satTo3SATFn w ∈ ThreeSATLang := by
@@ -904,7 +880,6 @@ open TuringMachine NPCompleteness CookLevin
 /--
 [hampathNTM_decides](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma hampathNTM_decides :
 -- imply
   hampathNTM.decides HampathLang := by
@@ -1082,7 +1057,6 @@ namespace HamiltonianPath
 /--
 [hampathNTM_runsInTime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma hampathNTM_runsInTime :
 -- imply
   hampathNTM.runsInTime (fun n => n + 2) := by
@@ -1139,7 +1113,6 @@ namespace HamiltonianPath
 /--
 [hampathNTM_time_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma hampathNTM_time_bound :
 -- imply
   IsBigO (fun n => n + 2) (fun n => n ^ 2) := by
@@ -1159,7 +1132,6 @@ namespace HamiltonianPath
 /--
 [hampath_in_NP_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma hampath_in_NP_aux :
 -- imply
   ∃ (Q : Type) (_ : Fintype Q) (_ : DecidableEq Q) (M : NTM Q HampathSymbol) (t' : ℕ → ℕ), M.decides HampathLang ∧ M.runsInTime t' ∧ IsBigO t' (fun n => n ^ 2) :=
@@ -1174,7 +1146,6 @@ namespace HamiltonianPath
 /--
 [hampath_in_NP](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 lemma hampath_in_NP :
 -- imply
   InNP HampathLang :=
@@ -1191,7 +1162,6 @@ end HamiltonianPath
 /--
 [ThreeSAT.mk](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 private lemma mk_eq
   {φ : BoolFormula}
 -- given
@@ -1205,7 +1175,6 @@ private lemma mk_eq
 /--
 [tseitinAux_soundness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 private lemma tseitinAux_soundness_eq :
 -- imply
   ∀ (φ : BoolFormula) (fresh : ℕ) (σ : BoolAssignment), (∀ c ∈ (tseitinAux φ fresh).2.1, c.eval σ = true) → σ (tseitinAux φ fresh).1 = φ.eval σ := by
@@ -1215,7 +1184,6 @@ private lemma tseitinAux_soundness_eq :
 /--
 [conjoinClauses_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/NPCompleteness.lean)
 -/
-@[path]
 private lemma conjoinClauses_eval_eq :
 -- imply
   ∀ (cs : List BoolFormula) (_ : cs ≠ []) (σ : BoolAssignment), (conjoinClauses cs).eval σ = true ↔ ∀ c ∈ cs, c.eval σ = true := by

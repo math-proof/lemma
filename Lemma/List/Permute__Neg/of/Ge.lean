@@ -1,5 +1,6 @@
 import Lemma.List.Permute__Neg.eq.Append_AppendRotateDropTake
 import Lemma.List.TakeTake.eq.Take.of.Gt
+import Lemma.Nat.EqMin.of.Ge
 open List Nat
 
 

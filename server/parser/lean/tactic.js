@@ -749,12 +749,17 @@ export class LeanTactic extends LeanSyntax {
 export class LeanBy extends LeanUnary {
     static { this.register(); }
 
-    get operator() {
+    /** Surface keyword; `LeanDecreasingBy` overrides this to reuse the tactic block machinery. */
+    get keyword() {
         return 'by';
     }
 
+    get operator() {
+        return this.keyword;
+    }
+
     get command() {
-        return 'by';
+        return this.keyword;
     }
 
     echo() {
@@ -822,7 +827,7 @@ export class LeanBy extends LeanUnary {
 
     latexFormat() {
         const arg = this.arg;
-        const command = '{\\color{#00f}by}';
+        const command = `{\\color{#00f}${this.keyword}}`;
         if (arg instanceof L.LeanStatements) return `\\begin{align*}\n${command} && \\\\\n%s\n\\end{align*}`;
         return `${command}\\ %s`;
     }
@@ -840,7 +845,7 @@ export class LeanBy extends LeanUnary {
 
     strFormat() {
         const s = this.sep();
-        return `by${s}%s`;
+        return `${this.keyword}${s}%s`;
     }
 }
 

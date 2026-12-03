@@ -23,6 +23,10 @@
 #   the Windows environment.
 #   SSH_OPTS: extra ssh options (default: BatchMode, no prompt).
 #   SSH_CMD: ssh executable (default: ssh).
+#
+# The deployed service sets LEAN_TERMINAL=disabled in /etc/lemma-node.env,
+# disabling terminal HTTP/WebSocket access. Local start.sh defaults to
+# development mode with the terminal enabled.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -315,13 +319,15 @@ if grep -q '^WorkingDirectory[[:space:]]*=' "$unit"; then
 else
   sed -i "/^\[Service\]/a WorkingDirectory=$wd" "$unit"
 fi
-systemctl daemon-reload
 envfile=/etc/lemma-node.env
-if [ -f "$envfile" ] && grep -q '^PORT=' "$envfile"; then
-  sed -i 's/^PORT=.*/PORT=80/' "$envfile"
-else
-  echo 'PORT=80' >> "$envfile"
+if ! grep -qE "^EnvironmentFile=.*${envfile//\//\\/}" "$unit"; then
+  sed -i "/^\[Service\]/a EnvironmentFile=-$envfile" "$unit"
 fi
+systemctl daemon-reload
+touch "$envfile"
+chmod 600 "$envfile"
+sed -i '/^PORT=/d; /^LEAN_TERMINAL=/d' "$envfile"
+printf 'PORT=80\nLEAN_TERMINAL=disabled\n' >> "$envfile"
 systemctl restart lemma-node
 systemctl is-active lemma-node
 EOF

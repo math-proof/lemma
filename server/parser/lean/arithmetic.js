@@ -500,6 +500,14 @@ export class LeanCond extends LeanArithmetic {
             this.replace(caret, new LeanCond(caret, newCaret, this.indent, caret.level));
             return newCaret;
         }
+        // A third or later alternative in a `match` arm (`| "a" | "b" | "c" =>`)
+        // reaches the already-built `lhs | rhs` with the parsed rhs as caret.
+        // Extend the same chain instead of treating the bar as a new node.
+        if (caret === this.rhs) {
+            const newCaret = new L.LeanCaret(this.indent, caret.level);
+            this.rhs = new LeanCond(caret, newCaret, this.indent, caret.level);
+            return newCaret;
+        }
         if (caret instanceof L.LeanCaret) {
             this.replace(caret, new L.LeanAbs(caret, this.indent, caret.level));
             return caret;

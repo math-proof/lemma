@@ -22,8 +22,6 @@ namespace CategoryTheory
 
 open Category MonoidalCategory LeftModCat
 
-attribute [reassoc] ModuleFunctorHom.compat
-
 /-- A module functor is exact if its underlying functor preserves both monomorphisms and
 epimorphisms. -/
 class ModuleFunctorIsExact

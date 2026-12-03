@@ -30,3 +30,4 @@ tmp/
 # Node/lean.js unit tests (keep local; do not track)
 *.test.js
 .trae
+/py

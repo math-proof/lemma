@@ -3,9 +3,14 @@ import Lemma.Tensor.EqData1'1
 import Lemma.List.EqGet__1
 import Theorem.Analysis.Real.Relational
 import Instance.Data.Tensor.Defs.Part3
-open Tensor Vector
+open Tensor Vector List
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Eq1Coe1)
+- [comm](?lemma=Tensor.Eq_1Coe1)
+-/
 @[path, comm]
 private lemma main
 -- given

@@ -184,7 +184,7 @@ public import Theorem.Fin.EqLinesFrameOfBasis
 public import Theorem.Fin.All_Eq_Val.of.Eq.Eq_0.StrictMono
 public import Theorem.Fin.LeCard
 public import Theorem.Nat.TypeA_CoxeterMatrixA
-public import Theorem.Nat.InjectiveJoinSub
+public import Lemma.Nat.InjectiveJoinSub
 public import Theorem.Fin.LinearIndependent_GetBasisFunFinVal
 public import Theorem.List.Lt.of.Lt.Lt_Length.Lt_Length.IsChainLt
 public import Lemma.List.InsertIdx.eq.Take.of.Le_Length

@@ -2,6 +2,15 @@
 set -eu
 cd "$(dirname "$0")/.."
 
+# Usage: ./scripts/start.sh [development|production]
+# Development (default) enables the integrated terminal; production disables it.
+MODE="${1:-development}"
+case "$MODE" in
+  development) export LEAN_TERMINAL=enabled ;;
+  production)  export LEAN_TERMINAL=disabled ;;
+  *) echo "Usage: $0 [development|production]" >&2; exit 2 ;;
+esac
+
 # Non-interactive boots (Windows logon) do not read .bashrc, where Node is added to PATH.
 for d in "$HOME"/.local/node-v*/bin; do
   if [ -x "$d/node" ]; then
@@ -41,7 +50,8 @@ else
 fi
 
 if run_pm2 describe lemma &>/dev/null; then
-  run_pm2 restart lemma
+  # Apply a mode change to an already-running PM2 process.
+  run_pm2 restart lemma --update-env
 else
   run_pm2 start server/app.js --name lemma -i "$PM2_INSTANCES"
 fi

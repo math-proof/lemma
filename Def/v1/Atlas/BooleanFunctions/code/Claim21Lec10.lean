@@ -9,7 +9,7 @@ public import Mathlib.Order.Filter.Basic
 open Finset BigOperators Real Filter
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Claim21Lec10.lean -/
 /-

@@ -37,6 +37,8 @@ initialize registerBuiltinAttribute {
   descr := "An attribute that exports a private lemma under a file-path-based public name"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
+    unless isPrivateName declName do
+      throwErrorAt stx "public lemma is not allowed when attributed with @[path]"
     let suffix := declName.suffix
     let name := (← getEnv).module.lemmaName declName
     if suffix.components.length > 1 then

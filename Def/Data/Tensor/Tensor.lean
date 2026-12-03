@@ -31,7 +31,7 @@ public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
 public import Lemma.List.Lt.of.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Theorem.Tensor.GtLength_0.of.GtLength_0
-public import Theorem.Tensor.Length.eq.Get_0.of.GtLength
+public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
 
 @[expose] public section
 open Bool Nat Int List Tensor

@@ -36,20 +36,100 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 
 const props = defineProps({
   status: Object,
   hasChanges: Boolean,
   selected: Object,
-  blameTooltip: String,
-  blameText: String,
+  blameRequest: Number,
   cursorLine: Number,
   cursorCol: Number,
   fileLanguage: String,
 });
 
-// Pure presentational component: the template binds the props directly.
-new Vue({ props });
+const self = new Vue({
+  props,
+
+  data() {
+    return { blame: {} };
+  },
+
+  computed: {
+    blameEntry() {
+      const b = this.blame || {};
+      if (b[this.cursorLine]) return b[this.cursorLine];
+      for (let n = this.cursorLine - 1; n >= 1; n--) if (b[n]) return b[n];
+      return null;
+    },
+    blameText() {
+      const e = this.blameEntry;
+      if (!e) return 'Not Committed Yet';
+      if (e.author === 'Not Committed Yet' || /^0+$/.test(e.commit || '')) return 'Not Committed Yet';
+      return `${e.author || 'Unknown'} (${this.relTime(e.time)})`;
+    },
+    blameTooltip() {
+      const e = this.blameEntry;
+      if (!e) return 'No blame information';
+      const when = e.time
+        ? new Date(e.time * 1000).toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' })
+        : '';
+      return [`${e.author || 'Unknown'},  ${this.relTime(e.time)} (${when})`, '', e.summary || ''].join('\n');
+    },
+  },
+
+  watch: {
+    'selected.path'() { this.scheduleBlame(); },
+    blameRequest() { this.scheduleBlame(); },
+  },
+
+  mounted() {
+    this.loadBlame();
+  },
+
+  unmounted() {
+    if (this._blameTimer) clearTimeout(this._blameTimer);
+  },
+
+  methods: {
+    scheduleBlame() {
+      if (this._blameTimer) clearTimeout(this._blameTimer);
+      this._blameTimer = setTimeout(() => { this._blameTimer = null; this.loadBlame(); }, 0);
+    },
+    relTime(sec) {
+      if (!sec) return 'unknown';
+      const diff = Math.max(0, Math.floor(Date.now() / 1000) - sec);
+      if (diff < 60) return 'just now';
+      const m = Math.floor(diff / 60);
+      if (m < 60) return `${m} minute${m === 1 ? '' : 's'} ago`;
+      const h = Math.floor(m / 60);
+      if (h < 24) return `${h} hour${h === 1 ? '' : 's'} ago`;
+      const d = Math.floor(h / 24);
+      if (d < 30) return `${d} day${d === 1 ? '' : 's'} ago`;
+      const mo = Math.floor(d / 30);
+      if (mo < 12) return `${mo} month${mo === 1 ? '' : 's'} ago`;
+      const y = Math.floor(mo / 12);
+      return `${y} year${y === 1 ? '' : 's'} ago`;
+    },
+    async loadBlame() {
+      const path = this.selected?.path || '';
+      const request = (this._blameSeq || 0) + 1;
+      this._blameSeq = request;
+      this.blame = {};
+      if (!path) return;
+      try {
+        const { data } = await axios.get('api/git/blame.json', { params: { path } });
+        if (request === this._blameSeq && path === (this.selected?.path || '') && data?.ok) {
+          this.blame = data.lines || {};
+        }
+      } catch {
+        if (request === this._blameSeq) this.blame = {};
+      }
+    },
+  },
+});
+
+const { blameText, blameTooltip } = self.globals;
 </script>
 
 <style scoped>

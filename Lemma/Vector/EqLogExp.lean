@@ -1,7 +1,7 @@
 import Lemma.Real.EqLogExp
 import Lemma.Vector.GetExp.eq.ExpGet
 import Lemma.Vector.GetLog.eq.LogGet
-open Exp Log Vector
+open Exp Log Vector Real
 
 
 @[path]

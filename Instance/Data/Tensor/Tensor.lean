@@ -46,7 +46,7 @@ public import Lemma.Tensor.DataDiv.eq.DivDataS
 public import Lemma.Tensor.DataNeg.eq.NegData
 public import Lemma.Tensor.DataInv.eq.InvData
 public import Lemma.Tensor.EqData0'0
-public import Theorem.Tensor.Length.eq.Get_0.of.GtLength
+public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
 public import Lemma.Tensor.EqLength
 public import Theorem.Tensor.LengthMap.eq.Length
 public import Theorem.Tensor.Eq.is.Item

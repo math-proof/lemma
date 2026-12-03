@@ -5,21 +5,11 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { escapeSpecialsForLatex, isVariableHead } from './utility.js';
+import { constantHeads, escapeSpecialsForLatex, isVariableHead } from './utility.js';
 import { LeanBinary } from './abstract.js';
 import { Lean } from './base.js';
 
 const L = Lean.classes;
-
-const constantHeads = new Map([
-    ['ℕ', 'Nat'],
-    ['ℤ', 'Int'],
-    ['ℚ', 'Rat'],
-    ['ℂ', 'Complex'],
-    ['ℝ', 'Real'],
-    ['ℝ*', 'Hyperreal'],
-    ['π', 'Pi'],
-]);
 
 export class LeanCaret extends Lean {
     static { this.register(); }

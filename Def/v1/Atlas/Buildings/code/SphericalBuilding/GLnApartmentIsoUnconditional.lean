@@ -5,7 +5,7 @@ public import Theorem.Fin.LeCard
 set_option maxHeartbeats 1600000
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/GLnApartmentIsoUnconditional.lean -/
 /-

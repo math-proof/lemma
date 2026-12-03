@@ -6,6 +6,11 @@ import Instance.Data.Tensor.Defs.Part3
 open Tensor Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Eq0Coe0)
+- [comm](?lemma=Tensor.Eq_0Coe0)
+-/
 @[path, comm]
 private lemma main
 -- given

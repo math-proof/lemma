@@ -1,5 +1,5 @@
 <template>
-  <aside class="sidebar" :style="{ width: sidebarWidth + 'px' }">
+  <aside class="sidebar scm-sidebar" :style="{ width: sidebarWidth + 'px' }">
     <div class="scm-header">
       <div class="scm-title"><span class="scm-name">Source Control</span></div>
       <div class="scm-actions">
@@ -66,6 +66,7 @@
               v-for="f in status.staged" :key="'s:' + f.path"
               class="file-item" :class="{ active: isSelected(f.path, true) }"
               @click="selectFile(f, true)"
+              @contextmenu.prevent.stop="openContextMenu($event, f, false, true)"
             >
               <span class="file-name" :class="{ deleted: f.x === 'D' }">
                 <span class="basename">{{ baseName(f.path) }}</span>
@@ -81,16 +82,18 @@
             </div>
           </template>
           <template v-else>
-            <template v-for="row in stagedRows" :key="'st:' + (row.kind === 'folder' ? row.path : row.file.path)">
+            <template v-for="row in stagedTreeRows" :key="'st:' + (row.kind === 'folder' ? row.path : row.file.path)">
               <div v-if="row.kind === 'folder'" class="tree-folder"
                    :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
-                   @click="toggleFolder(row.path)">
+                   @click="toggleFolder(row.path)"
+                   @contextmenu.prevent.stop="openContextMenu($event, { path: row.path, directory: true }, true, true)">
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
               </div>
               <div v-else class="file-item" :class="{ active: isSelected(row.file.path, true) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                   @click="selectFile(row.file, true)">
+                   @click="selectFile(row.file, true)"
+                   @contextmenu.prevent.stop="openContextMenu($event, row.file, false, true)">
                 <span class="file-name" :class="{ deleted: row.file.x === 'D' }">
                   <span class="basename">{{ baseName(row.file.path) }}</span>
                 </span>
@@ -125,6 +128,7 @@
               v-for="f in status.changes" :key="'c:' + f.path"
               class="file-item" :class="{ active: isSelected(f.path, false) }"
               @click="selectFile(f, false)"
+              @contextmenu.prevent.stop="openContextMenu($event, f, false, false)"
             >
               <span class="file-name" :class="{ deleted: f.y === 'D' }">
                 <span class="basename">{{ baseName(f.path) }}</span>
@@ -141,11 +145,12 @@
             </div>
           </template>
           <template v-else>
-            <template v-for="row in changesRows" :key="'ch:' + (row.kind === 'folder' ? row.path : row.file.path)">
+            <template v-for="row in changesTreeRows" :key="'ch:' + (row.kind === 'folder' ? row.path : row.file.path)">
               <div v-if="row.kind === 'folder'" class="tree-folder"
                    :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
                    :title="folderTitle(row.path)"
-                   @click="toggleFolder(row.path)">
+                   @click="toggleFolder(row.path)"
+                   @contextmenu.prevent.stop="openContextMenu($event, { path: row.path, directory: true }, true, false)">
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
                 <div class="file-actions folder-actions" @click.stop>
@@ -157,7 +162,8 @@
               </div>
               <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                   @click="selectFile(row.file, false)">
+                   @click="selectFile(row.file, false)"
+                   @contextmenu.prevent.stop="openContextMenu($event, row.file, false, false)">
                 <span class="file-name" :class="{ deleted: row.file.y === 'D' }">
                   <span class="basename">{{ baseName(row.file.path) }}</span>
                 </span>
@@ -175,6 +181,25 @@
         </div>
       </div>
     </div>
+
+    <div v-if="contextMenu" class="scm-context-menu"
+         :style="{ left: contextMenu.x + 'px', top: contextMenu.y + 'px' }"
+         @click.stop @contextmenu.prevent.stop>
+      <template v-if="!contextMenu.directory">
+        <div class="context-menu-item" @click="contextOpenChanges">Open Changes</div>
+        <div class="context-menu-item" @click="contextOpenFile">Open File</div>
+        <div class="context-menu-separator"></div>
+      </template>
+      <template v-if="contextMenu.staged">
+        <div class="context-menu-item" @click="contextUnstage">Unstage Changes</div>
+      </template>
+      <template v-else>
+        <div class="context-menu-item" @click="contextDiscard">Discard Changes</div>
+        <div class="context-menu-item" @click="contextStage">Stage Changes</div>
+      </template>
+      <div class="context-menu-separator"></div>
+      <div class="context-menu-item" @click="contextIgnore">Add to .gitignore</div>
+    </div>
   </aside>
 </template>
 
@@ -191,13 +216,12 @@ export const activity = {
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 
 const props = defineProps({
   sidebarWidth: Number,
   status: Object,
   selected: Object,
-  stagedRows: Array,
-  changesRows: Array,
   viewAsTree: Boolean,
   stagedOpen: Boolean,
   changesOpen: Boolean,
@@ -206,8 +230,9 @@ const props = defineProps({
 });
 const emit = defineEmits([
   'select', 'open', 'stage', 'unstage', 'stage-all', 'unstage-all',
-  'discard', 'discard-all', 'commit', 'sync', 'refresh', 'generate',
-  'toggle-view', 'toggle-folder', 'staged-open', 'changes-open', 'commit-message',
+  'discard', 'discard-all', 'commit', 'sync', 'refresh',
+  'toggle-view', 'staged-open', 'changes-open', 'commit-message',
+  'after-mutation', 'notice',
 ]);
 
 const self = new Vue({
@@ -216,6 +241,8 @@ const self = new Vue({
   data() {
     return {
       menuOpen: false, // commit "More Actions" dropdown
+      contextMenu: null, // { x, y, target, directory, staged }
+      treeOpen: {}, // folder path -> false when collapsed; folders default open
     };
   },
 
@@ -223,12 +250,23 @@ const self = new Vue({
     // Close the commit dropdown when clicking outside it.
     this._onDocClick = (e) => {
       if (this.menuOpen && !e.target.closest('.commit-dropdown')) this.menuOpen = false;
+      if (this.contextMenu && !e.target.closest('.scm-context-menu')) this.contextMenu = null;
     };
+    this._onDocKeydown = (e) => {
+      if (e.key === 'Escape') { this.menuOpen = false; this.contextMenu = null; }
+    };
+    this._closeContextOnScroll = () => { this.contextMenu = null; };
     document.addEventListener('click', this._onDocClick);
+    document.addEventListener('keydown', this._onDocKeydown, true);
+    window.addEventListener('resize', this._closeContextOnScroll);
+    document.querySelector('.groups')?.addEventListener('scroll', this._closeContextOnScroll, true);
   },
 
   unmounted() {
     document.removeEventListener('click', this._onDocClick);
+    document.removeEventListener('keydown', this._onDocKeydown, true);
+    window.removeEventListener('resize', this._closeContextOnScroll);
+    document.querySelector('.groups')?.removeEventListener('scroll', this._closeContextOnScroll, true);
   },
 
   computed: {
@@ -251,9 +289,77 @@ const self = new Vue({
       const upstream = this.status.upstream || `origin/${this.status.branch}`;
       return n > 0 ? `Push ${n} commits to ${upstream}` : 'Sync Changes';
     },
+    stagedTreeRows() {
+      return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.staged)), 0) : [];
+    },
+    changesTreeRows() {
+      return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.changes)), 0) : [];
+    },
   },
 
   methods: {
+    /* ---- folder tree ---- */
+    isFolderOpen(path) {
+      return this.treeOpen[path] !== false;
+    },
+    toggleFolder(path) {
+      this.treeOpen = { ...this.treeOpen, [path]: !this.isFolderOpen(path) };
+    },
+    buildTree(files) {
+      const root = { folders: {}, files: [] };
+      for (const f of files) {
+        const parts = String(f.path).split('/');
+        let node = root;
+        let acc = '';
+        for (let i = 0; i < parts.length - 1; i++) {
+          const seg = parts[i];
+          acc = acc ? acc + '/' + seg : seg;
+          if (!node.folders[seg]) node.folders[seg] = { name: seg, path: acc, folders: {}, files: [] };
+          node = node.folders[seg];
+        }
+        node.files.push(f);
+      }
+      const conv = (nd) => {
+        const folders = Object.keys(nd.folders).sort().map(k => ({
+          type: 'folder', name: k, path: nd.folders[k].path,
+          children: conv(nd.folders[k]),
+        }));
+        const fs = nd.files.slice().sort((a, b) => a.path.localeCompare(b.path))
+          .map(f => ({ type: 'file', file: f }));
+        return [...folders, ...fs];
+      };
+      return conv(root);
+    },
+    flattenTree(nodes, depth) {
+      const out = [];
+      for (const n of nodes) {
+        if (n.type === 'file') {
+          out.push({ kind: 'file', file: n.file, depth });
+        } else {
+          out.push({ kind: 'folder', name: n.name, path: n.path, depth, open: this.isFolderOpen(n.path) });
+          if (this.isFolderOpen(n.path)) out.push(...this.flattenTree(n.children, depth + 1));
+        }
+      }
+      return out;
+    },
+    compactTree(nodes) {
+      const out = [];
+      for (const n of nodes) {
+        if (n.type === 'file') { out.push(n); continue; }
+        let name = n.name;
+        let path = n.path;
+        let children = n.children;
+        while (children.length === 1 && children[0].type === 'folder') {
+          const c = children[0];
+          name = name + ' / ' + c.name;
+          path = c.path;
+          children = c.children;
+        }
+        out.push({ type: 'folder', name, path, children: this.compactTree(children) });
+      }
+      return out;
+    },
+
     /* ---- helpers ---- */
     statusGlyph(f) {
       // In the Changes group we show the WORKTREE status (f.y); a file that
@@ -299,11 +405,79 @@ const self = new Vue({
       return this.selected?.path === path && this.selected?.staged === staged;
     },
 
+    /* ---- row context menu ---- */
+    openContextMenu(e, target, directory, staged) {
+      if (!target || !target.path) return;
+      const rect = this.$el.getBoundingClientRect();
+      this.menuOpen = false;
+      this.contextMenu = {
+        x: Math.max(6, e.clientX - rect.left),
+        y: Math.max(6, e.clientY - rect.top),
+        target: { path: target.path, directory: !!directory },
+        directory: !!directory,
+        staged: !!staged,
+      };
+      this.$nextTick(() => {
+        const menu = this.$el.querySelector('.scm-context-menu');
+        if (!menu || !this.contextMenu) return;
+        const w = menu.offsetWidth || 220;
+        const h = menu.offsetHeight || 190;
+        this.contextMenu.x = Math.max(4, Math.min(this.contextMenu.x, rect.width - w - 4));
+        this.contextMenu.y = Math.max(4, Math.min(this.contextMenu.y, rect.height - h - 4));
+      });
+    },
+    takeContext() {
+      const menu = this.contextMenu;
+      this.contextMenu = null;
+      return menu;
+    },
+    contextOpenChanges() {
+      const menu = this.takeContext();
+      if (menu) this.selectFile(menu.target, menu.staged);
+    },
+    contextOpenFile() {
+      const menu = this.takeContext();
+      if (menu) this.openFileForEdit(menu.target);
+    },
+    contextStage() {
+      const menu = this.takeContext();
+      if (menu) emit('stage', menu.target);
+    },
+    contextUnstage() {
+      const menu = this.takeContext();
+      if (menu) emit('unstage', menu.target);
+    },
+    contextDiscard() {
+      const menu = this.takeContext();
+      if (menu) this.discardFile(menu.target);
+    },
+    async addToGitignore(target) {
+      if (!target?.path) return;
+      const label = target.directory ? `folder "${target.path}"` : `"${target.path}"`;
+      try {
+        const { data } = await axios.post('api/git/ignore', {
+          path: target.path,
+          directory: !!target.directory,
+        });
+        if (!data?.ok) {
+          emit('notice', data?.error || 'Could not update .gitignore', 'err');
+          return;
+        }
+        emit('notice', data.changed ? `Added ${label} to .gitignore` : `${label} is already ignored`, 'ok');
+        emit('after-mutation');
+      } catch (e) {
+        emit('notice', `Could not update .gitignore: ${String(e?.message || e)}`, 'err');
+      }
+    },
+    contextIgnore() {
+      const menu = this.takeContext();
+      if (menu) this.addToGitignore(menu.target);
+    },
+
     /* ---- user actions (delegated to the parent via events) ---- */
     toggleViewAsTree() { emit('toggle-view'); },
     toggleStagedOpen() { emit('staged-open', !this.stagedOpen); },
     toggleChangesOpen() { emit('changes-open', !this.changesOpen); },
-    toggleFolder(path) { emit('toggle-folder', path); },
     onCommitInput(e) { emit('commit-message', e.target.value); },
     selectFile(f, staged) { emit('select', f, staged); },
     openFileForEdit(f) { emit('open', f); },
@@ -315,7 +489,14 @@ const self = new Vue({
     discardFile(f) { emit('discard', f); },
     discardFolder(path) { emit('discard', { path, directory: true }); },
     discardAll() { emit('discard-all'); },
-    generateMessage() { emit('generate'); },
+    generateMessage() {
+      const files = (this.status.staged.length ? this.status.staged : this.status.changes)
+        .map((f) => this.baseName(f.path));
+      const n = files.length;
+      if (!n) { emit('notice', 'No changes to generate a message from', 'err'); return; }
+      const list = files.slice(0, 3).join(', ') + (n > 3 ? ` +${n - 3}` : '');
+      emit('commit-message', `Update ${list}`);
+    },
     syncChanges() { emit('sync'); },
     refresh() { emit('refresh'); },
     doCommit(mode = 'commit') {
@@ -326,10 +507,14 @@ const self = new Vue({
 });
 
 const {
-  menuOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  menuOpen, contextMenu, treeOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,
-  toggleViewAsTree, toggleStagedOpen, toggleChangesOpen, toggleFolder,
+  isFolderOpen, toggleFolder, buildTree, flattenTree, compactTree,
+  openContextMenu, contextOpenChanges, contextOpenFile, contextStage, contextUnstage,
+  contextDiscard, contextIgnore,
+  toggleViewAsTree, toggleStagedOpen, toggleChangesOpen,
   onCommitInput, selectFile, openFileForEdit, stageFile, stageFolder, unstageFile,
   stageAll, unstageAll, discardFile, discardFolder, discardAll, generateMessage,
   syncChanges, refresh, doCommit,
@@ -337,6 +522,8 @@ const {
 </script>
 
 <style scoped>
+.scm-sidebar { position: relative; }
+
 /* Official VSCode codicon font (the @font-face lives in server/views/vscode.ejs). */
 .codicon {
   font: normal normal normal 24px/1 codicon;
@@ -482,6 +669,40 @@ const {
   white-space: nowrap;
 }
 .commit-menu .menu-item:hover { background: #094771; color: #ffffff; }
+
+/* SCM row context menu (VSCode-style native popup). Coordinates are relative
+   to the sidebar so the menu stays clipped inside it. */
+.scm-context-menu {
+  position: absolute;
+  z-index: 120;
+  min-width: 218px;
+  max-width: calc(100% - 8px);
+  padding: 4px 0;
+  box-sizing: border-box;
+  background: #252526;
+  border: 1px solid #454545;
+  border-radius: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  color: #cccccc;
+  font: 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  user-select: none;
+}
+.context-menu-item {
+  padding: 6px 18px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.context-menu-item:hover,
+.context-menu-item:focus {
+  background: #094771;
+  color: #ffffff;
+  outline: none;
+}
+.context-menu-separator {
+  height: 1px;
+  margin: 4px 0;
+  background: #3c3c3c;
+}
 
 /* groups */
 .groups { flex: 1; min-height: 0; overflow-y: auto; }

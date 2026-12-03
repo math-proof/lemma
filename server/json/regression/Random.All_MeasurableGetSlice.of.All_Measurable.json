@@ -56,14 +56,16 @@
       {
         "Colon": [
           "?0",
-          "$1"
+          {
+            "Nat": []
+          }
         ]
       },
       {
         "Measurable": [
           {
             "Get": [
-              "$2",
+              "$1",
               {
                 "Slice": [
                   "",
@@ -76,5 +78,5 @@
       }
     ]
   },
-  "fingerprint": "∀ b₀ : f₁, Measurable f₂[Slice b₀]"
+  "fingerprint": "∀ b₀ : ℕ, Measurable f₁[Slice b₀]"
 }

@@ -150,6 +150,9 @@ export {
     Lean_macro,
     Lean_syntax,
     Lean_lemma,
+    LeanTerminationSuffix,
+    LeanTerminationBy,
+    LeanDecreasingBy,
 } from './lean/decl.js';
 export { LeanDoubleQuotes, LeanParenthesis } from './lean/paired.js';
 export {

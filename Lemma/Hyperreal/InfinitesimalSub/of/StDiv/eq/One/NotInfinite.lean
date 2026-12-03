@@ -26,8 +26,8 @@ private lemma main
   (a - b) → 0 := by
 -- proof
   if h_a_eps : a → 0 then
-    have h_b_eps := Infinitesimal.of.Infinitesimal.StDiv.ne.Zero.left (b := b) (by linarith) h_a_eps
-    apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a_eps h_b_eps
+    apply InfinitesimalSub.of.Infinitesimal.Infinitesimal h_a_eps
+    apply Infinitesimal.of.Infinitesimal.StDiv.ne.Zero.left (b := b) (by linarith) h_a_eps
   else
     have h_b := NotInfinite.of.NotInfinite.StDiv.ne.Zero (by linarith) h_a (b := b)
     have h_b_eps := NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero (b := b) (by linarith) h_a_eps

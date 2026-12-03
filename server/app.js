@@ -62,12 +62,15 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.js';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, addToGitignore, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
 const WebSocketServer = wsPkg.WebSocketServer || wsPkg.Server;
 import { attachTerminalPty } from './terminalPty.js';
+
+// Local development enables the shell; deployment sets LEAN_TERMINAL=disabled.
+const TERMINAL_ENABLED = process.env.LEAN_TERMINAL !== 'disabled';
 
 const VIEWS = path.join(REPO_ROOT, 'server', 'views');
 
@@ -306,9 +309,11 @@ app.post('/:userSegment/api/settings', ensureProjectUser, async (req, res) => {
 
 /* ---- Integrated terminal (bottom panel, Ctrl+J) ---- */
 app.get('/:userSegment/api/terminal/info.json', ensureProjectUser, (_req, res) => {
-  res.json(getTerminalInfo());
+  if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, error: 'Terminal is disabled.' }); return; }
+  res.json({ ...getTerminalInfo(), enabled: true });
 });
 app.post('/:userSegment/api/terminal/exec', ensureProjectUser, async (req, res) => {
+  if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, error: 'Terminal is disabled.' }); return; }
   try {
     res.json(await runTerminalCommand(req.body?.sid, req.body?.cmd));
   } catch (e) {
@@ -382,6 +387,17 @@ app.post('/:userSegment/api/git/write', ensureProjectUser, async (req, res) => {
     res.json(await writeFileContent(req.body?.path, req.body?.content));
   } catch (e) {
     console.error('[git write]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Add a changed file/folder to the repository .gitignore. */
+app.post('/:userSegment/api/git/ignore', ensureProjectUser, async (req, res) => {
+  try {
+    const directory = req.body?.directory === true || req.body?.directory === 'true';
+    res.json(await addToGitignore(req.body?.path, directory));
+  } catch (e) {
+    console.error('[git ignore]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
@@ -1409,6 +1425,14 @@ server.on('upgrade', (req, socket, head) => {
   const parts = pathname.split('/').filter(Boolean);
   const isTerminal = parts.length === 4 && parts[1] === 'api' && parts[2] === 'terminal' && parts[3] === 'ws';
   if (!isTerminal || parts[0] !== PROJECT_USER) { socket.destroy(); return; }
+  if (!TERMINAL_ENABLED) {
+    const reason = 'Terminal disabled';
+    try {
+      socket.write(`HTTP/1.1 403 ${reason}\r\nConnection: close\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: ${Buffer.byteLength(reason)}\r\n\r\n${reason}`);
+    } catch { /* socket already closed */ }
+    socket.destroy();
+    return;
+  }
   termWss.handleUpgrade(req, socket, head, (ws) => termWss.emit('connection', ws, req));
 });
 termWss.on('connection', (ws, req) => attachTerminalPty(ws, req));

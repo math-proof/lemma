@@ -19,7 +19,11 @@ private lemma left
   exact (NotInfinitesimal.of.NeSt_0 h_st)
     (InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal h h_b)
 
-
+/--
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.of.Infinitesimal.StDiv.ne.Zero)
+- [mt](?lemma=Hyperreal.NotInfinitesimal.of.NotInfinitesimal.StDiv.ne.Zero)
+-/
 @[path, mt]
 private lemma main
   {a b : ℝ*}
@@ -30,8 +34,7 @@ private lemma main
   a → 0 := by
 -- proof
   rw [StDiv.eq.InvStInv] at h_st
-  have h_st := Ne_0.of.NeInv_0 h_st
-  apply left h_st h
+  apply left (Ne_0.of.NeInv_0 h_st) h
 
 
 -- created on 2025-12-16

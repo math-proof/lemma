@@ -55,7 +55,7 @@ theorem pairwise_insertIdx_of_pairwise {α : Type*} {R : α → α → Prop}
     simp [List.mem_append] at ha
     cases ha with
     | inl h => exact hpw12 a h b hb
-    | inr h => simp at h; subst h; exact hafter b hb
+    | inr h => subst h; exact hafter b hb
 
 /-- Inserting an element preserves the `IsChain R` property under the same conditions. -/
 theorem isChain_insertIdx_of_isChain {α : Type*} {R : α → α → Prop} [Trans R R R]

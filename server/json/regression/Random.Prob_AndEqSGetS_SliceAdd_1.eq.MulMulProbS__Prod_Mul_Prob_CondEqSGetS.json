@@ -1,5 +1,5 @@
 {
-  "lean": "ℙ[π](x[:t + 1] = «\\sf{x}»[:t + 1] ∧ y[:t + 1] = «\\sf{y}»[:t + 1]) = ℙ[π](x[0] = «\\sf{x}»[0] | y[0] = «\\sf{y}»[0]) * ℙ[π](y[0] = «\\sf{y}»[0]) * ∏ i ∈ Finset.Ico 1 (t + 1), ℙ[π](y[i] = «\\sf{y}»[i] | y[i - 1] = «\\sf{y}»[i - 1]) * ℙ[π](x[i] = «\\sf{x}»[i] | y[i] = «\\sf{y}»[i])",
+  "lean": "ℙ[θ](x[:t + 1] = «\\sf{x}»[:t + 1] ∧ y[:t + 1] = «\\sf{y}»[:t + 1]) = ℙ[θ](x[0] = «\\sf{x}»[0] | y[0] = «\\sf{y}»[0]) * ℙ[θ](y[0] = «\\sf{y}»[0]) * ∏ i ∈ Finset.Ico 1 (t + 1), ℙ[θ](y[i] = «\\sf{y}»[i] | y[i - 1] = «\\sf{y}»[i - 1]) * ℙ[θ](x[i] = «\\sf{x}»[i] | y[i] = «\\sf{y}»[i])",
   "regex": [
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(Mul(Prob_(CondGetS__))(Prob_(CondGetS__)))))",

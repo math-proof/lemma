@@ -7,8 +7,8 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { LeanArgs, LeanBinary } from './abstract.js';
-import { LeanDeclarationEquations, LeanSyntax } from './tactic.js';
+import { LeanArgs, LeanBinary, LeanUnary } from './abstract.js';
+import { LeanBy, LeanDeclarationEquations, LeanSyntax } from './tactic.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
@@ -122,13 +122,25 @@ export class Lean_def extends LeanArgs {
         return null;
     }
 
-    strArgs() {
-        const [attr, assignment] = this.args;
-        if (attr == null) return [assignment];
-        return this.args;
+    get terminationSuffix() {
+        return this.args[2] ?? null;
     }
 
-    strFormat() {
+    set terminationSuffix(v) {
+        while (this.args.length < 3) this.args.push(null);
+        this.args[2] = v;
+        if (v) v.parent = this;
+    }
+
+    strArgs() {
+        const [attr, assignment, suffix] = this.args;
+        const args = attr == null ? [assignment] : [attr, assignment];
+        if (suffix) args.push(suffix);
+        return args;
+    }
+
+    /** Format string for the declaration keyword/signature/value, without the suffix. */
+    declarationFormat() {
         const acc = this.accessibility === 'public' ? '' : `${this.accessibility} `;
         let def = `${acc}${this.func} %s`;
         if (this.attribute) {
@@ -142,8 +154,19 @@ export class Lean_def extends LeanArgs {
         return def;
     }
 
+    strFormat() {
+        return this.declarationFormat() + (this.terminationSuffix ? '%s' : '');
+    }
+
+    /** Termination hints are command metadata, not part of the rendered declaration. */
+    latexArgs(syntax) {
+        const args = this.strArgs();
+        if (this.terminationSuffix) args.pop();
+        return args.map((a) => (a instanceof Lean ? a.toLatex(syntax) : a));
+    }
+
     latexFormat() {
-        return this.strFormat();
+        return this.declarationFormat();
     }
 
     toJSON() {
@@ -252,6 +275,130 @@ export class Lean_theorem extends Lean_lemma {
 
 export class Lean_abbrev extends Lean_def {
     static { this.register(); }
+}
+
+/**
+ * `Termination.suffix`: `termination_by …` followed by an optional `decreasing_by …`.
+ * The two slots stay ordered and either may be absent (`decreasing_by` alone is legal).
+ */
+export class LeanTerminationSuffix extends LeanArgs {
+    static { this.register(); }
+
+    constructor(indent, level, parent = null) {
+        super([null, null], indent, level, parent);
+    }
+
+    get terminationBy() {
+        return this.args[0];
+    }
+
+    set terminationBy(v) {
+        this.args[0] = v;
+        if (v) v.parent = this;
+    }
+
+    get decreasingBy() {
+        return this.args[1];
+    }
+
+    set decreasingBy(v) {
+        this.args[1] = v;
+        if (v) v.parent = this;
+    }
+
+    /** Print only the clauses that are present, each on its own declaration-level line. */
+    strArgs() {
+        return this.args.filter(Boolean);
+    }
+
+    strFormat() {
+        return this.strArgs().map((clause) => {
+            const blanks = clause === this.terminationBy
+                ? (this.leadingBlanks || 0)
+                : (this.decreasingLeadingBlanks || 0);
+            return `${'\n'.repeat(blanks + 1)}%s`;
+        }).join('');
+    }
+
+    is_indented() {
+        return false;
+    }
+
+    toJSON() {
+        return '';
+    }
+
+    latexFormat() {
+        return '';
+    }
+
+    latexArgs() {
+        return [];
+    }
+}
+
+/** `termination_by [structural] [x y =>] measure`; `arg` is the measure term. */
+export class LeanTerminationBy extends LeanUnary {
+    static { this.register(); }
+
+    constructor(arg, indent, level, parent = null) {
+        super(arg, indent, level, parent);
+        this.structural = false;
+        this.vars = [];
+        this.question = false;
+    }
+
+    get operator() {
+        return 'termination_by';
+    }
+
+    get command() {
+        return 'termination_by';
+    }
+
+    strFormat() {
+        if (this.question) return 'termination_by?';
+        const structural = this.structural ? ' structural' : '';
+        const vars = this.vars.length ? ` ${this.vars.join(' ')} =>` : '';
+        return `termination_by${structural}${vars} %s`;
+    }
+
+    insert_newline(caret, newline_count, indent, next) {
+        if (caret === this.arg && indent <= this.indent && next === 'decreasing_by') {
+            return this.parent.insert_newline(this, newline_count, indent, next);
+        }
+        return super.insert_newline(caret, newline_count, indent, next);
+    }
+
+    /** The measure is a term: `left` / `right` here are variables, not tactics. */
+    insert_tactic(caret, token) {
+        return this.insert_word(caret, token);
+    }
+
+    is_indented() {
+        return this.indent > 0;
+    }
+
+    toJSON() {
+        return '';
+    }
+}
+
+/** `decreasing_by tacticSeq` — same block behavior as `by`, but different surface keyword. */
+export class LeanDecreasingBy extends LeanBy {
+    static { this.register(); }
+
+    get keyword() {
+        return 'decreasing_by';
+    }
+
+    is_indented() {
+        return this.indent > 0;
+    }
+
+    toJSON() {
+        return '';
+    }
 }
 
 export class Lean_where extends LeanBinary {
