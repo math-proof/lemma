@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.CartesianProductNil.eq.ListNil
+public import Lemma.List.CartesianProductNil.eq.ListNil
 open List
 public section
 

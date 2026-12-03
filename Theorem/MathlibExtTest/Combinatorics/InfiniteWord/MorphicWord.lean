@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.InfiniteWord.MorphicWord
-public import Theorem.Finset.InfiniteWord.MorphicWord
+public import Lemma.Finset.InfiniteWord.MorphicWord
 
 public section
 

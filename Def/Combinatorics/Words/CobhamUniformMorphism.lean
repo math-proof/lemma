@@ -5,7 +5,7 @@ module
 public import Mathlib.Data.Fintype.Basic
 public import Mathlib.Data.Fintype.EquivFin
 public import Def.Combinatorics.InfiniteWord.MorphicWord
-public import Theorem.Finset.InfiniteWord.MorphicWord
+public import Lemma.Finset.InfiniteWord.MorphicWord
 public import Mathlib.Algebra.Ring.Nat
 public import Mathlib.Data.Fintype.Option
 public import Mathlib.Data.Fintype.Pi
