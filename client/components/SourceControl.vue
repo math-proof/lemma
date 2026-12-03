@@ -21,7 +21,7 @@
         ></textarea>
         <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
       </div>
-      <div v-if="status.ahead > 0 && !hasChanges" class="commit-row">
+      <div v-if="status.ahead > 0 && !hasChanges" class="commit-row" :class="{ 'row-disabled': syncing }">
         <button class="commit-btn sync-btn" :disabled="syncing" :title="syncing ? 'Synchronizing Changes...' : syncTooltip" @click="syncChanges()">
           <svg class="sync-icon" :class="{ spinning: syncing }" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
@@ -399,9 +399,6 @@ const {
   font-weight: 600;
 }
 .commit-btn.sync-btn { display: flex; align-items: center; justify-content: center; gap: 6px; }
-/* Disabled while syncing only to block re-clicks: keep VSCode's blue bar at
-   full opacity instead of the browser's grayed-out disabled styling. */
-.commit-btn.sync-btn:disabled { opacity: 1; cursor: default; }
 .sync-arrow { font-weight: 700; }
 /* While a sync is in flight VSCode spins the circular-arrows icon clockwise and
    keeps the bar at full opacity (only re-clicks are suppressed). */
