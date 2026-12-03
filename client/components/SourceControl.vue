@@ -21,8 +21,13 @@
         ></textarea>
         <button class="gen-msg-btn" title="Generate Commit Message" @click="generateMessage">✦</button>
       </div>
-      <div v-if="status.ahead > 0 && !hasChanges" class="commit-row" :class="{ 'row-disabled': syncing }">
-        <button class="commit-btn sync-btn" :disabled="syncing" :title="syncing ? 'Synchronizing Changes...' : syncTooltip" @click="syncChanges()">
+      <div
+        v-if="status.ahead > 0 && !hasChanges"
+        class="commit-row"
+        :class="{ 'row-syncing': syncing }"
+        :title="syncing ? 'Synchronizing Changes...' : syncTooltip"
+      >
+        <button class="commit-btn sync-btn" :disabled="syncing" @click="syncChanges()">
           <svg class="sync-icon" :class="{ spinning: syncing }" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
             <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
@@ -102,8 +107,8 @@
         </div>
       </div>
 
-      <!-- CHANGES -->
-      <div class="group">
+      <!-- CHANGES (hidden entirely when the working tree is clean) -->
+      <div v-if="status.changes.length" class="group">
         <div class="group-title" @click="toggleChangesOpen">
           <span class="caret" :class="{ collapsed: !changesOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
           <span class="gt-label">Changes</span>
@@ -236,7 +241,8 @@ const self = new Vue({
     /* Rest tooltip for the "Sync Changes" button (becomes "Synchronizing Changes..." mid-flight). */
     syncTooltip() {
       const n = this.status.ahead || 0;
-      return n > 0 ? `Sync Changes ${n}` : 'Sync Changes';
+      const upstream = this.status.upstream || `origin/${this.status.branch}`;
+      return n > 0 ? `Push ${n} commits to ${upstream}` : 'Sync Changes';
     },
   },
 
@@ -385,6 +391,8 @@ const {
 .commit-row:hover { background: #1177bb; border-color: #1177bb; }
 /* Nothing to commit: VSCode dims the whole bar (button + chevron) to 40%. */
 .commit-row.row-disabled { opacity: 0.4; pointer-events: none; }
+/* Syncing: dim the bar too, but keep it hit-testable so the tooltip still shows. */
+.commit-row.row-syncing { opacity: 0.4; }
 .commit-row.row-disabled .commit-btn,
 .commit-row.row-disabled .commit-more { cursor: default; }
 .commit-btn {
