@@ -5,11 +5,19 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { escapeSpecialsForLatex } from './utility.mjs';
+import { escapeSpecialsForLatex, isVariableHead } from './utility.mjs';
 import { LeanBinary } from './abstract.mjs';
 import { Lean } from './base.mjs';
 
 const L = Lean.classes;
+
+const typeConstantHeads = new Map([
+    ['ℕ', 'Nat'],
+    ['ℤ', 'Int'],
+    ['ℚ', 'Rat'],
+    ['ℂ', 'Complex'],
+    ['ℝ', 'Real'],
+]);
 
 export class LeanCaret extends Lean {
     static { this.register(); }
@@ -297,8 +305,8 @@ export class LeanToken extends Lean {
 
     /**
      * Numeric literals and double-struck digits `𝟘`, `𝟚`–`𝟡` stay literal.
-     * `𝟙` and `∞` are the nullary heads `One` and `Infty`. Every other free leaf
-     * becomes `$n`, numbered by first appearance (`√a + a²` → `Add(Sqrt($1))(Square($1))`).
+     * Named constants use nullary heads. Free mathematical variables
+     * become `$n`, numbered by first appearance (`√a + a²` → `Add(Sqrt($1))(Square($1))`).
      * Names bound by a surrounding big operator or quantifier become De Bruijn `?0`, `?1`, …
      * when `ctx.binders` is present (`?0` is nearest). Regex generation turns `$n` back into `_`.
      * @param {{ leaves: Map<string, number>, binders?: string[] }} [ctx]
@@ -315,6 +323,12 @@ export class LeanToken extends Lean {
             for (let i = binders.length - 1; i >= 0; i--) {
                 if (binders[i] === this.text) return `?${binders.length - 1 - i}`;
             }
+        }
+        const typeHead = typeConstantHeads.get(this.text);
+        if (typeHead) return { [typeHead]: [] };
+        if (this.is_variable() && !this.text.startsWith('_') && !isVariableHead(this.text)) {
+            const head = this.text.charAt(0).toUpperCase() + this.text.slice(1);
+            return { [head]: [] };
         }
         const leaves = ctx.leaves;
         if (!leaves.has(this.text)) leaves.set(this.text, leaves.size + 1);

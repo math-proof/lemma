@@ -12,24 +12,12 @@ import {
     leanVarsGetitem,
     strStmt,
     leanIsInfixContinue,
+    isVariableHead,
 } from './utility.mjs';
 import { LeanArgs, LeanBinary } from './abstract.mjs';
 import { Lean } from './base.mjs';
 
 const L = Lean.classes;
-
-/** Subscript digits/letters (U+2080–U+209C, U+1D62–U+1D6A, U+2C7C). Superscripts
- *  are notation (`x²` = `x ^ 2`), so they are not part of a variable name. */
-const SUBSCRIPT_TAIL = /[\u2080-\u2089\u2090-\u209C\u1D62-\u1D6A\u2C7C]+$/u;
-
-/** A single letter plus its subscript is a variable, never a global function
- *  head: `r`, `rₐ`, `Rₘ`, and the ASCII form `A_length`, `a_min`, `a_t`, `𝒮_0`. */
-const isVariableHead = (text) => {
-    const raw = String(text ?? '');
-    const base = raw.replace(SUBSCRIPT_TAIL, '');
-    if ([...base].length === 1 && /\p{L}/u.test(base)) return true;
-    return /^\p{L}_\S+$/u.test(raw);
-};
 
 export class LeanArgsSpaceSeparated extends LeanArgs {
     static { this.register(); }

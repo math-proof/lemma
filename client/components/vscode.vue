@@ -70,17 +70,20 @@
 
       <!-- Search sidebar (VSCode Search view) -->
       <Search
-        v-else-if="activity === 'search'"
+        v-else-if="activity === 'search' && settingsLoaded"
         :sidebar-width="sidebarWidth"
         :status="status"
         :open-paths="searchOpenPaths"
         :history="searchHistory"
         :details-open="searchDetailsOpen"
+        :status-loaded="statusLoaded"
+        :initial-state="searchSidebarState"
         @open-result="openSearchResult"
         @open-editor="openSearchEditorFromChild"
         @focus-path="searchFocusPath = $event"
         @history="searchHistory = $event"
         @details-open="searchDetailsOpen = !searchDetailsOpen"
+        @state="searchSidebarState = $event"
         @after-mutation="afterMutation"
         @notice="showNotice"
       />
@@ -229,6 +232,7 @@ const self = new Vue({
 	data() {
 		return {
 			status: { branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
+			statusLoaded: false,
 			selected: null,     // { path, staged }
 			diff: null,
 			diffLoading: false,
@@ -279,6 +283,7 @@ const self = new Vue({
 				// parent keeps the search editor tab, the hovered path (copy path),
 				// the details toggle, and history (persisted).
 				searchFocusPath: '',
+				searchSidebarState: null,
 				// Search editors are ordinary editor tabs, one per query:
 				// [{ id, query, options, results }]
 				searchEditors: [],
@@ -484,6 +489,8 @@ const self = new Vue({
 					id: e.id, query: e.query, options: e.options || {},
 				})),
 				searchEditorActiveId: this.searchEditorActiveId,
+				searchDetailsOpen: this.searchDetailsOpen,
+				searchSidebar: this.searchSidebarState || {},
 				openCursorOffset: this.isPlainFile ? this.cursorOffset : 0,
 			};
 		},
@@ -598,6 +605,7 @@ const self = new Vue({
 				const { data } = await axios.get('api/git/status.json');
 				if (data && data.ok) {
 					this.status = data;
+					this.statusLoaded = true;
 					const sel = this.selected;
 					const stillThere = sel && (
 						(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
@@ -911,11 +919,13 @@ const self = new Vue({
 			e.preventDefault();
 		},
 		async loadSettings() {
-			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory'];
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory', 'searchDetailsOpen'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
 				for (const k of keys) if (s[k] !== undefined) this[k] = s[k];
+				this.searchSidebarState = s.searchSidebar && typeof s.searchSidebar === 'object'
+					? s.searchSidebar : null;
 				// Restore the editor tabs: one italic preview (diff) plus pinned files.
 				const pf = s.previewFile;
 				this.previewTab = pf && pf.path ? { path: pf.path, staged: !!pf.staged } : null;
@@ -1809,6 +1819,7 @@ const {
 	plainText, plainCaret, onPlainInput, onEditorCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
 	searchFocusPath, searchDetailsOpen, searchHistory,
+	searchSidebarState, statusLoaded, settingsLoaded,
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
 	searchOpenPaths, openSearchEditorFromChild,
 	openSearchResult, onSearchEditorRun,

@@ -651,6 +651,9 @@ const SETTING_DEFAULTS = {
   changesOpen: true,
   leftPanePct: 50,
   searchHistory: [],
+  searchDetailsOpen: false,
+  // Current sidebar query/criteria (results are re-run after restore).
+  searchSidebar: null,
   openFile: null,
   openFiles: [],
   previewFile: null,
@@ -669,6 +672,28 @@ function sanitizeSettings(raw) {
     const v = raw[key];
     if (key === 'searchHistory') {
       if (Array.isArray(v)) out[key] = v.filter((x) => typeof x === 'string' && x.trim()).slice(0, 50);
+      continue;
+    }
+    if (key === 'searchSidebar') {
+      if (v === null) { out[key] = null; continue; }
+      if (v && typeof v === 'object') {
+        const str = (x) => typeof x === 'string' ? x : '';
+        out[key] = {
+          query: str(v.query),
+          replaceQuery: str(v.replaceQuery),
+          replaceOpen: !!v.replaceOpen,
+          preserveCase: !!v.preserveCase,
+          caseSensitive: !!v.caseSensitive,
+          wholeWord: !!v.wholeWord,
+          regex: !!v.regex,
+          include: str(v.include),
+          exclude: str(v.exclude),
+          useExcludeSettings: v.useExcludeSettings !== false,
+          onlyOpenEditors: !!v.onlyOpenEditors,
+          onlyChangedFiles: !!v.onlyChangedFiles,
+          viewAsTree: !!v.viewAsTree,
+        };
+      }
       continue;
     }
     if (key === 'openFile') {

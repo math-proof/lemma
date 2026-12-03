@@ -213,20 +213,33 @@ function headClassOf(node) {
   return "";
 }
 
-function binderOf(node) {
+function binderNameCount(node) {
+  const kind = cls(node);
+  if (kind === "LeanLineComment" || kind === "LeanBlockComment" || kind === "LeanCaret") return 0;
+  if (isGroup(node) || kind === "LeanStatements") {
+    return (node.args || []).reduce((count, name) => count + binderNameCount(name), 0);
+  }
+  return node ? 1 : 0;
+}
+
+function bindersOf(node) {
   const c = cls(node);
   if (c !== "LeanParenthesis" && c !== "LeanBrace" && c !== "LeanBracket") return null;
   const inner = ungroup(firstMeaningful(node.args));
-  if (!inner || cls(inner) !== "LeanColon") return null;
-  const [, typeNode] = inner.args || [];
-  return { kind: c === "LeanParenthesis" ? "explicit" : "other", typeNode };
+  const annotation = cls(inner) === "LeanAssign" ? inner.args[0] : inner;
+  if (cls(annotation) !== "LeanColon") return null;
+  const [names, typeNode] = annotation.args || [];
+  const kind = c === "LeanParenthesis" ? "explicit" : "other";
+  // An instance binder introduces one parameter, even if its name is omitted.
+  const count = c === "LeanBracket" ? 1 : binderNameCount(names);
+  return Array.from({ length: count }, () => ({ kind, typeNode }));
 }
 
 function collectBinders(node, out) {
   if (!node) return out;
-  const binder = binderOf(node);
-  if (binder) {
-    out.push(binder);
+  const binders = bindersOf(node);
+  if (binders) {
+    out.push(...binders);
     return out;
   }
   if (isGroup(node) || cls(node) === "LeanStatements") {

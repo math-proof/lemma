@@ -29,7 +29,6 @@
 - A new module must be imported in `lean.mjs` for its `static` registration to run, even when nothing is re-exported; add it to the `export` block only when other modules need the names.
 - Derive operator → class mappings from `token2classname` / `leanRelationalTokens` instead of duplicating literal lists in a family.
 - Keep the file header comment: the abstract class, who extends it, and the base-class import rule.
-- Do not add `.bak`/`*.bak.*` copies; they are gitignored.
 
 ## Tests
 

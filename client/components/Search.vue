@@ -122,35 +122,44 @@ const props = defineProps({
   openPaths: Array,
   history: Array,
   detailsOpen: Boolean,
+  statusLoaded: Boolean,
+  initialState: Object,
 });
 const emit = defineEmits([
   'open-result', 'open-editor', 'focus-path',
-  'history', 'details-open', 'after-mutation', 'notice',
+  'history', 'details-open', 'state', 'after-mutation', 'notice',
 ]);
+
+// The parent keeps the last search state so switching activity views does not
+// lose it; the same object is persisted to .vscode/frontend.json on the server.
+const initial = (props.initialState && typeof props.initialState === 'object')
+  ? props.initialState : {};
+const initialString = (key) => typeof initial[key] === 'string' ? initial[key] : '';
+const initialBool = (key) => initial[key] === true;
 
 const self = new Vue({
   props,
 
   data() {
     return {
-      query: '',
+      query: initialString('query'),
       loading: false,
       results: null,      // { files:[{path,matches:[{line,text}]}], total, fileCount }
       error: '',
-      viewAsTree: false,
+      viewAsTree: initialBool('viewAsTree'),
       collapsed: {},      // file/folder path -> true when collapsed
-      caseSensitive: false,
-      wholeWord: false,
-      regex: false,
-      include: '',
-      exclude: '',
-      useExcludeSettings: true,
-      onlyOpenEditors: false,
-      onlyChangedFiles: false,
+      caseSensitive: initialBool('caseSensitive'),
+      wholeWord: initialBool('wholeWord'),
+      regex: initialBool('regex'),
+      include: initialString('include'),
+      exclude: initialString('exclude'),
+      useExcludeSettings: initial.useExcludeSettings !== false,
+      onlyOpenEditors: initialBool('onlyOpenEditors'),
+      onlyChangedFiles: initialBool('onlyChangedFiles'),
       // Replace (VSCode: Toggle Replace arrow in the search box)
-      replaceOpen: false,
-      replaceQuery: '',
-      preserveCase: false,
+      replaceOpen: initialBool('replaceOpen'),
+      replaceQuery: initialString('replaceQuery'),
+      preserveCase: initialBool('preserveCase'),
       historyIndex: -1,
       draft: '',
     };
@@ -194,9 +203,51 @@ const self = new Vue({
       walk(tree, 0);
       return rows;
     },
+    /* Criteria and view state worth restoring after a reload. Results are not
+       persisted; a saved query is re-run on mount. */
+    searchState() {
+      return {
+        query: this.query,
+        replaceQuery: this.replaceQuery,
+        replaceOpen: this.replaceOpen,
+        preserveCase: this.preserveCase,
+        caseSensitive: this.caseSensitive,
+        wholeWord: this.wholeWord,
+        regex: this.regex,
+        include: this.include,
+        exclude: this.exclude,
+        useExcludeSettings: this.useExcludeSettings,
+        onlyOpenEditors: this.onlyOpenEditors,
+        onlyChangedFiles: this.onlyChangedFiles,
+        viewAsTree: this.viewAsTree,
+      };
+    },
+  },
+
+  watch: {
+    searchState: {
+      deep: true,
+      handler() { this.emitState(); },
+    },
+    statusLoaded(loaded) {
+      // "Search only in Changed Files" needs the parent's git status before
+      // the restored query can be filtered correctly.
+      if (loaded && this._pendingRestoreSearch) {
+        this._pendingRestoreSearch = false;
+        this.runSearch(false);
+      }
+    },
   },
 
   mounted() {
+    this.emitState();
+    if (this.query.trim()) {
+      if (this.onlyChangedFiles && !this.statusLoaded) {
+        this._pendingRestoreSearch = true;
+      } else {
+        this.runSearch(false);
+      }
+    }
     // VSCode search option keybindings (Alt+C / Alt+W / Alt+R). The search
     // sidebar only exists while the Search view is active, mirroring the
     // previous `activity === 'search'` guard in the parent's global handler.
@@ -217,6 +268,7 @@ const self = new Vue({
 
   methods: {
     /* ---- helpers ---- */
+    emitState() { emit('state', this.searchState); },
     baseName(p) {
       const i = p.lastIndexOf('/');
       return i >= 0 ? p.slice(i + 1) : p;
