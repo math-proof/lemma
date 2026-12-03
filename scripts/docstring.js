@@ -17,7 +17,7 @@ const CUSTOM_ATTR_HEADS = new Set([
   'cast.fin', 'cast.Fun', ...Array.from(AND_HEADS, head => head + ' and'),
 ]);
 const MAIN_ATTR = /@\[path,\s*([^\]]+)\]\s*\nprivate lemma main\b/;
-const ATTR_DOCSTRING = /\/--\s*\n(?:\| attributes \| lemma \||attribute generated:).*?\n-\/\s*\n+(?=@\[path,\s*)/s;
+const GENERATED_SECTION = /^[ \t]*(?:attribute generated:|\| attributes \| lemma \|)[ \t]*$/m;
 const LINE_BREAK = /\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/u;
 const normalizeNewlines = text => text.replace(/\r\n?/g, '\n');
 const relativePath = file => path.relative(ROOT, file).split(path.sep).join('/');
@@ -113,39 +113,30 @@ function checkNames(module, names) {
   return failures;
 }
 
-function insertDocstring(content, index, doc) {
-  let before = content.slice(0, index).replace(/\n+$/, '');
+function replaceDocstring(content, index, doc) {
+  const before = content.slice(0, index).trimEnd();
   const after = content.slice(index);
   if (before.endsWith('-/')) {
-    before = before.slice(0, -2).replace(/\n+$/, '');
-    const lines = doc.split(LINE_BREAK);
-    if (lines[0]?.trim() === '/--') lines.shift();
-    if (lines.at(-1)?.trim() === '-/') lines.pop();
-    return before + '\n' + lines.join('\n') + '\n-/\n' + after;
+    // Walk back across any nested block comments to find the adjacent comment.
+    const delimiters = [...before.matchAll(/\/-|\-\//g)];
+    let depth = 0;
+    for (const delimiter of delimiters.reverse()) {
+      if (delimiter[0] === '-/') {
+        depth++;
+      } else if (--depth === 0) {
+        const start = delimiter.index;
+        if (!before.startsWith('/--', start)) break;
+        const body = before.slice(start + 3, -2);
+        const generated = GENERATED_SECTION.exec(body);
+        const prose = (generated ? body.slice(0, generated.index) : body).trimEnd();
+        const replacement = prose.trim()
+          ? '/--' + prose + '\n' + doc.slice(3).trimStart()
+          : doc;
+        return content.slice(0, start) + replacement + '\n' + after;
+      }
+    }
   }
   return before + '\n\n\n' + doc + '\n' + after;
-}
-
-/**
- * `docstring.js` owns the attribute list; link targets are validated by
- * `scripts/lint.mjs` (`docstring-link-dangling`). Accept an existing target
- * that links this run's generated declaration, the source module, or an
- * attribute-generated name under the source module (how older docstrings link).
- */
-function sameDocstring(existing, doc, sourceModule) {
-  const lines = text => text.trim().split(LINE_BREAK).map(line => line.trim());
-  const want = lines(doc);
-  const have = lines(existing);
-  if (have.length !== want.length) return false;
-  const LINK = /^(- \[[^\]]*\]\(\?lemma=)([^\s)]*)(\))$/;
-  return want.every((line, i) => {
-    const w = LINK.exec(line);
-    const h = LINK.exec(have[i]);
-    if (!w || !h) return line === have[i];
-    if (w[1] !== h[1]) return false;
-    const target = h[2];
-    return target === w[2] || target === sourceModule || target.startsWith(sourceModule + '.');
-  });
 }
 
 function updateDocstring(content, rel, options) {
@@ -153,7 +144,7 @@ function updateDocstring(content, rel, options) {
     throw new Error('expected a Lemma/*.lean path, got ' + rel);
   }
   const module = rel.slice(0, -5).replaceAll('/', '.');
-  let main = MAIN_ATTR.exec(content);
+  const main = MAIN_ATTR.exec(content);
   if (!main) return null;
 
   const tokens = parseAttributes(main[1]);
@@ -180,12 +171,12 @@ function updateDocstring(content, rel, options) {
   if (failures.length) throw new Error('#check failed for:\n  ' + failures.join('\n  '));
   console.log('ok: #check passed for ' + names.length + ' name(s)');
 
-  const existing = ATTR_DOCSTRING.exec(content);
+  const updated = replaceDocstring(content, main.index, doc);
   const sourceModule = rel.replace(/^Lemma\//, '').slice(0, -5).replaceAll('/', '.');
   if (!options.has('--check-only') && !options.has('--dry-run')) {
     syncGeneratedPaths(names, sourceModule, canonicalPath);
   }
-  if (existing && sameDocstring(existing[0], doc, sourceModule) && !options.has('--refresh')) {
+  if (updated === content && !options.has('--refresh')) {
     console.log('docstring unchanged: ' + rel);
     return null;
   }
@@ -193,13 +184,6 @@ function updateDocstring(content, rel, options) {
     console.log('check-only: would update docstring for ' + rel);
     return null;
   }
-  if (existing) {
-    content = content.slice(0, existing.index) + content.slice(existing.index + existing[0].length);
-    main = MAIN_ATTR.exec(content);
-    if (!main) throw new Error('lost @[path, ...] after removing docstring in ' + rel);
-  }
-
-  const updated = insertDocstring(content, main.index, doc);
   if (options.has('--dry-run')) {
     console.log('dry-run: would update docstring for ' + rel);
     return null;
