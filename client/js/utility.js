@@ -3,9 +3,9 @@
  * live in `py.js`; DOM/HTTP/Vue helpers live in `std.js`. Load order: py.js then std.js.
  */
 
-// Bundled KaTeX entry (dist/vue/katex.js) — this file is served raw, so the
-// import path is a built URL, not a bare npm specifier.
-import { katex, renderMathInElement } from "../dist/vue/katex.js?v=2";
+// Bundled with the Vue pages; KaTeX comes from the shared source module so
+// Rollup includes it once instead of loading a separate built entry.
+import { katex, renderMathInElement } from "./katex.js";
 
 /** First path segment (e.g. `lean` for `/lean` or `/lean/`). Used in `/${user}/?lemma=…` links. */
 function axiom_user() {

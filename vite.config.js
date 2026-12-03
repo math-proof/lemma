@@ -36,14 +36,12 @@ export default defineConfig({
 			input: {
 				vuePages: path.join(root, "client/js/vuePages.js"),
 				codemirrorBoot: path.join(root, "client/js/codemirrorBoot.js"),
-				katex: path.join(root, "client/js/katex.js"),
 			},
 			output: {
 				format: "es",
 				entryFileNames(chunk) {
 					if (chunk.name === "vuePages") return "pages.js";
 					if (chunk.name === "codemirrorBoot") return "codemirror.js";
-					if (chunk.name === "katex") return "katex.js";
 					return "chunks/[name]-[hash].js";
 				},
 				chunkFileNames: "chunks/[name]-[hash].js",

@@ -3,6 +3,7 @@
  * compiling `.vue` files in the browser.
  * Each page is its own chunk. `createApp` loads the one the route asks for.
  */
+import "./utility.js";
 import * as Vue from "vue";
 // The search page is the landing route, so its chunk starts with this file.
 import "../components/searchResult.vue";

@@ -2966,7 +2966,6 @@ function isinstance(obj, cls) {
 		return obj instanceof cls;
 }
 
-console.log("import py.js");
 Object.assign(globalThis, {
 	Complement,
 	Deque,
