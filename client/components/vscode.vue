@@ -1053,6 +1053,7 @@ const self = new Vue({
 
 		/* Source Control "Sync Changes" button: push the outgoing commits. */
 		async syncChanges() {
+			// Re-entry guard; the button is also `disabled` while this runs.
 			if (this.syncing) return;
 			this.syncing = true;
 			try {
