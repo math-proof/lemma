@@ -65,7 +65,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.mjs';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles } from './vscode.mjs';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, getTerminalHistory, saveTerminalHistory, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.mjs';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -601,6 +601,16 @@ app.get('/:userSegment/api/git/file.json', ensureProjectUser, async (req, res) =
     res.json(await readFileContent(String(req.query.path ?? '')));
   } catch (e) {
     console.error('[git file]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Resolve a Lean `import` module to a source file (workspace, then .lake/packages). */
+app.get('/:userSegment/api/lean/module.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await findLeanModule(String(req.query.name ?? '')));
+  } catch (e) {
+    console.error('[lean module]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });

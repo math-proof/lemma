@@ -461,6 +461,46 @@ export async function ensureCommitMsgTemplate() {
   return { ok: true, path: rel };
 }
 
+/** Lean module name → worktree-relative source path ("A.B.c" → "A/B/c.lean"). */
+export function leanModuleToPath(moduleName) {
+  const parts = [];
+  let part = '';
+  let escaped = false;
+  for (const ch of String(moduleName ?? '')) {
+    if (ch === '«') { escaped = true; continue; }
+    if (ch === '»') { escaped = false; continue; }
+    if (ch === '.' && !escaped) { parts.push(part); part = ''; continue; }
+    part += ch;
+  }
+  if (part) parts.push(part);
+  return parts.length ? parts.join('/') + '.lean' : '';
+}
+
+/**
+ * Resolve an imported Lean module to a source file: first this project's own
+ * sources, then every Lake dependency checked out under `.lake/packages/<pkg>`.
+ * Returns the worktree-relative path so the client can open it directly.
+ */
+export async function findLeanModule(moduleName) {
+  const rel = leanModuleToPath(moduleName);
+  if (!rel) return { ok: false, error: 'invalid module name' };
+  const candidates = [rel];
+  try {
+    const pkgs = await readdir(path.join(REPO_ROOT, '.lake', 'packages'));
+    for (const name of pkgs) {
+      candidates.push(path.posix.join('.lake/packages', name, rel));
+    }
+  } catch { /* no .lake/packages directory */ }
+  for (const candidate of candidates) {
+    try {
+      if ((await stat(path.join(REPO_ROOT, candidate))).isFile()) {
+        return { ok: true, path: candidate };
+      }
+    } catch { /* keep looking */ }
+  }
+  return { ok: false, error: `not found: ${rel}` };
+}
+
 /** Read a worktree file (single-editor view for files with no git changes). */
 export async function readFileContent(relPath) {
   const p = safeRelPath(String(relPath ?? ''));

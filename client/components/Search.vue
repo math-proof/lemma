@@ -1,0 +1,619 @@
+<template>
+  <aside class="sidebar search-view" :style="{ width: sidebarWidth + 'px' }">
+    <div class="scm-header">
+      <div class="scm-title"><span class="scm-name">Search</span></div>
+      <div class="scm-actions">
+        <button class="icon-btn" title="Refresh" @click="runSearch()"><span class="codicon codicon-refresh" aria-hidden="true"></span></button>
+        <button class="icon-btn" title="Clear Search Results" @click="clearResults()"><span class="codicon codicon-clear-all" aria-hidden="true"></span></button>
+        <button class="icon-btn" title="Open New Search Editor" @click="openEditor()"><span class="codicon codicon-new-file" aria-hidden="true"></span></button>
+        <button class="icon-btn" :class="{ active: viewAsTree }" :title="viewAsTree ? 'View as List' : 'View as Tree'" @click="toggleViewAsTree()"><span class="codicon" :class="viewAsTree ? 'codicon-list-flat' : 'codicon-list-tree'" aria-hidden="true"></span></button>
+        <button class="icon-btn" title="Collapse All" @click="collapseAll()"><span class="codicon codicon-collapse-all" aria-hidden="true"></span></button>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <div class="search-row">
+      <button class="search-details-toggle" title="Toggle Replace" @click="replaceOpen = !replaceOpen">
+        <span class="codicon" :class="replaceOpen ? 'codicon-chevron-down' : 'codicon-chevron-right'" aria-hidden="true"></span>
+      </button>
+      <div class="search-input-wrap">
+        <input class="search-input" v-model="query" @keydown.enter.prevent="runSearch()"
+               @keydown.up.prevent="historyPrev()" @keydown.down.prevent="historyNext()"
+               @input="onQueryInput()"
+               placeholder="Search (↑↓ for history)" spellcheck="false" autocomplete="off">
+        <div class="search-options">
+          <button class="search-opt" :class="{ active: caseSensitive }" title="Match Case (Alt+C)" @click="toggleCase()"><span class="codicon codicon-case-sensitive" aria-hidden="true"></span></button>
+          <button class="search-opt" :class="{ active: wholeWord }" title="Match Whole Word (Alt+W)" @click="toggleWholeWord()"><span class="codicon codicon-whole-word" aria-hidden="true"></span></button>
+          <button class="search-opt" :class="{ active: regex }" title="Use Regular Expression (Alt+R)" @click="toggleRegex()"><span class="codicon codicon-regex" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      </div>
+
+      <div v-if="replaceOpen" class="search-row">
+        <span class="replace-spacer"></span>
+        <div class="search-input-wrap">
+          <input class="search-input replace-input" v-model="replaceQuery"
+                 placeholder="Replace (↑↓ for history)" spellcheck="false" autocomplete="off"
+                 @keydown.enter.prevent="replaceAll()">
+          <div class="search-options">
+            <button class="search-opt" :class="{ active: preserveCase }" title="Preserve Case" @click="preserveCase = !preserveCase"><span class="codicon codicon-preserve-case" aria-hidden="true"></span></button>
+            <button class="search-opt" title="Replace All" :disabled="!query.trim()" @click="replaceAll()"><span class="codicon codicon-replace-all" aria-hidden="true"></span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="search-details-actions">
+        <button class="search-details-toggle" title="Toggle Search Details (Ctrl+Shift+J)" @click="toggleDetails">
+          <span class="codicon codicon-ellipsis" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div v-if="detailsOpen" class="search-details">
+        <div class="sd-label">files to include</div>
+        <div class="sd-field">
+          <input class="sd-input" v-model="include" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. *.ts, src/**/include (↑↓ for history)"
+                 @keydown.enter.prevent="runSearch()">
+          <button class="sd-btn" :class="{ active: onlyChangedFiles }"
+                  title="Search only in Changed Files (Source Control)"
+                  @click="toggleOnlyChangedFiles()"><span class="codicon codicon-edit" aria-hidden="true"></span></button>
+          <button class="sd-btn" :class="{ active: onlyOpenEditors }"
+                  title="Search only in Open Editors"
+                  @click="toggleOnlyOpenEditors()"><span class="codicon codicon-open-preview" aria-hidden="true"></span></button>
+        </div>
+        <div class="sd-label">files to exclude</div>
+        <div class="sd-field">
+          <input class="sd-input" v-model="exclude" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. *.ts, src/**/exclude (↑↓ for history)"
+                 @keydown.enter.prevent="runSearch()">
+          <button class="sd-btn" :class="{ active: useExcludeSettings }"
+                  title="Use Exclude Settings and Ignore Files"
+                  @click="toggleUseExcludeSettings()"><span class="codicon codicon-settings-gear" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div v-if="loading" class="search-summary">Searching…</div>
+    <div v-else-if="results" class="search-summary">
+      <span>{{ results.total }} {{ results.total === 1 ? 'result' : 'results' }} in {{ results.fileCount }} {{ results.fileCount === 1 ? 'file' : 'files' }}</span>
+      <a class="search-open-editor" @click.prevent="openEditor()">Open in editor</a>
+    </div>
+
+    <div class="search-results">
+      <div v-if="error" class="search-error">{{ error }}</div>
+      <div v-if="results && !results.files.length" class="sidebar-empty">No results found.</div>
+      <template v-for="(row, i) in rows" :key="i">
+        <div v-if="row.type === 'folder'" class="sr-folder" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleFolder(row.path)">
+          <span class="sr-chevron">{{ collapsed[row.path] ? '▸' : '▾' }}</span>
+          <span class="sr-folder-name">{{ row.name }}</span>
+          <span class="sr-count">{{ row.count }}</span>
+        </div>
+        <div v-else-if="row.type === 'file'" class="sr-file" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="toggleFile(row.file.path)" @mousemove="focusPath(row.file.path)">
+          <span class="sr-chevron">{{ collapsed[row.file.path] ? '▸' : '▾' }}</span>
+          <span class="sr-file-name">{{ baseName(row.file.path) }}</span>
+          <span class="sr-file-dir">{{ dirName(row.file.path) }}</span>
+          <span class="sr-count">{{ row.file.matches.length }}</span>
+        </div>
+        <div v-else class="sr-match" :style="{ paddingLeft: (10 + row.depth * 12) + 'px' }" @click="openResult(row.file.path, row.match.line)" @mousemove="focusPath(row.file.path)">
+          <span class="sr-line">{{ row.match.line }}</span>
+          <span class="sr-text"><template v-for="(p, j) in highlightParts(row.match.text)" :key="j"><mark v-if="p.hit">{{ p.text }}</mark><template v-else>{{ p.text }}</template></template></span>
+        </div>
+      </template>
+    </div>
+  </aside>
+</template>
+
+<script setup>
+import Vue from "../js/vue.js";
+
+const props = defineProps({
+  sidebarWidth: Number,
+  status: Object,
+  openPaths: Array,
+  history: Array,
+  detailsOpen: Boolean,
+  editorOpen: Boolean,
+});
+const emit = defineEmits([
+  'open-result', 'open-editor', 'editor-sync', 'focus-path',
+  'history', 'details-open', 'after-mutation', 'notice',
+]);
+
+const self = new Vue({
+  props,
+
+  data() {
+    return {
+      query: '',
+      loading: false,
+      results: null,      // { files:[{path,matches:[{line,text}]}], total, fileCount }
+      error: '',
+      viewAsTree: false,
+      collapsed: {},      // file/folder path -> true when collapsed
+      caseSensitive: false,
+      wholeWord: false,
+      regex: false,
+      include: '',
+      exclude: '',
+      useExcludeSettings: true,
+      onlyOpenEditors: false,
+      onlyChangedFiles: false,
+      // Replace (VSCode: Toggle Replace arrow in the search box)
+      replaceOpen: false,
+      replaceQuery: '',
+      preserveCase: false,
+      historyIndex: -1,
+      draft: '',
+    };
+  },
+
+  computed: {
+    /* Flattened rows for the Search view: flat file groups, or a nested folder
+       tree, with each file's matches expanded unless collapsed. */
+    rows() {
+      const res = this.results;
+      if (!res || !res.files || !res.files.length) return [];
+      const rows = [];
+      const pushMatches = (file, depth) => {
+        if (this.collapsed[file.path]) return;
+        for (const m of file.matches) rows.push({ type: 'match', depth, file, match: m });
+      };
+      if (!this.viewAsTree) {
+        for (const f of res.files) {
+          rows.push({ type: 'file', depth: 0, file: f });
+          pushMatches(f, 1);
+        }
+        return rows;
+      }
+      const tree = this.compactTree(this.buildTree(res.files));
+      // Total matches in a subtree, shown as the folder row's badge
+      // (real VSCode: "Lemma / Vector  7").
+      const countOf = (nodes) => nodes.reduce((sum, n) => (
+        sum + (n.type === 'file' ? n.file.matches.length : countOf(n.children))
+      ), 0);
+      const walk = (nodes, depth) => {
+        for (const n of nodes) {
+          if (n.type === 'file') {
+            rows.push({ type: 'file', depth, file: n.file });
+            pushMatches(n.file, depth + 1);
+          } else {
+            rows.push({ type: 'folder', depth, name: n.name, path: n.path, count: countOf(n.children) });
+            if (!this.collapsed[n.path]) walk(n.children, depth + 1);
+          }
+        }
+      };
+      walk(tree, 0);
+      return rows;
+    },
+  },
+
+  mounted() {
+    // VSCode search option keybindings (Alt+C / Alt+W / Alt+R). The search
+    // sidebar only exists while the Search view is active, mirroring the
+    // previous `activity === 'search'` guard in the parent's global handler.
+    this._onKeydown = (e) => {
+      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const ae = document.activeElement;
+      if (ae && typeof ae.closest === 'function' && ae.closest('.xterm-host')) return;
+      if (e.code === 'KeyC') { this.toggleCase(); e.preventDefault(); return; }
+      if (e.code === 'KeyW') { this.toggleWholeWord(); e.preventDefault(); return; }
+      if (e.code === 'KeyR') { this.toggleRegex(); e.preventDefault(); return; }
+    };
+    window.addEventListener('keydown', this._onKeydown);
+  },
+
+  unmounted() {
+    window.removeEventListener('keydown', this._onKeydown);
+  },
+
+  methods: {
+    /* ---- helpers ---- */
+    baseName(p) {
+      const i = p.lastIndexOf('/');
+      return i >= 0 ? p.slice(i + 1) : p;
+    },
+    dirName(p) {
+      const i = p.lastIndexOf('/');
+      return i >= 0 ? p.slice(0, i) : '';
+    },
+    /* Build a nested folder tree from a flat list of file entries. */
+    buildTree(files) {
+      const root = { folders: {}, files: [] };
+      for (const f of files) {
+        const parts = String(f.path).split('/');
+        let node = root;
+        let acc = '';
+        for (let i = 0; i < parts.length - 1; i++) {
+          const seg = parts[i];
+          acc = acc ? acc + '/' + seg : seg;
+          if (!node.folders[seg]) node.folders[seg] = { name: seg, path: acc, folders: {}, files: [] };
+          node = node.folders[seg];
+        }
+        node.files.push(f);
+      }
+      const conv = (nd) => {
+        const folders = Object.keys(nd.folders).sort().map(k => ({
+          type: 'folder', name: k, path: nd.folders[k].path,
+          children: conv(nd.folders[k]),
+        }));
+        const fs = nd.files.slice().sort((a, b) => a.path.localeCompare(b.path))
+          .map(f => ({ type: 'file', file: f }));
+        return [...folders, ...fs];
+      };
+      return conv(root);
+    },
+    /* Compact single-child folder chains into one breadcrumb row. */
+    compactTree(nodes) {
+      const out = [];
+      for (const n of nodes) {
+        if (n.type === 'file') { out.push(n); continue; }
+        let name = n.name;
+        let path = n.path;
+        let children = n.children;
+        while (children.length === 1 && children[0].type === 'folder') {
+          const c = children[0];
+          name = name + ' / ' + c.name;
+          path = c.path;
+          children = c.children;
+        }
+        out.push({ type: 'folder', name, path, children: this.compactTree(children) });
+      }
+      return out;
+    },
+    /* Split a result line into normal/highlighted parts, honouring the
+       match-case / whole-word / regex options. */
+    highlightParts(text) {
+      const q = this.query.trim();
+      if (!q) return [{ text, hit: false }];
+      let re;
+      try {
+        if (this.regex) {
+          re = new RegExp(q, this.caseSensitive ? 'g' : 'gi');
+        } else {
+          let src = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+          if (this.wholeWord) src = `\\b${src}\\b`;
+          re = new RegExp(src, this.caseSensitive ? 'g' : 'gi');
+        }
+      } catch (e) {
+        return [{ text, hit: false }];
+      }
+      const parts = [];
+      let last = 0;
+      let m;
+      while ((m = re.exec(text)) !== null) {
+        if (m.index > last) parts.push({ text: text.slice(last, m.index), hit: false });
+        if (m[0]) parts.push({ text: m[0], hit: true });
+        last = m.index + m[0].length;
+        if (!m[0]) re.lastIndex += 1;
+      }
+      if (last < text.length) parts.push({ text: text.slice(last), hit: false });
+      return parts;
+    },
+
+    /* ---- search ---- */
+    async runSearch(record = true) {
+      const q = this.query.trim();
+      if (!q) { this.clearResults(); return; }
+      if (record) this.rememberSearch(q);
+      this.loading = true;
+      try {
+        const { data } = await axios.get('api/search.json', { params: {
+          q,
+          case: this.caseSensitive ? 1 : 0,
+          word: this.wholeWord ? 1 : 0,
+          regex: this.regex ? 1 : 0,
+          inc: this.include.trim(),
+          exc: this.exclude.trim(),
+          noIgnore: this.useExcludeSettings ? 0 : 1,
+        } });
+        if (data && data.ok) {
+          this.results = this.filterResults(data);
+          this.error = '';
+        } else {
+          this.results = null;
+          this.error = (data && data.error) || 'Search failed';
+        }
+      } catch (e) {
+        this.results = null;
+        this.error = `Search failed: ${String(e?.message || e)}`;
+      } finally {
+        this.loading = false;
+        if (this.editorOpen) emit('editor-sync', { query: this.query, results: this.results });
+      }
+    },
+    /* Replace All across the repo, using the current query + filters
+       (VSCode "Replace All" in the Search view). */
+    async replaceAll() {
+      const q = this.query.trim();
+      if (!q) { emit('notice', 'Nothing to replace', 'err'); return; }
+      try {
+        const { data } = await axios.post('api/search-replace.json', {
+          q,
+          replace: this.replaceQuery,
+          case: this.caseSensitive,
+          word: this.wholeWord,
+          regex: this.regex,
+          inc: this.include.trim(),
+          exc: this.exclude.trim(),
+          noIgnore: !this.useExcludeSettings,
+          preserveCase: this.preserveCase,
+        });
+        if (!data || !data.ok) { emit('notice', (data && data.error) || 'Replace failed', 'err'); return; }
+        emit('after-mutation');
+        await this.runSearch(false);
+        const n = data.replacements;
+        const f = data.changedFiles;
+        emit('notice', `Replaced ${n} occurrence${n === 1 ? '' : 's'} in ${f} file${f === 1 ? '' : 's'}`, 'ok');
+      } catch (e) {
+        emit('notice', `Replace failed: ${String(e?.message || e)}`, 'err');
+      }
+    },
+    /* Search-details toggles (VSCode patternInputWidget buttons). */
+    toggleOnlyChangedFiles() {
+      this.onlyChangedFiles = !this.onlyChangedFiles;
+      this.runSearch(false);
+    },
+    toggleOnlyOpenEditors() {
+      this.onlyOpenEditors = !this.onlyOpenEditors;
+      this.runSearch(false);
+    },
+    toggleUseExcludeSettings() {
+      this.useExcludeSettings = !this.useExcludeSettings;
+      this.runSearch(false);
+    },
+    /* Client-side scope filters for "changed files" / "open editors". */
+    filterResults(data) {
+      let files = data.files || [];
+      if (this.onlyChangedFiles) {
+        const changed = new Set([...(this.status.staged || []), ...(this.status.changes || [])].map((f) => f.path));
+        files = files.filter((f) => changed.has(f.path));
+      }
+      if (this.onlyOpenEditors) {
+        const open = new Set(this.openPaths || []);
+        files = files.filter((f) => open.has(f.path));
+      }
+      if (files === data.files) return data;
+      const total = files.reduce((n, f) => n + f.matches.length, 0);
+      return { ...data, files, total, fileCount: files.length };
+    },
+    /* Query history: ArrowUp walks back through previous searches,
+       ArrowDown returns toward the current draft (VSCode behaviour). */
+    rememberSearch(q) {
+      const hist = (this.history || []).filter((h) => h !== q);
+      hist.unshift(q);
+      emit('history', hist.slice(0, 50));
+      this.historyIndex = -1;
+      this.draft = '';
+    },
+    onQueryInput() {
+      this.historyIndex = -1;
+    },
+    historyPrev() {
+      const hist = this.history || [];
+      if (!hist.length) return;
+      if (this.historyIndex === -1) this.draft = this.query;
+      const next = Math.min(this.historyIndex + 1, hist.length - 1);
+      this.historyIndex = next;
+      this.query = hist[next];
+      this.runSearch(false);
+    },
+    historyNext() {
+      const hist = this.history || [];
+      if (this.historyIndex === -1) return;
+      const next = this.historyIndex - 1;
+      this.historyIndex = next;
+      this.query = next === -1 ? this.draft : hist[next];
+      this.runSearch(false);
+    },
+    toggleCase() {
+      this.caseSensitive = !this.caseSensitive;
+      if (this.query.trim()) this.runSearch(false);
+    },
+    toggleWholeWord() {
+      this.wholeWord = !this.wholeWord;
+      if (this.query.trim()) this.runSearch(false);
+    },
+    toggleRegex() {
+      this.regex = !this.regex;
+      if (this.query.trim()) this.runSearch(false);
+    },
+    clearResults() {
+      this.results = null;
+      this.error = '';
+      this.collapsed = {};
+      if (this.editorOpen) emit('editor-sync', { query: this.query, results: null });
+    },
+    toggleViewAsTree() {
+      this.viewAsTree = !this.viewAsTree;
+    },
+    toggleFile(path) {
+      this.collapsed = { ...this.collapsed, [path]: !this.collapsed[path] };
+    },
+    toggleFolder(path) {
+      this.collapsed = { ...this.collapsed, [path]: !this.collapsed[path] };
+    },
+    collapseAll() {
+      const next = {};
+      const files = (this.results && this.results.files) || [];
+      for (const f of files) {
+        next[f.path] = true;
+        const parts = f.path.split('/');
+        for (let i = 1; i < parts.length; i++) next[parts.slice(0, i).join('/')] = true;
+      }
+      this.collapsed = next;
+    },
+
+    /* ---- actions delegated to the parent ---- */
+    toggleDetails() { emit('details-open'); },
+    focusPath(path) { emit('focus-path', path); },
+    openResult(filePath, line) { emit('open-result', filePath, line); },
+    async openEditor() {
+      if (this.query.trim() && !this.results) await this.runSearch();
+      emit('open-editor', { query: this.query, results: this.results });
+    },
+  },
+});
+
+const {
+  query, loading, results, error, viewAsTree, collapsed,
+  caseSensitive, wholeWord, regex, include, exclude,
+  useExcludeSettings, onlyOpenEditors, onlyChangedFiles,
+  replaceOpen, replaceQuery, preserveCase,
+  rows, baseName, dirName, highlightParts,
+  runSearch, replaceAll, toggleOnlyChangedFiles, toggleOnlyOpenEditors,
+  toggleUseExcludeSettings, onQueryInput, historyPrev, historyNext,
+  toggleCase, toggleWholeWord, toggleRegex, clearResults,
+  toggleViewAsTree, toggleFile, toggleFolder, collapseAll,
+  toggleDetails, focusPath, openResult, openEditor,
+} = self.globals;
+</script>
+
+<style scoped>
+/* Official VSCode codicon font (the @font-face lives in server/views/vscode.ejs). */
+.codicon {
+  font: normal normal normal 24px/1 codicon;
+  display: inline-block;
+  text-align: center;
+  text-transform: none;
+  text-rendering: auto;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+.codicon-search::before { content: "\ea6d"; }
+.codicon-refresh::before { content: "\eb37"; }
+.codicon-clear-all::before { content: "\eabf"; }
+.codicon-new-file::before { content: "\ea7f"; }
+.codicon-list-tree::before { content: "\eb86"; }
+.codicon-list-flat::before { content: "\eb84"; }
+.codicon-collapse-all::before { content: "\eac5"; }
+.codicon-chevron-right::before { content: "\eab6"; }
+.codicon-chevron-down::before { content: "\eab4"; }
+.codicon-case-sensitive::before { content: "\eab1"; }
+.codicon-whole-word::before { content: "\eb7e"; }
+.codicon-regex::before { content: "\eb38"; }
+.codicon-preserve-case::before { content: "\eb2e"; }
+.codicon-replace-all::before { content: "\eb3c"; }
+.codicon-ellipsis::before { content: "\ea7c"; }
+.codicon-edit::before { content: "\ea73"; }
+.codicon-open-preview::before { content: "\eb28"; }
+.codicon-settings-gear::before { content: "\eb51"; }
+
+.scm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px 6px 16px;
+  min-height: 30px;
+}
+.scm-title { display: flex; align-items: baseline; gap: 8px; font-size: 11px; }
+.scm-name { color: #cccccc; font-weight: 700; letter-spacing: .04em; }
+.scm-actions { display: flex; gap: 2px; }
+
+/* shared icon button */
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: #cccccc;
+  width: 22px;
+  height: 22px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.icon-btn:hover { background: rgba(255,255,255,0.12); }
+.icon-btn.active { color: #ffffff; background: #0e639c; }
+.icon-btn .codicon { font-size: 16px; }
+
+.search-view .scm-actions { gap: 2px; }
+.search-view .icon-btn.active { color: #ffffff; background: #37373d; }
+.search-box { padding: 8px 12px 4px; flex-shrink: 0; }
+.search-row { display: flex; align-items: center; gap: 2px; }
+.replace-spacer { width: 16px; flex: none; }
+.replace-input { padding-right: 52px; }
+.search-details-actions { display: flex; justify-content: flex-end; padding-top: 2px; }
+.search-details-actions .search-details-toggle { height: 18px; color: #cccccc; }
+.search-details-toggle {
+  width: 16px; height: 28px; flex: none; padding: 0;
+  background: transparent; border: 0; color: #cccccc; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.search-details-toggle .codicon { font-size: 14px; }
+.search-details-toggle:hover { color: #ffffff; }
+.search-details { padding-top: 2px; }
+.sd-label { color: #cccccc; font-size: 11px; padding: 6px 0 4px 1px; }
+.sd-field {
+  display: flex; align-items: center; gap: 2px; height: 26px;
+  background: #313131; border: 1px solid #3c3c3c; border-radius: 2px;
+  padding: 0 2px 0 6px;
+}
+.sd-field:focus-within { border-color: #007fd4; }
+.sd-input {
+  flex: 1 1 auto; min-width: 0; height: 24px; padding: 0;
+  background: transparent; border: 0; outline: none;
+  color: #cccccc; font: inherit; font-size: 12px;
+}
+.sd-input::placeholder { color: #757575; }
+.sd-btn {
+  width: 20px; height: 20px; flex: none; padding: 0;
+  border: 1px solid transparent; border-radius: 2px;
+  background: transparent; color: #8c8c8c; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.sd-btn .codicon { font-size: 14px; }
+.sd-btn:hover { background: rgba(255, 255, 255, 0.1); color: #ffffff; }
+.sd-btn.active { background: rgba(0, 127, 212, 0.2); border-color: #007fd4; color: #ffffff; }
+.search-input {
+  width: 100%; box-sizing: border-box; height: 28px; padding: 0 82px 0 8px;
+  background: #313131; color: #cccccc;
+  border: 1px solid #3c3c3c; border-radius: 2px;
+  font: inherit; font-size: 12px; outline: none;
+}
+.search-input:focus { border-color: #007fd4; }
+.search-input-wrap { position: relative; }
+.search-options {
+  position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
+  display: flex; gap: 2px;
+}
+.search-opt {
+  width: 20px; height: 20px; padding: 0; border: 1px solid transparent; border-radius: 2px;
+  background: transparent; color: #cccccc; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.search-opt .codicon { font-size: 14px; }
+.search-opt:hover { background: rgba(255, 255, 255, 0.12); }
+.search-opt.active { background: rgba(0, 127, 212, 0.2); border-color: #007fd4; color: #ffffff; }
+.search-summary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 12px; color: #858585; font-size: 12px; flex-shrink: 0;
+}
+.search-open-editor { color: #3794ff; cursor: pointer; }
+.search-open-editor:hover { text-decoration: underline; }
+.search-results { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding-bottom: 8px; }
+.search-error { padding: 4px 12px; color: #f48771; font-size: 12px; white-space: pre-wrap; }
+.sr-folder, .sr-file, .sr-match {
+  display: flex; align-items: center; gap: 6px;
+  height: 22px; padding-right: 10px; cursor: pointer;
+  font-size: 12px; white-space: nowrap;
+}
+.sr-folder:hover, .sr-file:hover, .sr-match:hover { background: #2a2d2e; }
+.sr-chevron { width: 12px; flex-shrink: 0; text-align: center; color: #cccccc; }
+.sr-folder-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #cccccc; font-weight: 600; }
+.sr-file-name { flex-shrink: 0; color: #cccccc; }
+.sr-file-dir { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: #8a8a8a; }
+.sr-count {
+  flex-shrink: 0; margin-left: auto;
+  min-width: 16px; height: 16px; padding: 0 4px;
+  border-radius: 8px; background: #4d4d4d; color: #ffffff;
+  font-size: 11px; line-height: 16px; text-align: center;
+}
+.sr-match { font-family: Menlo, Consolas, monospace; color: #cccccc; }
+.sr-line { flex-shrink: 0; min-width: 28px; text-align: right; color: #858585; }
+.sr-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sr-text mark { background: rgba(234, 92, 0, 0.33); color: #ffffff; }
+
+.sidebar-empty { padding: 12px 16px; color: #8a8a8a; }
+</style>

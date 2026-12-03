@@ -3,7 +3,8 @@
  *
  * Mimics the VSCode Lean 4 extension's "Go to Definition" (F12) for imports:
  * with the caret on `import Lemma.Vector.DropReplicate.eq.Replicate`, F12 opens
- * `Lemma/Vector/DropReplicate/eq/Replicate.lean` in the editor.
+ * `Lemma/Vector/DropReplicate/eq/Replicate.lean` in the editor. Modules that
+ * live in a Lake dependency (e.g. `Mathlib.…`) are resolved under `.lake/packages`.
  *
  * Chrome reserves F12 for DevTools (the page may never receive it), so
  * Ctrl+F12 — and Cmd+F12 on macOS — are bound to the same command.
@@ -32,7 +33,7 @@ async function gotoDefinition(context) {
 	if (!match) return false;
 	const rel = moduleToPath(match[1]);
 	if (!rel) return false;
-	const opened = await context.openFile(rel);
+	const opened = await context.openLeanModule(match[1]);
 	if (!opened) context.showError(`Go to definition: cannot find ${rel}`);
 	return opened;
 }
