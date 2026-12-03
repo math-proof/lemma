@@ -17,7 +17,7 @@ Applies to every `lemma` / `theorem` source in this repository. Agents under `Le
     Register the verified lemma in MySQL.
   - node scripts/prune_import.mjs
     simplify `import` statements
-  - node server/docstring.mjs
+  - node scripts/docstring.js
     add attribute docstrings for `@[path, ...]` private lemma main
   - server/lemmaPath.mjs
     suggest a better lemma path if it isn't consistent; use `node server/rename.mjs` to rename the Lean lemma module if demanded

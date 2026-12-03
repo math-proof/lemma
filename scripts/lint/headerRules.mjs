@@ -412,7 +412,7 @@ export function openPrefix(ctx) {
 
 /**
  * `attr-docstring`: `@[path, <other attrs>]` on `lemma main` without the `/-- attribute generated: … -/` list
- * (exactly the precondition of `scripts/docstring.mjs`).  The legacy `| attributes | lemma |` table is not accepted.
+ * (exactly the precondition of `scripts/docstring.js`).  The legacy `| attributes | lemma |` table is not accepted.
  */
 const CUSTOM_ATTR_HEADS = new Set([
     'main', 'comm', 'mp', 'mpr', 'mp.comm', 'mpr.comm', 'comm.is', 'is.comm',
@@ -442,7 +442,7 @@ export function attrDocstring(ctx) {
         if (/\/--\s*\nattribute generated:[\s\S]*?\n-\/\s*\n+$/.test(before)) continue;
         const line = before.split('\n').length;
         ctx.warn('attr-docstring', line, 1,
-            `\`@[path, ${m[1].trim()}]\` has no attribute docstring list; run \`node scripts/docstring.mjs ${ctx.file ?? '<file>'}\``);
+            `\`@[path, ${m[1].trim()}]\` has no attribute docstring list; run \`node scripts/docstring.js ${ctx.file ?? '<file>'}\``);
     }
 }
 

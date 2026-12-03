@@ -1,10 +1,5 @@
-/**
- * When `Lemma/<module>.lean` is missing, rewrite dotted modules (of/is, eq swaps,
- * Not/comm, etc.) and return a canonical module for redirect.
- */
-import path from 'path';
-import fs from 'fs';
-import { REPO_ROOT } from './modulePath.mjs';
+/** Naming helpers and redirects for generated lemma modules. */
+import { fileExists, isValidModuleName, moduleToLeanPath } from './modulePath.mjs';
 
 /** @param {string} op */
 export function isInfixOperator(op) {
@@ -19,51 +14,6 @@ export function isInfixOperator(op) {
  */
 export function dropSEqPluralS(name) {
   return String(name).replace(/([A-Z][a-z]+)S(?![a-z])/g, '$1');
-}
-
-/**
- * Proof text cites `Foo.eq.Cast_Bar…` while `@[cast]` lemmas live at `Foo.as.Bar…`.
- * @param {string} dotted
- * @returns {string | null}
- */
-export function resolveCastEqLemmaAlias(dotted) {
-  const parts = String(dotted).split('.');
-  for (let i = 1; i < parts.length - 1; i++) {
-    if (parts[i] === 'eq') {
-      if (parts[i + 1].startsWith('Cast_'))
-        return [...parts.slice(0, i), 'as', parts[i + 1].slice(5), ...parts.slice(i + 2)].join('.');
-      if (parts[i + 1] === 'Cast') {
-        let m;
-        if (m = parts[i - 1].match(/^([A-Z][a-z]+)(.*)/)) {
-          let pluralS = 'SEq' + m[1] + 'S' + m[2];
-          let module = [...parts.slice(0, i - 1), pluralS , ...parts.slice(i + 2)].join('.')
-          if (existsSync(module))
-            return module;
-        }
-        return [...parts.slice(0, i - 1), 'SEq' + parts[i - 1], ...parts.slice(i + 2)].join('.');
-      }
-    }
-  }
-  return null;
-}
-
-function existsSync(module) {
-  return fs.existsSync(path.join(REPO_ROOT, 'Lemma', ...module.split('.').filter(Boolean)) + '.lean');
-}
-
-/**
- * @param {string} module
- * @returns {string | null}
- */
-function tryCastEqLemmaRedirect(module) {
-  const castAlias = resolveCastEqLemmaAlias(module);
-  if (castAlias && existsSync(castAlias))
-    return castAlias;
-}
-
-/** @param {string} op */
-function isSymmOperator(op) {
-  return ['eq', 'ae', 'is', 'as', 'ne'].includes(op);
 }
 
 /** @param {string} s0 @param {string} s */
@@ -189,16 +139,6 @@ export function Not(token) {
   return token;
 }
 
-/** @param {string[]} arr @param {number} index @param {string} value */
-function arrayInsert(arr, index, value) {
-  /** @type {(string | string[])[]} */
-  const newArray = [value];
-  if (index < arr.length) {
-    newArray.push(arr[index]);
-  }
-  arr.splice(index, 1, ...newArray);
-}
-
 /**
  * Dotted module from `parseInfixSegments` rows.
  * @param {(string | string[])[]} segment
@@ -211,330 +151,42 @@ export function tokensToModule(segment, section) {
   return section ? `${section}.${body}` : body;
 }
 
-/**
- * If `Lemma/<module>.lean` is missing, apply the dotted-module rewrites.
- * @param {string} moduleDot
- * @returns {string | null} canonical module to redirect to, or null if no rewrite applies
- */
-export function resolveMissingModuleRedirect(moduleDot) {
-  const module = String(moduleDot).trim().replace(/\//g, '.');
-  if (!module) return null;
-
-  if (existsSync(module)) {
-    return null;
-  }
-
-  const lastDot = module.lastIndexOf('.');
-  if (lastDot !== -1) {
-    const parent = module.slice(0, lastDot);
-    const lastToken = module.slice(lastDot + 1);
-    /** Lowercase suffix → private lemma anchor in the parent `.lean` (`?lemma=Foo#bar`). */
-    if (/^[a-z]+$/.test(lastToken)) {
-      if (existsSync(parent)) {
-        return `${parent}#${lastToken}`;
-      }
-      // Parent may itself be a generated (e.g. `@[comm]`) counterpart with no `.lean` file.
-      const parentCanon = resolveMissingModuleRedirect(parent);
-      if (parentCanon) return `${parentCanon}#${lastToken}`;
-    }
-  }
-
-  /** @type {string[]} */
-  let tokens = module.split('.');
-  const parsed = parseInfixSegments(tokens);
-  const section = parsed[0];
-  /** @type {string[][]} */
-  let segment = parsed[1].map((row) => [...row]);
-  let hit = false;
-  var index = -1;
-  for (index = 0; index < segment.length; index++) {
-    if (segment[index].length === 1 && segment[index][0] === 'of') {
-      hit = true;
-      break;
-    }
-  }
-
-  if (hit) {
-    if (segment[1] && segment[1].length === 1) {
-      const mid = segment[1][0];
-      switch (mid) {
-        case 'is': {
-          index = tokens.indexOf('of');
-          if (index === -1) {
-            const tokens_ = [...tokens];
-            tokens_[1] = transformPrefix(tokens_[1]);
-            tokens_[3] = transformPrefix(tokens_[3]);
-            let m = tokens_.join('.');
-            if (existsSync(m)) return m;
-            tokens = [tokens[0], ...tokens.slice(3), 'is', tokens[1]];
-          } else {
-            let m1 = tokens[1].match(/^([SH]?Eq|Iff)_(.+)/);
-            if (m1) tokens[1] = m1[1] + m1[2];
-            tokens = [
-              tokens[0],
-              ...tokens.slice(3, index - 3),
-              'is',
-              tokens[1],
-              ...tokens.slice(index),
-            ];
-          }
-          break;
-        }
-        case 'eq': {
-          const castHit = tryCastEqLemmaRedirect(module);
-          if (castHit) return castHit;
-          const tmp = tokens[1];
-          tokens[1] = tokens[3];
-          tokens[3] = tmp;
-          break;
-        }
-        case 'as':
-        case 'ne': {
-          const tmp = tokens[1];
-          tokens[1] = tokens[3];
-          tokens[3] = tmp;
-          break;
-        }
-        case 'of': {
-          const first = segment[0];
-          if (first.length === 1) {
-            const mEq = first[0].match(/^([SH]?Eq|Iff)_(.+)/);
-            if (mEq) {
-              tokens[1] = mEq[1] + mEq[2];
-              let m = tokens.join('.');
-              if (!existsSync(m)) {
-                if (tokens.length > 4) arrayInsert(tokens, 4, 'of');
-                // `tokens` was updated but `tokensToModule(segment, …)` still read `of` from segment[1].
-                if (segment[1]?.length === 1 && segment[1][0] === 'of') {
-                  segment[1][0] = 'is';
-                }
-                // Same segment rewrite as the `!hit` branch below.
-                if (segment.length >= 4) arrayInsert(segment, 3, ['of']);
-                if (!existsSync(tokensToModule(segment, section))) {
-                  [segment[0], segment[2]] = [segment[2], segment[0]];
-                }
-              }
-            } else {
-              if (segment.length >= 3 && segment[0].length == 1) {
-                const segment_ = [...segment];
-                segment_[0] = [transformPrefix(...segment[0])];
-                if (existsSync(tokensToModule(segment_, section))) {
-                  segment = segment_;
-                  break;
-                }
-                if (segment[2].length == 1) {
-                  segment_[2] = [transformPrefix(...segment[2])];
-                  if (existsSync(tokensToModule(segment_, section))) {
-                    segment = segment_;
-                    break;
-                  }
-                  if (segment.length >= 4 && segment[3].length == 1) {
-                    segment_[3] = [transformPrefix(...segment[3])];
-                    if (existsSync(tokensToModule(segment_, section))) {
-                      segment = segment_;
-                      break;
-                    }
-                  }
-                }
-              }
-              let hit = false;
-              for (let i = 2; i < segment.length; i++) {
-                const segment_ = [...segment];
-                segment_[0] = Not(segment_[i]);
-                segment_[i] = Not(first);
-                if (existsSync(tokensToModule(segment_, section))) {
-                  hit = true;
-                  segment = segment_;
-                  break;
-                }
-                if (segment_[1].length == 1 && segment_[1][0] === 'of') {
-                  segment_[1][0] = 'is';
-                  if (existsSync(tokensToModule(segment_, section))) {
-                    hit = true;
-                    segment = segment_;
-                    break;
-                  }
-                }
-              }
-              if (!hit && segment[1]) {
-                if (segment[2].length == 1 && segment[2][0].match(/^Eq_[01]$/)) {
-                  let segment_ = segment.slice(0, 1);
-                  if (existsSync(tokensToModule(segment_, section))) {
-                    segment = segment_;
-                    break;
-                  }
-                }
-                segment[1][0] = 'is';
-                if (existsSync(tokensToModule(segment, section)))
-                  break;
-                if (segment.length >= 4) arrayInsert(segment, 3, ['of']);
-                if (!existsSync(tokensToModule(segment, section))) {
-                  [segment[0], segment[2]] = [segment[2], segment[0]];
-                }
-              }
-            }
-          } else if (first.length === 3 && isInfixOperator(first[1])) {
-            if (first[1] === 'eq' && first[2].match(/Cast(?![a-zA-Z])/)) {
-              const castHit = tryCastEqLemmaRedirect(module);
-              if (castHit) return castHit;
-            }
-            // (e.g. `Nat.AddSub.eq.SubAdd.of.Ge` → `Nat.SubAdd.eq.AddSub.of.Ge`).
-            let segment_ = segment.map((r) => [...r]);
-            segment_[0] = [first[2], first[1], first[0]];
-            if (existsSync(tokensToModule(segment_, section))) {
-              segment = segment_;
-            } else if (segment[1]) {
-              segment_[0] = [...segment[0]];
-              segment_[1][0] = 'is';
-              if (existsSync(tokensToModule(segment_, section))) {
-                segment = segment_;
-              }
-              else {
-                [segment_[0], segment_[2]] = [segment_[2], segment_[0]];
-                if (existsSync(tokensToModule(segment_, section))) {
-                  segment = segment_;
-                }
-                else {
-                  [segment_[0], segment_[2]] = [Not(segment_[2]), Not(segment_[0])];
-                  if (existsSync(tokensToModule(segment_, section))) {
-                    segment = segment_;
-                  }
-                }
-              }
-            }
-          }
-          break;
-        }
-        default:
-          if (index > 1) {
-            // `Eq.Eq.of.Append` → `Eq.Eq.is.Append`; if missing, commutateIs → `Append.is.Eq.Eq`
-            segment[index][0] = 'is';
-            if (!existsSync(tokensToModule(segment, section))) {
-              // swap : Eq.Eq.is.Append to Append.is.Eq.Eq
-              const first = segment.slice(0, index);
-              const second = segment.slice(index + 1);
-              const swapped = [...second, ['is'], ...first];
-              if (existsSync(tokensToModule(swapped, section))) {
-                segment = swapped;
-              }
-            }
-          }
-      }
-    }
-  } else {
-    if (segment.length > 1 && segment[1] && segment[1].length === 1) {
-      const mid = segment[1][0];
-      switch (mid) {
-        case 'is': {
-          const s0 = segment[0];
-          const s2 = segment[2];
-          segment[0] = s2;
-          segment[2] = s0;
-          break;
-        }
-        case 'eq': {
-          const castHit = tryCastEqLemmaRedirect(module);
-          if (castHit) return castHit;
-          break;
-        }
-        case 'as':
-        case 'ne': {
-          break;
-        }
-        default: {
-          break;
-        }
-      }
-    } else {
-      const first = segment[0];
-      if (first.length === 1) {
-        let mm = first[0].match(/^(S?Eq)_([\w'!₀-₉]+)$/);
-        if (mm) tokens[1] = mm[1] + mm[2];
-      } else if (first.length === 3 && isSymmOperator(first[1])) {
-        if (first[1] === 'eq' && first[2].startsWith('Cast_')) {
-          const castHit = tryCastEqLemmaRedirect(module);
-          if (castHit) return castHit;
-        }
-        let segment_ = segment.map((r) => [...r]);
-        segment_[0] = [first[2], first[1], first[0]];
-        if (existsSync(tokensToModule(segment_, section))) {
-          segment = segment_;
-        } else {
-          let f = [...segment_[0]];
-          f[0] = transformPrefix(f[0]);
-          f[2] = transformPrefix(f[2]);
-          segment_[0] = f;
-          if (existsSync(tokensToModule(segment_, section))) {
-            segment = segment_;
-          } else {
-            segment_[0] = [f[2], f[1], f[0]];
-            if (existsSync(tokensToModule(segment_, section))) segment = segment_;
-          }
-        }
-      } else {
-        let mm = first.join('.').match(/^(S?Eq)_([\w'!₀-₉]+)$/);
-        if (mm) tokens[1] = mm[1] + mm[2];
-        else if ((index = tokens.indexOf('is')) !== -1) {
-          const sec = tokens[0];
-          const fr = tokens.slice(1, index);
-          const second = tokens.slice(index + 1);
-          tokens = [sec, ...second, 'is', ...fr];
-        } else 
-          return;
-      }
-    }
-  }
-
-  const out = tokensToModule(segment, section);
-  if (out !== module) {
-    if (existsSync(out)) return out;
-    /** Rewrites like `Eq_Cast` → `EqCast` in dotted segments. */
-    const folded = resolveUnderscoreModuleAlias(out);
-    if (folded && existsSync(folded)) return folded;
-  }
+function validLemmaModule(module) {
+  return isValidModuleName(module) && !module.includes('..') && !module.endsWith('.');
 }
 
-/**
- * Some `?lemma=` URLs use `_` between name parts (`Eq_Cast`); on-disk Lean modules are camelCase (`EqCast`).
- * When the requested path has no `.lean` file, try folding each dotted segment that contains `_` by merging
- * pieces with capitalized tails (`a_b_c` → `aBC`), and return the first variant whose `Lemma/…/.lean` exists.
- * @param {string} moduleDot
- * @returns {string | null} canonical dotted module, or null
- */
-export function resolveUnderscoreModuleAlias(moduleDot) {
-  const raw = String(moduleDot).trim().replace(/\//g, '.');
-  if (!raw || !raw.includes('_') || raw.includes('#')) return null;
-  let module = raw;
-  for (let guard = 0; guard < 24 && module.includes('_'); guard++) {
-    const parts = module.split('.');
-    let next = null;
-    for (let i = 0; i < parts.length; i++) {
-      const seg = parts[i];
-      if (!seg.includes('_')) continue;
-      const m = seg.match(/^([SH]?Eq|Iff)_(.+)$/);
-      if (m) {
-        const eqFold = m[1] + m[2];
-        const alt = [...parts.slice(0, i), eqFold, ...parts.slice(i + 1)].join('.');
-        if (existsSync(alt)) {
-          next = alt;
-          break;
-        }
-      }
-      const pieces = seg.split('_').filter(Boolean);
-      if (pieces.length < 2) continue;
-      const merged =
-        pieces[0] + pieces.slice(1).map((p) => p.charAt(0).toUpperCase() + p.slice(1)).join('');
-      if (merged === seg) continue;
-      const alt = [...parts.slice(0, i), merged, ...parts.slice(i + 1)].join('.');
-      if (existsSync(alt)) {
-        next = alt;
-        break;
-      }
-    }
-    if (!next) break;
-    module = next;
-  }
-  return module === raw ? null : module;
+export function hasLemmaSource(module) {
+  return validLemmaModule(module) && fileExists(moduleToLeanPath(module));
+}
+
+/** Read recorded generated paths without making the naming helpers load MySQL. */
+export async function lookupLemmaPaths(modules) {
+  if (modules.length === 0) return new Map();
+  const { fetchLemmaPathsFromMysql } = await import('./fetchLemmaMysql.mjs');
+  return fetchLemmaPathsFromMysql(modules);
+}
+
+/** Return a recorded canonical path only when it points to a source file. */
+export function canonicalLemmaPath(module, paths) {
+  const canonical = paths.get(module);
+  return canonical !== module && hasLemmaSource(canonical) ? canonical : null;
+}
+
+/** Resolve a missing lemma page from metadata or an existing private lemma anchor. */
+export async function resolveMissingModuleRedirect(moduleDot, lookupPaths = lookupLemmaPaths) {
+  const module = String(moduleDot ?? '').trim().replaceAll('/', '.');
+  if (!validLemmaModule(module) || hasLemmaSource(module)) return null;
+
+  const anchor = /^(.+)\.([a-z]+)$/.exec(module);
+  const parent = anchor?.[1];
+  const parentOnDisk = parent != null && hasLemmaSource(parent);
+  const paths = await lookupPaths(parent && !parentOnDisk ? [module, parent] : [module]);
+  const canonical = canonicalLemmaPath(module, paths);
+  if (canonical) return canonical;
+
+  if (!parent) return null;
+  const base = parentOnDisk ? parent : canonicalLemmaPath(parent, paths);
+  return base ? `${base}#${anchor[2]}` : null;
 }
 
 /**

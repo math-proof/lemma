@@ -135,6 +135,27 @@ export function getMysqlPool() {
   return pool;
 }
 
+/** Read canonical destinations for generated lemma modules by exact key. */
+export async function fetchLemmaPathsFromMysql(modules) {
+  const p = getMysqlPool();
+  const paths = new Map();
+  if (!p || !modules.length) return paths;
+  const keys = [...new Set(modules)];
+  try {
+    for (let i = 0; i < keys.length; i += 500) {
+      const [rows] = await p.query(
+        "SELECT module, JSON_UNQUOTE(JSON_EXTRACT(meta, '$.path')) AS canonical_path " +
+        "FROM lemma WHERE module IN (?) AND JSON_TYPE(JSON_EXTRACT(meta, '$.path')) = 'STRING'",
+        [keys.slice(i, i + 500)]
+      );
+      for (const row of rows) paths.set(row.module, row.canonical_path);
+    }
+  } catch (error) {
+    console.error('Could not read generated lemma paths:', error.message);
+  }
+  return paths;
+}
+
 /** Result shapes: assoc, numeric, or both. */
 const MYSQLI_ASSOC = 1;
 const MYSQLI_NUM = 2;

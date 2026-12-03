@@ -58,20 +58,36 @@ function runLake(args) {
   };
 }
 
-function generate(rel, attrs, namesOnly = false) {
-  const args = ['env', 'lean', '--run', GENERATOR];
-  if (namesOnly) args.push('--names');
-  args.push(rel, ...attrs);
+function generate(rel, attrs) {
+  const args = ['env', 'lean', '--run', GENERATOR, rel, ...attrs];
   const { ok, stdout, stderr } = runLake(args);
   if (!ok) {
-    const label = namesOnly ? 'AttrDocstringGen --names' : 'AttrDocstringGen';
-    throw new Error(label + ' failed:\ncommand: lake ' + args.join(' ') +
+    throw new Error('AttrDocstringGen failed:\ncommand: lake ' + args.join(' ') +
       '\nstdout:\n' + stdout + '\nstderr:\n' + stderr);
   }
-  if (namesOnly) return stdout.split(LINE_BREAK).map(line => line.trim()).filter(Boolean);
   const doc = stdout.trim();
   if (!doc.startsWith('/--')) throw new Error('unexpected AttrDocstringGen output:\n' + doc);
   return doc;
+}
+
+function syncGeneratedPaths(names, sourceModule, canonicalPath) {
+  const targets = [...new Set(names)].filter(name =>
+    name !== sourceModule && name !== canonicalPath &&
+    !fs.existsSync(path.join(ROOT, 'Lemma', name.replaceAll('.', '/') + '.lean')));
+  if (!targets.length) return;
+  const sqlText = value => `CONVERT(X'${Buffer.from(value, 'utf8').toString('hex')}' USING utf8mb4)`;
+  const pathSql = sqlText(canonicalPath);
+  const rows = targets.map(name =>
+    `(${sqlText(name)}, '[]', '[]', '[]', '[]', '[]', JSON_OBJECT('error', JSON_ARRAY(), 'attributeGenerated', CAST('true' AS JSON), 'path', ${pathSql}), '[]')`);
+  const sql = 'INSERT INTO lemma (module, imports, open, set_option, preamble, lemma, meta, date) VALUES\n' +
+    rows.join(',\n') +
+    `\nON DUPLICATE KEY UPDATE meta = JSON_SET(IFNULL(meta, '{}'), '$.attributeGenerated', CAST('true' AS JSON), '$.path', ${pathSql});\n`;
+  const result = spawnSync('mysql', [
+    '--port=' + (process.env.MYSQL_PORT || '3306'), '--default-character-set=utf8mb4', '-D', 'axiom',
+  ], { cwd: ROOT, input: sql, encoding: 'utf8', windowsHide: true });
+  if (result.error) throw result.error;
+  if (result.status !== 0) throw new Error('Could not sync generated lemma paths: ' + result.stderr.trim());
+  console.log('synced ' + targets.length + ' generated lemma path(s) to MySQL');
 }
 
 function checkNames(module, names) {
@@ -111,7 +127,7 @@ function insertDocstring(content, index, doc) {
 }
 
 /**
- * `docstring.mjs` owns the attribute list; link targets are validated by
+ * `docstring.js` owns the attribute list; link targets are validated by
  * `scripts/lint.mjs` (`docstring-link-dangling`). Accept an existing target
  * that links this run's generated declaration, the source module, or an
  * attribute-generated name under the source module (how older docstrings link).
@@ -151,7 +167,10 @@ function updateDocstring(content, rel, options) {
   if (!build.ok) throw new Error('failed to build ' + module + ':\n' + build.stdout + '\n' + build.stderr);
 
   const doc = generate(rel, attrs);
-  const names = generate(rel, attrs, true);
+  const links = [...doc.matchAll(/^- \[([^\]]+)\]\(\?lemma=([^\r\n]+)\)$/gm)];
+  const canonicalPath = links.find(([, label]) => label === 'path')?.[2];
+  if (!canonicalPath) throw new Error('AttrDocstringGen returned no [path] link for ' + rel);
+  const names = links.map(([, , name]) => name);
   console.log('generated docstring for ' + rel + ':');
   for (const line of doc.split(LINE_BREAK)) {
     if (line.startsWith('- ')) console.log('  ' + line.trim());
@@ -163,6 +182,9 @@ function updateDocstring(content, rel, options) {
 
   const existing = ATTR_DOCSTRING.exec(content);
   const sourceModule = rel.replace(/^Lemma\//, '').slice(0, -5).replaceAll('/', '.');
+  if (!options.has('--check-only') && !options.has('--dry-run')) {
+    syncGeneratedPaths(names, sourceModule, canonicalPath);
+  }
   if (existing && sameDocstring(existing[0], doc, sourceModule) && !options.has('--refresh')) {
     console.log('docstring unchanged: ' + rel);
     return null;
@@ -218,8 +240,8 @@ async function main(args) {
           'positional arguments:\n  lean_file     path to a Lemma .lean file (e.g.\n' +
           '                Lemma/Tensor/Lt0SumMul/of/GtSum_0/Ge_0/Gt_0.lean)\n\n' +
           'options:\n  -h, --help    show this help message and exit\n' +
-          '  --dry-run     analyze and verify, but do not write the file\n' +
-          '  --check-only  verify changes, but do not write the file\n' +
+          '  --dry-run     analyze and verify without writing the file or database\n' +
+          '  --check-only  verify without writing the file or database\n' +
           '  --refresh     rewrite the docstring even if it already matches');
         return;
       }

@@ -49,10 +49,7 @@ import { handleRenameLemma } from './lean/renameLemma.mjs';
 import { handleRebuildFingerprint } from './lean/rebuildFingerprint.mjs';
 import { handleFingerprint } from './lean/fingerprintLookup.mjs';
 import { buildSearchPayload, leanGetWantsSearch } from './lean/buildSearchPayload.mjs';
-import {
-  resolveMissingModuleRedirect,
-  resolveUnderscoreModuleAlias,
-} from './lean/moduleResolve.mjs';
+import { resolveMissingModuleRedirect } from './lean/moduleResolve.mjs';
 import {
   establishHierarchyGraph,
   detectCycleTraceback,
@@ -705,21 +702,16 @@ async function renderLemmaPage(res, module, userSegment) {
   const abs = moduleToRepoLeanPath(module);
   const leanMissing = !abs || !fileExists(abs);
   if (leanMissing) {
+    const canonical = await resolveMissingModuleRedirect(module);
+    if (canonical) {
+      redirectToModule(res, userSegment, canonical);
+      return;
+    }
     /** A `Lemma/<module path>/` folder is the package browser. */
     const relPkgMod = stripDeclFolderPrefix(module);
     const pkgDir = moduleToLemmaPackageDir(relPkgMod);
     if (pkgDir && dirExists(pkgDir)) {
       renderPackageBrowserPage(res, relPkgMod, userSegment);
-      return;
-    }
-    const underscored = resolveUnderscoreModuleAlias(module);
-    if (underscored) {
-      redirectToModule(res, userSegment, underscored);
-      return;
-    }
-    const canonical = resolveMissingModuleRedirect(module);
-    if (canonical) {
-      redirectToModule(res, userSegment, canonical);
       return;
     }
     res.status(404).type('html').send(

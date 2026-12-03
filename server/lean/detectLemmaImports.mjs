@@ -5,8 +5,7 @@
  * - unqualified: chains not starting with a section (e.g. `SEq.of.SEqDataS.Eq` under `open Tensor`)
  *   → try `Lemma.<section>.<chain>` for each top-level `Lemma/` folder.
  */
-import { moduleToLeanPath, fileExists } from './modulePath.mjs';
-import { resolveMissingModuleRedirect } from './moduleResolve.mjs';
+import { canonicalLemmaPath, hasLemmaSource, lookupLemmaPaths } from './moduleResolve.mjs';
 
 /** Token tail used when scanning a name. */
 const TERM =
@@ -39,21 +38,6 @@ function buildSectionRegex(sections) {
 }
 
 /**
- * @param {string} dotted e.g. `List.GetRotate.eq.Get.of.Lt.GtLength`
- * @returns {string | null} canonical dotted module if `Lemma/<path>.lean` exists
- */
-function resolveModuleOnDisk(dotted) {
-  const p = moduleToLeanPath(dotted);
-  if (p && fileExists(p)) return dotted;
-  const canon = resolveMissingModuleRedirect(dotted);
-  if (canon) {
-    const p2 = moduleToLeanPath(canon);
-    if (p2 && fileExists(p2)) return canon;
-  }
-  return null;
-}
-
-/**
  * Skip adding an import when `Lemma.<section>.<lemmaName>` is already present.
  * @param {string[]} imports `Lemma.*` strings
  * @param {string} lemmaName first capture from the unqualified regex (dotted chain)
@@ -68,39 +52,60 @@ function importAlreadyCoversLemmaName(imports, lemmaName) {
  * @param {string} text imply + proof lines
  * @param {string[]} sections `listLemmaTopLevelDirs()`
  * @param {string[]} [existingImports] imports already present
- * @returns {{ imports: string[]; sectionsFound: string[] }} `Lemma.*` to merge, plus section roots
+ * @returns {Promise<{ imports: string[]; sectionsFound: string[] }>} `Lemma.*` to merge, plus section roots
  */
-export function detectLemmaImportsFromScanText(text, sections, existingImports = []) {
+export async function detectLemmaImportsFromScanText(text, sections, existingImports = [], lookupPaths = lookupLemmaPaths) {
   if (!text || !sections.length) return { imports: [], sectionsFound: [] };
   const existing = (existingImports ?? []).map(String);
   const sectionRe = buildSectionRegex(sections);
-  const re = new RegExp(`\\b(${sectionRe})((?:\\.${TERM})+)\\b`, 'gu');
+  const suffix = "(?:\\.[a-z_][\\w'!₀-₉]*)*";
+  const re = new RegExp(`\\b(${sectionRe})((?:\\.${TERM})+)(${suffix})\\b`, 'gu');
+  const qualified = [...text.matchAll(re)];
+  const stripSectionPrefix = new RegExp(`\\b(?<!@)(${sectionRe})\\.(?=${TERM})`, 'gu');
+  const forUnqual = text.replace(stripSectionPrefix, '');
+  const unqualRe = new RegExp(
+    `\\b(?!${sectionRe})(${TERM}(?:\\.${TERM})*)(${suffix})(?=\\b[^.]|$)`,
+    'gu'
+  );
+  const unqualified = [...forUnqual.matchAll(unqualRe)].filter(([, name, tail]) =>
+    tail !== '.symm' || name !== 'Eq'
+  );
+  const onDisk = new Map();
+  const missing = new Set();
+  const collect = (base, tail) => {
+    for (const module of tail ? [base + tail, base] : [base]) {
+      if (onDisk.has(module)) continue;
+      const exists = hasLemmaSource(module);
+      onDisk.set(module, exists);
+      if (!exists) missing.add(module);
+    }
+  };
+  for (const [, section, name, tail] of qualified) collect(section + name, tail);
+  for (const [, name, tail] of unqualified) {
+    for (const section of sections) collect(`${section}.${name}`, tail);
+  }
+  const paths = await lookupPaths([...missing]);
+  const resolve = (base, tail) => {
+    for (const module of tail ? [base + tail, base] : [base]) {
+      const resolved = onDisk.get(module) ? module : canonicalLemmaPath(module, paths);
+      if (resolved) return resolved;
+    }
+    return null;
+  };
   /** @type {Map<string, string>} */
   const byKey = new Map();
   /** @type {Set<string>} */
   const sectionsFound = new Set();
-  let m;
-  while ((m = re.exec(text)) !== null) {
-    const candidate = m[1] + m[2];
-    const resolved = resolveModuleOnDisk(candidate);
+  for (const [, section, name, tail] of qualified) {
+    const resolved = resolve(section + name, tail);
     if (resolved) {
       byKey.set(resolved, `Lemma.${resolved}`);
-      sectionsFound.add(m[1]);
+      sectionsFound.add(section);
     }
   }
   const importsSoFarFor = () => [...new Set([...existing, ...byKey.values()])];
 
-  const stripSectionPrefix = new RegExp(`\\b(?<!@)(${sectionRe})\\.(?=${TERM})`, 'gu');
-  const forUnqual = text.replace(stripSectionPrefix, '');
-  const unqualRe = new RegExp(
-    `\\b(?!${sectionRe})(${TERM}(?:\\.${TERM})*)((?:\\.[a-z_]+)*)(?=\\b[^.]|$)`,
-    'gu'
-  );
-  for (const um of forUnqual.matchAll(unqualRe)) {
-    const lemmaName = um[1];
-    const submodule = um[2] ?? '';
-    if (submodule === '.symm' && lemmaName === 'Eq') continue;
-
+  for (const [, lemmaName, tail] of unqualified) {
     const importsSoFar = importsSoFarFor();
     if (importAlreadyCoversLemmaName(importsSoFar, lemmaName)) continue;
 
@@ -108,7 +113,7 @@ export function detectLemmaImportsFromScanText(text, sections, existingImports =
     const exists = [];
     for (const section of sections) {
       const dotted = `${section}.${lemmaName}`;
-      const resolved = resolveModuleOnDisk(dotted);
+      const resolved = resolve(dotted, tail);
       if (resolved) {
         const lemmaImport = `Lemma.${resolved}`;
         exists.push({

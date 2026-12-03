@@ -96,6 +96,7 @@ function scan(modules, included) {
       if (!name || /["\\]/.test(name)) throw new Error('unexpected import name in ' + file + ': ' + name);
     }
     disk.set(module, { imports, date: dateMetadata(source) });
+    // Preserve legacy generated rows that predate the docstring ownership flag.
     for (const target of syntheticModules(module, source, file)) {
       if (!fs.existsSync(lemmaFile(target))) synthetic.add(target);
     }
@@ -133,21 +134,20 @@ function diagnostics(log, included) {
   return { plausible: [...plausible].sort(), failed, warnings: [...warnings].sort() };
 }
 
-function syncSql(disk, synthetic, issues) {
+function syncSql(disk, issues) {
   const rows = [];
   const empty = "'[]', '[]', '[]', '[]', '{\"error\":[]}'";
   for (const [module, data] of disk) {
     rows.push('  (' + [sqlString(module), sqlString(JSON.stringify(data.imports)), empty,
       sqlString(JSON.stringify(data.date))].join(', ') + ')');
   }
-  for (const module of synthetic) rows.push('  (' + sqlString(module) + ", '[]', " + empty + ", '[]')");
   const statements = [];
   if (rows.length) {
     statements.push('INSERT INTO lemma (module, imports, open, set_option, preamble, lemma, meta, date) VALUES\n' +
       rows.join(',\n') + '\nON DUPLICATE KEY UPDATE imports = VALUES(imports), date = VALUES(date);');
   }
   if (disk.size) {
-    statements.push("UPDATE lemma SET meta = JSON_SET(IFNULL(meta, '{}'), '$.error', CAST('[]' AS JSON)) WHERE module IN (" +
+    statements.push("UPDATE lemma SET meta = JSON_SET(JSON_REMOVE(IFNULL(meta, '{}'), '$.attributeGenerated', '$.path'), '$.error', CAST('[]' AS JSON)) WHERE module IN (" +
       list(disk.keys()) + ');');
   }
   for (const [files, type, info] of [
@@ -268,7 +268,7 @@ function run({ modules, limit, dryRun }) {
     console.log('log = ' + logFile);
     console.log('SQL = ' + sqlFile);
     console.log('total theorems  = ' + disk.size);
-    console.log('synthetic rows  = ' + synthetic.size);
+    console.log('synthetic paths protected from cleanup = ' + synthetic.size);
     console.log('setup batches   = ' + Math.max(1, Math.ceil(disk.size / limit)));
     console.log('total lines     = ' + lineCount);
     return;
@@ -331,7 +331,7 @@ function run({ modules, limit, dryRun }) {
     fs.writeFileSync(prefix + '.lean', '');
     console.log('modules:');
     const issues = diagnostics(leanLog, included);
-    const sql = syncSql(disk, synthetic, issues);
+    const sql = syncSql(disk, issues);
     fs.writeFileSync(sqlFile, sql);
     for (const [label, files] of [['plausible', issues.plausible], ['failed', issues.failed], ['warning', issues.warnings]]) {
       console.log(label + ':');
@@ -349,7 +349,7 @@ function run({ modules, limit, dryRun }) {
       return result.text;
     };
     const select = () => mysql(['--batch', '--skip-column-names', '--raw', '-D', 'axiom', '-e',
-      'SELECT module, imports FROM lemma']);
+      "SELECT module, imports, COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') FROM lemma"]);
     let snapshot = select();
     if (/Unknown database 'axiom'/.test(snapshot.text)) {
       console.log('CREATE DATABASE axiom;');
@@ -364,13 +364,16 @@ function run({ modules, limit, dryRun }) {
     }
     const oldImports = new Map();
     for (const line of check(snapshot).split(/\r?\n/)) {
-      const [module, imports] = line.split('\t');
+      const [module, imports, attributeGenerated] = line.split('\t');
       if (module && imports) oldImports.set(module, imports);
+      if (attributeGenerated === 'true' && !disk.has(module)) synthetic.add(module);
     }
     if (sql) process.stdout.write(check(mysql(['-D', 'axiom'], sql)));
     const keep = list([...disk.keys(), ...synthetic]);
     if (full && keep) {
-      process.stdout.write(check(mysql(['-D', 'axiom'], 'DELETE FROM lemma WHERE module NOT IN (' + keep + ');\n')));
+      // Also protect rows inserted by docstring after the snapshot above.
+      process.stdout.write(check(mysql(['-D', 'axiom'], 'DELETE FROM lemma WHERE module NOT IN (' + keep +
+        ") AND COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') <> 'true';\n")));
     } else if (!full) {
       console.log('-Modules set: skipping orphan delete');
     }

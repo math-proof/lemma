@@ -299,21 +299,20 @@ export async function assembleLeanSourceFromPostBody(body) {
     const proofScanRaw = expandCommaRwLines(lines).map((ln) => String(ln)).join('\n');
     const proofScan = proofScanRaw.trim() !== '' ? proofScanRaw : '';
     const chunk = [implyScan, proofScan].filter(Boolean).join('\n');
-    const { imports: addI, sectionsFound } = detectLemmaImportsFromScanText(chunk, sections, importsForDetect);
+    const { imports: addI, sectionsFound } = await detectLemmaImportsFromScanText(chunk, sections, importsForDetect);
     detectedImports.push(...addI);
     importsForDetect = [...new Set([...importsForDetect, ...addI])];
     for (const sec of sectionsFound) {
       if (sectionSet.has(sec)) detectedOpen.add(sec);
     }
   }
-  imports = [...imports, ...detectedImports];
-
   const openSectionListForFilter = [...detectedOpen];
 
   const lemmaCodeForImportFilter = buildLemmaCodeForImportFilter(lemmaArr);
   imports = filterImportsByLemmaCode(imports, lemmaCodeForImportFilter, openSectionListForFilter);
 
-  const uniqImports = [...new Set(imports)].sort();
+  // A generated name in the proof can resolve to an import with a different spelling.
+  const uniqImports = [...new Set([...imports, ...detectedImports])].sort();
   if (
     !uniqImports.some((i) => String(i).startsWith('Lemma.')) &&
     !uniqImports.includes('Initialize.Tactic.Attr.Basic')
