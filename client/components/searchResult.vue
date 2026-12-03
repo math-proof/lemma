@@ -189,6 +189,8 @@ function searchQuery(vm, offset, mode) {
 .page:not(.has-query) {
 	display: flex;
 	flex-direction: column;
+	/* No extra bottom gap: the beian footer docks to the very bottom of the page. */
+	padding-bottom: 0;
 }
 
 .page:not(.has-query) .search-header {

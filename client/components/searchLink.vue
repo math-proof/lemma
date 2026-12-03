@@ -22,22 +22,17 @@
 import Vue from "../js/vue.js";
 import { form_post } from "../js/http.js";
 import { clipboard } from "../js/clipboard.js";
+import { katex } from "../js/katex.js";
 
 console.log('import searchLink.vue');
 
-// KaTeX is a deferred classic script; retry briefly until it is available.
-function renderLatex(el, latex, attempt = 0) {
+function renderLatex(el, latex) {
 	if (!latex) {
 		el.textContent = '';
 		return;
 	}
-	if (typeof window.katex === 'undefined') {
-		if (attempt < 100)
-			setTimeout(() => renderLatex(el, latex, attempt + 1), 50);
-		return;
-	}
 	try {
-		window.katex.render(String(latex), el, {
+		katex.render(String(latex), el, {
 			displayMode: false,
 			throwOnError: false,
 			trust: true,

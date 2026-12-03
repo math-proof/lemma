@@ -58,7 +58,7 @@ import {
   detectCycleTraceback,
   buildHierarchyTraceback,
 } from './lean/hierarchyData.mjs';
-import { renderWebsiteIndex, handleWebsiteMd, handleArxivMarkdown, handleMdListing, homeLandingHtml, homeLangFromAccept } from './lean/website.mjs';
+import { handleArxivMarkdown, handleMdListing, homeLandingHtml, homeLangFromAccept } from './lean/markdown.mjs';
 import { handleMathlibRequest } from './lean/mathlibRequest.mjs';
 import { getRepoStatsCached } from './lean/lemmaRepoStats.mjs';
 import {
@@ -164,138 +164,8 @@ app.get('/favicon.ico', (_req, res) => {
   res.sendFile(path.join(REPO_ROOT, 'client', 'public', 'favicon.ico'));
 });
 
-// katex is installed from npm (node_modules/katex). Serve that package only —
-// not the rest of node_modules — and keep pages that still request the vendored
-// unpkg path (`/unpkg.com/katex@0.16.21/…` and `…/static/unpkg.com/katex@0.16.21/…`).
-const KATEX_PKG = path.join(REPO_ROOT, 'node_modules', 'katex');
-const katexFiles = express.static(KATEX_PKG, {
-  index: false,
-  fallthrough: false,
-  maxAge: STATIC_MAX_AGE,
-});
-app.use('/node_modules/katex', katexFiles);
-app.use('/lean/node_modules/katex', katexFiles);
-app.use((req, res, next) => {
-  const marker = '/unpkg.com/katex@0.16.21/';
-  const at = req.path.indexOf(marker);
-  if (at < 0) return next();
-  const rel = req.path.slice(at + marker.length);
-  if (!rel || rel.includes('..')) return res.status(400).end();
-  const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-  req.url = '/' + rel + q;
-  return katexFiles(req, res, next);
-});
-
-// qs, vue, lz-string, prismjs, highlight.js, marked: npm packages only.
-// Relative page URLs are requested under /lean/node_modules/… as well as /node_modules/….
-function mountNpmPkg(name, unpkgMarker) {
-  const pkgDir = path.join(REPO_ROOT, 'node_modules', name);
-  const files = express.static(pkgDir, {
-    index: false,
-    fallthrough: false,
-    maxAge: STATIC_MAX_AGE,
-  });
-  app.use('/node_modules/' + name, files);
-  app.use('/lean/node_modules/' + name, files);
-  app.use((req, res, next) => {
-    const at = req.path.indexOf(unpkgMarker);
-    if (at < 0) return next();
-    const rel = req.path.slice(at + unpkgMarker.length);
-    if (!rel || rel.includes('..')) return res.status(400).end();
-    const q = req.url.includes('?') ? req.url.slice(req.url.indexOf('?')) : '';
-    req.url = '/' + rel + q;
-    return files(req, res, next);
-  });
-}
-mountNpmPkg('qs', '/unpkg.com/qs@6.10.2/');
-mountNpmPkg('vue', '/unpkg.com/vue@3.5.13/');
-mountNpmPkg('lz-string', '/unpkg.com/lz-string@1.5.0/');
-mountNpmPkg('prismjs', '/unpkg.com/prismjs@1.30.0/');
-mountNpmPkg('highlight.js', '/unpkg.com/highlight.js/8.8.0/');
-mountNpmPkg('marked', '/unpkg.com/marked@2.1.3/');
-
-// CodeMirror 6 packages are served from node_modules/@codemirror/*, @lezer/*, and style-mod
-const CM6_SCOPES = ['@codemirror', '@lezer', '@marijn'];
-for (const scope of CM6_SCOPES) {
-  const pkgPath = path.join(REPO_ROOT, 'node_modules', scope);
-  const files = express.static(pkgPath, {
-    index: false,
-    fallthrough: false,
-    maxAge: STATIC_MAX_AGE,
-  });
-  app.use(`/node_modules/${scope}`, files);
-  app.use(`/lean/node_modules/${scope}`, files);
-}
-// style-mod is a flat package (no scope)
-for (const pkg of ['style-mod', 'crelt', 'w3c-keyname']) {
-  const pkgPath = path.join(REPO_ROOT, 'node_modules', pkg);
-  const files = express.static(pkgPath, {
-    index: false,
-    fallthrough: false,
-    maxAge: STATIC_MAX_AGE,
-  });
-  app.use(`/node_modules/${pkg}`, files);
-  app.use(`/lean/node_modules/${pkg}`, files);
-}
 
 app.get(['/py', '/py/'], (req, res) => res.redirect(302, `http://localhost:8080${req.originalUrl}`));
-
-/** Serve real CM6 / Lezer package ESM from node_modules (import map → /__cm__/*). */
-function resolveCmEsmEntrySync(pkg) {
-  if (!pkg || pkg.includes('..') || pkg.startsWith('/') || pkg.includes('\\')) return null;
-  // Scoped (@scope/name) or flat (name) only — matches server/views/codemirror-importmap.ejs
-  if (!/^(@[\w.-]+\/[\w.-]+|[\w.-]+)$/.test(pkg)) return null;
-  return path.join(REPO_ROOT, 'node_modules', pkg, 'package.json');
-}
-
-async function resolveCmEsmFile(pkg) {
-  const pkgJsonPath = resolveCmEsmEntrySync(pkg);
-  if (!pkgJsonPath) return null;
-  let pkgJson;
-  try {
-    pkgJson = JSON.parse(await fs.readFile(pkgJsonPath, 'utf8'));
-  } catch {
-    return null;
-  }
-  let entry = pkgJson.exports;
-  if (entry && typeof entry === 'object') {
-    if (entry['.']) entry = entry['.'];
-    if (typeof entry === 'object') entry = entry.import || entry.default || entry;
-    if (typeof entry === 'object') entry = entry.default || entry.import;
-  }
-  if (typeof entry !== 'string') entry = pkgJson.module || pkgJson.main;
-  if (typeof entry !== 'string') return null;
-  const pkgDir = path.dirname(pkgJsonPath);
-  const file = path.resolve(pkgDir, entry);
-  if (!file.startsWith(pkgDir + path.sep)) return null;
-  try {
-    await fs.access(file);
-  } catch {
-    return null;
-  }
-  return file;
-}
-
-app.get('/:userSegment/__cm__/*pkg', async (req, res) => {
-  try {
-    const pkg = Array.isArray(req.params.pkg) ? req.params.pkg.join('/') : req.params.pkg;
-    const file = await resolveCmEsmFile(pkg);
-    if (!file) {
-      res.status(404).type('text').send(`// unknown package: ${pkg}`);
-      return;
-    }
-    const src = await fs.readFile(file, 'utf8');
-    res.set('Content-Type', 'text/javascript; charset=utf-8');
-    res.set(
-      'Cache-Control',
-      process.env.NODE_ENV === 'production' ? 'public, max-age=3600' : 'no-store',
-    );
-    res.send(src);
-  } catch (e) {
-    console.error('[__cm__]', e);
-    res.status(500).type('text').send(`// error: ${e.message}`);
-  }
-});
 
 /** Lemma tree size for `website` home.md `<label id=count>` / `<label id=lines>`. */
 app.get('/:userSegment/api/repo-stats.json', ensureProjectUser, async (_req, res) => {
@@ -756,19 +626,24 @@ app.use('/:userSegment/vue', ensureProjectUser, express.static(path.join(REPO_RO
 }));
 app.use('/:userSegment/dist', ensureProjectUser, express.static(path.join(REPO_ROOT, 'dist'), {
   fallthrough: true,
-  maxAge: STATIC_MAX_AGE,
-  // Stable-named entry files (pages.js, assets/style.css) must revalidate, otherwise
-  // a fresh `npm run build:vue` is masked by the browser cache until a hard reload.
-  // Hashed chunks (chunks/*-<hash>.js) keep the long cache since their name changes per build.
+  // Content-hashed chunks can be cached forever; every stable-named entry
+  // (pages.js, katex.js, assets/style.css, emitted fonts) must revalidate,
+  // otherwise a fresh `npm run build:vue` is masked by the browser cache.
   setHeaders(res, filePath) {
-    if (/[\\/]pages\.js$/.test(filePath) || /[\\/]assets[\\/][^\\/]+\.css$/.test(filePath)) {
+    if (/[\\/]chunks[\\/]/.test(filePath)) {
+      res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    } else {
       res.setHeader('Cache-Control', 'no-cache');
     }
   },
 }));
 app.use('/:userSegment/js', ensureProjectUser, express.static(path.join(REPO_ROOT, 'client', 'js'), {
   fallthrough: true,
-  maxAge: STATIC_MAX_AGE,
+  // Hand-written modules have stable names (std.js, utility.js, …); always
+  // revalidate so edits take effect without cache-busting query strings.
+  setHeaders(res) {
+    res.setHeader('Cache-Control', 'no-cache');
+  },
 }));
 
 // Stylesheets (`css/*.css`) now live in `client/assets/`; still served under `/:userSegment/css`.
@@ -1019,20 +894,6 @@ function declQueryParam(folder) {
   return folder === 'Theorem' ? 'theorem' : 'lemma';
 }
 
-/** No trailing-slash redirect: some proxies strip `/` and would loop with `→ /:userSegment/website/`. */
-app.get(['/:userSegment/website', '/:userSegment/website/'], ensureProjectUser, renderWebsiteIndex);
-app.use('/:userSegment/website/md', ensureProjectUser, (req, res) => {
-  if (req.method !== 'GET') {
-    res.status(405).type('text/plain').send('Method not allowed');
-    return;
-  }
-  handleWebsiteMd(req, res).catch((e) => {
-    console.error('[website md]', e);
-    res.status(500).type('html').send(
-      `<!DOCTYPE html><meta charset="utf-8"><title>Error</title><p>${escapeHtml(String(e?.message || e))}</p>`
-    );
-  });
-});
 app.use('/:userSegment/md', ensureProjectUser, (req, res, next) => {
   handleArxivMarkdown(req, res, next).catch((e) => {
     console.error('[arxiv md]', e);

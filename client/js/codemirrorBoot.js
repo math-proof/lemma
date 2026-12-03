@@ -7,6 +7,7 @@ import { defaultKeymap, history, historyKeymap, indentMore } from "@codemirror/c
 import { bracketMatching, foldGutter, indentOnInput, StreamLanguage, HighlightStyle, syntaxHighlighting, defaultHighlightStyle } from "@codemirror/language";
 import { tags as t } from "@lezer/highlight";
 import { autocompletion, completionKeymap, startCompletion } from "@codemirror/autocomplete";
+import katex from "katex";
 import {
   search,
   highlightSelectionMatches,
@@ -115,7 +116,7 @@ class GuillemetKatexWidget extends WidgetType {
     const wrap = document.createElement("span");
     wrap.className = "cm-guillemet-katex";
     wrap.title = "«" + this.inner + "»";
-    const katexApi = typeof katex !== "undefined" ? katex : (typeof window !== "undefined" ? window.katex : null);
+    const katexApi = katex;
     if (!katexApi) {
       wrap.textContent = "«" + this.inner + "»";
       return wrap;

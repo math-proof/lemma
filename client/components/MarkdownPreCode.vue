@@ -7,6 +7,7 @@
 <script setup>
 import Vue from "../js/vue.js"
 import { clipboard } from "../js/clipboard.js";
+import Prism from "../js/prism-lean.js";
 // console.log('import MarkdownPreCode.vue');
 
 const props = defineProps({

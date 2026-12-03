@@ -414,9 +414,6 @@ where
                     }
                     window.close();
                     break;
-                case 'lean4web':
-                    this.click_lean4web();
-                    break;
                 }
             }
         }
@@ -559,22 +556,12 @@ order by depth desc`);
             return [await this.fetch_prequisite(topology, axiom), ...this.fetch_dependency(topology)];
         },
 
-		async click_lean4web(event) {
-            var code = await this.lean();
-            var codez = LZString.compressToEncodedURIComponent(code);
-            codez = codez.replace(/-/g, '/');
-            window.open(
-                `https://live.lean-lang.org/#project=mathlib-stable&codez=${codez}`,
-                '_blank'
-            );
-		},
-
         apply_location_hash(tries = 0) {
             var raw = location.hash;
             if (!raw)
                 return false;
             var hash = raw.slice(1).decodeURI();
-            if (hash === "window.close" || hash === "lean4web")
+            if (hash === "window.close")
                 return false;
 
             // Formula anchor from search results: #<lemmaIndex>:<section>:<latexId>

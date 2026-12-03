@@ -2115,23 +2115,6 @@ if (typeof window !== 'undefined') {
 	window.addEventListener('error', e => window.__errLog.push('ERROR: ' + e.message + ' @ ' + e.filename + ':' + e.lineno + ':' + e.colno));
 }
 
-/** Cached import-map lookup for bare module specifiers (used by SFC loader's getFile). */
-var _importMap = null;
-function resolveModuleUrl(url) {
-	if (!/^(https?:|\/|\.\/|\.\.\/|data:)/.test(url)) {
-		if (!_importMap) {
-			var el = document.querySelector('script[type="importmap"]');
-			try { _importMap = el ? (JSON.parse(el.textContent).imports || {}) : {}; }
-			catch (e) { _importMap = {}; }
-		}
-		if (url in _importMap) return _importMap[url];
-		for (var scope in _importMap) {
-			if (url.startsWith(scope + '/')) return _importMap[scope] + url.slice(scope.length);
-		}
-	}
-	return url;
-}
-
 /**
  * @param {string} component  SFC base name under client/components/
  * @param {Record<string, unknown>} data  Root $data passed as props to the child; each own key is bound with onUpdate:key

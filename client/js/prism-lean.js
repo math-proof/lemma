@@ -1,3 +1,8 @@
+// Lean grammar for Prism, conventionally imported (no global Prism needed).
+// ES module so vite bundles prismjs into the client build.
+import "prismjs/themes/prism.css";
+import Prism from "prismjs";
+
 Prism.languages.lean = Prism.languages.extend('clike', {
 	'class-name': [
 		Prism.languages.clike['class-name'],
@@ -170,3 +175,5 @@ if (Prism.languages.markup) {
 }
 
 Prism.languages.lean4 = Prism.languages.lean;
+
+export default Prism;

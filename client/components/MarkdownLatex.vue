@@ -5,6 +5,7 @@
 
 <script setup>
 import Vue from "../js/vue.js"
+import { katex, renderMathInElement } from "../js/katex.js";
 // console.log('import MarkdownLatex.vue');
 const latex = {
 	// usage:

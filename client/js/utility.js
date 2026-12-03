@@ -3,6 +3,10 @@
  * live in `py.js`; DOM/HTTP/Vue helpers live in `std.js`. Load order: py.js then std.js.
  */
 
+// Bundled KaTeX entry (dist/vue/katex.js) — this file is served raw, so the
+// import path is a built URL, not a bare npm specifier.
+import { katex, renderMathInElement } from "../dist/vue/katex.js?v=2";
+
 /** First path segment (e.g. `lean` for `/lean` or `/lean/`). Used in `/${user}/?lemma=…` links. */
 function axiom_user() {
   if (typeof location === 'undefined' || !location.pathname) return '';
