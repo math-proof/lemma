@@ -176,6 +176,16 @@ export function classNameOfType(node) {
 }
 
 /**
+ * Outermost constructor of a type. `pathToken` is the key the parser emits in
+ * `toJSON`, so `¬a ≍ b` ⇒ `Not`, `Fin n → α` ⇒ `Function`, `Nat.Prime` ⇒ `Prime`
+ * need no kind → name table and no DAG round-trip.
+ */
+function fingerprintHead(node) {
+  const token = typeof node?.pathToken === "string" ? node.pathToken : "";
+  return token && /^\p{L}[\p{L}\p{N}_']*$/u.test(token) ? tokenClassName(token) : "";
+}
+
+/**
  * Leading constructor token of a type, used to test namespace membership:
  * `List EventuallyLayer` ⇒ `List`, `Lean.Expr` ⇒ `Expr`, `Fin n` ⇒ `Fin`.
  * (`structToken` would concatenate an applied type to `ListEventuallyLayer`.)
@@ -192,10 +202,7 @@ function headClassOf(node) {
   if (kind === "LeanStatements" || kind.startsWith("LeanArgs")) {
     return headClassOf(firstMeaningful(n.args));
   }
-  // The arrow type constructor is `Function`, so an arrow-typed binder
-  // (`v : Fin n → α`) belongs to `namespace Function`.
-  if (kind === "Lean_rightarrow") return "Function";
-  return "";
+  return fingerprintHead(n);
 }
 
 function binderNameCount(node) {
