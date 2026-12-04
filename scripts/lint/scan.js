@@ -11,10 +11,11 @@
  * newlines are kept, so line numbers and columns are unchanged.
  * @param {string} source
  */
-export function blankLeanComments(source) {
+export function blankLeanComments(source, docstrings) {
     const s = String(source ?? '');
     let out = '';
     let depth = 0;
+    let docStart = -1;
     let inString = false;
     for (let i = 0; i < s.length; i++) {
         const c = s[i];
@@ -22,7 +23,14 @@ export function blankLeanComments(source) {
         const blank = (ch) => (ch === '\n' ? '\n' : ' ');
         if (depth > 0) {
             if (c === '/' && d === '-') { depth++; out += '  '; i++; continue; }
-            if (c === '-' && d === '/') { depth--; out += '  '; i++; continue; }
+            if (c === '-' && d === '/') {
+                depth--;
+                if (depth === 0 && docStart !== -1) {
+                    docstrings.push({ start: docStart, end: i });
+                    docStart = -1;
+                }
+                out += '  '; i++; continue;
+            }
             out += blank(c);
             continue;
         }
@@ -32,7 +40,10 @@ export function blankLeanComments(source) {
             out += blank(c);
             continue;
         }
-        if (c === '/' && d === '-') { depth = 1; out += '  '; i++; continue; }
+        if (c === '/' && d === '-') {
+            if (docstrings && /[-!]/.test(s[i + 2] ?? '')) docStart = i + 3;
+            depth = 1; out += '  '; i++; continue;
+        }
         if (c === '-' && d === '-') {
             while (i < s.length && s[i] !== '\n') { out += ' '; i++; }
             if (i < s.length) out += '\n';
@@ -51,6 +62,25 @@ const IDENT_CHAR = /[\p{L}\p{N}_'!?.₀-₉ₐ-ₜ]/u;
 
 /** identifier-ish character (Lean names: letters, digits, `_`, `'`, `!`, `?`, subscripts) */
 export const isIdentChar = (ch) => ch != null && IDENT_CHAR.test(ch);
+
+/** Find the first proposition after an expression has ended the proposition run. */
+export function splitGivenProposition(binders, classify) {
+    let seenProposition = false;
+    let endedPropositionRun = false;
+    for (const binder of binders) {
+        const kind = classify(binder);
+        if (kind === 'prop') {
+            if (endedPropositionRun) return binder;
+            seenProposition = true;
+        } else if (kind === 'expr' && seenProposition) {
+            endedPropositionRun = true;
+        }
+    }
+    return null;
+}
+
+export const givenPropositionRunMessage =
+    'keep propositions under `-- given` in a single consecutive run';
 
 /**
  * Prepared view of a Lean file.
@@ -182,7 +212,7 @@ export function countWord(text, name) {
     }
 }
 
-const DECL_RE = /^((?:@\[[^\]]*\]\s*)?)((?:(?:private|protected|noncomputable|unsafe|partial|nonrec)\s+)*)(lemma|theorem|def|abbrev|instance|example|structure|class|inductive|opaque|axiom)\b\s*([^\s:({[⦃]*)/;
+const DECL_RE = /^((?:@\[[^\]]*\]\s*)?)((?:(?:private|public|protected|noncomputable|unsafe|partial|nonrec)\s+)*)(lemma|theorem|def|abbrev|instance|example|structure|class|inductive|opaque|axiom)\b\s*([^\s:({[⦃]*)/;
 const MARKER_RE = /^\s*--\s*(given|imply|proof)\s*$/;
 
 /**
@@ -198,10 +228,15 @@ export function findDecls(P) {
         let attrs = m[1] ? m[1].trim() : '';
         let attrLine = m[1] ? i : -1;
         if (!attrs) {
-            // `@[…]` on the line(s) above
+            // `@[…]` on the line(s) above; a list may span multiple lines.
             let k = i - 1;
-            while (k >= 0 && /^\s*$/.test(code[k]) && !/^@\[/.test(raw[k])) k--;
-            if (k >= 0 && /^@\[[^\]]*\]\s*$/.test(code[k])) { attrs = code[k].trim(); attrLine = k; }
+            while (k >= 0 && (/^\s*$/.test(code[k]) || /^\s+/.test(code[k])) && !/^\s*@\[/.test(code[k])) k--;
+            if (k >= 0 && /^\s*@\[/.test(code[k])) {
+                let text = code[k].trim();
+                let line = k;
+                while (!/\]\s*$/.test(text) && line + 1 < i) text += ' ' + code[++line].trim();
+                if (/\]\s*$/.test(text)) { attrs = text; attrLine = k; }
+            }
         }
         let end = i + 1;
         while (end < code.length && !/^\S/.test(code[end])) end++;

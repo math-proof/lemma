@@ -33,7 +33,6 @@ private lemma main
   ·
     exact Or.inr (Or.inr (Ge0MulDataS.of.Ge0Mul h_le))
 
-
 @[path]
 private lemma left
   {A B C : Tensor ℝ* [n]}
@@ -46,9 +45,9 @@ private lemma left
 -- proof
   rw [Tensor.Dot.comm]
   conv_rhs => rw [Tensor.Dot.comm]
-  rw [Mul.comm] at h_or
+  rw [mul_comm] at h_or
   apply main h_xinfty h_or h
 
 
 -- created on 2026-07-29
--- updated on 2026-09-05
+-- updated on 2026-12-04

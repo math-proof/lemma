@@ -26,9 +26,10 @@ private lemma main
     else
       have h_n : n > 1 := by omega
       by_contra h_d
-      rw [Mul.comm] at h
+      rw [mul_comm] at h
       have := GtMul.of.Gt_0.Gt_1 (by omega) h_n (a := s[d])
       omega
 
 
 -- created on 2026-01-13
+-- updated on 2026-12-04

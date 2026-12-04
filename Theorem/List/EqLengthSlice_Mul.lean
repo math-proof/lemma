@@ -1,12 +1,9 @@
 module
-
 public import Lemma.Int.EqToNat
 public import Theorem.Nat.CoeMul.eq.MulCoeS
 public import Theorem.Nat.EqAdd_Mul_DivSub1Sign_2
 public import Lemma.Rat.EqToNatCeilDivSubMul.of.Lt
-
 public section
-
 open Int Nat Rat
 
 
@@ -34,10 +31,8 @@ public theorem List.EqLengthSlice_Mul.comm
 -- imply
   (⟨i, n * m, n⟩ : Slice).length (n * m) = m := by
 -- proof
-  have := EqLengthSlice_Mul i m
-  rw [Mul.comm m n] at this
-  rw [Mul.comm] at this
-  exact this
+  simpa only [mul_comm] using EqLengthSlice_Mul i m
 
 
 -- created on 2025-11-14
+-- updated on 2026-12-04

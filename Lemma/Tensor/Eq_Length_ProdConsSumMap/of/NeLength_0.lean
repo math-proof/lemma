@@ -24,7 +24,7 @@ private lemma main
     congr
   simp [h_Eq_Fun]
   simp [head_dimension]
-  rw [Mul.comm (b := s.length)]
+  rw [mul_comm (b := s.length)]
   rw [MulMul.eq.Mul_Mul]
   have h_tail_dimension : tail_dimension = shape.tail := by
     simp [tail_dimension]
@@ -36,4 +36,4 @@ private lemma main
 
 
 -- created on 2024-07-01
--- updated on 2026-10-26
+-- updated on 2026-12-04

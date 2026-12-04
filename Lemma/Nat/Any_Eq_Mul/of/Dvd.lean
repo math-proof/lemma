@@ -1,5 +1,5 @@
 import Instance.Data.Int.Integers
-import Lemma.Nat.Mul
+import Initialize.Tactic.Attr.Basic
 open Nat
 
 
@@ -10,10 +10,9 @@ private lemma main
 -- given
   (h : d ∣ x) :
 -- imply
-  ∃ k, x = d * k := by
+  ∃ k, x = d * k :=
 -- proof
-  exact h
-
+  h
 
 @[path]
 private lemma left
@@ -25,8 +24,9 @@ private lemma left
   ∃ k, x = k * d := by
 -- proof
   let ⟨k, h_eq⟩ := h
-  rw [Mul.comm] at h_eq
+  rw [mul_comm] at h_eq
   use k
 
 
 -- created on 2025-07-08
+-- updated on 2026-12-04

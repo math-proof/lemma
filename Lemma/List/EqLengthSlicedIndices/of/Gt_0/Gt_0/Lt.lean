@@ -1,6 +1,5 @@
 import Lemma.List.LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt
 import Lemma.Rat.EqToNatCeilDivSubMul.of.Lt
-import Def.Data.List.Slice
 open List Rat Nat
 
 
@@ -16,7 +15,6 @@ private lemma main
   simp [LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt]
   rwa [EqToNatCeilDivSubMul.of.Lt]
 
-
 @[path]
 private lemma Comm
 -- given
@@ -27,8 +25,9 @@ private lemma Comm
   (Nat.sliced_indices (n := d * n) (start := j) (stop := d * n) (by nlinarith) (by simp) h_step).length = n := by
 -- proof
   simp [LengthSlicedIndices.eq.ToNatCeilDivSub.of.Gt_0.Le.Lt]
-  rw [Mul.comm]
+  rw [mul_comm]
   rwa [EqToNatCeilDivSubMul.of.Lt]
 
 
 -- created on 2025-11-09
+-- updated on 2026-12-04

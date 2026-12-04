@@ -1,6 +1,5 @@
 import Lemma.List.DropPermute__Neg.eq.Cons_TakeDrop.of.Add.eq.SubLength_1
 import Lemma.List.EqAppendTake__ListGet.of.EqLength_Add_1
-import Lemma.Nat.Mul
 open List Nat
 
 
@@ -16,8 +15,8 @@ private lemma main
 -- proof
   rw [← EqAppendTake__ListGet.of.EqLength_Add_1 (s := s.drop i) (n := d) (by simp; omega)]
   rw [DropPermute__Neg.eq.Cons_TakeDrop.of.Add.eq.SubLength_1 h]
-  simp
-  rw [Mul.comm]
+  simpa [mul_comm] using rfl
 
 
 -- created on 2025-10-28
+-- updated on 2026-12-04

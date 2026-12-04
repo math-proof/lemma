@@ -1,6 +1,5 @@
 import Lemma.Rat.DivDiv.eq.Div_Mul
-import Lemma.Nat.Mul
-open Rat Nat
+open Rat
 
 
 private lemma inv'
@@ -13,7 +12,6 @@ private lemma inv'
 -- proof
   rw [Div_Mul.eq.DivDiv]
   simp [h]
-
 
 @[path]
 private lemma main
@@ -32,7 +30,7 @@ private lemma main
   match comm with
   | true =>
     simp
-    rw [Mul.comm]
+    rw [mul_comm]
     apply inv' h
   | false =>
     simp
@@ -40,4 +38,4 @@ private lemma main
 
 
 -- created on 2024-07-01
--- updated on 2025-04-07
+-- updated on 2026-12-04

@@ -1,8 +1,12 @@
 import Lemma.List.TakeDrop.eq.Cons_TakeDrop.of.GtLength
-import Lemma.Nat.Mul
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=List.ProdTakeDrop.eq.MulProdTakeDrop.of.GtLength)
+- [comm](?lemma=List.MulProdTakeDrop.eq.ProdTakeDrop.of.GtLength)
+-/
 @[path, comm]
 private lemma main
   [One α] [CommMagma α]
@@ -12,8 +16,8 @@ private lemma main
 -- imply
   ((s.drop i).take (d + 1)).prod = ((s.drop (i + 1)).take d).prod * s[i] := by
 -- proof
-  simp [TakeDrop.eq.Cons_TakeDrop.of.GtLength h]
-  rw [Mul.comm]
+  simp [TakeDrop.eq.Cons_TakeDrop.of.GtLength h, mul_comm]
 
 
 -- created on 2025-10-24
+-- updated on 2026-12-04

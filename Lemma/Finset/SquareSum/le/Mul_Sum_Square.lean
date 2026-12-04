@@ -13,8 +13,8 @@ private lemma cauchy_schwarz
 -- proof
   have := SquareSum_Mul.le.MulSumS_Square (s := s) (a := x) (b := fun i => 1)
   norm_num at this
-  rwa [Mul.comm] at this
+  rwa [mul_comm] at this
 
 
 -- created on 2025-06-06
--- updated on 2026-09-06
+-- updated on 2026-12-04

@@ -256,7 +256,7 @@ private lemma main
                   simp [AddMulS.eq.MulAdd]
                   rw [EqMod.of.Lt h_r']
                 ·
-                  rw [Mul.comm (b := s[i + d])]
+                  rw [mul_comm (b := s[i + d])]
                   apply AddMul.lt.Mul.of.Lt.Lt h_rₐ h_qₐ
               ·
                 rw [MulProdS.eq.ProdAppend]
@@ -290,4 +290,4 @@ private lemma main
 
 
 -- created on 2025-10-26
--- updated on 2026-10-26
+-- updated on 2026-12-04

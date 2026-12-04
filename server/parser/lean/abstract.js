@@ -65,7 +65,14 @@ export class LeanArgs extends Lean {
     }
 
     get func() {
-        return this.constructor.name.replace(/^Lean_?/, '');
+        const name = this.constructor.name;
+        const raw = name.replace(/^Lean_?/, '');
+        // `LeanXxx` CamelCase classes (e.g. `LeanDef`, `LeanTheorem`) derive a
+        // lowercase keyword (`def`, `theorem`). `Lean_xxx` underscore classes are
+        // already lowercase after the strip, so they are untouched. Multi-word
+        // keywords whose class name is not a simple capitalization (e.g.
+        // `macro_rules` → `LeanMacroRules`) override `func` explicitly.
+        return /^Lean[A-Z]/.test(name) ? raw.charAt(0).toLowerCase() + raw.slice(1) : raw;
     }
 
     get command() {

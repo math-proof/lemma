@@ -2,10 +2,14 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.AddAdd.eq.Add_Add
 open Nat
-public section
 
 
-@[path]
+/--
+attribute generated:
+- [path](?lemma=Nat.AddAdd)
+- [comm](?lemma=Nat.AddAdd.comm)
+-/
+@[path, comm]
 private lemma main
   [AddCommSemigroup α]
 -- given
@@ -16,9 +20,8 @@ private lemma main
   repeat rw [Add.comm (b := c)]
   rw [← AddAdd.eq.Add_Add]
 
-
-@[comm]
-public theorem Nat.AddAdd.rotate
+@[path, comm]
+private lemma rotate
   [AddCommSemigroup α]
 -- given
   (a b c : α) :
@@ -28,9 +31,8 @@ public theorem Nat.AddAdd.rotate
   rw [AddAdd.eq.Add_Add]
   rw [Add.comm]
 
-
-@[comm]
-public theorem Nat.AddAdd.swap
+@[path, comm]
+private lemma swap
   [AddCommSemigroup α]
 -- given
   (a b c : α) :
@@ -41,4 +43,4 @@ public theorem Nat.AddAdd.swap
 
 
 -- created on 2025-06-06
--- updated on 2026-11-29
+-- updated on 2026-12-04

@@ -1,8 +1,6 @@
 module
 public import Lemma.List.DropTake.eq.ListGet.of.GtLength
 open List
-public section
-
 
 @[path]
 private lemma main

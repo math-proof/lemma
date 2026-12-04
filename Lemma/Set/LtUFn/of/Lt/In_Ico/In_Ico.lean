@@ -35,8 +35,8 @@ private lemma main
   rw [SubMulS.eq.Mul_Sub]
   rw [SubCubeS.eq.MulSub__AddSquareS]
   rw [Mul_Mul.eq.MulMul]
-  rw [Mul.comm]
-  rw [Mul.comm (a := 4)]
+  rw [mul_comm]
+  rw [mul_comm (a := 4)]
   rw [MulMul.eq.Mul_Mul]
   rw [SubMulS.eq.Mul_Sub]
   apply Gt0Mul.of.Lt_0.Gt_0
@@ -51,3 +51,4 @@ private lemma main
 
 
 -- created on 2025-03-24
+-- updated on 2026-12-04

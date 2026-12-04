@@ -92,8 +92,9 @@ open MeasureTheory
 $z_0$, computed via the formula
 $\frac{1}{(k-1)!} \lim_{z \to z_0} \frac{d^{k-1}}{dz^{k-1}}\bigl[(z - z_0)^k f(z)\bigr]$
 for the meromorphic order $k$, and $0$ if $f$ is not meromorphic at $z_0$. -/
-noncomputable def residue (f : ℂ → ℂ) (z₀ : ℂ) : ℂ :=
-  if h : MeromorphicAt f z₀ then
+noncomputable def residue (f : ℂ → ℂ) (z₀ : ℂ) : ℂ := by
+  classical
+  exact if h : MeromorphicAt f z₀ then
     if h.choose = 0 then 0
     else iteratedDeriv (h.choose - 1) (fun z => (z - z₀) ^ h.choose • f z) z₀ /
       ((h.choose - 1).factorial : ℂ)

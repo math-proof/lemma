@@ -1,4 +1,6 @@
-import Lemma.Nat.EqAddMulDiv
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Nat.EqAddMulDiv
 open Nat
 
 
@@ -30,4 +32,4 @@ private lemma main
 
 
 -- created on 2025-05-29
--- updated on 2026-11-21
+-- updated on 2026-12-04

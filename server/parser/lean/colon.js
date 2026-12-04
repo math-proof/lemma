@@ -102,7 +102,7 @@ export class LeanColon extends LeanBinary {
             // `have h : Tendsto (f)\n      atTop (𝓝 0) := …` — a deeper line continues a complete type;
             // without this the line escapes to the enclosing statements and `:=` binds outside the `have`.
             if (
-                this.parent instanceof L.Lean_let && indent > this.indent && next !== ':' &&
+                this.parent instanceof L.LeanLet && indent > this.indent && next !== ':' &&
                 (caret instanceof L.LeanArgsSpaceSeparated || caret instanceof L.LeanToken ||
                     caret instanceof L.LeanProperty || caret instanceof L.LeanParenthesis)
             ) {

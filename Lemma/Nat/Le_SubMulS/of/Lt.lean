@@ -1,7 +1,6 @@
-import Lemma.Nat.AddMul.le.Mul
+import Lemma.Nat.AddMul.le.Mul.of.Lt
 import Lemma.Nat.Le_Sub.of.LeAdd
-import Lemma.Nat.Add
-import Lemma.Nat.Mul
+import Theorem.Nat.Add
 open Nat
 
 
@@ -18,7 +17,6 @@ private lemma left
   apply Le_Sub.of.LeAdd
   rwa [Add.comm]
 
-
 @[path]
 private lemma main
   {n : ℕ}
@@ -28,9 +26,10 @@ private lemma main
 -- imply
   m ≤ n * m - i * m := by
 -- proof
-  rw [Mul.comm]
-  rw [Mul.comm (a := i)]
+  rw [mul_comm]
+  rw [mul_comm (a := i)]
   apply left h
 
 
 -- created on 2025-05-31
+-- updated on 2026-12-04

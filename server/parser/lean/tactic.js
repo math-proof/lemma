@@ -1,5 +1,5 @@
 /**
- * Syntax and tactics: `LeanSyntax`, `LeanTactic`, and the wrappers that
+ * Syntax and tactics: `LeanTacticSyntax`, `LeanTactic`, and the wrappers that
  * follow them through `LeanAttribute` (`by`, `from`, `calc`, `at`, `<;>`,
  * tactic blocks, `with`, attributes).
  *
@@ -13,7 +13,7 @@ import { Lean } from './base.js';
 
 const L = Lean.classes;
 
-export class LeanSyntax extends LeanArgs {
+export class LeanTacticSyntax extends LeanArgs {
     static { this.register(); }
 
     get arg() {
@@ -87,7 +87,7 @@ export class LeanSyntax extends LeanArgs {
     }
 }
 
-export class LeanTactic extends LeanSyntax {
+export class LeanTactic extends LeanTacticSyntax {
     static { this.register(); }
 
     constructor(name, arg, indent, level) {
@@ -98,8 +98,8 @@ export class LeanTactic extends LeanSyntax {
 
     static continueSequentialTacticCombinator(node, indent) {
         for (let p = node.parent, c = node; p; c = p, p = p.parent) {
-            if (p instanceof L.Lean_def || p instanceof L.LeanModule) return null;
-            if (!(p instanceof LeanTactic || p instanceof L.Lean_let)) continue;
+            if (p instanceof L.LeanDef || p instanceof L.LeanModule) return null;
+            if (!(p instanceof LeanTactic || p instanceof L.LeanLet)) continue;
             if (p.indent > indent) continue;
             if (c !== p.args[p.args.length - 1]) return null;
             const caret = new L.LeanCaret(indent, c.level);
@@ -118,7 +118,7 @@ export class LeanTactic extends LeanSyntax {
      */
     static continueAt(node, indent, newline_count) {
         for (let p = node.parent, c = node; p; c = p, p = p.parent) {
-            if (p instanceof L.Lean_def || p instanceof L.LeanModule) return null;
+            if (p instanceof L.LeanDef || p instanceof L.LeanModule) return null;
             if (!(p instanceof LeanTactic)) continue;
             if (p.indent >= indent) continue;
             if (c !== p.args[p.args.length - 1]) return null;
@@ -662,7 +662,7 @@ export class LeanTactic extends LeanSyntax {
                     return statements;
                 }
             } else if (
-                (block instanceof LeanTactic || block instanceof L.Lean_have || block instanceof L.Lean_let) &&
+                (block instanceof LeanTactic || block instanceof L.LeanHave || block instanceof L.LeanLet) &&
                 block.indent >= this.indent
             ) {
                 const self = this.clone();
@@ -1989,7 +1989,7 @@ export class LeanAttribute extends LeanUnary {
         // `@[expose] public section`, `@[reducible] def`, …). Build the declaration
         // node and swap it in for the attribute, stashing the attribute on the
         // declaration so it round-trips. Every declaration constructor accepts the
-        // `(accessibility, caret, indent, level)` form (see `Lean_def` / `Lean_section`
+        // `(accessibility, caret, indent, level)` form (see `LeanDef` / `Lean_section`
         // / `LeanCommand`), with `accessibility = null` for the no-modifier case.
         const Ctor = L[$new];
         if (!Ctor) throw new Error(`push_accessibility: unknown declaration ${$new} for ${this.constructor.name}`);

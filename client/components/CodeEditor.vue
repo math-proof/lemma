@@ -16,7 +16,7 @@ import { EditorState, Compartment } from "@codemirror/state";
 import {
   EditorView, lineNumbers, keymap, drawSelection, highlightSpecialChars,
 } from "@codemirror/view";
-import { defaultKeymap, history, historyKeymap, indentWithTab } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap, indentWithTab, deleteLine } from "@codemirror/commands";
 import {
   bracketMatching, indentOnInput, StreamLanguage,
   syntaxHighlighting, HighlightStyle, defaultHighlightStyle,
@@ -204,7 +204,13 @@ const self = new Vue({
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
       vscodeTheme,
       EditorState.allowMultipleSelections.of(true),
-      keymap.of([...defaultKeymap, ...historyKeymap, ...searchKeymap, indentWithTab]),
+      keymap.of([
+        // Ctrl+D (Mod-d) deletes the line at the caret. Listed before
+        // searchKeymap so it takes precedence over the default Mod-d
+        // "select next occurrence" binding (VSCode uses Ctrl+Shift+K for this).
+        { key: "Mod-d", run: deleteLine },
+        ...defaultKeymap, ...historyKeymap, ...searchKeymap, indentWithTab,
+      ]),
       EditorView.updateListener.of((update) => {
         if (update.docChanged && !this._syncing) {
           emit('input', update.state.doc.toString());

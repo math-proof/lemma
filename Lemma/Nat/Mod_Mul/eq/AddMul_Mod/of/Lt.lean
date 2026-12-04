@@ -24,7 +24,6 @@ private lemma ord
   rw [DivAddMul.eq.Add_Div.of.Ne_0.left (by omega)]
   simp [Div.eq.Zero.of.Lt h]
 
-
 @[path]
 private lemma main
 -- given
@@ -34,10 +33,11 @@ private lemma main
   (q * d + r) % (n * d) = q % n * d + r := by
 -- proof
   have := ord h q n
-  rw [Mul.comm] at this
-  rw [Mul.comm (a := n)]
+  rw [mul_comm] at this
+  rw [mul_comm (a := n)]
   rw [this]
-  rw [Mul.comm]
+  rw [mul_comm]
 
 
 -- created on 2025-11-21
+-- updated on 2026-12-04

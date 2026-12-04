@@ -13,9 +13,9 @@ private lemma main
 -- imply
   (s.set d (n * s[d])).tail.prod = n * s.tail.prod := by
 -- proof
-
-  repeat rw [Mul.comm (a := n)]
+  repeat rw [mul_comm (a := n)]
   apply ProdTailSet.eq.MulProdTail.LtLength_0.Gt_0 h_d h_s n
 
 
 -- created on 2025-07-12
+-- updated on 2026-12-04

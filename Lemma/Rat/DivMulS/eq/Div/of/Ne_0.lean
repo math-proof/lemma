@@ -1,9 +1,7 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.MulMul.eq.Mul_Mul
 public import Theorem.Rat.Div.eq.Mul_Inv
 open Nat Rat
-public section
 
 
 @[path]
@@ -29,9 +27,9 @@ private lemma left
 -- imply
   a * n / (a * d) = n / d := by
 -- proof
-  repeat rw [Mul.comm (a := a)]
+  repeat rw [mul_comm (a := a)]
   apply main h
 
 
 -- created on 2025-04-06
--- updated on 2026-11-30
+-- updated on 2026-12-04

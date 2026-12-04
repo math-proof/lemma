@@ -2,7 +2,7 @@
 
 ## compile → render2vue
 
-- **`compile(source)`** tokenizes with `/\w+|\W/u` and builds an AST (`LeanModule`, `Lean_lemma`, tactics, `toLatex`).
+- **`compile(source)`** tokenizes with `/\w+|\W/u` and builds an AST (`LeanModule`, `LeanLemma`, tactics, `toLatex`).
 - **`render2vue(false)`** on the root: walks the AST and produces the **JSON** the Vue app expects (`imply.latex`, `proof.by[].latex`, …).
 
 ## What exists in this repo (Node)

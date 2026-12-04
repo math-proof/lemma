@@ -16,8 +16,9 @@ private lemma main
   have h₀ := Bool.eq.MulBoolS.of.Imp this
   have := Imp.of.Iff h.symm
   have h₁ := Bool.eq.MulBoolS.of.Imp this
-  rw [Mul.comm] at h₁
+  rw [mul_comm] at h₁
   exact h₀.trans h₁.symm
 
 
 -- created on 2018-01-29
+-- updated on 2026-12-04

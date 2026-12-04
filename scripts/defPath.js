@@ -48,12 +48,7 @@ import { compile } from "../server/parser/lean.js";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
 import { cls, unwrapParen } from "./lemmaSection.js";
 import { json2dag, dag2suggession, json2pathPatterns } from "../server/parser/lean/json2regex.js";
-
-/** The parser does not handle `@[expose] … section` / attributes on `meta def`; they
- *  carry no information for the signature, so drop every attribute bracket. */
-export function stripAttributes(source) {
-  return String(source || "").replace(/@\[[^\]]*\]/g, "").replace(/\r\n/g, "\n");
-}
+import { isMathVariable } from "../server/parser/lean/utility.js";
 
 function isGroup(n) {
   const c = cls(n);
@@ -94,12 +89,6 @@ function ungroup(node) {
   return n;
 }
 
-/** Lowercase identifier (Latin or Greek) that names a type variable. */
-function isTypeVariable(text) {
-  if (!text) return false;
-  return /^[\p{Ll}]/u.test(text) && !/^l\d+[A-Z]/.test(text);
-}
-
 function isArrow(node) {
   return cls(ungroup(node)) === "Lean_rightarrow";
 }
@@ -120,7 +109,7 @@ function tokenClassName(text) {
   if (!text) return "";
   if (text === "Prop") return "Prop";
   if (/^(Type|Sort)\*?$/.test(text)) return "Type";
-  if (isTypeVariable(text)) return "Type";
+  if (isMathVariable(text)) return "Type";
   return UNICODE_TYPE_ALIASES[text] ?? text;
 }
 
@@ -157,7 +146,7 @@ function structToken(node) {
   const n = ungroup(node);
   if (!n) return "";
   const kind = cls(n);
-  if (kind === "LeanToken") return isTypeVariable(n.text) ? "" : tokenClassName(n.text);
+  if (kind === "LeanToken") return isMathVariable(n.text) ? "" : tokenClassName(n.text);
   // Dotted name: the last segment is the head (`Lean.Expr` ⇒ `Expr`).
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
@@ -195,7 +184,7 @@ function headClassOf(node) {
   const n = ungroup(node);
   if (!n) return "";
   const kind = cls(n);
-  if (kind === "LeanToken") return isTypeVariable(n.text) ? "" : tokenClassName(n.text);
+  if (kind === "LeanToken") return isMathVariable(n.text) ? "" : tokenClassName(n.text);
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
     return headClassOf(args[args.length - 1]);
@@ -309,13 +298,22 @@ function namespacesMatch(qualifier, classToken) {
   return Boolean(qualifier) && classToken === qualifier;
 }
 
-function componentsFor(qualifier, signature) {
+function componentsFor(namespace, signature) {
   const { explicit, returnNode } = signature;
   if (!returnNode) return null;
   const returnClass = classNameOfType(returnNode);
   const argClass = (binder) => classNameOfType(binder.typeNode);
   const argHead = (binder) => headClassOf(binder.typeNode);
-  const classAt = explicit.findIndex((binder) => namespacesMatch(qualifier, argHead(binder)));
+  const names = String(namespace ?? "").split(".").filter(Boolean);
+  const qualifier = names.at(-1) || "";
+  // The explicit argument that is an instance of the declaration's class: the
+  // innermost namespace component that names a binder head. This catches a
+  // class named by an enclosing namespace, e.g. `SEq.cast.comm (h : SEq a b)`
+  // resolves `SEq` (namespace `SEq.cast`) instead of the leaf `cast`.
+  let classAt = -1;
+  for (let k = names.length - 1; k >= 0 && classAt < 0; k--) {
+    classAt = explicit.findIndex((binder) => namespacesMatch(names[k], argHead(binder)));
+  }
   // De Bruijn order: index 0 is the last explicit argument, so reversing the
   // source order lists Arg0Type, Arg1Type, ….
   const argClasses = (binders) => binders.map(argClass).reverse();
@@ -332,17 +330,17 @@ function componentsFor(qualifier, signature) {
 }
 
 const DECLARATION_ROOTS = {
-  Lean_def: "Def",
-  Lean_lemma: "Theorem",
-  Lean_theorem: "Theorem",
+  LeanDef: "Def",
+  LeanTheorem: "Theorem",
 };
 
 /**
  * `Def/FunctionFin/FunctionFin/Function.lean` for a `Function.map` definition;
  * lemma and theorem signatures use the same components under `Theorem/`.
+ * `namespace` may be dotted (`SEq.cast`) or a bare component (`List`).
  */
-export function suggestedDefPath(qualifier, signature, kind = "Lean_def") {
-  const result = componentsFor(qualifier, signature);
+export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
+  const result = componentsFor(namespace, signature);
   if (!result || !result.components.length) return null;
   const root = DECLARATION_ROOTS[kind] || "Def";
   return { ...result, path: [root, ...result.components].join("/") + ".lean" };
@@ -389,7 +387,7 @@ export function defPaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compile(stripAttributes(source));
+  const ast = compile(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const defs = [];
   walkModule(ast, (node, enclosing) => {
@@ -398,8 +396,7 @@ export function defPaths(filePath, options = {}) {
     const fullName = [...enclosing, signature.name].filter(Boolean).join(".");
     if (options.def && options.def !== fullName && options.def !== signature.name) return;
     const namespace = fullName.split(".").slice(0, -1).join(".");
-    const qualifier = namespace.split(".").pop() || "";
-    const suggestion = suggestedDefPath(qualifier, signature, cls(node));
+    const suggestion = suggestedDefPath(namespace, signature, cls(node));
     const expected = suggestion?.path ?? null;
     defs.push({
       name: fullName,

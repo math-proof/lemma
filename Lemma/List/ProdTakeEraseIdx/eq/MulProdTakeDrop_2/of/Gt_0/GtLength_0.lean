@@ -1,5 +1,4 @@
 import Lemma.List.ProdTakeEraseIdx.eq.Mul_ProdTakeDrop_2.of.Gt_0.GtLength_0
-import Lemma.Nat.Mul
 open List Nat
 
 
@@ -13,8 +12,8 @@ private lemma main
 -- imply
   ((s.eraseIdx 1).take d).prod = ((s.drop 2).take (d - 1)).prod * s[0] := by
 -- proof
-  rw [ProdTakeEraseIdx.eq.Mul_ProdTakeDrop_2.of.Gt_0.GtLength_0 h_s h_d]
-  apply Mul.comm
+  simp [ProdTakeEraseIdx.eq.Mul_ProdTakeDrop_2.of.Gt_0.GtLength_0 h_s h_d, mul_comm]
 
 
 -- created on 2025-11-04
+-- updated on 2026-12-04

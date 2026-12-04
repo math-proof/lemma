@@ -57,9 +57,10 @@ private lemma main
       else
         have h_d' := Le.of.NotGt h_d'
         have h_d' := Lt.of.Le.Ne h_d' h_d
-        rw [Mul.comm]
+        rw [mul_comm]
         apply MulSubS.le.Zero.of.In_Icc
         apply FMod.in.Icc_Sign.of.FMod.ne.Zero.Lt_0 h_nd h_d'
 
 
 -- created on 2025-03-30
+-- updated on 2026-12-04

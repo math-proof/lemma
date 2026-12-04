@@ -61,7 +61,7 @@ function implyConclusionLatex(node, syntax) {
  */
 function implyDisplayStmts(imply) {
     // Anonymous have/let : T := ... (implicit this) are context only.
-    const shown = imply.filter((st) => !(st instanceof L.Lean_let && st.anonymous()));
+    const shown = imply.filter((st) => !(st instanceof L.LeanLet && st.anonymous()));
     return shown.length ? shown : imply;
 }
 
@@ -140,7 +140,7 @@ function dedentEchoProofTermBlock(s) {
 }
 
 /**
- * Scan module args after `LeanAssign`/`Lean_def` with empty rhs caret: optional carets, line comments,
+ * Scan module args after `LeanAssign`/`LeanDef` with empty rhs caret: optional carets, line comments,
  * then `LeanTactic`, space-separated term, a single `LeanToken`, or `Lean_fun` proof. Used for echo `:= by` serialization.
  * @param {Lean[]} moduleArgs
  * @param {number} startJ
@@ -568,7 +568,7 @@ function buildLetBindings(implyStmts) {
     const bindings = {};
     if (!implyStmts.length) return bindings;
     for (const stmt of implyStmts) {
-        if (!(stmt instanceof L.Lean_let)) continue;
+        if (!(stmt instanceof L.LeanLet)) continue;
         const arg = stmt.arg;
         if (!arg) continue;
         let nameNode = null;
@@ -642,7 +642,7 @@ function leanModuleMergeProof(proof, echo, syntax = {}) {
         }
     } else {
         for (const stmt of statements) {
-            if (stmt instanceof L.Lean_let || stmt instanceof L.LeanTactic) {
+            if (stmt instanceof L.LeanLet || stmt instanceof L.LeanTactic) {
                 last.push(stmt);
                 code.push([last, null, seps]);
                 last = [];
@@ -685,7 +685,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
         const stmt = args[idx];
         if (stmt instanceof L.Lean_import)
             $import.push(normalizeImportStr(strStmt(stmt.arg)));
-        else if (stmt instanceof L.Lean_lemma) {
+        else if (stmt instanceof L.LeanLemma) {
             let assignment = stmt.assignment instanceof L.LeanAssign ? stmt.assignment : null;
 
             let assignIdx = -1;
@@ -706,7 +706,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     const cand = args[j];
                     if (cand instanceof L.LeanAssign) {
                         const lhs = cand.lhs;
-                        if (lhs instanceof L.Lean_let) continue;
+                        if (lhs instanceof L.LeanLet) continue;
                         assignment = cand;
                         assignIdx = j;
                     }
@@ -749,7 +749,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     for (const s of flatBinderNodes) s.markRandomVarNames(flatRvNames);
                     for (let k = idx + 1; k < firstAssign; k++) {
                         const s = args[k];
-                        if (s instanceof L.Lean_let) {
+                        if (s instanceof L.LeanLet) {
                             flatImplyStmts.push(s);
                         }
                     }
@@ -849,7 +849,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                         Array.isArray(rhsArgs) &&
                         rhsArgs.length > 0 &&
                         (rhsArgs[0] instanceof L.LeanLineComment ||
-                            rhsArgs[0] instanceof L.Lean_let ||
+                            rhsArgs[0] instanceof L.LeanLet ||
                             rhsColon instanceof L.LeanArgsSpaceSeparated ||
                             rhsColon instanceof L.LeanStatements ||
                             rhsColon instanceof L.LeanArgsNewLineSeparated);
@@ -888,7 +888,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     const implyLean = unindentTwo(imply.map((s) => strStmt(s)).join('\n'));
                     const implyShown = implyDisplayStmts(imply);
                     let implyLatex;
-                    if (implyShown.length > 1 && implyShown[0] instanceof L.Lean_let)
+                    if (implyShown.length > 1 && implyShown[0] instanceof L.LeanLet)
                         implyLatex = implyLetAlignLatex(implyShown, syntax);
                     else
                         implyLatex = implyShown.map(st => implyConclusionLatex(st, syntax)).join('\n');
@@ -1232,7 +1232,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                         const implyLean = unindentTwo(imply.map((s) => strStmt(s)).join('\n'));
                         const implyShown = implyDisplayStmts(imply);
                         let implyLatex;
-                        if (implyShown.length > 1 && implyShown[0] instanceof L.Lean_let) {
+                        if (implyShown.length > 1 && implyShown[0] instanceof L.LeanLet) {
                             implyLatex = implyLetAlignLatex(implyShown, syntax);
                         } else {
                             implyLatex = implyShown
@@ -1289,7 +1289,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     type: 'linter',
                 });
             }
-        } else if (stmt instanceof L.Lean_def) {
+        } else if (stmt instanceof L.LeanDef) {
             preamble.push(strStmt(stmt));
         } else if (stmt instanceof L.Lean_open) {
             if (stmt.local) {
@@ -1437,7 +1437,7 @@ export class LeanModule extends LeanStatements {
         for (const arg of args) {
             // Source diagnostics use the keyword line. The Echo declaration renders
             // the attribute as part of the declaration, starting one or more lines earlier.
-            if (arg instanceof L.Lean_def && arg.attribute?.line != null) {
+            if (arg instanceof L.LeanDef && arg.attribute?.line != null) {
                 arg.line = arg.attribute.line;
             }
             arg.echo();
@@ -1560,7 +1560,7 @@ export class LeanModule extends LeanStatements {
                 parts.push(withGap(a, String(a)));
                 continue;
             }
-            if (a instanceof L.Lean_def) {
+            if (a instanceof L.LeanDef) {
                 const asn = a.assignment;
                 if (asn instanceof L.LeanAssign && asn.rhs instanceof L.LeanCaret) {
                     const tail = consumeEchoAssignProofTail(args, i + 1, indentText);
@@ -1661,7 +1661,7 @@ export class LeanModule extends LeanStatements {
                     }
                     const lemmaColonMatchBy =
                         prevIdx >= 0 &&
-                        args[prevIdx] instanceof L.Lean_lemma &&
+                        args[prevIdx] instanceof L.LeanLemma &&
                         assignAfterColon instanceof L.LeanAssign &&
                         assignAfterColon.rhs instanceof L.LeanBy &&
                         (assignAfterColon.lhs instanceof L.Lean_match ||
@@ -1679,7 +1679,7 @@ export class LeanModule extends LeanStatements {
                 let p = i - 1;
                 while (p >= 0 && (args[p] instanceof L.LeanCaret || args[p] == null || skip.has(p))) p--;
                 const prev = p >= 0 ? args[p] : null;
-                const indent = prev instanceof L.Lean_let ? prev.indent ?? 0 : 0;
+                const indent = prev instanceof L.LeanLet ? prev.indent ?? 0 : 0;
                 if (indent > 0) out = ' '.repeat(indent) + out;
             }
             parts.push(withGap(a, out));

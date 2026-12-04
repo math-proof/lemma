@@ -1,4 +1,3 @@
-import { collectDocstringLinkWarnings } from './docstringLinks.js';
 /**
  * Lemma linter: the mechanically checkable style rules of `AGENTS.md` as compiler WARNINGS (never errors).
  *
@@ -13,7 +12,7 @@ import { collectDocstringLinkWarnings } from './docstringLinks.js';
 import path from 'node:path';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
@@ -21,11 +20,9 @@ import { AST_RULES, parseAst, astRules, quote, locate, countLemmaTheoremNodes } 
 
 const Q = {
     indent: 'code layout strictly 2-indented',
-    autoBound: 'before the `given` section, omit auto-bound implicits',
     order: 'before the `given` section, list in order: line(s) of standalone instances (instImplicit), line(s) of implicit binder(s) and their dependent instances (instImplicit) on the same line, line(s) of bare implicit binders',
     deflt: 'default arguments should be put within the `given` section',
     explicitAbove: 'explicit binders `(…)` (hypotheses and given-section expressions) sit under `-- given`; type binders `{…}` / `⦃…⦄` and instance binders `[…]` stay above it',
-    propFirst: 'within the `given` section: propositions come first, expressions come next, unless otherwise specified',
     givenInst: 'a named instance binder `[h : T]` is written `(h : T)` under `-- given`; unnamed `[T]` stays above `-- given`; never `(h : … := by infer_instance)` or any `(h : T := by tactic)`',
     combine: 'arguments of the same type should be combined, eg: {a b: Type} or (a b: Type)',
     given: 'partition the lemma into `-- given`, `-- imply`, and `-- proof` (hypotheses under `given`, conclusion under `imply`, tactics under `proof`)',
@@ -51,6 +48,7 @@ const Q = {
     mp: 'For `LHS.is.RHS` tagged with `@[mp]` / `@[mpr]`, prefer the generated one-direction lemmas `RHS.of.LHS` / `LHS.of.RHS` over calling `.mp` / `.mpr` on the iff.',
     comm: 'For `LHS.eq.RHS` tagged with `@[comm]`, prefer the generated commutative lemma `RHS.eq.LHS` over `simp [← LHS.eq.RHS]` or `rw [LHS.eq.RHS.symm]`.',
     declDir: 'Never put a `theorem` in `Lemma/`.', // removed from AGENTS.md: this warning checks it
+    declKindLemma: '`instance` / `class` / `structure` / `macro` / `syntax` declarations are not allowed in `Lemma/` files.', // removed from AGENTS.md: this warning checks it
     docstring: 'Run `node scripts/docstring.js <leanFile>` if necessary. It\'ll generate the attribute docstring list if the lemma uses attributes other than `@[path]`.',
     pathPrivate: 'in a file that does not begin with `module`, every `@[path]` declaration must be `private`; module files use `public` / `private` visibility instead',
 };
@@ -59,7 +57,7 @@ const Q = {
 export const RULES = {
     'indent-odd': Q.indent,
     'indent-deep': Q.indent,
-    'binder-auto-bound': Q.autoBound,
+    'binder-auto-bound': null, // not an AGENTS.md rule (user request): omit `{α : Type*}` / `⦃α : Sort*⦄` / `{α : Type}` before `-- imply`
     'binder-order': Q.order,
     'binder-dep-inst': Q.order,
     'binder-grouping': Q.order,
@@ -67,13 +65,14 @@ export const RULES = {
     'binder-nezero-fuse': null,
     'default-arg-given': Q.deflt,
     'explicit-above-given': Q.explicitAbove,
-    'given-prop-first': Q.propFirst,
     // not an AGENTS.md rule: an explicit `-- given` binder that a later hypothesis mentions is an implicit above `-- given`
     'given-implicit-dep': null,
     'given-inst': Q.givenInst,
     // not an AGENTS.md rule (user request): a proposition type must not take `(h : P := e)`
     'prop-default-arg': null,
     'inst-under-given': Q.givenInst,
+    // not an AGENTS.md rule (user request): `{x : α}` / `⦃x : α⦄` after `-- given` move above it
+    'implicit-under-given': null,
     // not an AGENTS.md rule (user request): the page typesets only the first run of `given` propositions
     'given-prop-consecutive': null,
     // not an AGENTS.md rule: numbered `h₀`/`h0`… in `-- given` must start at 0 with no gaps, and lower indices must appear earlier
@@ -106,7 +105,10 @@ export const RULES = {
     'lemma-namespace': null,
     // not an AGENTS.md rule (user request): `public section` is not used in `Theorem/` files, which
     // publish through `@[path] theorem main`; warn only (deleting it can make bare declarations private)
+    // not an AGENTS.md rule (user request): `public lemma` is not allowed in `Lemma/`
+    'public-lemma': null,
     'public-section': null,
+    'redundant-public-theorem': null,
     'proof-binop-newline': Q.binop,
     'bullet-newline': Q.bullet,
     'tactic-rcases': Q.swap,
@@ -182,8 +184,9 @@ export const RULES = {
     'attr-comm': Q.comm,
     'attr-docstring': Q.docstring,
     'decl-keyword-dir': Q.declDir,
+    'decl-keyword-lemma': Q.declKindLemma,
     'path-private': Q.pathPrivate,
-    'lemma-main-name': 'Lemma convention: the primary/top-level declaration must be named `main` (helpers keep their descriptive names)',
+    'lemma-main-name': 'Lemma convention: every Lemma file must have a `lemma main` attributed with `@[path]` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`
     'getelem-explicit-app': null,
@@ -259,7 +262,6 @@ export function lintLean(source, opts = {}) {
             });
         },
     };
-    for (const warning of opts.docstringLinkWarnings ?? []) ctx.warn(...warning);
     ctx.scan = scanImportsAndOpens(P);
     // AST pass (lean.js); on a parse failure only the text rules run
     const tree = opts.ast === false ? null : parseAst(source);
@@ -267,7 +269,7 @@ export function lintLean(source, opts = {}) {
     // `decl-keyword-dir`: trust the tree only when it sees the same lemma/theorem declarations as the text scan
     if (tree && countLemmaTheoremNodes(tree) !== ctx.decls.filter((d) => d.kind === 'lemma' || d.kind === 'theorem').length)
         ctx.astCovered.delete('decl-keyword-dir');
-    const steps = [headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, declKeywordDirText, pathPrivate, attrDocstring, dates, blankSublemmas, lemmaNamespace, lemmaMainName, unicodeTypeNotation, signatureRules, indentRules, proofRules, underscoreNameRule, attrRules];
+    const steps = [headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, declKeywordDirText, declKeywordLemmaText, pathPrivate, attrDocstring, dates, blankSublemmas, lemmaNamespace, lemmaMainName, unicodeTypeNotation, signatureRules, indentRules, proofRules, underscoreNameRule, attrRules];
     for (const step of steps) {
         try {
             step(ctx);
@@ -319,15 +321,7 @@ export async function lintLeanFile(source, leanAbsPath, opts = {}) {
     const k = norm.lastIndexOf('/Lemma/');
     const root = k >= 0 ? norm.slice(0, k) : undefined;
     const file = k >= 0 ? norm.slice(k + 1) : path.basename(norm);
-    let docstringLinkWarnings = [];
-    if (k >= 0) {
-        try {
-            docstringLinkWarnings = await collectDocstringLinkWarnings(source);
-        } catch (error) {
-            console.warn('[lemmaLint] Docstring link lookup failed: ' + error.message);
-        }
-    }
-    return lintLean(source, { file, root, docstringLinkWarnings, ...opts });
+    return lintLean(source, { file, root, ...opts });
 }
 
 /** Whitespace-free text. */

@@ -209,7 +209,7 @@ function tokenRules(ctx, d, i, from) {
         if (k >= 0 && /^\s*<;>/.test(P.code[k])) return;
         ctx.warn('tactic-by-cases', i + 1, m.index + 1, 'use `if h : p then … else …` instead of `by_cases h : p`');
     });
-    // AST versions (parser flag `inst` on Lean_have / Lean_let) run when the file parses
+    // AST versions (parser flag `inst` on LeanHave / LeanLet) run when the file parses
     if (!ctx.astCovered.has('tactic-haveI')) at(/(?<![\w.'])haveI\b/g, (m) => ctx.warn('tactic-haveI', i + 1, m.index + 1, 'use `have` instead of `haveI`'));
     if (!ctx.astCovered.has('tactic-letI')) at(/(?<![\w.'])letI\b/g, (m) => ctx.warn('tactic-letI', i + 1, m.index + 1, 'use `let` instead of `letI`'));
 

@@ -1198,7 +1198,7 @@ function firstConclusion(node) {
   const args = node?.args || [];
   const meaningful = args.filter((a) => {
     const c = cls(a);
-    return c && c !== "LeanLineComment" && c !== "Lean_have" && c !== "Lean_let";
+    return c && c !== "LeanLineComment" && c !== "LeanHave" && c !== "LeanLet";
   });
   if (meaningful.length) return meaningful[meaningful.length - 1];
   return args.filter((a) => cls(a) !== "LeanLineComment").pop() || null;

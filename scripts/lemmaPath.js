@@ -103,7 +103,7 @@ function hasMainAttr(lemma) {
   });
 }
 
-function extractLemmas(ast) { return (ast.args || []).filter((a) => cls(a) === "Lean_lemma" || cls(a) === "Lean_theorem"); }
+function extractLemmas(ast) { return (ast.args || []).filter((a) => cls(a) === "LeanLemma" || cls(a) === "LeanTheorem"); }
 
 function getLemmaName(lemma) {
   const assign = (lemma.args || []).find((a) => cls(a) === "LeanAssign");
@@ -273,7 +273,7 @@ function readPathSignature(filePath, lemmaName, options) {
   }
   const ast = compileLemmaSource(source);
   const lemma = extractLemma(ast, lemmaName);
-  if (!lemma) throw new Error("No Lean_lemma found");
+  if (!lemma) throw new Error("No LeanLemma found");
   const sig = extractSignature(lemma);
   if (!sig) throw new Error("Could not find lemma signature");
   for (const r of new Set([sig.indented, sig.nls, sig.implyStmts])) reassociateDotProduct(r);
@@ -564,7 +564,7 @@ export function conclusionNodeOf(filePath, lemmaName, options = {}) {
     : fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
   const ast = compileLemmaSource(source);
   const { lemma, index } = selectLemma(ast, lemmaName, options.lemmaId);
-  if (!lemma) throw new Error("No Lean_lemma found");
+  if (!lemma) throw new Error("No LeanLemma found");
   // `lemma_id` of the fingerprinted declaration, for axiom.inverted postings.
   if (options.location && typeof options.location === "object") {
     options.location.lemmaId = Math.max(0, index);
@@ -606,7 +606,7 @@ function proofStepsOf(lemma) {
   const steps = [];
   let current = [];
   for (const statement of statements) {
-    if (statement instanceof L.Lean_let || statement instanceof L.LeanTactic) {
+    if (statement instanceof L.LeanLet || statement instanceof L.LeanTactic) {
       current.push(statement);
       steps.push(current);
       current = [];
@@ -661,7 +661,7 @@ function appendProofMath(node, ctx, out, onNode = null) {
     return;
   }
   const containers = [
-    L.Lean_let, L.LeanTactic, L.Lean_show, L.LeanBy, L.LeanCalc, L.LeanIte,
+    L.LeanLet, L.LeanTactic, L.LeanShow, L.LeanBy, L.LeanCalc, L.LeanIte,
     L.LeanStatements, L.LeanArgsNewLineSeparated, L.LeanArgsIndented,
     L.LeanBracket, L.LeanParenthesis, L.LeanArgsCommaSeparated,
     L.LeanArgsCommaNewLineSeparated, L.LeanFrom,
@@ -732,7 +732,7 @@ export function lemmaSearchDocuments(filePath, lemmaName, options = {}) {
     : fs.readFileSync(abs, "utf8").replace(/\r\n/g, "\n");
   const ast = compileLemmaSource(source);
   const { lemma, index } = selectLemma(ast, lemmaName);
-  if (!lemma) throw new Error("No Lean_lemma found");
+  if (!lemma) throw new Error("No LeanLemma found");
   const lemmaId = Math.max(0, index);
   if (options.location && typeof options.location === "object") options.location.lemmaId = lemmaId;
   const { conclusion, documents } = documentsForLemma(lemma, lemmaId, !options.omitProof);

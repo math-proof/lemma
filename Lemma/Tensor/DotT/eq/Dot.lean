@@ -37,7 +37,7 @@ private lemma main
   erw [SelectMul.eq.MulSelectS]
   erw [GetMul.eq.MulGetS.fin]
   apply SEq.of.Eq
-  rw [Mul.comm]
+  rw [mul_comm]
   congr 1
   ·
     erw [SelectCast.eq.Cast_Select.of.Eq (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by grind⟩)]
@@ -70,7 +70,6 @@ private lemma main
     apply SEq.of.Eq
     erw [EqGetUnsqueeze_0.fin]
 
-
 @[path]
 private lemma resize
   [CommMagma α] [AddCommMonoid α]
@@ -89,7 +88,7 @@ private lemma resize
   apply SEqSumS.of.SEq
   erw [SelectMul.eq.MulSelectS]
   erw [GetMul.eq.MulGetS.fin]
-  rw [Mul.comm]
+  rw [mul_comm]
   apply SEqMulS.of.SEq.SEq
   ·
     erw [SelectCast.eq.Cast_Select.of.Eq (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by grind⟩)]
@@ -126,4 +125,4 @@ private lemma resize
 
 
 -- created on 2026-07-30
--- updated on 2026-10-26
+-- updated on 2026-12-04

@@ -2,9 +2,6 @@ import Lemma.Int.Lt.of.LtSquareS.Ge_0
 import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
 import Lemma.Nat.SquareMul.eq.MulSquareS
 import Lemma.Rat.Div.ge.Zero.of.Ge_0.Gt_0
-import Lemma.Nat.Mul_Add.eq.AddMulS
-import Lemma.Rat.DivAdd.eq.AddDivS
-import Lemma.Rat.DivMul.eq.MulDiv
 import Lemma.Int.Lt_Sub.is.LtAdd
 import Lemma.Int.SubAdd.eq.Add_Sub
 import Lemma.Real.AddSub_Mul2Sqrt.gt.Zero.of.Gt_1
@@ -30,9 +27,9 @@ private lemma main
       ring_nf
       apply Lt.of.Sub.gt.Zero
       rw [Add.comm]
-      rw [Mul.comm]
+      rw [mul_comm]
       rw [Int.SubAdd.eq.AddSub]
-      rw [Int.SubAdd.eq.Add_Sub]
+      rw [SubAdd.eq.Add_Sub]
       norm_num
       apply AddSub_Mul2Sqrt.gt.Zero.of.Gt_1 h
     ·
@@ -50,3 +47,4 @@ private lemma main
 
 
 -- created on 2025-04-06
+-- updated on 2026-12-04

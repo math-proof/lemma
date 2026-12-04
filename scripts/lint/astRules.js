@@ -10,7 +10,9 @@ import '../../client/js/py.js';
 import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
-export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
+
+export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -19,8 +21,8 @@ export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-
  */
 const ASCRIPTION_KEEP_PARENS = new Set([
     'Lean_fun', 'LeanIte', 'LeanBy', 'LeanBrace', 'LeanAngleBracket', 'LeanColon',
-    'LeanArgsCommaSeparated', 'Lean_match', 'Lean_let', 'Lean_do', 'Lean_calc',
-    'Lean_have', 'Lean_suffices', 'Lean_show', 'LeanLambda',
+    'LeanArgsCommaSeparated', 'Lean_match', 'LeanLet', 'Lean_do', 'Lean_calc',
+    'LeanHave', 'Lean_suffices', 'LeanShow', 'LeanLambda',
 ]);
 
 /** Parse one term in isolation (as a `have` value) and return the term node, or null. */
@@ -28,7 +30,7 @@ function parseTermNode(text) {
     try {
         const tree = compile(`private lemma __lint__ : True := by\n  have __h__ := ${text}\n  trivial\n`);
         for (const n of walk(tree)) {
-            if (n?.constructor?.name === 'Lean_have') return n.args?.[0]?.rhs ?? null;
+            if (n?.constructor?.name === 'LeanHave') return n.args?.[0]?.rhs ?? null;
         }
     } catch {
         // unparseable wrapper: no suggestion
@@ -84,11 +86,11 @@ const isTrivia = (n) => {
  * (not `… at h`): inline it, e.g. `apply` with a hole and prove it afterwards.
  */
 function haveInlineOnce(ctx, stmts) {
-    const { Lean_have, Lean_replace, LeanAssign, LeanColon, LeanToken, LeanTactic, LeanAt, Lean_let, Lean_set, Lean_fun } = Lean.classes;
+    const { LeanHave, LeanReplace, LeanAssign, LeanColon, LeanToken, LeanTactic, LeanAt, LeanLet, LeanSet, Lean_fun } = Lean.classes;
     const args = stmts.args;
     for (let i = 0; i < args.length; i++) {
         const st = args[i];
-        if (!(st instanceof Lean_have) || st instanceof Lean_replace || st.args.length !== 1) continue;
+        if (!(st instanceof LeanHave) || st instanceof LeanReplace || st.args.length !== 1) continue;
         const assign = st.args[0];
         if (!(assign instanceof LeanAssign)) continue;
         let lhs = assign.lhs;
@@ -113,7 +115,7 @@ function haveInlineOnce(ctx, stmts) {
         let others = 0;
         for (let k = j + 1; k < args.length; k++) {
             const s = args[k];
-            if ((s instanceof Lean_let || s instanceof Lean_set) && s.args[0] instanceof LeanAssign) {
+            if ((s instanceof LeanLet || s instanceof LeanSet) && s.args[0] instanceof LeanAssign) {
                 let l = s.args[0].lhs;
                 if (l instanceof LeanColon) l = l.lhs;
                 if (l instanceof LeanToken && l.text === name) break;
@@ -135,8 +137,8 @@ function haveInlineOnce(ctx, stmts) {
  * binders (`have ⟨_, h⟩ :=`), and `haveI` (see `tactic-haveI`) are out of scope. Not `let _ :=`.
  */
 function haveUnderscore(ctx, node) {
-    const { Lean_have, Lean_replace, LeanAssign, LeanColon, LeanToken } = Lean.classes;
-    if (!(node instanceof Lean_have) || node instanceof Lean_replace || node.inst) return;
+    const { LeanHave, LeanReplace, LeanAssign, LeanColon, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanHave) || node instanceof LeanReplace || node.inst) return;
     if (node.args.length !== 1) return;
     const assign = node.args[0];
     if (!(assign instanceof LeanAssign)) return;
@@ -195,13 +197,13 @@ function declName(decl) {
 
 /** inside a declaration's signature (binders / conclusion) rather than its proof */
 function inSignature(node) {
-    const { LeanAssign, Lean_lemma, Lean_theorem, Lean_def } = Lean.classes;
+    const { LeanAssign, LeanLemma, LeanTheorem, LeanDef } = Lean.classes;
     for (let p = node; p?.parent; p = p.parent) {
         const a = p.parent;
-        if (a instanceof LeanAssign && a.lhs === p && (a.parent instanceof Lean_lemma || a.parent instanceof Lean_theorem || a.parent instanceof Lean_def || a.parent instanceof LeanAssign)) {
+        if (a instanceof LeanAssign && a.lhs === p && (a.parent instanceof LeanLemma || a.parent instanceof LeanTheorem || a.parent instanceof LeanDef || a.parent instanceof LeanAssign)) {
             let d = a;
             while (d instanceof LeanAssign) d = d.parent;
-            if (d instanceof Lean_lemma || d instanceof Lean_theorem || d instanceof Lean_def) return true;
+            if (d instanceof LeanLemma || d instanceof LeanTheorem || d instanceof LeanDef) return true;
         }
     }
     return false;
@@ -276,56 +278,6 @@ function mentions(node, name) {
 }
 
 /**
- * Names of the `given` expressions the propositions need: an expression whose name a proposition's type mentions,
- * closed over the types of those expressions (`(n : ℕ) (i : Fin n) (h : i < 3)` needs `i` and `n`).
- * Free occurrences only (`mentions`): a name re-bound inside a proposition (`∀ x, …`, `fun θ => …`) does not count.
- */
-function neededExprs(bs) {
-    const exprs = bs.filter((b) => b.kind === 'expr');
-    const need = new Set();
-    let grow = bs.filter((b) => b.kind === 'prop').map((b) => b.type);
-    while (grow.length) {
-        const next = [];
-        for (const t of grow) {
-            for (const e of exprs) {
-                if (e.names.every((n) => need.has(n)) || !e.names.some((n) => mentions(t, n))) continue;
-                for (const n of e.names) need.add(n);
-                next.push(e.type);
-            }
-        }
-        grow = next;
-    }
-    return need;
-}
-
-/**
- * In `-- given`, propositions come first: an expression binder followed by an independent proposition binder.
- * An expression some proposition needs (`neededExprs`) must stay above the propositions — moving a proposition
- * above it would split the proposition run (`given-prop-consecutive`), so it is not reported here.
- * Returns true when it warned.
- */
-function givenPropFirst(ctx, decl, bs = givenBinders(decl)) {
-    if (!bs) return false;
-    const need = neededExprs(bs);
-    for (let a = 0; a < bs.length; a++) {
-        if (bs[a].kind !== 'expr' || bs[a].names.some((n) => need.has(n))) continue;
-        // a proposition can move above `bs[a]` only if it mentions no name bound from `bs[a]` up to itself
-        let bound = [];
-        let prop = null;
-        for (let b = a; b < bs.length; b++) {
-            const x = bs[b];
-            if (b > a && x.kind === 'prop' && !bound.some((n) => mentions(x.type, n))) { prop = x; break; }
-            bound = bound.concat(x.names);
-        }
-        if (!prop) continue;
-        ctx.warnAst('given-prop-first', prop.node,
-            `proposition \`${quote(prop.node, 60, 1)}\` comes after the expression \`${quote(bs[a].node, 60, 1)}\` and does not depend on it: in \`given\`, propositions come first`);
-        return true;
-    }
-    return false;
-}
-
-/**
  * An explicit binder under `-- given` whose names occur free in a *later binder of any kind*
  * (proposition, expression, instance, …) is not a given: it should be `{names : type}` above
  * `-- given`. Propositions stay. A name rebound by `∀` / `∃` / `∑` / `∏` / `fun` inside the later
@@ -378,56 +330,18 @@ function givenImplicitDep(ctx, decl, bs = givenBinders(decl)) {
     return warned;
 }
 
-/**
- * `given-prop-consecutive`: the propositions of `-- given` must form one consecutive run. The page
- * (`render2vue` → `client/components/lemma.vue`) shows `given` as: `explicit` (binders before the first
- * proposition, raw Lean) → `given` (the first run of propositions, one LaTeX block each) → `default` (everything
- * from the first expression after that run, raw Lean) — so a proposition after the gap is never typeset.
- * Canonical order: the expressions the propositions need, then all propositions, then the other expressions.
- */
-function givenPropConsecutive(ctx, decl, bs = givenBinders(decl)) {
-    if (!bs) return false;
-    const typed = bs.filter((b) => b.kind === 'prop' || b.kind === 'expr');
-    const p0 = typed.findIndex((b) => b.kind === 'prop');
-    if (p0 < 0) return false;
-    const g0 = typed.findIndex((b, i) => i > p0 && b.kind === 'expr');
-    if (g0 < 0) return false;
-    const late = typed.findIndex((b, i) => i > g0 && b.kind === 'prop');
-    if (late < 0) return false;
-    const prop = typed[late];
-    const gap = typed.slice(g0, late).filter((b) => b.kind === 'expr');
-    const props = typed.filter((b) => b.kind === 'prop');
-    const need = neededExprs(bs);
-    const exprs = typed.filter((b) => b.kind === 'expr');
-    const before = exprs.filter((b) => b.names.some((n) => need.has(n)));
-    const after = exprs.filter((b) => !b.names.some((n) => need.has(n)));
-    const deps = gap.flatMap((b) => b.names).filter((n) => mentions(prop.type, n));
-    const names = (xs) => xs.flatMap((b) => b.names).join(' ');
-    const first = quote(typed[p0].node, 40, 1);
-    let fix;
-    if (gap.some((b) => b.names.some((n) => need.has(n)))) {
-        // the gap holds expressions the propositions need: they go above the first proposition
-        const move = before.filter((b) => typed.indexOf(b) > p0);
-        // an expression typed by a proposition (`(x : Fin n)` after `(h : 0 < n)` is fine; `(y : {z // h z})` is not) cannot move
-        if (move.some((b) => props.some((q) => q.names.some((n) => mentions(b.type, n))))) return false;
-        const order = [before, props, after].filter((xs) => xs.length).map((xs) => `\`${names(xs)}\``).join(', then ');
-        fix = (deps.length ? `it mentions ${deps.map((n) => `\`${n}\``).join(', ')}, so it cannot move above them; ` : '')
-            + `move ${move.map((b) => `\`${quote(b.node, 40, 1)}\``).join(' ')} before \`${first}\` (order: ${order})`;
-    } else {
-        fix = `move it up to the propositions above (it does not depend on ${gap.map((b) => `\`${quote(b.node, 40, 1)}\``).join(' ')})`;
-    }
-    ctx.warnAst('given-prop-consecutive', prop.node,
-        `proposition \`${quote(prop.node, 60, 1)}\` is separated from the propositions above by ${gap.map((b) => `\`${quote(b.node, 40, 1)}\``).join(' ')}: in \`given\`, keep all propositions consecutive (only the first run is typeset); ${fix}`);
-    return true;
+function givenPropConsecutive(ctx, binders) {
+    const binder = splitGivenProposition(binders ?? [], (item) => item.kind);
+    if (binder) ctx.warnAst('given-prop-consecutive', binder.node, givenPropositionRunMessage);
 }
 
 // ---------------------------------------------------------------------------------------------------------------
 
 /** `haveI` / `letI` (the parser flags them with `inst`): use `have` / `let` */
 function instanceVariant(ctx, node) {
-    const { Lean_have } = Lean.classes;
+    const { LeanHave } = Lean.classes;
     if (!node.inst || inSignature(node)) return; // in a statement, `letI` / `haveI` may be needed for instances
-    const [rule, kw, plain] = node instanceof Lean_have ? ['tactic-haveI', 'haveI', 'have'] : ['tactic-letI', 'letI', 'let'];
+    const [rule, kw, plain] = node instanceof LeanHave ? ['tactic-haveI', 'haveI', 'have'] : ['tactic-letI', 'letI', 'let'];
     ctx.warnAst(rule, node, `use \`${plain}\` instead of \`${kw}\``, 1);
 }
 
@@ -1590,7 +1504,7 @@ function dotNotation(ctx, decl) {
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by echo.js
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
-        LeanBigOperator, Lean_forall, Lean_exists, Lean_fun, Lean_let, Lean_have, LeanRightarrow,
+        LeanBigOperator, Lean_forall, Lean_exists, Lean_fun, LeanLet, LeanHave, LeanRightarrow,
     } = Lean.classes;
     const env = new Map();
 
@@ -1655,7 +1569,7 @@ function dotNotation(ctx, decl) {
 
     /** bindings a statement introduces for the statements after it (`let t : Fin d := …`) */
     const introducedBinders = (item) => {
-        if (!(item instanceof Lean_let) && !(item instanceof Lean_have)) return [];
+        if (!(item instanceof LeanLet) && !(item instanceof LeanHave)) return [];
         const head = item.args?.[0];
         return typedBinders(head instanceof LeanAssign ? head.lhs : head);
     };
@@ -1689,7 +1603,7 @@ function dotNotation(ctx, decl) {
             return;
         }
         // `let e : A ⊕ B ≃ C := { toFun := fun | Sum.inl t => … }`: pattern binders
-        if (node instanceof Lean_let || node instanceof Lean_have) {
+        if (node instanceof LeanLet || node instanceof LeanHave) {
             const head = node.args?.[0];
             if (head instanceof LeanAssign && head.lhs instanceof LeanColon) {
                 const patterns = sumPatternBindings(head.rhs, head.lhs.rhs);
@@ -1750,12 +1664,12 @@ function dotNotation(ctx, decl) {
 
 /**
  * `decl-keyword-dir`: a `theorem` in a `Lemma/` file (AGENTS.md: `Lemma/` holds only `lemma`s). The keyword is the
- * node class (`Lean_theorem`), so modifiers (`private`, `noncomputable`, `@[…]`), comments, strings and names like
+ * node class (`LeanTheorem`), so modifiers (`private`, `noncomputable`, `@[…]`), comments, strings and names like
  * `theorem_foo` never match. Quotes the declaration head (the reprint's line holding the keyword).
  */
 function declKeywordDir(ctx, decl) {
-    const { Lean_theorem } = Lean.classes;
-    if (!(decl instanceof Lean_theorem)) return;
+    const { LeanTheorem } = Lean.classes;
+    if (!(decl instanceof LeanTheorem)) return;
     // the reprint without the `@[…]` prefix (a mis-parsed attribute can swallow the previous declaration)
     let text = String(decl).replace(/^\n+/, '');
     const attr = decl.attribute != null ? String(decl.attribute) : '';
@@ -1764,7 +1678,7 @@ function declKeywordDir(ctx, decl) {
     const head = (lines.find((l) => /(^|\s)theorem\b/.test(l)) ?? lines[0]).trim();
     const name = declName(decl) ?? /(?:^|\s)theorem\s+([^\s:({[⦃]+)/.exec(head)?.[1];
     const stmt = head.length > 120 ? `${head.slice(0, 120)}…` : head;
-    // `compile` stamps the declaration with its 1-based source line. `Lean_def.firstToken`
+    // `compile` stamps the declaration with its 1-based source line. `LeanDef.firstToken`
     // skips a leading `@[…]` attribute, so this is the `theorem` keyword/name line.
     ctx.declHeadLines ??= new Set();
     const line = decl.line ?? locate(ctx.P.raw, stmt, 0);
@@ -1774,18 +1688,54 @@ function declKeywordDir(ctx, decl) {
 }
 
 /**
- * `public-section`: `public section` is not used in `Theorem/`. The tree keeps the modifier only when it was
+ * `public-section`: `public section` is not used in `Lemma/`. The tree keeps the modifier only when it was
  * written (`kwargs.accessibility` is undefined for a plain `section`), so this never fires on plain sections,
- * nor on `noncomputable section` / `private section`. Warn only; no text fallback (AST only).
+ * nor on `noncomputable section` / `private section`. Theorem files may use public sections. Warn only;
+ * no text fallback (AST only).
  */
-function publicSection(ctx, node, inTheorem) {
+function publicSection(ctx, node, inLemma) {
     const { Lean_section } = Lean.classes;
-    if (!(node instanceof Lean_section) || !inTheorem) return;
+    if (!(node instanceof Lean_section) || !inLemma) return;
     const acc = node.kwargs?.accessibility;
     if (typeof acc !== 'string' || !/^public\b/.test(acc)) return;
     ctx.warnAst('public-section', node,
-        '`public section` is not used in `Theorem/`: declare `@[path] theorem main` at the top level instead',
+        '`public section` is not used in `Lemma/`: declare `@[path] private lemma main` at the top level instead',
         1, null, null, { col: 1 });
+}
+
+/**
+ * `public-lemma`: `public lemma` is not allowed in `Lemma/`. The tree keeps the modifier only when
+ * it was written (`kwargs.accessibility` is undefined for a plain `lemma`), so Lemma files declare
+ * `@[path] private lemma main` at the top level instead. Warn only; AST only.
+ */
+function publicLemma(ctx, node, inLemma) {
+    const { LeanLemma } = Lean.classes;
+    if (!(node instanceof LeanLemma) || !inLemma) return;
+    const acc = node.kwargs?.accessibility;
+    if (typeof acc !== 'string' || !/^public\b/.test(acc)) return;
+    const name = declName(node);
+    ctx.warnAst('public-lemma', node,
+        '`public lemma` is not allowed in `Lemma/`: declare `@[path] private lemma main` at the top level instead',
+        1, null, name ? `public lemma ${name}` : null, { col: 1 });
+}
+
+function redundantPublicTheorem(ctx, tree) {
+    const { Lean_section, Lean_namespace, Lean_end, Lean_open, LeanTheorem } = Lean.classes;
+    const scopes = [false];
+    for (let node of tree.args ?? []) {
+        if (node instanceof Lean_section || node instanceof Lean_namespace) {
+            const modifier = node.kwargs?.accessibility ?? '';
+            scopes.push(/\bpublic\b/.test(modifier) || (!/\bprivate\b/.test(modifier) && scopes.at(-1)));
+        } else if (node instanceof Lean_end) {
+            if (scopes.length > 1) scopes.pop();
+        } else if (scopes.at(-1)) {
+            while (node instanceof Lean_open && node.localCommand) node = node.localCommand;
+            if (node instanceof LeanTheorem && /\bpublic\b/.test(node.kwargs?.accessibility ?? '')) {
+                ctx.warn('redundant-public-theorem', node.line, null,
+                    'omit `public` from this theorem inside a `public section`');
+            }
+        }
+    }
 }
 
 /**
@@ -1793,31 +1743,32 @@ function publicSection(ctx, node, inTheorem) {
  * (`ctx.decls`) and leaves `decl-keyword-dir` to the text fallback when they disagree (a mis-parse).
  */
 export function countLemmaTheoremNodes(tree) {
-    const { Lean_lemma, Lean_theorem } = Lean.classes;
+    const { LeanLemma, LeanTheorem } = Lean.classes;
     const seen = new Set();
-    for (const n of walk(tree)) if (n instanceof Lean_lemma || n instanceof Lean_theorem) seen.add(n);
+    for (const n of walk(tree)) if (n instanceof LeanLemma || n instanceof LeanTheorem) seen.add(n);
     return seen.size;
 }
 
 export function astRules(ctx, tree) {
-    const { LeanStatements, LeanArgsNewLineSeparated, Lean_lemma, Lean_theorem, Lean_def, Lean_let, Lean_section } = Lean.classes;
+    redundantPublicTheorem(ctx, tree);
+    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section } = Lean.classes;
     // findings are emitted in source order (pre-order index of the quoted node) so that `ctx.warnAst` can locate
     // each statement with a forward-moving cursor
     const order = new Map();
     const found = [];
     const lemmaFile = ctx.astCovered.has('decl-keyword-dir') && isLemmaPath(ctx.file);
-    const inTheorem = /(^|\/)Theorem\//.test(String(ctx.file ?? '').replace(/\\/g, '/'));
+    const inLemma = isLemmaPath(ctx.file);
     // `quoteAs`: text to quote instead of the node's own reprint (the node still fixes the source order)
     const sink = { warnAst: (rule, node, msg, maxLines, follow, quoteAs, extra, sequential = false) => found.push({ rule, node, msg, maxLines, follow, quoteAs, extra, sequential }) };
     for (const node of walk(tree)) {
         order.set(node, order.size);
-        if (node instanceof Lean_lemma || node instanceof Lean_theorem || node instanceof Lean_def) found.push({ anchor: declName(node), node });
-        if (node instanceof Lean_theorem && lemmaFile) declKeywordDir(ctx, node);
-        if (node instanceof Lean_lemma || node instanceof Lean_theorem) {
+        if (node instanceof LeanLemma || node instanceof LeanTheorem || node instanceof LeanDef) found.push({ anchor: declName(node), node });
+        if (node instanceof LeanTheorem && lemmaFile) declKeywordDir(ctx, node);
+        if (node instanceof LeanLemma || node instanceof LeanTheorem) {
+            publicLemma(sink, node, inLemma);
             const bs = givenBinders(node);
             givenImplicitDep(sink, node, bs);
-            // one finding per lemma: the consecutive check only when no independent proposition can simply move up
-            if (!givenPropFirst(sink, node, bs)) givenPropConsecutive(sink, node, bs);
+            givenPropConsecutive(sink, bs);
             // comparisons are style, so only the signature (given hypotheses + conclusion) is checked; proof
             // bodies (`have`, `show`, `rw`, `simp`, `exact`, …) may legitimately compare against a literal
             for (const signatureNode of walk(node.assignment?.lhs)) literalLeftComparison(sink, signatureNode);
@@ -1826,12 +1777,12 @@ export function astRules(ctx, tree) {
             matrixShapeNotation(ctx, sink, node);
         }
         else if (node instanceof LeanStatements || node instanceof LeanArgsNewLineSeparated) haveInlineOnce(sink, node);
-        else if (node instanceof Lean_let) {
+        else if (node instanceof LeanLet) {
             instanceVariant(sink, node);
             calcAfterAssign(sink, node);
             haveUnderscore(sink, node);
         }
-        else if (node instanceof Lean_section) publicSection(sink, node, inTheorem);
+        else if (node instanceof Lean_section) publicSection(sink, node, inLemma);
         else {
             parenGetElem(sink, node);
             finIndexVal(sink, node);

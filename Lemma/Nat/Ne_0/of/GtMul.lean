@@ -1,5 +1,4 @@
-import Theorem.Nat.Gt_0.of.GtMul
-import Initialize.Tactic.Attr.Basic
+import Lemma.Nat.Gt_0.of.GtMul
 open Nat
 
 
@@ -22,9 +21,9 @@ private lemma main
 -- imply
   m ≠ 0 := by
 -- proof
-  rw [Mul.comm] at h
+  rw [mul_comm] at h
   apply left h
 
 
 -- created on 2026-07-13
--- updated on 2026-11-21
+-- updated on 2026-12-04

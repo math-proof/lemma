@@ -1,6 +1,6 @@
 import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.MulMul
-import Lemma.List.ProdAppend.eq.MulProdS
+import Theorem.List.ProdAppend.eq.MulProdS
 import Lemma.List.EqAppendTake__Drop
 open List Nat
 
@@ -19,7 +19,8 @@ private lemma main
   rw [MulMul.comm]
   rw [MulProdS.eq.ProdAppend]
   rw [EqAppendTake__Drop]
-  rw [Mul.comm]
+  rw [mul_comm]
 
 
 -- created on 2025-07-17
+-- updated on 2026-12-04

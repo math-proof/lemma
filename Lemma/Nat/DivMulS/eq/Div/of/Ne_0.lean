@@ -11,7 +11,7 @@ private lemma main
 -- imply
   n * a / (d * a) = n / d := by
 -- proof
-  rw [Mul.comm d a]
+  rw [mul_comm d a]
   rw [Div_Mul.eq.DivDiv]
   rw [EqDivMul.of.Ne_0 h]
 
@@ -23,9 +23,9 @@ private lemma left
 -- imply
   a * n / (a * d) = n / d := by
 -- proof
-  repeat rw [Mul.comm (a := a)]
+  repeat rw [mul_comm (a := a)]
   apply main h
 
 
 -- created on 2026-07-12
--- updated on 2026-11-21
+-- updated on 2026-12-04

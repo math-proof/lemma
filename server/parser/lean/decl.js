@@ -1,5 +1,5 @@
 /**
- * Declarations and binders: `Lean_def`, `theorem` / `abbrev` / `lemma`,
+ * Declarations and binders: `LeanDef`, `theorem` / `abbrev` / `lemma`,
  * `let` / `have` / `set` / `replace` / `show`. JS also has `where`, `class`,
  * `instance`, `macro`, and `syntax` live in this cluster.
  *
@@ -8,12 +8,12 @@
  * call time, so the import graph follows the inheritance tree.
  */
 import { LeanArgs, LeanBinary, LeanUnary } from './abstract.js';
-import { LeanBy, LeanDeclarationEquations, LeanSyntax } from './tactic.js';
+import { LeanBy, LeanDeclarationEquations, LeanTacticSyntax } from './tactic.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
 
-export class Lean_def extends LeanArgs {
+export class LeanDef extends LeanArgs {
     static { this.register(); }
 
     get stack_priority() {
@@ -44,7 +44,7 @@ export class Lean_def extends LeanArgs {
             level = name instanceof L.Lean ? name.level : 0;
         }
         super([name], indent, level, parent);
-        // Declaration diagnostics start at the keyword even when an attribute is attached.
+        // Anchor the declaration at its keyword until an attribute is attached.
         if (Lean.currentLine != null) this.line = Lean.currentLine;
         this.args.unshift(null);
         this.kwargs.accessibility = accessibility;
@@ -72,7 +72,10 @@ export class Lean_def extends LeanArgs {
 
     set attribute(v) {
         this.args[0] = v;
-        if (v) v.parent = this;
+        if (v) {
+            v.parent = this;
+            this.line = v.line;
+        }
     }
 
     get assignment() {
@@ -82,8 +85,8 @@ export class Lean_def extends LeanArgs {
     static openEquations(node, indent, newlineCount) {
         for (let p = node; p; p = p.parent) {
             if (p instanceof L.LeanAssign || p instanceof LeanDeclarationEquations) return null;
-            const declaration = p instanceof Lean_def;
-            const local = p instanceof L.Lean_let;
+            const declaration = p instanceof LeanDef;
+            const local = p instanceof L.LeanLet;
             if (!declaration && !local) continue;
             if (indent <= p.indent) return null;
             const header = declaration ? p.assignment : p.arg;
@@ -188,12 +191,12 @@ export class Lean_def extends LeanArgs {
 
     relocate_last_comment() {
         const assignment = this.assignment;
-        if (assignment instanceof L.LeanAssign || assignment instanceof L.Lean_where)
+        if (assignment instanceof L.LeanAssign || assignment instanceof L.LeanWhere)
             assignment.relocate_last_comment();
     }
 
     /**
-     * Port of `Lean_def::insert_newline`.
+     * Port of `LeanDef::insert_newline`.
      * Stops indented proof lines from bubbling to `LeanModule` (which would throw).
      */
     insert_newline(caret, newline_count, indent, next) {
@@ -234,7 +237,7 @@ export class Lean_def extends LeanArgs {
     }
 }
 
-export class Lean_lemma extends Lean_def {
+export class LeanLemma extends LeanDef {
     static { this.register(); }
 
     echo() {
@@ -247,7 +250,7 @@ export class Lean_lemma extends Lean_def {
                 for (let i = stmts.length - 1; i >= 0; i--) {
                     const stmt = stmts[i];
                     if (stmt.is_comment()) continue;
-                    if (stmt instanceof L.LeanTactic || stmt instanceof Lean_let) {
+                    if (stmt instanceof L.LeanTactic || stmt instanceof LeanLet) {
                         const token = stmt.get_echo_token();
                         // try echo ⊢
                         if (token) {
@@ -269,11 +272,7 @@ export class Lean_lemma extends Lean_def {
 }
 
 /** A `theorem` is rendered (and echoed) exactly like a `lemma`. */
-export class Lean_theorem extends Lean_lemma {
-    static { this.register(); }
-}
-
-export class Lean_abbrev extends Lean_def {
+export class LeanTheorem extends LeanLemma {
     static { this.register(); }
 }
 
@@ -401,7 +400,7 @@ export class LeanDecreasingBy extends LeanBy {
     }
 }
 
-export class Lean_where extends LeanBinary {
+export class LeanWhere extends LeanBinary {
     static { this.register(); }
 
     static input_priority = 18;
@@ -415,7 +414,15 @@ export class Lean_where extends LeanBinary {
     }
 
     sep() {
-        return this.rhs instanceof L.LeanCaret ? ' ' : '\n';
+        if (this.rhs instanceof L.LeanCaret) {
+            // `where` heads an equation block (`inductive Foo where | …`): the
+            // alternatives live in the parent `LeanDeclarationEquations`, whose
+            // own `\n` join supplies the line break — emit no separator here so
+            // we don't get a trailing space or a doubled newline before `|`.
+            if (this.parent instanceof L.LeanDeclarationEquations) return '';
+            return ' ';
+        }
+        return '\n';
     }
 
     /**
@@ -449,24 +456,24 @@ export class Lean_where extends LeanBinary {
     }
 }
 
-export class Lean_class extends Lean_def {
+export class LeanClass extends LeanDef {
     static { this.register(); }
 }
 
-export class Lean_instance extends Lean_def {
+export class LeanInstance extends LeanDef {
     static { this.register(); }
 }
 
-export class Lean_macro extends Lean_def {
+export class LeanMacro extends LeanDef {
     static { this.register(); }
 }
 
-export class Lean_syntax extends Lean_def {
+export class LeanSyntax extends LeanDef {
     static { this.register(); }
 }
 
 // binding tactic
-export class Lean_let extends LeanSyntax {
+export class LeanLet extends LeanTacticSyntax {
     static { this.register(); }
 
     static input_priority = 7;
@@ -509,7 +516,7 @@ export class Lean_let extends LeanSyntax {
         if (node instanceof L.LeanPairedGroup && !(node instanceof L.LeanParenthesis)) return null;
         if (Array.isArray(node.args)) {
             for (const a of node.args) {
-                const found = Lean_let.findNestedByStatements(a, seen);
+                const found = LeanLet.findNestedByStatements(a, seen);
                 if (found) return found;
             }
         }
@@ -521,7 +528,7 @@ export class Lean_let extends LeanSyntax {
      * Top-level := by is handled directly in echo(); this covers the same split when by is nested in a term.
      */
     static echoNestedByBodies(node) {
-        const nested = Lean_let.findNestedByStatements(node);
+        const nested = LeanLet.findNestedByStatements(node);
         if (nested) {
             nested.stmts.echo();
             return;
@@ -548,7 +555,7 @@ export class Lean_let extends LeanSyntax {
             proof.echo();
         } else if (proof) {
             // have h : T := funext fun om |-> by ... -- RHS is a term, not by; still split the nested tactic block.
-            Lean_let.echoNestedByBodies(proof);
+            LeanLet.echoNestedByBodies(proof);
         }
         if (token) {
             return [1, this, new L.LeanTactic('echo', token, this.indent, token.level)];
@@ -609,13 +616,13 @@ export class Lean_let extends LeanSyntax {
         const parent = this.parent;
         if (parent instanceof L.LeanColon || parent instanceof L.LeanAssign) return parent.rhs === this;
         if (parent instanceof L.LeanParenthesis) return true;
-        if (parent instanceof Lean_let) return parent.semicolon === true && parent.args[1] === this;
+        if (parent instanceof LeanLet) return parent.semicolon === true && parent.args[1] === this;
         // `(h :⏎    let r := f; P r)`: the newline after `:` wraps the type in `LeanStatements`
         // (the lemma's own `:⏎ let …` conclusion is not affected: its colon is not inside `( … )` / `have`)
         if (parent instanceof L.LeanStatements) {
             const colon = parent.parent;
             return colon instanceof L.LeanColon && colon.rhs === parent &&
-                (colon.parent instanceof L.LeanParenthesis || colon.parent instanceof Lean_let);
+                (colon.parent instanceof L.LeanParenthesis || colon.parent instanceof LeanLet);
         }
         return false;
     }
@@ -646,7 +653,7 @@ export class Lean_let extends LeanSyntax {
     is_indented() {
         const parent = this.parent;
         // term-mode `(h : let r := f; P r)`: inline, no leading indentation
-        if (parent instanceof L.LeanColon || parent instanceof L.LeanParenthesis || parent instanceof Lean_let)
+        if (parent instanceof L.LeanColon || parent instanceof L.LeanParenthesis || parent instanceof LeanLet)
             if (this.is_term()) return false;
         // `ideal U := let _ := e` — the let is the value, on the `:=` line.
         if (parent instanceof L.LeanAssign && this.is_term() && this.line != null && this.line === parent.line)
@@ -690,7 +697,7 @@ export class Lean_let extends LeanSyntax {
             // Term proof with nested by (funext fun om |-> by ...): flatten like := by
             if (proof) {
                 const self = this.clone();
-                const nested = Lean_let.findNestedByStatements(self.args[0].rhs);
+                const nested = LeanLet.findNestedByStatements(self.args[0].rhs);
                 if (nested) {
                     const stmts = nested.stmts;
                     nested.by.arg = new L.LeanCaret(nested.by.indent, nested.by.level);
@@ -747,7 +754,7 @@ export class Lean_let extends LeanSyntax {
     }
 }
 
-export class Lean_have extends Lean_let {
+export class LeanHave extends LeanLet {
     static { this.register(); }
 
     get command() {
@@ -807,7 +814,7 @@ export class Lean_have extends Lean_let {
     }
 }
 
-export class Lean_set extends Lean_let {
+export class LeanSet extends LeanLet {
     static { this.register(); }
 
     get command() {
@@ -820,7 +827,7 @@ export class Lean_set extends Lean_let {
 }
 
 /** `replace h : T := proof` — same shape as `have`, but replaces the hypothesis `h`. */
-export class Lean_replace extends Lean_have {
+export class LeanReplace extends LeanHave {
     static { this.register(); }
 
     get command() {
@@ -832,7 +839,7 @@ export class Lean_replace extends Lean_have {
     }
 }
 
-export class Lean_show extends LeanSyntax {
+export class LeanShow extends LeanTacticSyntax {
     static { this.register(); }
 
     /**
@@ -844,8 +851,8 @@ export class Lean_show extends LeanSyntax {
      */
     static continueFrom(node, indent, newline_count) {
         for (let p = node.parent; p; p = p.parent) {
-            if (p instanceof L.Lean_def || p instanceof L.LeanModule) return null;
-            if (!(p instanceof Lean_show)) continue;
+            if (p instanceof L.LeanDef || p instanceof L.LeanModule) return null;
+            if (!(p instanceof LeanShow)) continue;
             if (p.indent >= indent) continue;
             if (p.args.some((a) => a instanceof L.LeanFrom)) return null;
             const caret = new L.LeanCaret(indent, node.level).stampFollowingLine(Math.max(0, newline_count - 1));

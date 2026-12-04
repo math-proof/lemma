@@ -59,9 +59,9 @@ export async function collectDocstringLinkWarnings(source) {
     try {
         const warnings = [];
         for (const token of docs) {
-            const attachedToMain = /^\s*@\[\s*path\b[^\]]*\]\s*private\s+lemma\s+main\b/.test(
-                source.slice(token.index + token[0].length));
-            const { findings } = await checkDocstringLinksMysql(token[0].slice(3, -2), db, attachedToMain);
+            // A module reference in *any* docstring must be a `?lemma=` link, not
+            // only in the attribute docstring attached to `@[path] … lemma main`.
+            const { findings } = await checkDocstringLinksMysql(token[0].slice(3, -2), db, true);
             for (const { rule, offset, message } of findings) {
                 const before = source.slice(0, token.index + 3 + offset);
                 warnings.push([rule, before.split('\n').length, before.length - before.lastIndexOf('\n'), message]);

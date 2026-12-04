@@ -1,8 +1,12 @@
-import Lemma.Nat.Mul
 import Lemma.Nat.DivMul.eq.Mul_Div.of.Dvd
 open Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Nat.DivMul.eq.MulDiv.of.Dvd)
+- [comm](?lemma=Nat.MulDiv.eq.DivMul.of.Dvd)
+-/
 @[path, comm]
 private lemma main
   [IntegerRing Z]
@@ -13,10 +17,10 @@ private lemma main
 -- imply
   a * c / b = a / b * c := by
 -- proof
-  rw [Mul.comm]
-  rw [Mul.comm (b := c)]
+  rw [mul_comm]
+  rw [mul_comm (b := c)]
   apply DivMul.eq.Mul_Div.of.Dvd h
 
 
 -- created on 2025-07-05
--- updated on 2025-10-24
+-- updated on 2026-12-04

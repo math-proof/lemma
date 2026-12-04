@@ -1,4 +1,3 @@
-import Lemma.Hyperreal.EqSt
 import Lemma.Hyperreal.Infinite.is.InfiniteAdd
 import Lemma.Hyperreal.Infinite.of.InfiniteDiv.NotInfinitesimal
 import Lemma.Hyperreal.Infinite.of.InfinitesimalDiv.NotInfinitesimal
@@ -77,7 +76,7 @@ private lemma main
       simp
       conv_rhs =>
         arg 2
-        rw [Mul.comm (a := a) (b := b)]
+        rw [mul_comm (a := a) (b := b)]
       repeat rw [MulMul.eq.Mul_Mul]
       repeat rw [Div_Mul.eq.Div1.of.Ne_0 (by assumption)]
       simp [Mul.eq.Square]
@@ -99,3 +98,4 @@ private lemma main
 
 
 -- created on 2025-12-20
+-- updated on 2026-12-04

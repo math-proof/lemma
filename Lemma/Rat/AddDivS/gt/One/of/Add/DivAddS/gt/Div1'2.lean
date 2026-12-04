@@ -1,5 +1,4 @@
 import Lemma.Nat.Mul2.eq.Add
-import Lemma.Nat.Mul
 import Lemma.Nat.AddAdd
 import Lemma.Nat.Mul_Add.eq.AddMulS
 import Lemma.Rat.DivDiv.eq.Div_Mul
@@ -31,7 +30,7 @@ private lemma main
   rw [AddAdd.comm] at h₁
   simp only [Add.eq.Mul2] at h₁
   rw [AddMulS.eq.Mul_Add] at h₁
-  rw [Mul.comm] at h₁
+  rw [mul_comm] at h₁
   rw [Div_Mul.eq.DivDiv] at h₁
   have h₁ := GtMulS.of.Gt.Gt_0 h₁ (by norm_num : (2 : α) > 0)
   simp at h₁
@@ -41,3 +40,4 @@ private lemma main
 
 
 -- created on 2024-11-28
+-- updated on 2026-12-04

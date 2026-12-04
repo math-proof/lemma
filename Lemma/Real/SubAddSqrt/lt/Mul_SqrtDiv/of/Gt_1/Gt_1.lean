@@ -3,8 +3,6 @@ import Lemma.Int.Lt.of.LtSquareS.Ge_0
 import Lemma.Int.Le0Mul.of.Ge_0.Ge_0
 import Lemma.Nat.SquareMul.eq.MulSquareS
 import Lemma.Rat.Div.ge.Zero.of.Ge_0.Gt_0
-import Lemma.Rat.DivMul.eq.MulDiv
-import Lemma.Rat.EqDivSquare
 import Lemma.Nat.Mul_Add.eq.AddMulS
 import Lemma.Int.SubMul.eq.MulSub_1
 import Lemma.Int.SubSub
@@ -46,7 +44,7 @@ private lemma main
       rw [Square.eq.Mul]
       rw [@Int.SubMulS.eq.MulSub]
       rw [EqSub_Sub]
-      rw [Mul.comm]
+      rw [mul_comm]
       rw [MulMul.comm.rotate]
       rw [@Int.SubMulS.eq.MulSub]
       rw [AddMulS.eq.MulAdd]
@@ -72,3 +70,4 @@ private lemma main
 
 
 -- created on 2025-04-06
+-- updated on 2026-12-04

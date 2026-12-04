@@ -77,7 +77,7 @@ private lemma main
             rw [Mul_Mul.eq.MulMul (a := s[0])] at h_it
             rw [MulMul.comm] at h_it
             rw [← Prod.eq.Mul_ProdTail.of.GtLength_0 (by linarith)] at h_it
-            rw [Mul.comm (a := s.prod)] at h_it
+            rw [mul_comm (a := s.prod)] at h_it
             rw [← MulProd_Mul_Prod.eq.Mul_Prod s n d] at h_it
             obtain ⟨i'', j'', h_eq⟩ := Any_EqAddMul.of.Lt_Mul h_it
             obtain ⟨h_i''_eq, h_j''_eq⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_eq.symm
@@ -120,4 +120,4 @@ private lemma main
 
 
 -- created on 2025-07-05
--- updated on 2026-10-26
+-- updated on 2026-12-04

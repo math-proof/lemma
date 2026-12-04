@@ -38,7 +38,7 @@ const LEMMA_ROOT = path.join(REPO_ROOT, "Lemma");
 /** Where `--index` writes and the server reads the structural index. */
 export const DEFAULT_INDEX_FILE = path.join(HERE, "leanIndex.json");
 
-const LEMMA_DECLS = new Set(["Lean_lemma", "Lean_theorem"]);
+const LEMMA_DECLS = new Set(["LeanLemma", "LeanTheorem"]);
 const OPS_RE = /[A-Za-z][A-Za-z0-9]*/g;
 
 function classOf(node) {

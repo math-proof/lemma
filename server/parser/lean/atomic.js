@@ -5,7 +5,7 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { constantHeads, escapeSpecialsForLatex, isVariableHead } from './utility.js';
+import { constantHeads, escapeSpecialsForLatex, isMathVariable } from './utility.js';
 import { LeanBinary } from './abstract.js';
 import { Lean } from './base.js';
 
@@ -126,7 +126,7 @@ function moduleOpens(node, namespace) {
                     yes = !p.local;
                     break;
                 }
-                if (p instanceof L.Lean_def || p instanceof L.Lean_lemma || p instanceof L.Lean_theorem) break;
+                if (p instanceof L.LeanDef || p instanceof L.LeanLemma || p instanceof L.LeanTheorem) break;
                 p = p.parent;
             }
         }
@@ -319,7 +319,7 @@ export class LeanToken extends Lean {
         if (this.text === 'I') return 'I';
         const constantHead = constantHeads.get(this.text);
         if (constantHead) return { [constantHead]: [] };
-        if (this.is_variable() && !this.text.startsWith('_') && !isVariableHead(this.text)) {
+        if (this.is_variable() && !this.text.startsWith('_') && !isMathVariable(this.text)) {
             const head = this.text.charAt(0).toUpperCase() + this.text.slice(1);
             return { [head]: [] };
         }
@@ -462,7 +462,7 @@ export class LeanLineComment extends Lean {
                     (parent = parent.parent) instanceof L.LeanArgsIndented &&
                     (parent = parent.parent) instanceof L.LeanColon &&
                     (parent = parent.parent) instanceof L.LeanAssign &&
-                    parent.parent instanceof L.Lean_lemma
+                    parent.parent instanceof L.LeanLemma
                 )
                     return false;
                 break;
@@ -474,17 +474,17 @@ export class LeanLineComment extends Lean {
                     if ((parent = parent.parent) instanceof L.LeanAssign) {
                         const gp = parent.parent;
                         // `lemma t := by\n-- proof` and `lemma t : T where\n  f := by\n-- proof`.
-                        if (gp instanceof L.Lean_lemma) return false;
+                        if (gp instanceof L.LeanLemma) return false;
                         if (
                             gp instanceof L.LeanStatements &&
                             gp.structInst === true &&
-                            gp.parent instanceof L.Lean_where &&
-                            gp.parent.parent instanceof L.Lean_def
+                            gp.parent instanceof L.LeanWhere &&
+                            gp.parent.parent instanceof L.LeanDef
                         )
                             return false;
                     }
                 } else if (parent instanceof L.LeanArgsNewLineSeparated) {
-                    if ((parent = parent.parent) instanceof L.LeanAssign && parent.parent instanceof L.Lean_lemma)
+                    if ((parent = parent.parent) instanceof L.LeanAssign && parent.parent instanceof L.LeanLemma)
                         return false;
                 }
             }
@@ -494,7 +494,7 @@ export class LeanLineComment extends Lean {
                     parent instanceof L.LeanStatements &&
                     (parent = parent.parent) instanceof L.LeanColon &&
                     (parent = parent.parent) instanceof L.LeanAssign &&
-                    parent.parent instanceof L.Lean_lemma
+                    parent.parent instanceof L.LeanLemma
                 )
                     return false;
                 break;

@@ -1,4 +1,3 @@
-import Lemma.Nat.Mul
 import Lemma.Bool.BFnIteS.eq.IteAnd.of.All_Eq
 open Nat Bool
 
@@ -27,7 +26,6 @@ private lemma main
 -- proof
   apply BFnIteS.eq.IteAnd Mul.mul
 
-
 @[path]
 private lemma swap
   [Decidable p]
@@ -50,8 +48,8 @@ private lemma swap
   else
     a' * b' :=
 -- proof
-  BFnIteS.eq.IteAnd.of.All_Eq fun a b => Mul.comm (a := a) (b := b)
+  BFnIteS.eq.IteAnd.of.All_Eq fun a b => mul_comm (a := a) (b := b)
 
 
 -- created on 2025-04-18
--- updated on 2025-04-28
+-- updated on 2026-12-04

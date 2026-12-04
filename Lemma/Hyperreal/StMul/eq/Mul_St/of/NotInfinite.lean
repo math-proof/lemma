@@ -1,5 +1,4 @@
 import Lemma.Hyperreal.StMul.eq.MulSt.of.NotInfinite
-import Lemma.Nat.Mul
 open Hyperreal Nat ArchimedeanClass
 
 
@@ -12,9 +11,10 @@ private lemma main
 -- imply
   stdPart (r * x) = r * stdPart x := by
 -- proof
-  rw [Mul.comm]
+  rw [mul_comm]
   rw [StMul.eq.MulSt.of.NotInfinite h]
-  rw [Mul.comm]
+  rw [mul_comm]
 
 
 -- created on 2025-12-17
+-- updated on 2026-12-04

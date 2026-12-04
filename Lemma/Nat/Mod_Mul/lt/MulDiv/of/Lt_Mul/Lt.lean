@@ -42,7 +42,7 @@ private lemma main
   rw [← h_q_div, ← h_r_mod]
   have h_add_mul := AddMul.lt.Mul.of.Lt.Lt h_i (LtMod.of.Ne_0 h_D_0 t)
   rw [← h_r_mod] at h_add_mul
-  rw [Mul.comm (a := δ)] at h_add_mul
+  rw [mul_comm (a := δ)] at h_add_mul
   rw [← h_qr]
   rw [MulMul.eq.Mul_Mul]
   rw [Mul_Mul.eq.MulMul (a := n)]
@@ -86,3 +86,4 @@ private lemma main
 
 
 -- created on 2026-08-04
+-- updated on 2026-12-04

@@ -1,4 +1,4 @@
-import Lemma.Nat.Mul
+import Initialize.Tactic.Attr.Basic
 open Nat
 
 
@@ -12,7 +12,6 @@ private lemma left
 -- proof
   Nat.mul_add_div h a b
 
-
 @[path]
 private lemma main
 -- given
@@ -21,8 +20,9 @@ private lemma main
 -- imply
   (a * c + b) / c = a + b / c := by
 -- proof
-  rw [Mul.comm]
+  rw [mul_comm]
   apply left h
 
 
 -- created on 2025-10-21
+-- updated on 2026-12-04

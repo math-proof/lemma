@@ -221,7 +221,6 @@ import { nextChangeFile } from "../js/scmNavigation.js";
 
 const props = defineProps({
   sidebarWidth: Number,
-  status: Object,
   selected: Object,
   viewAsTree: Boolean,
   stagedOpen: Boolean,
@@ -244,6 +243,8 @@ const self = new Vue({
       menuOpen: false, // commit "More Actions" dropdown
       contextMenu: null, // { x, y, target, directory, staged }
       treeOpen: {}, // folder path -> false when collapsed; folders default open
+      // Git status snapshot — this component owns it (fetched + polled here).
+      status: { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
     };
   },
 
@@ -261,6 +262,8 @@ const self = new Vue({
     document.addEventListener('keydown', this._onDocKeydown, true);
     window.addEventListener('resize', this._closeContextOnScroll);
     document.querySelector('.groups')?.addEventListener('scroll', this._closeContextOnScroll, true);
+    // Own the status polling — this component is always mounted (v-show).
+    this._poll = setInterval(() => this.loadStatus(), 5000);
   },
 
   unmounted() {
@@ -268,6 +271,7 @@ const self = new Vue({
     document.removeEventListener('keydown', this._onDocKeydown, true);
     window.removeEventListener('resize', this._closeContextOnScroll);
     document.querySelector('.groups')?.removeEventListener('scroll', this._closeContextOnScroll, true);
+    if (this._poll) clearInterval(this._poll);
   },
 
   watch: {
@@ -538,6 +542,17 @@ const self = new Vue({
       emit('commit-message', `Update ${list}`);
     },
     syncChanges() { emit('sync'); },
+    /* Fetch the git status snapshot and hand it to the parent for editor-side
+       reconciliation. Called on mount, every 5s, and after mutations. */
+    async loadStatus() {
+      try {
+        const { data } = await axios.get('api/git/status.json');
+        if (data && data.ok) {
+          this.status = data;
+          this.$parent?.reconcileStatus?.(data);
+        }
+      } catch (e) { /* keep previous status; transient */ }
+    },
     refresh() { emit('refresh'); },
     doCommit(mode = 'commit') {
       this.menuOpen = false;
@@ -547,7 +562,7 @@ const self = new Vue({
 });
 
 const {
-  menuOpen, contextMenu, treeOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  status, menuOpen, contextMenu, treeOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,

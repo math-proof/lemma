@@ -83,7 +83,7 @@ private lemma congr_idx
   simp [h_r'_mod, h_r_mod, h_rₐ_mod]
   rw [DivDiv.comm]
   simp [DivDiv.eq.Div_Mul]
-  rw [Mul.comm (a := s[i.val])]
+  rw [mul_comm (a := s[i.val])]
   rw [Mul_Mul.eq.MulMul]
   rw [MulMul.eq.Mul_Mul]
   conv_lhs =>
@@ -97,7 +97,7 @@ private lemma congr_idx
     k % (((s.take ↑i).drop (↑i - d)).prod * (s.drop (↑i + 1)).prod) /
       ((s.drop (↑i + 1)).prod * ((s.take ↑i).drop (↑i - d)).prod) = 0 := by
     apply Div.eq.Zero.of.Lt
-    rw [Mul.comm]
+    rw [mul_comm]
     exact Nat.mod_lt _ (Lt0Mul.of.Gt_0.Gt_0 (by grind) (by grind))
   simp [h_div0]
   left
@@ -272,3 +272,4 @@ private lemma main
 
 
 -- created on 2025-11-16
+-- updated on 2026-12-04

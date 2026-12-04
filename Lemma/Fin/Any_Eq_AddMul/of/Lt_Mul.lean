@@ -1,9 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Any_EqAddMul.of.Lt_Mul
+public import Lemma.Nat.Any_EqAddMul.of.Lt_Mul
 public import Mathlib
 open Nat
-public section
 
 
 @[path]
@@ -19,4 +18,4 @@ private lemma main
 
 
 -- created on 2025-12-01
--- updated on 2026-11-29
+-- updated on 2026-12-04

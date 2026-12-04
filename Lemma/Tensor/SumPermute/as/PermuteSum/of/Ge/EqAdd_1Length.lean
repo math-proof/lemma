@@ -107,13 +107,12 @@ private lemma get_tail
       erw [Div.eq.Zero.of.Lt h_t]
       apply EqAddMulDiv
     ·
-      conv_rhs => rw [Mul.comm]
+      conv_rhs => rw [mul_comm]
       apply AddMul.lt.Mul.of.Lt.Lt h_t
       apply LtMod.of.Gt_0
       grind
   ·
     simp [Rotate.eq.AppendDrop__Take]
-
 
 @[path]
 private lemma main
@@ -258,4 +257,4 @@ private lemma main
 
 
 -- created on 2025-11-16
--- updated on 2026-10-26
+-- updated on 2026-12-04

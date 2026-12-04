@@ -11,9 +11,9 @@ for (const separator of [' ', '\n']) {
         const inner = outer.localCommand;
         assert.equal(inner.parent, outer);
         assert.equal(inner.scoped, true);
-        assert.equal(inner.localCommand.constructor.name, 'Lean_def');
+        assert.equal(inner.localCommand.constructor.name, 'LeanDef');
         assert.equal(inner.localCommand.parent, inner);
-        assert.equal(following.constructor.name, 'Lean_def');
+        assert.equal(following.constructor.name, 'LeanDef');
         assert.equal(String(tree), source);
     });
 }

@@ -50,7 +50,7 @@ private lemma main
     rw [Add.comm] at this
     rw [Sub_Add.eq.SubSub] at this
     have := Eq.of.Sub this
-    rw [Mul.comm (a := d)] at this
+    rw [mul_comm (a := d)] at this
     have := Neg.of.Eq this
     rw [NegSub.eq.Sub] at this
     rw [Sub_Neg.eq.Add] at this
@@ -68,4 +68,4 @@ private lemma main
 
 
 -- created on 2018-05-25
--- updated on 2025-04-04
+-- updated on 2026-12-04

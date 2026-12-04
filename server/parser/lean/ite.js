@@ -141,9 +141,9 @@ export class LeanIte extends LeanArgs {
         if (caret === this.then) {
             if (indent <= this.indent && next !== 'else' && !(caret instanceof L.LeanCaret))
                 return super.insert_newline(caret, newline_count, indent, next);
-            if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.Lean_let || next === 'else')
+            if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.LeanLet || next === 'else')
                 this.not_inline();
-            if (caret instanceof L.LeanTactic || caret instanceof L.Lean_let) {
+            if (caret instanceof L.LeanTactic || caret instanceof L.LeanLet) {
                 const stmt = new L.LeanStatements([caret], caret.indent, caret.level);
                 this.then = stmt;
                 // The break before `else` is emitted by `strFormat`. A caret in
@@ -158,7 +158,7 @@ export class LeanIte extends LeanArgs {
             return caret;
         }
         if (caret === this.else) {
-            if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.Lean_let) {
+            if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.LeanLet) {
                 this.not_inline();
                 this.newlineBehindElse = true;
             }
@@ -169,7 +169,7 @@ export class LeanIte extends LeanArgs {
                 caret.stampFollowingLine(newline_count - 1);
                 return caret;
             }
-            if (indent > this.indent && (caret instanceof L.LeanTactic || caret instanceof L.Lean_let)) {
+            if (indent > this.indent && (caret instanceof L.LeanTactic || caret instanceof L.LeanLet)) {
                 const stmt = new L.LeanStatements([caret], caret.indent, caret.level);
                 this.else = stmt;
                 for (let i = 0; i < newline_count; i++) {
@@ -185,7 +185,7 @@ export class LeanIte extends LeanArgs {
     insert_tactic(caret, func) {
         if (caret instanceof L.LeanCaret && Lean.currentLine === this.line) {
             let scope = this.parent;
-            while (scope && !(scope instanceof L.LeanBy || scope instanceof L.Lean_def)) scope = scope.parent;
+            while (scope && !(scope instanceof L.LeanBy || scope instanceof L.LeanDef)) scope = scope.parent;
             if (!(scope instanceof L.LeanBy)) return this.insert_word(caret, func);
         }
         if (caret instanceof L.LeanCaret) {

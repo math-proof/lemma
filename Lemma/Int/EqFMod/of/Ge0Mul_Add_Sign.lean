@@ -40,7 +40,7 @@ private lemma main
     rw [Add_Neg.eq.Sub] at h
     rw [SubSub.eq.Sub_Add] at h
     have := LeAdd_1.of.Lt h_d
-    rw [Mul.comm] at h
+    rw [mul_comm] at h
     have h_Mem : n ∈ Icc (d + 1) 0 := by
       apply In_Icc.of.Ge0MulSubS.Le _ this
       norm_num
@@ -49,4 +49,4 @@ private lemma main
 
 
 -- created on 2025-03-29
--- updated on 2025-03-30
+-- updated on 2026-12-04

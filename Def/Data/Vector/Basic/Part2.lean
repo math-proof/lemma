@@ -13,8 +13,7 @@ def transpose (xs : Vector (Vector α n) m) : Vector (Vector α m) n :=
   (range n).map fun j => (range m).map fun i => xs[i][j]
 
 def splitAt {s : List ℕ} (v : Vector α s.prod) (d : ℕ) : Vector (Vector α (s.drop d).prod) (s.take d).prod :=
-  -- Inline of List.Prod.eq.MulProdS: that Theorem module imports Theorem.Nat.Mul,
-  -- whose public `Comm` clashes with Theorem.Nat.Add pulled in via LengthRange.
+  -- Inline of List.Prod.eq.MulProdS.
   let v : Vector α ((s.take d).prod * (s.drop d).prod) :=
     cast (by simp [List.prod_take_mul_prod_drop]) v
   v.unflatten

@@ -1,4 +1,4 @@
-import Theorem.Nat.LtDiv.of.Lt_Mul
+import Lemma.Nat.LtDiv.of.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 open Nat Vector
 

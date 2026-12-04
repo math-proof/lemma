@@ -32,12 +32,12 @@ private lemma main
     intro x
     have := Le0Add_MulSquare_SumSquare (s := s) (x := x) (a := a) (b := b)
     rw [← hA, ← hC, ← hB] at this
-    rw [Mul.comm (a := 2)] at this
+    rw [mul_comm (a := 2)] at this
     rw [MulMul.eq.Mul_Mul] at this
     rw [EqMul_Div.of.Ne_0 (by norm_num : (2 : ℝ) ≠ 0)] at this
-    rw [Mul.comm] at this
-    rwa [Mul.comm (a := x²)] at this
+    rw [mul_comm] at this
+    rwa [mul_comm (a := x²)] at this
 
 
 -- created on 2025-06-06
--- updated on 2026-10-26
+-- updated on 2026-12-04

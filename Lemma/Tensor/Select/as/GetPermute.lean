@@ -169,7 +169,7 @@ private lemma main
             have h_lt : ↑i * (s.eraseIdx ↑d).prod + ↑t < ((s.take (↑d + 1)).take ((s.take (↑d + 1)).length - (1 - (-d : ℤ)).toNat) ++ ((s.take (↑d + 1)).drop ((s.take (↑d + 1)).length - (1 - (-d : ℤ)).toNat)).rotate ((1 - (-d : ℤ)).toNat ⊓ (s.take (↑d + 1)).length - 1)).prod * (s.drop (↑d + 1)).prod := by
               simp only [h_toNat]
               simp [ProdRotate.eq.Prod]
-              rw [Mul.comm (b := s[d.val])]
+              rw [mul_comm (b := s[d.val])]
               rw [MulMul.eq.Mul_Mul]
               rw [← ProdEraseIdx.eq.MulProdS]
               apply AddMul.lt.Mul.of.Lt.Lt i.isLt h_t
@@ -219,7 +219,7 @@ private lemma main
                 rw [Add.comm (a := i.val), Add_Add.eq.AddAdd]
                 simp
                 rw [DivDiv.eq.Div_Mul]
-                rw [Mul.comm (b := (s.take ↑d).prod)]
+                rw [mul_comm (b := (s.take ↑d).prod)]
                 rw [ProdEraseIdx.eq.MulProdS] at h_t
                 simp [Div.eq.Zero.of.Lt h_t]
                 left
@@ -241,4 +241,4 @@ private lemma main
 
 
 -- created on 2025-11-22
--- updated on 2026-10-26
+-- updated on 2026-12-04

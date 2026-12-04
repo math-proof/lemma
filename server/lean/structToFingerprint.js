@@ -96,14 +96,16 @@ const PROPERTY_HEAD = {
 
 const lastSegment = (name) => String(name ?? '').split('.').pop() || '';
 const cap = (s) => (s ? s.charAt(0).toUpperCase() + s.slice(1) : '');
-// Subscript digits/letters (U+2080–U+209C, U+1D62–U+1D6A, U+2C7C). Superscripts
-// are notation (`x²` = `x ^ 2`), so they are not part of a variable name.
-const SUBSCRIPT_TAIL = /[\u2080-\u2089\u2090-\u209C\u1D62-\u1D6A\u2C7C]+$/u;
-// A single letter plus its subscript is a variable, never a global function
-// head: `r`, `rₐ`, `Rₘ`, and the ASCII form `A_length`, `a_min`, `a_t`, `𝒮_0`.
-const isVariableHead = (s) => {
+// Subscript digits/letters (U+2080–U+209C, U+1D62–U+1D6A, U+2C7C) and primes
+// (`x'`, `x''`) may trail a variable's base letter. Superscripts are notation
+// (`x²` = `x ^ 2`), so they are not part of a variable name.
+const VARIABLE_TAIL = /[\u2080-\u2089\u2090-\u209C\u1D62-\u1D6A\u2C7C']+$/u;
+// A single letter plus trailing subscripts/primes is a variable, never a global
+// function head: `r`, `rₐ`, `Rₘ`, `x'`, and the ASCII form `A_length`, `a_min`,
+// `a_t`, `𝒮_0`.
+const isMathVariable = (s) => {
   const raw = String(s ?? '');
-  const base = raw.replace(SUBSCRIPT_TAIL, '');
+  const base = raw.replace(VARIABLE_TAIL, '');
   if ([...base].length === 1 && /\p{L}/u.test(base)) return true;
   return /^\p{L}_\S+$/u.test(raw);
 };
@@ -268,7 +270,7 @@ function funLikeCoe(args, ctx) {
   const rest = (args ?? []).slice(1).map((arg) => convert(arg, ctx));
   if (fn?.kind === 'const') {
     const seg = lastSegment(fn.value);
-    if (!seg || isVariableHead(seg)) return '_';
+    if (!seg || isMathVariable(seg)) return '_';
     return node(cap(seg), rest);
   }
   const head = fn == null ? '' : convert(fn, ctx);
@@ -293,7 +295,7 @@ function application(name, args, ctx) {
     return integralApplication(args, ctx);
   }
   const seg = lastSegment(name);
-  if (isVariableHead(seg)) return '_';
+  if (isMathVariable(seg)) return '_';
   return node(cap(seg), (args ?? []).map((arg) => convert(arg, ctx)));
 }
 
@@ -311,7 +313,7 @@ function special(struct, ctx) {
     const head = args[0];
     if (!head) return '';
     const name = String(head.name ?? head.op ?? '');
-    if (isVariableHead(name)) return '_';
+    if (isMathVariable(name)) return '_';
     const restConverted = args.slice(1).map((arg) => convert(arg, ctx)).filter((x) => x !== '');
     const hasOwnArgs = Array.isArray(head.args) && head.args.length > 0;
     const isCompoundKind = ['property', 'method', 'special', 'forall', 'operator', 'function'].includes(head.kind);

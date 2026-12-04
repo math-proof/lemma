@@ -2,15 +2,20 @@ import Lemma.Vector.Dot.eq.SumMul
 open Nat Vector
 
 
-@[path]
-private lemma Comm
+/--
+attribute generated:
+- [path](?lemma=Vector.Dot)
+- [comm](?lemma=Vector.Dot.comm)
+-/
+@[path, comm]
+private lemma main
   [CommMagma α] [AddCommMonoid α]
 -- given
   (a b : List.Vector α n) :
 -- imply
   a ⬝ᵥ b = b ⬝ᵥ a := by
 -- proof
-  rw [Dot.eq.SumMul, Dot.eq.SumMul, Mul.comm]
+  rw [Dot.eq.SumMul, Dot.eq.SumMul, mul_comm]
 
 /-- The function view of `Comm`: the dot product is commutative. -/
 @[path]
@@ -27,4 +32,4 @@ private lemma Fun_Comm
 
 
 -- created on 2026-07-29
--- updated on 2026-11-30
+-- updated on 2026-12-04

@@ -2,7 +2,6 @@ import Lemma.Nat.ModEq_Pow2_1
 import Lemma.Nat.ModEq.of.Eq
 import Lemma.Nat.ModEq.of.ModEq.ModEq__AddMul
 import Lemma.Nat.EqAddMulDiv
-import Lemma.Nat.Mul
 open Nat
 
 
@@ -22,4 +21,4 @@ private lemma main
 
 
 -- created on 2025-03-10
--- updated on 2025-03-16
+-- updated on 2026-12-04

@@ -2,7 +2,7 @@ module
 
 public import Abbrev.Analysis.Section_2_1
 public import Theorem.Nat.Zero.eq.One
-public import Theorem.Nat.One.eq.Two
+public import Lemma.Nat.One.eq.Two
 public import Theorem.Nat.Two.eq.Three
 public import Lemma.Nat.Ne0
 public import Theorem.Nat.Four.ne.Zero

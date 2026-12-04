@@ -1,7 +1,12 @@
-import Lemma.Nat.Mul
-open Nat
+import Initialize.Tactic.Attr.Basic
+import Mathlib.Algebra.Field.Defs
 
 
+/--
+attribute generated:
+- [path](?lemma=Rat.DivMul.eq.Mul_Div)
+- [comm](?lemma=Rat.Mul_Div.eq.DivMul)
+-/
 @[path, comm]
 private lemma main
   [DivInvMonoid α]
@@ -12,7 +17,6 @@ private lemma main
 -- proof
   mul_div_assoc a b c
 
-
 @[path, comm]
 private lemma Comm
   [Semifield α]
@@ -22,6 +26,8 @@ private lemma Comm
   b * a / c = a * (b / c) := by
 -- proof
   rw [← main]
-  rw [Mul.comm]
+  rw [mul_comm]
+
 
 -- created on 2024-07-01
+-- updated on 2026-12-04

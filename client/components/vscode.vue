@@ -2,23 +2,16 @@
   <div class="vscode-app">
     <div class="vscode-body">
       <!-- VSCode activity bar (entries contributed by the view SFCs) -->
-      <div class="activity-bar">
-        <div v-for="item in activityItems" :key="item.id" class="ab-icon"
-             :class="{ active: activity === item.id }" :title="item.title"
-             @click="clickActivity(item.id)">
-          <span class="codicon" :class="item.icon" aria-hidden="true"></span>
-          <span v-if="item.badge && (totalChanges || (syncing && item.id === 'scm'))" class="ab-badge" :class="{ 'ab-badge-spin': syncing && item.id === 'scm' }">
-            <template v-if="syncing && item.id === 'scm'"><span class="ab-spinner"></span></template>
-            <template v-else>{{ totalChanges }}</template>
-          </span>
-        </div>
-      </div>
+      <ActivityBar
+        :ref="$refs.ActivityBar"
+        :total-changes="totalChanges"
+        :syncing="syncing" />
 
       <!-- Source Control sidebar (SCM view) -->
       <SourceControl
-        v-if="activity === 'scm'"
+        v-show="currentActivity === 'scm'"
+        :ref="$refs.SourceControl"
         :sidebar-width="sidebarWidth"
-        :status="status"
         :selected="selected"
         :view-as-tree="viewAsTree"
         :staged-open="stagedOpen"
@@ -45,9 +38,9 @@
       <!-- Explorer placeholder sidebar -->
       <!-- Explorer sidebar (VSCode file tree) -->
       <Explorer
-        v-else-if="activity === 'explorer'"
+        v-if="currentActivity === 'explorer'"
         :sidebar-width="sidebarWidth"
-        :status="status"
+        :status="currentStatus"
         :editor-tabs="editorTabs"
         :selected="selected"
         :missing-paths="missingPaths"
@@ -66,9 +59,9 @@
 
       <!-- Search sidebar (VSCode Search view) -->
       <Search
-        v-else-if="activity === 'search' && settingsLoaded"
+        v-else-if="currentActivity === 'search' && settingsLoaded"
         :sidebar-width="sidebarWidth"
-        :status="status"
+        :status="currentStatus"
         :open-paths="searchOpenPaths"
         :history="searchHistory"
         :details-open="searchDetailsOpen"
@@ -85,7 +78,7 @@
       />
 
       <!-- vertical sash: drag to resize the sidebar (Source Control) -->
-      <div class="sidebar-sash" v-if="activity === 'explorer' || activity === 'search' || activity === 'scm'" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
+      <div class="sidebar-sash" v-if="currentActivity === 'explorer' || currentActivity === 'search' || currentActivity === 'scm'" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
 
       <!-- editor / diff area -->
       <main class="main" :class="{ 'panel-maximized': panelOpen && panelMaximized }">
@@ -96,7 +89,7 @@
         <!-- No editor at all: welcome page (a search editor is a tab too).
              Pinned/preview tabs count even if their active selection was lost
              (e.g. a closed diff after its git change disappeared). -->
-        <Welcome v-if="!selected && !editorTabs?.length" @activity="setActivity" />
+        <Welcome v-if="!selected && !editorTabs?.length" />
         <template v-else>
           <div class="diff-tabs">
             <OpenEditorTabs :tabs="editorTabs"
@@ -104,7 +97,7 @@
                             :is-dirty="isDirty"
                             :selected-deleted="selectedDeleted"
                             :missing-paths="missingPaths"
-                            :status="status"
+                            :status="currentStatus"
                             :search-editor-active="searchEditorActive"
                             @activate-tab="activateTab"
                             @close-tab="closeTab" />
@@ -135,6 +128,7 @@
                       @input="onPlainInput" @cursor="onEditorCursor"
                       @pick-file="pickPathFile" />
           <GitDiffEditor v-else
+                         :ref="$refs.GitDiffEditor"
                          :rows="viewRows"
                          :edits="edits"
                          :sel-range="rightSelRange"
@@ -155,7 +149,7 @@
                          @resize="leftPanePct = $event"
                          @pick-file="pickPathFile" />
           </template>
-          <Welcome v-else @activity="setActivity" />
+          <Welcome v-else />
         </template>
         </div>
 
@@ -171,7 +165,7 @@
     </div>
 
     <!-- VSCode status bar -->
-    <StatusBar :status="status" :has-changes="hasChanges" :selected="selected"
+    <StatusBar :status="currentStatus" :has-changes="hasChanges" :selected="selected"
                :cursor-line="cursorLine" :cursor-col="cursorCol"
                :blame-request="blameRequest" :notice="notice"
                :file-language="fileLanguage"
@@ -197,11 +191,13 @@ import axios from "axios";
 // Bottom panel (xterm.js PTY terminal) lives in its own SFC.
 import TerminalPanel from "./TerminalPanel.vue";
 // Source Control sidebar lives in its own SFC.
-import SourceControl, { activity as scmActivity } from "./SourceControl.vue";
+import SourceControl from "./SourceControl.vue";
 // Search sidebar lives in its own SFC.
-import Search, { activity as searchActivity } from "./Search.vue";
+import Search from "./Search.vue";
 // Explorer sidebar lives in its own SFC.
-import Explorer, { activity as explorerActivity } from "./Explorer.vue";
+import Explorer from "./Explorer.vue";
+// VSCode activity bar (icon strip) lives in its own SFC.
+import ActivityBar from "./ActivityBar.vue";
 // Plain (non-diff) code editor lives in its own SFC.
 import CodeEditor from "./CodeEditor.vue";
 // Side-by-side diff editor (breadcrumb + diff view) lives in its own SFC.
@@ -238,12 +234,20 @@ import {
 import { isDiffDirty, serializeDiffDraft, applyBlockRevert, deleteDiffRows } from "../js/diffDraft.js";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
+/* Fallback used before SourceControl (which owns `status`) has mounted. */
+const EMPTY_STATUS = { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 };
+
 const self = new Vue({
+	$refs: {
+		GitDiffEditor: null,
+		ActivityBar: null,
+		SourceControl: null,
+	},
+
 	data() {
 		return {
 			// Maximum entries in Open Editors (preview + pinned + search tabs).
 			openEditorsLimit: 20,
-			status: { branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
 			statusLoaded: false,
 			selected: null,     // { path, staged }
 			diff: null,
@@ -260,9 +264,6 @@ const self = new Vue({
 			edits: {},          // diff.rows index -> edited text (right pane, unsaved)
 			saving: false,
 			viewAsTree: false,  // persisted flat/tree preference; tree collapse state is local to SourceControl
-				activity: 'scm', // 'welcome' | 'explorer' | 'search' | 'scm'  (Source Control shown by default)
-				// Activity-bar entries: each view SFC exports its own icon/title.
-				activityItems: [explorerActivity, searchActivity, scmActivity],
 				showWhitespace: false,
 				changeIdx: -1,
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
@@ -307,11 +308,23 @@ const self = new Vue({
 	},
 
 	computed: {
+		/* ActivityBar owns the live view id (its `activity` data). We read it
+		   through the runtime's synthesize: `$refs.ActivityBar` is a ref whose
+		   .value is the child's expose proxy (proxyRefs), so this stays reactive.
+		   Falls back to 'scm' before the child has mounted (first paint). */
+		currentActivity() {
+			return this.ActivityBar?.activity ?? 'scm';
+		},
+		/* SourceControl owns `status`; the parent reads it through $refs.
+		   Falls back to an empty shape before the child mounts. */
+		currentStatus() {
+			return this.SourceControl?.status ?? EMPTY_STATUS;
+		},
 		totalChanges() {
-			return this.status.staged.length + this.status.changes.length;
+			return this.currentStatus.staged.length + this.currentStatus.changes.length;
 		},
 		hasChanges() {
-			return (this.status.staged.length + this.status.changes.length) > 0;
+			return (this.currentStatus.staged.length + this.currentStatus.changes.length) > 0;
 		},
 		foldsCollapsed() {
 			const folds = (this.viewRows || []).filter(r => r.type === 'fold');
@@ -370,7 +383,7 @@ const self = new Vue({
 		   view represents a deletion (D) — used to render the red "(Deleted)" label. */
 		selectedEntry() {
 			if (!this.selected) return null;
-			const list = this.selected.staged ? this.status.staged : this.status.changes;
+			const list = this.selected.staged ? this.currentStatus.staged : this.currentStatus.changes;
 			return list.find((f) => f.path === this.selected.path) || null;
 		},
 		selectedDeleted() {
@@ -435,13 +448,18 @@ const self = new Vue({
 		/* True when any right-pane cell has been edited since the last load/save,
 		   i.e. an entry in `edits` differs from the row's original right text. */
 		isDirty() {
+			// While a save is in flight, treat the buffer as clean so any async
+			// post-save work (SCM status refresh, diff re-fetch) can't trigger a
+			// spurious "You have unsaved changes — discard?" confirm. The edits
+			// are cleared atomically with the fresh diff in refreshDiffSilent.
+			if (this.saving) return false;
 			if (this.isPlainFile) return this.plainText !== this.plainOriginal;
 			return isDiffDirty(this.diff && this.diff.rows, this.edits);
 		},
 		/* UI state persisted to .vscode/frontend.json (gitignored). */
 		persistentSettings() {
 			return {
-				activity: this.activity,
+				activity: this.currentActivity,
 				panelOpen: this.panelOpen,
 				panelHeight: this.panelHeight,
 				panelMaximized: this.panelMaximized,
@@ -492,45 +510,48 @@ const self = new Vue({
 		},
 
 		/* ---- data loading ---- */
+		/* SourceControl owns the status fetch + polling (it is always mounted).
+		   This delegator keeps existing callers — save/stage/commit/refresh —
+		   working unchanged. */
 		async loadStatus() {
-			try {
-				const { data } = await axios.get('api/git/status.json');
-				if (data && data.ok) {
-					this.status = data;
-					this.statusLoaded = true;
-					const sel = this.selected;
-					// A suggestion only applies while its source file remains active.
-					if (this._pendingStageNav && (!sel || sel.path !== this._pendingStageNav.from)) {
-						this._pendingStageNav = null;
-					}
-					const preferredPath = this._pendingStageNav && this._pendingStageNav.nextPath;
-					const stillThere = sel && (
-						(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
-						(!sel.staged && data.changes.some((f) => f.path === sel.path))
-					);
-					// A file picked from the breadcrumb may have no pending changes; keep it.
-					// On first load (no selection yet) stay on the empty welcome page —
-					// don't auto-open a comparative view.
-					if (sel && !stillThere && sel.path !== this.pinnedPath) {
-						const preferred = preferredPath
-							? data.changes.find((f) => f.path === preferredPath)
-							: null;
-						const nearest = preferred ? null : nextChangeFile(data.changes, sel.path);
-						this._pendingStageNav = null;
-						const first = preferred || nearest || data.changes[0] || data.staged[0];
-						if (first) { this.selectFile(first, !!first.staged); }
-						else {
-							// The diff preview no longer exists. Drop that stale preview
-							// and fall back to the first pinned file/search tab, if any.
-							if (!sel.plain && this.previewTab && this.previewTab.path === sel.path)
-								this.previewTab = null;
-							this.selected = null;
-							this.diff = null;
-							this.activateFirstOpenEditor();
-						}
-					}
+			await this.SourceControl?.loadStatus?.();
+		},
+		/* Called by SourceControl after each successful fetch. The parent keeps
+		   only the editor-side reconciliation (selection/preview), since that
+		   touches tabs and the diff view it owns. */
+		reconcileStatus(data) {
+			this.statusLoaded = true;
+			const sel = this.selected;
+			// A suggestion only applies while its source file remains active.
+			if (this._pendingStageNav && (!sel || sel.path !== this._pendingStageNav.from)) {
+				this._pendingStageNav = null;
+			}
+			const preferredPath = this._pendingStageNav && this._pendingStageNav.nextPath;
+			const stillThere = sel && (
+				(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
+				(!sel.staged && data.changes.some((f) => f.path === sel.path))
+			);
+			// A file picked from the breadcrumb may have no pending changes; keep it.
+			// On first load (no selection yet) stay on the empty welcome page —
+			// don't auto-open a comparative view.
+			if (sel && !stillThere && sel.path !== this.pinnedPath) {
+				const preferred = preferredPath
+					? data.changes.find((f) => f.path === preferredPath)
+					: null;
+				const nearest = preferred ? null : nextChangeFile(data.changes, sel.path);
+				this._pendingStageNav = null;
+				const first = preferred || nearest || data.changes[0] || data.staged[0];
+				if (first) { this.selectFile(first, !!first.staged); }
+				else {
+					// The diff preview no longer exists. Drop that stale preview
+					// and fall back to the first pinned file/search tab, if any.
+					if (!sel.plain && this.previewTab && this.previewTab.path === sel.path)
+						this.previewTab = null;
+					this.selected = null;
+					this.diff = null;
+					this.activateFirstOpenEditor();
 				}
-			} catch (e) { /* keep previous status; transient */ }
+			}
 			this.refreshMissingPaths();
 		},
 
@@ -844,8 +865,8 @@ const self = new Vue({
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.pinnedPath = p;
 			// No git baseline (unknown or untracked) → plain editable editor.
-			const inStaged = this.status.staged.some((f) => f.path === p);
-			const entry = [...this.status.changes, ...this.status.staged].find((f) => f.path === p);
+			const inStaged = this.currentStatus.staged.some((f) => f.path === p);
+			const entry = [...this.currentStatus.changes, ...this.currentStatus.staged].find((f) => f.path === p);
 			const plain = !entry || !!entry.untracked;
 			if (plain) { this.openPlainTab(p); return; }
 			this.cursorOffset = 0;
@@ -879,7 +900,14 @@ const self = new Vue({
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
-				for (const k of keys) if (s[k] !== undefined) this[k] = s[k];
+				for (const k of keys) {
+					if (k === 'activity') {
+						// ActivityBar owns this field; push the restored value into it.
+						if (s.activity !== undefined && this.$mounted?.ActivityBar) this.ActivityBar.activity = s.activity;
+						continue;
+					}
+					if (s[k] !== undefined) this[k] = s[k];
+				}
 				this.searchSidebarState = s.searchSidebar && typeof s.searchSidebar === 'object'
 					? s.searchSidebar : null;
 				// Restore the editor tabs: one italic preview (diff) plus pinned files.
@@ -1044,7 +1072,7 @@ const self = new Vue({
 		stageFile(f, next) {
 			const advance = !f.directory && this.selected && !this.selected.staged
 				&& this.selected.path === f.path;
-			const successor = next || nextChangeFile(this.status.changes, f.path);
+			const successor = next || nextChangeFile(this.currentStatus.changes, f.path);
 			this._pendingStageNav = advance
 				? { from: f.path, nextPath: successor ? successor.path : null }
 				: null;
@@ -1097,7 +1125,7 @@ const self = new Vue({
 				return;
 			}
 			try {
-				if (mode !== 'amend' && !this.status.staged.length) {
+				if (mode !== 'amend' && !this.currentStatus.staged.length) {
 					const s = await this.post('stage', { all: true });
 					if (!s.ok) { this.showNotice(s.error || 'stage failed', 'err'); return; }
 				}
@@ -1218,6 +1246,69 @@ const self = new Vue({
 				this.copyTextFallback(text, () => {});
 			}
 		},
+		/* Whether row gIdx contributes a line to the serialized working-tree file
+		   (has a right side that wasn't removed in the current draft). */
+		rowContributes(gIdx) {
+			const rows = this.diff && this.diff.rows;
+			if (!rows || !rows[gIdx]) return false;
+			if (Object.prototype.hasOwnProperty.call(this.edits, gIdx)) return this.edits[gIdx] != null;
+			return !!rows[gIdx].right;
+		},
+		/* Index of the next (dir=1) or previous (dir=-1) file line on the right
+		   side, relative to gIdx — skipping rows removed in the draft and rows
+		   with no right side (pure deletions). */
+		adjacentRightRow(gIdx, dir) {
+			const rows = this.diff && this.diff.rows;
+			if (!rows) return -1;
+			for (let i = gIdx + dir; i >= 0 && i < rows.length; i += dir) {
+				if (this.rowContributes(i)) return i;
+			}
+			return -1;
+		},
+		/* Delete at the end of a line: merge it with the next line (VSCode). The
+		   merged text lands on this row; the next row is cleared in the draft
+		   (omitted on save). The caret stays at the join point. */
+		joinLineForward(el) {
+			const gIdx = Number(el.dataset.rowIdx);
+			if (!Number.isInteger(gIdx)) return false;
+			const next = this.adjacentRightRow(gIdx, 1);
+			if (next < 0) return false;
+			const curText = el.innerText;
+			const merged = curText + (this.rowRightText(next) || '');
+			this.edits = { ...this.edits, [gIdx]: merged, [next]: null };
+			// Paint + place the caret only after Vue and reapplyEdits() settle
+			// (rAF), so we never mutate a contenteditable mid-reconcile — the
+			// rows may carry intra-line diff <span>s Vue still references.
+			requestAnimationFrame(() => {
+				el.innerText = merged;
+				this.setCaretOffset(el, curText.length);
+			});
+			return true;
+		},
+		/* Backspace at the start of a line: merge it into the previous line
+		   (VSCode). Focus moves to the previous line; the caret sits at the join. */
+		joinLineBackward(el) {
+			const gIdx = Number(el.dataset.rowIdx);
+			if (!Number.isInteger(gIdx)) return false;
+			const prev = this.adjacentRightRow(gIdx, -1);
+			if (prev < 0) return false;
+			const curText = el.innerText;
+			const prevText = this.rowRightText(prev) || '';
+			const merged = prevText + curText;
+			this.edits = { ...this.edits, [prev]: merged, [gIdx]: null };
+			// Move focus, paint and place the caret after Vue settles (rAF) —
+			// see joinLineForward for why DOM writes are deferred.
+			requestAnimationFrame(() => {
+				const cells = Array.from(this.$el.querySelectorAll('td.code.new[contenteditable="true"]'));
+				const target = cells.find((td) => Number(td.dataset.rowIdx) === prev);
+				if (target) {
+					target.focus();
+					target.innerText = merged;
+					this.setCaretOffset(target, prevText.length);
+				}
+			});
+			return true;
+		},
 		async saveFile() {
 			if (this.saving) return;
 			// A save attempt supersedes earlier hints such as "reverted — save…".
@@ -1246,14 +1337,26 @@ const self = new Vue({
 						this.showNotice('Commit message ready — click ✓ Commit.', 'ok');
 					}
 				}
-				this.edits = {};
 				this.showNotice(`Saved ${baseName(this.selected.path)}`, 'ok');
 				if (this.isPlainFile) {
 					// Refresh SCM state only — don't reload the editor content.
+					this.edits = {};
 					await this.loadStatus();
 					this.requestPlainCaret(selStart, selEnd);
 				} else {
-					await this.afterMutation();
+					// Save silently: refresh SCM state and re-fetch the diff in the
+					// background without toggling the loading overlay, so the editor
+					// never unmounts (no screen flash). `edits` is cleared together
+					// with the fresh `diff` inside refreshDiffSilent, keeping the
+					// saved text on screen the whole time.
+					const savedPath = this.selected.path;
+					await this.loadStatus();
+					if (this.selected && this.selected.path === savedPath && !this.selected.plain) {
+						// refreshDiffSilent now lives in GitDiffEditor; invoke it
+						// through the ref. Optional-chaining guards the moment the
+						// editor is unmounted (e.g. a plain file is open instead).
+						await this.$refs.GitDiffEditor.value?.refreshDiffSilent?.();
+					}
 				}
 			} catch (e) {
 				this.showNotice(`save failed: ${String(e?.message || e)}`, 'err');
@@ -1335,29 +1438,14 @@ const self = new Vue({
 					return false;
 				}
 			},
+		/* Thin delegators: the state + logic live in ActivityBar, but keyboard
+		   shortcuts and Welcome ($parent.setActivity) still call these. */
 		setActivity(name) {
-				this.activity = name;
-			},
-			clickActivity(name) {
-				// Clicking the active activity-bar icon toggles the side bar (like Ctrl+B);
-				// clicking another icon switches views. Keyboard shortcuts keep using
-				// setActivity() so they never close the view they are opening.
-				if (this.activity === name) this.toggleSidebar();
-				else this.setActivity(name);
-			},
-			toggleSidebar() {
-				// VSCode "View: Toggle Side Bar Visibility" (Ctrl+B). The sidebar is
-				// open whenever an activity-bar view (explorer/search/scm) is active.
-				// Closing remembers the last view so reopening restores it; a bare
-				// reopen with no memory falls back to Explorer.
-				const views = ['explorer', 'search', 'scm'];
-				if (views.indexOf(this.activity) !== -1) {
-					this._lastActivity = this.activity;
-					this.activity = '';
-				} else {
-					this.activity = this._lastActivity || 'explorer';
-				}
-			},
+			this.ActivityBar?.setActivity?.(name);
+		},
+		toggleSidebar() {
+			this.ActivityBar?.toggleSidebar?.();
+		},
 			/* Search.vue asks the parent to open its result set in the main editor.
 			   One search tab per distinct query: re-opening a query reveals and
 			   refreshes the existing tab instead of duplicating it. */
@@ -1407,8 +1495,8 @@ const self = new Vue({
 					let files = data.files || [];
 					if (o.onlyChangedFiles) {
 						const changed = new Set([
-							...((this.status && this.status.staged) || []),
-							...((this.status && this.status.changes) || []),
+							...this.currentStatus.staged,
+							...this.currentStatus.changes,
 						].map((f) => f.path));
 						files = files.filter((f) => changed.has(f.path));
 					}
@@ -1571,7 +1659,7 @@ const self = new Vue({
 				if ((e.ctrlKey || e.metaKey) && e.shiftKey && !e.altKey
 					&& (e.key === 'j' || e.key === 'J')) {
 					e.preventDefault();
-					if (this.activity !== 'search') this.setActivity('search');
+					if (this.currentActivity !== 'search') this.setActivity('search');
 					this.searchDetailsOpen = !this.searchDetailsOpen;
 					return;
 				}
@@ -1622,7 +1710,7 @@ const self = new Vue({
 				const el = document.activeElement;
 				const inDiffCell = el && el.matches && el.matches('td.code.new[contenteditable="true"]');
 				const inPlain = !!(el && el.closest && el.closest('.plain-editor'));
-				const inSearch = this.activity === 'search';
+				const inSearch = this.currentActivity === 'search';
 				const target = (inSearch && this.searchFocusPath)
 					|| ((inDiffCell || inPlain || inSearch) && this.selected ? this.selected.path : null);
 				if (target) {
@@ -1648,6 +1736,18 @@ const self = new Vue({
 			if (el && el.matches && el.matches('td.code.new[contenteditable="true"]')) {
 				if ((e.key === 'Delete' || e.key === 'Backspace') && this.textSel) {
 					if (this.deleteSelectedRows()) { e.preventDefault(); return; }
+				}
+				// Each line is its own contenteditable cell, so the browser cannot
+				// merge a line with its neighbour. VSCode deletes the line break on
+				// Delete-at-end / Backspace-at-start; replicate that here.
+				if (!this.textSel) {
+					const off = this.getCaretOffset(el);
+					const len = el.textContent.length;
+					if (e.key === 'Delete' && off >= len) {
+						if (this.joinLineForward(el)) { e.preventDefault(); return; }
+					} else if (e.key === 'Backspace' && off <= 0) {
+						if (this.joinLineBackward(el)) { e.preventDefault(); return; }
+					}
 				}
 				if (e.key === 'Escape' && this.textSel) { e.preventDefault(); this.clearRightSelection(); return; }
 				// Ctrl+Home / Ctrl+End: jump to the very start / end of the document.
@@ -1698,7 +1798,7 @@ const self = new Vue({
 		copyPathToClipboard(pathOverride) {
 			const rel = pathOverride || (this.selected && this.selected.path);
 			if (!rel) return;
-			const root = this.status && this.status.root;
+			const root = this.currentStatus && this.currentStatus.root;
 			if (!root) return;
 			const abs = root.replace(/[\\/]+$/, '') + '/' + rel;
 			const done = () => this.showNotice('Copied: ' + abs, 'ok');
@@ -1785,7 +1885,6 @@ const self = new Vue({
 	mounted() {
 		this.loadStatus();
 		this.loadSettings();
-		this.pollTimer = setInterval(() => this.loadStatus(), 5000);
 		// Capture phase: CodeMirror's keymap must not consume these chords.
 		// Alt+Left/Right preview the previous/next Open Editors entry and
 		// override the browser's Back/Forward navigation. Repeated arrows walk
@@ -1820,7 +1919,6 @@ const self = new Vue({
 	},
 
 	unmounted() {
-		if (this.pollTimer) clearInterval(this.pollTimer);
 		clearTimeout(this._editorSwitchCommitTimer);
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
@@ -1832,9 +1930,9 @@ const self = new Vue({
 });
 
 const {
-	status, selected, diff, diffLoading, stagedOpen, changesOpen,
+	currentStatus, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, expandedFolds, edits, saving,
-	viewAsTree, activity, activityItems, showWhitespace, foldsCollapsed,
+	viewAsTree, currentActivity, showWhitespace, foldsCollapsed,
 	totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
 	loadStatus, selectFile, setView, openFileForEdit,
@@ -1851,40 +1949,19 @@ const {
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
 	searchOpenPaths, openSearchEditorFromChild,
 	openSearchResult, onSearchEditorRun,
-	setActivity, clickActivity,
 	missingPaths, newUntitledFile, closeAllEditors,
 	openCreatedFile, explorerRefreshKey,
 	quickOpen,
 	editorSwitch, selectEditorSwitch, cancelEditorSwitch,
 	clearRightSelection,
-	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, togglePanel,
+	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, togglePanel, $refs,
 } = self.globals;
 </script>
 
 <style scoped>
-/* Activity-bar glyphs use the official VSCode codicon font (loaded from
-   vscode.ejs, where the page <base> makes the font URL resolve correctly). */
-.codicon {
-  font: normal normal normal 24px/1 codicon;
-  display: inline-block;
-  text-align: center;
-  text-transform: none;
-  text-rendering: auto;
-  font-synthesis: none;
-  -webkit-font-smoothing: antialiased;
-}
-.codicon-source-control::before { content: "\ea68"; }
-.codicon-search::before { content: "\ea6d"; }
-.codicon-files::before { content: "\eaf0"; }
-.codicon-file::before { content: "\ea7b"; }
-.codicon-close-all::before { content: "\eac1"; }
-.codicon-save-all::before { content: "\eb49"; }
-.codicon-lock::before { content: "\ea75"; }
-.codicon-ellipsis::before { content: "\ea7c"; }
 /* ---------- welcome / default page moved to Welcome.vue ---------- */
 
 /* ---------- Search editor tab moved to SearchEditor.vue ---------- */
-.activity-bar .ab-icon { cursor: pointer; }
 
 .vscode-app {
   display: flex;
@@ -1939,74 +2016,6 @@ const {
 :deep(*)::-webkit-scrollbar-thumb:active { background: var(--sb-thumb-hover); background-clip: padding-box; }
 :deep(*)::-webkit-scrollbar-corner { background: transparent; }
 :deep(*)::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
-
-/* ---------- activity bar ---------- */
-.activity-bar {
-  width: 40px;
-  flex-shrink: 0;
-  background: var(--bg-activity);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-top: 8px;
-}
-.ab-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  color: #858585;
-  cursor: pointer;
-  position: relative;
-}
-.ab-icon:hover { color: #ffffff; }
-.ab-icon.active { color: #ffffff; }
-.ab-icon.active::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 2px;
-  background: #ffffff;
-}
-.ab-icon .ab-badge {
-  position: absolute;
-  right: 6px;
-  bottom: 6px;
-  min-width: 16px;
-  height: 16px;
-  padding: 0 3px;
-  box-sizing: border-box;
-  background: #007acc;
-  color: #ffffff;
-  border-radius: 8px;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 16px;
-  text-align: center;
-  pointer-events: none;
-}
-/* While syncing, the SCM count badge turns into a small spinning circle (VSCode). */
-.ab-icon .ab-badge.ab-badge-spin {
-  border-radius: 50%;
-  width: 16px;
-  min-width: 16px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.ab-icon .ab-badge .ab-spinner {
-  width: 10px;
-  height: 10px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  border-top-color: #ffffff;
-  animation: ab-badge-spin 0.8s linear infinite;
-}
-@keyframes ab-badge-spin { to { transform: rotate(360deg); } }
 
 /* ---------- sidebar ---------- */
 .sidebar {

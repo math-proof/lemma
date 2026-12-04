@@ -20,12 +20,11 @@ private lemma main
       simp
   else
     rw [← ModDivMod_Mul.eq.ModDiv]
-    rw [Mul.comm (a := d)]
+    rw [mul_comm (a := d)]
     apply Eq.symm
     apply EqMod.of.Lt
     apply LtDiv.of.Lt_Mul.left
     apply LtMod.of.Ne_0 h
-
 
 @[path]
 private lemma Comm
@@ -34,8 +33,9 @@ private lemma Comm
 -- imply
   m % (d * n) / n = m / n % d := by
 -- proof
-  rw [Mul.comm (a := d)]
+  rw [mul_comm (a := d)]
   apply main
 
 
 -- created on 2025-11-22
+-- updated on 2026-12-04

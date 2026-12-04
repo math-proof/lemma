@@ -17,14 +17,15 @@ private lemma main
 -- proof
   have := EqMul_Div.of.Dvd h_dvd
   have := Div.of.Eq this (a / b)
-  rw [Mul.comm] at this
+  rw [mul_comm] at this
   rw [EqDivMul.of.Ne_0.left] at this
   .
     grind
   .
     intro h'
-    have := Eq_0.of.Div.eq.Zero.Dvd h_dvd h'
-    contradiction
+    apply h_ne_zero
+    apply Eq_0.of.Div.eq.Zero.Dvd h_dvd h'
 
 
 -- created on 2026-04-16
+-- updated on 2026-12-04

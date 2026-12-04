@@ -1,5 +1,4 @@
 import Lemma.Nat.EqMulDiv.of.Dvd
-import Lemma.Nat.Mul
 open Nat
 
 
@@ -12,8 +11,9 @@ private lemma main
 -- imply
   a * (b / a) = b := by
 -- proof
-  rw [Mul.comm]
+  rw [mul_comm]
   apply EqMulDiv.of.Dvd h
 
 
 -- created on 2025-07-12
+-- updated on 2026-12-04

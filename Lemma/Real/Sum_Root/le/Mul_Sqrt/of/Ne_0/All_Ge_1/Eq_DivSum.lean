@@ -39,7 +39,7 @@ private lemma main
   rw [h_Eq] at h_Le
   rw [Mul_Mul.comm] at h_Le
   rw [Mul.eq.Square] at h_Le
-  rw [Mul.comm] at h_Le
+  rw [mul_comm] at h_Le
   have := Sum.ge.Zero.of.All_Ge_0 h_Ge_0
   have h_n : (n : ℝ) > 0 := by
     simp
@@ -53,4 +53,4 @@ private lemma main
 
 
 -- created on 2025-04-06
--- updated on 2025-04-28
+-- updated on 2026-12-04

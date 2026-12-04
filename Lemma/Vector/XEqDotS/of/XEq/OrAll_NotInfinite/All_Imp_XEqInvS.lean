@@ -22,7 +22,6 @@ private lemma main
   rw [GetMul.eq.MulGetS.fin a c i, GetMul.eq.MulGetS.fin b c i]
   exact XEqMulS.of.XEq.Imp_XEqInvS (All_XEqGetS.of.XEq.fin h i) (h_xinfty i)
 
-
 @[path]
 private lemma left
   {a b c : List.Vector ℝ* n}
@@ -35,9 +34,9 @@ private lemma left
 -- proof
   rw [Dot.comm]
   conv_rhs => rw [Dot.comm]
-  rw [Mul.comm] at h_or
+  rw [mul_comm] at h_or
   apply main h_xinfty h_or h
 
 
 -- created on 2026-07-29
--- updated on 2026-09-05
+-- updated on 2026-12-04

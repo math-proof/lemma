@@ -23,15 +23,15 @@ private lemma main
   rw [Sum_Add.eq.AddSumS] at this
   simp only [SquareMul.eq.MulSquareS] at this
   rw [Sum_Mul.eq.MulSum] at this
-  simp only [Mul.comm (b := x)] at this
+  simp only [mul_comm (b := x)] at this
   rw [AddAdd.comm] at this
   simp [Mul_Mul.eq.MulMul] at this
   simp [MulMul.eq.Mul_Mul (a := 2 * x)] at this
   rw [Sum_Mul.eq.Mul_Sum] at this
-  simp only [Mul.comm (b := x²)] at this
+  simp only [mul_comm (b := x²)] at this
   rw [AddAdd.rotate] at this
   rwa [AddAdd.swap] at this
 
 
 -- created on 2025-04-06
--- updated on 2026-09-06
+-- updated on 2026-12-04

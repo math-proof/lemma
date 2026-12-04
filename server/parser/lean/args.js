@@ -1,7 +1,7 @@
 /**
  * Argument lists: space-, newline-, indented, comma-, semicolon-, and
  * comma-newline-separated (`LeanArgsSpaceSeparated` and the classes that
- * follow it up to `LeanSyntax`).
+ * follow it up to `LeanTacticSyntax`).
  *
  * Base classes (the ones in `extends`) are imported from the modules that
  * define them; every other class is read from `Lean.classes` (`L.X`) at
@@ -12,7 +12,7 @@ import {
     leanVarsGetitem,
     strStmt,
     leanIsInfixContinue,
-    isVariableHead,
+    isMathVariable,
 } from './utility.js';
 import { LeanArgs, LeanBinary } from './abstract.js';
 import { Lean } from './base.js';
@@ -60,7 +60,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         }
         if (head instanceof L.LeanToken) {
             const raw = head.text || "";
-            if (raw && !/^_/u.test(raw) && !isVariableHead(raw))
+            if (raw && !/^_/u.test(raw) && !isMathVariable(raw))
                 return { [raw.charAt(0).toUpperCase() + raw.slice(1)]: rest() };
             return "_";
         }
@@ -1333,7 +1333,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             const floor = (p.indent ?? 0) + 2;
             return slice.map((a, i) => {
                 if (i === 0 || a instanceof L.LeanToken || a instanceof L.LeanCaret) return a;
-                if (a instanceof L.LeanSyntax || (typeof a.is_comment === 'function' && a.is_comment())) {
+                if (a instanceof L.LeanTacticSyntax || (typeof a.is_comment === 'function' && a.is_comment())) {
                     const c = a.clone();
                     if ((c.indent ?? 0) < floor) c.indent = floor;
                     return c;
@@ -1356,7 +1356,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             const baseInd = this.indent ?? 0;
             for (let j = start + 1; j < n; j++) {
                 const a = args[j];
-                // `have` / `let` / `show` extend `LeanSyntax` but not `LeanTactic`; keep them on new lines like `by_contra`.
+                // `have` / `let` / `show` extend `LeanTacticSyntax` but not `LeanTactic`; keep them on new lines like `by_contra`.
                 // Hanging args (deeper indent than the tactic app) keep source newlines + column.
                 let sep;
                 const prev = args[j - 1];
@@ -1366,7 +1366,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                     typeof a.line === 'number' &&
                     typeof prev?.line === 'number' &&
                     a.line === prev.line;
-                if (a instanceof L.LeanSyntax || a.is_comment())
+                if (a instanceof L.LeanTacticSyntax || a.is_comment())
                     sep = '\n';
                 else if ((a.indent ?? 0) > baseInd && !sameLine)
                     sep = '\n' + ' '.repeat(a.indent);
@@ -1723,7 +1723,7 @@ export class LeanArgsIndented extends LeanBinary {
         if (this.parent instanceof L.LeanAssign) {
             return super.insert_newline(caret, newline_count, indent, next);
         }
-        if ((this.parent instanceof L.LeanTactic || this.parent instanceof L.Lean_show) && !leanIsInfixContinue(next)) {
+        if ((this.parent instanceof L.LeanTactic || this.parent instanceof L.LeanShow) && !leanIsInfixContinue(next)) {
             return super.insert_newline(caret, newline_count, indent, next);
         }
         // `∫ ω, f ω\n    ∂μ` integrand (see `Lean_int.continueMeasure`): a line that is not deeper ends the integral.

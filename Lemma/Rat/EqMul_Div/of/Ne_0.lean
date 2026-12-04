@@ -1,8 +1,6 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.EqMulDiv.of.Ne_0
-open Nat Rat
-public section
+open Rat
 
 
 @[path]
@@ -14,9 +12,9 @@ private lemma main
 -- imply
   a * (b / a) = b := by
 -- proof
-  rw [Mul.comm]
+  rw [mul_comm]
   apply EqMulDiv.of.Ne_0 h
 
 
 -- created on 2025-04-02
--- updated on 2026-11-29
+-- updated on 2026-12-04

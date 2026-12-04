@@ -24,10 +24,10 @@ private lemma main
     rw [TailAppend.eq.AppendTail.of.GtLength_0]
     ·
       simp
-      rw [Mul.comm (b := n)]
+      rw [mul_comm (b := n)]
       rw [MulMul.eq.Mul_Mul]
       rw [Mul_ProdDrop_Add_1.eq.ProdDrop.of.GtLength]
-      rw [Mul.comm (a := n)]
+      rw [mul_comm (a := n)]
       rw [Mul_Mul.eq.MulMul]
       apply Mul.of.Eq
       rw [← ProdAppend.eq.MulProdS]
@@ -41,4 +41,4 @@ private lemma main
 
 
 -- created on 2025-07-06
--- updated on 2025-07-12
+-- updated on 2026-12-04

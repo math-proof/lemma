@@ -15,7 +15,6 @@ private lemma main
   simp [Square.eq.Mul]
   rw [DivMulS.eq.Div.of.Ne_0 h]
 
-
 @[path]
 private lemma left
   [Semifield α]
@@ -25,8 +24,9 @@ private lemma left
 -- imply
   a² / (a * b) = a / b := by
 -- proof
-  rw [Mul.comm (b := b)]
+  rw [mul_comm (b := b)]
   apply main h
 
 
 -- created on 2025-12-09
+-- updated on 2026-12-04

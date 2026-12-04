@@ -452,7 +452,7 @@ export class LeanStatements extends LeanArgs {
                     let j = 0;
                     for (j = index - 1; j >= 0; --j) {
                         const stmt = this.args[j];
-                        if (stmt instanceof L.Lean_lemma) {
+                        if (stmt instanceof L.LeanLemma) {
                             lemma = stmt;
                             break;
                         }

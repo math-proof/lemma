@@ -1,6 +1,5 @@
 import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
-import Lemma.Nat.Mul
-open Nat Int
+open Int
 
 
 @[path]
@@ -14,7 +13,8 @@ private lemma main
   x * y < 0 := by
 -- proof
   have := Gt0Mul.of.Lt_0.Gt_0 h₁ h₀
-  rwa [Mul.comm] at this
+  rwa [mul_comm] at this
 
 
 -- created on 2019-12-14
+-- updated on 2026-12-04

@@ -22,7 +22,6 @@ private lemma main
   rw [EqToNatCeilDivSubMul.of.Lt]
   simp
 
-
 @[path]
 private lemma Comm
 -- given
@@ -32,9 +31,8 @@ private lemma Comm
   (⟨i, n * m, n⟩ : Slice).length (n * m) = m := by
 -- proof
   have := main i m
-  rw [Mul.comm m n] at this
-  rw [Mul.comm] at this
-  exact this
+  rwa [mul_comm m n, mul_comm] at this
 
 
 -- created on 2025-11-14
+-- updated on 2026-12-04

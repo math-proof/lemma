@@ -1,6 +1,5 @@
 import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.Infinitesimal
 import Lemma.Hyperreal.InfinitesimalMul.of.NotInfinite.Infinitesimal
-import Lemma.Hyperreal.XEqInvS.of.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.XEqInvS.Infinite
 open Hyperreal Nat Rat
 set_option maxHeartbeats 400000
@@ -28,7 +27,7 @@ private lemma main
       if h_y_infty : y → ∞ then
         have h := XEqMulS.of.XEq.XEq.XEqInvS.Infinite h_y_infty (h_y h_y_infty) h₁ h₀
         apply OrAndS.of.XEq (a := a * x) (b := b * y)
-        rwa [Mul.comm x a, Mul.comm y b] at h
+        rwa [mul_comm x a, mul_comm y b] at h
       else
         apply XEq.of.OrAndS
         left
@@ -98,10 +97,9 @@ private lemma main
             exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.Infinite h_b_infty h_y_infty)
           else
             exfalso
-            have h_by : (b * y) → ∞ := by
+            exact NotInfinite.of.Infinitesimal h_prod $ by
               rw [show b * y = y * b by ring]
               exact InfiniteMul.of.Infinite.NotInfinitesimal (a := y) (b := b) h_y_infty hb
-            exact (NotInfinite.of.Infinitesimal h_prod) h_by
         else if h_b_infty : b → ∞ then
           exfalso
           exact (NotInfinite.of.Infinitesimal h_prod) (InfiniteMul.of.Infinite.NotInfinitesimal (a := b) (b := y) h_b_infty hy)
@@ -117,7 +115,7 @@ private lemma main
         right
         constructor
         ·
-          rw [show (a * x) / (b * y) = (a / b) * (x / y) by grind]
+          rw [show a * x / (b * y) = a / b * (x / y) by grind]
           apply InfinitesimalSub.of.EqSt.NotInfinite
           ·
             exact NotInfiniteMul.of.NotInfinite.NotInfinite h_ab_fin h_xy_fin
@@ -129,4 +127,4 @@ private lemma main
 
 
 -- created on 2026-07-25
--- updated on 2026-07-26
+-- updated on 2026-12-04

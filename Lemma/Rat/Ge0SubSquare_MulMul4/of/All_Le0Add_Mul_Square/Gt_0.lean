@@ -33,7 +33,7 @@ private lemma main
   rw [Square.eq.Mul (x := a)] at this
   rw [Mul_Mul.eq.MulMul] at this
   rw [Mul_Div.eq.DivMul] at this
-  rw [Mul.comm] at this
+  rw [mul_comm] at this
   have h_Ne := Ne.of.Gt h₀
   rw [DivMulS.eq.Div.of.Ne_0 h_Ne] at this
   rw [Add_Neg.eq.Sub] at this
@@ -54,4 +54,4 @@ private lemma main
 
 
 -- created on 2025-04-06
--- updated on 2026-09-06
+-- updated on 2026-12-04

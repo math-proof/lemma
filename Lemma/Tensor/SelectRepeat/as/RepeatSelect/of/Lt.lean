@@ -96,7 +96,7 @@ private lemma main
             rw [Mul_Mul.eq.MulMul]
             rw [MulMul.comm]
             simp
-            rw [Mul.comm (b := n)]
+            rw [mul_comm (b := n)]
             simp only [Prod.eq.MulProdS s (d + 1)]
             rw [Mul_Mul.eq.MulMul]
             apply AddMul.lt.Mul.of.Lt.Lt _ h_r
@@ -164,7 +164,7 @@ private lemma main
             simp [Add_Add.eq.AddAdd]
             simp [Mul_Mul.eq.MulMul]
             repeat left
-            simp [Mul.comm (b := (s.drop (d + 1)).prod)]
+            simp [mul_comm (b := (s.drop (d + 1)).prod)]
             rw [DivMod_Mul.eq.ModDiv]
           ·
             rw [ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength d.isLt]
@@ -180,4 +180,4 @@ private lemma main
 
 
 -- created on 2025-11-18
--- updated on 2026-10-26
+-- updated on 2026-12-04

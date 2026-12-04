@@ -57,9 +57,9 @@ export class LeanRelational extends LeanBinaryBoolean {
         let p = this.parent;
         while (p) {
             if (
-                p instanceof L.Lean_have || p instanceof L.Lean_let || p instanceof L.LeanTactic ||
-                p instanceof L.LeanColon || p instanceof L.Lean_lemma ||
-                p instanceof L.Lean_theorem || p instanceof L.Lean_def
+                p instanceof L.LeanHave || p instanceof L.LeanLet || p instanceof L.LeanTactic ||
+                p instanceof L.LeanColon || p instanceof L.LeanLemma ||
+                p instanceof L.LeanTheorem || p instanceof L.LeanDef
             )
                 return indent > p.indent;
             p = p.parent;

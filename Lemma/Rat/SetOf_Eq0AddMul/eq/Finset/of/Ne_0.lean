@@ -14,9 +14,9 @@ private lemma main
   {x | 0 = a * x + b} = {-b / a} := by
 -- proof
   ext x
-  constructor <;>
-    intro h_In
+  constructor
   ·
+    intro h_In
     field_simp [h] at h_In
     simp
     apply Eq.of.Mul.Ne_0 h
@@ -24,11 +24,12 @@ private lemma main
     apply Eq_Neg.of.Add.eq.Zero
     exact h_In.symm
   ·
+    intro h_In
     simp at h_In
     field_simp [h] at h_In
     apply Eq_Add.of.EqSub
-    simp_all [Mul.comm]
+    simp_all [mul_comm]
 
 
 -- created on 2025-04-02
--- updated on 2025-04-03
+-- updated on 2026-12-04

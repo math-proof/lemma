@@ -12,7 +12,7 @@ private lemma main
 -- proof
   rw [Square.eq.Mul]
   rw [Mul_Mul.eq.MulMul]
-  rw [Mul.comm (a := a * b)]
+  rw [mul_comm (a := a * b)]
   rw [Mul_Mul.eq.MulMul]
   rw [Mul.eq.Square]
   rw [MulMul.eq.Mul_Mul]
@@ -20,4 +20,4 @@ private lemma main
 
 
 -- created on 2024-07-01
--- updated on 2025-03-01
+-- updated on 2026-12-04

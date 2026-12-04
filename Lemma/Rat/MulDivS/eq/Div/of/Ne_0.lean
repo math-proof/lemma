@@ -1,9 +1,7 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.DivMulS.eq.Div.of.Ne_0
 public import Lemma.Rat.MulDivS.eq.DivMulS
-open Nat Rat
-public section
+open Rat
 
 
 @[path]
@@ -14,12 +12,12 @@ private lemma main
   (h : a ≠ 0)
   (n d : α) :
 -- imply
-  (n / a) * (a / d) = n / d := by
+  n / a * (a / d) = n / d := by
 -- proof
   rw [MulDivS.eq.DivMulS]
-  rw [Mul.comm (a := a)]
+  rw [mul_comm (a := a)]
   apply DivMulS.eq.Div.of.Ne_0 h
 
 
 -- created on 2025-12-09
--- updated on 2026-11-29
+-- updated on 2026-12-04

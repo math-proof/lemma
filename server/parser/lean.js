@@ -31,6 +31,7 @@ import './lean/ite.js';
 import './lean/args.js';
 import './lean/tactic.js';
 import './lean/decl.js';
+import './lean/declaration.js';
 import './lean/fun.js';
 import './lean/bigops.js';
 import './lean/quantifier.js';
@@ -133,7 +134,7 @@ export {
     LeanArgsCommaNewLineSeparated,
 } from './lean/args.js';
 export {
-    LeanSyntax,
+    LeanTacticSyntax,
     LeanDeclarationEquations,
     LeanWith,
     LeanTactic,
@@ -142,18 +143,25 @@ export {
     LeanSequentialTacticCombinator,
 } from './lean/tactic.js';
 export {
-    Lean_def,
-    Lean_theorem,
-    Lean_abbrev,
-    Lean_class,
-    Lean_instance,
-    Lean_macro,
-    Lean_syntax,
-    Lean_lemma,
+    LeanDef,
+    LeanTheorem,
+    LeanClass,
+    LeanInstance,
+    LeanMacro,
+    LeanSyntax,
+    LeanLemma,
     LeanTerminationSuffix,
     LeanTerminationBy,
     LeanDecreasingBy,
 } from './lean/decl.js';
+export {
+    LeanAbbrev,
+    LeanStructure,
+    LeanNotation,
+    LeanInductive,
+    LeanInitialize,
+    LeanMacroRules,
+} from './lean/declaration.js';
 export { LeanDoubleQuotes, LeanParenthesis } from './lean/paired.js';
 export {
     LeanArithmetic,

@@ -1,9 +1,15 @@
 import Lemma.Hyperreal.Infinitesimal.of.InfinitesimalMul.NotInfinitesimal
 import Lemma.Hyperreal.InfinitesimalMul.of.Infinitesimal.Infinitesimal
-import Lemma.Nat.Mul
 open Hyperreal Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Hyperreal.Infinitesimal.is.InfinitesimalPow)
+- [comm](?lemma=Hyperreal.InfinitesimalPow.is.Infinitesimal)
+- [mp](?lemma=Hyperreal.InfinitesimalPow.of.Infinitesimal)
+- [mpr](?lemma=Hyperreal.Infinitesimal.of.InfinitesimalPow)
+-/
 @[path, comm, mp, mpr]
 private lemma main
   [NeZero (n : ℕ)]
@@ -27,7 +33,7 @@ private lemma main
         have ih := ih h_n
         have := InfinitesimalMul.of.Infinitesimal.Infinitesimal h ih
         rw [pow_succ]
-        rwa [Mul.comm]
+        rwa [mul_comm]
   .
     induction n with
     | zero =>
@@ -40,7 +46,7 @@ private lemma main
       else
         rw [pow_succ] at h
         by_contra h_x
-        rw [Mul.comm] at h
+        rw [mul_comm] at h
         have h := Infinitesimal.of.InfinitesimalMul.NotInfinitesimal h_x h
         have ih := ih h_n h
         have := InfinitesimalMul.of.Infinitesimal.Infinitesimal h ih
@@ -48,4 +54,4 @@ private lemma main
 
 
 -- created on 2025-12-11
--- updated on 2025-12-20
+-- updated on 2026-12-04

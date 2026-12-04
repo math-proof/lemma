@@ -389,7 +389,7 @@ export class LeanParenthesis extends LeanPairedGroup {
                 const mod = parent.parent;
                 const index = mod.args.indexOf(parent);
                 const next = index >= 0 && index + 1 < mod.args.length ? mod.args[index + 1] : null;
-                if (next instanceof L.Lean_let || next instanceof L.LeanQuantifier) {
+                if (next instanceof L.LeanLet || next instanceof L.LeanQuantifier) {
                     return true;
                 }
             }

@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar } from './scan.js';
+import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar, splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
 const REL = /[=≠<>≤≥∈∉⊆⊂⊇⊃∣↔∧∨¬≈≡]|∀|∃|\bTrue\b|\bFalse\b/;
 const isLemma = (d) => d.kind === 'lemma' || d.kind === 'theorem';
@@ -1021,12 +1021,19 @@ export function signatureRules(ctx) {
             }
         }
 
-        // ---- auto-bound implicits: `{α : Type*}` / `{α : Sort*}` / `{α : Type _}` (conservative) ------------------
-        for (const [line, gs] of byLine) {
-            for (const g of gs) {
-                if (g.kind !== 'implicit' || g.deflt != null || !/^(Type|Sort)\s*(\*|_)$/.test(g.type)) continue;
-                ctx.warn('binder-auto-bound', line + 1, g.col + 1, `\`{${g.flat}}\` is auto-bound (autoImplicit): omit it`);
-            }
+        // ---- auto-bound implicits: `{α : Type*}` / `⦃α : Sort*⦄` / `{α : Type}` … (any binder before `-- imply`) --
+        const autoBoundEnd = imply ?? (sig.colon ? sig.colon.line + 1 : (sig.assign ? sig.assign.line : d.end));
+        for (const g of groups) {
+            if (g.line >= autoBoundEnd) continue;
+            if (g.kind !== 'implicit' && g.kind !== 'strictImplicit') continue;
+            if (g.deflt != null) continue;
+            if (!/^(Type|Sort)(\s*[*_])?$/.test(String(g.type || '').trim())) continue;
+            ctx.warn(
+                'binder-auto-bound',
+                g.line + 1,
+                g.col + 1,
+                `\`${g.open}${g.flat}${closeOf(g.open)}\` is auto-bound (autoImplicit): omit it`,
+            );
         }
 
         // ---- default arguments must be in the given section ----------------------------------------------------
@@ -1073,6 +1080,17 @@ export function signatureRules(ctx) {
                     `${shown} under \`-- given\` should be changed to \`(h : ${g.type})\`, or moved above \`-- given\``,
                 );
             }
+        }
+        // ---- implicit / strict-implicit binders belong above `-- given` (sibling of `inst-under-given`) ----
+        for (const g of gg) {
+            if (g.kind !== 'implicit' && g.kind !== 'strictImplicit') continue;
+            const shown = `${g.open}${g.flat}${closeOf(g.open)}`;
+            ctx.warn(
+                'implicit-under-given',
+                g.line + 1,
+                g.col + 1,
+                `${shown} under \`-- given\` should be moved above \`-- given\``,
+            );
         }
         for (const g of gg) {
             // tactic-valued binder defaults are forbidden (incl. `:= by infer_instance`)
@@ -1145,56 +1163,9 @@ export function signatureRules(ctx) {
             }
         }
 
-        // ---- given: propositions first, expressions next; propositions consecutive --------------------------------
-        if (given != null && !ctx.astCovered.has('given-prop-first')) {
-            // expressions the propositions need (closed over expression types): they must stay above the propositions
-            const need = new Set();
-            let grow = gg.filter((g) => propKind(g) === 'prop').map((g) => g.type);
-            while (grow.length) {
-                const next = [];
-                for (const t of grow) for (const g of gg) {
-                    if (propKind(g) !== 'expr' || g.names.every((n) => need.has(n)) || !g.names.some((n) => hasWord(t, n))) continue;
-                    for (const n of g.names) need.add(n);
-                    next.push(g.type);
-                }
-                grow = next;
-            }
-            let warned = false;
-            for (let a = 0; a < gg.length; a++) {
-                if (propKind(gg[a]) !== 'expr' || gg[a].names.some((n) => need.has(n))) continue;
-                const names = gg[a].names;
-                const later = gg.slice(a + 1);
-                // the proposition must not mention the expression (dependency forces the order)
-                const prop = later.find((g) => propKind(g) === 'prop' && !names.some((n) => hasWord(g.flat, n)));
-                if (!prop) continue;
-                // nothing between them may depend on the expression either
-                const between = gg.slice(a + 1, gg.indexOf(prop));
-                if (between.some((g) => names.some((n) => hasWord(g.flat, n)))) continue;
-                ctx.warn('given-prop-first', prop.line + 1, prop.col + 1, `proposition \`(${prop.flat})\` after the expression \`(${gg[a].flat})\` (line ${gg[a].line + 1}): in \`given\`, propositions come first`);
-                warned = true;
-                break;
-            }
-            // `given-prop-consecutive` (text fallback of the AST rule): prop … expr … prop
-            if (!warned) {
-                const typed = gg.filter((g) => g.deflt == null && propKind(g) != null);
-                const p0 = typed.findIndex((g) => propKind(g) === 'prop');
-                const g0 = p0 < 0 ? -1 : typed.findIndex((g, i) => i > p0 && propKind(g) === 'expr');
-                const late = g0 < 0 ? -1 : typed.findIndex((g, i) => i > g0 && propKind(g) === 'prop');
-                if (late >= 0) {
-                    const prop = typed[late];
-                    const gap = typed.slice(g0, late).filter((g) => propKind(g) === 'expr');
-                    const exprs = typed.filter((g) => propKind(g) === 'expr');
-                    const before = exprs.filter((g) => g.names.some((n) => need.has(n)));
-                    const after = exprs.filter((g) => !g.names.some((n) => need.has(n)));
-                    const props = typed.filter((g) => propKind(g) === 'prop');
-                    const nm = (xs) => xs.flatMap((g) => g.names).join(' ');
-                    const fix = gap.some((g) => g.names.some((n) => need.has(n)))
-                        ? `move ${before.filter((g) => typed.indexOf(g) > p0).map((g) => `\`(${g.flat})\``).join(' ')} before \`(${typed[p0].flat})\` (order: ${[before, props, after].filter((xs) => xs.length).map((xs) => `\`${nm(xs)}\``).join(', then ')})`
-                        : 'move it up to the propositions above';
-                    ctx.warn('given-prop-consecutive', prop.line + 1, prop.col + 1,
-                        `proposition \`(${prop.flat})\` is separated from the propositions above by ${gap.map((g) => `\`(${g.flat})\``).join(' ')}: in \`given\`, keep all propositions consecutive (only the first run is typeset); ${fix}`);
-                }
-            }
+        if (given != null && !ctx.astCovered.has('given-prop-consecutive')) {
+            const binder = splitGivenProposition(gg, (g) => g.deflt == null ? propKind(g) : null);
+            if (binder) ctx.warn('given-prop-consecutive', binder.line + 1, binder.col + 1, givenPropositionRunMessage);
         }
 
         // ---- given: numbered hyps h₀… / h0… start at 0, no gaps, lower index earlier (descriptive hG/hr OK) ----

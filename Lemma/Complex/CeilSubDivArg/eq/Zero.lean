@@ -40,7 +40,7 @@ private lemma main
     simp only [Mul_Mul.eq.MulMul] at h_mem
     simp only [Div_Mul.eq.Inv.of.Ne_0 NePi0 true] at h_mem
     simp only [Inv.eq.Div1] at h_mem
-    simp only [Mul.comm (b := (2 : ℝ))] at h_mem
+    simp only [mul_comm (b := (2 : ℝ))] at h_mem
     apply EqCeil_0.of.In_Ioc
     apply In.of.In.Subset _ h_mem
     have := LeInv_1.of.Gt_0 h_n
@@ -56,4 +56,4 @@ private lemma main
 
 
 -- created on 2018-11-05
--- updated on 2026-08-03
+-- updated on 2026-12-04

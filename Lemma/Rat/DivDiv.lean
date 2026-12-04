@@ -1,6 +1,5 @@
 import Lemma.Rat.DivDiv.eq.Div_Mul
-import Lemma.Nat.Mul
-open Rat Nat
+open Rat
 
 
 @[path]
@@ -12,8 +11,8 @@ private lemma main
   a / b / c = a / c / b := by
 -- proof
   repeat rw [DivDiv.eq.Div_Mul]
-  rw [Mul.comm]
+  rw [mul_comm]
 
 
 -- created on 2025-09-26
--- updated on 2025-10-08
+-- updated on 2026-12-04

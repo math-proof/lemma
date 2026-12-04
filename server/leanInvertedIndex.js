@@ -131,7 +131,7 @@ export function headsOfQuery(expr) {
   const ast = compile(source);
   const lemma = (ast?.args || []).find((a) => {
     const name = a?.constructor?.name;
-    return name === "Lean_lemma" || name === "Lean_theorem";
+    return name === "LeanLemma" || name === "LeanTheorem";
   });
   const assign = (lemma?.args || []).find((a) => a?.constructor?.name === "LeanAssign");
   const colon = (assign?.args || []).find((a) => a?.constructor?.name === "LeanColon");

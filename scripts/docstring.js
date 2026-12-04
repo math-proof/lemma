@@ -5,6 +5,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
 import { fileURLToPath } from 'node:url';
+import { docstringMathWarnings } from './docstring/docstringMath.js';
+import { collectDocstringLinkWarnings } from './docstring/docstringLinks.js';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
 const GENERATOR = path.join(ROOT, 'Def', 'Tactic', 'Attr', 'AttrDocstringGen.lean');
@@ -262,7 +264,18 @@ async function main(args) {
     throw new Error(leanFile + ' is outside ' + ROOT);
   }
   const content = normalizeNewlines(fs.readFileSync(leanFile, 'utf8'));
+  for (const { line, col, message } of docstringMathWarnings(content)) {
+    console.warn(`warning:${line}:${col}: [docstring-math-delimiters] ${message}`);
+  }
   const updated = updateDocstring(content, rel, options);
+  try {
+    // Use the regenerated text after its generated paths have been synced.
+    for (const [rule, line, col, message] of await collectDocstringLinkWarnings(updated ?? content)) {
+      console.warn(`warning:${line}:${col}: [${rule}] ${message}`);
+    }
+  } catch (error) {
+    console.warn('[docstring] Docstring link lookup failed: ' + error.message);
+  }
   if (updated === null) {
     console.log('unchanged: ' + rel);
     console.log("  please don't add the markdown list manually yourself");

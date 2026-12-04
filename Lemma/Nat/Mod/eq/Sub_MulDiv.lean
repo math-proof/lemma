@@ -1,5 +1,4 @@
 import Lemma.Nat.Mod.eq.Sub_Mul_Div
-import Lemma.Nat.Mul
 open Nat
 
 
@@ -10,9 +9,9 @@ private lemma main
 -- imply
   n % d = n - n / d * d := by
 -- proof
-  rw [Mul.comm]
+  rw [mul_comm]
   apply Mod.eq.Sub_Mul_Div
 
 
 -- created on 2025-03-16
--- updated on 2026-07-12
+-- updated on 2026-12-04

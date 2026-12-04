@@ -1,8 +1,12 @@
 import Lemma.List.Prod.eq.MulProdDropLast.of.GtLength_0
-import Lemma.Nat.Mul
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=List.Prod.eq.Mul_ProdDropLast.of.GtLength_0)
+- [comm](?lemma=List.Mul_ProdDropLast.eq.Prod.of.GtLength_0)
+-/
 @[path, comm]
 private lemma main
   [CommMonoid α]
@@ -12,8 +16,8 @@ private lemma main
 -- imply
   s.prod = s[s.length - 1] * s.dropLast.prod := by
 -- proof
-  have := Prod.eq.MulProdDropLast.of.GtLength_0 h
-  rwa [Mul.comm] at this
+  simpa [mul_comm] using Prod.eq.MulProdDropLast.of.GtLength_0 h
 
 
 -- created on 2025-11-24
+-- updated on 2026-12-04

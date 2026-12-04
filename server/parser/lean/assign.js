@@ -123,7 +123,7 @@ export class LeanAssign extends LeanBinary {
                     // `set q := expr\n    with h` — `with` names the equation.
                     // A continuation caret under `:=` stays empty once `with`
                     // climbs out, and reprints as a blank indented line.
-                    if (next === 'with' && p instanceof L.Lean_let && !p.is_term()) {
+                    if (next === 'with' && p instanceof L.LeanLet && !p.is_term()) {
                         const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(Math.max(0, newline_count - 1));
                         c.hangingModifier = true;
                         p.push(c);

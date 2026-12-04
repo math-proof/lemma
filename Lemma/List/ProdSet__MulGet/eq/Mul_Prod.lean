@@ -12,9 +12,8 @@ private lemma main
 -- imply
   (s.set i (t * s[i])).prod = t * s.prod := by
 -- proof
-  rw [Mul.comm]
-  rw [Mul.comm (b := s.prod)]
-  apply ProdSet__MulGet.eq.MulProd
+  simpa [mul_comm] using ProdSet__MulGet.eq.MulProd i t
 
 
 -- created on 2025-07-12
+-- updated on 2026-12-04

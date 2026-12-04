@@ -70,7 +70,7 @@
         </colgroup>
         <tbody>
           <template v-for="(item, i) in rows">
-            <tr v-if="item.type === 'row'" :key="'r' + i" :class="['row-' + displayKind(item), { 'row-reverted': isReverted(item.gIdx) }]"
+            <tr v-if="item.type === 'row'" :key="'r' + i" :class="['row-' + displayKind(item), { 'row-reverted': isReverted(item.gIdx), 'row-draft-del': !hasRightCell(item) && displayKind(item) !== 'del' }]"
                 @mouseenter="onBlockHover(item)">
               <td class="ln new" :class="{ empty: !hasRightCell(item) }">{{ hasRightCell(item) && item.row.right ? item.row.right.no : '' }}</td>
               <td class="code new" :class="[displayKind(item), { empty: !hasRightCell(item), 'text-sel': inSel(item.gIdx), 'block-reverted': isReverted(item.gIdx) }]"
@@ -111,6 +111,7 @@
 
 <script setup>
 import Vue from "../js/vue.js";
+import axios from "axios";
 import FilePathSelector from "./FilePathSelector.vue";
 
 const props = defineProps({
@@ -367,7 +368,15 @@ const self = new Vue({
     hasEdit(gIdx) {
       return Object.prototype.hasOwnProperty.call(this.edits || {}, gIdx);
     },
+    /* A right-side row the user removed in the current draft (edits[gIdx] ===
+       null). It is omitted from the file on save and must render as a deletion,
+       not as an empty editable line — otherwise deleting a blank line is
+       invisible (the cell was already empty). */
+    isDraftDeleted(item) {
+      return !!item && item.type === 'row' && this.hasEdit(item.gIdx) && this.edits[item.gIdx] === null;
+    },
     hasRightCell(item) {
+      if (this.isDraftDeleted(item)) return false;
       return !!item?.row?.right || (this.hasEdit(item?.gIdx) && this.edits[item.gIdx] !== null);
     },
     /* After a fold toggle or block revert re-renders the table, re-paint saved
@@ -385,6 +394,23 @@ const self = new Vue({
           }
         });
       });
+    },
+    /* Re-fetch the diff for the current file without showing the loading
+       overlay or resetting the editor. Called from the parent (vscode.vue)
+       after a silent save so the editor stays mounted — no screen flash.
+       Owns the parent's `diff`/`edits` swap, written in the same tick via
+       $parent, so the saved text never blinks to a stale or "loading…" state. */
+    async refreshDiffSilent() {
+      try {
+        const { data } = await axios.get('api/git/diff.json', {
+          params: { path: this.selectedPath, staged: this.staged ? 1 : 0 },
+        });
+        this.$parent.diff = data;
+        this.$parent.edits = {};
+        this.$parent.blameRequest += 1;
+      } catch (e) {
+        this.$parent.showNotice(`refresh failed: ${String(e?.message || e)}`, 'err');
+      }
     },
   },
 });
@@ -489,6 +515,13 @@ tr.row-mod td.code.old { background: rgba(239,68,68,0.12); box-shadow: inset 2px
 tr.row-mod td.code.new { background: rgba(155,185,85,0.12); box-shadow: inset 2px 0 0 #89b153; }
 tr.row-mod td.ln.old { background: rgba(239,68,68,0.12); }
 tr.row-mod td.ln.new { background: rgba(155,185,85,0.12); }
+/* A line removed in the current draft (right pane only): render it as a
+   deletion so blank-line deletions are visible; it is omitted on save. */
+tr.row-draft-del td.code.new.empty,
+tr.row-draft-del td.ln.new.empty {
+  background: rgba(239, 68, 68, 0.12);
+  box-shadow: inset 2px 0 0 #e0514f;
+}
 /* Intra-line (word) diff: brighter tint on the replaced words only. */
 td.code .intra-del { background: rgba(239, 68, 68, 0.42); }
 td.code .intra-add { background: rgba(78, 160, 82, 0.45); }
