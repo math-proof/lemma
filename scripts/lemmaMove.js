@@ -168,7 +168,7 @@ function updateMysql(src, dst, sublemma) {
 }
 
 function logRename(src, realDst, dst, sublemma, now, today) {
-  const logFile = process.env.RENAME_LOG || path.join(root, 'scripts', 'rename.tsv');
+  const logFile = process.env.RENAME_LOG || path.join(root, 'scripts', 'lemmaMove.tsv');
   const offset = -now.getTimezoneOffset();
   const zone = (offset < 0 ? '-' : '+') + datePart(Math.floor(Math.abs(offset) / 60)) + datePart(Math.abs(offset) % 60);
   const time = [now.getHours(), now.getMinutes(), now.getSeconds()].map(datePart).join(':');
@@ -304,7 +304,7 @@ function renameModule(from, to) {
 
 try {
   const [from, to] = process.argv.slice(2);
-  if (!from || !to) throw new Error('usage: node scripts/rename.js <source> <destination>');
+  if (!from || !to) throw new Error('usage: node scripts/lemmaMove.js <source> <destination>');
   renameModule(from, to);
 } catch (error) {
   console.error('error: ' + error.message);

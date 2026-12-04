@@ -26,7 +26,8 @@ private lemma Fun
   a.head = b.head := by
 -- proof
   simp [Head.eq.Get_0.fun]
-  exact Get.of.SEq.Lt.fun (i := 0) h
+  apply Get.of.SEq.Lt.fun (i := 0)
+  exact h
 
 
 -- created on 2026-08-08

@@ -33,19 +33,13 @@
  *   <Root>/<Namespace>/<ReturnType>/<Arg0Type>/…
  *
  * Usage:
- *   node scripts/defPath.js [--json|--table] [--def <name>] [--move] <file.lean>
+ *   node scripts/defPath.js [--json|--table] [--def <name>] <file.lean>
  *
  * The default output is one `√` / `×` line per declaration; `--table` renders a
  * markdown table. A `×` means the file is not at the path the rule prescribes.
  *
- * With `--def <name> --move`, the declaration is relocated to its prescribed
- * path (the file is created with `module` + the source's imports +
- * `@[expose] public section` when missing) and verified with
- * `lake build <source> <target>`. Add `--build-all` to build the whole repo,
- * `--no-build` to skip the final build, or `--dry-run` to print the plan without
- * writing. Moves involving opens compare elaborated declarations in temporary
- * files before writing. The move implementation lives in `scripts/defMove.js`
- * and is loaded only for `--move`.
+ * To relocate a declaration to its prescribed path, use `scripts/defMove.js`:
+ *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>
  */
 import fs from "fs";
 import path from "path";
@@ -446,41 +440,14 @@ function renderLines(defs) {
   }).join("\n");
 }
 
-function renderMove(report) {
-  if (!report.moved) return `move skipped: ${report.reason}`;
-  const out = [
-    `${report.dryRun ? "[dry-run] " : ""}moved ${report.info.name}`,
-    `  from: ${report.from}`,
-    `  to:   ${report.to}${report.created ? "  (created)" : ""}`,
-    report.build
-      ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
-      : "  build: skipped",
-  ];
-  if (report.retired) {
-    out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
-    for (const caller of report.callers) out.push(`  ${report.dryRun ? "would expand" : "expanded"} imports in ${caller}`);
-  }
-  for (const p of report.prune || []) {
-    out.push(`  imports[${p.file}]: ${p.ok ? "pruned" : "prune FAILED (" + p.status + ")"}`);
-  }
-  return out.join("\n");
-}
-
-async function cli() {
+function cli() {
   const options = new Map();
   let file;
   const argv = process.argv.slice(2);
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (
-        arg === "--json" ||
-        arg === "--table" ||
-        arg === "--move" ||
-        arg === "--dry-run" ||
-        arg === "--no-build" ||
-        arg === "--build-all"
-      ) {
+      if (arg === "--json" || arg === "--table") {
         options.set(arg, true);
       } else if (arg === "--def") {
         const value = argv[++i];
@@ -491,7 +458,7 @@ async function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/defPath.js [--json|--table] [--def <name>] [--move [--dry-run|--no-build|--build-all]] <file.lean>",
+        "Usage: node scripts/defPath.js [--json|--table] [--def <name>] <file.lean>",
       );
     }
     const { defs, ok } = defPaths(file, { def: options.get("--def") });
@@ -499,27 +466,6 @@ async function cli() {
     else if (options.has("--table")) console.log(renderTable(defs));
     else console.log(renderLines(defs));
     if (!ok) process.exitCode = 1;
-
-    if (options.has("--move")) {
-      const { moveDef } = await import("./defMove.js");
-      const defName = options.get("--def");
-      if (!defName) throw new Error("--move requires --def <name>");
-      if (defs.length !== 1) throw new Error("--move: --def must match exactly one declaration");
-      const report = moveDef(file, defName, {
-        dryRun: options.has("--dry-run"),
-        build: !options.has("--no-build"),
-        buildAll: options.has("--build-all"),
-      });
-      console.log(renderMove(report));
-      const benignSkip =
-        report.reason === "already at canonical path" || report.reason === "target equals source";
-      if (report.moved && (!report.build || report.build.ok)) process.exitCode = 0;
-      else if (benignSkip) process.exitCode = 0;
-      else process.exitCode = 1;
-      if (report.build && !report.build.ok) {
-        console.error(report.build.output.split("\n").slice(-30).join("\n"));
-      }
-    }
   } catch (e) {
     console.error(e.message || e);
     process.exitCode = 1;

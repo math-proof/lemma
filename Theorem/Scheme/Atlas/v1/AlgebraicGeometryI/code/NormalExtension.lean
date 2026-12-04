@@ -21,9 +21,7 @@ public theorem HeightOnePrime.ne_bot
   p.asIdeal ≠ ⊥ := by
 -- proof
   intro h
-  have h0 : (⊥ : Ideal A).height = 0 := by
-    rw [Ideal.height_eq_primeHeight (I := (⊥ : Ideal A)),
-      Ideal.primeHeight_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot]; rfl
+  have h0 : (⊥ : Ideal A).height = 0 := Ideal.height_eq_zero_iff_eq_bot.mpr rfl
   have habs := p.height_eq; rw [h] at habs; simp [h0] at habs
 
 end AlgebraicHartogs
@@ -48,16 +46,16 @@ public theorem exists_height_one_prime_containing
   obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne_top
   haveI : m.IsPrime := hm.isPrime
   obtain ⟨q, hq_min, _⟩ := Ideal.exists_minimalPrimes_le (J := m) hle
-  have hq_prime := Ideal.minimalPrimes_isPrime hq_min
+  have hq_prime := hq_min.isPrime
   have ha_q : a ∈ q := hq_min.1.2 (Ideal.mem_span_singleton_self a)
   have hq_le : q.height ≤ 1 := by
     have : Submodule.IsPrincipal (Ideal.span ({a} : Set A)) := ⟨⟨a, by simp⟩⟩
     exact Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ _ hq_min
   have hq_ge : 1 ≤ q.height := by
-    rw [ENat.one_le_iff_ne_zero, Ideal.height_eq_primeHeight]
+    rw [ENat.one_le_iff_ne_zero]
     intro h0
-    rw [Ideal.primeHeight_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot] at h0
-    exact ha_ne (Ideal.mem_bot.mp ((Set.mem_singleton_iff.mp h0) ▸ ha_q))
+    have hq_bot := Ideal.height_eq_zero_iff_eq_bot.mp h0
+    exact ha_ne (Ideal.mem_bot.mp (hq_bot ▸ ha_q))
   exact ⟨⟨q, hq_prime, le_antisymm hq_le hq_ge⟩, ha_q⟩
 
 end AlgebraicHartogs

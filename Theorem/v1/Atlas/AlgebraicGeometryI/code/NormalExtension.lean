@@ -22,7 +22,8 @@ attribute [instance] HeightOnePrime.isPrime
 variable {A : Type*} [CommRing A] [IsDomain A]
 
 /-- In a Dedekind domain, every nonzero prime ideal has height exactly one. -/
-theorem height_eq_one_of_prime_ne_bot (p : Ideal A) [hp : p.IsPrime] (hne : p ≠ ⊥) :
+theorem height_eq_one_of_prime_ne_bot (p : Ideal A) [hp : p.IsPrime] (hne : p ≠ ⊥)
+    [IsNoetherianRing A] [Ring.DimensionLEOne A] :
     p.height = 1 := by
   apply le_antisymm
   · obtain ⟨a, ha_mem, ha_ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
@@ -31,19 +32,17 @@ theorem height_eq_one_of_prime_ne_bot (p : Ideal A) [hp : p.IsPrime] (hne : p �
     have hq_ne : q ≠ ⊥ := by
       intro h; rw [h] at hq_min
       exact ha_ne (Ideal.mem_bot.mp (hq_min.1.2 (Ideal.mem_span_singleton_self a)))
-    haveI : q.IsPrime := Ideal.minimalPrimes_isPrime hq_min
+    haveI : q.IsPrime := hq_min.isPrime
     have : q = p := (inferInstance : q.IsPrime).isMaximal hq_ne |>.eq_of_le hp.ne_top hq_le
     rw [← this]
     have : Submodule.IsPrincipal (Ideal.span ({a} : Set A)) := ⟨⟨a, by simp⟩⟩
     exact Ideal.height_le_one_of_isPrincipal_of_mem_minimalPrimes _ _ hq_min
-  · rw [ENat.one_le_iff_ne_zero, Ideal.height_eq_primeHeight]
-    intro h0
-    rw [Ideal.primeHeight_eq_zero_iff, IsDomain.minimalPrimes_eq_singleton_bot] at h0
-    exact hne (Set.mem_singleton_iff.mp h0)
+  · rw [ENat.one_le_iff_ne_zero]
+    exact fun h0 => hne (Ideal.height_eq_zero_iff_eq_bot.mp h0)
 
 /-- Algebraic Hartogs theorem for Dedekind domains: a fraction-field element regular at
 every height-one prime is globally regular. -/
-theorem algebraicHartogs_dedekind (x : K)
+theorem algebraicHartogs_dedekind {K : Type*} [Field K] [IsDedekindDomain A] [Algebra A K] [IsFractionRing A K] (x : K)
     (hx : ∀ v : IsDedekindDomain.HeightOneSpectrum A, x ∈ Localization.subalgebra.ofField K
       v.asIdeal.primeCompl v.asIdeal.primeCompl_le_nonZeroDivisors) :
     x ∈ Set.range (algebraMap A K) :=

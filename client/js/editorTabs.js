@@ -10,6 +10,23 @@ export function baseName(path) {
 	return i >= 0 ? p.slice(i + 1) : p;
 }
 
+/* Canonical preview-tab shape used by tab rendering and persisted settings. */
+export function previewTabSetting(tab) {
+	if (!tab || !tab.path) return null;
+	return { path: tab.path, staged: !!tab.staged, pinned: !!tab.pinned };
+}
+
+export function previewTabModel(tab) {
+	const preview = previewTabSetting(tab);
+	return preview ? { kind: 'preview', ...preview } : null;
+}
+
+/* Editing a diff converts its italic preview tab into a pinned editor tab. */
+export function pinPreviewTab(tab, selected) {
+	if (!tab || tab.pinned || !selected || tab.path !== selected.path) return tab;
+	return { ...tab, pinned: true };
+}
+
 /* Tab title: files show their basename, the search editor shows "Search: …". */
 export function tabLabel(tab) {
 	if (!tab) return '';

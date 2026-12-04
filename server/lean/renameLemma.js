@@ -41,7 +41,7 @@ async function updateMysqlFallback(oldModule, newModule) {
  */
 function runRenameCli(old, new_) {
   const cwd = REPO_ROOT;
-  return spawnSync(process.execPath, ['scripts/rename.js', old, new_], {
+  return spawnSync(process.execPath, ['scripts/lemmaMove.js', old, new_], {
     cwd,
     env: { ...process.env, LEAN_LIB: 'Lemma' },
     encoding: 'utf-8',

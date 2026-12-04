@@ -28,7 +28,7 @@
               <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === shownBlockGIdx }">
                 <div v-if="isBlockStart(i) && item.gIdx === shownBlockGIdx" class="blk-actions"
                      :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
-                  <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="$emit('revert-block', shownBlockGIdx)">
+                  <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="revertBlock">
                     <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
                   </button>
                   <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="$emit('stage-block')">
@@ -82,7 +82,7 @@
                   @mousedown="$emit('clear-selection')"
                   @click="onRightCursor(item)"
                   @keyup="onRightCursor(item)"
-                  @input="$emit('edit', item, $event)"><template v-if="!hasEdit(item.gIdx) && intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ hasEdit(item.gIdx) ? (edits[item.gIdx] == null ? '' : edits[item.gIdx]) : (item.row.right ? item.row.right.text : '') }}</template></td>
+                  @input="onRightInput(item, $event)"><template v-if="!hasEdit(item.gIdx) && intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ hasEdit(item.gIdx) ? (edits[item.gIdx] == null ? '' : edits[item.gIdx]) : (item.row.right ? item.row.right.text : '') }}</template></td>
             </tr>
             <tr v-else :key="'rf' + i" class="row-fold"
                 :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
@@ -116,7 +116,6 @@ import FilePathSelector from "./FilePathSelector.vue";
 const props = defineProps({
   rows: Array,               // flattened view rows (viewRows in the parent)
   edits: Object,             // gIdx -> edited right-pane text (unsaved)
-  revertedRows: { type: Object, default: () => ({}) }, // gIdx -> true after Revert Block
   selRange: Object,          // { lo, hi } | null — cross-row selection in the right pane
   leftPanePct: Number,
   canEditRight: Boolean,
@@ -141,6 +140,7 @@ const self = new Vue({
       resizing: false,
       activeBlockGIdx: null,
       hoveredBlockGIdx: null,
+      revertedRows: {},      // gIdx -> true for rows reverted in the current draft
     };
   },
 
@@ -162,7 +162,16 @@ const self = new Vue({
     },
     edits: {
       deep: true,
-      handler() { this.reapplyEdits(); },
+      handler(edits) {
+        // The parent replaces edits with {} after load/save/close. Fold
+        // toggles only change `rows`, so they preserve the revert mask.
+        if (!edits || Object.keys(edits).length === 0) {
+          this.revertedRows = {};
+          this.activeBlockGIdx = null;
+          this.hoveredBlockGIdx = null;
+        }
+        this.reapplyEdits();
+      },
     },
   },
 
@@ -192,6 +201,38 @@ const self = new Vue({
         start = prev.gIdx;
       }
       return start;
+    },
+    /* Inclusive gIdx range of the actionable change block containing gIdx. */
+    blockRangeFor(gIdx) {
+      const items = this.rows || [];
+      let viewIndex = items.findIndex((r) => r.type === 'row' && r.gIdx === gIdx);
+      if (viewIndex < 0) return null;
+      const start = this.blockStartFor(items[viewIndex]);
+      if (start == null) return null;
+      viewIndex = items.findIndex((r) => r.type === 'row' && r.gIdx === start);
+      let end = start;
+      for (let i = viewIndex; i < items.length && this.isActiveChange(items[i]); i++) {
+        end = items[i].gIdx;
+      }
+      return { start, end };
+    },
+    revertBlock() {
+      const range = this.blockRangeFor(this.shownBlockGIdx);
+      if (!range) return;
+      const next = { ...this.revertedRows };
+      for (let i = range.start; i <= range.end; i++) next[i] = true;
+      this.revertedRows = next;
+      this.activeBlockGIdx = null;
+      this.hoveredBlockGIdx = null;
+      emit('revert-block', range);
+    },
+    onRightInput(item, event) {
+      if (this.isReverted(item.gIdx)) {
+        const next = { ...this.revertedRows };
+        delete next[item.gIdx];
+        this.revertedRows = next;
+      }
+      emit('edit', item, event);
     },
     onBlockHover(item) {
       this.hoveredBlockGIdx = this.blockStartFor(item);
@@ -348,7 +389,7 @@ const self = new Vue({
   },
 });
 
-const { inSel, isBlockStart, blockLen, displayKind, isReverted, intraSegments, syncScroll, startResize, reapplyEdits, hasRightCell, hasEdit, resizing, shownBlockGIdx, onBlockHover, onDiffLeave, onRightFocus, onRightBlur, onRightCursor } = self.globals;
+const { inSel, isBlockStart, blockLen, displayKind, isReverted, intraSegments, syncScroll, startResize, reapplyEdits, hasRightCell, hasEdit, resizing, shownBlockGIdx, onBlockHover, onDiffLeave, onRightFocus, onRightBlur, onRightCursor, onRightInput, revertBlock } = self.globals;
 </script>
 
 <style scoped>

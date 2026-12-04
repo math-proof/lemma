@@ -1,5 +1,9 @@
-import Def.Data.Tensor.Defs
-import Def.Data.Tensor.Defs.Part4
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Data.Tensor.Defs
+public import Def.Data.Tensor.Defs.Part4
+open Tensor
+public section
 
 
 @[path, grind =]
@@ -15,4 +19,4 @@ private lemma main
 
 
 -- created on 2025-12-23
--- updated on 2026-11-20
+-- updated on 2026-12-04

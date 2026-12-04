@@ -7,7 +7,7 @@ open Vector Bool
 /--
 attribute generated:
 - [path](?lemma=Vector.Get.of.SEq.Lt)
-- [fin](?lemma=Vector.Get.of.SEq.Lt)
+- [fin](?lemma=Vector.Get.of.SEq.Lt.fin)
 -/
 @[path, fin]
 private lemma main
@@ -44,7 +44,7 @@ private lemma Fun
   {b : Fin m → α}
   {i : Fin n}
 -- given
-  (h : a ≃ b) :
+  (h : a.SEq b) :
 -- imply
   a[i] = b[Fin.cast h.left i] := by
 -- proof
@@ -54,4 +54,4 @@ private lemma Fun
 
 
 -- created on 2025-11-02
--- updated on 2026-11-29
+-- updated on 2026-12-04

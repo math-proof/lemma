@@ -24,10 +24,14 @@ variable {A : Type*} [CommRing A] [IsDomain A]
 
 /-- Equivalence between Mathlib's `HeightOneSpectrum` and our `HeightOnePrime`
 structure for a Dedekind domain. -/
-def equivHeightOneSpectrumPrime :
+def equivHeightOneSpectrumPrime [IsDedekindDomain A] :
     IsDedekindDomain.HeightOneSpectrum A ≃ HeightOnePrime A where
   toFun v := ⟨v.asIdeal, v.isPrime, height_eq_one_of_prime_ne_bot v.asIdeal v.ne_bot⟩
-  invFun p := ⟨p.asIdeal, p.isPrime, p.ne_bot⟩
+  invFun p := ⟨p.asIdeal, p.isPrime, by
+    intro hbot
+    have h0 : p.asIdeal.height = 0 := Ideal.height_eq_zero_iff_eq_bot.mpr hbot
+    rw [p.height_eq] at h0
+    norm_num at h0⟩
   left_inv v := by cases v; rfl
   right_inv p := by cases p; rfl
 

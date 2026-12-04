@@ -17,6 +17,8 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
 
 @[expose] public section
 
+variable {A K : Type*} [CommRing A] [Field K] [Algebra A K]
+
 /-- Key technical step: if `x ∈ K` is locally regular at every height-one prime and
 `c · x` already lies in `A`, then `c · x²` also lies in `A`. Used inductively to bound
 denominators when proving integrality. -/

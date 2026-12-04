@@ -1,13 +1,15 @@
 /**
- * Declaration relocation for `scripts/defPath.js --move`.
+ * Declaration relocation CLI:
+ *
+ *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>
  *
  * This module owns source/target editing, import minimization, open-context
  * fingerprint verification, import-only source retirement, and final builds.
- * It imports the classifier helpers from `defPath.js` one-way; `defPath.js`
- * loads this module dynamically only when `--move` is requested.
+ * It imports the classifier helpers from `defPath.js` one-way.
  */
 import fs from "fs";
 import path from "path";
+import { pathToFileURL } from "url";
 import { spawnSync } from "node:child_process";
 import { compile } from "../server/parser/lean.js";
 import { importEntries, minimizeImports } from "./prune_import.js";
@@ -15,6 +17,7 @@ import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
 import { cls } from "../server/lemmaSection.js";
 import {
   defPath,
+  defPaths,
   stripAttributes,
   namespaceName,
   unwrappedCommand,
@@ -22,7 +25,7 @@ import {
 } from "./defPath.js";
 
 // ---------------------------------------------------------------------------
-// --move: relocate a def to its canonical prescribed path.
+// Relocate a declaration to its canonical prescribed path.
 // ---------------------------------------------------------------------------
 
 /** The blank-line placeholder node the parser emits for an empty line. */
@@ -642,4 +645,77 @@ export function moveDef(filePath, defName, options = {}) {
     callers: callers?.map(caller => caller.file) ?? [],
   };
 }
+
+function renderMove(report) {
+  if (!report.moved) return `move skipped: ${report.reason}`;
+  const out = [
+    `${report.dryRun ? "[dry-run] " : ""}moved ${report.info.name}`,
+    `  from: ${report.from}`,
+    `  to:   ${report.to}${report.created ? "  (created)" : ""}`,
+    report.build
+      ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
+      : "  build: skipped",
+  ];
+  if (report.retired) {
+    out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
+    for (const caller of report.callers) out.push(`  ${report.dryRun ? "would expand" : "expanded"} imports in ${caller}`);
+  }
+  for (const p of report.prune || []) {
+    out.push(`  imports[${p.file}]: ${p.ok ? "pruned" : "prune FAILED (" + p.status + ")"}`);
+  }
+  return out.join("\n");
+}
+
+function cli() {
+  const options = new Map();
+  let file;
+  const argv = process.argv.slice(2);
+  try {
+    for (let i = 0; i < argv.length; i++) {
+      const arg = argv[i];
+      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all") {
+        options.set(arg, true);
+      } else if (arg === "--def") {
+        const value = argv[++i];
+        if (!value || value.startsWith("-")) throw new Error("--def requires a value");
+        options.set("--def", value);
+      } else if (arg.startsWith("-") || file) throw new Error(`Unexpected argument: ${arg}`);
+      else file = arg;
+    }
+    if (!file) {
+      throw new Error(
+        "Usage: node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>",
+      );
+    }
+    const defName = options.get("--def");
+    if (!defName) throw new Error("defMove requires --def <name>");
+    const { defs } = defPaths(file, { def: defName });
+    if (defs.length !== 1) {
+      throw new Error(`--def must match exactly one declaration (matched ${defs.length})`);
+    }
+    const report = moveDef(file, defName, {
+      dryRun: options.has("--dry-run"),
+      build: !options.has("--no-build"),
+      buildAll: options.has("--build-all"),
+    });
+    console.log(renderMove(report));
+    const benignSkip =
+      report.reason === "already at canonical path" || report.reason === "target equals source";
+    if (report.moved && (!report.build || report.build.ok)) process.exitCode = 0;
+    else if (benignSkip) process.exitCode = 0;
+    else process.exitCode = 1;
+    if (report.build && !report.build.ok) {
+      console.error(report.build.output.split("\n").slice(-30).join("\n"));
+    }
+  } catch (e) {
+    console.error(e.message || e);
+    process.exitCode = 1;
+  }
+}
+
+const isMain =
+  process.argv[1] &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isMain) cli();
 

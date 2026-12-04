@@ -667,7 +667,7 @@ function finGetElemApp(ctx, sink, decl) {
         matrixNotes.push('add `import Instance.LinearAlgebra.Matrix.GetElem` (without it the bracket fails with `synthInstanceFailed`: `Matrix` is definitionally `m → n → α`, so no `GetElem` is found)');
     }
     matrixNotes.push("drop redundant parens around the resulting GetElem (`Matrix.rotary' θ[i]`, not `Matrix.rotary' (θ[i])`)");
-    matrixNotes.push('run `node scripts/rename.js` afterwards (the rewrite changes the derived lemma path)');
+    matrixNotes.push('run `node scripts/lemmaMove.js` afterwards (the rewrite changes the derived lemma path)');
     const matrixSuffix = `; ${matrixNotes.join('; ')}`;
     for (const n of walk(decl)) {
         if (!(n instanceof LeanArgsSpaceSeparated) || n.args.length !== 2) continue;
