@@ -515,6 +515,11 @@ export class Lean_asymp extends LeanRelational {
         return '≍';
     }
 
+    /** `≍` is `HEq` (heterogeneous equality); see `Def/Lean/Expr.lean`. */
+    get pathToken() {
+        return "HEq";
+    }
+
     latexArgs(syntax) {
         if (syntax) syntax['≍'] = true;
         return super.latexArgs(syntax);

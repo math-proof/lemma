@@ -27,6 +27,11 @@ export class Lean_lnot extends LeanProp(LeanUnary) {
         return "Not";
     }
 
+    /** Keep the `Not` head: `¬P` fingerprints as `{Not: …}`, not as its argument. */
+    toJSON(ctx = { leaves: new Map() }) {
+        return { [this.pathToken]: this.arg.toJSON(ctx) };
+    }
+
     strFormat() {
         return `${this.operator}%s`;
     }
