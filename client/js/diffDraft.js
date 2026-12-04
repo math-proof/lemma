@@ -29,6 +29,20 @@ export function serializeDiffDraft(rows, edits) {
 	return lines.join('\n');
 }
 
+/* Mark every right-side row in an inclusive range as removed. Rows without a
+   right side need no edit because serialization already omits them. */
+export function deleteDiffRows(rows, edits, range) {
+	const start = range && range.lo;
+	const end = range && range.hi;
+	if (!Array.isArray(rows) || !Number.isInteger(start) || !Number.isInteger(end)
+		|| start < 0 || end < start || end >= rows.length) return null;
+	const next = { ...(edits || {}) };
+	for (let i = start; i <= end; i++) {
+		if (rows[i] && rows[i].right) next[i] = null;
+	}
+	return next;
+}
+
 /* Replace every row in an inclusive change range with its left-side text.
    Returns a new edits object, or null when the range is not a valid block. */
 export function applyBlockRevert(rows, edits, range) {

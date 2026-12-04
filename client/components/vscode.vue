@@ -173,8 +173,9 @@
     <!-- VSCode status bar -->
     <StatusBar :status="status" :has-changes="hasChanges" :selected="selected"
                :cursor-line="cursorLine" :cursor-col="cursorCol"
-               :blame-request="blameRequest"
-               :file-language="fileLanguage" />
+               :blame-request="blameRequest" :notice="notice"
+               :file-language="fileLanguage"
+               @clear-notice="notice = null" />
 
     <!-- Ctrl+P quick open (VSCode quick pick) -->
     <QuickOpen v-if="quickOpen" @close="quickOpen = false" @open-file="openFileForEdit" />
@@ -187,10 +188,6 @@
                     @select="selectEditorSwitch"
                     @close="cancelEditorSwitch" />
 
-    <!-- Global notification toast (visible from every sidebar/view). -->
-    <transition name="fade">
-      <div v-if="notice" class="notice global-notice" :class="notice.type">{{ notice.text }}</div>
-    </transition>
   </div>
 </template>
 
@@ -231,7 +228,15 @@ import javascript from '../extensions/javascript.js';
 console.log('import vscode.vue');
 
 // Shared tab semantics used by both the tab strip and Open Editors.
-import { tabActive as sharedTabActive } from "../js/editorTabs.js";
+import {
+  baseName,
+  tabActive as sharedTabActive,
+  previewTabModel,
+  previewTabSetting,
+  pinPreviewTab,
+} from "../js/editorTabs.js";
+import { isDiffDirty, serializeDiffDraft, applyBlockRevert, deleteDiffRows } from "../js/diffDraft.js";
+import { nextChangeFile } from "../js/scmNavigation.js";
 
 const self = new Vue({
 	data() {
@@ -386,9 +391,8 @@ const self = new Vue({
 		/* Editor tab strip: one italic preview (diff) + any pinned plain files. */
 		editorTabs() {
 			const tabs = [];
-			if (this.previewTab && this.previewTab.path) {
-				tabs.push({ kind: 'preview', path: this.previewTab.path, staged: !!this.previewTab.staged });
-			}
+			const preview = previewTabModel(this.previewTab);
+			if (preview) tabs.push(preview);
 			for (const t of this.plainTabs) tabs.push({ kind: 'plain', path: t.path, untitled: !!t.untitled });
 			// The search editor is a normal editor tab (VSCode "Search: …");
 			// several can be open, one per distinct query.
@@ -432,13 +436,7 @@ const self = new Vue({
 		   i.e. an entry in `edits` differs from the row's original right text. */
 		isDirty() {
 			if (this.isPlainFile) return this.plainText !== this.plainOriginal;
-			const rows = (this.diff && this.diff.rows) || [];
-			for (const k in this.edits) {
-				const r = rows[k];
-				if (!r || !r.right) continue;
-				if (this.edits[k] !== r.right.text) return true;
-			}
-			return false;
+			return isDiffDirty(this.diff && this.diff.rows, this.edits);
 		},
 		/* UI state persisted to .vscode/frontend.json (gitignored). */
 		persistentSettings() {
@@ -455,7 +453,7 @@ const self = new Vue({
 				changesOpen: this.changesOpen,
 				leftPanePct: this.leftPanePct,
 				searchHistory: this.searchHistory,
-				previewFile: this.previewTab ? { path: this.previewTab.path, staged: !!this.previewTab.staged } : null,
+				previewFile: previewTabSetting(this.previewTab),
 				openFiles: this.plainTabs.filter((t) => !t.untitled).map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
 				activeTab: this.selected
 					? { kind: this.selected.plain ? 'plain' : 'preview', path: this.selected.path }
@@ -489,14 +487,8 @@ const self = new Vue({
 
 	methods: {
 		/* ---- helpers ---- */
-		baseName(p) {
-			const i = p.lastIndexOf('/');
-			return i >= 0 ? p.slice(i + 1) : p;
-		},
 		showNotice(text, type = 'ok') {
 			this.notice = { text, type };
-			if (this.noticeTimer) clearTimeout(this.noticeTimer);
-			this.noticeTimer = setTimeout(() => { this.notice = null; }, 4000);
 		},
 
 		/* ---- data loading ---- */
@@ -507,6 +499,11 @@ const self = new Vue({
 					this.status = data;
 					this.statusLoaded = true;
 					const sel = this.selected;
+					// A suggestion only applies while its source file remains active.
+					if (this._pendingStageNav && (!sel || sel.path !== this._pendingStageNav.from)) {
+						this._pendingStageNav = null;
+					}
+					const preferredPath = this._pendingStageNav && this._pendingStageNav.nextPath;
 					const stillThere = sel && (
 						(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
 						(!sel.staged && data.changes.some((f) => f.path === sel.path))
@@ -515,7 +512,12 @@ const self = new Vue({
 					// On first load (no selection yet) stay on the empty welcome page —
 					// don't auto-open a comparative view.
 					if (sel && !stillThere && sel.path !== this.pinnedPath) {
-						const first = data.changes[0] || data.staged[0];
+						const preferred = preferredPath
+							? data.changes.find((f) => f.path === preferredPath)
+							: null;
+						const nearest = preferred ? null : nextChangeFile(data.changes, sel.path);
+						this._pendingStageNav = null;
+						const first = preferred || nearest || data.changes[0] || data.staged[0];
 						if (first) { this.selectFile(first, !!first.staged); }
 						else {
 							// The diff preview no longer exists. Drop that stale preview
@@ -714,7 +716,7 @@ const self = new Vue({
 				this.pinnedPath = p;
 				this.selected = { path: p, staged: false, plain: true };
 				this.plainOriginal = this.plainText;
-				this.showNotice(`Saved ${this.baseName(p)}`, 'ok');
+				this.showNotice(`Saved ${baseName(p)}`, 'ok');
 				await this.loadStatus();
 				this.explorerRefreshKey++;
 			} catch (e) {
@@ -882,7 +884,7 @@ const self = new Vue({
 					? s.searchSidebar : null;
 				// Restore the editor tabs: one italic preview (diff) plus pinned files.
 				const pf = s.previewFile;
-				this.previewTab = pf && pf.path ? { path: pf.path, staged: !!pf.staged } : null;
+				this.previewTab = previewTabSetting(pf);
 				this.plainTabs = Array.isArray(s.openFiles)
 					? s.openFiles.filter((p) => typeof p === 'string' && p && !this.isCommitMsgPath(p)).map((p) => ({ path: p }))
 					: [];
@@ -1039,7 +1041,15 @@ const self = new Vue({
 			await this.afterMutation();
 		},
 
-		stageFile(f) { this.runAction(this.post('stage', { path: f.path }), 'stage'); },
+		stageFile(f, next) {
+			const advance = !f.directory && this.selected && !this.selected.staged
+				&& this.selected.path === f.path;
+			const successor = next || nextChangeFile(this.status.changes, f.path);
+			this._pendingStageNav = advance
+				? { from: f.path, nextPath: successor ? successor.path : null }
+				: null;
+			this.runAction(this.post('stage', { path: f.path }), 'stage');
+		},
 		unstageFile(f) { this.runAction(this.post('unstage', { path: f.path }), 'unstage'); },
 		stageAll() { this.runAction(this.post('stage', { all: true }), 'stage all'); },
 		unstageAll() { this.runAction(this.post('unstage', { all: true }), 'unstage all'); },
@@ -1055,7 +1065,6 @@ const self = new Vue({
 		},
 
 		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
-		revertBlock() { const f = this.selectedEntry; if (f) this.discardFile(f); },
 
 		/* Source Control "Sync Changes" button: push the outgoing commits. */
 		async syncChanges() {
@@ -1123,7 +1132,16 @@ const self = new Vue({
 		   detection, save reconstruction, and restoring after a fold re-render. */
 		onRightInput(item, e) {
 			this.clearRightSelection();
+			this.previewTab = pinPreviewTab(this.previewTab, this.selected);
 			this.edits[item.gIdx] = e.target.innerText;
+		},
+		revertBlock(range) {
+			if (!this.selected || this.selected.staged) return;
+			const next = applyBlockRevert(this.diff && this.diff.rows, this.edits, range);
+			if (!next) return;
+			this.previewTab = pinPreviewTab(this.previewTab, this.selected);
+			this.edits = next;
+			this.showNotice('Block reverted in editor — save to write it to disk.', 'ok');
 		},
 		/* Cross-row text selection in the editable right pane. Each line is its
 		   own contenteditable cell, so the browser cannot extend a native
@@ -1163,6 +1181,27 @@ const self = new Vue({
 			target.focus();
 			requestAnimationFrame(() => this.setCaretOffset(target, target.textContent.length));
 		},
+		deleteSelectedRows() {
+			const range = this.selectionRange();
+			if (!range) return false;
+			const next = deleteDiffRows(this.diff && this.diff.rows, this.edits, range);
+			if (!next) return false;
+			this.previewTab = pinPreviewTab(this.previewTab, this.selected);
+			// Move focus out of the selected cells first: GitDiffEditor skips the
+			// active cell when repainting edits so ordinary typing keeps its caret.
+			const cells = Array.from(this.$el.querySelectorAll('td.code.new[contenteditable="true"]'));
+			const target = cells.find((td) => Number(td.dataset.rowIdx) > range.hi)
+				|| cells.reverse().find((td) => Number(td.dataset.rowIdx) < range.lo);
+			if (target) {
+				target.focus();
+				this.setCaretOffset(target, 0);
+			} else if (document.activeElement && document.activeElement.blur) {
+				document.activeElement.blur();
+			}
+			this.edits = next;
+			this.clearRightSelection();
+			return true;
+		},
 		copySelectedRows() {
 			const range = this.selectionRange();
 			if (!range) return;
@@ -1180,8 +1219,11 @@ const self = new Vue({
 			}
 		},
 		async saveFile() {
+			if (this.saving) return;
+			// A save attempt supersedes earlier hints such as "reverted — save…".
+			this.notice = null;
 			if (this.selected && this.selected.untitled) { await this.saveUntitled(); return; }
-			if (!this.isDirty || this.saving) return;
+			if (!this.isDirty) return;
 			this.saving = true;
 			// Preserve caret/selection across the save (the content stays put).
 			const selStart = this.cursorOffset || 0;
@@ -1191,16 +1233,7 @@ const self = new Vue({
 				if (this.isPlainFile) {
 					content = this.plainText;
 				} else {
-					const rows = (this.diff && this.diff.rows) || [];
-					const lines = [];
-					rows.forEach((r, gIdx) => {
-						if (r.right) {
-							lines.push(Object.prototype.hasOwnProperty.call(this.edits, gIdx)
-								? this.edits[gIdx]
-								: r.right.text);
-						}
-					});
-					content = lines.join('\n');
+					content = serializeDiffDraft(this.diff && this.diff.rows, this.edits);
 				}
 				const data = await this.post('write', { path: this.selected.path, content });
 				if (!data.ok) { this.showNotice(data.error || 'save failed', 'err'); return; }
@@ -1214,7 +1247,7 @@ const self = new Vue({
 					}
 				}
 				this.edits = {};
-				this.showNotice(`Saved ${this.baseName(this.selected.path)}`, 'ok');
+				this.showNotice(`Saved ${baseName(this.selected.path)}`, 'ok');
 				if (this.isPlainFile) {
 					// Refresh SCM state only — don't reload the editor content.
 					await this.loadStatus();
@@ -1613,6 +1646,9 @@ const self = new Vue({
 			// Shift extends a painted row-range selection instead.
 			const el = document.activeElement;
 			if (el && el.matches && el.matches('td.code.new[contenteditable="true"]')) {
+				if ((e.key === 'Delete' || e.key === 'Backspace') && this.textSel) {
+					if (this.deleteSelectedRows()) { e.preventDefault(); return; }
+				}
 				if (e.key === 'Escape' && this.textSel) { e.preventDefault(); this.clearRightSelection(); return; }
 				// Ctrl+Home / Ctrl+End: jump to the very start / end of the document.
 				// Each row is its own contenteditable, so the browser default only
@@ -1786,7 +1822,6 @@ const self = new Vue({
 	unmounted() {
 		if (this.pollTimer) clearInterval(this.pollTimer);
 		clearTimeout(this._editorSwitchCommitTimer);
-		if (this.noticeTimer) clearTimeout(this.noticeTimer);
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
 		if (this._onEditorSwitchKeydown) window.removeEventListener('keydown', this._onEditorSwitchKeydown, true);
@@ -1802,7 +1837,6 @@ const {
 	viewAsTree, activity, activityItems, showWhitespace, foldsCollapsed,
 	totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
-	baseName,
 	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
 	doCommit, syncChanges, syncing, toggleFold,
@@ -2006,115 +2040,6 @@ const {
 }
 .sidebar-sash:hover::before,
 .sidebar-sash.active::before { background: #007FD4; }
-.scm-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px 6px 16px;
-  min-height: 30px;
-}
-.scm-title { display: flex; align-items: baseline; gap: 8px; font-size: 11px; }
-.scm-name { color: #cccccc; font-weight: 700; letter-spacing: .04em; }
-.scm-actions { display: flex; gap: 2px; }
-
-.notice { font-size: 12px; padding: 3px 6px; border-radius: 2px; }
-.notice.ok { background: rgba(155,185,85,0.15); color: #81b88b; }
-.notice.err { background: rgba(239,68,68,0.15); color: #f48771; }
-/* Global toast: bottom-right, above every view (copy path, save, … feedback). */
-.global-notice {
-  position: fixed; right: 16px; bottom: 30px; z-index: 3200;
-  padding: 7px 12px; border: 1px solid #454545; border-radius: 3px;
-  background: #252526; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-  font-size: 12px;
-}
-.global-notice.ok { background: #252526; color: #89d185; border-color: #454545; }
-.global-notice.err { background: #252526; color: #f48771; border-color: #454545; }
-.fade-enter-active, .fade-leave-active { transition: opacity .2s; }
-.fade-enter-from, .fade-leave-to { opacity: 0; }
-
-/* groups */
-.group-title {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px 4px 12px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .04em;
-  color: #cccccc;
-  cursor: pointer;
-  user-select: none;
-  position: relative;
-}
-.group-title:hover { background: #2a2d2e; }
-.caret {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 14px;
-  height: 16px;
-  flex-shrink: 0;
-  color: #cccccc;
-}
-.caret svg { transition: transform 0.1s ease; }
-.caret.collapsed svg { transform: rotate(-90deg); }
-.gt-label { flex: 0 0 auto; }
-.group-actions {
-  margin-left: auto;
-  display: flex;
-  gap: 2px;
-  opacity: 0;
-  transition: opacity .12s;
-}
-.group-title:hover .group-actions { opacity: 1; }
-
-/* file rows */
-.file-list { font-size: 13px; }
-.file-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 2px 12px 2px 22px;
-  height: 22px;
-  cursor: pointer;
-  white-space: nowrap;
-  overflow: hidden;
-  position: relative;
-}
-.file-item:hover { background: var(--hover); }
-.file-item.active { background: var(--selected); }
-.file-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.file-name .basename { color: #cccccc; }
-.file-name.deleted, .file-name.deleted .basename, .file-name.deleted .dirname {
-  text-decoration: line-through;
-  text-decoration-color: #f48771;
-}
-
-/* shared icon button */
-.icon-btn {
-  background: transparent;
-  border: none;
-  color: #cccccc;
-  width: 22px;
-  height: 22px;
-  border-radius: 2px;
-  cursor: pointer;
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-}
-.icon-btn:hover { background: rgba(255,255,255,0.12); }
-.icon-btn.active { color: #ffffff; background: #0e639c; }
-.icon-btn .codicon { font-size: 16px; }
-
 /* ---------- main / diff editor ---------- */
 .main { flex: 1; min-width: 0; background: var(--bg-main); display: flex; flex-direction: column; overflow: hidden; }
 /* Contains the file tab, breadcrumb and editor content; hidden as a unit when

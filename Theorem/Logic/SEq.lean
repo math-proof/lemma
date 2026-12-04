@@ -2,15 +2,9 @@ module
 
 public import Mathlib.Tactic
 public import Notation.Logic.SEq
+public import Theorem.SEq.SEq
 
 public section
-
-@[symm]
-public theorem SEq.symm
-  {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m}
-  (h : SEq a b) :
-  SEq b a :=
-  ⟨h.1.symm, h.2.symm⟩
 
 public theorem SEq.comm
   {α : Sort u} {Vector : α → Sort v} {n m : α} {a : Vector n} {b : Vector m} :

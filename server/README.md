@@ -2,9 +2,9 @@
 
 Suggest `Lemma/` path from `lean.js` AST + README naming.
 
-Usage: `node server/lemmaPath.js [--json] <path-to.lean>`
+Usage: `node scripts/lemmaPath.js [--json] <path-to.lean>`
 
-Section classification lives in `server/lemmaSection.js` (`pickSection`, the
+Section classification lives in `scripts/lemmaSection.js` (`pickSection`, the
 `TYPE_TO_SECTION` / `DATA_TYPE_SECTIONS` tables and their evidence collectors);
 this file imports it and assembles `section.imply.of.givens`.
 
@@ -17,16 +17,16 @@ only when both sides yield a real token; if either side is missing or is the
 used instead.
 
 Check a proposed dotted path or filename with
-`node server/lemmaPath.js --check <candidate-path> <path-to.lean>`. The command
+`node scripts/lemmaPath.js --check <candidate-path> <path-to.lean>`. The command
 prints a Markdown match table with `token`, `regex`, and `consistent` columns for each prefix path token
 and exits with status 1 on a mismatch.
 
 To evaluate a *proposed* path against the statement's semantic units, use
-`node server/lemmaPath.js --table --path=<dotted-path> <path-to.lean>`. It prints
+`node scripts/lemmaPath.js --table --path=<dotted-path> <path-to.lean>`. It prints
 one row per top-level unit — the conclusion LHS, the conclusion RHS, and every
 given — with `token`, `regex`, `correct`, and `lean` columns:
 
-    node server/lemmaPath.js --table \
+    node scripts/lemmaPath.js --table \
         --path=Real.Deriv_Softmax.eq.SMulSoftmax_Sub_Dot.of.DifferentiableAt \
         Lemma/Real/Deriv_Softmax/eq/SMulSoftmax_Sub_Dot/of/DifferentiableAt.lean
 

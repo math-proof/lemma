@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.NumberTheory.NumberField.Completion.FiniteLiesOverDegreeBound
-public import Theorem.Nat.NumberField.Completion.FiniteLiesOverDegreeBound
+public import Lemma.Nat.NumberField.Completion.FiniteLiesOverDegreeBound
 open scoped NumberField NumberField.LiesOver
 
 

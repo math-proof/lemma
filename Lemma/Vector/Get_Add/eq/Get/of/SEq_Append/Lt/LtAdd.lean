@@ -13,11 +13,28 @@ private lemma main
   (h₁ : i < n)
   (h₂ : a ≃ b ++ c) :
 -- imply
-  getElem a (m + i) h₀ = getElem c i h₁ := by
+  a[m + i]'h₀ = (c)[i]'h₁ := by
 -- proof
   apply Get_Add.eq.Get.of.Val.eq.ValAppend.Lt.LtAdd h₀ h₁
   apply Val.of.SEq h₂
 
+@[path]
+private lemma Fun
+  {a : Fin N → α}
+  {b : Fin m → α}
+  {c : Fin n → α}
+-- given
+  (h₀ : m + i < N)
+  (h₁ : i < n)
+  (h₂ : a.SEq (b ++ c)) :
+-- imply
+  a[m + i]'h₀ = (c)[i]'h₁ := by
+-- proof
+  apply Get_Add.eq.Get.of.Val.eq.ValAppend.Lt.LtAdd.fun
+    (h₀ := h₀) (h₁ := h₁)
+  apply Val.of.SEq.fun
+  exact h₂
+
 
 -- created on 2025-06-04
--- updated on 2026-11-20
+-- updated on 2026-12-04

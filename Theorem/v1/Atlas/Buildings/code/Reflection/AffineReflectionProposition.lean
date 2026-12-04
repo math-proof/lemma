@@ -19,6 +19,7 @@ public section
 
 namespace AffineReflectionGroup
 
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable (W : AffineReflectionGroup E)
 
 end AffineReflectionGroup

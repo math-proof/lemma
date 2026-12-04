@@ -1,7 +1,4 @@
 /**
- * `json2regex`: turn the `toJSON()` tree of a Lean node into a stored
- * hole-regex string (the `regex` field of `server/json/regression/*.json`).
- *
  * Shape rules:
  * - `"_"` and leaf names `$1`, `$2`, … / bound `?0`, `?1`, … are holes; `""` is
  *   an empty slot and contributes nothing at all; a numeric string is a literal.

@@ -29,7 +29,7 @@ import { spawn } from "child_process";
 import { fileURLToPath } from "url";
 import { compile } from "../server/parser/lean.js";
 import { json2regex, json2plural, json2pathPatterns } from "../server/parser/lean/json2regex.js";
-import { conclusionJson } from "../server/lemmaPath.js";
+import { conclusionJson } from "./lemmaPath.js";
 import { REPO_ROOT, leanPathToModule } from "../server/lean/modulePath.js";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));

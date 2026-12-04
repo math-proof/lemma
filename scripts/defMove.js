@@ -14,7 +14,7 @@ import { spawnSync } from "node:child_process";
 import { compile } from "../server/parser/lean.js";
 import { importEntries, minimizeImports } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
-import { cls } from "../server/lemmaSection.js";
+import { cls } from "./lemmaSection.js";
 import {
   defPath,
   defPaths,

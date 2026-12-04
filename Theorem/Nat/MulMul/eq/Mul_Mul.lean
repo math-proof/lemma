@@ -1,6 +1,5 @@
 module
 
-public import Theorem.Nat.Mul
 public import Initialize.Tactic.Attr.Basic
 
 public section

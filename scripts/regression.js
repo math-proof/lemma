@@ -1,5 +1,5 @@
 /**
- * regression.js — JSON / hole-regex regression over `server/json/regression/*.json`.
+ * regression.js — JSON / hole-regex regression over `scripts/json/regression/*.json`.
  *
  * Fixtures can use parallel `regex`, `suggestion`, and `dag` arrays, stored in
  * canonical order: shortest regex first, so the base is not necessarily index 0.
@@ -91,7 +91,7 @@ const show = (value) => {
 
 let failures = 0;
 let checked = 0;
-const dir = path.join(__dirname, "..", "server", "json", "regression");
+const dir = path.join(__dirname, "json", "regression");
 const files = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort();
 for (const name of files) {
   const abs = path.join(dir, name);

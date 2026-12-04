@@ -8,7 +8,6 @@ public import Lemma.Nat.MulSub.eq.SubMulS
 public import Theorem.Int.SubAdd.eq.Add_Sub
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Lemma.Nat.EqAddSub.of.Ge
-public import Theorem.Nat.Mul
 
 public section
 

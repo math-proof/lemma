@@ -1,7 +1,6 @@
-import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.Length.of.SEq
 import Lemma.Vector.All_EqGetS.of.SEq
-open Vector Bool
+open Vector
 
 
 /--
@@ -25,12 +24,12 @@ private lemma main
   have : i < m := by rwa [← h_length]
   a[i] = b[i] := by
 -- proof
-  intro h_length h_length h_i
+  intro h_length h_length h_i_m
   simp [GetElem.getElem]
   have hi : i < a.val.length := by
-      simp_all
+    simpa using h_i
   have hi : i < b.val.length := by
-    simp_all
+    simpa using h_i_m
   have h : a.val[i] = b.val[i] := by
     have h := All_EqGetS.of.SEq h
     specialize h ⟨i, by simp_all⟩

@@ -126,7 +126,7 @@
           <template v-else-if="!viewAsTree">
             <div
               v-for="f in status.changes" :key="'c:' + f.path"
-              class="file-item" :class="{ active: isSelected(f.path, false) }"
+              class="file-item change-file" :data-path="f.path" :class="{ active: isSelected(f.path, false) }"
               @click="selectFile(f, false)"
               @contextmenu.prevent.stop="openContextMenu($event, f, false, false)"
             >
@@ -160,7 +160,7 @@
                 <span class="folder-status-dot" :class="folderStatusClass(row.path)"
                       :title="folderTitle(row.path)" aria-hidden="true"></span>
               </div>
-              <div v-else class="file-item" :class="{ active: isSelected(row.file.path, false) }"
+              <div v-else class="file-item change-file" :data-path="row.file.path" :class="{ active: isSelected(row.file.path, false) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
                    @click="selectFile(row.file, false)"
                    @contextmenu.prevent.stop="openContextMenu($event, row.file, false, false)">
@@ -217,6 +217,7 @@ export const activity = {
 <script setup>
 import Vue from "../js/vue.js";
 import axios from "axios";
+import { nextChangeFile } from "../js/scmNavigation.js";
 
 const props = defineProps({
   sidebarWidth: Number,
@@ -267,6 +268,15 @@ const self = new Vue({
     document.removeEventListener('keydown', this._onDocKeydown, true);
     window.removeEventListener('resize', this._closeContextOnScroll);
     document.querySelector('.groups')?.removeEventListener('scroll', this._closeContextOnScroll, true);
+  },
+
+  watch: {
+    selected: {
+      deep: true,
+      handler() { this.revealSelected(); },
+    },
+    viewAsTree() { this.revealSelected(); },
+    changesOpen(open) { if (open) this.revealSelected(); },
   },
 
   computed: {
@@ -404,6 +414,30 @@ const self = new Vue({
     isSelected(path, staged) {
       return this.selected?.path === path && this.selected?.staged === staged;
     },
+    revealSelected() {
+      if (!this.selected || this.selected.staged) return;
+      // A newly selected file may be under folders that were collapsed earlier.
+      if (this.viewAsTree) {
+        const parts = String(this.selected.path).split('/');
+        const next = { ...this.treeOpen };
+        let path = '';
+        for (let i = 0; i < parts.length - 1; i++) {
+          path = path ? `${path}/${parts[i]}` : parts[i];
+          next[path] = true;
+        }
+        this.treeOpen = next;
+      }
+      this.$nextTick(() => {
+        const row = this.$el?.querySelector('.change-file.active');
+        const scroller = this.$el?.querySelector('.groups');
+        if (!row || !scroller) return;
+        const rowRect = row.getBoundingClientRect();
+        const scrollerRect = scroller.getBoundingClientRect();
+        if (rowRect.top < scrollerRect.top || rowRect.bottom > scrollerRect.bottom) {
+          row.scrollIntoView({ block: 'nearest' });
+        }
+      });
+    },
 
     /* ---- row context menu ---- */
     openContextMenu(e, target, directory, staged) {
@@ -481,7 +515,13 @@ const self = new Vue({
     onCommitInput(e) { emit('commit-message', e.target.value); },
     selectFile(f, staged) { emit('select', f, staged); },
     openFileForEdit(f) { emit('open', f); },
-    stageFile(f) { emit('stage', f); },
+    stageFile(f) {
+      const rows = this.viewAsTree
+        ? this.changesTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
+        : this.status.changes;
+      const next = nextChangeFile(rows, f.path);
+      emit('stage', f, next);
+    },
     stageFolder(path) { emit('stage', { path, directory: true }); },
     unstageFile(f) { emit('unstage', f); },
     stageAll() { emit('stage-all'); },

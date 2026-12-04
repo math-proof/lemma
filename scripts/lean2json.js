@@ -8,7 +8,7 @@ import { get_lake_path, get_lean_env, readEchoEvents, spawnLakeLean } from '../s
 import { REPO_ROOT, leanPathToModule, moduleToLeanPath } from '../server/lean/modulePath.js';
 import { fingerprintFormat, fingerprintSignature, parseFingerprint } from '../server/leanInvertedIndex.js';
 import { structToFingerprint } from '../server/lean/structToFingerprint.js';
-import { conclusionSearchJson } from '../server/lemmaPath.js';
+import { conclusionSearchJson } from './lemmaPath.js';
 
 function proofMarker(lines) {
   const main = lines.findIndex(line => /^\s*private lemma main\b/.test(line));

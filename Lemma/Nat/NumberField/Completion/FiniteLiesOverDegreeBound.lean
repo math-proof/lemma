@@ -1,9 +1,6 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.NumberTheory.NumberField.Completion.FiniteLiesOverInstances
-public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
-public import Mathlib.Topology.Algebra.Module.FiniteDimension
 open scoped NumberField NumberField.LiesOver TensorProduct Valued
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 public section
@@ -15,15 +12,11 @@ public section
 @[path]
 private lemma main
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
--- given
-  (v : HeightOneSpectrum (𝓞 K))
-  (w : HeightOneSpectrum (𝓞 L))
-  (h : Ideal.LiesOver w.asIdeal v.asIdeal) :
+  {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)} [Ideal.LiesOver w.asIdeal v.asIdeal] :
 -- imply
   Module.finrank (v.adicCompletion K) (w.adicCompletion L) ≤
     Module.finrank K L := by
 -- proof
-  letI := h
   let Φ : v.adicCompletion K ⊗[K] L →ₗ[v.adicCompletion K]
     w.adicCompletion L :=
     (Algebra.TensorProduct.lift
@@ -36,8 +29,9 @@ private lemma main
     rintro _ ⟨l, rfl⟩
     exact ⟨1 ⊗ₜ l, by simp [Φ, Algebra.algHom]⟩
   have h_surjective : Function.Surjective Φ := by
-    have hclosure : closure (↑Φ.range) = Set.univ := by
-      simpa only [← Φ.coe_range] using h_dense.closure_range
+    have hcr := h_dense.closure_range
+    have hclosure : closure (Φ.range : Set (w.adicCompletion L)) = Set.univ := by
+      rwa [Φ.coe_range]
     rwa [← Set.range_eq_univ, ← Φ.coe_range,
       ← Φ.range.closed_of_finiteDimensional.closure_eq]
   calc
@@ -49,15 +43,12 @@ private lemma main
 
 lemma IsDedekindDomain.HeightOneSpectrum.finrank_adicCompletion_le
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
--- given
-  (v : HeightOneSpectrum (𝓞 K))
-  (w : HeightOneSpectrum (𝓞 L))
-  (h : Ideal.LiesOver w.asIdeal v.asIdeal) :
+  {v : HeightOneSpectrum (𝓞 K)} {w : HeightOneSpectrum (𝓞 L)} [Ideal.LiesOver w.asIdeal v.asIdeal] :
 -- imply
   Module.finrank (v.adicCompletion K) (w.adicCompletion L) ≤
     Module.finrank K L :=
 -- proof
-  main v w h
+  main
 
 
 -- created on 2026-10-20

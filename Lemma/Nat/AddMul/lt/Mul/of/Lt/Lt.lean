@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.AddMul.lt.Mul.of.Lt
+public import Lemma.Nat.AddMul.lt.Mul.of.Lt
 public import Initialize.Tactic.Attr.Basic
 open Nat
 public section

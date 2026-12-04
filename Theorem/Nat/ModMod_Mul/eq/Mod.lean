@@ -1,6 +1,5 @@
 module
 
-public import Theorem.Nat.Mul
 public import Instance.Data.Int.Integers
 
 public section
@@ -25,7 +24,7 @@ public theorem Nat.ModMod_Mul.eq.Mod.left
 -- imply
   k % (n * m) % n = k % n := by
 -- proof
-  rw [Nat.Mul.Comm]
+  rw [mul_comm]
   apply Nat.ModMod_Mul.eq.Mod
 
 

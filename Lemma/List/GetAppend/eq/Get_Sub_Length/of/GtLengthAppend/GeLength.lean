@@ -1,6 +1,5 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Mathlib
 public section
 
 
@@ -8,10 +7,10 @@ public section
 private lemma main
   {a b : List α}
 -- given
+  (h₀ : a.length ≤ i)
   (h₁ : i < (a ++ b).length) :
 -- imply
-  have : i < a.length + b.length := by rwa [List.length_append] at h₁
-  (a ++ b)[i] = b[i - a.length] := by
+  (a ++ b)[i] = b[i - a.length]'(Nat.sub_lt_left_of_lt_add h₀ (by rwa [List.length_append] at h₁)) := by
 -- proof
   simp_all
 

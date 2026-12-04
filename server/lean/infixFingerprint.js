@@ -30,7 +30,7 @@ const INFIX = {
   Eq: { op: '=', prec: 50, assoc: 'none' },
   XEq: { op: '≈', prec: 50, assoc: 'none' },
   Ne: { op: '≠', prec: 50, assoc: 'none' },
-  Simeq: { op: '≃', prec: 50, assoc: 'none' },
+  SEq: { op: '≃', prec: 50, assoc: 'none' },
   Indep: { op: '⟂ᵢ', prec: 50, assoc: 'none' },
   MulVec: { op: '*ᵥ', prec: 73, assoc: 'none' },
   VecMul: { op: 'ᵥ*', prec: 73, assoc: 'none' },

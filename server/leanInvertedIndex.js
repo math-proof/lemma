@@ -35,7 +35,7 @@ import path from "path";
 import { spawn } from "child_process";
 import { fileURLToPath } from "url";
 import { compile } from "../server/parser/lean.js";
-import { lemmaSearchDocuments } from "./lemmaPath.js";
+import { lemmaSearchDocuments } from "../scripts/lemmaPath.js";
 import { getMysqlPool } from "./lean/fetchLemmaMysql.js";
 import { REPO_ROOT, leanFilePathToModule, moduleToRepoLeanPath } from "./lean/modulePath.js";
 import { assembleLeanSourceFromPostBody } from "./lean/assembleLemmaPost.js";

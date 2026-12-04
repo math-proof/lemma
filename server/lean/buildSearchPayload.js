@@ -9,7 +9,7 @@
  */
 import { getMysqlPool } from './fetchLemmaMysql.js';
 import { moduleToLeanPath, moduleToRepoLeanPath, fileExists } from './modulePath.js';
-import { conclusionNodeOf, sectionFormulaNodes } from '../lemmaPath.js';
+import { conclusionNodeOf, sectionFormulaNodes } from '../../scripts/lemmaPath.js';
 import { matchAt } from '../leanSubtreeMatch.js';
 
 /** `lean` values that mean "the checkbox is on"; the expression is in `q`. */

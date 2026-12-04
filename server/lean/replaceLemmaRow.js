@@ -3,7 +3,7 @@
  * Proof fingerprints are `expr.toJson` of the expression `expr.toLatex` printed.
  * Given and imply stay on the source-syntax trees.
  */
-import { lemmaSearchDocuments } from '../lemmaPath.js';
+import { lemmaSearchDocuments } from '../../scripts/lemmaPath.js';
 import { writeLemmaIndex } from '../leanInvertedIndex.js';
 import { structToFingerprint } from './structToFingerprint.js';
 import { peelDocstrings, replaceDocstrings } from './fetchLemmaMysql.js';

@@ -1,4 +1,3 @@
-import Theorem.Nat.Mul
 import Theorem.Nat.MulMul.eq.Mul_Mul
 open Nat
 

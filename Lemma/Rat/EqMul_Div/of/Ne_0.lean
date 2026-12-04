@@ -1,7 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.EqMulDiv.of.Ne_0
-public import Theorem.Nat.Mul
 open Nat Rat
 public section
 

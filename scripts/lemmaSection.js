@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
-import { REPO_ROOT } from "./lean/modulePath.js";
-import { loadSectionKindMap } from "./lemmaSectionKind.js";
+import { REPO_ROOT } from "../server/lean/modulePath.js";
+import { loadSectionKindMap } from "../server/lemmaSectionKind.js";
 
 const LEMMA_ROOT = path.join(REPO_ROOT, "Lemma");
 

@@ -20,7 +20,7 @@ private lemma Comm
   rw [Dot.eq.SumMul__0]
   rw [Dot.eq.SumMul__0]
   apply Sum.of.Eq
-  apply Nat.Mul.comm
+  apply mul_comm
 
 
 @[path]

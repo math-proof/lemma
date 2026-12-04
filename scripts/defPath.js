@@ -46,7 +46,7 @@ import path from "path";
 import { pathToFileURL } from "url";
 import { compile } from "../server/parser/lean.js";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
-import { cls, unwrapParen } from "../server/lemmaSection.js";
+import { cls, unwrapParen } from "./lemmaSection.js";
 import { json2dag, dag2suggession, json2pathPatterns } from "../server/parser/lean/json2regex.js";
 
 /** The parser does not handle `@[expose] … section` / attributes on `meta def`; they

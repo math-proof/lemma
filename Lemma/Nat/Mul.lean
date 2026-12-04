@@ -1,4 +1,3 @@
-import Theorem.Nat.Mul
 import Initialize.Tactic.Attr.Basic
 
 

@@ -26,7 +26,7 @@ public import Theorem.Submodule.Any_And_Le_Aleph0.of.IsIrreducibleGKModule
 public import Lemma.Nat.CoeffKazhdanLusztigPoly.ge.Zero
 public import Theorem.Finset.Zero.le.Form.of.In_PosRoots
 public import Lemma.Fin.All_Eq.of.All_Eq.All_Eq_RightAction.All_Eq_RightAction.All_Any_Eq_Sum_RightAction
-public import Theorem.Complex.Any_Any_And_All_Eq_AdjointAction.All_Finite.of.IsHarishChandraBimodule.IsIrreducible
+public import Lemma.Complex.Any_Any_And_All_Eq_AdjointAction.All_Finite.of.IsHarishChandraBimodule.IsIrreducible
 public import Theorem.Set.Dense_KFiniteSubspace.of.IsAdmissible
 public import Theorem.Int.Any_All_Eq.of.LeKer_Ker.Surjective
 public import Theorem.Finset.EqMul_Mul.of.In_SimpleReflections

@@ -1,0 +1,70 @@
+{
+  "lean": "a ≃ b ↔ b ≃ a",
+  "regex": [
+    "IffSEqS__",
+    "Iff(SEq__)(SEq__)"
+  ],
+  "suggestion": [
+    "IffSEqS",
+    "Iff_SEq"
+  ],
+  "dag": [
+    [
+      {
+        "token": "IffSEqS"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "sequence": [
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Iff"
+      },
+      {
+        "token": "SEq"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "group": [
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          3,
+          3
+        ]
+      }
+    ]
+  ],
+  "json": {
+    "Iff": [
+      {
+        "SEq": [
+          "$1",
+          "$2"
+        ]
+      },
+      {
+        "SEq": [
+          "$2",
+          "$1"
+        ]
+      }
+    ]
+  },
+  "fingerprint": "f₁ ≃ f₂ ↔ f₂ ≃ f₁"
+}

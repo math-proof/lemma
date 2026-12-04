@@ -101,6 +101,14 @@ export function proofRules(ctx) {
             if (!seg.trim()) continue;
             tokenRules(ctx, d, i, from);
         }
+        // A proof term can occur in the statement (e.g. a GetElem proof argument),
+        // before the declaration's `:=`. Check only the parenthesized-by layout there;
+        // the remaining tactic rules apply to the proof body.
+        const assign = d.sig.assign;
+        for (let i = d.line; i < assign.line; i++) {
+            if (P.code[i].trim()) parenByRules(ctx, i);
+        }
+        if (P.code[assign.line].trim()) parenByRules(ctx, assign.line, 0, assign.col);
         bulletRule(ctx, d, b.lines);
         if (b.isLemma) termModeExactRule(ctx, d);
         if (!ctx.astCovered.has('have-inline-once')) haveOnceRule(ctx, d, b.lines);
@@ -110,6 +118,61 @@ export function proofRules(ctx) {
         showMultilineRule(ctx, d);
     }
     jointRandomSymbolRule(ctx);
+}
+
+/** Parenthesized `by` proof terms; also valid in a declaration's statement. */
+function parenByRules(ctx, i, from = 0, until = -1) {
+    const { P } = ctx;
+    const l = P.code[i];
+    if (until < 0) until = l.length;
+    const at = (re, cb) => {
+        re.lastIndex = from;
+        let m;
+        while ((m = re.exec(l))) {
+            if (m.index < from) continue;
+            if (m.index >= until) break;
+            cb(m);
+        }
+    };
+
+    // `(by …)`: one-liner, and with a type ascription no `;`
+    at(/\(\s*by\b/g, (m) => {
+        const close = closerOf(P, i, m.index);
+        if (!close) return;
+        if (close.line !== i) {
+            ctx.warn('paren-by-multiline', i + 1, m.index + 1, 'multi-line tactic block inside `(by …)`: make it a one-liner or prove it in a separate `have`/step');
+            return;
+        }
+        const inner = l.slice(m.index + 1, close.col);
+        let colon = false;
+        let semi = false;
+        walk(inner, (ch, j, depth) => {
+            if (depth !== 0) return;
+            if (ch === ':' && inner[j + 1] !== '=' && inner[j - 1] !== ':') colon = true;
+            if (ch === ';' && inner[j - 1] !== '<') semi = true;
+        });
+        if (colon && semi) ctx.warn('paren-by-semicolon', i + 1, m.index + 1, '`(by tac₁; tac₂ : T)`: the type-ascribed `by` term must be a single tactic, no `;`');
+    });
+
+    // `(fun … => by ⏎ …)`: a lambda whose body is a multi-line tactic block (the `(by …)` sibling)
+    at(/\(\s*fun\b/g, (m) => {
+        const close = closerOf(P, i, m.index);
+        if (!close || close.line === i) return; // one line: the body is a one-liner
+        const inner = [
+            l.slice(m.index + 1),
+            ...P.code.slice(i + 1, close.line),
+            P.code[close.line].slice(0, close.col),
+        ].join('\n');
+        let arrow = -1;
+        walk(inner, (ch, j, depth) => {
+            if (depth !== 0) return;
+            if (ch === '↦' || (ch === '=' && inner[j + 1] === '>')) { arrow = j; return true; }
+        });
+        if (arrow < 0) return;
+        const after = inner.slice(arrow + (inner[arrow] === '↦' ? 1 : 2));
+        if (!/^\s*by\b/.test(after)) return; // the lambda body is not a `by` block
+        ctx.warn('paren-by-multiline', i + 1, m.index + 1, 'multi-line tactic block inside `(fun … => by …)`: prove it in a separate `have` and pass the name, or make the `by` body a one-liner');
+    });
 }
 
 function tokenRules(ctx, d, i, from) {
@@ -211,44 +274,7 @@ function tokenRules(ctx, d, i, from) {
         }
     });
 
-    // `(by …)`: one-liner, and with a type ascription no `;`
-    at(/\(\s*by\b/g, (m) => {
-        const close = closerOf(P, i, m.index);
-        if (!close) return;
-        if (close.line !== i) {
-            ctx.warn('paren-by-multiline', i + 1, m.index + 1, 'multi-line tactic block inside `(by …)`: make it a one-liner or prove it in a separate `have`/step');
-            return;
-        }
-        const inner = l.slice(m.index + 1, close.col);
-        let colon = false;
-        let semi = false;
-        walk(inner, (ch, j, depth) => {
-            if (depth !== 0) return;
-            if (ch === ':' && inner[j + 1] !== '=' && inner[j - 1] !== ':') colon = true;
-            if (ch === ';' && inner[j - 1] !== '<') semi = true;
-        });
-        if (colon && semi) ctx.warn('paren-by-semicolon', i + 1, m.index + 1, '`(by tac₁; tac₂ : T)`: the type-ascribed `by` term must be a single tactic, no `;`');
-    });
-
-    // `(fun … => by ⏎ …)`: a lambda whose body is a multi-line tactic block (the `(by …)` sibling)
-    at(/\(\s*fun\b/g, (m) => {
-        const close = closerOf(P, i, m.index);
-        if (!close || close.line === i) return; // one line: the body is a one-liner
-        const inner = [
-            l.slice(m.index + 1),
-            ...P.code.slice(i + 1, close.line),
-            P.code[close.line].slice(0, close.col),
-        ].join('\n');
-        let arrow = -1;
-        walk(inner, (ch, j, depth) => {
-            if (depth !== 0) return;
-            if (ch === '↦' || (ch === '=' && inner[j + 1] === '>')) { arrow = j; return true; }
-        });
-        if (arrow < 0) return;
-        const after = inner.slice(arrow + (inner[arrow] === '↦' ? 1 : 2));
-        if (!/^\s*by\b/.test(after)) return; // the lambda body is not a `by` block
-        ctx.warn('paren-by-multiline', i + 1, m.index + 1, 'multi-line tactic block inside `(fun … => by …)`: prove it in a separate `have` and pass the name, or make the `by` body a one-liner');
-    });
+    parenByRules(ctx, i, from);
 
     at(/(?<![\w.'])from\s+by\b/g, (m) => ctx.warn('from-by', i + 1, m.index + 1, '`show T from by tac` → `show T by tac` (or `show T from e`)'));
 

@@ -19,7 +19,7 @@ Applies to every `lemma` / `theorem` source in this repository. Agents under `Le
     simplify `import` statements
   - node scripts/docstring.js
     add attribute docstrings for `@[path, ...]` private lemma main
-  - server/lemmaPath.js
+  - scripts/lemmaPath.js
     suggest a better lemma path if it isn't consistent; use `node scripts/lemmaMove.js` to rename the Lean lemma module if demanded
   - node scripts/delete.js
     this script maintains inverted-index table, don't delete lemma/theorem files manually

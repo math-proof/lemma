@@ -7,12 +7,12 @@
  *
  * CLI:
  *   node scripts/implyGivenConsistencyTable.js [--from <statement.lean>] <Lemma/.../.lean>
- * Also: node server/lemmaPath.js --table [--from <statement.lean>] <Lemma/.../.lean>
+ * Also: node scripts/lemmaPath.js --table [--from <statement.lean>] <Lemma/.../.lean>
  */
 import fs from "fs";
 import path from "path";
 import { fileURLToPath, pathToFileURL } from "url";
-import { checkExpressionPath } from "../server/lemmaPath.js";
+import { checkExpressionPath } from "./lemmaPath.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, "..");

@@ -1,6 +1,5 @@
 module
 
-public import Theorem.Nat.Mul
 public import Initialize.Tactic.Attr.Basic
 
 public section
@@ -30,7 +29,7 @@ public theorem List.Prod.eq.MulProdS.comm
   s.prod = (s.drop i).prod * (s.take i).prod := by
 -- proof
   rw [List.Prod.eq.MulProdS s i]
-  apply Nat.Mul.Comm
+  apply mul_comm
 
 
 -- created on 2025-06-08

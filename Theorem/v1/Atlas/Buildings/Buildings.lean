@@ -164,7 +164,7 @@ public import Theorem.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengt
 public import Theorem.Int.Basis.of.Basis
 public import Theorem.Int.InjectiveAlgHomOmega
 public import Theorem.Finsupp.LambdaLift.eq.SMul
-public import Theorem.Real.All_All_Eq
+public import Lemma.Real.All_All_Eq
 public import Theorem.Matrix.Eq.of.Offset.Normal.AffineHyperplaneE
 public import Theorem.Set.InteriorCarrier.eq.Empty
 public import Theorem.Real.IsLocallyFiniteAffineArr

@@ -1,20 +1,16 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.Buildings.code.Reflection.AffineReflectionProposition
 open Set AffineReflectionGroup
 open scoped InnerProductSpace
-
-
 public section
 
-namespace AffineReflectionGroup
 
 /--
 [stabilizer_linearPart_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineReflectionProposition.lean)
 -/
 @[path]
-private theorem stabilizer_linearPart_injective
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E}
@@ -50,7 +46,16 @@ private theorem stabilizer_linearPart_injective
     rw [hker]; simp
   rw [hL]; abel
 
-end AffineReflectionGroup
+
+lemma AffineReflectionGroup.stabilizer_linearPart_injective
+  [NormedAddCommGroup E]
+  [InnerProductSpace ℝ E]
+  {W : AffineReflectionGroup E}
+  {x : E} :
+-- imply
+  ∀ w₁ ∈ W.Stabilizer x, ∀ w₂ ∈ W.Stabilizer x, linearPartHom w₁ = linearPartHom w₂ → w₁ = w₂ :=
+-- proof
+  main
 
 
 -- created on 2026-10-23

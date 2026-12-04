@@ -2,7 +2,7 @@ module
 public import Instance.v1.Atlas.LieGroups.code.MaximalQuotients
 public import Theorem.Int.Any_EqUeaAction
 public import Lemma.Fin.Any_Eq.of.Ne_0
-public import Theorem.Complex.Any_Any_And_All_Eq_AdjointAction.All_Finite.of.IsHarishChandraBimodule.IsIrreducible
+public import Lemma.Complex.Any_Any_And_All_Eq_AdjointAction.All_Finite.of.IsHarishChandraBimodule.IsIrreducible
 public import Def.v1.Atlas.LieGroups.code.HighestWeightModules.Part2
 public import Theorem.v1.Atlas.LieGroups.code.HarishChandraCorollaries
 public import Theorem.v1.Atlas.LieGroups.code.DufloJoseph.Part2

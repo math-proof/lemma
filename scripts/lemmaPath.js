@@ -22,7 +22,7 @@ import {
   conclusionNode,
   reassociateDotProduct,
 } from "./lemmaSection.js";
-import { collapseEqSelf } from "./lean/modulePath.js";
+import { collapseEqSelf } from "../server/lean/modulePath.js";
 
 function isPropHyp(typeNode) {
   if (!typeNode) return false;
@@ -927,7 +927,7 @@ async function cli() {
       } else if (arg.startsWith("-") || file) throw new Error(`Unexpected argument: ${arg}`);
       else file = arg;
     }
-    if (!file) throw new Error("Usage: node server/lemmaPath.js [--json] [--lemma <name>] [--check <candidate>] [--table [--from <file>] [--path=<proposal>]] <file.lean>");
+    if (!file) throw new Error("Usage: node scripts/lemmaPath.js [--json] [--lemma <name>] [--check <candidate>] [--table [--from <file>] [--path=<proposal>]] <file.lean>");
     const json = options.has("--json");
     const lemmaName = options.get("--lemma");
     if (options.has("--path")) {

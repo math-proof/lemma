@@ -799,12 +799,26 @@ function isRandomNotationBodyParen(node) {
  * `(x[t])` / `(x[t:])` / `(name[t])`: a single parenthesis pair whose only content is a
  * GetElem / slice. GetElem binds tightly enough that the parens never change the parse
  * (`f (x[t])` == `f x[t]`; contrast `(f x)[t]`, whose arg is an application, not GetElem).
- * Skips the body delimiters of ℙ / 𝔼 / 𝕍𝕒𝕣 / ℂ𝕠𝕧 (`𝔼[x[k]: π](x[k])` does not parse
- * without them). Not an AGENTS.md rule (user request).
+ * Also covers `(x)[t]` / `(x)[t]'h`, where the parentheses surround only an atomic base.
+ * Compound bases such as `(f x)[t]` stay parenthesized because removing the pair changes
+ * the application parse. Skips the body delimiters of ℙ / 𝔼 / 𝕍𝕒𝕣 / ℂ𝕠𝕧
+ * (`𝔼[x[k]: π](x[k])` does not parse without them). Not an AGENTS.md rule (user request).
  */
 function parenGetElem(ctx, node) {
-    const { LeanParenthesis, LeanGet } = Lean.classes;
+    const { LeanParenthesis, LeanGet, LeanGetElemQuote } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
+    // `(c)[i]'h₁`: the pair is the base of an enclosing indexing node, not a wrapper
+    // around the whole GetElem. Only names / dotted names are safe to unwrap.
+    const parent = node.parent;
+    if (parent && parent.args?.[0] === node && parent !== node.arg &&
+        (parent instanceof LeanGet || parent instanceof LeanGetElemQuote) && isBareName(node.arg)) {
+        const expression = String(parent).trim();
+        const unwrapped = expression.replace(/^\(/, '').replace(/\)(?=\[)/, '');
+        ctx.warnAst('paren-getelem', parent,
+            `\`${expression}\` → \`${unwrapped}\`: parentheses around the indexed base are redundant`,
+            1, null, expression);
+        return;
+    }
     const arg = node.arg;
     if (!(arg instanceof LeanGet)) return;
     // tuples / cdot sections keep their parentheses even if nested oddly

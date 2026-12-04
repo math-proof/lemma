@@ -1,6 +1,5 @@
 module
 
-public import Theorem.Nat.Mul
 
 public section
 
@@ -25,7 +24,7 @@ public theorem Nat.LtDiv.of.Lt_Mul
   k / n < m := by
 -- proof
   apply LtDiv.of.Lt_Mul.left
-  rwa [Nat.Mul.Comm]
+  rwa [mul_comm]
 
 
 -- created on 2025-05-29

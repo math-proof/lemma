@@ -31,8 +31,8 @@ import {
   get_lake_path,
   get_lean_env,
   spawnLakeLean,
-} from './echo2vue.js';
-import { REPO_ROOT } from './modulePath.js';
+} from '../../server/lean/echo2vue.js';
+import { REPO_ROOT } from '../../server/lean/modulePath.js';
 
 const DEFAULT_DIR = 'Lemma/Random';
 const TMP_ECHO_ROOT = 'tmp/lean-regression-echo';
@@ -95,7 +95,7 @@ function parseArgs(argv) {
 }
 
 function printHelp() {
-  console.log(`Usage: node server/lean/regression.js [options]
+  console.log(`Usage: node scripts/lean/regression.js [options]
 
 Options:
   --root DIR          Repo root (default: this repo)

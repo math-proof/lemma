@@ -11,7 +11,7 @@
 | `lean/*.js` | One family per file (`arithmetic`, `bigops`, `tactic`, `module`, …). Each registers the classes it defines. |
 | `node.js` | `Node` / `IndentedNode` / `AbstractParser` shared mechanics. |
 | `markdown.js`, `xml.js` | Non-Lean formats; same node style, different entry points. |
-| `lean/json2regex.js` | `toJSON` tree → hole-regex stored in `server/json/regression/*.json`. |
+| `lean/json2regex.js` | `toJSON` tree → hole-regex stored in `scripts/json/regression/*.json`. |
 | `*.test.js` | Local-only tests (gitignored by root `.gitignore`); not shipped. |
 
 ## Parser model

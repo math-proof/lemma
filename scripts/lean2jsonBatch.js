@@ -5,7 +5,7 @@ import { getMysqlPool } from '../server/lean/fetchLemmaMysql.js';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
 import { fingerprintFormat, fingerprintSignature, parseFingerprint, refreshInvertedForLemma } from '../server/leanInvertedIndex.js';
 import { buildEcho, probeLemma } from './lean2json.js';
-import { lemmaSearchDocuments } from '../server/lemmaPath.js';
+import { lemmaSearchDocuments } from './lemmaPath.js';
 
 const DEFAULT_STATE = path.join(REPO_ROOT, 'tmp', 'lean2json-batch.jsonl');
 const DEFAULT_REPORT = path.join(REPO_ROOT, 'tmp', 'lean2json-failures.json');

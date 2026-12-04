@@ -1,6 +1,6 @@
 # Lemma path patterns
 
-`server/lemmaPath.js` takes the parsed expression's `toJSON()` output and uses
+`scripts/lemmaPath.js` takes the parsed expression's `toJSON()` output and uses
 `json2pathPatterns` in `server/parser/lean/json2regex.js` to generate base and plural
 patterns and DAG-based suggestions. The path checker uses `suggestionMatches`
 from the same module.

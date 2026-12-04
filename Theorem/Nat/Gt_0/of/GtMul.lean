@@ -2,7 +2,6 @@ module
 
 public import Theorem.Nat.Gt_0.of.Gt
 public import Theorem.Nat.Gt_0.of.Lt0Mul
-public import Theorem.Nat.Mul
 
 public section
 

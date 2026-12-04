@@ -6,7 +6,7 @@
  * file's *path* is consistent with the path its main lemma's statement suggests —
  * README "Lemma Naming Convention".
  *
- * Offline scan uses `server/lemmaPath.js` (lean.js AST, no Lean build):
+ * Offline scan uses `scripts/lemmaPath.js` (lean.js AST, no Lean build):
  * the whole tree takes a couple of seconds.
  *
  *   node scripts/scanLemmaPaths.js                      # report the problem files only
@@ -20,7 +20,7 @@
 import fs from 'fs';
 import path from 'path';
 import { REPO_ROOT } from '../server/lean/modulePath.js';
-import { checkExpressionPath } from '../server/lemmaPath.js';
+import { checkExpressionPath } from './lemmaPath.js';
 
 const LEMMA_ROOT = path.join(REPO_ROOT, 'Lemma');
 
@@ -55,7 +55,7 @@ function parseArgs(argv) {
     } else if (a === '--precise' || a === '--batch' || a === '--chunk-size') {
       throw new Error(
         `${a} removed: Lean Name.toJson scanning is gone; use default lean.js AST mode ` +
-          `(or node server/lemmaPath.js --json <file>)`,
+          `(or node scripts/lemmaPath.js --json <file>)`,
       );
     } else throw new Error(`unknown option: ${a}`);
   }
@@ -187,7 +187,7 @@ async function main() {
       `${results.length - bad.length - unreadable.length} consistent, ` +
       `${bad.length} inconsistent, ${unreadable.length} unreadable`,
   );
-  console.log('inspect one file: node server/lemmaPath.js --table <file>');
+  console.log('inspect one file: node scripts/lemmaPath.js --table <file>');
 
   if (bad.length || unreadable.length) process.exitCode = 1;
 }

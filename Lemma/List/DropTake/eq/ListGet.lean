@@ -10,7 +10,7 @@ private lemma main
 -- given
   (i : Fin s.length) :
 -- imply
-  (s.take (i + 1)).drop i = [s[i]'(i.isLt)] :=
+  (s.take (i + 1)).drop i = [s[i]] :=
 -- proof
   DropTake.eq.ListGet.of.GtLength i.isLt
 
