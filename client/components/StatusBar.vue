@@ -16,6 +16,7 @@
         </svg>
         {{ status.behind }}↓ {{ status.ahead }}↑
       </span>
+      <span v-if="notice" class="sb-item sb-notice" :class="notice.type" :title="notice.text" role="status" aria-live="polite">{{ notice.text }}</span>
     </div>
     <div class="sb-right" v-if="selected">
       <span class="sb-item sb-blame" :title="blameTooltip">
@@ -38,6 +39,8 @@
 import Vue from "../js/vue.js";
 import axios from "axios";
 
+const emit = defineEmits(['clear-notice']);
+
 const props = defineProps({
   status: Object,
   hasChanges: Boolean,
@@ -46,6 +49,7 @@ const props = defineProps({
   cursorLine: Number,
   cursorCol: Number,
   fileLanguage: String,
+  notice: Object,            // transient operation feedback from the parent
 });
 
 const self = new Vue({
@@ -81,17 +85,28 @@ const self = new Vue({
   watch: {
     'selected.path'() { this.scheduleBlame(); },
     blameRequest() { this.scheduleBlame(); },
+    notice() { this.scheduleNoticeClear(); },
   },
 
   mounted() {
     this.loadBlame();
+    this.scheduleNoticeClear();
   },
 
   unmounted() {
     if (this._blameTimer) clearTimeout(this._blameTimer);
+    if (this._noticeTimer) clearTimeout(this._noticeTimer);
   },
 
   methods: {
+    scheduleNoticeClear() {
+      if (this._noticeTimer) clearTimeout(this._noticeTimer);
+      if (!this.notice) return;
+      this._noticeTimer = setTimeout(() => {
+        this._noticeTimer = null;
+        emit('clear-notice');
+      }, 4000);
+    },
     scheduleBlame() {
       if (this._blameTimer) clearTimeout(this._blameTimer);
       this._blameTimer = setTimeout(() => { this._blameTimer = null; this.loadBlame(); }, 0);
@@ -146,9 +161,19 @@ const { blameText, blameTooltip } = self.globals;
   flex-shrink: 0;
 }
 .sb-left, .sb-right { display: flex; align-items: center; gap: 4px; }
+.sb-left { flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.sb-right { flex: 0 0 auto; }
 .sb-item { padding: 0 4px; cursor: default; white-space: nowrap; }
 .sb-item:hover { background: rgba(255,255,255,0.12); }
-.sb-branch, .sb-sync { display: inline-flex; align-items: center; gap: 4px; }
+.sb-branch, .sb-sync { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+.sb-notice {
+  min-width: 0;
+  max-width: min(52vw, 820px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-notice.ok { color: #89d185; }
+.sb-notice.err { color: #f48771; }
 .sb-blame { display: inline-flex; align-items: center; gap: 4px; }
 .sb-blame-icon { flex-shrink: 0; opacity: 0.9; }
 .sb-branch { font-weight: 600; }

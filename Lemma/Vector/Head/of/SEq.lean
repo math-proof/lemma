@@ -16,5 +16,18 @@ private lemma main
   simp [Head.eq.Get_0]
   exact Get.of.SEq.Lt.fin (by simp) h
 
+@[path]
+private lemma Fun
+  {a : Fin (.succ n) → α}
+  {b : Fin (.succ n') → α}
+-- given
+  (h : a.SEq b) :
+-- imply
+  a.head = b.head := by
+-- proof
+  simp [Head.eq.Get_0.fun]
+  exact Get.of.SEq.Lt.fun (i := 0) h
+
 
 -- created on 2026-08-08
+-- updated on 2026-12-04

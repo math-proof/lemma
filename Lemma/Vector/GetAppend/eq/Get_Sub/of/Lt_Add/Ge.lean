@@ -1,7 +1,7 @@
 import Instance.Data.Fin.Append
 import Instance.Data.Fin.Fun
 import Lemma.Vector.ValAppend.eq.AppendValS
-import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
+import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 open List Vector
 
 

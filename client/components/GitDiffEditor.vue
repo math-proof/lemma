@@ -12,7 +12,7 @@
       No {{ staged ? 'staged' : 'working tree' }} changes in this file.
     </div>
 
-    <div v-else class="d2h-split">
+    <div v-else class="d2h-split" @mouseleave="onDiffLeave">
       <!-- left comparison side (HEAD / Index) -->
       <div class="d2h-pane left" :style="{ flexGrow: leftPanePct }" @scroll="syncScroll($event)">
         <table class="d2h" cellspacing="0" cellpadding="0">
@@ -21,13 +21,14 @@
         </colgroup>
         <tbody>
           <template v-for="(item, i) in rows">
-            <tr v-if="item.type === 'row'" :key="'l' + i" :class="'row-' + item.row.kind">
+            <tr v-if="item.type === 'row'" :key="'l' + i" :class="['row-' + displayKind(item), { 'row-reverted': isReverted(item.gIdx) }]"
+                @mouseenter="onBlockHover(item)">
               <td class="ln old" :class="{ empty: !item.row.left }">{{ item.row.left ? item.row.left.no : '' }}</td>
-              <td class="code old" :class="[item.row.kind, { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
-              <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === activeBlockGIdx }">
-                <div v-if="isBlockStart(i) && item.gIdx === activeBlockGIdx" class="blk-actions"
+              <td class="code old" :class="[displayKind(item), { empty: !item.row.left }]"><template v-if="intraSegments(item, 'left')"><span v-for="(s, si) in intraSegments(item, 'left')" :key="si" :class="{ 'intra-del': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.left ? item.row.left.text : '' }}</template></td>
+              <td class="act-cell" :class="{ 'has-actions': isBlockStart(i) && item.gIdx === shownBlockGIdx }">
+                <div v-if="isBlockStart(i) && item.gIdx === shownBlockGIdx" class="blk-actions"
                      :style="{ top: (50 + (blockLen(i) - 1) * 50) + '%' }">
-                  <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="$emit('revert-block')">
+                  <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="$emit('revert-block', shownBlockGIdx)">
                     <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
                   </button>
                   <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="$emit('stage-block')">
@@ -69,10 +70,11 @@
         </colgroup>
         <tbody>
           <template v-for="(item, i) in rows">
-            <tr v-if="item.type === 'row'" :key="'r' + i" :class="'row-' + item.row.kind">
-              <td class="ln new" :class="{ empty: !item.row.right }">{{ item.row.right ? item.row.right.no : '' }}</td>
-              <td class="code new" :class="[item.row.kind, { empty: !item.row.right, 'text-sel': inSel(item.gIdx) }]"
-                  :contenteditable="canEditRight && !!item.row.right"
+            <tr v-if="item.type === 'row'" :key="'r' + i" :class="['row-' + displayKind(item), { 'row-reverted': isReverted(item.gIdx) }]"
+                @mouseenter="onBlockHover(item)">
+              <td class="ln new" :class="{ empty: !hasRightCell(item) }">{{ hasRightCell(item) && item.row.right ? item.row.right.no : '' }}</td>
+              <td class="code new" :class="[displayKind(item), { empty: !hasRightCell(item), 'text-sel': inSel(item.gIdx), 'block-reverted': isReverted(item.gIdx) }]"
+                  :contenteditable="canEditRight && hasRightCell(item)"
                   :data-row-idx="item.gIdx"
                   spellcheck="false"
                   @focus="onRightFocus(item)"
@@ -80,7 +82,7 @@
                   @mousedown="$emit('clear-selection')"
                   @click="onRightCursor(item)"
                   @keyup="onRightCursor(item)"
-                  @input="$emit('edit', item, $event)"><template v-if="intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ item.row.right ? item.row.right.text : '' }}</template></td>
+                  @input="$emit('edit', item, $event)"><template v-if="!hasEdit(item.gIdx) && intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ hasEdit(item.gIdx) ? (edits[item.gIdx] == null ? '' : edits[item.gIdx]) : (item.row.right ? item.row.right.text : '') }}</template></td>
             </tr>
             <tr v-else :key="'rf' + i" class="row-fold"
                 :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
@@ -114,6 +116,7 @@ import FilePathSelector from "./FilePathSelector.vue";
 const props = defineProps({
   rows: Array,               // flattened view rows (viewRows in the parent)
   edits: Object,             // gIdx -> edited right-pane text (unsaved)
+  revertedRows: { type: Object, default: () => ({}) }, // gIdx -> true after Revert Block
   selRange: Object,          // { lo, hi } | null — cross-row selection in the right pane
   leftPanePct: Number,
   canEditRight: Boolean,
@@ -137,7 +140,17 @@ const self = new Vue({
     return {
       resizing: false,
       activeBlockGIdx: null,
+      hoveredBlockGIdx: null,
     };
+  },
+
+  computed: {
+    shownBlockGIdx() {
+      const gIdx = this.hoveredBlockGIdx != null ? this.hoveredBlockGIdx : this.activeBlockGIdx;
+      if (gIdx == null) return null;
+      const item = (this.rows || []).find((r) => r.type === 'row' && r.gIdx === gIdx);
+      return this.isActiveChange(item) ? gIdx : null;
+    },
   },
 
   watch: {
@@ -147,22 +160,51 @@ const self = new Vue({
       this._intraCache = {};
       this.reapplyEdits();
     },
+    edits: {
+      deep: true,
+      handler() { this.reapplyEdits(); },
+    },
   },
 
   methods: {
-    onRightFocus(item) {
+    isReverted(gIdx) {
+      return gIdx != null && Object.prototype.hasOwnProperty.call(this.revertedRows || {}, gIdx);
+    },
+    /* Reverted rows stay in `rows` for save serialization, but are displayed
+       as unchanged context and no longer belong to an actionable diff block. */
+    displayKind(item) {
+      if (!item || item.type !== 'row') return 'context';
+      return this.isReverted(item.gIdx) ? 'context' : item.row.kind;
+    },
+    isActiveChange(item) {
+      return !!item && item.type === 'row' && item.row.kind !== 'context' && !this.isReverted(item.gIdx);
+    },
+    blockStartFor(item) {
       const rows = this.rows || [];
-      if (!item || item.row.kind === 'context') { this.activeBlockGIdx = null; return; }
+      if (!this.isActiveChange(item)) return null;
       let viewIndex = rows.indexOf(item);
       if (viewIndex < 0) viewIndex = rows.findIndex((r) => r.type === 'row' && r.gIdx === item.gIdx);
-      if (viewIndex < 0) { this.activeBlockGIdx = item.gIdx; return; }
+      if (viewIndex < 0) return item.gIdx;
       let start = item.gIdx;
       for (let i = viewIndex - 1; i >= 0; i--) {
         const prev = rows[i];
-        if (!prev || prev.type !== 'row' || prev.row.kind === 'context') break;
+        if (!this.isActiveChange(prev)) break;
         start = prev.gIdx;
       }
-      this.activeBlockGIdx = start;
+      return start;
+    },
+    onBlockHover(item) {
+      this.hoveredBlockGIdx = this.blockStartFor(item);
+    },
+    onDiffLeave(event) {
+      // Moving into the absolutely positioned action group can briefly leave
+      // the table row; keep the hover while the pointer remains inside it.
+      const related = event?.relatedTarget;
+      if (related && related.closest && related.closest('.blk-actions')) return;
+      this.hoveredBlockGIdx = null;
+    },
+    onRightFocus(item) {
+      this.activeBlockGIdx = this.blockStartFor(item);
     },
     onRightBlur() {
       setTimeout(() => {
@@ -184,22 +226,21 @@ const self = new Vue({
       }
       emit('cursor', { line, col });
     },
-    /* First row of a contiguous change block (add/del/mod) — shows the block actions. */
+    /* First row of a contiguous, non-reverted change block — shows the actions. */
     isBlockStart(i) {
       const items = this.rows || [];
       const it = items[i];
-      if (!it || it.type !== 'row' || it.row.kind === 'context') return false;
+      if (!this.isActiveChange(it)) return false;
       const prev = items[i - 1];
-      return !prev || prev.type !== 'row' || prev.row.kind === 'context';
+      return !this.isActiveChange(prev);
     },
-    /* Number of rows in the change block starting at view index i. Folds never
-       split a block, so contiguous non-context rows are the whole block. */
+    /* Number of rows in the active change block starting at view index i.
+       Reverted rows and folds terminate the actionable block. */
     blockLen(i) {
       const items = this.rows || [];
       let n = 0;
       for (let j = i; j < items.length; j++) {
-        const it = items[j];
-        if (it.type !== 'row' || it.row.kind === 'context') break;
+        if (!this.isActiveChange(items[j])) break;
         n++;
       }
       return n;
@@ -239,7 +280,7 @@ const self = new Vue({
     /* Word-level diff for a modified row pair: like VSCode, highlight only the
        replaced words inside the line instead of tinting the whole text. */
     intraSegments(item, side) {
-      if (!item || !item.row || item.row.kind !== 'mod' || !item.row.left || !item.row.right) return null;
+      if (!item || !item.row || this.displayKind(item) !== 'mod' || !item.row.left || !item.row.right) return null;
       const key = item.gIdx + ':' + side;
       if (!this._intraCache) this._intraCache = {};
       if (this._intraCache[key] !== undefined) return this._intraCache[key];
@@ -282,8 +323,14 @@ const self = new Vue({
       };
       return { left: segs(A, keepA), right: segs(B, keepB) };
     },
-    /* After a fold toggle re-renders the table, re-paint saved edits into the
-       DOM cells. The focused cell is skipped so the caret doesn't jump. */
+    hasEdit(gIdx) {
+      return Object.prototype.hasOwnProperty.call(this.edits || {}, gIdx);
+    },
+    hasRightCell(item) {
+      return !!item?.row?.right || (this.hasEdit(item?.gIdx) && this.edits[item.gIdx] !== null);
+    },
+    /* After a fold toggle or block revert re-renders the table, re-paint saved
+       edits into the DOM cells. The focused cell is skipped so the caret doesn't jump. */
     reapplyEdits() {
       this.$nextTick(() => {
         const root = this.$el || document;
@@ -293,7 +340,7 @@ const self = new Vue({
           if (td === active) return;
           const idx = Number(td.dataset.rowIdx);
           if (Object.prototype.hasOwnProperty.call(this.edits, idx)) {
-            td.innerText = this.edits[idx];
+            td.innerText = this.edits[idx] == null ? '' : this.edits[idx];
           }
         });
       });
@@ -301,7 +348,7 @@ const self = new Vue({
   },
 });
 
-const { inSel, isBlockStart, blockLen, intraSegments, syncScroll, startResize, reapplyEdits, resizing, activeBlockGIdx, onRightFocus, onRightBlur, onRightCursor } = self.globals;
+const { inSel, isBlockStart, blockLen, displayKind, isReverted, intraSegments, syncScroll, startResize, reapplyEdits, hasRightCell, hasEdit, resizing, shownBlockGIdx, onBlockHover, onDiffLeave, onRightFocus, onRightBlur, onRightCursor } = self.globals;
 </script>
 
 <style scoped>
@@ -405,6 +452,9 @@ tr.row-mod td.ln.new { background: rgba(155,185,85,0.12); }
 td.code .intra-del { background: rgba(239, 68, 68, 0.42); }
 td.code .intra-add { background: rgba(78, 160, 82, 0.45); }
 tr.row-context td.code { background: #1e1e1e; }
+/* A reverted block is visually unchanged on both sides, including cells that
+   were empty only because of the original add/delete row shape. */
+tr.row-reverted td.ln.empty { background: #1e1e1e; }
 
 /* collapsed unchanged regions (VSCode-style "N hidden lines" fold) */
 tr.row-fold { cursor: pointer; }

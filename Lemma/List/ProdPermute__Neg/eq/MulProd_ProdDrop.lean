@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.Permute__Neg.eq.Append_AppendRotateDropTake
+public import Lemma.List.Permute__Neg.eq.Append_AppendRotateDropTake
 public import Lemma.Nat.EqMin.of.Lt
 public import Theorem.Nat.LtAdd.of.Lt_Sub
 public import Theorem.List.ProdAppend.eq.MulProdS

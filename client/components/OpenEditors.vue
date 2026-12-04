@@ -16,7 +16,7 @@
            @click="$emit('activate-tab', tab)">
         <span v-if="tab.kind === 'search'" class="codicon codicon-search ex-icon" aria-hidden="true"></span>
         <span v-else class="codicon codicon-file ex-icon" aria-hidden="true"></span>
-        <span class="file-name" :class="{ preview: tab.kind === 'preview', deleted: tab.kind !== 'search' && tabMissing(tab) }">
+        <span class="file-name" :class="{ preview: tab.kind === 'preview' && !tab.pinned, deleted: tab.kind !== 'search' && tabMissing(tab) }">
           <span class="basename">{{ tabLabel(tab) }}</span>
         </span>
         <button class="icon-btn ex-close" title="Close Editor" @click.stop="$emit('close-tab', tab)"><span class="codicon codicon-close" aria-hidden="true"></span></button>

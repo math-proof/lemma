@@ -6,7 +6,7 @@ public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Lemma.List.GetTake.eq.Get.of.GtLengthTake
 public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.Nat.EqMin.of.Lt
-public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
+public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.AddAdd.eq.Add_Add

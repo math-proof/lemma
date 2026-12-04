@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Bool.IffEqS.of.Eq
 public import Theorem.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
-public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
+public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Theorem.Nat.EqSubAdd
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge

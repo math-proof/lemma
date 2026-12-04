@@ -7,7 +7,7 @@
          @click="$emit('activate-tab', tab)">
       <span v-if="tab.kind === 'search'" class="codicon codicon-search tab-icon tab-search-icon" aria-hidden="true"></span>
       <svg v-else class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
-      <span class="tab-name" :class="{ preview: tab.kind === 'preview', deleted: tab.kind !== 'search' && ((tabActive(tab) && selectedDeleted) || tabMissing(tab)) }">{{ tabLabel(tab) }}<template v-if="tab.kind === 'preview'"> {{ tab.staged ? '(Index)' : '(Working Tree)' }}</template></span>
+      <span class="tab-name" :class="{ preview: tab.kind === 'preview' && !tab.pinned, deleted: tab.kind !== 'search' && ((tabActive(tab) && selectedDeleted) || tabMissing(tab)) }">{{ tabLabel(tab) }}<template v-if="tab.kind === 'preview'"> {{ tab.staged ? '(Index)' : '(Working Tree)' }}</template></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && selected && selected.staged" class="tab-lock codicon codicon-lock" title="Read Only (staged)" aria-hidden="true"></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && (selectedDeleted || missingPaths[tab.path])" class="tab-deleted">(Deleted)</span>

@@ -6,7 +6,7 @@ public import Lemma.List.AppendFlattenS.eq.Flatten
 public import Theorem.List.LengthAppend.eq.AddLengthS
 public import Theorem.Nat.LtAddS.is.Lt
 public import Lemma.List.FlattenDrop.eq.Append_FlattenDrop.of.GtLength
-public import Theorem.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
+public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Lemma.List.AddMul.lt.LengthFlatten.of.Lt.GtLength.All_EqLength
 open List Nat
 public section

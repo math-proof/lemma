@@ -13,14 +13,14 @@ Applies to every `lemma` / `theorem` source in this repository. Agents under `Le
 - execute the scripts below
   - node scripts/lint.js
     Compile the lemma and report Lean errors and style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
-  - node server/echo.js
+  - node scripts/echo.js
     Register the verified lemma in MySQL.
   - node scripts/prune_import.js
     simplify `import` statements
   - node scripts/docstring.js
     add attribute docstrings for `@[path, ...]` private lemma main
   - server/lemmaPath.js
-    suggest a better lemma path if it isn't consistent; use `node server/rename.js` to rename the Lean lemma module if demanded
+    suggest a better lemma path if it isn't consistent; use `node scripts/rename.js` to rename the Lean lemma module if demanded
   - node scripts/delete.js
     this script maintains inverted-index table, don't delete lemma/theorem files manually
 - Attribute-generated lemmas
@@ -46,7 +46,7 @@ Applies to every `lemma` / `theorem` source in this repository. Agents under `Le
     - use `grind`/`aesop` as much as possible
     - Prefer `√` (Root.sqrt notation) over `Real.sqrt` at call sites when both mean the same thing.
   - `set_option maxHeartbeats` (and other elaborator heartbeat budgets) may be set or raised to any value strictly below 1000000. 1000000 and above stay disallowed.
-  - Dates: never change `-- created on` even after `node server/rename.js` / path moves. Only bump `-- updated on` when you edit the lemma.
+  - Dates: never change `-- created on` even after `node scripts/rename.js` / path moves. Only bump `-- updated on` when you edit the lemma.
 
 ## Debugging
 - print logging info via `Syntax.Tactic.Echo` by creating *.echo.lean tracing files for debugging.

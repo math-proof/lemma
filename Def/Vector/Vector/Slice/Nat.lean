@@ -2,7 +2,7 @@ module
 
 public import Mathlib.Data.Vector.MapLemmas
 public import Def.Data.List.Slice
-public import Theorem.List.LengthRange.eq.Length
+public import Lemma.List.LengthRange.eq.Length
 
 @[expose] public section
 

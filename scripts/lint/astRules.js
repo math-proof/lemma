@@ -10,7 +10,7 @@ import '../../client/js/py.js';
 import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
-export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-first', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -518,6 +518,38 @@ function finIndexVal(ctx, node) {
         1);
 }
 
+
+/**
+ * Explicit `getElem base index proof` applications should use bracket notation
+ * `base[index]'proof`. Only the fully explicit three-argument form is matched;
+ * `getElem` with instance/container arguments or a different arity is skipped.
+ */
+function getelemExplicitApp(ctx, node) {
+    const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || node.args.length !== 4) return;
+    const [head, baseNode, indexNode, proofNode] = node.args;
+    if (!(head instanceof LeanToken) || head.text !== 'getElem') return;
+
+    const raw = (n) => String(n ?? '').replace(/^\s+|\s+$/g, '').replace(/\s+/g, ' ');
+    const rawBase = raw(baseNode);
+    const rawProof = raw(proofNode);
+    if (!rawBase || !rawProof) return;
+    // A compound base must stay grouped: `(f x)[i]'h`, not `f x[i]'h`.
+    const base = baseNode instanceof LeanToken || /^\(.*\)$/.test(rawBase)
+        ? rawBase
+        : `(${rawBase})`;
+    // `a (m + i) h` prints with redundant parens around the index; brackets
+    // already delimit it, so strip one transparent parenthesis layer.
+    const index = raw(unwrapParens(indexNode));
+    let proof = rawProof;
+    // `v[i]'h` for a bare proof name; compound proof terms need a group:
+    // `v[i]'(by omega)` / `v[i]'(Lemma.proof h)`.
+    if (!(proofNode instanceof LeanToken) && !/^\(.*\)$/.test(proof)) proof = `(${proof})`;
+    const suggestion = `${base}[${index}]'${proof}`;
+    ctx.warnAst('getelem-explicit-app', node,
+        `prefer bracket notation, \`${suggestion}\` over explicit \`${raw(node)}\``,
+        1);
+}
 
 /** Tactics whose space-separated argument list is a list of bound names, not an application. */
 const INTRO_TACTICS = new Set(['intro', 'intros', 'rintro', 'rintros', 'obtain', 'rcases', 'introFacts']);
@@ -1789,6 +1821,7 @@ export function astRules(ctx, tree) {
         else {
             parenGetElem(sink, node);
             finIndexVal(sink, node);
+            getelemExplicitApp(sink, node);
             parenAppArg(sink, node);
             parenRedundantType(sink, node);
             parenRedundantSumSub(sink, node);
