@@ -16,7 +16,18 @@ import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { writeFile as fsWriteFile, mkdir, readdir, readFile, realpath, stat } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.js';
 
-const GIT_ENV = { ...process.env, GIT_OPTIONAL_LOCKS: '0', GIT_PAGER: 'cat', GIT_TERMINAL_PROMPT: '0' };
+// Network git commands (push/fetch/pull/ls-remote) must reach GitHub through
+// the Clash proxy: the server often runs without proxy env and a direct
+// connection is blocked. Both vars stay overridable from the environment.
+const PROXY_URL = process.env.HTTPS_PROXY || 'http://127.0.0.1:7897';
+const GIT_ENV = {
+  ...process.env,
+  GIT_OPTIONAL_LOCKS: '0',
+  GIT_PAGER: 'cat',
+  GIT_TERMINAL_PROMPT: '0',
+  HTTPS_PROXY: PROXY_URL,
+  HTTP_PROXY: process.env.HTTP_PROXY || PROXY_URL,
+};
 const REPO_REAL_ROOT = (() => {
   try { return realpathSync(REPO_ROOT); } catch { return path.resolve(REPO_ROOT); }
 })();
