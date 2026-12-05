@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.FinsetGapCorrespondenceProof.Part2
-public import Theorem.Fin.LeCard
+public import Lemma.Fin.LeCard
 
 
 public section

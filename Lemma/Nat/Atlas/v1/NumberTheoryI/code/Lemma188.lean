@@ -1,15 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Lemma188
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Lemma188
 open ArithmeticFunction
 open scoped Classical
 
 
 /--
-[ArithFunc.IsPeriodic.iterate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[isPeriodic_iterate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.IsPeriodic.iterate
+private lemma isPeriodic_iterate
   {f : ArithFunc}
   {m : ℕ}
 -- given
@@ -20,13 +20,12 @@ lemma ArithFunc.IsPeriodic.iterate
 -- proof
   induction k with
   | zero => simp
-  | succ k ih => rw [show n + m * (k + 1) = (n + m * k) + m from by ring, hf _, ih]
+  | succ k ih => rw [show n + m * (k + 1) = (n + m * k) + m by ring, hf _, ih]
 
 /--
-[ArithFunc.IsPeriodic.of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[isPeriodic_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.IsPeriodic.of_dvd
+private lemma isPeriodic_of_dvd
   {f : ArithFunc}
   {m m' : ℕ}
 -- given
@@ -35,13 +34,12 @@ lemma ArithFunc.IsPeriodic.of_dvd
 -- imply
   ArithFunc.IsPeriodic f m' := by
 -- proof
-  obtain ⟨k, rfl⟩ := h; intro n; exact hfm.iterate k n
+  obtain ⟨k, rfl⟩ := h; intro n; exact isPeriodic_iterate hfm k n
 
 /--
-[ArithFunc.IsPeriodic.eq_mod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[isPeriodic_eq_mod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.IsPeriodic.eq_mod
+private lemma isPeriodic_eq_mod
   {f : ArithFunc}
   {m : ℕ}
 -- given
@@ -51,29 +49,27 @@ lemma ArithFunc.IsPeriodic.eq_mod
   f a = f (a % m) := by
 -- proof
   conv_lhs => rw [show a = a % m + m * (a / m) from (Nat.mod_add_div a m).symm]
-  exact hf_per.iterate (a / m) (a % m)
+  exact isPeriodic_iterate hf_per (a / m) (a % m)
 
 /--
-[ArithFunc.IsPeriodic.eq_of_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[isPeriodic_eq_of_modEq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.IsPeriodic.eq_of_modEq
+private lemma isPeriodic_eq_of_modEq
   {f : ArithFunc}
-  {m : ℕ}
-  {a b : ℕ}
+  {m a b : ℕ}
 -- given
   (hf_per : ArithFunc.IsPeriodic f m)
   (h : a ≡ b [MOD m]) :
 -- imply
   f a = f b := by
 -- proof
-  rw [hf_per.eq_mod a, hf_per.eq_mod b]; congr 1
+  rw [isPeriodic_eq_mod hf_per a, isPeriodic_eq_mod hf_per b]
+  exact congrArg f h
 
 /--
-[ArithFunc.period_pos'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[period_pos_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.period_pos'
+private lemma period_pos_aux
   {f : ArithFunc}
 -- given
   (hf : ∃ m, 0 < m ∧ ArithFunc.IsPeriodic f m) :
@@ -83,10 +79,9 @@ lemma ArithFunc.period_pos'
   unfold ArithFunc.period; rw [dite_eq_left hf]; exact (Nat.find_spec hf).1
 
 /--
-[ArithFunc.period_isPeriodic'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[period_isPeriodic_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.period_isPeriodic'
+private lemma period_isPeriodic_aux
   {f : ArithFunc}
 -- given
   (hf : ∃ m, 0 < m ∧ ArithFunc.IsPeriodic f m) :
@@ -96,10 +91,9 @@ lemma ArithFunc.period_isPeriodic'
   unfold ArithFunc.period; rw [dite_eq_left hf]; exact (Nat.find_spec hf).2
 
 /--
-[ArithFunc.period_min'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[period_min_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.period_min'
+private lemma period_min_aux
   {f : ArithFunc}
   {k : ℕ}
 -- given
@@ -111,10 +105,9 @@ lemma ArithFunc.period_min'
   unfold ArithFunc.period; rw [dite_eq_left hf]; exact Nat.find_min' hf hk
 
 /--
-[ArithFunc.period_dvd_of_isPeriodic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[period_dvd_of_isPeriodic_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.period_dvd_of_isPeriodic
+private lemma period_dvd_of_isPeriodic_aux
   {f : ArithFunc}
   {m : ℕ}
 -- given
@@ -124,8 +117,8 @@ lemma ArithFunc.period_dvd_of_isPeriodic
   ArithFunc.period f ∣ m := by
 -- proof
   have hf : ∃ k, 0 < k ∧ ArithFunc.IsPeriodic f k := ⟨m, hm, hfm⟩
-  have hp_pos := ArithFunc.period_pos' hf
-  have hp_per := ArithFunc.period_isPeriodic' hf
+  have hp_pos := period_pos_aux hf
+  have hp_per := period_isPeriodic_aux hf
   rw [Nat.dvd_iff_mod_eq_zero]
   by_contra h
   have hmod_pos : 0 < m % (ArithFunc.period f) := Nat.pos_of_ne_zero h
@@ -134,22 +127,20 @@ lemma ArithFunc.period_dvd_of_isPeriodic
     have h1 : f (n + m % (ArithFunc.period f) +
       (ArithFunc.period f) * (m / (ArithFunc.period f))) =
       f (n + m % (ArithFunc.period f)) :=
-      hp_per.iterate (m / (ArithFunc.period f)) (n + m % (ArithFunc.period f))
+      isPeriodic_iterate hp_per (m / (ArithFunc.period f)) (n + m % (ArithFunc.period f))
     have h2 : n + m % (ArithFunc.period f) +
       (ArithFunc.period f) * (m / (ArithFunc.period f)) = n + m := by
       have := Nat.div_add_mod m (ArithFunc.period f); omega
     rw [h2] at h1; rw [hfm n] at h1; exact h1.symm
-  linarith [ArithFunc.period_min' hf ⟨hmod_pos, hmod_per⟩,
+  linarith [period_min_aux hf ⟨hmod_pos, hmod_per⟩,
     Nat.mod_lt m hp_pos]
 
 /--
-[ArithFunc.nonzero_imp_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[nonzero_imp_coprime_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.nonzero_imp_coprime
+private lemma nonzero_imp_coprime_aux
   {f : ArithFunc}
-  {m : ℕ}
-  {n : ℕ}
+  {m n : ℕ}
 -- given
   (hf_tm : f.IsTotallyMultiplicative)
   (hm_pos : 0 < m)
@@ -181,13 +172,11 @@ lemma ArithFunc.nonzero_imp_coprime
   linarith [hf_min (m / p) hmp_pos hmp_per]
 
 /--
-[ArithFunc.coprime_imp_nonzero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
+[coprime_imp_nonzero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma ArithFunc.coprime_imp_nonzero
+private lemma coprime_imp_nonzero_aux
   {f : ArithFunc}
-  {m : ℕ}
-  {n : ℕ}
+  {m n : ℕ}
 -- given
   (hf_tm : f.IsTotallyMultiplicative)
   (hm_pos : 0 < m)
@@ -202,12 +191,13 @@ lemma ArithFunc.coprime_imp_nonzero
     | zero => omega
     | succ k ih =>
       rw [pow_succ, hf_tm.map_mul]
-      by_cases hk' : k = 0
-      · simp [hk', hfn]
-      · rw [ih (Nat.pos_of_ne_zero hk'), zero_mul]
+      if hk' : k = 0 then
+        simp [hk', hfn]
+      else
+        rw [ih (Nat.pos_of_ne_zero hk'), zero_mul]
   have heuler : n ^ m.totient ≡ 1 [MOD m] := Nat.ModEq.pow_totient hcop.symm
   have htot_pos : 0 < m.totient := Nat.totient_pos.mpr hm_pos
-  have hfpow : f (n ^ m.totient) = f 1 := hf_per.eq_of_modEq heuler
+  have hfpow : f (n ^ m.totient) = f 1 := isPeriodic_eq_of_modEq hf_per heuler
   rw [hf_tm.map_one] at hfpow
   rw [hfn_pow m.totient htot_pos] at hfpow
   exact zero_ne_one hfpow
@@ -215,8 +205,7 @@ lemma ArithFunc.coprime_imp_nonzero
 /--
 [dvd_pow_of_primeFactors_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
-@[path]
-lemma dvd_pow_of_primeFactors_subset
+private lemma dvd_pow_of_primeFactors_subset
   {m m' : ℕ}
 -- given
   (hm' : m' ≠ 0)
@@ -227,13 +216,15 @@ lemma dvd_pow_of_primeFactors_subset
   use m'
   rw [Nat.dvd_iff_prime_pow_dvd_dvd]
   intro p k hp hpk
-  by_cases hk : k = 0
-  · simp [hk]
-  · have hpdvdm' : p ∣ m' := dvd_trans (dvd_pow_self p hk) hpk
+  if hk : k = 0 then
+    simp [hk]
+  else
+    have hpdvdm' : p ∣ m' := dvd_trans (dvd_pow_self p hk) hpk
     have hpmem : p ∈ m'.primeFactors := Nat.mem_primeFactors.mpr ⟨hp, hpdvdm', hm'⟩
     have hpdvdm : p ∣ m := Nat.dvd_of_mem_primeFactors (hsub hpmem)
-    have hklem' : k ≤ m' := by
-      calc k ≤ 2 ^ k := Nat.lt_two_pow_self.le
+    have hklem' : k ≤ m' :=
+      calc
+        _ ≤ 2 ^ k := Nat.lt_two_pow_self.le
         _ ≤ p ^ k := Nat.pow_le_pow_left hp.two_le k
         _ ≤ m' := Nat.le_of_dvd (Nat.pos_of_ne_zero hm') hpk
     exact dvd_trans (Nat.pow_dvd_pow p hklem') (pow_dvd_pow_of_dvd hpdvdm m')
@@ -242,10 +233,9 @@ lemma dvd_pow_of_primeFactors_subset
 [ArithFunc.lemma_18_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Lemma188.lean)
 -/
 @[path]
-lemma ArithFunc.lemma_18_8
+private lemma main
   {f : ArithFunc}
-  {m : ℕ}
-  {m' : ℕ}
+  {m m' : ℕ}
 -- given
   (hf_tm : f.IsTotallyMultiplicative)
   (hm_pos : 0 < m)
@@ -258,14 +248,14 @@ lemma ArithFunc.lemma_18_8
   have hf_exists : ∃ k, 0 < k ∧ ArithFunc.IsPeriodic f k := ⟨m, hm_pos, hf_per⟩
   have hperiod_min : ∀ k, 0 < k → ArithFunc.IsPeriodic f k → m ≤ k := by
     intro k hk hfk
-    rw [← hf_min]; exact ArithFunc.period_min' hf_exists ⟨hk, hfk⟩
+    rw [← hf_min]; exact period_min_aux hf_exists ⟨hk, hfk⟩
   constructor
   ·
     intro ⟨_, hper', hnonzero⟩
     constructor
     ·
       rw [← hf_min]
-      exact ArithFunc.period_dvd_of_isPeriodic hm'_pos hper'
+      exact period_dvd_of_isPeriodic_aux hm'_pos hper'
     ·
       apply dvd_pow_of_primeFactors_subset (Nat.pos_iff_ne_zero.mp hm'_pos)
       intro p hp
@@ -279,21 +269,22 @@ lemma ArithFunc.lemma_18_8
       by_contra hpm_not
       have hcop_mp : Nat.Coprime m p := by
         rwa [Nat.coprime_comm, hpp.coprime_iff_not_dvd]
-      exact (ArithFunc.coprime_imp_nonzero hf_tm hm_pos hf_per hcop_mp) hfp_zero
+      exact (coprime_imp_nonzero_aux hf_tm hm_pos hf_per hcop_mp) hfp_zero
   ·
     intro ⟨hdvd, hpow⟩
-    refine ⟨hf_tm, hf_per.of_dvd hdvd, ?_⟩
+    refine ⟨hf_tm, isPeriodic_of_dvd hf_per hdvd, ?_⟩
     intro n
     constructor
     ·
       intro hfn
       obtain ⟨k, hk⟩ := hpow
-      have hcop_m := ArithFunc.nonzero_imp_coprime hf_tm hm_pos hf_per hperiod_min hfn
+      have hcop_m := nonzero_imp_coprime_aux hf_tm hm_pos hf_per hperiod_min hfn
       exact Nat.Coprime.coprime_dvd_left hk (hcop_m.pow_left k)
     ·
       intro hcop
       have hcop_m : Nat.Coprime m n := Nat.Coprime.coprime_dvd_left hdvd hcop
-      exact ArithFunc.coprime_imp_nonzero hf_tm hm_pos hf_per hcop_m
+      exact coprime_imp_nonzero_aux hf_tm hm_pos hf_per hcop_m
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

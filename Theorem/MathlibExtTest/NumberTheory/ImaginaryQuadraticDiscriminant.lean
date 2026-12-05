@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.ImaginaryQuadraticDiscriminant.Part2
-public import Theorem.Nat.ImaginaryQuadraticDiscriminant
+public import Lemma.Nat.ImaginaryQuadraticDiscriminant
 public import Mathlib.Tactic.NormNum
 set_option autoImplicit false
 
@@ -23,19 +23,20 @@ theorem fund_neg_three_canonical :
 /-- `-3` is a fundamental imaginary quadratic discriminant. -/
 theorem fund_neg_three :
     IsFundamentalImaginaryQuadraticDiscriminant (-3 : Int) :=
-  isFundamentalImaginaryQuadraticDiscriminant_mk (by decide) fund_neg_three_canonical
+  _root_.Nat.ImaginaryQuadraticDiscriminant (by decide) fund_neg_three_canonical
 
 /-- The wrapper projects to the canonical predicate. -/
 example : MetaMathlibExt.IsFundamentalDiscriminant (-3 : Int) :=
-  isFundamentalImaginaryQuadraticDiscriminant_isFundamentalDiscriminant fund_neg_three
+  _root_.Nat.ImaginaryQuadraticDiscriminant.isFundamentalImaginaryQuadraticDiscriminant_isFundamentalDiscriminant fund_neg_three
 
 /-- A fundamental imaginary discriminant is imaginary. -/
 example : IsImaginaryQuadraticDiscriminant (-3 : Int) :=
-  isFundamentalImaginaryQuadraticDiscriminant_isImaginary fund_neg_three
+  _root_.Nat.ImaginaryQuadraticDiscriminant.isFundamentalImaginaryQuadraticDiscriminant_isImaginary fund_neg_three
 
 /-- Membership in the imaginary-discriminant set. -/
 example : (-3 : Int) ∈ imaginaryQuadraticDiscriminants :=
-  mem_neg_three
+  _root_.Nat.ImaginaryQuadraticDiscriminant.isFundamentalImaginaryQuadraticDiscriminant_isImaginary
+    fund_neg_three
 
 /-- Membership in the fundamental-imaginary-discriminant set. -/
 example : (-3 : Int) ∈ fundamentalImaginaryQuadraticDiscriminants :=
@@ -43,6 +44,8 @@ example : (-3 : Int) ∈ fundamentalImaginaryQuadraticDiscriminants :=
 
 /-- The imaginary-discriminant iff helper exposes the exact congruence condition. -/
 example : (-3 : Int) < 0 ∧ ((-3 : Int) % 4 = 0 ∨ (-3 : Int) % 4 = 1) :=
-  (isImaginaryQuadraticDiscriminant_iff _).mp mem_neg_three
+  (_root_.Nat.ImaginaryQuadraticDiscriminant.isImaginaryQuadraticDiscriminant_iff).mp
+    (_root_.Nat.ImaginaryQuadraticDiscriminant.isFundamentalImaginaryQuadraticDiscriminant_isImaginary
+      fund_neg_three)
 
 end ImaginaryQuadraticDiscriminant

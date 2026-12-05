@@ -1,7 +1,7 @@
 module
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Def.Probability.Process.MarkovChainTrajectory.Part2
-public import Theorem.Matrix.Any_And_Stationary.of.RowStochastic
+public import Lemma.Matrix.Any_And_Stationary.of.RowStochastic
 public import Lemma.Matrix.Sum_Mul.eq.One.of.StochasticVec.RowStochastic
 public import Instance.Dynamics.MarkovRewardProcess.Part3
 open MeasureTheory ProbabilityTheory Finset

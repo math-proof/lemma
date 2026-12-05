@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.RayGroup.Part3
-public import Theorem.Nat.NumberField.RayClass.RayGroup
+public import Lemma.Nat.NumberField.RayClass.RayGroup
 public import Abbrev.NumberTheory.NumberField.RayClass.Group
 
 

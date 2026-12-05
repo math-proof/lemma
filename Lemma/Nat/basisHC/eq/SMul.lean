@@ -1,17 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.LieGroups.code.SL2Basics.Part4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.LieGroups.code.SL2Basics.Part4
 open Module Fintype
 
-
-namespace Definitions
-end Definitions
 
 /--
 [lie_H_E_C](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SL2Basics.lean)
 -/
 @[path]
-private lemma lie_H_E_C_eq :
+private lemma main :
 -- imply
   (Bracket.bracket basisH_C basisE_C) = 2 • basisE_C := by
 -- proof
@@ -23,7 +21,7 @@ private lemma lie_H_E_C_eq :
 @[path]
 private lemma lie_H_F_C_eq :
 -- imply
-  (Bracket.bracket basisH_C basisF_C) = (-2) • basisF_C := by
+  (Bracket.bracket basisH_C basisF_C) = -2 • basisF_C := by
 -- proof
   apply lie_H_F_C
 
@@ -139,3 +137,4 @@ private lemma sl2_lie_HF_eq :
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-05

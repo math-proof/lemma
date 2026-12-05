@@ -1,6 +1,6 @@
 import Lemma.Vector.GetUnflatten.as.ArraySlice
 import Lemma.Vector.All_EqGetS.of.SEq
-import Theorem.Nat.Lt_Sub.of.LtAdd
+import Lemma.Nat.Lt_Sub.of.LtAdd
 import Lemma.Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub
 import Theorem.Nat.AddMul.lt.Mul
 open Vector Nat

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.LieGroups.code.SL2Basics.Part4
-public import Theorem.Nat.basisHC.eq.SMul
+public import Lemma.Nat.basisHC.eq.SMul
 open Polynomial
 public section
 

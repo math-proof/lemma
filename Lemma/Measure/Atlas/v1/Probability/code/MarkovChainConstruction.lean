@@ -3,14 +3,13 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.v1.Atlas.Probability.code.MarkovChainConstruction.Part2
 open MeasureTheory ProbabilityTheory Kernel Set
-public section
 
 
 /--
 [markovChainMeasure_initial_distribution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainConstruction.lean)
 -/
 @[path]
-public lemma markovChainMeasure_initial_distribution
+private lemma markovChainMeasure_initial_distribution_aux
   [MeasurableSpace S]
   (κ : Kernel S S)
   [IsMarkovKernel κ]
@@ -40,7 +39,7 @@ public lemma markovChainMeasure_initial_distribution
 [markovChainMeasure_condDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainConstruction.lean)
 -/
 @[path]
-public lemma markovChainMeasure_condDistrib
+private lemma markovChainMeasure_condDistrib_aux
   [MeasurableSpace S]
   (κ : Kernel S S)
   [IsMarkovKernel κ]
@@ -53,13 +52,12 @@ public lemma markovChainMeasure_condDistrib
   condDistrib (fun (x : ℕ → S) => x (n + 1)) (Preorder.frestrictLe n) (markovChainMeasure κ μ) =ᵐ[Measure.map (Preorder.frestrictLe n) (markovChainMeasure κ μ)] markovLiftKernel κ n := by
 -- proof
   exact Kernel.condDistrib_trajMeasure
-section ExistenceTheorem
 
 /--
 [markov_chain_construction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovChainConstruction.lean)
 -/
 @[path]
-public lemma markov_chain_construction
+private lemma main
   [MeasurableSpace S]
   {κ : Kernel S S}
   [IsMarkovKernel κ]
@@ -71,10 +69,9 @@ public lemma markov_chain_construction
   ∃ (P : Measure (ℕ → S)) (_ : IsProbabilityMeasure P), P.map (fun (ω : ℕ → S) => ω 0) = μ ∧ ∀ n : ℕ, condDistrib (fun (x : ℕ → S) => x (n + 1)) (Preorder.frestrictLe n) P =ᵐ[Measure.map (Preorder.frestrictLe n) P] markovLiftKernel κ n :=
 -- proof
   ⟨markovChainMeasure κ μ, markovChainMeasure.isProbabilityMeasure κ μ,
-    markovChainMeasure_initial_distribution κ μ,
-    fun n => markovChainMeasure_condDistrib κ μ n⟩
-end ExistenceTheorem
+    markovChainMeasure_initial_distribution_aux κ μ,
+    fun n => markovChainMeasure_condDistrib_aux κ μ n⟩
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-05

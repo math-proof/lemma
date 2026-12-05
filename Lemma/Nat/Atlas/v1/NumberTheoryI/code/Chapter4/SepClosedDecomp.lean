@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Chapter4.SepClosedDecomp.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Chapter4.SepClosedDecomp.Part2
 set_option synthInstance.maxHeartbeats 80000
 set_option maxHeartbeats 800000
 open Polynomial TensorProduct Module SepClosedDecomposition
@@ -10,7 +10,7 @@ open Polynomial TensorProduct Module SepClosedDecomposition
 [algHom_card_eq_finrank_of_isSepClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma algHom_card_eq_finrank_of_isSepClosed_eq
+private lemma algHom_card_eq_finrank_of_isSepClosed_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -28,7 +28,7 @@ private lemma algHom_card_eq_finrank_of_isSepClosed_eq
 [algHom_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma algHom_linearIndependent_eq
+private lemma algHom_linearIndependent_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -46,7 +46,7 @@ private lemma algHom_linearIndependent_eq
 [column_functions_linearIndependent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma column_functions_linearIndependent_eq
+private lemma column_functions_linearIndependent_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -65,7 +65,7 @@ private lemma column_functions_linearIndependent_eq
 [tensorSepClosedAlgHom_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma tensorSepClosedAlgHom_injective_eq
+private lemma tensorSepClosedAlgHom_injective_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -83,7 +83,7 @@ private lemma tensorSepClosedAlgHom_injective_eq
 [finrank_tensor_eq_finrank_pi_of_isSepClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma finrank_tensor_eq_finrank_pi_of_isSepClosed_eq
+private lemma finrank_tensor_eq_finrank_pi_of_isSepClosed_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -101,7 +101,7 @@ private lemma finrank_tensor_eq_finrank_pi_of_isSepClosed_eq
 [tensorSepClosedAlgHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma tensorSepClosedAlgHom_surjective_eq
+private lemma tensorSepClosedAlgHom_surjective_aux
   [Field K]
   [Field L]
   [Field Ω]
@@ -119,7 +119,7 @@ private lemma tensorSepClosedAlgHom_surjective_eq
 [tensorSepClosedAlgHom_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/SepClosedDecomp.lean)
 -/
 @[path]
-private lemma tensorSepClosedAlgHom_bijective_eq
+private lemma main
   [Field K]
   [Field L]
   [Field Ω]

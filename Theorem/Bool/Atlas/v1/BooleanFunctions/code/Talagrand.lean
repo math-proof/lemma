@@ -52,7 +52,7 @@ lemma fourierCoeff_sq_le_avg_fourierInfluence
   have hcard_pos : (0 : ℝ) < S.card := by exact_mod_cast hS.card_pos
   rw [div_mul_eq_mul_div, one_mul, le_div_iff₀ hcard_pos, mul_comm]
   have h : ∀ i ∈ S, fourierCoeff f S ^ 2 ≤ fourierInfluence f i :=
-    fun i hi => fourierCoeff_sq_le_fourierInfluence f S i hi
+    fun i hi => fourierCoeff_sq_le_fourierInfluence hi
   calc (S.card : ℝ) * fourierCoeff f S ^ 2
     = ∑ _i ∈ S, fourierCoeff f S ^ 2 := by rw [Finset.sum_const, nsmul_eq_mul]
     _ ≤ ∑ i ∈ S, fourierInfluence f i := Finset.sum_le_sum h

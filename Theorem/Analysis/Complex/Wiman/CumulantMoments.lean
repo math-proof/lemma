@@ -3,7 +3,7 @@
 module
 
 public import Def.Analysis.Complex.Wiman.CoefficientExponentialFamily
-public import Theorem.Complex.Wiman.CoefficientExponentialFamily
+public import Lemma.Complex.Wiman.CoefficientExponentialFamily
 
 @[expose] public section
 

@@ -15,11 +15,6 @@ public import Structure.v1.Atlas.ArithmeticGeometry.code.GenusOnePlaneCubic
 
 @[expose] public section
 
-/-- A smooth projective curve over a field $k$ packaged as: an underlying scheme (with proofs of
-integrality, Krull dimension one, nonemptiness), a structure morphism to $\mathrm{Spec}\,k$, and a
-(declared) genus value. The smoothness is left implicit. -/
-/-- The genus of a smooth projective curve, given by the structural field `genusVal`. -/
-
 
 namespace SmoothProjectiveCurveOverField
 

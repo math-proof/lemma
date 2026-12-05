@@ -1,18 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveDefinitions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveDefinitions
 open AlgebraicGeometry CategoryTheory ProjectiveDefinitions
 
-
-namespace ProjectiveDefinitions
 
 /--
 [ProjectiveSpace.isSeparated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma ProjectiveSpace.isSeparated
-  {k : Type u}
-  [CommRing k]
+private lemma main
+  {k : Type u} [CommRing k]
   {n : ℕ} :
 -- imply
   Scheme.IsSeparated (ProjectiveSpace k n) := by
@@ -20,17 +18,12 @@ lemma ProjectiveSpace.isSeparated
   unfold ProjectiveSpace
   infer_instance
 
-end ProjectiveDefinitions
-
-namespace ProjectiveDefinitions
-
 /--
 [IsProjectiveVariety.isQuasiProjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma IsProjectiveVariety.isQuasiProjective
-  {k : Type u}
-  [CommRing k]
+private lemma isProjectiveVariety_isQuasiProjective_aux
+  {k : Type u} [CommRing k]
   {X : Scheme}
 -- given
   (h : IsProjectiveVariety k X) :
@@ -40,54 +33,38 @@ lemma IsProjectiveVariety.isQuasiProjective
   obtain ⟨n, ι, hι⟩ := h
   exact ⟨n, X, ι, hι, 𝟙 X, inferInstance⟩
 
-end ProjectiveDefinitions
-
-namespace ProjectiveDefinitions
-
 /--
 [projectiveSpace_isProjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma projectiveSpace_isProjective
-  {k : Type u}
-  [CommRing k]
+private lemma projectiveSpace_isProjective_aux
+  {k : Type u} [CommRing k]
   {n : ℕ} :
 -- imply
   IsProjectiveVariety k (ProjectiveSpace k n) :=
 -- proof
   ⟨n, 𝟙 _, inferInstance⟩
 
-end ProjectiveDefinitions
-
-namespace ProjectiveDefinitions
-
 /--
 [projectiveSpace_isQuasiProjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma projectiveSpace_isQuasiProjective
-  {k : Type u}
-  [CommRing k]
+private lemma projectiveSpace_isQuasiProjective_aux
+  {k : Type u} [CommRing k]
   {n : ℕ} :
 -- imply
   IsQuasiProjectiveVariety k (ProjectiveSpace k n) :=
 -- proof
-  (projectiveSpace_isProjective k n).isQuasiProjective
-
-end ProjectiveDefinitions
-
-namespace ProjectiveDefinitions
+  (isProjectiveVariety_isQuasiProjective_aux (projectiveSpace_isProjective_aux (k := k) (n := n)))
 
 /--
 [IsProjectiveVariety.of_closedImmersion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma IsProjectiveVariety.of_closedImmersion
-  {k : Type u}
-  [CommRing k]
+private lemma isProjectiveVariety_of_closedImmersion_aux
+  {k : Type u} [CommRing k]
   {X Y : Scheme}
-  {ι : X ⟶ Y}
-  [hι : IsClosedImmersion ι]
+  {ι : X ⟶ Y} [IsClosedImmersion ι]
 -- given
   (hY : IsProjectiveVariety k Y) :
 -- imply
@@ -96,20 +73,14 @@ lemma IsProjectiveVariety.of_closedImmersion
   obtain ⟨n, j, hj⟩ := hY
   exact ⟨n, ι ≫ j, inferInstance⟩
 
-end ProjectiveDefinitions
-
-namespace ProjectiveDefinitions
-
 /--
 [IsQuasiProjectiveVariety.of_openImmersion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ProjectiveDefinitions.lean)
 -/
 @[path]
-lemma IsQuasiProjectiveVariety.of_openImmersion
-  {k : Type u}
-  [CommRing k]
+private lemma isQuasiProjectiveVariety_of_openImmersion_aux
+  {k : Type u} [CommRing k]
   {X Y : Scheme}
-  {j : X ⟶ Y}
-  [hj : IsOpenImmersion j]
+  {j : X ⟶ Y} [IsOpenImmersion j]
 -- given
   (hY : IsQuasiProjectiveVariety k Y) :
 -- imply
@@ -118,7 +89,6 @@ lemma IsQuasiProjectiveVariety.of_openImmersion
   obtain ⟨n, Z, ι, hι, f, hf⟩ := hY
   exact ⟨n, Z, ι, hι, j ≫ f, inferInstance⟩
 
-end ProjectiveDefinitions
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

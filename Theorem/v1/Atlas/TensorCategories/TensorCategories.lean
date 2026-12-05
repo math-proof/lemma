@@ -2,7 +2,7 @@ module
 public import Abbrev.v1.Atlas.TensorCategories.code.AlgebraInCategory
 public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategories.Part4
 public import Theorem.Category.Atlas.v1.TensorCategories.code.AlgebrasInCategories
-public import Theorem.Category.Atlas.v1.TensorCategories.code.BasicMonoidalDefs
+public import Lemma.Category.Atlas.v1.TensorCategories.code.BasicMonoidalDefs
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Bimodule
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Ch1Theorems
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
@@ -41,7 +41,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.K0Bimodule
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Lemma285
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Lemma_1_30_2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneCoherence
-public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
+public import Lemma.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ModuleFunctorDefs
 public import Lemma.Category.Atlas.v1.TensorCategories.code.ModuleRigidityCompat
 public import Lemma.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorProps

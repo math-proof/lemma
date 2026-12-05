@@ -5,7 +5,7 @@ public import Instance.v1.Atlas.ArithmeticGeometry.code.CompleteVarieties
 
 public section
 
-open AlgebraicGeometry in IsCompleteVariety
+open AlgebraicGeometry
 
 
 namespace IsCompleteVariety
@@ -76,17 +76,17 @@ public theorem isCompleteVariety_of_isClosed
 -- given
   (hV : IsClosed V) :
 -- imply
-  IsCompleteVariety V where isVariety :=
--- proof
-  TopologicalSpace.NoetherianSpace.set V
+  IsCompleteVariety V where
+    isVariety := TopologicalSpace.NoetherianSpace.set V
     isClosedMap_snd := by
+      let _ : TopologicalSpace V := instTopologicalSpaceSubtype
       intro Z _inst _noeth
       have h_eq : (Prod.snd : V × Z → Z) = (Prod.snd : X × Z → Z) ∘ Prod.map Subtype.val id := by
         ext ⟨v, z⟩; simp
       rw [h_eq]
       have h_incl : Topology.IsClosedEmbedding (Prod.map (Subtype.val : V → X) (id : Z → Z)) := by
         constructor
-        · exact (Topology.IsClosedEmbedding.subtypeVal hV).isEmbedding.prodMap .id
+        · exact (Topology.IsClosedEmbedding.subtypeVal (p := fun x => x ∈ V) hV).isEmbedding.prodMap .id
         · rw [Set.range_prodMap, Subtype.range_val, Set.range_id]
           exact hV.prod isClosed_univ
       exact (hX.isClosedMap_snd Z).comp h_incl.isClosedMap

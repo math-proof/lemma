@@ -11,6 +11,7 @@ public import Theorem.Polynomial.RealRooted
 public import Theorem.MvPolynomial.PDeriv
 public import Def.Algebra.MvPolynomial.PDeriv
 public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Algebra.MvPolynomial.Equiv
 public import Mathlib.Analysis.Polynomial.CauchyBound
 public import Mathlib.Analysis.Polynomial.MahlerMeasure
 public import Mathlib.Algebra.Polynomial.Reverse
@@ -22,6 +23,7 @@ public import Mathlib.Topology.MetricSpace.Sequences
 @[expose] public section
 
 open scoped BigOperators ComplexOrder
+open MvPolynomial
 
 
 namespace MvPolynomial

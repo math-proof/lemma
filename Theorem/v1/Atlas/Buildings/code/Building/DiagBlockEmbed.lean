@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.IwahoriGLnHelpers
-public import Theorem.Fin.ValElimMatrix.eq.Transvection.of.Ne
+public import Lemma.Fin.ValElimMatrix.eq.Transvection.of.Ne
 public import Def.v1.Atlas.Buildings.code.Building.DiagBlockEmbed
 set_option maxHeartbeats 400000
 open Matrix

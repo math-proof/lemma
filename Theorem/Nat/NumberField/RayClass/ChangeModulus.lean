@@ -13,7 +13,6 @@ namespace NumberField.Modulus
 /--
 [rayGroupAmbient_le_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem rayGroupAmbient_le_coprime
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -31,7 +30,6 @@ namespace NumberField.Modulus
 /--
 [CongruenceSubgroup.rayGroupAmbient_le_toAmbientSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem CongruenceSubgroup.rayGroupAmbient_le_toAmbientSubgroup
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -48,7 +46,6 @@ namespace NumberField.Modulus
 /--
 [coprimeFractionalIdeals_le_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem coprimeFractionalIdeals_le_of_dvd
   [Field K] [NumberField K]
   {m1 m2 : Modulus K}
@@ -71,7 +68,6 @@ namespace NumberField.Modulus
 /--
 [changeModulus_toAmbientSubgroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem changeModulus_toAmbientSubgroup
   [Field K] [NumberField K]
   {m1 m2 : Modulus K}
@@ -93,7 +89,6 @@ namespace NumberField.Modulus
 /--
 [changeModulus_toAmbientSubgroup_of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem changeModulus_toAmbientSubgroup_of_dvd
   [Field K] [NumberField K]
   {m1 m2 : Modulus K}
@@ -117,7 +112,6 @@ namespace NumberField.Modulus
 /--
 [changeModulus_isEquivalent](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem changeModulus_isEquivalent
   [Field K] [NumberField K]
   {m1 m2 : Modulus K}
@@ -152,7 +146,6 @@ namespace NumberField.Modulus
 /--
 [exists_equivalent_iff_changeModulus](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ChangeModulus.lean)
 -/
-@[path]
 theorem exists_equivalent_iff_changeModulus
   [Field K] [NumberField K]
   {m1 : Modulus K}

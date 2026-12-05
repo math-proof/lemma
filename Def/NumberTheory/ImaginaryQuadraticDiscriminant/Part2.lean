@@ -23,7 +23,7 @@ namespace ImaginaryQuadraticDiscriminant
 namespace ImaginaryQuadraticDiscriminantDecomposition
 
 /-- Construct a decomposition from its conductor, fundamental discriminant, and equation. -/
-def ofFundamental (u D_K : Int) (hu : u ≥ 1)
+def ofFundamental (D u D_K : Int) (hu : u ≥ 1)
     (hD_K : IsFundamentalImaginaryQuadraticDiscriminant D_K)
     (hD : D = u ^ 2 * D_K) : ImaginaryQuadraticDiscriminantDecomposition D :=
   ⟨u, D_K, hu, hD_K, hD⟩

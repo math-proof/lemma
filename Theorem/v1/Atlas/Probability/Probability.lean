@@ -45,7 +45,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.LevyContinuity
 public import Theorem.Measure.Atlas.v1.Probability.code.LocalDeMoivreLaplace
 public import Lemma.Measure.Atlas.v1.Probability.code.MarkovChainConstruction
 public import Theorem.Measure.Atlas.v1.Probability.code.MarkovChainFDD
-public import Theorem.Measure.Atlas.v1.Probability.code.MarkovPropertyChain
+public import Lemma.Measure.Atlas.v1.Probability.code.MarkovPropertyChain
 public import Theorem.Measure.Atlas.v1.Probability.code.MartingaleOrthogonality
 public import Theorem.Measure.Atlas.v1.Probability.code.MeasuresOnR
 public import Theorem.Measure.Atlas.v1.Probability.code.OptionalStoppingExpectation

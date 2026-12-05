@@ -22,7 +22,7 @@ theorem monotone_fourierCoeff_singleton_nonneg
 -- imply
   0 ≤ fourierCoeff (fun x => boolToReal (f x)) {i} := by
 -- proof
-  rw [monotone_fourierCoeff_singleton_eq_influence f hf i]
+  rw [Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.monotone_fourierCoeff_singleton_eq_influence hf]
   simp only [influence]
   positivity
 

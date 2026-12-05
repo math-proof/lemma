@@ -38,7 +38,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolut
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityTubes
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ParsevalHighFreq
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.PolynomialHamSandwich
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.PolynomialHamSandwich
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ProjectionSmoothing
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.SelbergExpansion
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.Submultiplicative

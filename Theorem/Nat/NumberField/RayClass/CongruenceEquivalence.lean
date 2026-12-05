@@ -14,7 +14,6 @@ namespace NumberField.Modulus.CongruenceSubgroupPair
 /--
 [isEquivalent_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceEquivalence.lean)
 -/
-@[path]
 theorem isEquivalent_iff
   [Field K] [NumberField K]
   {P Q : CongruenceSubgroupPair K} :
@@ -32,7 +31,6 @@ namespace NumberField.Modulus.CongruenceSubgroupPair
 /--
 [IsEquivalent.refl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceEquivalence.lean)
 -/
-@[path]
 theorem IsEquivalent.refl
   [Field K] [NumberField K]
   {P : CongruenceSubgroupPair K} :
@@ -48,7 +46,6 @@ namespace NumberField.Modulus.CongruenceSubgroupPair
 /--
 [IsEquivalent.symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceEquivalence.lean)
 -/
-@[path]
 theorem IsEquivalent.symm
   [Field K] [NumberField K]
   {P Q : CongruenceSubgroupPair K} :

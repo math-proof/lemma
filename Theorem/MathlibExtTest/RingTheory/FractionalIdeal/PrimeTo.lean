@@ -2,7 +2,7 @@
 module
 
 public import Def.RingTheory.FractionalIdeal.PrimeTo.Part2
-public import Theorem.Int.FractionalIdeal.PrimeTo
+public import Lemma.Int.FractionalIdeal.PrimeTo
 open scoped nonZeroDivisors
 
 public section

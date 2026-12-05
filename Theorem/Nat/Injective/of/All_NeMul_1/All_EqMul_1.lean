@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionInjectivityHelpers
-public import Theorem.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
+public import Lemma.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
 public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.UnluckyCase
 
@@ -137,7 +137,7 @@ private theorem alternating_word_trivial_in_coxeter
     alternating_word_prod_eq_pow (f := gen) (s := s) (t := t) (m := m) (word := word)
       hlen hm halt h0 h1 rfl rfl
   rw [hgen_prod] at hw
-  have hcox := alternating_word_maps_to_one gen hgen_inv hgen_ne s t m hw
+  have hcox := List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt.alternating_word_maps_to_one gen hgen_inv hgen_ne s t m hw
   have hsimp_prod :=
     alternating_word_prod_eq_pow (f := M.simple) (s := s) (t := t) (m := m) (word := word)
       hlen hm halt h0 h1 rfl rfl

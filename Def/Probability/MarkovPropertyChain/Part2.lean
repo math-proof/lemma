@@ -5,7 +5,7 @@ public import Instance.v1.Atlas.Probability.code.MarkovPropertyChain
 open MeasureTheory ProbabilityTheory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/MarkovPropertyChain.lean -/
 /-

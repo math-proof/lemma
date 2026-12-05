@@ -15,7 +15,6 @@ namespace Polynomial
 /--
 [ksMaxRealRoot_sub_lt_of_coeff_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksMaxRealRoot_sub_lt_of_coeff_sub_lt
   {f g : Polynomial ℂ} (hfmonic : f.Monic) (hgmonic : g.Monic)
   (hfrooted : f.IsRealRooted) (hdegree : 0 < f.natDegree)
@@ -56,7 +55,6 @@ namespace Polynomial
 /--
 [ksAbs_maxRealRoot_sub_lt_of_coeff_sub_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksAbs_maxRealRoot_sub_lt_of_coeff_sub_lt
   {f g : Polynomial ℂ} (hfmonic : f.Monic) (hgmonic : g.Monic)
   (hfrooted : f.IsRealRooted) (hgrooted : g.IsRealRooted)
@@ -85,7 +83,6 @@ namespace Polynomial
 /--
 [ksExists_rootRadius_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksExists_rootRadius_lt {n : ℕ} (hn : 0 < n) {B ε : ℝ} (hε : 0 < ε) :
   ∃ ρ > 0, ((n + 1 : ℝ) * ρ) ^ (n : ℝ)⁻¹ * B < ε := by
   let F : ℝ → ℝ := fun ρ ↦ ((n + 1 : ℝ) * ρ) ^ (n : ℝ)⁻¹ * B
@@ -112,7 +109,6 @@ namespace Polynomial
 /--
 [ksContinuous_maxRealRoot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksContinuous_maxRealRoot
   {P : ℝ → Polynomial ℂ} {n : ℕ} (hn : 0 < n)
   (hmonic : ∀ t, (P t).Monic) (hrooted : ∀ t, (P t).IsRealRooted)
@@ -164,7 +160,6 @@ namespace Polynomial
 /--
 [ksAffine_isMonicOfDegree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksAffine_isMonicOfDegree {p q : Polynomial ℂ} {n : ℕ}
   (hp : p.IsMonicOfDegree n) (hq : q.IsMonicOfDegree n) (t : ℝ) :
   ((1 - (t : ℂ)) • p + (t : ℂ) • q).IsMonicOfDegree n := by
@@ -191,7 +186,6 @@ namespace Polynomial
 /--
 [ksAffine_cauchyBound_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksAffine_cauchyBound_le {p q : Polynomial ℂ} {n : ℕ}
   (hp : p.IsMonicOfDegree n) (hq : q.IsMonicOfDegree n) {t : ℝ}
   (ht : t ∈ Set.Icc (0 : ℝ) 1) :
@@ -241,7 +235,6 @@ namespace Polynomial
 /--
 [ksAffine_roots_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksAffine_roots_bound {p q : Polynomial ℂ} {n : ℕ}
   (hp : p.IsMonicOfDegree n) (hq : q.IsMonicOfDegree n) {t : ℝ}
   (ht : t ∈ Set.Icc (0 : ℝ) 1) {z : ℂ}
@@ -268,7 +261,6 @@ namespace Polynomial
 /--
 [ksMaxRealRoot_lt_of_segment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksMaxRealRoot_lt_of_segment
   {p q : Polynomial ℂ} {n : ℕ} (hn : 0 < n)
   (hp : p.IsMonicOfDegree n) (hq : q.IsMonicOfDegree n)
@@ -352,7 +344,6 @@ namespace Polynomial
 /--
 [eval_re_nonpos_of_upperInterlacing](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem eval_re_nonpos_of_upperInterlacing
   {p : Polynomial ℂ}
   {a x : ℝ}
@@ -390,7 +381,6 @@ namespace Polynomial
 /--
 [ksEval_re_weightedSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem ksEval_re_weightedSum {ι : Type*} [Fintype ι]
   (w : ι → ℝ) (P : ι → Polynomial ℂ) (x : ℝ) :
   ((∑ i, (w i : ℂ) • P i).eval (x : ℂ)).re =
@@ -409,7 +399,6 @@ namespace Polynomial
 /--
 [exists_maxRealRoot_le_weightedSum_of_commonUpperInterlacing](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem exists_maxRealRoot_le_weightedSum_of_commonUpperInterlacing
   [Fintype ι] [Nonempty ι]
   {w : ι → ℝ}
@@ -488,7 +477,6 @@ namespace Polynomial
 /--
 [exists_maxRealRoot_le_weightedSum_of_segment_realRooted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Algebra/Polynomial/Interlacing.lean)
 -/
-@[path]
 public theorem exists_maxRealRoot_le_weightedSum_of_segment_realRooted
   [Fintype ι]
   {w : ι → ℝ}

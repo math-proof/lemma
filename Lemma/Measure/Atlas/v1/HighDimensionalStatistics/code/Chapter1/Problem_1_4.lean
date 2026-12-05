@@ -1,19 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Problem_1_4
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Problem_1_4
 open MeasureTheory Real ProbabilityTheory Problem_1_4
 
-
-namespace Problem_1_4
 
 /--
 [integral_exp_sub_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_4.lean)
 -/
 @[path]
-lemma integral_exp_sub_one_sub
+private lemma integral_exp_sub_one_sub_aux
   [MeasurableSpace Ω]
-  {μ : Measure Ω}
-  [IsProbabilityMeasure μ]
+  {μ : Measure Ω} [IsProbabilityMeasure μ]
   {f : Ω → ℝ}
 -- given
   (hf : Integrable f μ)
@@ -22,31 +20,22 @@ lemma integral_exp_sub_one_sub
 -- imply
   ∫ ω, (Real.exp (f ω) - 1 - f ω) ∂μ = ∫ ω, Real.exp (f ω) ∂μ - 1 := by
 -- proof
-  calc ∫ ω, (Real.exp (f ω) - 1 - f ω) ∂μ
-    = ∫ ω, ((fun ω => Real.exp (f ω) - 1) ω - f ω) ∂μ := by ring_nf
+  calc
+    _ = ∫ ω, ((fun ω => Real.exp (f ω) - 1) ω - f ω) ∂μ := by ring_nf
     _ = ∫ ω, (fun ω => Real.exp (f ω) - 1) ω ∂μ - ∫ ω, f ω ∂μ :=
       integral_sub (hef.sub (integrable_const 1)) hf
-    _ = _ := by
-      rw [hmean, sub_zero]
-      show ∫ ω, (Real.exp (f ω) - 1) ∂μ = _
-      calc ∫ ω, (Real.exp (f ω) - 1) ∂μ
-        = ∫ ω, ((fun ω => Real.exp (f ω)) ω - (fun _ => (1:ℝ)) ω) ∂μ := by ring_nf
-        _ = _ := by
-          rw [integral_sub hef (integrable_const 1)]
-          simp [integral_const]
-
-end Problem_1_4
-
-namespace Problem_1_4
+    _ = ∫ ω, (Real.exp (f ω) - 1) ∂μ - 0 := by rw [hmean]
+    _ = ∫ ω, Real.exp (f ω) ∂μ - 1 := by
+      rw [integral_sub hef (integrable_const 1)]
+      simp [integral_const]
 
 /--
 [subgaussian_zero_ae](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_4.lean)
 -/
 @[path]
-lemma subgaussian_zero_ae
+private lemma main
   [MeasurableSpace Ω]
-  {μ : Measure Ω}
-  [IsProbabilityMeasure μ]
+  {μ : Measure Ω} [IsProbabilityMeasure μ]
   {X : Ω → ℝ}
 -- given
   (hSG : IsSubGaussian X 0 μ) :
@@ -62,7 +51,7 @@ lemma subgaussian_zero_ae
     intro ω; linarith [add_one_le_exp (X ω)]
   have hg_int : Integrable (fun ω => Real.exp (X ω) - 1 - X ω) μ :=
     (hexp_int1.sub (integrable_const 1)).sub hint
-  have hg_integral := integral_exp_sub_one_sub hint hexp_int1 hmean
+  have hg_integral := integral_exp_sub_one_sub_aux hint hexp_int1 hmean
   have h_le : ∫ ω, Real.exp (X ω) ∂μ ≤ 1 := by
     have := hmgf1 1; simp only [one_mul] at this; exact this
   have h_ge : 1 ≤ ∫ ω, Real.exp (X ω) ∂μ := by
@@ -79,7 +68,6 @@ lemma subgaussian_zero_ae
     by_contra hne
     exact absurd this (ne_of_gt (by linarith [add_one_lt_exp hne]))
 
-end Problem_1_4
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

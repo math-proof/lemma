@@ -143,7 +143,7 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
     let μ : Measure ℕ := wimanTiltedMeasure f x
     let _ : IsProbabilityMeasure μ := by
       dsimp [μ]
-      exact isProbabilityMeasure_wimanTiltedMeasure (f := f) (x := x) hf hne
+      exact _root_.Complex.Wiman.CoefficientExponentialFamily.isProbabilityMeasure_wimanTiltedMeasure (f := f) (x := x) hf hne
     obtain ⟨n₀, hn₀⟩ := hne
     have htermPos : 0 < wimanTerm f (Real.exp x) n₀ := by
       rw [wimanTerm, abs_of_pos (Real.exp_pos x)]
@@ -160,7 +160,7 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
     have hLp : MemLp (fun n : ℕ => (n : ℝ)) 2 μ := by
       have h := ProbabilityTheory.memLp_tilted_mul
         (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f)
-        (t := x) (mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf) 2
+        (t := x) (_root_.Complex.Wiman.CoefficientExponentialFamily.mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf) 2
       norm_num at h ⊢
       simpa only [μ, wimanTiltedMeasure] using h
     have hatom : ∀ n : ℕ, μ.real {n} ≤ p := by
@@ -170,7 +170,7 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
         0 ≤ wimanTerm f (Real.exp x) n / wimanMajorant f (Real.exp x) :=
         div_nonneg htermNonneg hmajorantPos.le
       change ENNReal.toReal (wimanTiltedMeasure f x {n}) ≤ p
-      rw [wimanTiltedMeasure_singleton (f := f) (x := x) (n := n) hf,
+      rw [_root_.Complex.Wiman.CoefficientExponentialFamily.wimanTiltedMeasure_singleton (f := f) (x := x) (n := n) hf,
         ENNReal.toReal_ofReal hratioNonneg]
       dsimp [p]
       exact (div_le_div_iff_of_pos_right hmajorantPos).2

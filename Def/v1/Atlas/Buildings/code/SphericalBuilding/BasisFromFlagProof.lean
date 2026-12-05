@@ -122,7 +122,9 @@ noncomputable def basisFromFlagHyp (k : Type*) [Field k] (n : ℕ) :
       have key := strictMono_nat_id
         (fun i => Module.finrank k (ext i))
         (fun a b hab => Submodule.finrank_lt_finrank_of_lt (hext hab))
-        (by show Module.finrank k (ext ⟨0, _⟩) = 0; simp [ext])
+        (by show Module.finrank k (ext ⟨0, _⟩) = 0
+            rw [show ext ⟨0, _⟩ = ⊥ from by simp [ext]]
+            exact finrank_bot k (Vec k n))
         (by show Module.finrank k (ext ⟨n, _⟩) = n
             rw [hext_last, finrank_top, Module.finrank_fin_fun])
       exact key ⟨j, hj⟩

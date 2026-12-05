@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.BraidRelationProof.Assembly.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.BraidRelationProof.Assembly.Part2
 open Finset BigOperators Real CoxeterGroup
 
 
-namespace Definitions
-end Definitions
 /--
 [rotation_power_e_s](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma rotation_power_e_s_eq
+private lemma rotation_power_e_s_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -27,7 +25,7 @@ private lemma rotation_power_e_s_eq
 [rotation_power_e_t](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma rotation_power_e_t_eq
+private lemma rotation_power_e_t_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -44,7 +42,7 @@ private lemma rotation_power_e_t_eq
 [formVal_sq_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma formVal_sq_lt_one_eq
+private lemma formVal_sq_lt_one_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -61,7 +59,7 @@ private lemma formVal_sq_lt_one_eq
 [one_sub_formVal_sq_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma one_sub_formVal_sq_ne_zero_eq
+private lemma one_sub_formVal_sq_ne_zero_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -78,7 +76,7 @@ private lemma one_sub_formVal_sq_ne_zero_eq
 [decomp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma decomp_eq_eq
+private lemma decomp_eq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -93,7 +91,7 @@ private lemma decomp_eq_eq
 [decomp_ortho_s](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma decomp_ortho_s_eq
+private lemma decomp_ortho_s_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -111,7 +109,7 @@ private lemma decomp_ortho_s_eq
 [decomp_ortho_t](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma decomp_ortho_t_eq
+private lemma decomp_ortho_t_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -129,7 +127,7 @@ private lemma decomp_ortho_t_eq
 [braid_power_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/Assembly.lean)
 -/
 @[path]
-private lemma braid_power_ne_eq
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -145,3 +143,4 @@ private lemma braid_power_ne_eq
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-06

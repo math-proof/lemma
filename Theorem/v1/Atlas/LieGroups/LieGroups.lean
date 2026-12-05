@@ -49,7 +49,7 @@ public import Theorem.Int.Eq.of.All_Eq
 public import Theorem.Complex.ConvolutionOp.eq.Integral_MulConvolutionKernel
 public import Theorem.Int.GetLift_ToEndSubMulS.eq.Zero.of.All_EqGetLiftSMul
 public import Theorem.Int.IsDirectSummand
-public import Theorem.Nat.basisHC.eq.SMul
+public import Lemma.Nat.basisHC.eq.SMul
 public import Lemma.Matrix.LinearIndependent.of.LpSingle
 public import Theorem.Complex.Nonempty_Realization
 public import Theorem.LinearMap.BijectiveNegIntertwiningLinearMap.of.All_Ne_0

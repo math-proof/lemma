@@ -9,7 +9,7 @@ public import Mathlib.Tactic.Linarith
 open Finset BigOperators
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Talagrand.lean -/
 /-

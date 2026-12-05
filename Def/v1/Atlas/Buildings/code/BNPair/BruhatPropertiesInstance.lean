@@ -2,9 +2,9 @@ module
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellCoverProof
 public import Theorem.Nat.In_BruhatCell1.of.In_B
 public import Theorem.Nat.In_BruhatCell.of.In_BruhatCell
-public import Theorem.Nat.Simple.ne.One
+public import Lemma.Nat.Simple.ne.One
 public import Theorem.Set.SetMul_SetMul
-public import Theorem.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
+public import Lemma.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
 public import Theorem.Nat.B.le.Closure_BruhatCell
 public import Lemma.Set.All_In_StandardParabolic
 public import Theorem.Nat.NonemptyBruhatCell
@@ -12,7 +12,7 @@ public import Theorem.v1.Atlas.Buildings.code.BNPair.CellInvProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellDisjointProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulParabolicProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulFiniteProof.Part2
-public import Theorem.Real.EqSigma.of.Ne
+public import Lemma.Real.EqSigma.of.Ne
 public import Theorem.v1.Atlas.Buildings.code.BNPair.SubgroupOverBProof
 public import Def.v1.Atlas.Buildings.code.BNPair.NormalizerParabolicProof
 public import Theorem.v1.Atlas.Buildings.code.BNPair.ConjugatorProof

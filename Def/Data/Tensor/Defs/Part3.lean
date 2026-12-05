@@ -6,7 +6,7 @@ public import Structure.Data.Tensor.Defs
 public import Def.Data.Vector.Basic
 public import Lemma.Bool.UFn.of.Eq
 public import Theorem.Nat.MulMul.eq.Mul_Mul
-public import Theorem.Nat.Lt_Sub.of.LtAdd
+public import Lemma.Nat.Lt_Sub.of.LtAdd
 public import Lemma.Nat.LtMod.of.Gt_0
 public import Lemma.Nat.Gt_0.of.Ne_0
 public import Lemma.Nat.Lt.of.Prod.eq.IteGt.Ne

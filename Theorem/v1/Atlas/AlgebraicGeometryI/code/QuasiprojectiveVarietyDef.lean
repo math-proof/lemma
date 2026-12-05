@@ -10,6 +10,6 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.AlgebraicGeometryI.code.ProjectiveDefinitions
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveDefinitions
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveDefinitions
 
 public section

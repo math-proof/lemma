@@ -6,7 +6,7 @@ Author: @toskua, Avocado
 module
 
 public import Def.NumberTheory.NumberField.Completion.FinitePlacesOverTensorProduct
-public import Theorem.Nat.NumberField.Completion.FinitePlacesOverTensorProduct
+public import Lemma.Nat.NumberField.Completion.FinitePlacesOverTensorProduct
 open IsDedekindDomain
 open IsDedekindDomain.HeightOneSpectrum
 open scoped NumberField
@@ -43,6 +43,6 @@ example (w : v.placesOver L) :
     (Pi.evalAlgHom (v.adicCompletion K) (fun w : v.placesOver L => w.val.adicCompletion L) w).comp
         (completionTensorProductMap (K := K) (L := L) v) =
       completionTensorProductComponent v w :=
-  completionTensorProductMap_pi_eval v w
+  Nat.NumberField.Completion.FinitePlacesOverTensorProduct (v := v) w
 
 end

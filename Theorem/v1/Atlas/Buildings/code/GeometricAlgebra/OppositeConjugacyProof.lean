@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.OppositeConjugacyInstance.Part2
-public import Theorem.Submodule.EqSwapComplement.of.In.IsCompl.IsCompl
+public import Lemma.Submodule.EqSwapComplement.of.In.IsCompl.IsCompl
 
 
 public section

@@ -1,17 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.FractionalIdeal.PrimeTo.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.FractionalIdeal.PrimeTo.Part2
 open scoped nonZeroDivisors
 open FractionalIdeal
 
-
-namespace FractionalIdeal
 
 /--
 [IsPrimeTo.mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma IsPrimeTo.mul
+private lemma main
   [CommRing A] [IsDomain A]
   {I K : FractionalIdeal A⁰ (FractionRing A)}
   {J : Ideal A}
@@ -24,15 +22,11 @@ lemma IsPrimeTo.mul
   intro p _ hp
   rw [FractionalIdeal.extended_mul, hI p hp, hK p hp, one_mul]
 
-end FractionalIdeal
-
-namespace FractionalIdeal
-
 /--
 [IsPrimeTo.inv_unit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma IsPrimeTo.inv_unit
+private lemma IsPrimeTo_inv_unit_aux
   [CommRing A] [IsDomain A]
   {u : (FractionalIdeal A⁰ (FractionRing A))ˣ}
   {J : Ideal A}
@@ -49,15 +43,11 @@ lemma IsPrimeTo.inv_unit
     simp [FractionalIdeal.extended_one]
   rwa [Units.val_mul, FractionalIdeal.extended_mul, hu p hp, one_mul] at h1
 
-end FractionalIdeal
-
-namespace FractionalIdeal
-
 /--
 [mem_unitsPrimeTo_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma mem_unitsPrimeTo_iff
+private lemma mem_unitsPrimeTo_iff_aux
   [CommRing A] [IsDomain A]
   {J : Ideal A}
   {u : (FractionalIdeal A⁰ (FractionRing A))ˣ} :
@@ -67,15 +57,11 @@ lemma mem_unitsPrimeTo_iff
 -- proof
   Iff.rfl
 
-end FractionalIdeal
-
-namespace FractionalIdeal
-
 /--
 [IsPrimeTo.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma IsPrimeTo.mono
+private lemma IsPrimeTo_mono_aux
   [CommRing A] [IsDomain A]
   {I : FractionalIdeal A⁰ (FractionRing A)}
   {J K : Ideal A}
@@ -88,15 +74,11 @@ lemma IsPrimeTo.mono
   intro p _ hp
   exact hI p (hJK.trans hp)
 
-end FractionalIdeal
-
-namespace FractionalIdeal
-
 /--
 [unitsPrimeTo_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma unitsPrimeTo_mono
+private lemma unitsPrimeTo_mono_aux
   [CommRing A] [IsDomain A]
   {J K : Ideal A}
 -- given
@@ -105,34 +87,28 @@ lemma unitsPrimeTo_mono
   unitsPrimeTo J ≤ unitsPrimeTo K := by
 -- proof
   intro u hu
-  exact hu.mono hJK
-
-end FractionalIdeal
-
-namespace FractionalIdeal
+  exact IsPrimeTo_mono_aux hu hJK
 
 /--
 [unitsPrimeTo_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-lemma unitsPrimeTo_top
+private lemma unitsPrimeTo_top_aux
   [CommRing A] [IsDomain A] :
 -- imply
   unitsPrimeTo (⊤ : Ideal A) = ⊤ := by
 -- proof
   rw [eq_top_iff]
   intro u _
-  rw [mem_unitsPrimeTo_iff]
+  rw [mem_unitsPrimeTo_iff_aux]
   intro p hpPrime hp
   exact (hpPrime.ne_top (top_unique hp)).elim
-
-end FractionalIdeal
 
 /--
 [nonZeroDivisors_le_comap_algebraMap_atPrime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-private lemma nonZeroDivisors_le_comap_algebraMap_atPrime_eq
+private lemma nonZeroDivisors_le_comap_algebraMap_atPrime_eq_aux
   [CommRing A] [IsDomain A]
   {p : Ideal A} [p.IsPrime] :
 -- imply
@@ -145,7 +121,7 @@ private lemma nonZeroDivisors_le_comap_algebraMap_atPrime_eq
 [isPrimeTo_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/FractionalIdeal/PrimeTo.lean)
 -/
 @[path]
-private lemma isPrimeTo_one_eq
+private lemma isPrimeTo_one_eq_aux
   [CommRing A] [IsDomain A]
   {J : Ideal A} :
 -- imply

@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.RayClass.InducedCharacter.Part3
-public import Theorem.Nat.NumberField.RayClass.InducedCharacter
+public import Lemma.Nat.NumberField.RayClass.InducedCharacter
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/InducedCharacter.lean -/

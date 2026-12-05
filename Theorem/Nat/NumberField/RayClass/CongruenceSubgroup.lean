@@ -16,7 +16,6 @@ namespace NumberField.Modulus.CongruenceSubgroup
 /--
 [mem_image_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceSubgroup.lean)
 -/
-@[path]
 lemma mem_image_iff
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -34,7 +33,6 @@ namespace NumberField.Modulus.CongruenceSubgroup
 /--
 [image_comap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceSubgroup.lean)
 -/
-@[path]
 lemma image_comap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -53,7 +51,6 @@ namespace NumberField.Modulus.CongruenceSubgroup
 /--
 [toAmbientSubgroup_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceSubgroup.lean)
 -/
-@[path]
 lemma toAmbientSubgroup_le
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -72,7 +69,6 @@ namespace NumberField.Modulus.CongruenceSubgroup
 /--
 [smallest_image](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceSubgroup.lean)
 -/
-@[path]
 lemma smallest_image
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -91,7 +87,6 @@ namespace NumberField.Modulus.CongruenceSubgroup
 /--
 [largest_image](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/CongruenceSubgroup.lean)
 -/
-@[path]
 lemma largest_image
   [Field K] [NumberField K]
   {m : Modulus K} :

@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Ge.of.Ge.Ge
-public import Theorem.Nat.Ge.of.Gt
+public import Lemma.Nat.Ge.of.Ge.Ge
+public import Lemma.Nat.Ge.of.Gt
 open Nat
 public section
 

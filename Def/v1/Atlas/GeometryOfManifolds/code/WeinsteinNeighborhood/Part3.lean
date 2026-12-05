@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifolds.Part3

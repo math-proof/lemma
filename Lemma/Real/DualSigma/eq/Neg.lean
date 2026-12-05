@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsCone.Part3
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.TitsCone.Part3
 open Finset BigOperators CoxeterGroup TitsCone
 
-
-namespace TitsCone
 
 /--
 [dualSigma_on_s](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma dualSigma_on_s
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -22,15 +20,11 @@ private lemma dualSigma_on_s
   simp only [dualSigma, formVal_diag]
   ring
 
-end TitsCone
-
-namespace CoxeterGroup
-
 /--
 [bilinForm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma bilinForm_zero
+private lemma bilinForm_zero_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B} :
@@ -39,15 +33,11 @@ private lemma bilinForm_zero
 -- proof
   simp [bilinForm]
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [IsAffineCoxeterForm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma IsAffineCoxeterForm
+private lemma IsAffineCoxeterForm_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B} :
@@ -66,19 +56,16 @@ private lemma IsAffineCoxeterForm
     refine ⟨hI, hPSD, ?_⟩
     rintro ⟨_, hPD⟩
     exact hv (hPD v hfv)
-end CoxeterGroup
-section PerronFrobenius
-
 
 /--
 [perronFrobenius_kernel_dim_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma perronFrobenius_kernel_dim_one
+private lemma perronFrobenius_kernel_dim_one_aux
   [DecidableEq B]
   [Fintype B]
   [Nonempty B]
-  {f : B → B → ℝ} [hPF : PerronFrobeniusProperty f]
+  {f : B → B → ℝ} [PerronFrobeniusProperty f]
 -- given
   (hIndecomp : CoxeterGroup.FormIndecomposable f)
   (hPSD : ∀ v : B → ℝ, ∑ s, ∑ t, v s * f s t * v t ≥ 0)
@@ -87,17 +74,17 @@ private lemma perronFrobenius_kernel_dim_one
 -- imply
   ∃ v : B → ℝ, (∀ s, v s > 0) ∧ (∀ w : B → ℝ, (∑ s, ∑ t, w s * f s t * w t = 0) → ∃ c : ℝ, w = fun b => c * v b) :=
 -- proof
-  hPF.kernel_span hIndecomp hPSD hNotPD hOffDiag
+  (inferInstance : PerronFrobeniusProperty f).kernel_span hIndecomp hPSD hNotPD hOffDiag
 
 /--
 [perronFrobenius_submatrix_pos_def](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma perronFrobenius_submatrix_pos_def
+private lemma perronFrobenius_submatrix_pos_def_aux
   [DecidableEq B]
   [Fintype B]
   [Nonempty B]
-  {f : B → B → ℝ} [hPF : PerronFrobeniusProperty f]
+  {f : B → B → ℝ} [PerronFrobeniusProperty f]
   {b₀ : B}
 -- given
   (hIndecomp : CoxeterGroup.FormIndecomposable f)
@@ -118,7 +105,7 @@ private lemma perronFrobenius_submatrix_pos_def
     obtain ⟨v₀, hv₀_ne, hv₀_le⟩ := hPD
     have hNotPD : ∃ v : B → ℝ, v ≠ 0 ∧ ∑ s, ∑ t, v s * f s t * v t = 0 :=
       ⟨v₀, hv₀_ne, le_antisymm hv₀_le (hPSD v₀)⟩
-    obtain ⟨v, hv_pos, hv_span⟩ := hPF.kernel_span hIndecomp hPSD hNotPD hOffDiag
+    obtain ⟨v, hv_pos, hv_span⟩ := (inferInstance : PerronFrobeniusProperty f).kernel_span hIndecomp hPSD hNotPD hOffDiag
     obtain ⟨c, hc⟩ := hv_span w hw_zero
     have hcv : w b₀ = c * v b₀ := congr_fun hc b₀
     rw [hw] at hcv
@@ -129,31 +116,27 @@ private lemma perronFrobenius_submatrix_pos_def
     have : w = 0 := by
       ext b; have := congr_fun hc b; simp [this, hc_zero]
     exact hne this
-end PerronFrobenius
-section Spherical
 
 /--
 [spherical_implies_finite_group](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma spherical_implies_finite_group
+private lemma spherical_implies_finite_group_aux
   [DecidableEq B]
   [Fintype B]
-  {M : CoxeterMatrix B} [hSF : SphericalFiniteProperty M]
+  {M : CoxeterMatrix B} [SphericalFiniteProperty M]
 -- given
   (h : ∀ v : B → ℝ, v ≠ 0 → CoxeterGroup.bilinForm M v v > 0) :
 -- imply
   Finite M.Group :=
 -- proof
-  hSF.finite_of_pos_def h
-end Spherical
-section AffineProper
+  (inferInstance : SphericalFiniteProperty M).finite_of_pos_def h
 
 /--
 [extendByZero_outside](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma extendByZero_outside
+private lemma extendByZero_outside_aux
   [DecidableEq B]
   [Fintype B]
   [Nonempty B]
@@ -171,7 +154,7 @@ private lemma extendByZero_outside
 [extendByZero_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma extendByZero_ne_zero
+private lemma extendByZero_ne_zero_aux
   [DecidableEq B]
   [Fintype B]
   [Nonempty B]
@@ -193,7 +176,7 @@ private lemma extendByZero_ne_zero
 [sum_restrict_of_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma sum_restrict_of_vanish
+private lemma sum_restrict_of_vanish_aux
   [DecidableEq B]
   [Fintype B]
   [Nonempty B]
@@ -206,18 +189,14 @@ private lemma sum_restrict_of_vanish
 -- proof
   rw [Finset.sum_coe_sort]
   symm
-  apply Finset.sum_subset (Finset.subset_univ I)
+  apply Finset.sum_subset I.subset_univ
   intro x _ hxI; exact hf x hxI
-
-end AffineProper
-
-namespace GeomRealization
 
 /--
 [titsFundamentalClosure_subset_titsCone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma titsFundamentalClosure_subset_titsCone_eq
+private lemma titsFundamentalClosure_subset_titsCone_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B} :
@@ -230,7 +209,7 @@ private lemma titsFundamentalClosure_subset_titsCone_eq
 [dualSigma_involutive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsCone.lean)
 -/
 @[path]
-private lemma dualSigma_involutive_eq
+private lemma dualSigma_involutive_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}

@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Background_Holder_Schatten
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Background_Holder_Schatten
 open Matrix Real Finset
 
 
 /--
 [matrix_sum_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma matrix_sum_apply
-  {d T : ℕ}
+private lemma matrix_sum_apply
   [Fintype ι]
+  {d T : ℕ}
   {f : ι → Matrix (Fin d) (Fin T) ℝ}
   {i : Fin d}
   {j : Fin T} :
@@ -23,25 +22,23 @@ lemma matrix_sum_apply
 /--
 [frobeniusInnerProduct_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma frobeniusInnerProduct_sum
-  {d T : ℕ}
+private lemma frobeniusInnerProduct_sum
   [Fintype ι]
+  {d T : ℕ}
   {f : ι → Matrix (Fin d) (Fin T) ℝ}
   {B : Matrix (Fin d) (Fin T) ℝ} :
 -- imply
   frobeniusInnerProduct (∑ k, f k) B = ∑ k, frobeniusInnerProduct (f k) B := by
 -- proof
   simp only [frobeniusInnerProduct, matrix_sum_apply, Finset.sum_mul]
-  simp_rw [show ∀ (a : Fin d), ∑ (b : Fin T), ∑ (c : ι), f c a b * B a b =
+  simp_rw [show ∀ a : Fin d, ∑ (b : Fin T), ∑ (c : ι), f c a b * B a b =
     ∑ (c : ι), ∑ (b : Fin T), f c a b * B a b from fun _ => Finset.sum_comm]
   exact Finset.sum_comm
 
 /--
 [frobeniusInnerProduct_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma frobeniusInnerProduct_smul
+private lemma frobeniusInnerProduct_smul
   {d T : ℕ}
   {c : ℝ}
   {A B : Matrix (Fin d) (Fin T) ℝ} :
@@ -58,8 +55,7 @@ lemma frobeniusInnerProduct_smul
 /--
 [frobeniusInnerProduct_vecMulVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma frobeniusInnerProduct_vecMulVec
+private lemma frobeniusInnerProduct_vecMulVec
   {d T : ℕ}
   {u : Fin d → ℝ}
   {v : Fin T → ℝ}
@@ -75,8 +71,7 @@ lemma frobeniusInnerProduct_vecMulVec
 /--
 [dotProduct_mulVec_le_opNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma dotProduct_mulVec_le_opNorm
+private lemma dotProduct_mulVec_le_opNorm
   {d T : ℕ}
   {u : Fin d → ℝ}
   {v : Fin T → ℝ}
@@ -94,8 +89,8 @@ lemma dotProduct_mulVec_le_opNorm
     simp [inner, dotProduct, toEuclideanLin, toLpLin, mulVec, u_euc, v_euc]
     congr 1; ext i; ring
   rw [h1]
-  calc @inner ℝ _ _ u_euc (toEuclideanLin B v_euc)
-    ≤ ‖u_euc‖ * ‖toEuclideanLin B v_euc‖ := real_inner_le_norm u_euc _
+  calc
+    _ ≤ ‖u_euc‖ * ‖toEuclideanLin B v_euc‖ := real_inner_le_norm u_euc _
     _ = ‖u_euc‖ * ‖(toEuclideanLin B).toContinuousLinearMap v_euc‖ := by
       simp [LinearMap.toContinuousLinearMap]
     _ ≤ ‖u_euc‖ * (‖(toEuclideanLin B).toContinuousLinearMap‖ * ‖v_euc‖) := by
@@ -105,9 +100,14 @@ lemma dotProduct_mulVec_le_opNorm
 /--
 [extendedσval_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma extendedσval_nonneg {d T : ℕ} (S : SVD d T) (j : Fin (min d T)) :
+private lemma extendedσval_nonneg
+  {d T : ℕ}
+-- given
+  (S : SVD d T)
+  (j : Fin (min d T)) :
+-- imply
   0 ≤ extendedσval S j := by
+-- proof
   simp only [extendedσval]; split_ifs with h
   · exact S.σval_nonneg _
   · exact le_refl _
@@ -115,15 +115,14 @@ lemma extendedσval_nonneg {d T : ℕ} (S : SVD d T) (j : Fin (min d T)) :
 /--
 [sum_fin_of_zero_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma sum_fin_of_zero_tail
+private lemma sum_fin_of_zero_tail
   {r n : ℕ}
   {f : Fin n → ℝ}
 -- given
   (hr : r ≤ n)
   (hf : ∀ j : Fin n, r ≤ j.val → f j = 0) :
 -- imply
-  ∑ j : Fin n, f j = ∑ j : Fin r, f ⟨j.val, by omega⟩ := by
+  ∑ j : Fin n, f j = ∑ j : Fin r, f (j.castLE hr) := by
 -- proof
   classical
   have key : ∀ j : Fin n, f j = if j.val < r then f j else 0 := by
@@ -135,53 +134,67 @@ lemma sum_fin_of_zero_tail
     arg 2; ext j; rw [key j]
   rw [Finset.sum_ite, Finset.sum_const_zero, add_zero]
   symm
-  apply Finset.sum_nbij (fun (j : Fin r) => (⟨j.val, by omega⟩ : Fin n))
-  · intro j _; simp [j.isLt]
-  · intro a b _ _ h; exact Fin.ext (Fin.mk.inj h)
-  · intro b hb
+  apply Finset.sum_nbij (fun j => j.castLE hr)
+  ·
+    intro j _
+    simp
+  ·
+    intro a b _ _ h
+    exact Fin.ext (Fin.mk.inj h)
+  ·
+    intro b hb
     simp at hb
     exact ⟨⟨b.val, hb⟩, Finset.mem_univ _, Fin.ext rfl⟩
-  · intro a ha; rfl
+  ·
+    intro a ha
+    rfl
 
 /--
 [sum_extendedσval_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 over the original `Fin S.r` singular values.
 -/
-@[path]
-lemma sum_extendedσval_rpow {d T : ℕ} (S : SVD d T) (p : ℝ) (hp : 0 < p) :
-  ∑ j : Fin (min d T), (extendedσval S j) ^ p =
-  ∑ j : Fin S.r, (S.σval j) ^ p := by
-  rw [sum_fin_of_zero_tail S.hr]
-  · congr 1; ext j; simp [extendedσval, j.isLt]
-  · intro j hj
-    simp [extendedσval, show ¬(j.val < S.r) from by omega, hp.ne']
+private lemma sum_extendedσval_rpow
+  {d T : ℕ}
+  {p : ℝ}
+-- given
+  (S : SVD d T)
+  (hp : p > 0) :
+-- imply
+  ∑ j : Fin (min d T), extendedσval S j ^ p =
+  ∑ j : Fin S.r, S.σval j ^ p := by
+-- proof
+  rw [sum_fin_of_zero_tail S.hr (f := fun j => extendedσval S j ^ p)]
+  ·
+    congr 1; ext j; simp [extendedσval, j.isLt]
+  ·
+    intro j hj
+    simp [extendedσval, show ¬(j.val < S.r) by omega, hp.ne']
 
 /--
 [holderConjugate_of_div_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma holderConjugate_of_div_add
+private lemma holderConjugate_of_div_add
   {p q : ℝ}
 -- given
-  (hp : 1 ≤ p)
-  (hq : 1 ≤ q)
+  (hp : p ≥ 1)
+  (hq : q ≥ 1)
   (hpq : 1 / p + 1 / q = 1) :
 -- imply
   p.HolderConjugate q := by
 -- proof
   rw [Real.holderConjugate_iff]
   constructor
-  · by_contra h
+  ·
+    by_contra h
     push Not at h
     have hpe : p = 1 := le_antisymm h hp
-    subst hpe; simp at hpq; linarith
+    subst hpe; simp at hpq; linarith [hq]
   · rwa [one_div, one_div] at hpq
 
 /--
 [holder_schatten_nuclear_op](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
-lemma holder_schatten_nuclear_op
+private lemma holder_schatten_nuclear_op
   {d T : ℕ}
   {A B : Matrix (Fin d) (Fin T) ℝ}
   {S_A : SVD d T}
@@ -208,30 +221,30 @@ lemma holder_schatten_nuclear_op
 /--
 [extended](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
-@[path]
 private lemma extended_eq
   {d T : ℕ}
   {S : SVD d T}
   {j : Fin (min d T)} :
 -- imply
-  0 ≤ extendedσval S j := by
+  0 ≤ extendedσval S j :=
 -- proof
-  exact extendedσval_nonneg S j
+  extendedσval_nonneg S j
 
 /--
 [sum_extended](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Background_Holder_Schatten.lean)
 -/
 @[path]
-private lemma sum_extended_eq
+private lemma main
   {d T : ℕ}
   {S : SVD d T}
   {p : ℝ}
 -- given
-  (hp : 0 < p) :
+  (hp : p > 0) :
 -- imply
-  ∑ j : Fin (min d T), (extendedσval S j) ^ p = ∑ j : Fin S.r, (S.σval j) ^ p := by
+  ∑ j : Fin (min d T), extendedσval S j ^ p = ∑ j : Fin S.r, S.σval j ^ p :=
 -- proof
-  exact sum_extendedσval_rpow S p hp
+  sum_extendedσval_rpow (p := p) S hp
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

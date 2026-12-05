@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.AdaptedBasisProof
-public import Theorem.Submodule.Any_LtAndLtAndEqFinrankK_AddFinrankK1.of.LeAddFinrankK2_FinrankK.Lt
+public import Lemma.Submodule.Any_LtAndLtAndEqFinrankK_AddFinrankK1.of.LeAddFinrankK2_FinrankK.Lt
 
 
 public section

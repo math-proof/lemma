@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.Modulus.Part5
-public import Theorem.Nat.NumberField.RayClass.Modulus
+public import Lemma.Nat.NumberField.RayClass.Modulus
 public import Def.MathlibExtTest.NumberTheory.NumberField.RayClass.Modulus
 
 

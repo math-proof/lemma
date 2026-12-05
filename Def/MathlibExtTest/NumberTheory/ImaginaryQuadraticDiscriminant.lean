@@ -1,12 +1,12 @@
 module
 public import Def.NumberTheory.ImaginaryQuadraticDiscriminant.Part2
-public import Theorem.Nat.ImaginaryQuadraticDiscriminant
+public import Lemma.Nat.ImaginaryQuadraticDiscriminant
 public import Mathlib.Tactic.NormNum
 public import Theorem.MathlibExtTest.NumberTheory.ImaginaryQuadraticDiscriminant
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/ImaginaryQuadraticDiscriminant.lean -/
 /-! Tests for the canonical imaginary quadratic discriminant API. -/

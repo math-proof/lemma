@@ -41,7 +41,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliQuotient
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.Symp2TangentSpaces
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticCapacity
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticFibrations
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifoldMathlib
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticStandardBasis

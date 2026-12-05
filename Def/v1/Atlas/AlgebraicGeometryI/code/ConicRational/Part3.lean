@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRoch
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannRoch
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
 public import Def.v1.Atlas.AlgebraicGeometryI.code.PicardProjective.Part7
 public import Mathlib.RingTheory.Localization.Away.AdjoinRoot
 public import Mathlib.RingTheory.Localization.Defs

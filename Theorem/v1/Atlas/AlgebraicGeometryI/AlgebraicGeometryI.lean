@@ -154,7 +154,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec22GenericSmoothness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23AdaptedResolution
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DeltaFunctorDefs
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DerivedFunctors
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DerivedFunctors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec24RiemannRochSerre
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarieties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarietySpec
@@ -189,7 +189,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocalIntersectionM
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocallyFactorialDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LongExactCohomology
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LongExactSequence
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.MorphismDefinitions
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.MorphismDefinitions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.MorphismReconstruction
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.MultiplicityDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NakayamaApplications
@@ -202,11 +202,11 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalCurves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalTheorem
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardGroup
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PluckerGr24
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PowerSeriesUFD
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PrincipalDivisorDegree
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveDefinitions
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveDefinitions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersection
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionBound
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionNonempty
@@ -215,7 +215,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop22PicCaCl
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop24DegreePicard
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop30SmoothLocusDense
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop34BlowupProperties
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Proposition40DegreeMap
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Proposition40DegreeMap
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PullbackCanonical
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PullbackPresheafDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PushforwardExactAffine
@@ -238,7 +238,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RegularLocalRing
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ResidueMap
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ResidueSum
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ResidueSumZero
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannFormRR
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannFormRR
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannHurwitz
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannHurwitzApplications
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannHurwitzAssembly

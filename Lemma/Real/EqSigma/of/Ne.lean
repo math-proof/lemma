@@ -1,18 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterHomomorphism.Part2
-import Lemma.Nat.IsLiftable_SigmaLinearEquiv
-open CoxeterMatrix
-open Nat
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterHomomorphism.Part2
+open CoxeterMatrix Nat CoxeterGroup CoxeterSystem
 
-
-namespace CoxeterGroup
 
 /--
 [sigma_preserves_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
 -/
 @[path]
-private lemma sigma_preserves_coord
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -25,10 +21,6 @@ private lemma sigma_preserves_coord
 -- proof
   unfold sigma e
   simp [hts]
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [e_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -43,10 +35,6 @@ private lemma e_self
 -- proof
   unfold e
   exact Pi.single_eq_same s 1
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [sigma_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -63,14 +51,12 @@ private lemma sigma_injective
   s = t := by
 -- proof
   by_contra hst
-  have h1 : sigma M s (e s) s = -(e s s) := congr_fun (sigma_e_self M s) s
-  have h2 : sigma M t (e s) s = e s s := sigma_preserves_coord (M:=M) (t:=t) (s₀:=s) (v:=e s) (Ne.symm hst)
+  have h1 : sigma M s (e s) s = -e s s := congr_fun (sigma_e_self M s) s
+  have h2 : sigma M t (e s) s = e s s := main (M:=M) (t:=t) (s₀:=s) (v:=e s) (Ne.symm hst)
   have h3 : sigma M s (e s) s = sigma M t (e s) s := congr_fun (congr_fun h (e s)) s
   rw [h1, h2] at h3
   rw [e_self] at h3
   linarith
-end CoxeterGroup
-namespace CoxeterSystem
 
 /--
 [simple_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -93,13 +79,9 @@ private lemma simple_injective
   rw [hrep_s, hrep_t] at heq
   apply sigma_injective
   ext v u
-  have := congr_arg (fun (f : (B → ℝ) ≃ₗ[ℝ] (B → ℝ)) => f v u) heq
+  have := congr_arg (fun f : (B → ℝ) ≃ₗ[ℝ] (B → ℝ) => f v u) heq
   simp only [sigmaLinearEquiv_apply] at this
   exact this
-
-end CoxeterSystem
-
-namespace CoxeterSystem
 
 /--
 [coxRep_mul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -121,10 +103,6 @@ private lemma coxRep_mul_apply
     (coxeterRepresentation M cs w₁) ((coxeterRepresentation M cs w₂) v)
   rw [this]
   rfl
-
-end CoxeterSystem
-
-namespace CoxeterSystem
 
 /--
 [mem_of_simple_mem_closure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -155,7 +133,7 @@ private lemma mem_of_simple_mem_closure
       have hts : t ≠ s₀ := fun h => hns (h ▸ ht)
       change (ρ (cs.simple t)) v s₀ = v s₀
       rw [coxeterRepresentation_simple, sigmaLinearEquiv_apply]
-      exact sigma_preserves_coord hts
+      exact main hts
     | one =>
       intro v
       rw [map_one]
@@ -175,17 +153,13 @@ private lemma mem_of_simple_mem_closure
         _ = (ρ x) ((ρ x⁻¹) v) s₀ := (ihx ((ρ x⁻¹) v)).symm
         _ = v s₀ := by rw [hcomp]
   have repr_preserves := closure_preserves (cs.simple s₀) hs (e s₀)
-  have contra : (ρ (cs.simple s₀)) (e s₀) s₀ = -(e s₀ s₀) := by
+  have contra : (ρ (cs.simple s₀)) (e s₀) s₀ = -e s₀ s₀ := by
     change (ρ (cs.simple s₀)) (e s₀) s₀ = _
     rw [coxeterRepresentation_simple, sigmaLinearEquiv_apply]
     exact congr_fun (sigma_e_self M s₀) s₀
   rw [contra] at repr_preserves
   rw [e_self] at repr_preserves
   linarith
-
-end CoxeterSystem
-
-namespace CoxeterSystem
 
 /--
 [parabolicSubgroup_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/ParabolicInjective.lean)
@@ -213,8 +187,6 @@ private lemma parabolicSubgroup_injective
     intro hs
     exact mem_of_simple_mem_closure (S' := S₁) (s₀ := s)
       (h.symm ▸ Subgroup.subset_closure (Set.mem_image_of_mem cs.simple hs))
-
-end CoxeterSystem
 
 
 -- created on 2026-10-24

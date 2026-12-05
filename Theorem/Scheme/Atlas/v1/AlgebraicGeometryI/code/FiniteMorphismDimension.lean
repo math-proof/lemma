@@ -72,7 +72,7 @@ public theorem exists_lift_chain
   | succ n ih =>
     have hf' : ∀ i : Fin n, (f ∘ Fin.castSucc) i.castSucc < (f ∘ Fin.castSucc) i.succ :=
       fun i => hf i.castSucc
-    obtain ⟨g', hg'_comap, hg'_strict⟩ := ih (f ∘ Fin.castSucc) hf'
+    obtain ⟨g', hg'_comap, hg'_strict⟩ := ih (f := f ∘ Fin.castSucc) hf'
     have hle : (g' (Fin.last n)).asIdeal.comap (algebraMap B A) ≤
       (f (Fin.last (n + 1))).asIdeal := by
       have h := congr_arg PrimeSpectrum.asIdeal (hg'_comap (Fin.last n))
@@ -125,7 +125,7 @@ public theorem ringKrullDim_ge_of_injective_integral
   unfold ringKrullDim
   apply iSup_le
   intro chain_B
-  obtain ⟨g, _, hg_strict⟩ := exists_lift_chain hinj chain_B.length chain_B.toFun chain_B.step
+  obtain ⟨g, _, hg_strict⟩ := exists_lift_chain hinj (f := chain_B.toFun) chain_B.step
   exact le_iSup_of_le ⟨chain_B.length, g, hg_strict⟩ le_rfl
 
 end FiniteMorphismDimension

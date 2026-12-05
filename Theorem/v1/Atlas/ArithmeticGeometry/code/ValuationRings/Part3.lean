@@ -31,7 +31,7 @@ example (R : Type*) [CommRing R] (𝔭 : Ideal R) [𝔭.IsPrime] :
     R →+* Localization.AtPrime 𝔭 :=
   algebraMap R (Localization.AtPrime 𝔭)
 
-end LocalizationAtPrime
+end RegularLocalDVR
 
 section Definition1620
 

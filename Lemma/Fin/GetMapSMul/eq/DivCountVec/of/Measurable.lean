@@ -1,5 +1,5 @@
 module
-public import Theorem.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Fin.Pi_ToMeasure.of.EqSum
 public import Mathlib.MeasureTheory.Measure.Dirac.Def
 public import Mathlib.MeasureTheory.Measure.Map
 public import Mathlib.MeasureTheory.Measure.Module

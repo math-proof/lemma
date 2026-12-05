@@ -1,6 +1,8 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.FlagEquivalenceInstance
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Data.Fin.Fun
+public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.FlagEquivalenceInstance
 open GeometricAlgebra
 
 
@@ -85,7 +87,7 @@ private lemma flag_equiv_aux_eq
   [Module k V]
   [FiniteDimensional k V] :
 -- imply
-  ∀ (n : ℕ) (spaces₁ spaces₂ : Fin n → Submodule k V) (_ : StrictMono spaces₁) (_ : StrictMono spaces₂) (_ : ∀ i : Fin n, Module.finrank k (spaces₁ i) = Module.finrank k (spaces₂ i)), ∃ e : V ≃ₗ[k] V, ∀ i : Fin n, (spaces₁ i).map e.toLinearMap = spaces₂ i := by
+  ∀ (n : ℕ) (spaces₁ spaces₂ : Fin n → Submodule k V) (_ : StrictMono spaces₁) (_ : StrictMono spaces₂) (_ : ∀ i : Fin n, Module.finrank k spaces₁[i] = Module.finrank k spaces₂[i]), ∃ e : V ≃ₗ[k] V, ∀ i : Fin n, spaces₁[i].map e.toLinearMap = spaces₂[i] := by
 -- proof
   apply GeometricAlgebra.flag_equiv_aux
 
@@ -93,13 +95,8 @@ private lemma flag_equiv_aux_eq
 [flag_equiv_of_sameType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/FlagEquivalenceInstance.lean)
 -/
 @[path]
-private lemma flag_equiv_of_sameType_eq
+private lemma main
   [Field k]
-  [AddCommGroup V]
-  [Module k V]
-  {k : Type*}
-  [Field k]
-  {V : Type*}
   [AddCommGroup V]
   [Module k V]
   [FiniteDimensional k V] :
@@ -110,3 +107,4 @@ private lemma flag_equiv_of_sameType_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

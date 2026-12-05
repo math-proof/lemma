@@ -29,7 +29,15 @@ def unitsPrimeTo (J : Ideal A) :
     Subgroup (FractionalIdeal A⁰ (FractionRing A))ˣ where
   carrier := {u | (u : FractionalIdeal A⁰ (FractionRing A)).IsPrimeTo J}
   one_mem' := isPrimeTo_one J
-  mul_mem' := fun ha hb => ha.mul hb
-  inv_mem' := fun hu => hu.inv_unit
+  mul_mem' := fun ha hb => by
+    intro p _ hp
+    rw [Units.val_mul, FractionalIdeal.extended_mul, ha p hp, hb p hp, one_mul]
+  inv_mem' := fun {u} hu => by
+    intro p _ hp
+    have h1 : FractionalIdeal.extended (FractionRing A)
+      (nonZeroDivisors_le_comap_algebraMap_atPrime p)
+      (↑(u * u⁻¹) : FractionalIdeal A⁰ (FractionRing A)) = 1 := by
+      rw [mul_inv_cancel, Units.val_one, FractionalIdeal.extended_one]
+    rwa [Units.val_mul, FractionalIdeal.extended_mul, hu p hp, one_mul] at h1
 
 end FractionalIdeal

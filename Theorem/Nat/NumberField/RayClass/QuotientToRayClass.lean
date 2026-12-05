@@ -18,7 +18,6 @@ noncomputable instance {K : Type*} [Field K] [NumberField K] (m : Modulus K) :
   QuotientGroup.Quotient.group (rayOneElements m)
 
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -48,7 +47,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -73,7 +71,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -137,7 +134,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -162,7 +158,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -221,7 +216,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -243,7 +237,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -268,7 +261,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -327,7 +319,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -344,7 +335,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -369,7 +359,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -394,7 +383,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -453,7 +441,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -470,7 +457,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -490,7 +476,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -514,7 +499,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -539,7 +523,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -598,7 +581,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -615,7 +597,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -635,7 +616,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -654,7 +634,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -684,7 +663,6 @@ namespace NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -709,7 +687,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -768,7 +745,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -785,7 +761,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -805,7 +780,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -824,7 +798,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -849,7 +822,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -869,7 +841,6 @@ end NumberField.Modulus
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -894,7 +865,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -953,7 +923,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -970,7 +939,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -990,7 +958,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1009,7 +976,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1034,7 +1000,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1049,7 +1014,6 @@ end NumberField.Modulus
 /--
 [rayElementClassMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayElementClassMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1067,7 +1031,6 @@ public theorem rayElementClassMap_apply_eq
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1092,7 +1055,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1151,7 +1113,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1168,7 +1129,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1188,7 +1148,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1207,7 +1166,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1232,7 +1190,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1247,7 +1204,6 @@ end NumberField.Modulus
 /--
 [rayElementClassMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayElementClassMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1260,7 +1216,6 @@ public theorem rayElementClassMap_apply_eq
 /--
 [rayOneElements_le_rayElementClassMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayOneElements_le_rayElementClassMap_ker_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1277,7 +1232,6 @@ public theorem rayOneElements_le_rayElementClassMap_ker_eq
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1302,7 +1256,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1361,7 +1314,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1378,7 +1330,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1398,7 +1349,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1417,7 +1367,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1442,7 +1391,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1457,7 +1405,6 @@ end NumberField.Modulus
 /--
 [rayElementClassMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayElementClassMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1470,7 +1417,6 @@ public theorem rayElementClassMap_apply_eq
 /--
 [rayOneElements_le_rayElementClassMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayOneElements_le_rayElementClassMap_ker_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1482,7 +1428,6 @@ public theorem rayOneElements_le_rayElementClassMap_ker_eq
 /--
 [rayQuotientToRayClassGroup_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_mk_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1501,7 +1446,6 @@ public theorem rayQuotientToRayClassGroup_mk_eq
 /--
 [principalRayIdealMap_integralUnitsToRayElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem principalRayIdealMap_integralUnitsToRayElements
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1526,7 +1470,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1585,7 +1528,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToRayQuotient_mulExact_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1602,7 +1544,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1622,7 +1563,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_comp_residueSignMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_comp_residueSignMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1641,7 +1581,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1666,7 +1605,6 @@ namespace NumberField.Modulus
 /--
 [integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem integralUnitsToResidueSign_mulExact_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1681,7 +1619,6 @@ end NumberField.Modulus
 /--
 [rayElementClassMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayElementClassMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1694,7 +1631,6 @@ public theorem rayElementClassMap_apply_eq
 /--
 [rayOneElements_le_rayElementClassMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayOneElements_le_rayElementClassMap_ker_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -1706,7 +1642,6 @@ public theorem rayOneElements_le_rayElementClassMap_ker_eq
 /--
 [rayQuotientToRayClassGroup_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem rayQuotientToRayClassGroup_mk_eq
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -1720,7 +1655,6 @@ public theorem rayQuotientToRayClassGroup_mk_eq
 /--
 [residueSignToRayClassGroup_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/QuotientToRayClass.lean)
 -/
-@[path]
 public theorem residueSignToRayClassGroup_equiv_eq
   [Field K] [NumberField K]
   {m : Modulus K}

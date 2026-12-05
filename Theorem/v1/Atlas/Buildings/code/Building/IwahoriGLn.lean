@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.Building.IwahoriGLnExistence
 public import Theorem.Matrix.Any_And_In_LowerUnipAndIn_DiagAndIn_UpperUnip.of.In_IwahoriGLn
-public import Theorem.Fin.ExtMulVal.eq.MulVal.of.In_DiagGLn
+public import Lemma.Fin.ExtMulVal.eq.MulVal.of.In_DiagGLn
 public import Theorem.v1.Atlas.Buildings.code.Building.IwahoriGLnUniqueness
 open Matrix
 

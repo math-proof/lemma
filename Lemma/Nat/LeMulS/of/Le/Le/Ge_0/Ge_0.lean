@@ -1,6 +1,6 @@
 import Lemma.Nat.LeMulS.of.Ge_0.Le
 import Lemma.Nat.LeMulS.of.Le.Ge_0
-import Theorem.Nat.Le.of.Le.Le
+import Lemma.Nat.Le.of.Le.Le
 open Nat
 
 

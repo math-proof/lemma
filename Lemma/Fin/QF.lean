@@ -1,7 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
-import Lemma.Real.QF.eq.BF
+module
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
+public import Instance.Data.Fin.Fun
 open Finset BigOperators CoxeterGroup PerronFrobeniusProof
 
 
@@ -24,8 +24,6 @@ private lemma main
   rw [Fin.sum_univ_succAbove _ i₀]
   simp [Fin.insertNth_apply_same, Fin.insertNth_apply_succAbove]
 
-
-
 /--
 [restrictForm_offDiag](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusCorollary.lean)
 -/
@@ -41,8 +39,6 @@ private lemma restrictForm_offDiag
   intro s t hst
   exact hOffDiag _ _ (Fin.succAbove_right_injective.ne hst)
 
-
-
 /--
 [insertNth_abs_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusCorollary.lean)
 -/
@@ -53,7 +49,7 @@ private lemma insertNth_abs_ne_zero
 -- given
   (hw : w ≠ 0) :
 -- imply
-  Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w k|) ≠ 0 := by
+  Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w[k]|) ≠ 0 := by
 -- proof
   intro h
   apply hw
@@ -61,8 +57,6 @@ private lemma insertNth_abs_ne_zero
   have := congr_fun h (i₀.succAbove k)
   simp [Fin.insertNth_apply_succAbove] at this
   exact this
-
-
 
 /--
 [insertNth_abs_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusCorollary.lean)
@@ -72,15 +66,14 @@ private lemma insertNth_abs_nonneg
   {i₀ : Fin (n + 1)}
   {w : Fin n → ℝ} :
 -- imply
-  ∀ b, Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w k|) b ≥ 0 := by
+  ∀ b, Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w[k]|) b ≥ 0 := by
 -- proof
   intro b
-  by_cases h : b = i₀
-  · simp [h, Fin.insertNth_apply_same]
-  · obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq h
+  if h : b = i₀ then
+    simp [h, Fin.insertNth_apply_same]
+  else
+    obtain ⟨j, rfl⟩ := Fin.exists_succAbove_eq h
     simp [Fin.insertNth_apply_succAbove, abs_nonneg]
-
-
 
 /--
 [submatrix_positive_definite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusCorollary.lean)
@@ -102,9 +95,9 @@ private lemma submatrix_positive_definite
     restrictForm_offDiag hOffDiag
   by_contra h_not_pos
   push Not at h_not_pos
-  set v := Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w k|) with hv_def
-  have hQF_v : QF f v = QF g (fun k => |w k|) := main (w := fun k => |w k|)
-  have habs_le : QF g (fun k => |w k|) ≤ QF g w := QF_abs_le g w hOffDiag_g
+  set v := Fin.insertNth (α := fun _ => ℝ) i₀ (0 : ℝ) (fun k => |w[k]|) with hv_def
+  have hQF_v : QF f v = QF g (fun k => |w[k]|) := main (w := fun k => |w[k]|)
+  have habs_le : QF g (fun k => |w[k]|) ≤ QF g w := QF_abs_le g w hOffDiag_g
   have hPSD_v : QF f v ≥ 0 := hPSD v
   have hQF_v_zero : QF f v = 0 := le_antisymm (by linarith) hPSD_v
   have hv_nonneg : ∀ b, v b ≥ 0 := insertNth_abs_nonneg (i₀ := i₀) (w := w)
@@ -113,7 +106,6 @@ private lemma submatrix_positive_definite
     nonneg_kernel_pos f v hPSD hQF_v_zero hv_nonneg hv_ne hOffDiag hIndecomp
   have hv_i₀ : v i₀ = 0 := by simp [hv_def, Fin.insertNth_apply_same]
   linarith [hv_pos i₀]
-
 
 
 -- created on 2026-10-23

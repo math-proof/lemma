@@ -14,7 +14,6 @@ namespace NumberField.Modulus
 /--
 [rayClassToClassGroup_comp_rayClassMap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem rayClassToClassGroup_comp_rayClassMap
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -32,7 +31,6 @@ namespace NumberField.Modulus
 /--
 [rayClassToClassGroup_rayQuotientToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem rayClassToClassGroup_rayQuotientToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -51,7 +49,6 @@ namespace NumberField.Modulus
 /--
 [rayClassToClassGroup_residueSignToRayClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem rayClassToClassGroup_residueSignToRayClassGroup
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -71,7 +68,6 @@ namespace NumberField.Modulus
 /--
 [rayClassToClassGroup_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem rayClassToClassGroup_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -140,7 +136,6 @@ namespace NumberField.Modulus
 /--
 [rayQuotientToRayClassGroup_mulExact_rayClassToClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem rayQuotientToRayClassGroup_mulExact_rayClassToClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -157,7 +152,6 @@ namespace NumberField.Modulus
 /--
 [residueSignToRayClassGroup_mulExact_rayClassToClassGroup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/RayClassToClassGroup.lean)
 -/
-@[path]
 theorem residueSignToRayClassGroup_mulExact_rayClassToClassGroup
   [Field K] [NumberField K]
   {m : Modulus K} :

@@ -17,6 +17,8 @@ namespace NumberField
 
 namespace IsUnramifiedIn
 
+variable {L : Type*} [Field L] [NumberField L]
+
 attribute [instance] normalizedTensorCompositumPrime_isPrime
 
 /-- Canonical localization map: the universal property of

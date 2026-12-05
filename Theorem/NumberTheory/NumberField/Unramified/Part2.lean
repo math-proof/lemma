@@ -16,6 +16,8 @@ namespace NumberField
 
 namespace IsUnramifiedIn
 
+variable {L : Type*} [Field L] [NumberField L]
+
 /-- The contracted maximal prime is prime, as the comap of the maximal (hence
 prime) ideal of the local factor. -/
 theorem normalizedTensorCompositumPrime_isPrime

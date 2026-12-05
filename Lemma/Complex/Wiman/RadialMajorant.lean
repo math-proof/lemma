@@ -9,7 +9,6 @@ public section
 /--
 [wimanTerm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/RadialMajorant.lean)
 -/
-@[path]
 public lemma wimanTerm_nonneg
   {f : ℂ → ℂ}
   {r : ℝ}
@@ -23,7 +22,6 @@ mul_nonneg (norm_nonneg _) (pow_nonneg (abs_nonneg r) _)
 /--
 [summable_wimanTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/RadialMajorant.lean)
 -/
-@[path]
 public lemma summable_wimanTerm
   {f : ℂ → ℂ}
   {r : ℝ}
@@ -56,7 +54,6 @@ public lemma summable_wimanTerm
 /--
 [wimanMajorant_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/RadialMajorant.lean)
 -/
-@[path]
 public lemma wimanMajorant_nonneg
   {f : ℂ → ℂ}
   {r : ℝ} :
@@ -69,7 +66,6 @@ tsum_nonneg fun n => wimanTerm_nonneg (f := f) (r := r) (n := n)
 /--
 [wimanTerm_le_wimanMajorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/RadialMajorant.lean)
 -/
-@[path]
 public lemma wimanTerm_le_wimanMajorant
   {f : ℂ → ℂ}
   {r : ℝ}

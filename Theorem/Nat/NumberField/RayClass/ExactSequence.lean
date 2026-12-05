@@ -14,7 +14,6 @@ namespace NumberField.Modulus
 /--
 [fractionalIdealMk0_mem_coprimeFractionalIdeals](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ExactSequence.lean)
 -/
-@[path]
 theorem fractionalIdealMk0_mem_coprimeFractionalIdeals
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -152,7 +151,6 @@ namespace NumberField.Modulus
 /--
 [coprimeIdealClassMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ExactSequence.lean)
 -/
-@[path]
 theorem coprimeIdealClassMap_surjective
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -177,7 +175,6 @@ namespace NumberField.Modulus
 /--
 [rayClassToClassGroup_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ExactSequence.lean)
 -/
-@[path]
 theorem rayClassToClassGroup_surjective
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -195,7 +192,6 @@ namespace NumberField.Modulus
 /--
 [rayClass_six_term_exact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ExactSequence.lean)
 -/
-@[path]
 theorem rayClass_six_term_exact
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -222,7 +218,6 @@ namespace NumberField.Modulus
 /--
 [rayClass_residueSign_six_term_exact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ExactSequence.lean)
 -/
-@[path]
 theorem rayClass_residueSign_six_term_exact
   [Field K] [NumberField K]
   {m : Modulus K} :

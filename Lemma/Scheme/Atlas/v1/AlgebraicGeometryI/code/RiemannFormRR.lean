@@ -1,17 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannFormRR
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannFormRR
 open RiemannFormRR
 open scoped TensorProduct
 
-
-namespace RiemannFormRR
 
 /--
 [SatisfiesRiemannRoch.rr_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannFormRR.lean)
 -/
 @[path]
-lemma SatisfiesRiemannRoch.rr_formula
+private lemma main
   [Field k]
   [CommRing A]
   [IsDomain A]
@@ -27,58 +26,35 @@ lemma SatisfiesRiemannRoch.rr_formula
 -- proof
   h I hI
 
-end RiemannFormRR
-
-namespace RiemannFormRR
-
 /--
 [lD_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannFormRR.lean)
 -/
 @[path]
-lemma lD_top
-  {k : Type*}
+private lemma lD_top_aux
   [Field k]
-  {A : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDedekindDomain A]
-  [Algebra k A] :
+  [CommRing A] [IsDomain A] [IsDedekindDomain A] [Algebra k A] :
 -- imply
   lD k A ⊤ = Module.finrank k A :=
 -- proof
   LinearEquiv.finrank_eq (homTopEquiv k A A)
 
-end RiemannFormRR
-
-namespace RiemannFormRR
-
 /--
 [lKD_top](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannFormRR.lean)
 -/
 @[path]
-lemma lKD_top
-  {k : Type*}
+private lemma lKD_top_aux
   [Field k]
-  {A : Type*}
-  [CommRing A]
-  [IsDomain A]
-  [IsDedekindDomain A]
-  [Algebra k A] :
+  [CommRing A] [IsDomain A] [IsDedekindDomain A] [Algebra k A] :
 -- imply
-  lKD k A ⊤ = Module.finrank k (Ω[A⁄k]) :=
+  lKD k A ⊤ = Module.finrank k Ω[A⁄k] :=
 -- proof
-  LinearEquiv.finrank_eq (homTopEquiv k A (Ω[A⁄k]))
-
-end RiemannFormRR
-
-namespace RiemannFormRR
+  LinearEquiv.finrank_eq (homTopEquiv k A Ω[A⁄k])
 
 /--
 [riemann_roch_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/RiemannFormRR.lean)
 -/
 @[path]
-lemma riemann_roch_field
-  {k : Type*}
+private lemma riemann_roch_field_aux
   [Field k]
   {I : Ideal k}
 -- given
@@ -92,21 +68,20 @@ lemma riemann_roch_field
     · exact h
   subst hItop
   unfold divisorEulerChar lD lKD RiemannRochGeneral.lineBundleDegree RiemannRochGeneral.arithmeticGenus
-  haveI hss : Subsingleton (Ω[k⁄k]) :=
+  have hss : Subsingleton Ω[k⁄k] :=
     KaehlerDifferential.subsingleton_of_surjective k k (fun x => ⟨x, rfl⟩)
-  have hg : Module.finrank k (Ω[k⁄k]) = 0 := Module.finrank_zero_of_subsingleton
-  haveI : Subsingleton (k ⧸ (⊤ : Ideal k)) := Ideal.Quotient.subsingleton_iff.mpr rfl
+  have hg : Module.finrank k Ω[k⁄k] = 0 := Module.finrank_zero_of_subsingleton
+  have : Subsingleton (k ⧸ (⊤ : Ideal k)) := Ideal.Quotient.subsingleton_iff.mpr rfl
   have hdeg : Module.finrank k (k ⧸ (⊤ : Ideal k)) = 0 := Module.finrank_zero_of_subsingleton
   have hlD : Module.finrank k (↥(⊤ : Ideal k) →ₗ[k] k) = 1 := by
     rw [LinearEquiv.finrank_eq (homTopEquiv k k k), Module.finrank_self]
-  haveI : Subsingleton (↥(⊤ : Ideal k) →ₗ[k] Ω[k⁄k]) := by
+  have : Subsingleton (↥(⊤ : Ideal k) →ₗ[k] Ω[k⁄k]) := by
     constructor; intro f g; ext x; exact Subsingleton.elim _ _
   have hlKD : Module.finrank k (↥(⊤ : Ideal k) →ₗ[k] Ω[k⁄k]) = 0 :=
     Module.finrank_zero_of_subsingleton
   rw [hlD, hlKD, hdeg, hg]
   norm_num
 
-end RiemannFormRR
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

@@ -581,7 +581,6 @@ private theorem ksExists_fin_frame_partition
 /--
 [exists_frame_partition_of_finiteMSS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/CStarAlgebra/KadisonSinger/Paving.lean)
 -/
-@[path]
 theorem exists_frame_partition_of_finiteMSS
 -- given
   {I : Type*} [Fintype I] {d r : ℕ}
@@ -868,7 +867,6 @@ private theorem ksHermitian_paving_of_mss
 /--
 [andersonPaving_of_finiteMSS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/CStarAlgebra/KadisonSinger/Paving.lean)
 -/
-@[path]
 theorem andersonPaving_of_finiteMSS
 -- given
   {n r : ℕ}

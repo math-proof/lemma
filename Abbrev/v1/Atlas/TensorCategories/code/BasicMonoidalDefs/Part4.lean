@@ -52,9 +52,6 @@ section Section_1_6
 abbrev EnvelopingAlgebra (k : Type*) [CommRing k] (A : Type*) [Ring A] [Algebra k A] :=
   TensorProduct k A (MulOpposite A)
 
-/-- Eilenberg–Watts equivalence: for a finite-dimensional `k`-algebra `A`, the category of
-`A^e`-modules is equivalent to the category of right-exact endofunctors of `Mod A`. -/
-
 end Section_1_6
 
 

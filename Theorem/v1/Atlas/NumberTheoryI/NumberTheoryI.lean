@@ -17,7 +17,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.IntegralClosure
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.Valuations
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter14.ClassGroupFinite
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter3.DedekindProperties
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.SepClosedDecomp
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.SepClosedDecomp
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.TensorSplitting
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.Theorem440
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
@@ -73,7 +73,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem168
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem2226
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem225
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Lem2326
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lemma188
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Lemma188
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalCFT
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalFields

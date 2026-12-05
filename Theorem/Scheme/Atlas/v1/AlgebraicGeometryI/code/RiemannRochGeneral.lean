@@ -95,7 +95,7 @@ public theorem riemann_roch_rank_one_identity
 -- imply
   d + (1 : ℤ) * (1 - (g : ℤ)) = d + 1 - g := by
 -- proof
-ring
+  ring
 
 end RiemannRochGeneral
 

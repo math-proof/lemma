@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
-public import Theorem.Nat.Ge.of.Gt
+public import Lemma.Nat.Ge.of.Gt
 open Nat
 public section
 

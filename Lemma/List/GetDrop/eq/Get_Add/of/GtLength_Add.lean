@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.Lt_Sub.of.LtAdd
+public import Lemma.Nat.Lt_Sub.of.LtAdd
 open Nat
 
 

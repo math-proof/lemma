@@ -14,7 +14,6 @@ namespace NumberField.Modulus
 /--
 [exists_ne_zero_with_valuation_one_and_sign](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/WeakApproximation.lean)
 -/
-@[path]
 theorem exists_ne_zero_with_valuation_one_and_sign
   [Field F] [Finite ι] [Field K] [NumberField K]
   {m : Modulus K}

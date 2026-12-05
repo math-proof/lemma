@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Ge.of.Gt
+public import Lemma.Nat.Ge.of.Gt
 public import Lemma.List.EqLengthArraySlice.of.LeLength_Add
 open List Nat
 public section

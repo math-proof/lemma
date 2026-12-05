@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.Building.IwahoriGLnBaseCase
-public import Theorem.Fin.Val.lt.Val.is.Eq_0AndEq_1
+public import Lemma.Fin.Val.lt.Val.is.Eq_0AndEq_1
 public import Theorem.Finset.Sum_Mul.eq.Add_Sum_Mul.of.All_Eq_0.Eq_1
 public import Theorem.v1.Atlas.Buildings.code.Building.IwahoriGLnClearing
 set_option maxHeartbeats 400000

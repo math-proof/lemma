@@ -223,7 +223,8 @@ lemma denseRange_completionTensorProductMap
       algebraMap L (w.val.adicCompletion L) y) := by
     funext y w
     simp only [Function.comp_apply]
-    rw [completionTensorProductMap_tmul, map_one, one_mul]
+    rw [Nat.NumberField.Completion.FinitePlacesOverTensorProduct.completionTensorProductMap_tmul_aux,
+      map_one, one_mul]
     change algebraMap L (w.val.adicCompletion L) y = _
     rfl
   rw [heq]

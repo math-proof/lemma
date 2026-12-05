@@ -43,7 +43,8 @@
              :class="{ folder: row.dir, active: row.path === explorerFocusPath || (!explorerFocusPath && !row.dir && selected && selected.path === row.path) }"
              :style="{ paddingLeft: (8 + row.depth * 8) + 'px' }"
              :title="explorerTitle(row)"
-             @click="focusExplorerRow(row.path); row.dir ? toggleExplorerDir(row.path) : openExplorerFile(row.path)">
+             @click="onExplorerRowClick(row)"
+             @dblclick="onExplorerRowDblClick(row)">
           <span v-if="row.dir" class="caret" :class="{ collapsed: !explorerOpen[row.path] }">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </span>
@@ -223,6 +224,17 @@ const self = new Vue({
       this._scrollActiveRow();
     },
     /* ---- lazily loaded tree ---- */
+    /* Single click: only select/focus the row. Files open on double click
+       (and Enter), so ArrowUp/Down can move the selection without switching
+       editors on every key press. */
+    onExplorerRowClick(row) {
+      this.focusExplorerRow(row.path);
+      if (row.dir) this.toggleExplorerDir(row.path);
+    },
+    onExplorerRowDblClick(row) {
+      if (row.dir) return;
+      this.openExplorerFile(row.path);
+    },
     focusExplorerRow(path) {
       this.explorerFocusPath = path;
       // Rows are not tab stops; focus the tree container so Delete works
@@ -231,10 +243,106 @@ const self = new Vue({
     },
     /* Delete only (not Backspace) and only when the tree itself has focus. */
     onTreeKeydown(e) {
-      if (e.key !== 'Delete') return;
       if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        this.moveExplorerFocus(e.key === 'ArrowUp' ? -1 : 1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        this.moveExplorerRight();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        this.moveExplorerLeft();
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const row = this.explorerRows.find((r) => r.path === this.explorerFocusPath);
+        if (row) {
+          if (row.dir) this.toggleExplorerDir(row.path);
+          else this.openExplorerFile(row.path);
+        }
+        return;
+      }
+      if (e.key !== 'Delete') return;
       e.preventDefault();
       this.deleteFocusedRow();
+    },
+    /* Up/Down over visible (expanded) rows: selection only, no editor switch. */
+    moveExplorerFocus(delta) {
+      const rows = this.explorerRows;
+      if (!rows.length) return;
+      let i = rows.findIndex((r) => r.path === this.explorerFocusPath);
+      if (i < 0 && this.selected)
+        i = rows.findIndex((r) => !r.dir && r.path === this.selected.path);
+      const next = i < 0
+        ? (delta < 0 ? rows.length - 1 : 0)
+        : Math.min(rows.length - 1, Math.max(0, i + delta));
+      const row = rows[next];
+      if (!row || row.path === this.explorerFocusPath) return;
+      this.focusExplorerRow(row.path);
+      this.$nextTick(() => this._scrollActiveRow());
+    },
+    /* VSCode-style Right navigation:
+       - collapsed folder → expand it (children stay collapsed);
+       - expanded folder → select its first visible child;
+       - file → no move. */
+    async moveExplorerRight() {
+      const rows = this.explorerRows;
+      if (!rows.length) return;
+      let path = this.explorerFocusPath;
+      let i = rows.findIndex((r) => r.path === path);
+      if (i < 0 && this.selected) {
+        path = this.selected.path;
+        i = rows.findIndex((r) => r.path === path);
+      }
+      if (i < 0) return;
+      const row = rows[i];
+      if (!row.dir) return;
+      if (!this.explorerOpen[row.path]) {
+        this.explorerOpen = { ...this.explorerOpen, [row.path]: true };
+        const pending = this.explorerData[row.path]
+          ? null
+          : this.loadExplorerDir(row.path);
+        if (pending) await pending;
+        await this.$nextTick();
+        this._scrollActiveRow();
+        return;
+      }
+      const child = this.explorerRows[i + 1];
+      if (!child || !child.path.startsWith(row.path + '/')) return;
+      this.focusExplorerRow(child.path);
+      this.$nextTick(() => this._scrollActiveRow());
+    },
+    /* VSCode-style Left navigation:
+       - file or collapsed folder → select its parent folder;
+       - expanded folder → collapse it while keeping it selected.
+       So on a file: 1st Left selects the parent, 2nd collapses it,
+       3rd selects the grandparent, 4th collapses that, and so on. */
+    moveExplorerLeft() {
+      const rows = this.explorerRows;
+      if (!rows.length) return;
+      let path = this.explorerFocusPath;
+      let row = rows.find((r) => r.path === path);
+      if (!row && this.selected) {
+        path = this.selected.path;
+        row = rows.find((r) => r.path === path);
+      }
+      if (!row) return;
+      if (row.dir && this.explorerOpen[row.path]) {
+        this.toggleExplorerDir(row.path);
+        return;
+      }
+      const slash = path.lastIndexOf('/');
+      if (slash <= 0) return; // top-level row: no parent folder row
+      const parentPath = path.slice(0, slash);
+      if (!rows.some((r) => r.path === parentPath && r.dir)) return;
+      this.focusExplorerRow(parentPath);
+      this.$nextTick(() => this._scrollActiveRow());
     },
     /* Delete key on the focused Explorer row. Mirrors VSCode's permanent
        delete confirmation; the actual removal is a server operation. */
@@ -365,7 +473,8 @@ const {
   explorerRootName, explorerRootOpen, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft, explorerFocusPath,
   explorerRows, sidebarWidth, selected,
-  focusExplorerRow, onTreeKeydown, deleteFocusedRow, revealPath,
+  focusExplorerRow, onExplorerRowClick, onExplorerRowDblClick, onTreeKeydown,
+  moveExplorerRight, moveExplorerLeft, deleteFocusedRow, revealPath,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
   activateTab, closeTab, newUntitled, saveAll, closeAll,

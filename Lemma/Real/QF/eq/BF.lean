@@ -1,6 +1,8 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
+public import Notation.Algebra.Power
 open Finset BigOperators CoxeterGroup PerronFrobeniusProof
 
 
@@ -8,7 +10,7 @@ open Finset BigOperators CoxeterGroup PerronFrobeniusProof
 [QF_eq_BF](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
 @[path]
-private lemma QF_eq_BF_eq
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {f : B → B → ℝ}
@@ -21,7 +23,6 @@ private lemma QF_eq_BF_eq
 /--
 [BF_add_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_add_left_eq
   [DecidableEq B]
   [Fintype B]
@@ -35,7 +36,6 @@ private lemma BF_add_left_eq
 /--
 [BF_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_add_right_eq
   [DecidableEq B]
   [Fintype B]
@@ -49,7 +49,6 @@ private lemma BF_add_right_eq
 /--
 [BF_smul_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_smul_left_eq
   [DecidableEq B]
   [Fintype B]
@@ -64,7 +63,6 @@ private lemma BF_smul_left_eq
 /--
 [BF_smul_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_smul_right_eq
   [DecidableEq B]
   [Fintype B]
@@ -79,7 +77,6 @@ private lemma BF_smul_right_eq
 /--
 [QF_add_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma QF_add_smul_eq
   [DecidableEq B]
   [Fintype B]
@@ -87,14 +84,13 @@ private lemma QF_add_smul_eq
   {v w : B → ℝ}
   {c : ℝ} :
 -- imply
-  QF f (fun b => v b + c * w b) = QF f v + c * (BF f v w + BF f w v) + c ^ 2 * QF f w := by
+  QF f (fun b => v b + c * w b) = QF f v + c * (BF f v w + BF f w v) + c² * QF f w := by
 -- proof
   apply PerronFrobeniusProof.QF_add_smul f v w c
 
 /--
 [BF_left_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_left_single_eq
   [DecidableEq B]
   [Fintype B]
@@ -109,7 +105,6 @@ private lemma BF_left_single_eq
 /--
 [BF_right_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_right_single_eq
   [DecidableEq B]
   [Fintype B]
@@ -124,7 +119,6 @@ private lemma BF_right_single_eq
 /--
 [BF_sum_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma BF_sum_eq_zero_eq
   [DecidableEq B]
   [Fintype B]
@@ -141,7 +135,6 @@ private lemma BF_sum_eq_zero_eq
 /--
 [combined_row_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma combined_row_sum_eq
   [DecidableEq B]
   [Fintype B]
@@ -158,7 +151,6 @@ private lemma combined_row_sum_eq
 /--
 [abs_sq_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma abs_sq_mul_eq
   [DecidableEq B]
   [Fintype B]
@@ -171,7 +163,6 @@ private lemma abs_sq_mul_eq
 /--
 [abs_mul_neg_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma abs_mul_neg_le_eq
   [DecidableEq B]
   [Fintype B]
@@ -186,7 +177,6 @@ private lemma abs_mul_neg_le_eq
 /--
 [QF_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma QF_abs_le_eq
   [DecidableEq B]
   [Fintype B]
@@ -202,7 +192,6 @@ private lemma QF_abs_le_eq
 /--
 [sum_eq_zero_of_nonpos'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma sum_eq_zero_of_nonpos'_eq
   [DecidableEq B]
   [Fintype B]
@@ -219,7 +208,6 @@ private lemma sum_eq_zero_of_nonpos'_eq
 /--
 [offdiag_zero_from_row](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma offdiag_zero_from_row_eq
   [DecidableEq B]
   [Fintype B]
@@ -241,7 +229,6 @@ private lemma offdiag_zero_from_row_eq
 /--
 [nonneg_kernel_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma nonneg_kernel_pos_eq
   [DecidableEq B]
   [Fintype B]
@@ -264,7 +251,6 @@ private lemma nonneg_kernel_pos_eq
 /--
 [positive_kernel_proportional](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma positive_kernel_proportional_eq
   [DecidableEq B]
   [Fintype B]
@@ -288,7 +274,6 @@ private lemma positive_kernel_proportional_eq
 /--
 [kernel_scalar_multiple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/PerronFrobeniusProof.lean)
 -/
-@[path]
 private lemma kernel_scalar_multiple_eq
   [DecidableEq B]
   [Fintype B]
@@ -310,3 +295,4 @@ private lemma kernel_scalar_multiple_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.NumberField.Completion.SeparableExtension
+public import Lemma.Nat.NumberField.Completion.SeparableExtension
 
 
 public section
@@ -43,7 +43,7 @@ example :
       Module.finrank K L =
           Module.finrank (v.adicCompletion K) M ∧
         Nonempty (M ≃ₐ[v.adicCompletion K] w.adicCompletion L) :=
-  separableExtension_isCompletion_finitePlace v M
+  _root_.Nat.NumberField.Completion.SeparableExtension (v := v) (M := M)
 
 /-- Substantive consumer: return the field/place data with both the
 global/local degree equality and the completion finrank equality. -/
@@ -58,7 +58,7 @@ example :
         (Module.finrank (v.adicCompletion K) M =
           Module.finrank (v.adicCompletion K) (w.adicCompletion L)) := by
   obtain ⟨L, hF, hNF, hA, hS, hFD, w, hw, hdeg, ⟨e⟩⟩ :=
-    separableExtension_isCompletion_finitePlace (K := K) v M
+    _root_.Nat.NumberField.Completion.SeparableExtension (K := K) (v := v) (M := M)
   let _ : w.asIdeal.LiesOver v.asIdeal := hw
   exact ⟨L, hF, hNF, hA, hS, hFD, w, hw, hdeg, e.toLinearEquiv.finrank_eq⟩
 

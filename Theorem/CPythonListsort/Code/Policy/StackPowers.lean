@@ -28,7 +28,8 @@ universe u v
 uninitialized stored power. -/
 example (state : MergeState κ ν) (run : PendingRun) :
     PoweredPrefix { state with pending := #[run] } := by
-  exact poweredPrefix_singleton state run
+  right
+  exact ⟨[], run, by simp, ⟨[], rfl, by simp, by simp⟩, by simp [ExactBoundaryPowers]⟩
 
 /-- Two unpowered runs are invalid: only the unique newest run may lack a
 power. -/
@@ -45,7 +46,13 @@ example (state : MergeState κ ν) (older newest : PendingRun)
       omega
     obtain ⟨only, rfl⟩ := List.length_eq_one_iff.mp holderRunsLength
     simp only [List.singleton_append, List.cons.injEq] at hsplit'
-    have honly := hpowers.run_power (run := only) (by simp)
+    obtain ⟨powers, hmap, hrange, _⟩ := hpowers
+    have hm : only.power ∈ powers.map some := by
+      rw [← hmap]
+      simp
+    obtain ⟨power, hpowerMem, hpowerEq⟩ := List.mem_map.mp hm
+    have honly : ∃ power, only.power = some power ∧ 1 ≤ power ∧ power ≤ 60 :=
+      ⟨power, hpowerEq.symm, (hrange power hpowerMem).1, (hrange power hpowerMem).2⟩
     rcases honly with ⟨power, hsome, _⟩
     have hsomeOlder : older.power = some power := by
       simpa [hsplit'.1] using hsome

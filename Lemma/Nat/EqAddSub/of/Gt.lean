@@ -1,5 +1,5 @@
 import Lemma.Nat.EqAddSub.of.Ge
-import Theorem.Nat.Ge.of.Gt
+import Lemma.Nat.Ge.of.Gt
 import Initialize.Tactic.Attr.Basic
 open Nat
 

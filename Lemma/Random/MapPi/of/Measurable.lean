@@ -1,7 +1,7 @@
 module
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
-public import Theorem.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Fin.Pi_ToMeasure.of.EqSum
 public import Initialize.Tactic.Attr.Basic
 open Fin MeasureTheory
 public section

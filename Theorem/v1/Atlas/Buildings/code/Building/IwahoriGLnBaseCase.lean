@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.IwahoriGLnDefs
 public import Def.v1.Atlas.Buildings.code.Building.IwahoriGLnHelpers
-public import Theorem.Fin.ValElimMatrix.eq.Transvection.of.Ne
+public import Lemma.Fin.ValElimMatrix.eq.Transvection.of.Ne
 public import Mathlib.Tactic.FinCases
 open Matrix
 

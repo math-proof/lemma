@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.FlagEquivalenceInstance
-public import Theorem.Submodule.Any_EqMapToLinearMap.of.FinrankK
+public import Lemma.Submodule.Any_EqMapToLinearMap.of.FinrankK
 public import Structure.v1.Atlas.Buildings.code.GeometricAlgebra.OppositeConjugacyInstance
 
 public section

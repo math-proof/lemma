@@ -32,5 +32,5 @@ example (m : Modulus K) (x : rayElements m) :
 example (m : Modulus K) : (1 : rayElements m) ∈ positiveRayElements m := by
   rw [mem_positiveRayElements_iff]
   change PositiveAtInfinitePart m 1
-  exact positiveAtInfinitePart_one m
+  exact Nat.NumberField.RayClass.RayGroup.positiveAtInfinitePart_one_aux m
 

@@ -3,7 +3,7 @@
 module
 
 public import Def.NumberTheory.NumberField.Completion.FinitePlacesOverTensorProduct
-public import Theorem.Nat.NumberField.Completion.FinitePlacesOverTensorProduct
+public import Lemma.Nat.NumberField.Completion.FinitePlacesOverTensorProduct
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.Topology.Algebra.Module.FiniteDimension

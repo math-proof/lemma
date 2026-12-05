@@ -2,7 +2,7 @@ module
 public import Mathlib.RingTheory.Kaehler.Polynomial
 public import Mathlib.LinearAlgebra.ExteriorPower.Basis
 public import Def.v1.Atlas.AlgebraicGeometryI.code.PicardProjective.Part7
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
 
 
 public section

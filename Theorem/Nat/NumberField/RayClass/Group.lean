@@ -16,7 +16,6 @@ namespace NumberField.Modulus
 /--
 [rayClassMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/Group.lean)
 -/
-@[path]
 lemma rayClassMap_surjective
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -32,7 +31,6 @@ namespace NumberField.Modulus
 /--
 [rayClassMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/Group.lean)
 -/
-@[path]
 lemma rayClassMap_ker
   [Field K] [NumberField K]
   {m : Modulus K} :
@@ -48,7 +46,6 @@ namespace NumberField.Modulus
 /--
 [rayClassMap_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/Group.lean)
 -/
-@[path]
 lemma rayClassMap_eq_one_iff
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -65,7 +62,6 @@ namespace NumberField.Modulus
 /--
 [rayClassMap_eq_rayClassMap_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/Group.lean)
 -/
-@[path]
 lemma rayClassMap_eq_rayClassMap_iff
   [Field K] [NumberField K]
   {m : Modulus K}

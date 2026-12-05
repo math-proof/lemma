@@ -23,6 +23,7 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 @[expose] public section
 
 open scoped BigOperators
+open MvPolynomial
 
 /-!
 # Mixed characteristic polynomials

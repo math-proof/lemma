@@ -382,7 +382,7 @@ theorem face_intersection_property
     have hrest_s : wordAction M rest_rw z' s = 0 := by
       have h1 : wordAction M ws z' s = dualSigma M s (wordAction M rest_rw z') s := by
         rw [hact_eq, hrw_action]
-      rw [dualSigma_on_s] at h1
+      rw [Real.DualSigma.eq.Neg] at h1
       linarith
     have hdual_fix : dualSigma M s (wordAction M rest_rw z') = wordAction M rest_rw z' :=
       dualSigma_fixed_on_wall M s (wordAction M rest_rw z') hrest_s

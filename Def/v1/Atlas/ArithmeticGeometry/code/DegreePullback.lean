@@ -29,6 +29,6 @@ def pullbackDivisorDegree (k : Type*) [Field k]
     (S : Type*) [CommRing S] [IsDedekindDomain S] [Algebra R S] [Algebra k S]
     (p : Ideal R) : ℕ :=
   (primesOverFinset p S).sum fun P =>
-    p.ramificationIdx P * closedPointDegree k S P
+    P.ramificationIdx R * closedPointDegree k S P
 
 end

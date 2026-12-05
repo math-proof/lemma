@@ -73,6 +73,8 @@ namespace NumberField
 
 namespace IsUnramifiedIn
 
+variable {L : Type*} [Field L] [NumberField L]
+
 /-- This maps the normalized tensor algebra to the local ring at `Q` and
 selects the compositum component, but does NOT yet claim the induced
 localization is an equivalence.

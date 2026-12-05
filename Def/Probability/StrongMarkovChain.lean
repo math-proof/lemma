@@ -4,11 +4,11 @@ public import Mathlib.Probability.Kernel.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Indicator
 public import Structure.v1.Atlas.Probability.code.StoppingTime
 public import Def.Probability.MarkovPropertyChain.Part2
-public import Theorem.Measure.Atlas.v1.Probability.code.MarkovPropertyChain
+public import Lemma.Measure.Atlas.v1.Probability.code.MarkovPropertyChain
 open MeasureTheory ProbabilityTheory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/StrongMarkovChain.lean -/
 /-

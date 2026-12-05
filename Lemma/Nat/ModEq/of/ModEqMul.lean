@@ -1,5 +1,6 @@
 import Lemma.Nat.ModMod_Mul.eq.Mod
 import Lemma.Nat.ModEq.is.Mod
+import Instance.Data.Int.Integers
 open Nat
 
 

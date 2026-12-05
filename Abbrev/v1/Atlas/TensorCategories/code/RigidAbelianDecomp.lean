@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.TensorCategories.code.MacLaneCoherence
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneCoherence
-public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
+public import Lemma.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
 public import Theorem.Category.Atlas.v1.TensorCategories.code.InvertibleObjects
 public import Lemma.Category.Atlas.v1.TensorCategories.code.TensorCategoryDef
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TensorExact

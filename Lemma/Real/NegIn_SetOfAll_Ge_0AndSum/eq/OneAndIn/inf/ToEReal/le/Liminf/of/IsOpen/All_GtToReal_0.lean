@@ -1,7 +1,7 @@
 module
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Order.CompleteLattice.Basic
-public import Theorem.Real.NegToEReal.le.Liminf.of.In.IsOpen.All_GtToReal_0.EqSum_1.All_Ge_0
+public import Lemma.Real.NegToEReal.le.Liminf.of.In.IsOpen.All_GtToReal_0.EqSum_1.All_Ge_0
 public import Initialize.Tactic.Attr.Basic
 open Filter MeasureTheory Real
 public section

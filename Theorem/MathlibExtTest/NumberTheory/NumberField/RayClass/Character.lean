@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.RayClass.Character
-public import Theorem.Nat.NumberField.RayClass.Character
+public import Lemma.Nat.NumberField.RayClass.Character
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/Character.lean -/

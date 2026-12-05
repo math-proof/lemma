@@ -22,7 +22,7 @@ theorem picard_projective_generated_by_O1
 -- imply
   ∃ d : ℤ, L = PicardProjective.twistingSheafPow n k d :=
 -- proof
-  PicardProjective.picardGroup_generated_by_O1 k n L
+  _root_.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective.picardGroup_generated_by_O1 k n L
 
 end Lec15PicardDivisorClass
 
@@ -39,7 +39,7 @@ theorem degree_O1_eq_one
 -- imply
   (PicardProjective.gradedPicardGroup_equiv_int k n) (PicardProjective.twistingSheaf n k) = 1 :=
 -- proof
-  PicardProjective.degree_twistingSheaf k n
+  _root_.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective.degree_twistingSheaf k n
 
 end Lec15PicardDivisorClass
 

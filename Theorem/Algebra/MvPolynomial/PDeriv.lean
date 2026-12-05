@@ -17,18 +17,6 @@ public section
 
 namespace MvPolynomial
 
-/-- Partial derivatives of a multivariate polynomial commute. -/
-theorem pderiv_comm {σ R : Type*} [CommSemiring R]
-    (i j : σ) (p : MvPolynomial σ R) :
-    pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
-  by_cases h : i = j
-  · subst j
-    rfl
-  · ext s
-    simp only [coeff_pderiv]
-    rw [show s + Finsupp.single i 1 + Finsupp.single j 1 =
-      s + Finsupp.single j 1 + Finsupp.single i 1 by abel]
-    simp [h, Ne.symm h]
-    ring
+-- `pderiv_comm` is now provided by Mathlib.
 
 end MvPolynomial

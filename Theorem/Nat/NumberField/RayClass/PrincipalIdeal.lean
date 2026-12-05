@@ -14,7 +14,6 @@ namespace NumberField.Modulus
 /--
 [toPrincipalIdeal_eq_iff_exists_integralUnit_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean)
 -/
-@[path]
 theorem toPrincipalIdeal_eq_iff_exists_integralUnit_mul
   [Field K] [NumberField K]
   {x y : Kˣ} :

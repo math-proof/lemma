@@ -14,7 +14,6 @@ namespace NumberField.Modulus
 /--
 [residueSignMap_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
-@[path]
 theorem residueSignMap_eq_one_iff
   [Field K] [NumberField K]
   {m : Modulus K}
@@ -28,7 +27,7 @@ theorem residueSignMap_eq_one_iff
     obtain ⟨hfin, hpos⟩ := (mem_rayOneElements_iff m x).mp h
     exact ⟨x.property, hfin, hpos⟩
   · intro h
-    exact (mem_rayOneElements_iff m x).mpr ⟨h.congruent, h.positive⟩
+    exact (mem_rayOneElements_iff m x).mpr ⟨h.2.1, h.2.2⟩
 
 end NumberField.Modulus
 

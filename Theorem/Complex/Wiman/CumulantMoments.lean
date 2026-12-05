@@ -25,13 +25,13 @@ theorem contDiff_two_wimanGrowth
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
     funext x
-    exact wiman_cgf_eq_growth (f := f) (x := x) hf
+    exact _root_.Complex.Wiman.CoefficientExponentialFamily.wiman_cgf_eq_growth (f := f) (x := x) hf
   rw [← hcgf]
   have hAnalytic :
     AnalyticOnNhd ℝ
       (ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
         (wimanCoefficientMeasure f)) Set.univ := by
-    simpa [integrableExpSet_wimanCoefficientMeasure_eq_univ (f := f) hf] using
+    simpa [_root_.Complex.Wiman.CoefficientExponentialFamily.integrableExpSet_wimanCoefficientMeasure_eq_univ (f := f) hf] using
       (ProbabilityTheory.analyticOnNhd_cgf
         (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f))
   exact hAnalytic.contDiff
@@ -55,12 +55,12 @@ theorem deriv_wimanGrowth_eq_expectation
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
     funext y
-    exact wiman_cgf_eq_growth (f := f) (x := y) hf
+    exact _root_.Complex.Wiman.CoefficientExponentialFamily.wiman_cgf_eq_growth (f := f) (x := y) hf
   rw [← hcgf]
   simpa only [wimanTiltedMeasure] using
     (ProbabilityTheory.integral_tilted_mul_self
       (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f) (t := x)
-      (mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
+      (_root_.Complex.Wiman.CoefficientExponentialFamily.mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
 
 
 /--
@@ -82,12 +82,12 @@ theorem iteratedDeriv_two_wimanGrowth_eq_variance
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
     funext y
-    exact wiman_cgf_eq_growth (f := f) (x := y) hf
+    exact _root_.Complex.Wiman.CoefficientExponentialFamily.wiman_cgf_eq_growth (f := f) (x := y) hf
   rw [← hcgf]
   simpa only [wimanTiltedMeasure] using
     (ProbabilityTheory.variance_tilted_mul
       (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f) (t := x)
-      (mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
+      (_root_.Complex.Wiman.CoefficientExponentialFamily.mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
 
 
 /--

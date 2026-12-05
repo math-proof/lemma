@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Instance.v1.Atlas.Buildings.code.GeometricAlgebra.FlagEquivalenceInstance
-public import Theorem.Submodule.Any_EqMapToLinearMap.of.FinrankK
+public import Lemma.Submodule.Any_EqMapToLinearMap.of.FinrankK
 
 @[expose] public section
 
@@ -33,7 +33,8 @@ noncomputable def complIsomOfIsCompl (W C₁ C₂ : Submodule k V)
     have hxy : π₂ x = π₂ y := by exact_mod_cast h
     have hd : π₂ (x - y) = 0 := by simp [map_sub, hxy]
     have hker : x - y ∈ W := by
-      rwa [Submodule.linearProjOfIsCompl_apply_eq_zero_iff] at hd
+      change Submodule.projectionOnto C₂ W hc₂.symm (x - y) = 0 at hd
+      exact (Submodule.projectionOnto_apply_eq_zero_iff hc₂.symm).mp hd
     have hC₁ : x - y ∈ C₁ := C₁.sub_mem hx hy
     have hbot : x - y ∈ (W ⊓ C₁ : Submodule k V) := Submodule.mem_inf.mpr ⟨hker, hC₁⟩
     rw [hc₁.inf_eq_bot, Submodule.mem_bot] at hbot

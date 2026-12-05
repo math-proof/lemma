@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
 open Module SymplecticLinearAlgebra
 
-
-namespace SymplecticLinearAlgebra
 
 /--
 [IsSymplecticForm.orthogonal_top_eq_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticLinearAlgebra.lean)
 -/
 @[path]
-lemma IsSymplecticForm.orthogonal_top_eq_bot
+private lemma main
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -22,8 +21,6 @@ lemma IsSymplecticForm.orthogonal_top_eq_bot
 -- proof
   LinearMap.BilinForm.orthogonal_top_eq_bot
     ((LinearMap.IsRefl.nondegenerate_iff_separatingLeft hΩ.alt.isRefl).mpr hΩ.nondeg)
-
-end SymplecticLinearAlgebra
 
 /--
 [sympl_skew](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticLinearAlgebra.lean)
@@ -37,7 +34,7 @@ private lemma sympl_skew_eq
 -- given
   (hAlt : Ω.IsAlt) :
 -- imply
-  Ω x y = -(Ω y x) := by
+  Ω x y = -Ω y x := by
 -- proof
   apply SymplecticLinearAlgebra.sympl_skew hAlt x y
 
@@ -109,3 +106,4 @@ private lemma ker_symplRestrict_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

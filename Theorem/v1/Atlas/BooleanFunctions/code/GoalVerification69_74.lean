@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.BooleanFunctions.code.UncoveredBatch3
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.UncoveredBatch3
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Poincare
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Poincare
 open Finset BigOperators
 
 
@@ -24,7 +24,7 @@ example {n : ℕ} (f : (Fin n → Bool) → Bool) (hf : IsMonotone f) (i : Fin n
 
 example {n : ℕ} (f : BoolFn n) :
     variance f ≤ totalInfluenceReal f :=
-  poincare_inequality f
+  Bool.Atlas.v1.BooleanFunctions.code.Poincare f
 
 
 example {n : ℕ} (hn : 0 < n) (δ : ℝ) :

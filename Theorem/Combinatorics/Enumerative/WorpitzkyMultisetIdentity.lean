@@ -55,7 +55,7 @@ theorem desPrefix_le_self {m K : ℕ} (w : Fin K → Fin m) (n : ℕ) :
     rw [desPrefix_zero]
   | succ n ih =>
     rw [desPrefix_succ]
-    have h1 := desInd_le_one w n
+    have h1 : desInd w n ≤ 1 := by unfold desInd; split_ifs <;> omega
     omega
 
 theorem desInd_eq_zero_of_ge {m K : ℕ} (w : Fin K → Fin m)

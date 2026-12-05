@@ -9,7 +9,6 @@ public section
 /--
 [infinite_support_wimanTaylorCoefficient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/InfiniteTaylorSupport.lean)
 -/
-@[path]
 public lemma infinite_support_wimanTaylorCoefficient
   {f : ℂ → ℂ}
 -- given

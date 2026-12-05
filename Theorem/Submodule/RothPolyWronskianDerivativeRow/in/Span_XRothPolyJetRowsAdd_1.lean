@@ -141,7 +141,7 @@ public import Theorem.Real.Rpow_MulAdd__Sub.le.Pow_RothRidoutExponent.of.In_Supp
 public import Lemma.Fin.EqRothMvHasse0
 public import Lemma.Fin.InjectiveRothBoxIndex
 public import Lemma.Fin.RothMvWeight.ge.Zero.of.RothMvIndex
-public import Theorem.Matrix.RothHasseEval_1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
+public import Lemma.Matrix.RothHasseEval_1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
 public import Lemma.Fin.RothRidoutComplement.eq.Sub.of.RothMvIndex
 public import Lemma.Fin.DegreeRothAuxTerm.lt.NatDegreeRothIntegralPolynomial.of.RothBox.IsAlgebraic
 public import Lemma.Rat.NatDegreeRothIntegralPolynomial.Gt_0.of.IsAlgebraic
@@ -153,7 +153,7 @@ public import Lemma.Fin.CoeffRothLastSlice.eq.CoeffRothLastIndex.of.RothMvIndex
 public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0
 public import Theorem.Real.Finite.of.LtSum_Add_Add2.All_Ge_0.All_Ge_0.Le_1.Gt_0.IsAlgebraic
 public import Lemma.Polynomial.EvalRothPowerCoord.eq.Pow.of.EqEval_0
-public import Theorem.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
+public import Lemma.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
 public import Lemma.Fin.RothMvL1.Gt_0.of.Ne_0
 public import Theorem.Fin.Any_LtRothMvWeightAndNeEvalRothMvHasse_0.of.NotRothMvVanishesBelow
 public import Lemma.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
@@ -214,7 +214,7 @@ public import Lemma.Fin.RothMvVanishesBelow_Max
 public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 public import Lemma.Polynomial.Any_And_Le_AddNatDegree1AndAll_Eq_CoeffAndAll_LeNatDegreeAndLinearIndependentAndLinearIndependentAndEq_Sum_MulCMap.of.Ne_0
 public import Lemma.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
-public import Theorem.Matrix.RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
+public import Lemma.Matrix.RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
 public import Lemma.Fin.AddMul_RothMvWeightMul_RothMvWeight_RothRidoutComplement.eq.Sum_AddDivMulDivMul_Sub.of.All_Le.RothMvIndex
 public import Lemma.Fin.RothDegreeBoundOver
 public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse

@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.EqTakeAppend.of.Eq_Length
 public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
-public import Theorem.Nat.Le.of.Le.Le
+public import Lemma.Nat.Le.of.Le.Le
 open List Nat
 public section
 

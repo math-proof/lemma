@@ -366,7 +366,7 @@ theorem algebraic_abstract_consistency
 -- imply
   (lD k A I : ℤ) - (lKD k A I : ℤ) = (RiemannRochGeneral.lineBundleDegree k A I : ℤ) + 1 - g := by
 -- proof
-  have := hrr.rr_formula I hI
+  have := Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannFormRR (k := k) (A := A) hrr hI
   rw [divisorEulerChar] at this
   linarith
 

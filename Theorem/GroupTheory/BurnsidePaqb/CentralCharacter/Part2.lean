@@ -3,7 +3,7 @@ public import Mathlib.RepresentationTheory.Character
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 public import Theorem.GroupTheory.BurnsidePaqb.ClassSum.Part3
-public import Theorem.Nat.ConjClass.of.IsConj
+public import Lemma.Nat.ConjClass.of.IsConj
 public import Def.GroupTheory.BurnsidePaqb.CentralCharacter
 
 
