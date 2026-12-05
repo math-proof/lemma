@@ -1,6 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.LeAdd_1.of.Lt
+public import Lemma.Nat.LeAdd_1.of.Lt
+public import Instance.Data.Int.Integers
 open Nat
 public section
 

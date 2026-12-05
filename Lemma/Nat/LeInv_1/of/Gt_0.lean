@@ -1,5 +1,6 @@
 import Lemma.Rat.LeInvS.of.Ge.Gt_0
 import Lemma.Nat.LeAdd_1.of.Lt
+import Instance.Data.Int.Integers
 open Nat Rat
 
 

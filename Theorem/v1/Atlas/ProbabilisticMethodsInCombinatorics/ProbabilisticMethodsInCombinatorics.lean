@@ -72,7 +72,7 @@ public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.S
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.SidorenkoConlonFoxSudakov
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.SpaceFillingCurve
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.SubGaussian
-public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.TournamentHamilton
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.TournamentHamilton
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.TournamentHamiltonCycles
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.TournamentHamiltonPaths
 public import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Certifiable

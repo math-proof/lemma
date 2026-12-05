@@ -1,17 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.TangentConeExceptionalLocus.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.TangentConeExceptionalLocus.Part2
 open Polynomial TangentCone
 
-
-namespace TangentCone
 
 /--
 [monomial_mem_reesAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentConeExceptionalLocus.lean)
 -/
 @[path]
-lemma monomial_mem_reesAlgebra
-  {R : Type*}
+private lemma monomial_mem_reesAlgebra_aux
   [CommRing R]
   {I : Ideal R}
   {n : ℕ}
@@ -24,19 +22,16 @@ lemma monomial_mem_reesAlgebra
   intro i
   simp only [Polynomial.coeff_monomial]
   split_ifs with h
-  · subst h; exact ha
+  ·
+    subst h
+    exact ha
   · exact (I ^ i).zero_mem
-
-end TangentCone
-
-namespace TangentCone
 
 /--
 [reesToAssocGraded_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentConeExceptionalLocus.lean)
 -/
 @[path]
-lemma reesToAssocGraded_surjective
-  {R : Type*}
+private lemma reesToAssocGraded_surjective_aux
   [CommRing R]
   {I : Ideal R}
   {n : ℕ} :
@@ -45,20 +40,16 @@ lemma reesToAssocGraded_surjective
 -- proof
   intro x
   obtain ⟨⟨a, ha⟩, hx⟩ := Submodule.Quotient.mk_surjective _ x
-  refine ⟨⟨Polynomial.monomial n a, monomial_mem_reesAlgebra R I n a ha⟩, ?_⟩
+  refine ⟨⟨Polynomial.monomial n a,
+    monomial_mem_reesAlgebra_aux (R := R) (I := I) (n := n) (a := a) ha⟩, ?_⟩
   simp only [reesToAssocGradedComponent, assocGradedProj, Polynomial.coeff_monomial]
   exact hx
-
-end TangentCone
-
-namespace TangentCone
 
 /--
 [reesToAssocGraded_eq_zero_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentConeExceptionalLocus.lean)
 -/
 @[path]
-lemma reesToAssocGraded_eq_zero_iff
-  {R : Type*}
+private lemma reesToAssocGraded_eq_zero_iff_aux
   [CommRing R]
   {I : Ideal R}
   {n : ℕ}
@@ -68,23 +59,17 @@ lemma reesToAssocGraded_eq_zero_iff
 -- proof
   unfold reesToAssocGradedComponent assocGradedProj
   constructor
-  · intro h
-    have hmem : (⟨(↑f : Polynomial R).coeff n, f.2 n⟩ : ↥(I ^ n : Submodule R R)) ∈
-      Submodule.comap (I ^ n).subtype (I ^ (n + 1) : Submodule R R) :=
-      (Submodule.Quotient.mk_eq_zero _).mp h
-    exact hmem
+  ·
+    intro h
+    exact (Submodule.Quotient.mk_eq_zero
+      (Submodule.comap (I ^ n).subtype (I ^ (n + 1) : Submodule R R))).mp h
   · exact fun h => (Submodule.Quotient.mk_eq_zero _).mpr h
-
-end TangentCone
-
-namespace TangentCone
 
 /--
 [mem_reesAugmentationIdeal_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/TangentConeExceptionalLocus.lean)
 -/
 @[path]
-lemma mem_reesAugmentationIdeal_iff
-  {R : Type*}
+private lemma main
   [CommRing R]
   {I : Ideal R}
   {f : reesAlgebra I} :
@@ -92,13 +77,13 @@ lemma mem_reesAugmentationIdeal_iff
   f ∈ reesAugmentationIdeal R I ↔ ∀ n, reesToAssocGradedComponent R I n f = 0 := by
 -- proof
   constructor
-  · intro hf n; exact (reesToAssocGraded_eq_zero_iff R I n f).mpr (hf n)
-  · intro hf n; exact (reesToAssocGraded_eq_zero_iff R I n f).mp (hf n)
-/-- The tangent cone `Spec(gr_I(R))` is isomorphic to `Spec` of the quotient of
-the Rees algebra by its augmentation ideal, exhibiting the cone over the
-exceptional locus of the blowup (Def 38, Lec 19; Prop 38, Lec 20). -/
-
-end TangentCone
+  ·
+    intro hf n
+    exact (reesToAssocGraded_eq_zero_iff_aux (R := R) (I := I) (n := n) (f := f)).mpr (hf n)
+  ·
+    intro hf n
+    exact (reesToAssocGraded_eq_zero_iff_aux (R := R) (I := I) (n := n) (f := f)).mp (hf n)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

@@ -2,6 +2,7 @@ import Lemma.Rat.Floor.gt.Sub_1
 import Lemma.Int.LtSubS.is.Lt
 import Lemma.Nat.Gt.of.Gt.Gt
 import Lemma.Nat.LeAdd_1.of.Lt
+import Instance.Data.Int.Integers
 open Nat Int Rat
 
 

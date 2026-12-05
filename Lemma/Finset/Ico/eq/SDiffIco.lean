@@ -8,6 +8,7 @@ import Lemma.Finset.NotIn.of.In_SDiff
 import Lemma.Finset.In.of.In_SDiff
 import Lemma.Finset.In_SDiff.is.In.NotIn
 import Lemma.Finset.In_Ico.is.Le.Lt
+import Instance.Data.Int.Integers
 open Nat Bool Finset
 
 

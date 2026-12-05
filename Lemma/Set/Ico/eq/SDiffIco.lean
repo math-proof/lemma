@@ -7,6 +7,7 @@ import Lemma.Set.Lt.of.In_Ico
 import Lemma.Set.In_SDiff.is.In.NotIn
 import Lemma.Set.NotIn.is.In_SDiff
 import Lemma.Set.In.of.In_SDiff
+import Instance.Data.Int.Integers
 open Set Bool Nat
 
 

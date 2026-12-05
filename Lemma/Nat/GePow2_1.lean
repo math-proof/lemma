@@ -1,6 +1,7 @@
 import Lemma.Nat.Pow2.gt.Zero
 import Lemma.Nat.LeAdd_1.of.Lt
 import Lemma.Nat.EqAdd0
+import Instance.Data.Int.Integers
 open Nat
 
 

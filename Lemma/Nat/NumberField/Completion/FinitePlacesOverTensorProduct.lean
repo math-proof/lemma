@@ -1,19 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.NumberField.Completion.FinitePlacesOverTensorProduct
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.NumberField.Completion.FinitePlacesOverTensorProduct
 open scoped NumberField
 open TensorProduct
+open IsDedekindDomain HeightOneSpectrum
 open scoped IsDedekindDomain.HeightOneSpectrum.CompletionTensorProduct
-open IsDedekindDomain.HeightOneSpectrum
 
-
-namespace IsDedekindDomain.HeightOneSpectrum
 
 /--
 [completionTensorProductComponent_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/FinitePlacesOverTensorProduct.lean)
 -/
 @[path]
-lemma completionTensorProductComponent_tmul
+private lemma completionTensorProductComponent_tmul_aux
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
   {w : v.placesOver L}
@@ -26,15 +25,11 @@ lemma completionTensorProductComponent_tmul
 -- proof
   rfl
 
-end IsDedekindDomain.HeightOneSpectrum
-
-namespace IsDedekindDomain.HeightOneSpectrum
-
 /--
 [completionTensorProductMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/FinitePlacesOverTensorProduct.lean)
 -/
 @[path]
-lemma completionTensorProductMap_apply
+private lemma completionTensorProductMap_apply_aux
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
   {t : v.adicCompletion K ⊗[K] L}
@@ -44,15 +39,11 @@ lemma completionTensorProductMap_apply
 -- proof
   rfl
 
-end IsDedekindDomain.HeightOneSpectrum
-
-namespace IsDedekindDomain.HeightOneSpectrum
-
 /--
 [completionTensorProductMap_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/FinitePlacesOverTensorProduct.lean)
 -/
 @[path]
-lemma completionTensorProductMap_tmul
+private lemma completionTensorProductMap_tmul_aux
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
   {x : v.adicCompletion K}
@@ -65,17 +56,13 @@ lemma completionTensorProductMap_tmul
 -- proof
   rfl
 
-end IsDedekindDomain.HeightOneSpectrum
-
-namespace IsDedekindDomain.HeightOneSpectrum
-
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 800000 in
 /--
 [completionTensorProductMap_pi_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/FinitePlacesOverTensorProduct.lean)
 -/
 @[path]
-lemma completionTensorProductMap_pi_eval
+private lemma main
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
   (w : v.placesOver L) :
@@ -88,8 +75,6 @@ lemma completionTensorProductMap_pi_eval
   ext t
   rfl
 
-end IsDedekindDomain.HeightOneSpectrum
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

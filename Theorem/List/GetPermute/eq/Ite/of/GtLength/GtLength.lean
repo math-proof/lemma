@@ -21,7 +21,7 @@ public import Lemma.List.GetDrop.eq.Get_Add.of.GtLength_Add
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Theorem.Nat.Gt.is.Ge.Ne
-public import Theorem.Nat.LeAdd_1.of.Lt
+public import Lemma.Nat.LeAdd_1.of.Lt
 public import Lemma.Nat.Le_Sub.of.LeAdd
 
 public import Lemma.List.LengthSlice.eq.SubMin_Length

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.LeAdd_1.of.Lt
+public import Lemma.Nat.LeAdd_1.of.Lt
 public import Lemma.Nat.NotLe.is.Gt
 public import Theorem.Nat.LtAddS.is.Lt
 public import Lemma.Nat.Gt.of.Gt.Ge

@@ -1,17 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.BNPair.Generalized.Theorems
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterHomomorphism.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.BNPair.Generalized.Theorems
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterHomomorphism.Part2
 open GeneralizedBNPair CoxeterGroup
 
-
-namespace GeneralizedBNPair
 
 /--
 [Tt_le_Bt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/TypePreserving.lean)
 -/
 @[path]
-private lemma Tt_le_Bt
+private lemma Tt_le_Bt_aux
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -22,16 +21,12 @@ private lemma Tt_le_Bt
 -- proof
   gbp.Tt_eq ▸ inf_le_left
 
-end GeneralizedBNPair
-
-namespace CoxeterGroup
-
 /--
 [simple_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/CoxeterHomomorphism.lean)
 Via `coxeterRepresentation_simple`: equal simple reflections give equal `sigmaLinearEquiv`, which distinguish basis vectors.
 -/
 @[path]
-private lemma simple_injective
+private lemma simple_injective_aux
   [DecidableEq B]
   [Fintype B]
   [Group W]
@@ -58,15 +53,11 @@ private lemma simple_injective
     rw [hσ]
   linarith
 
-end CoxeterGroup
-
-namespace GeneralizedBNPair
-
 /--
 [Tlifted_le_Blifted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/Theorems.lean)
 -/
 @[path]
-private lemma Tlifted_le_Blifted
+private lemma Tlifted_le_Blifted_aux
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -78,15 +69,11 @@ private lemma Tlifted_le_Blifted
   unfold Tlifted Blifted
   exact Subgroup.map_mono (gbp.strictBNPair.T_eq ▸ inf_le_left)
 
-end GeneralizedBNPair
-
-namespace GeneralizedBNPair
-
 /--
 [Tlifted_le_Nlifted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/Theorems.lean)
 -/
 @[path]
-private lemma Tlifted_le_Nlifted
+private lemma Tlifted_le_Nlifted_aux
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -98,15 +85,11 @@ private lemma Tlifted_le_Nlifted
   unfold Tlifted Nlifted
   exact Subgroup.map_mono (gbp.strictBNPair.T_eq ▸ inf_le_right)
 
-end GeneralizedBNPair
-
-namespace GeneralizedBNPair
-
 /--
 [T_le_Tt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/Generalized/Theorems.lean)
 -/
 @[path]
-private lemma T_le_Tt
+private lemma main
   [Fintype B_idx]
   [DecidableEq B_idx]
   [Group Gt]
@@ -116,11 +99,9 @@ private lemma T_le_Tt
   gbp.Tlifted ≤ gbp.Tt :=
 -- proof
   gbp.Tt_eq ▸ le_inf
-    (le_trans Tlifted_le_Blifted gbp.B_le_Bt)
-    (le_trans Tlifted_le_Nlifted gbp.N_le_Nt)
-
-end GeneralizedBNPair
+    (le_trans Tlifted_le_Blifted_aux gbp.B_le_Bt)
+    (le_trans Tlifted_le_Nlifted_aux gbp.N_le_Nt)
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-05

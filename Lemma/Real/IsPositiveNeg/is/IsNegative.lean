@@ -5,15 +5,11 @@ public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.Roots
 open Finset BigOperators CoxeterGroup
 
 
-public section
-
-namespace CoxeterGroup
-
 /--
 [neg_isPositive_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem neg_isPositive_iff
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {v : B → ℝ} :
@@ -22,22 +18,18 @@ private theorem neg_isPositive_iff
 -- proof
   simp only [IsPositive, IsNegative, Pi.neg_apply, neg_nonneg]
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [IsPositive.smul_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem IsPositive.smul_nonneg
+private lemma isPositive_smul_nonneg_aux
   [DecidableEq B]
   [Fintype B]
   {v : B → ℝ}
   {c : ℝ}
 -- given
   (hv : IsPositive v)
-  (hc : 0 ≤ c) :
+  (hc : c ≥ 0) :
 -- imply
   IsPositive (c • v) := by
 -- proof
@@ -45,15 +37,11 @@ private theorem IsPositive.smul_nonneg
   simp only [Pi.smul_apply, smul_eq_mul]
   exact mul_nonneg hc (hv s)
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [IsPositive.add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem IsPositive.add
+private lemma isPositive_add_aux
   [DecidableEq B]
   [Fintype B]
   {v w : B → ℝ}
@@ -67,13 +55,11 @@ private theorem IsPositive.add
   simp only [Pi.add_apply]
   linarith [hv s, hw s]
 
-end CoxeterGroup
-
 /--
 [formVal_nonpos_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem formVal_nonpos_of_ne_eq
+private lemma formVal_nonpos_of_ne_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -89,7 +75,7 @@ private theorem formVal_nonpos_of_ne_eq
 [sigmaLin_preserves_positive_off_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem sigmaLin_preserves_positive_off_diagonal_eq
+private lemma sigmaLin_preserves_positive_off_diagonal_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -105,7 +91,7 @@ private theorem sigmaLin_preserves_positive_off_diagonal_eq
 [sigma_coord_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem sigma_coord_ne_eq
+private lemma sigma_coord_ne_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -123,7 +109,7 @@ private theorem sigma_coord_ne_eq
 [sigma_coord_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/Roots.lean)
 -/
 @[path]
-private theorem sigma_coord_self_eq
+private lemma sigma_coord_self_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -136,4 +122,4 @@ private theorem sigma_coord_self_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-05

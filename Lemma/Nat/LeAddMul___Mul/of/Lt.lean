@@ -1,6 +1,7 @@
 import Lemma.Nat.LeMulS.of.Le.Ge_0
 import Lemma.Nat.LeAdd_1.of.Lt
 import Lemma.Nat.MulAdd.eq.AddMulS
+import Instance.Data.Int.Integers
 open Nat
 
 

@@ -283,7 +283,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothnessJacobianCr
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothnessOmega
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SnakeLemma
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.StructureSheafColimit
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TangentConeExceptionalLocus
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.TangentConeExceptionalLocus
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TangentSpaceDim
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TateCechInfra
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TateResidueOrthogonality

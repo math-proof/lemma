@@ -15,7 +15,10 @@ scripts to run:
 - node scripts/docstring.js
   prune/verify attribute docstrings for `@[path, ...]` private lemma main
 - node scripts/lemmaPath.js
-  suggest a better lemma path if it isn't consistent; use `node scripts/lemmaMove.js` to rename the Lean lemma module if demanded
+  - suggest a better lemma path if it isn't consistent
+  - use `node scripts/lemmaMove.js` to rename the Lean lemma module if demanded
+- node scripts/search.js
+  search for similar conclusions before adding a lemma to avoid duplicating proofs
 - node scripts/delete.js
   this script maintains inverted-index table while deleting unwanted lemmas, don't delete lemma files manually
 
@@ -34,6 +37,3 @@ scripts to run:
     - For `LHS.is.RHS` tagged with `@[mp]` / `@[mpr]`, prefer the generated one-direction lemmas `RHS.of.LHS` / `LHS.of.RHS` over calling `.mp` / `.mpr` on the iff.
     - For `LHS.eq.RHS` tagged with `@[comm]`, prefer the generated commutative lemma `RHS.eq.LHS` over `simp [← LHS.eq.RHS]` or `rw [LHS.eq.RHS.symm]`.
 - Dates: never change `-- created on`. Only bump `-- updated on` when you edit the lemma.
-
-## Debugging
-- Confirm the file compiles with `lake build <Module.Name>` or `lake env lean <path/to/file.lean>`.

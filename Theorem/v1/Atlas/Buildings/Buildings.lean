@@ -22,7 +22,7 @@ public import Theorem.Set.SetMul_SetMul
 public import Theorem.v1.Atlas.Buildings.code.BNPair.CellMulParabolicProof
 public import Lemma.Set.All_In_StandardParabolic
 public import Theorem.Fin.T.eq.B
-public import Theorem.Real.In_G.of.All_Eq_SimpleToCoxeterSystemAndEqGMulMul_G.In_Tt
+public import Lemma.Real.In_G.of.All_Eq_SimpleToCoxeterSystemAndEqGMulMul_G.In_Tt
 public import Theorem.Nat.Tt.le.Bt
 public import Theorem.Nat.B.le.Closure_BruhatCell
 public import Theorem.Nat.NonemptyBruhatCell
@@ -127,7 +127,7 @@ public import Theorem.List.WordSigma.eq.AddMulS_WordSigma_E.of.All_Eq_0.Ne
 public import Theorem.Nat.StrongExchangeForBruhat
 public import Lemma.List.IsReduced_Drop.of.IsReduced
 public import Lemma.Real.IsRoot_Sigma
-public import Theorem.Real.IsPositiveNeg.is.IsNegative
+public import Lemma.Real.IsPositiveNeg.is.IsNegative
 public import Lemma.Fin.TypeA.eq.Eq
 public import Lemma.Real.BilinForm.eq.NegBilinForm
 public import Lemma.List.IsReducedDrop.of.IsReduced
