@@ -2,7 +2,7 @@ module
 public import Def.v1.Atlas.BooleanFunctions.code.Borel
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Borel
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityBounds
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono
 set_option maxHeartbeats 800000
 open Finset BigOperators Real MeasureTheory ProbabilityTheory
 
@@ -51,22 +51,22 @@ example {n : ℕ} (ρ : ℝ) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1) (f : (Fin n
 example {n : ℕ} (ρ σ : ℝ) (hρ₀ : 0 ≤ ρ) (hρσ : ρ ≤ σ)
     (f : (Fin n → Bool) → ℝ) :
     BooleanFourier.noiseStability ρ f ≤ BooleanFourier.noiseStability σ f :=
-  BooleanFourier.noiseStability_mono ρ σ hρ₀ hρσ f
+  Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono.main ρ σ hρ₀ hρσ f
 
 
 example {n : ℕ} (f : (Fin n → Bool) → ℝ) :
     BooleanFourier.noiseStability 0 f = BooleanFourier.fourierCoeff f ∅ ^ 2 :=
-  BooleanFourier.noiseStability_at_zero f
+  Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono.at_zero_aux f
 
 
 example {n : ℕ} (f : (Fin n → Bool) → Bool) :
     BooleanFourier.noiseStability 1 (fun x => BooleanFourier.boolToReal (f x)) = 1 :=
-  BooleanFourier.noiseStability_at_one_of_boolean f
+  Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono.at_one_of_boolean_aux f
 
 
 example {n : ℕ} (ρ : ℝ) (hρ₀ : 0 ≤ ρ) (hρ₁ : ρ ≤ 1) (f : (Fin n → Bool) → Bool) :
     BooleanFourier.fourierCoeff (fun x => BooleanFourier.boolToReal (f x)) ∅ ^ 2
       ≤ BooleanFourier.noiseStability ρ (fun x => BooleanFourier.boolToReal (f x)) ∧
     BooleanFourier.noiseStability ρ (fun x => BooleanFourier.boolToReal (f x)) ≤ 1 :=
-  BooleanFourier.noiseStability_bounds_of_boolean ρ hρ₀ hρ₁ f
+  Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono.bounds_of_boolean_aux ρ hρ₀ hρ₁ f
 

@@ -5,7 +5,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Policy.PendingLayout
 public import Def.CPythonListsort.Code.Transcription.MergeAt.Part3
 public import Theorem.CPythonListsort.Code.Transcription.MergeForceCollapse
-public import Theorem.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
+public import Lemma.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
 public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeAt
 public import Theorem.List.Atlas.CPythonListsort.Code.Policy.MergeAtPreservation
 

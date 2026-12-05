@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.DeletionInjectivityHelpers
 public import Theorem.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
-public import Theorem.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
+public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.UnluckyCase
 
 

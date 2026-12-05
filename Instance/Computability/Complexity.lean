@@ -68,7 +68,10 @@ instance [BitstringEncoding α] [BitstringEncoding β] : BitstringEncoding (α �
       match bitDecode block, bitDecode rest with
       | some a, some b => some (a, b)
       | _, _ => none
-  decode_encode p := by simp
+  decode_encode p := by
+    simp only [bitEncode, bitDecode]
+    rw [undelimit_delimit]
+    simp [toEncoding.decode_encode]
 
 /-- A list is encoded as the concatenation of self-delimiting blocks for its
 elements. -/

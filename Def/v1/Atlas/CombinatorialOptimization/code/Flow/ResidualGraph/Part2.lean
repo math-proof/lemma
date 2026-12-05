@@ -34,7 +34,7 @@ def IsDirectedPath (adj : V → V → Prop) (s t : V) (p : List V) : Prop :=
 def IsOriginalAugmentingPath (N : FlowNetwork V) (fl : STFlow N)
     (p : List V) : Prop :=
   p.head? = some N.s ∧ p.getLast? = some N.t ∧ p.length ≥ 2 ∧
-  p.Chain' (fun u v => N.cap u v - fl.f u v > 0 ∨ fl.f v u > 0) ∧
+  p.IsChain (fun u v => N.cap u v - fl.f u v > 0 ∨ fl.f v u > 0) ∧
   p.Nodup
 
 def IsAugmentingPath (N : FlowNetwork V) (fl : STFlow N) (p : List V) : Prop :=

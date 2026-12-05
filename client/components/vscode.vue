@@ -8,9 +8,7 @@
       <SourceControl
         v-show="currentActivity === 'scm'"
         :ref="$refs.SourceControl"
-        :commit-message="commitMessage"
-        @select="selectFile"
-        @open="openFileForEdit"
+        @open-file="openFileForEdit"
         @stage="stageFile"
         @unstage="unstageFile"
         @stage-all="stageAll"
@@ -21,7 +19,6 @@
         @refresh="loadStatus"
         @after-mutation="afterMutation"
         @notice="showNotice"
-        @commit-message="commitMessage = $event"
       />
 
       <!-- Explorer placeholder sidebar -->
@@ -272,7 +269,6 @@ const self = new Vue({
 			diff: null,
 			diffLoading: false,
 			openEditorsOpen: false, // Explorer "Open Editors" section (VSCode defaults collapsed)
-			commitMessage: '',
 			// Ctrl+P quick open (state/logic live in QuickOpen.vue)
 			quickOpen: false,
 			// Alt+Arrow switcher: open while Alt is held.
@@ -308,6 +304,8 @@ const self = new Vue({
 				textSel: null,          // cross-row selection in the editable diff pane: { anchor, focus } gIdx
 				settingsLoaded: false,  // true once api/settings.json has been applied
 				settingsTimer: null,
+				settingsDirty: false,   // a debounced save is pending (flushed on pagehide)
+				settingsBaseline: null, // snapshot last persisted; saves send only deltas
 				// Search view: the query/results state is owned by Search.vue; the
 				// parent keeps the search editor tab, the hovered path (copy path),
 				// the details toggle, and history (persisted).
@@ -320,6 +318,8 @@ const self = new Vue({
 				searchEditorSeq: 0,
 				searchDetailsOpen: false,
 				searchHistory: [],
+				// Queries executed in the editor find/replace panel (CodeMirror).
+				findHistory: [],
 		};
 	},
 
@@ -487,6 +487,7 @@ const self = new Vue({
 				openEditorsOpen: this.openEditorsOpen,
 				leftPanePct: this.leftPanePct,
 				searchHistory: this.searchHistory,
+				findHistory: this.findHistory,
 				previewFile: previewTabSetting(this.previewTab),
 				openFiles: this.plainTabs.filter((t) => !t.untitled).map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
 				activeTab: this.selected
@@ -511,9 +512,15 @@ const self = new Vue({
 			deep: true,
 			handler() {
 				if (!this.settingsLoaded) return;
+				const { patch, snapshot } = this.settingsPatch();
+				if (!Object.keys(patch).length) { this.settingsDirty = false; return; }
+				this.settingsDirty = true;
 				clearTimeout(this.settingsTimer);
 				this.settingsTimer = setTimeout(() => {
-					axios.post('api/settings', this.persistentSettings).catch(() => {});
+					this.settingsDirty = false;
+					axios.post('api/settings', patch)
+						.then(() => { this.settingsBaseline = snapshot; })
+						.catch(() => {});
 				}, 400);
 			},
 		},
@@ -562,8 +569,13 @@ const self = new Vue({
 				const anchor = preferredPath || sel.path;
 				const nearest = preferred ? null : nextChangeByPathOrder(data.changes, anchor);
 				this._pendingStageNav = null;
-				const first = preferred || nearest || data.staged[0];
-				if (first) { this.selectFile(first, !!first.staged); }
+				// Entries in `data.changes` are the working-tree side. Their `staged`
+				// flag is about the index column (an `MD` file has staged=true), so it
+				// must NOT be forwarded — selecting the change view has to stay
+				// unstaged, otherwise a worktree deletion opens as a staged diff.
+				const nextChange = preferred || nearest;
+				if (nextChange) this.selectFile(nextChange, false);
+				else if (data.staged[0]) this.selectFile(data.staged[0], true);
 				else {
 					// The diff preview no longer exists. Drop that stale preview
 					// and fall back to the first pinned file/search tab, if any.
@@ -665,23 +677,11 @@ const self = new Vue({
 			if (this.selected) this.loadDiff(); else this.diff = null;
 		},
 
+		/* Opening an SCM entry is implemented by SourceControl (it owns the click);
+		   this delegator keeps programmatic callers — status reconciliation,
+		   keyboard flows — working unchanged. */
 		selectFile(f, staged) {
-			if (!f) return;
-			// Untracked files have no baseline to compare against — open them as
-			// a normal editable file instead of a diff.
-			if (f.untracked) { this.openFileForEdit(f); return; }
-			// VSCode opens a deletion in a normal editor showing the last committed
-			// content — there is no diff editor for a file that no longer exists.
-			if (staged ? f.x === 'D' : f.y === 'D') { this.openDeletedFile(f, staged); return; }
-			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
-			this.stashUntitled();
-			this.restorePanelForEditor();
-			this.searchEditorActiveId = null;
-			this.pinnedPath = null;
-			this.previewTab = { path: f.path, staged: !!staged };
-			this.selected = { path: f.path, staged: !!staged };
-			this.trimOpenEditors();
-			this.loadDiff();
+			return (this.SourceControl?.selectFile ?? (() => null))(f, staged);
 		},
 		setView(staged) {
 			if (!this.selected) return;
@@ -987,8 +987,46 @@ const self = new Vue({
 			window.addEventListener('mouseup', onUp);
 			e.preventDefault();
 		},
+		/* Only the keys that changed since the last save are POSTed. A second
+		   page (or a restored older session) therefore cannot overwrite unrelated
+		   settings — notably searchHistory — with its own stale copy. */
+		settingsPatch() {
+			const snapshot = JSON.parse(JSON.stringify(this.persistentSettings));
+			const base = this.settingsBaseline || {};
+			const patch = {};
+			for (const k of Object.keys(snapshot)) {
+				if (JSON.stringify(snapshot[k]) !== JSON.stringify(base[k])) patch[k] = snapshot[k];
+			}
+			return { patch, snapshot };
+		},
+
+		/* A reload/close can beat the 400 ms save debounce (a search then a quick
+		   reload would lose the new history entry), so flush a pending save while
+		   the page is going away. sendBeacon keeps the request alive during unload. */
+		flushSettings() {
+			if (!this.settingsLoaded || !this.settingsDirty) return;
+			clearTimeout(this.settingsTimer);
+			this.settingsDirty = false;
+			try {
+				const { patch, snapshot } = this.settingsPatch();
+				if (!Object.keys(patch).length) return;
+				this.settingsBaseline = snapshot;
+				const body = JSON.stringify(patch);
+				if (navigator.sendBeacon) {
+					navigator.sendBeacon('api/settings', new Blob([body], { type: 'application/json' }));
+				} else {
+					fetch('api/settings', {
+						method: 'POST',
+						headers: { 'Content-Type': 'application/json' },
+						body,
+						keepalive: true,
+					}).catch(() => {});
+				}
+			} catch { /* non-fatal: the next save will retry */ }
+		},
+
 		async loadSettings() {
-			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'searchHistory', 'searchDetailsOpen'];
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'searchHistory', 'findHistory', 'searchDetailsOpen'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
@@ -1052,6 +1090,7 @@ const self = new Vue({
 				for (const e of this.searchEditors) this.runSearchEditorQuery(e.id);
 			} catch { /* file missing / invalid → keep defaults */ }
 			this.settingsLoaded = true;
+			this.settingsBaseline = JSON.parse(JSON.stringify(this.persistentSettings));
 		},
 		startPanelResize(e) {
 			const startY = e.clientY;
@@ -1196,8 +1235,13 @@ const self = new Vue({
 
 		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
 
+		/* Commit message lives in SourceControl (it owns the SCM input). */
+		setCommitMessage(text) {
+			if (this.SourceControl) this.SourceControl.commitMessage = String(text || '');
+		},
+
 		async doCommit(mode = 'commit') {
-			const msg = this.commitMessage.trim();
+			const msg = String(this.SourceControl?.commitMessage || '').trim();
 			if (!msg) {
 				// Like `git commit` / VSCode: open a temporary COMMIT_EDITMSG editor.
 				try {
@@ -1217,7 +1261,7 @@ const self = new Vue({
 				}
 				const data = await this.post('commit', { message: msg, amend: mode === 'amend' });
 				if (!data.ok) { this.showNotice(data.error || 'commit failed', 'err'); await this.afterMutation(); return; }
-				this.commitMessage = '';
+				this.setCommitMessage('');
 				// Reset the temporary message file so the next commit starts fresh.
 				this.post('write', { path: '.git/COMMIT_EDITMSG', content: '' }).catch(() => {});
 				this.showNotice(`Committed ${data.commit ? data.commit.slice(0, 8) : ''}`.trim(), 'ok');
@@ -1419,7 +1463,7 @@ const self = new Vue({
 				if (this.isCommitMsgPath(this.selected.path)) {
 					const m = this.commitMessageFromEditorText(this.plainText);
 					if (m) {
-						this.commitMessage = m;
+						this.setCommitMessage(m);
 						this.showNotice('Commit message ready — click ✓ Commit.', 'ok');
 					}
 				}
@@ -1665,7 +1709,7 @@ const self = new Vue({
 							if (data && data.ok) m = this.commitMessageFromEditorText(data.content || '');
 						} catch (e) { /* ignore */ }
 					}
-					if (m) { this.commitMessage = m; commitFromEditor = true; }
+					if (m) { this.setCommitMessage(m); commitFromEditor = true; }
 					else this.showNotice('Commit aborted — empty message', 'err');
 				} else if (this.isDirty && !confirm('You have unsaved changes. Close without saving?')) return;
 				if (sel) {
@@ -1987,6 +2031,16 @@ const self = new Vue({
 	mounted() {
 		this.loadStatus();
 		this.loadSettings();
+		// The CodeMirror find panel keeps its own history (the browser's
+		// autofill popup is unreliable); it reads/writes this app-owned list.
+		window.__leanFindHistory = {
+			get: () => this.findHistory,
+			add: (q) => {
+				const v = String(q || '').trim();
+				if (!v) return;
+				this.findHistory = [v, ...this.findHistory.filter((x) => x !== v)].slice(0, 50);
+			},
+		};
 		// Capture phase: CodeMirror's keymap must not consume these chords.
 		// Alt+Left/Right preview the previous/next Open Editors entry and
 		// override the browser's Back/Forward navigation. Repeated arrows walk
@@ -2018,12 +2072,16 @@ const self = new Vue({
 			if (this.isDirty) { e.preventDefault(); e.returnValue = ''; }
 		};
 		window.addEventListener('beforeunload', this._beforeUnload);
+		this._onPageHide = () => this.flushSettings();
+		window.addEventListener('pagehide', this._onPageHide);
 	},
 
 	unmounted() {
 		clearTimeout(this._editorSwitchCommitTimer);
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
+		if (this._onPageHide) window.removeEventListener('pagehide', this._onPageHide);
+		if (window.__leanFindHistory) delete window.__leanFindHistory;
 		if (this._onEditorSwitchKeydown) window.removeEventListener('keydown', this._onEditorSwitchKeydown, true);
 		if (this._onEditorSwitchKeyup) window.removeEventListener('keyup', this._onEditorSwitchKeyup, true);
 		window.removeEventListener('blur', this.commitEditorSwitch);
@@ -2033,11 +2091,12 @@ const self = new Vue({
 
 const {
 	currentStatus, selected, diff, diffLoading, openEditorsOpen,
-	commitMessage, notice, expandedFolds, edits, saving,
+	notice, expandedFolds, edits, saving,
 	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
 	loadStatus, selectFile, setView, openFileForEdit, openTerminalFileAt, focusTerminalFolder,
+	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
 	doCommit, toggleFold,
 	onRightInput, saveFile, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,

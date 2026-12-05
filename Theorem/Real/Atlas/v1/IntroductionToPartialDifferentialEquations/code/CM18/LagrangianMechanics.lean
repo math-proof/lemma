@@ -211,11 +211,11 @@ public theorem leibniz_chain_rule
   have h_all : ∀ x : Spacetime n, ∀ ε : ℝ,
     HasDerivAt (fun ε => L (φ x + ε * ψ x)
       (spacetimeGradient (perturbedField φ ψ ε) x) x) (F' ε x) ε :=
-    fun x ε => general_chain_rule_all_eps L φ ψ x ε hL (hφ_da x) (hψ_da x)
+    fun x ε => general_chain_rule_all_eps (L := L) (φ := φ) (ψ := ψ) (x := x) (ε₀ := ε) hL (hφ_da x) (hψ_da x)
   have h_at_zero : ∀ x : Spacetime n,
     F' 0 x = dL_dφ L φ x * ψ x +
       ∑ α : Fin (n + 1), dL_dgrad L φ x α * spacetimeGradient ψ x α :=
-    fun x => (h_all x 0).unique (pointwise_chain_rule L φ ψ x hL hφ hψ)
+    fun x => (h_all x 0).unique (pointwise_chain_rule (L := L) (φ := φ) (ψ := ψ) (x := x) hL hφ hψ)
   let μ := (volume : Measure (Spacetime n)).restrict K
   haveI hfm : IsFiniteMeasure μ := by
     rw [isFiniteMeasure_restrict]; exact hK.measure_lt_top.ne

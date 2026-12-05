@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Abbrev.Analysis.Section_2_1
 public import Lemma.Nat.Eq.of.Eq_Nat_succ_cancel
-public import Theorem.Nat.Four.ne.Zero
+public import Lemma.Nat.Four.ne.Zero
 
 public section
 

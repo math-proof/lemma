@@ -58,7 +58,7 @@ noncomputable def sphereProjNorm (n k : ℕ) (hk : k ≤ n) :
   fun x => normProjFirstK n k hk (x : EuclideanSpace ℝ (Fin n))
 
 
-def IsBoundedUnitInterval (X : Ω → ℝ) (μ : Measure Ω) : Prop :=
+def IsBoundedUnitInterval {Ω : Type*} [MeasurableSpace Ω] (X : Ω → ℝ) (μ : Measure Ω) : Prop :=
   Measurable X ∧ ∀ᵐ ω ∂μ, 0 ≤ X ω ∧ X ω ≤ 1
 
 

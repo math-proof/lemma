@@ -291,7 +291,7 @@ private lemma mergeAtCall_correctnessPre
   (hgeometry : MergeAtSafetyGeometry pre scanned i call)
   (hcallComparator : call.state.key_compare = occurrenceComparator lt) :
   MergeAtCallCorrectnessPre lt pre scanned i call := by
-  rcases Array.exists_pair_split_of_getElem?_eq_some
+  rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux
     hevidence.leftSelected hevidence.rightSelected with
     ⟨before, after, _hbeforeLength, hsplit⟩
   have hleftMember : call.left ∈ pre.pending.toList := by
@@ -1448,7 +1448,7 @@ private lemma prepareMergeAt_finished_target
         _ ≤ scanned := hgeometry.pairSpan
         _ ≤ pre.listlen.toNat := hgeometry.scannedBound
         _ ≤ PY_LIST_MAX := hmax
-    rcases Array.exists_pair_split_of_getElem?_eq_some hleft hright with
+    rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux hleft hright with
       ⟨before, after, _hbeforeLength, hpendingSplit⟩
     have hleftMember : left ∈ pre.pending.toList := by
       rw [hpendingSplit]

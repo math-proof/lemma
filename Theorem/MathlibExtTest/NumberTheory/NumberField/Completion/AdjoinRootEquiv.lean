@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.NumberField.Completion.AdjoinRootEquiv
+public import Lemma.Nat.NumberField.Completion.AdjoinRootEquiv
 
 
 public section
@@ -31,7 +31,7 @@ example (g : Polynomial K)
       (g.map (algebraMap K (v.adicCompletion K))) = 0) :
     Nonempty (w.adicCompletion L ≃ₐ[v.adicCompletion K]
       AdjoinRoot (g.map (algebraMap K (v.adicCompletion K)))) :=
-  adicCompletion_algEquiv_adjoinRoot_of_root v w g hg hdeg x hx
+  Nat.NumberField.Completion.AdjoinRootEquiv (v := v) (w := w) (g := g) (x := x) hg hdeg hx
 
 example (g : Polynomial K)
     (hg : Irreducible (g.map (algebraMap K (v.adicCompletion K))))
@@ -42,7 +42,7 @@ example (g : Polynomial K)
     (y : w.adicCompletion L) :
     ∃ _ : AdjoinRoot (g.map (algebraMap K (v.adicCompletion K))), True := by
   obtain ⟨e⟩ :=
-    adicCompletion_algEquiv_adjoinRoot_of_root v w g hg hdeg x hx
+    Nat.NumberField.Completion.AdjoinRootEquiv (v := v) (w := w) (g := g) (x := x) hg hdeg hx
   exact ⟨e y, trivial⟩
 
 end IsDedekindDomain.HeightOneSpectrum

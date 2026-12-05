@@ -58,7 +58,7 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Majority
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseSemigroup
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseStability
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityBounds
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.NoiseStabilityMono
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Poincare
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Theorem45
 public import Def.v1.Atlas.BooleanFunctions.code.Borel

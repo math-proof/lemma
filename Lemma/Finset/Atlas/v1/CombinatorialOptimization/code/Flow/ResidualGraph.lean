@@ -5,15 +5,11 @@ public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.ResidualGraph.Par
 open Finset BigOperators NetworkFlow
 
 
-public section
-
-namespace NetworkFlow
-
 /--
 [resAdj_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ResidualGraph.lean)
 -/
 @[path]
-theorem resAdj_iff
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -24,24 +20,22 @@ theorem resAdj_iff
 -- proof
   unfold resAdj resCap
   constructor
-  · intro h
+  ·
+    intro h
     by_contra hc
     push_neg at hc
     linarith [hc.1, hc.2, fl.flow_cap u v, fl.flow_nonneg v u]
-  · intro h
+  ·
+    intro h
     cases h with
     | inl h => linarith [fl.flow_nonneg v u]
     | inr h => linarith [fl.flow_cap u v, N.cap_nonneg u v]
-
-end NetworkFlow
-
-namespace NetworkFlow
 
 /--
 [augmentingPath_iff_residualPath'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ResidualGraph.lean)
 -/
 @[path]
-theorem augmentingPath_iff_residualPath'
+private lemma augmenting_path_iff_aux
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -51,30 +45,32 @@ theorem augmentingPath_iff_residualPath'
   IsOriginalAugmentingPath N fl p ↔ IsDirectedPath (resAdj N fl) N.s N.t p := by
 -- proof
   unfold IsOriginalAugmentingPath IsDirectedPath
-  have chain_iff : p.Chain' (fun u v => N.cap u v - fl.f u v > 0 ∨ fl.f v u > 0) ↔
+  have chain_iff : p.IsChain (fun u v => N.cap u v - fl.f u v > 0 ∨ fl.f v u > 0) ↔
     (∀ i : ℕ, (hi : i + 1 < p.length) →
       resAdj N fl (p.get ⟨i, by omega⟩) (p.get ⟨i + 1, hi⟩)) := by
-    rw [show p.Chain' _ = p.IsChain _ from rfl, List.isChain_iff_getElem]
+    rw [List.isChain_iff_getElem]
     constructor
-    · intro h i hi
-      rw [resAdj_iff]
+    ·
+      intro h i hi
+      rw [main]
       exact h i hi
-    · intro h i hi
-      rw [← resAdj_iff]
+    ·
+      intro h i hi
+      rw [← main]
       exact h i hi
   constructor
-  · rintro ⟨hhead, hlast, hlen, hchain, hnodup⟩
+  ·
+    rintro ⟨hhead, hlast, hlen, hchain, hnodup⟩
     exact ⟨hlen, hhead, hlast, hnodup, chain_iff.mp hchain⟩
-  · rintro ⟨hlen, hhead, hlast, hnodup, hadj⟩
+  ·
+    rintro ⟨hlen, hhead, hlast, hnodup, hadj⟩
     exact ⟨hhead, hlast, hlen, chain_iff.mpr hadj, hnodup⟩
-
-end NetworkFlow
 
 /--
 [resCap_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/CombinatorialOptimization/code/Flow/ResidualGraph.lean)
 -/
 @[path]
-private theorem resCap_nonneg_eq
+private lemma res_cap_nonneg_aux
   [Fintype V]
   [DecidableEq V]
   {N : FlowNetwork V}
@@ -87,3 +83,4 @@ private theorem resCap_nonneg_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

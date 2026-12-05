@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.ResidualGraph.Part2
-public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
 open Finset BigOperators
 
 

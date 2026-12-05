@@ -31,8 +31,11 @@ lemma finsuppProd_countFinsupp_eq (I : (FractionalIdeal R⁰ K)ˣ) :
   symm
   apply finprod_eq_finset_prod_of_mulSupport_subset
   intro v hv
-  simp only [Finset.mem_coe, Set.Finite.mem_toFinset]
+  simp only [Finset.mem_coe]
   rw [Function.mem_mulSupport] at hv
-  intro h; exact hv (by rw [h, zpow_zero])
+  have hv0 : FractionalIdeal.count K v (I : FractionalIdeal R⁰ K) ≠ 0 := by
+    intro h0
+    exact hv (by rw [h0, zpow_zero])
+  exact (FractionalIdeal.finite_factors (I : FractionalIdeal R⁰ K)).mem_toFinset.mpr hv0
 
 end IdealFactorization

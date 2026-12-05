@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.GradedAlgebra.MultigradedPoincareCoefficients
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.GradedAlgebra.MultigradedPoincareCoefficients
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [multigradedPoincareCoefficients_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/GradedAlgebra/MultigradedPoincareCoefficients.lean)
 -/
 @[path]
-lemma multigradedPoincareCoefficients_apply
+private lemma main
   {K : Type u} [Field K]
   {n : ℕ}
   {M : Type u} [AddCommGroup M] [Module (MvPolynomial (Fin n) K) M] [Module K M]
@@ -27,15 +26,11 @@ lemma multigradedPoincareCoefficients_apply
 -- proof
   rfl
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [multigradedPoincareCoefficients_eq_of_resolutionComparison](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/GradedAlgebra/MultigradedPoincareCoefficients.lean)
 -/
 @[path]
-lemma multigradedPoincareCoefficients_eq_of_resolutionComparison
+private lemma eq_of_resolution_comparison_aux
   {K : Type u} [Field K]
   {n : ℕ}
   {M : Type u} [AddCommGroup M] [Module (MvPolynomial (Fin n) K) M] [Module K M]
@@ -55,10 +50,8 @@ lemma multigradedPoincareCoefficients_eq_of_resolutionComparison
   cases p with
   | mk i α =>
     unfold multigradedPoincareCoefficients
-    exact multigradedBettiNumber_eq_of_resolutionComparison comparison α i
-
-end MetaMathlibExt
+    exact multigradedBettiNumber_eq_of_resolutionComparison (comparison := comparison) (α := α) (i := i)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

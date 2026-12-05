@@ -29,6 +29,7 @@ import { sql } from "@codemirror/lang-sql";
 import { markdown } from "@codemirror/lang-markdown";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { leanMode } from "../js/codemirror-lean.js";
+import { VSCodeSearchPanel } from "../js/findHistory.js";
 
 const props = defineProps({
   text: String,
@@ -84,51 +85,8 @@ const vscodeTheme = EditorView.theme({
     backgroundColor: '#264f78',
   },
   '.cm-selectionMatch': { backgroundColor: 'rgba(173, 214, 255, 0.15)' },
-  // In-file Find/Replace panel (VSCode dark colors).
-  '.cm-panels': {
-    backgroundColor: '#252526',
-    color: '#cccccc',
-    borderBottom: '1px solid #3c3c3c',
-    fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif',
-    fontSize: '12px',
-  },
-  '.cm-panels.cm-panels-top': { borderBottom: '1px solid #3c3c3c' },
-  '.cm-search.cm-panel': { padding: '6px 28px 6px 8px' },
-  '.cm-search input': {
-    height: '24px',
-    boxSizing: 'border-box',
-    padding: '2px 6px',
-    border: '1px solid #3c3c3c',
-    borderRadius: '2px',
-    backgroundColor: '#313131',
-    color: '#cccccc',
-    fontSize: '12px',
-    outline: 'none',
-  },
-  '.cm-search input:focus': { borderColor: '#007fd4' },
-  '.cm-search input[type="checkbox"]': {
-    width: '13px', height: '13px', padding: 0, accentColor: '#007fd4',
-    verticalAlign: 'middle',
-  },
-  '.cm-search button': {
-    height: '24px',
-    padding: '0 8px',
-    border: '1px solid #3c3c3c',
-    borderRadius: '2px',
-    backgroundColor: '#3c3c3c',
-    color: '#cccccc',
-    fontSize: '11px',
-    cursor: 'pointer',
-  },
-  '.cm-search button:hover': { backgroundColor: '#4a4a4a' },
-  '.cm-search label': { color: '#cccccc', fontSize: '11px' },
-  '.cm-search [name="close"]': {
-    top: '4px !important', right: '6px !important',
-    width: '20px', height: '20px',
-    backgroundColor: 'transparent !important',
-    border: 'none !important', color: '#cccccc',
-    fontSize: '16px', lineHeight: '20px', cursor: 'pointer',
-  },
+  // The Find/Replace widget itself is a custom VSCode-style panel
+  // (see js/findHistory.js); this theme only styles the match highlights.
   '.cm-searchMatch': { backgroundColor: 'rgba(234, 92, 0, 0.33)' },
   '.cm-searchMatch-selected': {
     backgroundColor: 'rgba(0, 127, 212, 0.55)',
@@ -198,7 +156,7 @@ const self = new Vue({
       bracketMatching(),
       indentOnInput(),
       highlightSelectionMatches(),
-      search({ top: true }),
+      search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
       this._lang.of(languageFor(this.path)),
       syntaxHighlighting(vscodeHighlight),
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),

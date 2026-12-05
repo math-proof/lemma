@@ -883,6 +883,8 @@ const SETTING_DEFAULTS = {
   openEditorsOpen: false,
   leftPanePct: 50,
   searchHistory: [],
+  // In-editor find (Ctrl+F) queries, newest first, max 50.
+  findHistory: [],
   searchDetailsOpen: false,
   // Current sidebar query/criteria (results are re-run after restore).
   searchSidebar: null,
@@ -904,6 +906,21 @@ function sanitizeSettings(raw) {
     const v = raw[key];
     if (key === 'searchHistory') {
       if (Array.isArray(v)) out[key] = v.filter((x) => typeof x === 'string' && x.trim()).slice(0, 50);
+      continue;
+    }
+    if (key === 'findHistory') {
+      // Non-empty strings only, newest-first order kept, duplicates dropped.
+      if (Array.isArray(v)) {
+        const seen = new Set();
+        const list = [];
+        for (const x of v) {
+          if (typeof x !== 'string' || !x.trim() || seen.has(x)) continue;
+          seen.add(x);
+          list.push(x);
+          if (list.length >= 50) break;
+        }
+        out[key] = list;
+      }
       continue;
     }
     if (key === 'searchSidebar') {

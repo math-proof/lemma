@@ -1,4 +1,4 @@
-import Theorem.Int.MulSub.eq.SubMulS
+import Lemma.Int.MulSub.eq.SubMulS
 import Lemma.Vector.GetSub.eq.SubGetS
 import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.GetMul.eq.MulGet

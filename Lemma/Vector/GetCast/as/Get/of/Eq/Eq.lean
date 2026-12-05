@@ -1,10 +1,5 @@
-import Theorem.SEq.IffSEqS
 import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
 import Initialize.Tactic.Attr.Basic
 import Instance.Data.Fin.Fun
 
@@ -21,7 +16,7 @@ private lemma left
 -- proof
   aesop
 
-@[path, Fun, cast, cast.Fun]
+@[path]
 private lemma Fun_left
 -- given
   (h_n : n = n')
@@ -29,16 +24,18 @@ private lemma Fun_left
   (v : Fin m → Fin n → α)
   (i : Fin m) :
 -- imply
-  (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] ≃ v[i] := by
+  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] v[i] := by
 -- proof
-  aesop
+  cases h_n
+  cases h_m
+  simp [Function.SEq]
 
 /--
 attribute generated:
 - [path](?lemma=Vector.GetCast.as.Get.of.Eq.Eq)
-- [fin](?lemma=Vector.GetCast.as.Get.of.Eq.Eq)
-- [cast](?lemma=Vector.GetCast.as.Get.of.Eq.Eq)
-- [cast.fin](?lemma=Vector.GetCast.as.Get.of.Eq.Eq)
+- [fin](?lemma=Vector.GetCast.as.Get.of.Eq.Eq.fin)
+- [cast](?lemma=Vector.GetCast.eq.Cast_Get.of.Eq.Eq)
+- [cast.fin](?lemma=Vector.GetCast.eq.Cast_Get.of.Eq.Eq.fin)
 -/
 @[path, fin, cast, cast.fin]
 private lemma main
@@ -52,7 +49,7 @@ private lemma main
 -- proof
   aesop
 
-@[path, Fun, cast, cast.Fun]
+@[path]
 private lemma Fun
 -- given
   (h_n : n = n')
@@ -60,10 +57,12 @@ private lemma Fun
   (v : Fin m → Fin n → α)
   (i : Fin m') :
 -- imply
-  (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] ≃ v[i.cast h_m.symm] := by
+  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] v[i.cast h_m.symm] := by
 -- proof
-  aesop
+  cases h_n
+  cases h_m
+  simp [Function.SEq]
 
 
 -- created on 2026-04-25
--- updated on 2026-11-29
+-- updated on 2026-12-05

@@ -107,7 +107,7 @@ public import Theorem.Real.SubMulMul2CosMul2SinSin_Sub.eq.SinAdd_Mul2
 public import Theorem.Nat.MulSimpleS.eq.One
 public import Theorem.List.Any_And_Eq_WordProd.of.Eq_WordProd.IsReduced.BruhatLE.ReducedSublistProperty.StrongExchangeCondition
 public import Lemma.Nat.IsLiftable_SigmaLinearEquiv
-public import Theorem.Nat.OrderOfMul.of.All_EqMul_1
+public import Lemma.Nat.OrderOfMul.of.All_EqMul_1
 public import Theorem.Nat.Any_And_EqAdd_1AndAll_Eq_Add_1.of.Gt.All_Eq_Add_1OrEqAdd_1.Eq_0
 public import Lemma.Set.InjectiveDeletionCanonicalHom.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
 public import Theorem.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
@@ -129,7 +129,7 @@ public import Lemma.List.IsReduced_Drop.of.IsReduced
 public import Lemma.Real.IsRoot_Sigma
 public import Theorem.Real.IsPositiveNeg.is.IsNegative
 public import Lemma.Fin.TypeA.eq.Eq
-public import Theorem.Real.BilinForm.eq.NegBilinForm
+public import Lemma.Real.BilinForm.eq.NegBilinForm
 public import Lemma.List.IsReducedDrop.of.IsReduced
 public import Theorem.Nat.CardSignedPermGroup.eq.MulPow2Factorial
 public import Theorem.Nat.EqBilinInversions
@@ -140,7 +140,7 @@ public import Theorem.Set.Closure_RangeAdjTransp.eq.Top
 public import Lemma.Fin.All_EqGetLift1
 public import Theorem.Fin.PermCoxeterMulEquiv_AdjTransposition.eq.Simple_A
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced
-public import Theorem.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
+public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
 public import Lemma.List.EqWordSSigma.of.WordProd
 public import Theorem.Fin.Any_And_Eq_0AndEq_1.of.Eq_0.Ne_0.IsSymm.Nondegenerate
 public import Lemma.Fin.IsFormPreserving1
@@ -168,7 +168,7 @@ public import Lemma.Real.All_All_Eq
 public import Theorem.Matrix.Eq.of.Offset.Normal.AffineHyperplaneE
 public import Theorem.Set.InteriorCarrier.eq.Empty
 public import Theorem.Real.IsLocallyFiniteAffineArr
-public import Theorem.Real.Eq.of.GetE0.LinearPartHomE
+public import Lemma.Real.Eq.of.GetE0.LinearPartHomE
 public import Theorem.Real.LinearReflection.eq.Sub_SMul.of.EqNorm_1
 public import Lemma.Real.LinearReflectionLM.eq.LinearReflection
 public import Theorem.Finset.All_In_Roots.of.WeylGroupMem

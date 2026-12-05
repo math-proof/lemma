@@ -7,7 +7,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ResidueSum
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DedekindCurve
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Def.v1.Atlas.AlgebraicGeometryI.code.SerreDualityLinear.Part4
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityGeneral
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityGeneral
 public import Def.v1.Atlas.AlgebraicGeometryI.code.ResidueSum
 public import Def.v1.Atlas.AlgebraicGeometryI.code.DedekindCurve
 

@@ -61,7 +61,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselBridgeLemmas
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselDefs
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselFactorization
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselLemmas
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.IdealFactorization
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.IdealNorms
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.IdeleNorm
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ideles

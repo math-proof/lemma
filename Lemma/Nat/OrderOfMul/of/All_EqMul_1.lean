@@ -1,19 +1,14 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.CoxeterSystemFromDeletion.Part3
 open Function Set CoxeterSystemFromDeletion
 
 
-public section
-
-namespace Definitions
-end Definitions
 /--
 [orderOf_mul_comm_of_involution](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/CoxeterSystemFromDeletion.lean)
 -/
 @[path]
-private theorem orderOf_mul_comm_of_involution_eq
+private lemma main
   [Group W]
   {gen : B → W}
   {s t : B}
@@ -30,7 +25,7 @@ private theorem orderOf_mul_comm_of_involution_eq
 [deletionCoxeterMatrix_isLiftable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/CoxeterSystemFromDeletion.lean)
 -/
 @[path]
-private theorem deletionCoxeterMatrix_isLiftable_eq
+private lemma deletion_coxeter_matrix_is_liftable_aux
   [Group W]
   {gen : B → W}
 -- given
@@ -45,7 +40,7 @@ private theorem deletionCoxeterMatrix_isLiftable_eq
 [deletionCanonicalHom_apply_simple](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/CoxeterSystemFromDeletion.lean)
 -/
 @[path]
-private theorem deletionCanonicalHom_apply_simple_eq
+private lemma deletion_canonical_hom_apply_simple_aux
   [Group W]
   {gen : B → W}
   {s : B}
@@ -61,7 +56,7 @@ private theorem deletionCanonicalHom_apply_simple_eq
 [deletionCanonicalHom_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/CoxeterSystemFromDeletion.lean)
 -/
 @[path]
-private theorem deletionCanonicalHom_surjective_eq
+private lemma deletion_canonical_hom_surjective_aux
   [Group W]
   {gen : B → W}
 -- given
@@ -75,3 +70,4 @@ private theorem deletionCanonicalHom_surjective_eq
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-05

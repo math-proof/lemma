@@ -462,7 +462,7 @@ lemma mergeAt_policyReplay
     ⟨left, right, hleft, hright, hpending, hevents⟩
   obtain ⟨leftTree, hleftTree, hleftSpan⟩ := hmatch.get? hleft
   obtain ⟨rightTree, hrightTree, hrightSpan⟩ := hmatch.get? hright
-  rcases Array.exists_pair_split_of_getElem?_eq_some hleft hright with
+  rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux hleft hright with
     ⟨before, after, hbeforeLength, hsplit⟩
   have hgeometry := hlayout.adjacentPair_geometry hleft hright
   have hadjacent :

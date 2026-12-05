@@ -219,20 +219,18 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
-const props = defineProps({
-  commitMessage: String,
-});
 const emit = defineEmits([
-  'select', 'open', 'stage', 'unstage', 'stage-all', 'unstage-all',
+  'open-file', 'stage', 'unstage', 'stage-all', 'unstage-all',
   'discard', 'discard-all', 'commit', 'refresh',
-  'commit-message', 'after-mutation', 'notice',
+  'after-mutation', 'notice',
 ]);
 
 const self = new Vue({
-  props,
-
   data() {
     return {
+      // Draft commit message typed in the SCM input (or generated from a file).
+      // Not persisted: like VSCode, it lives as long as the session.
+      commitMessage: '',
       menuOpen: false, // commit "More Actions" dropdown
       contextMenu: null, // { x, y, target, directory, staged }
       treeOpen: {}, // folder path -> false when collapsed; folders default open
@@ -532,9 +530,31 @@ const self = new Vue({
     toggleViewAsTree() { this.viewAsTree = !this.viewAsTree; },
     toggleStagedOpen() { this.stagedOpen = !this.stagedOpen; },
     toggleChangesOpen() { this.changesOpen = !this.changesOpen; },
-    onCommitInput(e) { emit('commit-message', e.target.value); },
-    selectFile(f, staged) { emit('select', f, staged); },
-    openFileForEdit(f) { emit('open', f); },
+    onCommitInput(e) { this.commitMessage = e.target.value; },
+    /* Open the clicked entry in the editor area. The editor state (selection,
+       preview tab, loaded diff) lives in the parent, so this drives it through
+       `$parent`; vscode.vue's selectFile simply delegates here. */
+    selectFile(f, staged) {
+      if (!f) return;
+      const p = this.$parent;
+      if (!p) return;
+      // Untracked files have no baseline to compare against — open them as
+      // a normal editable file instead of a diff.
+      if (f.untracked) { p.openFileForEdit(f); return; }
+      // VSCode opens a deletion in a normal editor showing the last committed
+      // content — there is no diff editor for a file that no longer exists.
+      if (staged ? f.x === 'D' : f.y === 'D') { p.openDeletedFile(f, staged); return; }
+      if (p.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+      p.stashUntitled();
+      p.restorePanelForEditor();
+      p.searchEditorActiveId = null;
+      p.pinnedPath = null;
+      p.previewTab = { path: f.path, staged: !!staged };
+      p.selected = { path: f.path, staged: !!staged };
+      p.trimOpenEditors();
+      p.loadDiff();
+    },
+    openFileForEdit(f) { emit('open-file', f); },
     stageFile(f) {
       const rows = this.viewAsTree
         ? this.changesTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
@@ -555,7 +575,7 @@ const self = new Vue({
       const n = files.length;
       if (!n) { emit('notice', 'No changes to generate a message from', 'err'); return; }
       const list = files.slice(0, 3).join(', ') + (n > 3 ? ` +${n - 3}` : '');
-      emit('commit-message', `Update ${list}`);
+      this.commitMessage = `Update ${list}`;
     },
     /* "Sync Changes": push outgoing commits. Owned here together with the
        in-flight flag; notices and post-mutation refresh are parent concerns. */
@@ -595,7 +615,7 @@ const self = new Vue({
 });
 
 const {
-  status, syncing, sidebarWidth, viewAsTree, stagedOpen, changesOpen, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  status, syncing, sidebarWidth, viewAsTree, stagedOpen, changesOpen, menuOpen, contextMenu, treeOpen, commitMessage, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,

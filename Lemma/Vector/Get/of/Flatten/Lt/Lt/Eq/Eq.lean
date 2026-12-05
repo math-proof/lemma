@@ -34,11 +34,11 @@ private lemma Fun
 -- given
   (h_n : n' = n)
   (h_m : m' = m)
+  (h : SEq (Vector := fun k => Fin k → α) X'.flatten X.flatten)
   (i : Fin m')
-  (j : Fin n')
-  (h : X'.flatten ≃ X.flatten) :
+  (j : Fin n') :
 -- imply
-  X'[i][j] = X[Fin.cast h_m i][Fin.cast h_n j] := by
+  X'[i][j] = X[i.cast h_m][j.cast h_n] := by
 -- proof
   subst h_n
   subst h_m
@@ -48,4 +48,4 @@ private lemma Fun
 
 
 -- created on 2025-07-09
--- updated on 2026-11-30
+-- updated on 2026-12-05

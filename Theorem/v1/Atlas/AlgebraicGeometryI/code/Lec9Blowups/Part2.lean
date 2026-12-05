@@ -42,7 +42,7 @@ theorem blowupMapRestrict_surjective {R A : Type*} [CommRing R] [CommRing A]
     apply Subalgebra.sum_mem
     intro i hi
     simp only [hi, dite_true]
-    exact blowupAlgebra.monomial_mem.mpr (hr i hi)
+    exact reesAlgebra.monomial_mem.mpr (hr i hi)
   refine ⟨⟨f, hf⟩, ?_⟩
   apply Subtype.ext
   show (Polynomial.map φ f) = g

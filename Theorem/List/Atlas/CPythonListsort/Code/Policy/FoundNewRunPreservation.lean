@@ -10,7 +10,7 @@ public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
 public import Structure.CPythonListsort.Code.Transcription.MergeAt
 public import Def.CPythonListsort.Code.Transcription.MergeAt.Part3
 public import Theorem.CPythonListsort.Code.Transcription.FoundNewRun
-public import Theorem.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
+public import Lemma.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
 public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeAt
 
 public section
@@ -887,7 +887,7 @@ public lemma mergeAt_preserves_pendingLayout
 -- proof
   rcases mergeAt_pending_frame_of_eq_some hmerge with
     ⟨left, right, hleft, hright, hlistlen, hbasekeys, hdataSize, hpending⟩
-  rcases Array.exists_pair_split_of_getElem?_eq_some hleft hright with
+  rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux hleft hright with
     ⟨before, after, hbefore, hsplit⟩
   have hresultPending :
     result.state.pending.toList =

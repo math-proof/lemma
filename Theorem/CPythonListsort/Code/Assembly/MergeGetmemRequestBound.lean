@@ -9,7 +9,7 @@ public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeAt
 public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeMemory
 public import Theorem.CPythonListsort.Code.Assembly.GallopRightSafety
 public import Theorem.CPythonListsort.Code.Assembly.GallopLeftSafety
-public import Theorem.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
+public import Lemma.List.Atlas.CPythonListsort.Code.Policy.PendingLayout
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part8
 
 public section
@@ -77,7 +77,7 @@ public theorem PendingLayout.adjacentPair_geometry
 -- imply
   PendingAdjacentPairGeometry state scanned left right := by
 -- proof
-  rcases Array.exists_pair_split_of_getElem?_eq_some hleft hright with
+  rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux hleft hright with
     ⟨before, after, _hbefore, hsplit⟩
   have hcover :
     PendingRunsCover state.basekeys (state.basekeys + scanned)

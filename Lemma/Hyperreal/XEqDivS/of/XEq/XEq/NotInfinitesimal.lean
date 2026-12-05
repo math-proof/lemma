@@ -1,3 +1,4 @@
+import Lemma.Hyperreal.XEqInvS.of.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
 open Hyperreal Rat
 
@@ -18,8 +19,8 @@ private lemma main
     left
     constructor
     ·
-      have ha := Infinitesimal.of.Infinitesimal.XEq h₀.symm hb
-      exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal ha h_not_x
+      exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal
+        (Infinitesimal.of.Infinitesimal.XEq h₀.symm hb) h_not_x
     ·
       exact InfinitesimalDiv.of.Infinitesimal.NotInfinitesimal hb h_not_y
   else
@@ -35,16 +36,15 @@ private lemma main
       obtain ⟨hay, _⟩ | ⟨hr, hbx⟩ := OrAndS.of.XEq h_cross
       ·
         exfalso
-        have ha : a → 0 := by
-          by_contra h_a
-          have h_not := NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y
-          exact h_not hay
-        exact hb (Infinitesimal.of.Infinitesimal.XEq h₀ ha)
+        apply hb
+        apply Infinitesimal.of.Infinitesimal.XEq h₀
+        by_contra h_a
+        exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
       ·
         constructor
         ·
-          rw [show a / x = (a * y) / (b * x) * (b / y) by field_simp [hx0, hy0, hb0]]
-          rw [show (a * y) / (b * x) * (b / y) = ((a * y) / (b * x) - 1) * (b / y) + (b / y) by ring]
+          rw [show a / x = a * y / (b * x) * (b / y) by field_simp [hx0, hy0, hb0]]
+          rw [show a * y / (b * x) * (b / y) = (a * y / (b * x) - 1) * (b / y) + (b / y) by ring]
           apply InfinitesimalAdd.of.Infinitesimal.Infinitesimal
           ·
             apply InfinitesimalMul.of.Infinitesimal.NotInfinite hr
@@ -59,23 +59,22 @@ private lemma main
       obtain ⟨hay, _⟩ | ⟨hr, hbx⟩ := OrAndS.of.XEq h_cross
       ·
         exfalso
-        have ha : a → 0 := by
-          by_contra h_a
-          have h_not := NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y
-          exact h_not hay
-        exact hb (Infinitesimal.of.Infinitesimal.XEq h₀ ha)
+        apply hb
+        apply Infinitesimal.of.Infinitesimal.XEq h₀
+        by_contra h_a
+        exact NotInfinitesimalMul.of.NotInfinitesimal.NotInfinitesimal h_a h_not_y hay
       ·
         right
         constructor
         ·
-          rw [show (a / x) / (b / y) - 1 = (a * y) / (b * x) - 1 by
+          have h : a / x / (b / y) - 1 = a * y / (b * x) - 1 := by
             conv_lhs => rw [Div.eq.Mul_Inv, Div.eq.Mul_Inv]
             have hbz : b * x ≠ 0 := by
               intro h
               rw [h] at hbx
               simp at hbx
-            field_simp [hbz]]
-          exact hr
+            field_simp [hbz]
+          rwa [h]
         ·
           intro h_aby
           exact h_by h_aby

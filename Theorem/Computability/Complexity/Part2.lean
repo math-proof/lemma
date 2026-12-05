@@ -77,7 +77,7 @@ theorem mapM_bitDecode_map_bitEncode [BitstringEncoding α] (l : List α) :
     (l.map bitEncode).mapM bitDecode = some l := by
   induction l with
   | nil => rfl
-  | cons a t ih => simp [ih]
+  | cons a t ih => simp [bitDecode, bitEncode, toEncoding.decode_encode, ih]
 
 end BitstringEncoding
 end MetaMathlibExt

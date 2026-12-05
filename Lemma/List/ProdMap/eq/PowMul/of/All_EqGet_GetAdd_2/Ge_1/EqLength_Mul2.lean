@@ -1,19 +1,14 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.CoxeterGroup.UnluckyCase
 open CoxeterSystemFromDeletion
 
 
-public section
-
-namespace CoxeterSystemFromDeletion
-
 /--
 [alternating_word_prod_eq_pow_local](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/UnluckyCase.lean)
 -/
 @[path]
-theorem alternating_word_prod_eq_pow_local
+private lemma main
   [Group G]
   {f : B' → G}
   {word : List B'}
@@ -34,12 +29,13 @@ theorem alternating_word_prod_eq_pow_local
     have hget0 : (a :: b :: rest).get ⟨0, by omega⟩ = a := rfl
     have hget1 : (a :: b :: rest).get ⟨1, by omega⟩ = b := rfl
     rw [hget0, hget1]
-    by_cases hn1 : n = 1
-    · subst hn1
+    if hn1 : n = 1 then
+      subst hn1
       simp only [List.length_cons] at hlen
       have : rest = [] := List.eq_nil_of_length_eq_zero (by omega)
       subst this; simp [pow_one]
-    · have hrest_len : rest.length = 2 * (n - 1) := by
+    else
+      have hrest_len : rest.length = 2 * (n - 1) := by
         simp only [List.length_cons] at hlen
         omega
       have hge : n - 1 ≥ 1 := by omega
@@ -60,7 +56,6 @@ theorem alternating_word_prod_eq_pow_local
       rw [hget0', hget1'] at ih_rest
       rw [ih_rest, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hm]
 
-end CoxeterSystemFromDeletion
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

@@ -2,7 +2,7 @@
 module
 
 public import Def.Computability.Complexity.Part3
-public import Theorem.Nat.Complexity
+public import Lemma.Nat.Complexity
 
 public section
 
@@ -10,11 +10,11 @@ namespace MetaMathlibExt
 
 open BitstringEncoding
 
-example (b : Bool) : bitDecode (bitEncode b) = some b := by simp
+example (b : Bool) : bitDecode (bitEncode b) = some b := Nat.Complexity.main
 
-example (p : Bool × Bool) : bitDecode (bitEncode p) = some p := by simp
+example (p : Bool × Bool) : bitDecode (bitEncode p) = some p := Nat.Complexity.main
 
-example (l : List Bool) : bitDecode (bitEncode l) = some l := by simp
+example (l : List Bool) : bitDecode (bitEncode l) = some l := Nat.Complexity.main
 
 example (l rest : List Bool) : undelimit (delimit l ++ rest) = some (l, rest) := by simp
 

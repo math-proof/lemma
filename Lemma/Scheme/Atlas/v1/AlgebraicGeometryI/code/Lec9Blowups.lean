@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec9Blowups.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec9Blowups.Part3
 open Polynomial Lec9Blowups
 
-
-namespace Lec9Blowups
 
 /--
 [blowupAlgebra.monomial_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec9Blowups.lean)
 -/
 @[path]
-lemma blowupAlgebra.monomial_mem
+private lemma main
   [CommRing A]
   {𝔪 : Ideal A}
   {n : ℕ}
@@ -20,15 +19,11 @@ lemma blowupAlgebra.monomial_mem
 -- proof
   reesAlgebra.monomial_mem
 
-end Lec9Blowups
-
-namespace Lec9Blowups
-
 /--
 [blowupMapRestrict_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec9Blowups.lean)
 -/
 @[path]
-lemma blowupMapRestrict_val
+private lemma blowup_map_restrict_val_aux
   [CommRing R]
   [CommRing A]
   {φ : R →+* A}
@@ -37,15 +32,13 @@ lemma blowupMapRestrict_val
 -- imply
   ((blowupMapRestrict φ 𝔪) f).val = Polynomial.map φ f.val := by
 -- proof
-  simp [blowupMapRestrict, RingHom.restrict]
-
-end Lec9Blowups
+  rfl
 
 /--
 [mem_blowupAlgebra_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec9Blowups.lean)
 -/
 @[path]
-private lemma mem_blowupAlgebra_iff_eq
+private lemma mem_blowup_algebra_iff_aux
   [CommRing A]
   {𝔪 : Ideal A}
   {f : A[X]} :
@@ -58,7 +51,7 @@ private lemma mem_blowupAlgebra_iff_eq
 [map_mem_blowupAlgebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec9Blowups.lean)
 -/
 @[path]
-private lemma map_mem_blowupAlgebra_eq
+private lemma map_mem_blowup_algebra_aux
   [CommRing R]
   [CommRing A]
   {φ : R →+* A}
@@ -75,7 +68,7 @@ private lemma map_mem_blowupAlgebra_eq
 [blowupMapRestrict_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec9Blowups.lean)
 -/
 @[path]
-private lemma blowupMapRestrict_surjective_eq
+private lemma blowup_map_restrict_surjective_aux
   [CommRing R]
   [CommRing A]
   {φ : R →+* A}
@@ -89,3 +82,4 @@ private lemma blowupMapRestrict_surjective_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

@@ -396,7 +396,7 @@ private lemma mergeForceCollapseLoop_cost
       · have hsize : state.pending.size = 2 := by omega
         have hi : i = 0 := by
           obtain htop | hlower <;> omega := hposition
-        have hsplit := Array.exists_pair_split_of_getElem?_eq_some
+        have hsplit := List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux
           hleft hright
         obtain ⟨before, after, hbeforeLength, hruns⟩ := hsplit
         have hbefore : before = [] := by

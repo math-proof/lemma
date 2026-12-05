@@ -66,7 +66,7 @@ lemma PendingLayout.adjacentPair_geometry
 -- imply
   PendingAdjacentPairGeometry state scanned left right := by
 -- proof
-  rcases Array.exists_pair_split_of_getElem?_eq_some hleft hright with
+  rcases List.Atlas.CPythonListsort.Code.Policy.PendingLayout.pair_split_aux hleft hright with
     ⟨before, after, _hbefore, hsplit⟩
   have hcover :
     PendingRunsCover state.basekeys (state.basekeys + scanned)

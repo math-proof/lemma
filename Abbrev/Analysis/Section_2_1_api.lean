@@ -5,7 +5,7 @@ public import Lemma.Nat.Zero.eq.One
 public import Lemma.Nat.One.eq.Two
 public import Lemma.Nat.Two.eq.Three
 public import Lemma.Nat.Ne0
-public import Theorem.Nat.Four.ne.Zero
+public import Lemma.Nat.Four.ne.Zero
 public import Lemma.Nat.Eq.of.Eq_Nat_succ_cancel
 public import Lemma.Nat.Ne_Nat_succ_ne_succ
 public import Theorem.Nat.Six.ne.Two

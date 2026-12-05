@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.FlowDecomposition.Part3
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.FlowDecomposition
-public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.ResidualGraph.Part2
 public import Theorem.v1.Atlas.CombinatorialOptimization.code.Flow.LargeAugPath.Part2
 open Finset BigOperators Classical

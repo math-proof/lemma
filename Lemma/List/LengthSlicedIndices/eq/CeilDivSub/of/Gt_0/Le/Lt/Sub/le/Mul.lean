@@ -10,7 +10,7 @@ public import Lemma.Nat.LtCoeS.is.Lt
 public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.Rat.DivSub.eq.SubDivS
 public import Lemma.Rat.CeilSub_1.eq.SubCeil_1
-public import Theorem.Int.Sub_Add.eq.SubSub
+public import Lemma.Int.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Le.of.Sub.eq.Zero
 public import Lemma.Nat.AddMul.eq.MulAdd_1

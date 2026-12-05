@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Lemma.Rat.Div.eq.Mul_Inv
-public import Theorem.Int.MulSub.eq.SubMulS
+public import Lemma.Int.MulSub.eq.SubMulS
 
 public section
 

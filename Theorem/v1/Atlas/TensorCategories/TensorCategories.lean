@@ -44,7 +44,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneCoherence
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MacLaneStrictness
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ModuleFunctorDefs
 public import Lemma.Category.Atlas.v1.TensorCategories.code.ModuleRigidityCompat
-public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorProps
+public import Lemma.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorProps
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorsCohomology
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalStructuresGraded
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof

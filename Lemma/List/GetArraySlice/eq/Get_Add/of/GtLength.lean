@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthArraySlice.eq.Min_SubLength
 public import Lemma.Nat.Lt.of.Lt_Min
-public import Theorem.Nat.LtAdd.of.Lt_Sub
+public import Lemma.Nat.LtAdd.of.Lt_Sub
 open List Nat
 public section
 

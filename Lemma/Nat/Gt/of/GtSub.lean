@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Gt_0.of.Gt
+public import Lemma.Nat.Gt_0.of.Gt
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 open Nat
 public section

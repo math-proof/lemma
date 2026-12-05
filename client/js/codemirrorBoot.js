@@ -21,6 +21,7 @@ import {
   gotoLine,
 } from "@codemirror/search";
 import { leanMode, leanHintWords } from "./codemirror-lean.js";
+import { VSCodeSearchPanel } from "./findHistory.js";
 import { CMBridge, CodeMirror, deleteToLineEnd, cmMarkField } from "./codemirror.js";
 
 // Eclipse-like theme for CM6
@@ -253,7 +254,7 @@ export function createEditor(parent, options = {}) {
     guillemetKatex, // «λ_{…}» / «\\sf{w}» → inline KaTeX
     // Shared sticky host + search({ top }) so Find/Replace is page-level, not per-box.
     panels({ topContainer: getGlobalSearchHost() }),
-    search({ top: true }),
+    search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
   ];
 
   if (options.lineNumbers === true)

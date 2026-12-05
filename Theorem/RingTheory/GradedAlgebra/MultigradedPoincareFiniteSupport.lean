@@ -1,6 +1,6 @@
 module
 public import Def.RingTheory.GradedAlgebra.MultigradedPoincareCoefficients
-public import Theorem.Int.GradedAlgebra.MultigradedPoincareCoefficients
+public import Lemma.Int.GradedAlgebra.MultigradedPoincareCoefficients
 public import Def.RingTheory.GradedAlgebra.MultigradedPoincareFiniteSupport
 
 

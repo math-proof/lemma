@@ -1,19 +1,14 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.SigmaOrder
 open Finset BigOperators CoxeterGroup
 
 
-public section
-
-namespace CoxeterGroup
-
 /--
 [bilinForm_sigma_e](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/SigmaOrder.lean)
 -/
 @[path]
-private theorem bilinForm_sigma_e
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -25,15 +20,11 @@ private theorem bilinForm_sigma_e
   rw [bilinForm_sigma_general, formVal_diag]
   ring
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [sigma_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/SigmaOrder.lean)
 -/
 @[path]
-private theorem sigma_sq
+private lemma sigma_sq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -44,18 +35,14 @@ private theorem sigma_sq
   apply LinearMap.ext; intro v
   change sigma M s (sigma M s v) = v
   ext t
-  simp only [sigma, bilinForm_sigma_e]
+  simp only [sigma, main]
   ring
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [sigmaLin_e_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/SigmaOrder.lean)
 -/
 @[path]
-private theorem sigmaLin_e_self
+private lemma sigma_lin_e_self_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -68,13 +55,11 @@ private theorem sigmaLin_e_self
   simp only [sigma, bilinForm_e_e, formVal_diag, Pi.neg_apply]
   ring
 
-end CoxeterGroup
-
 /--
 [bilinForm_sigma_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/SigmaOrder.lean)
 -/
 @[path]
-private theorem bilinForm_sigma_general_eq
+private lemma bilin_form_sigma_general_eq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -89,7 +74,7 @@ private theorem bilinForm_sigma_general_eq
 [sigmaLin_e](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/SigmaOrder.lean)
 -/
 @[path]
-private theorem sigmaLin_e_eq
+private lemma sigma_lin_e_eq_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -103,4 +88,4 @@ private theorem sigmaLin_e_eq
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-05

@@ -1,7 +1,7 @@
-import Def.Data.Vector.Basic
 import Lemma.Vector.EqCons_Tail
 import Lemma.List.DropDrop.eq.Drop_Add
 import Lemma.Bool.UFn.of.Eq
+import Theorem.Nat.EqMin_SubMulS
 open Vector List Bool
 
 
@@ -61,6 +61,28 @@ private lemma main
       rw [h_v]
       simp [List.Vector.toList_cons, List.map_cons, List.flatten_cons, i']
 
+@[path]
+private lemma Fun
+-- given
+  (v : Fin m → Fin n → α)
+  (i : Fin m) :
+-- imply
+  v[i].val = (v.flatten.array_slice (i * n) n).val := by
+-- proof
+  have h : min n (m * n - ↑i * n) = n := by
+    rw [Nat.mul_comm m n, Nat.mul_comm (↑i) n, Nat.EqMin_SubMulS.left]
+  simp only [Function.val]
+  rw [List.ofFn_congr h, List.ofFn_inj]
+  funext j
+  have h_k : (⟨↑i * n + ↑j, by
+      have := i.isLt
+      have := j.isLt
+      nlinarith⟩ : Fin (m * n)) = finProdFinEquiv (i, j) := by
+    apply Fin.ext
+    simp [finProdFinEquiv]
+    ring
+  simp [Function.array_slice, Fin.val_cast, h_k, Function.flatten, Equiv.symm_apply_apply]
+
 
 -- created on 2025-05-08
--- updated on 2026-11-20
+-- updated on 2026-12-05

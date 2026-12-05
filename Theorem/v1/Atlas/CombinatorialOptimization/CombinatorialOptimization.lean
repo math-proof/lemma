@@ -8,7 +8,7 @@ public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.LargeA
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.MaxFlowAugPath
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.MaxFlowMinCut
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.Menger
-public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ResidualGraph
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Flow.ShortestAugPath
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.LP.StrongDuality
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.Berge

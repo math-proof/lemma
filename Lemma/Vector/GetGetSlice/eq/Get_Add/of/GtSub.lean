@@ -1,4 +1,4 @@
-import Theorem.Nat.LtAdd.of.Lt_Sub
+import Lemma.Nat.LtAdd.of.Lt_Sub
 import Lemma.Vector.GetIndices.eq.Add.of.Lt
 open List Nat Vector
 

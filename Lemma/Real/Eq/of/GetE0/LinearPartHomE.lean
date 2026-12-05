@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylSemidirectMulEquiv.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Reflection.AffineWeylSemidirectMulEquiv.Part3
 open Set AffineWeylGroup AffineWeylGroupFullData
 open scoped InnerProductSpace
 
@@ -9,7 +10,7 @@ open scoped InnerProductSpace
 [ext_of_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylSemidirectMulEquiv.lean)
 -/
 @[path]
-private lemma ext_of_decomp
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylSemidirectData E}
@@ -23,14 +24,11 @@ private lemma ext_of_decomp
   ext x : 2
   rw [d.affine_decomp g₁ g₁.prop x, d.affine_decomp g₂ g₂.prop x, hlin, htrans]
 
-
-namespace AffineWeylGroup
-
 /--
 [reflections_generate_affineWeylGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylSemidirectMulEquiv.lean)
 -/
 @[path]
-private lemma reflections_generate_affineWeylGroup
+private lemma reflections_generate_aux
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {Wa : AffineWeylGroup E} :
@@ -39,16 +37,11 @@ private lemma reflections_generate_affineWeylGroup
 -- proof
   Wa.reflGroup.generated_by_reflections.symm
 
-end AffineWeylGroup
-
-
-namespace AffineWeylGroupFullData
-
 /--
 [coroot_translation_is_product_of_reflections](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Reflection/AffineWeylSemidirectMulEquiv.lean)
 -/
 @[path]
-private lemma coroot_translation_is_product_of_reflections
+private lemma coroot_translation_aux
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {d : AffineWeylGroupFullData E}
@@ -71,8 +64,6 @@ private lemma coroot_translation_is_product_of_reflections
   rw [hw]
   module
 
-end AffineWeylGroupFullData
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-05

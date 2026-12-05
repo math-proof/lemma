@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.RingTheory.GradedAlgebra.MultigradedPoincarePolynomial
+public import Lemma.Int.GradedAlgebra.MultigradedPoincareCoefficients
 open MetaMathlibExt
 
 
@@ -33,7 +34,7 @@ theorem multigradedPoincarePolynomial_coeff
 -- proof
   unfold multigradedPoincarePolynomial
   rw [AddMonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
-  exact multigradedPoincareCoefficients_apply data i α
+  exact Int.GradedAlgebra.MultigradedPoincareCoefficients.main (data := data) (i := i) (α := α)
 
 end MetaMathlibExt
 

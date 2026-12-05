@@ -93,7 +93,7 @@ theorem noiseStability_le_one_of_boolean
   noiseStability ρ (fun x => boolToReal (f x)) ≤ 1 := by
 -- proof
   have h := noiseStability_le_sum_sq (f := fun x => boolToReal (f x)) hρ₀ hρ₁
-  linarith [parseval_signed]
+  linarith [parseval_signed (f := f)]
 
 end BooleanFourier
 

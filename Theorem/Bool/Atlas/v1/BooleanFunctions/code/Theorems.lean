@@ -1,5 +1,7 @@
 module
 public import Mathlib
+public import Notation.Algebra.Power
+public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.BooleanFunctions.code.Theorems
 open Finset BigOperators BooleanFourier
 
@@ -143,7 +145,6 @@ theorem BooleanFourier.agreementProb_eq
 /--
 [flipCoord_eq_flipAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Theorems.lean)
 -/
-@[path]
 theorem flipCoord_eq_flipAt
   {n : ℕ}
   {x : Fin n → Bool}
@@ -156,7 +157,6 @@ theorem flipCoord_eq_flipAt
 /--
 [influence_eq_influenceReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Theorems.lean)
 -/
-@[path]
 theorem influence_eq_influenceReal
   {n : ℕ}
   {f : (Fin n → Bool) → Bool}
@@ -180,7 +180,6 @@ theorem influence_eq_influenceReal
 /--
 [totalInfluence_eq_totalInfluenceReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Theorems.lean)
 -/
-@[path]
 theorem totalInfluence_eq_totalInfluenceReal
   {n : ℕ}
   {f : (Fin n → Bool) → Bool} :
@@ -193,7 +192,6 @@ theorem totalInfluence_eq_totalInfluenceReal
 /--
 [totalInfluence_eq_weighted_fourier'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/Theorems.lean)
 -/
-@[path]
 theorem totalInfluence_eq_weighted_fourier'
   {n : ℕ}
   {f : (Fin n → Bool) → Bool} :

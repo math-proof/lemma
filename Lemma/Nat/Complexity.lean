@@ -1,18 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Computability.Complexity.Part3
-open Computability
-open MetaMathlibExt
-open BitstringEncoding
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Computability.Complexity.Part3
+open Computability MetaMathlibExt BitstringEncoding
 
-
-namespace MetaMathlibExt.BitstringEncoding
 
 /--
 [bitDecode_bitEncode](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-lemma bitDecode_bitEncode
+private lemma main
   [BitstringEncoding α]
   {a : α} :
 -- imply
@@ -20,13 +17,11 @@ lemma bitDecode_bitEncode
 -- proof
   toEncoding.decode_encode a
 
-end MetaMathlibExt.BitstringEncoding
-
 /--
 [undelimit_delimit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-private lemma undelimit_delimit_eq
+private lemma undelimit_delimit_aux
   {l rest : List Bool} :
 -- imply
   undelimit (delimit l ++ rest) = some (l, rest) := by
@@ -37,7 +32,7 @@ private lemma undelimit_delimit_eq
 [length_delimit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-private lemma length_delimit_eq
+private lemma length_delimit_aux
   {l : List Bool} :
 -- imply
   (delimit l).length = 2 * l.length + 1 := by
@@ -48,7 +43,7 @@ private lemma length_delimit_eq
 [length_le_length_flatten_delimit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-private lemma length_le_length_flatten_delimit_eq
+private lemma length_le_flatten_aux
   {l : List (List Bool)} :
 -- imply
   l.length ≤ ((l.map delimit).flatten).length := by
@@ -59,7 +54,7 @@ private lemma length_le_length_flatten_delimit_eq
 [undelimitBlocks_flatten_delimit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-private lemma undelimitBlocks_flatten_delimit_eq
+private lemma undelimit_blocks_flatten_aux
   {l : List (List Bool)} :
 -- imply
   undelimitBlocks ((l.map delimit).flatten) = some l := by
@@ -70,7 +65,7 @@ private lemma undelimitBlocks_flatten_delimit_eq
 [mapM_bitDecode_map_bitEncode](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Computability/Complexity.lean)
 -/
 @[path]
-private lemma mapM_bitDecode_map_bitEncode_eq
+private lemma map_m_bit_decode_aux
   [BitstringEncoding α]
   {l : List α} :
 -- imply
@@ -80,4 +75,4 @@ private lemma mapM_bitDecode_map_bitEncode_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-05

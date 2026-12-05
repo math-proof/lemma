@@ -1,19 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.NumberTheoryI.code.IdealFactorization.Part3
 open IsDedekindDomain
+open scoped nonZeroDivisors
 
 
 /--
 [finsuppProd_primeIdealPow_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealFactorization.lean)
 -/
 @[path]
-private lemma finsuppProd_primeIdealPow_ne_zero_eq
+private lemma main
   [CommRing R]
-  {K : Type*}
   [Field K]
   [Algebra R K]
   [IsFractionRing R K]
+  [IsDedekindDomain R]
   {exps : HeightOneSpectrum R →₀ ℤ} :
 -- imply
   exps.prod (fun v e => (v.asIdeal : FractionalIdeal R⁰ K) ^ e) ≠ 0 := by
@@ -24,12 +26,12 @@ private lemma finsuppProd_primeIdealPow_ne_zero_eq
 [finsuppProd_countFinsupp_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealFactorization.lean)
 -/
 @[path]
-private lemma finsuppProd_countFinsupp_eq_eq
+private lemma finsupp_prod_count_finsupp_aux
   [CommRing R]
-  {K : Type*}
   [Field K]
   [Algebra R K]
   [IsFractionRing R K]
+  [IsDedekindDomain R]
   {I : (FractionalIdeal R⁰ K)ˣ} :
 -- imply
   (countFinsupp K I).prod (fun v e => (v.asIdeal : FractionalIdeal R⁰ K) ^ e) = (I : FractionalIdeal R⁰ K) := by
@@ -40,12 +42,12 @@ private lemma finsuppProd_countFinsupp_eq_eq
 [fractionalIdeal_mulEquiv_finsupp_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealFactorization.lean)
 -/
 @[path]
-private lemma fractionalIdeal_mulEquiv_finsupp_apply_eq
+private lemma fractional_ideal_mul_equiv_apply_aux
   [CommRing R]
-  {K : Type*}
   [Field K]
   [Algebra R K]
   [IsFractionRing R K]
+  [IsDedekindDomain R]
   {I : (FractionalIdeal R⁰ K)ˣ}
   {v : HeightOneSpectrum R} :
 -- imply
@@ -57,12 +59,12 @@ private lemma fractionalIdeal_mulEquiv_finsupp_apply_eq
 [fractionalIdeal_mulEquiv_finsupp_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/IdealFactorization.lean)
 -/
 @[path]
-private lemma fractionalIdeal_mulEquiv_finsupp_symm_apply_eq
+private lemma fractional_ideal_mul_equiv_symm_aux
   [CommRing R]
-  {K : Type*}
   [Field K]
   [Algebra R K]
   [IsFractionRing R K]
+  [IsDedekindDomain R]
   {exps : HeightOneSpectrum R →₀ ℤ} :
 -- imply
   ((fractionalIdeal_mulEquiv_finsupp K).symm (Multiplicative.ofAdd exps) : FractionalIdeal R⁰ K) = exps.prod (fun v e => (v.asIdeal : FractionalIdeal R⁰ K) ^ e) := by
@@ -71,3 +73,4 @@ private lemma fractionalIdeal_mulEquiv_finsupp_symm_apply_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

@@ -34,7 +34,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohModules
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohTildeFunctor
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Separatedness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreAffineCriterion
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityGeneral
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothSubvarietyChar
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.AdjunctionSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AdjunctionSheaf
@@ -158,7 +158,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DerivedFuncto
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec24RiemannRochSerre
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarieties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarietySpec
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2OpenSubvariety
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2ProjectiveSpace
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Isomorphism
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Morphisms
@@ -182,7 +182,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec7SeparatedCrite
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8Blowup
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8CompleteVarieties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8IntersectionCodim
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec9Blowups
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec9Blowups
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocalIntersectionMultiplicity

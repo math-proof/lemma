@@ -72,7 +72,6 @@ lemma reesGrading_isInternal : DirectSum.IsInternal (reesGrading I) := by
     rw [hxn, hyn, coeff_monomial, coeff_monomial]
     split_ifs with h
     · have hc := congr_arg (fun f => (f.val : R[X]).coeff n) hxy
-      dsimp at hc
       rw [coeff_coeAddMonoidHom I x n, coeff_coeAddMonoidHom I y n] at hc
       simp only [hxn, hyn, coeff_monomial] at hc
       exact hc

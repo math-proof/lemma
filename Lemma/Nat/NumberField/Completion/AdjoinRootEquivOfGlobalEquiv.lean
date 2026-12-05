@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.NumberTheory.NumberField.Completion.FiniteLiesOverInstances
-public import Theorem.Nat.NumberField.Completion.AdjoinRootEquiv
+public import Lemma.Nat.NumberField.Completion.AdjoinRootEquiv
 open scoped NumberField NumberField.LiesOver
 
 
@@ -33,7 +33,7 @@ private lemma main
     rw [Polynomial.aeval_map_algebraMap]
     change Polynomial.aeval ((Algebra.algHom K L (w.adicCompletion L)) x) g = 0
     rw [Polynomial.aeval_algHom_apply, hx, map_zero]
-  apply IsDedekindDomain.HeightOneSpectrum.adicCompletion_algEquiv_adjoinRoot_of_root
+  apply Nat.NumberField.Completion.AdjoinRootEquiv
     (x := algebraMap L (w.adicCompletion L) x) hg
   · exact e.toLinearEquiv.finrank_eq.trans finrank_quotient_span_eq_natDegree
   · exact hx_completion
