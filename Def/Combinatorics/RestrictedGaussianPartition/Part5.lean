@@ -3,7 +3,7 @@ public import Mathlib.Algebra.IsPrimePow
 public import Instance.Combinatorics.RestrictedGaussianPartition.Part4
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/RestrictedGaussianPartition.lean -/
 namespace MetaMathlibExt

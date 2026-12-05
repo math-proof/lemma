@@ -33,7 +33,7 @@ public import Theorem.Matrix.IsSeparable.is.All_SeparableMinpoly
 public import Theorem.Matrix.Card.le.Finrank
 public import Theorem.Nat.Card.eq.Sum_CardOrbit
 public import Theorem.Nat.Eq_1.of.All_Eq_Mul
-public import Theorem.Ideal.All_PrimeAndAssociatedProdNormalizedFactors.of.Ne_Bot
+public import Lemma.Ideal.All_PrimeAndAssociatedProdNormalizedFactors.of.Ne_Bot
 public import Theorem.Ideal.IsMaximal.is.Ne_TopAndAll_EqOrEq_Top
 public import Theorem.Real.Plane.eq.AddLinearIsometryEquiv
 public import Lemma.MvPolynomial.All_Eq.Unique

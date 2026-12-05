@@ -225,7 +225,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PushforwardQCoh
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohAffineEquivalence
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohDefinition
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohEquivalenceProof
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohLocalization
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohLocalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohProjective
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.QCohSpecEquiv
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.QuasiprojectiveSeparated

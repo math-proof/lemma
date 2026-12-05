@@ -1,32 +1,27 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.RestrictedGaussianPartition.Part5
 open MetaMathlibExt
 
 
-public section
-
-namespace MetaMathlibExt
-
 /--
 [basic_ancestor_is_restricted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/RestrictedGaussianPartition.lean)
 -/
 @[path]
-theorem basic_ancestor_is_restricted
-  {q n : Nat}
+private lemma main
+  {q n : ℕ}
   {blocks : List Block}
   {G : GaussianPartition}
 -- given
   (hq : IsPrimePow q)
-  (hn : 0 < n)
+  (hn : n > 0)
   (hvalid : BlocksStructValid blocks n)
   (hsorted : (basicGlobalDims q blocks).Pairwise (fun a b : Nat => a ≥ b))
   (hdims : G.dims = basicGlobalDims q blocks) :
 -- imply
   IsRestrictedGaussianPartition q n G := by
 -- proof
-  have hrep : ∀ (m i : Nat),
+  have hrep : ∀ m i : ℕ,
     i < m → (List.replicate m ([] : List BranchStep))[i]? = some [] := by
     intro m
     induction m with
@@ -59,7 +54,8 @@ theorem basic_ancestor_is_restricted
   have hbranch : ∀ i, i < blocks.length →
     BranchValid q blocks i (chainAt (List.replicate blocks.length []) i) := by
     intro i hi
-    rwa [hch i hi]
+    rw [hch i hi]
+    trivial
   have hstage : ∀ i, i < blocks.length → ∀ k,
     k < (chainAt (List.replicate blocks.length []) i).length →
     (stageGlobalDims q blocks (List.replicate blocks.length [])
@@ -69,12 +65,11 @@ theorem basic_ancestor_is_restricted
     have hnil : ([] : List BranchStep).length = 0 := rfl
     rw [hch i hi, hnil] at hk
     exact absurd hk (Nat.not_lt_zero k)
+  unfold IsRestrictedGaussianPartition
   refine ⟨hq, hn, blocks, List.replicate blocks.length ([] : List BranchStep),
     List.length_replicate, hvalid, hbranch, basicSegs q blocks, hfin _ le_rfl,
     hsorted, hsorted, hstage, hdims⟩
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

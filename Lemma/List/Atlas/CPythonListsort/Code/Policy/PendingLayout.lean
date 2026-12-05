@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Policy.PendingLayout
 open CPythonListsort

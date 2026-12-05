@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SetFamily.IndependentSet
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SetFamily.IndependentSet
 open SetFamily
 
-
-namespace SetFamily
 
 /--
 [isIndependent_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma isIndependent_iff
+private lemma main
   {H : Finset (Finset V)}
   {I : Finset V} :
 -- imply
@@ -18,30 +16,22 @@ lemma isIndependent_iff
 -- proof
   Iff.rfl
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [isIndependent_empty_hypergraph](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma isIndependent_empty_hypergraph
+private lemma empty_hypergraph_aux
   {I : Finset V} :
 -- imply
   IsIndependent (∅ : Finset (Finset V)) I := by
 -- proof
   simp [IsIndependent]
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [isIndependent_of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma isIndependent_of_subset
+private lemma of_subset_aux
   {H : Finset (Finset V)}
   {I J : Finset V}
 -- given
@@ -53,30 +43,22 @@ lemma isIndependent_of_subset
   intro e he hsub
   exact h e he (hsub.trans hJI)
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [isIndependent_empty_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma isIndependent_empty_iff
+private lemma empty_iff_aux
   {H : Finset (Finset V)} :
 -- imply
   IsIndependent H ∅ ↔ ∀ e ∈ H, e.Nonempty := by
 -- proof
   simp [IsIndependent, Finset.subset_empty, Finset.nonempty_iff_ne_empty]
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [uniform_of_isSteinerTripleSystem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma uniform_of_isSteinerTripleSystem
+private lemma uniform_aux
   {H : Finset (Finset V)}
 -- given
   (h : IsSteinerTripleSystem H) :
@@ -85,15 +67,11 @@ lemma uniform_of_isSteinerTripleSystem
 -- proof
   h.1
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [pairCover_of_isSteinerTripleSystem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma pairCover_of_isSteinerTripleSystem
+private lemma pair_cover_aux
   {H : Finset (Finset V)}
 -- given
   (h : IsSteinerTripleSystem H) :
@@ -102,15 +80,11 @@ lemma pairCover_of_isSteinerTripleSystem
 -- proof
   h.2
 
-end SetFamily
-
-namespace SetFamily
-
 /--
 [existsUnique_mem_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SetFamily/IndependentSet.lean)
 -/
 @[path]
-lemma existsUnique_mem_singleton
+private lemma exists_unique_aux
   {t : Finset V}
   {P : Finset V → Prop}
 -- given
@@ -119,10 +93,8 @@ lemma existsUnique_mem_singleton
   ∃! e : Finset V, e ∈ ({t} : Finset (Finset V)) ∧ P e :=
 -- proof
   ⟨t, ⟨Finset.mem_singleton_self t, hP⟩,
-    fun _e he => Finset.mem_singleton.mp he.1⟩
-
-end SetFamily
+    fun _ he => Finset.mem_singleton.mp he.1⟩
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

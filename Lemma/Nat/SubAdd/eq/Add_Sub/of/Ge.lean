@@ -2,6 +2,11 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=Nat.SubAdd.eq.Add_Sub.of.Ge)
+- [comm](?lemma=Nat.Add_Sub.eq.SubAdd.of.Ge)
+-/
 @[path, comm]
 private lemma main
   {b c : ℕ}

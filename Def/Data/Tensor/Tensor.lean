@@ -18,7 +18,7 @@ public import Def.Data.Tensor.Item
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
 public import Lemma.Bool.HEq.of.All_HEq
-public import Theorem.Nat.Le_Sub_1.of.Lt
+public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
 public import Theorem.Nat.MulMul.eq.Mul_Mul
 public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq

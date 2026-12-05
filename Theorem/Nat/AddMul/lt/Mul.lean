@@ -6,7 +6,7 @@ public import Lemma.Nat.LeAddS.of.Le.Le
 public import Lemma.Nat.Lt.of.Le_Sub_1.Gt_0
 public import Lemma.Nat.MulSub.eq.SubMulS
 public import Theorem.Int.SubAdd.eq.Add_Sub
-public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
+public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Lemma.Nat.EqAddSub.of.Ge
 
 public section

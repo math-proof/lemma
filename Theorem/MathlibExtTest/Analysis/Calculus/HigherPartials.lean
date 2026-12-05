@@ -5,7 +5,7 @@ public import Theorem.Analysis.Calculus.HigherPartials
 public import Mathlib.Analysis.Calculus.ContDiff.Operations
 public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Analysis.Calculus.Deriv.Pow
-open MetaMathlibExt
+open Real.Calculus.HigherPartials
 
 public section
 
@@ -36,8 +36,14 @@ example (x : Fin 2 → ℝ) :
 example (x : Fin 2 → ℝ) :
     partialDeriv (partialDeriv (fun y : Fin 2 → ℝ => y 0 ^ 2 * y 1) 1) 0 x =
       2 * x 0 := by
-  rw [iterated_partialDeriv_commute
-    (fun y : Fin 2 → ℝ => y 0 ^ 2 * y 1) 1 0 x (by fun_prop)]
+  let f (y : Fin 2 → ℝ) := y 0 ^ 2 * y 1
+  have hf : ContDiff ℝ 2 f := by fun_prop
+  change partialDeriv (partialDeriv f 1) 0 x = _
+  rw [show partialDeriv (partialDeriv f 1) 0 x = partialDeriv (partialDeriv f 0) 1 x by
+    rw [Real.Calculus.HigherPartials.partialDeriv_partialDeriv_eq_fderiv_fderiv f 1 0 x hf,
+      Real.Calculus.HigherPartials.partialDeriv_partialDeriv_eq_fderiv_fderiv f 0 1 x hf]
+    apply (hf.contDiffAt.isSymmSndFDerivAt (by simp)).eq]
+  dsimp only [f]
   have hfirst :
       partialDeriv (fun y : Fin 2 → ℝ => y 0 ^ 2 * y 1) 0 =
         fun y => 2 * y 0 * y 1 := by

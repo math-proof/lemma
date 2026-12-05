@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
+public import Lemma.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 open FusionRing

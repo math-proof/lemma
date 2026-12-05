@@ -2,10 +2,11 @@
 module
 
 public import Def.Combinatorics.SetFamily.IndependentSet
-public import Theorem.Finset.SetFamily.IndependentSet
+public import Lemma.Finset.SetFamily.IndependentSet
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Fintype.Card
 open SetFamily
+open Finset.SetFamily.IndependentSet
 
 /-!
 # Examples for hypergraph independent sets and Steiner triple systems
@@ -34,7 +35,7 @@ example : ¬ IsIndependent
 /-- The empty vertex set is independent when the edge is nonempty. -/
 example : IsIndependent
     (({({0, 1} : Finset (Fin 3))} : Finset (Finset (Fin 3)))) ∅ := by
-  rw [isIndependent_empty_iff]
+  rw [empty_iff_aux]
   decide
 
 /-- Independence persists to subsets. -/
@@ -43,7 +44,7 @@ example (h : IsIndependent
     ({0, 2} : Finset (Fin 3))) :
     IsIndependent (({({0, 1} : Finset (Fin 3))} : Finset (Finset (Fin 3))))
       ({0} : Finset (Fin 3)) :=
-  isIndependent_of_subset h (by decide)
+  of_subset_aux h (by decide)
 
 /-- Positive example: the single triple on three vertices is a Steiner triple
 system. -/
@@ -53,13 +54,13 @@ example : IsSteinerTripleSystem
   intro u v huv
   fin_cases u <;> fin_cases v
   · simp_all
-  · exact existsUnique_mem_singleton (by decide)
-  · exact existsUnique_mem_singleton (by decide)
-  · exact existsUnique_mem_singleton (by decide)
+  · exact exists_unique_aux (by decide)
+  · exact exists_unique_aux (by decide)
+  · exact exists_unique_aux (by decide)
   · simp_all
-  · exact existsUnique_mem_singleton (by decide)
-  · exact existsUnique_mem_singleton (by decide)
-  · exact existsUnique_mem_singleton (by decide)
+  · exact exists_unique_aux (by decide)
+  · exact exists_unique_aux (by decide)
+  · exact exists_unique_aux (by decide)
   · simp_all
 
 /-- Negative example: a 2-edge violates 3-uniformity. -/
@@ -94,5 +95,5 @@ example : ¬ IsSteinerTripleSystem
 example (h : IsSteinerTripleSystem
     (({({0, 1, 2} : Finset (Fin 3))} : Finset (Finset (Fin 3))))) :
     IsUniform (({({0, 1, 2} : Finset (Fin 3))} : Finset (Finset (Fin 3)))) 3 :=
-  uniform_of_isSteinerTripleSystem h
+  uniform_aux h
 

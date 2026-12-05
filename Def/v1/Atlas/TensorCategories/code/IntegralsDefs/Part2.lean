@@ -22,7 +22,7 @@ public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Instance.v1.Atlas.TensorCategories.code.DistinguishedInvertible.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
+public import Lemma.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
 public import Structure.v1.Atlas.TensorCategories.code.IntegralsDefs.Part2
 @[expose] public section
 set_option maxHeartbeats 400000

@@ -1,7 +1,7 @@
 module
 
 public import Lemma.List.LengthInsertIdx.eq.Add1Length.of.GeLength
-public import Theorem.Nat.Le_Sub_1.of.Lt
+public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.List.LengthEraseIdx.eq.SubLength_1.of.GtLength
 public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.Ge_1.of.Gt

@@ -47,7 +47,7 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.ModuleRigidityCompat
 public import Lemma.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorProps
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalFunctorsCohomology
 public import Theorem.Category.Atlas.v1.TensorCategories.code.MonoidalStructuresGraded
-public import Theorem.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
+public import Lemma.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ProjectiveCoverInfra
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Proposition_1_27_1

@@ -1,6 +1,6 @@
 module
 public import Def.Combinatorics.RestrictedGaussianPartition.Part5
-public import Theorem.Finset.RestrictedGaussianPartition
+public import Lemma.Finset.RestrictedGaussianPartition
 public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Data.Nat.Prime.Basic
 open MetaMathlibExt
@@ -13,7 +13,7 @@ public section
 
 example : ¬ IsRestrictedGaussianPartition 1 1 ⟨[1], by decide⟩ := by
   rintro ⟨hprime, -, -⟩
-  exact notPrimePowOne hprime
+  exact (by decide : ¬ IsPrimePow 1) hprime
 
 -- n = 0 is rejected.
 example : ¬ IsRestrictedGaussianPartition 2 0 ⟨[], by decide⟩ := by
@@ -22,7 +22,7 @@ example : ¬ IsRestrictedGaussianPartition 2 0 ⟨[], by decide⟩ := by
 
 -- Smallest basic ancestor with no branches is accepted.
 example : IsRestrictedGaussianPartition 2 1 ⟨[1], by decide⟩ :=
-  ⟨isPrimePowTwo, by decide, [{d := 1, m := 1}], [[]], by decide, by decide,
+  ⟨(by decide : IsPrimePow 2), by decide, [{d := 1, m := 1}], [[]], by decide, by decide,
     by decide, [[1]], by decide, by decide, by decide, by decide, rfl⟩
 
 -- A split level with zero right dimension is rejected.
@@ -46,7 +46,7 @@ example : ¬ ChainAdjValid [{a := 3, b := 1, c := 1}, {a := 5, b := 1, c := 1}] 
 -- The three-level chain is realized with all intermediate lists descending.
 example : IsRestrictedGaussianPartition 2 8
     ⟨List.replicate 16 4 ++ List.replicate 15 1, by decide⟩ :=
-  ⟨isPrimePowTwo, by decide, [{d := 4, m := 2}],
+  ⟨(by decide : IsPrimePow 2), by decide, [{d := 4, m := 2}],
     [[{a := 3, b := 1, c := 1}, {a := 2, b := 1, c := 1},
       {a := 1, b := 1, c := 1}]],
     by decide, by decide, by decide,
@@ -66,7 +66,7 @@ example : ¬ ChainHeadValid 2 [{d := 3, m := 1}, {d := 2, m := 1}] 1
 -- The at-bound first split is realized with descending intermediate lists.
 example : IsRestrictedGaussianPartition 2 5
     ⟨[3, 2] ++ List.replicate 21 1, by decide⟩ :=
-  ⟨isPrimePowTwo, by decide, [{d := 3, m := 1}, {d := 2, m := 1}],
+  ⟨(by decide : IsPrimePow 2), by decide, [{d := 3, m := 1}, {d := 2, m := 1}],
     [[], [{a := 1, b := 1, c := 7}]],
     by decide, by decide, by decide,
     [[3], [2] ++ List.replicate 21 1],

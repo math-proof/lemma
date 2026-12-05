@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
+public import Lemma.Category.Atlas.v1.TensorCategories.code.PerronFrobeniusProof
 public import Mathlib.Analysis.Normed.Field.Basic
 
 @[expose] public section

@@ -92,13 +92,4 @@ theorem partialDeriv_partialDeriv_eq_fderiv_fderiv {n : ℕ}
     _ = fderiv ℝ (fderiv ℝ f) x (Pi.single j (1 : ℝ)) (Pi.single i (1 : ℝ)) :=
       partialDeriv_fderiv_apply_eq f i j x hf
 
-/-- Iterated partials commute for `C^2` functions (Clairaut's theorem). -/
-theorem iterated_partialDeriv_commute {n : ℕ} (f : (Fin n → ℝ) → ℝ)
-    (i j : Fin n) (x : Fin n → ℝ) (hf : ContDiff ℝ 2 f) :
-    partialDeriv (partialDeriv f i) j x =
-      partialDeriv (partialDeriv f j) i x := by
-  rw [partialDeriv_partialDeriv_eq_fderiv_fderiv f i j x hf,
-    partialDeriv_partialDeriv_eq_fderiv_fderiv f j i x hf]
-  exact (hf.contDiffAt.isSymmSndFDerivAt (by simp)).eq _ _
-
 end Real.Calculus.HigherPartials

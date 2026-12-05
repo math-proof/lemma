@@ -132,7 +132,7 @@ public import Lemma.Fin.TypeA.eq.Eq
 public import Lemma.Real.BilinForm.eq.NegBilinForm
 public import Lemma.List.IsReducedDrop.of.IsReduced
 public import Theorem.Nat.CardSignedPermGroup.eq.MulPow2Factorial
-public import Theorem.Nat.EqBilinInversions
+public import Lemma.Nat.EqBilinInversions
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced.SignChangeExchangeHyp
 public import Theorem.Nat.LengthMul_Simple.eq.Length.LengthMul_Simple.eq.Length.of.IsRightDescent.NotIsRightDescent.EqAddLength1_Length
 public import Lemma.Nat.GlnCoxeterMatrixA.eq.MA

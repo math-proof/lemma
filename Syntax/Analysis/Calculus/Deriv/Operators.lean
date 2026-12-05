@@ -9,6 +9,12 @@ public meta section
 /-- One or more binders: `∂[t] body`, or `∂[x, y] body` = `∂[y] (∂[x] body)`. -/
 syntax:max (name := derivSugar) "∂[" ident,+ "] " term:67 : term
 
+/-- `∂[x²] body` abbreviates `∂[x, x] body`. -/
+syntax:max (name := derivSecondSugar) "∂[" ident noWs "²" "] " term:67 : term
+
+macro_rules
+  | `(∂[$x:ident²] $body) => `(∂[$x, $x] $body)
+
 /-- `∂[t = t₀] expr`: derivative in `t`, evaluated at `t₀`.
 
 When `t₀ : ℝ` this is ordinary evaluation of `(fun t ↦ ∂[t] expr)`. When `t₀ : ℝ*`

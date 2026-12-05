@@ -34,7 +34,7 @@ It is same with previous protocol, plus a Report section from both sides:
 - for $Assignee, the Report is also a clickable to copy
   - `To: $Assigner; From $Assignee.`
   - `## Report delivered`:
-    - return the results of $Assignee's task.
+    - report the results of $Assignee's task.
 
 ## Edit Privilege
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.

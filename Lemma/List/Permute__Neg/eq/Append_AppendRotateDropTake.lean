@@ -12,7 +12,7 @@ public import Lemma.Nat.Ge_1
 public import Lemma.Nat.Gt_0
 public import Lemma.Nat.LeAdd_1
 public import Lemma.Nat.NotLe.is.Gt
-public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
+public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.SubAdd.eq.Sub_Sub.of.Ge
 public import Lemma.List.Slice.eq.Nil
 public import Lemma.List.AppendAppend.eq.Append_Append

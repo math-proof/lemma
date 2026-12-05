@@ -181,7 +181,7 @@ public import Lemma.Polynomial.RothPolyL1_C.eq.NatAbs
 public import Lemma.Fin.RothDegreeBound_RothMvOfCoeff.of.RothCoeff
 public import Lemma.Fin.RothKronecker.ne.Zero.of.Ne_0.Gt_1
 public import Lemma.Fin.RothDegreeBoundAdd
-public import Theorem.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
+public import Lemma.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
 public import Lemma.Real.FiniteSetOfLtAbsSub_Div1RpowDen.of.NotLiouvilleWith.Gt_0.Irrational
 public import Theorem.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
 public import Theorem.Int.RothFinsuppL1CoeffMul.le.MulRothSFinsuppL1Coeff

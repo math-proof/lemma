@@ -434,17 +434,15 @@ ${latex}
         click_select(event) {
             var {target} = event;
             var {index} = this;
-            var child = target;
-            while (true) {
-                parent = child.parentElement;
-                if (parent.tagName == 'DIV')
-                    break;
-                child = parent;
-            }
-
-            var i = parent.getAttribute('index');
-            if (i == null && child.tagName != 'P')
+            // Each row's KaTeX lives in `<div class="latex-hover"><p v-latex>…</p></div>`,
+            // so the nearest DIV ancestor is the wrapper, not the given/imply host.
+            // Only clicks on the rendered latex paragraph select a row.
+            var p = target.closest && target.closest('p');
+            if (!p)
                 return;
+            // Given rows carry their index on the host DIV; the imply host has none.
+            var host = p.closest('div[index]');
+            var i = host ? host.getAttribute('index') : null;
             this.$parent.selectedIndex.array_assign(i == null? [index, 'imply']: [index, 'given', i]);
             console.log('click_select(event) in lemma.vue', this.selectedIndex);
         },

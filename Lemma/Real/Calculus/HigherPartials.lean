@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.Analysis.Calculus.HigherPartials
+import Lemma.Real.EqPartialDerivSPartialDeriv.ContDiffReal2
 
 open Real.Calculus.HigherPartials
 
@@ -70,7 +71,8 @@ private lemma iterated_partialDeriv_commute_eq
   partialDeriv (partialDeriv f i) j x =
     partialDeriv (partialDeriv f j) i x := by
 -- proof
-  apply iterated_partialDeriv_commute f i j x hf
+  apply Real.EqPartialDerivSPartialDeriv.ContDiffReal2 hf
 
 
 -- created on 2026-10-09
+-- updated on 2026-12-05

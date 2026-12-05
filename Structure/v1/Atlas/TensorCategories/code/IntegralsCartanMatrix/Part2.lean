@@ -12,7 +12,7 @@ module
 
 public import Abbrev.v1.Atlas.TensorCategories.code.IntegralsDefs
 public import Theorem.Category.Atlas.v1.TensorCategories.code.IntegralsDefs
-public import Theorem.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
+public import Lemma.Category.Atlas.v1.TensorCategories.code.DistinguishedInvertible
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 public import Mathlib.CategoryTheory.Monoidal.Rigid.Basic

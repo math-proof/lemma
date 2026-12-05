@@ -349,7 +349,7 @@ function planCallerFixes(module, original, current, dir) {
   };
   for (const name of direct) visit(name);
   log('Direct callers: ' + (callers.join(', ') || '(none)'));
-  if (!callers.length) return { edits: [], failures: [] };
+  if (!callers.length) return { edits: [], failures: [], preexisting: [] };
   const disappeared = publicOnly => {
     const remaining = importClosure(graph, module, publicOnly);
     return sorted([...importClosure(prior, module, publicOnly)].filter(name => !remaining.has(name)));

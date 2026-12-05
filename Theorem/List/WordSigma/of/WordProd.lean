@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.IsReducedDrop.of.IsReduced
 public import Lemma.Real.EqSMul_E
-public import Theorem.Nat.EqBilinInversions
+public import Lemma.Nat.EqBilinInversions
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced.SignChangeExchangeHyp
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.SimpleReflectionInversions
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.StrongExchangeBridge
@@ -542,7 +542,7 @@ theorem bilinInversions_singleton'
 -- imply
   bilinInversions M [s] = {s} :=
 -- proof
-  bilinInversions_singleton M s
+  Nat.EqBilinInversions.bilin_inversions_singleton_aux (M := M) (s := s)
 
 end DescentInversionBridge
 

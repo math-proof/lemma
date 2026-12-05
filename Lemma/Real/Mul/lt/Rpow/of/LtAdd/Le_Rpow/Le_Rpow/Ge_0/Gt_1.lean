@@ -1,15 +1,13 @@
 module
-
-public import Mathlib
-
-public section
+public import Initialize.Tactic.Attr.Basic
 
 
 /--
 [roth_mul_lt_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
-  (Q A B u v w : ℝ)
+@[path]
+private lemma main
+  {Q A B u v w : ℝ}
 -- given
   (hQ : 1 < Q)
   (hB0 : 0 ≤ B)
@@ -27,3 +25,4 @@ public theorem Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
 
 
 -- created on 2026-10-21
+-- updated on 2026-12-05

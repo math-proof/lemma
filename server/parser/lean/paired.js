@@ -579,7 +579,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         }
         if (this.isLatexGetElemOperand())
             return '%s';
-        if (this.isLatexRedundantPrecedence() || this.isLatexJointTuple() || this.isLatexBareDiv())
+        if (this.isLatexRedundantPrecedence() || this.isLatexJointTuple() || this.isLatexBareDiv() || this.isLatexInterval())
             return '%s';
         if (
             String(arg).includes('\n') &&
@@ -666,6 +666,16 @@ export class LeanParenthesis extends LeanPairedGroup {
         while (node instanceof LeanParenthesis && node.arg instanceof LeanParenthesis)
             node = node.arg;
         return node instanceof LeanParenthesis && !node.latexParenRequired() ? node.arg : node;
+    }
+
+    /**
+     * `(Icc a b)` renders as `\left[a, b\right]`, which is already one atom, so
+     * the grouping parentheses (needed in Lean to pass an application as one
+     * argument) are omitted: `ContinuousOn f (Icc a b)` → `ContinuousOn f [a, b]`.
+     */
+    isLatexInterval() {
+        const arg = this.latexContentArg();
+        return arg instanceof L.LeanArgsSpaceSeparated && arg.intervalLatexFormat() != null;
     }
 
     /**

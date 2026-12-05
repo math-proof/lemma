@@ -1,8 +1,25 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.TensorCategories.code.PerronFrobeniusProof.Part2
 open Finset BigOperators Matrix PerronFrobenius
 
+
+/--
+[cwSet_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PerronFrobeniusProof.lean)
+-/
+@[path]
+private lemma main
+  [DecidableEq ι]
+  [Fintype ι]
+  [Nonempty ι]
+  {M : Matrix ι ι ℝ}
+-- given
+  (hM : ∀ i j, 0 < M i j) :
+-- imply
+  (CWSet M).Nonempty := by
+-- proof
+  apply PerronFrobenius.cwSet_nonempty M hM
 
 /--
 [continuous_mulVec_component](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PerronFrobeniusProof.lean)
@@ -81,7 +98,7 @@ private lemma cwSet_subset_compact_eq
 -- given
   (hM : ∀ i j, 0 < M i j) :
 -- imply
-  CWSet M ⊆ (stdSimplex ℝ ι) ×ˢ (Set.Icc 0 (∑ i : ι, ∑ j : ι, M i j)) := by
+  CWSet M ⊆ stdSimplex ℝ ι ×ˢ Set.Icc 0 (∑ i : ι, ∑ j : ι, M i j) := by
 -- proof
   apply PerronFrobenius.cwSet_subset_compact M hM
 
@@ -101,21 +118,6 @@ private lemma cwSet_compact_eq
 -- proof
   apply PerronFrobenius.cwSet_compact M hM
 
-/--
-[cwSet_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/PerronFrobeniusProof.lean)
--/
-@[path]
-private lemma cwSet_nonempty_eq
-  [DecidableEq ι]
-  [Fintype ι]
-  [Nonempty ι]
-  {M : Matrix ι ι ℝ}
--- given
-  (hM : ∀ i j, 0 < M i j) :
--- imply
-  (CWSet M).Nonempty := by
--- proof
-  apply PerronFrobenius.cwSet_nonempty M hM
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

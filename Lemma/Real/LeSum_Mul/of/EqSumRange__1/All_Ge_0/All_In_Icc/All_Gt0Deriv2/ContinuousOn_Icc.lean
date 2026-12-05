@@ -1,8 +1,7 @@
-import Instance.Data.Fin.Fun
 import Instance.Data.Nat.Fun
 import Initialize.Tactic.Attr.Basic
+import Syntax.Analysis.Calculus.Deriv.Operators
 import Mathlib.Analysis.Convex.Deriv
-import Mathlib.Analysis.Convex.Jensen
 
 
 /--
@@ -18,7 +17,7 @@ private lemma main
   {n : ℕ}
 -- given
   (h₀ : ContinuousOn f (Set.Icc a b))
-  (h₁ : ∀ y ∈ Set.Ioo a b, deriv^[2] f y < 0)
+  (h₁ : ∀ x ∈ Set.Ioo a b, (∂[x²] f x) < 0)
   (h₂ : ∀ i : ℕ, x[i] ∈ Set.Icc a b)
   (h₃ : ∀ i : ℕ, 0 ≤ w[i])
   (h₄ : ∑ i < n, w[i] = 1) :
@@ -33,4 +32,4 @@ private lemma main
 
 
 -- created on 2020-06-27
--- updated on 2026-10-23
+-- updated on 2026-12-05

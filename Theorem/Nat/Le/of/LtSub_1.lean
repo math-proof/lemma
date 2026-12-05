@@ -3,7 +3,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 
 public import Lemma.Nat.NotLe.is.Gt
-public import Theorem.Nat.Le_Sub_1.of.Lt
+public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.Lt.of.Lt.Le
 
 public section
