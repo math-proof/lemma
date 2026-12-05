@@ -2,22 +2,16 @@
   <div class="vscode-app">
     <div class="vscode-body">
       <!-- VSCode activity bar (entries contributed by the view SFCs) -->
-      <ActivityBar
-        :ref="$refs.ActivityBar"
-        :total-changes="totalChanges"
-        :syncing="syncing" />
+      <ActivityBar :ref="$refs.ActivityBar" />
 
       <!-- Source Control sidebar (SCM view) -->
       <SourceControl
         v-show="currentActivity === 'scm'"
         :ref="$refs.SourceControl"
-        :sidebar-width="sidebarWidth"
-        :selected="selected"
         :view-as-tree="viewAsTree"
         :staged-open="stagedOpen"
         :changes-open="changesOpen"
         :commit-message="commitMessage"
-        :syncing="syncing"
         @select="selectFile"
         @open="openFileForEdit"
         @stage="stageFile"
@@ -27,7 +21,6 @@
         @discard="discardFile"
         @discard-all="discardAll"
         @commit="doCommit"
-        @sync="syncChanges"
         @refresh="loadStatus"
         @after-mutation="afterMutation"
         @notice="showNotice"
@@ -41,10 +34,8 @@
       <!-- Explorer sidebar (VSCode file tree) -->
       <Explorer
         v-if="currentActivity === 'explorer'"
-        :sidebar-width="sidebarWidth"
         :status="currentStatus"
         :editor-tabs="editorTabs"
-        :selected="selected"
         :missing-paths="missingPaths"
         :refresh-key="explorerRefreshKey"
         :search-editor-active="searchEditorActive"
@@ -62,7 +53,6 @@
       <!-- Search sidebar (VSCode Search view) -->
       <Search
         v-else-if="currentActivity === 'search' && settingsLoaded"
-        :sidebar-width="sidebarWidth"
         :status="currentStatus"
         :open-paths="searchOpenPaths"
         :history="searchHistory"
@@ -95,7 +85,6 @@
         <template v-else>
           <div class="diff-tabs">
             <OpenEditorTabs :tabs="editorTabs"
-                            :selected="selected"
                             :is-dirty="isDirty"
                             :selected-deleted="selectedDeleted"
                             :missing-paths="missingPaths"
@@ -167,7 +156,7 @@
     </div>
 
     <!-- VSCode status bar -->
-    <StatusBar :status="currentStatus" :has-changes="hasChanges" :selected="selected"
+    <StatusBar :status="currentStatus" :has-changes="hasChanges"
                :cursor-line="cursorLine" :cursor-col="cursorCol"
                :blame-request="blameRequest" :notice="notice"
                :file-language="fileLanguage"
@@ -269,7 +258,6 @@ const self = new Vue({
 				showWhitespace: false,
 				changeIdx: -1,
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
-				syncing: false,        // a "Sync Changes" push is in flight (button dims)
 					plainText: '',         // single-editor content (file with no git changes)
 				plainCaret: null,      // { offset, end, nonce } request for CodeEditor.vue
 				cursorSelectionEnd: 0,
@@ -322,11 +310,10 @@ const self = new Vue({
 		currentStatus() {
 			return this.SourceControl?.status ?? EMPTY_STATUS;
 		},
-		totalChanges() {
-			return this.currentStatus.staged.length + this.currentStatus.changes.length;
-		},
+		/* hasChanges is computed in SourceControl (which owns status); we only
+		   reference it through $refs. Default false before mount. */
 		hasChanges() {
-			return (this.currentStatus.staged.length + this.currentStatus.changes.length) > 0;
+			return this.SourceControl?.hasChanges ?? false;
 		},
 		foldsCollapsed() {
 			const folds = (this.viewRows || []).filter(r => r.type === 'fold');
@@ -1095,22 +1082,6 @@ const self = new Vue({
 		},
 
 		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
-
-		/* Source Control "Sync Changes" button: push the outgoing commits. */
-		async syncChanges() {
-			// Re-entry guard; the button is also `disabled` while this runs.
-			if (this.syncing) return;
-			this.syncing = true;
-			try {
-				const p = await this.post('push');
-				this.showNotice(p.ok ? 'Pushed to remote' : (p.error || 'push failed'), p.ok ? 'ok' : 'err');
-			} catch (e) {
-				this.showNotice(`sync failed: ${String(e?.message || e)}`, 'err');
-			} finally {
-				this.syncing = false;
-			}
-			await this.afterMutation();
-		},
 
 		async doCommit(mode = 'commit') {
 			const msg = this.commitMessage.trim();
@@ -1935,11 +1906,11 @@ const {
 	currentStatus, selected, diff, diffLoading, stagedOpen, changesOpen,
 	commitMessage, notice, expandedFolds, edits, saving,
 	viewAsTree, currentActivity, showWhitespace, foldsCollapsed,
-	totalChanges, hasChanges, viewRows, selectedEntry, selectedDeleted,
+	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
 	loadStatus, selectFile, setView, openFileForEdit,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
-	doCommit, syncChanges, syncing, toggleFold,
+	doCommit, toggleFold,
 	onRightInput, saveFile, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
 	pickPathFile,
 	isPlainFile, editorTabs, activateTab, closeTab,

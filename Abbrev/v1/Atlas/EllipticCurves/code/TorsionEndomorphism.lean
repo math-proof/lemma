@@ -24,7 +24,7 @@ universe u
 
 namespace WeierstrassCurve.Affine
 
-variable {F : Type u} [Field F] [DecidableEq F]
+variable {F : Type u} [Field F] [DecidableEq F] {E : WeierstrassCurve.Affine F}
 
 /-- Definition 6.13: the endomorphism ring `End(E) = Hom(E, E)` as the additive monoid of
 endomorphisms of `E.Point`, with multiplication given by composition. -/

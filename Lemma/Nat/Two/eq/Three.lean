@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.Analysis.Section_2_1
+module
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Analysis.Section_2_1.Part2
 open Chapter2
 
 
@@ -8,8 +8,7 @@ open Chapter2
 [two_succ](https://github.com/teorth/analysis/blob/main/Analysis/Section_2_1.lean)
 -/
 @[path]
-private lemma main
-  :
+private lemma main :
 -- imply
   2++ = 3 :=
 -- proof
@@ -17,4 +16,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

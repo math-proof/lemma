@@ -2,10 +2,12 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
+public import Structure.v1.Atlas.EllipticCurves.code.Isogenies.Part9
+public import Theorem.v1.Atlas.EllipticCurves.code.Isogenies.Part2
 
 public section
 
-open Polynomial ProjectiveCurve WeierstrassCurve WeierstrassCurve.Affine Isogeny IsogenyStandardForm IsogenyStandardForm.WithCurveData
+open Polynomial ProjectiveCurve WeierstrassCurve WeierstrassCurve.Affine Isogeny IsogenyStandardForm IsogenyStandardForm.Isogeny IsogenyStandardForm.WithCurveData
 open scoped Polynomial.Bivariate
 open MvPolynomial
 
@@ -113,18 +115,8 @@ end ProjectiveCurve
 namespace ProjectiveCurve
 
 variable {k : Type u} [CommRing k]
-variables by setting the third coordinate to `1`, sending `X₀ ↦ X`, `X₁ ↦ Y`,
+/- variables by setting the third coordinate to `1`, sending `X₀ ↦ X`, `X₁ ↦ Y`,
 variable) to `1`. -/
-/--
-[eval₂RingHom_algebraMap_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
-
-with `Polynomial.evalRingHom a`, since `algebraMap k k = id`.
--/
-public theorem eval₂RingHom_algebraMap_self (a : k) :
-  Polynomial.eval₂RingHom (algebraMap k k) a = Polynomial.evalRingHom a := by
-  ext p
-  · simp [eval₂_C]
-  · simp [eval₂_X]
 
 end ProjectiveCurve
 
@@ -393,10 +385,10 @@ public theorem isRoot_v_iff_isRoot_t
   Polynomial.IsRoot α.v x₀ ↔ Polynomial.IsRoot α.t x₀ :=
 -- proof
   ⟨α.isRoot_t_of_isRoot_v, α.isRoot_v_of_isRoot_t⟩
-namespace ProjectiveCurve
-open MvPolynomial
 
 end IsogenyStandardForm.WithCurveData
+
+open MvPolynomial
 
 namespace Isogeny
 
@@ -404,7 +396,6 @@ namespace Isogeny
 [not_in_kernel_of_v_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem not_in_kernel_of_v_ne_zero
-  {E}
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -433,11 +424,6 @@ namespace Isogeny
 [in_kernel_of_v_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem in_kernel_of_v_eq_zero
-  {E}
-  {F : Type u}
-  [Field F]
-  [DecidableEq F]
-  {E₁ E₂ : WeierstrassCurve.Affine F}
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -471,7 +457,6 @@ namespace Isogeny
 [kernel_iff_v_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem kernel_iff_v_eq_zero
-  {E}
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -490,9 +475,10 @@ public theorem kernel_iff_v_eq_zero
   ·
     intro hker
     by_contra hv
-    exact not_in_kernel_of_v_ne_zero hE₁ hE₂ α rep x₀ y₀ h₁ hv hker
+    exact not_in_kernel_of_v_ne_zero hE₁ hE₂ h₁ hv hker
   ·
-    exact in_kernel_of_v_eq_zero hE₁ hE₂ α rep x₀ y₀ h₁
+    intro hv
+    exact in_kernel_of_v_eq_zero hE₁ hE₂ h₁ hv
 
 end Isogeny
 
@@ -502,11 +488,10 @@ namespace Isogeny
 [finite_nonsingular_fibers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem finite_nonsingular_fibers
-  {E}
   {F : Type u}
   [Field F]
   [DecidableEq F]
-  {E₁ E₂ : WeierstrassCurve.Affine F}
+  {E₁ : WeierstrassCurve.Affine F}
   {x₀ : F} :
 -- imply
   Set.Finite {y : F | E₁.Nonsingular x₀ y} := by
@@ -518,7 +503,9 @@ public theorem finite_nonsingular_fibers
     {y : F | (Polynomial.map (evalRingHom x₀) E₁.polynomial).IsRoot y} := by
     intro y hy
     simp only [Set.mem_ofPred_eq, Polynomial.IsRoot] at hy ⊢
-    rwa [Polynomial.map_evalRingHom_eval]
+    have hroot : E₁.polynomial.evalEval x₀ y = 0 :=
+      (E₁.nonsingular_iff x₀ y).mp hy |>.1
+    rw [Polynomial.map_evalRingHom_eval, hroot]
   exact (Polynomial.finite_setOf_isRoot hne).subset hsub
 
 end Isogeny
@@ -529,11 +516,10 @@ namespace Isogeny
 [pointToCoords_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem pointToCoords_injective
-  {E}
   {F : Type u}
   [Field F]
   [DecidableEq F]
-  {E₁ E₂ : WeierstrassCurve.Affine F} :
+  {E₁ : WeierstrassCurve.Affine F} :
 -- imply
   Function.Injective (pointToCoords (E₁ := E₁)) := by
 -- proof
@@ -557,7 +543,6 @@ namespace Isogeny
 [isogeny_kernel_finite_of_rep](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
 -/
 public theorem isogeny_kernel_finite_of_rep
-  {E}
   {F : Type u}
   [Field F]
   [DecidableEq F]
@@ -580,7 +565,7 @@ public theorem isogeny_kernel_finite_of_rep
       · apply Set.Finite.image
         exact (Polynomial.finite_setOf_isRoot rep.v_ne_zero).biUnion
           (fun x₀ _ => Set.Finite.prod (Set.finite_singleton x₀)
-            (finite_nonsingular_fibers x₀))
+            (finite_nonsingular_fibers (E₁ := E₁) (x₀ := x₀)))
     ·
       intro z hz
       obtain ⟨P, hP, rfl⟩ := hz
@@ -591,7 +576,7 @@ public theorem isogeny_kernel_finite_of_rep
         apply Set.mem_union_right
         refine ⟨(x₀, y₀), ?_, rfl⟩
         simp only [Set.mem_iUnion, Set.mem_ofPred_eq, Set.mem_prod, Set.mem_singleton_iff]
-        exact ⟨x₀, (kernel_iff_v_eq_zero hE₁ hE₂ α rep x₀ y₀ h₁).mp hP, rfl, h₁⟩
+        exact ⟨x₀, (kernel_iff_v_eq_zero hE₁ hE₂ h₁).mp hP, rfl, h₁⟩
   ·
     exact pointToCoords_injective.injOn
 /- Corollary: the kernel of any isogeny between short Weierstrass curves is a
@@ -610,7 +595,7 @@ public theorem eval_eq
 -- imply
   Polynomial.eval₂RingHom (algebraMap k k) a = Polynomial.evalRingHom a := by
 -- proof
-  apply ProjectiveCurve.eval a
+  exact ProjectiveCurve.eval₂RingHom_algebraMap_self a
 
 /--
 [t_sq_dvd_v_cube_f](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
@@ -622,7 +607,7 @@ public theorem t_sq_dvd_v_cube_f_eq
 -- imply
   α.t ^ 2 ∣ α.v ^ 3 * α.f₁ := by
 -- proof
-  apply IsogenyStandardForm.WithCurveData.t_sq_dvd_v_cube_f α
+  exact α.t_sq_dvd_v_cube_f₁
 
 /--
 [RationalMapTriple.isEquiv_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
@@ -635,7 +620,7 @@ public theorem isEquiv_refl_eq
 -- imply
   t.IsEquiv t := by
 -- proof
-  apply ProjectiveCurve.RationalMapTriple.isEquiv_refl t
+  exact IsogenyStandardForm.WithCurveData.RationalMapTriple.isEquiv_refl t
 
 /--
 [RationalMapTriple.isEquiv_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
@@ -650,7 +635,7 @@ public theorem isEquiv_symm_eq
 -- imply
   t₂.IsEquiv t₁ := by
 -- proof
-  apply ProjectiveCurve.RationalMapTriple.isEquiv_symm h
+  exact IsogenyStandardForm.WithCurveData.RationalMapTriple.isEquiv_symm h
 
 /--
 [RationalMapTriple.isEquiv_trans_of_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/Isogenies.lean)
@@ -667,7 +652,7 @@ public theorem isEquiv_trans_of_prime_eq
 -- imply
   t₁.IsEquiv t₃ := by
 -- proof
-  apply ProjectiveCurve.RationalMapTriple.isEquiv_trans_of_prime hprime h12 h23
+  exact IsogenyStandardForm.WithCurveData.RationalMapTriple.isEquiv_trans_of_prime hprime h12 h23
 
 
 -- created on 2026-10-23

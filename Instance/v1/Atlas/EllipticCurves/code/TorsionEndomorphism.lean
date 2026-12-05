@@ -24,9 +24,9 @@ universe u
 
 namespace WeierstrassCurve.Affine
 
-variable {F : Type u} [Field F] [DecidableEq F]
+variable {F : Type u} [Field F] [DecidableEq F] {E : WeierstrassCurve.Affine F}
 
 /-- Ring structure on `EndRing E`, inherited from `AddMonoid.End`. -/
-instance : Ring (EndRing E) := AddMonoid.End.instRing
+instance : Ring (AddMonoid.End E.Point) := AddMonoid.End.instRing
 
 end WeierstrassCurve.Affine

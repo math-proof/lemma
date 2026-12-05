@@ -40,7 +40,7 @@ structure IsogenyAlt {F : Type u} [Field F] [DecidableEq F]
   nonConstant : toRationalMap.IsNonConstant
   sendsBasePointToBasePoint : toRationalMap.SendsBasePointToBasePoint
 
-/-- The group-theoretic definition (`Isogeny`) and the geometric definition
+/- The group-theoretic definition (`Isogeny`) and the geometric definition
 (`IsogenyAlt`) of an isogeny agree: there exists an `Isogeny E₁ E₂` if and only
 if there exists an `IsogenyAlt E₁ E₂`. -/
 

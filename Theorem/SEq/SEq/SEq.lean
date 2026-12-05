@@ -1,5 +1,5 @@
 module
-public import Theorem.SEq.NotSEq.NotSEq
+public import Theorem.NotSEq.NotSEq
 @[expose] public section
 
 

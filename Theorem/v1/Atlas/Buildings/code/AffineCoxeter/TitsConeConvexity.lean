@@ -174,7 +174,7 @@ theorem isRightDescent_of_wordAction_neg (M : CoxeterMatrix B)
   have hasc : cs.length (cs.wordProd ws * cs.simple s) > cs.length (cs.wordProd ws) := by
     have := cs.length_mul_simple (cs.wordProd ws) s; omega
 
-  obtain ⟨rw, hrw_red, hrw_prod⟩ := cs.exists_reduced_word (cs.wordProd ws)
+  obtain ⟨rw, hrw_red, hrw_prod⟩ := cs.exists_isReduced (cs.wordProd ws)
 
   have hrw_asc : cs.length (cs.wordProd rw * cs.simple s) > cs.length (cs.wordProd rw) := by
     rw [← hrw_prod]; exact hasc

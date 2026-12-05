@@ -57,7 +57,8 @@ def RationalMapTriple.IsDefinedAt {k : Type u} [CommRing k]
   MvPolynomial.eval P t.ψ_y ≠ 0 ∨
   MvPolynomial.eval P t.ψ_z ≠ 0
 
-end ProjectiveCurve
+end WithCurveData
+end IsogenyStandardForm
 
 namespace EllipticCurve
 
@@ -108,7 +109,7 @@ def EndomorphismRing.one : EndomorphismRing E :=
 def EndomorphismRing.apply (α : EndomorphismRing E) (P : E.Point) : E.Point :=
   α.1 P
 
-/-- The endomorphism ring `End(E)` of an elliptic curve is a (noncommutative)
+/- The endomorphism ring `End(E)` of an elliptic curve is a (noncommutative)
 ring; the proof requires geometric content and is left as `sorry`. -/
 
 end EllipticCurve
@@ -121,4 +122,3 @@ def IsShortWeierstrass {R : Type u} [CommRing R] (W : WeierstrassCurve.Affine R)
   W.a₁ = 0 ∧ W.a₂ = 0 ∧ W.a₃ = 0
 
 end WeierstrassCurve.Affine
-end IsogenyStandardForm

@@ -26,11 +26,11 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type u} [Field F] [DecidableEq F]
 
-variable {E}
+variable {E : WeierstrassCurve.Affine F}
 
 /-- The canonical ring homomorphism `ℤ → End(E)` sending `n` to `[n]`. -/
-noncomputable def intToEndRingHom : ℤ →+* EndRing E :=
-  Int.castRingHom (EndRing E)
+noncomputable def intToEndRingHom : ℤ →+* AddMonoid.End E.Point :=
+  Int.castRingHom (AddMonoid.End E.Point)
 
 /-- Existence of an isogeny representing `[1] - α`, used to package the trace
 construction underlying Definition 6.17. -/
@@ -41,9 +41,7 @@ noncomputable def Isogeny.traceAux
       multiplicationByN E 1 - α.toAddMonoidHom) : ℤ :=
   1 + (α.degree : ℤ) - (oneMinusAlpha.degree : ℤ)
 
-/-- Rephrasing of Lemma 6.16 in terms of `traceAux`: `α + α̂ = [traceAux α (1-α)]`. -/
-
-end Definition617
+/- Rephrasing of Lemma 6.16 in terms of `traceAux`: `α + α̂ = [traceAux α (1-α)]`. -/
 
 section Theorem618
 
@@ -53,7 +51,7 @@ variable {F : Type u} [Field F] [DecidableEq F]
 
 variable {E : WeierstrassCurve.Affine F}
 
-/-- Convenience abbreviation `trace'` for `Isogeny.trace`, used to state Theorem 6.18. -/
+/- Convenience abbreviation `trace'` for `Isogeny.trace`, used to state Theorem 6.18. -/
 
 end Theorem618
 

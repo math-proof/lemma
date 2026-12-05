@@ -117,7 +117,6 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 
 const props = defineProps({
-  sidebarWidth: Number,
   status: Object,
   openPaths: Array,
   history: Array,
@@ -166,6 +165,10 @@ const self = new Vue({
   },
 
   computed: {
+    /* Sidebar width is parent-owned UI state; read it directly (reactive). */
+    sidebarWidth() {
+      return this.$parent?.sidebarWidth ?? 260;
+    },
     /* Flattened rows for the Search view: flat file groups, or a nested folder
        tree, with each file's matches expanded unless collapsed. */
     rows() {
@@ -532,7 +535,7 @@ const {
   caseSensitive, wholeWord, regex, include, exclude,
   useExcludeSettings, onlyOpenEditors, onlyChangedFiles,
   replaceOpen, replaceQuery, preserveCase,
-  rows, baseName, dirName, highlightParts,
+  rows, sidebarWidth, baseName, dirName, highlightParts,
   runSearch, replaceAll, toggleOnlyChangedFiles, toggleOnlyOpenEditors,
   toggleUseExcludeSettings, onQueryInput, historyPrev, historyNext,
   toggleCase, toggleWholeWord, toggleRegex, clearResults,

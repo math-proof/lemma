@@ -1,5 +1,5 @@
 import Def.Data.List.Slice
-import Theorem.List.Tail.eq.Drop_1
+import Lemma.List.Tail.eq.Drop_1
 open List
 
 

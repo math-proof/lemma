@@ -220,17 +220,14 @@ import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
 const props = defineProps({
-  sidebarWidth: Number,
-  selected: Object,
   viewAsTree: Boolean,
   stagedOpen: Boolean,
   changesOpen: Boolean,
   commitMessage: String,
-  syncing: Boolean,
 });
 const emit = defineEmits([
   'select', 'open', 'stage', 'unstage', 'stage-all', 'unstage-all',
-  'discard', 'discard-all', 'commit', 'sync', 'refresh',
+  'discard', 'discard-all', 'commit', 'refresh',
   'toggle-view', 'staged-open', 'changes-open', 'commit-message',
   'after-mutation', 'notice',
 ]);
@@ -245,6 +242,8 @@ const self = new Vue({
       treeOpen: {}, // folder path -> false when collapsed; folders default open
       // Git status snapshot — this component owns it (fetched + polled here).
       status: { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
+      // A "Sync Changes" push is in flight (button dims/spins).
+      syncing: false,
     };
   },
 
@@ -284,9 +283,22 @@ const self = new Vue({
   },
 
   computed: {
-    /* Any local changes left to commit? (staged + working tree) */
+    /* Sidebar width is parent-owned UI state; read it directly (reactive). */
+    sidebarWidth() {
+      return this.$parent?.sidebarWidth ?? 260;
+    },
+    /* Active editor file; owned by vscode.vue and read through $parent. */
+    selected() {
+      return this.$parent?.selected ?? null;
+    },
+    /* Total changed files (staged + working tree). Authoritative count: the
+       commit-button state and the ActivityBar badge both derive from it. */
+    totalChanges() {
+      return this.status.staged.length + this.status.changes.length;
+    },
+    /* Any local changes left to commit? */
     hasChanges() {
-      return (this.status.staged.length + this.status.changes.length) > 0;
+      return this.totalChanges > 0;
     },
     commitPlaceholder() {
       return `Message (Ctrl+Enter to commit on "${this.status.branch || 'branch'}")`;
@@ -541,7 +553,24 @@ const self = new Vue({
       const list = files.slice(0, 3).join(', ') + (n > 3 ? ` +${n - 3}` : '');
       emit('commit-message', `Update ${list}`);
     },
-    syncChanges() { emit('sync'); },
+    /* "Sync Changes": push outgoing commits. Owned here together with the
+       in-flight flag; notices and post-mutation refresh are parent concerns. */
+    async syncChanges() {
+      if (this.syncing) return; // re-entry guard
+      this.syncing = true;
+      try {
+        const { data } = await axios.post('api/git/push', {});
+        this.$parent?.showNotice?.(
+          data.ok ? 'Pushed to remote' : (data.error || 'push failed'),
+          data.ok ? 'ok' : 'err',
+        );
+      } catch (e) {
+        this.$parent?.showNotice?.(`sync failed: ${String(e?.message || e)}`, 'err');
+      } finally {
+        this.syncing = false;
+      }
+      await this.$parent?.afterMutation?.();
+    },
     /* Fetch the git status snapshot and hand it to the parent for editor-side
        reconciliation. Called on mount, every 5s, and after mutations. */
     async loadStatus() {
@@ -562,7 +591,7 @@ const self = new Vue({
 });
 
 const {
-  status, menuOpen, contextMenu, treeOpen, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  status, syncing, sidebarWidth, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,

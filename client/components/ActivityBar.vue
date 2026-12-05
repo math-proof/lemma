@@ -19,10 +19,7 @@ import { activity as explorerActivity } from "./Explorer.vue";
 import { activity as searchActivity } from "./Search.vue";
 import { activity as scmActivity } from "./SourceControl.vue";
 
-const props = defineProps({
-  totalChanges: Number,   // changed-file count for the SCM badge
-  syncing: Boolean,       // SCM sync in flight → badge spins
-});
+const props = defineProps({});
 const self = new Vue({
   props,
 
@@ -34,6 +31,20 @@ const self = new Vue({
       _lastActivity: '', // last open view, restored when re-opening the sidebar
       items: [explorerActivity, searchActivity, scmActivity],
     };
+  },
+
+  computed: {
+    /* Changed-file count for the SCM badge, computed in SourceControl.
+       $parent.$refs.SourceControl is a ref (not auto-unwrapped in JS), hence
+       .value; its value is the child's expose proxy, so .totalChanges is the
+       unwrapped, reactive number. Null before the child mounts. */
+    totalChanges() {
+      return this.$parent?.$refs?.SourceControl?.value?.totalChanges ?? 0;
+    },
+    /* Sync in flight, owned by SourceControl (same refs path as the count). */
+    syncing() {
+      return this.$parent?.$refs?.SourceControl?.value?.syncing ?? false;
+    },
   },
 
   methods: {
@@ -61,7 +72,7 @@ const self = new Vue({
   },
 });
 
-const { items, activity, clickActivity } = self.globals;
+const { items, activity, totalChanges, syncing, clickActivity } = self.globals;
 </script>
 
 <style scoped>

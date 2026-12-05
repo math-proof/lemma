@@ -1,17 +1,19 @@
 # LLM-Assisted Proving
 
-Guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in this repository.
+To formalize a mathematical statement described in natural language, handle the informal content to [Lemma](Lemma/AGENTS.md) agent who will create a lemma path for this statement, visualize it with latex rendering via [client](client/AGENTS.md) agent and deploy via [server](server/AGENTS.md) agent.
+Below are guidelines and prompts for using LLMs to write and refactor Lean 4 proofs in this repository.
 
 ## AGENTS.md hierarchy
-- Agents form a DAG that mirrors the folder tree. An agent follows the `AGENTS.md` in its own folder **and** in every parent folder up to this root one; the nearest file wins on conflict.
-- Each agent has a file `AGENTS.md`.
-- A child file never restates a parent rule; it references the parent file instead.
-- To formalize a mathematical statement described in natural language, handle the informal content to [Lemma](Lemma/AGENTS.md) agent who will create a lemma path for this statement, visualize it with latex rendering via [vue](client/components/AGENTS.md) agent and deploy via [mjs](server/AGENTS.md) agent using node.js .
+- Each agent is assigned a folder containing AGENTS.md, with agent name = folder name, e.g. Nat → `Lemma/Nat`.
+- A child AGENTS.md inherits the rules of the parent AGENTS.md.
 
-## Sub-agents
-- Each agent is assigned a folder ($AgentName = folder name, e.g. Nat → `Lemma/Nat` or `Theorem/Nat`), and is subordinate to its parent agents, thus the hierarchy of agents form a Directed Acyclic Graph.
-- If multiple colleague agents should work cooperatively, ask its parent agent for help. 
-- If an agent can't accomplish a task due to priviledge, ask its parent agent or the primary agent `md` for help.
+## Assignment Rule
+If $Assigner wants to edit files beyond his scoped folder, how does he determine $Assignee for a task?
+- for single file editing:
+  - locate the nearest AGENTS.md, starting in the file’s directory and walking up
+- for multiple files editing:
+  - determine the each AGENTS.md for each file using previous step
+  - determine the common parent folder (containing AGENTS.md) for multiple AGENTS.md discovered in previous step
 
 ## Inter-agent protocol
 - Inter-agent communication should forward necessary context to avoid misunderstanding.
@@ -40,5 +42,5 @@ It is same with previous protocol, plus a Report section from both sides:
 - Never edit `lean-toolchain` or `lakefile.toml` manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
-  - coordinate with the agent that owns that scope (via inter-agent communication above), or
+  - coordinate with the agent that owns that scope (via inter-agent protocol above), or
   - run a prebuilt `scripts/` tool that applies the change algorithmically. 

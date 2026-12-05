@@ -44,7 +44,6 @@ const emit = defineEmits(['clear-notice']);
 const props = defineProps({
   status: Object,
   hasChanges: Boolean,
-  selected: Object,
   blameRequest: Number,
   cursorLine: Number,
   cursorCol: Number,
@@ -60,6 +59,10 @@ const self = new Vue({
   },
 
   computed: {
+    /* Active editor file; owned by vscode.vue and read through $parent. */
+    selected() {
+      return this.$parent?.selected ?? null;
+    },
     blameEntry() {
       const b = this.blame || {};
       if (b[this.cursorLine]) return b[this.cursorLine];
@@ -144,7 +147,7 @@ const self = new Vue({
   },
 });
 
-const { blameText, blameTooltip } = self.globals;
+const { selected, blameText, blameTooltip } = self.globals;
 </script>
 
 <style scoped>

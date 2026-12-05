@@ -9,7 +9,6 @@
 
     <!-- Open Editors (own SFC; order comes from vscode.vue's editorTabs) -->
     <OpenEditors :tabs="editorTabs"
-                 :selected="selected"
                  :missing-paths="missingPaths"
                  :search-editor-active="searchEditorActive"
                  @activate-tab="$emit('activate-tab', $event)"
@@ -69,10 +68,8 @@ import axios from "axios";
 import OpenEditors from "./OpenEditors.vue";
 
 const props = defineProps({
-  sidebarWidth: Number,
   status: Object,
   editorTabs: Array,
-  selected: Object,
   missingPaths: Object,
   refreshKey: Number,
   searchEditorActive: Boolean,
@@ -98,6 +95,14 @@ const self = new Vue({
   },
 
   computed: {
+    /* Sidebar width is parent-owned UI state; read it directly (reactive). */
+    sidebarWidth() {
+      return this.$parent?.sidebarWidth ?? 260;
+    },
+    /* Active editor file; owned by vscode.vue and read through $parent. */
+    selected() {
+      return this.$parent?.selected ?? null;
+    },
     /* Explorer tree: flatten the lazily loaded folders into visible rows. */
     explorerRows() {
       const rows = [];
@@ -247,7 +252,7 @@ const self = new Vue({
 const {
   explorerRootName, explorerRootOpen, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft,
-  explorerRows,
+  explorerRows, sidebarWidth, selected,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
   activateTab, closeTab, newUntitled, saveAll, closeAll,

@@ -54,7 +54,7 @@ def IsSmooth (f₀ : k[X][Y]) : Prop :=
     Polynomial.eval₂ (Polynomial.evalRingHom P.x) P.y (partialDerivX f₀) ≠ 0 ∨
     Polynomial.eval₂ (Polynomial.evalRingHom P.x) P.y (partialDerivY f₀) ≠ 0
 
-/-- Every rational map out of a smooth plane curve extends to a morphism: this is
+/- Every rational map out of a smooth plane curve extends to a morphism: this is
 the curve-theoretic fact that a rational map from a smooth curve is automatically
 regular at every point. -/
 
@@ -93,7 +93,7 @@ def Morphism.IsConstant (φ : Morphism f₁ f₂) : Prop :=
 
 end MorphismSurjectiveOrConstant
 
-/-- Dichotomy for morphisms between plane curves over a field: a morphism is either
+/- Dichotomy for morphisms between plane curves over a field: a morphism is either
 surjective on affine `k`-points or constant. -/
 
 section RationalMapNonConstant

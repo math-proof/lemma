@@ -9,7 +9,7 @@ set_option maxHeartbeats 800000
 open Finset BigOperators CoxeterGroup TitsCone
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/TitsConeConvexity.lean -/
 /-

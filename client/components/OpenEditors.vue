@@ -36,7 +36,6 @@ import {
 
 const props = defineProps({
   tabs: Array,            // editorTabs: [{ kind: 'preview'|'plain', path, staged? }]
-  selected: Object,
   missingPaths: Object,
   searchEditorActive: Boolean,
 });
@@ -49,6 +48,14 @@ const self = new Vue({
     return {
       open: true,
     };
+  },
+
+  computed: {
+    /* Active editor file. Its $parent is Explorer, which exposes the same
+       vscode-owned value, so the read chains through one component. */
+    selected() {
+      return this.$parent?.selected ?? null;
+    },
   },
 
   methods: {

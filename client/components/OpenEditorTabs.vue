@@ -26,7 +26,6 @@ import {
 
 const props = defineProps({
   tabs: Array,             // editorTabs: [{ kind: 'preview'|'plain', path, staged?, untitled? }]
-  selected: Object,
   isDirty: Boolean,
   selectedDeleted: Boolean,
   missingPaths: Object,
@@ -37,6 +36,13 @@ defineEmits(['activate-tab', 'close-tab']);
 
 const self = new Vue({
   props,
+
+  computed: {
+    /* Active editor file; owned by vscode.vue and read through $parent. */
+    selected() {
+      return this.$parent?.selected ?? null;
+    },
+  },
 
   watch: {
     /* Keep the active tab visible when the strip overflows: VSCode scrolls
@@ -109,7 +115,7 @@ const self = new Vue({
   },
 });
 
-const { tabLabel, tabActive, tabMissing, tabTooltip } = self.globals;
+const { selected, tabLabel, tabActive, tabMissing, tabTooltip } = self.globals;
 </script>
 
 <style scoped>

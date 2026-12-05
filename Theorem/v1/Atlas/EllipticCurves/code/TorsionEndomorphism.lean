@@ -33,7 +33,7 @@ theorem map_mem_torsionSubgroup {W₁ W₂ : WeierstrassCurve.Affine F}
     (φ : W₁.Point →+ W₂.Point) (n : ℤ) (P : W₁.Point)
     (hP : P ∈ torsionSubgroup W₁ n) :
     φ P ∈ torsionSubgroup W₂ n := by
-  simp only [mem_torsionSubgroup] at hP ⊢
+  simp [torsionSubgroup, multiplicationByN, AddMonoidHom.mem_ker] at hP ⊢
   rw [← φ.map_zsmul, hP, map_zero]
 
 end WeierstrassCurve.Affine

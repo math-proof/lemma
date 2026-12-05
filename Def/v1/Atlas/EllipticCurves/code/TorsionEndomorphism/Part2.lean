@@ -42,7 +42,7 @@ def IsSupersingular (W : WeierstrassCurve.Affine F) (p : ℕ) [CharP F p]
 
 /-- The `n`-torsion subgroup `E(K)[n]` of an elliptic curve `E/k` after base change to a
 field extension `K`, defined as the torsion subgroup of the projective point group. -/
-def EllipticCurve.torsionSubgroup
+noncomputable def EllipticCurve.torsionSubgroup
     (k : Type*) [Field k]
     (E : WeierstrassCurve k) [E.IsElliptic]
     (K : Type*) [Field K] [Algebra k K]
