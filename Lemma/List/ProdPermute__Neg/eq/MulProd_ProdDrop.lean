@@ -7,7 +7,7 @@ public import Theorem.List.ProdAppend.eq.MulProdS
 public import Lemma.Nat.MinAddS.eq.AddMin
 public import Lemma.Nat.Val.lt.Sub_1.of.Val.ne.Sub_1
 public import Lemma.Bool.UFn.of.Eq
-public import Theorem.List.AppendAppend.eq.Append_Append
+public import Lemma.List.AppendAppend.eq.Append_Append
 open List Bool Nat Int
 public section
 

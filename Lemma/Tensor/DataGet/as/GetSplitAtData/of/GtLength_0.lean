@@ -1,4 +1,10 @@
-import Theorem.Logic.SEq
+import Theorem.SEq.IffSEqS
+import Theorem.SEq.SEq.Type
+import Theorem.SEq.SEq.SEq
+import Theorem.SEq.Eq_CastCongrArg_SymmLeft
+import Theorem.SEq.EqCastCongrArg_Left
+import Theorem.NotSEq.NotSEq
+import Theorem.NotHEq.NotHEq
 import Lemma.Tensor.DataGet.eq.GetUnflattenData
 import Lemma.Tensor.GtLength.of.GtLength_0
 import Lemma.Tensor.GtLengthSplitAtData.of.GtLength_0

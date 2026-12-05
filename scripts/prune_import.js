@@ -231,6 +231,7 @@ function moduleHeader(text) {
   const imports = [];
   let legacy = true;
   let end = 0;
+  let insertAt = 0;
   const token = /[ \t\r\n]+|--[^\n]*|\/-|(?:module|prelude)\b|(?:(?:public|meta)[ \t]+)*import[ \t]+(?:all[ \t]+)?[\p{L}\p{N}_.'₀-₉]+/uy;
   for (;;) {
     token.lastIndex = end;
@@ -250,12 +251,29 @@ function moduleHeader(text) {
       end = boundary.lastIndex;
     } else if (command === 'module') {
       legacy = false;
+      insertAt = end;
+    } else if (command === 'prelude') {
+      insertAt = end;
     } else if (!command.startsWith('--') && /\bimport\b/.test(command)) {
       const words = command.split(/\s+/);
-      imports.push({ module: words.at(-1), public: words.includes('public') });
+      imports.push({
+        module: words.at(-1),
+        public: words.includes('public'),
+        special: words.includes('meta') || words.includes('all'),
+      });
+      insertAt = end;
     }
   }
-  return { imports, legacy, end };
+  return { imports, legacy, insertAt };
+}
+
+function insertCallerImports(text, header, rows) {
+  if (!rows.length) return text;
+  const newline = text.includes('\r\n') ? '\r\n' : '\n';
+  const lineEnd = text.indexOf('\n', header.insertAt);
+  const offset = !header.insertAt ? 0 : lineEnd < 0 ? text.length : lineEnd + 1;
+  const separator = offset && text[offset - 1] !== '\n' ? newline : '';
+  return text.slice(0, offset) + separator + rows.join(newline) + newline + text.slice(offset);
 }
 
 function importClosure(graph, module, publicOnly) {
@@ -272,34 +290,6 @@ function importClosure(graph, module, publicOnly) {
   }
   reached.delete(module);
   return reached;
-}
-
-function callerOrder(graph, module) {
-  const reverse = new Map();
-  for (const [caller, header] of graph) {
-    for (const entry of header.imports) addEdge(reverse, entry.module, caller);
-  }
-  const callers = new Set();
-  const queue = [module];
-  for (let i = 0; i < queue.length; i++) {
-    for (const caller of reverse.get(queue[i]) ?? []) {
-      if (callers.has(caller)) continue;
-      callers.add(caller);
-      queue.push(caller);
-    }
-  }
-  const order = [];
-  const visited = new Set();
-  const visit = caller => {
-    if (visited.has(caller)) return;
-    visited.add(caller);
-    for (const entry of graph.get(caller).imports) {
-      if (callers.has(entry.module)) visit(entry.module);
-    }
-    order.push(caller);
-  };
-  for (const caller of callers) visit(caller);
-  return order;
 }
 
 function checkedCommand(command, args, env = process.env) {
@@ -325,59 +315,50 @@ function overlayBuild(build, overlay, replaced) {
 }
 
 function planCallerFixes(module, original, current, dir) {
-  const listed = checkedCommand('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard',
+  const listed = checkedCommand('git', ['grep', '--untracked', '-l', '-z', '-F',
+    '-e', 'import ' + module, '-e', 'import all ' + module,
     '--', '*.lean', ':(exclude)*.echo.lean']);
-  if (listed.status !== 0) throw new Error(listed.stderr.trim());
-  const graph = new Map();
-  for (const file of new Set(listed.stdout.split('\0').filter(Boolean))) {
-    const abs = path.join(ROOT, file);
-    if (!isFile(abs)) continue;
-    graph.set(file.slice(0, -5).replaceAll('/', '.'), moduleHeader(fs.readFileSync(abs, 'utf8')));
-  }
-  graph.set(module, moduleHeader(original));
-  const downstream = callerOrder(graph, module);
-  const prior = new Map(graph);
-  graph.set(module, moduleHeader(current));
+  if (![0, 1].includes(listed.status)) throw new Error(listed.stderr.trim());
+  const headers = new Map();
+  const headerFor = name => {
+    if (!headers.has(name)) {
+      const file = source(name);
+      headers.set(name, isFile(file) ? moduleHeader(read(file)) : undefined);
+    }
+    return headers.get(name);
+  };
+  const originalHeader = moduleHeader(original);
+  const prior = { get: name => name === module ? originalHeader : headerFor(name) };
+  const updatedHeaders = new Map([[module, moduleHeader(current)]]);
+  const graph = { get: name => updatedHeaders.get(name) ?? headerFor(name) };
+  const direct = listed.stdout.split('\0').filter(Boolean)
+    .map(file => file.slice(0, -5).replaceAll('/', '.'))
+    .filter(name => name !== module && headerFor(name)?.imports.some(entry => entry.module === module));
+  // Order direct callers only: when one imports another, compile the dependency
+  // first. This DFS reads only their direct import lists, not their closures.
+  const byName = new Map(direct.map(name => [name, headerFor(name)]));
+  const callers = [];
+  const visited = new Set();
+  const visit = name => {
+    if (visited.has(name)) return;
+    visited.add(name);
+    for (const entry of byName.get(name)?.imports ?? []) {
+      if (byName.has(entry.module)) visit(entry.module);
+    }
+    callers.push(name);
+  };
+  for (const name of direct) visit(name);
+  log('Direct callers: ' + (callers.join(', ') || '(none)'));
+  if (!callers.length) return { edits: [], failures: [] };
   const disappeared = publicOnly => {
     const remaining = importClosure(graph, module, publicOnly);
     return sorted([...importClosure(prior, module, publicOnly)].filter(name => !remaining.has(name)));
   };
   const lostDependencies = disappeared(false);
   const lostReexports = disappeared(true);
-  const lost = [...new Set([...lostDependencies, ...lostReexports])]
-    .map(name => ({ name, breadth: importClosure(prior, name, false).size }))
-    .sort((a, b) => b.breadth - a.breadth)
-    .map(({ name }) => name);
+  const lost = sorted(new Set([...lostDependencies, ...lostReexports]));
   log('Lost dependencies: ' + (lostDependencies.join(', ') || '(none)'));
   log('Lost public re-exports: ' + (lostReexports.join(', ') || '(none)'));
-  // Propagate sets of lost modules through the graph in dependency order. A
-  // caller that still receives them through other imports needs no Lean probe.
-  const lostSet = new Set(lost);
-  const reachLost = (headers, publicOnly) => {
-    const cache = new Map();
-    const from = (name, includePrivateDirect = false) => {
-      if (!includePrivateDirect && cache.has(name)) return cache.get(name);
-      const reached = new Set(lostSet.has(name) ? [name] : []);
-      if (!includePrivateDirect) cache.set(name, reached);
-      const header = headers.get(name);
-      for (const entry of header?.imports ?? []) {
-        if (publicOnly && !includePrivateDirect && !header.legacy && !entry.public) continue;
-        for (const dependency of from(entry.module)) reached.add(dependency);
-      }
-      return reached;
-    };
-    return from;
-  };
-  const reach = [false, true].map(publicOnly => [reachLost(prior, publicOnly), reachLost(graph, publicOnly)]);
-  const callers = lost.length ? downstream.filter(caller => reach.some(([before, after]) =>
-    [false, true].some(direct => {
-      const remaining = after(caller, direct);
-      return [...before(caller, direct)].some(dependency => !remaining.has(dependency));
-    }))) : [];
-  log('Downstream importers: ' + downstream.length);
-  log('Candidate callers: ' + callers.length + (callers.length && callers.length <= 12 ? ' (' + callers.join(', ') + ')' : ''));
-  if (!callers.length) return { edits: [], failures: [] };
-
   const affected = [module, ...callers];
   const overlay = path.join(dir, 'artifacts');
   overlayBuild(path.join(ROOT, '.lake', 'build', 'lib', 'lean'), overlay,
@@ -402,7 +383,7 @@ function planCallerFixes(module, original, current, dir) {
     for (;;) {
       const result = checkedCommand('lean', args, env);
       const missing = /object file '[^\n]+' of module ([\p{L}\p{N}_.'₀-₉]+) does not exist/u.exec(result.stdout)?.[1];
-      if (!missing || !graph.has(missing) || affectedSet.has(missing) || attempted.has(missing)) return result;
+      if (!missing || !graph.get(missing) || affectedSet.has(missing) || attempted.has(missing)) return result;
       attempted.add(missing);
       if (prerequisiteFailures.has(missing)) return prerequisiteFailures.get(missing);
       const built = checkedCommand('lake', ['build', missing]);
@@ -430,6 +411,7 @@ function planCallerFixes(module, original, current, dir) {
   if (initial.status !== 0) throw new Error(diagnostics(initial));
   const edits = [];
   const failures = [];
+  const preexisting = [];
   const recordFailure = (caller, result) => {
     const reason = result.prerequisite
       ? `could not build prerequisite ${result.prerequisite}`
@@ -442,32 +424,34 @@ function planCallerFixes(module, original, current, dir) {
     const before = fs.readFileSync(file, 'utf8');
     const baseline = compile(caller, before);
     if (baseline.status === 0) continue;
-    if (baseline.prerequisite) {
-      recordFailure(caller, baseline);
-      continue;
-    }
-    const previousPublic = importClosure(prior, caller, true);
-    const previous = importClosure(prior, caller, false);
-    const publicNow = importClosure(graph, caller, true);
-    const { end, legacy, imports } = graph.get(caller);
-    const earlier = before.slice(0, end).trimEnd();
-    const later = before.slice(earlier.length);
+    const header = graph.get(caller);
+    const { legacy, imports } = header;
+    // R = oldClosure(M) − newClosure(M). Any lost module may supply a name the
+    // caller can no longer see. Add only missing ones; no caller closure scan.
+    // A cycle check is unnecessary here: every lost module is reachable from
+    // M, and this caller directly imports M, so a path back to the caller
+    // would already have been an import cycle before pruning.
+    const outer = imports.find(entry => entry.module === module);
+    const rows = (outer?.public && !legacy ? 'public import ' : 'import ');
     let additions = lost.flatMap(dependency => {
-      if (!previous.has(dependency) || caller === dependency ||
-          importClosure(graph, dependency, false).has(caller)) return [];
-      const reexport = previousPublic.has(dependency) && !publicNow.has(dependency);
-      if (imports.some(entry => entry.module === dependency && (!reexport || entry.public))) return [];
-      return [(reexport && !legacy ? 'public import ' : 'import ') + dependency];
+      if (caller === dependency) return [];
+      if (imports.some(entry => entry.module === dependency)) return [];
+      return [rows + dependency];
     });
-    const newline = before.includes('\r\n') ? '\r\n' : '\n';
-    const inject = rows => rows.length ? earlier + newline + rows.join(newline) + later : before;
+    const inject = rowsToAdd => insertCallerImports(before, header, rowsToAdd);
     const seeded = additions.length ? compile(caller, inject(additions)) : baseline;
     if (seeded.status !== 0) {
+      // Classify only after the cheap repair attempt: if the untouched caller
+      // does not build against the original module, this is a predate issue.
+      const originalBuild = checkedCommand('lake', ['build', caller]);
+      if (originalBuild.status !== 0) {
+        preexisting.push({ caller, detail: diagnostics(originalBuild) });
+        continue;
+      }
       recordFailure(caller, seeded);
       continue;
     }
-    // Minimize just the new imports. Each accepted trial leaves the artifact
-    // usable for the next caller, and the final compile restores it after failures.
+    // Limit minimization to additions. Existing caller imports stay in place.
     for (let i = 0; i < additions.length;) {
       const trial = additions.filter((_, index) => index !== i);
       if (compile(caller, inject(trial)).status === 0) {
@@ -487,12 +471,12 @@ function planCallerFixes(module, original, current, dir) {
       }
       continue;
     }
-    graph.set(caller, moduleHeader(after));
+    updatedHeaders.set(caller, moduleHeader(after));
     edits.push({ file, before, after });
     log(caller + ': add ' + additions.join(', '));
   }
   log('Callers needing import changes: ' + edits.length);
-  return { edits, failures };
+  return { edits, failures, preexisting };
 }
 
 // Replace a repo-local umbrella with its direct imports. For a module
@@ -569,7 +553,7 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun })
     throw new Error('File changed before import verification: ' + file);
   }
   let current;
-  let callers = { edits: [], failures: [] };
+  let callers = { edits: [], failures: [], preexisting: [] };
   const tmp = path.join(ROOT, 'tmp');
   fs.mkdirSync(tmp, { recursive: true });
   const dir = fs.mkdtempSync(path.join(tmp, 'prune_import_'));
@@ -602,6 +586,12 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun })
     fs.rmSync(dir, { recursive: true, force: true });
   }
 
+  if (callers.preexisting.length) {
+    console.error(`Callers already failing before pruning (${callers.preexisting.length}; left untouched):`);
+    for (const { caller, detail } of callers.preexisting) {
+      console.error(`  ${caller}\n${detail}`);
+    }
+  }
   if (callers.failures.length) {
     console.error(`Unverified callers (${callers.failures.length}):`);
     for (const { caller, reason, detail } of callers.failures) {
@@ -613,6 +603,8 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun })
     log('unused imports: no supported import changes');
   } else if (dryRun) {
     log(`dry-run: final imports for ${rel}\n${importEntries(current).map(entry => entry.line.trim()).join('\n')}`);
+  } else if (callers.failures.length) {
+    log(`no files written: ${callers.failures.length} direct caller(s) could not be repaired`);
   } else {
     const after = originalFile.includes('\r\n') ? current.replaceAll('\n', '\r\n') : current;
     const edits = [{ file, before: originalFile, after }, ...callers.edits];
@@ -710,7 +702,7 @@ function parseArgs(args) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    log(USAGE + '\n\nPrune imports and apply verified caller repairs. Exit 1 if any caller cannot be verified.\n\n' +
+    log(USAGE + '\n\nPrune imports and apply verified repairs to direct callers. Exit 1 if any direct caller cannot be verified.\n\n' +
       '  lean_file       path to a .lean file\n' +
       '  -h, --help      show this help message and exit\n' +
       '  --dry-run       analyze but do not write the file\n' +

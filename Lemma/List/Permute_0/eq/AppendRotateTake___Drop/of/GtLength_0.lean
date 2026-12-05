@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Cons.eq.Append
-public import Theorem.List.AppendAppend.eq.Append_Append
+public import Lemma.List.AppendAppend.eq.Append_Append
 public import Theorem.List.Append.of.Eq
 public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength

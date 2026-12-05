@@ -8,7 +8,6 @@
       <SourceControl
         v-show="currentActivity === 'scm'"
         :ref="$refs.SourceControl"
-        :view-as-tree="viewAsTree"
         :staged-open="stagedOpen"
         :changes-open="changesOpen"
         :commit-message="commitMessage"
@@ -24,7 +23,6 @@
         @refresh="loadStatus"
         @after-mutation="afterMutation"
         @notice="showNotice"
-        @toggle-view="viewAsTree = !viewAsTree"
         @staged-open="stagedOpen = $event"
         @changes-open="changesOpen = $event"
         @commit-message="commitMessage = $event"
@@ -39,6 +37,8 @@
         :missing-paths="missingPaths"
         :refresh-key="explorerRefreshKey"
         :search-editor-active="searchEditorActive"
+        :open-editors-open="openEditorsOpen"
+        @toggle-open-editors="openEditorsOpen = $event"
         @open-file="openFileForEdit"
         @open-created="openCreatedFile"
         @activate-tab="activateTab"
@@ -245,6 +245,7 @@ const self = new Vue({
 			diffLoading: false,
 			stagedOpen: true,
 			changesOpen: true,
+			openEditorsOpen: false, // Explorer "Open Editors" section (VSCode defaults collapsed)
 			commitMessage: '',
 			// Ctrl+P quick open (state/logic live in QuickOpen.vue)
 			quickOpen: false,
@@ -254,7 +255,6 @@ const self = new Vue({
 			expandedFolds: {},  // fold-key -> true for unfolded unchanged regions
 			edits: {},          // diff.rows index -> edited text (right pane, unsaved)
 			saving: false,
-			viewAsTree: false,  // persisted flat/tree preference; tree collapse state is local to SourceControl
 				showWhitespace: false,
 				changeIdx: -1,
 				leftPanePct: 50,   // left pane width share, changed by dragging the splitter
@@ -453,11 +453,12 @@ const self = new Vue({
 				panelHeight: this.panelHeight,
 				panelMaximized: this.panelMaximized,
 				sidebarWidth: this.sidebarWidth,
-				viewAsTree: this.viewAsTree,
+				viewAsTree: this.SourceControl?.viewAsTree ?? false,
 				showWhitespace: this.showWhitespace,
 				foldsCollapsed: this.foldsCollapsed,
 				stagedOpen: this.stagedOpen,
 				changesOpen: this.changesOpen,
+				openEditorsOpen: this.openEditorsOpen,
 				leftPanePct: this.leftPanePct,
 				searchHistory: this.searchHistory,
 				previewFile: previewTabSetting(this.previewTab),
@@ -578,7 +579,15 @@ const self = new Vue({
 						this.plainText = data.content;
 						this.plainOriginal = data.content;
 						// Restore the saved caret position once the editor has the text.
-						if (this._pendingCursorOffset != null) {
+						if (this._pendingDiffCursor) {
+							const { line, col } = this._pendingDiffCursor;
+							this._pendingDiffCursor = null;
+							this._pendingCursorOffset = null;
+							const off = this.offsetAtLineCol(this.plainText, line, col);
+							this.cursorLine = Math.max(1, Number(line) || 1);
+							this.cursorCol = Math.max(1, Number(col) || 1);
+							this.requestPlainCaret(off);
+						} else if (this._pendingCursorOffset != null) {
 							const off = this._pendingCursorOffset;
 							this._pendingCursorOffset = null;
 							this.requestPlainCaret(off);
@@ -638,10 +647,18 @@ const self = new Vue({
 			if (!f) return;
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.restorePanelForEditor();
-			this.openPlainTab(f.path);
+			// If this is the file currently focused in the working-tree diff,
+			// carry its caret line/col into the plain editor (otherwise it opens
+			// at line 1). Staged diffs use index line numbers, so don't carry
+			// those into the working-tree buffer.
+			const fromDiff = this.selected && !this.selected.plain && !this.selected.staged
+				&& this.selected.path === f.path
+				? { line: this.cursorLine, col: this.cursorCol }
+				: null;
+			this.openPlainTab(f.path, 0, fromDiff);
 		},
 		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
-		openPlainTab(path, cursorOffset = 0) {
+		openPlainTab(path, cursorOffset = 0, diffCursor = null) {
 			if (!path) return;
 			this.stashUntitled();
 			// Any file editor wins over the search editor that may be showing.
@@ -651,6 +668,7 @@ const self = new Vue({
 			this.pinnedPath = path;
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = cursorOffset;
+			this._pendingDiffCursor = diffCursor;
 			this.selected = { path, staged: false, plain: true };
 			this.trimOpenEditors();
 			return this.loadDiff();
@@ -885,7 +903,7 @@ const self = new Vue({
 			e.preventDefault();
 		},
 		async loadSettings() {
-			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'leftPanePct', 'searchHistory', 'searchDetailsOpen'];
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'searchHistory', 'searchDetailsOpen'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
@@ -893,6 +911,11 @@ const self = new Vue({
 					if (k === 'activity') {
 						// ActivityBar owns this field; push the restored value into it.
 						if (s.activity !== undefined && this.$mounted?.ActivityBar) this.ActivityBar.activity = s.activity;
+						continue;
+					}
+					if (k === 'viewAsTree') {
+						// SourceControl owns the SCM flat/tree preference.
+						if (s.viewAsTree !== undefined && this.$mounted?.SourceControl) this.SourceControl.viewAsTree = !!s.viewAsTree;
 						continue;
 					}
 					if (s[k] !== undefined) this[k] = s[k];
@@ -1386,6 +1409,22 @@ const self = new Vue({
 				let end = text.indexOf('\n', pos);
 				if (end < 0) end = text.length;
 				return text.slice(start, end);
+			},
+			/* Convert 1-based line/col (as reported by the diff editor) to a
+			   UTF-16 code-unit offset for CodeMirror. Clamps to file bounds. */
+			offsetAtLineCol(text, line, col) {
+				const src = String(text || '');
+				const targetLine = Math.max(1, Number(line) || 1);
+				const targetCol = Math.max(1, Number(col) || 1);
+				let start = 0;
+				for (let n = 1; n < targetLine; n++) {
+					const nl = src.indexOf('\n', start);
+					if (nl < 0) return src.length;
+					start = nl + 1;
+				}
+				const nl = src.indexOf('\n', start);
+				const lineEnd = nl < 0 ? src.length : nl;
+				return Math.min(start + targetCol - 1, lineEnd);
 			},
 			/* Open a repo-relative file contributed by an extension as a plain
 			   (editable) editor. Returns false when the file does not exist. */
@@ -1903,9 +1942,9 @@ const self = new Vue({
 });
 
 const {
-	currentStatus, selected, diff, diffLoading, stagedOpen, changesOpen,
+	currentStatus, selected, diff, diffLoading, stagedOpen, changesOpen, openEditorsOpen,
 	commitMessage, notice, expandedFolds, edits, saving,
-	viewAsTree, currentActivity, showWhitespace, foldsCollapsed,
+	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
 	loadStatus, selectFile, setView, openFileForEdit,

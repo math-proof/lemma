@@ -5,7 +5,7 @@ public import Theorem.List.Permute.eq.Ite
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Lemma.Nat.EqMin.of.Lt
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-public import Theorem.List.LengthAppend.eq.AddLengthS
+public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.Slice.eq.Nil
 public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0

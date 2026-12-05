@@ -19,6 +19,8 @@ public import Mathlib.Algebra.Colimit.Module
 public import Mathlib.CategoryTheory.Category.Preorder
 public import Mathlib.CategoryTheory.Limits.HasLimits
 public import Mathlib.RingTheory.Flat.Localization
+public import Mathlib.Algebra.Category.Grp.Colimits
+public import Mathlib.Algebra.Category.Grp.Abelian
 public import Abbrev.v1.Atlas.AlgebraicTopologyI.code.Section23
 
 @[expose] public section
@@ -63,11 +65,13 @@ variable {R : Type*} [Ring R]
   (g : ∀ i, G i →ₗ[R] L)
   (Hg : ∀ i j hij x, g j (f i j hij x) = g i x)
 
+set_option maxHeartbeats 1600000 in
+set_option synthInstance.maxHeartbeats 1600000 in
 /-- The `n`-th singular homology of a space `X` with rational coefficients, packaged as an
 object of `AddCommGrpCat`. -/
 noncomputable def SingularHomologyGroupQ (n : ℕ) (X : Type) [TopologicalSpace X] :
     AddCommGrpCat :=
-  ((singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of ℚ)).obj (TopCat.of X)
+  ((AlgebraicTopology.singularHomologyFunctor AddCommGrpCat n).obj (AddCommGrpCat.of ℚ)).obj (TopCat.of X)
 
 
 /-- Promote an `AddEquiv` between objects of `AddCommGrpCat` to a categorical isomorphism. -/

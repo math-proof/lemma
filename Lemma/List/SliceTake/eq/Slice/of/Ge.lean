@@ -5,7 +5,7 @@ public import Lemma.Nat.Gt.of.Ge.Gt
 public import Lemma.List.EqAppendTake__Drop
 public import Lemma.Bool.UFn.of.Eq
 public import Lemma.List.DropAppend.eq.AppendDrop.of.GeLength
-public import Theorem.Bool.NotAnd.is.OrNotS
+public import Lemma.Bool.NotAnd.is.OrNotS
 public import Lemma.Nat.Ge.of.Gt.Ge
 public import Lemma.List.EqTake.of.LeLength
 public import Lemma.List.TakeTake.eq.Take.of.Ge

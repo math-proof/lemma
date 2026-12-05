@@ -6,7 +6,7 @@ public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.PicardProjective.Part7
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean -/
 /-

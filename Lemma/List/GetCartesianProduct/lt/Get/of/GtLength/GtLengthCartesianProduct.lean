@@ -1,6 +1,8 @@
-import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
-import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
-import Lemma.List.LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct
+module
+public import Lemma.List.CartesianProductCons.eq.FlatMap_FunMapCartesianProduct
+public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
+public import Lemma.List.LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct
+public import Lemma.Nat.Gt_0.of.Ne_0
 open List Nat Fin
 
 
@@ -9,21 +11,21 @@ private lemma main
   {s : List ℕ}
 -- given
   (h₀ : i < s.cartesianProduct.length)
-  (h₂ : s.length > j) :
+  (h₁ : s.length > j) :
 -- imply
   have : j < s.cartesianProduct[i].length := by
-    rwa [← LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct] at h₂
+    rwa [← LengthGetCartesianProduct.eq.Length.of.GtLengthCartesianProduct] at h₁
   s.cartesianProduct[i][j] < s[j] := by
 -- proof
-  intro h₁
+  intro h_ge
   induction s generalizing i j with
   | nil =>
     unfold List.cartesianProduct at *
     contradiction
   | cons s₀ s ih =>
-    simp [CartesianProductCons.eq.FlatMap_FunMapCartesianProduct] at h₀ h₁
+    simp [CartesianProductCons.eq.FlatMap_FunMapCartesianProduct] at h₀ h_ge
     let ⟨k, t, h_eq⟩ := Any_Eq_AddMul.of.Lt_Mul h₀
-    simp at h₂
+    simp at h₁
     simp [CartesianProductCons.eq.FlatMap_FunMapCartesianProduct]
     unfold List.flatMap
     simp [h_eq]
@@ -48,4 +50,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2025-06-29
+-- updated on 2026-12-05

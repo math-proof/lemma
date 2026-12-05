@@ -12,7 +12,7 @@ public import Theorem.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Theorem.Nat.AddAdd.eq.Add_Add
 public import Theorem.Nat.EqSubAdd
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
-public import Theorem.List.LengthAppend.eq.AddLengthS
+public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.Nat.EqAdd_Sub.of.Ge

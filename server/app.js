@@ -62,7 +62,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.js';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, addToGitignore, listDirFiles, listExplorerDir, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, addToGitignore, listDirFiles, listExplorerDir, deleteExplorerPath, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -280,6 +280,22 @@ app.get('/:userSegment/api/explorer.json', ensureProjectUser, async (req, res) =
     res.json(await listExplorerDir(String(req.query.dir ?? '')));
   } catch (e) {
     console.error('[explorer]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Permanently delete an Explorer file/folder from the worktree. */
+app.post('/:userSegment/api/explorer/delete', ensureProjectUser, async (req, res) => {
+  try {
+    const result = await deleteExplorerPath(req.body?.path);
+    if (!result.ok) {
+      const status = result.status || 400;
+      res.status(status).json({ ok: false, error: result.error });
+      return;
+    }
+    res.json(result);
+  } catch (e) {
+    console.error('[explorer delete]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });

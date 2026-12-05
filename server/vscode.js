@@ -13,7 +13,7 @@ import { spawn } from 'node:child_process';
 import path from 'node:path';
 import os from 'node:os';
 import { existsSync, readdirSync, realpathSync } from 'node:fs';
-import { writeFile as fsWriteFile, mkdir, readdir, readFile, realpath, stat } from 'node:fs/promises';
+import { writeFile as fsWriteFile, mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
 import { REPO_ROOT } from './lean/modulePath.js';
 
 // Network git commands (push/fetch/pull/ls-remote) must reach GitHub through
@@ -141,9 +141,57 @@ function fileEntry(path, x, y, renameFrom) {
   };
 }
 
-/** Parse `git status --porcelain=v2 --branch` into VSCode-like groups. */
+/** Decode git's C-quoted path form (`"a\342\202\202b"`, `\"`, `\\`, `\t`). */
+export function unquoteGitPath(p) {
+  const s = String(p ?? '');
+  if (s.length < 2 || s[0] !== '"' || s[s.length - 1] !== '"') return s;
+  const bytes = [];
+  const body = s.slice(1, -1);
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch !== '\\') {
+      const cp = body.codePointAt(i);
+      const text = String.fromCodePoint(cp);
+      if (cp > 0xffff) i++; // consume the low surrogate too
+      bytes.push(...Buffer.from(text, 'utf8'));
+      continue;
+    }
+    const esc = body[++i];
+    if (esc === undefined) break;
+    switch (esc) {
+      case 'a': bytes.push(7); break;
+      case 'b': bytes.push(8); break;
+      case 't': bytes.push(9); break;
+      case 'n': bytes.push(10); break;
+      case 'v': bytes.push(11); break;
+      case 'f': bytes.push(12); break;
+      case 'r': bytes.push(13); break;
+      case '"': bytes.push(34); break;
+      case '\\': bytes.push(92); break;
+      default:
+        if (esc >= '0' && esc <= '7') {
+          let oct = esc;
+          while (oct.length < 3 && body[i + 1] >= '0' && body[i + 1] <= '7') {
+            oct += body[++i];
+          }
+          bytes.push(Number.parseInt(oct, 8) & 0xff);
+        } else {
+          // Unknown escape: keep the backslash and character verbatim.
+          bytes.push(...Buffer.from(`\\${esc}`, 'utf8'));
+        }
+    }
+  }
+  return Buffer.from(bytes).toString('utf8');
+}
+
+/** Parse `git status --porcelain=v2 --branch` into VSCode-like groups.
+ *  Accepts both newline-separated text and `-z` NUL-separated output. */
 export function parseStatus(text) {
-  const lines = text.split('\n');
+  const raw = String(text ?? '');
+  const nulSeparated = raw.includes('\0');
+  const records = raw.split(nulSeparated ? '\0' : '\n');
+  // With -z paths are raw; otherwise C-quoted paths need decoding.
+  const decodePath = (p) => (nulSeparated ? p : unquoteGitPath(p));
   let branch = '';
   let upstream = '';
   let ahead = 0;
@@ -153,7 +201,8 @@ export function parseStatus(text) {
   const changes = [];
   const untracked = [];
 
-  for (const line of lines) {
+  for (let i = 0; i < records.length; i++) {
+    const line = records[i];
     if (!line) continue;
     if (line.startsWith('# ')) {
       const rest = line.slice(2);
@@ -167,7 +216,7 @@ export function parseStatus(text) {
     }
     const kind = line[0];
     if (kind === '?') {
-      const p = line.slice(2);
+      const p = decodePath(line.slice(2));
       const entry = { path: p, x: '', y: '', status: '??', label: 'untracked', staged: false, unstaged: true, untracked: true, renameFrom: '' };
       // VSCode lists untracked files in the CHANGES group (green "U"), so they
       // must appear in `changes` too — not only in the separate `untracked` array.
@@ -175,13 +224,24 @@ export function parseStatus(text) {
       changes.push(entry);
       continue;
     }
-    // Renames/copies: `2 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <X><score> <path>\t<origPath>`
+    // Renames/copies: `2 <XY> <sub> <mH> <mI> <mW> <hH> <hI> <X><score> <path>`
     // The score field exists only on `2` lines, so the path starts at field 9.
+    // With -z the original path is the next NUL record; otherwise both paths
+    // are joined by a tab on the same line.
     if (kind === '2') {
       const sp = line.split(' ');
       const xy = sp[1] || '';
       const rawPath = sp.slice(9).join(' ');
-      const [filePath, origPath] = rawPath.split('\t');
+      let filePath;
+      let origPath = '';
+      if (nulSeparated) {
+        filePath = decodePath(rawPath);
+        origPath = decodePath(records[++i] || '');
+      } else {
+        const [neu, orig] = rawPath.split('\t');
+        filePath = decodePath(neu);
+        origPath = decodePath(orig);
+      }
       const entry = fileEntry(filePath, xy[0] || '.', xy[1] || '.', origPath);
       if (entry.staged) staged.push(entry);
       if (entry.unstaged) changes.push(entry);
@@ -198,10 +258,14 @@ export function parseStatus(text) {
     const rawPath = sp.slice(kind === 'u' ? 10 : 8).join(' ');
     let renameFrom = '';
     let filePath = rawPath;
-    if (rawPath.includes('\t')) {
+    // A literal tab can belong to a raw (-z) filename; only newline output
+    // uses a tab as the rename-source separator.
+    if (!nulSeparated && rawPath.includes('\t')) {
       const [orig, neu] = rawPath.split('\t');
-      renameFrom = orig;
-      filePath = neu;
+      renameFrom = decodePath(orig);
+      filePath = decodePath(neu);
+    } else {
+      filePath = decodePath(rawPath);
     }
     const entry = fileEntry(filePath, x, y, renameFrom);
     if (entry.staged) staged.push(entry);
@@ -212,7 +276,9 @@ export function parseStatus(text) {
 }
 
 export async function getGitStatus() {
-  const { code, stdout, stderr } = await runGit(['status', '--porcelain=v2', '--branch', '--untracked-files=all']);
+  // -z keeps paths raw (UTF-8, no C-quoting) and separates rename sources
+  // from destinations with NUL records instead of tabs.
+  const { code, stdout, stderr } = await runGit(['status', '--porcelain=v2', '--branch', '--untracked-files=all', '-z']);
   if (code !== 0) {
     return { ok: false, error: stderr || `git status failed (code ${code})` };
   }
@@ -474,19 +540,22 @@ function commitLabel(label) {
 
 /** Staged changes as COMMIT_EDITMSG-style lines ("modified:   path", ...). */
 async function stagedNameStatusLines() {
-  const { stdout } = await runGit(['diff', '--cached', '--name-status', '-M']);
+  // -z: status, source path, then destination path for rename/copy records.
+  const { stdout } = await runGit(['diff', '--cached', '--name-status', '-M', '-z']);
+  const records = stdout.split('\0');
   const out = [];
-  for (const raw of stdout.split('\n')) {
-    if (!raw.trim()) continue;
-    const parts = raw.split('\t');
-    const code = (parts[0] || '').trim();
-    if (code.startsWith('R') && parts.length >= 3) {
-      out.push(`${commitLabel('renamed:')}${parts[1]} -> ${parts[2]}`);
-    } else if (code.startsWith('C') && parts.length >= 3) {
-      out.push(`${commitLabel('copied:')}${parts[1]} -> ${parts[2]}`);
-    } else if (parts.length >= 2) {
+  for (let i = 0; i < records.length; i++) {
+    const code = (records[i] || '').trim();
+    if (!code) continue;
+    if (code.startsWith('R') || code.startsWith('C')) {
+      const oldPath = records[++i] || '';
+      const newPath = records[++i] || '';
+      const label = code.startsWith('R') ? 'renamed:' : 'copied:';
+      out.push(`${commitLabel(label)}${oldPath} -> ${newPath}`);
+    } else {
+      const p = records[++i] || '';
       const label = { A: 'new file:', M: 'modified:', D: 'deleted:', T: 'typechange:' }[code[0]];
-      if (label) out.push(`${commitLabel(label)}${parts[1]}`);
+      if (label && p) out.push(`${commitLabel(label)}${p}`);
     }
   }
   return out;
@@ -494,16 +563,21 @@ async function stagedNameStatusLines() {
 
 /** Working-tree changes (used when nothing is staged yet). */
 async function worktreeNameStatusLines() {
-  const { stdout } = await runGit(['status', '--porcelain', '-M', '-uall']);
+  // -z keeps non-ASCII/special paths raw; rename/copy source follows as an
+  // extra NUL record after the destination.
+  const { stdout } = await runGit(['status', '--porcelain', '-M', '-uall', '-z']);
+  const records = stdout.split('\0');
   const out = [];
-  for (const raw of stdout.split('\n')) {
+  for (let i = 0; i < records.length; i++) {
+    const raw = records[i] || '';
     if (raw.length < 4) continue;
     const xy = raw.slice(0, 2);
     const rest = raw.slice(3);
     if (xy === '??') { out.push(`${commitLabel('new file:')}${rest}`); continue; }
-    if (rest.includes(' -> ')) {
-      const [oldPath, newPath] = rest.split(' -> ');
-      out.push(`${commitLabel('renamed:')}${oldPath} -> ${newPath}`);
+    if (xy.includes('R') || xy.includes('C')) {
+      const oldPath = records[++i] || '';
+      const label = xy.includes('R') ? 'renamed:' : 'copied:';
+      out.push(`${commitLabel(label)}${oldPath} -> ${rest}`);
       continue;
     }
     const x = xy[0] !== ' ' ? xy[0] : xy[1];
@@ -613,6 +687,47 @@ export async function readFileContent(relPath) {
     return { ok: true, path: p, content };
   } catch (e) {
     return { ok: false, error: String(e?.message || e) };
+  }
+}
+
+/** Permanently delete a worktree file or directory (never touches the index). */
+export async function deleteExplorerPath(relPath) {
+  const target = resolveInsideRepo(String(relPath ?? ''));
+  // resolveInsideRepo allows "." lexically; deleting the checkout root does not.
+  if (!target || target.rel === '.' || target.abs === REPO_ROOT) {
+    return { ok: false, error: 'invalid path', status: 400 };
+  }
+  const { rel, abs } = target;
+  let info;
+  try {
+    info = await stat(abs);
+  } catch (e) {
+    if (e?.code === 'ENOENT') {
+      return { ok: false, error: `no such file or directory: ${rel}`, status: 404 };
+    }
+    return { ok: false, error: String(e?.message || e), status: 400 };
+  }
+  // Reject paths whose real location (including intermediate symlinks) leaves
+  // the checkout. `rm` itself does not follow symlinked directories.
+  try {
+    const real = await realpath(abs);
+    if (real !== REPO_REAL_ROOT && !real.startsWith(REPO_REAL_ROOT + path.sep)) {
+      return { ok: false, error: 'invalid path', status: 400 };
+    }
+  } catch (e) {
+    return { ok: false, error: String(e?.message || e), status: 500 };
+  }
+  if (!info.isFile() && !info.isDirectory()) {
+    return { ok: false, error: `unsupported file type: ${rel}`, status: 400 };
+  }
+  try {
+    await rm(abs, { recursive: true, force: false });
+    return { ok: true, path: rel };
+  } catch (e) {
+    if (e?.code === 'ENOENT') {
+      return { ok: false, error: `no such file or directory: ${rel}`, status: 404 };
+    }
+    return { ok: false, error: String(e?.message || e), status: 500 };
   }
 }
 
@@ -765,6 +880,7 @@ const SETTING_DEFAULTS = {
   foldsCollapsed: false,
   stagedOpen: true,
   changesOpen: true,
+  openEditorsOpen: false,
   leftPanePct: 50,
   searchHistory: [],
   searchDetailsOpen: false,

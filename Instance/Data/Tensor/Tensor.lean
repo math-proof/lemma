@@ -38,7 +38,7 @@ public import Lemma.List.GetEraseIdx.eq.Get.of.Gt.GtLength
 public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
 public import Lemma.List.Lt.of.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
-public import Theorem.Tensor.GtLength_0.of.GtLength_0
+public import Lemma.Tensor.GtLength_0.of.GtLength_0
 public import Lemma.Tensor.Eq.is.EqDataS
 public import Lemma.Tensor.DataAdd.eq.AddDataS
 public import Lemma.Tensor.DataMul.eq.MulDataS

@@ -220,7 +220,6 @@ import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
 const props = defineProps({
-  viewAsTree: Boolean,
   stagedOpen: Boolean,
   changesOpen: Boolean,
   commitMessage: String,
@@ -228,7 +227,7 @@ const props = defineProps({
 const emit = defineEmits([
   'select', 'open', 'stage', 'unstage', 'stage-all', 'unstage-all',
   'discard', 'discard-all', 'commit', 'refresh',
-  'toggle-view', 'staged-open', 'changes-open', 'commit-message',
+  'staged-open', 'changes-open', 'commit-message',
   'after-mutation', 'notice',
 ]);
 
@@ -242,6 +241,9 @@ const self = new Vue({
       treeOpen: {}, // folder path -> false when collapsed; folders default open
       // Git status snapshot — this component owns it (fetched + polled here).
       status: { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 },
+      // Flat list vs folder tree (persisted under the legacy top-level
+      // `viewAsTree` settings key by vscode.vue).
+      viewAsTree: false,
       // A "Sync Changes" push is in flight (button dims/spins).
       syncing: false,
     };
@@ -525,7 +527,7 @@ const self = new Vue({
     },
 
     /* ---- user actions (delegated to the parent via events) ---- */
-    toggleViewAsTree() { emit('toggle-view'); },
+    toggleViewAsTree() { this.viewAsTree = !this.viewAsTree; },
     toggleStagedOpen() { emit('staged-open', !this.stagedOpen); },
     toggleChangesOpen() { emit('changes-open', !this.changesOpen); },
     onCommitInput(e) { emit('commit-message', e.target.value); },
@@ -591,7 +593,7 @@ const self = new Vue({
 });
 
 const {
-  status, syncing, sidebarWidth, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  status, syncing, sidebarWidth, viewAsTree, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,

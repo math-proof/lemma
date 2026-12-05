@@ -1,5 +1,5 @@
 import Def.Data.Tensor.Defs.Part4
-import Theorem.Tensor.GtLength_0.of.GtLength_0
+import Lemma.Tensor.GtLength_0.of.GtLength_0
 open Tensor Nat
 
 

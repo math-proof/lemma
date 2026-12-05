@@ -1,4 +1,5 @@
-import Def.Data.Tensor.Defs
+module
+public import Def.Data.Tensor.Defs
 
 
 @[path]
@@ -18,4 +19,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2026-11-20
+-- updated on 2026-12-05

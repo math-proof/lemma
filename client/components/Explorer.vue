@@ -9,8 +9,10 @@
 
     <!-- Open Editors (own SFC; order comes from vscode.vue's editorTabs) -->
     <OpenEditors :tabs="editorTabs"
+                 :open="openEditorsOpen"
                  :missing-paths="missingPaths"
                  :search-editor-active="searchEditorActive"
+                 @toggle-open="$emit('toggle-open-editors', $event)"
                  @activate-tab="$emit('activate-tab', $event)"
                  @close-tab="$emit('close-tab', $event)"
                  @new-untitled="$emit('new-untitled')"
@@ -28,7 +30,8 @@
           <button class="icon-btn" title="Collapse Folders in Explorer" @click="collapseExplorerFolders"><span class="codicon codicon-collapse-all" aria-hidden="true"></span></button>
         </div>
       </div>
-      <div v-show="explorerRootOpen" class="file-list ex-tree">
+      <div v-show="explorerRootOpen" class="file-list ex-tree" tabindex="0"
+           @keydown="onTreeKeydown">
         <div v-if="newFileActive" class="ex-row ex-new-row" :style="{ paddingLeft: '8px' }">
           <span class="caret leaf"></span>
           <span class="codicon codicon-file ex-icon" aria-hidden="true"></span>
@@ -37,10 +40,10 @@
                  @blur="cancelNewFile" />
         </div>
         <div v-for="row in explorerRows" :key="row.path" class="ex-row"
-             :class="{ folder: row.dir, active: !row.dir && selected && selected.path === row.path }"
+             :class="{ folder: row.dir, active: row.path === explorerFocusPath || (!explorerFocusPath && !row.dir && selected && selected.path === row.path) }"
              :style="{ paddingLeft: (8 + row.depth * 8) + 'px' }"
              :title="explorerTitle(row)"
-             @click="row.dir ? toggleExplorerDir(row.path) : openExplorerFile(row.path)">
+             @click="focusExplorerRow(row.path); row.dir ? toggleExplorerDir(row.path) : openExplorerFile(row.path)">
           <span v-if="row.dir" class="caret" :class="{ collapsed: !explorerOpen[row.path] }">
             <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
           </span>
@@ -73,10 +76,12 @@ const props = defineProps({
   missingPaths: Object,
   refreshKey: Number,
   searchEditorActive: Boolean,
+  openEditorsOpen: Boolean,
 });
 const emit = defineEmits([
   'open-file', 'open-created', 'activate-tab', 'close-tab',
   'new-untitled', 'save-all', 'close-all', 'refresh-status', 'notice',
+  'toggle-open-editors',
 ]);
 
 const self = new Vue({
@@ -87,6 +92,7 @@ const self = new Vue({
       explorerRootName: '',
       explorerRootOpen: true,
       explorerOpen: {},      // folder path -> true when expanded
+      explorerFocusPath: '', // row selected/focused in the tree (for Delete)
       explorerData: {},      // dir path -> [{ name, path, dir }]
       explorerLoading: false,
       newFileActive: false,
@@ -143,17 +149,93 @@ const self = new Vue({
   },
 
   mounted() {
-    this.loadExplorerDir('');
+    this.loadExplorerDir('').then(() => this.revealSelected());
   },
 
   watch: {
     /* The parent bumps this after saving an untitled file, so reload the tree
        (root + any expanded folders) to reveal the new path. */
     refreshKey() { this.refreshDirs(); },
+    /* VSCode-style "Reveal Active File" when the editor selection changes. */
+    selected() { this.revealSelected(); },
   },
 
   methods: {
+    /* Expand the active file's ancestors (lazily loading their listings),
+       then scroll it into view. Without this the selection was only visible
+       in Open Editors unless the user manually expanded every folder. */
+    async revealSelected() {
+      const path = this.selected && this.selected.path;
+      if (!path) return;
+      this.explorerFocusPath = path;
+      const seq = (this._revealSeq || 0) + 1;
+      this._revealSeq = seq;
+      const parts = String(path).split('/');
+      let dir = '';
+      for (let i = 0; i < parts.length - 1; i++) {
+        dir = dir ? `${dir}/${parts[i]}` : parts[i];
+        if (!this.explorerOpen[dir]) {
+          this.explorerOpen = { ...this.explorerOpen, [dir]: true };
+        }
+        if (!this.explorerData[dir]) await this.loadExplorerDir(dir);
+      }
+      if (seq !== this._revealSeq) return; // a newer selection superseded this one
+      await this.$nextTick();
+      const row = this.$el?.querySelector('.ex-tree .ex-row.active');
+      const tree = this.$el?.querySelector('.ex-tree');
+      if (row && tree) {
+        // Scroll the tree container itself (scrollIntoView can move the page
+        // and does not reliably scroll this nested flex/overflow region).
+        const rr = row.getBoundingClientRect();
+        const tr = tree.getBoundingClientRect();
+        if (rr.top < tr.top) tree.scrollTop -= (tr.top - rr.top);
+        else if (rr.bottom > tr.bottom) tree.scrollTop += (rr.bottom - tr.bottom);
+      }
+    },
     /* ---- lazily loaded tree ---- */
+    focusExplorerRow(path) {
+      this.explorerFocusPath = path;
+      // Rows are not tab stops; focus the tree container so Delete works
+      // immediately after a mouse click.
+      this.$nextTick(() => this.$el?.querySelector('.ex-tree')?.focus({ preventScroll: true }));
+    },
+    /* Delete only (not Backspace) and only when the tree itself has focus. */
+    onTreeKeydown(e) {
+      if (e.key !== 'Delete') return;
+      if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+      this.deleteFocusedRow();
+    },
+    /* Delete key on the focused Explorer row. Mirrors VSCode's permanent
+       delete confirmation; the actual removal is a server operation. */
+    async deleteFocusedRow() {
+      const path = this.explorerFocusPath;
+      if (!path) return;
+      const row = this.explorerRows.find((r) => r.path === path);
+      if (!row) return;
+      const name = row.name || path.split('/').pop();
+      const subject = row.dir ? `'${name}' and its contents` : `'${name}'`;
+      if (!window.confirm(`Are you sure you want to permanently delete ${subject}?\n\nThis action is irreversible!`)) return;
+      try {
+        const { data } = await axios.post('api/explorer/delete', { path });
+        if (!data || !data.ok) {
+          emit('notice', (data && data.error) || 'delete failed', 'err');
+          return;
+        }
+        // Drop expansion/loading state for the removed subtree.
+        const open = { ...this.explorerOpen };
+        for (const key of Object.keys(open)) {
+          if (key === path || key.startsWith(path + '/')) delete open[key];
+        }
+        this.explorerOpen = open;
+        this.explorerFocusPath = '';
+        await this.refreshDirs();
+        emit('refresh-status');
+        emit('notice', `Deleted ${name}`, 'ok');
+      } catch (err) {
+        emit('notice', `delete failed: ${String(err?.message || err)}`, 'err');
+      }
+    },
     loadExplorerDir(dir = '') {
       this.explorerLoading = true;
       return axios.get('api/explorer.json', { params: { dir } })
@@ -251,8 +333,9 @@ const self = new Vue({
 
 const {
   explorerRootName, explorerRootOpen, explorerOpen,
-  explorerData, explorerLoading, newFileActive, newFileDraft,
+  explorerData, explorerLoading, newFileActive, newFileDraft, explorerFocusPath,
   explorerRows, sidebarWidth, selected,
+  focusExplorerRow, onTreeKeydown, deleteFocusedRow,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
   activateTab, closeTab, newUntitled, saveAll, closeAll,
@@ -361,6 +444,7 @@ const {
   overflow-y: auto;
   overflow-x: hidden;
   padding-bottom: 8px;
+  outline: none; /* tree receives focus for keyboard Delete */
 }
 .explorer-view .ex-row {
   height: 22px;

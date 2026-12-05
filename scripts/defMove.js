@@ -477,8 +477,11 @@ function ensureImport(source, moduleName, publicly = false) {
 /** Recognize a header with no commands other than imports and an empty section. */
 function isImportOnly(source) {
   const imports = new Set(importEntries(source).map(entry => entry.index));
+  // Both `@[expose] public section` and a bare `public section` (optionally
+  // `noncomputable`) open the file-scope section; neither contains declarations.
+  const emptySection = /^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+)?(?:noncomputable\s+)?section)?$/;
   return source.split("\n").every((line, index) =>
-    imports.has(index) || /^(?:module|@\[expose\] public section)?$/.test(line.trim()));
+    imports.has(index) || line.trim() === "module" || emptySection.test(line.trim()));
 }
 
 function expandImportOnlyModule(module, bridge) {
@@ -691,7 +694,7 @@ export function moveDef(filePath, defName, options = {}) {
   }
 
   const srcModule = info.actual.replace(/\.lean$/, "").replace(/\//g, ".");
-  const callers = options.build !== false && !isPrivate && isImportOnly(newSource)
+  const callers = !isPrivate && isImportOnly(newSource)
     ? expandImportOnlyModule(srcModule, sourceWithImport)
     : null;
   let buildResult = null;

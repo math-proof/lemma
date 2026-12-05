@@ -1,4 +1,4 @@
-import Theorem.Logic.SEq
+import Notation.Logic.SEq
 import Lemma.Vector.Val.eq.Nil.of.EqLength_0
 import Lemma.Vector.HEq.of.Val
 open Vector
@@ -21,5 +21,25 @@ private lemma main
   apply HEq.of.Val
   simp_all
 
+@[path]
+private lemma Fun
+  {a : Fin n → α}
+  {b : Fin m → α}
+-- given
+  (h₀ : a.length = 0)
+  (h₁ : b.length = 0) :
+-- imply
+  Function.SEq a b := by
+-- proof
+  have hn : n = 0 := h₀
+  have hm : m = 0 := h₁
+  subst n
+  subst m
+  refine ⟨rfl, ?_⟩
+  apply heq_of_eq
+  funext i
+  exact Fin.elim0 i
+
 
 -- created on 2025-05-29
+-- updated on 2026-12-05

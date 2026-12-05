@@ -1,4 +1,10 @@
-import Theorem.Logic.SEq
+import Theorem.SEq.IffSEqS
+import Theorem.SEq.SEq.Type
+import Theorem.SEq.SEq.SEq
+import Theorem.SEq.Eq_CastCongrArg_SymmLeft
+import Theorem.SEq.EqCastCongrArg_Left
+import Theorem.NotSEq.NotSEq
+import Theorem.NotHEq.NotHEq
 import Instance.Data.Tensor.Tensor
 
 

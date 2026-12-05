@@ -1,5 +1,5 @@
 module
-public import Theorem.NotSEq.NotSEq
+public import Def.Logic.SEq
 @[expose] public section
 
 

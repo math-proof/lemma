@@ -71,7 +71,7 @@ public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Euc
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.ExpCauchySchwarz
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Lemma_4_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Problem_4_1
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Problem_4_3
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Problem_4_3
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Remark_4_5
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Thm_4_10
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Thm_4_10_Bridges

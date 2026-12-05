@@ -89,7 +89,7 @@ public theorem complement_union_eq
 -- imply
   (Set.Ici (0 : ℤ) ∪ Set.Iic n)ᶜ = Set.Ioo n 0 := by
 -- proof
-  apply CohomologyP1.complement_union k n
+  apply CohomologyP1.complement_union n
 
 /--
 [finrank_supported_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CohomologyP1.lean)
@@ -162,11 +162,11 @@ public theorem finrank_H1_neg_eq
   [Field k]
   {n : ℤ}
 -- given
-  (_ : n < 0) :
+  (hn : n < 0) :
 -- imply
   Module.finrank k ((ℤ →₀ k) ⧸ (NonNeg k ⊔ AtMost k n)) = (-n - 1).toNat := by
 -- proof
-  apply CohomologyP1.finrank_H1_neg k n _
+  apply CohomologyP1.finrank_H1_neg k n hn
 
 
 -- created on 2026-10-23

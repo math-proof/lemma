@@ -1,4 +1,10 @@
-import Theorem.Logic.SEq
+import Theorem.SEq.IffSEqS
+import Theorem.SEq.SEq.Type
+import Theorem.SEq.SEq.SEq
+import Theorem.SEq.Eq_CastCongrArg_SymmLeft
+import Theorem.SEq.EqCastCongrArg_Left
+import Theorem.NotSEq.NotSEq
+import Theorem.NotHEq.NotHEq
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 import Lemma.List.LengthCons.gt.Zero
 open Tensor List

@@ -1,7 +1,7 @@
 <template>
   <!-- Open Editors (list order is owned by vscode.vue: preview tab + pinned tabs) -->
   <div class="ex-section">
-    <div class="group-title" @click="open = !open">
+    <div class="group-title" @click="toggleOpen">
       <span class="caret" :class="{ collapsed: !open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
       <span class="gt-label">Open Editors</span>
       <div class="group-actions" @click.stop>
@@ -36,19 +36,14 @@ import {
 
 const props = defineProps({
   tabs: Array,            // editorTabs: [{ kind: 'preview'|'plain', path, staged? }]
+  open: Boolean,         // section expanded; persisted by vscode.vue
   missingPaths: Object,
   searchEditorActive: Boolean,
 });
-defineEmits(['activate-tab', 'close-tab', 'new-untitled', 'save-all', 'close-all']);
+const emit = defineEmits(['activate-tab', 'close-tab', 'new-untitled', 'save-all', 'close-all', 'toggle-open']);
 
 const self = new Vue({
   props,
-
-  data() {
-    return {
-      open: true,
-    };
-  },
 
   computed: {
     /* Active editor file. Its $parent is Explorer, which exposes the same
@@ -59,6 +54,7 @@ const self = new Vue({
   },
 
   methods: {
+    toggleOpen() { emit('toggle-open', !this.open); },
     /* Tab semantics are shared with OpenEditorTabs.vue (client/js/editorTabs.js). */
     tabLabel(tab) {
       return sharedTabLabel(tab);
@@ -72,7 +68,7 @@ const self = new Vue({
   },
 });
 
-const { open, tabLabel, tabActive, tabMissing } = self.globals;
+const { toggleOpen, tabLabel, tabActive, tabMissing } = self.globals;
 </script>
 
 <style scoped>
