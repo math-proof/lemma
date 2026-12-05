@@ -24,7 +24,7 @@ namespace ConicRational
 
 section General
 
-variable (R : Type*) [CommRing R]
+variable (k : Type*) [Field k]
 
 /-- Over a field, the powers of `X` are non-zero-divisors in `k[X]`. -/
 theorem powers_X_le_nonZeroDivisors :

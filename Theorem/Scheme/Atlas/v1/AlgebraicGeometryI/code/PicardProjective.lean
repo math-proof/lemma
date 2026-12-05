@@ -13,7 +13,6 @@ namespace PicardProjective
 /--
 [mvPolynomial_fin_ufd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem mvPolynomial_fin_ufd
   {k : Type*}
   [Field k]
@@ -30,7 +29,6 @@ namespace PicardProjective
 /--
 [mvPolynomial_ufd_of_ufd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem mvPolynomial_ufd_of_ufd
   {R : Type*}
   [CommRing R]
@@ -49,7 +47,6 @@ namespace PicardProjective
 /--
 [degree_zero_equiv_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem degree_zero_equiv_one
   {σ : Type*}
   {k : Type*}
@@ -74,7 +71,6 @@ namespace PicardProjective
 /--
 [degree_twistingSheafPow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem degree_twistingSheafPow
   {k : Type*}
   [Field k]
@@ -94,7 +90,6 @@ namespace PicardProjective
 /--
 [degree_twistingSheaf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem degree_twistingSheaf
   {k : Type*}
   [Field k]
@@ -102,7 +97,7 @@ theorem degree_twistingSheaf
 -- imply
   (gradedPicardGroup_equiv_int k n) (twistingSheaf n k) = 1 :=
 -- proof
-  degree_twistingSheafPow k n 1
+  degree_twistingSheafPow (k := k) (n := n) (d := 1)
 
 end PicardProjective
 
@@ -111,7 +106,6 @@ namespace PicardProjective
 /--
 [picardGroup_generated_by_O1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)
 -/
-@[path]
 theorem picardGroup_generated_by_O1
   {k : Type*}
   [Field k]
@@ -283,12 +277,12 @@ private theorem ring_assoc_equiv_eq
 -- given
   (hn : p.num = q.num)
   (hd : p.den = q.den)
-  (_ : p.ndeg = q.ndeg)
-  (_ : p.ddeg = q.ddeg) :
+  (hn_deg : p.ndeg = q.ndeg)
+  (hd_deg : p.ddeg = q.ddeg) :
 -- imply
   p.PicEquiv σ k q := by
 -- proof
-  apply PicardProjective.ring_assoc_equiv σ k p q hn hd _ _
+  apply PicardProjective.ring_assoc_equiv σ k p q hn hd hn_deg hd_deg
 
 /--
 [degreeMap_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PicardProjective.lean)

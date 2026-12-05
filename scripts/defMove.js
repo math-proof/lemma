@@ -13,9 +13,9 @@ import { pathToFileURL } from "url";
 import { spawnSync } from "node:child_process";
 import { importEntries, minimizeImports } from "./prune_import.js";
 import { REPO_ROOT, fileExists } from "../server/lean/modulePath.js";
-import { compile } from "../server/parser/lean.js";
 import { cls } from "./lemmaSection.js";
 import {
+  compileForDefPath,
   defPath,
   defPaths,
   namespaceName,
@@ -61,11 +61,52 @@ function moveContext(children, defIndex) {
   };
 }
 
+/** Balanced top-level `namespace … end` blocks: full dotted path and `end` line. */
+function namespaceBlocks(ast) {
+  const stack = [];
+  const blocks = [];
+  for (const node of topChildren(ast)) {
+    const kind = cls(node);
+    if (kind === "Lean_namespace") {
+      const name = namespaceName(node);
+      const parent = stack.at(-1)?.fullPath ?? "";
+      stack.push({ name, fullPath: parent ? `${parent}.${name}` : name });
+    } else if (kind === "Lean_section") {
+      stack.push({ name: null, fullPath: stack.at(-1)?.fullPath ?? "" });
+    } else if (kind === "Lean_end") {
+      const frame = stack.pop();
+      if (frame?.name) blocks.push({ fullPath: frame.fullPath, endLine: node.line });
+    }
+  }
+  return blocks;
+}
+
+/** `end` line of the last top-level namespace block whose full path matches. */
+function namespaceEndLine(source, namespace) {
+  return namespaceBlocks(compileForDefPath(source))
+    .filter(block => block.fullPath === namespace)
+    .at(-1)?.endLine ?? null;
+}
+
+/** Insert `body` at the end of the namespace block that closes on `endLine`. */
+function insertIntoNamespaceBody(source, endLine, body) {
+  const lines = source.split("\n");
+  let at = endLine - 1;
+  while (at > 0 && lines[at - 1].trim() === "") at -= 1;
+  return [
+    ...lines.slice(0, at),
+    "",
+    ...body.trimEnd().split("\n"),
+    "",
+    ...lines.slice(endLine - 1),
+  ].join("\n");
+}
+
 /** Yield single-directive removals. Use AST command boundaries and leave
  * directives with unrecognized source formatting in place. */
 function* withoutOneOpen(source) {
   const lines = source.split("\n");
-  for (let node of topChildren(compile(source))) {
+  for (let node of topChildren(compileForDefPath(source))) {
     let offset = 0;
     while (cls(node) === "Lean_open") {
       const line = node.line - 1;
@@ -154,6 +195,17 @@ run_cmd do
 
 function fingerprintRows(rows) {
   return rows ? rows.split("\n").map(row => JSON.parse(row)) : [];
+}
+
+// The equation compiler shares `_sparseCasesOn_N` helpers between matches on
+// the same shape. Removing an earlier declaration can re-home or renumber
+// them (`UnaryPrefix.func._sparseCasesOn_3` →
+// `UnaryPrefix.isProp._sparseCasesOn_2`) without changing semantics. Owner
+// and index are both module-local generation metadata.
+function sameSurvivingValue(before, after) {
+  const normalizeHelper = text => String(text ?? "").replace(
+    /`[^`\s()]*\._sparseCasesOn_\d+\b/gu, "`_sparseCasesOn_N");
+  return normalizeHelper(before) === normalizeHelper(after);
 }
 
 function pruneOpens(source, fingerprint, baseline) {
@@ -308,8 +360,18 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
     const sourceAfter = new Map(fingerprintRows(sourceRows));
-    if ([...sourceAfter].some(([decl, value]) => sourceBefore.get(decl) !== value)) {
-      throw new Error("Moving the declaration changes elaborated declarations in the source file");
+    // Compare surviving declarations only. Removing a declaration can make
+    // the equation compiler emit additional private helpers for a later
+    // declaration (e.g. `isProp._sparseCasesOn_*`); those new rows are not a
+    // change to an existing declaration. Missing rows are checked as
+    // transferred declarations below.
+    const changedSourceDecls = [...sourceAfter]
+      .filter(([decl, value]) => sourceBefore.has(decl) &&
+        !sameSurvivingValue(sourceBefore.get(decl), value))
+      .map(([decl]) => decl);
+    if (changedSourceDecls.length) {
+      throw new Error("Moving the declaration changes elaborated declarations in the source file: " +
+        changedSourceDecls.join(", "));
     }
     const transferred = new Map([...targetAfter].filter(([decl]) => !targetBefore.has(decl)));
     for (const [decl, value] of sourceBefore) {
@@ -363,10 +425,16 @@ function precedingDocLine(children, defIndex) {
   return null;
 }
 
-/** 1-indexed line of the next non-blank top-level sibling, or null at EOF. */
-function nextSiblingLine(children, defIndex) {
+/** 1-indexed line of the next non-blank top-level sibling, or null at EOF.
+ *  Detached equation arms can appear as separate parser nodes (for example
+ *  around tactic quotations); they belong to the preceding declaration. */
+function nextSiblingLine(children, defIndex, lines) {
   for (let i = defIndex + 1; i < children.length; i++) {
-    if (!isCaret(children[i])) return children[i].line;
+    const node = children[i];
+    if (isCaret(node)) continue;
+    const sourceLine = lines?.[node.line - 1] ?? "";
+    if (/^\s*\|/.test(sourceLine)) continue;
+    return node.line;
   }
   return null;
 }
@@ -405,7 +473,7 @@ function collapseBlankRun(lines, seam) {
   return lines;
 }
 
-const PREAMBLE_CMD = /^(?:(?:public|private)\s+)?import\b|^(?:open|set_option)\b/;
+const PREAMBLE_CMD = /^(?:(?:public|private|meta)\s+)*import\b|^(?:open|set_option)\b/;
 const PUBLIC_SECTION = /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?section\b/;
 
 /** `header-spacing` as the linter enforces it: in a `module` file the `module`
@@ -474,17 +542,50 @@ function ensureImport(source, moduleName, publicly = false) {
   return lines.join("\n");
 }
 
-/** Recognize a header with no commands other than imports and an empty section. */
-function isImportOnly(source) {
-  const imports = new Set(importEntries(source).map(entry => entry.index));
-  // Both `@[expose] public section` and a bare `public section` (optionally
-  // `noncomputable`) open the file-scope section; neither contains declarations.
-  const emptySection = /^(?:(?:@\[[^\]]*\]\s+)*(?:public\s+)?(?:noncomputable\s+)?section)?$/;
-  return source.split("\n").every((line, index) =>
-    imports.has(index) || line.trim() === "module" || emptySection.test(line.trim()));
+const DECLARATION_NODE = /^Lean(?:Def|Theorem|Lemma|Instance|Structure|Class|Abbrev|Inductive|Syntax|Macro|Initialize|MacroRules|Notation)$/;
+const DECLARATION_KEYWORD = /^(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*(?:axiom|example|opaque|coinductive|builtin_initialize)\b/;
+
+/** Detect a declaration nested in an `open … in` / `set_option … in` command. */
+function containsDeclaration(node) {
+  if (!node || typeof node !== "object") return false;
+  const kind = cls(node);
+  if (DECLARATION_NODE.test(kind)) return true;
+  if (kind !== "LeanToken" && DECLARATION_KEYWORD.test(String(node).trim())) return true;
+  if (node.localCommand && containsDeclaration(node.localCommand)) return true;
+  return (node.args || []).some(child => containsDeclaration(child));
 }
 
-function expandImportOnlyModule(module, bridge) {
+/**
+ * Whether deleting the whole file would remove no exported declaration or
+ * re-export. Imports, comments, scope markers, and standalone file-local
+ * directives (`open`, `set_option`, `variable`, `universe`, `omit`) may remain
+ * after the last declaration is moved. A directive with a nested command is
+ * still content and therefore blocks retirement.
+ */
+export function isImportOnly(source) {
+  for (const node of topChildren(compileForDefPath(source))) {
+    const kind = cls(node);
+    if (isCaret(node) || node.is_comment?.()) continue;
+    if (kind === "Lean_import" || kind === "Lean_namespace" ||
+        kind === "Lean_section" || kind === "Lean_end") continue;
+    if (kind === "LeanToken" && String(node).trim() === "module") continue;
+    if (kind === "Lean_open" || kind === "Lean_set_option") {
+      if (node.localCommand || node.local || containsDeclaration(node)) return false;
+      continue;
+    }
+    if (kind === "LeanArgsSpaceSeparated") {
+      const head = (node.args || []).find(child => !isCaret(child) && !child.is_comment?.());
+      const keyword = cls(head) === "LeanToken"
+        ? head.text
+        : String(head).trim().split(/\s+/)[0];
+      if (["variable", "universe", "omit"].includes(keyword) && !containsDeclaration(node)) continue;
+    }
+    return false;
+  }
+  return true;
+}
+
+export function expandImportOnlyModule(module, bridge) {
   const imports = importEntries(bridge);
   const legacy = !/^\s*module\s*$/m.test(bridge);
   const result = spawnSync("git", [
@@ -592,7 +693,10 @@ export function crackDownImports(seed, block) {
  *
  * Finalize the target first. Seed it with the source's import statements,
  * preserving modifiers such as `public` and `meta`. If the target exists,
- * retain its imports as well. Use crack-down to try replacing imports with
+ * retain its imports as well. Append the declaration inside the target's last
+ * `namespace … end` block when its full path matches the declaration's
+ * namespace; otherwise append a new block (or bare text when unnamespaced).
+ * Use crack-down to try replacing imports with
  * narrower dependencies and deleting redundant imports. Accept a change only
  * when the target elaborates, the moved declaration retains its elaborated
  * type and body, and the existing target's behavior is preserved.
@@ -637,7 +741,7 @@ export function moveDef(filePath, defName, options = {}) {
     return { moved: false, reason: "target equals source", info };
   }
 
-  const ast = compile(source);
+  const ast = compileForDefPath(source);
   const children = topChildren(ast);
   const defIndex = children.findIndex((command) => {
     const def = unwrappedCommand(command);
@@ -647,15 +751,16 @@ export function moveDef(filePath, defName, options = {}) {
     return { moved: false, reason: `def ${defName} not found at line ${info.line}`, info };
   }
   const docLine = precedingDocLine(children, defIndex);
-  const nextLine = nextSiblingLine(children, defIndex);
+  const nextLine = nextSiblingLine(children, defIndex, source.split("\n"));
   const { startIdx, endIdx, block } = extractDefBlock(source, children[defIndex].line, docLine, nextLine);
   const context = moveContext(children, defIndex);
-  const trimmedBlock = [
-    ...(context.namespace ? [`namespace ${context.namespace}`, ""] : []),
+  const bodyBlock = [
     ...context.opens.map(open => `${open} in`),
     block.trimEnd(),
-    ...(context.namespace ? ["", `end ${context.namespace}`] : []),
   ].join("\n");
+  const trimmedBlock = context.namespace
+    ? [`namespace ${context.namespace}`, "", bodyBlock, "", `end ${context.namespace}`].join("\n")
+    : bodyBlock;
 
   const lines = source.split("\n");
   const newSourceLines = collapseBlankRun(
@@ -683,7 +788,15 @@ export function moveDef(filePath, defName, options = {}) {
     lines.splice(last + 1, 0, entry.line);
     targetSource = lines.join("\n");
   }
-  let tgt = normalizeModuleHeader(targetSource.trimEnd() + "\n\n" + trimmedBlock + "\n");
+  // Reuse the target's matching namespace block; a different namespace (for
+  // example `Torch.Tensor` against a lone `Tensor`) still gets its own block.
+  const namespaceEnd = existingTarget && context.namespace
+    ? namespaceEndLine(targetSource, context.namespace)
+    : null;
+  const merged = namespaceEnd
+    ? insertIntoNamespaceBody(targetSource, namespaceEnd, bodyBlock)
+    : targetSource.trimEnd() + "\n\n" + trimmedBlock;
+  let tgt = normalizeModuleHeader(merged.trimEnd() + "\n");
   if (!options.dryRun) {
     const verified = verifyMove(
       source, sourceWithImport, tgt, path.relative(REPO_ROOT, abs), info.expected,
@@ -749,6 +862,7 @@ export function moveDef(filePath, defName, options = {}) {
     from: path.relative(REPO_ROOT, abs),
     to: info.expected,
     block: trimmedBlock,
+    ...(options.dryRun ? { target: tgt } : {}),
     build: buildResult,
     retired: callers !== null,
     callers: callers?.map(caller => caller.file) ?? [],

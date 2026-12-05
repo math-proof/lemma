@@ -31,7 +31,7 @@ private lemma Comm
   simp [Mul.mul]
   erw [GetMul.eq.MulGetS.fin (a := X.data) (b := Y.data) (i := i)]
   erw [GetMul.eq.MulGetS.fin (a := Y.data) (b := X.data) (i := i)]
-  rw [mul_comm]
+  rw [_root_.mul_comm]
 
 @[path]
 private lemma hComm
@@ -66,4 +66,4 @@ private lemma nat
 
 
 -- created on 2026-09-02
--- updated on 2026-11-20
+-- updated on 2026-12-05

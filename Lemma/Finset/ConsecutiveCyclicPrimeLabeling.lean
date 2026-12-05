@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Combinatorics.ConsecutiveCyclicPrimeLabeling.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Combinatorics.ConsecutiveCyclicPrimeLabeling.Part2
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [cyclicLabel_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/ConsecutiveCyclicPrimeLabeling.lean)
 -/
 @[path]
-lemma cyclicLabel_pos
+private lemma main
   {n offset : ℕ}
   {i : Fin (2 * n)} :
 -- imply
@@ -19,65 +18,52 @@ lemma cyclicLabel_pos
   unfold cyclicLabel
   exact Nat.succ_pos _
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [cyclicLabel_le_size](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/ConsecutiveCyclicPrimeLabeling.lean)
 -/
 @[path]
-lemma cyclicLabel_le_size
+private lemma le_size_aux
   {n offset : ℕ}
   {i : Fin (2 * n)}
 -- given
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
   cyclicLabel n offset i ≤ 2 * n := by
 -- proof
   unfold cyclicLabel
-  have hpos : 0 < 2 * n := Nat.mul_pos (by decide) hn
-  have hmod := Nat.mod_lt (i.val + offset) hpos
-  exact Nat.succ_le_of_lt hmod
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  apply Nat.succ_le_of_lt
+  apply Nat.mod_lt
+  exact Nat.mul_pos Nat.zero_lt_two hn
 
 /--
 [cyclicLabel_mem_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/ConsecutiveCyclicPrimeLabeling.lean)
 -/
 @[path]
-lemma cyclicLabel_mem_range
+private lemma mem_range_aux
   {n offset : ℕ}
   {i : Fin (2 * n)}
 -- given
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
   1 ≤ cyclicLabel n offset i ∧ cyclicLabel n offset i ≤ 2 * n :=
 -- proof
-  ⟨cyclicLabel_pos n offset i, cyclicLabel_le_size n offset hn i⟩
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  ⟨main (n := n) (offset := offset) (i := i),
+    le_size_aux (n := n) (offset := offset) (i := i) hn⟩
 
 /--
 [cyclicLabel_zero_offset_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/ConsecutiveCyclicPrimeLabeling.lean)
 -/
 @[path]
-lemma cyclicLabel_zero_offset_zero
+private lemma zero_offset_zero_aux
   {n : ℕ}
 -- given
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
-  cyclicLabel n 0 ⟨0, Nat.mul_pos (by decide) hn⟩ = 1 := by
+  cyclicLabel n 0 ⟨0, Nat.mul_pos Nat.zero_lt_two hn⟩ = 1 := by
 -- proof
   unfold cyclicLabel
   simp
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-05

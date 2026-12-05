@@ -1793,8 +1793,27 @@ export class LeanDeclarationEquations extends LeanArgs {
         return 17;
     }
 
+    /**
+     * A trailing `… -- note` after an arm stays in this equation block. Bubbling
+     * to the enclosing `LeanStatements`/`LeanModule` would detach every following
+     * `|` (and, for a `def`, swallow it into a top-level `LeanArgsSpaceSeparated`).
+     */
+    push_line_comment(comment) {
+        const last = this.args[this.args.length - 1];
+        const line = new L.LeanLineComment(comment, last ? last.indent : this.indent, this.level);
+        this.push(line);
+        return line;
+    }
+
     strFormat() {
-        return this.args.map(() => '%s').join('\n');
+        return this.args.map((arg, i) => {
+            if (i === 0) return '%s';
+            const prev = this.args[i - 1];
+            // `| p => e -- note` is one source line: the comment follows the
+            // previous arm instead of starting a new line.
+            if (arg instanceof L.LeanLineComment && Lean.lastSourceLine(prev) === arg.line) return ' %s';
+            return '\n%s';
+        }).join('');
     }
 
     relocate_last_comment() {
@@ -1922,7 +1941,14 @@ export class LeanWith extends LeanDeclarationEquations {
 
     strFormat() {
         const s = this.sep();
-        return `${this.operator}${s}${Array(this.args.length).fill('%s').join('\n')}`;
+        const body = this.args.map((arg, i) => {
+            if (i === 0) return '%s';
+            const prev = this.args[i - 1];
+            // `| p => e -- note` is one source line: keep the comment trailing.
+            if (arg instanceof L.LeanLineComment && Lean.lastSourceLine(prev) === arg.line) return ' %s';
+            return '\n%s';
+        }).join('');
+        return `${this.operator}${s}${body}`;
     }
 
     insert_newline(caret, newline_count, indent, next) {

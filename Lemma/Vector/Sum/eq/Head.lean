@@ -22,5 +22,16 @@ private lemma main
   erw [Sum.eq.Zero]
   apply EqAdd_0
 
+@[path]
+private lemma Fun
+  [AddCommMonoid α]
+-- given
+  (v : Fin 1 → α) :
+-- imply
+  v.sum = v.head := by
+-- proof
+  simp [Function.sum, finsum_eq_sum_of_fintype, Function.head]
+
 
 -- created on 2026-07-22
+-- updated on 2026-12-05

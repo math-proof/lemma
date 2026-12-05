@@ -1,5 +1,5 @@
 module
-public import Theorem.List.Permute.eq.Ite
+public import Lemma.List.Permute.eq.Ite
 public import Lemma.List.Slice.eq.Nil
 public import Initialize.Tactic.Attr.Basic
 open List

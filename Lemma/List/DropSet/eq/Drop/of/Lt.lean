@@ -6,7 +6,7 @@ public import Lemma.List.LengthSet.eq.Length
 public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
 public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.EqMin.of.Le
-public import Theorem.Nat.Sub_Add.eq.SubSub
+public import Lemma.Nat.Sub_Add.eq.SubSub
 open List Nat
 public section
 

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.Cons_Append.eq.AppendCons
+public import Lemma.List.Cons_Append.eq.AppendCons
 public import Lemma.List.DropTake.eq.ListGet
 public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0

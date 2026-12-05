@@ -1,5 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped InnerProductSpace
 
 
@@ -18,6 +19,5 @@ private lemma main
   ⟨stdOrthonormalBasis 𝕜 V⟩
 
 
-
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-05

@@ -105,7 +105,7 @@ public theorem restrictDual_norm_bound_and_injective
 -- imply
   (∀ L : U →L[𝕜] 𝕜, ‖restrictDual ι L‖ ≤ C * ‖L‖) ∧ (DenseRange ι → Function.Injective (restrictDual ι)) :=
 -- proof
-  ⟨fun L => norm_restrictDual_le ι L hC, fun hd => restrictDual_injective ι hd⟩
+  ⟨fun L => norm_restrictDual_le (n := n) (ι := ι) (L := L) hC, fun hd => restrictDual_injective (n := n) (ι := ι) hd⟩
 
 end TestFunctions
 
@@ -115,8 +115,6 @@ namespace TestFunctions
 [japaneseBracket_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 public theorem japaneseBracket_ne_zero
-  {n : ℕ}
-  {n}
   {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)} :
 -- imply
@@ -132,9 +130,6 @@ namespace TestFunctions.SchwartzTestFunctionSpace
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 public theorem ext
-  {n : ℕ}
-  {n}
-  {n : ℕ}
   {n : ℕ}
   {f g : SchwartzTestFunctionSpace n}
 -- given
@@ -153,9 +148,6 @@ namespace TestFunctions.SchwartzTestFunctionSpace
 -/
 public theorem coe_mk
   {n : ℕ}
-  {n}
-  {n : ℕ}
-  {n : ℕ}
   {f : EuclideanSpace ℝ (Fin n) → ℂ}
   (hf) :
 -- imply
@@ -164,8 +156,6 @@ public theorem coe_mk
   rfl
 -- Equivalence between our concrete `SchwartzTestFunctionSpace n` and Mathlib's
 -- `SchwartzMap (ℝⁿ, ℂ)`, expressing Melrose's characterisation of Schwartz space.
-section UniformConvergenceCLM
-
 end TestFunctions.SchwartzTestFunctionSpace
 
 namespace TestFunctions
@@ -174,8 +164,6 @@ namespace TestFunctions
 [euclideanSpace_norm_coord_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 public theorem euclideanSpace_norm_coord_le
-  {n : ℕ}
-  {n}
   {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)}
   {j : Fin n} :
@@ -195,8 +183,6 @@ namespace TestFunctions
 [opNorm_le_sum_basis_norms](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TestFunctions.lean)
 -/
 public theorem opNorm_le_sum_basis_norms
-  {n : ℕ}
-  {n}
   {n : ℕ}
   {T : EuclideanSpace ℝ (Fin n) →L[ℝ] ℂ} :
 -- imply
@@ -221,7 +207,7 @@ public theorem opNorm_le_sum_basis_norms
     _ ≤ ∑ j : Fin n, ‖x‖ * ‖T (EuclideanSpace.single j 1)‖ := by
       apply Finset.sum_le_sum
       intro j _
-      exact mul_le_mul_of_nonneg_right (euclideanSpace_norm_coord_le x j) (norm_nonneg _)
+      exact mul_le_mul_of_nonneg_right (euclideanSpace_norm_coord_le (x := x) (j := j)) (norm_nonneg _)
     _ = (∑ j : Fin n, ‖T (EuclideanSpace.single j 1)‖) * ‖x‖ := by
       rw [← Finset.mul_sum]; ring
 end TestFunctions
@@ -232,13 +218,11 @@ end TestFunctions
 -/
 public theorem japaneseBracket_pos_eq
   {n : ℕ}
-  {n}
-  {n : ℕ}
   {x : EuclideanSpace ℝ (Fin n)} :
 -- imply
   0 < japaneseBracket n x := by
 -- proof
-  apply TestFunctions.japaneseBracket_pos n n x
+  apply TestFunctions.japaneseBracket_pos n x
 
 
 -- created on 2026-10-23

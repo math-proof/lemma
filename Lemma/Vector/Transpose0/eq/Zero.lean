@@ -1,4 +1,3 @@
-import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.EqGet0_0
 open Vector
 
@@ -14,6 +13,17 @@ private lemma main
   ext j i
   simp [List.Vector.transpose, EqGet0_0.val, EqGet0_0.fin]
 
+@[path]
+private lemma Fun
+  [Zero α]
+-- given
+  (n m : ℕ) :
+-- imply
+  Matrix.transpose (0 : Fin m → Fin n → α) = 0 := by
+-- proof
+  ext j i
+  rfl
+
 
 -- created on 2026-09-16
--- updated on 2026-11-20
+-- updated on 2026-12-05

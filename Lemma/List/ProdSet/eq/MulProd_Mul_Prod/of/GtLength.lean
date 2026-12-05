@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
-public import Theorem.List.ProdAppend.eq.MulProdS
+public import Lemma.List.ProdAppend.eq.MulProdS
 public import Lemma.List.ProdCons.eq.Mul_Prod
 public import Theorem.Nat.Mul.of.Eq
 public import Theorem.Nat.MulMul.eq.Mul_Mul

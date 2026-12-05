@@ -13,7 +13,6 @@ namespace IsDedekindDomain.HeightOneSpectrum
 /--
 [adicCompletion_algEquiv_adjoinRoot_of_root](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/AdjoinRootEquiv.lean)
 -/
-@[path]
 theorem adicCompletion_algEquiv_adjoinRoot_of_root
   [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)}
@@ -44,7 +43,7 @@ theorem adicCompletion_algEquiv_adjoinRoot_of_root
   have htarget : Module.finrank (v.adicCompletion K) (w.adicCompletion L) =
     g.natDegree := by
     apply Nat.le_antisymm
-    · exact (finrank_adicCompletion_le v w).trans_eq hdeg
+    · exact (finrank_adicCompletion_le (v := v) (w := w)).trans_eq hdeg
     · rw [← hsource]
       exact LinearMap.finrank_le_finrank_of_injective
         (f := phi.toLinearMap) hphi_injective

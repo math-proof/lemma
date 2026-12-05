@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Rat.Div.eq.Mul_Inv
+public import Lemma.Rat.Div.eq.Mul_Inv
 public import Theorem.Rat.GeInv_0.is.Ge_0
 public import Lemma.Nat.LeMulS.of.Le.Ge_0
 

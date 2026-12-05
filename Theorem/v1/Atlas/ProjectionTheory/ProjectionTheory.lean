@@ -21,7 +21,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierProjectionDicti
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierProjectionDiscrete
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.GSW
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HamSandwich
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2MixingSigma1
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LMWY
@@ -56,7 +56,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BalogSzemerediGowers
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ContagiousStructure
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FareySeparation
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.GridProjectionBound
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HamSandwichFinite
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.HamSandwichFinite
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2BoundLineSum
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ParsevalFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.Plunnecke

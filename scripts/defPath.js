@@ -109,8 +109,17 @@ function tokenClassName(text) {
   if (!text) return "";
   if (text === "Prop") return "Prop";
   if (/^(Type|Sort)\*?$/.test(text)) return "Type";
+  // `isMathVariable` accepts every single Unicode letter, including concrete
+  // numerals (`ℕ`, `ℤ`, …), so the alias map must be consulted first.
+  if (Object.hasOwn(UNICODE_TYPE_ALIASES, text)) return UNICODE_TYPE_ALIASES[text];
   if (isMathVariable(text)) return "Type";
-  return UNICODE_TYPE_ALIASES[text] ?? text;
+  return text;
+}
+
+/** Type variables are elided from path tokens. Concrete Unicode numerals are
+ *  single letters too, so they must not be mistaken for variables. */
+function isElidedTypeVariable(text) {
+  return isMathVariable(text) && !Object.hasOwn(UNICODE_TYPE_ALIASES, text);
 }
 
 /** `ℝ*` also appears embedded in a compound fingerprint token (`Functionℝ*`),
@@ -146,7 +155,7 @@ function structToken(node) {
   const n = ungroup(node);
   if (!n) return "";
   const kind = cls(n);
-  if (kind === "LeanToken") return isMathVariable(n.text) ? "" : tokenClassName(n.text);
+  if (kind === "LeanToken") return isElidedTypeVariable(n.text) ? "" : tokenClassName(n.text);
   // Dotted name: the last segment is the head (`Lean.Expr` ⇒ `Expr`).
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
@@ -194,7 +203,7 @@ function headClassOf(node) {
   const n = ungroup(node);
   if (!n) return "";
   const kind = cls(n);
-  if (kind === "LeanToken") return isMathVariable(n.text) ? "" : tokenClassName(n.text);
+  if (kind === "LeanToken") return isElidedTypeVariable(n.text) ? "" : tokenClassName(n.text);
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
     return headClassOf(args[args.length - 1]);
@@ -254,10 +263,14 @@ function findColon(node) {
 
 /** Name, explicit binders and return type of a `def` node. */
 export function defSignature(defNode) {
-  const assignment = (defNode.args || []).find(
+  const args = defNode.args || [];
+  const assignment = args.find(
     (a) => cls(a) === "LeanAssign" || cls(a) === "LeanRightarrow" || cls(a) === "LeanDeclarationEquations",
   );
-  const colon = assignment?.args?.find((a) => cls(a) === "LeanColon") || findColon(assignment);
+  // Some equation bodies (notably tactic quotations) are parsed as following
+  // top-level nodes, leaving the signature's `LeanColon` directly on the def.
+  const directColon = args.find(a => cls(a) === "LeanColon");
+  const colon = directColon || assignment?.args?.find((a) => cls(a) === "LeanColon") || findColon(assignment);
   if (!colon) return null;
   const [head, ...rest] = colon.args || [];
   let nameNode;
@@ -360,6 +373,17 @@ export function isDefLike(node) {
   return DECLARATION_KINDS.has(cls(node));
 }
 
+/**
+ * Parse source for declaration discovery without changing line boundaries.
+ * The parser does not yet accept `meta def` or `public meta import`; replacing
+ * only that modifier with spaces preserves every source position and leaves
+ * extraction/writes to operate on the original text.
+ */
+export function compileForDefPath(source) {
+  const unsupportedMeta = /^(\s*(?:(?:public|private|protected|noncomputable|unsafe|partial|nonrec)\s+)*)meta(?=\s+(?:def|theorem|lemma|abbrev|instance|structure|class|axiom|opaque|inductive|coinductive|syntax|macro|initialize|import|section)\b)/gm;
+  return compile(String(source).replace(unsupportedMeta, "$1    "));
+}
+
 function walkModule(ast, visit) {
   const stack = [];
   for (const node of ast.args || []) {
@@ -394,7 +418,7 @@ export function defPaths(filePath, options = {}) {
   const source = options.source != null
     ? String(options.source)
     : fs.readFileSync(abs, "utf8");
-  const ast = compile(source);
+  const ast = compileForDefPath(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
   const defs = [];
   walkModule(ast, (node, enclosing) => {

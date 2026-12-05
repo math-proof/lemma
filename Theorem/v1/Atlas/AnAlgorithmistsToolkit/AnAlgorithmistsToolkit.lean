@@ -6,7 +6,7 @@ public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.BrunnMinkowskiIne
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.CanonicalPaths
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Cheeger
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.CompleteGraphSpectrum
-public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.DisjointUnion
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Eigenvalues
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Expanders

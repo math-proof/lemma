@@ -16,7 +16,7 @@ public import Abbrev.Analysis.InnerProductSpace.DirichletSpectrum
 open TopologicalSpace MeasureTheory
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/InnerProductSpace/DirichletSpectrum.lean -/
 /-

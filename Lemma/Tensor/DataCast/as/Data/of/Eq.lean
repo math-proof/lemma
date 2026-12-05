@@ -30,11 +30,11 @@ private lemma ndarray
   (h : s = s')
   (X : NDArray α s) :
 -- imply
-  (cast (congrArg (NDArray α) h) X).data ≃ X.data := by
+  SEq (Vector := fun k => Fin k → α) (cast (congrArg (NDArray α) h) X).data X.data := by
 -- proof
   cases h
   exact SEq.rfl _
 
 
 -- created on 2025-07-24
--- updated on 2026-11-29
+-- updated on 2026-12-05

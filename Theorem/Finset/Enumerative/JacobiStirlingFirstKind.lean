@@ -69,14 +69,14 @@ public theorem jacobiStirlingFirst_support
   induction n generalizing k with
   | zero =>
     have hk : k ≠ 0 := by omega
-    have h0 := jacobiStirlingFirst_initial_row k ζ
+    have h0 := jacobiStirlingFirst_initial_row (k := k) (ζ := ζ)
     rwa [ite_eq_right hk] at h0
   | succ n ih =>
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (by omega : k ≠ 0)
     have h1 : n < m := by omega
     have h2 : n < m + 1 := by omega
-    have e1 : jacobiStirlingFirst n m ζ = 0 := ih m h1
-    have e2 : jacobiStirlingFirst n (m + 1) ζ = 0 := ih (m + 1) h2
+    have e1 : jacobiStirlingFirst n m ζ = 0 := ih (k := m) h1
+    have e2 : jacobiStirlingFirst n (m + 1) ζ = 0 := ih (k := m + 1) h2
     rw [jacobiStirlingFirst_recurrence, e1, e2, mul_zero, sub_self]
 
 end MetaMathlibExt
@@ -95,11 +95,11 @@ public theorem jacobiStirlingFirst_diagonal
 -- proof
   induction n with
   | zero =>
-    have h0 := jacobiStirlingFirst_initial_row 0 ζ
+    have h0 := jacobiStirlingFirst_initial_row (k := 0) (ζ := ζ)
     rwa [ite_eq_left rfl] at h0
   | succ n ih =>
     rw [jacobiStirlingFirst_recurrence, ih,
-      jacobiStirlingFirst_support n (n + 1) ζ (by omega), mul_zero, sub_zero]
+      jacobiStirlingFirst_support (n := n) (k := n + 1) (ζ := ζ) (by omega), mul_zero, sub_zero]
 
 end MetaMathlibExt
 

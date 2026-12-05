@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.SmoothSeries
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import Mathlib.Analysis.Convex.Basic
 public import Mathlib.NumberTheory.ZetaValues
+public import Mathlib.Analysis.PSeries
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.FieldSimp
 public import Mathlib.Tactic.GCongr

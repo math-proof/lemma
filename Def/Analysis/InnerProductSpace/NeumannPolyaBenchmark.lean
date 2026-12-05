@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.InnerProductSpace.DirichletSpectrum
-public import Theorem.Real.InnerProductSpace.DirichletSpectrum
+public import Lemma.Real.InnerProductSpace.DirichletSpectrum
 open TopologicalSpace
 
 

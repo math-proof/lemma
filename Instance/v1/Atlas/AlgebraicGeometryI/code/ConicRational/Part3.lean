@@ -24,7 +24,7 @@ namespace ConicRational
 
 section General
 
-variable (R : Type*) [CommRing R]
+variable (k : Type*) [Field k]
 
 /-- Over a field, the hyperbola coordinate ring `k[X, X⁻¹]` is an integral domain. -/
 noncomputable instance hyperbolaIsDomain :

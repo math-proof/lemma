@@ -39,7 +39,89 @@ const props = defineProps({
 	height: Number,
 	maximized: Boolean,
 });
-const emit = defineEmits(['close', 'toggle-maximize']);
+const emit = defineEmits(['close', 'toggle-maximize', 'open-file-at', 'focus-folder']);
+
+/* ---- terminal file links -------------------------------------------------
+   Compiler diagnostics print `relative/path.lean:15:111: error: ...`, and build
+   logs print plain folder paths (`-L /home/.../proofwidgets`). We detect both,
+   validate the path against the repo (via the same exists API the Explorer
+   uses), and underline it like VSCode. Ctrl/Cmd+click opens a file at that
+   line/column, or focuses a folder in the Explorer sidebar. */
+const FILE_LINK_RE = /(?<lead>^|[\s"'(<\[]|[:=])(?<path>[^\s:'"()<>[\]{}|,;=$`]+(?:\/[^\s:'"()<>[\]{}|,;=$`]+)*)(?::(?<line>\d+)(?::(?<col>\d+))?)?(?=[:\s)\]},;"'`]|$)/g;
+
+function normalizePosix(p) {
+	const parts = [];
+	for (const seg of String(p || '').split('/')) {
+		if (!seg || seg === '.') continue;
+		if (seg === '..') {
+			if (!parts.length) return null;
+			parts.pop();
+		} else {
+			parts.push(seg);
+		}
+	}
+	return parts.join('/');
+}
+
+function homeFromRepoRoot(root) {
+	const m = String(root || '').match(/^\/(?:home|Users)\/[^/]+(?=\/|$)/);
+	return m ? m[0] : '';
+}
+
+/* Convert a printed path (absolute, ~-relative, or cwd-relative) to a
+   repo-relative path accepted by api/git/file.json. `cwdRel` is the shell's
+   current directory relative to the repo, when the prompt exposed it.
+   Returns several candidates because `cd subdir` makes output paths relative
+   to that subdir while the last prompt may still show the pre-`cd` directory. */
+function terminalPathCandidates(raw, cwdRel, repoRoot) {
+	const root = String(repoRoot || '').replace(/\/+$/, '');
+	const rootRel = root ? normalizePosix(root.replace(/^\/+/, '')) : null;
+	if (!rootRel) return [];
+	let abs = null;
+	if (raw.startsWith('/')) abs = raw;
+	else if (raw === '~' || raw.startsWith('~/')) {
+		const home = homeFromRepoRoot(root);
+		if (!home) return [];
+		abs = home + '/' + raw.slice(1).replace(/^\/+/, '');
+	}
+	if (abs != null) {
+		const absRel = normalizePosix(abs.replace(/^\/+/, ''));
+		if (!absRel || absRel === rootRel || !absRel.startsWith(rootRel + '/')) return [];
+		return [absRel.slice(rootRel.length + 1)];
+	}
+	const clean = raw.replace(/^\.\//, '');
+	const out = [];
+	const push = (rel) => {
+		const norm = normalizePosix(rel);
+		if (norm && !out.includes(norm)) out.push(norm);
+	};
+	if (cwdRel) push(cwdRel + '/' + clean);
+	push(clean);
+	return out;
+}
+
+/* Extract the cwd from the bash PS1 text ("user@host:~/github/lean$ cmd"). */
+function cwdFromPromptText(text, repoRoot) {
+	const m = String(text || '').match(/^[\w.-]+@[\w.-]+:(.*?)\$(?:\s|$)/);
+	if (!m) return null;
+	let cwd = m[1];
+	if (cwd === '~') return '';
+	if (cwd.startsWith('~/')) {
+		const home = homeFromRepoRoot(repoRoot);
+		if (!home) return null;
+		cwd = home + '/' + cwd.slice(2);
+	}
+	if (cwd.startsWith('/')) {
+		const root = String(repoRoot || '').replace(/\/+$/, '');
+		if (!root) return null;
+		const rootRel = normalizePosix(root.replace(/^\/+/, ''));
+		const cwdRel = normalizePosix(cwd.replace(/^\/+/, ''));
+		if (cwdRel === rootRel) return '';
+		if (cwdRel && cwdRel.startsWith(rootRel + '/')) return cwdRel.slice(rootRel.length + 1);
+		return null; // shell is outside the repo; the file API cannot serve it
+	}
+	return null;
+}
 
 const self = new Vue({
 	props,
@@ -49,6 +131,9 @@ const self = new Vue({
 			enabled: false,
 			availabilityLoaded: false,
 			termConnecting: false,
+			// Absolute repo root reported by the server; used to turn absolute
+			// and ~-relative diagnostic paths into repo-relative API paths.
+			repoRoot: '',
 			// Real PTY terminal (xterm.js). Instances live on non-reactive
 			// instance props: this._xterm, this._fit, this._ws.
 		};
@@ -67,6 +152,7 @@ const self = new Vue({
 		try {
 			const { data } = await axios.get('api/terminal/info.json');
 			this.enabled = data?.enabled === true;
+			this.repoRoot = data?.cwd || '';
 		} catch {
 			this.enabled = false;
 		} finally {
@@ -125,6 +211,7 @@ const self = new Vue({
 			this._xterm = term;
 			this._fit = fit;
 			this._setupTermDecorations(term);
+			this._registerFileLinks(term);
 
 			// Report the viewport size so the PTY launches at the right dimensions
 			// (sets COLUMNS/LINES; ncurses apps like htop draw to that grid).
@@ -159,6 +246,10 @@ const self = new Vue({
 		},
 		destroyTerminal() {
 			this._clearTermDots();
+			if (this._linkDisp) { try { this._linkDisp.dispose(); } catch { /* noop */ } this._linkDisp = null; }
+			this._hideFileLinkTooltip();
+			this._linkCache = null;
+			this._dirCache = null;
 			if (this._ws) { try { this._ws.close(); } catch { /* noop */ } this._ws = null; }
 			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
 			this._fit = null;
@@ -183,6 +274,188 @@ const self = new Vue({
 		},
 		focusTerminalInput() {
 			if (this.enabled && this._xterm) this._xterm.focus();
+		},
+
+		/* ---- clickable file links (`path:line:col`) ---- */
+		_registerFileLinks(term) {
+			this._linkCache = new Map(); // repo path -> { exists, until } (10s TTL)
+			this._dirCache = new Map();  // repo path -> { dir, until } (10s TTL)
+			this._linkDisp = term.registerLinkProvider({
+				provideLinks: (lineNumber, callback) => {
+					this._provideFileLinks(lineNumber)
+						.then((links) => callback(links))
+						.catch(() => callback(undefined));
+				},
+			});
+		},
+
+		/* Shell cwd relative to the repo, read from the latest PS1 prompt. */
+		_currentTermCwd() {
+			const term = this._xterm;
+			if (!term) return null;
+			const promptY = this._findPromptY();
+			if (promptY < 0) return null;
+			const line = term.buffer.active.getLine(promptY);
+			return line ? cwdFromPromptText(line.translateToString(true), this.repoRoot) : null;
+		},
+
+		/* Map a UTF-16 index in the trimmed line to a 0-based terminal cell. */
+		_cellXForIndex(line, index, cols) {
+			let utf16 = 0;
+			const target = Math.max(0, Number(index) || 0);
+			for (let x = 0; x < cols; x++) {
+				const chars = line.getCell(x)?.getChars() || '';
+				if (utf16 + chars.length > target) return x;
+				utf16 += chars.length;
+			}
+			return Math.max(0, Math.min(cols - 1, target));
+		},
+
+		async _provideFileLinks(lineNumber) {
+			const term = this._xterm;
+			if (!term || term.buffer.active.type === 'alternate') return undefined;
+			const line = term.buffer.active.getLine(lineNumber - 1);
+			if (!line) return undefined;
+			const text = line.translateToString(true);
+			if (!text || (text.indexOf('/') < 0 && text.indexOf(':') < 0)) return undefined;
+
+			const cwdRel = this._currentTermCwd();
+			const found = [];
+			// Private copy: xterm probes several lines concurrently and this
+			// loop awaits path validation, so a shared /g regex would race.
+			const re = new RegExp(FILE_LINK_RE);
+			let m;
+			while ((m = re.exec(text))) {
+				const g = m.groups || {};
+				const raw = g.path;
+				const lead = g.lead || '';
+				const startIdx = m.index + lead.length;
+				const endIdx = m.index + m[0].length;
+				if (!raw || endIdx <= startIdx) continue;
+				// A bare word only counts when it looks like a path (has a
+				// separator) or carries a diagnostic `:line` suffix.
+				if (raw.indexOf('/') < 0 && g.line == null) continue;
+				const startX = this._cellXForIndex(line, startIdx, term.cols) + 1;
+				const endX = this._cellXForIndex(line, endIdx - 1, term.cols) + 1;
+				const candidates = terminalPathCandidates(raw, cwdRel, this.repoRoot);
+				if (!candidates.length) continue;
+				const target = await this._resolveTerminalPath(candidates);
+				// The panel may have been closed while the exists request ran.
+				if (this._xterm !== term) return undefined;
+				if (!target) continue;
+				const rel = target.path;
+				const isDir = target.dir;
+				const lineNo = Math.max(1, parseInt(g.line, 10) || 1);
+				const colNo = Math.max(1, parseInt(g.col, 10) || 1);
+				const linkText = text.slice(startIdx, endIdx);
+				found.push({
+					range: {
+						start: { x: startX, y: lineNumber },
+						end: { x: Math.max(startX, endX), y: lineNumber },
+					},
+					text: linkText,
+					decorations: { pointerCursor: true, underline: true },
+					activate: (event) => {
+						// Match VSCode: plain click keeps interacting with the
+						// terminal; Ctrl/Cmd+click acts on the link.
+						if (!event.ctrlKey && !event.metaKey) return;
+						try { event.preventDefault(); } catch { /* noop */ }
+						this._hideFileLinkTooltip();
+						if (isDir) emit('focus-folder', { path: rel });
+						else emit('open-file-at', { path: rel, line: lineNo, col: colNo });
+					},
+					hover: (event) => this._showFileLinkTooltip(event, isDir),
+					leave: () => this._hideFileLinkTooltip(),
+				});
+			}
+			return found.length ? found : undefined;
+		},
+
+		/* First candidate that exists, plus whether it is a folder. Results are
+		   cached briefly like VSCode's link resolver so hovering every output
+		   line doesn't spam the API. */
+		async _resolveTerminalPath(candidates) {
+			const cache = this._linkCache;
+			if (!cache) return null;
+			const now = Date.now();
+			const toCheck = [];
+			for (const p of candidates) {
+				const hit = cache.get(p);
+				if (!hit || hit.until <= now) toCheck.push(p);
+			}
+			if (toCheck.length) {
+				try {
+					const { data } = await axios.post('api/exists.json', { paths: toCheck });
+					for (const p of toCheck) {
+						cache.set(p, { exists: data?.exists?.[p] === true, until: now + 10000 });
+					}
+				} catch {
+					return null;
+				}
+			}
+			for (const p of candidates) {
+				if (cache.get(p)?.exists) return { path: p, dir: await this._isTerminalDir(p) };
+			}
+			return null;
+		},
+
+		/* `api/explorer.json` succeeds only for directories (readdir fails with
+		   ENOTDIR on files), so it doubles as a cheap file/folder probe. */
+		async _isTerminalDir(rel) {
+			const cache = this._dirCache;
+			if (!cache) return false;
+			const now = Date.now();
+			const hit = cache.get(rel);
+			if (hit && hit.until > now) return hit.dir;
+			let dir = false;
+			try {
+				const { data } = await axios.get('api/explorer.json', { params: { dir: rel } });
+				dir = !!(data && data.ok);
+			} catch {
+				dir = false;
+			}
+			cache.set(rel, { dir, until: now + 10000 });
+			return dir;
+		},
+
+		_showFileLinkTooltip(event, isDir = false) {
+			const term = this._xterm;
+			if (!term || !term.element) return;
+			const modifier = /Mac|iPhone|iPad/.test(navigator.platform) ? 'cmd' : 'ctrl';
+			const label = isDir
+				? `Focus folder in explorer (${modifier} + click)`
+				: `Open file in editor (${modifier} + click)`;
+			if (!this._linkTipEl) {
+				const el = document.createElement('div');
+				el.className = 'xterm-hover term-file-tip';
+				// Created imperatively → no SFC scope attribute; inline styles.
+				Object.assign(el.style, {
+					position: 'fixed', zIndex: '1000', pointerEvents: 'none',
+					padding: '4px 8px', borderRadius: '4px',
+					background: '#252526', border: '1px solid #454545',
+					color: '#cccccc', font: '12px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+					boxShadow: '0 2px 8px rgba(0,0,0,0.45)', whiteSpace: 'nowrap',
+				});
+				term.element.appendChild(el);
+				this._linkTipEl = el;
+			}
+			const el = this._linkTipEl;
+			el.textContent = label;
+			el.style.display = 'block';
+			const rect = el.getBoundingClientRect();
+			let left = (event.clientX || 0) + 14;
+			let top = (event.clientY || 0) - rect.height - 10;
+			if (left + rect.width > window.innerWidth - 8) left = (event.clientX || 0) - rect.width - 14;
+			if (top < 8) top = (event.clientY || 0) + 18;
+			el.style.left = `${Math.max(8, left)}px`;
+			el.style.top = `${Math.max(8, top)}px`;
+		},
+
+		_hideFileLinkTooltip() {
+			if (this._linkTipEl && this._linkTipEl.parentNode) {
+				this._linkTipEl.parentNode.removeChild(this._linkTipEl);
+			}
+			this._linkTipEl = null;
 		},
 
 		/* ---- Terminal command decorations (left-gutter blue dot / current circle) ----

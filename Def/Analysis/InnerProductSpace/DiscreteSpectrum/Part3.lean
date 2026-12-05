@@ -7,7 +7,7 @@ public import Theorem.Analysis.InnerProductSpace.DiscreteSpectrum.Part3
 open scoped BigOperators
 
 
-public section
+@[expose] public section
 
 /-
 Author: Muse Spark 1.3

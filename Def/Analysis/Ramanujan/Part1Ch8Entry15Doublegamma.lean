@@ -14,7 +14,7 @@ public import Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup
 public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Def.Analysis.SpecialFunctions.Gamma.Digamma
 public import Theorem.Complex.Digamma
-public import Theorem.Real.Digamma
+public import Lemma.Real.Digamma
 
 @[expose] public section
 

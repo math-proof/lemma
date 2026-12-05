@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Permute__Neg.eq.Append_AppendRotateDropTake
 public import Lemma.Nat.EqMin.of.Lt
 public import Theorem.Nat.LtAdd.of.Lt_Sub
-public import Theorem.List.ProdAppend.eq.MulProdS
+public import Lemma.List.ProdAppend.eq.MulProdS
 public import Lemma.Nat.MinAddS.eq.AddMin
 public import Lemma.Nat.Val.lt.Sub_1.of.Val.ne.Sub_1
 public import Lemma.Bool.UFn.of.Eq

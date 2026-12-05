@@ -2,6 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.IsReducedDrop.of.IsReduced
+public import Lemma.Real.EqSMul_E
 public import Theorem.Nat.EqBilinInversions
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced.SignChangeExchangeHyp
 public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.SimpleReflectionInversions
@@ -506,7 +507,7 @@ theorem bilinInversions_self_toggle_of_ne_zero
 -- imply
   s ∈ bilinInversions M (word ++ [s]) ↔ s ∉ bilinInversions M word :=
 -- proof
-  bilinInversions_append_toggle M word s hne
+  Real.EqSMul_E.append_toggle_aux (M := M) (word := word) (s := s) hne
 
 end DescentInversionBridge
 

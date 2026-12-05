@@ -97,7 +97,7 @@ public import Theorem.Fin.RothMvVanishesBelow.of.All_LeRothMvWeight
 public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
 public import Lemma.Polynomial.Eval_AlgebraMapMulLeadingCoeffRothIntPolynomialRothIntegralPolynomial.eq.Zero.of.IsAlgebraic
 public import Lemma.Polynomial.Eval.eq.MulMulProd_ChoosePowLeadingCoeffRothIntPolynomialSumPow_RothTermDegree.of.RothBox.IsAlgebraic
-public import Theorem.Polynomial.RothPolyL1X.eq.One
+public import Lemma.Polynomial.RothPolyL1X.eq.One
 public import Lemma.Fin.RothMvOfCoeff.ne.Zero.of.Ne_0
 public import Lemma.Fin.RothKronHasseJetRows.sub.RothKronHasseJetRows.of.Le
 public import Lemma.Fin.RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow

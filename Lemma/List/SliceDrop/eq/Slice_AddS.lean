@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.List.List.Basic
-public import Theorem.Nat.Sub_Add.eq.SubSub
+public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Theorem.Nat.EqSubAdd
 open Nat
 public section

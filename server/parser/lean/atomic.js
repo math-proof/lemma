@@ -449,7 +449,11 @@ export class LeanLineComment extends Lean {
     is_indented() {
         // A trailing `-- note` shares the previous argument's last line.
         const p = this.parent;
-        if (p instanceof L.LeanArgsNewLineSeparated || p instanceof L.LeanStatements) {
+        if (
+            p instanceof L.LeanArgsNewLineSeparated ||
+            p instanceof L.LeanStatements ||
+            p instanceof L.LeanDeclarationEquations
+        ) {
             const i = p.args?.indexOf(this) ?? -1;
             const prev = i > 0 ? p.args[i - 1] : null;
             if (prev && Lean.lastSourceLine(prev) === this.line) return false;

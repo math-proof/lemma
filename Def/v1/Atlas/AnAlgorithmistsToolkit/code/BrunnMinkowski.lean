@@ -25,7 +25,7 @@ public import Mathlib.Topology.MetricSpace.Thickening
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.MeasureTheory.Constructions.HaarToSphere
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.ConvexGeometry.Part2
-public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
 
 @[expose] public section
 

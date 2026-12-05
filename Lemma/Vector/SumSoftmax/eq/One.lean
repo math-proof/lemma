@@ -1,5 +1,4 @@
 import Lemma.Vector.SumDiv.eq.DivSum
-import Lemma.Rat.Div.eq.One.of.Gt_0
 import Lemma.Vector.GtSumExp_0
 open Vector Rat
 
@@ -19,5 +18,23 @@ private lemma main
   rw [Div.eq.One.of.Gt_0]
   apply GtSumExp_0
 
+@[path]
+private lemma Fun
+  [ExpPos α] [IsOrderedCancelAddMonoid α]
+  [NeZero n]
+-- given
+  (x : Fin n → α) :
+-- imply
+  x.softmax.sum = 1 := by
+-- proof
+  unfold Function.softmax
+  have h_pos : (∑ i : Fin n, Exp.exp x[i]) > 0 :=
+    Finset.sum_pos (fun i _ => ExpPos.exp_pos x[i]) Finset.univ_nonempty
+  rw [Function.sum, finsum_eq_sum_of_fintype]
+  simp only [div_eq_mul_inv]
+  rw [← Finset.sum_mul]
+  exact mul_inv_cancel₀ (ne_of_gt h_pos)
+
 
 -- created on 2025-10-07
+-- updated on 2026-12-05

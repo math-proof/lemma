@@ -1,4 +1,4 @@
-import Theorem.Int.Sub.eq.Add_Neg
+import Lemma.Int.Sub.eq.Add_Neg
 import Lemma.Int.EqNegNeg
 open Int
 

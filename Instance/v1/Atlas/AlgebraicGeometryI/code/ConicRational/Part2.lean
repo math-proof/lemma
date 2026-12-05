@@ -24,7 +24,7 @@ namespace ConicRational
 
 section General
 
-variable (R : Type*) [CommRing R]
+variable (k : Type*) [CommRing k]
 
 /-- The hyperbola coordinate ring is the localization of `k[X]` at `X`. -/
 instance hyperbolaIsLocalization :

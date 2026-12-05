@@ -14,7 +14,6 @@ namespace Lec23
 /--
 [rightDerived_vanishes_on_injectives](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem rightDerived_vanishes_on_injectives
   {C : Type u}
   [Category.{v} C]
@@ -39,7 +38,6 @@ namespace Lec23
 /--
 [rightDerived_effaceable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem rightDerived_effaceable
   {C : Type u}
   [Category.{v} C]
@@ -68,7 +66,6 @@ namespace Lec23
 /--
 [prop42_exactness_at_X1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem prop42_exactness_at_X1
   [Category C]
   [Abelian C]
@@ -90,7 +87,6 @@ namespace Lec23
 /--
 [prop42_exactness_at_X2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem prop42_exactness_at_X2
   [Category C]
   [Abelian C]
@@ -111,7 +107,6 @@ namespace Lec23
 /--
 [prop42_exactness_at_X3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem prop42_exactness_at_X3
   [Category C]
   [Abelian C]
@@ -133,7 +128,6 @@ namespace Lec23
 /--
 [injective_isAdjustedToFunctor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem injective_isAdjustedToFunctor
   {C : Type u}
   [Category.{v} C]
@@ -159,7 +153,6 @@ namespace Lec23
 /--
 [injRes_objects_adjusted](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec23DerivedFunctors.lean)
 -/
-@[path]
 public theorem injRes_objects_adjusted
   {C : Type u}
   [Category.{v} C]
@@ -175,7 +168,7 @@ public theorem injRes_objects_adjusted
 -- imply
   IsAdjustedToFunctor F (I.cocomplex.X n) :=
 -- proof
-  injective_isAdjustedToFunctor F (I.cocomplex.X n)
+  injective_isAdjustedToFunctor (F := F) (M := I.cocomplex.X n)
 
 end Lec23
 

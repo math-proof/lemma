@@ -1,10 +1,7 @@
 module
-
-public import Mathlib.Data.Nat.GCD.Basic
-public import Def.Data.Tensor.Defs.Part4
-public import Theorem.Data.List.Mul
-
+public import Def.Data.List.Mul
 @[expose] public section
+
 
 namespace Tensor
 

@@ -1,5 +1,5 @@
 import Lemma.Nat.EqSubAdd
-import Theorem.Nat.Sub_Add.eq.SubSub
+import Lemma.Nat.Sub_Add.eq.SubSub
 open Nat
 
 

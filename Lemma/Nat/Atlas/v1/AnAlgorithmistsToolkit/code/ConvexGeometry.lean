@@ -1,18 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.ConvexGeometry.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.ConvexGeometry.Part2
 open Set ConvexGeometry
 open scoped Pointwise
 open MeasureTheory
 
 
-namespace ConvexGeometry
-
 /--
 [IsConvexBody.convex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/ConvexGeometry.lean)
 -/
 @[path]
-lemma IsConvexBody.convex
+private lemma main
   [TopologicalSpace E]
   [AddCommGroup E]
   [Module ℝ E]
@@ -24,15 +22,11 @@ lemma IsConvexBody.convex
 -- proof
   h.1
 
-end ConvexGeometry
-
-namespace ConvexGeometry
-
 /--
 [IsConvexBody.isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/ConvexGeometry.lean)
 -/
 @[path]
-lemma IsConvexBody.isCompact
+private lemma is_compact_aux
   [TopologicalSpace E]
   [AddCommGroup E]
   [Module ℝ E]
@@ -44,15 +38,11 @@ lemma IsConvexBody.isCompact
 -- proof
   h.2.1
 
-end ConvexGeometry
-
-namespace ConvexGeometry
-
 /--
 [IsConvexBody.interior_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/ConvexGeometry.lean)
 -/
 @[path]
-lemma IsConvexBody.interior_nonempty
+private lemma interior_nonempty_aux
   [TopologicalSpace E]
   [AddCommGroup E]
   [Module ℝ E]
@@ -64,15 +54,11 @@ lemma IsConvexBody.interior_nonempty
 -- proof
   h.2.2
 
-end ConvexGeometry
-
-namespace ConvexGeometry
-
 /--
 [separating_hyperplane](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/ConvexGeometry.lean)
 -/
 @[path]
-lemma separating_hyperplane
+private lemma separating_hyperplane_aux
   [TopologicalSpace E]
   [AddCommGroup E]
   [Module ℝ E]
@@ -88,12 +74,10 @@ lemma separating_hyperplane
 -- imply
   ∃ (f : E →L[ℝ] ℝ) (u : ℝ), (∀ a ∈ K, f a < u) ∧ u < f p := by
 -- proof
-  have hclosed : IsClosed K := hK.isCompact.isClosed
-  have hconvex : Convex ℝ K := hK.convex
-  obtain ⟨f, u, hlt, hgt⟩ := geometric_hahn_banach_closed_point hconvex hclosed hp
+  have hclosed : IsClosed K := hK.2.1.isClosed
+  obtain ⟨f, u, hlt, hgt⟩ := geometric_hahn_banach_closed_point hK.1 hclosed hp
   exact ⟨f, u, hlt, hgt⟩
-
-end ConvexGeometry
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

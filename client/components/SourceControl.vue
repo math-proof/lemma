@@ -220,15 +220,12 @@ import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
 const props = defineProps({
-  stagedOpen: Boolean,
-  changesOpen: Boolean,
   commitMessage: String,
 });
 const emit = defineEmits([
   'select', 'open', 'stage', 'unstage', 'stage-all', 'unstage-all',
   'discard', 'discard-all', 'commit', 'refresh',
-  'staged-open', 'changes-open', 'commit-message',
-  'after-mutation', 'notice',
+  'commit-message', 'after-mutation', 'notice',
 ]);
 
 const self = new Vue({
@@ -246,6 +243,11 @@ const self = new Vue({
       viewAsTree: false,
       // A "Sync Changes" push is in flight (button dims/spins).
       syncing: false,
+      // Expand/collapse state of the Staged Changes and Changes groups.
+      // Persisted under the legacy top-level `stagedOpen`/`changesOpen`
+      // settings keys by vscode.vue.
+      stagedOpen: true,
+      changesOpen: true,
     };
   },
 
@@ -528,8 +530,8 @@ const self = new Vue({
 
     /* ---- user actions (delegated to the parent via events) ---- */
     toggleViewAsTree() { this.viewAsTree = !this.viewAsTree; },
-    toggleStagedOpen() { emit('staged-open', !this.stagedOpen); },
-    toggleChangesOpen() { emit('changes-open', !this.changesOpen); },
+    toggleStagedOpen() { this.stagedOpen = !this.stagedOpen; },
+    toggleChangesOpen() { this.changesOpen = !this.changesOpen; },
     onCommitInput(e) { emit('commit-message', e.target.value); },
     selectFile(f, staged) { emit('select', f, staged); },
     openFileForEdit(f) { emit('open', f); },
@@ -593,7 +595,7 @@ const self = new Vue({
 });
 
 const {
-  status, syncing, sidebarWidth, viewAsTree, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
+  status, syncing, sidebarWidth, viewAsTree, stagedOpen, changesOpen, menuOpen, contextMenu, treeOpen, totalChanges, hasChanges, commitPlaceholder, commitTooltip, syncTooltip,
   stagedTreeRows, changesTreeRows,
   statusGlyph, statusClass, statusTitle, absolutePath, folderStatusClass, folderTitle,
   baseName, dirName, isSelected,

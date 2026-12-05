@@ -1049,6 +1049,9 @@ export class Lean extends IndentedNode {
                     case 'nonrec':
                     case 'partial':
                     case 'unsafe':
+                    // `public meta import …` / `public meta section`: `meta` is a
+                    // module-system modifier, not the declaration class.
+                    case 'meta':
                         token += ` ${tokens[self.start_idx]}`;
                         self.start_idx++;
                         while (tokens[++self.start_idx] === ' ');

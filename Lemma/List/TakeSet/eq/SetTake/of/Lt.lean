@@ -9,7 +9,7 @@ public import Lemma.List.TakeDrop.eq.DropTake
 public import Lemma.List.TakeTake.eq.Take.of.Ge
 public import Lemma.Nat.EqAdd_Sub.of.Ge
 public import Lemma.Nat.EqMin.of.Le
-public import Theorem.Nat.Sub_Add.eq.SubSub
+public import Lemma.Nat.Sub_Add.eq.SubSub
 open List Nat
 public section
 

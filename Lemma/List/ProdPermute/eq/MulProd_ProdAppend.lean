@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Permute.eq.Append_AppendRotateTakeDrop
-public import Theorem.List.ProdAppend.eq.MulProdS
+public import Lemma.List.ProdAppend.eq.MulProdS
 open List
 public section
 

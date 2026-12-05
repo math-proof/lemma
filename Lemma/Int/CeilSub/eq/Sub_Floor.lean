@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Int.CeilAdd.eq.Add_Ceil
 public import Lemma.Int.CeilNeg.eq.NegFloor
-public import Theorem.Int.Sub.eq.Add_Neg
+public import Lemma.Int.Sub.eq.Add_Neg
 open Int
 public section
 

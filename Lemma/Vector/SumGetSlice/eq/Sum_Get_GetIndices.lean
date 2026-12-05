@@ -16,6 +16,20 @@ private lemma main
   rw [GetSlice.eq.MapRange]
   rw [SumMapRange.eq.Sum_UFn]
 
+@[path]
+private lemma Fun
+  [AddCommMonoid α]
+  {N : ℕ}
+-- given
+  (v : Fin N → α)
+  (s : Slice) :
+-- imply
+  (v.getSliceFin s).sum = ∑ i : Fin (s.length N), v[(s.indices N)[i]] := by
+-- proof
+  rw [GetSlice.eq.MapRange.fun]
+  rw [SumMapRange.eq.Sum_UFn.fun]
+  rfl
+
 
 -- created on 2023-05-30
--- updated on 2026-08-07
+-- updated on 2026-12-05

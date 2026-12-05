@@ -36,7 +36,7 @@ public import Mathlib.Topology.Basic
 public import Def.Analysis.Ramanujan.Part1Ch8Entry9Qgamma
 public import Theorem.Complex.Part1Ch8Entry9Qgamma
 public import Theorem.Complex.Digamma
-public import Theorem.Real.Digamma
+public import Lemma.Real.Digamma
 public import Def.Analysis.SpecialFunctions.Gamma.Digamma
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Analytic.IsolatedZeros

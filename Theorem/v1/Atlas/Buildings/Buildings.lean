@@ -126,7 +126,7 @@ public import Theorem.Nat.ParitySign.eq.PowNeg1Length
 public import Theorem.List.WordSigma.eq.AddMulS_WordSigma_E.of.All_Eq_0.Ne
 public import Theorem.Nat.StrongExchangeForBruhat
 public import Lemma.List.IsReduced_Drop.of.IsReduced
-public import Theorem.Real.IsRoot_Sigma
+public import Lemma.Real.IsRoot_Sigma
 public import Theorem.Real.IsPositiveNeg.is.IsNegative
 public import Lemma.Fin.TypeA.eq.Eq
 public import Theorem.Real.BilinForm.eq.NegBilinForm
@@ -243,7 +243,7 @@ public import Theorem.Nat.Injective.of.All_NeMul_1.All_EqMul_1
 public import Theorem.List.WordSigma.of.WordProd
 public import Theorem.Real.Pi_AlternatingWordAdd_Mul_2.eq.Pi_AlternatingWord
 public import Lemma.List.IsChain_NeAlternatingWord.of.Ne
-public import Theorem.Real.EqSMul_E
+public import Lemma.Real.EqSMul_E
 public import Theorem.List.Eq_2.eq.Zero.of.All_Eq_Add_2.GeLength_2
 public import Theorem.Nat.EqOrEq.of.In_AlternatingWord
 public import Theorem.Real.EqSigma.of.Ne

@@ -8,8 +8,6 @@
       <SourceControl
         v-show="currentActivity === 'scm'"
         :ref="$refs.SourceControl"
-        :staged-open="stagedOpen"
-        :changes-open="changesOpen"
         :commit-message="commitMessage"
         @select="selectFile"
         @open="openFileForEdit"
@@ -23,8 +21,6 @@
         @refresh="loadStatus"
         @after-mutation="afterMutation"
         @notice="showNotice"
-        @staged-open="stagedOpen = $event"
-        @changes-open="changesOpen = $event"
         @commit-message="commitMessage = $event"
       />
 
@@ -32,6 +28,7 @@
       <!-- Explorer sidebar (VSCode file tree) -->
       <Explorer
         v-if="currentActivity === 'explorer'"
+        :ref="$refs.Explorer"
         :status="currentStatus"
         :editor-tabs="editorTabs"
         :missing-paths="missingPaths"
@@ -151,7 +148,9 @@
           :height="panelHeight"
           :maximized="panelMaximized"
           @close="togglePanel()"
-          @toggle-maximize="togglePanelMaximized()" />
+          @toggle-maximize="togglePanelMaximized()"
+          @open-file-at="openTerminalFileAt"
+          @focus-folder="focusTerminalFolder" />
       </main>
     </div>
 
@@ -225,14 +224,43 @@ import {
 import { isDiffDirty, serializeDiffDraft, applyBlockRevert, deleteDiffRows } from "../js/diffDraft.js";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
+/* First change whose path sorts after `path` (status lists are path-sorted),
+   wrapping to the last entry. Used when the neighbour we expected is already
+   gone from the fresh status (e.g. it was staged elsewhere meanwhile): pick the
+   row that now follows that position instead of jumping to the first file. */
+function nextChangeByPathOrder(files, path) {
+	const list = (Array.isArray(files) ? files : []).filter((f) => f && f.path);
+	if (!list.length) return null;
+	return list.find((f) => f.path > path) || list[list.length - 1] || null;
+}
+
 /* Fallback used before SourceControl (which owns `status`) has mounted. */
 const EMPTY_STATUS = { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 };
+
+/* Rebuild the old side of a single-file unified diff. Parsed from the raw diff
+   because the server's row parser treats any line starting with `--- ` as a
+   file header — but a deleted Lean comment line (`-- foo` → `--- foo`) starts
+   the same way and would be silently dropped. */
+function oldTextFromUnifiedDiff(raw) {
+	const out = [];
+	let inHeader = false;
+	for (const line of String(raw || '').split('\n')) {
+		if (line.startsWith('diff --git ')) { inHeader = true; continue; }
+		if (line.startsWith('@@')) { inHeader = false; continue; }
+		if (inHeader) continue; // diff/index/---/+++/mode headers
+		if (line.startsWith('\\')) continue; // "\ No newline at end of file"
+		if (line.startsWith('+')) continue;
+		if (line.startsWith('-') || line.startsWith(' ')) out.push(line.slice(1));
+	}
+	return out.length ? out.join('\n') + '\n' : '';
+}
 
 const self = new Vue({
 	$refs: {
 		GitDiffEditor: null,
 		ActivityBar: null,
 		SourceControl: null,
+		Explorer: null,
 	},
 
 	data() {
@@ -243,8 +271,6 @@ const self = new Vue({
 			selected: null,     // { path, staged }
 			diff: null,
 			diffLoading: false,
-			stagedOpen: true,
-			changesOpen: true,
 			openEditorsOpen: false, // Explorer "Open Editors" section (VSCode defaults collapsed)
 			commitMessage: '',
 			// Ctrl+P quick open (state/logic live in QuickOpen.vue)
@@ -456,8 +482,8 @@ const self = new Vue({
 				viewAsTree: this.SourceControl?.viewAsTree ?? false,
 				showWhitespace: this.showWhitespace,
 				foldsCollapsed: this.foldsCollapsed,
-				stagedOpen: this.stagedOpen,
-				changesOpen: this.changesOpen,
+				stagedOpen: this.SourceControl?.stagedOpen ?? true,
+				changesOpen: this.SourceControl?.changesOpen ?? true,
 				openEditorsOpen: this.openEditorsOpen,
 				leftPanePct: this.leftPanePct,
 				searchHistory: this.searchHistory,
@@ -522,15 +548,21 @@ const self = new Vue({
 				(!sel.staged && data.changes.some((f) => f.path === sel.path))
 			);
 			// A file picked from the breadcrumb may have no pending changes; keep it.
+			// Exception: the user just staged that very file — notably a deletion,
+			// which opens in a pinned plain editor — so advance to the next change.
 			// On first load (no selection yet) stay on the empty welcome page —
 			// don't auto-open a comparative view.
-			if (sel && !stillThere && sel.path !== this.pinnedPath) {
+			const justStaged = !!(this._pendingStageNav && sel && this._pendingStageNav.from === sel.path);
+			if (sel && !stillThere && (justStaged || sel.path !== this.pinnedPath)) {
 				const preferred = preferredPath
 					? data.changes.find((f) => f.path === preferredPath)
 					: null;
-				const nearest = preferred ? null : nextChangeFile(data.changes, sel.path);
+				// If the expected successor is no longer in the list, keep the
+				// position: take the change that now sorts right after it.
+				const anchor = preferredPath || sel.path;
+				const nearest = preferred ? null : nextChangeByPathOrder(data.changes, anchor);
 				this._pendingStageNav = null;
-				const first = preferred || nearest || data.changes[0] || data.staged[0];
+				const first = preferred || nearest || data.staged[0];
 				if (first) { this.selectFile(first, !!first.staged); }
 				else {
 					// The diff preview no longer exists. Drop that stale preview
@@ -569,29 +601,42 @@ const self = new Vue({
 				this.plainText = '';
 				this.plainOriginal = '';
 				try {
-					const { data } = await axios.get('api/git/file.json', { params: { path: this.selected.path } });
-					if (data && data.ok) {
-						if (this.missingPaths[this.selected.path]) {
-							const m = { ...this.missingPaths };
-							delete m[this.selected.path];
-							this.missingPaths = m;
+					let text = null;
+					if (this.selectedDeleted) {
+						// VSCode shows a normal editor for a deletion (no diff). The
+						// pre-deletion text is the old side of the deletion diff.
+						const { data } = await axios.get('api/git/diff.json', {
+							params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
+						});
+						text = oldTextFromUnifiedDiff(data && data.raw);
+					} else {
+						const { data } = await axios.get('api/git/file.json', { params: { path: this.selected.path } });
+						if (data && data.ok) {
+							if (this.missingPaths[this.selected.path]) {
+								const m = { ...this.missingPaths };
+								delete m[this.selected.path];
+								this.missingPaths = m;
+							}
+							text = data.content;
 						}
-						this.plainText = data.content;
-						this.plainOriginal = data.content;
-						// Restore the saved caret position once the editor has the text.
-						if (this._pendingDiffCursor) {
-							const { line, col } = this._pendingDiffCursor;
-							this._pendingDiffCursor = null;
-							this._pendingCursorOffset = null;
-							const off = this.offsetAtLineCol(this.plainText, line, col);
-							this.cursorLine = Math.max(1, Number(line) || 1);
-							this.cursorCol = Math.max(1, Number(col) || 1);
-							this.requestPlainCaret(off);
-						} else if (this._pendingCursorOffset != null) {
-							const off = this._pendingCursorOffset;
-							this._pendingCursorOffset = null;
-							this.requestPlainCaret(off);
-						}
+					}
+					if (text != null) {
+						this.plainText = text;
+						this.plainOriginal = text;
+					}
+					// Restore the saved caret position once the editor has the text.
+					if (this._pendingDiffCursor) {
+						const { line, col } = this._pendingDiffCursor;
+						this._pendingDiffCursor = null;
+						this._pendingCursorOffset = null;
+						const off = this.offsetAtLineCol(this.plainText, line, col);
+						this.cursorLine = Math.max(1, Number(line) || 1);
+						this.cursorCol = Math.max(1, Number(col) || 1);
+						this.requestPlainCaret(off);
+					} else if (this._pendingCursorOffset != null) {
+						const off = this._pendingCursorOffset;
+						this._pendingCursorOffset = null;
+						this.requestPlainCaret(off);
 					}
 				} catch (e) {
 					this.plainText = '';
@@ -625,6 +670,9 @@ const self = new Vue({
 			// Untracked files have no baseline to compare against — open them as
 			// a normal editable file instead of a diff.
 			if (f.untracked) { this.openFileForEdit(f); return; }
+			// VSCode opens a deletion in a normal editor showing the last committed
+			// content — there is no diff editor for a file that no longer exists.
+			if (staged ? f.x === 'D' : f.y === 'D') { this.openDeletedFile(f, staged); return; }
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.stashUntitled();
 			this.restorePanelForEditor();
@@ -645,6 +693,8 @@ const self = new Vue({
 		/* SCM "Open File": open the file itself in a plain editor (not a diff). */
 		openFileForEdit(f) {
 			if (!f) return;
+			// A deletion has nothing to diff against; show its last committed text.
+			if (f.x === 'D' || f.y === 'D') { this.openDeletedFile(f, !!f.staged); return; }
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.restorePanelForEditor();
 			// If this is the file currently focused in the working-tree diff,
@@ -657,9 +707,44 @@ const self = new Vue({
 				: null;
 			this.openPlainTab(f.path, 0, fromDiff);
 		},
-		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
-		openPlainTab(path, cursorOffset = 0, diffCursor = null) {
+		/* Open a terminal diagnostic link (`path:line:col`) in the plain editor. */
+		openTerminalFileAt({ path, line, col } = {}) {
 			if (!path) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.restorePanelForEditor();
+			// `diffCursor` is the existing line/col request consumed by loadDiff()
+			// once the file text arrives; offsetAtLineCol clamps to line length.
+			this.openPlainTab(path, 0, { line: line || 1, col: col || 1 });
+		},
+		/* Terminal link to a folder: focus it in the Explorer sidebar. */
+		focusTerminalFolder({ path } = {}) {
+			if (!path) return;
+			this.setActivity('explorer');
+			// Explorer is v-if, so the ref appears after the flush that mounts it.
+			this.$nextTick(() => this.$refs?.Explorer?.value?.revealPath?.(path));
+		},
+		/* Deleted file: plain editor with the last committed content. The text is
+		   rebuilt in loadDiff() from the deletion diff (no worktree file to read). */
+		openDeletedFile(f, staged) {
+			if (!f) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.stashUntitled();
+			this.restorePanelForEditor();
+			this.searchEditorActiveId = null;
+			this.diff = null;
+			this.edits = {};
+			this.previewTab = null; // no diff preview for a deletion
+			if (!this.plainTabs.some((t) => t.path === f.path)) this.plainTabs.push({ path: f.path });
+			this.pinnedPath = f.path;
+			this.cursorOffset = 0;
+			this._pendingCursorOffset = 0;
+			this._pendingDiffCursor = null;
+			this.selected = { path: f.path, staged: !!staged, plain: true };
+			this.trimOpenEditors();
+			return this.loadDiff();
+		},
+		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
+		openPlainTab(path, cursorOffset = 0, diffCursor = null) {			if (!path) return;
 			this.stashUntitled();
 			// Any file editor wins over the search editor that may be showing.
 			this.searchEditorActiveId = null;
@@ -916,6 +1001,11 @@ const self = new Vue({
 					if (k === 'viewAsTree') {
 						// SourceControl owns the SCM flat/tree preference.
 						if (s.viewAsTree !== undefined && this.$mounted?.SourceControl) this.SourceControl.viewAsTree = !!s.viewAsTree;
+						continue;
+					}
+					if (k === 'stagedOpen' || k === 'changesOpen') {
+						// SourceControl owns the two SCM group collapse states.
+						if (s[k] !== undefined && this.$mounted?.SourceControl) this.SourceControl[k] = !!s[k];
 						continue;
 					}
 					if (s[k] !== undefined) this[k] = s[k];
@@ -1942,12 +2032,12 @@ const self = new Vue({
 });
 
 const {
-	currentStatus, selected, diff, diffLoading, stagedOpen, changesOpen, openEditorsOpen,
+	currentStatus, selected, diff, diffLoading, openEditorsOpen,
 	commitMessage, notice, expandedFolds, edits, saving,
 	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
-	loadStatus, selectFile, setView, openFileForEdit,
+	loadStatus, selectFile, setView, openFileForEdit, openTerminalFileAt, focusTerminalFolder,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
 	doCommit, toggleFold,
 	onRightInput, saveFile, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,

@@ -10,7 +10,7 @@ public import Lemma.Submodule.Eq_Top.of.Eq_Bot.AddFinrankS.eq.Finrank
 public import Theorem.Matrix.In_SpectrumF.is.IsRootCharpoly
 public import Theorem.Nat.Any_Eq_AddSquareS.is.All_Even_PadicValNat
 public import Theorem.Rat.IsCyclicG
-public import Theorem.Fin.Nonempty_OrthonormalBasis_Fin_FinrankVV
+public import Lemma.Fin.Nonempty_OrthonormalBasis_Fin_FinrankVV
 public import Theorem.Nat.CardG.eq.MulIndexCard
 public import Theorem.Matrix.Rank
 public import Theorem.Int.IsNoetherianRing.is.All_IsNoetherian

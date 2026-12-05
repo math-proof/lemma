@@ -131,7 +131,7 @@ public theorem sum_over_fareySet
   ∑ ξ ∈ fareySet M, g ξ = ∑ p ∈ primesInRange M, ∑ α ∈ Finset.Icc 1 (p - 1), g ((↑α : ℝ) / (↑p : ℝ)) := by
 -- proof
   unfold fareySet
-  rw [Finset.sum_biUnion (fareySet_pairwiseDisjoint M)]
+  rw [Finset.sum_biUnion (fareySet_pairwiseDisjoint (M := M))]
   congr 1; ext p
   apply Finset.sum_image
   intro α₁ hα₁ α₂ _ heq

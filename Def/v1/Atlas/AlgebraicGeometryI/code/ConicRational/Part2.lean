@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.ConicRational
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ConicRational.lean -/
 /-
@@ -24,7 +24,7 @@ namespace ConicRational
 
 section General
 
-variable (R : Type*) [CommRing R]
+variable (k : Type*) [CommRing k]
 
 /-- The hyperbola defining polynomial `X·Y - 1` as a polynomial in `Y` over `k[X]`. -/
 noncomputable def hyperbolaPoly : Polynomial (Polynomial k) :=

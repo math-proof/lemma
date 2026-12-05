@@ -1,6 +1,6 @@
 import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Nat.MulMul
-import Theorem.List.ProdAppend.eq.MulProdS
+import Lemma.List.ProdAppend.eq.MulProdS
 import Lemma.List.EqAppendTake__Drop
 open List Nat
 

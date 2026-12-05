@@ -14,7 +14,6 @@ namespace PolynomialHamSandwich
 /--
 [signedVol_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/PolynomialHamSandwich.lean)
 -/
-@[path]
 public theorem signedVol_neg
   {d : ℕ}
   {P : MvPolynomial (Fin d) ℝ}
@@ -31,7 +30,6 @@ namespace PolynomialHamSandwich
 /--
 [bisects_of_signedVol_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/PolynomialHamSandwich.lean)
 -/
-@[path]
 public theorem bisects_of_signedVol_zero
   {d : ℕ}
   {P : MvPolynomial (Fin d) ℝ}
@@ -58,7 +56,6 @@ namespace PolynomialHamSandwich
 /--
 [combo_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/PolynomialHamSandwich.lean)
 -/
-@[path]
 public theorem combo_ne_zero
   {d m : ℕ}
   {basis : Fin m → MvPolynomial (Fin d) ℝ}
@@ -81,7 +78,6 @@ namespace PolynomialHamSandwich
 /--
 [combo_totalDegree_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/PolynomialHamSandwich.lean)
 -/
-@[path]
 public theorem combo_totalDegree_le
   {d D m : ℕ}
   {basis : Fin m → MvPolynomial (Fin d) ℝ}
@@ -101,7 +97,6 @@ namespace PolynomialHamSandwich
 /--
 [sphere_vec_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/PolynomialHamSandwich.lean)
 -/
-@[path]
 public theorem sphere_vec_ne_zero
   {n : ℕ}
   {x : ↥(BorsukUlam.Sphere n)} :

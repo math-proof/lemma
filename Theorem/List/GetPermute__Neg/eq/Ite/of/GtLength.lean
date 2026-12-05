@@ -1,7 +1,7 @@
 module
 
 public import Theorem.Data.List.List.Part2
-public import Theorem.List.Permute.eq.Ite
+public import Lemma.List.Permute.eq.Ite
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Lemma.Nat.EqMin.of.Lt
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength

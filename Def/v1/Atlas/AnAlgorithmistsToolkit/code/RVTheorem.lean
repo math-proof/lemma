@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.ConvexGeometry.Part2
-public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.ConvexGeometry
 public import Mathlib.Analysis.Matrix.Normed
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.LinearAlgebra.Matrix.Trace

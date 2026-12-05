@@ -1,7 +1,7 @@
 module
 public import Def.Analysis.SpecialFunctions.Gamma.Digamma
 public import Theorem.Complex.Digamma
-public import Theorem.Real.Digamma
+public import Lemma.Real.Digamma
 
 
 public section

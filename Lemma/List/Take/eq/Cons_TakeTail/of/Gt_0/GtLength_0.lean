@@ -1,4 +1,5 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 @[path]
@@ -12,12 +13,12 @@ private lemma main
   s.take i = s[0] :: s.tail.take (i - 1) := by
 -- proof
   match s with
-  | [] =>
-    contradiction
+  | [] => exact False.elim (Nat.lt_irrefl 0 h)
   | s₀ :: s =>
-    cases i <;>
-      grind
+    cases i with
+    | zero => exact False.elim (Nat.lt_irrefl 0 h_i)
+    | succ i => grind
 
 
 -- created on 2025-07-05
--- updated on 2026-10-26
+-- updated on 2026-12-05

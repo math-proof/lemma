@@ -43,7 +43,7 @@ public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Def.Analysis.SpecialFunctions.Gamma.Digamma
 public import Theorem.Complex.Digamma
-public import Theorem.Real.Digamma
+public import Lemma.Real.Digamma
 
 @[expose] public section
 

@@ -149,7 +149,8 @@ const self = new Vue({
   },
 
   mounted() {
-    this.loadExplorerDir('').then(() => this.revealSelected());
+    this._rootLoad = this.loadExplorerDir('');
+    this._rootLoad.then(() => this.revealSelected());
   },
 
   watch: {
@@ -181,16 +182,45 @@ const self = new Vue({
       }
       if (seq !== this._revealSeq) return; // a newer selection superseded this one
       await this.$nextTick();
+      this._scrollActiveRow();
+    },
+    /* Scroll the focused row into view. The tree is a nested flex/overflow
+       region, so scroll its container directly (scrollIntoView could move the
+       page instead). */
+    _scrollActiveRow() {
       const row = this.$el?.querySelector('.ex-tree .ex-row.active');
       const tree = this.$el?.querySelector('.ex-tree');
-      if (row && tree) {
-        // Scroll the tree container itself (scrollIntoView can move the page
-        // and does not reliably scroll this nested flex/overflow region).
-        const rr = row.getBoundingClientRect();
-        const tr = tree.getBoundingClientRect();
-        if (rr.top < tr.top) tree.scrollTop -= (tr.top - rr.top);
-        else if (rr.bottom > tr.bottom) tree.scrollTop += (rr.bottom - tr.bottom);
+      if (!row || !tree) return;
+      const rr = row.getBoundingClientRect();
+      const tr = tree.getBoundingClientRect();
+      if (rr.top < tr.top) tree.scrollTop -= (tr.top - rr.top);
+      else if (rr.bottom > tr.bottom) tree.scrollTop += (rr.bottom - tr.bottom);
+    },
+    /* Reveal an arbitrary repo path (terminal folder links): expand its
+       ancestors and the folder itself, lazily loading each listing, then
+       focus and scroll it — VSCode's "Focus folder in explorer". */
+    async revealPath(path) {
+      const clean = String(path || '').replace(/^\/+|\/+$/g, '');
+      if (!clean) return;
+      // The initial root load ends with revealSelected(), which would overwrite
+      // the folder focus; wait for it so our focus is applied last.
+      if (this._rootLoad) await this._rootLoad;
+      this.explorerRootOpen = true;
+      this.explorerFocusPath = clean;
+      const seq = (this._revealSeq || 0) + 1;
+      this._revealSeq = seq;
+      const parts = clean.split('/');
+      let dir = '';
+      for (let i = 0; i < parts.length; i++) {
+        dir = dir ? `${dir}/${parts[i]}` : parts[i];
+        if (!this.explorerOpen[dir]) {
+          this.explorerOpen = { ...this.explorerOpen, [dir]: true };
+        }
+        if (!this.explorerData[dir]) await this.loadExplorerDir(dir);
       }
+      if (seq !== this._revealSeq) return;
+      await this.$nextTick();
+      this._scrollActiveRow();
     },
     /* ---- lazily loaded tree ---- */
     focusExplorerRow(path) {
@@ -335,7 +365,7 @@ const {
   explorerRootName, explorerRootOpen, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft, explorerFocusPath,
   explorerRows, sidebarWidth, selected,
-  focusExplorerRow, onTreeKeydown, deleteFocusedRow,
+  focusExplorerRow, onTreeKeydown, deleteFocusedRow, revealPath,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
   activateTab, closeTab, newUntitled, saveAll, closeAll,

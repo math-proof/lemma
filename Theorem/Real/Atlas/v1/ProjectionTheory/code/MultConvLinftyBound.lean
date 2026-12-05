@@ -59,7 +59,7 @@ theorem norm_highFreq_mulConvUnits_le
 -- imply
   ‖highFreqUnits q (mulConvUnits q f g) a‖ ≤ l2NormUnits q (highFreqUnits q f) * l2NormUnits q (highFreqUnits q g) := by
 -- proof
-  have h4 := highFreq_mulConvUnits q f g
+  have h4 := Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv.high_freq_mul_conv_units_aux (q := q) (f := f) (g := g)
   rw [show highFreqUnits q (mulConvUnits q f g) a =
     mulConvUnits q (highFreqUnits q f) (highFreqUnits q g) a from
     congr_fun h4 a]

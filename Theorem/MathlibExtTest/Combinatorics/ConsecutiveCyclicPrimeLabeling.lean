@@ -2,7 +2,7 @@
 module
 
 public import Instance.Combinatorics.ConsecutiveCyclicPrimeLabeling.Part2
-public import Theorem.Finset.ConsecutiveCyclicPrimeLabeling
+public import Lemma.Finset.ConsecutiveCyclicPrimeLabeling
 
 public section
 
@@ -22,11 +22,13 @@ example : cyclicLabel 4 7 ⟨7, by decide⟩ = 7 := by decide
 
 example :
     1 ≤ cyclicLabel 4 7 ⟨0, by decide⟩ ∧ cyclicLabel 4 7 ⟨0, by decide⟩ ≤ 2 * 4 :=
-  cyclicLabel_mem_range 4 7 (by decide) _
+  Finset.ConsecutiveCyclicPrimeLabeling.mem_range_aux (n := 4) (offset := 7)
+    (i := ⟨0, by decide⟩) (by decide)
 
 example :
     1 ≤ cyclicLabel 4 7 ⟨7, by decide⟩ ∧ cyclicLabel 4 7 ⟨7, by decide⟩ ≤ 2 * 4 :=
-  cyclicLabel_mem_range 4 7 (by decide) _
+  Finset.ConsecutiveCyclicPrimeLabeling.mem_range_aux (n := 4) (offset := 7)
+    (i := ⟨7, by decide⟩) (by decide)
 
 -- `P_1 x P_2` admits a consecutive cyclic prime labeling.
 example : IsConsecutiveCyclicPrimeLabeling 1 0 := by decide

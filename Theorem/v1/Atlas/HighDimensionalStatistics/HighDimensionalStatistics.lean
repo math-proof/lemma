@@ -33,7 +33,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.L
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_8
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_4
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_5
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_5
 public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Problem_1_7
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_14
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_16

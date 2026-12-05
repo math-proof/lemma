@@ -1,13 +1,6 @@
 module
-
-public import Def.Lean.Meta.Expr
-public import Def.Lean.Expr.Singleton
 public import Structure.Lean.Expr.Part2
-
 @[expose] public section
-open Lean.Meta
-open Lean (Name Json Level BinderInfo getMCtx)
-set_option linter.unusedVariables false
 
 
 def UnaryPrefix.func : UnaryPrefix → Func
@@ -35,10 +28,3 @@ def UnaryPrefix.func : UnaryPrefix → Func
     | `Root.quartic => ⟨72, "∜", "\\sqrt[4]"⟩
     | `OfNat.ofNat => ⟨107, "cast", ""⟩  -- Lean_cast
     | _ => ⟨76, name.toString, name.toString⟩  -- UnaryPrefix resulted from Lean.Expr.proj
-
-
-def UnaryPrefix.isProp : UnaryPrefix → Bool
-  | ⟨`Not⟩ => true
-  | _ => false
-
-

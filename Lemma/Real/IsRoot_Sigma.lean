@@ -1,17 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.CoxeterGroup.RootSystem
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.GeometricRepresentation.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.CoxeterGroup.RootSystem
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.GeometricRepresentation.Part2
 open Finset BigOperators CoxeterGroup
 
-
-namespace CoxeterGroup
 
 /--
 [sigma_maps_roots](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/RootSystem.lean)
 -/
 @[path]
-private lemma sigma_maps_roots
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -25,32 +24,24 @@ private lemma sigma_maps_roots
   obtain ⟨word, t, rfl⟩ := hα
   exact ⟨s :: word, t, rfl⟩
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [neg_e_isNegative](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/RootSystem.lean)
 -/
 @[path]
-private lemma neg_e_isNegative
+private lemma neg_e_is_negative_aux
   [DecidableEq B]
   [Fintype B]
   {s : B} :
 -- imply
-  isNegativeVec (fun t => -(e s t)) :=
+  isNegativeVec (fun t => -e s t) :=
 -- proof
   ⟨s, by simp [e]⟩
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [sigma_e_other_t_component](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/RootSystem.lean)
 -/
 @[path]
-private lemma sigma_e_other_t_component
+private lemma sigma_e_other_t_component_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -64,15 +55,11 @@ private lemma sigma_e_other_t_component
   simp only [e, Pi.single_apply, ite_true, ite_eq_right (Ne.symm hst)]
   ring
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [wordSigma_reverse_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/RootSystem.lean)
 -/
 @[path]
-private lemma wordSigma_reverse_cancel
+private lemma word_sigma_reverse_cancel_aux
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -88,8 +75,6 @@ private lemma wordSigma_reverse_cancel
     rw [ih]
     exact sigma_involution M s v
 
-end CoxeterGroup
-
 
 -- created on 2026-10-23
--- updated on 2026-11-17
+-- updated on 2026-12-05

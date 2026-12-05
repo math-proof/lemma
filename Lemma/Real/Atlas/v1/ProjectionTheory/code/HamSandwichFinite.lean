@@ -1,24 +1,22 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ProjectionTheory.code.PolynomialHamSandwich
-import Lemma.Real.Atlas.v1.ProjectionTheory.code.PolynomialHamSandwich
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ProjectionTheory.code.PolynomialHamSandwich
+public import Instance.Data.Fin.Fun
 open Finset MvPolynomial
 
-
-namespace HamSandwich
 
 /--
 [ham_sandwich_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/HamSandwichFinite.lean)
 -/
 @[path]
-lemma ham_sandwich_finite
-  {n : ℕ}
-  {N : ℕ}
+private lemma main
+  {n N : ℕ}
   {S : Fin N → Finset (Fin n → ℝ)}
 -- given
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
-  ∃ p : MvPolynomial (Fin n) ℝ, p ≠ 0 ∧ ∀ i : Fin N, ((S i).filter (fun x => MvPolynomial.eval x p > 0)).card ≤ (S i).card / 2 ∧ ((S i).filter (fun x => MvPolynomial.eval x p < 0)).card ≤ (S i).card / 2 := by
+  ∃ p : MvPolynomial (Fin n) ℝ, p ≠ 0 ∧ ∀ i : Fin N, (S[i].filter (fun x => p.eval x > 0)).card ≤ S[i].card / 2 ∧ (S[i].filter (fun x => p.eval x < 0)).card ≤ S[i].card / 2 := by
 -- proof
   classical
   let allPts : Finset (Fin n → ℝ) := Finset.univ.biUnion S
@@ -33,22 +31,27 @@ lemma ham_sandwich_finite
     have h3 := MvPolynomial.totalDegree_C (a ⟨0, hn⟩) (σ := Fin n)
     linarith [h1 ▸ h3]
   ·
-    have heval : ∀ x ∈ S i, eval x p = 0 := by
+    have heval : ∀ x ∈ S[i], eval x p = 0 := by
       intro x hx
       simp only [p, map_prod, eval_sub, eval_X, eval_C]
       exact Finset.prod_eq_zero
         (Finset.mem_biUnion.mpr ⟨i, Finset.mem_univ i, hx⟩) (by ring)
     constructor
-    · have hempty : (S i).filter (fun x => eval x p > 0) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
-      intro x hx; simp only [not_lt]; linarith [heval x hx]
-      rw [hempty, Finset.card_empty]; exact Nat.zero_le _
-    · have hempty : (S i).filter (fun x => eval x p < 0) = ∅ := by
-      rw [Finset.filter_eq_empty_iff]
-      intro x hx; simp only [not_lt]; linarith [heval x hx]
-      rw [hempty, Finset.card_empty]; exact Nat.zero_le _
-
-end HamSandwich
+    ·
+      have hempty : S[i].filter (fun x => eval x p > 0) = ∅ := by
+        apply Finset.filter_eq_empty_iff.mpr
+        intro x hx
+        simp [heval x hx]
+      rw [hempty, Finset.card_empty]
+      exact Nat.zero_le _
+    ·
+      have hempty : S[i].filter (fun x => eval x p < 0) = ∅ := by
+        apply Finset.filter_eq_empty_iff.mpr
+        intro x hx
+        simp [heval x hx]
+      rw [hempty, Finset.card_empty]
+      exact Nat.zero_le _
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-05

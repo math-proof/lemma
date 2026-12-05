@@ -17,6 +17,6 @@ def Tensor.select (X : Tensor α s) (offset : Fin s.length) (i : Fin s[offset]) 
 /-- Same axis selection as `Tensor.select`, indexed by `Fin`. -/
 def NDArray.select (X : NDArray α s) (offset : Fin s.length) (i : Fin s[offset]) :
     NDArray α (s.eraseIdx offset) :=
-  let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
-  ⟨fun j => (Xt.select offset i).data.get j⟩
+  ⟨cast (congrArg (fun k => Fin k → α) (MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp offset.isLt i.isLt))
+    (Function.flatten (Function.getSliceFin (Function.splitAt X.data (offset + 1)) ⟨i, (s.take (offset + 1)).prod, s[offset]⟩))⟩
 

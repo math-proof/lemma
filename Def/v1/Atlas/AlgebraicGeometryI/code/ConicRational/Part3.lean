@@ -10,7 +10,7 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.ConicRational.Part3
 
 
-public section
+@[expose] public section
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ConicRational.lean -/
 /-

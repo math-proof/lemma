@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Rat.GtInv_0.is.Gt_0
 public import Lemma.Int.Gt0Mul.of.Lt_0.Gt_0
-public import Theorem.Rat.Div.eq.Mul_Inv
+public import Lemma.Rat.Div.eq.Mul_Inv
 open Int Rat
 public section
 

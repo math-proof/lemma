@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.InnerProductSpace.DirichletSpectrum
-public import Theorem.Real.InnerProductSpace.DirichletSpectrum
+public import Lemma.Real.InnerProductSpace.DirichletSpectrum
 open TopologicalSpace DirichletLaplacian MeasureTheory
 
 
@@ -119,21 +119,21 @@ example (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
 
 /-- The unit-ball volume is nonnegative. -/
 example (m : ℕ) : 0 ≤ EuclideanLaplacian.unitBallVolume m :=
-  EuclideanLaplacian.unitBallVolume_nonneg m
+  Real.InnerProductSpace.DirichletSpectrum (n := m)
 
 /-- The domain volume is nonnegative. -/
 example (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     0 ≤ EuclideanLaplacian.domainVolume Ω :=
-  EuclideanLaplacian.domainVolume_nonneg Ω
+  Real.InnerProductSpace.DirichletSpectrum.domain_volume_nonneg_aux (Ω := Ω)
 
 /-- The semiclassical counting coefficient is nonnegative. -/
 example (Ω : Opens (EuclideanSpace ℝ (Fin n))) :
     0 ≤ EuclideanLaplacian.semiclassicalCountingCoefficient Ω :=
-  EuclideanLaplacian.semiclassicalCountingCoefficient_nonneg Ω
+  Real.InnerProductSpace.DirichletSpectrum.semiclassical_counting_coefficient_nonneg_aux (Ω := Ω)
 
 /-- The eigenvalue benchmark is nonnegative. -/
 example (Ω : Opens (EuclideanSpace ℝ (Fin n))) (j : ℕ) :
     0 ≤ EuclideanLaplacian.polyaEigenvalueBenchmark Ω j :=
-  EuclideanLaplacian.polyaEigenvalueBenchmark_nonneg Ω j
+  Real.InnerProductSpace.DirichletSpectrum.polya_eigenvalue_benchmark_nonneg_aux (Ω := Ω) (j := j)
 
 end EuclideanLaplacianTest

@@ -8,7 +8,7 @@ public import Lemma.List.EqPermute
 public import Lemma.Int.NegSucc.eq.NegAdd_1
 public import Theorem.Nat.AddAdd.eq.Add_Add
 public import Lemma.Nat.EqMin.of.Le
-public import Theorem.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
+public import Lemma.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 public import Lemma.List.LengthDrop.eq.SubLength
 public import Lemma.Nat.EqSub_Sub.of.Ge
 public import Lemma.Nat.SubSub

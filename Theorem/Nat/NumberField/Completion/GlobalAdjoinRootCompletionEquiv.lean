@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Instance.NumberTheory.NumberField.Completion.FiniteLiesOverInstances
-public import Theorem.Nat.NumberField.Completion.AdjoinRootEquivOfGlobalEquiv
+public import Lemma.Nat.NumberField.Completion.AdjoinRootEquivOfGlobalEquiv
 open scoped NumberField NumberField.LiesOver
 
 
@@ -13,7 +13,6 @@ namespace IsDedekindDomain.HeightOneSpectrum
 /--
 [completion_algEquiv_of_adjoinRoot_globalEquiv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/Completion/GlobalAdjoinRootCompletionEquiv.lean)
 -/
-@[path]
 theorem completion_algEquiv_of_adjoinRoot_globalEquiv
   [Field K] [Field L] [Field M] [NumberField K] [NumberField L] [Algebra K L]
   {v : HeightOneSpectrum (𝓞 K)} [Algebra (v.adicCompletion K) M]
@@ -28,7 +27,7 @@ theorem completion_algEquiv_of_adjoinRoot_globalEquiv
 -- proof
   obtain ⟨eM⟩ := hM
   obtain ⟨eW⟩ :=
-    adicCompletion_algEquiv_adjoinRoot_of_globalEquiv (w := w) hg eL
+    Nat.NumberField.Completion.AdjoinRootEquivOfGlobalEquiv (w := w) hg eL
   exact ⟨eM.trans eW.symm⟩
 
 end IsDedekindDomain.HeightOneSpectrum
