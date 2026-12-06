@@ -3761,12 +3761,12 @@ Tensor.Eq_Ite.given.Eq.Block	2023-04-29
 Tensor.Exp.eq.Block	2021-12-19
 Tensor.Exp.eq.MulSoftmax_SumExp	2021-12-14
 Tensor.Exp.eq.Stack	2021-12-19
-Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool	2023-06-18
+Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp	2023-06-18
 Tensor.Expect.eq.Integral.Sum.state_value_function	2023-03-27
 Tensor.Expr.eq.Stack	2019-05-08
 Tensor.Expr.eq.Tensor	2022-01-12
 Tensor.Expr.eq.Ite.Relu	2021-12-25
-Tensor.ExpSub_MulInfty.eq.Mul_Stack_Bool	2020-12-27
+Matrix.XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp	2020-12-27
 Tensor.GeBlock.given.And.Ge	2022-04-01
 Tensor.GeBlock.Is.And.Ge	2022-04-01
 Tensor.GeStack.of.All_Ge	2022-01-01

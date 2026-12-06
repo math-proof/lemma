@@ -11,7 +11,7 @@ def apply(all_lt, subset, A):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Vector, Finset
+    from Lemma import Tensor, Bool, Vector, Finset, Matrix
 
     n, m = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, m), real=True)
@@ -29,7 +29,7 @@ def prove(Eq):
     Ξ = Symbol(Ξ)
     Eq.ksi_def = Ξ.this.definition
 
-    Eq << Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool.apply(exp(A) * Ξ).reversed
+    Eq << Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp.apply(exp(A) * Ξ).reversed
 
     a_quote = Symbol(Eq[-1].lhs.arg)
     Eq.a_quote_def = a_quote.this.definition

@@ -14,7 +14,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n = Symbol(integer=True, positive=True)
     p = Function(bool=True)
@@ -23,7 +23,7 @@ def prove(Eq):
     Ξ = Stack[j:n, i:n](Bool(p(i, j)))
     Eq << apply(Ξ * exp(a))
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.ExpSub_MulInfty.eq.Mul_Stack_Bool)
+    Eq << Eq[-1].this.rhs.apply(Matrix.XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp)
 
 
 

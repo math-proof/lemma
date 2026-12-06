@@ -14,7 +14,7 @@ def apply(eq_cup, subset, Q, K, V, K_quote, V_quote):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Vector, Finset
+    from Lemma import Tensor, Set, Bool, Vector, Finset, Matrix
 
     n, k, m = Symbol(integer=True, positive=True)
     r = Symbol(shape=(n,), integer=True)
@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(softmax).apply(Tensor.Softmax.eq.DivExp_KeepdimSumExp)
 
-    Eq << Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool.apply(exp(a[i]) * Xi).reversed
+    Eq << Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp.apply(exp(a[i]) * Xi).reversed
 
     Eq.zi_definition = Eq[-2].subs(Eq[-1])
 

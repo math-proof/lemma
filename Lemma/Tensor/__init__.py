@@ -70,8 +70,6 @@ from . import Eq_0
 from . import Eq_AddMulS
 from . import Eq_Ite
 from . import Exp
-from . import ExpAdd_MulInfty
-from . import ExpSub_MulInfty
 from . import Expr
 from . import GeBlock
 from . import GeStack

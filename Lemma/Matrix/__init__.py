@@ -17,3 +17,5 @@ from . import DetDotMatPowShiftMatrix
 from . import XEq_Append_MulSoftmaxDivMul_AppendTSGetSlice
 from . import Grad_Softmax
 from . import MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd
+from . import XEqExpAdd_MulSub_Get1_InftyOdotExp
+from . import XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp

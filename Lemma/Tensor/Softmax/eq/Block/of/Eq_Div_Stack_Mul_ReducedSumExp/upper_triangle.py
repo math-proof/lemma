@@ -26,7 +26,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Nat, Vector, Int
+    from Lemma import Tensor, Set, Bool, Nat, Vector, Int, Matrix
 
     n = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -41,7 +41,7 @@ def prove(Eq):
     Ξ = Symbol(Eq[1].find(BandPart))
     Eq.ksi_def = Ξ.this.definition
 
-    Eq << Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool.apply(exp(A) * Ξ).reversed
+    Eq << Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp.apply(exp(A) * Ξ).reversed
 
     a_quote = Symbol(Eq[-1].lhs.arg)
     Eq.a_quote_def = a_quote.this.definition

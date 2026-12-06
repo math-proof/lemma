@@ -23,7 +23,7 @@ def apply(eq_max, eq_min, eq_K, eq_V, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Vector, Finset, Nat
+    from Lemma import Tensor, Set, Bool, Vector, Finset, Nat, Matrix
 
     n, l, u, d = Symbol(integer=True, positive=True)
     d_z = Symbol(integer=True, positive=True)
@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq.z_definition = Eq[-1].subs(Eq[0].reversed)
 
-    Eq << Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool.apply(exp(a) * band_part).reversed
+    Eq << Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp.apply(exp(a) * band_part).reversed
 
     a_quote = Symbol(Eq[-1].lhs.arg)
     Eq << Eq[-1].subs(a_quote.this.definition.reversed)

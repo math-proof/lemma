@@ -9,7 +9,7 @@ def apply(eq, a):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool
+    from Lemma import Tensor, Bool, Matrix
 
     n = Symbol(integer=True, positive=True)
     h = Symbol(domain=Range(1, n))
@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, 0, n), (i, 0, n))
 
-    Eq << Tensor.ExpAdd_MulInfty.eq.Mul_Stack_Bool.apply(exp(a) * Ξ_quote).reversed
+    Eq << Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp.apply(exp(a) * Ξ_quote).reversed
 
     Eq << Eq[-1].subs(Eq[-2])
 
