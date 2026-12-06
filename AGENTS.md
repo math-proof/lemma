@@ -19,8 +19,58 @@ If an unformalized lemma is detected:
 - Find its Lean equivalent and its Lean file path.
 - If no real Lean file exists for the exact module path, check whether it is an attribute-generated module path (for example `@[path, comm, mp, mpr]`); use the generated module name, not only the physical `.lean` path.
 - `given` and `of` are equivalent spellings in py. `Is`/`is` and `In`/`in` are likewise normalized. Do **not** rename a py module merely to convert between these forms; if it already normalizes to the Lean/generated path, no rename is needed.
-- If the generated path is missing from `axiom.lemma`, sync it with the Lean repository's `node scripts/docstring.js <Lemma/.../File.lean>` rather than renaming the py lemma.
+- If the Lean lemma exists but its generated path is missing from `axiom.lemma`, register the generated paths from the **Lean repository** (not the py repository):
+
+  ```bash
+  cd ~/github/lean  # or E:\github\lean
+  node scripts/docstring.js Lemma/.../File.lean
+  ```
+
+  This parses `@[path, comm, mp, mpr]` and the other custom attributes, checks every generated name with `#check`, and inserts missing rows / updates `meta.attributeGenerated` and `meta.path` in `axiom.lemma`. It syncs the database even when it prints `docstring unchanged`; do not skip it merely because the docstring is already current. Use `--dry-run` only when you explicitly want no database write. Afterward, verify the generated modules with:
+
+  ```sql
+  select module,
+         json_unquote(json_extract(meta, '$.attributeGenerated')) as generated,
+         json_unquote(json_extract(meta, '$.path')) as source_path
+  from axiom.lemma
+  where module in ('Lean.Module.Path', 'Lean.Generated.Module.Path');
+  ```
+
+  Then refresh http://localhost:8080/py/ and confirm the lemma leaves the unformalized list. Do not insert generated module rows by hand unless `docstring.js` is unavailable.
+- If the Lean module has no generated paths to register (for example, only `@[path]`) but its physical row is missing from `axiom.lemma`, compile and register that module directly from the Lean repository. On Linux:
+
+  ```bash
+  cd ~/github/lean
+  env -u LD_LIBRARY_PATH node scripts/run.js -Modules Lean.Module.Path -limit 1
+  ```
+
+  `-Modules` limits the run to the named module and skips orphan deletion. Verify that the row now exists before refreshing the summary.
 - Only when the normalized py module really differs from the Lean module, rename it with `sh/rename.sh`, then follow the lemma-rename workflow above.
 
 ## sync created date
 run /mnt/e/github/py/util/sync_created_dates.py in linux, not in windows to synchronize the data created.
+
+## git push network routes
+The origin is `https://github.com/math-proof/lemma.git`. If push fails with `Connection was reset`, `Could not resolve host`, proxy errors, or similar network failures, try both channels before reporting a blocker:
+
+1. **Direct connection** — clear proxy environment variables and disable Git proxy config for this command:
+
+   ```bash
+   env -u http_proxy -u https_proxy -u all_proxy \
+       -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+       git.exe -c http.proxy= -c https.proxy= \
+       -C 'E:/github/py' push origin master
+   ```
+
+   From Linux against `~/github/py`, use `git -C ~/github/py ...` instead of `git.exe -C 'E:/github/py'`.
+
+2. **Local proxy** — if the direct route still fails and the proxy is listening, push through `http://127.0.0.1:7897`:
+
+   ```bash
+   git.exe -C 'E:/github/py' \
+       -c http.proxy=http://127.0.0.1:7897 \
+       -c https.proxy=http://127.0.0.1:7897 \
+       push origin master
+   ```
+
+Do not change the remote URL or commit merely to work around the network issue. If both routes fail, report the commit hash and exact error and ask whether to leave the commit local.
