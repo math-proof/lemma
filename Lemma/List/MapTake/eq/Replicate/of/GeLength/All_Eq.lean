@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.Eq_Replicate.is.EqLength.All_Eq
+public import Lemma.List.Eq_Replicate.is.EqLength.All_Eq
 open List
 public section
 

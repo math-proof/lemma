@@ -17,7 +17,7 @@ import { scanImportsAndOpens, headerSpacing, openSection, openDuplicate, openMer
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
-import { AST_RULES, parseAst, astRules, quote, locate, countLemmaTheoremNodes } from './astRules.js';
+import { AST_RULES, parseAst, astRules, quote, locate } from './astRules.js';
 
 const Q = {
     indent: 'code layout strictly 2-indented',
@@ -116,6 +116,8 @@ export const RULES = {
     'tactic-by-cases': Q.swap,
     'tactic-haveI': Q.swap,
     'tactic-letI': Q.swap,
+    // not an AGENTS.md rule: `let x : A → B := fun a => e` → `let x (a : A) : B := e`
+    'let-fun-binder': null,
     // not an AGENTS.md rule (user request): the warning text carries the reason
     'calc-after-assign': null,
     // not an AGENTS.md rule (user request): `(x[t])` / `(x[t:])` -> drop the parens
@@ -170,8 +172,10 @@ export const RULES = {
     'hole-question': Q.hole,
     'binder-underscore-name': Q.hole,
     'date-created-missing': Q.date,
+    'date-created-changed': null,
     'date-updated-same': Q.date,
-    'date-updated-stale': 'Modify `-- updated on` if you have really modified the lemma.',
+    'date-updated-stale': 'Set `-- updated on` to today when you modify a lemma created on an earlier date.',
+    'date-updated-backward': null,
     'date-order': Q.date,
     'date-spacing': Q.dateSp,
     'open-section': Q.openSec,
@@ -203,6 +207,41 @@ export const DISABLED = new Set([
 
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+const DATE_RULES = ['date-created-missing', 'date-created-changed', 'date-updated-same',
+    'date-updated-stale', 'date-updated-backward', 'date-order', 'date-spacing'];
+const STEPS = [
+    [headerSpacing, 'header-spacing'],
+    [openSection, 'open-section'],
+    [openDuplicate, 'open-duplicate'],
+    [openMerge, 'open-merge'],
+    [openPrefix, 'open-prefix'],
+    [openHiding, 'open-hiding'],
+    [declKeywordDirText, 'decl-keyword-dir'],
+    [declKeywordLemmaText, 'decl-keyword-lemma'],
+    [pathPrivate, 'path-private'],
+    [attrDocstring, 'attr-docstring'],
+    [dates, ...DATE_RULES],
+    [blankSublemmas, 'blank-sublemmas'],
+    [lemmaNamespace, 'lemma-namespace'],
+    [lemmaMainName, 'lemma-main-name'],
+    [unicodeTypeNotation, 'unicode-type-notation'],
+    [signatureRules, 'section-given', 'section-given-empty', 'section-imply', 'section-proof',
+        'assign-by-proof', 'binder-nezero-fuse', 'binder-order', 'binder-dep-inst', 'binder-grouping',
+        'binder-auto-bound', 'default-arg-given', 'explicit-above-given', 'inst-under-given',
+        'implicit-under-given', 'given-inst', 'prop-default-arg', 'given-implicit-dep',
+        'given-prop-consecutive', 'given-hyp-index', 'redundant-set-ascription', 'binder-combine',
+        'given-unused', 'inst-unused', 'imply-semicolon', 'imply-unused'],
+    [indentRules, 'indent-odd', 'indent-deep'],
+    // term-mode-exact also suppresses overlapping hints from these proof rules.
+    [proofRules, 'proof-binop-newline', 'proof-blank-line', 'paren-by-multiline', 'paren-by-semicolon',
+        'tactic-rcases', 'tactic-by-cases', 'tactic-haveI', 'tactic-letI', 'by-calc', 'calc-in-brackets',
+        'calc-start-underscore', 'calc-underscore-align', 'calc-underscore-rhs', 'from-by',
+        'by-exact', 'term-mode-exact', 'bullet-newline', 'have-inline-once', 'have-underscore',
+        'hole-question', 'rw-exact', 'show-multiline', 'joint-random-symbol'],
+    [underscoreNameRule, 'binder-underscore-name'],
+    [attrRules, 'attr-mp', 'attr-comm'],
+];
+
 /**
  * @param {string} source
  * @param {{
@@ -212,15 +251,23 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
  *   sections?: Iterable<string>,
  *   today?: string,         // YYYY-MM-DD (default: local date)
  *   contentChanged?: boolean|null, // real non-footer diff vs HEAD; null means no Git baseline
- *   updatedDateChanged?: boolean,  // patch adds/removes an `-- updated on` directive
  *   rules?: Iterable<string>, // only these rule ids
  *   ast?: boolean,          // false: skip the lean.js AST pass (text-scan fallbacks run instead)
  * }} [opts]
  */
 export function lintLean(source, opts = {}) {
+    return lint(source, opts);
+}
+
+function lint(source, opts, readDateDiff, readHeadSource) {
+    const only = opts.rules ? new Set(opts.rules) : null;
+    const ruleEnabled = (rule) => only ? only.has(rule) : !DISABLED.has(rule);
+    const runAstRules = opts.ast !== false && [...AST_RULES].some(ruleEnabled);
+    const steps = STEPS.filter(([, ...rules]) => rules.some(ruleEnabled));
+    if (!steps.length && !runAstRules) return [];
     const P = prepare(source);
     const warnings = [];
-    const only = opts.rules ? new Set(opts.rules) : null;
+    let sections, decls, scan;
     const ctx = {
         source: String(source ?? ''),
         P,
@@ -228,10 +275,13 @@ export function lintLean(source, opts = {}) {
         root: opts.root,
         today: opts.today ?? ymd(new Date()),
         contentChanged: opts.contentChanged,
-        updatedDateChanged: opts.updatedDateChanged,
+        readDateDiff,
+        readHeadSource,
+        ruleEnabled,
         isLemmaFile: opts.file ? /(^|\/)Lemma\//.test(opts.file.replace(/\\/g, '/')) : true,
-        sections: new Set(opts.sections ?? listLemmaTopLevelDirs()),
-        decls: findDecls(P),
+        get sections() { return sections ??= new Set(opts.sections ?? listLemmaTopLevelDirs()); },
+        get decls() { return decls ??= findDecls(P); },
+        get scan() { return scan ??= scanImportsAndOpens(P); },
         astCovered: new Set(),
         astCursor: 0,
         /** AST rules: quote the statement (`stmt`), find its line in the source when possible */
@@ -256,7 +306,7 @@ export function lintLean(source, opts = {}) {
             ctx.warn(rule, line, null, msg, { stmt, ...(extra ?? {}) });
         },
         warn(rule, line, col, msg, extra = {}) {
-            if (only ? !only.has(rule) : DISABLED.has(rule)) return;
+            if (!ruleEnabled(rule)) return;
             const quote = RULES[rule];
             warnings.push({
                 type: 'warning',
@@ -269,12 +319,18 @@ export function lintLean(source, opts = {}) {
             });
         },
     };
-    ctx.scan = scanImportsAndOpens(P);
     // AST pass (lean.js); on a parse failure only the text rules run. The same
     // tree is shared by the date rule and every AST rule; parseAst also caches
     // by file path and invalidates when that path's source changes.
-    const tree = opts.ast === false ? null : parseAst(source, opts.filePath ?? null);
+    // Signature and proof rules read binder groups, the conclusion colon, and `:=`.
+    // Build the tree for them too, so `parseSignature` can reuse it instead of
+    // scanning every character of the declaration.
+    const wantSigAst = steps.some(([fn]) => fn === signatureRules || fn === proofRules);
+    const tree = opts.ast !== false && (runAstRules || wantSigAst || DATE_RULES.some(ruleEnabled))
+        ? parseAst(source, opts.filePath ?? null)
+        : null;
     if (tree) {
+        P.tree = tree;
         // Lift trailing `-- created on` / `-- updated on` outsiders out of
         // nested proof statements once per cached tree, before inspecting
         // their parsed positions.
@@ -285,22 +341,28 @@ export function lintLean(source, opts = {}) {
         ctx.tree = tree;
         for (const r of AST_RULES) ctx.astCovered.add(r);
     }
-    // `decl-keyword-dir`: trust the tree only when it sees the same lemma/theorem declarations as the text scan
-    if (tree && countLemmaTheoremNodes(tree) !== ctx.decls.filter((d) => d.kind === 'lemma' || d.kind === 'theorem').length)
-        ctx.astCovered.delete('decl-keyword-dir');
-    const steps = [headerSpacing, openSection, openDuplicate, openMerge, openPrefix, openHiding, declKeywordDirText, declKeywordLemmaText, pathPrivate, attrDocstring, dates, blankSublemmas, lemmaNamespace, lemmaMainName, unicodeTypeNotation, signatureRules, indentRules, proofRules, underscoreNameRule, attrRules];
-    for (const step of steps) {
+    for (const [step] of steps) {
         try {
             step(ctx);
         } catch (e) {
             console.warn(`[lemmaLint] ${step.name}: ${e?.message || e}`);
         }
     }
-    if (tree) {
+    if (tree && runAstRules) {
         try {
             astRules(ctx, tree);
         } catch (e) {
             console.warn(`[lemmaLint] astRules: ${e?.message || e}`);
+        }
+    }
+    // The AST walk counted lemma/theorem nodes. A mismatch means the tree is not
+    // trusted, so the text scan reports `theorem` in `Lemma/` instead.
+    if (ctx.declKeywordDirFallback) {
+        ctx.astCovered.delete('decl-keyword-dir');
+        try {
+            declKeywordDirText(ctx);
+        } catch (e) {
+            console.warn(`[lemmaLint] declKeywordDirText: ${e?.message || e}`);
         }
     }
     // `term-mode-exact` takes precedence inside a single-`exact` proof: the hints to write `apply` (with holes) instead of
@@ -340,26 +402,38 @@ export async function lintLeanFile(source, leanAbsPath, opts = {}) {
     const k = norm.lastIndexOf('/Lemma/');
     const root = k >= 0 ? norm.slice(0, k) : undefined;
     const file = k >= 0 ? norm.slice(k + 1) : path.basename(norm);
-    let contentChanged = opts.contentChanged;
-    let updatedDateChanged = opts.updatedDateChanged;
-    if (contentChanged === undefined && root && /(^|\/)Lemma\//.test(file)) {
-        // `git diff HEAD` covers staged + unstaged edits and compares content,
-        // not mtime. A date-footer-only edit is not a lemma modification.
-        const result = spawnSync('git', [
-            'diff', 'HEAD', '--unified=0', '--no-color', '--', file,
-        ], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-        if (result.status === 0) {
-            const createdChange = /^[+-]\s*--\s*created\s+on\s+\d{4}-\d{2}-\d{2}\s*$/;
-            const updatedChange = /^[+-]\s*--\s*updated\s+on\s+\d{4}-\d{2}-\d{2}\s*$/;
-            const changed = result.stdout.split('\n').filter(line =>
-                /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
-            contentChanged = changed.some(line => !createdChange.test(line) && !updatedChange.test(line));
-            updatedDateChanged = changed.some(line => updatedChange.test(line));
-        } else {
-            contentChanged = null;
-        }
+    return lint(source, { ...opts, file, filePath: path.resolve(leanAbsPath), root },
+        root ? () => readDateDiff(root, file) : undefined,
+        root ? () => gitOutput(root, ['show', `HEAD:${file}`]) : undefined);
+}
+
+function gitOutput(root, args) {
+    const result = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    return result.status === 0 ? result.stdout : null;
+}
+
+function readDateDiff(root, file) {
+    // Compare staged and unstaged edits against HEAD. Footer changes alone
+    // do not count as lemma modifications.
+    const patch = gitOutput(root, [
+        '--literal-pathspecs', 'diff', 'HEAD', '--unified=0', '--no-color', '--no-ext-diff', '--no-textconv', '--', file,
+    ]);
+    if (patch === null) return null;
+
+    const dateChange = /^[+-]\s*--\s*(created|updated)\s+on\s+\d{4}-\d{2}-\d{2}\s*$/;
+    let contentChanged = false;
+    let createdDateRemoved = false;
+    let updatedDateTouched = false;
+    let inHunk = false;
+    for (const line of patch.split('\n')) {
+        if (line.startsWith('@@ ')) inHunk = true;
+        if (!inHunk || (line[0] !== '+' && line[0] !== '-')) continue;
+        const date = dateChange.exec(line);
+        if (!date) contentChanged = true;
+        else if (date[1] === 'updated') updatedDateTouched = true;
+        else if (line[0] === '-') createdDateRemoved = true;
     }
-    return lintLean(source, { ...opts, file, filePath: path.resolve(leanAbsPath), root, contentChanged, updatedDateChanged });
+    return { contentChanged, createdDateRemoved, updatedDateTouched };
 }
 
 /** Whitespace-free text. */
@@ -445,7 +519,7 @@ function fixLine(raw, fixText, mode = 'inner') {
  * Apply the lint rules' auto-fixes in memory (no file writes): re-lint and rewrite until stable.
  * Only warnings that carry `fix.text` (in-line rewrite) or `fix.blankLines` (normalize the run of blank
  * lines starting at the warning) and a located line can be fixed; others stay untouched.
- * @returns {{source: string, applied: Array<{rule: string, line: number}>}}
+ * @returns {{source: string, applied: Array<{rule: string, line: number}>, stable: boolean}}
  */
 export function applyLintFixes(source, opts = {}) {
     let text = String(source ?? '');
@@ -478,8 +552,8 @@ export function applyLintFixes(source, opts = {}) {
             applied.push({ rule, line });
             changed++;
         }
-        if (!changed) break;
+        if (!changed) return { source: text, applied, stable: true };
         text = lines.join('\n');
     }
-    return { source: text, applied };
+    return { source: text, applied, stable: false };
 }

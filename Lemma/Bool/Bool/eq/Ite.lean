@@ -4,7 +4,7 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Bool.Bool.eq.Ite)
-- [comm](?lemma=Bool.Bool.eq.Ite)
+- [comm](?lemma=Bool.Ite.eq.Bool)
 -/
 @[path, comm]
 private lemma main

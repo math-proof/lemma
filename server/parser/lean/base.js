@@ -26,8 +26,9 @@ export function jsonHead(name) {
  * Map a declaration keyword to its registered AST class name. Top-level
  * declaration classes are CamelCase (`def` → `LeanDef`, `class` → `LeanClass`);
  * the one keyword whose class name is not a simple capitalization is
- * `macro_rules` → `LeanMacroRules`. Command nodes (`import`, `namespace`,
- * `section`, `end`, `set_option`, …) keep the `Lean_<keyword>` convention and
+ * `macro_rules` → `LeanMacroRules`. The `set_option` command also has an
+ * explicit class name. Other command nodes (`import`, `namespace`,
+ * `section`, `end`, …) keep the `Lean_<keyword>` convention and
  * fall through to the default. Single source of truth shared by every dispatch
  * site that builds a declaration from a keyword.
  */
@@ -45,6 +46,7 @@ const DECL_CLASS_BY_KEYWORD = {
     inductive: 'LeanInductive',
     initialize: 'LeanInitialize',
     macro_rules: 'LeanMacroRules',
+    set_option: 'LeanSetOption',
 };
 function declClassName(keyword) {
     return DECL_CLASS_BY_KEYWORD[keyword] || `Lean_${keyword}`;
@@ -1181,7 +1183,7 @@ export class Lean extends IndentedNode {
                     if (
                         par instanceof L.Lean_import ||
                         par instanceof L.Lean_open ||
-                        par instanceof L.Lean_set_option ||
+                        par instanceof L.LeanSetOption ||
                         par instanceof L.Lean_namespace ||
                         par instanceof L.Lean_section ||
                         par instanceof L.LeanDef ||

@@ -2,6 +2,13 @@ import Lemma.Bool.BFn_Ite__Ite.is.And.ou.OrAndS
 open Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Set.InIte__Ite.is.And.ou.OrAndS)
+- [comm](?lemma=Set.And.ou.OrAndS.is.InIte__Ite)
+- [mp](?lemma=Set.And.ou.OrAndS.of.InIte__Ite)
+- [mpr](?lemma=Set.InIte__Ite.of.And.ou.OrAndS)
+-/
 @[path, comm, mp, mpr]
 private lemma main
   [Decidable p]

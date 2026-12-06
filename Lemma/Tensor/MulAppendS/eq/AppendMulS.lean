@@ -25,7 +25,7 @@ private lemma appendData
 /--
 attribute generated:
 - [path](?lemma=Tensor.MulAppendS.eq.AppendMulS)
-- [comm](?lemma=Tensor.MulAppendS.eq.AppendMulS)
+- [comm](?lemma=Tensor.AppendMulS.eq.MulAppendS)
 -/
 @[path, comm]
 private lemma main

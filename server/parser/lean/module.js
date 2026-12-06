@@ -1308,7 +1308,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     });
                 } else open.push(o.args.map((a) => strStmt(a)).filter((s) => s.trim()));
             } else open.push([strStmt(o.text)]);
-        } else if (stmt instanceof L.Lean_set_option) {
+        } else if (stmt instanceof L.LeanSetOption) {
             const a = stmt.arg;
             if (a instanceof L.LeanArgsSpaceSeparated) set_option.push(a.args.map((x) => strStmt(x)));
         } else if (stmt instanceof L.LeanLineComment) {
@@ -1456,7 +1456,7 @@ export class LeanModule extends LeanStatements {
      */
     restoreMaxHeartbeats() {
         for (const node of this.args) {
-            if (node instanceof L.Lean_set_option) {
+            if (node instanceof L.LeanSetOption) {
                 const arg = node.arg;
                 if (arg instanceof L.LeanArgsSpaceSeparated && arg.args.length === 2) {
                     const [nameTok, valTok] = arg.args;

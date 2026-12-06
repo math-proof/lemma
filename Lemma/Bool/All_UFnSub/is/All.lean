@@ -5,9 +5,9 @@ open Set
 /--
 attribute generated:
 - [path](?lemma=Bool.All_UFnSub.is.All)
-- [comm](?lemma=Bool.All_UFnSub.is.All)
-- [mp](?lemma=Bool.All_UFnSub.is.All)
-- [mpr](?lemma=Bool.All_UFnSub.is.All)
+- [comm](?lemma=Bool.All.is.All_UFnSub)
+- [mp](?lemma=Bool.All.of.All_UFnSub)
+- [mpr](?lemma=Bool.All_UFnSub.of.All)
 -/
 @[path, comm, mp, mpr]
 private lemma main

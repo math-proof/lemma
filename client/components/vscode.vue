@@ -5,60 +5,25 @@
       <ActivityBar :ref="$refs.ActivityBar" />
 
       <!-- Source Control sidebar (SCM view) -->
-      <SourceControl
-        v-show="currentActivity === 'scm'"
-        :ref="$refs.SourceControl"
-        @open-file="openFileForEdit"
-        @stage="stageFile"
-        @unstage="unstageFile"
-        @stage-all="stageAll"
-        @unstage-all="unstageAll"
-        @discard="discardFile"
-        @discard-all="discardAll"
-        @commit="doCommit"
-        @refresh="loadStatus"
-        @after-mutation="afterMutation"
-        @notice="showNotice"
-      />
+      <SourceControl v-show="currentActivity === 'scm'" :ref="$refs.SourceControl" />
 
-      <!-- Explorer placeholder sidebar -->
       <!-- Explorer sidebar (VSCode file tree) -->
       <Explorer
         v-if="currentActivity === 'explorer'"
         :ref="$refs.Explorer"
-        :status="currentStatus"
-        :editor-tabs="editorTabs"
-        :missing-paths="missingPaths"
-        :refresh-key="explorerRefreshKey"
-        :search-editor-active="searchEditorActive"
-        :open-editors-open="openEditorsOpen"
-        @toggle-open-editors="openEditorsOpen = $event"
-        @open-file="openFileForEdit"
-        @preview-file="previewExplorerFile"
-        @open-created="openCreatedFile"
-        @activate-tab="activateTab"
-        @close-tab="closeTab"
-        @new-untitled="newUntitledFile"
-        @save-all="saveFile"
-        @close-all="closeAllEditors"
-        @refresh-status="loadStatus"
-        @notice="showNotice"
       />
 
       <!-- Search sidebar (VSCode Search view) -->
       <Search
         v-else-if="currentActivity === 'search' && settingsLoaded"
+        :ref="$refs.Search"
         :status="currentStatus"
         :open-paths="searchOpenPaths"
-        :history="searchHistory"
-        :details-open="searchDetailsOpen"
         :status-loaded="statusLoaded"
         :initial-state="searchSidebarState"
         @open-result="openSearchResult"
         @open-editor="openSearchEditorFromChild"
         @focus-path="searchFocusPath = $event"
-        @history="searchHistory = $event"
-        @details-open="searchDetailsOpen = !searchDetailsOpen"
         @state="searchSidebarState = $event"
         @after-mutation="afterMutation"
         @notice="showNotice"
@@ -84,7 +49,6 @@
                             :selected-deleted="selectedDeleted"
                             :missing-paths="missingPaths"
                             :status="currentStatus"
-                            :search-editor-active="searchEditorActive"
                             @activate-tab="activateTab"
                             @close-tab="closeTab" />
             <ActionToolbar
@@ -160,7 +124,7 @@
                @clear-notice="notice = null" />
 
     <!-- Ctrl+P quick open (VSCode quick pick) -->
-    <QuickOpen v-if="quickOpen" @close="quickOpen = false" @open-file="openFileForEdit" />
+    <QuickOpen v-if="quickOpen" @close="quickOpen = false" />
 
     <!-- Alt+Arrow held editor switcher (release Alt to commit) -->
     <EditorSwitcher v-if="editorSwitch.open"
@@ -220,7 +184,6 @@ import {
   pinPreviewTab,
 } from "../js/editorTabs.js";
 import { isDiffDirty, serializeDiffDraft, applyBlockRevert, deleteDiffRows } from "../js/diffDraft.js";
-import { nextChangeFile } from "../js/scmNavigation.js";
 
 /* First change whose path sorts after `path` (status lists are path-sorted),
    wrapping to the last entry. Used when the neighbour we expected is already
@@ -259,6 +222,7 @@ const self = new Vue({
 		ActivityBar: null,
 		SourceControl: null,
 		Explorer: null,
+		Search: null,
 	},
 
 	data() {
@@ -294,7 +258,6 @@ const self = new Vue({
 				previewTab: null,      // single italic preview tab: { path, staged }
 				// Explorer tree state is owned by Explorer.vue.
 				missingPaths: {},        // open editor path -> true when gone from disk
-				explorerRefreshKey: 0,   // bump to ask Explorer.vue to reload its folders
 				// Bottom panel (integrated terminal, Ctrl+J)
 				panelOpen: false,
 				panelHeight: 220,
@@ -317,8 +280,6 @@ const self = new Vue({
 				searchEditors: [],
 				searchEditorActiveId: null,
 				searchEditorSeq: 0,
-				searchDetailsOpen: false,
-				searchHistory: [],
 				// Queries executed in the editor find/replace panel (CodeMirror).
 				findHistory: [],
 		};
@@ -487,7 +448,6 @@ const self = new Vue({
 				changesOpen: this.SourceControl?.changesOpen ?? true,
 				openEditorsOpen: this.openEditorsOpen,
 				leftPanePct: this.leftPanePct,
-				searchHistory: this.searchHistory,
 				findHistory: this.findHistory,
 				previewFile: previewTabSetting(this.previewTab),
 				openFiles: this.plainTabs.filter((t) => !t.untitled).map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
@@ -500,7 +460,6 @@ const self = new Vue({
 					id: e.id, query: e.query, options: e.options || {},
 				})),
 				searchEditorActiveId: this.searchEditorActiveId,
-				searchDetailsOpen: this.searchDetailsOpen,
 				searchSidebar: this.searchSidebarState || {},
 				openCursorOffset: this.isPlainFile ? this.cursorOffset : 0,
 			};
@@ -745,12 +704,6 @@ const self = new Vue({
 			return this.loadDiff();
 		},
 		/* Single-click in Explorer: render the file but keep focus in the tree. */
-		previewExplorerFile(f) {
-			if (!f || !f.path) return;
-			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
-			this.restorePanelForEditor();
-			this.openPlainTab(f.path, 0, null, false);
-		},
 		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
 		openPlainTab(path, cursorOffset = 0, diffCursor = null, focusEditor = true) {			if (!path) return;
 			this.stashUntitled();
@@ -767,11 +720,6 @@ const self = new Vue({
 			this.selected = { path, staged: false, plain: true };
 			this.trimOpenEditors();
 			return this.loadDiff();
-		},
-		/* Explorer.vue created a new file: open it without a switch-file prompt. */
-		openCreatedFile(path) {
-			this.restorePanelForEditor();
-			return this.openPlainTab(path);
 		},
 		/* Deleted-on-disk detection for open editors (VSCode strikes their names). */
 		async refreshMissingPaths() {
@@ -793,8 +741,7 @@ const self = new Vue({
 				this.missingPaths = missing;
 			} catch { /* transient — keep the previous state */ }
 		},
-		/* ---- Untitled editors (Open Editors: New Untitled Text File) ---- */
-		isUntitledPath(p) {
+		/* ---- Untitled editors (Open Editors: New Untitled Text File) ---- */		isUntitledPath(p) {
 			return this.plainTabs.some((t) => t.untitled && t.path === p);
 		},
 		stashUntitled() {
@@ -802,15 +749,6 @@ const self = new Vue({
 			if (!sel || !sel.untitled) return;
 			const t = this.plainTabs.find((x) => x.path === sel.path);
 			if (t) t.text = this.plainText;
-		},
-		newUntitledFile() {
-			this.stashUntitled();
-			let n = 1;
-			while (this.plainTabs.some((t) => t.path === `Untitled-${n}`)) n++;
-			const name = `Untitled-${n}`;
-			this.plainTabs.push({ path: name, untitled: true, text: '' });
-			this.activateUntitled(name);
-			this.trimOpenEditors();
 		},
 		activateUntitled(name) {
 			const t = this.plainTabs.find((x) => x.path === name);
@@ -841,26 +779,10 @@ const self = new Vue({
 				this.plainOriginal = this.plainText;
 				this.showNotice(`Saved ${baseName(p)}`, 'ok');
 				await this.loadStatus();
-				this.explorerRefreshKey++;
+				this.Explorer?.refreshDirs?.();
 			} catch (e) {
 				this.showNotice(`save failed: ${String(e?.message || e)}`, 'err');
 			}
-		},
-		closeAllEditors() {
-			if (this.isDirty && !confirm('You have unsaved changes. Close all editors?')) return;
-			this.stashUntitled();
-			this.previewTab = null;
-			this.plainTabs = [];
-			this.searchEditors = [];
-			this.searchEditorActiveId = null;
-			this.pinnedPath = null;
-			this.selected = null;
-			this.diff = null;
-			this.diffLoading = false;
-			this.plainText = '';
-			this.plainOriginal = '';
-			this.edits = {};
-			this.expandedFolds = {};
 		},
 		tabActive(tab) {
 			return sharedTabActive(tab, this.selected, this.searchEditorActive);
@@ -999,7 +921,7 @@ const self = new Vue({
 		},
 		/* Only the keys that changed since the last save are POSTed. A second
 		   page (or a restored older session) therefore cannot overwrite unrelated
-		   settings — notably searchHistory — with its own stale copy. */
+		   settings — notably the search sidebar state — with its own stale copy. */
 		settingsPatch() {
 			const snapshot = JSON.parse(JSON.stringify(this.persistentSettings));
 			const base = this.settingsBaseline || {};
@@ -1036,7 +958,7 @@ const self = new Vue({
 		},
 
 		async loadSettings() {
-			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'searchHistory', 'findHistory', 'searchDetailsOpen'];
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'findHistory'];
 			try {
 				const { data } = await axios.get('api/settings.json');
 				const s = (data && data.settings) || {};
@@ -1060,6 +982,15 @@ const self = new Vue({
 				}
 				this.searchSidebarState = s.searchSidebar && typeof s.searchSidebar === 'object'
 					? s.searchSidebar : null;
+				// Migration: older settings kept the query history and the details
+				// toggle as top-level keys; fold them into the sidebar state that
+				// Search.vue now owns.
+				const sidebar = { ...(this.searchSidebarState || {}) };
+				if (!Array.isArray(sidebar.history) && Array.isArray(s.searchHistory))
+					sidebar.history = s.searchHistory;
+				if (typeof sidebar.detailsOpen !== 'boolean' && typeof s.searchDetailsOpen === 'boolean')
+					sidebar.detailsOpen = s.searchDetailsOpen;
+				if (Object.keys(sidebar).length) this.searchSidebarState = sidebar;
 				// Restore the editor tabs: one italic preview (diff) plus pinned files.
 				const pf = s.previewFile;
 				this.previewTab = previewTabSetting(pf);
@@ -1209,80 +1140,27 @@ const self = new Vue({
 			const { data } = await axios.post('api/git/' + endpoint, body);
 			return data;
 		},
-		async runAction(promise, label) {
-			try {
-				const data = await promise;
-				if (!data.ok) { this.showNotice(data.error || `${label} failed`, 'err'); return; }
-			} catch (e) {
-				this.showNotice(`${label} failed: ${String(e?.message || e)}`, 'err');
-				return;
-			}
-			await this.afterMutation();
-		},
 
-		stageFile(f, next) {
+		/* Editor-side half of staging: remember where to move selection once the
+		   status refresh lands. SourceControl owns the git call itself. */
+		noteStageNavigation(f, nextPath) {
 			const advance = !f.directory && this.selected && !this.selected.staged
 				&& this.selected.path === f.path;
-			const successor = next || nextChangeFile(this.currentStatus.changes, f.path);
-			this._pendingStageNav = advance
-				? { from: f.path, nextPath: successor ? successor.path : null }
-				: null;
-			this.runAction(this.post('stage', { path: f.path }), 'stage');
-		},
-		unstageFile(f) { this.runAction(this.post('unstage', { path: f.path }), 'unstage'); },
-		stageAll() { this.runAction(this.post('stage', { all: true }), 'stage all'); },
-		unstageAll() { this.runAction(this.post('unstage', { all: true }), 'unstage all'); },
-
-		discardFile(f) {
-			const target = f && f.directory ? `folder "${f.path}" and all its contents` : `"${f.path}"`;
-			if (!confirm(`Discard changes to ${target}? This cannot be undone.`)) return;
-			this.runAction(this.post('discard', { path: f.path }), 'discard');
-		},
-		discardAll() {
-			if (!confirm('Discard ALL uncommitted working tree changes? This cannot be undone.')) return;
-			this.runAction(this.post('discard', { all: true }), 'discard all');
+			this._pendingStageNav = advance ? { from: f.path, nextPath } : null;
 		},
 
-		stageBlock() { const f = this.selectedEntry; if (f) this.stageFile(f); },
+		stageBlock() { const f = this.selectedEntry; if (f) this.SourceControl?.stageFile?.(f); },
 
 		/* Commit message lives in SourceControl (it owns the SCM input). */
 		setCommitMessage(text) {
 			if (this.SourceControl) this.SourceControl.commitMessage = String(text || '');
 		},
 
-		async doCommit(mode = 'commit') {
-			const msg = String(this.SourceControl?.commitMessage || '').trim();
-			if (!msg) {
-				// Like `git commit` / VSCode: open a temporary COMMIT_EDITMSG editor.
-				try {
-					const { data } = await axios.get('api/git/commit-msg.json');
-					if (data && data.ok) {
-						this.openFileForEdit({ path: data.path });
-						return;
-					}
-				} catch { /* fall through for commit-message failures */ }
-				this.showNotice('Please enter a commit message', 'err');
-				return;
-			}
-			try {
-				if (mode !== 'amend' && !this.currentStatus.staged.length) {
-					const s = await this.post('stage', { all: true });
-					if (!s.ok) { this.showNotice(s.error || 'stage failed', 'err'); return; }
-				}
-				const data = await this.post('commit', { message: msg, amend: mode === 'amend' });
-				if (!data.ok) { this.showNotice(data.error || 'commit failed', 'err'); await this.afterMutation(); return; }
-				this.setCommitMessage('');
-				// Reset the temporary message file so the next commit starts fresh.
-				this.post('write', { path: '.git/COMMIT_EDITMSG', content: '' }).catch(() => {});
-				this.showNotice(`Committed ${data.commit ? data.commit.slice(0, 8) : ''}`.trim(), 'ok');
-				if (mode === 'push' || mode === 'sync') {
-					const p = await this.post('push');
-					this.showNotice(p.ok ? 'Pushed to remote' : (p.error || 'push failed'), p.ok ? 'ok' : 'err');
-				}
-			} catch (e) {
-				this.showNotice(`commit failed: ${String(e?.message || e)}`, 'err');
-			}
-			await this.afterMutation();
+		/* Committing is implemented by SourceControl (it owns the SCM input);
+		   this delegator keeps programmatic callers — the commit-message editor
+		   close flow — working unchanged. */
+		doCommit(mode = 'commit') {
+			return this.SourceControl?.doCommit?.(mode);
 		},
 
 		/* ---- Ctrl+P quick open (VSCode "Go to File") ----
@@ -1816,7 +1694,7 @@ const self = new Vue({
 					&& (e.key === 'j' || e.key === 'J')) {
 					e.preventDefault();
 					if (this.currentActivity !== 'search') this.setActivity('search');
-					this.searchDetailsOpen = !this.searchDetailsOpen;
+					this.$nextTick(() => this.Search?.toggleDetails?.());
 					return;
 				}
 				// When the xterm.js terminal owns focus, let every other keystroke
@@ -2100,28 +1978,27 @@ const self = new Vue({
 });
 
 const {
-	currentStatus, selected, diff, diffLoading, openEditorsOpen,
+	currentStatus, selected, diff, diffLoading,
 	notice, expandedFolds, edits, saving,
 	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
-	loadStatus, selectFile, setView, openFileForEdit, previewExplorerFile, openTerminalFileAt, focusTerminalFolder,
+	selectFile, setView, openFileForEdit, openTerminalFileAt, focusTerminalFolder,
 	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
-	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
-	doCommit, toggleFold,
-	onRightInput, saveFile, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
+	stageBlock, revertBlock, leftPanePct,
+	toggleFold,
+	onRightInput, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
 	pickPathFile,
 	isPlainFile, editorTabs, activateTab, closeTab,
 	rightSelRange,
 	plainText, plainCaret, onPlainInput, onEditorCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
-	searchFocusPath, searchDetailsOpen, searchHistory,
+	searchFocusPath,
 	searchSidebarState, statusLoaded, settingsLoaded,
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
 	searchOpenPaths, openSearchEditorFromChild,
 	openSearchResult, onSearchEditorRun,
-	missingPaths, newUntitledFile, closeAllEditors,
-	openCreatedFile, explorerRefreshKey,
+	missingPaths,
 	quickOpen,
 	editorSwitch, selectEditorSwitch, cancelEditorSwitch,
 	clearRightSelection,

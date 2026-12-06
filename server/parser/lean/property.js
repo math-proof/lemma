@@ -242,13 +242,20 @@ export class LeanProperty extends LeanBinary {
                         return [arg.toLatex(syntax)];
                     }
                     break;
-                case 'softmax':
+                case 'softmax': {
                     if (syntax) syntax.softmax = true;
                     // `x.softmax` is a method; `Matrix.softmax A` / `Function.softmax x` is a
                     // namespace call: print `\operatorname{softmax}` and let the surrounding
                     // application supply the argument (never `softmax(Function)`).
                     if (LeanProperty.isNamespace(this.lhs)) return [];
-                    return [this.lhs.toLatex(syntax)];
+                    // The format already wraps the argument in `\left(...\right)`, so an
+                    // explicit source parenthesis around a plain expression would render
+                    // as `softmax((…))`. Unwrap it like `card` / `det` / `sqrt` do.
+                    let arg = this.lhs;
+                    if (arg instanceof L.LeanParenthesis && !(arg.arg instanceof L.LeanColon))
+                        arg = arg.arg;
+                    return [arg.toLatex(syntax)];
+                }
                 case 'sigmoid':
                     return [this.lhs.toLatex(syntax)];
                 case 'factorial':

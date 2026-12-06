@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.MulMul.eq.Mul_Mul
+public import Lemma.Nat.MulMul.eq.Mul_Mul
 public import Lemma.Rat.Div.eq.Mul_Inv
 open Nat Rat
 

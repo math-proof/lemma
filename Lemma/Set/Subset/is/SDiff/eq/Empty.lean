@@ -4,9 +4,9 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.Subset.is.SDiff.eq.Empty)
-- [comm](?lemma=Set.Subset.is.SDiff.eq.Empty)
-- [mp](?lemma=Set.Subset.is.SDiff.eq.Empty)
-- [mpr](?lemma=Set.Subset.is.SDiff.eq.Empty)
+- [comm](?lemma=Set.SDiff.eq.Empty.is.Subset)
+- [mp](?lemma=Set.SDiff.eq.Empty.of.Subset)
+- [mpr](?lemma=Set.Subset.of.SDiff.eq.Empty)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -9,7 +9,7 @@ public import Lemma.List.Slice.eq.DropTake
 public import Theorem.Nat.Lt.of.Lt.Lt
 public import Theorem.Nat.Le.of.Lt
 public import Lemma.Nat.NotLt.is.Ge
-public import Theorem.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.Ne
 
 public section
 

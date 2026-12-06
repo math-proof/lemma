@@ -6,9 +6,9 @@ open Complex
 /--
 attribute generated:
 - [path](?lemma=Complex.Add_MulI.is.Eq.Eq)
-- [comm](?lemma=Complex.Add_MulI.is.Eq.Eq)
-- [mp](?lemma=Complex.Add_MulI.is.Eq.Eq)
-- [mpr](?lemma=Complex.Add_MulI.is.Eq.Eq)
+- [comm](?lemma=Complex.Eq.Eq.is.Add_MulI)
+- [mp](?lemma=Complex.Eq.Eq.of.Add_MulI)
+- [mpr](?lemma=Complex.Add_MulI.of.Eq.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

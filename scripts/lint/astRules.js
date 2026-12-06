@@ -12,7 +12,7 @@ import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -359,6 +359,56 @@ function instanceVariant(ctx, node) {
 }
 
 /**
+ * `let x : A → B := fun a => e` → `let x (a : A) : B := e`.
+ * One non-dependent arrow and one `fun` binder. A bare binder takes `A`; a typed
+ * binder must already be `A`. Patterns, several binders, `(x : A) → B`, and `→ₗ` stay.
+ * Not an AGENTS.md rule.
+ */
+function letFunBinder(ctx, node) {
+    const {
+        LeanAssign, LeanColon, Lean_rightarrow, Lean_fun, LeanRightarrow, Lean_mapsto, LeanToken, LeanParenthesis,
+    } = Lean.classes;
+    if (node.operator !== 'let' || node.inst) return;
+    const assign = node.args?.[0];
+    if (!(assign instanceof LeanAssign)) return;
+    const colon = assign.lhs;
+    if (!(colon instanceof LeanColon) || !(colon.lhs instanceof LeanToken)) return;
+    let arrow = colon.rhs;
+    while (arrow instanceof LeanParenthesis) arrow = arrow.arg;
+    if (!(arrow instanceof Lean_rightarrow) || arrow.subscript || arrow.modifier) return;
+    // `(x : A) → B` is a dependent arrow, not `A → B`.
+    if (unwrapParens(arrow.lhs) instanceof LeanColon) return;
+    let value = assign.rhs;
+    while (value instanceof LeanParenthesis) value = value.arg;
+    if (!(value instanceof Lean_fun) || value.is_match_lambda) return;
+    const lam = value.arg;
+    if (!(lam instanceof LeanRightarrow) && !(lam instanceof Lean_mapsto)) return;
+    const binder = singleFunBinder(lam.lhs);
+    if (!binder) return;
+    if (binder.typeNode && collapse(String(binder.typeNode)) !== collapse(String(arrow.lhs))) return;
+    const sp = (n) => String(n).replace(/\s+/g, ' ').trim();
+    const show = (s) => (s.length > 100 ? `${s.slice(0, 97)}…` : s);
+    const typeText = binder.typeNode ? sp(binder.typeNode) : sp(arrow.lhs);
+    const before = `let ${colon.lhs.text} : ${sp(arrow)} := fun ${sp(lam.lhs)} ${lam.operator} ${sp(lam.rhs)}`;
+    const after = `let ${colon.lhs.text} (${binder.name} : ${typeText}) : ${sp(arrow.rhs)} := ${sp(lam.rhs)}`;
+    ctx.warnAst('let-fun-binder', node,
+        `\`${show(before)}\` → \`${show(after)}\`: write the function parameter on \`let\``,
+        1);
+}
+
+/** One `fun` binder: a name, or `(name : type)` / `name : type`. Patterns and `i j` are rejected. */
+function singleFunBinder(lhs) {
+    const { LeanToken, LeanParenthesis, LeanColon, LeanArgsSpaceSeparated } = Lean.classes;
+    let n = lhs;
+    if (n instanceof LeanParenthesis) n = n.arg;
+    if (n instanceof LeanToken) return { name: n.text, typeNode: null };
+    if (!(n instanceof LeanColon)) return null;
+    const names = n.lhs instanceof LeanArgsSpaceSeparated ? n.lhs.args : [n.lhs];
+    if (names.length !== 1 || !(names[0] instanceof LeanToken)) return null;
+    return { name: names[0].text, typeNode: n.rhs };
+}
+
+/**
  * `have h : T :=⏎ calc …`: the tree keeps the line break as a `LeanArgsNewLineSeparated` wrapping the `calc`
  * (the same-line form `:= calc` has the `LeanCalc` itself as the right-hand side).
  */
@@ -556,7 +606,12 @@ function finGetElemApp(ctx, sink, decl) {
     while (region instanceof LeanAssign) region = region.lhs;
     if (region instanceof LeanColon) region = region.lhs;
     if (region) markBinders(region);
+    const colons = [];
+    const applications = [];
     for (const n of walk(decl)) {
+        if (n instanceof LeanColon) colons.push(n);
+        if (n instanceof LeanArgsSpaceSeparated && n.args.length === 2 && n.args[0] instanceof LeanToken)
+            applications.push(n);
         if ((n instanceof Lean_forall || n instanceof Lean_exists) && n.bound) markBinders(n.bound);
         else if (n instanceof Lean_fun) {
             if (n.arg instanceof LeanRightarrow) markBinders(n.arg.lhs);
@@ -572,8 +627,7 @@ function finGetElemApp(ctx, sink, decl) {
         const names = lhs instanceof LeanArgsSpaceSeparated ? lhs.args : [lhs];
         for (const nm of names) if (nm instanceof LeanToken) binders.set(nm.text, info);
     };
-    for (const n of walk(decl)) {
-        if (!(n instanceof LeanColon)) continue;
+    for (const n of colons) {
         const parent = n.parent;
         if (!binderParens.has(parent)) continue;
         const type = n.rhs;
@@ -596,10 +650,9 @@ function finGetElemApp(ctx, sink, decl) {
     matrixNotes.push("drop redundant parens around the resulting GetElem (`Matrix.rotary' θ[i]`, not `Matrix.rotary' (θ[i])`)");
     matrixNotes.push('run `node scripts/lemmaMove.js` afterwards (the rewrite changes the derived lemma path)');
     const matrixSuffix = `; ${matrixNotes.join('; ')}`;
-    for (const n of walk(decl)) {
-        if (!(n instanceof LeanArgsSpaceSeparated) || n.args.length !== 2) continue;
+    for (const n of applications) {
         const head = n.args[0];
-        if (!(head instanceof LeanToken) || !binders.has(head.text)) continue;
+        if (!binders.has(head.text)) continue;
         // `{p q : Fin d → Prop}`: a binder's name list is not an application
         if (n.parent instanceof LeanColon && n.parent.lhs === n) continue;
         // `fun f t => …` / `λ f t => …`: a lambda's binder list is not an application
@@ -610,15 +663,16 @@ function finGetElemApp(ctx, sink, decl) {
         // `det M fun …`: the parser groups a trailing `fun` with the preceding argument, so `M` is
         // a tail argument of the outer application, not the applied function
         if (n.parent instanceof LeanArgsSpaceSeparated && n.parent.args[0] !== n) continue;
+        const info = binders.get(head.text);
         // `f ⟨i, h⟩`: the function-view translation of `v.get ⟨i, h⟩` keeps the application form —
         // the bracket needs an ascription (`f[(⟨i, h⟩ : Fin n)]`) and reads worse than the applied
-        // Fin literal, so an anonymous-constructor index is exempt for functions.
-        if (unwrapParens(n.args[1]) instanceof LeanAngleBracket) continue;
-        const info = binders.get(head.text);
+        // Fin literal, so an anonymous-constructor index is exempt for functions. A Fin-matrix
+        // still warns, and the message asks for the ascription.
+        const anon = unwrapParens(n.args[1]) instanceof LeanAngleBracket;
+        if (info.kind !== 'matrix' && anon) continue;
         if (info.kind === 'matrix') {
             // `A ⟨…⟩` must become `A[(⟨…⟩ : Fin m)]`, not `A[⟨…⟩]`: the bare constructor is
             // ambiguous with the ℕ-indexed function `GetElem` reached by unfolding `Matrix`.
-            const anon = unwrapParens(n.args[1]) instanceof LeanAngleBracket;
             const ascription = anon ? `; ascribe the anonymous-constructor index (\`${head.text}[(⟨…⟩ : ${info.row})]\`)` : '';
             sink.warnAst('fin-getelem-app', n,
                 `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-matrix \`${head.text}\`${ascription}${matrixSuffix}`,
@@ -1097,6 +1151,11 @@ function parenRedundantPow(ctx, node) {
  * - `Lean_partial`: only as the RHS of `*`/`/` (LHS would swallow the operator into the partial
  *   scope: `∂[t] u * μ` ≠ `(∂[t] u) * μ`).
  * - Space-separated application: both sides of `*`/`/` (`(f x) * g`, `f * (g x)`).
+ * - Plain `×` is Lean `infixr:35`, but `Lean_times` is priority 72, so a term reparse
+ *   treats `×` as tighter than `+`/`*`. Keep parentheses when a `×` is the operand of
+ *   a different operator: `(a × b) + c` is not `a × b + c`, and `a + (b × c)` is not
+ *   `a + b × c`. A `×` chain is right-associative, so
+ *   `(ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜))` is `(ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜)`.
  * - Skip repo `⬝ᵥ` (`Dot.dot` via `pathDotV` / `infixl:72 (priority := 2000)`, Mathlib `dotProduct` fallback)
  *   as the parent or the parenthesized child (Random / importance_sampling: dropping those parens does not compile).
  * - Skip when the parenthesized child's right spine ends at `fun` (the lambda would swallow
@@ -1110,6 +1169,12 @@ function parenRedundantPow(ctx, node) {
 /** Repo `⬝ᵥ` (`Dot.dot`): `pathDotV` in `Instance/Data/Vector/Basic/Dot.lean` tries `Dot.dot` first
  * (path tsums, no `Fintype`), then falls back to Mathlib `dotProduct`. Also
  * `infixl:72 (priority := 2000) " ⬝ᵥ " => Dot.dot`. Not a `*`/`+`-style operator for this rule. */
+function isPlainTimes(node) {
+    const { Lean_times } = Lean.classes;
+    // `×ˢ` / `×ₖ` carry a script and are not Lean's `infixr:35` product.
+    return !!Lean_times && node instanceof Lean_times && !node.subscript && !node.superscript;
+}
+
 function isDotV(node) {
     const { Lean_cdotp } = Lean.classes;
     return !!Lean_cdotp && node instanceof Lean_cdotp && node.subscript === 'ᵥ';
@@ -1225,7 +1290,7 @@ function parenRedundantBinder(ctx, node) {
         2);
 }
 
-function parenRedundantArith(ctx, node) {
+function parenRedundantArith(ctx, node, parseEditedTerm) {
     const {
         LeanParenthesis, LeanArithmetic, LeanBigOperator, LeanDiv, LeanColon,
         Lean_sqrt, LeanPow, LeanUnaryArithmeticPost, LeanNeg, LeanPlus,
@@ -1251,9 +1316,8 @@ function parenRedundantArith(ctx, node) {
         const op = parent.operator;
         const inner = String(arg).trim();
         if (!inner) return;
-        const withParens = parseTermNode(`${op}(${inner})`);
-        const withoutParens = parseTermNode(`${op}${inner}`);
-        if (!withParens || !withoutParens || !sameShape(withParens, withoutParens)) return;
+        const withoutParens = parseEditedTerm(`${op}${inner}`);
+        if (!withoutParens || !sameShape(parent, withoutParens)) return;
         const text = inner.replace(/\s+/g, ' ');
         const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
         ctx.warnAst('paren-redundant-arith', node,
@@ -1266,6 +1330,11 @@ function parenRedundantArith(ctx, node) {
     const head = unwrapParens(arg);
     if (head && ASCRIPTION_KEEP_PARENS.has(head.constructor?.name || '')) return;
     if (!(parent instanceof LeanArithmetic)) return;
+    // Parser priority 72 makes `×` look tighter than `+`/`*`. Lean's `×` is
+    // `infixr:35`. Parentheses around a product stay when the parent is some
+    // other operator. A product whose parent is itself `×` is the right-associated
+    // chain: `(α) × ((β) × (γ))` is `(α) × (β) × (γ)`.
+    if (isPlainTimes(head) && !isPlainTimes(parent)) return;
     // lean.js can attach a postfix power after the entire product in `a * (√(x))²`.
     // Keep the root grouped when dropping the pair would expose it to that power.
     if (head instanceof Lean_sqrt && (parent instanceof LeanPow ||
@@ -1303,18 +1372,14 @@ function parenRedundantArith(ctx, node) {
         if (onRhs && up instanceof LeanArithmetic && up.lhs === parent && (up.constructor.input_priority ?? 0) > sNode) return;
     }
 
-    // Re-parse the parent with and without this paren pair: redundant iff the trees coincide.
+    // Parse the edited parent and compare it with the original AST node.
     // This covers repo term macros (`∇[x] …`, `∂[x] …`, `∑ …`), applications, and nested binary
     // chains without a precedence table, and stays conservative for lambdas / `if` / `let` / `match`.
     const op = parent.operator;
     if (typeof op !== 'string' || !op) return;
     const inner = String(arg).replace(/^\s+|\s+$/g, '');
-    const lhsWith = onLhs ? `(${inner})` : String(parent.lhs);
-    const rhsWith = onRhs ? `(${inner})` : String(parent.rhs);
-    const parsedWith = parseTermNode(`${lhsWith} ${op} ${rhsWith}`);
-    const parsedWithout = parseTermNode(`${onLhs ? inner : lhsWith} ${op} ${onRhs ? inner : rhsWith}`);
-    if (!parsedWith || !parsedWithout) return;
-    if (!sameShape(parsedWith, parsedWithout)) return;
+    const parsedWithout = parseEditedTerm(`${onLhs ? inner : parent.lhs} ${op} ${onRhs ? inner : parent.rhs}`);
+    if (!parsedWithout || !sameShape(parent, parsedWithout)) return;
 
     const text = inner.replace(/\s+/g, ' ');
     const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
@@ -1331,7 +1396,7 @@ function parenRedundantArith(ctx, node) {
  * match, `let`, `do`, `calc`, …). `(((e)) : T)` drops every inner pair. Not an AGENTS.md rule
  * (user request via Real / Softmax).
  */
-function parenRedundantAscription(ctx, node) {
+function parenRedundantAscription(ctx, node, parseEditedTerm) {
     const { LeanParenthesis, LeanColon } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
     const colon = node.arg;
@@ -1344,7 +1409,7 @@ function parenRedundantAscription(ctx, node) {
     if (ASCRIPTION_KEEP_PARENS.has(value.constructor?.name || '')) return;
     // re-parse the shortened spelling: it must still be the same ascription
     const type = String(colon.rhs);
-    const parsed = unwrapParens(parseTermNode(`(${String(value)} : ${type})`));
+    const parsed = unwrapParens(parseEditedTerm(`(${String(value)} : ${type})`));
     if (!(parsed instanceof LeanColon)) return;
     if (collapse(String(parsed.lhs)) !== collapse(String(value))) return;
     if (collapse(String(parsed.rhs)) !== collapse(type)) return;
@@ -1783,55 +1848,216 @@ function maxHeartbeats(ctx, node) {
         `maxHeartbeats ${budget} is not strictly below 1000000; try ${budget / 2n}`);
 }
 
+/** 1-based column of the first `word` on a 1-based source line, or 1. */
+function keywordCol(ctx, line, word) {
+    const l = ctx.P?.code?.[line - 1] ?? '';
+    const at = l.search(new RegExp(`(?<![\\w.'])${word}\\b`));
+    return at >= 0 ? at + 1 : 1;
+}
+
+/**
+ * Tactic checks that are a node, a parent, or the next sibling. The text scans in
+ * `proofRules.js` stay as the fallback when the file does not parse. Column rules
+ * (`calc` alignment, `hole-question`) stay on the text: the tree has no columns and
+ * does not keep the `?name` / `?_` spelling.
+ */
+function proofStructure(ctx, tree) {
+    const on = (id) => ctx.ruleEnabled(id) && ctx.astCovered.has(id);
+    const wantRcases = on('tactic-rcases');
+    const wantCases = on('tactic-by-cases');
+    const wantByCalc = on('by-calc');
+    const wantCalcBr = on('calc-in-brackets');
+    const wantFrom = on('from-by');
+    const wantByExact = on('by-exact');
+    const wantTerm = on('term-mode-exact');
+    const wantJoint = on('joint-random-symbol');
+    if (!(wantRcases || wantCases || wantByCalc || wantCalcBr || wantFrom || wantByExact || wantTerm || wantJoint)) return;
+    const {
+        LeanTactic, LeanBy, LeanCalc, LeanParenthesis, LeanBracket, LeanSequentialTacticCombinator,
+        LeanFrom, LeanStatements, LeanArgsSemicolonSeparated, LeanArgsSpaceSeparated, LeanToken,
+        LeanLemma, LeanTheorem, LeanAssign, LeanColon, LeanArgsCommaSeparated, LeanCaret,
+    } = Lean.classes;
+    const warn = (rule, node, word, msg) => {
+        if (typeof node?.line !== 'number') return;
+        ctx.warn(rule, node.line, keywordCol(ctx, node.line, word), msg);
+    };
+    const seqAfter = (n) => {
+        if ((n.args || []).some((a) => a instanceof LeanSequentialTacticCombinator)) return true;
+        const p = n.parent;
+        if (!p?.args) return false;
+        const i = p.args.indexOf(n);
+        return p.args[i + 1] instanceof LeanSequentialTacticCombinator;
+    };
+    const nearestBracket = (n) => {
+        for (let p = n.parent; p; p = p.parent) {
+            if (p instanceof LeanParenthesis || p instanceof LeanBracket) return p;
+        }
+        return null;
+    };
+    const byThenCalc = (calc) => {
+        if (calc.parent instanceof LeanBy) return true;
+        const p = calc.parent;
+        if (!(p instanceof LeanStatements) || !(p.parent instanceof LeanBy)) return false;
+        const first = (p.args || []).find((a) => a && !(a instanceof LeanCaret));
+        return first === calc;
+    };
+    for (const n of walk(tree)) {
+        if (wantRcases && n instanceof LeanTactic && n.tacticName === 'rcases') {
+            const arg = n.args?.[0];
+            if (arg instanceof LeanColon || arg instanceof LeanArgsCommaSeparated) continue;
+            warn('tactic-rcases', n, 'rcases', 'use `obtain ⟨…⟩ := h` instead of `rcases h with ⟨…⟩`');
+        }
+        if (wantCases && n instanceof LeanTactic && n.tacticName === 'by_cases' && !seqAfter(n)) {
+            warn('tactic-by-cases', n, 'by_cases', 'use `if h : p then … else …` instead of `by_cases h : p`');
+        }
+        if (n instanceof LeanCalc) {
+            if (wantByCalc && byThenCalc(n))
+                warn('by-calc', n, 'calc', 'use `calc` directly instead of `by calc`');
+            if (wantCalcBr) {
+                const br = nearestBracket(n);
+                if (br instanceof LeanBracket)
+                    warn('calc-in-brackets', n, 'calc', '`calc` inside the `[…]` of rw/erw/simp: prove it with a separate step');
+                else if (br instanceof LeanParenthesis)
+                    warn('calc-in-brackets', n, 'calc', '`calc` inside `(…)` as an argument: prove it with a separate step');
+            }
+        }
+        if (wantFrom && n instanceof LeanFrom) {
+            const p = n.parent;
+            const i = p?.args?.indexOf(n) ?? -1;
+            const next = i >= 0 ? p.args[i + 1] : null;
+            if (next instanceof LeanBy || n.arg instanceof LeanBy)
+                warn('from-by', n, 'from', '`show T from by tac` → `show T by tac` (or `show T from e`)');
+        }
+        if (wantByExact && n instanceof LeanBy) {
+            const body = n.arg ?? n.args?.[0];
+            if (body instanceof LeanTactic && body.tacticName === 'exact' && body.line === n.line
+                && !(n.parent instanceof LeanArgsSemicolonSeparated))
+                warn('by-exact', n, 'by', '`by exact e` → `e`');
+        }
+        if (wantJoint && n instanceof LeanArgsSpaceSeparated) {
+            const args = (n.args || []).filter((a) => a && !(a instanceof LeanCaret));
+            if (args[0] instanceof LeanToken && args[0].text === 'JointRandomSymbol' && args.length === 3) {
+                const parts = [];
+                const flat = (node) => {
+                    let t = node;
+                    while (t instanceof LeanParenthesis) t = t.arg;
+                    if (t instanceof LeanArgsSpaceSeparated) {
+                        const xs = (t.args || []).filter((a) => a && !(a instanceof LeanCaret));
+                        if (xs[0] instanceof LeanToken && xs[0].text === 'JointRandomSymbol' && xs.length === 3) {
+                            flat(xs[1]); flat(xs[2]); return;
+                        }
+                    }
+                    const s = String(node).replace(/\s+/g, ' ').trim();
+                    parts.push(s.length > 80 ? `${s.slice(0, 77)}…` : s);
+                };
+                flat(args[1]); flat(args[2]);
+                const sug = `(${parts.join(', ')})`;
+                const shown = sug.length > 180 ? `${sug.slice(0, 177)}…` : sug;
+                warn('joint-random-symbol', args[0], 'JointRandomSymbol',
+                    `\`JointRandomSymbol\` → \`${shown}\` (any occurrence; a nested spine on either side flattens into one tuple)`);
+            }
+        }
+        if (wantTerm && (n instanceof LeanLemma || n instanceof LeanTheorem)) {
+            const assign = n.assignment;
+            const by = assign instanceof LeanAssign ? assign.rhs : null;
+            if (!(by instanceof LeanBy)) continue;
+            const body = by.arg ?? by.args?.[0];
+            let exact = null;
+            if (body instanceof LeanTactic && body.tacticName === 'exact') exact = body;
+            else if (body instanceof LeanStatements) {
+                const tacs = (body.args || []).filter((a) => a && !(a instanceof LeanCaret));
+                if (tacs.length === 1 && tacs[0] instanceof LeanTactic && tacs[0].tacticName === 'exact') exact = tacs[0];
+            }
+            if (!exact) continue;
+            const arg = (exact.args || []).find((a) => a && !(a instanceof LeanCaret));
+            if (!arg) continue;
+            const byLine = (by._birthLine ?? by.line) - 1;
+            const byCol = keywordCol(ctx, byLine + 1, 'by') - 1;
+            let term = String(arg).replace(/\s+/g, ' ').trim();
+            if (term.length > 60) term = `${term.slice(0, 59)}…`;
+            const to = (exact.line ?? by.line) - 1;
+            (ctx.termModeExact ??= []).push({ from: byLine, to, byLine, byCol });
+            ctx.warn('term-mode-exact', byLine + 1, byCol + 1,
+                `the proof is a single \`exact\`: use term mode — \`… :=\` (no \`by\`) / \`-- proof\` / \`  ${term}\` (the term without \`exact\`, 2-indented, as in Lemma/Random/Measurable_R.lean); this takes precedence over "prefer \`apply\` instead of \`exact\`"`);
+        }
+    }
+}
+
 export function astRules(ctx, tree) {
-    redundantPublicTheorem(ctx, tree);
-    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section, Lean_set_option } = Lean.classes;
+    proofStructure(ctx, tree);
+    const enabled = ctx.ruleEnabled;
+    const editedTerms = new Map();
+    const parseEditedTerm = (text) => {
+        if (!editedTerms.has(text)) editedTerms.set(text, parseTermNode(text));
+        return editedTerms.get(text);
+    };
+    if (enabled('redundant-public-theorem')) redundantPublicTheorem(ctx, tree);
+    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section, LeanSetOption } = Lean.classes;
     // findings are emitted in source order (pre-order index of the quoted node) so that `ctx.warnAst` can locate
     // each statement with a forward-moving cursor
     const order = new Map();
     const found = [];
-    const lemmaFile = ctx.astCovered.has('decl-keyword-dir') && isLemmaPath(ctx.file);
+    const wantDeclDir = enabled('decl-keyword-dir') && ctx.astCovered.has('decl-keyword-dir') && ctx.isLemmaFile;
+    const lemmaFile = wantDeclDir && isLemmaPath(ctx.file);
     const inLemma = isLemmaPath(ctx.file);
+    const declNodes = new Set();
+    const theorems = [];
     // `quoteAs`: text to quote instead of the node's own reprint (the node still fixes the source order)
-    const sink = { warnAst: (rule, node, msg, maxLines, follow, quoteAs, extra, sequential = false) => found.push({ rule, node, msg, maxLines, follow, quoteAs, extra, sequential }) };
+    const sink = { warnAst(rule, node, msg, maxLines, follow, quoteAs, extra, sequential = false) {
+        if (enabled(rule)) found.push({ rule, node, msg, maxLines, follow, quoteAs, extra, sequential });
+    } };
     for (const node of walk(tree)) {
         order.set(node, order.size);
         if (node instanceof LeanLemma || node instanceof LeanTheorem || node instanceof LeanDef) found.push({ anchor: declName(node), node });
-        if (node instanceof LeanTheorem && lemmaFile) declKeywordDir(ctx, node);
+        if ((node instanceof LeanLemma || node instanceof LeanTheorem) && !declNodes.has(node)) {
+            declNodes.add(node);
+            if (node instanceof LeanTheorem && lemmaFile) theorems.push(node);
+        }
         if (node instanceof LeanLemma || node instanceof LeanTheorem) {
-            publicLemma(sink, node, inLemma);
-            const bs = givenBinders(node);
-            givenImplicitDep(sink, node, bs);
-            givenPropConsecutive(sink, bs);
+            if (enabled('public-lemma')) publicLemma(sink, node, inLemma);
+            if (enabled('given-implicit-dep') || enabled('given-prop-consecutive')) {
+                const bs = givenBinders(node);
+                if (enabled('given-implicit-dep')) givenImplicitDep(sink, node, bs);
+                if (enabled('given-prop-consecutive')) givenPropConsecutive(sink, bs);
+            }
             // comparisons are style, so only the signature (given hypotheses + conclusion) is checked; proof
             // bodies (`have`, `show`, `rw`, `simp`, `exact`, …) may legitimately compare against a literal
-            for (const signatureNode of walk(node.assignment?.lhs)) literalLeftComparison(sink, signatureNode);
-            dotNotation(sink, node);
-            finGetElemApp(ctx, sink, node);
-            matrixShapeNotation(ctx, sink, node);
+            if (enabled('literal-left-comparison')) {
+                for (const signatureNode of walk(node.assignment?.lhs)) literalLeftComparison(sink, signatureNode);
+            }
+            if (enabled('dot-notation')) dotNotation(sink, node);
+            if (enabled('fin-getelem-app')) finGetElemApp(ctx, sink, node);
+            if (enabled('matrix-shape-notation')) matrixShapeNotation(ctx, sink, node);
         }
-        else if (node instanceof LeanStatements || node instanceof LeanArgsNewLineSeparated) haveInlineOnce(sink, node);
+        else if (node instanceof LeanStatements || node instanceof LeanArgsNewLineSeparated) {
+            if (enabled('have-inline-once')) haveInlineOnce(sink, node);
+        }
         else if (node instanceof LeanLet) {
-            instanceVariant(sink, node);
-            calcAfterAssign(sink, node);
-            haveUnderscore(sink, node);
+            if (enabled('tactic-haveI') || enabled('tactic-letI')) instanceVariant(sink, node);
+            if (enabled('let-fun-binder')) letFunBinder(sink, node);
+            if (enabled('calc-after-assign')) calcAfterAssign(sink, node);
+            if (enabled('have-underscore')) haveUnderscore(sink, node);
         }
-        else if (node instanceof Lean_section) publicSection(sink, node, inLemma);
-        else if (node instanceof Lean_set_option) maxHeartbeats(ctx, node);
+        else if (node instanceof Lean_section) {
+            if (enabled('public-section')) publicSection(sink, node, inLemma);
+        }
+        else if (node instanceof LeanSetOption) {
+            if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
+        }
         else {
-            parenGetElem(sink, node);
-            finIndexVal(sink, node);
-            getelemExplicitApp(sink, node);
-            parenAppArg(sink, node);
-            parenRedundantType(sink, node);
-            parenRedundantSumSub(sink, node);
-            parenRedundantPow(sink, node);
-            parenRedundantBinder(sink, node);
-            parenRedundantArith(sink, node);
-            parenRedundantAscription(sink, node);
-            preferUnicodeType(sink, node);
-            preferUnicodePow(sink, node);
-            rangeBinder(sink, node);
+            if (enabled('paren-getelem')) parenGetElem(sink, node);
+            if (enabled('fin-index-val')) finIndexVal(sink, node);
+            if (enabled('getelem-explicit-app')) getelemExplicitApp(sink, node);
+            if (enabled('paren-apparg')) parenAppArg(sink, node);
+            if (enabled('paren-redundant-type')) parenRedundantType(sink, node);
+            if (enabled('paren-redundant-sum-sub')) parenRedundantSumSub(sink, node);
+            if (enabled('paren-redundant-pow')) parenRedundantPow(sink, node);
+            if (enabled('paren-redundant-binder')) parenRedundantBinder(sink, node);
+            if (enabled('paren-redundant-arith')) parenRedundantArith(sink, node, parseEditedTerm);
+            if (enabled('paren-redundant-ascription')) parenRedundantAscription(sink, node, parseEditedTerm);
+            if (enabled('prefer-unicode-type')) preferUnicodeType(sink, node);
+            if (enabled('prefer-unicode-pow')) preferUnicodePow(sink, node);
+            if (enabled('range-binder')) rangeBinder(sink, node);
         }
     }
     found.sort((a, b) => order.get(a.node) - order.get(b.node));
@@ -1877,6 +2103,16 @@ export function astRules(ctx, tree) {
             // a declaration: restart the search at its line (from the text scanner) so repeated binders resolve per lemma
             const d = ctx.decls.find((x) => x.name === f.anchor && x.line >= ctx.astCursor);
             if (d) ctx.astCursor = d.line;
+        }
+    }
+    // Same count `countLemmaTheoremNodes` used to take in its own walk. A mismatch
+    // leaves `decl-keyword-dir` to the text scan (`ctx.declKeywordDirFallback`).
+    if (wantDeclDir) {
+        const textCount = ctx.decls.filter((d) => d.kind === 'lemma' || d.kind === 'theorem').length;
+        if (declNodes.size === textCount) {
+            for (const thm of theorems) declKeywordDir(ctx, thm);
+        } else {
+            ctx.declKeywordDirFallback = true;
         }
     }
 }

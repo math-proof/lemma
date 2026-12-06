@@ -1,6 +1,13 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=List.Eq_Replicate.is.EqLength.All_Eq)
+- [mp](?lemma=List.EqLength.All_Eq.of.Eq_Replicate)
+- [mpr](?lemma=List.Eq_Replicate.of.EqLength.All_Eq)
+-/
 @[path, mp, mpr]
 private lemma main
 -- given
@@ -14,3 +21,4 @@ private lemma main
 
 
 -- created on 2025-08-02
+-- updated on 2026-12-06

@@ -28,7 +28,7 @@ public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
 public import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
 public import Lemma.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
 public import Lemma.List.GtLength_0.of.Cons.in.CartesianProduct
-public import Theorem.List.EqCons_Tail.of.GtLength_0
+public import Lemma.List.EqCons_Tail.of.GtLength_0
 public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
 public import Lemma.List.EraseIdxTail.eq.TailEraseIdx.of.Lt_SubLength_1
 public import Lemma.List.Sub_1.lt.LengthTail.of.In_Ioo0Length

@@ -21,10 +21,10 @@ private lemma left
 /--
 attribute generated:
 - [path](?lemma=Nat.LeAddS.is.Le)
-- [comm](?lemma=Nat.LeAddS.is.Le)
-- [mp.comm 8](?lemma=Nat.LeAddS.is.Le)
-- [mpr.comm 4](?lemma=Nat.LeAddS.is.Le)
-- [comm.is](?lemma=Nat.LeAddS.is.Le)
+- [comm](?lemma=Nat.Le.is.LeAddS)
+- [mp.comm 8](?lemma=Nat.Ge.of.GeAddS)
+- [mpr.comm 4](?lemma=Nat.GeAddS.of.Ge)
+- [comm.is](?lemma=Nat.GeAddS.is.Ge)
 -/
 @[path, comm, mp.comm 8, mpr.comm 4, comm.is]
 private lemma main

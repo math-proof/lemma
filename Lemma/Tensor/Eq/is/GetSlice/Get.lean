@@ -6,9 +6,9 @@ open Tensor List Nat
 /--
 attribute generated:
 - [path](?lemma=Tensor.Eq.is.GetSlice.Get)
-- [comm](?lemma=Tensor.Eq.is.GetSlice.Get)
-- [mp](?lemma=Tensor.Eq.is.GetSlice.Get)
-- [mpr](?lemma=Tensor.Eq.is.GetSlice.Get)
+- [comm](?lemma=Tensor.GetSlice.Get.is.Eq)
+- [mp](?lemma=Tensor.GetSlice.Get.of.Eq)
+- [mpr](?lemma=Tensor.Eq.of.GetSlice.Get)
 -/
 @[path, comm, mp, mpr]
 private lemma main

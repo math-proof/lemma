@@ -20,12 +20,12 @@ public import Def.Data.Tensor.VStack
 public import Lemma.Bool.HEq.of.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
-public import Theorem.Nat.MulMul.eq.Mul_Mul
+public import Lemma.Nat.MulMul.eq.Mul_Mul
 public import Lemma.List.MapEnumerate.eq.Cons_MapEnumerate.of.All_Eq
 public import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
 public import Lemma.List.LengthDrop_1.ge.Sub_1.of.GeLength.Gt_1
 public import Lemma.List.GtLength_0.of.Cons.in.CartesianProduct
-public import Theorem.List.EqCons_Tail.of.GtLength_0
+public import Lemma.List.EqCons_Tail.of.GtLength_0
 public import Lemma.List.LengthTake.gt.Zero.of.LengthTake.gt.Zero
 public import Lemma.List.In_CartesianProduct.of.In_CartesianProductCons
 public import Lemma.List.Lt.of.In_CartesianProductCons

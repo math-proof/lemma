@@ -569,7 +569,7 @@ export function isImportOnly(source) {
     if (kind === "Lean_import" || kind === "Lean_namespace" ||
         kind === "Lean_section" || kind === "Lean_end") continue;
     if (kind === "LeanToken" && String(node).trim() === "module") continue;
-    if (kind === "Lean_open" || kind === "Lean_set_option") {
+    if (kind === "Lean_open" || kind === "LeanSetOption") {
       if (node.localCommand || node.local || containsDeclaration(node)) return false;
       continue;
     }

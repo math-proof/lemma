@@ -5,19 +5,21 @@ import { fileURLToPath } from 'node:url';
 import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.js';
 import { REPO_ROOT, fileExists } from '../server/lean/modulePath.js';
 import { applyLintFixes, lintLeanFile } from './lint/index.js';
-import { get_lake_path, get_lean_env, spawnLakeLean } from '../server/lean/echo2vue.js';
+
+const usage = 'usage: node scripts/lint.js [--fix | --no-compile] <lean-file-or-module>';
 
 async function main() {
   const args = process.argv.slice(2).filter((a) => a !== '--');
   if (args.includes('-h') || args.includes('--help')) {
-    console.error('usage: node scripts/lint.js [--fix] <lean-file-or-module>');
+    console.error(usage);
     process.exit(0);
   }
   const fix = args.includes('--fix');
+  const compile = !args.includes('--no-compile');
 
   const leanInput = args.find((a) => !a.startsWith('-')) || (await promptLeanInput());
   if (!leanInput) {
-    console.error('usage: node scripts/lint.js [--fix] <lean-file-or-module>');
+    console.error(usage);
     process.exit(2);
   }
 
@@ -26,7 +28,7 @@ async function main() {
     const { abs, module } = resolveLeanFile(leanInput);
     if (!fileExists(abs)) throw new Error(`file not found: ${abs}`);
     const source = fs.readFileSync(abs, 'utf8');
-    const { source: fixed, applied } = applyLintFixes(source, { file: module });
+    const { source: fixed, applied, stable } = applyLintFixes(source, { file: module });
     console.log(abs);
     if (fixed === source) {
       console.log('no fixes');
@@ -35,24 +37,28 @@ async function main() {
     fs.writeFileSync(abs, fixed);
     const rules = [...new Set(applied.map((a) => a.rule))].join(', ');
     console.log(`fixed ${applied.length} occurrence(s): ${rules}`);
-    const left = applyLintFixes(fixed, { file: module });
-    if (left.source !== fixed) console.log(`note: ${left.applied.length} further occurrence(s) need a re-run`);
+    if (!stable) console.log('note: reached the fix round limit; re-run to check for further fixes');
     return;
   }
 
   const { abs, module } = resolveLeanFile(leanInput);
   if (!fileExists(abs)) throw new Error('file not found: ' + abs);
-  const compilation = await spawnLakeLean(get_lake_path(), ['env', 'lean', abs], {
-    cwd: REPO_ROOT,
-    env: get_lean_env(REPO_ROOT),
-  });
-  if (compilation.error) throw compilation.error;
-  console.log(abs);
-  if (compilation.stdout) process.stdout.write(compilation.stdout);
-  if (compilation.stderr) process.stderr.write(compilation.stderr);
-  if (compilation.status !== 0) {
-    process.exitCode = compilation.status || 1;
-    return;
+  if (compile) {
+    const { get_lake_path, get_lean_env, spawnLakeLean } = await import('../server/lean/echo2vue.js');
+    const compilation = await spawnLakeLean(get_lake_path(), ['env', 'lean', abs], {
+      cwd: REPO_ROOT,
+      env: get_lean_env(REPO_ROOT),
+    });
+    if (compilation.error) throw compilation.error;
+    console.log(abs);
+    if (compilation.stdout) process.stdout.write(compilation.stdout);
+    if (compilation.stderr) process.stderr.write(compilation.stderr);
+    if (compilation.status !== 0) {
+      process.exitCode = compilation.status || 1;
+      return;
+    }
+  } else {
+    console.log(abs);
   }
   const source = fs.readFileSync(abs, 'utf8');
   const code = { warning: await lintLeanFile(source, abs, { file: path.relative(REPO_ROOT, abs), root: REPO_ROOT }) };
@@ -66,10 +72,10 @@ async function main() {
     if (w.stmt) console.warn(w.stmt.split('\n').map((l) => `    > ${l}`).join('\n'));
   }
   if (warnings.length) {
-    console.warn(`${warnings.length} style warning(s): fix them and re-run \`node scripts/lint.js ${leanInput}\` until none remain`);
+    console.warn(`${warnings.length} style warning(s): fix them and re-run \`node scripts/lint.js ${compile ? '' : '--no-compile '}${leanInput}\` until none remain`);
   }
 
-  console.log(`OK: compiled ${module}`);
+  console.log(compile ? `OK: compiled ${module}` : `Style checked ${module}`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {

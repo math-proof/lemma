@@ -1,3 +1,5 @@
+import { Lean } from '../../server/parser/lean.js';
+
 /**
  * Shared scanning helpers for the lemma linter (`./index.js`).
  *
@@ -90,11 +92,9 @@ export function prepare(source) {
     const src = String(source ?? '');
     const raw = src.split(/\r?\n/);
     const code = blankLeanComments(src).split(/\r?\n/);
-    // char literals of brackets, e.g. `'('`, must not count as brackets
-    for (let i = 0; i < code.length; i++) {
-        code[i] = code[i].replace(/(^|[^\p{L}\p{N}_'.\]])'([()[\]{}⟨⟩])'/gu, (m, p) => `${p}   `);
-    }
-    const indent = code.map((l) => (/^\s*$/.test(l) ? -1 : l.length - l.trimStart().length));
+    const indent = [];
+    const unicodeTypeNotations = [];
+    const notation = /ℝ≥0∞?|ℚ≥0|ℕ\+/y;
 
     // bracket structure over the whole file: for every line, the stack of open brackets at its start,
     // and for every open bracket its matching close position
@@ -103,9 +103,17 @@ export function prepare(source) {
     const stack = [];
     for (let i = 0; i < code.length; i++) {
         stackAtLineStart.push(stack.map((e) => e.ch));
-        const l = code[i];
+        // char literals of brackets, e.g. `'('`, must not count as brackets
+        const l = code[i] = code[i].replace(/(^|[^\p{L}\p{N}_'.\]])'([()[\]{}⟨⟩])'/gu, (_, p) => `${p}   `);
+        const trimmed = l.trimStart();
+        indent.push(trimmed ? l.length - trimmed.length : -1);
         for (let j = 0; j < l.length; j++) {
             const ch = l[j];
+            if (ch === 'ℝ' || ch === 'ℚ' || ch === 'ℕ') {
+                notation.lastIndex = j;
+                const match = notation.exec(l);
+                if (match) unicodeTypeNotations.push({ line: i + 1, col: j + 1, text: match[0] });
+            }
             if (OPEN[ch]) stack.push({ ch, line: i, col: j });
             else if (CLOSE[ch]) {
                 // tolerate mismatches: pop up to the matching opener if any
@@ -118,7 +126,7 @@ export function prepare(source) {
             }
         }
     }
-    return { raw, code, indent, stackAtLineStart, pairs };
+    return { raw, code, indent, stackAtLineStart, pairs, unicodeTypeNotations };
 }
 
 /** matching closer of the opener at (line, col), or null */
@@ -257,8 +265,197 @@ export function findDecls(P) {
 /**
  * Signature of a lemma / theorem: binder groups up to the conclusion colon, the conclusion colon and the `:=`.
  * Positions are { line, col } (0-based).
+ *
+ * When `P.tree` is the lean.js parse, binder groups, the conclusion colon, and `:=` come from that
+ * tree. `prepare` has already paired every bracket, so each binder's text is the source slice between
+ * its opener and that closer. The character walk remains for a missing tree and for shapes the tree
+ * does not represent (`⦃…⦄`, `.{…}`, pattern clauses).
  */
 export function parseSignature(P, decl) {
+    if (decl.sig) return decl.sig;
+    if (P.tree) {
+        const fromTree = signatureFromTree(P, decl);
+        if (fromTree) return fromTree;
+    }
+    return parseSignatureText(P, decl);
+}
+
+const BINDER_OPEN = { LeanParenthesis: '(', LeanBrace: '{', LeanBracket: '[' };
+const BINDER_CONTAINERS = new Set([
+    'LeanArgsSpaceSeparated', 'LeanArgsIndented', 'LeanArgsNewLineSeparated', 'LeanArgsCommaSeparated',
+]);
+
+function* walkNodes(node, seen = new Set()) {
+    if (!node || typeof node !== 'object' || seen.has(node)) return;
+    seen.add(node);
+    yield node;
+    if (Array.isArray(node.args)) for (const c of node.args) yield* walkNodes(c, seen);
+    if (node.lhs) yield* walkNodes(node.lhs, seen);
+    if (node.rhs) yield* walkNodes(node.rhs, seen);
+    if (node.arg) yield* walkNodes(node.arg, seen);
+}
+
+/** Keyword line (0-based) → declaration node. Built once per prepared file. */
+function declAstIndex(P) {
+    if (P.declAst) return P.declAst;
+    const { LeanDef } = Lean.classes;
+    const map = new Map();
+    for (const n of walkNodes(P.tree)) {
+        if (!(n instanceof LeanDef)) continue;
+        const line = (n._birthLine ?? 0) - 1;
+        if (line >= 0 && !map.has(line)) map.set(line, n);
+    }
+    P.declAst = map;
+    return map;
+}
+
+/** First depth-0 index on `line` where `test(lineText, j)` holds, at or after `fromCol`. */
+function findOnLine(P, line, fromCol, test) {
+    const l = P.code[line] ?? '';
+    let found = -1;
+    walk(l, (ch, j, depth) => {
+        if (j < fromCol || depth !== 0) return;
+        if (test(l, j)) { found = j; return true; }
+    }, P.stackAtLineStart[line] ?? []);
+    return found;
+}
+
+function collectBinderNodes(root, out) {
+    if (!root) return;
+    const name = root.constructor?.name;
+    if (BINDER_OPEN[name]) { out.push(root); return; }
+    if (!BINDER_CONTAINERS.has(name)) return;
+    for (const c of root.args || []) collectBinderNodes(c, out);
+}
+
+/**
+ * Interior of a bracket group, matching the character walk: every line before the closer
+ * keeps its trailing newline, and the closer itself is not included.
+ */
+function binderInterior(P, openLine, openCol, closeLine, closeCol) {
+    if (openLine === closeLine) return (P.code[openLine] ?? '').slice(openCol + 1, closeCol);
+    let text = (P.code[openLine] ?? '').slice(openCol + 1) + '\n';
+    for (let i = openLine + 1; i < closeLine; i++) text += (P.code[i] ?? '') + '\n';
+    text += (P.code[closeLine] ?? '').slice(0, closeCol);
+    return text;
+}
+
+function signatureFromTree(P, decl) {
+    const node = declAstIndex(P).get(decl.line);
+    if (!node) return null;
+    const assignNode = node.assignment;
+    if (assignNode?.constructor?.name !== 'LeanAssign' || typeof assignNode._birthLine !== 'number') return null;
+    const header = assignNode.lhs;
+    if (!header) return null;
+    const colonNode = header.constructor?.name === 'LeanColon' ? header : null;
+    const assignLine = assignNode._birthLine - 1;
+    if (assignLine < decl.line || assignLine >= P.code.length) return null;
+    const sigEnd = Math.max(assignLine, decl.markers?.proof ?? assignLine);
+    // Strict implicits and universe binders are not binder nodes in this tree.
+    for (let i = decl.line; i <= sigEnd && i < P.code.length; i++) {
+        const l = P.code[i];
+        if (l.includes('⦃') || l.includes('.{') || /^\s*\|/.test(l)) return null;
+    }
+    let colon = null;
+    if (colonNode) {
+        if (typeof colonNode._birthLine !== 'number') return null;
+        const colonLine = colonNode._birthLine - 1;
+        const col = findOnLine(P, colonLine, colonLine === decl.line ? startColOf(P, decl) : 0,
+            (l, j) => l[j] === ':' && l[j + 1] !== '=');
+        if (col < 0) return null;
+        colon = { line: colonLine, col };
+    }
+    // With `-- proof`, the text walk keeps the last top-level `:=` before that marker
+    // (a nested `have`/`let` can sit between `:= by` and the marker). Without the marker,
+    // the declaration `:=` is the assign node itself.
+    let assign;
+    if (decl.markers?.proof != null && colon) {
+        assign = lastAssignBefore(P, colon.line, decl.markers.proof, colon.col + 1);
+    } else {
+        const col = findOnLine(P, assignLine, colon && colon.line === assignLine ? colon.col + 1 : (assignLine === decl.line ? startColOf(P, decl) : 0),
+            (l, j) => l[j] === ':' && l[j + 1] === '=');
+        if (col >= 0) assign = { line: assignLine, col };
+    }
+    if (!assign) return null;
+
+    const binders = [];
+    collectBinderNodes(colonNode ? colonNode.lhs : header, binders);
+    const groups = [];
+    const from = new Map();
+    // `@[simp] theorem name` sits before the name. A bracket there is an attribute, not a binder.
+    const head = DECL_RE.exec(P.code[decl.line] ?? '');
+    const startCol = head ? head[0].length : 0;
+    for (const b of binders) {
+        const open = BINDER_OPEN[b.constructor.name];
+        const line = (b._birthLine ?? b.line ?? 0) - 1;
+        if (!open || line < decl.line || line > assign.line) return null;
+        let col = findOnLine(P, line, from.get(line) ?? 0, (l, j) => l[j] === open);
+        if (line === decl.line && col >= 0 && col < startCol) {
+            const attrClose = closerOf(P, line, col);
+            if (!attrClose) return null;
+            const interior = binderInterior(P, line, col, attrClose.line, attrClose.col).replace(/\s+/g, '');
+            const reprint = String(b).replace(/\s+/g, '');
+            from.set(line, attrClose.col + 1);
+            // This node is the attribute itself. A later binder node must not consume it.
+            if (reprint === interior || reprint === `${open}${interior}${CLOSE[open]}`) continue;
+            col = findOnLine(P, line, attrClose.col + 1, (l, j) => l[j] === open);
+        }
+        if (col < 0) return null;
+        const close = closerOf(P, line, col);
+        if (!close) return null;
+        const g = { open, line, col, endLine: close.line, endCol: close.col, text: binderInterior(P, line, col, close.line, close.col) };
+        Object.assign(g, parseBinder(g));
+        groups.push(g);
+        from.set(close.line, Math.max(from.get(close.line) ?? 0, close.col + 1));
+    }
+    if (groups.length === 0 && signatureHasBinder(P, decl, colon ? colon.line : assign.line)) return null;
+    // No conclusion colon: the text walk treats every depth-0 bracket before `:=` as a binder,
+    // including parentheses of the conclusion itself. Fall back when those counts differ.
+    if (!colon && depth0Openers(P, decl, assign) !== groups.length) return null;
+    return { groups, colon, assign };
+}
+
+/** Depth-0 `(` / `{` / `[` from the declaration name through the character before `assign`. */
+function depth0Openers(P, decl, assign) {
+    const startCol = startColOf(P, decl);
+    let n = 0;
+    for (let i = decl.line; i <= assign.line && i < P.code.length; i++) {
+        const from = i === decl.line ? startCol : 0;
+        const until = i === assign.line ? assign.col : (P.code[i]?.length ?? 0);
+        walk(P.code[i] ?? '', (ch, j, depth) => {
+            if (j >= until) return true;
+            if (j >= from && depth === 0 && (ch === '(' || ch === '{' || ch === '[')) n++;
+        }, P.stackAtLineStart[i] ?? []);
+    }
+    return n;
+}
+
+function startColOf(P, decl) {
+    const head = DECL_RE.exec(P.code[decl.line] ?? '');
+    return head ? head[0].length : 0;
+}
+
+/** Last depth-0 `:=` on lines `fromLine .. toLine` (toLine exclusive), starting at `fromCol` on the first line. */
+function lastAssignBefore(P, fromLine, toLine, fromCol) {
+    let found = null;
+    for (let i = fromLine; i < toLine && i < P.code.length; i++) {
+        const col = findOnLine(P, i, i === fromLine ? fromCol : 0, (l, j) => l[j] === ':' && l[j + 1] === '=');
+        if (col >= 0) found = { line: i, col };
+    }
+    return found;
+}
+
+/** A `(…)` / `{…}` / `[…]` after the declaration name and at or before `endLine`. */
+function signatureHasBinder(P, decl, endLine) {
+    const startCol = startColOf(P, decl);
+    for (let i = decl.line; i <= endLine && i < P.code.length; i++) {
+        const from = i === decl.line ? startCol : 0;
+        if (findOnLine(P, i, from, (l, j) => l[j] === '(' || l[j] === '{' || l[j] === '[') >= 0) return true;
+    }
+    return false;
+}
+
+function parseSignatureText(P, decl) {
     const { code } = P;
     const groups = [];
     let colon = null;

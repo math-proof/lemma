@@ -2,6 +2,17 @@ import Lemma.Tensor.Eq.of.All_EqDataSGetToVector
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Eq.is.All_EqGetS)
+- [comm](?lemma=Tensor.All_EqGetS.is.Eq)
+- [mp](?lemma=Tensor.All_EqGetS.of.Eq)
+- [mpr](?lemma=Tensor.Eq.of.All_EqGetS)
+- [fin](?lemma=Tensor.Eq.is.All_EqGetS.fin)
+- [fin.comm](?lemma=Tensor.All_EqGetS.is.Eq.fin)
+- [fin.mp](?lemma=Tensor.All_EqGetS.of.Eq.fin)
+- [fin.mpr](?lemma=Tensor.Eq.of.All_EqGetS.fin)
+-/
 @[path, comm, mp, mpr, fin, fin.comm, fin.mp, fin.mpr]
 private lemma main
 -- given

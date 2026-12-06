@@ -32,5 +32,5 @@ scripts to run:
   - A sub lemma without @[path], referenced only once, can be inlined if no extra `have` is introduced
   - delete `classical` when redundant (proof/def still elaborates and builds without it)
   - use `grind`/`aesop` as much as possible
-  - Prefer `√` (Root.sqrt notation) over `Real.sqrt` at call sites when both mean the same thing.
-  - apply attributes wisely defined by [Initialize](../Initialize/AGENTS.md):
+  - refer using project-defined notations defined in [Notation](../Notation/AGENTS.md)
+  - apply attributes wisely defined by [Initialize](../Initialize/AGENTS.md)

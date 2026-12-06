@@ -10,7 +10,7 @@ open Bool Tensor Vector
 /--
 attribute generated:
 - [path](?lemma=Tensor.AddAppendS.eq.AppendAddS)
-- [comm](?lemma=Tensor.AddAppendS.eq.AppendAddS)
+- [comm](?lemma=Tensor.AppendAddS.eq.AddAppendS)
 -/
 @[path, comm]
 private lemma main

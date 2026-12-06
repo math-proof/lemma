@@ -1,6 +1,11 @@
 import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=Finset.Prod_Mul.eq.MulProdS)
+- [comm](?lemma=Finset.MulProdS.eq.Prod_Mul)
+-/
 @[path, comm]
 private lemma main
   [DecidableEq ι]

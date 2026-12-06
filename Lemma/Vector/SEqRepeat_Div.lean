@@ -1,3 +1,4 @@
+import Lemma.Bool.SEq.is.Eq
 import Lemma.Nat.Div.eq.One.of.Ne_0
 import Lemma.Vector.SEqRepeat_1
 open Bool Nat Vector
@@ -42,4 +43,4 @@ private lemma Fun
 
 
 -- created on 2026-07-10
--- updated on 2026-11-30
+-- updated on 2026-12-06

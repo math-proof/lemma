@@ -5,9 +5,9 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.In_Ico.is.Le.Lt)
-- [comm](?lemma=Set.In_Ico.is.Le.Lt)
-- [mp](?lemma=Set.In_Ico.is.Le.Lt)
-- [mpr](?lemma=Set.In_Ico.is.Le.Lt)
+- [comm](?lemma=Set.Le.Lt.is.In_Ico)
+- [mp](?lemma=Set.Le.Lt.of.In_Ico)
+- [mpr](?lemma=Set.In_Ico.of.Le.Lt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

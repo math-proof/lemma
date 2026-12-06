@@ -2,6 +2,11 @@ import Lemma.Finset.Insert_Ico.eq.Ico_Add_1
 open Finset
 
 
+/--
+attribute generated:
+- [path](?lemma=Finset.MapRange.eq.Ico)
+- [comm](?lemma=Finset.Ico.eq.MapRange)
+-/
 @[path, comm]
 private lemma main
 -- given

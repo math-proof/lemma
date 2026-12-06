@@ -170,7 +170,7 @@ export class Lean_open extends LeanCommand {
 }
 
 /** `set_option %s`. */
-export class Lean_set_option extends LeanCommand {
+export class LeanSetOption extends LeanCommand {
     static { this.register(); }
 
     get stack_priority() {
@@ -178,6 +178,10 @@ export class Lean_set_option extends LeanCommand {
     }
     get operator() {
         return 'set_option';
+    }
+
+    get pathToken() {
+        return 'Set_option';
     }
 
     append(func, type) {

@@ -12,12 +12,12 @@
                  :open="openEditorsOpen"
                  :missing-paths="missingPaths"
                  :search-editor-active="searchEditorActive"
-                 @toggle-open="$emit('toggle-open-editors', $event)"
-                 @activate-tab="$emit('activate-tab', $event)"
-                 @close-tab="$emit('close-tab', $event)"
-                 @new-untitled="$emit('new-untitled')"
-                 @save-all="$emit('save-all')"
-                 @close-all="$emit('close-all')" />
+                 @toggle-open="toggleOpenEditors"
+                 @activate-tab="activateTab"
+                 @close-tab="closeTab"
+                 @new-untitled="newUntitled"
+                 @save-all="saveAll"
+                 @close-all="closeAll" />
 
     <!-- Workspace folder -->
     <div class="ex-section">
@@ -72,18 +72,7 @@ import axios from "axios";
 import OpenEditors from "./OpenEditors.vue";
 
 const props = defineProps({
-  status: Object,
-  editorTabs: Array,
-  missingPaths: Object,
-  refreshKey: Number,
-  searchEditorActive: Boolean,
-  openEditorsOpen: Boolean,
 });
-const emit = defineEmits([
-  'open-file', 'preview-file', 'open-created', 'activate-tab', 'close-tab',
-  'new-untitled', 'save-all', 'close-all', 'refresh-status', 'notice',
-  'toggle-open-editors',
-]);
 
 const self = new Vue({
   props,
@@ -109,6 +98,27 @@ const self = new Vue({
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
+    },
+    /* Git status snapshot; owned by SourceControl and exposed by vscode.vue. */
+    status() {
+      return this.$parent?.currentStatus ?? null;
+    },
+    /* Open editor tabs, rendered here as the Open Editors section. The tab
+       model stays in vscode.vue (it owns the tab strip and editor state). */
+    editorTabs() {
+      return this.$parent?.editorTabs ?? [];
+    },
+    /* Open-editor paths deleted on disk; vscode.vue owns and refreshes it. */
+    missingPaths() {
+      return this.$parent?.missingPaths ?? {};
+    },
+    /* Open Editors section expanded; persisted by vscode.vue as a setting. */
+    openEditorsOpen() {
+      return this.$parent?.openEditorsOpen ?? false;
+    },
+    /* Whether a search editor tab is the active editor. */
+    searchEditorActive() {
+      return this.$parent?.searchEditorActive ?? false;
     },
     /* Explorer tree: flatten the lazily loaded folders into visible rows. */
     explorerRows() {
@@ -155,9 +165,6 @@ const self = new Vue({
   },
 
   watch: {
-    /* The parent bumps this after saving an untitled file, so reload the tree
-       (root + any expanded folders) to reveal the new path. */
-    refreshKey() { this.refreshDirs(); },
     /* VSCode-style "Reveal Active File" when the editor selection changes. */
     selected() { this.revealSelected(); },
   },
@@ -357,7 +364,7 @@ const self = new Vue({
       try {
         const { data } = await axios.post('api/explorer/delete', { path });
         if (!data || !data.ok) {
-          emit('notice', (data && data.error) || 'delete failed', 'err');
+          this.$parent?.showNotice?.((data && data.error) || 'delete failed', 'err');
           return;
         }
         // Drop expansion/loading state for the removed subtree.
@@ -368,10 +375,10 @@ const self = new Vue({
         this.explorerOpen = open;
         this.explorerFocusPath = '';
         await this.refreshDirs();
-        emit('refresh-status');
-        emit('notice', `Deleted ${name}`, 'ok');
+        this.$parent?.loadStatus?.();
+        this.$parent?.showNotice?.(`Deleted ${name}`, 'ok');
       } catch (err) {
-        emit('notice', `delete failed: ${String(err?.message || err)}`, 'err');
+        this.$parent?.showNotice?.(`delete failed: ${String(err?.message || err)}`, 'err');
       }
     },
     loadExplorerDir(dir = '') {
@@ -398,7 +405,7 @@ const self = new Vue({
     },
     async refresh() {
       await this.refreshDirs();
-      emit('refresh-status');
+      this.$parent?.loadStatus?.();
     },
     /* Reload the root listing and every currently expanded folder. */
     refreshDirs() {
@@ -409,11 +416,18 @@ const self = new Vue({
       return Promise.all(pending);
     },
     openExplorerFile(path) {
-      emit('open-file', { path });
+      this.$parent?.openFileForEdit({ path });
     },
     /* Click-preview: render the file but keep keyboard focus in the tree. */
     previewExplorerFile(path) {
-      emit('preview-file', { path });
+      const p = this.$parent;
+      if (!path || !p) return;
+      if (p.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+      p.restorePanelForEditor();
+      p.openPlainTab(path, 0, null, false);
+    },
+    toggleOpenEditors(open) {
+      if (this.$parent) this.$parent.openEditorsOpen = open;
     },
     startNewFile() {
       this.newFileActive = true;
@@ -440,10 +454,17 @@ const self = new Vue({
           this.explorerOpen = { ...this.explorerOpen, [parent]: true };
           await this.loadExplorerDir(parent);
         }
-        emit('open-created', p);
+        this.openCreatedFile(p);
       } catch (e) {
-        emit('notice', String((e && e.message) || e), 'err');
+        this.$parent?.showNotice?.(String((e && e.message) || e), 'err');
       }
+    },
+    /* Created from the Explorer's New File input: open it without a prompt. */
+    openCreatedFile(path) {
+      const p = this.$parent;
+      if (!p) return;
+      p.restorePanelForEditor();
+      return p.openPlainTab(path);
     },
     explorerStatusClass(row) {
       if (!row) return '';
@@ -465,18 +486,46 @@ const self = new Vue({
     },
 
     /* ---- Open Editors actions delegated to the parent ---- */
-    activateTab(tab) { emit('activate-tab', tab); },
-    closeTab(tab) { emit('close-tab', tab); },
-    newUntitled() { emit('new-untitled'); },
-    saveAll() { emit('save-all'); },
-    closeAll() { emit('close-all'); },
+    activateTab(tab) { this.$parent?.activateTab?.(tab); },
+    closeTab(tab) { this.$parent?.closeTab?.(tab); },
+    newUntitled() {
+      const p = this.$parent;
+      if (!p) return;
+      p.stashUntitled();
+      let n = 1;
+      while (p.plainTabs.some((t) => t.untitled && t.path === `Untitled-${n}`)) n++;
+      const name = `Untitled-${n}`;
+      p.plainTabs.push({ path: name, untitled: true, text: '' });
+      p.activateUntitled(name);
+      p.trimOpenEditors();
+    },
+    saveAll() { this.$parent?.saveFile?.(); },
+    closeAll() {
+      const p = this.$parent;
+      if (!p) return;
+      if (p.isDirty && !confirm('You have unsaved changes. Close all editors?')) return;
+      p.stashUntitled();
+      p.previewTab = null;
+      p.plainTabs = [];
+      p.searchEditors = [];
+      p.searchEditorActiveId = null;
+      p.pinnedPath = null;
+      p.selected = null;
+      p.diff = null;
+      p.diffLoading = false;
+      p.plainText = '';
+      p.plainOriginal = '';
+      p.edits = {};
+      p.expandedFolds = {};
+    },
   },
 });
 
 const {
   explorerRootName, explorerRootOpen, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft, explorerFocusPath,
-  explorerRows, sidebarWidth, selected,
+  explorerRows, sidebarWidth, selected, editorTabs, status, missingPaths,
+  openEditorsOpen, toggleOpenEditors, searchEditorActive,
   focusExplorerRow, onExplorerRowClick, onExplorerRowDblClick, onTreeKeydown,
   moveExplorerRight, moveExplorerLeft, deleteFocusedRow, revealPath,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,

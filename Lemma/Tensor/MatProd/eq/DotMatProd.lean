@@ -2,6 +2,11 @@ import Def.Algebra.BigOperators.Products
 import Instance.Data.Vector.Basic.Dot
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.MatProd.eq.DotMatProd)
+- [comm](?lemma=Tensor.DotMatProd.eq.MatProd)
+-/
 @[path, comm]
 private lemma main
   [Mul α] [AddMonoidWithOne α] [CharZero α]

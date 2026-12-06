@@ -9,9 +9,9 @@ public section
 /--
 attribute generated:
 - [path](?lemma=Int.Sub.gt.Zero.is.Gt)
-- [comm](?lemma=Int.Sub.gt.Zero.is.Gt)
-- [mp](?lemma=Int.Sub.gt.Zero.is.Gt)
-- [mpr](?lemma=Int.Sub.gt.Zero.is.Gt)
+- [comm](?lemma=Int.Gt.is.Sub.gt.Zero)
+- [mp](?lemma=Int.Gt.of.Sub.gt.Zero)
+- [mpr](?lemma=Int.Sub.gt.Zero.of.Gt)
 -/
 @[path, comm, mp, mpr]
 private lemma main

@@ -4,9 +4,9 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.In_Inter.is.In.In)
-- [comm](?lemma=Set.In_Inter.is.In.In)
-- [mp](?lemma=Set.In_Inter.is.In.In)
-- [mpr](?lemma=Set.In_Inter.is.In.In)
+- [comm](?lemma=Set.In.In.is.In_Inter)
+- [mp](?lemma=Set.In.In.of.In_Inter)
+- [mpr](?lemma=Set.In_Inter.of.In.In)
 -/
 @[path, comm, mp, mpr]
 private lemma main

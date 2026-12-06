@@ -5,9 +5,9 @@ open Int
 /--
 attribute generated:
 - [path](?lemma=Bool.Any.is.Any_UFnNeg)
-- [comm](?lemma=Bool.Any.is.Any_UFnNeg)
-- [mp](?lemma=Bool.Any.is.Any_UFnNeg)
-- [mpr](?lemma=Bool.Any.is.Any_UFnNeg)
+- [comm](?lemma=Bool.Any_UFnNeg.is.Any)
+- [mp](?lemma=Bool.Any_UFnNeg.of.Any)
+- [mpr](?lemma=Bool.Any.of.Any_UFnNeg)
 -/
 @[path, comm, mp, mpr]
 private lemma main

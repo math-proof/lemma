@@ -16,9 +16,9 @@ open Tensor Bool Vector List
 /--
 attribute generated:
 - [path](?lemma=Tensor.Append.is.Eq.Eq)
-- [comm](?lemma=Tensor.Append.is.Eq.Eq)
-- [mp](?lemma=Tensor.Append.is.Eq.Eq)
-- [mpr](?lemma=Tensor.Append.is.Eq.Eq)
+- [comm](?lemma=Tensor.Eq.Eq.is.Append)
+- [mp](?lemma=Tensor.Eq.Eq.of.Append)
+- [mpr](?lemma=Tensor.Append.of.Eq.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main

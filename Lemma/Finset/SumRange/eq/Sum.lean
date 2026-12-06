@@ -2,6 +2,11 @@ import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=Finset.SumRange.eq.Sum)
+- [comm](?lemma=Finset.Sum.eq.SumRange)
+-/
 @[path, comm]
 private lemma main
   [AddCommMonoid α]

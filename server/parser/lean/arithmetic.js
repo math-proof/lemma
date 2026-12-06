@@ -693,6 +693,11 @@ export class LeanModular extends LeanArithmetic {
     get operator() {
         return '%';
     }
+
+    /** `%` is `HMod`, spelled `Mod` in the JSON fingerprint (not `Modular`). */
+    get pathToken() {
+        return 'Mod';
+    }
 }
 
 export class LeanConstruct extends LeanArithmetic {
@@ -741,6 +746,11 @@ export class Lean_sqcup extends LeanArithmetic {
     get operator() {
         return '⊔';
     }
+
+    /** `⊔` is `Sup`/`Max` (`max a b`); the JSON head is `Max`. */
+    get pathToken() {
+        return 'Max';
+    }
 }
 
 export class Lean_sqcap extends LeanArithmetic {
@@ -750,6 +760,11 @@ export class Lean_sqcap extends LeanArithmetic {
 
     get operator() {
         return '⊓';
+    }
+
+    /** `⊓` is `Inf`/`Min` (`min a b`); the JSON head is `Min`. */
+    get pathToken() {
+        return 'Min';
     }
 }
 

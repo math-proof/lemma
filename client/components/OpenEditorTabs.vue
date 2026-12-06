@@ -30,7 +30,6 @@ const props = defineProps({
   selectedDeleted: Boolean,
   missingPaths: Object,
   status: Object,          // for the home-shortened path tooltip
-  searchEditorActive: Boolean,
 });
 defineEmits(['activate-tab', 'close-tab']);
 
@@ -41,6 +40,10 @@ const self = new Vue({
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
+    },
+    /* Whether a search editor tab is the active editor; owned by vscode.vue. */
+    searchEditorActive() {
+      return this.$parent?.searchEditorActive ?? false;
     },
   },
 

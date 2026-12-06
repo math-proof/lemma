@@ -4,6 +4,13 @@ import Lemma.Tensor.GetSliceStack.as.Stack_UFn
 open Tensor Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Stack.is.Stack.UFn)
+- [comm](?lemma=Tensor.Stack.UFn.is.Stack)
+- [mp](?lemma=Tensor.Stack.UFn.of.Stack)
+- [mpr](?lemma=Tensor.Stack.of.Stack.UFn)
+-/
 @[path, comm, mp, mpr]
 private lemma main
 -- given
@@ -30,8 +37,8 @@ private lemma main
   ·
     intro ⟨h₀, h₁⟩
     calc
-      _ = [i < n] f i ++ [i < 1] f (n + i) := Stack.eq.AppendStackS f
-      _ = [i < n] g i ++ [i < 1] g (n + i) := by
+      _ = Tensor.vstack ([i < n] f i) ([i < 1] f (n + i)) := Stack.eq.AppendStackS f
+      _ = Tensor.vstack ([i < n] g i) ([i < 1] g (n + i)) := by
         rw [h₀]
         congr 1
         apply Eq.of.All_EqGetS
@@ -43,4 +50,4 @@ private lemma main
 
 
 -- created on 2019-05-01
--- updated on 2025-06-14
+-- updated on 2026-12-06

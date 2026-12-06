@@ -1,25 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.BraidRelationProof.DihedralHelpers.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Notation.Algebra.Power
+public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.BraidRelationProof.DihedralHelpers.Part2
 open Finset BigOperators Real CoxeterGroup
 
-
-namespace CoxeterGroup
 
 /--
 [sin_chebyshev_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
 -/
 @[path]
-private lemma sin_chebyshev_step
+private lemma main
   {θ x : ℝ} :
 -- imply
   2 * cos (2 * θ) * sin x - sin (x - 2 * θ) = sin (x + 2 * θ) := by
 -- proof
   linarith [Real.sin_add x (2 * θ), Real.sin_sub x (2 * θ)]
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [seqC_eq_neg_seqB](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -40,10 +36,6 @@ private lemma seqC_eq_neg_seqB
       simp only [seqC, seqB]
       rw [ih (n + 1) (by omega), ih n (by omega)]; ring
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [seqA_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
 -/
@@ -52,7 +44,7 @@ private lemma seqA_sin
   {c α θ : ℝ}
 -- given
   (hc : c = -cos θ)
-  (hα : α = 4 * c ^ 2 - 2) :
+  (hα : α = 4 * c² - 2) :
 -- imply
   ∀ n, sin θ * seqA c α n = sin ((2 * (n : ℝ) + 1) * θ) := by
 -- proof
@@ -67,11 +59,11 @@ private lemma seqA_sin
     | 1 =>
       simp only [seqA, hc, neg_sq]
       rw [show (2 * (↑(1 : ℕ) : ℝ) + 1) * θ = 3 * θ by push_cast; ring, sin_three_mul θ]
-      have : cos θ ^ 2 = 1 - sin θ ^ 2 := by linarith [sin_sq_add_cos_sq θ]
+      have : (cos θ)² = 1 - (sin θ)² := by linarith [sin_sq_add_cos_sq θ]
       rw [this]; ring
     | n + 2 =>
       calc
-        _ = α * (sin θ * seqA c α (n + 1)) - (sin θ * seqA c α n) := by
+        _ = α * (sin θ * seqA c α (n + 1)) - sin θ * seqA c α n := by
           simp only [seqA]
           ring
         _ = α * sin ((2 * ↑(n + 1) + 1) * θ) - sin ((2 * ↑n + 1) * θ) := by
@@ -84,11 +76,7 @@ private lemma seqA_sin
           have h2 : (2 * (↑(n + 2) : ℝ) + 1) * θ = (2 * ↑(n + 1) + 1) * θ + 2 * θ := by
             push_cast; ring
           rw [h1, h2]
-          exact sin_chebyshev_step (θ := θ) (x := _)
-
-end CoxeterGroup
-
-namespace CoxeterGroup
+          exact main (θ := θ) (x := _)
 
 /--
 [seqB_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -98,7 +86,7 @@ private lemma seqB_sin
   {c α θ : ℝ}
 -- given
   (hc : c = -cos θ)
-  (hα : α = 4 * c ^ 2 - 2) :
+  (hα : α = 4 * c² - 2) :
 -- imply
   ∀ n, sin θ * seqB c α n = sin (2 * (n : ℝ) * θ) := by
 -- proof
@@ -113,7 +101,7 @@ private lemma seqB_sin
       rw [show 2 * (↑(1 : ℕ) : ℝ) * θ = 2 * θ by push_cast; ring, Real.sin_two_mul]; ring
     | n + 2 =>
       calc
-        _ = α * (sin θ * seqB c α (n + 1)) - (sin θ * seqB c α n) := by
+        _ = α * (sin θ * seqB c α (n + 1)) - sin θ * seqB c α n := by
           simp only [seqB]
           ring
         _ = α * sin (2 * ↑(n + 1) * θ) - sin (2 * ↑n * θ) := by
@@ -122,11 +110,7 @@ private lemma seqB_sin
         _ = sin (2 * ↑(n + 2) * θ) := by
           rw [show 2 * (↑n : ℝ) * θ = 2 * ↑(n + 1) * θ - 2 * θ by push_cast; ring,
             show 2 * (↑(n + 2) : ℝ) * θ = 2 * ↑(n + 1) * θ + 2 * θ by push_cast; ring]
-          exact sin_chebyshev_step (θ := θ) (x := _)
-
-end CoxeterGroup
-
-namespace CoxeterGroup
+          exact main (θ := θ) (x := _)
 
 /--
 [seqD_sin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -136,7 +120,7 @@ private lemma seqD_sin
   {c α θ : ℝ}
 -- given
   (hc : c = -cos θ)
-  (hα : α = 4 * c ^ 2 - 2) :
+  (hα : α = 4 * c² - 2) :
 -- imply
   ∀ n, sin θ * seqD c α n = -sin ((2 * (n : ℝ) - 1) * θ) := by
 -- proof
@@ -154,10 +138,10 @@ private lemma seqD_sin
       rw [show (2 * (↑(1 : ℕ) : ℝ) - 1) * θ = 1 * θ by push_cast; ring]; ring
     | n + 2 =>
       calc
-        _ = α * (sin θ * seqD c α (n + 1)) - (sin θ * seqD c α n) := by
+        _ = α * (sin θ * seqD c α (n + 1)) - sin θ * seqD c α n := by
           simp only [seqD]
           ring
-        _ = α * (-sin ((2 * ↑(n + 1) - 1) * θ)) - (-sin ((2 * ↑n - 1) * θ)) := by
+        _ = α * -sin ((2 * ↑(n + 1) - 1) * θ) - -sin ((2 * ↑n - 1) * θ) := by
           rw [ih (n + 1) (by omega), ih n (by omega)]
         _ = -(2 * cos (2 * θ) * sin ((2 * ↑(n + 1) - 1) * θ) -
           sin ((2 * ↑n - 1) * θ)) := by rw [hα_cos]; ring
@@ -166,11 +150,7 @@ private lemma seqD_sin
             push_cast; ring
           have h2 : (2 * (↑(n + 2) : ℝ) - 1) * θ = (2 * ↑(n + 1) - 1) * θ + 2 * θ := by
             push_cast; ring
-          rw [h1, h2, sin_chebyshev_step]
-
-end CoxeterGroup
-
-namespace CoxeterGroup
+          rw [h1, h2, main]
 
 /--
 [m_ge_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -189,10 +169,6 @@ private lemma m_ge_two
 -- proof
   have h1 : M.M s t ≠ 1 := M.off_diagonal s t hst
   omega
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [sin_theta_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -220,10 +196,6 @@ private lemma sin_theta_pos
         apply mul_lt_mul_of_pos_left _ Real.pi_pos
         exact_mod_cast (show 1 < M.M s t by omega)
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [formVal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
 -/
@@ -240,10 +212,6 @@ private lemma formVal_eq
 -- proof
   simp [formVal, hm]
 
-end CoxeterGroup
-
-namespace CoxeterGroup
-
 /--
 [seqA_at_m](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
 -/
@@ -257,14 +225,14 @@ private lemma seqA_at_m
   (hst : s ≠ t)
   (hm : M.M s t ≠ 0) :
 -- imply
-  seqA (formVal M s t) (4 * formVal M s t ^ 2 - 2) (M.M s t) = 1 := by
+  seqA (formVal M s t) (4 * (formVal M s t)² - 2) (M.M s t) = 1 := by
 -- proof
   set c := formVal M s t
-  set α := 4 * c ^ 2 - 2
+  set α := 4 * c² - 2
   set m := M.M s t
   set θ := π / (m : ℝ)
   have hc : c = -cos θ := formVal_eq hm
-  have hα : α = 4 * c ^ 2 - 2 := rfl
+  have hα : α = 4 * c² - 2 := rfl
   have hsin_pos : 0 < sin θ := sin_theta_pos hst hm
   have hm_ne : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hm
   have hkey := seqA_sin hc hα m
@@ -275,10 +243,6 @@ private lemma seqA_at_m
   rw [hangle] at hkey
   rw [Real.sin_add_two_pi] at hkey
   exact mul_left_cancel₀ (ne_of_gt hsin_pos) (show sin θ * seqA c α m = sin θ * 1 by linarith)
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [seqB_at_m](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -293,14 +257,14 @@ private lemma seqB_at_m
   (hst : s ≠ t)
   (hm : M.M s t ≠ 0) :
 -- imply
-  seqB (formVal M s t) (4 * formVal M s t ^ 2 - 2) (M.M s t) = 0 := by
+  seqB (formVal M s t) (4 * (formVal M s t)² - 2) (M.M s t) = 0 := by
 -- proof
   set c := formVal M s t
-  set α := 4 * c ^ 2 - 2
+  set α := 4 * c² - 2
   set m := M.M s t
   set θ := π / (m : ℝ)
   have hc : c = -cos θ := formVal_eq hm
-  have hα : α = 4 * c ^ 2 - 2 := rfl
+  have hα : α = 4 * c² - 2 := rfl
   have hsin_pos : 0 < sin θ := sin_theta_pos hst hm
   have hm_ne : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hm
   have hkey := seqB_sin hc hα m
@@ -309,10 +273,6 @@ private lemma seqB_at_m
     field_simp
   rw [hangle, Real.sin_two_pi] at hkey
   exact (mul_eq_zero.mp hkey).resolve_left (ne_of_gt hsin_pos)
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [seqC_at_m](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -327,13 +287,9 @@ private lemma seqC_at_m
   (hst : s ≠ t)
   (hm : M.M s t ≠ 0) :
 -- imply
-  seqC (formVal M s t) (4 * formVal M s t ^ 2 - 2) (M.M s t) = 0 := by
+  seqC (formVal M s t) (4 * (formVal M s t)² - 2) (M.M s t) = 0 := by
 -- proof
   rw [seqC_eq_neg_seqB, seqB_at_m hst hm, neg_zero]
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [seqD_at_m](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -348,14 +304,14 @@ private lemma seqD_at_m
   (hst : s ≠ t)
   (hm : M.M s t ≠ 0) :
 -- imply
-  seqD (formVal M s t) (4 * formVal M s t ^ 2 - 2) (M.M s t) = 1 := by
+  seqD (formVal M s t) (4 * (formVal M s t)² - 2) (M.M s t) = 1 := by
 -- proof
   set c := formVal M s t
-  set α := 4 * c ^ 2 - 2
+  set α := 4 * c² - 2
   set m := M.M s t
   set θ := π / (m : ℝ)
   have hc : c = -cos θ := formVal_eq hm
-  have hα : α = 4 * c ^ 2 - 2 := rfl
+  have hα : α = 4 * c² - 2 := rfl
   have hsin_pos : 0 < sin θ := sin_theta_pos hst hm
   have hm_ne : (m : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hm
   have hkey := seqD_sin hc hα m
@@ -366,10 +322,6 @@ private lemma seqD_at_m
   have hkey' : sin θ * seqD c α m = sin θ := by linarith
   exact mul_left_cancel₀ (ne_of_gt hsin_pos)
     (show sin θ * seqD c α m = sin θ * 1 by linarith)
-
-end CoxeterGroup
-
-namespace CoxeterGroup
 
 /--
 [sigma_comp_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/BraidRelationProof/DihedralHelpers.lean)
@@ -463,7 +415,7 @@ private lemma seqAB_step_eq
   [Fintype B]
   {c : ℝ} :
 -- imply
-  ∀ n, seqA c (4 * c ^ 2 - 2) (n + 1) = (4 * c ^ 2 - 1) * seqA c (4 * c ^ 2 - 2) n + 2 * c * seqB c (4 * c ^ 2 - 2) n ∧ seqB c (4 * c ^ 2 - 2) (n + 1) = -2 * c * seqA c (4 * c ^ 2 - 2) n - seqB c (4 * c ^ 2 - 2) n := by
+  ∀ n, seqA c (4 * c² - 2) (n + 1) = (4 * c² - 1) * seqA c (4 * c² - 2) n + 2 * c * seqB c (4 * c² - 2) n ∧ seqB c (4 * c² - 2) (n + 1) = -2 * c * seqA c (4 * c² - 2) n - seqB c (4 * c² - 2) n := by
 -- proof
   apply CoxeterGroup.seqAB_step c
 
@@ -476,7 +428,7 @@ private lemma seqCD_step_eq
   [Fintype B]
   {c : ℝ} :
 -- imply
-  ∀ n, seqC c (4 * c ^ 2 - 2) (n + 1) = (4 * c ^ 2 - 1) * seqC c (4 * c ^ 2 - 2) n + 2 * c * seqD c (4 * c ^ 2 - 2) n ∧ seqD c (4 * c ^ 2 - 2) (n + 1) = -2 * c * seqC c (4 * c ^ 2 - 2) n - seqD c (4 * c ^ 2 - 2) n := by
+  ∀ n, seqC c (4 * c² - 2) (n + 1) = (4 * c² - 1) * seqC c (4 * c² - 2) n + 2 * c * seqD c (4 * c² - 2) n ∧ seqD c (4 * c² - 2) (n + 1) = -2 * c * seqC c (4 * c² - 2) n - seqD c (4 * c² - 2) n := by
 -- proof
   apply CoxeterGroup.seqCD_step c
 
@@ -491,7 +443,7 @@ private lemma iter_e_s_formula_fn_eq
   {s t : B}
   {n : ℕ} :
 -- imply
-  ((fun w => sigma M s (sigma M t w))^[n]) (e s) = seqA (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e s + seqB (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e t := by
+  ((fun w => sigma M s (sigma M t w))^[n]) (e s) = seqA (formVal M s t) (4 * (formVal M s t)² - 2) n • e s + seqB (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e t := by
 -- proof
   apply CoxeterGroup.iter_e_s_formula_fn M s t n
 
@@ -508,7 +460,7 @@ private lemma iter_e_s_formula_eq
   {u : B} :
 -- imply
   let c := formVal M s t
-  let α := 4 * c ^ 2 - 2
+  let α := 4 * c² - 2
   ((fun w => sigma M s (sigma M t w))^[n]) (e s) u = seqA c α n * e s u + seqB c α n * e t u := by
 -- proof
   apply CoxeterGroup.iter_e_s_formula M s t n u
@@ -524,7 +476,7 @@ private lemma iter_e_t_formula_fn_eq
   {s t : B}
   {n : ℕ} :
 -- imply
-  ((fun w => sigma M s (sigma M t w))^[n]) (e t) = seqC (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e s + seqD (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e t := by
+  ((fun w => sigma M s (sigma M t w))^[n]) (e t) = seqC (formVal M s t) (4 * (formVal M s t)² - 2) n • e s + seqD (formVal M s t) (4 * formVal M s t ^ 2 - 2) n • e t := by
 -- proof
   apply CoxeterGroup.iter_e_t_formula_fn M s t n
 
@@ -541,13 +493,11 @@ private lemma iter_e_t_formula_eq
   {u : B} :
 -- imply
   let c := formVal M s t
-  let α := 4 * c ^ 2 - 2
+  let α := 4 * c² - 2
   ((fun w => sigma M s (sigma M t w))^[n]) (e t) u = seqC c α n * e s u + seqD c α n * e t u := by
 -- proof
   apply CoxeterGroup.iter_e_t_formula M s t n u
 
-end CoxeterGroup
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-06

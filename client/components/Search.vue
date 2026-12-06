@@ -119,14 +119,12 @@ import axios from "axios";
 const props = defineProps({
   status: Object,
   openPaths: Array,
-  history: Array,
-  detailsOpen: Boolean,
   statusLoaded: Boolean,
   initialState: Object,
 });
 const emit = defineEmits([
   'open-result', 'open-editor', 'focus-path',
-  'history', 'details-open', 'state', 'after-mutation', 'notice',
+  'state', 'after-mutation', 'notice',
 ]);
 
 // The parent keeps the last search state so switching activity views does not
@@ -159,6 +157,10 @@ const self = new Vue({
       replaceOpen: initialBool('replaceOpen'),
       replaceQuery: initialString('replaceQuery'),
       preserveCase: initialBool('preserveCase'),
+      // Include/exclude details panel (Toggle Search Details).
+      detailsOpen: initialBool('detailsOpen'),
+      // Query history (restored from and persisted with this sidebar's state).
+      history: Array.isArray(initial.history) ? initial.history : [],
       historyIndex: -1,
       draft: '',
     };
@@ -223,6 +225,8 @@ const self = new Vue({
         onlyOpenEditors: this.onlyOpenEditors,
         onlyChangedFiles: this.onlyChangedFiles,
         viewAsTree: this.viewAsTree,
+        history: this.history,
+        detailsOpen: this.detailsOpen,
       };
     },
   },
@@ -460,7 +464,7 @@ const self = new Vue({
     rememberSearch(q) {
       const hist = (this.history || []).filter((h) => h !== q);
       hist.unshift(q);
-      emit('history', hist.slice(0, 50));
+      this.history = hist.slice(0, 50);
       this.historyIndex = -1;
       this.draft = '';
     },
@@ -522,7 +526,7 @@ const self = new Vue({
     },
 
     /* ---- actions delegated to the parent ---- */
-    toggleDetails() { emit('details-open'); },
+    toggleDetails() { this.detailsOpen = !this.detailsOpen; },
     focusPath(path) { emit('focus-path', path); },
     openResult(filePath, line) { emit('open-result', filePath, line); },
     async openEditor() {
@@ -556,7 +560,7 @@ const {
   toggleUseExcludeSettings, onQueryInput, historyPrev, historyNext,
   toggleCase, toggleWholeWord, toggleRegex, clearResults,
   toggleViewAsTree, toggleFile, toggleFolder, collapseAll,
-  toggleDetails, focusPath, openResult, openEditor,
+  toggleDetails, focusPath, openResult, openEditor, detailsOpen,
 } = self.globals;
 </script>
 

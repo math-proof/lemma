@@ -5,8 +5,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Bool.All.is.All.AllNot)
-- [mp](?lemma=Bool.All.is.All.AllNot)
-- [mpr](?lemma=Bool.All.is.All.AllNot)
+- [mp](?lemma=Bool.All.AllNot.of.All)
+- [mpr](?lemma=Bool.All.of.All.AllNot)
 -/
 @[path, mp, mpr]
 private lemma main

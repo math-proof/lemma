@@ -83,10 +83,10 @@ private lemma batch
   (A ++ B)[i, j] = B[i][j - n] := by
 -- proof
   apply Eq.of.SEq
-  apply (Tensor.SEqGetS.of.SEq.GtLength (i := j) (by grind) (SEq.of.Eq (Tensor.GetAppend.eq.AppendGetS A B i))).trans
+  apply (Tensor.SEqGetS.of.SEq.GtLength (i := j) (by simp [Tensor.length]; omega) (SEq.of.Eq (Tensor.GetAppend.eq.AppendGetS A B i))).trans
   apply SEq.of.Eq
   apply main h₀ h₁
 
 
 -- created on 2025-06-01
--- updated on 2026-10-26
+-- updated on 2026-12-06

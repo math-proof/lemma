@@ -103,7 +103,7 @@ public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
 public import Lemma.Nat.FormVal
 public import Theorem.Real.EqSigma.of.EqBilinForm_E_0
 public import Lemma.Nat.PowSigma_SigmaGetME.eq.E.of.NeM_0.Ne
-public import Theorem.Real.SubMulMul2CosMul2SinSin_Sub.eq.SinAdd_Mul2
+public import Lemma.Real.SubMulMul2CosMul2SinSin_Sub.eq.SinAdd_Mul2
 public import Theorem.Nat.MulSimpleS.eq.One
 public import Theorem.List.Any_And_Eq_WordProd.of.Eq_WordProd.IsReduced.BruhatLE.ReducedSublistProperty.StrongExchangeCondition
 public import Lemma.Nat.IsLiftable_SigmaLinearEquiv

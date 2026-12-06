@@ -4,7 +4,7 @@ public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Instance.Data.Vector.Vector
 public import Lemma.Bool.UFn.of.Eq
-public import Theorem.Nat.MulMul.eq.Mul_Mul
+public import Lemma.Nat.MulMul.eq.Mul_Mul
 public import Lemma.Nat.Lt_Sub.of.LtAdd
 public import Lemma.Nat.LtMod.of.Gt_0
 public import Lemma.Nat.Gt_0.of.Ne_0

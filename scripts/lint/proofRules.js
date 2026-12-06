@@ -62,66 +62,98 @@ const CALC_STEP_ONLY = /^_\s*[=≠<>≤≥↔∼≈≃≅]+\s*$/;
 
 export function proofRules(ctx) {
     const { P } = ctx;
-    for (const b of bodies(ctx)) {
-        const d = b.decl;
-        const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
+    const on = ctx.ruleEnabled;
+    const covered = (id) => ctx.astCovered.has(id);
+    const wantRw = on('rw-exact');
+    const wantShow = on('show-multiline');
+    const wantJoint = on('joint-random-symbol') && !covered('joint-random-symbol');
+    const wantParen = on('paren-by-multiline') || on('paren-by-semicolon');
+    const wantBinop = on('proof-binop-newline');
+    const wantBlank = on('proof-blank-line');
+    const wantBullet = on('bullet-newline');
+    const wantTerm = on('term-mode-exact') && !covered('term-mode-exact');
+    const wantHave = !covered('have-inline-once') && on('have-inline-once');
+    const wantHaveUnderscore = !covered('have-underscore') && on('have-underscore');
+    const wantHole = on('hole-question');
+    const wantTokens = wantParen || (on('tactic-rcases') && !covered('tactic-rcases'))
+        || (on('tactic-by-cases') && !covered('tactic-by-cases'))
+        || on('tactic-haveI') || on('tactic-letI')
+        || (on('by-calc') && !covered('by-calc'))
+        || (on('calc-in-brackets') && !covered('calc-in-brackets'))
+        || on('calc-start-underscore') || on('calc-underscore-align') || on('calc-underscore-rhs')
+        || (on('from-by') && !covered('from-by'))
+        || (on('by-exact') && !covered('by-exact'));
+    const wantShared = wantRw || wantShow || wantJoint;
+    const text = wantShared ? P.code.join('\n') : '';
+    const starts = wantShared ? lineStartsOf(P.code) : null;
+    if (wantBinop || wantBlank || wantTokens || wantBullet || wantTerm || wantHave || wantHaveUnderscore || wantHole || wantRw || wantShow) {
+        for (const b of bodies(ctx)) {
+            const d = b.decl;
+            const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
 
-        // binary operators at the start of a continuation line (proof only)
-        if (b.isLemma) {
-            for (let i = proofStart; i < d.end; i++) {
-                const t = P.code[i].trim();
-                if (!t || NOT_BINOP.test(t)) continue;
-                const op = BINOPS.find((o) => t.startsWith(o));
-                if (!op) continue;
-                if (op === '-' && /^-\s*[⟩,|)]/.test(t)) continue; // rintro / rcases clear pattern
-                const pk = prevCode(P, i);
-                if (op === '-' && pk < i && /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue; // unary minus
-                if (op === '<' && /^<\s*;/.test(t)) continue;
-                ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1, `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
-            }
-            // no blank lines inside the proof (header / date-footer blanks are outside this range)
-            for (let i = proofStart; i < d.end; i++) {
-                if (!/^\s*$/.test(P.raw[i])) continue;
-                let hasAfter = false;
-                for (let j = i + 1; j < d.end; j++) {
-                    if (/^\s*$/.test(P.raw[j])) continue;
-                    if (/^\s*--\s*(created|updated) on\b/.test(P.raw[j])) break;
-                    hasAfter = true;
-                    break;
+            // binary operators at the start of a continuation line (proof only)
+            if (b.isLemma && (wantBinop || wantBlank)) {
+                if (wantBinop) {
+                    for (let i = proofStart; i < d.end; i++) {
+                        const t = P.code[i].trim();
+                        if (!t || NOT_BINOP.test(t)) continue;
+                        const op = BINOPS.find((o) => t.startsWith(o));
+                        if (!op) continue;
+                        if (op === '-' && /^-\s*[⟩,|)]/.test(t)) continue; // rintro / rcases clear pattern
+                        const pk = prevCode(P, i);
+                        if (op === '-' && pk < i && /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue; // unary minus
+                        if (op === '<' && /^<\s*;/.test(t)) continue;
+                        ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1, `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
+                    }
                 }
-                if (hasAfter) {
-                    ctx.warn('proof-blank-line', i + 1, 1, 'blank line inside the proof: remove it (keep proof steps contiguous)');
+                // no blank lines inside the proof (header / date-footer blanks are outside this range)
+                if (wantBlank) {
+                    let hasAfter = false;
+                    for (let i = d.end - 1; i >= proofStart; i--) {
+                        const line = P.raw[i];
+                        if (/^\s*$/.test(line)) {
+                            if (!hasAfter) continue;
+                            ctx.warn('proof-blank-line', i + 1, 1, 'blank line inside the proof: remove it (keep proof steps contiguous)');
+                        } else {
+                            hasAfter = !/^\s*--\s*(created|updated) on\b/.test(line);
+                        }
+                    }
                 }
             }
-        }
 
-        for (const { line: i, from } of b.lines) {
-            const l = P.code[i];
-            const seg = l.slice(from);
-            if (!seg.trim()) continue;
-            tokenRules(ctx, d, i, from);
+            if (wantTokens) {
+                for (const { line: i, from } of b.lines) {
+                    const l = P.code[i];
+                    const seg = l.slice(from);
+                    if (!seg.trim()) continue;
+                    tokenRules(ctx, d, i, from);
+                }
+                // A proof term can occur in the statement (e.g. a GetElem proof argument),
+                // before the declaration's `:=`. Check only the parenthesized-by layout there;
+                // the remaining tactic rules apply to the proof body.
+                if (wantParen) {
+                    const assign = d.sig.assign;
+                    for (let i = d.line; i < assign.line; i++) {
+                        if (P.code[i].trim()) parenByRules(ctx, i);
+                    }
+                    if (P.code[assign.line].trim()) parenByRules(ctx, assign.line, 0, assign.col);
+                }
+            }
+            if (wantBullet) bulletRule(ctx, d, b.lines);
+            if (b.isLemma && wantTerm) termModeExactRule(ctx, d);
+            if (wantHave) haveOnceRule(ctx, d, b.lines);
+            if (wantHaveUnderscore) haveUnderscoreRule(ctx, d, b.lines);
+            if (wantHole) holeRule(ctx, d, b.lines);
+            if (wantRw) rwExactRule(ctx, d, text, starts);
+            if (wantShow) showMultilineRule(ctx, d, text, starts);
         }
-        // A proof term can occur in the statement (e.g. a GetElem proof argument),
-        // before the declaration's `:=`. Check only the parenthesized-by layout there;
-        // the remaining tactic rules apply to the proof body.
-        const assign = d.sig.assign;
-        for (let i = d.line; i < assign.line; i++) {
-            if (P.code[i].trim()) parenByRules(ctx, i);
-        }
-        if (P.code[assign.line].trim()) parenByRules(ctx, assign.line, 0, assign.col);
-        bulletRule(ctx, d, b.lines);
-        if (b.isLemma) termModeExactRule(ctx, d);
-        if (!ctx.astCovered.has('have-inline-once')) haveOnceRule(ctx, d, b.lines);
-        if (!ctx.astCovered.has('have-underscore')) haveUnderscoreRule(ctx, d, b.lines);
-        holeRule(ctx, d, b.lines);
-        rwExactRule(ctx, d);
-        showMultilineRule(ctx, d);
     }
-    jointRandomSymbolRule(ctx);
+    if (wantJoint) jointRandomSymbolRule(ctx, text, starts);
 }
 
 /** Parenthesized `by` proof terms; also valid in a declaration's statement. */
 function parenByRules(ctx, i, from = 0, until = -1) {
+    if (!ctx.ruleEnabled('paren-by-multiline') && !ctx.ruleEnabled('paren-by-semicolon')) return;
     const { P } = ctx;
     const l = P.code[i];
     if (until < 0) until = l.length;
@@ -180,7 +212,8 @@ function tokenRules(ctx, d, i, from) {
     const l = P.code[i];
     const init = P.stackAtLineStart[i];
     const stackAt = [];
-    walk(l, (ch, j, depth, top) => { stackAt[j] = top; }, init);
+    if (ctx.ruleEnabled('by-exact') || ctx.ruleEnabled('calc-in-brackets'))
+        walk(l, (ch, j, depth, top) => { stackAt[j] = top; }, init);
     const at = (re, cb) => {
         re.lastIndex = from;
         let m;
@@ -195,7 +228,7 @@ function tokenRules(ctx, d, i, from) {
     };
 
     // rcases → obtain (not `rcases h : e with …`, not several targets)
-    at(/(?<![\w.'])rcases\b(?!\?)/g, (m) => {
+    if (!ctx.astCovered.has('tactic-rcases') && ctx.ruleEnabled('tactic-rcases')) at(/(?<![\w.'])rcases\b(?!\?)/g, (m) => {
         const rest = l.slice(m.index + 6);
         const target = rest.split(/\bwith\b/)[0];
         if (/^\s*\w[\w'.]*\s*:(?!=)/.test(rest)) return;
@@ -203,18 +236,20 @@ function tokenRules(ctx, d, i, from) {
         ctx.warn('tactic-rcases', i + 1, m.index + 1, 'use `obtain ⟨…⟩ := h` instead of `rcases h with ⟨…⟩`');
     });
     // by_cases (not followed by `<;>`) → if … then … else …
-    at(/(?<![\w.'])by_cases\b/g, (m) => {
+    if (!ctx.astCovered.has('tactic-by-cases') && ctx.ruleEnabled('tactic-by-cases')) at(/(?<![\w.'])by_cases\b/g, (m) => {
         if (/<;>/.test(l.slice(m.index))) return;
         const k = nextCode();
         if (k >= 0 && /^\s*<;>/.test(P.code[k])) return;
         ctx.warn('tactic-by-cases', i + 1, m.index + 1, 'use `if h : p then … else …` instead of `by_cases h : p`');
     });
     // AST versions (parser flag `inst` on LeanHave / LeanLet) run when the file parses
-    if (!ctx.astCovered.has('tactic-haveI')) at(/(?<![\w.'])haveI\b/g, (m) => ctx.warn('tactic-haveI', i + 1, m.index + 1, 'use `have` instead of `haveI`'));
-    if (!ctx.astCovered.has('tactic-letI')) at(/(?<![\w.'])letI\b/g, (m) => ctx.warn('tactic-letI', i + 1, m.index + 1, 'use `let` instead of `letI`'));
+    if (!ctx.astCovered.has('tactic-haveI') && ctx.ruleEnabled('tactic-haveI')) at(/(?<![\w.'])haveI\b/g, (m) => ctx.warn('tactic-haveI', i + 1, m.index + 1, 'use `have` instead of `haveI`'));
+    if (!ctx.astCovered.has('tactic-letI') && ctx.ruleEnabled('tactic-letI')) at(/(?<![\w.'])letI\b/g, (m) => ctx.warn('tactic-letI', i + 1, m.index + 1, 'use `let` instead of `letI`'));
 
     // calc
-    at(/(?<![\w.'])calc\b/g, (m) => {
+    const wantCalc = ctx.ruleEnabled('by-calc') || ctx.ruleEnabled('calc-in-brackets') || ctx.ruleEnabled('calc-start-underscore')
+        || ctx.ruleEnabled('calc-underscore-align') || ctx.ruleEnabled('calc-underscore-rhs');
+    if (wantCalc) at(/(?<![\w.'])calc\b/g, (m) => {
         const before = l.slice(0, m.index);
         let prevBy = /(?<![\w.'])by\s*$/.test(before);
         if (!prevBy && !before.trim()) {
@@ -225,9 +260,9 @@ function tokenRules(ctx, d, i, from) {
                 break;
             }
         }
-        if (prevBy) ctx.warn('by-calc', i + 1, m.index + 1, 'use `calc` directly instead of `by calc`');
+        if (prevBy && !ctx.astCovered.has('by-calc')) ctx.warn('by-calc', i + 1, m.index + 1, 'use `calc` directly instead of `by calc`');
         const top = stackAt[m.index];
-        if (top === '(' || top === '[') {
+        if (!ctx.astCovered.has('calc-in-brackets') && (top === '(' || top === '[')) {
             ctx.warn('calc-in-brackets', i + 1, m.index + 1, top === '[' ? '`calc` inside the `[…]` of rw/erw/simp: prove it with a separate step' : '`calc` inside `(…)` as an argument: prove it with a separate step');
         }
         let first = l.slice(m.index + 4).trim();
@@ -274,12 +309,12 @@ function tokenRules(ctx, d, i, from) {
         }
     });
 
-    parenByRules(ctx, i, from);
+    if (ctx.ruleEnabled('paren-by-multiline') || ctx.ruleEnabled('paren-by-semicolon')) parenByRules(ctx, i, from);
 
-    at(/(?<![\w.'])from\s+by\b/g, (m) => ctx.warn('from-by', i + 1, m.index + 1, '`show T from by tac` → `show T by tac` (or `show T from e`)'));
+    if (!ctx.astCovered.has('from-by') && ctx.ruleEnabled('from-by')) at(/(?<![\w.'])from\s+by\b/g, (m) => ctx.warn('from-by', i + 1, m.index + 1, '`show T from by tac` → `show T by tac` (or `show T from e`)'));
 
     // `by exact e` → `e` (when the `by` block is exactly `exact e`)
-    at(/(?<![\w.'])by\s+exact\b/g, (m) => {
+    if (!ctx.astCovered.has('by-exact') && ctx.ruleEnabled('by-exact')) at(/(?<![\w.'])by\s+exact\b/g, (m) => {
         const top = stackAt[m.index];
         let rest = l.slice(m.index);
         if (top) {
@@ -754,10 +789,8 @@ function exactAfterRewrite(P, rwLine, closeLine, closeCol, endLine) {
  * `rw-exact`: `rw […]` (optional `at`) immediately followed by `exact <atom>` simplifies to `rwa`.
  * Not `rwa` / `erw` / `rewrite` (those are not spelled `rw`). Not `<;> exact`.
  */
-function rwExactRule(ctx, d) {
+function rwExactRule(ctx, d, text, starts) {
     const { P } = ctx;
-    const text = P.code.join('\n');
-    const starts = lineStartsOf(P.code);
     const from = starts[d.line] ?? 0;
     const to = d.end < starts.length ? starts[d.end] : text.length;
     for (let i = from; i < to; i++) {
@@ -904,10 +937,7 @@ function isRewriteElement(text, showIdx) {
     return false;
 }
 
-function showMultilineRule(ctx, d) {
-    const { P } = ctx;
-    const text = P.code.join('\n');
-    const starts = lineStartsOf(P.code);
+function showMultilineRule(ctx, d, text, starts) {
     const from = starts[d.line] ?? 0;
     const to = d.end < starts.length ? starts[d.end] : text.length;
 
@@ -1030,10 +1060,7 @@ function jrsComponents(text) {
  * / `comap_measurable`. A nested spine on either side flattens into one product tuple:
  * `JointRandomSymbol x (JointRandomSymbol a b)` → `(x, a, b)`. Only a real application (two arguments) warns — a bare name such as `simp [JointRandomSymbol]` does not.
  */
-function jointRandomSymbolRule(ctx) {
-    const { P } = ctx;
-    const text = P.code.join('\n');
-    const starts = lineStartsOf(P.code);
+function jointRandomSymbolRule(ctx, text, starts) {
     const kw = 'JointRandomSymbol';
     for (let i = 0; i <= text.length - kw.length; i++) {
         if (!isKw(text, i, kw)) continue;

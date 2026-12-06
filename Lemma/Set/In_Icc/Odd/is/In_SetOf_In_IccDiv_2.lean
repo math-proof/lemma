@@ -6,9 +6,9 @@ open Set Nat
 /--
 attribute generated:
 - [path](?lemma=Set.In_Icc.Odd.is.In_SetOf_In_IccDiv_2)
-- [comm](?lemma=Set.In_Icc.Odd.is.In_SetOf_In_IccDiv_2)
-- [mp](?lemma=Set.In_Icc.Odd.is.In_SetOf_In_IccDiv_2)
-- [mpr](?lemma=Set.In_Icc.Odd.is.In_SetOf_In_IccDiv_2)
+- [comm](?lemma=Set.In_SetOf_In_IccDiv_2.is.In_Icc.Odd)
+- [mp](?lemma=Set.In_SetOf_In_IccDiv_2.of.In_Icc.Odd)
+- [mpr](?lemma=Set.In_Icc.Odd.of.In_SetOf_In_IccDiv_2)
 -/
 @[path, comm, mp, mpr]
 private lemma main

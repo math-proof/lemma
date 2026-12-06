@@ -2,7 +2,7 @@ module
 
 public import Initialize.Tactic.Attr.Basic
 
-public import Theorem.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.Ne
 
 public section
 

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { findTop, splitTop } from './scan.js';
+import { parseAst } from './astRules.js';
 import { Lean } from '../../server/parser/lean/base.js';
 
 function localOpenBoundary(text) {
@@ -13,7 +14,7 @@ function localOpenBoundary(text) {
 /**
  * Top-level `import` / `open` / `namespace` commands of a Lean file.
  * `opened`: names opened by a plain / selective open or a `namespace` (for `open-section`);
- * `plainOpens`: every plain `open … X …` entry ({ name, line, selective, scoped, local }) for `open-duplicate`.
+ * `openEntries` records individual names, and `openCommands` records complete commands.
  */
 export function scanImportsAndOpens(P) {
     const { raw, code: lines } = P;
@@ -22,8 +23,11 @@ export function scanImportsAndOpens(P) {
     const scoped = new Set();
     const namespaces = new Set();
     const openEntries = [];
+    const openCommands = [];
+    let blankGap = false;
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
+        if (!/^open\b/.test(line) && !/^\s*$/.test(raw[i])) blankGap = false;
         let m = /^import\s+(\S+)/.exec(line);
         if (m) {
             imports.push({ module: m[1], line: i + 1, code: raw[i] });
@@ -57,18 +61,24 @@ export function scanImportsAndOpens(P) {
         const tail = /\b(hiding|renaming)\b/.exec(text);
         const head = tail ? text.slice(0, tail.index) : text;
         const re = /([^\s()]+)(\s*\([^()]*\))?/g;
-        let e;
         const body = head.replace(/\bin\s*$/, ' ');
-        while ((e = re.exec(body))) {
+        const names = [];
+        let selective = false;
+        for (const e of body.matchAll(re)) {
+            names.push(e[1]);
+            selective ||= !!e[2];
             openEntries.push({ name: e[1], line: line0 + 1, selective: !!e[2], scoped: !!sc, local: isIn, code: raw[line0] });
         }
+        const kind = selective || isIn || tail ? 'other' : sc ? 'scoped' : 'plain';
+        openCommands.push({ start: line0, kind, names, blankGap, modifier: tail?.[1], code: raw[line0] });
+        blankGap = true;
         text = text
             .replace(/\([^()]*\)/g, ' ') // `open X (a b)`: X is opened (selected names only)
             .replace(/\b(hiding|renaming)\b.*$/, ' ') // `open X hiding a` / `open X renaming a → b`
             .replace(/\bin\s*$/, ' '); // `open X in` (applies to the next command — the lemma here)
         if (!isIn) for (const name of text.split(/\s+/)) if (name) target.add(name);
     }
-    return { imports, opened, scoped, namespaces, openEntries };
+    return { imports, opened, scoped, namespaces, openEntries, openCommands };
 }
 
 /**
@@ -89,51 +99,30 @@ export function scanImportsAndOpens(P) {
  */
 export function headerSpacing(ctx) {
     const { raw } = ctx.P;
-    const isModule = (s) => /^module\b/.test(s);
+    const isModuleFile = /^module\b/.test(raw[0]);
     const isPublicSection = (s) => /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?section\b/.test(s);
-    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option)\b/.test(s) || isPublicSection(s);
-    const isCont = (s) => /^\s+\S/.test(s); // indented continuation of a multi-line `open`
-    // preamble = leading run of cmds / blanks / open-continuations, stopped by any other non-blank
-    let i = 0;
-    const cmds = []; // 0-based line indices of preamble commands (and their continuations)
-    while (i < raw.length) {
+    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option)\b/.test(s);
+    let i = isModuleFile ? 1 : 0;
+    let last = i - 1;
+    let continuation = false;
+    let warnedGap = false;
+    for (; i < raw.length; i++) {
         const s = raw[i];
-        if (i === 0 && isModule(s)) {
-            cmds.push(i);
-            i++;
-            continue;
-        }
-        if (isCmd(s)) {
-            cmds.push(i);
-            i++;
-            while (i < raw.length && isCont(raw[i])) {
-                cmds.push(i);
-                i++;
-            }
+        if (continuation && /^\s+\S/.test(s)) {
+            last = i;
             continue;
         }
         if (/^\s*$/.test(s)) {
-            i++;
+            continuation = false;
             continue;
         }
-        break;
-    }
-    if (!cmds.length) return;
-    const first = cmds[0];
-    const last = cmds[cmds.length - 1];
-    // blank line(s) between preamble commands
-    for (let k = first; k < last; k++) {
-        if (/^\s*$/.test(raw[k]) && !cmds.includes(k)) {
-            // `module` + blank + import, or a blank before `public section`: a pure line deletion.
-            const afterModule = k === 1 && isModule(raw[0]);
-            let next = '';
-            for (let t = k + 1; t < raw.length; t++) {
-                if (!/^\s*$/.test(raw[t])) { next = raw[t]; break; }
-            }
-            const beforePublicSection = isPublicSection(next);
+        const beforePublicSection = isPublicSection(s);
+        if (!beforePublicSection && !isCmd(s)) break;
+        if (!warnedGap && last >= 0 && i > last + 1) {
+            const afterModule = last === 0 && isModuleFile;
             ctx.warn(
                 'header-spacing',
-                k + 1,
+                last + 2,
                 1,
                 beforePublicSection
                     ? 'no blank line before `public section`. Keep the section and its attributes contiguous with the preamble'
@@ -142,20 +131,14 @@ export function headerSpacing(ctx) {
                         : 'no blank line between `import` / `open` / `set_option`; keep the preamble contiguous',
                 afterModule || beforePublicSection ? { fix: { blankLines: 0 } } : {},
             );
-            break; // one finding for the internal gap
+            warnedGap = true;
         }
+        last = i;
+        continuation = true;
     }
-    // trailing blanks after the last preamble command, before the next non-blank
-    let j = last + 1;
-    let blanks = 0;
-    while (j < raw.length && /^\s*$/.test(raw[j])) {
-        blanks++;
-        j++;
-    }
-    // no body after the preamble (empty / preamble-only file): skip the trailer check
-    if (j >= raw.length) return;
+    if (last < 0 || i === raw.length) return;
+    const blanks = i - last - 1;
     if (blanks !== 2) {
-        const isModuleFile = isModule(raw[0]);
         ctx.warn(
             'header-spacing',
             // module files point at the blank run (the fix's anchor); non-module output is unchanged
@@ -170,10 +153,8 @@ export function headerSpacing(ctx) {
 /** `unicode-type-notation`: disallowed Unicode type notations; write the preferred form. */
 export function unicodeTypeNotation(ctx) {
     const REPL = { 'ℝ≥0∞': 'ENNReal', 'ℝ≥0': 'NNReal', 'ℚ≥0': 'NNRat', 'ℕ+': 'ℕ⁺' };
-    for (let i = 0; i < ctx.P.code.length; i++) {
-        for (const m of ctx.P.code[i].matchAll(/ℝ≥0∞|ℝ≥0|ℚ≥0|ℕ\+/g)) {
-            ctx.warn('unicode-type-notation', i + 1, m.index + 1, `\`${m[0]}\` is not allowed; write \`${REPL[m[0]]}\``);
-        }
+    for (const { line, col, text } of ctx.P.unicodeTypeNotations) {
+        ctx.warn('unicode-type-notation', line, col, `\`${text}\` is not allowed; write \`${REPL[text]}\``);
     }
 }
 
@@ -213,37 +194,6 @@ export function openDuplicate(ctx) {
  * open kind breaks the run. Suggests the merged line.
  */
 export function openMerge(ctx) {
-    const { raw, code: lines } = ctx.P;
-    /** @type {{ start: number, end: number, kind: string, names: string[], code: string }[]} */
-    const cmds = [];
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (!/^open\b/.test(line)) continue;
-        const start = i;
-        let text = line.replace(/^open\b/, '');
-        while (localOpenBoundary(text) < 0 && i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) text += ` ${lines[++i]}`;
-        text = text.trim();
-        const sc = /^scoped\b/.exec(text);
-        if (sc) text = text.slice(sc[0].length).trim();
-        const boundary = localOpenBoundary(text);
-        const isIn = boundary >= 0;
-        if (isIn) text = text.slice(0, boundary);
-        const tail = /\b(hiding|renaming)\b/.exec(text);
-        const head = tail ? text.slice(0, tail.index) : text;
-        const body = head.replace(/\bin\s*$/, ' ');
-        const names = [];
-        let selective = false;
-        const re = /([^\s()]+)(\s*\([^()]*\))?/g;
-        let e;
-        while ((e = re.exec(body))) {
-            names.push(e[1]);
-            if (e[2]) selective = true;
-        }
-        // kind: plain | scoped | other (selective / local — never merge)
-        let kind = 'other';
-        if (!selective && !isIn && !tail) kind = sc ? 'scoped' : 'plain';
-        cmds.push({ start, end: i, kind, names, code: raw[start] });
-    }
     // runs of same mergeable kind with only blank lines between commands
     let run = [];
     const flush = () => {
@@ -267,8 +217,7 @@ export function openMerge(ctx) {
         );
         run = [];
     };
-    for (let k = 0; k < cmds.length; k++) {
-        const c = cmds[k];
+    for (const c of ctx.scan.openCommands) {
         if (c.kind === 'other' || !c.names.length) {
             flush();
             continue;
@@ -278,15 +227,7 @@ export function openMerge(ctx) {
             continue;
         }
         const prev = run[run.length - 1];
-        // only blanks between previous command end and this start
-        let onlyBlanks = true;
-        for (let j = prev.end + 1; j < c.start; j++) {
-            if (!/^\s*$/.test(raw[j])) {
-                onlyBlanks = false;
-                break;
-            }
-        }
-        if (onlyBlanks && c.kind === prev.kind) {
+        if (c.blankGap && c.kind === prev.kind) {
             run.push(c);
         } else {
             flush();
@@ -479,7 +420,9 @@ function dateDirectivesFromAst(tree) {
  * Dates (`-- created on YYYY-MM-DD`, `-- updated on YYYY-MM-DD`, at the end of every lemma file):
  *   `date-created-missing`, `date-updated-same` (updated == created ⇒ omit it), `date-order` (updated before created,
  *   or a date in the future), `date-spacing` (exactly two blank lines before `-- created on`),
- *   `date-updated-stale` (real non-footer diff vs HEAD, created date not today, and no updated-date line changed in the patch).
+ *   `date-updated-stale` (real non-footer diff vs HEAD and neither date is today),
+ *   `date-updated-backward` (updated date earlier than the one in HEAD),
+ *   `date-created-changed` (existing creation date changed or removed).
  */
 export function dates(ctx) {
     const today = ctx.today ?? ymd(new Date());
@@ -489,8 +432,32 @@ export function dates(ctx) {
     const directives = dateDirectivesFromAst(ctx.tree);
     const created = directives.created;
     const updated = directives.updated;
+    const checkCreation = ctx.isLemmaFile && ctx.ruleEnabled('date-created-changed');
+    const checkBackward = ctx.isLemmaFile && updated && ctx.ruleEnabled('date-updated-backward');
+    const checkStale = ctx.isLemmaFile && created && created.date !== today && updated?.date !== today &&
+        ctx.ruleEnabled('date-updated-stale');
+    const diff = checkCreation || checkBackward || (checkStale && ctx.contentChanged === undefined)
+        ? ctx.readDateDiff?.()
+        : null;
+    // Use the patch as a filter. Parse the baseline before treating a matching
+    // line in the patch as a Lean date directive.
+    let creationChanged = false;
+    if ((checkCreation && diff?.createdDateRemoved) || (checkBackward && diff?.updatedDateTouched)) {
+        const headSource = ctx.readHeadSource?.();
+        const headTree = headSource == null ? null : parseAst(headSource);
+        const previous = headTree ? dateDirectivesFromAst(headTree) : null;
+        if (checkCreation && diff?.createdDateRemoved && previous?.created && previous.created.date !== created?.date) {
+            creationChanged = true;
+            ctx.warn('date-created-changed', created?.line ?? ctx.tree.args?.at(-1)?.line ?? null, 1,
+                `the creation date must stay ${previous.created.date}; restore \`-- created on ${previous.created.date}\` from HEAD`);
+        }
+        if (checkBackward && diff?.updatedDateTouched && previous?.updated && updated.date < previous.updated.date) {
+            ctx.warn('date-updated-backward', updated.line, 1,
+                `updated date ${updated.date} is earlier than ${previous.updated.date} in HEAD`);
+        }
+    }
     if (!created) {
-        if (ctx.isLemmaFile && directives.hasDeclarations)
+        if (ctx.isLemmaFile && directives.hasDeclarations && !creationChanged)
             ctx.warn('date-created-missing', ctx.tree.args?.at(-1)?.line ?? null, null, `no \`-- created on ${today}\` line at the end of the file`);
         return;
     }
@@ -512,16 +479,13 @@ export function dates(ctx) {
     for (const d of [created, updated]) {
         if (d && d.date > today) ctx.warn('date-order', d.line, 1, `date ${d.date} is in the future (today is ${today})`);
     }
-    // `contentChanged` comes from the actual `git diff HEAD` patch, not mtime;
-    // a save that restores the original bytes produces no diff. Updating the
-    // date in the same patch satisfies the rule. Files created today need no
-    // separate updated date; untracked files have no HEAD diff baseline.
-    if (ctx.isLemmaFile && ctx.contentChanged && created.date !== today && !ctx.updatedDateChanged) {
+    const contentChanged = ctx.contentChanged === undefined ? diff?.contentChanged : ctx.contentChanged;
+    if (checkStale && contentChanged) {
         ctx.warn(
             'date-updated-stale',
             updated?.line ?? created.line,
             1,
-            `file changed since HEAD but \`-- updated on ${updated?.date ?? 'YYYY-MM-DD'}\` was not changed; set it to the modification date (not needed when \`-- created on\` is today)`,
+            `file changed since HEAD; set \`-- updated on ${today}\``,
         );
     }
 }
@@ -646,22 +610,14 @@ export function blankSublemmas(ctx) {
  */
 export function openHiding(ctx) {
     if (!ctx.isLemmaFile) return;
-    const { raw, code: lines } = ctx.P;
-    for (let i = 0; i < lines.length; i++) {
-        const line = lines[i];
-        if (!/^open\b/.test(line)) continue;
-        let textOpen = line.replace(/^open\b/, '');
-        const start = i;
-        while (localOpenBoundary(textOpen) < 0 && i + 1 < lines.length && /^\s+\S/.test(lines[i + 1])) textOpen += ' ' + lines[++i];
-        textOpen = textOpen.trim();
-        const kind = /\b(hiding|renaming)\b/.exec(textOpen);
-        if (!kind) continue;
-        const shown = (raw[start] ?? '').trim();
+    for (const { start, modifier, code } of ctx.scan.openCommands) {
+        if (!modifier) continue;
+        const shown = code.trim();
         ctx.warn(
             'open-hiding',
             start + 1,
             1,
-            '`' + shown + '`: `open … ' + kind[1] + '` is not allowed in Lemma',
+            '`' + shown + '`: `open … ' + modifier + '` is not allowed in Lemma',
         );
     }
 }

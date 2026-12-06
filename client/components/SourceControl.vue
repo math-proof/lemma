@@ -219,12 +219,6 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
-const emit = defineEmits([
-  'open-file', 'stage', 'unstage', 'stage-all', 'unstage-all',
-  'discard', 'discard-all', 'commit', 'refresh',
-  'after-mutation', 'notice',
-]);
-
 const self = new Vue({
   data() {
     return {
@@ -493,11 +487,11 @@ const self = new Vue({
     },
     contextStage() {
       const menu = this.takeContext();
-      if (menu) emit('stage', menu.target);
+      if (menu) this.stageFile(menu.target);
     },
     contextUnstage() {
       const menu = this.takeContext();
-      if (menu) emit('unstage', menu.target);
+      if (menu) this.unstageFile(menu.target);
     },
     contextDiscard() {
       const menu = this.takeContext();
@@ -512,13 +506,13 @@ const self = new Vue({
           directory: !!target.directory,
         });
         if (!data?.ok) {
-          emit('notice', data?.error || 'Could not update .gitignore', 'err');
+          this.$parent?.showNotice?.(data?.error || 'Could not update .gitignore', 'err');
           return;
         }
-        emit('notice', data.changed ? `Added ${label} to .gitignore` : `${label} is already ignored`, 'ok');
-        emit('after-mutation');
+        this.$parent?.showNotice?.(data.changed ? `Added ${label} to .gitignore` : `${label} is already ignored`, 'ok');
+        await this.$parent?.afterMutation?.();
       } catch (e) {
-        emit('notice', `Could not update .gitignore: ${String(e?.message || e)}`, 'err');
+        this.$parent?.showNotice?.(`Could not update .gitignore: ${String(e?.message || e)}`, 'err');
       }
     },
     contextIgnore() {
@@ -554,26 +548,88 @@ const self = new Vue({
       p.trimOpenEditors();
       p.loadDiff();
     },
-    openFileForEdit(f) { emit('open-file', f); },
-    stageFile(f) {
+    openFileForEdit(f) { this.$parent?.openFileForEdit(f); },
+    /* Stage one path (`git add -- path`). The git call belongs here with the
+       rest of the SCM view; editor-side navigation is handed to the parent. */
+    async stageFile(f) {
+      if (!f) return;
       const rows = this.viewAsTree
         ? this.changesTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
         : this.status.changes;
       const next = nextChangeFile(rows, f.path);
-      emit('stage', f, next);
+      this.$parent?.noteStageNavigation?.(f, next ? next.path : null);
+      try {
+        const { data } = await axios.post('api/git/stage', { path: f.path });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'stage failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`stage failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
     },
-    stageFolder(path) { emit('stage', { path, directory: true }); },
-    unstageFile(f) { emit('unstage', f); },
-    stageAll() { emit('stage-all'); },
-    unstageAll() { emit('unstage-all'); },
-    discardFile(f) { emit('discard', f); },
-    discardFolder(path) { emit('discard', { path, directory: true }); },
-    discardAll() { emit('discard-all'); },
+    stageFolder(path) { return this.stageFile({ path, directory: true }); },
+    /* Unstage one path (index → HEAD), keeping its worktree content. */
+    async unstageFile(f) {
+      if (!f) return;
+      try {
+        const { data } = await axios.post('api/git/unstage', { path: f.path });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'unstage failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`unstage failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
+    },
+    async stageAll() {
+      try {
+        const { data } = await axios.post('api/git/stage', { all: true });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'stage all failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`stage all failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
+    },
+    async unstageAll() {
+      try {
+        const { data } = await axios.post('api/git/unstage', { all: true });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'unstage all failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`unstage all failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
+    },
+    async discardFile(f) {
+      if (!f) return;
+      const target = f.directory ? `folder "${f.path}" and all its contents` : `"${f.path}"`;
+      if (!confirm(`Discard changes to ${target}? This cannot be undone.`)) return;
+      try {
+        const { data } = await axios.post('api/git/discard', { path: f.path });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'discard failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`discard failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
+    },
+    discardFolder(path) { return this.discardFile({ path, directory: true }); },
+    async discardAll() {
+      if (!confirm('Discard ALL uncommitted working tree changes? This cannot be undone.')) return;
+      try {
+        const { data } = await axios.post('api/git/discard', { all: true });
+        if (!data.ok) { this.$parent?.showNotice?.(data.error || 'discard all failed', 'err'); return; }
+      } catch (e) {
+        this.$parent?.showNotice?.(`discard all failed: ${String(e?.message || e)}`, 'err');
+        return;
+      }
+      await this.$parent?.afterMutation?.();
+    },
     generateMessage() {
       const files = (this.status.staged.length ? this.status.staged : this.status.changes)
         .map((f) => this.baseName(f.path));
       const n = files.length;
-      if (!n) { emit('notice', 'No changes to generate a message from', 'err'); return; }
+      if (!n) { this.$parent?.showNotice?.('No changes to generate a message from', 'err'); return; }
       const list = files.slice(0, 3).join(', ') + (n > 3 ? ` +${n - 3}` : '');
       this.commitMessage = `Update ${list}`;
     },
@@ -606,10 +662,47 @@ const self = new Vue({
         }
       } catch (e) { /* keep previous status; transient */ }
     },
-    refresh() { emit('refresh'); },
-    doCommit(mode = 'commit') {
+    refresh() { return this.loadStatus(); },
+    /* Commit from the SCM input. An empty message opens the temporary
+       COMMIT_EDITMSG editor (like `git commit`); otherwise stage all if
+       needed, commit, clear the input, and optionally push. */
+    async doCommit(mode = 'commit') {
       this.menuOpen = false;
-      emit('commit', mode);
+      const msg = String(this.commitMessage || '').trim();
+      if (!msg) {
+        try {
+          const { data } = await axios.get('api/git/commit-msg.json');
+          if (data && data.ok) {
+            this.$parent?.openFileForEdit?.({ path: data.path });
+            return;
+          }
+        } catch { /* fall through for commit-message failures */ }
+        this.$parent?.showNotice?.('Please enter a commit message', 'err');
+        return;
+      }
+      try {
+        if (mode !== 'amend' && !this.status.staged.length) {
+          const { data: s } = await axios.post('api/git/stage', { all: true });
+          if (!s.ok) { this.$parent?.showNotice?.(s.error || 'stage failed', 'err'); return; }
+        }
+        const { data } = await axios.post('api/git/commit', { message: msg, amend: mode === 'amend' });
+        if (!data.ok) {
+          this.$parent?.showNotice?.(data.error || 'commit failed', 'err');
+          await this.$parent?.afterMutation?.();
+          return;
+        }
+        this.commitMessage = '';
+        // Reset the temporary message file so the next commit starts fresh.
+        axios.post('api/git/write', { path: '.git/COMMIT_EDITMSG', content: '' }).catch(() => {});
+        this.$parent?.showNotice?.(`Committed ${data.commit ? data.commit.slice(0, 8) : ''}`.trim(), 'ok');
+        if (mode === 'push' || mode === 'sync') {
+          const { data: p } = await axios.post('api/git/push', {});
+          this.$parent?.showNotice?.(p.ok ? 'Pushed to remote' : (p.error || 'push failed'), p.ok ? 'ok' : 'err');
+        }
+      } catch (e) {
+        this.$parent?.showNotice?.(`commit failed: ${String(e?.message || e)}`, 'err');
+      }
+      await this.$parent?.afterMutation?.();
     },
   },
 });

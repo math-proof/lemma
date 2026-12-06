@@ -1,4 +1,5 @@
 import Lemma.Bool.EqCast.of.Eq
+import Lemma.Bool.SEq.is.Eq
 import Lemma.Bool.SEq.of.SEq.SEq
 import Lemma.Vector.Unflatten.eq.AppendUnflattenS.of.SEq_Append
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
@@ -36,4 +37,4 @@ private lemma main
 
 
 -- created on 2025-07-15
--- updated on 2026-11-20
+-- updated on 2026-12-06

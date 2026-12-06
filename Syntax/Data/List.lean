@@ -22,7 +22,8 @@ meta def elabClosedSlice : TermElab := fun stx expectedType? =>
       let saved ← saveState
       let type? ← try
           let receiver ← withoutErrToSorry <| elabTerm x none
-          pure (some (← whnfR (← instantiateMVars (← inferType receiver))))
+          -- `whnf`, not `whnfR`: `Matrix` is a semireducible `def` (`m → n → α`).
+          pure (some (← whnf (← instantiateMVars (← inferType receiver))))
         catch _ => pure none
       saved.restore
       if let some type := type? then

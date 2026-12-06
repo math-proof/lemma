@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.ComplexAnalysis.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.ComplexAnalysis.Part2
 open Complex Set Filter Finset MeasureTheory Topology Metric
 
 
@@ -8,7 +9,7 @@ open Complex Set Filter Finset MeasureTheory Topology Metric
 [weierstrass_m_test_deriv_normally_convergent](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma weierstrass_m_test_deriv_normally_convergent
+private lemma main
   {f : ℕ → ℂ → ℂ}
   {S : Set ℂ}
 -- given
@@ -51,7 +52,7 @@ lemma weierstrass_m_test_deriv_normally_convergent
 [weierstrass_m_test_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma weierstrass_m_test_deriv
+private lemma weierstrass_m_test_deriv
   {f : ℕ → ℂ → ℂ}
   {S : Set ℂ}
 -- given
@@ -61,7 +62,7 @@ lemma weierstrass_m_test_deriv
 -- imply
   ConvergesLocallyNormallyOn (fun n z => deriv (f n) z) S ∧ ∀ z ∈ S, HasDerivAt (fun z => ∑' n, f n z) (∑' n, deriv (f n) z) z := by
 -- proof
-  have hderiv_conv := weierstrass_m_test_deriv_normally_convergent hS hf_holo hf_conv
+  have hderiv_conv := main hS hf_holo hf_conv
   refine ⟨hderiv_conv, ?_⟩
   intro z hz
   have hderiv_loc_unif : TendstoLocallyUniformlyOn
@@ -110,7 +111,7 @@ lemma weierstrass_m_test_deriv
 [contourIntegral_reparam_invariance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma contourIntegral_reparam_invariance
+private lemma contourIntegral_reparam_invariance
   {f : ℂ → ℂ}
   {γ₁ γ₂ : ParameterizedCurve}
   {φ : ℝ → ℝ}
@@ -150,9 +151,8 @@ lemma contourIntegral_reparam_invariance
 [locallyUniformLimit_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma locallyUniformLimit_holomorphic
-  {φ : Filter ι}
-  [φ.NeBot]
+private lemma locallyUniformLimit_holomorphic
+  {φ : Filter ι} [φ.NeBot]
   {F : ι → ℂ → ℂ}
   {f : ℂ → ℂ}
   {U : Set ℂ}
@@ -169,8 +169,8 @@ lemma locallyUniformLimit_holomorphic
 [locallyUniformLimit_deriv_converges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma locallyUniformLimit_deriv_converges
-  {φ : Filter ι}
+private lemma locallyUniformLimit_deriv_converges
+  {φ : Filter ι} [φ.NeBot]
   {F : ι → ℂ → ℂ}
   {f : ℂ → ℂ}
   {U : Set ℂ}
@@ -187,9 +187,8 @@ lemma locallyUniformLimit_deriv_converges
 [locallyUniformLimit_zero_free](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma locallyUniformLimit_zero_free
-  {φ : Filter ι}
-  [φ.NeBot]
+private lemma locallyUniformLimit_zero_free
+  {φ : Filter ι} [φ.NeBot]
   {F : ι → ℂ → ℂ}
   {f : ℂ → ℂ}
   {U : Set ℂ}
@@ -271,9 +270,8 @@ lemma locallyUniformLimit_zero_free
 [locallyUniformLimit_holomorphic_and_deriv_and_zeroFree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma locallyUniformLimit_holomorphic_and_deriv_and_zeroFree
-  {φ : Filter ι}
-  [φ.NeBot]
+private lemma locallyUniformLimit_holomorphic_and_deriv_and_zeroFree
+  {φ : Filter ι} [φ.NeBot]
   {F : ι → ℂ → ℂ}
   {f : ℂ → ℂ}
   {U : Set ℂ}
@@ -295,7 +293,7 @@ lemma locallyUniformLimit_holomorphic_and_deriv_and_zeroFree
 [complex_ftc_contour](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma complex_ftc_contour
+private lemma complex_ftc_contour
   {γ : ParameterizedCurve}
   {Ω : Set ℂ}
   {f : ℂ → ℂ}
@@ -320,10 +318,10 @@ lemma complex_ftc_contour
 [cauchy_residue_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma cauchy_residue_circle
-  (f : ℂ → ℂ)
-  (a : ℂ)
-  (R : ℝ)
+private lemma cauchy_residue_circle
+  {f : ℂ → ℂ}
+  {a : ℂ}
+  {R : ℝ}
 -- given
   (hR : 0 < R)
   (hf : DifferentiableOn ℂ f (closedBall a R)) :
@@ -345,7 +343,7 @@ lemma cauchy_residue_circle
 [complexResidue_div_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma complexResidue_div_sub_eq
+private lemma complexResidue_div_sub_eq
   {U : Set ℂ}
   {f : ℂ → ℂ}
   {a : ℂ}
@@ -365,14 +363,14 @@ lemma complexResidue_div_sub_eq
     Filter.Eventually.filter_mono nhdsWithin_le_nhds (Iio_mem_nhds hε_pos)
   have h2 : ∀ᶠ R in nhdsWithin (0 : ℝ) (Ioi 0), 0 < R :=
     Filter.Eventually.filter_mono inf_le_right (Filter.eventually_principal.mpr (fun x hx => hx))
-  exact (h1.and h2).mono fun R ⟨hRε, hR0⟩ => (cauchy_residue_circle f a R hR0
+  exact (h1.and h2).mono fun R ⟨hRε, hR0⟩ => (cauchy_residue_circle (f := f) (a := a) (R := R) hR0
     (hf.mono (closedBall_subset_ball hRε |>.trans hε_sub))).symm
 
 /--
 [meromorphicOn_div_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma meromorphicOn_div_sub
+private lemma meromorphicOn_div_sub
   {U : Set ℂ}
   {f : ℂ → ℂ}
   {a : ℂ}
@@ -395,7 +393,7 @@ lemma meromorphicOn_div_sub
 [analyticAt_div_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma analyticAt_div_sub
+private lemma analyticAt_div_sub
   {U : Set ℂ}
   {f : ℂ → ℂ}
   {a z : ℂ}
@@ -413,7 +411,7 @@ lemma analyticAt_div_sub
 [liouville_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma liouville_theorem
+private lemma liouville_theorem
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -427,7 +425,7 @@ lemma liouville_theorem
 [morera_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/ComplexAnalysis.lean)
 -/
 @[path]
-lemma morera_theorem
+private lemma morera_theorem
   {f : ℂ → ℂ}
   {U : Set ℂ}
 -- given
@@ -442,3 +440,4 @@ lemma morera_theorem
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

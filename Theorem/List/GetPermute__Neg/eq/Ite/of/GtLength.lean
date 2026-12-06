@@ -11,7 +11,7 @@ public import Lemma.List.Slice.eq.Nil
 public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Lemma.Nat.LeSub.is.Le_Add
-public import Theorem.Nat.Lt.is.Le.Ne
+public import Lemma.Nat.Lt.is.Le.Ne
 public import Lemma.Nat.Sub.ge.One.of.Gt
 public import Lemma.Nat.LtSub
 

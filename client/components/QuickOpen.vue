@@ -25,7 +25,7 @@
 import Vue from "../js/vue.js";
 import axios from "axios";
 
-const emit = defineEmits(['close', 'open-file']);
+const emit = defineEmits(['close']);
 
 // Module-level cache: the file index is fetched once per page load even though
 // the overlay is unmounted every time it closes (same as the old parent state).
@@ -127,7 +127,7 @@ const self = new Vue({
     pick(row) {
       if (!row) return;
       emit('close');
-      emit('open-file', { path: row });
+      this.$parent?.openFileForEdit({ path: row });
     },
     base(p) {
       const s = String(p || '');

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.EqCons_Tail.of.GtLength_0
+public import Lemma.List.EqCons_Tail.of.GtLength_0
 public import Lemma.List.ProdCons.eq.Mul_Prod
 open List
 public section

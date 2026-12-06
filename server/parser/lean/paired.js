@@ -846,6 +846,17 @@ export class LeanParenthesis extends LeanPairedGroup {
         // binder, not a function argument, so the type stays.
         if (p instanceof L.LeanArgsSpaceSeparated && p.parent instanceof L.LeanColon && p.parent.lhs === p)
             return false;
+        // A two-sided slice `a[(lo : ℕ):(hi : ℕ)]`: both endpoint casts are
+        // redundant because the slice bounds already have the expected type.
+        // Only direct endpoints of the Get's slice colon qualify; binders and
+        // `.toNat` receivers were excluded above.
+        if (
+            p instanceof L.LeanColon &&
+            p.parent instanceof L.LeanGet &&
+            p.parent.rhs === p &&
+            arg.rhs instanceof L.LeanToken &&
+            arg.rhs.text === 'ℕ'
+        ) return true;
         // Term cast `(e : T)` in expression position: show only `e` (any T — token or
         // structured). This covers `(e : T).method` and a function argument `f (e : T)`.
         // Binders keep ascriptions (paren parent is the binder construct).
