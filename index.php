@@ -6,6 +6,14 @@
 require_once 'php/utility.php';
 require_once 'php/mysql.php';
 
+// ?lemma=MODULE is an old alias for ?module=MODULE
+if (array_key_exists('lemma', $_GET)) {
+    if (! array_key_exists('module', $_GET))
+        $_GET['module'] = $_GET['lemma'];
+    unset($_GET['lemma']);
+    header('Location: ?' . http_build_query($_GET));
+    exit();
+}
 
 $key = array_keys($_GET);
 switch (count($key)) {

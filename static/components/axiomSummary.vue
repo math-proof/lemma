@@ -172,7 +172,7 @@ export default {
 			var [hierarchy, axiom_rows, module_rows] = await Promise.all([
 				form_post('php/request/execute.php', {sql: `select caller, callee from axiom.hierarchy where user = '${user}'`, resultType: 1}),
 				form_post('php/request/execute.php', {sql: `select axiom from axiom.axiom where user = '${user}'`, resultType: 1}),
-				form_post('php/request/execute.php', {sql: `select module from axiom.lemma where user = 'lean'`, resultType: 1}),
+				form_post('php/request/execute.php', {sql: `select module from axiom.lemma`, resultType: 1}),
 			]);
 			var formalized = this.formalizedSet(module_rows);
 			var unformalized = new Set();
