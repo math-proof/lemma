@@ -1,6 +1,7 @@
 import Lemma.Nat.Lt0Mul.of.Gt_0.Gt_0
 import Lemma.Int.Gt_0.of.Lt_0.Lt_0
 import Lemma.Nat.Le.of.Eq
+import Lemma.Nat.Le.of.Lt
 import Lemma.Bool.Or.is.NotAndNotS
 import Lemma.Bool.NotAnd.is.Imp_Not
 import Lemma.Nat.NotLe.is.Gt

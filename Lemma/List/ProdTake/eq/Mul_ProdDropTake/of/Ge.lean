@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.Prod.eq.MulProdS
+public import Lemma.List.Prod.eq.MulProdS
 public import Lemma.List.TakeTake.eq.Take.of.Ge
 open List
 public section

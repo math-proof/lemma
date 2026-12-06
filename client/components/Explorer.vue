@@ -80,7 +80,7 @@ const props = defineProps({
   openEditorsOpen: Boolean,
 });
 const emit = defineEmits([
-  'open-file', 'open-created', 'activate-tab', 'close-tab',
+  'open-file', 'preview-file', 'open-created', 'activate-tab', 'close-tab',
   'new-untitled', 'save-all', 'close-all', 'refresh-status', 'notice',
   'toggle-open-editors',
 ]);
@@ -224,12 +224,12 @@ const self = new Vue({
       this._scrollActiveRow();
     },
     /* ---- lazily loaded tree ---- */
-    /* Single click: only select/focus the row. Files open on double click
-       (and Enter), so ArrowUp/Down can move the selection without switching
-       editors on every key press. */
+    /* Single click: select the row; for a file also preview its contents in
+       the editor without moving focus out of the tree. Folders toggle. */
     onExplorerRowClick(row) {
       this.focusExplorerRow(row.path);
       if (row.dir) this.toggleExplorerDir(row.path);
+      else this.previewExplorerFile(row.path);
     },
     onExplorerRowDblClick(row) {
       if (row.dir) return;
@@ -410,6 +410,10 @@ const self = new Vue({
     },
     openExplorerFile(path) {
       emit('open-file', { path });
+    },
+    /* Click-preview: render the file but keep keyboard focus in the tree. */
+    previewExplorerFile(path) {
+      emit('preview-file', { path });
     },
     startNewFile() {
       this.newFileActive = true;

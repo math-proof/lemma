@@ -20,6 +20,30 @@ private lemma main
     rw [GetAppend.eq.Get_Sub.of.Lt_Add.Ge.fin (by grind) (by grind)]
     simp [EqGet0_0.fin]
 
+@[path]
+private lemma Fun
+  [Zero α]
+-- given
+  (n m : ℕ) :
+-- imply
+  (0 : Fin n → α) ++ (0 : Fin m → α) = (0 : Fin (n + m) → α) := by
+-- proof
+  funext i
+  change Fin.append (0 : Fin n → α) (0 : Fin m → α) i = 0
+  if h_i : i.val < n then
+    let j : Fin n := ⟨i.val, h_i⟩
+    have h_eq : i = j.castAdd m := Fin.ext rfl
+    rw [h_eq, Fin.append_left]
+    rfl
+  else
+    have h_ge : n ≤ i.val := by omega
+    let j : Fin m := ⟨i.val - n, by omega⟩
+    have h_eq : i = j.natAdd n := by
+      apply Fin.ext
+      simp [j, Nat.add_sub_cancel' h_ge]
+    rw [h_eq, Fin.append_right]
+    rfl
+
 
 -- created on 2026-07-12
--- updated on 2026-11-20
+-- updated on 2026-12-06

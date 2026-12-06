@@ -11,11 +11,16 @@ import Lemma.Hyperreal.NotInfinitesimalDivAbsSub.of.Infinite.NotInfinite
 import Lemma.Hyperreal.NotInfinitesimalDivSquareSub.of.Infinite.NotInfinite
 import Lemma.Hyperreal.XEq.is.InfinitesimalDivSquareSub
 import Lemma.Real.Eq_1.of.AddInv.eq.Two
-import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
 open Hyperreal Int Nat Rat Real ArchimedeanClass
 
 
 /--
+attribute generated:
+- [path](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
+- [comm](?lemma=Hyperreal.InfinitesimalDivAbsSub.is.XEq)
+- [mp](?lemma=Hyperreal.InfinitesimalDivAbsSub.of.XEq)
+- [mpr](?lemma=Hyperreal.XEq.of.InfinitesimalDivAbsSub)
+
 the operator `≈` (approximately equal) mimics the behavior of [torch.isclose](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html) function, wherein:
 - atol : absolute tolerance
   - is defined as `|a - b|`
@@ -25,12 +30,6 @@ the operator `≈` (approximately equal) mimics the behavior of [torch.isclose](
   - is defined as `|a - b| / (|a| + |b| + 1)`
   - the addition of `1` in the denominator ensures stability when both `a` and `b` are close to zero
   - two hyper-real numbers `a` and `b` are considered approximately equal (close to each other) iff this relative tolerance is infinitesimal
-
-attribute generated:
-- [path](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
-- [comm](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
-- [mp](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
-- [mpr](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)
 -/
 @[path, comm, mp, mpr]
 private lemma main
@@ -194,7 +193,7 @@ private lemma main
         rw [Add.comm (a := |a|)] at h
         have h_inf_ba := NotInfiniteDiv.of.InfinitesimalDivAbsSub.Infinite.Infinite h_inf_b h_inf_a h
         have h_mul_pos := Lt0Mul.of.InfinitesimalDivAbsSub.Infinite.Infinite h_inf_b h_inf_a h
-        rw [Rat.DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0 h_a_ne_0] at h
+        rw [DivAbsSub.eq.DivAbsSubDiv.Ne_0.Ne_0 h_a_ne_0] at h
         have h_st_sub_add_divs : stdPart |b / a - 1| = |stdPart (b / a) - 1| := by
           rw [StAbs.eq.AbsSt]
           rw [show (1 : ℝ*) = (1 : ℝ) by simp]
@@ -308,10 +307,10 @@ private lemma main
           apply NotInfiniteAdd.of.NotInfinite.NotInfinite
           repeat apply NotInfiniteSquare.of.NotInfinite (by assumption)
         have h_ge_add_add_square : (a² + b² + 1) ≥ 1 := by nlinarith
-        have := Hyperreal.GeSt.of.Ge.NotInfinite h_inf_add_squares h_ge_add_add_square
+        have := GeSt.of.Ge.NotInfinite h_inf_add_squares h_ge_add_add_square
         apply NotInfinitesimal.of.NeSt_0
         linarith
 
 
 -- created on 2025-12-09
--- updated on 2026-10-26
+-- updated on 2026-12-06

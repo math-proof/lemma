@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 import Lemma.Bool.HEq.of.SEq
 import Lemma.Vector.Eq.of.Eq_Cast.Eq
 open Vector List Bool

@@ -149,7 +149,7 @@ public import Lemma.Submodule.OfEq.eq.M.of.Eq
 public import Lemma.Submodule.Any_EqMapToLinearMap.of.FinrankK
 public import Lemma.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
 public import Theorem.Int.OrthogonalSum.eq.Add
-public import Theorem.Fin.IsGlobalIsometry
+public import Lemma.Fin.IsGlobalIsometry
 public import Theorem.Submodule.Any_LeAndDisjointAndEq.of.Le
 public import Lemma.Submodule.NondegenerateRestrict.is.IsCompl_OrthogonalBilinForm.of.IsRefl
 public import Theorem.Fin.SwapCompositionInvariant
@@ -181,7 +181,7 @@ public import Theorem.Set.In_PositiveHalfSpaceOrIn_NegativeHalfSpace.of.In_Hyper
 public import Theorem.Set.Any_Any_IsWallSetAndSeparatesChambers.of.IsLocallyFinite.NeSetSet
 public import Lemma.Submodule.Any_LtAndLtAndEqFinrankK_AddFinrankK1.of.LeAddFinrankK2_FinrankK.Lt
 public import Theorem.Fin.EqLinesFrameOfBasis
-public import Theorem.Fin.All_Eq_Val.of.Eq.Eq_0.StrictMono
+public import Lemma.Fin.All_Eq_Val.of.Eq.Eq_0.StrictMono
 public import Lemma.Fin.LeCard
 public import Theorem.Nat.TypeA_CoxeterMatrixA
 public import Lemma.Nat.InjectiveJoinSub

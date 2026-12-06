@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.RayClass.Group
-public import Theorem.Nat.NumberField.RayClass.Group
+public import Theorem.NumberTheory.NumberField.RayClass.Group
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/Group.lean -/
@@ -20,7 +20,7 @@ example (m : Modulus K) : CommGroup (Modulus.RayClassGroup m) :=
 
 example (m : Modulus K) :
     Function.Surjective (Modulus.rayClassMap (K := K) m) :=
-  Modulus.rayClassMap_surjective m
+  Modulus.rayClassMap_surjective (m := m)
 
 example (m : Modulus K) : Modulus.rayClassMap m 1 = 1 := map_one _
 
@@ -32,6 +32,6 @@ example (m : Modulus K) (x : Modulus.coprimeFractionalIdeals m)
 example (m : Modulus K) (a b : Modulus.coprimeFractionalIdeals m) :
     Modulus.rayClassMap m a = Modulus.rayClassMap m b ↔
       a / b ∈ Modulus.rayGroup m :=
-  Modulus.rayClassMap_eq_rayClassMap_iff m a b
+  Modulus.rayClassMap_eq_rayClassMap_iff (m := m) (a := a) (b := b)
 
 end N404RayClassGroupTest

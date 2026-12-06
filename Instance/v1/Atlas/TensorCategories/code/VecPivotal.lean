@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Structure.v1.Atlas.TensorCategories.code.PivotalSpherical.Part3
 public import Theorem.Category.Atlas.v1.TensorCategories.code.PivotalSpherical
-public import Theorem.Category.Atlas.v1.TensorCategories.code.VecInstances
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecInstances
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecPivotalConcrete
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSphericalConcrete
 public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2

@@ -3,8 +3,8 @@
 module
 
 public import Theorem.Analysis.Complex.Wiman.CumulantMoments
-public import Theorem.Complex.Wiman.CumulantMoments
-public import Theorem.Complex.Wiman.MaximumTermAttained
+public import Theorem.Analysis.Complex.Wiman.CumulantMoments.Part2
+public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained.Part2
 public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained
 public import Mathlib.Algebra.Order.Floor.Semiring
 public import Mathlib.Order.Interval.Finset.Nat

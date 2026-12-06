@@ -2,6 +2,7 @@ import Lemma.Rat.Eq_0.is.EqInv_0
 import Lemma.Hyperreal.InfiniteDiv.of.Infinite.NotInfinite
 import Lemma.Hyperreal.EqSt0'0
 import Lemma.Hyperreal.EqSt_0.of.Infinite
+import Lemma.Hyperreal.NotInfinite.of.NeSt_0
 import Lemma.Hyperreal.StDiv.eq.InvStInv
 open Hyperreal Rat ArchimedeanClass
 
@@ -44,3 +45,4 @@ private lemma main
 
 
 -- created on 2025-12-17
+-- updated on 2026-12-06

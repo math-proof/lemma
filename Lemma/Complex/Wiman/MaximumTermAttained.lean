@@ -1,20 +1,15 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained
-
-public section
-
-open Filter Set
-open Complex
+open Filter Set Complex
 
 
 /--
 [bddAbove_range_wimanTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermAttained.lean)
 -/
 @[path]
-public theorem bddAbove_range_wimanTerm
+private lemma main
   {f : ℂ → ℂ}
   {r : ℝ}
 -- given
@@ -26,12 +21,11 @@ public theorem bddAbove_range_wimanTerm
   rintro _ ⟨n, rfl⟩
   exact wimanTerm_le_wimanMajorant (f := f) (r := r) (n := n) hf
 
-
 /--
 [wimanTerm_le_wimanMaximumTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermAttained.lean)
 -/
 @[path]
-public theorem wimanTerm_le_wimanMaximumTerm
+private lemma wimanTerm_le_wimanMaximumTerm_eq
   {f : ℂ → ℂ}
   {r : ℝ}
   {n : ℕ}
@@ -41,14 +35,13 @@ public theorem wimanTerm_le_wimanMaximumTerm
   wimanTerm f r n ≤ wimanMaximumTerm f r := by
 -- proof
   rw [wimanMaximumTerm]
-  exact le_csSup (bddAbove_range_wimanTerm (f := f) (r := r) hf) ⟨n, rfl⟩
-
+  exact le_csSup (main (f := f) (r := r) hf) ⟨n, rfl⟩
 
 /--
 [wimanMaximumTerm_le_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermAttained.lean)
 -/
 @[path]
-public theorem wimanMaximumTerm_le_iff
+private lemma wimanMaximumTerm_le_iff_eq
   {f : ℂ → ℂ}
   {r a : ℝ}
 -- given
@@ -57,20 +50,21 @@ public theorem wimanMaximumTerm_le_iff
   wimanMaximumTerm f r ≤ a ↔ ∀ n : ℕ, wimanTerm f r n ≤ a := by
 -- proof
   constructor
-  · intro h n
-    exact (wimanTerm_le_wimanMaximumTerm (f := f) (r := r) (n := n) hf).trans h
-  · intro h
+  ·
+    intro h n
+    exact (wimanTerm_le_wimanMaximumTerm_eq (f := f) (r := r) (n := n) hf).trans h
+  ·
+    intro h
     rw [wimanMaximumTerm]
     refine csSup_le (range_nonempty _) ?_
     rintro _ ⟨n, rfl⟩
     exact h n
 
-
 /--
 [exists_wimanTerm_eq_wimanMaximumTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermAttained.lean)
 -/
 @[path]
-public theorem exists_wimanTerm_eq_wimanMaximumTerm
+private lemma exists_wimanTerm_eq_wimanMaximumTerm_eq
   {f : ℂ → ℂ}
   {r : ℝ}
 -- given
@@ -78,12 +72,13 @@ public theorem exists_wimanTerm_eq_wimanMaximumTerm
 -- imply
   ∃ n : ℕ, wimanTerm f r n = wimanMaximumTerm f r := by
 -- proof
-  by_cases hzero : ∀ n : ℕ, wimanTerm f r n = 0
-  · refine ⟨0, (wimanTerm_le_wimanMaximumTerm (f := f) (r := r) (n := 0) hf).antisymm ?_⟩
-    apply (wimanMaximumTerm_le_iff (f := f) (r := r) (a := wimanTerm f r 0) hf).2
+  if hzero : ∀ n : ℕ, wimanTerm f r n = 0 then
+    refine ⟨0, (wimanTerm_le_wimanMaximumTerm_eq (f := f) (r := r) (n := 0) hf).antisymm ?_⟩
+    apply (wimanMaximumTerm_le_iff_eq (f := f) (r := r) (a := wimanTerm f r 0) hf).2
     intro n
     rw [hzero n, hzero 0]
-  · push Not at hzero
+  else
+    push Not at hzero
     obtain ⟨n₀, hn₀⟩ := hzero
     have hn₀pos : 0 < wimanTerm f r n₀ :=
       lt_of_le_of_ne (wimanTerm_nonneg (f := f) (r := r) (n := n₀)) (Ne.symm hn₀)
@@ -95,10 +90,9 @@ public theorem exists_wimanTerm_eq_wimanMaximumTerm
     have hcontinuous : Continuous (wimanTerm f r) :=
       continuous_of_discreteTopology
     obtain ⟨n, hn⟩ := hcontinuous.exists_forall_ge' n₀ htail_cocompact
-    refine ⟨n, (wimanTerm_le_wimanMaximumTerm (f := f) (r := r) (n := n) hf).antisymm ?_⟩
-    exact (wimanMaximumTerm_le_iff (f := f) (r := r) (a := wimanTerm f r n) hf).2 hn
-
+    refine ⟨n, (wimanTerm_le_wimanMaximumTerm_eq (f := f) (r := r) (n := n) hf).antisymm ?_⟩
+    exact (wimanMaximumTerm_le_iff_eq (f := f) (r := r) (a := wimanTerm f r n) hf).2 hn
 
 
 -- created on 2026-10-20
--- updated on 2026-11-23
+-- updated on 2026-12-06

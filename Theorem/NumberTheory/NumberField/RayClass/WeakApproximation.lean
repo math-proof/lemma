@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.FiniteCongruence.Part4
-public import Theorem.Nat.NumberField.RayClass.FiniteCongruence
+public import Lemma.Nat.NumberField.RayClass.FiniteCongruence
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 

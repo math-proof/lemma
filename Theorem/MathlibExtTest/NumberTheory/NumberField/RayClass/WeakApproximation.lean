@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.WeakApproximation
-public import Theorem.Nat.NumberField.RayClass.WeakApproximation
+public import Lemma.Nat.NumberField.RayClass.WeakApproximation
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/WeakApproximation.lean -/
@@ -23,8 +23,8 @@ example (m : Modulus K) : ∃ x : K, x ≠ 0 ∧
       0 < InfinitePlace.embedding_of_isReal w.property x := by
   classical
   obtain ⟨x, hxne, hval, hsign⟩ :=
-    Modulus.exists_ne_zero_with_valuation_one_and_sign (K := K)
-      m (fun _ : {w : RealPlace K // w ∈ m.infinitePart} => True)
+    Nat.NumberField.RayClass.WeakApproximation (K := K) (m := m)
+      (fun _ : {w : RealPlace K // w ∈ m.infinitePart} => True)
   exact ⟨x, hxne, hval, fun w hw => (hsign w hw).1 trivial⟩
 
 -- Empty modulus over `ℚ`: obligations rest on impossible membership.
@@ -53,7 +53,7 @@ example (m : Modulus K) (w₀ : RealPlace K) (hw₀ : w₀ ∈ m.infinitePart)
         InfinitePlace.embedding_of_isReal w₀.property x < 0)) := by
   classical
   obtain ⟨x, hxne, _, hsign⟩ :=
-    Modulus.exists_ne_zero_with_valuation_one_and_sign (K := K) m pos
+    Nat.NumberField.RayClass.WeakApproximation (K := K) (m := m) pos
   exact ⟨x, hxne, hsign w₀ hw₀⟩
 
 -- Generic consumer of the finite-target theorem at chosen places.

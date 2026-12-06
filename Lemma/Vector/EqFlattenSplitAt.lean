@@ -1,7 +1,7 @@
 import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Bool.SEqCast.of.Eq
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 open List Vector Bool
 
 

@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { findTop, splitTop } from './scan.js';
+import { Lean } from '../../server/parser/lean/base.js';
 
 function localOpenBoundary(text) {
     return findTop(text, (s, i) => /\s/.test(s[i - 1] ?? '') && /^in(?:\s|$)/.test(s.slice(i)));
@@ -162,26 +163,6 @@ export function headerSpacing(ctx) {
             1,
             `exactly two blank lines after the preamble before the rest of the file (got ${blanks})`,
             isModuleFile ? { fix: { blankLines: 2, at: last + 2 } } : {},
-        );
-    }
-}
-
-/**
- * `max-heartbeats`: `set_option maxHeartbeats N` with N >= 1_000_000.
- * The warning asks to try half; it does not change the file.
- */
-export function maxHeartbeats(ctx) {
-    const { raw } = ctx.P;
-    for (let i = 0; i < raw.length; i++) {
-        const m = /(?:^|\s)set_option maxHeartbeats (\d+)\b/.exec(raw[i]);
-        if (!m) continue;
-        const n = Number(m[1]);
-        if (!(n >= 1_000_000)) continue;
-        ctx.warn(
-            'max-heartbeats',
-            i + 1,
-            m.index + 1,
-            `maxHeartbeats ${n} is not strictly below 1000000; try ${Math.floor(n / 2)}`,
         );
     }
 }
@@ -448,44 +429,80 @@ export function attrDocstring(ctx) {
 
 const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 
+const CREATED_DATE_RE = /^\s*--\s*created on\s+(\d{4}-\d{2}-\d{2})\s*$/;
+const UPDATED_DATE_RE = /^\s*--\s*updated on\s+(\d{4}-\d{2}-\d{2})\s*$/;
+
+/** Created/updated directives from the shared parse tree. Trailing date
+ *  comments can be nested in proof statements before relocation, so walk all
+ *  nodes; their `line` is 1-based. */
+function dateDirectivesFromAst(tree) {
+    let created = null;
+    let updated = null;
+    let hasDeclarations = false;
+    const stack = [tree];
+    while (stack.length) {
+        const node = stack.pop();
+        if (!node || typeof node !== 'object') continue;
+        if (/^Lean(?:Lemma|Theorem|Def|Instance|Structure|Class|Abbrev|Axiom|Inductive)$/.test(node.constructor?.name ?? ''))
+            hasDeclarations = true;
+        if (node.constructor?.name === 'LeanLineComment') {
+            const text = `-- ${node.text}`;
+            const c = CREATED_DATE_RE.exec(text);
+            if (c) {
+                const siblings = node.parent?.args ?? [];
+                const index = siblings.indexOf(node);
+                let previousLine = null;
+                for (let i = index - 1; i >= 0; i--) {
+                    const previous = siblings[i];
+                    if (!previous || previous.constructor?.name === 'LeanCaret') continue;
+                    previousLine = previous.constructor?.name === 'LeanLineComment'
+                        ? previous.line
+                        : Lean.lastSourceLine(previous);
+                    break;
+                }
+                created ??= {
+                    date: c[1],
+                    line: node.line,
+                    blanksBefore: previousLine == null ? null : Math.max(0, node.line - previousLine - 1),
+                };
+            }
+            const u = UPDATED_DATE_RE.exec(text);
+            if (u) updated = { date: u[1], line: node.line };
+        }
+        const children = node.args ?? [];
+        for (let i = children.length - 1; i >= 0; i--) stack.push(children[i]);
+    }
+    return { created, updated, hasDeclarations };
+}
+
 /**
  * Dates (`-- created on YYYY-MM-DD`, `-- updated on YYYY-MM-DD`, at the end of every lemma file):
  *   `date-created-missing`, `date-updated-same` (updated == created ⇒ omit it), `date-order` (updated before created,
- *   or a date in the future), `date-spacing` (exactly two blank lines before `-- created on`).
+ *   or a date in the future), `date-spacing` (exactly two blank lines before `-- created on`),
+ *   `date-updated-stale` (real non-footer diff vs HEAD, created date not today, and no updated-date line changed in the patch).
  */
 export function dates(ctx) {
-    const { raw } = ctx.P;
     const today = ctx.today ?? ymd(new Date());
-    let created = null;
-    let updated = null;
-    raw.forEach((l, i) => {
-        let m = /^\s*--\s*created on\s+(\d{4}-\d{2}-\d{2})\s*$/.exec(l);
-        if (m && !created) created = { date: m[1], line: i + 1 };
-        m = /^\s*--\s*updated on\s+(\d{4}-\d{2}-\d{2})\s*$/.exec(l);
-        if (m) updated = { date: m[1], line: i + 1 }; // the last one wins
-    });
+    // Date directives are read only from the shared parse tree; when parsing
+    // is unavailable this AST-dependent rule stays silent.
+    if (!ctx.tree) return;
+    const directives = dateDirectivesFromAst(ctx.tree);
+    const created = directives.created;
+    const updated = directives.updated;
     if (!created) {
-        if (ctx.isLemmaFile && ctx.decls.length) ctx.warn('date-created-missing', raw.length, null, `no \`-- created on ${today}\` line at the end of the file`);
+        if (ctx.isLemmaFile && directives.hasDeclarations)
+            ctx.warn('date-created-missing', ctx.tree.args?.at(-1)?.line ?? null, null, `no \`-- created on ${today}\` line at the end of the file`);
         return;
     }
-    // exactly two blank lines before `-- created on` (after the proof / last body line)
-    {
-        const idx = created.line - 1; // 0-based
-        let j = idx - 1;
-        let blanks = 0;
-        while (j >= 0 && /^\s*$/.test(raw[j])) {
-            blanks++;
-            j--;
-        }
-        // skip when `-- created on` is at the top of the file (no preceding body)
-        if (j >= 0 && blanks !== 2) {
-            ctx.warn(
-                'date-spacing',
-                created.line,
-                1,
-                `exactly two blank lines before \`-- created on\` (got ${blanks})`,
-            );
-        }
+    // Exactly two blank lines before `-- created on`; the gap comes from AST
+    // node lines, not from scanning raw source lines.
+    if (created.blanksBefore != null && created.blanksBefore !== 2) {
+        ctx.warn(
+            'date-spacing',
+            created.line,
+            1,
+            `exactly two blank lines before \`-- created on\` (got ${created.blanksBefore})`,
+        );
     }
     if (updated && updated.date === created.date) {
         ctx.warn('date-updated-same', updated.line, 1, `\`updated on ${updated.date}\` equals the created date; delete this line`);
@@ -494,6 +511,18 @@ export function dates(ctx) {
     }
     for (const d of [created, updated]) {
         if (d && d.date > today) ctx.warn('date-order', d.line, 1, `date ${d.date} is in the future (today is ${today})`);
+    }
+    // `contentChanged` comes from the actual `git diff HEAD` patch, not mtime;
+    // a save that restores the original bytes produces no diff. Updating the
+    // date in the same patch satisfies the rule. Files created today need no
+    // separate updated date; untracked files have no HEAD diff baseline.
+    if (ctx.isLemmaFile && ctx.contentChanged && created.date !== today && !ctx.updatedDateChanged) {
+        ctx.warn(
+            'date-updated-stale',
+            updated?.line ?? created.line,
+            1,
+            `file changed since HEAD but \`-- updated on ${updated?.date ?? 'YYYY-MM-DD'}\` was not changed; set it to the modification date (not needed when \`-- created on\` is today)`,
+        );
     }
 }
 

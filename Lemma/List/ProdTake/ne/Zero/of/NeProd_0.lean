@@ -1,6 +1,6 @@
 module
 public import Lemma.Nat.Ne_0.of.Mul.ne.Zero
-public import Theorem.List.Prod.eq.MulProdS
+public import Lemma.List.Prod.eq.MulProdS
 open List Nat
 
 

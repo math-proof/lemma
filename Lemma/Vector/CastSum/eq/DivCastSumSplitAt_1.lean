@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.CastDiv.eq.DivCast.of.Eq
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 import Lemma.Vector.Div.eq.Mul_Inv
 import Lemma.Vector.UnflattenDiv.eq.DivUnflatten_Replicate
 import Lemma.Vector.SumMul.eq.MulSum

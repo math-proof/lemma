@@ -12,7 +12,7 @@ import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -38,14 +38,27 @@ function parseTermNode(text) {
     return null;
 }
 
-/** parse `source`, or null when the parser throws / does not return a module */
-export function parseAst(source) {
-    try {
-        const tree = compile(source.replace(/\r/g, '')); // the parser warns on every CR
-        return tree instanceof LeanModule ? tree : null;
-    } catch {
-        return null;
+/** Per-file parse cache. The path is the key; the exact source is retained
+ *  only to invalidate the entry when that path's contents change. */
+const AST_CACHE = new Map();
+
+/** parse `source`, or null when the parser throws / does not return a module.
+ *  `filePath` identifies a real file; source-only callers may omit it. */
+export function parseAst(source, filePath = null) {
+    const text = String(source ?? '').replace(/\r/g, ''); // the parser warns on every CR
+    if (filePath) {
+        const cached = AST_CACHE.get(filePath);
+        if (cached?.source === text) return cached.tree;
     }
+    let tree = null;
+    try {
+        const parsed = compile(text);
+        tree = parsed instanceof LeanModule ? parsed : null;
+    } catch {
+        tree = null;
+    }
+    if (filePath) AST_CACHE.set(filePath, { source: text, tree });
+    return tree;
 }
 
 const collapse = (s) => s.replace(/\s+/g, '');
@@ -1749,9 +1762,30 @@ export function countLemmaTheoremNodes(tree) {
     return seen.size;
 }
 
+function maxHeartbeats(ctx, node) {
+    const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    let literal;
+    if (node.arg instanceof LeanArgsSpaceSeparated) {
+        const [option, value] = node.arg.args;
+        if (option instanceof LeanToken && option.text === 'maxHeartbeats' && value instanceof LeanToken) {
+            literal = value.text;
+        }
+    } else {
+        // A same-line `in` command can occupy the option argument slot.
+        literal = /(?:^|\s)set_option\s+maxHeartbeats\s+(\S+)\s+in\b/
+            .exec(ctx.P.code[node.line - 1] ?? '')?.[1];
+    }
+    const digits = literal?.replaceAll('_', '');
+    if (!digits || !/^(?:[0-9]+|0x[0-9a-f]+|0b[01]+|0o[0-7]+)$/i.test(digits)) return;
+    const budget = BigInt(digits);
+    if (budget < 1_000_000n) return;
+    ctx.warn('max-heartbeats', node.line, null,
+        `maxHeartbeats ${budget} is not strictly below 1000000; try ${budget / 2n}`);
+}
+
 export function astRules(ctx, tree) {
     redundantPublicTheorem(ctx, tree);
-    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section } = Lean.classes;
+    const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section, Lean_set_option } = Lean.classes;
     // findings are emitted in source order (pre-order index of the quoted node) so that `ctx.warnAst` can locate
     // each statement with a forward-moving cursor
     const order = new Map();
@@ -1783,6 +1817,7 @@ export function astRules(ctx, tree) {
             haveUnderscore(sink, node);
         }
         else if (node instanceof Lean_section) publicSection(sink, node, inLemma);
+        else if (node instanceof Lean_set_option) maxHeartbeats(ctx, node);
         else {
             parenGetElem(sink, node);
             finIndexVal(sink, node);

@@ -1,26 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
-open Coalgebra CategoryTheory
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part4
+public import Def.v1.Atlas.TensorCategories.code.CoalgebraBialgebra
+public import Def.v1.Atlas.TensorCategories.code.CoalgebraBialgebra.Part2
+open Coalgebra CategoryTheory MonoidalCategory
 open scoped TensorProduct
-open MonoidalCategory
 
 
 /--
 [unit_endo_comp_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
 -/
 @[path]
-lemma unit_endo_comp_eval
-  {k : Type u}
-  [CommRing k]
-  {C : Type v}
-  [Category.{w} C]
-  [MonoidalCategory C]
-  [Preadditive C]
-  [Linear k C]
-  {F : C ⥤ ModuleCat.{u} k}
-  [F.Monoidal]
-  [F.Faithful]
+private lemma main
+  {k : Type u} [CommRing k]
+  {C : Type v} [Category.{w} C] [MonoidalCategory C] [Preadditive C] [Linear k C]
+  {F : C ⥤ ModuleCat.{u} k} [F.Monoidal] [F.Faithful]
   {f g : 𝟙_ (ModuleCat.{u} k) ⟶ 𝟙_ (ModuleCat.{u} k)} :
 -- imply
   (f ≫ g).hom (1 : k) = f.hom (1 : k) * g.hom (1 : k) := by
@@ -31,63 +26,12 @@ lemma unit_endo_comp_eval
   exact this
 
 /--
-[endF_tensor_hom_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
--/
-@[path]
-lemma endF_tensor_hom_tmul
-  {X Y : C}
-  {η₁ η₂ : End F} :
--- imply
-  endF_tensor_hom k C F X Y (η₁ ⊗ₜ[k] η₂) = η₁.app X ⊗ₘ η₂.app Y := by
--- proof
-  simp only [endF_tensor_hom, LinearMap.comp_apply, TensorProduct.map_tmul,
-    evalAtHom, wrapEnd, LinearMap.coe_mk, AddHom.coe_mk]
-  apply ModuleCat.hom_ext; rfl
-
-/--
-[endF_counit_one_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
--/
-@[path]
-lemma endF_counit_one_proof
--- imply
-  endF_counit_def k C F 1 = 1 := by
--- proof
-  show ((Functor.Monoidal.εIso F).hom ≫ (1 : End F).app (𝟙_ C) ≫
-    (Functor.Monoidal.εIso F).inv).hom (1 : k) = 1
-  rw [show (1 : End F).app (𝟙_ C) = 𝟙 (F.obj (𝟙_ C)) from rfl]
-  rw [Category.id_comp, Iso.hom_inv_id]
-  rfl
-
-/--
-[endF_mul_compr₂_counit_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
--/
-@[path]
-lemma endF_mul_compr₂_counit_proof :
-  (LinearMap.mul k (End F)).compr₂ (endF_counit_def k C F) =
-    (LinearMap.mul k k).compl₁₂ (endF_counit_def k C F) (endF_counit_def k C F) := by
-  ext η ν
-  simp only [LinearMap.compr₂_apply, LinearMap.mul_apply', endF_counit_def,
-    LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compl₁₂_apply]
-  have hmul : (η * ν).app (𝟙_ C) = ν.app (𝟙_ C) ≫ η.app (𝟙_ C) := rfl
-  rw [hmul]
-  have h_reassoc : (Functor.Monoidal.εIso F).hom ≫
-    (ν.app (𝟙_ C) ≫ η.app (𝟙_ C)) ≫ (Functor.Monoidal.εIso F).inv =
-    ((Functor.Monoidal.εIso F).hom ≫ ν.app (𝟙_ C) ≫ (Functor.Monoidal.εIso F).inv) ≫
-    ((Functor.Monoidal.εIso F).hom ≫ η.app (𝟙_ C) ≫ (Functor.Monoidal.εIso F).inv) := by
-    simp only [Category.assoc]; congr 1; congr 1; rw [Iso.inv_hom_id_assoc]
-  rw [h_reassoc, unit_endo_comp_eval, mul_comm]
-
-/--
 [Coalgebra.exists_fg_submodule_comul_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
 -/
 @[path]
-lemma Coalgebra.exists_fg_submodule_comul_mem
-  {R : Type u}
-  {C : Type v}
-  [CommRing R]
-  [AddCommGroup C]
-  [Module R C]
-  [Coalgebra R C]
+private lemma exists_fg_submodule_comul_mem_eq
+  {R : Type u} [CommRing R]
+  {C : Type v} [AddCommGroup C] [Module R C] [Coalgebra R C]
   {c : C} :
 -- imply
   ∃ V : Submodule R C, V.FG ∧ c ∈ V ∧ Coalgebra.comul c ∈ Submodule.map₂ (TensorProduct.mk R C C) ⊤ V := by
@@ -118,14 +62,78 @@ lemma Coalgebra.exists_fg_submodule_comul_mem
       (Submodule.subset_span (Finset.mem_image_of_mem _ hp))
 
 /--
+[endF_tensor_hom_tmul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
+-/
+@[path]
+private lemma endF_tensor_hom_tmul
+  {k : Type u} [CommRing k]
+  {C : Type v} [Category.{w} C] [MonoidalCategory C] [Preadditive C] [Linear k C]
+  {F : C ⥤ ModuleCat.{u} k} [F.Monoidal] [F.Faithful]
+  {X Y : C}
+  {η₁ η₂ : End F} :
+-- imply
+  endF_tensor_hom k C F X Y (η₁ ⊗ₜ[k] η₂) =
+    End.of (η₁.asHom.app X ⊗ₘ η₂.asHom.app Y) := by
+-- proof
+  simp only [endF_tensor_hom, LinearMap.comp_apply, TensorProduct.map_tmul,
+    evalAtHom, wrapEnd, LinearMap.coe_mk, AddHom.coe_mk]
+  rfl
+
+/--
+[endF_counit_one_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
+-/
+@[path]
+private lemma endF_counit_one_proof
+  {k : Type u} [CommRing k]
+  {C : Type v} [Category.{w} C] [MonoidalCategory C] [Preadditive C] [Linear k C]
+  {F : C ⥤ ModuleCat.{u} k} [F.Monoidal] [F.Faithful] :
+-- imply
+  endF_counit_def k C F 1 = 1 := by
+-- proof
+  show ((Functor.Monoidal.εIso F).hom ≫ (1 : End F).asHom.app (𝟙_ C) ≫
+    (Functor.Monoidal.εIso F).inv).hom (1 : k) = 1
+  rw [show (1 : End F).asHom.app (𝟙_ C) = 𝟙 (F.obj (𝟙_ C)) from rfl]
+  rw [Category.id_comp, Iso.hom_inv_id]
+  rfl
+
+/--
+[endF_mul_compr₂_counit_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
+-/
+@[path]
+private lemma endF_mul_compr₂_counit_proof
+  {k : Type u} [CommRing k]
+  {C : Type v} [Category.{w} C] [MonoidalCategory C] [Preadditive C] [Linear k C]
+  {F : C ⥤ ModuleCat.{u} k} [F.Monoidal] [F.Faithful] :
+-- imply
+  (LinearMap.mul k (End F)).compr₂ (endF_counit_def k C F) =
+    (LinearMap.mul k k).compl₁₂ (endF_counit_def k C F) (endF_counit_def k C F) := by
+-- proof
+  ext η ν
+  simp only [LinearMap.compr₂_apply, LinearMap.mul_apply', endF_counit_def,
+    LinearMap.coe_mk, AddHom.coe_mk, LinearMap.compl₁₂_apply]
+  have hmul : (η * ν).asHom.app (𝟙_ C) = ν.asHom.app (𝟙_ C) ≫ η.asHom.app (𝟙_ C) := rfl
+  rw [hmul]
+  have h_reassoc : (Functor.Monoidal.εIso F).hom ≫
+    (ν.asHom.app (𝟙_ C) ≫ η.asHom.app (𝟙_ C)) ≫ (Functor.Monoidal.εIso F).inv =
+    ((Functor.Monoidal.εIso F).hom ≫ ν.asHom.app (𝟙_ C) ≫ (Functor.Monoidal.εIso F).inv) ≫
+    ((Functor.Monoidal.εIso F).hom ≫ η.asHom.app (𝟙_ C) ≫ (Functor.Monoidal.εIso F).inv) := by
+    simp only [Category.assoc]; congr 1; congr 1; rw [Iso.inv_hom_id_assoc]
+  rw [h_reassoc, main (F := F), mul_comm]
+
+/--
 [endF_mul_compr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/CoalgebraBialgebra.lean)
 -/
 @[path]
-private lemma endF_mul_compr_eq :
+private lemma endF_mul_compr
+  {k : Type u} [CommRing k]
+  {C : Type v} [Category.{w} C] [MonoidalCategory C] [Preadditive C] [Linear k C]
+  {F : C ⥤ ModuleCat.{u} k} [F.Monoidal] [F.Faithful] :
 -- imply
-  (LinearMap.mul k (End F)).compr₂ (endF_counit_def k C F) = (LinearMap.mul k k).compl₁₂ (endF_counit_def k C F) (endF_counit_def k C F) := by
+  (LinearMap.mul k (End F)).compr₂ (endF_counit_def k C F) =
+    (LinearMap.mul k k).compl₁₂ (endF_counit_def k C F) (endF_counit_def k C F) :=
 -- proof
-  apply endF_mul_compr
+  endF_mul_compr₂_counit_proof (F := F)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

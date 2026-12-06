@@ -3,17 +3,16 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.Complex.Wiman.InfiniteTaylorSupport
 public import Lemma.Complex.Wiman.InfiniteTaylorSupport
-public import Theorem.Complex.Wiman.MaximumTermAttained
+public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained.Part2
 public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained
 open Filter Complex
-public section
 
 
 /--
 [tendsto_wimanMaximumTerm_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermTendsToInfinity.lean)
 -/
 @[path]
-public lemma tendsto_wimanMaximumTerm_atTop
+private lemma main
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -38,12 +37,11 @@ public lemma tendsto_wimanMaximumTerm_atTop
   filter_upwards with r
   exact wimanTerm_le_wimanMaximumTerm (f := f) (r := r) (n := n) hf
 
-
 /--
 [eventually_one_lt_wimanMaximumTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermTendsToInfinity.lean)
 -/
 @[path]
-public lemma eventually_one_lt_wimanMaximumTerm
+private lemma eventually_one_lt_wimanMaximumTerm
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -51,14 +49,13 @@ public lemma eventually_one_lt_wimanMaximumTerm
 -- imply
   ∀ᶠ r : ℝ in atTop, 1 < wimanMaximumTerm f r :=
 -- proof
-  (tendsto_wimanMaximumTerm_atTop (f := f) hf htrans).eventually (eventually_gt_atTop 1)
-
+  (main (f := f) hf htrans).eventually (eventually_gt_atTop 1)
 
 /--
 [eventually_pos_log_wimanMaximumTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/MaximumTermTendsToInfinity.lean)
 -/
 @[path]
-public lemma eventually_pos_log_wimanMaximumTerm
+private lemma eventually_pos_log_wimanMaximumTerm
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -71,4 +68,4 @@ public lemma eventually_pos_log_wimanMaximumTerm
 
 
 -- created on 2026-10-20
--- updated on 2026-11-30
+-- updated on 2026-12-06

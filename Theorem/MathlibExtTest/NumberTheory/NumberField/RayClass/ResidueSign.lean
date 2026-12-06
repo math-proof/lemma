@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign.Part3
-public import Theorem.Nat.NumberField.RayClass.ResidueSign
+public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/ResidueSign.lean -/

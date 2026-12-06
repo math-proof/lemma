@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign.Part3
-public import Theorem.Nat.NumberField.RayClass.ResidueSign
+public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign
 public import Mathlib.Algebra.Exact.Basic
 public import Theorem.NumberTheory.NumberField.RayClass.IntegralUnits.Part2
 

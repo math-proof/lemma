@@ -34,6 +34,7 @@
         :open-editors-open="openEditorsOpen"
         @toggle-open-editors="openEditorsOpen = $event"
         @open-file="openFileForEdit"
+        @preview-file="previewExplorerFile"
         @open-created="openCreatedFile"
         @activate-tab="activateTab"
         @close-tab="closeTab"
@@ -743,8 +744,15 @@ const self = new Vue({
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
+		/* Single-click in Explorer: render the file but keep focus in the tree. */
+		previewExplorerFile(f) {
+			if (!f || !f.path) return;
+			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.restorePanelForEditor();
+			this.openPlainTab(f.path, 0, null, false);
+		},
 		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
-		openPlainTab(path, cursorOffset = 0, diffCursor = null) {			if (!path) return;
+		openPlainTab(path, cursorOffset = 0, diffCursor = null, focusEditor = true) {			if (!path) return;
 			this.stashUntitled();
 			// Any file editor wins over the search editor that may be showing.
 			this.searchEditorActiveId = null;
@@ -752,8 +760,10 @@ const self = new Vue({
 			if (!this.plainTabs.some((t) => t.path === path)) this.plainTabs.push({ path });
 			this.pinnedPath = path;
 			this.cursorOffset = 0;
-			this._pendingCursorOffset = cursorOffset;
-			this._pendingDiffCursor = diffCursor;
+			// A preview (single click) must not send a caret request: that is what
+			// focuses CodeMirror and moves the keyboard caret out of the Explorer.
+			this._pendingCursorOffset = focusEditor ? cursorOffset : null;
+			this._pendingDiffCursor = focusEditor ? diffCursor : null;
 			this.selected = { path, staged: false, plain: true };
 			this.trimOpenEditors();
 			return this.loadDiff();
@@ -2095,7 +2105,7 @@ const {
 	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
-	loadStatus, selectFile, setView, openFileForEdit, openTerminalFileAt, focusTerminalFolder,
+	loadStatus, selectFile, setView, openFileForEdit, previewExplorerFile, openTerminalFileAt, focusTerminalFolder,
 	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
 	stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, stageBlock, revertBlock, leftPanePct,
 	doCommit, toggleFold,

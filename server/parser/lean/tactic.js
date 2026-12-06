@@ -1298,7 +1298,14 @@ export class LeanSequentialTacticCombinator extends LeanUnary {
             arg.echo();
         else if (arg.indent > 0) {
             const {indent, level} = arg;
-            const anchor = typeof this.line === 'number' ? this.line : arg.line;
+            // A same-line `<;> echo ⊢` starts on the operator line. With a
+            // line break behind `<;>`, the generated echo is printed on the
+            // continuation line instead, so anchor it to `arg` and make room
+            // by shifting the continuation and everything below it.
+            const continuationLine = typeof arg.line === 'number' ? arg.line : null;
+            const anchor = this.newlineBehind && continuationLine != null
+                ? continuationLine
+                : (typeof this.line === 'number' ? this.line : arg.line);
             const goal = new L.LeanToken('⊢', indent, level);
             if (typeof anchor === 'number') goal.line = anchor;
             const echo = new LeanTactic('echo', goal, indent, level);
@@ -1309,8 +1316,16 @@ export class LeanSequentialTacticCombinator extends LeanUnary {
                 // `newline=true` keeps the echo boundary on the same line as the chain
                 arg.push(new LeanSequentialTacticCombinator(echo, indent, level, false, false));
             } else {
-                echo.push(new LeanSequentialTacticCombinator(arg, indent, level, false, this.newlineBehind));
+                if (this.newlineBehind && continuationLine != null) {
+                    Lean.shiftLines(this.root, continuationLine, 1);
+                    echo.setEchoLine(continuationLine);
+                }
+                const inner = new LeanSequentialTacticCombinator(arg, indent, level, false, this.newlineBehind);
+                echo.push(inner);
                 this.arg = echo;
+                // `<;>` stays at the end of the inserted echo line even though
+                // its right-hand tactic starts on the following line.
+                if (this.newlineBehind && continuationLine != null) inner.line = continuationLine;
                 arg.echo();
             }
         }

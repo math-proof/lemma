@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.PrincipalIdeal
-public import Theorem.Nat.NumberField.RayClass.PrincipalIdeal
+public import Theorem.NumberTheory.NumberField.RayClass.PrincipalIdeal
 
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean -/

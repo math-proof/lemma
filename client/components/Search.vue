@@ -389,13 +389,29 @@ const self = new Vue({
     async replaceAll() {
       const q = this.query.trim();
       if (!q) { emit('notice', 'Nothing to replace', 'err'); return; }
+      // The server implements whole-word by wrapping the literal query in
+      // `\b(?:…)\b`. A leading/trailing non-word character (e.g. the `[` and
+      // `)` in `[client](../AGENTS.md)`) makes `\b` impossible there, so
+      // JavaScript finds 0 matches even though ripgrep lists the files. Send an
+      // equivalent regex with boundaries only at word-character ends.
+      let searchQuery = q;
+      let regex = this.regex;
+      let wholeWord = this.wholeWord;
+      if (!regex && wholeWord) {
+        const escaped = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const startsWord = /[A-Za-z0-9_]/.test(q[0]);
+        const endsWord = /[A-Za-z0-9_]/.test(q[q.length - 1]);
+        searchQuery = `${startsWord ? '\\b' : ''}(?:${escaped})${endsWord ? '\\b' : ''}`;
+        regex = true;
+        wholeWord = false;
+      }
       try {
         const { data } = await axios.post('api/search-replace.json', {
-          q,
+          q: searchQuery,
           replace: this.replaceQuery,
           case: this.caseSensitive,
-          word: this.wholeWord,
-          regex: this.regex,
+          word: wholeWord,
+          regex,
           inc: this.include.trim(),
           exc: this.exclude.trim(),
           noIgnore: !this.useExcludeSettings,

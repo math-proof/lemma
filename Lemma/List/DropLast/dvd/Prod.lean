@@ -1,5 +1,5 @@
 import Lemma.List.DropLast.eq.Take_SubLength_1
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 import Lemma.Nat.Dvd_Mul
 open List Nat
 

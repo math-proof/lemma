@@ -11,7 +11,7 @@ module
 
 public import Mathlib
 public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.VecInstances
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecInstances
 open CategoryTheory MonoidalCategory Module
 
 public section

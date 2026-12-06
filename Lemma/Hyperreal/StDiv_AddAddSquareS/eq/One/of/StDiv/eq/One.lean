@@ -9,6 +9,7 @@ import Lemma.Hyperreal.StDiv.eq.Inv.of.EqSt
 import Lemma.Hyperreal.StMul.eq.Mul_St.of.NotInfinite
 import Lemma.Hyperreal.StPow.eq.PowSt.of.NotInfinite
 import Lemma.Nat.Ne_0.of.Eq
+import Lemma.Nat.MulMul.eq.Mul_Mul
 import Lemma.Rat.Div.eq.One.of.Ne_0
 import Lemma.Rat.Div_AddAddSquareS.eq.Div_Add_AddDivS.of.Ne_0.Ne_0
 import Lemma.Hyperreal.NotInfinitesimal.of.NeSt_0
@@ -80,4 +81,4 @@ private lemma main
 
 
 -- created on 2025-12-19
--- updated on 2026-10-26
+-- updated on 2026-12-06

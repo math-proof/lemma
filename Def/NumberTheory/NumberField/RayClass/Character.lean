@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.NumberField.RayClass.Group
-public import Theorem.Nat.NumberField.RayClass.Group
+public import Theorem.NumberTheory.NumberField.RayClass.Group
 public import Mathlib.Analysis.Complex.Circle
 public import Abbrev.NumberTheory.NumberField.RayClass.Character
 

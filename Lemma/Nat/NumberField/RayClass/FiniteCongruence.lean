@@ -3,17 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.NumberTheory.NumberField.RayClass.FiniteCongruence.Part4
 open scoped nonZeroDivisors
-open NumberField
-open Modulus
+open NumberField Modulus
 
-
-public section
 
 /--
 [count_spanSingleton_add_ge_of_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem count_spanSingleton_add_ge_of_ne_zero_eq
+private lemma main
   [Field K] [NumberField K]
   {v : IsDedekindDomain.HeightOneSpectrum (𝓞 K)}
   {x y : K}
@@ -32,7 +29,7 @@ private theorem count_spanSingleton_add_ge_of_ne_zero_eq
 [rayElement_count_spanSingleton_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem rayElement_count_spanSingleton_eq_zero_eq
+private lemma rayElement_count_spanSingleton_eq_zero_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : Kˣ}
@@ -50,7 +47,7 @@ private theorem rayElement_count_spanSingleton_eq_zero_eq
 [rayElement_valuation_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem rayElement_valuation_eq_one_eq
+private lemma rayElement_valuation_eq_one_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m}
@@ -66,7 +63,7 @@ private theorem rayElement_valuation_eq_one_eq
 [mem_rayElements_of_valuation_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem mem_rayElements_of_valuation_eq_one_eq
+private lemma mem_rayElements_of_valuation_eq_one_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {a : Kˣ}
@@ -81,7 +78,7 @@ private theorem mem_rayElements_of_valuation_eq_one_eq
 [CongruentOneAtFinitePart.mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem CongruentOneAtFinitePart_mul_eq
+private lemma CongruentOneAtFinitePart_mul_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x y : Kˣ}
@@ -98,7 +95,7 @@ private theorem CongruentOneAtFinitePart_mul_eq
 [CongruentOneAtFinitePart.inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem CongruentOneAtFinitePart_inv_eq
+private lemma CongruentOneAtFinitePart_inv_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : Kˣ}
@@ -114,7 +111,7 @@ private theorem CongruentOneAtFinitePart_inv_eq
 [mem_finiteRayOneElements_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem mem_finiteRayOneElements_iff_eq
+private lemma mem_finiteRayOneElements_iff_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -127,7 +124,7 @@ private theorem mem_finiteRayOneElements_iff_eq
 [exists_isUnit_mod_finitePart_div_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem exists_isUnit_mod_finitePart_div_eq_eq
+private lemma exists_isUnit_mod_finitePart_div_eq_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -143,7 +140,7 @@ private theorem exists_isUnit_mod_finitePart_div_eq_eq
 [quotientUnits_div_eq_of_div_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem quotientUnits_div_eq_of_div_eq_eq
+private lemma quotientUnits_div_eq_of_div_eq_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {a b c d : 𝓞 K}
@@ -162,7 +159,7 @@ private theorem quotientUnits_div_eq_of_div_eq_eq
 [finiteResidueMap_apply_of_div_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem finiteResidueMap_apply_of_div_eq_eq
+private lemma finiteResidueMap_apply_of_div_eq_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m}
@@ -180,7 +177,7 @@ private theorem finiteResidueMap_apply_of_div_eq_eq
 [finiteResidueMap_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem finiteResidueMap_eq_one_iff_eq
+private lemma finiteResidueMap_eq_one_iff_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -193,7 +190,7 @@ private theorem finiteResidueMap_eq_one_iff_eq
 [finiteResidueMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem finiteResidueMap_ker_eq
+private lemma finiteResidueMap_ker_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
 -- imply
@@ -205,12 +202,12 @@ private theorem finiteResidueMap_ker_eq
 [finiteResidueMap_eq_one_of_valuation_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/FiniteCongruence.lean)
 -/
 @[path]
-private theorem finiteResidueMap_eq_one_of_valuation_le_eq
+private lemma finiteResidueMap_eq_one_of_valuation_le_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {z : rayElements m}
 -- given
-  (h : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), finiteSupported m v → v.valuation K (((z : Kˣ) : K) - 1) ≤ WithZero.exp (-(finiteExponent m v))) :
+  (h : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), finiteSupported m v → v.valuation K (((z : Kˣ) : K) - 1) ≤ WithZero.exp (-finiteExponent m v)) :
 -- imply
   finiteResidueMap m z = 1 := by
 -- proof
@@ -218,3 +215,4 @@ private theorem finiteResidueMap_eq_one_of_valuation_le_eq
 
 
 -- created on 2026-10-20
+-- updated on 2026-12-06

@@ -4,9 +4,9 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Bool.BFnIte.is.OrAndS)
-- [comm](?lemma=Bool.BFnIte.is.OrAndS)
-- [mp](?lemma=Bool.BFnIte.is.OrAndS)
-- [mpr](?lemma=Bool.BFnIte.is.OrAndS)
+- [comm](?lemma=Bool.OrAndS.is.BFnIte)
+- [mp](?lemma=Bool.OrAndS.of.BFnIte)
+- [mpr](?lemma=Bool.BFnIte.of.OrAndS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

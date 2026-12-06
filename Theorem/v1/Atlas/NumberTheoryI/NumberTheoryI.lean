@@ -18,7 +18,7 @@ public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.Valuations
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter14.ClassGroupFinite
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter3.DedekindProperties
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.SepClosedDecomp
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.TensorSplitting
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.TensorSplitting
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.Theorem440
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ComplexAnalysis

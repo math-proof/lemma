@@ -1,6 +1,6 @@
 module
 public import Theorem.NumberTheory.NumberField.RayClass.WeakApproximation
-public import Theorem.Nat.NumberField.RayClass.WeakApproximation
+public import Lemma.Nat.NumberField.RayClass.WeakApproximation
 public import Lemma.Nat.NumberField.RayClass.InfiniteSign
 public import Theorem.NumberTheory.NumberField.RayClass.InfiniteSign.Part4
 public import Def.NumberTheory.NumberField.RayClass.ResidueSign.Part3
@@ -57,6 +57,17 @@ variable {K : Type*} [Field K] [NumberField K]
     QuotientGroup.quotientMulEquivOfEq_mk]
   change QuotientGroup.kerLift (residueSignMap m) (QuotientGroup.mk x) = _
   rw [QuotientGroup.kerLift_mk]
+
+/-- The combined map is one exactly on ray elements satisfying the ray condition. -/
+theorem residueSignMap_eq_one_iff (m : Modulus K) (x : rayElements m) :
+    residueSignMap m x = 1 ↔ IsRayElementOne m (x : Kˣ) := by
+  rw [← MonoidHom.mem_ker, residueSignMap_ker]
+  constructor
+  · intro h
+    obtain ⟨hfin, hpos⟩ := (mem_rayOneElements_iff m x).mp h
+    exact ⟨x.property, hfin, hpos⟩
+  · intro h
+    exact (mem_rayOneElements_iff m x).mpr ⟨h.2.1, h.2.2⟩
 
 end Modulus
 end NumberField

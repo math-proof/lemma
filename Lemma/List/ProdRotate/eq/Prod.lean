@@ -1,5 +1,5 @@
 import Lemma.List.Rotate.eq.AppendDrop__Take
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 open List
 
 

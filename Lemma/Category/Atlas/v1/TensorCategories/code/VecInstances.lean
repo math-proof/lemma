@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.VecInstances.Part2
 open CategoryTheory MonoidalCategory Limits VecInstances
 
 
@@ -8,9 +9,8 @@ open CategoryTheory MonoidalCategory Limits VecInstances
 [hasFiniteLength_vec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/VecInstances.lean)
 -/
 @[path]
-private lemma hasFiniteLength_vec_eq
-  {k : Type u}
-  [Field k]
+private lemma main
+  {k : Type u} [Field k]
   {X : Vec k} :
 -- imply
   TensorCategories.HasFiniteLength X := by
@@ -22,8 +22,7 @@ private lemma hasFiniteLength_vec_eq
 -/
 @[path]
 private lemma linearMap_eq_of_apply_one_eq
-  {k : Type u}
-  [Field k]
+  {k : Type u} [Field k]
   {f g : k →ₗ[k] k}
 -- given
   (h : f 1 = g 1) :

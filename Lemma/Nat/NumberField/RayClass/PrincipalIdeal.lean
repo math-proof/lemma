@@ -3,18 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.NumberTheory.NumberField.RayClass.PrincipalIdeal
 open scoped nonZeroDivisors
-open NumberField
-open Modulus
+open NumberField Modulus
 
-
-public section
-
-namespace NumberField.Modulus
 
 /--
 [toPrincipalIdeal_eq_iff_exists_integralUnit_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean)
 -/
-theorem toPrincipalIdeal_eq_iff_exists_integralUnit_mul
+@[path]
+private lemma main
   [Field K] [NumberField K]
   {x y : Kˣ} :
 -- imply
@@ -23,7 +19,8 @@ theorem toPrincipalIdeal_eq_iff_exists_integralUnit_mul
     x = Units.map (algebraMap (𝓞 K) K).toMonoidHom u * y := by
 -- proof
   constructor
-  · intro h
+  ·
+    intro h
     have hcoe : FractionalIdeal.spanSingleton (𝓞 K)⁰ (x : K) =
       FractionalIdeal.spanSingleton (𝓞 K)⁰ (y : K) := by
       have := congrArg (fun u : (FractionalIdeal (𝓞 K)⁰ K)ˣ =>
@@ -39,7 +36,8 @@ theorem toPrincipalIdeal_eq_iff_exists_integralUnit_mul
         MonoidHom.coe_ofClass]
       exact hz
     rw [map_inv, ← hU, inv_mul_cancel_left]
-  · rintro ⟨u, rfl⟩
+  ·
+    rintro ⟨u, rfl⟩
     rw [map_mul]
     have hunit : toPrincipalIdeal (𝓞 K) K
       (Units.map (algebraMap (𝓞 K) K).toMonoidHom u) = 1 := by
@@ -56,13 +54,11 @@ theorem toPrincipalIdeal_eq_iff_exists_integralUnit_mul
       rwa [map_one] at hmem
     rw [hunit, one_mul]
 
-end NumberField.Modulus
-
 /--
 [principalRayIdealMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean)
 -/
 @[path]
-private theorem principalRayIdealMap_apply_eq
+private lemma principalRayIdealMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -76,7 +72,7 @@ private theorem principalRayIdealMap_apply_eq
 [rayGroup_eq_map_rayOneElements](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/PrincipalIdeal.lean)
 -/
 @[path]
-private theorem rayGroup_eq_map_rayOneElements_eq
+private lemma rayGroup_eq_map_rayOneElements_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
 -- imply
@@ -86,4 +82,4 @@ private theorem rayGroup_eq_map_rayOneElements_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-06

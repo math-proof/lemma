@@ -1,5 +1,5 @@
 # Lemma
-Agents under `Lemma/` inherit this together with the root [`AGENTS.md`](../AGENTS.md)
+Agents under `Lemma/` inherit this together with the root [md](../AGENTS.md)
 
 ## Workflow
 scripts to run:
@@ -33,7 +33,4 @@ scripts to run:
   - delete `classical` when redundant (proof/def still elaborates and builds without it)
   - use `grind`/`aesop` as much as possible
   - Prefer `√` (Root.sqrt notation) over `Real.sqrt` at call sites when both mean the same thing.
-  - apply attributes wisely defined in `Initialize/Tactic/Attr/Basic.lean`:
-    - For `LHS.is.RHS` tagged with `@[mp]` / `@[mpr]`, prefer the generated one-direction lemmas `RHS.of.LHS` / `LHS.of.RHS` over calling `.mp` / `.mpr` on the iff.
-    - For `LHS.eq.RHS` tagged with `@[comm]`, prefer the generated commutative lemma `RHS.eq.LHS` over `simp [← LHS.eq.RHS]` or `rw [LHS.eq.RHS.symm]`.
-- Dates: never change `-- created on`. Only bump `-- updated on` when you edit the lemma.
+  - apply attributes wisely defined by [Initialize](../Initialize/AGENTS.md):

@@ -1,13 +1,10 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Notation.Algebra.Power
 public import Theorem.Analysis.Complex.Wiman.CorrectedRosenbloom
-
-@[expose] public section
-
-open MeasureTheory ProbabilityTheory Set
-open Complex
+public import Theorem.Analysis.Complex.Wiman.CumulantMoments.Part2
+open MeasureTheory ProbabilityTheory Set Complex
 
 
 /--
@@ -15,36 +12,41 @@ open Complex
 the natural-valued random variable.  The additive `1` makes the estimate valid at zero variance.
 -/
 @[path]
-private theorem one_le_eight_mul_atomBound_mul_one_add_sqrt_variance
-  (μ : Measure ℕ) [IsProbabilityMeasure μ]
+private lemma one_le_eight_mul_atomBound_mul_one_add_sqrt_variance_aux
+  {μ : Measure ℕ} [IsProbabilityMeasure μ]
+  {p : ℝ}
+-- given
   (hLp : MemLp (fun n : ℕ => (n : ℝ)) 2 μ)
-  (p : ℝ) (hp : 0 ≤ p) (hatom : ∀ n : ℕ, μ.real {n} ≤ p) :
+  (hp : p ≥ 0)
+  (hatom : ∀ n : ℕ, μ.real {n} ≤ p) :
+-- imply
   1 ≤ 8 * p * (1 + Real.sqrt
     (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := by
+-- proof
   let m : ℝ := ∫ n : ℕ, (n : ℝ) ∂μ
   let v : ℝ := ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ
   let s : ℝ := Real.sqrt v
   let c : ℝ := 1 + 2 * s
   let bad : Set ℕ := {n | c ≤ |(n : ℝ) - m|}
-  have hm : 0 ≤ m := by
+  have hm : m ≥ 0 := by
     dsimp [m]
     exact integral_nonneg fun n => Nat.cast_nonneg n
-  have hv : 0 ≤ v := by
+  have hv : v ≥ 0 := by
     dsimp [v]
     exact ProbabilityTheory.variance_nonneg _ _
-  have hs : 0 ≤ s := by
+  have hs : s ≥ 0 := by
     dsimp [s]
     exact Real.sqrt_nonneg _
-  have hs_sq : s ^ 2 = v := by
+  have hs_sq : s² = v := by
     dsimp [s]
     exact Real.sq_sqrt hv
-  have hc : 0 < c := by
+  have hc : c > 0 := by
     dsimp [c]
     positivity
-  have hcheb : μ bad ≤ ENNReal.ofReal (v / c ^ 2) := by
+  have hcheb : μ bad ≤ ENNReal.ofReal (v / c²) := by
     simpa only [bad, c, v, m] using
       (ProbabilityTheory.meas_ge_le_variance_div_sq hLp hc)
-  have hfrac : v / c ^ 2 ≤ (1 : ℝ) / 4 := by
+  have hfrac : v / c² ≤ (1 : ℝ) / 4 := by
     apply (div_le_iff₀ (sq_pos_of_pos hc)).2
     rw [← hs_sq]
     dsimp [c]
@@ -52,10 +54,9 @@ private theorem one_le_eight_mul_atomBound_mul_one_add_sqrt_variance
   have hbad : μ.real bad ≤ (1 : ℝ) / 4 := by
     rw [measureReal_def]
     calc
-      ENNReal.toReal (μ bad) ≤ ENNReal.toReal (ENNReal.ofReal (v / c ^ 2)) :=
+      _ ≤ ENNReal.toReal (ENNReal.ofReal (v / c²)) :=
         ENNReal.toReal_mono ENNReal.ofReal_ne_top hcheb
-      _ = v / c ^ 2 :=
-        ENNReal.toReal_ofReal (div_nonneg hv (sq_nonneg c))
+      _ = v / c² := ENNReal.toReal_ofReal (div_nonneg hv (sq_nonneg c))
       _ ≤ (1 : ℝ) / 4 := hfrac
   have hbadMeas : MeasurableSet bad := MeasurableSet.of_discrete
   have hgood : (3 : ℝ) / 4 ≤ μ.real badᶜ := by
@@ -70,13 +71,12 @@ private theorem one_le_eight_mul_atomBound_mul_one_add_sqrt_variance
       simpa only [bad, mem_compl_iff, mem_ofPred_eq, not_le] using hn
     have hfloor : |m - (k : ℝ)| ≤ 1 := by
       simpa only [k] using (Nat.abs_sub_floor_le hm)
-    have hnk : |(n : ℝ) - (k : ℝ)| < c + 1 := by
-      calc
-        |(n : ℝ) - (k : ℝ)| = |((n : ℝ) - m) + (m - (k : ℝ))| := by
-          congr 1
-          ring
-        _ ≤ |(n : ℝ) - m| + |m - (k : ℝ)| := abs_add_le _ _
-        _ < c + 1 := add_lt_add_of_lt_of_le hncenter hfloor
+    have hnk : |(n : ℝ) - (k : ℝ)| < c + 1 := calc
+      _ = |(n : ℝ) - m + (m - (k : ℝ))| := by
+        congr 1
+        ring
+      _ ≤ |(n : ℝ) - m| + |m - (k : ℝ)| := abs_add_le _ _
+      _ < c + 1 := add_lt_add_of_lt_of_le hncenter hfloor
     have hcN : c ≤ (N : ℝ) := by
       simpa only [N] using (Nat.le_ceil c)
     have hnkN : |(n : ℝ) - (k : ℝ)| < (N : ℝ) + 1 := by
@@ -85,12 +85,14 @@ private theorem one_le_eight_mul_atomBound_mul_one_add_sqrt_variance
     change n ∈ S
     rw [Finset.mem_Icc]
     constructor
-    · have hreal : (k : ℝ) < (n : ℝ) + (N : ℝ) + 1 := by
+    ·
+      have hreal : (k : ℝ) < (n : ℝ) + (N : ℝ) + 1 := by
         linarith [hbounds.1]
       have hnat : k < n + N + 1 := by
         exact_mod_cast hreal
       omega
-    · have hreal : (n : ℝ) < (k : ℝ) + (N : ℝ) + 1 := by
+    ·
+      have hreal : (n : ℝ) < (k : ℝ) + (N : ℝ) + 1 := by
         linarith [hbounds.2]
       have hnat : n < k + N + 1 := by
         exact_mod_cast hreal
@@ -98,37 +100,31 @@ private theorem one_le_eight_mul_atomBound_mul_one_add_sqrt_variance
   have hcardNat : S.card ≤ 2 * N + 1 := by
     simp only [S, Nat.card_Icc]
     omega
-  have hN : (N : ℝ) ≤ c + 1 := by
-    calc
-      (N : ℝ) ≤ ((⌊c⌋₊ : ℕ) : ℝ) + 1 := by
-        exact_mod_cast Nat.ceil_le_floor_add_one c
-      _ ≤ c + 1 := by
-        gcongr
-        exact Nat.floor_le hc.le
-  have hcard : (S.card : ℝ) ≤ 2 * c + 3 := by
-    calc
-      (S.card : ℝ) ≤ ((2 * N + 1 : ℕ) : ℝ) := by
-        exact_mod_cast hcardNat
-      _ = 2 * (N : ℝ) + 1 := by norm_num
-      _ ≤ 2 * (c + 1) + 1 := by nlinarith
-      _ = 2 * c + 3 := by ring
-  have hgoodUpper : μ.real badᶜ ≤ (2 * c + 3) * p := by
-    calc
-      μ.real badᶜ ≤ μ.real (S : Set ℕ) := measureReal_mono hsubset
-      _ = ∑ n ∈ S, μ.real {n} := (sum_measureReal_singleton S).symm
-      _ ≤ ∑ n ∈ S, p := Finset.sum_le_sum fun n _ => hatom n
-      _ = (S.card : ℝ) * p := by simp
-      _ ≤ (2 * c + 3) * p := mul_le_mul_of_nonneg_right hcard hp
+  have hN : (N : ℝ) ≤ c + 1 := calc
+    _ ≤ ((⌊c⌋₊ : ℕ) : ℝ) + 1 := by exact_mod_cast Nat.ceil_le_floor_add_one c
+    _ ≤ c + 1 := by
+      gcongr
+      exact Nat.floor_le hc.le
+  have hcard : (S.card : ℝ) ≤ 2 * c + 3 := calc
+    _ ≤ ((2 * N + 1 : ℕ) : ℝ) := by exact_mod_cast hcardNat
+    _ = 2 * (N : ℝ) + 1 := by norm_num
+    _ ≤ 2 * (c + 1) + 1 := by nlinarith
+    _ = 2 * c + 3 := by ring
+  have hgoodUpper : μ.real badᶜ ≤ (2 * c + 3) * p := calc
+    _ ≤ μ.real (S : Set ℕ) := measureReal_mono hsubset
+    _ = ∑ n ∈ S, μ.real {n} := (sum_measureReal_singleton S).symm
+    _ ≤ ∑ n ∈ S, p := Finset.sum_le_sum fun n _ => hatom n
+    _ = (S.card : ℝ) * p := by simp
+    _ ≤ (2 * c + 3) * p := mul_le_mul_of_nonneg_right hcard hp
   have hmass : (3 : ℝ) / 4 ≤ (2 * c + 3) * p := hgood.trans hgoodUpper
   dsimp [c] at hmass
   nlinarith [mul_nonneg hp hs]
-
 
 /--
 [wimanMajorant_le_eight_mul_maximumTerm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CorrectedRosenbloom.lean)
 -/
 @[path]
-theorem wimanMajorant_le_eight_mul_maximumTerm
+private lemma main
   {f : ℂ → ℂ}
   {x : ℝ}
 -- given
@@ -138,8 +134,8 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
     8 * wimanMaximumTerm f (Real.exp x) *
     (1 + Real.sqrt (iteratedDeriv 2 (wimanGrowth f) x)) := by
 -- proof
-  by_cases hne : ∃ n, wimanTaylorCoefficient f n ≠ 0
-  · rw [iteratedDeriv_two_wimanGrowth_eq_variance (f := f) (x := x) hf hne]
+  if hne : ∃ n, wimanTaylorCoefficient f n ≠ 0 then
+    rw [iteratedDeriv_two_wimanGrowth_eq_variance (f := f) (x := x) hf hne]
     let μ : Measure ℕ := wimanTiltedMeasure f x
     let _ : IsProbabilityMeasure μ := by
       dsimp [μ]
@@ -154,7 +150,7 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
       htermPos.trans_le (wimanTerm_le_wimanMaximumTerm (f := f) (r := Real.exp x) (n := n₀) hf)
     let p : ℝ :=
       wimanMaximumTerm f (Real.exp x) / wimanMajorant f (Real.exp x)
-    have hp : 0 ≤ p := by
+    have hp : p ≥ 0 := by
       dsimp [p]
       positivity
     have hLp : MemLp (fun n : ℕ => (n : ℝ)) 2 μ := by
@@ -176,28 +172,25 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
       exact (div_le_div_iff_of_pos_right hmajorantPos).2
         (wimanTerm_le_wimanMaximumTerm (f := f) (r := Real.exp x) (n := n) hf)
     have hnormalized :=
-      one_le_eight_mul_atomBound_mul_one_add_sqrt_variance μ hLp p hp hatom
+      one_le_eight_mul_atomBound_mul_one_add_sqrt_variance_aux (μ := μ) (p := p) hLp hp hatom
     have hdiv :
-      1 ≤
-        (8 * wimanMaximumTerm f (Real.exp x) *
-          (1 + Real.sqrt
-            (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ))) /
-          wimanMajorant f (Real.exp x) := by
+      1 ≤ 8 * wimanMaximumTerm f (Real.exp x) *
+        (1 + Real.sqrt (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
+        wimanMajorant f (Real.exp x) :=
       calc
-        1 ≤ 8 * p *
+        _ ≤ 8 * p * (1 + Real.sqrt
+          (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := hnormalized
+        _ = 8 * wimanMaximumTerm f (Real.exp x) *
           (1 + Real.sqrt
-            (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := hnormalized
-        _ =
-          (8 * wimanMaximumTerm f (Real.exp x) *
-            (1 + Real.sqrt
-              (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ))) /
-            wimanMajorant f (Real.exp x) := by
+            (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
+          wimanMajorant f (Real.exp x) := by
           dsimp [p]
           simp only [div_eq_mul_inv]
           ring
     have hmul := (le_div_iff₀ hmajorantPos).1 hdiv
     simpa only [one_mul, μ] using hmul
-  · push Not at hne
+  else
+    push Not at hne
     have hmajorant : wimanMajorant f (Real.exp x) = 0 := by
       simp [wimanMajorant, wimanTerm, hne]
     have hmaximumNonneg : 0 ≤ wimanMaximumTerm f (Real.exp x) :=
@@ -207,6 +200,5 @@ theorem wimanMajorant_le_eight_mul_maximumTerm
     positivity
 
 
-
 -- created on 2026-10-20
--- updated on 2026-11-23
+-- updated on 2026-12-06

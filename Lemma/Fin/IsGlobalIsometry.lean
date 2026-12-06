@@ -6,12 +6,10 @@ public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
 open Garrett
 
 
-public section
-
 /--
 [bilinReflect_preserves](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflect_preserves
+private lemma bilinReflect_preserves
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -37,7 +35,7 @@ private theorem bilinReflect_preserves
 /--
 [bilinReflect_maps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflect_maps
+private lemma bilinReflect_maps
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -67,7 +65,7 @@ private theorem bilinReflect_maps
 /--
 [exists_noniso_difference](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem exists_noniso_difference
+private lemma exists_noniso_difference
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -106,7 +104,7 @@ private theorem exists_noniso_difference
 /--
 [bilinReflectEquiv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflectEquiv_apply
+private lemma bilinReflectEquiv_apply
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -126,7 +124,7 @@ private theorem bilinReflectEquiv_apply
 /--
 [bilinReflect_neg_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflect_neg_self
+private lemma bilinReflect_neg_self
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -147,7 +145,7 @@ private theorem bilinReflect_neg_self
 /--
 [bilinReflectEquiv_preserves](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflectEquiv_preserves
+private lemma bilinReflectEquiv_preserves
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -169,7 +167,7 @@ private theorem bilinReflectEquiv_preserves
 /--
 [bilinReflect_of_ortho](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem bilinReflect_of_ortho
+private lemma bilinReflect_of_ortho
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -190,7 +188,7 @@ private theorem bilinReflect_of_ortho
 /--
 [wittExtension_noniso_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem wittExtension_noniso_step
+private lemma wittExtension_noniso_step
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -256,13 +254,13 @@ private theorem wittExtension_noniso_step
     exact Subtype.ext this
   have : FiniteDimensional k U' := inferInstance
   have : FiniteDimensional k W' := inferInstance
-  have hkx_le_U : (k ∙ x) ≤ U := Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hxU)
+  have hkx_le_U : k ∙ x ≤ U := Submodule.span_le.mpr (Set.singleton_subset_iff.mpr hxU)
   have hky_le_W : (k ∙ y) ≤ W := by
     rw [Submodule.span_le]; intro v hv
     rw [Set.mem_singleton_iff] at hv; rw [hv]; exact (φ ⟨x, hxU⟩).2
-  have hU_eq : (k ∙ x) ⊔ U' = U := by
-    have h1 : (k ∙ x) ⊔ U' ≤ U := sup_le hkx_le_U inf_le_left
-    have h2 : U ≤ (k ∙ x) ⊔ U' := by
+  have hU_eq : k ∙ x ⊔ U' = U := by
+    have h1 : k ∙ x ⊔ U' ≤ U := sup_le hkx_le_U inf_le_left
+    have h2 : U ≤ k ∙ x ⊔ U' := by
       intro u hu
       have hu_top : u ∈ (⊤ : Submodule k V) := Submodule.mem_top
       rw [← hx_compl.codisjoint.eq_top] at hu_top
@@ -274,7 +272,7 @@ private theorem wittExtension_noniso_step
       have hbeq : b = u - a := eq_sub_of_add_eq' hab
       rw [hbeq]; exact U.sub_mem hu (hkx_le_U ha)
     exact le_antisymm h1 h2
-  have hkx_inf_U' : (k ∙ x) ⊓ U' = ⊥ := by
+  have hkx_inf_U' : k ∙ x ⊓ U' = ⊥ := by
     rw [eq_bot_iff]; intro v hv
     rw [Submodule.mem_inf] at hv
     have hv1 := hv.1
@@ -283,9 +281,9 @@ private theorem wittExtension_noniso_step
     rw [disjoint_iff] at this
     rw [← this]
     exact Submodule.mem_inf.mpr ⟨hv1, hv2⟩
-  have hW_eq : (k ∙ y) ⊔ W' = W := by
-    have h1 : (k ∙ y) ⊔ W' ≤ W := sup_le hky_le_W inf_le_left
-    have h2 : W ≤ (k ∙ y) ⊔ W' := by
+  have hW_eq : k ∙ y ⊔ W' = W := by
+    have h1 : k ∙ y ⊔ W' ≤ W := sup_le hky_le_W inf_le_left
+    have h2 : W ≤ k ∙ y ⊔ W' := by
       intro w hw
       have hw_top : w ∈ (⊤ : Submodule k V) := Submodule.mem_top
       rw [← hy_compl.codisjoint.eq_top] at hw_top
@@ -298,7 +296,7 @@ private theorem wittExtension_noniso_step
       rw [hbeq]; exact W.sub_mem hw (hky_le_W ha)
     exact le_antisymm h1 h2
   have hy_ne : y ≠ 0 := by intro h; rw [h] at hy_noniso; simp at hy_noniso
-  have hky_inf_W' : (k ∙ y) ⊓ W' = ⊥ := by
+  have hky_inf_W' : k ∙ y ⊓ W' = ⊥ := by
     rw [eq_bot_iff]; intro v hv
     rw [Submodule.mem_inf] at hv
     have hv1 := hv.1
@@ -380,7 +378,7 @@ private theorem wittExtension_noniso_step
     (∀ u : U, Φ_val (u : V) = (φ u : V)) := by
     intro Φ_val _ hΦx hΦ_on_U' u
     have hu_mem : (u : V) ∈ U := u.2
-    have hu_in_sum : (u : V) ∈ (k ∙ x) ⊔ xperp := by
+    have hu_in_sum : (u : V) ∈ k ∙ x ⊔ xperp := by
       rw [hx_compl.codisjoint.eq_top]; exact Submodule.mem_top
     rw [Submodule.mem_sup] at hu_in_sum
     obtain ⟨sx, hsx, p, hp, hup⟩ := hu_in_sum
@@ -487,7 +485,7 @@ private theorem wittExtension_noniso_step
 /--
 [wittExtension_isotropic_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem wittExtension_isotropic_step
+private lemma wittExtension_isotropic_step
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -633,8 +631,8 @@ private theorem wittExtension_isotropic_step
         simp at this; rw [this]
         exact hU_tot_iso (u₁ : V) ((Submodule.mem_inf.mp u₁.2).1) u huU
       simp [map_add, hBΨu₁z, hBΨu₁y]
-    have hku_le_U : (k ∙ u) ≤ U := Submodule.span_le.mpr (Set.singleton_subset_iff.mpr huU)
-    have hku_inf_U₁ : (k ∙ u) ⊓ U₁ = ⊥ := by
+    have hku_le_U : k ∙ u ≤ U := Submodule.span_le.mpr (Set.singleton_subset_iff.mpr huU)
+    have hku_inf_U₁ : k ∙ u ⊓ U₁ = ⊥ := by
       rw [eq_bot_iff]; intro v hv
       rw [Submodule.mem_inf] at hv
       have hv_ku := hv.1
@@ -651,7 +649,7 @@ private theorem wittExtension_isotropic_step
       obtain h | h := this
       · exact hc_ne h
       · exact hw₀ h
-    have hU_eq : (k ∙ u) ⊔ U₁ = U := by
+    have hU_eq : k ∙ u ⊔ U₁ = U := by
       apply le_antisymm
       · exact sup_le hku_le_U inf_le_left
       · intro v hv
@@ -675,7 +673,7 @@ private theorem wittExtension_isotropic_step
       (∀ u_elem : U, Φ_val (u_elem : V) = (φ u_elem : V)) := by
         intro Φ_val _ hΦu hΦ_on_U₁ u_elem
         have hu_mem : (u_elem : V) ∈ U := u_elem.2
-        have hu_in_sum : (u_elem : V) ∈ (k ∙ u) ⊔ U₁ := by rw [hU_eq]; exact hu_mem
+        have hu_in_sum : (u_elem : V) ∈ k ∙ u ⊔ U₁ := by rw [hU_eq]; exact hu_mem
         rw [Submodule.mem_sup] at hu_in_sum
         obtain ⟨su, hsu, p, hp, hup⟩ := hu_in_sum
         rw [Submodule.mem_span_singleton] at hsu
@@ -933,7 +931,7 @@ private theorem wittExtension_isotropic_step
 /--
 [wittExtension_bot](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittExtensionProof.lean)
 -/
-private theorem wittExtension_bot
+private lemma wittExtension_bot
   [Field k]
   [AddCommGroup V]
   [Module k V]
@@ -958,7 +956,7 @@ private theorem wittExtension_bot
 /--
 [wittExtensionProp_of_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/WittTheorem.lean)
 -/
-private theorem wittExtensionProp_of_symmetric
+private lemma wittExtensionProp_of_symmetric
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -1001,7 +999,7 @@ private theorem wittExtensionProp_of_symmetric
 /--
 [WittCancellation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/ExtendingIsometries.lean)
 -/
-private theorem WittCancellation
+private lemma WittCancellation
   [CommRing k]
   [AddCommGroup V]
   [Module k V]
@@ -1052,7 +1050,7 @@ private theorem WittCancellation
 Local copy of the Eq/of/Ne_0 cancellation lemma, renamed to avoid
 redeclaration when official Fin setup already has this name in scope.
 -/
-private theorem wittCancellationProp_of_symmetric_local
+private lemma wittCancellationProp_of_symmetric_local
   [Field k]
   [NeZero (2 : k)]
   [AddCommGroup V]
@@ -1072,7 +1070,7 @@ private theorem wittCancellationProp_of_symmetric_local
 [IsGlobalIsometry.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
 @[path]
-private theorem main
+private lemma main
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]
@@ -1089,7 +1087,7 @@ private theorem main
 /--
 [IsGlobalIsometry.symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem IsGlobalIsometry.symm
+private lemma IsGlobalIsometry.symm
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]
@@ -1111,7 +1109,7 @@ private theorem IsGlobalIsometry.symm
 /--
 [isometry_between_isotropic_subspaces](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem isometry_between_isotropic_subspaces
+private lemma isometry_between_isotropic_subspaces
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]
@@ -1133,7 +1131,7 @@ private theorem isometry_between_isotropic_subspaces
 /--
 [LinearEquiv.restrictSubmodule_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem LinearEquiv.restrictSubmodule_val
+private lemma LinearEquiv.restrictSubmodule_val
   [Semiring R]
   [AddCommMonoid M]
   [Module R M]
@@ -1154,7 +1152,7 @@ private theorem LinearEquiv.restrictSubmodule_val
 /--
 [LinearEquiv.symm_stabilizes](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem LinearEquiv.symm_stabilizes
+private lemma LinearEquiv.symm_stabilizes
   [Semiring R]
   [AddCommMonoid M]
   [Module R M]
@@ -1178,7 +1176,7 @@ private theorem LinearEquiv.symm_stabilizes
 /--
 [isotropicFlag_equiv_of_sameType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem isotropicFlag_equiv_of_sameType
+private lemma isotropicFlag_equiv_of_sameType
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]
@@ -1240,7 +1238,7 @@ private theorem isotropicFlag_equiv_of_sameType
 /--
 [parabolicSubgroup_conjugate_of_flag_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem parabolicSubgroup_conjugate_of_flag_map
+private lemma parabolicSubgroup_conjugate_of_flag_map
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]
@@ -1337,7 +1335,7 @@ private theorem parabolicSubgroup_conjugate_of_flag_map
 /--
 [isotropicFlag_parabolics_conjugate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/IsotropicFlagsParabolics.lean)
 -/
-private theorem isotropicFlag_parabolics_conjugate
+private lemma isotropicFlag_parabolics_conjugate
   [Field k]
   [DecidableEq k]
   [NeZero (2 : k)]

@@ -1,15 +1,5 @@
-import Def.LinearAlgebra.Matrix.Exp
-import Instance.LinearAlgebra.Matrix.Div
-import Instance.LinearAlgebra.Matrix.GetElem
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Lemma.Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T
-import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
-import Lemma.Hyperreal.XEq.of.Eq
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.Real.Hyperreal
-import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 500000
@@ -53,27 +43,51 @@ private lemma main
       (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 := by
     rw [hone, BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)]
   have h :=
-    DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T (l := n) Q K V i a
+    DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T (l := n) Q K V
   simp only [A, Ξ, hband]
-  refine h.trans (XEq.of.Eq ?_)
-  simp only [decide_eq_true_eq, Matrix.exp, Exp.exp]
+  have hia := h i a
+  simp only [Matrix.of_apply] at hia
+  refine hia.trans (XEq.of.Eq ?_)
+  simp only [decide_eq_true_eq]
   have hwin (j : Fin n) :
     (i : ℕ) + 1 - n ≤ (j : ℕ) ∧ (j : ℕ) < (i : ℕ) + 1 ↔ (j : ℤ) - (i : ℤ) ≤ 0 := by
     have hi : (i : ℕ) < n := i.isLt
     constructor <;> intro hq <;> omega
-  simp only [hwin, ite_mul, MulZeroClass.zero_mul]
-  rw [← Sum_IteIn_Ico.eq.SumGetSlice
-    (List.Vector.ofFn (Q * Kᵀ / √(d_z : ℝ)).exp[i])
-    ((i : ℕ) + 1 - n) ((i : ℕ) + 1)]
-  have hdiv :
-    (∑ k : Fin n, if ↑k ∈ Ico ((i : ℕ) + 1 - n) ((i : ℕ) + 1) then
-      (List.Vector.ofFn (Q * Kᵀ / √(d_z : ℝ)).exp[i])[k] else 0) =
+  set E : ℝ ^ [n, n] := (Q * Kᵀ / √(d_z : ℝ)).exp
+  have hrow :
+    (E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)] ᵥ*
+        Function.getSliceFin V
+          ⟨((i + 1 - n : ℕ) : ℤ), ((i + 1 : ℕ) : ℤ), 1⟩ /
+      E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)].sum) a =
+      E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)] ⬝ᵥ
+        (Vᵀ a)[(i + 1 - n : ℕ):(i + 1 : ℕ)] /
+      E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)].sum := rfl
+  rw [hrow]
+  have hdot :
+    E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)] ⬝ᵥ (Vᵀ a)[(i + 1 - n : ℕ):(i + 1 : ℕ)] =
+      (fun k : Fin n => E[i][k] * V k a)[(i + 1 - n : ℕ):(i + 1 : ℕ)].sum := by
+    simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
+      Matrix.getElem_apply, Matrix.transpose_apply, getElem_fin_fin_apply]
+  have hnum :
+    E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)] ⬝ᵥ (Vᵀ a)[(i + 1 - n : ℕ):(i + 1 : ℕ)] =
+      ∑ x : Fin n, if (x : ℤ) - (i : ℤ) ≤ 0 then
+        Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i x) * V x a else 0 := by
+    rw [hdot, ← Sum_IteIn_Ico.eq.SumGetSlice.fun
+      (fun k : Fin n => E[i][k] * V k a) (i + 1 - n : ℕ) (i + 1 : ℕ)]
+    refine Finset.sum_congr (M := ℝ) rfl fun k _ => ?_
+    simp only [Set.mem_Ico, hwin k, getElem_fin_fin_apply, Matrix.getElem_apply, E,
+      Matrix.exp, Exp.exp]
+  have hden :
+    E[i][(i + 1 - n : ℕ):(i + 1 : ℕ)].sum =
       ∑ x : Fin n, if (x : ℤ) - (i : ℤ) ≤ 0 then
         Real.exp ((Q * Kᵀ / √(d_z : ℝ)) i x) else 0 := by
+    rw [← Sum_IteIn_Ico.eq.SumGetSlice.fun
+      E[i] (i + 1 - n : ℕ) (i + 1 : ℕ)]
     refine Finset.sum_congr (M := ℝ) rfl fun k _ => ?_
-    exact ite_congr (propext ((Set.mem_Ico).trans (hwin k))) (fun _ => by simp [List.Vector.getElem_def, List.Vector.toList_ofFn, List.getElem_ofFn, Matrix.exp, Exp.exp, Matrix.div_apply]) (fun _ => rfl)
-  rw [hdiv]
+    simp only [Set.mem_Ico, hwin k, getElem_fin_fin_apply, Matrix.getElem_apply, E,
+      Matrix.exp, Exp.exp]
+  rw [hnum, hden]
 
 
 -- created on 2026-11-29
--- updated on 2026-11-30
+-- updated on 2026-12-06

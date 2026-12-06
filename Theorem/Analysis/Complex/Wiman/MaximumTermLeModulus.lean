@@ -4,7 +4,7 @@ module
 
 public import Theorem.Analysis.Complex.Wiman.MaximumModulusAttained
 public import Theorem.Complex.Wiman.MaximumModulusAttained
-public import Theorem.Complex.Wiman.MaximumTermAttained
+public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained.Part2
 public import Theorem.Analysis.Complex.Wiman.MaximumTermAttained
 public import Mathlib.Analysis.Complex.Liouville
 

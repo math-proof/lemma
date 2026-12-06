@@ -6,7 +6,7 @@
 - The browser does not compile `.vue` files. Vite precompiles them. From the repo root, `npm run build:vue` runs `vite build` (`vite.config.js`): `client/js/vuePages.js` maps every `client/components/*.vue` to a chunk and loads the one `createApp` names. The same build bundles CodeMirror; that entry and its rebuild rule are in [js](js/AGENTS.md).
 - That build writes `dist/vue/pages.js`, `dist/vue/codemirror.js`, one chunk per page under `dist/vue/chunks/*.js`, and `dist/vue/assets/style.css`. Pages load `dist/vue/pages.js`.
 - After any change to a `client/components/*.vue` file, run `npm run build:vue` again before the change is done. A source edit that is not rebuilt is invisible on the site.
-- Everything else is inherited from the parent [`AGENTS.md`](../AGENTS.md).
+- Everything else is inherited from the parent [md](../AGENTS.md).
 
 ## VS Code asset references
 

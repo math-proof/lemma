@@ -3,18 +3,14 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.NumberTheory.NumberField.RayClass.ResidueSign.Part3
 open scoped nonZeroDivisors
-open NumberField
-open Modulus
+open NumberField Modulus
 
-
-public section
-
-namespace NumberField.Modulus
 
 /--
 [residueSignMap_eq_one_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
-theorem residueSignMap_eq_one_iff
+@[path]
+private lemma main
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -23,19 +19,19 @@ theorem residueSignMap_eq_one_iff
 -- proof
   rw [← MonoidHom.mem_ker, residueSignMap_ker]
   constructor
-  · intro h
+  ·
+    intro h
     obtain ⟨hfin, hpos⟩ := (mem_rayOneElements_iff m x).mp h
     exact ⟨x.property, hfin, hpos⟩
-  · intro h
+  ·
+    intro h
     exact (mem_rayOneElements_iff m x).mpr ⟨h.2.1, h.2.2⟩
-
-end NumberField.Modulus
 
 /--
 [residueSignMap_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
 @[path]
-private theorem residueSignMap_apply_eq
+private lemma residueSignMap_apply_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -48,7 +44,7 @@ private theorem residueSignMap_apply_eq
 [mem_rayOneElements_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
 @[path]
-private theorem mem_rayOneElements_iff_eq
+private lemma mem_rayOneElements_iff_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -63,7 +59,7 @@ private theorem mem_rayOneElements_iff_eq
 [residueSignMap_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
 @[path]
-private theorem residueSignMap_surjective_eq
+private lemma residueSignMap_surjective_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
 -- imply
@@ -75,7 +71,7 @@ private theorem residueSignMap_surjective_eq
 [residueSignMap_ker](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
 @[path]
-private theorem residueSignMap_ker_eq
+private lemma residueSignMap_ker_eq
   [Field K] [NumberField K]
   {m : Modulus K} :
 -- imply
@@ -87,7 +83,7 @@ private theorem residueSignMap_ker_eq
 [rayElementsQuotientEquivResidueSign_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/RayClass/ResidueSign.lean)
 -/
 @[path]
-private theorem rayElementsQuotientEquivResidueSign_mk_eq
+private lemma rayElementsQuotientEquivResidueSign_mk_eq
   [Field K] [NumberField K]
   {m : Modulus K}
   {x : rayElements m} :
@@ -99,4 +95,4 @@ private theorem rayElementsQuotientEquivResidueSign_mk_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-06

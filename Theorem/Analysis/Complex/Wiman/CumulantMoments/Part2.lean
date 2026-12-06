@@ -1,26 +1,19 @@
 module
-
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.Complex.Wiman.CumulantMoments
 
+
 @[expose] public section
 
-open MeasureTheory ProbabilityTheory
-open Complex
+open MeasureTheory ProbabilityTheory Complex
 
 
-/--
-[contDiff_two_wimanGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CumulantMoments.lean)
--/
-@[path]
+/-- The Wiman growth function is twice continuously differentiable over ℝ. -/
 theorem contDiff_two_wimanGrowth
   {f : ℂ → ℂ}
--- given
   (hf : Differentiable ℂ f) :
--- imply
   ContDiff ℝ 2 (wimanGrowth f) := by
--- proof
   have hcgf :
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
@@ -36,21 +29,14 @@ theorem contDiff_two_wimanGrowth
         (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f))
   exact hAnalytic.contDiff
 
-
-/--
-[deriv_wimanGrowth_eq_expectation](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CumulantMoments.lean)
--/
-@[path]
+/-- The derivative of the Wiman growth is the first moment under the tilted measure. -/
 theorem deriv_wimanGrowth_eq_expectation
   {f : ℂ → ℂ}
   {x : ℝ}
--- given
   (hf : Differentiable ℂ f)
   (_hne : ∃ n, wimanTaylorCoefficient f n ≠ 0) :
--- imply
   deriv (wimanGrowth f) x =
     ∫ n : ℕ, (n : ℝ) ∂(wimanTiltedMeasure f x) := by
--- proof
   have hcgf :
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
@@ -62,22 +48,15 @@ theorem deriv_wimanGrowth_eq_expectation
       (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f) (t := x)
       (_root_.Complex.Wiman.CoefficientExponentialFamily.mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
 
-
-/--
-[iteratedDeriv_two_wimanGrowth_eq_variance](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CumulantMoments.lean)
--/
-@[path]
+/-- The second iterated derivative of the Wiman growth is the tilted variance. -/
 theorem iteratedDeriv_two_wimanGrowth_eq_variance
   {f : ℂ → ℂ}
   {x : ℝ}
--- given
   (hf : Differentiable ℂ f)
   (_hne : ∃ n, wimanTaylorCoefficient f n ≠ 0) :
--- imply
   iteratedDeriv 2 (wimanGrowth f) x =
     ProbabilityTheory.variance
     (fun n : ℕ => (n : ℝ)) (wimanTiltedMeasure f x) := by
--- proof
   have hcgf :
     ProbabilityTheory.cgf (fun n : ℕ => (n : ℝ))
       (wimanCoefficientMeasure f) = wimanGrowth f := by
@@ -89,24 +68,15 @@ theorem iteratedDeriv_two_wimanGrowth_eq_variance
       (X := fun n : ℕ => (n : ℝ)) (μ := wimanCoefficientMeasure f) (t := x)
       (_root_.Complex.Wiman.CoefficientExponentialFamily.mem_interior_integrableExpSet_wimanCoefficientMeasure (f := f) (x := x) hf)).symm
 
-
-/--
-[iteratedDeriv_two_wimanGrowth_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CumulantMoments.lean)
--/
-@[path]
+/-- The second iterated derivative of the Wiman growth is nonnegative. -/
 theorem iteratedDeriv_two_wimanGrowth_nonneg
   {f : ℂ → ℂ}
   {x : ℝ}
--- given
   (hf : Differentiable ℂ f)
   (hne : ∃ n, wimanTaylorCoefficient f n ≠ 0) :
--- imply
   0 ≤ iteratedDeriv 2 (wimanGrowth f) x := by
--- proof
   rw [iteratedDeriv_two_wimanGrowth_eq_variance (f := f) (x := x) hf hne]
   exact ProbabilityTheory.variance_nonneg _ _
 
 
-
--- created on 2026-10-20
--- updated on 2026-11-23
+-- created on 2026-12-06

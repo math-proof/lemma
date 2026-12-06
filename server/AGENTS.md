@@ -8,4 +8,4 @@
   - Path classification and path-check CLI — `scripts/lemmaSection.js` / `scripts/lemmaPath.js` — imported by the server search and echo pipeline; AST/echo regression CLI is `scripts/lean/regression.js`.
 - Scope: edit only `server/`. Never change Lean sources to make the parser or a rendered page look right; fix the pipeline instead.
 - Formalization pipeline: deploys the site for a lemma whose path was created by the [Lemma](../Lemma/AGENTS.md) agent, with LaTeX rendered by the [client](../client/AGENTS.md) agent.
-- Everything else is inherited from the parent [`AGENTS.md`](../AGENTS.md).
+- Everything else is inherited from the parent [md](../AGENTS.md).

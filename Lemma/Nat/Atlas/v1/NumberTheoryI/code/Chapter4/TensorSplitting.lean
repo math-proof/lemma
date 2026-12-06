@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.Chapter4.TensorSplitting.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.Chapter4.TensorSplitting.Part2
 open Polynomial TensorProduct TensorSplitting
 
 
@@ -8,7 +9,7 @@ open Polynomial TensorProduct TensorSplitting
 [span_prod_eq_biInf](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/Chapter4/TensorSplitting.lean)
 -/
 @[path]
-private lemma span_prod_eq_biInf_eq
+private lemma main
   [CommRing R]
   [DecidableEq ι]
   {s : Finset ι}
@@ -84,3 +85,4 @@ private lemma polyEquivTensor'_symm_comp_includeRight_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-06

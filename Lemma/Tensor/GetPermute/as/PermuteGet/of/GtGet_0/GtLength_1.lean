@@ -2,7 +2,7 @@ import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Lemma.List.ProdDrop.eq.MulProdS
-import Theorem.List.Prod.eq.MulProdS
+import Lemma.List.Prod.eq.MulProdS
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TailPermute.eq.PermuteTail.of.GtLength_Add_1
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul

@@ -10,9 +10,10 @@
  * `node.line` stamped by `compile` (`server/parser/lean.js`).
  */
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
@@ -170,6 +171,7 @@ export const RULES = {
     'binder-underscore-name': Q.hole,
     'date-created-missing': Q.date,
     'date-updated-same': Q.date,
+    'date-updated-stale': 'Modify `-- updated on` if you have really modified the lemma.',
     'date-order': Q.date,
     'date-spacing': Q.dateSp,
     'open-section': Q.openSec,
@@ -205,9 +207,12 @@ const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0
  * @param {string} source
  * @param {{
  *   file?: string,          // repo-relative path, used in messages (`Lemma/…/X.lean`)
+ *   filePath?: string,      // absolute source path used as the AST cache key
  *   root?: string,          // repo root: enables `attr-mp` / `attr-comm` (reads the cited lemma files)
  *   sections?: Iterable<string>,
  *   today?: string,         // YYYY-MM-DD (default: local date)
+ *   contentChanged?: boolean|null, // real non-footer diff vs HEAD; null means no Git baseline
+ *   updatedDateChanged?: boolean,  // patch adds/removes an `-- updated on` directive
  *   rules?: Iterable<string>, // only these rule ids
  *   ast?: boolean,          // false: skip the lean.js AST pass (text-scan fallbacks run instead)
  * }} [opts]
@@ -222,6 +227,8 @@ export function lintLean(source, opts = {}) {
         file: opts.file,
         root: opts.root,
         today: opts.today ?? ymd(new Date()),
+        contentChanged: opts.contentChanged,
+        updatedDateChanged: opts.updatedDateChanged,
         isLemmaFile: opts.file ? /(^|\/)Lemma\//.test(opts.file.replace(/\\/g, '/')) : true,
         sections: new Set(opts.sections ?? listLemmaTopLevelDirs()),
         decls: findDecls(P),
@@ -263,13 +270,25 @@ export function lintLean(source, opts = {}) {
         },
     };
     ctx.scan = scanImportsAndOpens(P);
-    // AST pass (lean.js); on a parse failure only the text rules run
-    const tree = opts.ast === false ? null : parseAst(source);
-    if (tree) for (const r of AST_RULES) ctx.astCovered.add(r);
+    // AST pass (lean.js); on a parse failure only the text rules run. The same
+    // tree is shared by the date rule and every AST rule; parseAst also caches
+    // by file path and invalidates when that path's source changes.
+    const tree = opts.ast === false ? null : parseAst(source, opts.filePath ?? null);
+    if (tree) {
+        // Lift trailing `-- created on` / `-- updated on` outsiders out of
+        // nested proof statements once per cached tree, before inspecting
+        // their parsed positions.
+        if (!tree.__lintDatesRelocated) {
+            tree.relocate_last_comment?.();
+            Object.defineProperty(tree, '__lintDatesRelocated', { value: true });
+        }
+        ctx.tree = tree;
+        for (const r of AST_RULES) ctx.astCovered.add(r);
+    }
     // `decl-keyword-dir`: trust the tree only when it sees the same lemma/theorem declarations as the text scan
     if (tree && countLemmaTheoremNodes(tree) !== ctx.decls.filter((d) => d.kind === 'lemma' || d.kind === 'theorem').length)
         ctx.astCovered.delete('decl-keyword-dir');
-    const steps = [headerSpacing, maxHeartbeats, openSection, openDuplicate, openMerge, openPrefix, openHiding, declKeywordDirText, declKeywordLemmaText, pathPrivate, attrDocstring, dates, blankSublemmas, lemmaNamespace, lemmaMainName, unicodeTypeNotation, signatureRules, indentRules, proofRules, underscoreNameRule, attrRules];
+    const steps = [headerSpacing, openSection, openDuplicate, openMerge, openPrefix, openHiding, declKeywordDirText, declKeywordLemmaText, pathPrivate, attrDocstring, dates, blankSublemmas, lemmaNamespace, lemmaMainName, unicodeTypeNotation, signatureRules, indentRules, proofRules, underscoreNameRule, attrRules];
     for (const step of steps) {
         try {
             step(ctx);
@@ -321,7 +340,26 @@ export async function lintLeanFile(source, leanAbsPath, opts = {}) {
     const k = norm.lastIndexOf('/Lemma/');
     const root = k >= 0 ? norm.slice(0, k) : undefined;
     const file = k >= 0 ? norm.slice(k + 1) : path.basename(norm);
-    return lintLean(source, { file, root, ...opts });
+    let contentChanged = opts.contentChanged;
+    let updatedDateChanged = opts.updatedDateChanged;
+    if (contentChanged === undefined && root && /(^|\/)Lemma\//.test(file)) {
+        // `git diff HEAD` covers staged + unstaged edits and compares content,
+        // not mtime. A date-footer-only edit is not a lemma modification.
+        const result = spawnSync('git', [
+            'diff', 'HEAD', '--unified=0', '--no-color', '--', file,
+        ], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+        if (result.status === 0) {
+            const createdChange = /^[+-]\s*--\s*created\s+on\s+\d{4}-\d{2}-\d{2}\s*$/;
+            const updatedChange = /^[+-]\s*--\s*updated\s+on\s+\d{4}-\d{2}-\d{2}\s*$/;
+            const changed = result.stdout.split('\n').filter(line =>
+                /^[+-]/.test(line) && !/^(\+\+\+|---)/.test(line));
+            contentChanged = changed.some(line => !createdChange.test(line) && !updatedChange.test(line));
+            updatedDateChanged = changed.some(line => updatedChange.test(line));
+        } else {
+            contentChanged = null;
+        }
+    }
+    return lintLean(source, { ...opts, file, filePath: path.resolve(leanAbsPath), root, contentChanged, updatedDateChanged });
 }
 
 /** Whitespace-free text. */

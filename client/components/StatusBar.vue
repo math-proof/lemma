@@ -2,19 +2,17 @@
   <!-- VSCode status bar -->
   <div class="status-bar">
     <div class="sb-left">
-      <span class="sb-item sb-branch" title="Checkout branch">
-        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
-          <circle cx="5" cy="3" r="1.6"/><circle cx="5" cy="13" r="1.6"/><circle cx="11" cy="5.5" r="1.6"/>
-          <path d="M5 4.6v6.8M5 7.5c0-1.6 1.2-2.4 3-2.4h1.4"/>
-        </svg>
-        {{ status.branch || '(no branch)' }}{{ hasChanges ? '*' : '' }}
+      <span class="sb-item sb-remote" :title="remoteTooltip">
+        <span class="codicon codicon-remote" aria-hidden="true"></span>
+        WSL: {{ wslDistro }}
       </span>
-      <span v-if="status.ahead || status.behind" class="sb-item sb-sync" title="Synchronize Changes">
-        <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M2.5 8a5.5 5.5 0 0 1 9.4-3.9L14 6"/><path d="M14 2.5V6h-3.5"/>
-          <path d="M13.5 8a5.5 5.5 0 0 1-9.4 3.9L2 10"/><path d="M2 13.5V10h3.5"/>
-        </svg>
-        {{ status.behind }}↓ {{ status.ahead }}↑
+      <span class="sb-item sb-branch" :title="branchTooltip">
+        <span class="codicon codicon-git-branch" aria-hidden="true"></span>
+        {{ status.branch || '(no branch)' }}{{ unstagedCount ? '*' : '' }}{{ stagedCount ? '+' : '' }}
+      </span>
+      <span class="sb-item sb-sync" :title="syncTooltip">
+        <span class="codicon codicon-sync" aria-hidden="true"></span>
+        <template v-if="status.ahead || status.behind">{{ status.behind }}↓ {{ status.ahead }}↑</template>
       </span>
       <span v-if="notice" class="sb-item sb-notice" :class="notice.type" :title="notice.text" role="status" aria-live="polite">{{ notice.text }}</span>
     </div>
@@ -62,6 +60,34 @@ const self = new Vue({
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
+    },
+    /* WSL distro shown in the window title (server renders it there). */
+    wslDistro() {
+      const m = String(document.title || '').match(/\[WSL:\s*([^\]]+)\]/);
+      return m ? m[1] : 'Ubuntu-22.04';
+    },
+    remoteTooltip() {
+      return `Running in ${this.wslDistro} (WSL 2)`;
+    },
+    stagedCount() {
+      return Array.isArray(this.status?.staged) ? this.status.staged.length : 0;
+    },
+    unstagedCount() {
+      return Array.isArray(this.status?.changes) ? this.status.changes.length : 0;
+    },
+    branchTooltip() {
+      const branch = this.status?.branch || '(no branch)';
+      const rootPath = this.status?.root || '';
+      const root = rootPath ? String(rootPath).replace(/[\\/]+$/, '').split(/[\\/]/).pop() : 'lean';
+      return `${root} (Git) - ${branch}${this.unstagedCount ? '*' : ''}${this.stagedCount ? '+' : ''}, Checkout Branch/Tag...`;
+    },
+    syncTooltip() {
+      const { ahead = 0, behind = 0, upstream } = this.status || {};
+      if (!ahead && !behind) return upstream ? `Synchronize Changes with ${upstream}` : 'Synchronize Changes';
+      const parts = [];
+      if (behind) parts.push(`${behind} behind`);
+      if (ahead) parts.push(`${ahead} ahead`);
+      return `Synchronize Changes (${parts.join(', ')})`;
     },
     blameEntry() {
       const b = this.blame || {};
@@ -147,7 +173,10 @@ const self = new Vue({
   },
 });
 
-const { selected, blameText, blameTooltip } = self.globals;
+const {
+  selected, wslDistro, remoteTooltip, stagedCount, unstagedCount, branchTooltip, syncTooltip,
+  blameText, blameTooltip,
+} = self.globals;
 </script>
 
 <style scoped>
@@ -169,6 +198,32 @@ const { selected, blameText, blameTooltip } = self.globals;
 .sb-item { padding: 0 4px; cursor: default; white-space: nowrap; }
 .sb-item:hover { background: rgba(255,255,255,0.12); }
 .sb-branch, .sb-sync { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+/* Remote (WSL) pill: VSCode paints the whole status bar remote block blue. */
+.sb-remote {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  align-self: stretch;
+  margin: 0 6px 0 -8px;
+  padding: 0 10px;
+  background: #007acc;
+  color: #ffffff;
+  font-weight: 600;
+}
+.sb-remote:hover { background: #1f8ad2; }
+.sb-remote .codicon { font-size: 14px; }
+.sb-branch .codicon, .sb-sync .codicon { font-size: 14px; }
+/* Scoped copy of the codicon base (the @font-face is in vscode.ejs). */
+.codicon {
+  font: normal normal normal 16px/1 codicon;
+  display: inline-block;
+  text-align: center;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+}
+.codicon-remote::before { content: "\eb3a"; }
+.codicon-git-branch::before { content: "\ea68"; }
+.codicon-sync::before { content: "\ea77"; }
 .sb-notice {
   min-width: 0;
   max-width: min(52vw, 820px);

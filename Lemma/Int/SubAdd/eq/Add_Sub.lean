@@ -1,7 +1,14 @@
-import Lemma.Nat.Add
+module
+public import Theorem.Nat.Add
+public import Initialize.Tactic.Attr.Basic
 open Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Int.SubAdd.eq.Add_Sub)
+- [comm](?lemma=Int.Add_Sub.eq.SubAdd)
+-/
 @[path, comm]
 private lemma main
   [SubNegMonoid α]
@@ -11,7 +18,6 @@ private lemma main
   a + b - c = a + (b - c) :=
 -- proof
   add_sub_assoc a b c
-
 
 @[path, comm]
 private lemma Comm
@@ -26,4 +32,4 @@ private lemma Comm
 
 
 -- created on 2024-07-01
--- updated on 2026-07-07
+-- updated on 2026-12-06

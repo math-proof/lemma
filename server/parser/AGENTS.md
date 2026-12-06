@@ -1,6 +1,6 @@
 # parser
 
-- Owns `server/parser/**` only. Everything else is inherited from the parent [`AGENTS.md`](../AGENTS.md) and the root [`AGENTS.md`](../../AGENTS.md); this file adds parser-local rules, it does not restate them.
+- Owns `server/parser/**` only. Everything else is inherited from the parent [server](../AGENTS.md) and the root [md](../../AGENTS.md); this file adds parser-local rules, it does not restate them.
 
 ## Layout
 
@@ -19,7 +19,7 @@
 - `tokenize` is a flat token stream; `LeanParser.build` walks it left to right, keeps a `LeanCaret` as the insertion point, and flushes statements into a `LeanModule`.
 - `Lean.currentLine` is set by `start_idx` and stamped onto nodes at construction; `line` may also be derived from the first non-caret child. Preserve line handling when moving nodes.
 - `String(node)` must reprint the original source. `render2vue` output is consumed by the Vue client; `toJSON` shape is consumed by `json2regex` and the regression JSON. Treat both as contracts.
-- A failed parse surfaces as a thrown error or a degraded tree; the caller falls back to a regex stub. Fix the parser rather than the input — never edit Lean sources to make a page look right (parent [`AGENTS.md`](../AGENTS.md)).
+- A failed parse surfaces as a thrown error or a degraded tree; the caller falls back to a regex stub. Fix the parser rather than the input — never edit Lean sources to make a page look right (parent [server](../AGENTS.md)).
 
 ## Adding or editing a family
 

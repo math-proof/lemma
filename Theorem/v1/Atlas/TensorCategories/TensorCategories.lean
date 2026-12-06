@@ -6,7 +6,7 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.BasicMonoidalDefs
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Bimodule
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Ch1Theorems
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
-public import Theorem.Category.Atlas.v1.TensorCategories.code.CoalgebraBialgebra
+public import Lemma.Category.Atlas.v1.TensorCategories.code.CoalgebraBialgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ComoduleDuals
 public import Theorem.Category.Atlas.v1.TensorCategories.code.CoradicalFiltration
 public import Theorem.Category.Atlas.v1.TensorCategories.code.Corollary_1_13_7
@@ -82,7 +82,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.UnitSemisimplicity
 public import Theorem.Category.Atlas.v1.TensorCategories.code.UnitSemisimplicity.UnitSimple
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecCategoricalFusionData
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecDualMapBridge
-public import Theorem.Category.Atlas.v1.TensorCategories.code.VecInstances
+public import Lemma.Category.Atlas.v1.TensorCategories.code.VecInstances
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecPivotal.SphericalInstance
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecPivotalConcrete
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSemisimple

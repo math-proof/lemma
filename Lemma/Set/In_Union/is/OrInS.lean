@@ -3,6 +3,13 @@ import Lemma.Bool.NotOr.is.AndNotS
 open Set Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Set.In_Union.is.OrInS)
+- [comm](?lemma=Set.OrInS.is.In_Union)
+- [mp](?lemma=Set.OrInS.of.In_Union)
+- [mpr](?lemma=Set.In_Union.of.OrInS)
+-/
 @[path, comm, mp, mpr]
 private lemma main
   {A B : Set α}
