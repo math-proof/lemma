@@ -12,7 +12,7 @@ def apply(self, i):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     m, n, d_z = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -22,7 +22,7 @@ def prove(Eq):
     k = Symbol(domain=Range(m))
     Eq << Tensor.Eq.given.All_EqGetS.apply(Eq[0], k)
 
-    Eq << Eq[-1].this.lhs.apply(Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmaxDivDot_T.gpt, i)
+    Eq << Eq[-1].this.lhs.apply(Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T.gpt, i)
     # https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf
 
 

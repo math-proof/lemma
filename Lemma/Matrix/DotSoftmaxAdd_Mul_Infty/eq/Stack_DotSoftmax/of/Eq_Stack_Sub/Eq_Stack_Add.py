@@ -18,7 +18,7 @@ def apply(eq_relu, eq_min, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n, l, u, d_z = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -29,7 +29,7 @@ def prove(Eq):
     (Eq.beta, Eq.zeta), Eq.objective = apply(Equal(β, Stack[i:n](relu(i - l + 1))), Equal(ζ, Stack[i:n](Min(i + u, n))), Q, K, V)
 
     A = Symbol(Eq.objective.find(Mul[MatMul]))
-    Eq << Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.apply(Eq.beta, Eq.zeta, A, V)
+    Eq << Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.apply(Eq.beta, Eq.zeta, A, V)
 
     Eq << Eq[-1].subs(A.this.definition)
 

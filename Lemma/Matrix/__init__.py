@@ -19,3 +19,6 @@ from . import Grad_Softmax
 from . import MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd
 from . import XEqExpAdd_MulSub_Get1_InftyOdotExp
 from . import XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp
+from . import MulT_Rotary
+from . import DotSoftmaxAdd_Mul_Infty
+from . import MulSoftmaxDivMul_T_Sqrt

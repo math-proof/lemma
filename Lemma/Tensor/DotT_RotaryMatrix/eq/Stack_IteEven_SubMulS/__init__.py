@@ -13,7 +13,7 @@ def apply(eq_theta, eq_R, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Finset, Bool, Nat
+    from Lemma import Tensor, Finset, Bool, Nat, Matrix
     from Lemma.Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
@@ -34,7 +34,7 @@ def prove(Eq):
         Equal(R(i), rotary_matrix(d, b, i, j, k)),
         Q, K, V)
 
-    Eq << Eq[-1].lhs.this.apply(Tensor.DotSoftmaxDivDot_T.eq.Stack_Div_SumExp, i, j, k)
+    Eq << Eq[-1].lhs.this.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS, i, j, k)
 
     Eq << Eq[-1].this.find(Sum).apply(Finset.Sum.eq.SumRange, simplify=None)
 

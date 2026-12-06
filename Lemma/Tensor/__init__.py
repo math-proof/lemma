@@ -41,8 +41,6 @@ from . import DotMatProd
 from . import DotMulEye
 from . import DotRotaryMatrix
 from . import DotSoftmax
-from . import DotSoftmaxAdd_Mul_Infty
-from . import DotSoftmaxDivDot_T
 from . import DotStackS
 from . import DotT
 from . import DotT_RotaryMatrix

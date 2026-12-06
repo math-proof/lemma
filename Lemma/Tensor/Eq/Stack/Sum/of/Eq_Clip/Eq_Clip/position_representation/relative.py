@@ -20,7 +20,7 @@ def apply(eq_K_quote, eq_V_quote, Q, K, V, k):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n, l = Symbol(integer=True, positive=True)
     d_z = Symbol(integer=True, positive=True)
@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Tensor.EqSoftmax.of.Eq_Clip.Eq_Clip.bert.position_representation.relative.apply(Eq.K_quote, Eq.V_quote, Q, K, V)
 
-    Eq << Eq[-1].this.rhs.find(MatMul).apply(Tensor.DotSoftmaxDivDot_T.eq.Stack_Div_SumExp, j, k, simplify=1)
+    Eq << Eq[-1].this.rhs.find(MatMul).apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS, j, k, simplify=1)
 
     # reference:
     # Self-Attention with Relative Position Representations.pdf

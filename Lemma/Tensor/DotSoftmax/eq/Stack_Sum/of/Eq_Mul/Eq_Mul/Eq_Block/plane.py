@@ -15,7 +15,7 @@ def apply(eq_theta_r, eq_theta_c, eq_R, Q, K, V, r, c, t):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Finset, Nat
+    from Lemma import Tensor, Finset, Nat, Matrix
     from Lemma.Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Block.position_representation.plane import rotary_matrix
     # n denotes sequence length (seq_length)
     # b_r, b_c denotes 10000
@@ -44,7 +44,7 @@ def prove(Eq):
     Q, K, V = Symbol(shape=(n, d), real=True)
     Eq << apply(*rotary_matrix(d_r, d_c, b_r, b_c, λ_r, λ_c, θ_r, θ_c, R, i, j, k), Q, K, V, r, c, t)
 
-    Eq << Eq[-1].lhs.this.apply(Tensor.DotSoftmaxDivDot_T.eq.Stack_Div_SumExp, i, j, t)
+    Eq << Eq[-1].lhs.this.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS, i, j, t)
 
     i_quote, j_quote = Symbol(integer=True)
     Eq << Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Block.position_representation.plane.apply(*Eq[:3], i_quote, j_quote)

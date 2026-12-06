@@ -12,7 +12,7 @@ def apply(self, i):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n, d_z = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << ζ.this.definition
 
-    Eq << Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.of.Eq_Stack_Sub.Eq_Stack_Add.apply(*Eq[-2:], Q, K, V)
+    Eq << Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.of.Eq_Stack_Sub.Eq_Stack_Add.apply(*Eq[-2:], Q, K, V)
 
     Eq << Eq[1].this.rhs().expr.defun()
 
