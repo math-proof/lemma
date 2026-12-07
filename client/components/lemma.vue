@@ -25,7 +25,7 @@
             <option v-for="value of accessibilities" :value=value>{{value}}</option>
         </select>
 
-        <span v-clipboard class=blue :data-clipboard-text=leanSourceCode>{{ theorem ? 'theorem' : 'lemma' }}</span> <input class=orange :name="`lemma[${index}][name]`" :value=name :size="name.length + 1" @keydown=keydown_input :title=leanSourceCode />
+        <span v-clipboard class=blue :data-clipboard-text=leanSourceCode>lemma</span> <input class=orange :name="`lemma[${index}][name]`" :value=name :size="name.length + 1" @keydown=keydown_input :title=leanSourceCode />
         {{ instImplicit || strictImplicit || implicit || given || explicit? '': ':'}}
         <renderLean v-if=instImplicit :text="given || explicit || strictImplicit || implicit? instImplicit: instImplicit + ' :'" :index="[index, 'instImplicit']"></renderLean>
         <renderLean v-if=strictImplicit :text="given || explicit || implicit? strictImplicit: strictImplicit + ' :'" :index="[index, 'strictImplicit']"></renderLean>
@@ -83,7 +83,7 @@ import { form_post } from "../js/http.js";
 import { clipboard } from "../js/clipboard.js";
 import { renderMathInElement } from "../js/katex.js";
 import renderLean from "./renderLean.vue";
-import MarkdownParser from "../../server/parser/markdown.js";
+import MarkdownParser from "../parser/markdown.js";
 
 console.log('import lemma.vue');
 
@@ -128,10 +128,6 @@ const self = new Vue({
 
     module() {
       return this.$parent.module;
-    },
-
-    theorem() {
-      return Boolean(getParameterByName('theorem'));
     },
 
     sections() {
@@ -586,6 +582,13 @@ ${latex}
                     event.preventDefault();
                 }
                 break;
+            case 'w':
+            case 'W':
+                if (event.altKey && event.shiftKey) {
+                    event.preventDefault();
+                    this.openContainingFolder();
+                }
+                break;
             }
         },
 
@@ -601,9 +604,12 @@ ${latex}
                 }
                 event.preventDefault();
                 break;
+            case 'w':
             case 'W':
-                if (event.altKey)
+                if (event.altKey && event.shiftKey) {
+                    event.preventDefault();
                     this.openContainingFolder();
+                }
                 break;
             }
         },
@@ -726,9 +732,12 @@ ${latex}
                     event.preventDefault();
                 }
                 break;
+            case 'w':
             case 'W':
-                if (event.altKey)
+                if (event.altKey && event.shiftKey) {
+                    event.preventDefault();
                     this.openContainingFolder();
+                }
                 break;
             }
         },
@@ -776,7 +785,6 @@ const {
   comment_rows,
   comment_cols,
   module,
-  theorem,
   refresh,
   class_imply,
   class_comment,

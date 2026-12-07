@@ -1,7 +1,8 @@
-import Lemma.Int.EqToNat
-import Lemma.Nat.CoeMul.eq.MulCoeS
-import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
-import Lemma.Rat.EqToNatCeilDivSubMul.of.Lt
+module
+public import Lemma.Int.EqToNat
+public import Lemma.Nat.CoeMul.eq.MulCoeS
+public import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
+public import Lemma.Rat.EqToNatCeilDivSubMul.of.Lt
 open Int Nat Rat
 
 
@@ -35,4 +36,4 @@ private lemma Comm
 
 
 -- created on 2025-11-14
--- updated on 2026-12-04
+-- updated on 2026-12-07

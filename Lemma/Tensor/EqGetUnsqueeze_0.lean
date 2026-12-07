@@ -24,7 +24,7 @@ private lemma main
 -- given
   (X : Tensor α s) :
 -- imply
-  (X.unsqueeze 0)[0]'(by grind) = X := by
+  (X.unsqueeze 0)[0]'(by rw [Tensor.EqLengthUnsqueeze_0'1]; omega) = X := by
 -- proof
   simp [Unsqueeze.eq.TensorMap_FunGetData]
   cases X
@@ -73,4 +73,4 @@ private lemma nat
 
 
 -- created on 2025-07-11
--- updated on 2026-11-21
+-- updated on 2026-12-07

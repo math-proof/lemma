@@ -262,7 +262,7 @@ function run({ modules, limit, dryRun }) {
   const tag = full ? '' : '.' + keys.join('+');
   const prefix = 'Lemma/test' + tag;
   const logFile = prefix + '.log';
-  const sqlFile = 'server/sql/test' + tag + '.sql';
+  const sqlFile = 'scripts/sql/test' + tag + '.sql';
   if (dryRun) {
     const { disk, synthetic, lineCount } = scan(modules, included);
     console.log('log = ' + logFile);
@@ -358,7 +358,7 @@ function run({ modules, limit, dryRun }) {
       snapshot = select();
     }
     if (/Table 'axiom\.lemma' doesn't exist/.test(snapshot.text)) {
-      check(mysql(['-D', 'axiom'], fs.readFileSync('server/sql/create/lemma.sql')));
+      check(mysql(['-D', 'axiom'], fs.readFileSync('scripts/sql/create/lemma.sql')));
       console.log("Table 'lemma' created successfully.");
       snapshot = select();
     }

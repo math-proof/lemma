@@ -17,6 +17,7 @@ public import Notation.Data.Tensor.Permute
 public import Def.Data.Tensor.Item
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
+public import Def.Slice.FunFinS.Nat
 public import Lemma.Bool.HEq.of.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Theorem.Nat.LtAddS.is.Lt
@@ -88,6 +89,22 @@ def Tensor.getSlice
 /-- Infoview: reverse `getSlice` to Python/PyTorch slice syntax. -/
 @[app_unexpander Tensor.getSlice]
 meta def Tensor.getSlice.unexpand := Slice.getSliceUnexpand
+
+/-- Same slice as `Tensor.getSlice`, indexed by `Fin`. -/
+def NDArray.getSlice (X : NDArray α s) (slice : Slice) :
+    NDArray α (slice.length X.length :: s.tail) :=
+  ⟨fun k =>
+    have hsize : 0 < slice.length X.length * s.tail.prod :=
+      Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
+    have hwidth : 0 < s.tail.prod := Nat.pos_of_mul_pos_left hsize
+    let row : Fin (slice.length X.length) :=
+      ⟨k.val / s.tail.prod, (Nat.div_lt_iff_lt_mul hwidth).mpr k.isLt⟩
+    let off : Fin s.tail.prod := ⟨k.val % s.tail.prod, Nat.mod_lt _ hwidth⟩
+    (X.get (Slice.indices slice X.length row)).data off⟩
+
+/-- Infoview: reverse `getSlice` to Python/PyTorch slice syntax. -/
+@[app_unexpander NDArray.getSlice]
+meta def NDArray.getSlice.unexpand := Slice.getSliceUnexpand
 
 def Tensor.getSlices
   (X : Tensor α s)

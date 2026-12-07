@@ -370,8 +370,6 @@ const self = new Vue({
             if (pathname.match(/\/lean\//)) {
                 pathname = '/py/';
                 search = search.replace(/(?<=[.\/\\])(in|is)(?=[.\/\\])/g, m => m.capitalize());
-                // The py project has no lemma/theorem distinction: both routes are `?lemma=`.
-                search = search.replace(/^\?(lemma|theorem)=/, '?lemma=');
             }
 			return `${protocol}\/\/${host}${pathname}${search}${hash}`;
         },
@@ -470,13 +468,11 @@ where
         leanSourceCode(index) {
             var {module} = this;
             if (!module)
-                module = getParameterByName('module') || getParameterByName('lemma') || getParameterByName('theorem');
+                module = getParameterByName('module') || getParameterByName('lemma');
             var path = module.replace(/[.]/g, '/');
-            // Namespace only: Lemma/Theorem are repo folders, not part of the module name.
-            // `?lemma=` vs `?theorem=` matches the folder the file was resolved in.
-            if (/^(Lemma|Theorem)\//.test(path)) return `${path}.lean`;
-            var folder = getParameterByName('theorem') ? 'Theorem' : 'Lemma';
-            return `${folder}/${path}.lean`;
+            // Namespace only: Lemma is a repo folder, not part of the module name.
+            if (/^Lemma\//.test(path)) return `${path}.lean`;
+            return `Lemma/${path}.lean`;
         },
 
         lemmaName(index) {

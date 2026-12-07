@@ -1,8 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.List.EqLengthSlice_Mul
+public import Lemma.List.EqLengthSlice_Mul
 open Int Nat Rat List
-public section
 
 
 @[path]
@@ -17,8 +16,8 @@ private lemma main
   have := EqLengthSlice_Mul ⟨i, h⟩ m
   simp_all
 
-
-public theorem List.EqLengthSlice_Mul.of.Lt.comm
+@[path]
+private lemma Comm
   {i : ℕ}
 -- given
   (h : i < n)
@@ -31,4 +30,4 @@ public theorem List.EqLengthSlice_Mul.of.Lt.comm
 
 
 -- created on 2025-11-09
--- updated on 2026-11-29
+-- updated on 2026-12-07

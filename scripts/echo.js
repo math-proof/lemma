@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { echo2vueFromSource } from '../server/lean/index.js';
-import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.js';
+import { resolveLeanFile, promptLeanInput } from './lean/cliInput.js';
 import { fileExists } from '../server/lean/modulePath.js';
 import { replaceLemmaRow } from '../server/lean/replaceLemmaRow.js';
 

@@ -4,10 +4,10 @@ dist/
 test.*
 *.log
 *.sql
-# Schema DDL is source, not scratch: keep /server/sql versioned
-!/server/sql/**/*.sql
+# Schema DDL is source, not scratch: keep /scripts/sql versioned
+!/scripts/sql/**/*.sql
 # generated per-section test dumps stay local
-/server/sql/test*
+/scripts/sql/test*
 __pycache__
 *.echo.lean
 *.echo.lean.*.txt

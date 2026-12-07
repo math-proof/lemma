@@ -1,9 +1,9 @@
 /**
  * Lean `compile` → `render2vue` — JavaScript API.
  * Uses `compile()` / `LeanModule.render2vue` from `server/parser/lean.js`; `render2vue.js` re-exports helpers.
- * Falls back to regex stub (`parseLeanStub.js`) when JS parse fails.
+ * Falls back to regex stub (`scripts/lean/parseLeanStub.js`) when JS parse fails.
  *
- * See `server/lean/README.md`.
+ * See `scripts/lean/README.md`.
  */
 
 import { render2vueFromSource as render2vueFromCompiledTree } from './render2vue.js';

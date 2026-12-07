@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { getMysqlPool } from '../server/lean/fetchLemmaMysql.js';
 import { REPO_ROOT, isValidModuleName, moduleToLeanPath } from '../server/lean/modulePath.js';
-import { parseFingerprintPattern } from '../server/lean/fingerprintPattern.js';
+import { parseFingerprintPattern } from './lean/fingerprintPattern.js';
 import { searchFingerprintModules } from './search.js';
 
 const USAGE = 'Usage: node scripts/repair.js --json <json-fingerprint>';

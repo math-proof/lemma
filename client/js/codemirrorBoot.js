@@ -202,6 +202,23 @@ function openPageSearchPanel(view) {
   return openSearchPanel(view);
 }
 
+/** CM5 chord → the CM6 names `runHandlers` actually looks up. */
+function cm6ExtraKeyNames(key) {
+  const parts = key.split(/-(?!$)/);
+  const last = parts[parts.length - 1];
+  const names = new Set([key]);
+  if (last.length === 1 && /[A-Za-z]/.test(last)) {
+    const head = parts.slice(0, -1);
+    names.add([...head, last.toLowerCase()].join('-'));
+    names.add([...head, last.toUpperCase()].join('-'));
+  }
+  for (const name of [...names]) {
+    if (name.startsWith('Ctrl-'))
+      names.add('Mod-' + name.slice('Ctrl-'.length));
+  }
+  return names;
+}
+
 /** Same chords as @codemirror/search searchKeymap, but Mod-f is exclusive. */
 const pageSearchKeymap = [
   { key: "Mod-f", run: openPageSearchPanel, scope: "editor search-panel" },
@@ -303,10 +320,9 @@ export function createEditor(parent, options = {}) {
   const customBindings = [];
   if (options.extraKeys) {
     for (const [key, handler] of Object.entries(options.extraKeys)) {
-      let cm6Key = keyMap[key] || key;
-      const keys = new Set([cm6Key]);
-      if (cm6Key.startsWith('Ctrl-'))
-        keys.add('Mod-' + cm6Key.slice('Ctrl-'.length));
+      // CM6 matches character keys in both cases: Ctrl+S is "Ctrl-s", while
+      // Shift+Alt+W is "Shift-Alt-W" or "Shift-Alt-w" depending on event.key.
+      const keys = cm6ExtraKeyNames(keyMap[key] || key);
       for (const k of keys) {
         customBindings.push({
           key: k,

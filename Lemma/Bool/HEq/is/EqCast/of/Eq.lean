@@ -1,12 +1,13 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 /--
 attribute generated:
 - [path](?lemma=Bool.HEq.is.EqCast.of.Eq)
-- [comm](?lemma=Bool.HEq.is.EqCast.of.Eq)
-- [mp](?lemma=Bool.HEq.is.EqCast.of.Eq)
-- [mpr](?lemma=Bool.HEq.is.EqCast.of.Eq)
+- [comm](?lemma=Bool.EqCast.is.HEq.of.Eq)
+- [mp](?lemma=Bool.EqCast.of.HEq.Eq)
+- [mpr](?lemma=Bool.HEq.of.EqCast.Eq)
 -/
 @[path, comm, mp, mpr]
 private lemma main
@@ -18,7 +19,6 @@ private lemma main
   HEq a b ↔ cast h a = b := by
 -- proof
   aesop
-
 
 @[path, comm, mp, mpr]
 private lemma Congr
@@ -34,3 +34,4 @@ private lemma Congr
 
 
 -- created on 2025-07-16
+-- updated on 2026-12-07

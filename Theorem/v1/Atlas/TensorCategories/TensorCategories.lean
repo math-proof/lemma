@@ -26,7 +26,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.FittingAlgebraLoca
 public import Lemma.Category.Atlas.v1.TensorCategories.code.FittingLemmaInstance
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FittingLemmaLocalEnd
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
-public import Theorem.Category.Atlas.v1.TensorCategories.code.GradedVec
+public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Lemma.Category.Atlas.v1.TensorCategories.code.GrothendieckFusionRingInstance
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckModuleIrreducible
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing

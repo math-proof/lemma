@@ -1,6 +1,7 @@
 import Lemma.Tensor.Resize.as.OfVectorMapToVector.of.GtVal_0
 import Lemma.Tensor.SEqResizeS.of.SEq.Val.Eq
 import Lemma.Tensor.SEqResize_0.of.GtLength_0
+import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 open Bool List Tensor Vector
 
 
@@ -32,8 +33,15 @@ private lemma main
         erw [GetOfVector.eq.Get.fin]
         erw [GetMap.eq.UFnGet.fin]
         simp
-        erw [GetToVector.eq.Get.fin (i := ⟨t, by grind⟩)]
-        have ih := ih (by grind) (X.get ⟨t, by grind⟩)
+        have h_t : ↑t < X.length := by
+          have h_len : X.length = s.head?.getD 1 := by
+            rw [Length.eq.Get_0.of.GtLength_0 (by omega) X]
+            simpa using (HeadD.eq.Get_0.of.GtLength_0 (by omega) (1 : ℕ)).symm
+          have ht := t.isLt
+          simp at ht
+          rwa [h_len]
+        erw [GetToVector.eq.Get.fin (i := ⟨t, h_t⟩)]
+        have ih := ih (by grind) (X.get ⟨t, h_t⟩)
         simp at ih
         symm
         apply ih.symm.trans
@@ -50,3 +58,4 @@ private lemma main
 
 
 -- created on 2026-07-10
+-- updated on 2026-12-07

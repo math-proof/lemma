@@ -2,7 +2,7 @@
 
 module
 
-public import Theorem.Analysis.Complex.Wiman.LogMajorantRegularity
+public import Lemma.Complex.Wiman.LogMajorantRegularity
 public import Theorem.Real.Calculus.PowerGrowthBadSet
 public import Def.Analysis.Calculus.PowerGrowthBadSet
 

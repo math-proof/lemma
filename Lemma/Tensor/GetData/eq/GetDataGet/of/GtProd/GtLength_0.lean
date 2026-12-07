@@ -9,7 +9,7 @@ open Vector List Tensor Nat
 /--
 attribute generated:
 - [path](?lemma=Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0)
-- [fin](?lemma=Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0)
+- [fin](?lemma=Tensor.GetData.eq.GetDataGet.of.GtProd.GtLength_0.fin)
 -/
 @[path, fin]
 private lemma main
@@ -63,21 +63,22 @@ private lemma ndarray
   have h_i_div : i / s.tail.prod < s[0] := by
     rw [h_prod] at h_i
     apply LtDiv.of.Lt_Mul h_i
+  have h_pos : s.tail.prod > 0 := GtProdTail_0.of.GtProd_0 (by grind)
+  have h_mod := LtMod.of.Gt_0 h_pos i
   have h_i_lt_len : i / s.tail.prod < X.length := by
     rw [NDArray.length.eq_def]
     split
     · exact absurd h_s (Nat.not_lt_zero _)
     · exact h_i_div
-  have h_pos : s.tail.prod > 0 := GtProdTail_0.of.GtProd_0 (by grind)
-  have h_mod := LtMod.of.Gt_0 h_pos i
-  X.data ⟨i, by simpa using h_i⟩ = (X[i / s.tail.prod]).data ⟨i % s.tail.prod, by
-    simpa only [NDArray.length, List.length_cons, List.getElem_cons_zero] using h_mod⟩ := by
+  X.data ⟨i, by simpa using h_i⟩ = (X.get ⟨i / s.tail.prod, h_i_lt_len⟩).data
+    ⟨i % s.tail.prod, h_mod⟩ := by
 -- proof
-  apply congrArg (fun k => X.data ⟨k, by
-    have h_eq : i / s.tail.prod * s.tail.prod + i % s.tail.prod = i := EqAddMulDiv i s.tail.prod
-    rw [h_eq]
-    exact h_i⟩)
-  exact EqAddMulDiv i s.tail.prod
+  match s with
+  | [] => exact absurd h_s (Nat.not_lt_zero _)
+  | n :: t =>
+    apply congrArg X.data
+    apply Fin.ext
+    simpa using (EqAddMulDiv i t.prod).symm
 
 
 -- created on 2026-04-08

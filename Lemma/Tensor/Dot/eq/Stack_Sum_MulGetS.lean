@@ -3,6 +3,13 @@ import Instance.Data.Vector.Basic.Dot
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Dot.eq.Stack_Sum_MulGetS)
+- [fin](?lemma=Tensor.Dot.eq.Stack_Sum_MulGetS.fin)
+- [comm](?lemma=Tensor.Stack_Sum_MulGetS.eq.Dot)
+- [fin.comm](?lemma=Tensor.Stack_Sum_MulGetS.eq.Dot.fin)
+-/
 @[path, fin, comm, fin.comm]
 private lemma main
   [Mul α] [AddCommMonoid α]

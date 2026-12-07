@@ -1,6 +1,7 @@
 import Lemma.Tensor.Select.eq.OfVectorMapToVector.of.GtLength
 import Lemma.Vector.Get.of.Eq.Lt
 import Lemma.Tensor.DataGet.as.GetSplitAtData.of.GtLength_0
+import Lemma.Tensor.DataCast.as.Data.of.Eq
 import Lemma.Tensor.Select_0.as.Get.of.GtGet_0.GtLength_0
 import Lemma.List.ProdTake_1.eq.HeadD_1
 import Lemma.Tensor.LengthGet.eq.Get_0.of.GtGet_0.GtLength_1
@@ -17,7 +18,10 @@ private lemma main
   (h_j : j < n)
   (X : Tensor α (n :: s)) :
 -- imply
-  (X.select ⟨1, by grind⟩ ⟨i, by grind⟩).get ⟨j, by grind⟩ ≃ (X.get ⟨j, by simpa [Length.eq.Get_0.of.GtLength_0]⟩).get ⟨i, by rwa [LengthGet.eq.Get_0.of.GtGet_0.GtLength_1 (by grind) (by grind)]⟩ := by
+  (X.select ⟨1, by grind⟩ ⟨i, by grind⟩).get ⟨j, by
+    rw [LengthSelect.eq.Get_0.of.GtGet.GtLength.Gt_0 (by omega) (by simp; omega) (by simpa using h_i)]
+    simpa using h_j
+  ⟩ ≃ (X.get ⟨j, by simpa [Length.eq.Get_0.of.GtLength_0]⟩).get ⟨i, by rwa [LengthGet.eq.Get_0.of.GtGet_0.GtLength_1 (by grind) (by grind)]⟩ := by
 -- proof
   unfold Tensor.get toVector
   simp only [GetElem.getElem]
@@ -63,4 +67,4 @@ private lemma main
 
 
 -- created on 2025-11-01
--- updated on 2026-08-27
+-- updated on 2026-12-07

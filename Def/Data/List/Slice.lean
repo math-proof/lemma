@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.LtSub_1.of.Le.Gt_0
+public import Lemma.Nat.LtSub_1.of.Le.Gt_0
 public import Structure.Data.List.Slice
 
 @[expose] public section

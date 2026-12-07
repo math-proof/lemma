@@ -10,7 +10,7 @@
 
 <script setup>
 import Vue from "../js/vue.js"
-import MarkdownParser from "../../server/parser/markdown.js"
+import MarkdownParser from "../parser/markdown.js"
 const {components} = MarkdownParser;
 import buttonExpand from "./buttonExpand.vue"
 // console.log('import MarkdownH.vue');

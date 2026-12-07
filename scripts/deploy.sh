@@ -9,7 +9,7 @@
 #   bash scripts/deploy.sh -n
 #
 # Steps: build dist/vue (pages.js and codemirror.js), rsync via scripts/rsync.sh,
-# npm ci --omit=dev when the lockfile changed, apply server/sql/create/*.sql
+# npm ci --omit=dev when the lockfile changed, apply scripts/sql/create/*.sql
 # (CREATE TABLE when missing, ALTER TABLE when the live columns differ),
 # then load local rows without replacing that schema. Point lemma-node at
 # ~/github/lean and restart it.
@@ -104,15 +104,15 @@ fi
 EOF
 fi
 
-# Schema from server/sql/create/*.sql, then row data from the local axiom database.
+# Schema from scripts/sql/create/*.sql, then row data from the local axiom database.
 # A missing remote table is created by executing that file. An existing table
 # keeps its rows and is altered until its columns match the file. The data
-# load does not emit CREATE TABLE, so a column that exists only in server/sql/create
+# load does not emit CREATE TABLE, so a column that exists only in scripts/sql/create
 # (local mathlib has no `explicit`) is not dropped.
 shopt -s nullglob
-SQL_FILES=(server/sql/create/*.sql)
+SQL_FILES=(scripts/sql/create/*.sql)
 shopt -u nullglob
-if [ ${#SQL_FILES[@]} -eq 0 ]; then echo "ERROR: server/sql/create/*.sql is empty" >&2; exit 1; fi
+if [ ${#SQL_FILES[@]} -eq 0 ]; then echo "ERROR: scripts/sql/create/*.sql is empty" >&2; exit 1; fi
 
 parse_create_cols() {
   awk '
@@ -134,8 +134,8 @@ for f in "${SQL_FILES[@]}"; do
   echo "$t $(parse_create_cols "$f" | paste -sd' ' -)" >> "$expected_cols"
 done
 
-echo "mysql schema from server/sql/create"
-tar -C server/sql/create -cf - . | ssh_remote "rm -rf /tmp/lemma-sql && mkdir -p /tmp/lemma-sql && tar -xf - -C /tmp/lemma-sql"
+echo "mysql schema from scripts/sql/create"
+tar -C scripts/sql/create -cf - . | ssh_remote "rm -rf /tmp/lemma-sql && mkdir -p /tmp/lemma-sql && tar -xf - -C /tmp/lemma-sql"
 pw=$(printf '%s' "$R_PWD" | sed 's/[\\"]/\\&/g')
 ssh_remote bash -s -- "$DRY" <<EOF
 set -euo pipefail
@@ -210,7 +210,7 @@ if [ "\$DRY" -eq 0 ]; then
     got=\$(q -e "SELECT COLUMN_NAME FROM information_schema.COLUMNS WHERE TABLE_SCHEMA='axiom' AND TABLE_NAME='\$table' ORDER BY ORDINAL_POSITION" | paste -sd' ' -)
     if [ "\$got" != "\$cols" ]; then
       echo "ERROR: \$table columns differ after CREATE/ALTER" >&2
-      echo "  server/sql/create: \$cols" >&2
+      echo "  scripts/sql/create: \$cols" >&2
       echo "  remote:     \$got" >&2
       exit 1
     fi
@@ -249,7 +249,7 @@ if [ "$DRY" -eq 0 ]; then
     for c in "${local_cols[@]}"; do
       case " $cols " in
         *" $c "*) ;;
-        *) echo "ERROR: local axiom.$table.$c is not in server/sql/create/$table.sql" >&2; exit 1 ;;
+        *) echo "ERROR: local axiom.$table.$c is not in scripts/sql/create/$table.sql" >&2; exit 1 ;;
       esac
     done
     ssh_remote bash -s <<EOF

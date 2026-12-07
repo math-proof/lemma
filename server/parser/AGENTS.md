@@ -9,10 +9,8 @@
 | `lean.js` | Entry point: `tokenize`, `LeanParser` (caret-driven `build`), `compile`, `parseTheoremFile`, and the import/export of every family module. |
 | `lean/base.js` | `Lean` AST base: `Lean.classes` registry, source-line stamps (`line`, `height`, `lineSpan`), `toJSON`, `strFormat` / `strArgs` reprinting. |
 | `lean/*.js` | One family per file (`arithmetic`, `bigops`, `tactic`, `module`, …). Each registers the classes it defines. |
-| `node.js` | `Node` / `IndentedNode` / `AbstractParser` shared mechanics. |
-| `markdown.js`, `xml.js` | Non-Lean formats; same node style, different entry points. |
+| `node.js` | `Node` / `IndentedNode` / `AbstractParser` shared mechanics. The markdown parser in [client/parser](../../client/parser/markdown.js) imports it too. |
 | `lean/json2regex.js` | `toJSON` tree → hole-regex stored in `scripts/json/regression/*.json`. |
-| `*.test.js` | Local-only tests (gitignored by root `.gitignore`); not shipped. |
 
 ## Parser model
 
@@ -32,7 +30,7 @@
 
 ## Tests
 
-- Run one file directly: `node server/parser/lean/vecCons.latex.test.js`; run the suite with `node --test server/parser/`.
+- Run one file directly: `node scripts/parser/lean/vecCons.latex.test.js`; run the suite with `node --test scripts/parser/`. The tests live under `scripts/`.
 - A fix needs a `*.test.js` asserting the parsed shape and/or LaTeX, plus a reprint check (`String(compile(src))`) when printing changed.
 - Ad-hoc probes and dump scripts go in the gitignored `tmp/` folder (root rule), never in `server/parser/`.
 

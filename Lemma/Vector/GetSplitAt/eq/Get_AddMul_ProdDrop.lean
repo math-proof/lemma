@@ -9,8 +9,8 @@ open Vector List Bool
 /--
 attribute generated:
 - [path](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
-- [fin](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
-- [val](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop)
+- [fin](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.fin)
+- [val](?lemma=Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.val)
 -/
 @[path, fin, val]
 private lemma main
@@ -46,6 +46,28 @@ private lemma main
   ·
     simp
 
+@[path, Fun, val]
+private lemma Fun
+  {s : List ℕ}
+  {d : ℕ}
+-- given
+  (v : Fin s.prod → α)
+  (i : Fin (s.take d).prod)
+  (j : Fin (s.drop d).prod) :
+-- imply
+  have : i * (s.drop d).prod + j < s.prod := by
+    rw [Prod.eq.MulProdS s d]
+    apply Nat.AddMul.lt.Mul i j
+  (v.splitAt d)[i][j] = v[i * (s.drop d).prod + j] := by
+-- proof
+  intro h_lt
+  change v.splitAt d i j = v ⟨i * (s.drop d).prod + j, h_lt⟩
+  unfold Function.splitAt
+  apply congrArg v
+  apply Fin.ext
+  simp
+  ring
+
 
 -- created on 2025-07-08
--- updated on 2026-11-20
+-- updated on 2026-12-07

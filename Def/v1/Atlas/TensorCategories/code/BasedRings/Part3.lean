@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.TensorCategories.code.GrothendieckRingCategorical.Part4
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCategorical
-public import Theorem.Category.Atlas.v1.TensorCategories.code.GradedVec
+public import Lemma.Category.Atlas.v1.TensorCategories.code.GradedVec
 public import Theorem.Category.Atlas.v1.TensorCategories.code.TannakaReconstruction
 public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 public import Structure.v1.Atlas.TensorCategories.code.TannakaReconstruction

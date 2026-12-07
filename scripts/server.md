@@ -1,0 +1,30 @@
+# Node server (`server/app.js`)
+
+## Run
+
+```bash
+npm install
+npm start
+```
+
+Open:
+
+`http://127.0.0.1/lean/?lemma=Tensor.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
+
+Static assets: `/lean/static/...` (served from `./static`).
+
+### What runs in Node
+
+- Resolves `module` → `Lemma/<path>.lean`.
+- Builds the `render` Vue payload via **`server/lean/index.js`** (JS `compile()` + `render2vue.js`; falls back to regex stub when parse fails).
+- Renders **`server/views/lemma.ejs`**.
+
+See **`scripts/lean/README.md`** for details.
+
+---
+
+## Environment
+
+| Variable | Default | Meaning        |
+|----------|---------|----------------|
+| `PORT`   | `80`    | Listen port    |

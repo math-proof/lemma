@@ -1,6 +1,6 @@
 module
 public import Lemma.Bool.Eq.of.HEq
-public import Theorem.Bool.HEq.is.EqCast.of.Eq
+public import Lemma.Bool.HEq.is.EqCast.of.Eq
 open Bool
 
 

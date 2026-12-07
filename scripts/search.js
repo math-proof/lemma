@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getMysqlPool } from '../server/lean/fetchLemmaMysql.js';
 import { searchLeanExact } from '../server/leanInvertedIndex.js';
-import { compileFingerprintPattern, parseFingerprintPattern, patternHeads } from '../server/lean/fingerprintPattern.js';
+import { compileFingerprintPattern, parseFingerprintPattern, patternHeads } from './lean/fingerprintPattern.js';
 import { matchesSubtree } from '../server/leanSubtreeMatch.js';
 
 const USAGE = "Usage: node scripts/search.js '<Lean expression>'\n" +

@@ -61,7 +61,7 @@ private lemma une
   (B : Tensor α [l, n])
   (j : Fin n) :
 -- imply
-  (A ⬝ᵥ B)[j]'(by simp [matmul_shape]; grind) = ∑ k : Fin l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
+  (A ⬝ᵥ B)[j]'(by simp [matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[k] * id (α := Tensor α []) B[k][j] := by
 -- proof
   have h := Dot.eq.GetDotUnsqueeze_0 A B
   simp [GetElem.getElem]
@@ -82,7 +82,7 @@ private lemma mv
   (B : Tensor α [l])
   (i : Fin m) :
 -- imply
-  (A ⬝ᵥ B)[i]'(by grind [matmul_shape]) = ∑ k : Fin l, id (α := Tensor α []) A[i][k] * id (α := Tensor α []) B[k] := by
+  (A ⬝ᵥ B)[i]'(by simp [matmul_shape, Tensor.length]) = ∑ k : Fin l, id (α := Tensor α []) A[i][k] * id (α := Tensor α []) B[k] := by
 -- proof
   simp [GetElem.getElem]
   have h := GetDot.eq.DotGet.une.fin A B i
@@ -110,4 +110,4 @@ private lemma mv
 
 
 -- created on 2026-07-31
--- updated on 2026-10-26
+-- updated on 2026-12-07

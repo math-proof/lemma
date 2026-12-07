@@ -28,7 +28,7 @@ theorem wimanMajorant_bound_off_exceptionalSet
 -- proof
   obtain ⟨xE, hEfinite, hEbound⟩ :=
     exists_finite_wimanExceptionalSet (f := f) hf htrans
-  obtain ⟨xP, hpos, _, _, _, _⟩ := eventually_wimanGrowth_regular (f := f) hf htrans
+  obtain ⟨xP, hpos, _, _, _, _⟩ := Complex.Wiman.LogMajorantRegularity (f := f) hf htrans
   let x₀ : ℝ := max xE xP
   have hxE : xE ≤ x₀ := le_max_left _ _
   have hxP : xP ≤ x₀ := le_max_right _ _

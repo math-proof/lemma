@@ -32,7 +32,7 @@ private lemma main
         erw [GetOfVector.eq.Get.fin]
         erw [Vector.GetMap₂.eq.BFnGetS.fin]
         simp
-        have ih := ih (X.get ⟨j, by grind⟩) (Y.get ⟨j, by grind⟩)
+        have ih := ih (X.get ⟨j, by simpa [Tensor.length] using j.isLt⟩) (Y.get ⟨j, by simpa [Tensor.length] using j.isLt⟩)
         symm
         apply ih.symm.trans
         apply SEqMatmulS.of.SEq.SEq (by simp) <;>
@@ -47,3 +47,4 @@ private lemma main
 
 
 -- created on 2026-07-10
+-- updated on 2026-12-07

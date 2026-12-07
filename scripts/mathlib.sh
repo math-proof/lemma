@@ -25,10 +25,10 @@ fi
 
 MYSQL_PORT=${MYSQL_PORT:-3306}
 
-mysql --local-infile=1 -p$MYSQL_PWD -P$MYSQL_PORT -D axiom < server/sql/insert/mathlib.sql 2>&1 | tee test.log
+mysql --local-infile=1 -p$MYSQL_PWD -P$MYSQL_PORT -D axiom < scripts/sql/insert/mathlib.sql 2>&1 | tee test.log
 grep -P "ERROR \d+ \(\w+\) at line \d+: Table 'axiom.mathlib' doesn't exist" test.log
 if [ $? -eq 0 ]; then
-  mysql -p$MYSQL_PWD -P$MYSQL_PORT -D axiom < server/sql/create/mathlib.sql
+  mysql -p$MYSQL_PWD -P$MYSQL_PORT -D axiom < scripts/sql/create/mathlib.sql
   # Check if the mysql command was successful
   if [ $? -eq 0 ]; then
     echo "Table 'mathlib' created successfully."

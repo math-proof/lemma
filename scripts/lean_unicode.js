@@ -66,7 +66,7 @@ async function main() {
   try {
     const [tables] = await connection.query("SHOW TABLES LIKE 'unicode'");
     if (tables.length === 0) {
-      const createSql = fs.readFileSync(path.join(ROOT, 'server/sql/create/unicode.sql'), 'utf8');
+      const createSql = fs.readFileSync(path.join(ROOT, 'scripts/sql/create/unicode.sql'), 'utf8');
       await connection.query(createSql);
     }
 
@@ -93,7 +93,7 @@ async function main() {
     );
     console.log(`${nameNull.affectedRows} rows were updated`);
 
-    const selectSql = fs.readFileSync(path.join(ROOT, 'server/sql/select/unicode.sql'), 'utf8');
+    const selectSql = fs.readFileSync(path.join(ROOT, 'scripts/sql/select/unicode.sql'), 'utf8');
     const [duplicates] = await connection.query(selectSql);
     for (const row of duplicates) console.log(row, 'is duplicate');
     if (duplicates.length === 0) console.log('no duplicate latex is found');

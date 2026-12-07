@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.TensorCategories.code.GradedVec.Part6
 open CategoryTheory CG
 
 
@@ -8,11 +8,9 @@ open CategoryTheory CG
 [GroupCocycle3.ext](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
-lemma GroupCocycle3.ext
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommMonoid A]
+private lemma main
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommMonoid A]
   {ω₁ ω₂ : GroupCocycle3 G A}
 -- given
   (h : ω₁.toFun = ω₂.toFun) :
@@ -25,12 +23,9 @@ lemma GroupCocycle3.ext
 [NormalizedGroupCocycle3.normalized_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
-lemma NormalizedGroupCocycle3.normalized_right
-  {G : Type u}
-  [Group G]
-  {A : Type v}
-  [CommGroup A]
-  {ω : NormalizedGroupCocycle3 G A}
+private lemma normalized_right
+  {G : Type u} [Group G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
 -- given
   (g h : G) :
@@ -42,19 +37,16 @@ lemma NormalizedGroupCocycle3.normalized_right
   rw [ω.normalized (g * h) 1, ω.normalized h 1] at hc
   simp only [one_mul, mul_one] at hc
   have : ω.toFun g h 1 * ω.toFun g h 1 = ω.toFun g h 1 * 1 := by
-    rw [mul_one]; exact hc.symm
+    simpa [mul_one] using hc.symm
   exact mul_left_cancel this
 
 /--
 [NormalizedGroupCocycle3.normalized_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
-lemma NormalizedGroupCocycle3.normalized_left
-  {G : Type u}
-  [Group G]
-  {A : Type v}
-  [CommGroup A]
-  {ω : NormalizedGroupCocycle3 G A}
+private lemma normalized_left
+  {G : Type u} [Group G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
 -- given
   (g h : G) :
@@ -66,19 +58,16 @@ lemma NormalizedGroupCocycle3.normalized_left
   rw [ω.normalized 1 (g * h), ω.normalized 1 g] at hc
   simp only [one_mul, mul_one] at hc
   have : ω.toFun 1 g h * ω.toFun 1 g h = ω.toFun 1 g h * 1 := by
-    rw [mul_one]; exact hc.symm
+    simpa [mul_one] using hc.symm
   exact mul_left_cancel this
 
 /--
 [NormalizedGroupCocycle3.cocycle_inv_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
-lemma NormalizedGroupCocycle3.cocycle_inv_cancel
-  {G : Type u}
-  [Group G]
-  {A : Type v}
-  [CommGroup A]
-  {ω : NormalizedGroupCocycle3 G A}
+private lemma cocycle_inv_cancel
+  {G : Type u} [Group G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {g : G} :
 -- imply
@@ -86,7 +75,7 @@ lemma NormalizedGroupCocycle3.cocycle_inv_cancel
 -- proof
   have hc := ω.cocycle_cond g g⁻¹ g g⁻¹
   simp only [mul_inv_cancel, inv_mul_cancel] at hc
-  rw [ω.normalized_left g g⁻¹, ω.normalized_right g g⁻¹, ω.normalized g g⁻¹] at hc
+  rw [normalized_left (ω := ω) g g⁻¹, normalized_right (ω := ω) g g⁻¹, ω.normalized g g⁻¹] at hc
   simp only [mul_one] at hc
   exact hc.symm
 
@@ -95,10 +84,8 @@ lemma NormalizedGroupCocycle3.cocycle_inv_cancel
 -/
 @[path]
 private lemma ext_eq_2
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X Y : CG G A ω}
   {f f' : CG.Hom X Y}
@@ -114,10 +101,8 @@ private lemma ext_eq_2
 -/
 @[path]
 private lemma comp_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X Y Z : CG G A ω}
   {f : X ⟶ Y}
@@ -132,80 +117,71 @@ private lemma comp_val_eq
 -/
 @[path]
 private lemma id_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X : CG G A ω} :
 -- imply
   (𝟙 X : X ⟶ X).val = 1 := by
 -- proof
-  apply CG.id_val X
+  exact X.id_val
 
 /--
 [twistedAssociator'_hom_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
 private lemma twistedAssociator'_hom_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X Y Z : CG G A ω} :
 -- imply
   (twistedAssociator' X Y Z).hom.val = ω.toFun X.val Y.val Z.val := by
 -- proof
-  apply CG.twistedAssociator'_hom_val X Y Z
+  rfl
 
 /--
 [twistedAssociator'_inv_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
 private lemma twistedAssociator'_inv_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X Y Z : CG G A ω} :
 -- imply
   (twistedAssociator' X Y Z).inv.val = (ω.toFun X.val Y.val Z.val)⁻¹ := by
 -- proof
-  apply CG.twistedAssociator'_inv_val X Y Z
+  rfl
 
 /--
 [leftUnitor'_hom_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
 private lemma leftUnitor'_hom_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X : CG G A ω} :
 -- imply
   (leftUnitor' X).hom.val = 1 := by
 -- proof
-  apply CG.leftUnitor'_hom_val X
+  rfl
 
 /--
 [rightUnitor'_hom_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/GradedVec.lean)
 -/
 @[path]
 private lemma rightUnitor'_hom_val_eq
-  {G : Type u}
-  [Monoid G]
-  {A : Type v}
-  [CommGroup A]
+  {G : Type u} [Monoid G]
+  {A : Type v} [CommGroup A]
   {ω : NormalizedGroupCocycle3 G A}
   {X : CG G A ω} :
 -- imply
   (rightUnitor' X).hom.val = 1 := by
 -- proof
-  apply CG.rightUnitor'_hom_val X
+  rfl
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-07

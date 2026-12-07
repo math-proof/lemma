@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { resolveLeanFile, promptLeanInput } from '../server/lean/cliInput.js';
+import { resolveLeanFile, promptLeanInput } from './lean/cliInput.js';
 import { REPO_ROOT, fileExists } from '../server/lean/modulePath.js';
 import { applyLintFixes, lintLeanFile } from './lint/index.js';
 

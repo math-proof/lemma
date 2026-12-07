@@ -200,8 +200,7 @@ const self = new Vue({
     },
 
     moduleParam() {
-      const raw = typeof getParameterByName === 'function' ? getParameterByName('module') : null;
-      return raw ? String(raw) : '';
+      return addressQueryValue();
     },
 
     breadcrumbParts() {
@@ -501,10 +500,10 @@ const {
   onExplorerKeydown,
 } = self.globals;
 
-/** Route parameter addressing this page: `lemma` / `theorem` (proof pages) or `module`. */
+/** Route parameter addressing this page: `lemma` or `module`. */
 function moduleQueryKey() {
   const u = new URL(location.href);
-  for (const key of ['lemma', 'theorem', 'module']) {
+  for (const key of ['lemma', 'module']) {
     const v = u.searchParams.get(key);
     if (v != null && v.trim() !== '') return key;
   }
@@ -516,7 +515,7 @@ function appendModuleSegment(segment, asFolder) {
   const u = new URL(location.href);
   const key = moduleQueryKey();
   if (key !== 'module') {
-    // `?lemma=` / `?theorem=` values are dotted names without the decl-folder prefix.
+    // `?lemma=` values are dotted names without the decl-folder prefix.
     const base = (u.searchParams.get(key) || '').replace(/\//g, '.').replace(/\.+$/, '');
     u.searchParams.set(key, base ? `${base}.${segment}` : segment);
     return `${u.origin}${u.pathname}${u.search}${location.hash}`;
@@ -560,12 +559,19 @@ function isEventFromFolderSearchInput(event) {
  * Same contract as `request/delete/lemma`:
  * `package` = dotted path from `?lemma=` (strip trailing `.`), `lemma` = basename without `.lean`.
  */
-/** Parent dotted module (strip a trailing `.` from `?lemma=`). */
-function packageFromModuleQuery() {
+/** `?lemma=` / `?module=` value for this folder page. */
+function addressQueryValue() {
   const u = new URL(location.href);
-  let pkg = (u.searchParams.get('module') || '').replace(/\//g, '.').trim();
-  if (!pkg) return '';
-  return pkg.replace(/\.+$/, '');
+  for (const key of ['lemma', 'module']) {
+    const v = u.searchParams.get(key);
+    if (v != null && String(v).trim() !== '') return String(v).trim();
+  }
+  return '';
+}
+
+/** Parent dotted module (strip a trailing `.` from `?lemma=` / `?module=`). */
+function packageFromModuleQuery() {
+  return addressQueryValue().replace(/\//g, '.').replace(/\.+$/, '');
 }
 
 /** For delete-lemma POST: parent package + leaf name (handles recursive-search rows). */

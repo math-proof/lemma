@@ -17,8 +17,8 @@ private lemma main
   (i : Fin b) :
 -- imply
   have : i < Xᵀ.length := by
-    rw [LengthT.eq.Length.of.GtLength_2]
-    repeat grind
+    rw [LengthT.eq.Length.of.GtLength_2 (by simp)]
+    simp [Tensor.length]
   Xᵀ[i] ≃ X[i]ᵀ := by
 -- proof
   simp [GetElem.getElem]
@@ -178,4 +178,4 @@ private lemma main
 
 
 -- created on 2026-07-03
--- updated on 2026-10-26
+-- updated on 2026-12-07

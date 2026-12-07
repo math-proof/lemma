@@ -883,11 +883,11 @@ function redirectToModule(res, userSegment, module) {
   res.redirect(302, `/${seg}/?${query}${frag}`);
 }
 
-/** `Lemma.X` → `{param:'lemma', value:'X'}`, `Theorem.X` → `{param:'theorem', value:'X'}`. */
+/** `Lemma.X` / `Theorem.X` → `{param:'lemma', value:'X'}`. Both folders share `?lemma=`. */
 function canonicalDeclParam(module) {
   const match = /^(Lemma|Theorem)\.(.+)$/.exec(module);
   if (!match) return null;
-  return { param: match[1] === 'Lemma' ? 'lemma' : 'theorem', value: match[2] };
+  return { param: 'lemma', value: match[2] };
 }
 
 /** An existing capitalised repo directory (`Lemma`, `Def`, …). */
@@ -914,8 +914,8 @@ function declFolderOfAbs(abs) {
   return DECL_LIBRARY_FOLDERS.includes(folder) ? folder : null;
 }
 
-function declQueryParam(folder) {
-  return folder === 'Theorem' ? 'theorem' : 'lemma';
+function declQueryParam(_folder) {
+  return 'lemma';
 }
 
 app.use('/:userSegment/md', ensureProjectUser, (req, res, next) => {
@@ -1176,12 +1176,13 @@ async function renderNewTheoremPage(res, module, userSegment) {
 async function handleLeanGet(req, res) {
   const userSeg = req.params.userSegment || PROJECT_USER;
 
-  /** `?theorem=<path | module>` — render any repo `.lean` file, not only `Lemma/`. */
+  /** `?theorem=` is retired. Resolve the file, then send it to `?lemma=<namespace>`. */
   if (req.query.theorem != null && String(req.query.theorem).trim() !== '') {
     try {
       const raw = String(req.query.theorem).trim();
       const abs = await resolveTheoremPath(raw);
-      if (!abs) {
+      const canonical = abs && theoremCanonicalModule(abs);
+      if (!canonical) {
         res.status(404).type('html').send(
           `<!DOCTYPE html><meta charset="utf-8"><title>Not found</title>
           <p>Not a readable <code>.lean</code> file inside the repository:
@@ -1189,21 +1190,7 @@ async function handleLeanGet(req, res) {
         );
         return;
       }
-      // Canonicalise to the Lean namespace and the folder the file actually lives in
-      // (`…/Theorem/Rat/…/Ne_0.lean` → `?theorem=Rat.…Ne_0`; a Lemma file → `?lemma=`).
-      const canonical = theoremCanonicalModule(abs);
-      const folder = declFolderOfAbs(abs);
-      if (canonical) {
-        const param = declQueryParam(folder || 'Theorem');
-        const rawMod = raw.replace(/[\\/]+$/, '').endsWith('.lean')
-          ? ''
-          : stripDeclFolderPrefix(String(raw).trim().replace(/\//g, '.'));
-        if (rawMod !== canonical || param !== 'theorem') {
-          res.redirect(302, `/${userSeg}/?${param}=${encodeURIComponent(canonical)}`);
-          return;
-        }
-      }
-      await renderTheoremPage(res, abs, userSeg);
+      res.redirect(302, `/${userSeg}/?lemma=${encodeURIComponent(canonical)}`);
     } catch (err) {
       console.error('[theorem]', err);
       res.status(500).type('html').send(
@@ -1240,7 +1227,7 @@ async function handleLeanGet(req, res) {
           );
           return;
         }
-        res.redirect(302, `/${userSeg}/?${declQueryParam(folder)}=${encodeURIComponent(module)}`);
+        res.redirect(302, `/${userSeg}/?lemma=${encodeURIComponent(module)}`);
         return;
       }
       const module = lemmaParamToModule(raw);
@@ -1251,12 +1238,11 @@ async function handleLeanGet(req, res) {
         );
         return;
       }
-      const abs = moduleToRepoLeanPath(module);
-      const folder = abs && declFolderOfAbs(abs);
-      const param = folder === 'Theorem' ? 'theorem' : 'lemma';
       const rawMod = String(raw).trim().replace(/\//g, '.');
-      if (param === 'theorem' || rawMod !== module) {
-        res.redirect(302, `/${userSeg}/?${param}=${encodeURIComponent(module)}`);
+      // `Theorem.Rat.Foo` → `?lemma=Rat.Foo`. A trailing dot is a folder page (`Nat.`)
+      // and is compared as written, so it is not rewritten into a file address.
+      if (rawMod !== module) {
+        res.redirect(302, `/${userSeg}/?lemma=${encodeURIComponent(module)}`);
         return;
       }
       await renderLemmaPage(res, module, userSeg);
@@ -1371,7 +1357,7 @@ async function handleLeanGet(req, res) {
   if (hashInQuery !== -1) {
     module = module.slice(0, hashInQuery);
   }
-  /** `?lemma=Lemma.…` → `?lemma=…`, `?lemma=Theorem.…` → `?theorem=…`. */
+  /** `?module=Lemma.…` / `?module=Theorem.…` → `?lemma=…`. */
   const canonical = canonicalDeclParam(module);
   if (canonical) {
     res.redirect(302, `/${userSeg}/?${canonical.param}=${encodeURIComponent(canonical.value)}`);

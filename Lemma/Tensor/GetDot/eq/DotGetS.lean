@@ -40,24 +40,24 @@ private lemma factor_a
   (i : Fin m)
   (j : Fin n) :
 -- imply
-  (((cast (congrArg (Tensor α) (by simp)) ((A.unsqueeze 1).repeat ⟨1, by grind⟩ n) : Tensor α [m, n, k]).get ⟨i, by grind⟩).get ⟨j, by grind⟩) =
+  (((cast (congrArg (Tensor α) (by simp)) ((A.unsqueeze 1).repeat ⟨1, by grind⟩ n) : Tensor α [m, n, k]).get ⟨i, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) =
     A.get ⟨i, i.isLt⟩ := by
 -- proof
   apply Eq.of.SEq
-  apply (SEqGetS.of.SEq.GtLength (by grind)
+  apply (SEqGetS.of.SEq.GtLength (by simp [Tensor.length])
     (GetCast.as.Get.of.Eq.GtLength_0.right.fin
       (s' := [m, n, k]) (by grind) (by simp)
       ((A.unsqueeze 1).repeat ⟨1, by grind⟩ n)
-      ⟨i, by grind⟩)).trans
-  apply (SEqGetS.of.SEq.GtLength (by grind)
+      ⟨i, by simp⟩)).trans
+  apply (SEqGetS.of.SEq.GtLength (by simp [Tensor.length])
     (GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0.fin
       (by grind) (by grind)
       (A.unsqueeze 1) n)).trans
   apply (GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.fin
     (s := [1, k]) (by simp) (by grind)
-    ((A.unsqueeze 1).get ⟨i, by grind⟩)).trans
+    ((A.unsqueeze 1).get ⟨i, by simp [Tensor.length]⟩)).trans
   simp [EqMod_1'0]
-  apply (SEqGetS.of.SEq.GtLength (i := 0) (by grind)
+  apply (SEqGetS.of.SEq.GtLength (i := 0) (by simp [Tensor.length])
     (GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.GtLength_0
       (s := [m, k]) (by simp) i.isLt A 0)).trans
   apply SEq.of.Eq
@@ -71,15 +71,15 @@ private lemma factor_b
   (i : Fin m)
   (j : Fin n) :
 -- imply
-  (((cast (congrArg (Tensor α) (by simp)) ((Bᵀ.unsqueeze 0).repeat ⟨0, by simp⟩ m) : Tensor α [m, n, k]).get ⟨i, by grind⟩).get ⟨j, by grind⟩) =
+  (((cast (congrArg (Tensor α) (by simp)) ((Bᵀ.unsqueeze 0).repeat ⟨0, by simp⟩ m) : Tensor α [m, n, k]).get ⟨i, by simp [Tensor.length]⟩).get ⟨j, by simp [Tensor.length]⟩) =
     Bᵀ.get ⟨j, j.isLt⟩ := by
 -- proof
   apply Eq.of.SEq
-  apply SEqGetS.of.SEq.GtLength (by grind)
+  apply SEqGetS.of.SEq.GtLength (by simp [Tensor.length])
   apply (GetCast.as.Get.of.Eq.GtLength_0.right.fin
     (s' := [m, n, k]) (by grind) (by simp)
     ((Bᵀ.unsqueeze 0).repeat ⟨0, by simp⟩ m)
-    ⟨i, by grind⟩).trans
+    ⟨i, by simp⟩).trans
   apply (GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.fin
     (s := [1, n, k]) (by simp) (by grind)
     (Bᵀ.unsqueeze 0)).trans
@@ -120,4 +120,4 @@ private lemma main
 
 
 -- created on 2025-06-22
--- updated on 2026-10-26
+-- updated on 2026-12-07

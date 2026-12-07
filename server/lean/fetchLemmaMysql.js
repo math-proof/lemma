@@ -369,7 +369,7 @@ export async function fetchMathlibRowByName(name) {
 
 /**
  * Map one `mathlib` table row to the `lemma` prop shape expected by `mathlib.vue` / `lemma.vue`.
- * Column order follows `server/sql/create/mathlib.sql`.
+ * Column order follows `scripts/sql/create/mathlib.sql`.
  * @param {Record<string, unknown>} row
  */
 export function mathlibRowToLemmaPayload(row) {

@@ -10,6 +10,7 @@ import Lemma.Tensor.SEqResize.of.Eq_Get
 import Lemma.Tensor.SEqSumS.of.SEq.Eq
 import Lemma.Tensor.SEqTS.of.SEq
 import Lemma.Tensor.SEqUnsqueezeS.of.SEq.Eq
+import Lemma.Tensor.LengthSum.eq.Length.of.Gt_0.GtLength
 import Def.Data.Tensor.Sum
 import Instance.Data.Vector.Basic.Dot
 open Bool Nat Tensor
@@ -27,7 +28,10 @@ private lemma main
   let B' : Tensor α [n, k] := Bᵀ
   let B' : Tensor α [1, n, k] := B'.unsqueeze 0
   let B' : Tensor α [1, n, k] := cast (congrArg (Tensor α) (by simp)) (B'.repeat ⟨0, by grind⟩ 1)
-  A ⬝ᵥ B = ((A' * B').sum 2).get ⟨0, by grind⟩ := by
+  A ⬝ᵥ B = ((A' * B').sum 2).get ⟨0, by
+    rw [LengthSum.eq.Length.of.Gt_0.GtLength (by simp) (by simp)]
+    simp [Tensor.length]
+  ⟩ := by
 -- proof
   rw [Dot.eq.GetDotUnsqueeze_0]
   apply Eq.of.SEq
@@ -72,7 +76,10 @@ private lemma resize
   let B' : Tensor α [n, k] := B'ᵀ
   let B' : Tensor α [1, n, k] := B'.unsqueeze 0
   let B' : Tensor α [1, n, k] := cast (congrArg (Tensor α) (by simp)) (B'.repeat ⟨0, by grind⟩ 1)
-  A ⬝ᵥ B = ((A' * B').sum 2).get ⟨0, by grind⟩ := by
+  A ⬝ᵥ B = ((A' * B').sum 2).get ⟨0, by
+    rw [LengthSum.eq.Length.of.Gt_0.GtLength (by simp) (by simp)]
+    simp [Tensor.length]
+  ⟩ := by
 -- proof
   rw [Dot.eq.GetDotUnsqueeze_0]
   simp
@@ -104,3 +111,4 @@ private lemma resize
 
 
 -- created on 2026-07-11
+-- updated on 2026-12-07
