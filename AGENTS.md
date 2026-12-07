@@ -97,6 +97,24 @@ and whether the blocked `docstring.js` / `run.js` step now succeeds.
 ## sync created date
 run /mnt/e/github/py/util/sync_created_dates.py in linux, not in windows to synchronize the data created.
 
+The straightforward `python3 util/sync_created_dates.py` run resolves `PY_ROOT` through the `/home/cosmos/github/py → /mnt/e/github/py` symlink, so its `ROOT` became the stale Windows clone `/mnt/e/github/lean` (0 updates there). Re-run it with `ROOT` pointed at the real Linux checkout `/home/cosmos/github/lean`, for example:
+
+```bash
+python3 - <<'EOF'
+import importlib.util, sys
+from pathlib import Path
+spec = importlib.util.spec_from_file_location('scd', '/mnt/e/github/py/util/sync_created_dates.py')
+m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+m.PY_ROOT = Path('/mnt/e/github/py')
+m.ROOT = Path('/home/cosmos/github/lean')
+m.LEMMA_DIR = m.ROOT / 'Lemma'
+sys.argv = ['sync_created_dates.py']  # add '--dry-run' first
+m.main()
+EOF
+```
+
+Check the summary line afterwards (`would-update=0` after a real run), and confirm the target Lean file's `-- created on` matches the py `# created on`.
+
 ## git push network routes
 The origin is `https://github.com/math-proof/lemma.git`. If push fails with `Connection was reset`, `Could not resolve host`, proxy errors, or similar network failures, try both channels before reporting a blocker:
 
