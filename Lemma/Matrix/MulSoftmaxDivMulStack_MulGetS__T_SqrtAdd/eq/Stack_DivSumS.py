@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq.final = Eq[-2].subs(Eq[-1])
 
-    Eq << Tensor.DotRotaryMatrix.eq.AddMulS.apply(*Eq[:2], K[i])
+    Eq << Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin.apply(*Eq[:2], K[i])
 
     Eq << Eq[-1].subs(k, k - t).subs(i, k).subs(t, i)
 

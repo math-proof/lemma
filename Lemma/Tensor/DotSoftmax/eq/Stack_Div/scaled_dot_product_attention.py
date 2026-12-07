@@ -11,14 +11,14 @@ def apply(self, i, j):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n, d_z = Symbol(integer=True, positive=True)
     i, j = Symbol(integer=True)
     Q, K, V = Symbol(shape=(n, d_z), real=True)
     Eq << apply(softmax(Q @ K.T / sqrt(d_z)) @ V, i, j)
 
-    Eq << Eq[0].this.lhs.apply(Tensor.Dot.Softmax.eq.Stack.Dot.scaled_dot_product_attention, i)
+    Eq << Eq[0].this.lhs.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_GetTDotSoftmax.scaled_dot_product_attention, i)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.Dot.eq.Sum_MulGetS)
     # https://arxiv.org/abs/1706.03762

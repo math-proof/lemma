@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << ζ.this.definition
 
-    Eq << Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.of.Eq_Stack_Sub.Eq_Stack_Add.apply(*Eq[-2:], Q, K, V)
+    Eq << Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_Dotsoftmax.of.Eq_Stack_Sub.Eq_Stack_Add.apply(*Eq[-2:], Q, K, V)
 
     Eq << Eq[1].this.rhs().expr.defun()
 

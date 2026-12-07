@@ -3,14 +3,14 @@ from util import *
 
 @apply(given=True)
 def apply(eq_R):
-    from Lemma.Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS import extract
+    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import extract
     (Ri, d), b, (i, j, k) = extract(eq_R)
     return Equal(Ri.T, Ri ^ -1)
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Int
-    from Lemma.Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS import rotary_matrix
+    from Lemma import Tensor, Int, Matrix
+    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import rotary_matrix
     # b denotes 10000
     b = Symbol(integer=True, positive=True)
     # d denotes embedding size which must be even
@@ -23,7 +23,7 @@ def prove(Eq):
     R = Function(shape=(d, d), real=True)
     Eq << apply(Equal(R(i), rotary_matrix(d, b, i, j, k)))
 
-    Eq << Tensor.DotT.eq.RotaryMatrixGet_Sub.of.Eq_Stack_Mul.Ge.interleave.apply(Eq[0])
+    Eq << Matrix.MulT_Rotary.eq.Rotary__Sub.of.SMul.Ge.interleave.apply(Eq[0])
 
     Eq << Eq[-1].subs(j, i)
 

@@ -39,11 +39,9 @@ from . import DotAppendSHstackS
 from . import DotDot
 from . import DotMatProd
 from . import DotMulEye
-from . import DotRotaryMatrix
 from . import DotSoftmax
 from . import DotStackS
 from . import DotT
-from . import DotT_RotaryMatrix
 from . import Eq
 from . import EqAdd
 from . import EqAdjoint

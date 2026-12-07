@@ -19,6 +19,7 @@ If an unformalized lemma is detected:
 - Find its Lean equivalent and its Lean file path.
 - If no real Lean file exists for the exact module path, check whether it is an attribute-generated module path (for example `@[path, comm, mp, mpr]`); use the generated module name, not only the physical `.lean` path.
 - `given` and `of` are equivalent spellings in py. `Is`/`is` and `In`/`in` are likewise normalized. Do **not** rename a py module merely to convert between these forms; if it already normalizes to the Lean/generated path, no rename is needed.
+- Python module paths cannot contain `'`; remove apostrophes when mapping a Lean name to py (`Rotary'` → `Rotary`, so `Matrix.MulT_Rotary'.eq.Rotary'__Sub` corresponds to `Matrix.MulT_Rotary.eq.Rotary__Sub`). The unformalized checker applies the same apostrophe stripping to Lean modules.
 - If the Lean lemma exists but its generated path is missing from `axiom.lemma`, register the generated paths from the **Lean repository** (not the py repository):
 
   ```bash
@@ -37,6 +38,7 @@ If an unformalized lemma is detected:
   ```
 
   Then refresh http://localhost:8080/py/ and confirm the lemma leaves the unformalized list. Do not insert generated module rows by hand unless `docstring.js` is unavailable.
+- If the generated docstring lists attributes (for example `[And.left]`, `[And.right]`) but every link points to the base path, the docstring is stale. Run `docstring.js` anyway: it regenerates the links (for example `...All_Ne0ProbJoint.fst` / `.snd`) and syncs those generated paths. Lowercase suffixes such as `.fst`, `.snd` and `.weighted` are stripped by the unformalized check, so they also satisfy the parent py module name.
 - If the Lean module has no generated paths to register (for example, only `@[path]`) but its physical row is missing from `axiom.lemma`, compile and register that module directly from the Lean repository. On Linux:
 
   ```bash
@@ -46,6 +48,44 @@ If an unformalized lemma is detected:
 
   `-Modules` limits the run to the named module and skips orphan deletion. Verify that the row now exists before refreshing the summary.
 - Only when the normalized py module really differs from the Lean module, rename it with `sh/rename.sh`, then follow the lemma-rename workflow above.
+- If `lake build`, `run.js`, or `docstring.js` fails because of a Lean compile error, do not keep retrying or hand-fix Lean files outside the py scope. Notify the responsible Lean scope agent using the inter-agent protocol below.
+
+## Inter-agent protocol for Lean fixes
+
+The Lean repository (`~/github/lean` or `E:\github\lean`) assigns each lemma subtree to the agent named after its folder, for example `Tensor`, `Set`, `Nat`, or `Vector`, through nested `AGENTS.md` files.
+
+- For a single failing file, start at that file’s directory and walk upward to the nearest `AGENTS.md`; its folder name is the assignee.
+- For multiple files, determine the assignee for each file and use their common parent folder when coordination is needed (often `Lemma`). If a file is under `Theorem/...`, follow the `AGENTS.md` hierarchy there instead of assuming the corresponding `Lemma/...` owner is responsible.
+- Forward enough context for the assignee to work without rediscovering it: the failing command, module names, file paths with line numbers, exact compiler diagnostics, dependent modules, and the generated row or py lemma that is blocked.
+- Do not directly edit another Lean agent’s scope from py. Running the Lean repository’s documented scripts (`docstring.js`, `run.js`, and similar) is allowed, but manual proof fixes belong to the scope owner.
+
+### Instruction (`py` → `$Assignee`)
+
+Write a self-contained prompt in a copyable fenced block:
+
+```text
+To: $Assignee; From: py.
+
+## Goal
+Describe the Lean compile failure and the final result needed, including the
+blocked py lemma / generated module and the command that must succeed.
+
+## Report requested
+List the information py needs to continue: changed files, remaining failures,
+rebuild status, generated-row sync status, and any cross-scope blockers.
+```
+
+### Conversation and report
+
+When further coordination is needed, keep the same `To:` / `From:` header and append a `## Report requested` section. The assignee’s report should also be copyable:
+
+```text
+To: py; From: $Assignee.
+
+## Report delivered
+Report the root cause, changed files, exact modules rebuilt, remaining errors,
+and whether the blocked `docstring.js` / `run.js` step now succeeds.
+```
 
 ## sync created date
 run /mnt/e/github/py/util/sync_created_dates.py in linux, not in windows to synchronize the data created.

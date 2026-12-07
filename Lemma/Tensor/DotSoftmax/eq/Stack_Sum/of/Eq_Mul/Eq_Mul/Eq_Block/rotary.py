@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq_theta, eq_R, Q, K, V):
-    from Lemma.Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS import extract
+    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import extract
     (Ri, d), b, (i, j, k) = extract(eq_R)
     (S[k], (S[b], ((S[i], (S[i], S[0], S[d / 2])), S[d]))), (θ, S[k]) = eq_theta.of(Equal[Symbol * Symbol ** (-2 * Stack / Symbol), Indexed])
     n = Q.shape[0]
@@ -14,7 +14,7 @@ def apply(eq_theta, eq_R, Q, K, V):
 @prove
 def prove(Eq):
     from Lemma import Tensor, Finset, Bool, Nat, Matrix
-    from Lemma.Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS import rotary_matrix
+    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
     n, b = Symbol(integer=True, positive=True)
@@ -38,11 +38,11 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum).apply(Finset.Sum.eq.SumRange, simplify=None)
 
-    Eq << Tensor.DotT.eq.RotaryMatrixGet_Sub.of.Eq_Stack_Mul.Ge.interleave.apply(Eq[1]).subs(j, k)
+    Eq << Matrix.MulT_Rotary.eq.Rotary__Sub.of.SMul.Ge.interleave.apply(Eq[1]).subs(j, k)
 
     Eq.final = Eq[-2].subs(Eq[-1])
 
-    Eq << Tensor.DotRotaryMatrix.eq.Stack_IteEven_SubMulS.apply(Eq[1], K[k])
+    Eq << Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet.apply(Eq[1], K[k])
 
     Eq << Eq[-1].subs(i, k - i)
 
@@ -86,4 +86,3 @@ if __name__ == '__main__':
     run()
 # created on 2023-05-30
 # updated on 2023-09-16
-from . import interleave

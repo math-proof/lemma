@@ -29,7 +29,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     m, n, d_z = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -37,7 +37,7 @@ def prove(Eq):
     Eq << apply(
         Equal(Z[:, :n], softmax(Q[:, :n] @ K[:, :n].T / sqrt(d_z) + (BandPart[n, 0](Ones(n, n)) - 1) * oo) @ V[:, :n]))
 
-    Eq << Eq[0].this.rhs.apply(Tensor.Dot.Softmax.eq.Stack.Dot.gpt.batched, i)
+    Eq << Eq[0].this.rhs.apply(Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T.batched, i)
 
     Eq << Eq[-1].subs(n, n + 1)
 
