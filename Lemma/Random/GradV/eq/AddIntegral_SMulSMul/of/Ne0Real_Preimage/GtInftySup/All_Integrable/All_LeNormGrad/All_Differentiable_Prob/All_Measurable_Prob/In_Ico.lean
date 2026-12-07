@@ -87,5 +87,5 @@ private lemma main
   simp [map_smul, hint₃]
 
 
--- created on 2026-11-13
+-- created on 2023-03-30
 -- updated on 2026-11-18

@@ -5,7 +5,10 @@
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.48-4.24A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.24-1.48l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
 				</svg>
-				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder :title=title @input=input>
+				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder :title=title autocomplete=off @input=input @blur=blurHint>
+				<ul v-if="hintOpen" class="latex-hints" role="listbox">
+					<li v-for="(hint, i) in hints" :key="hint" :class="{ active: i == hintIndex }" role="option" @mousedown.prevent="acceptHint(i)">{{ hint }}</li>
+				</ul>
 				<button tabindex=1 class="submit" type=submit>Search</button>
 			</div>
 			<details class="options">
@@ -39,7 +42,10 @@
 		<input id=submit_query type=submit value=query style="display: none;" />
 	</form>
 	<form v-else name=search method=post :action=action @keydown=keydown>
-		<input v-focus tabindex=1 type=text spellcheck=false name=q size=48 :value=q placeholder='input a hint in search of a formula/theorem/axiom' @input=input>
+		<input v-focus tabindex=1 type=text spellcheck=false name=q size=48 :value=q placeholder='input a hint in search of a formula/theorem/axiom' autocomplete=off @input=input @blur=blurHint>
+		<ul v-if="hintOpen" class="latex-hints" role="listbox">
+			<li v-for="(hint, i) in hints" :key="hint" :class="{ active: i == hintIndex }" role="option" @mousedown.prevent="acceptHint(i)">{{ hint }}</li>
+		</ul>
 		<br>
 		<template v-if="replacement != null" >
 			<input v-focus tabindex=1 name=replacement :value=replacement placeholder='input the replacement word' @input=input />
@@ -71,6 +77,14 @@ const props = defineProps(['q', 'mode', 'caseSensitive', 'wholeWord', 'regularEx
 
 const self = new Vue({
 	props,
+
+	data() {
+		return {
+			hints: [],
+			hintIndex: 0,
+			hintOpen: false,
+		};
+	},
 
 	computed: {
 		user() {
@@ -126,36 +140,123 @@ const self = new Vue({
 	methods: {
 		input(event) {
 			const el = event.target;
-			const value = el.value;
-			this.setAttribute(el.name, value);
+			this.setAttribute(el.name, el.value);
 			if (el.name != 'q')
 				return;
+			if (!this.latexHintsOn()) {
+				this.closeHints();
+				return;
+			}
+			const token = latexToken(el);
+			if (token) {
+				this.scheduleLatexHint(token);
+				return;
+			}
+			this.commitTerminatedAlias(el);
+		},
+
+		/** Latex aliases only. Word and path search stay plain text. */
+		latexHintsOn() {
+			return this.mode != 'word' && this.mode != 'path';
+		},
+
+		qInput() {
+			return this.$el?.querySelector('input[name=q]');
+		},
+
+		closeHints() {
+			this.hintOpen = false;
+			this.hints = [];
+			this.hintIndex = 0;
+		},
+
+		blurHint() {
+			setTimeout(() => this.closeHints(), 0);
+		},
+
+		scheduleLatexHint(token) {
+			if (this._hintTimer) clearTimeout(this._hintTimer);
+			const seq = (this._hintSeq = (this._hintSeq || 0) + 1);
+			this._hintTimer = setTimeout(() => {
+				this._hintTimer = null;
+				this.loadLatexHints(token, seq, false);
+			}, 80);
+		},
+
+		/** A character that ends a latex alias, same set as the editor. The alias commits and this character stays. */
+		commitTerminatedAlias(el) {
+			const value = el.value || '';
 			const caret = el.selectionStart ?? value.length;
-			if (caret < 1 || value[caret - 1] != ' ')
+			const ch = caret > 0 ? value[caret - 1] : '';
+			if (!COMMIT_CHAR.has(ch)) {
+				this.closeHints();
 				return;
-			const head = value.slice(0, caret - 1);
-			const matched = head.match(/\\([^\s\\]+)$/);
-			if (!matched)
+			}
+			const matched = value.slice(0, caret - 1).match(/\\[\w.|<>=^~{}+\p{Script=Greek}-]+$/u);
+			if (!matched) {
+				this.closeHints();
 				return;
-			const latex = matched[1];
-			const start = caret - 1 - matched[0].length;
-			const snapshot = value;
-			fetch(`request/unicode?latex=${encodeURIComponent(latex)}`)
-				.then((response) => response.ok ? response.json() : null)
-				.then((body) => {
-					const ch = body && body.unicode;
-					if (!ch || typeof ch != 'string')
-						return;
-					const input = this.$el?.querySelector('input[name=q]');
-					if (!input || input.value != snapshot)
-						return;
-					const next = snapshot.slice(0, start) + ch + snapshot.slice(caret);
-					const pos = start + ch.length;
-					this.setAttribute('q', next);
-					input.value = next;
-					input.setSelectionRange(pos, pos);
-				})
-				.catch(() => {});
+			}
+			const token = {
+				hint: matched[0].slice(1),
+				start: caret - 1 - matched[0].length,
+				end: caret - 1,
+				value,
+			};
+			const seq = (this._hintSeq = (this._hintSeq || 0) + 1);
+			this.loadLatexHints(token, seq, true);
+		},
+
+		loadLatexHints(token, seq, terminated) {
+			const body = new URLSearchParams();
+			body.set('sql', latexHintSql(token.hint));
+			fetch('request/execute', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+				body,
+			}).then((response) => response.ok ? response.json() : []).then((rows) => {
+				if (seq != this._hintSeq) return;
+				const input = this.qInput();
+				if (!input || input.value.slice(token.start, token.end) != '\\' + token.hint)
+					return;
+				const live = { ...token, value: input.value };
+				const list = (Array.isArray(rows) ? rows : []).map((row) => Array.isArray(row) ? row[0] : row).filter((v) => v != null && v !== '');
+				const symbol = list.find((item) => !String(item).startsWith('\\'));
+				if (symbol && (list.length == 1 || terminated)) {
+					this.applyHint(input, live, symbol, '');
+					this.closeHints();
+					return;
+				}
+				if (!list.length || terminated) {
+					this.closeHints();
+					return;
+				}
+				this.hints = list;
+				this.hintIndex = 0;
+				this.hintOpen = true;
+			}).catch(() => {});
+		},
+
+		acceptHint(index) {
+			const input = this.qInput();
+			const live = input && latexToken(input);
+			const label = this.hints[index];
+			if (!input || !live || label == null)
+				return;
+			this.applyHint(input, live, label, '');
+			this.closeHints();
+			const token = latexToken(input);
+			if (token)
+				this.scheduleLatexHint(token);
+		},
+
+		applyHint(input, token, label, suffix) {
+			const next = token.value.slice(0, token.start) + label + suffix + token.value.slice(token.end);
+			const pos = token.start + label.length + suffix.length;
+			this.setAttribute('q', next);
+			input.value = next;
+			input.setSelectionRange(pos, pos);
+			input.focus();
 		},
 
 		change(event) {
@@ -171,6 +272,28 @@ const self = new Vue({
 		},
 
 		keydown(event) {
+			if (this.hintOpen && event.target && event.target.name == 'q' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+				if (event.key == 'ArrowDown') {
+					this.hintIndex = (this.hintIndex + 1) % this.hints.length;
+					event.preventDefault();
+					return;
+				}
+				if (event.key == 'ArrowUp') {
+					this.hintIndex = (this.hintIndex + this.hints.length - 1) % this.hints.length;
+					event.preventDefault();
+					return;
+				}
+				if (event.key == 'Escape') {
+					this.closeHints();
+					event.preventDefault();
+					return;
+				}
+				if (event.key == 'Enter' || event.key == 'Tab') {
+					this.acceptHint(this.hintIndex);
+					event.preventDefault();
+					return;
+				}
+			}
 			if (event.altKey){
 				switch(event.key){
 				case 'c':
@@ -236,11 +359,57 @@ const self = new Vue({
 	},
 });
 
-const { action, keydown, input, change, replace, replaceAll, sectionList, placeholder, title } = self.globals;
+/** `\sq` at the caret → `{ hint: 'sq', start, end, value }`. */
+function latexToken(el) {
+	const value = el.value || '';
+	const caret = el.selectionStart ?? value.length;
+	const matched = value.slice(0, caret).match(/\\[\w.|<>=^~{}+\p{Script=Greek}-]+$/u);
+	if (!matched) return null;
+	return {
+		hint: matched[0].slice(1),
+		start: caret - matched[0].length,
+		end: caret,
+		value,
+	};
+}
+
+/** Same characters that accept a latex hit in the editor. The alias is committed and the character stays. */
+const COMMIT_CHAR = new Set([' ', '+', '-', '*', '/', '=', '<', '>', '(', ')', '[', ']', '{', '}', ',', ';', ':']);
+
+/** Same alias query as the editor hint, without SQL comments. */
+function latexHintSql(hint) {
+	const h = String(hint).replace(/["\\]/g, '');
+	return `
+with _t as (
+  select unicode, jt.latex
+  from unicode
+  cross join json_table(latex, '$[*]' COLUMNS (latex varchar(255) PATH '$')) as jt
+  where jt.latex like binary "${h}%"
+),
+_longer as (
+  select 1 as yes from _t
+  where char_length(latex) > char_length("${h}")
+  limit 1
+)
+select unicode from _t
+where latex = binary "${h}" and not exists (select 1 from _longer)
+union all
+select unicode from _t
+where latex = binary "${h}" and exists (select 1 from _longer)
+union all
+select case when (select count(*) from _t) > 1 then concat('\\\\', _t.latex) else unicode end
+from _t
+where latex != binary "${h}"
+order by char_length(unicode)
+limit 20`;
+}
+
+const { action, keydown, input, change, replace, replaceAll, sectionList, placeholder, title, hints, hintIndex, hintOpen, acceptHint } = self.globals;
 </script>
 
 <style scoped>
 form[name=search]:not(.google) {
+	position: relative;
 	float: right;
 }
 
@@ -256,6 +425,7 @@ form.google .bar-row {
 }
 
 form.google .bar {
+	position: relative;
 	flex: 1;
 	min-width: 0;
 	display: flex;
@@ -280,6 +450,40 @@ form.google .icon {
 	height: 20px;
 	flex: none;
 	fill: #9aa0a6;
+}
+
+.latex-hints {
+	position: absolute;
+	z-index: 30;
+	top: calc(100% + 4px);
+	left: 0;
+	min-width: 8em;
+	max-height: 240px;
+	margin: 0;
+	padding: 4px 0;
+	overflow: auto;
+	list-style: none;
+	border: 1px solid #dadce0;
+	border-radius: 8px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(32, 33, 36, .2);
+	font: 14px/1.4 Consolas, monospace;
+	color: #202124;
+}
+
+form:not(.google) .latex-hints {
+	position: absolute;
+	right: 0;
+}
+
+.latex-hints li {
+	padding: 4px 12px;
+	cursor: pointer;
+}
+
+.latex-hints li.active,
+.latex-hints li:hover {
+	background: #e8f0fe;
 }
 
 form.google input[name=q] {

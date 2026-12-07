@@ -5,15 +5,11 @@ public import Theorem.v1.Atlas.Buildings.code.CoxeterGroup.DihedralPositivity.Pa
 open Finset BigOperators CoxeterGroup
 
 
-public section
-
-namespace CoxeterGroup
-
 /--
 [sigma_t_pos_of_t_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_t_pos_of_t_zero
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -49,15 +45,13 @@ private theorem sigma_t_pos_of_t_zero
   else
     rw [sigma_support_two M s t hst t (Or.inr rfl) v hsupp u hus hut]
 
-end CoxeterGroup
 
-namespace CoxeterGroup
 
 /--
 [sigma_s_pos_of_s_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_s_pos_of_s_zero
+private lemma sigma_s_pos_of_s_zero
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -94,15 +88,13 @@ private theorem sigma_s_pos_of_s_zero
   else
     rw [sigma_support_two M s t hst s (Or.inl rfl) v hsupp u hus hut]
 
-end CoxeterGroup
 
-namespace CoxeterGroup
 
 /--
 [sigma_t_pos_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_t_pos_general
+private lemma sigma_t_pos_general
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -126,15 +118,13 @@ private theorem sigma_t_pos_general
   else
     rw [sigma_support_two M s t hst t (Or.inr rfl) v hsupp u hus hut]
 
-end CoxeterGroup
 
-namespace CoxeterGroup
 
 /--
 [sigma_s_pos_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_s_pos_general
+private lemma sigma_s_pos_general
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -158,15 +148,13 @@ private theorem sigma_s_pos_general
   else
     rw [sigma_support_two M s t hst s (Or.inl rfl) v hsupp u hus hut]
 
-end CoxeterGroup
 
-namespace CoxeterGroup
 
 /--
 [formVal_le_neg_sqrt2_div2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem formVal_le_neg_sqrt2_div2
+private lemma formVal_le_neg_sqrt2_div2
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -204,13 +192,12 @@ private theorem formVal_le_neg_sqrt2_div2
         exact Real.cos_le_cos_of_nonneg_of_le_pi hge hpi hle
       linarith
 
-end CoxeterGroup
 
 /--
 [sigma_support_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_support_two_eq
+private lemma sigma_support_two_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -229,7 +216,7 @@ private theorem sigma_support_two_eq
 [wordSigma_support_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem wordSigma_support_two_eq
+private lemma wordSigma_support_two_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -249,7 +236,7 @@ private theorem wordSigma_support_two_eq
 [e_supported_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem e_supported_two_eq
+private lemma e_supported_two_eq
   [DecidableEq B]
   [Fintype B]
   {s t : B} :
@@ -262,7 +249,7 @@ private theorem e_supported_two_eq
 [formVal_le_neg_half](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem formVal_le_neg_half_eq
+private lemma formVal_le_neg_half_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -279,7 +266,7 @@ private theorem formVal_le_neg_half_eq
 [dihedral_pos_len2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem dihedral_pos_len2_eq
+private lemma dihedral_pos_len2_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -296,7 +283,7 @@ private theorem dihedral_pos_len2_eq
 [bilinForm_e_t_of_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem bilinForm_e_t_of_supported_eq
+private lemma bilinForm_e_t_of_supported_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -314,7 +301,7 @@ private theorem bilinForm_e_t_of_supported_eq
 [bilinForm_e_s_of_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem bilinForm_e_s_of_supported_eq
+private lemma bilinForm_e_s_of_supported_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -332,7 +319,7 @@ private theorem bilinForm_e_s_of_supported_eq
 [sigma_t_coord_t_of_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_t_coord_t_of_supported_eq
+private lemma sigma_t_coord_t_of_supported_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -350,7 +337,7 @@ private theorem sigma_t_coord_t_of_supported_eq
 [sigma_s_coord_s_of_supported](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem sigma_s_coord_s_of_supported_eq
+private lemma sigma_s_coord_s_of_supported_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -368,7 +355,7 @@ private theorem sigma_s_coord_s_of_supported_eq
 [formVal_eq_neg_one_of_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem formVal_eq_neg_one_of_zero_eq
+private lemma formVal_eq_neg_one_of_zero_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -384,7 +371,7 @@ private theorem formVal_eq_neg_one_of_zero_eq
 [altWordEven_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem altWordEven_mem_eq
+private lemma altWordEven_mem_eq
   [DecidableEq B]
   [Fintype B]
   {s t : B}
@@ -398,7 +385,7 @@ private theorem altWordEven_mem_eq
 [altWordEven_length](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem altWordEven_length_eq
+private lemma altWordEven_length_eq
   [DecidableEq B]
   [Fintype B]
   {s t : B}
@@ -412,7 +399,7 @@ private theorem altWordEven_length_eq
 [dihedral_coords_even_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem dihedral_coords_even_infinite_eq
+private lemma dihedral_coords_even_infinite_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -430,7 +417,7 @@ private theorem dihedral_coords_even_infinite_eq
 [dihedral_coords_odd_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem dihedral_coords_odd_infinite_eq
+private lemma dihedral_coords_odd_infinite_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -448,7 +435,7 @@ private theorem dihedral_coords_odd_infinite_eq
 [dihedral_pos_even_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem dihedral_pos_even_infinite_eq
+private lemma dihedral_pos_even_infinite_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -466,7 +453,7 @@ private theorem dihedral_pos_even_infinite_eq
 [dihedral_pos_odd_infinite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/CoxeterGroup/DihedralPositivity.lean)
 -/
 @[path]
-private theorem dihedral_pos_odd_infinite_eq
+private lemma dihedral_pos_odd_infinite_eq
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}

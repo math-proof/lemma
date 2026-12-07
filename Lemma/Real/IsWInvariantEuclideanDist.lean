@@ -1,17 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.AffineCoxeter.CanonicalMetric.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.AffineCoxeter.CanonicalMetric.Part2
+public import Notation.Algebra.Power
 open Set AffineCoxeter
 open scoped InnerProductSpace
 
-
-namespace AffineCoxeter
 
 /--
 [euclideanDist_isWInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
 -/
 @[path]
-private lemma euclideanDist_isWInvariant
+private lemma main
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {W : AffineReflectionGroup E} :
@@ -24,15 +24,11 @@ private lemma euclideanDist_isWInvariant
   simp only [dist_eq_norm] at this
   exact this
 
-end AffineCoxeter
-
-namespace AffineCoxeter
-
 /--
 [AffineCoxeterComplex.nonempty_V](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
 -/
 @[path]
-private lemma AffineCoxeterComplex.nonempty_V
+private lemma nonempty_V
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   {A : AffineCoxeterComplex E} :
@@ -43,15 +39,15 @@ private lemma AffineCoxeterComplex.nonempty_V
   rw [not_nonempty_iff] at hemp
   have hrng : (Set.range A.vertexMap) = ∅ := by
     ext x; constructor
-    · rintro ⟨v, _⟩; exact (hemp.false v).elim
-    · intro h; exact h.elim
+    ·
+      rintro ⟨v, _⟩
+      exact (hemp.false v).elim
+    ·
+      intro h
+      exact h.elim
   have hspan := A.affineSpan_vertexMap_eq_top
   rw [hrng, AffineSubspace.span_empty] at hspan
   exact bot_ne_top hspan
-
-end AffineCoxeter
-
-namespace AffineCoxeter
 
 /--
 [inner_preservation_from_gram_matching](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
@@ -60,9 +56,9 @@ namespace AffineCoxeter
 private lemma inner_preservation_from_gram_matching
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
-  {n : ℕ}
   [NormedAddCommGroup E']
   [InnerProductSpace ℝ E']
+  {n : ℕ}
   {b : Module.Basis (Fin n) ℝ E}
   {b' : Module.Basis (Fin n) ℝ E'}
   {Ψ : E →ₗ[ℝ] E'}
@@ -82,10 +78,6 @@ private lemma inner_preservation_from_gram_matching
   simp_rw [sum_inner (𝕜 := ℝ), inner_sum (𝕜 := ℝ), inner_smul_left, inner_smul_right, RCLike.conj_to_real]
   congr 1; ext i; congr 1; ext j; rw [hgram]
 
-end AffineCoxeter
-
-namespace AffineCoxeter
-
 /--
 [norm_of_inner_preserving_map](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
 -/
@@ -102,21 +94,17 @@ private lemma norm_of_inner_preserving_map
   ∀ v : E, ‖Ψ v‖ = ‖v‖ := by
 -- proof
   intro v
-  have h1 : ‖Ψ v‖ ^ 2 = ‖v‖ ^ 2 := by
+  have h1 : ‖Ψ v‖² = ‖v‖² := by
     rw [← real_inner_self_eq_norm_sq (F := E') (Ψ v)]
     rw [← real_inner_self_eq_norm_sq (F := E) v]
     exact h v v
   nlinarith [norm_nonneg (Ψ v), norm_nonneg v, sq_nonneg (‖Ψ v‖ - ‖v‖)]
 
-end AffineCoxeter
-
-namespace AffineCoxeter
-
 /--
 [SimplicialComplexIso.injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
 -/
 @[path]
-private lemma SimplicialComplexIso.injective
+private lemma injective
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [DecidableEq V']
@@ -129,15 +117,11 @@ private lemma SimplicialComplexIso.injective
 -- proof
   Function.HasLeftInverse.injective ⟨φ.invMorphism.toFun, φ.left_inv⟩
 
-end AffineCoxeter
-
-namespace AffineCoxeter
-
 /--
 [SimplicialComplexIso.maps_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/CanonicalMetric.lean)
 -/
 @[path]
-private lemma SimplicialComplexIso.maps_maximal
+private lemma maps_maximal
   [NormedAddCommGroup E]
   [InnerProductSpace ℝ E]
   [DecidableEq V']
@@ -163,12 +147,6 @@ private lemma SimplicialComplexIso.maps_maximal
   exact ⟨fun ⟨v, ⟨u, hu, huv⟩, hvw⟩ => by rw [← huv, φ.right_inv] at hvw; rwa [← hvw],
     fun hw => ⟨φ.invMorphism.toFun w, ⟨w, hw, rfl⟩, φ.right_inv w⟩⟩
 
-end AffineCoxeter
-
-namespace AffineCoxeter
-
-end AffineCoxeter
-
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-07

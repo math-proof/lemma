@@ -12,5 +12,5 @@ private lemma main
   simp [Finset.sum_range_succ]
 
 
--- created on 2026-09-27
+-- created on 2019-02-09
 -- updated on 2026-11-26

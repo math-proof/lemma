@@ -62,5 +62,5 @@ private lemma main
       (M := M) (ψ := ψ) h₀ h₁ hψ' hC hR θ t
 
 
--- created on 2026-11-14
+-- created on 2023-04-01
 -- updated on 2026-11-23

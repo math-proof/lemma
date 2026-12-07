@@ -43,6 +43,18 @@ open Bool Nat Int List Lean
 def Tensor.OfVector (X : List.Vector (Tensor α s) n) : Tensor α (n :: s) :=
   ⟨(X.map Tensor.data).flatten⟩
 
+def NDArray.OfVector (X : Fin n → NDArray α s) : NDArray α (n :: s) :=
+  ⟨fun k =>
+    have h : k.val < n * s.prod := by simpa [List.prod_cons] using k.isLt
+    have hp : 0 < s.prod := by
+      rcases Nat.eq_zero_or_pos s.prod with hp | hp
+      · rw [hp, Nat.mul_zero] at h
+        exact absurd h (Nat.not_lt_zero _)
+      · exact hp
+    let i : Fin n := ⟨k.val / s.prod, (Nat.div_lt_iff_lt_mul hp).mpr k.isLt⟩
+    let j : Fin s.prod := ⟨k.val % s.prod, Nat.mod_lt _ hp⟩
+    (X i).data j⟩
+
 /--
 index the tensor physically, i.e. calculate the (row-major (C-style)) index in the data vector
 given:

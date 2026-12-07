@@ -21,4 +21,4 @@ private lemma main
   rw [← sub_smul, Nat.cast_sub h]
 
 
--- created on 2026-11-28
+-- created on 2023-09-16

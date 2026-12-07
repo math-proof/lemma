@@ -88,5 +88,5 @@ private lemma main
     h₀ h₁ h₂ h₃ h₅ h₆ hM «\sf{s}»
 
 
--- created on 2026-10-06
+-- created on 2023-03-28
 -- updated on 2026-11-17

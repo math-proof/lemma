@@ -194,5 +194,5 @@ private lemma main
   simpa only [e, D, keep] using hsum_eq
 
 
--- created on 2026-11-29
+-- created on 2020-12-28
 -- updated on 2026-12-07

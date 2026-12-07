@@ -7,6 +7,11 @@ import Lemma.Vector.EqUnflattenFlatten
 open Vector Tensor Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetOfVector.eq.Get)
+- [fin](?lemma=Tensor.GetOfVector.eq.Get.fin)
+-/
 @[path, fin]
 private lemma main
 -- given
@@ -38,5 +43,29 @@ private lemma main
   dsimp [Tensor.data]
   apply GetMap.eq.UFnGet.fin
 
+@[path]
+private lemma ndarray
+-- given
+  (v : Fin n → NDArray α s)
+  (i : Fin n) :
+-- imply
+  (NDArray.OfVector v)[i] = v[i] := by
+-- proof
+  simp only [List.tail_cons]
+  apply congrArg NDArray.mk
+  funext j
+  unfold NDArray.OfVector
+  have hp : 0 < s.prod := by
+    have := Nat.lt_of_le_of_lt (Nat.zero_le j.val) j.isLt
+    exact this
+  have hj : j.val < s.prod := j.isLt
+  have hdiv : (i.val * s.prod + j.val) / s.prod = i.val := by
+    rw [Nat.mul_comm i.val s.prod, Nat.mul_add_div hp, Nat.div_eq_of_lt hj, Nat.add_zero]
+  have hmod : (i.val * s.prod + j.val) % s.prod = j.val := by
+    rw [Nat.mul_comm i.val s.prod, Nat.mul_add_mod, Nat.mod_eq_of_lt hj]
+  simp only [hdiv, hmod]
+  congr 1
+
 
 -- created on 2025-10-07
+-- updated on 2026-12-07

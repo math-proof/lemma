@@ -678,7 +678,7 @@ public lemma mainDataMemmove_frame
   injection hfinal with hfinal
   subst result
   constructor <;> try rfl
-  exact SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ hmove
+  exact List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ hmove
 
 end CPythonListsort
 

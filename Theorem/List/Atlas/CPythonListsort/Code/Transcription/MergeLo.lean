@@ -9,7 +9,7 @@ public import Def.CPythonListsort.Code.Transcription.MergeLo.Part6
 public import Def.CPythonListsort.Code.Transcription.MergeState.Part2
 public import Structure.CPythonListsort.Code.Transcription.MergeState.Part2
 public import Theorem.CPythonListsort.Code.Transcription.MergeLo
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 
 public section
 
@@ -738,7 +738,7 @@ private theorem dataMemmove_layout (state : MergeState κ ν)
   (updated : SortSlice κ ν) (dst src : Int) (count : Nat)
   (h : state.data.memmove? dst src count = some updated) :
   mergeLoLayoutFrame { state with data := updated } = mergeLoLayoutFrame state := by
-  have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ h
+  have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ h
   simp [mergeLoLayoutFrame, hsize]
 
 end CPythonListsort
@@ -931,7 +931,7 @@ private theorem mergeLoCopyB_layout
     split at h <;> simp_all
     split at h <;> simp_all
     subst result
-    have hmove := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ ‹_›
+    have hmove := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ ‹_›
     have hwrite := SortSlice.write_entries_size_of_eq_some _ _ _ _ ‹_›
     have hsize := hwrite.trans hmove
     simp [mergeLoSuccess, mergeLoLayoutFrame, hsize]

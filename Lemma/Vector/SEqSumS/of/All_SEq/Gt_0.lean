@@ -10,16 +10,33 @@ private lemma main
   {y : Fin m → List.Vector α n'}
 -- given
   (h_m : m > 0)
-  (h : ∀ i : Fin m, x i ≃ y i) :
+  (h : ∀ i : Fin m, x[i] ≃ y[i]) :
 -- imply
-  ∑ i : Fin m, x i ≃ ∑ i : Fin m, y i := by
+  ∑ i : Fin m, x[i] ≃ ∑ i : Fin m, y[i] := by
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty
   ·
     apply NeUnivEmpty.of.Gt_0 h_m
   ·
-    aesop
+    simpa using h
+
+@[path]
+private lemma Fun
+  [AddCommMonoid α]
+  {x : Fin m → Fin n → α}
+  {y : Fin m → Fin n' → α}
+-- given
+  (h_m : m > 0)
+  (h : ∀ i : Fin m, x[i].SEq y[i]) :
+-- imply
+  Function.SEq (∑ i : Fin m, x[i]) (∑ i : Fin m, y[i]) := by
+-- proof
+  apply SEqSumS.of.All_SEq.Ne_Empty.fun
+  ·
+    apply NeUnivEmpty.of.Gt_0 h_m
+  ·
+    simpa using h
 
 
 -- created on 2025-11-05
--- updated on 2025-11-06
+-- updated on 2026-12-07

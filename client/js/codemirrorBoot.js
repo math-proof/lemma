@@ -371,8 +371,11 @@ export function createEditor(parent, options = {}) {
             label: typeof item === 'string' ? item : item.text,
             type: 'keyword',
           }));
-          // CM5 `completeSingle`: one hit (e.g. `\sqcup` → `⊔`) inserts immediately.
-          if (completions.length === 1) {
+          const typed = doc.sliceString(from, to);
+          const latexAlias = typed.startsWith('\\');
+          // A finished latex alias (`\sqcup` → `⊔`) inserts by itself.
+          // A plain word (`ac` → `ac_rfl`) must not: that is natural language.
+          if (latexAlias && completions.length === 1) {
             const insert = completions[0].label;
             context.view.dispatch({
               changes: { from, to, insert },
@@ -383,7 +386,14 @@ export function createEditor(parent, options = {}) {
           }
           // Labels are replacements (unicode / other latex), not prefixes of the
           // typed text — CM6's default filter would drop `⊔` for `\sqcup`.
-          return { from, to, filter: false, options: completions };
+          // Space and the following operators accept the selected latex hit, so
+          // `\sq` can still become ◾ without blocking `\sqcup` / `\sqcap`.
+          return {
+            from, to, filter: false, options: completions,
+            ...(latexAlias ? {
+              commitCharacters: [' ', '+', '-', '*', '/', '=', '<', '>', '(', ')', '[', ']', '{', '}', ',', ';', ':'],
+            } : {}),
+          };
         },
       ],
     }));

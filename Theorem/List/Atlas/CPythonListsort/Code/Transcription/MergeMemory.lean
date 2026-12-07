@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Transcription.MergeMemory.Part3
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 
 public section
 
@@ -44,7 +44,7 @@ public lemma mergeDataMemmove_entries_size_of_eq_some
 -- imply
   updated.entries.size = data.entries.size :=
 -- proof
-  SortSlice.memmove_entries_size_of_eq_some data updated dst src count h
+  List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some data updated dst src count h
 
 end CPythonListsort
 

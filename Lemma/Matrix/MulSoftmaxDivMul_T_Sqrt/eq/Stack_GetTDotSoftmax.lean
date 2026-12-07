@@ -35,4 +35,4 @@ private lemma main
   simp [Matrix.mul_apply, Function.softmax, Matrix.softmax, Matrix.of_apply, dotProduct]
 
 
--- created on 2026-11-29
+-- created on 2023-05-22

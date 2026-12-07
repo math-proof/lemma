@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { suggestExpressionPath } from './lemmaPath.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const searchRoots = ['Lemma', 'Theorem', 'Def', 'Structure', 'Instance', 'Initialize', 'sympy'];
@@ -11,6 +12,17 @@ const escapeRegex = (value) => value.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\$&');
 const lines = (source) => source.split(/\r?\n/);
 const privateLemma = (name) => new RegExp('^private lemma ' + name + '(?=\\s|:|$)');
 const datePart = (value) => String(value).padStart(2, '0');
+const leanIdentifier = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;
+
+/** Unique `private lemma` name for a source merged into an already-existing file. */
+function sublemmaName(destination, sourceLeaf) {
+  const existing = new Set([...destination.matchAll(/^private lemma ([^\s:(]+)/gm)].map((match) => match[1]));
+  let base = String(sourceLeaf || 'main').toLowerCase().replace(/[^\p{L}\p{N}_']+/gu, '_');
+  if (!leanIdentifier.test(base) || base === 'main') base = 'main_sub';
+  let name = base;
+  for (let i = 2; existing.has(name); i++) name = base + '_' + i;
+  return name;
+}
 
 function normalize(argument) {
   let value = argument.replaceAll('\\', '/');
@@ -182,24 +194,31 @@ function renameModule(from, to) {
   const directories = searchRoots.filter((dir) => fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory());
   if (!directories.length) throw new Error('no search directories (Lemma/ and sympy/ missing)');
   const src = normalize(from);
-  const dst = normalize(to);
+  const leanFile = (lib, mod) => path.join(lib, mod.replaceAll('.', '/') + '.lean');
+  const lib = process.env.LEAN_LIB || ['Lemma', 'Theorem'].find((dir) => isFile(leanFile(dir, src)));
+  if (!lib) throw new Error('no Lemma or Theorem file for ' + src);
+  const srcFile = leanFile(lib, src);
+  if (!isFile(srcFile)) throw new Error(srcFile + ' does not exist');
+  // No destination: use the path lemmaPath would suggest for this file.
+  let dst = normalize(to || suggestExpressionPath(srcFile).path);
   console.log('src =', src);
-  console.log('dst =', dst);
-  const sublemma = /\.([a-z_]+)$/.exec(dst)?.[1];
+  let sublemma = /\.([a-z_]+)$/.exec(dst)?.[1];
   const realDst = sublemma ? dst.slice(0, -sublemma.length - 1) : dst;
   if (sublemma) {
     console.log('sublemma =', sublemma);
     console.log('real_dst =', realDst);
   }
-  const leanFile = (lib, mod) => path.join(lib, mod.replaceAll('.', '/') + '.lean');
-  const lib = process.env.LEAN_LIB || ['Lemma', 'Theorem'].find((dir) => isFile(leanFile(dir, src)));
-  if (!lib) throw new Error('no Lemma or Theorem file for ' + src);
-  const srcFile = leanFile(lib, src);
   const dstFile = leanFile(lib, realDst);
   console.log('srcFile =', srcFile);
   console.log('dstFile =', dstFile);
-  if (!isFile(srcFile)) throw new Error(srcFile + ' does not exist');
   if (srcFile === dstFile) throw new Error(dstFile + ' is the source file');
+  if (!sublemma && isFile(dstFile)) {
+    const suffix = sublemmaName(fs.readFileSync(dstFile, 'utf8'), src.split('.').at(-1));
+    console.warn(`warning: ${dstFile} exists; adding suffix "${suffix}" as a sublemma instead of \`main\``);
+    sublemma = suffix;
+    dst = `${realDst}.${suffix}`;
+  }
+  console.log('dst =', dst);
 
   const source = fs.readFileSync(srcFile, 'utf8');
   const created = /^-- created on[^\S\r\n]*(\d{4}-\d\d-\d\d)\r?$/m.exec(source)?.[1];
@@ -304,7 +323,7 @@ function renameModule(from, to) {
 
 try {
   const [from, to] = process.argv.slice(2);
-  if (!from || !to) throw new Error('usage: node scripts/lemmaMove.js <source> <destination>');
+  if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>]');
   renameModule(from, to);
 } catch (error) {
   console.error('error: ' + error.message);

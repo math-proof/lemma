@@ -15,7 +15,7 @@ public import Lemma.Fin.CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0
 public import Lemma.Fin.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox4.of.All_Gt_0
 public import Lemma.Fin.RothDegreeBound_Sum.of.All_RothDegreeBound
 public import Lemma.MvPolynomial.EvalAlgebraMap.eq.Eval_AlgebraMapFun
-public import Theorem.Fin.RothMvHasse_Single1.eq.Pderiv
+public import Lemma.Fin.RothMvHasse_Single1.eq.Pderiv
 public import Lemma.Fin.Eval_0RothMvHasse.eq.Coeff.of.RothMvIndex
 public import Lemma.Nat.MulChooseS
 public import Lemma.Fin.MulMulMul4SquareCardRothLowIndices.le.CardRothBox.of.Gt_0.Gt_0.All_Gt_0
@@ -257,7 +257,7 @@ public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
 public import Lemma.Fin.InvolutiveRothFlip
 public import Lemma.Fin.CardSupport.le.CardRothBox
 public import Theorem.Polynomial.Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent
-public import Theorem.Fin.RothMvHasse.eq.Zero.of.Lt
+public import Lemma.Fin.RothMvHasse.eq.Zero.of.Lt
 public import Lemma.Polynomial.Wronskian.ne.Zero.of.NeNatDegree_NatDegree.Ne_0.Ne_0
 public import Theorem.MvPolynomial.RothHelpers
 open MathlibExt.NumberTheory.RothAuxiliary

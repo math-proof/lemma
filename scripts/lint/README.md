@@ -76,6 +76,10 @@ Two passes:
 | `attrRules.js` | `attr-mp`, `attr-comm` (read the cited lemma's `@[…]` from `Lemma/…`) |
 | `astRules.js` | `max-heartbeats`, `have-inline-once`, `have-underscore`, `given-prop-consecutive`, `given-implicit-dep`, `tactic-haveI`, `tactic-letI`, `let-fun-binder`, `decl-keyword-dir` (text versions above are their fallbacks), `public-section` (AST only), `public-lemma` (AST only), `calc-after-assign`, `paren-getelem`, `fin-index-val`, `fin-getelem-app`, `matrix-shape-notation`, `paren-apparg`, `paren-redundant-type`, `paren-redundant-sum-sub`, `paren-redundant-pow`, `paren-redundant-arith`, `paren-redundant-ascription`, `prefer-unicode-type`, `prefer-unicode-pow`, `range-binder`, `literal-left-comparison`, `dot-notation` |
 
+- `dot-notation` also suggests `p.arg` for `Complex.arg p` when the receiver has type `ℂ`.
+- `prefer-cube-root` suggests `∛x` for `x ^ (1 / 3 : ℝ)` or `x ^ (1 / 3 : ℂ)` when the AST establishes a matching base type. The warning names the module that supplies the notation and instances when an explicit import is absent.
+- `prefer-imaginary-unit` suggests `I` for `Complex.I` and mentions `open Complex (I)` when needed. Locally bound names are checked for shadowing.
+
 `open-prefix` (text scan): when `open Random` (plain, not selective/`scoped`) and the source
 writes `Random.Foo.Bar`, warn to drop the leading `Random.` **only if** (1) `Lemma/Random/Foo/Bar.lean`
 exists (filesystem resolve; attribute-generated names with no `.lean` are skipped) and (2) no other

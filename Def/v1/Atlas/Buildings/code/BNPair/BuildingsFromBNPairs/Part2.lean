@@ -3,7 +3,7 @@ public import Structure.v1.Atlas.Buildings.code.BNPair.Basic.Part2
 public import Def.v1.Atlas.Buildings.code.BNPair.ParabolicDefs.Part2
 public import Theorem.Nat.NonemptyBruhatCell
 public import Lemma.Set.All_In_StandardParabolic
-public import Theorem.Nat.B.le.Closure_BruhatCell
+public import Lemma.Nat.B.le.Closure_BruhatCell
 public import Theorem.v1.Atlas.Buildings.code.BNPair.ConjugatorProof
 public import Def.v1.Atlas.Buildings.code.BNPair.NormalizerParabolicProof
 public import Mathlib.Tactic.Group

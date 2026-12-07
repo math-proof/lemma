@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.Buildings.code.BNPair.NormalizerParabolicProof
-public import Theorem.Nat.B.le.Closure_BruhatCell
+public import Lemma.Nat.B.le.Closure_BruhatCell
 public import Lemma.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
 public import Theorem.v1.Atlas.Buildings.code.BNPair.SubgroupOverBProof
 public import Def.v1.Atlas.Buildings.code.BNPair.BruhatPropertiesInstance

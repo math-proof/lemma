@@ -29,7 +29,7 @@ function isPropHyp(typeNode) {
   if (indepAtom(typeNode)) return true;
   if (cls(unwrapParen(typeNode)) === "LeanDistributed") return true;
   const name = cls(typeNode);
-  if (["Lean_forall","Lean_exists","Lean_lt","Lean_gt","Lean_le","Lean_ge","LeanEq","Lean_ne","LeanNe","Lean_leftrightarrow","Lean_land","Lean_lor","Lean_lnot","Lean_in","LeanIn","Lean_notin","Lean_subseteq","LeanDistributed"].includes(name)) return true;
+  if (["Lean_forall","Lean_exists","Lean_lt","Lean_gt","Lean_le","Lean_ge","LeanEq","Lean_ne","LeanNe","Lean_leftrightarrow","Lean_land","Lean_lor","Lean_lnot","Lean_in","LeanIn","Lean_notin","Lean_subseteq","LeanDvd","LeanDistributed"].includes(name)) return true;
   if (name === "Lean_rightarrow") {
     const args = typeNode.args || [];
     return isPropHyp(args[0]) || isPropHyp(args[1]);
@@ -310,7 +310,7 @@ function readPathSignature(filePath, lemmaName, options) {
 const EXPRESSION_RELATIONS = new Map([
   ["=", "eq"], ["<", "lt"], ["≤", "le"], [">", "gt"], ["≥", "ge"],
   ["≠", "ne"], ["↔", "is"], ["∈", "in"], ["∨", "ou"], ["≃", "as"],
-  ["≪", "ll"], ["≫", "gg"],
+  ["≪", "ll"], ["≫", "gg"], ["∣", "dvd"],
 ]);
 
 function expressionRelation(node) {
@@ -461,11 +461,17 @@ function selfInfixToken(part) {
   return part.relation[0].toUpperCase() + part.relation.slice(1) + part.left.token + "S";
 }
 
-function implyToken(part) {
+/**
+ * Path token for one conclusion. A binary relation with two usable side tokens
+ * becomes `left.relation.right` (`ArgPow_Inv.eq.DivArg`); an identical
+ * comparison side collapses to `LtMulS`; anything else keeps its flat token.
+ */
+function relationPathToken(part) {
   if (isSelfInfix(part)) return selfInfixToken(part);
-  // Relations are encoded by the DAG constructor token itself (`Eq…`, `Lt…`),
-  // just like `Eq(a)(b)` is one token; `implyParts` are joined by `et`.
-  return part.flat.token;
+  if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
+    return `${part.left.token}.${part.relation}.${part.right.token}`;
+  }
+  return (part.flat ?? part).token;
 }
 
 /** Marker inserted between top-level conjunct tokens (e.g. `A.et.B`). */
@@ -473,14 +479,13 @@ const CONJUNCTION_MARKER = "et";
 
 /** Join the conclusion's conjunct tokens, placing the `et` marker between them. */
 function joinImplyTokens(parts) {
-  return parts.map(implyToken).join(`.${CONJUNCTION_MARKER}.`);
+  return parts.map(relationPathToken).join(`.${CONJUNCTION_MARKER}.`);
 }
 
 function modulePath(section, implyParts, givenParts) {
   const imply = joinImplyTokens(implyParts);
-  const givens = givenParts.map((part) => part.token);
-  // `of` is omitted: givens follow the conclusion tokens directly.
-  return [section, imply, ...givens].join(".");
+  // `of` is omitted: givens follow the conclusion tokens directly, one token each.
+  return [section, imply, ...givenParts.map((part) => part.token)].join(".");
 }
 
 /**
@@ -490,7 +495,11 @@ function modulePath(section, implyParts, givenParts) {
  */
 function fitModulePath(section, implyParts, givenParts, max = MODULE_PATH_MAX) {
   const trees = [];
-  for (const part of implyParts) trees.push(part.flat);
+  for (const part of implyParts) {
+    trees.push(part.flat);
+    if (part.left) trees.push(part.left);
+    if (part.right) trees.push(part.right);
+  }
   for (const part of givenParts) trees.push(part);
   let guard = 0;
   while (modulePath(section, implyParts, givenParts).length > max && guard++ < 500) {
@@ -531,7 +540,7 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
     ...expressionPathPart(typeNode),
   }));
   for (const part of implyParts) {
-    if (!implyToken(part)) throw new Error("Could not generate a path token for a conclusion");
+    if (!relationPathToken(part)) throw new Error("Could not generate a path token for a conclusion");
   }
   for (const part of givenParts) {
     if (!part.token) throw new Error(`Could not generate a path token for hypothesis ${part.name}`);
@@ -824,25 +833,37 @@ export function checkExpressionPath(filePath, candidate, lemmaName, options = {}
   const notes = [];
   let ok = section === suggestion.section;
   if (!ok) notes.push(`section "${section}" ≠ "${suggestion.section}"`);
-  let index = 0;
-  suggestion.implyParts.forEach((part, i) => {
-    const { flat, left } = part;
-    const label = `Conclusion ${i + 1}`;
+  // A binary-relation unit consumes `left.relation.right`; other units consume
+  // one token.
+  const consume = (part, label, segmentAt) => {
     if (isSelfInfix(part)) {
-      const got = parts[index++];
-      row(label, got, left?.regex, got === selfInfixToken(part), left?.node);
-      if (i < suggestion.implyParts.length - 1 && parts[index] === CONJUNCTION_MARKER) index++;
+      const got = segmentAt();
+      row(label, got, part.left?.regex, got === selfInfixToken(part), part.left?.node);
       return;
     }
-    match(label, parts[index++], flat);
+    if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
+      match(`${label} LHS`, segmentAt(), part.left);
+      const got = segmentAt();
+      row(`${label} relation`, got, part.relation, got === part.relation, null);
+      match(`${label} RHS`, segmentAt(), part.right);
+      return;
+    }
+    match(label, segmentAt(), part.flat ?? part);
+  };
+  let index = 0;
+  const nextPart = () => parts[index++];
+  suggestion.implyParts.forEach((part, i) => {
+    consume(part, `Conclusion ${i + 1}`, nextPart);
     if (i < suggestion.implyParts.length - 1 && parts[index] === CONJUNCTION_MARKER) index++;
   });
   // Everything after the conclusion tokens is the givens (no `of` marker).
   const givens = parts.slice(index);
-  for (let i = 0; i < Math.max(givens.length, suggestion.givenParts.length); i++) {
-    const expected = suggestion.givenParts[i];
-    match(expected ? `Given ${i + 1} (${expected.name})` : "Extra given", givens[i], expected);
+  let gi = 0;
+  const nextGiven = () => givens[gi++];
+  for (const [i, expected] of suggestion.givenParts.entries()) {
+    consume(expected, `Given ${i + 1} (${expected.name})`, nextGiven);
   }
+  while (gi < givens.length) row("Extra given", nextGiven(), undefined, false, null);
   const table = [
     renderTable(rows),
     ...(notes.length ? ["", `× ${notes.join("; ")}`] : []),
@@ -885,24 +906,40 @@ export function checkProposedPath(filePath, candidate, lemmaName, options = {}) 
     rows.push({ token: segment, lean: "(unexpected segment)", regex: undefined, ok: false, mode: "surplus", detail: "surplus segment" });
   };
 
-  suggestion.implyParts.forEach((part, i) => {
-    const { flat, left } = part;
-    const label = `conclusion ${i + 1}`;
-    if (isSelfInfix(part) && proposed[index] === selfInfixToken(part)) {
-      const seg = proposed[index++];
-      rows.push({ token: seg, lean: lean(part), regex: part.left?.patterns?.[0]?.regex, ok: true, mode: "self" });
-      if (i < suggestion.implyParts.length - 1 && proposed[index] === CONJUNCTION_MARKER) index++;
+  const relationRow = (segment, part, label) => {
+    const ok = segment === part.relation;
+    rows.push({
+      token: segment ?? "(missing)", lean: "", regex: part.relation, ok,
+      mode: ok ? "relation" : segment ? "no" : "missing",
+      detail: ok ? undefined : segment ? `expected relation "${part.relation}"` : `missing ${label} segment`,
+    });
+  };
+  const consume = (part, label, segmentAt) => {
+    if (isSelfInfix(part)) {
+      const seg = segmentAt.next();
+      rows.push({ token: seg, lean: lean(part), regex: part.left?.patterns?.[0]?.regex, ok: seg === selfInfixToken(part), mode: "self" });
       return;
     }
-    addRow(proposed[index++], flat, label);
-    if (i < suggestion.implyParts.length - 1 && proposed[index] === CONJUNCTION_MARKER) index++;
+    if (part.relation && isRealPathToken(part.left?.token) && isRealPathToken(part.right?.token)) {
+      addRow(segmentAt.next(), part.left, `${label} LHS`);
+      relationRow(segmentAt.next(), part, `${label} relation`);
+      addRow(segmentAt.next(), part.right, `${label} RHS`);
+      return;
+    }
+    addRow(segmentAt.next(), part.flat ?? part, label);
+  };
+  const partAt = { next: () => proposed[index++], peek: () => proposed[index] };
+  suggestion.implyParts.forEach((part, i) => {
+    consume(part, `conclusion ${i + 1}`, partAt);
+    if (i < suggestion.implyParts.length - 1 && partAt.peek() === CONJUNCTION_MARKER) index++;
   });
   const givenSegments = proposed.slice(index);
-  for (let i = 0; i < Math.max(givenSegments.length, suggestion.givenParts.length); i++) {
-    const part = suggestion.givenParts[i];
-    if (part) addRow(givenSegments[i], part, `given ${i + 1} (${part.name})`);
-    else surplus(givenSegments[i]);
+  let gi = 0;
+  const givenAt = { next: () => givenSegments[gi++], peek: () => givenSegments[gi] };
+  for (const [i, part] of suggestion.givenParts.entries()) {
+    consume(part, `given ${i + 1} (${part.name})`, givenAt);
   }
+  while (gi < givenSegments.length) surplus(givenSegments[gi++]);
 
   const table = renderTable(rows);
   return { ok: rows.every((entry) => entry.ok), path: suggestion.path, rows, table };

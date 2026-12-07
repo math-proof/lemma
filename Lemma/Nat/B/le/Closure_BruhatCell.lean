@@ -1,23 +1,14 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.v1.Atlas.Buildings.code.BNPair.NormalizerParabolicProof
 public import Def.v1.Atlas.Buildings.code.BNPair.NormalizerParabolicProof
-open NormalizerParabolic
-open BNPair CellCover CellDisjoint SubgroupOverB
+open NormalizerParabolic BNPair CellCover CellDisjoint SubgroupOverB
 
-
-public section
-
-namespace Definitions
-end Definitions
-namespace NormalizerParabolic
 
 /--
 [B_le_closure_bruhatCell](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem B_le_closure_bruhatCell
+private lemma main
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -38,15 +29,12 @@ private theorem B_le_closure_bruhatCell
   exact (Subgroup.closure (bp.bruhatCell w)).mul_mem
     ((Subgroup.closure (bp.bruhatCell w)).inv_mem hn_cl) hnb_cl
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [bruhatCell_generators_in_subgroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem bruhatCell_generators_in_subgroup
+private lemma bruhatCell_generators_in_subgroup
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -61,15 +49,12 @@ private theorem bruhatCell_generators_in_subgroup
 -- proof
   w_mem_parabolicW_of_cell_sub bp ax Q hBQ _ rfl w hBwB
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [generators_in_closure_bruhatCell](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem generators_in_closure_bruhatCell
+private lemma generators_in_closure_bruhatCell
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -79,17 +64,14 @@ private theorem generators_in_closure_bruhatCell
   w ∈ bp.parabolicSubgroupW { s : B_idx | bp.bruhatCell (M.toCoxeterSystem.simple s) ⊆ (Subgroup.closure (bp.bruhatCell w) : Set G) } := by
 -- proof
   exact bruhatCell_generators_in_subgroup (ax := ax) (w := w) (Q := Subgroup.closure (bp.bruhatCell w))
-    (hBwB := Subgroup.subset_closure) (hBQ := B_le_closure_bruhatCell (w := w))
+    (hBwB := Subgroup.subset_closure) (hBQ := main (w := w))
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [N_lift_in_closure_bruhatCell](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem N_lift_in_closure_bruhatCell
+private lemma N_lift_in_closure_bruhatCell
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -105,15 +87,12 @@ private theorem N_lift_in_closure_bruhatCell
   apply hs
   exact ⟨⟨1, bp.B.one_mem⟩, n, ⟨1, bp.B.one_mem⟩, hn, by simp⟩
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [bruhatCell_sub_closure_B_conjB](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem bruhatCell_sub_closure_B_conjB
+private lemma bruhatCell_sub_closure_B_conjB
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -161,15 +140,12 @@ private theorem bruhatCell_sub_closure_B_conjB
   rw [hg_eq]
   exact Q.mul_mem (Q.mul_mem (hBQ hb₁) hn'_Q) (hBQ hb₂)
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [closure_B_conjB_sub_closure_bruhatCell](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem closure_B_conjB_sub_closure_bruhatCell
+private lemma closure_B_conjB_sub_closure_bruhatCell
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -183,26 +159,23 @@ private theorem closure_B_conjB_sub_closure_bruhatCell
   rw [Subgroup.closure_le]
   intro g hg
   rcases hg with hg_B | hg_conj
-  · exact B_le_closure_bruhatCell hg_B
+  · exact main hg_B
   · obtain ⟨b, hb, hg_eq⟩ := hg_conj
     rw [hg_eq]
     have hn_mem : (n : G) ∈ bp.bruhatCell w :=
       ⟨⟨1, bp.B.one_mem⟩, n, ⟨1, bp.B.one_mem⟩, hn, by simp⟩
     have hn_cl := Subgroup.subset_closure hn_mem
     have hn_inv_cl := (Subgroup.closure (bp.bruhatCell w)).inv_mem hn_cl
-    have hb_cl := B_le_closure_bruhatCell (w := w) hb
+    have hb_cl := main (w := w) hb
     exact (Subgroup.closure (bp.bruhatCell w)).mul_mem
       ((Subgroup.closure (bp.bruhatCell w)).mul_mem hn_inv_cl hb_cl) hn_cl
 
-end NormalizerParabolic
-
-namespace NormalizerParabolic
 
 /--
 [closure_bruhatCell_eq_closure_B_conjB](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem closure_bruhatCell_eq_closure_B_conjB
+private lemma closure_bruhatCell_eq_closure_B_conjB
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -219,13 +192,11 @@ private theorem closure_bruhatCell_eq_closure_B_conjB
     exact bruhatCell_sub_closure_B_conjB (ax := ax) hn
   · exact closure_B_conjB_sub_closure_bruhatCell hn
 
-end NormalizerParabolic
-
 /--
 [B_sub_standardParabolic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem B_sub_standardParabolic_eq
+private lemma B_sub_standardParabolic_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -239,7 +210,7 @@ private theorem B_sub_standardParabolic_eq
 [standardParabolic_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem standardParabolic_mul_eq
+private lemma standardParabolic_mul_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -258,7 +229,7 @@ private theorem standardParabolic_mul_eq
 [standardParabolic_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem standardParabolic_inv_eq
+private lemma standardParabolic_inv_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -275,7 +246,7 @@ private theorem standardParabolic_inv_eq
 [N_lift_mem_subgroup_of_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem N_lift_mem_subgroup_of_conj_eq
+private lemma N_lift_mem_subgroup_of_conj_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -296,7 +267,7 @@ private theorem N_lift_mem_subgroup_of_conj_eq
 [bruhatCell_sub_of_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem bruhatCell_sub_of_conj_eq
+private lemma bruhatCell_sub_of_conj_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -317,7 +288,7 @@ private theorem bruhatCell_sub_of_conj_eq
 [normalizer_in_parabolic_from_bnpair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/BNPair/NormalizerParabolicProof.lean)
 -/
 @[path]
-private theorem normalizer_in_parabolic_from_bnpair_eq
+private lemma normalizer_in_parabolic_from_bnpair_eq
   [Group G]
   {M : CoxeterMatrix B_idx}
   {bp : BNPair G M}
@@ -329,3 +300,4 @@ private theorem normalizer_in_parabolic_from_bnpair_eq
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-07

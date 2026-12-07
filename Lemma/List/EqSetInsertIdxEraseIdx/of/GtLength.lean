@@ -5,7 +5,7 @@ public import Lemma.List.Set.eq.AppendTake__Cons_Drop.of.GtLength
 public import Lemma.List.TakeInsertIdx.eq.Take.of.Ge
 public import Lemma.List.TakeEraseIdx.eq.Take.of.Ge
 public import Theorem.List.DropInsertIdx.eq.Drop.of.Lt
-public import Theorem.List.DropEraseIdx.eq.Drop.of.Le
+public import Lemma.List.DropEraseIdx.eq.Drop.of.Le
 open List Nat
 public section
 

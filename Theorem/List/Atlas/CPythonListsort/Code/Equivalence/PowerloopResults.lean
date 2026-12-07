@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
-public import Theorem.List.Atlas.CPythonListsort.Code.Equivalence.Powerloop
+public import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.Powerloop
 
 public section
 
@@ -230,7 +230,7 @@ public lemma powerloopTraceSafe_of_bounds
       ⟨hn, haNonnegative, hbNonnegative, hab.le, haFit, hbFit⟩
     simp only [PowerloopTraceSafe, hstopped, Bool.false_eq_true, ite_false]
     refine ⟨hsafe, ?_⟩
-    have heq := powerloopStep_eq_spec n state hsafe
+    have heq := List.Atlas.CPythonListsort.Code.Equivalence.Powerloop.powerloopStep_eq_spec n state hsafe
     have hstateStopped : state.toNatState.stopped = false := by
       simpa [PowerloopState.toNatState] using hstopped
     have hstep := powerloopNatStep_bounds n.toNat state.toNatState
@@ -725,7 +725,7 @@ public lemma powerloopResult
   have htrace := powerloopTraceSafetyCore s1 n1 n2 n hvalid
   have hprojection :
     (powerloopTraced s1 n1 n2 n).toNatState = powerloopNatSpec s1 n1 n2 n := by
-    apply powerloopTraced_eq_spec
+    apply List.Atlas.CPythonListsort.Code.Equivalence.Powerloop.powerloopTraced_eq_spec
     · simpa using hbounds.2.2.2.1
     · simpa [Nat.add_assoc] using hbounds.2.2.2.2.1
     · exact htrace

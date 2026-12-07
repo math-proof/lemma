@@ -28,7 +28,7 @@ export function scanImportsAndOpens(P) {
     for (let i = 0; i < lines.length; i++) {
         const line = lines[i];
         if (!/^open\b/.test(line) && !/^\s*$/.test(raw[i])) blankGap = false;
-        let m = /^import\s+(\S+)/.exec(line);
+        let m = /^(?:(?:public|private)\s+)?import\s+(\S+)/.exec(line);
         if (m) {
             imports.push({ module: m[1], line: i + 1, code: raw[i] });
             continue;

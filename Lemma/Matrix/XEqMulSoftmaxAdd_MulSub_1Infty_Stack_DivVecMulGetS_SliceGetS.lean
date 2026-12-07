@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.All_LtGetS.All_Eq_Min_Add.All_Eq_Max_ModAddSub.Dilated
+import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.Dvd
 open Matrix Hyperreal Vector
 open scoped Matrix
 
@@ -30,12 +30,12 @@ private lemma main
 -- imply
   let β (i : Fin n) : ℕ := (i : ℕ) - l
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).band_part l u 1
-  ((A : ℝ* ^ [n, n]) + (Ξ - 1) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - 1) * ∞).softmax *
+    (V : ℝ* ^ [n, d_z]) ≈
     ↑([i < n] (A.exp[i][β[i]:ζ[i]] ᵥ* V[β[i]:ζ[i]] /
         A.exp[i][β[i]:ζ[i]].sum) : ℝ ^ [n, d_z]) := by
 -- proof
-  intro β ζ Ξ
+  intro β ζ
   have hβ (i : Fin n) :
     β[i] = (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % 1).toNat := by
     simp only [β, getElem_fin_fin_apply]
@@ -47,7 +47,7 @@ private lemma main
       have hle : (i : ℤ) - l ≤ 0 := by omega
       rw [max_eq_right hle, Int.toNat_eq_zero.mpr hle]
       rfl
-  convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.All_LtGetS.All_Eq_Min_Add.All_Eq_Max_ModAddSub.Dilated
+  convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.Dvd
     (d := 1) (h_dl := one_dvd _) A V using 1
   congr
   funext i j

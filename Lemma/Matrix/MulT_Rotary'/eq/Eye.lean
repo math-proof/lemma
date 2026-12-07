@@ -17,4 +17,4 @@ private lemma main
   simp [EqRotary'01]
 
 
--- created on 2026-11-28
+-- created on 2023-06-16

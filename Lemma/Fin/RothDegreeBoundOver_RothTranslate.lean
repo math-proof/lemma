@@ -1,6 +1,6 @@
 module
 public import Instance.Data.Fin.Fun
-public import Theorem.Fin.RothMvHasse.eq.Zero.of.Lt
+public import Lemma.Fin.RothMvHasse.eq.Zero.of.Lt
 public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 open MathlibExt.NumberTheory.RothAuxiliary Fin Set
 

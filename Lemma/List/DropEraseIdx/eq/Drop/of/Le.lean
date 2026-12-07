@@ -1,14 +1,19 @@
-import Lemma.List.EqEraseIdx.of.LeLength
-import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
-import Lemma.List.DropAppend.eq.Drop.of.LeLength
-import Lemma.List.LengthTake.eq.Min_Length
-import Lemma.Nat.Ge_Min.of.Ge
-import Lemma.Nat.EqMin.of.Lt
-import Lemma.Nat.AddAdd
-import Lemma.Nat.EqAdd_Sub.of.Ge
+module
+public import Lemma.List.EqEraseIdx.of.LeLength
+public import Lemma.List.EraseIdx.eq.Append_Drop_Add_1
+public import Lemma.List.DropAppend.eq.Drop.of.LeLength
+public import Lemma.List.LengthTake.eq.Min_Length
+public import Lemma.Nat.Ge_Min.of.Ge
+public import Lemma.Nat.EqMin.of.Lt
+public import Lemma.Nat.AddAdd
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=List.DropEraseIdx.eq.Drop.of.Le)
+-/
 @[path]
 private lemma main
 -- given
@@ -24,8 +29,8 @@ private lemma main
     ·
       rw [EqMin.of.Lt h_i]
       simp
-      have hi : i + 1 + (j - i) = j + 1 := by omega
-      rw [hi]
+      rw [AddAdd.comm]
+      rw [EqAdd_Sub.of.Ge h]
     ·
       apply Ge_Min.of.Ge h
   else
@@ -35,3 +40,4 @@ private lemma main
 
 
 -- created on 2025-10-03
+-- updated on 2026-12-07

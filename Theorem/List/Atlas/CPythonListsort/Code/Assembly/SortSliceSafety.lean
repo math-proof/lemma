@@ -4,7 +4,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Structure.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
 public import Theorem.CPythonListsort.Code.Assembly.SortSliceSafety
 

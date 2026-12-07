@@ -33,5 +33,5 @@ private lemma main
   apply ExpectCondMulVec.eq.MulVec_ExpectCond A hf
 
 
--- created on 2026-09-23
+-- created on 2024-02-27
 -- updated on 2026-11-28

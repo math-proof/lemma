@@ -23,13 +23,6 @@ import { spawn } from 'node:child_process';
 import { REPO_ROOT } from './lean/modulePath.js';
 
 const SHELL = process.env.SHELL || '/bin/bash';
-/**
- * Server-originated WebSocket ping. The browser cannot send ping frames.
- * A missing pong does not close the socket: Windows localhost forwarding
- * does not deliver the browser's pong, and treating that as a dead peer
- * killed a live htop. The shell lasts until the connection itself closes.
- */
-const PING_INTERVAL_MS = 20_000;
 
 function clampInt(v, lo, hi, fallback) {
   const n = parseInt(v, 10);
@@ -65,39 +58,66 @@ export function attachTerminalPty(ws, req) {
   });
 
   let dead = false;
-  let pingTimer = null;
-  const send = (chunk) => {
-    try { if (ws.readyState === 1 /* ws.OPEN */) ws.send(chunk); } catch { /* socket gone */ }
+  // PTY reads are slices of Node's buffer pool. `ws` sends that slice as the
+  // frame body without copying it, and the next read can overwrite the pool
+  // before the socket drains. A full-screen repaint (htop) does that, the
+  // browser sees a broken frame, and it closes the socket. Copy, then merge
+  // one animation frame into a single message.
+  let pending = [];
+  let flushTimer = null;
+  const flush = () => {
+    flushTimer = null;
+    if (dead || pending.length === 0) return;
+    if (ws.readyState !== 1) {
+      if (ws.readyState === 0) flushTimer = setTimeout(flush, 16);
+      else pending = [];
+      return;
+    }
+    const chunk = pending.length === 1 ? pending[0] : Buffer.concat(pending);
+    pending = [];
+    try { ws.send(chunk); } catch { /* close handler tears the shell down */ }
   };
-  const stopKeepalive = () => {
-    if (pingTimer) clearInterval(pingTimer);
-    pingTimer = null;
+  const enqueue = (chunk) => {
+    if (dead || !chunk || chunk.length === 0) return;
+    pending.push(Buffer.from(chunk));
+    if (!flushTimer) flushTimer = setTimeout(flush, 16);
   };
-  const teardown = () => {
+  const teardown = (why) => {
     if (dead) return;
     dead = true;
-    stopKeepalive();
+    if (flushTimer) clearTimeout(flushTimer);
+    flushTimer = null;
+    if (pending.length && ws.readyState === 1) {
+      const chunk = pending.length === 1 ? pending[0] : Buffer.concat(pending);
+      try { ws.send(chunk); } catch { /* socket gone */ }
+    }
+    pending = [];
+    if (why && why !== 'ws-close') console.error('[terminal]', why);
     try { child.stdin.end(); } catch { /* noop */ }
     try { child.kill('SIGHUP'); } catch { /* noop */ }
     setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* noop */ } }, 1500);
     try { ws.close(); } catch { /* noop */ }
   };
-  // Ping is a control frame, not a `message`, so it is never written to the
-  // PTY stdin. A missing pong is ignored; only a real close tears the shell down.
-  pingTimer = setInterval(() => {
-    if (dead || ws.readyState !== 1) return;
-    try { ws.ping(); } catch { /* close handler tears the shell down */ }
-  }, PING_INTERVAL_MS);
+  // No WebSocket ping frames. The browser cannot send them, and Windows
+  // localhost forwarding does not return the pong; a ping on that path is
+  // what closed a live htop. The shell lasts until this connection closes.
+  // TCP keepalive reaps a vanished peer without a frame the browser can see.
+  try { ws._socket?.setKeepAlive(true, 60_000); } catch { /* noop */ }
+  try { ws._socket?.setTimeout(0); } catch { /* noop */ }
+  try { ws._socket?.setNoDelay(true); } catch { /* noop */ }
 
-  child.stdout.on('data', send);
-  child.stderr.on('data', send); // script's own output (none with -q) + any stray writes
-  child.on('error', (e) => send(Buffer.from(`\r\n[terminal error: ${String(e?.message || e)}]\r\n`)));
-  child.on('close', () => { send(Buffer.from('\r\n')); teardown(); });
+  child.stdout.on('data', enqueue);
+  child.stderr.on('data', enqueue); // script's own output (none with -q) + any stray writes
+  child.on('error', (e) => enqueue(Buffer.from(`\r\n[terminal error: ${String(e?.message || e)}]\r\n`)));
+  child.on('close', (code, signal) => {
+    enqueue(Buffer.from('\r\n'));
+    teardown(`pty exit ${code ?? ''} ${signal || ''}`.trim());
+  });
 
   ws.on('message', (msg) => {
     if (dead) return;
     try { child.stdin.write(msg); } catch { /* noop */ }
   });
-  ws.on('close', teardown);
-  ws.on('error', teardown);
+  ws.on('close', (code) => teardown(code === 1000 || code === 1001 ? 'ws-close' : `ws close ${code}`));
+  ws.on('error', (e) => teardown(`ws error ${String(e?.message || e)}`));
 }

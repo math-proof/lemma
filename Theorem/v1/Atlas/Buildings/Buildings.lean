@@ -3,7 +3,7 @@ public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineCoxeterHypProof
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.AffineCriterion.Part2
 public import Theorem.Real.Ge_0.of.In_pos
 public import Lemma.Real.Any_All_GeNormGetE0.of.All_All_EqGetEAdd_GetE0.All_Disjoint.NonemptySet.IsOpenSet
-public import Theorem.Real.IsWInvariantEuclideanDist
+public import Lemma.Real.IsWInvariantEuclideanDist
 public import Theorem.Matrix.Any_Gt_0AndAll_EqEuclideanDist_Mul_EuclideanDistAndEqChamberDiameter_Mul_ChamberDiameter.of.All_Eq_VertexMap
 public import Theorem.Real.Zero.notin.AffineHyperplane.of.All_Gt_0
 public import Theorem.Real.BilinForm.eq.One.of.In_Standardpos
@@ -24,7 +24,7 @@ public import Lemma.Set.All_In_StandardParabolic
 public import Theorem.Fin.T.eq.B
 public import Lemma.Real.In_G.of.All_Eq_SimpleToCoxeterSystemAndEqGMulMul_G.In_Tt
 public import Theorem.Nat.Tt.le.Bt
-public import Theorem.Nat.B.le.Closure_BruhatCell
+public import Lemma.Nat.B.le.Closure_BruhatCell
 public import Theorem.Nat.NonemptyBruhatCell
 public import Lemma.Group.Atlas.v1.Buildings.code.BNPair.Parabolics
 public import Lemma.Group.Atlas.v1.Buildings.code.BNPair.PropositionParabolics
@@ -111,7 +111,7 @@ public import Lemma.Nat.OrderOfMul.of.All_EqMul_1
 public import Theorem.Nat.Any_And_EqAdd_1AndAll_Eq_Add_1.of.Gt.All_Eq_Add_1OrEqAdd_1.Eq_0
 public import Lemma.Set.InjectiveDeletionCanonicalHom.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
 public import Lemma.List.AddLengthEraseIdxEraseIdx2.eq.Length.of.Lt_Length.Lt
-public import Theorem.Real.IsPositive_Sigma.of.Eq_0.All_Eq_0.IsPositive.Ne
+public import Lemma.Real.IsPositive_Sigma.of.Eq_0.All_Eq_0.IsPositive.Ne
 public import Lemma.Real.SinMulAdd_2.eq.SubMulMul2CosSinMulAdd_1SinMul
 public import Theorem.Nat.SatisfiesExchangeCondition
 public import Theorem.Nat.SatisfiesDeletionCondition.of.SignChangeExchangeHyp

@@ -85,5 +85,5 @@ private lemma main
         rw [← PnkdAdd_1.eq.Sum_MulPnkdP1kd.of.All_EqReal (M := M) h₆ θ n sₜ z]
 
 
--- created on 2026-11-13
+-- created on 2023-03-30
 -- updated on 2026-11-18

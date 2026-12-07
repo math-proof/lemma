@@ -8,7 +8,7 @@ public import Def.CPythonListsort.Code.Transcription.MergeHi.Part5
 public import Def.CPythonListsort.Code.Transcription.MergeHi.Part6
 public import Structure.CPythonListsort.Code.Transcription.MergeState.Part2
 public import Def.CPythonListsort.Code.Transcription.MergeState.Part2
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 
 public section
 
@@ -991,7 +991,7 @@ private theorem copyTempDecr_layoutFrame
     exact copyTempToData_layoutFrame _ _ _ _ hcopy
 attribute [aesop safe forward] copyDataDecr_layoutFrame copyTempDecr_layoutFrame
   copyTempToData_layoutFrame
-attribute [aesop safe forward] SortSlice.memmove_entries_size_of_eq_some
+attribute [aesop safe forward] List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some
 
 end CPythonListsort
 
@@ -1032,7 +1032,7 @@ private theorem mergeHiCopyA_layoutFrame
   split at h <;> simp_all
   split at h <;> simp_all
   subst result
-  have hmove := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ ‹_›
+  have hmove := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _ ‹_›
   have hcopy := copyTempToData_layoutFrame _ _ _ _ ‹_›
   simp_all [mergeHiLayoutFrame]
 
@@ -1158,7 +1158,7 @@ private theorem mergeHiGallopRound_layoutFrame
     exact (mergeHiGallopB_layoutFrame _ _ _ hnext _ ‹_›).trans
       ((copyTempDecr_layoutFrame _ _ _ _ ‹mergeHiCopyTempDecr? _ _ _ = some _›).trans
         (by
-          have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
+          have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
             (by simpa [mergeDataMemmove?] using ‹mergeDataMemmove? _ _ _ _ _ = some _›)
           unfold mergeHiLayoutFrame at *
           simp [hsize]))
@@ -1166,7 +1166,7 @@ private theorem mergeHiGallopRound_layoutFrame
     exact (hnext _ _ ‹_›).trans
       ((copyTempDecr_layoutFrame _ _ _ _ ‹mergeHiCopyTempDecr? _ _ _ = some _›).trans
         (by
-          have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
+          have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
             (by simpa [mergeDataMemmove?] using ‹mergeDataMemmove? _ _ _ _ _ = some _›)
           unfold mergeHiLayoutFrame at *
           simp [hsize]))
@@ -1174,14 +1174,14 @@ private theorem mergeHiGallopRound_layoutFrame
     exact (hnext _ _ ‹_›).trans
       (by unfold mergeHiLayoutFrame; rfl)
   all_goals try
-    (have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
+    (have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
         (by simpa [mergeDataMemmove?] using ‹mergeDataMemmove? _ _ _ _ _ = some _›)
      simp [mergeHiLayoutFrame, hsize])
   all_goals try
     simpa [mergeHiLayoutFrame] using
       ((copyTempDecr_layoutFrame _ _ _ _ ‹mergeHiCopyTempDecr? _ _ _ = some _›).trans
         (by
-          have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
+          have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
             (by simpa [mergeDataMemmove?] using ‹mergeDataMemmove? _ _ _ _ _ = some _›)
           unfold mergeHiLayoutFrame
           simp [hsize]))
@@ -1190,7 +1190,7 @@ private theorem mergeHiGallopRound_layoutFrame
       ((mergeHiGallopB_layoutFrame _ _ _ hnext _ ‹_›).trans
         ((copyTempDecr_layoutFrame _ _ _ _ ‹mergeHiCopyTempDecr? _ _ _ = some _›).trans
           (by
-            have hsize := SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
+            have hsize := List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some _ _ _ _ _
               (by simpa [mergeDataMemmove?] using ‹mergeDataMemmove? _ _ _ _ _ = some _›)
             unfold mergeHiLayoutFrame
             simp [hsize])))

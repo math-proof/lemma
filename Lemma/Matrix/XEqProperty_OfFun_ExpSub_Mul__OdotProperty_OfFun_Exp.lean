@@ -41,4 +41,4 @@ private lemma main
   ring
 
 
--- created on 2026-11-30
+-- created on 2020-12-27

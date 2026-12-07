@@ -1,22 +1,22 @@
 module
-
-public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
-
-public section
-
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.RothMvHasse_Single1.eq.Pderiv)
+
 [rothMvHasse_single_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Fin.RothMvHasse_Single1.eq.Pderiv
+@[path]
+private lemma main
   {m : ℕ}
+-- given
   (h : Fin m) (P : MvPolynomial (Fin m) ℚ) :
 -- imply
-  rothMvHasse (Finsupp.single h 1) P = MvPolynomial.pderiv h P := by
+  rothMvHasse (Finsupp.single h 1) P = P.pderiv h := by
 -- proof
   ext i
   rw [CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex,
@@ -39,3 +39,4 @@ public theorem Fin.RothMvHasse_Single1.eq.Pderiv
 
 
 -- created on 2026-10-21
+-- updated on 2026-12-07

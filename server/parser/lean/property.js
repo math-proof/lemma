@@ -170,6 +170,9 @@ export class LeanProperty extends LeanBinary {
         const rhs = this.rhs;
         if (rhs instanceof L.LeanToken) {
             switch (rhs.text) {
+                case 'arg':
+                    if (!LeanProperty.isNamespace(lhs)) return [lhs.toLatex(syntax)];
+                    break;
                 case 'cos':
                 case 'sin':
                 case 'tan':
@@ -326,6 +329,9 @@ export class LeanProperty extends LeanBinary {
                     if (arg) {
                         return '{\\color{RoyalBlue} e} ^ {%s}';
                     }
+                    break;
+                case 'arg':
+                    if (!LeanProperty.isNamespace(lhs)) return '\\arg {%s}';
                     break;
                 case 'cos':
                 case 'sin':
