@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(contains_p):
     arg_p, domain = contains_p.of(Element)
     p = arg_p.of(Arg)

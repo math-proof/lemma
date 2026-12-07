@@ -14,6 +14,13 @@ this is designed for `E:\github\py` or `~/github/py` project, ie: you're working
 - Open the summary at http://localhost:8080/py/ and check that the unformalized list is empty. If it is not empty, some paths might have been neglected in a rename. If you cannot find it in the rename log, find the most similar lean path for the py lemma; repeat the previous steps.
 - `git add .`, commit, and push.
 
+### Debugging a proof failure after a rename
+
+- Compare the renamed file with the original using `git log --follow -p -- <old-path>` and `git show HEAD:<old-path>` (or the last commit that contains the old path). Check whether the proof steps changed and how the old module name expressed its premises.
+- A rename can change how `@apply` infers the statement from the module name. If the old proof expected a separate premise at `Eq[0]` but the renamed lemma produces an equivalence there, add `@apply(given=True)` to restore the original implication. Confirm this against the old statement before changing the decorator.
+- The cubic-root rename from `Set.Eq.of.In.cubic_root.third` exposed this issue when `Nat.InMul.of.In_Ico.Gt_0.apply(Eq[0], 3)` received an equivalence instead of an interval-membership premise. The explicit decorator restored the premise and the existing proof passed.
+- Verify the renamed module with `run.run_with_module`, then rerun `ps1/run.ps1`. If Windows console encoding hides the proof error, set `$env:PYTHONUTF8 = '1'` for the run.
+
 ## Unformalized lemma
 If an unformalized lemma is detected:
 - Find its Lean equivalent and its Lean file path.
