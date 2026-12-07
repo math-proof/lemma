@@ -6,8 +6,8 @@ this is designed for `E:\github\py` or `~/github/py` project, ie: you're working
 - Rename a py lemma using `sh/rename.sh`.
 - Execute `ps1/run.ps1`, fixing errors if necessary. Do not modify the given, imply, or proof body. The result should be like:
 
-  proved = 4043
-  total = 4291
+  proved = 4042
+  total = 4288
   failed = 0
   plausible = 0
 
