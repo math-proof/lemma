@@ -5,6 +5,7 @@ import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Lemma.Vector.GetUnflatten.eq.Get_AddMul
 open Tensor List Nat Vector Bool
 
 

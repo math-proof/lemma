@@ -1,19 +1,14 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.Analysis.Complex.Wiman.TwoPowerBadSets
-open Filter MeasureTheory Set
+open Filter MeasureTheory Set Complex
 open scoped ENNReal
-open Complex
 
-
-public section
 
 /--
 [exists_finite_wimanExceptionalSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/TwoPowerBadSets.lean)
 -/
 @[path]
-theorem exists_finite_wimanExceptionalSet
+private lemma main
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -26,7 +21,7 @@ theorem exists_finite_wimanExceptionalSet
     wimanGrowth f x ^ (81 / 64 : ℝ) := by
 -- proof
   obtain ⟨a, hgpos_a, hgmono_a, hdmono_a, hC2, hd_atTop⟩ :=
-    Complex.Wiman.LogMajorantRegularity (f := f) hf htrans
+    Wiman.LogMajorantRegularity (f := f) hf htrans
   have hd_eventually_pos : ∀ᶠ x : ℝ in atTop, 0 < deriv (wimanGrowth f) x :=
     hd_atTop.eventually (eventually_gt_atTop 0)
   obtain ⟨b, hdb⟩ := eventually_atTop.1 hd_eventually_pos
@@ -61,11 +56,11 @@ theorem exists_finite_wimanExceptionalSet
   have hxfirst :
     x ∉ Real.powerGrowthBadSet (wimanGrowth f) (9 / 8 : ℝ) x₀ := by
     intro hbad
-    exact hxgood (by exact Or.inl hbad)
+    exact hxgood (Or.inl hbad)
   have hxsecond :
     x ∉ Real.powerGrowthBadSet (deriv (wimanGrowth f)) (9 / 8 : ℝ) x₀ := by
     intro hbad
-    exact hxgood (by exact Or.inr hbad)
+    exact hxgood (Or.inr hbad)
   have hfirst :
     deriv (wimanGrowth f) x < wimanGrowth f x ^ (9 / 8 : ℝ) := by
     simpa only [Real.powerGrowthBadSet, mem_ofPred_eq, hx, true_and, not_le] using hxfirst
@@ -80,8 +75,7 @@ theorem exists_finite_wimanExceptionalSet
   have hgx : 0 < wimanGrowth f x := hgpos x hx
   have hdx : 0 < deriv (wimanGrowth f) x := hdpos x hx
   calc
-    iteratedDeriv 2 (wimanGrowth f) x ≤
-      deriv (wimanGrowth f) x ^ (9 / 8 : ℝ) := hsecond.le
+    _ ≤ deriv (wimanGrowth f) x ^ (9 / 8 : ℝ) := hsecond.le
     _ ≤ (wimanGrowth f x ^ (9 / 8 : ℝ)) ^ (9 / 8 : ℝ) :=
       Real.rpow_le_rpow hdx.le hfirst.le (by norm_num)
     _ = wimanGrowth f x ^ ((9 / 8 : ℝ) * (9 / 8 : ℝ)) :=
@@ -89,6 +83,5 @@ theorem exists_finite_wimanExceptionalSet
     _ = wimanGrowth f x ^ (81 / 64 : ℝ) := by norm_num
 
 
-
 -- created on 2026-10-20
--- updated on 2026-11-23
+-- updated on 2026-12-07

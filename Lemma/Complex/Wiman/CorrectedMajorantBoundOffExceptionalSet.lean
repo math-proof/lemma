@@ -1,19 +1,15 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
-public import Theorem.Analysis.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
-open Filter MeasureTheory Set
+public import Theorem.Analysis.Complex.Wiman.CorrectedRosenbloom.Part2
+public import Lemma.Complex.Wiman.TwoPowerBadSets
+open Filter MeasureTheory Set Complex
 open scoped ENNReal
-open Complex
 
-
-public section
 
 /--
 [wimanMajorant_bound_off_exceptionalSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Complex/Wiman/CorrectedMajorantBoundOffExceptionalSet.lean)
 -/
 @[path]
-theorem wimanMajorant_bound_off_exceptionalSet
+private lemma main
   {f : ℂ → ℂ}
 -- given
   (hf : Differentiable ℂ f)
@@ -27,8 +23,8 @@ theorem wimanMajorant_bound_off_exceptionalSet
     (1 + wimanGrowth f x ^ (81 / 128 : ℝ)) := by
 -- proof
   obtain ⟨xE, hEfinite, hEbound⟩ :=
-    exists_finite_wimanExceptionalSet (f := f) hf htrans
-  obtain ⟨xP, hpos, _, _, _, _⟩ := Complex.Wiman.LogMajorantRegularity (f := f) hf htrans
+    Wiman.TwoPowerBadSets (f := f) hf htrans
+  obtain ⟨xP, hpos, _, _, _, _⟩ := Wiman.LogMajorantRegularity (f := f) hf htrans
   let x₀ : ℝ := max xE xP
   have hxE : xE ≤ x₀ := le_max_left _ _
   have hxP : xP ≤ x₀ := le_max_right _ _
@@ -65,8 +61,7 @@ theorem wimanMajorant_bound_off_exceptionalSet
     (wimanTerm_nonneg (f := f) (r := Real.exp x) (n := 0)).trans
       (wimanTerm_le_wimanMaximumTerm (f := f) (r := Real.exp x) (n := 0) hf)
   calc
-    wimanMajorant f (Real.exp x) ≤
-      8 * wimanMaximumTerm f (Real.exp x) *
+    _ ≤ 8 * wimanMaximumTerm f (Real.exp x) *
         (1 + Real.sqrt (iteratedDeriv 2 (wimanGrowth f) x)) :=
       wimanMajorant_le_eight_mul_maximumTerm (f := f) (x := x) hf
     _ ≤ 8 * wimanMaximumTerm f (Real.exp x) *
@@ -79,6 +74,5 @@ theorem wimanMajorant_bound_off_exceptionalSet
       rw [hsqrt]
 
 
-
 -- created on 2026-10-20
--- updated on 2026-11-23
+-- updated on 2026-12-07

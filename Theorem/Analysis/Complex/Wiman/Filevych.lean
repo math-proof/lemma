@@ -3,7 +3,7 @@ public import Theorem.Complex.Wiman.CorrectedEstimateAbsorption
 public import Theorem.Measure.Lebesgue.Finite
 public import Lemma.Complex.Wiman.MaximumTermTendsToInfinity
 public import Theorem.Analysis.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
-public import Theorem.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
+public import Lemma.Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet
 public import Lemma.Complex.Wiman.MaximumModulusLeMajorant
 public import Lemma.Complex.Wiman.MaximumTermLeModulus
 public import Theorem.Analysis.Complex.Wiman.MaximumModulusLeMajorant

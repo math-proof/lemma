@@ -1,11 +1,11 @@
 # Rep
 
-Agent scope: `Lemma/Rep` (agent name `Rep`). Follows the parent [`Lemma/AGENTS.md`](../AGENTS.md) and the root [`AGENTS.md`](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/Rep` (agent name `Rep`). Follows the parent [Lemma](../AGENTS.md) and the root [md](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
 - Create, prove, and refactor lemma modules under `Lemma/Rep/**`, including the nested directories that encode lemma paths.
 - Work on representations packaged in `Rep k G`, plus Galois and arithmetic representations, ideles, Selmer groups, and Tate cohomology.
-- Use the scripts listed in the parent [`Lemma/AGENTS.md`](../AGENTS.md), including its path and deletion tools when moving or removing a module.
+- Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [`AGENTS.md`](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [md](../../AGENTS.md).

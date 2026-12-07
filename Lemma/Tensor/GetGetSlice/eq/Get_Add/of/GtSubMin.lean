@@ -35,7 +35,7 @@ private lemma main
   erw [EqUnflattenFlatten]
   erw [GetMap.eq.UFnGet.of.Lt.fin]
   congr
-  apply Eq.of.Val (b := ⟨j + i, by grind⟩)
+  apply Fin.Eq.of.Val (b := ⟨j + i, by grind⟩)
   simp
   have h_idx := GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0 (a := (j : ℤ)) (b := (n : ℤ)) (d := 1) (N := X.length) (by decide) ⟨i, by simpa [← h_m, LengthSlice.eq.SubMin]⟩
   simp [EqAdd_Mul_DivSub1Sign_2] at h_idx

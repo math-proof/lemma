@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Data.Set.Sets
-public import Theorem.Rat.LtDivS.of.Lt.Gt_0
+public import Lemma.Rat.LtDivS.of.Lt.Gt_0
 public import Lemma.Rat.LeDivS.of.Le.Gt_0
 open Rat
 public section

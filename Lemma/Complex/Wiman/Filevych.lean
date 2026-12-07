@@ -37,7 +37,7 @@ lemma exists_wiman_radius_two_thirds
     Real.log (wimanMaximumTerm f r) ^ (2 / 3 : ℝ) := by
 -- proof
   obtain ⟨C, x₀, hC, hfinite, hmajorant⟩ :=
-    wimanMajorant_bound_off_exceptionalSet (f := f) hf htrans
+    Complex.Wiman.CorrectedMajorantBoundOffExceptionalSet (f := f) hf htrans
   obtain ⟨U, _hU, habsorb⟩ :=
     eventually_absorb_corrected_wiman_exponent C hC
   have hrequirements :

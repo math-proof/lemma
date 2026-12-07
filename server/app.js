@@ -68,6 +68,7 @@ import wsPkg from 'ws';
 // `.WebSocketServer`. Support both so the named import works across versions.
 const WebSocketServer = wsPkg.WebSocketServer || wsPkg.Server;
 import { attachTerminalPty } from './terminalPty.js';
+import { findLeanDefinition } from './lean/definitionLookup.js';
 
 // Local development enables the shell; deployment sets LEAN_TERMINAL=disabled.
 const TERMINAL_ENABLED = process.env.LEAN_TERMINAL !== 'disabled';
@@ -434,6 +435,16 @@ app.get('/:userSegment/api/lean/module.json', ensureProjectUser, async (req, res
     res.json(await findLeanModule(String(req.query.name ?? '')));
   } catch (e) {
     console.error('[lean module]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/** Resolve a qualified declaration name to a source file and line (`rg` over `*.lean`). */
+app.get('/:userSegment/api/lean/definition.json', ensureProjectUser, async (req, res) => {
+  try {
+    res.json(await findLeanDefinition(String(req.query.name ?? '')));
+  } catch (e) {
+    console.error('[lean definition]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });

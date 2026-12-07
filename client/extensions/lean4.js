@@ -12,6 +12,32 @@
 
 const IMPORT_RE = /^\s*(?:public\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)/;
 
+/** A Lean identifier character, including `«»`-escaped segments and `'`. */
+function isIdentChar(ch) {
+	return /[\p{L}\p{N}_'«»]/u.test(ch);
+}
+
+/**
+ * Dotted name containing the 1-based caret column.
+ * `dsimp only [Matrix.band_part, Matrix.of_apply]` yields `Matrix.band_part`
+ * or `Matrix.of_apply` depending on the column. A caret sitting just after the
+ * name still counts.
+ */
+export function identifierAt(line, col) {
+	const text = String(line || '');
+	if (!text) return '';
+	const partOfName = (n) => n >= 0 && n < text.length && (isIdentChar(text[n]) || text[n] === '.');
+	let i = Math.max(0, (Number(col) || 1) - 1);
+	if (i > text.length) i = text.length;
+	if (!partOfName(i)) i -= 1;
+	if (!partOfName(i)) return '';
+	let start = i;
+	let end = i + 1;
+	while (partOfName(start - 1)) start -= 1;
+	while (partOfName(end)) end += 1;
+	return text.slice(start, end).replace(/^\.+|\.+$/g, '');
+}
+
 /** Lean module name → worktree-relative path ("A.B.c" → "A/B/c.lean"). */
 export function moduleToPath(moduleName) {
 	const parts = [];
@@ -30,11 +56,31 @@ export function moduleToPath(moduleName) {
 async function gotoDefinition(context) {
 	const line = context.getCurrentLine();
 	const match = line && IMPORT_RE.exec(line);
-	if (!match) return false;
-	const rel = moduleToPath(match[1]);
-	if (!rel) return false;
-	const opened = await context.openLeanModule(match[1]);
-	if (!opened) context.showError(`Go to definition: cannot find ${rel}`);
+	if (match) {
+		const rel = moduleToPath(match[1]);
+		if (!rel) return false;
+		const opened = await context.openLeanModule(match[1]);
+		if (!opened) context.showError(`Go to definition: cannot find ${rel}`);
+		return opened;
+	}
+	const name = identifierAt(line, context.getCaretColumn ? context.getCaretColumn() : 1);
+	if (!name) return false;
+	let data = null;
+	try {
+		const url = new URL('api/lean/definition.json', document.baseURI || location.href);
+		url.searchParams.set('name', name);
+		const res = await fetch(url);
+		data = await res.json();
+	} catch (e) {
+		context.showError(`Go to definition: cannot find ${name}`);
+		return false;
+	}
+	if (!data || !data.ok || !data.path) {
+		context.showError(`Go to definition: cannot find ${name}`);
+		return false;
+	}
+	const opened = await context.openFileAt(data.path, data.line, data.column);
+	if (!opened) context.showError(`Go to definition: cannot find ${data.path}`);
 	return opened;
 }
 

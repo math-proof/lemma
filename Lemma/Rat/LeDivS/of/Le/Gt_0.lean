@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Ge.of.Gt
-public import Theorem.Rat.LeDivS.of.Le.Ge_0
+public import Lemma.Rat.LeDivS.of.Le.Ge_0
 open Nat Rat
 public section
 

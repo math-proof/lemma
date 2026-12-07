@@ -5,6 +5,7 @@ import Lemma.Tensor.Length.eq.HeadD.of.GtLength_0
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Lemma.Vector.GetUnflatten.eq.Get_AddMul
 open Tensor Vector Bool List
 
 

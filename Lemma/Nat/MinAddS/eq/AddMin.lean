@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.Nat.LeAddS.is.Le
 public import Lemma.Nat.EqMin.of.Gt
-public import Theorem.Nat.LtAddS.is.Lt
+public import Lemma.Nat.LtAddS.is.Lt
 open Nat
 public section
 

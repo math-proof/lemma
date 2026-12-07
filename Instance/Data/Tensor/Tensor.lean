@@ -17,7 +17,7 @@ public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
 public import Lemma.Bool.HEq.of.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
-public import Theorem.Nat.LtAddS.is.Lt
+public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.Nat.GtVal_0.of.Ne_0
 public import Lemma.Nat.LtSubS_1.of.Lt.Ne_0
 public import Lemma.Nat.Ge_1.of.Gt_0

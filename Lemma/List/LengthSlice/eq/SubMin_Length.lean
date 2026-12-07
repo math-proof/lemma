@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthArraySlice.eq.Min_SubLength
-public import Theorem.Nat.SubMin.eq.MinSubS
+public import Lemma.Nat.SubMin.eq.MinSubS
 open List Nat
 public section
 

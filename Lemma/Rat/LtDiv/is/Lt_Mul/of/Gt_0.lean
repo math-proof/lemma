@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.EqMul_Div.of.Ne_0
 public import Lemma.Nat.LtMulS.of.Gt_0.Lt
-public import Theorem.Rat.LtDivS.of.Lt.Gt_0
+public import Lemma.Rat.LtDivS.of.Lt.Gt_0
 public import Theorem.Nat.EqDivMul.of.Ne_0
 public import Lemma.Nat.Ne.of.Gt
 open Nat Rat

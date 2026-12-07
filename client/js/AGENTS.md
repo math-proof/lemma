@@ -6,4 +6,4 @@
 - `client/js/vuePages.js` loads each `client/components/*.vue` as its own chunk. A page downloads the chunk `createApp` asks for. CodeMirror stays on the editor chunk. See [vue](../components/AGENTS.md).
 - After changing any of those bundled sources, run `npm run build:vue` again. The site serves the files under `dist/vue/`, not the sources.
 - Scripts loaded by a page directly (`client/js/std.js`, `client/js/py.js`, and the other classic scripts) are not part of that bundle. Edit them in place.
-- Everything else is inherited from the parent [`AGENTS.md`](../../AGENTS.md).
+- Everything else is inherited from the parent [client](../AGENTS.md).

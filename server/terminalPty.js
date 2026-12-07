@@ -23,10 +23,13 @@ import { spawn } from 'node:child_process';
 import { REPO_ROOT } from './lean/modulePath.js';
 
 const SHELL = process.env.SHELL || '/bin/bash';
-/** Server-originated WebSocket ping. The browser cannot send ping frames. */
+/**
+ * Server-originated WebSocket ping. The browser cannot send ping frames.
+ * A missing pong does not close the socket: Windows localhost forwarding
+ * does not deliver the browser's pong, and treating that as a dead peer
+ * killed a live htop. The shell lasts until the connection itself closes.
+ */
 const PING_INTERVAL_MS = 20_000;
-/** No `pong` within this window means the channel is half-open. */
-const PONG_DEADLINE_MS = 10_000;
 
 function clampInt(v, lo, hi, fallback) {
   const n = parseInt(v, 10);
@@ -63,17 +66,12 @@ export function attachTerminalPty(ws, req) {
 
   let dead = false;
   let pingTimer = null;
-  let pongTimer = null;
-  let awaitingPong = false;
   const send = (chunk) => {
     try { if (ws.readyState === 1 /* ws.OPEN */) ws.send(chunk); } catch { /* socket gone */ }
   };
   const stopKeepalive = () => {
     if (pingTimer) clearInterval(pingTimer);
-    if (pongTimer) clearTimeout(pongTimer);
     pingTimer = null;
-    pongTimer = null;
-    awaitingPong = false;
   };
   const teardown = () => {
     if (dead) return;
@@ -84,26 +82,11 @@ export function attachTerminalPty(ws, req) {
     setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* noop */ } }, 1500);
     try { ws.close(); } catch { /* noop */ }
   };
-  // Ping frames stay on the WebSocket. They are not `message` events, so they
-  // never reach the PTY stdin (that would be a keystroke).
-  const dropSilentSocket = () => {
-    stopKeepalive();
-    try { ws.terminate(); } catch { /* already gone */ }
-    teardown();
-  };
-  ws.on('pong', () => {
-    awaitingPong = false;
-    if (pongTimer) clearTimeout(pongTimer);
-    pongTimer = null;
-  });
+  // Ping is a control frame, not a `message`, so it is never written to the
+  // PTY stdin. A missing pong is ignored; only a real close tears the shell down.
   pingTimer = setInterval(() => {
-    if (dead) return;
-    if (ws.readyState !== 1 || awaitingPong) { dropSilentSocket(); return; }
-    awaitingPong = true;
-    try { ws.ping(); } catch { dropSilentSocket(); return; }
-    pongTimer = setTimeout(() => {
-      if (!dead && awaitingPong) dropSilentSocket();
-    }, PONG_DEADLINE_MS);
+    if (dead || ws.readyState !== 1) return;
+    try { ws.ping(); } catch { /* close handler tears the shell down */ }
   }, PING_INTERVAL_MS);
 
   child.stdout.on('data', send);

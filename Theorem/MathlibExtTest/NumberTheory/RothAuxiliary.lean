@@ -234,7 +234,7 @@ public import Lemma.Fin.RothRidoutAuxMatrix_LastAddNatDegreeRothIntegralPolynomi
 public import Lemma.Polynomial.RothPolyL1Neg.eq.RothPolyL1
 public import Lemma.Real.Pow.le.RpowMul.of.LeSquare_Rpow.Le_Mul2.Ge_0.Ge_1
 public import Lemma.MvPolynomial.FinSuccEquiv.eq.Map
-public import Theorem.Fin.RothDegreeBoundOver_RothTranslate
+public import Lemma.Fin.RothDegreeBoundOver_RothTranslate
 public import Lemma.Real.Any_LtAbsSub_Div1RpowDenAndLt_Den.of.InfiniteSetOfLtAbsSub_Div1RpowDen.Gt_0
 public import Lemma.Int.NatAbs.le.RothFinsuppL1
 public import Lemma.Fin.RothMvVanishesBelow0

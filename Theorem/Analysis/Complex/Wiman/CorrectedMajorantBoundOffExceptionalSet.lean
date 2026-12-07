@@ -1,7 +1,7 @@
 module
 public import Theorem.Analysis.Complex.Wiman.CorrectedRosenbloom
 public import Theorem.Analysis.Complex.Wiman.CorrectedRosenbloom.Part2
-public import Theorem.Complex.Wiman.TwoPowerBadSets
+public import Lemma.Complex.Wiman.TwoPowerBadSets
 public import Def.Analysis.Complex.Wiman.TwoPowerBadSets
 
 

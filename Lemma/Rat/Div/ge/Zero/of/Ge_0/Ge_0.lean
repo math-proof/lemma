@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Rat.LeDivS.of.Le.Ge_0
+public import Lemma.Rat.LeDivS.of.Le.Ge_0
 public import Lemma.Rat.EqDiv0_0
 open Rat
 public section

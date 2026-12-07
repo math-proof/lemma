@@ -1409,7 +1409,9 @@ const self = new Vue({
 					languageId: this.fileLanguage,
 					path: this.selected && this.selected.path,
 					getCurrentLine: () => this.currentEditorLine(),
+					getCaretColumn: () => this.cursorCol,
 					openFile: (rel) => this.openExtensionFile(rel),
+					openFileAt: (rel, line, col) => this.openExtensionFileAt(rel, line, col),
 					openLeanModule: (name) => this.openLeanModule(name),
 					showError: (text) => this.showNotice(text, 'err'),
 				};
@@ -1458,6 +1460,23 @@ const self = new Vue({
 					return false;
 				}
 				this.openFileForEdit({ path: rel });
+				return true;
+			},
+			/* Open a repo-relative file and place the caret at a 1-based line/column.
+			   Used by Lean F12 (`api/lean/definition.json`), including `.lake/packages`. */
+			async openExtensionFileAt(rel, line, col) {
+				try {
+					const { data } = await axios.get('api/git/file.json', { params: { path: rel } });
+					if (!data || !data.ok) return false;
+				} catch (e) {
+					return false;
+				}
+				if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return false;
+				this.restorePanelForEditor();
+				await this.openPlainTab(rel, 0, {
+					line: Math.max(1, Number(line) || 1),
+					col: Math.max(1, Number(col) || 1),
+				});
 				return true;
 			},
 			/* Resolve a Lean import to a source file — this project first, then

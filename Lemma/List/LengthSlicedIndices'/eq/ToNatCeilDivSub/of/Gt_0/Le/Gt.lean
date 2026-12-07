@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Theorem.Rat.LtDivS.of.Lt.Gt_0
+public import Lemma.Rat.LtDivS.of.Lt.Gt_0
 public import Lemma.Int.LtCoeS.is.Lt
 public import Lemma.Int.GeCeil
 public import Lemma.Nat.Gt.of.Ge.Gt

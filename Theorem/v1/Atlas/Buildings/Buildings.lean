@@ -253,7 +253,7 @@ public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
 public import Theorem.Fin.All_Eq_0.of.IsHyperbolic.IsAnisotropic
 public import Theorem.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
-public import Theorem.Fin.Eq_Neg.of.IsAlt
+public import Lemma.Fin.Eq_Neg.of.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS
 public import Theorem.Matrix.Det.eq.OneOrDet.eq.Neg1.of.EqMulMulTranspose.NeDet_0
 public import Theorem.Int.IsNondegenerate'

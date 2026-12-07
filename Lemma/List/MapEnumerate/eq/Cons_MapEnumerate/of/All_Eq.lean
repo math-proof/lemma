@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Theorem.Nat.LtAddS.is.Lt
+public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.List.Eq.of.GetElemRange.eq.Some
 public import Lemma.List.GetElemEnumerate.eq.Some.of.GtLength
 public import Lemma.Nat.EqMod.of.Lt

@@ -20,6 +20,18 @@ private lemma main
 -- proof
   GetUnflatten.eq.Get_AddMul v ⟨i, h_i⟩ ⟨j, h_j⟩
 
+@[path, comm]
+private lemma Fun
+-- given
+  (h_i : i < m)
+  (h_j : j < n)
+  (v : Fin (m * n) → α) :
+-- imply
+  have := AddMul.lt.Mul.of.Lt.Lt h_i h_j
+  v.unflatten[i][j] = v[i * n + j] :=
+-- proof
+  GetUnflatten.eq.Get_AddMul.fun v ⟨i, h_i⟩ ⟨j, h_j⟩
+
 
 -- created on 2025-07-09
--- updated on 2026-11-20
+-- updated on 2026-12-07

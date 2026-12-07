@@ -1,20 +1,20 @@
 module
-
-public import Mathlib
+public import Instance.Data.Fin.Fun
 public import Theorem.Fin.RothMvHasse.eq.Zero.of.Lt
 public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
-
-public section
-
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin Set
+open MathlibExt.NumberTheory.RothAuxiliary Fin Set
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.RothDegreeBoundOver_RothTranslate)
+
 [rothDegreeBoundOver_translate](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Fin.RothDegreeBoundOver_RothTranslate
-  {m : ℕ} [CommRing R]
+@[path]
+private lemma main
+  [CommRing R]
+  {m : ℕ}
   {P : MvPolynomial (Fin m) R} {r : Fin m → ℕ}
 -- given
   (hP : rothDegreeBoundOver P r)
@@ -24,7 +24,7 @@ public theorem Fin.RothDegreeBoundOver_RothTranslate
 -- proof
   intro i hi h
   by_contra hri
-  have hgt : r h < i h := Nat.lt_of_not_ge hri
+  have hgt : r[h] < i h := Nat.lt_of_not_ge hri
   have hzero : rothMvHasse i P = 0 := RothMvHasse.eq.Zero.of.Lt hP hgt
   have hcoeff := MvPolynomial.mem_support_iff.mp hi
   rw [CoeffRothTranslateM.eq.EvalRothMvHasse, hzero, map_zero] at hcoeff
@@ -32,3 +32,4 @@ public theorem Fin.RothDegreeBoundOver_RothTranslate
 
 
 -- created on 2026-10-21
+-- updated on 2026-12-07
