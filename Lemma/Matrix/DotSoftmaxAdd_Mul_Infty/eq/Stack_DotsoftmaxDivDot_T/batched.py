@@ -22,7 +22,7 @@ def prove(Eq):
     k = Symbol(domain=Range(m))
     Eq << Tensor.Eq.given.All_EqGetS.apply(Eq[0], k)
 
-    Eq << Eq[-1].this.lhs.apply(Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T.gpt, i)
+    Eq << Eq[-1].this.lhs.apply(Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T, i)
     # https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf
 
 
