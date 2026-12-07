@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_relu, eq_min, Q, K, V):
     ((_i, l), limit_i), β = eq_relu.of(Equal[Stack[relu[Expr - Expr]]])
     i, S[0], n = limit_i
