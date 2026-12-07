@@ -2,7 +2,7 @@ module
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.LinearAlgebra.Matrix.Hermitian
 public import Def.Analysis.CStarAlgebra.KadisonSinger.Paving
-public import Theorem.Complex.CStarAlgebra.KadisonSinger.Paving
+public import Lemma.Complex.CStarAlgebra.KadisonSinger.Paving
 public import Theorem.Real.CStarAlgebra.KadisonSinger.MSS
 public import Def.Analysis.CStarAlgebra.KadisonSinger.MSS
 open scoped BigOperators ComplexOrder Matrix.Norms.L2Operator

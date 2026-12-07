@@ -20,7 +20,7 @@ public import Lemma.List.Prod.eq.Mul_ProdTail.of.GtLength_0
 public import Lemma.List.EraseIdxAppend.eq.Append_EraseIdx
 public import Lemma.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
 public import Lemma.List.SwapAppend.eq.Append_Swap.of.LeLength.LeLength
-public import Theorem.List.ProdSwap.eq.Prod
+public import Lemma.List.ProdSwap.eq.Prod
 public import Lemma.List.Rotate_Mod.eq.Rotate
 public import Lemma.List.EqPermute
 public import Lemma.List.EqTake.of.LeLength

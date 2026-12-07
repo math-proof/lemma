@@ -2,6 +2,11 @@ import Theorem.Data.Set.Sets
 import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=Finset.CupRange.eq.Cup)
+- [comm](?lemma=Finset.Cup.eq.CupRange)
+-/
 @[path, comm]
 private lemma main
 -- given

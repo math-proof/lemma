@@ -1,21 +1,27 @@
 {
   "lean": "ℙ[θ](x[:t + 1] = «\\sf{x}»[:t + 1] ∧ y[:t + 1] = «\\sf{y}»[:t + 1]) = ℙ[θ](x[0] = «\\sf{x}»[0] | y[0] = «\\sf{y}»[0]) * ℙ[θ](y[0] = «\\sf{y}»[0]) * ∏ i ∈ Finset.Ico 1 (t + 1), ℙ[θ](y[i] = «\\sf{y}»[i] | y[i - 1] = «\\sf{y}»[i - 1]) * ℙ[θ](x[i] = «\\sf{x}»[i] | y[i] = «\\sf{y}»[i])",
   "regex": [
+    "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(Mul(Prob_(CondGetS__))(Prob_(CondGetS__)))))",
+    "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(Mul(Prob_(CondGetS__))(Prob_(Cond(Get__)(Get__))))))",
+    "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(CondGetS__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
+    "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(Mul(Prob_(CondGetS__))(Prob_(CondGetS__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(MulProbS__)(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(Cond(Get__)(Get__))))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(Mul(Prob_(CondGetS__))(Prob_(CondGetS__)))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(Mul(Prob_(CondGetS__))(Prob_(Cond(Get__)(Get__))))))",
+    "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(Mul(Prob_(CondGetS__))(Prob_(Cond(Get__)(Get__))))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(CondGetS__)))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(Mul(Prob_(CondGetS__))(Prob_(CondGetS__)))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(MulProbS_(Cond(Get__)(Get__)))))",
+    "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(MulProbS_(CondGetS__))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(CondGetS_(0)))(Prob_(Get_(0))))(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(CondGetS__)))))",
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(MulProbS__)(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(Cond(Get__)(Get__))))))",
     "Eq(Prob_(JointGetS_(Slice(Add_(1)))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(Mul(Prob_(CondGetS__))(Prob_(Cond(Get__)(Get__))))))",
@@ -33,38 +39,153 @@
     "Eq(Prob_(Joint(Get_(Slice(Add_(1))))(Get_(Slice(Add_(1))))))(Mul(Mul(Prob_(Cond(Get_(0))(Get_(0))))(Prob_(Get_(0))))(Prod_(Mul(Prob_(Cond(Get__)(Get_(Sub_(1)))))(Prob_(Cond(Get__)(Get__))))))"
   ],
   "suggestion": [
-    "EqProb_JointGetS_SliceAdd_1MulMulProbS__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGetS_SliceAdd_1MulMulProbS__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProbS__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProbS__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGetS_SliceAdd_1MulMulProbS__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0Prob_Get__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProbS__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProbS__Prod_MulProb_CondGet__Get_Sub__Prob_Cond",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGet_0_Prob__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0Prob_Get__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProbS__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProbS__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGet_0_Prob__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0Prob_Get__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProbS__Prod_MulProb_CondGet__Get_Sub__Prob_Cond",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGet_0_Prob__Prod_MulProbS_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0Prob_Get__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGet__Get_Sub__Prob_Cond",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGet_0_Prob__Prod_Mul_Prob_CondGetS",
-    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGet__Get_Sub__Prob_Cond",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGetS__Prob_Cond_Get",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0Prob_Get__Prod_MulProb_CondGet__Get_Sub__Prob_Cond",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGet__Get_Sub__Prob_CondGetS",
-    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGet_0_Prob__Prod_MulProb_CondGet__Get_Sub__Prob_Cond"
+    "EqProb_JointGetS_SliceAdd_1Mul_Prod_MulProbS_CondGetS",
+    "EqProb_JointGetS_SliceAdd_1Mul_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1Mul_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_Mul_Prod_MulProbS_CondGetS",
+    "EqProb_JointGetS_SliceAdd_1Mul_Prod_Mul_Prob_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0_Prod_MulProbS_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_Mul_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGetS_Slice_Mul_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_Cond_Get_0_Prod_MulProbS_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_Mul_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGetS_Slice_Mul_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_Cond_Get_0_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_Mul_Prod_Mul_Prob_Cond_Get",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0_Prod_MulProbS_CondGetS",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_CondGetS_0_Prod_Mul_Prob_Cond_Get",
+    "EqProb_Joint_Get_Slice_Mul_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_Cond_Get_0_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_Cond_Get_0_Prod_MulProbS_CondGetS",
+    "EqProb_JointGetS_Slice_MulMulProb_CondGetS_0_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_Joint_Get_Slice_Mul_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get",
+    "EqProb_JointGetS_SliceAdd_1MulMulProb_Cond_Get_0_Prod_Mul_Prob_Cond_Get",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_Cond_Get_0_Prod_MulProbS_Cond_Get",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGetS_Slice_MulMulProb_CondGetS_0_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get",
+    "EqProb_JointGetS_Slice_MulMulProb_Cond_Get_0_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_CondGetS_0_Prod_Mul_Prob_Cond_Get",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_Cond_Get_0_Prod_Mul_Prob_CondGetS",
+    "EqProb_JointGetS_Slice_MulMulProb_Cond_Get_0_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get",
+    "EqProb_Joint_Get_Slice_MulMulProb_CondGetS_0_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_JointGet_SliceAdd_1_MulMulProb_Cond_Get_0_Prod_Mul_Prob_Cond_Get",
+    "EqProb_Joint_Get_Slice_MulMulProb_CondGetS_0_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get",
+    "EqProb_Joint_Get_Slice_MulMulProb_Cond_Get_0_Prod_MulProb_Cond_Get_Sub_1Prob_CondGetS",
+    "EqProb_Joint_Get_Slice_MulMulProb_Cond_Get_0_Prod_MulProb_Cond_Get_Sub_1Prob_Cond_Get"
   ],
   "dag": [
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "token": "JointGetS"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          6
+        ]
+      },
+      {
+        "group": [
+          5,
+          2,
+          7
+        ]
+      },
+      {
+        "group": [
+          4,
+          8
+        ]
+      },
+      {
+        "group": [
+          3,
+          2,
+          9
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          10
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "group": [
+          13,
+          2,
+          2
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "group": [
+          16,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          13,
+          2,
+          17
+        ]
+      },
+      {
+        "group": [
+          15,
+          2,
+          18
+        ]
+      },
+      {
+        "group": [
+          12,
+          14,
+          19
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          11,
+          20
+        ]
+      }
+    ],
     [
       {
         "token": "Eq"
@@ -311,6 +432,125 @@
         "token": "_"
       },
       {
+        "token": "Joint"
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          7
+        ]
+      },
+      {
+        "group": [
+          6,
+          2,
+          8
+        ]
+      },
+      {
+        "group": [
+          5,
+          9
+        ]
+      },
+      {
+        "group": [
+          4,
+          2,
+          10
+        ]
+      },
+      {
+        "group": [
+          3,
+          11,
+          11
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          12
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "group": [
+          15,
+          2,
+          2
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "group": [
+          18,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          15,
+          2,
+          19
+        ]
+      },
+      {
+        "group": [
+          17,
+          2,
+          20
+        ]
+      },
+      {
+        "group": [
+          14,
+          16,
+          21
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          13,
+          22
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
         "token": "JointGetS"
       },
       {
@@ -440,6 +680,154 @@
           0,
           11,
           26
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "token": "JointGetS"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          6
+        ]
+      },
+      {
+        "group": [
+          5,
+          2,
+          7
+        ]
+      },
+      {
+        "group": [
+          4,
+          8
+        ]
+      },
+      {
+        "group": [
+          3,
+          2,
+          9
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          10
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "token": "0"
+      },
+      {
+        "group": [
+          14
+        ]
+      },
+      {
+        "group": [
+          13,
+          2,
+          15
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          16
+        ]
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "group": [
+          18,
+          2,
+          15
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          19
+        ]
+      },
+      {
+        "group": [
+          12,
+          17,
+          20
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "group": [
+          13,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          23,
+          2,
+          24
+        ]
+      },
+      {
+        "group": [
+          22,
+          2,
+          25
+        ]
+      },
+      {
+        "group": [
+          12,
+          21,
+          26
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          11,
+          27
         ]
       }
     ],
@@ -898,6 +1286,157 @@
         "token": "_"
       },
       {
+        "token": "JointGetS"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          6
+        ]
+      },
+      {
+        "group": [
+          5,
+          2,
+          7
+        ]
+      },
+      {
+        "group": [
+          4,
+          8
+        ]
+      },
+      {
+        "group": [
+          3,
+          2,
+          9
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          10
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "Cond"
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "token": "0"
+      },
+      {
+        "group": [
+          15
+        ]
+      },
+      {
+        "group": [
+          14,
+          2,
+          16
+        ]
+      },
+      {
+        "group": [
+          13,
+          17,
+          17
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          18
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          17
+        ]
+      },
+      {
+        "group": [
+          12,
+          19,
+          20
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "group": [
+          24,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          23,
+          2,
+          25
+        ]
+      },
+      {
+        "group": [
+          22,
+          2,
+          26
+        ]
+      },
+      {
+        "group": [
+          12,
+          21,
+          27
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          11,
+          28
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
         "token": "Joint"
       },
       {
@@ -1624,6 +2163,161 @@
           0,
           13,
           27
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "token": "Joint"
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          7
+        ]
+      },
+      {
+        "group": [
+          6,
+          2,
+          8
+        ]
+      },
+      {
+        "group": [
+          5,
+          9
+        ]
+      },
+      {
+        "group": [
+          4,
+          2,
+          10
+        ]
+      },
+      {
+        "group": [
+          3,
+          11,
+          11
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          12
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "token": "0"
+      },
+      {
+        "group": [
+          16
+        ]
+      },
+      {
+        "group": [
+          15,
+          2,
+          17
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          18
+        ]
+      },
+      {
+        "group": [
+          4,
+          2,
+          17
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          20
+        ]
+      },
+      {
+        "group": [
+          14,
+          19,
+          21
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "group": [
+          15,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          24,
+          2,
+          25
+        ]
+      },
+      {
+        "group": [
+          23,
+          2,
+          26
+        ]
+      },
+      {
+        "group": [
+          14,
+          22,
+          27
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          13,
+          28
         ]
       }
     ],
@@ -2287,6 +2981,164 @@
           0,
           13,
           30
+        ]
+      }
+    ],
+    [
+      {
+        "token": "Eq"
+      },
+      {
+        "token": "Prob"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "token": "Joint"
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "token": "Add"
+      },
+      {
+        "token": "1"
+      },
+      {
+        "group": [
+          7
+        ]
+      },
+      {
+        "group": [
+          6,
+          2,
+          8
+        ]
+      },
+      {
+        "group": [
+          5,
+          9
+        ]
+      },
+      {
+        "group": [
+          4,
+          2,
+          10
+        ]
+      },
+      {
+        "group": [
+          3,
+          11,
+          11
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          12
+        ]
+      },
+      {
+        "token": "Mul"
+      },
+      {
+        "token": "Cond"
+      },
+      {
+        "token": "0"
+      },
+      {
+        "group": [
+          16
+        ]
+      },
+      {
+        "group": [
+          4,
+          2,
+          17
+        ]
+      },
+      {
+        "group": [
+          15,
+          18,
+          18
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          19
+        ]
+      },
+      {
+        "group": [
+          1,
+          2,
+          18
+        ]
+      },
+      {
+        "group": [
+          14,
+          20,
+          21
+        ]
+      },
+      {
+        "token": "Prod"
+      },
+      {
+        "token": "MulProbS"
+      },
+      {
+        "token": "CondGetS"
+      },
+      {
+        "group": [
+          25,
+          2,
+          2
+        ]
+      },
+      {
+        "group": [
+          24,
+          2,
+          26
+        ]
+      },
+      {
+        "group": [
+          23,
+          2,
+          27
+        ]
+      },
+      {
+        "group": [
+          14,
+          22,
+          28
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          13,
+          29
         ]
       }
     ],

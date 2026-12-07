@@ -6,9 +6,9 @@ open MeasureTheory Random
 /--
 attribute generated:
 - [path](?lemma=Random.All_IffNe0ProbCond)
-- [comm](?lemma=Random.All_IffNe0ProbCond)
-- [mp](?lemma=Random.All_IffNe0ProbCond)
-- [mpr](?lemma=Random.All_IffNe0ProbCond)
+- [comm](?lemma=Random.All_Iff_Ne0ProbCond)
+- [mp](?lemma=Random.All_Imp_Ne0ProbCond)
+- [mpr](?lemma=Random.All_ImpNe0ProbCond)
 -/
 @[path, comm, mp, mpr]
 private lemma main

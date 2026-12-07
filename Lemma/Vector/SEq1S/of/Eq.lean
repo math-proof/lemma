@@ -25,7 +25,7 @@ private lemma Fun
 -- given
   (h : n = n') :
 -- imply
-  (1 : Fin n → α) ≃ (1 : Fin n' → α) := by
+  Function.SEq (1 : Fin n → α) (1 : Fin n' → α) := by
 -- proof
   refine ⟨h, ?_⟩
   subst h
@@ -33,4 +33,4 @@ private lemma Fun
 
 
 -- created on 2025-11-05
--- updated on 2026-11-29
+-- updated on 2026-12-07

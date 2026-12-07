@@ -4,7 +4,7 @@ public import Def.Data.List.Slice
 public import Theorem.Data.Set.Sets
 public import Lemma.Int.DivSub1Sign_2.eq.Zero.of.Ge_0
 public import Lemma.Int.DivSub1Sign_2.eq.One.of.Lt_0
-public import Theorem.Int.Le0Sub.is.Ge
+public import Lemma.Int.Le0Sub.is.Ge
 open Int
 public section
 

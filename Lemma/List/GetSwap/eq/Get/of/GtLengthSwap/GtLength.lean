@@ -1,10 +1,8 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthSwap.eq.Length
-public import Theorem.List.GetElemSwap.eq.SomeGet
-public import Mathlib
+public import Lemma.List.GetElemSwap.eq.SomeGet
+public import Lemma.List.Swap
 open List
-public section
 
 
 @[path]
@@ -20,11 +18,11 @@ private lemma main
 -- proof
   let i : Fin s.length := ⟨i, h₁⟩
   let j : Fin s.length := ⟨j, h₀⟩
-  have h_eq := GetElemSwap.eq.SomeGet s i j
+  have h_eq := GetElemSwap.eq.SomeGet i j
   aesop
 
-
-public theorem List.GetSwap.eq.Get.of.GtLengthSwap.GtLength.left
+@[path]
+private lemma left
   {s : List α}
   {i j : ℕ}
 -- given
@@ -36,10 +34,10 @@ public theorem List.GetSwap.eq.Get.of.GtLengthSwap.GtLength.left
 -- proof
   let i : Fin s.length := ⟨i, h₀⟩
   let j : Fin s.length := ⟨j, h₁⟩
-  have h_eq := GetElemSwap.eq.SomeGet s j i
+  have h_eq := GetElemSwap.eq.SomeGet j i
   rw [Swap] at h_eq
   aesop
 
 
 -- created on 2025-05-17
--- updated on 2026-11-29
+-- updated on 2026-12-07

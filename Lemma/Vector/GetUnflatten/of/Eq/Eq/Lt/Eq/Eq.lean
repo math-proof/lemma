@@ -1,8 +1,6 @@
-import Lemma.Vector.EqGetMapRange.of.Lt
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Nat.EqMin.of.Le
-import Theorem.Nat.Le_SubMulS.of.Lt
 open Vector Bool Nat
 
 
@@ -34,6 +32,27 @@ private lemma main
     apply SEqArraySliceS.of.SEq.Eq.Eq
     all_goals first | rfl | apply h₄
 
+@[path]
+private lemma Fun
+  {v : Fin (m * n) → α}
+  {v' : Fin (m' * n') → α}
+  {i i' : ℕ}
+-- given
+  (h₀ : m = m')
+  (h₁ : n = n')
+  (h₂ : i < m)
+  (h₃ : i = i')
+  (h₄ : v.SEq v') :
+-- imply
+  Function.SEq v.unflatten[i] v'.unflatten[i'] := by
+-- proof
+  subst h₀ h₁ h₃
+  have hvv' : v = v' := eq_of_heq h₄.right
+  subst v'
+  let i_fin : Fin m := ⟨i, h₂⟩
+  change Function.SEq v.unflatten[i_fin] v.unflatten[i_fin]
+  simp [Function.SEq]
+
 
 -- created on 2025-07-15
--- updated on 2026-11-20
+-- updated on 2026-12-07

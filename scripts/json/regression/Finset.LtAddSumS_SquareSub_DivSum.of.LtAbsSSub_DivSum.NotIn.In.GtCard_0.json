@@ -5,8 +5,8 @@
     "Lt(Abs(Sub(Get__)(Div(Sum_(Get__))(Card_))))(Abs(Sub(Get__)(Div(Sum_(Get__))(Card_))))"
   ],
   "suggestion": [
-    "LtAbsSSubGet__DivSum__Card",
-    "Lt_AbsSubGet__DivSum__Card"
+    "LtAbsSSub_DivSum_Get",
+    "Lt_AbsSub_DivSum_Get"
   ],
   "dag": [
     [

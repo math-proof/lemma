@@ -10,9 +10,9 @@ open Set Complex Int
 /--
 attribute generated:
 - [path](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
-- [comm](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
-- [mp](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
-- [mpr](?lemma=Complex.GtAddArgS.is.EqCeilSubDivS)
+- [comm](?lemma=Complex.EqCeilSubDivS.is.GtAddArgS)
+- [mp](?lemma=Complex.EqCeilSubDivS.of.GtAddArgS)
+- [mpr](?lemma=Complex.GtAddArgS.of.EqCeilSubDivS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

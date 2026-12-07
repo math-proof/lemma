@@ -1,10 +1,8 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
-public import Theorem.Nat.Gt.is.Ge.Ne
+public import Lemma.Nat.Gt.is.Ge.Ne
 public import Lemma.Nat.LtSubS.of.Lt.Le
 open List Nat
-public section
 
 
 @[path]
@@ -41,4 +39,4 @@ private lemma main
 
 
 -- created on 2025-10-03
--- updated on 2026-11-29
+-- updated on 2026-12-07

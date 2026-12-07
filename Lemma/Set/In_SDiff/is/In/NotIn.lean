@@ -4,9 +4,9 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.In_SDiff.is.In.NotIn)
-- [comm](?lemma=Set.In_SDiff.is.In.NotIn)
-- [mp](?lemma=Set.In_SDiff.is.In.NotIn)
-- [mpr](?lemma=Set.In_SDiff.is.In.NotIn)
+- [comm](?lemma=Set.In.NotIn.is.In_SDiff)
+- [mp](?lemma=Set.In.NotIn.of.In_SDiff)
+- [mpr](?lemma=Set.In_SDiff.of.In.NotIn)
 -/
 @[path, comm, mp, mpr]
 private lemma main

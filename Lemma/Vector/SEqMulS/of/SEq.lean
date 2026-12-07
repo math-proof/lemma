@@ -27,17 +27,16 @@ private lemma Fun
   {x : Fin n → α}
   {y : Fin n' → α}
 -- given
-  (h : x ≃ y)
+  (h : Function.SEq x y)
   (a : α) :
 -- imply
-  x * a ≃ y * a := by
+  Function.SEq (x * a) (y * a) := by
 -- proof
   have h_n := h.left
   subst h_n
-  have hx : x = y := Eq.of.SEq h
-  apply SEq.of.Eq
-  exact congrArg (fun z : Fin n → α => z * a) hx
+  refine ⟨rfl, heq_of_eq ?_⟩
+  rw [eq_of_heq h.right]
 
 
 -- created on 2025-12-01
--- updated on 2026-11-30
+-- updated on 2026-12-07

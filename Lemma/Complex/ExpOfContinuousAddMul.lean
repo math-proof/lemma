@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.SpecialFunctions.ExpOfContinuousAddMul
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Analysis.SpecialFunctions.ExpOfContinuousAddMul
 open scoped Interval Topology
 open MetaMathlibExt
 
@@ -10,8 +10,8 @@ open MetaMathlibExt
 -/
 @[path]
 private lemma main
+  {f : ℝ → ℂ}
 -- given
-  (f : ℝ → ℂ)
   (hf : Continuous f)
   (hzero : f 0 = 1)
   (hadd : ∀ r : ℝ, ∀ s : ℝ, f (r + s) = f r * f s) :
@@ -21,6 +21,5 @@ private lemma main
   exists_eq_exp_mul_of_continuous_add_mul f hf hzero hadd
 
 
-
 -- created on 2026-10-11
--- updated on 2026-11-22
+-- updated on 2026-12-07

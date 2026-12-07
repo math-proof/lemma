@@ -1,4 +1,4 @@
-import Def.Analysis.Matrix.Softmax
+import Def.Matrix.Matrix
 import Def.LinearAlgebra.Matrix.Rotary
 import Initialize.Tactic.Attr.Basic
 import Instance.Analysis.SpecialFunctions.Exponential
@@ -15,6 +15,7 @@ import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.Data.Fin.Fun
 import Instance.LinearAlgebra.Matrix.GetElem
 import Instance.LinearAlgebra.Matrix.SignPow
+import Def.Function.Function
 open Matrix Real
 open scoped Matrix
 
@@ -150,9 +151,11 @@ private lemma main
   have hsm (k : Fin n) :
     (S.softmax) i k = (S i k).exp / ∑ k' : Fin n, (S i k').exp := by
     unfold Matrix.softmax
-    rw [ite_eq_right (by decide : (1 : ℕ) ≠ 0)]
-    rw [ite_eq_left (by decide : (1 : ℕ) = 1)]
-    simp [Matrix.of_apply]
+    simp only [Matrix.of_apply]
+    unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
+    dsimp
+    rw [Function.sum, finsum_eq_sum_of_fintype]
+    unfold HDiv.hDiv Exp.exp
     rfl
   have hprod (k : Fin n) : (RQ * RKᵀ) i k = RQ i ⬝ᵥ RK k := by
     simp [Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
@@ -190,3 +193,4 @@ private lemma main
 
 
 -- created on 2026-11-21
+-- updated on 2026-12-07

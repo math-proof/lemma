@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Int.GeAbs.is.Or)
-- [mpr](?lemma=Int.GeAbs.is.Or)
+- [mpr](?lemma=Int.GeAbs.of.Or)
 -/
 @[path, mpr]
 private lemma main

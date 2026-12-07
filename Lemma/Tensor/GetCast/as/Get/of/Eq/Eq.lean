@@ -21,7 +21,25 @@ private lemma left
   subst h_s h_m
   rfl
 
+@[path]
+private lemma ndarray_left
+-- given
+  (h_s : s = s')
+  (h_m : m = m')
+  (v : Fin m → NDArray α s)
+  (i : Fin m) :
+-- imply
+  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v)[i] ≃ v[i] := by
+-- proof
+  subst h_s h_m
+  rfl
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetCast.as.Get.of.Eq.Eq)
+- [fin](?lemma=Tensor.GetCast.as.Get.of.Eq.Eq.fin)
+- [cast.fin](?lemma=Tensor.GetCast.eq.Cast_Get.of.Eq.Eq.fin)
+-/
 @[path, fin, cast.fin]
 private lemma main
 -- given
@@ -35,5 +53,19 @@ private lemma main
   subst h_s h_m
   rfl
 
+@[path]
+private lemma ndarray
+-- given
+  (h_s : s = s')
+  (h_m : m = m')
+  (v : Fin m → NDArray α s)
+  (i : Fin m') :
+-- imply
+  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v)[i] ≃ v[i] := by
+-- proof
+  subst h_s h_m
+  rfl
+
 
 -- created on 2026-04-26
+-- updated on 2026-12-07

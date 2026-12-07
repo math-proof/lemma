@@ -425,9 +425,14 @@ export class Lean extends IndentedNode {
     }
 
     insert_colon(caret) {
-        // The anonymous `have : T` reuses the tactic's empty argument as
-        // the colon's left operand. Anchor it where the colon is parsed.
-        if (this instanceof L.LeanHave && caret instanceof L.LeanCaret && Lean.currentLine != null) {
+        // The anonymous `have : T` / `let : T := v` reuses the tactic's empty
+        // argument as the colon's left operand. Anchor it where the colon is
+        // parsed, otherwise it keeps the previous statement's line and the
+        // echo line assertion sees an empty node on the wrong line.
+        if (
+            (this instanceof L.LeanHave || this instanceof L.LeanLet) &&
+            caret instanceof L.LeanCaret && Lean.currentLine != null
+        ) {
             caret.line = Lean.currentLine;
         }
         // `true`: never take `LeanStatements`' structure-instance brace shortcut. The pre-registry

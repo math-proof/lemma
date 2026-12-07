@@ -10,6 +10,7 @@ import Lemma.Vector.Get
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Nat.Mod.eq.Sub
+import Lemma.Nat.EqMin.of.Ge
 open Vector Nat Tensor Bool List Fin Set
 
 
@@ -74,4 +75,4 @@ private lemma main
 
 
 -- created on 2025-10-17
--- updated on 2026-10-26
+-- updated on 2026-12-07

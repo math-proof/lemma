@@ -1,5 +1,5 @@
 import Def.LinearAlgebra.Matrix.BandPart
-import Def.Analysis.Matrix.Softmax
+import Def.Matrix.Matrix
 import Instance.LinearAlgebra.Matrix.Div
 import Lemma.Hyperreal.NotInfinite
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
@@ -11,6 +11,7 @@ import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
 import Syntax.LinearAlgebra.Matrix.Ones
 import Syntax.LinearAlgebra.Matrix.Pow
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
+import Def.Function.Function
 open Matrix Hyperreal
 open scoped Matrix
 set_option maxHeartbeats 800000
@@ -166,13 +167,16 @@ private lemma main
     ·
       exact XEq.of.Eq rfl
   have hsoft (j : Fin n) :
-    (S.softmax 1) i j = Exp.exp (S i j) / ∑ j' : Fin n, Exp.exp (S i j') := by
+    (S.softmax) i j = Exp.exp (S i j) / ∑ j' : Fin n, Exp.exp (S i j') := by
     unfold Matrix.softmax
-    rw [ite_eq_right (by decide : (1 : ℕ) ≠ 0)]
-    rw [ite_eq_left (by decide : (1 : ℕ) = 1)]
-    simp [Matrix.of_apply]
+    simp only [Matrix.of_apply]
+    unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
+    dsimp
+    rw [Function.sum, finsum_eq_sum_of_fintype]
+    unfold HDiv.hDiv Exp.exp
+    rfl
   have hmulM :
-    (S.softmax 1 * V') i a =
+    (S.softmax * V') i a =
       ∑ j : Fin n,
         Exp.exp (S i j) / (∑ j' : Fin n, Exp.exp (S i j')) * V' j a := by
     simp [Matrix.mul_apply, hsoft]
@@ -191,3 +195,4 @@ private lemma main
 
 
 -- created on 2026-11-29
+-- updated on 2026-12-07

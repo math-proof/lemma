@@ -730,7 +730,7 @@ export class LeanLet extends LeanTacticSyntax {
         for (const arg of this.args) {
             if (arg instanceof L.LeanCaret);
             else if (this.semicolon && arg === this.args[1]) parts.push('; '); // term-mode `let x := v; body`
-            else if (arg === this.args[0] && this.inst && this.anonymous()) parts.push(''); // `letI := inst`
+            else if (arg === this.args[0] && this.anonymous()) parts.push(''); // `let : T := v` / `letI := inst`
             else if (
                 arg instanceof L.LeanSequentialTacticCombinator &&
                 (arg.newlineBehind || arg.newlineBefore)

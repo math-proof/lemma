@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Thm_3_11
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Thm_3_11
+
 open Real MeasureTheory Set Chapter3
 
-
-namespace Chapter3
 
 /--
 [sobolevCoeff_even](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma sobolevCoeff_even
+private lemma main
   {β : ℝ}
   {k : ℕ} :
 -- imply
@@ -18,15 +18,11 @@ lemma sobolevCoeff_even
 -- proof
   unfold sobolevCoeff; simp [Nat.mul_mod_right]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [sobolevCoeff_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma sobolevCoeff_odd
+private lemma sobolevCoeff_odd
   {β : ℝ}
   {k : ℕ} :
 -- imply
@@ -34,15 +30,11 @@ lemma sobolevCoeff_odd
 -- proof
   unfold sobolevCoeff; simp
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [ac_step_iteratedDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma ac_step_iteratedDeriv
+private lemma ac_step_iteratedDeriv
   {f : ℝ → ℝ}
   {k : ℕ}
 -- given
@@ -62,15 +54,11 @@ lemma ac_step_iteratedDeriv
       exact_mod_cast hC_le x hx
   exact hlip.absolutelyContinuousOnInterval
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [ac_cos_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma ac_cos_smul
+private lemma ac_cos_smul
   {c : ℝ} :
 -- imply
   AbsolutelyContinuousOnInterval (fun x : ℝ => √2 * cos (c * x)) 0 1 :=
@@ -78,15 +66,11 @@ lemma ac_cos_smul
   ((lipschitzWith_smul (√2 : ℝ)).comp
     (lipschitzWith_cos.comp (lipschitzWith_smul c))).lipschitzOnWith.absolutelyContinuousOnInterval
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [ac_sin_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma ac_sin_smul
+private lemma ac_sin_smul
   {c : ℝ} :
 -- imply
   AbsolutelyContinuousOnInterval (fun x : ℝ => √2 * sin (c * x)) 0 1 :=
@@ -94,15 +78,11 @@ lemma ac_sin_smul
   ((lipschitzWith_smul (√2 : ℝ)).comp
     (lipschitzWith_sin.comp (lipschitzWith_smul c))).lipschitzOnWith.absolutelyContinuousOnInterval
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [ac_trigBasis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma ac_trigBasis
+private lemma ac_trigBasis
   {k : ℕ} :
 -- imply
   AbsolutelyContinuousOnInterval (trigBasis k) 0 1 := by
@@ -120,15 +100,11 @@ lemma ac_trigBasis
   · convert ac_cos_smul (c := (2 * π * (k / 2 : ℕ) : ℝ))
   · convert ac_sin_smul (c := (2 * π * ((k - 1) / 2 : ℕ) : ℝ))
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [deriv_trigBasis_even](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma deriv_trigBasis_even
+private lemma deriv_trigBasis_even
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -156,15 +132,11 @@ lemma deriv_trigBasis_even
   rw [hd.deriv]
   ring
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [deriv_trigBasis_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma deriv_trigBasis_odd
+private lemma deriv_trigBasis_odd
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -192,15 +164,11 @@ lemma deriv_trigBasis_odd
   rw [hd.deriv]
   ring
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [derivFourierCoeff_eq_intervalIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma derivFourierCoeff_eq_intervalIntegral
+private lemma derivFourierCoeff_eq_intervalIntegral
   {f : ℝ → ℝ}
   {j k : ℕ} :
 -- imply
@@ -209,15 +177,11 @@ lemma derivFourierCoeff_eq_intervalIntegral
   unfold derivFourierCoeff
   rw [integral_Icc_eq_integral_Ioc, intervalIntegral.integral_of_le (by norm_num : (0:ℝ) ≤ 1)]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_even_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_even_at_zero
+private lemma trigBasis_even_at_zero
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -227,15 +191,11 @@ lemma trigBasis_even_at_zero
   unfold trigBasis
   simp [show 2 * k ≠ 0 by omega, show 2 * k ≠ 1 by omega, Nat.mul_mod_right]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_even_at_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_even_at_one
+private lemma trigBasis_even_at_one
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -249,15 +209,11 @@ lemma trigBasis_even_at_one
   rw [this, show 2 * π * (k : ℝ) = ↑(k : ℤ) * (2 * π) from by push_cast; ring,
     cos_int_mul_two_pi, mul_one]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_odd_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_odd_at_zero
+private lemma trigBasis_odd_at_zero
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -268,15 +224,11 @@ lemma trigBasis_odd_at_zero
   simp only [show 2 * k + 1 ≠ 0 by omega, show 2 * k + 1 ≠ 1 by omega,
     show (2 * k + 1) % 2 ≠ 0 by omega, ite_false, mul_zero, sin_zero, mul_zero]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_odd_at_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_odd_at_one
+private lemma trigBasis_odd_at_one
   {k : ℕ}
 -- given
   (hk : 1 ≤ k) :
@@ -290,15 +242,11 @@ lemma trigBasis_odd_at_one
   rw [this, show 2 * π * (k : ℝ) = ↑(2 * (k : ℤ)) * π from by push_cast; ring,
     sin_int_mul_pi, mul_zero]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [fourier_deriv_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma fourier_deriv_identity
+private lemma fourier_deriv_identity
   {β : ℝ}
   {k : ℕ}
   {s_even s_odd θ_even θ_odd : ℝ}
@@ -308,7 +256,7 @@ lemma fourier_deriv_identity
 -- imply
   s_even ^ 2 + s_odd ^ 2 = π ^ (2 * β) * ((sobolevCoeff β (2 * k)) ^ 2 * θ_even ^ 2 + (sobolevCoeff β (2 * k + 1)) ^ 2 * θ_odd ^ 2) := by
 -- proof
-  rw [sobolevCoeff_even, sobolevCoeff_odd, hIBP]
+  rw [main, sobolevCoeff_odd, hIBP]
   have h2k : (0 : ℝ) ≤ 2 * ↑k := by positivity
   have hsq : ((2 * ↑k : ℝ) ^ β) ^ 2 = (2 * ↑k : ℝ) ^ (2 * β) := by
     rw [← rpow_natCast ((2 * ↑k : ℝ) ^ β) 2, ← rpow_mul h2k]; ring_nf
@@ -316,15 +264,11 @@ lemma fourier_deriv_identity
     mul_rpow pi_nonneg h2k]
   ring
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_orthonormal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_orthonormal
+private lemma trigBasis_orthonormal
   {i j : ℕ}
 -- given
   (hi : 1 ≤ i)
@@ -512,30 +456,22 @@ lemma trigBasis_orthonormal
           · exfalso; exact hab (by omega)
           · norm_num
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_continuous
+private lemma trigBasis_continuous
   {j : ℕ} :
 -- imply
   Continuous (trigBasis j) := by
 -- proof
   unfold trigBasis; split_ifs <;> fun_prop
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [trigBasis_L2_error_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma trigBasis_L2_error_eq
+private lemma trigBasis_L2_error_eq
   {g : ℝ → ℝ}
   {N : ℕ}
 -- given
@@ -686,15 +622,11 @@ lemma trigBasis_L2_error_eq
     rw [hcross, hφ_sq] at hexpand
     nlinarith [ih, hexpand]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [parity_regroup_sum'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma parity_regroup_sum'
+private lemma parity_regroup_sum'
   {f g : ℕ → ℝ}
 -- given
   (h0 : f 0 = g 0)
@@ -722,15 +654,11 @@ lemma parity_regroup_sum'
   have key := hpair k
   rwa [show 2 * k + 1 + 1 = 2 * (k + 1) from by omega]
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [companion_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma companion_injective :
+private lemma companion_injective :
 -- imply
   Function.Injective companion := by
 -- proof
@@ -743,15 +671,11 @@ lemma companion_injective :
     simp only [companion] at hab
     split_ifs at hab <;> omega
 
-end Chapter3
-
-namespace Chapter3
-
 /--
 [summable_of_pair_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Thm_3_11.lean)
 -/
 @[path]
-lemma summable_of_pair_eq
+private lemma summable_of_pair_eq
   {f g : ℕ → ℝ}
 -- given
   (hf_nn : ∀ k, 0 ≤ f k)
@@ -785,8 +709,6 @@ lemma summable_of_pair_eq
         linarith [hg_nn n]
   exact Summable.of_nonneg_of_le hg_nn (fun n => hbound n)
     (hf_sum.add (hf_sum.comp_injective companion_injective))
-
-end Chapter3
 
 
 -- created on 2026-10-23

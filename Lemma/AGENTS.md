@@ -9,7 +9,7 @@ scripts to run:
   issue style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
 - node scripts/echo.js
   - build inverted index and latex fingerprint in MySQL for lean2latex searching. 
-  - use the generated *.echo.lean for debugging. 
+  - edit the algorithm-generated *.echo.lean only for debugging. 
 - node scripts/prune_import.js
   simplify `import` statements
 - node scripts/docstring.js

@@ -9,12 +9,12 @@
     "Le(Add(Sum_(Square(Sub(Get__)(Div(Sum_(Get__))(Add(Card_)(1))))))(Sum_(Square(Sub(Get__)(Div(Sum_(Get__))(Sub(Card_)(1)))))))(Add(Sum_(Square(Sub(Get__)(Div(Sum_(Get__))(Card_)))))(Sum_(Square(Sub(Get__)(Div(Sum_(Get__))(Card_))))))"
   ],
   "suggestion": [
-    "LeAddSSumS_SquareSubGet__DivSum",
-    "LeAddS_Sum_SquareSubGet__DivSum",
-    "LeAddSumS_SquareSubGet__Div__AddSumS_SquareSub_DivSum__Card",
-    "LeAddSumS_SquareSubGet__Div__Add_Sum_SquareSub_DivSum__Card",
-    "LeAddSum_SquareSubGet__DivSum__Add_1Sum_SquareSub_Div_Sub__AddSumS_SquareSub_Div_Card",
-    "LeAddSum_SquareSubGet__DivSum__Add_1Sum_SquareSub_Div_Sub__Add_Sum_SquareSub_Div_Card"
+    "LeAddSSumS_SquareSub_DivSum_Get",
+    "LeAddS_Sum_SquareSub_DivSum_Get",
+    "LeAddSumS_Square_AddSumS_SquareSub_DivSum_Get",
+    "LeAddSumS_Square_Add_Sum_SquareSub_DivSum_Get",
+    "LeAddSum_SquareSub_Div_AddCard_1Sum_Square_AddSumS_SquareSub_DivSum_Get",
+    "LeAddSum_SquareSub_Div_AddCard_1Sum_Square_Add_Sum_SquareSub_DivSum_Get"
   ],
   "dag": [
     [

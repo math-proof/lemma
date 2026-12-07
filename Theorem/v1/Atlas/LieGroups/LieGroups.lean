@@ -60,7 +60,7 @@ public import Theorem.Fin.Any_Eq_SMul.of.All_ToMonoidHom.IsIrreducible
 public import Lemma.Matrix.EqGetTraceSum
 public import Theorem.Fin.StarRingEnd_GetTraceVToLinearMap.eq.GetTraceVToLinearMapAdjoint
 public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
-public import Theorem.Real.IsSmoothVector0
+public import Lemma.Real.IsSmoothVector0
 public import Lemma.Ideal.IsHomogeneous_AugmentationIdealGraded
 public import Lemma.Int.Surjective_Comp.of.Surjective
 public import Theorem.Int.IsCategoryOA.of.IsCategoryOB

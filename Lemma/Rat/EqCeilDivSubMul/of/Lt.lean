@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.CeilSub.eq.Sub_Floor
 public import Lemma.Nat.Ne_0.of.Gt
 public import Lemma.Rat.FloorDiv.eq.Zero.of.Lt
-public import Theorem.Rat.Sub_Div.eq.DivSubMul.of.Ne_0
+public import Lemma.Rat.Sub_Div.eq.DivSubMul.of.Ne_0
 open Nat Rat
 public section
 

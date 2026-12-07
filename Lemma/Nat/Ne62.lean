@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.Six.ne.Two
+public import Lemma.Nat.Six.ne.Two
 open Chapter2.Nat Nat
 
 

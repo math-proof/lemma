@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Set.In.is.Any_Eq_Get
+public import Lemma.Set.In.is.Any_Eq_Get
 public import Lemma.Bool.UFn.of.Eq
 public import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
 open Set List Bool

@@ -7,7 +7,7 @@ open Set
 /--
 attribute generated:
 - [path](?lemma=Set.Cup_Ioc.eq.Ioc)
-- [comm](?lemma=Set.Cup_Ioc.eq.Ioc)
+- [comm](?lemma=Set.Ioc.eq.Cup_Ioc)
 -/
 @[path, comm]
 private lemma main

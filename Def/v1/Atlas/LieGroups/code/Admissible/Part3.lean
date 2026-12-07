@@ -3,7 +3,7 @@ public import Def.v1.Atlas.LieGroups.code.ContinuousRep.Part3
 public import Theorem.Complex.IsStronglyContinuousToMonoidHom
 public import Theorem.Complex.IsKFinite0
 public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
-public import Theorem.Real.IsSmoothVector0
+public import Lemma.Real.IsSmoothVector0
 public import Theorem.Fin.Any_Eq_SMul.of.All_ToMonoidHom.IsIrreducible
 public import Def.v1.Atlas.LieGroups.code.KFinite.Part3
 public import Def.v1.Atlas.LieGroups.code.SmoothVectors

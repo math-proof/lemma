@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.FourierAnalysis.code.FourierOrthonormalBasis
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.v1.Atlas.FourierAnalysis.code.FourierOrthonormalBasis
 open MeasureTheory MeasureTheory.Measure AddCircle FourierOrthonormalBasis
 
 
@@ -17,4 +17,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-07

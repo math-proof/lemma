@@ -5,8 +5,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
-- [mp](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
-- [mpr](?lemma=Set.Ne_Empty.is.Any.split.Conditionset)
+- [mp](?lemma=Set.Any.split.Conditionset.of.Ne_Empty)
+- [mpr](?lemma=Set.Ne_Empty.of.Any.split.Conditionset)
 -/
 @[path, mp, mpr]
 private lemma main

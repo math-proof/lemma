@@ -2,6 +2,11 @@ import Instance.MeasureTheory.Integral.IntervalIntegral.Integrals.Part4
 open MeasureTheory
 
 
+/--
+attribute generated:
+- [path](?lemma=Real.Integral.eq.Mul)
+- [comm](?lemma=Real.Mul.eq.Integral)
+-/
 @[path, comm]
 private lemma main
   {h : ℝ}

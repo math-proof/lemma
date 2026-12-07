@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.Ico.ne.Empty.is.Lt)
-- [mpr](?lemma=Set.Ico.ne.Empty.is.Lt)
+- [mpr](?lemma=Set.Ico.ne.Empty.of.Lt)
 -/
 @[path, mpr]
 private lemma main

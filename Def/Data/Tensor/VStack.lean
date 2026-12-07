@@ -15,3 +15,8 @@ Vertical concatenation along the first axis. Stacking tensors with matching trai
 def Tensor.vstack (A : Tensor α (n :: s)) (B : Tensor α (m :: s)) :
     Tensor α ((n + m) :: s) :=
   ⟨cast (by simp [Nat.right_distrib]) (A.data ++ B.data)⟩
+
+/-- Rows below `n` come from `A`; rows `n + j` come from `B`. -/
+def NDArray.vstack (A : NDArray α (n :: s)) (B : NDArray α (m :: s)) :
+    NDArray α ((n + m) :: s) :=
+  ⟨cast (by simp [Nat.right_distrib]) (Fin.append A.data B.data)⟩

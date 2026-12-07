@@ -1,6 +1,5 @@
 import Lemma.Vector.GetUnflatten.as.ArraySlice
 import Lemma.Vector.All_EqGetS.of.SEq
-import Lemma.Nat.Lt_Sub.of.LtAdd
 import Lemma.Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub
 import Theorem.Nat.AddMul.lt.Mul
 open Vector Nat
@@ -9,9 +8,9 @@ open Vector Nat
 /--
 attribute generated:
 - [path](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
-- [comm](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
-- [fin](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
-- [fin.comm](?lemma=Vector.GetUnflatten.eq.Get_AddMul)
+- [comm](?lemma=Vector.Get_AddMul.eq.GetUnflatten)
+- [fin](?lemma=Vector.GetUnflatten.eq.Get_AddMul.fin)
+- [fin.comm](?lemma=Vector.Get_AddMul.eq.GetUnflatten.fin)
 -/
 @[path, comm, fin, fin.comm]
 private lemma main
@@ -27,6 +26,23 @@ private lemma main
   rw [hbr]
   apply GetArraySlice.eq.Get_Add.of.Lt_Min_Sub
 
+@[path, comm, Fun, Fun.comm]
+private lemma Fun
+-- given
+  (v : Fin (m * n) → α)
+  (i : Fin m)
+  (j : Fin n):
+-- imply
+  v.unflatten[i][j] = v[i * n + j]'(AddMul.lt.Mul i j) := by
+-- proof
+  change v.unflatten i j = v ⟨i * n + j, AddMul.lt.Mul i j⟩
+  unfold Function.unflatten
+  apply congrArg v
+  apply Fin.ext
+  change j.val + n * i.val = i.val * n + j.val
+  rw [Nat.mul_comm n i.val]
+  exact Nat.add_comm j.val (i.val * n)
+
 
 -- created on 2025-05-31
--- updated on 2026-11-20
+-- updated on 2026-12-07

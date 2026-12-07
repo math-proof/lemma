@@ -1,6 +1,6 @@
 import Lemma.Set.Lt.of.Ioc.ne.Empty
 import Lemma.Nat.NotLt.of.Ge
-open Set Nat BoundedInterval
+open Set Nat
 
 
 @[path]

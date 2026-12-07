@@ -5,9 +5,9 @@ open Complex Set
 /--
 attribute generated:
 - [path](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetSSubS__SubS)
-- [comm](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetSSubS__SubS)
-- [mp](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetSSubS__SubS)
-- [mpr](?lemma=Complex.Eq0Add_Pow_4.is.In_Ite_FinsetSSubS__SubS)
+- [comm](?lemma=Complex.In_Ite_FinsetSSubS__SubS.is.Eq0Add_Pow_4)
+- [mp](?lemma=Complex.In_Ite_FinsetSSubS__SubS.of.Eq0Add_Pow_4)
+- [mpr](?lemma=Complex.Eq0Add_Pow_4.of.In_Ite_FinsetSSubS__SubS)
 -/
 @[path, comm, mp, mpr]
 private lemma main

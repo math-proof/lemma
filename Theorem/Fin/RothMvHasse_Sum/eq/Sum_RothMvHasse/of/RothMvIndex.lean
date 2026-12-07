@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
-public import Theorem.Fin.RothMvHasseAdd.eq.AddRothSMvHasse.of.RothMvIndex
+public import Lemma.Fin.RothMvHasseAdd.eq.AddRothSMvHasse.of.RothMvIndex
 
 public section
 

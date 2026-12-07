@@ -21,7 +21,7 @@ public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.LatticeBasics
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.LatticeShortestVector
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Lattices
 public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.LovaszSimonovits
-public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Matchings
+public import Lemma.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.Matchings
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.MultiplicativeWeights
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.PageRank
 public import Theorem.Nat.Atlas.v1.AnAlgorithmistsToolkit.code.PathSpectrum

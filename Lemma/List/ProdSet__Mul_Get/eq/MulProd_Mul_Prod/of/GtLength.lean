@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
-public import Theorem.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
+public import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
 open List Nat
 public section
 

@@ -6,8 +6,8 @@ public import Batteries.Data.List.Lemmas
 public import Lemma.List.DropSet.eq.Drop.of.Lt
 public import Lemma.List.TakeSet.eq.SetTake.of.Lt
 public import Lemma.List.Slice.eq.DropTake
-public import Theorem.Nat.Lt.of.Lt.Lt
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Lt.of.Lt.Lt
+public import Lemma.Nat.Le.of.Lt
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.Nat.Lt.is.Le.Ne
 

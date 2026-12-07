@@ -1,4 +1,4 @@
-import Def.Analysis.Matrix.Softmax
+import Def.Matrix.Matrix
 import Def.Data.Vector.Functions
 import Initialize.Tactic.Attr.Basic
 import Instance.Analysis.SpecialFunctions.Exponential
@@ -8,6 +8,7 @@ import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.Data.Fin.Fun
 import Instance.LinearAlgebra.Matrix.GetElem
+import Def.Function.Function
 open Matrix Real
 open scoped Matrix
 

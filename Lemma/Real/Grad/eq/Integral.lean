@@ -6,7 +6,7 @@ open MeasureTheory Topology
 /--
 attribute generated:
 - [path](?lemma=Real.Grad.eq.Integral)
-- [comm](?lemma=Real.Grad.eq.Integral)
+- [comm](?lemma=Real.Integral.eq.Grad)
 -/
 @[path, comm]
 private lemma main

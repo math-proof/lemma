@@ -1,0 +1,12 @@
+---
+description: Cursor project configuration for this checkout, distinct from machine app data
+alwaysApply: true
+---
+
+# Cursor project config
+
+- This repository's Cursor configuration is the `.cursor/` directory in the checkout. Cursor loads `.cursor/rules/*.mdc` as project rules and `AGENTS.md` as plain agent instructions.
+- `~/.cursor` (`plans`, `plugins`, `projects`, `sandbox-policies`, `skills-cursor`) is machine app data. Do not treat it as this project, and do not copy it into the repo.
+- Do not copy `.github`, `.trae`, or another tool's agent folder into `.cursor/`.
+- A project rule is an `.mdc` file with YAML frontmatter. A plain `.md` file inside `.cursor/rules/` is ignored. Do not add a root `.cursorrules` file.
+- Repository edit rules (branch, toolchain, scratch files, assignment, inter-agent protocol) live in the root `AGENTS.md`. This folder inherits them.

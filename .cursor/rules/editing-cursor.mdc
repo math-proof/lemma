@@ -1,0 +1,16 @@
+---
+description: How to change Cursor project rules in this repo
+globs: .cursor/**
+alwaysApply: false
+---
+
+# Editing `.cursor`
+
+- Own only files under `.cursor/`. For any other path, hand the task to the agent named by the nearest `AGENTS.md`.
+- New rules go in `.cursor/rules/<concern>.mdc`:
+  - every session: `alwaysApply: true`
+  - matching files: `globs` set and `alwaysApply: false`
+  - when the description is relevant: `description` set, `alwaysApply: false`, and no `globs`
+  - only when @-mentioned: `alwaysApply: false`, with no `description` and no `globs`
+- One concern per file. Keep the body under 50 lines. Point at the owning `AGENTS.md` instead of pasting that agent's rules.
+- Several globs are comma-separated: `Lemma/**/*.lean, Theorem/**/*.lean`.

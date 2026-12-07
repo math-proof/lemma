@@ -187,6 +187,7 @@ const self = new Vue({
 		},
 		createTerminal(host) {
 			this.destroyTerminal();
+			this._closing = false;
 			this.termConnecting = true;
 
 			const term = new Terminal({
@@ -212,10 +213,17 @@ const self = new Vue({
 			this._fit = fit;
 			this._setupTermDecorations(term);
 			this._registerFileLinks(term);
-
-			// Report the viewport size so the PTY launches at the right dimensions
-			// (sets COLUMNS/LINES; ncurses apps like htop draw to that grid).
-			const dims = (fit.proposeDimensions && fit.proposeDimensions()) || { cols: 80, rows: 24 };
+			this._connectPty(term);
+			term.onData((data) => {
+				if (this._ws && this._ws.readyState === 1) this._ws.send(data);
+				this._trackTermInput(data);
+			});
+		},
+		/* One WebSocket == one PTY. The browser cannot send ping frames, so a
+		   proxy or NAT can drop a quiet socket; the server must ping. When the
+		   socket does die, leave htop's alternate screen and open a new shell. */
+		_connectPty(term) {
+			const dims = (this._fit && this._fit.proposeDimensions && this._fit.proposeDimensions()) || { cols: 80, rows: 24 };
 			const base = document.baseURI || window.location.href;
 			const url = new URL('api/terminal/ws', base);
 			url.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
@@ -223,8 +231,13 @@ const self = new Vue({
 			const ws = new WebSocket(url);
 			ws.binaryType = 'arraybuffer';
 			this._ws = ws;
+			this.termConnecting = true;
 
-			ws.onopen = () => { this.termConnecting = false; this.fitTerminal(); };
+			ws.onopen = () => {
+				this.termConnecting = false;
+				this._reconnects = 0;
+				this.fitTerminal();
+			};
 			ws.onmessage = (e) => {
 				const data = e.data;
 				if (typeof data === 'string') term.write(data);
@@ -233,18 +246,30 @@ const self = new Vue({
 			};
 			ws.onerror = () => {
 				this.termConnecting = false;
-				term.write('\r\n[terminal connection error — reload the page]\r\n');
 			};
 			ws.onclose = () => {
 				this.termConnecting = false;
-				if (this._ws === ws) this._ws = null;
+				// A close from destroyTerminal(), or from a socket we already replaced.
+				if (this._ws !== ws) return;
+				this._ws = null;
+				if (this._closing || this._xterm !== term) return;
+				const n = (this._reconnects || 0) + 1;
+				this._reconnects = n;
+				term.write('\x1b[?1049l\r\n[terminal channel closed');
+				if (n > 3) {
+					term.write(' — reload the page]\r\n');
+					return;
+				}
+				term.write(' — reconnecting]\r\n');
+				this._reconnectT = setTimeout(() => {
+					this._reconnectT = null;
+					if (!this._closing && this.enabled && this._xterm === term && !this._ws) this._connectPty(term);
+				}, 600);
 			};
-			term.onData((data) => {
-				if (this._ws && this._ws.readyState === 1) this._ws.send(data);
-				this._trackTermInput(data);
-			});
 		},
 		destroyTerminal() {
+			this._closing = true;
+			if (this._reconnectT) { clearTimeout(this._reconnectT); this._reconnectT = null; }
 			this._clearTermDots();
 			if (this._linkDisp) { try { this._linkDisp.dispose(); } catch { /* noop */ } this._linkDisp = null; }
 			this._hideFileLinkTooltip();

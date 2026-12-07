@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Bool.EqCast.of.HEq
+public import Lemma.Bool.EqCast.of.HEq
 public import Lemma.Bool.HEq.of.All_Eq_Cast.Eq.Eq
 open Bool
 public section

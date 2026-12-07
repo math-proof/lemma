@@ -1,8 +1,14 @@
-import Lemma.Nat.EqSubAdd
-import Lemma.Nat.MinAddS.eq.AddMin
+module
+public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.MinAddS.eq.AddMin
 open Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=Nat.MinSubS.eq.SubMin.of.Ge.Ge)
+- [comm](?lemma=Nat.SubMin.eq.MinSubS.of.Ge.Ge)
+-/
 @[path, comm]
 private lemma main
   {a b c : ℕ}
@@ -24,3 +30,4 @@ private lemma main
 
 
 -- created on 2025-06-20
+-- updated on 2026-12-07

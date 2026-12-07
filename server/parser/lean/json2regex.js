@@ -151,11 +151,15 @@ export function regex2dag(regex) {
     return nodes;
 }
 
-/** Compute a longest valid suggestion that expands each named subtree at most once. */
+/**
+ * Compute a longest valid suggestion that expands each named subtree at most once.
+ * At most one `_` hole may precede text; a longer run is only allowed as trailing
+ * padding. Path suggestions therefore never contain `__`.
+ */
 export function dag2suggession(dag) {
-    // State 3 represents any run of at least three pending underscores.
-    // Such runs can be discarded as trailing padding, but cannot precede text.
-    const pendingCounts = [0, 1, 2, 3];
+    // State 2 represents any run of at least two pending underscores. Such a run
+    // can be discarded as trailing padding, but cannot precede text.
+    const pendingCounts = [0, 1, 2];
     const results = [];
 
     function keepLongest(paths, candidate) {
@@ -166,10 +170,10 @@ export function dag2suggession(dag) {
 
     for (const [id, node] of dag.entries()) {
         const transitions = pendingCounts.map((incoming) => {
-            const omitted = { pending: Math.min(incoming + 1, 3), used: 0n, text: "" };
+            const omitted = { pending: Math.min(incoming + 1, 2), used: 0n, text: "" };
             if (node.token === "_") return [omitted];
             if (node.token !== undefined) {
-                return incoming < 3
+                return incoming < 2
                     ? [{ pending: 0, used: 0n, text: "_".repeat(incoming) + node.token }]
                     : [];
             }
@@ -295,7 +299,8 @@ function commonShape(nodes) {
  * absorbs the repeated one: `Cond[Get…, Get…]` → `CondGetS`, `Lt[Abs…, Abs…]` →
  * `LtAbsS`. The collapsed head retains the common shape of the repeated
  * arguments. If they differ and share no child structure, it leaves one hole
- * per original argument.
+ * per original argument. A node's own collapse also combines with collapsed
+ * children, e.g. `VecMulGetS_(SliceGetS__)`.
  */
 function pluralTrees(node) {
     if (node == null || typeof node !== "object") return [];
@@ -319,6 +324,7 @@ function pluralTrees(node) {
         if (collapsed.length >= 2 && collapsed.every((child) => canon(child) === canon(collapsed[0]))) {
             out.push(...pluralTrees(collapsedTree));
         }
+        for (const plural of pluralChildren(children)) out.push({ [head + shared + "S"]: plural });
     }
 
     for (const children of pluralChildren(args)) out.push({ [head]: children });

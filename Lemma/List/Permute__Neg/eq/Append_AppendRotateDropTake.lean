@@ -1,34 +1,18 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Cons_Append.eq.AppendCons
 public import Lemma.List.DropTake.eq.ListGet
 public import Lemma.List.LengthTake.eq.Min_Length
 public import Lemma.List.Permute_SubLength_0.eq.AppendRotateTake___Drop.of.GtLength_0
 public import Lemma.List.SliceTake.eq.Slice.of.Ge
 public import Lemma.List.TakeDrop.eq.Slice
-public import Theorem.Nat.EqSub.of.EqAdd
+public import Lemma.Nat.EqSub.of.EqAdd
 public import Lemma.Fin.Eq_Fin.of.EqVal
 public import Lemma.Nat.Ge_1
-public import Lemma.Nat.Gt_0
 public import Lemma.Nat.LeAdd_1
 public import Lemma.Nat.NotLe.is.Gt
 public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
-public import Theorem.Nat.SubAdd.eq.Sub_Sub.of.Ge
-public import Lemma.List.Slice.eq.Nil
-public import Lemma.List.AppendAppend.eq.Append_Append
-public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
-public import Lemma.Nat.EqAddSub.of.Ge
-public import Lemma.List.Cons.eq.Append
-public import Theorem.List.Append.of.Eq
-public import Lemma.List.TakeTake.eq.Take.of.Ge
-public import Lemma.List.LengthDrop.eq.SubLength
-public import Lemma.Nat.EqMin.of.Le
-public import Lemma.Nat.EqMin.of.Gt
-public import Lemma.Nat.Sub.eq.Zero.of.Lt
-public import Lemma.List.Slice_0.eq.Take
-public import Theorem.Nat.Add
+public import Lemma.Nat.SubAdd.eq.Sub_Sub.of.Ge
 open List Nat Fin Set
-public section
 
 
 @[path]
@@ -111,9 +95,9 @@ private lemma simp
 -- imply
   s.permute i (-d) = s.take (i - d) ++ ((s.take (i + 1)).drop (i - d)).rotate (d ⊓ i) ++ s.drop (i + 1) := by
 -- proof
-  rw [Permute__Neg.eq.Append_AppendRotateDropTake i d]
+  rw [main i d]
   rw [TakeTake.eq.Take.of.Ge (by simp_all; linarith)]
 
 
 -- created on 2025-06-18
--- updated on 2026-12-04
+-- updated on 2026-12-07

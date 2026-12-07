@@ -7,7 +7,7 @@ public import Lemma.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul
 public import Lemma.Real.Any_All_Le_Rpow.of.Gt_0
 public import Theorem.Real.Any_AndLe__Dvd_RothClearEvalRothMvHasse_RothMvOfCoeff.of.LeRothMvWeight.All_RightarrowNe_0AndLeS.All_RightarrowIn__LeRpowDen__Pow.All_RightarrowIn__LeRpowDen__Pow.All_DvdProd_Pow__Den.All_DvdProd_Pow__Num.All_Le_PowDen.All_Le0.All_Le0.Le0.Lt1.All_Lt0
 public import Lemma.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
-public import Theorem.Real.Pow.le.RpowMul.of.LeSquare_Rpow.Le_Mul2.Ge_0.Ge_1
+public import Lemma.Real.Pow.le.RpowMul.of.LeSquare_Rpow.Le_Mul2.Ge_0.Ge_1
 public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0
 public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Lemma.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0

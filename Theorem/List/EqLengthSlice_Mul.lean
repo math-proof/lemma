@@ -1,7 +1,7 @@
 module
 public import Lemma.Int.EqToNat
 public import Lemma.Nat.CoeMul.eq.MulCoeS
-public import Theorem.Nat.EqAdd_Mul_DivSub1Sign_2
+public import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
 public import Lemma.Rat.EqToNatCeilDivSubMul.of.Lt
 public section
 open Int Nat Rat

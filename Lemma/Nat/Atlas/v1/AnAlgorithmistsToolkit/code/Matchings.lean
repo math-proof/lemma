@@ -1,16 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part7
-open Finset Matchings Matchings.PartialMatching
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Notation.Algebra.Power
+public import Def.v1.Atlas.AnAlgorithmistsToolkit.code.Matchings.Part7
+open Finset Matchings Matchings.PartialMatching Classical
 
-
-namespace Matchings.PartialMatching
 
 /--
 [fst_injOn_edges](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma fst_injOn_edges
+private lemma main
   {n : ℕ}
   {G : BipartiteGraph n}
   {M : PartialMatching G} :
@@ -21,32 +21,24 @@ lemma fst_injOn_edges
   simp only [Finset.mem_coe] at h₁ h₂
   exact M.left_inj h₁ h₂ heq
 
-end Matchings.PartialMatching
-
-namespace Matchings.PartialMatching
-
 /--
 [matchedLeft_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma matchedLeft_card
+private lemma matchedLeft_card
   {n : ℕ}
   {G : BipartiteGraph n}
   {M : PartialMatching G} :
 -- imply
   M.matchedLeft.card = M.edges.card := by
 -- proof
-  exact Finset.card_image_of_injOn M.fst_injOn_edges
-
-end Matchings.PartialMatching
-
-namespace Matchings
+  exact Finset.card_image_of_injOn (main (M := M))
 
 /--
 [augmenting_path_of_min_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma augmenting_path_of_min_degree
+private lemma augmenting_path_of_min_degree
   {n : ℕ}
   {G : BipartiteGraph n}
   {M : PartialMatching G}
@@ -96,9 +88,9 @@ lemma augmenting_path_of_min_degree
       have hcard_lt : M.matchedLeft.card < (Finset.univ : Finset (Fin n)).card :=
         Finset.card_lt_card this
       simp only [Finset.card_univ, Fintype.card_fin] at hcard_lt
-      linarith [M.matchedLeft_card]
+      linarith [matchedLeft_card (M := M)]
     have matched_lt : M.matchedLeft.card < n := by
-      rw [M.matchedLeft_card]; exact hM_lt
+      rw [matchedLeft_card (M := M)]; exact hM_lt
     let edgesNu := M.edges.filter (fun e => e.2 ∈ Nu)
     let leftOfNu := edgesNu.image Prod.fst
     have leftOfNu_sub : leftOfNu ⊆ M.matchedLeft := by
@@ -160,20 +152,16 @@ lemma augmenting_path_of_min_degree
       true_and] at hu_nv
     exact ⟨u, v, u_m, v_m, hu_mem, hv_mem, he_mem, hvm_Nu, hu_nv⟩
 
-end Matchings
-
-namespace Matchings
-
 /--
 [geom_contraction_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma geom_contraction_bound
+private lemma geom_contraction_bound
   {r : ℝ}
   {S : ℕ → ℕ}
   {k : ℕ}
 -- given
-  (hr_pos : 0 < r)
+  (hr_pos : r > 0)
   (hcontract : ∀ i, (S (i + 1) : ℝ) ≤ r * S i) :
 -- imply
   (S k : ℝ) ≤ r ^ k * S 0 := by
@@ -185,22 +173,18 @@ lemma geom_contraction_bound
       _ ≤ r * (r ^ n * S 0) := mul_le_mul_of_nonneg_left ih (le_of_lt hr_pos)
       _ = r ^ (n + 1) * S 0 := by ring
 
-end Matchings
-
-namespace Matchings
-
 /--
 [pow_mul_lt_one_of_log_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma pow_mul_lt_one_of_log_bound
-  (N : ℕ)
+private lemma pow_mul_lt_one_of_log_bound
+  {r : ℝ}
+  {k : ℕ}
 -- given
-  (hN : 0 < N)
-  (r : ℝ)
-  (hr_pos : 0 < r)
+  (N : ℕ)
+  (hN : N > 0)
+  (hr_pos : r > 0)
   (hr_lt : r < 1)
-  (k : ℕ)
   (hk : (k : ℝ) > Real.log N / Real.log (1 / r)) :
 -- imply
   r ^ k * (N : ℝ) < 1 := by
@@ -222,21 +206,16 @@ lemma pow_mul_lt_one_of_log_bound
   calc r ^ k * (N : ℝ) < 1 / (N : ℝ) * N := mul_lt_mul_of_pos_right h3 hN_pos
     _ = 1 := div_mul_cancel₀ 1 (ne_of_gt hN_pos)
 
-end Matchings
-
-namespace Matchings
-
 /--
 [matching_terminates_log_steps](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma matching_terminates_log_steps
-  {N : ℕ}
-  {d : ℕ}
+private lemma matching_terminates_log_steps
+  {N d : ℕ}
   {β : ℝ}
   {S : ℕ → ℕ}
 -- given
-  (hd_pos : 0 < d)
+  (hd_pos : d > 0)
   (hβ_bound : β > d / 2)
   (hβ_lt_d : β < d)
   (hS0 : S 0 ≤ N)
@@ -263,7 +242,7 @@ lemma matching_terminates_log_steps
       have h := Nat.le_ceil (Real.log ↑N / Real.log (1 / r))
       push_cast
       linarith
-    have hpow_bound := pow_mul_lt_one_of_log_bound N hN_pos r hr_pos hr_lt _ hk_gt
+    have hpow_bound := pow_mul_lt_one_of_log_bound N hN_pos hr_pos hr_lt hk_gt
     have hbound := geom_contraction_bound (r := r) (S := S) (k := ⌈Real.log ↑N / Real.log (1 / r)⌉₊ + 1) hr_pos hcontract
     have hS0_le : (S 0 : ℝ) ≤ (N : ℝ) := Nat.cast_le.mpr hS0
     have hSk_lt : (S (⌈Real.log ↑N / Real.log (1 / r)⌉₊ + 1) : ℝ) < 1 := by
@@ -276,15 +255,11 @@ lemma matching_terminates_log_steps
     have : S (⌈Real.log ↑N / Real.log (1 / r)⌉₊ + 1) < 1 := by exact_mod_cast hSk_lt
     omega
 
-end Matchings
-
-namespace Matchings
-
 /--
 [encoding_source_recovery](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma encoding_source_recovery
+private lemma encoding_source_recovery
   [DecidableEq α]
   {s₁ s₂ P R : Finset α}
 -- given
@@ -318,15 +293,11 @@ lemma encoding_source_recovery
         · exact (Finset.mem_sdiff.mp h).1
         · exact absurd h hxP
 
-end Matchings
-
-namespace Matchings
-
 /--
 [symDiff_determines_target](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma symDiff_determines_target
+private lemma symDiff_determines_target
   {n : ℕ}
   {G : BipartiteGraph n}
   {s t₁ t₂ : PerfMatching G}
@@ -373,15 +344,11 @@ lemma symDiff_determines_target
         · exact (Finset.mem_sdiff.mp h).1
   cases t₁; cases t₂; simp only [SizedMatching.mk.injEq] at heq ⊢; exact heq
 
-end Matchings
-
-namespace Matchings
-
 /--
 [encoding_determines_source_from_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma encoding_determines_source_from_structure
+private lemma encoding_determines_source_from_structure
   {n : ℕ}
   {G : BipartiteGraph n}
   {T : Transition G}
@@ -413,15 +380,11 @@ lemma encoding_determines_source_from_structure
     encoding_source_recovery hA_disj₁ hA_disj₂ hR_sub₁ d₂.removed_sub heq_sets
   cases s₁; cases s₂; simp only [SizedMatching.mk.injEq] at hedges ⊢; exact hedges
 
-end Matchings
-
-namespace Matchings
-
 /--
 [encoding_determines_symDiff_from_structure](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma encoding_determines_symDiff_from_structure
+private lemma encoding_determines_symDiff_from_structure
   {n : ℕ}
   {G : BipartiteGraph n}
   {T : Transition G}
@@ -439,17 +402,11 @@ lemma encoding_determines_symDiff_from_structure
     rw [d₁.canon_symDiff_spec, d₂.canon_symDiff_spec, hs_edges, heq]
   rw [d₁.symDiff_eq_canon, d₂.symDiff_eq_canon, hSD]
 
-end Matchings
-
-namespace Matchings
-
-open Classical
-
 /--
 [transition_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma transition_bound
+private lemma transition_bound
   {n : ℕ}
   {G : BipartiteGraph n}
   {T : Transition G}
@@ -459,7 +416,7 @@ lemma transition_bound
   (Finset.univ.filter (fun p : PerfMatching G × PerfMatching G => typeBUsesTransition T p.1 p.2)).card ≤ Fintype.card (ChainVertex G) := by
 -- proof
   classical
-  let pathData : ∀ (s t : PerfMatching G), typeBUsesTransition T s t → TypeBPathData T s t :=
+  let pathData : ∀ s t : PerfMatching G, typeBUsesTransition T s t → TypeBPathData T s t :=
     fun s t h => Classical.choice h
   set pairs := Finset.univ.filter
     (fun p : PerfMatching G × PerfMatching G => typeBUsesTransition T p.1 p.2) with hpairs_def
@@ -467,7 +424,7 @@ lemma transition_bound
     fun ⟨⟨s, t⟩, h⟩ =>
       transitionEncoding (pathData s t
         (by rw [hpairs_def] at h; exact (Finset.mem_filter.mp h).2))
-  have hσ_inj : Function.Injective σ := by
+  have hσ_inj : σ.Injective := by
     intro ⟨⟨s₁, t₁⟩, h₁⟩ ⟨⟨s₂, t₂⟩, h₂⟩ heq
     simp only [σ, transitionEncoding] at heq
     have h₁' : typeBUsesTransition T s₁ t₁ := by
@@ -486,15 +443,11 @@ lemma transition_bound
   rw [← Fintype.card_coe]
   exact Fintype.card_le_of_injective σ hσ_inj
 
-end Matchings
-
-namespace Matchings
-
 /--
 [card_partnerWitness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma card_partnerWitness
+private lemma card_partnerWitness
   {n : ℕ} :
 -- imply
   Fintype.card (PartnerWitness n) = 1 + n + n * n := by
@@ -503,36 +456,28 @@ lemma card_partnerWitness
   simp [Fintype.card_sum, Fintype.card_fin, Fintype.card_prod]
   omega
 
-end Matchings
-
-namespace Matchings
-
 /--
 [partnerWitness_card_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma partnerWitness_card_le
+private lemma partnerWitness_card_le
   {n : ℕ} :
 -- imply
-  Fintype.card (PartnerWitness n) ≤ (n + 1) ^ 2 := by
+  Fintype.card (PartnerWitness n) ≤ (n + 1)² := by
 -- proof
   rw [card_partnerWitness]
   nlinarith
-
-end Matchings
-
-namespace Matchings
 
 /--
 [canonical_paths_cut_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma canonical_paths_cut_bound
+private lemma canonical_paths_cut_bound
   {cutEdges_S vol_S S_card b d_max : ℝ}
 -- given
-  (hb_pos : 0 < b)
-  (hd_pos : 0 < d_max)
-  (hvol_pos : 0 < vol_S)
+  (hb_pos : b > 0)
+  (hd_pos : d_max > 0)
+  (hvol_pos : vol_S > 0)
   (hcut : cutEdges_S ≥ S_card / (2 * b))
   (hvol : vol_S ≤ S_card * d_max) :
 -- imply
@@ -543,25 +488,21 @@ lemma canonical_paths_cut_bound
   nlinarith [mul_le_mul_of_nonneg_right hcut
     (le_of_lt (show (0:ℝ) < 2 * b * d_max from by positivity))]
 
-end Matchings
-
-namespace Matchings
-
 /--
 [matching_chain_conductance_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma matching_chain_conductance_bound
+private lemma matching_chain_conductance_bound
   {n : ℕ}
   {G : BipartiteGraph n}
   {cutEdges vol : Finset (ChainVertex G) → ℝ}
 -- given
-  (hn : 0 < n)
+  (hn : n > 0)
   (hvol_pos : ∀ S : Finset (ChainVertex G), S.Nonempty → 0 < vol S)
-  (hmax_degree : ∀ S : Finset (ChainVertex G), vol S ≤ (S.card : ℝ) * (n : ℝ) ^ 2)
-  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → cutEdges S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1) ^ 4)) :
+  (hmax_degree : ∀ S : Finset (ChainVertex G), vol S ≤ (S.card : ℝ) * (n : ℝ)²)
+  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → cutEdges S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1)⁴)) :
 -- imply
-  HasConductanceLB cutEdges vol (1 / (2 * ((n : ℝ) + 1) ^ 4 * (n : ℝ) ^ 2)) := by
+  HasConductanceLB cutEdges vol (1 / (2 * ((n : ℝ) + 1)⁴ * (n : ℝ)²)) := by
 -- proof
   intro S hS_ne hS_univ
   have hvS_pos := hvol_pos S hS_ne
@@ -571,42 +512,38 @@ lemma matching_chain_conductance_bound
     exact hS_univ (Finset.eq_univ_iff_forall.mpr (fun x => h (Finset.mem_univ x)))
   have hvSc_pos := hvol_pos (Finset.univ \ S) hSc_ne
   have hmin_pos : (0 : ℝ) < min (vol S) (vol (Finset.univ \ S)) := lt_min hvS_pos hvSc_pos
-  have hmin_bound : min (vol S) (vol (Finset.univ \ S)) ≤ (S.card : ℝ) * (n : ℝ) ^ 2 :=
+  have hmin_bound : min (vol S) (vol (Finset.univ \ S)) ≤ (S.card : ℝ) * (n : ℝ)² :=
     le_trans (min_le_left _ _) (hmax_degree S)
   exact canonical_paths_cut_bound
     (cutEdges_S := cutEdges S) (vol_S := min (vol S) (vol (Finset.univ \ S)))
-    (S_card := (S.card : ℝ)) (b := ((n : ℝ) + 1) ^ 4) (d_max := (n : ℝ) ^ 2)
+    (S_card := (S.card : ℝ)) (b := ((n : ℝ) + 1)⁴) (d_max := (n : ℝ)²)
     (by positivity) (by positivity) hmin_pos (hcongestion S hS_ne hS_univ) hmin_bound
-end Matchings
-
-namespace Matchings
-
 /--
 [matching_chain_conductance_concrete](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma matching_chain_conductance_concrete
+private lemma matching_chain_conductance_concrete
   {n : ℕ}
   {G : BipartiteGraph n}
   {neighbors : ChainVertex G → Finset (ChainVertex G)}
 -- given
-  (hn : 0 < n)
+  (hn : n > 0)
   (hmin_deg : ∀ v : ChainVertex G, 0 < (neighbors v).card)
-  (hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n ^ 2)
-  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1) ^ 4)) :
+  (hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n²)
+  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1)⁴)) :
 -- imply
-  HasConductanceLB (chainCutEdges neighbors) (chainVol neighbors) (1 / (2 * ((n : ℝ) + 1) ^ 4 * (n : ℝ) ^ 2)) := by
+  HasConductanceLB (chainCutEdges neighbors) (chainVol neighbors) (1 / (2 * ((n : ℝ) + 1)⁴ * (n : ℝ)²)) := by
 -- proof
   have hvol_bound : ∀ S : Finset (ChainVertex G),
-    chainVol neighbors S ≤ (S.card : ℝ) * (n : ℝ) ^ 2 := by
+    chainVol neighbors S ≤ (S.card : ℝ) * (n : ℝ)² := by
     intro S
     simp only [chainVol, chainDegree]
     calc (∑ v ∈ S, ((neighbors v).card : ℝ))
-      ≤ ∑ _ ∈ S, ((n : ℝ) ^ 2) := by
+      ≤ ∑ _ ∈ S, ((n : ℝ)²) := by
           apply Finset.sum_le_sum
           intro v _
           exact_mod_cast hmax_deg v
-      _ = (S.card : ℝ) * (n : ℝ) ^ 2 := by
+      _ = (S.card : ℝ) * (n : ℝ)² := by
         simp [Finset.sum_const, nsmul_eq_mul]
   have hvol_pos : ∀ S : Finset (ChainVertex G), S.Nonempty → 0 < chainVol neighbors S := by
     intro S hS_ne
@@ -617,23 +554,19 @@ lemma matching_chain_conductance_concrete
     · exact hS_ne
   exact matching_chain_conductance_bound hn hvol_pos hvol_bound hcongestion
 
-end Matchings
-
-namespace Matchings
-
 /--
 [matching_chain_conductance_theta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma matching_chain_conductance_theta
+private lemma matching_chain_conductance_theta
   {n : ℕ}
   {G : BipartiteGraph n}
   {neighbors : ChainVertex G → Finset (ChainVertex G)}
 -- given
-  (hn : 0 < n)
+  (hn : n > 0)
   (hmin_deg : ∀ v : ChainVertex G, 0 < (neighbors v).card)
-  (hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n ^ 2)
-  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1) ^ 4)) :
+  (hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n²)
+  (hcongestion : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1)⁴)) :
 -- imply
   HasConductanceLB (chainCutEdges neighbors) (chainVol neighbors) (1 / (2 * ((n : ℝ) + 1) ^ 6)) := by
 -- proof
@@ -641,35 +574,31 @@ lemma matching_chain_conductance_theta
   intro S hS_ne hS_univ
   have hge := hbase S hS_ne hS_univ
   have hn_nonneg : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg' n
-  have hn_le : (n : ℝ) ^ 2 ≤ ((n : ℝ) + 1) ^ 2 := by nlinarith
-  have hle : 1 / (2 * ((n : ℝ) + 1) ^ 6) ≤ 1 / (2 * ((n : ℝ) + 1) ^ 4 * (n : ℝ) ^ 2) := by
+  have hn_le : (n : ℝ)² ≤ ((n : ℝ) + 1)² := by nlinarith
+  have hle : 1 / (2 * ((n : ℝ) + 1) ^ 6) ≤ 1 / (2 * ((n : ℝ) + 1)⁴ * (n : ℝ)²) := by
     apply div_le_div_of_nonneg_left (by positivity : (0 : ℝ) ≤ 1) (by positivity)
-    have h4pos : (0 : ℝ) ≤ 2 * ((n : ℝ) + 1) ^ 4 := by positivity
+    have h4pos : (0 : ℝ) ≤ 2 * ((n : ℝ) + 1)⁴ := by positivity
     nlinarith [mul_le_mul_of_nonneg_left hn_le h4pos]
   linarith
-
-end Matchings
-
-namespace Matchings
 
 /--
 [chain_congestion_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma chain_congestion_bound
+private lemma chain_congestion_bound
   {n : ℕ}
   {G : BipartiteGraph n}
   {neighbors : ChainVertex G → Finset (ChainVertex G)}
 -- given
-  (_hn : 0 < n)
+  (_hn : n > 0)
   (_hmin_deg : ∀ v : ChainVertex G, 0 < (neighbors v).card)
-  (_hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n ^ 2)
-  (hpaths : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → (S.card : ℝ) * ((Finset.univ \ S).card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1) ^ 4) :
+  (_hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n²)
+  (hpaths : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → (S.card : ℝ) * ((Finset.univ \ S).card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1)⁴) :
 -- imply
-  ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1) ^ 4) := by
+  ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → chainCutEdges neighbors S ≥ (S.card : ℝ) / (2 * ((n : ℝ) + 1)⁴) := by
 -- proof
   intro S hS_ne hS_univ
-  have hn1_pos : (0 : ℝ) < ((n : ℝ) + 1) ^ 4 := by positivity
+  have hn1_pos : (0 : ℝ) < ((n : ℝ) + 1)⁴ := by positivity
   have hSc_ne : (Finset.univ \ S).Nonempty := by
     rw [Finset.sdiff_nonempty]
     intro h
@@ -680,41 +609,37 @@ lemma chain_congestion_bound
   have hpaths_S := hpaths S hS_ne hS_univ
   have h1 : (S.card : ℝ) * 1 ≤ (S.card : ℝ) * ((Finset.univ \ S).card : ℝ) :=
     mul_le_mul_of_nonneg_left hSc_ge_one (le_of_lt hS_pos)
-  have h2 : (S.card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1) ^ 4 := by linarith
-  have h3 : (S.card : ℝ) / ((n : ℝ) + 1) ^ 4 ≤ chainCutEdges neighbors S := by
+  have h2 : (S.card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1)⁴ := by linarith
+  have h3 : (S.card : ℝ) / ((n : ℝ) + 1)⁴ ≤ chainCutEdges neighbors S := by
     rw [div_le_iff₀ hn1_pos]
     linarith
-  have h4 : (S.card : ℝ) / (2 * ((n : ℝ) + 1) ^ 4) ≤
-    (S.card : ℝ) / ((n : ℝ) + 1) ^ 4 := by
+  have h4 : (S.card : ℝ) / (2 * ((n : ℝ) + 1)⁴) ≤
+    (S.card : ℝ) / ((n : ℝ) + 1)⁴ := by
     apply div_le_div_of_nonneg_left (by linarith : (0 : ℝ) ≤ (S.card : ℝ)) (by positivity)
     linarith
   linarith
-
-end Matchings
-
-namespace Matchings
 
 /--
 [chain_canonical_paths_crossing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Matchings.lean)
 -/
 @[path]
-lemma chain_canonical_paths_crossing
+private lemma chain_canonical_paths_crossing
   {n : ℕ}
   {G : BipartiteGraph n}
   {neighbors : ChainVertex G → Finset (ChainVertex G)}
   {path_assign : Finset (ChainVertex G) → ChainVertex G → ChainVertex G → ChainVertex G × ChainVertex G}
 -- given
-  (_hn : 0 < n)
+  (_hn : n > 0)
   (_hmin_deg : ∀ v : ChainVertex G, 0 < (neighbors v).card)
-  (_hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n ^ 2)
+  (_hmax_deg : ∀ v : ChainVertex G, (neighbors v).card ≤ n²)
   (hassign_valid : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → ∀ s ∈ S, ∀ t ∈ Finset.univ \ S, (path_assign S s t).1 ∈ S ∧ (path_assign S s t).2 ∈ (neighbors (path_assign S s t).1).filter (· ∉ S))
-  (hassign_bound : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → ∀ v ∈ S, ∀ w ∈ (neighbors v).filter (fun x => x ∉ S), ((S ×ˢ (Finset.univ \ S)).filter (fun p => path_assign S p.1 p.2 = (v, w))).card ≤ (n + 1) ^ 4) :
+  (hassign_bound : ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → ∀ v ∈ S, ∀ w ∈ (neighbors v).filter (fun x => x ∉ S), ((S ×ˢ (Finset.univ \ S)).filter (fun p => path_assign S p.1 p.2 = (v, w))).card ≤ (n + 1)⁴) :
 -- imply
-  ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → (S.card : ℝ) * ((Finset.univ \ S).card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1) ^ 4 := by
+  ∀ S : Finset (ChainVertex G), S.Nonempty → S ≠ Finset.univ → (S.card : ℝ) * ((Finset.univ \ S).card : ℝ) ≤ chainCutEdges neighbors S * ((n : ℝ) + 1)⁴ := by
 -- proof
   intro S hS_ne hS_univ
   suffices h : S.card * (Finset.univ \ S).card ≤
-    (∑ v ∈ S, ((neighbors v).filter (fun w => w ∉ S)).card) * (n + 1) ^ 4 by
+    (∑ v ∈ S, ((neighbors v).filter (fun w => w ∉ S)).card) * (n + 1)⁴ by
     simp only [chainCutEdges]
     exact_mod_cast h
   classical
@@ -735,7 +660,7 @@ lemma chain_canonical_paths_crossing
     ∑ e ∈ crossEdges, (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card :=
     Finset.card_eq_sum_card_fiberwise himage_sub
   have hfiber_bound : ∀ e ∈ crossEdges,
-    (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card ≤ (n + 1) ^ 4 := by
+    (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card ≤ (n + 1)⁴ := by
     intro ⟨v, w⟩ hevw
     rw [Finset.mem_biUnion] at hevw
     obtain ⟨v', hv'S, hvw_mem⟩ := hevw
@@ -747,11 +672,11 @@ lemma chain_canonical_paths_crossing
     exact hassign_bound S hS_ne hS_univ v hv'S w hw'mem
   have hsum_le : ∑ e ∈ crossEdges,
     (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card ≤
-    crossEdges.card * (n + 1) ^ 4 :=
+    crossEdges.card * (n + 1)⁴ :=
     calc ∑ e ∈ crossEdges, (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card
-      ≤ ∑ _e ∈ crossEdges, (n + 1) ^ 4 :=
+      ≤ ∑ _e ∈ crossEdges, (n + 1)⁴ :=
         Finset.sum_le_sum (fun e he => hfiber_bound e he)
-      _ = crossEdges.card * (n + 1) ^ 4 := by simp [Finset.sum_const]
+      _ = crossEdges.card * (n + 1)⁴ := by simp [Finset.sum_const]
   have hcross_card : crossEdges.card ≤
     ∑ v ∈ S, ((neighbors v).filter (fun w => w ∉ S)).card :=
     calc crossEdges.card
@@ -763,12 +688,10 @@ lemma chain_canonical_paths_crossing
   calc pairs.card
     = ∑ e ∈ crossEdges,
       (pairs.filter (fun p => path_assign S p.1 p.2 = e)).card := hfib
-    _ ≤ crossEdges.card * (n + 1) ^ 4 := hsum_le
-    _ ≤ (∑ v ∈ S, ((neighbors v).filter (fun w => w ∉ S)).card) * (n + 1) ^ 4 :=
+    _ ≤ crossEdges.card * (n + 1)⁴ := hsum_le
+    _ ≤ (∑ v ∈ S, ((neighbors v).filter (fun w => w ∉ S)).card) * (n + 1)⁴ :=
       Nat.mul_le_mul_right _ hcross_card
-
-end Matchings
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-07

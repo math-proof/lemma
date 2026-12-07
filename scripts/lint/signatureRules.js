@@ -1241,16 +1241,33 @@ export function signatureRules(ctx) {
         // ---- unused named `let` / `have` in `-- imply` should drop the name --------------------------
         implyUnusedRule(ctx, d, sig);
 
-        // ---- combine adjacent binders of the same kind and type ------------------------------------------------
-        for (let a = 0; a + 1 < groups.length; a++) {
-            const g = groups[a];
-            const h = groups[a + 1];
-            if (g.kind === 'instImplicit' || g.kind !== h.kind || !g.names.length || !h.names.length) continue;
-            if (g.deflt != null || h.deflt != null || g.type !== h.type) continue;
-            if (h.names.some((n) => hasWord(g.type, n)) || g.names.some((n) => hasWord(h.type, n))) continue;
-            // only within one section
-            const sec = (x) => (given != null && x.line > given ? 1 : 0) + (imply != null && x.line > imply ? 1 : 0);
-            if (sec(g) !== sec(h)) continue;
+        // ---- combine binders of the same kind and type ----------------------------------------------
+        // Adjacent `{n : ℕ} {l : ℕ}` still combines. A later binder may also fold into an
+        // earlier one of the same type when the binders in between do not depend on the
+        // names being moved and the moved binder does not depend on them:
+        // `{n d_z : ℕ} {m : Z} {l : ℕ}` → `{n d_z l : ℕ}` then `{m : Z}`.
+        const sec = (x) => (given != null && x.line > given ? 1 : 0) + (imply != null && x.line > imply ? 1 : 0);
+        const sameBind = (g, h) => g.kind !== 'instImplicit' && g.kind === h.kind
+            && g.names.length && h.names.length
+            && g.deflt == null && h.deflt == null && g.type === h.type
+            && sec(g) === sec(h)
+            && !h.names.some((n) => hasWord(g.type, n))
+            && !g.names.some((n) => hasWord(h.type, n));
+        // `mid` sits between `g` and `h`. Moving `h` next to `g` is unsafe when either type
+        // mentions the other's names.
+        const blocksMove = (mid, h) => h.names.some((n) => hasWord(mid.type, n) || hasWord(mid.flat, n))
+            || mid.names.some((n) => hasWord(h.type, n));
+        for (let b = 1; b < groups.length; b++) {
+            const h = groups[b];
+            let g = null;
+            for (let a = b - 1; a >= 0; a--) {
+                if (!sameBind(groups[a], h)) continue;
+                let blocked = false;
+                for (let m = a + 1; m < b; m++) if (blocksMove(groups[m], h)) { blocked = true; break; }
+                if (!blocked) g = groups[a];
+                break;
+            }
+            if (!g) continue;
             const o = g.open;
             const c = closeOf(o);
             ctx.warn('binder-combine', h.line + 1, h.col + 1, `combine \`${o}${g.flat}${c}\` and \`${o}${h.flat}${c}\` into \`${o}${[...g.names, ...h.names].join(' ')} : ${g.type}${c}\``);

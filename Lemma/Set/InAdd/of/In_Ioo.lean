@@ -1,6 +1,5 @@
-import Lemma.Nat.LtAddS.is.Lt
 import Lemma.Set.In_Ioo.is.Lt.Lt
-open Set Nat
+open Set
 
 
 @[path]
@@ -14,12 +13,8 @@ private lemma main
 -- imply
   x + t ∈ Ioo (a + t) (b + t) := by
 -- proof
-  let ⟨h₀, h₁⟩ := h
-  apply In_Ioo.of.Lt.Lt
-  .
-    apply GtAddS.of.Gt t h₀
-  .
-    apply LtAddS.of.Lt t h₁
+  exact In_Ioo.of.Lt.Lt (add_lt_add_left h.1 t) (add_lt_add_left h.2 t)
 
 
 -- created on 2025-08-02
+-- updated on 2026-12-07

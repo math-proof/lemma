@@ -22,13 +22,16 @@ private lemma Fun
   {a b : Fin n → α}
   {a' b' : Fin n' → α}
 -- given
-  (h_a : a ≃ a')
-  (h_b : b ≃ b') :
+  (h_a : Function.SEq a a')
+  (h_b : Function.SEq b b') :
 -- imply
-  a * b ≃ a' * b' :=
+  Function.SEq (a * b) (a' * b') := by
 -- proof
-  SEqBFnS.of.SEq.SEq h_a h_b (· * ·)
+  have h_n := h_a.left
+  subst h_n
+  refine ⟨rfl, heq_of_eq ?_⟩
+  rw [eq_of_heq h_a.right, eq_of_heq h_b.right]
 
 
 -- created on 2026-07-11
--- updated on 2026-11-29
+-- updated on 2026-12-07

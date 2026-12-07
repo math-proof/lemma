@@ -5,8 +5,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.NotIn.is.Or.Icc)
-- [mp](?lemma=Set.NotIn.is.Or.Icc)
-- [mpr](?lemma=Set.NotIn.is.Or.Icc)
+- [mp](?lemma=Set.Or.Icc.of.NotIn)
+- [mpr](?lemma=Set.NotIn.of.Or.Icc)
 -/
 @[path, mp, mpr]
 private lemma main

@@ -17,7 +17,17 @@
  *      tracked *.echo.lean) and compile it with `lake env lean`.
  *
  * Prints a pass-rate report and writes optional JSON (--out / --json).
- * Exit code is 0 iff there are zero failures among tested files.
+ *
+ * A regression may only score sources that compile. Before a JS line-assertion /
+ * internal-error / echo-compile failure is reported, its module target is built
+ * with `lake build` (preferred, so stale oleans cannot fake a result; `lake env
+ * lean` is the fallback). Non-compiling sources are not parser failures: they are
+ * removed from `tested`, recorded in `inputFailures` (routed to the owner from the
+ * nearest AGENTS.md) and printed in their own section.
+ *
+ * Exit codes: 0 = all tested sources passed; 1 = parser failures among compiling
+ * sources; 2 = fatal error; 3 = only non-compiling inputs (no parser failures),
+ * still non-zero so the owning agent repairs them.
  */
 import fs from 'fs';
 import path from 'path';
@@ -109,6 +119,12 @@ Options:
   --json              Print the report as JSON on stdout
   --out FILE          Also write the JSON report to FILE
   -h, --help          Show this help
+
+Exit codes:
+  0  every tested source passed
+  1  parser failures among compiling sources
+  2  fatal error
+  3  only non-compiling inputs (no parser failures); routed to their owner
 `);
 }
 
@@ -209,9 +225,34 @@ function isMissingDepDiagnostic(d) {
     || /could not find (?:file|module)/.test(info);
 }
 
+/** First actionable Lean error, preferring an import diagnostic over lake noise. */
+function firstLeanError(errors) {
+  if (!errors || !errors.length) return null;
+  return errors.find((e) => /bad import/.test(e)) || errors[0];
+}
+
 /** Dotted lake module target for a source file: `Lemma/Random/X.lean` -> `Lemma.Random.X`. */
 function lakeTargetFor(abs, root) {
   return path.relative(root, abs).replace(/\\/g, '/').replace(/\.lean$/, '').replace(/\//g, '.');
+}
+
+/**
+ * Owner from the nearest AGENTS.md walking up from the file (root "Assignment
+ * Rule"): the AGENTS.md's folder name, e.g. `Lemma/Random/**` -> "Random".
+ * A root-level file (or one without AGENTS.md) has no owner: null.
+ */
+function ownerOf(abs, root) {
+  const rootDir = path.resolve(root);
+  let dir = path.dirname(path.resolve(abs));
+  while (true) {
+    if (fs.existsSync(path.join(dir, 'AGENTS.md'))) {
+      return path.resolve(dir) === rootDir ? null : path.basename(dir);
+    }
+    if (path.resolve(dir) === rootDir) return null;
+    const parent = path.dirname(dir);
+    if (parent === dir) return null;
+    dir = parent;
+  }
 }
 
 /** Batched `lake build` of the given module targets; streams to bound memory. */
@@ -247,7 +288,63 @@ function lakeBuildStream(root, env, lakePath, targets) {
   });
 }
 
-/** Per-file source compile (used in --limit / --no-build mode). */
+/** Collect one line of lake output into `errors` (deduplicated). */
+function collectBuildError(line, errors, seen) {
+  const trimmed = line.trim();
+  if (!trimmed) return;
+  const direct = /^error:\s*(.+)$/.exec(trimmed);
+  if (direct) {
+    const msg = direct[1].trim();
+    if (msg && msg !== 'build failed' && !seen.has(msg)) {
+      seen.add(msg);
+      errors.push(msg);
+    }
+    return;
+  }
+  const m = trimmed.match(DIAG_RE);
+  if (m && m[4] === 'error') {
+    const msg = `${m[1]}:${m[2]}:${m[3]}: ${m[6]}`;
+    if (!seen.has(msg)) {
+      seen.add(msg);
+      errors.push(msg);
+    }
+  }
+}
+
+/**
+ * Build one module target with `lake build <Module.Name>`. This is preferred
+ * over `lake env lean` because it rebuilds dependencies, so a stale olean cannot
+ * make a broken source look compilable. Returns `{ ok, errors, spawnError }`.
+ */
+function lakeBuildOne(abs, root, env, lakePath) {
+  const target = lakeTargetFor(abs, root);
+  return new Promise((resolve) => {
+    const child = spawn(lakePath, ['build', target], { cwd: root, env, windowsHide: true });
+    const errors = [];
+    const seen = new Set();
+    let pending = '';
+    let settled = false;
+    const consume = (line) => collectBuildError(line, errors, seen);
+    const onData = (chunk) => {
+      pending += chunk.toString('utf8');
+      const parts = pending.split(/\r?\n/);
+      pending = parts.pop();
+      for (const line of parts) consume(line);
+    };
+    child.stdout?.on('data', onData);
+    child.stderr?.on('data', onData);
+    const finish = (status, spawnError) => {
+      if (settled) return;
+      settled = true;
+      if (pending) consume(pending);
+      resolve({ ok: !spawnError && status === 0, errors, spawnError: spawnError || null });
+    };
+    child.on('error', (err) => finish(undefined, String(err?.message || err)));
+    child.on('close', (status) => finish(status, null));
+  });
+}
+
+/** Per-file source compile (fallback used in --limit / --no-build mode). */
 async function sourceCompilePerFile(sourceAbs, root, env, lakePath) {
   const r = await spawnLakeLean(lakePath, ['env', 'lean', sourceAbs], { cwd: root, env });
   const text = `${r.stdout || ''}\n${r.stderr || ''}`;
@@ -269,12 +366,13 @@ async function echoCompile(sourceAbs, codeStr, root, env, lakePath) {
   return { tmpEcho, errors };
 }
 
-function aggregate(results, selfCompileErrors, echoResults, args) {
+function aggregate(results, sourceErrors, echoResults, args, root) {
   const summary = {
     total: results.length,
     parseSkipped: 0,
     sourceSkipped: 0,
     depSkipped: 0,
+    inputFailures: 0,
     tested: 0,
     lineAssertionPassed: 0,
     lineAssertionFailed: 0,
@@ -286,6 +384,7 @@ function aggregate(results, selfCompileErrors, echoResults, args) {
   };
   const failures = [];
   const skipped = [];
+  const inputFailures = [];
   for (const r of results) {
     const rel = r.rel;
     const js = r.js || {};
@@ -294,9 +393,14 @@ function aggregate(results, selfCompileErrors, echoResults, args) {
       skipped.push({ rel, reason: 'js-parse', detail: js.jsParseError });
       continue;
     }
-    if (selfCompileErrors.has(rel)) {
+    // A non-compiling source is never scored against the parser; it is an input
+    // failure routed to the owner of the file's folder.
+    if (sourceErrors.has(rel)) {
+      const errors = sourceErrors.get(rel) || [];
       summary.sourceSkipped++;
-      skipped.push({ rel, reason: 'source-compile', detail: selfCompileErrors.get(rel)[0] });
+      summary.inputFailures++;
+      skipped.push({ rel, reason: 'source-not-compiling', detail: firstLeanError(errors) || 'source does not compile' });
+      inputFailures.push({ rel, owner: ownerOf(r.abs, root), errors });
       continue;
     }
     const echo = echoResults.get(rel);
@@ -325,7 +429,7 @@ function aggregate(results, selfCompileErrors, echoResults, args) {
   }
   return {
     dir: args.dir,
-    root: args.root,
+    root,
     options: {
       limit: args.limit,
       concurrency: args.concurrency,
@@ -336,6 +440,7 @@ function aggregate(results, selfCompileErrors, echoResults, args) {
     },
     summary,
     failures,
+    inputFailures,
     skipped,
   };
 }
@@ -353,6 +458,9 @@ function printReport(report) {
   lines.push(`  source skipped: ${s.sourceSkipped}  (does not compile itself)`);
   lines.push(`  dep skipped:    ${s.depSkipped}  (missing dependency olean)`);
   lines.push(`  tested:         ${s.tested}`);
+  if (report.inputFailures.length) {
+    lines.push(`  input failures: ${report.inputFailures.length}  (non-compiling source; see below)`);
+  }
   lines.push('');
   if (report.options.lineAssertion) {
     lines.push(`line assertion ("Echo line assertion" internal errors):`);
@@ -372,6 +480,15 @@ function printReport(report) {
     for (const f of report.failures.slice(0, 50)) {
       lines.push(`  ${f.rel}`);
       for (const reason of f.reasons) lines.push(`      - ${reason}`);
+    }
+  }
+  if (report.inputFailures.length) {
+    lines.push('');
+    lines.push(`--- input failures: non-compiling sources (route to owner) ---`);
+    for (const f of report.inputFailures) {
+      lines.push(`  @${f.owner ?? 'root'}  ${f.rel}`);
+      const first = firstLeanError(f.errors);
+      lines.push(`      ${first ? String(first).slice(0, 200) : '(no Lean diagnostic captured)'}`);
     }
   }
   if (s.parseSkipped + s.sourceSkipped + s.depSkipped > 0) {
@@ -417,7 +534,8 @@ async function main() {
     process.stderr.write(`[2/3] compile-itself gate: skipped (use --build to enable Lean compilation)\n`);
   } else if (args.perFile) {
     await mapPool(files, args.concurrency, async (abs, i) => {
-      if (results[i].js?.jsParseError) { selfCompileErrors.set(results[i].rel, ['js parse failed']); return; }
+      const jsError = results[i].js?.jsParseError;
+      if (jsError && jsError !== 'skipped') { selfCompileErrors.set(results[i].rel, ['js parse failed']); return; }
       const errs = await sourceCompilePerFile(abs, root, env, lakePath);
       if (errs.length) selfCompileErrors.set(results[i].rel, errs);
       if ((i + 1) % 20 === 0 || i + 1 === total) process.stderr.write(`      source-check ${i + 1}/${total}\n`);
@@ -463,12 +581,50 @@ async function main() {
     });
   }
 
-  const report = aggregate(results, selfCompileErrors, echoResults, args);
+  // Phase 2.5: a JS / echo failure is only a parser failure when the source
+  // compiles. Verify each failure candidate's module target (preferred:
+  // `lake build`, which rebuilds deps), falling back to `lake env lean`.
+  const sourceErrors = new Map(selfCompileErrors);
+  const candidates = results.filter((r) => {
+    const js = r.js || {};
+    if (js.jsParseError && js.jsParseError !== 'skipped') return false;
+    if (sourceErrors.has(r.rel)) return false;
+    const lineFail = (js.lineAssertionErrors?.length || 0) > 0;
+    const internalFail = (js.otherInternalErrors?.length || 0) > 0;
+    const echo = echoResults.get(r.rel);
+    const echoFail = !!(echo && echo.errors.length > 0);
+    return lineFail || internalFail || echoFail;
+  });
+  if (candidates.length) {
+    process.stderr.write(`[2.5/3] compile-checking ${candidates.length} failure candidate(s)...\n`);
+    for (let i = 0; i < candidates.length; i++) {
+      const r = candidates[i];
+      const built = await lakeBuildOne(r.abs, root, env, lakePath);
+      let errors = built.errors;
+      let nonCompiling = false;
+      if (built.spawnError) {
+        errors = await sourceCompilePerFile(r.abs, root, env, lakePath);
+        nonCompiling = errors.length > 0;
+      } else if (!built.ok) {
+        nonCompiling = true;
+        if (!errors.length) errors = ['lake build failed'];
+      }
+      if (nonCompiling) sourceErrors.set(r.rel, errors);
+      if ((i + 1) % 5 === 0 || i + 1 === candidates.length) {
+        process.stderr.write(`      compile-check ${i + 1}/${candidates.length}\n`);
+      }
+    }
+  }
+
+  const report = aggregate(results, sourceErrors, echoResults, args, root);
   if (args.out) fs.writeFileSync(args.out, JSON.stringify(report, null, 2), 'utf8');
   if (args.json) console.log(JSON.stringify(report, null, 2));
   else printReport(report);
 
-  process.exit(report.summary.failures > 0 ? 1 : 0);
+  // Distinguish parser failures from non-compiling inputs; both are non-zero.
+  const parserFailures = report.summary.failures;
+  const inputFailures = report.inputFailures.length;
+  process.exit(parserFailures > 0 ? 1 : inputFailures > 0 ? 3 : 0);
 }
 
 main().catch((e) => {

@@ -928,25 +928,20 @@ export class LeanParenthesis extends LeanPairedGroup {
     }
 
     /**
-     * This cast is the receiver of `.toNat`, or it sits in that receiver
-     * (`(n : ℤ)` and `(l : ℤ)` inside `((n : ℤ) + 1 - (l : ℤ)).toNat`).
+     * This cast is the direct receiver of `.toNat` (`(n : ℤ).toNat`). Casts
+     * nested inside the receiver's arithmetic
+     * (`((n : ℤ) + 1 - (l : ℤ)).toNat`) are an expression-position cast like
+     * any other and are elided: the projection already marks the ℤ context.
      */
     feedsToNat() {
         let n = this.parent;
-        while (n) {
-            if (n instanceof L.LeanProperty)
-                return n.rhs instanceof L.LeanToken && n.rhs.text === 'toNat';
-            if (
-                n instanceof L.LeanArithmetic ||
-                n instanceof L.LeanUnaryArithmetic ||
-                n instanceof LeanParenthesis
-            ) {
-                n = n.parent;
-                continue;
-            }
-            return false;
-        }
-        return false;
+        while (n instanceof LeanParenthesis) n = n.parent;
+        return (
+            n instanceof L.LeanProperty &&
+            n.lhs instanceof LeanParenthesis &&
+            n.rhs instanceof L.LeanToken &&
+            n.rhs.text === 'toNat'
+        );
     }
 
     peelLatexCoe() {

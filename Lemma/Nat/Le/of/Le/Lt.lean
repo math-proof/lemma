@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Lt.of.Lt.Le
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Le.of.Lt
 open Nat
 public section
 

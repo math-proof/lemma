@@ -4,8 +4,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Bool.All.is.All.And.Conditionset)
-- [mp](?lemma=Bool.All.is.All.And.Conditionset)
-- [mpr](?lemma=Bool.All.is.All.And.Conditionset)
+- [mp](?lemma=Bool.All.And.Conditionset.of.All)
+- [mpr](?lemma=Bool.All.of.All.And.Conditionset)
 -/
 @[path, mp, mpr]
 private lemma main

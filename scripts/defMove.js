@@ -527,6 +527,105 @@ function pruneEmptyParents(dir) {
   }
 }
 
+/** Mentions of `fullName`, ignoring comments and import lines.
+ *  `full` is the dotted name. `field` is a projection `.softmax`, which resolves
+ *  to that declaration only in a file that imports its defining module directly.
+ */
+function declarationMentions(source, fullName) {
+  const body = String(source)
+    .replace(/\/-[\s\S]*?-\//g, " ")
+    .replace(/--[^\n]*/g, " ")
+    .split("\n")
+    .filter(line => !/^\s*(?:(?:public|meta|all)\s+)*import\b/.test(line))
+    .join("\n");
+  const escaped = fullName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const field = fullName.slice(fullName.lastIndexOf(".") + 1).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return {
+    full: new RegExp(`(?<![\\w.])(?:_root_\\.)?${escaped}(?![\\w])`).test(body),
+    field: new RegExp(`(?<=\\.)${field}(?![\\w])`).test(body),
+  };
+}
+
+function mentionsDeclaration(source, fullName) {
+  const mention = declarationMentions(source, fullName);
+  return mention.full || mention.field;
+}
+
+/**
+ * `module` publicly re-exports `sourceModule` (itself, a public import chain,
+ * or every import of a legacy file).
+ */
+function publiclyReaches(moduleName, sourceModule, seen = new Set()) {
+  if (moduleName === sourceModule) return true;
+  if (seen.has(moduleName)) return false;
+  seen.add(moduleName);
+  const file = path.join(REPO_ROOT, moduleName.replace(/\./g, "/") + ".lean");
+  if (!fs.existsSync(file)) return false;
+  const text = fs.readFileSync(file, "utf8");
+  const legacy = !/^\s*module\s*$/m.test(text);
+  for (const entry of importEntries(text)) {
+    if (entry.prefix.includes("meta")) continue;
+    if (!(legacy || entry.prefix === "public import")) continue;
+    if (publiclyReaches(entry.module, sourceModule, seen)) return true;
+  }
+  return false;
+}
+
+/** This file can resolve public declarations of `sourceModule`. */
+function seesSourceExports(text, sourceModule) {
+  for (const entry of importEntries(text)) {
+    if (entry.prefix.includes("meta")) continue;
+    if (entry.module === sourceModule) return true;
+    if (publiclyReaches(entry.module, sourceModule)) return true;
+  }
+  return false;
+}
+
+/**
+ * Callers that mention `declName` and currently see it through `sourceModule`.
+ * Each gains an `import` of `targetModule`. A `module` caller gets
+ * `public import`, because a public declaration may only use publicly
+ * imported names. A legacy caller gets a plain `import`. The source file
+ * itself does not re-export the target.
+ */
+export function callersNeedingDirectImport(sourceModule, declName, targetModule, skipAbs = []) {
+  const field = declName.slice(declName.lastIndexOf(".") + 1);
+  const result = spawnSync("git", [
+    "grep", "--untracked", "-l", "-z", "-F",
+    "-e", declName, ...(field && field !== declName ? ["-e", "." + field] : []),
+    "--", "*.lean", ":(exclude)*.echo.lean",
+  ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+  if (result.error || ![0, 1].includes(result.status)) {
+    throw new Error(`Could not find mentions of ${declName}: ${result.error?.message || result.stderr}`);
+  }
+  const skip = new Set(skipAbs.map(file => path.resolve(file)));
+  const callers = [];
+  for (const file of result.stdout.split("\0").filter(Boolean)) {
+    const abs = path.join(REPO_ROOT, file);
+    if (skip.has(path.resolve(abs))) continue;
+    if (fs.lstatSync(abs).isSymbolicLink()) continue;
+    const original = fs.readFileSync(abs, "utf8");
+    const mention = declarationMentions(original, declName);
+    const direct = importEntries(original).some(entry =>
+      entry.module === sourceModule && !entry.prefix.includes("meta"));
+    // `.softmax` is also `Matrix.softmax` / `Tensor.softmax`. Count it only in a
+    // file that imports the defining module itself, where the projection is
+    // `Function.softmax` (`(A i).softmax` in Def/Analysis/Matrix/Softmax.lean).
+    if (!(mention.full && seesSourceExports(original, sourceModule)) && !(mention.field && direct)) continue;
+    const callerIsModule = /^\s*module\s*$/m.test(original);
+    const existing = importEntries(original).find(entry =>
+      entry.module === targetModule && !entry.prefix.includes("meta"));
+    if (existing && (!callerIsModule || existing.prefix === "public import")) continue;
+    const updated = ensureImport(original, targetModule, callerIsModule);
+    if (updated === original) continue;
+    callers.push({
+      abs, file, original, updated,
+      module: file.slice(0, -5).replaceAll("/", "."),
+    });
+  }
+  return callers;
+}
+
 /** Insert `(public) import <module>` into the leading import block if absent. */
 function ensureImport(source, moduleName, publicly = false) {
   const lines = source.split("\n");
@@ -705,8 +804,10 @@ export function crackDownImports(seed, block) {
  *
  * For the source, start with its original imports and remove the moved
  * declaration. Add an import of the finalized target if the remaining source
- * needs it. Use `public import` if callers must still reach the moved
- * declaration through the source, even when the source has no local use of it.
+ * needs it. Use `public import` only when the target does not already export
+ * other declarations, so callers can still reach a moved public declaration
+ * through the source. When the target is non-empty, do not re-export it:
+ * callers that mention the moved declaration import the target directly.
  * Reject an import cycle. Under H, each original import is worth testing for
  * removal because the moved declaration may have been its only consumer, or
  * the target import may now supply what it provided. Accept a deletion only
@@ -772,11 +873,19 @@ export function moveDef(filePath, defName, options = {}) {
   const tgtModule = info.expected.replace(/\.lean$/, "").replace(/\//g, ".");
   const sourceIsModule = /^\s*module\s*$/m.test(source);
   const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*(?:def|lemma|theorem)\b/.test(block);
-  let sourceWithImport = ensureImport(newSource, tgtModule, sourceIsModule && !isPrivate);
-  sourceWithImport = normalizeModuleHeader(sourceWithImport);
-
   const created = !fileExists(targetAbs);
   const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
+  // A public import of a non-empty target would re-export its other declarations
+  // to everyone who imports the source. Keep the bridge only when the target
+  // has nothing else to expose. Otherwise the source imports the target
+  // privately, and only when its remaining text still mentions the declaration.
+  const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);
+  const publicBridge = sourceIsModule && !isPrivate && !targetHasDeclarations;
+  const sourceNeedsTarget = mentionsDeclaration(newSource, info.name);
+  let sourceWithImport = (publicBridge || sourceNeedsTarget)
+    ? ensureImport(newSource, tgtModule, publicBridge)
+    : newSource;
+  sourceWithImport = normalizeModuleHeader(sourceWithImport);
   let targetSource = existingTarget ?? (sourceIsModule ? "module\n@[expose] public section\n" : "");
   for (const entry of importEntries(source)) {
     if (entry.module === tgtModule) continue;
@@ -810,10 +919,14 @@ export function moveDef(filePath, defName, options = {}) {
   const callers = !isPrivate && isImportOnly(newSource)
     ? expandImportOnlyModule(srcModule, sourceWithImport)
     : null;
+  const directCallers = !isPrivate && sourceIsModule && !publicBridge
+    ? callersNeedingDirectImport(srcModule, info.name, tgtModule, [abs, targetAbs])
+    : [];
   let buildResult = null;
   if (!options.dryRun) {
     const edits = [
       { abs: targetAbs, original: existingTarget, updated: tgt },
+      ...directCallers,
       ...(callers ?? []),
       { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
@@ -829,7 +942,11 @@ export function moveDef(filePath, defName, options = {}) {
         applied.push(edit);
       }
       if (options.build !== false) {
-        const modules = callers ? [...callers.map(caller => caller.module), tgtModule] : [srcModule, tgtModule];
+        const modules = [
+          ...(callers ? callers.map(caller => caller.module) : [srcModule]),
+          ...directCallers.map(caller => caller.module),
+          tgtModule,
+        ];
         const r = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...new Set(modules)], {
           cwd: REPO_ROOT,
           encoding: "utf8",
@@ -840,7 +957,7 @@ export function moveDef(filePath, defName, options = {}) {
           status: r.status,
           output: [r.error?.message, r.stdout, r.stderr].filter(Boolean).join("\n"),
         };
-        if (callers && !buildResult.ok) {
+        if ((callers || directCallers.length) && !buildResult.ok) {
           throw new Error(`Import expansion failed to build. Restoring the original files.\n${buildResult.output}`);
         }
       }
@@ -866,6 +983,7 @@ export function moveDef(filePath, defName, options = {}) {
     build: buildResult,
     retired: callers !== null,
     callers: callers?.map(caller => caller.file) ?? [],
+    directCallers: directCallers.map(caller => caller.file),
   };
 }
 
@@ -882,6 +1000,9 @@ function renderMove(report) {
   if (report.retired) {
     out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
     for (const caller of report.callers) out.push(`  ${report.dryRun ? "would expand" : "expanded"} imports in ${caller}`);
+  }
+  for (const caller of report.directCallers || []) {
+    out.push(`  ${report.dryRun ? "would import target directly in" : "imported target directly in"} ${caller}`);
   }
   for (const p of report.prune || []) {
     out.push(`  imports[${p.file}]: ${p.ok ? "pruned" : "prune FAILED (" + p.status + ")"}`);

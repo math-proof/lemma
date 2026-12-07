@@ -5,7 +5,7 @@ import Syntax.LinearAlgebra.Matrix.Pow
 import Def.LinearAlgebra.Matrix.BandPart
 import Def.LinearAlgebra.Matrix.HStack
 import Def.LinearAlgebra.Matrix.VStack
-import Def.Analysis.Matrix.Softmax
+import Def.Matrix.Matrix
 import Instance.LinearAlgebra.Matrix.FunSlice
 import Instance.LinearAlgebra.Matrix.IsClose
 import Instance.LinearAlgebra.Matrix.Div
@@ -17,6 +17,7 @@ import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEqDivS.of.XEq.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqMulS.of.XEq.XEq.Imp_XEqInvS.Imp_XEqInvS
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
+import Def.Function.Function
 open Matrix Hyperreal
 open scoped Matrix
 set_option maxHeartbeats 800000
@@ -301,13 +302,16 @@ private lemma main
       ·
         exact XEq.of.Eq rfl
     have hsoft (j : Fin k) :
-      (S.softmax 1) i j = Exp.exp (S i j) / ∑ j' : Fin k, Exp.exp (S i j') := by
+      (S.softmax) i j = Exp.exp (S i j) / ∑ j' : Fin k, Exp.exp (S i j') := by
       unfold Matrix.softmax
-      rw [ite_eq_right (by decide : (1 : ℕ) ≠ 0)]
-      rw [ite_eq_left (by decide : (1 : ℕ) = 1)]
-      simp [Matrix.of_apply]
+      simp only [Matrix.of_apply]
+      unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
+      dsimp
+      rw [Function.sum, finsum_eq_sum_of_fintype]
+      unfold HDiv.hDiv Exp.exp
+      rfl
     have hmulM :
-      (S.softmax 1 * ((V[:k] : ℝ ^ [k, d_z]) : ℝ* ^ [k, d_z])) i a =
+      (S.softmax * ((V[:k] : ℝ ^ [k, d_z]) : ℝ* ^ [k, d_z])) i a =
         ∑ j : Fin k,
           Exp.exp (S i j) / (∑ j' : Fin k, Exp.exp (S i j')) *
             ((V[:k] : ℝ ^ [k, d_z]) : ℝ* ^ [k, d_z]) j a := by
@@ -488,14 +492,17 @@ private lemma main
           (fun t : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + (((n : ℤ) + 1).toNat - (n : ℤ).toNat)) => Real.exp (raw n (n + 1 - l + (t : ℕ)))) Finset.univ).symm
       rwa [hDe]
     have hsm (t : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + (((n : ℤ) + 1).toNat - (n : ℤ).toNat))) :
-      ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)).softmax 1) ⟨0, by decide⟩ t =
+      ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)).softmax) ⟨0, by decide⟩ t =
         Exp.exp ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)) ⟨0, by decide⟩ t) /
           ∑ t' : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + (((n : ℤ) + 1).toNat - (n : ℤ).toNat)),
             Exp.exp ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)) ⟨0, by decide⟩ t') := by
       unfold Matrix.softmax
-      rw [ite_eq_right (by decide : (1 : ℕ) ≠ 0)]
-      rw [ite_eq_left (by decide : (1 : ℕ) = 1)]
-      simp [Matrix.of_apply]
+      simp only [Matrix.of_apply]
+      unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
+      dsimp
+      rw [Function.sum, finsum_eq_sum_of_fintype]
+      unfold HDiv.hDiv Exp.exp
+      rfl
     have hVw (t : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + (((n : ℤ) + 1).toNat - (n : ℤ).toNat))) :
       Matrix.vstack
         (((V[n + 1 - l:n] :
@@ -530,7 +537,7 @@ private lemma main
       simp [hi]
     have hterm (t : Fin ((n : ℤ).toNat - ((n : ℤ) + 1 - (l : ℤ)).toNat + (((n : ℤ) + 1).toNat - (n : ℤ).toNat))) :
       F ⟨n + 1 - l + (t : ℕ), by have := t.isLt; omega⟩ =
-        ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)).softmax 1) ⟨0, by decide⟩ t *
+        ((((Q[n:n + 1] : ℝ ^ [1, d_z]) : ℝ* ^ [1, d_z]) * Matrix.hstack KT kT / √(d_z : ℝ*)).softmax) ⟨0, by decide⟩ t *
           (V[n + 1 - l + (t : ℕ)][a] : ℝ*) := by
       simp only [F]
       rw [hewin t, hsm t, hexpScore t, hsumScore]
@@ -554,4 +561,4 @@ private lemma main
 
 
 -- created on 2024-02-28
--- updated on 2026-11-29
+-- updated on 2026-12-07

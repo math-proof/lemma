@@ -3,6 +3,11 @@ import Mathlib.MeasureTheory.Integral.Prod
 open MeasureTheory
 
 
+/--
+attribute generated:
+- [path](?lemma=Real.Integral.eq.Integral_UFnProd)
+- [comm](?lemma=Real.Integral_UFnProd.eq.Integral)
+-/
 @[path, comm]
 private lemma main
   [MeasurableSpace α] [MeasurableSpace β]

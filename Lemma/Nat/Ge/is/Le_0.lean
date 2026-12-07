@@ -5,8 +5,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Nat.Ge.is.Le_0)
-- [mp](?lemma=Nat.Ge.is.Le_0)
-- [mpr](?lemma=Nat.Ge.is.Le_0)
+- [mp](?lemma=Nat.Le_0.of.Ge)
+- [mpr](?lemma=Nat.Ge.of.Le_0)
 -/
 @[path, mp, mpr]
 private lemma main

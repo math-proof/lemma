@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/SpecialFunctions/ExpOfContinuousAddMul.lean -/
 module
 
-public import Theorem.Complex.ExpOfContinuousAddMul
+public import Lemma.Complex.ExpOfContinuousAddMul
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 
 public section

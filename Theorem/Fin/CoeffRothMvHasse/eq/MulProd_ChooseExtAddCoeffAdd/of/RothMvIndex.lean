@@ -36,7 +36,7 @@ public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvInd
         exfalso
         apply hne
         ext h
-        have heqh := congrArg (fun x : RothMvIndex m ↦ x h) heq
+        have heqh := congrArg (fun x ↦ x h) heq
         have hleh := hle h
         simp only [Finsupp.add_apply]
         apply (tsub_eq_iff_eq_add_of_le hleh).mp heqh
@@ -54,5 +54,5 @@ public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvInd
     simp
 
 
--- updated on 2026-11-13
+-- updated on 2026-12-07
 -- created on 2026-10-21

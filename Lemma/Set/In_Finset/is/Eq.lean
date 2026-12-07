@@ -1,6 +1,13 @@
 import Initialize.Tactic.Attr.Basic
 
 
+/--
+attribute generated:
+- [path](?lemma=Set.In_Finset.is.Eq)
+- [comm](?lemma=Set.Eq.is.In_Finset)
+- [mp](?lemma=Set.Eq.of.In_Finset)
+- [mpr](?lemma=Set.In_Finset.of.Eq)
+-/
 @[path, comm, mp, mpr]
 private lemma main
 -- given

@@ -5,8 +5,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Real.Le.is.Le.Exp)
-- [mp](?lemma=Real.Le.is.Le.Exp)
-- [mpr](?lemma=Real.Le.is.Le.Exp)
+- [mp](?lemma=Real.Le.Exp.of.Le)
+- [mpr](?lemma=Real.Le.of.Le.Exp)
 -/
 @[path, mp, mpr]
 private lemma main

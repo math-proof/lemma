@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.AddAdd.eq.Add_Add
+public import Lemma.Nat.AddAdd.eq.Add_Add
 open Nat
 
 
@@ -43,4 +43,4 @@ private lemma swap
 
 
 -- created on 2025-06-06
--- updated on 2026-12-04
+-- updated on 2026-12-07

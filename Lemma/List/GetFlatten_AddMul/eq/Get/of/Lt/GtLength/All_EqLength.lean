@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthFlattenTake.eq.Mul.of.GeLength.All_Eq
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Le.of.Lt
 public import Lemma.List.AppendFlattenS.eq.Flatten
 public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Theorem.Nat.LtAddS.is.Lt

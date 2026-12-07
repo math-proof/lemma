@@ -8,7 +8,7 @@ public import Lemma.Nat.Ne0
 public import Lemma.Nat.Four.ne.Zero
 public import Lemma.Nat.Eq.of.Eq_Nat_succ_cancel
 public import Lemma.Nat.Ne_Nat_succ_ne_succ
-public import Theorem.Nat.Six.ne.Two
+public import Lemma.Nat.Six.ne.Two
 public import Lemma.Nat.Ne62
 public import Lemma.Nat.All.of.All_Nat_induction
 public import Lemma.Nat.EqRecurseNat0

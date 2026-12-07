@@ -1,15 +1,17 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Lean.Meta.Expr
 
 
 /--
 attribute generated:
 - [path](?lemma=Int.Le0Sub.is.Ge)
-- [comm](?lemma=Int.Le0Sub.is.Ge)
-- [mp](?lemma=Int.Le0Sub.is.Ge)
-- [mpr](?lemma=Int.Le0Sub.is.Ge)
-- [mp.comm](?lemma=Int.Le0Sub.is.Ge)
-- [mpr.comm](?lemma=Int.Le0Sub.is.Ge)
-- [comm.is](?lemma=Int.Le0Sub.is.Ge)
+- [comm](?lemma=Int.Ge.is.Le0Sub)
+- [mp](?lemma=Int.Ge.of.Le0Sub)
+- [mpr](?lemma=Int.Le0Sub.of.Ge)
+- [mp.comm](?lemma=Int.Le.of.Ge_0Sub)
+- [mpr.comm](?lemma=Int.Ge_0Sub.of.Le)
+- [comm.is](?lemma=Int.Ge_0Sub.is.Le)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main
@@ -22,4 +24,4 @@ private lemma main
 
 
 -- created on 2018-07-03
--- updated on 2026-10-26
+-- updated on 2026-12-07

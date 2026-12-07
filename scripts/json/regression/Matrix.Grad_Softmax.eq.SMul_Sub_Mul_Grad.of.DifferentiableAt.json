@@ -4,7 +4,7 @@
     "SMul(Softmax_)(Sub(Grad__)(VecMul(Softmax_)(Grad__)))"
   ],
   "suggestion": [
-    "SMulSoftmax_SubGrad__VecMul"
+    "SMulSoftmax_Sub_VecMul_Grad"
   ],
   "dag": [
     [

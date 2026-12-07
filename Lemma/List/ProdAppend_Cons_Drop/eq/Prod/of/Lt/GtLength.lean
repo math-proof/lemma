@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.ProdAppend.eq.MulProdS
 public import Lemma.Nat.MulMul
 public import Lemma.List.ProdTake_Add_1.eq.MulProdTake.of.GtLength
-public import Theorem.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
+public import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
 public import Lemma.List.ProdTake.eq.MulProdS.of.Ge
 open List Nat
 public section

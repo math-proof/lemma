@@ -1,8 +1,14 @@
-import Lemma.Rat.Div.eq.Mul_Inv
-import Lemma.Int.MulSub.eq.SubMulS
+module
+public import Lemma.Rat.Div.eq.Mul_Inv
+public import Lemma.Int.MulSub.eq.SubMulS
 open Int Rat
 
 
+/--
+attribute generated:
+- [path](?lemma=Rat.Sub_Div.eq.DivSubMul.of.Ne_0)
+- [comm](?lemma=Rat.DivSubMul.eq.Sub_Div.of.Ne_0)
+-/
 @[path, comm]
 private lemma main
   [DivisionRing α]
@@ -19,3 +25,4 @@ private lemma main
 
 
 -- created on 2025-01-14
+-- updated on 2026-12-07

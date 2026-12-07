@@ -1,11 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.LieGroups.code.SmoothVectors
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.LieGroups.code.SmoothVectors
 open ContinuousRep
 open scoped Manifold
 
-
-namespace ContinuousRep
 
 /--
 [smoothVector_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/SmoothVectorsProps.lean)
@@ -28,8 +26,5 @@ private lemma main
   (π.smoothSubspace I).zero_mem
 
 
-end ContinuousRep
-
-
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-07

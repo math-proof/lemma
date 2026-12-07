@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.LeAdd_1.of.Lt
 public import Theorem.Nat.Add
 public import Lemma.Nat.LeAddS.is.Le
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Le.of.Lt
 public import Lemma.Nat.EqAddSub.of.Ge
 open Nat
 public section

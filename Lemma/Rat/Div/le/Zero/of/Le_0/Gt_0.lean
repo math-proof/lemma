@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.Le.is.Lt.ou.Eq
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Le.of.Lt
 public import Lemma.Rat.Gt0Div.of.Lt_0.Gt_0
 open Nat Rat
 public section

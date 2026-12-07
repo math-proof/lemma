@@ -8,6 +8,7 @@ import Syntax.Analysis.Calculus.Deriv.Operators
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Def.Function.Function
 open Real
 open scoped Matrix
 

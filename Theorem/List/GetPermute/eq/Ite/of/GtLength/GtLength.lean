@@ -9,7 +9,7 @@ public import Lemma.Nat.EqMin.of.Lt
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
-public import Theorem.Nat.AddAdd.eq.Add_Add
+public import Lemma.Nat.AddAdd.eq.Add_Add
 public import Theorem.Nat.EqSubAdd
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
 public import Lemma.List.LengthAppend.eq.AddLengthS
@@ -20,7 +20,7 @@ public import Lemma.List.GetCons.eq.Get_Sub_1.of.Lt_Add_1.Gt_0
 public import Lemma.List.GetDrop.eq.Get_Add.of.GtLength_Add
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
-public import Theorem.Nat.Gt.is.Ge.Ne
+public import Lemma.Nat.Gt.is.Ge.Ne
 public import Lemma.Nat.LeAdd_1.of.Lt
 public import Lemma.Nat.Le_Sub.of.LeAdd
 

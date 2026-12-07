@@ -4,8 +4,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Nat.Lt_Max.is.Or.Lt)
-- [mp](?lemma=Nat.Lt_Max.is.Or.Lt)
-- [mpr](?lemma=Nat.Lt_Max.is.Or.Lt)
+- [mp](?lemma=Nat.Or.Lt.of.Lt_Max)
+- [mpr](?lemma=Nat.Lt_Max.of.Or.Lt)
 -/
 @[path, mp, mpr]
 private lemma main

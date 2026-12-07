@@ -1,5 +1,5 @@
 module
-public import Theorem.Nat.Le.of.Lt
+public import Lemma.Nat.Le.of.Lt
 public import Lemma.Nat.EqMin.of.Le
 public import Initialize.Tactic.Attr.Basic
 open Nat

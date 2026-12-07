@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.CStarAlgebra.KadisonSinger.Paving
-public import Theorem.Complex.CStarAlgebra.KadisonSinger.Paving
+public import Lemma.Complex.CStarAlgebra.KadisonSinger.Paving
 open scoped BigOperators ComplexOrder Matrix.Norms.L2Operator
 open MathlibExt.Analysis.CStarAlgebra.KadisonSinger
 

@@ -1,4 +1,4 @@
-import Theorem.Nat.EqSub.of.EqAdd
+import Lemma.Nat.EqSub.of.EqAdd
 import Lemma.List.TakeRotate.eq.Drop.of.GeLength
 open Nat List
 

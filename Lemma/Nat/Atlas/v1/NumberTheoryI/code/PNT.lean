@@ -1,19 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.NumberTheoryI.code.PNT
-import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Lem168
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.NumberTheoryI.code.PNT
+public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Lem168
+
 open Chebyshev Asymptotics Filter Topology MeasureTheory Finset Chapter16
 open Nat (primeCounting)
 open Real (log exp)
 
 
-namespace Chapter16
-
 /--
 [lem_16_7_chebyshev_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_7_chebyshev_bound
+private lemma main
   {x : ℝ}
 -- given
   (hx : 0 ≤ x) :
@@ -22,15 +22,11 @@ lemma lem_16_7_chebyshev_bound
 -- proof
   Chebyshev.theta_le_log4_mul_x hx
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_7_chebyshev_bound_book](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_7_chebyshev_bound_book
+private lemma lem_16_7_chebyshev_bound_book
   {x : ℝ}
 -- given
   (hx : 0 ≤ x) :
@@ -44,15 +40,11 @@ lemma lem_16_7_chebyshev_bound_book
       have hlog2 : (0:ℝ) ≤ log 2 := Real.log_nonneg (by norm_num : (1:ℝ) ≤ 2)
       nlinarith
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [div_log_sq_isLittleO_div_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma div_log_sq_isLittleO_div_log :
+private lemma div_log_sq_isLittleO_div_log :
 -- imply
   (fun x : ℝ => x / log x ^ 2) =o[atTop] (fun x => x / log x) := by
 -- proof
@@ -64,29 +56,21 @@ lemma div_log_sq_isLittleO_div_log :
   · filter_upwards [eventually_gt_atTop (1:ℝ)] with x hx h
     linarith [div_pos (lt_trans one_pos hx) (Real.log_pos hx)]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [primeCounting_sub_theta_div_log_isLittleO](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma primeCounting_sub_theta_div_log_isLittleO :
+private lemma primeCounting_sub_theta_div_log_isLittleO :
 -- imply
   (fun x : ℝ => (↑(⌊x⌋₊.primeCounting) : ℝ) - θ x / log x) =o[atTop] (fun x => x / log x) :=
 -- proof
   Chebyshev.primeCounting_sub_theta_div_log_isBigO.trans_isLittleO div_log_sq_isLittleO_div_log
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [thm_16_6_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma thm_16_6_forward
+private lemma thm_16_6_forward
 -- given
   (htheta : (fun x : ℝ => θ x) ~[atTop] (fun x => x)) :
 -- imply
@@ -102,15 +86,11 @@ lemma thm_16_6_forward
     exact h_sub.mul_isBigO (isBigO_refl _ _)
   exact (h1.add h2).congr (fun x => by simp [Pi.sub_apply]; ring) (fun x => rfl)
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [thm_16_6_backward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma thm_16_6_backward
+private lemma thm_16_6_backward
 -- given
   (hpi : (fun x : ℝ => (↑(⌊x⌋₊.primeCounting) : ℝ)) ~[atTop] (fun x => x / log x)) :
 -- imply
@@ -141,29 +121,21 @@ lemma thm_16_6_backward
     have hlog : log x ≠ 0 := ne_of_gt (Real.log_pos hx)
     field_simp; ring) EventuallyEq.rfl
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [thm_16_6_chebyshev_equiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma thm_16_6_chebyshev_equiv :
+private lemma thm_16_6_chebyshev_equiv :
 -- imply
   ((fun x : ℝ => (↑(⌊x⌋₊.primeCounting) : ℝ)) ~[atTop] (fun x => x / log x)) ↔ ((fun x : ℝ => θ x) ~[atTop] (fun x => x)) :=
 -- proof
   ⟨thm_16_6_backward, thm_16_6_forward⟩
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_8_integral_criterion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_8_integral_criterion
+private lemma lem_16_8_integral_criterion_eq
   {f : ℝ → ℝ}
 -- given
   (hf_mono : Monotone f)
@@ -173,15 +145,11 @@ lemma lem_16_8_integral_criterion
 -- proof
   lem_16_8 (f := f) hf_mono hf_conv
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [theta_exp_eq_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma theta_exp_eq_tsum
+private lemma theta_exp_eq_tsum
   {t : ℝ} :
 -- imply
   θ (exp t) = ∑' p : Nat.Primes, if Real.log ↑(↑p : ℕ) ≤ t then Real.log ↑(↑p : ℕ) else 0 := by
@@ -218,15 +186,11 @@ lemma theta_exp_eq_tsum
     exact le_trans (by exact_mod_cast hmem.2) (Nat.floor_le (le_of_lt (Real.exp_pos t)))
   rw [ite_eq_left hlog]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [exp_neg_mul_log_eq_cpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma exp_neg_mul_log_eq_cpow
+private lemma exp_neg_mul_log_eq_cpow
   {p : ℕ}
   {s : ℂ}
 -- given
@@ -240,15 +204,11 @@ lemma exp_neg_mul_log_eq_cpow
   rw [← Complex.natCast_log (n := p)]
   ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [integral_indicator_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma integral_indicator_prime
+private lemma integral_indicator_prime
   {p : ℕ}
   {s : ℂ}
 -- given
@@ -264,15 +224,11 @@ lemma integral_indicator_prime
   rw [exp_neg_mul_log_eq_cpow (Nat.Prime.pos hp)]
   field_simp
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [prime_log_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma prime_log_pos
+private lemma prime_log_pos
   {p : Nat.Primes} :
 -- imply
   0 < Real.log ↑(↑p : ℕ) := by
@@ -280,22 +236,18 @@ lemma prime_log_pos
   rw [Real.log_pos_iff (by exact_mod_cast p.2.pos.le : (0 : ℝ) ≤ ↑(↑p : ℕ))]
   exact_mod_cast p.2.one_lt
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [abel_norm_summand_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_norm_summand_eq
+private lemma abel_norm_summand_eq
   {c : ℝ}
   {s : ℂ}
   {t : ℝ}
 -- given
   (hc : 0 ≤ c) :
 -- imply
-  ‖Complex.exp (-s * ↑t) * ↑(if c ≤ t then c else 0 : ℝ)‖ = if c ≤ t then c * Real.exp (-(s.re) * t) else 0 := by
+  ‖Complex.exp (-s * ↑t) * ↑(if c ≤ t then c else 0 : ℝ)‖ = if c ≤ t then c * Real.exp (-s.re * t) else 0 := by
 -- proof
   rw [norm_mul, Complex.norm_exp]
   simp only [Complex.mul_re, Complex.neg_re, Complex.neg_im, Complex.ofReal_re, Complex.ofReal_im,
@@ -304,15 +256,11 @@ lemma abel_norm_summand_eq
   · simp [Real.norm_of_nonneg hc, mul_comm]
   · simp
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [abel_indicator_integral_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_indicator_integral_real
+private lemma abel_indicator_integral_real
   {c : ℝ}
   {σ : ℝ}
 -- given
@@ -332,15 +280,11 @@ lemma abel_indicator_integral_real
   rw [hIci, integral_Ici_eq_integral_Ioi, integral_const_mul]
   rw [integral_exp_mul_Ioi (by linarith : -σ < 0) c]; field_simp
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [abel_indicator_integral_complex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_indicator_integral_complex
+private lemma abel_indicator_integral_complex
   {c : ℝ}
   {s : ℂ}
 -- given
@@ -359,15 +303,11 @@ lemma abel_indicator_integral_complex
   rw [hIci, ← integral_Ici_eq_integral_Ioi]
   exact integral_const_mul _ _
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [abel_summable_primes_log_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_summable_primes_log_rpow
+private lemma abel_summable_primes_log_rpow
   {σ : ℝ}
 -- given
   (hσ : 1 < σ) :
@@ -381,21 +321,17 @@ lemma abel_summable_primes_log_rpow
   · intro p
     have hp_pos : (0 : ℝ) < ↑(↑p : ℕ) := by exact_mod_cast p.2.pos
     calc Real.log ↑(↑p : ℕ) * (↑(↑p : ℕ) : ℝ) ^ (-σ)
-      ≤ ((↑(↑p : ℕ) : ℝ) ^ ((σ - 1) / 2) / ((σ - 1) / 2)) * (↑(↑p : ℕ) : ℝ) ^ (-σ) :=
+      ≤ (↑(↑p : ℕ) : ℝ) ^ ((σ - 1) / 2) / ((σ - 1) / 2) * (↑(↑p : ℕ) : ℝ) ^ (-σ) :=
         mul_le_mul_of_nonneg_right (Real.log_le_rpow_div hp_pos.le hε) (by positivity)
-      _ = (1 / ((σ - 1) / 2)) * (↑(↑p : ℕ) : ℝ) ^ ((σ - 1) / 2 - σ) := by
+      _ = 1 / ((σ - 1) / 2) * (↑(↑p : ℕ) : ℝ) ^ ((σ - 1) / 2 - σ) := by
         rw [div_mul_eq_mul_div, ← Real.rpow_add hp_pos]; ring_nf
   · exact (Nat.Primes.summable_rpow.mpr hexp).const_smul (1 / ((σ - 1) / 2))
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [abel_integrableOn_prime_summand](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_integrableOn_prime_summand
+private lemma abel_integrableOn_prime_summand
   {p : Nat.Primes}
   {s : ℂ}
 -- given
@@ -412,25 +348,21 @@ lemma abel_integrableOn_prime_summand
     ext x; simp only [Set.mem_inter_iff, Set.mem_Ici, Set.mem_Ioi]
     exact ⟨And.left, fun hx => ⟨hx, lt_of_lt_of_le hlog_pos hx⟩⟩
   rw [hIci]
-  have h_base : IntegrableOn (fun t : ℝ => Complex.exp ((-s) * ↑t)) (Set.Ici (Real.log ↑(↑p : ℕ))) := by
+  have h_base : IntegrableOn (fun t : ℝ => Complex.exp (-s * ↑t)) (Set.Ici (Real.log ↑(↑p : ℕ))) := by
     rw [integrableOn_Ici_iff_integrableOn_Ioi]
     exact integrableOn_exp_mul_complex_Ioi (by simp; linarith) _
   exact h_base.const_mul (↑(Real.log ↑(↑p : ℕ)) : ℂ)
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [abel_summation_laplace_theta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma abel_summation_laplace_theta
+private lemma abel_summation_laplace_theta
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
 -- imply
-  laplace_transform (fun t => θ (exp t)) s = ∑' p : Nat.Primes, ((Real.log ↑(↑p : ℕ) : ℂ) * (↑(↑p : ℕ) : ℂ) ^ (-s)) / s := by
+  laplace_transform (fun t => θ (exp t)) s = ∑' p : Nat.Primes, (Real.log ↑(↑p : ℕ) : ℂ) * (↑(↑p : ℕ) : ℂ) ^ (-s) / s := by
 -- proof
   have hs0 : 0 < s.re := by linarith
   unfold laplace_transform
@@ -449,12 +381,14 @@ lemma abel_summation_laplace_theta
     fun p => abel_integrableOn_prime_summand hs0
   have h_norm_eq : ∀ p : Nat.Primes, ∫ t in Set.Ioi (0 : ℝ),
     ‖Complex.exp (-s * ↑t) * ↑(if Real.log ↑(↑p : ℕ) ≤ t then Real.log ↑(↑p : ℕ) else 0 : ℝ)‖ =
-    Real.log ↑(↑p : ℕ) * (↑(↑p : ℕ) : ℝ) ^ (-s.re) / s.re := by
+    Real.log ↑(↑p : ℕ) * (↑(↑p : ℕ) : ℝ) ^ (-s).re / s.re := by
     intro p
     simp_rw [abel_norm_summand_eq (prime_log_pos (p := p)).le]
     rw [abel_indicator_integral_real (prime_log_pos (p := p)) hs0]
     congr 1; congr 1
-    rw [Real.rpow_def_of_pos (by exact_mod_cast p.2.pos : (0 : ℝ) < ↑(↑p : ℕ))]; ring_nf
+    rw [Real.rpow_def_of_pos (by exact_mod_cast p.2.pos : (0 : ℝ) < ↑(↑p : ℕ))]
+    simp only [Complex.neg_re]
+    ring
   have h_summ : Summable (fun p : Nat.Primes => ∫ t in Set.Ioi (0 : ℝ),
     ‖Complex.exp (-s * ↑t) * ↑(if Real.log ↑(↑p : ℕ) ≤ t then Real.log ↑(↑p : ℕ) else 0 : ℝ)‖) := by
     simp_rw [h_norm_eq]
@@ -465,15 +399,11 @@ lemma abel_summation_laplace_theta
   rw [integral_indicator_prime p.2 hs0]
   ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_10_laplace_theta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_10_laplace_theta
+private lemma lem_16_10_laplace_theta
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -482,15 +412,11 @@ lemma lem_16_10_laplace_theta
 -- proof
   rw [abel_summation_laplace_theta hs, Phi, tsum_div_const]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [integrableOn_mul_exp_neg_Ioi'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma integrableOn_mul_exp_neg_Ioi'
+private lemma integrableOn_mul_exp_neg_Ioi'
   {r : ℝ}
 -- given
   (hr : 0 < r) :
@@ -505,32 +431,28 @@ lemma integrableOn_mul_exp_neg_Ioi'
     filter_upwards [Filter.eventually_ge_atTop (0 : ℝ)] with t ht
     rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg ht (Real.exp_nonneg _))]
     rw [Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)]
-    have hle : t ≤ (2 / r) * Real.exp (r / 2 * t) :=
-      calc t = (2 / r) * (r / 2 * t) := by field_simp
-        _ ≤ (2 / r) * Real.exp (r / 2 * t) := by
+    have hle : t ≤ 2 / r * Real.exp (r / 2 * t) :=
+      calc t = 2 / r * (r / 2 * t) := by field_simp
+        _ ≤ 2 / r * Real.exp (r / 2 * t) := by
           apply mul_le_mul_of_nonneg_left _ (by positivity)
           linarith [Real.add_one_le_exp (r / 2 * t)]
     calc t * Real.exp (-r * t)
         = t * (Real.exp (-(r/2) * t) * Real.exp (-(r/2) * t)) := by
           rw [← Real.exp_add]; congr 1; ring_nf
-      _ ≤ (2 / r) * Real.exp (r / 2 * t) *
+      _ ≤ 2 / r * Real.exp (r / 2 * t) *
           (Real.exp (-(r / 2) * t) * Real.exp (-(r/2) * t)) := by
           apply mul_le_mul_of_nonneg_right hle
             (mul_nonneg (Real.exp_nonneg _) (Real.exp_nonneg _))
-      _ = (2 / r) * (Real.exp (r / 2 * t) * Real.exp (-(r / 2) * t)) *
+      _ = 2 / r * (Real.exp (r / 2 * t) * Real.exp (-(r / 2) * t)) *
           Real.exp (-(r / 2) * t) := by ring
       _ = 2 / r * Real.exp (-(r / 2) * t) := by
           rw [← Real.exp_add]; simp only [neg_mul, add_neg_cancel, Real.exp_zero]; ring
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [laplace_holomorphic_of_exp_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma laplace_holomorphic_of_exp_bound
+private lemma laplace_holomorphic_of_exp_bound
   {a C : ℝ}
 -- given
   (h : ℝ → ℝ)
@@ -664,15 +586,11 @@ lemma laplace_holomorphic_of_exp_bound
       fun _ => (0 : ℂ) from heq]
     exact differentiableOn_const 0
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_10_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_10_holomorphic :
+private lemma lem_16_10_holomorphic :
 -- imply
   DifferentiableOn ℂ (fun s => laplace_transform (fun t => θ (exp t)) s) {s | 1 < s.re} := by
 -- proof
@@ -684,118 +602,82 @@ lemma lem_16_10_holomorphic :
     have htheta_nonneg := theta_nonneg (exp t)
     rwa [abs_of_nonneg htheta_nonneg, one_mul]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [G₀_eq_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_eq_of_ne {s : ℂ} (hs : s ≠ 1) : G₀ s = (s - 1) * riemannZeta s :=
+private lemma G₀_eq_of_ne {s : ℂ} (hs : s ≠ 1) : G₀ s = (s - 1) * riemannZeta s :=
   Function.update_of_ne hs ..
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [G₀_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_one : G₀ 1 = 1 :=
+private lemma G₀_one : G₀ 1 = 1 :=
   Function.update_self 1 1 _
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [G₀_differentiableAt_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_differentiableAt_of_ne {s : ℂ} (hs : s ≠ 1) : DifferentiableAt ℂ G₀ s :=
+private lemma G₀_differentiableAt_of_ne {s : ℂ} (hs : s ≠ 1) : DifferentiableAt ℂ G₀ s :=
   ((differentiableAt_id.sub (differentiableAt_const 1)).mul
     (differentiableAt_riemannZeta hs)).congr_of_eventuallyEq
     (by filter_upwards [eventually_ne_nhds hs] with t ht; exact G₀_eq_of_ne ht)
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [G₀_analyticAt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_analyticAt_one : AnalyticAt ℂ G₀ 1 :=
+private lemma G₀_analyticAt_one : AnalyticAt ℂ G₀ 1 :=
   Complex.analyticAt_of_differentiable_on_punctured_nhds_of_continuousAt
     (by filter_upwards [self_mem_nhdsWithin] with z hz; exact G₀_differentiableAt_of_ne hz)
     (by simp only [G₀, continuousAt_update_same]; exact riemannZeta_residue_one)
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [G₀_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_differentiable : Differentiable ℂ G₀ := by
+private lemma G₀_differentiable : Differentiable ℂ G₀ := by
   intro s; rcases ne_or_eq s 1 with hs | rfl
   · exact G₀_differentiableAt_of_ne hs
   · exact G₀_analyticAt_one.differentiableAt
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [G₀_ne_zero_of_one_le_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma G₀_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) : G₀ s ≠ 0 := by
+private lemma G₀_ne_zero_of_one_le_re {s : ℂ} (hs : 1 ≤ s.re) : G₀ s ≠ 0 := by
   obtain hsne | rfl := ne_or_eq s 1
   · rw [G₀_eq_of_ne hsne]
     exact mul_ne_zero (sub_ne_zero.mpr hsne) (riemannZeta_ne_zero_of_one_le_re hs)
   · rw [G₀_one]; exact one_ne_zero
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [F₀_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma F₀_eq : F₀ = fun z => (z - 1) ^ (2 : ℤ) • riemannZeta z := by
+private lemma F₀_eq : F₀ = fun z => (z - 1) ^ (2 : ℤ) • riemannZeta z := by
   ext z; simp only [F₀]
   by_cases hz : z = 1
   · subst hz; simp [G₀, Function.update_self, smul_eq_mul]
   · rw [G₀_eq_of_ne hz, show (2 : ℤ) = (2 : ℕ) from rfl, zpow_natCast, smul_eq_mul, sq]; ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [meromorphicAt_riemannZeta_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma meromorphicAt_riemannZeta_one :
+private lemma meromorphicAt_riemannZeta_one :
 -- imply
   MeromorphicAt riemannZeta 1 :=
 -- proof
   ⟨2, F₀_eq ▸ (analyticAt_id.sub analyticAt_const).mul G₀_analyticAt_one⟩
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [meromorphicAt_riemannZeta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma meromorphicAt_riemannZeta
+private lemma meromorphicAt_riemannZeta
   {s : ℂ} :
 -- imply
   MeromorphicAt riemannZeta s := by
@@ -807,15 +689,11 @@ lemma meromorphicAt_riemannZeta
     exact differentiableAt_riemannZeta hz
   · exact meromorphicAt_riemannZeta_one
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [rpow_sub_one_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma rpow_sub_one_bound
+private lemma rpow_sub_one_bound
   {p σ : ℝ}
 -- given
   (hp : 2 ≤ p)
@@ -834,15 +712,11 @@ lemma rpow_sub_one_bound
   simp only [one_mul]
   exact Real.rpow_le_rpow (by norm_num) hp (le_of_lt hσ)
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [summable_primes_rpow_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma summable_primes_rpow_neg
+private lemma summable_primes_rpow_neg
   {α : ℝ}
 -- given
   (hα : 1 < α) :
@@ -855,15 +729,11 @@ lemma summable_primes_rpow_neg
       (Real.summable_nat_rpow_inv.mpr hα)
   exact h.comp_injective Subtype.val_injective
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [prime_rpow_sub_one_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma prime_rpow_sub_one_pos
+private lemma prime_rpow_sub_one_pos
   {p : Nat.Primes}
   {σ : ℝ}
 -- given
@@ -877,15 +747,11 @@ lemma prime_rpow_sub_one_pos
     rw [h0]; exact Real.rpow_lt_rpow_of_exponent_lt hp (by linarith)
   linarith
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [phiCorrection_term_differentiableOn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma phiCorrection_term_differentiableOn
+private lemma phiCorrection_term_differentiableOn
   {p : Nat.Primes}
   {σ : ℝ}
 -- given
@@ -915,15 +781,11 @@ lemma phiCorrection_term_differentiableOn
       (fun h => by rw [h, norm_zero] at hnorm; linarith)
       (fun h => by rw [sub_eq_zero] at h; rw [h, norm_one] at hnorm; linarith)
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [phiCorrection_term_norm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma phiCorrection_term_norm_bound
+private lemma phiCorrection_term_norm_bound
   {p : Nat.Primes}
   {σ : ℝ}
   {w : ℂ}
@@ -960,15 +822,11 @@ lemma phiCorrection_term_norm_bound
     _ ≤ Real.log (↑↑p : ℝ) / ((↑↑p : ℝ) ^ σ * ((↑↑p : ℝ) ^ σ - 1)) :=
       div_le_div_of_nonneg_left hlog_nn hdenom_pos hdenom_bound
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [phiCorrection_summable_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma phiCorrection_summable_bound
+private lemma phiCorrection_summable_bound
   {σ : ℝ}
 -- given
   (hσ : 1 / 2 < σ) :
@@ -1000,27 +858,23 @@ lemma phiCorrection_summable_bound
     have hdenom_pos : 0 < (↑↑p : ℝ) ^ σ * ((↑↑p : ℝ) ^ σ - 1) :=
       lt_of_lt_of_le (mul_pos hc_pos (Real.rpow_pos_of_pos hp_pos _)) hdenom
     calc Real.log (↑↑p : ℝ) / ((↑↑p : ℝ) ^ σ * ((↑↑p : ℝ) ^ σ - 1))
-      ≤ ((↑↑p : ℝ) ^ ε / ε) / ((↑↑p : ℝ) ^ σ * ((↑↑p : ℝ) ^ σ - 1)) :=
+      ≤ (↑↑p : ℝ) ^ ε / ε / ((↑↑p : ℝ) ^ σ * ((↑↑p : ℝ) ^ σ - 1)) :=
         div_le_div_of_nonneg_right hlog (le_of_lt hdenom_pos)
-      _ ≤ ((↑↑p : ℝ) ^ ε / ε) / (c * (↑↑p : ℝ) ^ (2 * σ)) := by
+      _ ≤ (↑↑p : ℝ) ^ ε / ε / (c * (↑↑p : ℝ) ^ (2 * σ)) := by
         apply div_le_div_of_nonneg_left _ (mul_pos hc_pos (Real.rpow_pos_of_pos hp_pos _)) hdenom
         exact div_nonneg (Real.rpow_nonneg (le_of_lt hp_pos) _) (le_of_lt hε_pos)
-      _ = (1 / (ε * c)) * ((↑↑p : ℝ) ^ (-α)) := by
+      _ = 1 / (ε * c) * (↑↑p : ℝ) ^ (-α) := by
         rw [Real.rpow_neg (le_of_lt hp_pos)]
         field_simp
         rw [← Real.rpow_add hp_pos]
         congr 1; simp only [α]; ring
   · exact (summable_primes_rpow_neg hα_gt).const_smul (1 / (ε * c))
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [phiCorrection_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma phiCorrection_holomorphic :
+private lemma phiCorrection_holomorphic :
 -- imply
   DifferentiableOn ℂ PhiCorrection {s : ℂ | 1/2 < s.re} := by
 -- proof
@@ -1038,15 +892,11 @@ lemma phiCorrection_holomorphic :
       (fun p w hw => phiCorrection_term_norm_bound hσ1 hw)
   exact (hdiff.differentiableAt (hU.mem_nhds hσ2)).differentiableWithinAt
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [tsum_eq_tsum_primes_of_support_subset_prime_powers](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma tsum_eq_tsum_primes_of_support_subset_prime_powers
+private lemma tsum_eq_tsum_primes_of_support_subset_prime_powers_eq
   {f : ℕ → ℂ}
 -- given
   (hf : Summable f)
@@ -1077,15 +927,11 @@ lemma tsum_eq_tsum_primes_of_support_subset_prime_powers
   rw [step1, (hf.comp_injective hφ_inj).tsum_prod]
   simp only [Function.comp_def, φ]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [vonMangoldt_LSeries_eq_double_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma vonMangoldt_LSeries_eq_double_sum
+private lemma vonMangoldt_LSeries_eq_double_sum
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -1093,7 +939,7 @@ lemma vonMangoldt_LSeries_eq_double_sum
   LSeries (fun n => ↑(ArithmeticFunction.vonMangoldt n)) s = ∑' p : Nat.Primes, ∑' k : ℕ, (Real.log ↑(↑p : ℕ) : ℂ) / (↑(↑p : ℕ) : ℂ) ^ ((↑(k + 1) : ℕ) • s) := by
 -- proof
   unfold LSeries
-  rw [tsum_eq_tsum_primes_of_support_subset_prime_powers
+  rw [tsum_eq_tsum_primes_of_support_subset_prime_powers_eq
     (ArithmeticFunction.LSeriesSummable_vonMangoldt hs) _]
   ·
     congr 1
@@ -1120,15 +966,11 @@ lemma vonMangoldt_LSeries_eq_double_sum
       ArithmeticFunction.vonMangoldt_eq_zero_iff.mpr h_not
       simp [this]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [vonMangoldt_LSeries_eq_Phi_add_PhiCorrection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma vonMangoldt_LSeries_eq_Phi_add_PhiCorrection
+private lemma vonMangoldt_LSeries_eq_Phi_add_PhiCorrection
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
@@ -1184,7 +1026,7 @@ lemma vonMangoldt_LSeries_eq_Phi_add_PhiCorrection
     simp_rw [Complex.norm_mul]
     have : ∀ p : Nat.Primes,
       ‖(↑(log ↑(↑p : ℕ)) : ℂ)‖ * ‖(↑(↑p : ℕ) : ℂ) ^ (-s)‖ =
-      log ↑(↑p : ℕ) * (↑(↑p : ℕ) : ℝ) ^ (-s.re) := by
+      log ↑(↑p : ℕ) * (↑(↑p : ℕ) : ℝ) ^ (-s).re := by
       intro p
       rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.log_nonneg (by exact_mod_cast Nat.Prime.one_le p.prop)),
         Complex.norm_natCast_cpow_of_pos p.prop.pos, Complex.neg_re]
@@ -1201,51 +1043,39 @@ lemma vonMangoldt_LSeries_eq_Phi_add_PhiCorrection
       (phiCorrection_summable_bound hσ₀)
   exact hsPhi.tsum_add hsCorr
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [euler_product_log_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma euler_product_log_deriv
+private lemma euler_product_log_deriv
   {s : ℂ}
 -- given
   (hs : 1 < s.re) :
 -- imply
-  -(deriv riemannZeta s) / riemannZeta s = Phi s + PhiCorrection s := by
+  -deriv riemannZeta s / riemannZeta s = Phi s + PhiCorrection s := by
 -- proof
   rw [← ArithmeticFunction.LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs]
   exact vonMangoldt_LSeries_eq_Phi_add_PhiCorrection hs
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [log_deriv_zeta_meromorphic_on_pos_re](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma log_deriv_zeta_meromorphic_on_pos_re :
+private lemma log_deriv_zeta_meromorphic_on_pos_re :
 -- imply
-  MeromorphicOn (fun s => -(deriv riemannZeta s) / riemannZeta s) {s : ℂ | 0 < s.re} :=
+  MeromorphicOn (fun s => -deriv riemannZeta s / riemannZeta s) {s : ℂ | 0 < s.re} :=
 -- proof
   fun s _ => ((meromorphicAt_riemannZeta (s := s)).deriv.neg).div (meromorphicAt_riemannZeta (s := s))
-
-end Chapter16
-
-namespace Chapter16
 
 /--
 [log_deriv_zeta_minus_pole_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma log_deriv_zeta_minus_pole_holomorphic :
+private lemma log_deriv_zeta_minus_pole_holomorphic :
 -- imply
-  ∃ h : ℂ → ℂ, DifferentiableOn ℂ h {s : ℂ | 1 ≤ s.re} ∧ ∀ s : ℂ, 1 < s.re → h s = -(deriv riemannZeta s) / riemannZeta s - 1 / (s - 1) := by
+  ∃ h : ℂ → ℂ, DifferentiableOn ℂ h {s : ℂ | 1 ≤ s.re} ∧ ∀ s : ℂ, 1 < s.re → h s = -deriv riemannZeta s / riemannZeta s - 1 / (s - 1) := by
 -- proof
-  refine ⟨fun s => -(deriv G₀ s) / G₀ s, ?_, ?_⟩
+  refine ⟨fun s => -deriv G₀ s / G₀ s, ?_, ?_⟩
   ·
     have hGanalytic : AnalyticOnNhd ℂ G₀ Set.univ :=
       G₀_differentiable.differentiableOn.analyticOnNhd isOpen_univ
@@ -1271,15 +1101,11 @@ lemma log_deriv_zeta_minus_pole_holomorphic :
     have hs1 : s - 1 ≠ 0 := sub_ne_zero.mpr hs
     field_simp; ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_11_Phi_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_11_Phi_holomorphic :
+private lemma lem_16_11_Phi_holomorphic :
 -- imply
   ∃ g : ℂ → ℂ, DifferentiableOn ℂ g {s : ℂ | 1 ≤ s.re} ∧ ∀ s : ℂ, 1 < s.re → g s = Phi s - 1 / (s - 1) := by
 -- proof
@@ -1292,23 +1118,19 @@ lemma lem_16_11_Phi_holomorphic :
     rw [hh_eq s hs, euler_product_log_deriv hs]
     ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [lem_16_11_Phi_meromorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma lem_16_11_Phi_meromorphic :
+private lemma lem_16_11_Phi_meromorphic :
 -- imply
   ∃ g : ℂ → ℂ, MeromorphicOn g {s : ℂ | 1/2 < s.re} ∧ ∀ s : ℂ, 1 < s.re → g s = Phi s - 1 / (s - 1) := by
 -- proof
-  refine ⟨fun s => -(deriv riemannZeta s) / riemannZeta s -
+  refine ⟨fun s => -deriv riemannZeta s / riemannZeta s -
     PhiCorrection s - 1 / (s - 1), ?_, ?_⟩
   · have hopen : IsOpen {s : ℂ | (1:ℝ)/2 < s.re} :=
     isOpen_lt continuous_const Complex.continuous_re
-    have h1 : MeromorphicOn (fun s => -(deriv riemannZeta s) / riemannZeta s)
+    have h1 : MeromorphicOn (fun s => -deriv riemannZeta s / riemannZeta s)
       {s : ℂ | (1:ℝ)/2 < s.re} :=
       log_deriv_zeta_meromorphic_on_pos_re.mono_set
         (fun s (hs : (1:ℝ)/2 < s.re) => by show 0 < s.re; linarith)
@@ -1322,15 +1144,11 @@ lemma lem_16_11_Phi_meromorphic :
     rw [euler_product_log_deriv hs]
     ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [norm_boundedProj_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma norm_boundedProj_le
+private lemma norm_boundedProj_le
   {z : ℂ}
   {C : ℝ}
 -- given
@@ -1345,15 +1163,11 @@ lemma norm_boundedProj_le
       abs_of_nonneg hC, Real.norm_eq_abs, abs_of_nonneg (norm_nonneg z),
       div_mul_cancel₀ _ (ne_of_gt (lt_of_le_of_lt hC h))]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [newman_right_semicircle_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma newman_right_semicircle_bound
+private lemma newman_right_semicircle_bound
   {f : ℝ → ℝ}
   {M : ℝ}
   {g : ℂ → ℂ}
@@ -1368,13 +1182,13 @@ lemma newman_right_semicircle_bound
 -- proof
   intro τ
   unfold newman_cif_I_right
-  calc ‖(1 / (2 * ↑Real.pi * Complex.I)) *
+  calc ‖1 / (2 * ↑Real.pi * Complex.I) *
     ∫ u in (-(Real.pi/2))..(Real.pi/2), right_semicircle_integrand g f r τ u‖
     ≤ ‖(1 : ℂ) / (2 * ↑Real.pi * Complex.I)‖ *
       ‖∫ u in (-(Real.pi/2))..(Real.pi/2), right_semicircle_integrand g f r τ u‖ :=
         norm_mul_le _ _
     _ ≤ ‖(1 : ℂ) / (2 * ↑Real.pi * Complex.I)‖ *
-      ((2 / r) * |Real.pi / 2 - (-(Real.pi / 2))|) := by
+      (2 / r * |Real.pi / 2 - -(Real.pi / 2)|) := by
         gcongr
         apply intervalIntegral.norm_integral_le_of_norm_le_const
         intro u _
@@ -1388,15 +1202,11 @@ lemma newman_right_semicircle_bound
       field_simp
       ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [newman_left_semicircle_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma newman_left_semicircle_bound
+private lemma newman_left_semicircle_bound
   {f : ℝ → ℝ}
   {M : ℝ}
   {g : ℂ → ℂ}
@@ -1412,13 +1222,13 @@ lemma newman_left_semicircle_bound
   apply Filter.Eventually.of_forall
   intro τ
   unfold newman_cif_I_left
-  calc ‖(1 / (2 * ↑Real.pi * Complex.I)) *
+  calc ‖1 / (2 * ↑Real.pi * Complex.I) *
     ∫ u in (Real.pi/2)..(3*Real.pi/2), left_semicircle_integrand g f r τ u‖
     ≤ ‖(1 : ℂ) / (2 * ↑Real.pi * Complex.I)‖ *
       ‖∫ u in (Real.pi/2)..(3*Real.pi/2), left_semicircle_integrand g f r τ u‖ :=
         norm_mul_le _ _
     _ ≤ ‖(1 : ℂ) / (2 * ↑Real.pi * Complex.I)‖ *
-      ((2 / r) * |3 * Real.pi / 2 - Real.pi / 2|) := by
+      (2 / r * |3 * Real.pi / 2 - Real.pi / 2|) := by
         gcongr
         apply intervalIntegral.norm_integral_le_of_norm_le_const
         intro u _
@@ -1432,15 +1242,11 @@ lemma newman_left_semicircle_bound
       field_simp
       ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [H_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma H_bounded :
+private lemma H_bounded :
 -- imply
   ∃ M : ℝ, ∀ t : ℝ, 0 ≤ t → |H t| ≤ M := by
 -- proof
@@ -1463,15 +1269,11 @@ lemma H_bounded :
     have h2 : log 4 * exp t * exp (-t) = log 4 := by rw [mul_assoc, cancel, mul_one]
     linarith
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [laplace_H_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma laplace_H_identity
+private lemma laplace_H_identity
   {s : ℂ}
 -- given
   (hs : 0 < s.re) :
@@ -1535,15 +1337,11 @@ lemma laplace_H_identity
   rw [integral_exp_mul_complex_Ioi (by simp [Complex.neg_re]; linarith) 0]
   simp [Complex.ofReal_zero, mul_zero, Complex.exp_zero]
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [cor_16_12_Phi_shift_meromorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma cor_16_12_Phi_shift_meromorphic :
+private lemma cor_16_12_Phi_shift_meromorphic :
 -- imply
   ∃ g : ℂ → ℂ, MeromorphicOn g {s : ℂ | -(1:ℝ)/2 < s.re} ∧ ∀ s : ℂ, 0 < s.re → g s = Phi (s + 1) - 1 / s := by
 -- proof
@@ -1562,15 +1360,11 @@ lemma cor_16_12_Phi_shift_meromorphic :
     have h_simp : (s + 1 : ℂ) - 1 = s := by ring
     rwa [h_simp] at this
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [cor_16_12_laplace_H_holomorphic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma cor_16_12_laplace_H_holomorphic :
+private lemma cor_16_12_laplace_H_holomorphic :
 -- imply
   ∃ g : ℂ → ℂ, DifferentiableOn ℂ g {s : ℂ | 0 ≤ s.re} ∧ ∀ s : ℂ, 0 < s.re → g s = Phi (s + 1) / (s + 1) - 1 / s := by
 -- proof
@@ -1606,15 +1400,11 @@ lemma cor_16_12_laplace_H_holomorphic :
     field_simp
     ring
 
-end Chapter16
-
-namespace Chapter16
-
 /--
 [H_integral_change_of_variables](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
 -/
 @[path]
-lemma H_integral_change_of_variables
+private lemma H_integral_change_of_variables
   {T : ℝ}
 -- given
   (_hT : 0 ≤ T) :
@@ -1639,8 +1429,6 @@ lemma H_integral_change_of_variables
   simp only [abs_of_pos (Real.exp_pos t), smul_eq_mul, H]
   rw [Real.exp_neg]
   field_simp
-
-end Chapter16
 
 /--
 [G](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/PNT.lean)
@@ -1723,4 +1511,4 @@ private lemma F_eq :
 
 
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-07

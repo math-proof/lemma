@@ -432,7 +432,7 @@ lemma integral_sq_tsum_eq_double_sum
     have h_DCT := tendsto_integral_of_dominated_convergence
       (fun _ : ℝ => C ^ 2)
       (fun N => ((continuous_finset_sum _ (fun k _ =>
-        (Chapter3.trigBasis_continuous (k + M + 1)).const_mul _)).pow _).aestronglyMeasurable)
+        (Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Thm_3_11.trigBasis_continuous (k + M + 1)).const_mul _)).pow _).aestronglyMeasurable)
       hC2_integrable
       (fun N => by
         apply Filter.Eventually.of_forall; intro x
@@ -454,8 +454,8 @@ lemma integral_sq_tsum_eq_double_sum
         (Icc (0:ℝ) 1) := by
         intro k l
         exact ContinuousOn.integrableOn_compact isCompact_Icc
-          ((continuous_const.mul ((Chapter3.trigBasis_continuous _).mul
-            (Chapter3.trigBasis_continuous _))).continuousOn)
+          ((continuous_const.mul ((Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Thm_3_11.trigBasis_continuous _).mul
+            (Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.Thm_3_11.trigBasis_continuous _))).continuousOn)
       rw [integral_finset_sum _ (fun k _ => integrable_finset_sum _ (fun l _ => hint k l))]
       simp_rw [integral_finset_sum _ (fun l _ => hint _ l)]
       simp_rw [MeasureTheory.integral_const_mul,

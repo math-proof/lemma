@@ -935,7 +935,8 @@ def Expr.latexFormat : Expr → String
             else
               "{%s}_{%s:%s:%s}"
         | "softmax", [X, const (.natVal _)] =>
-          -- `X.softmax 1` → `softmax_1 (X)` (lean.js folds the axis into the function name).
+          -- `Tensor.softmax X d` still takes the axis. `Matrix.softmax` does not:
+          -- it is `LeanProperty` and prints `softmax_1` below.
           "\\operatorname{softmax}_{%s}\\left({%s}\\right)"
         | "sum", [X, dim]
         | "prod", [X, dim] =>
@@ -1001,6 +1002,12 @@ def Expr.latexFormat : Expr → String
           | `Tensor.det
           | `Matrix.det =>
             "\\left|{%s}\\right|"
+          | `Matrix.softmax =>
+            -- Row softmax. The old `axis = 1` argument is the definition now.
+            "\\operatorname{softmax}_{1}\\left({%s}\\right)"
+          | `Matrix.softmax₀ =>
+            -- Column softmax, the old `axis = 0` argument.
+            "\\operatorname{softmax}_{0}\\left({%s}\\right)"
           | `Nat.factorial =>
             "{%s}!"
           | _ =>

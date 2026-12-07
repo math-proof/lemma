@@ -24,5 +24,26 @@ private lemma main
   rw [← h]
   apply Sum.as.Sum_Cast.of.Eq hi.left
 
+@[path]
+private lemma Fun
+  [AddCommMonoid α]
+  [DecidableEq ι]
+  {s : Finset ι}
+  {x : ι → Fin n → α}
+  {y : ι → Fin n' → α}
+-- given
+  (h_s : s ≠ ∅)
+  (h : ∀ i ∈ s, (x i).SEq (y i)) :
+-- imply
+  Function.SEq (∑ i ∈ s, x i) (∑ i ∈ s, y i) := by
+-- proof
+  let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
+  have hi := h i hi
+  have h := All_EqCast.of.All_SEq.Ne_Empty (Vector := fun k => Fin k → α) h_s h
+  have h := Sum.of.All_Eq h
+  rw [← h]
+  apply Sum.as.Sum_Cast.of.Eq.fun hi.left
+
 
 -- created on 2025-11-06
+-- updated on 2026-12-07

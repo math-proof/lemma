@@ -10,6 +10,7 @@ import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Lemma.Nat.EqMin.of.Ge
 open List Bool Nat Tensor Vector Fin
 
 
@@ -91,4 +92,4 @@ private lemma main
 
 
 -- created on 2025-10-29
--- updated on 2026-10-26
+-- updated on 2026-12-07

@@ -6,7 +6,7 @@ public import Theorem.List.Append.of.Eq
 public import Lemma.List.Rotate.eq.AppendDrop__Take.of.GeLength
 public import Lemma.List.EqPermute
 public import Lemma.Int.NegSucc.eq.NegAdd_1
-public import Theorem.Nat.AddAdd.eq.Add_Add
+public import Lemma.Nat.AddAdd.eq.Add_Add
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.List.Drop_SubLength_1.eq.ListGet.of.GtLength_0
 public import Lemma.List.LengthDrop.eq.SubLength
@@ -19,7 +19,6 @@ public import Lemma.Nat.AddSub.eq.Sub_Sub.of.Ge.Ge
 public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.Nat.LtSubS.of.Lt.Le
 open List Nat Int
-public section
 
 
 @[path]
@@ -93,4 +92,4 @@ private lemma main
 
 
 -- created on 2025-06-17
--- updated on 2026-11-29
+-- updated on 2026-12-07

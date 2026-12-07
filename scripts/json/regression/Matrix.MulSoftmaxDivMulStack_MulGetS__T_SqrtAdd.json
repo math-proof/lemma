@@ -7,10 +7,10 @@
     "Mul(Softmax(Div(Mul(Stack_(MulVec(Get__)(Get__)))(T(Stack_(MulVec(Get__)(Get__)))))(Sqrt(Add__))))_"
   ],
   "suggestion": [
-    "MulSoftmaxDivMulStack_MulVecGetS__T_SqrtAdd",
-    "MulSoftmaxDivMulStack_MulVec_Get__TStack_MulVecGetS__SqrtAdd",
-    "MulSoftmaxDivMulStack_MulVecGetS__TStack_MulVec_Get__SqrtAdd",
-    "MulSoftmaxDivMulStack_MulVec_Get__T_SqrtAdd"
+    "MulSoftmaxDivMul_TStack_MulVecGetS",
+    "MulSoftmaxDivMul_TStack_MulVecGetS",
+    "MulSoftmaxDivMul_TStack_MulVec_Get",
+    "MulSoftmaxDivMul_TStack_MulVec_Get"
   ],
   "dag": [
     [

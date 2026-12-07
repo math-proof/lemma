@@ -4,6 +4,7 @@ import Lemma.Real.Grad.Softmax.eq.Mul.Softmax
 import Syntax.Analysis.Calculus.Deriv.Operators
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Def.Function.Function
 open Real
 open scoped Matrix
 

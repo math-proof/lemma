@@ -1,7 +1,7 @@
 module
 public import Def.Analysis.CStarAlgebra.KadisonSinger.MixedCharPoly
 public import Theorem.Real.CStarAlgebra.KadisonSinger.MixedCharPoly
-public import Theorem.Complex.CStarAlgebra.KadisonSinger.Paving
+public import Lemma.Complex.CStarAlgebra.KadisonSinger.Paving
 public import Theorem.Polynomial.RealRooted
 public import Theorem.Real.CStarAlgebra.KadisonSinger.Barrier
 public import Theorem.Real.CStarAlgebra.KadisonSinger.RealStable

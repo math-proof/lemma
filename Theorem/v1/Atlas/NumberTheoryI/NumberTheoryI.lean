@@ -79,7 +79,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalExtensions
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalFields
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalGlobal
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.LocalizationDedekind
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.PNT
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.PNT
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.PairingsTheorems
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.PrimeSplitting
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ProductFormula

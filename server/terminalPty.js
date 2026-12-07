@@ -23,6 +23,10 @@ import { spawn } from 'node:child_process';
 import { REPO_ROOT } from './lean/modulePath.js';
 
 const SHELL = process.env.SHELL || '/bin/bash';
+/** Server-originated WebSocket ping. The browser cannot send ping frames. */
+const PING_INTERVAL_MS = 20_000;
+/** No `pong` within this window means the channel is half-open. */
+const PONG_DEADLINE_MS = 10_000;
 
 function clampInt(v, lo, hi, fallback) {
   const n = parseInt(v, 10);
@@ -58,17 +62,49 @@ export function attachTerminalPty(ws, req) {
   });
 
   let dead = false;
+  let pingTimer = null;
+  let pongTimer = null;
+  let awaitingPong = false;
   const send = (chunk) => {
     try { if (ws.readyState === 1 /* ws.OPEN */) ws.send(chunk); } catch { /* socket gone */ }
+  };
+  const stopKeepalive = () => {
+    if (pingTimer) clearInterval(pingTimer);
+    if (pongTimer) clearTimeout(pongTimer);
+    pingTimer = null;
+    pongTimer = null;
+    awaitingPong = false;
   };
   const teardown = () => {
     if (dead) return;
     dead = true;
+    stopKeepalive();
     try { child.stdin.end(); } catch { /* noop */ }
     try { child.kill('SIGHUP'); } catch { /* noop */ }
     setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* noop */ } }, 1500);
     try { ws.close(); } catch { /* noop */ }
   };
+  // Ping frames stay on the WebSocket. They are not `message` events, so they
+  // never reach the PTY stdin (that would be a keystroke).
+  const dropSilentSocket = () => {
+    stopKeepalive();
+    try { ws.terminate(); } catch { /* already gone */ }
+    teardown();
+  };
+  ws.on('pong', () => {
+    awaitingPong = false;
+    if (pongTimer) clearTimeout(pongTimer);
+    pongTimer = null;
+  });
+  pingTimer = setInterval(() => {
+    if (dead) return;
+    if (ws.readyState !== 1 || awaitingPong) { dropSilentSocket(); return; }
+    awaitingPong = true;
+    try { ws.ping(); } catch { dropSilentSocket(); return; }
+    pongTimer = setTimeout(() => {
+      if (!dead && awaitingPong) dropSilentSocket();
+    }, PONG_DEADLINE_MS);
+  }, PING_INTERVAL_MS);
 
   child.stdout.on('data', send);
   child.stderr.on('data', send); // script's own output (none with -q) + any stray writes

@@ -199,7 +199,11 @@ export class LeanColon extends LeanBinary {
 
     strFormat() {
         const sep = this.sep();
-        const lhsEnd = Lean.lastSourceLine(this.lhs);
+        // An anonymous binder (`let : T := v` / `have : T := v`) has no operand
+        // before the colon: its lhs is an empty caret stamped with the previous
+        // line. That phantom line must not be read as "the colon was written on
+        // its own line", which would insert a newline the source does not have.
+        const lhsEnd = this.lhs instanceof L.LeanCaret ? -1 : Lean.lastSourceLine(this.lhs);
         // `:\n` was parsed on its own line after the binders. The cursor caret
         // that used to hold that break is dropped in `push_binary`.
         if (typeof this._birthLine === 'number' && lhsEnd >= 0 && this._birthLine > lhsEnd) {

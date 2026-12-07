@@ -1,13 +1,12 @@
 module
-
 public import Def.Data.Vector.Basic.Part2
+public import Def.Function.Type
 public import Instance.Data.Vector.Vector
+public import Instance.Data.Fin.Arithmetic
+public import Instance.Data.Fin.Exp
 public import Instance.Analysis.SpecialFunctions.Exponential
 public import Def.Analysis.SpecialFunctions.Trigonometric.Part2
-
 @[expose] public section
-
-open Vector
 
 
 namespace List.Vector
@@ -102,7 +101,3 @@ def Function.cos [Cos α] (x : Fin n → α) : Fin n → α :=
 /-- Elementwise sigmoid on a finitely indexed function. -/
 def Function.sigmoid [Exp α] (x : Fin n → α) : Fin n → α :=
   fun j => 1 / (1 + Exp.exp (-(x j)))
-
-/-- Normalize the exponentials of a finitely indexed function by their sum. -/
-def Function.softmax [Exp α] (x : Fin n → α) : Fin n → α :=
-  fun j => Exp.exp (x j) / ∑ i, Exp.exp (x i)

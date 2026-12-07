@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Le.of.LtSub_1
+public import Lemma.Nat.Le.of.LtSub_1
 public import Theorem.Nat.LtSub_1.of.Le.Gt_0
 public import Lemma.Nat.Sub.gt.Zero.is.Gt
 public import Lemma.List.LengthTail.gt.Sub_1.of.GtLength.Gt_0

@@ -5,7 +5,7 @@ public import Lemma.Set.Eq.of.Object
 public import Lemma.Set.Object.is.Eq
 public import Lemma.Set.Eq.of.All_In
 public import Lemma.Set.All_Empty
-public import Lemma.Set.Any_In.of.Ne_Empty
+public import Lemma.Set.Any_In.of.NeEmpty
 public import Lemma.Set.NeEmpty.of.In
 public import Lemma.Set.In_Set.is.Eq
 public import Lemma.Set.In_Union.is.InOrIn
@@ -75,7 +75,7 @@ abbrev SetTheory.Set.not_mem_empty : ∀ x, x ∉ (∅:Set)  :=
   _root_.Set.All_Empty
 
 abbrev SetTheory.Set.nonempty_def {X:Set} (h: X ≠ ∅) : ∃ x, x ∈ X  :=
-  _root_.Set.Any_In.of.Ne_Empty (X := X) (h := h)
+  _root_.Set.Any_In.of.NeEmpty (X := X) (h := h)
 
 abbrev SetTheory.Set.nonempty_of_inhabited {X:Set} {x:Object} (h:x ∈ X) : X ≠ ∅  :=
   _root_.Set.NeEmpty.of.In (X := X) (x := x) (h := h)

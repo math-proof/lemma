@@ -4,8 +4,8 @@ import Initialize.Tactic.Attr.Basic
 /--
 attribute generated:
 - [path](?lemma=Set.In.is.Any.Eq.split.Imageset)
-- [mp](?lemma=Set.In.is.Any.Eq.split.Imageset)
-- [mpr](?lemma=Set.In.is.Any.Eq.split.Imageset)
+- [mp](?lemma=Set.Any.Eq.split.Imageset.of.In)
+- [mpr](?lemma=Set.In.of.Any.Eq.split.Imageset)
 -/
 @[path, mp, mpr]
 private lemma main

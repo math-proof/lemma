@@ -68,7 +68,7 @@ private lemma expect_get
 /--
 attribute generated:
 - [path](?lemma=Random.ExpectStack.eq.Stack_Expect)
-- [comm](?lemma=Random.ExpectStack.eq.Stack_Expect)
+- [comm](?lemma=Random.Stack_Expect.eq.ExpectStack)
 -/
 @[path, comm]
 private lemma main

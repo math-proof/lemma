@@ -8,6 +8,13 @@ import Theorem.NotHEq.NotHEq
 import Def.Data.Tensor.Defs.Part4
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetCast.as.Get.of.Eq)
+- [fin](?lemma=Tensor.GetCast.as.Get.of.Eq.fin)
+- [cast](?lemma=Tensor.GetCast.eq.Cast_Get.of.Eq)
+- [cast.fin](?lemma=Tensor.GetCast.eq.Cast_Get.of.Eq.fin)
+-/
 @[path, fin, cast, cast.fin]
 private lemma main
 -- given
@@ -19,6 +26,17 @@ private lemma main
 -- proof
   aesop
 
+@[path, cast]
+private lemma ndarray
+-- given
+  (h : s = s')
+  (v : Fin n → NDArray α s)
+  (i : Fin n) :
+-- imply
+  (cast (congrArg (fun s => Fin n → NDArray α s) h) v)[i] ≃ v[i] := by
+-- proof
+  aesop
+
 
 -- created on 2025-06-29
--- updated on 2026-10-26
+-- updated on 2026-12-07
