@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.CPythonListsort.Code.Assembly.PowerEntropyBound
-import Theorem.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
+import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
 open CPythonListsort
 
 
@@ -219,10 +219,13 @@ lemma powerloop_lt_logb_component_add_two
 -- imply
   (powerloop s1 n1 n2 n : Real) < Real.logb 2 ((n.toNat : Real) / (leafLength : Real)) + 2 := by
 -- proof
-  have hresult := powerloopResult s1 n1 n2 n hvalid
+  have hresult :=
+    List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
+      s1 n1 n2 n hvalid
   dsimp only at hresult
   obtain ⟨_, k, _, hpower, hk⟩ := hresult
-  have hbounds := powerloopInputBounds s1 n1 n2 n hvalid
+  have hbounds :=
+    List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults s1 n1 n2 n hvalid
   dsimp only at hbounds
   obtain ⟨_, hab, hb, _, _, _, _⟩ := hbounds
   have hgap :

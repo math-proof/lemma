@@ -486,6 +486,12 @@ table.d2h td.ln {
   background: #1e1e1e;
   user-select: none;
   border-right: 1px solid #2d2d2d;
+  /* Keep line numbers visible when long lines scroll horizontally, like
+     VSCode's gutter. Row-state backgrounds below are opaque so code sliding
+     underneath cannot show through. */
+  position: sticky;
+  left: 0;
+  z-index: 2;
 }
 table.d2h td.code.old { }
 /* The empty side of an added/deleted row must still occupy a line box; otherwise
@@ -505,16 +511,28 @@ table.d2h col {
     rgba(255, 255, 255, 0.07) 5px
   );
 }
-table.d2h td.ln.empty { background: transparent; }
+/* Empty gutter cells (the missing side of an add/delete) keep the diagonal
+   hatch, but need an opaque base: as sticky cells they slide over code that
+   would otherwise show through a transparent background. */
+table.d2h td.ln.empty {
+  background-color: #1e1e1e;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0,
+    transparent 4px,
+    rgba(255, 255, 255, 0.07) 4px,
+    rgba(255, 255, 255, 0.07) 5px
+  );
+}
 
 tr.row-add td.code.new { background: rgba(155,185,85,0.12); box-shadow: inset 2px 0 0 #89b153; }
-tr.row-add td.ln.new { background: rgba(155,185,85,0.12); }
+tr.row-add td.ln.new { background: #2d312a; }
 tr.row-del td.code.old { background: rgba(239,68,68,0.12); box-shadow: inset 2px 0 0 #e0514f; }
-tr.row-del td.ln.old { background: rgba(239,68,68,0.12); }
+tr.row-del td.ln.old { background: #372323; }
 tr.row-mod td.code.old { background: rgba(239,68,68,0.12); box-shadow: inset 2px 0 0 #e0514f; }
 tr.row-mod td.code.new { background: rgba(155,185,85,0.12); box-shadow: inset 2px 0 0 #89b153; }
-tr.row-mod td.ln.old { background: rgba(239,68,68,0.12); }
-tr.row-mod td.ln.new { background: rgba(155,185,85,0.12); }
+tr.row-mod td.ln.old { background: #372323; }
+tr.row-mod td.ln.new { background: #2d312a; }
 /* A line removed in the current draft (right pane only): render it as a
    deletion so blank-line deletions are visible; it is omitted on save. */
 tr.row-draft-del td.code.new.empty,
@@ -522,6 +540,7 @@ tr.row-draft-del td.ln.new.empty {
   background: rgba(239, 68, 68, 0.12);
   box-shadow: inset 2px 0 0 #e0514f;
 }
+tr.row-draft-del td.ln.new.empty { background: #372323; }
 /* Intra-line (word) diff: brighter tint on the replaced words only. */
 td.code .intra-del { background: rgba(239, 68, 68, 0.42); }
 td.code .intra-add { background: rgba(78, 160, 82, 0.45); }

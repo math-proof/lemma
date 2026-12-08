@@ -1,0 +1,342 @@
+/**
+ * Detached PTY sessions for the integrated terminal.
+ *
+ * A WebSocket is only a view onto a session. The shell lives in a separate
+ * helper process listening on a user-only Unix socket, so a dropped browser
+ * socket or a PM2 worker restart does not send SIGHUP to htop. Each helper
+ * keeps a bounded output ring and replays it when a view reconnects.
+ *
+ * Socket frames (both directions):
+ *   byte 0: type, bytes 1..4: big-endian payload length, then payload.
+ * Types: 1 output, 2 input, 3 resize JSON, 4 exit JSON, 5 kill.
+ */
+import { spawn } from 'node:child_process';
+import crypto from 'node:crypto';
+import {
+  chmodSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readlinkSync,
+  unlinkSync,
+} from 'node:fs';
+import net from 'node:net';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { REPO_ROOT } from './lean/modulePath.js';
+
+const WORKER_FILE = fileURLToPath(import.meta.url);
+const SESSION_DIR = path.join(os.tmpdir(), 'lean-terminal-sessions');
+const SID_RE = /^[a-f0-9]{32}$/;
+const MAX_FRAME = 8 * 1024 * 1024;
+const RING_LIMIT = 512 * 1024;
+const IDLE_TTL_MS = 2 * 60 * 60 * 1000;
+
+export const TERMINAL_FRAME = {
+  OUTPUT: 1,
+  INPUT: 2,
+  RESIZE: 3,
+  EXIT: 4,
+  KILL: 5,
+  ATTACH: 6,
+};
+
+export function newTerminalSessionId() {
+  return crypto.randomBytes(16).toString('hex');
+}
+
+export function validTerminalSessionId(sid) {
+  return SID_RE.test(String(sid || ''));
+}
+
+function socketPath(sid) {
+  return path.join(SESSION_DIR, `${sid}.sock`);
+}
+
+function ensureSessionDir() {
+  mkdirSync(SESSION_DIR, { recursive: true, mode: 0o700 });
+  try { chmodSync(SESSION_DIR, 0o700); } catch { /* best effort */ }
+}
+
+export function encodeTerminalFrame(type, payload = Buffer.alloc(0)) {
+  const body = Buffer.isBuffer(payload) ? payload : Buffer.from(String(payload));
+  const header = Buffer.alloc(5);
+  header[0] = type;
+  header.writeUInt32BE(body.length, 1);
+  return Buffer.concat([header, body]);
+}
+
+/** Incremental parser for the length-prefixed Unix-socket protocol. */
+export function createTerminalFrameParser(onFrame) {
+  let buffer = Buffer.alloc(0);
+  return (chunk) => {
+    buffer = buffer.length ? Buffer.concat([buffer, chunk]) : Buffer.from(chunk);
+    while (buffer.length >= 5) {
+      const type = buffer[0];
+      const length = buffer.readUInt32BE(1);
+      if (length > MAX_FRAME) throw new Error(`terminal frame too large: ${length}`);
+      if (buffer.length < 5 + length) return;
+      const payload = buffer.subarray(5, 5 + length);
+      buffer = buffer.subarray(5 + length);
+      onFrame(type, payload);
+    }
+  };
+}
+
+function connectOnce(sid) {
+  return new Promise((resolve, reject) => {
+    const socket = net.createConnection(socketPath(sid));
+    const timer = setTimeout(() => {
+      socket.destroy();
+      reject(new Error('terminal session connect timeout'));
+    }, 1500);
+    socket.once('connect', () => {
+      clearTimeout(timer);
+      resolve(socket);
+    });
+    socket.once('error', (error) => {
+      clearTimeout(timer);
+      socket.destroy();
+      reject(error);
+    });
+  });
+}
+
+function spawnSession(sid, cols, rows) {
+  ensureSessionDir();
+  // Double fork: this short-lived launcher starts the session leader and
+  // exits immediately. The helper is then reparented to init before a later
+  // PM2 reload enumerates the server's descendants. `detached` also gives it
+  // its own process group, so terminal signals stay isolated.
+  const launcher = spawn(process.execPath, [WORKER_FILE, '--launch', sid, String(cols), String(rows)], {
+    cwd: REPO_ROOT,
+    stdio: 'ignore',
+  });
+  launcher.unref();
+}
+
+/** Connect to an existing helper, starting it if this is the first view. */
+export async function connectTerminalSession(sid, cols = 80, rows = 24) {
+  if (!validTerminalSessionId(sid)) throw new Error('invalid terminal session id');
+  ensureSessionDir();
+  try {
+    return await connectOnce(sid);
+  } catch (firstError) {
+    // A stale socket from a crashed helper is safe to remove; a live helper
+    // may still be starting, so retry before spawning a duplicate.
+    if (firstError?.code !== 'ENOENT' && firstError?.code !== 'ECONNREFUSED') throw firstError;
+    try { unlinkSync(socketPath(sid)); } catch { /* absent or in use */ }
+    spawnSession(sid, cols, rows);
+    let lastError = firstError;
+    for (let i = 0; i < 60; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      try { return await connectOnce(sid); } catch (error) { lastError = error; }
+    }
+    throw lastError;
+  }
+}
+
+/** Best-effort kill for the "new terminal" button; never starts a helper. */
+export function killTerminalSession(sid) {
+  if (!validTerminalSessionId(sid)) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    if (!existsSync(socketPath(sid))) { resolve(false); return; }
+    const socket = net.createConnection(socketPath(sid));
+    const timer = setTimeout(() => { socket.destroy(); resolve(false); }, 1000);
+    socket.once('connect', () => {
+      clearTimeout(timer);
+      try { socket.write(encodeTerminalFrame(TERMINAL_FRAME.KILL)); } catch { /* noop */ }
+      setTimeout(() => { socket.destroy(); resolve(true); }, 50);
+    });
+    socket.once('error', () => { clearTimeout(timer); socket.destroy(); resolve(false); });
+  });
+}
+
+/* ---- helper process ---------------------------------------------------- */
+
+function slavePts(scriptPid) {
+  let text = '';
+  try { text = readFileSync(`/proc/${scriptPid}/task/${scriptPid}/children`, 'utf8'); }
+  catch { return null; }
+  for (const pid of text.trim().split(/\s+/)) {
+    if (!pid) continue;
+    try {
+      const dest = readlinkSync(`/proc/${pid}/fd/0`);
+      if (/^\/dev\/pts\/\d+$/.test(dest)) return dest;
+    } catch { /* child exited */ }
+  }
+  return null;
+}
+
+function runWorker(sid, cols, rows) {
+  ensureSessionDir();
+  const sock = socketPath(sid);
+  // Do not unlink an existing path here: another worker may already own a
+  // live session. Stale paths are removed by the connector only after
+  // ECONNREFUSED; a bind loser exits without touching the winner's socket.
+
+  const env = {
+    ...process.env,
+    TERM: 'xterm-256color',
+    COLORTERM: 'truecolor',
+    COLUMNS: String(cols),
+    LINES: String(rows),
+    GIT_PAGER: 'cat',
+    LANG: process.env.LANG || 'C.UTF-8',
+    LC_ALL: process.env.LC_ALL || 'C.UTF-8',
+  };
+  const shell = process.env.SHELL || '/bin/bash';
+  const child = spawn('script', ['-qefc', `exec ${shell} -il`, '/dev/null'], {
+    cwd: REPO_ROOT,
+    env,
+    stdio: ['pipe', 'pipe', 'pipe'],
+  });
+
+  const clients = new Set();
+  let ring = Buffer.alloc(0);
+  let dead = false;
+  let ptyPath = null;
+  let resizeTimer = null;
+  let queuedResize = { cols, rows };
+  let idleTimer = null;
+
+  const resetIdle = () => {
+    if (idleTimer) clearTimeout(idleTimer);
+    // An attached view keeps the session alive even when htop is quiet.
+    if (clients.size > 0) return;
+    idleTimer = setTimeout(() => shutdown('idle'), IDLE_TTL_MS);
+  };
+
+  const broadcast = (type, payload) => {
+    const frame = encodeTerminalFrame(type, payload);
+    for (const socket of clients) {
+      if (socket.destroyed) { clients.delete(socket); continue; }
+      try { socket.write(frame); } catch { clients.delete(socket); }
+    }
+  };
+
+  const remember = (chunk) => {
+    ring = ring.length ? Buffer.concat([ring, chunk]) : Buffer.from(chunk);
+    if (ring.length > RING_LIMIT) ring = ring.subarray(ring.length - RING_LIMIT);
+  };
+
+  const appendOutput = (chunk) => {
+    if (dead || !chunk?.length) return;
+    const data = Buffer.from(chunk);
+    remember(data);
+    broadcast(TERMINAL_FRAME.OUTPUT, data);
+  };
+
+  const applyResize = () => {
+    resizeTimer = null;
+    if (dead || !queuedResize) return;
+    if (!ptyPath) ptyPath = slavePts(child.pid);
+    if (!ptyPath) {
+      resizeTimer = setTimeout(applyResize, 50);
+      return;
+    }
+    const next = queuedResize;
+    queuedResize = null;
+    const proc = spawn('stty', ['-F', ptyPath, 'rows', String(next.rows), 'cols', String(next.cols)], {
+      stdio: 'ignore',
+    });
+    proc.on('error', () => { ptyPath = null; });
+    proc.on('exit', (code) => {
+      if (code !== 0) ptyPath = null;
+      if (queuedResize && !dead) applyResize();
+    });
+  };
+
+  const resize = (nextCols, nextRows) => {
+    queuedResize = {
+      cols: Math.max(2, Math.min(300, Number(nextCols) || cols)),
+      rows: Math.max(2, Math.min(200, Number(nextRows) || rows)),
+    };
+    if (!resizeTimer && !dead) applyResize();
+  };
+
+  const shutdown = (reason) => {
+    if (dead) return;
+    dead = true;
+    if (idleTimer) clearTimeout(idleTimer);
+    if (resizeTimer) clearTimeout(resizeTimer);
+    broadcast(TERMINAL_FRAME.EXIT, JSON.stringify({ reason }));
+    try { child.stdin.end(); } catch { /* noop */ }
+    try { child.kill('SIGHUP'); } catch { /* noop */ }
+    setTimeout(() => { try { child.kill('SIGKILL'); } catch { /* noop */ } }, 1000).unref();
+    for (const socket of clients) socket.destroy();
+    server.close();
+    try { unlinkSync(sock); } catch { /* absent */ }
+    setTimeout(() => process.exit(0), 150).unref();
+  };
+
+  child.stdout.on('data', appendOutput);
+  child.stderr.on('data', appendOutput);
+  child.on('error', (error) => appendOutput(`\r\n[terminal error: ${String(error?.message || error)}]\r\n`));
+  child.on('close', (code, signal) => shutdown(`pty exit ${code ?? ''} ${signal || ''}`.trim()));
+
+  const server = net.createServer((socket) => {
+    clients.add(socket);
+    resetIdle();
+    socket.setKeepAlive(true, 60_000);
+    // The first ATTACH says whether this view needs the scrollback replay
+    // (a freshly created xterm) or already owns the screen (a reconnect).
+    const parse = createTerminalFrameParser((type, payload) => {
+      if (dead) return;
+      if (type === TERMINAL_FRAME.ATTACH) {
+        try {
+          const hello = JSON.parse(payload.toString('utf8') || '{}');
+          if (hello.replay && ring.length)
+            socket.write(encodeTerminalFrame(TERMINAL_FRAME.OUTPUT, ring));
+        } catch { /* no replay for a malformed hello */ }
+      } else if (type === TERMINAL_FRAME.INPUT) {
+        try { child.stdin.write(payload); } catch { /* noop */ }
+      } else if (type === TERMINAL_FRAME.RESIZE) {
+        try {
+          const next = JSON.parse(payload.toString('utf8'));
+          resize(next.cols, next.rows);
+        } catch { /* ignore malformed resize */ }
+      } else if (type === TERMINAL_FRAME.KILL) {
+        shutdown('killed');
+      }
+    });
+    socket.on('data', (chunk) => {
+      try { parse(chunk); } catch { socket.destroy(); }
+    });
+    socket.on('error', () => { clients.delete(socket); });
+    socket.on('close', () => { clients.delete(socket); resetIdle(); });
+  });
+
+  server.on('error', (error) => {
+    // Another helper won the bind race. Its socket belongs to the live
+    // session, so this loser must not unlink that path or leave a shell.
+    if (error?.code !== 'EADDRINUSE') {
+      try { unlinkSync(sock); } catch { /* noop */ }
+    }
+    try { child.kill('SIGHUP'); } catch { /* noop */ }
+    process.exit(0);
+  });
+  server.listen(sock, () => {
+    try { chmodSync(sock, 0o600); } catch { /* best effort */ }
+    resetIdle();
+    resize(cols, rows);
+  });
+}
+
+if (process.argv[2] === '--launch') {
+  const sid = process.argv[3];
+  const cols = Number(process.argv[4]);
+  const rows = Number(process.argv[5]);
+  const child = spawn(process.execPath, [WORKER_FILE, '--worker', sid, String(cols), String(rows)], {
+    cwd: REPO_ROOT,
+    detached: true,
+    stdio: 'ignore',
+  });
+  child.unref();
+  process.exit(0);
+}
+
+if (process.argv[2] === '--worker') {
+  runWorker(process.argv[3], Number(process.argv[4]), Number(process.argv[5]));
+}

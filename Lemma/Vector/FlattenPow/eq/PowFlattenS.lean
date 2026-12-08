@@ -21,6 +21,18 @@ private lemma main
   simp [GetFlatten_AddMul.eq.Get.fin]
   simp [GetPow.eq.PowGetS.fin]
 
+@[path]
+private lemma Fun
+  [HPow α β α]
+-- given
+  (a : Fin m → Fin n → α)
+  (b : Fin m → Fin n → β) :
+-- imply
+  (a ^ b).flatten = a.flatten ^ b.flatten := by
+-- proof
+  funext k
+  rfl
+
 
 -- created on 2026-08-23
--- updated on 2026-11-20
+-- updated on 2026-12-08

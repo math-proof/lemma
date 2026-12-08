@@ -188,6 +188,9 @@ const self = new Vue({
 		createTerminal(host) {
 			this.destroyTerminal();
 			this._closing = false;
+			this._sessionEnded = false;
+			this._replayTerminal = true;
+			if (!this._termSid) this._termSid = this.readTerminalSessionId();
 			this.termConnecting = true;
 
 			const term = new Terminal({
@@ -219,15 +222,28 @@ const self = new Vue({
 				this._trackTermInput(data);
 			});
 		},
-		/* One WebSocket == one PTY. The browser cannot send ping frames, so a
-		   proxy or NAT can drop a quiet socket; the server must ping. When the
-		   socket does die, leave htop's alternate screen and open a new shell. */
+		/* The PTY session survives socket drops and panel/page remounts. */
+		readTerminalSessionId() {
+			const key = 'lean.terminal.sid';
+			try {
+				const existing = sessionStorage.getItem(key);
+				if (/^[a-f0-9]{32}$/.test(existing || '')) return existing;
+			} catch { /* storage can be unavailable */ }
+			const bytes = new Uint8Array(16);
+			(window.crypto || window.msCrypto).getRandomValues(bytes);
+			const sid = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+			try { sessionStorage.setItem(key, sid); } catch { /* keep in memory */ }
+			return sid;
+		},
+		_clearStoredTerminalSession() {
+			try { sessionStorage.removeItem('lean.terminal.sid'); } catch { /* noop */ }
+		},
 		_connectPty(term) {
 			const dims = (this._fit && this._fit.proposeDimensions && this._fit.proposeDimensions()) || { cols: 80, rows: 24 };
 			const base = document.baseURI || window.location.href;
 			const url = new URL('api/terminal/ws', base);
 			url.protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-			url.search = `?cols=${dims.cols}&rows=${dims.rows}`;
+			url.search = `?sid=${encodeURIComponent(this._termSid)}&cols=${dims.cols}&rows=${dims.rows}`;
 			const ws = new WebSocket(url);
 			ws.binaryType = 'arraybuffer';
 			this._ws = ws;
@@ -236,12 +252,27 @@ const self = new Vue({
 			ws.onopen = () => {
 				this.termConnecting = false;
 				this._reconnects = 0;
+				this._ptyCols = 0;
+				this._ptyRows = 0;
+				try {
+					ws.send(JSON.stringify({ type: 'attach', replay: !!this._replayTerminal }));
+					this._replayTerminal = false;
+				} catch { /* onclose will retry */ }
 				this.fitTerminal();
 			};
 			ws.onmessage = (e) => {
 				const data = e.data;
-				if (typeof data === 'string') term.write(data);
-				else term.write(new Uint8Array(data));
+				if (typeof data === 'string') {
+					let control = null;
+					try { control = JSON.parse(data); } catch { /* plain text */ }
+					if (control?.type === 'exit') {
+						this._sessionEnded = true;
+						this._replayTerminal = false;
+						term.write(`\r\n[terminal session ended: ${control.reason || 'pty exited'}]\r\n`);
+						return;
+					}
+					term.write(data);
+				} else term.write(new Uint8Array(data));
 				this._schedulePromptScan();
 			};
 			ws.onerror = () => {
@@ -252,22 +283,29 @@ const self = new Vue({
 				// A close from destroyTerminal(), or from a socket we already replaced.
 				if (this._ws !== ws) return;
 				this._ws = null;
-				if (this._closing || this._xterm !== term) return;
+				if (this._closing || this._xterm !== term || this._sessionEnded) return;
 				const n = (this._reconnects || 0) + 1;
 				this._reconnects = n;
 				term.write('\x1b[?1049l\r\n[terminal channel closed');
-				if (n > 3) {
-					term.write(' — reload the page]\r\n');
-					return;
+				if (n > 8) {
+					term.write(' — retrying; the shell session is preserved]\r\n');
+				} else {
+					term.write(' — reconnecting]\r\n');
 				}
-				term.write(' — reconnecting]\r\n');
+				const delay = Math.min(5000, 400 * n);
 				this._reconnectT = setTimeout(() => {
 					this._reconnectT = null;
 					if (!this._closing && this.enabled && this._xterm === term && !this._ws) this._connectPty(term);
-				}, 600);
+				}, delay);
 			};
 		},
-		destroyTerminal() {
+		destroyTerminal(options = {}) {
+			// Panel close only detaches. Explicit new-terminal kills the old PTY.
+			if (options.killSession && this._termSid) {
+				axios.post('api/terminal/new', { sid: this._termSid }).catch(() => { /* best effort */ });
+				this._clearStoredTerminalSession();
+				this._termSid = null;
+			}
 			this._closing = true;
 			if (this._reconnectT) { clearTimeout(this._reconnectT); this._reconnectT = null; }
 			this._clearTermDots();
@@ -275,7 +313,7 @@ const self = new Vue({
 			this._hideFileLinkTooltip();
 			this._linkCache = null;
 			this._dirCache = null;
-			if (this._ws) { try { this._ws.close(); } catch { /* noop */ } this._ws = null; }
+			if (this._ws) { try { this._ws.close(1000, 'detach'); } catch { /* noop */ } this._ws = null; }
 			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
 			this._fit = null;
 			this.termConnecting = false;
@@ -286,11 +324,32 @@ const self = new Vue({
 			if (this._fit && this._xterm) {
 				try { this._fit.fit(); } catch { /* host not laid out yet */ }
 				this._renderTermDots();
+				this._sendPtySize();
 			}
+		},
+		/* Tell the PTY the grid xterm just fitted. htop redraws on that signal
+		   instead of painting the launch size over a resized viewport. */
+		_sendPtySize() {
+			const ws = this._ws;
+			if (!ws || ws.readyState !== 1 || !this._fit || !this._fit.proposeDimensions) return;
+			const dims = this._fit.proposeDimensions();
+			if (!dims || !dims.cols || !dims.rows) return;
+			const cols = Math.max(2, Math.min(300, dims.cols | 0));
+			const rows = Math.max(2, Math.min(200, dims.rows | 0));
+			if (this._ptyCols === cols && this._ptyRows === rows) return;
+			this._ptyCols = cols;
+			this._ptyRows = rows;
+			const buf = new Uint8Array(5);
+			buf[0] = 1;
+			buf[1] = (cols >> 8) & 0xff;
+			buf[2] = cols & 0xff;
+			buf[3] = (rows >> 8) & 0xff;
+			buf[4] = rows & 0xff;
+			try { ws.send(buf); } catch { /* socket gone */ }
 		},
 		/* "+" button → fresh shell; trash button → clear the screen. */
 		newTerminal() {
-			this.destroyTerminal();
+			this.destroyTerminal({ killSession: true });
 			this.$nextTick(() => this.ensureTerminal());
 		},
 		clearTerminal() {

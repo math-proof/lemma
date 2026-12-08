@@ -1,7 +1,8 @@
 module
-
 public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.TypeStar
+public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
+
 
 /-!
 # Nat-indexed `GetElem` on `Fin n → α`
@@ -17,10 +18,6 @@ not on bare function types, so there is no overlap.
 -/
 
 @[expose] public section
-
-/-- `f[i]` with `i : ℕ` on `f : Fin n → α` is `f ⟨i, i < n⟩`. -/
-instance instGetElemFinNat {n : ℕ} {α : Type*} : GetElem (Fin n → α) ℕ α (fun _ i => i < n) where
-  getElem f i h := f ⟨i, h⟩
 
 /-- The instance above is definitional, so `simp` can also reduce a Nat-indexed read. -/
 @[simp] theorem getElem_fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : ℕ) (h : i < n) :

@@ -935,8 +935,8 @@ def Expr.latexFormat : Expr → String
             else
               "{%s}_{%s:%s:%s}"
         | "softmax", [X, const (.natVal _)] =>
-          -- `Tensor.softmax X d` still takes the axis. `Matrix.softmax` does not:
-          -- it is `LeanProperty` and prints `softmax_1` below.
+          -- Only `Tensor.softmax X d` still takes the axis here. `Matrix.softmax` and
+          -- `Matrix.softmax₀` have separate names and are handled as `LeanProperty` below.
           "\\operatorname{softmax}_{%s}\\left({%s}\\right)"
         | "sum", [X, dim]
         | "prod", [X, dim] =>
@@ -1003,10 +1003,10 @@ def Expr.latexFormat : Expr → String
           | `Matrix.det =>
             "\\left|{%s}\\right|"
           | `Matrix.softmax =>
-            -- Row softmax. The old `axis = 1` argument is the definition now.
-            "\\operatorname{softmax}_{1}\\left({%s}\\right)"
+            -- Row softmax (the former `axis = 1`); keep the real declaration name.
+            "\\operatorname{softmax}\\left({%s}\\right)"
           | `Matrix.softmax₀ =>
-            -- Column softmax, the old `axis = 0` argument.
+            -- Column softmax (the former `axis = 0`).
             "\\operatorname{softmax}_{0}\\left({%s}\\right)"
           | `Nat.factorial =>
             "{%s}!"

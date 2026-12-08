@@ -33,6 +33,24 @@ private lemma main
     simp [Tensor.length]
     grind
 
+@[path]
+private lemma ndarray
+  {A : NDArray α s}
+  {B : NDArray α s'}
+-- given
+  (h : A ≃ B)
+  (i : Fin A.length) :
+-- imply
+  i < B.length := by
+-- proof
+  have h_s : s = s' := h.left
+  cases s with
+  | nil =>
+    exact i.elim0
+  | cons n t =>
+    subst s'
+    exact i.isLt
+
 
 -- created on 2025-07-24
--- updated on 2026-11-20
+-- updated on 2026-12-08

@@ -1,4 +1,4 @@
-import Theorem.List.Ne_Nil.is.GtLength_0
+import Lemma.List.Ne_Nil.is.GtLength_0
 import Notation.Data.Tensor.Permute
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop

@@ -1,12 +1,17 @@
-import Lemma.Nat.Le_Sub_1.of.Lt
-import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
-import Lemma.List.DropAppend.eq.Drop.of.LeLength
-import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
-import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
-import Lemma.Nat.EqAdd_Sub.of.Gt
+module
+public import Lemma.Nat.Le_Sub_1.of.Lt
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Ge.GeLength
+public import Lemma.List.DropAppend.eq.Drop.of.LeLength
+public import Lemma.List.DropCons.eq.Drop_Sub_1.of.Gt_0
+public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
+public import Lemma.Nat.EqAdd_Sub.of.Gt
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=List.DropInsertIdx.eq.Drop.of.Lt)
+-/
 @[path]
 private lemma main
 -- given
@@ -43,3 +48,4 @@ private lemma main
 
 
 -- created on 2025-10-03
+-- updated on 2026-12-08

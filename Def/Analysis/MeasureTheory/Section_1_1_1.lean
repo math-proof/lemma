@@ -5,7 +5,7 @@ public import Inductive.Analysis.MeasureTheory.Section_1_1_1
 open BoundedInterval
 
 
-public section
+@[expose] public section
 
 /-- Coerces a {name}`BoundedInterval` to its underlying set of real numbers. -/
 @[coe]

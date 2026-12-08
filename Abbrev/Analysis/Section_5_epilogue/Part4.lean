@@ -30,6 +30,10 @@ Users of the companion who have completed the exercises in this section are welc
 -/
 namespace Chapter5
 
+-- Convertion between the notions of Cauchy sequences
+theorem Sequence.IsCauchy.to_IsCauSeq {a: ℕ → ℚ} (ha: IsCauchy a) : IsCauSeq _root_.abs a := by
+  sorry
+
 -- Convertion of an `IsCauchy` to a `CauSeq`
 abbrev Sequence.IsCauchy.CauSeq {a: ℕ → ℚ} : (ha: IsCauchy a) → CauSeq ℚ _root_.abs :=
   (⟨a, ·.to_IsCauSeq⟩)

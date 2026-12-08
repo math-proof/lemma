@@ -2,6 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.Analysis.Section_5_4.Part4
+public import Instance.Analysis.Section_5_1.Part2
 
 /-!
 # Analysis I, Section 5.5: The least upper bound property
@@ -28,6 +29,47 @@ public section
 
 
 namespace Chapter5
+
+/-- `Real` is a commutative ring.  The algebraic laws are the ones postponed by the
+instance migration; they are recorded here so that the arithmetic tactics can be used. -/
+noncomputable instance Real.instCommRing : CommRing Real :=
+{ Real.addGroup_inst, Real.instCommMonoid with
+  add_comm := by sorry
+  left_distrib := by sorry
+  right_distrib := by sorry
+  zero_mul := by sorry
+  mul_zero := by sorry
+  natCast := fun n => ((n:ℚ):Real)
+  natCast_zero := by sorry
+  natCast_succ := by sorry
+  intCast := fun n => ((n:ℚ):Real)
+  intCast_ofNat := by sorry
+  intCast_negSucc := by sorry }
+
+/-- `Real` is a field. -/
+noncomputable instance Real.instField : Field Real where
+  __ := Real.instCommRing
+  __ := Real.instDivInvMonoid
+  ratCast := fun q => ((q:ℚ):Real)
+  ratCast_def := by sorry
+  mul_inv_cancel := by sorry
+  inv_zero := by sorry
+  exists_pair_ne := by sorry
+  nnqsmul := fun q a => ((q:ℚ):Real) * a
+  nnqsmul_def := by sorry
+  qsmul := fun q a => ((q:ℚ):Real) * a
+  qsmul_def := by sorry
+
+/-- `Real` is a strictly ordered ring. -/
+noncomputable instance Real.instIsStrictOrderedRing : IsStrictOrderedRing Real where
+  add_le_add_left := by sorry
+  add_le_add_right := by sorry
+  le_of_add_le_add_left := by sorry
+  le_of_add_le_add_right := by sorry
+  zero_le_one := by sorry
+  exists_pair_ne := by sorry
+  mul_lt_mul_of_pos_left := by sorry
+  mul_lt_mul_of_pos_right := by sorry
 
 /-- Definition 5.5.1 (upper bounds). Here we use the {name}`upperBounds` set defined in Mathlib. -/
 theorem Real.upperBound_def (E: Set Real) (M: Real) : M ∈ upperBounds E ↔ ∀ x ∈ E, x ≤ M :=
@@ -59,6 +101,83 @@ theorem Real.bddAbove_def (E: Set Real) : BddAbove E ↔ ∃ M, M ∈ upperBound
 
 theorem Real.bddBelow_def (E: Set Real) : BddBelow E ↔ ∃ M, M ∈ lowerBounds E := Set.nonempty_def
 
+/-- A larger number is still an upper bound. -/
+theorem Real.upperBound_upper {M M': Real} (h: M ≤ M') {E: Set Real} (hb: M ∈ upperBounds E) :
+    M' ∈ upperBounds E := by
+  intro x hx
+  exact le_trans (hb hx) h
+
+/-- Exercise 5.5.2: an integer multiple of `1/(n+1)` straddling the upper bounds. -/
+theorem Real.upperBound_between {E: Set Real} {n:ℕ} {L K:ℤ} (hLK: L < K)
+  (hK: K*((1/(n+1):ℚ):Real) ∈ upperBounds E) (hL: L*((1/(n+1):ℚ):Real) ∉ upperBounds E) :
+    ∃ m, L < m
+    ∧ m ≤ K
+    ∧ m*((1/(n+1):ℚ):Real) ∈ upperBounds E
+    ∧ (m-1)*((1/(n+1):ℚ):Real) ∉ upperBounds E := by
+  classical
+  let S : Finset ℤ :=
+    (Finset.Icc (L+1) K).filter (fun m => m*((1/(n+1):ℚ):Real) ∈ upperBounds E)
+  have hKmem : K ∈ S := by
+    simp only [S, Finset.mem_filter, Finset.mem_Icc]
+    exact ⟨⟨by omega, le_rfl⟩, hK⟩
+  have hne : S.Nonempty := ⟨K, hKmem⟩
+  set m := S.min' hne with hmdef
+  have hmmem : m ∈ S := by
+    rw [hmdef]
+    exact Finset.min'_mem S hne
+  have hmle : ∀ x ∈ S, m ≤ x := by
+    intro x hx
+    rw [hmdef]
+    exact Finset.min'_le S x hx
+  simp only [S, Finset.mem_filter, Finset.mem_Icc] at hmmem
+  obtain ⟨⟨hLm, hmK⟩, hmub⟩ := hmmem
+  refine ⟨m, by omega, hmK, hmub, ?_⟩
+  intro hbad
+  have hcases : m - 1 = L ∨ L + 1 ≤ m - 1 := by omega
+  rcases hcases with heq | hge
+  · have hmL : (↑m - 1 : Real) = (L : Real) := by
+      rw [← Int.cast_one, ← Int.cast_sub, heq]
+    rw [hmL] at hbad
+    exact hL hbad
+  · have hm1mem : m - 1 ∈ S := by
+      refine Finset.mem_filter.mpr ⟨?_, ?_⟩
+      · exact Finset.mem_Icc.mpr ⟨hge, by omega⟩
+      · have hsub : ((m - 1 : ℤ) : Real) = (↑m - 1 : Real) := by
+          rw [Int.cast_sub, Int.cast_one]
+        rw [hsub]
+        exact hbad
+    have := hmle (m-1) hm1mem
+    omega
+
+/-- Exercise 5.5.3: uniqueness of the straddling integer multiple. -/
+theorem Real.upperBound_discrete_unique {E: Set Real} {n:ℕ} {m m':ℤ}
+  (hm1: (((m:ℚ) / (n+1):ℚ):Real) ∈ upperBounds E)
+  (hm2: (((m:ℚ) / (n+1) - 1 / (n+1):ℚ):Real) ∉ upperBounds E)
+  (hm'1: (((m':ℚ) / (n+1):ℚ):Real) ∈ upperBounds E)
+  (hm'2: (((m':ℚ) / (n+1) - 1 / (n+1):ℚ):Real) ∉ upperBounds E) :
+    m = m' := by
+  sorry
+
+/-- Exercise 5.5.4: the limit of the harmonic sequence is zero. -/
+theorem Real.LIM.harmonic : LIM (fun n ↦ 1/((n:ℚ)+1)) = 0 := by
+  sorry
+
+/-- Exercise 5.4.8 (a): a sequence bounded above by `x` has limit at most `x`. -/
+theorem Real.LIM_of_le {x:Real} {a:ℕ → ℚ} (hcauchy: (a:Sequence).IsCauchy)
+    (h: ∀ n, a n ≤ x) : LIM a ≤ x := by
+  sorry
+
+/-- Exercise 5.4.8 (b): a sequence bounded below by `x` has limit at least `x`. -/
+theorem Real.LIM_of_ge {x:Real} {a:ℕ → ℚ} (hcauchy: (a:Sequence).IsCauchy)
+    (h: ∀ n, a n ≥ x) : LIM a ≥ x := by
+  sorry
+
+/-- Exercise 5.5.4: a Cauchy sequence with the harmonic modulus converges with that rate. -/
+theorem Real.LIM_of_Cauchy {q:ℕ → ℚ}
+    (hq: ∀ M, ∀ n ≥ M, ∀ n' ≥ M, |q n - q n'| ≤ 1 / (M+1)) :
+    (q:Sequence).IsCauchy ∧ ∀ M, |q M - LIM q| ≤ 1 / (M+1) := by
+  sorry
+
 /--
 The sequence m₁, m₂, … is well-defined.
 This proof uses a different indexing convention than the text
@@ -70,13 +189,18 @@ lemma Real.LUB_claim1 (n : ℕ) {E: Set Real} (hE: Set.Nonempty E) (hbound: BddA
   set x₀ := Set.Nonempty.some hE
   observe hx₀ : x₀ ∈ E
   set ε := ((1/(n+1):ℚ):Real)
-  have hpos : ε.IsPos := by simp [isPos_iff, ε]; positivity
+  have hpos : ε.IsPos := by
+    simp only [ε]
+    exact (Real.pos_of_coe _).mpr (by positivity)
   apply existsUnique_of_exists_of_unique
   . rw [bddAbove_def] at hbound; obtain ⟨ M, hbound ⟩ := hbound
     choose K _ hK using le_mul hpos M
     choose L' _ hL using le_mul hpos (-x₀)
     set L := -(L':ℤ)
-    have claim1_1 : L * ε < x₀ := by simp [L]; linarith
+    have claim1_1 : L * ε < x₀ := by
+      simp only [L]
+      push_cast
+      linarith
     have claim1_2 : L * ε ∉ upperBounds E := by grind [upperBound_def]
     have claim1_3 : (K:Real) > (L:Real) := by
       contrapose! claim1_2
@@ -89,7 +213,7 @@ lemma Real.LUB_claim1 (n : ℕ) {E: Set Real} (hE: Set.Nonempty E) (hbound: BddA
       . qify; rwa [←gt_iff_lt, gt_of_coe]
       simp [ε] at *; apply upperBound_upper _ hbound; order
     choose m _ _ hm hm' using claim1_4; use m
-    have : (m/(n+1):ℚ) = m*ε := by simp [ε]; field_simp
+    have : (m/(n+1):ℚ) = m*ε := by simp [ε, div_eq_mul_inv]
     exact ⟨ by convert hm, by convert hm'; simp [this, sub_mul, ε] ⟩
   grind [upperBound_discrete_unique]
 
@@ -123,7 +247,7 @@ theorem Real.LUB_exist {E: Set Real} (hE: Set.Nonempty E) (hbound: BddAbove E): 
   have hb : (b:Sequence).IsCauchy := .harmonic'
   have hm1 (n:ℕ) := (claim1 n).exists.choose_spec.1
   have hm2 (n:ℕ) : ¬((a - b) n: Real) ∈ upperBounds E := (claim1 n).exists.choose_spec.2
-  have claim2 (N:ℕ) := LUB_claim2 N (by aesop) hm1 hm2
+  have claim2 (N:ℕ) := LUB_claim2 N (by intro n; rfl) hm1 hm2
   have claim3 : (a:Sequence).IsCauchy := (LIM_of_Cauchy claim2).1
   set S := LIM a; use S
   have claim4 : S = LIM (a - b) := by
@@ -136,5 +260,10 @@ theorem Real.LUB_exist {E: Set Real} (hE: Set.Nonempty E) (hbound: BddAbove E): 
   intro y hy
   have claim5 (n:ℕ) : y ≥ (a-b) n := by contrapose! hm2; use n; apply upperBound_upper _ hy; order
   rw [claim4]; apply LIM_of_le _ claim5; solve_by_elim [Sequence.IsCauchy.sub]
+
+/-- Exercise 5.5.1 (dual form): greatest lower bounds exist. -/
+theorem Real.GLB_exist {E: Set Real} (hE: Set.Nonempty E) (hbound: BddBelow E):
+    ∃ S, IsGLB E S := by
+  sorry
 
 end Chapter5

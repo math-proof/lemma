@@ -26,6 +26,8 @@ set_option maxHeartbeats 0
 namespace Garrett
 
 variable {k : Type*} [Field k]
+variable {X Y U : Type*} [AddCommGroup X] [Module k X]
+  [AddCommGroup Y] [Module k Y] [AddCommGroup U] [Module k U]
 
 
 /-- The orthogonal direct sum of two bilinear forms `B₁` on `V₁` and `B₂` on `V₂`,

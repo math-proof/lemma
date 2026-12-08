@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Policy.BoundaryPowerGeometry
-public import Theorem.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
+public import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
 
 public section
 
@@ -243,16 +243,16 @@ public lemma boundaryPowerGeometry
   have hLeftValid := validPowerloopInput_ofNat (s := s) (n := n)
     (by omega : 0 < a + b) hc
     (by omega : s + (a + b) + c ≤ n) hnmax
-  have hABResult := powerloopResult
+  have hABResult := List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
     (BitVec.ofNat 64 s) (BitVec.ofNat 64 a) (BitVec.ofNat 64 b)
     (BitVec.ofNat 64 n) hABValid
-  have hBCResult := powerloopResult
+  have hBCResult := List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
     (BitVec.ofNat 64 (s + a)) (BitVec.ofNat 64 b) (BitVec.ofNat 64 c)
     (BitVec.ofNat 64 n) hBCValid
-  have hRightResult := powerloopResult
+  have hRightResult := List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
     (BitVec.ofNat 64 s) (BitVec.ofNat 64 a) (BitVec.ofNat 64 (b + c))
     (BitVec.ofNat 64 n) hRightValid
-  have hLeftResult := powerloopResult
+  have hLeftResult := List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
     (BitVec.ofNat 64 s) (BitVec.ofNat 64 (a + b)) (BitVec.ofNat 64 c)
     (BitVec.ofNat 64 n) hLeftValid
   simp only [ofNat64_toNat_of_le_pyListMax hs,

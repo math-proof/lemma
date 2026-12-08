@@ -5,7 +5,7 @@ public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.Ro
 public import Lemma.Fin.RothDegreeBound_RothMvOfCoeff.of.RothCoeff
 public import Lemma.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
 public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
-public import Theorem.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
+public import Lemma.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
 
 public section
 
@@ -65,7 +65,7 @@ public theorem Fin.Sub.le.RothMvWeightAndLe_RothMvWeight_RothRidoutComplement.of
   ·
     linarith
   ·
-    rw [RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex r k hr hkbound]
+    rw [RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex hr hkbound]
     linarith
 
 

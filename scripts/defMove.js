@@ -37,7 +37,7 @@ function topChildren(ast) {
   return ast?.args || [];
 }
 
-function moveContext(children, defIndex) {
+export function moveContext(children, defIndex) {
   const scopes = [{ opens: [] }];
   for (const node of children.slice(0, defIndex)) {
     switch (cls(node)) {
@@ -82,14 +82,14 @@ function namespaceBlocks(ast) {
 }
 
 /** `end` line of the last top-level namespace block whose full path matches. */
-function namespaceEndLine(source, namespace) {
+export function namespaceEndLine(source, namespace) {
   return namespaceBlocks(compileForDefPath(source))
     .filter(block => block.fullPath === namespace)
     .at(-1)?.endLine ?? null;
 }
 
 /** Insert `body` at the end of the namespace block that closes on `endLine`. */
-function insertIntoNamespaceBody(source, endLine, body) {
+export function insertIntoNamespaceBody(source, endLine, body) {
   const lines = source.split("\n");
   let at = endLine - 1;
   while (at > 0 && lines[at - 1].trim() === "") at -= 1;
@@ -418,7 +418,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
 
 /** 1-indexed line of the docstring sitting directly above a top-level def.
  *  Blank lines left by stripped `@[...]` attributes are skipped. Null when none. */
-function precedingDocLine(children, defIndex) {
+export function precedingDocLine(children, defIndex) {
   let j = defIndex - 1;
   while (j >= 0 && isCaret(children[j])) j--;
   if (j >= 0 && cls(children[j]) === "LeanDocString") return children[j].line;
@@ -428,7 +428,7 @@ function precedingDocLine(children, defIndex) {
 /** 1-indexed line of the next non-blank top-level sibling, or null at EOF.
  *  Detached equation arms can appear as separate parser nodes (for example
  *  around tactic quotations); they belong to the preceding declaration. */
-function nextSiblingLine(children, defIndex, lines) {
+export function nextSiblingLine(children, defIndex, lines) {
   for (let i = defIndex + 1; i < children.length; i++) {
     const node = children[i];
     if (isCaret(node)) continue;
@@ -464,7 +464,7 @@ export function extractDefBlock(source, defLine, docLine, nextLine) {
 }
 
 /** Collapse a run of 2+ blank lines at a 0-indexed seam down to a single one. */
-function collapseBlankRun(lines, seam) {
+export function collapseBlankRun(lines, seam) {
   let i = seam;
   while (i > 0 && lines[i - 1] === "") i--;
   let j = seam;
@@ -481,7 +481,7 @@ const PUBLIC_SECTION = /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?sect
  *  one contiguous preamble, then exactly two blank lines before the body.
  *  Generated targets and rewritten sources run through this so a move never
  *  leaves a file that needs a manual lint fix. Non-module sources are unchanged. */
-function normalizeModuleHeader(source) {
+export function normalizeModuleHeader(source) {
   const lines = source.split("\n");
   if (!/^module\b/.test(lines[0] ?? "")) return source;
   const preamble = [lines[0]];
@@ -627,7 +627,7 @@ export function callersNeedingDirectImport(sourceModule, declName, targetModule,
 }
 
 /** Insert `(public) import <module>` into the leading import block if absent. */
-function ensureImport(source, moduleName, publicly = false) {
+export function ensureImport(source, moduleName, publicly = false) {
   const lines = source.split("\n");
   const imports = importEntries(source);
   const existing = imports.find(entry => entry.module === moduleName && !entry.prefix.includes("meta"));

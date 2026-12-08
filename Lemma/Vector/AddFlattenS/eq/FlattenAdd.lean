@@ -2,7 +2,7 @@ import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Vector.GetVal.eq.Get.of.Lt
 import Lemma.Vector.GetAdd.eq.AddGetS.of.GtLength
-open Vector Nat
+open Fin Nat Vector
 
 
 @[path]
@@ -24,6 +24,17 @@ private lemma main
   repeat rw [GetFlatten_AddMul.eq.Get]
   simp [GetAdd.eq.AddGetS.of.GtLength]
 
+@[path]
+private lemma Fun
+  [Add α]
+-- given
+  (a b : Fin m → Fin n → α) :
+-- imply
+  a.flatten + b.flatten = (a + b).flatten := by
+-- proof
+  funext k
+  rfl
+
 
 -- created on 2025-07-20
--- updated on 2026-11-20
+-- updated on 2026-12-08

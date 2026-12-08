@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.LeNatDegreeRothLastSlice.of.RothMvIndex
-public import Theorem.Fin.RothPolyL1.le.MulAdd_1RothMvL1.of.RothMvIndex
+public import Lemma.Fin.RothPolyL1.le.MulAdd_1RothMvL1.of.RothMvIndex
 public import Theorem.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary
 open Fin

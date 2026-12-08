@@ -1,7 +1,7 @@
 import Lemma.Fin.Eq_Fin.of.EqVal
 import Lemma.Vector.GetIndices.eq.AddMul
 import Lemma.Vector.EqGetRange
-import Theorem.Nat.AddMul.lt.Mul
+import Lemma.Nat.AddMul.lt.Mul
 import Lemma.Nat.Ne_0
 import Lemma.Rat.Div.le.Zero.of.Le_0
 import Lemma.Vector.SEq.of.All_EqGetS.Eq

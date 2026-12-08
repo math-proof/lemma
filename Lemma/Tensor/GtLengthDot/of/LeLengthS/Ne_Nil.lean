@@ -35,5 +35,27 @@ private lemma main
       simp [matmul_shape, broadcast_shape]
       grind
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (h_s : s ≠ [])
+  (h_len : s'.length ≤ s.length)
+  (X : NDArray α (n :: s))
+  (Y : NDArray α (n' :: s'))
+  (i : Fin n) :
+-- imply
+  i < (X ⬝ᵥ Y).length := by
+-- proof
+  let Xt : Tensor α (n :: s) := ⟨List.Vector.ofFn X.data⟩
+  let Yt : Tensor α (n' :: s') := ⟨List.Vector.ofFn Y.data⟩
+  have h := main h_s h_len Xt Yt i
+  change i < (NDArray.einsum X Y).length
+  change i < (Tensor.einsum Xt Yt).length at h
+  have hlen (t : List ℕ) (A : Tensor α t) (B : NDArray α t) : A.length = B.length := by
+    cases t <;> rfl
+  rwa [hlen _ (Xt.einsum Yt) (X.einsum Y)] at h
+
 
 -- created on 2026-01-04
+-- updated on 2026-12-08

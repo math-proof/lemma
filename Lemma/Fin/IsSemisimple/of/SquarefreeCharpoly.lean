@@ -1,11 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraNotes.code.Diagonalization
-open Matrix Diagonalization
-open Module Polynomial
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+open Matrix Module Polynomial
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.IsSemisimple.of.SquarefreeCharpoly)
+
 [isSemisimple_of_squarefree_charpoly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Diagonalization.lean)
 -/
 @[path]
@@ -22,31 +24,27 @@ private lemma main
 -- proof
   End.isSemisimple_of_squarefree_aeval_eq_zero hsq f.aeval_self_charpoly
 
-
-
 /--
 [isSemisimple_of_charpoly_eq_prod_distinct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraNotes/code/Diagonalization.lean)
 -/
-private lemma isSemisimple_of_charpoly_eq_prod_distinct
+private lemma semisimple_of_charpoly_eq_prod_distinct
   [Field K]
   [AddCommGroup V]
   [Module K V]
   [FiniteDimensional K V]
-  {f : End K V}
   [Fintype ι]
+  {f : End K V}
   {μ : ι → K}
 -- given
-  (hμ : Function.Injective μ)
+  (hμ : μ.Injective)
   (hprod : f.charpoly = ∏ i, (X - C (μ i))) :
 -- imply
   f.IsSemisimple := by
 -- proof
-  apply isSemisimple_of_squarefree_charpoly
+  apply main
   rw [hprod]
   exact (separable_prod_X_sub_C_iff.mpr hμ).squarefree
-open Matrix
-
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-08

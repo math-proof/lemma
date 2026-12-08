@@ -1,5 +1,6 @@
 module
 public import Mathlib
+public import Instance.Analysis.Section_5_1
 public import Theorem.Analysis.Section_5_1.Part9
 public import Theorem.Analysis.Section_5_3.Part12
 public import Theorem.Analysis.Section_5_epilogue.Part5

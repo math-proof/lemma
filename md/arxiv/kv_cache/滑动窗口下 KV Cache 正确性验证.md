@@ -1,6 +1,6 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-递推式：[KV-cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)
+递推式：[KV-cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)
 
 # 摘要
 
@@ -32,7 +32,7 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的形状索引实张量类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
 
-公开交互陈述见 lemma.cn 的 [Lean 4](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)；源码文件为 `All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
+公开交互陈述见 lemma.cn 的 [Lean 4](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)；源码文件为 `All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1.lean`（[GitHub](https://github.com/math-proof/lemma)）。
 
 # 2 相关工作
 
@@ -141,7 +141,7 @@ V[(i+1-\ell):(i+1)].
 
 # 4 主结果
 
-**定理 4.1**（KV cache 增量，[`lemma_kv_cache_lean`](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
+**定理 4.1**（KV cache 增量，[`lemma_kv_cache_lean`](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
 
 \[
 Z(n)\;\approx\;
@@ -236,7 +236,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 # 6 形式化工件
 
-已完成陈述的交互可视化：[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)。Lean 页展示 `@[path] private lemma main`，含 `[NeZero (l : ℕ)]`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
+已完成陈述的交互可视化：[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
 
 源码：[GitHub](https://github.com/math-proof/lemma)（Lean 4 在 `main`）。
 
@@ -244,7 +244,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 **图 3** 定理 4.1 的 Lean 证明主要导入引理（同文件 private 辅助引理未列出）。
 
-- **[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice)** — `Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTSGet_Slice__Sqrt_VstackGetS.of.All_XEq_MulSoftmaxAddDivMul_T_Sqrt_MulSubBandPartGet__Sub_10__Get_Slice`
+- **[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)** — `Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1`
   - **[gpt](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T)** — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T`
     - [Stack_DotSoftmax](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax) — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
       - [Stack_BoolIn_Icc](?lemma=Matrix.BandPart.eq.Stack_BoolIn_Icc) — `Matrix.BandPart.eq.Stack_BoolIn_Icc`

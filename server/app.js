@@ -67,7 +67,8 @@ import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
 const WebSocketServer = wsPkg.WebSocketServer || wsPkg.Server;
-import { attachTerminalPty } from './terminalPty.js';
+import { attachTerminalPty } from './terminalSocket.js';
+import { killTerminalSession } from './terminalSession.js';
 import { findLeanDefinition } from './lean/definitionLookup.js';
 
 // Local development enables the shell; deployment sets LEAN_TERMINAL=disabled.
@@ -328,6 +329,16 @@ app.post('/:userSegment/api/settings', ensureProjectUser, async (req, res) => {
 app.get('/:userSegment/api/terminal/info.json', ensureProjectUser, (_req, res) => {
   if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, error: 'Terminal is disabled.' }); return; }
   res.json({ ...getTerminalInfo(), enabled: true });
+});
+app.post('/:userSegment/api/terminal/new', ensureProjectUser, async (req, res) => {
+  if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true }); return; }
+  const sid = String(req.body?.sid || '');
+  try {
+    await killTerminalSession(sid);
+    res.json({ ok: true });
+  } catch (e) {
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
 });
 app.post('/:userSegment/api/terminal/exec', ensureProjectUser, async (req, res) => {
   if (!TERMINAL_ENABLED) { res.status(403).json({ ok: false, terminalDisabled: true, error: 'Terminal is disabled.' }); return; }

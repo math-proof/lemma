@@ -1,9 +1,16 @@
-import Def.Data.Tensor.Defs.Part4
-import Def.Data.Tensor.Item
-import Lemma.Tensor.Eq.is.EqDataS
+module
+public import Def.Data.Tensor.Item
+public import Lemma.Tensor.Eq.is.EqDataS
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Eq.is.Item)
+- [comm](?lemma=Tensor.Item.is.Eq)
+- [mp](?lemma=Tensor.Item.of.Eq)
+- [mpr](?lemma=Tensor.Eq.of.Item)
+-/
 @[path, comm, mp, mpr]
 private lemma main
 -- given
@@ -12,9 +19,11 @@ private lemma main
   A = B ↔ A.item = B.item := by
 -- proof
   constructor
-  · intro h
+  ·
+    intro h
     rw [h]
-  · intro h
+  ·
+    intro h
     apply Eq.of.EqDataS
     ext i
     have : i = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp i.isLt)
@@ -23,3 +32,4 @@ private lemma main
 
 
 -- created on 2026-09-07
+-- updated on 2026-12-08

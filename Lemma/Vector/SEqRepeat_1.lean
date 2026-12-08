@@ -40,7 +40,7 @@ private lemma Fun
 -- given
   (x : Fin m → α) :
 -- imply
-  Function.repeat x 1 ≃ x := by
+  (Function.repeat x 1).SEq x := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
   intro i

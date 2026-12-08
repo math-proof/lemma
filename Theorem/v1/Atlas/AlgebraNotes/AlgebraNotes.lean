@@ -25,7 +25,7 @@ public import Theorem.Matrix.inner.eq.inner_Adjoint
 public import Theorem.Representation.FinrankHomG.eq.Nonempty_Equiv
 public import Theorem.Ideal.IsMaximal.is.Any_Eq_VanishingIdeal
 public import Lemma.Submodule.All_EqTmul0AndEqTmul0.All_EqTmulSMulAndEqTmulSMulAndAll_EqSpanTop
-public import Theorem.Fin.IsSemisimple.of.SquarefreeCharpoly
+public import Lemma.Fin.IsSemisimple.of.SquarefreeCharpoly
 public import Theorem.Matrix.MulMul_ConstVAdd.eq.ConstVAdd
 public import Theorem.Nat.Associated.is.Any_Eq_Mul
 public import Theorem.Matrix.FiniteDimensionalAndFinrank.eq.MulFinrankS

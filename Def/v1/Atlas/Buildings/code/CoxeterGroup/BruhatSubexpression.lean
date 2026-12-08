@@ -43,9 +43,9 @@ def ReducedSublistProperty
   ∀ (ω : List B), ∃ τ : List B,
     τ.Sublist ω ∧ cs.IsReduced τ ∧ cs.wordProd τ = cs.wordProd ω
 
-end SEC
-
 /-- The strict Bruhat order: $v < w$ iff $v \le w$ and $v \ne w$. -/
 def BruhatLT (v w : W) : Prop := BruhatLE cs v w ∧ v ≠ w
+
+end SEC
 
 end CoxeterBruhat

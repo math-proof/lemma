@@ -1,4 +1,4 @@
-import Theorem.Nat.AddMul.lt.Mul
+import Lemma.Nat.AddMul.lt.Mul
 import Lemma.Vector.GetIndices.eq.AddMul
 open List Nat Vector
 

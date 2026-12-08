@@ -8,10 +8,12 @@
 // that history (localStorage, plus the optional window.__leanFindHistory
 // bridge that persists it in the app settings).
 
-import { runScopeHandlers } from "@codemirror/view";
+import { runScopeHandlers, EditorView, Decoration, ViewPlugin } from "@codemirror/view";
+import { EditorSelection, RangeSetBuilder } from "@codemirror/state";
 import {
   SearchQuery, getSearchQuery, setSearchQuery,
-  findNext, findPrevious, replaceNext, replaceAll, closeSearchPanel,
+  replaceNext, replaceAll, closeSearchPanel,
+  searchPanelOpen,
 } from "@codemirror/search";
 
 const FIND_HISTORY_KEY = "lean.vscode.findHistory";
@@ -45,6 +47,223 @@ function rememberFindQuery(q) {
   writeLocalFindHistory([q, ...findHistoryList().filter((x) => x !== q)].slice(0, FIND_HISTORY_MAX));
   try { window.__leanFindHistory?.add?.(q); } catch { /* ignore */ }
 }
+
+/** Every CodeMirror on the page. Find treats them as one document, in DOM order. */
+const searchViews = new Set();
+const searchViewListeners = new Set();
+
+export function registerSearchView(view) {
+  searchViews.add(view);
+  for (const other of searchViews) {
+    if (other === view) continue;
+    let q;
+    try { q = getSearchQuery(other.state); } catch { continue; }
+    if (!q || !q.search) continue;
+    view.dispatch({ effects: setSearchQuery.of(q) });
+    break;
+  }
+  for (const fn of searchViewListeners) fn();
+}
+
+export function unregisterSearchView(view) {
+  searchViews.delete(view);
+  for (const fn of searchViewListeners) fn();
+}
+
+function viewsInOrder() {
+  return [...searchViews].filter((v) => v.dom.isConnected).sort((a, b) => {
+    if (a === b) return 0;
+    const pos = a.dom.compareDocumentPosition(b.dom);
+    if (pos & Node.DOCUMENT_POSITION_FOLLOWING) return -1;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) return 1;
+    return 0;
+  });
+}
+
+function matchesIn(view, query) {
+  if (!query || !query.search || !query.valid) return [];
+  const out = [];
+  try {
+    const cur = query.getCursor(view.state);
+    let n = cur.next();
+    while (!n.done) {
+      out.push(n.value);
+      if (out.length >= 2000) break;
+      n = cur.next();
+    }
+  } catch { /* invalid regexp */ }
+  return out;
+}
+
+function leaveMatch(fromView, toView) {
+  if (!fromView || fromView === toView) return;
+  const cur = fromView.state.selection.main;
+  if (cur.from === cur.to) return;
+  fromView.dispatch({
+    selection: EditorSelection.cursor(cur.head),
+    userEvent: "select.search",
+  });
+}
+
+function selectMatch(view, match) {
+  const sel = EditorSelection.single(match.from, match.to);
+  view.dispatch({
+    selection: sel,
+    effects: EditorView.scrollIntoView(sel.main, { y: "center" }),
+    userEvent: "select.search",
+  });
+  view.dom.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+
+export function broadcastSearchQuery(source, query) {
+  for (const v of viewsInOrder()) {
+    if (v === source) continue;
+    let cur;
+    try { cur = getSearchQuery(v.state); } catch { continue; }
+    if (cur && cur.eq(query)) continue;
+    v.dispatch({ effects: setSearchQuery.of(query) });
+  }
+}
+
+function activeMatchView(view, query, views) {
+  for (const v of views) {
+    const sel = v.state.selection.main;
+    if (sel.from === sel.to) continue;
+    if (matchesIn(v, query).some((m) => m.from === sel.from && m.to === sel.to))
+      return v;
+  }
+  return view;
+}
+
+/** Next match after the caret, walking editors in document order and wrapping. */
+export function pageFindNext(view, query) {
+  const views = viewsInOrder();
+  if (!views.length || !query || !query.search || !query.valid) return false;
+  const active = activeMatchView(view, query, views);
+  let idx = views.indexOf(active);
+  if (idx < 0) idx = 0;
+  const from = active.state.selection.main.to;
+  const here = matchesIn(views[idx], query).find((m) => m.from >= from);
+  if (here) {
+    if (active !== views[idx]) leaveMatch(active, views[idx]);
+    selectMatch(views[idx], here);
+    return true;
+  }
+  for (let step = 1; step <= views.length; step++) {
+    const v = views[(idx + step) % views.length];
+    const ms = matchesIn(v, query);
+    if (!ms.length) continue;
+    leaveMatch(active, v);
+    selectMatch(v, ms[0]);
+    return true;
+  }
+  return false;
+}
+
+export function pageFindPrevious(view, query) {
+  const views = viewsInOrder();
+  if (!views.length || !query || !query.search || !query.valid) return false;
+  const active = activeMatchView(view, query, views);
+  let idx = views.indexOf(active);
+  if (idx < 0) idx = 0;
+  const before = active.state.selection.main.from;
+  const here = matchesIn(views[idx], query).filter((m) => m.to <= before);
+  if (here.length) {
+    selectMatch(views[idx], here[here.length - 1]);
+    return true;
+  }
+  for (let step = 1; step <= views.length; step++) {
+    const v = views[(idx - step + views.length) % views.length];
+    const ms = matchesIn(v, query);
+    if (!ms.length) continue;
+    leaveMatch(active, v);
+    selectMatch(v, ms[ms.length - 1]);
+    return true;
+  }
+  return false;
+}
+
+export function pageReplaceNext(view, query) {
+  if (!query || !query.search || !query.valid) return false;
+  const views = viewsInOrder();
+  const active = activeMatchView(view, query, views);
+  const sel = active.state.selection.main;
+  const onMatch = matchesIn(active, query).some((m) => m.from === sel.from && m.to === sel.to);
+  if (!onMatch) return pageFindNext(view, query);
+  const moved = replaceNext(active);
+  if (!moved) return pageFindNext(active, query);
+  const after = active.state.selection.main;
+  const stillHere = matchesIn(active, query).some((m) => m.from === after.from && m.to === after.to);
+  if (stillHere) return true;
+  return pageFindNext(active, query);
+}
+
+export function pageReplaceAll(view, query) {
+  if (!query || !query.search || !query.valid) return false;
+  broadcastSearchQuery(view, query);
+  let any = false;
+  for (const v of viewsInOrder()) {
+    if (v.state.readOnly) continue;
+    if (replaceAll(v)) any = true;
+  }
+  return any;
+}
+
+export function pageMatchStats(anchor, query) {
+  let total = 0;
+  let current = 0;
+  let capped = false;
+  if (!query || !query.search || !query.valid) return { total, current, capped };
+  outer: for (const v of viewsInOrder()) {
+    const head = v.state.selection.main;
+    for (const m of matchesIn(v, query)) {
+      total++;
+      if (head.from === m.from && head.to === m.to) current = total;
+      if (total >= 2000) { capped = true; break outer; }
+    }
+  }
+  return { total, current, capped };
+}
+
+const matchMark = Decoration.mark({ class: "cm-searchMatch" });
+const selectedMatchMark = Decoration.mark({ class: "cm-searchMatch cm-searchMatch-selected" });
+
+/** Highlights in editors that do not own the open panel (that one uses the built-in highlighter). */
+export const sharedSearchHighlight = ViewPlugin.fromClass(class {
+  constructor(view) {
+    this.decorations = this.build(view);
+  }
+  update(update) {
+    let queryChanged = false;
+    for (const tr of update.transactions) {
+      for (const eff of tr.effects) {
+        if (eff.is(setSearchQuery)) queryChanged = true;
+      }
+    }
+    if (queryChanged || update.docChanged || update.selectionSet || update.viewportChanged)
+      this.decorations = this.build(update.view);
+  }
+  build(view) {
+    if (searchPanelOpen(view.state)) return Decoration.none;
+    let q;
+    try { q = getSearchQuery(view.state); } catch { return Decoration.none; }
+    if (!q || !q.valid || !q.search) return Decoration.none;
+    const builder = new RangeSetBuilder();
+    try {
+      for (const range of view.visibleRanges) {
+        const cur = q.getCursor(view.state, range.from, range.to);
+        let n = cur.next();
+        while (!n.done) {
+          const m = n.value;
+          const selected = view.state.selection.ranges.some((r) => r.from === m.from && r.to === m.to);
+          if (m.from < m.to) builder.add(m.from, m.to, selected ? selectedMatchMark : matchMark);
+          n = cur.next();
+        }
+      }
+    } catch { return Decoration.none; }
+    return builder.finish();
+  }
+}, { decorations: (v) => v.decorations });
 
 function h(tag, cls, kids = []) {
   const e = document.createElement(tag);
@@ -179,8 +398,8 @@ export class VSCodeSearchPanel {
     this.prevBtn = this.mkIcon("prev", "Previous Match (Shift+F3)", "arrow-up");
     this.nextBtn = this.mkIcon("next", "Next Match (F3)", "arrow-down");
     const closeBtn = this.mkIcon("close", "Close (Escape)", "close");
-    this.prevBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); findPrevious(this.view); this.updateCount(); });
-    this.nextBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); findNext(this.view); this.updateCount(); });
+    this.prevBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); pageFindPrevious(this.view, this.query); this.updateCount(); this.searchInput.focus(); });
+    this.nextBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); pageFindNext(this.view, this.query); this.updateCount(); this.searchInput.focus(); });
     closeBtn.addEventListener("click", () => closeSearchPanel(this.view));
 
     const findRow = h("div", "cm-vs-row", [
@@ -196,8 +415,8 @@ export class VSCodeSearchPanel {
     const replaceField = h("div", "cm-vs-field", [this.replaceInput]);
     const replaceBtn = this.mkIcon("replace", "Replace", "replace");
     const replaceAllBtn = this.mkIcon("replaceAll", "Replace All", "replace-all");
-    replaceBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); replaceNext(this.view); this.updateCount(); });
-    replaceAllBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); replaceAll(this.view); this.updateCount(); });
+    replaceBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); pageReplaceNext(this.view, this.query); this.updateCount(); });
+    replaceAllBtn.addEventListener("click", () => { rememberFindQuery(this.searchInput.value); pageReplaceAll(this.view, this.query); this.updateCount(); });
     this.replaceRow = h("div", "cm-vs-row cm-vs-replace-row", [
       h("span", "cm-vs-expand-spacer"), replaceField, replaceBtn, replaceAllBtn,
     ]);
@@ -277,6 +496,7 @@ export class VSCodeSearchPanel {
     if (q.eq(this.query)) return;
     this.query = q;
     this.view.dispatch({ effects: setSearchQuery.of(q) });
+    broadcastSearchQuery(this.view, q);
   }
 
   syncFromQuery(q) {
@@ -306,7 +526,7 @@ export class VSCodeSearchPanel {
 
   updateCount() {
     if (!this.countEl) return;
-    const q = getSearchQuery(this.view.state);
+    const q = this.query || getSearchQuery(this.view.state);
     const text = q.search;
     if (!text) {
       this.countEl.hidden = false;
@@ -314,17 +534,9 @@ export class VSCodeSearchPanel {
       this.setNavEnabled(false);
       return;
     }
-    let total = 0;
-    let current = 0;
-    let capped = false;
-    const head = this.view.state.selection.main.head;
+    let stats;
     try {
-      const cur = q.getCursor(this.view.state);
-      while (!cur.next().done) {
-        total++;
-        if (cur.value.from <= head && head <= cur.value.to) current = total;
-        if (total >= 2000) { capped = true; break; }
-      }
+      stats = pageMatchStats(this.view, q);
     } catch {
       this.countEl.hidden = false;
       this.countEl.textContent = "No results";
@@ -332,10 +544,10 @@ export class VSCodeSearchPanel {
       return;
     }
     this.countEl.hidden = false;
-    this.countEl.textContent = total === 0
+    this.countEl.textContent = stats.total === 0
       ? "No results"
-      : `${current || 1} of ${total}${capped ? "+" : ""}`;
-    this.setNavEnabled(total > 0);
+      : `${stats.current || 1} of ${stats.total}${stats.capped ? "+" : ""}`;
+    this.setNavEnabled(stats.total > 0);
   }
 
   onKeydown(e) {
@@ -349,8 +561,9 @@ export class VSCodeSearchPanel {
       if (e.key === "Enter") {
         e.preventDefault();
         rememberFindQuery(this.searchInput.value);
-        (e.shiftKey ? findPrevious : findNext)(this.view);
+        (e.shiftKey ? pageFindPrevious : pageFindNext)(this.view, this.query);
         this.updateCount();
+        this.searchInput.focus();
         return;
       }
       if (e.key === "ArrowUp" || e.key === "ArrowDown") {
@@ -366,7 +579,7 @@ export class VSCodeSearchPanel {
     } else if (onReplace && e.key === "Enter") {
       e.preventDefault();
       rememberFindQuery(this.searchInput.value);
-      replaceNext(this.view);
+      pageReplaceNext(this.view, this.query);
       this.updateCount();
     }
   }

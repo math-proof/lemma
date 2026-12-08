@@ -194,6 +194,8 @@ export const RULES = {
     'decl-keyword-dir': Q.declDir,
     'decl-keyword-lemma': Q.declKindLemma,
     'path-private': Q.pathPrivate,
+    // not an AGENTS.md rule (user request): an unreferenced private helper without `@[path]` is dead code
+    'unused-private-lemma': null,
     'lemma-main-name': 'Lemma convention: every Lemma file must have a `lemma main` attributed with `@[path]` (helpers keep their descriptive names)',
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`

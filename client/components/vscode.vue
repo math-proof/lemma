@@ -1814,8 +1814,14 @@ const self = new Vue({
 						this.clearRightSelection();
 						const toEnd = e.key === 'End';
 						const target = toEnd ? cells[cells.length - 1] : cells[0];
+						const pane = target.closest && target.closest('.d2h-pane');
+						const scrollLeft = pane ? pane.scrollLeft : 0;
 						target.focus();
 						target.scrollIntoView({ block: 'nearest' });
+						// scrollIntoView also scrolls horizontally; for a wide code cell
+						// "nearest" aligns its left edge with the pane and hides the
+						// line-number gutter. Keep the current horizontal offset.
+						if (pane) pane.scrollLeft = scrollLeft;
 						requestAnimationFrame(() => {
 							this.setCaretOffset(target, toEnd ? target.textContent.length : 0);
 						});

@@ -1,5 +1,5 @@
 module
-public import Theorem.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
+public import Lemma.List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt
 public import Lemma.Nat.Gt.is.Ge.Ne
 public import Lemma.Nat.LtSubS.of.Lt.Le
 open List Nat

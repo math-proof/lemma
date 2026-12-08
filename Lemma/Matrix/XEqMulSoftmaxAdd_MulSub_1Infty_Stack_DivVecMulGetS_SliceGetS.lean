@@ -57,4 +57,4 @@ private lemma main
   simp [ζ]
 
 
--- created on 2026-12-06
+-- created on 2022-01-01

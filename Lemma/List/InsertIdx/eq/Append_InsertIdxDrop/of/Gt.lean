@@ -1,16 +1,21 @@
-import Lemma.List.EqAppendTake__Drop
-import Lemma.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
-import Lemma.List.LengthTake.eq.Min_Length
-import Lemma.Nat.EqMin.of.Le
-import Lemma.List.EqInsertIdx.of.LtLength
-import Lemma.List.EqTake.of.LeLength
-import Lemma.List.Drop.eq.Nil.of.LeLength
-import Lemma.Nat.Gt.of.Gt.Gt
-import Lemma.Nat.Ge_Min.of.Ge
-import Lemma.Nat.Sub.gt.Zero.is.Gt
+module
+public import Lemma.List.EqAppendTake__Drop
+public import Lemma.List.InsertIdxAppend.eq.Append_InsertIdx.of.LeLength
+public import Lemma.List.LengthTake.eq.Min_Length
+public import Lemma.Nat.EqMin.of.Le
+public import Lemma.List.EqInsertIdx.of.LtLength
+public import Lemma.List.EqTake.of.LeLength
+public import Lemma.List.Drop.eq.Nil.of.LeLength
+public import Lemma.Nat.Gt.of.Gt.Gt
+public import Lemma.Nat.Ge_Min.of.Ge
+public import Lemma.Nat.Sub.gt.Zero.is.Gt
 open List Nat
 
 
+/--
+attribute generated:
+- [path](?lemma=List.InsertIdx.eq.Append_InsertIdxDrop.of.Gt)
+-/
 @[path]
 private lemma main
   {s : List α}
@@ -21,7 +26,7 @@ private lemma main
   s.insertIdx i x = s.take j ++ (s.drop j).insertIdx (i - j) x := by
 -- proof
   if h_j : j ≤ s.length then
-    conv_lhs => rw [← EqAppendTake__Drop s j]
+    nth_rewrite 1 [← EqAppendTake__Drop s j]
     rw [InsertIdxAppend.eq.Append_InsertIdx.of.LeLength] <;>
       rw [LengthTake.eq.Min_Length]
     ·
@@ -42,4 +47,4 @@ private lemma main
 
 
 -- created on 2025-10-03
--- updated on 2026-11-21
+-- updated on 2026-12-08

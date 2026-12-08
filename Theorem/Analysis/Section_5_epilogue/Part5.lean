@@ -30,6 +30,10 @@ Users of the companion who have completed the exercises in this section are welc
 -/
 namespace Chapter5
 
+theorem Sequence.Equiv.LimZero {a b: ℕ → ℚ} (ha: IsCauchy a) (hb: IsCauchy b) (h:Equiv a b)
+  : CauSeq.LimZero (ha.CauSeq - hb.CauSeq) := by
+  sorry
+
 -- We can now use it to convert between different functions in Real.mk
 theorem Real.mk_eq_mk {a b: ℕ → ℚ} (ha : Sequence.IsCauchy a) (hb : Sequence.IsCauchy b) (hab: Sequence.Equiv a b)
   : Real.mk ha.CauSeq = Real.mk hb.CauSeq := Real.mk_eq.mpr (hab.LimZero ha hb)
@@ -39,10 +43,21 @@ theorem Real.mk_eq_mk {a b: ℕ → ℚ} (ha : Sequence.IsCauchy a) (hb : Sequen
 
 -- We show that for any sequence, it will eventually be arbitrarily close to its LIM
 
+theorem Real.equivR_eq' {a: ℕ → ℚ} (ha: Sequence.IsCauchy a)
+  : (LIM a).equivR = Real.mk ha.CauSeq := by
+  sorry
+
 lemma Real.equivR_eq (x: Real) : ∃(a : ℕ → ℚ) (ha: Sequence.IsCauchy a),
   x = LIM a ∧ x.equivR = Real.mk ha.CauSeq := by
     obtain ⟨a, ha, rfl⟩ := x.eq_lim
     exact ⟨a, ha, rfl, equivR_eq' ha⟩
+
+/-- The isomorphism preserves order and ring operations. -/
+noncomputable abbrev Real.equivR_ordered_ring : Real ≃+*o ℝ where
+  toEquiv := Real.equivR
+  map_add' := by sorry
+  map_mul' := by sorry
+  map_le_map_iff' := by sorry
 
 -- helpers for converting properties between Real and ℝ
 lemma Real.equivR_map_mul {x y : Real} : equivR (x * y) = equivR x * equivR y :=

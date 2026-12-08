@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
 public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
-public import Theorem.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
+public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
 public import Lemma.Fin.RothDegreeBound.of.All_RothDegreeBound
 public import Lemma.Fin.MapRothMvHasse.eq.RothMvHasse_Map.of.RothMvIndex
 public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothDegreeBoundOver.LinearIndependent

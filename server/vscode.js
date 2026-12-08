@@ -14,7 +14,10 @@ import path from 'node:path';
 import os from 'node:os';
 import { existsSync, readdirSync, realpathSync } from 'node:fs';
 import { writeFile as fsWriteFile, mkdir, readdir, readFile, realpath, rm, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
 import { REPO_ROOT } from './lean/modulePath.js';
+
+const require = createRequire(import.meta.url);
 
 // Network git commands (push/fetch/pull/ls-remote) must reach GitHub through
 // the Clash proxy: the server often runs without proxy env and a direct
@@ -1124,16 +1127,31 @@ const SEARCH_MAX_MATCHES_PER_FILE = 20;
 const SEARCH_MAX_TOTAL_MATCHES = 500;
 
 /**
- * Locate the ripgrep binary shipped with the local VS Code server/installation.
- * Using it reproduces VSCode's algorithm exactly: `--engine auto` selects the
- * Rust regex engine (linear time) and automatically falls back to PCRE2 only
- * when the pattern needs it (lookaround, backreferences, …).
+ * Locate the standalone ripgrep installed as a project dependency. This keeps
+ * search/definition lookup independent of any VS Code installation.
+ * `RG_PATH` and a system `rg` remain explicit overrides.
  */
 let rgPathCache;
-function findRipgrep() {
+export function findRipgrep() {
   if (rgPathCache !== undefined) return rgPathCache;
+  if (process.env.RG_PATH && existsSync(process.env.RG_PATH)) {
+    rgPathCache = process.env.RG_PATH;
+    return rgPathCache;
+  }
+
+  const binaryName = process.platform === 'win32' ? 'rg.exe' : 'rg';
+  const platformPkg = `@vscode/ripgrep-${process.platform}-${process.arch}`;
+  try {
+    const bundled = require.resolve(`${platformPkg}/bin/${binaryName}`);
+    if (existsSync(bundled)) {
+      rgPathCache = bundled;
+      return rgPathCache;
+    }
+  } catch { /* optional platform package not installed */ }
+
+  // Backwards compatibility for checkouts installed before @vscode/ripgrep
+  // became a dependency. Prefer the VS Code copy over a missing PATH entry.
   const candidates = [];
-  if (process.env.RG_PATH) candidates.push(process.env.RG_PATH);
   const binRoot = path.join(os.homedir(), '.vscode-server', 'bin');
   const platArch = `${process.platform}-${process.arch}`;
   try {

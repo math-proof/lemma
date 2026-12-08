@@ -1,13 +1,13 @@
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Vector.GetVal.eq.Get.of.Lt
-open Nat Vector
+open Fin Nat Vector
 
 
 /--
 attribute generated:
 - [path](?lemma=Vector.FlattenMap.eq.MapFlatten)
-- [comm](?lemma=Vector.FlattenMap.eq.MapFlatten)
+- [comm](?lemma=Vector.MapFlatten.eq.FlattenMap)
 -/
 @[path, comm]
 private lemma main
@@ -26,6 +26,17 @@ private lemma main
   simp [h_eq]
   simp [GetFlatten_AddMul.eq.Get]
 
+@[path, comm]
+private lemma Fun
+  {f : α → β}
+-- given
+  (v : Fin m → Fin n → α) :
+-- imply
+  (v.map (·.map f)).flatten = v.flatten.map f := by
+-- proof
+  funext k
+  rfl
+
 
 -- created on 2026-08-07
--- updated on 2026-11-20
+-- updated on 2026-12-08

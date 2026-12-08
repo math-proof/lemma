@@ -2,6 +2,7 @@ module
 public import Def.Analysis.MeasureTheory.Notation.Part2
 public import Theorem.Analysis.Section_9_1.Part3
 public import Def.Analysis.MeasureTheory.Section_1_1_1.Part4
+public import Instance.Analysis.MeasureTheory.Section_1_1_1.Part5
 open BoundedInterval
 
 
@@ -27,6 +28,14 @@ theorem BoundedInterval.mem_iff' (I: BoundedInterval) (x:ℝ) :
     x ∈ (I:Set ℝ) ↔
       ((if I.lclosed then I.a ≤ x else I.a < x) ∧ (if I.uclosed then x ≤ I.b else x < I.b)) := by
   cases I <;> simp [toSet, lclosed, uclosed]
+
+/-- Any bounded interval is contained in the closed interval with the same endpoints. -/
+theorem BoundedInterval.subset_Icc (I: BoundedInterval) : (I : Set ℝ) ⊆ Set.Icc I.a I.b := by
+  cases I <;> simp [Set.Ioo_subset_Icc_self, Set.Ioc_subset_Icc_self, Set.Ico_subset_Icc_self]
+
+/-- The open interval with the same endpoints is contained in any bounded interval. -/
+theorem BoundedInterval.Ioo_subset (I: BoundedInterval) : Set.Ioo I.a I.b ⊆ (I : Set ℝ) := by
+  cases I <;> simp [Set.Ioo_subset_Icc_self, Set.Ioo_subset_Ioc_self, Set.Ioo_subset_Ico_self]
 
 /-- The set difference of two bounded intervals is the union of two bounded intervals: the
 part of the first below the second, and the part above it. -/
@@ -210,6 +219,7 @@ theorem IsElementary.translate {d:ℕ} {E: Set (EuclideanSpace' d)}
 /-- A sublemma for proving Lemma 1.1.2(i): Any finset of intervals admits a common
 refinement into pairwise disjoint sub-intervals. -/
 theorem BoundedInterval.partition (S: Finset BoundedInterval) : ∃ T: Finset BoundedInterval, (T : Set _).PairwiseDisjoint BoundedInterval.toSet ∧ ∀ I ∈ S, ∃ U : Set T, I = ⋃ J ∈ U, J.val.toSet := by
+  classical
   let endpoints : Finset ℝ := S.image BoundedInterval.a ∪ S.image BoundedInterval.b
   have ha_mem {I:BoundedInterval} (hI: I ∈ S) : I.a ∈ endpoints := by grind
   have hb_mem {I:BoundedInterval} (hI: I ∈ S) : I.b ∈ endpoints := by grind
@@ -250,6 +260,9 @@ theorem BoundedInterval.partition (S: Finset BoundedInterval) : ∃ T: Finset Bo
   . intro hx
     by_cases hend : x ∈ endpoints
     . use Icc x x; simp [T, hx, hend]
+      intro y hy
+      simp [BoundedInterval.instMembership] at hy
+      simpa [← hy] using hx
     let n := sorted.symm ⟨ I.a, ha_mem hI ⟩
     let m := sorted.symm ⟨ I.b, hb_mem hI ⟩
     have hnI : I.a = sorted n := by simp [n]
@@ -282,10 +295,11 @@ theorem BoundedInterval.partition (S: Finset BoundedInterval) : ∃ T: Finset Bo
       convert Nat.find_min H (show r-1 < r by omega) _
       simp [a, show r-1 < k by omega, this]
     exact ⟨h3, by order⟩
-  rintro ⟨a, ha_sub, _, ha_mem⟩; exact ha_sub ha_mem
+  rintro ⟨a, ha_sub, _, ha_mem⟩; exact ha_sub x ha_mem
 
 /-- Lemma 1.1.2(i): Any finset of boxes admits a common refinement into pairwise disjoint sub-boxes. -/
 theorem Box.partition {d:ℕ} (S: Finset (Box d)) : ∃ T: Finset (Box d), (T : Set (Box d)).PairwiseDisjoint Box.toSet ∧ ∀ I ∈ S, ∃ U : Set T, I = ⋃ J ∈ U, J.val.toSet := by
+  classical
   choose T hTdisj hT using BoundedInterval.partition
   let J : Fin d → Finset BoundedInterval := fun i ↦ T (S.image (fun B ↦ B.side i))
   have hJdisj (i:Fin d) : (J i : Set _).PairwiseDisjoint BoundedInterval.toSet :=

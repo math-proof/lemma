@@ -11,7 +11,7 @@ private lemma main
   (v : List.Vector α (m * n))
   (d : α) :
 -- imply
-  (v / d).unflatten = v.unflatten / (List.Vector.replicate n d) := by
+  (v / d).unflatten = v.unflatten / List.Vector.replicate n d := by
 -- proof
   ext i j
   rw [GetUnflatten.eq.Get_AddMul.fin]
@@ -21,6 +21,19 @@ private lemma main
   rw [EqGetReplicate]
   simp [GetUnflatten.eq.Get_AddMul.fin]
 
+@[path]
+private lemma Fun
+  [Div α]
+  {m n : ℕ}
+-- given
+  (v : Fin (m * n) → α)
+  (d : α) :
+-- imply
+  (v / d).unflatten = v.unflatten / Function.replicate n d := by
+-- proof
+  funext i j
+  rfl
+
 
 -- created on 2025-09-22
--- updated on 2025-09-24
+-- updated on 2026-12-08

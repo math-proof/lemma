@@ -32,6 +32,18 @@ namespace Chapter5
 
 abbrev Real.toSet_Rat (x:Real) : Set ℚ := { q | (q:Real) < x }
 
+lemma Real.toSet_Rat_nonempty (x:Real) : x.toSet_Rat.Nonempty := by
+  sorry
+
+lemma Real.toSet_Rat_bounded (x:Real) : BddAbove x.toSet_Rat := by
+  sorry
+
+lemma Real.toSet_Rat_lower (x:Real) : IsLowerSet x.toSet_Rat := by
+  sorry
+
+lemma Real.toSet_Rat_nomax (x:Real) : ∀ q ∈ x.toSet_Rat, ∃ r ∈ x.toSet_Rat, r > q := by
+  sorry
+
 abbrev Real.toCut (x:Real) : DedekindCut :=
  {
    E := x.toSet_Rat
@@ -43,6 +55,18 @@ abbrev Real.toCut (x:Real) : DedekindCut :=
 
 abbrev DedekindCut.toSet_Real (c: DedekindCut) : Set Real := (fun (q:ℚ) ↦ (q:Real)) '' c.E
 
+lemma DedekindCut.toSet_Real_nonempty (c: DedekindCut) : c.toSet_Real.Nonempty := by
+  sorry
+
+lemma DedekindCut.toSet_Real_bounded (c: DedekindCut) : BddAbove c.toSet_Real := by
+  sorry
+
 noncomputable abbrev DedekindCut.toReal (c: DedekindCut) : Real := sSup c.toSet_Real
+
+noncomputable abbrev Real.equivCut : Real ≃ DedekindCut where
+  toFun := Real.toCut
+  invFun := DedekindCut.toReal
+  left_inv := by sorry
+  right_inv := by sorry
 
 end Chapter5

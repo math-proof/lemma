@@ -29,7 +29,7 @@ import { sql } from "@codemirror/lang-sql";
 import { markdown } from "@codemirror/lang-markdown";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { leanMode } from "../js/codemirror-lean.js";
-import { VSCodeSearchPanel } from "../js/findHistory.js";
+import { VSCodeSearchPanel, registerSearchView, unregisterSearchView } from "../js/findHistory.js";
 
 const props = defineProps({
   text: String,
@@ -182,11 +182,19 @@ const self = new Vue({
       state: EditorState.create({ doc: this.text || '', extensions }),
       parent: this.$el.querySelector('.cm-host'),
     });
+    // The Find panel counts and walks matches through the page-wide registry
+    // (findHistory.js); without this the widget reports "No results" even
+    // though CodeMirror's own highlighter finds matches in this view.
+    registerSearchView(this._view);
     if (this.caret) this.applyCaret(this.caret);
   },
 
   unmounted() {
-    if (this._view) { this._view.destroy(); this._view = null; }
+    if (this._view) {
+      unregisterSearchView(this._view);
+      this._view.destroy();
+      this._view = null;
+    }
   },
 
   methods: {

@@ -209,6 +209,33 @@ export class LeanBigOperator extends LeanArgs {
         return [bound.lhs, peel(set.args[1]), top.lhs];
     }
 
+    /**
+     * `∑/∏ i ∈ Finset.Icc a b, f` → `[i, a, b]`, rendered as `\\sum_{i=a}^{b}`.
+     * An endpoint may carry a type ascription (`(0 : Fin n)`); limits show the
+     * value only.
+     */
+    iccBound() {
+        if (!(this instanceof Lean_sum || this instanceof Lean_prod)) return null;
+        const peel = (n) => (n instanceof L.LeanParenthesis ? n.arg : n);
+        const endpoint = (n) => {
+            let m = peel(n);
+            while (m instanceof L.LeanColon) m = peel(m.lhs);
+            return m;
+        };
+        const bound = this.bound;
+        if (!(bound instanceof L.Lean_in)) return null;
+        const set = peel(bound.rhs);
+        if (!(set instanceof L.LeanArgsSpaceSeparated) || set.args.length !== 3) return null;
+        const fn = peel(set.args[0]);
+        const isIcc =
+            (fn instanceof L.LeanToken && fn.text === 'Icc') ||
+            (fn instanceof L.LeanProperty &&
+                fn.rhs instanceof L.LeanToken && fn.rhs.text === 'Icc' &&
+                fn.lhs instanceof L.LeanToken && fn.lhs.text === 'Finset');
+        if (!isIcc) return null;
+        return [bound.lhs, endpoint(set.args[1]), endpoint(set.args[2])];
+    }
+
     latexFormat() {
         if (!(this instanceof L.LeanQuantifier) && this.finRangeBound())
             return `${this.command}\\limits_{%s < %s} {%s}`;
@@ -221,6 +248,8 @@ export class LeanBigOperator extends LeanArgs {
         if (!(this instanceof L.LeanQuantifier) && !this.superscript && this.iicBound())
             return `${this.command}\\limits_{%s \\le %s} {%s}`;
         if (!this.superscript && this.icoClosedBound())
+            return `${this.command}\\limits_{%s=%s}^{%s} {%s}`;
+        if (!this.superscript && this.iccBound())
             return `${this.command}\\limits_{%s=%s}^{%s} {%s}`;
         const cmd = this.command;
         return `${cmd}\\limits_{\\substack{%s}} {%s}`;
@@ -260,6 +289,11 @@ export class LeanBigOperator extends LeanArgs {
             const ico = !this.superscript && this.icoClosedBound();
             if (ico) {
                 const [i, a, b] = ico;
+                return [i.toLatex(syntax), a.toLatex(syntax), b.toLatex(syntax), this.scope.toLatex(syntax)];
+            }
+            const icc = !this.superscript && this.iccBound();
+            if (icc) {
+                const [i, a, b] = icc;
                 return [i.toLatex(syntax), a.toLatex(syntax), b.toLatex(syntax), this.scope.toLatex(syntax)];
             }
         }
@@ -566,6 +600,11 @@ export class Lean_sum extends LeanBigOperator {
             const [i, a, b] = ico;
             return `${a.toLatex(syntax)} \\le ${i.toLatex(syntax)} \\le ${b.toLatex(syntax)}`;
         }
+        const icc = !this.superscript && this.iccBound();
+        if (icc) {
+            const [i, a, b] = icc;
+            return `${a.toLatex(syntax)} \\le ${i.toLatex(syntax)} \\le ${b.toLatex(syntax)}`;
+        }
         // Default / membership binder: same content that single-sum puts in `\substack`.
         return this.bound ? this.bound.toLatex(syntax) : '';
     }
@@ -634,6 +673,8 @@ export class Lean_sum extends LeanBigOperator {
         const op = `\\mathop{${this.command}\\nolimits${this.superscript}}`;
         if (this.rangeClosedBound())
             return `${op}\\limits_{%s=0}^{%s} {%s}`;
+        if (this.iccBound())
+            return `${op}\\limits_{%s=%s}^{%s} {%s}`;
         if (this.finRangeBound() || this.rangeBound() || this.iioBound())
             return `${op}\\limits_{%s < %s} {%s}`;
         if (this.iicBound())

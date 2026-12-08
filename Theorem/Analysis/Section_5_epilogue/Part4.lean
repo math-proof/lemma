@@ -34,6 +34,9 @@ lemma Real.equivR_iff (x : Real) (y : ℝ) : y = Real.equivR x ↔ y.toCut = x.t
   simp only [equivR, Equiv.trans_apply, ←Equiv.apply_eq_iff_eq_symm_apply]
   rfl
 
+theorem Real.equivR_ratCast {q: ℚ} : Real.equivR q = (q: ℝ) := by
+  sorry
+
 lemma Real.equivR_nat {n: ℕ} : equivR n = (n: ℝ) := equivR_ratCast
 
 lemma Real.equivR_int {n: ℤ} : equivR n = (n: ℝ) := equivR_ratCast

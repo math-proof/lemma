@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.Tensor.Defs
 public import Def.Data.Tensor.Defs.Part4
-public import Theorem.List.Ne_Nil.is.GtLength_0
+public import Lemma.List.Ne_Nil.is.GtLength_0
 open List
 public section
 

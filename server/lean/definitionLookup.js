@@ -13,6 +13,7 @@ import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { REPO_ROOT } from './modulePath.js';
+import { findRipgrep } from '../vscode.js';
 
 const DECL = 'def|theorem|lemma|abbrev|axiom|instance|class|structure|inductive|opaque';
 const NAME_RE = /^(?:[\p{L}_][\p{L}\p{N}_']*)(?:\.(?:[\p{L}_][\p{L}\p{N}_']*))*$/u;
@@ -38,7 +39,7 @@ function runRg(pattern) {
     // `.lake` is gitignored, so it must be passed as its own path or `rg` skips Mathlib.
     const roots = ['.'];
     if (existsSync(path.join(REPO_ROOT, '.lake', 'packages'))) roots.push('.lake/packages');
-    const child = spawn('rg', [
+    const child = spawn(findRipgrep(), [
       '-n', '--no-heading', '--color', 'never',
       '-g', '*.lean',
       '-g', '!*.echo.lean',

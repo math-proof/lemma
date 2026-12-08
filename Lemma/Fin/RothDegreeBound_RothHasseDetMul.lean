@@ -1,7 +1,7 @@
 module
 public import Instance.Data.Fin.Fun
 public import Lemma.Fin.RothDegreeBound.of.All_RothDegreeBound
-public import Theorem.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
+public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 

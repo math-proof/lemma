@@ -29,6 +29,23 @@ noncomputable abbrev Sequence.sup (a:Sequence) : EReal := sSup { x | ∃ n ≥ a
 /-- Definition 6.3.1 (infimum of a sequence) -/
 noncomputable abbrev Sequence.inf (a:Sequence) : EReal := sInf { x | ∃ n ≥ a.m, x = a n }
 
+/-- Proposition 6.3.6 (a) (Least upper bound property) / Exercise 6.3.2 -/
+theorem Sequence.le_sup {a:Sequence} {n:ℤ} (hn: n ≥ a.m) : a n ≤ a.sup := by
+  sorry
+
+/-- Proposition 6.3.6 (c) (Least upper bound property) / Exercise 6.3.2 -/
+theorem Sequence.exists_between_lt_sup {a:Sequence} {y:EReal} (h: y < a.sup) :
+    ∃ n ≥ a.m, y < a n ∧ a n ≤ a.sup := by
+  sorry
+
+/-- Proposition 6.3.6 (b) (Least upper bound property) / Exercise 6.3.2 -/
+theorem Sequence.sup_le_upper {a:Sequence} {M:EReal} (h: ∀ n ≥ a.m, a n ≤ M) : a.sup ≤ M := by
+  sorry
+
+/-- Proposition 6.3.6 (b') (Greatest lower bound property) / Exercise 6.3.2 -/
+theorem Sequence.inf_ge_lower {a:Sequence} {M:EReal} (h: ∀ n ≥ a.m, a n ≥ M) : a.inf ≥ M := by
+  sorry
+
 abbrev Sequence.BddAboveBy (a:Sequence) (M:ℝ) : Prop := ∀ n ≥ a.m, a n ≤ M
 
 abbrev Sequence.BddAbove (a:Sequence) : Prop := ∃ M, a.BddAboveBy M

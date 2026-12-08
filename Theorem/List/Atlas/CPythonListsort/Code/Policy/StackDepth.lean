@@ -4,6 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
 public import Def.CPythonListsort.Code.Policy.StackPowers.Part2
 public import Theorem.CPythonListsort.Code.Transcription.ListSortImpl
+public import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
 
 
 public section
@@ -94,7 +95,8 @@ theorem readyToPush_stack_depth_bound
   refine ⟨hcurrent, hexact, ?_, ?_⟩
   · omega
   · rw [hexact]
-    have hcapacity := powerBound_relation.2
+    have hcapacity :=
+      List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerBound_relation.2
     omega
 
 end CPythonListsort

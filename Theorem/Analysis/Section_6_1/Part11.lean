@@ -10,6 +10,11 @@ public section
 
 namespace Chapter6
 
+/-- Exercise 6.1.2 -/
+theorem Sequence.tendsTo_iff (a:Sequence) (L:ℝ) :
+    a.TendsTo L ↔ ∀ ε > 0, ∃ N, ∀ n ≥ N, |a n - L| ≤ ε := by
+  sorry
+
 theorem Sequence.tendsTo_unique (a:Sequence) {L L':ℝ} (h:L ≠ L') :
     ¬ (a.TendsTo L ∧ a.TendsTo L') := by
   -- This proof is written to follow the structure of the original text.

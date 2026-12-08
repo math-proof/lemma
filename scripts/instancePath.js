@@ -1,0 +1,424 @@
+/**
+ * Canonical module path of a Lean `instance`.
+ *
+ * Unlike `defPath.js`, instances are not classified by their explicit value
+ * arguments. An instance is identified by the typeclass it implements, the
+ * arguments of that return type, and the instance premises it requires:
+ *
+ *   Instance/<Class>/<Arg0Type>/<Arg1Type>/…/<Premise0>_<Premise1>.lean
+ *
+ * The return-type arguments stay in source order. Instance premises are the
+ * square-bracket binders (`[Exp α]`, `[NeZero n]`), sorted and joined with `_`
+ * as the final component; implicit `{α}` and explicit `(x : T)` binders are not
+ * path components because they normally occur in the return type already.
+ * Function/proof terms used as class arguments are reduced to their structural
+ * token (`fun _ i => i < n` → `Fun_Lt`); tactic proofs (`by …`) are omitted.
+ *
+ * Example:
+ *   instance [Exp α] : Exp (Tensor α s)
+ *     → Instance/Exp/Tensor/Exp.lean
+ *
+ * The optional instance name (often `instFoo`) is not part of the path, so
+ * anonymous and named instances with the same type classify identically.
+ *
+ * Usage:
+ *   node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>
+ */
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import { REPO_ROOT } from "../server/lean/modulePath.js";
+import { cls } from "./lemmaSection.js";
+import {
+  classNameOfType,
+  compileForDefPath,
+  namespaceName,
+  unwrappedCommand,
+} from "./defPath.js";
+
+const ROOT = "Instance";
+const IGNORED = new Set(["LeanLineComment", "LeanBlockComment", "LeanCaret"]);
+
+function meaningful(nodes) {
+  return (nodes || []).filter((node) => node && !IGNORED.has(cls(node)));
+}
+
+function firstMeaningful(nodes) {
+  return meaningful(nodes)[0] || null;
+}
+
+function isGroup(node) {
+  const c = cls(node);
+  return c === "LeanArgsSpaceSeparated" || c === "LeanArgsNewLineSeparated" ||
+    c === "LeanArgsIndented" || c === "LeanStatements";
+}
+
+function unwrapSingleton(node) {
+  let n = node;
+  for (;;) {
+    const c = cls(n);
+    if (c === "LeanParenthesis" || c === "LeanBrace" || c === "LeanBracket") {
+      const children = meaningful(n.args);
+      if (children.length === 1) {
+        n = children[0];
+        continue;
+      }
+    }
+    if (isGroup(n)) {
+      const children = meaningful(n.args);
+      if (children.length === 1) {
+        n = children[0];
+        continue;
+      }
+    }
+    break;
+  }
+  return n;
+}
+
+function nameText(node) {
+  if (!node) return "";
+  if (cls(node) === "LeanToken") return node.text || "";
+  if (cls(node) === "LeanProperty" || cls(node) === "LeanGet") {
+    return (node.args || []).map(nameText).filter(Boolean).join(".");
+  }
+  return String(node).trim().split(/\s+/)[0] || "";
+}
+
+/** The signature colon is the shallowest colon: binder colons live below it. */
+function findSignatureColon(node) {
+  let best = null;
+  let bestDepth = Infinity;
+  function visit(current, depth) {
+    if (!current || typeof current !== "object" || depth > bestDepth) return;
+    if (cls(current) === "LeanColon") {
+      best = current;
+      bestDepth = depth;
+      return; // nested colons can only be binder/type annotations
+    }
+    for (const child of current.args || []) visit(child, depth + 1);
+  }
+  visit(node, 0);
+  return best;
+}
+
+/** True for a group containing only binder groups (possibly nested lines). */
+function isBinderSequence(node) {
+  if (binderOf(node)) return true;
+  if (!isGroup(node)) return false;
+  const children = meaningful(node.args);
+  return children.length > 0 && children.every(isBinderSequence);
+}
+
+/**
+ * One binder group. Square brackets are instance premises even when anonymous
+ * (`[Exp α]` has no colon); parentheses/braces require `name : type`.
+ */
+function binderOf(node) {
+  const c = cls(node);
+  if (c !== "LeanParenthesis" && c !== "LeanBrace" && c !== "LeanBracket") return null;
+  const inner = unwrapSingleton(firstMeaningful(node.args));
+  if (!inner || cls(inner) === "LeanAssign") return null;
+  if (cls(inner) === "LeanColon") {
+    const [, typeNode] = inner.args || [];
+    if (!typeNode) return null;
+    return { kind: c === "LeanBracket" ? "instance" : c === "LeanBrace" ? "implicit" : "explicit", typeNode };
+  }
+  // `[Exp α]`, `[NeZero n]`: the whole group is the premise type.
+  if (c === "LeanBracket") {
+    return { kind: "instance", typeNode: inner };
+  }
+  return null;
+}
+
+function collectBinders(node, out) {
+  if (!node || typeof node !== "object") return out;
+  const binder = binderOf(node);
+  if (binder) {
+    out.push(binder);
+    return out;
+  }
+  if (isGroup(node)) {
+    for (const child of meaningful(node.args)) collectBinders(child, out);
+  }
+  return out;
+}
+
+/** Name, binders and return type of a named or anonymous `instance`. */
+export function instanceSignature(instanceNode) {
+  const colon = findSignatureColon(instanceNode);
+  if (!colon) return null;
+  let [head, ...restRaw] = colon.args || [];
+  let rest = meaningful(restRaw);
+  // `:= value` form wraps the signature in a `LeanAssign`: the colon is the
+  // first child and the value follows it as a sibling.
+  if (cls(head) === "LeanColon") {
+    [head, ...restRaw] = head.args || [];
+    rest = meaningful(restRaw);
+  } else if (cls(head) === "LeanAssign") {
+    const nested = meaningful(head.args);
+    const colonIndex = nested.findIndex((node) => cls(node) === "LeanColon");
+    if (colonIndex >= 0) {
+      [head, ...restRaw] = nested[colonIndex].args || [];
+      rest = meaningful(restRaw);
+    }
+  } else if (cls(head) === "LeanArgsIndented" && cls(head.args?.[0]) === "LeanToken") {
+    // Named `:=` instances place the whole signature (name + binder groups)
+    // inside the colon's first `LeanArgsIndented` child.
+    const children = meaningful(head.args);
+    const nameIndex = children.findIndex((node) => cls(node) === "LeanToken");
+    if (nameIndex >= 0) {
+      head = children[nameIndex];
+      const trailing = children.slice(nameIndex + 1);
+      if (trailing.length) rest = [...trailing, ...rest];
+    }
+  }
+
+  let name = null;
+  const leading = [];
+  if (head) {
+    if (cls(head) === "LeanToken" || cls(head) === "LeanProperty" || cls(head) === "LeanGet") {
+      const text = nameText(head);
+      if (/^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(text)) name = text;
+      else leading.push(head);
+    } else if (isGroup(head)) {
+      const children = meaningful(head.args);
+      const first = children[0];
+      if (first && (cls(first) === "LeanToken" || cls(first) === "LeanProperty" || cls(first) === "LeanGet")) {
+        const text = nameText(first);
+        if (/^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(text)) {
+          name = text;
+          children.shift();
+        }
+      }
+      leading.push(...children);
+    } else {
+      leading.push(head);
+    }
+  }
+
+  const binders = [];
+  for (const child of leading) collectBinders(child, binders);
+  // Everything before the return type is a binder; the first non-binder is the
+  // returned typeclass application. `where`/`:={…}` body nodes follow it.
+  let returnNode = null;
+  for (const child of rest) {
+    if (isBinderSequence(child)) {
+      collectBinders(child, binders);
+      continue;
+    }
+    returnNode = child;
+    break;
+  }
+  if (!returnNode) return null;
+  return { name, binders, returnNode };
+}
+
+/** Split `C a b` into its class `C` and argument nodes `[a, b]`. */
+function returnApplication(returnNode) {
+  const node = unwrapSingleton(returnNode);
+  if (!node) return { className: "", args: [] };
+  if (cls(node) === "LeanToken" || cls(node) === "LeanProperty" || cls(node) === "LeanGet") {
+    return { className: classNameOfType(node), args: [] };
+  }
+  if (!isGroup(node)) {
+    return { className: classNameOfType(node), args: [] };
+  }
+  const children = meaningful(node.args);
+  if (!children.length) return { className: "", args: [] };
+  return {
+    className: classNameOfType(children[0]),
+    args: children.slice(1),
+  };
+}
+
+/** Tactic proof terms are values, not identifying type parameters. */
+function isNonIdentifyingArgument(node) {
+  return cls(unwrapSingleton(node)) === "Lean_by";
+}
+
+/**
+ * @param {string} namespace enclosing namespace (currently informational)
+ * @param {object} signature result of `instanceSignature`
+ * @returns {{path:string,components:string[],className:string,arguments:string[],premises:string[]}|null}
+ */
+export function suggestedInstancePath(namespace, signature) {
+  if (!signature?.returnNode) return null;
+  const { className, args } = returnApplication(signature.returnNode);
+  if (!className) return null;
+
+  const argumentTokens = args
+    .filter((arg) => !isNonIdentifyingArgument(arg))
+    // `classNameOfType` uses the structural fingerprint for non-type nodes:
+    // `fun _ i => i < n` → `Fun_Lt`, `Fin n → α` → `FunctionFin`.
+    .map((arg) => classNameOfType(arg))
+    .filter(Boolean);
+  const premises = signature.binders
+    .filter((binder) => binder.kind === "instance")
+    // Only the outer class identifies the premise: `[Module ℝ E]` → `Module`,
+    // not `ModuleReal` / `ModuleRealE`.
+    .map((binder) => returnApplication(binder.typeNode).className || classNameOfType(binder.typeNode))
+    .filter(Boolean)
+    .sort();
+
+  const components = [className, ...argumentTokens];
+  if (premises.length) components.push(premises.join("_"));
+  if (!components.length || components.some((part) => !part)) return null;
+  return {
+    path: [ROOT, ...components].join("/") + ".lean",
+    components,
+    className,
+    arguments: argumentTokens,
+    premises,
+  };
+}
+
+function walkModule(ast, visit) {
+  const stack = [];
+  for (const node of ast.args || []) {
+    const c = cls(node);
+    if (c === "Lean_namespace") {
+      stack.push(namespaceName(node));
+    } else if (c === "Lean_section") {
+      stack.push("");
+    } else if (c === "Lean_end") {
+      stack.pop();
+    } else {
+      const declaration = unwrappedCommand(node);
+      if (cls(declaration) === "LeanInstance") visit(declaration, stack.filter(Boolean));
+    }
+  }
+}
+
+/**
+ * Parse with positions intact. The original source is preferred: blanking a
+ * modifier that the parser already accepts can change its command shape.
+ * Masking is only a fallback for unsupported `noncomputable` / `local`
+ * modifiers, replacing them with spaces so lines and columns do not move.
+ */
+export function compileInstanceSource(source) {
+  try {
+    return compileForDefPath(source);
+  } catch (originalError) {
+    const masked = source
+      .replace(
+        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec)\s+)*)noncomputable(?=\s+(?:local\s+|scoped\s+)?instance\b)/gm,
+        "$1             ",
+      )
+      .replace(
+        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec|noncomputable)\s+)*)local(?=\s+instance\b)/gm,
+        "$1     ",
+      )
+      .replace(
+        /^(\s*(?:(?:public|private|protected|unsafe|partial|nonrec|noncomputable)\s+)*)scoped(?=\s+instance\b)/gm,
+        "$1      ",
+      );
+    if (masked === source) throw originalError;
+    try {
+      return compileForDefPath(masked);
+    } catch {
+      throw originalError;
+    }
+  }
+}
+
+/**
+ * Every instance in a file with its prescribed and actual path.
+ * Unclassifiable instances are returned with `expected: null` so an audit can
+ * count parser/coverage gaps instead of silently dropping them.
+ */
+export function instancePaths(filePath, options = {}) {
+  const abs = path.resolve(filePath);
+  const source = options.source != null ? String(options.source) : fs.readFileSync(abs, "utf8");
+  const ast = compileInstanceSource(source);
+  const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
+  const instances = [];
+  walkModule(ast, (node, enclosing) => {
+    const signature = instanceSignature(node);
+    const shortName = signature?.name || null;
+    const fullName = shortName ? [...enclosing, shortName].join(".") : null;
+    if (options.instance && options.instance !== fullName && options.instance !== shortName) return;
+    const suggestion = suggestedInstancePath(enclosing.join("."), signature);
+    const expected = suggestion?.path || null;
+    instances.push({
+      name: fullName,
+      anonymous: !shortName,
+      line: node.line,
+      namespace: enclosing.join("."),
+      className: suggestion?.className || null,
+      arguments: suggestion?.arguments || [],
+      premises: suggestion?.premises || [],
+      expected,
+      actual,
+      ok: !!expected && expected === actual,
+    });
+  });
+  return { instances, ok: instances.every((instance) => instance.ok) };
+}
+
+/** Prescribed path for one declaration (by full or short name). */
+export function instancePath(filePath, instanceName, options = {}) {
+  const { instances } = instancePaths(filePath, { ...options, instance: instanceName });
+  if (!instances.length) throw new Error(`No instance named ${instanceName} in ${filePath}`);
+  return instances[0];
+}
+
+function label(instance) {
+  return instance.name || `(anonymous@${instance.line})`;
+}
+
+function renderTable(instances) {
+  const cell = (value) => String(value ?? "—").replace(/\|/g, "\\|").replace(/[\r\n]+/g, " ");
+  return [
+    "| instance | class | arguments | premises | expected | actual | verdict |",
+    "| --- | --- | --- | --- | --- | --- | --- |",
+    ...instances.map((instance) => `| ${cell(label(instance))} | ${cell(instance.className)} | ` +
+      `${cell(instance.arguments.join(", "))} | ${cell(instance.premises.join(", "))} | ` +
+      `${cell(instance.expected)} | ${cell(instance.actual)} | ${instance.ok ? "√" : "×"} |`),
+  ].join("\n");
+}
+
+function renderLines(instances) {
+  return instances.map((instance) => {
+    if (instance.ok) return `√ ${label(instance)} -> ${instance.expected}`;
+    return `× ${label(instance)} -> ${instance.expected || "(could not classify)"}  (actual: ${instance.actual})`;
+  }).join("\n");
+}
+
+function cli() {
+  const options = new Map();
+  let file;
+  const argv = process.argv.slice(2);
+  try {
+    for (let i = 0; i < argv.length; i++) {
+      const arg = argv[i];
+      if (arg === "--json" || arg === "--table") {
+        options.set(arg, true);
+      } else if (arg === "--instance") {
+        const value = argv[++i];
+        if (!value || value.startsWith("-")) throw new Error("--instance requires a value");
+        options.set("--instance", value);
+      } else if (arg.startsWith("-") || file) {
+        throw new Error(`Unexpected argument: ${arg}`);
+      } else {
+        file = arg;
+      }
+    }
+    if (!file) {
+      throw new Error("Usage: node scripts/instancePath.js [--json|--table] [--instance <name>] <file.lean>");
+    }
+    const report = instancePaths(file, { instance: options.get("--instance") });
+    if (options.has("--json")) console.log(JSON.stringify(report, null, 2));
+    else if (options.has("--table")) console.log(renderTable(report.instances));
+    else console.log(renderLines(report.instances));
+    if (!report.ok) process.exitCode = 1;
+  } catch (error) {
+    console.error(error.message || error);
+    process.exitCode = 1;
+  }
+}
+
+const isMain = process.argv[1] &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isMain) cli();

@@ -49,7 +49,7 @@ public import Lemma.Tensor.EqData0'0
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
 public import Lemma.Tensor.EqLength
 public import Lemma.Tensor.LengthMap.eq.Length
-public import Theorem.Tensor.Eq.is.Item
+public import Lemma.Tensor.Eq.is.Item
 public import Def.Data.Tensor.Tensor
 
 @[expose] public section

@@ -13,6 +13,14 @@ namespace Chapter6
 @[simp]
 theorem Chapter5.coe_sequence_eval (a: Chapter5.Sequence) (n:ℤ) : (a:Sequence) n = (a n:ℝ) := rfl
 
+theorem is_steady_of_rat (ε:ℚ) (a: Chapter5.Sequence) :
+    ε.Steady a ↔ (ε:ℝ).Steady (a:Sequence) := by
+  sorry
+
+theorem is_eventuallySteady_of_rat (ε:ℚ) (a: Chapter5.Sequence) :
+    ε.EventuallySteady a ↔ (ε:ℝ).EventuallySteady (a:Sequence) := by
+  sorry
+
 /-- Proposition 6.1.4 -/
 theorem Sequence.isCauchy_of_rat (a: Chapter5.Sequence) : a.IsCauchy ↔ (a:Sequence).IsCauchy := by
   -- This proof is written to follow the structure of the original text.

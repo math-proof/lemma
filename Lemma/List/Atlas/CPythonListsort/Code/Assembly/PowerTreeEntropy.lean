@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.CPythonListsort.Code.Assembly.PowerTreeEntropy
+import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
 open CPythonListsort CPythonListsort.MergeTree
 
 
@@ -189,7 +190,8 @@ lemma PowerValid.leaf_depth_bound
     simp [hratio]
   | merge power left right =>
     have hrootPower : 1 ≤ power := by
-      have hrange := powerRange
+      have hrange :=
+        List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerRange
         (BitVec.ofNat 64 (listBase - listBase))
         (BitVec.ofNat 64 left.totalLength)
         (BitVec.ofNat 64 right.totalLength)

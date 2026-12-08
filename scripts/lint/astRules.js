@@ -12,7 +12,7 @@ import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 
@@ -1855,6 +1855,44 @@ function publicLemma(ctx, node, inLemma) {
         1, null, name ? `public lemma ${name}` : null, { col: 1 });
 }
 
+/**
+ * `unused-private-lemma`: a private `lemma` / `theorem` without `@[path]` is
+ * file-local, so exactly one identifier token (its declaration name) means it
+ * is never referenced and can be deleted. Attributed declarations are exempt:
+ * `@[path]` is the module's statement, while `@[simp]`, `@[ext]`, … can be
+ * used implicitly by tactics without a textual reference.
+ */
+function unusedPrivateLemma(ctx, tree, tokens) {
+    const { LeanAssign, LeanAttribute, LeanColon, LeanLemma, LeanTheorem, LeanToken } = Lean.classes;
+    const counts = new Map();
+    for (const node of tokens) {
+        if (node instanceof LeanToken && /^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(node.text)) {
+            counts.set(node.text, (counts.get(node.text) || 0) + 1);
+        }
+    }
+    const hasAttribute = (decl) => (decl.args || []).some((arg) => arg instanceof LeanAttribute);
+    const nameOf = (decl) => {
+        const known = declName(decl);
+        if (known) return known;
+        // Binder-free `lemma foo : T` keeps `foo` as the colon's bare lhs.
+        let lhs = decl.args?.find((arg) => arg instanceof LeanAssign)?.lhs;
+        while (lhs instanceof LeanAssign) lhs = lhs.lhs;
+        if (lhs instanceof LeanColon) lhs = lhs.lhs;
+        return lhs instanceof LeanToken ? lhs.text : null;
+    };
+    for (const node of walk(tree)) {
+        if (!(node instanceof LeanLemma || node instanceof LeanTheorem)) continue;
+        if (!/\bprivate\b/.test(node.kwargs?.accessibility ?? '')) continue;
+        if (hasAttribute(node)) continue;
+        const name = nameOf(node);
+        if (!name || name === 'main') continue;
+        if ((counts.get(name) || 0) > 1) continue;
+        ctx.warnAst('unused-private-lemma', node,
+            `private lemma \`${name}\` has no \`@[path]\` and is never referenced in this file; remove it`,
+            1, null, { col: 1 });
+    }
+}
+
 function redundantPublicTheorem(ctx, tree) {
     const { Lean_section, Lean_namespace, Lean_end, Lean_open, LeanTheorem } = Lean.classes;
     const scopes = [false];
@@ -2055,6 +2093,7 @@ export function astRules(ctx, tree) {
         return editedTerms.get(text);
     };
     if (enabled('redundant-public-theorem')) redundantPublicTheorem(ctx, tree);
+    if (enabled('unused-private-lemma')) unusedPrivateLemma(ctx, tree, walk(tree));
     const { LeanStatements, LeanArgsNewLineSeparated, LeanLemma, LeanTheorem, LeanDef, LeanLet, Lean_section, LeanSetOption } = Lean.classes;
     // findings are emitted in source order (pre-order index of the quoted node) so that `ctx.warnAst` can locate
     // each statement with a forward-moving cursor

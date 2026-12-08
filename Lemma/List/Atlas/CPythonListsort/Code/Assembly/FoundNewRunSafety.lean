@@ -1,6 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.CPythonListsort.Code.Assembly.FoundNewRunSafety.Part2
+import Lemma.List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults
 open CPythonListsort CPythonListsort.FoundNewRunStableFrame
 
 
@@ -824,7 +825,7 @@ private lemma foundNewRun_safe_core
         (BitVec.ofNat 64 newRun.len.toNat) state.listlen
       have hstopped : powered.stopped = true := by
         simpa [powered, hnewLen] using
-          (powerloopTraceSafety
+          (List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopTraceSafety
             (BitVec.ofNat 64 (top.base - state.basekeys)) top.len
             newRun.len state.listlen hvalid).2
       have hpower : powered.result = pendingBoundaryPower state.basekeys

@@ -5,7 +5,7 @@ public import Theorem.Analysis.MeasureTheory.Section_1_1_1.Part12
 open BoundedInterval
 
 
-public section
+@[expose] public section
 
 /-- The bounded interval with the given endpoints, open or closed at each end as specified. -/
 def BoundedInterval.mk' (a b : ℝ) (lclosed uclosed : Bool) : BoundedInterval :=

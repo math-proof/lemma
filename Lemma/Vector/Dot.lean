@@ -15,11 +15,11 @@ private lemma main
 -- imply
   a ⬝ᵥ b = b ⬝ᵥ a := by
 -- proof
-  rw [Dot.eq.SumMul, Dot.eq.SumMul, mul_comm]
+  rw [Dot.eq.SumMul, Dot.eq.SumMul, _root_.mul_comm]
 
 /-- The function view of `Comm`: the dot product is commutative. -/
-@[path]
-private lemma Fun_Comm
+@[path, comm]
+private lemma Fun
   [CommMagma α] [AddCommMonoid α]
 -- given
   (a b : Fin n → α) :
@@ -28,8 +28,8 @@ private lemma Fun_Comm
 -- proof
   rw [show (a ⬝ᵥ b) = ∑ i, a[i] * b[i] from rfl]
   rw [show (b ⬝ᵥ a) = ∑ i, b[i] * a[i] from rfl]
-  exact Finset.sum_congr rfl (fun i _ => mul_comm _ _)
+  exact Finset.sum_congr rfl (fun i _ => _root_.mul_comm _ _)
 
 
 -- created on 2026-07-29
--- updated on 2026-12-04
+-- updated on 2026-12-07

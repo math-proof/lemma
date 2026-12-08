@@ -34,6 +34,12 @@ theorem Rat.eq_quot (q:ℚ) : ∃ a:ℤ, ∃ b:ℕ, b > 0 ∧ q = a / b := by
   use q.num, q.den; have := q.den_nz
   refine ⟨ by omega, (Rat.num_div_den q).symm ⟩
 
+/-- Lemma 5.6.8: the rational power is independent of the chosen representation. -/
+theorem Real.pow_root_eq_pow_root {a a':ℤ} {b b':ℕ} (hb: b > 0) (hb' : b' > 0)
+  (hq : (a/b:ℚ) = (a'/b':ℚ)) {x:Real} (hx: x > 0) :
+    (x.root b')^(a') = (x.root b)^(a) := by
+  sorry
+
 theorem Real.ratPow_def {x:Real} (hx: x > 0) (a:ℤ) {b:ℕ} (hb: b > 0) : x^(a/b:ℚ) = (x.root b)^a := by
   set q := (a/b:ℚ)
   convert pow_root_eq_pow_root hb _ _ hx

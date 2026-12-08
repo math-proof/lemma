@@ -1359,14 +1359,16 @@ public lemma foundNewRun_preserves_readyToPush
       have hprospectivePower : prospectivePower =
         pendingBoundaryPower state.basekeys state.listlen top newRun := by
         rfl
-      have hpowerRangeRaw := powerRange
+      have hpowerRangeRaw :=
+        List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerRange
         (BitVec.ofNat 64 (top.base - state.basekeys)) top.len newRun.len
         state.listlen hvalid
       have hpowerRange :
         1 ≤ prospectivePower ∧ prospectivePower ≤ 60 := by
         simpa [prospectivePower, powerloop, POWER_BOUND, hnewLen] using
           ⟨hpowerRangeRaw.1, hpowerRangeRaw.2.1⟩
-      have hstopped := (powerloopTraceSafety
+      have hstopped :=
+        (List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopTraceSafety
         (BitVec.ofNat 64 (top.base - state.basekeys)) top.len newRun.len
         state.listlen hvalid).2
       unfold foundNewRun? at hfound

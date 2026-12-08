@@ -251,7 +251,7 @@ public import Theorem.Real.GetCoxeterRepresentationMulMul_Simple.eq.GeneralizedR
 public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
-public import Theorem.Fin.All_Eq_0.of.IsHyperbolic.IsAnisotropic
+public import Lemma.Fin.All_Eq_0.of.IsHyperbolic.IsAnisotropic
 public import Theorem.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
 public import Lemma.Fin.Eq_Neg.of.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS

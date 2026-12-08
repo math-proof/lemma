@@ -14,14 +14,13 @@ import {
   openSearchPanel,
   closeSearchPanel,
   searchPanelOpen,
-  findNext,
-  findPrevious,
+  getSearchQuery,
   selectSelectionMatches,
   selectNextOccurrence,
   gotoLine,
 } from "@codemirror/search";
 import { leanMode, leanHintWords } from "./codemirror-lean.js";
-import { VSCodeSearchPanel } from "./findHistory.js";
+import { VSCodeSearchPanel, registerSearchView, unregisterSearchView, sharedSearchHighlight, pageFindNext, pageFindPrevious } from "./findHistory.js";
 import { CMBridge, CodeMirror, deleteToLineEnd, cmMarkField } from "./codemirror.js";
 
 // Eclipse-like theme for CM6
@@ -222,8 +221,8 @@ function cm6ExtraKeyNames(key) {
 /** Same chords as @codemirror/search searchKeymap, but Mod-f is exclusive. */
 const pageSearchKeymap = [
   { key: "Mod-f", run: openPageSearchPanel, scope: "editor search-panel" },
-  { key: "F3", run: findNext, shift: findPrevious, scope: "editor search-panel", preventDefault: true },
-  { key: "Mod-g", run: findNext, shift: findPrevious, scope: "editor search-panel", preventDefault: true },
+  { key: "F3", run: (view) => pageFindNext(view, getSearchQuery(view.state)), shift: (view) => pageFindPrevious(view, getSearchQuery(view.state)), scope: "editor search-panel", preventDefault: true },
+  { key: "Mod-g", run: (view) => pageFindNext(view, getSearchQuery(view.state)), shift: (view) => pageFindPrevious(view, getSearchQuery(view.state)), scope: "editor search-panel", preventDefault: true },
   { key: "Escape", run: closeSearchPanel, scope: "editor search-panel" },
   { key: "Mod-Shift-l", run: selectSelectionMatches },
   { key: "Mod-Alt-g", run: gotoLine },
@@ -269,6 +268,7 @@ export function createEditor(parent, options = {}) {
     EditorState.allowMultipleSelections.of(true),
     cmMarkField, // CM5 markText / erroneous-text underlines (render.vue focus)
     guillemetKatex, // «λ_{…}» / «\\sf{w}» → inline KaTeX
+    sharedSearchHighlight,
     // Shared sticky host + search({ top }) so Find/Replace is page-level, not per-box.
     panels({ topContainer: getGlobalSearchHost() }),
     search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
@@ -293,9 +293,11 @@ export function createEditor(parent, options = {}) {
 
   const view = new EditorView({ state, parent: mount });
   liveEditorViews.add(view);
+  registerSearchView(view);
   const _destroyView = view.destroy.bind(view);
   view.destroy = () => {
     liveEditorViews.delete(view);
+    unregisterSearchView(view);
     _destroyView();
   };
   const bridge = new CMBridge(view);
