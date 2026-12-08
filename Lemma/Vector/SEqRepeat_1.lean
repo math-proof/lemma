@@ -1,4 +1,3 @@
-import Def.Data.Vector.Basic.Part2
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Fin.Eq_Fin.of.EqVal
 import Lemma.Vector.EqGetReplicate
@@ -10,8 +9,8 @@ open Fin Vector
 /--
 attribute generated:
 - [path](?lemma=Vector.SEqRepeat_1)
-- [cast](?lemma=Vector.SEqRepeat_1)
-- [subst 1](?lemma=Vector.SEqRepeat_1)
+- [cast](?lemma=Vector.Repeat_1.eq.Cast)
+- [subst 1](?lemma=Vector.SEqRepeat_1.of.Eq_1)
 -/
 @[path, cast, subst 1]
 private lemma main
@@ -35,19 +34,19 @@ private lemma main
     simp
 
 /-- The function view of `SEqRepeat_1`: repeating a function once is the function itself. -/
-@[path, cast, subst 1]
+@[path]
 private lemma Fun
 -- given
   (x : Fin m → α) :
 -- imply
-  (Function.repeat x 1).SEq x := by
+  (x.repeat 1).SEq x := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
   intro i
   have hi : (i : ℕ) < m := by
     have := i.isLt
     simpa using this
-  show Function.repeat x 1 i = x ⟨(i : ℕ), hi⟩
+  show x.repeat 1 i = x ⟨(i : ℕ), hi⟩
   unfold Function.repeat Function.flatten Function.replicate
   apply congrArg x
   apply Fin.ext
@@ -55,4 +54,4 @@ private lemma Fun
 
 
 -- created on 2026-01-10
--- updated on 2026-11-30
+-- updated on 2026-12-08

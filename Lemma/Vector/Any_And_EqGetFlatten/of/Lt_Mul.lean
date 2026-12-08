@@ -41,7 +41,7 @@ private lemma Fun
     apply Fin.ext
     show ↑q * n + ↑r = ↑r + n * ↑q
     rw [Nat.mul_comm ↑q n, Nat.add_comm]
-  rw [getElem_fin_apply, h1]
+  rw [GetElem.fin_apply, h1]
   simp [Function.flatten]
 
 

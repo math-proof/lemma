@@ -35,7 +35,7 @@ private lemma Fun
   v.finprod = ∏ i : Fin n, v[i] := by
 -- proof
   rw [Function.finprod, finprod_eq_prod_of_fintype]
-  simp only [getElem_fin_fin_apply]
+  simp only [GetElem.fin_fin_apply]
 
 
 -- created on 2026-09-06

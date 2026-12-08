@@ -1,12 +1,12 @@
 /**
- * Canonical module path of a `def`, `lemma`, or `theorem`, and a placement lint
- * for the `Def/` and `Theorem/` trees.
+ * Canonical module path of a `def` or `theorem`, and a placement lint
+ * for the `Def/` and `Theorem/` trees. `lemma` (`LeanLemma`) is not discovered.
  *
  * The path scheme is
  *
  *   <Root>/ClassType/ReturnType/Arg0Type/Arg1Type/….lean
  *
- * where `<Root>` is `Def` for `def` and `Theorem` for `lemma`/`theorem`.
+ * where `<Root>` is `Def` for `def` and `Theorem` for `theorem`.
  *
  * `Arg0Type` is the type of the explicit argument with De Bruijn index 0 (the
  * last explicit argument), `Arg1Type` the type of the one with index 1, and so
@@ -356,7 +356,7 @@ const DECLARATION_ROOTS = {
 
 /**
  * `Def/FunctionFin/FunctionFin/Function.lean` for a `Function.map` definition;
- * lemma and theorem signatures use the same components under `Theorem/`.
+ * theorem signatures use the same components under `Theorem/`.
  * `namespace` may be dotted (`SEq.cast`) or a bare component (`List`).
  */
 export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
@@ -368,7 +368,7 @@ export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
 
 const DECLARATION_KINDS = new Set(Object.keys(DECLARATION_ROOTS));
 
-/** `def`, `lemma`, and `theorem` all have a name/binder/type/value signature. */
+/** `def` and `theorem` have a name/binder/type/value signature. */
 export function isDefLike(node) {
   return DECLARATION_KINDS.has(cls(node));
 }
@@ -407,7 +407,7 @@ export function unwrappedCommand(node) {
 }
 
 /**
- * Every `def`, `lemma`, or `theorem` of a Lean file with its prescribed and actual path.
+ * Every `def` or `theorem` of a Lean file with its prescribed and actual path.
  *
  * @param {string} filePath
  * @param {{ source?: string, def?: string, root?: string }} [options]
@@ -427,6 +427,16 @@ export function defPaths(filePath, options = {}) {
     const fullName = [...enclosing, signature.name].filter(Boolean).join(".");
     if (options.def && options.def !== fullName && options.def !== signature.name) return;
     const namespace = fullName.split(".").slice(0, -1).join(".");
+    const isTheorem = cls(node) === "LeanTheorem";
+    // Unlike `def`, a theorem path starts with its class type and has no
+    // meaningful root-namespace fallback. Fail instead of silently dropping
+    // the empty namespace component and suggesting a bogus path.
+    if (!namespace && isTheorem) {
+      const declarationLine = node.firstToken?.()?.line ?? node.line;
+      throw new Error(
+        `theorem ${signature.name} must be declared inside a namespace (${actual}:${declarationLine})`,
+      );
+    }
     const suggestion = suggestedDefPath(namespace, signature, cls(node));
     const expected = suggestion?.path ?? null;
     defs.push({

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
+public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 

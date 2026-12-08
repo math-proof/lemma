@@ -25,10 +25,10 @@ private lemma main
       apply Finset.sum_congr rfl
       intro h _
       rw [RothRidoutComplement.eq.Sub.of.RothMvIndex]
-      simp only [getElem_fin_fin_apply] at hi ⊢
+      simp only [GetElem.fin_fin_apply] at hi ⊢
       rw [Nat.cast_sub (hi h)]
       have hr0 : (r[h] : ℝ) ≠ 0 := by exact_mod_cast (hr h).ne'
-      simp only [getElem_fin_fin_apply] at hr0
+      simp only [GetElem.fin_fin_apply] at hr0
       field_simp
     _ = (m : ℝ) - rothMvWeight r i := by
       rw [Finset.sum_sub_distrib]

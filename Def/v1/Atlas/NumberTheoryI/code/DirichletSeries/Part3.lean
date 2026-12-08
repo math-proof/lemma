@@ -22,6 +22,7 @@ namespace ArakelovDivisor
 
 variable {K : Type*} [Field K] {hG : IsGlobalField K}
 
+@[expose]
 def sizeHom : ArakelovDivisor K hG →* ℝ where
   toFun := size
   map_one' := size_one

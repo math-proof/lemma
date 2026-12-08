@@ -5,7 +5,7 @@ public import Class.Probability.Rv
 public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Probability.Kernel.WithDensity
 public import Def.Order.Miscellaneous
-public import Theorem.Random.SinglePSpace.of.Eq_WithDensity.Measurable.AEMeasurable
+public import Lemma.Random.SinglePSpace.of.Eq_WithDensity.Measurable.AEMeasurable
 public import Lemma.Random.SinglePSpace.of.AEMeasurable.Distributed
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Class.Dynamics.PolicyTrajectory

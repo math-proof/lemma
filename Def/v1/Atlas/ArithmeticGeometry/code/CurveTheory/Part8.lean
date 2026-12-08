@@ -55,6 +55,9 @@ noncomputable def SmoothProjectiveCurveData.pointValSubring
     · left; exact ⟨r, hr⟩
     · right; exact ⟨r, hr⟩
 
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.pointValSubring :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.pointValSubring
+
 end Lemma18_11_Helpers
 end FunctionField_k
 end DVRNormalization

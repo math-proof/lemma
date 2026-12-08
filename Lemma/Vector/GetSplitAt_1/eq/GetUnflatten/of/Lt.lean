@@ -30,7 +30,7 @@ private lemma Fun
   (v.splitAt 1)[i]'(by simp_all) = v.unflatten[i] := by
 -- proof
   funext j
-  rw [getElem_fin_apply _ i h]
+  rw [GetElem.fin_apply _ i h]
   unfold Function.splitAt Function.unflatten finProdFinEquiv
   dsimp
   apply congrArg v

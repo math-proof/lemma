@@ -126,7 +126,7 @@ private lemma Fun
   ↑(Slice.indices ⟨a, b, -(d : ℤ)⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - d * ↑i := by
 -- proof
   unfold Slice.indices
-  rw [getElem_fin_fin_apply]
+  rw [GetElem.fin_fin_apply]
   exact main h_d i
 
 

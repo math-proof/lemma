@@ -39,7 +39,7 @@ private lemma Fun
   x.finprod[i] = (fun j : Fin m => x[j][i]).finprod := by
 -- proof
   rw [Function.finprod, Function.finprod, finprod_eq_prod_of_fintype, finprod_eq_prod_of_fintype]
-  simp only [getElem_fin_fin_apply]
+  simp only [GetElem.fin_fin_apply]
   rw [Finset.prod_apply]
 
 

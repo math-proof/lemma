@@ -23,7 +23,7 @@ private lemma Fun
 -- imply
   (Function.range n)[i] = i := by
 -- proof
-  rw [getElem_fin_apply (Function.range n) i h]
+  rw [GetElem.fin_apply (Function.range n) i h]
   simp [Function.range]
 
 

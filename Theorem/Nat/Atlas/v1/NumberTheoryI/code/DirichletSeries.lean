@@ -8,13 +8,11 @@ open scoped Classical
 
 public section
 
-namespace ArakelovDivisor
-
 /--
 [hasFiniteMulSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletSeries.lean)
 -/
 @[path]
-theorem hasFiniteMulSupport
+private theorem hasFiniteMulSupport
   [Field K]
   {hG : IsGlobalField K}
   {c : ArakelovDivisor K hG} :
@@ -23,7 +21,7 @@ theorem hasFiniteMulSupport
 -- proof
   c.finite_support
 
-end ArakelovDivisor
+public alias ArakelovDivisor.hasFiniteMulSupport := hasFiniteMulSupport
 
 /--
 [one_val](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DirichletSeries.lean)

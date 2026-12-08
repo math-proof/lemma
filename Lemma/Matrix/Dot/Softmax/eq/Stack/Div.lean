@@ -1,5 +1,5 @@
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
-import Lemma.Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T
+import Lemma.Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
 import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
 open Complex Hyperreal Matrix Real Vector
 set_option maxHeartbeats 500000
@@ -42,7 +42,7 @@ private lemma main
       (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 := by
     rw [hone, BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)]
   have h :=
-    DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T (l := n - 1) Q K V
+    XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add (l := n - 1) Q K V
   simp only [hband]
   set Eexp : ℝ ^ [n, n] := (Q * Kᵀ / √(d_z : ℝ)).exp
   have hvec:
@@ -50,6 +50,21 @@ private lemma main
       Eexp[i][(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)] := rfl
   have hia := h i a
   simp only [Matrix.of_apply] at hia
+  let x := Q[i] ᵥ* K[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ / √(d_z : ℝ)
+  let Vs := V[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)]
+  have hsoft : (x.softmax ᵥ* Vs) a = (x.exp ᵥ* Vs / x.exp.sum) a := by
+    unfold Function.softmax
+    simp only [Function.exp, Matrix.vecMul, dotProduct, Function.sum,
+      finsum_eq_sum_of_fintype]
+    change (∑ j, (Exp.exp (x j) / (∑ j, Exp.exp (x j))) * Vs j a) =
+      ((∑ j, Exp.exp (x j) * Vs j a) / (∑ j, Exp.exp (x j)))
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    exact div_mul_eq_mul_div₀ (Exp.exp (x j)) (Vs j a) (∑ j, Exp.exp (x j))
+  rw [show (Q[i] ᵥ* K[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ / √(d_z : ℝ)) = x from rfl,
+    show V[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)] = Vs from rfl] at hia
+  rw [hsoft] at hia
+  dsimp only [x, Vs] at hia
   rw [hvec] at hia
   refine hia.trans (XEq.of.Eq ?_)
   have hwin (j : Fin n):
@@ -72,7 +87,7 @@ private lemma main
       (Vᵀ a)[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)] =
       (fun k : Fin n => Eexp[i][k] * V k a)[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)].sum := by
     simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
-      Matrix.getElem_apply, Matrix.transpose_apply, getElem_fin_fin_apply]
+      Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin_fin_apply]
   have hset:
     Finset.univ.filter (fun x : Fin n =>
         (x : ℕ) ∈ Set.Ico (i - (n - 1) : ℕ) ((i : ℕ) + 1)) = Finset.Icc 0 i := by
@@ -91,7 +106,7 @@ private lemma main
       (fun k : Fin n => Eexp[i][k] * V k a) (i - (n - 1) : ℕ) ((i : ℕ) + 1 : ℕ)]
     rw [← Finset.sum_filter, hset]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [getElem_fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
+    simp only [GetElem.fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
       Matrix.div_apply, Matrix.mul_apply, Matrix.transpose_apply, dotProduct, _root_.mul_comm]
   have hden:
     Eexp[i][(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)].sum =
@@ -100,7 +115,7 @@ private lemma main
     rw [← Sum_IteIn_Ico.eq.SumGetSlice.fun Eexp[i] (i - (n - 1) : ℕ) ((i : ℕ) + 1 : ℕ)]
     rw [← Finset.sum_filter, hset]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [getElem_fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
+    simp only [GetElem.fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
       Matrix.div_apply, Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
   rw [hnum, hden]
   simp only [Matrix.of_apply, HDiv.hDiv, Finset.sum_apply, Pi.smul_apply,

@@ -40,6 +40,8 @@ variable {k : Type*} [Field k]
 
 variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
 
+variable {F : Type*} [Field F] [Algebra k F]
+
 section Lemma18_11_Helpers
 
 attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing

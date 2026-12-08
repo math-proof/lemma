@@ -1,18 +1,20 @@
 module
-
-public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part3
-
-public section
-
 open MathlibExt.NumberTheory.RothAuxiliary
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex)
+
 [rothMvHasse_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
-  {m : ℕ} [CommSemiring R]
+@[path]
+private lemma main
+  [CommSemiring R]
+  {m : ℕ}
+-- given
   (i k : RothMvIndex m) (P : MvPolynomial (Fin m) R) :
 -- imply
   (rothMvHasse i P).coeff k =
@@ -32,7 +34,8 @@ public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvInd
     intro j hj hne
     split_ifs with heq
     ·
-      if hle : i ≤ j then
+      obtain hle | hle := Classical.em (i ≤ j)
+      ·
         exfalso
         apply hne
         ext h
@@ -40,7 +43,7 @@ public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvInd
         have hleh := hle h
         simp only [Finsupp.add_apply]
         apply (tsub_eq_iff_eq_add_of_le hleh).mp heqh
-      else
+      ·
         obtain ⟨h, hh⟩ := not_forall.mp hle
         have hh' : j h < i h := Nat.not_le.mp hh
         have hz : (Nat.choose (j h) (i h) : R) = 0 := by
@@ -54,5 +57,5 @@ public theorem Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvInd
     simp
 
 
--- updated on 2026-12-07
 -- created on 2026-10-21
+-- updated on 2026-12-08

@@ -1,18 +1,20 @@
 module
-
-public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part3
-
-public section
-
 open MathlibExt.NumberTheory.RothAuxiliary
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.RothKronecker.eq.Sum_Monomial)
+
 [rothKronecker_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Fin.RothKronecker.eq.Sum_Monomial
-  {m : ℕ} [Field K]
+@[path]
+private lemma main
+  [Field K]
+  {m : ℕ}
+-- given
   (D : ℕ) (P : MvPolynomial (Fin m) K) :
 -- imply
   rothKronecker D P =
@@ -40,12 +42,12 @@ public theorem Fin.RothKronecker.eq.Sum_Monomial
         apply Finset.sum_congr rfl
         intro a _
         exact Nat.mul_comm _ _
-  conv_lhs => rw [← MvPolynomial.support_sum_monomial_coeff P]
+  conv_lhs => rw [← P.support_sum_monomial_coeff]
   rw [map_sum]
   apply Finset.sum_congr rfl
   intro i _
   apply rothKronecker_monomial
 
 
--- updated on 2026-11-13
 -- created on 2026-10-21
+-- updated on 2026-12-08

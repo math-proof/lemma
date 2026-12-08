@@ -75,7 +75,7 @@ private lemma Fun
     intro j
     change row[j] = sl[j.cast h_idx]
     dsimp only [row, sl]
-    rw [getElem_fin_apply]
+    rw [GetElem.fin_apply]
     unfold Function.splitAt Function.array_slice
     dsimp only
     apply congrArg v

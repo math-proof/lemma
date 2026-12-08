@@ -19,8 +19,10 @@ not on bare function types, so there is no overlap.
 
 @[expose] public section
 
+namespace GetElem
+
 /-- The instance above is definitional, so `simp` can also reduce a Nat-indexed read. -/
-@[simp] theorem getElem_fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : ℕ) (h : i < n) :
+@[simp] theorem fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : ℕ) (h : i < n) :
     f[i] = f ⟨i, h⟩ :=
   rfl
 
@@ -29,17 +31,19 @@ not on bare function types, so there is no overlap.
 This holds definitionally through core's `Fin.instGetElemFinVal` lift of the Nat instance together
 with `get_elem_tactic` discharging `i.1 < n` by `i.2`; no dedicated `Fin n`-indexed instance is
 needed (adding one clashes with the core lift and breaks `(Fin.castAdd d)[a]`-style reads). -/
-@[simp] theorem getElem_fin_fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : Fin n) :
+@[simp] theorem fin_fin_apply {n : ℕ} {α : Type*} (f : Fin n → α) (i : Fin n) :
     f[i] = f i :=
   rfl
 
 /-- `f i` with `i : Fin n` equals the `GetElem` read `f[i]`; the `Fin n` index is coerced to
 `ℕ` and discharged by `get_elem_tactic`.
 
-Deliberately *not* a `@[simp]` lemma. With `getElem_fin_apply` in the default simp set it forms
+Deliberately *not* a `@[simp]` lemma. With `GetElem.fin_apply` in the default simp set it forms
 the cycle `f i → f[i] → f ⟨(i:ℕ), _⟩ → …` which overflows `maxRecDepth`, and even alone an
-unanchored `simp only [getElem_fin]` (LHS `?f ?i` is all metavariables) can diverge. Invoke it
-with the function anchored, e.g. `simp only [getElem_fin f]`, or `rw [getElem_fin f i]`. -/
-theorem getElem_fin {n : ℕ} {α : Type*} (f : Fin n → α) (i : Fin n) :
+unanchored `simp only [GetElem.fin]` (LHS `?f ?i` is all metavariables) can diverge. Invoke it
+with the function anchored, e.g. `simp only [GetElem.fin f]`, or `rw [GetElem.fin f i]`. -/
+theorem fin {n : ℕ} {α : Type*} (f : Fin n → α) (i : Fin n) :
     f i = f[i] :=
   rfl
+
+end GetElem

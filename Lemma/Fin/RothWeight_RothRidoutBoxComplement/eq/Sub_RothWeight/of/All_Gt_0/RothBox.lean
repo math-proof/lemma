@@ -31,7 +31,7 @@ private lemma main
       rw [GetRothRidoutBoxComplement.eq.Sub.of.RothBox,
         Nat.cast_sub (Nat.le_of_lt_succ (j h).isLt)]
       have hr0 : (r[h] : ℝ) ≠ 0 := by exact_mod_cast (hr h).ne'
-      simp only [getElem_fin_fin_apply] at hr0 ⊢
+      simp only [GetElem.fin_fin_apply] at hr0 ⊢
       field_simp
     _ = (m : ℝ) - rothWeight r (fun h ↦ j h) := by
       rw [Finset.sum_sub_distrib]

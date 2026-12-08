@@ -56,6 +56,8 @@ variable {k : Type*} [Field k]
 
 variable {F₁ : Type*} {F₂ : Type*} [Field F₁] [Field F₂]
 
+variable {F : Type*} [Field F] [Algebra k F]
+
 def localizationSubalgebraCarrier (S : Subalgebra k F) [IsFractionRing S F]
     (𝔭 : Ideal S) [𝔭.IsPrime] : Set F :=
   {x : F | ∃ (a : S) (b : 𝔭.primeCompl),

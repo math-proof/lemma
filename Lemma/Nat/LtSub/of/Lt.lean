@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Le_Sub.is.LeAdd.of.Le
+public import Lemma.Nat.Le_Sub.is.LeAdd.of.Le
 public import Lemma.Nat.Sub.eq.Zero.of.Lt
 open Nat
 public section

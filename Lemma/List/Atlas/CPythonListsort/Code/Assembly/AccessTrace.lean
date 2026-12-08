@@ -1,47 +1,17 @@
 module
-
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part7
 public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part9
+public import Instance.CPythonListsort.Code.Assembly.AccessTrace
+open CPythonListsort CPythonListsort.MergeMemorySnapshot CPythonListsort.AccessTrace CPythonListsort.AccessTrace.TraceResult CPythonListsort.AccessEvent
 
-public section
-
-open CPythonListsort.MergeMemorySnapshot CPythonListsort.AccessTrace
-
-
-namespace CPythonListsort.AccessEvent
-
-public instance {event : AccessEvent} : Decidable (InBounds event) :=
-  inferInstanceAs (Decidable (0 ≤ event.index ∧ event.index < Int.ofNat event.extent))
-
-public instance {event : AccessEvent} : Decidable (TempPayloadLive event) := by
-  unfold TempPayloadLive
-  cases event.region <;> infer_instance
-
-end CPythonListsort.AccessEvent
-
-namespace CPythonListsort.AccessTrace
-
-public instance {trace : AccessTrace} : Decidable (allAccessesInBounds trace) := by
-  unfold allAccessesInBounds
-  infer_instance
-
-public instance {trace : AccessTrace} : Decidable (tempPayloadAccessesLive trace) := by
-  unfold tempPayloadAccessesLive
-  infer_instance
-
-end CPythonListsort.AccessTrace
-
-
-namespace CPythonListsort.MergeMemorySnapshot
 
 /--
 [ext](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma ext
+private lemma main
   {left right : MergeMemorySnapshot}
 -- given
   (backing : left.backing = right.backing)
@@ -57,15 +27,13 @@ public lemma ext
   cases right
   simp_all
 
-end CPythonListsort.MergeMemorySnapshot
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.MergeMemorySnapshot.ext := main
 
 /--
 [compose_empty_left](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma compose_empty_left
+private lemma compose_empty_left
   {trace : AccessTrace} :
 -- imply
   compose empty trace = trace := by
@@ -73,15 +41,13 @@ public lemma compose_empty_left
   cases trace
   simp [compose, empty]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.compose_empty_left := compose_empty_left
 
 /--
 [compose_empty_right](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma compose_empty_right
+private lemma compose_empty_right
   {trace : AccessTrace} :
 -- imply
   compose trace empty = trace := by
@@ -89,15 +55,13 @@ public lemma compose_empty_right
   cases trace
   simp [compose, empty]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.compose_empty_right := compose_empty_right
 
 /--
 [compose_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma compose_assoc
+private lemma compose_assoc
   {first second third : AccessTrace} :
 -- imply
   compose (compose first second) third = compose first (compose second third) := by
@@ -107,89 +71,77 @@ public lemma compose_assoc
   cases third
   simp [compose, List.append_assoc, Bool.or_assoc]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.compose_assoc := compose_assoc
 
 /--
 [fuelExhausted_compose](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_compose
+private lemma fuelExhausted_compose
   {earlier later : AccessTrace} :
 -- imply
   (compose earlier later).fuelExhausted = (earlier.fuelExhausted || later.fuelExhausted) := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.fuelExhausted_compose := fuelExhausted_compose
 
 /--
 [policyEvents_compose](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_compose
+private lemma policyEvents_compose
   {earlier later : AccessTrace} :
 -- imply
   (compose earlier later).policyEvents = earlier.policyEvents ++ later.policyEvents := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.policyEvents_compose := policyEvents_compose
 
 /--
 [policyEvents_empty](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_empty :
+private lemma policyEvents_empty :
 -- imply
   empty.policyEvents = [] := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.policyEvents_empty := policyEvents_empty
 
 /--
 [policyEvents_singletonPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_singletonPolicyEvent
+private lemma policyEvents_singletonPolicyEvent
   {event : PolicyEvent} :
 -- imply
   (singletonPolicyEvent event).policyEvents = [event] := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.policyEvents_singletonPolicyEvent := policyEvents_singletonPolicyEvent
 
 /--
 [policyEvents_singletonFormedRun](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_singletonFormedRun
+private lemma policyEvents_singletonFormedRun
   {event : PendingPushEvent} :
 -- imply
   (singletonFormedRun event).policyEvents = [.formed event] := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.policyEvents_singletonFormedRun := policyEvents_singletonFormedRun
 
 /--
 [fuelExhausted_compose_eq_false](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_compose_eq_false
+private lemma fuelExhausted_compose_eq_false
   {earlier later : AccessTrace} :
 -- imply
   (compose earlier later).fuelExhausted = false ↔ earlier.fuelExhausted = false ∧ later.fuelExhausted = false := by
@@ -198,23 +150,19 @@ public lemma fuelExhausted_compose_eq_false
     cases hLater : later.fuelExhausted <;>
     simp [compose, hEarlier, hLater]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.fuelExhausted_compose_eq_false := fuelExhausted_compose_eq_false
 
 /--
 [allAccessesInBounds_empty](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma allAccessesInBounds_empty :
+private lemma allAccessesInBounds_empty :
 -- imply
   empty.allAccessesInBounds := by
 -- proof
   simp [allAccessesInBounds, empty]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.allAccessesInBounds_empty := allAccessesInBounds_empty
 
 public lemma allAccessesInBounds_compose
     {earlier later : AccessTrace} :
@@ -229,17 +177,13 @@ public lemma allAccessesInBounds_compose
     | inl he => exact h₁ event he
     | inr he => exact h₂ event he
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.allAccessesInBounds_compose := allAccessesInBounds_compose
 
 public lemma tempPayloadAccessesLive_empty :
     empty.tempPayloadAccessesLive := by
   simp [tempPayloadAccessesLive, empty]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.tempPayloadAccessesLive_empty := tempPayloadAccessesLive_empty
 
 public lemma tempPayloadAccessesLive_compose
     {earlier later : AccessTrace} :
@@ -254,61 +198,56 @@ public lemma tempPayloadAccessesLive_compose
     | inl he => exact h₁ event he
     | inr he => exact h₂ event he
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.tempPayloadAccessesLive_compose := tempPayloadAccessesLive_compose
 
 /--
 [stackDepthMax_empty](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_empty :
+private lemma stackDepthMax_empty :
 -- imply
   empty.stackDepthMax = 0 := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.stackDepthMax_empty := stackDepthMax_empty
 
 /--
 [stackDepthMax_singletonPushDepth](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_singletonPushDepth
+private lemma stackDepthMax_singletonPushDepth
   {depth : Nat} :
 -- imply
   (singletonPushDepth depth).stackDepthMax = depth := by
 -- proof
   simp [stackDepthMax, singletonPushDepth]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.stackDepthMax_singletonPushDepth := stackDepthMax_singletonPushDepth
 
 /--
 [stackDepthMax_singletonFormedRun](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_singletonFormedRun
+private lemma stackDepthMax_singletonFormedRun
   {event : PendingPushEvent} :
 -- imply
   (singletonFormedRun event).stackDepthMax = event.depthAfter := by
 -- proof
   simp [stackDepthMax, singletonFormedRun]
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.stackDepthMax_singletonFormedRun := stackDepthMax_singletonFormedRun
 
 /--
 [foldl_max_eq_max_foldl_zero](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-private theorem foldl_max_eq_max_foldl_zero (depths : List Nat) (initial : Nat) :
+private lemma foldl_max_eq_max_foldl_zero
+  (depths : List Nat) (initial : Nat) :
+-- imply
   depths.foldl Nat.max initial =
     Nat.max initial (depths.foldl Nat.max 0) := by
+-- proof
   induction depths generalizing initial with
   | nil => simp
   | cons depth depths ih =>
@@ -318,61 +257,53 @@ private theorem foldl_max_eq_max_foldl_zero (depths : List Nat) (initial : Nat) 
     rw [hZero]
     ac_rfl
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace
+public alias CPythonListsort.AccessTrace.foldl_max_eq_max_foldl_zero := foldl_max_eq_max_foldl_zero
 
 /--
 [stackDepthMax_compose](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_compose
+private lemma stackDepthMax_compose
   {earlier later : AccessTrace} :
 -- imply
   (compose earlier later).stackDepthMax = Nat.max earlier.stackDepthMax later.stackDepthMax := by
 -- proof
   simp only [stackDepthMax, compose, List.foldl_append]
-  exact foldl_max_eq_max_foldl_zero later.pushDepths
+  exact _root_.foldl_max_eq_max_foldl_zero later.pushDepths
     (earlier.pushDepths.foldl Nat.max 0)
 
-end CPythonListsort.AccessTrace
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.stackDepthMax_compose := stackDepthMax_compose
 
 /--
 [erase_pure](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_pure
+private lemma erase_pure
   {value : α} :
 -- imply
-  (pure value).erase = some value := by
+  (TraceResult.pure value).erase = some value := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_pure := erase_pure
 
 /--
 [erase_failure](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_failure :
+private lemma erase_failure :
 -- imply
-  (failure : TraceResult α).erase = none := by
+  (TraceResult.failure : TraceResult α).erase = none := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_failure := erase_failure
 
 /--
 [erase_map](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_map
+private lemma erase_map
   {transform : α → β}
   {current : TraceResult α} :
 -- imply
@@ -380,15 +311,13 @@ public lemma erase_map
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_map := erase_map
 
 /--
 [result_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma result_prependMemoryEvent
+private lemma result_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -396,15 +325,13 @@ public lemma result_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.result_prependMemoryEvent := result_prependMemoryEvent
 
 /--
 [result_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma result_appendMemoryEvent
+private lemma result_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -412,15 +339,13 @@ public lemma result_appendMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.result_appendMemoryEvent := result_appendMemoryEvent
 
 /--
 [erase_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_prependMemoryEvent
+private lemma erase_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -428,15 +353,13 @@ public lemma erase_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_prependMemoryEvent := erase_prependMemoryEvent
 
 /--
 [erase_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_appendMemoryEvent
+private lemma erase_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -444,15 +367,13 @@ public lemma erase_appendMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_appendMemoryEvent := erase_appendMemoryEvent
 
 /--
 [result_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma result_recordSuccessMemoryEvent
+private lemma result_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -462,15 +383,13 @@ public lemma result_recordSuccessMemoryEvent
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose,
       AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.result_recordSuccessMemoryEvent := result_recordSuccessMemoryEvent
 
 /--
 [erase_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_recordSuccessMemoryEvent
+private lemma erase_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -479,15 +398,13 @@ public lemma erase_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, TraceResult.erase, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_recordSuccessMemoryEvent := erase_recordSuccessMemoryEvent
 
 /--
 [result_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma result_appendPolicyEvent
+private lemma result_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -495,15 +412,13 @@ public lemma result_appendPolicyEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.result_appendPolicyEvent := result_appendPolicyEvent
 
 /--
 [erase_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_appendPolicyEvent
+private lemma erase_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -511,15 +426,13 @@ public lemma erase_appendPolicyEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_appendPolicyEvent := erase_appendPolicyEvent
 
 /--
 [result_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma result_recordSuccessPolicyEvent
+private lemma result_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -529,15 +442,13 @@ public lemma result_recordSuccessPolicyEvent
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose,
       AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.result_recordSuccessPolicyEvent := result_recordSuccessPolicyEvent
 
 /--
 [erase_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_recordSuccessPolicyEvent
+private lemma erase_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -546,15 +457,13 @@ public lemma erase_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, TraceResult.erase, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_recordSuccessPolicyEvent := erase_recordSuccessPolicyEvent
 
 /--
 [accesses_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma accesses_prependMemoryEvent
+private lemma accesses_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -562,15 +471,13 @@ public lemma accesses_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.accesses_prependMemoryEvent := accesses_prependMemoryEvent
 
 /--
 [accesses_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma accesses_appendMemoryEvent
+private lemma accesses_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -579,15 +486,13 @@ public lemma accesses_appendMemoryEvent
   simp [appendMemoryEvent, AccessTrace.compose,
     AccessTrace.singletonMemoryEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.accesses_appendMemoryEvent := accesses_appendMemoryEvent
 
 /--
 [pushDepths_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushDepths_prependMemoryEvent
+private lemma pushDepths_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -595,15 +500,13 @@ public lemma pushDepths_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.pushDepths_prependMemoryEvent := pushDepths_prependMemoryEvent
 
 /--
 [pushDepths_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushDepths_appendMemoryEvent
+private lemma pushDepths_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -612,15 +515,13 @@ public lemma pushDepths_appendMemoryEvent
   simp [appendMemoryEvent, AccessTrace.compose,
     AccessTrace.singletonMemoryEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.pushDepths_appendMemoryEvent := pushDepths_appendMemoryEvent
 
 /--
 [memoryEvents_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_prependMemoryEvent
+private lemma memoryEvents_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -628,15 +529,13 @@ public lemma memoryEvents_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_prependMemoryEvent := memoryEvents_prependMemoryEvent
 
 /--
 [memoryEvents_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_appendMemoryEvent
+private lemma memoryEvents_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -644,15 +543,13 @@ public lemma memoryEvents_appendMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_appendMemoryEvent := memoryEvents_appendMemoryEvent
 
 /--
 [memoryEvents_recordSuccessMemoryEvent_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_recordSuccessMemoryEvent_of_eq_some
+private lemma memoryEvents_recordSuccessMemoryEvent_of_eq_some
   {current : TraceResult α}
   {event : α → MergeMemoryEvent}
   {value : α}
@@ -663,15 +560,13 @@ public lemma memoryEvents_recordSuccessMemoryEvent_of_eq_some
 -- proof
   simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_recordSuccessMemoryEvent_of_eq_some := memoryEvents_recordSuccessMemoryEvent_of_eq_some
 
 /--
 [policyEvents_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_prependMemoryEvent
+private lemma policyEvents_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -679,15 +574,13 @@ public lemma policyEvents_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_prependMemoryEvent := policyEvents_prependMemoryEvent
 
 /--
 [policyEvents_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_appendMemoryEvent
+private lemma policyEvents_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -696,15 +589,13 @@ public lemma policyEvents_appendMemoryEvent
   simp [appendMemoryEvent, AccessTrace.compose,
     AccessTrace.singletonMemoryEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_appendMemoryEvent := policyEvents_appendMemoryEvent
 
 /--
 [policyEvents_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_recordSuccessMemoryEvent
+private lemma policyEvents_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -714,15 +605,13 @@ public lemma policyEvents_recordSuccessMemoryEvent
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose,
       AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_recordSuccessMemoryEvent := policyEvents_recordSuccessMemoryEvent
 
 /--
 [policyEvents_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_appendPolicyEvent
+private lemma policyEvents_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -730,15 +619,13 @@ public lemma policyEvents_appendPolicyEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_appendPolicyEvent := policyEvents_appendPolicyEvent
 
 /--
 [policyEvents_recordSuccessPolicyEvent_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_recordSuccessPolicyEvent_of_eq_some
+private lemma policyEvents_recordSuccessPolicyEvent_of_eq_some
   {current : TraceResult α}
   {event : α → PolicyEvent}
   {value : α}
@@ -749,15 +636,13 @@ public lemma policyEvents_recordSuccessPolicyEvent_of_eq_some
 -- proof
   simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_recordSuccessPolicyEvent_of_eq_some := policyEvents_recordSuccessPolicyEvent_of_eq_some
 
 /--
 [policyEvents_recordSuccessPolicyEvent_of_eq_none](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_recordSuccessPolicyEvent_of_eq_none
+private lemma policyEvents_recordSuccessPolicyEvent_of_eq_none
   {current : TraceResult α}
   {event : α → PolicyEvent}
 -- given
@@ -767,15 +652,13 @@ public lemma policyEvents_recordSuccessPolicyEvent_of_eq_none
 -- proof
   simp [recordSuccessPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_recordSuccessPolicyEvent_of_eq_none := policyEvents_recordSuccessPolicyEvent_of_eq_none
 
 /--
 [fuelExhausted_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_prependMemoryEvent
+private lemma fuelExhausted_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -783,15 +666,13 @@ public lemma fuelExhausted_prependMemoryEvent
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.fuelExhausted_prependMemoryEvent := fuelExhausted_prependMemoryEvent
 
 /--
 [fuelExhausted_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_appendMemoryEvent
+private lemma fuelExhausted_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -800,15 +681,13 @@ public lemma fuelExhausted_appendMemoryEvent
   simp [appendMemoryEvent, AccessTrace.compose,
     AccessTrace.singletonMemoryEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.fuelExhausted_appendMemoryEvent := fuelExhausted_appendMemoryEvent
 
 /--
 [accesses_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma accesses_recordSuccessMemoryEvent
+private lemma accesses_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -817,15 +696,13 @@ public lemma accesses_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.accesses_recordSuccessMemoryEvent := accesses_recordSuccessMemoryEvent
 
 /--
 [pushDepths_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushDepths_recordSuccessMemoryEvent
+private lemma pushDepths_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -834,15 +711,13 @@ public lemma pushDepths_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.pushDepths_recordSuccessMemoryEvent := pushDepths_recordSuccessMemoryEvent
 
 /--
 [fuelExhausted_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_recordSuccessMemoryEvent
+private lemma fuelExhausted_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -851,15 +726,13 @@ public lemma fuelExhausted_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.fuelExhausted_recordSuccessMemoryEvent := fuelExhausted_recordSuccessMemoryEvent
 
 /--
 [allAccessesInBounds_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma allAccessesInBounds_recordSuccessMemoryEvent
+private lemma allAccessesInBounds_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -868,15 +741,13 @@ public lemma allAccessesInBounds_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, AccessTrace.allAccessesInBounds, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.allAccessesInBounds_recordSuccessMemoryEvent := allAccessesInBounds_recordSuccessMemoryEvent
 
 /--
 [tempPayloadAccessesLive_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma tempPayloadAccessesLive_recordSuccessMemoryEvent
+private lemma tempPayloadAccessesLive_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -885,15 +756,13 @@ public lemma tempPayloadAccessesLive_recordSuccessMemoryEvent
   cases hresult : current.result <;>
     simp [recordSuccessMemoryEvent, appendMemoryEvent, AccessTrace.compose, AccessTrace.singletonMemoryEvent, AccessTrace.tempPayloadAccessesLive, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.tempPayloadAccessesLive_recordSuccessMemoryEvent := tempPayloadAccessesLive_recordSuccessMemoryEvent
 
 /--
 [stackDepthMax_prependMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_prependMemoryEvent
+private lemma stackDepthMax_prependMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -902,15 +771,13 @@ public lemma stackDepthMax_prependMemoryEvent
   simp only [prependMemoryEvent, AccessTrace.stackDepthMax,
     AccessTrace.compose, AccessTrace.singletonMemoryEvent, List.nil_append]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.stackDepthMax_prependMemoryEvent := stackDepthMax_prependMemoryEvent
 
 /--
 [stackDepthMax_appendMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_appendMemoryEvent
+private lemma stackDepthMax_appendMemoryEvent
   {current : TraceResult α}
   {event : MergeMemoryEvent} :
 -- imply
@@ -919,15 +786,13 @@ public lemma stackDepthMax_appendMemoryEvent
   simp only [appendMemoryEvent, AccessTrace.stackDepthMax,
     AccessTrace.compose, AccessTrace.singletonMemoryEvent, List.append_nil]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.stackDepthMax_appendMemoryEvent := stackDepthMax_appendMemoryEvent
 
 /--
 [stackDepthMax_recordSuccessMemoryEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_recordSuccessMemoryEvent
+private lemma stackDepthMax_recordSuccessMemoryEvent
   {current : TraceResult α}
   {event : α → MergeMemoryEvent} :
 -- imply
@@ -936,17 +801,15 @@ public lemma stackDepthMax_recordSuccessMemoryEvent
   cases hresult : current.result
   · simp [recordSuccessMemoryEvent, hresult]
   · simp [recordSuccessMemoryEvent, hresult]
-    exact stackDepthMax_appendMemoryEvent
+    exact _root_.stackDepthMax_appendMemoryEvent
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.stackDepthMax_recordSuccessMemoryEvent := stackDepthMax_recordSuccessMemoryEvent
 
 /--
 [accesses_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma accesses_appendPolicyEvent
+private lemma accesses_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -955,15 +818,13 @@ public lemma accesses_appendPolicyEvent
   simp [appendPolicyEvent, AccessTrace.compose,
     AccessTrace.singletonPolicyEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.accesses_appendPolicyEvent := accesses_appendPolicyEvent
 
 /--
 [pushDepths_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushDepths_appendPolicyEvent
+private lemma pushDepths_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -972,15 +833,13 @@ public lemma pushDepths_appendPolicyEvent
   simp [appendPolicyEvent, AccessTrace.compose,
     AccessTrace.singletonPolicyEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.pushDepths_appendPolicyEvent := pushDepths_appendPolicyEvent
 
 /--
 [memoryEvents_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_appendPolicyEvent
+private lemma memoryEvents_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -989,15 +848,13 @@ public lemma memoryEvents_appendPolicyEvent
   simp [appendPolicyEvent, AccessTrace.compose,
     AccessTrace.singletonPolicyEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_appendPolicyEvent := memoryEvents_appendPolicyEvent
 
 /--
 [fuelExhausted_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_appendPolicyEvent
+private lemma fuelExhausted_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -1006,15 +863,13 @@ public lemma fuelExhausted_appendPolicyEvent
   simp [appendPolicyEvent, AccessTrace.compose,
     AccessTrace.singletonPolicyEvent]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.fuelExhausted_appendPolicyEvent := fuelExhausted_appendPolicyEvent
 
 /--
 [accesses_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma accesses_recordSuccessPolicyEvent
+private lemma accesses_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1024,15 +879,13 @@ public lemma accesses_recordSuccessPolicyEvent
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose,
       AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.accesses_recordSuccessPolicyEvent := accesses_recordSuccessPolicyEvent
 
 /--
 [pushDepths_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushDepths_recordSuccessPolicyEvent
+private lemma pushDepths_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1041,15 +894,13 @@ public lemma pushDepths_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.pushDepths_recordSuccessPolicyEvent := pushDepths_recordSuccessPolicyEvent
 
 /--
 [memoryEvents_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_recordSuccessPolicyEvent
+private lemma memoryEvents_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1058,15 +909,13 @@ public lemma memoryEvents_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_recordSuccessPolicyEvent := memoryEvents_recordSuccessPolicyEvent
 
 /--
 [fuelExhausted_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma fuelExhausted_recordSuccessPolicyEvent
+private lemma fuelExhausted_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1075,15 +924,13 @@ public lemma fuelExhausted_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.fuelExhausted_recordSuccessPolicyEvent := fuelExhausted_recordSuccessPolicyEvent
 
 /--
 [allAccessesInBounds_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma allAccessesInBounds_recordSuccessPolicyEvent
+private lemma allAccessesInBounds_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1092,15 +939,13 @@ public lemma allAccessesInBounds_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, AccessTrace.allAccessesInBounds, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.allAccessesInBounds_recordSuccessPolicyEvent := allAccessesInBounds_recordSuccessPolicyEvent
 
 /--
 [tempPayloadAccessesLive_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma tempPayloadAccessesLive_recordSuccessPolicyEvent
+private lemma tempPayloadAccessesLive_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1109,15 +954,13 @@ public lemma tempPayloadAccessesLive_recordSuccessPolicyEvent
   cases hresult : current.result <;>
     simp [recordSuccessPolicyEvent, appendPolicyEvent, AccessTrace.compose, AccessTrace.singletonPolicyEvent, AccessTrace.tempPayloadAccessesLive, hresult]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.tempPayloadAccessesLive_recordSuccessPolicyEvent := tempPayloadAccessesLive_recordSuccessPolicyEvent
 
 /--
 [stackDepthMax_appendPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_appendPolicyEvent
+private lemma stackDepthMax_appendPolicyEvent
   {current : TraceResult α}
   {event : PolicyEvent} :
 -- imply
@@ -1126,15 +969,13 @@ public lemma stackDepthMax_appendPolicyEvent
   simp only [appendPolicyEvent, AccessTrace.stackDepthMax,
     AccessTrace.compose, AccessTrace.singletonPolicyEvent, List.append_nil]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.stackDepthMax_appendPolicyEvent := stackDepthMax_appendPolicyEvent
 
 /--
 [stackDepthMax_recordSuccessPolicyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma stackDepthMax_recordSuccessPolicyEvent
+private lemma stackDepthMax_recordSuccessPolicyEvent
   {current : TraceResult α}
   {event : α → PolicyEvent} :
 -- imply
@@ -1143,17 +984,15 @@ public lemma stackDepthMax_recordSuccessPolicyEvent
   cases hresult : current.result
   · simp [recordSuccessPolicyEvent, hresult]
   · simp [recordSuccessPolicyEvent, hresult]
-    exact stackDepthMax_appendPolicyEvent
+    exact _root_.stackDepthMax_appendPolicyEvent
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.stackDepthMax_recordSuccessPolicyEvent := stackDepthMax_recordSuccessPolicyEvent
 
 /--
 [erase_bind](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_bind
+private lemma erase_bind
   {current : TraceResult α}
   {next : α → TraceResult β} :
 -- imply
@@ -1163,15 +1002,13 @@ public lemma erase_bind
   | mk result trace =>
     cases result <;> rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_bind := erase_bind
 
 /--
 [memoryEvents_bind_eq_nil](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_bind_eq_nil
+private lemma memoryEvents_bind_eq_nil
   {current : TraceResult α}
   {next : α → TraceResult β}
 -- given
@@ -1186,15 +1023,13 @@ public lemma memoryEvents_bind_eq_nil
   | some value =>
     simp [AccessTrace.compose, hcurrent, hnext value]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_bind_eq_nil := memoryEvents_bind_eq_nil
 
 /--
 [policyEvents_bind_eq_nil](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_bind_eq_nil
+private lemma policyEvents_bind_eq_nil
   {current : TraceResult α}
   {next : α → TraceResult β}
 -- given
@@ -1209,15 +1044,13 @@ public lemma policyEvents_bind_eq_nil
   | some value =>
     simp [AccessTrace.compose, hcurrent, hnext value]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_bind_eq_nil := policyEvents_bind_eq_nil
 
 /--
 [memoryEvents_map](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma memoryEvents_map
+private lemma memoryEvents_map
   {current : TraceResult α}
   {transform : α → β} :
 -- imply
@@ -1225,15 +1058,13 @@ public lemma memoryEvents_map
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.memoryEvents_map := memoryEvents_map
 
 /--
 [policyEvents_map](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_map
+private lemma policyEvents_map
   {current : TraceResult α}
   {transform : α → β} :
 -- imply
@@ -1241,15 +1072,13 @@ public lemma policyEvents_map
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_map := policyEvents_map
 
 /--
 [policyEvents_bind](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma policyEvents_bind
+private lemma policyEvents_bind
   {current : TraceResult α}
   {next : α → TraceResult β} :
 -- imply
@@ -1261,30 +1090,26 @@ public lemma policyEvents_bind
   rw [TraceResult.bind]
   cases current.result <;> simp [AccessTrace.compose]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.policyEvents_bind := policyEvents_bind
 
 /--
 [erase_markFuelExhausted](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_markFuelExhausted
+private lemma erase_markFuelExhausted
   {current : TraceResult α} :
 -- imply
   current.markFuelExhausted.erase = current.erase := by
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_markFuelExhausted := erase_markFuelExhausted
 
 /--
 [trace_captureAccess](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_captureAccess
+private lemma trace_captureAccess
   {kind : AccessKind}
   {region : AccessRegion}
   {index : Int}
@@ -1295,15 +1120,13 @@ public lemma trace_captureAccess
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_captureAccess := trace_captureAccess
 
 /--
 [trace_arrayRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_arrayRead
+private lemma trace_arrayRead
   {region : AccessRegion}
   {array : Array α}
   {index : Int} :
@@ -1312,15 +1135,13 @@ public lemma trace_arrayRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_arrayRead := trace_arrayRead
 
 /--
 [trace_arrayWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_arrayWrite
+private lemma trace_arrayWrite
   {region : AccessRegion}
   {array : Array α}
   {index : Int}
@@ -1330,15 +1151,13 @@ public lemma trace_arrayWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_arrayWrite := trace_arrayWrite
 
 /--
 [erase_captureAccess](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_captureAccess
+private lemma erase_captureAccess
   {kind : AccessKind}
   {region : AccessRegion}
   {index : Int}
@@ -1349,15 +1168,13 @@ public lemma erase_captureAccess
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_captureAccess := erase_captureAccess
 
 /--
 [erase_arrayRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_arrayRead
+private lemma erase_arrayRead
   {region : AccessRegion}
   {array : Array α}
   {index : Int} :
@@ -1366,15 +1183,13 @@ public lemma erase_arrayRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_arrayRead := erase_arrayRead
 
 /--
 [erase_arrayWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_arrayWrite
+private lemma erase_arrayWrite
   {region : AccessRegion}
   {array : Array α}
   {index : Int}
@@ -1383,17 +1198,16 @@ public lemma erase_arrayWrite
   (arrayWrite? region array index value).erase = if 0 ≤ index ∧ index.toNat < array.size then some (array.setIfInBounds index.toNat value) else none := by
 -- proof
   rfl
+
 /-! ## State-derived access wrappers -/
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_arrayWrite := erase_arrayWrite
 
 /--
 [trace_tempPayloadRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_tempPayloadRead
+private lemma trace_tempPayloadRead
   {storage : TempStorage κ ν}
   {index : Int} :
 -- imply
@@ -1407,19 +1221,17 @@ public lemma trace_tempPayloadRead
     | some cell =>
       cases cell <;>
         simp [tempPayloadRead?, TraceResult.bind, arrayRead?, captureAccess,
-          pure, failure, hNonnegative, hCell, AccessTrace.compose_empty_right]
+          TraceResult.pure, TraceResult.failure, hNonnegative, hCell, AccessTrace.compose_empty_right]
   · simp [tempPayloadRead?, TraceResult.bind, arrayRead?, captureAccess,
       hNonnegative]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_tempPayloadRead := trace_tempPayloadRead
 
 /--
 [trace_tempPayloadWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_tempPayloadWrite
+private lemma trace_tempPayloadWrite
   {storage : TempStorage κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1428,15 +1240,13 @@ public lemma trace_tempPayloadWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_tempPayloadWrite := trace_tempPayloadWrite
 
 /--
 [erase_tempPayloadRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_tempPayloadRead
+private lemma erase_tempPayloadRead
   {storage : TempStorage κ ν}
   {index : Int} :
 -- imply
@@ -1445,22 +1255,20 @@ public lemma erase_tempPayloadRead
   by_cases hNonnegative : 0 ≤ index
   · cases hCell : storage.cells[index.toNat]? with
     | none =>
-      simp [tempPayloadRead?, hNonnegative, hCell, erase_bind, erase_arrayRead]
+      simp [tempPayloadRead?, hNonnegative, hCell, _root_.erase_bind, _root_.erase_arrayRead]
     | some cell =>
       cases cell <;>
-        simp [tempPayloadRead?, hNonnegative, hCell, erase_bind, erase_arrayRead,
-          erase_failure, erase_pure]
-  · simp [tempPayloadRead?, hNonnegative, erase_bind, erase_arrayRead]
+        simp [tempPayloadRead?, hNonnegative, hCell, _root_.erase_bind, _root_.erase_arrayRead,
+          _root_.erase_failure, _root_.erase_pure]
+  · simp [tempPayloadRead?, hNonnegative, _root_.erase_bind, _root_.erase_arrayRead]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_tempPayloadRead := erase_tempPayloadRead
 
 /--
 [erase_tempPayloadWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_tempPayloadWrite
+private lemma erase_tempPayloadWrite
   {storage : TempStorage κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1468,17 +1276,15 @@ public lemma erase_tempPayloadWrite
   (tempPayloadWrite? storage index entry).erase = if 0 ≤ index ∧ index.toNat < storage.cells.size then some { storage with cells := storage.cells.setIfInBounds index.toNat (some entry) } else none := by
 -- proof
   by_cases hBounds : 0 ≤ index ∧ index.toNat < storage.cells.size <;>
-    simp [tempPayloadWrite?, hBounds, erase_map, erase_arrayWrite]
+    simp [tempPayloadWrite?, hBounds, _root_.erase_map, _root_.erase_arrayWrite]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_tempPayloadWrite := erase_tempPayloadWrite
 
 /--
 [erase_sortSliceKeysRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_sortSliceKeysRead
+private lemma erase_sortSliceKeysRead
   {slice : SortSlice κ ν}
   {index : Int} :
 -- imply
@@ -1486,15 +1292,13 @@ public lemma erase_sortSliceKeysRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_sortSliceKeysRead := erase_sortSliceKeysRead
 
 /--
 [erase_sortSliceValuesRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_sortSliceValuesRead
+private lemma erase_sortSliceValuesRead
   {slice : SortSlice κ ν}
   {index : Int} :
 -- imply
@@ -1502,15 +1306,13 @@ public lemma erase_sortSliceValuesRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_sortSliceValuesRead := erase_sortSliceValuesRead
 
 /--
 [erase_sortSliceKeysWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_sortSliceKeysWrite
+private lemma erase_sortSliceKeysWrite
   {slice : SortSlice κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1519,15 +1321,13 @@ public lemma erase_sortSliceKeysWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_sortSliceKeysWrite := erase_sortSliceKeysWrite
 
 /--
 [erase_sortSliceValuesWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_sortSliceValuesWrite
+private lemma erase_sortSliceValuesWrite
   {slice : SortSlice κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1536,15 +1336,13 @@ public lemma erase_sortSliceValuesWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_sortSliceValuesWrite := erase_sortSliceValuesWrite
 
 /--
 [trace_sortSliceKeysRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_sortSliceKeysRead
+private lemma trace_sortSliceKeysRead
   {slice : SortSlice κ ν}
   {index : Int} :
 -- imply
@@ -1552,15 +1350,13 @@ public lemma trace_sortSliceKeysRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_sortSliceKeysRead := trace_sortSliceKeysRead
 
 /--
 [trace_sortSliceValuesRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_sortSliceValuesRead
+private lemma trace_sortSliceValuesRead
   {slice : SortSlice κ ν}
   {index : Int} :
 -- imply
@@ -1568,15 +1364,13 @@ public lemma trace_sortSliceValuesRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_sortSliceValuesRead := trace_sortSliceValuesRead
 
 /--
 [trace_sortSliceKeysWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_sortSliceKeysWrite
+private lemma trace_sortSliceKeysWrite
   {slice : SortSlice κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1585,15 +1379,13 @@ public lemma trace_sortSliceKeysWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_sortSliceKeysWrite := trace_sortSliceKeysWrite
 
 /--
 [trace_sortSliceValuesWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_sortSliceValuesWrite
+private lemma trace_sortSliceValuesWrite
   {slice : SortSlice κ ν}
   {index : Int}
   {entry : SortSliceEntry κ ν} :
@@ -1602,15 +1394,13 @@ public lemma trace_sortSliceValuesWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_sortSliceValuesWrite := trace_sortSliceValuesWrite
 
 /--
 [erase_pendingRunRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_pendingRunRead
+private lemma erase_pendingRunRead
   {state : MergeState κ ν}
   {index : Int} :
 -- imply
@@ -1618,15 +1408,13 @@ public lemma erase_pendingRunRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_pendingRunRead := erase_pendingRunRead
 
 /--
 [erase_pendingRunWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_pendingRunWrite
+private lemma erase_pendingRunWrite
   {state : MergeState κ ν}
   {index : Int}
   {run : PendingRun} :
@@ -1634,17 +1422,15 @@ public lemma erase_pendingRunWrite
   (pendingRunWrite? state index run).erase = if 0 ≤ index ∧ index.toNat < state.pending.size then some { state with pending := state.pending.setIfInBounds index.toNat run } else none := by
 -- proof
   by_cases hBounds : 0 ≤ index ∧ index.toNat < state.pending.size <;>
-    simp [pendingRunWrite?, hBounds, erase_map, erase_arrayWrite]
+    simp [pendingRunWrite?, hBounds, _root_.erase_map, _root_.erase_arrayWrite]
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_pendingRunWrite := erase_pendingRunWrite
 
 /--
 [erase_pendingRunPowerWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_pendingRunPowerWrite
+private lemma erase_pendingRunPowerWrite
   {state : MergeState κ ν}
   {index : Int}
   {power : Nat} :
@@ -1653,15 +1439,13 @@ public lemma erase_pendingRunPowerWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.erase_pendingRunPowerWrite := erase_pendingRunPowerWrite
 
 /--
 [trace_pendingRunRead](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_pendingRunRead
+private lemma trace_pendingRunRead
   {state : MergeState κ ν}
   {index : Int} :
 -- imply
@@ -1669,15 +1453,13 @@ public lemma trace_pendingRunRead
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_pendingRunRead := trace_pendingRunRead
 
 /--
 [trace_pendingRunWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_pendingRunWrite
+private lemma trace_pendingRunWrite
   {state : MergeState κ ν}
   {index : Int}
   {run : PendingRun} :
@@ -1686,15 +1468,13 @@ public lemma trace_pendingRunWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort.AccessTrace.TraceResult
+public alias CPythonListsort.AccessTrace.TraceResult.trace_pendingRunWrite := trace_pendingRunWrite
 
 /--
 [trace_pendingRunPowerWrite](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_pendingRunPowerWrite
+private lemma trace_pendingRunPowerWrite
   {state : MergeState κ ν}
   {index : Int}
   {power : Nat} :
@@ -1703,15 +1483,13 @@ public lemma trace_pendingRunPowerWrite
 -- proof
   rfl
 
-end CPythonListsort.AccessTrace.TraceResult
-
-namespace CPythonListsort
+public alias CPythonListsort.AccessTrace.TraceResult.trace_pendingRunPowerWrite := trace_pendingRunPowerWrite
 
 /--
 [erase_AccessTrace.TraceResult.pushPendingRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_AccessTrace.TraceResult.pushPendingRunTraced
+private lemma erase_pushPendingRunTraced
   {state : MergeState κ ν}
   {run : PendingRun} :
 -- imply
@@ -1719,15 +1497,13 @@ public lemma erase_AccessTrace.TraceResult.pushPendingRunTraced
 -- proof
   rfl
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.erase_AccessTrace.TraceResult.pushPendingRunTraced := erase_pushPendingRunTraced
 
 /--
 [trace_AccessTrace.TraceResult.pushPendingRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_AccessTrace.TraceResult.pushPendingRunTraced
+private lemma trace_pushPendingRunTraced
   {state : MergeState κ ν}
   {run : PendingRun} :
 -- imply
@@ -1735,15 +1511,13 @@ public lemma trace_AccessTrace.TraceResult.pushPendingRunTraced
 -- proof
   simp [AccessTrace.TraceResult.pushPendingRunTraced, AccessTrace.singletonPushDepth]
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.trace_AccessTrace.TraceResult.pushPendingRunTraced := trace_pushPendingRunTraced
 
 /--
 [erase_AccessTrace.TraceResult.pushFormedRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma erase_AccessTrace.TraceResult.pushFormedRunTraced
+private lemma erase_pushFormedRunTraced
   {state : MergeState κ ν}
   {run : PendingRun}
   {naturalLength target remainingBefore : Nat} :
@@ -1752,15 +1526,13 @@ public lemma erase_AccessTrace.TraceResult.pushFormedRunTraced
 -- proof
   rfl
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.erase_AccessTrace.TraceResult.pushFormedRunTraced := erase_pushFormedRunTraced
 
 /--
 [trace_AccessTrace.TraceResult.pushFormedRunTraced](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma trace_AccessTrace.TraceResult.pushFormedRunTraced
+private lemma trace_pushFormedRunTraced
   {state : MergeState κ ν}
   {run : PendingRun}
   {naturalLength target remainingBefore : Nat} :
@@ -1769,15 +1541,13 @@ public lemma trace_AccessTrace.TraceResult.pushFormedRunTraced
 -- proof
   simp [AccessTrace.TraceResult.pushFormedRunTraced, AccessTrace.singletonFormedRun]
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.trace_AccessTrace.TraceResult.pushFormedRunTraced := trace_pushFormedRunTraced
 
 /--
 [AccessTrace.TraceResult.pushFormedRunTraced_legacyProjection](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma AccessTrace.TraceResult.pushFormedRunTraced_legacyProjection
+private lemma pushFormedRunTraced_legacyProjection
   {state : MergeState κ ν}
   {run : PendingRun}
   {naturalLength target remainingBefore : Nat} :
@@ -1788,46 +1558,40 @@ public lemma AccessTrace.TraceResult.pushFormedRunTraced_legacyProjection
   simp [AccessTrace.TraceResult.pushFormedRunTraced, AccessTrace.TraceResult.pushPendingRunTraced,
     AccessTrace.singletonFormedRun, AccessTrace.singletonPushDepth]
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.AccessTrace.TraceResult.pushFormedRunTraced_legacyProjection := pushFormedRunTraced_legacyProjection
 
 /--
 [AccessTrace.TraceResult.pushFormedRunTraced_policyEvent](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma AccessTrace.TraceResult.pushFormedRunTraced_policyEvent
+private lemma pushFormedRunTraced_policyEvent
   {state : MergeState κ ν}
   {run : PendingRun}
   {naturalLength target remainingBefore : Nat} :
 -- imply
   (AccessTrace.TraceResult.pushFormedRunTraced state run naturalLength target remainingBefore).trace.policyEvents = [.formed { run := RunSpan.ofPendingRun run, depthAfter := state.pending.size + 1, naturalLength := naturalLength, target := target, remainingBefore := remainingBefore }] ∧ (AccessTrace.TraceResult.pushFormedRunTraced state run naturalLength target remainingBefore).trace.pushDepths = [state.pending.size + 1] := by
 -- proof
-  simp [trace_AccessTrace.TraceResult.pushFormedRunTraced, AccessTrace.singletonFormedRun]
+  simp [_root_.trace_pushFormedRunTraced, AccessTrace.singletonFormedRun]
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.AccessTrace.TraceResult.pushFormedRunTraced_policyEvent := pushFormedRunTraced_policyEvent
 
 /--
 [forcedPushAtCapacity_records65](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma forcedPushAtCapacity_records65 :
+private lemma forcedPushAtCapacity_records65 :
 -- imply
   AccessTrace.TraceResult.accessTraceForcedPush.result.map Array.size = some 65 ∧ AccessTrace.TraceResult.accessTraceForcedPush.trace.pushDepths = [65] ∧ AccessTrace.TraceResult.accessTraceForcedPush.trace.stackDepthMax = 65 := by
 -- proof
   decide
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.forcedPushAtCapacity_records65 := forcedPushAtCapacity_records65
 
 /--
 [AccessTrace.TraceResult.pushPendingRunTraced_at_capacity](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma pushPendingRunTraced_at_capacity
+private lemma pushPendingRunTraced_at_capacity
   {state : MergeState κ ν}
   {run : PendingRun}
 -- given
@@ -1838,15 +1602,13 @@ public lemma pushPendingRunTraced_at_capacity
   simp [AccessTrace.TraceResult.pushPendingRunTraced, hDepth, MAX_MERGE_PENDING,
     AccessTrace.singletonPushDepth, AccessTrace.stackDepthMax]
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.pushPendingRunTraced_at_capacity := pushPendingRunTraced_at_capacity
 
 /--
 [AccessTrace.TraceResult.rejectedReleasedTempRead_is_observable](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma rejectedReleasedTempRead_is_observable :
+private lemma rejectedReleasedTempRead_is_observable :
 -- imply
   AccessTrace.TraceResult.rejectedReleasedTempRead.result = none ∧ AccessTrace.TraceResult.rejectedReleasedTempRead.trace.accesses = [{ kind := .read, region := .tempPayload .released, index := 0, extent := 0 }] ∧ ¬AccessTrace.TraceResult.rejectedReleasedTempRead.trace.allAccessesInBounds ∧ ¬AccessTrace.TraceResult.rejectedReleasedTempRead.trace.tempPayloadAccessesLive := by
 -- proof
@@ -1865,15 +1627,13 @@ public lemma rejectedReleasedTempRead_is_observable :
     AccessEvent.TempPayloadLive] at htrace herase ⊢
   exact ⟨herase, htrace ▸ rfl, by simp [htrace], by simp [htrace]⟩
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.rejectedReleasedTempRead_is_observable := rejectedReleasedTempRead_is_observable
 
 /--
 [AccessTrace.TraceResult.rejectedUninitializedTempRead_is_observable](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma rejectedUninitializedTempRead_is_observable :
+private lemma rejectedUninitializedTempRead_is_observable :
 -- imply
   AccessTrace.TraceResult.rejectedUninitializedTempRead.result = none ∧ AccessTrace.TraceResult.rejectedUninitializedTempRead.trace.accesses = [{ kind := .read, region := .tempPayload .inline, index := 0, extent := 1 }] ∧ AccessTrace.TraceResult.rejectedUninitializedTempRead.trace.allAccessesInBounds ∧ AccessTrace.TraceResult.rejectedUninitializedTempRead.trace.tempPayloadAccessesLive := by
 -- proof
@@ -1892,15 +1652,13 @@ public lemma rejectedUninitializedTempRead_is_observable :
     AccessEvent.TempPayloadLive] at htrace herase ⊢
   exact ⟨herase, htrace ▸ rfl, by simp [htrace], by simp [htrace]⟩
 
-end CPythonListsort
-
-namespace CPythonListsort
+public alias CPythonListsort.rejectedUninitializedTempRead_is_observable := rejectedUninitializedTempRead_is_observable
 
 /--
 [localTraceComposition_preserves_order](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/AccessTrace.lean)
 -/
 @[path]
-public lemma localTraceComposition_preserves_order :
+private lemma localTraceComposition_preserves_order :
 -- imply
   AccessTrace.TraceResult.orderedAccessRegression.trace.accesses = [{ kind := .read, region := .inputKeys, index := 1, extent := 2 }, { kind := .write, region := .synchronizedValues, index := 0, extent := 2 }] ∧ AccessTrace.TraceResult.orderedAccessRegression.trace.allAccessesInBounds ∧ AccessTrace.TraceResult.orderedAccessRegression.trace.tempPayloadAccessesLive := by
 -- proof
@@ -1931,7 +1689,6 @@ public lemma localTraceComposition_preserves_order :
     AccessTrace.tempPayloadAccessesLive, AccessEvent.InBounds,
     AccessEvent.TempPayloadLive]
 
-end CPythonListsort
-
+public alias CPythonListsort.localTraceComposition_preserves_order := localTraceComposition_preserves_order
 
 -- created on 2026-10-23

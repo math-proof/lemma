@@ -14,6 +14,16 @@ private lemma main
   unfold Tensor.item
   exact GetMul.eq.MulGetS.fin a.data b.data ⟨0, Nat.zero_lt_one⟩
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (a b : NDArray α []) :
+-- imply
+  (Mul.mul a b).item = a.item * b.item := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-07
--- updated on 2026-11-20
+-- updated on 2026-12-08

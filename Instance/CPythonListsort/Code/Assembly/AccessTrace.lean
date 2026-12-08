@@ -3,6 +3,9 @@
 module
 
 public import Def.CPythonListsort.Code.Assembly.AccessTrace
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part2
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part5
+public import Def.CPythonListsort.Code.Assembly.AccessTrace.Part6
 /-!
 # Compositional access and pending-push traces
 
@@ -37,5 +40,21 @@ namespace AccessEvent
 instance (event : AccessEvent) : Decidable event.InBounds :=
   inferInstanceAs (Decidable (0 ≤ event.index ∧ event.index < Int.ofNat event.extent))
 
+instance (event : AccessEvent) : Decidable (TempPayloadLive event) := by
+  unfold TempPayloadLive
+  cases event.region <;> infer_instance
+
 end AccessEvent
+
+namespace AccessTrace
+
+instance (trace : AccessTrace) : Decidable (allAccessesInBounds trace) := by
+  unfold allAccessesInBounds
+  infer_instance
+
+instance (trace : AccessTrace) : Decidable (tempPayloadAccessesLive trace) := by
+  unfold tempPayloadAccessesLive
+  infer_instance
+
+end AccessTrace
 end CPythonListsort

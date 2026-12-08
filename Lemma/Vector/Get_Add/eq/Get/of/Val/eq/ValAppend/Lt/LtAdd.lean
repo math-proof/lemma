@@ -37,7 +37,7 @@ private lemma Fun
 -- imply
   (a)[m + i] = (c)[i] := by
 -- proof
-  rw [getElem_fin_apply a (m + i) h₀, getElem_fin_apply c i h₁]
+  rw [GetElem.fin_apply a (m + i) h₀, GetElem.fin_apply c i h₁]
   have h₂' : List.ofFn a = List.ofFn b ++ List.ofFn c := by
     rw [show b ++ c = Fin.append b c from rfl] at h₂
     simpa [List.ofFn_fin_append] using h₂

@@ -1,7 +1,7 @@
-import Syntax.Probability.Expectation.Elab
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Probability.Rv
 open MeasureTheory
-open scoped ProbabilityTheory
 
 
 /--
@@ -19,11 +19,11 @@ private lemma main
   {y : Ω → β}
   {p : α × β → ENNReal}
 -- given
-  (hxy : AEMeasurable (x, y) π)
+  (hxy : AEMeasurable (fun ω => (x ω, y ω)) π)
   (hp : Measurable p)
-  (hjoint : π.map (x, y) = (μ.measure.prod ν.measure).withDensity p) :
+  (hjoint : π.map (fun ω => (x ω, y ω)) = (μ.measure.prod ν.measure).withDensity p) :
 -- imply
-  SinglePSpace π (x, y) := by
+  SinglePSpace π (fun ω => (x ω, y ω)) := by
 -- proof
   exact {
     toIsProbabilityMeasure := inferInstance
@@ -31,6 +31,5 @@ private lemma main
     exists_distribution := ⟨p, hp, hjoint⟩
   }
 
-
 -- created on 2026-10-07
--- updated on 2026-11-14
+-- updated on 2026-12-08

@@ -38,7 +38,7 @@ private lemma Fun
 -- imply
   x.sum[i] = (fun j : Fin m => x[j][i]).sum := by
 -- proof
-  simp only [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply, getElem_fin_fin_apply]
+  simp only [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply, GetElem.fin_fin_apply]
 
 
 -- created on 2025-10-11

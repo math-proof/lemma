@@ -1,19 +1,18 @@
 module
-
-public import Mathlib
 public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
-
-public section
-
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
 /--
+attribute generated:
+- [path](?lemma=Fin.RothMvVanishesBelow)
+
 [rothMvVanishesBelow_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)
 -/
-public theorem Fin.RothMvVanishesBelow
-  {m : ℕ} [CommRing R]
+@[path]
+private lemma main
+  [CommRing R]
+  {m : ℕ}
   {P Q : MvPolynomial (Fin m) R} {x : Fin m → R} {r : Fin m → ℕ} {a b : ℝ}
 -- given
   (hP : rothMvVanishesBelow P x r a)
@@ -43,3 +42,4 @@ public theorem Fin.RothMvVanishesBelow
 
 
 -- created on 2026-10-21
+-- updated on 2026-12-08

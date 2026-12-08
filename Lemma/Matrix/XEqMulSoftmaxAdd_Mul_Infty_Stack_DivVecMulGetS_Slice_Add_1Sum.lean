@@ -33,7 +33,7 @@ private lemma main
   funext i j
   unfold Matrix.of
   erw [Equiv.refl_apply, Equiv.refl_apply]
-  simp only [getElem_fin_fin_apply, Nat.add_zero]
+  simp only [GetElem.fin_fin_apply, Nat.add_zero]
   refine congrArg (fun z : ℤ =>
     (Hyperreal.ofReal ((Function.getSliceFin A.exp[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩ ᵥ*
         Function.getSliceFin V ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩ /

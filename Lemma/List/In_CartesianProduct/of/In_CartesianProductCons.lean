@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Set.In_CartesianProduct.is.EqLengthS.All_LtGetS
+public import Lemma.Set.In_CartesianProduct.is.EqLengthS.All_LtGetS
 open Set List
 public section
 

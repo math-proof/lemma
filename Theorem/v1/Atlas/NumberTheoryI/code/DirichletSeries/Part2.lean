@@ -28,7 +28,7 @@ variable {K : Type*} [Field K] {hG : IsGlobalField K}
 theorem size_mul (c d : ArakelovDivisor K hG) :
     (c * d).size = c.size * d.size := by
   simp only [size, mul_val]
-  exact finprod_mul_distrib c.hasFiniteMulSupport d.hasFiniteMulSupport
+  exact finprod_mul_distrib c.finite_support d.finite_support
 
 end ArakelovDivisor
 end

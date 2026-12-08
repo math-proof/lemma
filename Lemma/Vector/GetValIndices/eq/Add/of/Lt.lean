@@ -41,7 +41,7 @@ private lemma Fun_nat
   (Slice.indices ⟨j, (n + j : ℕ), 1⟩ (n + j))[i] = i + j := by
 -- proof
   unfold Slice.indices
-  rw [getElem_fin_apply]
+  rw [GetElem.fin_apply]
   exact GetIndices.eq.Add j n ⟨i, h⟩
 
 @[path]

@@ -54,7 +54,7 @@ private lemma Fun
   ↑(Slice.indices ⟨a, b, d⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a).toNat + d * ↑i := by
 -- proof
   unfold Slice.indices
-  rw [getElem_fin_fin_apply]
+  rw [GetElem.fin_fin_apply]
   exact main h_d i
 
 

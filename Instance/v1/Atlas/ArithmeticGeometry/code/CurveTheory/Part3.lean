@@ -46,13 +46,19 @@ attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing
 
 noncomputable instance SmoothProjectiveCurveData.pointValSubring_isDVR
     {k K : Type u} [Field k] [Field K] [Algebra k K] {n : ℕ} (C : SmoothProjectiveCurveData k K n) (p : C.P) :
-    IsDiscreteValuationRing (C.pointValSubring p) := by
-  have : IsDomain (C.pointValSubring p) := Subring.instIsDomainSubtypeMem _
+    IsDiscreteValuationRing (FunctionField_k.SmoothProjectiveCurveData.pointValSubring C p) := by
+  have : IsDomain (FunctionField_k.SmoothProjectiveCurveData.pointValSubring C p) :=
+    Subring.instIsDomainSubtypeMem _
   exact IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
     (RingEquiv.ofBijective
-      ((algebraMap (C.R p) K).codRestrict (C.pointValSubring p).toSubring (fun r => ⟨r, rfl⟩))
+      ((algebraMap (C.R p) K).codRestrict
+        (FunctionField_k.SmoothProjectiveCurveData.pointValSubring C p).toSubring
+        (fun r => ⟨r, rfl⟩))
       ⟨fun _ _ h => IsFractionRing.injective (C.R p) K (Subtype.ext_iff.mp h),
        fun ⟨_, r, rfl⟩ => ⟨r, rfl⟩⟩)
+
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.pointValSubring_isDVR :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.pointValSubring_isDVR
 
 end Lemma18_11_Helpers
 end FunctionField_k

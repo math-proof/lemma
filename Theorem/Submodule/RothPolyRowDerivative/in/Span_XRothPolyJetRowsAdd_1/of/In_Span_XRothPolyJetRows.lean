@@ -50,7 +50,7 @@ public import Lemma.Nat.EqEquivMapDomain_EquivMapDomainSymm
 public import Lemma.Fin.RothMvVanishesBelow.of.All_RothMvVanishesBelow
 public import Lemma.Fin.LeNatDegreeRothLastEquiv
 public import Theorem.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
-public import Theorem.Fin.RothMvVanishesBelow
+public import Lemma.Fin.RothMvVanishesBelow
 public import Theorem.Submodule.RothPolyWronskianRow.in.Span_XRothPolyJetRows1
 public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Lemma.Fin.RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox
@@ -94,7 +94,7 @@ public import Lemma.Fin.RothMvL1_Sub.le.AddRothSMvL1
 public import Lemma.Fin.LinearIndependent_RothKronecker.of.All_RothKroneckerBounded.LinearIndependent.Gt_1
 public import Lemma.Fin.RothPolyL1_RothAuxTerm.le.PowMul2RothCoordinateBaseSum.of.RothBox
 public import Lemma.MvPolynomial.CoeffRothTranslate
-public import Theorem.Fin.RothMvVanishesBelow.of.All_LeRothMvWeight
+public import Lemma.Fin.RothMvVanishesBelow.of.All_LeRothMvWeight
 public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
 public import Lemma.Polynomial.Eval_AlgebraMapMulLeadingCoeffRothIntPolynomialRothIntegralPolynomial.eq.Zero.of.IsAlgebraic
 public import Lemma.Polynomial.Eval.eq.MulMulProd_ChoosePowLeadingCoeffRothIntPolynomialSumPow_RothTermDegree.of.RothBox.IsAlgebraic
@@ -189,7 +189,7 @@ public import Theorem.Real.Any_AndNe_0AndRothVanishesBelow_Fun__Mul_SubDiv2_AndA
 public import Lemma.Fin.EqRothBoxIndex.of.RothBox
 public import Lemma.Fin.RothMvVanishesBelowNeg
 public import Lemma.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul2AndAll_LePowRpow.of.GeMul_2.LeMul_1.Gt_0.Le.Gt_0.All_LtPow.Monotone.All_Ge_2
-public import Theorem.Fin.RothKronecker.eq.Sum_Monomial
+public import Lemma.Fin.RothKronecker.eq.Sum_Monomial
 public import Lemma.Fin.RothMvL1Mul.le.MulRothSMvL1
 public import Lemma.MvPolynomial.AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
 public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
@@ -211,7 +211,7 @@ public import Lemma.Fin.RothMvL1.eq.Sum_NatAbsCoeff
 public import Lemma.Fin.RothMvVanishesBelow_MulDiv.of.All_Gt_0.Gt_0
 public import Lemma.Fin.RothDegreeBound_ProdMulCard.of.All_RothDegreeBound
 public import Lemma.Fin.RothMvVanishesBelow_Max
-public import Theorem.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
+public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 public import Lemma.Polynomial.Any_And_Le_AddNatDegree1AndAll_Eq_CoeffAndAll_LeNatDegreeAndLinearIndependentAndLinearIndependentAndEq_Sum_MulCMap.of.Ne_0
 public import Lemma.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
 public import Lemma.Matrix.RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic

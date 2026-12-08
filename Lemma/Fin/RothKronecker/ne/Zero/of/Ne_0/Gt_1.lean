@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Theorem.Fin.RothKronecker.eq.Sum_Monomial
+public import Lemma.Fin.RothKronecker.eq.Sum_Monomial
 public import Lemma.Fin.Eq.of.EqRothKroneckerEncode.All_Lt.All_Lt.Gt_1
 open MathlibExt.NumberTheory.RothAuxiliary
 open Fin

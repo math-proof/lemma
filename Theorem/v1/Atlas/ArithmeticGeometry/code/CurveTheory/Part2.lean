@@ -47,9 +47,12 @@ attribute [instance] DVROfFunctionField.isDVR DVROfFunctionField.isFractionRing
 theorem SmoothProjectiveCurveData.contains_k
     {k K : Type u} [Field k] [Field K] [Algebra k K]
     {n : ℕ} (C : SmoothProjectiveCurveData k K n) (p : C.P)
-    (a : k) : algebraMap k K a ∈ C.pointValSubring p := by
+    (a : k) : algebraMap k K a ∈ FunctionField_k.SmoothProjectiveCurveData.pointValSubring C p := by
   change ∃ a_1, (algebraMap (C.R p) K) a_1 = (algebraMap k K) a
   exact ⟨algebraMap k (C.R p) a, (IsScalarTower.algebraMap_apply k (C.R p) K a).symm⟩
+
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.contains_k :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.contains_k
 
 end Lemma18_11_Helpers
 end FunctionField_k

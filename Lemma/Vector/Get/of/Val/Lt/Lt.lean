@@ -43,7 +43,7 @@ private lemma Fun
     simpa using this
   subst hN
   have hab : a = b ++ c := List.ofFn_inj.mp h₁
-  rw [hab, getElem_fin_fin_apply]
+  rw [hab, GetElem.fin_fin_apply]
   show (b ++ c) i = b ⟨i.val, h₀⟩
   exact Fin.append_left b c ⟨i.val, h₀⟩
 

@@ -63,12 +63,21 @@ def SmoothProjectiveCurveData.zariskiTopology
     {k K : Type u} [Field k] [Field K] [Algebra k K]
     {n : ℕ} (C : SmoothProjectiveCurveData k K n) : TopologicalSpace C.P :=
   TopologicalSpace.generateFrom
-    {U | ∃ (f : K), U = {p | ¬C.vanishesAt p f}}
+    {U | ∃ (f : K), U = {p | ¬FunctionField_k.SmoothProjectiveCurveData.vanishesAt C p f}}
 
 def SmoothProjectiveCurveData.regularFunctions
     {k K : Type u} [Field k] [Field K] [Algebra k K]
     {n : ℕ} (C : SmoothProjectiveCurveData k K n) (U : Set C.P) : Set K :=
   {f : K | ∀ p ∈ U, f ∈ (C.pointValSubring p : Set K)}
+
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.pointToDVR :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.pointToDVR
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.vanishesAt :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.vanishesAt
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.zariskiTopology :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.zariskiTopology
+public alias _root_.ArithmeticGeometry.SmoothProjectiveCurveData.regularFunctions :=
+  ArithmeticGeometry.FunctionField_k.SmoothProjectiveCurveData.regularFunctions
 
 end Lemma18_11_Helpers
 end FunctionField_k

@@ -1,9 +1,17 @@
-import Lemma.List.Any_Eq_GetCartesianProduct.of.All_LtGetS.Length
-import Lemma.List.Length.of.In_CartesianProduct
-import Lemma.Set.All_LtGetS.of.In_CartesianProduct
+module
+public import Lemma.List.Any_Eq_GetCartesianProduct.of.All_LtGetS.Length
+public import Lemma.List.Length.of.In_CartesianProduct
+public import Lemma.Set.All_LtGetS.of.In_CartesianProduct
 open Set List
 
 
+/--
+attribute generated:
+- [path](?lemma=Set.In_CartesianProduct.is.EqLengthS.All_LtGetS)
+- [comm](?lemma=Set.EqLengthS.All_LtGetS.is.In_CartesianProduct)
+- [mp](?lemma=Set.EqLengthS.All_LtGetS.of.In_CartesianProduct)
+- [mpr](?lemma=Set.In_CartesianProduct.of.EqLengthS.All_LtGetS)
+-/
 @[path, comm, mp, mpr]
 private lemma main
 -- given
@@ -26,3 +34,4 @@ private lemma main
 
 
 -- created on 2025-06-14
+-- updated on 2026-12-08

@@ -8,7 +8,7 @@ public import Def.CPythonListsort.Code.Assembly.MergeGetmemStorageValid.Part2
 public import Def.CPythonListsort.Code.Assembly.MergeHiSafety.Part3
 public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety.Part2
 public import Theorem.CPythonListsort.Code.Assembly.MergeHiSafety.Helpers
-public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.MergeTracePrimitives
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopSafety

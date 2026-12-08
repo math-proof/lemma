@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Assembly.GallopSafety
-public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.Comparator
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
 

@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Theorem.Fin.RothMvVanishesBelow
+public import Lemma.Fin.RothMvVanishesBelow
 public import Lemma.Fin.RothMvWeight.ge.Zero.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary
 open Fin

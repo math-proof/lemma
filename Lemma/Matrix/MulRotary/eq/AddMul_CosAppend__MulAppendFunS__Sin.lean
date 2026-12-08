@@ -23,8 +23,8 @@ private lemma main
   have hx : x = Fin.append (fun a : Fin d => x[a.castAdd d]) (fun a : Fin d => x[a.natAdd d]) := by
     funext i
     refine Fin.addCases (fun a => ?_) (fun a => ?_) i
-    · simp only [Fin.append_left, _root_.getElem_fin x]
-    · simp only [Fin.append_right, _root_.getElem_fin x]
+    · simp only [Fin.append_left, GetElem.fin x]
+    · simp only [Fin.append_right, GetElem.fin x]
   have h := MulRotary_Append.eq.AddMulSAppend θ (fun a : Fin d => x[a.castAdd d])
     (fun a : Fin d => x[a.natAdd d])
   rw [← hx] at h

@@ -140,7 +140,7 @@ private lemma main
       exact block_eo θ t0 t
     simp only [h1, h2, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [← hj_eq]
-    simp only [_root_.getElem_fin x]
+    simp only [GetElem.fin x]
     dsimp only [t0]
     ring
   else
@@ -165,7 +165,7 @@ private lemma main
       exact block_oo θ t0 t
     simp only [h1, h2, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     rw [← hj_eq]
-    simp only [_root_.getElem_fin x]
+    simp only [GetElem.fin x]
     dsimp only [t0]
     ring
 

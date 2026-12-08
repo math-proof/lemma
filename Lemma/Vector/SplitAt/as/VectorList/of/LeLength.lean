@@ -10,7 +10,7 @@ open Fin List Vector
 /--
 attribute generated:
 - [path](?lemma=Vector.SplitAt.as.VectorList.of.LeLength)
-- [cast](?lemma=Vector.SplitAt.as.VectorList.of.LeLength)
+- [cast](?lemma=Vector.SplitAt.eq.Cast_VectorList.of.LeLength)
 -/
 @[path, cast]
 private lemma main
@@ -37,6 +37,33 @@ private lemma main
   ·
     rw [EqTake.of.LeLength h]
 
+@[path]
+private lemma Fun
+  {s : List ℕ}
+-- given
+  (h : d ≥ s.length)
+  (v : Fin s.prod → α) :
+-- imply
+  (v.splitAt d).SEq (v.map fun x => Function.replicate (s.drop d).prod x) := by
+-- proof
+  have h_drop : s.drop d = [] := Drop.eq.Nil.of.LeLength h
+  have h_take : s.take d = s := EqTake.of.LeLength h
+  have h_prod_drop : (s.drop d).prod = 1 := by rw [h_drop]; rfl
+  have h_prod_take : (s.take d).prod = s.prod := by rw [h_take]
+  apply SEq.of.All_EqGetS.Eq.fun (h_n := h_prod_take)
+  intro i
+  funext j
+  have h_j0 : (j : ℕ) = 0 := by
+    have hj : (j : ℕ) < (s.drop d).prod := j.isLt
+    have hprod : (s.drop d).prod = 1 := by rw [h_drop]; rfl
+    omega
+  change v.splitAt d i j = v[i.cast h_prod_take]
+  unfold Function.splitAt
+  apply congrArg v
+  apply Fin.ext
+  simp only [h_j0, h_prod_drop, Nat.zero_add, Nat.one_mul]
+  rfl
+
 
 -- created on 2026-07-22
--- updated on 2026-11-21
+-- updated on 2026-12-08
