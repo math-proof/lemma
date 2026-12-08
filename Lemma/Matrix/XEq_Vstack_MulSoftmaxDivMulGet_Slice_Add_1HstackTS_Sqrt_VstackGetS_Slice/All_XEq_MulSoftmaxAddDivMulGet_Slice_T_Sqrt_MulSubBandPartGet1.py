@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
     ((((Q, KT), d_sqrt), ((_n,), (S[0],))), V), (Z, seq_length) = eq.of(Equal[Softmax[Expr @ Expr / Expr + (BandPart[Ones] - 1) * Infinity] @ Expr, Sliced])
     n = V.shape[-2]
