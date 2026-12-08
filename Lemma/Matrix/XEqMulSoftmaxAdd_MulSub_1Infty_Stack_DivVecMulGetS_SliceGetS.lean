@@ -38,7 +38,7 @@ private lemma main
   intro β ζ
   have hβ (i : Fin n) :
     β[i] = (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % 1).toNat := by
-    simp only [β, GetElem.fin_fin_apply]
+    simp only [β, GetElem.fin]
     have hmod : ((i : ℤ) - l) % 1 = 0 := by omega
     rw [hmod, ← Int.toNat_sub]
     if h : 0 ≤ (i : ℤ) - l then

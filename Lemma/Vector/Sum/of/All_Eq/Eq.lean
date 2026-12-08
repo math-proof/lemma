@@ -40,7 +40,7 @@ private lemma Fun
   rw [Sum.eq.Sum_Get.fun, Sum.eq.Sum_Get.fun]
   apply Sum.of.All_Eq
   intro i
-  simpa [GetElem.fin_fin_apply, Fin.cast_eq_self] using h i
+  simpa [GetElem.fin, Fin.cast_eq_self] using h i
 
 
 -- created on 2025-11-06

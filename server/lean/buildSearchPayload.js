@@ -654,11 +654,13 @@ export async function buildSearchPayload(rawDict, projectUser) {
     }
   }
 
-  const MODES = new Set(['lean', 'word', 'path']);
-  let mode = MODES.has(String(dict.mode ?? '').trim()) ? String(dict.mode).trim() : '';
+  const MODES = new Set(['lean', 'path', 'nlp', 'agent']);
+  let rawMode = String(dict.mode ?? '').trim();
+  if (rawMode === 'word') rawMode = 'nlp';
+  let mode = MODES.has(rawMode) ? rawMode : '';
   if (!mode) {
     if (lean) mode = 'lean';
-    else if (docstring) mode = 'word';
+    else if (docstring) mode = 'nlp';
     else mode = 'path';
   }
   if (mode === 'lean') {
@@ -668,9 +670,12 @@ export async function buildSearchPayload(rawDict, projectUser) {
       dict.q = expression;
     }
     docstring = false;
-  } else if (mode === 'word') {
+  } else if (mode === 'nlp') {
     docstring = true;
     docstringQuery = String(dict.q ?? '');
+    lean = null;
+  } else if (mode === 'agent') {
+    docstring = false;
     lean = null;
   } else {
     mode = 'path';
@@ -713,7 +718,9 @@ export async function buildSearchPayload(rawDict, projectUser) {
   /** @type {{ module: string, id?: number, match?: string }[]} */
   let similar = [];
 
-  if (lean) {
+  if (mode === 'agent') {
+    data = [];
+  } else if (lean) {
     try {
       const { searchLeanSimilar } = await import('../leanInvertedIndex.js');
       const pool = getMysqlPool();
@@ -819,7 +826,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     regularExpression,
     wholeWord,
     caseSensitive,
-    docstring: mode === 'word',
+    docstring: mode === 'nlp',
     mode,
     lean: mode === 'lean' ? lean : null,
     section: sections.join(','),

@@ -7,7 +7,10 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Matrix.Mul
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.LinearAlgebra.Matrix.GetElem
 import Def.Function.Function
 open Matrix Real

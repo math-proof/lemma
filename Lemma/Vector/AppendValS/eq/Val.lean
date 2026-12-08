@@ -1,6 +1,9 @@
 import Def.FunctionFin.FunctionFin.Eq
 import Instance.Data.Fin.Append
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Vector.Vector
 import Lemma.List.EqAppendTake__Drop
 import Lemma.Vector.ValCast.eq.Val.of.Eq

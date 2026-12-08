@@ -1,6 +1,9 @@
 module
 public import Mathlib
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.FourierExpansion.booleanFourier.chi_mul_self
 open Finset BigOperators BooleanFourier Bool
 public section

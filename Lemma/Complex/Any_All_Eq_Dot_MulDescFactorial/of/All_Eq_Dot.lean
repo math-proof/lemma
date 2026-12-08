@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Nat.Fun
 import Lemma.Finset.AddSumIio.eq.SumIic
 import Lemma.Finset.Any_In_IcoSumIio_SumIic.of.Eq_Sum

@@ -12,7 +12,10 @@ import Mathlib.Logic.Equiv.Fin.Basic
 import Mathlib.Tactic.Ring
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.LinearAlgebra.Matrix.GetElem
 import Instance.LinearAlgebra.Matrix.SignPow
 import Def.Function.Function

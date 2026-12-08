@@ -225,7 +225,7 @@ private lemma main
           (fun j : Fin k => Eexp[i][j] * Vk j a)
           ⟨(((i : ℕ) - l : ℕ) : ℤ), (((i : ℕ) + 1 : ℕ) : ℤ), 1⟩) := by
       simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
-        Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin_fin_apply]
+        Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin]
     have hnum :
       Eexp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ⬝ᵥ
         (Vkᵀ a)[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] =

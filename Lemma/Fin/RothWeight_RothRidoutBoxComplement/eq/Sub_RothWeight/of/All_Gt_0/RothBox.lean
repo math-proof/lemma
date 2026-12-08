@@ -1,5 +1,8 @@
 module
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
@@ -31,7 +34,7 @@ private lemma main
       rw [GetRothRidoutBoxComplement.eq.Sub.of.RothBox,
         Nat.cast_sub (Nat.le_of_lt_succ (j h).isLt)]
       have hr0 : (r[h] : ℝ) ≠ 0 := by exact_mod_cast (hr h).ne'
-      simp only [GetElem.fin_fin_apply] at hr0 ⊢
+      simp only [GetElem.fin] at hr0 ⊢
       field_simp
     _ = (m : ℝ) - rothWeight r (fun h ↦ j h) := by
       rw [Finset.sum_sub_distrib]

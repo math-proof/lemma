@@ -1,6 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Def.v1.Atlas.ProjectionTheory.code.PolynomialHamSandwich
 open MeasureTheory MvPolynomial PolynomialHamSandwich
 

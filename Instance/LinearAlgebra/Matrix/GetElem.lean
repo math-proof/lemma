@@ -14,7 +14,10 @@ Distinct from Syntax ofFun sugar `[i < m][j < n] body` (has `<`).
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 
 @[expose] public section
 

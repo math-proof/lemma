@@ -41,7 +41,7 @@ private lemma main
     intro i
     have hnn : 0 ≤ ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d :=
       (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne d)).trans (le_max_right _ _)
-    simp only [β, GetElem.fin_fin_apply]
+    simp only [β, GetElem.fin]
     rw [Int.toNat_of_nonneg hnn]
   refine XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.All_LtGetS.All_Eq_Min_Add.All_Eq_Max_ModAddSub
     (l := l) (u := u) (d := d) (n := n) (d_z := d_z) (β := β) (ζ := ζ)

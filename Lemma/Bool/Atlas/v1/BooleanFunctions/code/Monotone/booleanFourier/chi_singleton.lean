@@ -1,6 +1,9 @@
 module
 public import Mathlib
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.bool.false_true_of_le_ne
 open BooleanFourier Bool
 public section

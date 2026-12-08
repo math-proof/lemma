@@ -97,10 +97,12 @@ const self = new Vue({
 		},
 
 		placeholder() {
-			if (this.mode == 'word')
+			if (this.mode == 'nlp')
 				return 'search a docstring sentence, e.g. 悬链线';
 			if (this.mode == 'path')
 				return 'search a path token, e.g. Cosh';
+			if (this.mode == 'agent')
+				return 'ask the agent, e.g. 偏微分方程';
 			return 'search a latex structure, e.g. a²+b²';
 		},
 
@@ -155,9 +157,9 @@ const self = new Vue({
 			this.commitTerminatedAlias(el);
 		},
 
-		/** Latex aliases only. Word and path search stay plain text. */
+		/** Latex aliases only. Path, nlp, and agent search stay plain text. */
 		latexHintsOn() {
-			return this.mode != 'word' && this.mode != 'path';
+			return this.mode != 'nlp' && this.mode != 'path' && this.mode != 'agent';
 		},
 
 		qInput() {

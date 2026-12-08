@@ -1,6 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
@@ -30,7 +33,7 @@ private lemma main
     intro hmem
     have := hP (k + i) hmem h
     simp only [Finsupp.add_apply] at this
-    simp only [GetElem.fin_fin_apply] at hi
+    simp only [GetElem.fin] at hi
     omega
   rw [MvPolynomial.notMem_support_iff.mp hnot, mul_zero]
 

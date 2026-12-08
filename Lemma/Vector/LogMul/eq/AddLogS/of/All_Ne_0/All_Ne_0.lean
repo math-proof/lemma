@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Fin.Logarithm
 import Lemma.Real.LogMul.eq.AddLogS.of.Ne_0.Ne_0
 import Instance.Data.Vector.Functions

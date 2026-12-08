@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.Int.EqToNat
 import Lemma.List.GetSlicedIndices.eq.AddMul.of.GtLength.Gt_0.Le.Lt
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
@@ -54,7 +57,7 @@ private lemma Fun
   ↑(Slice.indices ⟨a, b, d⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a).toNat + d * ↑i := by
 -- proof
   unfold Slice.indices
-  rw [GetElem.fin_fin_apply]
+  rw [GetElem.fin]
   exact main h_d i
 
 

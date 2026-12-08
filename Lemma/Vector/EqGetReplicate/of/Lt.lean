@@ -1,6 +1,9 @@
 import Def.Data.Vector.Basic
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 
 
 @[path]

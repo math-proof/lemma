@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Theorem.SEq.IffSEqS
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.SEq.SEq

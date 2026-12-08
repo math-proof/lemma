@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Vector.Vector
 import Lemma.Vector.Eq.of.Eq_Cast.Eq
 open Vector

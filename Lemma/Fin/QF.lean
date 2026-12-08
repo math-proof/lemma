@@ -1,7 +1,10 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Instance.v1.Atlas.Buildings.code.AffineCoxeter.PerronFrobeniusProof
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 open Finset BigOperators CoxeterGroup PerronFrobeniusProof
 
 

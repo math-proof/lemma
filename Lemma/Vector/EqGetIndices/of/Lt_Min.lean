@@ -1,5 +1,8 @@
 import Instance.Data.Vector.Vector
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.List.LengthSlice.eq.Min
 import Lemma.List.EqGetSlicedIndices.of.Lt.Le.Gt_0
 open List Nat

@@ -1,4 +1,7 @@
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Nat.Fun
 import Lemma.Finset.LeAddSSumS_SquareSub_DivSum.of.LeAbsSSub_DivSum.NotIn.In.GtCard_0
 import Lemma.Finset.Sum_SquareSub_DivSum.eq.Sub_DivSquareSum

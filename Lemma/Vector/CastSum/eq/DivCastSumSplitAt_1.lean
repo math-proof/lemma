@@ -59,7 +59,7 @@ private lemma Fun
   rw [Sum.eq.Sum_Get.fun _]
   rw [Sum.eq.Sum_Get.fun _]
   rw [Finset.sum_apply, Finset.sum_apply]
-  simp only [GetElem.fin_fin_apply]
+  simp only [GetElem.fin]
   simp_rw [h_point]
   rw [Finset.sum_div]
 

@@ -148,33 +148,45 @@ initialize registerBuiltinAttribute {
 }
 
 /--
-`@[comm]` (abbreviated from `law of commutativity` : 交换律) attribute automatically generates the symmetric version of a theorem if it proves an equality.
+`@[comm]` generates the symmetric form of a declaration.
 
-Usage:
+Outside `Lemma/`, the generated name appends `.comm` to the theorem name.
+For example, with the `GetElem` instance for `Fin n → α` in scope:
+
 ```lean
-@[comm]
-theorem Section.LHS.eq.RHS {c : γ} (a : α) (b : β) : lhs a b = rhs a b := by proof
--- Generates:
-theorem Section.RHS.eq.LHS {c : γ} (a : α) (b : β) : rhs a b = lhs a b := (Section.LHS.eq.RHS a b).symm
+@[simp, comm]
+theorem GetElem.fin {n : Nat} {α : Type*} (f : Fin n → α) (i : Fin n) :
+    f[i] = f i := rfl
 
-@[comm 6]
-theorem Section.LHS.eq.RHS.of.Eq.Eq.Eq (h₀ : α = α') (h₁ : β = β') (h₂ : γ = γ'): lhs h₀ h₁ h₂ = rhs h₀ h₁ h₂ := by proof
--- 6 is decomposed as binary digits : 110 => [0, 1, 1], where each bit represents whether the corresponding default binder is commutated or not.
-Generates:
-theorem Section.RHS.eq.LHS.of.Eq.Eq.Eq (h₀ : α' = α) (h₁ : β' = β) (h₂ : γ = γ'): lhs h₀.symm h₁.symm h₂ = rhs h₀.symm h₁.symm h₂ := (Section.LHS.eq.RHS.of.Eq.Eq.Eq h₀.symm h₁.symm h₂).symm
+-- Generates `GetElem.fin.comm f i : f i = f[i]`.
 ```
+
+The generated theorem does not inherit `@[simp]`, so the reverse rewrite is
+absent from the default simp set.
+
+Under `Lemma/`, naming follows the module path. For example, tagging `main`
+with `@[path, comm]` in `Lemma.Section.LHS.eq.RHS` generates `Section.RHS.eq.LHS`.
+
+In either mode, `@[comm n]` also reverses selected explicit hypotheses. The
+least significant bit selects the last explicit binder. For three explicit
+hypotheses, `@[comm 6]` reverses the first two.
 -/
 initialize registerBuiltinAttribute {
   name := `comm
   descr := "Automatically generate the commutative version of an equality theorem"
   applicationTime := .afterCompilation
-  add := fun declName stx kind => do
+  add := fun declName stx _ => do
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let ⟨parity, type, value⟩ := Expr.comm decl.type (.const declName (levelParams.map .param)) stx.getNum
-    let ⟨moduleTokens, parity⟩ ← parity.extractParity
+    let name ←
+      if (← getEnv).mainModule.getRoot == `Lemma then do
+        let ⟨moduleTokens, parity⟩ ← parity.extractParity
+        pure (((moduleTokens.comm parity).foldl Name.str default).lemmaName declName)
+      else
+        pure ((privateToUserName declName).str "comm")
     addAndCompile <| .thmDecl {
-      name := ((moduleTokens.comm parity).foldl Name.str default).lemmaName declName
+      name := name
       levelParams := levelParams
       type := type
       value := value

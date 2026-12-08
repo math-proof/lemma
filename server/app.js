@@ -49,6 +49,7 @@ import { handleRenameLemma } from './lean/renameLemma.js';
 import { handleRebuildFingerprint } from './lean/rebuildFingerprint.js';
 import { handleFingerprint } from './lean/fingerprintLookup.js';
 import { buildSearchPayload, leanGetWantsSearch } from './lean/buildSearchPayload.js';
+import { handleAgentSearch } from './lean/agentSearch.js';
 import { resolveMissingModuleRedirect } from './lean/moduleResolve.js';
 import {
   establishHierarchyGraph,
@@ -125,6 +126,10 @@ app.use((req, res, next) => {
 /** Gzip text responses. The host sends them uncompressed otherwise. */
 app.use((req, res, next) => {
   const accept = String(req.headers['accept-encoding'] || '');
+  // Agent search writes newline-delimited events as dsh produces them. This
+  // middleware holds every write until res.end, so a gzipped agent response
+  // would appear only after the whole run finished.
+  if (/\/request\/agent-search$/.test(req.path)) return next();
   if (req.method === 'HEAD' || req.headers.range || !/\bgzip\b/i.test(accept)) return next();
   const chunks = [];
   const origEnd = res.end;
@@ -483,6 +488,16 @@ app.get('/:userSegment/api/git/blame.json', ensureProjectUser, async (req, res) 
 /** POST → JSON array of `Lemma/` child directory names. */
 app.post('/:userSegment/request/sections', ensureProjectUser, (_req, res) => {
   res.json(listLemmaTopLevelDirs());
+});
+
+/** Agent search: stream one read-only `dsh --json` run. */
+app.get('/:userSegment/request/agent-search', ensureProjectUser, (req, res) => {
+  try {
+    handleAgentSearch(req, res);
+  } catch (e) {
+    console.error('[agent-search]', e);
+    if (!res.headersSent) res.status(500).json({ error: 'agent search failed' });
+  }
 });
 
 /** Exact `unicode.latex` alias, e.g. `^2` → `²`. Used by the one-line search box. */

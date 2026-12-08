@@ -1,5 +1,8 @@
 module
-public import Instance.Data.Fin.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
 public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin

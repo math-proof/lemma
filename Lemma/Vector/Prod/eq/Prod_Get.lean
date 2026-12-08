@@ -1,6 +1,9 @@
 import Def.Data.Vector.Basic
 import Def.Function.Type
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.Data.Vector.Vector
 import Lemma.List.Prod.eq.ProdFinLength_Get
 open List
@@ -35,7 +38,7 @@ private lemma Fun
   v.finprod = ∏ i : Fin n, v[i] := by
 -- proof
   rw [Function.finprod, finprod_eq_prod_of_fintype]
-  simp only [GetElem.fin_fin_apply]
+  simp only [GetElem.fin]
 
 
 -- created on 2026-09-06

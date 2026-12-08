@@ -3,7 +3,10 @@ import Lemma.Int.EqToNat
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
 import Lemma.Rat.LeToNatCeil_1.of.Ge_Sub
 import Instance.Data.Vector.Vector
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 open Int Nat Rat Slice List
 
 
@@ -126,7 +129,7 @@ private lemma Fun
   ↑(Slice.indices ⟨a, b, -(d : ℤ)⟩ N)[i] = (Add_Mul_DivSub1Sign_2 N a + 1).toNat.min N - 1 - d * ↑i := by
 -- proof
   unfold Slice.indices
-  rw [GetElem.fin_fin_apply]
+  rw [GetElem.fin]
   exact main h_d i
 
 

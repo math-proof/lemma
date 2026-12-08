@@ -1,5 +1,8 @@
 import Def.Function.Type
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.Vector.EqGet0_0
 import Lemma.Vector.GetAdd.eq.AddGetS
 import Lemma.Vector.SumCons.eq.Add_Sum
@@ -38,7 +41,7 @@ private lemma Fun
 -- imply
   x.sum[i] = (fun j : Fin m => x[j][i]).sum := by
 -- proof
-  simp only [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply, GetElem.fin_fin_apply]
+  simp only [Function.sum, finsum_eq_sum_of_fintype, Finset.sum_apply, GetElem.fin]
 
 
 -- created on 2025-10-11

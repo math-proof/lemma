@@ -1,5 +1,8 @@
 import Def.Function.Type
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.List.EqGet__1
 import Lemma.Vector.GetMul.eq.MulGetS
 import Lemma.Vector.ProdCons.eq.Mul_Prod
@@ -39,7 +42,7 @@ private lemma Fun
   x.finprod[i] = (fun j : Fin m => x[j][i]).finprod := by
 -- proof
   rw [Function.finprod, Function.finprod, finprod_eq_prod_of_fintype, finprod_eq_prod_of_fintype]
-  simp only [GetElem.fin_fin_apply]
+  simp only [GetElem.fin]
   rw [Finset.prod_apply]
 
 

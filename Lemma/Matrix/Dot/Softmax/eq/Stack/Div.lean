@@ -87,7 +87,7 @@ private lemma main
       (Vᵀ a)[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)] =
       (fun k : Fin n => Eexp[i][k] * V k a)[(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)].sum := by
     simp only [dotProduct, Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin,
-      Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin_fin_apply]
+      Matrix.getElem_apply, Matrix.transpose_apply, GetElem.fin]
   have hset:
     Finset.univ.filter (fun x : Fin n =>
         (x : ℕ) ∈ Set.Ico (i - (n - 1) : ℕ) ((i : ℕ) + 1)) = Finset.Icc 0 i := by
@@ -106,7 +106,7 @@ private lemma main
       (fun k : Fin n => Eexp[i][k] * V k a) (i - (n - 1) : ℕ) ((i : ℕ) + 1 : ℕ)]
     rw [← Finset.sum_filter, hset]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [GetElem.fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
+    simp only [GetElem.fin, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
       Matrix.div_apply, Matrix.mul_apply, Matrix.transpose_apply, dotProduct, _root_.mul_comm]
   have hden:
     Eexp[i][(i - (n - 1) : ℕ):((i : ℕ) + 1 : ℕ)].sum =
@@ -115,7 +115,7 @@ private lemma main
     rw [← Sum_IteIn_Ico.eq.SumGetSlice.fun Eexp[i] (i - (n - 1) : ℕ) ((i : ℕ) + 1 : ℕ)]
     rw [← Finset.sum_filter, hset]
     refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [GetElem.fin_fin_apply, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
+    simp only [GetElem.fin, Matrix.getElem_apply, Eexp, Matrix.exp, Exp.exp,
       Matrix.div_apply, Matrix.mul_apply, Matrix.transpose_apply, dotProduct]
   rw [hnum, hden]
   simp only [Matrix.of_apply, HDiv.hDiv, Finset.sum_apply, Pi.smul_apply,

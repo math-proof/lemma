@@ -45,7 +45,7 @@ private lemma main
       have h := LtCoeS.of.Lt (R := α) h
       have h := Gt0Sub.of.Lt h
       have h := Gt0Div.of.Lt_0.Gt_0 h h_pos
-      have h := Le.of.Lt h
+      have h := h.le
       rw [OfNat.eq.Cast] at h
       have h := LeCeil.of.Le h
       have h := EqToNat_0.of.Le_0 h
@@ -53,3 +53,4 @@ private lemma main
 
 
 -- created on 2025-05-24
+-- updated on 2026-12-08

@@ -22,7 +22,7 @@ private lemma main
   suffices h : (∑ x : Fin n → Bool, boolToReal (f x) * boolToReal (x i) : ℝ) =
     ((Finset.univ.filter fun x => f x ≠ f (flipCoord x i)).card : ℝ) by
     rw [one_div, ← h]
-    simp only [GetElem.fin_fin_apply]
+    simp only [GetElem.fin]
     ring
   have hsplit := Finset.sum_filter_add_sum_filter_not Finset.univ
     (fun x => f x ≠ f (flipCoord x i))

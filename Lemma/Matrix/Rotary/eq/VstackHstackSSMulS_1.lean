@@ -2,7 +2,10 @@ import Def.Data.Vector.Functions
 import Def.LinearAlgebra.Matrix.HStack
 import Def.LinearAlgebra.Matrix.Rotary
 import Def.LinearAlgebra.Matrix.VStack
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.LinearAlgebra.Matrix.SMul
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
@@ -52,7 +55,7 @@ private lemma block_uu
 -- proof
   unfold Matrix.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
-  simp only [GetElem.fin θ, GetElem.fin (Fin.castAdd d), GetElem.fin (Fin.natAdd d)]
+  simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   rw [sum_trig (Fin.castAdd_injective d d) (Fin.castAdd_injective d d) Real.cos θ a b]
   have hz :
     (∑ t : Fin d, if (Fin.castAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.natAdd d)[t] then -(θ[t].sin) else 0) =
@@ -91,7 +94,7 @@ private lemma block_uv
 -- proof
   unfold Matrix.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
-  simp only [GetElem.fin θ, GetElem.fin (Fin.castAdd d), GetElem.fin (Fin.natAdd d)]
+  simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
     (∑ t : Fin d, if (Fin.castAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.natAdd d)[b] = (Fin.castAdd d)[t] then θ[t].cos else 0) =
       0 := by
@@ -130,7 +133,7 @@ private lemma block_vu
 -- proof
   unfold Matrix.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
-  simp only [GetElem.fin θ, GetElem.fin (Fin.castAdd d), GetElem.fin (Fin.natAdd d)]
+  simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
     (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.castAdd d)[t] then θ[t].cos else 0) =
       0 := by
@@ -169,7 +172,7 @@ private lemma block_vv
 -- proof
   unfold Matrix.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
-  simp only [GetElem.fin θ, GetElem.fin (Fin.castAdd d), GetElem.fin (Fin.natAdd d)]
+  simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
     (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.natAdd d)[b] = (Fin.castAdd d)[t] then θ[t].cos else 0) =
       0 := by

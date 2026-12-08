@@ -1,6 +1,9 @@
 import Def.Data.Vector.Basic
 import Instance.Data.Fin.Append
-import Instance.Data.Fin.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Lemma.Bool.UFn.of.Eq
 import Lemma.Vector.ValAppend.eq.AppendValS
 import Lemma.List.LengthAppend.eq.AddLengthS
@@ -43,7 +46,7 @@ private lemma Fun
     simpa using this
   subst hN
   have hab : a = b ++ c := List.ofFn_inj.mp h₁
-  rw [hab, GetElem.fin_fin_apply]
+  rw [hab, GetElem.fin]
   show (b ++ c) i = b ⟨i.val, h₀⟩
   exact Fin.append_left b c ⟨i.val, h₀⟩
 

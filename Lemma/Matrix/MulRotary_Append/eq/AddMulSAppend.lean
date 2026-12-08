@@ -43,7 +43,7 @@ private lemma main
     rw [Fin.sum_univ_add]
     simp only [Pi.mul_apply, Pi.add_apply, Fin.append_left, Fin.append_right, h00, h01, ite_mul,
       zero_mul, Finset.sum_ite_eq, Finset.mem_univ, ite_true, Function.cos, Function.sin]
-    simp only [GetElem.fin x1]
+    simp only [GetElem.fin.comm x1]
     ring
   ·
     have h10 : ∀ b : Fin d,

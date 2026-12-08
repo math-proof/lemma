@@ -34,7 +34,7 @@ private lemma Fun
   have hEq : HEq a (b ++ c) := h₁.right
   subst hN
   have hab : a = b ++ c := eq_of_heq hEq
-  rw [hab, GetElem.fin_fin_apply]
+  rw [hab, GetElem.fin]
   show (b ++ c) i = b ⟨i.val, h₀⟩
   exact Fin.append_left b c ⟨i.val, h₀⟩
 

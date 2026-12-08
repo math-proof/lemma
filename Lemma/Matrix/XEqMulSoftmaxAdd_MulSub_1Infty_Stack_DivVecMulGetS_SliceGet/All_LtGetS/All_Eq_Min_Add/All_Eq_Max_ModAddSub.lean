@@ -453,7 +453,7 @@ private lemma main
           Int.dvd_iff_emod_eq_zero.mp hc.2.2⟩)]
   simp only [Matrix.mul_apply, Matrix.of_apply, Function.sum, finsum_eq_sum_of_fintype,
     Nat.add_sub_cancel, hiff]
-  simp only [decide_eq_true_eq, GetElem.fin_fin_apply]
+  simp only [decide_eq_true_eq, GetElem.fin]
   have hβζ : β[i] ≤ ζ[i] := le_of_lt (h_ne i)
   have hζn : ζ[i] ≤ n := hζn' i
   have hnum :
@@ -464,16 +464,16 @@ private lemma main
     have hdot : (A.exp[i][β[i]:ζ[i]:d] ᵥ* V[β[i]:ζ[i]:d]) a =
         (fun k : Fin n => A.exp[i][k] * V k a)[β[i]:ζ[i]:d].sum := by
       simp only [vecMul, dotProduct, Function.sum, finsum_eq_sum_of_fintype,
-        Function.getSliceFin, Matrix.getElem_apply, GetElem.fin_fin_apply]
+        Function.getSliceFin, Matrix.getElem_apply, GetElem.fin]
     rw [hdot]
     simp only [ite_mul, MulZeroClass.zero_mul]
     rw [← Finset.sum_filter]
     have hshift := sum_filter_shift (i := i) (l := l + 1) (u := u + 1) (d := d) (β := β[i]) (ζ := ζ[i])
       hd hb1 hb2 hb3 (hζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k) * V k a)
-    simp only [GetElem.fin_fin_apply, Nat.add_sub_cancel] at hshift
+    simp only [GetElem.fin, Nat.add_sub_cancel] at hshift
     push_cast at hshift
     rw [hshift]
-    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin_fin_apply] using slice_sum hβζ hζn hd (fun k => A.exp[i][k] * V k a)
+    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum hβζ hζn hd (fun k => A.exp[i][k] * V k a)
   have hden :
     (∑ k : Fin n, if (i.val : ℤ) < (k.val : ℤ) + (l + 1) ∧
           (k.val : ℤ) < (i.val : ℤ) + (u + 1) ∧
@@ -482,12 +482,12 @@ private lemma main
     rw [← Finset.sum_filter]
     have hshift := sum_filter_shift (i := i) (l := l + 1) (u := u + 1) (d := d) (β := β[i]) (ζ := ζ[i])
       hd hb1 hb2 hb3 (hζ := by simp only [h_ζ i, Nat.add_assoc]) (g := fun k : Fin n => Real.exp (A i k))
-    simp only [GetElem.fin_fin_apply, Nat.add_sub_cancel] at hshift
+    simp only [GetElem.fin, Nat.add_sub_cancel] at hshift
     push_cast at hshift
     rw [hshift]
-    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin_fin_apply] using slice_sum hβζ hζn hd A.exp[i]
+    simpa only [Matrix.exp, Exp.exp, Matrix.getElem_apply, GetElem.fin] using slice_sum hβζ hζn hd A.exp[i]
   rw [hnum, hden]
-  simp only [Function.sum, finsum_eq_sum_of_fintype, GetElem.fin_fin_apply]
+  simp only [Function.sum, finsum_eq_sum_of_fintype, GetElem.fin]
   rfl
 
 
