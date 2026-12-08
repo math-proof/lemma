@@ -25,3 +25,4 @@ from . import MulRotary
 from . import MulTRotary
 from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
 from . import XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice
+from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
