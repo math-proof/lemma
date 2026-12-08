@@ -2,7 +2,9 @@ import Lemma.Random.ProbCond.eq.DivMulProb_Prod_ProbCond.of.NeProbJoint__0.All_I
 import Syntax.Order.ExprWithLimits
 import Notation.Probability.JointRv
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Measure Random
 open scoped ENNReal.ToRealCoe
 open Fun

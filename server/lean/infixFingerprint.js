@@ -258,17 +258,46 @@ function infix(json) {
   if (head === 'Get' && rawChildren.length >= 2) {
     const base = infix(rawChildren[0]);
     const indexParts = [];
+    const pushIndexPart = (part) => {
+      // `x[a : b : c]` is stored as `{Slice: [{Colon: [a, b]}, c]}`; print it in
+      // source order instead of the generic application `Slice (a : b) c`.
+      // A 2-part slice keeps its existing `Slice a` spelling.
+      if (part && typeof part === 'object' && !Array.isArray(part)
+        && Object.keys(part).length === 1 && Array.isArray(part.Slice)
+        && part.Slice.length === 2) {
+        const [stop, step] = part.Slice;
+        const colon = stop && typeof stop === 'object' && !Array.isArray(stop)
+          && Object.keys(stop).length === 1 && Array.isArray(stop.Colon) && stop.Colon.length === 2
+          ? stop.Colon
+          : null;
+        if (colon) {
+          const startText = infix(colon[0]).text;
+          const stopText = infix(colon[1]).text;
+          const stepText = infix(step).text;
+          if (startText && stopText && stepText) {
+            indexParts.push(`${startText} : ${stopText} : ${stepText}`);
+            return;
+          }
+        }
+        // `x[a : b]` is stored as `{Slice: [a, b]}`. An omitted bound is `""`,
+        // so `x[:b]` / `x[a:]` keeps its `Slice b₀` spelling below.
+        const startText = parenthesize(infix(part.Slice[0]), false);
+        const stopText = parenthesize(infix(part.Slice[1]), false);
+        if (startText && stopText) {
+          indexParts.push(`${startText} : ${stopText}`);
+          return;
+        }
+      }
+      const rendered = infix(part);
+      if (rendered.text) indexParts.push(rendered.text);
+    };
     for (const part of rawChildren.slice(1)) {
       // `𝟙[n, n]` is stored as `["$n", "$n"]`. A plain array is that comma list,
       // not an application (`f a`).
       if (Array.isArray(part)) {
-        for (const item of part) {
-          const rendered = infix(item);
-          if (rendered.text) indexParts.push(rendered.text);
-        }
+        for (const item of part) pushIndexPart(item);
       } else {
-        const rendered = infix(part);
-        if (rendered.text) indexParts.push(rendered.text);
+        pushIndexPart(part);
       }
     }
     // Indexing binds tighter than application, so `f a[i]` needs no parentheses.

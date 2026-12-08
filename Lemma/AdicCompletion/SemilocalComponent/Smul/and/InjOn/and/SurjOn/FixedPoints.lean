@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AdicCompletion.Mem.NonZeroDivisors.AlgebraMap.of.Mem.NonZeroDivisors.of.LiesOver
+import Lemma.AdicCompletion.All_FunctionInS_NonZeroDivisorsAdicCompletion
 
 /-!
 Port of FLT `Def_AdicCompletionGaloisAction` (MulSemiringAction on AdicCompletion),

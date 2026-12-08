@@ -20,6 +20,7 @@ section LevelMap
 
 variable (I : Ideal R) (J : Ideal S) (f : R →ₐ[k] S)
 
+@[expose]
 def levelMapₐ (h : I.map f ≤ J) (n : ℕ) : R ⧸ I ^ n →ₐ[k] S ⧸ J ^ n :=
   Ideal.quotientMapₐ (J ^ n) f (pow_le_comap_pow I J f h n)
 

@@ -1,4 +1,7 @@
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
+import Theorem.Matrix.EqGet.Type
 import Def.LinearAlgebra.Matrix.HStack
 import Def.LinearAlgebra.Matrix.VStack
 import Instance.LinearAlgebra.Matrix.FunSlice

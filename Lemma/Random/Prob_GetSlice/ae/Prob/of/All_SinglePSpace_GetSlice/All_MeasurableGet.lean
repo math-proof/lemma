@@ -4,7 +4,9 @@ import Notation.Probability.JointRv
 import Notation.Fun
 import Syntax.Probability.Probability
 import Mathlib.MeasureTheory.Constructions.Pi
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Random Fun
 open scoped ProbabilityTheory
 

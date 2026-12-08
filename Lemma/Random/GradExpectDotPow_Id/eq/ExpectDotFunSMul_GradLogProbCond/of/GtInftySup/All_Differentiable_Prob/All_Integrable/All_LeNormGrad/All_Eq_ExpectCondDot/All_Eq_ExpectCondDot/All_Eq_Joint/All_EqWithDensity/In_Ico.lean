@@ -26,7 +26,9 @@ import Instance.Probability.Moments.Variance
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.TSum_SMul.eq.Integral_Fderiv_Vkd.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Finset Kernel
 set_option maxHeartbeats 900000
 

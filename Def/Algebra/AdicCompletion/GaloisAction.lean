@@ -24,6 +24,7 @@ section Generic
 
 variable (I : Ideal C)
 
+@[expose]
 noncomputable def smulAlgHom (h : ∀ g : G, g • I = I) (g : G) :
     AdicCompletion I C →ₐ[ℤ] AdicCompletion I C :=
   mapₐ I I (MulSemiringAction.toRingHom G C g).toIntAlgHom (map_toIntAlgHom_le_of_smul_eq I g (h g))

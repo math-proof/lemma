@@ -5,7 +5,9 @@ import Mathlib.MeasureTheory.Function.FactorsThrough
 import Mathlib.Probability.Independence.Conditional
 import Def.Probability.Process.HiddenMarkovSequence.Part2
 import Instance.Probability.SinglePSpaceMeasurable
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Measure Random Fun
 open scoped ProbabilityTheory
 

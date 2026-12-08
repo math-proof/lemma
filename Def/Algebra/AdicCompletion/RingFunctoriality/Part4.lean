@@ -20,6 +20,7 @@ section Equiv
 
 variable (I : Ideal R) (J : Ideal S)
 
+@[expose]
 noncomputable def mapAlgEquiv (e : R ≃ₐ[k] S) (he : I.map (e : R →ₐ[k] S) ≤ J)
     (he' : J.map (e.symm : S →ₐ[k] R) ≤ I) :
     AdicCompletion I R ≃ₐ[k] AdicCompletion J S :=

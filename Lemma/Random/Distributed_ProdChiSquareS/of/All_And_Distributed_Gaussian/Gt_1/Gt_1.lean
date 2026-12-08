@@ -6,7 +6,9 @@ import Notation.Probability.HasLaw
 import Instance.Probability.JointRv
 import Lemma.Measure.MapPi_GaussianReal.eq.ProdChiSquareS.of.Gt_1.Gt_1
 import Lemma.Random.GetSlice.eq.SnocGetSlice
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Fun Measure Random
 open scoped NNReal
 set_option maxHeartbeats 800000

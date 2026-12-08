@@ -19,6 +19,7 @@ variable [IsNoetherianRing S] [IsArtinianRing (S ⧸ I)]
 
 omit [IsArtinianRing (S ⧸ I)] in
 
+@[expose]
 noncomputable def semilocalPiEquiv :
     AdicCompletion I S ≃+*
       ∀ P : {P : Ideal S // P.IsMaximal ∧ I ≤ P}, AdicCompletion (P : Ideal S) S :=

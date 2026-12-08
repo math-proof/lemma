@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.Data.Nat.Fun
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Lemma.Matrix.DetStack_Sum_In_Ico.eq.Prod_MulProdS.of.EqSum
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Data.Nat.Factorial.Basic

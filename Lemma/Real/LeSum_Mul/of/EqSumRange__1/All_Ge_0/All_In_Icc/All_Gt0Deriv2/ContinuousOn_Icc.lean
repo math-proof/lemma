@@ -1,4 +1,6 @@
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Initialize.Tactic.Attr.Basic
 import Syntax.Analysis.Calculus.Deriv.Operators
 import Mathlib.Analysis.Convex.Deriv

@@ -5,7 +5,9 @@ import Lemma.Random.Indep.of.Lt0.All_Indep_GetSlice.All_Measurable
 import Mathlib.Probability.Independence.Conditional
 import Notation.Fun
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Measure Random Fun
 open scoped ProbabilityTheory
 

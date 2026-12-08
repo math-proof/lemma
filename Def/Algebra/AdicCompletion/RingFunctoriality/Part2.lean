@@ -20,6 +20,7 @@ section Map
 
 variable (I : Ideal R) (J : Ideal S) (f : R →ₐ[k] S)
 
+@[expose]
 noncomputable def mapₐAux (h : I.map f ≤ J) (n : ℕ) : AdicCompletion I R →ₐ[k] S ⧸ J ^ n :=
   (levelMapₐ I J f h n).comp ((evalₐ I n).restrictScalars k)
 

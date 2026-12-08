@@ -18,6 +18,7 @@ namespace AdicCompletion
 
 variable {A : Type u₁} [CommRing A] (B : Type u₁) [CommRing B] [Algebra A B] (𝔭 : Ideal A)
 
+@[expose]
 noncomputable def tensorRingEquiv [IsNoetherianRing A] [Module.Finite A B] :
     (AdicCompletion 𝔭 A ⊗[A] B) ≃ₐ[A] AdicCompletion (𝔭.map (algebraMap A B)) B :=
   AlgEquiv.ofBijective (tensorRingHom B 𝔭) (tensorRingHom_bijective B 𝔭)

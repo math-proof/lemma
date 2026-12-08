@@ -1,6 +1,7 @@
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
 import Lemma.Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
 import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
+import Theorem.Matrix.EqGet.Type
 open Complex Hyperreal Matrix Real Vector
 set_option maxHeartbeats 500000
 

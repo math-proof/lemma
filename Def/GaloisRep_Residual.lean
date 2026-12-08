@@ -45,6 +45,7 @@ def IsIrreducible (ρ : ResidualGaloisRep k) : Prop :=
   ∀ W : Submodule k ρ.V, (∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
     ∀ x ∈ W, ρ.ρ σ x ∈ W) → W = ⊥ ∨ W = ⊤
 
+@[expose]
 def baseChangeAlong {k' : Type} [Field k'] (φ : k →+* k') (ρ : ResidualGaloisRep k) :
     ResidualGaloisRep k' :=
   letI : Algebra k k' := φ.toAlgebra

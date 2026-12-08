@@ -20,6 +20,7 @@ section Map
 
 variable (I : Ideal R) (J : Ideal S) (f : R →ₐ[k] S)
 
+@[expose]
 noncomputable def mapₐ (h : I.map f ≤ J) : AdicCompletion I R →ₐ[k] AdicCompletion J S :=
   liftAlgHom J (mapₐAux I J f h) (factorₐ_comp_mapₐAux I J f h)
 

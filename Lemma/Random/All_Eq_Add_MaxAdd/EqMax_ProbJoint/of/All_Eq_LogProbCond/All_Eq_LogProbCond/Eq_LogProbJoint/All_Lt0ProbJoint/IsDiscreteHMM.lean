@@ -12,7 +12,9 @@ import Lemma.Finset.SupAdd.eq.AddSup
 import Lemma.Random.All_Imp_Eq.of.IsHiddenMarkovFac
 import Lemma.Random.IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open Fin Finset MeasureTheory Measure Random IsDiscreteHMM Fun
 open scoped ENNReal.ToRealCoe
 set_option maxHeartbeats 800000

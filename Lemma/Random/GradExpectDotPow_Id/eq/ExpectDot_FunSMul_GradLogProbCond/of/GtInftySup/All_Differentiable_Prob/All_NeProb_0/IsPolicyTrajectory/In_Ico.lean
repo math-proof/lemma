@@ -6,7 +6,9 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Instance.Analysis.Real.Numbers
 import Class.Dynamics.PolicyTrajectory
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open scoped ENNReal.ToRealCoe
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random Measure Real
 set_option maxHeartbeats 900000

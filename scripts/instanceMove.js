@@ -23,6 +23,7 @@ import {
   ensureImport,
   extractDefBlock,
   insertIntoNamespaceBody,
+  minimizeCompiled,
   moveContext,
   namespaceEndLine,
   nextSiblingLine,
@@ -133,7 +134,13 @@ export function moveInstance(filePath, selector, options = {}) {
   const merged = namespaceEnd
     ? insertIntoNamespaceBody(targetSource, namespaceEnd, bodyBlock)
     : targetSource.trimEnd() + "\n\n" + trimmedBlock;
-  const targetText = normalizeModuleHeader(merged.trimEnd() + "\n");
+  let targetText = normalizeModuleHeader(merged.trimEnd() + "\n");
+  const minimized = minimizeCompiled(
+    sourceWithImport, targetText, path.relative(REPO_ROOT, abs), targetRel,
+    { existingTarget, targetModule, original: source, minimizeSource: false },
+  );
+  targetText = minimized.target;
+  const targetImports = importEntries(targetText).map((entry) => entry.module);
 
   let buildResult = null;
   if (!options.dryRun) {
@@ -184,6 +191,7 @@ export function moveInstance(filePath, selector, options = {}) {
     sourceModule,
     targetModule,
     block: trimmedBlock,
+    imports: targetImports,
     ...(options.dryRun ? { source: sourceWithImport, target: targetText } : {}),
     build: buildResult,
   };
@@ -198,6 +206,11 @@ function renderMove(report) {
     `  source import: ${report.targetModule}`,
     report.build ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}` : "  build: skipped",
   ];
+  if (report.imports) {
+    out.push("  target imports:");
+    if (report.imports.length === 0) out.push("    (none)");
+    for (const module of report.imports) out.push(`    ${module}`);
+  }
   return out.join("\n");
 }
 

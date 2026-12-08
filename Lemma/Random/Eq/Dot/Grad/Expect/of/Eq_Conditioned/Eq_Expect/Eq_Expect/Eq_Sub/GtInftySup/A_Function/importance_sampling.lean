@@ -23,7 +23,9 @@ import Syntax.Order.Sup
 import Instance.Analysis.Real.Numbers
 import Class.Dynamics.PolicyTrajectory
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random Measure Real
 open scoped ENNReal.ToRealCoe
 set_option maxHeartbeats 4000000
@@ -533,7 +535,7 @@ private lemma Q_eq_expect
   have ha : a = fun t ω ↦ (ω t).2.2 :=
     funext₂ fun t ω ↦ (congrArg (·.2.2) (congrFun (h_all t) ω)).symm
   unfold Model.Q
-  simp only [Expectation.asRV_process, Expectation.asRV, hr, hs, ha, getElem_nat_apply]
+  simp only [Expectation.asRV_process, Expectation.asRV, hr, hs, ha, GetElem.nat_apply]
 
 /-- `M.V` agrees with the trajectory-coordinate form of the state-value under `h_all`. -/
 private lemma V_eq_expect
@@ -557,7 +559,7 @@ private lemma V_eq_expect
   have hs : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h_all t) ω)).symm
   unfold Model.V
-  simp only [Expectation.asRV_process, Expectation.asRV, hr, hs, getElem_nat_apply]
+  simp only [Expectation.asRV_process, Expectation.asRV, hr, hs, GetElem.nat_apply]
 
 section
 set_option linter.unusedVariables false
@@ -812,7 +814,7 @@ private lemma main
         exact withDensity_absolutelyContinuous _ _
       filter_upwards [habs.ae_le hpdf] with u hu
       rw [hu]
-    simp only [ψπc, getElem_nat_apply]
+    simp only [ψπc, GetElem.nat_apply]
     rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfP]
     simp only [id]
     rw [integral_kernel (M := M) θ' sₜ]
@@ -1085,7 +1087,7 @@ private lemma main
       funext κ
       have hinst : SinglePSpace (M κ) (fun ω => (a t ω, s t ω)) :=
         hfactor.htr.singlePSpace_as (haj := hfactor.haj) κ t
-      simpa [JointRandomSymbol, getElem_nat_apply] using (hfactor.factor κ t y u).symm
+      simpa [JointRandomSymbol, GetElem.nat_apply] using (hfactor.factor κ t y u).symm
     have hψw :
       ψ t y =
         Expectation.ofRV (M[y] θ') (id : 𝒜 → 𝒜)
@@ -1095,7 +1097,7 @@ private lemma main
       simp only [ψ]
       refine congrArg (Expectation.ofRV (M[y] θ') id) ?_
       funext u
-      simp only [getElem_nat_apply]
+      simp only [GetElem.nat_apply]
       rw [hnum_eq]
     -- Show OfRV unclipped = ∫ π • (Aclip • ∇log) using a.e. agreement and is_weight
     have hx : Measurable (fun aₜ : 𝒜 => (y, aₜ)) :=
@@ -1190,11 +1192,11 @@ private lemma main
       ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦ ψπc t (s[t] ω)) ∂(M θ) := by
     have : PSpace (M θ) (AsPathRV.path s) := hsP
     refine (OfRV.eq.Integral.of.AEStronglyMeasurable_Map hdot_state).trans ?_
-    simp only [AsPathRV.path_process, getElem_nat_apply]
+    simp only [AsPathRV.path_process, GetElem.nat_apply]
   have hψ_ae : ∀ᵐ ω ∂(M θ), ∀ t, ψ t (s t ω) = ψπc t (s t ω) := by
     have h := (ae_all_iff (ι := ℕ)).mpr fun t =>
       ae_of_ae_map (hs_meas t).aemeasurable (hinner_clip t)
-    simpa only [getElem_nat_apply] using h
+    simpa only [GetElem.nat_apply] using h
   have hψ_ofRV :
     𝔼[s : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦ ψ t s[t]) =
       ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦ ψπc t (s[t] ω)) ∂(M θ) := by
@@ -1231,7 +1233,7 @@ private lemma main
     simp only [AsPathRV.path_process]
     refine integral_congr_ae ?_
     filter_upwards [hψ_ae] with ω hω
-    simp only [Dot.dot, Function.hPow_apply, id_eq, getElem_nat_apply, hω]
+    simp only [Dot.dot, Function.hPow_apply, id_eq, GetElem.nat_apply, hω]
   rw [hψ_ofRV]
   have hclipm : Measurable fun x : ℝ => clip x (-BG) BG := by
     simp only [clip]
@@ -1294,7 +1296,7 @@ private lemma main
     congr 1
     refine tsum_congr fun k => ?_
     simp [add_assoc, add_comm, add_left_comm]
-  try simp only [hfun, getElem_nat_apply]
+  try simp only [hfun, GetElem.nat_apply]
   rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hLHS_sm]
   simp only [JointRandomSymbol, Expectation.asRV, AsPathRV.path_process, Dot.dot,
     Function.hPow_apply, id_eq]
@@ -1576,12 +1578,12 @@ private lemma main
       Aclip t (s t ω) (a t ω) •
         ∇[θ] Real.log (M.π θ (s t ω) (a t ω)) := by
     filter_upwards [hAclip_ae t] with ω h
-    simp only [getElem_nat_apply] at h
+    simp only [GetElem.nat_apply] at h
     rw [h]
   have hAInst :=
     Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
       (M := M) hEq (hφAc t) (hCφc t) θ t
-  simp only [getElem_nat_apply] at hAInst
+  simp only [GetElem.nat_apply] at hAInst
   rw [integral_congr_ae hA_eq_clip, hAInst]
   refine (integral_congr_ae (Eventually.of_forall fun y =>
       (hψπc_integral t y).symm)).trans

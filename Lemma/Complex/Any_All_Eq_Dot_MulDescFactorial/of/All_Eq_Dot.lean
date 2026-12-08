@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.Data.Nat.Fun
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Lemma.Finset.AddSumIio.eq.SumIic
 import Lemma.Finset.Any_In_IcoSumIio_SumIic.of.Eq_Sum
 import Lemma.Finset.Eq.of.In_IcoSumIio_SumIic.In_IcoSumIio_SumIic

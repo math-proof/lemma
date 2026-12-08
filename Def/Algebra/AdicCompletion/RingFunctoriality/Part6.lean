@@ -22,6 +22,7 @@ variable (I : Ideal R) (J : Ideal S)
 
 variable (f : R →ₐ[k] S)
 
+@[expose]
 noncomputable def mapAlgEquivOfBijective (h : I.map f ≤ J)
     (hb : ∀ n, Function.Bijective (levelMapₐ I J f h n)) :
     AdicCompletion I R ≃ₐ[k] AdicCompletion J S :=

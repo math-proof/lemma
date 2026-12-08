@@ -9,7 +9,9 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.Probability.Kernel.CondDistrib
 import Theorem.Probability.CondExpectation
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Filter Measure
 
 

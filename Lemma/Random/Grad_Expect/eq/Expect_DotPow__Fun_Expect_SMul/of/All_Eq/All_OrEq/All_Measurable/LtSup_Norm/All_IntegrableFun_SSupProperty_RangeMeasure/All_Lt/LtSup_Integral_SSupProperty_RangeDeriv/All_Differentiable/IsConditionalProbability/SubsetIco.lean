@@ -17,7 +17,9 @@ import Lemma.Random.PSpace_Path.of.All_PSpace
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Integral.Prod
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open scoped ENNReal.ToRealCoe
 open Finset (range)
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random Measure Real IsPolicyTrajectory
@@ -952,7 +954,7 @@ private lemma main
     funext z
     refine congrArg (gradient · θ) ?_
     funext κ
-    simpa [getElem_nat_apply] using congrArg Real.log (hπeq κ t (fun _ => z.1) (fun _ => z.2))
+    simpa [GetElem.nat_apply] using congrArg Real.log (hπeq κ t (fun _ => z.1) (fun _ => z.2))
   have hexp : ∀ F : ℕ → (ℕ → 𝒮) → (ℕ → 𝒜) → (ℕ → ℝ) → ℝ,
     (∀ t, Measurable fun ω : ℕ → (ℝ × 𝒮 × 𝒜) => F t (fun j => s j ω) (fun j => a j ω) (fun j => r j ω)) →
     𝔼[r, s, a : M θ](
@@ -1023,7 +1025,7 @@ private lemma main
         ∇[θ] Real.log (M.π θ (s t ω) (a t ω)) := fun t ω => by
     refine congrArg (gradient · θ) ?_
     funext κ
-    simpa [getElem_nat_apply] using congrArg Real.log (hπeq κ t (fun _ => s t ω) (fun _ => a t ω))
+    simpa [GetElem.nat_apply] using congrArg Real.log (hπeq κ t (fun _ => s t ω) (fun _ => a t ω))
   let innerC : ℕ → 𝒮 → Θ := fun t y =>
     ∫ aₜ, M.π θ y aₜ • (Âc t y aₜ • ∇[θ] Real.log (M.π θ y aₜ))
       ∂ReferenceMeasure.measure

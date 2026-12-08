@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.Data.Nat.Fun
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Notation.Algebra.Power
 import Lemma.Finset.Sum_SquareSub_DivSum.eq.Sub_DivSquareSum
 open Finset

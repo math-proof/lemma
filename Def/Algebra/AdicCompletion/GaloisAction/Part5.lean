@@ -24,11 +24,12 @@ section LiesOver
 
 variable {O : Type w} [CommRing O] [Algebra O C] (J : Ideal O) (𝔫 : Ideal C)
 
+@[expose]
 noncomputable def algHomOfLiesOver [𝔫.LiesOver J] :
     AdicCompletion J O →ₐ[O] AdicCompletion 𝔫 C :=
   mapₐ J 𝔫 (Algebra.ofId O C) (map_ofId_le_of_liesOver J 𝔫)
 
-@[reducible]
+@[reducible, expose]
 noncomputable def instAlgebraOfLiesOver [𝔫.LiesOver J] :
     Algebra (AdicCompletion J O) (AdicCompletion 𝔫 C) :=
   (algHomOfLiesOver J 𝔫).toRingHom.toAlgebra

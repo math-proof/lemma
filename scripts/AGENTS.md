@@ -34,6 +34,6 @@ The rule catalog is `scripts/lint/README.md`.
 - `node scripts/defMove.js` — move a declaration. `node scripts/regression.js` and `node scripts/lean/regression.js` — JSON / hole-regex and AST / echo regression.
 - `scripts/sql/` is the MySQL schema (`create/`, `insert/`, `select/`). `scripts/deploy.sh` applies `scripts/sql/create/*.sql`. Per-section dumps `scripts/sql/test*` stay local.
 - Offline modules that neither page loads live here too: `scripts/lean/cliInput.js`, `fingerprintPattern.js`, `lemmaFullTextSearch.js`, `parseLeanStub.js`, `readingHtml.js`, `sectionOpenWarnings.js`, and `scripts/parser/lean.open-in.regression.js`.
-- `*.test.js` under `scripts/` is the local test suite (gitignored). `node scripts/parser/lean/vecCons.latex.test.js` is one file; `node --test scripts/parser/` runs that tree.
+- `*.test.js` under `scripts/` is the local test suite (gitignored). `node scripts/parser/lean/vecCons.latex.test.js` is one file; `node --test "scripts/parser/**/*.test.js"` runs that tree (a bare directory argument is not discovered on this Node).
 
 `lake build` and `lake env lean` stay available, and they are expensive. Do not start them to answer a style-lint question.

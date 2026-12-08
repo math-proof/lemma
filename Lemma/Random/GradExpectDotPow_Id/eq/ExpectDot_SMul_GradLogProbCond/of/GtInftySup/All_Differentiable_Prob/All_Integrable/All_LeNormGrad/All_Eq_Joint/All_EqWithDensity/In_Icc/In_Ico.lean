@@ -10,7 +10,9 @@ import Syntax.Order.Sup
 import Instance.Analysis.Real.Numbers
 import Class.Dynamics.PolicyTrajectory
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory PolicyGradient Filter Random Real Set
 open scoped ENNReal.ToRealCoe
 set_option maxHeartbeats 900000
@@ -339,7 +341,7 @@ private lemma main
     refine tsum_congr fun k => ?_
     have hk : t + 1 + k = t + k + 1 := by omega
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, V_δ,
-      Function.getSliceFrom_apply, getElem_nat_apply, hk]
+      Function.getSliceFrom_apply, GetElem.nat_apply, hk]
   -- Dot sugar ↔ path tsum sugar
   have hDotγ :
     𝔼[r, s, a : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦
@@ -410,7 +412,7 @@ private lemma main
     refine tsum_congr fun k => ?_
     have hk : t + k + 1 = t + 1 + k := by omega
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, V_δ,
-      Function.getSliceFrom_apply, getElem_nat_apply, hk]
+      Function.getSliceFrom_apply, GetElem.nat_apply, hk]
   refine hPol.trans ?_
   refine congrArg
     (Expectation.ofRV (M θ)

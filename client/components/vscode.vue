@@ -1757,8 +1757,9 @@ const self = new Vue({
 			}
 			// VSCode "Copy Path of Active File" (Shift+Alt+C) while editing the
 			// right (Working Tree) comparison cell or a plain single-file editor:
-			// copy the absolute OS path. In the Search sidebar it copies the path
-			// of the result row under the pointer (or the active editor if none).
+			// copy the path relative to the repo root. In the Search sidebar it
+			// copies the path of the result row under the pointer (or the active
+			// editor if none).
 			if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
 				const el = document.activeElement;
 				const inDiffCell = el && el.matches && el.matches('td.code.new[contenteditable="true"]');
@@ -1853,18 +1854,21 @@ const self = new Vue({
 				}
 			}
 		},
-		/* VSCode "Copy Path of Active File": absolute OS path of the open file. */
+		/* VSCode "Copy Path of Active File": path relative to the repo root. */
 		copyPathToClipboard(pathOverride) {
-			const rel = pathOverride || (this.selected && this.selected.path);
+			let rel = pathOverride || (this.selected && this.selected.path);
 			if (!rel) return;
+			rel = String(rel).replace(/\\/g, '/');
 			const root = this.currentStatus && this.currentStatus.root;
-			if (!root) return;
-			const abs = root.replace(/[\\/]+$/, '') + '/' + rel;
-			const done = () => this.showNotice('Copied: ' + abs, 'ok');
+			if (root) {
+				const prefix = String(root).replace(/\\/g, '/').replace(/\/+$/, '') + '/';
+				if (rel.startsWith(prefix)) rel = rel.slice(prefix.length);
+			}
+			const done = () => this.showNotice('Copied: ' + rel, 'ok');
 			if (navigator.clipboard && navigator.clipboard.writeText) {
-				navigator.clipboard.writeText(abs).then(done).catch(() => this.copyTextFallback(abs, done));
+				navigator.clipboard.writeText(rel).then(done).catch(() => this.copyTextFallback(rel, done));
 			} else {
-				this.copyTextFallback(abs, done);
+				this.copyTextFallback(rel, done);
 			}
 		},
 		copyTextFallback(text, done) {

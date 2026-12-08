@@ -3,7 +3,9 @@ import Syntax.Data.List
 import Notation.Fun
 import Initialize.Tactic.Attr.Basic
 import Mathlib.MeasureTheory.Constructions.Pi
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory
 
 

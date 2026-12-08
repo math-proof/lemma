@@ -1,17 +1,9 @@
 import Def.Matrix.Matrix
-import Def.Data.Vector.Functions
-import Initialize.Tactic.Attr.Basic
 import Instance.Analysis.SpecialFunctions.Exponential
 import Instance.LinearAlgebra.Matrix.Div
-import Mathlib.Data.Matrix.Mul
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
-import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.LinearAlgebra.Matrix.GetElem
-import Def.Function.Function
+import Theorem.Matrix.EqGet.Type
 open Matrix Real
 open scoped Matrix
 

@@ -24,7 +24,7 @@ section MapIdeal
 
 variable {O : Type w} [CommRing O] [Algebra O C]
 
-@[reducible]
+@[reducible, expose]
 noncomputable def instMulSemiringActionMap [SMulCommClass G O C] (J : Ideal O) :
     MulSemiringAction G (AdicCompletion (J.map (algebraMap O C)) C) :=
   mulSemiringActionOfSMulEq _ (smul_map_algebraMap_eq J)

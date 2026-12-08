@@ -34,6 +34,17 @@ export class LeanColon extends LeanBinary {
         const parent = this.parent;
         if (parent instanceof L.LeanGet && parent.rhs === this)
             return { Slice: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
+        // `a:b:c` parses as `(a:b):c`: the inner colon's parent is a colon, not
+        // a Get, so serialize the pair as a whole `Colon` node — otherwise the
+        // stop (`b`) is dropped as if it were a type ascription.
+        let node = this;
+        let top = parent;
+        while (top instanceof L.LeanColon) {
+            node = top;
+            top = top.parent;
+        }
+        if (top instanceof L.LeanGet && top.rhs === node)
+            return { Colon: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         return this.lhs.toJSON(ctx);
     }
 

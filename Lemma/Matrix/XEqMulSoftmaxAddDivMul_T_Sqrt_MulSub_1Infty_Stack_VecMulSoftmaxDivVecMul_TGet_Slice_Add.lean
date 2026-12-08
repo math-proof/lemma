@@ -1,11 +1,12 @@
 import Lemma.Matrix.XEqMulSoftmaxAdd_Mul_Infty_Stack_DivVecMulGetS_Slice_Add_1Sum
+import Theorem.Matrix.EqGet.Type
 open Hyperreal Matrix Vector
 open scoped Matrix
 set_option maxHeartbeats 500000
 
 
 /--
-# https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf
+[language_understanding_paper](https://s3-us-west-2.amazonaws.com/openai-assets/research-covers/language-unsupervised/language_understanding_paper.pdf)
 -/
 @[path]
 private lemma main
@@ -27,15 +28,14 @@ private lemma main
   ext i a
   let x := Q[i] ᵥ* K[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]ᵀ / √(d_z : ℝ)
   let Vs := V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]
-  change (x.exp ᵥ* Vs / x.exp.sum) a = (x.softmax ᵥ* Vs) a
-  unfold Function.softmax
-  simp only [Function.exp, Matrix.vecMul, dotProduct, Function.sum,
-    finsum_eq_sum_of_fintype]
-  change ((∑ j, Exp.exp (x j) * Vs j a) / (∑ j, Exp.exp (x j))) =
-    ∑ j, (Exp.exp (x j) / (∑ j, Exp.exp (x j))) * Vs j a
-  rw [Finset.sum_div]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  exact (div_mul_eq_mul_div₀ (Exp.exp (x j)) (Vs j a) (∑ j, Exp.exp (x j))).symm
+  have hrow :
+    (Q * Kᵀ / √(d_z : ℝ))[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] = x := by
+    funext t
+    simp only [x, Function.getSliceFin, Matrix.getElem_apply]
+    rfl
+  change (((Q * Kᵀ / √(d_z : ℝ))[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ* Vs) a) =
+    (x.softmax ᵥ* Vs) a
+  rw [hrow]
 
 
 -- created on 2023-06-18

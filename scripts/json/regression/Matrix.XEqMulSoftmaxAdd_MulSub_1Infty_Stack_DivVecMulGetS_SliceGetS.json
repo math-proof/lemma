@@ -1273,5 +1273,5 @@
       }
     ]
   },
-  "fingerprint": "Softmax (f₁ + (BandPart 𝟙[f₂, f₂] f₃ 0 1 - 1) * ∞) * f₄ ≈ ([b₀ < f₂] ((Exp f₁)[b₀][Slice f₅[b₀] f₆[b₀]] ᵥ* f₄[Slice f₅[b₀] f₆[b₀]]) / (∑ (Exp f₁)[b₀][Slice f₅[b₀] f₆[b₀]]))"
+  "fingerprint": "Softmax (f₁ + (BandPart 𝟙[f₂, f₂] f₃ 0 1 - 1) * ∞) * f₄ ≈ ([b₀ < f₂] ((Exp f₁)[b₀][f₅[b₀] : f₆[b₀]] ᵥ* f₄[f₅[b₀] : f₆[b₀]]) / (∑ (Exp f₁)[b₀][f₅[b₀] : f₆[b₀]]))"
 }

@@ -1,5 +1,4 @@
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Instance.LinearAlgebra.Matrix.GetElem
 import Notation.Analysis.Complex.Star
 open Matrix
 open scoped ComplexOrder

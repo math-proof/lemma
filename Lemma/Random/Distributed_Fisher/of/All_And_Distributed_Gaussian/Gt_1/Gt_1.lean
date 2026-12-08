@@ -10,7 +10,9 @@ import Lemma.Random.Distributed_ChiSquared.of.All_And_Distributed_Gaussian.Gt_1.
 import Lemma.Random.Distributed_Fisher.of.Distributed_ChiSquared.Distributed_ChiSquared.Indep
 import Lemma.Random.Distributed_ProdChiSquareS.of.All_And_Distributed_Gaussian.Gt_1.Gt_1
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Fun Random
 open scoped NNReal
 

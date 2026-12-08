@@ -16,6 +16,7 @@ namespace AdicCompletion
 
 variable {A : Type u₁} [CommRing A] (B : Type u₂) [CommRing B] [Algebra A B] (𝔭 : Ideal A)
 
+@[expose]
 noncomputable def completionOfAlgHom :
     B →ₐ[A] AdicCompletion (𝔭.map (algebraMap A B)) B :=
   IsScalarTower.toAlgHom A B _

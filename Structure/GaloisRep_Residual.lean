@@ -16,6 +16,7 @@ public noncomputable section
 open scoped TensorProduct
 open Polynomial
 
+@[expose]
 def GaloisFactorsThroughFiniteLevel {M : Type} [MulOneClass M]
     (ρ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* M) : Prop :=
   ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ L ∧

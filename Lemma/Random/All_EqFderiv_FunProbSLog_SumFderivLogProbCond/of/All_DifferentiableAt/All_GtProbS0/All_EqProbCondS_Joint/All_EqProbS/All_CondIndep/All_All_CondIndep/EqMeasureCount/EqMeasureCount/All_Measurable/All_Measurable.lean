@@ -1,7 +1,9 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import Lemma.Random.Prob_JointGetS_SliceAdd_1.eq.MulMulProbS__Prod_MulProbS_Cond_Get.of.IsDiscreteHMM
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory Random
 open scoped ENNReal.ToRealCoe
 
@@ -56,7 +58,7 @@ private lemma policy_gradient_theorem
     have h := Prob_JointGetS_SliceAdd_1.eq.MulMulProbS__Prod_MulProbS_Cond_Get.of.IsDiscreteHMM.mdp (π := π θ)
       («\sf{s}» := sv) («\sf{a}» := av) hs ha (hpol θ) (htrans θ) T
     rw [h, ENNReal.toReal_mul, ENNReal.toReal_prod]
-    simp only [ENNReal.toReal_mul, getElem_nat_apply]
+    simp only [ENNReal.toReal_mul, GetElem.nat_apply]
     rw [Finset.prod_mul_distrib, hC, hinit θ θ₀, mul_assoc]
     congr 1
     rw [mul_comm]

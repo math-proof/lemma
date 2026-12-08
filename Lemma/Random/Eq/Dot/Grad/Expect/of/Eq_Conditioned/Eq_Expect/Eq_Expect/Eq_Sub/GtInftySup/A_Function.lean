@@ -6,7 +6,9 @@ import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Syntax.Order.Sup
 import Instance.Analysis.Real.Numbers
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Theorem.Data.List.List
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random
 open scoped ENNReal.ToRealCoe
@@ -51,7 +53,7 @@ lemma expect_weight_score_eq_integral
         ((measurable_pi_apply t).comp measurable_fst).prodMk
           ((measurable_pi_apply t).comp measurable_snd))
   ·
-    simp only [JointRandomSymbol, AsPathRV.path_process, Dot.dot, Function.hPow_apply, id_eq, getElem_nat_apply]
+    simp only [JointRandomSymbol, AsPathRV.path_process, Dot.dot, Function.hPow_apply, id_eq, GetElem.nat_apply]
 
 
 /-- A state-dependent baseline has policy-score integral zero, so it drops out of the gradient. -/
@@ -340,7 +342,7 @@ private lemma main
       ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω
         ∂(M θ)[|(fun ω => (s[t] ω, a[t] ω)) ⁻¹' {(sₜ, aₜ)}] := by
       have h2s := h₂ θ t (fun _ => sₜ) (fun _ => aₜ)
-      simp only [getElem_nat_apply] at h2s
+      simp only [GetElem.nat_apply] at h2s
       rw [h2s]
       simp only [Expectation.asRV, AsPathRV.path_process]
       exact Expectation.condEval_eq_integral hpR hsa (hfG t) hpos
@@ -368,7 +370,7 @@ private lemma main
       ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω
         ∂(M θ)[|s[t] ⁻¹' {sₜ}] := by
       have h3s := h₃ θ t (fun _ => sₜ)
-      simp only [getElem_nat_apply] at h3s
+      simp only [GetElem.nat_apply] at h3s
       rw [h3s]
       simp only [Expectation.asRV, AsPathRV.path_process]
       exact Expectation.condEval_eq_integral hpR hs (hfG t) hpos
@@ -474,7 +476,7 @@ private lemma main
     intro t
     filter_upwards [hposSA t] with ω hpos
     have hpos' : (M θ).map (fun ω => (s t ω, a t ω)) {(s t ω, a t ω)} ≠ 0 := by
-      simpa only [getElem_nat_apply] using hpos
+      simpa only [GetElem.nat_apply] using hpos
     simp [Q₀, hpos']
   have hscoreA : ∀ (t : ℕ), ∀ᵐ (ω : ℕ → ℝ × 𝒮 × 𝒜) ∂(M θ),
     A θ t (s[t] ω) (a[t] ω) •
@@ -484,7 +486,7 @@ private lemma main
     intro t
     filter_upwards [hposSA t] with ω hpos
     have hpos' : (M θ).map (fun ω => (s t ω, a t ω)) {(s t ω, a t ω)} ≠ 0 := by
-      simpa only [getElem_nat_apply] using hpos
+      simpa only [GetElem.nat_apply] using hpos
     simp [A₀, hpos']
   have hscoreV : ∀ (t : ℕ), ∀ᵐ (ω : ℕ → ℝ × 𝒮 × 𝒜) ∂(M θ),
     V θ t (s[t] ω) •
@@ -494,7 +496,7 @@ private lemma main
     intro t
     filter_upwards [hposS t] with ω hpos
     have hpos' : (M θ).map (s t) {s t ω} ≠ 0 := by
-      simpa only [getElem_nat_apply] using hpos
+      simpa only [GetElem.nat_apply] using hpos
     simp [V₀, hpos']
   have hIntQ0 :
     ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦

@@ -1,4 +1,6 @@
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Notation.Algebra.Power
 import Notation.Analysis.Complex.Complexes
 import Initialize.Tactic.Attr.Basic

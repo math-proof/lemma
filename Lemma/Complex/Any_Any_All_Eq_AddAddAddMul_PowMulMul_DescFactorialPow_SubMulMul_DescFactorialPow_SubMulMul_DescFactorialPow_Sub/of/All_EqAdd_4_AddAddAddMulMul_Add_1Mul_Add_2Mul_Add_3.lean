@@ -1,4 +1,6 @@
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Nat.Factorial.Basic
@@ -403,7 +405,7 @@ private lemma main
           zero_pow (show k + 3 ≠ 0 by omega), zero_pow (show k + 2 ≠ 0 by omega),
           zero_pow (show k + 1 ≠ 0 by omega)] at ih3
         rw [hrec k, hc₀0, hc₁0, hc₂0, hc₃σ]
-        simp only [getElem_nat_apply]
+        simp only [GetElem.nat_apply]
         rw [ih3]
         simp [hρ, Nat.descFactorial_zero, Nat.descFactorial_succ,
           zero_pow (show k + 4 ≠ 0 by omega), zero_pow (show k + 3 ≠ 0 by omega),
@@ -898,4 +900,4 @@ private lemma main
 
 
 -- created on 2026-10-25
--- updated on 2026-11-22
+-- updated on 2026-12-08

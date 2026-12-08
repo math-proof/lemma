@@ -266,6 +266,12 @@ function stripBinderDomains(node) {
     if (bigOpHeads.has(head) && args.length && (head !== "Prod" || isBinderDomain(args[0]))) {
         return { [head]: ["_", ...args.slice(1).map(stripBinderDomains)] };
     }
+    // A 3-part slice `x[a:b:c]` keeps its `(a:b)` bound as a whole `Colon`
+    // node (see `colon.js`), but the regex ignores it like a big operator's
+    // binder domain: only the step remains. `x[a:b]` has no `Colon` bound and
+    // is unchanged.
+    if (head === "Slice" && args.length && headOf(args[0]) === "Colon")
+        return { Slice: ["_", ...args.slice(1).map(stripBinderDomains)] };
     return { [head]: args.map(stripBinderDomains) };
 }
 

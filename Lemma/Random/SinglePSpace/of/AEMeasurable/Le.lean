@@ -2,7 +2,9 @@ import Lemma.Random.SinglePSpace.of.AEMeasurable
 import Instance.Probability.Rv.Part2
 import Def.Probability.Process.HiddenMarkovSequence.Part2
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory Random Fun
 
 

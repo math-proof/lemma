@@ -1,6 +1,6 @@
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
-import Instance.LinearAlgebra.Matrix.GetElem
+import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.MulT_Rotary'.eq.Rotary'__Sub
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge

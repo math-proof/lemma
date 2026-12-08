@@ -9,6 +9,7 @@ public section
 
 open scoped TensorProduct
 
+@[expose]
 def GaloisActionIsAdicContinuous (A : Type) [CommRing A] [IsLocalRing A]
     {V : Type} [AddCommGroup V] [Module A V]
     (ρ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* Module.End A V) : Prop :=

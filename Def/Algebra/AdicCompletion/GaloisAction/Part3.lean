@@ -24,7 +24,7 @@ section Stabilizer
 
 variable (𝔫 : Ideal C)
 
-@[reducible]
+@[reducible, expose]
 noncomputable def instMulSemiringActionStabilizer :
     MulSemiringAction (MulAction.stabilizer G 𝔫) (AdicCompletion 𝔫 C) :=
   mulSemiringActionOfSMulEq 𝔫 (fun d => d.2)

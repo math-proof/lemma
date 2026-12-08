@@ -1,5 +1,4 @@
 import Lemma.Matrix.IsCholeskyRec_Mul_L.of.All_Gt_0.All_All_Eq_0
-import Instance.LinearAlgebra.Matrix.GetElem
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
 open Matrix
 

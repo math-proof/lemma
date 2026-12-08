@@ -1,6 +1,6 @@
-import Def.Analysis.Matrix.Cholesky
-import Instance.LinearAlgebra.Matrix.GetElem
-import Initialize.Tactic.Attr.Basic
+import Mathlib.Analysis.Matrix.LDL
+import Theorem.Matrix.EqGet.Type
+import Theorem.MatrixFin.EqGetGet.Fin.Type
 open Matrix
 open scoped ComplexOrder
 

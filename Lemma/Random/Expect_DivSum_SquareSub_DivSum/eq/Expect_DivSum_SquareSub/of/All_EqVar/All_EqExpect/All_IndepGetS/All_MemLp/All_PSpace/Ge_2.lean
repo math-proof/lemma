@@ -1,7 +1,9 @@
 import Mathlib.Probability.Moments.Variance
 import Notation.Fun
 import Notation.Algebra.Power
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Instance.Probability.Process.HiddenMarkovSequence
 import Lemma.Random.Var.eq.Integral
 import Lemma.Random.Expect.eq.Integral
@@ -72,7 +74,7 @@ private lemma main
     rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfR]
     have hfun : (fun ω => (∑ k < n, (Expectation.asRV x ω k - μ)²) / (n : ℝ)) =
       fun ω => (∑ k < n, (x[k] ω - μ)²) / (n : ℝ) := by
-      simp [getElem_nat_apply]
+      simp [GetElem.nat_apply]
     rw [hfun]
     rw [integral_div, hsumμ]
     field_simp [hn0]
@@ -158,7 +160,7 @@ private lemma main
         (Expectation.asRV x ω k - (∑ i < n, Expectation.asRV x ω i) / (n : ℝ))²) /
           ((n : ℝ) - 1)) =
       fun ω => (∑ k < n, (x[k] ω - avg ω)²) / ((n : ℝ) - 1) := by
-      simp [getElem_nat_apply, avg]
+      simp [GetElem.nat_apply, avg]
     rw [hfun]
     rw [integral_div, hsum_dev]
     field_simp [hn1]

@@ -15,6 +15,7 @@ namespace AdicCompletion
 
 variable {S : Type u₁} [CommRing S] (I : Ideal S)
 
+@[expose]
 noncomputable def ofCompatibleFamily (z : ∀ n, S ⧸ I ^ n)
     (hz : ∀ {m n : ℕ} (h : m ≤ n), Ideal.Quotient.factorPow I h (z n) = z m) :
     AdicCompletion I S :=

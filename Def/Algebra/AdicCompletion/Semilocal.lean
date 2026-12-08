@@ -15,6 +15,7 @@ variable {S : Type u₁} [CommRing S]
 
 variable (I : Ideal S)
 
+@[expose]
 noncomputable def quotientPowEquivPiSup [IsArtinianRing (S ⧸ I)] {c n : ℕ}
     (hc : I.radical ^ c ≤ I ^ n) :
     (S ⧸ I ^ n) ≃+*

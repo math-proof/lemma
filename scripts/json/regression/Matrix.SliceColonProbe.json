@@ -1,0 +1,155 @@
+{
+  "lean": "[i < n] (A[i][β[i] : ζ[i]:d].softmax ᵥ* V[β[i] : ζ[i]:d])",
+  "regex": [
+    "Stack_(VecMul(Softmax(Get(Get__)(Slice__)))(Get_(Slice__)))"
+  ],
+  "suggestion": [
+    "Stack_VecMulSoftmax_Get_Slice"
+  ],
+  "dag": [
+    [
+      {
+        "token": "Stack"
+      },
+      {
+        "token": "_"
+      },
+      {
+        "token": "VecMul"
+      },
+      {
+        "token": "Softmax"
+      },
+      {
+        "token": "Get"
+      },
+      {
+        "group": [
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "token": "Slice"
+      },
+      {
+        "group": [
+          6,
+          1,
+          1
+        ]
+      },
+      {
+        "group": [
+          4,
+          5,
+          7
+        ]
+      },
+      {
+        "group": [
+          3,
+          8
+        ]
+      },
+      {
+        "group": [
+          4,
+          1,
+          7
+        ]
+      },
+      {
+        "group": [
+          2,
+          9,
+          10
+        ]
+      },
+      {
+        "sequence": [
+          0,
+          1,
+          11
+        ]
+      }
+    ]
+  ],
+  "json": {
+    "Stack": [
+      {
+        "Lt": [
+          "?0",
+          "$1"
+        ]
+      },
+      {
+        "VecMul": [
+          {
+            "Softmax": [
+              {
+                "Get": [
+                  {
+                    "Get": [
+                      "$2",
+                      "?0"
+                    ]
+                  },
+                  {
+                    "Slice": [
+                      {
+                        "Colon": [
+                          {
+                            "Get": [
+                              "$3",
+                              "?0"
+                            ]
+                          },
+                          {
+                            "Get": [
+                              "$4",
+                              "?0"
+                            ]
+                          }
+                        ]
+                      },
+                      "$5"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Get": [
+              "$6",
+              {
+                "Slice": [
+                  {
+                    "Colon": [
+                      {
+                        "Get": [
+                          "$3",
+                          "?0"
+                        ]
+                      },
+                      {
+                        "Get": [
+                          "$4",
+                          "?0"
+                        ]
+                      }
+                    ]
+                  },
+                  "$5"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "[b₀ < f₁] Softmax f₂[b₀][f₃[b₀] : f₄[b₀] : f₅] ᵥ* f₆[f₃[b₀] : f₄[b₀] : f₅]"
+}

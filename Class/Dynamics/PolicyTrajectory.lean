@@ -9,7 +9,9 @@ public import Def.Order.Miscellaneous
 public import Lemma.Random.SinglePSpace.of.Eq_WithDensity.Measurable.AEMeasurable
 public import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 public import Instance.Analysis.Real.Numbers
-public import Instance.Data.Nat.Fun
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Theorem.GetElem.EqGet.Nat.FunctionNat
 public import Def.Dynamics.PolicyTrajectory.ContinuousAction
 public import Syntax.Probability.Probability
 public section

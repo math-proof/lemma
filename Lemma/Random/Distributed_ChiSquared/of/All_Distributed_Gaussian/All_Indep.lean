@@ -5,7 +5,9 @@ import Notation.Probability.HasLaw
 import Notation.Algebra.Power
 import Lemma.Measure.SumSqGaussians.eq.ChiSquaredReal
 import Lemma.Random.GetSlice.eq.SnocGetSlice
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Fun Measure Random
 
 

@@ -1,5 +1,7 @@
 import Instance.Probability.Process.HiddenMarkovSequence
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Initialize.Tactic.Attr.Basic
 open Fun
 

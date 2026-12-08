@@ -3,7 +3,9 @@ import Lemma.Random.CondIndep.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.CondIndep.of.All_CondIndep.All_MeasurableJoint
 import Notation.Probability.JointRv
 import Notation.Fun
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 open scoped ProbabilityTheory
 

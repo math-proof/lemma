@@ -24,9 +24,8 @@ private lemma main
 -- imply
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - 1) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A.exp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] ᵥ*
-        V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)] /
-        A.exp[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].sum) : ℝ ^ [n, d_z]) := by
+    ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ*
+        V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ [n, d_z]) := by
 -- proof
   convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS (u := 0) A V using 1
   congr
@@ -35,11 +34,11 @@ private lemma main
   erw [Equiv.refl_apply, Equiv.refl_apply]
   simp only [GetElem.fin, Nat.add_zero]
   refine congrArg (fun z : ℤ =>
-    (Hyperreal.ofReal ((Function.getSliceFin A.exp[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩ ᵥ*
-        Function.getSliceFin V ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩ /
-      Function.sum (Function.getSliceFin A.exp[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩)) j))) ?_
+    Hyperreal.ofReal
+      (((Function.getSliceFin A[i] ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩).softmax ᵥ*
+          Function.getSliceFin V ⟨(((i : ℕ) - l : ℕ) : ℤ), z, 1⟩) j)) ?_
   simp
 
 
 -- created on 2026-12-06
--- updated on 2026-12-07
+-- updated on 2026-12-08

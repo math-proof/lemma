@@ -15,6 +15,7 @@ namespace AdicCompletion
 
 variable {S : Type u₁} [CommRing S] (I : Ideal S)
 
+@[expose]
 noncomputable def semilocalComponent {P : Ideal S} (hIP : I ≤ P) :
     AdicCompletion I S →ₐ[S] AdicCompletion P S :=
   mapₐ I P (AlgHom.id S S) (map_algHom_id_le I hIP)

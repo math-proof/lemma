@@ -14,6 +14,7 @@ variable [Finite σ] (q : Ideal (MvPolynomial σ k)) [hq : q.IsMaximal] (hX : �
 
 open IsLocalRing
 
+@[expose]
 noncomputable def adicCompletionAlgEquivMvPowerSeries :
     AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
       ≃ₐ[k] MvPowerSeries σ k :=

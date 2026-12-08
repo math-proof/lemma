@@ -6,7 +6,9 @@ import Notation.Algebra.Power
 import Instance.Probability.Process.HiddenMarkovSequence
 import Lemma.Random.DistributedAdd.of.Distributed_Gaussian.Distributed_Gaussian.Indep
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Fun Random
 open scoped NNReal
 

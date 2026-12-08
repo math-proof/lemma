@@ -15,6 +15,7 @@ namespace AdicCompletion
 
 variable {S : Type u₁} [CommRing S] (I : Ideal S)
 
+@[expose]
 noncomputable def semilocalPiHom :
     AdicCompletion I S →+*
       ∀ P : {P : Ideal S // P.IsMaximal ∧ I ≤ P}, AdicCompletion (P : Ideal S) S :=

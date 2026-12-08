@@ -4,7 +4,7 @@ public import Theorem.Algebra.AdicCompletion.PolynomialCompletion.Part5
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 namespace AdicCompletion
 

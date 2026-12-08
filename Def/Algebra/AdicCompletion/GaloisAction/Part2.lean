@@ -24,7 +24,7 @@ section Generic
 
 variable (I : Ideal C)
 
-@[reducible]
+@[reducible, expose]
 noncomputable def mulSemiringActionOfSMulEq (h : ∀ g : G, g • I = I) :
     MulSemiringAction G (AdicCompletion I C) where
   smul g x := smulAlgHom I h g x

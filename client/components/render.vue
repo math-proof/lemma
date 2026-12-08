@@ -1039,10 +1039,31 @@ where
 		keydown(event) {
 			switch (event.key) {
 			case 'F5':
-				this.echo(this.module);
 				event.preventDefault();
+				this.echo(this.module);
 				break;
 			}
+		},
+
+		beginEchoWait() {
+			document.documentElement.classList.add('lemma-echo-wait');
+			if (this._echoKeyBlock) return;
+			this._echoKeyBlock = (event) => {
+				event.preventDefault();
+				event.stopPropagation();
+			};
+			window.addEventListener('keydown', this._echoKeyBlock, true);
+			window.addEventListener('keypress', this._echoKeyBlock, true);
+			window.addEventListener('keyup', this._echoKeyBlock, true);
+		},
+
+		endEchoWait() {
+			document.documentElement.classList.remove('lemma-echo-wait');
+			if (!this._echoKeyBlock) return;
+			window.removeEventListener('keydown', this._echoKeyBlock, true);
+			window.removeEventListener('keypress', this._echoKeyBlock, true);
+			window.removeEventListener('keyup', this._echoKeyBlock, true);
+			this._echoKeyBlock = null;
 		},
 
         select_span(span) {
@@ -1597,20 +1618,28 @@ where
         },
 
         async echo(module){
-            var code = await form_post('request/echo', {module});
-            var {lemma, meta} = code;
-            if (!meta || typeof meta !== 'object' || Array.isArray(meta))
-                meta = {error: []};
-            if (!Array.isArray(meta.error))
-                meta.error = [];
-            this.lemma.array_assign(lemma);
-            this.meta.error.array_assign(meta.error);
-            this.refresh = true;
-            // Remount wipes CM selection; re-apply #anchor after new leaves exist.
-            if (location.hash) {
-                this.$nextTick(() => {
-                    requestAnimationFrame(() => this.apply_location_hash());
-                });
+            if (this._echoing) return;
+            this._echoing = true;
+            this.beginEchoWait();
+            try {
+                var code = await form_post('request/echo', {module});
+                var {lemma, meta} = code;
+                if (!meta || typeof meta !== 'object' || Array.isArray(meta))
+                    meta = {error: []};
+                if (!Array.isArray(meta.error))
+                    meta.error = [];
+                this.lemma.array_assign(lemma);
+                this.meta.error.array_assign(meta.error);
+                this.refresh = true;
+                // Remount wipes CM selection; re-apply #anchor after new leaves exist.
+                if (location.hash) {
+                    this.$nextTick(() => {
+                        requestAnimationFrame(() => this.apply_location_hash());
+                    });
+                }
+            } finally {
+                this._echoing = false;
+                this.endEchoWait();
             }
         },
     },
@@ -1691,6 +1720,11 @@ button.transparent:hover{
 
 </style>
 <style>
+
+html.lemma-echo-wait,
+html.lemma-echo-wait * {
+  cursor: wait !important;
+}
 
 .erroneous-text {
   position: relative;

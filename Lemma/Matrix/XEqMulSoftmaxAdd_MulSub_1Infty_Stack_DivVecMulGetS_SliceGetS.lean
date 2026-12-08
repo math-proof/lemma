@@ -1,4 +1,4 @@
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.Dvd
+import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
 open Matrix Hyperreal Vector
 open scoped Matrix
 
@@ -22,8 +22,7 @@ plus the query itself). For the usual causal sliding window (`u = 0`) this reads
 -/
 @[path]
 private lemma main
-  {n d_z : ℕ}
-  {l u : ℕ}
+  {n d_z l u : ℕ}
 -- given
   (A : ℝ ^ [n, n])
   (V : ℝ ^ [n, d_z]) :
@@ -32,29 +31,33 @@ private lemma main
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u - 1) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
-    ↑([i < n] (A.exp[i][β[i]:ζ[i]] ᵥ* V[β[i]:ζ[i]] /
-        A.exp[i][β[i]:ζ[i]].sum) : ℝ ^ [n, d_z]) := by
+    ↑([i < n] (A[i][β[i]:ζ[i]].softmax ᵥ* V[β[i]:ζ[i]]) : ℝ ^ [n, d_z]) := by
 -- proof
   intro β ζ
   have hβ (i : Fin n) :
-    β[i] = (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % 1).toNat := by
+    (β[i] : ℤ) = ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % 1 := by
     simp only [β, GetElem.fin]
     have hmod : ((i : ℤ) - l) % 1 = 0 := by omega
-    rw [hmod, ← Int.toNat_sub]
-    if h : 0 ≤ (i : ℤ) - l then
-      rw [max_eq_left h]
+    rw [hmod]
+    if h : l ≤ (i : ℕ) then
+      rw [Int.ofNat_sub h, max_eq_left (by omega)]
     else
-      have hle : (i : ℤ) - l ≤ 0 := by omega
-      rw [max_eq_right hle, Int.toNat_eq_zero.mpr hle]
-      rfl
-  convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGet.Dvd
+      have hle : (i : ℕ) ≤ l := by omega
+      rw [Nat.sub_eq_zero_of_le hle, Nat.cast_zero, max_eq_right (by omega)]
+  convert XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Dvd
     (d := 1) (h_dl := one_dvd _) A V using 1
   congr
   funext i j
   unfold Matrix.of
   erw [Equiv.refl_apply, Equiv.refl_apply]
-  rw [hβ i]
+  simp only [GetElem.fin]
+  simp only [GetElem.fin] at hβ
   simp [ζ]
+  refine congrArg (fun z : ℤ =>
+    ((Function.getSliceFin (A i) ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩).softmax ᵥ*
+        Function.getSliceFin V ⟨z, ↑(min n ((i : ℕ) + u + 1)), 1⟩) j) ?_
+  exact hβ i
 
 
 -- created on 2022-01-01
+-- updated on 2026-12-08

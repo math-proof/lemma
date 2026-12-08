@@ -1,7 +1,7 @@
 /**
  * Declaration relocation CLI:
  *
- *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>
+ *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all|--force] <file.lean>
  *
  * This module owns source/target editing, import minimization, open-context
  * fingerprint verification, import-only source retirement, and final builds.
@@ -413,6 +413,137 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     return { source, target };
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+function assertRepoRelative(sourceRel) {
+  if (path.isAbsolute(sourceRel) || sourceRel.split(path.sep).includes("..")) {
+    throw new Error("Open-context verification requires a source file inside the repository");
+  }
+}
+
+function compileFailure(result) {
+  return result.error?.message || result.stdout || result.stderr;
+}
+
+// Same probe root as `verifyMove`: repo oleans on LEAN_PATH, source and target
+// rebuilt in the temp root. Acceptance is process status only — no fingerprint.
+function openCompileSession(sourceRel, targetRel, existingTarget) {
+  assertRepoRelative(sourceRel);
+  const dir = fs.mkdtempSync(path.join(REPO_ROOT, "tmp", "def-path-open-"));
+  const artifacts = path.join(dir, "artifacts");
+  const artifact = file => path.join(artifacts, file.replace(/\.lean$/, ".olean"));
+  const run = (file, text, args = []) => {
+    const probe = path.join(dir, file);
+    fs.mkdirSync(path.dirname(probe), { recursive: true });
+    fs.writeFileSync(probe, text, "utf8");
+    return spawnSync("lake", [
+      "env", "bash", "-c", 'export LEAN_PATH="$1:$LEAN_PATH"; shift; exec lean "$@"',
+      "defPath", artifacts, `--root=${dir}`, ...args, probe,
+    ], { cwd: REPO_ROOT, encoding: "utf8", maxBuffer: 200 * 1024 * 1024 });
+  };
+  const outputFiles = [sourceRel, targetRel].map(file => file.replace(/\.lean$/, ""));
+  const build = path.join(REPO_ROOT, ".lake", "build", "lib", "lean");
+  for (const root of new Set(outputFiles.map(file => file.split(path.sep)[0]))) {
+    const nested = outputFiles.filter(file => file.startsWith(root + path.sep));
+    if (nested.length) linkProbeArtifacts(path.join(build, root), path.join(artifacts, root),
+      nested.map(file => file.slice(root.length + 1)));
+  }
+  for (const file of [sourceRel, targetRel]) fs.mkdirSync(path.dirname(artifact(file)), { recursive: true });
+  if (existingTarget != null) copyModuleArtifacts(build, artifacts, targetRel);
+  return { run, artifact, close: () => fs.rmSync(dir, { recursive: true, force: true }) };
+}
+
+function dependsOnModule(text, sourceModule) {
+  const seen = new Set();
+  const pending = importEntries(text).map(entry => entry.module);
+  while (pending.length) {
+    const module = pending.pop();
+    if (module === sourceModule) return true;
+    if (seen.has(module)) continue;
+    seen.add(module);
+    pending.push(...(repoLocalImports(module) ?? []));
+  }
+  return false;
+}
+
+/**
+ * Compile-only import minimization. `--force` uses this instead of the
+ * fingerprint comparison inside `verifyMove`. `instanceMove` minimizes the
+ * file it creates with `minimizeSource: false`.
+ *
+ * A candidate is accepted only when `run` exits 0. Public imports that were
+ * already on an existing target stay (`keep`). `meta` imports are not expanded.
+ * The target is rejected when it reaches the source module.
+ */
+export function minimizeCompiled(source, target, sourceRel, targetRel, {
+  existingTarget = null,
+  targetModule,
+  original = source,
+  name = null,
+  minimizeSource = true,
+} = {}) {
+  const sourceModule = sourceRel.replace(/\.lean$/, "").split(path.sep).join(".");
+  const session = openCompileSession(sourceRel, targetRel, existingTarget);
+  const compiles = (file, text) => session.run(file, text).status === 0;
+  const acceptOpen = file => text => (compiles(file, text) ? "ok" : null);
+  try {
+    const dependsOnSource = text => dependsOnModule(text, sourceModule);
+    if (dependsOnSource(target)) {
+      throw new Error(`The target imports its source module ${sourceModule}`);
+    }
+    const initial = session.run(targetRel, target);
+    if (initial.status !== 0) {
+      throw new Error(`Could not build temporary target: ${compileFailure(initial)}`);
+    }
+    target = pruneOpens(target, acceptOpen(targetRel), "ok");
+    const oldTargetImports = new Set(importEntries(existingTarget ?? "")
+      .filter(entry => entry.prefix.includes("public")).map(entry => entry.module));
+    if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
+    target = minimizeImports(target, text => !dependsOnSource(text) && compiles(targetRel, text), {
+      dependencies: entry => entry.prefix.includes("meta") ? [] :
+        repoLocalImports(entry.module, { publicOnly: entry.prefix === "public import" }),
+      keep: entry => entry.prefix.includes("public") && oldTargetImports.has(entry.module),
+    });
+    if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
+    const built = session.run(targetRel, target, ["-o", session.artifact(targetRel)]);
+    if (built.status !== 0) {
+      throw new Error(`Could not build temporary target: ${compileFailure(built)}`);
+    }
+    if (!minimizeSource) return { source, target };
+    const sourceBuilt = session.run(sourceRel, source);
+    if (sourceBuilt.status !== 0) {
+      throw new Error(`Could not build temporary source: ${compileFailure(sourceBuilt)}`);
+    }
+    source = pruneOpens(source, acceptOpen(sourceRel), "ok");
+    const targetPublic = new Set(importEntries(target)
+      .filter(entry => entry.prefix === "public import").map(entry => entry.module));
+    const publicBridge = importEntries(source).some(entry =>
+      entry.module === targetModule && entry.prefix === "public import");
+    const legacySource = !/^\s*module\s*$/m.test(original);
+    if (legacySource && !/^\s*module\s*$/m.test(target)) {
+      for (const entry of importEntries(target)) targetPublic.add(entry.module);
+    }
+    source = minimizeImports(source, text => compiles(sourceRel, text), {
+      keep: entry => (entry.prefix.includes("public") || (legacySource && !entry.prefix.includes("meta"))) &&
+        (entry.module === targetModule || (!legacySource && !publicBridge) ||
+          entry.prefix.includes("meta") || !targetPublic.has(entry.module)),
+    });
+    if (name && (legacySource || publicBridge)) {
+      const builtSource = session.run(sourceRel, source, ["-o", session.artifact(sourceRel)]);
+      if (builtSource.status !== 0) {
+        throw new Error(`Could not build temporary source: ${compileFailure(builtSource)}`);
+      }
+      const header = legacySource ? "import" : "module\npublic import";
+      const caller = session.run("DefPathCaller.lean",
+        `${header} ${sourceModule}\n\n#check _root_.${name}\n`);
+      if (caller.status !== 0) {
+        throw new Error(`Source callers cannot reach ${name}: ${compileFailure(caller)}`);
+      }
+    }
+    return { source, target };
+  } finally {
+    session.close();
   }
 }
 
@@ -828,7 +959,7 @@ export function crackDownImports(seed, block) {
  *
  * @param {string} filePath
  * @param {string} defName
- * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean }} [options]
+ * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean, force?: boolean }} [options]
  */
 export function moveDef(filePath, defName, options = {}) {
   const abs = path.resolve(filePath);
@@ -906,9 +1037,27 @@ export function moveDef(filePath, defName, options = {}) {
     ? insertIntoNamespaceBody(targetSource, namespaceEnd, bodyBlock)
     : targetSource.trimEnd() + "\n\n" + trimmedBlock;
   let tgt = normalizeModuleHeader(merged.trimEnd() + "\n");
-  if (!options.dryRun) {
+  // `--force` opts out of elaborated-signature fingerprints (universe-parameter
+  // names). It still runs `pruneOpens` and `minimizeImports`, accepting a
+  // removal only when the file still compiles, and it still rejects a target
+  // that imports the source. The real `lake build` below remains the safety net.
+  const forced = !!options.force;
+  let prunedUnderForce = false;
+  const sourceRel = path.relative(REPO_ROOT, abs);
+  if (forced) {
+    const verified = minimizeCompiled(
+      sourceWithImport, tgt, sourceRel, info.expected,
+      { existingTarget, targetModule: tgtModule, original: source, name: info.name },
+    );
+    sourceWithImport = verified.source;
+    tgt = verified.target;
+    prunedUnderForce = true;
+    if (!options.dryRun) {
+      console.error(`warning: --force: skipping elaborated-signature verification for ${info.name}`);
+    }
+  } else if (!options.dryRun) {
     const verified = verifyMove(
-      source, sourceWithImport, tgt, path.relative(REPO_ROOT, abs), info.expected,
+      source, sourceWithImport, tgt, sourceRel, info.expected,
       info.name, existingTarget, tgtModule,
     );
     sourceWithImport = verified.source;
@@ -975,6 +1124,11 @@ export function moveDef(filePath, defName, options = {}) {
     moved: true,
     created,
     dryRun: !!options.dryRun,
+    ...(forced ? { forced: true } : {}),
+    ...(prunedUnderForce ? {
+      prunedUnderForce: true,
+      targetImports: importEntries(tgt).map(entry => entry.module),
+    } : {}),
     info,
     from: path.relative(REPO_ROOT, abs),
     to: info.expected,
@@ -990,13 +1144,20 @@ export function moveDef(filePath, defName, options = {}) {
 function renderMove(report) {
   if (!report.moved) return `move skipped: ${report.reason}`;
   const out = [
-    `${report.dryRun ? "[dry-run] " : ""}moved ${report.info.name}`,
+    `${report.dryRun ? "[dry-run] " : ""}moved ${report.info.name}${report.forced ? "  (forced)" : ""}`,
     `  from: ${report.from}`,
     `  to:   ${report.to}${report.created ? "  (created)" : ""}`,
     report.build
       ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}`
       : "  build: skipped",
   ];
+  if (report.forced) {
+    out.push("  verification: skipped (--force)");
+  }
+  if (report.prunedUnderForce) {
+    out.push("  imports: pruned under --force");
+    out.push(`  target imports: ${report.targetImports?.length ? report.targetImports.join(", ") : "(none)"}`);
+  }
   if (report.retired) {
     out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
     for (const caller of report.callers) out.push(`  ${report.dryRun ? "would expand" : "expanded"} imports in ${caller}`);
@@ -1017,7 +1178,7 @@ function cli() {
   try {
     for (let i = 0; i < argv.length; i++) {
       const arg = argv[i];
-      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all") {
+      if (arg === "--dry-run" || arg === "--no-build" || arg === "--build-all" || arg === "--force") {
         options.set(arg, true);
       } else if (arg === "--def") {
         const value = argv[++i];
@@ -1028,7 +1189,7 @@ function cli() {
     }
     if (!file) {
       throw new Error(
-        "Usage: node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>",
+        "Usage: node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all|--force] <file.lean>",
       );
     }
     const defName = options.get("--def");
@@ -1041,6 +1202,7 @@ function cli() {
       dryRun: options.has("--dry-run"),
       build: !options.has("--no-build"),
       buildAll: options.has("--build-all"),
+      force: options.has("--force"),
     });
     console.log(renderMove(report));
     const benignSkip =

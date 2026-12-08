@@ -7,7 +7,14 @@ import { compileFingerprintPattern, parseFingerprintPattern, patternHeads } from
 import { matchesSubtree } from '../server/leanSubtreeMatch.js';
 
 const USAGE = "Usage: node scripts/search.js '<Lean expression>'\n" +
-  "       node scripts/search.js --json '<JSON fingerprint>'";
+  "       node scripts/search.js --json '<JSON fingerprint>'\n" +
+  "       node scripts/search.js -- lean '<Lean expression>'\n" +
+  "       node scripts/search.js -- nlp '<words>'\n" +
+  "       node scripts/search.js -- path '<path token>'";
+
+const NLP_LIMIT = 40;
+const PATH_LIMIT = 100;
+const MODES = new Set(['lean', 'nlp', 'path']);
 
 function likeLiteral(text) {
   return '%' + String(text).replace(/[\\%_]/g, (ch) => '\\' + ch) + '%';
@@ -69,26 +76,116 @@ export async function searchLemmaPaths(expression, pool) {
   return [...new Set(hits.map(hit => hit.module))];
 }
 
-async function main(args) {
-  if (args.length === 1 && ['-h', '--help'].includes(args[0])) {
-    console.log(USAGE);
-    return;
+/** Short excerpt around the first query word in a docstring. */
+function docstringSnippet(text, query) {
+  const src = String(text ?? '').replace(/\s+/g, ' ').trim();
+  if (!src) return '';
+  const q = String(query ?? '').trim();
+  const folded = src.toLowerCase();
+  const needles = [q, ...q.split(/\s+/)].map(s => s.trim()).filter(s => s.length > 0);
+  let at = -1;
+  let nlen = 0;
+  for (const needle of needles) {
+    const i = folded.indexOf(needle.toLowerCase());
+    if (i >= 0) {
+      at = i;
+      nlen = needle.length;
+      break;
+    }
   }
-  const jsonMode = args[0] === '--json';
-  const input = jsonMode ? args[1] : args[0];
-  if (args.length !== (jsonMode ? 2 : 1) || !input?.trim() || (!jsonMode && input.startsWith('--'))) {
+  const width = 160;
+  if (at < 0) return src.length > width ? src.slice(0, width) + '…' : src;
+  const start = Math.max(0, at - 40);
+  const end = Math.min(src.length, at + nlen + 80);
+  return (start > 0 ? '…' : '') + src.slice(start, end) + (end < src.length ? '…' : '');
+}
+
+/**
+ * Natural-language full text over `axiom.docstring`, best matches first.
+ * Each row is one declaration. The same module may appear more than once.
+ */
+export async function searchDocstrings(pool, query, limit = NLP_LIMIT) {
+  const [rows] = await pool.query(
+    `SELECT l.module, d.lemma_id, d.text,
+            MATCH(d.text) AGAINST (? IN NATURAL LANGUAGE MODE) AS score
+       FROM docstring d
+       JOIN lemma l ON l.id = d.id
+      WHERE MATCH(d.text) AGAINST (? IN NATURAL LANGUAGE MODE)
+      ORDER BY score DESC
+      LIMIT ?`,
+    [query, query, limit],
+  );
+  return rows.map(row => ({
+    module: row.module,
+    lemmaId: Number(row.lemma_id),
+    snippet: docstringSnippet(row.text, query),
+  }));
+}
+
+/** Case-insensitive substring of `lemma.module`. */
+export async function searchModulePaths(pool, token, limit = PATH_LIMIT) {
+  const [rows] = await pool.query(
+    'SELECT module FROM lemma WHERE module LIKE ? ORDER BY module LIMIT ?',
+    [likeLiteral(token), limit],
+  );
+  return rows.map(row => row.module);
+}
+
+/**
+ * `node` keeps a `--` that follows the script name, so
+ * `node scripts/search.js -- nlp 'words'` arrives as `['--', 'nlp', 'words']`.
+ * One bare argument stays the original Lean-expression search.
+ */
+function parseArgs(args) {
+  if (args.length === 1 && ['-h', '--help'].includes(args[0])) return { help: true };
+  // `node scripts/search.js -- nlp 'words'` keeps the `--`. A bare `--` is not
+  // the old one-argument Lean search.
+  if (args[0] === '--') {
+    const rest = args.slice(1);
+    if (rest.length === 2 && MODES.has(rest[0]) && rest[1]?.trim()) {
+      return { mode: rest[0], query: rest[1] };
+    }
+    return null;
+  }
+  if (args[0] === '--json') {
+    if (args.length !== 2 || !args[1]?.trim()) return null;
+    return { mode: 'json', query: args[1] };
+  }
+  if (args.length === 1 && args[0]?.trim() && !args[0].startsWith('--')) {
+    return { mode: 'lean', query: args[0] };
+  }
+  if (args.length === 2 && MODES.has(args[0]) && args[1]?.trim()) {
+    return { mode: args[0], query: args[1] };
+  }
+  return null;
+}
+
+async function main(args) {
+  const parsed = parseArgs(args);
+  if (!parsed) {
     console.error(USAGE);
     process.exitCode = 2;
     return;
   }
-  const pattern = jsonMode ? parseFingerprintPattern(input) : null;
+  if (parsed.help) {
+    console.log(USAGE);
+    return;
+  }
   const pool = getMysqlPool();
   if (!pool) throw new Error('MySQL is not configured');
   try {
-    const modules = jsonMode
-      ? (await searchFingerprintModules(pool, pattern)).map(row => row.module)
-      : await searchLemmaPaths(input, pool);
-    for (const module of modules) console.log(module);
+    if (parsed.mode === 'json') {
+      const pattern = parseFingerprintPattern(parsed.query);
+      for (const row of await searchFingerprintModules(pool, pattern)) console.log(row.module);
+    } else if (parsed.mode === 'lean') {
+      for (const module of await searchLemmaPaths(parsed.query, pool)) console.log(module);
+    } else if (parsed.mode === 'nlp') {
+      for (const row of await searchDocstrings(pool, parsed.query)) {
+        console.log(row.snippet ? row.module + '\t' + row.snippet : row.module);
+      }
+    } else {
+      for (const module of await searchModulePaths(pool, parsed.query)) console.log(module);
+    }
   } finally {
     await pool.end();
   }

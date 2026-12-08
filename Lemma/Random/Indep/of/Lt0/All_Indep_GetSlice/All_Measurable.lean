@@ -2,7 +2,9 @@ import Instance.Probability.Process.HiddenMarkovSequence
 import Mathlib.Probability.Independence.Conditional
 import Notation.Fun
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Fun
 open scoped ProbabilityTheory
 

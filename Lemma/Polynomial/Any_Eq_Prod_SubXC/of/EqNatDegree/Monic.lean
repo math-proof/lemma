@@ -2,7 +2,7 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.Data.Nat.Fun
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.Analysis.Complex.Polynomial.Basic

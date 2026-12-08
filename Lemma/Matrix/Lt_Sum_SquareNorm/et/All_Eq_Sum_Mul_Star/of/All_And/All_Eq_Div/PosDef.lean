@@ -1,5 +1,11 @@
 import Lemma.Matrix.Any_And_Eq_Mul_Adjoint.of.PosDef
-import Instance.LinearAlgebra.Matrix.GetElem
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
+import Theorem.GetElem.EqGet.Fin.FunctionFin
+import Theorem.Matrix.EqGet.Type
+import Theorem.MatrixFin.EqGetGet.Fin.Type
 import Lemma.Matrix.IsCholeskyRec_Mul_L.of.All_Gt_0.All_All_Eq_0
 open Matrix
 open scoped ComplexOrder

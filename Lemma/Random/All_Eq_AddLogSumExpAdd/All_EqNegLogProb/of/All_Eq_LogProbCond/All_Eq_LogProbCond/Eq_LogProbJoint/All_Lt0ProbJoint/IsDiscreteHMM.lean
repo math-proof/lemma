@@ -13,7 +13,9 @@ import Instance.Algebra.BigOperators.Reduced.Part3
 import Instance.Analysis.SpecialFunctions.Exponential
 import Instance.Data.Fin.Exp
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory Measure Random ENNReal.ToRealCoe Fin IsDiscreteHMM Fun
 
 

@@ -8,7 +8,9 @@ import Lemma.Random.EqProb
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Instance.Dynamics.PolicyTrajectory
-import Instance.Data.Nat.Fun
+import Mathlib.Data.Nat.Notation
+import Mathlib.Tactic.TypeStar
+import Theorem.GetElem.EqGet.Nat.FunctionNat
 open scoped ENNReal.ToRealCoe
 open Finset (range)
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Filter Topology Random Measure Real IsPolicyTrajectory
@@ -304,7 +306,7 @@ private lemma main
     funext k
     have hk : t + k + 1 = t + 1 + k := by omega
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, V_δ,
-      Function.getSliceFrom_apply, getElem_nat_apply, hk]
+      Function.getSliceFrom_apply, GetElem.nat_apply, hk]
   have hFθ : ∀ t, Measurable fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
     ((γ * ℓ) ^ (id : ℕ → ℕ) ⬝ᵥ
       ((fun j => r j ω)[t:] + γ • V_δ[t + 1] (fun j => s j ω)[t + 1:] -
@@ -330,7 +332,7 @@ private lemma main
     refine Finset.sum_congr rfl fun i _ => ?_
     have hk : t + i + 1 = t + 1 + i := by omega
     simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, V_δ,
-      Function.getSliceFrom_apply, getElem_nat_apply]
+      Function.getSliceFrom_apply, GetElem.nat_apply]
     rw [hk]
   refine (congrArg
       (fun F : ℕ → (ℕ → 𝒮) → (ℕ → 𝒜) → (ℕ → ℝ) → ℝ =>

@@ -1,24 +1,10 @@
 import Def.Matrix.Matrix
-import Def.LinearAlgebra.Matrix.Rotary
-import Initialize.Tactic.Attr.Basic
 import Instance.Analysis.SpecialFunctions.Exponential
 import Instance.LinearAlgebra.Matrix.Div
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Ring
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
-import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.LinearAlgebra.Matrix.GetElem
+import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
-import Def.Function.Function
 open Matrix Real
 open scoped Matrix
 
