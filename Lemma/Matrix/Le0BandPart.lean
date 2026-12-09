@@ -18,7 +18,7 @@ private lemma main
 -- given
   (n l u : ℕ) :
 -- imply
-  (𝟙[n, n] : Matrix (Fin n) (Fin n) α).band_part l u ≥ 0 := by
+  0 ≤ (𝟙[n, n] : Matrix (Fin n) (Fin n) α).band_part l u := by
 -- proof
   intro i j
   simp only [Matrix.band_part, Matrix.of_apply, Nat.cast_one]

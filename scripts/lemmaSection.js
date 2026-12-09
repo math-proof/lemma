@@ -914,27 +914,54 @@ function pickSection(sigNode, sections, extra = {}) {
     add("Matrix", 3);
     scores.set("Hyperreal", 1);
   }
-  // A binder whose whole type is a matrix (`Matrix …` or the `α ^ [m, n]` sugar), e.g.
-  // `(Q K V : ℝ ^ [n, d])` or `(𝔐 : Bool ^ [n, n])`, names the subject when only a
-  // scalar/index or matrix-entry section (`Real` / `Bool` / `Hyperreal` / `Fin` …)
-  // leads. Other subjects are left alone.
-  const isMatrixBinder = (n) => {
-    const c = cls(n);
-    if (c !== "LeanParenthesis" && c !== "LeanBrace") return false;
-    const a = n.args?.[0];
-    if (cls(a) !== "LeanColon") return false;
-    const binder = a.args?.[0];
-    if (cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || "")) return false;
-    return isMatrixType(a.args?.[1]);
+  // A binder whose whole type is a matrix, tensor, or vector names the subject
+  // when only a scalar/index section leads. `α ^ [m, n]` is the matrix sugar
+  // (no `Matrix` token). Judge the lead from signature points only: an `open
+  // Matrix` import must not hide a real `ℕ` score and then lose to it.
+  // `min` / `max` / `ite` are helpers; a `Nat` token inside one is not the subject.
+  const CONTAINER_HEADS = ["Matrix", "Tensor", "Vector"];
+  const containerOfType = (ty) => {
+    if (isMatrixType(ty)) return "Matrix";
+    const head = binderTypeHead(ty);
+    return CONTAINER_HEADS.includes(head) ? head : null;
   };
-  if (scores.has("Matrix") && hasNode(sigNode, isMatrixBinder)) {
+  const containerSubjects = new Set();
+  (function walkBinders(n) {
+    if (!n || typeof n !== "object") return;
+    const c = cls(n);
+    if (c === "LeanParenthesis" || c === "LeanBrace") {
+      const a = n.args?.[0];
+      if (cls(a) === "LeanColon") {
+        const binder = a.args?.[0];
+        if (!(cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || ""))) {
+          const sec = containerOfType(a.args?.[1]);
+          if (sec) containerSubjects.add(sec);
+        }
+      }
+    }
+    for (const a of n.args || []) walkBinders(a);
+  })(sigNode);
+  for (const sec of conclusionHeadSections(sigNode)) {
+    if (CONTAINER_HEADS.includes(sec)) containerSubjects.add(sec);
+  }
+  const helperApp = (n) => {
+    const u = unwrapParen(n);
+    if (cls(u) !== "LeanArgsSpaceSeparated") return false;
+    let head = unwrapParen(u.args?.[0]);
+    if (cls(head) === "LeanProperty") head = unwrapParen(head.args?.[1]);
+    return cls(head) === "LeanToken" && /^(min|max|ite)$/.test(head.text || "");
+  };
+  if (containerSubjects.size) {
     const SCALAR_INDEX = ["Real", "Complex", "Rat", "Int", "Nat", "Fin", "Bool", "Hyperreal"];
-    let topScore = -Infinity;
-    for (const v of scores.values()) if (v > topScore) topScore = v;
-    const scalarLeads = SCALAR_INDEX.some((s) => (scores.get(s) ?? -Infinity) >= topScore);
-    if (scalarLeads) {
-      add("Matrix", 3);
-      for (const s of SCALAR_INDEX) if ((scores.get(s) ?? 0) > 1) scores.set(s, 1);
+    const sig = (s) => (scores.get(s) ?? 0) - (importAdded.get(s) ?? 0);
+    let topSig = -Infinity;
+    for (const s of scores.keys()) topSig = Math.max(topSig, sig(s));
+    const scalarLeads = SCALAR_INDEX.some((s) => sig(s) > 0 && sig(s) >= topSig);
+    // A helper in the conclusion does not make its argument type the subject
+    // when a container head is present and that data type is the signature lead.
+    if (scalarLeads || (topSig <= 0 && hasNode(concl, helperApp))) {
+      for (const sec of containerSubjects) add(sec, 3);
+      for (const s of SCALAR_INDEX) if (sig(s) > 1) scores.set(s, (importAdded.get(s) ?? 0) + 1);
     }
   }
   const LP_EMBED = new Set(["ofL1", "ofLp", "toL1", "toLp"]);
