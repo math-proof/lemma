@@ -14,7 +14,7 @@ public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 public import Mathlib.RepresentationTheory.FinGroupCharZero
 public import Def.GroupTheory.ClassFunction.Part2
-public import Theorem.Fin.IsClassFunctionCharacter
+public import Lemma.Fin.IsClassFunctionCharacter
 public import Instance.GroupTheory.IrreducibleCharacterBasis
 
 @[expose] public section

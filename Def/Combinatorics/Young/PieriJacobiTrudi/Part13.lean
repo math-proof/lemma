@@ -5,7 +5,7 @@ public import Def.Combinatorics.Young.OmegaInvolution.Part2
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
 public import Theorem.Matrix.LGV2
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Instance.Combinatorics.Young.PieriJacobiTrudi.Part7
 open Finset BigOperators Matrix MvPolynomial
 

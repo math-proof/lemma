@@ -36,7 +36,7 @@ variable {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]
 
-def IsIrreducibleGKModule (M : GKModule 𝔤 K 𝔨 Ad V) : Prop :=
+@[expose] def IsIrreducibleGKModule (M : GKModule 𝔤 K 𝔨 Ad V) : Prop :=
   ∀ (W : Submodule ℂ V), M.IsSubmodule W → W = ⊥ ∨ W = ⊤
 
 def IsKInvariant (M : GKModule 𝔤 K 𝔨 Ad V) (W : Submodule ℂ V) : Prop :=

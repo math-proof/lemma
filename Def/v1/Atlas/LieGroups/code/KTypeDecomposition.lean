@@ -44,13 +44,13 @@ variable {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]
 
-def hEnd (M : SL2GKModule 𝔤 K 𝔨 Ad V) : Module.End ℂ V :=
+@[expose] def hEnd (M : SL2GKModule 𝔤 K 𝔨 Ad V) : Module.End ℂ V :=
   (LieModule.toEnd ℂ 𝔤 V) M.H
 
-def weightSpace (M : SL2GKModule 𝔤 K 𝔨 Ad V) (n : ℤ) : Submodule ℂ V :=
+@[expose] def weightSpace (M : SL2GKModule 𝔤 K 𝔨 Ad V) (n : ℤ) : Submodule ℂ V :=
   Module.End.eigenspace M.hEnd (n : ℂ)
 
-def iterLie (X : 𝔤) (v : V) : ℕ → V
+@[expose] def iterLie (X : 𝔤) (v : V) : ℕ → V
   | 0 => v
   | k + 1 => ⁅X, iterLie X v k⁆
 

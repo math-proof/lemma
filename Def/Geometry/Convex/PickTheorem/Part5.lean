@@ -31,7 +31,7 @@ open Filter MeasureTheory
 
 open scoped Pointwise
 
-noncomputable def pickTriangle (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
+@[expose] noncomputable def pickTriangle (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
     Set (Fin 2 → ℝ) := convexHull ℝ (Set.range (pickAffineBasis u v h))
 
 end MetaMathlibExt

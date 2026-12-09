@@ -1,7 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Rat.Div.le.Zero.of.Le_0.Gt_0
-public import Mathlib
 open Rat Nat
 public section
 

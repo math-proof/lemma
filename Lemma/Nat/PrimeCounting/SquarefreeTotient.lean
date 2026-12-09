@@ -1,17 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PrimeCounting.SquarefreeTotient.Part2
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PrimeCounting.SquarefreeTotient.Part2
+
+@[expose] public section
+
 open scoped BigOperators
 open MathlibExt.NumberTheory.PrimeCounting
 
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
-[log_le_half_sub_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
 -/
 @[path]
-private lemma log_le_half_sub_inv {x : ℝ} (hx : 1 ≤ x) :
+private lemma main {x : ℝ} (hx : 1 ≤ x) :
   Real.log x ≤ (x - x⁻¹) / 2 := by
   let f : ℝ → ℝ := Real.log - fun y ↦ (y - y⁻¹) / 2
   have hf : AntitoneOn f (Set.Ici 1) := by
@@ -45,9 +49,7 @@ private lemma log_le_half_sub_inv {x : ℝ} (hx : 1 ≤ x) :
   norm_num at hfx
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonicLowerApprox_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -56,7 +58,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma harmonicLowerApprox_mono : Monotone harmonicLowerApprox := by
   apply monotone_nat_of_le_succ
   intro n
-  have hlog := log_le_half_sub_inv
+  have hlog := main
     (show (1 : ℝ) ≤ (n + 2 : ℝ) / (n + 1 : ℝ) by
       rw [le_div_iff₀ (by positivity)]
       norm_num)
@@ -81,9 +83,7 @@ private lemma harmonicLowerApprox_mono : Monotone harmonicLowerApprox := by
     ring
   rw [show (n : ℝ) + 1 + 1 = (n : ℝ) + 2 by ring]
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [tendsto_harmonicLowerApprox](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -104,9 +104,7 @@ private lemma tendsto_harmonicLowerApprox :
   · funext n
     simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
   · simp
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonic_le_log_add_gamma_add_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -124,9 +122,7 @@ private lemma harmonic_le_log_add_gamma_add_half (n : ℕ) (hn : 0 < n) :
   rw [hnEqR] at hle
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonicLowerError_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -165,9 +161,7 @@ private lemma harmonicLowerError_antitone : Antitone harmonicLowerError := by
         ring
       _ < _ := hlog
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [tendsto_harmonicLowerError](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -195,9 +189,7 @@ private lemma tendsto_harmonicLowerError :
   · funext n
     simp only [Function.comp_apply, Nat.cast_add, Nat.cast_one]
   · simp
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonic_ge_log_add_gamma_add_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -213,9 +205,7 @@ private lemma harmonic_ge_log_add_gamma_add_lower (n : ℕ) (hn : 0 < n) :
   have hnCast : ((n - 1 : ℕ) : ℝ) + 1 = (n : ℝ) := by exact_mod_cast hnEq
   rw [hnEq, hnCast] at hle
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonic_sub_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -234,9 +224,7 @@ private lemma harmonic_sub_lower (a b k : ℕ) (ha : 0 < a) (hk : 0 < k)
         rw [Real.log_mul (by positivity) (by positivity)]
       _ ≤ Real.log b := Real.log_le_log (by positivity) (by exact_mod_cast hab)
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [harmonic_sub_upper_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -271,9 +259,7 @@ private lemma harmonic_sub_upper_two (t w : ℕ) (ht : 0 < t) (hw : 0 < w)
           (show (0 : ℝ) < 1 + 1 / (2 * (t : ℝ)) by positivity)
         linarith
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [gamma_gt_fiftySeven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -291,9 +277,7 @@ private lemma gamma_gt_fiftySeven :
 
 open scoped BigOperators
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [invNatHom_prime_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -303,9 +287,7 @@ private lemma invNatHom_prime_lt_one {p : ℕ} (hp : p.Prime) :
   ‖invNatHom p‖ < 1 := by
   rw [show invNatHom p = (p : ℝ)⁻¹ by rfl, norm_inv, Real.norm_natCast]
   exact inv_lt_one_of_one_lt₀ (by exact_mod_cast hp.one_lt)
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [radical_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -320,9 +302,7 @@ private lemma radical_squarefree (n : ℕ) :
         (Nat.prime_of_mem_primeFactors hq)).mpr hpq)
   · intro p hp
     exact (Nat.prime_of_mem_primeFactors hp).squarefree
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [factored_inv_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -352,9 +332,7 @@ private lemma factored_inv_sum (r : ℕ) :
   rw [hvalue] at hscaled
   simpa only [mul_inv] using hscaled
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [radical_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -363,9 +341,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma radical_dvd (n : ℕ) : radical n ∣ n :=
 Nat.prod_primeFactors_dvd n
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [radical_primeFactors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -374,9 +350,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma radical_primeFactors (n : ℕ) : (radical n).primeFactors = n.primeFactors :=
 Nat.primeFactors_prod_primeFactors n
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [radical_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -385,9 +359,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma radical_pos {n : ℕ} (hn : 0 < n) : 0 < radical n :=
 Nat.pos_of_dvd_of_pos (radical_dvd n) hn
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [radical_fiber_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -447,9 +419,7 @@ private lemma radical_fiber_le (y r : ℕ) (hr : 0 < r) :
         ((r : ℝ) * (m : ℕ))⁻¹ := by
       exact hsum.summable.sum_le_tsum _ (fun _ _ ↦ by positivity)
     _ = (Nat.totient r : ℝ)⁻¹ := hsum.tsum_eq
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [coprimeSixHarmonic_le_squarefreeTotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -506,9 +476,7 @@ private lemma coprimeSixHarmonic_le_squarefreeTotient (y : ℕ) :
       intro r _ _
       positivity
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [mem_sixMultipliers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -517,9 +485,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma mem_sixMultipliers {m : ℕ} (hm : m ∈ sixMultipliers) :
   m = 1 ∨ m = 2 ∨ m = 3 ∨ m = 6 := by
   simpa only [sixMultipliers, Finset.mem_insert, Finset.mem_singleton] using hm
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [sixMultiplier_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -527,9 +493,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 @[path]
 private lemma sixMultiplier_dvd {m : ℕ} (hm : m ∈ sixMultipliers) : m ∣ 6 := by
   rcases mem_sixMultipliers hm with rfl | rfl | rfl | rfl <;> norm_num
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [sixMultiplier_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -543,9 +507,7 @@ private lemma sixMultiplier_squarefree {m : ℕ} (hm : m ∈ sixMultipliers) :
   · exact Nat.prime_three.squarefree
   · exact (Nat.squarefree_mul (by norm_num)).mpr
       ⟨Nat.prime_two.squarefree, Nat.prime_three.squarefree⟩
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [gcd_mul_six](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -570,9 +532,7 @@ private lemma gcd_mul_six {m r : ℕ} (hm : m ∈ sixMultipliers)
       _ = 6 * Nat.gcd r 1 := Nat.gcd_mul_left 6 r 1
       _ = 6 := by simp
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_ge_multiplierSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -666,9 +626,7 @@ private lemma squarefreeTotientSum_ge_multiplierSum (z : ℕ) :
         r ≤ z / m ∧ Nat.Coprime r 6 ∧ Squarefree r),
         (Nat.totient m : ℝ)⁻¹ * (Nat.totient r : ℝ)⁻¹ := by rw [hsets]
     _ = _ := Finset.sum_filter _ _
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_ge_harmonicCombination](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -700,9 +658,7 @@ private lemma squarefreeTotientSum_ge_harmonicCombination (z : ℕ) :
   norm_num [hphi2, hphi3, hphi6]
   ring_nf
   rfl
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [multiplesInvSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -744,9 +700,7 @@ private lemma multiplesInvSum (n d : ℕ) (hd : 0 < d) :
       _ = (d : ℝ)⁻¹ * ((k / d : ℕ) : ℝ)⁻¹ := by
         push_cast
         rw [mul_inv]
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [coprimeSix_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -758,9 +712,7 @@ private lemma coprimeSix_iff (n : ℕ) :
   rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd Nat.prime_two,
     Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd Nat.prime_three]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [coprimeSixHarmonic_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -797,9 +749,7 @@ private lemma coprimeSixHarmonic_eq (n : ℕ) : coprimeSixHarmonic n =
     multiplesInvSum n 6 (by norm_num)]
   norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btHarmonicCombination_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -816,9 +766,7 @@ private lemma btHarmonicCombination_sub (z : ℕ) :
   simp only [Nat.div_div_eq_div_mul]
   norm_num
   ring
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btHarmonicCombination_sub_gt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -939,9 +887,7 @@ private lemma btHarmonicCombination_sub_gt_half (z : ℕ) (hz : 100 ≤ z) :
   apply hconst.trans_le
   linarith [hBAfinal, hDCfinal, hlast]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSquarefree_iff_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -977,9 +923,7 @@ private lemma btSquarefree_iff_small (n : ℕ) (hn : n < 100) :
       exact h.2.2.1 hsq
     · norm_num at hsq
       exact h.2.2.2 hsq
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btTotient_eq_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -988,9 +932,7 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 private lemma btTotient_eq_small (n : ℕ) (hn : n < 100) :
   Nat.totient n = btSmallTotient n := by
   interval_cases n <;> decide
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1010,9 +952,7 @@ private lemma squarefreeTotientSum_succ (n : ℕ) :
   · simp [hs, hnmem, add_comm]
   · simp [hs]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_eq_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1026,9 +966,7 @@ private lemma squarefreeTotientSum_eq_small (z : ℕ) (hz : z < 100) :
       rw [squarefreeTotientSum_succ, btSmallSquarefreeTotientSum, ih (by omega)]
       simp only [btSquarefree_iff_small (n + 1) (by omega)]
       rw [btTotient_eq_small (n + 1) (by omega)]
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1043,9 +981,7 @@ private lemma squarefreeTotientSum_mono : Monotone squarefreeTotientSum := by
     simp only [hs, ite_true]
     exact le_add_of_nonneg_right hnonneg
   · simp [hs]
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btHarmonicMonotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1061,9 +997,7 @@ private lemma btHarmonicMonotone : Monotone (fun n : ℕ ↦ (harmonic n : ℝ))
   rw [hsucc]
   exact le_add_of_nonneg_right (by positivity)
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_gt_harmonic_small](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1128,9 +1062,7 @@ private lemma squarefreeTotientSum_gt_harmonic_small (z : ℕ) (hz : 6 ≤ z)
       (by norm_num [btSmallSquarefreeTotientSum, btSmallSquarefree, btSmallTotient, harmonic])
   exact hblock 91 99 (by omega) (by omega) (by norm_num)
     (by norm_num [btSmallSquarefreeTotientSum, btSmallSquarefree, btSmallTotient, harmonic])
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [eulerMascheroniSeq_hundred_gt_fiftySeven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1155,9 +1087,7 @@ private lemma eulerMascheroniSeq_hundred_gt_fiftySeven :
   rw [hlog101, hlog100]
   norm_num [harmonic] at ⊢
   linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [eulerMascheroniSeq_gt_fiftySeven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1168,9 +1098,7 @@ private lemma eulerMascheroniSeq_gt_fiftySeven (z : ℕ) (hz : 100 ≤ z) :
   rw [← Real.eulerMascheroniSeq]
   exact eulerMascheroniSeq_hundred_gt_fiftySeven.trans_le
     (Real.strictMono_eulerMascheroniSeq.monotone hz)
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [eulerMascheroniSeq_gt_half](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1181,9 +1109,7 @@ private lemma eulerMascheroniSeq_gt_half (z : ℕ) (hz : 6 ≤ z) :
   rw [← Real.eulerMascheroniSeq]
   exact Real.one_half_lt_eulerMascheroniSeq_six.trans_le
     (Real.strictMono_eulerMascheroniSeq.monotone hz)
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientSum_gt_log_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1201,9 +1127,7 @@ private lemma squarefreeTotientSum_gt_log_succ (z : ℕ) (hz : 6 ≤ z) :
     have hfinite := squarefreeTotientSum_gt_harmonic_small z hz hzlt
     have heuler := eulerMascheroniSeq_gt_half z hz
     linarith
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [moebiusTotientSum_eq_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
@@ -1240,15 +1164,13 @@ private lemma moebiusTotientSum_eq_squarefree (z : ℕ) :
       rw [squarefreeTotientSum]
       exact (Finset.sum_filter (s := Finset.Icc 1 z) Squarefree
         (fun r : ℕ ↦ (Nat.totient r : ℝ)⁻¹)).symm
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [moebiusSq_div_totient_sum_gt_log](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotient.lean)
 -/
 @[path]
-lemma moebiusSq_div_totient_sum_gt_log
+private lemma moebiusSq_div_totient_sum_gt_log
   (z : ℕ)
 -- given
   (hz : 6 ≤ z) :
@@ -1259,8 +1181,50 @@ lemma moebiusSq_div_totient_sum_gt_log
 -- proof
   rw [moebiusTotientSum_eq_squarefree]
   exact squarefreeTotientSum_gt_log_succ z hz
-end MathlibExt.NumberTheory.PrimeCounting
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-28
+
+public alias MathlibExt.NumberTheory.PrimeCounting.log_le_half_sub_inv := main
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonicLowerApprox_mono := harmonicLowerApprox_mono
+public alias MathlibExt.NumberTheory.PrimeCounting.tendsto_harmonicLowerApprox := tendsto_harmonicLowerApprox
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonic_le_log_add_gamma_add_half := harmonic_le_log_add_gamma_add_half
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonicLowerError_antitone := harmonicLowerError_antitone
+public alias MathlibExt.NumberTheory.PrimeCounting.tendsto_harmonicLowerError := tendsto_harmonicLowerError
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonic_ge_log_add_gamma_add_lower := harmonic_ge_log_add_gamma_add_lower
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonic_sub_lower := harmonic_sub_lower
+public alias MathlibExt.NumberTheory.PrimeCounting.harmonic_sub_upper_two := harmonic_sub_upper_two
+public alias MathlibExt.NumberTheory.PrimeCounting.gamma_gt_fiftySeven := gamma_gt_fiftySeven
+public alias MathlibExt.NumberTheory.PrimeCounting.invNatHom_prime_lt_one := invNatHom_prime_lt_one
+public alias MathlibExt.NumberTheory.PrimeCounting.radical_squarefree := radical_squarefree
+public alias MathlibExt.NumberTheory.PrimeCounting.factored_inv_sum := factored_inv_sum
+public alias MathlibExt.NumberTheory.PrimeCounting.radical_dvd := radical_dvd
+public alias MathlibExt.NumberTheory.PrimeCounting.radical_primeFactors := radical_primeFactors
+public alias MathlibExt.NumberTheory.PrimeCounting.radical_pos := radical_pos
+public alias MathlibExt.NumberTheory.PrimeCounting.radical_fiber_le := radical_fiber_le
+public alias MathlibExt.NumberTheory.PrimeCounting.coprimeSixHarmonic_le_squarefreeTotient := coprimeSixHarmonic_le_squarefreeTotient
+public alias MathlibExt.NumberTheory.PrimeCounting.mem_sixMultipliers := mem_sixMultipliers
+public alias MathlibExt.NumberTheory.PrimeCounting.sixMultiplier_dvd := sixMultiplier_dvd
+public alias MathlibExt.NumberTheory.PrimeCounting.sixMultiplier_squarefree := sixMultiplier_squarefree
+public alias MathlibExt.NumberTheory.PrimeCounting.gcd_mul_six := gcd_mul_six
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_ge_multiplierSum := squarefreeTotientSum_ge_multiplierSum
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_ge_harmonicCombination := squarefreeTotientSum_ge_harmonicCombination
+public alias MathlibExt.NumberTheory.PrimeCounting.multiplesInvSum := multiplesInvSum
+public alias MathlibExt.NumberTheory.PrimeCounting.coprimeSix_iff := coprimeSix_iff
+public alias MathlibExt.NumberTheory.PrimeCounting.coprimeSixHarmonic_eq := coprimeSixHarmonic_eq
+public alias MathlibExt.NumberTheory.PrimeCounting.btHarmonicCombination_sub := btHarmonicCombination_sub
+public alias MathlibExt.NumberTheory.PrimeCounting.btHarmonicCombination_sub_gt_half := btHarmonicCombination_sub_gt_half
+public alias MathlibExt.NumberTheory.PrimeCounting.btSquarefree_iff_small := btSquarefree_iff_small
+public alias MathlibExt.NumberTheory.PrimeCounting.btTotient_eq_small := btTotient_eq_small
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_succ := squarefreeTotientSum_succ
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_eq_small := squarefreeTotientSum_eq_small
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_mono := squarefreeTotientSum_mono
+public alias MathlibExt.NumberTheory.PrimeCounting.btHarmonicMonotone := btHarmonicMonotone
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_gt_harmonic_small := squarefreeTotientSum_gt_harmonic_small
+public alias MathlibExt.NumberTheory.PrimeCounting.eulerMascheroniSeq_hundred_gt_fiftySeven := eulerMascheroniSeq_hundred_gt_fiftySeven
+public alias MathlibExt.NumberTheory.PrimeCounting.eulerMascheroniSeq_gt_fiftySeven := eulerMascheroniSeq_gt_fiftySeven
+public alias MathlibExt.NumberTheory.PrimeCounting.eulerMascheroniSeq_gt_half := eulerMascheroniSeq_gt_half
+public alias MathlibExt.NumberTheory.PrimeCounting.squarefreeTotientSum_gt_log_succ := squarefreeTotientSum_gt_log_succ
+public alias MathlibExt.NumberTheory.PrimeCounting.moebiusTotientSum_eq_squarefree := moebiusTotientSum_eq_squarefree
+public alias MathlibExt.NumberTheory.PrimeCounting.moebiusSq_div_totient_sum_gt_log := moebiusSq_div_totient_sum_gt_log

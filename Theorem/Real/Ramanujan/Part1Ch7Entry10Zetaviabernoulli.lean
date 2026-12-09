@@ -98,7 +98,8 @@ public theorem one_div_cpow_neg (z : ℂ) (hz : z ≠ 0) (r : ℂ) :
   have hmul : Complex.cpow z r * Complex.cpow z (-r) = 1 := by
     have h := Complex.cpow_add r (-r) hz
     rw [add_neg_cancel] at h
-    rwa [Complex.cpow_zero] at h
+    rw [Complex.cpow_zero] at h
+    exact h.symm
   have hne : Complex.cpow z (-r) ≠ 0 := right_ne_zero_of_mul_eq_one hmul
   rwa [div_eq_iff hne]
 

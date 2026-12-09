@@ -579,7 +579,8 @@ export class LeanParenthesis extends LeanPairedGroup {
         }
         if (this.isLatexGetElemOperand())
             return '%s';
-        if (this.isLatexRedundantPrecedence() || this.isLatexJointTuple() || this.isLatexBareDiv() || this.isLatexInterval())
+        if (this.isLatexRedundantPrecedence() || this.isLatexJointTuple() || this.isLatexBareDiv() ||
+            this.isLatexInterval() || this.isLatexBareBoolBar())
             return '%s';
         if (
             String(arg).includes('\n') &&
@@ -711,6 +712,15 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (prev != null && !isAt(prev) && !headAt(prev)) return false;
         if (next != null && !isAt(next) && !headAt(next)) return false;
         return true;
+    }
+
+    /**
+     * `(Bool.toNat P)` already renders as `\left|P\right|`; the grouping pair
+     * around the bars is redundant (`↑|P|`, `|P| * x`, …).
+     */
+    isLatexBareBoolBar() {
+        const arg = this.latexContentArg();
+        return arg instanceof L.LeanArgsSpaceSeparated && arg.is_Bool();
     }
 
     /**

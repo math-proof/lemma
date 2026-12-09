@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Theorem.PowerSeries.InfiniteProducts2
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Instance.RingTheory.LaurentSeries.Part2
 open scoped LaurentPolynomial
 

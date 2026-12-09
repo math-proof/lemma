@@ -1,5 +1,5 @@
 module
-public import Mathlib.Set.Algebra.RestrictedProduct.Basic
+public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.LinearAlgebra.Dual.Lemmas

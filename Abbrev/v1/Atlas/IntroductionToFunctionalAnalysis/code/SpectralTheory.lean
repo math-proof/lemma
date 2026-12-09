@@ -44,7 +44,7 @@ variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [Complete
 /-- The Hilbert space $L^2([0,1])$ of square-integrable real-valued functions on
 the unit interval, equipped with the restriction of Lebesgue measure to $[0,1]$. -/
 noncomputable abbrev L2UnitInterval :=
-  Lp ℝ 2 (volume.restrict (Set.Icc (0 : ℝ) 1))
+  MeasureTheory.Lp ℝ 2 (MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) 1))
 
 end AdjointOperator
 end SpectralTheory

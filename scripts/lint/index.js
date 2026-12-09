@@ -135,8 +135,9 @@ export const RULES = {
     'prefer-cube-root': null,
     'prefer-imaginary-unit': null,
     'prefer-infix-heq': null,
-    // not an AGENTS.md rule (user request): `2 ≤ n` → `n ≥ 2` (variable before the operator)
-    'literal-left-comparison': null,
+    // not an AGENTS.md rule (user request): literal on the right for simple values,
+    // on the left for binary/named-function values; reverse the relation when swapping sides
+    'literal-comparison': null,
     // not an AGENTS.md rule (user request): a `Finset.range` binder (big operator or `∀`/`∃`) is written with `<`
     'range-binder': null,
     // not an AGENTS.md rule (user request): `Fin.ropeEven t` → `t.ropeEven` when `t : Fin _`

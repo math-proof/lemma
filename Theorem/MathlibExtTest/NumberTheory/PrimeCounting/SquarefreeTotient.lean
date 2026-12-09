@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.PrimeCounting.SquarefreeTotient.Part2
-public import Theorem.Nat.PrimeCounting.SquarefreeTotient
+public import Lemma.Nat.PrimeCounting.SquarefreeTotient
 public import Mathlib.Tactic.NormNum
 
 public section

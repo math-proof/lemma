@@ -906,6 +906,14 @@ function pickSection(sigNode, sections, extra = {}) {
       if ((scores.get("Nat") ?? 0) > 1) scores.set("Nat", 1);
     }
   }
+  // Hyperreal scalars can also be the entry type of an explicitly ascribed
+  // matrix term, e.g. `(𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0`. The hyperreal
+  // notation alone otherwise wins over the matrix subject.
+  if (scores.has("Matrix") && (scores.get("Hyperreal") ?? 0) > 1 && !!concl
+      && hasNode(concl, (n) => cls(n) === "LeanColon" && isMatrixType(n.args?.[1]))) {
+    add("Matrix", 3);
+    scores.set("Hyperreal", 1);
+  }
   // A binder whose whole type is a matrix (`Matrix …` or the `α ^ [m, n]` sugar), e.g.
   // `(Q K V : ℝ ^ [n, d])` or `(𝔐 : Bool ^ [n, n])`, names the subject when only a
   // scalar/index or matrix-entry section (`Real` / `Bool` / `Hyperreal` / `Fin` …)

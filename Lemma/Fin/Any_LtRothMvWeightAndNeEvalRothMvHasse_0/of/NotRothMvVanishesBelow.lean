@@ -1,5 +1,5 @@
 module
-public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
+public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
@@ -27,4 +27,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-07
+-- updated on 2026-12-09

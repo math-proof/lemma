@@ -1,5 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 
 
 /--
@@ -21,11 +22,10 @@ private lemma main
     (LinearMap.separatingLeft_iff_ker_eq_bot.mpr
       (by rwa [LinearMap.BilinForm.orthogonal_top_eq_ker href] at hnd))
 
-
-
 /--
 [orthogonal_top_eq_bot_of_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/BilinFormComplementation.lean)
 -/
+@[path]
 private lemma orthogonal_top_eq_bot_of_nondegenerate
   [Field k]
   [AddCommGroup V]
@@ -37,14 +37,12 @@ private lemma orthogonal_top_eq_bot_of_nondegenerate
 -- imply
   LinearMap.BilinForm.orthogonal B ⊤ = ⊥ := by
 -- proof
-  rw [LinearMap.BilinForm.orthogonal_top_eq_ker href]
-  exact hnd.ker_eq_bot
-
-
+  simpa only [LinearMap.BilinForm.orthogonal_top_eq_ker href] using hnd.ker_eq_bot
 
 /--
 [isCompl_span_singleton_orthogonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/BilinFormComplementation.lean)
 -/
+@[path]
 private lemma isCompl_span_singleton_orthogonal
   [Field k]
   [AddCommGroup V]
@@ -58,11 +56,10 @@ private lemma isCompl_span_singleton_orthogonal
 -- proof
   LinearMap.BilinForm.isCompl_span_singleton_orthogonal hx
 
-
-
 /--
 [restrict_nondegenerate_orthogonal_spanSingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/BilinFormComplementation.lean)
 -/
+@[path]
 private lemma restrict_nondegenerate_orthogonal_spanSingleton
   [Field k]
   [AddCommGroup V]
@@ -79,15 +76,13 @@ private lemma restrict_nondegenerate_orthogonal_spanSingleton
   LinearMap.BilinForm.restrict_nondegenerate_orthogonal_spanSingleton B
     (main href hnd) href hx
 
-variable {k : Type*} [Field k]
-  {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-
-
-
 /--
 [orthogonal_isCompl_of_restrict_nondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/GeometricAlgebra/BilinFormComplementation.lean)
 -/
+@[path]
 private lemma orthogonal_isCompl_of_restrict_nondegenerate
+  [Field k]
+  [AddCommGroup V] [Module k V] [FiniteDimensional k V]
   {B : LinearMap.BilinForm k V}
   {S : Submodule k V}
 -- given
@@ -99,6 +94,5 @@ private lemma orthogonal_isCompl_of_restrict_nondegenerate
   LinearMap.BilinForm.isCompl_orthogonal_of_restrict_nondegenerate href hS
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-09

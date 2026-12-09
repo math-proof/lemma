@@ -31,7 +31,7 @@ open Complex Module
 
 namespace SL2IrredGKModule
 
-def kTypes : SL2IrredGKModule → Set ℤ
+@[expose] def kTypes : SL2IrredGKModule → Set ℤ
   | finiteDim n => {m : ℤ | m % 2 = (n : ℤ) % 2 ∧ m.natAbs ≤ n}
   | principalSeries _ ε => {m : ℤ | (m : ZMod 2) = ε}
   | discreteSeriesPlus n _ => {m : ℤ | m ≥ (n : ℤ) ∧ m % 2 = (n : ℤ) % 2}
@@ -39,7 +39,7 @@ def kTypes : SL2IrredGKModule → Set ℤ
   | limitDiscretePlus => {m : ℤ | m ≥ 1 ∧ m % 2 = 1}
   | limitDiscreteMinus => {m : ℤ | m ≤ -1 ∧ m % 2 = 1}
 
-def casimirEigenvalue : SL2IrredGKModule → ℂ
+@[expose] def casimirEigenvalue : SL2IrredGKModule → ℂ
   | finiteDim n => (n : ℂ) * ((n : ℂ) + 2)
   | principalSeries ν _ => 1 - ν ^ 2
   | discreteSeriesPlus n _ => (n : ℂ) * ((n : ℂ) - 2)
@@ -49,7 +49,7 @@ def casimirEigenvalue : SL2IrredGKModule → ℂ
 
 end SL2IrredGKModule
 
-def GKModule.IsIsomorphicGK
+@[expose] def GKModule.IsIsomorphicGK
     {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     {K : Type*} [Group K]
     {𝔨 : LieSubalgebra ℂ 𝔤}

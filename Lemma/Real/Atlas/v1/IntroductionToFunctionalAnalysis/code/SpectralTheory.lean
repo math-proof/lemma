@@ -1,6 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Notation.Data.PNat
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Notation.Data.PNat
+public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.SpectralTheory.Part2
+
+@[expose] public section
 open Function Set Filter Bornology Metric Pointwise Topology
 open Module End
 open MeasureTheory
@@ -9,51 +13,6 @@ open MeasureTheory
 Sympy SpectralTheory.lean is held broken (Lp / L2UnitInterval instances);
 do not import it until sympy lake-clean. -/
 
-namespace SpectralTheory
-
-variable {𝕜 : Type*} [RCLike 𝕜]
-variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
-
-/-- A bounded linear operator $T : H \to H$ on a Hilbert space is *self-adjoint*
-if $T = T^\ast$. This is a wrapper around Mathlib's `IsSelfAdjoint`. -/
-def IsSelfAdjointOperator (T : H →L[𝕜] H) : Prop := IsSelfAdjoint T
-
-/-- The Hilbert space $L^2([0,1])$ of square-integrable real-valued functions on
-the unit interval, equipped with the restriction of Lebesgue measure to $[0,1]$. -/
-noncomputable abbrev L2UnitInterval :=
-  MeasureTheory.Lp ℝ 2 (volume.restrict (Set.Icc (0 : ℝ) 1))
-
-/-- The $k$-th orthonormal sine basis function on $[0,1]$:
-$u_k(x) = \sqrt{2} \sin(k\pi x)$.
-These form an orthonormal eigenbasis of the Green's operator with Dirichlet
-boundary conditions on the unit interval. -/
-noncomputable def sineBasisFun (k : ℕ⁺) : ℝ → ℝ :=
-  fun x => Real.sqrt 2 * Real.sin (↑k * Real.pi * x)
-
-/-- The $k$-th eigenvalue of the Green's operator on $[0,1]$ with Dirichlet
-boundary conditions: $\lambda_k = \dfrac{1}{k^2 \pi^2}$. -/
-noncomputable def greensEigenvalue (k : ℕ⁺) : ℝ := 1 / ((k : ℝ) ^ 2 * Real.pi ^ 2)
-
-/-- The square root of the $k$-th eigenvalue of the Green's operator,
-$\sqrt{\lambda_k} = \dfrac{1}{k\pi}$. This is the $k$-th eigenvalue of $A^{1/2}$. -/
-noncomputable def greensEigenvalueSqrt (k : ℕ⁺) : ℝ := 1 / ((k : ℝ) * Real.pi)
-
-/-- The square root $A^{1/2}$ of the Green's operator, defined via its action on the
-orthonormal eigenbasis $\{b_k\}$: if $f = \sum_k c_k\, b_k$ where
-$c_k = \langle b_k, f\rangle$, then
-$A^{1/2} f = \sum_k \frac{1}{k\pi}\, c_k\, b_k$. -/
-noncomputable def greensOperatorSqrt (b : HilbertBasis ℕ⁺ ℝ L2UnitInterval) :
-    L2UnitInterval → L2UnitInterval :=
-  fun f => ∑' (k : ℕ⁺), (greensEigenvalueSqrt k * inner (𝕜 := ℝ) (b k) f) • b k
-
-/-- The Green's kernel for the Dirichlet Laplacian on $[0,1]$:
-$G(x,t) = \min(x,t)\,(1 - \max(x,t))$.
-The Green's operator $f \mapsto \int_0^1 G(x,t) f(t)\,dt$ is the inverse of
-$-\frac{d^2}{dx^2}$ subject to $u(0)=u(1)=0$. -/
-noncomputable def greensKernel (x t : ℝ) : ℝ :=
-  min x t * (1 - max x t)
-
-end SpectralTheory
 
 open SpectralTheory
 
@@ -63,7 +22,7 @@ open SpectralTheory
 [range_orthogonal_eq_ker_adjoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma range_orthogonal_eq_ker_adjoint
+private lemma main
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -78,7 +37,7 @@ lemma range_orthogonal_eq_ker_adjoint
 [IsSelfAdjointOperator.inner_real_and_norm_eq_iSup_rayleighQuotient](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma IsSelfAdjointOperator.inner_real_and_norm_eq_iSup_rayleighQuotient
+private lemma inner_real_and_norm_eq_iSup_rayleighQuotient
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -97,7 +56,7 @@ lemma IsSelfAdjointOperator.inner_real_and_norm_eq_iSup_rayleighQuotient
 [hasEigenvalue_iff_exists_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma hasEigenvalue_iff_exists_ne_zero
+private lemma hasEigenvalue_iff_exists_ne_zero
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -115,7 +74,7 @@ lemma hasEigenvalue_iff_exists_ne_zero
 [isCompact_iff_isClosed_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma isCompact_iff_isClosed_bounded
+private lemma isCompact_iff_isClosed_bounded
   {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedAddCommGroup E]
@@ -132,7 +91,7 @@ lemma isCompact_iff_isClosed_bounded
 [isCompact_iff_seqCompact_metric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma isCompact_iff_seqCompact_metric
+private lemma isCompact_iff_seqCompact_metric
   [PseudoMetricSpace X]
   {K : Set X} :
 -- imply
@@ -143,7 +102,7 @@ lemma isCompact_iff_seqCompact_metric
 [ker_smul_id_sub_eq_eigenspace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma ker_smul_id_sub_eq_eigenspace
+private lemma ker_smul_id_sub_eq_eigenspace
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -160,7 +119,7 @@ set_option maxHeartbeats 800000 in
 [fredholm_alternative_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma fredholm_alternative_full
+private lemma fredholm_alternative_full
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -250,7 +209,7 @@ set_option maxHeartbeats 800000 in
 [spectral_theorem_range_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma spectral_theorem_range_decomposition
+private lemma spectral_theorem_range_decomposition
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -334,7 +293,7 @@ lemma spectral_theorem_range_decomposition
 [rayleighQuotient_algebraMap_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma rayleighQuotient_algebraMap_sub
+private lemma rayleighQuotient_algebraMap_sub
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -362,7 +321,7 @@ set_option maxHeartbeats 999999 in
 [selfAdjoint_spectrum_subset_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma selfAdjoint_spectrum_subset_Icc
+private lemma selfAdjoint_spectrum_subset_Icc
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -429,7 +388,7 @@ set_option maxHeartbeats 999999 in
 [positive_iff_spectrum_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma positive_iff_spectrum_nonneg
+private lemma positive_iff_spectrum_nonneg
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -553,7 +512,7 @@ lemma positive_iff_spectrum_nonneg
 [isOpen_invertible_operators](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma isOpen_invertible_operators
+private lemma isOpen_invertible_operators
   [RCLike 𝕜]
   [NormedAddCommGroup H]
   [InnerProductSpace 𝕜 H]
@@ -570,7 +529,7 @@ lemma isOpen_invertible_operators
 [greens_kernel_integral_sine_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma greens_kernel_integral_sine_eq
+private lemma greens_kernel_integral_sine_eq
   {k : ℕ⁺}
   {x : ℝ}
 -- given
@@ -668,7 +627,7 @@ lemma greens_kernel_integral_sine_eq
 [greens_operator_eigendecomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma greens_operator_eigendecomposition
+private lemma greens_operator_eigendecomposition
   {A : Module.End ℝ L2UnitInterval}
   {b : HilbertBasis ℕ⁺ ℝ L2UnitInterval}
 -- given
@@ -766,7 +725,7 @@ lemma greens_operator_eigendecomposition
 [sturm_liouville_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToFunctionalAnalysis/code/SpectralTheory.lean)
 -/
 @[path]
-lemma sturm_liouville_uniqueness
+private lemma sturm_liouville_uniqueness
   {V : C(Set.Icc (0 : ℝ) 1, ℝ)}
   {f : C(Set.Icc (0 : ℝ) 1, ℝ)}
   {u₁ u₂ : ℝ → ℝ}
@@ -853,3 +812,5 @@ lemma sturm_liouville_uniqueness
 
 -- created on 2026-10-23
 -- updated on 2026-10-26
+
+public alias range_orthogonal_eq_ker_adjoint := main

@@ -1,6 +1,13 @@
 module
 
 public import Structure.Data.List.Slice
+public import Init.Data.Int.Basic
+public import Mathlib.Data.Nat.Notation
+public meta import Mathlib.Tactic.TypeStar
+public meta import Lean.Elab.Term
+public meta import Lean.Elab.Term.TermElabM
+public meta import Lean.Elab.Exception
+public meta import Lean.PrettyPrinter.Delaborator.Basic
 
 @[expose] public section
 

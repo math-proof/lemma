@@ -20,8 +20,8 @@
                  @close-all="closeAll" />
 
     <!-- Workspace folder -->
-    <div class="ex-section">
-      <div class="group-title" @click="explorerRootOpen = !explorerRootOpen">
+    <div class="ex-section" tabindex="0" @keydown="onTreeKeydown">
+      <div class="group-title" :class="{ active: explorerRootFocused }" @click="onExplorerRootClick">
         <span class="caret" :class="{ collapsed: !explorerRootOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
         <span class="gt-label ex-root-name">{{ explorerRootName || 'lean' }}</span>
         <div class="group-actions" @click.stop>
@@ -30,8 +30,7 @@
           <button class="icon-btn" title="Collapse Folders in Explorer" @click="collapseExplorerFolders"><span class="codicon codicon-collapse-all" aria-hidden="true"></span></button>
         </div>
       </div>
-      <div v-show="explorerRootOpen" class="file-list ex-tree" tabindex="0"
-           @keydown="onTreeKeydown">
+      <div v-show="explorerRootOpen" class="file-list ex-tree">
         <div v-if="newFileActive" class="ex-row ex-new-row" :style="{ paddingLeft: '8px' }">
           <span class="caret leaf"></span>
           <span class="codicon codicon-file ex-icon" aria-hidden="true"></span>
@@ -83,6 +82,7 @@ const self = new Vue({
       explorerRootOpen: true,
       explorerOpen: {},      // folder path -> true when expanded
       explorerFocusPath: '', // row selected/focused in the tree (for Delete)
+      explorerRootFocused: false, // the project-root header (lean) has arrow focus
       explorerData: {},      // dir path -> [{ name, path, dir }]
       explorerLoading: false,
       newFileActive: false,
@@ -242,11 +242,21 @@ const self = new Vue({
       if (row.dir) return;
       this.openExplorerFile(row.path);
     },
+    onExplorerRootClick() {
+      this.explorerRootOpen = !this.explorerRootOpen;
+      this.focusExplorerRoot();
+    },
+    focusExplorerRoot() {
+      this.explorerRootFocused = true;
+      this.explorerFocusPath = '';
+      this.$nextTick(() => this.$el?.querySelector('.ex-section')?.focus({ preventScroll: true }));
+    },
     focusExplorerRow(path) {
+      this.explorerRootFocused = false;
       this.explorerFocusPath = path;
-      // Rows are not tab stops; focus the tree container so Delete works
-      // immediately after a mouse click.
-      this.$nextTick(() => this.$el?.querySelector('.ex-tree')?.focus({ preventScroll: true }));
+      // Rows are not tab stops; focus the section so Delete and arrows work
+      // immediately after a mouse click, including after the root collapses.
+      this.$nextTick(() => this.$el?.querySelector('.ex-section')?.focus({ preventScroll: true }));
     },
     /* Delete only (not Backspace) and only when the tree itself has focus. */
     onTreeKeydown(e) {
@@ -299,6 +309,15 @@ const self = new Vue({
        - expanded folder → select its first visible child;
        - file → no move. */
     async moveExplorerRight() {
+      if (this.explorerRootFocused) {
+        if (!this.explorerRootOpen) {
+          this.explorerRootOpen = true;
+          return;
+        }
+        const first = this.explorerRows[0];
+        if (first) this.focusExplorerRow(first.path);
+        return;
+      }
       const rows = this.explorerRows;
       if (!rows.length) return;
       let path = this.explorerFocusPath;
@@ -331,6 +350,10 @@ const self = new Vue({
        So on a file: 1st Left selects the parent, 2nd collapses it,
        3rd selects the grandparent, 4th collapses that, and so on. */
     moveExplorerLeft() {
+      if (this.explorerRootFocused) {
+        if (this.explorerRootOpen) this.explorerRootOpen = false;
+        return;
+      }
       const rows = this.explorerRows;
       if (!rows.length) return;
       let path = this.explorerFocusPath;
@@ -344,12 +367,20 @@ const self = new Vue({
         this.toggleExplorerDir(row.path);
         return;
       }
-      const slash = path.lastIndexOf('/');
-      if (slash <= 0) return; // top-level row: no parent folder row
-      const parentPath = path.slice(0, slash);
-      if (!rows.some((r) => r.path === parentPath && r.dir)) return;
-      this.focusExplorerRow(parentPath);
-      this.$nextTick(() => this._scrollActiveRow());
+      let parentPath = path;
+      while (true) {
+        const slash = parentPath.lastIndexOf('/');
+        if (slash <= 0) {
+          this.focusExplorerRoot();
+          return;
+        }
+        parentPath = parentPath.slice(0, slash);
+        if (rows.some((r) => r.path === parentPath && r.dir)) {
+          this.focusExplorerRow(parentPath);
+          this.$nextTick(() => this._scrollActiveRow());
+          return;
+        }
+      }
     },
     /* Delete key on the focused Explorer row. Mirrors VSCode's permanent
        delete confirmation; the actual removal is a server operation. */
@@ -522,11 +553,11 @@ const self = new Vue({
 });
 
 const {
-  explorerRootName, explorerRootOpen, explorerOpen,
+  explorerRootName, explorerRootOpen, explorerRootFocused, explorerOpen,
   explorerData, explorerLoading, newFileActive, newFileDraft, explorerFocusPath,
   explorerRows, sidebarWidth, selected, editorTabs, status, missingPaths,
   openEditorsOpen, toggleOpenEditors, searchEditorActive,
-  focusExplorerRow, onExplorerRowClick, onExplorerRowDblClick, onTreeKeydown,
+  focusExplorerRow, onExplorerRootClick, onExplorerRowClick, onExplorerRowDblClick, onTreeKeydown,
   moveExplorerRight, moveExplorerLeft, deleteFocusedRow, revealPath,
   toggleExplorerDir, collapseExplorerFolders, refresh, openExplorerFile,
   startNewFile, cancelNewFile, createNewFile, explorerStatusClass, explorerTitle,
@@ -580,6 +611,8 @@ const {
   position: relative;
 }
 .group-title:hover { background: #2a2d2e; }
+.group-title.active { background: #37373d; }
+.ex-section { outline: none; }
 .caret {
   display: inline-flex;
   align-items: center;

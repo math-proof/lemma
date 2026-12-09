@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Ramanujan.Part1Ch5Entry3Eulerianformula
-open Entry4 Entry8Eulerianformula
+module
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Real.Ramanujan.Part1Ch5Entry8Eulerianformula
+
+@[expose] public section
+
 open MathlibExt.Analysis.Ramanujan.Part1Ch5
-open Entry3Eulerianformula
+open MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry4
+open MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3Eulerianformula
 
 /--
-[ramanujan_part1_ch5_entry3_eulerianformula](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3Eulerianformula.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3Eulerianformula.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch5_entry3_eulerianformula
+private lemma main
   {n : ℕ}
   {z : ℂ}
 -- given
@@ -29,10 +30,11 @@ lemma ramanujan_part1_ch5_entry3_eulerianformula
     HasSum (chapter5Entry8PsiTerm z)
     (1 / (Complex.exp z + 1)) :=
 -- proof
-  Entry8Eulerianformula.ramanujan_part1_ch5_entry8_eulerianformula n z hn hz
-end
+  Entry8Eulerianformula.ramanujan_part1_ch5_entry8_eulerianformula (n := n) (z := z) hn hz
 
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-26
+
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3Eulerianformula.ramanujan_part1_ch5_entry3_eulerianformula := main

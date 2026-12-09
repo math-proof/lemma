@@ -48,17 +48,31 @@ public theorem degree_pullback_eq_mul_degree
   unfold pullbackDivisorDegree closedPointDegree
   letI : Field (R ⧸ p) := Ideal.Quotient.field p
   have step1 : ∀ P ∈ primesOverFinset p S,
-    p.ramificationIdx P * finrank k (S ⧸ P) =
-    p.ramificationIdx P * p.inertiaDeg P * finrank k (R ⧸ p) := by
+    P.ramificationIdx R * finrank k (S ⧸ P) =
+    P.ramificationIdx R * p.inertiaDeg' P * finrank k (R ⧸ p) := by
     intro P hP
-    have hPprime : P.IsPrime := ((mem_primesOverFinset_iff hp0 S).mp hP).1
-    have hPliesOver : P.LiesOver p := ((mem_primesOverFinset_iff hp0 S).mp hP).2
+    have hPprime : P.IsPrime := ((IsDedekindDomain.mem_primesOverFinset_iff hp0 S).mp hP).1
+    have hPliesOver : P.LiesOver p := ((IsDedekindDomain.mem_primesOverFinset_iff hp0 S).mp hP).2
+    haveI : P.LiesOver p := hPliesOver
+    haveI : P.IsPrime := hPprime
     have htower : finrank k (S ⧸ P) = finrank (R ⧸ p) (S ⧸ P) * finrank k (R ⧸ p) :=
       (finrank_mul_finrank k (R ⧸ p) (S ⧸ P)).symm ▸ (mul_comm _ _)
-    rw [htower, Ideal.inertiaDeg_algebraMap, mul_assoc]
+    rw [htower, Ideal.inertiaDeg'_algebraMap, mul_assoc]
   rw [Finset.sum_congr rfl step1]
   rw [← Finset.sum_mul]
-  rw [Ideal.sum_ramification_inertia S K L hp0]
+  have hsum : ∑ P ∈ primesOverFinset p S, P.ramificationIdx R * p.inertiaDeg' P =
+      Module.finrank K L := by
+    have hconv : ∀ P ∈ primesOverFinset p S,
+        p.ramificationIdx' P * p.inertiaDeg' P = P.ramificationIdx R * p.inertiaDeg' P := by
+      intro P hP
+      have hPprime : P.IsPrime := ((IsDedekindDomain.mem_primesOverFinset_iff hp0 S).mp hP).1
+      have hPliesOver : P.LiesOver p := ((IsDedekindDomain.mem_primesOverFinset_iff hp0 S).mp hP).2
+      haveI : P.LiesOver p := hPliesOver
+      haveI : P.IsPrime := hPprime
+      rw [Ideal.ramificationIdx'_eq_ramificationIdx p P hp0]
+    rw [← Finset.sum_congr rfl hconv]
+    exact Ideal.sum_ramification_inertia S K L hp0
+  rw [hsum]
 
 
 -- created on 2026-10-23

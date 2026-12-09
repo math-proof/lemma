@@ -4,7 +4,7 @@ public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Fin.RothMvHasse.eq.Zero.of.Lt
-public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
+public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 open MathlibExt.NumberTheory.RothAuxiliary Fin Set
 
 
@@ -35,4 +35,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-07
+-- updated on 2026-12-09

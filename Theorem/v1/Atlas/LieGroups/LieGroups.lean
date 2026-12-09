@@ -54,7 +54,7 @@ public import Lemma.Matrix.LinearIndependent.of.LpSingle
 public import Theorem.Complex.Nonempty_Realization
 public import Theorem.LinearMap.BijectiveNegIntertwiningLinearMap.of.All_Ne_0
 public import Theorem.Set.KtypeBoundedness.eq.BoundedBoth.is.BddAboveKtypeSetAndBddBelowKtypeSet
-public import Theorem.Complex.IsIsomorphicGK.of.IsIsomorphicGK.IsIsomorphicGK
+public import Lemma.Complex.IsIsomorphicGK.of.IsIsomorphicGK.IsIsomorphicGK
 public import Theorem.Int.Square.ge.One.of.Ne_0
 public import Theorem.Fin.Any_Eq_SMul.of.All_ToMonoidHom.IsIrreducible
 public import Lemma.Matrix.EqGetTraceSum

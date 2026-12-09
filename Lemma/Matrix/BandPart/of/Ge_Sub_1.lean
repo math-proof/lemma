@@ -1,41 +1,36 @@
-import Lemma.Matrix.BandPart.eq.Stack_BoolIn_Icc
+import Lemma.Matrix.BandPartGet1.eq.Stack_ToNatIn_IccNeg
 import Syntax.LinearAlgebra.Matrix.Notation
+import Syntax.LinearAlgebra.Matrix.Ones
 import Mathlib.Order.Interval.Set.Defs
 open Matrix Set
 open scoped Matrix
 
 
 /--
-Once the lower reach \(l\) covers the whole first axis, widening it from \(n-1\) to any larger
-value leaves the band of the all-ones matrix unchanged:
-
-\[
-(\mathbf{1}_{n \times m})_{\mathrm{band\_part}(l,u)}
-=(\mathbf{1}_{n \times m})_{\mathrm{band\_part}(n-1,u)}
-\qquad (l \ge n-1).
-\]
+For an `m`-row all-ones matrix, the lower reach `m - 1` already admits every column below every
+row, so any larger lower reach yields the same band; the upper reach is unrestricted.
 -/
 @[path]
 private lemma main
   [AddMonoidWithOne α]
-  {n m l u : ℕ}
+  {m n l u : ℕ}
 -- given
-  (h : l ≥ n - 1) :
+  (h : l ≥ m - 1) :
 -- imply
-  (Matrix.of fun (_ : Fin n) (_ : Fin m) => (1 : α)).band_part l u =
-    (Matrix.of fun (_ : Fin n) (_ : Fin m) => (1 : α)).band_part (n - 1) u := by
+  (𝟙[m, n] : Matrix (Fin m) (Fin n) α).band_part l u =
+    (𝟙[m, n] : Matrix (Fin m) (Fin n) α).band_part (m - 1) u := by
 -- proof
-  rw [BandPart.eq.Stack_BoolIn_Icc, BandPart.eq.Stack_BoolIn_Icc]
+  rw [BandPartGet1.eq.Stack_ToNatIn_IccNeg, BandPartGet1.eq.Stack_ToNatIn_IccNeg]
   ext i j
-  have hji : (j - i : ℤ) ≥ -((n - 1 : ℕ) : ℤ) := by
-    have hi : (i : ℤ) ≤ ↑((n - 1 : ℕ)) := by
+  have hji : (j - i : ℤ) ≥ -((m - 1 : ℕ) : ℤ) := by
+    have hi : (i : ℤ) ≤ ↑((m - 1 : ℕ)) := by
       simp [Nat.cast_le]
       exact Nat.le_pred_of_lt i.isLt
     have hj : (0 : ℤ) ≤ (j : ℤ) := Int.natCast_nonneg _
     linarith
-  have hl : ((n - 1 : ℕ) : ℤ) ≤ (l : ℤ) := Nat.cast_le.mpr h
+  have hl : ((m - 1 : ℕ) : ℤ) ≤ (l : ℤ) := Nat.cast_le.mpr h
   have h_arith : ((i : ℤ) ≤ (j : ℤ) + (l : ℤ) ∧ (j : ℤ) ≤ (u : ℤ) + (i : ℤ)) ↔
-      ((i : ℤ) ≤ (j : ℤ) + ((n - 1 : ℕ) : ℤ) ∧ (j : ℤ) ≤ (u : ℤ) + (i : ℤ)) := by
+      ((i : ℤ) ≤ (j : ℤ) + ((m - 1 : ℕ) : ℤ) ∧ (j : ℤ) ≤ (u : ℤ) + (i : ℤ)) := by
     constructor
     ·
       rintro ⟨h1, h2⟩
@@ -43,7 +38,13 @@ private lemma main
     ·
       rintro ⟨h1, h2⟩
       exact ⟨by linarith, h2⟩
-  simp [h_arith]
+  have hmem : (j - i : ℤ) ∈ Icc (-(l : ℤ)) u ↔
+      (j - i : ℤ) ∈ Icc (-((m - 1 : ℕ) : ℤ)) u := by
+    simp only [Set.mem_Icc]
+    constructor <;> intro hq <;> exact ⟨by linarith, hq.2⟩
+  apply congrArg (fun b : Bool => (b.toNat : α))
+  simp [hmem]
 
 
 -- created on 2026-11-29
+-- updated on 2026-12-09

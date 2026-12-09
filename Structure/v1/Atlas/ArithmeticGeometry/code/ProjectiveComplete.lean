@@ -19,6 +19,8 @@ universe u
 
 open AlgebraicGeometry
 
+namespace AlgebraicGeometry.CompletenessValuationCriterion
+
 
 /-- A projective variety structure on $V$: a choice of dimension $n$ and homogeneous coordinates $X_0, \dots, X_n \in K(Z)^\times$ (none vanishing) on every subvariety $Z$ of $V$. -/
 structure IsProjectiveVariety {k : Type u} [Field k] (V : AlgVariety k) where
@@ -26,4 +28,6 @@ structure IsProjectiveVariety {k : Type u} [Field k] (V : AlgVariety k) where
   homogCoords : (Z : SubvarietyOf V) → Fin (n + 1) → Z.toVariety.functionField
   homogCoords_ne_zero : ∀ (Z : SubvarietyOf V) (i : Fin (n + 1)),
     homogCoords Z i ≠ 0
+
+end AlgebraicGeometry.CompletenessValuationCriterion
 

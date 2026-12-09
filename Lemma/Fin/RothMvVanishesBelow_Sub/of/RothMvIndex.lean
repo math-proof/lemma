@@ -1,6 +1,6 @@
 module
-public import Theorem.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
-public import Theorem.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
+public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
+public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
 public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
@@ -34,4 +34,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-08
+-- updated on 2026-12-09

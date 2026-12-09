@@ -16,6 +16,18 @@ private lemma main
   have h := Length.eq.Get_0.of.GtLength_0 h X
   rwa [HeadD.eq.Get_0.of.GtLength_0]
 
+@[path]
+private lemma ndarray
+  {X : NDArray α s}
+-- given
+  (h : X.length > 0) :
+-- imply
+  X.length = s.headD 1 := by
+-- proof
+  have h := GtLength_0.of.GtLength_0.ndarray h
+  have h := Length.eq.Get_0.of.GtLength_0.ndarray h X
+  rwa [HeadD.eq.Get_0.of.GtLength_0]
+
 
 -- created on 2025-10-12
--- updated on 2026-11-20
+-- updated on 2026-12-09

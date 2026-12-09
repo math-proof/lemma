@@ -6,7 +6,7 @@ Author: @akiezun, Avocado
 module
 
 public import Def.Analysis.Ramanujan.Part1Ch5Entry8Eulerianformula
-public import Theorem.Real.Ramanujan.Part1Ch5Entry8Eulerianformula
+public import Lemma.Real.Ramanujan.Part1Ch5Entry8Eulerianformula
 
 /-!
 # Ramanujan's Notebooks, Part I, Chapter 5
@@ -22,7 +22,8 @@ noncomputable section
 end
 namespace Entry3Eulerianformula
 
-open Entry4 Entry8Eulerianformula
+open MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry4
+open MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 end Entry3Eulerianformula
 namespace MathlibExt.Analysis.Ramanujan.Part1Ch5

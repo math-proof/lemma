@@ -1,7 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Any_EqAddMul.of.Lt_Mul
-public import Mathlib
 open Nat
 
 

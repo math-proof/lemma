@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 public import Lemma.Nat.Ge.of.Gt

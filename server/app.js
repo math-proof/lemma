@@ -63,7 +63,7 @@ import {
   searchLeanFilesRecursiveUnderFolder,
   FOLDER_LEAN_SEARCH_MAX_HITS,
 } from './lean/folderLeanSearch.js';
-import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, addToGitignore, listDirFiles, listExplorerDir, deleteExplorerPath, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, getVscodeSettings, saveVscodeSettings, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
+import { getGitStatus, getGitDiff, stageFile, unstageFile, stageAll, unstageAll, discardFile, discardAll, commit, push, writeFileContent, addToGitignore, listDirFiles, listExplorerDir, deleteExplorerPath, pathsExist, readFileContent, getGitBlame, getTerminalInfo, runTerminalCommand, searchRepoContent, replaceRepoContent, ensureCommitMsgTemplate, listRepoFiles, findLeanModule } from './vscode.js';
 import wsPkg from 'ws';
 // ws < 8 exposes the server class as `.Server`; ws >= 8 also aliases it as
 // `.WebSocketServer`. Support both so the named import works across versions.
@@ -313,19 +313,6 @@ app.post('/:userSegment/api/exists.json', ensureProjectUser, async (req, res) =>
     res.json(await pathsExist(req.body?.paths));
   } catch (e) {
     console.error('[exists]', e);
-    res.status(500).json({ ok: false, error: String(e?.message || e) });
-  }
-});
-
-/* ---- Web UI settings (.vscode/frontend.json, gitignored) ---- */
-app.get('/:userSegment/api/settings.json', ensureProjectUser, async (_req, res) => {
-  res.json(await getVscodeSettings());
-});
-app.post('/:userSegment/api/settings', ensureProjectUser, async (req, res) => {
-  try {
-    res.json(await saveVscodeSettings(req.body));
-  } catch (e) {
-    console.error('[settings]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });
@@ -1360,7 +1347,7 @@ async function handleLeanGet(req, res) {
   }
 
   if (raw === undefined || raw === null || raw === '') {
-    await renderSearchPage(res, { q: '', mode: 'lean' }, userSeg, req);
+    await renderSearchPage(res, { q: '' }, userSeg, req);
     return;
   }
   if (typeof raw !== 'string') {
@@ -1372,7 +1359,7 @@ async function handleLeanGet(req, res) {
   }
   let module = raw.trim();
   if (!module) {
-    await renderSearchPage(res, { q: '', mode: 'lean' }, userSeg, req);
+    await renderSearchPage(res, { q: '' }, userSeg, req);
     return;
   }
   /** Absolute or Lemma-relative `.lean` path → dotted module + redirect. */

@@ -1,4 +1,5 @@
 import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Utils
 import Theorem.Data.Tensor.Functions
 
 
@@ -18,5 +19,22 @@ private lemma main
   .
     rfl
 
+@[path]
+private lemma ndarray
+  {s : List ℕ}
+-- given
+  (h : s.length ≤ d)
+  (X : NDArray α (s.eraseIdx d)) :
+-- imply
+  X.keepdim = cast (congrArg (NDArray α) (List.EqEraseIdx.of.LeLength h)) X := by
+-- proof
+  unfold NDArray.keepdim
+  split_ifs with h_0
+  .
+    omega
+  .
+    rfl
+
 
 -- created on 2025-12-04
+-- updated on 2026-12-09

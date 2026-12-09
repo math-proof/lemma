@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.PrimeCounting.SquarefreeTotientWeighted
-public import Theorem.Nat.PrimeCounting.SquarefreeTotientWeighted
+public import Lemma.Nat.PrimeCounting.SquarefreeTotientWeighted
 public import Mathlib.Tactic.NormNum
 
 

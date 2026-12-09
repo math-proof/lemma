@@ -31,7 +31,9 @@ theorem isClassFunction_iff_factor_conjClasses {G k : Type*}
     IsClassFunction f ↔ ∃ g : ConjClasses G → k, ∀ x : G, f x = g (ConjClasses.mk x) := by
   constructor
   · intro hf
-    exact ⟨Quotient.lift f fun _ _ => hf.eq_of_isConj, fun _ => rfl⟩
+    refine ⟨Quotient.lift f (fun a b hab => ?_), fun _ => rfl⟩
+    obtain ⟨h, rfl⟩ := isConj_iff.mp hab
+    exact (hf a h).symm
   · rintro ⟨q, hq⟩ x h
     calc
       f (h * x * h⁻¹) = q (ConjClasses.mk (h * x * h⁻¹)) := hq _

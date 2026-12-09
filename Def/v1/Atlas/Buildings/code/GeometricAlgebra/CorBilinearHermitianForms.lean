@@ -9,6 +9,11 @@ LICENSE file in the root directory of this source tree.
 -/
 
 module
+public import Mathlib.LinearAlgebra.BilinearForm.Basic
+public import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+public import Mathlib.LinearAlgebra.Dimension.Finrank
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 
@@ -16,8 +21,6 @@ set_option maxHeartbeats 4000000
 
 
 namespace Formalization.GeometricAlgebra
-
-open Garrett
 
 variable {k : Type*} [Field k] [Invertible (2 : k)]
 

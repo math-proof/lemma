@@ -12,7 +12,7 @@ public import Mathlib
 public import Def.RingTheory.LaurentSeries.Part11
 public import Theorem.PowerSeries.InfiniteProducts2
 public import Theorem.LaurentSeries.LaurentSeries
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Def.RingTheory.HahnSeries.LaurentSeries.Part2
 open scoped LaurentPolynomial Polynomial
 open LaurentPolynomial HahnSeries

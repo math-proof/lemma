@@ -1,8 +1,8 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.SphericalBuilding.AdaptedBasisSingle
-open GLnBuilding
-open Submodule Module
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.AdaptedBasisSingle
+open GLnBuilding Submodule Module
 
 
 /--
@@ -10,7 +10,6 @@ open Submodule Module
 -/
 @[path]
 private lemma main
-  {k : Type*}
   [Field k]
   {n : ℕ}
   {b : Basis (Fin n) k (Vec k n)}
@@ -20,19 +19,14 @@ private lemma main
 -- proof
   rfl
 
-
-
 /--
 [adapted_frame_of_single_subspace](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/AdaptedBasisSingle.lean)
 -/
+@[path]
 private lemma adapted_frame_of_single_subspace
-  {k : Type*}
   [Field k]
   {n : ℕ}
-  {V : Submodule k (Vec k n)}
--- given
-  (_hbot : V ≠ ⊥)
-  (_htop : V ≠ ⊤) :
+  {V : Submodule k (Vec k n)} :
 -- imply
   ∃ F : Frame k n, F.IsCompatible k n V := by
 -- proof
@@ -41,7 +35,7 @@ private lemma adapted_frame_of_single_subspace
   set e := finrank k W with he_def
   have hde : d + e = n := by
     have := Submodule.finrank_add_eq_of_isCompl hVW
-    rw [finrank_fin_fun] at this; exact this
+    rwa [finrank_fin_fun] at this
   have bV : Basis (Fin d) k V := finBasis k V
   have bW : Basis (Fin e) k W := finBasis k W
   let bVW := bV.prod bW
@@ -62,6 +56,5 @@ private lemma adapted_frame_of_single_subspace
   exact (map_subtype_top V).symm
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-09

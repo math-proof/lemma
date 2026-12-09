@@ -1,6 +1,4 @@
-import Def.Data.Vector.Basic.Part2
-import Lemma.Vector.EqFlattenUnflatten
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.EqFlattenSplitAt
 open Vector Bool
 
 
@@ -20,6 +18,24 @@ private lemma main
   simp [EqFlattenUnflatten]
   simp_all
 
+@[path]
+private lemma Fun
+  {s s' : List ℕ}
+  {a : Fin s.prod → α}
+  {b : Fin s'.prod → α}
+-- given
+  (h : a.SEq b)
+  (d : ℕ) :
+-- imply
+  Function.SEq (Function.flatten (a.splitAt d)) (Function.flatten (b.splitAt d)) := by
+-- proof
+  have ha := EqFlattenSplitAt.fun a d
+  have hb := EqFlattenSplitAt.fun b d
+  have h_eq : s.prod = s'.prod := h.1
+  constructor
+  · exact ha.1.trans (h_eq.trans hb.1.symm)
+  · exact ha.2.trans (h.2.trans hb.2.symm)
+
 
 -- created on 2025-07-15
--- updated on 2026-11-20
+-- updated on 2026-12-09

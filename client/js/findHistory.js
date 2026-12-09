@@ -5,8 +5,7 @@
 // VSCode in-editor widget: a floating rounded box at the top-right with two
 // rows, icon toggles (Aa / ab / .*), a match counter, prev/next/close icons,
 // and an application-owned search history. Up/Down in the Find input walks
-// that history (localStorage, plus the optional window.__leanFindHistory
-// bridge that persists it in the app settings).
+// that history, stored in this browser's localStorage.
 
 import { runScopeHandlers, EditorView, Decoration, ViewPlugin } from "@codemirror/view";
 import { EditorSelection, RangeSetBuilder } from "@codemirror/state";
@@ -30,22 +29,14 @@ function writeLocalFindHistory(list) {
   try { localStorage.setItem(FIND_HISTORY_KEY, JSON.stringify(list)); } catch { /* ignore */ }
 }
 
-/* Newest first; merges the settings copy with the local copy so entries
-   survive even before the server accepts the `findHistory` key. */
 function findHistoryList() {
-  const fromApp = window.__leanFindHistory?.get?.();
-  const merged = [];
-  for (const q of [...(Array.isArray(fromApp) ? fromApp : []), ...readLocalFindHistory()]) {
-    if (typeof q === "string" && q.trim() && !merged.includes(q)) merged.push(q);
-  }
-  return merged.slice(0, FIND_HISTORY_MAX);
+  return readLocalFindHistory().slice(0, FIND_HISTORY_MAX);
 }
 
 function rememberFindQuery(q) {
   q = String(q || "").trim();
   if (!q) return;
   writeLocalFindHistory([q, ...findHistoryList().filter((x) => x !== q)].slice(0, FIND_HISTORY_MAX));
-  try { window.__leanFindHistory?.add?.(q); } catch { /* ignore */ }
 }
 
 /** Every CodeMirror on the page. Find treats them as one document, in DOM order. */

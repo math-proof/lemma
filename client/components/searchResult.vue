@@ -2,12 +2,7 @@
 	<div class="page" :class="{ 'has-query': !!q }" @keydown=keydown>
 		<header class="search-header">
 			<div class="brand" :class="{ small: !!q }">
-				<select class="mode" name="mode" form="search" aria-label="search mode" :value="mode" @change="onMode">
-					<option value="lean">lean</option>
-					<option value="path">path</option>
-					<option value="nlp">nlp</option>
-					<option value="agent">agent</option>
-				</select><a href="."> search</a>
+				<a href=".">Lemma Search</a>
 			</div>
 			<div class="search-slot">
 				<searchForm variant="google" :ref="$refs.searchForm" :q=q :mode=mode :regularExpression=regularExpression :wholeWord=wholeWord :caseSensitive=caseSensitive :docstring=docstring :lean=lean :section=section :replacement=replacement :limit=limit></searchForm>
@@ -150,13 +145,6 @@ const self = new Vue({
 				event.preventDefault();
 				break;
 			}
-		},
-
-		onMode(event) {
-			var mode = event.target.value;
-			this.setAttribute('mode', mode);
-			if (this.q)
-				location.search = searchQuery(this, 0, mode);
 		},
 
 		async replace(event) {
@@ -364,7 +352,7 @@ module = ${module}`);
 	},
 });
 
-const { $refs, href, nextHref, prevHref, keydown, onMode, agentError, agentAnswer, agentHtml, agentItems, toggleAgent, agentPreview, agentRunning, agentElapsed, agentSettled, agentTraceOpen, toggleAgentTrace, agentState } = self.globals;
+const { $refs, href, nextHref, prevHref, keydown, agentError, agentAnswer, agentHtml, agentItems, toggleAgent, agentPreview, agentRunning, agentElapsed, agentSettled, agentTraceOpen, toggleAgentTrace, agentState } = self.globals;
 
 function agentMarkdownHtml(text) {
 	if (!text)
@@ -524,31 +512,6 @@ function searchQuery(vm, offset, mode) {
 .brand a {
 	color: inherit;
 	text-decoration: none;
-}
-
-.brand .mode {
-	margin: 0;
-	padding: 0 0.55em 0 0;
-	border: none;
-	border-radius: 4px;
-	background-color: transparent;
-	background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path fill='none' stroke='%235f6368' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M1.2 1.4 6 6.2 10.8 1.4'/></svg>");
-	background-repeat: no-repeat;
-	background-position: right center;
-	background-size: 0.42em;
-	font: inherit;
-	letter-spacing: inherit;
-	color: inherit;
-	cursor: pointer;
-	appearance: none;
-	field-sizing: content;
-	vertical-align: baseline;
-}
-
-.brand .mode:hover,
-.brand .mode:focus {
-	background: #f1f3f4;
-	outline: none;
 }
 
 .page:not(.has-query) .brand {

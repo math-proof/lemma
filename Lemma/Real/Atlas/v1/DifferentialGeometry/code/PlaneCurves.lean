@@ -1,77 +1,72 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialGeometry.code.PlaneCurves.Part4
+module
+
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialGeometry.code.PlaneCurves.Part4
+
+@[expose] public section
+
 open PlaneCurves
 open scoped Gradient
 
 
-namespace PlaneCurves
 
 /--
 [det2_antisymm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_antisymm
+private lemma main
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   det2 v w = -det2 w v := by
 -- proof
   simp only [det2]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_self
+private lemma det2_self
   {v : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   det2 v v = 0 := by
 -- proof
   simp only [det2]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [J_apply_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma J_apply_zero
+private lemma J_apply_zero
   {v : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   J v 0 = - v 1 := by
 -- proof
   simp [J, EuclideanSpace.equiv]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [J_apply_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma J_apply_one
+private lemma J_apply_one
   {v : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   J v 1 = v 0 := by
 -- proof
   simp [J, EuclideanSpace.equiv]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [inner_eq_coord](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma inner_eq_coord
+private lemma inner_eq_coord
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   @inner ℝ _ _ v w = v 0 * w 0 + v 1 * w 1 := by
@@ -79,15 +74,13 @@ lemma inner_eq_coord
   simp only [Fin.sum_univ_two, inner, Inner.inner,
     RCLike.re_to_real, starRingEnd_apply, star_trivial, mul_comm]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [deriv_eq_det2_smul_J_of_norm_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma deriv_eq_det2_smul_J_of_norm_eq_one
+private lemma deriv_eq_det2_smul_J_of_norm_eq_one
   {f : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -128,15 +121,13 @@ lemma deriv_eq_det2_smul_J_of_norm_eq_one
       rw [hnorm]; ring
     linarith
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_smul_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_smul_left
+private lemma det2_smul_left
   {a : ℝ}
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
@@ -144,30 +135,26 @@ lemma det2_smul_left
 -- proof
   simp [det2, smul_eq_mul]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_add_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_add_right
+private lemma det2_add_right
   {v w₁ w₂ : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   det2 v (w₁ + w₂) = det2 v w₁ + det2 v w₂ := by
 -- proof
   simp [det2]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_smul_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_smul_right
+private lemma det2_smul_right
   {a : ℝ}
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
@@ -175,15 +162,13 @@ lemma det2_smul_right
 -- proof
   simp [det2, smul_eq_mul]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_unit_tangent_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_unit_tangent_deriv
+private lemma det2_unit_tangent_deriv
   {v w : EuclideanSpace ℝ (Fin 2)}
   {α : ℝ}
 -- given
@@ -195,15 +180,13 @@ lemma det2_unit_tangent_deriv
     mul_zero, add_zero]
   field_simp
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [frenet_equation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma frenet_equation
+private lemma frenet_equation
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -221,7 +204,7 @@ lemma frenet_equation
   have hTunit : ∀ s, ‖(‖deriv c s‖⁻¹) • deriv c s‖ = 1 := by
     intro s; rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ (hnorm_ne s)]
   have hlemma := deriv_eq_det2_smul_J_of_norm_eq_one
-    (fun s => (‖deriv c s‖⁻¹) • deriv c s) hT hTunit t
+    (f := fun s => (‖deriv c s‖⁻¹) • deriv c s) (t := t) hT hTunit
   rw [hlemma, J_smul, smul_smul]
   congr 1
   have hdiff_inv : DifferentiableAt ℝ (fun s => (‖deriv c s‖⁻¹ : ℝ)) t :=
@@ -234,33 +217,29 @@ lemma frenet_equation
     deriv (fun s => ‖deriv c s‖⁻¹) t • deriv c t :=
     deriv_smul hdiff_inv hdiff_dc
   rw [hderiv_T]
-  exact det2_unit_tangent_deriv (deriv c t) (deriv (deriv c) t)
-    (deriv (fun s => ‖deriv c s‖⁻¹) t) (hnorm_ne t)
+  exact det2_unit_tangent_deriv (v := deriv c t) (w := deriv (deriv c) t)
+    (α := deriv (fun s => ‖deriv c s‖⁻¹) t) (hnorm_ne t)
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [J_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma J_J
+private lemma J_J
   {v : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   J (J v) = -v := by
 -- proof
-  ext i; fin_cases i <;> simp
+  ext i; fin_cases i <;> simp [J, EuclideanSpace.equiv] <;> ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [norm_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma norm_J
+private lemma norm_J
   {v : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   ‖J v‖ = ‖v‖ := by
@@ -269,18 +248,18 @@ lemma norm_J
     have h := EuclideanSpace.real_norm_sq_eq (J v); rw [Fin.sum_univ_two] at h; exact h
   have hv : ‖v‖ ^ 2 = (v 0) ^ 2 + (v 1) ^ 2 := by
     have h := EuclideanSpace.real_norm_sq_eq v; rw [Fin.sum_univ_two] at h; exact h
-  have heq : ‖J v‖ ^ 2 = ‖v‖ ^ 2 := by rw [hJv, hv]; simp; ring
+  have heq : ‖J v‖ ^ 2 = ‖v‖ ^ 2 := by
+    rw [hJv, hv, J_apply_zero, J_apply_one]
+    simp [sq_abs]; ring
   nlinarith [norm_nonneg (J v), norm_nonneg v]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [J_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma J_hasDerivAt
+private lemma J_hasDerivAt
   {f : ℝ → EuclideanSpace ℝ (Fin 2)}
   {f' : EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
@@ -291,15 +270,13 @@ lemma J_hasDerivAt
 -- proof
   JContinuous.hasFDerivAt.comp_hasDerivAt t hf
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [constant_curvature_is_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma constant_curvature_is_circle
+private lemma constant_curvature_is_circle
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {R : ℝ}
 -- given
@@ -331,14 +308,14 @@ lemma constant_curvature_is_circle
     have hc_hd : HasDerivAt c (deriv c s) s :=
       (hc.differentiable WithTop.top_ne_zero).differentiableAt.hasDerivAt
     have hJT_hd : HasDerivAt (fun u => J (T u)) (J (deriv T s)) s :=
-      J_hasDerivAt T (deriv T s) s hT_diff.hasDerivAt
+      J_hasDerivAt (f := T) (f' := deriv T s) (t := s) hT_diff.hasDerivAt
     have hRJT_hd : HasDerivAt (fun u => R • J (T u)) (R • J (deriv T s)) s :=
       hJT_hd.const_smul R
     have hm_hd : HasDerivAt m (deriv c s + R • J (deriv T s)) s :=
       hc_hd.add hRJT_hd
     rw [hm_hd.deriv]
     have hFrenet_s : deriv T s = curvature c s • J (deriv c s) :=
-      frenet_equation c hc hreg s
+      frenet_equation (c := c) (t := s) hc hreg
     rw [hFrenet_s, hκ s, J_smul, J_J]
     simp only [smul_neg, smul_smul, mul_inv_cancel₀ hR, one_smul, add_neg_cancel]
   have hm_const : ∀ s, m s = m 0 := fun s =>
@@ -351,15 +328,13 @@ lemma constant_curvature_is_circle
   rw [heq, norm_neg, norm_smul, Real.norm_eq_abs, norm_J, hTunit, mul_one]
 open scoped Gradient
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_J_eq_neg_inner](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_J_eq_neg_inner
+private lemma det2_J_eq_neg_inner
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   det2 (J v) w = -@inner ℝ _ _ v w := by
@@ -367,15 +342,13 @@ lemma det2_J_eq_neg_inner
   simp only [det2, J_apply_zero, J_apply_one, inner_eq_coord]
   ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [inner_J_eq_det2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma inner_J_eq_det2
+private lemma inner_J_eq_det2
   {v w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   @inner ℝ _ _ (J v) w = det2 v w := by
@@ -383,15 +356,13 @@ lemma inner_J_eq_det2
   simp only [inner_eq_coord, J_apply_zero, J_apply_one, det2]
   ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [orthog_proportional_J](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma orthog_proportional_J
+private lemma orthog_proportional_J
   {v w : EuclideanSpace ℝ (Fin 2)}
 -- given
   (hv : v ≠ 0)
@@ -421,15 +392,13 @@ lemma orthog_proportional_J
     have key : v 1 * (v 0 * w 0 + v 1 * w 1) = 0 := by rw [hinner]; ring
     linarith [key]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [level_set_orthogonality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma level_set_orthogonality
+private lemma level_set_orthogonality
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -449,15 +418,13 @@ lemma level_set_orthogonality
     (hc.differentiable WithTop.top_ne_zero).differentiableAt.hasDerivAt
   linarith [hd_Fc.unique hFd]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [level_set_gradient_orthogonality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma level_set_gradient_orthogonality
+private lemma level_set_gradient_orthogonality
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -469,18 +436,16 @@ lemma level_set_gradient_orthogonality
 -- imply
   @inner ℝ _ _ (gradient F (c t)) (deriv c t) = 0 := by
 -- proof
-  rw [inner_gradient_left (hF.differentiable WithTop.top_ne_zero).differentiableAt]
-  exact level_set_orthogonality F c a hF hc hlevel t
+  rw [inner_gradient_left]
+  exact level_set_orthogonality (F := F) (c := c) (a := a) (t := t) hF hc hlevel
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [second_diff_level_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma second_diff_level_set
+private lemma second_diff_level_set
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -513,7 +478,7 @@ lemma second_diff_level_set
   have hprod := HasDerivAt.inner (𝕜 := ℝ) hgrad_deriv hdc_deriv
   have hzero : (fun s => @inner ℝ _ _ (gradient F (c s)) (deriv c s)) = fun _ => (0 : ℝ) := by
     ext s
-    rw [inner_gradient_left (hF.differentiable WithTop.top_ne_zero).differentiableAt]
+    rw [inner_gradient_left]
     have hFc : (fun t => F (c t)) = fun _ => a := funext hlevel
     have hd_Fc : HasDerivAt (fun t => F (c t)) 0 s := by
       rw [hFc]; exact hasDerivAt_const s a
@@ -526,15 +491,13 @@ lemma second_diff_level_set
   have heq := hconst.unique hprod
   linarith
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_level_set](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_level_set
+private lemma curvature_level_set
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -554,8 +517,8 @@ lemma curvature_level_set
   set c'' := deriv (deriv c) t
   set lam := det2 g c' / ‖g‖ ^ 2
   have horth : @inner ℝ _ _ g c' = 0 :=
-    level_set_gradient_orthogonality F c a hF hc hlevel t
-  have hprop : c' = lam • J g := orthog_proportional_J g c' hgrad horth
+    level_set_gradient_orthogonality (F := F) (c := c) (a := a) (t := t) hF hc hlevel
+  have hprop : c' = lam • J g := orthog_proportional_J (v := g) (w := c') hgrad horth
   have hgnorm_ne : (‖g‖ : ℝ) ≠ 0 := norm_ne_zero_iff.mpr hgrad
   have hgnorm_sq_ne : (‖g‖ : ℝ) ^ 2 ≠ 0 := pow_ne_zero _ hgnorm_ne
   have hdet2_g_Jg : det2 g (J g) = ‖g‖ ^ 2 := by
@@ -571,12 +534,12 @@ lemma curvature_level_set
   have hlam_ne : lam ≠ 0 := ne_of_gt hlam_pos
   have hnorm_c' : ‖c'‖ = lam * ‖g‖ := by
     rw [hprop, norm_smul, norm_J, Real.norm_of_nonneg (le_of_lt hlam_pos)]
-  have hsecond := second_diff_level_set F c a hF hc hlevel t
+  have hsecond := second_diff_level_set (F := F) (c := c) (a := a) (t := t) hF hc hlevel
   have hg_c'' : @inner ℝ _ _ g c'' = -@inner ℝ _ _ (hessianVec F (c t) c') c' := by
     linarith
   have hdet_expand : det2 c' c'' = lam * det2 (J g) c'' := by
     rw [hprop, det2_smul_left]
-  have hdet_J : det2 (J g) c'' = -@inner ℝ _ _ g c'' := det2_J_eq_neg_inner g c''
+  have hdet_J : det2 (J g) c'' = -@inner ℝ _ _ g c'' := det2_J_eq_neg_inner (v := g) (w := c'')
   have hhess_expand : @inner ℝ _ _ (hessianVec F (c t) c') c' =
     lam ^ 2 * @inner ℝ _ _ (hessianVec F (c t) (J g)) (J g) := by
     rw [hprop]
@@ -598,15 +561,13 @@ lemma curvature_level_set
   have hlam_cube_ne : lam ^ 3 ≠ 0 := pow_ne_zero _ hlam_ne
   field_simp
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_level_set_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_level_set_neg
+private lemma curvature_level_set_neg
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -626,8 +587,8 @@ lemma curvature_level_set_neg
   set c'' := deriv (deriv c) t
   set lam := det2 g c' / ‖g‖ ^ 2
   have horth : @inner ℝ _ _ g c' = 0 :=
-    level_set_gradient_orthogonality F c a hF hc hlevel t
-  have hprop : c' = lam • J g := orthog_proportional_J g c' hgrad horth
+    level_set_gradient_orthogonality (F := F) (c := c) (a := a) (t := t) hF hc hlevel
+  have hprop : c' = lam • J g := orthog_proportional_J (v := g) (w := c') hgrad horth
   have hgnorm_ne : (‖g‖ : ℝ) ≠ 0 := norm_ne_zero_iff.mpr hgrad
   have hgnorm_sq_ne : (‖g‖ : ℝ) ^ 2 ≠ 0 := pow_ne_zero _ hgnorm_ne
   have hlam_neg : lam < 0 := by
@@ -636,12 +597,12 @@ lemma curvature_level_set_neg
   have hlam_ne : lam ≠ 0 := ne_of_lt hlam_neg
   have hnorm_c' : ‖c'‖ = -lam * ‖g‖ := by
     rw [hprop, norm_smul, norm_J, Real.norm_eq_abs, abs_of_neg hlam_neg]
-  have hsecond := second_diff_level_set F c a hF hc hlevel t
+  have hsecond := second_diff_level_set (F := F) (c := c) (a := a) (t := t) hF hc hlevel
   have hg_c'' : @inner ℝ _ _ g c'' = -@inner ℝ _ _ (hessianVec F (c t) c') c' := by
     linarith
   have hdet_expand : det2 c' c'' = lam * det2 (J g) c'' := by
     rw [hprop, det2_smul_left]
-  have hdet_J : det2 (J g) c'' = -@inner ℝ _ _ g c'' := det2_J_eq_neg_inner g c''
+  have hdet_J : det2 (J g) c'' = -@inner ℝ _ _ g c'' := det2_J_eq_neg_inner (v := g) (w := c'')
   have hhess_expand : @inner ℝ _ _ (hessianVec F (c t) c') c' =
     lam ^ 2 * @inner ℝ _ _ (hessianVec F (c t) (J g)) (J g) := by
     rw [hprop]
@@ -664,15 +625,13 @@ lemma curvature_level_set_neg
   have hgnorm_cube_ne : ‖g‖ ^ 3 ≠ 0 := pow_ne_zero _ hgnorm_ne
   field_simp
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_level_set_full](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_level_set_full
+private lemma curvature_level_set_full
   {F : R2 → ℝ}
   {c : ℝ → R2}
   {a : ℝ}
@@ -690,7 +649,8 @@ lemma curvature_level_set_full
   have hgnorm_ne : (‖gradient F (c t)‖ : ℝ) ≠ 0 := norm_ne_zero_iff.mpr hgrad
   have hgnorm_cube_ne : ‖gradient F (c t)‖ ^ 3 ≠ 0 := pow_ne_zero _ hgnorm_ne
   obtain h_neg | h_pos := lt_or_gt_of_ne hdet_ne
-  · have hcurv := curvature_level_set_neg F c a t hF hc hreg hlevel hgrad h_neg
+  · have hcurv := curvature_level_set_neg (F := F) (c := c) (a := a) (t := t)
+      hF hc hreg hlevel hgrad h_neg
     have hκ : curvature c t * ‖gradient F (c t)‖ ^ 3 =
       -@inner ℝ _ _ (J (gradient F (c t)))
         (hessianVec F (c t) (J (gradient F (c t)))) := by
@@ -700,26 +660,24 @@ lemma curvature_level_set_full
       linarith
     rw [abs_of_neg h_neg]
     nlinarith [hκ]
-  · have hcurv := curvature_level_set F c a t hF hc hreg hlevel hgrad h_pos
+  · have hcurv := curvature_level_set (F := F) (c := c) (a := a) (t := t)
+      hF hc hreg hlevel hgrad h_pos
     have hκ : curvature c t * ‖gradient F (c t)‖ ^ 3 =
       @inner ℝ _ _ (J (gradient F (c t)))
         (hessianVec F (c t) (J (gradient F (c t)))) := by
       have h := congr_arg (· * ‖gradient F (c t)‖ ^ 3) hcurv
-      simp only at h
       rw [div_mul_cancel₀ _ hgnorm_cube_ne] at h
       linarith
     rw [abs_of_pos h_pos]
     nlinarith [hκ]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_reparametrization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_reparametrization
+private lemma curvature_reparametrization
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {ψ : ℝ → ℝ}
   {t : ℝ}
@@ -775,15 +733,13 @@ lemma curvature_reparametrization
   have hnv : ‖deriv c (ψ t)‖ ≠ 0 := norm_ne_zero_iff.mpr hv
   field_simp
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [exists_smul_of_det2_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma exists_smul_of_det2_eq_zero
+private lemma exists_smul_of_det2_eq_zero
   {u v : EuclideanSpace ℝ (Fin 2)}
 -- given
   (hv : v ≠ 0)
@@ -813,30 +769,26 @@ lemma exists_smul_of_det2_eq_zero
       linarith
     · simp [smul_eq_mul, div_mul_cancel₀ (u 1) hv1]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [det2_sub_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma det2_sub_left
+private lemma det2_sub_left
   {v₁ v₂ w : EuclideanSpace ℝ (Fin 2)} :
 -- imply
   det2 (v₁ - v₂) w = det2 v₁ w - det2 v₂ w := by
 -- proof
   simp [det2]; ring
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [zero_curvature_is_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma zero_curvature_is_line
+private lemma zero_curvature_is_line
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
 -- given
   (hc : ContDiff ℝ ⊤ c)
@@ -851,7 +803,7 @@ lemma zero_curvature_is_line
   have hnorm_ne : ∀ s, ‖deriv c s‖ ≠ 0 := fun s => norm_ne_zero_iff.mpr (hreg s)
   have hT_deriv_zero : ∀ t, deriv (fun s => (‖deriv c s‖⁻¹) • deriv c s) t = 0 := by
     intro t
-    have hfr := frenet_equation c hc hreg t
+    have hfr := frenet_equation (c := c) (t := t) hc hreg
     rw [hfr, hzero t, zero_smul]
   have hT_diff : Differentiable ℝ (fun s => (‖deriv c s‖⁻¹) • deriv c s) :=
     (((ContDiff.norm (𝕜 := ℝ) hdc (fun s => hreg s)).inv hnorm_ne).smul hdc).differentiable
@@ -861,8 +813,8 @@ lemma zero_curvature_is_line
   have hprop : ∀ t, deriv c t = (‖deriv c t‖ * ‖deriv c 0‖⁻¹) • deriv c 0 := by
     intro t
     have h1 : (‖deriv c t‖⁻¹) • deriv c t = (‖deriv c 0‖⁻¹) • deriv c 0 := hT_const t 0
-    calc deriv c t
-      = ‖deriv c t‖ • ((‖deriv c t‖⁻¹) • deriv c t) := by
+    calc
+      _ = ‖deriv c t‖ • ((‖deriv c t‖⁻¹) • deriv c t) := by
         rw [smul_smul, mul_inv_cancel₀ (hnorm_ne t), one_smul]
       _ = ‖deriv c t‖ • ((‖deriv c 0‖⁻¹) • deriv c 0) := by rw [h1]
       _ = (‖deriv c t‖ * ‖deriv c 0‖⁻¹) • deriv c 0 := by rw [smul_smul]
@@ -897,18 +849,16 @@ lemma zero_curvature_is_line
     rw [det2_sub_left, sub_eq_zero]
     exact hg_const t 0
   exact ⟨c 0, v₀, fun t => by
-    obtain ⟨s, hs⟩ := exists_smul_of_det2_eq_zero (c t - c 0) v₀ (hreg 0) (hg_zero t)
+    obtain ⟨s, hs⟩ := exists_smul_of_det2_eq_zero (u := c t - c 0) (v := v₀) (hreg 0) (hg_zero t)
     exact ⟨s, by rw [show c t = s • v₀ + c 0 from sub_eq_iff_eq_add.mp hs, add_comm]⟩⟩
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [deriv_toLp_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma deriv_toLp_comp
+private lemma deriv_toLp_comp
   {f : ℝ → Fin 2 → ℝ}
   {t : ℝ}
 -- given
@@ -927,15 +877,13 @@ lemma deriv_toLp_comp
   rw [hda.deriv]
   rfl
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [deriv_graph_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma deriv_graph_curve
+private lemma deriv_graph_curve
   {f : ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -961,15 +909,13 @@ lemma deriv_graph_curve
   · simp [Matrix.cons_val_zero]
   · simp [Matrix.cons_val_one, Matrix.cons_val_fin_one]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [deriv2_graph_curve](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma deriv2_graph_curve
+private lemma deriv2_graph_curve
   {f : ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -982,7 +928,7 @@ lemma deriv2_graph_curve
     exact (contDiff_succ_iff_deriv.mp this).2.2
   have hfunext : deriv (fun s => (!₂[s, f s] : EuclideanSpace ℝ (Fin 2))) =
     (fun s => (!₂[(1 : ℝ), deriv f s] : EuclideanSpace ℝ (Fin 2))) := by
-    funext s; exact deriv_graph_curve f hf s
+    funext s; exact deriv_graph_curve (f := f) (t := s) hf
   rw [hfunext]
   have hf'_diff : Differentiable ℝ (deriv f) := hf_deriv_smooth.differentiable (by simp)
   have hdiff2 : DifferentiableAt ℝ (fun s => (![(1 : ℝ), deriv f s] : Fin 2 → ℝ)) t := by
@@ -1003,15 +949,13 @@ lemma deriv2_graph_curve
   · simp [Matrix.cons_val_zero, deriv_const]
   · simp [Matrix.cons_val_one, Matrix.cons_val_fin_one]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_graph](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_graph
+private lemma curvature_graph
   {f : ℝ → ℝ}
   {t : ℝ}
 -- given
@@ -1020,7 +964,7 @@ lemma curvature_graph
   curvature (fun t => !₂[t, f t]) t = deriv (deriv f) t / (1 + deriv f t ^ 2) ^ ((3 : ℝ) / 2) := by
 -- proof
   simp only [curvature]
-  rw [deriv_graph_curve f hf t, deriv2_graph_curve f hf t]
+  rw [deriv_graph_curve (f := f) (t := t) hf, deriv2_graph_curve (f := f) (t := t) hf]
   have hdet : det2 (!₂[(1 : ℝ), deriv f t]) (!₂[(0 : ℝ), deriv (deriv f) t]) =
     deriv (deriv f) t := by
     simp [det2]
@@ -1038,15 +982,13 @@ lemma curvature_graph
     norm_num
   rw [hdet, hnorm3]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_unit_speed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_unit_speed
+private lemma curvature_unit_speed
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -1057,15 +999,13 @@ lemma curvature_unit_speed
 -- proof
   simp only [curvature, hunit t, one_pow, div_one]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [unit_speed_second_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma unit_speed_second_deriv
+private lemma unit_speed_second_deriv
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -1079,7 +1019,7 @@ lemma unit_speed_second_deriv
     have := hunit s
     rw [h, norm_zero] at this
     exact one_ne_zero this.symm
-  have hfrenet := frenet_equation c hc hreg t
+  have hfrenet := frenet_equation (c := c) (t := t) hc hreg
   have hsimp : ∀ s, (‖deriv c s‖⁻¹) • deriv c s = deriv c s := by
     intro s
     rw [hunit s, inv_one, one_smul]
@@ -1089,15 +1029,13 @@ lemma unit_speed_second_deriv
     exact hsimp s
   rwa [hderiv_eq] at hfrenet
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_abs_eq_norm_second_deriv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_abs_eq_norm_second_deriv
+private lemma curvature_abs_eq_norm_second_deriv
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -1106,17 +1044,15 @@ lemma curvature_abs_eq_norm_second_deriv
 -- imply
   |curvature c t| = ‖deriv (deriv c) t‖ := by
 -- proof
-  rw [unit_speed_second_deriv c hc hunit t, norm_smul, norm_J, hunit t, mul_one, Real.norm_eq_abs]
+  rw [unit_speed_second_deriv (c := c) (t := t) hc hunit, norm_smul, norm_J, hunit t, mul_one, Real.norm_eq_abs]
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [curvature_unit_speed_characterization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma curvature_unit_speed_characterization
+private lemma curvature_unit_speed_characterization
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t : ℝ}
 -- given
@@ -1125,19 +1061,17 @@ lemma curvature_unit_speed_characterization
 -- imply
   curvature c t = det2 (deriv c t) (deriv (deriv c) t) ∧ deriv (deriv c) t = curvature c t • J (deriv c t) ∧ |curvature c t| = ‖deriv (deriv c) t‖ :=
 -- proof
-  ⟨curvature_unit_speed c hc hunit t,
-    unit_speed_second_deriv c hc hunit t,
-    curvature_abs_eq_norm_second_deriv c hc hunit t⟩
+  ⟨curvature_unit_speed (c := c) (t := t) hc hunit,
+    unit_speed_second_deriv (c := c) (t := t) hc hunit,
+    curvature_abs_eq_norm_second_deriv (c := c) (t := t) hc hunit⟩
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [hasDerivAt_euclidean_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma hasDerivAt_euclidean_pair
+private lemma hasDerivAt_euclidean_pair
   {f g : ℝ → ℝ}
   {f' g' : ℝ}
   {t : ℝ}
@@ -1154,15 +1088,13 @@ lemma hasDerivAt_euclidean_pair
   exact (ContinuousLinearMap.hasFDerivAt
     (↑(PiLp.continuousLinearEquiv 2 ℝ (fun _ : Fin 2 => ℝ)).symm.toContinuousLinearMap)).comp_hasDerivAt t hpi
 
-end PlaneCurves
 
-namespace PlaneCurves
 
 /--
 [osculating_circle](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/PlaneCurves.lean)
 -/
 @[path]
-lemma osculating_circle
+private lemma osculating_circle
   {c : ℝ → EuclideanSpace ℝ (Fin 2)}
   {t₀ : ℝ}
 -- given
@@ -1170,7 +1102,10 @@ lemma osculating_circle
   (hunit : ∀ t, ‖deriv c t‖ = 1)
   (hκ : curvature c t₀ ≠ 0) :
 -- imply
-  let center := c t₀ + (curvature c t₀)⁻¹ • J (deriv c t₀) let R := |(curvature c t₀)⁻¹| (R > 0) ∧ (‖c t₀ - center‖ = R) ∧ (@inner ℝ _ _ (c t₀ - center) (deriv c t₀) = 0) ∧ (R⁻¹ = |curvature c t₀|) ∧ (∀ (center' : EuclideanSpace ℝ (Fin 2)) (R' : ℝ), R' > 0 → ‖c t₀ - center'‖ = R' → @inner ℝ _ _ (c t₀ - center') (deriv c t₀) = 0 → R'⁻¹ = |curvature c t₀| → @inner ℝ _ _ (center' - c t₀) (J (deriv c t₀)) * curvature c t₀ > 0 → center' = center ∧ R' = R) := by
+  let center := c t₀ + (curvature c t₀)⁻¹ • J (deriv c t₀)
+-- imply
+  let R := |(curvature c t₀)⁻¹|
+  (R > 0) ∧ (‖c t₀ - center‖ = R) ∧ (@inner ℝ _ _ (c t₀ - center) (deriv c t₀) = 0) ∧ (R⁻¹ = |curvature c t₀|) ∧ (∀ (center' : EuclideanSpace ℝ (Fin 2)) (R' : ℝ), R' > 0 → ‖c t₀ - center'‖ = R' → @inner ℝ _ _ (c t₀ - center') (deriv c t₀) = 0 → R'⁻¹ = |curvature c t₀| → @inner ℝ _ _ (center' - c t₀) (J (deriv c t₀)) * curvature c t₀ > 0 → center' = center ∧ R' = R) := by
 -- proof
   set κ := curvature c t₀
   set T := deriv c t₀
@@ -1188,7 +1123,7 @@ lemma osculating_circle
     have h1 : c t₀ - (c t₀ + κ⁻¹ • J T) = -(κ⁻¹ • J T) := by abel
     rw [h1, inner_neg_left, inner_smul_left]
     simp only [starRingEnd_apply, star_trivial]
-    rw [inner_J_eq_det2, det2_antisymm, det2_self, neg_zero, mul_zero, neg_zero]
+    rw [inner_J_eq_det2, main, det2_self, neg_zero, mul_zero, neg_zero]
   · show |κ⁻¹|⁻¹ = |κ|
     rw [abs_inv, inv_inv]
   · intro center' R' hR'_pos hpass htang hcurv hside
@@ -1196,7 +1131,7 @@ lemma osculating_circle
     have hR'_eq : R' = |κ⁻¹| := by
       rw [← inv_inv R', hcurv, ← abs_inv]
     have htang' : @inner ℝ _ _ T (c t₀ - center') = 0 := by rw [real_inner_comm]; exact htang
-    have horth := orthog_proportional_J T (c t₀ - center') hT_ne htang'
+    have horth := orthog_proportional_J (v := T) (w := c t₀ - center') hT_ne htang'
     rw [hT_norm, one_pow, div_one] at horth
     set lam := det2 T (c t₀ - center') with hlam_def
     have hlam_abs : |lam| = |κ⁻¹| := by
@@ -1238,7 +1173,6 @@ lemma osculating_circle
         rwa [sub_neg_eq_add] at h4
       exact h2
     · exact hR'_eq
-end PlaneCurves
 
 
 /--
@@ -1266,3 +1200,43 @@ private lemma J_add_eq
 
 
 -- created on 2026-10-23
+end
+
+public alias PlaneCurves.det2_antisymm := main
+public alias PlaneCurves.det2_self := det2_self
+public alias PlaneCurves.J_apply_zero := J_apply_zero
+public alias PlaneCurves.J_apply_one := J_apply_one
+public alias PlaneCurves.inner_eq_coord := inner_eq_coord
+public alias PlaneCurves.deriv_eq_det2_smul_J_of_norm_eq_one := deriv_eq_det2_smul_J_of_norm_eq_one
+public alias PlaneCurves.det2_smul_left := det2_smul_left
+public alias PlaneCurves.det2_add_right := det2_add_right
+public alias PlaneCurves.det2_smul_right := det2_smul_right
+public alias PlaneCurves.det2_unit_tangent_deriv := det2_unit_tangent_deriv
+public alias PlaneCurves.frenet_equation := frenet_equation
+public alias PlaneCurves.J_J := J_J
+public alias PlaneCurves.norm_J := norm_J
+public alias PlaneCurves.J_hasDerivAt := J_hasDerivAt
+public alias PlaneCurves.constant_curvature_is_circle := constant_curvature_is_circle
+public alias PlaneCurves.det2_J_eq_neg_inner := det2_J_eq_neg_inner
+public alias PlaneCurves.inner_J_eq_det2 := inner_J_eq_det2
+public alias PlaneCurves.orthog_proportional_J := orthog_proportional_J
+public alias PlaneCurves.level_set_orthogonality := level_set_orthogonality
+public alias PlaneCurves.level_set_gradient_orthogonality := level_set_gradient_orthogonality
+public alias PlaneCurves.second_diff_level_set := second_diff_level_set
+public alias PlaneCurves.curvature_level_set := curvature_level_set
+public alias PlaneCurves.curvature_level_set_neg := curvature_level_set_neg
+public alias PlaneCurves.curvature_level_set_full := curvature_level_set_full
+public alias PlaneCurves.curvature_reparametrization := curvature_reparametrization
+public alias PlaneCurves.exists_smul_of_det2_eq_zero := exists_smul_of_det2_eq_zero
+public alias PlaneCurves.det2_sub_left := det2_sub_left
+public alias PlaneCurves.zero_curvature_is_line := zero_curvature_is_line
+public alias PlaneCurves.deriv_toLp_comp := deriv_toLp_comp
+public alias PlaneCurves.deriv_graph_curve := deriv_graph_curve
+public alias PlaneCurves.deriv2_graph_curve := deriv2_graph_curve
+public alias PlaneCurves.curvature_graph := curvature_graph
+public alias PlaneCurves.curvature_unit_speed := curvature_unit_speed
+public alias PlaneCurves.unit_speed_second_deriv := unit_speed_second_deriv
+public alias PlaneCurves.curvature_abs_eq_norm_second_deriv := curvature_abs_eq_norm_second_deriv
+public alias PlaneCurves.curvature_unit_speed_characterization := curvature_unit_speed_characterization
+public alias PlaneCurves.hasDerivAt_euclidean_pair := hasDerivAt_euclidean_pair
+public alias PlaneCurves.osculating_circle := osculating_circle

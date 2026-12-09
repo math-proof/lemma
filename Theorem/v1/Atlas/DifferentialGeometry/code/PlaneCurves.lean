@@ -19,10 +19,10 @@ noncomputable section
 namespace PlaneCurves
 
 lemma J_smul (a : ℝ) (v : EuclideanSpace ℝ (Fin 2)) : J (a • v) = a • J v := by
-  ext i; fin_cases i <;> simp [smul_eq_mul]
+  ext i; fin_cases i <;> simp [J, EuclideanSpace.equiv, smul_eq_mul] <;> ring
 
 lemma J_add (v w : EuclideanSpace ℝ (Fin 2)) : J (v + w) = J v + J w := by
-  ext i; fin_cases i <;> simp; ring
+  ext i; fin_cases i <;> simp [J, EuclideanSpace.equiv] <;> ring
 
 end PlaneCurves
 end

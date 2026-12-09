@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean -/
 module
 
-public import Theorem.Nat.Ramanujan.Part1Ch3Section8Example4BernoulliIntegral
+public import Lemma.Nat.Ramanujan.Part1Ch3Section8Example4BernoulliIntegral
 public import Mathlib.Tactic.NormNum
 
 /-!

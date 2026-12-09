@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.CobhamBaseDependence
-public import Theorem.Nat.CobhamBaseDependence
+public import Lemma.Nat.CobhamBaseDependence
 
 public section
 

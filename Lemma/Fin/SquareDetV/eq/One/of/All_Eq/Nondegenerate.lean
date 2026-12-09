@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.SphericalBuilding.SOActionLemma
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.SphericalBuilding.SOActionLemma
 open SOAction
 
 
@@ -19,7 +19,7 @@ private lemma main
   (hnd : B.Nondegenerate)
   (hiso : ∀ v w, B (g v) (g w) = B v w) :
 -- imply
-  ((g : V →ₗ[k] V).det) ^ 2 = 1 := by
+  (g : V →ₗ[k] V).det ^ (2 : ℕ) = 1 := by
 -- proof
   set b := Module.Free.chooseBasis k V
   set Q := LinearMap.BilinForm.toMatrix b B
@@ -28,21 +28,25 @@ private lemma main
     ext v w; simp [LinearMap.BilinForm.comp_apply, hiso]
   have hmat : Q = M.transpose * Q * M := by
     have := LinearMap.BilinForm.toMatrix_comp b b B (↑g) (↑g)
-    rw [hcomp] at this; exact this
+    rwa [hcomp] at this
   have hQdet : Q.det ≠ 0 :=
     (LinearMap.BilinForm.nondegenerate_iff_det_ne_zero b).mp hnd
-  rw [show (g : V →ₗ[k] V).det = M.det from by simp [M, LinearMap.det_toMatrix]]
+  rw [show (g : V →ₗ[k] V).det = M.det by simp [M, LinearMap.det_toMatrix]]
   have h1 : Q.det = (M.transpose * Q * M).det := congr_arg Matrix.det hmat
   rw [Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose] at h1
-  have h2 : (M.det ^ 2 - 1) * Q.det = 0 := by
-    have := sub_eq_zero.mpr h1.symm; ring_nf; ring_nf at this; exact this
-  exact sub_eq_zero.mp ((mul_eq_zero.mp h2).elim id (absurd · hQdet))
-
-
+  have h2 : (M.det ^ (2 : ℕ) - 1) * Q.det = 0 := by
+    have := sub_eq_zero.mpr h1.symm
+    ring_nf
+    ring_nf at this
+    exact this
+  obtain h | h := mul_eq_zero.mp h2
+  · exact sub_eq_zero.mp h
+  · exact absurd h hQdet
 
 /--
 [isometry_det_eq_one_or_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/SOActionLemma.lean)
 -/
+@[path]
 private lemma isometry_det_eq_one_or_neg_one
   [Field k]
   [AddCommGroup V]
@@ -61,14 +65,15 @@ private lemma isometry_det_eq_one_or_neg_one
   have h2 : ((g : V →ₗ[k] V).det - 1) * ((g : V →ₗ[k] V).det + 1) = 0 := by
     ring_nf; ring_nf at h1; exact h1
   obtain h3 | h4 := mul_eq_zero.mp h2
-  · left; exact sub_eq_zero.mp h3
-  · right; exact eq_neg_of_add_eq_zero_left h4
-
-
+  ·
+    left; exact sub_eq_zero.mp h3
+  ·
+    right; exact eq_neg_of_add_eq_zero_left h4
 
 /--
 [hyp_swap_det_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/SOActionLemma.lean)
 -/
+@[path]
 private lemma hyp_swap_det_neg_one
   [Field k] :
 -- imply
@@ -76,11 +81,10 @@ private lemma hyp_swap_det_neg_one
 -- proof
   rw [Matrix.det_fin_two]; simp [Matrix.cons_val_zero, Matrix.cons_val_one]
 
-
-
 /--
 [hyp_plane_swap_isometry_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/SphericalBuilding/SOActionLemma.lean)
 -/
+@[path]
 private lemma hyp_plane_swap_isometry_det
   [Field k]
   {e₁ e₂ : Fin 2 → k}
@@ -97,7 +101,7 @@ private lemma hyp_plane_swap_isometry_det
   (g : (Fin 2 → k) →ₗ[k] (Fin 2 → k)).det = -1 := by
 -- proof
   rw [show (g : (Fin 2 → k) →ₗ[k] (Fin 2 → k)).det =
-    (LinearMap.toMatrix b b (↑g)).det from by simp [LinearMap.det_toMatrix]]
+    (LinearMap.toMatrix b b (↑g)).det by simp [LinearMap.det_toMatrix]]
   have hge1' : (↑g : (Fin 2 → k) →ₗ[k] (Fin 2 → k)) (b 0) = a • b 1 := by
     simp [hb1, hb2, hge1, LinearEquiv.coe_coe]
   have hge2' : (↑g : (Fin 2 → k) →ₗ[k] (Fin 2 → k)) (b 1) = a⁻¹ • b 0 := by
@@ -109,6 +113,5 @@ private lemma hyp_plane_swap_isometry_det
   rw [hM, Matrix.det_fin_two]; simp; exact inv_mul_cancel₀ ha
 
 
-
 -- created on 2026-10-23
--- updated on 2026-11-13
+-- updated on 2026-12-09

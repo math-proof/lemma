@@ -3,7 +3,7 @@
 module
 
 public import Mathlib.RingTheory.Valuation.ValuationSubring
-public import Mathlib.Set.Algebra.RestrictedProduct.Basic
+public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
 
 @[expose] public section
 

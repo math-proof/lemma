@@ -8,7 +8,7 @@ open Vector Bool Nat
 /--
 attribute generated:
 - [path](?lemma=Vector.EqFlattenUnflatten)
-- [comm](?lemma=Vector.EqFlattenUnflatten)
+- [comm](?lemma=Vector.Eq_FlattenUnflatten)
 -/
 @[path, comm]
 private lemma main
@@ -78,6 +78,17 @@ private lemma main
     ·
       apply HEq.of.SEq h_v_append.symm
 
+@[path, comm, Fun, Fun.comm]
+private lemma Fun
+-- given
+  (v : Fin (m * n) → α) :
+-- imply
+  Function.flatten v.unflatten = v := by
+-- proof
+  funext i
+  unfold Function.flatten Function.unflatten
+  exact congrArg v (finProdFinEquiv.apply_symm_apply i)
+
 
 -- created on 2025-05-31
--- updated on 2026-11-20
+-- updated on 2026-12-09

@@ -3,8 +3,8 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.Bool.IffEqS.of.Eq
 public import Lemma.List.LengthSwap.eq.Length
 public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.Lt
-public import Theorem.List.GetPermute__Neg.eq.Ite.of.GtLength
-public import Theorem.List.GetPermute.eq.Ite.of.GtLength.GtLength
+public import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
+public import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 public import Lemma.List.GetElem.eq.None.of.LeLength
 open Bool List Nat

@@ -5,12 +5,12 @@ open Vector
 /--
 attribute generated:
 - [path](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [mp](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [mpr](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [mp.comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [mpr.comm](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
-- [comm.is](?lemma=Vector.EqUnflatten.is.Eq_Flatten)
+- [comm](?lemma=Vector.Eq_Flatten.is.EqUnflatten)
+- [mp](?lemma=Vector.Eq_Flatten.of.EqUnflatten)
+- [mpr](?lemma=Vector.EqUnflatten.of.Eq_Flatten)
+- [mp.comm](?lemma=Vector.EqFlatten.of.Eq_Unflatten)
+- [mpr.comm](?lemma=Vector.Eq_Unflatten.of.EqFlatten)
+- [comm.is](?lemma=Vector.Eq_Unflatten.is.EqFlatten)
 -/
 @[path, comm, mp, mpr, mp.comm, mpr.comm, comm.is]
 private lemma main
@@ -36,7 +36,7 @@ private lemma Fun
   (v : Fin (m * n) → α)
   (u : Fin m → Fin n → α) :
 -- imply
-  Function.unflatten v = u ↔ v = Function.flatten u := by
+  v.unflatten = u ↔ v = u.flatten := by
 -- proof
   constructor <;> intro h
   ·
@@ -44,9 +44,9 @@ private lemma Fun
     rw [Function.flatten]
     have h' := congrFun (congrFun h (finProdFinEquiv.symm i).1) (finProdFinEquiv.symm i).2
     rw [Function.unflatten] at h'
-    rw [show finProdFinEquiv ((finProdFinEquiv.symm i).1, (finProdFinEquiv.symm i).2) = i from
-      Equiv.apply_symm_apply _ _] at h'
-    exact h'
+    have h_inv : finProdFinEquiv ((finProdFinEquiv.symm i).1, (finProdFinEquiv.symm i).2) = i :=
+      Equiv.apply_symm_apply _ _
+    rwa [h_inv] at h'
   ·
     rw [h]
     funext i j
@@ -56,4 +56,4 @@ private lemma Fun
 
 
 -- created on 2025-11-14
--- updated on 2026-11-30
+-- updated on 2026-12-09

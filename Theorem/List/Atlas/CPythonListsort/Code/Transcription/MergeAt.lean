@@ -13,7 +13,7 @@ public import Def.CPythonListsort.Code.Transcription.MergeAt.Part3
 public import Def.CPythonListsort.Code.Transcription.MergeAt.Part4
 public import Def.CPythonListsort.Code.Transcription.MergeLo.Part5
 public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeLo
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeHi
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.MergeHi
 
 public section
 

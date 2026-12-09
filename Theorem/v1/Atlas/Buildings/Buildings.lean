@@ -142,9 +142,9 @@ public import Theorem.Fin.PermCoxeterMulEquiv_AdjTransposition.eq.Simple_A
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced
 public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
 public import Lemma.List.EqWordSSigma.of.WordProd
-public import Theorem.Fin.Any_And_Eq_0AndEq_1.of.Eq_0.Ne_0.IsSymm.Nondegenerate
+public import Lemma.Fin.Any_And_Eq_0AndEq_1.of.Eq_0.Ne_0.IsSymm.Nondegenerate
 public import Lemma.Fin.IsFormPreserving1
-public import Theorem.Fin.Eq1AndEq0AndEq1.of.Eq0.Ne0.IsSymm.Nondegenerate
+public import Lemma.Fin.Eq1AndEq0AndEq1.of.Eq0.Ne0.IsSymm.Nondegenerate
 public import Lemma.Submodule.OfEq.eq.M.of.Eq
 public import Lemma.Submodule.Any_EqMapToLinearMap.of.FinrankK
 public import Lemma.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
@@ -180,7 +180,7 @@ public import Theorem.Set.IsClosedCarrier
 public import Theorem.Set.In_PositiveHalfSpaceOrIn_NegativeHalfSpace.of.In_Hyperplanes.In_Complement
 public import Theorem.Set.Any_Any_IsWallSetAndSeparatesChambers.of.IsLocallyFinite.NeSetSet
 public import Lemma.Submodule.Any_LtAndLtAndEqFinrankK_AddFinrankK1.of.LeAddFinrankK2_FinrankK.Lt
-public import Theorem.Fin.EqLinesFrameOfBasis
+public import Lemma.Fin.EqLinesFrameOfBasis
 public import Lemma.Fin.All_Eq_Val.of.Eq.Eq_0.StrictMono
 public import Lemma.Fin.LeCard
 public import Theorem.Nat.TypeA_CoxeterMatrixA
@@ -196,7 +196,7 @@ public import Theorem.Fin.SquareDetV'.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.GapVector.in.Spaces.of.LtVal_Val.IsStrictFlag
 public import Lemma.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
 public import Theorem.Fin.SpacesVal.lt.SpacesAddVal1.of.IsStrictFlag
-public import Theorem.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
+public import Lemma.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.SchreierCell_0.eq.SpacesSubVal1.of.GtVal_0
 public import Lemma.Fin.Any_Lt.of.Ne_1
 public import Theorem.Nat.TopologicalGroupProp
@@ -252,7 +252,7 @@ public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
 public import Lemma.Fin.All_Eq_0.of.IsHyperbolic.IsAnisotropic
-public import Theorem.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
+public import Lemma.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
 public import Lemma.Fin.Eq_Neg.of.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS
 public import Theorem.Matrix.Det.eq.OneOrDet.eq.Neg1.of.EqMulMulTranspose.NeDet_0

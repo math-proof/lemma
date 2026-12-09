@@ -49,10 +49,10 @@
       </div>
     </div>
 
-    <div class="groups">
+    <div class="groups" tabindex="0" @keydown="onGroupsKeydown">
       <!-- STAGED CHANGES -->
       <div v-if="status.staged.length" class="group">
-        <div class="group-title" @click="toggleStagedOpen">
+        <div class="group-title" :class="{ active: isScmFocus('group', 'staged', true) }" @click="onScmGroupClick(true)">
           <span class="caret" :class="{ collapsed: !stagedOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
           <span class="gt-label">Staged Changes</span>
           <div class="group-actions" @click.stop>
@@ -65,7 +65,7 @@
             <div
               v-for="f in status.staged" :key="'s:' + f.path"
               class="file-item" :class="{ active: isSelected(f.path, true) }"
-              @click="selectFile(f, true)"
+              @click="onScmFileClick(f, true)"
               @contextmenu.prevent.stop="openContextMenu($event, f, false, true)"
             >
               <span class="file-name" :class="{ deleted: f.x === 'D' }">
@@ -84,15 +84,16 @@
           <template v-else>
             <template v-for="row in stagedTreeRows" :key="'st:' + (row.kind === 'folder' ? row.path : row.file.path)">
               <div v-if="row.kind === 'folder'" class="tree-folder"
+                   :class="{ active: isScmFocus('folder', row.path, true) }"
                    :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
-                   @click="toggleFolder(row.path)"
+                   @click="onScmFolderClick(row.path, true)"
                    @contextmenu.prevent.stop="openContextMenu($event, { path: row.path, directory: true }, true, true)">
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
               </div>
               <div v-else class="file-item" :class="{ active: isSelected(row.file.path, true) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                   @click="selectFile(row.file, true)"
+                   @click="onScmFileClick(row.file, true)"
                    @contextmenu.prevent.stop="openContextMenu($event, row.file, false, true)">
                 <span class="file-name" :class="{ deleted: row.file.x === 'D' }">
                   <span class="basename">{{ baseName(row.file.path) }}</span>
@@ -112,7 +113,7 @@
 
       <!-- CHANGES (hidden entirely when the working tree is clean) -->
       <div v-if="status.changes.length" class="group">
-        <div class="group-title" @click="toggleChangesOpen">
+        <div class="group-title" :class="{ active: isScmFocus('group', 'changes', false) }" @click="onScmGroupClick(false)">
           <span class="caret" :class="{ collapsed: !changesOpen }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
           <span class="gt-label">Changes</span>
           <div class="group-actions" @click.stop>
@@ -127,7 +128,7 @@
             <div
               v-for="f in status.changes" :key="'c:' + f.path"
               class="file-item change-file" :data-path="f.path" :class="{ active: isSelected(f.path, false) }"
-              @click="selectFile(f, false)"
+              @click="onScmFileClick(f, false)"
               @contextmenu.prevent.stop="openContextMenu($event, f, false, false)"
             >
               <span class="file-name" :class="{ deleted: f.y === 'D' }">
@@ -147,9 +148,10 @@
           <template v-else>
             <template v-for="row in changesTreeRows" :key="'ch:' + (row.kind === 'folder' ? row.path : row.file.path)">
               <div v-if="row.kind === 'folder'" class="tree-folder"
+                   :class="{ active: isScmFocus('folder', row.path, false) }"
                    :style="{ paddingLeft: (row.depth * 12 + 8) + 'px' }"
                    :title="folderTitle(row.path)"
-                   @click="toggleFolder(row.path)"
+                   @click="onScmFolderClick(row.path, false)"
                    @contextmenu.prevent.stop="openContextMenu($event, { path: row.path, directory: true }, true, false)">
                 <span class="caret" :class="{ collapsed: !row.open }"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></span>
                 <span class="folder-name">{{ row.name }}</span>
@@ -162,7 +164,7 @@
               </div>
               <div v-else class="file-item change-file" :data-path="row.file.path" :class="{ active: isSelected(row.file.path, false) }"
                    :style="{ paddingLeft: (row.depth * 12 + 22) + 'px' }"
-                   @click="selectFile(row.file, false)"
+                   @click="onScmFileClick(row.file, false)"
                    @contextmenu.prevent.stop="openContextMenu($event, row.file, false, false)">
                 <span class="file-name" :class="{ deleted: row.file.y === 'D' }">
                   <span class="basename">{{ baseName(row.file.path) }}</span>
@@ -240,6 +242,8 @@ const self = new Vue({
       // settings keys by vscode.vue.
       stagedOpen: true,
       changesOpen: true,
+      // Row the arrow keys move. Separate from the open editor so a folder can be focused.
+      scmFocus: null,
     };
   },
 
@@ -316,6 +320,26 @@ const self = new Vue({
     },
     changesTreeRows() {
       return this.viewAsTree ? this.flattenTree(this.compactTree(this.buildTree(this.status.changes)), 0) : [];
+    },
+    /* Visible Staged Changes rows, then Changes rows. Same order as the list. */
+    scmRows() {
+      const rows = [];
+      const pushGroup = (files, treeRows, staged, open) => {
+        if (!files.length) return;
+        rows.push({ kind: 'group', path: staged ? 'staged' : 'changes', staged });
+        if (!open) return;
+        if (this.viewAsTree) {
+          for (const row of treeRows) {
+            if (row.kind === 'folder') rows.push({ kind: 'folder', path: row.path, staged });
+            else rows.push({ kind: 'file', file: row.file, path: row.file.path, staged });
+          }
+        } else {
+          for (const file of files) rows.push({ kind: 'file', file, path: file.path, staged });
+        }
+      };
+      pushGroup(this.status.staged, this.stagedTreeRows, true, this.stagedOpen);
+      pushGroup(this.status.changes, this.changesTreeRows, false, this.changesOpen);
+      return rows;
     },
   },
 
@@ -427,7 +451,7 @@ const self = new Vue({
       return this.selected?.path === path && this.selected?.staged === staged;
     },
     revealSelected() {
-      if (!this.selected || this.selected.staged) return;
+      if (!this.selected) return;
       // A newly selected file may be under folders that were collapsed earlier.
       if (this.viewAsTree) {
         const parts = String(this.selected.path).split('/');
@@ -440,7 +464,7 @@ const self = new Vue({
         this.treeOpen = next;
       }
       this.$nextTick(() => {
-        const row = this.$el?.querySelector('.change-file.active');
+        const row = this.$el?.querySelector('.file-item.active, .tree-folder.active, .group-title.active');
         const scroller = this.$el?.querySelector('.groups');
         if (!row || !scroller) return;
         const rowRect = row.getBoundingClientRect();
@@ -525,6 +549,135 @@ const self = new Vue({
     toggleStagedOpen() { this.stagedOpen = !this.stagedOpen; },
     toggleChangesOpen() { this.changesOpen = !this.changesOpen; },
     onCommitInput(e) { this.commitMessage = e.target.value; },
+    focusGroups() {
+      this.$nextTick(() => this.$el?.querySelector('.groups')?.focus({ preventScroll: true }));
+    },
+    onScmGroupClick(staged) {
+      this.scmFocus = { kind: 'group', path: staged ? 'staged' : 'changes', staged: !!staged };
+      if (staged) this.stagedOpen = !this.stagedOpen;
+      else this.changesOpen = !this.changesOpen;
+      this.focusGroups();
+    },
+    onScmFileClick(file, staged) {
+      this.scmFocus = { kind: 'file', path: file.path, staged: !!staged };
+      this.selectFile(file, staged);
+      this.focusGroups();
+    },
+    onScmFolderClick(path, staged) {
+      this.scmFocus = { kind: 'folder', path, staged: !!staged };
+      this.toggleFolder(path);
+      this.focusGroups();
+    },
+    isScmFocus(kind, path, staged) {
+      const focus = this.scmFocus;
+      return !!focus && focus.kind === kind && focus.path === path && focus.staged === !!staged;
+    },
+    scmRowIndex(rows) {
+      const focus = this.scmFocus;
+      if (focus) {
+        const i = rows.findIndex((row) => row.kind === focus.kind && row.path === focus.path && row.staged === focus.staged);
+        if (i >= 0) return i;
+      }
+      if (this.selected) {
+        return rows.findIndex((row) => row.kind === 'file' && row.path === this.selected.path && row.staged === !!this.selected.staged);
+      }
+      return -1;
+    },
+    applyScmRow(row) {
+      if (!row) return;
+      this.scmFocus = { kind: row.kind, path: row.path, staged: row.staged };
+      if (row.kind === 'file') this.selectFile(row.file, row.staged);
+      this.focusGroups();
+      this.$nextTick(() => this.revealSelected());
+    },
+    /* Up/Down over visible rows, including from Staged Changes into Changes. */
+    moveScmFocus(delta) {
+      const rows = this.scmRows;
+      if (!rows.length) return;
+      const i = this.scmRowIndex(rows);
+      const next = i < 0
+        ? (delta < 0 ? rows.length - 1 : 0)
+        : Math.min(rows.length - 1, Math.max(0, i + delta));
+      const row = rows[next];
+      if (!row) return;
+      if (this.scmFocus && row.kind === this.scmFocus.kind && row.path === this.scmFocus.path && row.staged === this.scmFocus.staged) return;
+      this.applyScmRow(row);
+    },
+    /* Right: collapsed group or folder expands; an open one selects its first child. */
+    moveScmRight() {
+      const rows = this.scmRows;
+      const i = this.scmRowIndex(rows);
+      if (i < 0) return;
+      const row = rows[i];
+      if (row.kind === 'group') {
+        const open = row.staged ? this.stagedOpen : this.changesOpen;
+        if (!open) {
+          if (row.staged) this.stagedOpen = true;
+          else this.changesOpen = true;
+          return;
+        }
+        const child = rows[i + 1];
+        if (child && child.staged === row.staged && child.kind !== 'group') this.applyScmRow(child);
+        return;
+      }
+      if (row.kind !== 'folder') return;
+      if (!this.isFolderOpen(row.path)) {
+        this.treeOpen = { ...this.treeOpen, [row.path]: true };
+        this.$nextTick(() => this.revealSelected());
+        return;
+      }
+      const child = rows[i + 1];
+      if (!child || !child.path.startsWith(row.path + '/')) return;
+      this.applyScmRow(child);
+    },
+    /* Left walks one level at a time, up to the Staged Changes or Changes header,
+       then collapses that header. */
+    moveScmLeft() {
+      const rows = this.scmRows;
+      const i = this.scmRowIndex(rows);
+      if (i < 0) return;
+      const row = rows[i];
+      if (row.kind === 'group') {
+        if (row.staged ? this.stagedOpen : this.changesOpen) {
+          if (row.staged) this.stagedOpen = false;
+          else this.changesOpen = false;
+        }
+        return;
+      }
+      if (row.kind === 'folder' && this.isFolderOpen(row.path)) {
+        this.toggleFolder(row.path);
+        return;
+      }
+      let parentPath = row.path;
+      while (true) {
+        const slash = parentPath.lastIndexOf('/');
+        if (slash <= 0) break;
+        parentPath = parentPath.slice(0, slash);
+        const parent = rows.find((item) => item.kind === 'folder' && item.staged === row.staged && item.path === parentPath);
+        if (parent) {
+          this.applyScmRow(parent);
+          return;
+        }
+      }
+      this.applyScmRow({ kind: 'group', path: row.staged ? 'staged' : 'changes', staged: row.staged });
+    },
+    onGroupsKeydown(e) {
+      if (e.target && e.target.matches && e.target.matches('input, textarea, [contenteditable="true"]')) return;
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        this.moveScmFocus(e.key === 'ArrowUp' ? -1 : 1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        this.moveScmRight();
+        return;
+      }
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        this.moveScmLeft();
+      }
+    },
     /* Open the clicked entry in the editor area. The editor state (selection,
        preview tab, loaded diff) lives in the parent, so this drives it through
        `$parent`; vscode.vue's selectFile simply delegates here. */
@@ -716,7 +869,8 @@ const {
   openContextMenu, contextOpenChanges, contextOpenFile, contextStage, contextUnstage,
   contextDiscard, contextIgnore,
   toggleViewAsTree, toggleStagedOpen, toggleChangesOpen,
-  onCommitInput, selectFile, openFileForEdit, stageFile, stageFolder, unstageFile,
+  onCommitInput, selectFile, onScmGroupClick, onScmFileClick, onScmFolderClick, isScmFocus, onGroupsKeydown,
+  openFileForEdit, stageFile, stageFolder, unstageFile,
   stageAll, unstageAll, discardFile, discardFolder, discardAll, generateMessage,
   syncChanges, refresh, doCommit,
 } = self.globals;
@@ -906,7 +1060,9 @@ const {
 }
 
 /* groups */
-.groups { flex: 1; min-height: 0; overflow-y: auto; }
+.groups { flex: 1; min-height: 0; overflow-y: auto; outline: none; }
+.tree-folder.active { background: var(--selected); }
+.group-title.active { background: var(--selected); }
 .group { border-bottom: 1px solid #1e1e1e; }
 .group-title {
   display: flex;

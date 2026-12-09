@@ -2,6 +2,8 @@ module
 
 public import Mathlib.Data.Vector.MapLemmas
 public import Lemma.List.LengthRange.eq.Length
+public import Lemma.Nat.EqAddMulDiv
+public import Instance.Data.Fin.Append
 public import Def.Data.List.List.Basic
 public import Def.FunctionFin.List
 public import Def.Function.FunFinS.Nat
@@ -120,3 +122,9 @@ def Function.flatten {m n : ℕ} {α : Type*} (v : Fin m → Fin n → α) : Fin
 /-- The function view of `List.Vector.repeat`: tile `v` `m` times, giving `Fin (m * n) → α`. -/
 def Function.repeat {n : ℕ} {α : Type*} (v : Fin n → α) (m : ℕ) : Fin (m * n) → α :=
   Function.flatten (Function.replicate m v)
+
+/-- The function view of `List.Vector.resize`: tile `v` up to `n' / n` copies and pad the
+rest with `0`. -/
+def Function.resize [Zero α] {n : ℕ} (v : Fin n → α) (n' : ℕ) : Fin n' → α :=
+  cast (congrArg (fun k => Fin k → α) (EqAddMulDiv n' n))
+    (v.repeat (n' / n) ++ Function.replicate (n' % n) (0 : α))

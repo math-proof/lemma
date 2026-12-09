@@ -20,7 +20,7 @@ private lemma main
   (h₁ : i < n)
   (h₂ : a.val = (b ++ c).val) :
 -- imply
-  (a)[m + i] = (c)[i] := by
+  a[m + i] = c[i] := by
 -- proof
   rw [ValAppend.eq.AppendValS] at h₂
   simp only [GetElem.getElem]
@@ -38,7 +38,7 @@ private lemma Fun
   (h₁ : i < n)
   (h₂ : List.ofFn a = List.ofFn (b ++ c)) :
 -- imply
-  (a)[m + i] = (c)[i] := by
+  a[m + i] = c[i] := by
 -- proof
   rw [GetElem.fin_apply a (m + i) h₀, GetElem.fin_apply c i h₁]
   have h₂' : List.ofFn a = List.ofFn b ++ List.ofFn c := by
@@ -59,4 +59,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-11-30
+-- updated on 2026-12-09

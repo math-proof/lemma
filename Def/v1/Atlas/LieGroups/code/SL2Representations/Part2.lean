@@ -141,7 +141,7 @@ noncomputable def sl2_adjoint_gkmod
   equivariance := hAd_lie
 
 open Classical in
-noncomputable def sl2_gk_ktype_boundedness
+@[expose] noncomputable def sl2_gk_ktype_boundedness
     (𝔤 : Type*) [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     (K : Type*) [Group K]
     (𝔨 : LieSubalgebra ℂ 𝔤)
@@ -165,36 +165,36 @@ noncomputable def sl2_gk_ktype_boundedness
       KTypeBoundedness.unboundedBoth
 
 
-noncomputable def sl2_finiteDim_ρH (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
+@[expose] noncomputable def sl2_finiteDim_ρH (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
   toFun v i := ((n : ℂ) - 2 * (i : ℂ)) * v i
   map_add' u w := by ext i; simp [mul_add]
   map_smul' c v := by ext i; simp [RingHom.id_apply]; ring
 
-noncomputable def sl2_finiteDim_ρE (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
+@[expose] noncomputable def sl2_finiteDim_ρE (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
   toFun v i := if h : (i : ℕ) + 1 ≤ n then ((n : ℂ) - (i : ℂ)) * v ⟨i + 1, by omega⟩ else 0
   map_add' u w := by ext i; simp only [Pi.add_apply]; split_ifs <;> ring
   map_smul' c v := by
     ext i; simp only [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; split_ifs <;> ring
 
-noncomputable def sl2_finiteDim_ρF (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
+@[expose] noncomputable def sl2_finiteDim_ρF (n : ℕ) : (Fin (n + 1) → ℂ) →ₗ[ℂ] (Fin (n + 1) → ℂ) where
   toFun v i := if h : 0 < (i : ℕ) then ((i : ℂ)) * v ⟨i - 1, by omega⟩ else 0
   map_add' u w := by ext i; simp only [Pi.add_apply]; split_ifs <;> ring
   map_smul' c v := by
     ext i; simp only [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; split_ifs <;> ring
 
-noncomputable def principalSeries_ρH (ν : ℂ) (ε : ZMod 2) :
+@[expose] noncomputable def principalSeries_ρH (ν : ℂ) (ε : ZMod 2) :
     (ℤ → ℂ) →ₗ[ℂ] (ℤ → ℂ) where
   toFun f m := (m : ℂ) * f m
   map_add' u w := by ext m; simp [mul_add]
   map_smul' c v := by ext m; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def principalSeries_ρE (ν : ℂ) (ε : ZMod 2) :
+@[expose] noncomputable def principalSeries_ρE (ν : ℂ) (ε : ZMod 2) :
     (ℤ → ℂ) →ₗ[ℂ] (ℤ → ℂ) where
   toFun f m := (1/2 : ℂ) * (ν + (m : ℂ) - 1) * f (m - 2)
   map_add' u w := by ext m; simp [Pi.add_apply]; ring
   map_smul' c v := by ext m; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def principalSeries_ρF (ν : ℂ) (ε : ZMod 2) :
+@[expose] noncomputable def principalSeries_ρF (ν : ℂ) (ε : ZMod 2) :
     (ℤ → ℂ) →ₗ[ℂ] (ℤ → ℂ) where
   toFun f m := (1/2 : ℂ) * (ν - (m : ℂ) - 1) * f (m + 2)
   map_add' u w := by ext m; simp [Pi.add_apply]; ring
@@ -272,12 +272,12 @@ noncomputable def sl2_gk_discreteSeriesPlus_minKType
     ℕ :=
   (sl2_gk_discreteSeriesPlus_minKType_exists 𝔤 K 𝔨 Ad V M hirr hadm M_sl2 hbdd).val
 
-noncomputable def discreteSeriesPlus_ρH (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesPlus_ρH (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := ((n : ℂ) + 2 * (k : ℂ)) * f k
   map_add' u w := by ext k; simp [mul_add]
   map_smul' c v := by ext k; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def discreteSeriesPlus_ρE (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesPlus_ρE (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := match k with
     | 0 => 0
     | Nat.succ j => -((n : ℂ) + (j : ℂ)) * f j
@@ -290,7 +290,7 @@ noncomputable def discreteSeriesPlus_ρE (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (
     | 0 => simp
     | Nat.succ j => simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def discreteSeriesPlus_ρF (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesPlus_ρF (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := ((k : ℂ) + 1) * f (k + 1)
   map_add' u w := by ext k; simp [Pi.add_apply]; ring
   map_smul' c v := by ext k; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
@@ -350,17 +350,17 @@ def sl2_gk_discreteSeriesMinus_label
   else
     SL2IrredGKModule.limitDiscreteMinus
 
-noncomputable def discreteSeriesMinus_ρH (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesMinus_ρH (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := -((n : ℂ) + 2 * (k : ℂ)) * f k
   map_add' u w := by ext k; simp [mul_add]
   map_smul' c v := by ext k; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def discreteSeriesMinus_ρE (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesMinus_ρE (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := ((k : ℂ) + 1) * f (k + 1)
   map_add' u w := by ext k; simp [Pi.add_apply]; ring
   map_smul' c v := by ext k; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def discreteSeriesMinus_ρF (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
+@[expose] noncomputable def discreteSeriesMinus_ρF (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] (ℕ → ℂ) where
   toFun f k := match k with
     | 0 => 0
     | Nat.succ j => -((n : ℂ) + (j : ℂ)) * f j
@@ -373,16 +373,16 @@ noncomputable def discreteSeriesMinus_ρF (n : ℕ) : (ℕ → ℂ) →ₗ[ℂ] 
     | 0 => simp
     | Nat.succ j => simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-noncomputable def principalSeries_neg_map (c : ℤ → ℂ) :
+@[expose] noncomputable def principalSeries_neg_map (c : ℤ → ℂ) :
     (ℤ → ℂ) →ₗ[ℂ] (ℤ → ℂ) where
   toFun f m := c m * f m
   map_add' u w := by ext m; simp [mul_add]
   map_smul' a v := by ext m; simp [RingHom.id_apply, Pi.smul_apply, smul_eq_mul]; ring
 
-def PrincipalSeries_neg_recurrence (c : ℤ → ℂ) (ν : ℂ) : Prop :=
+@[expose] def PrincipalSeries_neg_recurrence (c : ℤ → ℂ) (ν : ℂ) : Prop :=
   ∀ m : ℤ, c m * (ν + (m : ℂ) - 1) = c (m - 2) * ((m : ℂ) - 1 - ν)
 
-noncomputable def casimirEnd
+@[expose] noncomputable def casimirEnd
     {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     {V : Type*} [AddCommGroup V] [Module ℂ V] [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]
     (H E F : 𝔤) : Module.End ℂ V :=
@@ -391,13 +391,13 @@ noncomputable def casimirEnd
   let ρF := LieModule.toEnd ℂ 𝔤 V F
   ρH * ρH + 2 • (ρE * ρF) + 2 • (ρF * ρE)
 
-def casimirEigenvalues
+@[expose] def casimirEigenvalues
     {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     {V : Type*} [AddCommGroup V] [Module ℂ V] [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]
     (H E F : 𝔤) : Set ℂ :=
   {c : ℂ | Module.End.eigenspace (casimirEnd H E F : Module.End ℂ V) c ≠ ⊥}
 
-def kTypesWrtH
+@[expose] def kTypesWrtH
     {𝔤 : Type*} [LieRing 𝔤] [LieAlgebra ℂ 𝔤]
     {V : Type*} [AddCommGroup V] [Module ℂ V]
     [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]

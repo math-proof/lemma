@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Theorem.Data.Set.Sets
 public import Initialize.Tactic.Attr.Basic
 public section

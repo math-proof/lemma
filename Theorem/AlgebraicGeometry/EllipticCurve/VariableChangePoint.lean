@@ -38,12 +38,12 @@ theorem mapAffineCoordinates_mul (C C' : VariableChange F) (xy : F × F) :
 theorem mapAffineCoordinates_inv_apply (C : VariableChange F) (xy : F × F) :
     mapAffineCoordinates C⁻¹ (mapAffineCoordinates C xy) = xy := by
   rw [← mapAffineCoordinates_mul]
-  simp
+  ext <;> simp [mapAffineCoordinates, VariableChange.one_def] <;> ring
 
 @[simp]
 theorem mapAffineCoordinates_apply_inv (C : VariableChange F) (xy : F × F) :
     mapAffineCoordinates C (mapAffineCoordinates C⁻¹ xy) = xy := by
   rw [← mapAffineCoordinates_mul]
-  simp
+  ext <;> simp [mapAffineCoordinates, VariableChange.one_def] <;> ring
 
 end WeierstrassCurve.VariableChange

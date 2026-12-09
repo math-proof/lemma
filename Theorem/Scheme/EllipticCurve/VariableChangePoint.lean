@@ -6,16 +6,16 @@ public import Def.AlgebraicGeometry.EllipticCurve.VariableChangePoint.Part3
 
 public section
 
+open WeierstrassCurve
 open WeierstrassCurve.VariableChange
 
 
-namespace WeierstrassCurve.VariableChange
 
 /--
-[natCard_point_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem natCard_point_eq
+private theorem main
   {F : Type u} [Field F] [Finite F]
   {C : VariableChange F}
   {W : WeierstrassCurve F} [W.IsElliptic] :
@@ -24,13 +24,12 @@ public theorem natCard_point_eq
 -- proof
   Nat.card_congr (pointEquiv C W)
 
-end WeierstrassCurve.VariableChange
 
 /--
 [mapAffineCoordinates_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem mapAffineCoordinates_one
+private theorem mapAffineCoordinates_one
   {F : Type u} [Field F]
   {xy : F × F} :
 -- imply
@@ -43,7 +42,7 @@ public theorem mapAffineCoordinates_one
 [mapAffineCoordinates_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem mapAffineCoordinates_mul_eq
+private theorem mapAffineCoordinates_mul_eq
   {F : Type u} [Field F]
   {C C' : VariableChange F}
   {xy : F × F} :
@@ -57,7 +56,7 @@ public theorem mapAffineCoordinates_mul_eq
 [mapAffineCoordinates_inv_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem mapAffineCoordinates_inv_apply_eq
+private theorem mapAffineCoordinates_inv_apply_eq
   {F : Type u} [Field F]
   {C : VariableChange F}
   {xy : F × F} :
@@ -70,7 +69,7 @@ public theorem mapAffineCoordinates_inv_apply_eq
 [mapAffineCoordinates_apply_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem mapAffineCoordinates_apply_inv_eq
+private theorem mapAffineCoordinates_apply_inv_eq
   {F : Type u} [Field F]
   {C : VariableChange F}
   {xy : F × F} :
@@ -83,7 +82,7 @@ public theorem mapAffineCoordinates_apply_inv_eq
 [equation_mapAffineCoordinates_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/AlgebraicGeometry/EllipticCurve/VariableChangePoint.lean)
 -/
 @[path]
-public theorem equation_mapAffineCoordinates_iff_eq
+private theorem equation_mapAffineCoordinates_iff_eq
   {F : Type u} [Field F]
   {C : VariableChange F}
   {W : WeierstrassCurve F}
@@ -98,3 +97,5 @@ public theorem equation_mapAffineCoordinates_iff_eq
 
 -- created on 2026-10-20
 -- updated on 2026-10-26
+
+public alias WeierstrassCurve.VariableChange.natCard_point_eq := main

@@ -35,9 +35,19 @@ theorem pick_affineBasis_basisOf_zero (u v : Fin 2 → ℤ) (h : pickDet u v ≠
     ((pickAffineBasis u v h).basisOf 0).reindex
         (finSuccAboveEquiv (0 : Fin 3)).symm = pickBasis u v h := by
   ext i x
-  fin_cases i <;>
-    simp [Module.Basis.reindex_apply, pickTrianglePoints, finSuccAboveEquiv_apply,
-      pick_basis_apply, pickVecs, pickCast]
+  fin_cases i
+  · simp only [Module.Basis.reindex_apply]
+    change ((pickAffineBasis u v h).basisOf 0) (finSuccAboveEquiv 0 0) x =
+      pickBasis u v h 0 x
+    rw [AffineBasis.basisOf_apply]
+    change pickBasis u v h 0 x - 0 = pickBasis u v h 0 x
+    simp
+  · simp only [Module.Basis.reindex_apply]
+    change ((pickAffineBasis u v h).basisOf 0) (finSuccAboveEquiv 0 1) x =
+      pickBasis u v h 1 x
+    rw [AffineBasis.basisOf_apply]
+    change pickBasis u v h 1 x - 0 = pickBasis u v h 1 x
+    simp
 
 theorem pick_affineBasis_coord_succ (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0)
     (i : Fin 2) (x : Fin 2 → ℝ) :
@@ -48,7 +58,7 @@ theorem pick_affineBasis_coord_succ (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0
   calc
     (pickAffineBasis u v h).coord (e i) x =
         ((pickAffineBasis u v h).basisOf 0).repr x (e i) :=
-      pick_coord_eq_basisOf_repr _ (by simp [pickTrianglePoints]) (e i) x
+      pick_coord_eq_basisOf_repr _ (by rfl) (e i) x
     _ = (((pickAffineBasis u v h).basisOf 0).reindex e.symm).repr x i := by
       simp [Module.Basis.repr_reindex]
     _ = (pickBasis u v h).repr x i := by rw [pick_affineBasis_basisOf_zero]

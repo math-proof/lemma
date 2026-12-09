@@ -21,7 +21,7 @@ public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeMemory
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.MergeTracePrimitives
 public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopSafety
-public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeHi
+public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.MergeHi
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
 /-!
 # `merge_hi` traced execution and safety

@@ -31,7 +31,7 @@ public theorem lemma_16_32
   | succ m ih =>
     let x' : Fin (m + 1) → F := fun i => x (Fin.castSucc i)
     have hx' : ∀ i, x' i ≠ 0 := fun i => hx (Fin.castSucc i)
-    obtain ⟨l, hl_ne, hl_mem, ⟨j, hj_inv⟩⟩ := ih x' hx'
+    obtain ⟨l, hl_ne, hl_mem, ⟨j, hj_inv⟩⟩ := ih (x := x') hx'
     by_cases hlast : l * x (Fin.last (m + 1)) ∈ (R : Set F)
     ·
       refine ⟨l, hl_ne, ?_, ⟨Fin.castSucc j, hj_inv⟩⟩

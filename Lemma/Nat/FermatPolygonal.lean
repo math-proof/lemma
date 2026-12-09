@@ -1,18 +1,21 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.FermatPolygonal
+module
+
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.FermatPolygonal
+
+@[expose] public section
+
 open scoped BigOperators
 open Nat
 open MetaMathlibExt
 
 
-namespace Nat
 
 /--
-[fermatPoly_even_sq_mod_eight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
 -/
 @[path]
-private lemma fermatPoly_even_sq_mod_eight {n : ℕ} (hn : Even n) :
+private lemma main {n : ℕ} (hn : Even n) :
   n ^ 2 % 8 = 0 ∨ n ^ 2 % 8 = 4 := by
   obtain ⟨k, rfl⟩ := hn
   rcases Nat.even_or_odd k with ⟨j, rfl⟩ | ⟨j, rfl⟩
@@ -26,9 +29,7 @@ private lemma fermatPoly_even_sq_mod_eight {n : ℕ} (hn : Even n) :
     rw [h]
     omega
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_odd_sq_mod_eight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -45,9 +46,7 @@ private lemma fermatPoly_odd_sq_mod_eight {n : ℕ} (hn : Odd n) : n ^ 2 % 8 = 1
     rw [hsq]
     omega
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_sq_mod_eight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -56,14 +55,12 @@ namespace Nat
 private lemma fermatPoly_sq_mod_eight (n : ℕ) :
   n ^ 2 % 8 = 0 ∨ n ^ 2 % 8 = 1 ∨ n ^ 2 % 8 = 4 := by
   rcases Nat.even_or_odd n with hn | hn
-  · rcases fermatPoly_even_sq_mod_eight hn with h | h
+  · rcases main hn with h | h
     · exact Or.inl h
     · exact Or.inr (Or.inr h)
   · exact Or.inr (Or.inl (fermatPoly_odd_sq_mod_eight hn))
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_odd_iff_sq_mod_eight_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -75,12 +72,10 @@ private lemma fermatPoly_odd_iff_sq_mod_eight_eq_one (n : ℕ) :
   · exact fermatPoly_odd_sq_mod_eight
   · intro hn
     rcases Nat.even_or_odd n with he | ho
-    · rcases fermatPoly_even_sq_mod_eight he with h | h <;> omega
+    · rcases main he with h | h <;> omega
     · exact ho
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_not_exceptional_of_mod_eight_eq_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -105,9 +100,7 @@ private lemma fermatPoly_not_exceptional_of_mod_eight_eq_three
             simpa only [Nat.succ_eq_add_one] using hzero
           omega
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_twice_triangular](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -124,9 +117,7 @@ private lemma fermatPoly_twice_triangular (n : ℕ) :
     rw [h]
     simp
 
-end Nat
 
-namespace Nat
 
 /--
 [exists_eq_add_add_triangular](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -164,9 +155,7 @@ private lemma exists_eq_add_add_triangular
   have hc := fermatPoly_twice_triangular c
   nlinarith
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_order_three_squares](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -187,9 +176,7 @@ private lemma fermatPoly_order_three_squares {n x y z : ℕ}
       · exact ⟨x, z, y, hyz, hzx, by rw [← h]; ring⟩
       · exact ⟨x, y, z, hzy, hyx, h⟩
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_sum_three_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -199,9 +186,7 @@ private lemma fermatPoly_sum_three_sq_le (x y z : ℕ) :
   (x + y + z) ^ 2 ≤ 3 * (x ^ 2 + y ^ 2 + z ^ 2) := by
   nlinarith [two_mul_le_add_sq x y, two_mul_le_add_sq x z, two_mul_le_add_sq y z]
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_two_dvd_int_add_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -215,9 +200,7 @@ private lemma fermatPoly_two_dvd_int_add_of_odd {x y : ℕ} (hx : Odd x) (hy : O
   norm_num [hp, hq]
   ring
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_two_dvd_int_sub_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -231,9 +214,7 @@ private lemma fermatPoly_two_dvd_int_sub_of_odd {x y : ℕ} (hx : Odd x) (hy : O
   norm_num [hp, hq]
   ring
 
-end Nat
 
-namespace Nat
 
 /--
 [fermatPoly_exists_signed_dvd_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -257,9 +238,7 @@ private lemma fermatPoly_exists_signed_dvd_four {b x y z : ℕ}
     have hr' : B + X + Y + Z = 2 * r + 1 := hr
     omega
 
-end Nat
 
-namespace Nat
 
 /--
 [exists_sum_four_sq_eq_and_sum_eq_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -419,10 +398,8 @@ private lemma exists_sum_four_sq_eq_and_sum_eq_of_odd
       Int.toNat_of_nonneg hUnonneg, Int.toNat_of_nonneg hVnonneg]
     exact hsumInt.symm
 
-end Nat
 
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_of_fin_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -439,9 +416,7 @@ private lemma fermatPoly_of_fin_sum {s n N : ℕ} (hN : N ≤ s) (f : Fin N → 
   intro i hi
   simp [k, i.isLt]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_four_polygonal_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -471,9 +446,7 @@ private lemma fermatPoly_four_polygonal_sum {m d b p q u v : ℕ}
     _ = m * Nat.choose p 2 + p + (m * Nat.choose q 2 + q) +
         (m * Nat.choose u 2 + u) + (m * Nat.choose v 2 + v) := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_four_add_ones](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -493,9 +466,7 @@ private lemma fermatPoly_four_add_ones {m n p q u v r : ℕ} (hm : 2 ≤ m)
   simp [f, Fin.sum_univ_succ]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyRoute_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -511,16 +482,14 @@ private lemma fermatPolyRoute_sound {m n : ℕ} (hm : 3 ≤ m) (h : fermatPolyRo
   have hloNat : b ^ 2 < 4 * (2 * d + b) := by exact_mod_cast hlo'
   have hhiNat : 3 * (2 * d + b) < b ^ 2 + 2 * b + 4 := by exact_mod_cast hhi'
   obtain ⟨p, q, u, v, hsq, hsum⟩ :=
-    Nat.exists_sum_four_sq_eq_and_sum_eq_of_odd ha hb hloNat hhiNat
+    exists_sum_four_sq_eq_and_sum_eq_of_odd ha hb hloNat hhiNat
   have hpoly := fermatPoly_four_polygonal_sum (m := m) hsq hsum
   have hnpoly : n = Nat.polygonalNumber (m + 2) p + Nat.polygonalNumber (m + 2) q +
       Nat.polygonalNumber (m + 2) u + Nat.polygonalNumber (m + 2) v + r := by omega
   exact fermatPoly_four_add_ones (m := m) (p := p) (q := q) (u := u) (v := v)
     (by omega) hr hnpoly
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_large_lower_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -549,9 +518,7 @@ private lemma fermatPoly_large_lower_ineq {m q rho d c r : ℕ}
       _ = m * (8 * d) := by ring
   exact (Int.mul_lt_mul_left (show (0 : ℤ) < m by positivity)).mp hmul'
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_large_upper_ineq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -567,9 +534,7 @@ private lemma fermatPoly_large_upper_ineq {q d b c : ℕ} (hdq : d ≤ q) (hb : 
     mul_nonneg (by omega) (by omega)
   nlinarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_large_candidates](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -655,9 +620,7 @@ private lemma fermatPoly_large_candidates (q : ℕ) (hq : 120 ≤ q) :
     have hprodU : 0 ≤ ((u : ℤ) - 26) * ((u : ℤ) + 4) := by positivity
     nlinarith only [hnot, hprodC, hprodU]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyRoute_of_large](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -716,9 +679,7 @@ private lemma fermatPolyRoute_of_large {m n : ℕ} (hm : 3 ≤ m) (hn : 120 * m 
       · exact hbound (b + 2) (by omega) (by omega)
     · exact fermatPoly_large_upper_ineq (q := q) (b := b) hdq (by omega) (by omega) hgood
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyRouteB_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -742,9 +703,7 @@ private lemma fermatPolyRouteB_sound {m n : ℕ}
   have hn : n = m * d + b + r := by omega
   exact ⟨d, b, r, hb, hr, hn, hlo, hhi⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_list_add_ones](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -765,9 +724,7 @@ private lemma fermatPoly_list_add_ones {m n r : ℕ} (ks : List ℕ)
   rw [hof]
   simp [all]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyFamB_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -876,9 +833,7 @@ private lemma fermatPolyFamB_sound {m n : ℕ} (hm : 3 ≤ m)
       norm_num [Nat.polygonalNumber, Nat.choose]
       omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_ones](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -890,9 +845,7 @@ private lemma fermatPoly_ones {m n : ℕ} (hn : n ≤ m + 2) :
   apply fermatPoly_of_fin_sum (f := fun _ : Fin n ↦ 1) hn
   simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolySmallGoodB_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -908,9 +861,7 @@ private lemma fermatPolySmallGoodB_sound {m n : ℕ} (hm : 3 ≤ m)
   · exact fermatPolyFamB_sound hm h
   · exact fermatPoly_ones (by omega)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -919,9 +870,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m3 : ∀ n < 120 * 3, fermatPolySmallGoodB 3 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -930,9 +879,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m4 : ∀ n < 120 * 4, fermatPolySmallGoodB 4 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -941,9 +888,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m5 : ∀ n < 120 * 5, fermatPolySmallGoodB 5 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m6](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -952,9 +897,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m6 : ∀ n < 120 * 6, fermatPolySmallGoodB 6 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m7](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -963,9 +906,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m7 : ∀ n < 120 * 7, fermatPolySmallGoodB 7 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m8](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -974,9 +915,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m8 : ∀ n < 120 * 8, fermatPolySmallGoodB 8 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m9](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -985,9 +924,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m9 : ∀ n < 120 * 9, fermatPolySmallGoodB 9 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m10](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -996,9 +933,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m10 : ∀ n < 120 * 10, fermatPolySmallGoodB 10 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m11](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1007,9 +942,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m11 : ∀ n < 120 * 11, fermatPolySmallGoodB 11 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m12](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1018,9 +951,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m12 : ∀ n < 120 * 12, fermatPolySmallGoodB 12 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m13](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1029,9 +960,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m13 : ∀ n < 120 * 13, fermatPolySmallGoodB 13 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m14](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1040,9 +969,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m14 : ∀ n < 120 * 14, fermatPolySmallGoodB 14 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m15](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1051,9 +978,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m15 : ∀ n < 120 * 15, fermatPolySmallGoodB 15 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m16](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1062,9 +987,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m16 : ∀ n < 120 * 16, fermatPolySmallGoodB 16 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m17](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1073,9 +996,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m17 : ∀ n < 120 * 17, fermatPolySmallGoodB 17 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m18](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1084,9 +1005,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m18 : ∀ n < 120 * 18, fermatPolySmallGoodB 18 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m19](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1095,9 +1014,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m19 : ∀ n < 120 * 19, fermatPolySmallGoodB 19 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m20](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1106,9 +1023,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m20 : ∀ n < 120 * 20, fermatPolySmallGoodB 20 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m21](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1117,9 +1032,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m21 : ∀ n < 120 * 21, fermatPolySmallGoodB 21 n = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m22](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1129,9 +1042,7 @@ private lemma fermatPoly_check_m22 : ∀ n < 120 * 22, fermatPolySmallGoodB 22 n
   decide +kernel
 
 -- The larger bounded tables need additional kernel reduction depth.
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m23](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1140,9 +1051,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m23 : ∀ n < 120 * 23, fermatPolySmallGoodB 23 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m24](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1151,9 +1060,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m24 : ∀ n < 120 * 24, fermatPolySmallGoodB 24 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m25](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1162,9 +1069,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m25 : ∀ n < 120 * 25, fermatPolySmallGoodB 25 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m26](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1173,9 +1078,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m26 : ∀ n < 120 * 26, fermatPolySmallGoodB 26 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m27](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1184,9 +1087,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m27 : ∀ n < 120 * 27, fermatPolySmallGoodB 27 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m28](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1195,9 +1096,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m28 : ∀ n < 120 * 28, fermatPolySmallGoodB 28 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m29](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1206,9 +1105,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m29 : ∀ n < 120 * 29, fermatPolySmallGoodB 29 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m30](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1217,9 +1114,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m30 : ∀ n < 120 * 30, fermatPolySmallGoodB 30 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m31](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1228,9 +1123,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m31 : ∀ n < 120 * 31, fermatPolySmallGoodB 31 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1239,9 +1132,7 @@ namespace MetaMathlibExt
 private lemma fermatPoly_check_m32 : ∀ n < 120 * 32, fermatPolySmallGoodB 32 n = true := by
   set_option maxRecDepth 2000 in decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_m33](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1251,9 +1142,7 @@ private lemma fermatPoly_check_m33 : ∀ n < 120 * 33, fermatPolySmallGoodB 33 n
   set_option maxRecDepth 2000 in decide +kernel
 
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_small_m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1294,9 +1183,7 @@ private lemma fermatPoly_check_small_m {m n : ℕ} (hm : 3 ≤ m) (hm34 : m < 34
   · exact fermatPoly_check_m32 n (by omega)
   · exact fermatPoly_check_m33 n (by omega)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_small_of_small_m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1308,9 +1195,7 @@ private lemma fermatPoly_small_of_small_m {m n : ℕ} (hm : 3 ≤ m) (hm34 : m <
     n = ∑ i ∈ t, Nat.polygonalNumber (m + 2) (k i) :=
   fermatPolySmallGoodB_sound hm (fermatPoly_check_small_m hm hm34 hn)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyRoutePairB_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1343,9 +1228,7 @@ private lemma fermatPolyRoutePairB_sound {m n q rho : ℕ} (hm : 34 ≤ m) (hrho
           _ = m * q := by rw [Nat.sub_add_cancel hq]
       omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyRoutePairB_high_sound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1371,9 +1254,7 @@ private lemma fermatPolyRoutePairB_high_sound {m n q rho : ℕ} (hm : 34 ≤ m)
     · omega
   · omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_check_large_pairs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1383,9 +1264,7 @@ private lemma fermatPoly_check_large_pairs :
   ∀ q < 120, ∀ rho ≤ 34, fermatPolyPairGoodB q rho = true := by
   decide +kernel
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPolyFamPairB_lift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1400,9 +1279,7 @@ private lemma fermatPolyFamPairB_lift {m n q rho : ℕ} (hn : n = m * q + rho)
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ |
     ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_small_of_large_m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1451,9 +1328,7 @@ private lemma fermatPoly_small_of_large_m {m n : ℕ} (hm : 34 ≤ m) (hn : n < 
         omega
       · omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_three_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1462,14 +1337,12 @@ namespace MetaMathlibExt
 private lemma fermatPoly_three_case (n : ℕ) :
   ∃ (t : Finset ℕ) (k : ℕ → ℕ), t.card ≤ 3 ∧
     n = ∑ i ∈ t, Nat.polygonalNumber 3 (k i) := by
-  obtain ⟨x, y, z, hn⟩ := Nat.exists_eq_add_add_triangular n
+  obtain ⟨x, y, z, hn⟩ := exists_eq_add_add_triangular n
   let f : Fin 3 → ℕ := Fin.cases x (Fin.cases y (Fin.cases z Fin.elim0))
   apply fermatPoly_of_fin_sum (f := f) (by omega)
   simpa [f, Fin.sum_univ_succ, add_assoc] using hn
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermatPoly_four_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1485,9 +1358,7 @@ private lemma fermatPoly_four_case (n : ℕ) :
   simp [f, Fin.sum_univ_succ, Nat.polygonalNumber_four]
   omega
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [fermat_polygonal_number_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/FermatPolygonal.lean)
@@ -1520,8 +1391,75 @@ private lemma fermat_polygonal_number_theorem
     · simpa [hms] using fermatPoly_small_of_small_m hm hm34 hnSmall
     · simpa [hms] using fermatPoly_small_of_large_m (by omega) hnSmall
 
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-28
+
+public alias Nat.fermatPoly_even_sq_mod_eight := main
+public alias Nat.fermatPoly_odd_sq_mod_eight := fermatPoly_odd_sq_mod_eight
+public alias Nat.fermatPoly_sq_mod_eight := fermatPoly_sq_mod_eight
+public alias Nat.fermatPoly_odd_iff_sq_mod_eight_eq_one := fermatPoly_odd_iff_sq_mod_eight_eq_one
+public alias Nat.fermatPoly_not_exceptional_of_mod_eight_eq_three := fermatPoly_not_exceptional_of_mod_eight_eq_three
+public alias Nat.fermatPoly_twice_triangular := fermatPoly_twice_triangular
+public alias Nat.exists_eq_add_add_triangular := exists_eq_add_add_triangular
+public alias Nat.fermatPoly_order_three_squares := fermatPoly_order_three_squares
+public alias Nat.fermatPoly_sum_three_sq_le := fermatPoly_sum_three_sq_le
+public alias Nat.fermatPoly_two_dvd_int_add_of_odd := fermatPoly_two_dvd_int_add_of_odd
+public alias Nat.fermatPoly_two_dvd_int_sub_of_odd := fermatPoly_two_dvd_int_sub_of_odd
+public alias Nat.fermatPoly_exists_signed_dvd_four := fermatPoly_exists_signed_dvd_four
+public alias Nat.exists_sum_four_sq_eq_and_sum_eq_of_odd := exists_sum_four_sq_eq_and_sum_eq_of_odd
+public alias Nat.fermatPoly_of_fin_sum := fermatPoly_of_fin_sum
+public alias Nat.fermatPoly_four_polygonal_sum := fermatPoly_four_polygonal_sum
+public alias Nat.fermatPoly_four_add_ones := fermatPoly_four_add_ones
+public alias Nat.fermatPolyRoute_sound := fermatPolyRoute_sound
+public alias Nat.fermatPoly_large_lower_ineq := fermatPoly_large_lower_ineq
+public alias Nat.fermatPoly_large_upper_ineq := fermatPoly_large_upper_ineq
+public alias Nat.fermatPoly_large_candidates := fermatPoly_large_candidates
+public alias Nat.fermatPolyRoute_of_large := fermatPolyRoute_of_large
+public alias Nat.fermatPolyRouteB_sound := fermatPolyRouteB_sound
+public alias Nat.fermatPoly_list_add_ones := fermatPoly_list_add_ones
+public alias Nat.fermatPolyFamB_sound := fermatPolyFamB_sound
+public alias Nat.fermatPoly_ones := fermatPoly_ones
+public alias Nat.fermatPolySmallGoodB_sound := fermatPolySmallGoodB_sound
+public alias Nat.fermatPoly_check_m3 := fermatPoly_check_m3
+public alias Nat.fermatPoly_check_m4 := fermatPoly_check_m4
+public alias Nat.fermatPoly_check_m5 := fermatPoly_check_m5
+public alias Nat.fermatPoly_check_m6 := fermatPoly_check_m6
+public alias Nat.fermatPoly_check_m7 := fermatPoly_check_m7
+public alias Nat.fermatPoly_check_m8 := fermatPoly_check_m8
+public alias Nat.fermatPoly_check_m9 := fermatPoly_check_m9
+public alias Nat.fermatPoly_check_m10 := fermatPoly_check_m10
+public alias Nat.fermatPoly_check_m11 := fermatPoly_check_m11
+public alias Nat.fermatPoly_check_m12 := fermatPoly_check_m12
+public alias Nat.fermatPoly_check_m13 := fermatPoly_check_m13
+public alias Nat.fermatPoly_check_m14 := fermatPoly_check_m14
+public alias Nat.fermatPoly_check_m15 := fermatPoly_check_m15
+public alias Nat.fermatPoly_check_m16 := fermatPoly_check_m16
+public alias Nat.fermatPoly_check_m17 := fermatPoly_check_m17
+public alias Nat.fermatPoly_check_m18 := fermatPoly_check_m18
+public alias Nat.fermatPoly_check_m19 := fermatPoly_check_m19
+public alias Nat.fermatPoly_check_m20 := fermatPoly_check_m20
+public alias Nat.fermatPoly_check_m21 := fermatPoly_check_m21
+public alias Nat.fermatPoly_check_m22 := fermatPoly_check_m22
+public alias Nat.fermatPoly_check_m23 := fermatPoly_check_m23
+public alias Nat.fermatPoly_check_m24 := fermatPoly_check_m24
+public alias Nat.fermatPoly_check_m25 := fermatPoly_check_m25
+public alias Nat.fermatPoly_check_m26 := fermatPoly_check_m26
+public alias Nat.fermatPoly_check_m27 := fermatPoly_check_m27
+public alias Nat.fermatPoly_check_m28 := fermatPoly_check_m28
+public alias Nat.fermatPoly_check_m29 := fermatPoly_check_m29
+public alias Nat.fermatPoly_check_m30 := fermatPoly_check_m30
+public alias Nat.fermatPoly_check_m31 := fermatPoly_check_m31
+public alias Nat.fermatPoly_check_m32 := fermatPoly_check_m32
+public alias Nat.fermatPoly_check_m33 := fermatPoly_check_m33
+public alias Nat.fermatPoly_check_small_m := fermatPoly_check_small_m
+public alias Nat.fermatPoly_small_of_small_m := fermatPoly_small_of_small_m
+public alias Nat.fermatPolyRoutePairB_sound := fermatPolyRoutePairB_sound
+public alias Nat.fermatPolyRoutePairB_high_sound := fermatPolyRoutePairB_high_sound
+public alias Nat.fermatPoly_check_large_pairs := fermatPoly_check_large_pairs
+public alias Nat.fermatPolyFamPairB_lift := fermatPolyFamPairB_lift
+public alias Nat.fermatPoly_small_of_large_m := fermatPoly_small_of_large_m
+public alias Nat.fermatPoly_three_case := fermatPoly_three_case
+public alias Nat.fermatPoly_four_case := fermatPoly_four_case
+public alias Nat.fermat_polygonal_number_theorem := fermat_polygonal_number_theorem

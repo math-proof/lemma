@@ -1,7 +1,7 @@
 module
 
-public import Mathlib
 
+public import Mathlib.Algebra.GroupWithZero.Defs
 public section
 
 

@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Young.LittlewoodRichardson.Part17
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Theorem.MvPolynomial.MonomialSymmetric
 
 public section

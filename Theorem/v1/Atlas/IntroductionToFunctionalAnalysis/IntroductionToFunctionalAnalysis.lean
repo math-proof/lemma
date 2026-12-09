@@ -24,12 +24,11 @@ public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.HahnBa
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.HilbertSpace
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.LpSpaces
 public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.OpenMapping
-public import Theorem.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.SpectralTheory
+public import Lemma.Real.Atlas.v1.IntroductionToFunctionalAnalysis.code.SpectralTheory
 public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.HahnBanach
 public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.HilbertSpace
 public import Instance.v1.Atlas.IntroductionToFunctionalAnalysis.code.LpSpaces
 public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.OpenMapping
 public import Def.v1.Atlas.IntroductionToFunctionalAnalysis.code.SpectralTheory.Part2
-
 @[expose] public section
 

@@ -1,4 +1,3 @@
-import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Item
 import Lemma.Tensor.DataNeg.eq.NegData
 open Tensor Vector
@@ -7,7 +6,7 @@ open Tensor Vector
 /--
 attribute generated:
 - [path](?lemma=Tensor.ItemNeg.eq.NegItem)
-- [comm](?lemma=Tensor.ItemNeg.eq.NegItem)
+- [comm](?lemma=Tensor.NegItem.eq.ItemNeg)
 -/
 @[path, comm]
 private lemma main
@@ -21,6 +20,16 @@ private lemma main
   rw [DataNeg.eq.NegData]
   exact GetNeg.eq.NegGet.fin a.data ⟨0, Nat.zero_lt_one⟩
 
+@[path, comm]
+private lemma ndarray
+  [Neg α]
+-- given
+  (a : NDArray α []) :
+-- imply
+  (-a).item = -a.item := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-07
--- updated on 2026-11-20
+-- updated on 2026-12-09

@@ -34,7 +34,7 @@ private lemma Fun
 -- given
   (h_n : n' = n)
   (h_m : m' = m)
-  (h : SEq (Vector := fun k => Fin k → α) X'.flatten X.flatten)
+  (h : X'.flatten.SEq X.flatten)
   (i : Fin m')
   (j : Fin n') :
 -- imply
@@ -48,4 +48,4 @@ private lemma Fun
 
 
 -- created on 2025-07-09
--- updated on 2026-12-05
+-- updated on 2026-12-09

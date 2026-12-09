@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.PrimeCounting.ArithmeticLargeSieve.Part3
-public import Theorem.Nat.PrimeCounting.ArithmeticLargeSieve
+public import Lemma.Nat.PrimeCounting.ArithmeticLargeSieve
 public import Mathlib.Tactic.NormNum
 
 

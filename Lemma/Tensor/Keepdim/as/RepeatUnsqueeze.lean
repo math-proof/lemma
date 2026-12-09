@@ -1,10 +1,16 @@
 import Def.Data.Tensor.Unsqueeze
 import Def.Data.Tensor.Repeat
+import Def.Data.Tensor.Utils
 import Lemma.Bool.SEqCast.of.Eq
 import Theorem.Data.Tensor.Functions
 open List Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Keepdim.as.RepeatUnsqueeze)
+- [cast](?lemma=Tensor.Keepdim.eq.Cast_RepeatUnsqueeze)
+-/
 @[path, cast]
 private lemma main
   {s : List ℕ}
@@ -20,5 +26,21 @@ private lemma main
   simp
   apply EqSetInsertIdxEraseIdx.of.GtLength
 
+@[path, cast]
+private lemma ndarray
+  {s : List ℕ}
+  {d : Fin s.length}
+-- given
+  (X : NDArray α (s.eraseIdx d)) :
+-- imply
+  X.keepdim ≃ (X.unsqueeze d).repeat ⟨d, GtLengthInsertIdxEraseIdx.of.GtLength d.isLt 1⟩ s[d] := by
+-- proof
+  unfold NDArray.keepdim
+  simp [d.isLt]
+  apply SEqCast.of.Eq
+  simp
+  apply EqSetInsertIdxEraseIdx.of.GtLength
+
 
 -- created on 2025-10-09
+-- updated on 2026-12-09

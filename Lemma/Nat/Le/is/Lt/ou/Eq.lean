@@ -1,6 +1,5 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Mathlib
 public import Theorem.Lean.Meta.Expr
 
 

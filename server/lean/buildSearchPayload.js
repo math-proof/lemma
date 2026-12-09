@@ -605,6 +605,105 @@ async function queryDocstrings(pool, query, limit, offset) {
   };
 }
 
+/**
+ * Module-name search used by path mode.
+ * `expandSpaces` turns a missed multi-word LIKE into `word.*word` (explicit path
+ * mode). An automatic scan leaves it off, so a formula with spaces can fall
+ * through to the lean scan instead of becoming a module regular expression.
+ */
+async function searchModules({ regex, like, caseSensitive, limit, offset, type, requireImports, expandSpaces }) {
+  const pool = getMysqlPool();
+  let data = [];
+  let more = false;
+  if (!pool) return { data, more };
+  try {
+    const assignPage = (page) => {
+      data = page.rows;
+      more = page.more;
+    };
+    if (like) {
+      if (regex == null || regex === '') {
+        if (type === 'missing') {
+          assignPage(await queryMissing(pool, limit, offset));
+        } else if (type != null) {
+          assignPage(await queryByType(pool, type, limit, offset));
+        }
+      } else {
+        const liked = await queryByLike(pool, regex, caseSensitive, limit, offset);
+        if (
+          expandSpaces &&
+          offset === 0 &&
+          liked.rows.length === 0 &&
+          !caseSensitive &&
+          regex.includes(' ')
+        ) {
+          const alt = regex.replace(/ /g, '.*');
+          assignPage(await queryByRegexp(pool, alt, caseSensitive, limit, requireImports, offset));
+        } else {
+          assignPage(liked);
+        }
+      }
+    } else if (regex != null) {
+      assignPage(await queryByRegexp(pool, regex, caseSensitive, limit, requireImports, offset));
+    }
+  } catch (e) {
+    console.warn('[search]', e.message);
+    data = [];
+    more = false;
+  }
+  return { data, more };
+}
+
+/** Lean subtree search. Exact hits win; otherwise the expanded similar hits. */
+async function searchLeanHits(expression, { limit, offset, sections, preferImply = false }) {
+  let data = [];
+  let exact = [];
+  let similar = [];
+  let more = false;
+  try {
+    const { searchLeanSimilar } = await import('../leanInvertedIndex.js');
+    const pool = getMysqlPool();
+    const result = await searchLeanSimilar(expression, { limit, offset, pool, sections, preferImply });
+    const queryJson = result.query?.json ?? null;
+    const enrich = async (hit) => {
+      const { queryJson: hitQuery, ...base } = hit;
+      const hitJson = hitQuery ?? queryJson;
+      if (hit.section && hit.section !== 'imply') {
+        if (hit.section === 'proof') {
+          const steps = await storedProofSteps(pool, hit.module);
+          return { ...base, ...proofLatex(hit.module, hit, hitJson, steps) };
+        }
+        return { ...base, ...sectionLatex(hit.module, hit, hitJson) };
+      }
+      return { ...base, ...latexForModule(hit.module, hitJson, hit.lemmaId) };
+    };
+    exact = await Promise.all(result.exact.map((hit) => enrich({ ...hit, match: 'exact' })));
+    similar = await Promise.all(result.similar.map((hit) => enrich({ ...hit, match: 'similar' })));
+    data = (result.exactTotal ?? 0) > 0 ? exact : similar;
+    more = !!result.more;
+  } catch (e) {
+    console.warn('[lean-search]', e.message);
+    data = [];
+    exact = [];
+    similar = [];
+    more = false;
+  }
+  return { data, exact, similar, more };
+}
+
+async function searchDocstrings(query, { limit, offset }) {
+  const qt = String(query ?? '').trim();
+  const pool = getMysqlPool();
+  if (!qt || !pool) return { data: [], more: false };
+  try {
+    const found = await queryDocstrings(pool, qt, limit, offset);
+    return { data: found.rows, more: found.more };
+  } catch (e) {
+    console.warn('[docstring-search]', e.message);
+    return { data: [], more: false };
+  }
+}
+
 /** One extra row means another page exists. */
 function pageRows(rows, limit) {
   const list = Array.isArray(rows) ? rows : [];
@@ -639,6 +738,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     }
   }
 
+  let synthesized = false;
   if (hasKey(dict, 'q')) {
     if (dict.docstring === 'on' || dict.fullText === 'on') {
       docstring = true;
@@ -651,6 +751,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     } else {
       dict.q = '.*';
       dict.regularExpression = true;
+      synthesized = true;
     }
   }
 
@@ -661,30 +762,45 @@ export async function buildSearchPayload(rawDict, projectUser) {
   if (!mode) {
     if (lean) mode = 'lean';
     else if (docstring) mode = 'nlp';
-    else mode = 'path';
   }
-  if (mode === 'lean') {
-    const expression = String(dict.q ?? '').trim();
-    if (expression) {
-      lean = expression;
-      dict.q = expression;
+  const queryText =
+    dict.q !== undefined && dict.q !== null && String(dict.q) !== '' ? String(dict.q) : null;
+  const hasReplacement = dict.replacement != null && String(dict.replacement) !== '';
+  // No mode: path, then lean, then nlp, then agent. A named mode, a lean or
+  // docstring flag, a replacement, or a type listing stays on that one scan.
+  const auto =
+    !mode &&
+    !synthesized &&
+    queryText != null &&
+    String(queryText).trim() !== '' &&
+    !hasReplacement &&
+    type == null;
+
+  if (!auto && mode) {
+    if (mode === 'lean') {
+      const expression = String(dict.q ?? '').trim();
+      if (expression) {
+        lean = expression;
+        dict.q = expression;
+      }
+      docstring = false;
+    } else if (mode === 'nlp') {
+      docstring = true;
+      docstringQuery = String(dict.q ?? '');
+      lean = null;
+    } else if (mode === 'agent') {
+      docstring = false;
+      lean = null;
+    } else {
+      mode = 'path';
+      lean = null;
+      docstring = false;
     }
-    docstring = false;
-  } else if (mode === 'nlp') {
-    docstring = true;
-    docstringQuery = String(dict.q ?? '');
-    lean = null;
-  } else if (mode === 'agent') {
-    docstring = false;
-    lean = null;
-  } else {
-    mode = 'path';
-    lean = null;
-    docstring = false;
   }
 
-  const qForVue =
-    dict.q !== undefined && dict.q !== null && String(dict.q) !== '' ? String(dict.q) : null;
+  const qForVue = auto
+    ? queryText
+    : (dict.q !== undefined && dict.q !== null && String(dict.q) !== '' ? String(dict.q) : null);
 
   const SECTION_NAMES = new Set(['given', 'imply', 'proof']);
   const requestedSections = String(dict.section ?? '')
@@ -692,6 +808,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     .map((name) => name.trim())
     .filter((name) => SECTION_NAMES.has(name));
   const sections = requestedSections.length ? requestedSections : ['imply'];
+  let reportedSections = sections;
 
   const caseSensitive = hasKey(dict, 'caseSensitive');
   const wholeWord = hasKey(dict, 'wholeWord');
@@ -718,86 +835,82 @@ export async function buildSearchPayload(rawDict, projectUser) {
   /** @type {{ module: string, id?: number, match?: string }[]} */
   let similar = [];
 
-  if (mode === 'agent') {
+  if (auto) {
+    const pathHit = await searchModules({
+      regex, like, caseSensitive, limit, offset, type,
+      requireImports: false,
+      expandSpaces: false,
+    });
+    if (pathHit.data.length) {
+      mode = 'path';
+      data = pathHit.data;
+      more = pathHit.more;
+    } else {
+      const expression = String(queryText).trim();
+      const leanHit = await searchLeanHits(expression, {
+        limit,
+        offset,
+        sections: ['given', 'imply', 'proof'],
+        preferImply: true,
+      });
+      if (leanHit.data.length) {
+        mode = 'lean';
+        lean = expression;
+        docstring = false;
+        data = leanHit.data;
+        exact = leanHit.exact;
+        similar = leanHit.similar;
+        more = leanHit.more;
+        const found = [...new Set(leanHit.data.map((hit) => hit.section).filter(Boolean))];
+        if (found.length) reportedSections = found;
+      } else {
+        const nlpHit = await searchDocstrings(queryText, { limit, offset });
+        if (nlpHit.data.length) {
+          mode = 'nlp';
+          docstring = true;
+          lean = null;
+          data = nlpHit.data;
+          more = nlpHit.more;
+        } else {
+          mode = 'agent';
+          docstring = false;
+          lean = null;
+          data = [];
+        }
+      }
+    }
+  } else if (mode === 'agent') {
     data = [];
   } else if (lean) {
-    try {
-      const { searchLeanSimilar } = await import('../leanInvertedIndex.js');
-      const pool = getMysqlPool();
-      const result = await searchLeanSimilar(lean, { limit, offset, pool, sections });
-      const queryJson = result.query?.json ?? null;
-      const enrich = async (hit) => {
-        // A similarity hit matched an expanded query (`a²+b²` → `a^2+b^2`), so
-        // rendering must look for the tree that actually matched this hit.
-        const { queryJson: hitQuery, ...base } = hit;
-        const hitJson = hitQuery ?? queryJson;
-        if (hit.section && hit.section !== 'imply') {
-          if (hit.section === 'proof') {
-            const steps = await storedProofSteps(pool, hit.module);
-            return { ...base, ...proofLatex(hit.module, hit, hitJson, steps) };
-          }
-          return { ...base, ...sectionLatex(hit.module, hit, hitJson) };
-        }
-        return { ...base, ...latexForModule(hit.module, hitJson, hit.lemmaId) };
-      };
-      exact = await Promise.all(result.exact.map((hit) => enrich({ ...hit, match: 'exact' })));
-      similar = await Promise.all(result.similar.map((hit) => enrich({ ...hit, match: 'similar' })));
-      data = (result.exactTotal ?? 0) > 0 ? exact : similar;
-      more = !!result.more;
-    } catch (e) {
-      console.warn('[lean-search]', e.message);
-      data = [];
+    // Named mode=lean with no `section`: same imply-first then given/proof
+    // scan as the automatic lean step. An explicit `section=` list stays exact.
+    const leanHit = await searchLeanHits(
+      lean,
+      requestedSections.length
+        ? { limit, offset, sections }
+        : { limit, offset, sections: ['given', 'imply', 'proof'], preferImply: true },
+    );
+    data = leanHit.data;
+    exact = leanHit.exact;
+    similar = leanHit.similar;
+    more = leanHit.more;
+    if (!requestedSections.length) {
+      const found = [...new Set(leanHit.data.map((hit) => hit.section).filter(Boolean))];
+      if (found.length) reportedSections = found;
     }
   } else if (docstring && docstringQuery) {
-    const qt = docstringQuery.trim();
-    const pool = getMysqlPool();
-    if (qt && pool) {
-      try {
-        const found = await queryDocstrings(pool, qt, limit, offset);
-        data = found.rows;
-        more = found.more;
-      } catch (e) {
-        console.warn('[docstring-search]', e.message);
-        data = [];
-      }
-    }
-  } else {
-    const pool = getMysqlPool();
-    if (pool) {
-      try {
-        const assignPage = (page) => {
-          data = page.rows;
-          more = page.more;
-        };
-        if (like) {
-          if (regex == null || regex === '') {
-            if (type === 'missing') {
-              assignPage(await queryMissing(pool, limit, offset));
-            } else if (type != null) {
-              assignPage(await queryByType(pool, type, limit, offset));
-            }
-          } else {
-            const liked = await queryByLike(pool, regex, caseSensitive, limit, offset);
-            if (
-              offset === 0 &&
-              liked.rows.length === 0 &&
-              !caseSensitive &&
-              regex.includes(' ')
-            ) {
-              const alt = regex.replace(/ /g, '.*');
-              assignPage(await queryByRegexp(pool, alt, caseSensitive, limit, !!replacement, offset));
-            } else {
-              assignPage(liked);
-            }
-          }
-        } else if (regex != null) {
-          assignPage(await queryByRegexp(pool, regex, caseSensitive, limit, !!replacement, offset));
-        }
-      } catch (e) {
-        console.warn('[search]', e.message);
-        data = [];
-      }
-    }
+    const nlpHit = await searchDocstrings(docstringQuery, { limit, offset });
+    data = nlpHit.data;
+    more = nlpHit.more;
+  } else if (queryText != null || type != null) {
+    mode = 'path';
+    const pathHit = await searchModules({
+      regex, like, caseSensitive, limit, offset, type,
+      requireImports: !!replacement,
+      expandSpaces: true,
+    });
+    data = pathHit.data;
+    more = pathHit.more;
   }
 
   if (mode === 'path' && data.length > 0)
@@ -829,7 +942,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
     docstring: mode === 'nlp',
     mode,
     lean: mode === 'lean' ? lean : null,
-    section: sections.join(','),
+    section: reportedSections.join(','),
     replacement,
     limit,
     offset,

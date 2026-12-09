@@ -39,7 +39,7 @@ It is same with previous protocol, plus a Report section from both sides:
 ## Edit Privilege
 - Scratch/temp files (probes, bisect scripts, ad-hoc `tmp_*` / `probe_*` / `test_*` files) live in the gitignored `tmp/` folder, not at the repo root.
 - Stay on `main`. Do not switch to any other branch; merge changes into `main` instead.
-- Never edit `lean-toolchain` or `lakefile.toml` manually.
+- Never edit lean-toolchain, lakefile.toml, .lake/ manually.
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
   - coordinate with the agent that owns that scope (via inter-agent protocol above), or

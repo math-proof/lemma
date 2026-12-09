@@ -39,7 +39,7 @@
                 <template v-else>
                     <div class="latex-hover" @mouseenter="demandFingerprint('given', i)">
                         <p v-latex.block=given.latex></p>
-                        <span v-if="fingerprintOf('given', i)" class="fingerprint">{{ fingerprintOf('given', i) }}</span>
+                        <a v-if="fingerprintOf('given', i)" class="fingerprint" :href="fingerprintHref('given', i)" @click.stop>{{ fingerprintOf('given', i) }}</a>
                     </div>
                     <input type=hidden :name="`lemma[${index}][given][${i}]`" :value=given.lean />
                 </template>
@@ -55,7 +55,7 @@
             <template v-else>
                 <div class="latex-hover" @mouseenter="demandFingerprint('imply', 0)">
                     <p v-latex.block=imply.latex></p>
-                    <span v-if="fingerprintOf('imply', 0)" class="fingerprint">{{ fingerprintOf('imply', 0) }}</span>
+                    <a v-if="fingerprintOf('imply', 0)" class="fingerprint" :href="fingerprintHref('imply', 0)" @click.stop>{{ fingerprintOf('imply', 0) }}</a>
                 </div>
                 <input type=hidden :name="`lemma[${index}][imply]`" :value=imply.lean />
             </template>
@@ -70,7 +70,7 @@
                 <renderLean :text=code.lean :index="get_index(index, i)"></renderLean>
                 <div v-if="proofLatex(code)" class="latex-hover" @mouseenter="demandFingerprint('proof', i)">
                     <p v-latex.block="proofLatex(code)"></p>
-                    <span v-if="fingerprintOf('proof', i)" class="fingerprint">{{ fingerprintOf('proof', i) }}</span>
+                    <a v-if="fingerprintOf('proof', i)" class="fingerprint" :href="fingerprintHref('proof', i)" @click.stop>{{ fingerprintOf('proof', i) }}</a>
                 </div>
             </div>
         </template>
@@ -321,6 +321,12 @@ ${latex}
         /** Fingerprint string already fetched for this picture. Empty until hover. */
         fingerprintOf(section, latexId) {
             return this.fingerprintText[`${section}|${latexId}`] || '';
+        },
+
+        /** Search page for this picture's infix fingerprint. */
+        fingerprintHref(section, latexId) {
+            const text = this.fingerprintOf(section, latexId);
+            return text ? '?q=' + encodeURIComponent(text) + '&mode=lean' : '';
         },
 
         /** One row, when the pointer enters the picture. Not loaded at mount. */
@@ -794,6 +800,7 @@ const {
   gather,
   proofLatex,
   fingerprintOf,
+  fingerprintHref,
   demandFingerprint,
   click_select,
   keydown_div,
@@ -870,7 +877,13 @@ span.blue {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
     user-select: text;
-    cursor: text;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.latex-hover .fingerprint:hover {
+    border-color: #1a73e8;
+    color: #1a73e8;
 }
 
 .latex-hover:hover .fingerprint {

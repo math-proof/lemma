@@ -41,4 +41,18 @@ namespace MetaMathlibExt
 noncomputable def lkCompensation (ν : Measure ℝ) (k : ℕ) : ℝ :=
   ∫ x, Set.indicator {y : ℝ | |y| ≤ 1} id x ∂lkTruncate ν k
 
+public theorem lk_integral_compensation (ν : Measure ℝ) (k : ℕ) (t : ℝ) :
+  (∫ x, Set.indicator {y : ℝ | |y| ≤ 1}
+    (fun y ↦ Complex.I * (t : ℂ) * (y : ℂ)) x ∂lkTruncate ν k) =
+    Complex.I * (t : ℂ) * (lkCompensation ν k : ℂ) := by
+  have h_fun :
+    (fun x : ℝ ↦ Set.indicator {y : ℝ | |y| ≤ 1}
+      (fun y ↦ Complex.I * (t : ℂ) * (y : ℂ)) x) =
+      fun x ↦ Complex.I * (t : ℂ) *
+        ((Set.indicator {y : ℝ | |y| ≤ 1} (id : ℝ → ℝ) x : ℝ) : ℂ) := by
+    funext x
+    by_cases hx : |x| ≤ 1 <;> simp [Set.indicator_of_mem, Set.indicator_of_notMem, hx]
+  rw [h_fun, integral_const_mul, integral_complex_ofReal]
+  rfl
+
 end MetaMathlibExt

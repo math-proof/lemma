@@ -128,7 +128,31 @@ const emit = defineEmits([
 ]);
 
 // The parent keeps the last search state so switching activity views does not
-// lose it; the same object is persisted to .vscode/frontend.json on the server.
+// lose it. That object is stored in this browser, with the query history.
+const SEARCH_HISTORY_KEY = 'lean.vscode.searchHistory';
+
+function readSearchHistory() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SEARCH_HISTORY_KEY) || '[]');
+    if (!Array.isArray(raw)) return [];
+    const seen = new Set();
+    const list = [];
+    for (const item of raw) {
+      if (typeof item !== 'string' || !item.trim() || seen.has(item)) continue;
+      seen.add(item);
+      list.push(item);
+      if (list.length >= 50) break;
+    }
+    return list;
+  } catch {
+    return [];
+  }
+}
+
+function writeSearchHistory(list) {
+  try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(list.slice(0, 50))); } catch { /* private mode */ }
+}
+
 const initial = (props.initialState && typeof props.initialState === 'object')
   ? props.initialState : {};
 const initialString = (key) => typeof initial[key] === 'string' ? initial[key] : '';
@@ -159,8 +183,8 @@ const self = new Vue({
       preserveCase: initialBool('preserveCase'),
       // Include/exclude details panel (Toggle Search Details).
       detailsOpen: initialBool('detailsOpen'),
-      // Query history (restored from and persisted with this sidebar's state).
-      history: Array.isArray(initial.history) ? initial.history : [],
+      // Query history lives in this browser.
+      history: readSearchHistory(),
       historyIndex: -1,
       draft: '',
     };
@@ -225,7 +249,6 @@ const self = new Vue({
         onlyOpenEditors: this.onlyOpenEditors,
         onlyChangedFiles: this.onlyChangedFiles,
         viewAsTree: this.viewAsTree,
-        history: this.history,
         detailsOpen: this.detailsOpen,
       };
     },
@@ -465,6 +488,7 @@ const self = new Vue({
       const hist = (this.history || []).filter((h) => h !== q);
       hist.unshift(q);
       this.history = hist.slice(0, 50);
+      writeSearchHistory(this.history);
       this.historyIndex = -1;
       this.draft = '';
     },

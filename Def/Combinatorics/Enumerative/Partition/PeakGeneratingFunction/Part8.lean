@@ -19,7 +19,7 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 -/
 namespace MetaMathlibExt
 
-def pgf_rgJoinMap (n k : ℕ) :
+@[expose] def pgf_rgJoinMap (n k : ℕ) :
     {d : pgfFirstData n k // IsSurjectiveRestrictedGrowthString d.2.1} →
       {w : Fin n → Fin (k + 1) // IsSurjectiveRestrictedGrowthString w} :=
   fun d => ⟨pgf_joinFirst d.val,

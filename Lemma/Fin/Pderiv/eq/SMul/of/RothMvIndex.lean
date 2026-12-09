@@ -1,6 +1,6 @@
 module
 public import Lemma.Fin.RothMvHasse_Single1.eq.Pderiv
-public import Theorem.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
+public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 

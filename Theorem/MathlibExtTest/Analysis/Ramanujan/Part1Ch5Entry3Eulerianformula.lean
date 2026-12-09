@@ -1,6 +1,6 @@
 module
 public import Theorem.Analysis.Ramanujan.Part1Ch5Entry3Eulerianformula
-public import Theorem.Real.Ramanujan.Part1Ch5Entry3Eulerianformula
+public import Lemma.Real.Ramanujan.Part1Ch5Entry3Eulerianformula
 
 
 public section
@@ -53,36 +53,36 @@ example (z : ℂ) : chapter5Entry8PsiTerm z 2 = 0 := by
 
 -- The `n = 0` Eulerian evaluation at `-1` is available through the component API.
 example : chapter5Psi 0 (-1 : ℂ) = 1 := by
-  have h := chapter5Entry8_psi_neg_one 0
+  have h := chapter5Entry8_psi_neg_one (n := 0)
   simpa using h
 
 example : chapter5Psi 2 (-1 : ℂ) = 2 := by
-  have h := chapter5Entry8_psi_neg_one 2
+  have h := chapter5Entry8_psi_neg_one (n := 2)
   simpa using h
 
 -- Direct uses of the Entry 8 theorem.
 example (z : ℂ) (hz : ‖z‖ < Real.pi) : Complex.exp z + 1 ≠ 0 :=
-  (ramanujan_part1_ch5_entry8_eulerianformula 1 z le_rfl hz).1
+  (ramanujan_part1_ch5_entry8_eulerianformula (n := 1) (z := z) le_rfl hz).1
 
 example (z : ℂ) (hz : ‖z‖ < Real.pi) :
     HasSum (chapter5Entry8BernoulliTerm z) (1 / (Complex.exp z + 1)) :=
-  (ramanujan_part1_ch5_entry8_eulerianformula 1 z le_rfl hz).2.2.2.1
+  (ramanujan_part1_ch5_entry8_eulerianformula (n := 1) (z := z) le_rfl hz).2.2.2.1
 
 -- Direct uses of the Entry 3 compatibility alias.
 example (z : ℂ) (hz : ‖z‖ < Real.pi) : Complex.exp z + 1 ≠ 0 :=
-  (ramanujan_part1_ch5_entry3_eulerianformula 1 z le_rfl hz).1
+  (ramanujan_part1_ch5_entry3_eulerianformula (n := 1) (z := z) le_rfl hz).1
 
 example (z : ℂ) (hz : ‖z‖ < Real.pi) :
     HasSum (chapter5Entry8PsiTerm z) (1 / (Complex.exp z + 1)) :=
-  (ramanujan_part1_ch5_entry3_eulerianformula 2 z (by norm_num) hz).2.2.2.2
+  (ramanujan_part1_ch5_entry3_eulerianformula (n := 2) (z := z) (by norm_num) hz).2.2.2.2
 
 -- The standalone series components need no unrelated `n`.
 example (z : ℂ) (hz : ‖z‖ < Real.pi) :
     HasSum (chapter5Entry8BernoulliTerm z) (1 / (Complex.exp z + 1)) :=
-  chapter5Entry8_hasSum_bernoulli z hz
+  chapter5Entry8_hasSum_bernoulli (z := z) hz
 
 example (z : ℂ) (hz : ‖z‖ < Real.pi) :
     HasSum (chapter5Entry8PsiTerm z) (1 / (Complex.exp z + 1)) :=
-  chapter5Entry8_hasSum_psi z hz
+  chapter5Entry8_hasSum_psi (z := z) hz
 
 end MathlibExtTest.Analysis.Ramanujan.Part1Ch5Entry3Eulerianformula

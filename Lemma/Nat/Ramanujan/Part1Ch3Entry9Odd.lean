@@ -1,18 +1,20 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Entry9Odd
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Entry9Odd
+
+@[expose] public section
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry9Odd
 open Entry9IiGeneralizedbellgeneratingDefining (generalizedBellGenerating ramanujan_part1_ch3_entry9_ii_generalizedbellgenerating_defining)
 
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
-[sector_add_real_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
 -/
 @[path]
-private lemma sector_add_real_ge (w : ℂ) (ε : ℝ) (hεpos : 0 < ε) (hεlt : ε < Real.pi)
+private lemma main (w : ℂ) (ε : ℝ) (hεpos : 0 < ε) (hεlt : ε < Real.pi)
   (h1 : -Real.pi + ε ≤ Complex.arg w) (h2 : Complex.arg w ≤ Real.pi - ε)
   (t : ℝ) (ht : 0 ≤ t) : Real.sin ε * ‖w‖ ≤ ‖w + (t : ℂ)‖ := by
   have hs_nonneg : 0 ≤ Real.sin ε :=
@@ -77,9 +79,7 @@ private lemma sector_add_real_ge (w : ℂ) (ε : ℝ) (hεpos : 0 < ε) (hεlt :
         constructor <;> linarith
       linarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [partial_fraction](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
@@ -215,15 +215,13 @@ private lemma partial_fraction : ∀ (N : ℕ) (w : ℂ), (∀ r : ℕ, w + ((r 
     rw [hsplit, ih w hw, ih (w + 1) hw1]
     exact key
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [entry9_P_closed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
 -/
 @[path]
-lemma entry9_P_closed
+private lemma entry9_P_closed
   (a b x z w : ℂ)
   (ε : ℝ)
 -- given
@@ -261,7 +259,7 @@ lemma entry9_P_closed
     have hden : Real.sin ε * ‖w‖ ≤ ‖w + ((m : ℂ) + 1)‖ := by
       have hcast : ((m : ℂ) + 1) = ((((m : ℝ) + 1 : ℝ)) : ℂ) := by push_cast; ring
       rw [hcast]
-      exact sector_add_real_ge w ε hεpos hεlt h0 h1 ((m : ℝ) + 1) (by positivity)
+      exact main w ε hεpos hεlt h0 h1 ((m : ℝ) + 1) (by positivity)
     have hpos : (0 : ℝ) < Real.sin ε * ‖w‖ := mul_pos hs hwpos
     simp only [hg]
     rw [norm_div, norm_mul, norm_pow, norm_natCast]
@@ -383,9 +381,7 @@ lemma entry9_P_closed
     field_simp
   rw [hPeq, tsum_mul_left, ← hCauchy, hF, mul_left_comm, hG]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [K_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
@@ -445,9 +441,7 @@ private lemma K_summable (a b x : ℂ) (n : ℕ) :
         rw [h2succ, hXsucc, mul_pow]
         ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [geom_remainder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
@@ -482,9 +476,7 @@ private lemma geom_remainder (c z : ℂ) (n : ℕ) (hzne : z ≠ 0) (hzc : z + c
   field_simp
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [diff_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
@@ -544,7 +536,7 @@ private lemma diff_identity (a b x z w : ℂ) (ε : ℝ) (n : ℕ)
       have hden : Real.sin ε * ‖w‖ ≤ ‖w + ((m : ℂ) + 1)‖ := by
         have hcast : ((m : ℂ) + 1) = ((((m : ℝ) + 1 : ℝ)) : ℂ) := by push_cast; ring
         rw [hcast]
-        exact sector_add_real_ge w ε hεpos hεlt h1 h2 _ (by positivity)
+        exact main w ε hεpos hεlt h1 h2 _ (by positivity)
       have hpos : (0 : ℝ) < Real.sin ε * ‖w‖ := mul_pos hs hwpos
       simp only [hg]
       rw [norm_div, norm_mul, norm_pow, norm_natCast]
@@ -617,9 +609,7 @@ private lemma diff_identity (a b x z w : ℂ) (ε : ℝ) (n : ℕ)
   rw [hswap, hPform, ← mul_sub, hdiff]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [final_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
@@ -643,7 +633,7 @@ private lemma final_bound (a b x z w : ℂ) (ε : ℝ) (n : ℕ)
     have hle : Real.sin ε * ‖w‖ ≤ ‖w + ((r : ℂ) + 1)‖ := by
       have hcast : ((r : ℂ) + 1) = ((((r : ℝ) + 1 : ℝ)) : ℂ) := by push_cast; ring
       rw [hcast]
-      exact sector_add_real_ge w ε hεpos hεlt h1 h2 _ (by positivity)
+      exact main w ε hεpos hεlt h1 h2 _ (by positivity)
     have hpos : 0 < ‖w + ((r : ℂ) + 1)‖ := lt_of_lt_of_le (mul_pos hs hwpos) hle
     exact norm_pos_iff.mp hpos
   have hbw : b * w = z + a := by
@@ -695,7 +685,7 @@ private lemma final_bound (a b x z w : ℂ) (ε : ℝ) (n : ℕ)
     have hform : z + (a + b * ((m : ℂ) + 1)) = b * (w + ((m : ℂ) + 1)) := by
       linear_combination -hbw
     have hcast : ((m : ℂ) + 1) = ((((m : ℝ) + 1 : ℝ)) : ℂ) := by push_cast; ring
-    have hsec := sector_add_real_ge w ε hεpos hεlt h1 h2 ((m : ℝ) + 1) (by positivity)
+    have hsec := main w ε hεpos hεlt h1 h2 ((m : ℝ) + 1) (by positivity)
     rw [← hcast] at hsec
     have hden : ‖b‖ * Real.sin ε * ‖w‖ ≤ ‖z + (a + b * ((m : ℂ) + 1))‖ := by
       rw [hform, norm_mul, mul_assoc]
@@ -797,15 +787,13 @@ private lemma final_bound (a b x z w : ℂ) (ε : ℝ) (n : ℕ)
   rw [hdiff_eq, hgnorm]
   exact hfin
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 /--
 [ramanujan_part1_ch3_entry9_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry9Odd.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_entry9_odd
+private lemma ramanujan_part1_ch3_entry9_odd
   {a b x : ℂ}
   {ε : ℝ}
   {n : ℕ}
@@ -838,8 +826,9 @@ lemma ramanujan_part1_ch3_entry9_odd
   obtain ⟨h1, h2⟩ := hsec
   exact final_bound a b x z w ε n hεpos hεlt hb h1 h2 hWa hW1 hz
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-28
+
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9Odd.sector_add_real_ge := main

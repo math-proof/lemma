@@ -266,10 +266,10 @@ const self = new Vue({
 				sidebarWidth: 260,
 				sidebarResizing: false,
 				textSel: null,          // cross-row selection in the editable diff pane: { anchor, focus } gIdx
-				settingsLoaded: false,  // true once api/settings.json has been applied
+				settingsLoaded: false,  // true once the browser cache has been applied
 				settingsTimer: null,
 				settingsDirty: false,   // a debounced save is pending (flushed on pagehide)
-				settingsBaseline: null, // snapshot last persisted; saves send only deltas
+				settingsBaseline: null, // snapshot last written to localStorage
 				// Search view: the query/results state is owned by Search.vue; the
 				// parent keeps the search editor tab, the hovered path (copy path),
 				// the details toggle, and history (persisted).
@@ -280,8 +280,6 @@ const self = new Vue({
 				searchEditors: [],
 				searchEditorActiveId: null,
 				searchEditorSeq: 0,
-				// Queries executed in the editor find/replace panel (CodeMirror).
-				findHistory: [],
 		};
 	},
 
@@ -433,7 +431,7 @@ const self = new Vue({
 			if (this.isPlainFile) return this.plainText !== this.plainOriginal;
 			return isDiffDirty(this.diff && this.diff.rows, this.edits);
 		},
-		/* UI state persisted to .vscode/frontend.json (gitignored). */
+		/* UI state persisted in this browser (localStorage). */
 		persistentSettings() {
 			return {
 				activity: this.currentActivity,
@@ -448,7 +446,6 @@ const self = new Vue({
 				changesOpen: this.SourceControl?.changesOpen ?? true,
 				openEditorsOpen: this.openEditorsOpen,
 				leftPanePct: this.leftPanePct,
-				findHistory: this.findHistory,
 				previewFile: previewTabSetting(this.previewTab),
 				openFiles: this.plainTabs.filter((t) => !t.untitled).map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
 				activeTab: this.selected
@@ -477,10 +474,7 @@ const self = new Vue({
 				this.settingsDirty = true;
 				clearTimeout(this.settingsTimer);
 				this.settingsTimer = setTimeout(() => {
-					this.settingsDirty = false;
-					axios.post('api/settings', patch)
-						.then(() => { this.settingsBaseline = snapshot; })
-						.catch(() => {});
+					this.writeLocalSettings(snapshot);
 				}, 400);
 			},
 		},
@@ -919,9 +913,7 @@ const self = new Vue({
 			window.addEventListener('mouseup', onUp);
 			e.preventDefault();
 		},
-		/* Only the keys that changed since the last save are POSTed. A second
-		   page (or a restored older session) therefore cannot overwrite unrelated
-		   settings — notably the search sidebar state — with its own stale copy. */
+		/* Only the keys that changed since the last write are stored. */
 		settingsPatch() {
 			const snapshot = JSON.parse(JSON.stringify(this.persistentSettings));
 			const base = this.settingsBaseline || {};
@@ -932,36 +924,36 @@ const self = new Vue({
 			return { patch, snapshot };
 		},
 
-		/* A reload/close can beat the 400 ms save debounce (a search then a quick
-		   reload would lose the new history entry), so flush a pending save while
-		   the page is going away. sendBeacon keeps the request alive during unload. */
+		/* A reload/close can beat the 400 ms save debounce, so flush a pending
+		   write while the page is going away. localStorage is synchronous. */
 		flushSettings() {
 			if (!this.settingsLoaded || !this.settingsDirty) return;
 			clearTimeout(this.settingsTimer);
-			this.settingsDirty = false;
-			try {
-				const { patch, snapshot } = this.settingsPatch();
-				if (!Object.keys(patch).length) return;
-				this.settingsBaseline = snapshot;
-				const body = JSON.stringify(patch);
-				if (navigator.sendBeacon) {
-					navigator.sendBeacon('api/settings', new Blob([body], { type: 'application/json' }));
-				} else {
-					fetch('api/settings', {
-						method: 'POST',
-						headers: { 'Content-Type': 'application/json' },
-						body,
-						keepalive: true,
-					}).catch(() => {});
-				}
-			} catch { /* non-fatal: the next save will retry */ }
+			const { patch, snapshot } = this.settingsPatch();
+			if (!Object.keys(patch).length) { this.settingsDirty = false; return; }
+			this.writeLocalSettings(snapshot);
 		},
 
-		async loadSettings() {
-			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct', 'findHistory'];
+		readLocalSettings() {
 			try {
-				const { data } = await axios.get('api/settings.json');
-				const s = (data && data.settings) || {};
+				const raw = JSON.parse(localStorage.getItem('lean.vscode.frontend') || 'null');
+				return raw && typeof raw === 'object' ? raw : null;
+			} catch {
+				return null;
+			}
+		},
+
+		writeLocalSettings(snapshot) {
+			const saved = snapshot || JSON.parse(JSON.stringify(this.persistentSettings));
+			try { localStorage.setItem('lean.vscode.frontend', JSON.stringify(saved)); } catch { /* private mode */ }
+			this.settingsBaseline = saved;
+			this.settingsDirty = false;
+		},
+
+		loadSettings() {
+			const keys = ['activity', 'panelOpen', 'panelHeight', 'panelMaximized', 'sidebarWidth', 'viewAsTree', 'showWhitespace', 'foldsCollapsed', 'stagedOpen', 'changesOpen', 'openEditorsOpen', 'leftPanePct'];
+			try {
+				const s = this.readLocalSettings() || {};
 				for (const k of keys) {
 					if (k === 'activity') {
 						// ActivityBar owns this field; push the restored value into it.
@@ -982,12 +974,8 @@ const self = new Vue({
 				}
 				this.searchSidebarState = s.searchSidebar && typeof s.searchSidebar === 'object'
 					? s.searchSidebar : null;
-				// Migration: older settings kept the query history and the details
-				// toggle as top-level keys; fold them into the sidebar state that
-				// Search.vue now owns.
+				// Older settings kept the details toggle as a top-level key.
 				const sidebar = { ...(this.searchSidebarState || {}) };
-				if (!Array.isArray(sidebar.history) && Array.isArray(s.searchHistory))
-					sidebar.history = s.searchHistory;
 				if (typeof sidebar.detailsOpen !== 'boolean' && typeof s.searchDetailsOpen === 'boolean')
 					sidebar.detailsOpen = s.searchDetailsOpen;
 				if (Object.keys(sidebar).length) this.searchSidebarState = sidebar;
@@ -1029,7 +1017,7 @@ const self = new Vue({
 					this.activateFirstOpenEditor();
 				this.trimOpenEditors();
 				for (const e of this.searchEditors) this.runSearchEditorQuery(e.id);
-			} catch { /* file missing / invalid → keep defaults */ }
+			} catch { /* unreadable cache → keep defaults */ }
 			this.settingsLoaded = true;
 			this.settingsBaseline = JSON.parse(JSON.stringify(this.persistentSettings));
 		},
@@ -1948,16 +1936,6 @@ const self = new Vue({
 	mounted() {
 		this.loadStatus();
 		this.loadSettings();
-		// The CodeMirror find panel keeps its own history (the browser's
-		// autofill popup is unreliable); it reads/writes this app-owned list.
-		window.__leanFindHistory = {
-			get: () => this.findHistory,
-			add: (q) => {
-				const v = String(q || '').trim();
-				if (!v) return;
-				this.findHistory = [v, ...this.findHistory.filter((x) => x !== v)].slice(0, 50);
-			},
-		};
 		// Capture phase: CodeMirror's keymap must not consume these chords.
 		// Alt+Left/Right preview the previous/next Open Editors entry and
 		// override the browser's Back/Forward navigation. Repeated arrows walk
@@ -1998,7 +1976,6 @@ const self = new Vue({
 		if (this.settingsTimer) clearTimeout(this.settingsTimer);
 		if (this._beforeUnload) window.removeEventListener('beforeunload', this._beforeUnload);
 		if (this._onPageHide) window.removeEventListener('pagehide', this._onPageHide);
-		if (window.__leanFindHistory) delete window.__leanFindHistory;
 		if (this._onEditorSwitchKeydown) window.removeEventListener('keydown', this._onEditorSwitchKeydown, true);
 		if (this._onEditorSwitchKeyup) window.removeEventListener('keyup', this._onEditorSwitchKeyup, true);
 		window.removeEventListener('blur', this.commitEditorSwitch);

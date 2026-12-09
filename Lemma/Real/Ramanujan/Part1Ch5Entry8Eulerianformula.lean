@@ -1,28 +1,29 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Ramanujan.Part1Ch5Entry8Eulerianformula
+module
+
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.Ramanujan.Part1Ch5Entry8Eulerianformula
+
+@[expose] public section
+
 open scoped Nat Real BigOperators Polynomial ContDiff
-open Filter Finset Complex Topology Entry4
+open Filter Finset Complex Topology MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry4
 open PowerSeries
 open MathlibExt.Analysis.Ramanujan.Part1Ch5
-open Entry8Eulerianformula
+open MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
-[eulerian_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-private lemma eulerian_zero : ∀ (n : ℕ), eulerianNumber n 0 = 1 := by
+private lemma main : ∀ (n : ℕ), eulerianNumber n 0 = 1 := by
   intro n
   induction n with
   | zero => exact eulerianNumber.eq_1
   | succ n ih => rw [eulerianNumber.eq_3 0 n]; simp [ih]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [eulerian_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -45,9 +46,7 @@ private lemma eulerian_vanish : ∀ (n k : ℕ), n ≤ k → 1 ≤ n → euleria
       have h3 : eulerianNumber (m + 1) k = 0 := ih k (by omega) (by omega)
       rw [h3, mul_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [shift_sum_gen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -63,9 +62,7 @@ private lemma shift_sum_gen {R : Type*} [Semiring R] (n : ℕ) (c f : ℕ → R)
     conv_rhs => rw [Finset.sum_range_succ]
     rw [ih, ite_eq_right (by omega : n + 1 ≠ 0), Nat.add_sub_cancel]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [shift_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -76,9 +73,7 @@ private lemma shift_sum (n : ℕ) (c f : ℕ → ℕ) :
   ∑ j ∈ range n, c (j + 1) * f j :=
   shift_sum_gen n c f
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [rowsum_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -119,9 +114,7 @@ private lemma rowsum_nat (n : ℕ) :
     rw [Finset.sum_range_succ]
   rw [hB, hA, add_right_comm, hre, hC, ← mul_add, Finset.sum_range_succ]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_succ_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -136,9 +129,7 @@ private lemma psi_succ_neg_one (n : ℕ) :
   intro k _
   rw [neg_neg, one_pow, mul_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_bridge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -158,9 +149,7 @@ private lemma psi_bridge (n : ℕ) :
       exact_mod_cast eulerian_vanish (n + 1) (n + 1) le_rfl (by omega)
     rw [hv, add_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -181,9 +170,7 @@ private lemma psi_neg_one (n : ℕ) : chapter5Psi n (-1 : ℂ) = (n.factorial : 
     push_cast
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [rescale_pres_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -202,9 +189,7 @@ private lemma rescale_pres_mul (a : ℂ) (f g : PowerSeries ℂ) :
   rw [← hij', pow_add]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hBcoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -215,9 +200,7 @@ private lemma hBcoeff (n : ℕ) : coeff n (bernoulliPowerSeries ℂ) =
   rw [bernoulliPowerSeries, coeff_mk, map_div₀]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hLcoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -227,9 +210,7 @@ private lemma hLcoeff (n : ℕ) : coeff n psL =
   (1 - (2 : ℂ) ^ (n + 1)) * (bernoulli (n + 1) : ℂ) / ((n + 1).factorial : ℂ) := by
   rw [psL, coeff_mk]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hE1m](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -242,9 +223,7 @@ private lemma hE1m : PowerSeries.exp ℂ - 1 ≠ 0 := by
   rw [coeff_exp] at h1
   simp at h1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hXL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -264,9 +243,7 @@ private lemma hXL : PowerSeries.X * psL =
     simp only [map_sub, hBcoeff, coeff_rescale]
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [e2rescale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -277,9 +254,7 @@ private lemma e2rescale : (PowerSeries.exp ℂ) ^ 2 =
   have h := PowerSeries.exp_pow_eq_rescale_exp (A := ℂ) 2
   simpa using h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hsubrescale](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -294,9 +269,7 @@ private lemma hsubrescale : PowerSeries.rescale (2 : ℂ) (PowerSeries.exp ℂ -
   | zero => simp
   | succ n => simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hB2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -307,9 +280,7 @@ private lemma hB2 : PowerSeries.rescale (2 : ℂ) (bernoulliPowerSeries ℂ) *
   rw [← hsubrescale, rescale_pres_mul, bernoulliPowerSeries_mul_exp_sub_one,
     PowerSeries.rescale_X, map_ofNat]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hD](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -333,9 +304,7 @@ private lemma hD : (bernoulliPowerSeries ℂ -
   rw [e1, sub_mul, hB2, e3]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -349,9 +318,7 @@ private lemma hL : psL * (PowerSeries.exp ℂ + 1) = 1 := by
     rw [e, hXL, hD, one_mul]
   exact mul_right_cancel₀ PowerSeries.X_ne_zero h1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hev](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -363,9 +330,7 @@ private lemma hev : ∀ᶠ x : ℂ in nhds 0, Complex.exp x + 1 ≠ 0 := by
   have hne : (fun x : ℂ => Complex.exp x + 1) 0 ≠ 0 := by simp [Complex.exp_zero]
   exact hcont.eventually_ne hne
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [heq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -375,9 +340,7 @@ private lemma heq : (auxF * auxG) =ᶠ[nhds (0:ℂ)] fun _ => 1 := by
   filter_upwards [hev] with x hx
   exact div_mul_cancel₀ 1 hx
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hgCont](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -389,9 +352,7 @@ private lemma hgCont : ∀ m : ℕ, ContDiffAt ℂ (↑m) auxG 0 := by
     ContDiffAt.add Complex.contDiff_exp.contDiffAt contDiff_const.contDiffAt
   exact hg
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hfCont](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -406,9 +367,7 @@ private lemma hfCont : ∀ m : ℕ, ContDiffAt ℂ (↑m) auxF 0 := by
     (by simp [Complex.exp_zero])
   exact h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hexpfun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -420,9 +379,7 @@ private lemma hexpfun : ∀ j : ℕ, iteratedDeriv j Complex.exp = Complex.exp :
   | zero => exact iteratedDeriv_zero
   | succ j ih => rw [iteratedDeriv_succ, ih, Complex.deriv_exp]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hgval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -435,9 +392,7 @@ private lemma hgval : ∀ j : ℕ, iteratedDeriv j auxG 0 = 1 + (if j = 0 then (
   have hfun : (Complex.exp + fun _ : ℂ => (1:ℂ)) = auxG := rfl
   rwa [hfun, hexpfun j, Complex.exp_zero, iteratedDeriv_const] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hTcoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -446,9 +401,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 private lemma hTcoeff (n : ℕ) : coeff n auxT = iteratedDeriv n auxF 0 / (n.factorial : ℂ) := by
   rw [auxT, coeff_mk]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hEcoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -458,9 +411,7 @@ private lemma hEcoeff (j : ℕ) : coeff j (PowerSeries.exp ℂ) = 1 / ((j.factor
   rw [coeff_exp]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hScoeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -476,9 +427,7 @@ private lemma hScoeff (j : ℕ) : coeff j (PowerSeries.exp ℂ + 1) =
   · rw [ite_eq_right hj]
     simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [termid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -496,9 +445,7 @@ private lemma termid (n i : ℕ) (hi : i ≤ n) (d e : ℂ) :
   rw [div_mul_div_comm, div_eq_div_iff (mul_ne_zero hfi hfj) hfn]
   linear_combination -(d * e) * h1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hTS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -529,9 +476,7 @@ private lemma hTS : auxT * (PowerSeries.exp ℂ + 1) = 1 := by
     simp
   · simp only [hn, ite_false, zero_div]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hTL](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -544,9 +489,7 @@ private lemma hTL : auxT = psL := by
   have e3 : (auxT * (PowerSeries.exp ℂ + 1)) * psL = psL := by rw [hTS, one_mul]
   rw [e1, e2, e3]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [dval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -564,8 +507,8 @@ private lemma dval : ∀ j : ℕ, iteratedDeriv j auxF 0 =
     ((((j + 1 : ℕ))) : ℂ) * (j.factorial : ℂ) := by
     exact_mod_cast Nat.factorial_succ j
   rw [hfact] at hcj
-  calc iteratedDeriv j auxF 0
-    = (j.factorial : ℂ) * (iteratedDeriv j auxF 0 / (j.factorial : ℂ)) := by
+  calc
+    _ = (j.factorial : ℂ) * (iteratedDeriv j auxF 0 / (j.factorial : ℂ)) := by
       rw [← mul_div_assoc, mul_div_cancel_left₀ _ hfj]
     _ = (j.factorial : ℂ) * ((1 - (2 : ℂ) ^ (j + 1)) * (bernoulli (j + 1) : ℂ) /
       (((((j + 1 : ℕ))) : ℂ) * (j.factorial : ℂ))) := by rw [hcj]
@@ -573,9 +516,7 @@ private lemma dval : ∀ j : ℕ, iteratedDeriv j auxF 0 =
       rw [← mul_div_assoc, mul_comm (j.factorial : ℂ) _,
         mul_div_mul_right _ _ hfj, ecast]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psiPoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -589,9 +530,7 @@ private lemma psiPoly_eval (m : ℕ) (p : ℂ) :
   intro k _
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psiPoly_deriv_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -609,9 +548,7 @@ private lemma psiPoly_deriv_sum (m : ℕ) (p : ℂ) : (psiPoly m).derivative.eva
     Polynomial.derivative_X, Polynomial.eval_one]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_rec_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -686,9 +623,7 @@ private lemma psi_rec_sum (m : ℕ) (hm : 1 ≤ m) (p : ℂ) :
   rw [hA, hB, eA, eD, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
   exact Finset.sum_congr rfl key
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -697,11 +632,9 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 private lemma psi_one (p : ℂ) : chapter5Psi 1 p = 1 := by
   unfold chapter5Psi
   rw [ite_eq_right (by omega : (1:ℕ) ≠ 0)]
-  simp [eulerian_zero]
+  simp [main]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psiPoly_eval_gen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -715,9 +648,7 @@ private lemma psiPoly_eval_gen (n : ℕ) (hn : n ≠ 0) (p : ℂ) :
   intro k _
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psi_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -737,9 +668,7 @@ private lemma psi_recurrence (m : ℕ) (hm : 1 ≤ m) (p : ℂ) :
   rw [h1, h2, psiPoly_deriv_sum]
   exact psi_rec_sum m hm p
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hEplus1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -750,9 +679,7 @@ private lemma hEplus1 (x : ℂ) :
   have h := (Complex.hasDerivAt_exp x).add_const (1:ℂ)
   simpa using h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [div_cleanup](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -768,9 +695,7 @@ private lemma div_cleanup (u V w q w2 : ℂ) (n : ℕ) (hV : V ≠ 0) (hVeq : V 
   simp only [Nat.cast_add, Nat.cast_one]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psiDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -788,7 +713,8 @@ private lemma psiDeriv : ∀ n : ℕ, ∀ _hn : 1 ≤ n, ∀ x : ℂ, Complex.ex
       have e : (0:ℂ) * (Complex.exp x + 1) - 1 * Complex.exp x = -Complex.exp x := by ring
       rwa [e] at hdiv
     have h2 : iteratedDeriv 1 auxF x = -Complex.exp x / (Complex.exp x + 1)^2 := by
-      rwa [iteratedDeriv_one]
+      rw [iteratedDeriv_one]
+      exact h1.deriv
     rw [h2, psi_one]
     ring
   | succ n hmn ih =>
@@ -855,9 +781,7 @@ private lemma psiDeriv : ∀ n : ℕ, ∀ _hn : 1 ≤ n, ∀ x : ℂ, Complex.ex
         (chapter5Psi (n+1) (Complex.exp x)) n hx rfl hrec
     rw [hstep, hconv]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [psivalue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -885,9 +809,7 @@ private lemma psivalue (n : ℕ) (hn : 1 ≤ n) : chapter5Psi n (1:ℂ) =
   rw [eq_div_iff hm]
   linear_combination hP'
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [aux_exp_add_one_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -919,9 +841,7 @@ private lemma aux_exp_add_one_ne (z : ℂ) (hz : ‖z‖ < Real.pi) :
   rw [one_mul] at hle
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [fDiffBall](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -942,9 +862,7 @@ private lemma fDiffBall : DifferentiableOn ℂ auxF (Metric.ball (0:ℂ) Real.pi
   have h := DifferentiableOn.div h1 h2 h3
   exact h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hasSumBernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -969,9 +887,7 @@ private lemma hasSumBernoulli (z : ℂ) (hz : ‖z‖ < Real.pi) :
     field_simp
   rwa [heq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [hasSumPsi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
@@ -1020,15 +936,13 @@ private lemma hasSumPsi (z : ℂ) (hz : ‖z‖ < Real.pi) :
       ring
   rwa [heq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [chapter5Entry8_exp_add_one_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma chapter5Entry8_exp_add_one_ne
+private lemma chapter5Entry8_exp_add_one_ne
   {z : ℂ}
 -- given
   (hz : ‖z‖ < Real.pi) :
@@ -1037,30 +951,26 @@ lemma chapter5Entry8_exp_add_one_ne
 -- proof
   aux_exp_add_one_ne z hz
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [chapter5Entry8_psi_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma chapter5Entry8_psi_neg_one
+private lemma chapter5Entry8_psi_neg_one
   {n : ℕ} :
 -- imply
   chapter5Psi n (-1 : ℂ) = (n.factorial : ℂ) :=
 -- proof
   psi_neg_one n
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [chapter5Entry8_psi_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma chapter5Entry8_psi_one
+private lemma chapter5Entry8_psi_one
   {n : ℕ}
 -- given
   (hn : 1 ≤ n) :
@@ -1071,15 +981,13 @@ lemma chapter5Entry8_psi_one
 -- proof
   psivalue n hn
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [chapter5Entry8_hasSum_bernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma chapter5Entry8_hasSum_bernoulli
+private lemma chapter5Entry8_hasSum_bernoulli
   {z : ℂ}
 -- given
   (hz : ‖z‖ < Real.pi) :
@@ -1089,15 +997,13 @@ lemma chapter5Entry8_hasSum_bernoulli
 -- proof
   hasSumBernoulli z hz
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [chapter5Entry8_hasSum_psi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma chapter5Entry8_hasSum_psi
+private lemma chapter5Entry8_hasSum_psi
   {z : ℂ}
 -- given
   (hz : ‖z‖ < Real.pi) :
@@ -1107,15 +1013,13 @@ lemma chapter5Entry8_hasSum_psi
 -- proof
   hasSumPsi z hz
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula
 
 /--
 [ramanujan_part1_ch5_entry8_eulerianformula](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry8Eulerianformula.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch5_entry8_eulerianformula
+private lemma ramanujan_part1_ch5_entry8_eulerianformula
   {n : ℕ}
   {z : ℂ}
 -- given
@@ -1132,12 +1036,64 @@ lemma ramanujan_part1_ch5_entry8_eulerianformula
     HasSum (chapter5Entry8PsiTerm z)
     (1 / (Complex.exp z + 1)) := by
 -- proof
-  exact ⟨chapter5Entry8_exp_add_one_ne z hz, chapter5Entry8_psi_neg_one n,
-    chapter5Entry8_psi_one n hn, chapter5Entry8_hasSum_bernoulli z hz,
-    chapter5Entry8_hasSum_psi z hz⟩
+  exact ⟨chapter5Entry8_exp_add_one_ne (z := z) hz, chapter5Entry8_psi_neg_one (n := n),
+    chapter5Entry8_psi_one (n := n) hn, chapter5Entry8_hasSum_bernoulli (z := z) hz,
+    chapter5Entry8_hasSum_psi (z := z) hz⟩
 end
 
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-26
+
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.eulerian_zero := main
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.eulerian_vanish := eulerian_vanish
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.shift_sum_gen := shift_sum_gen
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.shift_sum := shift_sum
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.rowsum_nat := rowsum_nat
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_succ_neg_one := psi_succ_neg_one
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_bridge := psi_bridge
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_neg_one := psi_neg_one
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.rescale_pres_mul := rescale_pres_mul
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hBcoeff := hBcoeff
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hLcoeff := hLcoeff
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hE1m := hE1m
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hXL := hXL
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.e2rescale := e2rescale
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hsubrescale := hsubrescale
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hB2 := hB2
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hD := hD
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hL := hL
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hev := hev
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.heq := heq
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hgCont := hgCont
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hfCont := hfCont
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hexpfun := hexpfun
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hgval := hgval
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hTcoeff := hTcoeff
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hEcoeff := hEcoeff
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hScoeff := hScoeff
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.termid := termid
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hTS := hTS
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hTL := hTL
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.dval := dval
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psiPoly_eval := psiPoly_eval
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psiPoly_deriv_sum := psiPoly_deriv_sum
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_rec_sum := psi_rec_sum
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_one := psi_one
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psiPoly_eval_gen := psiPoly_eval_gen
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psi_recurrence := psi_recurrence
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hEplus1 := hEplus1
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.div_cleanup := div_cleanup
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psiDeriv := psiDeriv
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.psivalue := psivalue
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.aux_exp_add_one_ne := aux_exp_add_one_ne
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.fDiffBall := fDiffBall
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hasSumBernoulli := hasSumBernoulli
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.hasSumPsi := hasSumPsi
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.chapter5Entry8_exp_add_one_ne := chapter5Entry8_exp_add_one_ne
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.chapter5Entry8_psi_neg_one := chapter5Entry8_psi_neg_one
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.chapter5Entry8_psi_one := chapter5Entry8_psi_one
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.chapter5Entry8_hasSum_bernoulli := chapter5Entry8_hasSum_bernoulli
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.chapter5Entry8_hasSum_psi := chapter5Entry8_hasSum_psi
+public alias MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry8Eulerianformula.ramanujan_part1_ch5_entry8_eulerianformula := ramanujan_part1_ch5_entry8_eulerianformula

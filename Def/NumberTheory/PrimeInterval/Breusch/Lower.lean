@@ -6,6 +6,7 @@ public import Mathlib.Analysis.SpecialFunctions.Exponential
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Nat.Choose.Basic
+public import Mathlib.Data.Nat.Factorial.Basic
 public import Mathlib.Algebra.Divisibility.Basic
 public import Mathlib.Data.Nat.Cast.Field
 public import Def.NumberTheory.PrimeInterval.Breusch.Grid
@@ -28,6 +29,8 @@ bound `logF9`, following the `k = 9`, `Q = 210` case of Breusch's argument.
 
 
 namespace MathlibExt.NumberTheory.BreuschWanted.Internal
+
+open scoped Nat
 
 /-- Scaled factorial argument `10 * n * (Q9 / m)`. -/
 def N10m (m n : ℕ) : ℕ := 10 * n * (Q9 / m)

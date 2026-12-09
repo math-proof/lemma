@@ -148,7 +148,9 @@ const self = new Vue({
 
 	async mounted() {
 		this._onWindowResize = () => this.scheduleFit();
+		this._onPageVisibility = () => this.onPageVisibility();
 		window.addEventListener('resize', this._onWindowResize);
+		document.addEventListener('visibilitychange', this._onPageVisibility);
 		try {
 			const { data } = await axios.get('api/terminal/info.json');
 			this.enabled = data?.enabled === true;
@@ -163,6 +165,7 @@ const self = new Vue({
 
 	unmounted() {
 		window.removeEventListener('resize', this._onWindowResize);
+		document.removeEventListener('visibilitychange', this._onPageVisibility);
 		if (this._fitT) { clearTimeout(this._fitT); this._fitT = null; }
 		this.destroyTerminal();
 	},
@@ -172,8 +175,20 @@ const self = new Vue({
 		toggleMaximize() { emit('toggle-maximize'); },
 
 		scheduleFit() {
+			// A hidden browser tab reports a 0-size viewport. Sending that to the
+			// PTY makes htop redraw onto a broken grid.
+			if (document.hidden) return;
 			if (this._fitT) clearTimeout(this._fitT);
 			this._fitT = setTimeout(() => { this._fitT = null; this.fitTerminal(); }, 50);
+		},
+
+		/* Coming back to this tab: refit and force a redraw. htop repaints on the size signal. */
+		onPageVisibility() {
+			if (document.hidden) {
+				if (this._fitT) { clearTimeout(this._fitT); this._fitT = null; }
+				return;
+			}
+			requestAnimationFrame(() => this.fitTerminal(true));
 		},
 
 		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
@@ -286,7 +301,10 @@ const self = new Vue({
 				if (this._closing || this._xterm !== term || this._sessionEnded) return;
 				const n = (this._reconnects || 0) + 1;
 				this._reconnects = n;
-				term.write('\x1b[?1049l\r\n[terminal channel closed');
+				// Drop a half-parsed htop frame before the notice. Writing the
+				// notice into the alternate screen is what overlaps the two.
+				try { term.reset(); } catch { /* disposed */ }
+				term.write('\r\n[terminal channel closed');
 				if (n > 8) {
 					term.write(' — retrying; the shell session is preserved]\r\n');
 				} else {
@@ -320,23 +338,26 @@ const self = new Vue({
 		},
 		/* Reflow xterm to the panel viewport. Called on open, panel resize,
 		   maximize toggle, and window resize. */
-		fitTerminal() {
+		fitTerminal(force) {
+			if (document.hidden) return;
 			if (this._fit && this._xterm) {
 				try { this._fit.fit(); } catch { /* host not laid out yet */ }
 				this._renderTermDots();
-				this._sendPtySize();
+				this._sendPtySize(!!force);
 			}
 		},
 		/* Tell the PTY the grid xterm just fitted. htop redraws on that signal
-		   instead of painting the launch size over a resized viewport. */
-		_sendPtySize() {
+		   instead of painting the launch size over a resized viewport.
+		   `force` sends the size even when the numbers did not change, so a
+		   tab that was hidden still gets a repaint. */
+		_sendPtySize(force) {
 			const ws = this._ws;
 			if (!ws || ws.readyState !== 1 || !this._fit || !this._fit.proposeDimensions) return;
 			const dims = this._fit.proposeDimensions();
 			if (!dims || !dims.cols || !dims.rows) return;
 			const cols = Math.max(2, Math.min(300, dims.cols | 0));
 			const rows = Math.max(2, Math.min(200, dims.rows | 0));
-			if (this._ptyCols === cols && this._ptyRows === rows) return;
+			if (!force && this._ptyCols === cols && this._ptyRows === rows) return;
 			this._ptyCols = cols;
 			this._ptyRows = rows;
 			const buf = new Uint8Array(5);

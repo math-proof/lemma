@@ -8,11 +8,12 @@
  */
 import '../../client/js/py.js';
 import { compile, Lean, LeanModule } from '../../server/parser/lean.js';
+import { json2regex } from '../../server/parser/lean/json2regex.js';
 
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-left-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation']);
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
@@ -920,32 +921,177 @@ function preferUnicodePow(ctx, node) {
 }
 
 /**
- * `literal-left-comparison`: a comparison whose left operand is a numeric literal and whose right
- * operand is a variable (`2 ≤ n`) — write `n ≥ 2` instead. Only the four inequalities are
- * reversible (`≤ ↔ ≥`, `< ↔ >`); `=` / `≠` and filtered relations (`≤ᵐ[μ]`) stay quiet, and so
- * do compound operands (`2 ≤ n + 1`, `(1 : ℝ) < n`). Only lemma/theorem signatures
- * (given hypotheses and the conclusion) are inspected — proof bodies are ignored.
- * Warn only; the source is not rewritten.
+ * `literal-comparison`: put a decimal literal on the right of a value whose
+ * path is already expressive (`1 < ∛(f x)³` → `∛(f x)³ > 1`,
+ * `1 ≤ √x + √y` → `√x + √y ≥ 1`), but on the left of a complex binary/function
+ * value (`x + y ≥ 1` → `1 ≤ x + y`, `bfn x y ≥ 0` → `0 ≤ bfn x y`).
+ *
+ * `isComplexBinaryNode` follows `Bfn(left)(right)`: the base case requires a
+ * nonconstant left path and a right path of exactly `_`; the recursive case
+ * checks either side. Thus `x + y` is complex, while `√x + √y` (`Sqrt_` on the
+ * right), `x + 1` (`1`), and `0 + y` (constant left) are not. Named binary
+ * applications and big operators use the same test; anonymous local heads
+ * (`f x y`) do not supply a `Bfn` path. Property/index access is unary
+ * projection, and ascription types are ignored.
+ *
+ * `=` keeps the earlier `0 = B v v` normalization, including anonymous
+ * multi-argument applications; `≠`, filtered relations (`≤ᵐ[μ]`), and relations
+ * without a reversed glyph stay out. Only lemma/theorem signatures are
+ * inspected. Warn only; the source is not rewritten.
  * Not an AGENTS.md rule (user request via Random).
  */
 const FLIP_COMPARISON = { '≤': '≥', '≥': '≤', '<': '>', '>': '<' };
-const NOT_A_VARIABLE = new Set(['this', '_']);
+const NOT_A_VALUE = new Set(['this', '_']);
 
-function literalLeftComparison(ctx, node) {
+function pathRegexOf(node) {
+    if (!node || typeof node.toJSON !== 'function') return null;
+    try {
+        return json2regex(node.toJSON());
+    } catch {
+        return null;
+    }
+}
+
+/** A constant has a path with no variable hole (`0`, `1`, `π`, `√2`, …). */
+function isConstantPath(node) {
+    const regex = pathRegexOf(node);
+    return regex !== null && regex !== '_' && !regex.includes('_');
+}
+
+/**
+ * Whether a binary/function node still needs the literal on its left because
+ * its path cannot describe the right operand. For `Bfn(left)(right)`:
+ *   - base: `left` is not constant and `right` has path `_`;
+ *   - recursive: either side contains a complex binary node.
+ * `√x + √y` is therefore not complex: its right path is `Sqrt_`, giving a
+ * expressive `AddSqrtS` / `Add_Sqrt` token, while `x + y` ends in `_`.
+ */
+function isComplexBinaryNode(node, legacyEquality = false) {
+    const {
+        LeanBinary, LeanArgsSpaceSeparated, LeanBigOperator, LeanColon,
+        LeanProperty, LeanGet,
+    } = Lean.classes;
+    if (!node || typeof node !== 'object') return false;
+    // The type in `(value : Type)` is not part of the value's operation structure.
+    if (node instanceof LeanColon) return isComplexBinaryNode(node.lhs, legacyEquality);
+    // `LeanProperty` (`x.foo`) and `LeanGet` (`x[i]`) inherit LeanBinary but
+    // are unary projection/indexing syntax, not binary nodes.
+    const projectionOrIndex = node instanceof LeanProperty || node instanceof LeanGet;
+    const infixBinary = !projectionOrIndex && node instanceof LeanBinary;
+    const application = node instanceof LeanArgsSpaceSeparated && (node.args?.length ?? 0) >= 2;
+    const bigOperator = node instanceof LeanBigOperator;
+
+    if (legacyEquality) {
+        // Preserve the old `0 = B v v` / `0 = x + y` behavior: any infix binary
+        // node, or an application with a head and at least two arguments,
+        // qualifies. Named one-argument functions and big operators do not
+        // gain new equality warnings.
+        if (infixBinary) return true;
+        if (application && node.args.length >= 3) return true;
+        for (const child of node.args || []) {
+            if (isComplexBinaryNode(child, true)) return true;
+        }
+        return false;
+    }
+
+    // `Nat.succ n` / `f x` are unary applications, not `Bfn(_)(_)`; inspect
+    // their argument only when it itself contains a complex binary node.
+    if (application && node.args.length === 2) {
+        return isComplexBinaryNode(node.args[1]);
+    }
+
+    if (bigOperator) {
+        // Binder/domain (`i : Fin n`, `i ∈ s`) is invisible to the path. Only
+        // the body (args[1], when a binder slot exists) matters.
+        const body = node.args?.length > 1 ? node.args[1] : node.args?.[0];
+        if (pathRegexOf(body) === '_') return true;
+        return isComplexBinaryNode(body);
+    }
+
+    if (infixBinary || application) {
+        let left;
+        let right;
+        let namedHead = true;
+        if (application && !infixBinary) {
+            // `Bfn a xy`: args = [Bfn, a, xy]. The head is the function name,
+            // while `a` and `xy` are the binary node's two operands.
+            namedHead = pathRegexOf(node.args[0]) !== '_';
+            left = node.args[1];
+            right = node.args[node.args.length - 1];
+        } else {
+            left = node.lhs;
+            right = node.rhs;
+        }
+        if (namedHead && left && !isConstantPath(left) && pathRegexOf(right) === '_') return true;
+        if (left && isComplexBinaryNode(left)) return true;
+        if (right && isComplexBinaryNode(right)) return true;
+        // Applications with more than two explicit arguments can hide a
+        // complex node in a middle argument too.
+        if (application && !infixBinary) {
+            for (const child of node.args.slice(2, -1)) {
+                if (isComplexBinaryNode(child)) return true;
+            }
+        }
+        return false;
+    }
+
+    // Look through unary wrappers and parentheses to nested binary nodes.
+    for (const child of node.args || []) {
+        if (isComplexBinaryNode(child)) return true;
+    }
+    return false;
+}
+
+function contain_binary_operator_or_function(node) {
+    return isComplexBinaryNode(node);
+}
+
+function literalComparison(ctx, node) {
     const { LeanRelational, LeanToken } = Lean.classes;
-    if (!(node instanceof LeanRelational)) return;
-    const flip = FLIP_COMPARISON[node.operator];
-    if (!flip || node.superscript) return;
+    if (!(node instanceof LeanRelational) || node.superscript) return;
+    const flip = FLIP_COMPARISON[node.operator] ?? (node.operator === '=' ? '=' : null);
+    if (!flip) return;
+    // In `1 < x < 2`, the outer node has the inner relation as its LHS and the
+    // inner node has a relational parent. Rewriting either link changes the
+    // chain's grouping, so leave the whole chain alone.
+    let parent = node.parent;
+    while (parent && Lean.classes.LeanParenthesis && parent instanceof Lean.classes.LeanParenthesis) {
+        parent = parent.parent;
+    }
+    const nestedRelation = [node.lhs, node.rhs]
+        .some((side) => unwrapParens(side) instanceof LeanRelational);
+    if (nestedRelation || parent instanceof LeanRelational) return;
+
     const lhs = unwrapParens(node.lhs);
     const rhs = unwrapParens(node.rhs);
-    if (!(lhs instanceof LeanToken) || !(rhs instanceof LeanToken)) return;
-    const digit = lhs.text;
-    if (!/^\d+$/.test(digit)) return;
-    const name = rhs.text;
-    if (!/^\p{Ll}[\p{L}\p{N}_'!?]*$/u.test(name) || NOT_A_VARIABLE.has(name)) return;
-    ctx.warnAst('literal-left-comparison', node,
-        `\`${digit} ${node.operator} ${name}\` → \`${name} ${flip} ${digit}\`: write comparisons as \`(variable operator digit)\`; put the variable before the operator and the digit after it`,
-        1);
+    const lhsLiteral = lhs instanceof LeanToken && /^\d+$/.test(lhs.text) ? lhs.text : null;
+    const rhsLiteral = rhs instanceof LeanToken && /^\d+$/.test(rhs.text) ? rhs.text : null;
+    if (lhsLiteral && rhsLiteral) return;
+
+    if (lhsLiteral) {
+        if (rhs instanceof LeanToken && NOT_A_VALUE.has(rhs.text)) return;
+        const equality = node.operator === '=';
+        // Equality retains its broader multi-argument application test;
+        // inequalities use the path-token-sensitive predicate.
+        if (equality
+            ? !isComplexBinaryNode(rhs, true)
+            : contain_binary_operator_or_function(rhs)) return;
+        const valueText = String(rhs).trim();
+        if (!valueText) return;
+        ctx.warnAst('literal-comparison', node,
+            `\`${lhsLiteral} ${node.operator} ${valueText}\` → \`${valueText} ${flip} ${lhsLiteral}\`: write comparisons as \`(value operator digit)\`; put the value before the operator and the digit after it`,
+            2);
+        return;
+    }
+
+    if (rhsLiteral && node.operator !== '=') {
+        if (!contain_binary_operator_or_function(node.lhs)) return;
+        const valueText = String(node.lhs ?? '').trim();
+        if (!valueText) return;
+        ctx.warnAst('literal-comparison', node,
+            `\`${valueText} ${node.operator} ${rhsLiteral}\` → \`${rhsLiteral} ${flip} ${valueText}\`: put the constant on the left and reverse the relation, so the constant is retained in the lemma path instead of being dropped from a long LHS token`,
+            2);
+    }
 }
 
 /**
@@ -2138,8 +2284,10 @@ export function astRules(ctx, tree) {
             }
             // comparisons are style, so only the signature (given hypotheses + conclusion) is checked; proof
             // bodies (`have`, `show`, `rw`, `simp`, `exact`, …) may legitimately compare against a literal
-            if (enabled('literal-left-comparison')) {
-                for (const signatureNode of walk(node.assignment?.lhs)) literalLeftComparison(sink, signatureNode);
+            if (enabled('literal-comparison')) {
+                for (const signatureNode of walk(node.assignment?.lhs)) {
+                    literalComparison(sink, signatureNode);
+                }
             }
             if (enabled('fin-getelem-app')) finGetElemApp(ctx, sink, node);
             if (enabled('matrix-shape-notation')) matrixShapeNotation(ctx, sink, node);

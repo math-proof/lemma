@@ -11,7 +11,7 @@ module
 
 public import Mathlib
 public import Theorem.PowerSeries.InfiniteProducts2
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Theorem.RingTheory.LaurentSeries.Part3
 
 @[expose] public section

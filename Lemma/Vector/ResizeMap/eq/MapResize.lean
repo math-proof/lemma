@@ -1,5 +1,4 @@
 import Lemma.Vector.Eq.is.All_EqGetS
-import Lemma.Vector.GetMap.eq.UFnGet
 import Lemma.Vector.GetResize.eq.Ite_Get_Mod
 open Nat Vector
 
@@ -7,7 +6,7 @@ open Nat Vector
 /--
 attribute generated:
 - [path](?lemma=Vector.ResizeMap.eq.MapResize)
-- [comm](?lemma=Vector.ResizeMap.eq.MapResize)
+- [comm](?lemma=Vector.MapResize.eq.ResizeMap)
 -/
 @[path, comm]
 private lemma main
@@ -35,6 +34,26 @@ private lemma main
   rw [hmap, hR]
   split_ifs <;> aesop
 
+@[path, comm]
+private lemma Fun
+  [Zero α] [Zero β]
+  {f : α → β}
+-- given
+  (h0 : f 0 = 0)
+  (v : Fin n → α)
+  (m : ℕ) :
+-- imply
+  (v.map f).resize m = (v.resize m).map f := by
+-- proof
+  funext i
+  have hL := GetResize.eq.Ite_Get_Mod.fun (v.map f) i
+  have hR := GetResize.eq.Ite_Get_Mod.fun v i
+  change ((v.map f).resize m)[i] = f (v.resize m)[i]
+  rw [hL, hR]
+  split_ifs with h
+  · rfl
+  · exact h0.symm
+
 
 -- created on 2026-08-12
--- updated on 2026-11-20
+-- updated on 2026-12-09

@@ -21,7 +21,7 @@ public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Intrinsic
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Manifolds
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Minkowski
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.NormalCurvature
-public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.PlaneCurves
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.PlaneCurves
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.SchwarzPick
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.SpaceCurves
 public import Def.v1.Atlas.DifferentialGeometry.code.DegreeTheory

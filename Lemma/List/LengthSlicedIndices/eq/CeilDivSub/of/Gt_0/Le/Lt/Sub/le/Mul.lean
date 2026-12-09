@@ -1,6 +1,5 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Mathlib
 public import Def.Data.List.Slice
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.Nat.LeCoeS.is.Le

@@ -1,4 +1,4 @@
-import Theorem.List.GetPermute__Neg.eq.Ite.of.GtLength
+import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
 import Notation.Data.Tensor.Permute
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 open List Tensor

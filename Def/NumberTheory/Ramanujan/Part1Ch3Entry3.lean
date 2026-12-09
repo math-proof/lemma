@@ -17,7 +17,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 public import Mathlib.Topology.Defs.Filter
 public import Def.NumberTheory.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
 public import Theorem.Nat.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
-public import Theorem.Nat.Ramanujan.Part1Ch3Entry9Odd
+public import Lemma.Nat.Ramanujan.Part1Ch3Entry9Odd
 public import Def.NumberTheory.Ramanujan.Part1Ch3Entry9Odd
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset

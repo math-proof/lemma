@@ -4,7 +4,7 @@ public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.NumberTheory.NumberField.Basic
 public import Mathlib.RingTheory.Trace.Basic
-public import Mathlib.Set.Algebra.RestrictedProduct.Basic
+public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
 public import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 public import Mathlib.Topology.UniformSpace.UniformEmbedding
 public import Mathlib.Topology.DenseEmbedding

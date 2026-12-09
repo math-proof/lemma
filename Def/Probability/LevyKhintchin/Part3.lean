@@ -45,3 +45,24 @@ noncomputable def lkCompoundPoisson (ρ : Measure ℝ) : Measure ℝ :=
   Measure.sum fun n : ℕ ↦ lkPoissonCoeff ρ n • lkConvPow ρ n
 
 end MetaMathlibExt
+
+namespace MetaMathlibExt
+
+public theorem lkPoissonCoeff_toReal (ρ : Measure ℝ) (n : ℕ) :
+  (lkPoissonCoeff ρ n).toReal =
+    Real.exp (-ρ.real Set.univ) / (n.factorial : ℝ) := by
+  rw [lkPoissonCoeff, ENNReal.toReal_ofReal]
+  positivity
+
+public theorem lk_integrable_exp_mul_I (ρ : Measure ℝ) [IsFiniteMeasure ρ] (t : ℝ) :
+  Integrable (fun x : ℝ ↦ Complex.exp (Complex.I * (t : ℂ) * (x : ℂ))) ρ := by
+  have h_cont : Continuous
+    (fun x : ℝ ↦ Complex.exp (Complex.I * (t : ℂ) * (x : ℂ))) := by fun_prop
+  refine Integrable.of_bound h_cont.stronglyMeasurable.aestronglyMeasurable 1 ?_
+  exact ae_of_all ρ fun x ↦ by
+    rw [show Complex.I * (t : ℂ) * (x : ℂ) = ((t * x : ℝ) : ℂ) * Complex.I by
+      push_cast
+      ring]
+    rw [Complex.norm_exp_ofReal_mul_I]
+
+end MetaMathlibExt

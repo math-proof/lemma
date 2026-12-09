@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
 public import Theorem.LaurentSeries.LaurentSeries
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Theorem.Combinatorics.Young.MonomialSymmetric.Part3
 open scoped Polynomial
 open MvPolynomial Finset Equiv

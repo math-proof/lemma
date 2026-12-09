@@ -31,11 +31,38 @@ open Filter MeasureTheory
 
 open scoped Pointwise
 
-noncomputable def pickAffineBasis (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
+@[expose] noncomputable def pickAffineBasis (u v : Fin 2 → ℤ) (h : pickDet u v ≠ 0) :
     AffineBasis (Fin 3) ℝ (Fin 2 → ℝ) :=
   let t : Affine.Simplex ℝ (Fin 2 → ℝ) 2 :=
     ⟨pickTrianglePoints u v h, pick_trianglePoints_affineIndependent u v h⟩
   AffineBasis.mk (pickTrianglePoints u v h) (pick_trianglePoints_affineIndependent u v h)
     (t.affineSpan_eq_top (by simp))
+
+public theorem pick_coord_eq_basisOf_repr (a : AffineBasis (Fin 3) ℝ (Fin 2 → ℝ))
+  (ha0 : a 0 = 0) (j : {i : Fin 3 // i ≠ 0}) (x : Fin 2 → ℝ) :
+  a.coord j x = (a.basisOf 0).repr x j := by
+  let f : (Fin 2 → ℝ) →ᵃ[ℝ] ℝ :=
+    ((Finsupp.lapply j).comp (a.basisOf 0).repr.toLinearMap).toAffineMap
+  have hfa : f = a.coord j := by
+    apply AffineMap.ext_on a.tot
+    rintro _ ⟨i, rfl⟩
+    obtain rfl | hi := eq_or_ne i 0
+    · calc
+      f (a 0) = 0 := by simp [f, ha0]
+      _ = a.coord (j : Fin 3) (a 0) := (a.coord_apply_ne j.property).symm
+    · let q : {i : Fin 3 // i ≠ 0} := ⟨i, hi⟩
+      change ((a.basisOf 0).repr (a i)) j = a.coord (j : Fin 3) (a i)
+      have hb : a i = a.basisOf 0 q := by simp [q, ha0]
+      conv_lhs => rw [hb, Module.Basis.repr_self]
+      rw [a.coord_apply, Finsupp.single_apply]
+      by_cases hq : q = j
+      · have hji : (j : Fin 3) = i := congrArg Subtype.val hq.symm
+        simp [hq, hji]
+      · have hji : (j : Fin 3) ≠ i := by
+          intro hij
+          exact hq (Subtype.ext hij.symm)
+        simp [hq, hji]
+  rw [← hfa]
+  rfl
 
 end MetaMathlibExt

@@ -22,7 +22,7 @@ LICENSE file in the root directory of this source tree.
 -/
 noncomputable section
 
-def Representation.IsLocallyFinite {K V : Type*} [Group K]
+@[expose] def Representation.IsLocallyFinite {K V : Type*} [Group K]
     [AddCommGroup V] [Module ℂ V]
     (σ : Representation ℂ K V) : Prop :=
   ∀ v : V, FiniteDimensional ℂ

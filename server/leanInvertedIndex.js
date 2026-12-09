@@ -685,8 +685,14 @@ function compareHit(a, b) {
   return String(a.module).localeCompare(String(b.module));
 }
 
+/** Keep imply hits when that section matched. Otherwise keep the other sections. */
+function implyFirst(hits) {
+  const imply = hits.filter((hit) => hit.section === "imply");
+  return imply.length ? imply : hits.filter((hit) => hit.section !== "imply");
+}
+
 /** Shortlist + exact subtree match for one already-parsed query. */
-async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections = ["imply"] }) {
+async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections = ["imply"], preferImply = false }) {
   // A top-level conjunction is indexed as separate imply formulas, so its root
   // `And` and aggregate head counts are not present at any one latex_id. Exact
   // matching still uses the whole-imply tree stored at imply/latex_id 0.
@@ -706,7 +712,7 @@ async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections 
   }
   if (ids.length === 0) return { shortlist: 0, hits: [] };
   const docs = await loadFingerprintsByIds(db, ids, sections);
-  const hits = [];
+  let hits = [];
   const seen = new Set();
   const source = typeof query.source === "string" ? query.source.trim() : "";
   for (const row of docs) {
@@ -740,6 +746,7 @@ async function searchParsedQuery(query, { limit = 100, offset = 0, db, sections 
     }
   }
   hits.sort(compareHit);
+  if (preferImply) hits = implyFirst(hits);
   const cap = Math.max(0, Number(limit) || 0);
   const start = Math.max(0, Number(offset) || 0);
   return { shortlist: ids.length, total: hits.length, hits: hits.slice(start, start + cap) };
@@ -774,10 +781,10 @@ async function readSnapshot(db, fn) {
  * @param {{ limit?: number, pool?: import('mysql2/promise').Pool }} [options]
  * @returns {Promise<{ query: { json: object, fingerprint: string, counts: Map<string, number> }, shortlist: number, hits: { id: number, module: string }[] }>}
  */
-export async function searchLeanExact(expr, { limit = 100, offset = 0, pool = null, sections = ["imply"] } = {}) {
+export async function searchLeanExact(expr, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false } = {}) {
   const db = pool ?? requirePool();
   const query = headsOfQuery(expr);
-  const result = await readSnapshot(db, (conn) => searchParsedQuery(query, { limit, offset, db: conn, sections }));
+  const result = await readSnapshot(db, (conn) => searchParsedQuery(query, { limit, offset, db: conn, sections, preferImply }));
   return { query, ...result };
 }
 
@@ -795,12 +802,12 @@ export async function searchLeanExact(expr, { limit = 100, offset = 0, pool = nu
  *   shortlist: number,
  * }>}
  */
-export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = null, sections = ["imply"] } = {}) {
+export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false } = {}) {
   const db = pool ?? requirePool();
   const start = Math.max(0, Number(offset) || 0);
   const cap = Math.max(0, Number(limit) || 0);
   return readSnapshot(db, async (conn) => {
-    const exact = await searchLeanExact(expr, { limit: cap, offset: start, pool: conn, sections });
+    const exact = await searchLeanExact(expr, { limit: cap, offset: start, pool: conn, sections, preferImply });
     const similar = [];
     if ((exact.total ?? exact.hits.length) > 0) {
       return {
@@ -822,7 +829,7 @@ export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = 
     let capped = false;
     for (const query of expandedQueries(expr)) {
       if (query.fingerprint === exact.query.fingerprint) continue;
-      const found = await searchParsedQuery(query, { limit: fetchLimit, db: conn, sections });
+      const found = await searchParsedQuery(query, { limit: fetchLimit, db: conn, sections, preferImply });
       shortlist += found.shortlist;
       if ((found.total ?? found.hits.length) > fetchLimit) capped = true;
       for (const hit of found.hits) {
@@ -835,15 +842,16 @@ export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = 
       }
     }
     similar.sort(compareHit);
-    const page = similar.slice(start, start + cap);
+    const ranked = preferImply ? implyFirst(similar) : similar;
+    const page = ranked.slice(start, start + cap);
     return {
       query: exact.query,
       exact: exact.hits,
       similar: page,
       shortlist,
-      total: similar.length,
+      total: ranked.length,
       exactTotal: 0,
-      more: similar.length > start + cap || (capped && page.length === cap),
+      more: ranked.length > start + cap || (capped && page.length === cap),
     };
   });
 }

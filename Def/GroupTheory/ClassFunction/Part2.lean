@@ -17,7 +17,9 @@ namespace MathlibExt.GroupTheory.ClassFunctionWanted
 /-- Class functions are linearly equivalent to functions on conjugacy classes. -/
 def classFunctionsEquivConjClasses (G : Type*) [Group G] (k : Type*) [Field k] :
     classFunctions G k ≃ₗ[k] (ConjClasses G → k) where
-  toFun f := Quotient.lift f fun _ _ => f.property.eq_of_isConj
+  toFun f := Quotient.lift f (fun a b hab => by
+    obtain ⟨h, rfl⟩ := isConj_iff.mp hab
+    exact (f.property a h).symm)
   invFun q :=
     ⟨q ∘ ConjClasses.mk,
       (isClassFunction_iff_factor_conjClasses _).2 ⟨q, fun _ => rfl⟩⟩

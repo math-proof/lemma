@@ -1,4 +1,3 @@
-import Lemma.Bool.EqCast.of.Eq
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Bool.SEq.of.SEq.SEq
 import Lemma.Vector.Unflatten.eq.AppendUnflattenS.of.SEq_Append
@@ -35,6 +34,37 @@ private lemma main
     ·
       apply GetUnflatten.as.ArraySlice.of.Lt
 
+@[path]
+private lemma Fun
+-- given
+  (a : Fin (m * k) → α)
+  (b : Fin (n * k) → α)
+  (i : Fin m) :
+-- imply
+  Function.SEq a.unflatten[i] (Function.array_slice (a ++ b) (i * k) k) := by
+-- proof
+  simp only [Function.SEq]
+  have h_im : i.val + 1 ≤ m := i.isLt
+  have h_ik : i.val * k + k ≤ m * k := by
+    have h_mul : (i.val + 1) * k ≤ m * k := Nat.mul_le_mul_right k h_im
+    nlinarith
+  have hmin : min k (m * k + n * k - i.val * k) = k := Nat.min_eq_left (by omega)
+  constructor
+  · exact hmin.symm
+  ·
+    apply HEq.of.Val.fun
+    rw [List.ofFn_congr hmin, List.ofFn_inj]
+    funext j
+    have h_lt : i.val * k + j.val < m * k := by
+      have := j.isLt
+      omega
+    change a[finProdFinEquiv (i, j)] = (a ++ b) ⟨i.val * k + j.val, by omega⟩
+    rw [GetAppend.eq.Get.of.Lt.fun.fun h_lt]
+    apply congrArg a
+    apply Fin.ext
+    simp [finProdFinEquiv]
+    ring
+
 
 -- created on 2025-07-15
--- updated on 2026-12-06
+-- updated on 2026-12-09

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.Combinatorics.Young.SchurBasics.Part11
 public import Def.Combinatorics.Young.PieriJacobiTrudi.Part32
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Theorem.Combinatorics.Young.SSYTEquiv.Part3
 
 

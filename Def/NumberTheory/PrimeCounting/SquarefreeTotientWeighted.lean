@@ -10,7 +10,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Def.NumberTheory.PrimeCounting.SquarefreeTotient.Part2
-public import Theorem.Nat.PrimeCounting.SquarefreeTotient
+public import Lemma.Nat.PrimeCounting.SquarefreeTotient
 public import Mathlib.Analysis.Complex.ExponentialBounds
 public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 public import Mathlib.NumberTheory.AbelSummation

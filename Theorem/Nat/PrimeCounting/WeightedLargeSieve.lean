@@ -10,106 +10,91 @@ open scoped BigOperators ComplexConjugate
 open MathlibExt.NumberTheory.PrimeCounting
 
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
-[btAddChar_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_zero : btAddChar 0 = 1 := by
+private theorem main : btAddChar 0 = 1 := by
   simp [btAddChar]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_add (u v : ℝ) :
+private theorem btAddChar_add (u v : ℝ) :
   btAddChar (u + v) = btAddChar u * btAddChar v := by
   rw [btAddChar, btAddChar, btAddChar, ← Complex.exp_add]
   congr 1
   push_cast
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_neg (u : ℝ) : btAddChar (-u) = (btAddChar u)⁻¹ := by
+private theorem btAddChar_neg (u : ℝ) : btAddChar (-u) = (btAddChar u)⁻¹ := by
   rw [btAddChar, btAddChar, show ((2 * Real.pi * -u : ℝ) : ℂ) * Complex.I =
     -(((2 * Real.pi * u : ℝ) : ℂ) * Complex.I) by push_cast; ring,
     Complex.exp_neg]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_conj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_conj (u : ℝ) : conj (btAddChar u) = btAddChar (-u) := by
+private theorem btAddChar_conj (u : ℝ) : conj (btAddChar u) = btAddChar (-u) := by
   rw [btAddChar, btAddChar, ← Complex.exp_conj]
   congr 1
   simp only [map_mul, Complex.conj_ofReal, Complex.conj_I]
   push_cast
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_norm (u : ℝ) : ‖btAddChar u‖ = 1 := by
+private theorem btAddChar_norm (u : ℝ) : ‖btAddChar u‖ = 1 := by
   rw [btAddChar]
   exact Complex.norm_exp_ofReal_mul_I (2 * Real.pi * u)
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_nat_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_nat_mul (n : ℕ) (u : ℝ) :
+private theorem btAddChar_nat_mul (n : ℕ) (u : ℝ) :
   btAddChar (n * u) = btAddChar u ^ n := by
   rw [btAddChar, btAddChar, ← Complex.exp_nat_mul]
   congr 1
   push_cast
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_sub (u v : ℝ) :
+private theorem btAddChar_sub (u v : ℝ) :
   btAddChar (u - v) = btAddChar u * conj (btAddChar v) := by
   rw [sub_eq_add_neg, btAddChar_add, btAddChar_conj]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_sub_one (u : ℝ) :
+private theorem btAddChar_sub_one (u : ℝ) :
   btAddChar u - 1 =
     2 * Complex.I * btAddChar (u / 2) * Real.sin (Real.pi * u) := by
   rw [btAddChar, btAddChar, Complex.exp_ofReal_mul_I (2 * Real.pi * u),
@@ -134,15 +119,13 @@ public theorem btAddChar_sub_one (u : ℝ) :
     rw [Real.sin_two_mul]
     ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAddChar_ne_one_of_sin_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btAddChar_ne_one_of_sin_ne {u : ℝ}
+private theorem btAddChar_ne_one_of_sin_ne {u : ℝ}
   (hu : Real.sin (Real.pi * u) ≠ 0) : btAddChar u ≠ 1 := by
   intro h
   have hzero : btAddChar u - 1 = 0 := by rw [h, sub_self]
@@ -155,15 +138,13 @@ public theorem btAddChar_ne_one_of_sin_ne {u : ℝ}
   have hsin : (Real.sin (Real.pi * u) : ℂ) ≠ 0 := by exact_mod_cast hu
   exact mul_ne_zero (mul_ne_zero (mul_ne_zero htwo hI) he) hsin hzero
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btGeomSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btGeomSum (N : ℕ) {u : ℝ}
+private theorem btGeomSum (N : ℕ) {u : ℝ}
   (hu : Real.sin (Real.pi * u) ≠ 0) :
   ∑ n ∈ Finset.range N, btAddChar (n * u) =
     Complex.I / 2 *
@@ -196,15 +177,13 @@ public theorem btGeomSum (N : ℕ) {u : ℝ}
   rw [Complex.I_sq]
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSynthesis_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btSynthesis_expand {ι : Type*} [Fintype ι]
+private theorem btSynthesis_expand {ι : Type*} [Fintype ι]
   (N : ℕ) (x : ι → ℝ) (v : ι → ℂ) :
   ((∑ n ∈ Finset.range N,
     ‖∑ r, v r * btAddChar (n * x r)‖ ^ 2 : ℝ) : ℂ) =
@@ -243,15 +222,13 @@ public theorem btSynthesis_expand {ι : Type*} [Fintype ι]
   rw [btAddChar_add]
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSine_ne_zero_of_circle_separated](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btSine_ne_zero_of_circle_separated {ι : Type*}
+private theorem btSine_ne_zero_of_circle_separated {ι : Type*}
   (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
     δ r ≤ ‖((x r - x s : ℝ) : AddCircle (1 : ℝ))‖)
@@ -269,15 +246,13 @@ public theorem btSine_ne_zero_of_circle_separated {ι : Type*}
   rw [← hn']
   simp
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btPhase_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btPhase_pair {ι : Type*} (x : ι → ℝ) (v : ι → ℂ)
+private theorem btPhase_pair {ι : Type*} (x : ι → ℝ) (v : ι → ℂ)
   (c : ℝ) (r s : ι) :
   (v r * btAddChar (c * x r)) * conj (v s * btAddChar (c * x s)) =
     v r * conj (v s) * btAddChar (c * (x r - x s)) := by
@@ -293,15 +268,13 @@ public theorem btPhase_pair {ι : Type*} (x : ι → ℝ) (v : ι → ℂ)
       congr 3
       ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btCross_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btCross_sum_le {ι : Type*} [Fintype ι] [DecidableEq ι]
+private theorem btCross_sum_le {ι : Type*} [Fintype ι] [DecidableEq ι]
   (N : ℕ) (x δ : ι → ℝ) (v : ι → ℂ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
     δ r ≤ ‖((x r - x s : ℝ) : AddCircle (1 : ℝ))‖) :
@@ -383,15 +356,13 @@ public theorem btCross_sum_le {ι : Type*} [Fintype ι] [DecidableEq ι]
         3 / 2 * ∑ r, ‖v r‖ ^ 2 / δ r) := by gcongr
     _ = 3 / 2 * ∑ r, ‖v r‖ ^ 2 / δ r := by ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSynthesis_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem btSynthesis_le {ι : Type*} [Fintype ι]
+private theorem btSynthesis_le {ι : Type*} [Fintype ι]
   (N : ℕ) (x δ : ι → ℝ) (v : ι → ℂ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
     δ r ≤ ‖((x r - x s : ℝ) : AddCircle (1 : ℝ))‖) :
@@ -408,7 +379,7 @@ public theorem btSynthesis_le {ι : Type*} [Fintype ι]
           (∑ n ∈ Finset.range N, btAddChar (n * (x r - x r))) =
         ((N : ℝ) * ‖v r‖ ^ 2 : ℝ) := by
     rw [sub_self]
-    simp only [mul_zero, btAddChar_zero, Finset.sum_const, Finset.card_range,
+    simp only [mul_zero, main, Finset.sum_const, Finset.card_range,
       nsmul_eq_mul]
     push_cast
     rw [← Complex.mul_conj']
@@ -467,15 +438,13 @@ public theorem btSynthesis_le {ι : Type*} [Fintype ι]
       intro r _
       field_simp [(hδ r).ne']
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [weightedLargeSieve](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedLargeSieve.lean)
 -/
 @[path]
-public theorem weightedLargeSieve
+private theorem weightedLargeSieve
   [Fintype ι]
   {N : ℕ}
   {x δ : ι → ℝ}
@@ -608,8 +577,24 @@ public theorem weightedLargeSieve
       nlinarith
   simpa only [L, w, D, S, A] using hLA
 
-end MathlibExt.NumberTheory.PrimeCounting
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-28
+
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_zero := main
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_add := btAddChar_add
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_neg := btAddChar_neg
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_conj := btAddChar_conj
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_norm := btAddChar_norm
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_nat_mul := btAddChar_nat_mul
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_sub := btAddChar_sub
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_sub_one := btAddChar_sub_one
+public alias MathlibExt.NumberTheory.PrimeCounting.btAddChar_ne_one_of_sin_ne := btAddChar_ne_one_of_sin_ne
+public alias MathlibExt.NumberTheory.PrimeCounting.btGeomSum := btGeomSum
+public alias MathlibExt.NumberTheory.PrimeCounting.btSynthesis_expand := btSynthesis_expand
+public alias MathlibExt.NumberTheory.PrimeCounting.btSine_ne_zero_of_circle_separated := btSine_ne_zero_of_circle_separated
+public alias MathlibExt.NumberTheory.PrimeCounting.btPhase_pair := btPhase_pair
+public alias MathlibExt.NumberTheory.PrimeCounting.btCross_sum_le := btCross_sum_le
+public alias MathlibExt.NumberTheory.PrimeCounting.btSynthesis_le := btSynthesis_le
+public alias MathlibExt.NumberTheory.PrimeCounting.weightedLargeSieve := weightedLargeSieve

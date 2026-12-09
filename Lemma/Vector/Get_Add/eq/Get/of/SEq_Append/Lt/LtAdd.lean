@@ -13,7 +13,7 @@ private lemma main
   (h₁ : i < n)
   (h₂ : a ≃ b ++ c) :
 -- imply
-  a[m + i]'h₀ = (c)[i]'h₁ := by
+  a[m + i]'h₀ = c[i]'h₁ := by
 -- proof
   apply Get_Add.eq.Get.of.Val.eq.ValAppend.Lt.LtAdd h₀ h₁
   apply Val.of.SEq h₂
@@ -28,7 +28,7 @@ private lemma Fun
   (h₁ : i < n)
   (h₂ : a.SEq (b ++ c)) :
 -- imply
-  a[m + i]'h₀ = (c)[i]'h₁ := by
+  a[m + i]'h₀ = c[i]'h₁ := by
 -- proof
   apply Get_Add.eq.Get.of.Val.eq.ValAppend.Lt.LtAdd.fun
     (h₀ := h₀) (h₁ := h₁)
@@ -37,4 +37,4 @@ private lemma Fun
 
 
 -- created on 2025-06-04
--- updated on 2026-12-04
+-- updated on 2026-12-09

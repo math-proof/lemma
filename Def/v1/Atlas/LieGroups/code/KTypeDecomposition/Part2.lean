@@ -44,7 +44,7 @@ variable {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   [LieRingModule 𝔤 V] [LieModule ℂ 𝔤 V]
 
-def ktypeSet (M : SL2GKModule 𝔤 K 𝔨 Ad V) : Set ℤ :=
+@[expose] def ktypeSet (M : SL2GKModule 𝔤 K 𝔨 Ad V) : Set ℤ :=
   {n : ℤ | M.weightSpace n ≠ ⊥}
 
 end SL2GKModule

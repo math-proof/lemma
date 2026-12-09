@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.BasisExtensionChain
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.AdaptedBasisSingle
-public import Theorem.Fin.EqLinesFrameOfBasis
+public import Lemma.Fin.EqLinesFrameOfBasis
 public import Structure.v1.Atlas.Buildings.code.SphericalBuilding.GLnSimultaneousRefinement
 
 @[expose] public section

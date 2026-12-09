@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.FermatPolygonal
-public import Theorem.Nat.FermatPolygonal
+public import Lemma.Nat.FermatPolygonal
 public import Mathlib.Tactic
 
 public section

@@ -11,13 +11,12 @@ open Entry9IiGeneralizedbellgeneratingDefining (generalizedBellGenerating)
 open Section8Example4Integrable
 
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [f_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem f_neg_one
+private theorem f_neg_one
   {x : ℂ}
 -- given
   (h : (-1 : ℤ) ≤ -1) :
@@ -26,15 +25,13 @@ public theorem f_neg_one
 -- proof
   simp [f]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [f_natCast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem f_natCast
+private theorem f_natCast
   {k : ℕ}
   {x : ℂ}
 -- given
@@ -45,15 +42,13 @@ public theorem f_natCast
   have hk : (k : ℤ) ≠ -1 := by omega
   simp [f, hk]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [real_pow_le_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem real_pow_le_aux (k j : ℕ) : ((j : ℝ) + 1) ^ k ≤ ((2 ^ k : ℕ) : ℝ) ^ j := by
+private theorem real_pow_le_aux (k j : ℕ) : ((j : ℝ) + 1) ^ k ≤ ((2 ^ k : ℕ) : ℝ) ^ j := by
   have hle : ((j : ℝ) + 1) ≤ (2 ^ j : ℕ) := by
     have h : j + 1 ≤ 2 ^ j := Nat.lt_two_pow_self
     have h2 : ((j + 1 : ℕ) : ℝ) ≤ ((2 ^ j : ℕ) : ℝ) := by exact_mod_cast h
@@ -65,15 +60,13 @@ public theorem real_pow_le_aux (k j : ℕ) : ((j : ℝ) + 1) ^ k ≤ ((2 ^ k : �
     _ = (((2 : ℝ) ^ k) ^ j) := by rw [← pow_mul, ← pow_mul, mul_comm]
     _ = (((2 ^ k : ℕ) : ℝ) ^ j) := by push_cast; ring_nf
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [summable_bound_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem summable_bound_aux (k : ℕ) (R : ℝ) (hR : 0 ≤ R) :
+private theorem summable_bound_aux (k : ℕ) (R : ℝ) (hR : 0 ≤ R) :
   Summable (fun j : ℕ => ((j : ℝ) + 1) ^ k * R ^ (j + 1) / (Nat.factorial j : ℝ)) := by
   have hbase : Summable (fun j : ℕ => R * (((2 ^ k : ℕ) : ℝ) * R) ^ j / (Nat.factorial j : ℝ)) := by
     have h := Real.summable_pow_div_factorial (((2 ^ k : ℕ) : ℝ) * R)
@@ -94,15 +87,13 @@ public theorem summable_bound_aux (k : ℕ) (R : ℝ) (hR : 0 ≤ R) :
         rw [mul_pow, pow_succ']
         ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [cont_each_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem cont_each_aux (k : ℕ) (x : ℂ) (j : ℕ) :
+private theorem cont_each_aux (k : ℕ) (x : ℂ) (j : ℕ) :
   Continuous (fun t : ℝ => (↑((j + 1) ^ k : ℕ) : ℂ) * (((t : ℂ) * x) ^ (j + 1)) /
     (↑(Nat.factorial j) : ℂ)) := by
   apply Continuous.div_const
@@ -110,15 +101,13 @@ public theorem cont_each_aux (k : ℕ) (x : ℂ) (j : ℕ) :
   apply Continuous.pow
   apply Continuous.mul Complex.continuous_ofReal continuous_const
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [norm_bound_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem norm_bound_aux (k : ℕ) (x : ℂ) (j : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
+private theorem norm_bound_aux (k : ℕ) (x : ℂ) (j : ℕ) (t : ℝ) (ht : t ∈ Set.Icc (0 : ℝ) 1) :
   ‖(↑((j + 1) ^ k : ℕ) : ℂ) * (((t : ℂ) * x) ^ (j + 1)) / (↑(Nat.factorial j) : ℂ)‖
     ≤ ((j : ℝ) + 1) ^ k * ‖x‖ ^ (j + 1) / (Nat.factorial j : ℝ) := by
   have ht0 : 0 ≤ t := ht.1
@@ -148,15 +137,13 @@ public theorem norm_bound_aux (k : ℕ) (x : ℂ) (j : ℕ) (t : ℝ) (ht : t �
     exact mul_le_mul_of_nonneg_left hyPow (by positivity)
   exact div_le_div_of_nonneg_right hmul hfact_nonneg
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 /--
 [ramanujan_part1_ch3_section8_example4_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4Integrable.lean)
 -/
 @[path]
-public theorem ramanujan_part1_ch3_section8_example4_integrable
+private theorem ramanujan_part1_ch3_section8_example4_integrable
   {m : ℕ}
   {x : ℂ} :
 -- imply
@@ -203,8 +190,9 @@ public theorem ramanujan_part1_ch3_section8_example4_integrable
       fun_prop
     exact continuousOn_const.mul (hexp.mul hS)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable
 
 
 -- created on 2026-10-20
 -- updated on 2026-10-28
+
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable.f_natCast := f_natCast

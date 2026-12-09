@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.ClassFunction.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.GroupTheory.ClassFunction.Part2
 open MathlibExt.GroupTheory.ClassFunctionWanted
 
 
@@ -14,24 +14,27 @@ private lemma main
 -- imply
   IsClassFunction V.character :=
 -- proof
-  fun g h => FDRep.char_conj V g h
-
-
+  fun g h => V.char_conj g h
 
 /--
 [classFunction_eq_of_isConj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
-private lemma classFunction_eq_of_isConj {G k : Type*} [Group G]
-  {f : G → k} (hf : IsClassFunction f) {x y : G} (hxy : IsConj x y) : f x = f y := by
+@[path]
+private lemma classFunction_eq_of_isConj [Group G]
+  {f : G → k} {x y : G}
+-- given
+  (hf : IsClassFunction f) (hxy : IsConj x y) :
+-- imply
+  f x = f y := by
+-- proof
   obtain ⟨h, rfl⟩ := isConj_iff.mp hxy
   exact (hf x h).symm
-
-
 
 /--
 [IsClassFunction.eq_of_isConj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
-private lemma IsClassFunction.eq_of_isConj
+@[path]
+private lemma eq_of_isConj
   [Group G]
   {f : G → k}
   {x y : G}
@@ -43,11 +46,10 @@ private lemma IsClassFunction.eq_of_isConj
 -- proof
   classFunction_eq_of_isConj hf hxy
 
-
-
 /--
 [classFunctionsEquivConjClasses_apply_mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
+@[path]
 private lemma classFunctionsEquivConjClasses_apply_mk
   [Group G] [Field k]
   {f : classFunctions G k}
@@ -57,11 +59,10 @@ private lemma classFunctionsEquivConjClasses_apply_mk
 -- proof
   rfl
 
-
-
 /--
 [classFunctionsEquivConjClasses_symm_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
+@[path]
 private lemma classFunctionsEquivConjClasses_symm_apply
   [Group G] [Field k]
   {q : ConjClasses G → k}
@@ -71,11 +72,10 @@ private lemma classFunctionsEquivConjClasses_symm_apply
 -- proof
   rfl
 
-
-
 /--
 [finrank_classFunctions_eq_card_conjClasses](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
+@[path]
 private lemma finrank_classFunctions_eq_card_conjClasses
   [Group G] [Fintype G] [Field k] :
 -- imply
@@ -85,15 +85,15 @@ private lemma finrank_classFunctions_eq_card_conjClasses
   let _ : Fintype (ConjClasses G) :=
     Fintype.ofSurjective ConjClasses.mk ConjClasses.mk_surjective
   calc
-    Module.finrank k ↥(classFunctions G k) = Module.finrank k (ConjClasses G → k) :=
+    _ = Module.finrank k (ConjClasses G → k) :=
       (classFunctionsEquivConjClasses G k).finrank_eq
     _ = Fintype.card (ConjClasses G) := Module.finrank_fintype_fun_eq_card k
     _ = Nat.card (ConjClasses G) := Fintype.card_eq_nat_card
 
-
 /--
 [isClassFunction_iff_factor_conjClasses](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/ClassFunction.lean)
 -/
+@[path]
 private lemma isClassFunction_iff_factor_conjClasses_eq
   [Group G]
   {f : G → k} :
@@ -104,4 +104,4 @@ private lemma isClassFunction_iff_factor_conjClasses_eq
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-09

@@ -6,9 +6,9 @@ open Tensor Vector
 /--
 attribute generated:
 - [path](?lemma=Tensor.Le_0.is.All_Ge0GetData)
-- [comm](?lemma=Tensor.Le_0.is.All_Ge0GetData)
-- [mp](?lemma=Tensor.Le_0.is.All_Ge0GetData)
-- [mpr](?lemma=Tensor.Le_0.is.All_Ge0GetData)
+- [comm](?lemma=Tensor.All_Ge0GetData.is.Le_0)
+- [mp](?lemma=Tensor.All_Ge0GetData.of.Le_0)
+- [mpr](?lemma=Tensor.Le_0.of.All_Ge0GetData)
 -/
 @[path, comm, mp, mpr]
 private lemma main
@@ -34,5 +34,15 @@ private lemma main
     dsimp [GetElem.getElem] at hi ⊢
     rwa [EqGet0_0.fin (α := α)]
 
+@[path, comm, mp, mpr]
+private lemma ndarray
+  [LE α] [Zero α]
+  {A : NDArray α s} :
+-- imply
+  A ≤ 0 ↔ ∀ k : Fin s.prod, A.data k ≤ 0 := by
+-- proof
+  rfl
+
 
 -- created on 2026-07-27
+-- updated on 2026-12-09

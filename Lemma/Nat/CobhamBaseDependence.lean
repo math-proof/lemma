@@ -1,25 +1,22 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.CobhamBaseDependence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.CobhamBaseDependence
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [cbdPad_length](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
 -/
 @[path]
-private lemma cbdPad_length {c n z : ℕ} (hc : 2 ≤ c) (hlt : z < c ^ n) :
+private lemma main {c n z : ℕ} (hc : 2 ≤ c) (hlt : z < c ^ n) :
   (cbdPad n z hc).length = n := by
   have hlen : (baseDigits hc z).length ≤ n := by
     rw [baseDigits_length]
     exact (Nat.digits_length_le_iff (by omega : 1 < c) z).mpr hlt
   simp [cbdPad, Nat.sub_add_cancel hlen]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbdReplicateVal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -33,9 +30,7 @@ private lemma cbdReplicateVal {c : ℕ} (hc : 2 ≤ c) (t : ℕ) :
     rw [List.replicate_succ]
     simpa [baseWordValue] using ih
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbdPad_value](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -46,9 +41,7 @@ private lemma cbdPad_value {c n z : ℕ} (hc : 2 ≤ c) :
   rw [cbdPad, baseWordValue_append, cbdReplicateVal hc, zero_mul, zero_add,
     baseWordValue_baseDigits]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_class0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -73,7 +66,7 @@ private lemma cbd_class0 {c : ℕ} {S : Set ℕ} (hR : IsBaseRecognizable c S) :
     have hs : (baseDigits hc x).foldl trans init =
       (baseDigits hc y).foldl trans init :=
       Option.some_inj.mp heq
-    have hpadlen : (cbdPad n z hc).length = n := cbdPad_length hc hlt
+    have hpadlen : (cbdPad n z hc).length = n := main hc hlt
     have hpadval : baseWordValue (cbdPad n z hc) = z := cbdPad_value hc
     have hcanonX : IsCanonicalBaseWord (baseDigits hc x ++ cbdPad n z hc) :=
       (isCanonicalBaseWord_baseDigits hc x).append (baseDigits_ne_nil hc hx)
@@ -101,9 +94,7 @@ private lemma cbd_class0 {c : ℕ} {S : Set ℕ} (hR : IsBaseRecognizable c S) :
     rw [← haccX, ← haccY, hstate]
   · exact Iff.rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_class](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -138,9 +129,7 @@ private lemma cbd_class {c : ℕ} {S : Set ℕ} (hR : IsBaseRecognizable c S) :
       rw [eX, eY]
       exact hκ₀ (x + 2) (y + 2) n 0 e3 hpos
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_close_powers](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -316,9 +305,7 @@ private lemma cbd_close_powers {a b M : ℕ} (ha : 2 ≤ a) (hb : 2 ≤ b)
     rwa [mul_comm (M : ℝ)]
   exact ⟨m, n, hm0, hn0, by exact_mod_cast hleR⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -350,9 +337,7 @@ private lemma cbd_step {S : Set ℕ} {q lo hi v u : ℕ}
   rw [hdiv]
   exact key ((u - v) / q) hle
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_glue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -390,9 +375,7 @@ private lemma cbd_glue {S : Set ℕ} {p q lo₁ hi₁ lo₂ hi₂ : ℕ}
         (by omega) (by omega) hmod0'
     exact h1.trans (h2.trans h3)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_window_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -507,9 +490,7 @@ private lemma cbd_window_aux {S : Set ℕ} {a b : ℕ} {Ta Tb : Type}
     _ ↔ (x * N + (z + p) ∈ S) := step5
     _ ↔ (u + p ∈ S) := by rw [e5]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_window](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -556,9 +537,7 @@ private lemma cbd_window {S : Set ℕ} {a b : ℕ} {Ta Tb : Type}
       cbd_window_aux ha hb hd hx₀ hy₀ hκb hκa hsmall hpcast1 hpos
     exact ⟨p, hp0, hple, hper⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cbd_ultimately_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
@@ -684,15 +663,13 @@ private lemma cbd_ultimately_periodic {a b : ℕ} {S : Set ℕ}
     omega
   exact (hinduct k) u hu hk
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cobham_base_dependence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
 -/
 @[path]
-lemma cobham_base_dependence
+private lemma cobham_base_dependence
   {k l : ℕ}
   {S : Set ℕ}
 -- given
@@ -707,15 +684,13 @@ lemma cobham_base_dependence
   exact absurd (cbd_ultimately_periodic hrecognizable ⟨hl, hlR.2⟩
     (fun m n hm hn => hindependent m n hm hn)) haperiodic
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
 -/
 @[path]
-lemma isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic
+private lemma isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic
   {S : Set ℕ} :
 -- imply
   IsUltimatelyPeriodicSet S ↔ IsUltimatelyPeriodic (fun n => n ∈ S) := by
@@ -726,15 +701,13 @@ lemma isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic
   · rintro ⟨p, N, hp, h⟩
     exact ⟨N, p, hp, fun n hn => Iff.symm (Eq.to_iff (h n hn))⟩
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [cobham_base_dependence_isUltimatelyPeriodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/CobhamBaseDependence.lean)
 -/
 @[path]
-lemma cobham_base_dependence_isUltimatelyPeriodic
+private lemma cobham_base_dependence_isUltimatelyPeriodic
   {k l : ℕ}
   {S : Set ℕ}
 -- given
@@ -748,8 +721,22 @@ lemma cobham_base_dependence_isUltimatelyPeriodic
   cobham_base_dependence hl hindependent hrecognizable
     (fun h => haperiodic ((isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic).mp h))
 
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
 -- updated on 2026-11-13
+
+public alias MetaMathlibExt.cbdPad_length := main
+public alias MetaMathlibExt.cbdReplicateVal := cbdReplicateVal
+public alias MetaMathlibExt.cbdPad_value := cbdPad_value
+public alias MetaMathlibExt.cbd_class0 := cbd_class0
+public alias MetaMathlibExt.cbd_class := cbd_class
+public alias MetaMathlibExt.cbd_close_powers := cbd_close_powers
+public alias MetaMathlibExt.cbd_step := cbd_step
+public alias MetaMathlibExt.cbd_glue := cbd_glue
+public alias MetaMathlibExt.cbd_window_aux := cbd_window_aux
+public alias MetaMathlibExt.cbd_window := cbd_window
+public alias MetaMathlibExt.cbd_ultimately_periodic := cbd_ultimately_periodic
+public alias MetaMathlibExt.cobham_base_dependence := cobham_base_dependence
+public alias MetaMathlibExt.isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic := isUltimatelyPeriodicSet_iff_isUltimatelyPeriodic
+public alias MetaMathlibExt.cobham_base_dependence_isUltimatelyPeriodic := cobham_base_dependence_isUltimatelyPeriodic

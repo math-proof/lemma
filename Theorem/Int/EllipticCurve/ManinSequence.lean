@@ -112,7 +112,7 @@ public theorem hasse_bound
     exact_mod_cast data.negOne
   have hquadratic (n : ℤ) :
     dInt n = n ^ 2 + ((q : ℤ) + 1 - (N : ℤ)) * n + q :=
-    Int.eq_quadratic_of_recurrence dInt q N hrec hzero hnegOne n
+    Int.eq_quadratic_of_recurrence (d := dInt) (q := q) (N := N) (n := n) hrec hzero hnegOne
   apply Int.sq_le_four_mul_of_quadratic_nonnegative
   · intro n
     rw [← hquadratic]
@@ -123,6 +123,7 @@ public theorem hasse_bound
       simpa [dInt, hquadratic n] using hn
     · apply Int.ofNat_injective
       simpa [dInt, hquadratic (n + 1)] using hn1
+end MathlibExt.AlgebraicGeometry.EllipticCurve.ManinDegreeData
 end MathlibExt.AlgebraicGeometry.EllipticCurve
 
 

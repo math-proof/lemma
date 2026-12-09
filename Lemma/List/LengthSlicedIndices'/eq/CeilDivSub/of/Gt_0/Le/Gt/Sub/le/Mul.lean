@@ -1,6 +1,5 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Mathlib
 public import Def.Data.List.List.Basic
 public import Lemma.Rat.CeilDivSub.eq.One.of.GeAdd.Gt_0
 public import Lemma.Nat.LtCoeS.is.Lt

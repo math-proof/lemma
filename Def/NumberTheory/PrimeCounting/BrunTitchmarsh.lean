@@ -3,8 +3,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Def.NumberTheory.PrimeCounting.ResidueClass
 public import Theorem.Nat.PrimeCounting.ResidueClass
 public import Theorem.Nat.PrimeCounting.WeightedLargeSieve
-public import Theorem.Nat.PrimeCounting.ArithmeticLargeSieve
-public import Theorem.Nat.PrimeCounting.SquarefreeTotientWeighted
+public import Lemma.Nat.PrimeCounting.ArithmeticLargeSieve
+public import Lemma.Nat.PrimeCounting.SquarefreeTotientWeighted
 public import Def.NumberTheory.PrimeCounting.WeightedLargeSieve
 public import Def.NumberTheory.PrimeCounting.ArithmeticLargeSieve.Part3
 public import Def.NumberTheory.PrimeCounting.SquarefreeTotientWeighted

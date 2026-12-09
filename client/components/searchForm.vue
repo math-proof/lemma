@@ -1,13 +1,16 @@
 <template>
-	<form v-if="variant == 'google'" id="search" name=search class="google" method=get :action=action @keydown=keydown>
+	<form v-if="variant == 'google'" id="search" name=search class="google" method=get :action=action @keydown=keydown @submit=rememberCurrent>
 		<div class="bar-row">
 			<div class="bar">
 				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
 					<path d="M15.5 14h-.79l-.28-.27a6.471 6.471 0 0 0 1.48-4.24A6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.24-1.48l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
 				</svg>
-				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder :title=title autocomplete=off @input=input @blur=blurHint>
+				<input v-focus tabindex=1 type=text spellcheck=false name=q :value=q :placeholder=placeholder :title=title autocomplete=off @input=input @focus=focusQuery @blur=blurHint>
 				<ul v-if="hintOpen" class="latex-hints" role="listbox">
 					<li v-for="(hint, i) in hints" :key="hint" :class="{ active: i == hintIndex }" role="option" @mousedown.prevent="acceptHint(i)">{{ hint }}</li>
+				</ul>
+				<ul v-else-if="historyOpen" class="latex-hints query-history" role="listbox">
+					<li v-for="(item, i) in historyShown" :key="item" :class="{ active: i == historyIndex }" role="option" @mousedown.prevent="useHistory(i)">{{ item }}</li>
 				</ul>
 				<button tabindex=1 class="submit" type=submit>Search</button>
 			</div>
@@ -18,33 +21,55 @@
 					</svg>
 				</summary>
 				<div class="panel">
-					<div class="option-row" v-if="mode == 'lean'">
-						<span class="option-title">Section</span>
-						<label><input tabindex=-1 type=checkbox name=section value=given :checked="sectionList.includes('given')">Given</label>
-						<label><input tabindex=-1 type=checkbox name=section value=imply :checked="sectionList.includes('imply')">Imply</label>
-						<label><input tabindex=-1 type=checkbox name=section value=proof :checked="sectionList.includes('proof')">Proof</label>
+					<div class="mode-block">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=path :checked="chosenMode == 'path'" @change=chooseMode>path</label>
+						<div class="mode-sub">
+							<label><input tabindex=-1 type=radio :name="chosenMode == 'path' ? 'pathMatch' : null" value=case :checked="pathMatch == 'case'" @change=choosePath>match case</label>
+							<label><input tabindex=-1 type=radio :name="chosenMode == 'path' ? 'pathMatch' : null" value=word :checked="pathMatch == 'word'" @change=choosePath>whole word</label>
+							<label><input tabindex=-1 type=radio :name="chosenMode == 'path' ? 'pathMatch' : null" value=regex :checked="pathMatch == 'regex'" @change=choosePath>use regex</label>
+							<input v-if="chosenMode == 'path' && pathMatch == 'case'" type=hidden name=caseSensitive value=on>
+							<input v-if="chosenMode == 'path' && pathMatch == 'word'" type=hidden name=wholeWord value=on>
+							<input v-if="chosenMode == 'path' && pathMatch == 'regex'" type=hidden name=regularExpression value=on>
+							<div class="option-row" v-if="chosenMode == 'path'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
+						</div>
 					</div>
-					<div class="option-row" v-if="mode == 'path'">
-						<label><input tabindex=-1 type=checkbox name=caseSensitive :checked=caseSensitive>Case</label>
-						<label><input tabindex=-1 type=checkbox name=wholeWord :checked=wholeWord>WholeWord</label>
-						<label><input tabindex=-1 type=checkbox name=regularExpression :checked=regularExpression>Regex</label>
+					<div class="mode-block">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=lean :checked="chosenMode == 'lean'" @change=chooseMode>lean</label>
+						<div class="mode-sub">
+							<label><input tabindex=-1 type=checkbox value=given :name="chosenMode == 'lean' ? 'section' : null" :checked="sectionList.includes('given')" @change=chooseSection>given</label>
+							<label><input tabindex=-1 type=checkbox value=imply :name="chosenMode == 'lean' ? 'section' : null" :checked="sectionList.includes('imply')" @change=chooseSection>imply</label>
+							<label><input tabindex=-1 type=checkbox value=proof :name="chosenMode == 'lean' ? 'section' : null" :checked="sectionList.includes('proof')" @change=chooseSection>proof</label>
+							<div class="option-row" v-if="chosenMode == 'lean'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
+						</div>
+					</div>
+					<div class="mode-block">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=nlp :checked="chosenMode == 'nlp'" @change=chooseMode>nlp</label>
+						<div class="mode-sub" v-if="chosenMode == 'nlp'">
+							<div class="option-row">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
+						</div>
+					</div>
+					<div class="mode-block">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=agent :checked="chosenMode == 'agent'" @change=chooseMode>agent</label>
 					</div>
 					<div class="option-row" v-if="replacement != null">
 						<input tabindex=1 name=replacement :value=replacement placeholder='input the replacement word' @input=input />
 						Replace <button tabindex=1 type=button @click=replace>One</button>/<button tabindex=1 type=button @click=replaceAll>All</button>
 					</div>
-					<div class="option-row">
-						limit: <input tabindex=1 name=limit :value=limit placeholder='100' @input=input />
+					<div class="option-row" v-if="!chosenMode">
+						limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit>
 					</div>
 				</div>
 			</details>
 		</div>
 		<input id=submit_query type=submit value=query style="display: none;" />
 	</form>
-	<form v-else name=search method=post :action=action @keydown=keydown>
-		<input v-focus tabindex=1 type=text spellcheck=false name=q size=48 :value=q placeholder='input a hint in search of a formula/theorem/axiom' autocomplete=off @input=input @blur=blurHint>
+	<form v-else name=search method=post :action=action @keydown=keydown @submit=rememberCurrent>
+		<input v-focus tabindex=1 type=text spellcheck=false name=q size=48 :value=q placeholder='input a hint in search of a formula/theorem/axiom' autocomplete=off @input=input @focus=focusQuery @blur=blurHint>
 		<ul v-if="hintOpen" class="latex-hints" role="listbox">
 			<li v-for="(hint, i) in hints" :key="hint" :class="{ active: i == hintIndex }" role="option" @mousedown.prevent="acceptHint(i)">{{ hint }}</li>
+		</ul>
+		<ul v-else-if="historyOpen" class="latex-hints query-history" role="listbox">
+			<li v-for="(item, i) in historyShown" :key="item" :class="{ active: i == historyIndex }" role="option" @mousedown.prevent="useHistory(i)">{{ item }}</li>
 		</ul>
 		<br>
 		<template v-if="replacement != null" >
@@ -78,11 +103,18 @@ const props = defineProps(['q', 'mode', 'caseSensitive', 'wholeWord', 'regularEx
 const self = new Vue({
 	props,
 
-	data() {
+		data() {
 		return {
 			hints: [],
 			hintIndex: 0,
 			hintOpen: false,
+			pickedMode: null,
+			pickedPath: null,
+			pickedSections: null,
+			queryHistory: [],
+			historyShown: [],
+			historyOpen: false,
+			historyIndex: 0,
 		};
 	},
 
@@ -92,18 +124,47 @@ const self = new Vue({
 		},
 
 		sectionList() {
+			if (this.pickedSections)
+				return this.pickedSections;
 			var raw = String(this.section || 'imply');
 			return raw.split(',').map((name) => name.trim()).filter(Boolean);
 		},
 
+		/** The mode radio that matches this result. A home page with no query leaves it empty. */
+		chosenMode() {
+			if (this.pickedMode != null)
+				return this.pickedMode;
+			var named = typeof getParameterByName == 'function' ? String(getParameterByName('mode') || '') : '';
+			if (named == 'word')
+				named = 'nlp';
+			if (named != 'path' && named != 'lean' && named != 'nlp' && named != 'agent')
+				named = this.q ? String(this.mode || '') : '';
+			if (named == 'path' || named == 'lean' || named == 'nlp' || named == 'agent')
+				return named;
+			return '';
+		},
+
+		/** Path match radios. Regex is the default. */
+		pathMatch() {
+			if (this.pickedPath)
+				return this.pickedPath;
+			if (this.caseSensitive)
+				return 'case';
+			if (this.wholeWord)
+				return 'word';
+			return 'regex';
+		},
+
 		placeholder() {
-			if (this.mode == 'nlp')
+			if (this.q && this.mode == 'nlp')
 				return 'search a docstring sentence, e.g. 悬链线';
-			if (this.mode == 'path')
+			if (this.q && this.mode == 'path')
 				return 'search a path token, e.g. Cosh';
-			if (this.mode == 'agent')
+			if (this.q && this.mode == 'agent')
 				return 'ask the agent, e.g. 偏微分方程';
-			return 'search a latex structure, e.g. a²+b²';
+			if (this.q)
+				return 'search a latex structure, e.g. a²+b²';
+			return 'search a path, a formula, or a sentence';
 		},
 
 		/** Tooltip: the latex commands this box accepts, one `command => symbol` per line. */
@@ -147,14 +208,18 @@ const self = new Vue({
 				return;
 			if (!this.latexHintsOn()) {
 				this.closeHints();
+				this.refreshHistory();
 				return;
 			}
 			const token = latexToken(el);
 			if (token) {
+				this.historyOpen = false;
 				this.scheduleLatexHint(token);
 				return;
 			}
 			this.commitTerminatedAlias(el);
+			if (!this.hintOpen)
+				this.refreshHistory();
 		},
 
 		/** Latex aliases only. Path, nlp, and agent search stay plain text. */
@@ -173,7 +238,59 @@ const self = new Vue({
 		},
 
 		blurHint() {
-			setTimeout(() => this.closeHints(), 0);
+			setTimeout(() => {
+				this.closeHints();
+				this.historyOpen = false;
+			}, 0);
+		},
+
+		focusQuery() {
+			const input = this.qInput();
+			this._historyDraft = input ? input.value : '';
+			this.refreshHistory();
+		},
+
+		refreshHistory() {
+			if (this.hintOpen) {
+				this.historyOpen = false;
+				return;
+			}
+			const input = this.qInput();
+			const text = String(input ? input.value : this.q || '');
+			const needle = text.trim().toLowerCase();
+			const shown = (needle
+				? this.queryHistory.filter((item) => item.toLowerCase().includes(needle) && item !== text)
+				: this.queryHistory
+			).slice(0, 12);
+			this.historyShown = shown;
+			this.historyOpen = shown.length > 0;
+			if (this.historyIndex >= shown.length)
+				this.historyIndex = 0;
+		},
+
+		rememberCurrent() {
+			const input = this.qInput();
+			this.queryHistory = rememberQuery(input ? input.value : this.q);
+		},
+
+		applyHistoryText(text) {
+			const input = this.qInput();
+			if (!input) return;
+			this.setAttribute('q', text);
+			input.value = text;
+		},
+
+		useHistory(index) {
+			const item = this.historyShown[index];
+			const input = this.qInput();
+			if (item == null || !input) return;
+			this.applyHistoryText(item);
+			this.historyOpen = false;
+			this.queryHistory = rememberQuery(item);
+			if (input.form && input.form.requestSubmit)
+				input.form.requestSubmit();
+			else if (input.form)
+				input.form.submit();
 		},
 
 		scheduleLatexHint(token) {
@@ -261,6 +378,34 @@ const self = new Vue({
 			input.focus();
 		},
 
+		chooseMode(event) {
+			this.pickedMode = event.target.value;
+		},
+
+		choosePath(event) {
+			this.pickedPath = event.target.value;
+			if (this.chosenMode != 'path')
+				this.pickedMode = 'path';
+		},
+
+		chooseSection(event) {
+			var value = event.target.value;
+			var current = this.sectionList.slice();
+			if (event.target.checked) {
+				if (!current.includes(value))
+					current.push(value);
+			} else {
+				current = current.filter((name) => name != value);
+			}
+			this.pickedSections = current;
+			if (this.chosenMode != 'lean')
+				this.pickedMode = 'lean';
+		},
+
+		setLimit(event) {
+			this.setAttribute('limit', event.target.value);
+		},
+
 		change(event) {
 			var {name, checked} = event.target;
 			this.setAttribute(name, checked);
@@ -274,6 +419,22 @@ const self = new Vue({
 		},
 
 		keydown(event) {
+			if (this.historyOpen && !this.hintOpen && event.target && event.target.name == 'q' && !event.altKey && !event.ctrlKey && !event.metaKey) {
+				if (event.key == 'ArrowDown' || event.key == 'ArrowUp') {
+					const step = event.key == 'ArrowDown' ? 1 : -1;
+					const n = this.historyShown.length;
+					this.historyIndex = (this.historyIndex + step + n) % n;
+					this.applyHistoryText(this.historyShown[this.historyIndex]);
+					event.preventDefault();
+					return;
+				}
+				if (event.key == 'Escape') {
+					this.applyHistoryText(this._historyDraft || '');
+					this.historyOpen = false;
+					event.preventDefault();
+					return;
+				}
+			}
 			if (this.hintOpen && event.target && event.target.name == 'q' && !event.altKey && !event.ctrlKey && !event.metaKey) {
 				if (event.key == 'ArrowDown') {
 					this.hintIndex = (this.hintIndex + 1) % this.hints.length;
@@ -339,9 +500,22 @@ const self = new Vue({
 	},
 
 	mounted() {
+		this.queryHistory = this.q ? rememberQuery(this.q) : readQueryHistory();
 		this.onPointerDown = (event) => {
+			const target = event.target;
+			const input = this.qInput();
+			// Suggestion rows keep the popup open on pointerdown: their click is
+			// handled by mousedown, and removing them here would break selection.
+			const inPopup = this.$el?.contains(target) && target.closest?.('.latex-hints');
+			if (target !== input && !inPopup) {
+				this.closeHints();
+				this.historyOpen = false;
+				// Clicking a non-focusable part of the page can leave the input
+				// focused, so blur explicitly; history reopens on the next focus.
+				if (input && document.activeElement === input) input.blur();
+			}
 			const options = this.$el?.querySelector('details.options');
-			if (!options?.open || options.contains(event.target))
+			if (!options?.open || options.contains(target))
 				return;
 			options.open = false;
 		};
@@ -406,7 +580,28 @@ order by char_length(unicode)
 limit 20`;
 }
 
-const { action, keydown, input, change, replace, replaceAll, sectionList, placeholder, title, hints, hintIndex, hintOpen, acceptHint } = self.globals;
+const HISTORY_KEY = 'lean.search.history';
+const HISTORY_MAX = 30;
+
+function readQueryHistory() {
+	try {
+		const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
+		if (!Array.isArray(raw)) return [];
+		return raw.map((item) => String(item)).filter((item) => item.trim());
+	} catch {
+		return [];
+	}
+}
+
+function rememberQuery(q) {
+	const text = String(q || '').trim();
+	if (!text) return readQueryHistory();
+	const list = [text, ...readQueryHistory().filter((item) => item !== text)].slice(0, HISTORY_MAX);
+	try { localStorage.setItem(HISTORY_KEY, JSON.stringify(list)); } catch { /* private mode */ }
+	return list;
+}
+
+const { action, keydown, input, change, replace, replaceAll, sectionList, chosenMode, pathMatch, chooseMode, choosePath, chooseSection, setLimit, placeholder, title, hints, hintIndex, hintOpen, acceptHint, historyOpen, historyShown, historyIndex, useHistory, focusQuery, rememberCurrent } = self.globals;
 </script>
 
 <style scoped>
@@ -488,6 +683,17 @@ form:not(.google) .latex-hints {
 	background: #e8f0fe;
 }
 
+.query-history {
+	right: 0;
+	font-family: Arial, sans-serif;
+}
+
+.query-history li {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
 form.google input[name=q] {
 	flex: 1;
 	min-width: 0;
@@ -549,15 +755,35 @@ form.google .panel {
 	top: 48px;
 	right: 0;
 	z-index: 20;
-	width: 280px;
+	width: 240px;
 	max-width: calc(100vw - 40px);
 	padding: 12px 14px;
 	border: 1px solid #dadce0;
 	border-radius: 8px;
 	background: #fff;
 	box-shadow: 0 4px 16px rgba(32, 33, 36, .2);
-	font: 12px Arial, sans-serif;
-	color: #5f6368;
+	font: 13px Arial, sans-serif;
+	color: #202124;
+}
+
+form.google .mode-block + .mode-block {
+	margin-top: 10px;
+}
+
+form.google .mode-line {
+	font-weight: 500;
+}
+
+form.google .mode-sub {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+	margin: 6px 0 0 22px;
+}
+
+form.google .mode-sub .option-row {
+	margin-top: 2px;
 }
 
 form.google .option-row {

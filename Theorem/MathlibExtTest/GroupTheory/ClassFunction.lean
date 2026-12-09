@@ -2,7 +2,7 @@
 module
 
 public import Def.GroupTheory.ClassFunction.Part2
-public import Theorem.Fin.IsClassFunctionCharacter
+public import Lemma.Fin.IsClassFunctionCharacter
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.SetTheory.Cardinal.Finite
 open MathlibExt.GroupTheory.ClassFunctionWanted
@@ -19,14 +19,14 @@ example (f : Multiplicative (ZMod 3) → ℚ) (x y : Multiplicative (ZMod 3))
     refine ⟨classFunctionsEquivConjClasses _ ℚ
       ((classFunctionsEquivConjClasses _ ℚ).symm q), ?_⟩
     intro z
-    rw [classFunctionsEquivConjClasses_apply_mk,
-      classFunctionsEquivConjClasses_symm_apply]
+    rw [Fin.IsClassFunctionCharacter.classFunctionsEquivConjClasses_apply_mk,
+      Fin.IsClassFunctionCharacter.classFunctionsEquivConjClasses_symm_apply]
     exact congrArg f (e.symm_apply_apply z).symm
-  exact ⟨hf, hf.eq_of_isConj hxy⟩
+  exact ⟨hf, Fin.IsClassFunctionCharacter.eq_of_isConj hf hxy⟩
 
 -- The class-function space on the two-element abelian group has dimension two.
 example : Module.finrank ℚ ↥(classFunctions (Multiplicative (ZMod 2)) ℚ) = 2 := by
-  rw [finrank_classFunctions_eq_card_conjClasses]
+  rw [Fin.IsClassFunctionCharacter.finrank_classFunctions_eq_card_conjClasses]
   calc
     Nat.card (ConjClasses (Multiplicative (ZMod 2))) =
         Nat.card (Multiplicative (ZMod 2)) :=

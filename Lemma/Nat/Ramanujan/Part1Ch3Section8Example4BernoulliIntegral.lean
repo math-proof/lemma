@@ -1,24 +1,26 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example4Integrable
-import Lemma.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example4Integrable
+public import Theorem.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
+
+@[expose] public section
+
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4Integrable (f f_natCast)
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry9IiGeneralizedbellgeneratingDefining (generalizedBellGenerating)
 open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
-[neg_one_le_natCast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
 -/
 @[path]
-private lemma neg_one_le_natCast (k : ℕ) : (-1 : ℤ) ≤ k := by
+private lemma main (k : ℕ) : (-1 : ℤ) ≤ k := by
   omega
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [choose_helper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -102,9 +104,7 @@ private lemma choose_helper (p j : ℕ) (h : j ≤ p) :
       rw [r1, r2]
     exact mul_right_cancel₀ hfac heq
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [Rstep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -170,9 +170,7 @@ private lemma Rstep (p i : ℕ) :
     simp
   linear_combination hsum + peel
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [stirling_explicit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -238,9 +236,7 @@ private lemma stirling_explicit (p : ℕ) : ∀ i : ℕ,
       linear_combination (-(Nat.factorial (p + 1) : ℚ)) * ssQ
         - (Nat.stirlingSecond i p : ℚ) * fs
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [alt_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -258,9 +254,7 @@ private lemma alt_sum_zero (p : ℕ) (hp : 1 ≤ p) :
     rw [one_pow, one_mul]
   rw [hconv, ← hap]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [alt_sum_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -314,9 +308,7 @@ private lemma alt_sum_Ico (p : ℕ) (hp : 1 ≤ p) : ∀ l, l ≤ p →
   intro l hl
   exact key (p - l) l (by omega)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [bern_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -330,9 +322,7 @@ private lemma bern_eval (n : ℕ) (q : ℚ) :
   intro i _
   rw [Polynomial.eval_monomial]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [bern_faulhaber](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -348,9 +338,7 @@ private lemma bern_faulhaber (n j : ℕ) (hn : 1 ≤ n) :
   rw [e1]
   rwa [hc]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [swap_range_Ico](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -391,9 +379,7 @@ private lemma swap_range_Ico (p : ℕ) (G : ℕ → ℕ → ℚ) :
       exact ⟨h2, by omega⟩
   rw [hset2]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [neg_one_pow_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -411,15 +397,13 @@ private lemma neg_one_pow_add (p l : ℕ) (hp : 1 ≤ p) (h : l ≤ p - 1) :
   have hev : ((-1 : ℚ) ^ (2 * l + 2)) = 1 := Even.neg_one_pow ⟨l + 1, by ring⟩
   rw [e, pow_add, hev, mul_one]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [star](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
 -/
 @[path]
-private lemma star (n p : ℕ) (hn : 1 ≤ n) (hp : 1 ≤ p) :
+private lemma star_aux (n p : ℕ) (hn : 1 ≤ n) (hp : 1 ≤ p) :
   (∑ i ∈ Finset.range (n + 1), (Nat.choose n i : ℚ) * bernoulli (n - i)
     * (Nat.stirlingSecond i p : ℚ))
   = (n : ℚ) * (Nat.stirlingSecond (n - 1) (p - 1) : ℚ) / (p : ℚ) := by
@@ -553,9 +537,7 @@ private lemma star (n p : ℕ) (hn : 1 ≤ n) (hp : 1 ≤ p) :
   have hne : (p : ℚ) * (Nat.factorial (p - 1) : ℚ) ≠ 0 := mul_ne_zero hp0 hpm
   field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [choose_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -615,9 +597,7 @@ private lemma choose_div (n k : ℕ) :
     rw [hz1, hz2]
     simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [exp_summ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -626,9 +606,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIn
 private lemma exp_summ (x : ℂ) : Summable (fun n : ℕ => x ^ n / (Nat.factorial n : ℂ)) :=
   NormedSpace.expSeries_div_summable x
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [exp_val](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -639,9 +617,7 @@ private lemma exp_val (x : ℂ) : (∑' n : ℕ, x ^ n / (Nat.factorial n : ℂ)
   have hx : NormedSpace.exp x = ∑' n : ℕ, x ^ n / (Nat.factorial n : ℂ) := congrFun h x
   rw [← hx, Complex.exp_eq_exp_ℂ]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [shift_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -672,9 +648,7 @@ private lemma shift_exp (k : ℕ) (x : ℂ) (G : ℕ → ℂ)
   rw [hzero, zero_add] at hshift
   rw [← hshift, htailV]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [dobinski](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -778,9 +752,7 @@ private lemma dobinski (K : ℕ) (x : ℂ) :
       intro a _
       ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [f_touchard](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -828,9 +800,7 @@ private lemma f_touchard (N : ℕ) (x : ℂ) (h : -1 ≤ (N : ℤ)) :
   rw [hseries, hshift3, hH.2, Complex.exp_neg, inv_mul_cancel_left₀
     (Complex.exp_ne_zero x)]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [integral_pow_complex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -848,9 +818,7 @@ private lemma integral_pow_complex (a : ℕ) :
   rw [Complex.ofReal_div, Complex.ofReal_one, Complex.ofReal_add,
     Complex.ofReal_natCast, Complex.ofReal_one]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [bracketQ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -910,16 +878,14 @@ private lemma bracketQ (m q : ℕ) (hq : 1 ≤ q) :
           Nat.stirlingSecond_eq_zero_of_lt (by omega)
         rw [hSq, Nat.cast_zero, mul_zero]
       rwa [hG0, add_zero, eq_comm] at hshift
-    rw [hreindex, star (m + 1) q hm1' hq]
+    rw [hreindex, star_aux (m + 1) q hm1' hq]
     have hsub1 : (m + 1) - 1 = m := by omega
     rw [hsub1]
     have hcast : (((m + 1 : ℕ)) : ℚ) = ((m : ℚ) + 1) := by push_cast; ring
     rw [hcast]
     field_simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [bracketC](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -935,9 +901,7 @@ private lemma bracketC (m q : ℕ) (hq : 1 ≤ q) :
     Rat.cast_add, Rat.cast_one] at hQc
   exact hQc
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [extend_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -954,9 +918,7 @@ private lemma extend_range (k m : ℕ) (hkm : k ≤ m) (x : ℂ) :
     Nat.stirlingSecond_eq_zero_of_lt hak
   rw [hS, Nat.cast_zero, zero_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [LHS_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1000,9 +962,7 @@ private lemma LHS_eq (n : ℕ) (x : ℂ) :
   rw [intervalIntegral.integral_const_mul, integral_pow_complex a]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [RHS_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1010,7 +970,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIn
 @[path]
 private lemma RHS_eq (m : ℕ) (x : ℂ) :
   (∑ k ∈ Finset.range (m + 1), (↑(Nat.choose m k) : ℂ) * ((((bernoulli (m - k) : ℚ))) : ℂ) *
-    f ⟨↑k, neg_one_le_natCast k⟩ x / (↑(k + 1) : ℂ))
+    f ⟨↑k, main k⟩ x / (↑(k + 1) : ℂ))
   = ∑ a ∈ Finset.range (m + 2), ((∑ k ∈ Finset.range (m + 1),
     (↑(Nat.choose m k) : ℂ) * ((((bernoulli (m - k) : ℚ))) : ℂ) *
     (Nat.stirlingSecond (k + 1) a : ℂ) / (((k : ℂ) + 1))) * x ^ a) := by
@@ -1041,9 +1001,7 @@ private lemma RHS_eq (m : ℕ) (x : ℂ) :
   intro a _
   rw [Finset.sum_mul]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [inner_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1057,9 +1015,7 @@ private lemma inner_zero (m : ℕ) :
   have hS : Nat.stirlingSecond (k + 1) 0 = 0 := Nat.stirlingSecond_succ_zero k
   rw [hS, Nat.cast_zero, mul_zero, zero_div]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [coeff_match](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1088,9 +1044,7 @@ private lemma coeff_match (m : ℕ) (x : ℂ) :
   rw [hbr, hcast]
   ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [zero_LHS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1111,9 +1065,7 @@ private lemma zero_LHS (x : ℂ) :
   rw [intervalIntegral.integral_const]
   simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [zero_RHS](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
@@ -1121,7 +1073,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIn
 @[path]
 private lemma zero_RHS (x : ℂ) :
   (∑ k ∈ Finset.range (0 + 1), (↑(Nat.choose 0 k) : ℂ) * (((bernoulli (0 - k) : ℚ)) : ℂ) *
-    f ⟨↑k, neg_one_le_natCast k⟩ x / (↑(k + 1) : ℂ)) = x := by
+    f ⟨↑k, main k⟩ x / (↑(k + 1) : ℂ)) = x := by
   rw [Finset.sum_range_one]
   simp only [Nat.choose_self, Nat.cast_one, one_mul, Nat.zero_sub,
     zero_add, div_one] at ⊢
@@ -1137,15 +1089,13 @@ private lemma zero_RHS (x : ℂ) :
     Nat.stirlingSecond_succ_zero, Nat.cast_zero, zero_mul, pow_zero, pow_one]
   simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 /--
 [ramanujan_part1_ch3_section8_example4_bernoulli_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Section8Example4BernoulliIntegral.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch3_section8_example4_bernoulli_integral
+private lemma ramanujan_part1_ch3_section8_example4_bernoulli_integral
   {m : ℕ}
   {x : ℂ} :
 -- imply
@@ -1170,8 +1120,36 @@ lemma ramanujan_part1_ch3_section8_example4_bernoulli_integral
       rw [hL, hR, hC]
     simpa using hgoal
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral
 
 
 -- created on 2026-10-20
 -- updated on 2026-11-13
+
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.neg_one_le_natCast := main
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.choose_helper := choose_helper
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.Rstep := Rstep
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.stirling_explicit := stirling_explicit
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.alt_sum_zero := alt_sum_zero
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.alt_sum_Ico := alt_sum_Ico
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.bern_eval := bern_eval
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.bern_faulhaber := bern_faulhaber
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.swap_range_Ico := swap_range_Ico
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.neg_one_pow_add := neg_one_pow_add
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.star := star_aux
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.choose_div := choose_div
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.exp_summ := exp_summ
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.exp_val := exp_val
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.shift_exp := shift_exp
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.dobinski := dobinski
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.f_touchard := f_touchard
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.integral_pow_complex := integral_pow_complex
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.bracketQ := bracketQ
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.bracketC := bracketC
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.extend_range := extend_range
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.LHS_eq := LHS_eq
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.RHS_eq := RHS_eq
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.inner_zero := inner_zero
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.coeff_match := coeff_match
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.zero_LHS := zero_LHS
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.zero_RHS := zero_RHS
+public alias MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Section8Example4BernoulliIntegral.ramanujan_part1_ch3_section8_example4_bernoulli_integral := ramanujan_part1_ch3_section8_example4_bernoulli_integral

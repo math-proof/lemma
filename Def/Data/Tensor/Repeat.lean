@@ -27,3 +27,11 @@ the following eqaulity holds:
 def Tensor.repeat (X : Tensor α s) (dim : Fin s.length) (n : ℕ) : Tensor α (s.set dim (n * s[dim])) :=
   ⟨cast (by simp [ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength dim.isLt]) ((X.data.splitAt dim).map (·.repeat n)).flatten⟩
 
+/-- The `NDArray` counterpart of `Tensor.repeat`, acting directly on flat function data. -/
+def NDArray.repeat (X : NDArray α s) (dim : Fin s.length) (n : ℕ) : NDArray α (s.set dim (n * s[dim])) :=
+  have hprod : (s.set dim (n * s[dim])).prod =
+      (s.take dim).prod * (n * (s.drop dim).prod) :=
+    ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength dim.isLt n
+  ⟨cast (congrArg (fun k => Fin k → α) hprod.symm)
+    (Function.flatten fun i => Function.repeat (Function.splitAt X.data dim i) n)⟩
+

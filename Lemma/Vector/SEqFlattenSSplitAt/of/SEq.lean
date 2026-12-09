@@ -17,5 +17,23 @@ private lemma main
   apply SEq.symm
   apply (EqFlattenSplitAt v' d).trans h.symm
 
+@[path]
+private lemma Fun
+  {s s' : List ℕ}
+  {v : Fin s.prod → α}
+  {v' : Fin s'.prod → α}
+-- given
+  (h : v.SEq v')
+  (d : ℕ) :
+-- imply
+  ((v.splitAt d).flatten).SEq ((v'.splitAt d).flatten) := by
+-- proof
+  have ha := EqFlattenSplitAt.fun v d
+  have hb := EqFlattenSplitAt.fun v' d
+  constructor
+  · exact ha.1.trans (h.1.trans hb.1.symm)
+  · exact ha.2.trans (h.2.trans hb.2.symm)
+
 
 -- created on 2025-07-25
+-- updated on 2026-12-09

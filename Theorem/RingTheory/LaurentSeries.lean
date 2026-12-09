@@ -10,7 +10,7 @@ module
 
 public import Mathlib
 public import Theorem.PowerSeries.InfiniteProducts2
-public import Theorem.Partition.NPartition
+public import Lemma.Partition.NPartition
 public import Def.RingTheory.LaurentSeries
 open scoped LaurentPolynomial
 

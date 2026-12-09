@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.BasisExtensionChain
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.AdaptedBasisSingle
-public import Theorem.Fin.EqLinesFrameOfBasis
+public import Lemma.Fin.EqLinesFrameOfBasis
 public section
 
 set_option linter.unusedVariables false

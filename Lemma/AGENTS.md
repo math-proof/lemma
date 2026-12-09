@@ -24,7 +24,7 @@ scripts to run:
 
 ## Coding rules
 - Drop unused `open`s. Keep `open scoped` and any `open` needed for name resolution, notation, or instances.
-- Don't paste lean code in docstring.
+- Don't paste lean code or repeat latex blocks already rendered in given/imply/proof part in docstring.
 - Rebuild the affected callers if assumptions, binders or lemma name is modified.
 - As a heuristic, omit `(v : T)` and `↑` when Lean can infer the type or insert the coercion.
 - Tactics convention within the `proof` section:
