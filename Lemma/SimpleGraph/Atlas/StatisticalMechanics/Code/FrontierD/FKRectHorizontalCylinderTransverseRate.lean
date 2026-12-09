@@ -15,7 +15,7 @@ private lemma fkQgt4_sqrtExactDiagonal_heightSubOne_negLogRate_tendsto_eq
   (R : Nat -> FKRectTorus)
   (hheight : Tendsto (fun n => (R n).height) atTop atTop) :
 -- imply
-  Tendsto (fun n => -Real.log (Real.sqrt (fkQgt4CriticalFreeExactDiagonalTwoPoint hq ((R n).height - 1))) / ((R n).height : Real)) atTop (nhds (fkQgt4CriticalFreeExactDiagonalRateLimit hq / 2)) := by
+  Tendsto (fun n => -Real.log (√(fkQgt4CriticalFreeExactDiagonalTwoPoint hq ((R n).height - 1))) / ((R n).height : Real)) atTop (nhds (fkQgt4CriticalFreeExactDiagonalRateLimit hq / 2)) := by
 -- proof
   apply StatMech.FrontierD.fkQgt4_sqrtExactDiagonal_heightSubOne_negLogRate_tendsto hq R hheight
 

@@ -26,7 +26,7 @@ private lemma exists_separated_finiteDeepOpenExitedJoinedBoundaryArmEvent_measur
   (hrR : r ≤ R)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ L U : Finset V, ∃ width : Nat, (L : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (U : Set V) ⊆ E.rightHalfPlaneVertices R ∧ U = L.image (P.shift (verticalShift (1 + t))) ∧ 1 - 2 * Real.sqrt (1 - (mu.real (P.orbitBoxHitsInfinite N)) ^ 2) - 3 * epsilon < mu.real (E.finiteDeepOpenExitedJoinedBoundaryArmEvent r R s (s + t) width L U) := by
+  ∃ L U : Finset V, ∃ width : Nat, (L : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (U : Set V) ⊆ E.rightHalfPlaneVertices R ∧ U = L.image (P.shift (verticalShift (1 + t))) ∧ 1 - 2 * √(1 - (mu.real (P.orbitBoxHitsInfinite N)) ^ 2) - 3 * epsilon < mu.real (E.finiteDeepOpenExitedJoinedBoundaryArmEvent r R s (s + t) width L U) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_separated_finiteDeepOpenExitedJoinedBoundaryArmEvent_measureReal_gt E mu hFKG hTI hunique hrR s t N hepsilon
 

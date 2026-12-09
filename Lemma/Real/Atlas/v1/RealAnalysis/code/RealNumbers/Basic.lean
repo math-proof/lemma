@@ -26,10 +26,10 @@ lemma sqrt2_exists_unique :
 -- imply
   ∃! r : ℝ, 0 < r ∧ r ^ 2 = 2 := by
 -- proof
-  refine ⟨Real.sqrt 2, ⟨Real.sqrt_pos_of_pos (by norm_num : (0:ℝ) < 2), ?_⟩, ?_⟩
+  refine ⟨√2, ⟨Real.sqrt_pos_of_pos (by norm_num : (0:ℝ) < 2), ?_⟩, ?_⟩
   · rw [sq, Real.mul_self_sqrt (by norm_num : (0:ℝ) ≤ 2)]
   · intro y ⟨hy_pos, hy_sq⟩
-    have h1 : y = Real.sqrt (y ^ 2) := by
+    have h1 : y = √(y ^ 2) := by
       rw [Real.sqrt_sq hy_pos.le]
     rw [h1, hy_sq]
 

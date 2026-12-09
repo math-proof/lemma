@@ -2,7 +2,7 @@
 
 A statement is a [Lean](https://lean-lang.org/) proposition, and its proof is a program that typechecks. That is *code as proof*, in the sense of the Curry–Howard correspondence: a gap is not filled by ““similarly/in general/in summary/and so on/evidently/conversely/it is easy to see/without loss of generality.” Real and hyperreal numbers are exact, so these proofs do not inherit the rounding of ordinary floating-point code.
 
-The library currently contains <label id=count>5000</label> proved theorems (<label id=lines>100000</label> lines of Lean) for interactive derivation, covering:
+The library currently contains <label id="count">5000</label> proved theorems (<label id="lines">100000</label> lines of Lean) for interactive derivation, covering:
 
 * [Bool](../?lemma=Bool) Elementary logical (Boolean) operations
 * [Fin](../?lemma=Fin) Elementary algebra of finite sets of natural numbers

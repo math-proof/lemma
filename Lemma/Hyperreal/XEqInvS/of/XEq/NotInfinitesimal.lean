@@ -43,7 +43,7 @@ private lemma main
           intro h_yx_infty
           exfalso
           have h_xy_zero : (x / y) → 0 := by
-            rw [← InvDiv.eq.Div (a := y) (b := x)]
+            rw [Div.eq.InvDiv (a := y) (b := x)]
             exact InfinitesimalInv.of.Infinite h_yx_infty
           have h_neg : (-1 : ℝ*) → 0 := by
             have h_sub := InfinitesimalSub.of.Infinitesimal.Infinitesimal hxy h_xy_zero

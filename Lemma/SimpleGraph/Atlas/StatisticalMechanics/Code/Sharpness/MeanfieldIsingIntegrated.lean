@@ -345,7 +345,7 @@ private lemma sctInfiniteFieldMag_meanfield_lower_bound_integrated_eq
   (hbeta : tildeBetaCIsing d ≤ beta)
   (hh : 0 < h) :
 -- imply
-  Real.sqrt (1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctInfiniteFieldMag d beta h := by
+  √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctInfiniteFieldMag d beta h := by
 -- proof
   apply StatMech.Sharpness.sctInfiniteFieldMag_meanfield_lower_bound_integrated d hbdd hcrit hbeta hh
 
@@ -361,7 +361,7 @@ private lemma sctZeroPlus_meanfield_lower_bound_integrated_eq
   (hcrit : 0 < tildeBetaCIsing d)
   (hbeta : tildeBetaCIsing d ≤ beta) :
 -- imply
-  Real.sqrt (1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
+  √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
 -- proof
   apply StatMech.Sharpness.sctZeroPlus_meanfield_lower_bound_integrated d hbdd hcrit hbeta
 

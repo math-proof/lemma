@@ -49,7 +49,7 @@ private lemma main
     .
       simpa
     .
-      apply (GtInv_0.is.Gt_0).mp
+      apply Gt_0.of.GtInv_0
       apply Gt.of.Gt.Gt h
       simpa
     .
@@ -57,3 +57,4 @@ private lemma main
 
 
  -- created on 2025-12-11
+ -- updated on 2026-12-09

@@ -632,7 +632,7 @@ private lemma ptn_expect_inner_le_eq
   (hp0 : 0 ≤ p)
   (hp1 : p ≤ 1) :
 -- imply
-  OSSS.expect (OSSS.bernoulliWeight p) (fun ω => u ω * v ω) ≤ Real.sqrt (OSSS.expect (OSSS.bernoulliWeight p) (fun ω => (u ω) ^ 2)) * Real.sqrt (OSSS.expect (OSSS.bernoulliWeight p) (fun ω => (v ω) ^ 2)) := by
+  OSSS.expect (OSSS.bernoulliWeight p) (fun ω => u ω * v ω) ≤ √(OSSS.expect (OSSS.bernoulliWeight p) (fun ω => (u ω) ^ 2)) * √(OSSS.expect (OSSS.bernoulliWeight p) (fun ω => (v ω) ^ 2)) := by
 -- proof
   apply StatMech.Probability.ptn_expect_inner_le hp0 hp1 u v
 

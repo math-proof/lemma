@@ -46,7 +46,7 @@ lemma one_add_norm_le_sqrt_two_mul_japaneseBracket
   [NormedAddCommGroup E]
   {x : E} :
 -- imply
-  1 + ‖x‖ ≤ Real.sqrt 2 * japaneseBracket x :=
+  1 + ‖x‖ ≤ √2 * japaneseBracket x :=
 -- proof
   one_add_norm_le_sqrt_two_mul_sqrt x
 
@@ -80,7 +80,7 @@ lemma one_add_norm_pow_le_sqrt_two_pow_mul_japaneseBracket_pow
   {x : E}
   {k : ℕ} :
 -- imply
-  (1 + ‖x‖) ^ k ≤ Real.sqrt 2 ^ k * japaneseBracket x ^ k := by
+  (1 + ‖x‖) ^ k ≤ √2 ^ k * japaneseBracket x ^ k := by
 -- proof
   rw [← mul_pow]
   exact pow_le_pow_left₀ (by positivity) (one_add_norm_le_sqrt_two_mul_japaneseBracket x) k
@@ -1166,18 +1166,18 @@ lemma weightedCkNorm_le_sqrt_two_pow_mul_japaneseBracketCkNorm
   {K n : ℕ}
   {f : 𝓢(E, F)} :
 -- imply
-  weightedCkNorm (E := E) K n f ≤ Real.sqrt 2 ^ K * japaneseBracketCkNorm (F := F) K n f := by
+  weightedCkNorm (E := E) K n f ≤ √2 ^ K * japaneseBracketCkNorm (F := F) K n f := by
 -- proof
   have hjb_nn := japaneseBracketCkNorm_nonneg (E := E) K n f
   apply csInf_le (weightedCkNorm_bounds_bddBelow K n f)
   refine ⟨mul_nonneg (pow_nonneg (Real.sqrt_nonneg 2) K) hjb_nn, fun x => ?_⟩
   have hle := le_japaneseBracketCkNorm (E := E) K n f x
   calc (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖
-    ≤ (Real.sqrt 2 ^ K * japaneseBracket x ^ K) * ‖iteratedFDeriv ℝ n (⇑f) x‖ :=
+    ≤ (√2 ^ K * japaneseBracket x ^ K) * ‖iteratedFDeriv ℝ n (⇑f) x‖ :=
       mul_le_mul_of_nonneg_right
         (one_add_norm_pow_le_sqrt_two_pow_mul_japaneseBracket_pow x K) (norm_nonneg _)
-    _ = Real.sqrt 2 ^ K * (japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖) := by ring
-    _ ≤ Real.sqrt 2 ^ K * japaneseBracketCkNorm K n f :=
+    _ = √2 ^ K * (japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖) := by ring
+    _ ≤ √2 ^ K * japaneseBracketCkNorm K n f :=
       mul_le_mul_of_nonneg_left hle (pow_nonneg (Real.sqrt_nonneg 2) K)
 
 end TemperedDistributions
@@ -1220,13 +1220,13 @@ lemma weightedCkNormSup_le_sqrt_two_pow_mul_japaneseBracketCkNormSup
   {K : ℕ}
   {f : 𝓢(E, F)} :
 -- imply
-  weightedCkNormSup (E := E) (F := F) K f ≤ Real.sqrt 2 ^ K * japaneseBracketCkNormSup (E := E) (F := F) K f := by
+  weightedCkNormSup (E := E) (F := F) K f ≤ √2 ^ K * japaneseBracketCkNormSup (E := E) (F := F) K f := by
 -- proof
   apply Finset.sup'_le _ _ (fun n hn => ?_)
   calc weightedCkNorm K n f
-    ≤ Real.sqrt 2 ^ K * japaneseBracketCkNorm (F := F) K n f :=
+    ≤ √2 ^ K * japaneseBracketCkNorm (F := F) K n f :=
       weightedCkNorm_le_sqrt_two_pow_mul_japaneseBracketCkNorm K n f
-    _ ≤ Real.sqrt 2 ^ K * japaneseBracketCkNormSup K f :=
+    _ ≤ √2 ^ K * japaneseBracketCkNormSup K f :=
       mul_le_mul_of_nonneg_left
         (Finset.le_sup' (fun n => japaneseBracketCkNorm (E := E) (F := F) K n f) hn)
         (pow_nonneg (Real.sqrt_nonneg 2) K)

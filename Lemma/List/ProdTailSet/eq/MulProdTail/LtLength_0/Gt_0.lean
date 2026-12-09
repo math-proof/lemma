@@ -30,7 +30,7 @@ private lemma main
       rw [mul_comm (a := n)]
       rw [Mul_Mul.eq.MulMul]
       apply Mul.of.Eq
-      rw [← ProdAppend.eq.MulProdS]
+      rw [MulProdS.eq.ProdAppend]
       congr
       rwa [← Tail.eq.AppendTailTake__Drop.of.Gt_0]
     ·

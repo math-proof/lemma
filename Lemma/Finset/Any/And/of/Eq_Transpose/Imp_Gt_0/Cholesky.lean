@@ -11,7 +11,7 @@ private lemma main
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x)) :
 -- imply
-  ∃ L : Matrix (Fin n) (Fin n) ℝ, A = L * Lᵀ ∧ ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then Real.sqrt (A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0 := by
+  ∃ L : Matrix (Fin n) (Fin n) ℝ, A = L * Lᵀ ∧ ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then √(A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0 := by
 -- proof
   have hA : A.PosDef := by
     refine Matrix.PosDef.of_dotProduct_mulVec_pos ?_ (fun x hx => ?_)

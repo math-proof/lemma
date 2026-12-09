@@ -15,7 +15,7 @@ lemma norm_eq_sqrt_inner
   [InnerProductSpace 𝕜 H]
   {x : H} :
 -- imply
-  ‖x‖ = Real.sqrt (RCLike.re ⟪x, x⟫_𝕜) :=
+  ‖x‖ = √(RCLike.re ⟪x, x⟫_𝕜) :=
 -- proof
   norm_eq_sqrt_re_inner x
 

@@ -10,7 +10,7 @@ Eccentricity definition:
 private lemma main
   (E m C J : ℝ) :
 -- imply
-  orbit_eccentricity E m C J = Real.sqrt (1 + 2 * E * J ^ 2 / (m * C ^ 2)) := by
+  orbit_eccentricity E m C J = √(1 + 2 * E * J ^ 2 / (m * C ^ 2)) := by
 -- proof
   rfl
 

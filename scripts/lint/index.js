@@ -135,6 +135,8 @@ export const RULES = {
     'prefer-cube-root': null,
     'prefer-imaginary-unit': null,
     'prefer-infix-heq': null,
+    // Notation/AGENTS.md: prefer `√` (`Root.sqrt`) over `Real.sqrt` at call sites
+    'prefer-sqrt-notation': null,
     // not an AGENTS.md rule (user request): literal on the right for simple values,
     // on the left for binary/named-function values; reverse the relation when swapping sides
     'literal-comparison': null,
@@ -202,7 +204,7 @@ export const RULES = {
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`
     'getelem-explicit-app': null,
-    // not an AGENTS.md rule (user request): an explicit `Matrix (Fin m) (Fin n) α` binder type → `α ^ [m, n]`
+    // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
     'matrix-shape-notation': null,
     'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ENNReal / NNRat / ℕ⁺',
 };

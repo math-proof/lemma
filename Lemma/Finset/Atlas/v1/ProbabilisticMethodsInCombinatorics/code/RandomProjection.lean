@@ -193,7 +193,7 @@ lemma random_projection_concentration
   (hm : 0 < m)
   (hLevy : ∀ (f : EuclideanSpace ℝ (Fin m) → ℝ), (∀ x y : EuclideanSpace ℝ (Fin m), |f x - f y| ≤ ‖x - y‖) → ∃ med : ℝ, ∀ s : ℝ, s ≥ 0 → (μ {ω | |f (Z ω) - med| ≥ s}).toReal ≤ 2 * exp (-(↑m * s ^ 2) / 4)) :
 -- imply
-  ∃ c : ℝ, c > 0 ∧ ∀ t : ℝ, t ≥ 0 → (μ {ω | |normProj m d hd (Z ω) - Real.sqrt (↑d / ↑m)| ≥ t}).toReal ≤ 2 * exp (-c * ↑m * t ^ 2) := by
+  ∃ c : ℝ, c > 0 ∧ ∀ t : ℝ, t ≥ 0 → (μ {ω | |normProj m d hd (Z ω) - √(↑d / ↑m)| ≥ t}).toReal ≤ 2 * exp (-c * ↑m * t ^ 2) := by
 -- proof
   have hYLip : ∀ x y : EuclideanSpace ℝ (Fin m),
     |normProj m d hd x - normProj m d hd y| ≤ ‖x - y‖ :=

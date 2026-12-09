@@ -156,7 +156,7 @@ private lemma helper_main (m : ℕ) (a : Fin m → ℂ) (r₀ c τ : ℝ) (hτ :
     have : E' t - (2 * c' * m * Real.exp (-(τ * t))) * E t ≤ 0 := by linarith
     exact mul_nonpos_of_nonneg_of_nonpos (Real.exp_pos _).le this
   have hW0 : W 0 = E 0 := by simp [hW, hΦ]
-  refine ⟨Real.sqrt (E 0 * Real.exp L), fun y hy hy1 i => ?_⟩
+  refine ⟨√(E 0 * Real.exp L), fun y hy hy1 i => ?_⟩
   obtain ⟨T, hT⟩ : ∃ T : ℝ, T = -Real.log y := ⟨_, rfl⟩
   have hT0 : 0 ≤ T := by rw [hT]; have := Real.log_nonpos hy.le hy1; linarith
   have hfence := image_le_of_deriv_right_le_deriv_boundary (f := W) (f' := W') (a := 0) (b := T)
@@ -181,7 +181,7 @@ private lemma helper_main (m : ℕ) (a : Fin m → ℂ) (r₀ c τ : ℝ) (hτ :
     suffices h1 : ‖G i T‖ ^ 2 ≤ E T from h1.trans hET
     rw [hEnorm]
     exact Finset.single_le_sum (f := fun j => ‖G j T‖ ^ 2) (fun j _ => by positivity) (Finset.mem_univ i)
-  have hGi' : ‖G i T‖ ≤ Real.sqrt (E 0 * Real.exp L) := by
+  have hGi' : ‖G i T‖ ≤ √(E 0 * Real.exp L) := by
     rw [← Real.sqrt_sq (norm_nonneg (G i T))]
     exact Real.sqrt_le_sqrt hGi
   have e1 : Real.exp (-T) = y := by rw [hT, neg_neg, Real.exp_log hy]
@@ -196,9 +196,9 @@ private lemma helper_main (m : ℕ) (a : Fin m → ℂ) (r₀ c τ : ℝ) (hτ :
     rw [Real.rpow_neg hy.le, ← mul_assoc, mul_inv_cancel₀ hyρ.ne', one_mul]
   rw [hsplit]
   calc
-    _ ≤ y ^ r₀ * Real.sqrt (E 0 * Real.exp L) := mul_le_mul_of_nonneg_left hGi' hyρ.le
-    _ = Real.sqrt (E 0 * Real.exp L) * y ^ r₀ := mul_comm _ _
-    _ ≤ Real.sqrt (E 0 * Real.exp L) * y ^ (r₀ - ε) := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hy hy1 (by linarith)) (Real.sqrt_nonneg _)
+    _ ≤ y ^ r₀ * √(E 0 * Real.exp L) := mul_le_mul_of_nonneg_left hGi' hyρ.le
+    _ = √(E 0 * Real.exp L) * y ^ r₀ := mul_comm _ _
+    _ ≤ √(E 0 * Real.exp L) * y ^ (r₀ - ε) := mul_le_mul_of_nonneg_left (Real.rpow_le_rpow_of_exponent_ge hy hy1 (by linarith)) (Real.sqrt_nonneg _)
 /--
 [LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_LanglandsTunnell_norm_le_mul_rpow_near_zero_of_first_order_system_of_diag.lean)
 -/

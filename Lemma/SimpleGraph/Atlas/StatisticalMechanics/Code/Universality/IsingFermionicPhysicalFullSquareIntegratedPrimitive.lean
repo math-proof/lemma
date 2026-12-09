@@ -258,7 +258,7 @@ private lemma radialPatch_deepCell_energy_sq_le_of_boundary_eq
   (hfaceModified : ∀ c, ¬ fkIsingSquareFullFaceFixedBoundary n c → 0 ≤ isingFiniteGraphLaplacian (fkIsingSquareFullFaceGraph n) (facePrimitive n hn) c + isingFermionicGhostRate (fkIsingSquareFullFaceGhostMultiplicity n) c * (0 - facePrimitive n hn c))
   (hfaceFixed : ∀ c, fkIsingSquareFullFaceFixedBoundary n c → facePrimitive n hn c ≤ 1) :
 -- imply
-  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
+  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.FKIsingSquareFullIntegratedPrimitive.radialPatch_deepCell_energy_sq_le_of_boundary n m hn hm hm2 r hr hvertexModified hvertexFixed hfaceModified hfaceFixed
 

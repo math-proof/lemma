@@ -363,9 +363,9 @@ lemma fourth_root_mono
 -- given
   (hp2 : p ^ 2 ≤ N) :
 -- imply
-  (Real.sqrt ↑p + 1) ^ 2 ≤ (Real.sqrt (Real.sqrt ↑N) + 1) ^ 2 := by
+  (√(↑p) + 1) ^ 2 ≤ (√(√(↑N)) + 1) ^ 2 := by
 -- proof
-  have h1 : (p : ℝ) ≤ Real.sqrt ↑N := by
+  have h1 : (p : ℝ) ≤ √(↑N) := by
     rw [← Real.sqrt_sq (Nat.cast_nonneg (α := ℝ) p)]
     exact Real.sqrt_le_sqrt (by exact_mod_cast hp2)
   nlinarith [Real.sqrt_le_sqrt h1, Real.sqrt_nonneg (p : ℝ)]

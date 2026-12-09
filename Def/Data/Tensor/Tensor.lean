@@ -1,5 +1,4 @@
 module
-
 public import Def.Data.Tensor.Defs
 public import Def.Data.Tensor.Defs.Part2
 public import Def.Data.Tensor.Defs.Part4
@@ -33,7 +32,6 @@ public import Lemma.List.Lt.of.In_CartesianProductCons
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
 public import Lemma.Tensor.GtLength_0.of.GtLength_0
 public import Lemma.Tensor.Length.eq.Get_0.of.GtLength
-
 @[expose] public section
 open Bool Nat Int List Tensor
 
@@ -42,7 +40,7 @@ def Tensor.get (X : Tensor α s) (i : Fin X.length) : Tensor α s.tail :=
   have h_i := i.isLt
   have h_GtLength_0 := GtLength_0.of.GtLength_0 (X := X) (by linarith)
   have h_EqHeadD := HeadD.eq.Get_0.of.GtLength_0 h_GtLength_0 1
-  have := (Length.eq.Get_0.of.GtLength_0 h_GtLength_0 X).symm
+  have := (Get_0.eq.Length.of.GtLength_0 h_GtLength_0 X)
   X.toVector[i]
 
 def NDArray.get (X : NDArray α s) (i : Fin X.length) : NDArray α s.tail :=
@@ -52,12 +50,9 @@ def NDArray.get (X : NDArray α s) (i : Fin X.length) : NDArray α s.tail :=
     ⟨fun j =>
       have h : i.val < n := by simpa [NDArray.length] using i.isLt
       X.data ⟨i.val * s'.prod + j.val, by
-        have h₁ : i.val * s'.prod + j.val < (i.val + 1) * s'.prod := by
-          rw [Nat.succ_mul]
-          exact Nat.add_lt_add_left j.isLt _
-        have h₂ : (i.val + 1) * s'.prod ≤ n * s'.prod :=
-          Nat.mul_le_mul_right _ (Nat.succ_le_of_lt h)
-        exact Nat.lt_of_lt_of_le h₁ h₂⟩⟩
+        apply Nat.lt_of_lt_of_le _ (Nat.mul_le_mul_right _ (Nat.succ_le_of_lt h))
+        rw [Nat.succ_mul]
+        exact Nat.add_lt_add_left j.isLt _⟩⟩
 
 /--
 Represents a mathematical object with indices.
@@ -92,7 +87,7 @@ meta def Tensor.getSlice.unexpand := Slice.getSliceUnexpand
 
 /-- Same slice as `Tensor.getSlice`, indexed by `Fin`. -/
 def NDArray.getSlice (X : NDArray α s) (slice : Slice) :
-    NDArray α (slice.length X.length :: s.tail) :=
+  NDArray α (slice.length X.length :: s.tail) :=
   ⟨fun k =>
     have hsize : 0 < slice.length X.length * s.tail.prod :=
       Nat.lt_of_le_of_lt (Nat.zero_le k.val) k.isLt
@@ -121,7 +116,7 @@ def Tensor.getSlices
       have : (index.length X.length :: s.tail).prod = (index.length s[0] :: List.drop 1 s).prod := by
         aesop
       (⟨cast (by rw [this]) (X.getSlice index).data⟩ : Tensor α (index.length s[0] :: s.drop 1))
-    | slices'h :: slices't =>
+    | slices'h :: slices't => by
       have h_shape : s.length ≥ (index :: slices).length:= by
         aesop
       have : s.length > slices.length := by
@@ -168,23 +163,19 @@ def Tensor.getSlices
       have h_length : slices.length = slices't.length + 1 := by
         rw [h_slices]
         simp_all
-      ⟨
-        cast (by
-            simp [← MulMul.eq.Mul_Mul]
-            rw [h_prod]
-            simp [← h_length]
-            congr
-            .
-              apply HEq.of.All_HEq
-              .
-                intros
-                congr <;>
-                  simp_all
-              .
-                simp_all
-            .
-              simp [s_rest]
-              rw [add_comm]
-          )
-          tensors.flatten
-      ⟩
+      refine ⟨cast ?_ tensors.flatten⟩
+      simp [Mul_Mul.eq.MulMul]
+      rw [h_prod]
+      simp [← h_length]
+      congr
+      .
+        apply HEq.of.All_HEq
+        .
+          intros
+          congr <;>
+            simp_all
+        .
+          simp_all
+      .
+        simp [s_rest]
+        rw [add_comm]

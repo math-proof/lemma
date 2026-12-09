@@ -194,7 +194,7 @@ private lemma main
                   simp at h_rₑ
                   simp [EqMin.of.Le h_d1_le_length] at h_rₑ
                   rw [EqMod.of.Lt (by omega), mul_comm, MulProdS.eq.ProdAppend] at h_rₑ
-                  rw [← Drop.eq.AppendTakeDrop] at h_rₑ
+                  rw [AppendTakeDrop.eq.Drop] at h_rₑ
                   simp only [h_toNat, ← h_i_eq] at h_rₑ_mod
                   simp [EqMin.of.Le h_d1_le_length] at h_rₑ_mod
                   simp [ProdRotate.eq.Prod] at h_rₑ_mod

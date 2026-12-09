@@ -79,7 +79,7 @@ private lemma norm_ons_arrivalTurnMatrixOf_centered_eq
   [DecidableEq S]
   [Nonempty S] :
 -- imply
-  letI : NormedRing (Matrix (S × Fin 4) (S × Fin 4) Complex) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrixOf S - 1‖ = Real.sqrt 2 := by
+  letI : NormedRing (Matrix (S × Fin 4) (S × Fin 4) Complex) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrixOf S - 1‖ = √2 := by
 -- proof
   apply StatMech.Onsager.norm_ons_arrivalTurnMatrixOf_centered S
 
@@ -93,7 +93,7 @@ private lemma norm_ons_arrivalTurnMatrixOf_le_eq
   [DecidableEq S]
   [Nonempty S] :
 -- imply
-  letI : NormedRing (Matrix (S × Fin 4) (S × Fin 4) Complex) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrixOf S‖ <= Real.sqrt 2 + 1 := by
+  letI : NormedRing (Matrix (S × Fin 4) (S × Fin 4) Complex) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrixOf S‖ <= √2 + 1 := by
 -- proof
   apply StatMech.Onsager.norm_ons_arrivalTurnMatrixOf_le S
 
@@ -123,9 +123,9 @@ private lemma arrivalTurnMatrixOf_apply_eq_of_norm_eq_eq
   [Nonempty S]
   {z : EuclideanSpace Complex (S × Fin 4)}
 -- given
-  (hnorm : ‖Matrix.toEuclideanCLM (n := S × Fin 4) (𝕜 := Complex) (ons_arrivalTurnMatrixOf S) z‖ = (Real.sqrt 2 + 1) * ‖z‖) :
+  (hnorm : ‖Matrix.toEuclideanCLM (n := S × Fin 4) (𝕜 := Complex) (ons_arrivalTurnMatrixOf S) z‖ = (√2 + 1) * ‖z‖) :
 -- imply
-  Matrix.toEuclideanCLM (n := S × Fin 4) (𝕜 := Complex) (ons_arrivalTurnMatrixOf S) z = ((Real.sqrt 2 + 1 : Real) : Complex) • z := by
+  Matrix.toEuclideanCLM (n := S × Fin 4) (𝕜 := Complex) (ons_arrivalTurnMatrixOf S) z = ((√2 + 1 : Real) : Complex) • z := by
 -- proof
   apply StatMech.Onsager.arrivalTurnMatrixOf_apply_eq_of_norm_eq S z hnorm
 
@@ -246,7 +246,7 @@ private lemma norm_root_ons_rectKWmat_le_eq
 -- given
   (halpha : alpha ∈ (ons_rectKWmat M N x).charpoly.roots) :
 -- imply
-  ‖alpha‖ <= (Real.sqrt 2 + 1) * ‖x‖ := by
+  ‖alpha‖ <= (√2 + 1) * ‖x‖ := by
 -- proof
   apply StatMech.Onsager.norm_root_ons_rectKWmat_le M N x alpha halpha
 

@@ -15,7 +15,7 @@ private lemma main
   have h_f_frac_7_20 : f (7 / 20) = 1757 / 2000 := by
     unfold f
     norm_num
-  have : Real.sqrt 3 < (1757 : ℝ) / 1000 := by
+  have : √3 < (1757 : ℝ) / 1000 := by
     rw [Real.sqrt_lt]
     repeat norm_num
   have h_Lt := LtDivS.of.Lt.Gt_0 this (by norm_num : (2 : ℝ) > 0)

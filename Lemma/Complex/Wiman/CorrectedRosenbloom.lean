@@ -20,12 +20,11 @@ private lemma one_le_eight_mul_atomBound_mul_one_add_sqrt_variance_aux
   (hp : p ≥ 0)
   (hatom : ∀ n : ℕ, μ.real {n} ≤ p) :
 -- imply
-  1 ≤ 8 * p * (1 + Real.sqrt
-    (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := by
+  1 ≤ 8 * p * (1 + √(ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := by
 -- proof
   let m : ℝ := ∫ n : ℕ, (n : ℝ) ∂μ
   let v : ℝ := ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ
-  let s : ℝ := Real.sqrt v
+  let s : ℝ := √v
   let c : ℝ := 1 + 2 * s
   let bad : Set ℕ := {n | c ≤ |(n : ℝ) - m|}
   have hm : m ≥ 0 := by
@@ -132,7 +131,7 @@ private lemma main
 -- imply
   wimanMajorant f (Real.exp x) ≤
     8 * wimanMaximumTerm f (Real.exp x) *
-    (1 + Real.sqrt (iteratedDeriv 2 (wimanGrowth f) x)) := by
+    (1 + √(iteratedDeriv 2 (wimanGrowth f) x)) := by
 -- proof
   if hne : ∃ n, wimanTaylorCoefficient f n ≠ 0 then
     rw [iteratedDeriv_two_wimanGrowth_eq_variance (f := f) (x := x) hf hne]
@@ -175,14 +174,12 @@ private lemma main
       one_le_eight_mul_atomBound_mul_one_add_sqrt_variance_aux (μ := μ) (p := p) hLp hp hatom
     have hdiv :
       1 ≤ 8 * wimanMaximumTerm f (Real.exp x) *
-        (1 + Real.sqrt (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
+        (1 + √(ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
         wimanMajorant f (Real.exp x) :=
       calc
-        _ ≤ 8 * p * (1 + Real.sqrt
-          (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := hnormalized
+        _ ≤ 8 * p * (1 + √(ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) := hnormalized
         _ = 8 * wimanMaximumTerm f (Real.exp x) *
-          (1 + Real.sqrt
-            (ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
+          (1 + √(ProbabilityTheory.variance (fun n : ℕ => (n : ℝ)) μ)) /
           wimanMajorant f (Real.exp x) := by
           dsimp [p]
           simp only [div_eq_mul_inv]

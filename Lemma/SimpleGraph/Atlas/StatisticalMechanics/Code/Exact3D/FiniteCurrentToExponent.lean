@@ -2196,7 +2196,7 @@ private lemma simonFreeSum_eq_3
 private lemma ising3D_positiveMagnetizationSet_nonempty_of_meanfield_eq
 -- given
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
 -- imply
   (Ising.positiveMagnetizationSet 3).Nonempty := by
 -- proof
@@ -2534,7 +2534,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_eq
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
   (hbdd : BddBelow (Ising.positiveMagnetizationSet 3))
   (hne : (Ising.positiveMagnetizationSet 3).Nonempty)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2549,7 +2549,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_no_hne_eq
 -- given
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
   (hbdd : BddBelow (Ising.positiveMagnetizationSet 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2563,7 +2563,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_no_hne_eq
 private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_no_side_conditions_eq
 -- given
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2577,7 +2577,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_no_side_conditions_eq
 private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_tilde_bddAbove_eq
 -- given
   (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2592,7 +2592,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_phi_barrier_eq
   {B : ℝ}
 -- given
   (hbarrier : ∀ β, B < β → ∀ S : Finset (StatMech.Lattice.Site 3), StatMech.Percolation.origin 3 ∈ S → 1 ≤ Sharpness.phiIsing 3 β S)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2607,7 +2607,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_zeroSet_eventual_pos_e
 -- given
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2624,7 +2624,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_zeroSet_eventual_pos_m
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
   (hmono : Monotone (Ising.magnetization 3))
   (hnonneg : ∀ β, 0 ≤ Ising.magnetization 3 β)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
 -- imply
   0 < Ising.betaC 3 := by
 -- proof
@@ -2637,7 +2637,7 @@ private lemma ising3D_betaC_pos_of_sharpness_bc_eq_inputs_zeroSet_eventual_pos_m
 private lemma ising3D_betaC_pos_of_tilde_pos_meanfield_not_positive_below_eq
 -- given
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hnotpos : ∀ β, β < Sharpness.tildeBetaCIsing 3 → ¬ 0 < Ising.magnetization 3 β) :
 -- imply
   0 < Ising.betaC 3 := by
@@ -2653,7 +2653,7 @@ private lemma ising3D_betaC_pos_of_sharpness_zeroSet_eventual_pos_monotone_eq
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
 -- imply
   0 < Ising.betaC 3 := by
 -- proof
@@ -2668,7 +2668,7 @@ private lemma ising3D_betaC_pos_of_sharpness_zeroSet_transition_regime_monotone_
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (hregime : Ising3DTransitionRegime)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
 -- imply
   0 < Ising.betaC 3 := by
 -- proof
@@ -2683,7 +2683,7 @@ private lemma ising3D_betaC_pos_of_sharpness_zeroSet_transitionAssembly_monotone
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (htransition : Ising3DTransitionAssemblyInputs)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β) :
 -- imply
   0 < Ising.betaC 3 := by
 -- proof
@@ -5989,7 +5989,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
   (hbdd : BddBelow (Ising.positiveMagnetizationSet 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6013,7 +6013,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hcmp : BoundaryCrossingCapBoxRatioEmptyBoundaryEmptyCollapsedSourcePairRatioComparisonPositiveSubcritical boundaryCrossingCapBoxRatioEmptyBoundaryAllowedSourcePairBudget)
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
   (htc_pos : 0 < Sharpness.tildeBetaCIsing 3)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6040,7 +6040,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
   (hβ0 : 0 < β0)
   (hβ0mem : β0 ∈ Sharpness.tildeBetaCIsingSet 3)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6064,7 +6064,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hcmp : BoundaryCrossingCapBoxRatioEmptyBoundaryEmptyCollapsedSourcePairRatioComparisonPositiveSubcritical boundaryCrossingCapBoxRatioEmptyBoundaryAllowedSourcePairBudget)
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
   (hbddTilde : BddAbove (Sharpness.tildeBetaCIsingSet 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6089,7 +6089,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hcmp : BoundaryCrossingCapBoxRatioEmptyBoundaryEmptyCollapsedSourcePairRatioComparisonPositiveSubcritical boundaryCrossingCapBoxRatioEmptyBoundaryAllowedSourcePairBudget)
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
   (hbarrier : ∀ β, B < β → ∀ S : Finset (StatMech.Lattice.Site 3), StatMech.Percolation.origin 3 ∈ S → 1 ≤ Sharpness.phiIsing 3 β S)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6114,7 +6114,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hprojection : FreeQ2BoundaryFreeVertexDoubleScaleProjectionPositiveSubcritical)
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hzero : ∀ β, β < Sharpness.tildeBetaCIsing 3 → Ising.magnetization 3 β = 0)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
@@ -6141,7 +6141,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
   (hmono : Monotone (Ising.magnetization 3))
   (hnonneg : ∀ β, 0 ≤ Ising.magnetization 3 β)
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
 -- imply
@@ -6166,7 +6166,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (heventual : ∃ B : ℝ, ∀ β, B < β → 0 < Ising.magnetization 3 β)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
 -- imply
@@ -6191,7 +6191,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (hregime : Ising3DTransitionRegime)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
 -- imply
@@ -6216,7 +6216,7 @@ private lemma ising3D_liminfCorrelationLength_hasCriticalNu_from_actualScheduleP
   (hzeroSet : ∀ β, β ∈ Sharpness.tildeBetaCIsingSet 3 → Ising.magnetization 3 β = 0)
   (htransition : Ising3DTransitionAssemblyInputs)
   (hmono : Monotone (Ising.magnetization 3))
-  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → Real.sqrt (1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
+  (hsqrt : ∀ β, Sharpness.tildeBetaCIsing 3 ≤ β → √(1 - (Sharpness.tildeBetaCIsing 3 / β) ^ 2) ≤ Ising.magnetization 3 β)
   (hlower : FreePositiveSubcriticalMassConstantPrefactorWeakIooLowerBoundExistsNoWindowNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection))
   (hupper : FreePositiveSubcriticalMassConstantPrefactorWeakIooUpperExistsNearCritical C (freePosSubcriticalMassBridge_of_actualSchedulePayments_allowedEmptyComparison_projection hlim hfixed hone hboundary hcmp hprojection)) :
 -- imply

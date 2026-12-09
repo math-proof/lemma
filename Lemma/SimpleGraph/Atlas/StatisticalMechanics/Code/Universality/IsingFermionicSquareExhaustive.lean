@@ -17,7 +17,7 @@ private lemma fkIsingSquare_caseTwo_westSouth_contour_algebra_eq
   (hW : oW = cW)
   (hS : oS = cS) :
 -- imply
-  ((Real.sqrt 2 : Complex) * m * cW + m * oW) - m * oE = Complex.I * (((Real.sqrt 2 : Complex) * m * cS + m * oS) - m * oN) := by
+  ((√2 : Complex) * m * cW + m * oW) - m * oE = Complex.I * (((√2 : Complex) * m * cS + m * oS) - m * oN) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseTwo_westSouth_contour_algebra m cW cS oW oE oS oN hcS hoN hoS hW hS
 
@@ -34,7 +34,7 @@ private lemma fkIsingSquare_caseTwo_eastNorth_contour_algebra_eq
   (hE : oE = cE)
   (hN : oN = cN) :
 -- imply
-  (m * oW) - ((Real.sqrt 2 : Complex) * m * cE + m * oE) = Complex.I * ((m * oS) - ((Real.sqrt 2 : Complex) * m * cN + m * oN)) := by
+  (m * oW) - ((√2 : Complex) * m * cE + m * oE) = Complex.I * ((m * oS) - ((√2 : Complex) * m * cN + m * oN)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseTwo_eastNorth_contour_algebra m cE cN oW oE oS oN hcN hoN hoS hE hN
 

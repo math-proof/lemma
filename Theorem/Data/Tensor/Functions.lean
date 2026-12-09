@@ -22,7 +22,6 @@ public import Def.Data.Tensor.Eye
 public import Def.Data.Tensor.MaskedFill
 public import Def.Data.Tensor.Tril
 public import Def.Data.Tensor.Triu
-public import Def.Data.Tensor.BandPart
 public import Def.Data.Tensor.Inv
 public import Def.Data.Tensor.Det
 public import Def.Data.Tensor.Softmax

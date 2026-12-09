@@ -1391,6 +1391,7 @@ export default class XMLParser extends AbstractParser {
     find_path() {
     }
 }
+XMLParser.typeName = 'xml';
 XMLParser.prototype.search_tagBegin = IndentedNode.prototype.search_tagBegin;
 
 console.log('import xml.js');

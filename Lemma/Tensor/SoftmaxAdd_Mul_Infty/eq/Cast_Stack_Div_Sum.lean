@@ -48,7 +48,7 @@ private lemma row_cast
   change _ = (Exp.exp X * Y / id (α := Tensor ℝ []) ((Exp.exp X * Y).sum 0)).map Hyperreal.ofReal
   rw [MapDiv.eq.DivMapS.of.All_Eq_Div.scalar hdiv]
   rw [MapMul.eq.MulMapS.of.All_Eq_Mul hmul]
-  have hs : ((Exp.exp X * Y).sum 0).map Hyperreal.ofReal = (((Exp.exp X * Y).map Hyperreal.ofReal).sum 0) := (SumMap.eq.MapSum.of.All_EqUFnAdd hadd _ 0).symm
+  have hs : ((Exp.exp X * Y).sum 0).map Hyperreal.ofReal = (((Exp.exp X * Y).map Hyperreal.ofReal).sum 0) := (MapSum.eq.SumMap.of.All_EqUFnAdd hadd _ 0)
   simp only [id]
   erw [hs]
   erw [MapMul.eq.MulMapS.of.All_Eq_Mul hmul (Exp.exp X) Y, hexp]

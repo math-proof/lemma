@@ -264,7 +264,7 @@ lemma charFun_standardizedBinomial
   {p : I}
   {t : ℝ} :
 -- imply
-  let s := Real.sqrt (↑n * ↑p * (1 - ↑p))
+  let s := √(↑n * ↑p * (1 - ↑p))
   charFun (standardizedBinomial n p) t = charFun Bin(ℝ, n, p) (t * s⁻¹) * Complex.exp (↑(-(↑n * (↑p : ℝ) * (t * s⁻¹))) * Complex.I) := by
 -- proof
   intro s
@@ -320,7 +320,7 @@ lemma tendsto_charFun_standardizedBinomial
   have hpp_pos : 0 < pp := hp₀
   have hpq_pos : 0 < pp * qq := mul_pos hpp_pos hqq_pos
   set B : ℕ → ℂ := fun n =>
-    let s := Real.sqrt (↑n * pp * qq)
+    let s := √(↑n * pp * qq)
     let u := t * s⁻¹
     ↑qq * Complex.exp (↑(-(pp * u)) * Complex.I) +
       ↑pp * Complex.exp (↑(qq * u) * Complex.I)
@@ -329,7 +329,7 @@ lemma tendsto_charFun_standardizedBinomial
     intro n
     simp only [B]
     rw [charFun_standardizedBinomial, charFun_binomial_real]
-    set s := Real.sqrt (↑n * pp * qq)
+    set s := √(↑n * pp * qq)
     set u := t * s⁻¹
     show (↑qq * Complex.exp (↑(-(pp * u)) * Complex.I) + ↑pp * Complex.exp (↑(qq * u) * Complex.I)) ^ n =
       ((1 - pp) + pp * Complex.exp (↑u * Complex.I)) ^ n *
@@ -351,7 +351,7 @@ lemma tendsto_charFun_standardizedBinomial
   rw [Asymptotics.isLittleO_iff]
   intro ε hε
   set K := 2 * |t| ^ 3 / (pp * qq) ^ (3/2 : ℝ)
-  have hN_bound : ∀ᶠ (n : ℕ) in atTop, |t| / Real.sqrt (↑n * (pp * qq)) ≤ 1 := by
+  have hN_bound : ∀ᶠ (n : ℕ) in atTop, |t| / √(↑n * (pp * qq)) ≤ 1 := by
     filter_upwards [Filter.eventually_ge_atTop (⌈t ^ 2 / (pp * qq)⌉.toNat + 1)] with n hn
     rw [div_le_one (Real.sqrt_pos.mpr (mul_pos (Nat.cast_pos.mpr (by omega)) hpq_pos))]
     rw [← Real.sqrt_sq_eq_abs]
@@ -366,7 +366,7 @@ lemma tendsto_charFun_standardizedBinomial
       exact_mod_cast hnat
     have hceil_le_n : (⌈t ^ 2 / (pp * qq)⌉ : ℝ) ≤ (n : ℝ) := hto.trans hnR
     exact hceil.trans (mul_le_mul_of_nonneg_right hceil_le_n (le_of_lt hpq_pos))
-  have hK_bound : ∀ᶠ (n : ℕ) in atTop, K / Real.sqrt n ≤ ε := by
+  have hK_bound : ∀ᶠ (n : ℕ) in atTop, K / √n ≤ ε := by
     filter_upwards [Filter.eventually_ge_atTop (⌈(K / ε) ^ 2⌉.toNat + 1)] with n hn
     have hn_pos : 0 < n := by omega
     rw [div_le_iff₀ (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn_pos))]
@@ -376,11 +376,11 @@ lemma tendsto_charFun_standardizedBinomial
         _ ≤ ↑(⌈(K / ε) ^ 2⌉.toNat) := by exact_mod_cast Int.self_le_toNat _
         _ ≤ ↑n := by exact_mod_cast this
     calc K ≤ K / ε * ε := by rw [div_mul_cancel₀]; exact ne_of_gt hε
-      _ ≤ Real.sqrt ↑n * ε := by
+      _ ≤ √(↑n) * ε := by
         gcongr; exact Real.le_sqrt_of_sq_le h1
-      _ = ε * Real.sqrt ↑n := mul_comm _ _
+      _ = ε * √(↑n) := mul_comm _ _
   filter_upwards [hN_bound, hK_bound, Filter.eventually_ge_atTop 1] with n hsmall hK_small hn_pos
-  set sig := Real.sqrt (↑n * pp * qq) with hsig_def
+  set sig := √(↑n * pp * qq) with hsig_def
   set u := t * sig⁻¹ with hu_def
   set a : ℂ := ↑(-(pp * u)) * Complex.I with ha_def
   set b : ℂ := ↑(qq * u) * Complex.I with hb_def
@@ -418,7 +418,7 @@ lemma tendsto_charFun_standardizedBinomial
       (↑qq * R_a + ↑pp * R_b) := by ring
     rw [this, hqq_pp, hlin, hquad]; ring
   have hsmall_sig : |t| / sig ≤ 1 := by
-    rwa [show sig = Real.sqrt (↑n * (pp * qq)) from by rw [hsig_def]; ring_nf]
+    rwa [show sig = √(↑n * (pp * qq)) from by rw [hsig_def]; ring_nf]
   have hu_abs : |u| = |t| / sig := by
     rw [hu_def, abs_mul, abs_inv, abs_of_pos hsig_pos, div_eq_mul_inv]
   have ha_norm : ‖a‖ ≤ 1 := by
@@ -469,28 +469,28 @@ lemma tendsto_charFun_standardizedBinomial
       have hn_pos_r : (0 : ℝ) < ↑n := hn_pos'
       rw [div_pow, mul_div, mul_one_div, div_le_div_iff₀ (pow_pos hsig_pos 3) hn_pos_r]
       rw [show sig ^ 3 = sig * sig ^ 2 from by ring, hsig_sq]
-      have hK_le : K ≤ ε * Real.sqrt ↑n := by
-        have hK_rewrite : K = K / Real.sqrt ↑n * Real.sqrt ↑n := by
+      have hK_le : K ≤ ε * √(↑n) := by
+        have hK_rewrite : K = K / √(↑n) * √(↑n) := by
           rw [div_mul_cancel₀ _ (ne_of_gt (Real.sqrt_pos.mpr hn_pos_r))]
         rw [hK_rewrite]
         gcongr
       have h2t3 : 2 * |t| ^ 3 = K * (pp * qq) ^ (3/2 : ℝ) := by
         simp only [K]; field_simp
-      have hrpow : (pp * qq) ^ (3/2 : ℝ) = Real.sqrt (pp * qq) * (pp * qq) := by
+      have hrpow : (pp * qq) ^ (3/2 : ℝ) = √(pp * qq) * (pp * qq) := by
         rw [Real.sqrt_eq_rpow, show (3 : ℝ)/2 = 1/2 + 1 from by norm_num,
           Real.rpow_add hpq_pos, Real.rpow_one]
-      have hsig_eq : sig = Real.sqrt (↑n * (pp * qq)) := by
+      have hsig_eq : sig = √(↑n * (pp * qq)) := by
         rw [← Real.sqrt_sq hsig_pos.le, hsig_sq]; ring_nf
-      have hsqrt_prod : Real.sqrt ↑n * Real.sqrt (pp * qq) = sig := by
+      have hsqrt_prod : √(↑n) * √(pp * qq) = sig := by
         rw [hsig_eq, ← Real.sqrt_mul hn_pos_r.le]
-      have hkey : Real.sqrt ↑n * (pp * qq) ^ (3/2 : ℝ) * ↑n = sig * (↑n * pp * qq) := by
-        rw [hrpow, show Real.sqrt ↑n * (Real.sqrt (pp * qq) * (pp * qq)) * ↑n =
-          (Real.sqrt ↑n * Real.sqrt (pp * qq)) * (pp * qq) * ↑n from by ring,
+      have hkey : √(↑n) * (pp * qq) ^ (3/2 : ℝ) * ↑n = sig * (↑n * pp * qq) := by
+        rw [hrpow, show √(↑n) * (√(pp * qq) * (pp * qq)) * ↑n =
+          (√(↑n) * √(pp * qq)) * (pp * qq) * ↑n from by ring,
           hsqrt_prod]; ring
       calc 2 * |t| ^ 3 * ↑n
         = K * (pp * qq) ^ (3/2 : ℝ) * ↑n := by rw [h2t3]
-        _ ≤ (ε * Real.sqrt ↑n) * (pp * qq) ^ (3/2 : ℝ) * ↑n := by gcongr
-        _ = ε * (Real.sqrt ↑n * (pp * qq) ^ (3/2 : ℝ) * ↑n) := by ring
+        _ ≤ (ε * √(↑n)) * (pp * qq) ^ (3/2 : ℝ) * ↑n := by gcongr
+        _ = ε * (√(↑n) * (pp * qq) ^ (3/2 : ℝ) * ↑n) := by ring
         _ = ε * (sig * (↑n * pp * qq)) := by rw [hkey]
 
 end ProbabilityTheory

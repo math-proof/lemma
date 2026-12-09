@@ -10,7 +10,7 @@ private lemma main
   (h₀ : 0 < a) :
 -- imply
   (∫ x : ℝ, Real.exp (-(a * x ^ 2 + b * x + c))) =
-    Real.sqrt (Real.pi / a) * Real.exp (b ^ 2 / (4 * a) - c) := by
+    √(Real.pi / a) * Real.exp (b ^ 2 / (4 * a) - c) := by
 -- proof
   have hexp (x : ℝ) :
     -(a * x ^ 2 + b * x + c) =

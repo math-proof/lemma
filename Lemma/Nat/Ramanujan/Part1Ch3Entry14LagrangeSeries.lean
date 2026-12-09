@@ -349,16 +349,16 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_factorial_le (n : ℕ) (hn : 1 ≤ n) :
   (Nat.factorial n : ℝ) ≤ Real.exp 1 *
-    (Real.sqrt (2 * n) * ((n : ℝ) / Real.exp 1) ^ n) := by
+    (√(2 * n) * ((n : ℝ) / Real.exp 1) ^ n) := by
   have hmono : Stirling.stirlingSeq n ≤ Stirling.stirlingSeq 1 := by
     have h := Stirling.stirlingSeq'_antitone (Nat.zero_le (n - 1))
     simpa [Function.comp_apply, Nat.sub_add_cancel hn] using h
   rw [Stirling.stirlingSeq, Stirling.stirlingSeq_one] at hmono
-  have hden : 0 < Real.sqrt (2 * n) * ((n : ℝ) / Real.exp 1) ^ n := by positivity
+  have hden : 0 < √(2 * n) * ((n : ℝ) / Real.exp 1) ^ n := by positivity
   rw [div_le_iff₀ hden] at hmono
-  have hsqrt : 1 ≤ Real.sqrt 2 := by
+  have hsqrt : 1 ≤ √2 := by
     nlinarith [Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 2), Real.sqrt_nonneg 2]
-  have hconst : Real.exp 1 / Real.sqrt 2 ≤ Real.exp 1 := by
+  have hconst : Real.exp 1 / √2 ≤ Real.exp 1 := by
     rw [div_le_iff₀ (Real.sqrt_pos.2 (by norm_num : (0 : ℝ) < 2))]
     nlinarith [Real.exp_pos 1]
   exact hmono.trans (mul_le_mul_of_nonneg_right hconst hden.le)
@@ -411,7 +411,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   Real.Gamma y ≤ Real.exp 2 *
-    (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
+    (√(2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
   let c : ℕ := ⌈y⌉₊
   let n : ℕ := c - 1
   let x : ℝ := y - n
@@ -442,7 +442,7 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   have hpow : (((n - 1 : ℕ) : ℝ) / Real.exp 1) ^ (n - 1) ≤
     (y / Real.exp 1) ^ (n - 1) := by
     exact pow_le_pow_left₀ (by positivity) hbase (n - 1)
-  have hsqrt : Real.sqrt (2 * ((n - 1 : ℕ) : ℝ)) ≤ Real.sqrt (2 * y) := by
+  have hsqrt : √(2 * ((n - 1 : ℕ) : ℝ)) ≤ √(2 * y) := by
     exact Real.sqrt_le_sqrt (by nlinarith)
   have hnx : (n : ℝ) ^ x ≤ y ^ x := by
     exact Real.rpow_le_rpow (Nat.cast_nonneg n) hny hx0.le
@@ -453,14 +453,14 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
   calc
     Real.Gamma y ≤ (Nat.factorial (n - 1) : ℝ) * (n : ℝ) ^ x := hinterp
     _ ≤ (Real.exp 1 *
-      (Real.sqrt (2 * ((n - 1 : ℕ) : ℝ)) *
+      (√(2 * ((n - 1 : ℕ) : ℝ)) *
         (((n - 1 : ℕ) : ℝ) / Real.exp 1) ^ (n - 1))) * (n : ℝ) ^ x := by
       gcongr
     _ ≤ (Real.exp 1 *
-      (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (n - 1))) * y ^ x := by
+      (√(2 * y) * (y / Real.exp 1) ^ (n - 1))) * y ^ x := by
       gcongr
     _ ≤ Real.exp 2 *
-      (Real.sqrt (2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
+      (√(2 * y) * (y / Real.exp 1) ^ (y - 1)) := by
       rw [← Real.rpow_natCast]
       have hypos : 0 < y := by linarith
       have hquot : 0 < y / Real.exp 1 := div_pos hypos (Real.exp_pos 1)
@@ -478,10 +478,10 @@ private lemma ch3E14_Gamma_le (y : ℝ) (hy : 3 ≤ y) :
         rw [Real.rpow_add hquot]
       have hrearrange :
         Real.exp 1 *
-          (Real.sqrt (2 * y) * (y / Real.exp 1) ^ ((n - 1 : ℕ) : ℝ)) *
+          (√(2 * y) * (y / Real.exp 1) ^ ((n - 1 : ℕ) : ℝ)) *
             ((y / Real.exp 1) ^ x * (Real.exp 1) ^ x) =
           Real.exp 1 * (Real.exp 1) ^ x *
-            (Real.sqrt (2 * y) *
+            (√(2 * y) *
               (y / Real.exp 1) ^ (((n - 1 : ℕ) : ℝ) + x)) := by
         rw [← hcombine]
         ring
@@ -836,7 +836,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
   ((k : ℝ) * ((k : ℝ) / Real.exp 1) ^ ((k : ℝ) - 2)) /
-    (Real.sqrt (2 * Real.pi * k) * ((k : ℝ) / Real.exp 1) ^ (k : ℝ)) ≤
+    (√(2 * Real.pi * k) * ((k : ℝ) / Real.exp 1) ^ (k : ℝ)) ≤
     Real.exp 2 * (k : ℝ) ^ (-(3 / 2 : ℝ)) := by
   let K : ℝ := k
   let t : ℝ := K / Real.exp 1
@@ -844,8 +844,8 @@ private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
     simp only [K]
     exact_mod_cast (Nat.zero_lt_of_lt hk)
   have ht : 0 < t := div_pos hK (Real.exp_pos 1)
-  have hsqrtK : 0 < Real.sqrt K := Real.sqrt_pos.2 hK
-  have hsqrt : Real.sqrt K ≤ Real.sqrt (2 * Real.pi * K) := by
+  have hsqrtK : 0 < √K := Real.sqrt_pos.2 hK
+  have hsqrt : √K ≤ √(2 * Real.pi * K) := by
     apply Real.sqrt_le_sqrt
     nlinarith [Real.two_le_pi]
   have hpowquot : t ^ (K - 2) / t ^ K = t ^ (-2 : ℝ) := by
@@ -861,23 +861,23 @@ private lemma ch3E14_stirling_ratio_le (k : ℕ) (hk : 1 ≤ k) :
   have hexp2 : (Real.exp 1) ^ (2 : ℕ) = Real.exp 2 := by
     rw [← Real.exp_nat_mul]
     norm_num
-  have hKpow : K ^ (-(3 / 2 : ℝ)) = (K * Real.sqrt K)⁻¹ := by
+  have hKpow : K ^ (-(3 / 2 : ℝ)) = (K * √K)⁻¹ := by
     have hexponent : -(3 / 2 : ℝ) = -(1 + 1 / 2) := by norm_num
     rw [hexponent, Real.rpow_neg hK.le, Real.rpow_add hK, Real.rpow_one,
       ← Real.sqrt_eq_rpow]
-  change (K * t ^ (K - 2)) / (Real.sqrt (2 * Real.pi * K) * t ^ K) ≤
+  change (K * t ^ (K - 2)) / (√(2 * Real.pi * K) * t ^ K) ≤
     Real.exp 2 * K ^ (-(3 / 2 : ℝ))
   have hrearrange :
-    (K * t ^ (K - 2)) / (Real.sqrt (2 * Real.pi * K) * t ^ K) =
-      (K / Real.sqrt (2 * Real.pi * K)) * (t ^ (K - 2) / t ^ K) := by
+    (K * t ^ (K - 2)) / (√(2 * Real.pi * K) * t ^ K) =
+      (K / √(2 * Real.pi * K)) * (t ^ (K - 2) / t ^ K) := by
     field_simp
   rw [hrearrange, hpowquot, htneg, hexp2, hKpow]
   have hleft :
-    K / Real.sqrt (2 * Real.pi * K) * (Real.exp 2 / K ^ 2) =
-      Real.exp 2 / (K * Real.sqrt (2 * Real.pi * K)) := by
+    K / √(2 * Real.pi * K) * (Real.exp 2 / K ^ 2) =
+      Real.exp 2 / (K * √(2 * Real.pi * K)) := by
     field_simp
-  have hright : Real.exp 2 * (K * Real.sqrt K)⁻¹ =
-    Real.exp 2 / (K * Real.sqrt K) := by rw [div_eq_mul_inv]
+  have hright : Real.exp 2 * (K * √K)⁻¹ =
+    Real.exp 2 / (K * √K) := by rw [div_eq_mul_inv]
   rw [hleft, hright]
   exact div_le_div_of_nonneg_left (Real.exp_pos 2).le (mul_pos hK hsqrtK)
     (mul_le_mul_of_nonneg_left hsqrt hK.le)
@@ -1199,7 +1199,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 @[path]
 private lemma ch3E14_exists_Gamma_lower :
   ∃ c : ℝ, 0 < c ∧ ∀ y : ℝ, 4 ≤ y →
-    c * (Real.sqrt (2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) ≤
+    c * (√(2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) ≤
       Real.Gamma y := by
   obtain ⟨z, hz, hzmin⟩ := Real.exists_isMinOn_Gamma_Ioi
   let c₀ : ℝ := Real.Gamma z
@@ -1265,13 +1265,13 @@ private lemma ch3E14_exists_Gamma_lower :
   have hnmpow : ((m : ℝ) + 1) ^ θ ≥ (m : ℝ) ^ θ :=
     Real.rpow_le_rpow hmpos.le (by linarith) hθ₀
   have hraw : c₀ *
-    (Real.sqrt (2 * Real.pi * m) *
+    (√(2 * Real.pi * m) *
       (((m : ℝ) / Real.exp 1) ^ (y - 1))) ≤ Real.Gamma y := by
     rw [hrec]
     calc
-      c₀ * (Real.sqrt (2 * Real.pi * m) *
+      c₀ * (√(2 * Real.pi * m) *
         ((m : ℝ) / Real.exp 1) ^ (y - 1)) ≤
-        c₀ * (Real.sqrt (2 * Real.pi * m) *
+        c₀ * (√(2 * Real.pi * m) *
           ((((m : ℝ) / Real.exp 1) ^ m) * (m : ℝ) ^ θ)) := by
             exact mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hpowers (Real.sqrt_nonneg _)) hc₀.le
@@ -1293,10 +1293,10 @@ private lemma ch3E14_exists_Gamma_lower :
     push_cast
     linarith
   have hshifted : c₀ *
-    (Real.sqrt (2 * Real.pi * (y - 2)) *
+    (√(2 * Real.pi * (y - 2)) *
       (((y - 2) / Real.exp 1) ^ (y - 1))) ≤ Real.Gamma y := by
-    have hsqrtm : Real.sqrt (2 * Real.pi * (y - 2)) ≤
-      Real.sqrt (2 * Real.pi * m) := by
+    have hsqrtm : √(2 * Real.pi * (y - 2)) ≤
+      √(2 * Real.pi * m) := by
       apply Real.sqrt_le_sqrt
       exact mul_le_mul_of_nonneg_left hmy (mul_nonneg (by norm_num) Real.pi_pos.le)
     have hpowm : ((y - 2) / Real.exp 1) ^ (y - 1) ≤
@@ -1330,23 +1330,23 @@ private lemma ch3E14_exists_Gamma_lower :
         Real.exp (-4) *
           (Real.exp 4 * ((y - 2) / Real.exp 1) ^ (y - 1)) := by gcongr
       _ = _ := by rw [← mul_assoc, hexpinv, one_mul]
-  have hsqrtcompare : Real.sqrt (2 * Real.pi * y) / 2 ≤
-    Real.sqrt (2 * Real.pi * (y - 2)) := by
+  have hsqrtcompare : √(2 * Real.pi * y) / 2 ≤
+    √(2 * Real.pi * (y - 2)) := by
     have hrad : 2 * Real.pi * y ≤ 4 * (2 * Real.pi * (y - 2)) := by
       nlinarith [Real.pi_pos]
     have hs := Real.sqrt_le_sqrt hrad
     rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4)] at hs
-    have hs4 : Real.sqrt (4 : ℝ) = 2 := by
+    have hs4 : √(4 : ℝ) = 2 := by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
     rw [hs4] at hs
     linarith
   simp only [c]
   calc
     c₀ * Real.exp (-4) / 2 *
-      (Real.sqrt (2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) =
-      c₀ * ((Real.sqrt (2 * Real.pi * y) / 2) *
+      (√(2 * Real.pi * y) * (y / Real.exp 1) ^ (y - 1)) =
+      c₀ * ((√(2 * Real.pi * y) / 2) *
         (Real.exp (-4) * (y / Real.exp 1) ^ (y - 1))) := by ring
-    _ ≤ c₀ * (Real.sqrt (2 * Real.pi * (y - 2)) *
+    _ ≤ c₀ * (√(2 * Real.pi * (y - 2)) *
       ((y - 2) / Real.exp 1) ^ (y - 1)) := by gcongr
     _ ≤ Real.Gamma y := hshifted
 
@@ -1563,44 +1563,44 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14LagrangeSeries
 private lemma ch3E14_sqrt_ratio_gt (α d X Z : ℝ) (k : ℕ)
   (hα : 0 < α) (hd : 0 < d) (hZ : 0 < Z)
   (hXle : X ≤ 2 * α * k) (hdle : d * k ≤ 2 * Z) (hk : 1 ≤ k) :
-  Real.sqrt (2 * X) /
-    (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * k)) ≤
-    (2 * Real.sqrt α / Real.sqrt d) * (k : ℝ) ^ (-(1 / 2 : ℝ)) := by
+  √(2 * X) /
+    (√(2 * Real.pi * Z) * √(2 * Real.pi * k)) ≤
+    (2 * √α / √d) * (k : ℝ) ^ (-(1 / 2 : ℝ)) := by
   let K : ℝ := k
   have hK : 0 < K := by simp only [K]; exact_mod_cast (Nat.zero_lt_of_lt hk)
-  have hnum : Real.sqrt (2 * X) ≤ 2 * Real.sqrt α * Real.sqrt K := by
+  have hnum : √(2 * X) ≤ 2 * √α * √K := by
     have hs := Real.sqrt_le_sqrt (show 2 * X ≤ 4 * (α * K) by
       simp only [K] at hXle ⊢
       nlinarith)
-    have hs4 : Real.sqrt (4 : ℝ) = 2 := by
+    have hs4 : √(4 : ℝ) = 2 := by
       rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
-    have heq : Real.sqrt (4 * (α * K)) = 2 * Real.sqrt α * Real.sqrt K := by
+    have heq : √(4 * (α * K)) = 2 * √α * √K := by
       rw [Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 4), Real.sqrt_mul hα.le, hs4]
       ring
     rwa [heq] at hs
-  have hdenZ : Real.sqrt d * Real.sqrt K ≤ Real.sqrt (2 * Real.pi * Z) := by
+  have hdenZ : √d * √K ≤ √(2 * Real.pi * Z) := by
     rw [← Real.sqrt_mul hd.le]
     apply Real.sqrt_le_sqrt
     have hpi : 1 ≤ Real.pi := by linarith [Real.two_le_pi]
     simp only [K] at hdle ⊢
     have hpiZ := mul_le_mul_of_nonneg_right hpi (show 0 ≤ 2 * Z by positivity)
     nlinarith
-  have hdenK : Real.sqrt K ≤ Real.sqrt (2 * Real.pi * K) := by
+  have hdenK : √K ≤ √(2 * Real.pi * K) := by
     apply Real.sqrt_le_sqrt
     nlinarith [Real.two_le_pi]
-  have hden : Real.sqrt d * K ≤
-    Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K) := by
+  have hden : √d * K ≤
+    √(2 * Real.pi * Z) * √(2 * Real.pi * K) := by
     have hmul := mul_le_mul hdenZ hdenK (Real.sqrt_nonneg _) (by positivity)
     rwa [mul_assoc, Real.mul_self_sqrt hK.le] at hmul
-  change Real.sqrt (2 * X) /
-    (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K)) ≤
-    (2 * Real.sqrt α / Real.sqrt d) * K ^ (-(1 / 2 : ℝ))
+  change √(2 * X) /
+    (√(2 * Real.pi * Z) * √(2 * Real.pi * K)) ≤
+    (2 * √α / √d) * K ^ (-(1 / 2 : ℝ))
   calc
-    Real.sqrt (2 * X) /
-      (Real.sqrt (2 * Real.pi * Z) * Real.sqrt (2 * Real.pi * K)) ≤
-      (2 * Real.sqrt α * Real.sqrt K) / (Real.sqrt d * K) :=
+    √(2 * X) /
+      (√(2 * Real.pi * Z) * √(2 * Real.pi * K)) ≤
+      (2 * √α * √K) / (√d * K) :=
         div_le_div₀ (by positivity) hnum (mul_pos (Real.sqrt_pos.2 hd) hK) hden
-    _ = (2 * Real.sqrt α / Real.sqrt d) * K ^ (-(1 / 2 : ℝ)) := by
+    _ = (2 * √α / √d) * K ^ (-(1 / 2 : ℝ)) := by
       rw [Real.rpow_neg hK.le, ← Real.sqrt_eq_rpow]
       field_simp
       rw [Real.sq_sqrt hK.le]
@@ -1845,7 +1845,7 @@ private lemma ch3E14_summable_norm_of_gt (p q N n : ℝ) (a : ℂ)
   let C : ℝ := (N / q) * c⁻¹ * Real.exp 2 *
     (Real.exp (4 * (N / q) + 2) * (p / q) ^ (N / q - 1) *
       (((p - q) / q) ^ (N / q) + ((p - q) / q) ^ (-(N / q)))) *
-    (2 * Real.sqrt (p / q) / Real.sqrt ((p - q) / q)) * Real.exp 1
+    (2 * √(p / q) / √((p - q) / q)) * Real.exp 1
   have hα : 0 < α := by simp only [α]; positivity
   have hd : 0 < d := by simp only [d]; positivity
   have hB : 0 ≤ B := by simp only [B]; positivity
@@ -2053,7 +2053,7 @@ private lemma ch3E14_exists_uniform_majorant (p q N : ℝ) (a : ℂ)
     let C : ℝ := (N / q) * c⁻¹ * Real.exp 2 *
       (Real.exp (4 * (N / q) + 2) * (p / q) ^ (N / q - 1) *
         (((p - q) / q) ^ (N / q) + ((p - q) / q) ^ (-(N / q)))) *
-      (2 * Real.sqrt (p / q) / Real.sqrt ((p - q) / q)) * Real.exp 1
+      (2 * √(p / q) / √((p - q) / q)) * Real.exp 1
     have hα : 0 < α := by simp only [α]; positivity
     have hd : 0 < d := by simp only [d]; positivity
     have hB : 0 ≤ B := by simp only [B]; positivity

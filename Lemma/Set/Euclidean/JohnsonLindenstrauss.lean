@@ -12,7 +12,7 @@ open MathlibExt.Geometry.Euclidean.JohnsonLindenstraussWanted
 @[path]
 private lemma mgf_sq_stdGaussian (t : ℝ) :
   mgf (fun x : ℝ => x ^ 2) (gaussianReal 0 1) t =
-    (Real.sqrt (1 - 2 * t))⁻¹ := by
+    (√(1 - 2 * t))⁻¹ := by
   rw [mgf, integral_gaussianReal_eq_integral_smul (by norm_num : (1 : NNReal) ≠ 0)]
   simp only [smul_eq_mul, gaussianPDFReal, NNReal.coe_one, mul_one, sub_zero]
   calc
@@ -26,18 +26,18 @@ private lemma mgf_sq_stdGaussian (t : ℝ) :
       rw [mul_assoc, ← Real.exp_add]
       congr 1
       ring_nf
-    _ = (Real.sqrt (1 - 2 * t))⁻¹ := by
+    _ = (√(1 - 2 * t))⁻¹ := by
       rw [integral_gaussian]
       by_cases h : 0 < 1 - 2 * t
       · rw [Real.sqrt_div (by positivity : 0 ≤ Real.pi)]
         rw [Real.sqrt_mul (by positivity : 0 ≤ (2 : ℝ))]
         rw [Real.sqrt_div h.le]
-        have htwo : Real.sqrt 2 ≠ 0 := by positivity
-        have hpi : Real.sqrt Real.pi ≠ 0 := by positivity
-        have hone : Real.sqrt (1 - 2 * t) ≠ 0 := by positivity
+        have htwo : √2 ≠ 0 := by positivity
+        have hpi : √(Real.pi) ≠ 0 := by positivity
+        have hone : √(1 - 2 * t) ≠ 0 := by positivity
         field_simp
       · have hb : (1 - 2 * t) / 2 ≤ 0 := by linarith
-        have hs : Real.sqrt (1 - 2 * t) = 0 :=
+        have hs : √(1 - 2 * t) = 0 :=
           Real.sqrt_eq_zero_of_nonpos (le_of_not_gt h)
         have hq : Real.pi / ((1 - 2 * t) / 2) ≤ 0 :=
           div_nonpos_of_nonneg_of_nonpos Real.pi_pos.le hb
@@ -51,7 +51,7 @@ private lemma mgf_sq_stdGaussian (t : ℝ) :
 private lemma mgf_sum_sq_pi (d : ℕ) (t : ℝ) :
   mgf (fun ω : Fin d → ℝ => ∑ i, (ω i) ^ 2)
     (Measure.pi fun _ : Fin d => gaussianReal 0 1) t =
-    (Real.sqrt (1 - 2 * t))⁻¹ ^ d := by
+    (√(1 - 2 * t))⁻¹ ^ d := by
   let X : Fin d → (Fin d → ℝ) → ℝ := fun i ω => (ω i) ^ 2
   have hIndep : iIndepFun X (Measure.pi fun _ : Fin d => gaussianReal 0 1) := by
     exact iIndepFun_pi (μ := fun _ : Fin d => gaussianReal 0 1)
@@ -66,7 +66,7 @@ private lemma mgf_sum_sq_pi (d : ℕ) (t : ℝ) :
   calc
     (∏ i ∈ Finset.univ, mgf (X i)
       (Measure.pi fun _ : Fin d => gaussianReal 0 1) t) =
-      ∏ _i : Fin d, (Real.sqrt (1 - 2 * t))⁻¹ := by
+      ∏ _i : Fin d, (√(1 - 2 * t))⁻¹ := by
       apply Finset.prod_congr rfl
       intro i _hi
       rw [mgf_congr_of_identDistrib (X i) (fun x : ℝ => x ^ 2) _ t]
@@ -76,7 +76,7 @@ private lemma mgf_sum_sq_pi (d : ℕ) (t : ℝ) :
           (fun _ : Fin d => gaussianReal 0 1) i).hasLaw.identDistrib
             (HasLaw.id : HasLaw id (gaussianReal 0 1) (gaussianReal 0 1))).comp
               (by fun_prop : Measurable (fun x : ℝ => x ^ 2))
-    _ = (Real.sqrt (1 - 2 * t))⁻¹ ^ d := by simp
+    _ = (√(1 - 2 * t))⁻¹ ^ d := by simp
 
 /--
 [integrable_exp_mul_sq_stdGaussian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/JohnsonLindenstrauss.lean)
@@ -90,7 +90,7 @@ private lemma integrable_exp_mul_sq_stdGaussian {t : ℝ} (ht : t < 1 / 2) :
   simp only [toReal_gaussianPDF, smul_eq_mul, gaussianPDFReal,
     NNReal.coe_one, mul_one, sub_zero]
   have hb : 0 < (1 / 2 : ℝ) - t := by linarith
-  convert (integrable_exp_neg_mul_sq hb).const_mul (Real.sqrt (2 * Real.pi))⁻¹ using 1
+  convert (integrable_exp_neg_mul_sq hb).const_mul (√(2 * Real.pi))⁻¹ using 1
   funext x
   rw [mul_assoc, ← Real.exp_add]
   congr 1
@@ -130,7 +130,7 @@ private lemma sum_sq_pi_upper_chernoff (d : ℕ) (ε t : ℝ)
   (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
     {ω | (d : ℝ) * (1 + ε) ≤ ∑ i, (ω i) ^ 2} ≤
     Real.exp (-t * ((d : ℝ) * (1 + ε))) *
-      (Real.sqrt (1 - 2 * t))⁻¹ ^ d := by
+      (√(1 - 2 * t))⁻¹ ^ d := by
   calc
     (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
       {ω | (d : ℝ) * (1 + ε) ≤ ∑ i, (ω i) ^ 2} ≤
@@ -149,7 +149,7 @@ private lemma sum_sq_pi_lower_chernoff (d : ℕ) (ε t : ℝ)
   (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
     {ω | (∑ i, (ω i) ^ 2) ≤ (d : ℝ) * (1 - ε)} ≤
     Real.exp (-t * ((d : ℝ) * (1 - ε))) *
-      (Real.sqrt (1 - 2 * t))⁻¹ ^ d := by
+      (√(1 - 2 * t))⁻¹ ^ d := by
   have ht' : t < 1 / 2 := by linarith
   calc
     (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
@@ -185,12 +185,12 @@ private lemma neg_log_one_sub_le_add_two_sq {u : ℝ}
 -/
 @[path]
 private lemma sqrt_inv_pow_eq_exp (d : ℕ) {a : ℝ} (ha : 0 < a) :
-  (Real.sqrt a)⁻¹ ^ d =
+  (√a)⁻¹ ^ d =
     Real.exp (-((d : ℝ) / 2) * Real.log a) := by
   calc
-    (Real.sqrt a)⁻¹ ^ d = Real.exp (-Real.log (Real.sqrt a)) ^ d := by
+    (√a)⁻¹ ^ d = Real.exp (-Real.log (√a)) ^ d := by
       rw [Real.exp_neg, Real.exp_log (Real.sqrt_pos.2 ha)]
-    _ = Real.exp ((d : ℝ) * (-Real.log (Real.sqrt a))) := by
+    _ = Real.exp ((d : ℝ) * (-Real.log (√a))) := by
       rw [Real.exp_nat_mul]
     _ = Real.exp (-((d : ℝ) / 2) * Real.log a) := by
       rw [Real.log_sqrt ha.le]
@@ -215,7 +215,7 @@ private lemma sum_sq_pi_upper_tail (d : ℕ) {ε : ℝ}
     (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
       {ω | (d : ℝ) * (1 + ε) ≤ ∑ i, (ω i) ^ 2} ≤
       Real.exp (-(ε / 8) * ((d : ℝ) * (1 + ε))) *
-        (Real.sqrt (1 - 2 * (ε / 8)))⁻¹ ^ d :=
+        (√(1 - 2 * (ε / 8)))⁻¹ ^ d :=
       sum_sq_pi_upper_chernoff d ε (ε / 8) ht0 ht
     _ = Real.exp (-(ε / 8) * ((d : ℝ) * (1 + ε)) -
       ((d : ℝ) / 2) * Real.log (1 - ε / 4)) := by
@@ -260,7 +260,7 @@ private lemma sum_sq_pi_lower_tail (d : ℕ) {ε : ℝ}
     (Measure.pi fun _ : Fin d => gaussianReal 0 1).real
       {ω | (∑ i, (ω i) ^ 2) ≤ (d : ℝ) * (1 - ε)} ≤
       Real.exp (-(-(ε / 4)) * ((d : ℝ) * (1 - ε))) *
-        (Real.sqrt (1 - 2 * (-(ε / 4))))⁻¹ ^ d :=
+        (√(1 - 2 * (-(ε / 4))))⁻¹ ^ d :=
       sum_sq_pi_lower_chernoff d ε (-(ε / 4)) ht
     _ = Real.exp (-(-(ε / 4)) * ((d : ℝ) * (1 - ε)) -
       ((d : ℝ) / 2) * Real.log (1 + ε / 2)) := by
@@ -583,7 +583,7 @@ private lemma gaussianMap_sub
   {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   (d : ℕ) (rows : Fin d → E) (x y : E) :
   gaussianMap d rows x - gaussianMap d rows y =
-    WithLp.toLp 2 (fun i => (Real.sqrt (d : ℝ))⁻¹ *
+    WithLp.toLp 2 (fun i => (√(d : ℝ))⁻¹ *
       (innerSL ℝ (x - y)) (rows i)) := by
   ext i
   simp [gaussianMap]

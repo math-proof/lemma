@@ -367,7 +367,7 @@ where $\phi_\pm = \frac{1 \pm \sqrt{5}}{2}$ are the golden ratios.
 
 **Mathlib note**: This is proved as `Real.coe_fib_eq` in Mathlib. -/
 lemma fibonacci_binet (n : ℕ) :
-    (fibonacci n : ℝ) = (goldenRatioPlus ^ n - goldenRatioMinus ^ n) / Real.sqrt 5 := by
+    (fibonacci n : ℝ) = (goldenRatioPlus ^ n - goldenRatioMinus ^ n) / √5 := by
   simp only [fibonacci_eq_nat_fib, goldenRatioPlus_eq, goldenRatioMinus_eq]
   exact Real.coe_fib_eq n
 
@@ -1139,7 +1139,7 @@ private lemma fibonacci_gf_eq :
 private lemma fibonacci_binet_eq
   (n : ℕ) :
 -- imply
-  (AlgebraicCombinatorics.FPS.fibonacci n : ℝ) = (AlgebraicCombinatorics.FPS.goldenRatioPlus ^ n - AlgebraicCombinatorics.FPS.goldenRatioMinus ^ n) / Real.sqrt 5 := by
+  (AlgebraicCombinatorics.FPS.fibonacci n : ℝ) = (AlgebraicCombinatorics.FPS.goldenRatioPlus ^ n - AlgebraicCombinatorics.FPS.goldenRatioMinus ^ n) / √5 := by
 -- proof
   apply AlgebraicCombinatorics.FPS.fibonacci_binet n
 

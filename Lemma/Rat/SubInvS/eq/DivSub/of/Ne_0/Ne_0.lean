@@ -13,7 +13,7 @@ private lemma main
 -- imply
   a⁻¹ - b⁻¹ = (b - a) / (a * b) := by
 -- proof
-  repeat rw [← Div1.eq.Inv]
+  repeat rw [Inv.eq.Div1]
   rw [SubDivS.eq.DivSubMulS.of.Ne_0.Ne_0 h₀ h₁]
   simp
 

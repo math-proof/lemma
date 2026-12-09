@@ -1,7 +1,7 @@
 import Lemma.Tensor.Eq.is.All_EqGetS
 import Lemma.Tensor.EqGet1_1
 import Lemma.Tensor.EqGetStack
-import Def.Data.Tensor.BandPart
+import Def.Data.Tensor.Tril
 import Instance.Data.Nat.Nat
 open Tensor
 

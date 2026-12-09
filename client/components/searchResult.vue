@@ -54,17 +54,35 @@
 					<a v-if="more" class="next" :href="nextHref" rel="next">Next</a>
 				</nav>
 			</template>
-			<article v-else-if="home" class="home" v-html="home"></article>
+			<article v-else-if="self.homeDoc" class="home">
+				<MarkdownDocument v-bind="self.homeDoc.bind" />
+			</article>
 		</main>
 		<footer v-if="!q && footer" class="beian" v-html="footer"></footer>
 	</div>
 </template>
 
 <script setup>
+import { markRaw } from "vue";
 import Vue from "../js/vue.js";
 import searchForm from "./searchForm.vue";
 import searchLink from "./searchLink.vue";
+import MarkdownDocument from "./MarkdownDocument.vue";
 import MarkdownParser from "../parser/markdown.js";
+
+function keepRaw(node) {
+	if (node == null || typeof node !== "object")
+		return node;
+	markRaw(node);
+	if (Array.isArray(node.args)) {
+		markRaw(node.args);
+		for (const child of node.args)
+			keepRaw(child);
+	}
+	if (node.kwargs && typeof node.kwargs === "object")
+		markRaw(node.kwargs);
+	return node;
+}
 
 console.log('import searchResult.vue');
 
@@ -87,7 +105,18 @@ const self = new Vue({
 			agentStarted: 0,
 			agentNow: 0,
 			agentTraceOpen: false,
+			homeDoc: null,
 		};
+	},
+
+	created() {
+		this.parseHome();
+	},
+
+	watch: {
+		home() {
+			this.parseHome();
+		},
 	},
 
 	computed: {
@@ -128,6 +157,16 @@ const self = new Vue({
 	},
 
 	methods: {
+		parseHome() {
+			if (!this.home) {
+				this.homeDoc = null;
+				return;
+			}
+			const md = new MarkdownParser();
+			md.build(this.home);
+			this.homeDoc = keepRaw(md.root);
+		},
+
 		keydown(event) {
 			switch (event.key) {
 			case 'h':
@@ -854,6 +893,10 @@ li {
 	border: none;
 	border-top: 1px solid #dadce0;
 	margin: 18px 0;
+}
+
+.home :deep(button.transparent) {
+	display: none;
 }
 
 .beian {

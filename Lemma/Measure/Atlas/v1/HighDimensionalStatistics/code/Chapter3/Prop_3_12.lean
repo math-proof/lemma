@@ -76,7 +76,7 @@ lemma sobolev_summable
   (hQ : 0 < Q)
   (hθ : θ ∈ SobolevEllipsoid β Q M) :
 -- imply
-  (∑ j : Fin M, if sobolevCoeff β (j.val + 1) = 0 then 0 else |θ j|) ≤ Real.sqrt Q * Real.sqrt (∑ j : Fin M, if sobolevCoeff β (j.val + 1) = 0 then 0 else 1 / (sobolevCoeff β (j.val + 1)) ^ 2) := by
+  (∑ j : Fin M, if sobolevCoeff β (j.val + 1) = 0 then 0 else |θ j|) ≤ √Q * √(∑ j : Fin M, if sobolevCoeff β (j.val + 1) = 0 then 0 else 1 / (sobolevCoeff β (j.val + 1)) ^ 2) := by
 -- proof
   let a : Fin M → ℝ := fun j => sobolevCoeff β (j.val + 1)
   let S := ∑ j : Fin M, if a j = 0 then (0 : ℝ) else |θ j|
@@ -215,7 +215,7 @@ lemma prop_3_12_continuous
   set T := ∑' j, (1 / sobolevCoeff β (j + 2))^2
   have hsum_shifted : Summable (fun j => ‖θ (j + 1)‖) := by
     apply summable_of_sum_range_le (fun j => norm_nonneg _)
-      (c := Real.sqrt Q * Real.sqrt T)
+      (c := √Q * √T)
     intro N; simp only [Real.norm_eq_abs]
     have heq : ∑ j ∈ Finset.range N, |θ (j + 1)| =
       ∑ j ∈ Finset.range N,
@@ -227,12 +227,10 @@ lemma prop_3_12_continuous
     calc ∑ j ∈ Finset.range N,
       (sobolevCoeff β (j + 2) * |θ (j + 1)|) *
         (1 / sobolevCoeff β (j + 2))
-      ≤ Real.sqrt (∑ j ∈ Finset.range N,
-        (sobolevCoeff β (j + 2) * |θ (j + 1)|) ^ 2) *
-        Real.sqrt (∑ j ∈ Finset.range N,
-          (1 / sobolevCoeff β (j + 2)) ^ 2) :=
+      ≤ √(∑ j ∈ Finset.range N, (sobolevCoeff β (j + 2) * |θ (j + 1)|) ^ 2) *
+        √(∑ j ∈ Finset.range N, (1 / sobolevCoeff β (j + 2)) ^ 2) :=
         Real.sum_mul_le_sqrt_mul_sqrt _ _ _
-      _ ≤ Real.sqrt Q * Real.sqrt T := by
+      _ ≤ √Q * √T := by
         apply mul_le_mul
         · apply Real.sqrt_le_sqrt
           simp_rw [mul_pow, sq_abs]
@@ -246,7 +244,7 @@ lemma prop_3_12_continuous
   have hcont : Continuous (fun x : ℝ => ∑' j, θ j * trigBasis (j + 1) x) := by
     apply continuous_tsum
       (f := fun j x => θ j * trigBasis (j + 1) x)
-      (u := fun j => ‖θ j‖ * Real.sqrt 2)
+      (u := fun j => ‖θ j‖ * √2)
     · intro j
       exact Continuous.mul continuous_const
         (by unfold trigBasis; split_ifs <;> fun_prop)

@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 private lemma main
   {x : ℝ}
 -- given
-  (h : 0 < Real.sqrt x) :
+  (h : 0 < √x) :
 -- imply
   0 < x := by
 -- proof

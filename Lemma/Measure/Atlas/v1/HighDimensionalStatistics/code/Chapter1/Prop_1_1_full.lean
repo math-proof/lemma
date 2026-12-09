@@ -49,7 +49,7 @@ lemma proposition_1_1_mills_prob_upper
 -- given
   (ht : 0 < t) :
 -- imply
-  gaussianReal 0 1 (Ioi t) ≤ ENNReal.ofReal ((Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
+  gaussianReal 0 1 (Ioi t) ≤ ENNReal.ofReal ((√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
 -- proof
   rw [gaussianReal_apply_eq_integral 0 one_ne_zero]
   apply ENNReal.ofReal_le_ofReal
@@ -78,7 +78,7 @@ lemma proposition_1_1_mills_prob_lower
 -- given
   (ht : 0 < t) :
 -- imply
-  gaussianReal 0 1 (Iio (-t)) ≤ ENNReal.ofReal ((Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
+  gaussianReal 0 1 (Iio (-t)) ≤ ENNReal.ofReal ((√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
 -- proof
   rw [gaussianReal_Iio_neg_eq_Ioi]
   exact proposition_1_1_mills_prob_upper t ht
@@ -96,7 +96,7 @@ lemma proposition_1_1_mills_prob_abs
 -- given
   (ht : 0 < t) :
 -- imply
-  gaussianReal 0 1 {x : ℝ | t < |x|} ≤ ENNReal.ofReal (2 * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
+  gaussianReal 0 1 {x : ℝ | t < |x|} ≤ ENNReal.ofReal (2 * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
 -- proof
   have hset : {x : ℝ | t < |x|} = Ioi t ∪ Iio (-t) := by
     ext x
@@ -227,7 +227,7 @@ lemma proposition_1_1_mills_prob_upper_general
   (hσ : 0 < σ)
   (ht : 0 < t) :
 -- imply
-  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (m + t)) ≤ ENNReal.ofReal (σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
+  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (m + t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
 -- proof
   rw [gaussianReal_shift_Ioi, gaussianReal_zero_scale_Ioi_div σ t hσ]
   have htσ : 0 < t / σ := div_pos ht hσ
@@ -253,7 +253,7 @@ lemma proposition_1_1_mills_prob_lower_general
   (hσ : 0 < σ)
   (ht : 0 < t) :
 -- imply
-  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (m - t)) ≤ ENNReal.ofReal (σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
+  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (m - t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
 -- proof
   have hshift : m - t = m + (-t) := by ring
   rw [hshift, gaussianReal_shift_Iio]
@@ -282,7 +282,7 @@ lemma proposition_1_1_mills_prob_abs_general
   (hσ : 0 < σ)
   (ht : 0 < t) :
 -- imply
-  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ {x : ℝ | t < |x - m|} ≤ ENNReal.ofReal (2 * σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
+  gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ {x : ℝ | t < |x - m|} ≤ ENNReal.ofReal (2 * σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
 -- proof
   have hset : {x : ℝ | t < |x - m|} = Ioi (m + t) ∪ Iio (m - t) := by
     ext x
@@ -332,7 +332,7 @@ lemma gaussian_tail_bound
   (hσ : σ > 0)
   (ht : t > 0) :
 -- imply
-  gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (μ + t)) ≤ ENNReal.ofReal (σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (μ - t)) ≤ ENNReal.ofReal (σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ {x : ℝ | t < |x - μ|} ≤ ENNReal.ofReal (2 * σ * (Real.sqrt (2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) :=
+  gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (μ + t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (μ - t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ {x : ℝ | t < |x - μ|} ≤ ENNReal.ofReal (2 * σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) :=
 -- proof
   ⟨proposition_1_1_mills_prob_upper_general μ σ hσ t ht,
     proposition_1_1_mills_prob_lower_general μ σ hσ t ht,

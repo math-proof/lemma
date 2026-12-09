@@ -459,7 +459,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14Cor1Catalanpowerseri
 @[path]
 private lemma rcat_hasSum_catalan (a : ℝ) (ha : |a| ≤ 1 / 4) :
   HasSum (fun k : ℕ => (catalan k : ℝ) * a ^ k)
-    (2 / (1 + Real.sqrt (1 - 4 * a))) := by
+    (2 / (1 + √(1 - 4 * a))) := by
   have hsum : Summable (fun k : ℕ => (catalan k : ℝ) * a ^ k) := by
     apply Summable.of_norm_bounded rcat_summable_catalan_quarter.1
     intro k
@@ -473,7 +473,7 @@ private lemma rcat_hasSum_catalan (a : ℝ) (ha : |a| ≤ 1 / 4) :
         mul_le_mul_of_nonneg_left ha4 hcat
   have hagree : ∀ t : ℝ, t ∈ Set.Ioo (-1 / 4 : ℝ) (1 / 4) →
     (∑' k : ℕ, (catalan k : ℝ) * t ^ k)
-      = 2 / (1 + Real.sqrt (1 - 4 * t)) := by
+      = 2 / (1 + √(1 - 4 * t)) := by
     intro t ht
     have hmem := Set.mem_Ioo.mp ht
     obtain rfl | ht0 := eq_or_ne t 0
@@ -492,15 +492,15 @@ private lemma rcat_hasSum_catalan (a : ℝ) (ha : |a| ≤ 1 / 4) :
         MetaMathlibExt.CatalanGeneratingFunction.catalan_generating_function_sqrt
           t hlt ht0
       have hnn : (0 : ℝ) ≤ 1 - 4 * t := by linarith [hmem.2]
-      have hs2 : (Real.sqrt (1 - 4 * t)) ^ 2 = 1 - 4 * t := Real.sq_sqrt hnn
+      have hs2 : (√(1 - 4 * t)) ^ 2 = 1 - 4 * t := Real.sq_sqrt hnn
       have ht0' : (2 : ℝ) * t ≠ 0 := mul_ne_zero two_ne_zero ht0
-      have hs1 : (0 : ℝ) < 1 + Real.sqrt (1 - 4 * t) := by
+      have hs1 : (0 : ℝ) < 1 + √(1 - 4 * t) := by
         have hnn' := Real.sqrt_nonneg (1 - 4 * t)
         linarith
-      have hmul : (1 - Real.sqrt (1 - 4 * t)) * (1 + Real.sqrt (1 - 4 * t))
+      have hmul : (1 - √(1 - 4 * t)) * (1 + √(1 - 4 * t))
         = 2 * (2 * t) := by
-        have e : (1 - Real.sqrt (1 - 4 * t)) * (1 + Real.sqrt (1 - 4 * t))
-          = 1 - (Real.sqrt (1 - 4 * t)) ^ 2 := by ring
+        have e : (1 - √(1 - 4 * t)) * (1 + √(1 - 4 * t))
+          = 1 - (√(1 - 4 * t)) ^ 2 := by ring
         rw [e, hs2]
         ring
       rw [hgen]
@@ -527,21 +527,21 @@ private lemma rcat_hasSum_catalan (a : ℝ) (ha : |a| ≤ 1 / 4) :
       _ ≤ (catalan k : ℝ) * (1 / 4 : ℝ) ^ k :=
         mul_le_mul_of_nonneg_left ha4 hcat
   have hcont_C : ContinuousOn
-    (fun t : ℝ => 2 / (1 + Real.sqrt (1 - 4 * t)))
+    (fun t : ℝ => 2 / (1 + √(1 - 4 * t)))
     (Set.Icc (-1 / 4 : ℝ) (1 / 4)) := by
-    have hsqrt : Continuous (fun t : ℝ => Real.sqrt (1 - 4 * t)) :=
+    have hsqrt : Continuous (fun t : ℝ => √(1 - 4 * t)) :=
       Real.continuous_sqrt.comp
         (continuous_const.sub (continuous_const.mul continuous_id))
-    have hden : Continuous (fun t : ℝ => 1 + Real.sqrt (1 - 4 * t)) :=
+    have hden : Continuous (fun t : ℝ => 1 + √(1 - 4 * t)) :=
       continuous_const.add hsqrt
-    have hne : ∀ t : ℝ, (1 + Real.sqrt (1 - 4 * t)) ≠ 0 := by
+    have hne : ∀ t : ℝ, (1 + √(1 - 4 * t)) ≠ 0 := by
       intro t
       have hnn := Real.sqrt_nonneg (1 - 4 * t)
-      have hpos : (0 : ℝ) < 1 + Real.sqrt (1 - 4 * t) := by linarith
+      have hpos : (0 : ℝ) < 1 + √(1 - 4 * t) := by linarith
       exact ne_of_gt hpos
     exact (continuous_const.div hden (fun t => hne t)).continuousOn
   have heq : Set.EqOn (fun t : ℝ => ∑' k, (catalan k : ℝ) * t ^ k)
-    (fun t => 2 / (1 + Real.sqrt (1 - 4 * t)))
+    (fun t => 2 / (1 + √(1 - 4 * t)))
     (Set.Icc (-1 / 4 : ℝ) (1 / 4)) := by
     have hsub : Set.Ioo (-1 / 4 : ℝ) (1 / 4) ⊆ Set.Icc (-1 / 4 : ℝ) (1 / 4) :=
       Set.Ioo_subset_Icc_self
@@ -555,7 +555,7 @@ private lemma rcat_hasSum_catalan (a : ℝ) (ha : |a| ≤ 1 / 4) :
     simp only [Set.mem_Icc]
     constructor <;> linarith [h.1, h.2]
   have hval : (∑' k : ℕ, (catalan k : ℝ) * a ^ k)
-    = 2 / (1 + Real.sqrt (1 - 4 * a)) := heq haIcc
+    = 2 / (1 + √(1 - 4 * a)) := heq haIcc
   rwa [← hval]
 
 end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14Cor1Catalanpowerseries
@@ -776,7 +776,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14Cor1Catalanpowerseri
 -/
 @[path]
 private lemma rcatF_one (a : ℝ) (ha : |a| ≤ 1 / 4) :
-  rcatF 1 a = 2 / (1 + Real.sqrt (1 - 4 * a)) := by
+  rcatF 1 a = 2 / (1 + √(1 - 4 * a)) := by
   have h : (fun k : ℕ => rcatCoeff (1 : ℝ) k * a ^ k)
     = (fun k : ℕ => (catalan k : ℝ) * a ^ k) := by
     funext k
@@ -925,7 +925,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry14Cor1Catalanpowerseri
 -/
 @[path]
 private lemma rcatF_eq_rpow (n a : ℝ) (ha : |a| ≤ 1 / 4) :
-  rcatF n a = (2 / (1 + Real.sqrt (1 - 4 * a))) ^ n := by
+  rcatF n a = (2 / (1 + √(1 - 4 * a))) ^ n := by
   have h := rcat_eq_rpow_of_continuous_of_map_add (fun n => rcatF n a)
     (rcat_continuous_F a ha) (fun x => rcatF_pos x a ha)
     (fun x y => (rcatF_mul x y a ha).symm) n
@@ -1006,7 +1006,7 @@ lemma ramanujan_part1_ch3_entry14_cor1_catalanpowerseries
           mul_le_mul_of_nonneg_right (rcat_prod_div_le_coeff M hM1 k)
             (by positivity)
   refine ⟨hterm_sum, ?_⟩
-  have eR : Real.rpow (2 / (1 + Real.sqrt (1 - 4 * a))) n = rcatF n a :=
+  have eR : Real.rpow (2 / (1 + √(1 - 4 * a))) n = rcatF n a :=
     (rcatF_eq_rpow n a ha).symm
   rw [eR]
   have hFsumm : Summable (fun k => rcatCoeff n k * a ^ k) :=

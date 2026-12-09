@@ -48,7 +48,7 @@ private lemma hexLiteral_connective_constant_of_series_eq
   (hdiv : ¬ Summable (fun n => hexLiteralSAWCount n * hexChiE ^ n))
   (hconv : ∀ x, 0 ≤ x → x < hexChiE → Summable (fun n => hexLiteralSAWCount n * x ^ n)) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexLiteralSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexLiteralSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexLiteral_connective_constant_of_series hdiv hconv
 
@@ -63,7 +63,7 @@ private lemma hlc_connective_constant_of_series_eq
   (hdiv : ¬ Summable (fun n => hlc_sawCountR a h0 n * hexChiE ^ n))
   (hconv : ∀ x, 0 ≤ x → x < hexChiE → Summable (fun n => hlc_sawCountR a h0 n * x ^ n)) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hlc_sawCountR a h0 n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hlc_sawCountR a h0 n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hlc_connective_constant_of_series a h0 hdiv hconv
 

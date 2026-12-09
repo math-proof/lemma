@@ -109,7 +109,7 @@ lemma sqrt_div_eq_div_sqrt
   (hC : 0 < C)
   (_hk : k ≠ 0) :
 -- imply
-  Real.sqrt (C / (k : ℝ)) = Real.sqrt C / Real.sqrt (k : ℝ) := by
+  √(C / (k : ℝ)) = √C / √(k : ℝ) := by
 -- proof
   rw [Real.sqrt_div (le_of_lt hC)]
 
@@ -302,7 +302,7 @@ lemma gaussian_peak_sections_exist_sorry
   (J : AlmostComplexStr (inst := inst))
   (_hcompat : IsCompatibleACS S J) :
 -- imply
-  ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) := by
+  ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) := by
 -- proof
   let gpd := HasGaussianPeakData.peakData (S := S) (J := J) (hcompat := _hcompat)
   let fam : ApproxHolomorphicSectionFamily (inst := inst) :=
@@ -321,7 +321,7 @@ lemma gaussian_peak_sections_exist_sorry
       exact ⟨gpd.pe, gpd.md, C_gd, lam, N, hCgd_pos, hlam_pos, hgd_bound⟩
     · exact ⟨gpd.wdn, gpd.uniform_bound⟩
   have hLB : ∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧
-    ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) →
+    ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) →
       c ≤ pe.peval q (fam.section_ k p) := by
     obtain ⟨c, hc_pos, hc_bound⟩ := gpd.local_lower_bound
     exact ⟨gpd.pe, gpd.md, c, hc_pos, hc_bound⟩
@@ -343,7 +343,7 @@ lemma donaldson_prop1_legacy_internal
   (_hK : IsKahler S J)
   (_hcompat : IsCompatibleACS S J) :
 -- imply
-  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily hpd.dol fam' ∧ IsExponentiallyCloseCubeRoot hpd.wdn fam fam') := by
+  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily hpd.dol fam' ∧ IsExponentiallyCloseCubeRoot hpd.wdn fam fam') := by
 -- proof
   let wdn := hpd.wdn
   let l2 := hpd.l2
@@ -380,7 +380,7 @@ lemma donaldson_gaussian_peak_sections
   (_hK : IsKahler S J)
   (_hcompat : IsCompatibleACS S J) :
 -- imply
-  ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) :=
+  ∃ (fam : ApproxHolomorphicSectionFamily (inst := inst)), IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (c : ℝ), c > 0 ∧ ∀ (k : ℕ) (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) :=
 -- proof
   gaussian_peak_sections_exist_sorry S J _hcompat
 
@@ -401,13 +401,13 @@ lemma donaldson_proposition_1_with_hypotheses
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (h_normal_coords : ∃ (nls : NormalizedLocalSectionData (inst := inst)), IsUniformlyConcentrated nls.fam ∧ IsUniformlyBounded nls.fam ∧ IsApproxHolomorphic nls.fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), nls.k₀ < k → ∀ (p q : VF), nls.md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ nls.pe.peval q (nls.fam.section_ k p)))
+  (h_normal_coords : ∃ (nls : NormalizedLocalSectionData (inst := inst)), IsUniformlyConcentrated nls.fam ∧ IsUniformlyBounded nls.fam ∧ IsApproxHolomorphic nls.fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), nls.k₀ < k → ∀ (p q : VF), nls.md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ nls.pe.peval q (nls.fam.section_ k p)))
   (h_cutoff : ∀ (nls : NormalizedLocalSectionData (inst := inst)), ∃ (C_g lam : ℝ), C_g > 0 ∧ lam > 0 ∧ ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (nls.fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3)))
   (h_curvature : Σ' (greenCorrection : ℕ → Ω 0 → Ω 0) (C_geom : ℝ), C_geom > 0 ∧ (∀ (k : ℕ) (s : Ω 0), (k : ℝ) > C_geom → l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ 1 / ((k : ℝ) - C_geom) * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))) ∧ (∀ (k : ℕ), k ≠ 0 → ∀ (s : Ω 0), ∃ (B : ℝ), B > 0 ∧ l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ B * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))))
   (h_hodge : ∀ (k : ℕ) (_hk : k ≠ 0) (s : Ω 0), dol.delbar (s + h_curvature.1 k s) = 0)
   (h_cauchy : (∀ (r : ℕ), ∃ (C_r : ℝ), C_r > 0 ∧ ∀ (k : ℕ) (s : Ω 0), wdn.weighted_supnorm k r (h_curvature.1 k s) ≤ C_r * l2.l2norm (dol.delbar s)) ∧ (∀ (s : Ω 0), dol.delbar (s + h_curvature.1 0 s) = 0)) :
 -- imply
-  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily dol fam' ∧ IsExponentiallyCloseCubeRoot wdn fam fam') := by
+  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily dol fam' ∧ IsExponentiallyCloseCubeRoot wdn fam fam') := by
 -- proof
   obtain ⟨nls, hconc, hbound, happrox, hpeak⟩ := h_normal_coords
   obtain ⟨C_g, lam, hCg, hlam, hdelbar_decay⟩ := h_cutoff nls
@@ -472,13 +472,13 @@ lemma donaldson_proposition_1_book
   (wdn : WeightedDerivSupNorm Ω (inst := inst))
   (l2 : L2NormSpace Ω (inst := inst))
   (dol : DolbeaultOps (inst := inst))
-  (h_normal_coords : ∃ (nls : NormalizedLocalSectionData (inst := inst)), IsUniformlyConcentrated nls.fam ∧ IsUniformlyBounded nls.fam ∧ IsApproxHolomorphic nls.fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), nls.k₀ < k → ∀ (p q : VF), nls.md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ nls.pe.peval q (nls.fam.section_ k p)))
+  (h_normal_coords : ∃ (nls : NormalizedLocalSectionData (inst := inst)), IsUniformlyConcentrated nls.fam ∧ IsUniformlyBounded nls.fam ∧ IsApproxHolomorphic nls.fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), nls.k₀ < k → ∀ (p q : VF), nls.md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ nls.pe.peval q (nls.fam.section_ k p)))
   (h_cutoff : ∀ (nls : NormalizedLocalSectionData (inst := inst)), ∃ (C_g lam : ℝ), C_g > 0 ∧ lam > 0 ∧ ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (nls.fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3)))
   (h_curvature : Σ' (greenCorrection : ℕ → Ω 0 → Ω 0) (C_geom : ℝ), C_geom > 0 ∧ (∀ (k : ℕ) (s : Ω 0), (k : ℝ) > C_geom → l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ 1 / ((k : ℝ) - C_geom) * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))) ∧ (∀ (k : ℕ), k ≠ 0 → ∀ (s : Ω 0), ∃ (B : ℝ), B > 0 ∧ l2.l2norm (greenCorrection k s) * l2.l2norm (greenCorrection k s) ≤ B * (l2.l2norm (dol.delbar s) * l2.l2norm (dol.delbar s))))
   (h_hodge : ∀ (k : ℕ) (_hk : k ≠ 0) (s : Ω 0), dol.delbar (s + h_curvature.1 k s) = 0)
   (h_cauchy : (∀ (r : ℕ), ∃ (C_r : ℝ), C_r > 0 ∧ ∀ (k : ℕ) (s : Ω 0), wdn.weighted_supnorm k r (h_curvature.1 k s) ≤ C_r * l2.l2norm (dol.delbar s)) ∧ (∀ (s : Ω 0), dol.delbar (s + h_curvature.1 0 s) = 0)) :
 -- imply
-  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / Real.sqrt (k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily dol fam' ∧ IsExponentiallyCloseCubeRoot wdn fam fam') := by
+  ∃ (k₀ : ℕ) (pe : PointwiseEval Ω VF) (md : ManifoldDist VF) (fam : ApproxHolomorphicSectionFamily (inst := inst)), 1 ≤ k₀ ∧ IsUniformlyBounded fam ∧ IsApproxHolomorphic fam ∧ IsUniformlyConcentrated fam ∧ (∃ (c : ℝ), c > 0 ∧ ∀ (k : ℕ), k₀ < k → ∀ (p q : VF), md.mdist p q ≤ 1 / √(k : ℝ) → c ≤ pe.peval q (fam.section_ k p)) ∧ (∃ (fam' : ApproxHolomorphicSectionFamily (inst := inst)), IsHolomorphicFamily dol fam' ∧ IsExponentiallyCloseCubeRoot wdn fam fam') := by
 -- proof
   obtain ⟨nls, hconc, hbound, happrox, hpeak⟩ := h_normal_coords
   obtain ⟨C_g, lam, hCg, hlam, hdelbar_decay⟩ := h_cutoff nls
@@ -538,7 +538,7 @@ private lemma l2_bound_from_squared_bound_eq
   (hCk : 0 ≤ C / (k : ℝ))
   (hsq : a * a ≤ C / (k : ℝ) * (b * b)) :
 -- imply
-  a ≤ Real.sqrt (C / (k : ℝ)) * b := by
+  a ≤ √(C / (k : ℝ)) * b := by
 -- proof
   apply l2_bound_from_squared_bound ha hb hCk hsq
 
@@ -563,7 +563,7 @@ private lemma derive_correction_l2_exp_bound_eq
   (hCg_pos : C_g > 0)
   (hlam_pos : lam > 0)
   (h_gauss : ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3)))
-  (h_zero : ∀ (p : VF), l2.l2norm (greenOp.greenCorrection 0 (fam.section_ 0 p)) ≤ Real.sqrt c_G * C_g * Real.exp (-lam * (0 : ℝ) ^ ((1 : ℝ) / 3))) :
+  (h_zero : ∀ (p : VF), l2.l2norm (greenOp.greenCorrection 0 (fam.section_ 0 p)) ≤ √c_G * C_g * Real.exp (-lam * (0 : ℝ) ^ ((1 : ℝ) / 3))) :
 -- imply
   ∃ (C_l2 : ℝ) (lam_l2 : ℝ), C_l2 > 0 ∧ lam_l2 > 0 ∧ ∀ (k : ℕ) (p : VF), l2.l2norm (greenOp.greenCorrection k (fam.section_ k p)) ≤ C_l2 * Real.exp (-lam_l2 * (k : ℝ) ^ ((1 : ℝ) / 3)) := by
 -- proof
@@ -774,7 +774,7 @@ private lemma correction_l2_zero_edge_axiom_eq
   (_hlam_pos : lam > 0)
   (_h_gauss : ∀ (k : ℕ) (p : VF), l2.l2norm (dol.delbar (fam.section_ k p)) ≤ C_g * Real.exp (-lam * (k : ℝ) ^ ((1 : ℝ) / 3))) :
 -- imply
-  ∀ (p : VF), l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection 0 (fam.section_ 0 p)) ≤ Real.sqrt c_G * C_g * Real.exp (-lam * (0 : ℝ) ^ ((1 : ℝ) / 3)) := by
+  ∀ (p : VF), l2.l2norm ((weitzenbock_green_operator_axiom l2 dol).greenCorrection 0 (fam.section_ 0 p)) ≤ √c_G * C_g * Real.exp (-lam * (0 : ℝ) ^ ((1 : ℝ) / 3)) := by
 -- proof
   apply correction_l2_zero_edge_axiom _wdn l2 dol fam c_G C_g lam _hCg_pos _hlam_pos _h_gauss
 

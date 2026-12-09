@@ -8,7 +8,7 @@ private lemma main
 -- given
   (_h : x ∈ Set.Icc (-1) 1) :
 -- imply
-  Real.sqrt (1 - x ^ 2) ≥ 0 := by
+  √(1 - x ^ 2) ≥ 0 := by
 -- proof
   exact Real.sqrt_nonneg _
 

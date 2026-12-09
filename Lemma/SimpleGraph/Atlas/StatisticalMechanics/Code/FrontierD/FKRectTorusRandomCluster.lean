@@ -39,7 +39,7 @@ private lemma one_sub_fkRectCriticalP_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  1 - fkRectCriticalP q = 1 / (1 + Real.sqrt q) := by
+  1 - fkRectCriticalP q = 1 / (1 + √q) := by
 -- proof
   apply StatMech.FrontierD.one_sub_fkRectCriticalP hq
 
@@ -52,7 +52,7 @@ private lemma fkRectCriticalP_eq_sqrt_mul_one_sub_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectCriticalP q = Real.sqrt q * (1 - fkRectCriticalP q) := by
+  fkRectCriticalP q = √q * (1 - fkRectCriticalP q) := by
 -- proof
   apply StatMech.FrontierD.fkRectCriticalP_eq_sqrt_mul_one_sub hq
 
@@ -78,7 +78,7 @@ private lemma fkRectEdgeProduct_critical_eq_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectEdgeProduct R (fkRectCriticalP q) omega = (1 / (1 + Real.sqrt q)) ^ (2 * R.width * R.height) * Real.sqrt q ^ fkRectOpenEdgeCount R omega := by
+  fkRectEdgeProduct R (fkRectCriticalP q) omega = (1 / (1 + √q)) ^ (2 * R.width * R.height) * √q ^ fkRectOpenEdgeCount R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectEdgeProduct_critical_eq R hq omega
 
@@ -93,7 +93,7 @@ private lemma fkRectRandomClusterWeight_critical_eq_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = (1 / (1 + Real.sqrt q)) ^ (2 * R.width * R.height) * fkRectCriticalReducedWeight R q omega := by
+  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = (1 / (1 + √q)) ^ (2 * R.width * R.height) * fkRectCriticalReducedWeight R q omega := by
 -- proof
   apply StatMech.FrontierD.fkRectRandomClusterWeight_critical_eq R hq omega
 
@@ -107,7 +107,7 @@ private lemma fkRectRandomClusterZ_critical_eq_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectRandomClusterZ R (fkRectCriticalP q) q = (1 / (1 + Real.sqrt q)) ^ (2 * R.width * R.height) * fkRectCriticalReducedZ R q := by
+  fkRectRandomClusterZ R (fkRectCriticalP q) q = (1 / (1 + √q)) ^ (2 * R.width * R.height) * fkRectCriticalReducedZ R q := by
 -- proof
   apply StatMech.FrontierD.fkRectRandomClusterZ_critical_eq R hq
 

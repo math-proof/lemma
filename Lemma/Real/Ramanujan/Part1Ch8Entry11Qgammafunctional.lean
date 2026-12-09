@@ -183,13 +183,13 @@ private lemma chapter8PhiSummable (x : ℂ) (hx0 : x ≠ 0)
     (g := fun j : ℕ => C * ((1 : ℝ) / ((((j + 1 : ℕ)) : ℝ) ^ 2))) hsum_shift
   rw [Nat.cofinite_eq_atTop]
   obtain ⟨N0, hN0⟩ : ∃ N0 : ℕ, (2 : ℝ) ≤ ((N0 : ℝ) * ‖x‖) ^ 2 := by
-    obtain ⟨N0, hN0⟩ : ∃ N0 : ℕ, (Real.sqrt 2 / ‖x‖) ≤ N0 :=
-      ⟨⌈Real.sqrt 2 / ‖x‖⌉₊, Nat.le_ceil _⟩
+    obtain ⟨N0, hN0⟩ : ∃ N0 : ℕ, (√2 / ‖x‖) ≤ N0 :=
+      ⟨⌈√2 / ‖x‖⌉₊, Nat.le_ceil _⟩
     refine ⟨N0, ?_⟩
-    have h1 : Real.sqrt 2 ≤ (N0 : ℝ) * ‖x‖ := by
+    have h1 : √2 ≤ (N0 : ℝ) * ‖x‖ := by
       rw [div_le_iff₀ hr] at hN0
       linarith [hN0]
-    calc (2 : ℝ) = (Real.sqrt 2) ^ 2 := by rw [Real.sq_sqrt (by norm_num)]
+    calc (2 : ℝ) = (√2) ^ 2 := by rw [Real.sq_sqrt (by norm_num)]
       _ ≤ ((N0 : ℝ) * ‖x‖) ^ 2 := by
         apply pow_le_pow_left₀ (Real.sqrt_nonneg _) h1 2
   filter_upwards [eventually_ge_atTop N0] with j hj

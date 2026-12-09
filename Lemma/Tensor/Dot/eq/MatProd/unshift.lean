@@ -37,7 +37,7 @@ private lemma main
     apply Eq.trans h₂
     apply Eq.trans
     · exact congrArg (fun X : Tensor α [m, m] => X ⬝ᵥ a) (ih (fun i => f i.castSucc))
-    · exact (MatProd.eq.DotMatProd (f := f)).symm
+    · exact (DotMatProd.eq.MatProd (f := f))
 
 
 -- created on 2021-12-13

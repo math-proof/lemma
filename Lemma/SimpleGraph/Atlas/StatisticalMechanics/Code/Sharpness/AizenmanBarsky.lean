@@ -59,7 +59,7 @@ private lemma ab_field_sqrt_lower_bound_eq
   (h : ℝ)
   (hh : h ∈ Ioc (0 : ℝ) (K / 4)) :
 -- imply
-  Real.sqrt (h / K) ≤ m h := by
+  √(h / K) ≤ m h := by
 -- proof
   apply StatMech.Sharpness.ab_field_sqrt_lower_bound K hK m hdiff hmono hmnn hm0 heq12 h hh
 
@@ -78,7 +78,7 @@ private lemma ab_field_meanfield_bound_eq
   (hm0 : m 0 = 0)
   (heq12 : ∀ h ∈ Ici (0 : ℝ), 1 - m h ≤ K * (m h * deriv m h)) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (K / 4), c * Real.sqrt h ≤ m h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (K / 4), c * √h ≤ m h := by
 -- proof
   apply StatMech.Sharpness.ab_field_meanfield_bound K hK m hdiff hmono hmnn hm0 heq12
 
@@ -100,7 +100,7 @@ private lemma ab_perco_meanfield_sqrt_eq
   (hm0 : M βc 0 = 0)
   (heq6 : ∀ h ∈ Ici (0 : ℝ), 1 - M βc h ≤ βc * deriv (fun β => M β h) βc) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * Real.sqrt h ≤ M βc h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * √h ≤ M βc h := by
 -- proof
   apply StatMech.Sharpness.ab_perco_meanfield_sqrt M J βc hβc hJ hAB hdiff hmono hmnn hm0 heq6
 
@@ -144,7 +144,7 @@ private lemma ab_field_sqrt_lower_bound_pos_eq
   (h : ℝ)
   (hh : h ∈ Ioc (0 : ℝ) (K / 4)) :
 -- imply
-  Real.sqrt (h / K) ≤ m h := by
+  √(h / K) ≤ m h := by
 -- proof
   apply StatMech.Sharpness.ab_field_sqrt_lower_bound_pos K hK m hdiff hmono hcont0 hmnn hm0 heq12 h hh
 
@@ -164,7 +164,7 @@ private lemma ab_field_meanfield_bound_pos_eq
   (hm0 : m 0 = 0)
   (heq12 : ∀ h ∈ Ioi (0 : ℝ), 1 - m h ≤ K * (m h * deriv m h)) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (K / 4), c * Real.sqrt h ≤ m h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (K / 4), c * √h ≤ m h := by
 -- proof
   apply StatMech.Sharpness.ab_field_meanfield_bound_pos K hK m hdiff hmono hcont0 hmnn hm0 heq12
 
@@ -186,7 +186,7 @@ private lemma ab_perco_meanfield_sqrt_physical_eq
   (hm0 : M βc 0 = 0)
   (heq6 : ∀ h ∈ Ioi (0 : ℝ), 1 - M βc h ≤ βc * deriv (fun b => M b h) βc) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * Real.sqrt h ≤ M βc h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * √h ≤ M βc h := by
 -- proof
   apply StatMech.Sharpness.ab_perco_meanfield_sqrt_physical M J βc hβc hJ hAB hdiff hmono hcont0 hmnn hm0 heq6
 

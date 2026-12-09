@@ -105,7 +105,7 @@ private lemma rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_edge
   (hHall : RlcTwoChannelEdgeCodeHall gamma gamma' Compatible)
   (hscore : forall rho eta, Compatible rho eta -> FK.openCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) + 2 * FK.numClustersBC (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) <= FK.openCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) + 2 * FK.numClustersBC (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) + N) :
 -- imply
-  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (Real.sqrt q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (√q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_edgeCodeHall_score gamma gamma' hq N Compatible hHall hscore
 
@@ -139,7 +139,7 @@ private lemma rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_edge
   (hHall : RlcTwoChannelEdgeCodeHall gamma gamma' Compatible)
   (hHamming : forall rho eta, Compatible rho eta -> FK.configHammingCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) <= K) :
 -- imply
-  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (Real.sqrt q) ^ (K + 2) * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (√q) ^ (K + 2) * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_edgeCodeHall_hamming gamma gamma' hq K Compatible hHall hHamming
 
@@ -259,7 +259,7 @@ private lemma rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_dyna
   (hHall : P.HasCodeHall routeAvailable)
   (hscore : forall rho eta, P.Compatible routeAvailable rho eta -> FK.openCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) + 2 * FK.numClustersBC (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) <= FK.openCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) + 2 * FK.numClustersBC (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) + N) :
 -- imply
-  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (Real.sqrt q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (√q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_dynamicRouteHall_score gamma gamma' hq N P routeAvailable hHall hscore
 
@@ -280,7 +280,7 @@ private lemma rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_dyna
   (hHall : P.HasCodeHall routeAvailable)
   (hHamming : forall rho eta, P.Compatible routeAvailable rho eta -> FK.configHammingCount (rlc_connectorTwoChannelGraph gamma gamma') (rlc_twoChannelEdgeConfigExtend gamma gamma' rho.1) (rlc_twoChannelEdgeConfigExtend gamma gamma' eta.1) <= K) :
 -- imply
-  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (Real.sqrt q) ^ (K + 2) * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (√q) ^ (K + 2) * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_dynamicRouteHall_hamming gamma gamma' hq K P routeAvailable hHall hHamming
 

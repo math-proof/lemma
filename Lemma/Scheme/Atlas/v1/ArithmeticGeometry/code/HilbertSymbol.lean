@@ -256,7 +256,7 @@ lemma isSolvable_of_pos_left
 -- imply
   HilbertSymbol.IsSolvable ℝ a b :=
 -- proof
-  ⟨Real.sqrt ((a : ℝ)⁻¹), 0, by
+  ⟨√((a : ℝ)⁻¹), 0, by
     simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, add_zero]
     rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt ha)),
       Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt ha))]
@@ -279,7 +279,7 @@ lemma isSolvable_of_pos_right
 -- imply
   HilbertSymbol.IsSolvable ℝ a b :=
 -- proof
-  ⟨0, Real.sqrt ((b : ℝ)⁻¹), by
+  ⟨0, √((b : ℝ)⁻¹), by
     simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add]
     rw [_root_.sq, ← Real.sqrt_mul (inv_nonneg.mpr (le_of_lt hb)),
       Real.sqrt_mul_self (inv_nonneg.mpr (le_of_lt hb))]

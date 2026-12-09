@@ -67,7 +67,7 @@ private lemma fkIsingSquareWired_physicalNormalized_normSq_sum_le_eq
   (hC : 0 ≤ C)
   (hscale : mesh * (height + width) ≤ L) :
 -- imply
-  mesh ^ 2 * ((∑ j ∈ range height, ∑ i ∈ range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn horizontalCarrier i j / (Real.sqrt (2 * mesh) : Complex))) + (∑ i ∈ range width, ∑ j ∈ range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn verticalCarrier i j / (Real.sqrt (2 * mesh) : Complex)))) ≤ L * C / 2 := by
+  mesh ^ 2 * ((∑ j ∈ range height, ∑ i ∈ range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn horizontalCarrier i j / (√(2 * mesh) : Complex))) + (∑ i ∈ range width, ∑ j ∈ range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn verticalCarrier i j / (√(2 * mesh) : Complex)))) ≤ L * C / 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWired_physicalNormalized_normSq_sum_le n hn horizontalCarrier verticalCarrier hclosed C mesh L width height hupper hmesh hC hscale
 

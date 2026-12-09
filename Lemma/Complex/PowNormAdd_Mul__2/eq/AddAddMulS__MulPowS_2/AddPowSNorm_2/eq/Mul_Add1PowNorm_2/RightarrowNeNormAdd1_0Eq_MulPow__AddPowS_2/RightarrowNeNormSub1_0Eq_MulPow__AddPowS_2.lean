@@ -12,7 +12,7 @@ set_option backward.isDefEq.respectTransparency false
 private lemma main
   (r z : ℂ) :
   -- imply
-  (‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 + r‖ ^ 2 * z.re ^ 2 + 4 * r.im * z.re * z.im + ‖1 - r‖ ^ 2 * z.im ^ 2) ∧ (‖1 + r‖ ^ 2 + ‖1 - r‖ ^ 2 = 2 * (1 + ‖r‖ ^ 2)) ∧ (‖1 + r‖ ≠ 0 → (1 - ‖r‖ ^ 2) ^ 2 + ‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 + r‖ ^ 2 * ((z.re + 2 * r.im * z.im / ‖1 + r‖ ^ 2) ^ 2 + ((1 - ‖r‖ ^ 2) * Real.sqrt (z.im ^ 2 + ‖1 + r‖ ^ 2) / ‖1 + r‖ ^ 2) ^ 2)) ∧ (‖1 - r‖ ≠ 0 → (1 - ‖r‖ ^ 2) ^ 2 + ‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 - r‖ ^ 2 * ((z.im + 2 * r.im * z.re / ‖1 - r‖ ^ 2) ^ 2 + ((1 - ‖r‖ ^ 2) * Real.sqrt (z.re ^ 2 + ‖1 - r‖ ^ 2) / ‖1 - r‖ ^ 2) ^ 2)) := by
+  (‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 + r‖ ^ 2 * z.re ^ 2 + 4 * r.im * z.re * z.im + ‖1 - r‖ ^ 2 * z.im ^ 2) ∧ (‖1 + r‖ ^ 2 + ‖1 - r‖ ^ 2 = 2 * (1 + ‖r‖ ^ 2)) ∧ (‖1 + r‖ ≠ 0 → (1 - ‖r‖ ^ 2) ^ 2 + ‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 + r‖ ^ 2 * ((z.re + 2 * r.im * z.im / ‖1 + r‖ ^ 2) ^ 2 + ((1 - ‖r‖ ^ 2) * √(z.im ^ 2 + ‖1 + r‖ ^ 2) / ‖1 + r‖ ^ 2) ^ 2)) ∧ (‖1 - r‖ ≠ 0 → (1 - ‖r‖ ^ 2) ^ 2 + ‖(starRingEnd ℂ) z + (starRingEnd ℂ) r * z‖ ^ 2 = ‖1 - r‖ ^ 2 * ((z.im + 2 * r.im * z.re / ‖1 - r‖ ^ 2) ^ 2 + ((1 - ‖r‖ ^ 2) * √(z.re ^ 2 + ‖1 - r‖ ^ 2) / ‖1 - r‖ ^ 2) ^ 2)) := by
   -- proof
   have hq : ∀ w : ℂ, ‖w‖ ^ 2 = w.re ^ 2 + w.im ^ 2 := fun w => by
     rw [Complex.sq_norm, Complex.normSq_apply]
@@ -45,7 +45,7 @@ private lemma main
   ·
     intro hA
     have hA2 : ‖1 + r‖ ^ 2 ≠ 0 := pow_ne_zero 2 hA
-    have hs : Real.sqrt (z.im ^ 2 + ‖1 + r‖ ^ 2) ^ 2 = z.im ^ 2 + ‖1 + r‖ ^ 2 := Real.sq_sqrt (by positivity)
+    have hs : √(z.im ^ 2 + ‖1 + r‖ ^ 2) ^ 2 = z.im ^ 2 + ‖1 + r‖ ^ 2 := Real.sq_sqrt (by positivity)
     rw [div_pow, mul_pow, hs, e0, et]
     rw [eA] at hA2 ⊢
     field_simp
@@ -53,7 +53,7 @@ private lemma main
   ·
     intro hC
     have hC2 : ‖1 - r‖ ^ 2 ≠ 0 := pow_ne_zero 2 hC
-    have hs : Real.sqrt (z.re ^ 2 + ‖1 - r‖ ^ 2) ^ 2 = z.re ^ 2 + ‖1 - r‖ ^ 2 := Real.sq_sqrt (by positivity)
+    have hs : √(z.re ^ 2 + ‖1 - r‖ ^ 2) ^ 2 = z.re ^ 2 + ‖1 - r‖ ^ 2 := Real.sq_sqrt (by positivity)
     rw [div_pow, mul_pow, hs, e0, et]
     rw [eC] at hC2 ⊢
     field_simp

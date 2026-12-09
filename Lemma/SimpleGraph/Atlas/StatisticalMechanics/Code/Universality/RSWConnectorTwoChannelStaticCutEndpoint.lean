@@ -36,7 +36,7 @@ private lemma rlc_finiteTwoChannelConnectorMass_selfDual_ge_of_retainedAnchor_st
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) <= FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  1 / (1 + (√q) ^ N * q) <= FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_finiteTwoChannelConnectorMass_selfDual_ge_of_retainedAnchor_staticCut hinc hstatic hq N hscore
 

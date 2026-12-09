@@ -195,7 +195,7 @@ private lemma fkIsingSquareBoundaryLayerComplement_halfDiagonal_normSq_eq
 -- given
   (hn : 0 < n) :
 -- imply
-  Real.sqrt 2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerComplementVertexFermion n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareBoundaryPrimitiveIncrement n hn (.dart (fkIsingSquarePerimeterEdge n side k, fkIsingSquareBoundaryLayerComplementInwardSide side)) := by
+  √2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerComplementVertexFermion n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareBoundaryPrimitiveIncrement n hn (.dart (fkIsingSquarePerimeterEdge n side k, fkIsingSquareBoundaryLayerComplementInwardSide side)) := by
 -- proof
   apply StatMech.Universality.FKIsingSquareBoundaryLayerCoordinateOneForm.fkIsingSquareBoundaryLayerComplement_halfDiagonal_normSq n hn side k
 
@@ -1065,7 +1065,7 @@ private lemma boundaryLayer_halfDiagonal_eq_ghost_terminal_sub_vertex_eq
   (hn : 0 < n)
   (hfree : side ≠ .left) :
 -- imply
-  Real.sqrt 2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * ((fkIsingSquareBoundaryLayerCoordinateOneForm n hn).facePrimitive (FKIsingSquareFullIntegratedPrimitive.terminalAdjacentFace n hn) - (fkIsingSquareBoundaryLayerCoordinateOneForm n hn).vertexPrimitive (fkIsingSquareBoundaryVertex n (side, k))) := by
+  √2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * ((fkIsingSquareBoundaryLayerCoordinateOneForm n hn).facePrimitive (FKIsingSquareFullIntegratedPrimitive.terminalAdjacentFace n hn) - (fkIsingSquareBoundaryLayerCoordinateOneForm n hn).vertexPrimitive (fkIsingSquareBoundaryVertex n (side, k))) := by
 -- proof
   apply StatMech.Universality.FKIsingSquareBoundaryLayerCoordinateOneForm.boundaryLayer_halfDiagonal_eq_ghost_terminal_sub_vertex n hn side k hfree
 
@@ -1081,7 +1081,7 @@ private lemma boundaryLayer_halfDiagonal_eq_ghost_one_sub_vertex_eq
   (hn : 0 < n)
   (hfree : side ≠ .left) :
 -- imply
-  Real.sqrt 2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * (1 - (fkIsingSquareBoundaryLayerCoordinateOneForm n hn).vertexPrimitive (fkIsingSquareBoundaryVertex n (side, k))) := by
+  √2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * (1 - (fkIsingSquareBoundaryLayerCoordinateOneForm n hn).vertexPrimitive (fkIsingSquareBoundaryVertex n (side, k))) := by
 -- proof
   apply StatMech.Universality.FKIsingSquareBoundaryLayerCoordinateOneForm.boundaryLayer_halfDiagonal_eq_ghost_one_sub_vertex n hn side k hfree
 

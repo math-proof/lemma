@@ -345,7 +345,7 @@ private lemma integral_exp_neg_abs (c A : ℝ) (hc : c ≠ 0) (hA : 0 ≤ A) :
   ring
 
 private lemma exp_neg_arcosh {x : ℝ} (hx : 1 ≤ x) :
-  Real.exp (-Real.arcosh x) = x - Real.sqrt (x ^ 2 - 1) := by
+  Real.exp (-Real.arcosh x) = x - √(x ^ 2 - 1) := by
   rw [Real.exp_neg, Real.exp_arcosh hx, Real.add_sqrt_self_sq_sub_one_inv hx]
 
 private lemma exp_neg_arcosh_lt_one {x : ℝ} (hx : 1 < x) : Real.exp (-Real.arcosh x) < 1 := by

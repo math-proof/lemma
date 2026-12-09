@@ -30,7 +30,7 @@ private lemma fkIsingSquare_caseThree_westNorth_contour_algebra_eq
   (hterminal : oN = cN)
   (hsource : oW = cW) :
 -- imply
-  (m * cW + (Real.sqrt 2 : Complex) * m * oW) - m * cE = Complex.I * (m * cS - (m * cN + (Real.sqrt 2 : Complex) * m * oN)) := by
+  (m * cW + (√2 : Complex) * m * oW) - m * cE = Complex.I * (m * cS - (m * cN + (√2 : Complex) * m * oN)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseThree_westNorth_contour_algebra m cW cE cS cN oW oN hcS hcN hoN hterminal hsource
 
@@ -47,7 +47,7 @@ private lemma fkIsingSquare_caseThree_eastSouth_contour_algebra_eq
   (hterminal : oS = cS)
   (hsource : oE = cE) :
 -- imply
-  m * cW - (m * cE + (Real.sqrt 2 : Complex) * m * oE) = Complex.I * ((m * cS + (Real.sqrt 2 : Complex) * m * oS) - m * cN) := by
+  m * cW - (m * cE + (√2 : Complex) * m * oE) = Complex.I * ((m * cS + (√2 : Complex) * m * oS) - m * cN) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseThree_eastSouth_contour_algebra m cW cE cS cN oE oS hcS hcN hoS hterminal hsource
 
@@ -259,7 +259,7 @@ private lemma fkIsingSquare_double_visit_criticalMass_open_eq_sqrtTwo_mul_closed
   (hwest : fkIsingSquarePathUsesLocalSide n hn (setClosed e.1 omega) e .west)
   (heast : fkIsingSquarePathUsesLocalSide n hn (setClosed e.1 omega) e .east) :
 -- imply
-  (fkIsingSquareDobrushinDomain n hn).criticalMass (setOpen e.1 omega) = Real.sqrt 2 * (fkIsingSquareDobrushinDomain n hn).criticalMass (setClosed e.1 omega) := by
+  (fkIsingSquareDobrushinDomain n hn).criticalMass (setOpen e.1 omega) = √2 * (fkIsingSquareDobrushinDomain n hn).criticalMass (setClosed e.1 omega) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_double_visit_criticalMass_open_eq_sqrtTwo_mul_closed n hn omega e hwest heast
 

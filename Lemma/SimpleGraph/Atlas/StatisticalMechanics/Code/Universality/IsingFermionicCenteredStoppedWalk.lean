@@ -84,7 +84,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow_physi
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  Complex.normSq (fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ q / (Real.sqrt (2 * mesh) : Complex)) := by
+  Complex.normSq (fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p' / (√(2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ q / (√(2 * mesh) : Complex)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow_physicalNormalized_normSq_sub_le n baseI baseJ R rho mesh hn hfitI hfitJ hmesh p p' hrho hp hp' hpp'
 
@@ -126,7 +126,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow_physi
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  ‖fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)‖ ≤ 304 / ((rho : Real) * Real.sqrt (2 * mesh)) := by
+  ‖fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow n baseI baseJ R hn hfitI hfitJ p' / (√(2 * mesh) : Complex)‖ ≤ 304 / ((rho : Real) * √(2 * mesh)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchFullObservableWindow_physicalNormalized_norm_sub_le n baseI baseJ R rho mesh hn hfitI hfitJ hmesh p p' hrho hp hp' hpp'
 

@@ -15,7 +15,7 @@ private lemma fkRectCriticalReducedWeight_eq_sqrt_pow_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectCriticalReducedWeight R q omega = Real.sqrt q ^ (fkRectOpenEdgeCount R omega + 2 * fkRectNumClusters R omega) := by
+  fkRectCriticalReducedWeight R q omega = √q ^ (fkRectOpenEdgeCount R omega + 2 * fkRectNumClusters R omega) := by
 -- proof
   apply StatMech.FrontierD.fkRectCriticalReducedWeight_eq_sqrt_pow R hq omega
 
@@ -30,7 +30,7 @@ private lemma fkRectCriticalReducedWeight_eq_loop_defect_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectCriticalReducedWeight R q omega = Real.sqrt q ^ (R.width * R.height : Nat) * Real.sqrt q ^ fkRectMedialLoopCount R omega * Real.sqrt q ^ fkRectEulerHomologyDefect R omega := by
+  fkRectCriticalReducedWeight R q omega = √q ^ (R.width * R.height : Nat) * √q ^ fkRectMedialLoopCount R omega * √q ^ fkRectEulerHomologyDefect R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectCriticalReducedWeight_eq_loop_defect R hq omega
 
@@ -45,7 +45,7 @@ private lemma fkRectRandomClusterWeight_critical_eq_loop_defect_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * Real.sqrt q ^ fkRectMedialLoopCount R omega * Real.sqrt q ^ fkRectEulerHomologyDefect R omega := by
+  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * √q ^ fkRectMedialLoopCount R omega * √q ^ fkRectEulerHomologyDefect R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectRandomClusterWeight_critical_eq_loop_defect R hq omega
 
@@ -62,7 +62,7 @@ private lemma fkRectRandomClusterWeight_critical_eq_loop_net_eq
   (hq : 0 < q)
   (hnet : fkRectEulerHomologyDefect R omega = 2 * (s : Int)) :
 -- imply
-  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * Real.sqrt q ^ fkRectMedialLoopCount R omega * q ^ s := by
+  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * √q ^ fkRectMedialLoopCount R omega * q ^ s := by
 -- proof
   apply StatMech.FrontierD.fkRectRandomClusterWeight_critical_eq_loop_net R hq omega s hnet
 

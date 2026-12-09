@@ -41,7 +41,7 @@ private lemma fkIsingSquareBoundaryRadialPatchNormalizedWindow_energy_le_deepCel
   (hfitJ : baseJ + R + 1 < m)
   (hdeep : ∀ p : IsingLeapfrogBox R, fkIsingSquareRadialPatchWindowCell m baseI baseJ R hfitI hfitJ p ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r) :
 -- imply
-  (∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨baseI + p.1.1, by have := p.1.2; omega⟩ ⟨baseJ + p.2.1, by have := p.2.2; omega⟩ / (Real.sqrt (2 * mesh) : Complex))) ≤ ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * mesh) : Complex)) := by
+  (∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨baseI + p.1.1, by have := p.1.2; omega⟩ ⟨baseJ + p.2.1, by have := p.2.2; omega⟩ / (√(2 * mesh) : Complex))) ≤ ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * mesh) : Complex)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchNormalizedWindow_energy_le_deepCell n m baseI baseJ R mesh hn hm hm2 hfitI hfitJ r hdeep
 
@@ -59,7 +59,7 @@ private lemma fkIsingSquareBoundaryRadialPatch_deepCell_normalizedEnergy_le_eq
   (hr : 0 < r)
   (hmr : (m : Real) ≤ K * (r : Real)) :
 -- imply
-  (∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ≤ 16 * K * (m : Real) ^ 2 := by
+  (∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ≤ 16 * K * (m : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatch_deepCell_normalizedEnergy_le n m r K hn hm hm2 hr hmr
 
@@ -83,7 +83,7 @@ private lemma fkIsingSquareBoundaryRadialPatchNormalizedWindow_average_normSq_le
   (hmR : (m : Real) ≤ Q * (R + 1 : Nat))
   (hdeep : ∀ p : IsingLeapfrogBox R, fkIsingSquareRadialPatchWindowCell m baseI baseJ R hfitI hfitJ p ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r) :
 -- imply
-  (∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨baseI + p.1.1, by have := p.1.2; omega⟩ ⟨baseJ + p.2.1, by have := p.2.2; omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ≤ (Fintype.card (IsingLeapfrogBox R) : Real) * (16 * K * Q ^ 2) := by
+  (∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨baseI + p.1.1, by have := p.1.2; omega⟩ ⟨baseJ + p.2.1, by have := p.2.2; omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ≤ (Fintype.card (IsingLeapfrogBox R) : Real) * (16 * K * Q ^ 2) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchNormalizedWindow_average_normSq_le n m baseI baseJ R r K Q hn hm hm2 hr hfitI hfitJ hK hQ hmr hmR hdeep
 
@@ -98,7 +98,7 @@ private lemma normalizedFermionicObservable_normSq_anti_mesh_eq
   (hmesh₀ : 0 < mesh₀)
   (hle : mesh₀ ≤ mesh) :
 -- imply
-  Complex.normSq (z / (Real.sqrt (2 * mesh) : Complex)) ≤ Complex.normSq (z / (Real.sqrt (2 * mesh₀) : Complex)) := by
+  Complex.normSq (z / (√(2 * mesh) : Complex)) ≤ Complex.normSq (z / (√(2 * mesh₀) : Complex)) := by
 -- proof
   apply StatMech.Universality.normalizedFermionicObservable_normSq_anti_mesh z hmesh₀ hle
 

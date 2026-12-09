@@ -56,7 +56,7 @@ lemma polar_in_closedBall_bound
   (hr : 0 < r)
   (hmem : polarCoord.symm (r, θ) ∈ closedBall (0 : ℝ × ℝ) R) :
 -- imply
-  r ≤ R * Real.sqrt 2 := by
+  r ≤ R * √2 := by
 -- proof
   simp only [polarCoord_symm_apply, mem_closedBall, Prod.dist_eq, Prod.fst_zero, Prod.snd_zero,
     Real.dist_eq, sub_zero] at hmem
@@ -66,8 +66,8 @@ lemma polar_in_closedBall_bound
     nlinarith [Real.sin_sq_add_cos_sq θ, sq_abs (r * Real.cos θ), sq_abs (r * Real.sin θ),
       sq_le_sq' (by linarith [abs_nonneg (r * Real.cos θ)]) hcos,
       sq_le_sq' (by linarith [abs_nonneg (r * Real.sin θ)]) hsin]
-  calc r ≤ Real.sqrt (2 * R ^ 2) := by rw [← Real.sqrt_sq hr.le]; exact Real.sqrt_le_sqrt h3
-    _ = R * Real.sqrt 2 := by
+  calc r ≤ √(2 * R ^ 2) := by rw [← Real.sqrt_sq hr.le]; exact Real.sqrt_le_sqrt h3
+    _ = R * √2 := by
       rw [Real.sqrt_mul (by norm_num : (2 : ℝ) ≥ 0), Real.sqrt_sq hR]; ring
 end
 set_option maxHeartbeats 800000 in
@@ -100,7 +100,7 @@ lemma integrableOn_cauchyKernelBare_closedBall
     set F := fun p : ℝ × ℝ => ENNReal.ofReal p.1 •
       (closedBall (0 : ℝ × ℝ) R).indicator
         (fun p => (‖cauchyKernelBare p‖₊ : ENNReal)) (polarCoord.symm p)
-    set S : Set (ℝ × ℝ) := Set.Ioc 0 (R * Real.sqrt 2) ×ˢ Set.Ioo (-Real.pi) Real.pi
+    set S : Set (ℝ × ℝ) := Set.Ioc 0 (R * √2) ×ˢ Set.Ioo (-Real.pi) Real.pi
       with hS_def
     have hSmeas : MeasurableSet S := measurableSet_Ioc.prod measurableSet_Ioo
     have hSvol : volume S < ⊤ := by

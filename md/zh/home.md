@@ -2,7 +2,7 @@
 
 命题是一条 [Lean](https://lean-lang.org/) 语句，证明是一段能通过类型检查的程序。这就是 *程序即证明*（Curry–Howard 对应）：推导中的空缺不用「显然，易知，同理，一般地，以此类推，反之亦然，综上所述，不失一般性」来填补。实数与超实数按精确语义处理，因此这些证明不带入普通浮点代码的舍入误差。
 
-目前库中收录 <label id=count>5000</label> 条已证定理（<label id=lines>100000</label> 行 Lean 代码），供交互式推导与查阅，覆盖：
+目前库中收录 <label id="count">5000</label> 条已证定理（<label id="lines">100000</label> 行 Lean 代码），供交互式推导与查阅，覆盖：
 
 * [Bool](../?lemma=Bool) 命题逻辑与布尔运算
 * [Fin](../?lemma=Fin) 有限索引初等代数

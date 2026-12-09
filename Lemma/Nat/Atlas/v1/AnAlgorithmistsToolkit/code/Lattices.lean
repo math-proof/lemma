@@ -118,7 +118,7 @@ lemma minkowski_shortest_vector_bound
   [DiscreteTopology L]
   [IsZLattice ℝ L] :
 -- imply
-  ∃ x ∈ (L : Set (Fin n → ℝ)), x ≠ 0 ∧ Real.sqrt (∑ i, x i ^ 2) ≤ Real.sqrt n * (ZLattice.covolume L volume) ^ ((1 : ℝ) / n) := by
+  ∃ x ∈ (L : Set (Fin n → ℝ)), x ≠ 0 ∧ √(∑ i, x i ^ 2) ≤ √n * (ZLattice.covolume L volume) ^ ((1 : ℝ) / n) := by
 -- proof
   set c := ZLattice.covolume L volume with hc_def
   set s := c ^ ((1 : ℝ) / ↑n) with hs_def
@@ -158,7 +158,7 @@ lemma minkowski_shortest_vector_bound
   rw [mem_closedBall, dist_zero_right] at hx_mem
   have hcoord : ∀ i, |((x : Fin n → ℝ) i)| ≤ s := by
     rwa [pi_norm_le_iff_of_nonneg hs_nonneg] at hx_mem
-  rw [show Real.sqrt n * s = Real.sqrt (n * s ^ 2) from by
+  rw [show √n * s = √(n * s ^ 2) from by
     rw [Real.sqrt_mul (Nat.cast_nonneg n), Real.sqrt_sq hs_nonneg]]
   apply Real.sqrt_le_sqrt
   calc ∑ i, ((x : Fin n → ℝ) i) ^ 2

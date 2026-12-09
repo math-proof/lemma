@@ -236,13 +236,13 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 [hden0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
 @[path]
-private lemma hden0 (n : ℝ) (hn_pos : 0 < n) (hn_ne : n ≠ (Real.sqrt 5 - 1) / 2) :
+private lemma hden0 (n : ℝ) (hn_pos : 0 < n) (hn_ne : n ≠ (√5 - 1) / 2) :
   n ^ 2 + n - 1 ≠ 0 := by
   intro h
   apply hn_ne
   have h2 : (2 * n + 1) ^ 2 = 5 := by linear_combination 4 * h
   have hpos : (0 : ℝ) < 2 * n + 1 := by linarith
-  have hsq : 2 * n + 1 = Real.sqrt 5 := by
+  have hsq : 2 * n + 1 = √5 := by
     conv_lhs => rw [← Real.sqrt_sq (le_of_lt hpos), h2]
   linarith
 
@@ -255,21 +255,21 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 -/
 @[path]
 private lemma hsign (n : ℝ) (hn_pos : 0 < n) :
-  (n < (Real.sqrt 5 - 1) / 2 ↔ n ^ 2 + n - 1 < 0) := by
+  (n < (√5 - 1) / 2 ↔ n ^ 2 + n - 1 < 0) := by
   have h2 : (2 * n + 1) ^ 2 - 5 = 4 * (n ^ 2 + n - 1) := by ring
-  have hsq5 : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hsq5 : (√5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   have hpos : (0 : ℝ) < 2 * n + 1 := by linarith
-  have h5pos : (0 : ℝ) < Real.sqrt 5 := Real.sqrt_pos.mpr (by norm_num)
+  have h5pos : (0 : ℝ) < √5 := Real.sqrt_pos.mpr (by norm_num)
   constructor
   · intro hlt
-    have h21 : 2 * n + 1 < Real.sqrt 5 := by linarith
-    have hsq : (2 * n + 1) ^ 2 < (Real.sqrt 5) ^ 2 := by
+    have h21 : 2 * n + 1 < √5 := by linarith
+    have hsq : (2 * n + 1) ^ 2 < (√5) ^ 2 := by
       have := (pow_lt_pow_iff_left₀ (le_of_lt hpos) (le_of_lt h5pos) (by norm_num : (2 : ℕ) ≠ 0)).mpr h21
       simpa using this
     nlinarith
   · intro hlt
-    have hsq : (2 * n + 1) ^ 2 < (Real.sqrt 5) ^ 2 := by nlinarith
-    have habs : |2 * n + 1| < Real.sqrt 5 := abs_lt_of_sq_lt_sq hsq (le_of_lt h5pos)
+    have hsq : (2 * n + 1) ^ 2 < (√5) ^ 2 := by nlinarith
+    have habs : |2 * n + 1| < √5 := abs_lt_of_sq_lt_sq hsq (le_of_lt h5pos)
     rw [abs_of_pos hpos] at habs
     linarith
 
@@ -386,15 +386,15 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 @[path]
 private lemma hpart (n : ℝ)
   (f T : ℕ → ℝ)
-  (hzero : f 0 = T 0 - T 1 + (if n < (Real.sqrt 5 - 1) / 2 then Real.pi else 0))
+  (hzero : f 0 = T 0 - T 1 + (if n < (√5 - 1) / 2 then Real.pi else 0))
   (hsucc : ∀ k : ℕ, f (k + 1) = T (k + 1) - T ((k + 1) + 1)) :
   ∀ N : ℕ, ∑ k ∈ Finset.range (N + 1), f k
-    = (T 0 + (if n < (Real.sqrt 5 - 1) / 2 then Real.pi else 0)) - T (N + 1) := by
+    = (T 0 + (if n < (√5 - 1) / 2 then Real.pi else 0)) - T (N + 1) := by
   intro N
   induction N with
   | zero =>
     show ∑ k ∈ Finset.range 1, f k
-      = (T 0 + (if n < (Real.sqrt 5 - 1) / 2 then Real.pi else 0)) - T 1
+      = (T 0 + (if n < (√5 - 1) / 2 then Real.pi else 0)) - T 1
     rw [Finset.sum_range_one, hzero]
     ring
   | succ N ih =>
@@ -413,20 +413,20 @@ lemma ramanujan_part1_ch2_entry7_example1
   {n : ℝ}
 -- given
   (hn_pos : 0 < n)
-  (hn_ne : n ≠ (Real.sqrt 5 - 1) / 2) :
+  (hn_ne : n ≠ (√5 - 1) / 2) :
 -- imply
   HasSum (fun k : ℕ => Real.arctan (2 / ((n + (k : ℝ) + 1) ^ 2)))
-    (Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1)) + if n < (Real.sqrt 5 - 1) / 2 then Real.pi else
+    (Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1)) + if n < (√5 - 1) / 2 then Real.pi else
     0) := by
 -- proof
   set f : ℕ → ℝ := fun k : ℕ => Real.arctan (2 / ((n + (k : ℝ) + 1) ^ 2)) with hf
   set T : ℕ → ℝ := fun k : ℕ => Real.arctan ((2 * (n + (k : ℝ)) + 1) / ((n + (k : ℝ)) ^ 2 + (n + (k : ℝ)) - 1)) with hT
-  set C : ℝ := Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1)) + (if n < (Real.sqrt 5 - 1) / 2 then Real.pi else 0) with hC
+  set C : ℝ := Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1)) + (if n < (√5 - 1) / 2 then Real.pi else 0) with hC
   have hT0 : T 0 = Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1)) := by simp [hT]
   have hf0 : f 0 = Real.arctan (2 / (n + 1) ^ 2) := by simp [hf]
   have hT1 : T 1 = Real.arctan ((2 * (n + 1) + 1) / ((n + 1) ^ 2 + (n + 1) - 1)) := by simp [hT]
-  have hzero : f 0 = T 0 - T 1 + (if n < (Real.sqrt 5 - 1) / 2 then Real.pi else 0) := by
-    by_cases hlt : n < (Real.sqrt 5 - 1) / 2
+  have hzero : f 0 = T 0 - T 1 + (if n < (√5 - 1) / 2 then Real.pi else 0) := by
+    by_cases hlt : n < (√5 - 1) / 2
     · have hd := (hsign n hn_pos).mp hlt
       have hstep := hstep_zero_neg n hn_pos hd
       rw [hf0, hT0, hT1, ite_eq_left hlt]

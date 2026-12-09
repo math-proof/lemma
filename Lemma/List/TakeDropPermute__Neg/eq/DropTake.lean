@@ -14,7 +14,7 @@ private lemma main
 -- imply
   ((s.permute i (-d)).drop (i - d + 1)).take (i ⊓ d) = (s.take i).drop (i - d) := by
 -- proof
-  rw [← DropTakePermute__Neg.eq.DropTake]
+  rw [DropTake.eq.DropTakePermute__Neg]
   rw [DropTake.eq.TakeDrop]
   simp
   rw [Sub_Sub.eq.Min]

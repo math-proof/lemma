@@ -225,13 +225,13 @@ namespace MetaMathlibExt
 [hc1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma hc1 : 1 + 4 * Real.cos (2 * Real.pi / 5) = Real.sqrt 5 := by
+private lemma hc1 : 1 + 4 * Real.cos (2 * Real.pi / 5) = √5 := by
   have hcos5 := Real.cos_pi_div_five
   have hdouble :
       Real.cos (2 * (Real.pi / 5)) = 2 * Real.cos (Real.pi / 5) ^ 2 - 1 :=
     Real.cos_two_mul (Real.pi / 5)
   have h2pi : 2 * Real.pi / 5 = 2 * (Real.pi / 5) := by ring
-  have hsq : (Real.sqrt 5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+  have hsq : (√5) ^ 2 = 5 := Real.sq_sqrt (by norm_num)
   rw [h2pi, hdouble, hcos5]
   ring_nf
   rw [hsq]
@@ -245,7 +245,7 @@ namespace MetaMathlibExt
 [hc2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma hc2 : 1 + 4 * Real.cos (4 * Real.pi / 5) = -Real.sqrt 5 := by
+private lemma hc2 : 1 + 4 * Real.cos (4 * Real.pi / 5) = -√5 := by
   have hcos5 := Real.cos_pi_div_five
   have h4pi : 4 * Real.pi / 5 = Real.pi - Real.pi / 5 := by ring
   have hcos4 :
@@ -444,7 +444,7 @@ namespace MetaMathlibExt
 private lemma S1E :
   ((((gaussFifthRoot 0 + gaussFifthRoot 1) + gaussFifthRoot 4) +
     gaussFifthRoot 4) + gaussFifthRoot 1) =
-    ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((√5 : ℝ) : ℂ) := by
   have h1 :
       ((((gaussFifthRoot 0 + gaussFifthRoot 1) + gaussFifthRoot 4) +
         gaussFifthRoot 4) + gaussFifthRoot 1) =
@@ -459,7 +459,7 @@ private lemma S1E :
       gaussFifthRoot 4) + gaussFifthRoot 1) =
       (1 : ℂ) + 4 * ((Real.cos (2 * Real.pi / 5) : ℝ) : ℂ) := h1
     _ = ((1 + 4 * Real.cos (2 * Real.pi / 5) : ℝ) : ℂ) := by simp
-    _ = ((Real.sqrt 5 : ℝ) : ℂ) := by rw [hc1]
+    _ = ((√5 : ℝ) : ℂ) := by rw [hc1]
 
 end MetaMathlibExt
 
@@ -472,7 +472,7 @@ namespace MetaMathlibExt
 private lemma S2E :
   ((((gaussFifthRoot 0 + gaussFifthRoot 2) + gaussFifthRoot 3) +
     gaussFifthRoot 3) + gaussFifthRoot 2) =
-    -((Real.sqrt 5 : ℝ) : ℂ) := by
+    -((√5 : ℝ) : ℂ) := by
   have h1 :
       ((((gaussFifthRoot 0 + gaussFifthRoot 2) + gaussFifthRoot 3) +
         gaussFifthRoot 3) + gaussFifthRoot 2) =
@@ -487,7 +487,7 @@ private lemma S2E :
       gaussFifthRoot 3) + gaussFifthRoot 2) =
       (1 : ℂ) + 4 * ((Real.cos (4 * Real.pi / 5) : ℝ) : ℂ) := h1
     _ = ((1 + 4 * Real.cos (4 * Real.pi / 5) : ℝ) : ℂ) := by simp
-    _ = -((Real.sqrt 5 : ℝ) : ℂ) := by
+    _ = -((√5 : ℝ) : ℂ) := by
       rw [hc2]
       simp
 
@@ -499,7 +499,7 @@ namespace MetaMathlibExt
 [sum1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma sum1 : quadraticGaussSum5 1 = ((Real.sqrt 5 : ℝ) : ℂ) := by
+private lemma sum1 : quadraticGaussSum5 1 = ((√5 : ℝ) : ℂ) := by
   have t0 :
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((1 : ℤ) : ℂ) *
         ((0 : ℕ) : ℂ) ^ 2 / 5) = gaussFifthRoot 0 := by
@@ -548,7 +548,7 @@ namespace MetaMathlibExt
 [sum2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma sum2 : quadraticGaussSum5 2 = -((Real.sqrt 5 : ℝ) : ℂ) := by
+private lemma sum2 : quadraticGaussSum5 2 = -((√5 : ℝ) : ℂ) := by
   have t0 :
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((2 : ℤ) : ℂ) *
         ((0 : ℕ) : ℂ) ^ 2 / 5) = gaussFifthRoot 0 := by
@@ -597,7 +597,7 @@ namespace MetaMathlibExt
 [sum3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma sum3 : quadraticGaussSum5 3 = -((Real.sqrt 5 : ℝ) : ℂ) := by
+private lemma sum3 : quadraticGaussSum5 3 = -((√5 : ℝ) : ℂ) := by
   have t0 :
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((3 : ℤ) : ℂ) *
         ((0 : ℕ) : ℂ) ^ 2 / 5) = gaussFifthRoot 0 := by
@@ -640,7 +640,7 @@ private lemma sum3 : quadraticGaussSum5 3 = -((Real.sqrt 5 : ℝ) : ℂ) := by
       gaussFifthRoot 2) + gaussFifthRoot 3) =
       ((((gaussFifthRoot 0 + gaussFifthRoot 2) + gaussFifthRoot 3) +
         gaussFifthRoot 3) + gaussFifthRoot 2) := by ring
-    _ = -((Real.sqrt 5 : ℝ) : ℂ) := S2E
+    _ = -((√5 : ℝ) : ℂ) := S2E
 
 end MetaMathlibExt
 
@@ -650,7 +650,7 @@ namespace MetaMathlibExt
 [sum4](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticGaussSumFive.lean)
 -/
 @[path]
-private lemma sum4 : quadraticGaussSum5 4 = ((Real.sqrt 5 : ℝ) : ℂ) := by
+private lemma sum4 : quadraticGaussSum5 4 = ((√5 : ℝ) : ℂ) := by
   have t0 :
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((4 : ℤ) : ℂ) *
         ((0 : ℕ) : ℂ) ^ 2 / 5) = gaussFifthRoot 0 := by
@@ -693,7 +693,7 @@ private lemma sum4 : quadraticGaussSum5 4 = ((Real.sqrt 5 : ℝ) : ℂ) := by
       gaussFifthRoot 1) + gaussFifthRoot 4) =
       ((((gaussFifthRoot 0 + gaussFifthRoot 1) + gaussFifthRoot 4) +
         gaussFifthRoot 4) + gaussFifthRoot 1) := by ring
-    _ = ((Real.sqrt 5 : ℝ) : ℂ) := S1E
+    _ = ((√5 : ℝ) : ℂ) := S1E
 
 end MetaMathlibExt
 
@@ -741,7 +741,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma case1 :
   quadraticGaussSum5 1 =
-    ((legendreSym 5 1 : ℤ) : ℂ) * ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((legendreSym 5 1 : ℤ) : ℂ) * ((√5 : ℝ) : ℂ) := by
   rw [leg1, sum1]
   simp
 
@@ -755,7 +755,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma case2 :
   quadraticGaussSum5 2 =
-    ((legendreSym 5 2 : ℤ) : ℂ) * ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((legendreSym 5 2 : ℤ) : ℂ) * ((√5 : ℝ) : ℂ) := by
   rw [leg2, sum2]
   simp
 
@@ -769,7 +769,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma case3 :
   quadraticGaussSum5 3 =
-    ((legendreSym 5 3 : ℤ) : ℂ) * ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((legendreSym 5 3 : ℤ) : ℂ) * ((√5 : ℝ) : ℂ) := by
   rw [leg3, sum3]
   simp
 
@@ -783,7 +783,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma case4 :
   quadraticGaussSum5 4 =
-    ((legendreSym 5 4 : ℤ) : ℂ) * ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((legendreSym 5 4 : ℤ) : ℂ) * ((√5 : ℝ) : ℂ) := by
   rw [leg4, sum4]
   simp
 
@@ -801,7 +801,7 @@ lemma quadraticGaussSum5_eval
   (hk : ¬ (5 : ℤ) ∣ k) :
 -- imply
   quadraticGaussSum5 k =
-    ((legendreSym 5 k : ℤ) : ℂ) * ((Real.sqrt 5 : ℝ) : ℂ) := by
+    ((legendreSym 5 k : ℤ) : ℂ) * ((√5 : ℝ) : ℂ) := by
 -- proof
   have hdiv : 5 * (k / 5) + k % 5 = k := by omega
   have hkk : k = (k % 5) + 5 * (k / 5) := by omega

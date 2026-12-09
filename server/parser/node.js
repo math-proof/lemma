@@ -362,6 +362,8 @@ export class AbstractParser {
     }
 
     get func() {
+        if (this.constructor.typeName)
+            return this.constructor.typeName;
         var {name} = this.constructor;
         if (name.endsWith("Parser"))
             // Remove 'Parser' suffix

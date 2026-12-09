@@ -2255,11 +2255,15 @@ export class Lean extends IndentedNode {
                     n.kwargs.isRandomVariable = true;
                 return;
             }
-            // `Measure.map X` (e.g. `𝕡.map a`) — the argument is a random variable
+            // `Measure.map x μ` — the mapped function is a random variable.
+            // A bare receiver (`π.map x`, `μ.map f`) is not: those names can be
+            // bound to anything. Other `.map`s (`X.map f`, `List.map f`, …) stay black.
             if (n instanceof L.LeanArgsSpaceSeparated) {
                 const head = n.args[0];
                 if (head instanceof L.LeanProperty && head.rhs instanceof L.LeanToken
-                    && head.rhs.text === 'map') {
+                    && head.rhs.text === 'map'
+                    && head.lhs instanceof L.LeanToken
+                    && head.lhs.text === 'Measure') {
                     const rv = n.args[1];
                     if (rv instanceof L.LeanToken) rv.kwargs.isRandomVariable = true;
                 }

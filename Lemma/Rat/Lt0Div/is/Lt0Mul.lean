@@ -12,7 +12,7 @@ private lemma main
   a / b > 0 ↔ a * b > 0 := by
 -- proof
   rw [Div.gt.Zero.is.AndGtS_0.ou.AndLtS_0]
-  rw [← Lt0Mul.is.AndGtS_0.ou.AndLtS_0]
+  rw [AndGtS_0.ou.AndLtS_0.is.Lt0Mul]
 
 
 -- created on 2025-12-11

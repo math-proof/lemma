@@ -14,9 +14,10 @@ private lemma main
 -- proof
   have h := StAdd.eq.AddSt.of.NotInfinite h (-r)
   simp at h
-  rw [← Sub.eq.Add_Neg] at h
+  rw [Add_Neg.eq.Sub] at h
   rw [h]
   rw [Sub.eq.Add_Neg]
 
 
 -- created on 2025-12-21
+-- updated on 2026-12-09

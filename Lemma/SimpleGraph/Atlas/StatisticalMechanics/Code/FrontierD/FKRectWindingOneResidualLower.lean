@@ -46,7 +46,7 @@ private lemma windingOneResidual_lower_eq
   (hq : 4 < q)
   (hU : fkRectUnorientedVerticalWindingNumber R omega = 1) :
 -- imply
-  (2 / Real.sqrt q) ^ 2 / q ≤ fkRectZeroTurnEulerResidual R q omega := by
+  (2 / √q) ^ 2 / q ≤ fkRectZeroTurnEulerResidual R q omega := by
 -- proof
   apply StatMech.FrontierD.windingOneResidual_lower R hq omega hU
 
@@ -60,7 +60,7 @@ private lemma windingOneResidual_mul_mass_le_area_mul_allTiltExpectation_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  ((2 / Real.sqrt q) ^ 2 / q) * fkRectCriticalEventMass R q {omega | fkRectUnorientedVerticalWindingNumber R omega = 1} ≤ Real.sqrt q ^ (R.width * R.height : Nat) * (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if fkRectUnorientedVerticalWindingNumber R omega = 1 then fkRectAllOrientedLoopTilt R q (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) omega else 0)) := by
+  ((2 / √q) ^ 2 / q) * fkRectCriticalEventMass R q {omega | fkRectUnorientedVerticalWindingNumber R omega = 1} ≤ √q ^ (R.width * R.height : Nat) * (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if fkRectUnorientedVerticalWindingNumber R omega = 1 then fkRectAllOrientedLoopTilt R q (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) omega else 0)) := by
 -- proof
   apply StatMech.FrontierD.windingOneResidual_mul_mass_le_area_mul_allTiltExpectation R hq
 
@@ -74,7 +74,7 @@ private lemma windingOneResidual_mul_mass_le_modeCost_sq_mul_chargeOneRatio_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  ((2 / Real.sqrt q) ^ 2 / q) * fkRectCriticalEventMass R q {omega | fkRectUnorientedVerticalWindingNumber R omega = 1} ≤ fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2 * (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) := by
+  ((2 / √q) ^ 2 / q) * fkRectCriticalEventMass R q {omega | fkRectUnorientedVerticalWindingNumber R omega = 1} ≤ fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2 * (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) := by
 -- proof
   apply StatMech.FrontierD.windingOneResidual_mul_mass_le_modeCost_sq_mul_chargeOneRatio R hq
 
@@ -98,7 +98,7 @@ private lemma fkRectSource_mul_windingResidual_le_modeCost_sq_mul_chargeOneRatio
   (hchosen : fkRectVerticalSeamEdgeAt R x ≠ gap)
   (hpair : (fkRectRightBandRowOne R cut x hx, fkRectRightBandLastRow R cut x hx) ∈ t) :
 -- imply
-  ((2 / Real.sqrt q) ^ 2 / q) * (FK.cFE (fkRectCriticalP q) q * (∏ xy ∈ t, FK.twoPointFun (fkRectInducedGraph R (fkRectRightStripBand R cut 1 (R.height - 1))) (fkRectCriticalP q) q xy.1 xy.2) * fkRectCriticalEventMass R q (fkRectSourceLeftBarrier R leftRight gap)) ≤ fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2 * (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) := by
+  ((2 / √q) ^ 2 / q) * (FK.cFE (fkRectCriticalP q) q * (∏ xy ∈ t, FK.twoPointFun (fkRectInducedGraph R (fkRectRightStripBand R cut 1 (R.height - 1))) (fkRectCriticalP q) q xy.1 xy.2) * fkRectCriticalEventMass R q (fkRectSourceLeftBarrier R leftRight gap)) ≤ fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2 * (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) := by
 -- proof
   apply StatMech.FrontierD.fkRectSource_mul_windingResidual_le_modeCost_sq_mul_chargeOneRatio R leftRight cut hsep hleft hq hgap x hx hchosen t hpair
 

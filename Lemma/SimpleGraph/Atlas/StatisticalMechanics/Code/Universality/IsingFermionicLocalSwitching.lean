@@ -10,7 +10,7 @@ open Finset Complex StatMech StatMech.Universality StatMech.Universality.FKIsing
 @[path]
 private lemma fkIsingCriticalParameter_eq_sqrtTwo_mul_one_sub_eq :
 -- imply
-  fkIsingCriticalParameter = Real.sqrt 2 * (1 - fkIsingCriticalParameter) := by
+  fkIsingCriticalParameter = √2 * (1 - fkIsingCriticalParameter) := by
 -- proof
   apply StatMech.Universality.FKIsingDobrushinDomain.fkIsingCriticalParameter_eq_sqrtTwo_mul_one_sub
 
@@ -90,7 +90,7 @@ private lemma criticalMass_setOpen_eq_sqrtTwo_mul_setClosed_of_clusterCount_eq_e
   (he : e ∈ P.G.edgeFinset)
   (hcluster : numClustersBC P.G D.wiring (setOpen e omega) = numClustersBC P.G D.wiring (setClosed e omega)) :
 -- imply
-  D.criticalMass (setOpen e omega) = Real.sqrt 2 * D.criticalMass (setClosed e omega) := by
+  D.criticalMass (setOpen e omega) = √2 * D.criticalMass (setClosed e omega) := by
 -- proof
   apply StatMech.Universality.FKIsingDobrushinDomain.criticalMass_setOpen_eq_sqrtTwo_mul_setClosed_of_clusterCount_eq D he omega hcluster
 
@@ -109,7 +109,7 @@ private lemma sqrtTwo_mul_criticalMass_setOpen_eq_setClosed_of_clusterMerge_eq
   (he : e ∈ P.G.edgeFinset)
   (hcluster : numClustersBC P.G D.wiring (setClosed e omega) = numClustersBC P.G D.wiring (setOpen e omega) + 1) :
 -- imply
-  Real.sqrt 2 * D.criticalMass (setOpen e omega) = D.criticalMass (setClosed e omega) := by
+  √2 * D.criticalMass (setOpen e omega) = D.criticalMass (setClosed e omega) := by
 -- proof
   apply StatMech.Universality.FKIsingDobrushinDomain.sqrtTwo_mul_criticalMass_setOpen_eq_setClosed_of_clusterMerge D he omega hcluster
 

@@ -185,7 +185,7 @@ private lemma fkRectAllOrientedLoopTilt_eq_turningProduct_div_loopDefect_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectAllOrientedLoopTilt R q lam omega = (∏ C : FKMedialLoop R.medialTorus (fkRectConfigurationToMedialPairing R omega), (Real.exp ((lam / 4) * FKMedialTurningFiber.canonicalComponentTurn (fkRectConfigurationToMedialPairing R omega) C) + Real.exp (-(lam / 4) * FKMedialTurningFiber.canonicalComponentTurn (fkRectConfigurationToMedialPairing R omega) C))) / (Real.sqrt q ^ (R.width * R.height : Nat) * Real.sqrt q ^ fkRectMedialLoopCount R omega * Real.sqrt q ^ fkRectEulerHomologyDefect R omega) := by
+  fkRectAllOrientedLoopTilt R q lam omega = (∏ C : FKMedialLoop R.medialTorus (fkRectConfigurationToMedialPairing R omega), (Real.exp ((lam / 4) * FKMedialTurningFiber.canonicalComponentTurn (fkRectConfigurationToMedialPairing R omega) C) + Real.exp (-(lam / 4) * FKMedialTurningFiber.canonicalComponentTurn (fkRectConfigurationToMedialPairing R omega) C))) / (√q ^ (R.width * R.height : Nat) * √q ^ fkRectMedialLoopCount R omega * √q ^ fkRectEulerHomologyDefect R omega) := by
 -- proof
   apply StatMech.FrontierD.fkRectAllOrientedLoopTilt_eq_turningProduct_div_loopDefect R hq lam omega
 
@@ -200,7 +200,7 @@ private lemma sum_fkRectOrientedLoopWeight_eq_zero_nonzeroTurnPowers_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ arrows : SixVertexArrows R.medialTorus, fkRectOrientedLoopWeight R lam omega arrows) = 2 ^ fkRectZeroTurnLoopCount R omega * Real.sqrt q ^ fkRectNonzeroTurnLoopCount R omega := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ arrows : SixVertexArrows R.medialTorus, fkRectOrientedLoopWeight R lam omega arrows) = 2 ^ fkRectZeroTurnLoopCount R omega * √q ^ fkRectNonzeroTurnLoopCount R omega := by
 -- proof
   apply StatMech.FrontierD.sum_fkRectOrientedLoopWeight_eq_zero_nonzeroTurnPowers_fkQgt4 R hq omega
 
@@ -215,7 +215,7 @@ private lemma fkRectAllOrientedLoopTilt_eq_zeroTurnLoopCount_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = (2 / Real.sqrt q) ^ fkRectZeroTurnLoopCount R omega / (Real.sqrt q ^ (R.width * R.height : Nat) * Real.sqrt q ^ fkRectEulerHomologyDefect R omega) := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = (2 / √q) ^ fkRectZeroTurnLoopCount R omega / (√q ^ (R.width * R.height : Nat) * √q ^ fkRectEulerHomologyDefect R omega) := by
 -- proof
   apply StatMech.FrontierD.fkRectAllOrientedLoopTilt_eq_zeroTurnLoopCount_fkQgt4 R hq omega
 
@@ -290,7 +290,7 @@ private lemma fkRectAllOrientedLoopTilt_eq_residual_div_area_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = fkRectZeroTurnEulerResidual R q omega / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = fkRectZeroTurnEulerResidual R q omega / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.fkRectAllOrientedLoopTilt_eq_residual_div_area_fkQgt4 R hq omega
 
@@ -337,7 +337,7 @@ private lemma sum_rcProb_mul_windingRestrictedAllTilt_eq_residual_div_area_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectAllOrientedLoopTilt R q lam omega else 0)) = (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectAllOrientedLoopTilt R q lam omega else 0)) = (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sum_rcProb_mul_windingRestrictedAllTilt_eq_residual_div_area R hq r
 
@@ -368,7 +368,7 @@ private lemma sum_rcProb_mul_fixedChargeTilt_le_residual_div_area_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * fkRectFixedChargeTilt R q lam r hr omega) ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * fkRectFixedChargeTilt R q lam r hr omega) ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sum_rcProb_mul_fixedChargeTilt_le_residual_div_area R hq r hr
 
@@ -384,7 +384,7 @@ private lemma sixVertexFixedCharge_div_fkZ_le_residual_div_area_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if r ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexFixedCharge_div_fkZ_le_residual_div_area R hq r hr
 
@@ -400,7 +400,7 @@ private lemma sixVertexFixedCharge_div_fkZ_le_windingTail_div_area_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ fkRectCriticalWindingTailMass R q r / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ fkRectCriticalWindingTailMass R q r / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexFixedCharge_div_fkZ_le_windingTail_div_area R hq r hr
 
@@ -416,7 +416,7 @@ private lemma sixVertexFixedCharge_div_fkZ_le_invSqrtQ_pow_area_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (1 / Real.sqrt q) ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (1 / √q) ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexFixedCharge_div_fkZ_le_invSqrtQ_pow_area R hq r hr
 
@@ -460,7 +460,7 @@ private lemma fkRectBalancedSectorNormalization_eq_chargeZeroExpectation_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectBalancedSectorNormalization R q = Real.sqrt q ^ (R.width * R.height : Nat) * ∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * fkRectFixedChargeTilt R q lam 0 (Nat.zero_le _) omega := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectBalancedSectorNormalization R q = √q ^ (R.width * R.height : Nat) * ∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * fkRectFixedChargeTilt R q lam 0 (Nat.zero_le _) omega := by
 -- proof
   apply StatMech.FrontierD.fkRectBalancedSectorNormalization_eq_chargeZeroExpectation R hq
 
@@ -476,7 +476,7 @@ private lemma sixVertexFixedCharge_div_chargeZero_eq_areaNormalizedRatio_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q) = (Real.sqrt q ^ (R.width * R.height : Nat) * (sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q)) / fkRectBalancedSectorNormalization R q := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q) = (√q ^ (R.width * R.height : Nat) * (sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q)) / fkRectBalancedSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.sixVertexFixedCharge_div_chargeZero_eq_areaNormalizedRatio R hq r hr
 
@@ -508,7 +508,7 @@ private lemma log_sqrtQ_le_fixedCharge_negLogRate_per_area_eq
   (hq : 4 < q)
   (hr : r ≤ R.medialTorus.width / 2) :
 -- imply
-  Real.log (Real.sqrt q) ≤ -Real.log (sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q) / (R.width * R.height : Nat) := by
+  Real.log (√q) ≤ -Real.log (sixVertexTorusFixedChargePartitionSum R.medialTorus r hr (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q) / (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.log_sqrtQ_le_fixedCharge_negLogRate_per_area R hq r hr
 
@@ -522,7 +522,7 @@ private lemma sixVertexChargeOne_div_fkZ_le_residual_div_area_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if 1 ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * (if 1 ≤ fkRectUnorientedVerticalWindingNumber R omega then fkRectZeroTurnEulerResidual R q omega else 0)) / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexChargeOne_div_fkZ_le_residual_div_area R hq
 
@@ -536,7 +536,7 @@ private lemma sixVertexChargeOne_div_fkZ_le_windingTail_div_area_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ fkRectCriticalWindingTailMass R q 1 / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ fkRectCriticalWindingTailMass R q 1 / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexChargeOne_div_fkZ_le_windingTail_div_area R hq
 
@@ -550,7 +550,7 @@ private lemma sixVertexChargeOne_div_fkZ_le_invSqrtQ_pow_area_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (1 / Real.sqrt q) ^ (R.width * R.height : Nat) := by
+  sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / fkRectCriticalReducedZ R q ≤ (1 / √q) ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.sixVertexChargeOne_div_fkZ_le_invSqrtQ_pow_area R hq
 

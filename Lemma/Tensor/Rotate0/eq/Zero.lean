@@ -22,7 +22,7 @@ private lemma main
   simp (config := { zeta := true }) [EqData0'0, EqSplitAt0_0,
     Transpose0.eq.Zero, Flatten0.eq.Zero]
   rw [EqCast_0'0.of.Eq (by
-    rw [← List.prod_append, ← List.Rotate.eq.AppendDrop__Take])]
+    rw [← List.prod_append, List.AppendDrop__Take.eq.Rotate])]
 
 
 -- created on 2026-09-16

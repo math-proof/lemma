@@ -276,8 +276,8 @@ private lemma sinkJ_exists_min {n : ℕ}
     have hsq1 : (u b) ^ 2 ≤ R ^ 2 + 1 :=
       le_trans (Finset.single_le_sum (fun k _ => sq_nonneg (u k))
         (Finset.mem_univ b)) hu.2
-    calc |u b| = Real.sqrt ((u b) ^ 2) := by rw [Real.sqrt_sq_eq_abs]
-      _ ≤ Real.sqrt ((R ^ 2 + 2) ^ 2) := by
+    calc |u b| = √((u b) ^ 2) := by rw [Real.sqrt_sq_eq_abs]
+      _ ≤ √((R ^ 2 + 2) ^ 2) := by
         apply Real.sqrt_le_sqrt
         nlinarith [hsq1, sq_nonneg (R ^ 2)]
       _ = R ^ 2 + 2 := by

@@ -405,7 +405,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13
 -/
 @[path]
 private lemma rpow_three_halves (X : ℝ) (hX : 0 < X) :
-  X * Real.sqrt X = X ^ ((3 / 2 : ℝ)) := by
+  X * √X = X ^ ((3 / 2 : ℝ)) := by
     have e : ((3 / 2 : ℝ)) = 1 + 1 / 2 := by ring
     rw [e, Real.rpow_add hX, Real.rpow_one, Real.sqrt_eq_rpow]
 

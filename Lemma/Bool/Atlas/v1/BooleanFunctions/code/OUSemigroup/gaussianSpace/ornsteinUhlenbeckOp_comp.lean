@@ -16,20 +16,20 @@ private lemma main
   (hρ : ρ ∈ Set.Icc (-1 : ℝ) 1)
   (hσ : σ ∈ Set.Icc (-1 : ℝ) 1)
   (hf : Measurable f)
-  (hf_int : ∀ (v : EuclideanSpace ℝ (Fin n)), Integrable (fun u => f (v + Real.sqrt (1 - (ρ * σ)²) • u)) (stdGaussian (EuclideanSpace ℝ (Fin n)))) :
+  (hf_int : ∀ (v : EuclideanSpace ℝ (Fin n)), Integrable (fun u => f (v + √(1 - (ρ * σ)²) • u)) (stdGaussian (EuclideanSpace ℝ (Fin n)))) :
 -- imply
   ornsteinUhlenbeckOp ρ (fun x => ornsteinUhlenbeckOp σ f x) = ornsteinUhlenbeckOp (ρ * σ) f := by
 -- proof
   funext x
   simp only [ornsteinUhlenbeckOp]
   have h_alg : ∀ w v : EuclideanSpace ℝ (Fin n),
-    f (σ • (ρ • x + Real.sqrt (1 - ρ²) • w) + Real.sqrt (1 - σ²) • v) =
-    f ((ρ * σ) • x + ((σ * Real.sqrt (1 - ρ²)) • w + Real.sqrt (1 - σ²) • v)) := by
+    f (σ • (ρ • x + √(1 - ρ²) • w) + √(1 - σ²) • v) =
+    f ((ρ * σ) • x + ((σ * √(1 - ρ²)) • w + √(1 - σ²) • v)) := by
     intro w v; congr 1; simp [smul_add, mul_smul, mul_comm ρ σ]; abel
   simp_rw [h_alg]
-  set a := σ * Real.sqrt (1 - ρ²)
-  set b := Real.sqrt (1 - σ²)
-  set c := Real.sqrt (1 - (ρ * σ)²)
+  set a := σ * √(1 - ρ²)
+  set b := √(1 - σ²)
+  set c := √(1 - (ρ * σ)²)
   set g := fun z : EuclideanSpace ℝ (Fin n) => f ((ρ * σ) • x + z)
   have hρ2 : ρ² ≤ 1 := by nlinarith [hρ.1, hρ.2]
   have hσ2 : σ² ≤ 1 := by nlinarith [hσ.1, hσ.2]
@@ -60,7 +60,7 @@ lemma GaussianSpace.ornsteinUhlenbeckOp_comp
   (hρ : ρ ∈ Set.Icc (-1 : ℝ) 1)
   (hσ : σ ∈ Set.Icc (-1 : ℝ) 1)
   (hf : Measurable f)
-  (hf_int : ∀ (v : EuclideanSpace ℝ (Fin n)), Integrable (fun u => f (v + Real.sqrt (1 - (ρ * σ)²) • u)) (stdGaussian (EuclideanSpace ℝ (Fin n)))) :
+  (hf_int : ∀ (v : EuclideanSpace ℝ (Fin n)), Integrable (fun u => f (v + √(1 - (ρ * σ)²) • u)) (stdGaussian (EuclideanSpace ℝ (Fin n)))) :
 -- imply
   ornsteinUhlenbeckOp ρ (fun x => ornsteinUhlenbeckOp σ f x) = ornsteinUhlenbeckOp (ρ * σ) f :=
 -- proof

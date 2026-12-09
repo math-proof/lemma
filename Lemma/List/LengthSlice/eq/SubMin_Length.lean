@@ -16,7 +16,7 @@ private lemma main
 -- proof
   unfold List.slice
   rw [LengthArraySlice.eq.Min_SubLength]
-  rw [← SubMin.eq.MinSubS]
+  rw [MinSubS.eq.SubMin]
 
 
 -- created on 2025-05-13

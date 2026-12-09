@@ -21,7 +21,7 @@ lemma spherical_law_of_cosines_general
   (ha_side : ∑ i, v i * w i = Real.cos a)
   (hb_side : ∑ i, u i * w i = Real.cos b)
   (hc_side : ∑ i, u i * v i = Real.cos c)
-  (hC_angle : Real.cos C = ((∑ i, u i * v i) - (∑ i, u i * w i) * (∑ i, v i * w i)) / (Real.sqrt (∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i)) * Real.sqrt (∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i)))) :
+  (hC_angle : Real.cos C = ((∑ i, u i * v i) - (∑ i, u i * w i) * (∑ i, v i * w i)) / (√(∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i)) * √(∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i)))) :
 -- imply
   Real.cos c = Real.cos a * Real.cos b + Real.sin a * Real.sin b * Real.cos C := by
 -- proof
@@ -79,10 +79,10 @@ lemma spherical_law_of_cosines_general
     rw [hsum, hv, hw, ha_side]
     rw [hsin_sq_a]
     ring
-  have hSqrt_u : Real.sqrt (∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i))
+  have hSqrt_u : √(∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i))
     = Real.sin b := by
     rw [hSq_u, Real.sqrt_sq_eq_abs, abs_of_pos hsin_b_pos]
-  have hSqrt_v : Real.sqrt (∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i))
+  have hSqrt_v : √(∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i))
     = Real.sin a := by
     rw [hSq_v, Real.sqrt_sq_eq_abs, abs_of_pos hsin_a_pos]
   rw [hSqrt_u, hSqrt_v, hc_side, hb_side, ha_side] at hC_angle
@@ -115,7 +115,7 @@ lemma spherical_law_of_cosines
   (ha_side : ∑ i, v i * w i = Real.cos a)
   (hb_side : ∑ i, u i * w i = Real.cos b)
   (hc_side : ∑ i, u i * v i = Real.cos c)
-  (hC_angle : Real.cos C = ((∑ i, u i * v i) - (∑ i, u i * w i) * (∑ i, v i * w i)) / (Real.sqrt (∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i)) * Real.sqrt (∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i)))) :
+  (hC_angle : Real.cos C = ((∑ i, u i * v i) - (∑ i, u i * w i) * (∑ i, v i * w i)) / (√(∑ i, (u i - (∑ j, u j * w j) * w i) * (u i - (∑ j, u j * w j) * w i)) * √(∑ i, (v i - (∑ j, v j * w j) * w i) * (v i - (∑ j, v j * w j) * w i)))) :
 -- imply
   Real.cos c = Real.cos a * Real.cos b + Real.sin a * Real.sin b * Real.cos C := by
 -- proof

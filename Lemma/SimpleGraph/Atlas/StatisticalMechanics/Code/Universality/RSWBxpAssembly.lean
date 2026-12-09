@@ -67,7 +67,7 @@ private lemma rba_sqrt_square_seed_eq
   (hsym : μ.real (verticalCrossingEvent a b c d) = μ.real (horizontalCrossingEvent a b c d))
   (hunion : s ≤ μ.real (horizontalCrossingEvent a b c d ∪ verticalCrossingEvent a b c d)) :
 -- imply
-  1 - Real.sqrt (1 - s) ≤ μ.real (horizontalCrossingEvent a b c d) := by
+  1 - √(1 - s) ≤ μ.real (horizontalCrossingEvent a b c d) := by
 -- proof
   apply StatMech.Universality.rba_sqrt_square_seed μ hpa hmeasH hmeasV hsym hunion
 

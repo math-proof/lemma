@@ -12,7 +12,7 @@ private lemma catalan_has_prod_sqrt_two_is :
   HasProd (fun m : ℕ =>
     (((4 * m + 2 : ℕ) : ℝ) ^ 2) /
       (((4 * m + 1 : ℕ) : ℝ) * ((4 * m + 3 : ℕ) : ℝ)))
-    (Real.sqrt 2) := by
+    (√2) := by
 -- proof
   apply SpecialFunctions.CatalanSqrtTwo.catalan_hasProd_sqrt_two
 

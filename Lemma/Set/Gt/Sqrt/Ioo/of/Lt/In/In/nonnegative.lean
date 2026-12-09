@@ -11,15 +11,15 @@ private lemma main
   (hy : y ∈ Set.Ico 0 1)
   (hxy : x < y) :
 -- imply
-  y * Real.sqrt (1 - x ^ 2) > x * Real.sqrt (1 - y ^ 2) := by
+  y * √(1 - x ^ 2) > x * √(1 - y ^ 2) := by
 -- proof
   obtain ⟨hx0, hx1⟩ := Set.mem_Ico.mp hx
   obtain ⟨hy0, hy1⟩ := Set.mem_Ico.mp hy
   have h1x : 0 ≤ 1 - x ^ 2 := by nlinarith
   have h1y : 0 ≤ 1 - y ^ 2 := by nlinarith
   have hypos : 0 < y := by linarith
-  set a := y * Real.sqrt (1 - x ^ 2) with ha_def
-  set b := x * Real.sqrt (1 - y ^ 2) with hb_def
+  set a := y * √(1 - x ^ 2) with ha_def
+  set b := x * √(1 - y ^ 2) with hb_def
   have ha0 : 0 < a := by
     rw [ha_def]
     exact mul_pos hypos (Real.sqrt_pos.mpr (by nlinarith))

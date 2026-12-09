@@ -82,7 +82,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma hasSum_centralBinom (y : ℝ) (hy : |y| < 1 / 4) :
   HasSum (fun n : ℕ => (Nat.centralBinom n : ℝ) * y ^ n)
-    (1 / Real.sqrt (1 - 4 * y)) := by
+    (1 / √(1 - 4 * y)) := by
   have hz : |(-4 : ℝ) * y| < 1 := by
     have h : |(-4 : ℝ) * y| = 4 * |y| := by rw [abs_mul]; norm_num
     rw [h]; linarith
@@ -108,7 +108,7 @@ private lemma hasSum_centralBinom (y : ℝ) (hy : |y| < 1 / 4) :
       linarith
     have := abs_lt.mp h1
     linarith
-  have hval : ((1 : ℝ) + -4 * y) ^ (-1/2 : ℝ) = 1 / Real.sqrt (1 - 4 * y) := by
+  have hval : ((1 : ℝ) + -4 * y) ^ (-1/2 : ℝ) = 1 / √(1 - 4 * y) := by
     have heq : (1 : ℝ) + -4 * y = 1 - 4 * y := by ring
     rw [heq]
     have hpos' : (0 : ℝ) ≤ 1 - 4 * y := le_of_lt hpos
@@ -613,8 +613,8 @@ private lemma ode_div (y : ℝ) (hy : |y| < 1 / 4) (hy0 : y ≠ 0)
     rw [eq_div_iff_mul_eq hy0]
     linear_combination hmul
   rw [hdiv]
-  have hEq : (1 / Real.sqrt (1 - 4 * y) - 1) / y
-    = 4 / (Real.sqrt (1 - 4 * y) * (1 + Real.sqrt (1 - 4 * y))) := by
+  have hEq : (1 / √(1 - 4 * y) - 1) / y
+    = 4 / (√(1 - 4 * y) * (1 + √(1 - 4 * y))) := by
     field_simp
     nlinarith [hs_sq]
   exact hEq
@@ -656,11 +656,11 @@ private lemma D_hasDeriv_zero (y : ℝ) (hy : |y| < 1 / 4) (hy0 : y ≠ 0)
   (hmem : y ∈ Metric.eball (0 : ℝ)
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).radius) :
-  HasDerivAt (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  HasDerivAt (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) 0 y := by
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) 0 y := by
   have hpos : (0 : ℝ) < 1 - 4 * y := by
     have h1 : |(4 : ℝ) * y| < 1 := by
       have h2 : |(4 : ℝ) * y| = 4 * |y| := by rw [abs_mul]; norm_num
@@ -668,15 +668,15 @@ private lemma D_hasDeriv_zero (y : ℝ) (hy : |y| < 1 / 4) (hy0 : y ≠ 0)
       linarith
     have habs := abs_lt.mp h1
     linarith
-  have hs_pos : (0 : ℝ) < Real.sqrt (1 - 4 * y) := Real.sqrt_pos.mpr hpos
-  have hs_ne : Real.sqrt (1 - 4 * y) ≠ 0 := ne_of_gt hs_pos
+  have hs_pos : (0 : ℝ) < √(1 - 4 * y) := Real.sqrt_pos.mpr hpos
+  have hs_ne : √(1 - 4 * y) ≠ 0 := ne_of_gt hs_pos
   have h_inner_ne : (1 : ℝ) - 4 * y ≠ 0 := ne_of_gt hpos
-  have h1s_ne : (1 : ℝ) + Real.sqrt (1 - 4 * y) ≠ 0 := by
-    have h1s_pos : (0 : ℝ) < 1 + Real.sqrt (1 - 4 * y) := by linarith [hs_pos]
+  have h1s_ne : (1 : ℝ) + √(1 - 4 * y) ≠ 0 := by
+    have h1s_pos : (0 : ℝ) < 1 + √(1 - 4 * y) := by linarith [hs_pos]
     exact ne_of_gt h1s_pos
-  have h2s_ne : (2 : ℝ) * Real.sqrt (1 - 4 * y) ≠ 0 :=
+  have h2s_ne : (2 : ℝ) * √(1 - 4 * y) ≠ 0 :=
     mul_ne_zero two_ne_zero hs_ne
-  have hLarg_ne : (1 + Real.sqrt (1 - 4 * y)) / (2 * Real.sqrt (1 - 4 * y)) ≠ 0 :=
+  have hLarg_ne : (1 + √(1 - 4 * y)) / (2 * √(1 - 4 * y)) ≠ 0 :=
     div_ne_zero h1s_ne h2s_ne
   have hF_diff := F_differentiableAt y hmem
   have hF_deriv : HasDerivAt (FormalMultilinearSeries.ofScalars ℝ
@@ -690,8 +690,8 @@ private lemma D_hasDeriv_zero (y : ℝ) (hy : |y| < 1 / 4) (hy0 : y ≠ 0)
     h_4y.const_sub 1
   have h_inner4 : HasDerivAt (fun y : ℝ => 1 - 4 * y) (-4) y := by
     simpa using h_inner
-  have hs : HasDerivAt (fun y : ℝ => Real.sqrt (1 - 4 * y))
-    (-4 / (2 * Real.sqrt (1 - 4 * y))) y :=
+  have hs : HasDerivAt (fun y : ℝ => √(1 - 4 * y))
+    (-4 / (2 * √(1 - 4 * y))) y :=
     h_inner4.sqrt h_inner_ne
   have h_one : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 y := hasDerivAt_const y 1
   have hN := h_one.add hs
@@ -701,37 +701,37 @@ private lemma D_hasDeriv_zero (y : ℝ) (hy : |y| < 1 / 4) (hy0 : y ≠ 0)
   have h2Log := hLog.const_mul 2
   have hMul := hs.mul hF_deriv
   have hD := hMul.sub h2Log
-  have hderiv : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  have hderiv : deriv (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) y = 0 := by
-    have hderiv_eq : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) y = 0 := by
+    have hderiv_eq : deriv (fun t : ℝ => √(1 - 4 * t) *
       (FormalMultilinearSeries.ofScalars ℝ
         (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-      - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-        (2 * Real.sqrt (1 - 4 * t)))) y = _ := hD.deriv
+      - 2 * Real.log ((1 + √(1 - 4 * t)) /
+        (2 * √(1 - 4 * t)))) y = _ := hD.deriv
     rw [hderiv_eq]
     simp only [Pi.add_apply, zero_add]
     have hODE := ode_div y hy hy0 hmem
-    have hs_sq : Real.sqrt (1 - 4 * y) ^ 2 = 1 - 4 * y :=
+    have hs_sq : √(1 - 4 * y) ^ 2 = 1 - 4 * y :=
       Real.sq_sqrt (le_of_lt hpos)
     have hODE_mul : (((1 - 4 * y) * deriv (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum y
       - 2 * (FormalMultilinearSeries.ofScalars ℝ
         (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum y)
-      * (Real.sqrt (1 - 4 * y) * (1 + Real.sqrt (1 - 4 * y)))) = 4 := by
+      * (√(1 - 4 * y) * (1 + √(1 - 4 * y)))) = 4 := by
       rw [hODE]
       field_simp
     field_simp
-    linear_combination 2 * hODE_mul + (2 * Real.sqrt (1 - 4 * y)
-      * (1 + Real.sqrt (1 - 4 * y)) * deriv (FormalMultilinearSeries.ofScalars ℝ
+    linear_combination 2 * hODE_mul + (2 * √(1 - 4 * y)
+      * (1 + √(1 - 4 * y)) * deriv (FormalMultilinearSeries.ofScalars ℝ
         (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum y) * hs_sq
-  have hderiv_eq : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  have hderiv_eq : deriv (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) y = _ := hD.deriv
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) y = _ := hD.deriv
   have hD'_eq : _ = (0 : ℝ) := hderiv_eq.symm.trans hderiv
   exact hD.congr_deriv hD'_eq
 
@@ -793,27 +793,27 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma D_hasDeriv_at_zero :
-  HasDerivAt (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  HasDerivAt (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) 0 0 := by
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) 0 0 := by
   have hmem0 : (0 : ℝ) ∈ Metric.eball (0 : ℝ)
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).radius :=
     Metric.mem_eball_self radius_pos
   have hpos : (0 : ℝ) < 1 - 4 * (0 : ℝ) := by norm_num
-  have hs_pos : (0 : ℝ) < Real.sqrt (1 - 4 * (0 : ℝ)) := Real.sqrt_pos.mpr hpos
-  have hs_ne : Real.sqrt (1 - 4 * (0 : ℝ)) ≠ 0 := ne_of_gt hs_pos
+  have hs_pos : (0 : ℝ) < √(1 - 4 * (0 : ℝ)) := Real.sqrt_pos.mpr hpos
+  have hs_ne : √(1 - 4 * (0 : ℝ)) ≠ 0 := ne_of_gt hs_pos
   have h_inner_ne : (1 : ℝ) - 4 * (0 : ℝ) ≠ 0 := ne_of_gt hpos
-  have h1s_ne : (1 : ℝ) + Real.sqrt (1 - 4 * (0 : ℝ)) ≠ 0 := by
-    have h1s_pos : (0 : ℝ) < 1 + Real.sqrt (1 - 4 * (0 : ℝ)) := by
+  have h1s_ne : (1 : ℝ) + √(1 - 4 * (0 : ℝ)) ≠ 0 := by
+    have h1s_pos : (0 : ℝ) < 1 + √(1 - 4 * (0 : ℝ)) := by
       linarith [hs_pos]
     exact ne_of_gt h1s_pos
-  have h2s_ne : (2 : ℝ) * Real.sqrt (1 - 4 * (0 : ℝ)) ≠ 0 :=
+  have h2s_ne : (2 : ℝ) * √(1 - 4 * (0 : ℝ)) ≠ 0 :=
     mul_ne_zero two_ne_zero hs_ne
-  have hLarg_ne : (1 + Real.sqrt (1 - 4 * (0 : ℝ))) /
-    (2 * Real.sqrt (1 - 4 * (0 : ℝ))) ≠ 0 :=
+  have hLarg_ne : (1 + √(1 - 4 * (0 : ℝ))) /
+    (2 * √(1 - 4 * (0 : ℝ))) ≠ 0 :=
     div_ne_zero h1s_ne h2s_ne
   have hF_diff := F_differentiableAt 0 hmem0
   have hF_deriv : HasDerivAt (FormalMultilinearSeries.ofScalars ℝ
@@ -827,8 +827,8 @@ private lemma D_hasDeriv_at_zero :
     h_4y.const_sub 1
   have h_inner4 : HasDerivAt (fun y : ℝ => 1 - 4 * y) (-4) (0 : ℝ) := by
     simpa using h_inner
-  have hs : HasDerivAt (fun y : ℝ => Real.sqrt (1 - 4 * y))
-    (-4 / (2 * Real.sqrt (1 - 4 * (0 : ℝ)))) (0 : ℝ) :=
+  have hs : HasDerivAt (fun y : ℝ => √(1 - 4 * y))
+    (-4 / (2 * √(1 - 4 * (0 : ℝ)))) (0 : ℝ) :=
     h_inner4.sqrt h_inner_ne
   have h_one : HasDerivAt (fun _ : ℝ => (1 : ℝ)) 0 (0 : ℝ) :=
     hasDerivAt_const 0 1
@@ -839,29 +839,29 @@ private lemma D_hasDeriv_at_zero :
   have h2Log := hLog.const_mul 2
   have hMul := hs.mul hF_deriv
   have hD := hMul.sub h2Log
-  have hderiv : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  have hderiv : deriv (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) 0 = 0 := by
-    have hderiv_eq : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) 0 = 0 := by
+    have hderiv_eq : deriv (fun t : ℝ => √(1 - 4 * t) *
       (FormalMultilinearSeries.ofScalars ℝ
         (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-      - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-        (2 * Real.sqrt (1 - 4 * t)))) 0 = _ := hD.deriv
+      - 2 * Real.log ((1 + √(1 - 4 * t)) /
+        (2 * √(1 - 4 * t)))) 0 = _ := hD.deriv
     rw [hderiv_eq]
     simp only [Pi.add_apply, zero_add]
     rw [F_zero, F_deriv_zero]
-    have hsqrt1 : Real.sqrt (1 - 4 * (0 : ℝ)) = 1 := by
+    have hsqrt1 : √(1 - 4 * (0 : ℝ)) = 1 := by
       have h10 : (1 : ℝ) - 4 * (0 : ℝ) = 1 := by ring
       rwa [h10]
     rw [hsqrt1]
     norm_num
-  have hderiv_eq : deriv (fun t : ℝ => Real.sqrt (1 - 4 * t) *
+  have hderiv_eq : deriv (fun t : ℝ => √(1 - 4 * t) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum t
-    - 2 * Real.log ((1 + Real.sqrt (1 - 4 * t)) /
-      (2 * Real.sqrt (1 - 4 * t)))) 0 = _ := hD.deriv
+    - 2 * Real.log ((1 + √(1 - 4 * t)) /
+      (2 * √(1 - 4 * t)))) 0 = _ := hD.deriv
   have hD'_eq : _ = (0 : ℝ) := hderiv_eq.symm.trans hderiv
   exact hD.congr_deriv hD'_eq
 
@@ -956,25 +956,25 @@ lemma hasSum_centralBinomial_harmonic
       linarith
     have habs := abs_lt.mp h1
     linarith
-  have hsx_pos : (0 : ℝ) < Real.sqrt (1 - 4 * x) := Real.sqrt_pos.mpr hpos_x
-  have hsx_ne : Real.sqrt (1 - 4 * x) ≠ 0 := ne_of_gt hsx_pos
-  have hEq : Real.sqrt (1 - 4 * x) *
+  have hsx_pos : (0 : ℝ) < √(1 - 4 * x) := Real.sqrt_pos.mpr hpos_x
+  have hsx_ne : √(1 - 4 * x) ≠ 0 := ne_of_gt hsx_pos
+  have hEq : √(1 - 4 * x) *
     (FormalMultilinearSeries.ofScalars ℝ
       (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum x
-    = 2 * Real.log ((1 + Real.sqrt (1 - 4 * x)) /
-      (2 * Real.sqrt (1 - 4 * x))) :=
+    = 2 * Real.log ((1 + √(1 - 4 * x)) /
+      (2 * √(1 - 4 * x))) :=
     sub_eq_zero.mp hDx'
   have hF_eq : (FormalMultilinearSeries.ofScalars ℝ
     (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum x
-    = 2 * Real.log ((1 + Real.sqrt (1 - 4 * x)) /
-      (2 * Real.sqrt (1 - 4 * x))) / Real.sqrt (1 - 4 * x) := by
+    = 2 * Real.log ((1 + √(1 - 4 * x)) /
+      (2 * √(1 - 4 * x))) / √(1 - 4 * x) := by
     rw [eq_div_iff_mul_eq hsx_ne]
     rwa [mul_comm]
   have hclosed : (FormalMultilinearSeries.ofScalars ℝ
     (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ))).sum x
-    = 2 / Real.sqrt (1 - 4 * x) *
-      Real.log ((1 + Real.sqrt (1 - 4 * x)) /
-        (2 * Real.sqrt (1 - 4 * x))) := by
+    = 2 / √(1 - 4 * x) *
+      Real.log ((1 + √(1 - 4 * x)) /
+        (2 * √(1 - 4 * x))) := by
     rw [hF_eq]
     ring
   have hF := hasSum_F x hx
@@ -983,13 +983,13 @@ lemma hasSum_centralBinomial_harmonic
     simp
   have hTail := shift_hasSum
     (fun n : ℕ => (Nat.centralBinom n : ℝ) * ((harmonic n : ℚ) : ℝ) * x ^ n)
-    (2 / Real.sqrt (1 - 4 * x) *
-      Real.log ((1 + Real.sqrt (1 - 4 * x)) / (2 * Real.sqrt (1 - 4 * x)))) hF
+    (2 / √(1 - 4 * x) *
+      Real.log ((1 + √(1 - 4 * x)) / (2 * √(1 - 4 * x)))) hF
   have hTail' : HasSum (fun n : ℕ => (Nat.centralBinom (n + 1) : ℝ) *
     ((harmonic (n + 1) : ℚ) : ℝ) * x ^ (n + 1))
-    (2 / Real.sqrt (1 - 4 * x) *
-      Real.log ((1 + Real.sqrt (1 - 4 * x)) /
-        (2 * Real.sqrt (1 - 4 * x)))) := by
+    (2 / √(1 - 4 * x) *
+      Real.log ((1 + √(1 - 4 * x)) /
+        (2 * √(1 - 4 * x)))) := by
     simpa [h0] using hTail
   exact hTail'
 end MetaMathlibExt

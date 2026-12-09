@@ -146,11 +146,11 @@ private lemma main
     (ρ := fun t => r (θ t)) hm' he'₀ he'₁ hθ hθ' hθT hr' fun t => rfl
   rw [← haa, he'2] at harea
   have harea' : ∫ t in (0 : ℝ)..T, areal_speed m ρ θ t =
-      π * a * (a * Real.sqrt (1 - (orbit_eccentricity E m C J) ^ 2)) := by
+      π * a * (a * √(1 - (orbit_eccentricity E m C J) ^ 2)) := by
     rw [← harea]
     refine intervalIntegral.integral_congr fun t ht => ?_
     simp only [areal_speed, angular_momentum, specific_angular_momentum, hρ t ht]
-  have hb2 : (a * Real.sqrt (1 - (orbit_eccentricity E m C J) ^ 2)) ^ 2 =
+  have hb2 : (a * √(1 - (orbit_eccentricity E m C J) ^ 2)) ^ 2 =
       a ^ 2 * (1 - (orbit_eccentricity E m C J) ^ 2) := by
     have h : 0 ≤ 1 - (orbit_eccentricity E m C J) ^ 2 := by nlinarith
     rw [mul_pow, Real.sq_sqrt h]

@@ -13,10 +13,10 @@ private lemma main
 -- given
   (h : τ ∈ 𝒟) :
 -- imply
-  Real.sqrt 3 / 2 ≤ τ.im := by
+  √3 / 2 ≤ τ.im := by
 -- proof
   have h1 : 3 ≤ 4 * τ.im ^ 2 := three_le_four_mul_im_sq_of_mem_fd h
-  have h2 : Real.sqrt 3 ≤ 2 * τ.im := by
+  have h2 : √3 ≤ 2 * τ.im := by
     rw [Real.sqrt_le_left (by linarith [τ.im_pos])]
     nlinarith
   linarith

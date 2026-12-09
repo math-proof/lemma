@@ -119,11 +119,11 @@ lemma hasDerivAt_g
 -- given
   (hs : 0 < s) :
 -- imply
-  HasDerivAt (fun s => -1 / (4 * π * Real.sqrt s)) (1 / (8 * π * (Real.sqrt s) ^ 3)) s := by
+  HasDerivAt (fun s => -1 / (4 * π * √s)) (1 / (8 * π * (√s) ^ 3)) s := by
 -- proof
   have hsqrt_ne := ne_of_gt (Real.sqrt_pos.mpr hs)
   have h_h : HasDerivAt (fun r => -1 / (4 * π * r))
-    ((-1/(4*π)) * (-(Real.sqrt s ^ 2)⁻¹)) (Real.sqrt s) := by
+    ((-1/(4*π)) * (-(√s ^ 2)⁻¹)) (√s) := by
     convert (hasDerivAt_inv hsqrt_ne).const_mul (-1/(4*π)) using 1; ext r; ring
   convert h_h.comp s (Real.hasDerivAt_sqrt (ne_of_gt hs)) using 1
   field_simp; ring
@@ -178,7 +178,7 @@ lemma hasDerivAt_sqrt_cube
 -- given
   (hs : 0 < s) :
 -- imply
-  HasDerivAt (fun s => (Real.sqrt s) ^ 3) ((3 / 2) * Real.sqrt s) s := by
+  HasDerivAt (fun s => (√s) ^ 3) ((3 / 2) * √s) s := by
 -- proof
   convert (Real.hasDerivAt_sqrt (ne_of_gt hs)).pow 3 using 1; simp; field_simp
 
@@ -195,12 +195,12 @@ lemma hasDerivAt_inv_4pi_R3
 -- given
   (hs : 0 < s) :
 -- imply
-  HasDerivAt (fun s => (4 * π * (Real.sqrt s) ^ 3)⁻¹) (-(4 * π * ((3 / 2) * Real.sqrt s)) / (4 * π * (Real.sqrt s) ^ 3) ^ 2) s := by
+  HasDerivAt (fun s => (4 * π * (√s) ^ 3)⁻¹) (-(4 * π * ((3 / 2) * √s)) / (4 * π * (√s) ^ 3) ^ 2) s := by
 -- proof
-  have hdenom_ne : 4 * π * (Real.sqrt s) ^ 3 ≠ 0 := by positivity
+  have hdenom_ne : 4 * π * (√s) ^ 3 ≠ 0 := by positivity
   have h_R3 := hasDerivAt_sqrt_cube s hs
-  have h_denom : HasDerivAt (fun s => 4 * π * (Real.sqrt s) ^ 3)
-    (4 * π * ((3/2) * Real.sqrt s)) s := h_R3.const_mul _
+  have h_denom : HasDerivAt (fun s => 4 * π * (√s) ^ 3)
+    (4 * π * ((3/2) * √s)) s := h_R3.const_mul _
   exact h_denom.inv hdenom_ne
 
 end CM8

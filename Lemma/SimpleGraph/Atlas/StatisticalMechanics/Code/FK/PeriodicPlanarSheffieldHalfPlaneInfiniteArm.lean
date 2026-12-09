@@ -465,7 +465,7 @@ private lemma infiniteLowerBoundaryRay_measureReal_ge_sqrt_eq
   (hFKG : IsFKG mu)
   (hpref : mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s))) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
+  1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.infiniteLowerBoundaryRay_measureReal_ge_sqrt E mu hFKG r s S hpref
 
@@ -485,7 +485,7 @@ private lemma infiniteUpperBoundaryRay_measureReal_ge_sqrt_eq
   (hFKG : IsFKG mu)
   (hpref : mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s))) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) := by
+  1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.infiniteUpperBoundaryRay_measureReal_ge_sqrt E mu hFKG r s S hpref
 
@@ -507,7 +507,7 @@ private lemma infiniteLowerBoundaryRay_measureReal_ge_sqrt_sub_eq
   (hepsilon : 0 ≤ epsilon)
   (hpref : mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) + epsilon) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
+  1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.infiniteLowerBoundaryRay_measureReal_ge_sqrt_sub E mu hFKG r s S hepsilon hpref
 
@@ -529,7 +529,7 @@ private lemma infiniteUpperBoundaryRay_measureReal_ge_sqrt_sub_eq
   (hepsilon : 0 ≤ epsilon)
   (hpref : mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) + epsilon) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) := by
+  1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.infiniteUpperBoundaryRay_measureReal_ge_sqrt_sub E mu hFKG r s S hepsilon hpref
 
@@ -735,7 +735,7 @@ private lemma exists_adjacent_infiniteBoundaryRays_measureReal_ge_eq
   (hTI : P.IsTranslationInvariant mu)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z : Int, 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 1)) '' S) (E.upperBoundaryRayVertices r s)) := by
+  ∃ z : Int, 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 1)) '' S) (E.upperBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_adjacent_infiniteBoundaryRays_measureReal_ge E mu hFKG hTI r s S hepsilon
 
@@ -757,7 +757,7 @@ private lemma exists_twoStep_infiniteBoundaryRays_measureReal_ge_eq
   (hTI : P.IsTranslationInvariant mu)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z : Int, 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r 0)) ∧ 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 2)) '' S) (E.upperBoundaryRayVertices r 1)) := by
+  ∃ z : Int, 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r 0)) ∧ 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 2)) '' S) (E.upperBoundaryRayVertices r 1)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_twoStep_infiniteBoundaryRays_measureReal_ge E mu hFKG hTI r S hepsilon
 
@@ -780,7 +780,7 @@ private lemma exists_separated_infiniteBoundaryRays_measureReal_ge_eq
   (hTI : P.IsTranslationInvariant mu)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z : Int, 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 1 + t)) '' S) (E.upperBoundaryRayVertices r (s + t))) := by
+  ∃ z : Int, 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) - epsilon ≤ mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (P.shift (verticalShift (z + 1 + t)) '' S) (E.upperBoundaryRayVertices r (s + t))) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_separated_infiniteBoundaryRays_measureReal_ge E mu hFKG hTI r s t S hepsilon
 

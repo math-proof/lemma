@@ -33,7 +33,7 @@ private lemma standardCubicInterfaceDensity_ge_meanfield_increment_eq
   (hab : a < beta)
   (hn : 0 < n) :
 -- imply
-  2 * (Real.sqrt (1 - (betaC / a) ^ 2)) ^ 2 * (beta - a) <= standardCubicInterfaceDensity beta n := by
+  2 * (√(1 - (betaC / a) ^ 2)) ^ 2 * (beta - a) <= standardCubicInterfaceDensity beta n := by
 -- proof
   apply StatMech.FrontierA.standardCubicInterfaceDensity_ge_meanfield_increment hbetaC hsharp ha hab n hn
 

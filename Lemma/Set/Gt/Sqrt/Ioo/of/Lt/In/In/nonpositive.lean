@@ -11,14 +11,14 @@ private lemma main
   (hy : y ∈ Set.Ioc (-1) 0)
   (hxy : x < y) :
 -- imply
-  y * Real.sqrt (1 - x ^ 2) > x * Real.sqrt (1 - y ^ 2) := by
+  y * √(1 - x ^ 2) > x * √(1 - y ^ 2) := by
 -- proof
   obtain ⟨hx1, hx0⟩ := Set.mem_Ioc.mp hx
   obtain ⟨hy1, hy0⟩ := Set.mem_Ioc.mp hy
   have h1x : 0 ≤ 1 - x ^ 2 := by nlinarith
   have h1y : 0 ≤ 1 - y ^ 2 := by nlinarith
-  set a := y * Real.sqrt (1 - x ^ 2) with ha_def
-  set b := x * Real.sqrt (1 - y ^ 2) with hb_def
+  set a := y * √(1 - x ^ 2) with ha_def
+  set b := x * √(1 - y ^ 2) with hb_def
   have ha0 : a ≤ 0 := by
     rw [ha_def]
     exact mul_nonpos_of_nonpos_of_nonneg hy0 (Real.sqrt_nonneg _)

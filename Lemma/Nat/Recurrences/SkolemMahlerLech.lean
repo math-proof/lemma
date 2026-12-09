@@ -541,9 +541,9 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
         (fun j => sml_pow_div_factorial_norm p hp j)
       rw [Nat.cofinite_eq_atTop]
       exact tendsto_pow_atTop_nhds_zero_of_lt_one hpinv hp1
-    have h : Filter.Tendsto (fun j => Real.sqrt (‖(p : ℚ_[p]) ^ j
+    have h : Filter.Tendsto (fun j => √(‖(p : ℚ_[p]) ^ j
       / ((Nat.factorial j : ℕ) : ℚ_[p])‖ ^ 2))
-      Filter.cofinite (nhds (Real.sqrt 0)) :=
+      Filter.cofinite (nhds (√0)) :=
       (Real.continuous_sqrt.tendsto 0).comp hsq0
     rw [Real.sqrt_zero] at h
     exact Filter.Tendsto.congr (fun j => Real.sqrt_sq (norm_nonneg _)) h
@@ -553,7 +553,7 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
     exact squeeze_zero_norm (fun j => hbound j m) hu0
   have hsq : ∀ m : ℕ, ‖∑' j, e j m‖ ^ 2 ≤ ((p : ℝ))⁻¹ ^ m := by
     intro m
-    have hle : ∀ j : ℕ, ‖e j m‖ ≤ Real.sqrt (((p : ℝ))⁻¹ ^ m) := by
+    have hle : ∀ j : ℕ, ‖e j m‖ ≤ √(((p : ℝ))⁻¹ ^ m) := by
       intro j
       rw [Real.le_sqrt (norm_nonneg _) (pow_nonneg hpinv m)]
       by_cases hjm : j < m
@@ -565,9 +565,9 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
             pow_le_pow_left₀ (norm_nonneg _) (hbound j m) 2
           _ ≤ ((p : ℝ))⁻¹ ^ j := sml_pow_div_factorial_norm p hp j
           _ ≤ ((p : ℝ))⁻¹ ^ m := pow_le_pow_of_le_one hpinv hp1le hmj
-    have hS : ‖∑' j, e j m‖ ≤ Real.sqrt (((p : ℝ))⁻¹ ^ m) :=
+    have hS : ‖∑' j, e j m‖ ≤ √(((p : ℝ))⁻¹ ^ m) :=
       IsUltrametricDist.norm_tsum_le_of_forall_le hle
-    calc ‖∑' j, e j m‖ ^ 2 ≤ (Real.sqrt (((p : ℝ))⁻¹ ^ m)) ^ 2 :=
+    calc ‖∑' j, e j m‖ ^ 2 ≤ (√(((p : ℝ))⁻¹ ^ m)) ^ 2 :=
       pow_le_pow_left₀ (norm_nonneg _) hS 2
       _ = ((p : ℝ))⁻¹ ^ m := Real.sq_sqrt (pow_nonneg hpinv m)
   refine ⟨fun m => ∑' j, e j m, ?_, ?_⟩
@@ -577,8 +577,8 @@ private lemma sml_series (p : ℕ) [Fact p.Prime] (hp : 3 ≤ p)
       (fun m => hsq m)
     rw [Nat.cofinite_eq_atTop]
     exact tendsto_pow_atTop_nhds_zero_of_lt_one hpinv hp1
-    have h : Filter.Tendsto (fun m => Real.sqrt (‖∑' j, e j m‖ ^ 2))
-      Filter.cofinite (nhds (Real.sqrt 0)) :=
+    have h : Filter.Tendsto (fun m => √(‖∑' j, e j m‖ ^ 2))
+      Filter.cofinite (nhds (√0)) :=
       (Real.continuous_sqrt.tendsto 0).comp hsq0
     rw [Real.sqrt_zero] at h
     have hnorm : Filter.Tendsto (fun m => ‖∑' j, e j m‖)

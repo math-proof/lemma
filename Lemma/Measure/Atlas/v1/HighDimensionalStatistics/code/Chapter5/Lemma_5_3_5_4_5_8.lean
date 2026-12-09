@@ -326,11 +326,11 @@ lemma two_sub_two_sqrt_one_sub_ge
 -- given
   (hx1 : x ≤ 1) :
 -- imply
-  2 - 2 * Real.sqrt (1 - x) ≥ x := by
+  2 - 2 * √(1 - x) ≥ x := by
 -- proof
   have h2 : 0 ≤ 1 - x := by linarith
   rw [ge_iff_le, ← sub_nonneg]
-  set s := Real.sqrt (1 - x)
+  set s := √(1 - x)
   have hs_sq : s * s = 1 - x := Real.mul_self_sqrt h2
   have h4 : 2 - 2 * s - x = (1 - s) * (1 - s) := by nlinarith
   rw [h4]
@@ -353,15 +353,15 @@ lemma pinsker_inequality
   (hac : P.AbsolutelyContinuous Q)
   (hKL : klDiv P Q ≠ ⊤) :
 -- imply
-  tvDist P Q ≤ Real.sqrt (klDiv_real P Q) := by
+  tvDist P Q ≤ √(klDiv_real P Q) := by
 -- proof
-  have h12 : InfoTheory.klDiv_real P Q ≥ 2 - 2 * Real.sqrt (1 - InfoTheory.tvDist P Q ^ 2) :=
+  have h12 : InfoTheory.klDiv_real P Q ≥ 2 - 2 * √(1 - InfoTheory.tvDist P Q ^ 2) :=
     InfoTheory.kl_ge_two_sub_two_sqrt_one_sub_tv_sq P Q hac hKL
   rw [← tvDist_eq_infoTheory, ← klDiv_real_eq_infoTheory] at h12
   have htv_nn := tvDist_nonneg P Q
   have htv_le := tvDist_le_one P Q
   have htv_sq_le : tvDist P Q ^ 2 ≤ 1 := by nlinarith
-  have h3 : 2 - 2 * Real.sqrt (1 - tvDist P Q ^ 2) ≥ tvDist P Q ^ 2 :=
+  have h3 : 2 - 2 * √(1 - tvDist P Q ^ 2) ≥ tvDist P Q ^ 2 :=
     two_sub_two_sqrt_one_sub_ge (tvDist P Q ^ 2) htv_sq_le
   have hkl_ge_tv_sq : klDiv_real P Q ≥ tvDist P Q ^ 2 := by linarith
   rw [← Real.sqrt_sq htv_nn]

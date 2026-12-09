@@ -426,7 +426,7 @@ private lemma continuous_steinEg : Continuous steinEg := by
   have hexp : Continuous (fun x : ℝ => Real.exp (x ^ 2 / 2)) :=
     Real.continuous_exp.comp h2
   have hmul : Continuous
-    (fun x : ℝ => Real.sqrt (2 * Real.pi) * Real.exp (x ^ 2 / 2)) :=
+    (fun x : ℝ => √(2 * Real.pi) * Real.exp (x ^ 2 / 2)) :=
     continuous_const.mul hexp
   unfold steinEg
   exact hmul
@@ -459,8 +459,8 @@ private lemma hasDerivAt_steinEg (w : ℝ) : HasDerivAt steinEg (w * steinEg w) 
     have e12 : (2 : ℕ) - 1 = 1 := rfl
     simp only [e12, Nat.cast_ofNat, pow_one]
     ring
-  have h2 := h1.exp.const_mul (Real.sqrt (2 * Real.pi))
-  have hfun : (fun y : ℝ => Real.sqrt (2 * Real.pi) * Real.exp (y ^ 2 / 2)) = steinEg :=
+  have h2 := h1.exp.const_mul (√(2 * Real.pi))
+  have hfun : (fun y : ℝ => √(2 * Real.pi) * Real.exp (y ^ 2 / 2)) = steinEg :=
     rfl
   rw [hfun] at h2
   refine h2.congr_deriv ?_
@@ -870,16 +870,16 @@ private lemma mid_mul_steinEg_le_two (w : ℝ) :
       have hw2sq : w ^ 2 ≤ 1 := by
         nlinarith [mul_nonneg (show (0 : ℝ) ≤ 1 - w by linarith)
           (show (0 : ℝ) ≤ 1 + w by linarith)]
-      have hEg : steinEg w ≤ Real.sqrt (2 * Real.pi) * Real.exp (1 / 2 : ℝ) := by
+      have hEg : steinEg w ≤ √(2 * Real.pi) * Real.exp (1 / 2 : ℝ) := by
         unfold steinEg
         apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
         apply Real.exp_le_exp.mpr
         linarith [hw2sq]
-      have hsqrt8 : Real.sqrt (2 * Real.pi) ≤ 3 := by
+      have hsqrt8 : √(2 * Real.pi) ≤ 3 := by
         have hle : 2 * Real.pi ≤ 9 := by
           have hpi4 : Real.pi ≤ 4 := le_of_lt Real.pi_lt_four
           linarith [Real.pi_pos]
-        calc Real.sqrt (2 * Real.pi) ≤ Real.sqrt 9 := Real.sqrt_le_sqrt hle
+        calc √(2 * Real.pi) ≤ √9 := Real.sqrt_le_sqrt hle
           _ = 3 := by
             rw [show (9 : ℝ) = 3 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]
       have hexp2 : Real.exp (1 / 2 : ℝ) ≤ 2 := by
@@ -1604,7 +1604,7 @@ namespace MathlibExt.Probability.BerryEsseenWanted
 @[path]
 private lemma integral_abs_le_sqrt_integral_sq {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   [IsProbabilityMeasure P] {Y : Ω → ℝ} (hY : MemLp Y 2 P) :
-  P[fun ω => |Y ω|] ≤ Real.sqrt (P[fun ω => Y ω ^ 2]) := by
+  P[fun ω => |Y ω|] ≤ √(P[fun ω => Y ω ^ 2]) := by
   have hnn : 0 ≤ P[fun ω => |Y ω|] := integral_nonneg (fun ω => abs_nonneg _)
   have hnn2 : 0 ≤ P[fun ω => Y ω ^ 2] :=
     integral_nonneg (fun ω => sq_nonneg _)
@@ -1634,7 +1634,7 @@ private lemma sq_integral_abs_le_integral_sq {Ω : Type*}
   have hnn2 : 0 ≤ P[fun ω => Y ω ^ 2] :=
     integral_nonneg (fun ω => sq_nonneg _)
   calc (P[fun ω => |Y ω|]) ^ 2
-    ≤ (Real.sqrt (P[fun ω => Y ω ^ 2])) ^ 2 :=
+    ≤ (√(P[fun ω => Y ω ^ 2])) ^ 2 :=
       pow_le_pow_left₀ hnn h 2
     _ = P[fun ω => Y ω ^ 2] := Real.sq_sqrt hnn2
 
@@ -1653,13 +1653,13 @@ private lemma sq_integral_sq_le_mul {Ω : Type*}
   (P[fun ω => ξ ω ^ 2]) ^ 2
     ≤ P[fun ω => |ξ ω| ^ 3] * P[fun ω => |ξ ω|] := by
   have hξm : AEStronglyMeasurable ξ P := hξ.aestronglyMeasurable
-  have hcontf : Continuous (fun x : ℝ => |x| * Real.sqrt |x|) :=
+  have hcontf : Continuous (fun x : ℝ => |x| * √(|x|)) :=
     continuous_abs.mul (Real.continuous_sqrt.comp continuous_abs)
-  have hcontg : Continuous (fun x : ℝ => Real.sqrt |x|) :=
+  have hcontg : Continuous (fun x : ℝ => √(|x|)) :=
     Real.continuous_sqrt.comp continuous_abs
-  have hfm : AEStronglyMeasurable (fun ω => |ξ ω| * Real.sqrt |ξ ω|) P :=
+  have hfm : AEStronglyMeasurable (fun ω => |ξ ω| * √(|ξ ω|)) P :=
     hcontf.comp_aestronglyMeasurable hξm
-  have hgm : AEStronglyMeasurable (fun ω => Real.sqrt |ξ ω|) P :=
+  have hgm : AEStronglyMeasurable (fun ω => √(|ξ ω|)) P :=
     hcontg.comp_aestronglyMeasurable hξm
   have h3 : Integrable (fun ω => |ξ ω| ^ 3) P := by
     have h := hξ.integrable_norm_rpow (by norm_num) (by norm_num)
@@ -1669,61 +1669,61 @@ private lemma sq_integral_sq_le_mul {Ω : Type*}
     have h := hξ1.norm
     rw [memLp_one_iff_integrable] at h
     simpa [Real.norm_eq_abs] using h
-  have hf2 : Integrable (fun ω => (|ξ ω| * Real.sqrt |ξ ω|) ^ 2) P := by
-    have heq : (fun ω => (|ξ ω| * Real.sqrt |ξ ω|) ^ 2)
+  have hf2 : Integrable (fun ω => (|ξ ω| * √(|ξ ω|)) ^ 2) P := by
+    have heq : (fun ω => (|ξ ω| * √(|ξ ω|)) ^ 2)
       = (fun ω => |ξ ω| ^ 3) := by
       funext ω
       rw [mul_pow, Real.sq_sqrt (abs_nonneg _)]
       ring
     rwa [heq]
-  have hMf : MemLp (fun ω => |ξ ω| * Real.sqrt |ξ ω|) 2 P :=
+  have hMf : MemLp (fun ω => |ξ ω| * √(|ξ ω|)) 2 P :=
     (memLp_two_iff_integrable_sq hfm).mpr hf2
-  have hg2 : Integrable (fun ω => (Real.sqrt |ξ ω|) ^ 2) P := by
-    have heq : (fun ω => (Real.sqrt |ξ ω|) ^ 2)
+  have hg2 : Integrable (fun ω => (√(|ξ ω|)) ^ 2) P := by
+    have heq : (fun ω => (√(|ξ ω|)) ^ 2)
       = (fun ω => |ξ ω|) := by
       funext ω
       exact Real.sq_sqrt (abs_nonneg _)
     rwa [heq]
-  have hMg : MemLp (fun ω => Real.sqrt |ξ ω|) 2 P :=
+  have hMg : MemLp (fun ω => √(|ξ ω|)) 2 P :=
     (memLp_two_iff_integrable_sq hgm).mpr hg2
-  have hMf' : MemLp (fun ω => |ξ ω| * Real.sqrt |ξ ω|)
+  have hMf' : MemLp (fun ω => |ξ ω| * √(|ξ ω|))
     (ENNReal.ofReal 2) P := by
     simpa using hMf
-  have hMg' : MemLp (fun ω => Real.sqrt |ξ ω|)
+  have hMg' : MemLp (fun ω => √(|ξ ω|))
     (ENNReal.ofReal 2) P := by
     simpa using hMg
   have hH := integral_mul_le_Lp_mul_Lq_of_nonneg (μ := P)
     Real.HolderConjugate.two_two
-    (f := fun ω => |ξ ω| * Real.sqrt |ξ ω|)
-    (g := fun ω => Real.sqrt |ξ ω|)
+    (f := fun ω => |ξ ω| * √(|ξ ω|))
+    (g := fun ω => √(|ξ ω|))
     (Filter.Eventually.of_forall
       (fun ω => mul_nonneg (abs_nonneg _) (Real.sqrt_nonneg _)))
     (Filter.Eventually.of_forall
       (fun ω => Real.sqrt_nonneg _)) hMf' hMg'
-  have hLHS : (∫ a, (fun ω => |ξ ω| * Real.sqrt |ξ ω|) a
-    * (fun ω => Real.sqrt |ξ ω|) a ∂P)
+  have hLHS : (∫ a, (fun ω => |ξ ω| * √(|ξ ω|)) a
+    * (fun ω => √(|ξ ω|)) a ∂P)
     = P[fun ω => ξ ω ^ 2] := by
     apply integral_congr_ae
     filter_upwards with ω
-    show (|ξ ω| * Real.sqrt |ξ ω|) * Real.sqrt |ξ ω| = ξ ω ^ 2
-    have hsq : Real.sqrt |ξ ω| * Real.sqrt |ξ ω| = |ξ ω| :=
+    show (|ξ ω| * √(|ξ ω|)) * √(|ξ ω|) = ξ ω ^ 2
+    have hsq : √(|ξ ω|) * √(|ξ ω|) = |ξ ω| :=
       Real.mul_self_sqrt (abs_nonneg _)
-    calc (|ξ ω| * Real.sqrt |ξ ω|) * Real.sqrt |ξ ω|
-      = |ξ ω| * (Real.sqrt |ξ ω| * Real.sqrt |ξ ω|) := by ring
+    calc (|ξ ω| * √(|ξ ω|)) * √(|ξ ω|)
+      = |ξ ω| * (√(|ξ ω|) * √(|ξ ω|)) := by ring
       _ = |ξ ω| * |ξ ω| := by rw [hsq]
       _ = ξ ω ^ 2 := by rw [← pow_two, sq_abs]
-  have hR1 : (∫ a, ((fun ω => |ξ ω| * Real.sqrt |ξ ω|) a) ^ (2 : ℝ) ∂P)
+  have hR1 : (∫ a, ((fun ω => |ξ ω| * √(|ξ ω|)) a) ^ (2 : ℝ) ∂P)
     = P[fun ω => |ξ ω| ^ 3] := by
     apply integral_congr_ae
     filter_upwards with ω
-    show (|ξ ω| * Real.sqrt |ξ ω|) ^ (2 : ℝ) = |ξ ω| ^ 3
+    show (|ξ ω| * √(|ξ ω|)) ^ (2 : ℝ) = |ξ ω| ^ 3
     rw [Real.rpow_two, mul_pow, Real.sq_sqrt (abs_nonneg _)]
     ring
-  have hR2 : (∫ a, ((fun ω => Real.sqrt |ξ ω|) a) ^ (2 : ℝ) ∂P)
+  have hR2 : (∫ a, ((fun ω => √(|ξ ω|)) a) ^ (2 : ℝ) ∂P)
     = P[fun ω => |ξ ω|] := by
     apply integral_congr_ae
     filter_upwards with ω
-    show (Real.sqrt |ξ ω|) ^ (2 : ℝ) = |ξ ω|
+    show (√(|ξ ω|)) ^ (2 : ℝ) = |ξ ω|
     rw [Real.rpow_two, Real.sq_sqrt (abs_nonneg _)]
   rw [hLHS, hR1, hR2] at hH
   have hS2 : 0 ≤ P[fun ω => ξ ω ^ 2] :=
@@ -2548,7 +2548,7 @@ private lemma integral_abs_sum_sub_le_sqrt {Ω : Type*}
   {ι : Type*} {Y : ι → Ω → ℝ} (hindep : iIndepFun Y P)
   {t : Finset ι} (hmem : ∀ j ∈ t, MemLp (Y j) 2 P) :
   P[fun ω => |(∑ j ∈ t, Y j ω) - P[fun ω => ∑ j ∈ t, Y j ω]|]
-    ≤ Real.sqrt (∑ j ∈ t, P[fun ω => (Y j ω) ^ 2]) := by
+    ≤ √(∑ j ∈ t, P[fun ω => (Y j ω) ^ 2]) := by
   have hpair : Set.Pairwise (↑t : Set ι)
     fun i j => (Y i) ⟂ᵢ[P] (Y j) := by
     intro i _ j _ hij
@@ -2731,8 +2731,8 @@ private lemma integral_abs_concH_sub_le {Ω : Type*}
         _ ≤ γ * γ :=
           mul_le_mul_of_nonneg_left hγ3 hγ.le
         _ = γ ^ 2 := by ring
-    calc Real.sqrt (∑ j ∈ t, P[fun ω => ((concH γ ∘ ξ j) ω) ^ 2])
-      ≤ Real.sqrt (γ ^ 2) := Real.sqrt_le_sqrt hsum
+    calc √(∑ j ∈ t, P[fun ω => ((concH γ ∘ ξ j) ω) ^ 2])
+      ≤ √(γ ^ 2) := Real.sqrt_le_sqrt hsum
       _ = γ := Real.sqrt_sq hγ.le
   exact le_trans hdev hRHS
 

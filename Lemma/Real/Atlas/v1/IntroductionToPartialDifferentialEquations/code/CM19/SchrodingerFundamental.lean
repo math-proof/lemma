@@ -773,7 +773,7 @@ lemma norm_inverseFT_regularizedGaussian_uniform_bound
           apply mul_le_mul_of_nonneg_left _ hB.le
           rw [norm_def]
           rw [show normSq (↑δ + I : ℂ) = δ ^ 2 + 1 from by simp [normSq, sq]]
-          calc (1 : ℝ) = Real.sqrt 1 := Real.sqrt_one.symm
+          calc (1 : ℝ) = √1 := Real.sqrt_one.symm
             _ ≤ _ := Real.sqrt_le_sqrt (le_add_of_nonneg_left (sq_nonneg δ))
     · linarith [show (0 : ℝ) ≤ (n : ℝ) from by positivity]
   calc _ ≤ (2 * Real.pi * t) ^ (-(n : ℝ) / 2) * 1 :=

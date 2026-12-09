@@ -157,8 +157,7 @@ lemma circumcenter_exists
     have hnn : 0 ≤ (1/2) * (r + 1/((i : ℝ)+1))^2 + (1/2) * (r + 1/((j : ℝ)+1))^2 -
       (1/4) * dist (xseq i) (xseq j) ^ 2 := by
       nlinarith [bound y₀ hy₀, sq_nonneg (dist y₀ mid)]
-    have hrad_mid : radiusFrom mid Y ≤ Real.sqrt ((1/2) * (r + 1/((i : ℝ)+1))^2 +
-      (1/2) * (r + 1/((j : ℝ)+1))^2 - (1/4) * dist (xseq i) (xseq j) ^ 2) := by
+    have hrad_mid : radiusFrom mid Y ≤ √((1 / 2) * (r + 1 / ((i : ℝ) + 1)) ^ 2 + (1 / 2) * (r + 1 / ((j : ℝ) + 1)) ^ 2 - (1 / 4) * dist (xseq i) (xseq j) ^ 2) := by
       unfold radiusFrom; apply ciSup_le; intro ⟨y, hy⟩
       rw [Real.le_sqrt dist_nonneg hnn, dist_comm]; exact bound y hy
     have hcr_mid : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom mid Y
@@ -171,7 +170,7 @@ lemma circumcenter_exists
     have hε2 : (0 : ℝ) < ε ^ 2 := by positivity
     obtain ⟨N, hN⟩ := exists_nat_gt ((8 * r + 4) / ε ^ 2)
     refine ⟨N, fun m hm n hn => ?_⟩
-    rw [show ε = Real.sqrt (ε ^ 2) by rw [Real.sqrt_sq (le_of_lt hε)]]
+    rw [show ε = √(ε ^ 2) by rw [Real.sqrt_sq (le_of_lt hε)]]
     rw [← Real.sqrt_sq dist_nonneg]
     apply Real.sqrt_lt_sqrt (sq_nonneg _)
     have hm_le : 1 / ((m : ℝ) + 1) ≤ 1 / ((N : ℝ) + 1) := by
@@ -252,11 +251,11 @@ lemma circumcenter_unique
     nlinarith [hmid y]
   have hnn : 0 ≤ r ^ 2 - (1/4) * dist c₁ c₂ ^ 2 := by
     nlinarith [hbd_mid y₀ hy₀, sq_nonneg (dist y₀ mid)]
-  have hrf_mid : radiusFrom mid Y ≤ Real.sqrt (r ^ 2 - (1/4) * dist c₁ c₂ ^ 2) := by
+  have hrf_mid : radiusFrom mid Y ≤ √(r ^ 2 - (1 / 4) * dist c₁ c₂ ^ 2) := by
     unfold radiusFrom; apply ciSup_le; intro ⟨y, hy⟩
     rw [Real.le_sqrt dist_nonneg hnn, dist_comm]; exact hbd_mid y hy
   have hr_le : r ≤ radiusFrom mid Y := circumradius_le_radiusFrom mid Y
-  have : r ≤ Real.sqrt (r ^ 2 - (1/4) * dist c₁ c₂ ^ 2) := le_trans hr_le hrf_mid
+  have : r ≤ √(r ^ 2 - (1 / 4) * dist c₁ c₂ ^ 2) := le_trans hr_le hrf_mid
   rw [Real.le_sqrt hr_nn hnn] at this
   nlinarith [sq_nonneg (dist c₁ c₂)]
 

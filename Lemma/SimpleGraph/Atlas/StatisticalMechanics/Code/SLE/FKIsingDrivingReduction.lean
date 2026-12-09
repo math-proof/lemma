@@ -42,7 +42,7 @@ private lemma kappaFKIsing_pos_eq :
 @[path]
 private lemma sq_sqrt_kappaFKIsing_eq :
 -- imply
-  Real.sqrt kappaFKIsing ^ 2 = kappaFKIsing := by
+  √kappaFKIsing ^ 2 = kappaFKIsing := by
 -- proof
   apply StatMech.SLE.sq_sqrt_kappaFKIsing
 
@@ -52,7 +52,7 @@ private lemma sq_sqrt_kappaFKIsing_eq :
 @[path]
 private lemma sqrt_kappaFKIsing_ne_zero_eq :
 -- imply
-  Real.sqrt kappaFKIsing ≠ 0 := by
+  √kappaFKIsing ≠ 0 := by
 -- proof
   apply StatMech.SLE.sqrt_kappaFKIsing_ne_zero
 
@@ -65,7 +65,7 @@ private lemma fkIsingDriving_div_sqrt_eq
   {omega : Omega}
   {t : Real} :
 -- imply
-  sleDriving kappaFKIsing B omega t / Real.sqrt kappaFKIsing = B t omega := by
+  sleDriving kappaFKIsing B omega t / √kappaFKIsing = B t omega := by
 -- proof
   apply StatMech.SLE.fkIsingDriving_div_sqrt B omega t
 
@@ -125,7 +125,7 @@ private lemma driving_processLaw_eq_canonicalScaled_eq
 -- given
   (hSLE : IsChordalSLE kappa B P D g) :
 -- imply
-  P.map (fun omega => sleDriving kappa B omega) = brownianProductLaw.map (fun b : Real -> Real => fun t => Real.sqrt kappa * b t) := by
+  P.map (fun omega => sleDriving kappa B omega) = brownianProductLaw.map (fun b : Real -> Real => fun t => √kappa * b t) := by
 -- proof
   apply StatMech.SLE.IsChordalSLE.driving_processLaw_eq_canonicalScaled hSLE
 
@@ -142,7 +142,7 @@ private lemma tendsto_fkIsing_sleDriving_processLaw_of_isChordalSLE_eq
   (g : Nat -> Omega -> Real -> Complex -> Complex)
   (hSLE : forall n, IsChordalSLE kappaFKIsing (B n) (P n) (D n) (g n)) :
 -- imply
-  Tendsto (fun n => (P n).map (fun omega => sleDriving kappaFKIsing (B n) omega)) atTop (pure (brownianProductLaw.map (fun b : Real -> Real => fun t => Real.sqrt kappaFKIsing * b t))) := by
+  Tendsto (fun n => (P n).map (fun omega => sleDriving kappaFKIsing (B n) omega)) atTop (pure (brownianProductLaw.map (fun b : Real -> Real => fun t => √kappaFKIsing * b t))) := by
 -- proof
   apply StatMech.SLE.tendsto_fkIsing_sleDriving_processLaw_of_isChordalSLE B P D g hSLE
 

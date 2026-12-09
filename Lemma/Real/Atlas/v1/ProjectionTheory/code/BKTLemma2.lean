@@ -26,9 +26,9 @@ lemma norm_mulConv_le
     ≤ ∑ b : G, ‖f b * g (a * b⁻¹)‖ := norm_sum_le _ _
     _ = ∑ b : G, ‖f b‖ * ‖g (a * b⁻¹)‖ := by
       congr 1; ext b; exact norm_mul _ _
-    _ ≤ Real.sqrt (∑ b : G, ‖f b‖ ^ 2) * Real.sqrt (∑ b : G, ‖g (a * b⁻¹)‖ ^ 2) :=
+    _ ≤ √(∑ b : G, ‖f b‖ ^ 2) * √(∑ b : G, ‖g (a * b⁻¹)‖ ^ 2) :=
       Real.sum_mul_le_sqrt_mul_sqrt _ _ _
-    _ = Real.sqrt (∑ b : G, ‖f b‖ ^ 2) * Real.sqrt (∑ b : G, ‖g b‖ ^ 2) := by
+    _ = √(∑ b : G, ‖f b‖ ^ 2) * √(∑ b : G, ‖g b‖ ^ 2) := by
       rw [hreindex]
 
 end MultiplicativeConvolution

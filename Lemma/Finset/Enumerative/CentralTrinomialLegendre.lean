@@ -10,8 +10,8 @@ namespace MetaMathlibExt
 [sqrt3_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CentralTrinomialLegendre.lean)
 -/
 @[path]
-private lemma sqrt3_ne_zero : (Real.sqrt 3 : ℂ) ≠ 0 := by
-  have h3r : Real.sqrt 3 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by positivity))
+private lemma sqrt3_ne_zero : (√3 : ℂ) ≠ 0 := by
+  have h3r : √3 ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr (by positivity))
   exact_mod_cast h3r
 
 end MetaMathlibExt
@@ -23,8 +23,8 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma sqrt_pow_succ (n : ℕ) :
-  Real.sqrt ((3 : ℝ) ^ (n + 1))
-    = Real.sqrt 3 * Real.sqrt ((3 : ℝ) ^ n) := by
+  √((3 : ℝ) ^ (n + 1))
+    = √3 * √((3 : ℝ) ^ n) := by
   rw [pow_succ, Real.sqrt_mul (by positivity : (0 : ℝ) ≤ 3 ^ n)]
   ring
 
@@ -37,14 +37,14 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma sqrt_pow_succ' (n : ℕ) (hn : 1 ≤ n) :
-  Real.sqrt ((3 : ℝ) ^ (n + 1)) = 3 * Real.sqrt ((3 : ℝ) ^ (n - 1)) := by
+  √((3 : ℝ) ^ (n + 1)) = 3 * √((3 : ℝ) ^ (n - 1)) := by
   have hexp : (3 : ℝ) ^ (n + 1) = 9 * (3 : ℝ) ^ (n - 1) := by
     have hn2 : n + 1 = 2 + (n - 1) := by omega
     rw [hn2, pow_add]
     have h9 : (3 : ℝ) ^ (2 : ℕ) = 9 := by norm_num
     rw [h9]
   rw [hexp, Real.sqrt_mul (by norm_num : (0 : ℝ) ≤ 9)]
-  have h9 : Real.sqrt 9 = 3 := by
+  have h9 : √9 = 3 := by
     have h93 : (9 : ℝ) = 3 ^ 2 := by norm_num
     rw [h93, Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 3)]
   rw [h9]
@@ -84,7 +84,7 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma one_sub_two_legPt :
-  1 - 2 * legPt = -(Complex.I / (Real.sqrt 3 : ℂ)) := by
+  1 - 2 * legPt = -(Complex.I / (√3 : ℂ)) := by
   have h3 := sqrt3_ne_zero
   simp only [legPt]
   field_simp
@@ -99,13 +99,13 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma leg_scalar :
-  Complex.I * (Real.sqrt 3 : ℂ) * (-(Complex.I / (Real.sqrt 3 : ℂ))) = 1 := by
+  Complex.I * (√3 : ℂ) * (-(Complex.I / (√3 : ℂ))) = 1 := by
   have hI := Complex.I_mul_I
-  have hinv : (Real.sqrt 3 : ℂ) * (Real.sqrt 3 : ℂ)⁻¹ = 1 :=
+  have hinv : (√3 : ℂ) * (√3 : ℂ)⁻¹ = 1 :=
     mul_inv_cancel₀ sqrt3_ne_zero
   rw [div_eq_mul_inv]
-  calc Complex.I * (Real.sqrt 3 : ℂ) * (-(Complex.I * (Real.sqrt 3 : ℂ)⁻¹))
-    = (Complex.I * Complex.I) * ((Real.sqrt 3 : ℂ) * (Real.sqrt 3 : ℂ)⁻¹)
+  calc Complex.I * (√3 : ℂ) * (-(Complex.I * (√3 : ℂ)⁻¹))
+    = (Complex.I * Complex.I) * ((√3 : ℂ) * (√3 : ℂ)⁻¹)
       * (-1) := by ring
     _ = (-1) * 1 * (-1) := by rw [hI, hinv]
     _ = 1 := by ring
@@ -429,7 +429,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma bl_bonnet_eval (n : ℕ) :
   ((n + 1 : ℕ) : ℂ) * legVal (n + 1)
-    = ((2 * n + 1 : ℕ) : ℂ) * (-(Complex.I / (Real.sqrt 3 : ℂ))) * legVal n
+    = ((2 * n + 1 : ℕ) : ℂ) * (-(Complex.I / (√3 : ℂ))) * legVal n
       - (n : ℂ) * legVal (n - 1) := by
   have h := congrArg (Polynomial.aeval legPt) (bl_bonnet n)
   simp only [map_sub, map_mul, map_natCast, map_one, map_ofNat,
@@ -463,11 +463,11 @@ private lemma legSeq_one : legSeq 1 = 1 := by
   have hleg1 : Polynomial.shiftedLegendre 1 = 1 - 2 * Polynomial.X := by
     simp [Polynomial.shiftedLegendre, Finset.sum_range_succ]
     ring
-  have g1 : legVal 1 = -(Complex.I / (Real.sqrt 3 : ℂ)) := by
+  have g1 : legVal 1 = -(Complex.I / (√3 : ℂ)) := by
     simp only [legVal, hleg1, map_sub, map_one, map_mul, map_ofNat,
       Polynomial.aeval_X]
     exact one_sub_two_legPt
-  have s1 : (Real.sqrt ((3 : ℝ) ^ 1) : ℂ) = (Real.sqrt 3 : ℂ) := by rw [pow_one]
+  have s1 : (√((3 : ℝ) ^ 1) : ℂ) = (√3 : ℂ) := by rw [pow_one]
   have hI1 : Complex.I ^ 1 = Complex.I := pow_one Complex.I
   simp only [legSeq, hI1, s1, g1]
   exact leg_scalar
@@ -538,25 +538,25 @@ private lemma f_rec (n : ℕ) :
   · have hn1 : 1 ≤ n := by omega
     have hB := bl_bonnet_eval n
     have hI1 := powI_succ n
-    have hs1 : (Real.sqrt ((3 : ℝ) ^ (n + 1)) : ℂ)
-      = (Real.sqrt 3 : ℂ) * (Real.sqrt ((3 : ℝ) ^ n) : ℂ) := by
+    have hs1 : (√((3 : ℝ) ^ (n + 1)) : ℂ)
+      = (√3 : ℂ) * (√((3 : ℝ) ^ n) : ℂ) := by
       exact_mod_cast sqrt_pow_succ n
     have ht := leg_scalar
     have hI2 := powI_succ' n hn1
-    have hs2 : (Real.sqrt ((3 : ℝ) ^ (n + 1)) : ℂ)
-      = 3 * (Real.sqrt ((3 : ℝ) ^ (n - 1)) : ℂ) := by
+    have hs2 : (√((3 : ℝ) ^ (n + 1)) : ℂ)
+      = 3 * (√((3 : ℝ) ^ (n - 1)) : ℂ) := by
       exact_mod_cast sqrt_pow_succ' n hn1
     simp only [legSeq]
     linear_combination
-      (Complex.I ^ (n + 1) * (Real.sqrt ((3 : ℝ) ^ (n + 1)) : ℂ)) * hB
-      + (((2 * n + 1 : ℕ) : ℂ) * legVal n * (-(Complex.I / (Real.sqrt 3 : ℂ)))
-        * (Real.sqrt ((3 : ℝ) ^ (n + 1)) : ℂ)) * hI1
-      + (((2 * n + 1 : ℕ) : ℂ) * legVal n * (-(Complex.I / (Real.sqrt 3 : ℂ)))
+      (Complex.I ^ (n + 1) * (√((3 : ℝ) ^ (n + 1)) : ℂ)) * hB
+      + (((2 * n + 1 : ℕ) : ℂ) * legVal n * (-(Complex.I / (√3 : ℂ)))
+        * (√((3 : ℝ) ^ (n + 1)) : ℂ)) * hI1
+      + (((2 * n + 1 : ℕ) : ℂ) * legVal n * (-(Complex.I / (√3 : ℂ)))
         * Complex.I * Complex.I ^ n) * hs1
       + (((2 * n + 1 : ℕ) : ℂ) * legVal n * Complex.I ^ n
-        * (Real.sqrt ((3 : ℝ) ^ n) : ℂ)) * ht
+        * (√((3 : ℝ) ^ n) : ℂ)) * ht
       + (-(n : ℂ) * legVal (n - 1) * 3
-        * (Real.sqrt ((3 : ℝ) ^ (n - 1)) : ℂ)) * hI2
+        * (√((3 : ℝ) ^ (n - 1)) : ℂ)) * hI2
       + (-(n : ℂ) * legVal (n - 1) * Complex.I ^ (n + 1)) * hs2
 
 end MetaMathlibExt
@@ -615,8 +615,8 @@ lemma centralTrinomialCoeff_eq_legendre_specialValue
   {n : ℕ} :
 -- imply
   (trinomialCoefficient n n : ℂ) =
-    Complex.I ^ n * (Real.sqrt ((3 : ℝ) ^ n) : ℂ) *
-    Polynomial.aeval ((1 + Complex.I / (Real.sqrt 3 : ℂ)) / 2)
+    Complex.I ^ n * (√((3 : ℝ) ^ n) : ℂ) *
+    Polynomial.aeval ((1 + Complex.I / (√3 : ℂ)) / 2)
     (Polynomial.shiftedLegendre n) := by
 -- proof
   change triSeq n = legSeq n

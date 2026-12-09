@@ -494,8 +494,8 @@ lemma poly_degree_bounds_diameter
     have h_bound := (abs_lt.mp h_tail).1
     linarith
   have h_cs : ∑ j ∈ Finset.univ.erase j₀, |U a (e j)| * |U b (e j)| ≤
-    Real.sqrt (∑ j ∈ Finset.univ.erase j₀, U a (e j) ^ 2) *
-    Real.sqrt (∑ j ∈ Finset.univ.erase j₀, U b (e j) ^ 2) := by
+    √(∑ j ∈ Finset.univ.erase j₀, U a (e j) ^ 2) *
+    √(∑ j ∈ Finset.univ.erase j₀, U b (e j) ^ 2) := by
     have := Real.sum_mul_le_sqrt_mul_sqrt (Finset.univ.erase j₀)
       (fun j => |U a (e j)|) (fun j => |U b (e j)|)
     simp_rw [sq_abs] at this
@@ -510,18 +510,18 @@ lemma poly_degree_bounds_diameter
       exact h
     have := Finset.add_sum_erase Finset.univ (fun j' => U c (e j') ^ 2) (Finset.mem_univ j₀)
     linarith [h_entry_sq c]
-  have h_sqrt_lt : Real.sqrt (1 - 1 / (n : ℝ)) < 1 := by
+  have h_sqrt_lt : √(1 - 1 / (n : ℝ)) < 1 := by
     have h_nn : (0 : ℝ) ≤ 1 - 1 / n := by
       have h1n : (1 : ℝ) ≤ (n : ℝ) := Nat.one_le_cast.mpr hn
       have : 1 / (n : ℝ) ≤ 1 := div_le_one_of_le₀ h1n (by linarith)
       linarith
     have h_lt : 1 - 1 / (n : ℝ) < 1 := by linarith [show (0 : ℝ) < 1 / n from div_pos one_pos hn_pos]
-    calc Real.sqrt (1 - 1 / (n : ℝ)) < Real.sqrt 1 :=
+    calc √(1 - 1 / (n : ℝ)) < √1 :=
       Real.sqrt_lt_sqrt h_nn h_lt
       _ = 1 := Real.sqrt_one
   have h_abs_le : |∑ j ∈ Finset.univ.erase j₀,
     p.eval (hM_sym.eigenvalues₀ j) * U a (e j) * U b (e j)| ≤
-    (1 / (n : ℝ)) * (Real.sqrt (1 - 1 / (n : ℝ)) * Real.sqrt (1 - 1 / (n : ℝ))) := by
+    (1 / (n : ℝ)) * (√(1 - 1 / (n : ℝ)) * √(1 - 1 / (n : ℝ))) := by
     calc |∑ j ∈ Finset.univ.erase j₀, p.eval (hM_sym.eigenvalues₀ j) * U a (e j) * U b (e j)|
       ≤ ∑ j ∈ Finset.univ.erase j₀, |p.eval (hM_sym.eigenvalues₀ j) * U a (e j) * U b (e j)| :=
         Finset.abs_sum_le_sum_abs _ _
@@ -535,17 +535,17 @@ lemma poly_degree_bounds_diameter
           exact le_of_lt (hp_small j hj_val)
       _ = (1 / (n : ℝ)) * ∑ j ∈ Finset.univ.erase j₀, |U a (e j)| * |U b (e j)| := by
           rw [← Finset.mul_sum]
-      _ ≤ (1 / (n : ℝ)) * (Real.sqrt (∑ j ∈ Finset.univ.erase j₀, U a (e j) ^ 2) *
-        Real.sqrt (∑ j ∈ Finset.univ.erase j₀, U b (e j) ^ 2)) :=
+      _ ≤ (1 / (n : ℝ)) * (√(∑ j ∈ Finset.univ.erase j₀, U a (e j) ^ 2) *
+        √(∑ j ∈ Finset.univ.erase j₀, U b (e j) ^ 2)) :=
         mul_le_mul_of_nonneg_left h_cs (by positivity)
       _ = _ := by rw [h_rest a, h_rest b]
-  have h_sq_lt : Real.sqrt (1 - 1 / (n : ℝ)) * Real.sqrt (1 - 1 / (n : ℝ)) < 1 := by
-    have h_nn : (0 : ℝ) ≤ Real.sqrt (1 - 1 / n) := Real.sqrt_nonneg _
+  have h_sq_lt : √(1 - 1 / (n : ℝ)) * √(1 - 1 / (n : ℝ)) < 1 := by
+    have h_nn : (0 : ℝ) ≤ √(1 - 1 / n) := Real.sqrt_nonneg _
     have := h_nn
     have := h_sqrt_lt
     nlinarith
-  have h_bound : 1 / (n : ℝ) * (Real.sqrt (1 - 1 / (n : ℝ)) * Real.sqrt (1 - 1 / (n : ℝ))) < 1 / (n : ℝ) := by
-    calc 1 / (n : ℝ) * (Real.sqrt (1 - 1 / (n : ℝ)) * Real.sqrt (1 - 1 / (n : ℝ)))
+  have h_bound : 1 / (n : ℝ) * (√(1 - 1 / (n : ℝ)) * √(1 - 1 / (n : ℝ))) < 1 / (n : ℝ) := by
+    calc 1 / (n : ℝ) * (√(1 - 1 / (n : ℝ)) * √(1 - 1 / (n : ℝ)))
       < 1 / (n : ℝ) * 1 := by apply mul_lt_mul_of_pos_left h_sq_lt; positivity
       _ = 1 / (n : ℝ) := mul_one _
   exact lt_of_le_of_lt h_abs_le h_bound

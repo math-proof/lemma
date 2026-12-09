@@ -1,4 +1,3 @@
-import Def.Data.Tensor.BandPart
 import Def.Data.Tensor.Eye
 
 

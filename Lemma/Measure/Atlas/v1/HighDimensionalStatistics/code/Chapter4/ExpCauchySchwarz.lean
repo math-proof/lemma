@@ -18,15 +18,15 @@ lemma exp_cauchy_schwarz_bound
   (hA_int : Integrable (fun ω => Real.exp (s * A ω)) μ)
   (hB_int : Integrable (fun ω => Real.exp (-s * B ω)) μ) :
 -- imply
-  ∫ ω, Real.exp (s / 2 * (A ω - B ω)) ∂μ ≤ Real.sqrt ((∫ ω, Real.exp (s * A ω) ∂μ) * (∫ ω, Real.exp (-s * B ω) ∂μ)) := by
+  ∫ ω, Real.exp (s / 2 * (A ω - B ω)) ∂μ ≤ √((∫ ω, Real.exp (s * A ω) ∂μ) * (∫ ω, Real.exp (-s * B ω) ∂μ)) := by
 -- proof
   have hA_meas : AEStronglyMeasurable (fun ω => exp (s / 2 * A ω)) μ := by
-    have : (fun ω => exp (s / 2 * A ω)) = (fun ω => Real.sqrt (exp (s * A ω))) := by
+    have : (fun ω => exp (s / 2 * A ω)) = (fun ω => √(exp (s * A ω))) := by
       ext ω; rw [Real.sqrt_eq_rpow, ← exp_mul]; ring_nf
     rw [this]
     exact continuous_sqrt.comp_aestronglyMeasurable hA_int.aestronglyMeasurable
   have hB_meas : AEStronglyMeasurable (fun ω => exp (-(s / 2) * B ω)) μ := by
-    have : (fun ω => exp (-(s / 2) * B ω)) = (fun ω => Real.sqrt (exp (-s * B ω))) := by
+    have : (fun ω => exp (-(s / 2) * B ω)) = (fun ω => √(exp (-s * B ω))) := by
       ext ω; rw [Real.sqrt_eq_rpow, ← exp_mul]; ring_nf
     rw [this]
     exact continuous_sqrt.comp_aestronglyMeasurable hB_int.aestronglyMeasurable
@@ -56,10 +56,10 @@ lemma exp_cauchy_schwarz_bound
   calc ∫ ω, exp (s / 2 * A ω) * exp (-(s / 2) * B ω) ∂μ
     ≤ (∫ a, exp (s * A a) ∂μ) ^ ((1 : ℝ) / 2) *
       (∫ a, exp (-s * B a) ∂μ) ^ ((1 : ℝ) / 2) := holder
-    _ = Real.sqrt (∫ a, exp (s * A a) ∂μ) *
-      Real.sqrt (∫ a, exp (-s * B a) ∂μ) := by
+    _ = √(∫ a, exp (s * A a) ∂μ) *
+      √(∫ a, exp (-s * B a) ∂μ) := by
       simp_rw [Real.sqrt_eq_rpow]
-    _ = Real.sqrt ((∫ ω, exp (s * A ω) ∂μ) * (∫ ω, exp (-s * B ω) ∂μ)) := by
+    _ = √((∫ ω, exp (s * A ω) ∂μ) * (∫ ω, exp (-s * B ω) ∂μ)) := by
       rw [← Real.sqrt_mul (integral_nonneg fun ω => le_of_lt (exp_pos _))]
 
 

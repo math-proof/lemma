@@ -54,7 +54,7 @@ private lemma fkRectFixedChargeVerticalFamily_allSector_negLog_div_height_eq_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  -Real.log (fkRectAllSectorNormalization (fkRectFixedChargeVerticalFamily r k m) q) / (fkRectFixedChargeVerticalFamily r k m).height = Real.log (fkRectCriticalReducedZ (fkRectFixedChargeVerticalFamily r k m) q) / (fkRectFixedChargeVerticalFamily r k m).height - Real.log (sixVertexTorusArrowPartitionSum (fkRectFixedChargeVerticalFamily r k m).medialTorus (fkQgt4SixVertexWeight q)) / (fkRectFixedChargeVerticalFamily r k m).height - ((fkRectFixedChargeVerticalFamily r k m).width : Real) * Real.log (Real.sqrt q) := by
+  -Real.log (fkRectAllSectorNormalization (fkRectFixedChargeVerticalFamily r k m) q) / (fkRectFixedChargeVerticalFamily r k m).height = Real.log (fkRectCriticalReducedZ (fkRectFixedChargeVerticalFamily r k m) q) / (fkRectFixedChargeVerticalFamily r k m).height - Real.log (sixVertexTorusArrowPartitionSum (fkRectFixedChargeVerticalFamily r k m).medialTorus (fkQgt4SixVertexWeight q)) / (fkRectFixedChargeVerticalFamily r k m).height - ((fkRectFixedChargeVerticalFamily r k m).width : Real) * Real.log (√q) := by
 -- proof
   apply StatMech.FrontierD.fkRectFixedChargeVerticalFamily_allSector_negLog_div_height_eq r k m hq
 

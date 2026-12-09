@@ -13,7 +13,7 @@ namespace Hajos
 lemma hajosParam_ge
   {n : ℕ} :
 -- imply
-  10 * Real.sqrt (n : ℝ) ≤ (hajosParam n : ℝ) :=
+  10 * √(n : ℝ) ≤ (hajosParam n : ℝ) :=
 -- proof
   Nat.le_ceil _
 
@@ -28,7 +28,7 @@ namespace Hajos
 lemma hajosParam_le
   {n : ℕ} :
 -- imply
-  (hajosParam n : ℝ) ≤ 10 * Real.sqrt (n : ℝ) + 1 :=
+  (hajosParam n : ℝ) ≤ 10 * √(n : ℝ) + 1 :=
 -- proof
   (Nat.ceil_lt_add_one (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).le
 
@@ -47,8 +47,8 @@ lemma hajosParam_sq_ge
 -- proof
   have h := hajosParam_ge n
   have ht_nn : (0 : ℝ) ≤ ((hajosParam n : ℕ) : ℝ) := Nat.cast_nonneg _
-  have h10_nn : (0:ℝ) ≤ 10 * Real.sqrt (n : ℝ) := mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
-  calc (100 : ℝ) * (n : ℝ) = (10 * Real.sqrt (n : ℝ)) ^ 2 := by
+  have h10_nn : (0:ℝ) ≤ 10 * √(n : ℝ) := mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
+  calc (100 : ℝ) * (n : ℝ) = (10 * √(n : ℝ)) ^ 2 := by
     rw [mul_pow, sq_sqrt (Nat.cast_nonneg n)]; ring
     _ ≤ ((hajosParam n : ℕ) : ℝ) ^ 2 := sq_le_sq' (by linarith) h
 
@@ -112,16 +112,16 @@ lemma hajosParam_log_bound
   have ht_le := hajosParam_le n
   have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
   have hlog_nonneg : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg hnR
-  have hsqrt_nonneg : 0 ≤ Real.sqrt (n : ℝ) := Real.sqrt_nonneg _
-  have hsqrt_le_n : Real.sqrt (n : ℝ) ≤ (n : ℝ) := by
+  have hsqrt_nonneg : 0 ≤ √(n : ℝ) := Real.sqrt_nonneg _
+  have hsqrt_le_n : √(n : ℝ) ≤ (n : ℝ) := by
     have := Real.sqrt_le_sqrt (show (n:ℝ) ≤ (n:ℝ)^2 by nlinarith)
     rwa [Real.sqrt_sq (by linarith : (0:ℝ) ≤ n)] at this
   have step1 : (hajosParam n : ℝ) * Real.log (n : ℝ)
-    ≤ (10 * Real.sqrt (n : ℝ) + 1) * ((1/10) * Real.sqrt (n : ℝ)) := by
+    ≤ (10 * √(n : ℝ) + 1) * ((1/10) * √(n : ℝ)) := by
     gcongr
-  have step2 : (10 * Real.sqrt (n : ℝ) + 1) * ((1/10) * Real.sqrt (n : ℝ))
-    = Real.sqrt (n : ℝ) ^ 2 + (1/10) * Real.sqrt (n : ℝ) := by ring
-  have step3 : Real.sqrt (n : ℝ) ^ 2 = (n : ℝ) := sq_sqrt (Nat.cast_nonneg n)
+  have step2 : (10 * √(n : ℝ) + 1) * ((1/10) * √(n : ℝ))
+    = √(n : ℝ) ^ 2 + (1/10) * √(n : ℝ) := by ring
+  have step3 : √(n : ℝ) ^ 2 = (n : ℝ) := sq_sqrt (Nat.cast_nonneg n)
   linarith
 
 end Hajos

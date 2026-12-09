@@ -9,7 +9,7 @@ private lemma main
 -- given
   (h : x ∈ Set.Icc 0 (Real.pi / 4)) :
 -- imply
-  Real.sin x ≤ Real.sqrt (2 * x / Real.pi) := by
+  Real.sin x ≤ √(2 * x / Real.pi) := by
 -- proof
   obtain ⟨hx0, hx1⟩ := h
   have hpi : 0 < Real.pi := Real.pi_pos

@@ -151,7 +151,7 @@ private lemma abbs_field_sqrt_lower_bound_pos_eq
   (hmnn : ∀ h, 0 ≤ m h)
   (heq : ∀ h ∈ Ioi (0 : Real), 1 - m h ≤ K * (m h * deriv m h)) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (K / 4), c * Real.sqrt h ≤ m h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (K / 4), c * √h ≤ m h := by
 -- proof
   apply StatMech.Sharpness.abbs_field_sqrt_lower_bound_pos K hK m hdiff hmono hmnn heq
 
@@ -167,7 +167,7 @@ private lemma abbs_perco_meanfield_sqrt_eq
   (hbeta : 0 < beta)
   (hcrit : tildePc d ≤ bondParam beta) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (beta * (2 * d : Real) / 4), c * Real.sqrt h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) beta h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (beta * (2 * d : Real) / 4), c * √h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) beta h := by
 -- proof
   apply StatMech.Sharpness.abbs_perco_meanfield_sqrt hd beta hbeta hcrit
 
@@ -181,7 +181,7 @@ private lemma abbs_perco_meanfield_sqrt_critical_eq
   (hd : 0 < d)
   (htc1 : (tildePc d : Real) < 1) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (betaTildeC d 1 * (2 * d : Real) / 4), c * Real.sqrt h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) (betaTildeC d 1) h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (betaTildeC d 1 * (2 * d : Real) / 4), c * √h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) (betaTildeC d 1) h := by
 -- proof
   apply StatMech.Sharpness.abbs_perco_meanfield_sqrt_critical hd htc1
 
@@ -194,7 +194,7 @@ private lemma abbs_perco_meanfield_sqrt_unconditional_eq
 -- given
   (hd : 2 ≤ d) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (betaTildeC d 1 * (2 * d : Real) / 4), c * Real.sqrt h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) (betaTildeC d 1) h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : Real) (betaTildeC d 1 * (2 * d : Real) / 4), c * √h ≤ abigMag (hypercubicLattice d) (abblLatticeCoupling d) (0 : Site d) (betaTildeC d 1) h := by
 -- proof
   apply StatMech.Sharpness.abbs_perco_meanfield_sqrt_unconditional hd
 

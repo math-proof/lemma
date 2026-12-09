@@ -2,9 +2,13 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Le_Sub.is.LeAdd.of.Le
 open Nat
-public section
 
 
+/--
+attribute generated:
+- [path](?lemma=Nat.Le_Sub.of.LeAdd)
+- [comm 1](?lemma=Nat.GeSub.of.Ge_Add)
+-/
 @[path, comm 1]
 private lemma main
   {a b c : ℕ}
@@ -14,11 +18,10 @@ private lemma main
   a ≤ c - b := by
 -- proof
   have : b ≤ c := by linarith
-  exact (Nat.Le_Sub.is.LeAdd.of.Le this a).mpr h
+  exact Nat.Le_Sub.of.LeAdd.Le this (a := a) h
 
-
-@[comm 1]
-public theorem Nat.Le_Sub.of.LeAdd.left
+@[path, comm 1]
+private lemma left
   {a b c : ℕ}
 -- given
   (h : a + b ≤ c) :
@@ -26,8 +29,8 @@ public theorem Nat.Le_Sub.of.LeAdd.left
   b ≤ c - a := by
 -- proof
   have : a ≤ c := by linarith
-  exact (Nat.Le_Sub.is.LeAdd.of.Le.left this b).mpr h
+  exact Nat.Le_Sub.of.LeAdd.Le.left this (b := b) h
 
 
 -- created on 2025-08-02
--- updated on 2026-11-29
+-- updated on 2026-12-09

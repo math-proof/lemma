@@ -40,7 +40,7 @@ private lemma main
             rw [ite_eq_right (lt_irrefl j), ite_true] at h
             simpa using h
           have h₀jj : L₀ j j =
-              ↑(Real.sqrt (RCLike.re (A j j) - ∑ k ∈ Finset.Iio j, ‖L₀ j k‖ ^ 2)) := by
+              ↑(√(RCLike.re (A j j) - ∑ k ∈ Finset.Iio j, ‖L₀ j k‖ ^ 2)) := by
             have h := hrec₀ j j
             rw [ite_eq_right (lt_irrefl j), ite_eq_left rfl] at h
             simpa using h

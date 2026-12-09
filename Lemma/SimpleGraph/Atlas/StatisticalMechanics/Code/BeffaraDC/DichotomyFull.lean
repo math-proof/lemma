@@ -72,10 +72,10 @@ private lemma beffaraDC_critical_point_eq
   {q : ℝ}
 -- given
   (hq : 1 ≤ q)
-  (hNoPercBelow : ∀ (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1), r < Real.sqrt q / (1 + Real.sqrt q) → fkTheta 2 hr0 hr1 (zero_lt_one.trans_le hq) (q := q) = 0)
-  (hPercAbove : ∀ (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1), Real.sqrt q / (1 + Real.sqrt q) < r → 0 < fkTheta 2 hr0 hr1 (zero_lt_one.trans_le hq) (q := q)) :
+  (hNoPercBelow : ∀ (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1), r < √q / (1 + √q) → fkTheta 2 hr0 hr1 (zero_lt_one.trans_le hq) (q := q) = 0)
+  (hPercAbove : ∀ (r : ℝ) (hr0 : 0 < r) (hr1 : r < 1), √q / (1 + √q) < r → 0 < fkTheta 2 hr0 hr1 (zero_lt_one.trans_le hq) (q := q)) :
 -- imply
-  fkPc 2 q = Real.sqrt q / (1 + Real.sqrt q) := by
+  fkPc 2 q = √q / (1 + √q) := by
 -- proof
   apply StatMech.BeffaraDC.beffaraDC_critical_point hq hNoPercBelow hPercAbove
 

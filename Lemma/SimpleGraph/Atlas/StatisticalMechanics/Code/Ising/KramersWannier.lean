@@ -103,7 +103,7 @@ private lemma dualTemp_selfDualPoint_eq :
 @[path]
 private lemma selfDualPoint_eq_log_eq :
 -- imply
-  selfDualPoint = (1 / 2) * Real.log (1 + Real.sqrt 2) := by
+  selfDualPoint = (1 / 2) * Real.log (1 + √2) := by
 -- proof
   apply StatMech.Ising.selfDualPoint_eq_log
 
@@ -141,7 +141,7 @@ private lemma kramersWannier_critical_eq_log_eq
   (hβc : 0 < βc)
   (hfix : dualTemp βc = βc) :
 -- imply
-  βc = (1 / 2) * Real.log (1 + Real.sqrt 2) := by
+  βc = (1 / 2) * Real.log (1 + √2) := by
 -- proof
   apply StatMech.Ising.kramersWannier_critical_eq_log βc hβc hfix
 

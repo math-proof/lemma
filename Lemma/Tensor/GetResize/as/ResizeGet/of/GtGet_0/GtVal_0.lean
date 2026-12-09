@@ -66,7 +66,7 @@ private lemma main
     simp
     apply SEq.of.SEqDataS.Eq
     ·
-      rw [← TailSet.eq.SetTail.of.Gt_0 (by assumption)]
+      rw [SetTail.eq.TailSet.of.Gt_0 (by assumption)]
     ·
       simp
       apply SEqCastS.of.SEq.Eq.Eq

@@ -54,7 +54,7 @@ private lemma vtp_qnorm2_eq_sqrt_eq
   [DecidableEq ι]
   {u : (ι → Bool) → ℝ} :
 -- imply
-  bnt_qnorm 2 u = Real.sqrt (bnt_qnormPow 2 u) := by
+  bnt_qnorm 2 u = √(bnt_qnormPow 2 u) := by
 -- proof
   apply StatMech.Probability.vtp_qnorm2_eq_sqrt u
 

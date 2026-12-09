@@ -11,7 +11,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [sqrt2_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma sqrt2_pos : 0 < Real.sqrt 2 :=
+private lemma sqrt2_pos : 0 < √2 :=
   Real.sqrt_pos.mpr (by norm_num)
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -22,7 +22,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [sqrt2_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma sqrt2_ne : Real.sqrt 2 ≠ 0 :=
+private lemma sqrt2_ne : √2 ≠ 0 :=
   ne_of_gt sqrt2_pos
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -33,8 +33,8 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [sqrt2_mul_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma sqrt2_mul_self : Real.sqrt 2 * Real.sqrt 2 = 2 := by
-  have h : Real.sqrt 2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+private lemma sqrt2_mul_self : √2 * √2 = 2 := by
+  have h : √2 ^ 2 = 2 := Real.sq_sqrt (by norm_num)
   rwa [pow_two] at h
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -48,9 +48,9 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 private lemma s_ne_zero : s ≠ 0 := by
   unfold s
   intro h
-  have h' : ((((Real.sqrt 2)⁻¹ : ℝ) : ℂ) = (((0 : ℝ)) : ℂ)) := by
+  have h' : ((((√2)⁻¹ : ℝ) : ℂ) = (((0 : ℝ)) : ℂ)) := by
     rw [h, Complex.ofReal_zero]
-  have h2 : (Real.sqrt 2)⁻¹ = 0 := Complex.ofReal_inj.mp h'
+  have h2 : (√2)⁻¹ = 0 := Complex.ofReal_inj.mp h'
   exact inv_ne_zero sqrt2_ne h2
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -64,7 +64,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 private lemma u_mul_s : u * s = 1 := by
   unfold u s
   rw [← Complex.ofReal_mul]
-  have h : Real.sqrt 2 * (Real.sqrt 2)⁻¹ = 1 := mul_inv_cancel₀ sqrt2_ne
+  have h : √2 * (√2)⁻¹ = 1 := mul_inv_cancel₀ sqrt2_ne
   rw [h, Complex.ofReal_one]
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -91,7 +91,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 private lemma s_mul_self : s * s = 1 / 2 := by
   unfold s
   rw [← Complex.ofReal_mul]
-  have h : (Real.sqrt 2)⁻¹ * (Real.sqrt 2)⁻¹ = 2⁻¹ := by
+  have h : (√2)⁻¹ * (√2)⁻¹ = 2⁻¹ := by
     rw [← mul_inv, sqrt2_mul_self]
   rw [h, Complex.ofReal_inv]
   have h2 : (((2 : ℝ)) : ℂ) = 2 := by simp
@@ -385,7 +385,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [mu_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma mu_eq : ((↑(2 * Real.sqrt 2) : ℂ)) = 2 * u := by
+private lemma mu_eq : ((↑(2 * √2) : ℂ)) = 2 * u := by
   unfold u
   rw [Complex.ofReal_mul]
   simp
@@ -398,7 +398,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [mu_mul_s](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma mu_mul_s : ((↑(2 * Real.sqrt 2) : ℂ)) * s = 2 := by
+private lemma mu_mul_s : ((↑(2 * √2) : ℂ)) * s = 2 := by
   rw [mu_eq, mul_assoc, u_mul_s, mul_one]
 
 end MathlibExt.QuantumInformation.Finite.TsirelsonTight
@@ -409,7 +409,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [mu_smul_s](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma mu_smul_s : ((↑(2 * Real.sqrt 2) : ℂ)) • s = 2 := by
+private lemma mu_smul_s : ((↑(2 * √2) : ℂ)) • s = 2 := by
   rw [smul_eq_mul]
   exact mu_mul_s
 
@@ -421,7 +421,7 @@ namespace MathlibExt.QuantumInformation.Finite.TsirelsonTight
 [two_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/QuantumInformation/Finite/TsirelsonTight.lean)
 -/
 @[path]
-private lemma two_eq : (2 : ℂ) = 2 * ((Real.sqrt 2 : ℝ) : ℂ) * s := by
+private lemma two_eq : (2 : ℂ) = 2 * ((√2 : ℝ) : ℂ) * s := by
   have h := mu_mul_s
   push_cast at h
   exact h.symm
@@ -441,7 +441,7 @@ lemma tsirelson_bound_tight
     IsCHSHTuple A₀ A₁ B₀ B₁ ∧
     Module.End.HasEigenvalue
     (Matrix.toLin' (A₀ * B₀ + A₀ * B₁ + A₁ * B₀ - A₁ * B₁))
-    ((↑(2 * Real.sqrt 2) : ℂ)) := by
+    ((↑(2 * √2) : ℂ)) := by
 -- proof
   refine ⟨A₀, A₁, B₀, B₁,
     ⟨A₀_inv, A₁_inv, B₀_inv, B₁_inv, A₀_sa, A₁_sa, B₀_sa, B₁_sa,

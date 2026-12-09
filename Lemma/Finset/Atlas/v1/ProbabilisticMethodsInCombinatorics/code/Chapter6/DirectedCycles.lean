@@ -289,12 +289,12 @@ lemma exists_nat_le_div_one_add_log
       calc Real.log (1 + 25 * K ^ 2 * (25 * K ^ 2))
         ≤ Real.log ((25 * K ^ 2 + 1) ^ 2) := Real.log_le_log (by positivity) h_sq
         _ = 2 * Real.log (25 * K ^ 2 + 1) := by rw [Real.log_pow]; ring
-    have h_log_sqrt : Real.log (25 * K ^ 2 + 1) ≤ 2 * Real.sqrt (25 * K ^ 2 + 1) := by
+    have h_log_sqrt : Real.log (25 * K ^ 2 + 1) ≤ 2 * √(25 * K ^ 2 + 1) := by
       have h := Real.log_le_rpow_div (x := 25 * K ^ 2 + 1) (ε := 1/2)
         (by positivity) (by norm_num)
       rw [← Real.sqrt_eq_rpow] at h
       linarith
-    have h_sqrt_bound : Real.sqrt (25 * K ^ 2 + 1) ≤ 5 * K + 1 := by
+    have h_sqrt_bound : √(25 * K ^ 2 + 1) ≤ 5 * K + 1 := by
       rw [Real.sqrt_le_left (by positivity : (0 : ℝ) ≤ 5 * K + 1)]
       nlinarith [Nat.cast_nonneg (α := ℝ) k]
     have h_denom_bound : 1 + Real.log (1 + 25 * K ^ 2 * (25 * K ^ 2)) ≤ 20 * K + 5 := by

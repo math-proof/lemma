@@ -705,7 +705,7 @@ lemma gauss_bonnet_torus_integration_step
   {T₁ T₂ : ℝ}
   {α₁ α₂ : ℝ → ℝ → ℝ}
 -- given
-  (hProp18_4 : ∀ x₁ x₂, gaussCurvature patch ![x₁, x₂] * Real.sqrt ((firstFundamentalForm patch ![x₁, x₂]).det) = deriv (α₁ x₁) x₂ - deriv (fun t => α₂ t x₂) x₁)
+  (hProp18_4 : ∀ x₁ x₂, gaussCurvature patch ![x₁, x₂] * √((firstFundamentalForm patch ![x₁, x₂]).det) = deriv (α₁ x₁) x₂ - deriv (fun t => α₂ t x₂) x₁)
   (hα₁_per : ∀ x₁, α₁ x₁ T₂ = α₁ x₁ 0)
   (hα₂_per : ∀ x₂, α₂ T₁ x₂ = α₂ 0 x₂)
   (hα₁_deriv : ∀ x₁, ∀ x₂ ∈ Set.uIcc 0 T₂, HasDerivAt (α₁ x₁) (deriv (α₁ x₁) x₂) x₂)
@@ -715,7 +715,7 @@ lemma gauss_bonnet_torus_integration_step
   (hFubini : ∫ x₁ in (0:ℝ)..T₁, ∫ x₂ in (0:ℝ)..T₂, deriv (fun t => α₂ t x₂) x₁ = ∫ x₂ in (0:ℝ)..T₂, ∫ x₁ in (0:ℝ)..T₁, deriv (fun t => α₂ t x₂) x₁)
   (h_sub_int : ∀ x₁, IntervalIntegrable (fun x₂ => deriv (fun t => α₂ t x₂) x₁) MeasureTheory.volume 0 T₂) :
 -- imply
-  ∫ x₁ in (0:ℝ)..T₁, ∫ x₂ in (0:ℝ)..T₂, gaussCurvature patch ![x₁, x₂] * Real.sqrt ((firstFundamentalForm patch ![x₁, x₂]).det) = 0 := by
+  ∫ x₁ in (0:ℝ)..T₁, ∫ x₂ in (0:ℝ)..T₂, gaussCurvature patch ![x₁, x₂] * √((firstFundamentalForm patch ![x₁, x₂]).det) = 0 := by
 -- proof
   simp_rw [hProp18_4]
   have hsplit : ∀ x₁,
@@ -788,7 +788,7 @@ lemma sqrtDetG_smooth
   {n : ℕ}
   {g : RiemannianMetric2D} :
 -- imply
-  ContDiff ℝ ⊤ (fun x => Real.sqrt ((g.G x).det)) := by
+  ContDiff ℝ ⊤ (fun x => √((g.G x).det)) := by
 -- proof
   have hdet : ContDiff ℝ ⊤ (fun x => (g.G x).det) := by
     simp only [Matrix.det_fin_two]
@@ -809,7 +809,7 @@ lemma sqrtDetG_ne_zero
   {g : RiemannianMetric2D}
   {x : Fin 2 → ℝ} :
 -- imply
-  Real.sqrt ((g.G x).det) ≠ 0 :=
+  √((g.G x).det) ≠ 0 :=
 -- proof
   ne_of_gt (Real.sqrt_pos.mpr (g.posDef x).det_pos)
 
@@ -930,7 +930,7 @@ lemma connectionFormF₁_periodic (g : RiemannianMetric2D) (v : Fin 2 → ℝ)
   connectionFormF₁ g (x + v) = connectionFormF₁ g x := by
   unfold connectionFormF₁
   rw [connectionForm_periodic_aux g v hGper 0 1 1 x]
-  congr 1; exact congr_arg (fun M => Real.sqrt M.det) (hGper x)
+  congr 1; exact congr_arg (fun M => √(M.det)) (hGper x)
 
 end AbstractGaussBonnet
 
@@ -947,7 +947,7 @@ lemma connectionFormF₂_periodic (g : RiemannianMetric2D) (v : Fin 2 → ℝ)
   connectionFormF₂ g (x + v) = connectionFormF₂ g x := by
   unfold connectionFormF₂
   rw [connectionForm_periodic_aux g v hGper 0 0 1 x]
-  congr 1; exact congr_arg (fun M => Real.sqrt M.det) (hGper x)
+  congr 1; exact congr_arg (fun M => √(M.det)) (hGper x)
 
 end AbstractGaussBonnet
 

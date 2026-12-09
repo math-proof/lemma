@@ -27,7 +27,7 @@ lemma theorem_4_8_left
   have h_abs_le : |c| ≤ 1 := by
     have := abs_real_inner_le_norm vtilde v
     rw [hvt, hv] at this; linarith
-  have h_sin : Real.sin (principalAngle vtilde v) = Real.sqrt (1 - |c| ^ 2) := by
+  have h_sin : Real.sin (principalAngle vtilde v) = √(1 - |c| ^ 2) := by
     unfold principalAngle; rw [hc_def]; exact Real.sin_arccos |c|
   have h_sin_sq : Real.sin (principalAngle vtilde v) ^ 2 = 1 - |c| ^ 2 := by
     rw [h_sin, sq_sqrt]; nlinarith [sq_abs c, sq_nonneg (1 - |c|)]
@@ -331,7 +331,7 @@ lemma davis_kahan_sin_bound
   have hvtf_eq : vtilde.ofLp = vtf := rfl
   have h_abs_le : |c| ≤ 1 := by
     have := abs_real_inner_le_norm vtilde v; rw [hvt, hv] at this; linarith
-  have h_sin : Real.sin (principalAngle vtilde v) = Real.sqrt (1 - |c| ^ 2) := by
+  have h_sin : Real.sin (principalAngle vtilde v) = √(1 - |c| ^ 2) := by
     unfold principalAngle; exact Real.sin_arccos |c|
   have h_sin_nn : 0 ≤ Real.sin (principalAngle vtilde v) := by
     apply Real.sin_nonneg_of_nonneg_of_le_pi (arccos_nonneg _) (arccos_le_pi _)

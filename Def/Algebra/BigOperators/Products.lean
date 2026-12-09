@@ -1,6 +1,5 @@
 module
 
-public import Def.Data.Tensor.BandPart
 public import Def.Data.Tensor.Eye
 public import Instance.LinearAlgebra.Matrix.Matmul
 public import Mathlib.Data.Matrix.Basic

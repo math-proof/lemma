@@ -55,7 +55,7 @@ private lemma main
     simpa [LDL.diag] using this
   have : ∀ (i : Fin n), ∃ r : ℝ, 0 < r ∧ (r : 𝕜) = LDL.diagEntries hA i := fun i => RCLike.pos_iff_exists_ofReal.mp (hd i)
   choose r hr hrd using this
-  set c : Fin n → 𝕜 := fun j => (Real.sqrt (r j) : 𝕜) * (star Lo[j][j] / (‖Lo[j][j]‖ : 𝕜)) with hc_def
+  set c : Fin n → 𝕜 := fun j => (√(r j) : 𝕜) * (star Lo[j][j] / (‖Lo[j][j]‖ : 𝕜)) with hc_def
   have hn : ∀ (j : Fin n), (‖Lo[j][j]‖ : 𝕜) ≠ 0 := fun j => by
     rw [RCLike.ofReal_ne_zero, norm_ne_zero_iff]
     exact hne j
@@ -63,11 +63,11 @@ private lemma main
     intro j
     rw [← hrd j]
     simp only [hc_def, star_mul', star_div₀, RCLike.star_def, RCLike.conj_ofReal, RCLike.conj_conj]
-    have hs : (Real.sqrt (r j) : 𝕜) * (Real.sqrt (r j) : 𝕜) = (r j : 𝕜) := by
+    have hs : (√(r j) : 𝕜) * (√(r j) : 𝕜) = (r j : 𝕜) := by
       rw [← RCLike.ofReal_mul, Real.mul_self_sqrt (hr j).le]
     have hm : (starRingEnd 𝕜) Lo[j][j] * Lo[j][j] = (‖Lo[j][j]‖ : 𝕜) ^ 2 := RCLike.conj_mul _
     calc
-      _ = ((Real.sqrt (r j) : 𝕜) * (Real.sqrt (r j) : 𝕜)) * ((starRingEnd 𝕜) Lo[j][j] * Lo[j][j]) / (‖Lo[j][j]‖ : 𝕜) ^ 2 := by
+      _ = ((√(r j) : 𝕜) * (√(r j) : 𝕜)) * ((starRingEnd 𝕜) Lo[j][j] * Lo[j][j]) / (‖Lo[j][j]‖ : 𝕜) ^ 2 := by
         ring
       _ = (r j : 𝕜) := by
         rw [hs, hm, mul_div_assoc, div_self (pow_ne_zero 2 (hn j)), mul_one]
@@ -87,7 +87,7 @@ private lemma main
       have hm : Lo j j * (starRingEnd 𝕜) (Lo j j) = (‖Lo j j‖ : 𝕜) ^ 2 := RCLike.mul_conj _
       push_cast
       calc
-        _ = (Real.sqrt (r j) : 𝕜) * (Lo j j * (starRingEnd 𝕜) (Lo j j)) / (‖Lo j j‖ : 𝕜) := by
+        _ = (√(r j) : 𝕜) * (Lo j j * (starRingEnd 𝕜) (Lo j j)) / (‖Lo j j‖ : 𝕜) := by
           ring
         _ = _ := by
           rw [hm, pow_two, ← mul_assoc, mul_div_assoc, div_self (by simpa [getElem_getElem] using hn j), mul_one]

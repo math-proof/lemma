@@ -8697,7 +8697,7 @@ private lemma rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_full
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (Real.sqrt q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  rlc_twoChannelForcedDualEventMass gamma gamma' (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma')ᶜ <= (√q) ^ N * FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorMergedWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_twoChannelForcedDualEventMass_compl_le_sqrt_pow_merged_of_fullPhysicalSuccess hclosure hfaith hphysical hq N hscore
 
@@ -8718,7 +8718,7 @@ private lemma rlc_finiteTwoChannelConnectorMass_selfDual_ge_of_fullPhysicalSucce
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) <= FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
+  1 / (1 + (√q) ^ N * q) <= FK.bcEventMass (rlc_connectorTwoChannelGraph gamma gamma') (rlc_connectorSeparateWiring gamma gamma') (BeffaraDC.selfDualPoint q) q (rlc_finiteTwoChannelConnectorEvent gamma gamma') := by
 -- proof
   apply StatMech.Universality.rlc_finiteTwoChannelConnectorMass_selfDual_ge_of_fullPhysicalSuccess_scoreDefect hclosure hfaith hphysical hq N hscore
 

@@ -18,10 +18,10 @@ private lemma main
   (he₁ : e < 1) :
 -- imply
   ∫ x in (0 : ℝ)..2 * π, (p / (1 - e * Real.cos x)) ^ 2 / 2 =
-    π * (p / (1 - e ^ 2)) * (p / (1 - e ^ 2) * Real.sqrt (1 - e ^ 2)) := by
+    π * (p / (1 - e ^ 2)) * (p / (1 - e ^ 2) * √(1 - e ^ 2)) := by
 -- proof
   have h₀ : 0 < 1 - e ^ 2 := by nlinarith
-  set s := Real.sqrt (1 - e ^ 2) with hs
+  set s := √(1 - e ^ 2) with hs
   have hs₀ : 0 < s := Real.sqrt_pos.mpr h₀
   have hss : s ^ 2 = 1 - e ^ 2 := Real.sq_sqrt h₀.le
   -- e = 2 q / (1 + q ^ 2) with q = e / (1 + s)

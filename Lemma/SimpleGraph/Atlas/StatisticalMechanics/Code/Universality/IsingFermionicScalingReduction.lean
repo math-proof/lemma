@@ -14,7 +14,7 @@ private lemma isingFermionicNormalizedInterpolant_apply_eq
   {n : Nat}
   {z : ℂ} :
 -- imply
-  isingFermionicNormalizedInterpolant delta raw n z = raw n z / (Real.sqrt (2 * delta n) : ℂ) := by
+  isingFermionicNormalizedInterpolant delta raw n z = raw n z / (√(2 * delta n) : ℂ) := by
 -- proof
   apply StatMech.Universality.isingFermionicNormalizedInterpolant_apply delta raw n z
 

@@ -32,6 +32,12 @@ const latex = {
 				if (displayMode === null)
 					return;
 			}
+			// KaTeX has no `@{…}` column glue. `{c@{\qquad}c}` is the two-column diagram.
+			var source = String(latex);
+			var glue = source.match(/@\{[^{}]*\}/g);
+			if (glue)
+				console.warn('KaTeX does not support @{…} column glue. Use a plain column spec such as {cc} instead of ' + glue.join(', '));
+			latex = source.replace(/@\{[^{}]*\}/g, '');
 			katex.render(latex, el, {
 				displayMode,
 				throwOnError: false,

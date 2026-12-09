@@ -8,7 +8,7 @@ private lemma main
 -- given
   (h : x ∈ Set.Ioo (-1) 1) :
 -- imply
-  Real.sqrt (1 - x ^ 2) > 0 := by
+  √(1 - x ^ 2) > 0 := by
 -- proof
   obtain ⟨h₁, h₂⟩ := h
   apply Real.sqrt_pos.mpr

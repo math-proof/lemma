@@ -116,7 +116,7 @@ private lemma fkIsingSquare_caseThree_westNorth_balance_algebra_eq
   (hterminal : oN = cN)
   (hsource : oW = cW) :
 -- imply
-  (m * cW + (Real.sqrt 2 : Complex) * m * oW) + m * cE = m * cS + (m * cN + (Real.sqrt 2 : Complex) * m * oN) := by
+  (m * cW + (√2 : Complex) * m * oW) + m * cE = m * cS + (m * cN + (√2 : Complex) * m * oN) := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseThree_westNorth_balance_algebra m cW cE cS cN oW oN hcS hcN hoN hterminal hsource
 
@@ -133,7 +133,7 @@ private lemma fkIsingSquare_caseThree_eastSouth_balance_algebra_eq
   (hterminal : oS = cS)
   (hsource : oE = cE) :
 -- imply
-  m * cW + (m * cE + (Real.sqrt 2 : Complex) * m * oE) = (m * cS + (Real.sqrt 2 : Complex) * m * oS) + m * cN := by
+  m * cW + (m * cE + (√2 : Complex) * m * oE) = (m * cS + (√2 : Complex) * m * oS) + m * cN := by
 -- proof
   apply StatMech.Universality.fkIsingSquare_caseThree_eastSouth_balance_algebra m cW cE cS cN oE oS hcS hcN hoS hterminal hsource
 

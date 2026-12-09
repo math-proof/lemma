@@ -1465,7 +1465,7 @@ private lemma weightedMatrix_isHermitian {ι : Type*} (δ : ι → ℝ)
   apply Matrix.IsHermitian.ext
   intro r s
   change (starRingEnd ℂ)
-      (Complex.I * Real.sqrt (δ s) * Real.sqrt (δ r) * K s r) = _
+      (Complex.I * √(δ s) * √(δ r) * K s r) = _
   rw [hK r s]
   simp only [map_neg, map_mul, Complex.conj_I, Complex.conj_ofReal,
     Complex.ofReal_neg]
@@ -1521,7 +1521,7 @@ private lemma bilinear_le_of_weightedMatrix_norm {ι : Type*} [Fintype ι]
   ‖∑ r, ∑ s, z r * conj (z s) * K r s‖ ≤
     C * ∑ r, ‖z r‖ ^ 2 / δ r := by
   let w : EuclideanSpace ℂ ι :=
-    WithLp.toLp 2 (fun r ↦ conj (z r) / Real.sqrt (δ r))
+    WithLp.toLp 2 (fun r ↦ conj (z r) / √(δ r))
   have hw_sq : ‖w‖ ^ 2 = ∑ r, ‖z r‖ ^ 2 / δ r := by
     rw [EuclideanSpace.norm_sq_eq]
     apply Finset.sum_congr rfl
@@ -1543,9 +1543,9 @@ private lemma bilinear_le_of_weightedMatrix_norm {ι : Type*} [Fintype ι]
     rw [Finset.sum_mul, Finset.mul_sum]
     apply Finset.sum_congr rfl
     intro s _
-    have hr : (Real.sqrt (δ r) : ℂ) ≠ 0 := by
+    have hr : (√(δ r) : ℂ) ≠ 0 := by
       exact_mod_cast (Real.sqrt_pos.2 (hδ r)).ne'
-    have hs : (Real.sqrt (δ s) : ℂ) ≠ 0 := by
+    have hs : (√(δ s) : ℂ) ≠ 0 := by
       exact_mod_cast (Real.sqrt_pos.2 (hδ s)).ne'
     field_simp
     rw [RCLike.conj_conj]
@@ -1897,31 +1897,31 @@ private lemma weightedKernel_eigenvalue_sq_le {ι : Type*} [Fintype ι]
         apply Finset.sum_congr rfl
         intro s _
         ring
-  have hF : ∑ t, (‖u t‖ / Real.sqrt (δ t)) ^ 2 = 1 := by
+  have hF : ∑ t, (‖u t‖ / √(δ t)) ^ 2 = 1 := by
     rw [← hnorm]
     apply Finset.sum_congr rfl
     intro t _
     rw [div_pow, Real.sq_sqrt (hδ t).le]
   have hG :
-      ∑ t, (Real.sqrt (δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) ^ 2 = Q := by
+      ∑ t, (√(δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) ^ 2 = Q := by
     simp only [Q]
     apply Finset.sum_congr rfl
     intro t _
     rw [mul_pow, Real.sq_sqrt (hδ t).le]
-  have hPfg : P = ∑ t, (‖u t‖ / Real.sqrt (δ t)) *
-      (Real.sqrt (δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) := by
+  have hPfg : P = ∑ t, (‖u t‖ / √(δ t)) *
+      (√(δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) := by
     simp only [P]
     apply Finset.sum_congr rfl
     intro t _
-    have ht : Real.sqrt (δ t) ≠ 0 := (Real.sqrt_pos.2 (hδ t)).ne'
+    have ht : √(δ t) ≠ 0 := (Real.sqrt_pos.2 (hδ t)).ne'
     field_simp
   have hP2 : P ^ 2 ≤ Q := by
     rw [hPfg]
     calc
-      (∑ t, (‖u t‖ / Real.sqrt (δ t)) *
-          (Real.sqrt (δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2)) ^ 2 ≤
-          (∑ t, (‖u t‖ / Real.sqrt (δ t)) ^ 2) *
-            ∑ t, (Real.sqrt (δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) ^ 2 :=
+      (∑ t, (‖u t‖ / √(δ t)) *
+          (√(δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2)) ^ 2 ≤
+          (∑ t, (‖u t‖ / √(δ t)) ^ 2) *
+            ∑ t, (√(δ t) * ∑ s, δ s * ‖u s‖ * K s t ^ 2) ^ 2 :=
         Finset.sum_mul_sq_le_sq_mul_sq Finset.univ _ _
       _ = Q := by rw [hF, hG, one_mul]
   have hKdiag (s : ι) : K s s = 0 := by
@@ -2085,7 +2085,7 @@ private lemma weightedMatrix_norm_le_three_halves {ι : Type*} [Fintype ι]
   apply hermitian_norm_le_of_eigenvalues_le (weightedMatrix δ K) hHerm (3 / 2)
   intro i
   let v : EuclideanSpace ℂ ι := hHerm.eigenvectorBasis i
-  let u : ι → ℂ := fun r ↦ Real.sqrt (δ r) * v.ofLp r
+  let u : ι → ℂ := fun r ↦ √(δ r) * v.ofLp r
   have hnorm : ∑ r, ‖u r‖ ^ 2 / δ r = 1 := by
     calc
       (∑ r, ‖u r‖ ^ 2 / δ r) = ∑ r, ‖v.ofLp r‖ ^ 2 := by
@@ -2104,37 +2104,37 @@ private lemma weightedMatrix_norm_le_three_halves {ι : Type*} [Fintype ι]
     intro r
     have he := congrFun (hHerm.mulVec_eigenvectorBasis i) r
     simp only [Matrix.mulVec, weightedMatrix, dotProduct, Pi.smul_apply] at he
-    change (∑ s, Complex.I * Real.sqrt (δ r) * Real.sqrt (δ s) * K r s *
+    change (∑ s, Complex.I * √(δ r) * √(δ s) * K r s *
       v.ofLp s) = (hHerm.eigenvalues i : ℂ) * v.ofLp r at he
     simp only [u]
-    have hr : (Real.sqrt (δ r) : ℂ) ≠ 0 := by
+    have hr : (√(δ r) : ℂ) ≠ 0 := by
       exact_mod_cast (Real.sqrt_pos.2 (hδ r)).ne'
-    have he' : Complex.I * Real.sqrt (δ r) *
-        (∑ s, (K r s : ℂ) * (Real.sqrt (δ s) * v.ofLp s)) =
+    have he' : Complex.I * √(δ r) *
+        (∑ s, (K r s : ℂ) * (√(δ s) * v.ofLp s)) =
         (hHerm.eigenvalues i : ℂ) * v.ofLp r := by
       rw [Finset.mul_sum]
       calc
-        (∑ s, Complex.I * Real.sqrt (δ r) *
-            ((K r s : ℂ) * (Real.sqrt (δ s) * v.ofLp s))) =
-            ∑ s, Complex.I * Real.sqrt (δ r) * Real.sqrt (δ s) *
+        (∑ s, Complex.I * √(δ r) *
+            ((K r s : ℂ) * (√(δ s) * v.ofLp s))) =
+            ∑ s, Complex.I * √(δ r) * √(δ s) *
               K r s * v.ofLp s := by
           apply Finset.sum_congr rfl
           intro s _
           ring
         _ = (hHerm.eigenvalues i : ℂ) * v.ofLp r := he
     calc
-      (∑ s, (K r s : ℂ) * (Real.sqrt (δ s) * v.ofLp s)) =
-          (-Complex.I / Real.sqrt (δ r)) *
-            (Complex.I * Real.sqrt (δ r) *
-              ∑ s, (K r s : ℂ) * (Real.sqrt (δ s) * v.ofLp s)) := by
+      (∑ s, (K r s : ℂ) * (√(δ s) * v.ofLp s)) =
+          (-Complex.I / √(δ r)) *
+            (Complex.I * √(δ r) *
+              ∑ s, (K r s : ℂ) * (√(δ s) * v.ofLp s)) := by
         field_simp [hr]
         rw [Complex.I_sq]
         ring
-      _ = (-Complex.I / Real.sqrt (δ r)) *
+      _ = (-Complex.I / √(δ r)) *
           ((hHerm.eigenvalues i : ℂ) * v.ofLp r) := by rw [he']
       _ = -Complex.I * hHerm.eigenvalues i *
-          (Real.sqrt (δ r) * v.ofLp r) / δ r := by
-        rw [show ((δ r : ℝ) : ℂ) = (Real.sqrt (δ r) : ℂ) ^ 2 by
+          (√(δ r) * v.ofLp r) / δ r := by
+        rw [show ((δ r : ℝ) : ℂ) = (√(δ r) : ℂ) ^ 2 by
           exact_mod_cast (Real.sq_sqrt (hδ r).le).symm]
         field_simp [hr]
   have hsquare : hHerm.eigenvalues i ^ 2 ≤ 9 / 4 :=

@@ -405,7 +405,7 @@ private lemma dominant_of_four_event_sqrt_trick_eq
   (hCA : mu.real C ≤ mu.real A)
   (hDA : mu.real D ≤ mu.real A) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (A ∪ (B ∪ (C ∪ D))))) ≤ mu.real A := by
+  1 - √(√(1 - mu.real (A ∪ (B ∪ (C ∪ D))))) ≤ mu.real A := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.dominant_of_four_event_sqrt_trick mu hFKG hA hB hC hD hAm hBm hCm hDm hBA hCA hDA
 
@@ -428,7 +428,7 @@ private lemma dominant_bottomSide_measureReal_ge_fourthRoot_eq
   (hLeft : mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d)))
   (hRight : mu.real (E.rectSideConnectionEvent a b c d S (E.rectRightBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d))) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (P.setHitsInfinite S))) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d)) := by
+  1 - √(√(1 - mu.real (P.setHitsInfinite S))) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.dominant_bottomSide_measureReal_ge_fourthRoot E mu hFKG a b c d S hS hTop hLeft hRight
 
@@ -451,7 +451,7 @@ private lemma dominant_leftSide_measureReal_ge_fourthRoot_eq
   (hBottom : mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d)))
   (hTop : mu.real (E.rectSideConnectionEvent a b c d S (E.rectTopBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d))) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (P.setHitsInfinite S))) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d)) := by
+  1 - √(√(1 - mu.real (P.setHitsInfinite S))) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.dominant_leftSide_measureReal_ge_fourthRoot E mu hFKG a b c d S hS hRight hBottom hTop
 
@@ -473,7 +473,7 @@ private lemma preference_max_bottom_left_ge_fourthRoot_eq
   (hBottomTop : mu.real (E.rectSideConnectionEvent a b c d S (E.rectTopBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d)))
   (hLeftRight : mu.real (E.rectSideConnectionEvent a b c d S (E.rectRightBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d))) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (P.setHitsInfinite S))) ≤ max (mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d))) (mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d))) := by
+  1 - √(√(1 - mu.real (P.setHitsInfinite S))) ≤ max (mu.real (E.rectSideConnectionEvent a b c d S (E.rectBottomBoundaryVertices a b c d))) (mu.real (E.rectSideConnectionEvent a b c d S (E.rectLeftBoundaryVertices a b c d))) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.preference_max_bottom_left_ge_fourthRoot E mu hFKG a b c d S hS hBottomTop hLeftRight
 
@@ -498,7 +498,7 @@ private lemma dominant_translatedOrbitBox_bottomSide_ge_fourthRoot_eq
   (hLeft : mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectLeftBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectBottomBoundaryVertices a b c d)))
   (hRight : mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectRightBoundaryVertices a b c d)) ≤ mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectBottomBoundaryVertices a b c d))) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (P.orbitBoxHitsInfinite N))) ≤ mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectBottomBoundaryVertices a b c d)) := by
+  1 - √(√(1 - mu.real (P.orbitBoxHitsInfinite N))) ≤ mu.real (E.rectSideConnectionEvent a b c d (P.shift z '' (P.orbitBox N : Set V)) (E.rectBottomBoundaryVertices a b c d)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.dominant_translatedOrbitBox_bottomSide_ge_fourthRoot E mu hFKG hTI z N a b c d hbox hTop hLeft hRight
 

@@ -106,7 +106,7 @@ private lemma isingRectangle_physicalNormalized_normSq_sum_le_on_eq
   (hC : 0 ≤ C)
   (hscale : mesh * (height + width) ≤ L) :
 -- imply
-  mesh ^ 2 * ((∑ j ∈ range height, ∑ i ∈ range width, Complex.normSq (horizontalF i j / (Real.sqrt (2 * mesh) : Complex))) + (∑ i ∈ range width, ∑ j ∈ range height, Complex.normSq (verticalF i j / (Real.sqrt (2 * mesh) : Complex)))) ≤ L * C / 2 := by
+  mesh ^ 2 * ((∑ j ∈ range height, ∑ i ∈ range width, Complex.normSq (horizontalF i j / (√(2 * mesh) : Complex))) + (∑ i ∈ range width, ∑ j ∈ range height, Complex.normSq (verticalF i j / (√(2 * mesh) : Complex)))) ≤ L * C / 2 := by
 -- proof
   apply StatMech.Universality.isingRectangle_physicalNormalized_normSq_sum_le_on horizontalF verticalF C mesh L width height hclosed hlower hupper hmesh hC hscale
 

@@ -42,11 +42,11 @@ lemma azuma_variance_bound
   {n : ℕ}
   {C : ℝ} :
 -- imply
-  ∑ i ∈ Finset.range n, (C / Real.sqrt (↑(n - i) : ℝ)) ^ 2 ≤ C ^ 2 * (1 + Real.log ↑n) := by
+  ∑ i ∈ Finset.range n, (C / √(↑(n - i) : ℝ)) ^ 2 ≤ C ^ 2 * (1 + Real.log ↑n) := by
 -- proof
   by_cases hn : n = 0
   · simp [hn]; positivity
-  have h_terms : ∀ i ∈ Finset.range n, (C / Real.sqrt (↑(n - i) : ℝ)) ^ 2 =
+  have h_terms : ∀ i ∈ Finset.range n, (C / √(↑(n - i) : ℝ)) ^ 2 =
     C ^ 2 * (1 / (↑(n - i) : ℝ)) := by
     intro i hi
     have hi_lt : i < n := Finset.mem_range.mp hi
@@ -74,9 +74,9 @@ lemma rhee_talagrand_tsp_concentration
 -- given
   (hn : 2 ≤ n)
   (hC : 0 < C)
-  (hAzuma : ∀ t : ℝ, 0 ≤ t → μ {ω | t ≤ |L ω - ∫ ω', L ω' ∂μ|} ≤ ENNReal.ofReal (2 * exp (-(t ^ 2 / (2 * (∑ i ∈ Finset.range n, (C / Real.sqrt (↑(n - i) : ℝ)) ^ 2)))))) :
+  (hAzuma : ∀ t : ℝ, 0 ≤ t → μ {ω | t ≤ |L ω - ∫ ω', L ω' ∂μ|} ≤ ENNReal.ofReal (2 * exp (-(t ^ 2 / (2 * (∑ i ∈ Finset.range n, (C / √(↑(n - i) : ℝ)) ^ 2)))))) :
 -- imply
-  IsSubGaussianAboutMean L (Real.sqrt (2 * C ^ 2 * (1 + Real.log ↑n))) μ := by
+  IsSubGaussianAboutMean L (√(2 * C ^ 2 * (1 + Real.log ↑n))) μ := by
 -- proof
   intro t ht
   have hlog_pos : (0 : ℝ) < Real.log (↑n : ℝ) :=
@@ -86,7 +86,7 @@ lemma rhee_talagrand_tsp_concentration
   have h_var := azuma_variance_bound n C
   calc μ {ω | t ≤ |L ω - ∫ ω', L ω' ∂μ|}
     ≤ ENNReal.ofReal (2 * exp (-(t ^ 2 /
-      (2 * (∑ i ∈ Finset.range n, (C / Real.sqrt (↑(n - i) : ℝ)) ^ 2))))) := hbd
+      (2 * (∑ i ∈ Finset.range n, (C / √(↑(n - i) : ℝ)) ^ 2))))) := hbd
     _ ≤ ENNReal.ofReal (2 * exp (-(t ^ 2 /
       (2 * C ^ 2 * (1 + Real.log ↑n))))) := by
       apply ENNReal.ofReal_le_ofReal
@@ -95,7 +95,7 @@ lemma rhee_talagrand_tsp_concentration
       apply neg_le_neg
       apply div_le_div_of_nonneg_left (sq_nonneg t)
       · have h_sum_pos : (0 : ℝ) < ∑ i ∈ Finset.range n,
-        (C / Real.sqrt (↑(n - i) : ℝ)) ^ 2 := by
+        (C / √(↑(n - i) : ℝ)) ^ 2 := by
         apply Finset.sum_pos
         · intro i hi
           have hi_lt : i < n := Finset.mem_range.mp hi
@@ -105,7 +105,7 @@ lemma rhee_talagrand_tsp_concentration
         positivity
       · linarith [h_var]
     _ = ENNReal.ofReal (2 * exp (-(t ^ 2 /
-      (Real.sqrt (2 * C ^ 2 * (1 + Real.log ↑n))) ^ 2))) := by
+      (√(2 * C ^ 2 * (1 + Real.log ↑n))) ^ 2))) := by
       congr 1; congr 1; congr 1; congr 1
       rw [sq_sqrt (le_of_lt h_denom_pos)]
 

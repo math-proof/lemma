@@ -87,7 +87,7 @@ lemma three_events_subset
   {u : ℕ}
   {C : ℝ} :
 -- imply
-  ({G : SimpleGraph (Fin n) | ∃ S : Finset (Fin n), (S.card : ℝ) ≤ C * Real.sqrt (↑n) ∧ (G.induce (↑Sᶜ : Set (Fin n))).Colorable u} ∩ {G | ∀ S : Finset (Fin n), (S.card : ℝ) ≤ C * Real.sqrt (↑n) → (G.induce (↑S : Set (Fin n))).Colorable 3} ∩ {G | u ≤ chromaticNumberNat n G}) ⊆ {G | u ≤ chromaticNumberNat n G ∧ chromaticNumberNat n G ≤ u + 3} := by
+  ({G : SimpleGraph (Fin n) | ∃ S : Finset (Fin n), (S.card : ℝ) ≤ C * √(↑n) ∧ (G.induce (↑Sᶜ : Set (Fin n))).Colorable u} ∩ {G | ∀ S : Finset (Fin n), (S.card : ℝ) ≤ C * √(↑n) → (G.induce (↑S : Set (Fin n))).Colorable 3} ∩ {G | u ≤ chromaticNumberNat n G}) ⊆ {G | u ≤ chromaticNumberNat n G ∧ chromaticNumberNat n G ≤ u + 3} := by
 -- proof
   intro G hG
   obtain ⟨⟨hG1, hG2⟩, hG3⟩ := hG

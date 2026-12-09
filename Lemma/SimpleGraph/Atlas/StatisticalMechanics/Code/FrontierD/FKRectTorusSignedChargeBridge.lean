@@ -63,7 +63,7 @@ private lemma exp_add_exp_neg_sixVertexLambda_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  Real.exp (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) + Real.exp (-sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) = Real.sqrt q := by
+  Real.exp (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) + Real.exp (-sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) = √q := by
 -- proof
   apply StatMech.FrontierD.exp_add_exp_neg_sixVertexLambda_fkQgt4 hq
 

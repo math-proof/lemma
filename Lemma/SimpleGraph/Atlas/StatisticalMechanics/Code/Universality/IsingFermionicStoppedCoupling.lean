@@ -122,7 +122,7 @@ private lemma antitoneWeight_sum_le_uniform_eq
 private lemma sum_one_div_sqrt_succ_le_eq
   {N : Nat} :
 -- imply
-  (∑ k ∈ Finset.range (N + 1), 1 / Real.sqrt (k + 1 : Real)) ≤ 2 * Real.sqrt (N + 1 : Real) := by
+  (∑ k ∈ Finset.range (N + 1), 1 / √(k + 1 : Real)) ≤ 2 * √(N + 1 : Real) := by
 -- proof
   apply StatMech.Universality.sum_one_div_sqrt_succ_le N
 
@@ -138,7 +138,7 @@ private lemma ballotWeight_firstHit_sum_le_eq
   (hN : N ≤ rho * rho)
   (hb : ∀ k, k ≤ N → ∑ j ∈ Finset.range (k + 1), b j ≤ (k + 1 : Real) / (rho : Real) ^ 2) :
 -- imply
-  (∑ k ∈ Finset.range (N + 1), (4 / Real.sqrt (k + 1 : Real)) * b k) ≤ 16 / (rho : Real) := by
+  (∑ k ∈ Finset.range (N + 1), (4 / √(k + 1 : Real)) * b k) ≤ 16 / (rho : Real) := by
 -- proof
   apply StatMech.Universality.ballotWeight_firstHit_sum_le rho N b hρ hN hb
 

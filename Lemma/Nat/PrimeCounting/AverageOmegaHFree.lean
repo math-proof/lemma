@@ -1738,7 +1738,7 @@ namespace MetaMathlibExt
 -/
 @[path]
 private lemma sum_inv_sqrt_le_two_sqrt (N : ℕ) :
-  ∑ n ∈ Finset.Icc 1 N, (1:ℝ)/Real.sqrt (n:ℝ) ≤ 2*Real.sqrt (N:ℝ) := by
+  ∑ n ∈ Finset.Icc 1 N, (1:ℝ)/√(n : ℝ) ≤ 2*√(N : ℝ) := by
   induction N with
   | zero =>
     have hempty : Finset.Icc (1:ℕ) 0 = ∅ := by
@@ -1756,8 +1756,8 @@ private lemma sum_inv_sqrt_le_two_sqrt (N : ℕ) :
     have hN1nn : (0:ℝ) ≤ ((N+1:ℕ):ℝ) := le_of_lt hN1pos
     have hcast : ((N+1:ℕ):ℝ) = (N:ℝ) + 1 := by
       rw [Nat.cast_add, Nat.cast_one]
-    set a : ℝ := Real.sqrt ((N+1:ℕ):ℝ) with ha
-    set b : ℝ := Real.sqrt (N:ℝ) with hb
+    set a : ℝ := √((N + 1 : ℕ) : ℝ) with ha
+    set b : ℝ := √(N : ℝ) with hb
     have ha_pos : 0 < a := Real.sqrt_pos.mpr hN1pos
     have hb_nn : 0 ≤ b := Real.sqrt_nonneg (N:ℝ)
     have hble : b ≤ a :=

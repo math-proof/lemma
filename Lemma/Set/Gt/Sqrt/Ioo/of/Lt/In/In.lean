@@ -11,7 +11,7 @@ private lemma main
   (h₁ : y ∈ Set.Ioo (-1) 1)
   (h₂ : x < y) :
 -- imply
-  y * Real.sqrt (1 - x ^ 2) > x * Real.sqrt (1 - y ^ 2) := by
+  y * √(1 - x ^ 2) > x * √(1 - y ^ 2) := by
 -- proof
   obtain ⟨hx₁, hx₂⟩ := h₀
   obtain ⟨hy₁, hy₂⟩ := h₁
@@ -21,8 +21,8 @@ private lemma main
     simp only [Real.sin_arcsin (le_of_lt hx₁) (le_of_lt hx₂),
       Real.sin_arcsin (le_of_lt hy₁) (le_of_lt hy₂)]
     ring
-  have hcosx : Real.cos (Real.arcsin x) = Real.sqrt (1 - x ^ 2) := Real.cos_arcsin x
-  have hcosy : Real.cos (Real.arcsin y) = Real.sqrt (1 - y ^ 2) := Real.cos_arcsin y
+  have hcosx : Real.cos (Real.arcsin x) = √(1 - x ^ 2) := Real.cos_arcsin x
+  have hcosy : Real.cos (Real.arcsin y) = √(1 - y ^ 2) := Real.cos_arcsin y
   have hyπ : Real.arcsin y < Real.pi / 2 := Real.arcsin_lt_pi_div_two.mpr hy₂
   have hxπ : -(Real.pi / 2) < Real.arcsin x := by
     rw [neg_lt, ← Real.arcsin_neg]

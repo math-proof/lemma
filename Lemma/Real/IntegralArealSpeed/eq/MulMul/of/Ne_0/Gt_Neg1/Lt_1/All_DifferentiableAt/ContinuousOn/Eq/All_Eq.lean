@@ -25,7 +25,7 @@ private lemma main
   (hρ : ∀ t, ρ t = r (θ t)) :
 -- imply
   ∫ t in (0 : ℝ)..T, areal_speed m ρ θ t =
-    π * (p / (1 - e ^ 2)) * (p / (1 - e ^ 2) * Real.sqrt (1 - e ^ 2)) := by
+    π * (p / (1 - e ^ 2)) * (p / (1 - e ^ 2) * √(1 - e ^ 2)) := by
 -- proof
   have hrc : Continuous r := by
     have : r = fun φ => p / (1 - e * Real.cos φ) := funext hr

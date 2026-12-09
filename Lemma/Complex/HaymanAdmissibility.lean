@@ -20,7 +20,7 @@ private lemma hayman_coefficient_asymptotic_eq
   Asymptotics.IsEquivalent Filter.atTop coeff
     (fun n => G (saddle n : ℂ) /
       ((saddle n : ℂ) ^ n *
-        (Real.sqrt (2 * Real.pi * haymanAuxiliaryB G (saddle n)) : ℂ))) := by
+        (√(2 * Real.pi * haymanAuxiliaryB G (saddle n)) : ℂ))) := by
 -- proof
   apply hayman_coefficient_asymptotic G coeff R0 ρ saddle hAdm hsum hsaddle
 

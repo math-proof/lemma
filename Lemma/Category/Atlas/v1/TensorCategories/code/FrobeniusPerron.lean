@@ -1340,7 +1340,7 @@ lemma norm_eq_one_of_quadratic_bounded
     have him_sq : β.im ^ 2 = β.re ^ 2 - μ * β.re + 1 := by linarith
     have hns : Complex.normSq β = 1 := by
       simp only [Complex.normSq_apply]; rw [hre_val]; nlinarith
-    show Real.sqrt (Complex.normSq β) = 1
+    show √(Complex.normSq β) = 1
     rw [hns, Real.sqrt_one]
 
 /--
@@ -1555,7 +1555,7 @@ private lemma sqrt_disc_gt_diff_eq
 -- given
   (hM : ∀ i j, 0 < M i j) :
 -- imply
-  M 0 0 - M 1 1 < Real.sqrt (pfDiscriminant M) := by
+  M 0 0 - M 1 1 < √(pfDiscriminant M) := by
 -- proof
   apply PerronFrobeniusFin2.sqrt_disc_gt_diff M hM
 

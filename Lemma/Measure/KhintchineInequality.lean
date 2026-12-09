@@ -656,7 +656,7 @@ private lemma kh_mom_two (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableS
   (hmean : ∀ i, MeasureTheory.integral μ (ε i) = 0)
   (hindep : ProbabilityTheory.iIndepFun ε μ) :
   (MeasureTheory.integral μ (fun ω => |∑ i, a i * ε i ω| ^ (2 : ℝ))) ^ (1 / 2 : ℝ)
-    = Real.sqrt (∑ i, (a i) ^ 2) := by
+    = √(∑ i, (a i) ^ 2) := by
   have h2 : (fun ω => |∑ i, a i * ε i ω| ^ (2 : ℝ))
     = fun ω => ((∑ i, a i * ε i ω) ^ 2) := by
     funext ω
@@ -716,14 +716,14 @@ lemma khintchine_inequality
     (∀ i, ∀ᵐ ω ∂μ, ε i ω = 1 ∨ ε i ω = -1) →
     (∀ i, MeasureTheory.integral μ (ε i) = 0) →
     ProbabilityTheory.iIndepFun ε μ →
-    A * Real.sqrt (∑ i, (a i) ^ 2) ≤
+    A * √(∑ i, (a i) ^ 2) ≤
     Real.rpow
     (MeasureTheory.integral μ (fun ω => Real.rpow |∑ i, a i * ε i ω| p))
     (1 / p) ∧
     Real.rpow
     (MeasureTheory.integral μ (fun ω => Real.rpow |∑ i, a i * ε i ω| p))
     (1 / p) ≤
-    B * Real.sqrt (∑ i, (a i) ^ 2) := by
+    B * √(∑ i, (a i) ^ 2) := by
 -- proof
   intro p hp
   have hpne : p ≠ 0 := hp.ne'
@@ -733,14 +733,14 @@ lemma khintchine_inequality
   · exact lt_min one_pos (Real.rpow_pos_of_pos (by norm_num) _)
   · exact zero_lt_one.trans_le (le_max_left _ _)
   · intro N a Ω _ μ _ ε hmeas hae hmean hindep
-    change min (1:ℝ) (24 ^ (-((2 - p) / p))) * Real.sqrt (∑ i, (a i) ^ 2) ≤
+    change min (1:ℝ) (24 ^ (-((2 - p) / p))) * √(∑ i, (a i) ^ 2) ≤
       (MeasureTheory.integral μ (fun ω => |∑ i, a i * ε i ω| ^ p)) ^ (1 / p) ∧
       (MeasureTheory.integral μ (fun ω => |∑ i, a i * ε i ω| ^ p)) ^ (1 / p) ≤
         max (1:ℝ) ((Nat.factorial (2 * ⌈p / 2⌉₊) : ℝ)
-          ^ (1 / ((2 * ⌈p / 2⌉₊ : ℕ) : ℝ))) * Real.sqrt (∑ i, (a i) ^ 2)
+          ^ (1 / ((2 * ⌈p / 2⌉₊ : ℕ) : ℝ))) * √(∑ i, (a i) ^ 2)
     have hσnn : (0 : ℝ) ≤ ∑ i, (a i) ^ 2 :=
       Finset.sum_nonneg (fun i _ => by positivity)
-    have hsqrt_nonneg : (0 : ℝ) ≤ Real.sqrt (∑ i, (a i) ^ 2) :=
+    have hsqrt_nonneg : (0 : ℝ) ≤ √(∑ i, (a i) ^ 2) :=
       Real.sqrt_nonneg _
     have hA_le1 : min (1:ℝ) (24 ^ (-((2 - p) / p))) ≤ 1 := min_le_left _ _
     have hB_ge1 : (1 : ℝ) ≤ max (1:ℝ) ((Nat.factorial (2 * ⌈p / 2⌉₊) : ℝ)
@@ -778,10 +778,10 @@ lemma khintchine_inequality
         ≤ (MeasureTheory.integral μ (fun ω => |∑ i, a i * ε i ω| ^ p))
           ^ (1 / p) := by
         by_cases hp2 : 2 ≤ p
-        · calc min (1:ℝ) (24 ^ (-((2 - p) / p))) * Real.sqrt (∑ i, (a i) ^ 2)
-          ≤ 1 * Real.sqrt (∑ i, (a i) ^ 2) :=
+        · calc min (1:ℝ) (24 ^ (-((2 - p) / p))) * √(∑ i, (a i) ^ 2)
+          ≤ 1 * √(∑ i, (a i) ^ 2) :=
           mul_le_mul_of_nonneg_right hA_le1 hsqrt_nonneg
-          _ = Real.sqrt (∑ i, (a i) ^ 2) := one_mul _
+          _ = √(∑ i, (a i) ^ 2) := one_mul _
           _ = (MeasureTheory.integral μ
             (fun ω => |∑ i, a i * ε i ω| ^ (2 : ℝ))) ^ (1 / 2 : ℝ) :=
             hN2.symm
@@ -1056,7 +1056,7 @@ lemma khintchine_inequality
           by_contra hlt
           have hlt' : (MeasureTheory.integral μ
             (fun ω => |∑ i, a i * ε i ω| ^ p)) ^ (1 / p)
-            < 24 ^ (-((2 - p) / p)) * Real.sqrt (∑ i, (a i) ^ 2) :=
+            < 24 ^ (-((2 - p) / p)) * √(∑ i, (a i) ^ 2) :=
             lt_of_not_ge hlt
           have hlt'' := Real.rpow_lt_rpow
             (Real.rpow_nonneg hMp_nonneg _) hlt' hEpos
@@ -1073,7 +1073,7 @@ lemma khintchine_inequality
           ≤ (MeasureTheory.integral μ
             (fun ω => |∑ i, a i * ε i ω| ^ (2 : ℝ))) ^ (1 / 2 : ℝ) :=
             kh_lyapunov N a Ω μ ε hmeas hae hp hp2
-          _ = Real.sqrt (∑ i, (a i) ^ 2) := hN2
+          _ = √(∑ i, (a i) ^ 2) := hN2
           _ ≤ max (1:ℝ) ((Nat.factorial (2 * ⌈p / 2⌉₊) : ℝ)
             ^ (1 / ((2 * ⌈p / 2⌉₊ : ℕ) : ℝ)))
             * Real.sqrt (∑ i, (a i) ^ 2) :=
@@ -1119,7 +1119,7 @@ lemma khintchine_inequality
               (fun ω => Real.rpow_nonneg (abs_nonneg _) _))
           have hsqrt_id : (((∑ i, (a i) ^ 2) ^ ⌈p / 2⌉₊) : ℝ)
             ^ (1 / (((2 * ⌈p / 2⌉₊ : ℕ)) : ℝ))
-            = Real.sqrt (∑ i, (a i) ^ 2) := by
+            = √(∑ i, (a i) ^ 2) := by
             rw [← Real.rpow_natCast, ← Real.rpow_mul hσnn, hexp_id,
               ← Real.sqrt_eq_rpow]
           have hbd2 : (MeasureTheory.integral μ

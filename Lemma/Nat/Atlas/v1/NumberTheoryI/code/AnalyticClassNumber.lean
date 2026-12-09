@@ -145,9 +145,9 @@ lemma lipschitz_floor_image_card_bound
   (hf : LipschitzWith K f)
   (ht : 1 ≤ t) :
 -- imply
-  Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ ⌈t⌉₊ ^ d * (2 * ⌈(↑K : ℝ) * Real.sqrt d⌉₊ + 3) ^ n := by
+  Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ ⌈t⌉₊ ^ d * (2 * ⌈(↑K : ℝ) * √d⌉₊ + 3) ^ n := by
 -- proof
-  set T := ⌈t⌉₊; set L := ⌈(↑K : ℝ) * Real.sqrt d⌉₊; set M := 2 * L + 3
+  set T := ⌈t⌉₊; set L := ⌈(↑K : ℝ) * √d⌉₊; set M := 2 * L + 3
   have hT_pos : 0 < T := Nat.ceil_pos.mpr (by linarith)
   have hT' : (0 : ℝ) < (T : ℝ) := Nat.cast_pos.mpr hT_pos
   have ht_pos : (0 : ℝ) < t := by linarith
@@ -195,10 +195,10 @@ lemma lipschitz_floor_image_card_bound
       have hcoord := scaled_coord_diff_le_K hf ht_pos hT' ht_le_T hdist i
       calc |⌊t * f y i⌋ - ref_vec (cube_idx y) i| ≤ ⌈(K : ℝ)⌉ := floor_diff_bound' hcoord
         _ ≤ (L : ℤ) := by
-          have h_nonneg : 0 ≤ (↑K : ℝ) * Real.sqrt d :=
+          have h_nonneg : 0 ≤ (↑K : ℝ) * √d :=
             mul_nonneg K.coe_nonneg (Real.sqrt_nonneg _)
-          rw [show (L : ℤ) = ⌈(↑K : ℝ) * Real.sqrt d⌉ from by
-            rw [show (L : ℤ) = (⌈(↑K : ℝ) * Real.sqrt d⌉₊ : ℤ) from rfl]
+          rw [show (L : ℤ) = ⌈(↑K : ℝ) * √d⌉ from by
+            rw [show (L : ℤ) = (⌈(↑K : ℝ) * √d⌉₊ : ℤ) from rfl]
             exact_mod_cast (Int.toNat_of_nonneg (Int.ceil_nonneg h_nonneg))]
           exact Int.ceil_le_ceil (le_mul_of_one_le_right K.coe_nonneg
             (by rw [← Real.sqrt_one]
@@ -271,24 +271,24 @@ lemma lipschitz_floor_image_finite
   have ht_pos : (0 : ℝ) < t := by linarith
   set y₀ : Fin d → ℝ := 0
   have hcoord_bound : ∀ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1),
-    ∀ i : Fin n, |f y i - f y₀ i| ≤ (K : ℝ) * Real.sqrt d := by
+    ∀ i : Fin n, |f y i - f y₀ i| ≤ (K : ℝ) * √d := by
     intro y hy i
     calc |f y i - f y₀ i|
       ≤ dist (f y) (f y₀) := dist_le_pi_dist (f y) (f y₀) i
       _ ≤ K * dist y y₀ := hf.dist_le_mul y y₀
-      _ ≤ K * Real.sqrt d := by
+      _ ≤ K * √d := by
         apply mul_le_mul_of_nonneg_left _ K.coe_nonneg
         rw [dist_pi_le_iff (Real.sqrt_nonneg d)]
         intro j
         have hyj := hy j (Set.mem_univ j)
         simp only [y₀, Pi.zero_apply, dist_zero_right, Real.norm_eq_abs, abs_of_nonneg hyj.1]
         calc y j ≤ 1 := hyj.2
-          _ ≤ Real.sqrt d := by
+          _ ≤ √d := by
             obtain hd | hd := Nat.eq_zero_or_pos d
             · exact (hd ▸ j).elim0
             · rw [← Real.sqrt_one]
               exact Real.sqrt_le_sqrt (by exact_mod_cast hd)
-  set R : ℝ := ‖f y₀‖ + (K : ℝ) * Real.sqrt d
+  set R : ℝ := ‖f y₀‖ + (K : ℝ) * √d
   have hfy_bound : ∀ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1),
     ∀ i : Fin n, |f y i| ≤ R := by
     intro y hy i
@@ -296,7 +296,7 @@ lemma lipschitz_floor_image_finite
     have h2 : |f y₀ i| ≤ ‖f y₀‖ := norm_le_pi_norm (f y₀) i
     calc |f y i| = |(f y i - f y₀ i) + f y₀ i| := by ring_nf
       _ ≤ |f y i - f y₀ i| + |f y₀ i| := abs_add_le _ _
-      _ ≤ (K : ℝ) * Real.sqrt d + ‖f y₀‖ := by linarith
+      _ ≤ (K : ℝ) * √d + ‖f y₀‖ := by linarith
       _ = R := by ring
   set B : ℤ := ⌈t * R⌉ + 1
   apply (Set.Finite.pi' (fun _ => Set.finite_Icc (-B) B)).subset
@@ -336,7 +336,7 @@ lemma single_lipschitz_image_cube_count
 -- imply
   ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 1 ≤ t → Nat.card {v : Fin n → ℤ | ∃ y ∈ Set.pi Set.univ (fun _ => Set.Icc (0 : ℝ) 1), ∀ i, (v i : ℝ) ≤ t * (f y) i ∧ t * (f y) i < (v i : ℝ) + 1} ≤ C * t ^ d := by
 -- proof
-  set M : ℕ := 2 * ⌈(↑K : ℝ) * Real.sqrt d⌉₊ + 3
+  set M : ℕ := 2 * ⌈(↑K : ℝ) * √d⌉₊ + 3
   refine ⟨(2 : ℝ) ^ d * (M : ℝ) ^ n, ?_, ?_⟩
   ·
     apply mul_pos

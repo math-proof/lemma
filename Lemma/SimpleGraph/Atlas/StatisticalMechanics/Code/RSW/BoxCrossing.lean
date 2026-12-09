@@ -14,7 +14,7 @@ private lemma sqrt_trick_real_eq
   (hm1 : m ≤ 1)
   (h : (1 - m) ^ 2 ≤ 1 - s) :
 -- imply
-  1 - Real.sqrt (1 - s) ≤ m := by
+  1 - √(1 - s) ≤ m := by
 -- proof
   apply StatMech.RSW.BoxCrossing.sqrt_trick_real hm1 h
 
@@ -49,7 +49,7 @@ private lemma sqrt_trick_eq
   (hm : μ.real A = μ.real B)
   (hFKGc : μ.real Aᶜ * μ.real Bᶜ ≤ μ.real (Aᶜ ∩ Bᶜ)) :
 -- imply
-  1 - Real.sqrt (1 - μ.real (A ∪ B)) ≤ μ.real A := by
+  1 - √(1 - μ.real (A ∪ B)) ≤ μ.real A := by
 -- proof
   apply StatMech.RSW.BoxCrossing.sqrt_trick μ hA hB hm hFKGc
 

@@ -9,9 +9,9 @@ private lemma main
 -- given
   (h₀ : x > 0) :
 -- imply
-  (Real.sqrt x : ℂ) ∈ Set.range Complex.ofReal ∧ 0 < Real.sqrt x :=
+  (√x : ℂ) ∈ Set.range Complex.ofReal ∧ 0 < √x :=
 -- proof
-  ⟨⟨Real.sqrt x, rfl⟩, Real.sqrt_pos.mpr h₀⟩
+  ⟨⟨√x, rfl⟩, Real.sqrt_pos.mpr h₀⟩
 
 
 -- created on 2021-04-20

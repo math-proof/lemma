@@ -393,10 +393,10 @@ private lemma E_bound (x : ℝ) (hx : 0 < x) (n : ℕ) :
   have hx0 : x ≠ 0 := ne_of_gt hx
   have hnn : (0:ℝ) ≤ (n:ℝ)/x := by
     apply div_nonneg (by exact_mod_cast Nat.zero_le _) (le_of_lt hx)
-  have hsq : (Real.sqrt ((n:ℝ)/x))^2 - 1 = ((n:ℝ)-x)/x := by
+  have hsq : (√((n : ℝ) / x))^2 - 1 = ((n:ℝ)-x)/x := by
     rw [Real.sq_sqrt hnn]
     field_simp
-  have hbd := P5_bound (Real.sqrt ((n:ℝ)/x)) (Real.sqrt_nonneg _)
+  have hbd := P5_bound (√((n : ℝ) / x)) (Real.sqrt_nonneg _)
   rw [hsq] at hbd
   unfold TErr
   exact hbd
@@ -445,12 +445,12 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonA
 @[path]
 private lemma AHasSum (x : ℝ) (hx : 0 < x) (errV : ℝ)
   (herr : HasSum (fun n => pw x n * TErr x n) errV) :
-  HasSum (fun n => pw x n * Real.sqrt ((n:ℝ)/x))
+  HasSum (fun n => pw x n * √((n : ℝ) / x))
     ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV) := by
   have hP := P5exp x hx
   have hsub := hP.sub herr
   refine hsub.congr_fun (fun n => ?_)
-  change pw x n * Real.sqrt ((n:ℝ)/x)
+  change pw x n * √((n : ℝ) / x)
     = P5 (((n:ℝ)-x)/x) * pw x n - pw x n * TErr x n
   unfold TErr
   ring
@@ -465,19 +465,19 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonA
 @[path]
 private lemma sqrtHasSum (x : ℝ) (hx : 0 < x) (errV : ℝ)
   (herr : HasSum (fun n => pw x n * TErr x n) errV) :
-  HasSum (fun n => pw x n * Real.sqrt (n:ℝ))
-    (Real.sqrt x * ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV)) := by
+  HasSum (fun n => pw x n * √(n : ℝ))
+    (√x * ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV)) := by
   have hxnn : (0:ℝ) ≤ x := le_of_lt hx
   have hx0 : x ≠ 0 := ne_of_gt hx
   have hA := AHasSum x hx errV herr
-  have hmul := hA.mul_left (Real.sqrt x)
+  have hmul := hA.mul_left (√x)
   refine hmul.congr_fun (fun n => ?_)
-  have hsq : Real.sqrt (n:ℝ) = Real.sqrt x * Real.sqrt ((n:ℝ)/x) := by
+  have hsq : √(n : ℝ) = √x * √((n : ℝ) / x) := by
     have h1 : x * ((n:ℝ)/x) = (n:ℝ) := by field_simp
-    calc Real.sqrt (n:ℝ) = Real.sqrt (x * ((n:ℝ)/x)) := by rw [h1]
-      _ = Real.sqrt x * Real.sqrt ((n:ℝ)/x) := Real.sqrt_mul hxnn _
-  change pw x n * Real.sqrt (n:ℝ)
-    = Real.sqrt x * (pw x n * Real.sqrt ((n:ℝ)/x))
+    calc √(n : ℝ) = √(x * ((n : ℝ) / x)) := by rw [h1]
+      _ = √x * √((n : ℝ) / x) := Real.sqrt_mul hxnn _
+  change pw x n * √(n : ℝ)
+    = √x * (pw x n * √((n : ℝ) / x))
   rw [hsq]
   ring
 
@@ -491,8 +491,8 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonA
 @[path]
 private lemma FHasSum (x : ℝ) (hx : 0 < x) (errV : ℝ)
   (herr : HasSum (fun n => pw x n * TErr x n) errV) :
-  HasSum (fun n : ℕ => x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ))
-    (Real.exp x * (Real.sqrt x *
+  HasSum (fun n : ℕ => x^n * √(n : ℝ) / (Nat.factorial n : ℝ))
+    (Real.exp x * (√x *
       ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV))) := by
   have hS := sqrtHasSum x hx errV herr
   have hmul := hS.mul_left (Real.exp x)
@@ -501,16 +501,16 @@ private lemma FHasSum (x : ℝ) (hx : 0 < x) (errV : ℝ)
     rw [← Real.exp_add, add_neg_cancel, Real.exp_zero]
   have hfact : ((Nat.factorial n : ℕ) : ℝ) ≠ 0 := by
     exact_mod_cast Nat.factorial_ne_zero n
-  have hcalc : Real.exp x * (pw x n * Real.sqrt (n:ℝ))
-    = x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ) := by
-    calc Real.exp x * (pw x n * Real.sqrt (n:ℝ))
-      = (Real.exp x * Real.exp (-x)) * (x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ)) := by
+  have hcalc : Real.exp x * (pw x n * √(n : ℝ))
+    = x^n * √(n : ℝ) / (Nat.factorial n : ℝ) := by
+    calc Real.exp x * (pw x n * √(n : ℝ))
+      = (Real.exp x * Real.exp (-x)) * (x^n * √(n : ℝ) / (Nat.factorial n : ℝ)) := by
           unfold pw
           field_simp
-      _ = x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ) := by
+      _ = x^n * √(n : ℝ) / (Nat.factorial n : ℝ) := by
         rw [hexp, one_mul]
-  change x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ)
-    = Real.exp x * (pw x n * Real.sqrt (n:ℝ))
+  change x^n * √(n : ℝ) / (Nat.factorial n : ℝ)
+    = Real.exp x * (pw x n * √(n : ℝ))
   exact hcalc.symm
 
 end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonAsymptotic.Aux
@@ -523,15 +523,15 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonA
 @[path]
 private lemma SHasSum (x : ℝ) (hx : 0 < x) (errV : ℝ)
   (herr : HasSum (fun n => pw x n * TErr x n) errV) :
-  HasSum (fun j : ℕ => x ^ (j + 1) * Real.sqrt (↑(j + 1) : ℝ) /
+  HasSum (fun j : ℕ => x ^ (j + 1) * √(↑(j + 1) : ℝ) /
     (↑(Nat.factorial (j + 1)) : ℝ))
-    (Real.exp x * (Real.sqrt x *
+    (Real.exp x * (√x *
       ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV))) := by
   have hF := FHasSum x hx errV herr
   have hshift := (hasSum_nat_add_iff'
-    (f := fun n : ℕ => x^n * Real.sqrt (n:ℝ) / (Nat.factorial n : ℝ)) 1).mpr hF
+    (f := fun n : ℕ => x^n * √(n : ℝ) / (Nat.factorial n : ℝ)) 1).mpr hF
   simp only [Finset.sum_range_one] at hshift
-  have hF0' : x^(0:ℕ) * Real.sqrt (((0:ℕ)):ℝ) / (((Nat.factorial 0 : ℕ)):ℝ) = 0 := by
+  have hF0' : x^(0:ℕ) * √(((0 : ℕ)) : ℝ) / (((Nat.factorial 0 : ℕ)):ℝ) = 0 := by
     simp
   rw [hF0'] at hshift
   simpa using hshift
@@ -578,11 +578,11 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SqrtPoissonA
 private lemma finalBound (x errV : ℝ) (hx : 8 ≤ x)
   (herr_nn : 0 ≤ errV)
   (herr_le : errV ≤ (21 / 16 / x ^ 6) * (15 * x ^ 3 + 25 * x ^ 2 + x))
-  (hStsum : (∑' (j : ℕ), x ^ (j + 1) * Real.sqrt (↑(j + 1) : ℝ) /
+  (hStsum : (∑' (j : ℕ), x ^ (j + 1) * √(↑(j + 1) : ℝ) /
     (↑(Nat.factorial (j + 1)) : ℝ))
-    = Real.exp x * (Real.sqrt x *
+    = Real.exp x * (√x *
       ((1 - 1 / (8 * x) - 7 / (128 * x ^ 2) + 15 / (64 * x ^ 3) + 7 / (256 * x ^ 4)) - errV))) :
-  ‖Real.log (∑' (j : ℕ), x ^ (j + 1) * Real.sqrt (↑(j + 1) : ℝ) /
+  ‖Real.log (∑' (j : ℕ), x ^ (j + 1) * √(↑(j + 1) : ℝ) /
     (↑(Nat.factorial (j + 1)) : ℝ))
     - (x + 1 / 2 * Real.log x - 1 / (8 * x) - 1 / (16 * x ^ 2))‖
     ≤ 1705 * ‖(1 : ℝ)/x^3‖ := by
@@ -772,10 +772,10 @@ private lemma finalBound (x errV : ℝ) (hx : 8 ≤ x)
     linarith
   -- log decomposition
   have e1 : Real.exp x ≠ 0 := (Real.exp_pos x).ne'
-  have e2 : Real.sqrt x ≠ 0 := (Real.sqrt_pos.2 hxp).ne'
+  have e2 : √x ≠ 0 := (Real.sqrt_pos.2 hxp).ne'
   have e3 : ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV) ≠ 0 :=
     ne_of_gt hApos
-  have hlog : Real.log (Real.exp x * (Real.sqrt x *
+  have hlog : Real.log (Real.exp x * (√x *
     ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV)))
     = x + Real.log x / 2
       + Real.log ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV) := by
@@ -873,7 +873,7 @@ private lemma finalBound (x errV : ℝ) (hx : 8 ≤ x)
   rw [hnorm]
   have eC : (1705:ℝ)*(1/x^3) = 1705/x^3 := by ring
   rw [eC]
-  have herr_eq : Real.log (Real.exp x * (Real.sqrt x *
+  have herr_eq : Real.log (Real.exp x * (√x *
     ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV)))
     - (x + 1 / 2 * Real.log x - 1 / (8 * x) - 1 / (16 * x ^ 2))
     = (Real.log ((1 - 1/(8*x) - 7/(128*x^2) + 15/(64*x^3) + 7/(256*x^4)) - errV)
@@ -931,14 +931,14 @@ lemma ramanujan_part1_ch3_entry10_example1_sqrt_poisson_asymptotic
   :
 -- imply
   (fun x : ℝ =>
-    Real.log (∑' (j : ℕ), x ^ (j + 1) * Real.sqrt (↑(j + 1) : ℝ) /
+    Real.log (∑' (j : ℕ), x ^ (j + 1) * √(↑(j + 1) : ℝ) /
     (↑(Nat.factorial (j + 1)) : ℝ)) - (x + (1 / 2 : ℝ) * Real.log x - 1 / (8 * x) - 1 /
     (16 * x ^ 2))) =O[Filter.atTop] (fun x : ℝ =>
     1 / x ^ 3) := by
 -- proof
   apply Asymptotics.IsBigO.of_bound 1705
   filter_upwards [Filter.eventually_ge_atTop 8] with x hx
-  show ‖Real.log (∑' (j : ℕ), x ^ (j + 1) * Real.sqrt (↑(j + 1) : ℝ) /
+  show ‖Real.log (∑' (j : ℕ), x ^ (j + 1) * √(↑(j + 1) : ℝ) /
     (↑(Nat.factorial (j + 1)) : ℝ))
     - (x + 1 / 2 * Real.log x - 1 / (8 * x) - 1 / (16 * x ^ 2))‖
     ≤ 1705 * ‖(1 : ℝ)/x^3‖

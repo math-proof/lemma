@@ -183,7 +183,7 @@ private lemma fkIsingSquareRadialPatchFullObservableWindow_physicalNormalized_no
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)) <= (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ q / (Real.sqrt (2 * mesh) : Complex)) := by
+  Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * mesh) : Complex)) <= (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ q / (√(2 * mesh) : Complex)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatchFullObservableWindow_physicalNormalized_normSq_sub_le_diffusive n m baseI baseJ R rho mesh hn hm hfitI hfitJ hmesh p p' hρ hp hp' hpp'
 

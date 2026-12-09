@@ -1783,12 +1783,6 @@ class SymbolicSet {
 		return this.intersects(that).equals(that);
 	}
 
-	get bbox() {
-		if (!this._bbox)
-			this._bbox = this._eval_bbox();
-		return this._bbox;
-	}
-
 	complement(that) {
 		if (that.is_EmptySet)
 			return this;
@@ -1984,46 +1978,6 @@ class Union extends SymbolicSet {
 
 			return new Union(...args);
 		}
-		else if (that.is_Rectangle){
-			for (var i = 0; i < this.args.length; ++i){
-				var arg = this.args[i];
-				arg = arg.union(that);
-				if (arg.is_Rectangle){
-					args = [...this.args];
-					args.delete(i);
-					if (args.length == 1){
-						return args[0].union(arg);
-					}
-
-					return new Union(...args).union(arg);
-				}
-			}
-
-			var args = [...this.args];
-			args.insert(args.binary_search(that), that);
-
-			return new Union(...args).try_union();
-		}
-		else if (that.is_Trapezoid){
-			for (var i = 0; i < this.args.length; ++i){
-				var arg = this.args[i];
-				arg = arg.union(that);
-				if (!arg.is_Union){
-					args = [...this.args];
-					args.delete(i);
-					if (args.length == 1){
-						return args[0].union(arg);
-					}
-
-					return new Union(...args).union(arg);
-				}
-			}
-
-			var args = [...this.args];
-			args.insert(args.binary_search(that), that);
-
-			return new Union(...args);
-		}
 
 		for (var arg of this.args){
 			that = that.union(arg)
@@ -2065,40 +2019,6 @@ class Union extends SymbolicSet {
 
 	sliced(obj){
 		return this.args.map(domain => domain.sliced(obj)).join('\t');
-	}
-
-	nonoverlapping_check() {
-		for (var j of range(1, this.args.length)) {
-			for (var i of range(j)) {
-				console.assert(this.args[i].intersects(this.args[j]).is_EmptySet, "args[i].intersects(args[j]).is_EmptySet");
-			}
-		}
-	}
-
-	try_union() {
-		//http://localhost/axiom/?lemma=Set.eq_card.subset.then.eq
-		var bbox = this.bbox;
-		return this.card == bbox.card ? bbox: this;
-	}
-
-	_eval_bbox() {
-		var x_min = Infinity;
-		var y_min = Infinity;
-		var x_max = -Infinity;
-		var y_max = -Infinity;
-		for (var rect of this.args) {
-			rect = rect.bbox;
-			x_min = min(x_min, rect.x);
-			y_min = min(y_min, rect.y);
-			x_max = max(x_max, rect.x_stop);
-			y_max = max(y_max, rect.y_stop);
-		}
-
-		return new Rectangle(x_min, y_min, x_max.sub(x_min), y_max.sub(y_min));
-	}
-
-	offset(dx, dy) {
-		return new Union(...this.args.map(s => s.offset(dx, dy)));
 	}
 }
 
@@ -2190,9 +2110,6 @@ class Intersection extends SymbolicSet {
 		return that;
 	}
 
-	_eval_bbox() {
-	}
-
 	static new() {
 		var args = [...arguments];
 		return new Intersection(...args.sort((a, b)=> a.compareTo(b)));
@@ -2236,9 +2153,6 @@ class Complement extends SymbolicSet {
 	}
 
 	intersects(that){
-	}
-
-	_eval_bbox() {
 	}
 }
 

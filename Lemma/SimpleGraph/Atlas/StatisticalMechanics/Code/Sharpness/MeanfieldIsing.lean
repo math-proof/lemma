@@ -54,7 +54,7 @@ private lemma meanfield_lower_bound_eq
   (hnonneg : ∀ β ∈ Ici β₀, 0 ≤ m β)
   (hβ : β₀ ≤ β) :
 -- imply
-  Real.sqrt (1 - (β₀ / β) ^ 2) ≤ m β := by
+  √(1 - (β₀ / β) ^ 2) ≤ m β := by
 -- proof
   apply StatMech.Sharpness.meanfield_lower_bound β₀ hβ₀ m hdiff hineq hzero hnonneg hβ
 

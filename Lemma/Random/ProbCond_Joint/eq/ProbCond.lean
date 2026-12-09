@@ -38,17 +38,17 @@ private lemma main
   have href_yy : ReferenceMeasure.measure (α := γ × γ) = (count : Measure (γ × γ)) := by
     change (ReferenceMeasure.measure (α := γ)).prod (ReferenceMeasure.measure (α := γ)) =
       (count : Measure (γ × γ))
-    rw [hγ, ← Count.eq.ProdCountS]
+    rw [hγ, ProdCountS.eq.Count]
   have href_xy : ReferenceMeasure.measure (α := α × γ) = (count : Measure (α × γ)) := by
     change (ReferenceMeasure.measure (α := α)).prod (ReferenceMeasure.measure (α := γ)) =
       (count : Measure (α × γ))
-    rw [hα, hγ, ← Count.eq.ProdCountS]
+    rw [hα, hγ, ProdCountS.eq.Count]
   have href_xyy : ReferenceMeasure.measure (α := α × (γ × γ)) =
       (count : Measure (α × γ × γ)) := by
     change (ReferenceMeasure.measure (α := α)).prod
         ((ReferenceMeasure.measure (α := γ)).prod (ReferenceMeasure.measure (α := γ))) =
       (count : Measure (α × (γ × γ)))
-    rw [hα, hγ, ← Count.eq.ProdCountS (α := γ) (β := γ), ← Count.eq.ProdCountS]
+    rw [hα, hγ, ProdCountS.eq.Count (α := γ) (β := γ), ProdCountS.eq.Count]
   have : IsProbabilityMeasure (π.map (x, y)) :=
     inferInstance
   have : IsProbabilityMeasure (π.map y) :=

@@ -374,7 +374,7 @@ lemma circulantHadamard_eigenvalue_abs
 -- given
   (hζ : IsPrimitiveRoot ζ n) :
 -- imply
-  ‖H.eigenvalue ζ j‖ = Real.sqrt n := by
+  ‖H.eigenvalue ζ j‖ = √n := by
 -- proof
   rw [← Real.sqrt_sq (norm_nonneg _)]
   congr 1
@@ -1044,8 +1044,8 @@ lemma dvd_ratio_isRootOfUnity
 -- given
   (hζ : IsPrimitiveRoot ζ (2 ^ (k + 1)))
   (hdvd : a ∣ b)
-  (ha : ∀ (σ : K →+* ℂ), ‖σ ((algebraMap (𝓞 K) K) a)‖ = Real.sqrt (2 ^ (k + 1)))
-  (hb : ∀ (σ : K →+* ℂ), ‖σ ((algebraMap (𝓞 K) K) b)‖ = Real.sqrt (2 ^ (k + 1))) :
+  (ha : ∀ (σ : K →+* ℂ), ‖σ ((algebraMap (𝓞 K) K) a)‖ = √(2 ^ (k + 1)))
+  (hb : ∀ (σ : K →+* ℂ), ‖σ ((algebraMap (𝓞 K) K) b)‖ = √(2 ^ (k + 1))) :
 -- imply
   ∃ (r : ℤ) (s : ℤ), s ^ 2 = 1 ∧ b = algebraMap ℤ (𝓞 K) s * hζ.toInteger ^ r.natAbs * a := by
 -- proof
@@ -1059,7 +1059,7 @@ lemma dvd_ratio_isRootOfUnity
       σ₀ ((algebraMap (𝓞 K) K) a) * σ₀ ((algebraMap (𝓞 K) K) c) := by
       rw [hc, map_mul, map_mul]
     rw [hc_eq, Complex.norm_mul, ha₀] at hb₀
-    have hsqrt_ne : Real.sqrt (2 ^ (k + 1)) ≠ 0 :=
+    have hsqrt_ne : √(2 ^ (k + 1)) ≠ 0 :=
       Real.sqrt_ne_zero'.mpr (by positivity)
     exact mul_left_cancel₀ hsqrt_ne (hb₀.trans (mul_one _).symm)
   have hc_int : IsIntegral ℤ ((algebraMap (𝓞 K) K) c) := c.2
@@ -1100,7 +1100,7 @@ lemma eigenvalue_ratio_eq_pm_zeta_pow
   haveI : NeZero (2 ^ (k + 1) : ℕ) := ⟨by positivity⟩
   have habs : ∀ (j : ZMod (2 ^ (k + 1))) (σ : K →+* ℂ),
     ‖σ ((algebraMap (𝓞 K) K) (eigenvalueOI H (hζ.toInteger) j))‖ =
-      Real.sqrt (2 ^ (k + 1)) := by
+      √(2 ^ (k + 1)) := by
     intro j σ
     rw [eigenvalueOI_map_eq_eigenvalue]
     rw [show (algebraMap (𝓞 K) K) hζ.toInteger = ζ from RingOfIntegers.map_mk ζ _]

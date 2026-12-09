@@ -192,7 +192,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 private lemma meroLeft : MeromorphicOn chapter7Entry20Left Set.univ := by
   have hEq : chapter7Entry20Left = (fun r : ℂ =>
     Complex.cpow (((6 * Real.pi : ℝ)) : ℂ) r /
-      ((((2 * Real.sqrt 3 : ℝ)) : ℂ) * Complex.Gamma r) *
+      ((((2 * √3 : ℝ)) : ℂ) * Complex.Gamma r) *
       (HurwitzZeta.hurwitzZeta a1 (1 - r) - HurwitzZeta.hurwitzZeta a2 (1 - r))) := by
     funext r
     simp only [chapter7Entry20Left, leftInner]
@@ -250,7 +250,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 -/
 @[path]
 private lemma sin_3k1 (k : ℕ) :
-  Real.sin (2 * Real.pi * (1/3 : ℝ) * ((3 * k + 1 : ℕ) : ℝ)) = Real.sqrt 3 / 2 := by
+  Real.sin (2 * Real.pi * (1/3 : ℝ) * ((3 * k + 1 : ℕ) : ℝ)) = √3 / 2 := by
   have harg : 2 * Real.pi * (1/3 : ℝ) * ((3 * k + 1 : ℕ) : ℝ) =
     2 * Real.pi / 3 + (k : ℝ) * (2 * Real.pi) := by
     push_cast
@@ -268,7 +268,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 -/
 @[path]
 private lemma sin_3k2 (k : ℕ) :
-  Real.sin (2 * Real.pi * (1/3 : ℝ) * ((3 * k + 2 : ℕ) : ℝ)) = -(Real.sqrt 3 / 2) := by
+  Real.sin (2 * Real.pi * (1/3 : ℝ) * ((3 * k + 2 : ℕ) : ℝ)) = -(√3 / 2) := by
   have harg : 2 * Real.pi * (1/3 : ℝ) * ((3 * k + 2 : ℕ) : ℝ) =
     Real.pi / 3 + Real.pi + (k : ℝ) * (2 * Real.pi) := by
     push_cast
@@ -291,7 +291,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 @[path]
 private lemma block_eq (s : ℂ) (k : ℕ) :
   (useries s (3 * k) + useries s (3 * k + 1) + useries s (3 * k + 2)) =
-    ↑(Real.sqrt 3 / 2) * fseries s k := by
+    ↑(√3 / 2) * fseries s k := by
   unfold useries fseries
   rw [sin_3k k, sin_3k1 k, sin_3k2 k]
   simp only [Complex.ofReal_zero, zero_div]
@@ -428,23 +428,23 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 @[path]
 private lemma triplication {s : ℂ} (hs : 1 < s.re) :
   HurwitzZeta.hurwitzZetaOdd a1 s =
-    (3 : ℂ) ^ s / ((Real.sqrt 3 : ℝ) : ℂ) * HurwitzZeta.sinZeta a1 s := by
+    (3 : ℂ) ^ s / ((√3 : ℝ) : ℂ) * HurwitzZeta.sinZeta a1 s := by
   have hmem : (1/3 : ℝ) ∈ Set.Icc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   have huH : HasSum (useries s) (HurwitzZeta.sinZeta a1 s) :=
     HurwitzZeta.hasSum_nat_sinZeta (1/3 : ℝ) hs
   have htH : HasSum (oddseries s) (HurwitzZeta.hurwitzZetaOdd a1 s) :=
     HurwitzZeta.hasSum_nat_hurwitzZetaOdd_of_mem_Icc hmem hs
-  have hsqrt : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0 := by
-    have hpos : (0 : ℝ) < Real.sqrt 3 := by positivity
+  have hsqrt : ((√3 : ℝ) : ℂ) ≠ 0 := by
+    have hpos : (0 : ℝ) < √3 := by positivity
     exact_mod_cast ne_of_gt hpos
-  have hconv : ((Real.sqrt 3 / 2 : ℝ) : ℂ) = ((Real.sqrt 3 : ℝ) : ℂ) / 2 := by
+  have hconv : ((√3 / 2 : ℝ) : ℂ) = ((√3 : ℝ) : ℂ) / 2 := by
     push_cast
     ring
   have hOdd : HurwitzZeta.hurwitzZetaOdd a1 s =
     (3 : ℂ) ^ s / 2 * ∑' k, fseries s k := by
     rw [← htH.tsum_eq, tsum_congr (fun n => term_eq n s), tsum_mul_left]
   have hSin : HurwitzZeta.sinZeta a1 s =
-    ((Real.sqrt 3 : ℝ) : ℂ) / 2 * ∑' k, fseries s k := by
+    ((√3 : ℝ) : ℂ) / 2 * ∑' k, fseries s k := by
     rw [← huH.tsum_eq, fiber_tsum s huH.summable, tsum_congr (fun k => block_eq s k),
       tsum_mul_left, hconv]
   rw [hOdd, hSin]
@@ -459,7 +459,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 -/
 @[path]
 private lemma hLform (r : ℂ) : chapter7Entry20Left r =
-  ((((6*Real.pi:ℝ))):ℂ)^r / (((((2*Real.sqrt 3:ℝ))):ℂ) * Complex.Gamma r) *
+  ((((6*Real.pi:ℝ))):ℂ)^r / (((((2*√3:ℝ))):ℂ) * Complex.Gamma r) *
     (2 * HurwitzZeta.hurwitzZetaOdd a1 (1 - r)) := by
   unfold chapter7Entry20Left
   rw [leftInner r, Hdiff_eq_two_odd]
@@ -501,9 +501,9 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 -/
 @[path]
 private lemma hTripInv {r : ℂ} (hs : 1 < r.re) (hBr : (3 : ℂ) ^ r ≠ 0)
-  (hsqrt : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0) :
+  (hsqrt : ((√3 : ℝ) : ℂ) ≠ 0) :
   HurwitzZeta.sinZeta a1 r =
-    ((Real.sqrt 3:ℝ):ℂ) / (3:ℂ)^r * HurwitzZeta.hurwitzZetaOdd a1 r := by
+    ((√3:ℝ):ℂ) / (3:ℂ)^r * HurwitzZeta.hurwitzZetaOdd a1 r := by
   have hT := triplication hs
   rw [hT]
   field_simp
@@ -545,11 +545,11 @@ private lemma agree_on_Re_gt_one {r : ℂ} (hs : 1 < r.re) :
     rw [Complex.cpow_eq_zero_iff] at h
     exact h2pi h.1
   have hG : Complex.Gamma r ≠ 0 := Complex.Gamma_ne_zero hr
-  have hsqrt : ((Real.sqrt 3 : ℝ) : ℂ) ≠ 0 := by
-    have hpos : (0 : ℝ) < Real.sqrt 3 := by positivity
+  have hsqrt : ((√3 : ℝ) : ℂ) ≠ 0 := by
+    have hpos : (0 : ℝ) < √3 := by positivity
     exact_mod_cast ne_of_gt hpos
-  have hD : (((2 * Real.sqrt 3 : ℝ)) : ℂ) ≠ 0 := by
-    have hpos : (0 : ℝ) < 2 * Real.sqrt 3 := by positivity
+  have hD : (((2 * √3 : ℝ)) : ℂ) ≠ 0 := by
+    have hpos : (0 : ℝ) < 2 * √3 := by positivity
     exact_mod_cast ne_of_gt hpos
   have hL := hLform r
   have hR := hRform r
@@ -569,7 +569,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry20Generalizedbernoullisum
 -/
 @[path]
 private lemma hEqLeftProd : chapter7Entry20Left = (fun r : ℂ =>
-  Complex.cpow ((((6*Real.pi:ℝ))):ℂ) r * ((((2*Real.sqrt 3:ℝ))):ℂ)⁻¹ *
+  Complex.cpow ((((6*Real.pi:ℝ))):ℂ) r * ((((2*√3:ℝ))):ℂ)⁻¹ *
     (Complex.Gamma r)⁻¹ *
     (HurwitzZeta.hurwitzZeta a1 (1 - r) - HurwitzZeta.hurwitzZeta a2 (1 - r))) := by
   funext r

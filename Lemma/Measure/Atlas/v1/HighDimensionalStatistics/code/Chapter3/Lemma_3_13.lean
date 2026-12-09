@@ -372,10 +372,10 @@ namespace Chapter3
 lemma sqrt2_factor
   {a b : ℝ} :
 -- imply
-  Real.sqrt 2 * a * (Real.sqrt 2 * b) = 2 * (a * b) := by
+  √2 * a * (√2 * b) = 2 * (a * b) := by
 -- proof
-  have h : Real.sqrt 2 * Real.sqrt 2 = 2 := Real.mul_self_sqrt (by norm_num : (2 : ℝ) ≥ 0)
-  have eq : Real.sqrt 2 * a * (Real.sqrt 2 * b) = (Real.sqrt 2 * Real.sqrt 2) * (a * b) := by ring
+  have h : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num : (2 : ℝ) ≥ 0)
+  have eq : √2 * a * (√2 * b) = (√2 * √2) * (a * b) := by ring
   rw [eq, h]
 
 end Chapter3

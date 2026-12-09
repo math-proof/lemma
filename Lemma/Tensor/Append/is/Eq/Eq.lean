@@ -31,7 +31,7 @@ private lemma main
   ·
     intro h
     have hd : (Tensor.vstack A B).data = (Tensor.vstack C D).data :=
-      (Tensor.Eq.is.EqDataS _ _).mp h
+      EqDataS.of.Eq h
     have hAB := DataAppend.as.AppendDataS A B
     have hCD := DataAppend.as.AppendDataS C D
     have happ : A.data ++ B.data ≃ C.data ++ D.data :=
@@ -54,4 +54,4 @@ private lemma main
 
 
 -- created on 2020-08-28
--- updated on 2026-10-26
+-- updated on 2026-12-09

@@ -10,7 +10,9 @@
         <button class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]) }" :title="selectedPath" @click.stop="togglePathMenu(idx)">{{ seg }}<span v-if="idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
         <div v-if="pathMenuIdx === idx" class="path-menu" @click.stop>
           <div v-for="row in menuRows" :key="row.kind + ':' + row.path"
-               class="path-menu-item" :class="{ 'path-menu-dir': row.kind === 'dir', active: row.kind === 'file' && row.path === selectedPath }"
+               class="path-menu-item"
+               :class="{ 'path-menu-dir': row.kind === 'dir', active: row.kind === 'file' && row.path === selectedPath, current: row.kind === 'dir' && row.path === currentChild }"
+               :data-path="row.path"
                :style="{ paddingLeft: (8 + row.depth * 14) + 'px' }"
                @click="row.kind === 'dir' ? toggleMenuFolder(row.path) : pickFile(row.path)">
             <span v-if="row.kind === 'dir'" class="pm-chevron" :class="{ open: row.open }">›</span>
@@ -51,6 +53,13 @@ const self = new Vue({
   computed: {
     pathParts() {
       return (this.selectedPath || "").split("/");
+    },
+    /* The entry that continues the open file's path at the level of the
+       dropdown currently open (its parent segment's child). */
+    currentChild() {
+      if (this.pathMenuIdx == null)
+        return "";
+      return this.pathParts.slice(0, this.pathMenuIdx + 1).join("/");
     },
     /* Flattened rows of the breadcrumb dropdown tree (folders expand inline). */
     menuRows() {
@@ -104,19 +113,30 @@ const self = new Vue({
       this.menuRoot = this.pathParts.slice(0, idx).join("/");
       this.menuTreeOpen = {};
       this.menuData = {};
-      this.loadMenuDir(this.menuRoot);
+      this.loadMenuDir(this.menuRoot, true);
     },
-    loadMenuDir(dir) {
+    loadMenuDir(dir, reveal) {
       axios.get("api/dir-list.json", { params: { dir: dir || "" } })
         .then(({ data }) => {
           const children = (data && data.ok)
             ? { dirs: data.dirs || [], files: data.files || [] }
             : { dirs: [], files: [] };
           this.menuData = { ...this.menuData, [dir]: children };
+          if (reveal) this.$nextTick(this.revealCurrent);
         })
         .catch(() => {
           this.menuData = { ...this.menuData, [dir]: { dirs: [], files: [] } };
         });
+    },
+    /* Scroll the dropdown straight to the current file (or the folder on its
+       path), like VSCode's breadcrumb picker, instead of opening at the top. */
+    revealCurrent() {
+      const menu = this.$el && this.$el.querySelector(".path-menu");
+      if (!menu) return;
+      const target = menu.querySelector(".path-menu-item.current, .path-menu-item.active");
+      if (!target) return;
+      const top = target.offsetTop - (menu.clientHeight - target.offsetHeight) / 2;
+      menu.scrollTop = Math.max(0, top);
     },
     /* Expand/collapse a folder inside the dropdown (VSCode: tree, not list). */
     toggleMenuFolder(path) {
@@ -135,7 +155,7 @@ const self = new Vue({
   },
 });
 
-const { pathParts, menuRows, pathMenuIdx, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
+const { pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMenuFolder, pickFile } = self.globals;
 </script>
 
 <style scoped>
@@ -188,5 +208,6 @@ const { pathParts, menuRows, pathMenuIdx, togglePathMenu, toggleMenuFolder, pick
 .pm-chevron.open { transform: rotate(90deg); }
 .path-menu-item:hover { background: #04395e; color: #ffffff; }
 .path-menu-item.active { background: #094771; color: #ffffff; }
+.path-menu-item.current { background: #094771; color: #ffffff; }
 .path-menu-empty { padding: 4px 12px; color: #858585; }
 </style>

@@ -52,7 +52,7 @@ private lemma main
     hEbound x (hxE.trans hx) hxgoodE
   have hgx : 0 < wimanGrowth f x := hpos x (hxP.trans hx)
   have hsqrt :
-    Real.sqrt (wimanGrowth f x ^ (81 / 64 : ℝ)) =
+    √(wimanGrowth f x ^ (81 / 64 : ℝ)) =
       wimanGrowth f x ^ (81 / 128 : ℝ) := by
     rw [Real.sqrt_eq_rpow, ← Real.rpow_mul hgx.le]
     congr 1
@@ -62,10 +62,10 @@ private lemma main
       (wimanTerm_le_wimanMaximumTerm (f := f) (r := Real.exp x) (n := 0) hf)
   calc
     _ ≤ 8 * wimanMaximumTerm f (Real.exp x) *
-        (1 + Real.sqrt (iteratedDeriv 2 (wimanGrowth f) x)) :=
+        (1 + √(iteratedDeriv 2 (wimanGrowth f) x)) :=
       wimanMajorant_le_eight_mul_maximumTerm (f := f) (x := x) hf
     _ ≤ 8 * wimanMaximumTerm f (Real.exp x) *
-      (1 + Real.sqrt (wimanGrowth f x ^ (81 / 64 : ℝ))) := by
+      (1 + √(wimanGrowth f x ^ (81 / 64 : ℝ))) := by
       exact mul_le_mul_of_nonneg_left
         (add_le_add_right (Real.sqrt_le_sqrt hsecond) 1)
         (mul_nonneg (by norm_num) hmaximumNonneg)

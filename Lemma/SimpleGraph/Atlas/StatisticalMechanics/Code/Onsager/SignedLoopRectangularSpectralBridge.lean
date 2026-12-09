@@ -284,7 +284,7 @@ private lemma norm_root_kwGraphTransition_canonical_le_eq
   (hweight : ∀ edge, ‖edgeWeight edge‖ ≤ q)
   (halpha : alpha ∈ (kwGraphTransition (ons_rectDualGraph M N) edgeWeight (ons_rectDualStraightLineEmbedding M N).turnPhase).charpoly.roots) :
 -- imply
-  ‖alpha‖ ≤ (Real.sqrt 2 + 1) * q := by
+  ‖alpha‖ ≤ (√2 + 1) * q := by
 -- proof
   apply StatMech.Onsager.norm_root_kwGraphTransition_canonical_le M N edgeWeight q hq hweight alpha halpha
 

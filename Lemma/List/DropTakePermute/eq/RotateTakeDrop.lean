@@ -12,7 +12,7 @@ private lemma main
 -- imply
   ((s.permute i d).take (i + d + 1)).drop i = ((s.drop i).take (d + 1)).rotate 1 := by
 -- proof
-  rw [← TakeDropPermute.eq.RotateTakeDrop]
+  rw [RotateTakeDrop.eq.TakeDropPermute]
   rw [TakeDrop.eq.DropTake]
   grind
 

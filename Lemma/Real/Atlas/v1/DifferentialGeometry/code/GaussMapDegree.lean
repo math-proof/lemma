@@ -91,13 +91,13 @@ lemma det_jacobian_formula
   (hG_pos : 0 < (augmentedMatrix Df ν_tilde).det)
   (hG_sq : (augmentedMatrix Df ν_tilde).det ^ 2 = (Dfᵀ * Df).det) :
 -- imply
-  H.det = (augmentedMatrix Dφf ν_tilde).det / Real.sqrt ((Dfᵀ * Df).det) := by
+  H.det = (augmentedMatrix Dφf ν_tilde).det / √((Dfᵀ * Df).det) := by
 -- proof
   have hdet_aug := det_augmented_eq_det_mul H Df ν_tilde
   rw [hchain] at hdet_aug
   have hG_ne_zero : (augmentedMatrix Df ν_tilde).det ≠ 0 := ne_of_gt hG_pos
   have hG_nonneg : (0 : ℝ) ≤ (augmentedMatrix Df ν_tilde).det := le_of_lt hG_pos
-  have hG_eq_sqrt : (augmentedMatrix Df ν_tilde).det = Real.sqrt ((Dfᵀ * Df).det) := by
+  have hG_eq_sqrt : (augmentedMatrix Df ν_tilde).det = √((Dfᵀ * Df).det) := by
     rw [← hG_sq, Real.sqrt_sq hG_nonneg]
   rw [hdet_aug, hG_eq_sqrt, mul_div_cancel_right₀ _ (ne_of_gt (by rwa [← hG_eq_sqrt]))]
 
@@ -217,7 +217,7 @@ lemma det_jacobian_formula_geometric
   (hpos : 0 < (augmentedMatrix (Φ.sourceJacobian u) ν_tilde).det)
   (hchain : (Φ.sourceJacobian u) * (Φ.jacobianMatrix u) = Φ.composedJacobian u) :
 -- imply
-  Φ.jacobianDet u = (augmentedMatrix (Φ.composedJacobian u) ν_tilde).det / Real.sqrt ((gramMatrix n Φ.σ u).det) := by
+  Φ.jacobianDet u = (augmentedMatrix (Φ.composedJacobian u) ν_tilde).det / √((gramMatrix n Φ.σ u).det) := by
 -- proof
   have hGram : gramMatrix n Φ.σ u = (Φ.sourceJacobian u)ᵀ * (Φ.sourceJacobian u) := by
     ext i j
@@ -247,7 +247,7 @@ lemma det_jacobian_formula_geometric_target
   (hpos : 0 < (augmentedMatrix (Φ.sourceJacobian u) (Φ.ν_tilde (Φ.h u))).det)
   (hu : u ∈ Φ.domainU) :
 -- imply
-  Φ.jacobianDet u = (augmentedMatrix (Φ.composedJacobian u) (Φ.ν_tilde (Φ.h u))).det / Real.sqrt ((gramMatrix n Φ.σ u).det) := by
+  Φ.jacobianDet u = (augmentedMatrix (Φ.composedJacobian u) (Φ.ν_tilde (Φ.h u))).det / √((gramMatrix n Φ.σ u).det) := by
 -- proof
   have hchain : (Φ.sourceJacobian u) * (Φ.jacobianMatrix u) =
     Φ.composedJacobian u := Φ.chain_rule_matrices u hu

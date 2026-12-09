@@ -3,6 +3,11 @@ import XMLParser from "./xml.js";
 import NewLineParser from "./newline.js";
 
 class Markdown extends MatchTrait(IndentedNode) {
+    /** Stable Vue component name. The production bundle shortens `constructor.name`. */
+    get func() {
+        return this.constructor.typeName || super.func;
+    }
+
     get kwargs_list() {
         return [];
     }
@@ -1944,7 +1949,20 @@ class MarkdownLI extends MarkdownArgs {
         return this.text + ' ' + Array(this.args.length).fill('%s').join('');
     }
 
+    /* Keep a following paragraph inside this bullet, on the next line, at the
+       bullet's own indent. A blank line still ends the list. */
+    continueInsideItem(...kwargs) {
+        this.push(new MarkdownBR(this.indent, 0));
+        const text = new MarkdownText('', 0, ...kwargs);
+        this.push(text);
+        return text;
+    }
+
     insert_newline(caret, newline_count, indent, next, ...kwargs) {
+        const nextChar = typeof next === 'string' ? next : '';
+        const continuesList = /^[-*0-9]/.test(nextChar);
+        const leavesList = newline_count > 1 && !continuesList;
+        const breakInside = newline_count === 1 && indent === 0 && nextChar !== '' && !continuesList;
         if (caret instanceof MarkdownText) {
             var m;
             if (m = caret.text.match(MarkdownPreCode.code_start_regex))
@@ -1960,7 +1978,7 @@ class MarkdownLI extends MarkdownArgs {
             }
             if (m = caret.text.match(MarkdownHR.regex))
                 return this.insert_hr(caret, m, ...kwargs);
-            if (newline_count > 1 && !next.match(/[-*0-9]/)) {
+            if (leavesList) {
                 caret = indent? new MarkdownText(' '.repeat(indent), 0, ...kwargs) : new MarkdownCaret(indent, ...kwargs);
                 caret.start_idx += newline_count;
                 var self = this;
@@ -1973,15 +1991,33 @@ class MarkdownLI extends MarkdownArgs {
                     self.push(caret);
                 else
                     self.push(new MarkdownP([caret], indent));
+                return caret;
             }
+            if (breakInside)
+                return this.continueInsideItem(...kwargs);
+            caret.text += "\n".repeat(newline_count) + ' '.repeat(indent);
+            return caret;
+        }
+        if (leavesList) {
+            caret = indent? new MarkdownText(' '.repeat(indent), 0, ...kwargs) : new MarkdownCaret(indent, ...kwargs);
+            caret.start_idx += newline_count;
+            var self = this;
+            let hit = false;
+            while (self instanceof MarkdownLI && indent <= self.indent) {
+                self = self.parent.parent;
+                hit = true;
+            }
+            if (hit)
+                self.push(caret);
             else
-                caret.text += "\n".repeat(newline_count) + ' '.repeat(indent);
+                self.push(new MarkdownP([caret], indent));
+            return caret;
         }
-        else {
-            caret = new MarkdownText("\n".repeat(newline_count) + ' '.repeat(indent), indent, ...kwargs);
-            this.push(caret);
-        }
-        return caret;
+        if (breakInside)
+            return this.continueInsideItem(...kwargs);
+        const text = new MarkdownText("\n".repeat(newline_count) + ' '.repeat(indent), indent, ...kwargs);
+        this.push(text);
+        return text;
     }
 
     insert_li(indent, text, child_indent, ...kwargs) {
@@ -2832,5 +2868,34 @@ export default class MarkdownParser extends AbstractParser {
         return isinstance(caret, MarkdownText);
     }
 }
+
+for (const [cls, name] of [
+    [MarkdownA, 'MarkdownA'],
+    [MarkdownB, 'MarkdownB'],
+    [MarkdownI, 'MarkdownI'],
+    [MarkdownH, 'MarkdownH'],
+    [MarkdownP, 'MarkdownP'],
+    [MarkdownS, 'MarkdownS'],
+    [MarkdownUL, 'MarkdownUL'],
+    [MarkdownOL, 'MarkdownOL'],
+    [MarkdownLI, 'MarkdownLI'],
+    [MarkdownTR, 'MarkdownTR'],
+    [MarkdownTH, 'MarkdownTH'],
+    [MarkdownTD, 'MarkdownTD'],
+    [MarkdownHR, 'MarkdownHR'],
+    [MarkdownBR, 'MarkdownBR'],
+    [MarkdownIMG, 'MarkdownIMG'],
+    [MarkdownCODE, 'MarkdownCODE'],
+    [MarkdownSPAN, 'MarkdownSPAN'],
+    [MarkdownTABLE, 'MarkdownTABLE'],
+    [MarkdownText, 'MarkdownText'],
+    [MarkdownPreCode, 'MarkdownPreCode'],
+    [MarkdownLatex, 'MarkdownLatex'],
+    [MarkdownBLOCKQUOTE, 'MarkdownBLOCKQUOTE'],
+    [MarkdownCheckbox, 'MarkdownCheckbox'],
+    [MarkdownBracket, 'MarkdownBracket'],
+    [MarkdownArgsBarSeparated, 'MarkdownArgsBarSeparated'],
+])
+    cls.typeName = name;
 
 console.log('import markdown.js');

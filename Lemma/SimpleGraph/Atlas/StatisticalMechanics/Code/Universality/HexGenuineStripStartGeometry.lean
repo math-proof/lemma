@@ -113,7 +113,7 @@ private lemma hexGenuineStrip_mid_Tp_eq_halfStep_two_eq :
 @[path]
 private lemma hexGenuineStrip_halfStep_zero_re_eq :
 -- imply
-  (halfStep 0).re = Real.sqrt 3 / 4 := by
+  (halfStep 0).re = √3 / 4 := by
 -- proof
   apply StatMech.Universality.hexGenuineStrip_halfStep_zero_re
 
@@ -123,7 +123,7 @@ private lemma hexGenuineStrip_halfStep_zero_re_eq :
 @[path]
 private lemma hexGenuineStrip_halfStep_two_re_eq :
 -- imply
-  (halfStep 2).re = -(Real.sqrt 3 / 4) := by
+  (halfStep 2).re = -(√3 / 4) := by
 -- proof
   apply StatMech.Universality.hexGenuineStrip_halfStep_two_re
 

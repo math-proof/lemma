@@ -54,7 +54,7 @@ private lemma hexRegionCls_topslant_eq
   {R : HexRegion}
   {z : ℂ}
 -- given
-  (hz : Real.sqrt 3 * z.im = R.slant + z.re)
+  (hz : √3 * z.im = R.slant + z.re)
   (hne : z ≠ R.start)
   (hl : z.re ≠ 0)
   (hr : z.re ≠ R.width) :
@@ -71,11 +71,11 @@ private lemma hexRegionCls_botslant_eq
   {R : HexRegion}
   {z : ℂ}
 -- given
-  (hz : Real.sqrt 3 * z.im = -(R.slant + z.re))
+  (hz : √3 * z.im = -(R.slant + z.re))
   (hne : z ≠ R.start)
   (hl : z.re ≠ 0)
   (hr : z.re ≠ R.width)
-  (ht : Real.sqrt 3 * z.im ≠ R.slant + z.re) :
+  (ht : √3 * z.im ≠ R.slant + z.re) :
 -- imply
   hexRegionCls R z = 3 := by
 -- proof
@@ -117,7 +117,7 @@ private lemma hexRegionCls_eq_two_imp_eq
 -- given
   (h : hexRegionCls R z = 2) :
 -- imply
-  Real.sqrt 3 * z.im = R.slant + z.re := by
+  √3 * z.im = R.slant + z.re := by
 -- proof
   apply StatMech.Universality.hexRegionCls_eq_two_imp R z h
 
@@ -131,7 +131,7 @@ private lemma hexRegionCls_eq_three_imp_eq
 -- given
   (h : hexRegionCls R z = 3) :
 -- imply
-  Real.sqrt 3 * z.im = -(R.slant + z.re) := by
+  √3 * z.im = -(R.slant + z.re) := by
 -- proof
   apply StatMech.Universality.hexRegionCls_eq_three_imp R z h
 
@@ -260,7 +260,7 @@ private lemma hexCell_mid_zero_re_eq
   [DecidableEq V]
   {c : ℂ} :
 -- imply
-  ((hexCell c).mid (0 : Fin 1) (0 : Fin 3)).re = Real.sqrt 3 / 4 := by
+  ((hexCell c).mid (0 : Fin 1) (0 : Fin 3)).re = √3 / 4 := by
 -- proof
   apply StatMech.Universality.hexCell_mid_zero_re c
 

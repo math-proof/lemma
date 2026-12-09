@@ -128,7 +128,7 @@ private lemma directional_sqrt_trick_eq
   (hBm : MeasurableSet B)
   (hBA : mu.real B ≤ mu.real A) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (A ∪ B)) ≤ mu.real A := by
+  1 - √(1 - mu.real (A ∪ B)) ≤ mu.real A := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.directional_sqrt_trick mu hFKG hA hB hAm hBm hBA
 
@@ -198,7 +198,7 @@ private lemma lowerBoundaryRay_directional_sqrt_trick_eq
   (hFKG : IsFKG mu)
   (hcomp : mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.upperBoundaryRayVertices r s)) ≤ mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s))) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
+  1 - √(1 - mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.rightHalfPlaneBoundaryVertices r))) ≤ mu.real (P.setConnectionWithin (E.rightHalfPlaneVertices r) S (E.lowerBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.lowerBoundaryRay_directional_sqrt_trick E mu hFKG r s S hcomp
 

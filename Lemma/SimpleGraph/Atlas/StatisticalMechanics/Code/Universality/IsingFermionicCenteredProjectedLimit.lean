@@ -52,7 +52,7 @@ private lemma fkIsingExpandingBoundarySquareCenteredFullObservable_tendsto_of_lo
   (i j : ∀ k, Fin (2 * fkIsingExpandingSquareSide k))
   (hposition : Tendsto (fun k => (starRingEnd Complex) (isingCenteredRadialGridPosition (fkIsingExpandingSquareScale k) (fkIsingExpandingSquareSide k) (i k).1 (j k).1)) atTop (nhds z)) :
 -- imply
-  Tendsto (fun k => fkIsingSquareBoundaryCenteredRadialPatchFullObservable (fkIsingExpandingSquareSide k) (fkIsingExpandingSquareSide_pos k) (i k) (j k) / (Real.sqrt (2 * fkIsingExpandingSquareMesh k) : Complex)) atTop (nhds (target z)) := by
+  Tendsto (fun k => fkIsingSquareBoundaryCenteredRadialPatchFullObservable (fkIsingExpandingSquareSide k) (fkIsingExpandingSquareSide_pos k) (i k) (j k) / (√(2 * fkIsingExpandingSquareMesh k) : Complex)) atTop (nhds (target z)) := by
 -- proof
   apply StatMech.Universality.fkIsingExpandingBoundarySquareCenteredFullObservable_tendsto_of_locallyUniform target hlimit htarget i j z hposition
 

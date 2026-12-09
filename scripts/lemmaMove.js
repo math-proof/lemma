@@ -222,10 +222,6 @@ function renameModule(from, to) {
 
   const source = fs.readFileSync(srcFile, 'utf8');
   const created = /^-- created on[^\S\r\n]*(\d{4}-\d\d-\d\d)\r?$/m.exec(source)?.[1];
-  if (created && created < '2024-07-01') {
-    console.warn('warning: ' + srcFile + ': -- created on ' + created + ' is earlier than 2024-07-01');
-    console.warn('@py: follow py/AGENTS.md (ps1/run.ps1 -> http://localhost:8080/py/ -> commit and push).');
-  }
   const now = new Date();
   const today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(datePart).join('-');
   const parent = path.dirname(dstFile);
@@ -319,6 +315,11 @@ function renameModule(from, to) {
 
   updateMysql(src, realDst, sublemma);
   logRename(src, realDst, dst, sublemma, now, today);
+
+  if (created && created < '2024-07-01') {
+    console.warn('warning: ' + srcFile + ': -- created on ' + created + ' is earlier than 2024-07-01');
+    console.warn('@py: ' + srcFile + ' was renamed to ' + dstFile + '; follow py/AGENTS.md (ps1/run.ps1 -> http://localhost:8080/py/ -> commit and push).');
+  }
 }
 
 try {

@@ -62,7 +62,7 @@ lemma gaussian_peak_lower_bound
   {X : CompactKahlerData}
   {X : CompactKahlerData} :
 -- imply
-  ∃ c : ℝ, c > 0 ∧ ∀ k : ℕ, 1 < k → ∀ p q : X.M, @Dist.dist X.M X.metricInst.toDist p q ≤ 1 / Real.sqrt (↑k) → c ≤ ‖(gaussianPeakSection X).section_ k p q‖ := by
+  ∃ c : ℝ, c > 0 ∧ ∀ k : ℕ, 1 < k → ∀ p q : X.M, @Dist.dist X.M X.metricInst.toDist p q ≤ 1 / √(↑k) → c ≤ ‖(gaussianPeakSection X).section_ k p q‖ := by
 -- proof
   refine ⟨Real.exp (-(1:ℝ)/4), exp_pos _, ?_⟩
   intro k hk p q hdist
@@ -73,10 +73,10 @@ lemma gaussian_peak_lower_bound
   have hdist_nn : (0 : ℝ) ≤ @Dist.dist X.M X.metricInst.toDist p q :=
     @dist_nonneg X.M X.metricInst.toPseudoMetricSpace p q
   have hd_sq : (@Dist.dist X.M X.metricInst.toDist p q) ^ 2 ≤ 1 / ↑k := by
-    have h2 : (@Dist.dist X.M X.metricInst.toDist p q) ^ 2 ≤ (1 / Real.sqrt ↑k) ^ 2 :=
+    have h2 : (@Dist.dist X.M X.metricInst.toDist p q) ^ 2 ≤ (1 / √(↑k)) ^ 2 :=
       sq_le_sq' (by linarith) hdist
-    calc _ ≤ (1 / Real.sqrt ↑k) ^ 2 := h2
-      _ = 1 / (Real.sqrt ↑k) ^ 2 := by ring
+    calc _ ≤ (1 / √(↑k)) ^ 2 := h2
+      _ = 1 / (√(↑k)) ^ 2 := by ring
       _ = 1 / ↑k := by rw [sq_sqrt (le_of_lt hk')]
   have hkd : (↑k : ℝ) * (@Dist.dist X.M X.metricInst.toDist p q) ^ 2 ≤ 1 :=
     calc (↑k : ℝ) * _ ≤ ↑k * (1 / ↑k) := mul_le_mul_of_nonneg_left hd_sq (le_of_lt hk')

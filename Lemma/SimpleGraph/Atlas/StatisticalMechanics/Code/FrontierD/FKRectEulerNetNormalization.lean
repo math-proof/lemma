@@ -15,7 +15,7 @@ private lemma fkRectRandomClusterWeight_critical_eq_loop_netIndicator_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * Real.sqrt q ^ fkRectMedialLoopCount R omega * q ^ fkRectNetIndicator R omega := by
+  fkRectRandomClusterWeight R (fkRectCriticalP q) q omega = fkRectCriticalLoopNormalization R q * √q ^ fkRectMedialLoopCount R omega * q ^ fkRectNetIndicator R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectRandomClusterWeight_critical_eq_loop_netIndicator R hq omega
 
@@ -30,7 +30,7 @@ private lemma fkRectZeroTurnEulerResidual_eq_netIndicator_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  fkRectZeroTurnEulerResidual R q omega = (2 / Real.sqrt q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega := by
+  fkRectZeroTurnEulerResidual R q omega = (2 / √q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectZeroTurnEulerResidual_eq_netIndicator R hq omega
 
@@ -45,7 +45,7 @@ private lemma fkRectAllOrientedLoopTilt_eq_zeroTurn_netIndicator_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = ((2 / Real.sqrt q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega) / Real.sqrt q ^ (R.width * R.height : Nat) := by
+  let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) fkRectAllOrientedLoopTilt R q lam omega = ((2 / √q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega) / √q ^ (R.width * R.height : Nat) := by
 -- proof
   apply StatMech.FrontierD.fkRectAllOrientedLoopTilt_eq_zeroTurn_netIndicator_fkQgt4 R hq omega
 
@@ -73,7 +73,7 @@ private lemma fkRectAllSectorNormalization_eq_zeroTurnNetExpectation_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  fkRectAllSectorNormalization R q = ∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * ((2 / Real.sqrt q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega) := by
+  fkRectAllSectorNormalization R q = ∑ omega : R.Configuration, fkRectCriticalRandomClusterProb R q omega * ((2 / √q) ^ fkRectZeroTurnLoopCount R omega / q ^ fkRectNetIndicator R omega) := by
 -- proof
   apply StatMech.FrontierD.fkRectAllSectorNormalization_eq_zeroTurnNetExpectation R hq
 

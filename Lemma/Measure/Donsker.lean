@@ -119,11 +119,11 @@ lemma donskerProcess_apply_eq
     if Nat.floor ((n : ℝ) * t.1) < n then
     X (Nat.floor ((n : ℝ) * t.1)) ω *
     ((n : ℝ) * t.1 - Nat.floor ((n : ℝ) * t.1))
-    else 0) / Real.sqrt (n : ℝ) := by
+    else 0) / √(n : ℝ) := by
 -- proof
   simp only [donskerProcess, hn, ↓reduceIte]
   simp only [ContinuousMap.smul_apply, ContinuousMap.sum_apply]
-  change (Real.sqrt (n : ℝ))⁻¹ *
+  change (√(n : ℝ))⁻¹ *
     (∑ i ∈ Finset.range n, X i ω * donskerWeight n i t) = _
   rw [donsker_weighted_sum_eq]
   ring
@@ -373,7 +373,7 @@ namespace MathlibExt.Probability.DonskerWanted
 @[path]
 private lemma bsum_eq_sub {Ω : Type*} (a b : ℝ) (hab : a ≤ b)
   (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
-  bsum a b n X ω = (Real.sqrt (n : ℝ))⁻¹ *
+  bsum a b n X ω = (√(n : ℝ))⁻¹ *
     ((∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * b)), X i ω) -
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * a)), X i ω) := by
   have hfloor : Nat.floor ((n : ℝ) * a) ≤ Nat.floor ((n : ℝ) * b) :=
@@ -553,11 +553,11 @@ private lemma normalized_brownian_increment_hasLaw
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
   (B : NNReal → Ω' → ℝ) (hB : IsPreBrownianReal B P')
   (a b : NNReal) (hab : a < b) :
-  HasLaw (fun ω => (B b ω - B a ω) / Real.sqrt ((b : ℝ) - (a : ℝ)))
+  HasLaw (fun ω => (B b ω - B a ω) / √((b : ℝ) - (a : ℝ)))
     (gaussianReal 0 1) P' := by
   have hd : 0 < (b : ℝ) - (a : ℝ) := sub_pos.mpr (by exact_mod_cast hab)
   have hinc := hB.hasLaw_sub b a
-  convert gaussianReal_div_const hinc (Real.sqrt ((b : ℝ) - (a : ℝ))) using 1
+  convert gaussianReal_div_const hinc (√((b : ℝ) - (a : ℝ))) using 1
   congr 2
   · simp
   · ext
@@ -582,11 +582,11 @@ private lemma bsum_tendstoInDistribution_of_lt
   TendstoInDistribution (fun n => bsum a b n X) atTop (B b - B a)
     (fun _ => P) P' := by
   let d : ℝ := (b : ℝ) - (a : ℝ)
-  let G : Ω' → ℝ := fun ω => (B b ω - B a ω) / Real.sqrt d
+  let G : Ω' → ℝ := fun ω => (B b ω - B a ω) / √d
   let W : ℕ → Ω → ℝ := fun m ω =>
-    (Real.sqrt (m : ℝ))⁻¹ * ∑ i ∈ Finset.range m, X i ω
+    (√(m : ℝ))⁻¹ * ∑ i ∈ Finset.range m, X i ω
   let m : ℕ → ℕ := bsize a b
-  let r : ℕ → ℝ := fun n => Real.sqrt (m n : ℝ) / Real.sqrt (n : ℝ)
+  let r : ℕ → ℝ := fun n => √(m n : ℝ) / √(n : ℝ)
   have ha : 0 ≤ (a : ℝ) := a.2
   have habR : (a : ℝ) < (b : ℝ) := by exact_mod_cast hab
   have hd : 0 < d := sub_pos.mpr habR
@@ -601,23 +601,23 @@ private lemma bsum_tendstoInDistribution_of_lt
     tid_reindex hclt m hm
   have hratio : Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop (𝓝 d) :=
     bsize_ratio_tendsto a b ha habR.le
-  have hr : Tendsto r atTop (𝓝 (Real.sqrt d)) := by
+  have hr : Tendsto r atTop (𝓝 (√d)) := by
     have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hratio
-    have heq : r = fun n => Real.sqrt ((m n : ℝ) / (n : ℝ)) := by
+    have heq : r = fun n => √((m n : ℝ) / (n : ℝ)) := by
       funext n
       exact (Real.sqrt_div (Nat.cast_nonneg (m n)) (n : ℝ)).symm
     rwa [heq]
-  have hrMeasure : TendstoInMeasure P (fun n _ω => r n) atTop (fun _ω => Real.sqrt d) := by
+  have hrMeasure : TendstoInMeasure P (fun n _ω => r n) atTop (fun _ω => √d) := by
     apply tendstoInMeasure_of_tendsto_ae
     · intro n
       fun_prop
     · exact .of_forall fun _ω => hr
   have hmul : TendstoInDistribution (fun n ω => r n * W (m n) ω) atTop
-    (fun ω => Real.sqrt d * G ω) (fun _ => P) P' := by
+    (fun ω => √d * G ω) (fun _ => P) P' := by
     exact hsub.continuous_comp_prodMk_of_tendstoInMeasure_const
       (g := fun p : ℝ × ℝ => p.2 * p.1) (by fun_prop) hrMeasure (fun _ => by fun_prop)
   have hprefix : TendstoInDistribution
-    (fun (n : ℕ) ω => (Real.sqrt (n : ℝ))⁻¹ * ∑ i ∈ Finset.range (m n), X i ω)
+    (fun (n : ℕ) ω => (√(n : ℝ))⁻¹ * ∑ i ∈ Finset.range (m n), X i ω)
     atTop (B b - B a) (fun _ => P) P' := by
     refine hmul.congr (fun n => .of_forall fun ω => ?_) (.of_forall fun ω => ?_)
     · dsimp [r, W]
@@ -625,15 +625,15 @@ private lemma bsum_tendstoInDistribution_of_lt
       · simp [hn]
       by_cases hmm : m n = 0
       · simp [hmm]
-      have hnR : Real.sqrt (n : ℝ) ≠ 0 := by positivity
-      have hmR : Real.sqrt (m n : ℝ) ≠ 0 := by positivity
+      have hnR : √(n : ℝ) ≠ 0 := by positivity
+      have hmR : √(m n : ℝ) ≠ 0 := by positivity
       field_simp
     · dsimp [G]
       field_simp [Real.sqrt_ne_zero'.mpr hd]
   apply tid_of_identDistrib hprefix
   intro n
   exact ((shifted_ident X hIndep hIdent (Nat.floor ((n : ℝ) * (a : ℝ))) (m n)).symm.comp
-    (u := fun z : ℝ => (Real.sqrt (n : ℝ))⁻¹ * z) (by fun_prop))
+    (u := fun z : ℝ => (√(n : ℝ))⁻¹ * z) (by fun_prop))
 
 end MathlibExt.Probability.DonskerWanted
 
@@ -701,7 +701,7 @@ private lemma indepFun_blockVec_bsum
     hIndep.indepFun_finset S T hST hMeas
   let φ : (S → ℝ) → EuclideanSpace ℝ (Fin d) := fun z =>
     WithLp.toLp 2 (fun j =>
-      (Real.sqrt (n : ℝ))⁻¹ *
+      (√(n : ℝ))⁻¹ *
         ∑ i : Fin (bsize (u j.castSucc.castSucc) (u j.succ.castSucc) n),
           z ⟨Nat.floor ((n : ℝ) * (u j.castSucc.castSucc : ℝ)) + i, by
             have hj : j.succ.castSucc ≤ q := by
@@ -721,7 +721,7 @@ private lemma indepFun_blockVec_bsum
               simpa [bsize] using i.isLt
             exact Finset.mem_range.mpr (by omega)⟩)
   let ψ : (T → ℝ) → ℝ := fun z =>
-    (Real.sqrt (n : ℝ))⁻¹ *
+    (√(n : ℝ))⁻¹ *
       ∑ i : Fin (finish - start),
         z ⟨start + i, by
           rw [Finset.mem_Ico]
@@ -966,7 +966,7 @@ private lemma cumVec_blockVec_eq
   (hu0 : u 0 = 0) (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
   cumVec (blockVec u n X ω) =
     WithLp.toLp 2 (fun j : Fin d =>
-      (Real.sqrt (n : ℝ))⁻¹ *
+      (√(n : ℝ))⁻¹ *
         ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω) := by
   apply congrArg (WithLp.toLp 2)
   funext j
@@ -980,18 +980,18 @@ private lemma cumVec_blockVec_eq
       bsum (u (⟨k, by omega⟩ : Fin d).castSucc)
         (u (⟨k, by omega⟩ : Fin d).succ) n X ω =
       ∑ k : Fin (j + 1),
-        (Real.sqrt (n : ℝ))⁻¹ * (A k.succ - A k.castSucc) := by
+        (√(n : ℝ))⁻¹ * (A k.succ - A k.castSucc) := by
           apply Finset.sum_congr rfl
           intro k _
           rw [bsum_eq_sub]
           · congr 2
           · exact_mod_cast hu (Fin.castSucc_le_succ (⟨k, by omega⟩ : Fin d))
-    _ = (Real.sqrt (n : ℝ))⁻¹ *
+    _ = (√(n : ℝ))⁻¹ *
       ∑ k : Fin (j + 1), (A k.succ - A k.castSucc) := by
       rw [Finset.mul_sum]
-    _ = (Real.sqrt (n : ℝ))⁻¹ * (A (Fin.last (j + 1)) - A 0) := by
+    _ = (√(n : ℝ))⁻¹ * (A (Fin.last (j + 1)) - A 0) := by
       rw [fin_sum_sub_eq]
-    _ = (Real.sqrt (n : ℝ))⁻¹ *
+    _ = (√(n : ℝ))⁻¹ *
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω := by
       have helast : e (Fin.last (j + 1)) = j.succ := by
         apply Fin.ext
@@ -999,7 +999,7 @@ private lemma cumVec_blockVec_eq
       have hA0 : A 0 = 0 := by
         simp [A, e, hu0]
       rw [hA0, sub_zero]
-      change (Real.sqrt (n : ℝ))⁻¹ *
+      change (√(n : ℝ))⁻¹ *
         (∑ i ∈ Finset.range
           (Nat.floor ((n : ℝ) * (u (e (Fin.last (j + 1))) : ℝ))), X i ω) = _
       rw [helast]
@@ -1080,7 +1080,7 @@ namespace MathlibExt.Probability.DonskerWanted
 -/
 @[path]
 private lemma interpolationCoeff_le (n : ℕ) (t : NNReal) :
-  interpolationCoeff n t ≤ (Real.sqrt (n : ℝ))⁻¹ := by
+  interpolationCoeff n t ≤ (√(n : ℝ))⁻¹ := by
   rw [interpolationCoeff]
   split_ifs
   · exact mul_le_of_le_one_right (inv_nonneg.mpr (Real.sqrt_nonneg _))
@@ -1251,7 +1251,7 @@ private lemma processValueVec_eq_prefix_add_error
   apply PiLp.ext
   intro j
   change donskerProcess n X ω (t j) =
-    (Real.sqrt (n : ℝ))⁻¹ *
+    (√(n : ℝ))⁻¹ *
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω +
       interpolationCoeff n (u j.succ) *
         X (Nat.floor ((n : ℝ) * (u j.succ : ℝ))) ω
@@ -1945,7 +1945,7 @@ private lemma donsker_normalized_psum_tendstoInDistribution
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMean : P[X 0] = 0) (hVar : Var[X 0; P] = 1) :
   TendstoInDistribution
-    (fun (n : ℕ) ω => (Real.sqrt (n : ℝ))⁻¹ * ∑ i ∈ Finset.range n, X i ω)
+    (fun (n : ℕ) ω => (√(n : ℝ))⁻¹ * ∑ i ∈ Finset.range n, X i ω)
     atTop id (fun _ => P) (gaussianReal 0 1) := by
   exact tendstoInDistribution_inv_sqrt_mul_sum HasLaw.id hMean
     (second_moment (X 0) (hIdent 0).aemeasurable_fst hMean hVar) hIndep hIdent
@@ -2114,15 +2114,15 @@ namespace MathlibExt.Probability.DonskerWanted
 private lemma donsker_psum_tail_subset_normalized
   {Ω : Type*} (X : ℕ → Ω → ℝ) {c : ℝ} (hc : 0 ≤ c)
   {k m : ℕ} (hk0 : 0 < k) (hkm : k ≤ m) :
-  {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ⊆
-    {ω | c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|} := by
+  {ω | c * √(m : ℝ) ≤ |psum X k ω|} ⊆
+    {ω | c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|} := by
   intro ω hω
   have hkR : 0 < (k : ℝ) := by exact_mod_cast hk0
-  have hsqrtk : 0 < Real.sqrt (k : ℝ) := Real.sqrt_pos.2 hkR
-  have hsqrt_le : Real.sqrt (k : ℝ) ≤ Real.sqrt (m : ℝ) := by
+  have hsqrtk : 0 < √(k : ℝ) := Real.sqrt_pos.2 hkR
+  have hsqrt_le : √(k : ℝ) ≤ √(m : ℝ) := by
     exact Real.sqrt_le_sqrt (by exact_mod_cast hkm)
-  change c * Real.sqrt (m : ℝ) ≤ |psum X k ω| at hω
-  change c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|
+  change c * √(m : ℝ) ≤ |psum X k ω| at hω
+  change c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|
   rw [abs_mul, abs_inv, abs_of_nonneg (Real.sqrt_nonneg _), inv_mul_eq_div,
     le_div_iff₀ hsqrtk]
   exact (mul_le_mul_of_nonneg_left hsqrt_le hc).trans hω
@@ -2142,14 +2142,14 @@ private lemma donsker_psum_tail_small_index
   (hMemLp : MemLp (X 0) 2 P) (hMean : P[X 0] = 0)
   (hVar : Var[X 0; P] = 1) {c ρ : ℝ} (hc : 0 < c)
   {k m : ℕ} (hm0 : 0 < m) (hkρ : (k : ℝ) ≤ ρ * m) :
-  c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤ ρ := by
+  c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤ ρ := by
   have hmR : 0 < (m : ℝ) := by exact_mod_cast hm0
-  have hsqrtm : 0 < Real.sqrt (m : ℝ) := Real.sqrt_pos.2 hmR
+  have hsqrtm : 0 < √(m : ℝ) := Real.sqrt_pos.2 hmR
   have htail := donsker_psum_tail_real_le X hIndep hIdent hMemLp hMean hVar k
     (mul_pos hc hsqrtm)
   calc
-    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|}
-      ≤ c ^ 2 * ((k : ℝ) / (c * Real.sqrt (m : ℝ)) ^ 2) :=
+    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|}
+      ≤ c ^ 2 * ((k : ℝ) / (c * √(m : ℝ)) ^ 2) :=
       mul_le_mul_of_nonneg_left htail (sq_nonneg c)
     _ = (k : ℝ) / m := by
       rw [mul_pow, Real.sq_sqrt hmR.le]
@@ -2173,14 +2173,14 @@ private lemma donsker_psum_tail_large_index_eventually
   (hMean : P[X 0] = 0) (hVar : Var[X 0; P] = 1)
   {c η : ℝ} (hc : 0 < c) (hη : 0 < η) :
   ∀ᶠ k : ℕ in atTop, ∀ m, k ≤ m →
-    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤
+    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤
       donskerGaussianFourthBound / c ^ 2 + η := by
   have hev := donsker_normalized_psum_tail_scaled_eventually X hIndep hIdent hMean hVar hc hη
   filter_upwards [hev, eventually_gt_atTop (0 : ℕ)] with k hk hk0
   intro m hkm
   have hmono :
-    P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤
-      P.real {ω | c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|} :=
+    P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤
+      P.real {ω | c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|} :=
     measureReal_mono (donsker_psum_tail_subset_normalized X hc.le hk0 hkm)
   exact (mul_le_mul_of_nonneg_left hmono (sq_nonneg c)).trans hk
 
@@ -2232,7 +2232,7 @@ private lemma donsker_partial_sum_tail_uniform
   (hMemLp : MemLp (X 0) 2 P) (hMean : P[X 0] = 0)
   (hVar : Var[X 0; P] = 1) {η : ℝ} (hη : 0 < η) :
   ∃ L > 0, ∀ c, L ≤ c → ∀ᶠ m : ℕ in atTop, ∀ k ≤ m,
-    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤ η := by
+    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤ η := by
   obtain ⟨L, hL, hfourth⟩ := donsker_fourth_bound_div_eventually (half_pos hη)
   refine ⟨L, hL, fun c hLc => ?_⟩
   have hc : 0 < c := hL.trans_le hLc
@@ -2266,20 +2266,20 @@ private lemma donsker_etemadi_scaled_of_tail_bound
   (Y : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (Y i)) (hIndep : iIndepFun Y P)
   {c η : ℝ} (hc : 0 < c) (hη : 0 < η) {m : ℕ}
   (htail : ∀ k ≤ m,
-    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤ η / 3) :
+    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤ η / 3) :
   c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ η := by
+    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ η := by
   have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
   let M : ENNReal := ⨆ k ∈ Finset.range (m + 1),
-    P {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|}
+    P {ω | c * √(m : ℝ) ≤ |psum Y k ω|}
   have hq : 0 ≤ (η / 3) / c ^ 2 := div_nonneg (div_nonneg hη.le (by norm_num)) hc2.le
   have hpoint (k : ℕ) (hk : k ∈ Finset.range (m + 1)) :
-    P {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤
+    P {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤
       ENNReal.ofReal ((η / 3) / c ^ 2) := by
     have hkm : k ≤ m := by
       have := Finset.mem_range.mp hk
       omega
-    have hreal : P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤
+    have hreal : P.real {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤
       (η / 3) / c ^ 2 := by
       rw [le_div_iff₀ hc2]
       simpa only [mul_comm] using htail k hkm
@@ -2292,18 +2292,18 @@ private lemma donsker_etemadi_scaled_of_tail_bound
   have hMreal : M.toReal ≤ (η / 3) / c ^ 2 := by
     have := (ENNReal.toReal_le_toReal hMtop ENNReal.ofReal_ne_top).2 hMbound
     simpa only [ENNReal.toReal_ofReal hq] using this
-  have het := etemadi_maximal_inequality (X := Y) (n := m) (a := c * Real.sqrt (m : ℝ))
+  have het := etemadi_maximal_inequality (X := Y) (n := m) (a := c * √(m : ℝ))
     hMeas hIndep
   change P {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M at het
+    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M at het
   have hthreeMtop : (3 * M : ENNReal) ≠ ∞ := ENNReal.mul_ne_top (by norm_num) hMtop
   have hetReal := (ENNReal.toReal_le_toReal (measure_ne_top P _) hthreeMtop).2 het
   have hmax : P.real {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M.toReal := by
+    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M.toReal := by
     simpa only [measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_ofNat] using hetReal
   calc
     c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-      3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|}
+      3 * (c * √(m : ℝ)) ≤ |psum Y k ω|}
       ≤ c ^ 2 * (3 * M.toReal) := mul_le_mul_of_nonneg_left hmax hc2.le
     _ ≤ c ^ 2 * (3 * ((η / 3) / c ^ 2)) := by gcongr
     _ = η := by field_simp
@@ -2324,7 +2324,7 @@ private lemma donsker_maximal_partial_sum_tail_uniform
   (hVar : Var[X 0; P] = 1) {η : ℝ} (hη : 0 < η) :
   ∃ L > 0, ∀ c, L ≤ c → ∀ᶠ m : ℕ in atTop,
     c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-      3 * (c * Real.sqrt (m : ℝ)) ≤ |psum X k ω|} ≤ η := by
+      3 * (c * √(m : ℝ)) ≤ |psum X k ω|} ≤ η := by
   obtain ⟨L, hL, htail⟩ :=
     donsker_partial_sum_tail_uniform X hIndep hIdent hMemLp hMean hVar
       (div_pos hη (by norm_num : (0 : ℝ) < 3))
@@ -2415,8 +2415,8 @@ private lemma donskerProcess_apply_eq_convex {Ω : Type*} (n : ℕ)
   let r := (n : ℝ) * t.1 - j
   donskerProcess n X ω t =
     if j < n then
-      ((1 - r) * psum X j ω + r * psum X (j + 1) ω) / Real.sqrt (n : ℝ)
-    else psum X j ω / Real.sqrt (n : ℝ) := by
+      ((1 - r) * psum X j ω + r * psum X (j + 1) ω) / √(n : ℝ)
+    else psum X j ω / √(n : ℝ) := by
   rw [donskerProcess_apply_eq (n := n) (X := X) (ω := ω) (t := t) hn]
   dsimp only
   split_ifs with hj
@@ -2640,14 +2640,14 @@ private lemma donsker_oscillation_eventually
   let q := Nat.ceil (R ^ 2) + 1
   have hR : 0 < R := by dsimp only [R]; positivity
   have hq : 0 < q := by dsimp only [q]; omega
-  let c := ε * Real.sqrt (q : ℝ) / 30
+  let c := ε * √(q : ℝ) / 30
   have hc : 0 < c := by dsimp only [c]; positivity
   have hR2q : R ^ 2 ≤ (q : ℝ) := by
     have hceil := Nat.le_ceil (R ^ 2)
     dsimp only [q]
     norm_num only [Nat.cast_add, Nat.cast_one]
     linarith
-  have hRsqrt : R ≤ Real.sqrt (q : ℝ) :=
+  have hRsqrt : R ≤ √(q : ℝ) :=
     (Real.le_sqrt hR.le (Nat.cast_nonneg q)).2 hR2q
   have hLc : L ≤ c := by
     dsimp only [R] at hRsqrt
@@ -2663,7 +2663,7 @@ private lemma donsker_oscillation_eventually
   have hn : 0 < n := lt_of_lt_of_le (by positivity : 0 < 3 * q) hn3q
   let m := Nat.ceil ((n : ℝ) / q)
   let M := 2 * m + 1
-  let A := ε * Real.sqrt (n : ℝ) / 3
+  let A := ε * √(n : ℝ) / 3
   have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
   have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
   have hm : 0 < m := by
@@ -2696,20 +2696,20 @@ private lemma donsker_oscillation_eventually
       (q : ℝ) * ((2 : ℝ) * m + 1)
         ≤ q * (3 * ((n : ℝ) / q)) := mul_le_mul_of_nonneg_left this hqR.le
       _ = 3 * n := by field_simp
-  have hsqrtProd : Real.sqrt (q : ℝ) * Real.sqrt (M : ℝ) ≤
-    2 * Real.sqrt (n : ℝ) := by
+  have hsqrtProd : √(q : ℝ) * √(M : ℝ) ≤
+    2 * √(n : ℝ) := by
     apply (sq_le_sq₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).1
     rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg q), Real.sq_sqrt (Nat.cast_nonneg M),
       mul_pow, Real.sq_sqrt hnR.le]
     nlinarith
-  have hthreshold : 3 * (c * Real.sqrt (M : ℝ)) ≤ A := by
+  have hthreshold : 3 * (c * √(M : ℝ)) ≤ A := by
     calc
-      3 * (c * Real.sqrt (M : ℝ)) =
-        ε / 10 * (Real.sqrt (q : ℝ) * Real.sqrt (M : ℝ)) := by
+      3 * (c * √(M : ℝ)) =
+        ε / 10 * (√(q : ℝ) * √(M : ℝ)) := by
         dsimp only [c]
         ring
-      _ ≤ ε / 10 * (2 * Real.sqrt (n : ℝ)) :=
+      _ ≤ ε / 10 * (2 * √(n : ℝ)) :=
         mul_le_mul_of_nonneg_left hsqrtProd (by positivity)
       _ ≤ A := by
         dsimp only [A]
@@ -2727,7 +2727,7 @@ private lemma donsker_oscillation_eventually
   have hblockProb (start : ℕ) : P.real (block start) ≤ θ / c ^ 2 := by
     have hsubset : block start ⊆
       {ω | ∃ k ∈ Finset.range (M + 1),
-        3 * (c * Real.sqrt (M : ℝ)) ≤
+        3 * (c * √(M : ℝ)) ≤
           |psum (fun i => X (start + i)) k ω|} := by
       rintro ω ⟨k, hk, hkA⟩
       exact ⟨k, hk, hthreshold.trans hkA⟩
@@ -2784,13 +2784,13 @@ private lemma donsker_norm_tail_subset_max
   {Ω : Type*} (X : ℕ → Ω → ℝ) {n : ℕ} (hn : 0 < n) {c : ℝ} (hc : 0 < c) :
   {ω | 3 * c < ‖donskerProcess n X ω‖} ⊆
     {ω | ∃ k ∈ Finset.range (n + 1),
-      3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := by
+      3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := by
   intro ω hω
   by_contra hlarge
   have hblock (k : ℕ) (hk : k ≤ n) :
-    |psum (fun i => X (0 + i)) k ω| ≤ 3 * (c * Real.sqrt (n : ℝ)) := by
+    |psum (fun i => X (0 + i)) k ω| ≤ 3 * (c * √(n : ℝ)) := by
     have hkmem : k ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
-    have hnot : ¬3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω| := by
+    have hnot : ¬3 * (c * √(n : ℝ)) ≤ |psum X k ω| := by
       intro hklarge
       exact hlarge ⟨k, hkmem, hklarge⟩
     simpa only [zero_add] using (lt_of_not_ge hnot).le
@@ -2802,10 +2802,10 @@ private lemma donsker_norm_tail_subset_max
   have hpoint (t : Set.Icc (0 : ℝ) 1) :
     |donskerProcess n X ω t| ≤ 3 * c := by
     have h := donskerProcess_sub_psum_le n X ω t hn.ne' 0 n
-      (3 * (c * Real.sqrt (n : ℝ))) (Nat.zero_le _)
+      (3 * (c * √(n : ℝ))) (Nat.zero_le _)
       (by simpa only [zero_add] using hfloor t) (by intro; omega) hblock
     have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
-    have hsqrt : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.2 hnR
+    have hsqrt : 0 < √(n : ℝ) := Real.sqrt_pos.2 hnR
     simpa only [psum, Finset.sum_range_zero, zero_div, sub_zero, mul_div_assoc,
       div_self hsqrt.ne', mul_one] using h
   have hnorm : ‖donskerProcess n X ω‖ ≤ 3 * c := by
@@ -2845,9 +2845,9 @@ private lemma donsker_norm_tail_eventually
   calc
     P.real {ω | 3 * c < ‖donskerProcess n X ω‖}
       ≤ P.real {ω | ∃ k ∈ Finset.range (n + 1),
-        3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := hmono
+        3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := hmono
     _ ≤ c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (n + 1),
-      3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := by
+      3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := by
       exact le_mul_of_one_le_left measureReal_nonneg hc1
     _ ≤ η := hnmax
 

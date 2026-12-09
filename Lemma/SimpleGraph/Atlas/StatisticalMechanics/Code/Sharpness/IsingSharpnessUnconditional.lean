@@ -39,7 +39,7 @@ private lemma ising_sharpness_unconditional_eq
 -- given
   (hd : 2 ≤ d) :
 -- imply
-  (∀ beta, Ising.betaC d ≤ beta → Real.sqrt (1 - (Ising.betaC d / beta) ^ 2) ≤ magnetization d beta) ∧ (∀ beta, 0 ≤ beta → beta < Ising.betaC d → Summable (plusCorr d beta (Percolation.origin d))) ∧ (∀ beta, 0 ≤ beta → beta < Ising.betaC d → ∃ c > 0, ∀ z, plusCorr d beta (Percolation.origin d) z ≤ Real.exp (-c * (l1dist d (Percolation.origin d) z : ℝ))) := by
+  (∀ beta, Ising.betaC d ≤ beta → √(1 - (Ising.betaC d / beta) ^ 2) ≤ magnetization d beta) ∧ (∀ beta, 0 ≤ beta → beta < Ising.betaC d → Summable (plusCorr d beta (Percolation.origin d))) ∧ (∀ beta, 0 ≤ beta → beta < Ising.betaC d → ∃ c > 0, ∀ z, plusCorr d beta (Percolation.origin d) z ≤ Real.exp (-c * (l1dist d (Percolation.origin d) z : ℝ))) := by
 -- proof
   apply StatMech.Sharpness.ising_sharpness_unconditional hd
 

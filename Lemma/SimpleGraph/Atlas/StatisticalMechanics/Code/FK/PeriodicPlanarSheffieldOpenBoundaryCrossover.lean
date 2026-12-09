@@ -22,7 +22,7 @@ private lemma exists_adjacent_infiniteOpenBoundaryRays_measureReal_ge_eq
   (hTI : P.IsTranslationInvariant mu)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z : Int, 1 - Real.sqrt (1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - Real.sqrt (1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift (z + 1)) '' S) (E.upperBoundaryRayVertices r s)) := by
+  ∃ z : Int, 1 - √(1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - √(1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift (z + 1)) '' S) (E.upperBoundaryRayVertices r s)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_adjacent_infiniteOpenBoundaryRays_measureReal_ge E mu hFKG hTI r s S hepsilon
 
@@ -45,7 +45,7 @@ private lemma exists_separated_infiniteOpenBoundaryRays_measureReal_ge_eq
   (hTI : P.IsTranslationInvariant mu)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z : Int, 1 - Real.sqrt (1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - Real.sqrt (1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift (z + 1 + t)) '' S) (E.upperBoundaryRayVertices r (s + t))) := by
+  ∃ z : Int, 1 - √(1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift z) '' S) (E.lowerBoundaryRayVertices r s)) ∧ 1 - √(1 - mu.real (E.infiniteOpenBoundaryConnection r S)) - epsilon ≤ mu.real (E.infiniteOpenBoundaryConnectionTo r (P.shift (verticalShift (z + 1 + t)) '' S) (E.upperBoundaryRayVertices r (s + t))) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_separated_infiniteOpenBoundaryRays_measureReal_ge E mu hFKG hTI r s t S hepsilon
 

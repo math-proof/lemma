@@ -342,7 +342,7 @@ private lemma sct_magnetization_meanfield_lower_bound_integrated_eq
   (hcrit : 0 < tildeBetaCIsing d)
   (hbeta : tildeBetaCIsing d ≤ beta) :
 -- imply
-  Real.sqrt (1 - (tildeBetaCIsing d / beta) ^ 2) ≤ magnetization d beta := by
+  √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ magnetization d beta := by
 -- proof
   apply StatMech.Sharpness.sct_magnetization_meanfield_lower_bound_integrated d hbdd hcrit hbeta
 

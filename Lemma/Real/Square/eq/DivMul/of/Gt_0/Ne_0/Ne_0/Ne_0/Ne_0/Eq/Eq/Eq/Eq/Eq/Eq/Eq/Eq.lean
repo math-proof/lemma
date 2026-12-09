@@ -35,7 +35,7 @@ private lemma main
   (horb : binet_w r = kepler_orbit_reciprocal_signed A C m J)
   (hEφ : mechanical_energy_of_angle m C J r φ = E)
   (ha : 2 * a = r 0 + r π)
-  (hb : b = a * Real.sqrt (1 - (orbit_eccentricity E m C J) ^ 2))
+  (hb : b = a * √(1 - (orbit_eccentricity E m C J) ^ 2))
   (hL : ∀ t, angular_momentum m ρ θ t = J)
   (harea : ∫ t in (0 : ℝ)..T, areal_speed m ρ θ t = π * a * b) :
 -- imply

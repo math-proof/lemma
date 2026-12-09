@@ -109,7 +109,7 @@ private lemma meanfield_bound_eq
   (hnonneg : ∀ β ∈ Set.Ici β₀, 0 ≤ m β)
   (hβ : β₀ ≤ β) :
 -- imply
-  Real.sqrt (1 - (β₀ / β) ^ 2) ≤ m β := by
+  √(1 - (β₀ / β) ^ 2) ≤ m β := by
 -- proof
   apply StatMech.Sharpness.IsingSharp.meanfield_bound β₀ hβ₀ m hdiff hineq hzero hnonneg hβ
 
@@ -135,7 +135,7 @@ private lemma ising_sharpness_eq
   (hφ1 : φ < 1)
   (hsimon : ∀ Λ : Finset V, (∑ z ∈ Λ, corr origin z) ≤ (cardS : ℝ) + φ * ((cardS : ℝ) / (1 - φ))) :
 -- imply
-  (∀ β, β_c < β → Real.sqrt (1 - (β_c / β) ^ 2) ≤ m β) ∧ (Summable (corr origin) ∧ (∑' x, corr origin x) ≤ (cardS : ℝ) / (1 - φ)) := by
+  (∀ β, β_c < β → √(1 - (β_c / β) ^ 2) ≤ m β) ∧ (Summable (corr origin) ∧ (∑' x, corr origin x) ≤ (cardS : ℝ) / (1 - φ)) := by
 -- proof
   apply StatMech.Sharpness.IsingSharp.ising_sharpness origin β_c hβc m corr hdiff hineq hzero hmnonneg hcorr_nonneg cardS φ hφ0 hφ1 hsimon
 

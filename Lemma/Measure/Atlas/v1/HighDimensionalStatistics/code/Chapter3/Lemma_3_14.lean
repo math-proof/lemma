@@ -288,14 +288,14 @@ lemma summable_trigBasis_mul
 -- imply
   Summable (fun j : ℕ => θ j * Chapter3.trigBasis (j + 1) x) := by
 -- proof
-  apply Summable.of_norm_bounded (g := fun j => Real.sqrt 2 * |θ j|)
+  apply Summable.of_norm_bounded (g := fun j => √2 * |θ j|)
   · exact h_abs_sum.abs.mul_left _
   · intro j
     simp only [Real.norm_eq_abs, abs_mul]
     calc |θ j| * |Chapter3.trigBasis (j + 1) x|
-      ≤ |θ j| * Real.sqrt 2 :=
+      ≤ |θ j| * √2 :=
         mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
-      _ = Real.sqrt 2 * |θ j| := mul_comm _ _
+      _ = √2 * |θ j| := mul_comm _ _
 
 /--
 [tsum_sub_sum_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
@@ -383,14 +383,14 @@ lemma integral_sq_tsum_eq_double_sum
     have ha_abs : Summable (fun k => |a k|) := ha_sum.abs
     have h_ptwise : ∀ x, Summable (fun k => a k * Chapter3.trigBasis (k + M + 1) x) := by
       intro x
-      apply Summable.of_norm_bounded (g := fun k => Real.sqrt 2 * |a k|)
+      apply Summable.of_norm_bounded (g := fun k => √2 * |a k|)
       · exact ha_abs.mul_left _
       · intro k; simp only [Real.norm_eq_abs, abs_mul]
         calc |a k| * |Chapter3.trigBasis (k + M + 1) x|
-          ≤ |a k| * Real.sqrt 2 :=
+          ≤ |a k| * √2 :=
             mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
-          _ = Real.sqrt 2 * |a k| := mul_comm _ _
-    set C := Real.sqrt 2 * ∑' k, |a k| with hC_def
+          _ = √2 * |a k| := mul_comm _ _
+    set C := √2 * ∑' k, |a k| with hC_def
     have hC_nn : 0 ≤ C := mul_nonneg (Real.sqrt_nonneg _) (tsum_nonneg (fun k => abs_nonneg _))
     have h_ptwise_tendsto : ∀ x, Filter.Tendsto
       (fun N => ∑ k ∈ Finset.range N, a k * Chapter3.trigBasis (k + M + 1) x)
@@ -403,13 +403,13 @@ lemma integral_sq_tsum_eq_double_sum
           Finset.abs_sum_le_sum_abs _ _
         _ = ∑ k ∈ Finset.range N, (|a k| * |Chapter3.trigBasis (k + M + 1) x|) := by
           congr 1; ext k; exact abs_mul _ _
-        _ ≤ ∑ k ∈ Finset.range N, (|a k| * Real.sqrt 2) := by
+        _ ≤ ∑ k ∈ Finset.range N, (|a k| * √2) := by
           apply Finset.sum_le_sum; intro k _
           exact mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
-        _ = Real.sqrt 2 * ∑ k ∈ Finset.range N, |a k| := by
-          rw [Finset.sum_congr rfl (fun i _ => show |a i| * Real.sqrt 2 = Real.sqrt 2 * |a i| from mul_comm _ _)]
+        _ = √2 * ∑ k ∈ Finset.range N, |a k| := by
+          rw [Finset.sum_congr rfl (fun i _ => show |a i| * √2 = √2 * |a i| from mul_comm _ _)]
           rw [← Finset.mul_sum]
-        _ ≤ Real.sqrt 2 * ∑' k, |a k| := by
+        _ ≤ √2 * ∑' k, |a k| := by
           apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg _)
           exact Summable.sum_le_tsum _ (fun k _ => abs_nonneg _) ha_abs
     have h_sq_tendsto : ∀ x, Filter.Tendsto

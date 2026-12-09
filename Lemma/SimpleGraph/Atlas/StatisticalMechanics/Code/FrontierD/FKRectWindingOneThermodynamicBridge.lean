@@ -260,7 +260,7 @@ private lemma chargeOne_negLogRate_le_windingOne_add_constant_eq
   (hq : 4 < q)
   (hmass : 0 < fkRectCriticalWindingOneMass R q) :
 -- imply
-  -Real.log (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) / R.height <= -Real.log (fkRectCriticalWindingOneMass R q) / R.height + (Real.log (fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2) - Real.log ((2 / Real.sqrt q) ^ 2 / q)) / R.height := by
+  -Real.log (sixVertexTorusFixedChargePartitionSum R.medialTorus 1 (one_le_fkRectMedial_halfWidth R) (fkQgt4SixVertexWeight q) / sixVertexTorusFixedChargePartitionSum R.medialTorus 0 (Nat.zero_le _) (fkQgt4SixVertexWeight q)) / R.height <= -Real.log (fkRectCriticalWindingOneMass R q) / R.height + (Real.log (fkRectChargeOneModeCost (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) ^ 2) - Real.log ((2 / √q) ^ 2 / q)) / R.height := by
 -- proof
   apply StatMech.FrontierD.chargeOne_negLogRate_le_windingOne_add_constant R hq hmass
 

@@ -8,7 +8,7 @@
 
 我们在 `lemma` 库中陈述并机器检验如下恒等式：若每个前缀输出 \(Z(n)\) 等于滑动窗口 masked scaled dot-product attention，则 \(Z(n+1)\) 等于 \(Z(n)\) 再拼接一行——该行由 cache 窗口与新 key/value 算出的 attention 行。证明于 Lean 4 中检验完成。
 
-掩码通过 `band_part` 在超实数上使用 \(-\infty\)（由 `tril` / `triu` / `masked_fill` 定义，遵循 [`tf.linalg.band_part`](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part)）；相等性为本库在 \(\mathbb{R}^*\) 上全定义的 closeness 关系 \(\approx\)，设计上 mimic [`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html)。
+掩码通过 `band_part` 在超实数上使用 \(-\infty\)（命名与语义取自 TensorFlow 算子 [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part)，在 Lean 中为对 \(j-i\) 的索引谓词，而非由张量算子复合）；相等性为本库在 \(\mathbb{R}^*\) 上全定义的 closeness 关系 \(\approx\)，设计上 mimic [`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html)。
 
 下文给出形式陈述、证明思路、引理依赖结构，以及主张与不主张的边界。交互式可视化与源码公开于 [lemma.cn](http://www.lemma.cn/) 与 [GitHub](https://github.com/math-proof/lemma)。
 
@@ -50,10 +50,10 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 本库把形状 `s` 的实张量记为 \(\mathbb{R}^s\)，其运算与 PyTorch 一致：矩阵乘（`@`）、转置 \((\cdot)^{\top}\)、`softmax`、`tril`、`triu`、`masked_fill`、切片 `[start:stop]`、堆叠 \([i<n]\,f(i)\)、拼接 \(\mathbin{+\mkern-4mu+}\)。提升到超实数域即在 \(\mathbb{R}^*\) 上解释条目。形状 cast 相等记为 \(\simeq\)（`SEq`）。
 
-**`band_part`（非 PyTorch 原生 API）。** PyTorch 无 `band_part`。本库遵循算子 [`tf.linalg.band_part`](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part) 的命名，用 PyTorch 原语定义：
+**`band_part`（非 PyTorch 原生 API）。** PyTorch 无 `band_part`。本库的 Lean 定义 `Matrix.band_part` 沿用 TensorFlow 算子 [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part) 的命名与语义，用索引谓词直接判定，而非由张量算子复合。等价的 PyTorch 代码：
 
 ```python
-# matches band_part in special.lean (d=1: no extra masked_fill)
+# equivalent to Matrix.band_part (d=1: no extra masked_fill)
 def band_part(X, l, u, d=1):
     Y = (X.tril(u).triu(-l))
     if d == 1:
@@ -62,7 +62,7 @@ def band_part(X, l, u, d=1):
     return Y.masked_fill((delta + l) % d != 0, 0)
 ```
 
-此处 `j - i` 为最后两轴上的对角指标 \(j-i\)（见本库 `special.lean`）。保留 \((i,j)\) 当且仅当 \(j-i\in[-l,u]\)；当 \(d>1\) 时还要求 \(d\mid(j-i+l)\)（dilated band；默认 \(d=1\)）。引理 `Matrix.BandPart.eq.Stack_BoolIn_Icc` 证明 \(d=1\) 时这等于 \(j-i\in[-l,u]\) 的布尔示性。记 \(\operatorname{band\_part}(l,u)\) 为 `band_part(ones(n,n), l, u)`。
+此处 `j - i` 为最后两轴上的对角指标 \(j-i\)。保留 \((i,j)\) 当且仅当 \(j-i\in[-l,u]\)；当 \(d>1\) 时还要求 \(d\mid(j-i+l)\)（dilated band；默认 \(d=1\)）。引理 `Matrix.BandPartGet1.eq.Stack_ToNatIn_IccNeg` 证明 \(d=1\) 时这等于 \(j-i\in[-l,u]\) 的布尔示性。记 \(\operatorname{band\_part}(l,u)\) 为 `band_part(ones(n,n), l, u)`。
 
 *勿混淆* band 参数 \((l,u)\) 与下文*滑动窗口宽度* \(\ell\)：因果窗口 mask 用 \(\operatorname{band\_part}(\ell-1,0)\)，每行恰保留最近 \(\ell\) 个 key（\(j-i\in[1-\ell,0]\)）。
 
@@ -103,7 +103,7 @@ a\approx b
 
 ## 3.3 超实数 band-part 掩码
 
-**引理 3.3**（Mask exponential，[`lemma_gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
+**引理 3.3**（Mask exponential，[`lemma_gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
 
 \[
 \exp\bigl(A_{ij}+(\Xi_{ij}-1)\infty\bigr)\approx e^{A_{ij}}\Xi_{ij}.
@@ -120,9 +120,9 @@ a\approx b
 
 ## 3.4 堆叠分解（引理 `gpt`）
 
-引理 [`gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
+引理 [`gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
 
-**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[`lemma_gpt`](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\mathbb{R}^{n\times d_z}\)，
+**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[`lemma_gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\mathbb{R}^{n\times d_z}\)，
 
 \[
 \begin{align*}
@@ -215,11 +215,11 @@ V[(i+1-\ell):(i+1)]
 \\[1.1em]
 \Big\downarrow\ \scriptstyle [i<n+1]f(i)=[i<n]f(i)\mathbin{+\mkern-4mu+}[i<1]f(n)
 \\[0.9em]
-\begin{array}{c@{\qquad}c}
-[i<n]\,f(i) & [f(n)] \\[0.5em]
-\Big\downarrow\ \scriptstyle h(n)+\text{引理 3.4} & \Big\downarrow\ \scriptstyle\text{slice}=\text{window}\mathbin{+\mkern-4mu+}\text{new token} \\[0.5em]
+\begin{array}{cc}
+[i<n]\,f(i) & \qquad[f(n)] \\[0.5em]
+\Big\downarrow\ \scriptstyle h(n)+\text{引理 3.4} & \qquad\Big\downarrow\ \scriptstyle\text{slice}=\text{window}\mathbin{+\mkern-4mu+}\text{new token} \\[0.5em]
 Z(n) &
-\operatorname{softmax}\!\left(\dfrac{Q(n)\,(K_{w}^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})}{\sqrt{d_{z}}}\right)(V_{w}\mathbin{+\mkern-4mu+}[V(n)])
+\qquad\operatorname{softmax}\!\left(\dfrac{Q(n)\,(K_{w}^{\top}\mathbin{+\mkern-4mu+} K(n)^{\top})}{\sqrt{d_{z}}}\right)(V_{w}\mathbin{+\mkern-4mu+}[V(n)])
 \end{array}
 \\[1.6em]
 Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
@@ -242,15 +242,7 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 ## 6.1 引理依赖
 
-**图 3** 定理 4.1 的 Lean 证明主要导入引理（同文件 private 辅助引理未列出）。
-
-- **[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)** — `Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1`
-  - **[gpt](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T)** — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T`
-    - [Stack_DotSoftmax](?lemma=Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax) — `Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax`
-      - [Stack_BoolIn_Icc](?lemma=Matrix.BandPart.eq.Stack_BoolIn_Icc) — `Matrix.BandPart.eq.Stack_BoolIn_Icc`
-      - [Mul_Stack_Bool](?lemma=Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp) — `Matrix.XEqExpAdd_MulSub_Get1_InftyOdotExp`
-    - [Dot_Get](?lemma=Matrix.Mul_TGet_Slice.eq.Dot) — `Matrix.Mul_TGet_Slice.eq.Dot`
-  - [Hstack_T](?lemma=Matrix.TVstack.eq.Hstack_T) — `Matrix.TVstack.eq.Hstack_T`
+定理 4.1 的 Lean 证明依赖图：[引理依赖图](?caller=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)
 
 # 7 讨论与局限
 

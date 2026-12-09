@@ -66,7 +66,7 @@ private lemma sqrt_fkQgt4_sub_four_eq_two_mul_sinh_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  Real.sqrt (q - 4) = 2 * Real.sinh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) := by
+  √(q - 4) = 2 * Real.sinh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) := by
 -- proof
   apply StatMech.FrontierD.sqrt_fkQgt4_sub_four_eq_two_mul_sinh hq
 
@@ -79,7 +79,7 @@ private lemma fkQgt4_exponentialScale_eq_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  Real.pi ^ 2 / Real.sqrt (q - 4) = Real.pi ^ 2 / (2 * Real.sinh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q))) := by
+  Real.pi ^ 2 / √(q - 4) = Real.pi ^ 2 / (2 * Real.sinh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q))) := by
 -- proof
   apply StatMech.FrontierD.fkQgt4_exponentialScale_eq hq
 

@@ -74,7 +74,7 @@ private lemma hexChi_pos_eq :
 @[path]
 private lemma hexChi_eq_sqrt_eq :
 -- imply
-  hexChi = 1 / Real.sqrt (2 + Real.sqrt 2) := by
+  hexChi = 1 / √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexChi_eq_sqrt
 

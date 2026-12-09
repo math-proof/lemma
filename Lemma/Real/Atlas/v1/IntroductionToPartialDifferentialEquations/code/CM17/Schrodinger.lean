@@ -47,7 +47,7 @@ lemma schrodingerKernel1D_norm
 -- given
   (ht : t > 0) :
 -- imply
-  ‖schrodingerKernel1D t x‖ = 1 / Real.sqrt (2 * Real.pi * t) := by
+  ‖schrodingerKernel1D t x‖ = 1 / √(2 * Real.pi * t) := by
 -- proof
   unfold schrodingerKernel1D
   rw [norm_mul]
@@ -291,7 +291,7 @@ lemma theorem_2_1_dispersive_estimate
 -- given
   (ht : 0 < t) :
 -- imply
-  ‖schrodingerSolution φ t x‖ ≤ (1 / Real.sqrt (2 * Real.pi * t)) * ∫ y : ℝ, ‖φ y‖ := by
+  ‖schrodingerSolution φ t x‖ ≤ (1 / √(2 * Real.pi * t)) * ∫ y : ℝ, ‖φ y‖ := by
 -- proof
   show ‖∫ y : ℝ, schrodingerKernel1D t (x - y) * φ y‖ ≤ _
   calc ‖∫ y : ℝ, schrodingerKernel1D t (x - y) * φ y‖
@@ -299,10 +299,10 @@ lemma theorem_2_1_dispersive_estimate
       norm_integral_le_integral_norm _
     _ = ∫ y : ℝ, ‖schrodingerKernel1D t (x - y)‖ * ‖φ y‖ := by
       congr 1; ext y; exact norm_mul _ _
-    _ = ∫ y : ℝ, (1 / Real.sqrt (2 * Real.pi * t)) * ‖φ y‖ := by
+    _ = ∫ y : ℝ, (1 / √(2 * Real.pi * t)) * ‖φ y‖ := by
       congr 1; ext y
       rw [schrodingerKernel1D_norm t (x - y) ht]
-    _ = (1 / Real.sqrt (2 * Real.pi * t)) * ∫ y : ℝ, ‖φ y‖ :=
+    _ = (1 / √(2 * Real.pi * t)) * ∫ y : ℝ, ‖φ y‖ :=
       integral_const_mul _ _
 
 end SchrodingerEquation

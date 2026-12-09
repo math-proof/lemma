@@ -22,7 +22,7 @@ private lemma main
   have h_tail := Gt_0.of.GtMul h_t
   have h_head := Gt_0.of.Lt h_i
   have h_prod := Lt0Mul.of.Gt_0.Gt_0 h_head h_tail
-  rw [← Prod.eq.Mul_ProdTail.of.GtLength_0 h_s] at h_prod
+  rw [Mul_ProdTail.eq.Prod.of.GtLength_0 h_s] at h_prod
   apply ProdDrop.gt.Zero.of.GtProd_0 h_prod
 
 

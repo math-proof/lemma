@@ -61,7 +61,7 @@ private lemma main
           intro t
           have h_t := t.isLt
           have h_prodset := ProdSet.eq.MulProd_Mul_Prod.of.GtLength (by grind) n (i := j) (s := s.tail)
-          erw [← TailSet.eq.SetTail.of.Gt_0 (Nat.succ_pos j) s n] at h_prodset
+          erw [SetTail.eq.TailSet.of.Gt_0 (Nat.succ_pos j) s n] at h_prodset
           repeat rw [GetFlatten.eq.Get.of.Lt_Mul]
           ·
             simp

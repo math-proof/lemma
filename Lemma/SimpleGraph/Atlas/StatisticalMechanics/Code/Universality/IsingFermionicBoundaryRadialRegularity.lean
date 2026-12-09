@@ -126,7 +126,7 @@ private lemma fkIsingSquareBoundaryRadialPatchFullObservableWindow_physicalNorma
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ q / (Real.sqrt (2 * mesh) : Complex)) := by
+  Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * ∑ q, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ q / (√(2 * mesh) : Complex)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchFullObservableWindow_physicalNormalized_normSq_sub_le_diffusive n m baseI baseJ R rho mesh hn hm hfitI hfitJ hmesh p p' hrho hp hp' hpp'
 
@@ -176,7 +176,7 @@ private lemma fkIsingSquareBoundaryRadialPatch_deepCell_physicalNormalized_energ
   (hm2 : 2 ≤ m)
   (hmesh : 0 < mesh) :
 -- imply
-  mesh ^ 2 * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * mesh) : Complex)) ≤ mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
+  mesh ^ 2 * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * mesh) : Complex)) ≤ mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatch_deepCell_physicalNormalized_energy_le n m mesh hn hm hm2 hmesh r
 
@@ -197,7 +197,7 @@ private lemma fkIsingSquareBoundaryRadialPatchFullObservableWindow_deep_energy_l
   (hmesh : 0 < mesh)
   (hdeep : ∀ p : IsingLeapfrogBox R, fkIsingSquareRadialPatchWindowCell m baseI baseJ R hfitI hfitJ p ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r) :
 -- imply
-  mesh ^ 2 * ∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex)) ≤ mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
+  mesh ^ 2 * ∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex)) ≤ mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchFullObservableWindow_deep_energy_le n m baseI baseJ R mesh hn hm hm2 hfitI hfitJ hmesh r hdeep
 
@@ -223,7 +223,7 @@ private lemma fkIsingSquareBoundaryRadialPatchFullObservableWindow_deep_diffusiv
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  mesh ^ 2 * Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
+  mesh ^ 2 * Complex.normSq (fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * mesh * fkIsingSquareBoundaryRadialPatchDeepVariation n m hn hm hm2 r := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchFullObservableWindow_deep_diffusive n m baseI baseJ R rho mesh hn hm hm2 hfitI hfitJ hmesh r hdeep p p' hrho hp hp' hpp'
 
@@ -254,7 +254,7 @@ private lemma fkIsingSquareBoundaryRadialPatchPhysicalNormalizedWindow_neighbor_
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  ‖fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)‖ ≤ mesh * H := by
+  ‖fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * mesh) : Complex)‖ ≤ mesh * H := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchPhysicalNormalizedWindow_neighbor_norm_sub_le n m baseI baseJ R rho mesh d H V hn hm hm2 hfitI hfitJ hmesh r hdeep hV hd hH hradius hscale p p' hrho hp hp' hpp'
 
@@ -280,7 +280,7 @@ private lemma fkIsingSquareBoundaryRadialPatchPhysicalNormalizedWindow_neighbor_
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  ‖fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * (1 / (m : Real))) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * (1 / (m : Real))) : Complex)‖ ≤ (1 / (m : Real)) * Real.sqrt (264212480 * (m : Real)) := by
+  ‖fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * (1 / (m : Real))) : Complex) - fkIsingSquareBoundaryRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * (1 / (m : Real))) : Complex)‖ ≤ (1 / (m : Real)) * √(264212480 * (m : Real)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchPhysicalNormalizedWindow_neighbor_halfScale n m baseI baseJ R rho r hn hm hm2 hr hfitI hfitJ hdeep hmr hmrho p p' hrho hp hp' hpp'
 

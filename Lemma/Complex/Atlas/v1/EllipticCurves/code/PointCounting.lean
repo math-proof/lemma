@@ -624,28 +624,28 @@ lemma mestre_inequality_of_bounds
   (hN : 0 < N)
   (hbound : (m : ℤ) ^ 2 * (n : ℤ) ^ 2 ≤ 64 * (p : ℤ))
   (hMN_lt : (M : ℝ) * N < 16 * (p : ℝ))
-  (hmnMN_ge : ((m : ℝ) * n) * (M * N) ≥ ((Real.sqrt p) - 1) ^ 4) :
+  (hmnMN_ge : ((m : ℝ) * n) * (M * N) ≥ ((√p) - 1) ^ 4) :
 -- imply
-  16384 * (p : ℝ) ^ 3 > (Real.sqrt p - 1) ^ 8 := by
+  16384 * (p : ℝ) ^ 3 > (√p - 1) ^ 8 := by
 -- proof
   have hp_pos : (0 : ℝ) < (p : ℝ) := Nat.cast_pos.mpr hp
   have hmn_pos : (0 : ℝ) < (m : ℝ) * n := by positivity
   have hMN_pos : (0 : ℝ) < (M : ℝ) * N := by positivity
-  have hmn_lower : (m : ℝ) * n > (Real.sqrt p - 1) ^ 4 / (16 * p) := by
+  have hmn_lower : (m : ℝ) * n > (√p - 1) ^ 4 / (16 * p) := by
     rw [gt_iff_lt, div_lt_iff₀ (by positivity : (0 : ℝ) < 16 * p)]
-    calc (Real.sqrt ↑p - 1) ^ 4
+    calc (√(↑p) - 1) ^ 4
       ≤ (↑m * ↑n) * (↑M * ↑N) := hmnMN_ge
       _ < (↑m * ↑n) * (16 * ↑p) := by nlinarith
   have hbound_real : (m : ℝ) ^ 2 * (n : ℝ) ^ 2 ≤ 64 * (p : ℝ) := by
     exact_mod_cast hbound
-  have hmn_sq : (m : ℝ) ^ 2 * n ^ 2 > (Real.sqrt p - 1) ^ 8 / (256 * p ^ 2) := by
+  have hmn_sq : (m : ℝ) ^ 2 * n ^ 2 > (√p - 1) ^ 8 / (256 * p ^ 2) := by
     have h1 : ((m : ℝ) * n) ^ 2 = (m : ℝ) ^ 2 * n ^ 2 := by ring
-    have h2 : ((Real.sqrt p - 1) ^ 4 / (16 * p)) ^ 2 =
-      (Real.sqrt p - 1) ^ 8 / (256 * p ^ 2) := by ring
+    have h2 : ((√p - 1) ^ 4 / (16 * p)) ^ 2 =
+      (√p - 1) ^ 8 / (256 * p ^ 2) := by ring
     rw [← h1, ← h2]
-    have hq : 0 ≤ (Real.sqrt p - 1) ^ 4 / (16 * p) := by positivity
+    have hq : 0 ≤ (√p - 1) ^ 4 / (16 * p) := by positivity
     exact sq_lt_sq' (by nlinarith) hmn_lower
-  calc (Real.sqrt ↑p - 1) ^ 8
+  calc (√(↑p) - 1) ^ 8
     < (m : ℝ) ^ 2 * n ^ 2 * (256 * (p : ℝ) ^ 2) := by
       rwa [gt_iff_lt, div_lt_iff₀ (by positivity : (0 : ℝ) < 256 * (p : ℝ) ^ 2)] at hmn_sq
     _ ≤ 64 * (p : ℝ) * (256 * (p : ℝ) ^ 2) := by nlinarith
@@ -685,22 +685,22 @@ lemma inequality_large_case
 -- given
   (hp : 17424 ≤ p) :
 -- imply
-  (Real.sqrt p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
+  (√p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
 -- proof
-  have hs : (132 : ℝ) ≤ Real.sqrt p := by
-    rw [show (132 : ℝ) = Real.sqrt (17424 : ℝ) from by
+  have hs : (132 : ℝ) ≤ √p := by
+    rw [show (132 : ℝ) = √(17424 : ℝ) from by
       rw [show (17424 : ℝ) = 132 ^ 2 from by norm_num,
         Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 132)]]
     exact Real.sqrt_le_sqrt (by exact_mod_cast hp)
-  have hsq : Real.sqrt (↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
-  have h4 := poly_bound_132 (Real.sqrt p) hs
-  calc (Real.sqrt p - 1) ^ 8
-    = ((Real.sqrt p - 1) ^ 4) ^ 2 := by ring
-    _ ≥ (128 * (Real.sqrt p) ^ 3) ^ 2 := by
+  have hsq : √(↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
+  have h4 := poly_bound_132 (√p) hs
+  calc (√p - 1) ^ 8
+    = ((√p - 1) ^ 4) ^ 2 := by ring
+    _ ≥ (128 * (√p) ^ 3) ^ 2 := by
       apply sq_le_sq'
-      · nlinarith [sq_nonneg (Real.sqrt p - 1)]
+      · nlinarith [sq_nonneg (√p - 1)]
       · exact h4
-    _ = 16384 * ((Real.sqrt p) ^ 2) ^ 3 := by ring
+    _ = 16384 * ((√p) ^ 2) ^ 3 := by ring
     _ = 16384 * (p : ℝ) ^ 3 := by rw [hsq]
 
 end Mestre
@@ -738,23 +738,23 @@ lemma inequality_small_case
   (h0 : 17413 ≤ p)
   (h1 : p < 17424) :
 -- imply
-  (Real.sqrt p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
+  (√p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
 -- proof
   have hint := int_bound_small_range p h1 (by omega)
   have hint_real : ((p : ℝ) - 263) ^ 4 ≥ 16384 * (p : ℝ) ^ 3 := by
     have := Int.cast_le (R := ℝ).mpr hint; push_cast at this; linarith
-  have hsq : Real.sqrt (↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
-  have h132 : Real.sqrt (↑p) < 132 := by
-    rw [show (132 : ℝ) = Real.sqrt (17424 : ℝ) from by
+  have hsq : √(↑p) ^ 2 = (p : ℝ) := Real.sq_sqrt (Nat.cast_nonneg p)
+  have h132 : √(↑p) < 132 := by
+    rw [show (132 : ℝ) = √(17424 : ℝ) from by
       rw [show (17424 : ℝ) = 132 ^ 2 from by norm_num,
         Real.sqrt_sq (by norm_num : (0 : ℝ) ≤ 132)]]
     exact Real.sqrt_lt_sqrt (Nat.cast_nonneg p) (by exact_mod_cast h2)
-  have hgt : (p : ℝ) - 263 < (Real.sqrt p - 1) ^ 2 := by
+  have hgt : (p : ℝ) - 263 < (√p - 1) ^ 2 := by
     rw [sub_sq, hsq, mul_one, one_pow]; linarith
   have h_nn : (0 : ℝ) ≤ (p : ℝ) - 263 :=
     sub_nonneg.mpr (by exact_mod_cast show 263 ≤ p by omega)
-  calc (Real.sqrt ↑p - 1) ^ 8
-    = ((Real.sqrt ↑p - 1) ^ 2) ^ 4 := by ring
+  calc (√(↑p) - 1) ^ 8
+    = ((√(↑p) - 1) ^ 2) ^ 4 := by ring
     _ ≥ ((p : ℝ) - 263) ^ 4 := pow_le_pow_left₀ h_nn (le_of_lt hgt) 4
     _ ≥ 16384 * (p : ℝ) ^ 3 := hint_real
 
@@ -771,7 +771,7 @@ lemma inequality_fails_large_p
 -- given
   (hp : 17413 ≤ p) :
 -- imply
-  (Real.sqrt p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
+  (√p - 1) ^ 8 ≥ 16384 * (p : ℝ) ^ 3 := by
 -- proof
   by_cases h : 17424 ≤ p
   · exact inequality_large_case p h
@@ -792,23 +792,23 @@ lemma not_unique_implies_lt_width
   (hN_pos : 0 < N)
   (hp_prime : Nat.Prime p)
   (hp_gt4 : 4 < p)
-  (h_has_multiple : ∃ k : ℕ, 0 < k ∧ (Real.sqrt p - 1) ^ 2 ≤ (k * N : ℝ) ∧ (k * N : ℝ) ≤ (Real.sqrt p + 1) ^ 2)
-  (h_not_unique : ¬ HasUniqueMultipleIn N ((Real.sqrt p - 1) ^ 2) ((Real.sqrt p + 1) ^ 2)) :
+  (h_has_multiple : ∃ k : ℕ, 0 < k ∧ (√p - 1) ^ 2 ≤ (k * N : ℝ) ∧ (k * N : ℝ) ≤ (√p + 1) ^ 2)
+  (h_not_unique : ¬ HasUniqueMultipleIn N ((√p - 1) ^ 2) ((√p + 1) ^ 2)) :
 -- imply
-  (N : ℝ) < 4 * Real.sqrt p := by
+  (N : ℝ) < 4 * √p := by
 -- proof
   unfold HasUniqueMultipleIn at h_not_unique
   obtain ⟨k₁, hk₁_pos, hk₁_lo, hk₁_hi⟩ := h_has_multiple
   have h_not_all_eq : ¬ ∀ y : ℕ,
-    (0 < y ∧ (Real.sqrt ↑p - 1) ^ 2 ≤ ↑y * ↑N ∧ ↑y * ↑N ≤ (Real.sqrt ↑p + 1) ^ 2) → y = k₁ := by
+    (0 < y ∧ (√(↑p) - 1) ^ 2 ≤ ↑y * ↑N ∧ ↑y * ↑N ≤ (√(↑p) + 1) ^ 2) → y = k₁ := by
     intro huniq
     exact h_not_unique ⟨k₁, ⟨hk₁_pos, hk₁_lo, hk₁_hi⟩, huniq⟩
   simp only [not_forall] at h_not_all_eq
   obtain ⟨k₂, ⟨hk₂_pos, hk₂_lo, hk₂_hi⟩, hne⟩ := h_not_all_eq
-  suffices hN_le : (↑N : ℝ) ≤ 4 * Real.sqrt ↑p by
+  suffices hN_le : (↑N : ℝ) ≤ 4 * √(↑p) by
     apply lt_of_le_of_ne hN_le
     intro heq
-    have hirr : Irrational (4 * Real.sqrt (↑p : ℝ)) :=
+    have hirr : Irrational (4 * √(↑p : ℝ)) :=
       hp_prime.irrational_sqrt.natCast_mul (show (4 : ℕ) ≠ 0 by norm_num)
     rw [← heq] at hirr
     exact hirr ⟨↑N, by push_cast; ring⟩
@@ -818,14 +818,14 @@ lemma not_unique_implies_lt_width
       have : (↑(k₁ + 1) : ℝ) ≤ (↑k₂ : ℝ) := by exact_mod_cast (hlt : k₁ + 1 ≤ k₂)
       have := mul_le_mul_of_nonneg_right this (Nat.cast_nonneg N)
       push_cast at this ⊢; linarith
-    linarith [show (Real.sqrt ↑p + 1) ^ 2 - (Real.sqrt ↑p - 1) ^ 2 = 4 * Real.sqrt ↑p from by ring]
+    linarith [show (√(↑p) + 1) ^ 2 - (√(↑p) - 1) ^ 2 = 4 * √(↑p) from by ring]
   · exact absurd rfl hne
   ·
     have h_gap : ↑k₂ * (↑N : ℝ) + ↑N ≤ ↑k₁ * ↑N := by
       have : (↑(k₂ + 1) : ℝ) ≤ (↑k₁ : ℝ) := by exact_mod_cast (hlt : k₂ + 1 ≤ k₁)
       have := mul_le_mul_of_nonneg_right this (Nat.cast_nonneg N)
       push_cast at this ⊢; linarith
-    linarith [show (Real.sqrt ↑p + 1) ^ 2 - (Real.sqrt ↑p - 1) ^ 2 = 4 * Real.sqrt ↑p from by ring]
+    linarith [show (√(↑p) + 1) ^ 2 - (√(↑p) - 1) ^ 2 = 4 * √(↑p) from by ring]
 /-- Bounded range case of Mestre's theorem ($229 < p < 17413$), to be discharged by a
 finite computer search. Asserts that under the bound $m^2 n^2 \leq 64 p$, one of the
 two annihilators $N_E, M_{E^t}$ has a unique multiple in the Hasse interval. -/

@@ -10,7 +10,7 @@ private lemma main
 -- given
   (he₀ : 0 ≤ e)
   (he₁ : e < 1)
-  (hb : b = a * Real.sqrt (1 - e ^ 2)) :
+  (hb : b = a * √(1 - e ^ 2)) :
 -- imply
   b ^ 2 = a ^ 2 * (1 - e ^ 2) := by
 -- proof

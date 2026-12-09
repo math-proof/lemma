@@ -15,7 +15,7 @@ private lemma selfDualPoint_odds_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  BeffaraDC.selfDualPoint q / (1 - BeffaraDC.selfDualPoint q) = Real.sqrt q := by
+  BeffaraDC.selfDualPoint q / (1 - BeffaraDC.selfDualPoint q) = √q := by
 -- proof
   apply StatMech.FK.selfDualPoint_odds hq
 
@@ -33,7 +33,7 @@ private lemma edgeProduct_selfDualPoint_eq_common_mul_sqrt_pow_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  edgeProduct G (BeffaraDC.selfDualPoint q) omega = (1 - BeffaraDC.selfDualPoint q) ^ G.edgeFinset.card * (Real.sqrt q) ^ openCount G omega := by
+  edgeProduct G (BeffaraDC.selfDualPoint q) omega = (1 - BeffaraDC.selfDualPoint q) ^ G.edgeFinset.card * (√q) ^ openCount G omega := by
 -- proof
   apply StatMech.FK.edgeProduct_selfDualPoint_eq_common_mul_sqrt_pow G hq omega
 
@@ -52,7 +52,7 @@ private lemma bcWeight_selfDualPoint_eq_common_mul_sqrt_pow_score_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  bcWeight G C (BeffaraDC.selfDualPoint q) q omega = (1 - BeffaraDC.selfDualPoint q) ^ G.edgeFinset.card * (Real.sqrt q) ^ (openCount G omega + 2 * numClustersBC G C omega) := by
+  bcWeight G C (BeffaraDC.selfDualPoint q) q omega = (1 - BeffaraDC.selfDualPoint q) ^ G.edgeFinset.card * (√q) ^ (openCount G omega + 2 * numClustersBC G C omega) := by
 -- proof
   apply StatMech.FK.bcWeight_selfDualPoint_eq_common_mul_sqrt_pow_score G C hq omega
 
@@ -74,7 +74,7 @@ private lemma bcWeight_selfDualPoint_le_sqrt_pow_of_score_le_eq
   (hq : 1 <= q)
   (hscore : openCount G omega + 2 * numClustersBC G C omega <= openCount G eta + 2 * numClustersBC G D eta + N) :
 -- imply
-  bcWeight G C (BeffaraDC.selfDualPoint q) q omega <= (Real.sqrt q) ^ N * bcWeight G D (BeffaraDC.selfDualPoint q) q eta := by
+  bcWeight G C (BeffaraDC.selfDualPoint q) q omega <= (√q) ^ N * bcWeight G D (BeffaraDC.selfDualPoint q) q eta := by
 -- proof
   apply StatMech.FK.bcWeight_selfDualPoint_le_sqrt_pow_of_score_le G C D hq N omega eta hscore
 
@@ -142,7 +142,7 @@ private lemma bcProb_selfDualPoint_le_sqrt_pow_of_score_le_eq
   (hq : 1 <= q)
   (hscore : openCount G omega + 2 * numClustersBC G C omega <= openCount G eta + 2 * numClustersBC G D eta + N) :
 -- imply
-  bcProb G C (BeffaraDC.selfDualPoint q) q omega <= (Real.sqrt q) ^ N * bcProb G D (BeffaraDC.selfDualPoint q) q eta := by
+  bcProb G C (BeffaraDC.selfDualPoint q) q omega <= (√q) ^ N * bcProb G D (BeffaraDC.selfDualPoint q) q eta := by
 -- proof
   apply StatMech.FK.bcProb_selfDualPoint_le_sqrt_pow_of_score_le G C D hCD hq N omega eta hscore
 

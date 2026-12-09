@@ -159,7 +159,7 @@ private lemma sleDriving_apply_eq
   {ω : Ω}
   {t : ℝ} :
 -- imply
-  sleDriving κ B ω t = Real.sqrt κ * B t ω := by
+  sleDriving κ B ω t = √κ * B t ω := by
 -- proof
   apply StatMech.SLE.sleDriving_apply κ B ω t
 
@@ -172,7 +172,7 @@ private lemma sleDriving_zero_eq
   {B : ℝ → Ω → ℝ}
   {ω : Ω} :
 -- imply
-  sleDriving κ B ω 0 = Real.sqrt κ * B 0 ω := by
+  sleDriving κ B ω 0 = √κ * B 0 ω := by
 -- proof
   apply StatMech.SLE.sleDriving_zero κ B ω
 

@@ -217,7 +217,7 @@ lemma book_tau_satisfies_bound
   (hσ : 0 < σ)
   (hδ : 0 < δ)
   (hδ1 : δ < 1)
-  (hτ_eq : τ = σ * Real.sqrt (2 * Real.log (2 * ↑d) / ↑n) + σ * Real.sqrt (2 * Real.log (1 / δ) / ↑n)) :
+  (hτ_eq : τ = σ * √(2 * Real.log (2 * ↑d) / ↑n) + σ * √(2 * Real.log (1 / δ) / ↑n)) :
 -- imply
   (↑n * τ) ^ 2 / (2 * ↑n * σ ^ 2) ≥ Real.log (2 * ↑d / δ) := by
 -- proof
@@ -227,8 +227,8 @@ lemma book_tau_satisfies_bound
     apply Real.log_pos; have : (1 : ℝ) ≤ (↑d : ℝ) := Nat.one_le_cast.mpr hd; linarith
   have hlogδ : 0 < Real.log (1 / δ) := by
     apply Real.log_pos; rw [one_div]; exact (one_lt_inv₀ hδ).mpr hδ1
-  set a' := Real.sqrt (2 * Real.log (2 * ↑d) / ↑n)
-  set b' := Real.sqrt (2 * Real.log (1 / δ) / ↑n)
+  set a' := √(2 * Real.log (2 * ↑d) / ↑n)
+  set b' := √(2 * Real.log (1 / δ) / ↑n)
   have ha' : 0 ≤ a' := Real.sqrt_nonneg _
   have hb' : 0 ≤ b' := Real.sqrt_nonneg _
   have ha'sq : a' ^ 2 = 2 * Real.log (2 * ↑d) / ↑n :=
@@ -342,7 +342,7 @@ lemma layer_cake_parametric_tail_bound
   (hZ_nn : ∀ ω, 0 ≤ Z ω)
   (hA : 0 ≤ A)
   (hB : 0 ≤ B)
-  (htail : ∀ δ : ℝ, 0 < δ → δ < 1 → μ {ω | Z ω > A + B * Real.sqrt (Real.log (1 / δ))} ≤ ENNReal.ofReal δ) :
+  (htail : ∀ δ : ℝ, 0 < δ → δ < 1 → μ {ω | Z ω > A + B * √(Real.log (1 / δ))} ≤ ENNReal.ofReal δ) :
 -- imply
   ∃ C₀ : ℝ, C₀ > 0 ∧ ∫ ω, Z ω ∂μ ≤ C₀ * (A + B) := by
 -- proof

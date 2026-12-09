@@ -17,7 +17,7 @@ lemma triangle_free_delta_over_mu_tendsto
   {p : ℕ → ℝ}
 -- given
   (hp_pos : ∀ᶠ n in atTop, 0 < p n)
-  (hp_small : Tendsto (fun n => p n * Real.sqrt n) atTop (𝓝 0)) :
+  (hp_small : Tendsto (fun n => p n * √n) atTop (𝓝 0)) :
 -- imply
   Tendsto (fun (n : ℕ) => delta_triangles n (p n) / mu_triangles n (p n)) atTop (𝓝 0) := by
 -- proof
@@ -118,17 +118,17 @@ namespace Janson
 lemma const_div_n_mul_sqrt_tendsto
   {c : ℝ} :
 -- imply
-  Tendsto (fun n : ℕ => c / (n : ℝ) * Real.sqrt n) atTop (𝓝 0) := by
+  Tendsto (fun n : ℕ => c / (n : ℝ) * √n) atTop (𝓝 0) := by
 -- proof
-  have heq : ∀ᶠ n : ℕ in atTop, c / (n : ℝ) * Real.sqrt n = c / Real.sqrt n := by
+  have heq : ∀ᶠ n : ℕ in atTop, c / (n : ℝ) * √n = c / √n := by
     filter_upwards [Filter.eventually_ge_atTop 1] with n hn
     have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
     have hn_ne : (n : ℝ) ≠ 0 := ne_of_gt hn_pos
-    rw [div_mul_eq_mul_div, show c * Real.sqrt n / (n : ℝ) = c * (Real.sqrt n / n) from by ring]
+    rw [div_mul_eq_mul_div, show c * √n / (n : ℝ) = c * (√n / n) from by ring]
     congr 1
     field_simp
     exact Real.sq_sqrt (le_of_lt hn_pos)
-  have hlim : Tendsto (fun n : ℕ => c / Real.sqrt n) atTop (𝓝 0) := by
+  have hlim : Tendsto (fun n : ℕ => c / √n) atTop (𝓝 0) := by
     exact tendsto_const_nhds.div_atTop
       (Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
   exact hlim.congr' (heq.mono fun n h => h.symm)

@@ -144,7 +144,7 @@ private lemma hexStandard_connective_constant_of_series_eq
   (hdiv : ¬ Summable (fun n => hexLiteralSAWCount n * hexChiE ^ n))
   (hconv : ∀ x, 0 ≤ x → x < hexChiE → Summable (fun n => hexLiteralSAWCount n * x ^ n)) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexStandard_connective_constant_of_series hdiv hconv
 

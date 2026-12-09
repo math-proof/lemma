@@ -216,7 +216,7 @@ private lemma ctp_perCoordHighNoise_false_eq
 @[path]
 private lemma ctp_engine_holds_at_witness_eq :
 -- imply
-  (∑ S ∈ univ.filter (fun S : Finset (Fin 2) => (0 : Fin 2) ∈ S), (Real.sqrt ((3/2 - 1) * 4 * (9/10) * (1 - 9/10)) ^ (S.erase 0).card) ^ 2 * (ptn_coeff (9/10 : ℝ) (fun ω => if ctp_OR ω then (1:ℝ) else 0) S / ptn_sigma (9/10)) ^ 2) ≤ (OSSS.infl (OSSS.bernoulliWeight (9/10 : ℝ)) (fun ω => if ctp_OR ω then (1:ℝ) else 0) 0) ^ (2 / (3/2 : ℝ)) := by
+  (∑ S ∈ univ.filter (fun S : Finset (Fin 2) => (0 : Fin 2) ∈ S), (√((3 / 2 - 1) * 4 * (9 / 10) * (1 - 9 / 10)) ^ (S.erase 0).card) ^ 2 * (ptn_coeff (9/10 : ℝ) (fun ω => if ctp_OR ω then (1:ℝ) else 0) S / ptn_sigma (9/10)) ^ 2) ≤ (OSSS.infl (OSSS.bernoulliWeight (9/10 : ℝ)) (fun ω => if ctp_OR ω then (1:ℝ) else 0) 0) ^ (2 / (3/2 : ℝ)) := by
 -- proof
   apply StatMech.Probability.ctp_engine_holds_at_witness
 

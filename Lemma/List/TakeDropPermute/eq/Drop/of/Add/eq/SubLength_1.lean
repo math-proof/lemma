@@ -13,7 +13,7 @@ private lemma main
   ((s.permute i d).drop i).take d = s.drop (i + 1) := by
 -- proof
   rw [DropPermute.eq.RotateDrop.of.Add.eq.SubLength_1 (by simp [h])]
-  rw [← TakeRotateDrop.eq.Drop i]
+  rw [Drop.eq.TakeRotateDrop i]
   grind
 
 

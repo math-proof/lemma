@@ -76,15 +76,15 @@ lemma FundSolN_norm_on_sphere
   have hEN_ge : ε ≤ euclidNorm (x - σ) := by
     unfold euclidNorm
     haveI : Nonempty (Fin n) := ⟨⟨0, by omega⟩⟩
-    have h_norm_le : ‖x - σ‖ ≤ Real.sqrt (∑ i : Fin n, (x - σ) i ^ 2) := by
+    have h_norm_le : ‖x - σ‖ ≤ √(∑ i : Fin n, (x - σ) i ^ 2) := by
       rw [pi_norm_le_iff_of_nonempty]
       intro b
       rw [Real.norm_eq_abs]
       have h1 : (x - σ) b ^ 2 ≤ ∑ j : Fin n, (x - σ) j ^ 2 :=
         Finset.single_le_sum (f := fun j => (x - σ) j ^ 2)
           (fun j _ => sq_nonneg _) (Finset.mem_univ b)
-      calc |(x - σ) b| = Real.sqrt ((x - σ) b ^ 2) := by rw [Real.sqrt_sq_eq_abs]
-        _ ≤ Real.sqrt (∑ j : Fin n, (x - σ) j ^ 2) := Real.sqrt_le_sqrt h1
+      calc |(x - σ) b| = √((x - σ) b ^ 2) := by rw [Real.sqrt_sq_eq_abs]
+        _ ≤ √(∑ j : Fin n, (x - σ) j ^ 2) := Real.sqrt_le_sqrt h1
     linarith
   have hEN_pos : 0 < euclidNorm (x - σ) := by linarith
   have hFSN : FundSolN (x - σ) =

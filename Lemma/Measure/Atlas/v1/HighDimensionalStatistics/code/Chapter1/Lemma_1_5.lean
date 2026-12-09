@@ -198,8 +198,8 @@ lemma gamma_factorial_ratio_le :
       simp only [show (2 * m) / 2 = m from by omega, Nat.choose_one_right] at h1
       linarith
     nlinarith [Nat.factorial_pos m]
-  have hsqrt_pi : Real.sqrt π < 2 := by
-    calc Real.sqrt π < Real.sqrt 4 := Real.sqrt_lt_sqrt pi_pos.le pi_lt_four
+  have hsqrt_pi : √π < 2 := by
+    calc √π < √4 := Real.sqrt_lt_sqrt pi_pos.le pi_lt_four
       _ = 2 := by
         rw [show (4:ℝ) = 2^2 from by norm_num]
         exact Real.sqrt_sq (by norm_num : (0:ℝ) ≤ 2)
@@ -249,7 +249,7 @@ lemma gamma_factorial_ratio_le :
     apply mul_le_mul_of_nonneg_left _ (by positivity)
     rw [div_le_iff₀ h2m_pos]
     have hsqpi := hsqrt_pi.le
-    calc Real.sqrt π ≤ 2 := hsqpi
+    calc √π ≤ 2 := hsqpi
       _ ≤ (2 : ℝ) ^ m := le_self_pow₀ (by norm_num : (1 : ℝ) ≤ 2) (by omega : m ≠ 0)
       _ ≤ (2 : ℝ) ^ m * (2 : ℝ) ^ m :=
         le_mul_of_one_le_right (pow_nonneg (by norm_num : (0:ℝ) ≤ 2) m)
@@ -265,7 +265,7 @@ lemma rpow_half_eq_sqrt_pow
 -- given
   (hx : 0 < x) :
 -- imply
-  x ^ ((n : ℝ) / 2) = (Real.sqrt x) ^ n := by
+  x ^ ((n : ℝ) / 2) = (√x) ^ n := by
 -- proof
   rw [Real.sqrt_eq_rpow, show (n : ℝ) / 2 = (1/2 : ℝ) * (n : ℝ) from by ring,
     Real.rpow_mul (le_of_lt hx), Real.rpow_natCast]
@@ -281,7 +281,7 @@ lemma mul_sqrt_pow_eq
   (_hσ : 0 < σsq)
   (hs : 0 < s) :
 -- imply
-  s ^ n * (Real.sqrt (2 * σsq)) ^ n = (Real.sqrt (2 * σsq * s ^ 2)) ^ n := by
+  s ^ n * (√(2 * σsq)) ^ n = (√(2 * σsq * s ^ 2)) ^ n := by
 -- proof
   rw [← mul_pow]; congr 1
   rw [show 2 * σsq * s ^ 2 = s ^ 2 * (2 * σsq) from by ring,
@@ -309,18 +309,18 @@ lemma series_term_bound_via_gamma
   have hfact2_pos : (0 : ℝ) < ↑((n/2).factorial) := Nat.cast_pos.mpr (Nat.factorial_pos _)
   have hcoeff_nn : 0 ≤ s ^ n / ↑(n.factorial) :=
     div_nonneg (pow_nonneg hs.le _) (Nat.cast_nonneg _)
-  have hsqrt_pow_nn : 0 ≤ (Real.sqrt (2 * σsq * s ^ 2)) ^ n :=
+  have hsqrt_pow_nn : 0 ≤ (√(2 * σsq * s ^ 2)) ^ n :=
     pow_nonneg (Real.sqrt_nonneg _) _
   calc s ^ n / ↑(n.factorial) * |moments n|
     ≤ s ^ n / ↑(n.factorial) * ((2 * σsq) ^ ((n : ℝ)/2) * ↑n * Real.Gamma (↑n/2)) :=
       mul_le_mul_of_nonneg_left hmom_n hcoeff_nn
     _ = s ^ n * (2 * σsq) ^ ((n : ℝ)/2) * (↑n * Real.Gamma (↑n/2)) / ↑(n.factorial) := by
       ring
-    _ = (Real.sqrt (2 * σsq * s ^ 2)) ^ n * (↑n * Real.Gamma (↑n/2)) / ↑(n.factorial) := by
+    _ = (√(2 * σsq * s ^ 2)) ^ n * (↑n * Real.Gamma (↑n/2)) / ↑(n.factorial) := by
       congr 1; congr 1
       rw [rpow_half_eq_sqrt_pow (2 * σsq) (by positivity) n]
       exact mul_sqrt_pow_eq σsq s hσ hs n
-    _ ≤ (Real.sqrt (2 * σsq * s ^ 2)) ^ n / ↑((n / 2).factorial) := by
+    _ ≤ (√(2 * σsq * s ^ 2)) ^ n / ↑((n / 2).factorial) := by
       exact (div_le_div_iff₀ hfact_pos hfact2_pos).mpr
         (by nlinarith [gamma_factorial_ratio_le n hn])
 
@@ -351,7 +351,7 @@ lemma gamma_factorial_series_bound
   by_cases hsumm : Summable f
   ·
     set g : ℕ → ℝ := fun k =>
-      (Real.sqrt u) ^ (k + 2) / ↑(((k + 2) / 2).factorial)
+      (√u) ^ (k + 2) / ↑(((k + 2) / 2).factorial)
     have hf_le_g : ∀ k, f k ≤ g k :=
       fun k => series_term_bound_via_gamma σsq s hσ hs moments hmom_bound (k + 2) (by omega)
     have hse : HasSum (fun n : ℕ => u ^ (n + 1) / ↑((n + 1).factorial)) (rexp u - 1) := by
@@ -365,7 +365,7 @@ lemma gamma_factorial_series_bound
       rw [show (2 * j + 2) / 2 = j + 1 from by omega]; congr 1
       rw [show 2 * j + 2 = 2 * (j + 1) from by omega, pow_mul, Real.sq_sqrt hu_nn]
     have hodd_eq : ∀ j, g (2 * j + 1) =
-      Real.sqrt u * (u ^ (j + 1) / ↑((j + 1).factorial)) := by
+      √u * (u ^ (j + 1) / ↑((j + 1).factorial)) := by
       intro j; simp only [g]
       rw [show (2 * j + 1 + 2) / 2 = j + 1 from by omega]
       rw [show 2 * j + 1 + 2 = 2 * (j + 1) + 1 from by omega]
@@ -374,28 +374,28 @@ lemma gamma_factorial_series_bound
     have hsumm_even : Summable (fun j => g (2 * j)) :=
       Summable.congr hsumm_shifted (fun j => (heven_eq j).symm)
     have hsumm_odd : Summable (fun j => g (2 * j + 1)) :=
-      Summable.congr (hsumm_shifted.mul_left (Real.sqrt u))
+      Summable.congr (hsumm_shifted.mul_left (√u))
         (fun j => (hodd_eq j).symm)
     have hg_summ : Summable g := hsumm_even.even_add_odd hsumm_odd
     have h_fg : ∑' k, f k ≤ ∑' k, g k := hsumm.tsum_le_tsum hf_le_g hg_summ
-    have h_g_val : ∑' k, g k = (1 + Real.sqrt u) * (rexp u - 1) := by
+    have h_g_val : ∑' k, g k = (1 + √u) * (rexp u - 1) := by
       rw [← tsum_even_add_odd hsumm_even hsumm_odd]
       simp_rw [heven_eq, hodd_eq, tsum_mul_left, hse.tsum_eq]; ring
     rw [h_g_val] at h_fg
-    suffices h_aux : (1 + Real.sqrt u) * (rexp u - 1) ≤ rexp u * (1 + u) - 1 by
+    suffices h_aux : (1 + √u) * (rexp u - 1) ≤ rexp u * (1 + u) - 1 by
       linarith
-    suffices hsuff : rexp u * (1 - Real.sqrt u) ≤ 1 by
+    suffices hsuff : rexp u * (1 - √u) ≤ 1 by
       nlinarith [exp_pos u, Real.sqrt_nonneg u,
         mul_le_mul_of_nonneg_left hsuff (Real.sqrt_nonneg u),
         Real.mul_self_sqrt hu_nn]
-    by_cases h1 : 1 ≤ Real.sqrt u
+    by_cases h1 : 1 ≤ √u
     · exact le_trans (mul_nonpos_of_nonneg_of_nonpos (exp_pos u).le (by linarith)) zero_le_one
     · push Not at h1
-      have hsq : Real.sqrt u * Real.sqrt u = u := Real.mul_self_sqrt hu_nn
-      have hge : u ≤ Real.sqrt u := by nlinarith [Real.sqrt_nonneg u]
+      have hsq : √u * √u = u := Real.mul_self_sqrt hu_nn
+      have hge : u ≤ √u := by nlinarith [Real.sqrt_nonneg u]
       have hexp_neg : 1 - u ≤ rexp (-u) := by linarith [add_one_le_exp (-u)]
       have hprod : rexp u * rexp (-u) = 1 := by rw [← exp_add]; simp
-      calc rexp u * (1 - Real.sqrt u) ≤ rexp u * (1 - u) := by
+      calc rexp u * (1 - √u) ≤ rexp u * (1 - u) := by
         nlinarith [exp_pos u]
         _ ≤ 1 := by nlinarith [exp_pos u]
   ·

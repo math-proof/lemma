@@ -215,7 +215,7 @@ private lemma norm_normalizedFermionicObservable_le_eq
 -- given
   (hdelta : 0 < delta) :
 -- imply
-  ‖D.normalizedFermionicObservable delta e‖ <= 1 / Real.sqrt (2 * delta) := by
+  ‖D.normalizedFermionicObservable delta e‖ <= 1 / √(2 * delta) := by
 -- proof
   apply StatMech.Universality.FKIsingDobrushinDomain.norm_normalizedFermionicObservable_le P M D delta hdelta e
 
@@ -232,7 +232,7 @@ private lemma normalizedFermionicObservable_terminal_eq
   {D : FKIsingDobrushinDomain P M}
   {delta : Real} :
 -- imply
-  D.normalizedFermionicObservable delta D.terminalEdge = 1 / (Real.sqrt (2 * delta) : Complex) := by
+  D.normalizedFermionicObservable delta D.terminalEdge = 1 / (√(2 * delta) : Complex) := by
 -- proof
   apply StatMech.Universality.FKIsingDobrushinDomain.normalizedFermionicObservable_terminal P M D delta
 

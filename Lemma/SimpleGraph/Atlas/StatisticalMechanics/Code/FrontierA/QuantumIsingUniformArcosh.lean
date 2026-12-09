@@ -69,7 +69,7 @@ private lemma quantumIsingScaledArcosh_tendstoUniformly_eq
   (hbeta : 0 < beta)
   (hh : 0 < h) :
 -- imply
-  TendstoUniformly (fun n k => quantumIsingScaledArcosh beta h n k) (fun k => Real.sqrt (2 * quantumIsingScaledReducedLimit beta h k)) atTop := by
+  TendstoUniformly (fun n k => quantumIsingScaledArcosh beta h n k) (fun k => √(2 * quantumIsingScaledReducedLimit beta h k)) atTop := by
 -- proof
   apply StatMech.FrontierA.quantumIsingScaledArcosh_tendstoUniformly beta h hbeta hh
 
@@ -82,7 +82,7 @@ private lemma sqrt_two_mul_quantumIsingScaledReducedLimit_eq
   (beta h k : Real)
   (hbeta : 0 < beta) :
 -- imply
-  Real.sqrt (2 * quantumIsingScaledReducedLimit beta h k) = beta / 2 * quantumIsingDispersion h k := by
+  √(2 * quantumIsingScaledReducedLimit beta h k) = beta / 2 * quantumIsingDispersion h k := by
 -- proof
   apply StatMech.FrontierA.sqrt_two_mul_quantumIsingScaledReducedLimit beta h k hbeta
 

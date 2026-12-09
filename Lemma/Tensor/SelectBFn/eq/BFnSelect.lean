@@ -24,7 +24,7 @@ private lemma main
   rw [MapCast.eq.Cast_Map.of.Eq hprod]
   apply congrArg (cast (congrArg (List.Vector α) hprod))
   rw [SplitAtMap.eq.MapSplitAt]
-  rw [← MapGetSlice.eq.GetSliceMap]
+  rw [GetSliceMap.eq.MapGetSlice]
   apply FlattenMap.eq.MapFlatten
 
 

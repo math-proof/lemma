@@ -178,7 +178,7 @@ lemma catalan_generating_function_sqrt
   (hx0 : x ≠ 0) :
 -- imply
   ∑' n : ℕ, (catalan n : ℝ) * x ^ n =
-    (1 - Real.sqrt (1 - 4 * x)) / (2 * x) := by
+    (1 - √(1 - 4 * x)) / (2 * x) := by
 -- proof
   have hY2 : ∀ t : ℝ, |t| < 1 / 4 →
     (1 - 2 * t * (∑' n : ℕ, (catalan n : ℝ) * t ^ n)) ^ 2 = 1 - 4 * t := by
@@ -226,7 +226,7 @@ lemma catalan_generating_function_sqrt
       linarith
     linarith
   have hYsqrt : 1 - 2 * x * (∑' n : ℕ, (catalan n : ℝ) * x ^ n)
-    = Real.sqrt (1 - 4 * x) := by
+    = √(1 - 4 * x) := by
     have h := hY2 x hx
     rw [← h, Real.sqrt_sq (le_of_lt hYpos)]
   have h2x : (2 : ℝ) * x ≠ 0 := mul_ne_zero two_ne_zero hx0

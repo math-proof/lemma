@@ -28,7 +28,7 @@ private lemma main
   rw [DataProd_0.eq.ProdSplitAtData]
   simp [GetElem.getElem]
   apply Eq.trans (Prod.eq.Prod_Get (X.data.splitAt 1))
-  apply Eq.trans _ (DataProd.eq.Prod_Data Finset.univ (A := fun i : Fin n => X[i])).symm
+  apply Eq.trans _ (Prod_Data.eq.DataProd Finset.univ (A := fun i : Fin n => X[i]))
   congr
   repeat simp
   apply HEq.of.All_Eq.Eq (by simp)

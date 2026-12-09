@@ -67,7 +67,7 @@ private lemma posMag_of_meanfield_sqrt_eq
   {d : ℕ}
 -- given
   (htc_pos : 0 < tildeBetaCIsing d)
-  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → Real.sqrt (1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β) :
+  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → √(1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β) :
 -- imply
   ∀ β, tildeBetaCIsing d < β → 0 < magnetization d β := by
 -- proof
@@ -80,7 +80,7 @@ private lemma posMag_of_meanfield_sqrt_eq
 private lemma posMag_of_meanfield_sqrt_nonneg_eq
   {d : ℕ}
 -- given
-  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → Real.sqrt (1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β) :
+  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → √(1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β) :
 -- imply
   ∀ β, tildeBetaCIsing d < β → 0 < magnetization d β := by
 -- proof
@@ -104,7 +104,7 @@ private lemma positiveMagnetizationSet_bddBelow_eq
 private lemma bc_eq_ising_of_items_eq
   {d : ℕ}
 -- given
-  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → Real.sqrt (1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β)
+  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → √(1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β)
   (hzero : ∀ β, 0 ≤ β → β < tildeBetaCIsing d → magnetization d β = 0) :
 -- imply
   betaC d = tildeBetaCIsing d := by
@@ -121,7 +121,7 @@ private lemma bc_eq_ising_of_meanfield_eq
   (htc_pos : 0 < tildeBetaCIsing d)
   (hbdd : BddBelow (positiveMagnetizationSet d))
   (hne : (positiveMagnetizationSet d).Nonempty)
-  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → Real.sqrt (1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β)
+  (hsqrt : ∀ β, tildeBetaCIsing d ≤ β → √(1 - (tildeBetaCIsing d / β) ^ 2) ≤ magnetization d β)
   (hzero : ∀ β, 0 ≤ β → β < tildeBetaCIsing d → magnetization d β = 0) :
 -- imply
   betaC d = tildeBetaCIsing d := by

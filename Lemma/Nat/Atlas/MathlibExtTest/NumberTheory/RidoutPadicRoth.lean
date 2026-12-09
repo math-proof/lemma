@@ -12,7 +12,7 @@ namespace MathlibExtTest.NumberTheory.RidoutPadicRoth
 @[path]
 lemma sqrt_two_isAlgebraic :
 -- imply
-  IsAlgebraic ℚ (Real.sqrt 2) := by
+  IsAlgebraic ℚ (√2) := by
 -- proof
   apply IsIntegral.isAlgebraic
   refine ⟨Polynomial.X ^ 2 - Polynomial.C (2 : ℚ),

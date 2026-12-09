@@ -24,9 +24,11 @@ const self = new Vue({
     computed: {
 		href() {
 			var href = self.args[1].toString();
-			if (href.startsWith('http://') || href.startsWith('https://')) {
+			if (/^[a-z][a-z0-9+.-]*:/i.test(href) || href.startsWith('/') || href.startsWith('?') || href.startsWith('#'))
 				return href;
-			}
+			var slash = href.indexOf('/');
+			if (slash > 0 && !href.slice(0, slash).includes('.'))
+				return href;
 			return `http://${href}`;
 		},
 

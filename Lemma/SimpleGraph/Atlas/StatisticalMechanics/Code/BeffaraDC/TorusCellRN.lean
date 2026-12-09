@@ -96,7 +96,7 @@ private lemma selfDualPoint_odds_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  selfDualPoint q / (1 - selfDualPoint q) = Real.sqrt q := by
+  selfDualPoint q / (1 - selfDualPoint q) = √q := by
 -- proof
   apply StatMech.BeffaraDC.selfDualPoint_odds hq
 

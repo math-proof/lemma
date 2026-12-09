@@ -2,7 +2,7 @@
 
 Un énoncé est une proposition [Lean](https://lean-lang.org/), et sa preuve est un programme qui passe le contrôle de types. C'est le *programme comme preuve*, au sens de la correspondance de Curry–Howard : un trou ne se comble pas par « évidemment », « il est facile de voir » ou « sans perte de généralité ». Les réels et les hyperréels sont exacts, donc ces preuves n'héritent pas des arrondis du code en virgule flottante.
 
-La bibliothèque contient <label id=count>5000</label> théorèmes établis (<label id=lines>100000</label> lignes de code Lean), disponibles pour la dérivation interactive et la consultation. Domaines principaux :
+La bibliothèque contient <label id="count">5000</label> théorèmes établis (<label id="lines">100000</label> lignes de code Lean), disponibles pour la dérivation interactive et la consultation. Domaines principaux :
 
 * [Bool](../?lemma=Bool) Logique propositionnelle et opérations booléennes
 * [Fin](../?lemma=Fin) Algèbre élémentaire sur des indices finis

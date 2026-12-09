@@ -163,15 +163,15 @@ private lemma formVal_le_neg_sqrt2_div2
   (_ : s ≠ t)
   (hm : M s t = 0 ∨ M s t ≥ 4) :
 -- imply
-  formVal M s t ≤ -(Real.sqrt 2 / 2) := by
+  formVal M s t ≤ -(√2 / 2) := by
 -- proof
   obtain hm0 | hm4 := hm
   ·
     rw [formVal_eq_neg_one_of_zero M s t hm0]
-    have : Real.sqrt 2 / 2 ≤ 1 := by
-      have h2 : Real.sqrt 2 ≤ 2 := by
+    have : √2 / 2 ≤ 1 := by
+      have h2 : √2 ≤ 2 := by
         have := Real.sq_sqrt (show (2 : ℝ) ≥ 0 by norm_num)
-        nlinarith [Real.sqrt_nonneg 2, sq_nonneg (Real.sqrt 2 - 2)]
+        nlinarith [Real.sqrt_nonneg 2, sq_nonneg (√2 - 2)]
       linarith
     linarith
   ·
@@ -187,7 +187,7 @@ private lemma formVal_le_neg_sqrt2_div2
         apply div_le_div_of_nonneg_left (le_of_lt Real.pi_pos) (by positivity) hm_ge_4
       have hge : (0 : ℝ) ≤ Real.pi / (M s t : ℝ) := by positivity
       have hpi : Real.pi / 4 ≤ Real.pi := by linarith [Real.pi_pos]
-      have hcos : Real.cos (Real.pi / (M s t : ℝ)) ≥ Real.sqrt 2 / 2 := by
+      have hcos : Real.cos (Real.pi / (M s t : ℝ)) ≥ √2 / 2 := by
         rw [ge_iff_le, ← Real.cos_pi_div_four]
         exact Real.cos_le_cos_of_nonneg_of_le_pi hge hpi hle
       linarith

@@ -43,7 +43,7 @@ private lemma sixVertexAntiferroelectricLambda_fkQgt4_eq_arcosh_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) = Real.arcosh (Real.sqrt q / 2) := by
+  sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) = Real.arcosh (√q / 2) := by
 -- proof
   apply StatMech.FrontierD.sixVertexAntiferroelectricLambda_fkQgt4_eq_arcosh hq
 
@@ -63,7 +63,7 @@ private lemma sixVertexAntiferroelectricLambda_fkQgt4_tendsto_zero_eq :
 @[path]
 private lemma fkQgt4_exp_lambda_div_exp_sqrt_sub_four_tendsto_one_eq :
 -- imply
-  Tendsto (fun q : Real => let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) Real.exp (-(Real.pi ^ 2) / (2 * lam)) / Real.exp (-(Real.pi ^ 2) / Real.sqrt (q - 4))) (nhdsWithin 4 (Set.Ioi 4)) (nhds 1) := by
+  Tendsto (fun q : Real => let lam := sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q) Real.exp (-(Real.pi ^ 2) / (2 * lam)) / Real.exp (-(Real.pi ^ 2) / √(q - 4))) (nhdsWithin 4 (Set.Ioi 4)) (nhds 1) := by
 -- proof
   apply StatMech.FrontierD.fkQgt4_exp_lambda_div_exp_sqrt_sub_four_tendsto_one
 
@@ -83,7 +83,7 @@ private lemma sixVertexAntiferroelectricGapRate_div_exp_tendsto_one_eq :
 @[path]
 private lemma fkQgt4SixVertexGapRate_div_exp_sqrt_sub_four_tendsto_one_eq :
 -- imply
-  Tendsto (fun q : Real => fkQgt4SixVertexGapRate q / (8 * Real.exp (-(Real.pi ^ 2) / Real.sqrt (q - 4)))) (nhdsWithin 4 (Set.Ioi 4)) (nhds 1) := by
+  Tendsto (fun q : Real => fkQgt4SixVertexGapRate q / (8 * Real.exp (-(Real.pi ^ 2) / √(q - 4)))) (nhdsWithin 4 (Set.Ioi 4)) (nhds 1) := by
 -- proof
   apply StatMech.FrontierD.fkQgt4SixVertexGapRate_div_exp_sqrt_sub_four_tendsto_one
 

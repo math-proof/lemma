@@ -25,7 +25,6 @@ public import Lemma.Nat.LeAdd_1.of.Lt
 public import Lemma.Nat.Le_Sub.of.LeAdd
 public import Lemma.List.LengthSlice.eq.SubMin_Length
 public import Lemma.Nat.Le_Sub.is.LeAdd.of.Le
-public import Lemma.Nat.GeSub.of.Ge_Add.left
 public import Lemma.Nat.EqMin.of.Le
 public import Lemma.Nat.LeAdd_1
 open List Nat

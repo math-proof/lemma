@@ -174,7 +174,7 @@ private lemma fkQgt4CriticalFreeTwoPoint_squareLiftedDisplacement_le_sqrt_exact_
 -- given
   (hq : 4 < q) :
 -- imply
-  fkQgt4CriticalFreeTwoPoint hq (fkRectHorizontalCylinderSquareLiftedDisplacement rawDx R.height) <= Real.sqrt (fkQgt4CriticalFreeExactDiagonalTwoPoint hq (R.height - 1)) := by
+  fkQgt4CriticalFreeTwoPoint hq (fkRectHorizontalCylinderSquareLiftedDisplacement rawDx R.height) <= √(fkQgt4CriticalFreeExactDiagonalTwoPoint hq (R.height - 1)) := by
 -- proof
   apply StatMech.FrontierD.fkQgt4CriticalFreeTwoPoint_squareLiftedDisplacement_le_sqrt_exact hq R rawDx
 

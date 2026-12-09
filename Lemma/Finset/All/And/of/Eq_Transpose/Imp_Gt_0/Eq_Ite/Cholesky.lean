@@ -11,7 +11,7 @@ private lemma main
 -- given
   (h₀ : Aᵀ = A)
   (h₁ : ∀ x : Fin n → ℝ, x ≠ 0 → 0 < x ⬝ᵥ (A *ᵥ x))
-  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then Real.sqrt (A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0) :
+  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * L j k) / L j j else if j = i then √(A i i - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) else 0) :
 -- imply
   ∀ i : Fin n, i.val < t → 0 < L i i ∧ A i i = ∑ k ∈ Finset.Iic i, ‖L i k‖ ^ 2 ∧ ∀ j, j < i → A i j = ∑ k ∈ Finset.Iic j, L i k * L j k := by
 -- proof

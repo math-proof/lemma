@@ -20,7 +20,7 @@ private lemma fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_
   (hprimalLower : ∀ p, 0 ≤ fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base p)
   (hdualUpper : ∀ q, fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base q ≤ 1) :
 -- imply
-  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
+  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_of_ghostComparison n m hn hm hm2 r hr base hprimalLower hdualUpper
 
@@ -42,7 +42,7 @@ private lemma fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_
   (hprimalLower : ∀ p, 0 ≤ fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base p)
   (hdualUpper : ∀ q, fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base q ≤ 1) :
 -- imply
-  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * K ^ 2 := by
+  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * K ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_fixedFraction n m hn hm hm2 r hr base K hK hmr hprimalLower hdualUpper
 
@@ -68,7 +68,7 @@ private lemma fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_
   (hprimalRestriction : ∀ p, fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base p = vertexH (fkIsingSquareRadialPatchPrimalFullVertex n m hm p))
   (hdualRestriction : ∀ q, fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base q = faceH (fkIsingSquareRadialPatchDualFullFace n m hm hm2 q)) :
 -- imply
-  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
+  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_of_fullSquareGhost n m hn hm hm2 r hr base vertexH faceH hvertexModified hvertexFixed hfaceModified hfaceFixed hprimalRestriction hdualRestriction
 
@@ -94,7 +94,7 @@ private lemma fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_
   (hcompatible : FKIsingSquareFullPrimitiveCompatible n hn vertexH faceH)
   (hbase : fkIsingSquareRadialPatchFullValue n m hm hm2 vertexH faceH ⟨0, by omega⟩ ⟨0, by omega⟩ = base) :
 -- imply
-  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
+  (((1 / (m : Real)) ^ 2) * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * (1 / (m : Real))) : Complex))) ^ 2 ≤ 256 * (m : Real) ^ 2 / (r : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_sq_le_of_fullSquareGhost_compatible n m hn hm hm2 r hr base vertexH faceH hvertexModified hvertexFixed hfaceModified hfaceFixed hcompatible hbase
 

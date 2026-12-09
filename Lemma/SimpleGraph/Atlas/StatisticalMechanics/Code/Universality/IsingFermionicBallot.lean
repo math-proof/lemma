@@ -24,7 +24,7 @@ private lemma horizontalNoHit_weight_le_sqrt_eq
   {t : Nat}
   {level : Int} :
 -- imply
-  Nat.card (IsingHorizontalNoHitFamily t (level - 1) level) / (2 : Real) ^ t ≤ 2 * Real.sqrt (2 / (t + 1 : Real)) := by
+  Nat.card (IsingHorizontalNoHitFamily t (level - 1) level) / (2 : Real) ^ t ≤ 2 * √(2 / (t + 1 : Real)) := by
 -- proof
   apply StatMech.Universality.horizontalNoHit_weight_le_sqrt t level
 

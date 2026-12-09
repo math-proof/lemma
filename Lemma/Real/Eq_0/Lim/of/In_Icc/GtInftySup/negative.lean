@@ -17,7 +17,7 @@ private lemma main
   have h_def : ∀ n, h n * (-1) ^ n = x n := by
     intro n
     have e : ((-1 : ℝ) ^ n) * (-1) ^ n = 1 := by
-      rw [← Real.PowMul.eq.MulPowS]
+      rw [← Real.MulPowS.eq.PowMul]
       norm_num
     calc h n * (-1) ^ n = ((-1) ^ n * (-1) ^ n) * x n := by simp only [h]; ring
       _ = x n := by rw [e, one_mul]

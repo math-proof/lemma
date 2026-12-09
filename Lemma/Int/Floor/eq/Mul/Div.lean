@@ -13,7 +13,7 @@ private lemma main
   rcases eq_or_ne d 0 with rfl | hd
   ·
     simp
-  rw [← FDiv.eq.FloorDiv (α := α), eq_div_iff (by exact_mod_cast hd)]
+  rw [FloorDiv.eq.FDiv (α := α), eq_div_iff (by exact_mod_cast hd)]
   have e := Int.mul_fdiv_add_fmod n d
   have e' : n // d * d = n - n.fmod d := by
     rw [Int.mul_comm]

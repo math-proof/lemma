@@ -6,6 +6,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseSignature } from './scan.js';
 
 const cache = new Map(); // abs path -> { mtimeMs, attrs: Map(declName -> Set(attr tokens)) }
 // only the plain `mp` / `mpr` / `comm` tokens: with a parity (`comm 2`, `mp 4`) the generated lemma's hypotheses differ
@@ -69,9 +70,25 @@ export function attrRules(ctx) {
     if (!ctx.root) return;
     const { P } = ctx;
     for (const d of ctx.decls) {
-        if (!d.sig?.assign) continue;
-        for (let i = d.sig.assign.line; i < d.end; i++) {
+        const sig = d.sig ?? parseSignature(P, d);
+        if (!sig?.assign) continue;
+        for (let i = sig.assign.line; i < d.end; i++) {
             const l = P.code[i];
+            const check = (name0, suffix, back, col) => {
+                if (!suffix && !back) return;
+                const name = name0;
+                const r = resolve(ctx, name);
+                if (!r) return;
+                const attrs = declAttrs(r.abs)?.get(r.decl);
+                if (!attrs) return;
+                if ((suffix === 'mp' || suffix === 'mpr') && attrs.has(suffix)) {
+                    const g = r.decl === 'main' ? generated(r.rest, suffix) : null;
+                    ctx.warn('attr-mp', i + 1, col, `\`${name}\` is tagged @[${suffix}]: use the generated lemma${g ? ` \`${g}\`` : ''} instead of \`${name}.${suffix}\``);
+                } else if ((suffix === 'symm' || (back && !suffix)) && attrs.has('comm')) {
+                    const g = r.decl === 'main' ? generated(r.rest, 'comm') : null;
+                    ctx.warn('attr-comm', i + 1, col, `\`${name}\` is tagged @[comm]: use the generated lemma${g ? ` \`${g}\`` : ''} instead of \`${back ? '← ' : ''}${name}${suffix ? '.symm' : ''}\``);
+                }
+            };
             const re = /(←\s*)?(?<![\p{L}\p{N}_'.])((?:[\p{L}_][\p{L}\p{N}_'₀-₉]*\.)+(?:is|eq)(?:\.[\p{L}\p{N}_'₀-₉]+)+)/gu;
             let m;
             while ((m = re.exec(l))) {
@@ -80,19 +97,13 @@ export function attrRules(ctx) {
                 const sm = /\.(mp|mpr|symm)$/.exec(name);
                 if (sm) { suffix = sm[1]; name = name.slice(0, -sm[0].length); }
                 const back = !!m[1];
-                if (!suffix && !back) continue;
-                const r = resolve(ctx, name);
-                if (!r) continue;
-                const attrs = declAttrs(r.abs)?.get(r.decl);
-                if (!attrs) continue;
-                const col = m.index + (m[1]?.length ?? 0) + 1;
-                if ((suffix === 'mp' || suffix === 'mpr') && attrs.has(suffix)) {
-                    const g = r.decl === 'main' ? generated(r.rest, suffix) : null;
-                    ctx.warn('attr-mp', i + 1, col, `\`${name}\` is tagged @[${suffix}]: use the generated lemma${g ? ` \`${g}\`` : ''} instead of \`${name}.${suffix}\``);
-                } else if ((suffix === 'symm' || (back && !suffix)) && attrs.has('comm')) {
-                    const g = r.decl === 'main' ? generated(r.rest, 'comm') : null;
-                    ctx.warn('attr-comm', i + 1, col, `\`${name}\` is tagged @[comm]: use the generated lemma${g ? ` \`${g}\`` : ''} instead of \`${back ? '← ' : ''}${name}${suffix ? '.symm' : ''}\``);
-                }
+                check(name, suffix, back, m.index + (m[1]?.length ?? 0) + 1);
+            }
+            // An applied iff `(X.is.Y …).mpr` / `← (X.eq.Y …)` projects or rewrites after the arguments,
+            // so the suffix / arrow is not adjacent to the name and the scan above skips it.
+            const applied = /(←\s*)?\(\s*((?:[\p{L}_][\p{L}\p{N}_'₀-₉]*\.)+(?:is|eq)(?:\.[\p{L}\p{N}_'₀-₉]+)+)(?:[^()]|\([^()]*\))*?\)(?:\s*\.(mp|mpr|symm)\b)?/gu;
+            while ((m = applied.exec(l))) {
+                check(m[2], m[3], !!m[1], m.index + m[0].indexOf(m[2]) + 1);
             }
         }
     }

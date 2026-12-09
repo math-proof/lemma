@@ -50,10 +50,10 @@ lemma eq_neg_one_iff_both_neg
     ∃ x y : ℝ, (c : ℝ) * x ^ 2 + (d : ℝ) * y ^ 2 = 1 := by
     intro c d hc
     have hcne : (c : ℝ) ≠ 0 := Units.ne_zero c
-    have hsq : (Real.sqrt (c : ℝ)) ^ 2 = (c : ℝ) := Real.sq_sqrt hc.le
-    have hinv : ((Real.sqrt (c : ℝ))⁻¹) ^ 2 = (c : ℝ)⁻¹ := by
+    have hsq : (√(c : ℝ)) ^ 2 = (c : ℝ) := Real.sq_sqrt hc.le
+    have hinv : ((√(c : ℝ))⁻¹) ^ 2 = (c : ℝ)⁻¹ := by
       rw [inv_pow, hsq]
-    refine ⟨(Real.sqrt (c : ℝ))⁻¹, 0, ?_⟩
+    refine ⟨(√(c : ℝ))⁻¹, 0, ?_⟩
     rw [hinv, mul_inv_cancel₀ hcne]
     simp
   rw [eq_neg_one_iff]

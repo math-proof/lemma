@@ -12,7 +12,7 @@ private lemma hexStandard_connective_constant_of_local_eq
 -- given
   (hlocal : ∀ T L (hT : 0 < T), HexCSLocalRelation T L hT) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexStandard_connective_constant_of_local hlocal
 
@@ -22,7 +22,7 @@ private lemma hexStandard_connective_constant_of_local_eq
 @[path]
 private lemma hexStandard_connective_constant_eq :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexStandard_connective_constant
 
@@ -32,7 +32,7 @@ private lemma hexStandard_connective_constant_eq :
 @[path]
 private lemma hexStandard_connective_constant_tendsto_eq :
 -- imply
-  Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds (Real.sqrt (2 + Real.sqrt 2))) := by
+  Tendsto (fun n => (hexStandardSAWCount n) ^ ((n : ℝ)⁻¹)) atTop (nhds (√(2 + √2))) := by
 -- proof
   apply StatMech.Universality.hexStandard_connective_constant_tendsto
 

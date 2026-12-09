@@ -13,7 +13,7 @@ private lemma main
   [i < n] X[i].sin = X.sin := by
 -- proof
   conv_rhs => rw [Eq_Stack X]
-  exact (MapStack.eq.Stack_Map (fun i : Fin n => X[i])).symm
+  exact (Stack_Map.eq.MapStack (fun i : Fin n => X[i]))
 
 
 -- created on 2023-06-08

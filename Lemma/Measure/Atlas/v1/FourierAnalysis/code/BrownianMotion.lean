@@ -2342,7 +2342,7 @@ lemma dist_partialSumLp_le
   (hsum : Summable v)
   (hnm : n ≤ m) :
 -- imply
-  dist (partialSumLp hgauss n) (partialSumLp hgauss m) ≤ Real.sqrt (∑' k, (v (k + n) : ℝ)) := by
+  dist (partialSumLp hgauss n) (partialSumLp hgauss m) ≤ √(∑' k, (v (k + n) : ℝ)) := by
 -- proof
   rw [dist_comm, Lp.dist_def]
   set f := fun ω => ∑ k ∈ Ico n m, X k ω
@@ -2365,8 +2365,8 @@ lemma dist_partialSumLp_le
     rw [eLpNorm_sq_eq_variance hf_lp hf_mean, variance_icoSum_eq hindep hgauss n m]
     exact sum_Ico_le_tsum_tail v hsum n m
   calc (eLpNorm f 2 P).toReal
-    = Real.sqrt ((eLpNorm f 2 P).toReal ^ 2) := (Real.sqrt_sq ENNReal.toReal_nonneg).symm
-    _ ≤ Real.sqrt (∑' k, (v (k + n) : ℝ)) := Real.sqrt_le_sqrt h_sq_le
+    = √((eLpNorm f 2 P).toReal ^ 2) := (Real.sqrt_sq ENNReal.toReal_nonneg).symm
+    _ ≤ √(∑' k, (v (k + n) : ℝ)) := Real.sqrt_le_sqrt h_sq_le
 
 end SumIndependentGaussians
 
@@ -2389,10 +2389,10 @@ lemma cauchySeq_partialSumLp
 -- imply
   CauchySeq (partialSumLp hgauss) := by
 -- proof
-  apply cauchySeq_of_le_tendsto_0' (fun N => Real.sqrt (∑' k, (v (k + N) : ℝ)))
+  apply cauchySeq_of_le_tendsto_0' (fun N => √(∑' k, (v (k + N) : ℝ)))
   · intro n m hnm
     exact dist_partialSumLp_le hindep hgauss hsum hnm
-  · rw [show (0 : ℝ) = Real.sqrt 0 from Real.sqrt_zero.symm]
+  · rw [show (0 : ℝ) = √0 from Real.sqrt_zero.symm]
     exact (Real.continuous_sqrt.tendsto 0).comp (tendsto_sum_nat_add (fun k => (v k : ℝ)))
 
 end SumIndependentGaussians
@@ -2734,7 +2734,7 @@ lemma scaledIncrement_eq_sum_div
 -- given
   (h : k_prev ≤ k_next) :
 -- imply
-  scaledIncrement R n k_prev k_next ω = (∑ i ∈ Finset.Ico k_prev k_next, R i ω) / Real.sqrt n := by
+  scaledIncrement R n k_prev k_next ω = (∑ i ∈ Finset.Ico k_prev k_next, R i ω) / √n := by
 -- proof
   simp only [scaledIncrement]
   rw [randomWalk_diff_eq_sum_Ico R h ω]
@@ -2894,7 +2894,7 @@ lemma increments_iIndepFun
     have hle_block := gridIndex_mono n ht (@Fin.castSucc_lt_succ m j).le
     have heq : (fun ω => scaledIncrement R n (gridIndex n t j.castSucc) (gridIndex n t j.succ) ω) =
       (fun ω => (∑ i ∈ Finset.Ico (gridIndex n t j.castSucc) (gridIndex n t j.succ),
-        R i ω) / Real.sqrt n) := by
+        R i ω) / √n) := by
       ext ω; exact scaledIncrement_eq_sum_div R n hle_block ω
     rw [heq]
     exact (Measurable.div_const (Finset.measurable_sum _ fun i hi =>
@@ -2981,7 +2981,7 @@ lemma fnIncrement_eq_scaledIncrement_add_error
   {t_prev t_next : ℝ}
   {ω : Ω} :
 -- imply
-  fnIncrement R n t_prev t_next ω = scaledIncrement R n ⌊(n : ℝ) * t_prev⌋₊ ⌊(n : ℝ) * t_next⌋₊ ω + (((n : ℝ) * t_next - ↑⌊(n : ℝ) * t_next⌋₊) * R ⌊(n : ℝ) * t_next⌋₊ ω - ((n : ℝ) * t_prev - ↑⌊(n : ℝ) * t_prev⌋₊) * R ⌊(n : ℝ) * t_prev⌋₊ ω) / Real.sqrt n := by
+  fnIncrement R n t_prev t_next ω = scaledIncrement R n ⌊(n : ℝ) * t_prev⌋₊ ⌊(n : ℝ) * t_next⌋₊ ω + (((n : ℝ) * t_next - ↑⌊(n : ℝ) * t_next⌋₊) * R ⌊(n : ℝ) * t_next⌋₊ ω - ((n : ℝ) * t_prev - ↑⌊(n : ℝ) * t_prev⌋₊) * R ⌊(n : ℝ) * t_prev⌋₊ ω) / √n := by
 -- proof
   simp only [fnIncrement, piecewiseLinearInterp, scaledIncrement, randomWalk]
   ring

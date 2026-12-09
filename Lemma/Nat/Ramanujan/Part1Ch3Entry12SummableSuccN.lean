@@ -100,23 +100,23 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
       rw [mul_comm, div_mul_cancel₀ _ hkne]
     exact le_trans h2 (le_of_eq h3)
   have hfact_stir : ∀ k : ℕ, 1 ≤ k →
-    (k:ℝ)^k / (k.factorial:ℝ) ≤ Real.exp 1^k / Real.sqrt (2 * Real.pi * (k:ℝ)) := by
+    (k:ℝ)^k / (k.factorial:ℝ) ≤ Real.exp 1^k / √(2 * Real.pi * (k : ℝ)) := by
     intro k hk
     have hkpos : (0:ℝ) < (k:ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (by omega)
     have hS := Stirling.le_factorial_stirling k
     have harg : (0:ℝ) < 2 * Real.pi * (k:ℝ) :=
       mul_pos (by linarith [Real.pi_pos]) hkpos
-    have hsqrt_pos : (0:ℝ) < Real.sqrt (2 * Real.pi * (k:ℝ)) := Real.sqrt_pos.mpr harg
+    have hsqrt_pos : (0:ℝ) < √(2 * Real.pi * (k : ℝ)) := Real.sqrt_pos.mpr harg
     have hfact_pos : (0:ℝ) < (k.factorial:ℝ) := by exact_mod_cast Nat.factorial_pos k
     have hexp_pos : (0:ℝ) < Real.exp 1 := Real.exp_pos 1
     have hexpand : (k:ℝ)^k = ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k := by
       rw [← mul_pow, div_mul_cancel₀ _ (ne_of_gt hexp_pos)]
-    have hstep : Real.sqrt (2 * Real.pi * (k:ℝ)) * ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k
+    have hstep : √(2 * Real.pi * (k : ℝ)) * ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k
       ≤ (k.factorial:ℝ) * Real.exp 1^k :=
       mul_le_mul_of_nonneg_right hS (pow_nonneg hexp_pos.le k)
     rw [div_le_iff₀ hfact_pos, div_mul_eq_mul_div, le_div_iff₀ hsqrt_pos, hexpand]
-    calc ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k * Real.sqrt (2 * Real.pi * (k:ℝ))
-      = Real.sqrt (2 * Real.pi * (k:ℝ)) * ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k := by ring
+    calc ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k * √(2 * Real.pi * (k : ℝ))
+      = √(2 * Real.pi * (k : ℝ)) * ((k:ℝ) / Real.exp 1)^k * Real.exp 1^k := by ring
       _ ≤ (k.factorial:ℝ) * Real.exp 1^k := hstep
       _ = Real.exp 1^k * (k.factorial:ℝ) := by ring
   have hNk_eq : ∀ k : ℕ, 1 ≤ k → N + (k:ℝ) = (1 + N/(k:ℝ)) * (k:ℝ) := by
@@ -130,7 +130,7 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
     intro k
     have h := pow_le_pow_left₀ (hNk0 k) (hNk_le k) ((r+1).toNat)
     rwa [mul_pow] at h
-  have hrpow : ∀ X : ℝ, 0 < X → X * Real.sqrt X = X^((3/2):ℝ) := by
+  have hrpow : ∀ X : ℝ, 0 < X → X * √X = X^((3/2):ℝ) := by
     intro X hX
     have e : ((3/2):ℝ) = 1 + 1/2 := by ring
     rw [e, Real.rpow_add hX, Real.rpow_one, Real.sqrt_eq_rpow]
@@ -215,12 +215,12 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
       have h := (summable_nat_add_iff (K0+1)).mpr hlib
       exact h
     have hkbd : ∀ k : ℕ, K0 ≤ k → norm ((n + (k:ℂ))^(r+1+(k:ℤ)) / ((a^k) * (k.factorial:ℂ)))
-      ≤ (Real.exp N * 2^((-(r+1)).toNat)) / ((((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1))) := by
+      ≤ (Real.exp N * 2^((-(r+1)).toNat)) / ((((k:ℝ)+1) * √((k : ℝ) + 1))) := by
       intro k hk
       rw [hterm k, hzpow k hk, hq_eq]
       have hDpos : (0:ℝ) < Real.exp 1^k * (k.factorial:ℝ) :=
         mul_pos (pow_pos (Real.exp_pos 1) k) (hKpos k hk)
-      have hSpos : (0:ℝ) < ((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1) := by
+      have hSpos : (0:ℝ) < ((k:ℝ)+1) * √((k : ℝ) + 1) := by
         have hk1' : (0:ℝ) < (k:ℝ)+1 := by
           have h0 : (0:ℝ) ≤ (k:ℝ) := Nat.cast_nonneg k
           linarith
@@ -239,7 +239,7 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
         rw [← hteq]
         exact hA k
       have hkk2 : (N+(k:ℝ))^k / (k.factorial:ℝ)
-        ≤ Real.exp N * (Real.exp 1^k / Real.sqrt (2 * Real.pi * (k:ℝ))) := by
+        ≤ Real.exp N * (Real.exp 1^k / √(2 * Real.pi * (k : ℝ))) := by
         have e1 : (N+(k:ℝ))^k / (k.factorial:ℝ)
           = (1 + N/(k:ℝ))^k * ((k:ℝ)^k / (k.factorial:ℝ)) := by
           rw [hNk_eq k (hk1 k hk), mul_pow, mul_div_assoc]
@@ -248,7 +248,7 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
           (div_nonneg (pow_nonneg (Nat.cast_nonneg k) _) (Nat.cast_nonneg _))
           (Real.exp_pos _).le
       have hPD : (N+(k:ℝ))^k
-        ≤ (Real.exp N * (Real.exp 1^k / Real.sqrt (2 * Real.pi * (k:ℝ)))) * (k.factorial:ℝ) := by
+        ≤ (Real.exp N * (Real.exp 1^k / √(2 * Real.pi * (k : ℝ)))) * (k.factorial:ℝ) := by
         have h := hkk2
         rwa [div_le_iff₀ (hKpos k hk)] at h
       have hs1nat : (1:ℕ) ≤ (-(r+1)).toNat := by omega
@@ -265,37 +265,37 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
         calc ((k:ℝ)+1) ≤ ((k:ℝ)+1)^((-(r+1)).toNat) := h1
           _ ≤ (N+(k:ℝ))^((-(r+1)).toNat) * 2^((-(r+1)).toNat) := h2
           _ = 2^((-(r+1)).toNat) * (N+(k:ℝ))^((-(r+1)).toNat) := by ring
-      have hsqrtge : Real.sqrt ((k:ℝ)+1) ≤ Real.sqrt (2 * Real.pi * (k:ℝ)) := by
+      have hsqrtge : √((k : ℝ) + 1) ≤ √(2 * Real.pi * (k : ℝ)) := by
         apply Real.sqrt_le_sqrt
         have hk1R : (1:ℝ) ≤ (k:ℝ) := by exact_mod_cast hk1 k hk
         have hπ3 : (0:ℝ) ≤ Real.pi - 3 := by linarith [Real.pi_gt_three]
         have hmul : (0:ℝ) ≤ (Real.pi - 3) * (k:ℝ) := mul_nonneg hπ3 (Nat.cast_nonneg k)
         linarith [hmul, hk1R]
-      have hsqrt_pos : (0:ℝ) < Real.sqrt (2 * Real.pi * (k:ℝ)) := by
+      have hsqrt_pos : (0:ℝ) < √(2 * Real.pi * (k : ℝ)) := by
         have hk1' : (0:ℝ) < (k:ℝ)+1 := by
           have h0 : (0:ℝ) ≤ (k:ℝ) := Nat.cast_nonneg k
           linarith
         exact lt_of_lt_of_le (Real.sqrt_pos.mpr hk1') hsqrtge
-      have key : ((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1)
+      have key : ((k:ℝ)+1) * √((k : ℝ) + 1)
         ≤ (2^((-(r+1)).toNat) * (N+(k:ℝ))^((-(r+1)).toNat))
           * Real.sqrt (2 * Real.pi * (k:ℝ)) :=
         mul_le_mul hkp hsqrtge (Real.sqrt_nonneg _)
           (mul_nonneg (pow_nonneg zero_le_two _) (pow_nonneg (hNk0 k) _))
-      have hnn1 : (0:ℝ) ≤ (Real.exp N * (Real.exp 1^k / Real.sqrt (2 * Real.pi * (k:ℝ))))
+      have hnn1 : (0:ℝ) ≤ (Real.exp N * (Real.exp 1^k / √(2 * Real.pi * (k : ℝ))))
         * (k.factorial:ℝ) := by
         apply mul_nonneg
         · apply mul_nonneg (Real.exp_pos _).le
           exact div_nonneg (pow_nonneg (Real.exp_pos _).le k) (Real.sqrt_nonneg _)
         · exact_mod_cast (Nat.factorial_pos k).le
-      calc norm (n + (k:ℂ))^((r+1+(k:ℤ)).toNat) * (((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1))
-        ≤ ((N+(k:ℝ))^k / (N+(k:ℝ))^((-(r+1)).toNat)) * (((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1)) :=
+      calc norm (n + (k:ℂ))^((r+1+(k:ℤ)).toNat) * (((k:ℝ)+1) * √((k : ℝ) + 1))
+        ≤ ((N+(k:ℝ))^k / (N+(k:ℝ))^((-(r+1)).toNat)) * (((k:ℝ)+1) * √((k : ℝ) + 1)) :=
           mul_le_mul_of_nonneg_right hAt hSpos.le
-        _ = (N+(k:ℝ))^k * (((k:ℝ)+1) * Real.sqrt ((k:ℝ)+1)) / (N+(k:ℝ))^((-(r+1)).toNat) := by
+        _ = (N+(k:ℝ))^k * (((k:ℝ)+1) * √((k : ℝ) + 1)) / (N+(k:ℝ))^((-(r+1)).toNat) := by
             rw [div_mul_eq_mul_div]
         _ ≤ (Real.exp N * 2^((-(r+1)).toNat)) * (Real.exp 1^k * (k.factorial:ℝ)) := by
           rw [div_le_iff₀ hdenpos]
           refine le_trans (mul_le_mul hPD key hSpos.le hnn1) (le_of_eq ?_)
-          have hsqrt_ne : Real.sqrt (2 * Real.pi * (k:ℝ)) ≠ 0 := ne_of_gt hsqrt_pos
+          have hsqrt_ne : √(2 * Real.pi * (k : ℝ)) ≠ 0 := ne_of_gt hsqrt_pos
           field_simp
     rw [← summable_nat_add_iff K0]
     refine Summable.of_nonneg_of_le (fun j => norm_nonneg _) (fun j => ?_)
@@ -305,10 +305,10 @@ lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
       have e : j + (K0+1) = (j+K0)+1 := by omega
       rw [e, Nat.cast_add, Nat.cast_one]
     rw [hX]
-    have hrpowX : ((((j+K0:ℕ)):ℝ)+1) * Real.sqrt ((((j+K0:ℕ)):ℝ)+1)
+    have hrpowX : ((((j+K0:ℕ)):ℝ)+1) * √((((j + K0 : ℕ)) : ℝ) + 1)
       = ((((j+K0:ℕ)):ℝ)+1)^((3/2):ℝ) :=
       hrpow _ (by have h0 : (0:ℝ) ≤ ((((j+K0:ℕ)):ℝ)) := Nat.cast_nonneg _; linarith)
-    have step : (Real.exp N * 2^((-(r+1)).toNat)) / (((((j+K0:ℕ)):ℝ)+1) * Real.sqrt ((((j+K0:ℕ)):ℝ)+1))
+    have step : (Real.exp N * 2^((-(r+1)).toNat)) / (((((j+K0:ℕ)):ℝ)+1) * √((((j + K0 : ℕ)) : ℝ) + 1))
       = (Real.exp N * 2^((-(r+1)).toNat)) * (1/((((j+K0:ℕ)):ℝ)+1)^((3/2):ℝ)) := by
       rw [← hrpowX, div_eq_mul_one_div]
     exact le_trans h (le_of_eq step)

@@ -18,10 +18,10 @@ private lemma main {r d : ℕ} (hr : 0 < r) (u : Fin d → ℂ)
   ∑ a : Fin r, (((r : ℝ)⁻¹ : ℂ) *
     (ksLiftVector a u x * star (ksLiftVector a u y))) =
     if x.1 = y.1 then u x.2 * star (u y.2) else 0 := by
-  have hcoef : ((r : ℂ)⁻¹ * (Real.sqrt r : ℂ) * (Real.sqrt r : ℂ)) = 1 := by
+  have hcoef : ((r : ℂ)⁻¹ * (√r : ℂ) * (√r : ℂ)) = 1 := by
     calc
-      (r : ℂ)⁻¹ * (Real.sqrt r : ℂ) * (Real.sqrt r : ℂ) =
-        (r : ℂ)⁻¹ * ((Real.sqrt r * Real.sqrt r : ℝ) : ℂ) := by
+      (r : ℂ)⁻¹ * (√r : ℂ) * (√r : ℂ) =
+        (r : ℂ)⁻¹ * ((√r * √r : ℝ) : ℂ) := by
         push_cast
         ring
       _ = (r : ℂ)⁻¹ * (r : ℂ) := by
@@ -33,13 +33,13 @@ private lemma main {r d : ℕ} (hr : 0 < r) (u : Fin d → ℂ)
     rw [show y.1 = x.1 from hxy.symm]
     have hsum :
       (∑ a : Fin r, (((r : ℝ)⁻¹ : ℂ) *
-        ((if x.1 = a then (Real.sqrt r : ℂ) * u x.2 else 0) *
-          star (if x.1 = a then (Real.sqrt r : ℂ) * u y.2 else 0)))) =
+        ((if x.1 = a then (√r : ℂ) * u x.2 else 0) *
+          star (if x.1 = a then (√r : ℂ) * u y.2 else 0)))) =
         (((r : ℝ)⁻¹ : ℂ) *
-          (((Real.sqrt r : ℂ) * u x.2) * star ((Real.sqrt r : ℂ) * u y.2))) := by
+          (((√r : ℂ) * u x.2) * star ((√r : ℂ) * u y.2))) := by
       let f : Fin r → ℂ := fun a ↦ (((r : ℝ)⁻¹ : ℂ) *
-        ((if x.1 = a then (Real.sqrt r : ℂ) * u x.2 else 0) *
-          star (if x.1 = a then (Real.sqrt r : ℂ) * u y.2 else 0)))
+        ((if x.1 = a then (√r : ℂ) * u x.2 else 0) *
+          star (if x.1 = a then (√r : ℂ) * u y.2 else 0)))
       change (∑ a, f a) = _
       calc
         (∑ a, f a) = f x.1 := by
@@ -451,7 +451,7 @@ private lemma ksMSS_outcome_for_frame
   ∃ c : Fin m → Fin r,
     ‖∑ i, Matrix.vecMulVec (ksLiftVector (c i) (u i))
       (star (ksLiftVector (c i) (u i)))‖ ≤
-        (1 + Real.sqrt (r * δ)) ^ 2 := by
+        (1 + √(r * δ)) ^ 2 := by
   apply hMSS m (Fin r × Fin d) (fun _ ↦ r) (fun _ ↦ hr)
     (fun _ _ ↦ (r : ℝ)⁻¹) (fun i a ↦ ksLiftVector a (u i)) (r * δ)
   · positivity
@@ -514,12 +514,12 @@ private lemma ksBlock_outcome_eq {m d r : ℕ} (u : Fin m → Fin d → ℂ)
 -/
 @[path]
 private lemma ksMSS_rescale {r : ℕ} (hr : 0 < r) {δ : ℝ} :
-  (1 + Real.sqrt (r * δ)) ^ 2 / r =
-    (1 / Real.sqrt r + Real.sqrt δ) ^ 2 := by
+  (1 + √(r * δ)) ^ 2 / r =
+    (1 / √r + √δ) ^ 2 := by
   rw [Real.sqrt_mul (Nat.cast_nonneg r)]
-  have hspos : 0 < Real.sqrt (r : ℝ) := Real.sqrt_pos.2 (Nat.cast_pos.2 hr)
-  have hsne : Real.sqrt (r : ℝ) ≠ 0 := ne_of_gt hspos
-  have hs2 : Real.sqrt (r : ℝ) ^ 2 = r := Real.sq_sqrt (Nat.cast_nonneg r)
+  have hspos : 0 < √(r : ℝ) := Real.sqrt_pos.2 (Nat.cast_pos.2 hr)
+  have hsne : √(r : ℝ) ≠ 0 := ne_of_gt hspos
+  have hs2 : √(r : ℝ) ^ 2 = r := Real.sq_sqrt (Nat.cast_nonneg r)
   field_simp [hsne]
   nlinarith
 
@@ -536,7 +536,7 @@ private lemma ksExists_fin_frame_partition
   ∃ c : Fin m → Fin r, ∀ j,
     ‖((∑ i ∈ Finset.univ.filter (fun i ↦ c i = j),
       Matrix.vecMulVec (u i) (star (u i))) : Matrix (Fin d) (Fin d) ℂ)‖ ≤
-        (1 / Real.sqrt r + Real.sqrt δ) ^ 2 := by
+        (1 / √r + √δ) ^ 2 := by
   cases d with
   | zero =>
     let c : Fin m → Fin r := fun _ ↦ ⟨0, hr⟩
@@ -555,11 +555,11 @@ private lemma ksExists_fin_frame_partition
     let M : Matrix (Fin r × Fin (d + 1)) (Fin r × Fin (d + 1)) ℂ :=
       ∑ i, Matrix.vecMulVec (ksLiftVector (c i) (u i))
         (star (ksLiftVector (c i) (u i)))
-    have hfull : ksOperatorNorm M ≤ (1 + Real.sqrt (r * δ)) ^ 2 := by
+    have hfull : ksOperatorNorm M ≤ (1 + √(r * δ)) ^ 2 := by
       unfold ksOperatorNorm ksMatrixCLM
       rwa [← Matrix.l2_opNorm_def]
     have hblock : ksOperatorNorm (ksBlock M j) ≤
-      (1 + Real.sqrt (r * δ)) ^ 2 :=
+      (1 + √(r * δ)) ^ 2 :=
       (ksBlock_norm_le M j).trans hfull
     have hblock_eq : ksBlock M j = (r : ℂ) • ksColorGram u c j := by
       exact ksBlock_outcome_eq u c j
@@ -570,11 +570,11 @@ private lemma ksExists_fin_frame_partition
       rw [← Matrix.l2_opNorm_def, norm_smul]
       simp
     rw [hscale] at hblock
-    change ‖ksColorGram u c j‖ ≤ (1 / Real.sqrt r + Real.sqrt δ) ^ 2
+    change ‖ksColorGram u c j‖ ≤ (1 / √r + √δ) ^ 2
     calc
-      ‖ksColorGram u c j‖ ≤ (1 + Real.sqrt (r * δ)) ^ 2 / r :=
+      ‖ksColorGram u c j‖ ≤ (1 + √(r * δ)) ^ 2 / r :=
         (le_div_iff₀ (Nat.cast_pos.2 hr)).2 (by simpa [mul_comm] using hblock)
-      _ = (1 / Real.sqrt r + Real.sqrt δ) ^ 2 := ksMSS_rescale hr
+      _ = (1 / √r + √δ) ^ 2 := ksMSS_rescale hr
 
 
 /--
@@ -591,7 +591,7 @@ theorem exists_frame_partition_of_finiteMSS
   (∃ c : I → Fin r, ∀ j,
     ‖((∑ i ∈ Finset.univ.filter (fun i ↦ c i = j),
       Matrix.vecMulVec (u i) (star (u i))) : Matrix (Fin d) (Fin d) ℂ)‖ ≤
-        (1 / Real.sqrt r + Real.sqrt δ) ^ 2) :=
+        (1 / √r + √δ) ^ 2) :=
 -- proof
   Analysis.CStarAlgebra.KadisonSinger.exists_frame_partition_of_finiteMSS
     hMSS hr u δ hδ hframe hu
@@ -606,7 +606,7 @@ private lemma ksPositive_half_paving
   (hdiag : ∀ i, B i i = (((1 / 2 : ℝ) : ℂ))) :
   ∃ c : Fin n → Fin r, ∀ j,
     ‖ksPavingProj c j * B * ksPavingProj c j‖ ≤
-      (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2 := by
+      (1 / √r + √(1 / 2 : ℝ)) ^ 2 := by
   let S : Matrix (Fin n) (Fin n) ℂ := CFC.sqrt B
   let T : Matrix (Fin n) (Fin n) ℂ := CFC.sqrt (1 - B)
   let u : Fin n ⊕ Fin n → Fin n → ℂ :=
@@ -674,7 +674,7 @@ private lemma ksPositive_half_paving
   have hLG : L ≤ G := by
     rw [hG]
     exact le_add_of_nonneg_right hR0
-  have hLnorm : ‖L‖ ≤ (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2 :=
+  have hLnorm : ‖L‖ ≤ (1 / √r + √(1 / 2 : ℝ)) ^ 2 :=
     (CStarAlgebra.norm_le_norm_of_le_of_nonneg hLG hL0).trans (hcSum j)
   have hL : L = S * ksPavingProj c j * Matrix.conjTranspose S := by
     exact ksFiltered_columns S c j
@@ -713,7 +713,7 @@ private lemma ksPositive_half_paving_order
   (hdiag : ∀ i, B i i = (((1 / 2 : ℝ) : ℂ))) :
   ∃ c : Fin n → Fin r, ∀ j,
     ksPavingProj c j * B * ksPavingProj c j ≤
-      (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2 • ksPavingProj c j := by
+      (1 / √r + √(1 / 2 : ℝ)) ^ 2 • ksPavingProj c j := by
   obtain ⟨c, hc⟩ := ksPositive_half_paving hMSS hr B hB0 hB1 hdiag
   refine ⟨c, ?_⟩
   intro j
@@ -730,7 +730,7 @@ private lemma ksHermitian_paving_of_mss
   (hdiagA : ∀ i, A i i = 0) (hnormA : ‖A‖ ≤ 1) :
   ∃ c : Fin n → Fin (r * r), ∀ j,
     ‖ksPavingProj c j * A * ksPavingProj c j‖ ≤
-      2 * (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2 - 1 := by
+      2 * (1 / √r + √(1 / 2 : ℝ)) ^ 2 - 1 := by
   have hAself : IsSelfAdjoint A := hA.isSelfAdjoint
   have hmap : (algebraMap ℝ (Matrix (Fin n) (Fin n) ℂ)) ‖A‖ ≤
     (algebraMap ℝ (Matrix (Fin n) (Fin n) ℂ)) 1 := by
@@ -800,7 +800,7 @@ private lemma ksHermitian_paving_of_mss
     have hpairs : (cp i, cm i) = p := by
       simpa [c, p] using congrArg finProdFinEquiv.symm hi
     exact congrArg Prod.snd hpairs
-  let α : ℝ := (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2
+  let α : ℝ := (1 / √r + √(1 / 2 : ℝ)) ^ 2
   let β : ℝ := 2 * α - 1
   have hpBound : ksPavingProj c j * Bp * ksPavingProj c j ≤ α • ksPavingProj c j :=
     ksRefine_order_bound Bp α c j cp p.1 hp (hcp p.1)
@@ -843,9 +843,9 @@ private lemma ksHermitian_paving_of_mss
         simp [β, smul_smul]
         module
   have hbeta : 0 ≤ β := by
-    have hx : 0 ≤ 1 / Real.sqrt (r : ℝ) := by positivity
-    have hy : 0 ≤ Real.sqrt (1 / 2 : ℝ) := Real.sqrt_nonneg _
-    have hy2 : Real.sqrt (1 / 2 : ℝ) ^ 2 = 1 / 2 := Real.sq_sqrt (by norm_num)
+    have hx : 0 ≤ 1 / √(r : ℝ) := by positivity
+    have hy : 0 ≤ √(1 / 2 : ℝ) := Real.sqrt_nonneg _
+    have hy2 : √(1 / 2 : ℝ) ^ 2 = 1 / 2 := Real.sq_sqrt (by norm_num)
     dsimp [β, α]
     nlinarith [mul_nonneg hx hy]
   have hQnorm : ‖Q‖ ≤ 1 := ksPavingProj_norm_le c j
@@ -876,7 +876,7 @@ theorem andersonPaving_of_finiteMSS
   (∃ c : Fin n → Fin (r * r), ∀ j,
     ‖Matrix.diagonal (fun i ↦ if c i = j then (1 : ℂ) else 0) * A *
       Matrix.diagonal (fun i ↦ if c i = j then (1 : ℂ) else 0)‖ ≤
-        2 * (1 / Real.sqrt r + Real.sqrt (1 / 2 : ℝ)) ^ 2 - 1) :=
+        2 * (1 / √r + √(1 / 2 : ℝ)) ^ 2 - 1) :=
 -- proof
   Analysis.CStarAlgebra.KadisonSinger.andersonPaving_of_finiteMSS
     hMSS hr A hA hdiagA hnormA

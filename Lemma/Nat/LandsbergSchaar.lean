@@ -761,8 +761,8 @@ namespace MetaMathlibExt
 @[path]
 private lemma ls_sqrt_const (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   ((((p : ℂ)^2 * ((s : ℂ))⁻¹) ^ ((1/2 : ℂ))))
-  = ((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-    ((Real.sqrt (2 * (q : ℝ)) : ℂ))))
+  = ((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+    ((√(2 * (q : ℝ)) : ℂ))))
     * ((((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) ^ ((1/2 : ℂ))))
       * (((((2 * q : ℕ)) : ℂ)^2 * (1 /
         (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ)))) ^
@@ -816,9 +816,9 @@ private lemma ls_sqrt_const (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) 
     rw [Complex.arg_ofReal_of_nonneg hRnn, Complex.arg_neg_I]
     refine ⟨?_, ?_⟩ <;> linarith [Real.pi_pos]
   have hofR : (((((2 * (p:ℝ) * (q:ℝ) / s : ℝ))) : ℂ) ^ ((1/2:ℂ)))
-    = ((((Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) : ℝ))) : ℂ) := by
+    = ((((√(2 * (p : ℝ) * (q : ℝ) / s) : ℝ))) : ℂ) := by
     rw [h12, ← Complex.ofReal_cpow hRnn, ← Real.sqrt_eq_rpow]
-  have hLHS : ((((p:ℂ)^2 * (s:ℂ)⁻¹) ^ ((1/2:ℂ)))) = ((((Real.sqrt ((p:ℝ)^2 / s) : ℝ))) : ℂ) := by
+  have hLHS : ((((p:ℂ)^2 * (s:ℂ)⁻¹) ^ ((1/2:ℂ)))) = ((((√((p : ℝ) ^ 2 / s) : ℝ))) : ℂ) := by
     rw [hbase, h12, ← Complex.ofReal_cpow hR1nn, ← Real.sqrt_eq_rpow]
   have hEN : Complex.exp ((Real.pi : ℂ) * Complex.I / 4)
     * ((-Complex.I) ^ ((1/2:ℂ))) = 1 := by
@@ -839,30 +839,30 @@ private lemma ls_sqrt_const (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) 
     * ((((((2 * q : ℕ)) : ℂ)^2 * (1 /
       (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ)))) ^
         ((1/2 : ℂ))))
-    = ((((Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) : ℝ))) : ℂ) * ((-Complex.I) ^ ((1/2:ℂ))) := by
+    = ((((√(2 * (p : ℝ) * (q : ℝ) / s) : ℝ))) : ℂ) * ((-Complex.I) ^ ((1/2:ℂ))) := by
     rw [← cpow_mul_of_arg ha hY hargAY, ls_aY p q hp hq s hs,
       cpow_mul_of_arg hRne hnegI hargR, hofR]
-  have hreal : Real.sqrt (p:ℝ) * Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) / Real.sqrt (2 * (q:ℝ))
-    = Real.sqrt ((p:ℝ)^2 / s) := by
-    have e1 : Real.sqrt (p:ℝ) * Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s)
-      = Real.sqrt ((p:ℝ) * (2 * (p:ℝ) * (q:ℝ) / s)) :=
+  have hreal : √(p : ℝ) * √(2 * (p : ℝ) * (q : ℝ) / s) / √(2 * (q : ℝ))
+    = √((p : ℝ) ^ 2 / s) := by
+    have e1 : √(p : ℝ) * √(2 * (p : ℝ) * (q : ℝ) / s)
+      = √((p : ℝ) * (2 * (p : ℝ) * (q : ℝ) / s)) :=
       (Real.sqrt_mul (le_of_lt hpR) _).symm
-    have e2 : Real.sqrt ((p:ℝ) * (2 * (p:ℝ) * (q:ℝ) / s)) / Real.sqrt (2 * (q:ℝ))
-      = Real.sqrt (((p:ℝ) * (2 * (p:ℝ) * (q:ℝ) / s)) / (2 * (q:ℝ))) :=
+    have e2 : √((p : ℝ) * (2 * (p : ℝ) * (q : ℝ) / s)) / √(2 * (q : ℝ))
+      = √(((p : ℝ) * (2 * (p : ℝ) * (q : ℝ) / s)) / (2 * (q : ℝ))) :=
       (Real.sqrt_div (mul_nonneg (le_of_lt hpR) (le_of_lt hRpos)) _).symm
     rw [e1, e2]
     congr 1
     field_simp
-  have hC : ((Real.sqrt (p:ℝ) : ℂ)) * ((((Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) : ℝ))) : ℂ) /
-    ((Real.sqrt (2 * (q:ℝ)) : ℂ))
-    = ((((Real.sqrt ((p:ℝ)^2 / s) : ℝ))) : ℂ) := by
+  have hC : ((√(p : ℝ) : ℂ)) * ((((√(2 * (p : ℝ) * (q : ℝ) / s) : ℝ))) : ℂ) /
+    ((√(2 * (q : ℝ)) : ℂ))
+    = ((((√((p : ℝ) ^ 2 / s) : ℝ))) : ℂ) := by
     rw [← Complex.ofReal_mul, ← Complex.ofReal_div]
     exact congrArg Complex.ofReal hreal
-  have hring : (((Real.sqrt (p:ℝ) : ℂ)) * Complex.exp ((Real.pi:ℂ) * Complex.I / 4) /
-    ((Real.sqrt (2 * (q:ℝ)) : ℂ)))
-    * (((((Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) : ℝ))) : ℂ) * ((-Complex.I) ^ ((1/2:ℂ))))
-    = (((Real.sqrt (p:ℝ) : ℂ)) * ((((Real.sqrt (2 * (p:ℝ) * (q:ℝ) / s) : ℝ))) : ℂ) /
-      ((Real.sqrt (2 * (q:ℝ)) : ℂ)))
+  have hring : (((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi:ℂ) * Complex.I / 4) /
+    ((√(2 * (q : ℝ)) : ℂ)))
+    * (((((√(2 * (p : ℝ) * (q : ℝ) / s) : ℝ))) : ℂ) * ((-Complex.I) ^ ((1/2:ℂ))))
+    = (((√(p : ℝ) : ℂ)) * ((((√(2 * (p : ℝ) * (q : ℝ) / s) : ℝ))) : ℂ) /
+      ((√(2 * (q : ℝ)) : ℂ)))
       * (Complex.exp ((Real.pi:ℂ) * Complex.I / 4) * ((-Complex.I) ^ ((1/2:ℂ)))) := by
     ring
   rw [hAY, hring, hEN, hC, hLHS, mul_one]
@@ -881,9 +881,9 @@ lemma landsberg_schaar
   (hp : 1 ≤ p)
   (hq : 1 ≤ q) :
 -- imply
-  (1 / (Real.sqrt (p : ℝ) : ℂ)) * ∑ n ∈ Finset.range p, Complex.exp
+  (1 / (√(p : ℝ) : ℂ)) * ∑ n ∈ Finset.range p, Complex.exp
     (2 * (Real.pi : ℂ) * Complex.I * ((n : ℂ) ^ 2 * (q : ℂ) / (p : ℂ))) =
-    (Complex.exp ((Real.pi : ℂ) * Complex.I / 4) / (Real.sqrt (2 * (q : ℝ)) : ℂ)) * ∑ n ∈
+    (Complex.exp ((Real.pi : ℂ) * Complex.I / 4) / (√(2 * (q : ℝ)) : ℂ)) * ∑ n ∈
     Finset.range (2 * q), Complex.exp
     (-(Real.pi : ℂ) * Complex.I * ((n : ℂ) ^ 2 * (p : ℂ) / (2 * (q : ℂ)))) := by
 -- proof
@@ -933,8 +933,8 @@ lemma landsberg_schaar
   have hAeq : (fun s : ℝ => ((((p : ℂ)^2 * ((s : ℂ))⁻¹) ^ ((1/2 : ℂ)))) * ∑' (n : ℤ), Complex.exp
     (2 * (Real.pi : ℂ) * Complex.I * ((n : ℂ) ^ 2 * (q : ℂ) / (p : ℂ))) * Complex.exp
       (-(Real.pi : ℂ) * ((s : ℂ))⁻¹ * (n : ℂ)^2)) =ᶠ[Filter.atTop]
-        (fun s : ℝ => ((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp
-          ((Real.pi : ℂ) * Complex.I / 4) / ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+        (fun s : ℝ => ((((√(p : ℝ) : ℂ)) * Complex.exp
+          ((Real.pi : ℂ) * Complex.I / 4) / ((√(2 * (q : ℝ)) : ℂ)))) *
             ((((((2 * q : ℕ)) : ℂ)^2 * (1 /
               (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) /
                 (p : ℂ)))) ^ ((1/2 : ℂ))) * ∑' (n : ℤ), Complex.exp
@@ -951,8 +951,8 @@ lemma landsberg_schaar
     have hcancel : (((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) ^ ((1/2 : ℂ)))) *
       (1 / (((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) ^ ((1/2 : ℂ))))) = 1 :=
         mul_one_div_cancel hane
-    have e : (((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-      ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+    have e : (((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+      ((√(2 * (q : ℝ)) : ℂ)))) *
         ((((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) ^ ((1/2 : ℂ)))) *
           (((((2 * q : ℕ)) : ℂ)^2 * (1 / (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 *
             Complex.I * (q : ℂ) / (p : ℂ)))) ^ ((1/2 : ℂ))))) *
@@ -961,9 +961,9 @@ lemma landsberg_schaar
                   ((n : ℂ) ^ 2 * (p : ℂ) / (2 * (q : ℂ)))) * Complex.exp
                     (-(Real.pi : ℂ) * (1 / (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2
                       + 2 * Complex.I * (q : ℂ) / (p : ℂ))) * (n : ℂ)^2)) =
-                        (((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp
+                        (((((√(p : ℝ) : ℂ)) * Complex.exp
                           ((Real.pi : ℂ) * Complex.I / 4) /
-                            ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+                            ((√(2 * (q : ℝ)) : ℂ)))) *
                               ((((((2 * q : ℕ)) : ℂ)^2 * (1 /
                                 (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2
                                   + 2 * Complex.I * (q : ℂ) / (p :
@@ -981,8 +981,8 @@ lemma landsberg_schaar
       ring
     rw [e, hcancel, mul_one]
   have hAK : Filter.Tendsto (fun s : ℝ =>
-    ((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-      ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+    ((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+      ((√(2 * (q : ℝ)) : ℂ)))) *
         ((((((2 * q : ℕ)) : ℂ)^2 * (1 /
           (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ)))) ^
             ((1/2 : ℂ))) * ∑' (n : ℤ), Complex.exp
@@ -990,9 +990,9 @@ lemma landsberg_schaar
                 Complex.exp (-(Real.pi : ℂ) * (1 /
                   (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ)
                     / (p : ℂ))) * (n : ℂ)^2))) Filter.atTop
-                      (nhds (((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp
+                      (nhds (((((√(p : ℝ) : ℂ)) * Complex.exp
                         ((Real.pi : ℂ) * Complex.I / 4) /
-                          ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+                          ((√(2 * (q : ℝ)) : ℂ)))) *
                             (∑ r ∈ Finset.range (2 * q), Complex.exp
                               (-(Real.pi : ℂ) * Complex.I * (((((r : ℕ)
                                 : ℤ)) : ℂ) ^ 2 * (p : ℂ) / (2 *
@@ -1000,8 +1000,8 @@ lemma landsberg_schaar
     Filter.Tendsto.const_mul _ hB'
   have hSeq : (∑ r ∈ Finset.range p, Complex.exp
     (2 * (Real.pi : ℂ) * Complex.I * (((((r : ℕ) : ℤ)) : ℂ) ^ 2 * (q : ℂ) / (p : ℂ)))) =
-      (((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-        ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+      (((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+        ((√(2 * (q : ℝ)) : ℂ)))) *
           (∑ r ∈ Finset.range (2 * q), Complex.exp
             (-(Real.pi : ℂ) * Complex.I * (((((r : ℕ) : ℤ)) : ℂ) ^ 2 * (p : ℂ) /
               (2 * (q : ℂ)))))) :=
@@ -1023,23 +1023,23 @@ lemma landsberg_schaar
     intro r hr
     simp only [Int.cast_natCast]
   rw [hS1, hS2, hSeq]
-  have hsp0 : ((Real.sqrt (p : ℝ) : ℂ)) ≠ 0 :=
+  have hsp0 : ((√(p : ℝ) : ℂ)) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr hpR)
-  have hsq0 : ((Real.sqrt (2 * (q : ℝ)) : ℂ)) ≠ 0 :=
+  have hsq0 : ((√(2 * (q : ℝ)) : ℂ)) ≠ 0 :=
     Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (mul_pos two_pos hqR))
-  have e2 : (1 / (Real.sqrt (p : ℝ) : ℂ)) *
-    ((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-      ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) =
-        (Complex.exp ((Real.pi : ℂ) * Complex.I / 4) / (Real.sqrt (2 * (q : ℝ)) : ℂ)) := by
+  have e2 : (1 / (√(p : ℝ) : ℂ)) *
+    ((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+      ((√(2 * (q : ℝ)) : ℂ)))) =
+        (Complex.exp ((Real.pi : ℂ) * Complex.I / 4) / (√(2 * (q : ℝ)) : ℂ)) := by
     field_simp
-  have ef : (1 / (Real.sqrt (p : ℝ) : ℂ)) *
-    (((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
-      ((Real.sqrt (2 * (q : ℝ)) : ℂ)))) *
+  have ef : (1 / (√(p : ℝ) : ℂ)) *
+    (((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
+      ((√(2 * (q : ℝ)) : ℂ)))) *
         (∑ r ∈ Finset.range (2 * q), Complex.exp
           (-(Real.pi : ℂ) * Complex.I * (((((r : ℕ) : ℤ)) : ℂ) ^ 2 * (p : ℂ) /
-            (2 * (q : ℂ)))))) = (((1 / (Real.sqrt (p : ℝ) : ℂ)) *
-              ((((Real.sqrt (p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4)
-                / ((Real.sqrt (2 * (q : ℝ)) : ℂ))))) *
+            (2 * (q : ℂ)))))) = (((1 / (√(p : ℝ) : ℂ)) *
+              ((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4)
+                / ((√(2 * (q : ℝ)) : ℂ))))) *
                   (∑ r ∈ Finset.range (2 * q), Complex.exp
                     (-(Real.pi : ℂ) * Complex.I * (((((r : ℕ) : ℤ)) : ℂ) ^ 2 *
                       (p : ℂ) / (2 * (q : ℂ)))))) := by

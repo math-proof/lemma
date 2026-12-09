@@ -441,7 +441,7 @@ lemma ipc_disjoint_bound
   have hN2_ne : N2 ≠ 0 := ne_of_gt hN
   have harg : 0 ≤ (r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2 := by
     apply div_nonneg _ (sq_nonneg N2); linarith
-  set t := Real.sqrt ((r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2)
+  set t := √((r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2)
   have ht_sq : t ^ 2 = (r ^ 2 * N2 - (D - γ) ^ 2) / N2 ^ 2 := Real.sq_sqrt harg
   set δ := (D - γ) / N2
   set z : ℂ := ⟨c.re - δ * α - t * β, c.im - δ * β + t * α⟩
@@ -551,7 +551,7 @@ lemma inverse_points_maps_circle
       ring_nf at h2 ⊢; linarith
     rw [hsq]; rw [lt_div_iff₀ hN]; linarith
   have ht_arg : 0 < δ ^ 2 - r ^ 2 / N2 := by linarith
-  set t := Real.sqrt (δ ^ 2 - r ^ 2 / N2)
+  set t := √(δ ^ 2 - r ^ 2 / N2)
   have ht_pos : 0 < t := Real.sqrt_pos_of_pos ht_arg
   have ht_sq : t ^ 2 = δ ^ 2 - r ^ 2 / N2 := Real.sq_sqrt (le_of_lt ht_arg)
   set a := δ - t; set b := δ + t
@@ -570,7 +570,7 @@ lemma inverse_points_maps_circle
     · exact div_pos ha hb
     · exact div_pos_of_neg_of_neg ha hb
   set p₁ := c - (↑a : ℂ) * n; set p₂ := c - (↑b : ℂ) * n
-  set ρ := Real.sqrt (a / b)
+  set ρ := √(a / b)
   have hp_ne : p₁ ≠ p₂ := by
     intro heq
     have h1 : (↑a : ℂ) * n = (↑b : ℂ) * n := by

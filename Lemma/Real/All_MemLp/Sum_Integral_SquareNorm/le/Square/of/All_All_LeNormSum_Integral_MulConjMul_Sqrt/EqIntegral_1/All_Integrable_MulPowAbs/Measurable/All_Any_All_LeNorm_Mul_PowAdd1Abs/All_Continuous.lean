@@ -168,7 +168,7 @@ private lemma main
   (hρ : Measurable ρ)
   (hρm : ∀ n : ℕ, Integrable (fun t : ℝ => |t| ^ n * ρ t))
   (hρ1 : ∫ t : ℝ, ρ t = 1)
-  (h : ∀ (u : ι → ℝ → ℂ), (∀ i, Measurable (u i)) → (∃ R : ℝ, ∀ i x, R < |x| → u i x = 0) → (∃ B : ℝ, ∀ i x, ‖u i x‖ ≤ B) → ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ‖∑ i, ∫ t : ℝ, conj (∫ x : ℝ, u i x * ((δ⁻¹ * ρ ((t - x) / δ) : ℝ) : ℂ)) * Θ i t‖ ≤ M * Real.sqrt (∑ i, ∫ t : ℝ, ‖∫ x : ℝ, u i x * ((δ⁻¹ * ρ ((t - x) / δ) : ℝ) : ℂ)‖ ^ 2)) :
+  (h : ∀ (u : ι → ℝ → ℂ), (∀ i, Measurable (u i)) → (∃ R : ℝ, ∀ i x, R < |x| → u i x = 0) → (∃ B : ℝ, ∀ i x, ‖u i x‖ ≤ B) → ∀ δ : ℝ, 0 < δ → δ ≤ 1 → ‖∑ i, ∫ t : ℝ, conj (∫ x : ℝ, u i x * ((δ⁻¹ * ρ ((t - x) / δ) : ℝ) : ℂ)) * Θ i t‖ ≤ M * √(∑ i, ∫ t : ℝ, ‖∫ x : ℝ, u i x * ((δ⁻¹ * ρ ((t - x) / δ) : ℝ) : ℂ)‖ ^ 2)) :
 -- imply
   (∀ i, MemLp (Θ i) 2) ∧ ∑ i, ∫ t : ℝ, ‖Θ i t‖ ^ 2 ≤ M ^ 2 := by
 -- proof
@@ -205,7 +205,7 @@ private lemma main
           rwa [Set.indicator_of_notMem hx, norm_zero]
       have hh : ∀ δ : ℝ, 0 < δ → δ ≤ 1 →
           ‖∑ i, ∫ t : ℝ, conj (avgW ρ (u i) δ t) * Θ i t‖ ≤
-            M * Real.sqrt (∑ i, ∫ t : ℝ, ‖avgW ρ (u i) δ t‖ ^ 2) := by
+            M * √(∑ i, ∫ t : ℝ, ‖avgW ρ (u i) δ t‖ ^ 2) := by
         intro δ hδ hδ1
         have h0 := h u hum ⟨R, hus⟩ ⟨B, huB⟩ δ hδ hδ1
         simp only [avgX_eq_avgW ρ _ hδ] at h0
@@ -299,13 +299,13 @@ private lemma main
           exact ((tendsto_avgW ρ hρ hρi hρ1 (u i) (hum i) B (huB i) t (hcont i t ht.1 ht.2)).norm).pow 2
       have LHSlim : Filter.Tendsto (fun δ : ℝ => ‖∑ i, ∫ t : ℝ, conj (avgW ρ (u i) δ t) * Θ i t‖) (𝓝[>] 0)
         (𝓝 ‖∑ i, ∫ t : ℝ, conj (u i t) * Θ i t‖) := (tendsto_finsetSum _ fun i _ => L1 i).norm
-      have RHSlim : Filter.Tendsto (fun δ : ℝ => M * Real.sqrt (∑ i, ∫ t : ℝ, ‖avgW ρ (u i) δ t‖ ^ 2)) (𝓝[>] 0)
-        (𝓝 (M * Real.sqrt (∑ i, ∫ t : ℝ, ‖u i t‖ ^ 2))) :=
+      have RHSlim : Filter.Tendsto (fun δ : ℝ => M * √(∑ i, ∫ t : ℝ, ‖avgW ρ (u i) δ t‖ ^ 2)) (𝓝[>] 0)
+        (𝓝 (M * √(∑ i, ∫ t : ℝ, ‖u i t‖ ^ 2))) :=
         ((tendsto_finsetSum _ fun i _ => L2 i).sqrt).const_mul M
       have hnear := by
         filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with δ hδ
         exact hh δ hδ.1 hδ.2
-      have hle : ‖∑ i, ∫ t : ℝ, conj (u i t) * Θ i t‖ ≤ M * Real.sqrt (∑ i, ∫ t : ℝ, ‖u i t‖ ^ 2) :=
+      have hle : ‖∑ i, ∫ t : ℝ, conj (u i t) * Θ i t‖ ≤ M * √(∑ i, ∫ t : ℝ, ‖u i t‖ ^ 2) :=
         le_of_tendsto_of_tendsto LHSlim RHSlim hnear
       have hX1 : ∀ i, (∫ t : ℝ, conj (u i t) * Θ i t) = ((∫ t in Set.Icc (-R) R, ‖Θ i t‖ ^ 2 : ℝ) : ℂ) := by
         intro i
@@ -334,10 +334,10 @@ private lemma main
         positivity
       else
         have hXpos : 0 < X := lt_of_le_of_ne hX0 (Ne.symm hX00)
-        have h1 : Real.sqrt X * Real.sqrt X ≤ M * Real.sqrt X := by rwa [Real.mul_self_sqrt hX0]
-        have hs : Real.sqrt X ≤ M := le_of_mul_le_mul_right h1 (Real.sqrt_pos.2 hXpos)
+        have h1 : √X * √X ≤ M * √X := by rwa [Real.mul_self_sqrt hX0]
+        have hs : √X ≤ M := le_of_mul_le_mul_right h1 (Real.sqrt_pos.2 hXpos)
         calc
-          _ = Real.sqrt X ^ 2 := (Real.sq_sqrt hX0).symm
+          _ = √X ^ 2 := (Real.sq_sqrt hX0).symm
           _ ≤ M ^ 2 := pow_le_pow_left₀ (Real.sqrt_nonneg X) hs 2
     have hf_int : ∀ i (a b : ℝ), IntegrableOn (fun t => ‖Θ i t‖ ^ 2) (Set.Icc a b) := fun i a b =>
       (((hΘ i).norm.pow 2).continuousOn).integrableOn_compact isCompact_Icc

@@ -9,7 +9,7 @@ private lemma main
   (ha : 0 ≤ a)
   (h : x ∈ Set.Ico a b) :
 -- imply
-  Real.sqrt x ∈ Set.Ico (Real.sqrt a) (Real.sqrt b) := by
+  √x ∈ Set.Ico (√a) (√b) := by
 -- proof
   exact Set.mem_Ico.mpr ⟨Real.sqrt_le_sqrt h.1, Real.sqrt_lt_sqrt (ha.trans h.1) h.2⟩
 

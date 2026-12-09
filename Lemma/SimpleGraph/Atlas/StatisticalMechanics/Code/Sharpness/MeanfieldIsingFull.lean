@@ -88,7 +88,7 @@ private lemma si4_meanfield_lower_bound_of_finiteVolume_eq
   (hfin : ∀ β ∈ Ioi β₀, ∀ n, 2 * cn β n * ((1 / β) * (infφ * (1 - un β n)) - εn β n) ≤ un' β n)
   (hβ : β₀ ≤ β) :
 -- imply
-  Real.sqrt (1 - (β₀ / β) ^ 2) ≤ m β := by
+  √(1 - (β₀ / β) ^ 2) ≤ m β := by
 -- proof
   apply StatMech.Sharpness.si4_meanfield_lower_bound_of_finiteVolume β₀ hβ₀ m infφ hinf un un' cn εn hdiff hzero hnonneg hu hderiv hc hε hcnn hunle hfin hβ
 
@@ -108,7 +108,7 @@ private lemma meanfield_lower_bound_of_initial_nonneg_eq
   (hnonneg : ∀ β ∈ Ici β₀, 0 ≤ m β)
   (hβ : β₀ ≤ β) :
 -- imply
-  Real.sqrt (1 - (β₀ / β) ^ 2) ≤ m β := by
+  √(1 - (β₀ / β) ^ 2) ≤ m β := by
 -- proof
   apply StatMech.Sharpness.meanfield_lower_bound_of_initial_nonneg β₀ hβ₀ m hdiff hineq hnonneg hβ
 

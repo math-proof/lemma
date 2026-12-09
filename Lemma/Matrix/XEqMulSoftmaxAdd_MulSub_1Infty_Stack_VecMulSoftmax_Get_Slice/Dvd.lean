@@ -1,4 +1,5 @@
-import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.All_LtGetS.All_Eq_Min_AddAdd.All_Eq_Max_ModSub
+import Lemma.Matrix.Lt0Sum.Dvd
+import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
 open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 500000
@@ -35,59 +36,28 @@ private lemma main
     ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
 -- proof
   intro β ζ
-  let βN (i : Fin n) : ℕ := (β i).toNat
-  have hβ : ∀ i : Fin n, (βN[i] : ℤ) = ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d := by
-    intro i
-    have hnn : 0 ≤ ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d :=
-      (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne d)).trans (le_max_right _ _)
-    simp only [βN, β, GetElem.fin]
-    rw [Int.toNat_of_nonneg hnn]
-  refine (XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.All_LtGetS.All_Eq_Min_AddAdd.All_Eq_Max_ModSub
-    (l := l) (u := u) (d := d) (n := n) (d_z := d_z) (β := βN) (ζ := ζ)
-    (h_β := hβ) (h_ζ := fun _ => rfl) ?_ A V).trans (XEq.of.Eq ?_)
-  ·
-    intro i
-    set a : ℤ := (i.val : ℤ) - l with ha
-    have hxi : (d : ℤ) ∣ a - i := by
-      rw [show a - i = -(l : ℤ) by rw [ha]; ring]
-      exact dvd_neg.mpr h_dl
-    have hβ_le : βN[i] ≤ (i : ℕ) := by
-      have hza : (βN[i] : ℤ) = a ⊔ a % d := by
-        rw [hβ i]
-      have hmod : a % d = (i : ℤ) % d :=
-        Int.emod_eq_emod_iff_emod_sub_eq_zero.mpr (Int.emod_eq_zero_of_dvd hxi)
-      have hβi : (βN[i] : ℤ) ≤ (i : ℤ) := by
-        rw [hza]
-        apply max_le
-        ·
-          rw [ha]
-          omega
-        ·
-          rw [hmod]
-          obtain hlt | hge := lt_or_ge (i : ℤ) d
-          ·
-            rw [Int.emod_eq_of_lt (by positivity) hlt]
-          ·
-            have hd0 : (0 : ℤ) < (d : ℤ) := by exact_mod_cast (NeZero.pos d)
-            have := Int.emod_lt_of_pos (i : ℤ) hd0
-            omega
-      exact_mod_cast hβi
-    show βN[i] < n ⊓ ((i : ℕ) + u + 1)
-    refine Nat.lt_min.mpr ⟨lt_of_le_of_lt hβ_le i.isLt, ?_⟩
-    omega
-  ·
+  if hn : n = 0 then
+    subst hn
+    apply XEq.of.Eq
+    ext i j
+    exact i.elim0
+  else
+    have : NeZero n := ⟨hn⟩
+    refine (XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum
+      (hpos := Lt0Sum.Dvd (α := ℝ) h_dl) A V).trans (XEq.of.Eq ?_)
     congr
     funext i j
     unfold Matrix.of
     erw [Equiv.refl_apply, Equiv.refl_apply]
     simp only [GetElem.fin]
-    simp only [GetElem.fin] at hβ
     refine congrArg (fun z : ℤ =>
       Hyperreal.ofReal
-        (((Function.getSliceFin (A i) ⟨z, ↑(ζ i), ↑d⟩).softmax ᵥ*
+        (((Function.getSliceFin A[i] ⟨z, ↑(ζ i), ↑d⟩).softmax ᵥ*
             Function.getSliceFin V ⟨z, ↑(ζ i), ↑d⟩) j)) ?_
-    rw [hβ i]
+    simp only [β]
+    exact Int.toNat_of_nonneg
+      ((Int.emod_nonneg _ (by exact_mod_cast NeZero.ne d)).trans (le_max_right _ _))
 
 
 -- created on 2026-12-06
--- updated on 2026-12-08
+-- updated on 2026-12-09

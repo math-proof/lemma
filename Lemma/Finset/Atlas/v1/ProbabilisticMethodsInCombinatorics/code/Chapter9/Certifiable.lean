@@ -84,7 +84,7 @@ lemma lis_concentration
   (hn : 1 ≤ n)
   (hm_pos : 1 ≤ m)
   (hK : 0 < K)
-  (hm_bound : m ≤ K * Real.sqrt n)
+  (hm_bound : m ≤ K * √n)
   (h_lower : ∀ t : ℝ, 0 ≤ t → (Measure.pi μ {x | f x ≤ m - t}).toReal ≤ 2 * Real.exp (-(t ^ 2) / (4 * m)))
   (h_upper : ∀ t : ℝ, 0 ≤ t → (Measure.pi μ {x | f x ≥ m + t}).toReal ≤ 2 * Real.exp (-(t ^ 2) / (4 * (m + t))))
   (hε : 0 < ε) :
@@ -129,9 +129,9 @@ lemma lis_concentration
   have h_low := h_lower t ht_pos
   have h_up := h_upper t ht_pos
   have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
-  have hsqrt_pos : (0 : ℝ) < Real.sqrt n := Real.sqrt_pos.mpr hn_pos
-  have h_t_sq : t ^ 2 = C₀ ^ 2 * Real.sqrt n := by
-    show (C₀ * (n : ℝ) ^ ((1:ℝ)/4)) ^ 2 = C₀ ^ 2 * Real.sqrt n
+  have hsqrt_pos : (0 : ℝ) < √n := Real.sqrt_pos.mpr hn_pos
+  have h_t_sq : t ^ 2 = C₀ ^ 2 * √n := by
+    show (C₀ * (n : ℝ) ^ ((1:ℝ)/4)) ^ 2 = C₀ ^ 2 * √n
     rw [mul_pow]
     congr 1
     rw [← Real.rpow_natCast ((n : ℝ) ^ ((1:ℝ)/4)) 2,
@@ -142,35 +142,35 @@ lemma lis_concentration
     Real.exp (-(C₀ ^ 2) / (4 * K)) := by
     apply Real.exp_le_exp.mpr
     rw [h_t_sq]
-    have h1 : C₀ ^ 2 * Real.sqrt n / (4 * m) ≥ C₀ ^ 2 / (4 * K) := by
+    have h1 : C₀ ^ 2 * √n / (4 * m) ≥ C₀ ^ 2 / (4 * K) := by
       rw [ge_iff_le, div_le_div_iff₀ (by positivity : (0:ℝ) < 4 * K)
         (by positivity : (0:ℝ) < 4 * m)]
       nlinarith [sq_nonneg C₀]
     linarith [neg_le_neg h1.le,
-      show -(C₀ ^ 2 * Real.sqrt n) / (4 * m) =
-        -(C₀ ^ 2 * Real.sqrt n / (4 * m)) from by ring,
+      show -(C₀ ^ 2 * √n) / (4 * m) =
+        -(C₀ ^ 2 * √n / (4 * m)) from by ring,
       show -(C₀ ^ 2) / (4 * K) = -(C₀ ^ 2 / (4 * K)) from by ring]
-  have h_n14_le_sqrt : (n : ℝ) ^ ((1:ℝ)/4) ≤ Real.sqrt n := by
+  have h_n14_le_sqrt : (n : ℝ) ^ ((1:ℝ)/4) ≤ √n := by
     rw [Real.sqrt_eq_rpow]
     exact Real.rpow_le_rpow_of_exponent_le (Nat.one_le_cast.mpr hn) (by norm_num)
-  have h_mt_bound : m + t ≤ (K + C₀) * Real.sqrt n := by
+  have h_mt_bound : m + t ≤ (K + C₀) * √n := by
     calc m + t = m + C₀ * (n : ℝ) ^ ((1:ℝ)/4) := rfl
-      _ ≤ K * Real.sqrt n + C₀ * Real.sqrt n := by
+      _ ≤ K * √n + C₀ * √n := by
         linarith [mul_le_mul_of_nonneg_left h_n14_le_sqrt (le_of_lt hC₀_pos)]
-      _ = (K + C₀) * Real.sqrt n := by ring
+      _ = (K + C₀) * √n := by ring
   have h_exp_upper : Real.exp (-(t ^ 2) / (4 * (m + t))) ≤
     Real.exp (-(C₀ ^ 2) / (4 * (K + C₀))) := by
     apply Real.exp_le_exp.mpr
     rw [h_t_sq]
     have hmt_pos : (0 : ℝ) < m + t := by linarith [ht_pos]
-    have h1 : C₀ ^ 2 * Real.sqrt n / (4 * (m + t)) ≥
+    have h1 : C₀ ^ 2 * √n / (4 * (m + t)) ≥
       C₀ ^ 2 / (4 * (K + C₀)) := by
       rw [ge_iff_le, div_le_div_iff₀ (by positivity : (0:ℝ) < 4 * (K + C₀))
         (by positivity : (0:ℝ) < 4 * (m + t))]
       nlinarith [sq_nonneg C₀]
     linarith [neg_le_neg h1.le,
-      show -(C₀ ^ 2 * Real.sqrt n) / (4 * (m + t)) =
-        -(C₀ ^ 2 * Real.sqrt n / (4 * (m + t))) from by ring,
+      show -(C₀ ^ 2 * √n) / (4 * (m + t)) =
+        -(C₀ ^ 2 * √n / (4 * (m + t))) from by ring,
       show -(C₀ ^ 2) / (4 * (K + C₀)) =
         -(C₀ ^ 2 / (4 * (K + C₀))) from by ring]
   calc (Measure.pi μ {x | |f x - m| > t}).toReal

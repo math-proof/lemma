@@ -151,13 +151,13 @@ lemma int_sq_bounded_finite
   Set.Finite {n : ℤ | (n : ℝ) ^ 2 ≤ N} := by
 -- proof
   by_cases hN : 0 ≤ N
-  · apply Set.Finite.subset (Set.finite_Icc (-⌈Real.sqrt N⌉) ⌈Real.sqrt N⌉)
+  · apply Set.Finite.subset (Set.finite_Icc (-⌈√N⌉) ⌈√N⌉)
     intro n hn; simp only [Set.mem_ofPred_eq] at hn
-    have : |(n : ℝ)| ≤ (⌈Real.sqrt N⌉ : ℝ) :=
+    have : |(n : ℝ)| ≤ (⌈√N⌉ : ℝ) :=
       ((Real.sqrt_sq_eq_abs ↑n ▸ Real.sqrt_le_sqrt hn).trans (Int.le_ceil _))
     rw [Set.mem_Icc]
-    exact ⟨by exact_mod_cast (show -(⌈Real.sqrt N⌉ : ℝ) ≤ (n : ℝ) by linarith [neg_abs_le (n : ℝ)]),
-      by exact_mod_cast (show (n : ℝ) ≤ (⌈Real.sqrt N⌉ : ℝ) by linarith [le_abs_self (n : ℝ)])⟩
+    exact ⟨by exact_mod_cast (show -(⌈√N⌉ : ℝ) ≤ (n : ℝ) by linarith [neg_abs_le (n : ℝ)]),
+      by exact_mod_cast (show (n : ℝ) ≤ (⌈√N⌉ : ℝ) by linarith [le_abs_self (n : ℝ)])⟩
   · push Not at hN; convert Set.finite_empty; ext n
     simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_le]
     linarith [sq_nonneg (n : ℝ)]

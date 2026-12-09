@@ -63,7 +63,7 @@ def upperUnipotent2 (x : v.adicCompletion ℚ) : LocalGL2 v where
   rfl
 
 def halfModulus2 (a : Fin 2 → (v.adicCompletion ℚ)ˣ) : ℂ :=
-  ((Real.sqrt (‖(a 0 : v.adicCompletion ℚ)‖ / ‖(a 1 : v.adicCompletion ℚ)‖) : ℝ) : ℂ)
+  ((√(‖(a 0 : v.adicCompletion ℚ)‖ / ‖(a 1 : v.adicCompletion ℚ)‖) : ℝ) : ℂ)
 
 theorem halfModulus2_mul (a b : Fin 2 → (v.adicCompletion ℚ)ˣ) :
     halfModulus2 v (a * b) = halfModulus2 v a * halfModulus2 v b := by
@@ -101,7 +101,7 @@ private theorem norm_uniformizerUnit :
 theorem halfModulus2_sq_uniformizerUnit :
     halfModulus2 v ![uniformizerUnit ℚ v, 1] ^ 2 = ((((Ideal.absNorm v.asIdeal : ℕ) : ℝ)⁻¹ : ℝ) : ℂ) := by
   have h : halfModulus2 v ![uniformizerUnit ℚ v, 1]
-      = ((Real.sqrt ‖(uniformizerUnit ℚ v : v.adicCompletion ℚ)‖ : ℝ) : ℂ) := by
+      = ((√(‖(uniformizerUnit ℚ v : v.adicCompletion ℚ)‖) : ℝ) : ℂ) := by
     simp [halfModulus2]
   rw [h, ← Complex.ofReal_pow, Real.sq_sqrt (norm_nonneg _), norm_uniformizerUnit]
 
@@ -245,7 +245,7 @@ theorem diagonal2_mul_mem_cellCutoff2_iff (a : Fin 2 → (v.adicCompletion ℚ)�
 
 def cellValue2 (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (g : LocalGL2 v) : ℂ :=
   charExt (χ 0) (gl2Det v g / cornerEntry2 v g) * charExt (χ 1) (cornerEntry2 v g) *
-    ((Real.sqrt (‖gl2Det v g / cornerEntry2 v g‖ / ‖cornerEntry2 v g‖) : ℝ) : ℂ)
+    ((√(‖gl2Det v g / cornerEntry2 v g‖ / ‖cornerEntry2 v g‖) : ℝ) : ℂ)
 
 def cellSection2 (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) : LocalGL2 v → ℂ :=
   (cellCutoff2 v).indicator (cellValue2 v χ)

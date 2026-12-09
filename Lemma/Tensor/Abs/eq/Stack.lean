@@ -6,7 +6,7 @@ private lemma main
   {n : ℕ}
   {x : Fin n → ℝ} :
 -- imply
-  ∀ i, |x i| = Real.sqrt (x i ^ 2) := by
+  ∀ i, |x i| = √(x i ^ 2) := by
 -- proof
   intro i
   exact (Real.sqrt_sq_eq_abs (x i)).symm

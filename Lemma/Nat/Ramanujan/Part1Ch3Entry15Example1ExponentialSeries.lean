@@ -2048,7 +2048,7 @@ private lemma expSeries_hasSum_endpoint_two (m : ℝ) :
     Entry14Cor1Catalanpowerseries.ramanujan_part1_ch3_entry14_cor1_catalanpowerseries
       m (1 / 4) (by norm_num)
   change Summable term ∧
-    Real.rpow (2 / (1 + Real.sqrt (1 - 4 * (1 / 4)))) m =
+    Real.rpow (2 / (1 + √(1 - 4 * (1 / 4)))) m =
       1 + m * (1 / 4) + m * ∑' k, term k at hcat
   have hvalue := hcat.2.symm
   norm_num at hvalue

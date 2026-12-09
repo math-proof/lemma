@@ -2091,16 +2091,16 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry16Tan
 @[path]
 private lemma chap9z_norm_lower {r u : ℝ} (hr_half : (1 / 2 : ℝ) ≤ r)
   (hu0 : 0 < u) (hu : u ≤ Real.pi / 2) :
-  Real.sqrt 2 * Real.sin u ≤ ‖1 - chap9z r u‖ := by
+  √2 * Real.sin u ≤ ‖1 - chap9z r u‖ := by
   have hsin_pos : 0 < Real.sin u := by
     have hpi := Real.pi_pos
     exact Real.sin_pos_of_pos_of_lt_pi hu0 (by linarith)
   have hsin_nonneg : (0 : ℝ) ≤ Real.sin u := le_of_lt hsin_pos
-  have hsqrt_nonneg : (0 : ℝ) ≤ Real.sqrt 2 := Real.sqrt_nonneg 2
-  have ha_nonneg : (0 : ℝ) ≤ Real.sqrt 2 * Real.sin u :=
+  have hsqrt_nonneg : (0 : ℝ) ≤ √2 := Real.sqrt_nonneg 2
+  have ha_nonneg : (0 : ℝ) ≤ √2 * Real.sin u :=
     mul_nonneg hsqrt_nonneg hsin_nonneg
   have hb_nonneg : (0 : ℝ) ≤ ‖1 - chap9z r u‖ := norm_nonneg _
-  have hsq2 : (Real.sqrt 2 * Real.sin u) ^ 2 = 2 * Real.sin u ^ 2 := by
+  have hsq2 : (√2 * Real.sin u) ^ 2 = 2 * Real.sin u ^ 2 := by
     rw [mul_pow, Real.sq_sqrt (by norm_num)]
   have hnormsq : Complex.normSq (1 - chap9z r u) =
     (1 - r) ^ 2 + 4 * r * Real.sin u ^ 2 :=
@@ -2114,7 +2114,7 @@ private lemma chap9z_norm_lower {r u : ℝ} (hr_half : (1 / 2 : ℝ) ≤ r)
     nlinarith [h1, h2]
   have hnorm_eq : ‖1 - chap9z r u‖ ^ 2 = Complex.normSq (1 - chap9z r u) :=
     Complex.sq_norm _
-  have hle : (Real.sqrt 2 * Real.sin u) ^ 2 ≤ ‖1 - chap9z r u‖ ^ 2 := by
+  have hle : (√2 * Real.sin u) ^ 2 ≤ ‖1 - chap9z r u‖ ^ 2 := by
     rwa [hsq2, hnorm_eq]
   exact (sq_le_sq₀ ha_nonneg hb_nonneg).mp hle
 
@@ -2266,7 +2266,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry16Tan
 private lemma chap9z_bound_integrable {x : ℝ} :
   MeasureTheory.Integrable
     (fun u : ℝ => 2 * |Real.log (Real.sin u)| +
-      (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|)))
+      (2 * (|Real.log (√2)| + |Real.log 2|)))
     (MeasureTheory.volume.restrict (Set.Ioc 0 x)) := by
   have hlog_int : IntervalIntegrable (fun u : ℝ => Real.log (Real.sin u))
     MeasureTheory.volume 0 x :=
@@ -2287,11 +2287,11 @@ private lemma chap9z_bound_integrable {x : ℝ} :
     (MeasureTheory.volume.restrict (Set.Ioc 0 x)) :=
     h4.const_mul 2
   have hconst_int : IntervalIntegrable
-    (fun _ : ℝ => (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|)))
+    (fun _ : ℝ => (2 * (|Real.log (√2)| + |Real.log 2|)))
     MeasureTheory.volume 0 x :=
     intervalIntegrable_const
   have h6 : MeasureTheory.Integrable
-    (fun _ : ℝ => (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|)))
+    (fun _ : ℝ => (2 * (|Real.log (√2)| + |Real.log 2|)))
     (MeasureTheory.volume.restrict (Set.Ioc 0 x)) :=
     hconst_int.1.integrable
   exact h5.fun_add h6
@@ -2405,12 +2405,12 @@ private lemma chap9z_integral_tendsto {x : ℝ} (hx0 : 0 ≤ x)
       (chap9r_lt_one n)).aestronglyMeasurable
   have hbound_int : MeasureTheory.Integrable
     (fun u : ℝ => 2 * |Real.log (Real.sin u)| +
-      (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|))) μ :=
+      (2 * (|Real.log (√2)| + |Real.log 2|))) μ :=
     chap9z_bound_integrable
   have h_bound : ∀ n : ℕ, ∀ᵐ a : ℝ ∂μ,
     ‖-2 * Real.log ‖1 - chap9z (chap9r n) a‖‖ ≤
       2 * |Real.log (Real.sin a)| +
-        (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|)) := by
+        (2 * (|Real.log (√2)| + |Real.log 2|)) := by
     intro n
     apply MeasureTheory.ae_restrict_of_forall_mem hmeas
     intro u hu
@@ -2440,7 +2440,7 @@ private lemma chap9z_integral_tendsto {x : ℝ} (hx0 : 0 ≤ x)
     exact chap9z_F_tendsto hu0 hu_pi
   have htend := MeasureTheory.tendsto_integral_of_dominated_convergence
     (fun u : ℝ => 2 * |Real.log (Real.sin u)| +
-      (2 * (|Real.log (Real.sqrt 2)| + |Real.log 2|)))
+      (2 * (|Real.log (√2)| + |Real.log 2|)))
     hF_meas hbound_int h_bound h_lim
   have hfun_n : ∀ n : ℕ, (∫ a : ℝ, -2 * Real.log ‖1 - chap9z (chap9r n) a‖ ∂μ) =
     (∫ u in (0 : ℝ)..x, -2 * Real.log ‖1 - chap9z (chap9r n) u‖) := by

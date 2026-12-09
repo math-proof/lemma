@@ -320,25 +320,25 @@ private lemma sq_cpow_half {z : ℂ} (hz : z ≠ 0) : (z ^ (1 / 2 : ℂ)) ^ 2 = 
 
 private lemma cpow_half_mul_cpow_half {σ : ℂ} (hσ : 0 < σ.im) :
   (-2 * I * σ) ^ (1 / 2 : ℂ) * (-3 * I * σ / 2) ^ (1 / 2 : ℂ) =
-    -I * (Real.sqrt 3 : ℂ) * σ := by
+    -I * (√3 : ℂ) * σ := by
   have hσ0 : σ ≠ 0 := ne_zero_of_im_pos hσ
   have ha : (-2 : ℂ) * I * σ ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hσ0
   have hb : (-3 : ℂ) * I * σ / 2 ≠ 0 :=
     div_ne_zero (mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hσ0) (by norm_num)
-  have hs3 : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
+  have hs3 : ((√3 : ℝ) : ℂ) ^ 2 = 3 := by
     rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num : (0 : ℝ) ≤ 3)]
     norm_num
   refine eq_of_sq_eq_sq_of_re_pos ?_
     (re_cpow_half_mul_cpow_half_pos (re_neg_two_I_mul hσ) (re_neg_three_I_mul_div_two hσ)) ?_
   ·
     rw [mul_pow, sq_cpow_half ha, sq_cpow_half hb,
-      show (-I * ((Real.sqrt 3 : ℝ) : ℂ) * σ) ^ 2 =
-        ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 * (I ^ 2 * σ ^ 2) by ring,
+      show (-I * ((√3 : ℝ) : ℂ) * σ) ^ 2 =
+        ((√3 : ℝ) : ℂ) ^ 2 * (I ^ 2 * σ ^ 2) by ring,
       hs3]
     ring
   ·
-    rw [show (-I * ((Real.sqrt 3 : ℝ) : ℂ) * σ) = ((Real.sqrt 3 : ℝ) : ℂ) * (σ * -I) by ring,
+    rw [show (-I * ((√3 : ℝ) : ℂ) * σ) = ((√3 : ℝ) : ℂ) * (σ * -I) by ring,
       Complex.re_ofReal_mul, mul_neg, Complex.neg_re, Complex.mul_I_re, neg_neg]
     exact mul_pos (Real.sqrt_pos.mpr (by norm_num)) hσ
 
@@ -346,7 +346,7 @@ private lemma cpow_half_ne_zero {z : ℂ} (hz : z ≠ 0) : z ^ (1 / 2 : ℂ) ≠
   hz ((Complex.cpow_eq_zero_iff _ _).mp h).1
 
 private lemma hexTheta_fricke {σ : ℂ} (hσ : 0 < σ.im) :
-  hexTheta (-1 / (3 * σ)) = -I * (Real.sqrt 3 : ℂ) * σ * hexTheta σ := by
+  hexTheta (-1 / (3 * σ)) = -I * (√3 : ℂ) * σ * hexTheta σ := by
   have hσ0 : σ ≠ 0 := ne_zero_of_im_pos hσ
   have ha : (-2 : ℂ) * I * σ ≠ 0 :=
     mul_ne_zero (mul_ne_zero (by norm_num) Complex.I_ne_zero) hσ0
@@ -373,7 +373,7 @@ private lemma main
         ((p.1 : ℂ) ^ 2 + (p.1 : ℂ) * (p.2 : ℂ) + (p.2 : ℂ) ^ 2))) ∧
     (∑' p : ℤ × ℤ, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (-1 / (3 * σ)) *
         ((p.1 : ℂ) ^ 2 + (p.1 : ℂ) * (p.2 : ℂ) + (p.2 : ℂ) ^ 2))) =
-      -Complex.I * (Real.sqrt 3 : ℂ) * σ *
+      -Complex.I * (√3 : ℂ) * σ *
         ∑' p : ℤ × ℤ, Complex.exp (2 * (Real.pi : ℂ) * Complex.I * σ *
           ((p.1 : ℂ) ^ 2 + (p.1 : ℂ) * (p.2 : ℂ) + (p.2 : ℂ) ^ 2)) :=
 -- proof

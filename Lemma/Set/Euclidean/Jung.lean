@@ -768,20 +768,20 @@ private lemma improve_contra {n : ℕ} {K T : Set (EuclideanSpace ℝ (Fin n))}
   obtain ⟨xhat, hxhatK, hmaxG⟩ := IsCompact.exists_isMaxOn hK hneK hcont_g.continuousOn
   have hG : ‖xhat - (cstar + t • w)‖ ^ 2 < rstar ^ 2 := hclose xhat hxhatK
   have hdist : ∀ x ∈ K, dist x (cstar + t • w)
-    ≤ Real.sqrt (‖xhat - (cstar + t • w)‖ ^ 2) := by
+    ≤ √(‖xhat - (cstar + t • w)‖ ^ 2) := by
     intro x hxK
     have hle : ‖x - (cstar + t • w)‖ ^ 2 ≤ ‖xhat - (cstar + t • w)‖ ^ 2 := hmaxG hxK
     rw [dist_eq_norm, ← Real.sqrt_sq (norm_nonneg (x - (cstar + t • w)))]
     exact Real.sqrt_le_sqrt hle
   have hsup : (⨆ x : K, dist (x : EuclideanSpace ℝ (Fin n)) (cstar + t • w))
-    ≤ Real.sqrt (‖xhat - (cstar + t • w)‖ ^ 2) := by
+    ≤ √(‖xhat - (cstar + t • w)‖ ^ 2) := by
     haveI := hneK.to_subtype
     apply ciSup_le
     intro x
     exact hdist x x.2
-  have hsqrt : Real.sqrt (‖xhat - (cstar + t • w)‖ ^ 2) < rstar :=
-    calc Real.sqrt (‖xhat - (cstar + t • w)‖ ^ 2)
-      < Real.sqrt (rstar ^ 2) := Real.sqrt_lt_sqrt (sq_nonneg _) hG
+  have hsqrt : √(‖xhat - (cstar + t • w)‖ ^ 2) < rstar :=
+    calc √(‖xhat - (cstar + t • w)‖ ^ 2)
+      < √(rstar ^ 2) := Real.sqrt_lt_sqrt (sq_nonneg _) hG
       _ = rstar := Real.sqrt_sq hrnn
   have hmin2 := hrstar (cstar + t • w)
   rw [← hrdef] at hmin2
@@ -803,7 +803,7 @@ lemma jung
   (hs : Bornology.IsBounded s) :
 -- imply
   ∃ c : EuclideanSpace ℝ (Fin n),
-    s ⊆ Metric.closedBall c (Real.sqrt ((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam s) := by
+    s ⊆ Metric.closedBall c (√((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam s) := by
 -- proof
   -- Degenerate cases are handled directly; the general case chains the algebraic
   -- identities above with a minimal enclosing ball whose centre is a convex
@@ -989,14 +989,14 @@ lemma jung
       have key : ((n : ℝ) / (2 * ((n : ℝ) + 1))) * (Metric.diam K) ^ 2
         = (1 / 2) * ((Metric.diam K) ^ 2 * ((n : ℝ) / ((n : ℝ) + 1))) := by
         field_simp
-      have hsq : (Real.sqrt ((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam K) ^ 2
+      have hsq : (√((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam K) ^ 2
         = (1 / 2) * ((Metric.diam K) ^ 2 * ((n : ℝ) / ((n : ℝ) + 1))) := by
         rwa [mul_pow, Real.sq_sqrt hX]
       have hfin : rstar ^ 2
         ≤ ((n : ℝ) / (2 * ((n : ℝ) + 1))) * (Metric.diam K) ^ 2 := by
         linarith [hfinal, key]
       have hr_le : rstar
-        ≤ Real.sqrt ((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam K := by
+        ≤ √((n : ℝ) / (2 * ((n : ℝ) + 1))) * Metric.diam K := by
         have h := (Real.le_sqrt hrnnK (mul_nonneg hX (sq_nonneg _))).mpr hfin
         rwa [Real.sqrt_mul hX _, Real.sqrt_sq Metric.diam_nonneg] at h
       -- Transfer from `K` back to `s`.

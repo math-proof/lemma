@@ -312,7 +312,7 @@ private lemma sctZeroPlus_meanfield_lower_bound_of_deriv_tendsto_eq
   (hderiv : ∀ k : ℕ, ∀ gamma ∈ Ioi (tildeBetaCIsing d), Tendsto (fun n : ℕ => deriv (fun b => (sctOriginMag d b (sctFieldToZero k) (n + 1)) ^ 2) gamma) atTop (nhds (deriv (fun b => (sctInfiniteFieldMag d b (sctFieldToZero k)) ^ 2) gamma)))
   (hbeta : tildeBetaCIsing d ≤ beta) :
 -- imply
-  Real.sqrt (1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
+  √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ sctZeroPlusMag d beta := by
 -- proof
   apply StatMech.Sharpness.sctZeroPlus_meanfield_lower_bound_of_deriv_tendsto d hbdd hcrit hdiff hderiv hbeta
 

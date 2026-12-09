@@ -41,8 +41,8 @@ private lemma apex_formula (bx byy cx cyy ax ay : ℝ)
   (h2 : (ax - cx) ^ 2 + (ay - cyy) ^ 2 = (bx - cx) ^ 2 + (byy - cyy) ^ 2)
   (hS : (cx - bx) ^ 2 + (cyy - byy) ^ 2 ≠ 0) :
   ∃ s : ℝ, s ^ 2 = 1 ∧
-    ax = (bx + cx) / 2 - s * (Real.sqrt 3 / 2) * (cyy - byy) ∧
-    ay = (byy + cyy) / 2 + s * (Real.sqrt 3 / 2) * (cx - bx) := by
+    ax = (bx + cx) / 2 - s * (√3 / 2) * (cyy - byy) ∧
+    ay = (byy + cyy) / 2 + s * (√3 / 2) * (cx - bx) := by
   have orth : (ax - (bx + cx) / 2) * (cx - bx) + (ay - (byy + cyy) / 2) * (cyy - byy) = 0 := by
     linear_combination (h1 - h2) / 2
   have normu : (ax - (bx + cx) / 2) ^ 2 + (ay - (byy + cyy) / 2) ^ 2
@@ -75,7 +75,7 @@ private lemma apex_formula (bx byy cx cyy ax ay : ℝ)
     have h0 : S * (t ^ 2 - 3 / 4) = 0 := by linear_combination ht2
     have hz := (mul_eq_zero.mp h0).resolve_left hS
     linear_combination hz
-  set r := Real.sqrt 3 with hrdef
+  set r := √3 with hrdef
   have hr2 : r ^ 2 = 3 := by rw [hrdef]; exact Real.sq_sqrt (by norm_num)
   have hr0 : r ≠ 0 := by rw [hrdef]; exact (Real.sqrt_pos.mpr (by norm_num)).ne'
   have e : (t * 2 / r) ^ 2 * r ^ 2 = 4 * t ^ 2 := by
@@ -273,7 +273,7 @@ lemma napoleon_theorem_general
   obtain ⟨s1, hs1, ha2x, ha2y⟩ := apex_formula Bx Byy Cx Cyy A2x A2y qA1 qA2 hS1
   obtain ⟨s2, hs2, hB2x, hB2y⟩ := apex_formula Cx Cyy Ax Ay B2x B2y qB1 qB2 hS2
   obtain ⟨s3, hs3, hC2x, hC2y⟩ := apex_formula Ax Ay Bx Byy C2x C2y qC1 qC2 hS3
-  have hsqrt : 0 < Real.sqrt 3 / 2 :=
+  have hsqrt : 0 < √3 / 2 :=
     div_pos (Real.sqrt_pos.mpr (show (0:ℝ) < 3 by norm_num)) (show (0:ℝ) < 2 by norm_num)
   have hS1pos : 0 < (Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2 := by
     have h : (Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2 = (Bx - Cx) ^ 2 + (Byy - Cyy) ^ 2 := by ring
@@ -287,13 +287,13 @@ lemma napoleon_theorem_general
   have eW1 : (Cx - Bx) * (Ay - Byy) - (Cyy - Byy) * (Ax - Bx) = W := by rw [hWdef]; ring
   have eW2 : (Ax - Cx) * (Byy - Cyy) - (Ay - Cyy) * (Bx - Cx) = W := by rw [hWdef]; ring
   have ecross1 : (Cx - Bx) * (A2y - Byy) - (Cyy - Byy) * (A2x - Bx)
-    = s1 * (Real.sqrt 3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2) := by
+    = s1 * (√3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2) := by
     linear_combination (Cx - Bx) * ha2y - (Cyy - Byy) * ha2x
   have ecross2 : (Ax - Cx) * (B2y - Cyy) - (Ay - Cyy) * (B2x - Cx)
-    = s2 * (Real.sqrt 3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2) := by
+    = s2 * (√3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2) := by
     linear_combination (Ax - Cx) * hB2y - (Ay - Cyy) * hB2x
   have ecross3 : (Bx - Ax) * (C2y - Ay) - (Byy - Ay) * (C2x - Ax)
-    = s3 * (Real.sqrt 3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2) := by
+    = s3 * (√3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2) := by
     linear_combination (Bx - Ax) * hC2y - (Byy - Ay) * hC2x
   rw [eW1, ecross1] at hout1
   rw [eW2, ecross2] at hout2
@@ -301,25 +301,25 @@ lemma napoleon_theorem_general
   have hsW1 : s1 * W < 0 := by
     by_contra hcon
     have hcon' : 0 ≤ s1 * W := not_lt.mp hcon
-    have hnn : 0 ≤ (s1 * W) * ((Real.sqrt 3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2)) :=
+    have hnn : 0 ≤ (s1 * W) * ((√3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2)) :=
       mul_nonneg hcon' (le_of_lt (mul_pos hsqrt hS1pos))
-    have hneg : (s1 * W) * ((Real.sqrt 3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2)) < 0 := by
+    have hneg : (s1 * W) * ((√3 / 2) * ((Cx - Bx) ^ 2 + (Cyy - Byy) ^ 2)) < 0 := by
       linear_combination hout1
     linarith
   have hsW2 : s2 * W < 0 := by
     by_contra hcon
     have hcon' : 0 ≤ s2 * W := not_lt.mp hcon
-    have hnn : 0 ≤ (s2 * W) * ((Real.sqrt 3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2)) :=
+    have hnn : 0 ≤ (s2 * W) * ((√3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2)) :=
       mul_nonneg hcon' (le_of_lt (mul_pos hsqrt hS2pos))
-    have hneg : (s2 * W) * ((Real.sqrt 3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2)) < 0 := by
+    have hneg : (s2 * W) * ((√3 / 2) * ((Ax - Cx) ^ 2 + (Ay - Cyy) ^ 2)) < 0 := by
       linear_combination hout2
     linarith
   have hsW3 : s3 * W < 0 := by
     by_contra hcon
     have hcon' : 0 ≤ s3 * W := not_lt.mp hcon
-    have hnn : 0 ≤ (s3 * W) * ((Real.sqrt 3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2)) :=
+    have hnn : 0 ≤ (s3 * W) * ((√3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2)) :=
       mul_nonneg hcon' (le_of_lt (mul_pos hsqrt hS3pos))
-    have hneg : (s3 * W) * ((Real.sqrt 3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2)) < 0 := by
+    have hneg : (s3 * W) * ((√3 / 2) * ((Bx - Ax) ^ 2 + (Byy - Ay) ^ 2)) < 0 := by
       linear_combination hout3
     linarith
   have hs12 : s1 = s2 := signs_equal s1 s2 W hs1 hs2 hsW1 hsW2
@@ -345,7 +345,7 @@ lemma napoleon_theorem_general
     have h := centroid_coord A B C2 (1 : Fin 2)
     rwa [← hG3] at h
   obtain ⟨hD12, hD23⟩ := napoleon_final Ax Ay Bx Byy Cx Cyy A2x A2y B2x B2y C2x C2y
-    G1x G1y G2x G2y G3x G3y s1 (Real.sqrt 3) hs1 (Real.sq_sqrt (by norm_num))
+    G1x G1y G2x G2y G3x G3y s1 (√3) hs1 (Real.sq_sqrt (by norm_num))
     ha2x ha2y hB2x hB2y hC2x hC2y hg1x hg1y hg2x hg2y hg3x hg3y
   have eG12 : dist G1 G2 ^ 2 = (G1x - G2x) ^ 2 + (G1y - G2y) ^ 2 := dist_sq_coord G1 G2
   have eG23 : dist G2 G3 ^ 2 = (G2x - G3x) ^ 2 + (G2y - G3y) ^ 2 := dist_sq_coord G2 G3
@@ -366,7 +366,7 @@ lemma napoleon_theorem_general
       have n3 : 0 ≤ dist G3 G1 := dist_nonneg
       linarith
   · have hside := napoleon_side_sq Ax Ay Bx Byy Cx Cyy A2x A2y B2x B2y G1x G1y G2x G2y s1
-    (Real.sqrt 3) hs1 (Real.sq_sqrt (by norm_num)) ha2x ha2y hB2x hB2y hg1x hg1y hg2x hg2y
+    (√3) hs1 (Real.sq_sqrt (by norm_num)) ha2x ha2y hB2x hB2y hg1x hg1y hg2x hg2y
     rw [← hWdef] at hside
     have hq : 0 ≤ (Bx - Ax) ^ 2 + (Byy - Ay) ^ 2 + (Cx - Ax) ^ 2 + (Cyy - Ay) ^ 2
       - ((Bx - Ax) * (Cx - Ax) + (Byy - Ay) * (Cyy - Ay)) := by
@@ -375,7 +375,7 @@ lemma napoleon_theorem_general
         = ((Bx - Ax) ^ 2 + (Cx - Ax) ^ 2 + (Bx - Cx) ^ 2 +
           (Byy - Ay) ^ 2 + (Cyy - Ay) ^ 2 + (Byy - Cyy) ^ 2) / 2 := by ring
       rw [e]; positivity
-    have hm : 0 < -(s1 * W) * Real.sqrt 3 :=
+    have hm : 0 < -(s1 * W) * √3 :=
       mul_pos (neg_pos.mpr hsW1) (Real.sqrt_pos.mpr (by norm_num))
     have h2 : 0 < dist G1 G2 ^ 2 := by
       rw [eG12, hside]

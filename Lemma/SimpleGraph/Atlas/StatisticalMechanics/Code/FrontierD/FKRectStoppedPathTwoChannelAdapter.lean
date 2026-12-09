@@ -59,7 +59,7 @@ private lemma rlc_twoChannel_condBcProb_ge_of_retainedAnchor_staticCut_eq
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) <= ∑ rho : ConfigSpace (Sym2 Vout), (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.condBcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q (FK.ocd_innerEdgeFinset iota) psi rho := by
+  1 / (1 + (√q) ^ N * q) <= ∑ rho : ConfigSpace (Sym2 Vout), (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.condBcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q (FK.ocd_innerEdgeFinset iota) psi rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_condBcProb_ge_of_retainedAnchor_staticCut hinc hstatic iota hiota hadj psi hwire hq N hscore
 
@@ -90,7 +90,7 @@ private lemma rlc_twoChannel_bcProb_fibre_ge_of_retainedAnchor_staticCut_eq
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) * (∑ sigma ∈ FK.condFibre (FK.ocd_innerEdgeFinset iota) psi, FK.bcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q sigma) <= ∑ rho ∈ FK.condFibre (FK.ocd_innerEdgeFinset iota) psi, (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (FK.bcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q) rho := by
+  1 / (1 + (√q) ^ N * q) * (∑ sigma ∈ FK.condFibre (FK.ocd_innerEdgeFinset iota) psi, FK.bcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q sigma) <= ∑ rho ∈ FK.condFibre (FK.ocd_innerEdgeFinset iota) psi, (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (FK.bcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q) rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_bcProb_fibre_ge_of_retainedAnchor_staticCut hinc hstatic iota hiota hadj psi hwire hq N hscore
 
@@ -149,7 +149,7 @@ private lemma rlc_twoChannel_condBcProb_ge_of_retainedAnchor_staticCut_edgeCard_
   (hwire : FK.ocd_inducedWiring Gout iota bdryOut psi = rlc_connectorSeparateWiring gamma gamma')
   (hq : 1 <= q) :
 -- imply
-  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (Real.sqrt q) ^ N * q) <= ∑ rho : ConfigSpace (Sym2 Vout), (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.condBcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q (FK.ocd_innerEdgeFinset iota) psi rho := by
+  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (√q) ^ N * q) <= ∑ rho : ConfigSpace (Sym2 Vout), (FK.ocd_innerRestrict iota ⁻¹' rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.condBcProb Gout (boundaryCliqueGraph bdryOut) (BeffaraDC.selfDualPoint q) q (FK.ocd_innerEdgeFinset iota) psi rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_condBcProb_ge_of_retainedAnchor_staticCut_edgeCard hinc hstatic iota hiota hadj psi hwire hq
 

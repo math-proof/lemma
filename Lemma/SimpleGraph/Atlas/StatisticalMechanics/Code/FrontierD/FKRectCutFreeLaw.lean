@@ -102,7 +102,7 @@ private lemma fkRectCut_edgeProduct_critical_eq_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  FK.edgeProduct (fkRectCutGraph R) (fkRectCriticalP q) (fkRectCutClosedEdgeConfigEquiv R omega).1 = (1 - fkRectCriticalP q) ^ (fkRectCutGraph R).edgeFinset.card * Real.sqrt q ^ fkRectOpenEdgeCount R omega.1 := by
+  FK.edgeProduct (fkRectCutGraph R) (fkRectCriticalP q) (fkRectCutClosedEdgeConfigEquiv R omega).1 = (1 - fkRectCriticalP q) ^ (fkRectCutGraph R).edgeFinset.card * √q ^ fkRectOpenEdgeCount R omega.1 := by
 -- proof
   apply StatMech.FrontierD.fkRectCut_edgeProduct_critical_eq R hq omega
 

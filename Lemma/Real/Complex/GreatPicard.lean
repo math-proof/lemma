@@ -99,8 +99,8 @@ private lemma gp_real_cosh_sq_near (x : ℝ) :
     (Nat.one_le_floor_iff _).mpr (one_le_pow₀ hcosh1)
   have hnR : (1 : ℝ) ≤ (⌊Real.cosh x ^ 2⌋₊ : ℝ) := by exact_mod_cast hn1
   set n : ℕ := ⌊Real.cosh x ^ 2⌋₊ with hn
-  set s : ℝ := Real.sqrt (n : ℝ) with hs
-  set t : ℝ := Real.sqrt ((n : ℝ) - 1) with ht
+  set s : ℝ := √(n : ℝ) with hs
+  set t : ℝ := √((n : ℝ) - 1) with ht
   have hs2 : s ^ 2 = (n : ℝ) := Real.sq_sqrt (by linarith)
   have ht2 : t ^ 2 = (n : ℝ) - 1 := Real.sq_sqrt (by linarith)
   have hs1 : 1 ≤ s := Real.one_le_sqrt.mpr hnR

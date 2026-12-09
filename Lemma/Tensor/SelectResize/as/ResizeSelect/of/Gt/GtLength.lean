@@ -134,7 +134,7 @@ private lemma main
           simp [DropEraseIdx.eq.Drop.of.Le (show d ≤ k - 1 by omega)] at h_qₕ_div h_rₕ_mod h_q'_div
           simp [ProdDrop.eq.MulProdSDrop.of.Le (show d + 1 ≤ k by omega) s] at *
           simp [Div_Mul.eq.DivDiv.comm] at h_qₕ_div
-          conv_rhs => rw [← ProdDrop.eq.MulProdSDrop.of.Le (show d + 1 ≤ k by omega)]
+          conv_rhs => rw [MulProdSDrop.eq.ProdDrop.of.Le (show d + 1 ≤ k by omega)]
           rw [MulAdd.eq.AddMulS]
           simp [EqAddSub.of.Ge (show k ≥ 1 by omega)] at h_qₕ_div h_rₕ_mod
           rw [DropEraseIdx.eq.Drop.of.Le (show d ≤ k by omega)] at h_q'_div

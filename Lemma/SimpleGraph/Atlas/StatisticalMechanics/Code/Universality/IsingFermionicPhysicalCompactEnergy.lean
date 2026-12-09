@@ -67,7 +67,7 @@ private lemma fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_eq_totalVar
   (hmpos : 0 < m)
   (hmesh : 0 < mesh) :
 -- imply
-  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (Real.sqrt (2 * mesh) : Complex)) = mesh / 4 * ∑ i : Fin m, ∑ j : Fin m, fkIsingSquareRadialPatchPrimitiveCellTotalVariation n m hn hm hmpos i j := by
+  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (√(2 * mesh) : Complex)) = mesh / 4 * ∑ i : Fin m, ∑ j : Fin m, fkIsingSquareRadialPatchPrimitiveCellTotalVariation n m hn hm hmpos i j := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_eq_totalVariation n m mesh hn hm hmpos hmesh
 
@@ -84,7 +84,7 @@ private lemma fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_le_diagonal
   (hmpos : 0 < m)
   (hmesh : 0 < mesh) :
 -- imply
-  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (Real.sqrt (2 * mesh) : Complex)) ≤ mesh * ∑ i : Fin m, ∑ j : Fin m, fkIsingSquareRadialPatchPrimitiveCellDiagonalVariation n m hn hm hmpos i j := by
+  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (√(2 * mesh) : Complex)) ≤ mesh * ∑ i : Fin m, ∑ j : Fin m, fkIsingSquareRadialPatchPrimitiveCellDiagonalVariation n m hn hm hmpos i j := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_le_diagonalVariation n m mesh hn hm hmpos hmesh
 
@@ -104,7 +104,7 @@ private lemma fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_le_of_cellV
   (hscale : mesh * (m : Real) ≤ L)
   (hvariation : ∀ i j : Fin m, fkIsingSquareRadialPatchPrimitiveCellTotalVariation n m hn hm hmpos i j ≤ 4 * B * mesh) :
 -- imply
-  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (Real.sqrt (2 * mesh) : Complex)) ≤ B * L ^ 2 := by
+  mesh ^ 2 * ∑ i : Fin m, ∑ j : Fin m, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm i j / (√(2 * mesh) : Complex)) ≤ B * L ^ 2 := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_physicalNormalized_normSq_sum_le_of_cellVariation n m mesh B L hn hm hmpos hmesh hB hscale hvariation
 

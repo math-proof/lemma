@@ -1181,7 +1181,7 @@ private lemma carleman_memLp_sqrt_map (σ : Measure ℝ) [IsProbabilityMeasure �
   rw [memLp_map_measure_iff (by fun_prop) Real.continuous_sqrt.measurable.aemeasurable]
   have hnpos : 0 < n := Nat.pos_of_ne_zero hn
   have hintn := hint n hnpos
-  have hsqrt_int : Integrable (fun x : ℝ => ‖Real.sqrt x‖ ^ (2 * n)) σ := by
+  have hsqrt_int : Integrable (fun x : ℝ => ‖√x‖ ^ (2 * n)) σ := by
     apply hintn.congr
     filter_upwards [carleman_ae_nonneg hs] with x hx
     rw [Real.norm_eq_abs, abs_of_nonneg (Real.sqrt_nonneg x), pow_mul,
@@ -1204,11 +1204,11 @@ namespace MetaMathlibExt
 private lemma carleman_memLp_neg_sqrt_map (σ : Measure ℝ) [IsProbabilityMeasure σ]
   (hs : σ (Iio 0) = 0)
   (hint : ∀ k : ℕ, 0 < k → Integrable (fun x : ℝ => |x| ^ k) σ) (n : ℕ) :
-  MemLp id n (σ.map fun x => -Real.sqrt x) := by
+  MemLp id n (σ.map fun x => -√x) := by
   have hsmap := carleman_memLp_sqrt_map σ hs hint n
   have hsqrt : MemLp (id ∘ Real.sqrt) n σ :=
     (memLp_map_measure_iff (by fun_prop) Real.continuous_sqrt.measurable.aemeasurable).mp hsmap
-  rw [memLp_map_measure_iff (f := fun x : ℝ => -Real.sqrt x) (g := id) (by fun_prop)
+  rw [memLp_map_measure_iff (f := fun x : ℝ => -√x) (g := id) (by fun_prop)
     (Real.continuous_sqrt.neg.measurable.aemeasurable)]
   apply hsqrt.neg.ae_eq
   filter_upwards with x
@@ -1230,10 +1230,10 @@ private lemma carleman_map_sq_symmetrization (σ : Measure ℝ) (hs : σ (Iio 0)
   have hpos : (fun x : ℝ => x ^ 2) ∘ Real.sqrt =ᵐ[σ] id := by
     filter_upwards [carleman_ae_nonneg hs] with x hx
     simp only [Function.comp_apply, id_eq, Real.sq_sqrt hx]
-  have hneg : (fun x : ℝ => x ^ 2) ∘ (fun x => -Real.sqrt x) =ᵐ[σ] id := by
+  have hneg : (fun x : ℝ => x ^ 2) ∘ (fun x => -√x) =ᵐ[σ] id := by
     filter_upwards [carleman_ae_nonneg hs] with x hx
     simp only [Function.comp_apply, id_eq]
-    rw [show (-Real.sqrt x) ^ 2 = (Real.sqrt x) ^ 2 by ring, Real.sq_sqrt hx]
+    rw [show (-√x) ^ 2 = (√x) ^ 2 by ring, Real.sq_sqrt hx]
   rw [Measure.map_congr hpos, Measure.map_congr hneg, Measure.map_id]
 
 end MetaMathlibExt
@@ -1330,14 +1330,14 @@ private lemma carleman_integral_pow_symmetrization_even
     (carleman_integrable_pow_of_memLp _ (carleman_memLp_sqrt_map σ hs hint (2 * k)))
     (carleman_integrable_pow_of_memLp _ (carleman_memLp_neg_sqrt_map σ hs hint (2 * k)))]
   rw [integral_map Real.continuous_sqrt.measurable.aemeasurable (by fun_prop)]
-  rw [integral_map (φ := fun x : ℝ => -Real.sqrt x)
+  rw [integral_map (φ := fun x : ℝ => -√x)
     (Real.continuous_sqrt.neg.measurable.aemeasurable) (by fun_prop)]
-  have hp : (fun x : ℝ => (Real.sqrt x) ^ (2 * k)) =ᵐ[σ] fun x => x ^ k := by
+  have hp : (fun x : ℝ => (√x) ^ (2 * k)) =ᵐ[σ] fun x => x ^ k := by
     filter_upwards [carleman_ae_nonneg hs] with x hx
     rw [pow_mul, Real.sq_sqrt hx]
-  have hn : (fun x : ℝ => (-Real.sqrt x) ^ (2 * k)) =ᵐ[σ] fun x => x ^ k := by
+  have hn : (fun x : ℝ => (-√x) ^ (2 * k)) =ᵐ[σ] fun x => x ^ k := by
     filter_upwards [carleman_ae_nonneg hs] with x hx
-    rw [pow_mul, show (-Real.sqrt x) ^ 2 = (Real.sqrt x) ^ 2 by ring, Real.sq_sqrt hx]
+    rw [pow_mul, show (-√x) ^ 2 = (√x) ^ 2 by ring, Real.sq_sqrt hx]
   rw [integral_congr_ae hp, integral_congr_ae hn]
   unfold ProbabilityTheory.moment
   simp only [Pi.pow_apply, id_eq]
@@ -1361,10 +1361,10 @@ private lemma carleman_integral_pow_symmetrization_odd
     (carleman_integrable_pow_of_memLp _
       (carleman_memLp_neg_sqrt_map σ hs hint (2 * k + 1)))]
   rw [integral_map Real.continuous_sqrt.measurable.aemeasurable (by fun_prop)]
-  rw [integral_map (φ := fun x : ℝ => -Real.sqrt x)
+  rw [integral_map (φ := fun x : ℝ => -√x)
     (Real.continuous_sqrt.neg.measurable.aemeasurable) (by fun_prop)]
-  have hneg : (fun x : ℝ => (-Real.sqrt x) ^ (2 * k + 1)) =
-    -(fun x : ℝ => (Real.sqrt x) ^ (2 * k + 1)) := by
+  have hneg : (fun x : ℝ => (-√x) ^ (2 * k + 1)) =
+    -(fun x : ℝ => (√x) ^ (2 * k + 1)) := by
     funext x
     exact (show Odd (2 * k + 1) from ⟨k, by omega⟩).neg_pow _
   rw [hneg, integral_neg']
@@ -1487,8 +1487,8 @@ private lemma carleman_integral_abs_pow_cauchy {ρ : Measure ℝ} [IsFiniteMeasu
     (show (2 : ℝ).HolderConjugate 2 by rw [Real.holderConjugate_iff]; norm_num)
       (by simpa using hf) (by simpa using hg)
   have h' : (∫ x, |x| ^ (a + b) ∂ρ) ≤
-    Real.sqrt (∫ x, |x| ^ (2 * a) ∂ρ) *
-      Real.sqrt (∫ x, |x| ^ (2 * b) ∂ρ) := by
+    √(∫ x, |x| ^ (2 * a) ∂ρ) *
+      √(∫ x, |x| ^ (2 * b) ∂ρ) := by
     simpa [f, g, Real.rpow_two, ← pow_mul, Real.sqrt_eq_rpow, ← pow_add,
       Nat.mul_comm] using h
   have hleft : 0 ≤ ∫ x, |x| ^ (a + b) ∂ρ :=
@@ -1497,12 +1497,12 @@ private lemma carleman_integral_abs_pow_cauchy {ρ : Measure ℝ} [IsFiniteMeasu
     integral_nonneg fun x => pow_nonneg (abs_nonneg x) _
   have hb0 : 0 ≤ ∫ x, |x| ^ (2 * b) ∂ρ :=
     integral_nonneg fun x => pow_nonneg (abs_nonneg x) _
-  have hsprod : 0 ≤ Real.sqrt (∫ x, |x| ^ (2 * a) ∂ρ) *
-    Real.sqrt (∫ x, |x| ^ (2 * b) ∂ρ) :=
+  have hsprod : 0 ≤ √(∫ x, |x| ^ (2 * a) ∂ρ) *
+    √(∫ x, |x| ^ (2 * b) ∂ρ) :=
     mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
   calc
-    _ ≤ (Real.sqrt (∫ x, |x| ^ (2 * a) ∂ρ) *
-      Real.sqrt (∫ x, |x| ^ (2 * b) ∂ρ)) ^ 2 :=
+    _ ≤ (√(∫ x, |x| ^ (2 * a) ∂ρ) *
+      √(∫ x, |x| ^ (2 * b) ∂ρ)) ^ 2 :=
       (sq_le_sq₀ hleft hsprod).2 h'
     _ = _ := by rw [mul_pow, Real.sq_sqrt ha0, Real.sq_sqrt hb0]
 
@@ -1580,25 +1580,25 @@ private lemma carleman_momentMajorant_logconvex {ρ : Measure ℝ} [IsFiniteMeas
       show 2 * k + 1 + 2 - 1 = 2 * k + 2 by omega,
       show 2 * k + 1 + 2 + 1 = 2 * k + 4 by omega]
     have hBsqrt : (∫ x, |x| ^ (2 * k + 2) ∂ρ) ≤
-      Real.sqrt ((∫ x, |x| ^ (2 * k) ∂ρ) *
+      √((∫ x, |x| ^ (2 * k) ∂ρ) *
         ∫ x, |x| ^ (2 * k + 4) ∂ρ) :=
       (Real.le_sqrt hB (mul_nonneg hA hC)).2 hcs'
     calc
       _ = (∫ x, |x| ^ (2 * k + 2) ∂ρ) *
         ∫ x, |x| ^ (2 * k + 2) ∂ρ := pow_two _
       _ ≤ (∫ x, |x| ^ (2 * k + 2) ∂ρ) *
-        Real.sqrt ((∫ x, |x| ^ (2 * k) ∂ρ) *
+        √((∫ x, |x| ^ (2 * k) ∂ρ) *
           ∫ x, |x| ^ (2 * k + 4) ∂ρ) :=
         mul_le_mul_of_nonneg_left hBsqrt hB
       _ = _ := by
         rw [Real.sqrt_mul hA, Real.sqrt_mul hA, Real.sqrt_mul hB]
         calc
-          _ = Real.sqrt (∫ x, |x| ^ (2 * k) ∂ρ) *
+          _ = √(∫ x, |x| ^ (2 * k) ∂ρ) *
             ((∫ x, |x| ^ (2 * k + 2) ∂ρ) *
-              Real.sqrt (∫ x, |x| ^ (2 * k + 4) ∂ρ)) := by ring
-          _ = Real.sqrt (∫ x, |x| ^ (2 * k) ∂ρ) *
-            (Real.sqrt (∫ x, |x| ^ (2 * k + 2) ∂ρ) ^ 2 *
-              Real.sqrt (∫ x, |x| ^ (2 * k + 4) ∂ρ)) := by
+              √(∫ x, |x| ^ (2 * k + 4) ∂ρ)) := by ring
+          _ = √(∫ x, |x| ^ (2 * k) ∂ρ) *
+            (√(∫ x, |x| ^ (2 * k + 2) ∂ρ) ^ 2 *
+              √(∫ x, |x| ^ (2 * k + 4) ∂ρ)) := by
             rw [Real.sq_sqrt hB]
           _ = _ := by ring
 

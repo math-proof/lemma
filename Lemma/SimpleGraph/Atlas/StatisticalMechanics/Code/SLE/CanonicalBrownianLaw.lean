@@ -21,7 +21,7 @@ private lemma brownianContinuousModification_processLaw_eq :
 private lemma brownianContinuousModification_sleDriving_processLaw_eq
   {kappa : Real} :
 -- imply
-  brownianProductLaw.map (fun omega => sleDriving kappa brownianContinuousModification omega) = brownianProductLaw.map (fun b : Real -> Real => fun t => Real.sqrt kappa * b t) := by
+  brownianProductLaw.map (fun omega => sleDriving kappa brownianContinuousModification omega) = brownianProductLaw.map (fun b : Real -> Real => fun t => √kappa * b t) := by
 -- proof
   apply StatMech.SLE.brownianContinuousModification_sleDriving_processLaw kappa
 

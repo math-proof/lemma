@@ -72,7 +72,7 @@ private lemma physicalNormalized_normSq_sum_le_eq
   (hC : 0 ≤ C)
   (hscale : mesh * (height + width) ≤ L) :
 -- imply
-  mesh ^ 2 * ((∑ j ∈ Finset.range height, ∑ i ∈ Finset.range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.horizontalCarrier i j / (Real.sqrt (2 * mesh) : Complex))) + (∑ i ∈ Finset.range width, ∑ j ∈ Finset.range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.verticalCarrier i j / (Real.sqrt (2 * mesh) : Complex)))) ≤ L * C / 2 := by
+  mesh ^ 2 * ((∑ j ∈ Finset.range height, ∑ i ∈ Finset.range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.horizontalCarrier i j / (√(2 * mesh) : Complex))) + (∑ i ∈ Finset.range width, ∑ j ∈ Finset.range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.verticalCarrier i j / (√(2 * mesh) : Complex)))) ≤ L * C / 2 := by
 -- proof
   apply StatMech.Universality.FKIsingSquareInteriorRadialRectanglePlacement.physicalNormalized_normSq_sum_le P C mesh L width height hupper hmesh hC hscale
 
@@ -117,7 +117,7 @@ private lemma physicalNormalized_normSq_sum_le_eq_2
   (hC : 0 ≤ C)
   (hscale : mesh * (height + width) ≤ L) :
 -- imply
-  mesh ^ 2 * ((∑ j ∈ Finset.range height, ∑ i ∈ Finset.range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.horizontalCarrier i j / (Real.sqrt (2 * mesh) : Complex))) + (∑ i ∈ Finset.range width, ∑ j ∈ Finset.range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.verticalCarrier i j / (Real.sqrt (2 * mesh) : Complex)))) ≤ L * C / 2 := by
+  mesh ^ 2 * ((∑ j ∈ Finset.range height, ∑ i ∈ Finset.range width, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.horizontalCarrier i j / (√(2 * mesh) : Complex))) + (∑ i ∈ Finset.range width, ∑ j ∈ Finset.range height, Complex.normSq (fkIsingSquareWiredObservableGrid n hn P.verticalCarrier i j / (√(2 * mesh) : Complex)))) ≤ L * C / 2 := by
 -- proof
   apply StatMech.Universality.FKIsingSquareInteriorRadialFiniteRectanglePlacement.physicalNormalized_normSq_sum_le P C mesh L hupper hmesh hC hscale
 

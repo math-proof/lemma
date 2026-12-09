@@ -457,7 +457,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchInterpolant_position_eq
   (hn : 0 < n)
   (hmesh : mesh ≠ 0) :
 -- imply
-  fkIsingSquareBoundaryCenteredRadialPatchInterpolant n hn mesh (isingCenteredRadialGridPosition mesh n i.1 j.1) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (Real.sqrt (2 * mesh) : Complex) := by
+  fkIsingSquareBoundaryCenteredRadialPatchInterpolant n hn mesh (isingCenteredRadialGridPosition mesh n i.1 j.1) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (√(2 * mesh) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchInterpolant_position n hn mesh hmesh i j
 
@@ -475,7 +475,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchInterpolant_projection_eq
   (hmesh : 0 < mesh)
   (he : (fkIsingSquareCenteredRadialPatchEdge n i j).1 ∉ fkIsingSquarePerimeterPrimalEdgeFinset n) :
 -- imply
-  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareCenteredRadialPatchEdge n i j, s))) (fkIsingSquareBoundaryCenteredRadialPatchInterpolant n hn mesh (isingCenteredRadialGridPosition mesh n i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareCenteredRadialPatchEdge n i j, s)) / (Real.sqrt (2 * mesh) : Complex) := by
+  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareCenteredRadialPatchEdge n i j, s))) (fkIsingSquareBoundaryCenteredRadialPatchInterpolant n hn mesh (isingCenteredRadialGridPosition mesh n i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareCenteredRadialPatchEdge n i j, s)) / (√(2 * mesh) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchInterpolant_projection n hn mesh hmesh i j he s
 
@@ -505,7 +505,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchTwoScaleInterpolant_positi
   (hn : 0 < n)
   (hgridScale : gridScale ≠ 0) :
 -- imply
-  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleInterpolant n hn gridScale normalizationScale (isingCenteredRadialGridPosition gridScale n i.1 j.1) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (Real.sqrt (2 * normalizationScale) : Complex) := by
+  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleInterpolant n hn gridScale normalizationScale (isingCenteredRadialGridPosition gridScale n i.1 j.1) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (√(2 * normalizationScale) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchTwoScaleInterpolant_position n hn gridScale normalizationScale hgridScale i j
 
@@ -541,7 +541,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpola
   (hy0 : 0 ≤ y)
   (hy1 : y ≤ 1) :
 -- imply
-  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant n hn gridScale normalizationScale ((starRingEnd Complex) (isingCenteredRadialGridCellPoint gridScale n i j x y)) = complexBilinearCell (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i, by omega⟩ ⟨j, by omega⟩ / (Real.sqrt (2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i + 1, by omega⟩ ⟨j, by omega⟩ / (Real.sqrt (2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i, by omega⟩ ⟨j + 1, by omega⟩ / (Real.sqrt (2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i + 1, by omega⟩ ⟨j + 1, by omega⟩ / (Real.sqrt (2 * normalizationScale) : Complex)) x y := by
+  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant n hn gridScale normalizationScale ((starRingEnd Complex) (isingCenteredRadialGridCellPoint gridScale n i j x y)) = complexBilinearCell (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i, by omega⟩ ⟨j, by omega⟩ / (√(2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i + 1, by omega⟩ ⟨j, by omega⟩ / (√(2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i, by omega⟩ ⟨j + 1, by omega⟩ / (√(2 * normalizationScale) : Complex)) (fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn ⟨i + 1, by omega⟩ ⟨j + 1, by omega⟩ / (√(2 * normalizationScale) : Complex)) x y := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant_cellPoint n i j hn gridScale normalizationScale hgridScale hi hj x y hx0 hx1 hy0 hy1
 
@@ -557,7 +557,7 @@ private lemma fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpola
   (hn : 0 < n)
   (hgridScale : gridScale ≠ 0) :
 -- imply
-  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant n hn gridScale normalizationScale ((starRingEnd Complex) (isingCenteredRadialGridPosition gridScale n i.1 j.1)) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (Real.sqrt (2 * normalizationScale) : Complex) := by
+  fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant n hn gridScale normalizationScale ((starRingEnd Complex) (isingCenteredRadialGridPosition gridScale n i.1 j.1)) = fkIsingSquareBoundaryCenteredRadialPatchFullObservable n hn i j / (√(2 * normalizationScale) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryCenteredRadialPatchTwoScaleReflectedInterpolant_position n hn gridScale normalizationScale hgridScale i j
 

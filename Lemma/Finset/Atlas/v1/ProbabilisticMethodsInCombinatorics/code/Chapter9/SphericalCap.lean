@@ -55,16 +55,16 @@ namespace SphericalCap
 lemma sqrt_one_sub_sq_le_exp
   {ε : ℝ} :
 -- imply
-  Real.sqrt (1 - ε ^ 2) ≤ Real.exp (-(ε ^ 2 / 2)) := by
+  √(1 - ε ^ 2) ≤ Real.exp (-(ε ^ 2 / 2)) := by
 -- proof
   have h_key : 1 - ε ^ 2 ≤ Real.exp (-(ε ^ 2)) := by
     have h := Real.add_one_le_exp (-(ε ^ 2))
     linarith
-  have h_sqrt_exp : Real.sqrt (Real.exp (-(ε ^ 2))) = Real.exp (-(ε ^ 2 / 2)) := by
+  have h_sqrt_exp : √(Real.exp (-(ε ^ 2))) = Real.exp (-(ε ^ 2 / 2)) := by
     rw [← Real.exp_half (-(ε ^ 2))]
     ring_nf
-  calc Real.sqrt (1 - ε ^ 2)
-    ≤ Real.sqrt (Real.exp (-(ε ^ 2))) := Real.sqrt_le_sqrt h_key
+  calc √(1 - ε ^ 2)
+    ≤ √(Real.exp (-(ε ^ 2))) := Real.sqrt_le_sqrt h_key
     _ = Real.exp (-(ε ^ 2 / 2)) := h_sqrt_exp
 
 end SphericalCap
@@ -78,21 +78,21 @@ namespace SphericalCap
 lemma inv_two_mul_le_exp
   {ε : ℝ}
 -- given
-  (hε_lb : 1 / Real.sqrt 2 ≤ ε)
+  (hε_lb : 1 / √2 ≤ ε)
   (hε_ub : ε ≤ 1) :
 -- imply
   1 / (2 * ε) ≤ Real.exp (-(ε ^ 2 / 2)) := by
 -- proof
   have hε_pos : (0 : ℝ) < ε := by
-    have : (0 : ℝ) < 1 / Real.sqrt 2 := by positivity
+    have : (0 : ℝ) < 1 / √2 := by positivity
     linarith
-  have hsqrt2_sq : Real.sqrt 2 ^ 2 = 2 :=
+  have hsqrt2_sq : √2 ^ 2 = 2 :=
     Real.sq_sqrt (show (0:ℝ) ≤ 2 from by norm_num)
-  have hsqrt2_pos : (0 : ℝ) < Real.sqrt 2 := Real.sqrt_pos_of_pos (by norm_num : (0:ℝ) < 2)
+  have hsqrt2_pos : (0 : ℝ) < √2 := Real.sqrt_pos_of_pos (by norm_num : (0:ℝ) < 2)
   have hε_sq_lb : (1 : ℝ) / 2 ≤ ε ^ 2 := by
-    have h1 : (1 / Real.sqrt 2) * (1 / Real.sqrt 2) ≤ ε * ε :=
+    have h1 : (1 / √2) * (1 / √2) ≤ ε * ε :=
       mul_le_mul hε_lb hε_lb (by positivity) (le_of_lt hε_pos)
-    have h2 : (1 / Real.sqrt 2) * (1 / Real.sqrt 2) = 1 / 2 := by
+    have h2 : (1 / √2) * (1 / √2) = 1 / 2 := by
       rw [← sq, div_pow, one_pow, hsqrt2_sq]
     nlinarith
   suffices h_main : Real.exp (ε ^ 2 / 2) ≤ 2 * ε by

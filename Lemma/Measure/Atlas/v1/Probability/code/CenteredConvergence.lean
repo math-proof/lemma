@@ -43,10 +43,10 @@ lemma eLpNorm_one_le_sqrt_integral_sq
   (hf : MemLp f 2 μ)
   (h_int_sq : ∫ x, ‖f x‖ ^ (2 : ℝ) ∂μ ≤ C) :
 -- imply
-  eLpNorm f 1 μ ≤ ENNReal.ofReal (Real.sqrt C) := by
+  eLpNorm f 1 μ ≤ ENNReal.ofReal (√C) := by
 -- proof
   have h1 : eLpNorm f 1 μ ≤ eLpNorm f 2 μ := eLpNorm_one_le_two hf.aestronglyMeasurable
-  have h2 : eLpNorm f 2 μ ≤ ENNReal.ofReal (Real.sqrt C) := by
+  have h2 : eLpNorm f 2 μ ≤ ENNReal.ofReal (√C) := by
     rw [hf.eLpNorm_eq_integral_rpow_norm (by norm_num : (2 : ENNReal) ≠ 0) (by norm_num : (2 : ENNReal) ≠ ⊤)]
     apply ENNReal.ofReal_le_ofReal
     simp only [ENNReal.toReal_ofNat]

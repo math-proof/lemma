@@ -293,7 +293,7 @@ private lemma fkIsingSquareWiredExhaustive_double_visit_criticalMass_open_eq_sqr
   (hwest : fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .west)
   (heast : fkIsingSquareWiredPathUsesLocalSide n hn (setClosed e.1 omega) e .east) :
 -- imply
-  (fkIsingSquareWiredDobrushinDomain n hn).criticalMass (setOpen e.1 omega) = Real.sqrt 2 * (fkIsingSquareWiredDobrushinDomain n hn).criticalMass (setClosed e.1 omega) := by
+  (fkIsingSquareWiredDobrushinDomain n hn).criticalMass (setOpen e.1 omega) = √2 * (fkIsingSquareWiredDobrushinDomain n hn).criticalMass (setClosed e.1 omega) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredExhaustive_double_visit_criticalMass_open_eq_sqrtTwo_mul_closed n hn omega e hwest heast
 

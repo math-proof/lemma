@@ -12,7 +12,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SumPositiveE
 lemma ramanujan_part1_ch3_entry10_example1_sum_positive_eventually
   :
 -- imply
-  ∀ᶠ (x : ℝ) in Filter.atTop, 0 < ∑' (j : ℕ), x ^ (j + 1) * Real.sqrt (↑(j + 1)) /
+  ∀ᶠ (x : ℝ) in Filter.atTop, 0 < ∑' (j : ℕ), x ^ (j + 1) * √(↑(j + 1)) /
     (↑(Nat.factorial (j + 1)) : ℝ) := by
 -- proof
   filter_upwards [

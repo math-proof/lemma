@@ -14,7 +14,7 @@ private lemma rectangularIsingSurfaceTension_ge_meanfield_increment_eq
   (ha : betaC 3 < a)
   (hab : a < beta) :
 -- imply
-  2 * (Real.sqrt (1 - (betaC 3 / a) ^ 2)) ^ 2 * (beta - a) <= rectangularIsingSurfaceTension beta := by
+  2 * (√(1 - (betaC 3 / a) ^ 2)) ^ 2 * (beta - a) <= rectangularIsingSurfaceTension beta := by
 -- proof
   apply StatMech.FrontierA.rectangularIsingSurfaceTension_ge_meanfield_increment ha hab
 

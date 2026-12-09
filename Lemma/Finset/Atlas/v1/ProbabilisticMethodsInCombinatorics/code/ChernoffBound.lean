@@ -24,7 +24,7 @@ lemma chernoff_bound_bounded_rv
   (h_mean : ∀ i, μ[X i] = 0)
   (ht : 0 < t) :
 -- imply
-  μ.real {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) := by
+  μ.real {ω | t * √n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) := by
 -- proof
   have hprob : IsProbabilityMeasure μ := h_indep.isProbabilityMeasure
   have h_subG : ∀ i < n, HasSubgaussianMGF (X i) 1 μ := by
@@ -34,10 +34,10 @@ lemma chernoff_bound_bounded_rv
     show (1 : NNReal) = (‖(1 : ℝ) - (-1)‖₊ / 2) ^ 2
     simp only [show (1 : ℝ) - (-1) = (2 : ℝ) from by ring, Real.nnnorm_two]
     norm_num
-  have hε : (0 : ℝ) ≤ t * Real.sqrt n := by positivity
+  have hε : (0 : ℝ) ≤ t * √n := by positivity
   have hn_cast : (n : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.pos_iff_ne_zero.mp hn)
-  calc μ.real {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, X i ω}
-    ≤ Real.exp (-(t * Real.sqrt n) ^ 2 / (2 * ↑n * ↑(1 : NNReal))) :=
+  calc μ.real {ω | t * √n ≤ ∑ i ∈ Finset.range n, X i ω}
+    ≤ Real.exp (-(t * √n) ^ 2 / (2 * ↑n * ↑(1 : NNReal))) :=
       HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun h_indep h_subG hε
     _ = Real.exp (-t ^ 2 / 2) := by
       congr 1
@@ -67,12 +67,12 @@ lemma chernoff_bernoulli_upper_tail
   (h_bernoulli : ∀ i, ∀ᵐ ω ∂μ, X i ω ∈ ({0, 1} : Set ℝ))
   (ht : 0 < t) :
 -- imply
-  μ.real {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) := by
+  μ.real {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * √n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) := by
 -- proof
   have hprob : IsProbabilityMeasure μ := h_indep.isProbabilityMeasure
-  have h_event_eq : {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * Real.sqrt n ≤
+  have h_event_eq : {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * √n ≤
     ∑ i ∈ Finset.range n, X i ω} =
-    {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, (X i ω - μ[X i])} := by
+    {ω | t * √n ≤ ∑ i ∈ Finset.range n, (X i ω - μ[X i])} := by
     ext ω
     simp only [Set.mem_setOf_eq]
     constructor <;> intro h <;> linarith [Finset.sum_sub_distrib
@@ -123,9 +123,9 @@ lemma chernoff_bernoulli_upper_tail
     show (1 : NNReal) = (‖(1 : ℝ) - (-1)‖₊ / 2) ^ 2
     simp only [show (1 : ℝ) - (-1) = (2 : ℝ) from by ring, Real.nnnorm_two]
     norm_num
-  have hε : (0 : ℝ) ≤ t * Real.sqrt n := by positivity
-  calc μ.real {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, (X i ω - μ[X i])}
-    ≤ Real.exp (-(t * Real.sqrt n) ^ 2 / (2 * ↑n * (1 : ℝ))) :=
+  have hε : (0 : ℝ) ≤ t * √n := by positivity
+  calc μ.real {ω | t * √n ≤ ∑ i ∈ Finset.range n, (X i ω - μ[X i])}
+    ≤ Real.exp (-(t * √n) ^ 2 / (2 * ↑n * (1 : ℝ))) :=
       HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun h_indep_Y h_subG hε
     _ = Real.exp (-t ^ 2 / 2) := by
       congr 1
@@ -154,12 +154,12 @@ lemma chernoff_bernoulli_lower_tail
   (h_bernoulli : ∀ i, ∀ᵐ ω ∂μ, X i ω ∈ ({0, 1} : Set ℝ))
   (ht : 0 < t) :
 -- imply
-  μ.real {ω | ∑ i ∈ Finset.range n, X i ω ≤ (∑ i ∈ Finset.range n, μ[X i]) - t * Real.sqrt n} ≤ Real.exp (-t ^ 2 / 2) := by
+  μ.real {ω | ∑ i ∈ Finset.range n, X i ω ≤ (∑ i ∈ Finset.range n, μ[X i]) - t * √n} ≤ Real.exp (-t ^ 2 / 2) := by
 -- proof
   have hprob : IsProbabilityMeasure μ := h_indep.isProbabilityMeasure
   have h_event_eq : {ω | ∑ i ∈ Finset.range n, X i ω ≤
-    (∑ i ∈ Finset.range n, μ[X i]) - t * Real.sqrt n} =
-    {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, (μ[X i] - X i ω)} := by
+    (∑ i ∈ Finset.range n, μ[X i]) - t * √n} =
+    {ω | t * √n ≤ ∑ i ∈ Finset.range n, (μ[X i] - X i ω)} := by
     ext ω
     simp only [Set.mem_setOf_eq]
     constructor <;> intro h <;> linarith [Finset.sum_sub_distrib
@@ -210,9 +210,9 @@ lemma chernoff_bernoulli_lower_tail
     show (1 : NNReal) = (‖(1 : ℝ) - (-1)‖₊ / 2) ^ 2
     simp only [show (1 : ℝ) - (-1) = (2 : ℝ) from by ring, Real.nnnorm_two]
     norm_num
-  have hε : (0 : ℝ) ≤ t * Real.sqrt n := by positivity
-  calc μ.real {ω | t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, (μ[X i] - X i ω)}
-    ≤ Real.exp (-(t * Real.sqrt n) ^ 2 / (2 * ↑n * (1 : ℝ))) :=
+  have hε : (0 : ℝ) ≤ t * √n := by positivity
+  calc μ.real {ω | t * √n ≤ ∑ i ∈ Finset.range n, (μ[X i] - X i ω)}
+    ≤ Real.exp (-(t * √n) ^ 2 / (2 * ↑n * (1 : ℝ))) :=
       HasSubgaussianMGF.measure_sum_range_ge_le_of_iIndepFun h_indep_Z h_subG hε
     _ = Real.exp (-t ^ 2 / 2) := by
       congr 1
@@ -240,7 +240,7 @@ lemma chernoff_bernoulli_tail
   (h_bernoulli : ∀ i, ∀ᵐ ω ∂μ, X i ω ∈ ({0, 1} : Set ℝ))
   (ht : 0 < t) :
 -- imply
-  μ.real {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * Real.sqrt n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) ∧ μ.real {ω | ∑ i ∈ Finset.range n, X i ω ≤ (∑ i ∈ Finset.range n, μ[X i]) - t * Real.sqrt n} ≤ Real.exp (-t ^ 2 / 2) :=
+  μ.real {ω | (∑ i ∈ Finset.range n, μ[X i]) + t * √n ≤ ∑ i ∈ Finset.range n, X i ω} ≤ Real.exp (-t ^ 2 / 2) ∧ μ.real {ω | ∑ i ∈ Finset.range n, X i ω ≤ (∑ i ∈ Finset.range n, μ[X i]) - t * √n} ≤ Real.exp (-t ^ 2 / 2) :=
 -- proof
   ⟨chernoff_bernoulli_upper_tail hn h_indep h_meas h_bernoulli ht,
     chernoff_bernoulli_lower_tail hn h_indep h_meas h_bernoulli ht⟩

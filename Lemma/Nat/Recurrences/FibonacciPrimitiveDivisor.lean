@@ -829,7 +829,7 @@ private lemma fibMoebius_real_eq (n : ℕ) (hn : 2 ≤ n) :
     exact ne_of_gt (Nat.cast_pos.mpr (Nat.fib_pos.mpr (antidiag_snd_pos n (by omega) x hx)))
   have hBinet : ∀ b : ℕ, 1 ≤ b → (((Nat.fib b : ℕ) : ℝ))
     = Real.goldenRatio ^ b * (1 - (Real.goldenConj / Real.goldenRatio) ^ b)
-      / Real.sqrt 5 := by
+      / √5 := by
     intro b hb
     have h := Real.coe_fib_eq b
     have hphib : Real.goldenRatio ^ b ≠ 0 := pow_ne_zero b Real.goldenRatio_ne_zero
@@ -887,9 +887,9 @@ private lemma fibMoebius_real_eq (n : ℕ) (hn : 2 ≤ n) :
       exact hph x.2 _
     rw [h1, zpowProd_accum _ hphi _ _,
       moebiusTotient_antidiagonal n (by omega)]
-  have hsqrt : Real.sqrt 5 ≠ 0 := by positivity
+  have hsqrt : √5 ≠ 0 := by positivity
   have hsqrt_prod : ∏ x ∈ n.divisorsAntidiagonal,
-    ((Real.sqrt 5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ) = 1 := by
+    ((√5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ) = 1 := by
     rw [zpowProd_accum _ hsqrt _ _,
       moebiusUnit_antidiagonal n (by omega),
       ite_eq_right (by omega : ¬ n = 1), zpow_zero]
@@ -898,7 +898,7 @@ private lemma fibMoebius_real_eq (n : ℕ) (hn : 2 ≤ n) :
       = (((Real.goldenRatio ^ x.2 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ))
         * (((1 - (Real.goldenConj / Real.goldenRatio) ^ x.2 : ℝ))
           ^ (ArithmeticFunction.moebius x.1 : ℤ)
-          / (((Real.sqrt 5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ))) := by
+          / (((√5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ))) := by
     intro x hx
     have hb : 1 ≤ x.2 := antidiag_snd_pos n (by omega) x hx
     rw [hBinet x.2 hb, div_zpow, mul_zpow, mul_div_assoc]
@@ -909,13 +909,13 @@ private lemma fibMoebius_real_eq (n : ℕ) (hn : 2 ≤ n) :
       * (∏ x ∈ n.divisorsAntidiagonal,
         (((1 - (Real.goldenConj / Real.goldenRatio) ^ x.2 : ℝ))
           ^ (ArithmeticFunction.moebius x.1 : ℤ)
-          / (((Real.sqrt 5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ)))) := by
+          / (((√5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ)))) := by
     rw [← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl (fun x hx => hsub x hx)
   have hdiv : ∏ x ∈ n.divisorsAntidiagonal,
     (((1 - (Real.goldenConj / Real.goldenRatio) ^ x.2 : ℝ))
       ^ (ArithmeticFunction.moebius x.1 : ℤ)
-      / (((Real.sqrt 5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ)))
+      / (((√5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ)))
     = ∏ x ∈ n.divisorsAntidiagonal,
       ((1 - (Real.goldenConj / Real.goldenRatio) ^ x.2 : ℝ))
         ^ (ArithmeticFunction.moebius x.1 : ℤ) := by
@@ -930,7 +930,7 @@ private lemma fibMoebius_real_eq (n : ℕ) (hn : 2 ≤ n) :
         * (∏ x ∈ n.divisorsAntidiagonal,
           (((1 - (Real.goldenConj / Real.goldenRatio) ^ x.2 : ℝ))
             ^ (ArithmeticFunction.moebius x.1 : ℤ)
-            / (((Real.sqrt 5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ))))) := by
+            / (((√5 : ℝ)) ^ (ArithmeticFunction.moebius x.1 : ℤ))))) := by
       rw [hprod]
     _ = ((fibMoebiusNeg n : ℕ) : ℝ) * Real.goldenRatio ^ Nat.totient n
       * ∏ x ∈ n.divisorsAntidiagonal,
@@ -1057,7 +1057,7 @@ private lemma prod_one_sub_ratio_zpow_ge (S : Finset ℕ) (hS : 0 ∉ S)
     geom_sum_Ico_le_of_lt_one hx0 hx1
   have h1 : (1 : ℝ) - (Real.goldenRatio ^ 2)⁻¹ = Real.goldenRatio⁻¹ := by
     have hφ2ne : Real.goldenRatio ^ 2 ≠ 0 := pow_ne_zero 2 hφne
-    have hsq5 : Real.sqrt 5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
+    have hsq5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
     rw [sub_eq_iff_eq_add]
     field_simp
     linear_combination hsq5
@@ -1241,10 +1241,10 @@ namespace MetaMathlibExt
 private lemma goldenRatio_pow_gt (t : ℕ) (ht : 13 ≤ t) :
   (128 : ℝ) * (t : ℝ) ^ 4 < Real.goldenRatio ^ (3 * (t - 2)) := by
   have hphipos : 0 < Real.goldenRatio := Real.goldenRatio_pos
-  have hsqrt : (2.2 : ℝ) < Real.sqrt 5 :=
+  have hsqrt : (2.2 : ℝ) < √5 :=
     Real.lt_sqrt_of_sq_lt (by norm_num)
   have hφ16 : (1.6 : ℝ) < Real.goldenRatio := by
-    change (1.6 : ℝ) < (1 + Real.sqrt 5) / 2
+    change (1.6 : ℝ) < (1 + √5) / 2
     linarith
   have hφ3 : (4 : ℝ) < Real.goldenRatio ^ 3 := by
     calc (4 : ℝ) < 1.6 ^ 3 := by norm_num

@@ -18,7 +18,7 @@ private lemma exists_bounded_anchor_of_average_normSq_le_eq
   (hE : 0 ≤ E)
   (haverage : (∑ x ∈ s, Complex.normSq (f x)) ≤ (s.card : Real) * E) :
 -- imply
-  ∃ x ∈ s, ‖f x‖ ≤ Real.sqrt E := by
+  ∃ x ∈ s, ‖f x‖ ≤ √E := by
 -- proof
   apply StatMech.Universality.exists_bounded_anchor_of_average_normSq_le s hs f E hE haverage
 

@@ -111,11 +111,11 @@ lemma gamma_half_le_rpow
     have h1 : Real.Gamma (3/2 : ℝ) = (1/2) * Real.Gamma (1/2 : ℝ) := by
       rw [show (3:ℝ)/2 = 1/2 + 1 from by norm_num, Real.Gamma_add_one (by norm_num)]
     rw [h1, Real.Gamma_one_half_eq]
-    have hle1 : (1:ℝ)/2 * Real.sqrt Real.pi ≤ 1 := by
-      have : Real.sqrt Real.pi ≤ 2 := by
-        have hsq : Real.sqrt Real.pi ≤ Real.sqrt 4 :=
+    have hle1 : (1:ℝ)/2 * √(Real.pi) ≤ 1 := by
+      have : √(Real.pi) ≤ 2 := by
+        have hsq : √(Real.pi) ≤ √4 :=
           Real.sqrt_le_sqrt (by linarith [Real.pi_le_four])
-        have h4 : Real.sqrt 4 = 2 := by
+        have h4 : √4 = 2 := by
           rw [show (4:ℝ) = 2^2 from by norm_num]
           exact Real.sqrt_sq (by norm_num)
         linarith
@@ -210,7 +210,7 @@ lemma kth_root_bound
   (hX : Measurable X)
   (htail : ∀ t : ℝ, 0 ≤ t → μ {ω | |X ω| ≥ t} ≤ ENNReal.ofReal (2 * Real.exp (-(t ^ 2) / (2 * σ ^ 2)))) :
 -- imply
-  (∫ ω, |X ω| ^ (k : ℕ) ∂μ) ^ ((k : ℝ)⁻¹) ≤ σ * Real.exp (1 / Real.exp 1) * Real.sqrt k := by
+  (∫ ω, |X ω| ^ (k : ℕ) ∂μ) ^ ((k : ℝ)⁻¹) ≤ σ * Real.exp (1 / Real.exp 1) * √k := by
 -- proof
   have hk1 : 1 ≤ k := by omega
   have hk_pos : (0 : ℝ) < k := Nat.cast_pos.mpr (by omega)
@@ -237,7 +237,7 @@ lemma kth_root_bound
   have hkinv_nn : (0 : ℝ) ≤ (k : ℝ)⁻¹ := by positivity
   calc (∫⁻ (a : Ω), ENNReal.ofReal (|X a| ^ (↑k : ℝ)) ∂μ).toReal ^ ((↑k : ℝ)⁻¹)
     ≤ C ^ ((↑k : ℝ)⁻¹) := Real.rpow_le_rpow (by positivity) hint_le hkinv_nn
-    _ ≤ σ * Real.exp (1 / Real.exp 1) * Real.sqrt ↑k := by
+    _ ≤ σ * Real.exp (1 / Real.exp 1) * √(↑k) := by
       have hk_half_pos : (0 : ℝ) < (k : ℝ) / 2 := by positivity
       have hGamma := gamma_half_le_rpow (k := k) hk
       have hC_bound : C ≤ (2 * σ ^ 2) ^ ((k : ℝ) / 2) * (↑k * ((↑k / 2) ^ ((↑k : ℝ) / 2))) := by
@@ -259,16 +259,16 @@ lemma kth_root_bound
           congr 1
           rw [← Real.rpow_mul (by positivity : (0:ℝ) ≤ ↑k / 2)]
           congr 1; field_simp
-        _ = σ * Real.sqrt 2 * ((↑k) ^ ((↑k : ℝ)⁻¹) * Real.sqrt (↑k / 2)) := by
+        _ = σ * √2 * ((↑k) ^ ((↑k : ℝ)⁻¹) * √(↑k / 2)) := by
           rw [← Real.sqrt_eq_rpow, Real.sqrt_mul (by positivity : (0:ℝ) ≤ 2),
             Real.sqrt_sq hσ.le, ← Real.sqrt_eq_rpow]; ring
-        _ = σ * (↑k) ^ ((↑k : ℝ)⁻¹) * Real.sqrt ↑k := by
-          have h1 : Real.sqrt 2 * Real.sqrt (↑k / 2) = Real.sqrt ↑k := by
+        _ = σ * (↑k) ^ ((↑k : ℝ)⁻¹) * √(↑k) := by
+          have h1 : √2 * √(↑k / 2) = √(↑k) := by
             rw [← Real.sqrt_mul (by positivity : (0:ℝ) ≤ 2)]; congr 1; field_simp
-          calc σ * Real.sqrt 2 * ((↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * Real.sqrt (↑k / 2))
-            = σ * (↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * (Real.sqrt 2 * Real.sqrt (↑k / 2)) := by ring
-            _ = σ * (↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * Real.sqrt ↑k := by rw [h1]
-        _ ≤ σ * Real.exp (1 / Real.exp 1) * Real.sqrt ↑k := by
+          calc σ * √2 * ((↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * √(↑k / 2))
+            = σ * (↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * (√2 * √(↑k / 2)) := by ring
+            _ = σ * (↑k : ℝ) ^ ((↑k : ℝ)⁻¹) * √(↑k) := by rw [h1]
+        _ ≤ σ * Real.exp (1 / Real.exp 1) * √(↑k) := by
           gcongr; exact rpow_inv_le_exp_inv_exp hk
 
 end SubGaussianMoments
@@ -290,7 +290,7 @@ lemma first_moment_bound
   (hX : Measurable X)
   (htail : ∀ t : ℝ, 0 ≤ t → μ {ω | |X ω| ≥ t} ≤ ENNReal.ofReal (2 * Real.exp (-(t ^ 2) / (2 * σ ^ 2)))) :
 -- imply
-  ∫ ω, |X ω| ∂μ ≤ σ * Real.sqrt (2 * Real.pi) := by
+  ∫ ω, |X ω| ∂μ ≤ σ * √(2 * Real.pi) := by
 -- proof
   rw [integral_eq_lintegral_of_nonneg_ae
     (ae_of_all _ (fun ω => abs_nonneg _))
@@ -311,7 +311,7 @@ lemma first_moment_bound
   calc ∫⁻ (a : Ω), ENNReal.ofReal (|X a| ^ (1:ℝ)) ∂μ
     ≤ ENNReal.ofReal ((2 * σ ^ 2) ^ ((1:ℝ) / 2) * (1:ℝ) * Real.Gamma ((1:ℝ) / 2)) :=
         by push_cast at hbound ⊢; exact hbound
-    _ = ENNReal.ofReal (σ * Real.sqrt (2 * Real.pi)) := by
+    _ = ENNReal.ofReal (σ * √(2 * Real.pi)) := by
       congr 1
       rw [Real.Gamma_one_half_eq, mul_one, ← Real.sqrt_eq_rpow,
         Real.sqrt_mul (by positivity : (0:ℝ) ≤ 2), Real.sqrt_sq hσ.le,
@@ -338,7 +338,7 @@ lemma subgaussian_moment_bounds
   (hX : Measurable X)
   (htail : ∀ t : ℝ, 0 ≤ t → μ {ω | |X ω| ≥ t} ≤ ENNReal.ofReal (2 * Real.exp (-(t ^ 2) / (2 * σ ^ 2)))) :
 -- imply
-  (∀ k : ℕ, 2 ≤ k → (∫ ω, |X ω| ^ (k : ℕ) ∂μ) ^ ((k : ℝ)⁻¹) ≤ σ * Real.exp (1 / Real.exp 1) * Real.sqrt k) ∧ (∫ ω, |X ω| ∂μ ≤ σ * Real.sqrt (2 * Real.pi)) :=
+  (∀ k : ℕ, 2 ≤ k → (∫ ω, |X ω| ^ (k : ℕ) ∂μ) ^ ((k : ℝ)⁻¹) ≤ σ * Real.exp (1 / Real.exp 1) * √k) ∧ (∫ ω, |X ω| ∂μ ≤ σ * √(2 * Real.pi)) :=
 -- proof
   ⟨fun k hk => kth_root_bound (k := k) hσ hk hX htail,
     first_moment_bound hσ hX htail⟩

@@ -36,11 +36,11 @@ lemma finite_nonneg_bounded_of_pd
       ≤ ∑ b' : B, (α b') ^ 2 :=
         single_le_sum (fun i _ => sq_nonneg (α i)) (mem_univ b)
       _ ≤ C / c := hL2 α hα
-  have hcoord : ∀ α ∈ S, ∀ b : B, α b ≤ Real.sqrt (C / c) := by
+  have hcoord : ∀ α ∈ S, ∀ b : B, α b ≤ √(C / c) := by
     intro α hα b
     rw [← Real.sqrt_sq (hS_nn α hα b)]
     exact Real.sqrt_le_sqrt (hcoord_sq α hα b)
-  set bound := Real.sqrt (C / c)
+  set bound := √(C / c)
   set T : B → Set ℝ := fun _ =>
     {x : ℝ | (∃ n : ℤ, x = ↑n) ∧ 0 ≤ x ∧ x ≤ bound}
   have hT_finite : ∀ b : B, (T b).Finite := by

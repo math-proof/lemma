@@ -52,7 +52,7 @@ private lemma endpointKernel_farFirstBoundary_sum_le_eq
   (hm : 0 < m)
   (hN : N ≤ m * m) :
 -- imply
-  (∑ k ∈ Finset.range (N + 1), (2 / Real.sqrt (k + 1 : Real)) * ((Nat.card (IsingLineFarFirstBoundaryFamily m k) : Real) / (2 : Real) ^ k)) ≤ 468 / (m : Real) ^ 2 := by
+  (∑ k ∈ Finset.range (N + 1), (2 / √(k + 1 : Real)) * ((Nat.card (IsingLineFarFirstBoundaryFamily m k) : Real) / (2 : Real) ^ k)) ≤ 468 / (m : Real) ^ 2 := by
 -- proof
   apply StatMech.Universality.endpointKernel_farFirstBoundary_sum_le m N hm hN
 

@@ -56,7 +56,7 @@ private lemma fkRectBalancedNormalizationDefectDensity_eq_pressureDifference_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  fkRectBalancedNormalizationDefectDensity R q = fkRectCriticalReducedAreaDensity R q - Real.log (Real.sqrt q) - fkRectBalancedSectorAreaDensity R q := by
+  fkRectBalancedNormalizationDefectDensity R q = fkRectCriticalReducedAreaDensity R q - Real.log (√q) - fkRectBalancedSectorAreaDensity R q := by
 -- proof
   apply StatMech.FrontierD.fkRectBalancedNormalizationDefectDensity_eq_pressureDifference R hq
 
@@ -70,7 +70,7 @@ private lemma tendsto_fkRectBalancedNormalizationDefectDensity_zero_iff_pressure
 -- given
   (hq : 4 < q) :
 -- imply
-  Tendsto (fun n => fkRectBalancedNormalizationDefectDensity (R n) q) atTop (nhds 0) ↔ Tendsto (fun n => fkRectCriticalReducedAreaDensity (R n) q - Real.log (Real.sqrt q) - fkRectBalancedSectorAreaDensity (R n) q) atTop (nhds 0) := by
+  Tendsto (fun n => fkRectBalancedNormalizationDefectDensity (R n) q) atTop (nhds 0) ↔ Tendsto (fun n => fkRectCriticalReducedAreaDensity (R n) q - Real.log (√q) - fkRectBalancedSectorAreaDensity (R n) q) atTop (nhds 0) := by
 -- proof
   apply StatMech.FrontierD.tendsto_fkRectBalancedNormalizationDefectDensity_zero_iff_pressure R hq
 

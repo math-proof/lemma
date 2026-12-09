@@ -289,7 +289,7 @@ private lemma isingTransferEigenPlus_closed_form_eq
 -- given
   (beta h : ℝ) :
 -- imply
-  isingTransferEigenPlus beta h = Real.exp beta * Real.cosh h + Real.sqrt (Real.exp (2 * beta) * Real.sinh h ^ 2 + Real.exp (-2 * beta)) := by
+  isingTransferEigenPlus beta h = Real.exp beta * Real.cosh h + √(Real.exp (2 * beta) * Real.sinh h ^ 2 + Real.exp (-2 * beta)) := by
 -- proof
   apply StatMech.FrontierC.isingTransferEigenPlus_closed_form beta h
 
@@ -301,7 +301,7 @@ private lemma isingRing_pressure_closed_form_eq
 -- given
   (beta h : ℝ) :
 -- imply
-  Filter.Tendsto (fun n : ℕ => Real.log (isingRingZ (n + 1) beta h) / (n + 1 : ℝ)) Filter.atTop (nhds (Real.log (Real.exp beta * Real.cosh h + Real.sqrt (Real.exp (2 * beta) * Real.sinh h ^ 2 + Real.exp (-2 * beta))))) := by
+  Filter.Tendsto (fun n : ℕ => Real.log (isingRingZ (n + 1) beta h) / (n + 1 : ℝ)) Filter.atTop (nhds (Real.log (Real.exp beta * Real.cosh h + √(Real.exp (2 * beta) * Real.sinh h ^ 2 + Real.exp (-2 * beta))))) := by
 -- proof
   apply StatMech.FrontierC.isingRing_pressure_closed_form beta h
 

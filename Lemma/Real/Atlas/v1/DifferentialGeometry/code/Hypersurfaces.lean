@@ -319,7 +319,7 @@ lemma dotProduct_self_eq_one_of_sqrt_eq_one
   {n : ℕ}
   {ν : Fin (n + 1) → ℝ}
 -- given
-  (h : Real.sqrt (ν ⬝ᵥ ν) = 1) :
+  (h : √(ν ⬝ᵥ ν) = 1) :
 -- imply
   ν ⬝ᵥ ν = 1 := by
 -- proof

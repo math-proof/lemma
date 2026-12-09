@@ -26,7 +26,7 @@ private lemma main
   rw [DataSum_0.eq.SumSplitAtData]
   simp [GetElem.getElem]
   apply Eq.trans (Sum.eq.Sum_Get (X.data.splitAt 1))
-  apply Eq.trans _ (DataSum.eq.Sum_Data Finset.univ (A := fun i : Fin n => X[i])).symm
+  apply Eq.trans _ (Sum_Data.eq.DataSum Finset.univ (A := fun i : Fin n => X[i]))
   congr
   repeat simp
   apply HEq.of.All_Eq.Eq (by simp)

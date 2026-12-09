@@ -14,7 +14,7 @@ private lemma main
 -- proof
   have h_d := d.isLt
   have := Eq_Cons_Tail.of.GtLength_0 (by simp; grind) (s := s.permute d (-d))
-  rw [← TailPermute__Neg.eq.EraseIdx, this]
+  rw [EraseIdx.eq.TailPermute__Neg, this]
   simp
   apply GetPermute__Neg.eq.Get
 

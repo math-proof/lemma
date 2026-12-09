@@ -1,10 +1,8 @@
 module
-
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Vector.Basic.Part2
 public import Init.Data.List.Nat.Prod
 public import Lemma.List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength
-
 @[expose] public section
 open List Tensor
 
@@ -22,7 +20,7 @@ The closest PyTorch API is the `torch.Tensor` method
 there is no top-level `torch.resize`.
 -/
 def Tensor.resize [Zero α] (X : Tensor α s) (dim : Fin s.length) (n : ℕ) : Tensor α (s.set dim n) :=
-  ⟨cast (congrArg (List.Vector α) ((ProdSet.eq.MulProd_Mul_Prod.of.GtLength dim.isLt n).symm)) ((X.data.splitAt dim).map (·.resize (n * (s.drop dim.succ).prod))).flatten⟩
+  ⟨cast (congrArg (List.Vector α) (MulProd_Mul_Prod.eq.ProdSet.of.GtLength dim.isLt n)) ((X.data.splitAt dim).map (·.resize (n * (s.drop dim.succ).prod))).flatten⟩
 
 /-- Same axis resize as `Tensor.resize`, indexed by `Fin`. -/
 def NDArray.resize [Zero α] (X : NDArray α s) (dim : Fin s.length) (n : ℕ) : NDArray α (s.set dim n) :=

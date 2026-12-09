@@ -214,7 +214,7 @@ private lemma sqrt_one_sub_le
 -- given
   (ht1 : t ≤ 1) :
 -- imply
-  Real.sqrt (1 - t) ≤ 1 - t / 2 := by
+  √(1 - t) ≤ 1 - t / 2 := by
 -- proof
   have h1 : (0 : ℝ) ≤ 1 - t / 2 := by linarith
   rw [← Real.sqrt_sq h1]
@@ -230,30 +230,30 @@ private lemma sqrt_midpoint_bound
   (hφ : 0 ≤ φ)
   (hφ1 : φ ≤ 1/2) :
 -- imply
-  1/2 * (Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ)) ≤ 1 - φ^2 / 2 := by
+  1/2 * (√(1 - 2 * φ) + √(1 + 2 * φ)) ≤ 1 - φ^2 / 2 := by
 -- proof
-  suffices h : Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ) ≤ 2 - φ^2 by linarith
-  have hlhs_nn : 0 ≤ Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ) := by positivity
+  suffices h : √(1 - 2 * φ) + √(1 + 2 * φ) ≤ 2 - φ^2 by linarith
+  have hlhs_nn : 0 ≤ √(1 - 2 * φ) + √(1 + 2 * φ) := by positivity
   have hrhs_nn : (0 : ℝ) ≤ 2 - φ^2 := by nlinarith [sq_nonneg φ]
-  have hsq_le : (Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ))^2 ≤ (2 - φ^2)^2 := by
-    have lhs_sq : (Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ))^2 =
-      2 + 2 * Real.sqrt ((1 - 2 * φ) * (1 + 2 * φ)) := by
-      have h1 : Real.sqrt (1 - 2 * φ) ^ 2 = 1 - 2 * φ :=
+  have hsq_le : (√(1 - 2 * φ) + √(1 + 2 * φ))^2 ≤ (2 - φ^2)^2 := by
+    have lhs_sq : (√(1 - 2 * φ) + √(1 + 2 * φ))^2 =
+      2 + 2 * √((1 - 2 * φ) * (1 + 2 * φ)) := by
+      have h1 : √(1 - 2 * φ) ^ 2 = 1 - 2 * φ :=
         Real.sq_sqrt (by linarith : (0 : ℝ) ≤ 1 - 2 * φ)
-      have h2 : Real.sqrt (1 + 2 * φ) ^ 2 = 1 + 2 * φ :=
+      have h2 : √(1 + 2 * φ) ^ 2 = 1 + 2 * φ :=
         Real.sq_sqrt (by linarith : (0 : ℝ) ≤ 1 + 2 * φ)
-      have h3 : Real.sqrt (1 - 2 * φ) * Real.sqrt (1 + 2 * φ) =
-        Real.sqrt ((1 - 2 * φ) * (1 + 2 * φ)) :=
+      have h3 : √(1 - 2 * φ) * √(1 + 2 * φ) =
+        √((1 - 2 * φ) * (1 + 2 * φ)) :=
         (Real.sqrt_mul (by linarith : (0 : ℝ) ≤ 1 - 2 * φ) _).symm
       ring_nf; ring_nf at h1 h2 h3; nlinarith [h1, h2, h3]
     rw [lhs_sq, show (2 - φ^2)^2 = 4 - 4 * φ^2 + φ^4 from by ring,
       show (1 - 2 * φ) * (1 + 2 * φ) = 1 - 4 * φ^2 from by ring]
-    have hsqrt : Real.sqrt (1 - 4 * φ^2) ≤ 1 - 2 * φ^2 := by
+    have hsqrt : √(1 - 4 * φ ^ 2) ≤ 1 - 2 * φ^2 := by
       have := sqrt_one_sub_le (t := 4 * φ^2) (by nlinarith)
       simp only [show 4 * φ ^ 2 / 2 = 2 * φ ^ 2 from by ring] at this
       exact this
     nlinarith [sq_nonneg (φ^2)]
-  nlinarith [sq_nonneg (Real.sqrt (1 - 2 * φ) + Real.sqrt (1 + 2 * φ) - (2 - φ^2))]
+  nlinarith [sq_nonneg (√(1 - 2 * φ) + √(1 + 2 * φ) - (2 - φ^2))]
 
 /--
 [midpoint_bound_lower_proof](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/LovaszSimonovits.lean)
@@ -271,45 +271,45 @@ private lemma midpoint_bound_lower_proof
   intro t x hx0 hxm
   simp only [lovaszSimonovitsBound]
   have hx_le_nx : x ≤ ↑n - x := by linarith
-  have hmin_x : min (Real.sqrt x) (Real.sqrt (↑n - x)) = Real.sqrt x :=
+  have hmin_x : min (√x) (√(↑n - x)) = √x :=
     min_eq_left (Real.sqrt_le_sqrt hx_le_nx)
   have hx_sub_le : x * (1 - 2 * φ) ≤ ↑n - x * (1 - 2 * φ) := by nlinarith
   have hrw_sub : x - 2 * φ * x = x * (1 - 2 * φ) := by ring
   have hrw_add : x + 2 * φ * x = x * (1 + 2 * φ) := by ring
   simp only [hrw_sub, hrw_add]
-  have hmin_sub : min (Real.sqrt (x * (1 - 2 * φ))) (Real.sqrt (↑n - x * (1 - 2 * φ))) =
-    Real.sqrt (x * (1 - 2 * φ)) :=
+  have hmin_sub : min (√(x * (1 - 2 * φ))) (√(↑n - x * (1 - 2 * φ))) =
+    √(x * (1 - 2 * φ)) :=
     min_eq_left (Real.sqrt_le_sqrt hx_sub_le)
   rw [hmin_sub]
-  have hmin_add_le : min (Real.sqrt (x * (1 + 2 * φ))) (Real.sqrt (↑n - x * (1 + 2 * φ))) ≤
-    Real.sqrt (x * (1 + 2 * φ)) := min_le_left _ _
-  have hsqrt_sub : Real.sqrt (x * (1 - 2 * φ)) = Real.sqrt x * Real.sqrt (1 - 2 * φ) :=
+  have hmin_add_le : min (√(x * (1 + 2 * φ))) (√(↑n - x * (1 + 2 * φ))) ≤
+    √(x * (1 + 2 * φ)) := min_le_left _ _
+  have hsqrt_sub : √(x * (1 - 2 * φ)) = √x * √(1 - 2 * φ) :=
     Real.sqrt_mul hx0 _
-  have hsqrt_add : Real.sqrt (x * (1 + 2 * φ)) = Real.sqrt x * Real.sqrt (1 + 2 * φ) :=
+  have hsqrt_add : √(x * (1 + 2 * φ)) = √x * √(1 + 2 * φ) :=
     Real.sqrt_mul hx0 _
   have hc_nn : (0 : ℝ) ≤ (1 - φ^2 / 2)^t := pow_nonneg (by nlinarith [sq_nonneg φ]) _
   have hct : (1 - φ ^ 2 / 2) ^ (t + 1) = (1 - φ ^ 2 / 2) ^ t * (1 - φ ^ 2 / 2) := pow_succ _ _
   rw [hct, hmin_x]
   have hlinear : 1/2 * (x * (1 - 2 * φ) / ↑n + x * (1 + 2 * φ) / ↑n) = x / ↑n := by
     field_simp; ring
-  have key : 1/2 * (Real.sqrt (x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
-    min (Real.sqrt (x * (1 + 2 * φ))) (Real.sqrt (↑n - x * (1 + 2 * φ))) * (1 - φ^2/2)^t)
-    ≤ Real.sqrt x * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by
-    calc 1/2 * (Real.sqrt (x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
-      min (Real.sqrt (x * (1 + 2 * φ))) (Real.sqrt (↑n - x * (1 + 2 * φ))) * (1 - φ^2/2)^t)
-      ≤ 1/2 * (Real.sqrt (x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
-        Real.sqrt (x * (1 + 2 * φ)) * (1 - φ^2/2)^t) := by
+  have key : 1/2 * (√(x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
+    min (√(x * (1 + 2 * φ))) (√(↑n - x * (1 + 2 * φ))) * (1 - φ^2/2)^t)
+    ≤ √x * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by
+    calc 1/2 * (√(x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
+      min (√(x * (1 + 2 * φ))) (√(↑n - x * (1 + 2 * φ))) * (1 - φ^2/2)^t)
+      ≤ 1/2 * (√(x * (1 - 2 * φ)) * (1 - φ^2/2)^t +
+        √(x * (1 + 2 * φ)) * (1 - φ^2/2)^t) := by
           apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 1/2)
           linarith [mul_le_mul_of_nonneg_right hmin_add_le hc_nn]
-      _ = (1 - φ^2/2)^t * (1/2 * (Real.sqrt (x * (1 - 2 * φ)) +
-        Real.sqrt (x * (1 + 2 * φ)))) := by ring
-      _ = (1 - φ^2/2)^t * (Real.sqrt x * (1/2 * (Real.sqrt (1 - 2 * φ) +
-        Real.sqrt (1 + 2 * φ)))) := by
+      _ = (1 - φ^2/2)^t * (1/2 * (√(x * (1 - 2 * φ)) +
+        √(x * (1 + 2 * φ)))) := by ring
+      _ = (1 - φ^2/2)^t * (√x * (1/2 * (√(1 - 2 * φ) +
+        √(1 + 2 * φ)))) := by
         rw [hsqrt_sub, hsqrt_add]; ring
-      _ ≤ (1 - φ^2/2)^t * (Real.sqrt x * (1 - φ^2/2)) := by
+      _ ≤ (1 - φ^2/2)^t * (√x * (1 - φ^2/2)) := by
         apply mul_le_mul_of_nonneg_left _ hc_nn
         exact mul_le_mul_of_nonneg_left (sqrt_midpoint_bound hφ hφ1) (Real.sqrt_nonneg x)
-      _ = Real.sqrt x * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by ring
+      _ = √x * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by ring
   linarith
 
 /--
@@ -331,7 +331,7 @@ private lemma midpoint_bound_upper_proof
   have hy0 : 0 ≤ y := by linarith
   have hym : y ≤ ↑n / 2 := by linarith
   have hx_ge_y : y ≤ x := by linarith
-  have hmin_x : min (Real.sqrt x) (Real.sqrt (↑n - x)) = Real.sqrt (↑n - x) := by
+  have hmin_x : min (√x) (√(↑n - x)) = √(↑n - x) := by
     rw [show (↑n : ℝ) - x = y from by linarith]
     exact min_eq_right (Real.sqrt_le_sqrt hx_ge_y)
   have hrw1 : x - 2 * φ * (↑n - x) = ↑n - y * (1 + 2 * φ) := by linarith
@@ -340,40 +340,40 @@ private lemma midpoint_bound_upper_proof
   have hrw4 : (↑n : ℝ) - (↑n - y * (1 - 2 * φ)) = y * (1 - 2 * φ) := by ring
   rw [hrw1, hrw2, hrw3, hrw4]
   have hy_sub_le : y * (1 - 2 * φ) ≤ ↑n - y * (1 - 2 * φ) := by nlinarith
-  have hmin_add : min (Real.sqrt (↑n - y * (1 - 2 * φ))) (Real.sqrt (y * (1 - 2 * φ))) =
-    Real.sqrt (y * (1 - 2 * φ)) :=
+  have hmin_add : min (√(↑n - y * (1 - 2 * φ))) (√(y * (1 - 2 * φ))) =
+    √(y * (1 - 2 * φ)) :=
     min_eq_right (Real.sqrt_le_sqrt hy_sub_le)
-  have hmin_sub_le : min (Real.sqrt (↑n - y * (1 + 2 * φ))) (Real.sqrt (y * (1 + 2 * φ))) ≤
-    Real.sqrt (y * (1 + 2 * φ)) := min_le_right _ _
+  have hmin_sub_le : min (√(↑n - y * (1 + 2 * φ))) (√(y * (1 + 2 * φ))) ≤
+    √(y * (1 + 2 * φ)) := min_le_right _ _
   rw [hmin_add, hmin_x, show (↑n : ℝ) - x = y from by linarith]
-  have hsqrt_sub : Real.sqrt (y * (1 - 2 * φ)) = Real.sqrt y * Real.sqrt (1 - 2 * φ) :=
+  have hsqrt_sub : √(y * (1 - 2 * φ)) = √y * √(1 - 2 * φ) :=
     Real.sqrt_mul hy0 _
-  have hsqrt_add : Real.sqrt (y * (1 + 2 * φ)) = Real.sqrt y * Real.sqrt (1 + 2 * φ) :=
+  have hsqrt_add : √(y * (1 + 2 * φ)) = √y * √(1 + 2 * φ) :=
     Real.sqrt_mul hy0 _
   have hc_nn : (0 : ℝ) ≤ (1 - φ^2 / 2)^t := pow_nonneg (by nlinarith [sq_nonneg φ]) _
   have hct : (1 - φ ^ 2 / 2) ^ (t + 1) = (1 - φ ^ 2 / 2) ^ t * (1 - φ ^ 2 / 2) := pow_succ _ _
   rw [hct]
   have hlinear : 1/2 * ((↑n - y * (1 + 2 * φ)) / ↑n + (↑n - y * (1 - 2 * φ)) / ↑n) =
     x / ↑n := by field_simp; linarith
-  have key : 1/2 * (min (Real.sqrt (↑n - y * (1 + 2 * φ))) (Real.sqrt (y * (1 + 2 * φ))) *
-    (1 - φ^2/2)^t + Real.sqrt (y * (1 - 2 * φ)) * (1 - φ^2/2)^t)
-    ≤ Real.sqrt y * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by
-    calc 1/2 * (min (Real.sqrt (↑n - y * (1 + 2 * φ))) (Real.sqrt (y * (1 + 2 * φ))) *
-      (1 - φ^2/2)^t + Real.sqrt (y * (1 - 2 * φ)) * (1 - φ^2/2)^t)
-      ≤ 1/2 * (Real.sqrt (y * (1 + 2 * φ)) * (1 - φ^2/2)^t +
-        Real.sqrt (y * (1 - 2 * φ)) * (1 - φ^2/2)^t) := by
+  have key : 1/2 * (min (√(↑n - y * (1 + 2 * φ))) (√(y * (1 + 2 * φ))) *
+    (1 - φ^2/2)^t + √(y * (1 - 2 * φ)) * (1 - φ^2/2)^t)
+    ≤ √y * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by
+    calc 1/2 * (min (√(↑n - y * (1 + 2 * φ))) (√(y * (1 + 2 * φ))) *
+      (1 - φ^2/2)^t + √(y * (1 - 2 * φ)) * (1 - φ^2/2)^t)
+      ≤ 1/2 * (√(y * (1 + 2 * φ)) * (1 - φ^2/2)^t +
+        √(y * (1 - 2 * φ)) * (1 - φ^2/2)^t) := by
           apply mul_le_mul_of_nonneg_left _ (by norm_num : (0:ℝ) ≤ 1/2)
           linarith [mul_le_mul_of_nonneg_right hmin_sub_le hc_nn]
-      _ = (1 - φ^2/2)^t * (1/2 * (Real.sqrt (y * (1 + 2 * φ)) +
-        Real.sqrt (y * (1 - 2 * φ)))) := by ring
-      _ = (1 - φ^2/2)^t * (Real.sqrt y * (1/2 * (Real.sqrt (1 + 2 * φ) +
-        Real.sqrt (1 - 2 * φ)))) := by
+      _ = (1 - φ^2/2)^t * (1/2 * (√(y * (1 + 2 * φ)) +
+        √(y * (1 - 2 * φ)))) := by ring
+      _ = (1 - φ^2/2)^t * (√y * (1/2 * (√(1 + 2 * φ) +
+        √(1 - 2 * φ)))) := by
         rw [hsqrt_sub, hsqrt_add]; ring
-      _ ≤ (1 - φ^2/2)^t * (Real.sqrt y * (1 - φ^2/2)) := by
+      _ ≤ (1 - φ^2/2)^t * (√y * (1 - φ^2/2)) := by
         apply mul_le_mul_of_nonneg_left _ hc_nn
         apply mul_le_mul_of_nonneg_left _ (Real.sqrt_nonneg y)
         linarith [sqrt_midpoint_bound hφ hφ1]
-      _ = Real.sqrt y * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by ring
+      _ = √y * ((1 - φ^2/2)^t * (1 - φ^2/2)) := by ring
   linarith
 
 /--
@@ -460,11 +460,11 @@ private lemma lovasz_simonovits_complement_bound
   (hLS_nx : I_t (↑n - x) ≤ lovaszSimonovitsBound n φ t (↑n - x))
   (hcompl : I_t x + I_t (↑n - x) ≥ 1) :
 -- imply
-  x / ↑n ≤ I_t x + min (Real.sqrt x) (Real.sqrt (↑n - x)) * (1 - φ^2 / 2)^t := by
+  x / ↑n ≤ I_t x + min (√x) (√(↑n - x)) * (1 - φ^2 / 2)^t := by
 -- proof
   simp only [lovaszSimonovitsBound] at hLS_nx
-  have hmin_eq : min (Real.sqrt (↑n - x)) (Real.sqrt (↑n - (↑n - x))) =
-    min (Real.sqrt x) (Real.sqrt (↑n - x)) := by
+  have hmin_eq : min (√(↑n - x)) (√(↑n - (↑n - x))) =
+    min (√x) (√(↑n - x)) := by
     have : (↑n : ℝ) - (↑n - x) = x := by ring
     rw [this, min_comm]
   rw [hmin_eq] at hLS_nx

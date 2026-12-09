@@ -64,7 +64,7 @@ private lemma norm_ons_KWmatWeightedPhase_sharp_eq
   (weight : Sym2 (ZMod L × ZMod L) -> Complex)
   (hweight : forall edge, ‖weight edge‖ <= q) :
 -- imply
-  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) Complex) := Matrix.instL2OpNormedRing ‖ons_KWmatWeightedPhase L weight ons_turnRoot (ons_spinPhase L a) (ons_spinPhase L b)‖ <= (Real.sqrt 2 + 1) * q := by
+  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) Complex) := Matrix.instL2OpNormedRing ‖ons_KWmatWeightedPhase L weight ons_turnRoot (ons_spinPhase L a) (ons_spinPhase L b)‖ <= (√2 + 1) * q := by
 -- proof
   apply StatMech.Onsager.norm_ons_KWmatWeightedPhase_sharp L weight a b q hweight
 
@@ -83,7 +83,7 @@ private lemma norm_root_ons_KWmatWeightedPhase_le_eq
   (hweight : forall edge, ‖weight edge‖ <= q)
   (halpha : alpha ∈ (ons_KWmatWeightedPhase L weight ons_turnRoot (ons_spinPhase L a) (ons_spinPhase L b)).charpoly.roots) :
 -- imply
-  ‖alpha‖ <= (Real.sqrt 2 + 1) * q := by
+  ‖alpha‖ <= (√2 + 1) * q := by
 -- proof
   apply StatMech.Onsager.norm_root_ons_KWmatWeightedPhase_le L weight a b q hweight alpha halpha
 

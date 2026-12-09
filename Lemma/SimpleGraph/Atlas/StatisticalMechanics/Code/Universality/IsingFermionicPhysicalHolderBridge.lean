@@ -113,7 +113,7 @@ private lemma fkIsingSquareRadialPatchPhysicalNormalizedWindow_norm_le_of_path_e
   (hstart : ‖fkIsingSquareRadialPatchPhysicalNormalizedWindow n m baseI baseJ R mesh hn hm hfitI hfitJ (gamma 0)‖ ≤ B)
   (hlength : mesh * (steps : Real) ≤ D) :
 -- imply
-  ‖fkIsingSquareRadialPatchPhysicalNormalizedWindow n m baseI baseJ R mesh hn hm hfitI hfitJ (gamma steps)‖ ≤ B + D * Real.sqrt (1032080 * V / d ^ 3) := by
+  ‖fkIsingSquareRadialPatchPhysicalNormalizedWindow n m baseI baseJ R mesh hn hm hfitI hfitJ (gamma steps)‖ ≤ B + D * √(1032080 * V / d ^ 3) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatchPhysicalNormalizedWindow_norm_le_of_path_explicit n m baseI baseJ R rho steps mesh d V B D hn hm hm2 hfitI hfitJ hmesh r base hdeep hV hd hradius hrho gamma hmargin hadjacent hstart hlength
 

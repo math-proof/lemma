@@ -1,5 +1,4 @@
 import Lemma.Tensor.EqGetStack
-import Def.Data.Tensor.BandPart
 import Def.Data.Tensor.Eye
 open Tensor
 

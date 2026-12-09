@@ -211,7 +211,7 @@ private lemma ctb_log_fact_int_upper (n : ℕ) (hn : 1 ≤ n) :
   have hpos : 0 < Stirling.stirlingSeq (k + 1) := Stirling.stirlingSeq'_pos k
   have hlog := Real.log_le_log hpos hanti
   rw [Stirling.log_stirlingSeq_formula, Stirling.stirlingSeq_one] at hlog
-  have e1 : Real.log (Real.exp 1 / Real.sqrt 2) = 1 - 1 / 2 * Real.log 2 := by
+  have e1 : Real.log (Real.exp 1 / √2) = 1 - 1 / 2 * Real.log 2 := by
     rw [Real.log_div (by positivity) (by positivity), Real.log_exp,
       Real.log_sqrt (by norm_num)]
     ring
@@ -947,10 +947,10 @@ private lemma ctb_pair_sum_le (b : ℕ → ℝ) (M : ℕ)
 -/
 @[path]
 private lemma ctb_theta_le (x : ℝ) (hx : 1 ≤ x) :
-  Chebyshev.theta x ≤ Chebyshev.psi x - Chebyshev.psi (Real.sqrt x) := by
+  Chebyshev.theta x ≤ Chebyshev.psi x - Chebyshev.psi (√x) := by
   have hx0 : (0 : ℝ) ≤ x := by linarith
   have hge := Chebyshev.psi_sub_theta_ge_psi_add_psi_add_psi hx0
-  have e : Real.sqrt x = x ^ ((2 : ℝ)⁻¹) := by
+  have e : √x = x ^ ((2 : ℝ)⁻¹) := by
     rw [Real.sqrt_eq_rpow, show (1 / 2 : ℝ) = (2 : ℝ)⁻¹ from by norm_num]
   rw [e]
   have h3 := Chebyshev.psi_nonneg (x ^ ((3 : ℝ)⁻¹))
@@ -962,7 +962,7 @@ private lemma ctb_theta_le (x : ℝ) (hx : 1 ≤ x) :
 -/
 @[path]
 private lemma ctb_psi_lower_theta (x : ℝ) (hx : 1 ≤ x) :
-  Chebyshev.psi x - 2 * Chebyshev.psi (Real.sqrt x) ≤ Chebyshev.theta x := by
+  Chebyshev.psi x - 2 * Chebyshev.psi (√x) ≤ Chebyshev.theta x := by
   have hx0 : (0 : ℝ) ≤ x := by linarith
   have h1x : (1 : ℝ) ≤ x := hx
   have hmono : ∀ j ∈ Finset.Icc 1 ⌊Real.log x / Real.log 2⌋₊,
@@ -980,10 +980,10 @@ private lemma ctb_psi_lower_theta (x : ℝ) (hx : 1 ≤ x) :
     apply Chebyshev.theta_mono
     apply Real.rpow_le_rpow_of_exponent_le h1x
     exact one_div_le_one_div_of_le h2j hle
-  have hMle : ⌊Real.log (Real.sqrt x) / Real.log 2⌋₊ ≤
+  have hMle : ⌊Real.log (√x) / Real.log 2⌋₊ ≤
       ⌊Real.log x / Real.log 2⌋₊ := by
     apply Nat.floor_le_floor
-    have hlogsqrt : Real.log (Real.sqrt x) ≤ Real.log x := by
+    have hlogsqrt : Real.log (√x) ≤ Real.log x := by
       rw [Real.log_sqrt hx0]
       have hlogx : (0 : ℝ) ≤ Real.log x := Real.log_nonneg (by linarith)
       linarith
@@ -1000,7 +1000,7 @@ private lemma ctb_psi_lower_theta (x : ℝ) (hx : 1 ≤ x) :
           Chebyshev.theta (x ^ ((1 : ℝ) / ((((2 * j : ℕ))) : ℝ))) :=
     ctb_pair_sum_le (fun n => Chebyshev.theta (x ^ ((1 : ℝ) / ((n : ℕ) : ℝ))))
       _ (fun j hj => hmono j hj)
-  have hpsi2 : Chebyshev.psi (Real.sqrt x) =
+  have hpsi2 : Chebyshev.psi (√x) =
       ∑ j ∈ Finset.Icc 1 ⌊Real.log x / Real.log 2⌋₊,
         Chebyshev.theta (x ^ ((1 : ℝ) / ((((2 * j : ℕ))) : ℝ))) := by
     have hbase := Chebyshev.psi_eq_sum_theta'
@@ -1040,18 +1040,18 @@ lemma chebyshev_theta_explicit_bounds
     Real.log (((2 : ℝ) ^ ((1 / 2 : ℝ)) * (3 : ℝ) ^ ((1 / 3 : ℝ)) *
       (5 : ℝ) ^ ((1 / 5 : ℝ))) / (30 : ℝ) ^ ((1 / 30 : ℝ)));
   Chebyshev.theta x <
-    (6 / 5 : ℝ) * A * x - A * Real.sqrt x +
+    (6 / 5 : ℝ) * A * x - A * √x +
     (5 / (4 * Real.log 6)) * (Real.log x) ^ 2 +
     (5 / 2 : ℝ) * Real.log x + 2 ∧
   Chebyshev.theta x >
-    A * x - (12 / 5 : ℝ) * A * Real.sqrt x -
+    A * x - (12 / 5 : ℝ) * A * √x -
     (5 / (8 * Real.log 6)) * (Real.log x) ^ 2 -
     (15 / 4 : ℝ) * Real.log x - 3 := by
   intro A
   have hA : A = ctbA0 := ctbA0_eq_wanted
   rw [hA]
   have hx0 : (0 : ℝ) < x := by linarith
-  have hs1 : (1 : ℝ) < Real.sqrt x := by
+  have hs1 : (1 : ℝ) < √x := by
     have h := Real.sqrt_lt_sqrt (by norm_num : (0 : ℝ) ≤ 1) hx
     rw [Real.sqrt_one] at h
     exact h
@@ -1060,9 +1060,9 @@ lemma chebyshev_theta_explicit_bounds
   have h12b := ctb_psi_lower_theta x (le_of_lt hx)
   have h10x := ctb_psi_lower x hx
   have h11x := ctb_psi_upper x (by linarith)
-  have h10s := ctb_psi_lower (Real.sqrt x) hs1
-  have h11s := ctb_psi_upper (Real.sqrt x) (le_of_lt hs1)
-  have hsq_log : Real.log (Real.sqrt x) = Real.log x / 2 :=
+  have h10s := ctb_psi_lower (√x) hs1
+  have h11s := ctb_psi_upper (√x) (le_of_lt hs1)
+  have hsq_log : Real.log (√x) = Real.log x / 2 :=
     Real.log_sqrt (le_of_lt hx0)
   rw [hsq_log] at h10s h11s
   refine ⟨?_, ?_⟩

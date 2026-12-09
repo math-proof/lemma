@@ -531,14 +531,14 @@ lemma per_support_concentration_bound
   (hS : S.card = 2 * k)
   (ht : 0 < t) :
 -- imply
-  μ {ω | ∃ (w : Fin d → ℝ), (∀ j, j ∉ S → w j = 0) ∧ dotProduct (X.mulVec w) (X.mulVec w) ≤ 1 ∧ dotProduct (ε ω) (X.mulVec w) > Real.sqrt t} ≤ ENNReal.ofReal ((6 : ℝ) ^ (2 * k) * Real.exp (-t / (8 * σ ^ 2))) := by
+  μ {ω | ∃ (w : Fin d → ℝ), (∀ j, j ∉ S → w j = 0) ∧ dotProduct (X.mulVec w) (X.mulVec w) ≤ 1 ∧ dotProduct (ε ω) (X.mulVec w) > √t} ≤ ENNReal.ofReal ((6 : ℝ) ^ (2 * k) * Real.exp (-t / (8 * σ ^ 2))) := by
 -- proof
   set V : Set (Fin n → ℝ) := {v | ∃ (w : Fin d → ℝ),
     (∀ j, j ∉ S → w j = 0) ∧ X.mulVec w = v ∧ dotProduct v v ≤ 1}
   have h_event : {ω | ∃ (w : Fin d → ℝ), (∀ j, j ∉ S → w j = 0) ∧
     dotProduct (X.mulVec w) (X.mulVec w) ≤ 1 ∧
-    dotProduct (ε ω) (X.mulVec w) > Real.sqrt t} ⊆
-    {ω | ∃ v ∈ V, dotProduct (ε ω) v > Real.sqrt t} := by
+    dotProduct (ε ω) (X.mulVec w) > √t} ⊆
+    {ω | ∃ v ∈ V, dotProduct (ε ω) v > √t} := by
     intro ω ⟨w, hw_supp, hw_norm, hw_big⟩
     exact ⟨X.mulVec w, ⟨w, hw_supp, rfl, hw_norm⟩, hw_big⟩
   have hV_unit : ∀ v ∈ V, dotProduct v v ≤ 1 := by
@@ -565,10 +565,10 @@ lemma per_support_concentration_bound
       apply Submodule.smul_mem
       apply Submodule.subset_span
       exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨j, hj, rfl⟩)
-  have hsqrt_pos : 0 < Real.sqrt t := Real.sqrt_pos.mpr ht
+  have hsqrt_pos : 0 < √t := Real.sqrt_pos.mpr ht
   have h_tail := subG_subspace_sup_tail_bound ε (2 * k) σ hσ hsubG V hV_unit hV_dim
-    (Real.sqrt t) hsqrt_pos
-  have hexp_eq : (Real.sqrt t) ^ 2 / (8 * σ ^ 2) = t / (8 * σ ^ 2) := by
+    (√t) hsqrt_pos
+  have hexp_eq : (√t) ^ 2 / (8 * σ ^ 2) = t / (8 * σ ^ 2) := by
     rw [Real.sq_sqrt ht.le]
   rw [hexp_eq] at h_tail
   have hneg_eq : -(t / (8 * σ ^ 2)) = -t / (8 * σ ^ 2) := by ring
@@ -617,7 +617,7 @@ lemma sparse_ls_tail_bound
     let event_S (S : Finset (Fin d)) : Set Ω :=
       {ω | ∃ (w : Fin d → ℝ), (∀ j, j ∉ S → w j = 0) ∧
         dotProduct (X.mulVec w) (X.mulVec w) ≤ 1 ∧
-        dotProduct (ε ω) (X.mulVec w) > Real.sqrt t}
+        dotProduct (ε ω) (X.mulVec w) > √t}
     have h_contain : {ω | dotProduct (X.mulVec (θhat ω - θstar)) (X.mulVec (θhat ω - θstar)) > 4 * t} ⊆
       ⋃ S ∈ Finset.powersetCard (2 * k) (univ : Finset (Fin d)), event_S S := by
       intro ω hω
@@ -655,36 +655,36 @@ lemma sparse_ls_tail_bound
         by_contra h
         exact hj (hTS (Finset.mem_filter.mpr ⟨Finset.mem_univ j, h⟩))
       have h_Xv_pos : dotProduct (X.mulVec v) (X.mulVec v) > 0 := by linarith
-      set c := 1 / Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) with hc_def
+      set c := 1 / √(dotProduct (X.mulVec v) (X.mulVec v)) with hc_def
       set w := c • v with hw_def
       have hw_supp : ∀ j, j ∉ S → w j = 0 := by
         intro j hj; simp [hw_def, Pi.smul_apply, hv_supp_S j hj]
       have hw_norm : dotProduct (X.mulVec w) (X.mulVec w) ≤ 1 := by
         rw [hw_def, mulVec_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul, smul_eq_mul]
-        have hsqrt_pos : 0 < Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) :=
+        have hsqrt_pos : 0 < √(dotProduct (X.mulVec v) (X.mulVec v)) :=
           Real.sqrt_pos.mpr h_Xv_pos
         have : c * (c * dotProduct (X.mulVec v) (X.mulVec v)) = 1 := by
           rw [hc_def]; field_simp; exact (Real.sq_sqrt h_Xv_pos.le).symm
         linarith
-      have hw_big : dotProduct (ε ω) (X.mulVec w) > Real.sqrt t := by
+      have hw_big : dotProduct (ε ω) (X.mulVec w) > √t := by
         rw [hw_def, mulVec_smul, dotProduct_smul, smul_eq_mul]
-        have h_sqrt_pos : 0 < Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) :=
+        have h_sqrt_pos : 0 < √(dotProduct (X.mulVec v) (X.mulVec v)) :=
           Real.sqrt_pos.mpr h_Xv_pos
         have h1 : c * dotProduct (ε ω) (X.mulVec v) ≥
-          Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) / 2 := by
+          √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 := by
           have h_eps_lb : dotProduct (ε ω) (X.mulVec v) ≥
             dotProduct (X.mulVec v) (X.mulVec v) / 2 := by linarith
           have h_key : c * (dotProduct (X.mulVec v) (X.mulVec v) / 2) =
-            Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) / 2 := by
+            √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 := by
             rw [hc_def]; field_simp; exact (Real.sq_sqrt h_Xv_pos.le).symm
           calc c * dotProduct (ε ω) (X.mulVec v)
             ≥ c * (dotProduct (X.mulVec v) (X.mulVec v) / 2) := by
               apply mul_le_mul_of_nonneg_left h_eps_lb; rw [hc_def]; positivity
-            _ = Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) / 2 := h_key
-        have h2 : Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) / 2 > Real.sqrt t := by
-          suffices h : Real.sqrt (4 * t) < Real.sqrt (dotProduct (X.mulVec v) (X.mulVec v)) by
-            have : 2 * Real.sqrt t ≤ Real.sqrt (4 * t) := by
-              rw [show (4 : ℝ) * t = (2 * Real.sqrt t) * (2 * Real.sqrt t) from by
+            _ = √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 := h_key
+        have h2 : √(dotProduct (X.mulVec v) (X.mulVec v)) / 2 > √t := by
+          suffices h : √(4 * t) < √(dotProduct (X.mulVec v) (X.mulVec v)) by
+            have : 2 * √t ≤ √(4 * t) := by
+              rw [show (4 : ℝ) * t = (2 * √t) * (2 * √t) from by
                 nlinarith [Real.sq_sqrt ht.le]]
               rw [Real.sqrt_mul_self (by positivity)]
             linarith

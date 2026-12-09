@@ -61,7 +61,7 @@ private lemma arcosh_scaled_tendsto_sqrt_eq
   (hscaled : Tendsto (fun n : Nat => (n + 1 : Real) ^ 2 * (A n - 1)) atTop (nhds c))
   (hbranch : ∀ᶠ n in atTop, 1 <= A n) :
 -- imply
-  Tendsto (fun n : Nat => (n + 1 : Real) * Real.arcosh (A n)) atTop (nhds (Real.sqrt (2 * c))) := by
+  Tendsto (fun n : Nat => (n + 1 : Real) * Real.arcosh (A n)) atTop (nhds (√(2 * c))) := by
 -- proof
   apply StatMech.FrontierA.arcosh_scaled_tendsto_sqrt A hscaled hbranch
 

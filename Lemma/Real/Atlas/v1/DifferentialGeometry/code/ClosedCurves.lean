@@ -372,7 +372,7 @@ lemma unitTangent_eq_e1_iff
       (hsmooth.differentiable (by simp)).differentiableAt
     set L := (EuclideanSpace.equiv (Fin 2) ℝ).symm.toContinuousLinearEquiv.toContinuousLinearMap
     exact (L.hasFDerivAt.comp_hasDerivAt t hcdiff.hasDerivAt).deriv
-  have hr_eq_norm : r = Real.sqrt ((v 0) ^ 2 + (v 1) ^ 2) := by
+  have hr_eq_norm : r = √((v 0) ^ 2 + (v 1) ^ 2) := by
     simp only [r, hderiv_eq]
     simp [EuclideanSpace.norm_eq, Fin.sum_univ_two, sq_abs]
   constructor

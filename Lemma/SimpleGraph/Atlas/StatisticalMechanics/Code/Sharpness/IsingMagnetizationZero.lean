@@ -43,7 +43,7 @@ private lemma bc_eq_ising_of_sqrt_and_susceptibility_eq
   {d : ℕ}
 -- given
   (hd : 1 ≤ d)
-  (hsqrt : ∀ beta, tildeBetaCIsing d ≤ beta → Real.sqrt (1 - (tildeBetaCIsing d / beta) ^ 2) ≤ magnetization d beta) :
+  (hsqrt : ∀ beta, tildeBetaCIsing d ≤ beta → √(1 - (tildeBetaCIsing d / beta) ^ 2) ≤ magnetization d beta) :
 -- imply
   betaC d = tildeBetaCIsing d := by
 -- proof

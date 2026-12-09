@@ -6,7 +6,7 @@ open MeasureTheory
 @[path]
 private lemma main :
 -- imply
-  ∫ x : ℝ, Real.exp (-(x ^ 2 / 2)) = Real.sqrt (2 * Real.pi) := by
+  ∫ x : ℝ, Real.exp (-(x ^ 2 / 2)) = √(2 * Real.pi) := by
 -- proof
   have h := integral_gaussian (1 / 2)
   have hI : (∫ x : ℝ, Real.exp (-(x ^ 2 / 2))) = ∫ x : ℝ, Real.exp (-(1 / 2) * x ^ 2) := by

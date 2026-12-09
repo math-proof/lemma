@@ -10,7 +10,8 @@ private lemma main
 -- imply
   ∀ i : Fin n, A[i] = B[i] :=
 -- proof
-  (Eq.is.All_EqGetS A B).mp h
+  All_EqGetS.of.Eq h
 
 
 -- created on 2023-03-18
+-- updated on 2026-12-09

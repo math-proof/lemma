@@ -783,7 +783,7 @@ private lemma measurable_sqrt_trick_eq
   (hAm : MeasurableSet A)
   (hBm : MeasurableSet B) :
 -- imply
-  1 - Real.sqrt (1 - mu.real (A ∪ B)) <= max (mu.real A) (mu.real B) := by
+  1 - √(1 - mu.real (A ∪ B)) <= max (mu.real A) (mu.real B) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.measurable_sqrt_trick mu hFKG hA hB hAm hBm
 
@@ -808,7 +808,7 @@ private lemma four_event_sqrt_trick_eq
   (hCm : MeasurableSet C)
   (hDm : MeasurableSet D) :
 -- imply
-  1 - Real.sqrt (Real.sqrt (1 - mu.real (A ∪ (B ∪ (C ∪ D))))) ≤ max (max (mu.real A) (mu.real B)) (max (mu.real C) (mu.real D)) := by
+  1 - √(√(1 - mu.real (A ∪ (B ∪ (C ∪ D))))) ≤ max (max (mu.real A) (mu.real B)) (max (mu.real C) (mu.real D)) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.four_event_sqrt_trick mu hFKG hA hB hC hD hAm hBm hCm hDm
 

@@ -68,7 +68,7 @@ lemma exists_unitaryGroup_diagonal_nonneg
 -- proof
   have hBherm : (Aᴴ * A).IsHermitian := isHermitian_conjTranspose_mul_self A
   -- Singular values: square roots of the (nonnegative) eigenvalues of `Aᴴ * A`.
-  set σ : n → ℝ := fun j => Real.sqrt (hBherm.eigenvalues j) with hσdef
+  set σ : n → ℝ := fun j => √(hBherm.eigenvalues j) with hσdef
   have hlam_nonneg : ∀ j, 0 ≤ hBherm.eigenvalues j :=
     fun j => Matrix.eigenvalues_conjTranspose_mul_self_nonneg A j
   have hσ_nonneg : ∀ j, 0 ≤ σ j := by

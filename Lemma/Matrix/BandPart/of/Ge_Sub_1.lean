@@ -1,8 +1,7 @@
-import Lemma.Matrix.BandPartGet1.eq.Stack_ToNatIn_IccNeg
-import Syntax.LinearAlgebra.Matrix.Notation
+import Lemma.Matrix.BandPart.eq.BandPart_Min_Sub_1
 import Syntax.LinearAlgebra.Matrix.Ones
-import Mathlib.Order.Interval.Set.Defs
-open Matrix Set
+import Syntax.LinearAlgebra.Matrix.Pow
+open Matrix
 open scoped Matrix
 
 
@@ -17,33 +16,10 @@ private lemma main
 -- given
   (h : l ≥ m - 1) :
 -- imply
-  (𝟙[m, n] : Matrix (Fin m) (Fin n) α).band_part l u =
-    (𝟙[m, n] : Matrix (Fin m) (Fin n) α).band_part (m - 1) u := by
+  (𝟙[m, n] : α ^ [m, n]).band_part l u =
+    (𝟙[m, n] : α ^ [m, n]).band_part (m - 1) u :=
 -- proof
-  rw [BandPartGet1.eq.Stack_ToNatIn_IccNeg, BandPartGet1.eq.Stack_ToNatIn_IccNeg]
-  ext i j
-  have hji : (j - i : ℤ) ≥ -((m - 1 : ℕ) : ℤ) := by
-    have hi : (i : ℤ) ≤ ↑((m - 1 : ℕ)) := by
-      simp [Nat.cast_le]
-      exact Nat.le_pred_of_lt i.isLt
-    have hj : (0 : ℤ) ≤ (j : ℤ) := Int.natCast_nonneg _
-    linarith
-  have hl : ((m - 1 : ℕ) : ℤ) ≤ (l : ℤ) := Nat.cast_le.mpr h
-  have h_arith : ((i : ℤ) ≤ (j : ℤ) + (l : ℤ) ∧ (j : ℤ) ≤ (u : ℤ) + (i : ℤ)) ↔
-      ((i : ℤ) ≤ (j : ℤ) + ((m - 1 : ℕ) : ℤ) ∧ (j : ℤ) ≤ (u : ℤ) + (i : ℤ)) := by
-    constructor
-    ·
-      rintro ⟨h1, h2⟩
-      exact ⟨by linarith, h2⟩
-    ·
-      rintro ⟨h1, h2⟩
-      exact ⟨by linarith, h2⟩
-  have hmem : (j - i : ℤ) ∈ Icc (-(l : ℤ)) u ↔
-      (j - i : ℤ) ∈ Icc (-((m - 1 : ℕ) : ℤ)) u := by
-    simp only [Set.mem_Icc]
-    constructor <;> intro hq <;> exact ⟨by linarith, hq.2⟩
-  apply congrArg (fun b : Bool => (b.toNat : α))
-  simp [hmem]
+  Nat.min_eq_right h ▸ BandPart.eq.BandPart_Min_Sub_1 (𝟙[m, n] : α ^ [m, n]) l u
 
 
 -- created on 2026-11-29

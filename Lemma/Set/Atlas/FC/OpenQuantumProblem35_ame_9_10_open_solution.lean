@@ -1185,7 +1185,7 @@ lemma ameAmplitude_paste_split
   (u : {i : Fin 9 // i ∉ A} → ZMod 2)
   (v : {i : Fin 9 // i ∉ A} → ZMod 5) :
 -- imply
-  ameAmplitude (pasteOn A x ((splitFunctionsEquiv {i : Fin 9 // i ∉ A}).symm (u, v))) = ((Real.sqrt (2 ^ 11 * 5 ^ 9 : ℝ) : ℂ)⁻¹) * ∑ a : Fin 2 → ZMod 2, ZMod.stdAddChar (binaryPhase a (pasteOn A (fun i => bitPart (x i)) u)) * ZMod.stdAddChar (quinaryPhase a (pasteOn A (fun i => quintPart (x i)) v)) := by
+  ameAmplitude (pasteOn A x ((splitFunctionsEquiv {i : Fin 9 // i ∉ A}).symm (u, v))) = ((√(2 ^ 11 * 5 ^ 9 : ℝ) : ℂ)⁻¹) * ∑ a : Fin 2 → ZMod 2, ZMod.stdAddChar (binaryPhase a (pasteOn A (fun i => bitPart (x i)) u)) * ZMod.stdAddChar (quinaryPhase a (pasteOn A (fun i => quintPart (x i)) v)) := by
 -- proof
   unfold ameAmplitude
   dsimp only
@@ -1317,7 +1317,7 @@ lemma ameAmplitude_paste_sum
   let yb : A → ZMod 2 := fun i => bitPart (y i)
   let xq : A → ZMod 5 := fun i => quintPart (x i)
   let yq : A → ZMod 5 := fun i => quintPart (y i)
-  let C : ℂ := (Real.sqrt (2 ^ 11 * 5 ^ 9 : ℝ) : ℂ)⁻¹
+  let C : ℂ := (√(2 ^ 11 * 5 ^ 9 : ℝ) : ℂ)⁻¹
   have hparts : x = y ↔ xb = yb ∧ xq = yq := by
     constructor
     · rintro rfl
@@ -1374,10 +1374,10 @@ lemma ameAmplitude_paste_sum
     · rw [if_pos hb, if_pos (hx_iff.mpr hb)]
       dsimp [C]
       norm_num [map_inv₀]
-      have hs : Real.sqrt (4000000000 : ℝ) ^ 2 = 4000000000 :=
+      have hs : √(4000000000 : ℝ) ^ 2 = 4000000000 :=
         Real.sq_sqrt (by norm_num)
-      have hnR : Real.sqrt (4000000000 : ℝ) ≠ 0 := by positivity
-      have hn : (Real.sqrt (4000000000 : ℝ) : ℂ) ≠ 0 := by
+      have hnR : √(4000000000 : ℝ) ≠ 0 := by positivity
+      have hn : (√(4000000000 : ℝ) : ℂ) ≠ 0 := by
         exact_mod_cast hnR
       field_simp
       exact_mod_cast hs.symm
@@ -1431,7 +1431,7 @@ lemma ameState_normalized
   IsNormalized ameState := by
 -- proof
   rw [IsNormalized, EuclideanSpace.norm_eq]
-  change Real.sqrt (∑ w : Config 9 10, ‖ameAmplitude w‖ ^ 2) = 1
+  change √(∑ w : Config 9 10, ‖ameAmplitude w‖ ^ 2) = 1
   rw [ameState_norm_sq_sum]
   norm_num
 

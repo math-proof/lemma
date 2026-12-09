@@ -30,7 +30,7 @@ private lemma isingLambda_sq_eq :
 @[path]
 private lemma isingSqrt2_sq_eq :
 -- imply
-  (Real.sqrt 2 : ℂ) ^ 2 = 2 := by
+  (√2 : ℂ) ^ 2 = 2 := by
 -- proof
   apply StatMech.Universality.isingSqrt2_sq
 
@@ -40,7 +40,7 @@ private lemma isingSqrt2_sq_eq :
 @[path]
 private lemma isingSqrt2_ne_eq :
 -- imply
-  (Real.sqrt 2 : ℂ) ≠ 0 := by
+  (√2 : ℂ) ≠ 0 := by
 -- proof
   apply StatMech.Universality.isingSqrt2_ne
 
@@ -50,7 +50,7 @@ private lemma isingSqrt2_ne_eq :
 @[path]
 private lemma isingLambda_magic_eq :
 -- imply
-  isingLambda - isingLambda⁻¹ = Complex.I * (Real.sqrt 2 : ℂ) := by
+  isingLambda - isingLambda⁻¹ = Complex.I * (√2 : ℂ) := by
 -- proof
   apply StatMech.Universality.isingLambda_magic
 
@@ -60,7 +60,7 @@ private lemma isingLambda_magic_eq :
 @[path]
 private lemma sqrt2_mul_isingLambda_eq :
 -- imply
-  (Real.sqrt 2 : ℂ) * isingLambda = 1 + Complex.I := by
+  (√2 : ℂ) * isingLambda = 1 + Complex.I := by
 -- proof
   apply StatMech.Universality.sqrt2_mul_isingLambda
 
@@ -70,7 +70,7 @@ private lemma sqrt2_mul_isingLambda_eq :
 @[path]
 private lemma isingLambda_val_eq :
 -- imply
-  isingLambda = (1 + Complex.I) / (Real.sqrt 2 : ℂ) := by
+  isingLambda = (1 + Complex.I) / (√2 : ℂ) := by
 -- proof
   apply StatMech.Universality.isingLambda_val
 
@@ -80,7 +80,7 @@ private lemma isingLambda_val_eq :
 @[path]
 private lemma isingLambda_inv_eq :
 -- imply
-  isingLambda⁻¹ = (Real.sqrt 2 : ℂ) - isingLambda := by
+  isingLambda⁻¹ = (√2 : ℂ) - isingLambda := by
 -- proof
   apply StatMech.Universality.isingLambda_inv
 

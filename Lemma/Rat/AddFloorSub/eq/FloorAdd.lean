@@ -7,7 +7,6 @@ open Int Set
 private lemma main
   [Field α] [LinearOrder α] [IsStrictOrderedRing α]
   [FloorRing α]
--- given
   {x : α} :
 -- imply
   ⌊x - 1 / 2⌋ + 1 = ⌊x + 1 / 2⌋ := by
@@ -30,21 +29,22 @@ private lemma main
     have hfm : f - 1 / 2 < 0 := sub_neg.mpr hf_lt
     have hfm' : (-1 : α) < f - 1 / 2 := by linarith [hf.1]
     have hfl : ⌊f - 1 / 2⌋ = -1 := by
-      rw [(EqFloor.is.Le.Lt (a := f - 1 / 2) (z := -1)).mpr ⟨by linarith, by linarith [hf.2]⟩]
+      rw [EqFloor.of.Le.Lt (a := f - 1 / 2) (z := -1) (by linarith) (by linarith [hf.2])]
     have hfr : ⌊f + 1 / 2⌋ = 0 := by
-      rw [(EqFloor.is.Le.Lt (a := f + 1 / 2) (z := 0)).mpr ⟨by linarith [hf.1], by linarith [hf.2]⟩]
+      rw [EqFloor.of.Le.Lt (a := f + 1 / 2) (z := 0) (by linarith [hf.1]) (by linarith [hf.2])]
     linarith
   else
     have hf_ge : 1 / 2 ≤ f := not_lt.mp hf_lt
     have hfm : (0 : α) ≤ f - 1 / 2 := sub_nonneg.mpr hf_ge
     have hfm' : f - 1 / 2 < 1 := by linarith [hf.2]
     have hfl : ⌊f - 1 / 2⌋ = 0 := by
-      rw [(EqFloor.is.Le.Lt (a := f - 1 / 2) (z := 0)).mpr ⟨(by simpa using hfm), (by simpa using hfm')⟩]
+      rw [EqFloor.of.Le.Lt (a := f - 1 / 2) (z := 0) (by simpa using hfm) (by simpa using hfm')]
     have hfr : ⌊f + 1 / 2⌋ = 1 := by
       have hlo : (1 : α) ≤ f + 1 / 2 := by linarith [hf_ge]
       have hhi : f + 1 / 2 < (1 : α) + 1 := by linarith [hf.2]
-      rw [(EqFloor.is.Le.Lt (a := f + 1 / 2) (z := 1)).mpr ⟨(by simpa using hlo), (by simpa using hhi)⟩]
+      rw [EqFloor.of.Le.Lt (a := f + 1 / 2) (z := 1) (by simpa using hlo) (by simpa using hhi)]
     linarith
 
 
 -- created on 2018-05-31
+-- updated on 2026-12-09

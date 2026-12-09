@@ -15,7 +15,7 @@ private lemma main
 -- proof
   have h_length := GtLength_0 i
   rw [HeadD.eq.Get_0.of.GtLength_0 h_length]
-  rw [← Length.eq.Get_0.of.GtLength_0 h_length X]
+  rw [Get_0.eq.Length.of.GtLength_0 h_length X]
   simp
 
 

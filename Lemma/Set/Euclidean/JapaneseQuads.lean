@@ -77,7 +77,7 @@ private lemma norm_perp2 (d : EuclideanSpace ℝ (Fin 2)) :
     rw [EuclideanSpace.real_norm_sq_eq, EuclideanSpace.real_norm_sq_eq,
       Fin.sum_univ_two, Fin.sum_univ_two, perp2_zero, perp2_one]
     ring
-  have h1 : Real.sqrt (‖perp2 d‖ ^ 2) = Real.sqrt (‖d‖ ^ 2) := by rw [hsq]
+  have h1 : √(‖perp2 d‖ ^ 2) = √(‖d‖ ^ 2) := by rw [hsq]
   rwa [Real.sqrt_sq (norm_nonneg _), Real.sqrt_sq (norm_nonneg _)] at h1
 
 end MetaMathlibExt

@@ -97,7 +97,7 @@ private lemma ons_KWmat_eq_arrivalTurn_mul_perm_eq
 @[path]
 private lemma norm_ons_turnMatrix_centered_eq :
 -- imply
-  letI : NormedRing (Matrix (Fin 4) (Fin 4) ℂ) := Matrix.instL2OpNormedRing ‖ons_turnMatrix ons_turnRoot - 1‖ = Real.sqrt 2 := by
+  letI : NormedRing (Matrix (Fin 4) (Fin 4) ℂ) := Matrix.instL2OpNormedRing ‖ons_turnMatrix ons_turnRoot - 1‖ = √2 := by
 -- proof
   apply StatMech.Onsager.norm_ons_turnMatrix_centered
 
@@ -109,7 +109,7 @@ private lemma norm_ons_arrivalTurnMatrix_centered_eq
   {L : ℕ}
   [NeZero L] :
 -- imply
-  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrix L - 1‖ = Real.sqrt 2 := by
+  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrix L - 1‖ = √2 := by
 -- proof
   apply StatMech.Onsager.norm_ons_arrivalTurnMatrix_centered L
 
@@ -121,7 +121,7 @@ private lemma norm_ons_arrivalTurnMatrix_le_eq
   {L : ℕ}
   [NeZero L] :
 -- imply
-  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrix L‖ ≤ Real.sqrt 2 + 1 := by
+  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_arrivalTurnMatrix L‖ ≤ √2 + 1 := by
 -- proof
   apply StatMech.Onsager.norm_ons_arrivalTurnMatrix_le L
 
@@ -134,7 +134,7 @@ private lemma norm_ons_KWmat_turnRoot_sharp_eq
   [NeZero L]
   {x : ℂ} :
 -- imply
-  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_KWmat L x ons_turnRoot‖ ≤ (Real.sqrt 2 + 1) * ‖x‖ := by
+  letI : NormedRing (Matrix (ons_Dart L) (ons_Dart L) ℂ) := Matrix.instL2OpNormedRing ‖ons_KWmat L x ons_turnRoot‖ ≤ (√2 + 1) * ‖x‖ := by
 -- proof
   apply StatMech.Onsager.norm_ons_KWmat_turnRoot_sharp L x
 

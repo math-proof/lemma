@@ -98,7 +98,7 @@ private lemma lower_bound
     erw [DataExp.eq.ExpData]
     erw [Vector.GetExp.eq.ExpGet.fin]
     simp only [Tensor.map, GetElem.getElem, List.Vector.get_map]
-    exact (OfRealExp.eq.ExpOfReal _).symm
+    exact (ExpOfReal.eq.OfRealExp _)
   have e2 : (Ξ.get ⟨i, hi⟩).data.get (Fin.cast (by simp) j) = 1 := by
     have := GetData.eq.GetDataGet.of.Lt.fin (α := ℝ*) (n := m) (i := j) j.isLt (Ξ.get ⟨i, hi⟩)
     simp at this

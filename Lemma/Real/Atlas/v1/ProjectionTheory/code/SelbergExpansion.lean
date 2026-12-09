@@ -253,12 +253,12 @@ lemma weighted_jensen_univ
   (∑ g : G, w g * x g) ^ 2 ≤ (∑ g : G, w g) * (∑ g : G, w g * x g ^ 2) := by
 -- proof
   have h := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ
-    (fun g => Real.sqrt (w g)) (fun g => Real.sqrt (w g) * x g)
-  have h1 : ∀ g, Real.sqrt (w g) ^ 2 = w g :=
+    (fun g => √(w g)) (fun g => √(w g) * x g)
+  have h1 : ∀ g, √(w g) ^ 2 = w g :=
     fun g => Real.sq_sqrt (hw g)
-  have h2 : ∀ g, Real.sqrt (w g) * (Real.sqrt (w g) * x g) = w g * x g := by
+  have h2 : ∀ g, √(w g) * (√(w g) * x g) = w g * x g := by
     intro g; rw [← mul_assoc, ← sq, h1]
-  have h3 : ∀ g, (Real.sqrt (w g) * x g) ^ 2 = w g * x g ^ 2 := by
+  have h3 : ∀ g, (√(w g) * x g) ^ 2 = w g * x g ^ 2 := by
     intro g; rw [mul_pow, Real.sq_sqrt (hw g)]
   simp_rw [h1, h2, h3] at h
   simpa using h
@@ -440,7 +440,7 @@ lemma sqrt_div_le_sqrt
   (hC : 0 ≤ C)
   (h : A ≤ C * B) :
 -- imply
-  Real.sqrt A / Real.sqrt B ≤ Real.sqrt C := by
+  √A / √B ≤ √C := by
 -- proof
   rw [div_le_iff₀ (Real.sqrt_pos.mpr hB), ← Real.sqrt_mul hC]
   exact Real.sqrt_le_sqrt h
@@ -466,33 +466,33 @@ lemma sigma1_sq_le_of_bound
   sigma1 μ ^ 2 ≤ B := by
 -- proof
   have helem : ∀ r ∈ {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-    r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)},
-    r ≤ Real.sqrt B := by
+    r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)},
+    r ≤ √B := by
     intro r ⟨f, hfm, hfn, hr⟩
     rw [hr]
     exact sqrt_div_le_sqrt (l2NormSq_pos_of_ne hfn) hB (hbdd f hfm hfn)
   have helem_nn : ∀ r ∈ {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-    r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)}, 0 ≤ r := by
+    r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)}, 0 ≤ r := by
     intro r ⟨_, _, _, hr⟩; rw [hr]; exact div_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _)
-  have hsup_le : sigma1 μ ≤ Real.sqrt B := by
+  have hsup_le : sigma1 μ ≤ √B := by
     unfold sigma1
     by_cases hne : (∃ r, r ∈ {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-      r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)})
+      r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)})
     · exact csSup_le ⟨_, hne.choose_spec⟩ helem
     · push Not at hne
       have hempty : {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-        r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)} = ∅ := by
+        r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)} = ∅ := by
         ext x; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]; exact hne x
       rw [hempty, Real.sSup_empty]
       exact Real.sqrt_nonneg _
   have hsup_nn : 0 ≤ sigma1 μ := by
     unfold sigma1
     by_cases hne : (∃ r, r ∈ {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-      r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)})
-    · exact le_csSup_of_le ⟨Real.sqrt B, helem⟩ hne.choose_spec (helem_nn _ hne.choose_spec)
+      r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)})
+    · exact le_csSup_of_le ⟨√B, helem⟩ hne.choose_spec (helem_nn _ hne.choose_spec)
     · push Not at hne
       have hempty : {r : ℝ | ∃ f : G → ℂ, IsMeanZero f ∧ l2NormSq f ≠ 0 ∧
-        r = Real.sqrt (l2NormSq (convOp μ f)) / Real.sqrt (l2NormSq f)} = ∅ := by
+        r = √(l2NormSq (convOp μ f)) / √(l2NormSq f)} = ∅ := by
         ext x; simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]; exact hne x
       rw [hempty, Real.sSup_empty]
   nlinarith [Real.sq_sqrt hB]

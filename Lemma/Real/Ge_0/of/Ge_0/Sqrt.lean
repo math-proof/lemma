@@ -8,7 +8,7 @@ private lemma main
 -- given
   (_h : x ≥ 0) :
 -- imply
-  Real.sqrt x ≥ 0 :=
+  √x ≥ 0 :=
 -- proof
   Real.sqrt_nonneg x
 

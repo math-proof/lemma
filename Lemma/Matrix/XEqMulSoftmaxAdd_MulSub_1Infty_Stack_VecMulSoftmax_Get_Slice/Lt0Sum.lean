@@ -15,6 +15,8 @@ import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Ones
 import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type
+import Instance.Data.Fin.Arithmetic
+import Lemma.Matrix.Lt0Sum.is.LtToNat_Min_AddAdd
 open Fin Int Nat Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 800000
@@ -310,7 +312,7 @@ the softmax of `A + (Ξ - 1) * ∞`, with the dilated band `Ξ` keeping entry `(
 to the sliced exponential-weighted average of the value rows
 `β[i], β[i] + d, β[i] + 2d, …`
 below `ζ[i] = min(n, i + u + 1)`, where `β[i] = max(i - l, (i - l) mod d)`,
-provided the window `β[i]` stays below `ζ[i]`.
+provided every row of the dilated ones-band has a positive sum.
 
 In the HuggingFace `transformers` sense (`config.sliding_window`), `window_size` is the
 number of key positions a query attends to, including itself. The band keeps exactly the
@@ -322,20 +324,47 @@ query. For the usual causal sliding window (`u = 0`, `d = 1`) this reads
 -/
 @[path]
 private lemma main
+  [AddCommMonoidWithOne α]
+  [PartialOrder α]
+  [ZeroLEOneClass α]
+  [IsOrderedCancelAddMonoid α]
+  [NeZero (1 : α)]
   [NeZero (d : ℕ)]
   {n d_z l u : ℕ}
-  {β ζ : Fin n → ℕ}
 -- given
-  (h_β : ∀ i : Fin n, (β[i] : ℤ) = ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d)
-  (h_ζ : ∀ i : Fin n, ζ[i] = n ⊓ ((i : ℕ) + u + 1))
-  (h_ne : ∀ i : Fin n, β[i] < ζ[i])
+  (hpos : 0 < ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ.sum)
   (A : ℝ ^ [n, n])
   (V : ℝ ^ [n, d_z]) :
 -- imply
+  let β (i : Fin n) : ℕ := (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d).toNat
+  let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - 1) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
     ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
 -- proof
+  intro β ζ
+  have h_β (i : Fin n) : (β[i] : ℤ) = ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d := by
+    have hnn : 0 ≤ ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d :=
+      (Int.emod_nonneg _ (by exact_mod_cast NeZero.ne d)).trans (le_max_right _ _)
+    simp only [β, GetElem.fin]
+    exact Int.toNat_of_nonneg hnn
+  have h_ζ (i : Fin n) : ζ[i] = n ⊓ ((i : ℕ) + u + 1) := by
+    simp [ζ]
+  have h_ne (i : Fin n) : β[i] < ζ[i] := by
+    have : NeZero n := ⟨(Fin.pos i).ne'⟩
+    exact LtToNat_Min_AddAdd.of.Lt0Sum (i := i) <| by
+      have hcomp : 0 < (((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ.sum) i := hpos i
+      have hsum : (((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ.sum) i =
+          ((𝟙[n, n] : α ^ [n, n]).band_part l u d i).sum := by
+        unfold Function.sum
+        have hfin : (∑ᶠ a : Fin n, ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ a) =
+            ∑ a : Fin n, ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ a :=
+          finsum_eq_sum_of_fintype _
+        rw [hfin]
+        erw [Finset.sum_apply]
+        rw [finsum_eq_sum_of_fintype]
+        simp only [Matrix.transpose_apply]
+      rwa [hsum] at hcomp
   intro i a
   have hd : 0 < d := NeZero.pos d
   have hζn' (i : Fin n) : ζ[i] ≤ n := by
@@ -501,4 +530,4 @@ private lemma main
 
 
 -- created on 2026-12-06
--- updated on 2026-12-08
+-- updated on 2026-12-09

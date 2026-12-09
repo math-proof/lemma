@@ -26,12 +26,12 @@ private lemma main
     measure_eq_count := by
       change (ReferenceMeasure.measure (α := α)).prod ReferenceMeasure.measure = Measure.count
       rw [CountableMeasure.measure_eq_count, CountableMeasure.measure_eq_count,
-        ← Measure.Count.eq.ProdCountS]
+        Measure.ProdCountS.eq.Count]
   }
   have hμ : ReferenceMeasure.measure (α := α × β) = Measure.count := by
     change (ReferenceMeasure.measure (α := α)).prod ReferenceMeasure.measure = Measure.count
     rw [CountableMeasure.measure_eq_count, CountableMeasure.measure_eq_count,
-      ← Measure.Count.eq.ProdCountS]
+      Measure.ProdCountS.eq.Count]
   have hacc : π.map (x, y) ≪ ReferenceMeasure.measure := by
     rw [hμ]
     intro s hs0

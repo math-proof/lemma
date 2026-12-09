@@ -1,10 +1,8 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Theorem.Nat.EqSubAdd
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.EqAddSub.of.Ge
 public import Lemma.Nat.Le_Sub.of.LeAdd
-public import Lemma.Nat.GeSub.of.Ge_Add.left
 open Nat
 
 
@@ -33,4 +31,4 @@ private lemma main
 
 
 -- created on 2025-06-18
--- updated on 2026-12-08
+-- updated on 2026-12-09

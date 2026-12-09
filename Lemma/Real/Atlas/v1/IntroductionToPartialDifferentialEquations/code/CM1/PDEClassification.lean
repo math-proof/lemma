@@ -96,8 +96,8 @@ lemma classification_normal_form
 -- proof
   let P : Matrix N N ℝ := hA.eigenvectorUnitary
   let scale : N → ℝ := fun i =>
-    if 0 < hA.eigenvalues i then 1 / Real.sqrt (hA.eigenvalues i)
-    else if hA.eigenvalues i < 0 then 1 / Real.sqrt (-(hA.eigenvalues i))
+    if 0 < hA.eigenvalues i then 1 / √(hA.eigenvalues i)
+    else if hA.eigenvalues i < 0 then 1 / √(-(hA.eigenvalues i))
     else 1
   let S : Matrix N N ℝ := Matrix.diagonal scale
   refine ⟨P * S, ?_, ?_⟩
@@ -123,7 +123,7 @@ lemma classification_normal_form
     ·
       field_simp; rw [Real.sq_sqrt (le_of_lt h1)]
     ·
-      have hne : Real.sqrt (-hA.eigenvalues i) ≠ 0 :=
+      have hne : √(-hA.eigenvalues i) ≠ 0 :=
         Real.sqrt_ne_zero'.mpr (neg_pos.mpr h2)
       field_simp
       rw [Real.sq_sqrt (le_of_lt (neg_pos.mpr h2))]

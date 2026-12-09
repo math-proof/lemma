@@ -147,7 +147,7 @@ private lemma lil_scale_div_tendsto_zero :
     funext n
     rfl
   have hsqrt : Filter.Tendsto
-    (fun n : ℕ ↦ Real.sqrt (2 * (Real.log (n : ℝ) / (n : ℝ))))
+    (fun n : ℕ ↦ √(2 * (Real.log (n : ℝ) / (n : ℝ))))
     Filter.atTop (nhds 0) := by
     simpa using (hlogdiv.const_mul 2).sqrt
   apply squeeze_zero'
@@ -231,26 +231,26 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_scale_div_mul_cut_pred {δ : ℝ} {n : ℕ} (hn : 0 < n) :
-  lilScale n / (n : ℝ) * lilCut δ (n - 1) = δ * Real.sqrt 2 := by
+  lilScale n / (n : ℝ) * lilCut δ (n - 1) = δ * √2 := by
   have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
   have hL : 0 < lilLog n := zero_lt_one.trans_le (lilLog_one_le n)
   rw [lilScale, lilCut, Nat.sub_add_cancel hn]
   calc
-    Real.sqrt (2 * (n : ℝ) * lilLog n) / (n : ℝ) *
-      (δ * Real.sqrt ((n : ℝ) / lilLog n)) =
-      δ / (n : ℝ) * (Real.sqrt (2 * (n : ℝ) * lilLog n) *
-        Real.sqrt ((n : ℝ) / lilLog n)) := by ring
+    √(2 * (n : ℝ) * lilLog n) / (n : ℝ) *
+      (δ * √((n : ℝ) / lilLog n)) =
+      δ / (n : ℝ) * (√(2 * (n : ℝ) * lilLog n) *
+        √((n : ℝ) / lilLog n)) := by ring
     _ = δ / (n : ℝ) * Real.sqrt
       ((2 * (n : ℝ) * lilLog n) * ((n : ℝ) / lilLog n)) := by
       congr 1
       exact (Real.sqrt_mul (show 0 ≤ 2 * (n : ℝ) * lilLog n by positivity)
         ((n : ℝ) / lilLog n)).symm
-    _ = δ / (n : ℝ) * Real.sqrt (2 * (n : ℝ) ^ 2) := by
+    _ = δ / (n : ℝ) * √(2 * (n : ℝ) ^ 2) := by
       congr 2
       field_simp [hL.ne']
-    _ = δ / (n : ℝ) * (Real.sqrt 2 * (n : ℝ)) := by
+    _ = δ / (n : ℝ) * (√2 * (n : ℝ)) := by
       rw [Real.sqrt_mul (by positivity), Real.sqrt_sq_eq_abs, abs_of_pos hn0]
-    _ = δ * Real.sqrt 2 := by field_simp [hn0.ne']
+    _ = δ * √2 := by field_simp [hn0.ne']
 
 end MathlibExt.Probability.LawIteratedLogarithmWanted
 
@@ -307,32 +307,32 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_inv_sqrt_le_three_sub_sqrt {j : ℕ} (hj : 1 ≤ j) :
-  (Real.sqrt (j : ℝ))⁻¹ ≤ 3 * (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) := by
+  (√(j : ℝ))⁻¹ ≤ 3 * (√(j + 1 : ℕ) - √j) := by
   have hj0 : (0 : ℝ) < (j : ℝ) := by exact_mod_cast (zero_lt_one.trans_le hj)
   have hj1 : (j + 1 : ℕ) ≤ 4 * j := by omega
-  have ha0 : 0 < Real.sqrt (j : ℝ) := Real.sqrt_pos.2 hj0
-  have hab : Real.sqrt (j : ℝ) ≤ Real.sqrt (j + 1 : ℕ) := by
+  have ha0 : 0 < √(j : ℝ) := Real.sqrt_pos.2 hj0
+  have hab : √(j : ℝ) ≤ √(j + 1 : ℕ) := by
     gcongr
     omega
   have hj1r : ((j + 1 : ℕ) : ℝ) ≤ 4 * (j : ℝ) := by exact_mod_cast hj1
-  have hb : Real.sqrt (j + 1 : ℕ) ≤ 2 * Real.sqrt j := by
+  have hb : √(j + 1 : ℕ) ≤ 2 * √j := by
     nlinarith [hj1r, Real.sq_sqrt (show 0 ≤ (j : ℝ) by positivity),
       Real.sq_sqrt (show 0 ≤ ((j + 1 : ℕ) : ℝ) by positivity)]
-  have hprod : (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) *
-    (Real.sqrt (j + 1 : ℕ) + Real.sqrt j) = 1 := by
+  have hprod : (√(j + 1 : ℕ) - √j) *
+    (√(j + 1 : ℕ) + √j) = 1 := by
     calc
-      _ = Real.sqrt (j + 1 : ℕ) ^ 2 - Real.sqrt j ^ 2 := by ring
+      _ = √(j + 1 : ℕ) ^ 2 - √j ^ 2 := by ring
       _ = 1 := by
         rw [Real.sq_sqrt (by positivity), Real.sq_sqrt (by positivity)]
         norm_num
   rw [inv_le_iff_one_le_mul₀ ha0]
   calc
-    1 = (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) *
-      (Real.sqrt (j + 1 : ℕ) + Real.sqrt j) := hprod.symm
-    _ ≤ (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) * (3 * Real.sqrt j) := by
+    1 = (√(j + 1 : ℕ) - √j) *
+      (√(j + 1 : ℕ) + √j) := hprod.symm
+    _ ≤ (√(j + 1 : ℕ) - √j) * (3 * √j) := by
       gcongr
       linarith
-    _ = 3 * (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) * Real.sqrt j := by ring
+    _ = 3 * (√(j + 1 : ℕ) - √j) * √j := by ring
 
 end MathlibExt.Probability.LawIteratedLogarithmWanted
 
@@ -343,27 +343,27 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_sum_range_inv_sqrt_le (n : ℕ) :
-  ∑ j ∈ Finset.range n, (Real.sqrt (j : ℝ))⁻¹ ≤ 3 * Real.sqrt n := by
+  ∑ j ∈ Finset.range n, (√(j : ℝ))⁻¹ ≤ 3 * √n := by
   obtain rfl | hn := n
   · simp
   have hn1 : 1 ≤ hn + 1 := by omega
-  have hrange : ∑ j ∈ Finset.range (hn + 1), (Real.sqrt (j : ℝ))⁻¹ =
-    ∑ j ∈ Finset.Ico 1 (hn + 1), (Real.sqrt (j : ℝ))⁻¹ := by
+  have hrange : ∑ j ∈ Finset.range (hn + 1), (√(j : ℝ))⁻¹ =
+    ∑ j ∈ Finset.Ico 1 (hn + 1), (√(j : ℝ))⁻¹ := by
     rw [Finset.sum_Ico_eq_sub _ hn1]
     simp
   rw [hrange]
   calc
-    ∑ j ∈ Finset.Ico 1 (hn + 1), (Real.sqrt (j : ℝ))⁻¹ ≤
+    ∑ j ∈ Finset.Ico 1 (hn + 1), (√(j : ℝ))⁻¹ ≤
       ∑ j ∈ Finset.Ico 1 (hn + 1),
-        3 * (Real.sqrt (j + 1 : ℕ) - Real.sqrt j) := by
+        3 * (√(j + 1 : ℕ) - √j) := by
       gcongr with j hj
       exact lil_inv_sqrt_le_three_sub_sqrt (Finset.mem_Ico.1 hj).1
-    _ = 3 * (Real.sqrt (hn + 1 : ℕ) - Real.sqrt 1) := by
+    _ = 3 * (√(hn + 1 : ℕ) - √1) := by
       rw [← Finset.mul_sum]
       congr 1
       simpa only [Nat.cast_add, Nat.cast_one] using
-        (Finset.sum_Ico_sub (fun i : ℕ ↦ Real.sqrt (i : ℝ)) hn1)
-    _ ≤ 3 * Real.sqrt (hn + 1 : ℕ) := by
+        (Finset.sum_Ico_sub (fun i : ℕ ↦ √(i : ℝ)) hn1)
+    _ ≤ 3 * √(hn + 1 : ℕ) := by
       nlinarith [Real.sqrt_nonneg (hn + 1 : ℕ), Real.sqrt_nonneg 1]
 
 end MathlibExt.Probability.LawIteratedLogarithmWanted
@@ -375,9 +375,9 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_eventually_log_le_quarter_sqrt :
-  ∀ᶠ n : ℕ in Filter.atTop, lilLog n ≤ Real.sqrt n / 4 := by
+  ∀ᶠ n : ℕ in Filter.atTop, lilLog n ≤ √n / 4 := by
   have hsqrt : (fun n : ℕ ↦ Real.log (n : ℝ)) =o[Filter.atTop]
-    (fun n : ℕ ↦ Real.sqrt (n : ℝ)) := by
+    (fun n : ℕ ↦ √(n : ℝ)) := by
     have h := (isLittleO_log_rpow_atTop (r := (1 : ℝ) / 2) (by positivity)).comp_tendsto
       tendsto_natCast_atTop_atTop
     change (fun n : ℕ ↦ Real.log (n : ℝ)) =o[Filter.atTop]
@@ -400,7 +400,7 @@ private lemma lil_eventually_log_le_quarter_sqrt :
   calc
     Real.log (Real.log (n : ℝ)) ≤ Real.log (n : ℝ) :=
       Real.strictMonoOn_log.monotoneOn hlogpos hnpos hlog_le_n
-    _ ≤ Real.sqrt n / 4 := by
+    _ ≤ √n / 4 := by
       simpa only [Real.norm_eq_abs, abs_of_nonneg hlogpos.le,
         abs_of_nonneg (Real.sqrt_nonneg _), inv_mul_eq_div] using hbound
 
@@ -413,7 +413,7 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_inv_scale_le_inv_sqrt (j : ℕ) :
-  (lilScale j)⁻¹ ≤ (Real.sqrt (j : ℝ))⁻¹ := by
+  (lilScale j)⁻¹ ≤ (√(j : ℝ))⁻¹ := by
   obtain rfl | j := j
   · simp [lilScale]
   have hj : (0 : ℝ) < (j + 1 : ℕ) := by positivity
@@ -436,13 +436,13 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 @[path]
 private lemma lil_inv_scale_le_inv_sqrt_mul {j n : ℕ} (hj : 0 < j)
   (hnL : 0 < lilLog n) (hL : lilLog n ≤ 2 * lilLog j) :
-  (lilScale j)⁻¹ ≤ (Real.sqrt (j : ℝ))⁻¹ * (Real.sqrt (lilLog n))⁻¹ := by
+  (lilScale j)⁻¹ ≤ (√(j : ℝ))⁻¹ * (√(lilLog n))⁻¹ := by
   have hjr : (0 : ℝ) < j := by exact_mod_cast hj
   have hs : 0 < lilScale j := by
     rw [lilScale]
     exact Real.sqrt_pos.2 <| mul_pos (mul_pos (by positivity) hjr)
       (lt_of_lt_of_le zero_lt_one (lilLog_one_le _))
-  have hp : 0 < Real.sqrt ((j : ℝ) * lilLog n) :=
+  have hp : 0 < √((j : ℝ) * lilLog n) :=
     Real.sqrt_pos.2 (mul_pos hjr hnL)
   rw [← mul_inv, ← Real.sqrt_mul (Nat.cast_nonneg j)]
   apply (inv_le_inv₀ hs hp).2
@@ -460,12 +460,12 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 @[path]
 private lemma lil_eventually_log_le_two_log_after_sqrt :
   ∀ᶠ n : ℕ in Filter.atTop, ∀ j,
-    ⌈Real.sqrt (n : ℝ)⌉₊ ≤ j → lilLog n ≤ 2 * lilLog j := by
+    ⌈√(n : ℝ)⌉₊ ≤ j → lilLog n ≤ 2 * lilLog j := by
   have hloglog : Filter.Tendsto (fun n : ℕ ↦ Real.log (Real.log (n : ℝ)))
     Filter.atTop Filter.atTop :=
     Real.tendsto_log_atTop.comp
       (Real.tendsto_log_atTop.comp tendsto_natCast_atTop_atTop)
-  have hsqrt : Filter.Tendsto (fun n : ℕ ↦ Real.sqrt (n : ℝ))
+  have hsqrt : Filter.Tendsto (fun n : ℕ ↦ √(n : ℝ))
     Filter.atTop Filter.atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
   filter_upwards [lil_eventually_log_eq,
@@ -473,19 +473,19 @@ private lemma lil_eventually_log_le_two_log_after_sqrt :
     (Filter.tendsto_atTop.1 hsqrt 3)] with n hn hnL hsqrt3
   intro j hj
   have hnpos : (0 : ℝ) < n := by
-    have : (0 : ℝ) < Real.sqrt n := lt_of_lt_of_le (by positivity) hsqrt3
+    have : (0 : ℝ) < √n := lt_of_lt_of_le (by positivity) hsqrt3
     nlinarith [Real.sq_sqrt (Nat.cast_nonneg n)]
   have hlognpos : 0 < Real.log (n : ℝ) := Real.log_pos <| by
     nlinarith [Real.sq_sqrt (Nat.cast_nonneg n)]
-  have hsj : Real.sqrt (n : ℝ) ≤ (j : ℝ) :=
-    (Nat.le_ceil (Real.sqrt (n : ℝ))).trans <| by exact_mod_cast hj
+  have hsj : √(n : ℝ) ≤ (j : ℝ) :=
+    (Nat.le_ceil (√(n : ℝ))).trans <| by exact_mod_cast hj
   have hj3 : 3 ≤ j := by exact_mod_cast hsqrt3.trans hsj
-  have hlogsqrtpos : 0 < Real.log (Real.sqrt (n : ℝ)) := Real.log_pos <| by
+  have hlogsqrtpos : 0 < Real.log (√(n : ℝ)) := Real.log_pos <| by
     nlinarith
-  have hlogsqrt : Real.log (Real.log (Real.sqrt (n : ℝ))) =
+  have hlogsqrt : Real.log (Real.log (√(n : ℝ))) =
     Real.log (Real.log (n : ℝ)) - Real.log 2 := by
     rw [Real.log_sqrt hnpos.le, Real.log_div hlognpos.ne' (by norm_num)]
-  have hmono : Real.log (Real.log (Real.sqrt (n : ℝ))) ≤
+  have hmono : Real.log (Real.log (√(n : ℝ))) ≤
     Real.log (Real.log (j : ℝ)) := by
     gcongr
   have hjL : 1 ≤ Real.log (Real.log (j : ℝ)) := by
@@ -508,20 +508,20 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 private lemma lil_eventually_sum_inv_scale_le :
   ∀ᶠ n : ℕ in Filter.atTop,
     ∑ j ∈ Finset.range n, (lilScale j)⁻¹ ≤
-      6 * Real.sqrt ((n : ℝ) / lilLog n) := by
-  have hsqrt : Filter.Tendsto (fun n : ℕ ↦ Real.sqrt (n : ℝ))
+      6 * √((n : ℝ) / lilLog n) := by
+  have hsqrt : Filter.Tendsto (fun n : ℕ ↦ √(n : ℝ))
     Filter.atTop Filter.atTop :=
     Real.tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop
   filter_upwards [lil_eventually_log_le_quarter_sqrt,
     lil_eventually_log_le_two_log_after_sqrt,
     (Filter.tendsto_atTop.1 hsqrt 1)] with n hlog hlogAfter hsqrt1
-  let k : ℕ := ⌈Real.sqrt (n : ℝ)⌉₊
-  have hklt : (k : ℝ) < Real.sqrt n + 1 := Nat.ceil_lt_add_one (Real.sqrt_nonneg _)
-  have hk2 : (k : ℝ) ≤ 2 * Real.sqrt n := by linarith
+  let k : ℕ := ⌈√(n : ℝ)⌉₊
+  have hklt : (k : ℝ) < √n + 1 := Nat.ceil_lt_add_one (Real.sqrt_nonneg _)
+  have hk2 : (k : ℝ) ≤ 2 * √n := by linarith
   have hLpos : 0 < lilLog n := lt_of_lt_of_le zero_lt_one (lilLog_one_le n)
   have hmul : (k : ℝ) * lilLog n ≤ (n : ℝ) := by
     calc
-      (k : ℝ) * lilLog n ≤ (2 * Real.sqrt n) * (Real.sqrt n / 4) :=
+      (k : ℝ) * lilLog n ≤ (2 * √n) * (√n / 4) :=
         mul_le_mul hk2 hlog (by positivity) (by positivity)
       _ = (n : ℝ) / 2 := by
         nlinarith [Real.sq_sqrt (Nat.cast_nonneg n)]
@@ -535,43 +535,43 @@ private lemma lil_eventually_sum_inv_scale_le :
       _ ≤ (n : ℝ) := hmul
   have hkn : k ≤ n := by exact_mod_cast hkcast
   have hkpos : 0 < k := by
-    have : (1 : ℝ) ≤ (k : ℝ) := hsqrt1.trans (Nat.le_ceil (Real.sqrt (n : ℝ)))
+    have : (1 : ℝ) ≤ (k : ℝ) := hsqrt1.trans (Nat.le_ceil (√(n : ℝ)))
     exact_mod_cast this
   have hfirst : ∑ j ∈ Finset.range k, (lilScale j)⁻¹ ≤
-    3 * Real.sqrt ((n : ℝ) / lilLog n) := by
+    3 * √((n : ℝ) / lilLog n) := by
     calc
       ∑ j ∈ Finset.range k, (lilScale j)⁻¹ ≤
-        ∑ j ∈ Finset.range k, (Real.sqrt (j : ℝ))⁻¹ := by
+        ∑ j ∈ Finset.range k, (√(j : ℝ))⁻¹ := by
         apply Finset.sum_le_sum
         intro j _
         exact lil_inv_scale_le_inv_sqrt j
-      _ ≤ 3 * Real.sqrt k := lil_sum_range_inv_sqrt_le k
-      _ ≤ 3 * Real.sqrt ((n : ℝ) / lilLog n) := by
+      _ ≤ 3 * √k := lil_sum_range_inv_sqrt_le k
+      _ ≤ 3 * √((n : ℝ) / lilLog n) := by
         gcongr
   have hsecond : ∑ j ∈ Finset.Ico k n, (lilScale j)⁻¹ ≤
-    3 * Real.sqrt ((n : ℝ) / lilLog n) := by
+    3 * √((n : ℝ) / lilLog n) := by
     calc
       ∑ j ∈ Finset.Ico k n, (lilScale j)⁻¹ ≤
         ∑ j ∈ Finset.Ico k n,
-          (Real.sqrt (j : ℝ))⁻¹ * (Real.sqrt (lilLog n))⁻¹ := by
+          (√(j : ℝ))⁻¹ * (√(lilLog n))⁻¹ := by
         gcongr with j hj
         exact lil_inv_scale_le_inv_sqrt_mul
           (hkpos.trans_le (Finset.mem_Ico.1 hj).1) hLpos
           (hlogAfter j (Finset.mem_Ico.1 hj).1)
-      _ = (∑ j ∈ Finset.Ico k n, (Real.sqrt (j : ℝ))⁻¹) *
-        (Real.sqrt (lilLog n))⁻¹ := by rw [Finset.sum_mul]
-      _ ≤ (∑ j ∈ Finset.range n, (Real.sqrt (j : ℝ))⁻¹) *
-        (Real.sqrt (lilLog n))⁻¹ := by
+      _ = (∑ j ∈ Finset.Ico k n, (√(j : ℝ))⁻¹) *
+        (√(lilLog n))⁻¹ := by rw [Finset.sum_mul]
+      _ ≤ (∑ j ∈ Finset.range n, (√(j : ℝ))⁻¹) *
+        (√(lilLog n))⁻¹ := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         apply Finset.sum_le_sum_of_subset_of_nonneg
         · intro j hj
           exact Finset.mem_range.2 (Finset.mem_Ico.1 hj).2
         · intro j _ _
           positivity
-      _ ≤ (3 * Real.sqrt n) * (Real.sqrt (lilLog n))⁻¹ := by
+      _ ≤ (3 * √n) * (√(lilLog n))⁻¹ := by
         gcongr
         exact lil_sum_range_inv_sqrt_le n
-      _ = 3 * Real.sqrt ((n : ℝ) / lilLog n) := by
+      _ = 3 * √((n : ℝ) / lilLog n) := by
         rw [Real.sqrt_div (Nat.cast_nonneg n)]
         simp only [div_eq_mul_inv]
         ring
@@ -1741,9 +1741,9 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 @[path]
 private lemma lil_upper_cut_numeric {q : ℕ} (hq : 0 < q) :
   (lilUpperC q / lilUpperA q) *
-    (lilUpperDelta q * Real.sqrt 2) ≤ lilUpperRho q := by
+    (lilUpperDelta q * √2) ≤ lilUpperRho q := by
   have hq0 : (0 : ℝ) < q := by exact_mod_cast hq
-  have hsqrt : Real.sqrt 2 ≤ 2 := by
+  have hsqrt : √2 ≤ 2 := by
     rw [Real.sqrt_le_iff]
     constructor <;> norm_num
   rw [lilUpperC, lilUpperA, lilUpperRho, lilUpperDelta]
@@ -1783,7 +1783,7 @@ private lemma lil_upper_cut_pred_le {q : ℕ} (hq : 0 < q) (r k : ℕ) :
       rw [lilCut, lilUpperDelta]
       positivity
     _ = (lilUpperC q / lilUpperA q) *
-      (lilUpperDelta q * Real.sqrt 2) := by
+      (lilUpperDelta q * √2) := by
       rw [lil_scale_div_mul_cut_pred hend]
     _ ≤ lilUpperRho q := lil_upper_cut_numeric hq
 
@@ -2290,11 +2290,11 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 -/
 @[path]
 private lemma lil_gaussian_tail_lower {y : ℝ} (hy : 1 ≤ y) :
-  (Real.sqrt (2 * Real.pi))⁻¹ * (1 / y) *
+  (√(2 * Real.pi))⁻¹ * (1 / y) *
     Real.exp (-((y + 1 / y) ^ 2) / 2) ≤
     (gaussianReal 0 1).real (Set.Ioi y) := by
   let z := y + 1 / y
-  let c := (Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(z ^ 2) / 2)
+  let c := (√(2 * Real.pi))⁻¹ * Real.exp (-(z ^ 2) / 2)
   have hy0 : 0 < y := zero_lt_one.trans_le hy
   have hz : 0 < z := by
     dsimp only [z]
@@ -2312,7 +2312,7 @@ private lemma lil_gaussian_tail_lower {y : ℝ} (hy : 1 ≤ y) :
     norm_num
     gcongr
   have hinterval : ∫ x in Set.Ioc y z, c =
-    (1 / y) * ((Real.sqrt (2 * Real.pi))⁻¹ * Real.exp (-(z ^ 2) / 2)) := by
+    (1 / y) * ((√(2 * Real.pi))⁻¹ * Real.exp (-(z ^ 2) / 2)) := by
     rw [setIntegral_const]
     simp only [Measure.real, Real.volume_Ioc, smul_eq_mul]
     have : z - y = 1 / y := by simp [z]
@@ -2330,7 +2330,7 @@ private lemma lil_gaussian_tail_lower {y : ℝ} (hy : 1 ≤ y) :
     exact ENNReal.toReal_ofReal (integral_nonneg fun x ↦ gaussianPDFReal_nonneg 0 1 x)
   rw [hgauss]
   calc
-    (Real.sqrt (2 * Real.pi))⁻¹ * (1 / y) *
+    (√(2 * Real.pi))⁻¹ * (1 / y) *
       Real.exp (-((y + 1 / y) ^ 2) / 2) = ∫ x in Set.Ioc y z, c := by
       rw [hinterval]
       dsimp only [z, c]
@@ -2350,13 +2350,13 @@ private lemma lil_gaussian_tail_exp_lower {η y : ℝ} (hy : 1 ≤ y)
   Real.exp (-(1 + η) * y ^ 2 / 2) ≤ (gaussianReal 0 1).real (Set.Ioi y) := by
   have hy0 : 0 < y := zero_lt_one.trans_le hy
   have hpi : 2 * Real.pi ≤ 8 := by nlinarith [Real.pi_le_four]
-  have hsqrtpos : 0 < Real.sqrt (2 * Real.pi) := Real.sqrt_pos.2 <| by positivity
-  have hsqrtle : Real.sqrt (2 * Real.pi) ≤ 3 := by
+  have hsqrtpos : 0 < √(2 * Real.pi) := Real.sqrt_pos.2 <| by positivity
+  have hsqrtle : √(2 * Real.pi) ≤ 3 := by
     rw [Real.sqrt_le_iff]
     constructor
     · norm_num
     · nlinarith
-  have hK : (1 / 3 : ℝ) ≤ (Real.sqrt (2 * Real.pi))⁻¹ := by
+  have hK : (1 / 3 : ℝ) ≤ (√(2 * Real.pi))⁻¹ := by
     simpa only [one_div] using (inv_le_inv₀ (by norm_num : (0 : ℝ) < 3) hsqrtpos).2 hsqrtle
   have hinv : 1 / y ≤ 1 := (div_le_one hy0).2 hy
   have hsquare : (y + 1 / y) ^ 2 ≤ y ^ 2 + 3 := by
@@ -2399,12 +2399,12 @@ private lemma lil_gaussian_tail_exp_lower {η y : ℝ} (hy : 1 ≤ y)
   calc
     Real.exp (-(1 + η) * y ^ 2 / 2) ≤
       (1 / (3 * y)) * Real.exp (-((y + 1 / y) ^ 2) / 2) := hcore
-    _ ≤ (Real.sqrt (2 * Real.pi))⁻¹ * (1 / y) *
+    _ ≤ (√(2 * Real.pi))⁻¹ * (1 / y) *
       Real.exp (-((y + 1 / y) ^ 2) / 2) := by
       gcongr
       calc
         1 / (3 * y) = (1 / 3) * (1 / y) := by ring
-        _ ≤ (Real.sqrt (2 * Real.pi))⁻¹ * (1 / y) := by gcongr
+        _ ≤ (√(2 * Real.pi))⁻¹ * (1 / y) := by gcongr
     _ ≤ _ := lil_gaussian_tail_lower hy
 
 end MathlibExt.Probability.LawIteratedLogarithmWanted
@@ -2424,7 +2424,7 @@ private lemma lil_clt_tail_eventually
   (halarge : 6 * Real.exp (3 / 2) ≤ η * a) :
   ∀ᶠ n : ℕ in Filter.atTop,
     ENNReal.ofReal (Real.exp (-(1 + η) * a ^ 2 / 2) / 2) ≤
-      μ {ω | a < (Real.sqrt (n : ℝ))⁻¹ *
+      μ {ω | a < (√(n : ℝ))⁻¹ *
         ∑ j ∈ Finset.range n, X j ω} := by
   have hsq : ∫ ω, X 0 ω ^ 2 ∂μ = 1 :=
     lil_integral_sq_eq_one X (hMeas 0) hMean hVar
@@ -2443,7 +2443,7 @@ private lemma lil_clt_tail_eventually
     nlinarith [Real.exp_pos (-(1 + η) * a ^ 2 / 2)]
   have hlim : ENNReal.ofReal (Real.exp (-(1 + η) * a ^ 2 / 2) / 2) <
     Filter.liminf (fun n : ℕ ↦
-      (μ.map (fun ω ↦ (Real.sqrt (n : ℝ))⁻¹ *
+      (μ.map (fun ω ↦ (√(n : ℝ))⁻¹ *
         ∑ j ∈ Finset.range n, X j ω)) (Set.Ioi a)) Filter.atTop := by
     refine hp.trans_le (htail.trans ?_)
     simpa using hport
@@ -2674,7 +2674,7 @@ private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
     rw [lil_lower_log_base]
     nlinarith [lil_log_two_half_le]
   have hsqrt : 10000 * (q : ℝ) ≤
-    Real.sqrt (2 * Real.log (lilLowerBase q : ℝ)) := by
+    √(2 * Real.log (lilLowerBase q : ℝ)) := by
     rw [Real.le_sqrt (by positivity) (by positivity)]
     rwa [← hpow]
   have honeMinus : (99 / 100 : ℝ) ≤ 1 - lilLowerEps q := by
@@ -2684,7 +2684,7 @@ private lemma lil_lower_a_one_le_and_large {q : ℕ} (hq : 0 < q) :
     calc
       9900 * (q : ℝ) = (99 / 100 : ℝ) * (10000 * (q : ℝ)) := by ring
       _ ≤ (1 - lilLowerEps q) *
-        Real.sqrt (2 * Real.log (lilLowerBase q : ℝ)) := by gcongr
+        √(2 * Real.log (lilLowerBase q : ℝ)) := by gcongr
   constructor
   · exact (by nlinarith [show (1 : ℝ) ≤ q by exact_mod_cast hq])
   · have hleft : 6 * Real.exp (3 / 2) ≤ 48 := by
@@ -2769,7 +2769,7 @@ private lemma lilSmallBlock_measurable
   {Ω : Type*} [MeasurableSpace Ω] (X : ℕ → Ω → ℝ)
   (hMeas : ∀ j, Measurable (X j)) (s ell : ℕ) (a : ℝ) :
   MeasurableSet (lilSmallBlock X s ell a) := by
-  change MeasurableSet ((fun ω ↦ (Real.sqrt (ell : ℝ))⁻¹ *
+  change MeasurableSet ((fun ω ↦ (√(ell : ℝ))⁻¹ *
     ∑ j ∈ Finset.range ell, X (s + j) ω) ⁻¹' Set.Ioi a)
   apply measurableSet_Ioi.preimage
   exact (Finset.measurable_fun_sum (Finset.range ell)
@@ -2852,16 +2852,16 @@ private lemma lil_small_block_measure_eventually
     ha.1 ha.2] with ell hell
   intro s
   have hid := (lil_shifted_sum_identDistrib X hMeas hIndep hIdent s ell).comp
-    (measurable_const_mul (Real.sqrt (ell : ℝ))⁻¹)
+    (measurable_const_mul (√(ell : ℝ))⁻¹)
   have heq := hid.measure_mem_eq (measurableSet_Ioi : MeasurableSet (Set.Ioi (lilLowerA q)))
   have hshift :
-    (((fun x ↦ (Real.sqrt (ell : ℝ))⁻¹ * x) ∘
+    (((fun x ↦ (√(ell : ℝ))⁻¹ * x) ∘
       fun ω ↦ ∑ j ∈ Finset.range ell, X (s + j) ω) ⁻¹' Set.Ioi (lilLowerA q)) =
       lilSmallBlock X s ell (lilLowerA q) := by
     ext ω
     rfl
   have hbase :
-    (((fun x ↦ (Real.sqrt (ell : ℝ))⁻¹ * x) ∘
+    (((fun x ↦ (√(ell : ℝ))⁻¹ * x) ∘
       fun ω ↦ ∑ j ∈ Finset.range ell, X j ω) ⁻¹' Set.Ioi (lilLowerA q)) =
       lilSmallBlock X 0 ell (lilLowerA q) := by
     ext ω
@@ -3527,14 +3527,14 @@ private lemma lil_lower_event_increment
   (hrpos : 0 < lilLowerR q k) (hellpos : 0 < lilLowerEll q k)
   {ω : Ω} (hω : ω ∈ lilLowerEvent X q k) :
   (lilLowerR q k : ℝ) * lilLowerA q *
-    Real.sqrt (lilLowerEll q k : ℝ) <
+    √(lilLowerEll q k : ℝ) <
     (∑ j ∈ Finset.range (lilLowerN q (k + 1)), X j ω) -
       ∑ j ∈ Finset.range (lilLowerN q k), X j ω := by
   let r := lilLowerR q k
   let ell := lilLowerEll q k
   have ha0 : 0 ≤ lilLowerA q := zero_le_one.trans (lil_lower_a_one_le_and_large hq).1
   have hpoint : ∀ l ∈ Finset.range r,
-    lilLowerA q * Real.sqrt (ell : ℝ) <
+    lilLowerA q * √(ell : ℝ) <
       ∑ j ∈ Finset.range (lilLowerBlockLen q k l),
         X (lilLowerN q k + l * ell + j) ω := by
     intro l hl
@@ -3542,13 +3542,13 @@ private lemma lil_lower_event_increment
       simpa only [r] using Finset.mem_range.1 hl
     have hlen := lil_lower_block_len_ge q k hlr
     have hlenpos : 0 < lilLowerBlockLen q k l := hellpos.trans_le hlen
-    have hsqrtpos : 0 < Real.sqrt (lilLowerBlockLen q k l : ℝ) :=
+    have hsqrtpos : 0 < √(lilLowerBlockLen q k l : ℝ) :=
       Real.sqrt_pos.2 (by exact_mod_cast hlenpos)
     have hblock := Set.mem_iInter.1 hω ⟨l, hlr⟩
     have hblock' : lilLowerA q <
       (∑ j ∈ Finset.range (lilLowerBlockLen q k l),
         X (lilLowerN q k + l * ell + j) ω) /
-          Real.sqrt (lilLowerBlockLen q k l : ℝ) := by
+          √(lilLowerBlockLen q k l : ℝ) := by
       simpa only [lilSmallBlock, Set.mem_ofPred_eq, div_eq_mul_inv, mul_comm,
         ell] using hblock
     have hstrict := (lt_div_iff₀ hsqrtpos).1 hblock'
@@ -3556,7 +3556,7 @@ private lemma lil_lower_event_increment
       (mul_le_mul_of_nonneg_left
         (Real.sqrt_le_sqrt (by exact_mod_cast hlen)) ha0) hstrict
   have hsum :
-    ∑ l ∈ Finset.range r, lilLowerA q * Real.sqrt (ell : ℝ) <
+    ∑ l ∈ Finset.range r, lilLowerA q * √(ell : ℝ) <
       ∑ l ∈ Finset.range r,
         ∑ j ∈ Finset.range (lilLowerBlockLen q k l),
           X (lilLowerN q k + l * ell + j) ω :=
@@ -3576,9 +3576,9 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
   ∀ᶠ k : ℕ in Filter.atTop,
     (1 - lilLowerEps q) ^ 2 *
-      Real.sqrt (2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
+      √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
       (lilLowerR q k : ℝ) * lilLowerA q *
-        Real.sqrt (lilLowerEll q k : ℝ) := by
+        √(lilLowerEll q k : ℝ) := by
   filter_upwards [lil_lower_coverage_eventually hq, lil_lower_log_eventually hq,
     (lil_lower_ell_tendsto_atTop hq).eventually_ge_atTop 1] with k hcover hlog hell
   let e := lilLowerEps q
@@ -3615,8 +3615,8 @@ private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
       _ ≤ (r * ell) * (r * Real.log B) := hprod
       _ = r ^ 2 * ell * Real.log B := by ring
   have harg0 : 0 ≤ 2 * M * L := by positivity
-  have hleft0 : 0 ≤ (1 - e) ^ 2 * Real.sqrt (2 * M * L) := by positivity
-  have hright0 : 0 ≤ r * lilLowerA q * Real.sqrt ell := by
+  have hleft0 : 0 ≤ (1 - e) ^ 2 * √(2 * M * L) := by positivity
+  have hright0 : 0 ≤ r * lilLowerA q * √ell := by
     have ha0 : 0 ≤ lilLowerA q :=
       zero_le_one.trans (lil_lower_a_one_le_and_large hq).1
     positivity
@@ -3624,7 +3624,7 @@ private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
     rw [lilLowerA]
     dsimp only [e, B]
     rw [mul_pow, Real.sq_sqrt (by positivity)]
-  have hellSq : (Real.sqrt ell) ^ 2 = ell := Real.sq_sqrt hell0
+  have hellSq : (√ell) ^ 2 = ell := Real.sq_sqrt hell0
   have hscaled : 2 * (1 - e) ^ 2 * ((1 - e) ^ 2 * M * L) ≤
     2 * (1 - e) ^ 2 * (r ^ 2 * ell * Real.log B) :=
     mul_le_mul_of_nonneg_left hmain (by positivity)
@@ -3632,13 +3632,13 @@ private lemma lil_lower_threshold_eventually {q : ℕ} (hq : 0 < q) :
   rw [← sq_le_sq₀ hleft0 hright0]
   calc
     ((1 - lilLowerEps q) ^ 2 *
-      Real.sqrt (2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1)))) ^ 2 =
+      √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1)))) ^ 2 =
       2 * (1 - e) ^ 2 * ((1 - e) ^ 2 * M * L) := by
       rw [mul_pow, Real.sq_sqrt harg0]
       ring
     _ ≤ 2 * (1 - e) ^ 2 * (r ^ 2 * ell * Real.log B) := hscaled
     _ = ((lilLowerR q k : ℝ) * lilLowerA q *
-      Real.sqrt (lilLowerEll q k : ℝ)) ^ 2 := by
+      √(lilLowerEll q k : ℝ)) ^ 2 := by
       rw [mul_pow, mul_pow, ha2, hellSq]
       dsimp only [r, ell, e, B]
       ring
@@ -3654,7 +3654,7 @@ namespace MathlibExt.Probability.LawIteratedLogarithmWanted
 private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
   (1 - 1 / (q : ℝ)) * lilScale (lilLowerN q (k + 1)) ≤
     (1 - lilLowerEps q) ^ 2 *
-      Real.sqrt (2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
+      √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
   let e := lilLowerEps q
   let θ := lilLowerTheta q
   let n := (lilLowerN q (k + 1) : ℝ)
@@ -3700,10 +3700,10 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
   have hm0 : 0 ≤ m := by positivity
   have hargN : 0 ≤ 2 * n * L := by positivity
   have hargM : 0 ≤ 2 * m * L := by positivity
-  have hsqrt : (1 - e) * Real.sqrt (2 * n * L) ≤
-    Real.sqrt (2 * m * L) := by
-    have hleft0 : 0 ≤ (1 - e) * Real.sqrt (2 * n * L) := by positivity
-    have hright0 : 0 ≤ Real.sqrt (2 * m * L) := Real.sqrt_nonneg _
+  have hsqrt : (1 - e) * √(2 * n * L) ≤
+    √(2 * m * L) := by
+    have hleft0 : 0 ≤ (1 - e) * √(2 * n * L) := by positivity
+    have hright0 : 0 ≤ √(2 * m * L) := Real.sqrt_nonneg _
     rw [← sq_le_sq₀ hleft0 hright0]
     rw [mul_pow, Real.sq_sqrt hargN, Real.sq_sqrt hargM]
     nlinarith [mul_le_mul_of_nonneg_right hmratio (show 0 ≤ 2 * L by positivity)]
@@ -3717,18 +3717,18 @@ private lemma lil_lower_threshold_ge_scale {q : ℕ} (hq : 0 < q) (k : ℕ) :
       have : 0 ≤ e ^ 2 * (3 - e) := mul_nonneg (sq_nonneg e) (by linarith)
       nlinarith
     linarith
-  have hscale : lilScale (lilLowerN q (k + 1)) = Real.sqrt (2 * n * L) := by
+  have hscale : lilScale (lilLowerN q (k + 1)) = √(2 * n * L) := by
     simp only [lilScale, n, L]
   rw [hscale]
   calc
-    (1 - 1 / (q : ℝ)) * Real.sqrt (2 * n * L) ≤
-      (1 - e) ^ 3 * Real.sqrt (2 * n * L) :=
+    (1 - 1 / (q : ℝ)) * √(2 * n * L) ≤
+      (1 - e) ^ 3 * √(2 * n * L) :=
       mul_le_mul_of_nonneg_right hcubic (Real.sqrt_nonneg _)
-    _ = (1 - e) ^ 2 * ((1 - e) * Real.sqrt (2 * n * L)) := by ring
-    _ ≤ (1 - e) ^ 2 * Real.sqrt (2 * m * L) :=
+    _ = (1 - e) ^ 2 * ((1 - e) * √(2 * n * L)) := by ring
+    _ ≤ (1 - e) ^ 2 * √(2 * m * L) :=
       mul_le_mul_of_nonneg_left hsqrt (sq_nonneg _)
     _ = (1 - lilLowerEps q) ^ 2 *
-      Real.sqrt (2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
+      √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) := by
       rfl
 
 end MathlibExt.Probability.LawIteratedLogarithmWanted
@@ -3859,9 +3859,9 @@ private lemma lil_ae_frequently_sum_ge
   have hgood : ∀ᶠ k : ℕ in Filter.atTop,
     0 < lilLowerR q k ∧ 0 < lilLowerEll q k ∧
       (1 - lilLowerEps q) ^ 2 *
-        Real.sqrt (2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
+        √(2 * (lilLowerM q k : ℝ) * lilLog (lilLowerN q (k + 1))) ≤
         (lilLowerR q k : ℝ) * lilLowerA q *
-          Real.sqrt (lilLowerEll q k : ℝ) := by
+          √(lilLowerEll q k : ℝ) := by
     filter_upwards [lil_lower_r_pos_eventually hq,
       (lil_lower_ell_tendsto_atTop hq).eventually_ge_atTop 1,
       lil_lower_threshold_eventually hq] with k hr hell hthreshold
@@ -4028,10 +4028,10 @@ lemma law_of_the_iterated_logarithm_of_memLp
   ∀ᵐ ω ∂μ,
     Filter.limsup (fun n : ℕ =>
     (∑ i ∈ Finset.range n, X i ω) /
-    Real.sqrt (2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (1 : ℝ)
+    √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (1 : ℝ)
     ∧ Filter.liminf (fun n : ℕ =>
     (∑ i ∈ Finset.range n, X i ω) /
-    Real.sqrt (2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (-1 : ℝ) := by
+    √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (-1 : ℝ) := by
 -- proof
   have hInt : Integrable (X 0) μ := hMemLp.integrable one_le_two
   let Xneg : ℕ → Ω → ℝ := fun n ↦ -X n
@@ -4105,7 +4105,7 @@ lemma law_of_the_iterated_logarithm_of_memLp
     lil_liminf_eq_neg_one u huUpperNeg huLowerNeg
   let v : ℕ → ℝ := fun n ↦
     (∑ j ∈ Finset.range n, X j ω) /
-      Real.sqrt (2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))
+      √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))
   have huv : u =ᶠ[Filter.atTop] v := by
     filter_upwards [lil_eventually_scale_eq] with n hn
     simp only [u, v, hn]
@@ -4139,10 +4139,10 @@ lemma law_of_the_iterated_logarithm
   ∀ᵐ ω ∂μ,
     Filter.limsup (fun n : ℕ =>
     (∑ i ∈ Finset.range n, X i ω) /
-    Real.sqrt (2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (1 : ℝ)
+    √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (1 : ℝ)
     ∧ Filter.liminf (fun n : ℕ =>
     (∑ i ∈ Finset.range n, X i ω) /
-    Real.sqrt (2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (-1 : ℝ) := by
+    √(2 * (n : ℝ) * Real.log (Real.log (n : ℝ)))) Filter.atTop = (-1 : ℝ) := by
 -- proof
   exact law_of_the_iterated_logarithm_of_memLp hMeas hIndep hIdent hMemLp hMean hVar
 

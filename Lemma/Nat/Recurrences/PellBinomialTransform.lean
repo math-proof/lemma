@@ -642,24 +642,24 @@ lemma pell_binomial_transform
     (if k % 2 = 0 then (0 : ℤ) else if k % 8 = 1 ∨ k % 8 = 7 then 1 else -1) *
     ((2 * n).choose (n + k) : ℤ) := by
 -- proof
-  have hs2 : (((Real.sqrt 2 : ℝ)) : ℂ) ^ 2 = 2 := by
-    have h : (Real.sqrt 2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
+  have hs2 : (((√2 : ℝ)) : ℂ) ^ 2 = 2 := by
+    have h : (√2) ^ 2 = 2 := Real.sq_sqrt (by norm_num)
     exact_mod_cast h
-  have hs0 : (((Real.sqrt 2 : ℝ)) : ℂ) ≠ 0 := by
+  have hs0 : (((√2 : ℝ)) : ℂ) ≠ 0 := by
     intro h
     rw [h] at hs2
     norm_num at hs2
   have hQ : ((∑ i ∈ Finset.range (n + 1), (n.choose i : ℤ) * P i : ℤ) : ℂ) =
-      ((2 + ((Real.sqrt 2 : ℝ) : ℂ)) ^ n - (2 - ((Real.sqrt 2 : ℝ) : ℂ)) ^ n) /
-      (2 * ((Real.sqrt 2 : ℝ) : ℂ)) := by
+      ((2 + ((√2 : ℝ) : ℂ)) ^ n - (2 - ((√2 : ℝ) : ℂ)) ^ n) /
+      (2 * ((√2 : ℝ) : ℂ)) := by
     push_cast
     exact pell_binom_closed P h0 h1 hrec _ hs2 n
   have hS : ((∑ k ∈ Finset.range (n + 1),
       (if k % 2 = 0 then (0 : ℤ)
         else if k % 8 = 1 ∨ k % 8 = 7 then 1 else -1) *
       ((2 * n).choose (n + k) : ℤ) : ℤ) : ℂ) =
-      ((2 + ((Real.sqrt 2 : ℝ) : ℂ)) ^ n - (2 - ((Real.sqrt 2 : ℝ) : ℂ)) ^ n) /
-      (2 * ((Real.sqrt 2 : ℝ) : ℂ)) := by
+      ((2 + ((√2 : ℝ) : ℂ)) ^ n - (2 - ((√2 : ℝ) : ℂ)) ^ n) /
+      (2 * ((√2 : ℝ) : ℂ)) := by
     push_cast
     exact kron_sum_closed _ _ hs2 hs0 rfl n
   have hcast : ((∑ i ∈ Finset.range (n + 1), (n.choose i : ℤ) * P i : ℤ) : ℂ) =

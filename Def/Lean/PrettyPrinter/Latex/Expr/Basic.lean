@@ -995,20 +995,46 @@ def Expr.asMapDirect? : Expr → Option (Expr × List Expr)
       | _ => none
     | _ => none
 
+/-- True when the head is `MeasureTheory.Measure.map`, the one `.map` whose mapped function is a
+random variable. Other `.map` receivers (`Matrix.map`, `List.map`, `MvPowerSeries.map`, …) take an
+ordinary function and must stay black (lean.js `measureMapBase`). -/
+def Expr.isMeasureMap : Expr → Bool
+  | Basic (.ExprWithAttr (.Lean_function name)) _ _
+  | Basic (.ExprWithAttr (.Lean_operatorname name)) _ _
+  | Basic (.ExprWithAttr (.Lean_typeclass name)) _ _
+  | Basic (.ExprWithAttr (.LeanLemma name)) _ _
+  | Basic (.ExprWithAttr (.LeanProperty name)) _ _
+  | Basic (.ExprWithAttr (.LeanMethod name _)) _ _ => name == `MeasureTheory.Measure.map
+  | _ => false
+
+/-- Mark the mapped function as a random variable, but only for a measure map (`π.map x`). -/
+def Expr.markMapFns (head : Expr) (fns : List Expr) : List Expr :=
+  if head.isMeasureMap then fns.map markAsRandomVariable else fns
+
+/-- The `*.map` head among the arguments of an anonymous application spine. -/
+def Expr.mapHead? : Expr → Option Expr
+  | Basic _ args _ =>
+    args.findSome? fun arg =>
+      if arg.getAttrNameSuffix? == some "map" then some arg else none
+  | _ => none
+
 def Expr.asMap? : Expr → Option (Expr × List Expr)
   | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe)) [F, a] _ =>
     if a.isBoundObservation then
-      F.asMapDirect?.map (fun (obj, fns) => (obj, fns.map markAsRandomVariable))
+      F.asMapDirect?.map (fun (obj, fns) => (obj, F.markMapFns fns))
     else none
   | e =>
     match e.asMapDirect? with
-    | some (obj, fns) => some (obj, fns.map markAsRandomVariable)
+    | some (obj, fns) => some (obj, e.markMapFns fns)
     | none =>
       if let some ("map", args) := e.asMapApp? then
         match args with
         | base :: rest =>
           if rest.length ≥ 2 then
-            some (base, (rest.take (rest.length - 1)).map markAsRandomVariable)
+            let fns := rest.take (rest.length - 1)
+            match e.mapHead? with
+            | some head => some (base, head.markMapFns fns)
+            | none => some (base, fns)
           else none
         | _ => none
       else none

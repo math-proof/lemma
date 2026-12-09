@@ -57,12 +57,11 @@ private lemma pizza_rho_pos (c p : ℝ × ℝ) (R φ : ℝ)
   0 < pizza_rho c p R φ := by
   unfold pizza_rho
   have h1 : (pizza_q c p φ) ^ 2 <
-    (Real.sqrt (R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + (pizza_q c p φ) ^ 2)) ^ 2 := by
+    (√(R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + (pizza_q c p φ) ^ 2)) ^ 2 := by
     rw [Real.sq_sqrt (pizza_sqrtArg_nonneg c p R φ hp)]
     linarith [pizza_C_pos c p R hp]
   have h2 : |pizza_q c p φ| <
-    Real.sqrt (R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2)
-      + (pizza_q c p φ) ^ 2) :=
+    √(R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) +(pizza_q c p φ) ^ 2) :=
     abs_lt_of_sq_lt_sq h1 (Real.sqrt_nonneg _)
   linarith [le_abs_self (pizza_q c p φ)]
 
@@ -86,7 +85,7 @@ private lemma pizza_ray_mem (c p : ℝ × ℝ) (R r φ : ℝ)
     unfold pizza_q
     nlinarith [htrig, sq_nonneg r, sq_nonneg (Real.cos φ), sq_nonneg (Real.sin φ)]
   set q := pizza_q c p φ with hq
-  set S := Real.sqrt (R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + q ^ 2) with hS
+  set S := √(R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + q ^ 2) with hS
   have hρ : pizza_rho c p R φ = -q + S := rfl
   have hfactor : r ^ 2 + 2 * r * q - (R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2))
     = (r - (-q + S)) * (r - (-q - S)) := by
@@ -138,8 +137,7 @@ namespace MetaMathlibExt
 @[path]
 private lemma pizza_rho_add_pi (c p : ℝ × ℝ) (R φ : ℝ) :
   pizza_rho c p R (φ + Real.pi) = pizza_q c p φ +
-    Real.sqrt (R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2)
-      + (pizza_q c p φ) ^ 2) := by
+    √(R ^ 2 - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) +(pizza_q c p φ) ^ 2) := by
   unfold pizza_rho
   rw [pizza_q_add_pi]
   congr 1
@@ -384,8 +382,7 @@ private lemma pizza_rho_continuous (c p : ℝ × ℝ) (R : ℝ) :
   have harg : Continuous (fun φ => R ^ 2
     - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + (pizza_q c p φ) ^ 2) :=
     (continuous_const.add continuous_const).add (hq.pow 2)
-  have hsqrt : Continuous (fun φ => Real.sqrt (R ^ 2
-    - ((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + (pizza_q c p φ) ^ 2)) :=
+  have hsqrt : Continuous (fun φ => √(R ^ 2 -((p.1 - c.1) ^ 2 + (p.2 - c.2) ^ 2) + (pizza_q c p φ) ^ 2)) :=
     Real.continuous_sqrt.comp harg
   have := hneg.add hsqrt
   unfold pizza_rho

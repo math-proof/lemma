@@ -223,7 +223,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_sourceMass_eq
   (hmass : forall S : Finset (Fin (2 * R.height)), S.card = n + 1 -> fkRectCriticalEventMass R q {eta | FKRectPrimalDualCrossingSourceWitness R S eta} <= a ^ (n + 1))
   (hsmall : Nat.choose (2 * R.height) (n + 1) * a ^ (n + 1) <= FK.cFE (fkRectCriticalP q) q ^ (2 * R.width + R.height) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_sourceMass R hq hinj n a hmass hsmall
 
@@ -243,7 +243,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_step_eq
   (hstep : forall (T : Finset (Fin (2 * R.height))) (i : Fin (2 * R.height)), i ∉ T -> fkRectCriticalEventMass R q {eta | FKRectPrimalDualCrossingSourceWitness R (insert i T) eta} <= a * fkRectCriticalEventMass R q {eta | FKRectPrimalDualCrossingSourceWitness R T eta})
   (hsmall : Nat.choose (2 * R.height) (n + 1) * a ^ (n + 1) <= FK.cFE (fkRectCriticalP q) q ^ (2 * R.width + R.height) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_step R hq hinj n ha hstep hsmall
 
@@ -263,7 +263,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_cutFreeStep_eq
   (hstep : forall (T : Finset (Fin (2 * R.height))) (i : Fin (2 * R.height)), i ∉ T -> fkRectCriticalCutFreeEventMass R q {eta | FKRectPrimalDualCrossingSourceWitnessCore R (insert i T) eta} <= a * fkRectCriticalCutFreeEventMass R q {eta | FKRectPrimalDualCrossingSourceWitnessCore R T eta})
   (hsmall : Nat.choose (2 * R.height) (n + 1) * a ^ (n + 1) <= FK.cFE (fkRectCriticalP q) q ^ (2 * R.width + R.height) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ (2 * R.width + n) / (2 * q) <= fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_cutFreeStep R hq hinj n ha hstep hsmall
 

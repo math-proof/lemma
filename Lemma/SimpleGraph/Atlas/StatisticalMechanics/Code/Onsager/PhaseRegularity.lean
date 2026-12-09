@@ -660,7 +660,7 @@ private lemma ons_criticalFirst_normalized_integral_eq :
 @[path]
 private lemma ons_cosh_betaC_eq_sqrt_two_eq :
 -- imply
-  Real.cosh (2 * ons_betaC) = Real.sqrt 2 := by
+  Real.cosh (2 * ons_betaC) = √2 := by
 -- proof
   apply StatMech.Onsager.ons_cosh_betaC_eq_sqrt_two
 
@@ -670,7 +670,7 @@ private lemma ons_cosh_betaC_eq_sqrt_two_eq :
 @[path]
 private lemma ons_criticalFirst_normalized_integral_eq_sqrt_two_eq :
 -- imply
-  (1 / (8 * Real.pi ^ 2)) * (∫ x in (-Real.pi)..Real.pi, ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv ons_betaC x y) = Real.sqrt 2 := by
+  (1 / (8 * Real.pi ^ 2)) * (∫ x in (-Real.pi)..Real.pi, ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv ons_betaC x y) = √2 := by
 -- proof
   apply StatMech.Onsager.ons_criticalFirst_normalized_integral_eq_sqrt_two
 
@@ -923,7 +923,7 @@ private lemma ons_delta_ratio_le_inv_sqrt_eq
 -- given
   (hA : 0 < A) :
 -- imply
-  (2 * |delta| + A) / (delta ^ 2 + A) ≤ 1 / Real.sqrt A + 1 := by
+  (2 * |delta| + A) / (delta ^ 2 + A) ≤ 1 / √A + 1 := by
 -- proof
   apply StatMech.Onsager.ons_delta_ratio_le_inv_sqrt hA
 
@@ -936,7 +936,7 @@ private lemma ons_delta_ratio_quarter_le_inv_sqrt_eq
 -- given
   (hA : 0 < A) :
 -- imply
-  (2 * |delta| + A) / (delta ^ 2 + A / 4) ≤ 8 * (1 / Real.sqrt A + 1) := by
+  (2 * |delta| + A) / (delta ^ 2 + A / 4) ≤ 8 * (1 / √A + 1) := by
 -- proof
   apply StatMech.Onsager.ons_delta_ratio_quarter_le_inv_sqrt hA
 
@@ -980,7 +980,7 @@ private lemma ons_inv_sqrt_criticalDenom_le_product_eq
   (hx0 : x ≠ 0)
   (hy0 : y ≠ 0) :
 -- imply
-  1 / Real.sqrt (2 - Real.cos x - Real.cos y) ≤ Real.pi * (1 / Real.sqrt |x|) * (1 / Real.sqrt |y|) := by
+  1 / √(2 - Real.cos x - Real.cos y) ≤ Real.pi * (1 / √(|x|)) * (1 / √(|y|)) := by
 -- proof
   apply StatMech.Onsager.ons_inv_sqrt_criticalDenom_le_product hx hy hx0 hy0
 
@@ -1020,7 +1020,7 @@ private lemma ons_one_div_sqrt_eq_rpow_neg_half_eq
 -- given
   (hx : 0 ≤ x) :
 -- imply
-  1 / Real.sqrt x = x ^ (-(1 / 2 : ℝ)) := by
+  1 / √x = x ^ (-(1 / 2 : ℝ)) := by
 -- proof
   apply StatMech.Onsager.ons_one_div_sqrt_eq_rpow_neg_half hx
 
@@ -1211,7 +1211,7 @@ private lemma ons_hasDerivAt_doubleIntegral_betaC_eq :
 @[path]
 private lemma ons_hasDerivAt_freeEnergyIntegral_betaC_eq :
 -- imply
-  HasDerivAt ons_freeEnergyIntegral (Real.sqrt 2) ons_betaC := by
+  HasDerivAt ons_freeEnergyIntegral (√2) ons_betaC := by
 -- proof
   apply StatMech.Onsager.ons_hasDerivAt_freeEnergyIntegral_betaC
 
@@ -1221,7 +1221,7 @@ private lemma ons_hasDerivAt_freeEnergyIntegral_betaC_eq :
 @[path]
 private lemma ons_hasDerivAt_pressure_betaC_eq :
 -- imply
-  HasDerivAt ons_pressure (Real.sqrt 2) ons_betaC := by
+  HasDerivAt ons_pressure (√2) ons_betaC := by
 -- proof
   apply StatMech.Onsager.ons_hasDerivAt_pressure_betaC
 
@@ -1713,7 +1713,7 @@ private lemma ons_pressure_analyticAt_noncritical_eq
 @[path]
 private lemma ons_phase_regularity_eq :
 -- imply
-  (∀ beta : ℝ, 0 < beta → beta ≠ ons_betaC → AnalyticAt ℝ ons_pressure beta) ∧ ContDiffAt ℝ 1 ons_pressure ons_betaC ∧ HasDerivAt ons_pressure (Real.sqrt 2) ons_betaC ∧ (∀ n : ℕ, -4 + (32 / 5 : ℝ) * (n : ℝ) ≤ ∫ x in Real.exp (-(n : ℝ))..1, ∫ y in x..(2 * x), ons_logGIntBetaDeriv2 ons_betaC x y) ∧ Filter.Tendsto (fun n : ℕ => (∫ x in (-Real.pi)..(-Real.exp (-(n : ℝ))), ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv2 ons_betaC x y) + ∫ x in Real.exp (-(n : ℝ))..Real.pi, ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv2 ons_betaC x y) Filter.atTop Filter.atTop := by
+  (∀ beta : ℝ, 0 < beta → beta ≠ ons_betaC → AnalyticAt ℝ ons_pressure beta) ∧ ContDiffAt ℝ 1 ons_pressure ons_betaC ∧ HasDerivAt ons_pressure (√2) ons_betaC ∧ (∀ n : ℕ, -4 + (32 / 5 : ℝ) * (n : ℝ) ≤ ∫ x in Real.exp (-(n : ℝ))..1, ∫ y in x..(2 * x), ons_logGIntBetaDeriv2 ons_betaC x y) ∧ Filter.Tendsto (fun n : ℕ => (∫ x in (-Real.pi)..(-Real.exp (-(n : ℝ))), ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv2 ons_betaC x y) + ∫ x in Real.exp (-(n : ℝ))..Real.pi, ∫ y in (-Real.pi)..Real.pi, ons_logGIntBetaDeriv2 ons_betaC x y) Filter.atTop Filter.atTop := by
 -- proof
   apply StatMech.Onsager.ons_phase_regularity
 

@@ -13,7 +13,7 @@ private lemma fkQgt4SixVertexWeight_sq_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  fkQgt4SixVertexWeight q ^ 2 = 2 + Real.sqrt q := by
+  fkQgt4SixVertexWeight q ^ 2 = 2 + √q := by
 -- proof
   apply StatMech.FrontierD.fkQgt4SixVertexWeight_sq hq
 
@@ -39,7 +39,7 @@ private lemma cosh_sixVertexAntiferroelectricLambda_fkQgt4_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  Real.cosh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) = Real.sqrt q / 2 := by
+  Real.cosh (sixVertexAntiferroelectricLambda (fkQgt4SixVertexWeight q)) = √q / 2 := by
 -- proof
   apply StatMech.FrontierD.cosh_sixVertexAntiferroelectricLambda_fkQgt4 hq
 

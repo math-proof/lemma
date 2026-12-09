@@ -332,7 +332,7 @@ lemma hahn_banach_riesz_product_l2
         simp only [ℓ_fun, L.map_smul, RingHom.id_apply] at hkey ⊢
         exact hkey.symm }
   have hℓ_bound : ∀ y : ↥(LinearMap.range Φ), ‖ℓ_lin y‖ ≤
-    (C * Real.sqrt A.card) * ‖(y : H)‖ := by
+    (C * √(A.card)) * ‖(y : H)‖ := by
     intro ⟨y, hy⟩
     have hv := Classical.choose_spec hy
     show ‖L (Classical.choose hy)‖ ≤ _
@@ -341,18 +341,17 @@ lemma hahn_banach_riesz_product_l2
       _ = C * ∑ i : ↥A, ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1.ofLp i‖ := by
         congr 2; ext i; congr 1
         exact congr_fun (congr_arg WithLp.ofLp hv) i
-      _ ≤ C * (Real.sqrt A.card * Real.sqrt (∑ i : ↥A,
-        ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1.ofLp i‖ ^ 2)) := by
+      _ ≤ C * (√(A.card) * √(∑ i : ↥A, ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1.ofLp i‖ ^ 2)) := by
         apply mul_le_mul_of_nonneg_left _ hC.le
         have h := Real.sum_mul_le_sqrt_mul_sqrt (Finset.univ : Finset ↥A) (fun _ => (1 : ℝ))
           (fun i => ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1.ofLp i‖)
         simp only [one_mul, one_pow, Finset.sum_const, Nat.smul_one_eq_cast,
           Finset.card_univ, Fintype.card_coe] at h
         exact h
-      _ = (C * Real.sqrt A.card) * ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1‖ := by
+      _ = (C * √(A.card)) * ‖(⟨y, hy⟩ : ↥(LinearMap.range Φ)).1‖ := by
         rw [PiLp.norm_eq_of_L2]; ring
   let ℓ_clm : ↥(LinearMap.range Φ) →L[ℂ] ℂ :=
-    LinearMap.mkContinuous ℓ_lin (C * Real.sqrt A.card) hℓ_bound
+    LinearMap.mkContinuous ℓ_lin (C * √(A.card)) hℓ_bound
   obtain ⟨L', hL'ext, _⟩ := exists_extension_norm_eq (LinearMap.range Φ) ℓ_clm
   set G := (InnerProductSpace.toDual ℂ H).symm L'
   refine ⟨fun α => if hα : α ∈ A then

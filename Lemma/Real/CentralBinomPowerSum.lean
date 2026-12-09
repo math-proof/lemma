@@ -15,7 +15,7 @@ private lemma central_binom_power_sum_stirling_eq
   (hx : |x| < 1 / 4) :
 -- imply
   ∑' n : ℕ, (Nat.centralBinom n : ℝ) * (n : ℝ) ^ m * x ^ n =
-    1 / Real.sqrt (1 - 4 * x) *
+    1 / √(1 - 4 * x) *
       ∑ k < (m + 1),
         (Nat.stirlingSecond m k : ℝ) * (Nat.centralBinom k : ℝ) *
           (Nat.factorial k : ℝ) * (x / (1 - 4 * x)) ^ k := by

@@ -47,7 +47,7 @@ private lemma fkIsingSquareRadialPatchWindowCarrier_normalized_normSq_le_eq
   (hfitJ : baseJ + R + 1 < m)
   (hmesh : 0 < mesh) :
 -- imply
-  Complex.normSq ((fkIsingSquareWiredDobrushinDomain n hn).normalizedFermionicObservable mesh (fkIsingSquareRadialPatchWindowCarrier n m baseI baseJ R hm hfitI hfitJ p)) ≤ Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex)) := by
+  Complex.normSq ((fkIsingSquareWiredDobrushinDomain n hn).normalizedFermionicObservable mesh (fkIsingSquareRadialPatchWindowCarrier n m baseI baseJ R hm hfitI hfitJ p)) ≤ Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatchWindowCarrier_normalized_normSq_le n m baseI baseJ R mesh hn hm hfitI hfitJ hmesh p
 

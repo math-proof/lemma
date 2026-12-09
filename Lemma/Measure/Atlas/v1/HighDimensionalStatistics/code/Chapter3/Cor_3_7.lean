@@ -135,13 +135,13 @@ lemma opt_bound_sqrt
   (ha : 0 < a)
   (hb : 0 < b)
   (hk_pos : 0 < k)
-  (hk_le : k ≤ Real.sqrt (a / b))
-  (hk_ge : Real.sqrt (a / b) / 2 ≤ k) :
+  (hk_le : k ≤ √(a / b))
+  (hk_ge : √(a / b) / 2 ≤ k) :
 -- imply
-  a / k + b * k ≤ 3 * Real.sqrt (a * b) := by
+  a / k + b * k ≤ 3 * √(a * b) := by
 -- proof
-  set s := Real.sqrt (a / b)
-  set t := Real.sqrt (a * b)
+  set s := √(a / b)
+  set t := √(a * b)
   have hs_pos : 0 < s := Real.sqrt_pos.mpr (div_pos ha hb)
   have ht_nn : 0 ≤ t := Real.sqrt_nonneg _
   have hsq1 : s ^ 2 = a / b := Real.sq_sqrt (le_of_lt (div_pos ha hb))
@@ -198,10 +198,10 @@ lemma six_sqrt_le_of_ge_36
   (hC : 0 < C)
   (hC36 : 36 ≤ C) :
 -- imply
-  6 * Real.sqrt C ≤ C := by
+  6 * √C ≤ C := by
 -- proof
-  have hsq : Real.sqrt C ^ 2 = C := Real.sq_sqrt hC.le
-  have hge6 : 6 ≤ Real.sqrt C := by
+  have hsq : √C ^ 2 = C := Real.sq_sqrt hC.le
+  have hge6 : 6 ≤ √C := by
     by_contra h; push Not at h
     nlinarith [Real.sqrt_nonneg C]
   nlinarith [Real.sqrt_nonneg C]
@@ -221,12 +221,12 @@ lemma sqrt_ratio_eq
   (hσ : 0 < σ)
   (hCL : 0 < C * L) :
 -- imply
-  Real.sqrt (R ^ 2 / (C * σ ^ 2 * L)) = R / (σ * Real.sqrt (C * L)) := by
+  √(R ^ 2 / (C * σ ^ 2 * L)) = R / (σ * √(C * L)) := by
 -- proof
-  have hd : 0 < σ * Real.sqrt (C * L) := mul_pos hσ (Real.sqrt_pos.mpr hCL)
-  conv_lhs => rw [show C * σ ^ 2 * L = (σ * Real.sqrt (C * L)) ^ 2 from by
+  have hd : 0 < σ * √(C * L) := mul_pos hσ (Real.sqrt_pos.mpr hCL)
+  conv_lhs => rw [show C * σ ^ 2 * L = (σ * √(C * L)) ^ 2 from by
     rw [mul_pow, Real.sq_sqrt hCL.le]; ring]
-  rw [show R ^ 2 / (σ * Real.sqrt (C * L)) ^ 2 = (R / (σ * Real.sqrt (C * L))) ^ 2 from
+  rw [show R ^ 2 / (σ * √(C * L)) ^ 2 = (R / (σ * √(C * L))) ^ 2 from
     (div_pow _ _ _).symm]
   exact Real.sqrt_sq (div_pos hR hd).le
 
@@ -246,33 +246,33 @@ lemma maurey_opt_algebra
   (hC : 0 < C)
   (hL : 0 < L)
   (hk : 0 < k)
-  (hk_le : k ≤ R / (σ * Real.sqrt (C * L)))
-  (hk_ge : R / (σ * Real.sqrt (C * L)) / 2 ≤ k)
+  (hk_le : k ≤ R / (σ * √(C * L)))
+  (hk_ge : R / (σ * √(C * L)) / 2 ≤ k)
   (hC36 : 36 ≤ C) :
 -- imply
-  2 * R ^ 2 / k + 2 * (C * σ ^ 2 * L) * k ≤ C * σ * R * Real.sqrt L := by
+  2 * R ^ 2 / k + 2 * (C * σ ^ 2 * L) * k ≤ C * σ * R * √L := by
 -- proof
   have hCL : 0 < C * L := mul_pos hC hL
   rw [← sqrt_ratio_eq R σ C L hR hσ hCL] at hk_le hk_ge
   have h_bound := opt_bound_sqrt (R ^ 2) (C * σ ^ 2 * L) k (sq_pos_of_pos hR)
     (by positivity) hk hk_le hk_ge
-  have h_sqrt : Real.sqrt (R ^ 2 * (C * σ ^ 2 * L)) = R * σ * Real.sqrt (C * L) := by
+  have h_sqrt : √(R ^ 2 * (C * σ ^ 2 * L)) = R * σ * √(C * L) := by
     rw [show R ^ 2 * (C * σ ^ 2 * L) = (R * σ) ^ 2 * (C * L) from by ring]
     rw [Real.sqrt_mul (by positivity : 0 ≤ (R * σ) ^ 2)]
     rw [Real.sqrt_sq (by positivity : 0 ≤ R * σ)]
   rw [h_sqrt] at h_bound
   have h2 : 2 * R ^ 2 / k + 2 * (C * σ ^ 2 * L) * k ≤
-    6 * (R * σ * Real.sqrt (C * L)) := by
+    6 * (R * σ * √(C * L)) := by
     have eq1 : 2 * R ^ 2 / k = 2 * (R ^ 2 / k) := by ring
     have eq2 : 2 * (C * σ ^ 2 * L) * k = 2 * (C * σ ^ 2 * L * k) := by ring
     rw [eq1, eq2]; linarith
   rw [Real.sqrt_mul hC.le] at h2
   calc 2 * R ^ 2 / k + 2 * (C * σ ^ 2 * L) * k
-    ≤ 6 * (R * σ * (Real.sqrt C * Real.sqrt L)) := h2
-    _ = (6 * Real.sqrt C) * (σ * R * Real.sqrt L) := by ring
-    _ ≤ C * (σ * R * Real.sqrt L) :=
+    ≤ 6 * (R * σ * (√C * √L)) := h2
+    _ = (6 * √C) * (σ * R * √L) := by ring
+    _ ≤ C * (σ * R * √L) :=
       mul_le_mul_of_nonneg_right (six_sqrt_le_of_ge_36 C hC hC36) (by positivity)
-    _ = C * σ * R * Real.sqrt L := by ring
+    _ = C * σ * R * √L := by ring
 
 end Rigollet.Chapter3
 
@@ -300,9 +300,9 @@ lemma maurey_three_case_bound
   (hMaurey : ∀ k : ℕ, 1 ≤ k → ∃ θ : Fin M → ℝ, support_size_37 θ ≤ 2 * k ∧ MSE_37 (Φ.mulVec θ) f ≤ MSE_37 (Φ.mulVec θ') f + (l1norm_37 θ') ^ 2 / (k : ℝ))
   (h_l0 : ∀ θ : Fin M → ℝ, MSE_37 fhat' f ≤ 2 * MSE_37 (Φ.mulVec θ) f + C_const * σ ^ 2 * ↑(support_size_37 θ) * Real.log (Real.exp 1 * ↑M) / ↑n + tail)
   (hC_large : 36 ≤ C_const)
-  (hR_lower : σ * Real.sqrt (C_const * (Real.log (Real.exp 1 * ↑M) / ↑n)) ≤ l1norm_37 θ') :
+  (hR_lower : σ * √(C_const * (Real.log (Real.exp 1 * ↑M) / ↑n)) ≤ l1norm_37 θ') :
 -- imply
-  MSE_37 fhat' f ≤ 2 * MSE_37 (Φ.mulVec θ') f + C_const * σ * l1norm_37 θ' * Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n) + tail := by
+  MSE_37 fhat' f ≤ 2 * MSE_37 (Φ.mulVec θ') f + C_const * σ * l1norm_37 θ' * √(Real.log (Real.exp 1 * ↑M) / ↑n) + tail := by
 -- proof
   set R := l1norm_37 θ' with hR_def
   set L := Real.log (Real.exp 1 * ↑M) / ↑n with hL_def
@@ -319,12 +319,12 @@ lemma maurey_three_case_bound
     · exact Nat.cast_pos.mpr _hn
   have hCL_pos : 0 < C_const * L := mul_pos hC hL_pos
   have hR_pos : 0 < R := by
-    calc (0 : ℝ) < σ * Real.sqrt (C_const * L) :=
+    calc (0 : ℝ) < σ * √(C_const * L) :=
       mul_pos hσ (Real.sqrt_pos.mpr hCL_pos)
       _ ≤ R := hR_lower
-  have hd_pos : 0 < σ * Real.sqrt (C_const * L) :=
+  have hd_pos : 0 < σ * √(C_const * L) :=
     mul_pos hσ (Real.sqrt_pos.mpr hCL_pos)
-  set kbar := R / (σ * Real.sqrt (C_const * L))
+  set kbar := R / (σ * √(C_const * L))
   have hkbar_ge1 : 1 ≤ kbar := by rw [le_div_iff₀ hd_pos]; linarith
   set k := Nat.floor kbar with hk_def
   have hk_ge1 : 1 ≤ k := by
@@ -435,7 +435,7 @@ lemma cor_3_7_probabilistic
   (hBIC : ∀ ω θ, dotProduct (f + ε ω - Φ *ᵥ (θhat ω)) (f + ε ω - Φ *ᵥ (θhat ω)) + (16 * σ ^ 2 / (1/3)) * Real.log (6 * Real.exp 1 * ↑M) * ↑(support_size_34 (θhat ω)) ≤ dotProduct (f + ε ω - Φ *ᵥ θ) (f + ε ω - Φ *ᵥ θ) + (16 * σ ^ 2 / (1/3)) * Real.log (6 * Real.exp 1 * ↑M) * ↑(support_size_34 θ))
   (hNorm : DictNormalized Φ) :
 -- imply
-  ∃ C_const : ℝ, 0 < C_const ∧ μ {ω | ∀ θ : Fin M → ℝ, MSE_37 (Φ *ᵥ (θhat ω)) f ≤ 2 * MSE_37 (Φ *ᵥ θ) f + min (C_const * σ ^ 2 * ↑(support_size_37 θ) * (Real.log (Real.exp 1 * ↑M) / ↑n)) (C_const * σ * l1norm_37 θ * Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n)) + C_const * σ ^ 2 * Real.log (1 / δ) / ↑n} ≥ ENNReal.ofReal (1 - δ) := by
+  ∃ C_const : ℝ, 0 < C_const ∧ μ {ω | ∀ θ : Fin M → ℝ, MSE_37 (Φ *ᵥ (θhat ω)) f ≤ 2 * MSE_37 (Φ *ᵥ θ) f + min (C_const * σ ^ 2 * ↑(support_size_37 θ) * (Real.log (Real.exp 1 * ↑M) / ↑n)) (C_const * σ * l1norm_37 θ * √(Real.log (Real.exp 1 * ↑M) / ↑n)) + C_const * σ ^ 2 * Real.log (1 / δ) / ↑n} ≥ ENNReal.ofReal (1 - δ) := by
 -- proof
   have hα_pos : (0 : ℝ) < 1 / 3 := by norm_num
   have hα_lt : (1 : ℝ) / 3 < 1 := by norm_num
@@ -448,7 +448,7 @@ lemma cor_3_7_probabilistic
       _ = Real.exp 1 * 1 := (mul_one _).symm
       _ ≤ Real.exp 1 * ↑M := mul_le_mul_of_nonneg_left
         (Nat.one_le_cast.mpr hM) (le_of_lt (Real.exp_pos 1))
-  set C_f := 4 * Real.sqrt (∑ i : Fin n, (f i) ^ 2) / (σ * Real.sqrt (Real.log (Real.exp 1 * ↑M))) with hC_f_def
+  set C_f := 4 * √(∑ i : Fin n, (f i) ^ 2) / (σ * √(Real.log (Real.exp 1 * ↑M))) with hC_f_def
   set C_new := max (max (9 * C₀ / 2) 36) (C_f + 1) with hC_new_def
   have hC_new_pos : 0 < C_new := by
     simp only [hC_new_def]
@@ -505,14 +505,14 @@ lemma cor_3_7_probabilistic
   set l0_term := C_new * σ ^ 2 * ↑(support_size_37 θ) *
     (Real.log (Real.exp 1 * ↑M) / ↑n)
   set l1_term := C_new * σ * l1norm_37 θ *
-    Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n)
+    √(Real.log (Real.exp 1 * ↑M) / ↑n)
   set tail := C_new * σ ^ 2 * Real.log (1 / δ) / ↑n
   obtain h_l0_le | h_l1_le := le_total l0_term l1_term
   ·
     rwa [min_eq_left h_l0_le]
   ·
     rw [min_eq_right h_l1_le]
-    by_cases hR_lower : σ * Real.sqrt (C_new * (Real.log (Real.exp 1 * ↑M) / ↑n)) ≤ l1norm_37 θ
+    by_cases hR_lower : σ * √(C_new * (Real.log (Real.exp 1 * ↑M) / ↑n)) ≤ l1norm_37 θ
     ·
       have h_l0_all : ∀ θ' : Fin M → ℝ,
         MSE_37 (Φ *ᵥ (θhat ω)) f ≤
@@ -580,10 +580,10 @@ lemma cor_3_7_probabilistic
       have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
       have hl1_nonneg : 0 ≤ l1norm_37 θ :=
         Finset.sum_nonneg (fun i _ => abs_nonneg (θ i))
-      have hL_nonneg : 0 ≤ Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n) :=
+      have hL_nonneg : 0 ≤ √(Real.log (Real.exp 1 * ↑M) / ↑n) :=
         Real.sqrt_nonneg _
       have h_dot_bound : ∑ i : Fin n, f i * (Φ *ᵥ θ) i ≤
-        Real.sqrt (∑ i : Fin n, (f i) ^ 2) * l1norm_37 θ * Real.sqrt (↑n) := by
+        √(∑ i : Fin n, (f i) ^ 2) * l1norm_37 θ * √(↑n) := by
         simp only [mulVec, dotProduct]
         simp_rw [Finset.mul_sum]
         rw [Finset.sum_comm]
@@ -594,32 +594,32 @@ lemma cor_3_7_probabilistic
             Finset.sum_le_sum (fun j _ => le_abs_self _)
           _ = ∑ j, |θ j| * |∑ i, f i * Φ i j| := by
             congr 1; ext j; exact abs_mul _ _
-          _ ≤ ∑ j, |θ j| * (Real.sqrt (∑ i, f i ^ 2) * Real.sqrt (∑ i, Φ i j ^ 2)) := by
+          _ ≤ ∑ j, |θ j| * (√(∑ i, f i ^ 2) * √(∑ i, Φ i j ^ 2)) := by
             apply Finset.sum_le_sum; intro j _
             exact mul_le_mul_of_nonneg_left
               (abs_sum_mul_le_sqrt_mul_sqrt f (fun i => Φ i j)) (abs_nonneg _)
-          _ ≤ ∑ j, |θ j| * (Real.sqrt (∑ i, f i ^ 2) * Real.sqrt ↑n) := by
+          _ ≤ ∑ j, |θ j| * (√(∑ i, f i ^ 2) * √(↑n)) := by
             apply Finset.sum_le_sum; intro j _
             apply mul_le_mul_of_nonneg_left _ (abs_nonneg _)
             exact mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt (hNorm j)) (Real.sqrt_nonneg _)
-          _ = Real.sqrt (∑ i, f i ^ 2) * l1norm_37 θ * Real.sqrt ↑n := by
+          _ = √(∑ i, f i ^ 2) * l1norm_37 θ * √(↑n) := by
             unfold l1norm_37; simp_rw [← Finset.sum_mul]; ring
-      have h_Cf_bound : 4 * Real.sqrt (∑ i : Fin n, (f i) ^ 2) ≤
-        C_new * σ * Real.sqrt (Real.log (Real.exp 1 * ↑M)) := by
-        have hsqrt_pos : 0 < Real.sqrt (Real.log (Real.exp 1 * ↑M)) :=
+      have h_Cf_bound : 4 * √(∑ i : Fin n, (f i) ^ 2) ≤
+        C_new * σ * √(Real.log (Real.exp 1 * ↑M)) := by
+        have hsqrt_pos : 0 < √(Real.log (Real.exp 1 * ↑M)) :=
           Real.sqrt_pos_of_pos hlogM_pos
-        have h1 : C_f * (σ * Real.sqrt (Real.log (Real.exp 1 * ↑M))) =
-          4 * Real.sqrt (∑ i : Fin n, (f i) ^ 2) := by
+        have h1 : C_f * (σ * √(Real.log (Real.exp 1 * ↑M))) =
+          4 * √(∑ i : Fin n, (f i) ^ 2) := by
           rw [hC_f_def]
           field_simp
         have h2 : C_f < C_new := hC_new_ge_Cf
-        have h3 : 0 < σ * Real.sqrt (Real.log (Real.exp 1 * ↑M)) :=
+        have h3 : 0 < σ * √(Real.log (Real.exp 1 * ↑M)) :=
           mul_pos hσ hsqrt_pos
-        calc 4 * Real.sqrt (∑ i : Fin n, (f i) ^ 2)
-          = C_f * (σ * Real.sqrt (Real.log (Real.exp 1 * ↑M))) := h1.symm
-          _ ≤ C_new * (σ * Real.sqrt (Real.log (Real.exp 1 * ↑M))) :=
+        calc 4 * √(∑ i : Fin n, (f i) ^ 2)
+          = C_f * (σ * √(Real.log (Real.exp 1 * ↑M))) := h1.symm
+          _ ≤ C_new * (σ * √(Real.log (Real.exp 1 * ↑M))) :=
             mul_le_mul_of_nonneg_right (le_of_lt h2) (le_of_lt h3)
-          _ = C_new * σ * Real.sqrt (Real.log (Real.exp 1 * ↑M)) := by ring
+          _ = C_new * σ * √(Real.log (Real.exp 1 * ↑M)) := by ring
       simp only [Pi.zero_apply, zero_sub, neg_sq]
       set g := (Φ *ᵥ θ) with hg_def
       suffices h : 2 * (1 / ↑n) * (∑ i, f i ^ 2 - ∑ i, (g i - f i) ^ 2) ≤ l1_term by
@@ -637,28 +637,28 @@ lemma cor_3_7_probabilistic
       have h_step1 : 2 * (1 / ↑n) * ∑ i, (2 * f i * g i - g i ^ 2) ≤
         4 * (1 / ↑n) * ∑ i, f i * g i := by nlinarith [show (0 : ℝ) ≤ 1 / ↑n from by positivity]
       have h_step2 : 4 * (1 / ↑n) * ∑ i, f i * g i ≤
-        4 * (1 / ↑n) * (Real.sqrt (∑ i, f i ^ 2) * l1norm_37 θ * Real.sqrt ↑n) := by
+        4 * (1 / ↑n) * (√(∑ i, f i ^ 2) * l1norm_37 θ * √(↑n)) := by
         apply mul_le_mul_of_nonneg_left h_dot_bound (by positivity : (0 : ℝ) ≤ 4 * (1 / ↑n))
-      have h_sqrt_n : Real.sqrt ↑n / ↑n = 1 / Real.sqrt ↑n := by
-        have hsqrt_pos : 0 < Real.sqrt ↑n := Real.sqrt_pos.mpr hn_pos
+      have h_sqrt_n : √(↑n) / ↑n = 1 / √(↑n) := by
+        have hsqrt_pos : 0 < √(↑n) := Real.sqrt_pos.mpr hn_pos
         rw [div_eq_div_iff hn_pos.ne' hsqrt_pos.ne', one_mul]
         exact Real.mul_self_sqrt hn_pos.le
-      have h_sqrt_div : Real.sqrt (Real.log (Real.exp 1 * ↑M)) / Real.sqrt ↑n =
-        Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n) := by
+      have h_sqrt_div : √(Real.log (Real.exp 1 * ↑M)) / √(↑n) =
+        √(Real.log (Real.exp 1 * ↑M) / ↑n) := by
         rw [← Real.sqrt_div hlog_nonneg]
       calc 2 * (1 / ↑n) * ∑ i, (2 * f i * g i - g i ^ 2)
-        ≤ 4 * (1 / ↑n) * (Real.sqrt (∑ i, f i ^ 2) * l1norm_37 θ * Real.sqrt ↑n) :=
+        ≤ 4 * (1 / ↑n) * (√(∑ i, f i ^ 2) * l1norm_37 θ * √(↑n)) :=
           by linarith
-        _ = 4 * Real.sqrt (∑ i : Fin n, f i ^ 2) * l1norm_37 θ * (Real.sqrt ↑n / ↑n) := by ring
-        _ = 4 * Real.sqrt (∑ i : Fin n, f i ^ 2) * l1norm_37 θ * (1 / Real.sqrt ↑n) := by
+        _ = 4 * √(∑ i : Fin n, f i ^ 2) * l1norm_37 θ * (√(↑n) / ↑n) := by ring
+        _ = 4 * √(∑ i : Fin n, f i ^ 2) * l1norm_37 θ * (1 / √(↑n)) := by
           rw [h_sqrt_n]
-        _ = (4 * Real.sqrt (∑ i : Fin n, f i ^ 2)) * (l1norm_37 θ / Real.sqrt ↑n) := by ring
-        _ ≤ (C_new * σ * Real.sqrt (Real.log (Real.exp 1 * ↑M))) * (l1norm_37 θ / Real.sqrt ↑n) := by
+        _ = (4 * √(∑ i : Fin n, f i ^ 2)) * (l1norm_37 θ / √(↑n)) := by ring
+        _ ≤ (C_new * σ * √(Real.log (Real.exp 1 * ↑M))) * (l1norm_37 θ / √(↑n)) := by
           apply mul_le_mul_of_nonneg_right h_Cf_bound
           exact div_nonneg hl1_nonneg (Real.sqrt_nonneg _)
-        _ = C_new * σ * l1norm_37 θ * (Real.sqrt (Real.log (Real.exp 1 * ↑M)) / Real.sqrt ↑n) :=
+        _ = C_new * σ * l1norm_37 θ * (√(Real.log (Real.exp 1 * ↑M)) / √(↑n)) :=
           by ring
-        _ = C_new * σ * l1norm_37 θ * Real.sqrt (Real.log (Real.exp 1 * ↑M) / ↑n) := by
+        _ = C_new * σ * l1norm_37 θ * √(Real.log (Real.exp 1 * ↑M) / ↑n) := by
           rw [h_sqrt_div]
         _ = l1_term := by rfl
 

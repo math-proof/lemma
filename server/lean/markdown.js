@@ -1,25 +1,13 @@
 /**
  * Markdown documents and the frontpage landing: `md/` listing, `*.md` files →
- * HTML (markdown + KaTeX), and `md/<lang>/home.md` → landing HTML.
+ * a Vue page with the raw file text, and `md/<lang>/home.md` → raw landing text.
  */
 import fs from 'fs/promises';
 import path from 'path';
-import { createRequire } from 'module';
-import katex from 'katex';
 import { REPO_ROOT } from './modulePath.js';
-
-const require = createRequire(import.meta.url);
-const marked = require('marked');
+import { jsonForScriptEmbed } from './jsonForScriptEmbed.js';
 
 const MD_ROOT = path.join(REPO_ROOT, 'md');
-
-function escapeHtml(s) {
-  return String(s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
 
 const HOME_LANGS = ['en', 'zh', 'fr'];
 
@@ -32,12 +20,18 @@ export const HOME_FOOTER_HTML = [
 
 /** Fills `#count` and `#lines` after the landing page is mounted. Paths are relative to `/lean/`. */
 export const HOME_COUNT_SCRIPT = `
-const count = document.querySelector('#count');
-const lines = document.querySelector('#lines');
-if (count)
-  count.textContent = await (await fetch('request/count')).text();
-if (lines)
-  lines.textContent = await (await fetch('request/lines')).text();
+for (let i = 0; i < 40; i++) {
+  const count = document.querySelector('#count');
+  const lines = document.querySelector('#lines');
+  if (count || lines) {
+    if (count)
+      count.textContent = await (await fetch('request/count')).text();
+    if (lines)
+      lines.textContent = await (await fetch('request/lines')).text();
+    break;
+  }
+  await new Promise((resolve) => setTimeout(resolve, 50));
+}
 `;
 
 /**
@@ -62,9 +56,11 @@ export function homeLangFromAccept(accept) {
 
 /**
  * Home page in the requested language, from its first heading down.
+ * The text is raw markdown. The search page parses it in the browser.
+ * `](../?` is rewritten to `](?` because this page is served at `/lean/`, not under `md/<lang>/`.
  * The beian block is separate so the search page can pin it to the bottom.
  * @param {'en' | 'zh' | 'fr'} [lang]
- * @returns {Promise<{ home: string, footer: string }>}
+ * @returns {Promise<{ home: string, footer: string, countScript: string }>}
  */
 export async function homeLandingHtml(lang = 'en') {
   const folder = HOME_LANGS.includes(lang) ? lang : 'en';
@@ -75,65 +71,13 @@ export async function homeLandingHtml(lang = 'en') {
   const prose = text.slice(start)
     .replace(/<script[\s\S]*?<\/script>/g, '')
     .replace(/\]\(\.\.\/\?/g, '](?')
-    // A dash line right after `<br>` is a setext heading underline, not a rule.
-    .replace(/([^\n])\n([-*_]{3,})(?=\n)/g, '$1\n\n$2')
     .trim();
-  return { home: marked(prose), footer: HOME_FOOTER_HTML, countScript: HOME_COUNT_SCRIPT };
+  return { home: prose, footer: HOME_FOOTER_HTML, countScript: HOME_COUNT_SCRIPT };
 }
 
 /**
- * Turn a Markdown paper into HTML. Math is taken out before `marked` so
- * underscores stay in the formula, then drawn with KaTeX.
- * Delimiters are `\(...\)` and `\[...\]`, including multiline display math.
- * @param {string} source
- * @param {string} title
- * @returns {string} article inner HTML, title heading included
- */
-export function renderMarkdownDocument(source, title) {
-  const codes = [];
-  const holdCode = (block) => {
-    const token = `CODEPLACEHOLDER${codes.length}X`;
-    codes.push(block);
-    return token;
-  };
-  let text = String(source)
-    .replace(/```[\s\S]*?```/g, holdCode)
-    .replace(/`[^`\n]*`/g, holdCode);
-  const slots = [];
-  const holdMath = (latex, display) => {
-    const token = `MATHPLACEHOLDER${slots.length}X`;
-    slots.push({ latex: latex.trim(), display });
-    return token;
-  };
-  text = text
-    .replace(/\\\[([\s\S]*?)\\\]/g, (_, latex) => holdMath(latex, true))
-    .replace(/\\\(([\s\S]*?)\\\)/g, (_, latex) => holdMath(latex, false));
-  // Papers use `#` for sections. The filename is the document title.
-  text = text.replace(/^(#{1,6}) /gm, (_, hashes) => `${hashes}# `);
-  text = text
-    .replace(/CODEPLACEHOLDER(\d+)X/g, (_, i) => codes[Number(i)])
-    .replace(/([^\n])\n([-*_]{3,})(?=\n)/g, '$1\n\n$2');
-  let html = marked(text);
-  html = html.replace(/MATHPLACEHOLDER(\d+)X/g, (_, i) => {
-    const slot = slots[Number(i)];
-    if (!slot) return '';
-    // KaTeX has no `@{…}` column glue. `{c@{\qquad}c}` is the two-branch
-    // diagram; drop the glue so the array still renders.
-    // `P_\hat\pi` is not a subscript: `\hat` needs a brace, as in `P_{\hat\pi}`.
-    const latex = slot.latex
-      .replace(/@\{[^{}]*\}/g, '')
-      .replace(/_\\hat\s*(\\[a-zA-Z]+|\{[^{}]*\})/g, '_{\\hat$1}');
-    return katex.renderToString(latex, {
-      displayMode: slot.display,
-      throwOnError: false,
-      strict: 'ignore',
-    });
-  });
-  return `<h1>${escapeHtml(title)}</h1>\n${html}`;
-}
-
-/**
- * Browser GET of a Markdown file under `/md/` returns HTML with KaTeX.
+ * Browser GET of a Markdown file under `/md/` returns a Vue page whose prop is
+ * the file text. The client parser reads `\[` / `\(` itself.
  * `en|zh|fr/home.md` stays raw: the landing page and the website shell read that source.
  */
 export async function handleArxivMarkdown(req, res, next) {
@@ -162,15 +106,15 @@ export async function handleArxivMarkdown(req, res, next) {
   }
   const title = path.basename(abs, '.md');
   const userSegment = req.params.userSegment || path.basename(REPO_ROOT);
-  const body = renderMarkdownDocument(source, title);
+  const sourceJson = jsonForScriptEmbed({ source });
   res.set('Content-Type', 'text/html; charset=utf-8');
   if (process.env.NODE_ENV !== 'production') res.set('Cache-Control', 'no-store');
-  res.render('markdown', { title, userSegment, body });
+  res.render('markdown', { title, userSegment, sourceJson });
 }
 
 /**
  * GET `/md/` and `/md/<dir>/` lists that directory. Files fall through
- * to the arXiv HTML renderer or to static serving.
+ * to the Vue markdown page or to static serving.
  */
 export async function handleMdListing(req, res, next) {
   if (req.method !== 'GET' && req.method !== 'HEAD') return next();

@@ -17,6 +17,7 @@ export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-un
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
+AST_RULES.add('prefer-sqrt-notation');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -92,8 +93,8 @@ function tokens(node, name) {
 }
 
 const isTrivia = (n) => {
-    const { LeanCaret, LeanLineComment } = Lean.classes;
-    return n instanceof LeanCaret || n instanceof LeanLineComment;
+    const { LeanCaret, LeanLineComment, LeanBlockComment } = Lean.classes;
+    return n instanceof LeanCaret || n instanceof LeanLineComment || n instanceof LeanBlockComment;
 };
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -713,30 +714,44 @@ function explicitFinMatrixType(type) {
 }
 
 /**
- * `matrix-shape-notation`: a `-- given` binder written with the explicit matrix type
- * `(A : Matrix (Fin m) (Fin n) α)` should use the `α ^ [m, n]` shape notation, the macro in
- * `Syntax/LinearAlgebra/Matrix/Pow.lean` that expands to exactly `Matrix (Fin m) (Fin n) α`.
- * Both indices must be `Fin` and the node must be the 4-argument `Matrix` application, so
- * unrelated `Matrix` types (non-`Fin` indices, another arity) stay silent; the sugar itself is a
- * `LeanPow` and never matches. When the file does not import the macro module yet, the warning
- * also asks for `import Syntax.LinearAlgebra.Matrix.Pow`. Warn-only, no fix.
+ * `matrix-shape-notation`: the explicit Mathlib type `Matrix (Fin m) (Fin n) α` should be the
+ * shape notation `α ^ [m, n]` from `Syntax/LinearAlgebra/Matrix/Pow.lean`, which expands to
+ * exactly that application. A `-- given` binder is reported on the binder; the same type in an
+ * ascription or a proof term (`(𝟙[m, n] : Matrix (Fin m) (Fin n) α)`) is reported on the
+ * application. Both indices must be `Fin` and the node must be the 4-argument `Matrix`
+ * application, so unrelated `Matrix` types stay silent; the sugar itself is a `LeanPow` and
+ * never matches. When the file does not import the macro module yet, the warning also asks for
+ * that import. Warn-only, no fix.
  */
 function matrixShapeNotation(ctx, sink, decl) {
-    const bs = givenBinders(decl);
-    if (!bs) return;
     const hasPowImport = !!ctx.scan?.imports?.some((i) => i.module === 'Syntax.LinearAlgebra.Matrix.Pow');
-    for (const b of bs) {
-        if (!b.type || !b.names.length) continue;
-        const shape = explicitFinMatrixType(b.type);
+    const importHint = hasPowImport
+        ? ''
+        : '; add `import Syntax.LinearAlgebra.Matrix.Pow` to use the `α ^ [m, n]` shape notation';
+    const covered = new Set();
+    const bs = givenBinders(decl);
+    if (bs) {
+        for (const b of bs) {
+            if (!b.type || !b.names.length) continue;
+            const shape = explicitFinMatrixType(b.type);
+            if (!shape) continue;
+            covered.add(unwrapParens(b.type));
+            const names = b.names.join(' ');
+            const written = `(${names} : ${String(b.type).trim()})`;
+            const sug = `(${names} : ${shape.elt} ^ [${shape.row}, ${shape.col}])`;
+            sink.warnAst('matrix-shape-notation', b.node,
+                `${written} spells out the matrix type: write \`${sug}\` instead${importHint}`,
+                1);
+        }
+    }
+    for (const n of walk(decl)) {
+        if (covered.has(n)) continue;
+        const shape = explicitFinMatrixType(n);
         if (!shape) continue;
-        const names = b.names.join(' ');
-        const written = `(${names} : ${String(b.type).trim()})`;
-        const sug = `(${names} : ${shape.elt} ^ [${shape.row}, ${shape.col}])`;
-        const importHint = hasPowImport
-            ? ''
-            : '; add `import Syntax.LinearAlgebra.Matrix.Pow` to use the `α ^ [m, n]` shape notation';
-        sink.warnAst('matrix-shape-notation', b.node,
-            `${written} spells out the matrix type: write \`${sug}\` instead${importHint}`,
+        const written = `Matrix (Fin ${shape.row}) (Fin ${shape.col}) ${shape.elt}`;
+        const sug = `${shape.elt} ^ [${shape.row}, ${shape.col}]`;
+        sink.warnAst('matrix-shape-notation', n,
+            `\`${written}\` should be simplified to \`${sug}\`${importHint}`,
             1);
     }
 }
@@ -1717,6 +1732,27 @@ function preferImaginaryUnit(sink, node, scope) {
 }
 
 /**
+ * `Real.sqrt x` → `√x`: the repository's `√` is `Root.sqrt` (priority 1001) and the
+ * `Root ℝ` instance is `Real.sqrt`, so at a call site the two agree. Only applications
+ * are flagged — lemma names (`Real.sqrt_sq`, `simp [Real.sqrt]`) are left alone.
+ */
+const SQRT_MODULE = 'Instance.Algebra.Polynomial.Polyroots';
+
+function preferSqrtNotation(ctx, sink, node, scope) {
+    const { LeanProperty, LeanToken, LeanParenthesis } = Lean.classes;
+    if (node.args?.length !== 2) return;
+    const [head, arg] = node.args;
+    if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || head.lhs.text !== 'Real' ||
+        !(head.rhs instanceof LeanToken) || head.rhs.text !== 'sqrt' || scope.has('Real')) return;
+    const operand = String(arg ?? '').replace(/\s+/g, ' ').trim();
+    if (!operand) return;
+    const root = arg instanceof LeanToken || arg instanceof LeanParenthesis ? `√${operand}` : `√(${operand})`;
+    const imported = ctx.scan.imports.some(({ module }) => module === SQRT_MODULE);
+    const note = imported ? '' : ` (import ${SQRT_MODULE} if needed)`;
+    sink.warnAst('prefer-sqrt-notation', node, `write \`${root}\` for the real square root${note}`, 1);
+}
+
+/**
  * The two operand types of `A ⊕ B` → `[A, B]`. The grammar nests `A ⊕ B ≃ C` as
  * `A ⊕ (B ≃ C)` (the `≃` lands in the `⊕` right operand), so that shape is normalized
  * back to `A ⊕ B` — the `toFun` of the enclosing equivalence then has scrutinee `A ⊕ B`.
@@ -1778,7 +1814,7 @@ function sumPatternBindings(value, type) {
  * declared type *head* is compared (no elaboration); `simp [Fin.ropeEven]` has no argument and is
  * therefore never flagged. Not an AGENTS.md rule (user request).
  */
-function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, heq }) {
+function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
     if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by echo.js
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
@@ -1877,6 +1913,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, heq }) {
         if (cube && node instanceof Lean.classes.LeanPow) preferCubeRoot(ctx, sink, node, scope);
         if (imaginary && node instanceof LeanProperty) preferImaginaryUnit(sink, node, scope);
         if (node instanceof LeanArgsSpaceSeparated) {
+            if (sqrt) preferSqrtNotation(ctx, sink, node, scope);
             if (heq && node.args.length === 3) {
                 const [head, lhs, rhs] = node.args;
                 if (head instanceof LeanToken && head.text === 'HEq' && !scope.has('HEq')) {
@@ -2219,7 +2256,8 @@ function proofStructure(ctx, tree) {
             let exact = null;
             if (body instanceof LeanTactic && body.tacticName === 'exact') exact = body;
             else if (body instanceof LeanStatements) {
-                const tacs = (body.args || []).filter((a) => a && !(a instanceof LeanCaret));
+                // `-- proof` (and a block comment) is a sibling of the tactic, not a second tactic.
+                const tacs = (body.args || []).filter((a) => a && !isTrivia(a));
                 if (tacs.length === 1 && tacs[0] instanceof LeanTactic && tacs[0].tacticName === 'exact') exact = tacs[0];
             }
             if (!exact) continue;
@@ -2244,6 +2282,7 @@ export function astRules(ctx, tree) {
         dot: enabled('dot-notation'),
         cube: enabled('prefer-cube-root'),
         imaginary: enabled('prefer-imaginary-unit'),
+        sqrt: enabled('prefer-sqrt-notation'),
         heq: enabled('prefer-infix-heq'),
     };
     const checkNotation = Object.values(notation).some(Boolean);

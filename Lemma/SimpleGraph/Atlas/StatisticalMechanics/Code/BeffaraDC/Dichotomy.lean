@@ -11,7 +11,7 @@ open StatMech StatMech.BeffaraDC
 private lemma selfDualPoint_value_eq
   {q : ℝ} :
 -- imply
-  selfDualPoint q = Real.sqrt q / (1 + Real.sqrt q) := by
+  selfDualPoint q = √q / (1 + √q) := by
 -- proof
   apply StatMech.BeffaraDC.selfDualPoint_value q
 
@@ -142,17 +142,17 @@ private lemma beffaraDC_dichotomy_eq
 -- given
   (hq : 1 ≤ q)
   (hp0 : 0 < p)
-  (hp_sd : p < Real.sqrt q / (1 + Real.sqrt q))
-  (hsd_p2 : Real.sqrt q / (1 + Real.sqrt q) ≤ p₂)
+  (hp_sd : p < √q / (1 + √q))
+  (hsd_p2 : √q / (1 + √q) ≤ p₂)
   (hp2 : p₂ < 1)
   (hA : ∀ n, IsIncreasing (A n))
   (ha : 0 < a)
   (hb : 0 < b)
   (hprobOne : ∀ n : ℕ, prob p₂ (A n) ≤ 1)
   (hLinearHamming : ∀ n : ℕ, a * (n : ℝ) ≤ expect p₂ (fun ω => (hammingToSet (A n) ω : ℝ)))
-  (hRSWLowerBound : ∀ n : ℕ, b ≤ prob (Real.sqrt q / (1 + Real.sqrt q)) (A n)) :
+  (hRSWLowerBound : ∀ n : ℕ, b ≤ prob (√q / (1 + √q)) (A n)) :
 -- imply
-  ∃ c > 0, (∀ n : ℕ, prob p (A n) ≤ Real.exp (- c * (n : ℝ))) ∧ (0 < b ∧ ∀ n : ℕ, b ≤ prob (Real.sqrt q / (1 + Real.sqrt q)) (A n)) := by
+  ∃ c > 0, (∀ n : ℕ, prob p (A n) ≤ Real.exp (- c * (n : ℝ))) ∧ (0 < b ∧ ∀ n : ℕ, b ≤ prob (√q / (1 + √q)) (A n)) := by
 -- proof
   apply StatMech.BeffaraDC.beffaraDC_dichotomy hq hp0 hp_sd hsd_p2 hp2 A hA ha hb hprobOne hLinearHamming hRSWLowerBound
 

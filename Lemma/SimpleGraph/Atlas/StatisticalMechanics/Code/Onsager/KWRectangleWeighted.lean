@@ -62,7 +62,7 @@ private lemma norm_root_ons_rectKWmatDartWeighted_le_eq
   (hweight : forall d, ‖weight d‖ <= q)
   (halpha : alpha ∈ (ons_rectKWmatDartWeighted M N weight).charpoly.roots) :
 -- imply
-  ‖alpha‖ <= (Real.sqrt 2 + 1) * q := by
+  ‖alpha‖ <= (√2 + 1) * q := by
 -- proof
   apply StatMech.Onsager.norm_root_ons_rectKWmatDartWeighted_le M N weight q hq hweight alpha halpha
 

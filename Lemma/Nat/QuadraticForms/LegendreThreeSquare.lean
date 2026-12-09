@@ -817,8 +817,8 @@ private lemma ankeny_exists_small_lattice_point {m k : ℕ} (hm : 0 < m) (hk : 0
   have hmR : (0 : ℝ) < (m : ℝ) := by exact_mod_cast hm
   have hkR : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk
   set M : Matrix (Fin 3) (Fin 3) ℝ :=
-    !![Real.sqrt (k : ℝ) * (m : ℝ), Real.sqrt (k : ℝ) * (k : ℝ),
-        Real.sqrt (k : ℝ) * ((b : ℤ) : ℝ);
+    !![√(k : ℝ) * (m : ℝ), √(k : ℝ) * (k : ℝ),
+        √(k : ℝ) * ((b : ℤ) : ℝ);
        0, (k : ℝ), ((b : ℤ) : ℝ);
        0, 0, Real.sqrt (m : ℝ)] with hM
   set r : ℝ := Real.sqrt (2 * (m : ℝ) * (k : ℝ)) with hr_def

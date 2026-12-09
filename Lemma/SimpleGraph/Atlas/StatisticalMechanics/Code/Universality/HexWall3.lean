@@ -206,7 +206,7 @@ private lemma hex_connective_constant_2walls_eq
   (hReachesUp : ∀ x hx hxlt N, ∀ d, ∀ b ∈ upper x hx hxlt N d, hexWall3_ReachesWidth aB h0B b.width b.content)
   (hSAWUp : ∀ x hx hxlt N, ∀ d, ∀ b ∈ upper x hx hxlt N d, (HexWalk.ofTurns aB h0B b.content).IsLegalSAW) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hex_connective_constant_2walls c hge hsub a h0 B hFa hlamMono hυpos hυnn hτnn Cut hCutD hCutB Eτ hEτ hτdiv Eυ hEυ hEυc aB h0B hColsum hColle Dn Dn_fin wtγ wtγ_nn partial_eq lower upper hlo hup htwoEdge decomp_inj hReachesLo hSAWLo hReachesUp hSAWUp
 

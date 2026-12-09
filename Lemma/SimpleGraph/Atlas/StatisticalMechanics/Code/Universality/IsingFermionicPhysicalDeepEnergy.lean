@@ -94,7 +94,7 @@ private lemma fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_le_eq
   (hm2 : 2 ≤ m)
   (hmesh : 0 < mesh) :
 -- imply
-  mesh ^ 2 * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (Real.sqrt (2 * mesh) : Complex)) ≤ mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
+  mesh ^ 2 * ∑ c ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r, Complex.normSq (fkIsingSquareRadialPatchFullObservable n m hn hm ⟨c.1.1, by omega⟩ ⟨c.2.1, by omega⟩ / (√(2 * mesh) : Complex)) ≤ mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatch_deepCell_physicalNormalized_energy_le n m mesh hn hm hm2 hmesh r base
 
@@ -130,7 +130,7 @@ private lemma fkIsingSquareRadialPatchFullObservableWindow_deep_energy_le_eq
   (hmesh : 0 < mesh)
   (hdeep : ∀ p : IsingLeapfrogBox R, fkIsingSquareRadialPatchWindowCell m baseI baseJ R hfitI hfitJ p ∈ fkIsingSquareRadialPatchDeepCells n m hm hm2 r) :
 -- imply
-  mesh ^ 2 * ∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex)) ≤ mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
+  mesh ^ 2 * ∑ p : IsingLeapfrogBox R, Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex)) ≤ mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatchFullObservableWindow_deep_energy_le n m baseI baseJ R mesh hn hm hm2 hfitI hfitJ hmesh r base hdeep
 
@@ -157,7 +157,7 @@ private lemma fkIsingSquareRadialPatchFullObservableWindow_deep_diffusive_eq
   (hp' : IsingLeapfrogInteriorMargin R rho p')
   (hpp' : IsingLeapfrogDiagonalAdjacent p p') :
 -- imply
-  mesh ^ 2 * Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (Real.sqrt (2 * mesh) : Complex) - fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (Real.sqrt (2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
+  mesh ^ 2 * Complex.normSq (fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p / (√(2 * mesh) : Complex) - fkIsingSquareRadialPatchFullObservableWindow n m baseI baseJ R hn hm hfitI hfitJ p' / (√(2 * mesh) : Complex)) ≤ (1032080 / (rho : Real) ^ 3) * mesh * ((∑ d ∈ fkIsingSquareRadialPatchPrimalDeepDarts n m hm (by omega) r, |fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchPrimalValue n m hn hm (by omega) base d.fst|) + ∑ d ∈ fkIsingSquareRadialPatchDualDeepDarts m hm2 r, |fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.snd - fkIsingSquareRadialPatchDualValue n m hn hm (by omega) base d.fst|) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareRadialPatchFullObservableWindow_deep_diffusive n m baseI baseJ R rho mesh hn hm hm2 hfitI hfitJ hmesh r base hdeep p p' hrho hp hp' hpp'
 

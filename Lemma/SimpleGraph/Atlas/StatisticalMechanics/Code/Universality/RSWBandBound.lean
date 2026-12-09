@@ -36,7 +36,7 @@ private lemma rbb_band_crossing_sqrt_lb_eq
   (hsym : μ.real (verticalCrossingEvent a b c d) = μ.real (horizontalCrossingEvent a b c d))
   (hunion : s ≤ μ.real (horizontalCrossingEvent a b c d ∪ verticalCrossingEvent a b c d)) :
 -- imply
-  1 - Real.sqrt (1 - s) ≤ μ.real (verticalCrossingEvent a b c d) := by
+  1 - √(1 - s) ≤ μ.real (verticalCrossingEvent a b c d) := by
 -- proof
   apply StatMech.Universality.rbb_band_crossing_sqrt_lb μ hpa hmeasH hmeasV hsym hunion
 

@@ -273,7 +273,7 @@ private lemma fkIsingSquareBoundaryRadialPatchInterpolant_position_eq
   (hm : m ≤ n)
   (hmesh : mesh ≠ 0) :
 -- imply
-  fkIsingSquareBoundaryRadialPatchInterpolant n m hn hm mesh (isingRadialGridPosition mesh i.1 j.1) = fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm i j / (Real.sqrt (2 * mesh) : Complex) := by
+  fkIsingSquareBoundaryRadialPatchInterpolant n m hn hm mesh (isingRadialGridPosition mesh i.1 j.1) = fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm i j / (√(2 * mesh) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchInterpolant_position n m hn hm mesh hmesh i j
 
@@ -291,7 +291,7 @@ private lemma fkIsingSquareBoundaryRadialPatchInterpolant_projection_eq
   (hm : m ≤ n)
   (hmesh : 0 < mesh) :
 -- imply
-  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s))) (fkIsingSquareBoundaryRadialPatchInterpolant n m hn hm mesh (isingRadialGridPosition mesh i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s)) / (Real.sqrt (2 * mesh) : Complex) := by
+  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s))) (fkIsingSquareBoundaryRadialPatchInterpolant n m hn hm mesh (isingRadialGridPosition mesh i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s)) / (√(2 * mesh) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchInterpolant_projection n m hn hm mesh hmesh i j s
 
@@ -323,7 +323,7 @@ private lemma fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant_position_eq
   (hm : m ≤ n)
   (hgridScale : gridScale ≠ 0) :
 -- imply
-  fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant n m hn hm gridScale normalizationScale (isingRadialGridPosition gridScale i.1 j.1) = fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm i j / (Real.sqrt (2 * normalizationScale) : Complex) := by
+  fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant n m hn hm gridScale normalizationScale (isingRadialGridPosition gridScale i.1 j.1) = fkIsingSquareBoundaryRadialPatchFullObservable n m hn hm i j / (√(2 * normalizationScale) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant_position n m hn hm gridScale normalizationScale hgridScale i j
 
@@ -341,7 +341,7 @@ private lemma fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant_projection_eq
   (hm : m ≤ n)
   (hgridScale : 0 < gridScale) :
 -- imply
-  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s))) (fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant n m hn hm gridScale normalizationScale (isingRadialGridPosition gridScale i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s)) / (Real.sqrt (2 * normalizationScale) : Complex) := by
+  isingProj (fkIsingSquareWiredDirectedTangent n hn (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s))) (fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant n m hn hm gridScale normalizationScale (isingRadialGridPosition gridScale i.1 j.1)) = (fkIsingSquareBoundaryRestrictedDobrushinDomain n hn).fermionicObservable (.dart (fkIsingSquareRadialPatchEdge n m hm i j, s)) / (√(2 * normalizationScale) : Complex) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryRadialPatchTwoScaleInterpolant_projection n m hn hm gridScale normalizationScale hgridScale i j s
 

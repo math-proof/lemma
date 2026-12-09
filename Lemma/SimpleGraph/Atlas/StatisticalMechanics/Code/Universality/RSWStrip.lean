@@ -53,7 +53,7 @@ private lemma sqrt_trick_max_real_eq
   (hb1 : b ≤ 1)
   (h : (1 - a) * (1 - b) ≤ 1 - s) :
 -- imply
-  1 - Real.sqrt (1 - s) ≤ max a b := by
+  1 - √(1 - s) ≤ max a b := by
 -- proof
   apply StatMech.Universality.sqrt_trick_max_real ha1 hb1 h
 
@@ -72,7 +72,7 @@ private lemma rsw_sqrt_trick_eq
   (hAm : MeasurableSet A)
   (hBm : MeasurableSet B) :
 -- imply
-  1 - Real.sqrt (1 - μ.real (A ∪ B)) ≤ max (μ.real A) (μ.real B) := by
+  1 - √(1 - μ.real (A ∪ B)) ≤ max (μ.real A) (μ.real B) := by
 -- proof
   apply StatMech.Universality.rsw_sqrt_trick μ hpa hA hB hAm hBm
 
@@ -92,7 +92,7 @@ private lemma rsw_sqrt_trick_eq_eq
   (hBm : MeasurableSet B)
   (hAB : μ.real A = μ.real B) :
 -- imply
-  1 - Real.sqrt (1 - μ.real (A ∪ B)) ≤ μ.real A := by
+  1 - √(1 - μ.real (A ∪ B)) ≤ μ.real A := by
 -- proof
   apply StatMech.Universality.rsw_sqrt_trick_eq μ hpa hA hB hAm hBm hAB
 

@@ -253,25 +253,25 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 @[path]
 private lemma schroder_factorial_stirling_bound (k : ℕ) (hk : 1 ≤ k) :
   (k : ℝ) ^ k / (Nat.factorial k : ℝ) ≤
-    Real.exp 1 ^ k / Real.sqrt (2 * Real.pi * (k : ℝ)) := by
+    Real.exp 1 ^ k / √(2 * Real.pi * (k : ℝ)) := by
   have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (by omega)
   have hstirling := Stirling.le_factorial_stirling k
-  have hsqrt : 0 < Real.sqrt (2 * Real.pi * (k : ℝ)) := by
+  have hsqrt : 0 < √(2 * Real.pi * (k : ℝ)) := by
     apply Real.sqrt_pos.mpr
     exact mul_pos (by linarith [Real.pi_pos]) hkpos
   have hfactorial : 0 < (Nat.factorial k : ℝ) := by positivity
   have hexp : 0 < Real.exp 1 := Real.exp_pos 1
   have hpow : (k : ℝ) ^ k = ((k : ℝ) / Real.exp 1) ^ k * Real.exp 1 ^ k := by
     rw [← mul_pow, div_mul_cancel₀ _ hexp.ne']
-  have hmul : Real.sqrt (2 * Real.pi * (k : ℝ)) *
+  have hmul : √(2 * Real.pi * (k : ℝ)) *
     ((k : ℝ) / Real.exp 1) ^ k * Real.exp 1 ^ k ≤
     (Nat.factorial k : ℝ) * Real.exp 1 ^ k :=
     mul_le_mul_of_nonneg_right hstirling (pow_nonneg hexp.le k)
   rw [div_le_iff₀ hfactorial, div_mul_eq_mul_div, le_div_iff₀ hsqrt, hpow]
   calc
     ((k : ℝ) / Real.exp 1) ^ k * Real.exp 1 ^ k *
-      Real.sqrt (2 * Real.pi * (k : ℝ)) =
-      Real.sqrt (2 * Real.pi * (k : ℝ)) * ((k : ℝ) / Real.exp 1) ^ k *
+      √(2 * Real.pi * (k : ℝ)) =
+      √(2 * Real.pi * (k : ℝ)) * ((k : ℝ) / Real.exp 1) ^ k *
         Real.exp 1 ^ k := by ring
     _ ≤ (Nat.factorial k : ℝ) * Real.exp 1 ^ k := hmul
     _ = Real.exp 1 ^ k * (Nat.factorial k : ℝ) := by ring
@@ -285,7 +285,7 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry13CorollarySchroder
 -/
 @[path]
 private lemma schroder_rpow_three_halves (x : ℝ) (hx : 0 < x) :
-  x * Real.sqrt x = x ^ (3 / 2 : ℝ) := by
+  x * √x = x ^ (3 / 2 : ℝ) := by
   rw [show (3 / 2 : ℝ) = 1 + 1 / 2 by ring, Real.rpow_add hx, Real.rpow_one,
     Real.sqrt_eq_rpow]
 
@@ -304,7 +304,7 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
   have hshift : Summable
     (fun j : ℕ => ((((j + 1 : ℕ)) : ℝ) ^ (3 / 2 : ℝ))⁻¹) := by
     simpa using (summable_nat_add_iff 1).mpr hp
-  let C : ℝ := R * Real.exp R / Real.sqrt (2 * Real.pi)
+  let C : ℝ := R * Real.exp R / √(2 * Real.pi)
   have hmajor : Summable
     (fun j : ℕ => C * ((((j + 1 : ℕ)) : ℝ) ^ (3 / 2 : ℝ))⁻¹) :=
     hshift.mul_left C
@@ -329,17 +329,17 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
       (1 + R / (k : ℝ)) ^ k * (k : ℝ) ^ k := by rw [hNk, mul_pow]
     have hstir := schroder_factorial_stirling_bound k hk
     have hstir' : (k : ℝ) ^ k / (Nat.factorial k : ℝ) * Real.exp (-1) ^ k ≤
-      1 / Real.sqrt (2 * Real.pi * (k : ℝ)) := by
+      1 / √(2 * Real.pi * (k : ℝ)) := by
       have hnonneg : 0 ≤ Real.exp (-1) ^ k := by positivity
       calc
         (k : ℝ) ^ k / (Nat.factorial k : ℝ) * Real.exp (-1) ^ k ≤
-          (Real.exp 1 ^ k / Real.sqrt (2 * Real.pi * (k : ℝ))) *
+          (Real.exp 1 ^ k / √(2 * Real.pi * (k : ℝ))) *
             Real.exp (-1) ^ k := mul_le_mul_of_nonneg_right hstir hnonneg
-        _ = 1 / Real.sqrt (2 * Real.pi * (k : ℝ)) := by
+        _ = 1 / √(2 * Real.pi * (k : ℝ)) := by
           rw [Real.exp_neg, inv_pow]
           field_simp
-    have hsqrt : Real.sqrt (2 * Real.pi * (k : ℝ)) =
-      Real.sqrt (2 * Real.pi) * Real.sqrt (k : ℝ) := by
+    have hsqrt : √(2 * Real.pi * (k : ℝ)) =
+      √(2 * Real.pi) * √(k : ℝ) := by
       rw [← Real.sqrt_mul (by positivity)]
     have hrpow := schroder_rpow_three_halves (k : ℝ) hkpos
     simp only [schroder_majorant, Nat.add_one_ne_zero, ↓reduceIte]
@@ -355,22 +355,22 @@ private lemma schroder_majorant_summable (R : ℝ) (hR : 0 ≤ R) :
         rw [hRpow, hNkpow]
         ring
       _ ≤ R * (Real.exp R *
-        (1 / Real.sqrt (2 * Real.pi * (k : ℝ)))) / (R + (k : ℝ)) := by
+        (1 / √(2 * Real.pi * (k : ℝ)))) / (R + (k : ℝ)) := by
         apply div_le_div_of_nonneg_right _ hRk.le
         apply mul_le_mul_of_nonneg_left _ hR
         exact mul_le_mul (schroder_exp_base_le R hR k hk) hstir'
           (by positivity) (Real.exp_pos _).le
-      _ ≤ R * Real.exp R / Real.sqrt (2 * Real.pi * (k : ℝ)) / (k : ℝ) := by
-        have hnum : 0 ≤ R * Real.exp R / Real.sqrt (2 * Real.pi * (k : ℝ)) := by
+      _ ≤ R * Real.exp R / √(2 * Real.pi * (k : ℝ)) / (k : ℝ) := by
+        have hnum : 0 ≤ R * Real.exp R / √(2 * Real.pi * (k : ℝ)) := by
           positivity
         calc
-          R * (Real.exp R * (1 / Real.sqrt (2 * Real.pi * (k : ℝ)))) /
+          R * (Real.exp R * (1 / √(2 * Real.pi * (k : ℝ)))) /
             (R + (k : ℝ)) =
-            (R * Real.exp R / Real.sqrt (2 * Real.pi * (k : ℝ))) /
+            (R * Real.exp R / √(2 * Real.pi * (k : ℝ))) /
               (R + (k : ℝ)) := by ring
-          _ ≤ (R * Real.exp R / Real.sqrt (2 * Real.pi * (k : ℝ))) / (k : ℝ) :=
+          _ ≤ (R * Real.exp R / √(2 * Real.pi * (k : ℝ))) / (k : ℝ) :=
             div_le_div_of_nonneg_left hnum hkpos (by linarith)
-      _ = R * Real.exp R / Real.sqrt (2 * Real.pi) *
+      _ = R * Real.exp R / √(2 * Real.pi) *
         ((k : ℝ) ^ (3 / 2 : ℝ))⁻¹ := by
         rw [hsqrt, ← hrpow]
         field_simp

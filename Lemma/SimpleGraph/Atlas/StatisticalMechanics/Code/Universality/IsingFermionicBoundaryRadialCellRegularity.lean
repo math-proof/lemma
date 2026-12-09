@@ -122,7 +122,7 @@ private lemma halfScale_cellHolderCoefficient_eq_eq
 -- given
   (hm : 0 < m) :
 -- imply
-  8 * ((2 * ((1 / (m : Real)) * Real.sqrt (264212480 * (m : Real)))) ^ 2 / (1 / (m : Real))) = (8454799360 : Real) := by
+  8 * ((2 * ((1 / (m : Real)) * √(264212480 * (m : Real)))) ^ 2 / (1 / (m : Real))) = (8454799360 : Real) := by
 -- proof
   apply StatMech.Universality.halfScale_cellHolderCoefficient_eq m hm
 

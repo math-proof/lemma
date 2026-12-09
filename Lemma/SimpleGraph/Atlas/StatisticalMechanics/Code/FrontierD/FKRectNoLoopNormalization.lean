@@ -138,7 +138,7 @@ private lemma zeroTurnResidual_lower_of_count_le_eq
   (hq : 4 < q)
   (hcount : fkRectZeroTurnLoopCount R omega ≤ L) :
 -- imply
-  (2 / Real.sqrt q) ^ L / q ≤ fkRectZeroTurnEulerResidual R q omega := by
+  (2 / √q) ^ L / q ≤ fkRectZeroTurnEulerResidual R q omega := by
 -- proof
   apply StatMech.FrontierD.zeroTurnResidual_lower_of_count_le R hq omega hcount
 
@@ -153,7 +153,7 @@ private lemma zeroTurnCost_mul_atMostMass_le_allSectorNormalization_eq
 -- given
   (hq : 4 < q) :
 -- imply
-  ((2 / Real.sqrt q) ^ L / q) * fkRectCriticalZeroTurnAtMostMass R q L ≤ fkRectAllSectorNormalization R q := by
+  ((2 / √q) ^ L / q) * fkRectCriticalZeroTurnAtMostMass R q L ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_mul_atMostMass_le_allSectorNormalization R hq L
 
@@ -169,7 +169,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_eq
   (hq : 4 < q)
   (hmass : (1 : Real) / 2 ≤ fkRectCriticalZeroTurnAtMostMass R q L) :
 -- imply
-  (2 / Real.sqrt q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization R hq L hmass
 
@@ -185,7 +185,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_aboveMass_le_h
   (hq : 4 < q)
   (htail : fkRectCriticalZeroTurnAboveMass R q L ≤ (1 : Real) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_aboveMass_le_half R hq L htail
 
@@ -201,7 +201,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_expectation_eq
   (hq : 4 < q)
   (hmoment : fkRectCriticalZeroTurnExpectation R q ≤ ((L + 1 : Nat) : Real) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ L / (2 * q) ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_expectation R hq L hmoment
 
@@ -234,7 +234,7 @@ private lemma tendsto_allSectorNormalization_negLog_div_height_zero_of_expectati
 -- given
   (hq : 4 < q)
   (hmoment : ∀ n, fkRectCriticalZeroTurnExpectation (R n) q ≤ ((L n + 1 : Nat) : Real) / 2)
-  (hcost : Tendsto (fun n => -Real.log ((2 / Real.sqrt q) ^ L n / (2 * q)) / (R n).height) atTop (nhds 0)) :
+  (hcost : Tendsto (fun n => -Real.log ((2 / √q) ^ L n / (2 * q)) / (R n).height) atTop (nhds 0)) :
 -- imply
   Tendsto (fun n => -Real.log (fkRectAllSectorNormalization (R n) q) / (R n).height) atTop (nhds 0) := by
 -- proof
@@ -251,7 +251,7 @@ private lemma tendsto_allSectorNormalization_negLog_div_height_zero_of_tail_eq
 -- given
   (hq : 4 < q)
   (htail : ∀ n, fkRectCriticalZeroTurnAboveMass (R n) q (L n) ≤ (1 : Real) / 2)
-  (hcost : Tendsto (fun n ↦ -Real.log ((2 / Real.sqrt q) ^ L n / (2 * q)) / (R n).height) atTop (nhds 0)) :
+  (hcost : Tendsto (fun n ↦ -Real.log ((2 / √q) ^ L n / (2 * q)) / (R n).height) atTop (nhds 0)) :
 -- imply
   Tendsto (fun n ↦ -Real.log (fkRectAllSectorNormalization (R n) q) / (R n).height) atTop (nhds 0) := by
 -- proof

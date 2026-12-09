@@ -24,7 +24,7 @@ scripts to run:
 
 ## Coding rules
 - Drop unused `open`s. Keep `open scoped` and any `open` needed for name resolution, notation, or instances.
-- Don't paste lean code or repeat latex blocks already rendered in given/imply/proof part in docstring.
+- In docstring, don't paste lean code or repeat latex blocks already rendered in given/imply/proof part.
 - Rebuild the affected callers if assumptions, binders or lemma name is modified.
 - As a heuristic, omit `(v : T)` and `↑` when Lean can infer the type or insert the coercion.
 - Tactics convention within the `proof` section:
@@ -32,5 +32,3 @@ scripts to run:
   - A sub lemma without @[path], referenced only once, can be inlined if no extra `have` is introduced
   - delete `classical` when redundant (proof/def still elaborates and builds without it)
   - use `grind`/`aesop` as much as possible
-  - refer using project-defined notations defined in [Notation](../Notation/AGENTS.md)
-  - apply attributes wisely defined by [Initialize](../Initialize/AGENTS.md)

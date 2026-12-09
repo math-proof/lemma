@@ -37,7 +37,7 @@ private lemma main
         rwa [h_len0]
       erw [GetAppend.eq.Get.of.Lt h_lt]
       have h_min : (t : ℕ) < (i : ℕ) ⊓ n :=
-        (Lt_Min.is.Lt.Lt (t : ℕ) (i : ℕ) n).mpr ⟨h_t, Nat.lt_of_lt_of_le h_t h⟩
+        Nat.Lt_Min.of.Lt.Lt (x := (t : ℕ)) (a := (i : ℕ)) (b := n) h_t (Nat.lt_of_lt_of_le h_t h)
       symm
       erw [GetGetSlice.eq.Get.of.Lt_Min (n := (i : ℕ)) X h_min]
       simp [GetElem.getElem]
@@ -66,3 +66,4 @@ private lemma main
 
 
 -- created on 2023-03-31
+-- updated on 2026-12-09

@@ -102,7 +102,7 @@ private lemma hbi_hex_connective_constant_eq
   (Col : ∀ T, HexColumn T hexChiE)
   (HW : ∀ x, 0 < x → x < hexChiE → ∀ N, HexHWDataRecon c (fun T => (Col T).colSum x) x N) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hbi_hex_connective_constant c hge hsub B hFa hlamMono hυpos hυnn hτnn Cut hCutD hCutB Eτ hEτ hτdiv Eυ hEυ hEυc Col HW
 

@@ -27,7 +27,7 @@ private lemma fkRectCriticalReducedWeight_eq_loop_net_eq
 -- given
   (hq : 0 < q) :
 -- imply
-  fkRectCriticalReducedWeight R q omega = Real.sqrt q ^ (R.width * R.height : Nat) * Real.sqrt q ^ fkRectMedialLoopCount R omega * q ^ fkRectNetIndicator R omega := by
+  fkRectCriticalReducedWeight R q omega = √q ^ (R.width * R.height : Nat) * √q ^ fkRectMedialLoopCount R omega * q ^ fkRectNetIndicator R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectCriticalReducedWeight_eq_loop_net R hq omega
 

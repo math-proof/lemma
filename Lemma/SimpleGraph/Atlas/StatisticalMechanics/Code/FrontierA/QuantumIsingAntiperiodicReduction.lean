@@ -27,7 +27,7 @@ private lemma quantumIsingSpectralRoot_inv_eq
 -- given
   (ha : 1 ≤ a) :
 -- imply
-  (quantumIsingSpectralRoot a)⁻¹ = a - Real.sqrt (a ^ 2 - 1) := by
+  (quantumIsingSpectralRoot a)⁻¹ = a - √(a ^ 2 - 1) := by
 -- proof
   try simp only [Nat.Iio_eq_range] at *
   apply StatMech.FrontierA.quantumIsingSpectralRoot_inv ha

@@ -18,7 +18,7 @@ private lemma main
   a + b + c = a + c + b := by
 -- proof
   repeat rw [Add.comm (b := c)]
-  rw [← AddAdd.eq.Add_Add]
+  rw [Add_Add.eq.AddAdd]
 
 @[path, comm]
 private lemma rotate

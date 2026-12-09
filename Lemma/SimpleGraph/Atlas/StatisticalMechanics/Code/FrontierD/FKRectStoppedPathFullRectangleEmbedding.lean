@@ -79,7 +79,7 @@ private lemma rlc_twoChannel_fullRectangle_bcProb_fibre_ge_of_retainedAnchor_sta
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) * (∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, (rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
+  1 / (1 + (√q) ^ N * q) * (∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, (rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_fullRectangle_bcProb_fibre_ge_of_retainedAnchor_staticCut scale gamma gamma' B psi htrace hinc hstatic hq N hscore
 
@@ -101,7 +101,7 @@ private lemma rlc_twoChannel_fullRectangle_bcProb_fibre_ge_of_retainedAnchor_sta
   (hstatic : RlcTwoChannelFullPhysicalStaticCutIntersection gamma gamma' hinc.1)
   (hq : 1 <= q) :
 -- imply
-  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (Real.sqrt q) ^ N * q) * (∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, (rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
+  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (√q) ^ N * q) * (∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho ∈ FK.condFibre (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset psi, (rlc_finiteTwoChannelConnectorEvent gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_fullRectangle_bcProb_fibre_ge_of_retainedAnchor_staticCut_edgeCard scale gamma gamma' B psi htrace hinc hstatic hq
 
@@ -126,7 +126,7 @@ private lemma rlc_twoChannel_fullRectangleOutsideEventMass_lower_of_retainedAnch
   (hq : 1 <= q)
   (hscore : RlcTwoChannelFullPhysicalPermutationScoreDefect gamma gamma' N) :
 -- imply
-  1 / (1 + (Real.sqrt q) ^ N * q) * (∑ rho, S.indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ S).indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
+  1 / (1 + (√q) ^ N * q) * (∑ rho, S.indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ S).indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_fullRectangleOutsideEventMass_lower_of_retainedAnchor_staticCut scale gamma gamma' B S hS htrace hinc hstatic hq N hscore
 
@@ -149,7 +149,7 @@ private lemma rlc_twoChannel_fullRectangleOutsideEventMass_lower_of_retainedAnch
   (hstatic : RlcTwoChannelFullPhysicalStaticCutIntersection gamma gamma' hinc.1)
   (hq : 1 <= q) :
 -- imply
-  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (Real.sqrt q) ^ N * q) * (∑ rho, S.indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ S).indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
+  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (√q) ^ N * q) * (∑ rho, S.indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ S).indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
 -- proof
   apply StatMech.FrontierD.rlc_twoChannel_fullRectangleOutsideEventMass_lower_of_retainedAnchor_staticCut_edgeCard scale gamma gamma' B S hS htrace hinc hstatic hq
 
@@ -170,7 +170,7 @@ private lemma rlc_finiteExtremalPairCandidate_fullRectangle_twoChannelMass_lower
   (hstatic : RlcTwoChannelFullPhysicalStaticCutIntersection gamma gamma' hinc.1)
   (hq : 1 <= q) :
 -- imply
-  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (Real.sqrt q) ^ N * q) * (∑ rho, (rlc_finiteExtremalPairCandidate gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ rlc_finiteExtremalPairCandidate gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
+  let N := (rlc_connectorTwoChannelGraph gamma gamma').edgeFinset.card + 2 1 / (1 + (√q) ^ N * q) * (∑ rho, (rlc_finiteExtremalPairCandidate gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho) <= ∑ rho, (rlc_finiteTwoChannelConnectorEvent gamma gamma' ∩ rlc_finiteExtremalPairCandidate gamma gamma').indicator (fun _ => (1 : Real)) rho * FK.bcProb (rlcConnectorFullRectangleGraph scale) B (BeffaraDC.selfDualPoint q) q rho := by
 -- proof
   apply StatMech.FrontierD.rlc_finiteExtremalPairCandidate_fullRectangle_twoChannelMass_lower_edgeCard scale gamma gamma' B hdisj hinc hstatic hq
 

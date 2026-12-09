@@ -15,7 +15,7 @@ private lemma main
 -- given
   (hB : B.toSet.Nonempty) :
 -- imply
-  ∀ B' ∈ B.subdivide, B'.diameter ≤ B.diameter / Real.sqrt 2 :=
+  ∀ B' ∈ B.subdivide, B'.diameter ≤ B.diameter / √2 :=
 -- proof
   Box.subdivide_diameter_bound B hB
 

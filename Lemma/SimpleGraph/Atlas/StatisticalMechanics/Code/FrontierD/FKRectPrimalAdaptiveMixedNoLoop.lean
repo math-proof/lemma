@@ -51,7 +51,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_mixedAnnulusCh
   (charge : ∀ omega : R.Configuration, FKRectZeroTurnMixedAnnulusCharge R omega)
   (hsmall : Nat.choose R.height (n + 1) * ((FK.freeInfiniteVolume 2 (fkRectCriticalP_pos (by linarith : 0 < q)) (fkRectCriticalP_lt_one (by linarith : 0 < q)) (by linarith : 0 < q) : MeasureTheory.Measure (ConfigSpace (Sym2 (StatMech.Lattice.Site 2)))).real (FK.boxBdryConnEvent 2 (R.width - 2))) ^ (n + 1) ≤ FK.cFE (fkRectCriticalP q) q ^ (2 * R.width + R.height) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ (2 * R.width + 2 * n + 2) / (2 * q) ≤ fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ (2 * R.width + 2 * n + 2) / (2 * q) ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_mixedAnnulusCharge R hq charge n hsmall
 
@@ -85,7 +85,7 @@ private lemma zeroTurnCost_div_two_q_le_allSectorNormalization_of_mixedTouchedCr
   (certificate : ∀ omega : R.Configuration, FKRectZeroTurnMixedTouchedCertificate R omega)
   (hsmall : Nat.choose R.height (n + 1) * ((FK.freeInfiniteVolume 2 (fkRectCriticalP_pos (by linarith : 0 < q)) (fkRectCriticalP_lt_one (by linarith : 0 < q)) (by linarith : 0 < q) : MeasureTheory.Measure (ConfigSpace (Sym2 (StatMech.Lattice.Site 2)))).real (FK.boxBdryConnEvent 2 (R.width - 2))) ^ (n + 1) ≤ FK.cFE (fkRectCriticalP q) q ^ (2 * R.width + R.height) / 2) :
 -- imply
-  (2 / Real.sqrt q) ^ (2 * R.width + 2 * n + 2) / (2 * q) ≤ fkRectAllSectorNormalization R q := by
+  (2 / √q) ^ (2 * R.width + 2 * n + 2) / (2 * q) ≤ fkRectAllSectorNormalization R q := by
 -- proof
   apply StatMech.FrontierD.zeroTurnCost_div_two_q_le_allSectorNormalization_of_mixedTouchedCrossings R hq certificate n hsmall
 

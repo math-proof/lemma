@@ -11,10 +11,10 @@ private lemma reciprocal_central_binomial_sums_is :
   HasSum
     (fun m : ℕ =>
       1 / (((m + 1 : ℕ) : ℝ) * (Nat.choose (2 * (m + 1)) (m + 1) : ℝ)))
-    (Real.pi * Real.sqrt 3 / 9) ∧
+    (Real.pi * √3 / 9) ∧
     HasSum
       (fun m : ℕ => 1 / (Nat.choose (2 * (m + 1)) (m + 1) : ℝ))
-      (1 / 3 + 2 * Real.pi / (9 * Real.sqrt 3)) ∧
+      (1 / 3 + 2 * Real.pi / (9 * √3)) ∧
     HasSum
       (fun m : ℕ =>
         1 /

@@ -9,7 +9,7 @@ private lemma main
   (_hx : 0 < x)
   (h : x ≤ M) :
 -- imply
-  Real.sqrt x ≤ Real.sqrt M :=
+  √x ≤ √M :=
 -- proof
   Real.sqrt_le_sqrt h
 

@@ -426,33 +426,33 @@ lemma lemma_4_2_operator_norm_high_prob
   (hδ_pos : 0 < δ)
   (hδ_lt : δ < 1) :
 -- imply
-  μ {ω | matrixOpNorm (A ω) > 4 * Real.sqrt σsq * Real.sqrt (Real.log 12 * ↑(d ⊔ T)) + 2 * Real.sqrt σsq * Real.sqrt (2 * Real.log (1 / δ))} ≤ ENNReal.ofReal δ := by
+  μ {ω | matrixOpNorm (A ω) > 4 * √σsq * √(Real.log 12 * ↑(d ⊔ T)) + 2 * √σsq * √(2 * Real.log (1 / δ))} ≤ ENNReal.ofReal δ := by
 -- proof
-  set t₀ := 4 * Real.sqrt σsq * Real.sqrt (Real.log 12 * ↑(d ⊔ T)) +
-    2 * Real.sqrt σsq * Real.sqrt (2 * Real.log (1 / δ)) with ht₀_def
+  set t₀ := 4 * √σsq * √(Real.log 12 * ↑(d ⊔ T)) +
+    2 * √σsq * √(2 * Real.log (1 / δ)) with ht₀_def
   have hlog12 : 0 < Real.log 12 := Real.log_pos (by norm_num : (1 : ℝ) < 12)
   have hdT_pos : (0 : ℝ) < ↑(d ⊔ T) := by
     exact_mod_cast (show 0 < d ⊔ T from lt_of_lt_of_le hd le_sup_left)
   have hlog_inv : 0 < Real.log (1 / δ) := Real.log_pos (by
     rw [one_div]; exact (one_lt_inv₀ hδ_pos).mpr hδ_lt)
-  have hsqrt_σ : 0 < Real.sqrt σsq := Real.sqrt_pos_of_pos hσ
+  have hsqrt_σ : 0 < √σsq := Real.sqrt_pos_of_pos hσ
   have ht₀_pos : 0 < t₀ := by positivity
   have h_tail := lemma_4_2_operator_norm_tail hd hT hμ hσ hsg t₀ ht₀_pos
   calc μ {ω | matrixOpNorm (A ω) > t₀}
     ≤ ENNReal.ofReal ((12 : ℝ) ^ (d + T) * Real.exp (-(t₀ ^ 2 / (8 * σsq)))) := h_tail
     _ ≤ ENNReal.ofReal δ := by
       apply ENNReal.ofReal_le_ofReal
-      set a := 4 * Real.sqrt σsq * Real.sqrt (Real.log 12 * ↑(d ⊔ T))
-      set b := 2 * Real.sqrt σsq * Real.sqrt (2 * Real.log (1 / δ))
+      set a := 4 * √σsq * √(Real.log 12 * ↑(d ⊔ T))
+      set b := 2 * √σsq * √(2 * Real.log (1 / δ))
       have ha_pos : 0 < a := by positivity
       have hb_pos : 0 < b := by positivity
       have ha_sq : a ^ 2 = 16 * σsq * (Real.log 12 * ↑(d ⊔ T)) := by
-        rw [show a = 4 * Real.sqrt σsq * Real.sqrt (Real.log 12 * ↑(d ⊔ T)) from rfl]
+        rw [show a = 4 * √σsq * √(Real.log 12 * ↑(d ⊔ T)) from rfl]
         rw [mul_pow, mul_pow, sq_sqrt hσ.le,
           sq_sqrt (mul_nonneg hlog12.le hdT_pos.le)]
         ring
       have hb_sq : b ^ 2 = 8 * σsq * Real.log (1 / δ) := by
-        rw [show b = 2 * Real.sqrt σsq * Real.sqrt (2 * Real.log (1 / δ)) from rfl]
+        rw [show b = 2 * √σsq * √(2 * Real.log (1 / δ)) from rfl]
         rw [mul_pow, mul_pow, sq_sqrt hσ.le,
           sq_sqrt (mul_nonneg (by norm_num : (0:ℝ) ≤ 2) hlog_inv.le)]
         ring

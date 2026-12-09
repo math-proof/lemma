@@ -286,7 +286,7 @@ private lemma exists_inward_finiteJoinedBoundaryArmEvent_measureReal_gt_eq
   (hunique : mu {omega | P.HasUniqueInfiniteCluster omega} = 1)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift 1))).image (P.shift (verticalShift z)) 1 - 2 * Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r 0 0 n Slo Shi) := by
+  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift 1))).image (P.shift (verticalShift z)) 1 - 2 * √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r 0 0 n Slo Shi) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_inward_finiteJoinedBoundaryArmEvent_measureReal_gt E mu hFKG hTI hunique r L hepsilon
 
@@ -310,7 +310,7 @@ private lemma exists_inward_finiteJoinedBoundaryArmEvent_with_margin_measureReal
   (hrR : r ≤ R)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift 2))).image (P.shift (verticalShift z)) (S : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (Slo : Set V) ⊆ E.rightHalfPlaneVertices R ∧ 1 - 2 * Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r 0 1 n Slo Shi) := by
+  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift 2))).image (P.shift (verticalShift z)) (S : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (Slo : Set V) ⊆ E.rightHalfPlaneVertices R ∧ 1 - 2 * √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r 0 1 n Slo Shi) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_inward_finiteJoinedBoundaryArmEvent_with_margin_measureReal_gt E mu hFKG hTI hunique hrR L hepsilon
 
@@ -336,7 +336,7 @@ private lemma exists_inward_separated_finiteJoinedBoundaryArmEvent_with_margin_m
   (hrR : r ≤ R)
   (hepsilon : 0 < epsilon) :
 -- imply
-  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift (1 + t)))).image (P.shift (verticalShift z)) (S : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (Slo : Set V) ⊆ E.rightHalfPlaneVertices R ∧ 1 - 2 * Real.sqrt (1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r s (s + t) n Slo Shi) := by
+  ∃ z₀ : Site 2, ∃ z : Int, ∃ n : Nat, let S := L.image (P.shift z₀) let Slo := S.image (P.shift (verticalShift z)) let Shi := (S.image (P.shift (verticalShift (1 + t)))).image (P.shift (verticalShift z)) (S : Set V) ⊆ E.rightHalfPlaneVertices R ∧ (Slo : Set V) ⊆ E.rightHalfPlaneVertices R ∧ 1 - 2 * √(1 - mu.real (P.infiniteSetConnectionWithin (E.rightHalfPlaneVertices r) (S : Set V) (E.rightHalfPlaneBoundaryVertices r))) - 3 * epsilon < mu.real (E.finiteJoinedBoundaryArmEvent r s (s + t) n Slo Shi) := by
 -- proof
   apply StatMech.FK.PeriodicPlanar.PeriodicPlaneEmbedding.exists_inward_separated_finiteJoinedBoundaryArmEvent_with_margin_measureReal_gt E mu hFKG hTI hunique hrR s t L hepsilon
 

@@ -13,7 +13,7 @@ private lemma meta_rpow_le_17 (x : ℝ) (hx : 300 ≤ x) (e : ℝ) (he : e ≤ -
   have hx1 : (1:ℝ) ≤ x := by linarith
   have hx0 : (0:ℝ) ≤ x := by linarith
   have h1 : x ^ e ≤ x ^ (-(1/2):ℝ) := Real.rpow_le_rpow_of_exponent_le hx1 he
-  have s289 : Real.sqrt 289 = 17 := by
+  have s289 : √289 = 17 := by
     rw [show (289:ℝ) = 17^2 by norm_num, Real.sqrt_sq (by norm_num)]
   have hxh : (17:ℝ) ≤ x ^ (1/2:ℝ) := by
     rw [← Real.sqrt_eq_rpow, ← s289]; exact Real.sqrt_le_sqrt (by linarith)

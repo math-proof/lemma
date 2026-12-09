@@ -792,7 +792,9 @@ export async function unstageAll() {
 /**
  * Discard unstaged changes for one file or directory.
  *   - untracked path → `git clean -fd -- <path>` (delete it)
- *   - tracked path   → restore the worktree from HEAD (index left untouched)
+ *   - tracked path   → restore the worktree from the index (staged changes stay)
+ * Restoring from HEAD is a no-op when the worktree already matches HEAD and the
+ * index holds a different staged copy (`MM` in `git status`).
  * A directory can contain both, so run both operations there.
  */
 export async function discardFile(relPath) {
@@ -808,7 +810,7 @@ export async function discardFile(relPath) {
     && statResult.changes.some((f) => !f.untracked && underPath(f));
   if (isDirectory) {
     if (trackedWorktree) {
-      const restored = await runGit(['restore', '--source=HEAD', '--worktree', '--', p]);
+      const restored = await runGit(['restore', '--worktree', '--', p]);
       if (restored.code !== 0) return okOr(restored, 'git restore');
     }
     if (untracked) return okOr(await runGit(['clean', '-fd', '--', p]), 'git clean');
@@ -817,13 +819,13 @@ export async function discardFile(relPath) {
   const isUntracked = statResult.ok && statResult.untracked.some((f) => f.path === p);
   const r = isUntracked
     ? await runGit(['clean', '-fd', '--', p])
-    : await runGit(['restore', '--source=HEAD', '--worktree', '--', p]);
+    : await runGit(['restore', '--worktree', '--', p]);
   return okOr(r, 'discard');
 }
 
-/** Discard ALL unstaged changes (restore tracked from HEAD + clean untracked). */
+/** Discard ALL unstaged changes (restore tracked from the index + clean untracked). */
 export async function discardAll() {
-  const r1 = await runGit(['restore', '--source=HEAD', '--worktree', ':/']);
+  const r1 = await runGit(['restore', '--worktree', ':/']);
   if (r1.code !== 0) return okOr(r1, 'git restore');
   const r2 = await runGit(['clean', '-fd']);
   return okOr(r2, 'git clean');

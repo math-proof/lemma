@@ -10,7 +10,7 @@ open StatMech StatMech.Universality
 @[path]
 private lemma hex_sqrt_pos_eq :
 -- imply
-  0 < Real.sqrt (2 + Real.sqrt 2) := by
+  0 < √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hex_sqrt_pos
 
@@ -30,7 +30,7 @@ private lemma hexChiE_pos_eq :
 @[path]
 private lemma one_div_hexChi_eq :
 -- imply
-  1 / hexChiE = Real.sqrt (2 + Real.sqrt 2) := by
+  1 / hexChiE = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.one_div_hexChi
 
@@ -233,7 +233,7 @@ private lemma hex_connective_constant_eq
   (hdiv : ¬ Summable (fun n => c n * hexChiE ^ n))
   (hconv : ∀ x, 0 ≤ x → x < hexChiE → Summable (fun n => c n * x ^ n)) :
 -- imply
-  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = Real.sqrt (2 + Real.sqrt 2) := by
+  ∃ kappa : ℝ, 0 < kappa ∧ Tendsto (fun n => (c n) ^ ((n : ℝ)⁻¹)) atTop (𝓝 kappa) ∧ kappa = √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hex_connective_constant c hge hsub hdiv hconv
 

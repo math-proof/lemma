@@ -47,7 +47,7 @@ theorem tendsto_sum_card_div :
     Tendsto (fun n : ℕ ↦ (∑ k ∈ Finset.Icc 1 n,
       (Nat.card {I : Ideal (𝓞 F) // Ideal.absNorm I = k} : ℝ)) / n) atTop
       (𝓝 ((2 ^ nrRealPlaces F * (2 * Real.pi) ^ nrComplexPlaces F * Units.regulator F *
-        classNumber F) / (Units.torsionOrder F * Real.sqrt |discr F|))) := by
+        classNumber F) / (Units.torsionOrder F * √(|discr F|)))) := by
   refine ((Ideal.tendsto_norm_le_div_atTop₀ F).comp tendsto_natCast_atTop_atTop).congr fun n ↦ ?_
   simp only [Function.comp_apply, Nat.cast_le, ← Nat.cast_sum]
   congr

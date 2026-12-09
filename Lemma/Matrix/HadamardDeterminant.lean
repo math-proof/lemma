@@ -74,7 +74,7 @@ lemma hadamard_determinant_inequality
   {n : ℕ}
   {A : Matrix (Fin n) (Fin n) ℂ} :
 -- imply
-  ‖A.det‖ ≤ ∏ i : Fin n, Real.sqrt (∑ j : Fin n, Complex.normSq (A i j)) := by
+  ‖A.det‖ ≤ ∏ i : Fin n, √(∑ j : Fin n, Complex.normSq (A i j)) := by
 -- proof
   set v : Fin n → EuclideanSpace ℂ (Fin n) := fun i => WithLp.toLp 2 (fun j => A i j) with hv
   set e : Fin n → EuclideanSpace ℂ (Fin n) := gramSchmidt ℂ v with he
@@ -291,26 +291,26 @@ lemma hadamard_determinant_inequality
     rwa [h2] at h1
   have hle : (‖A.det‖^2 : ℝ) ≤ ∏ i, ∑ j, Complex.normSq (A i j) := by
     rwa [hnormA]
-  have hy_nn : (0 : ℝ) ≤ ∏ i : Fin n, Real.sqrt (∑ j, Complex.normSq (A i j)) := by
+  have hy_nn : (0 : ℝ) ≤ ∏ i : Fin n, √(∑ j, Complex.normSq (A i j)) := by
     apply Finset.prod_nonneg
     intro i _
     exact Real.sqrt_nonneg _
   have hx_nn : (0 : ℝ) ≤ ‖A.det‖ := norm_nonneg _
-  have hsq_y : (∏ i : Fin n, Real.sqrt (∑ j, Complex.normSq (A i j)))^2
+  have hsq_y : (∏ i : Fin n, √(∑ j, Complex.normSq (A i j)))^2
     = ∏ i, ∑ j, Complex.normSq (A i j) := by
-    have h : ∀ i : Fin n, (Real.sqrt (∑ j, Complex.normSq (A i j)))^2
+    have h : ∀ i : Fin n, (√(∑ j, Complex.normSq (A i j)))^2
       = ∑ j, Complex.normSq (A i j) := by
       intro i
       exact Real.sq_sqrt (Finset.sum_nonneg (fun j _ => Complex.normSq_nonneg _))
-    have hprod : (∏ i : Fin n, Real.sqrt (∑ j, Complex.normSq (A i j)))^2
-      = ∏ i : Fin n, (Real.sqrt (∑ j, Complex.normSq (A i j)))^2 := by
+    have hprod : (∏ i : Fin n, √(∑ j, Complex.normSq (A i j)))^2
+      = ∏ i : Fin n, (√(∑ j, Complex.normSq (A i j)))^2 := by
       rw [pow_two, ←Finset.prod_mul_distrib]
       exact Finset.prod_congr rfl (fun i _ => (pow_two _).symm)
     rw [hprod]
     exact Finset.prod_congr rfl (fun i _ => h i)
-  have hx_eq : ‖A.det‖ = Real.sqrt (‖A.det‖^2) := (Real.sqrt_sq hx_nn).symm
-  have hy_eq : (∏ i : Fin n, Real.sqrt (∑ j, Complex.normSq (A i j)))
-    = Real.sqrt ((∏ i : Fin n, Real.sqrt (∑ j, Complex.normSq (A i j)))^2) :=
+  have hx_eq : ‖A.det‖ = √(‖A.det‖ ^ 2) := (Real.sqrt_sq hx_nn).symm
+  have hy_eq : (∏ i : Fin n, √(∑ j, Complex.normSq (A i j)))
+    = √((∏ i : Fin n, √(∑ j, Complex.normSq (A i j))) ^ 2) :=
     (Real.sqrt_sq hy_nn).symm
   rw [hx_eq, hy_eq, hsq_y]
   exact Real.sqrt_le_sqrt hle

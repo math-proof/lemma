@@ -601,11 +601,11 @@ lemma hasDerivAt_neg_inv_4pi_sqrt
 -- given
   (hs : 0 < s) :
 -- imply
-  HasDerivAt (fun s => -1 / (4 * Real.pi * Real.sqrt s)) (1 / (8 * Real.pi * (Real.sqrt s) ^ 3)) s := by
+  HasDerivAt (fun s => -1 / (4 * Real.pi * √s)) (1 / (8 * Real.pi * (√s) ^ 3)) s := by
 -- proof
   have hsqrt_ne := ne_of_gt (Real.sqrt_pos.mpr hs)
   have h_h : HasDerivAt (fun r => -1 / (4 * Real.pi * r))
-    ((-1/(4*Real.pi)) * (-(Real.sqrt s ^ 2)⁻¹)) (Real.sqrt s) := by
+    ((-1/(4*Real.pi)) * (-(√s ^ 2)⁻¹)) (√s) := by
     convert (hasDerivAt_inv hsqrt_ne).const_mul (-1/(4*Real.pi)) using 1; ext r; ring
   convert h_h.comp s (Real.hasDerivAt_sqrt (ne_of_gt hs)) using 1
   field_simp; ring

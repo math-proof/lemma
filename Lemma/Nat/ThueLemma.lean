@@ -129,8 +129,8 @@ lemma thue_lemma_general
   (hcop : Int.gcd a n = 1) :
 -- imply
   ∃ x y : ℤ,
-    (0 : ℤ) < |x| ∧ (|x| : ℝ) < Real.sqrt (n : ℝ) ∧
-    (0 : ℤ) < |y| ∧ (|y| : ℝ) < Real.sqrt (n : ℝ) ∧ x ≡ a * y [ZMOD n] := by
+    (0 : ℤ) < |x| ∧ (|x| : ℝ) < √(n : ℝ) ∧
+    (0 : ℤ) < |y| ∧ (|y| : ℝ) < √(n : ℝ) ∧ x ≡ a * y [ZMOD n] := by
 -- proof
   classical
   have hn0 : (0 : ℤ) ≤ n := by omega
@@ -200,14 +200,14 @@ lemma thue_lemma_general
     have hyN : |y| < ((N : ℕ) : ℤ) :=
       lt_of_le_of_lt hyb (by exact_mod_cast hkN)
     obtain ⟨hx0, hy0⟩ := thue_ne n a x y N hnN hcop' hxN hyN hmod hne
-    have hsqrt : Real.sqrt ((N : ℕ) : ℝ) = (k : ℝ) := by
+    have hsqrt : √((N : ℕ) : ℝ) = (k : ℝ) := by
       have hsqR : ((N : ℕ) : ℝ) = (k : ℝ) ^ 2 := by
         rw [← hsq, Nat.cast_mul, pow_two]
       rw [hsqR]
       exact Real.sqrt_sq (by positivity)
-    have hsqrtN : Real.sqrt ((n : ℤ) : ℝ) = ((k : ℕ) : ℝ) := by
+    have hsqrtN : √((n : ℤ) : ℝ) = ((k : ℕ) : ℝ) := by
       rwa [← hRN]
-    have hxbR : |((x : ℤ) : ℝ)| < Real.sqrt ((n : ℤ) : ℝ) := by
+    have hxbR : |((x : ℤ) : ℝ)| < √((n : ℤ) : ℝ) := by
       rw [hsqrtN, ← Int.cast_abs]
       have h1 : ((|x| : ℤ) : ℝ) ≤ ((((k - 1 : ℕ))) : ℝ) := by
         exact_mod_cast hxb
@@ -249,7 +249,7 @@ lemma thue_lemma_general
           exact_mod_cast h3
         exact lt_of_le_of_lt hxb hlt2
       exact hx0 hx0'
-    have hybR : |((y : ℤ) : ℝ)| < Real.sqrt ((n : ℤ) : ℝ) := by
+    have hybR : |((y : ℤ) : ℝ)| < √((n : ℤ) : ℝ) := by
       rw [hsqrtN, ← Int.cast_abs]
       exact_mod_cast hyk
     exact ⟨x, y, abs_pos.mpr hx0, hxbR, abs_pos.mpr hy0, hybR, hmod⟩
@@ -264,16 +264,16 @@ lemma thue_lemma_general
     have hxN : |x| < ((N : ℕ) : ℤ) := lt_of_le_of_lt hxb hkN
     have hyN : |y| < ((N : ℕ) : ℤ) := lt_of_le_of_lt hyb hkN
     obtain ⟨hx0, hy0⟩ := thue_ne n a x y N hnN hcop' hxN hyN hmod hne
-    have hkR : (k : ℝ) < Real.sqrt ((n : ℤ) : ℝ) := by
+    have hkR : (k : ℝ) < √((n : ℤ) : ℝ) := by
       have h1 : (k : ℝ) ^ 2 < ((N : ℕ) : ℝ) := by
         rw [pow_two]
         exact_mod_cast hlt
       rw [hRN] at h1
       exact (Real.lt_sqrt (by positivity)).mpr h1
-    have hxbR : |((x : ℤ) : ℝ)| < Real.sqrt ((n : ℤ) : ℝ) := by
+    have hxbR : |((x : ℤ) : ℝ)| < √((n : ℤ) : ℝ) := by
       rw [← Int.cast_abs]
       exact lt_of_le_of_lt (by exact_mod_cast hxb) hkR
-    have hybR : |((y : ℤ) : ℝ)| < Real.sqrt ((n : ℤ) : ℝ) := by
+    have hybR : |((y : ℤ) : ℝ)| < √((n : ℤ) : ℝ) := by
       rw [← Int.cast_abs]
       exact lt_of_le_of_lt (by exact_mod_cast hyb) hkR
     exact ⟨x, y, abs_pos.mpr hx0, hxbR, abs_pos.mpr hy0, hybR, hmod⟩
@@ -294,8 +294,8 @@ lemma thue_lemma
   (hcop : Int.gcd a n = 1) :
 -- imply
   ∃ x y : ℤ,
-    (0 : ℤ) < |x| ∧ (|x| : ℝ) < Real.sqrt (n : ℝ) ∧
-    (0 : ℤ) < |y| ∧ (|y| : ℝ) < Real.sqrt (n : ℝ) ∧ x ≡ a * y [ZMOD n] :=
+    (0 : ℤ) < |x| ∧ (|x| : ℝ) < √(n : ℝ) ∧
+    (0 : ℤ) < |y| ∧ (|y| : ℝ) < √(n : ℝ) ∧ x ≡ a * y [ZMOD n] :=
 -- proof
   thue_lemma_general a n hn hcop
 

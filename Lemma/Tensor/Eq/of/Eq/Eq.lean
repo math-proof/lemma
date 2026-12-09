@@ -72,9 +72,9 @@ private lemma fastformer
   {i : Fin n}
   {j : Fin d}
 -- given
-  (h : ∀ i j, V' i j = (∑ r, Real.exp ((∑ c, K' r c * w c) / Real.sqrt d) / (∑ q, Real.exp ((∑ c, K' q c * w c) / Real.sqrt d)) * K' r j) * V i j) :
+  (h : ∀ i j, V' i j = (∑ r, Real.exp ((∑ c, K' r c * w c) / √d) / (∑ q, Real.exp ((∑ c, K' q c * w c) / √d)) * K' r j) * V i j) :
 -- imply
-  V' i j = V i j * (∑ r, K' r j * Real.exp ((∑ c, K' r c * w c) / Real.sqrt d)) / ∑ q, Real.exp ((∑ c, K' q c * w c) / Real.sqrt d) := by
+  V' i j = V i j * (∑ r, K' r j * Real.exp ((∑ c, K' r c * w c) / √d)) / ∑ q, Real.exp ((∑ c, K' q c * w c) / √d) := by
 -- proof
   rw [h, mul_comm, mul_div_assoc, Finset.sum_div]
   congr 1

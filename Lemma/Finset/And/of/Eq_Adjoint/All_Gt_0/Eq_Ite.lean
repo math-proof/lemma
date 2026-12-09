@@ -10,7 +10,7 @@ private lemma l11
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))
-  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((Real.sqrt (RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
+  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((√(RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
 -- imply
   A 1 0 = L 0 0 * L 1 0 ∧ 0 < L 1 1 ∧ A 1 1 = ((‖L 1 0‖ ^ 2 + ‖L 1 1‖ ^ 2 : ℝ) : ℂ) := by
 -- proof
@@ -46,7 +46,7 @@ private lemma l00
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))
-  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((Real.sqrt (RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
+  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((√(RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
 -- imply
   0 < L 0 0 ∧ A 0 0 = L 0 0 ^ 2 := by
 -- proof
@@ -72,7 +72,7 @@ private lemma l22
 -- given
   (h₀ : Aᴴ = A)
   (h₁ : ∀ x : Fin (n + 3) → ℂ, x ≠ 0 → 0 < star x ⬝ᵥ (A *ᵥ x))
-  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((Real.sqrt (RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
+  (h₂ : ∀ i j, L i j = if j < i then (A i j - ∑ k ∈ Finset.Iio j, L i k * star (L j k)) / L j j else if j = i then ((√(RCLike.re (A i i) - ∑ k ∈ Finset.Iio i, ‖L i k‖ ^ 2) : ℝ) : ℂ) else 0) :
 -- imply
   A 2 0 = L 0 0 * L 2 0 ∧ A 2 1 = star (L 1 0) * L 2 0 + L 1 1 * L 2 1 ∧ 0 < L 2 2 ∧ A 2 2 = ((‖L 2 0‖ ^ 2 + ‖L 2 1‖ ^ 2 + ‖L 2 2‖ ^ 2 : ℝ) : ℂ) := by
 -- proof

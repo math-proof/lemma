@@ -78,7 +78,7 @@ lemma real_same_sign_same_square_class
     obtain ⟨ha', hb'⟩ | ⟨ha', hb'⟩ := mul_pos_iff.mp hab
     · left; exact ⟨ha', hb'⟩
     · right; exact ⟨ha', hb'⟩
-  refine ⟨Real.sqrt (a / b), ?_, ?_⟩
+  refine ⟨√(a / b), ?_, ?_⟩
   · exact ne_of_gt (Real.sqrt_pos.mpr hab')
   · rw [Real.sq_sqrt hab'.le]; field_simp
 

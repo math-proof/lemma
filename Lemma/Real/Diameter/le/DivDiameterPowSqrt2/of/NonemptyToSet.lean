@@ -16,7 +16,7 @@ private lemma main
 -- given
   (hB: B.toSet.Nonempty) :
 -- imply
-  ∀ B' ∈ subdivide_iter B k, B'.diameter ≤ B.diameter / (Real.sqrt 2) ^ k :=
+  ∀ B' ∈ subdivide_iter B k, B'.diameter ≤ B.diameter / (√2) ^ k :=
 -- proof
   Box.diameter_subdivide_iter B hB k
 

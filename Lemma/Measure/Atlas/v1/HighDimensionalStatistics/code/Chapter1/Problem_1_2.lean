@@ -15,7 +15,7 @@ lemma problem_1_2a_mgf_chi_squared
 -- given
   (hs : s < 1 / 2) :
 -- imply
-  mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s = Real.exp (-s) / Real.sqrt (1 - 2 * s) := by
+  mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s = Real.exp (-s) / √(1 - 2 * s) := by
 -- proof
   simp only [mgf, stdGaussianMeasure]
   rw [integral_gaussianReal_eq_integral_smul (one_ne_zero)]
@@ -81,7 +81,7 @@ lemma problem_1_2b_mgf_bound
   (hs_pos : 0 < s)
   (hs_lt : s < 1 / 2) :
 -- imply
-  Real.exp (-s) / Real.sqrt (1 - 2 * s) ≤ Real.exp (s ^ 2 / (1 - 2 * s)) := by
+  Real.exp (-s) / √(1 - 2 * s) ≤ Real.exp (s ^ 2 / (1 - 2 * s)) := by
 -- proof
   have h_pos : (0 : ℝ) < 1 - 2 * s := by linarith
   have hkey : -s - 1/2 * Real.log (1 - 2 * s) ≤ s ^ 2 / (1 - 2 * s) := by
@@ -105,7 +105,7 @@ lemma problem_1_2b_mgf_bound
         rw [(deriv_helper_p12b x (by linarith [hx.2])).deriv]
         exact div_nonneg (mul_nonneg (by positivity) (sq_nonneg x)) (sq_nonneg _)))
       (left_mem_Icc.mpr hs_pos.le) (right_mem_Icc.mpr hs_pos.le) hs_pos.le
-  have hsqrt : Real.sqrt (1 - 2 * s) = Real.exp (1/2 * Real.log (1 - 2 * s)) := by
+  have hsqrt : √(1 - 2 * s) = Real.exp (1/2 * Real.log (1 - 2 * s)) := by
     rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos h_pos]; ring_nf
   rw [hsqrt, Real.exp_neg]
   have h1 : (Real.exp s)⁻¹ / Real.exp (1/2 * Real.log (1 - 2 * s)) =
@@ -127,10 +127,10 @@ lemma problem_1_2c_tail_bound
 -- given
   (ht : 0 < t) :
 -- imply
-  (stdGaussianMeasure {x : ℝ | x ^ 2 - 1 > 2 * t + 2 * Real.sqrt t}).toReal ≤ Real.exp (-t) := by
+  (stdGaussianMeasure {x : ℝ | x ^ 2 - 1 > 2 * t + 2 * √t}).toReal ≤ Real.exp (-t) := by
 -- proof
-  set u := 2 * t + 2 * Real.sqrt t with hu_def
-  set s₀ := (t + Real.sqrt t) / (u + 1) with hs₀_def
+  set u := 2 * t + 2 * √t with hu_def
+  set s₀ := (t + √t) / (u + 1) with hs₀_def
   have hsqrt := Real.sqrt_nonneg t
   have hsqrt_pos := Real.sqrt_pos.mpr ht
   have hval : 0 < u + 1 := by simp [hu_def]; linarith
@@ -176,37 +176,37 @@ lemma problem_1_2c_tail_bound
       exact integrable_exp_neg_mul_sq (by linarith)
     exact measure_ge_le_exp_mul_mgf u hs₀_pos.le hint
   have hmgf : mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s₀ =
-    rexp (-s₀) / Real.sqrt (1 - 2 * s₀) := problem_1_2a_mgf_chi_squared s₀ hs₀_lt
-  have h_s0_times_up1 : s₀ * (u + 1) = t + Real.sqrt t := by
+    rexp (-s₀) / √(1 - 2 * s₀) := problem_1_2a_mgf_chi_squared s₀ hs₀_lt
+  have h_s0_times_up1 : s₀ * (u + 1) = t + √t := by
     rw [hs₀_def]; field_simp
   have h_1m2s : 1 - 2 * s₀ = 1 / (u + 1) := by
     rw [hs₀_def]; field_simp; ring
   calc (stdGaussianMeasure {x : ℝ | x ^ 2 - 1 > u}).toReal
     ≤ stdGaussianMeasure.real {x : ℝ | u ≤ x ^ 2 - 1} := hmon
     _ ≤ rexp (-s₀ * u) * mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s₀ := hchernoff
-    _ = rexp (-s₀ * u) * (rexp (-s₀) / Real.sqrt (1 - 2 * s₀)) := by rw [hmgf]
-    _ = rexp (-(s₀ * u + s₀)) / Real.sqrt (1 - 2 * s₀) := by
+    _ = rexp (-s₀ * u) * (rexp (-s₀) / √(1 - 2 * s₀)) := by rw [hmgf]
+    _ = rexp (-(s₀ * u + s₀)) / √(1 - 2 * s₀) := by
       rw [show rexp (-s₀ * u) * (rexp (-s₀) / √(1 - 2 * s₀)) =
         rexp (-s₀ * u) * rexp (-s₀) / √(1 - 2 * s₀) from mul_div_assoc' _ _ _]
       congr 1; rw [← Real.exp_add]; congr 1; ring
-    _ = rexp (-(t + Real.sqrt t)) / Real.sqrt (1 / (u + 1)) := by
+    _ = rexp (-(t + √t)) / √(1 / (u + 1)) := by
       rw [show s₀ * u + s₀ = s₀ * (u + 1) by ring, h_s0_times_up1, h_1m2s]
-    _ = rexp (-(t + Real.sqrt t)) * Real.sqrt (u + 1) := by
+    _ = rexp (-(t + √t)) * √(u + 1) := by
       rw [Real.sqrt_div' 1 (by positivity), Real.sqrt_one, one_div]
       simp [div_eq_mul_inv, inv_inv]
     _ ≤ rexp (-t) := by
-      have hsqrt_le : Real.sqrt (u + 1) ≤ rexp (Real.sqrt t) := by
-        rw [hu_def, show 2 * t + 2 * Real.sqrt t + 1 = u + 1 from by rw [hu_def]]
+      have hsqrt_le : √(u + 1) ≤ rexp (√t) := by
+        rw [hu_def, show 2 * t + 2 * √t + 1 = u + 1 from by rw [hu_def]]
         rw [← Real.sqrt_sq (exp_pos _).le]
         apply Real.sqrt_le_sqrt
         rw [sq, ← Real.exp_add, ← two_mul]
-        have h := quadratic_le_exp_of_nonneg (by linarith : 0 ≤ 2 * Real.sqrt t)
-        have hsq : Real.sqrt t ^ 2 = t := Real.sq_sqrt ht.le
+        have h := quadratic_le_exp_of_nonneg (by linarith : 0 ≤ 2 * √t)
+        have hsq : √t ^ 2 = t := Real.sq_sqrt ht.le
         rw [hu_def]; nlinarith
-      calc rexp (-(t + Real.sqrt t)) * Real.sqrt (u + 1)
-        ≤ rexp (-(t + Real.sqrt t)) * rexp (Real.sqrt t) :=
+      calc rexp (-(t + √t)) * √(u + 1)
+        ≤ rexp (-(t + √t)) * rexp (√t) :=
           mul_le_mul_of_nonneg_left hsqrt_le (exp_pos _).le
-        _ = rexp (-(t + Real.sqrt t) + Real.sqrt t) := (Real.exp_add _ _).symm
+        _ = rexp (-(t + √t) + √t) := (Real.exp_add _ _).symm
         _ = rexp (-t) := by ring_nf
 
 /--
@@ -227,7 +227,7 @@ lemma problem_1_2d_chi_squared_concentration
   (hδ_pos : 0 < δ)
   (hδ_lt : δ < 1) :
 -- imply
-  (μ {ω | ∑ i, (Z i ω) ^ 2 > (n : ℝ) + 2 * Real.sqrt ((n : ℝ) * Real.log (1 / δ)) + 2 * Real.log (1 / δ)}).toReal ≤ δ := by
+  (μ {ω | ∑ i, (Z i ω) ^ 2 > (n : ℝ) + 2 * √((n : ℝ) * Real.log (1 / δ)) + 2 * Real.log (1 / δ)}).toReal ≤ δ := by
 -- proof
   set logdelta := Real.log (1 / δ) with hlogdelta_def
   have hlog : 0 < logdelta := by
@@ -245,12 +245,12 @@ lemma problem_1_2d_chi_squared_concentration
     (by measurability : Measurable (fun x : ℝ => x ^ 2 - 1)).comp (hZ_meas i)
   have hY_indep : iIndepFun Y μ :=
     hZ_indep.comp (fun _ => fun x => x ^ 2 - 1) (fun _ => by measurability)
-  set u := 2 * Real.sqrt ((n : ℝ) * logdelta) + 2 * logdelta with hu_def
+  set u := 2 * √((n : ℝ) * logdelta) + 2 * logdelta with hu_def
   have hsum_eq : ∀ ω, ∑ i, (Z i ω) ^ 2 = (n : ℝ) + ∑ i, Y i ω := by
     intro ω; simp only [Y, Function.comp]
     simp [Finset.sum_sub_distrib, Finset.card_univ]
   have hmon : (μ {ω | ∑ i, (Z i ω) ^ 2 >
-    (n : ℝ) + 2 * Real.sqrt ((n : ℝ) * logdelta) + 2 * logdelta}).toReal ≤
+    (n : ℝ) + 2 * √((n : ℝ) * logdelta) + 2 * logdelta}).toReal ≤
     μ.real {ω | u ≤ (fun ω => ∑ i, Y i ω) ω} := by
     simp only [Measure.real]
     apply ENNReal.toReal_mono (measure_ne_top _ _)
@@ -259,8 +259,8 @@ lemma problem_1_2d_chi_squared_concentration
     simp only [mem_setOf_eq] at *
     have := hsum_eq ω
     linarith
-  set a := Real.sqrt logdelta with ha_def
-  set b := Real.sqrt (n : ℝ) with hb_def
+  set a := √logdelta with ha_def
+  set b := √(n : ℝ) with hb_def
   set s := a / (b + 2 * a) with hs_def
   have ha_pos : 0 < a := Real.sqrt_pos.mpr hlog
   have hb_pos : 0 < b := Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn_pos)
@@ -343,8 +343,8 @@ lemma problem_1_2d_chi_squared_concentration
       exact h2
     exact congr_fun (mgf_congr_identDistrib hident) s
   have hmgf_val : mgf (fun x : ℝ => x ^ 2 - 1) stdGaussianMeasure s =
-    rexp (-s) / Real.sqrt (1 - 2 * s) := problem_1_2a_mgf_chi_squared s hs_lt
-  have hmgf_bound : rexp (-s) / Real.sqrt (1 - 2 * s) ≤ rexp (s ^ 2 / (1 - 2 * s)) :=
+    rexp (-s) / √(1 - 2 * s) := problem_1_2a_mgf_chi_squared s hs_lt
+  have hmgf_bound : rexp (-s) / √(1 - 2 * s) ≤ rexp (s ^ 2 / (1 - 2 * s)) :=
     problem_1_2b_mgf_bound s hs_pos hs_lt
   have hmgf_sum_bound : mgf (fun ω => ∑ i, Y i ω) μ s ≤
     rexp ((n : ℝ) * s ^ 2 / (1 - 2 * s)) := by
@@ -352,7 +352,7 @@ lemma problem_1_2d_chi_squared_concentration
     have h1 : ∏ i : Fin n, mgf (Y i) μ s = (mgf (fun x : ℝ => x ^ 2 - 1) stdGaussianMeasure s) ^ n := by
       simp [hmgf_each, Finset.prod_const, Finset.card_univ]
     rw [h1, hmgf_val]
-    calc (rexp (-s) / Real.sqrt (1 - 2 * s)) ^ n
+    calc (rexp (-s) / √(1 - 2 * s)) ^ n
       ≤ (rexp (s ^ 2 / (1 - 2 * s))) ^ n := by
         apply pow_le_pow_left₀ (by positivity) hmgf_bound
       _ = rexp ((n : ℝ) * (s ^ 2 / (1 - 2 * s))) := by
@@ -373,7 +373,7 @@ lemma problem_1_2d_chi_squared_concentration
     field_simp
     rw [← hb_sq, ← ha_sq]; ring
   calc (μ {ω | ∑ i, (Z i ω) ^ 2 >
-    (n : ℝ) + 2 * Real.sqrt ((n : ℝ) * logdelta) + 2 * logdelta}).toReal
+    (n : ℝ) + 2 * √((n : ℝ) * logdelta) + 2 * logdelta}).toReal
     ≤ μ.real {ω | u ≤ (fun ω => ∑ i, Y i ω) ω} := hmon
     _ ≤ rexp (-s * u) * mgf (fun ω => ∑ i, Y i ω) μ s := hchernoff
     _ ≤ rexp (-s * u) * rexp ((n : ℝ) * s ^ 2 / (1 - 2 * s)) := by

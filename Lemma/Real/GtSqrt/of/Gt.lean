@@ -8,7 +8,7 @@ private lemma main
   (hy : 0 ≤ y)
   (h : x > y) :
 -- imply
-  Real.sqrt x > Real.sqrt y := by
+  √x > √y := by
 -- proof
   exact Real.sqrt_lt_sqrt hy h
 

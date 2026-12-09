@@ -46,22 +46,22 @@ lemma generalizedFibonacci_binet
 -- given
   (hW : ∀ k, W (k + 2) = p * W (k + 1) + W k) :
 -- imply
-  W n = (W 1 - W 0 * ((p - Real.sqrt (p ^ 2 + 4)) / 2)) / Real.sqrt (p ^ 2 + 4) *
-    ((p + Real.sqrt (p ^ 2 + 4)) / 2) ^ n +
-    (W 0 * ((p + Real.sqrt (p ^ 2 + 4)) / 2) - W 1) / Real.sqrt (p ^ 2 + 4) *
-    ((p - Real.sqrt (p ^ 2 + 4)) / 2) ^ n := by
+  W n = (W 1 - W 0 * ((p - √(p ^ 2 + 4)) / 2)) / √(p ^ 2 + 4) *
+    ((p + √(p ^ 2 + 4)) / 2) ^ n +
+    (W 0 * ((p + √(p ^ 2 + 4)) / 2) - W 1) / √(p ^ 2 + 4) *
+    ((p - √(p ^ 2 + 4)) / 2) ^ n := by
 -- proof
-  have hs2 : Real.sqrt (p ^ 2 + 4) ^ 2 = p ^ 2 + 4 := Real.sq_sqrt (by positivity)
-  have hs : Real.sqrt (p ^ 2 + 4) ≠ 0 := (Real.sqrt_pos.mpr (by positivity)).ne'
+  have hs2 : √(p ^ 2 + 4) ^ 2 = p ^ 2 + 4 := Real.sq_sqrt (by positivity)
+  have hs : √(p ^ 2 + 4) ≠ 0 := (Real.sqrt_pos.mpr (by positivity)).ne'
   rw [MetaMathlibExt.binet_closed_form_second_order
     (u := W) (P := p) (Q := -1)
-    (α := (p + Real.sqrt (p ^ 2 + 4)) / 2)
-    (β := (p - Real.sqrt (p ^ 2 + 4)) / 2)
+    (α := (p + √(p ^ 2 + 4)) / 2)
+    (β := (p - √(p ^ 2 + 4)) / 2)
     (n := n)
     (by linear_combination hs2 / 4)
     (by linear_combination hs2 / 4) (fun h => hs (by linarith)) (fun k => by rw [hW]; ring)]
-  rw [show (p + Real.sqrt (p ^ 2 + 4)) / 2 - (p - Real.sqrt (p ^ 2 + 4)) / 2 =
-    Real.sqrt (p ^ 2 + 4) by ring]
+  rw [show (p + √(p ^ 2 + 4)) / 2 - (p - √(p ^ 2 + 4)) / 2 =
+    √(p ^ 2 + 4) by ring]
   ring
 
 end MetaMathlibExt
@@ -246,10 +246,10 @@ lemma generalizedFibonacci_tendsto_ratio
   (hW : ∀ k, W (k + 2) = p * W (k + 1) + W k) :
 -- imply
   Filter.Tendsto (fun k => W (k + 1) / W k) Filter.atTop
-    (nhds ((p + Real.sqrt (p ^ 2 + 4)) / 2)) := by
+    (nhds ((p + √(p ^ 2 + 4)) / 2)) := by
 -- proof
   have hWBN := fun k => generalizedFibonacci_binet (n := k) hW
-  set s : ℝ := Real.sqrt (p ^ 2 + 4) with hsdef
+  set s : ℝ := √(p ^ 2 + 4) with hsdef
   set α : ℝ := (p + s) / 2 with hαdef
   set β : ℝ := (p - s) / 2 with hβdef
   set Acoef : ℝ := (W 1 - W 0 * β) / s with hAdef
@@ -322,14 +322,12 @@ lemma generalizedFibonacci_binet_cassini_and_ratio_limit
   (hFrec : ∀ k : ℤ, F (k + 2) = (p : ℝ) * F (k + 1) + F k) :
 -- imply
   (W n =
-    ((((b : ℝ) - (a : ℝ) * (((p : ℝ) - Real.sqrt ((p : ℝ) ^ 2 + 4)) / 2)) / Real.sqrt
-    ((p : ℝ) ^ 2 + 4)) * ((((p : ℝ) + Real.sqrt ((p : ℝ) ^ 2 + 4)) / 2) ^ n) +
-    (((a : ℝ) * (((p : ℝ) + Real.sqrt ((p : ℝ) ^ 2 + 4)) / 2) - (b : ℝ)) / Real.sqrt
-    ((p : ℝ) ^ 2 + 4)) * ((((p : ℝ) - Real.sqrt ((p : ℝ) ^ 2 + 4)) / 2) ^ n)) ∧ F (m - 2) * W
+    ((((b : ℝ) - (a : ℝ) * (((p : ℝ) - √((p : ℝ) ^ 2 + 4)) / 2)) / √((p : ℝ) ^ 2 + 4)) * ((((p : ℝ) + √((p : ℝ) ^ 2 + 4)) / 2) ^ n) +
+    (((a : ℝ) * (((p : ℝ) + √((p : ℝ) ^ 2 + 4)) / 2) - (b : ℝ)) / √((p : ℝ) ^ 2 + 4)) * ((((p : ℝ) - √((p : ℝ) ^ 2 + 4)) / 2) ^ n)) ∧ F (m - 2) * W
     (n - 2) - F (m - 3) * W (n - 1) = (-1 : ℝ) ^ (m - 1) * W (n - m + 1) ∧ W n * W (n + 2) - W
     (n + 1) ^ 2 = (-1 : ℝ) ^ n * ((a : ℝ) ^ 2 + (p : ℝ) * (a : ℝ) * (b : ℝ) - (b : ℝ) ^ 2) ∧
     Filter.Tendsto (fun k : ℕ => W (↑k + 1) / W ↑k) Filter.atTop
-    (nhds ((((p : ℝ) + Real.sqrt ((p : ℝ) ^ 2 + 4)) / 2)))) := by
+    (nhds ((((p : ℝ) + √((p : ℝ) ^ 2 + 4)) / 2)))) := by
 -- proof
   have hpR : (0 : ℝ) < p := by
     have : (1 : ℝ) ≤ p := by exact_mod_cast hp

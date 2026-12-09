@@ -533,7 +533,7 @@ private lemma fkRectBoundaryRunWeight_eq_eq
   (hW : 0 < W)
   (layers : List (Bool × (Bool × Fin W -> Bool))) :
 -- imply
-  fkRectBoundaryRunWeight hW q state layers = Real.sqrt q ^ fkRectBoundaryRunOpenCount layers * q ^ fkRectBoundaryRunClosedCount hW state layers := by
+  fkRectBoundaryRunWeight hW q state layers = √q ^ fkRectBoundaryRunOpenCount layers * q ^ fkRectBoundaryRunClosedCount hW state layers := by
 -- proof
   apply StatMech.FrontierD.fkRectBoundaryRunWeight_eq hW q state layers
 
@@ -1124,7 +1124,7 @@ private lemma fkRectBoundaryTransferCoefficient_eq_eq
   {q : Real}
   {omega : R.Configuration} :
 -- imply
-  fkRectBoundaryTransferCoefficient R q omega = Real.sqrt q ^ fkRectOpenEdgeCount R omega * q ^ fkRectBoundaryTransferClusterCount R omega := by
+  fkRectBoundaryTransferCoefficient R q omega = √q ^ fkRectOpenEdgeCount R omega * q ^ fkRectBoundaryTransferClusterCount R omega := by
 -- proof
   apply StatMech.FrontierD.fkRectBoundaryTransferCoefficient_eq R q omega
 

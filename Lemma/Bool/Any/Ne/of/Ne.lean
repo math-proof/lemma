@@ -10,7 +10,8 @@ private lemma main
 -- imply
   ∃ i : Fin n, A[i] ≠ B[i] :=
 -- proof
-  not_forall.mp (fun h' => h ((Eq.is.All_EqGetS A B).mpr h'))
+  not_forall.mp (fun h' => h (Eq.of.All_EqGetS h'))
 
 
 -- created on 2023-05-01
+-- updated on 2026-12-09

@@ -11,12 +11,12 @@ private lemma main
   (h₀ : 0 < n) :
 -- imply
   (∫ x in (0 : ℝ)..(Real.pi / 2), Real.cos x ^ (n - 1)) =
-    Real.sqrt Real.pi * Real.Gamma ((n : ℝ) / 2) /
+    √(Real.pi) * Real.Gamma ((n : ℝ) / 2) /
       (2 * Real.Gamma ((n : ℝ) / 2 + 1 / 2)) := by
 -- proof
   have hpow (k : ℕ) :
     (∫ x in (0 : ℝ)..(Real.pi / 2), Real.cos x ^ k) =
-      Real.sqrt Real.pi * Real.Gamma ((k + 1 : ℝ) / 2) /
+      √(Real.pi) * Real.Gamma ((k + 1 : ℝ) / 2) /
         (2 * Real.Gamma ((k + 2 : ℝ) / 2)) := by
     induction k using Nat.twoStepInduction with
     | zero =>
@@ -29,7 +29,7 @@ private lemma main
       simp only [pow_one, integral_cos, Real.sin_zero, Real.sin_pi_div_two, Nat.cast_one]
       have hnum : Real.Gamma ((1 + 1) / 2) = 1 := by
         norm_num [Real.Gamma_one]
-      have hden : Real.Gamma ((1 + 2) / 2) = Real.sqrt Real.pi / 2 := by
+      have hden : Real.Gamma ((1 + 2) / 2) = √(Real.pi) / 2 := by
         have hshift : (1 + 2) / 2 = (1 : ℝ) / 2 + 1 := by
           norm_num
         rw [hshift, Real.Gamma_add_one (by norm_num), Real.Gamma_one_half_eq]

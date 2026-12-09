@@ -581,7 +581,7 @@ private lemma hlhr_coordRun_geometry_eq
 @[path]
 private lemma hlhr_halfStep_zero_re_eq :
 -- imply
-  (halfStep 0).re = Real.sqrt 3 / 4 := by
+  (halfStep 0).re = √3 / 4 := by
 -- proof
   apply StatMech.Universality.hlhr_halfStep_zero_re
 
@@ -591,7 +591,7 @@ private lemma hlhr_halfStep_zero_re_eq :
 @[path]
 private lemma hlhr_halfStep_two_re_eq :
 -- imply
-  (halfStep 2).re = -(Real.sqrt 3 / 4) := by
+  (halfStep 2).re = -(√3 / 4) := by
 -- proof
   apply StatMech.Universality.hlhr_halfStep_two_re
 
@@ -602,7 +602,7 @@ private lemma hlhr_halfStep_two_re_eq :
 private lemma hlhr_eisenstein_horizontal_eq
   {d : HexReturnCoord} :
 -- imply
-  (2 * (d.value * halfStep 0)).re = (Real.sqrt 3 / 2) * (d.x - d.y) := by
+  (2 * (d.value * halfStep 0)).re = (√3 / 2) * (d.x - d.y) := by
 -- proof
   apply StatMech.Universality.hlhr_eisenstein_horizontal d
 
@@ -616,7 +616,7 @@ private lemma hlhr_height_eq_latticeHeight_eq
 -- given
   (hlegal : (ofTurns 0 0 ts).LegalTurns) :
 -- imply
-  hlhr_height 0 ts k = Real.sqrt 3 / 4 + (Real.sqrt 3 / 2) * hlhr_latticeHeight ts k := by
+  hlhr_height 0 ts k = √3 / 4 + (√3 / 2) * hlhr_latticeHeight ts k := by
 -- proof
   apply StatMech.Universality.hlhr_height_eq_latticeHeight ts hlegal k
 
@@ -641,7 +641,7 @@ private lemma hlhr_intervalSpan_eq_latticeWidth_eq
 -- given
   (hlegal : (ofTurns 0 0 ts).LegalTurns) :
 -- imply
-  hlhr_intervalSpan (hlhr_height 0 ts) p = (Real.sqrt 3 / 2) * hlhr_latticeWidth ts p := by
+  hlhr_intervalSpan (hlhr_height 0 ts) p = (√3 / 2) * hlhr_latticeWidth ts p := by
 -- proof
   apply StatMech.Universality.hlhr_intervalSpan_eq_latticeWidth ts hlegal p
 

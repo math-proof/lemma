@@ -5,6 +5,13 @@ import Lemma.Hyperreal.InfinitePos.is.Infinite.Gt_0
 open Hyperreal Int
 
 
+/--
+attribute generated:
+- [path](?lemma=Hyperreal.Infinite.is.All_GtAbs)
+- [comm](?lemma=Hyperreal.All_GtAbs.is.Infinite)
+- [mp](?lemma=Hyperreal.All_GtAbs.of.Infinite)
+- [mpr](?lemma=Hyperreal.Infinite.of.All_GtAbs)
+-/
 @[path, comm, mp, mpr]
 private lemma main
 -- given
@@ -16,7 +23,7 @@ private lemma main
     constructor
     ·
       intro hInf ⟨δ, hδ⟩
-      have hPos := (InfinitePos.is.Infinite.Gt_0 x).mpr ⟨hInf, h⟩
+      have hPos := InfinitePos.of.Infinite.Gt_0 hInf h
       have := (InfinitePos.is.All_Gt.pos x).mp hPos ⟨δ, hδ⟩
       simpa [EqAbs.of.Gt_0 h] using this
     ·
@@ -29,7 +36,7 @@ private lemma main
     constructor
     ·
       intro hInf ⟨δ, hδ⟩
-      have hNeg := (InfiniteNeg.is.Infinite.Lt_0 x).mpr ⟨hInf, h⟩
+      have hNeg := InfiniteNeg.of.Infinite.Lt_0 hInf h
       have hlt := (InfiniteNeg.is.All_Lt.neg x).mp hNeg ⟨-δ, by linarith⟩
       simp [Abs.eq.Neg.of.Lt_0 h] at hlt ⊢
       linarith [hlt, hδ]
@@ -50,4 +57,4 @@ private lemma main
 
 
 -- created on 2025-12-10
--- updated on 2025-12-25
+-- updated on 2026-12-09

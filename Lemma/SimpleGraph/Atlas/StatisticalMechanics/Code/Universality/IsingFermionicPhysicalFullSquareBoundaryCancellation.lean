@@ -254,7 +254,7 @@ private lemma isingFermionicBoundaryVertexNormSqFactor_pos_eq :
 @[path]
 private lemma isingFermionic_halfDiagonal_mul_boundaryVertexNormSqFactor_eq :
 -- imply
-  Real.sqrt 2 / 2 * isingFermionicBoundaryVertexNormSqFactor = isingFermionicGhostCoefficient := by
+  √2 / 2 * isingFermionicBoundaryVertexNormSqFactor = isingFermionicGhostCoefficient := by
 -- proof
   apply StatMech.Universality.isingFermionic_halfDiagonal_mul_boundaryVertexNormSqFactor
 
@@ -284,7 +284,7 @@ private lemma fkIsingSquareWiredBoundaryVertexSquareRepresentative_halfDiagonal_
 -- given
   (hn : 0 < n) :
 -- imply
-  Real.sqrt 2 / 2 * Complex.normSq (fkIsingSquareWiredBoundaryVertexSquareRepresentative n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareWiredPrimitiveIncrement n hn (.dart (fkIsingSquarePerimeterEdge n side k, fkIsingSquarePerimeterRetainedSide side)) := by
+  √2 / 2 * Complex.normSq (fkIsingSquareWiredBoundaryVertexSquareRepresentative n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareWiredPrimitiveIncrement n hn (.dart (fkIsingSquarePerimeterEdge n side k, fkIsingSquarePerimeterRetainedSide side)) := by
 -- proof
   apply StatMech.Universality.fkIsingSquareWiredBoundaryVertexSquareRepresentative_halfDiagonal_normSq n hn side k
 

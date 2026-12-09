@@ -265,7 +265,7 @@ private lemma fkIsingSquareBoundaryLayerInward_directedTangent_eq
 private lemma fkIsingSquareBoundaryLayerNormal_mul_edgeSumFactor_sq_eq
   {side : FKIsingSquareBoundarySide} :
 -- imply
-  fkIsingSquareBoundaryLayerNormal side * (1 + isingLambda⁻¹) ^ 2 = ((2 + Real.sqrt 2 : Real) : Complex) * match side with := by
+  fkIsingSquareBoundaryLayerNormal side * (1 + isingLambda⁻¹) ^ 2 = ((2 + √2 : Real) : Complex) * match side with := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryLayerNormal_mul_edgeSumFactor_sq side
 
@@ -321,7 +321,7 @@ private lemma fkIsingSquareBoundaryLayerVertexFermion_exists_nonnegative_square_
 @[path]
 private lemma isingFermionicBoundaryVertexNormalization_sq_mul_edgeSumNormSq_eq :
 -- imply
-  isingFermionicBoundaryVertexNormalization ^ 2 * (2 + Real.sqrt 2) = isingFermionicBoundaryVertexNormSqFactor := by
+  isingFermionicBoundaryVertexNormalization ^ 2 * (2 + √2) = isingFermionicBoundaryVertexNormSqFactor := by
 -- proof
   apply StatMech.Universality.isingFermionicBoundaryVertexNormalization_sq_mul_edgeSumNormSq
 
@@ -331,7 +331,7 @@ private lemma isingFermionicBoundaryVertexNormalization_sq_mul_edgeSumNormSq_eq 
 @[path]
 private lemma isingLambda_inv_val_eq :
 -- imply
-  isingLambda⁻¹ = (1 - Complex.I) / (Real.sqrt 2 : Complex) := by
+  isingLambda⁻¹ = (1 - Complex.I) / (√2 : Complex) := by
 -- proof
   apply StatMech.Universality.isingLambda_inv_val
 
@@ -341,7 +341,7 @@ private lemma isingLambda_inv_val_eq :
 @[path]
 private lemma isingLambda_one_add_inv_normSq_eq :
 -- imply
-  Complex.normSq (1 + isingLambda⁻¹) = 2 + Real.sqrt 2 := by
+  Complex.normSq (1 + isingLambda⁻¹) = 2 + √2 := by
 -- proof
   apply StatMech.Universality.isingLambda_one_add_inv_normSq
 
@@ -416,7 +416,7 @@ private lemma fkIsingSquareBoundaryLayer_halfDiagonal_normSq_eq
 -- given
   (hn : 0 < n) :
 -- imply
-  Real.sqrt 2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareBoundaryLayerInwardIncrement n hn side k := by
+  √2 / 2 * Complex.normSq (fkIsingSquareBoundaryLayerVertexFermion n hn side k) = isingFermionicGhostCoefficient * fkIsingSquareBoundaryLayerInwardIncrement n hn side k := by
 -- proof
   apply StatMech.Universality.fkIsingSquareBoundaryLayer_halfDiagonal_normSq n hn side k
 

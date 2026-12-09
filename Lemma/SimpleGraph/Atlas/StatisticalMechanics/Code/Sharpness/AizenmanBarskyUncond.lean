@@ -114,7 +114,7 @@ private lemma ab_perco_meanfield_sqrt_of_core_eq
   (hm0 : M βc 0 = 0)
   (h6 : ∀ h ∈ Ici (0 : ℝ), ∃ pivsum : ℝ, (deriv (fun β => M β h) βc = pivsum) ∧ ((1 / βc) * (1 - M βc h) ≤ pivsum)) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * Real.sqrt h ≤ M βc h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * √h ≤ M βc h := by
 -- proof
   apply StatMech.Sharpness.ab_perco_meanfield_sqrt_of_core M J βc hβc hJ hhu hdiff hmono hmnn hm0 h6
 
@@ -140,7 +140,7 @@ private lemma ab_perco_meanfield_sqrt_of_core_physical_eq
   (hm0 : M βc 0 = 0)
   (h6 : ∀ h ∈ Ioi (0 : ℝ), ∃ pivsum : ℝ, (deriv (fun β => M β h) βc = pivsum) ∧ ((1 / βc) * (1 - M βc h) ≤ pivsum)) :
 -- imply
-  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * Real.sqrt h ≤ M βc h := by
+  ∃ c > 0, ∀ h ∈ Ioc (0 : ℝ) (βc * J / 4), c * √h ≤ M βc h := by
 -- proof
   apply StatMech.Sharpness.ab_perco_meanfield_sqrt_of_core_physical M J βc hβc hJ hhu hdiff hmono hcont0 hmnn hm0 h6
 

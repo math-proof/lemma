@@ -244,7 +244,7 @@ lemma abstract_eigenvalue_multiplicities
   (hD_prev_surj : Function.Surjective D_prev)
   (hDpUp_eig : ∀ t : ℕ, 1 ≤ t → t ≤ j - 1 → Module.finrank ℝ ↥(Module.End.eigenspace (D_prev.comp U_prev) (↑t : ℝ)) = kerDimDiff ((j - 1) - t)) :
 -- imply
-  Module.finrank ℝ ↥((adjOp₂ U D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (Real.sqrt ↑s)) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (-(Real.sqrt ↑s))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) := by
+  Module.finrank ℝ ↥((adjOp₂ U D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (√(↑s))) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (-(√(↑s)))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) := by
 -- proof
   have hDU_eig : ∀ s : ℕ, 1 ≤ s → s ≤ j →
     Module.finrank ℝ ↥(Module.End.eigenspace (D.comp U) (↑s : ℝ)) =
@@ -290,16 +290,16 @@ lemma abstract_eigenvalue_multiplicities
     omega
   ·
     intro s hs hsj
-    have hsqrt_ne : Real.sqrt ↑s ≠ 0 :=
+    have hsqrt_ne : √(↑s) ≠ 0 :=
       ne_of_gt (Real.sqrt_pos_of_pos (Nat.cast_pos.mpr (by omega)))
-    rw [(eigenspace_adjOp₂_equiv_DU U D (Real.sqrt ↑s) hsqrt_ne ↑s
+    rw [(eigenspace_adjOp₂_equiv_DU U D (√(↑s)) hsqrt_ne ↑s
       (Real.mul_self_sqrt (Nat.cast_nonneg s))).finrank_eq]
     exact hDU_eig s hs hsj
   ·
     intro s hs hsj
-    have hsqrt_ne : Real.sqrt ↑s ≠ 0 :=
+    have hsqrt_ne : √(↑s) ≠ 0 :=
       ne_of_gt (Real.sqrt_pos_of_pos (Nat.cast_pos.mpr (by omega)))
-    rw [(eigenspace_adjOp₂_equiv_DU U D (-(Real.sqrt ↑s)) (neg_ne_zero.mpr hsqrt_ne) ↑s
+    rw [(eigenspace_adjOp₂_equiv_DU U D (-(√(↑s))) (neg_ne_zero.mpr hsqrt_ne) ↑s
       (by rw [neg_mul_neg]; exact Real.mul_self_sqrt (Nat.cast_nonneg s))).finrank_eq]
     exact hDU_eig s hs hsj
   ·
@@ -352,7 +352,7 @@ lemma young_lattice_eigenvalue_multiplicities
   (hD_prev_surj : Function.Surjective D_prev)
   (hDpUp_eig : ∀ t : ℕ, 1 ≤ t → t ≤ j - 1 → Module.finrank ℝ ↥(Module.End.eigenspace (D_prev.comp U_prev) (↑t : ℝ)) = kerDimDiff ((j - 1) - t)) :
 -- imply
-  Module.finrank ℝ ↥((adjOp₂ U D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (Real.sqrt ↑s)) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (-(Real.sqrt ↑s))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) :=
+  Module.finrank ℝ ↥((adjOp₂ U D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (√(↑s))) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ U D).eigenspace (-(√(↑s)))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) :=
 -- proof
   abstract_eigenvalue_multiplicities j hj
     (PartitionSpace (j - 1)) (PartitionSpace j)
@@ -467,7 +467,7 @@ lemma young_lattice_eigenvalues_closed
 -- given
   (hj : 1 ≤ j) :
 -- imply
-  Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace (Real.sqrt ↑s)) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace (-(Real.sqrt ↑s))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) := by
+  Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace 0) = p j - p (j - 1) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace (√(↑s))) = kerDimDiff (j - s)) ∧ (∀ s : ℕ, 1 ≤ s → s ≤ j → Module.finrank ℝ ↥((adjOp₂ (F.ops (j - 1)).U (F.ops (j - 1)).D).eigenspace (-(√(↑s)))) = kerDimDiff (j - s)) ∧ (p j - p (j - 1) + 2 * (Finset.range j).sum kerDimDiff = p (j - 1) + p j) := by
 -- proof
   obtain ⟨n, rfl⟩ : ∃ n, j = n + 1 := ⟨j - 1, by omega⟩
   cases n with
@@ -515,10 +515,10 @@ lemma young_lattice_eigenvalues_closed
       have hs_eq : s = 1 := by omega
       subst hs_eq
       simp only [Nat.sub_self, kerDimDiff_zero]
-      have hsqrt_ne : Real.sqrt ↑(1 : ℕ) ≠ 0 :=
+      have hsqrt_ne : √(↑(1 : ℕ)) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < ↑(1 : ℕ)))
       rw [(eigenspace_adjOp₂_equiv_DU (F.ops 0).U (F.ops 0).D
-        (Real.sqrt ↑(1 : ℕ)) hsqrt_ne ↑(1 : ℕ)
+        (√(↑(1 : ℕ))) hsqrt_ne ↑(1 : ℕ)
         (Real.mul_self_sqrt (Nat.cast_nonneg 1))).finrank_eq]
       rw [hDU_id]
       have : Module.End.eigenspace (LinearMap.id : Module.End ℝ (PartitionSpace 0))
@@ -532,10 +532,10 @@ lemma young_lattice_eigenvalues_closed
       have hs_eq : s = 1 := by omega
       subst hs_eq
       simp only [Nat.sub_self, kerDimDiff_zero]
-      have hsqrt_ne : Real.sqrt ↑(1 : ℕ) ≠ 0 :=
+      have hsqrt_ne : √(↑(1 : ℕ)) ≠ 0 :=
         ne_of_gt (Real.sqrt_pos_of_pos (by norm_num : (0 : ℝ) < ↑(1 : ℕ)))
       rw [(eigenspace_adjOp₂_equiv_DU (F.ops 0).U (F.ops 0).D
-        (-(Real.sqrt ↑(1 : ℕ))) (neg_ne_zero.mpr hsqrt_ne) ↑(1 : ℕ)
+        (-(√(↑(1 : ℕ)))) (neg_ne_zero.mpr hsqrt_ne) ↑(1 : ℕ)
         (by rw [neg_mul_neg]; exact Real.mul_self_sqrt (Nat.cast_nonneg 1))).finrank_eq]
       rw [hDU_id]
       have : Module.End.eigenspace (LinearMap.id : Module.End ℝ (PartitionSpace 0))

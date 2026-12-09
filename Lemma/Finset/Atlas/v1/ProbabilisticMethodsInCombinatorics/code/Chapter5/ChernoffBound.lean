@@ -25,7 +25,7 @@ lemma chernoff_bound
   (h_mean : ∀ i, μ[X i] = 0)
   (ha : 0 < a) :
 -- imply
-  μ.real {ω | a * Real.sqrt n ≤ ∑ i, X i ω} ≤ Real.exp (-a ^ 2 / 2) := by
+  μ.real {ω | a * √n ≤ ∑ i, X i ω} ≤ Real.exp (-a ^ 2 / 2) := by
 -- proof
   have h_subG : ∀ i : Fin n, HasSubgaussianMGF (X i) 1 μ := by
     intro i
@@ -36,7 +36,7 @@ lemma chernoff_bound
   have h_sum : HasSubgaussianMGF (fun ω => ∑ i, X i ω)
     (∑ _i ∈ (Finset.univ : Finset (Fin n)), (1 : NNReal)) μ :=
     HasSubgaussianMGF.sum_of_iIndepFun h_indep (fun i _ => h_subG i)
-  have haε : 0 ≤ a * Real.sqrt n := by positivity
+  have haε : 0 ≤ a * √n := by positivity
   have key := h_sum.measure_ge_le haε
   suffices h_eq : -(a * √↑n) ^ 2 / (2 * ↑(∑ _i ∈ (Finset.univ : Finset (Fin n)), (1 : NNReal)))
     = -a ^ 2 / 2 by
@@ -73,7 +73,7 @@ lemma chernoff_bound_two_sided
   (h_mean : ∀ i, μ[X i] = 0)
   (ha : 0 < a) :
 -- imply
-  μ.real {ω | a * Real.sqrt n ≤ |∑ i, X i ω|} ≤ 2 * Real.exp (-a ^ 2 / 2) := by
+  μ.real {ω | a * √n ≤ |∑ i, X i ω|} ≤ 2 * Real.exp (-a ^ 2 / 2) := by
 -- proof
   have h_subset : {ω | a * √↑n ≤ |∑ i, X i ω|} ⊆
     {ω | a * √↑n ≤ ∑ i, X i ω} ∪ {ω | a * √↑n ≤ ∑ i, -(X i ω)} := by

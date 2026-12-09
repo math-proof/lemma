@@ -10,7 +10,7 @@ open StatMech StatMech.Universality
 @[path]
 private lemma hexZDiv_sqrt_gt_one_eq :
 -- imply
-  1 < Real.sqrt (2 + Real.sqrt 2) := by
+  1 < √(2 + √2) := by
 -- proof
   apply StatMech.Universality.hexZDiv_sqrt_gt_one
 

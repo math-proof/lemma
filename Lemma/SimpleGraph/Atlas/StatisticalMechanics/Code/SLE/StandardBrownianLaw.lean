@@ -153,7 +153,7 @@ private lemma measurable_sleDrivingPath_eq
   [MeasurableSpace Omega]
   {kappa : Real} :
 -- imply
-  Measurable (fun b : Real -> Real => fun t => Real.sqrt kappa * b t) := by
+  Measurable (fun b : Real -> Real => fun t => √kappa * b t) := by
 -- proof
   apply StatMech.SLE.measurable_sleDrivingPath kappa
 

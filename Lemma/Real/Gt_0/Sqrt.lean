@@ -8,7 +8,7 @@ private lemma main
 -- given
   (h : x > 0) :
 -- imply
-  Real.sqrt x > 0 :=
+  √x > 0 :=
 -- proof
   Real.sqrt_pos.mpr h
 

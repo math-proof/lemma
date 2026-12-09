@@ -9,7 +9,7 @@ private lemma main
   (hx : x ≥ 0)
   (h : y > x) :
 -- imply
-  Real.sqrt y > Real.sqrt x :=
+  √y > √x :=
 -- proof
   Real.sqrt_lt_sqrt_iff hx |>.mpr h
 

@@ -22,7 +22,7 @@ lemma localDMLIndex_tendsto_atTop
   have hn_cast : (n : ℝ) ≥ 4 * (b : ℝ) + x ^ 2 + 4 := by
     have h1 : (n : ℝ) ≥ (Nat.ceil (4 * (b : ℝ) + x ^ 2 + 4) : ℝ) + 1 := by exact_mod_cast hn
     linarith [Nat.le_ceil (4 * (b : ℝ) + x ^ 2 + 4)]
-  exact Nat.le_floor (by nlinarith [sq_nonneg (Real.sqrt n + x), Real.sq_sqrt h_nn])
+  exact Nat.le_floor (by nlinarith [sq_nonneg (√n + x), Real.sq_sqrt h_nn])
 
 end ProbabilityTheory
 
@@ -40,21 +40,21 @@ lemma n_sub_localDMLIndex_tendsto_atTop
   apply tendsto_atTop.mpr; intro b; rw [eventually_atTop]
   refine ⟨4 * b + Nat.ceil (x ^ 2) + 4, fun n hn => ?_⟩
   simp only [localDMLIndex]
-  by_cases hpos : (n : ℝ) / 2 + x * Real.sqrt n / 2 ≥ 0
+  by_cases hpos : (n : ℝ) / 2 + x * √n / 2 ≥ 0
   · have h_nn : (0 : ℝ) ≤ (n : ℝ) := Nat.cast_nonneg n
     have hn_large : (n : ℝ) ≥ 4 * (b : ℝ) + x ^ 2 + 4 := by
       have h1 : (n : ℝ) ≥ (4 * b + Nat.ceil (x ^ 2) + 4 : ℕ) := by exact_mod_cast hn
       push_cast at h1; linarith [Nat.le_ceil (x ^ 2)]
-    have hx_bound : x * Real.sqrt n ≤ ((n : ℝ) + x ^ 2) / 2 := by
-      nlinarith [sq_nonneg (Real.sqrt n - x), Real.sq_sqrt h_nn]
-    have hfloor_upper : (⌊(n : ℝ) / 2 + x * Real.sqrt n / 2⌋₊ : ℝ) ≤
-      (n : ℝ) / 2 + x * Real.sqrt n / 2 := Nat.floor_le hpos
-    have h_floor_small : ⌊(n : ℝ) / 2 + x * Real.sqrt n / 2⌋₊ + b + 1 ≤ n := by
-      have : (⌊(n : ℝ) / 2 + x * Real.sqrt n / 2⌋₊ : ℝ) + (b : ℝ) + 1 ≤ (n : ℝ) := by
+    have hx_bound : x * √n ≤ ((n : ℝ) + x ^ 2) / 2 := by
+      nlinarith [sq_nonneg (√n - x), Real.sq_sqrt h_nn]
+    have hfloor_upper : (⌊(n : ℝ) / 2 + x * √n / 2⌋₊ : ℝ) ≤
+      (n : ℝ) / 2 + x * √n / 2 := Nat.floor_le hpos
+    have h_floor_small : ⌊(n : ℝ) / 2 + x * √n / 2⌋₊ + b + 1 ≤ n := by
+      have : (⌊(n : ℝ) / 2 + x * √n / 2⌋₊ : ℝ) + (b : ℝ) + 1 ≤ (n : ℝ) := by
         nlinarith [sq_nonneg x]
       exact_mod_cast this
     omega
-  · simp only [Nat.floor_of_nonpos (by linarith : (n : ℝ) / 2 + x * Real.sqrt n / 2 ≤ 0)]
+  · simp only [Nat.floor_of_nonpos (by linarith : (n : ℝ) / 2 + x * √n / 2 ≤ 0)]
     omega
 
 end ProbabilityTheory
@@ -70,18 +70,18 @@ lemma localDMLIndex_ratio_half
 -- imply
   Tendsto (fun n => (localDMLIndex x n : ℝ) / (n : ℝ)) atTop (nhds (1/2)) := by
 -- proof
-  set y := fun n : ℕ => (n : ℝ) / 2 + x * Real.sqrt (n : ℝ) / 2
-  have hsqrt_tendsto : Tendsto (fun n : ℕ => x / (2 * Real.sqrt (n : ℝ))) atTop (nhds 0) :=
+  set y := fun n : ℕ => (n : ℝ) / 2 + x * √(n : ℝ) / 2
+  have hsqrt_tendsto : Tendsto (fun n : ℕ => x / (2 * √(n : ℝ))) atTop (nhds 0) :=
     ((tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop).const_mul_atTop
       (by norm_num : (0:ℝ) < 2)).const_div_atTop x
   have h_upper_tendsto : Tendsto (fun n : ℕ => y n / (n : ℝ)) atTop (nhds (1/2)) := by
-    have heq : ∀ᶠ n : ℕ in atTop, y n / (n : ℝ) = 1/2 + x / (2 * Real.sqrt (n : ℝ)) := by
+    have heq : ∀ᶠ n : ℕ in atTop, y n / (n : ℝ) = 1/2 + x / (2 * √(n : ℝ)) := by
       filter_upwards [eventually_gt_atTop 0] with n hn
       have hnn' : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-      have hsq : Real.sqrt (n : ℝ) * Real.sqrt (n : ℝ) = (n : ℝ) := Real.mul_self_sqrt (by linarith)
+      have hsq : √(n : ℝ) * √(n : ℝ) = (n : ℝ) := Real.mul_self_sqrt (by linarith)
       simp only [y]; field_simp
-      have h1 : Real.sqrt (↑n) * ((↑n : ℝ) + x * Real.sqrt ↑n) =
-        Real.sqrt (↑n) * (↑n : ℝ) + x * (Real.sqrt (↑n) * Real.sqrt (↑n)) := by ring
+      have h1 : √(↑n) * ((↑n : ℝ) + x * √(↑n)) =
+        √(↑n) * (↑n : ℝ) + x * (√(↑n) * √(↑n)) := by ring
       rw [hsq] at h1; linarith
     refine (tendsto_congr' heq).mpr ?_
     have h := (tendsto_const_nhds (x := (1:ℝ)/2)).add hsqrt_tendsto
@@ -101,7 +101,7 @@ lemma localDMLIndex_ratio_half
       calc (n : ℝ) ≥ (Nat.ceil (x ^ 2 + 1) : ℝ) := by exact_mod_cast hn
         _ ≥ x ^ 2 + 1 := Nat.le_ceil _
     have hnn : (0 : ℝ) ≤ (n : ℝ) := by linarith [sq_nonneg x]
-    nlinarith [Real.sq_sqrt hnn, sq_abs x, sq_nonneg (Real.sqrt (n:ℝ) + x)]
+    nlinarith [Real.sq_sqrt hnn, sq_abs x, sq_nonneg (√(n : ℝ) + x)]
   refine tendsto_of_tendsto_of_tendsto_of_le_of_le' h_lower_tendsto h_upper_tendsto ?_ ?_
   ·
     filter_upwards [eventually_gt_atTop 0] with n hn
@@ -127,10 +127,10 @@ lemma factorial_eq_stirlingSeq_mul
 -- given
   (hm : 0 < m) :
 -- imply
-  (m ! : ℝ) = Stirling.stirlingSeq m * Real.sqrt (2 * (m : ℝ)) * ((m : ℝ) / Real.exp 1) ^ m := by
+  (m ! : ℝ) = Stirling.stirlingSeq m * √(2 * (m : ℝ)) * ((m : ℝ) / Real.exp 1) ^ m := by
 -- proof
   have hm_pos : (0 : ℝ) < (m : ℝ) := Nat.cast_pos.mpr hm
-  have hsqrt_pos : (0 : ℝ) < Real.sqrt (2 * (m : ℝ)) :=
+  have hsqrt_pos : (0 : ℝ) < √(2 * (m : ℝ)) :=
     Real.sqrt_pos.mpr (by linarith)
   have hpow_pos : (0 : ℝ) < ((m : ℝ) / Real.exp 1) ^ m :=
     pow_pos (div_pos hm_pos (Real.exp_pos 1)) m
@@ -152,7 +152,7 @@ lemma binomProb_div_gaussianApprox_eq
   (hk : 0 < k)
   (hkn : k < n) :
 -- imply
-  binomProbHalf n k / gaussianApproxHalf n k = (Stirling.stirlingSeq n / (Stirling.stirlingSeq k * Stirling.stirlingSeq (n - k))) * Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) * ((n : ℝ) ^ n / ((k : ℝ) ^ k * ((n - k : ℕ) : ℝ) ^ (n - k) * 2 ^ n)) * Real.exp (((k : ℝ) - (n : ℝ) / 2) ^ 2 / ((n : ℝ) / 2)) := by
+  binomProbHalf n k / gaussianApproxHalf n k = (Stirling.stirlingSeq n / (Stirling.stirlingSeq k * Stirling.stirlingSeq (n - k))) * √(Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) * ((n : ℝ) ^ n / ((k : ℝ) ^ k * ((n - k : ℕ) : ℝ) ^ (n - k) * 2 ^ n)) * Real.exp (((k : ℝ) - (n : ℝ) / 2) ^ 2 / ((n : ℝ) / 2)) := by
 -- proof
   have hkn' : k ≤ n := Nat.le_of_lt hkn
   have hnk_pos : 0 < n - k := Nat.sub_pos_of_lt hkn
@@ -177,9 +177,9 @@ lemma binomProb_div_gaussianApprox_eq
   have h2n_pos : (0 : ℝ) < 2 * (n : ℝ) := by linarith
   have h2k_pos : (0 : ℝ) < 2 * (k : ℝ) := by linarith
   have h2nk_pos : (0 : ℝ) < 2 * ((n - k : ℕ) : ℝ) := by linarith
-  have hsq2n : (0 : ℝ) < Real.sqrt (2 * (n : ℝ)) := Real.sqrt_pos.mpr h2n_pos
-  have hsq2k : (0 : ℝ) < Real.sqrt (2 * (k : ℝ)) := Real.sqrt_pos.mpr h2k_pos
-  have hsq2nk : (0 : ℝ) < Real.sqrt (2 * ((n - k : ℕ) : ℝ)) := Real.sqrt_pos.mpr h2nk_pos
+  have hsq2n : (0 : ℝ) < √(2 * (n : ℝ)) := Real.sqrt_pos.mpr h2n_pos
+  have hsq2k : (0 : ℝ) < √(2 * (k : ℝ)) := Real.sqrt_pos.mpr h2k_pos
+  have hsq2nk : (0 : ℝ) < √(2 * ((n - k : ℕ) : ℝ)) := Real.sqrt_pos.mpr h2nk_pos
   have hne_pos : (0 : ℝ) < (n : ℝ) / Real.exp 1 := _root_.div_pos hn_pos hexp1_pos
   have hke_pos : (0 : ℝ) < (k : ℝ) / Real.exp 1 := _root_.div_pos hk_pos hexp1_pos
   have hnke_pos : (0 : ℝ) < ((n - k : ℕ) : ℝ) / Real.exp 1 := _root_.div_pos hnk_pos' hexp1_pos
@@ -195,18 +195,17 @@ lemma binomProb_div_gaussianApprox_eq
       rw [← pow_add, Nat.add_sub_cancel' hkn']
     field_simp
     linarith [hekn]
-  have hsqrt_simplify : Real.sqrt (2 * (n : ℝ)) /
-    (Real.sqrt (2 * (k : ℝ)) * Real.sqrt (2 * ((n - k : ℕ) : ℝ)) *
-      Real.sqrt (2 / (Real.pi * (n : ℝ)))) =
-    Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) := by
-    have hLHS_pos : (0 : ℝ) < Real.sqrt (2 * (n : ℝ)) /
-      (Real.sqrt (2 * (k : ℝ)) * Real.sqrt (2 * ((n - k : ℕ) : ℝ)) *
-        Real.sqrt (2 / (Real.pi * (n : ℝ)))) := by
+  have hsqrt_simplify : √(2 * (n : ℝ)) /
+    (√(2 * (k : ℝ)) * √(2 * ((n - k : ℕ) : ℝ)) *
+      √(2 / (Real.pi * (n : ℝ)))) =
+    √(Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) := by
+    have hLHS_pos : (0 : ℝ) < √(2 * (n : ℝ)) /
+      (√(2 * (k : ℝ)) * √(2 * ((n - k : ℕ) : ℝ)) *
+        √(2 / (Real.pi * (n : ℝ)))) := by
       apply _root_.div_pos hsq2n
       apply mul_pos (mul_pos hsq2k hsq2nk)
       exact Real.sqrt_pos.mpr (_root_.div_pos (by norm_num : (0:ℝ) < 2) (mul_pos hpi_pos hn_pos))
-    have hRHS_pos : (0 : ℝ) < Real.sqrt (Real.pi * (n : ℝ) ^ 2 /
-      (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) :=
+    have hRHS_pos : (0 : ℝ) < √(Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) :=
       Real.sqrt_pos.mpr (by positivity)
     rw [← Real.sqrt_sq (le_of_lt hLHS_pos)]
     congr 1
@@ -222,19 +221,19 @@ lemma binomProb_div_gaussianApprox_eq
   have hSn_ne : Stirling.stirlingSeq n ≠ 0 := ne_of_gt hstir_n_pos
   have hSk_ne : Stirling.stirlingSeq k ≠ 0 := ne_of_gt hstir_k_pos
   have hSnk_ne : Stirling.stirlingSeq (n - k) ≠ 0 := ne_of_gt hstir_nk_pos
-  have hsq2n_ne : Real.sqrt (2 * (n : ℝ)) ≠ 0 := ne_of_gt hsq2n
-  have hsq2k_ne : Real.sqrt (2 * (k : ℝ)) ≠ 0 := ne_of_gt hsq2k
-  have hsq2nk_ne : Real.sqrt (2 * ((n - k : ℕ) : ℝ)) ≠ 0 := ne_of_gt hsq2nk
+  have hsq2n_ne : √(2 * (n : ℝ)) ≠ 0 := ne_of_gt hsq2n
+  have hsq2k_ne : √(2 * (k : ℝ)) ≠ 0 := ne_of_gt hsq2k
+  have hsq2nk_ne : √(2 * ((n - k : ℕ) : ℝ)) ≠ 0 := ne_of_gt hsq2nk
   have hne_pow_ne : ((n : ℝ) / Real.exp 1) ^ n ≠ 0 := ne_of_gt (pow_pos hne_pos n)
   have hke_pow_ne : ((k : ℝ) / Real.exp 1) ^ k ≠ 0 := ne_of_gt (pow_pos hke_pos k)
   have hnke_pow_ne : (((n - k : ℕ) : ℝ) / Real.exp 1) ^ (n - k) ≠ 0 :=
     ne_of_gt (pow_pos hnke_pos (n - k))
   have h2n_ne : (2 : ℝ) ^ n ≠ 0 := ne_of_gt (pow_pos (by norm_num : (0:ℝ) < 2) n)
-  have hsqrt_gauss_ne : Real.sqrt (2 / (Real.pi * (n : ℝ))) ≠ 0 :=
+  have hsqrt_gauss_ne : √(2 / (Real.pi * (n : ℝ))) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mpr (_root_.div_pos (by norm_num : (0:ℝ) < 2) (mul_pos hpi_pos hn_pos)))
   have hexp_ne : Real.exp (((k : ℝ) - (n : ℝ) / 2) ^ 2 / ((n : ℝ) / 2)) ≠ 0 :=
     ne_of_gt (Real.exp_pos _)
-  have hsqrt_rhs_ne : Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) ≠ 0 :=
+  have hsqrt_rhs_ne : √(Real.pi * (n : ℝ) ^ 2 / (4 * (k : ℝ) * ((n - k : ℕ) : ℝ))) ≠ 0 :=
     ne_of_gt (Real.sqrt_pos.mpr (by positivity))
   have hn_pow_ne : (n : ℝ) ^ n ≠ 0 := ne_of_gt (pow_pos hn_pos n)
   have hk_pow_ne : (k : ℝ) ^ k ≠ 0 := ne_of_gt (pow_pos hk_pos k)
@@ -310,12 +309,12 @@ namespace ProbabilityTheory
 lemma localDMLIndex_deviation_bound
   {x : ℝ} :
 -- imply
-  ∀ᶠ n in atTop, |(2 : ℝ) * (localDMLIndex x n : ℝ) - (n : ℝ)| ≤ |x| * Real.sqrt n + 2 := by
+  ∀ᶠ n in atTop, |(2 : ℝ) * (localDMLIndex x n : ℝ) - (n : ℝ)| ≤ |x| * √n + 2 := by
 -- proof
   filter_upwards [eventually_gt_atTop 0] with n hn
   simp only [localDMLIndex]
-  set y := (n : ℝ) / 2 + x * Real.sqrt (↑n) / 2 with hy_def
-  have h2y_eq : 2 * y = (n : ℝ) + x * Real.sqrt n := by simp only [y]; ring
+  set y := (n : ℝ) / 2 + x * √(↑n) / 2 with hy_def
+  have h2y_eq : 2 * y = (n : ℝ) + x * √n := by simp only [y]; ring
   by_cases hy : (0 : ℝ) ≤ y
   · have hfl : (⌊y⌋₊ : ℝ) ≤ y := Nat.floor_le hy
     have hfl2 : y < (⌊y⌋₊ : ℝ) + 1 := Nat.lt_floor_add_one y
@@ -328,7 +327,7 @@ lemma localDMLIndex_deviation_bound
     rw [hfl]; simp only [Nat.cast_zero, mul_zero, zero_sub, abs_neg]
     rw [abs_of_nonneg (Nat.cast_nonneg n)]
     have hnn : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-    have h1 : (n : ℝ) + x * Real.sqrt n < 0 := by nlinarith
+    have h1 : (n : ℝ) + x * √n < 0 := by nlinarith
     nlinarith [neg_le_abs x, Real.sqrt_nonneg (n : ℝ)]
 end ProbabilityTheory
 
@@ -403,7 +402,7 @@ lemma dml_power_factor_tendsto_one
       eventually_gt_atTop 0] with n hk hnk hn
     simp only [Function.comp_def]
     exact (Real.exp_add _ _).trans (by rw [Real.exp_log (by positivity)])
-  refine @squeeze_zero_norm' ℕ ℝ _ _ (fun n => 3 * (|x| + 2) ^ 3 / Real.sqrt n) atTop ?_ ?_
+  refine @squeeze_zero_norm' ℕ ℝ _ _ (fun n => 3 * (|x| + 2) ^ 3 / √n) atTop ?_ ?_
   · filter_upwards [(localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
     (n_sub_localDMLIndex_tendsto_atTop (x := x)).eventually (eventually_gt_atTop 0),
     eventually_gt_atTop 0,
@@ -411,34 +410,34 @@ lemma dml_power_factor_tendsto_one
     eventually_ge_atTop (Nat.ceil (16 * (|x| + 2) ^ 2) + 1)] with n hk hnk hn hdev hlarge
     have hkn : localDMLIndex x n < n := by omega
     have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn
-    have hsqrt_pos : (0 : ℝ) < Real.sqrt n := Real.sqrt_pos.mpr hn_pos
+    have hsqrt_pos : (0 : ℝ) < √n := Real.sqrt_pos.mpr hn_pos
     have hsq := Real.sq_sqrt hn_pos.le
     have hn_ge1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
     have hformula := log_power_factor_formula (by omega : 0 < localDMLIndex x n) hkn
     simp only [] at hformula ⊢
     rw [hformula]
     set u := ((2 : ℝ) * (localDMLIndex x n : ℝ) - (n : ℝ)) / (n : ℝ)
-    have hu_bound : |u| ≤ (|x| * Real.sqrt n + 2) / (n : ℝ) := by
+    have hu_bound : |u| ≤ (|x| * √n + 2) / (n : ℝ) := by
       simp only [u, abs_div, abs_of_pos hn_pos]; exact div_le_div_of_nonneg_right hdev hn_pos.le
-    have hsqrt_le_n : Real.sqrt (n : ℝ) ≤ (n : ℝ) := by nlinarith [sq_nonneg (Real.sqrt (n : ℝ) - 1), hsq]
-    have hbound2 : (|x| * Real.sqrt n + 2) / (n : ℝ) ≤ (|x| + 2) / Real.sqrt n := by
+    have hsqrt_le_n : √(n : ℝ) ≤ (n : ℝ) := by nlinarith [sq_nonneg (√(n : ℝ) - 1), hsq]
+    have hbound2 : (|x| * √n + 2) / (n : ℝ) ≤ (|x| + 2) / √n := by
       rw [div_le_div_iff₀ hn_pos hsqrt_pos]; nlinarith [abs_nonneg x]
-    have hsqrt_large : Real.sqrt n ≥ 4 * (|x| + 2) := by
+    have hsqrt_large : √n ≥ 4 * (|x| + 2) := by
       have : (n : ℝ) ≥ 16 * (|x| + 2) ^ 2 + 1 := by
         have h1 : (n : ℝ) ≥ (Nat.ceil (16 * (|x| + 2) ^ 2) + 1 : ℕ) := by exact_mod_cast hlarge
         have h2 := Nat.le_ceil (16 * (|x| + 2) ^ 2); push_cast at h1; linarith
-      nlinarith [sq_nonneg (Real.sqrt n - 4 * (|x| + 2))]
+      nlinarith [sq_nonneg (√n - 4 * (|x| + 2))]
     have hu_half : |u| < 1 / 2 := by
-      have h1 : (|x| + 2) / Real.sqrt n ≤ 1 / 4 := by
+      have h1 : (|x| + 2) / √n ≤ 1 / 4 := by
         rw [div_le_div_iff₀ hsqrt_pos (by norm_num : (0:ℝ) < 4)]; linarith
       linarith [le_trans hu_bound hbound2]
     have hent := entropy_residual_bound hu_half
     simp only [Real.norm_eq_abs, abs_mul, abs_neg, abs_of_pos (by positivity : (n : ℝ) / 2 > 0)]
     calc (n : ℝ) / 2 * |(1 + u) * Real.log (1 + u) + (1 - u) * Real.log (1 - u) - u ^ 2|
       ≤ (n : ℝ) / 2 * (6 * |u| ^ 3) := by gcongr
-      _ ≤ (n : ℝ) / 2 * (6 * ((|x| + 2) / Real.sqrt n) ^ 3) := by
+      _ ≤ (n : ℝ) / 2 * (6 * ((|x| + 2) / √n) ^ 3) := by
         gcongr; exact le_trans hu_bound hbound2
-      _ = 3 * (|x| + 2) ^ 3 / Real.sqrt n := by
+      _ = 3 * (|x| + 2) ^ 3 / √n := by
         rw [div_pow]; field_simp; nlinarith [hsq]
   · exact tendsto_const_nhds.div_atTop (tendsto_sqrt_atTop.comp tendsto_natCast_atTop_atTop)
 
@@ -484,8 +483,7 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
     set F := fun n : ℕ =>
       (Stirling.stirlingSeq n / (Stirling.stirlingSeq (localDMLIndex x n) *
         Stirling.stirlingSeq (n - localDMLIndex x n))) *
-      Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) *
-        ((n - localDMLIndex x n : ℕ) : ℝ))) *
+      √(Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) * ((n - localDMLIndex x n : ℕ) : ℝ))) *
       ((n : ℝ) ^ n / ((localDMLIndex x n : ℝ) ^ (localDMLIndex x n) *
         ((n - localDMLIndex x n : ℕ) : ℝ) ^ (n - localDMLIndex x n) * 2 ^ n)) *
       Real.exp (((localDMLIndex x n : ℝ) - (n : ℝ) / 2) ^ 2 / ((n : ℝ) / 2))
@@ -499,18 +497,17 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
     show Tendsto F atTop (nhds 1)
     have hstir : Tendsto (fun n : ℕ => Stirling.stirlingSeq n /
       (Stirling.stirlingSeq (localDMLIndex x n) * Stirling.stirlingSeq (n - localDMLIndex x n)))
-      atTop (nhds (Real.sqrt Real.pi / (Real.sqrt Real.pi * Real.sqrt Real.pi))) := by
+      atTop (nhds (√(Real.pi) / (√(Real.pi) * √(Real.pi)))) := by
       apply Filter.Tendsto.div
       · exact Stirling.tendsto_stirlingSeq_sqrt_pi
       · exact Tendsto.mul
           (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (localDMLIndex_tendsto_atTop (x := x)))
           (Stirling.tendsto_stirlingSeq_sqrt_pi.comp (n_sub_localDMLIndex_tendsto_atTop (x := x)))
-      · have h : Real.sqrt Real.pi ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos
+      · have h : √(Real.pi) ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos
         exact mul_ne_zero h h
     have hsqrt : Tendsto (fun n : ℕ =>
-      Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) *
-        ((n - localDMLIndex x n : ℕ) : ℝ))))
-      atTop (nhds (Real.sqrt Real.pi)) := by
+      √(Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) * ((n - localDMLIndex x n : ℕ) : ℝ))))
+      atTop (nhds (√(Real.pi))) := by
       apply Tendsto.sqrt
       have heq2 : ∀ᶠ n : ℕ in atTop, Real.pi * (n : ℝ) ^ 2 /
         (4 * (localDMLIndex x n : ℝ) * ((n - localDMLIndex x n : ℕ) : ℝ)) =
@@ -536,13 +533,12 @@ lemma binomProbHalf_isEquivalent_gaussianApproxHalf
     have hprod_stir_sqrt : Tendsto (fun n : ℕ =>
       Stirling.stirlingSeq n / (Stirling.stirlingSeq (localDMLIndex x n) *
         Stirling.stirlingSeq (n - localDMLIndex x n)) *
-      Real.sqrt (Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) *
-        ((n - localDMLIndex x n : ℕ) : ℝ))))
+      √(Real.pi * (n : ℝ) ^ 2 / (4 * (localDMLIndex x n : ℝ) * ((n - localDMLIndex x n : ℕ) : ℝ))))
       atTop (nhds 1) := by
       have h := hstir.mul hsqrt
-      have hlim : Real.sqrt Real.pi / (Real.sqrt Real.pi * Real.sqrt Real.pi) *
-        Real.sqrt Real.pi = 1 := by
-        have hp : Real.sqrt Real.pi ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos; field_simp
+      have hlim : √(Real.pi) / (√(Real.pi) * √(Real.pi)) *
+        √(Real.pi) = 1 := by
+        have hp : √(Real.pi) ≠ 0 := Real.sqrt_ne_zero'.mpr Real.pi_pos; field_simp
       rwa [hlim] at h
     have hfull := hprod_stir_sqrt.mul (dml_power_factor_tendsto_one (x := x))
     rw [mul_one] at hfull

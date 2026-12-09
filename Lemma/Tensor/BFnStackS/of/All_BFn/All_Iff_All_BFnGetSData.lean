@@ -44,7 +44,7 @@ private lemma main
     simp [GetElem.getElem, EqGetRange.fin]
   let k' : Fin (n * s.prod) := Fin.cast hprod k
   have hk_eq : k' = ⟨i * s.prod + j, hk_lt⟩ := Fin.ext (by simp [Prod.eq.Foldr]; grind)
-  let j' : Fin s.prod := Fin.cast (Prod.eq.Foldr s).symm j
+  let j' : Fin s.prod := Fin.cast (Foldr.eq.Prod s) j
   have hj : j = Fin.cast (Prod.eq.Foldr s) j' := Fin.ext (by simp [j'])
   have hmid : R₀ rowsX[i][j] rowsY[i][j] := by
     rw [hrowsX', hrowsY', hj]

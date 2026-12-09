@@ -112,7 +112,7 @@ private lemma exp_neg_two_le_signedLoopCriticalWeight_eq
 @[path]
 private lemma sqrt_two_add_one_mul_signedLoopCriticalWeight_eq :
 -- imply
-  (Real.sqrt 2 + 1) * ons_signedLoopCriticalWeight = 1 := by
+  (√2 + 1) * ons_signedLoopCriticalWeight = 1 := by
 -- proof
   apply StatMech.Onsager.sqrt_two_add_one_mul_signedLoopCriticalWeight
 
@@ -122,7 +122,7 @@ private lemma sqrt_two_add_one_mul_signedLoopCriticalWeight_eq :
 @[path]
 private lemma signedLoopCriticalWeight_eq_inv_sqrt_two_add_one_eq :
 -- imply
-  ons_signedLoopCriticalWeight = (Real.sqrt 2 + 1)⁻¹ := by
+  ons_signedLoopCriticalWeight = (√2 + 1)⁻¹ := by
 -- proof
   apply StatMech.Onsager.signedLoopCriticalWeight_eq_inv_sqrt_two_add_one
 

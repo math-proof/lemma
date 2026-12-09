@@ -1067,8 +1067,8 @@ namespace MetaMathlibExt
 private lemma hS (y : ℝ) (hy : y ∈ Set.Ioo (-1 / 4 : ℝ) (1 / 4)) : HasDerivAt S (-2 / S y) y := by
   have hpos := one_sub_pos hy
   have h := (hlin y).sqrt (ne_of_gt hpos)
-  have hne2 : Real.sqrt (1-4*y) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hpos)
-  have h2' : (-4:ℝ) / (2 * Real.sqrt (1-4*y)) = -2 / S y := by
+  have hne2 : √(1 - 4 * y) ≠ 0 := ne_of_gt (Real.sqrt_pos.mpr hpos)
+  have h2' : (-4:ℝ) / (2 * √(1 - 4 * y)) = -2 / S y := by
     unfold S
     field_simp
     ring
@@ -1422,8 +1422,8 @@ lemma catalan_harmonic_generating_function_canonical
 -- imply
   (∑' n : ℕ, (catalan n : ℝ) * ((harmonic n : ℚ) : ℝ) * x ^ (n + 1)) =
     Real.log 2 +
-    Real.sqrt (1 - 4 * x) * Real.log (2 * Real.sqrt (1 - 4 * x)) -
-    (1 + Real.sqrt (1 - 4 * x)) * Real.log (1 + Real.sqrt (1 - 4 * x)) := by
+    √(1 - 4 * x) * Real.log (2 * √(1 - 4 * x)) -
+    (1 + √(1 - 4 * x)) * Real.log (1 + √(1 - 4 * x)) := by
 -- proof
   have hxI : x ∈ Set.Ioo (-1/4:ℝ) (1/4) := by
     have h := abs_lt.mp hx
@@ -1459,8 +1459,8 @@ lemma catalan_harmonic_generating_function
     (((Nat.choose (2 * n) n / (n + 1) : ℕ) : ℝ) *
     (∑ k ∈ Finset.range n, (((k + 1 : ℕ) : ℝ)⁻¹)) * x ^ (n + 1))) =
     Real.log 2 +
-    Real.sqrt (1 - 4 * x) * Real.log (2 * Real.sqrt (1 - 4 * x)) -
-    (1 + Real.sqrt (1 - 4 * x)) * Real.log (1 + Real.sqrt (1 - 4 * x)) := by
+    √(1 - 4 * x) * Real.log (2 * √(1 - 4 * x)) -
+    (1 + √(1 - 4 * x)) * Real.log (1 + √(1 - 4 * x)) := by
 -- proof
   have hnew := catalan_harmonic_generating_function_canonical x hx
   rw [← hnew]
