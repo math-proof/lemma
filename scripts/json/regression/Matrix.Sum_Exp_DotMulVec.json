@@ -1,0 +1,84 @@
+{
+  "lean": "(∑ k : Fin n,\n        (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp)",
+  "regex": [
+    "Sum_(Exp(Div(DotMulVecSGetS__)(Sqrt(Add__))))",
+    "Sum_(Exp(Div(DotMulVecS(Get__)(Get__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(Dot(MulVecGetS__)(MulVecGetS__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(Dot(MulVec(Get__)(Get__))(MulVecGetS__))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(Dot(MulVecGetS__)(MulVec(Get__)(Get__)))(Sqrt(Add__))))",
+    "Sum_(Exp(Div(Dot(MulVec(Get__)(Get__))(MulVec(Get__)(Get__)))(Sqrt(Add__))))"
+  ],
+  "suggestion": [
+    "Sum_ExpDivDotMulVecSGetS",
+    "Sum_ExpDivDotMulVecS_Get",
+    "Sum_ExpDivDot_MulVecGetS",
+    "Sum_ExpDivDot_MulVecGetS",
+    "Sum_ExpDivDot_MulVec_Get",
+    "Sum_ExpDivDot_MulVec_Get"
+  ],
+  "json": {
+    "Sum": [
+      {
+        "Lt": [
+          "?0",
+          "$1"
+        ]
+      },
+      {
+        "Exp": [
+          {
+            "Div": [
+              {
+                "Dot": [
+                  {
+                    "MulVec": [
+                      {
+                        "Get": [
+                          "$2",
+                          "$3"
+                        ]
+                      },
+                      {
+                        "Get": [
+                          "$4",
+                          "$3"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "MulVec": [
+                      {
+                        "Get": [
+                          "$2",
+                          "?0"
+                        ]
+                      },
+                      {
+                        "Get": [
+                          "$5",
+                          "?0"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Sqrt": [
+                  {
+                    "Add": [
+                      "$6",
+                      "$6"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "∑ b₀ < f₁, Exp ((f₂[f₃] *ᵥ f₄[f₃]) ⬝ (f₂[b₀] *ᵥ f₅[b₀]) / √(f₆ + f₆))"
+}

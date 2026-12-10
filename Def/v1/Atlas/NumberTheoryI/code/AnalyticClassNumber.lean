@@ -64,9 +64,11 @@ def innerCubeSet {n : ℕ} (S : Set (Fin n → ℝ)) (t : ℝ) : Set (Fin n → 
 noncomputable def unitCube {n : ℕ} (v : Fin n → ℤ) : Set (Fin n → ℝ) :=
   Set.pi Set.univ (fun i => Set.Ico (v i : ℝ) ((v i : ℝ) + 1))
 
+variable {K : Type*} [Field K] [NumberField K] in
 noncomputable def idealToClass (I : Ideal (𝓞 K)) (hI : I ≠ ⊥) : ClassGroup (𝓞 K) :=
   ClassGroup.mk0 ⟨I, mem_nonZeroDivisors_of_ne_zero hI⟩
 
+variable {K : Type*} [Field K] [NumberField K] in
 noncomputable def toFinME : (NumberField.mixedEmbedding.euclidean.mixedSpace K) ≃ᵐ
     (Fin (Module.finrank ℚ K) → ℝ) := by
   classical
@@ -79,7 +81,7 @@ noncomputable def toFinME : (NumberField.mixedEmbedding.euclidean.mixedSpace K) 
   exact onb.measurableEquiv.trans
     (MeasurableEquiv.toLp 2 (Fin (Module.finrank ℚ K) → ℝ)).symm
 
-end AnalyticClassNumber
+end LipschitzParametrizable
 
 section DirichletSeries
 
@@ -97,10 +99,10 @@ set_option maxHeartbeats 400000 in
 def stepFnAbel (f : ℕ → ℂ) (x : ℝ) : ℂ :=
   if x > 1 then ∑ n ∈ Finset.range ⌊x⌋₊, f (n + 1) else 0
 
-def IsUnramifiedAtPrime (K : Type*) [Field K] [NumberField K] (p : ℕ) : Prop :=
+def IsUnramifiedAtPrime (K : Type*) [Field K] [NumberField K] (p : ℕ) [Fact (Nat.Prime p)] : Prop :=
   ∀ (P : Ideal (𝓞 K)) [P.IsPrime],
     P.LiesOver (Ideal.span {(p : ℤ)}) →
-    Ideal.ramificationIdx (Ideal.span {(p : ℤ)}) P = 1
+    Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) P = 1
 
 def pFreePart (m p : ℕ) : ℕ := m / p ^ padicValNat p m
 

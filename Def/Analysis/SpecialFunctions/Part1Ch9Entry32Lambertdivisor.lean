@@ -68,17 +68,17 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-def chapter9Entry19TanTerm (x : ℝ) (k : ℕ) : ℝ :=
+@[expose] def chapter9Entry19TanTerm (x : ℝ) (k : ℕ) : ℝ :=
   (-1 : ℝ) ^ k * Real.tan x ^ (2 * k + 1) /
     (((2 * k + 1 : ℕ) : ℝ) ^ 2)
 
-def chapter9Entry32LeftTerm (x : ℝ) (k : ℕ) : ℝ :=
+@[expose] def chapter9Entry32LeftTerm (x : ℝ) (k : ℕ) : ℝ :=
   (2 : ℝ) ^ (2 * k) * (k.factorial : ℝ) ^ 2 *
       Real.sin (2 * x) ^ (2 * k + 1) /
     (((2 * k).factorial : ℝ) * (((2 * k + 1 : ℕ) : ℝ) ^ 2))
 
 -- Helper: central coefficient b k = 4^k (k!)^2 / (2k)!
-noncomputable def bCoeff32 (k : ℕ) : ℝ :=
+@[expose] noncomputable def bCoeff32 (k : ℕ) : ℝ :=
   (2 : ℝ) ^ (2 * k) * ((k.factorial : ℝ) ^ 2) / (((2 * k).factorial : ℝ))
 
 end

@@ -66,7 +66,7 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def H32 (z : ℝ) : ℝ := mu32 z * S32 z
+@[expose] noncomputable def H32 (z : ℝ) : ℝ := mu32 z * S32 z
 
 end
 end Entry32Lambertdivisor

@@ -35,21 +35,21 @@ This file records the standard upper bound for primes in one residue class.
 -/
 namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-noncomputable def btSieveFunction (α β v : ℝ) : ℝ :=
+@[expose] noncomputable def btSieveFunction (α β v : ℝ) : ℝ :=
   (α + β / v) * Real.log v
 
-noncomputable def btInvNat : ℕ →* ℝ where
+@[expose] noncomputable def btInvNat : ℕ →* ℝ where
   toFun n := (n : ℝ)⁻¹
   map_one' := by simp
   map_mul' m n := by simp only [Nat.cast_mul, mul_inv]
 
-noncomputable def btInv : ArithmeticFunction ℝ :=
+@[expose] noncomputable def btInv : ArithmeticFunction ℝ :=
   ⟨btInvNat, by simp [btInvNat]⟩
 
-def btPrimes (z q : ℕ) : Finset ℕ :=
+@[expose] def btPrimes (z q : ℕ) : Finset ℕ :=
   (Finset.range (z + 1)).filter fun p ↦ p.Prime ∧ ¬p ∣ q
 
-def btPrimeProduct (z q : ℕ) : ℕ :=
+@[expose] def btPrimeProduct (z q : ℕ) : ℕ :=
   ∏ p ∈ btPrimes z q, p
 
 end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted

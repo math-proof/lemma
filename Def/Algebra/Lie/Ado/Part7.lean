@@ -49,13 +49,13 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoQuotientLieHom
+@[expose] def adoQuotientLieHom
     {K B : Type*} [CommRing K] [LieRing B] [LieAlgebra K B]
     (C : LieIdeal K B) : B →ₗ⁅K⁆ B ⧸ C where
   toLinearMap := C.toSubmodule.mkQ
   map_lie' := by intros; rfl
 
-def adoLineSubalgebra
+@[expose] def adoLineSubalgebra
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] (h : L) :
     LieSubalgebra K L where
   toSubmodule := K ∙ h

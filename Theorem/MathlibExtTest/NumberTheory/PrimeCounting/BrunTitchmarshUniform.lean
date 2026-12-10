@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.PrimeCounting.BrunTitchmarshUniform.Part3
-public import Theorem.Nat.PrimeCounting.BrunTitchmarshUniform
+public import Lemma.Nat.PrimeCounting.BrunTitchmarshUniform
 public import Mathlib.Tactic.NormNum
 public import Lean.Elab.Tactic.Omega
 

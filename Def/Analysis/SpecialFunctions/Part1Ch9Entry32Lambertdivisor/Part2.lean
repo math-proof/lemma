@@ -69,7 +69,7 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def aCoeff32 (k : ℕ) : ℝ :=
+@[expose] noncomputable def aCoeff32 (k : ℕ) : ℝ :=
   bCoeff32 k / (((2 * k + 1 : ℕ)) : ℝ)
 
 end

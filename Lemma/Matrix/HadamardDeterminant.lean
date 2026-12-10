@@ -10,7 +10,6 @@ namespace MathlibExt.LinearAlgebra.Matrix.HadamardDeterminant
 /--
 [det_updateRow_sub_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/HadamardDeterminant.lean)
 -/
-@[path]
 private lemma det_updateRow_sub_sum {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ)
   (i : Fin n) (s : Finset (Fin n)) (hi : i ∉ s) (a : Fin n → ℂ) :
   (M.updateRow i (M i - ∑ k ∈ s, a k • M k)).det = M.det := by

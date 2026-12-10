@@ -40,7 +40,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-def dickson_fixedByExceptionalEquiv {G X : Type*} [Group G] [MulAction G X]
+@[expose] def dickson_fixedByExceptionalEquiv {G X : Type*} [Group G] [MulAction G X]
     (g : G) (hg : g ≠ 1) :
     MulAction.fixedBy (dicksonExceptional G X) g ≃ MulAction.fixedBy X g where
   toFun x := ⟨x.1.1, congrArg Subtype.val x.2⟩

@@ -96,7 +96,7 @@ variable {σ : Type*}
 
 /-- The set of tuples a ∈ ℕ^N with sort(a) = μ and entries bounded by μ.size.
     This is a finite set since entries are bounded. -/
-def sortPreimage (mu : NPartition N) : Finset (Fin N → ℕ) :=
+@[expose] def sortPreimage (mu : NPartition N) : Finset (Fin N → ℕ) :=
   (Fintype.piFinset (fun _ => Finset.range (mu.size + 1))).filter
     (fun a => sortTuple a = mu)
 
@@ -106,7 +106,7 @@ def sortPreimage (mu : NPartition N) : Finset (Fin N → ℕ) :=
     m_μ = ∑_{a ∈ ℕ^N : sort(a) = μ} x^a
 
     This is the sum of all monomials whose exponent tuple sorts to μ. -/
-noncomputable def monomialSymm (mu : NPartition N) : MvPolynomial (Fin N) R :=
+@[expose] noncomputable def monomialSymm (mu : NPartition N) : MvPolynomial (Fin N) R :=
   ∑ a ∈ sortPreimage mu, monomialExp a
 
 end SymmetricFunctions

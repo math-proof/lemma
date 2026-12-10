@@ -38,7 +38,7 @@ open scoped BigOperators
 
 namespace Dickson
 
-noncomputable def dickson_normalizedLift {F : Type*} [Field F]
+@[expose] noncomputable def dickson_normalizedLift {F : Type*} [Field F]
     (x : Projectivization F (Fin 2 → F)) :
     MulAction.stabilizer (Matrix.ProjGenLinGroup (Fin 2) F) x →* GL (Fin 2) F where
   toFun := dickson_normalizedLiftFun x

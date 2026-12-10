@@ -45,7 +45,7 @@ namespace Section19
 
 section DirichletSeries
 
-noncomputable def subgroupDualOrderIso (G : Type*) [CommGroup G] [Empty.Finite G] :
+noncomputable def subgroupDualOrderIso (G : Type*) [CommGroup G] [Finite G] :
     Subgroup G ≃o (Subgroup (G →* ℂˣ))ᵒᵈ :=
   CommGroup.subgroupOrderIsoSubgroupMonoidHom G ℂ
 

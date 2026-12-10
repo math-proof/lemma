@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.SpecialFunctions.ExpSubOneMittagLeffler
-public import Theorem.Real.ExpSubOneMittagLeffler
+public import Lemma.Real.ExpSubOneMittagLeffler
 public import Mathlib.Tactic
 
 

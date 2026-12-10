@@ -38,7 +38,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-def dicksonExceptional (G X : Type*) [Group G] [MulAction G X] :=
+@[expose] def dicksonExceptional (G X : Type*) [Group G] [MulAction G X] :=
   {x : X // ∃ g : G, g ≠ 1 ∧ g • x = x}
 
 end MetaMathlibExt

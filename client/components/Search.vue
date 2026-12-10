@@ -79,7 +79,7 @@
       <a class="search-open-editor" @click.prevent="openEditor()">Open in editor</a>
     </div>
 
-    <div class="search-results">
+    <div class="search-results" @mouseleave="focusPath('')">
       <div v-if="error" class="search-error">{{ error }}</div>
       <div v-if="results && !results.files.length" class="sidebar-empty">No results found.</div>
       <template v-for="(row, i) in rows" :key="i">
@@ -117,19 +117,37 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 
 const props = defineProps({
-  status: Object,
-  openPaths: Array,
-  statusLoaded: Boolean,
-  initialState: Object,
 });
-const emit = defineEmits([
-  'open-result', 'open-editor', 'focus-path',
-  'state', 'after-mutation', 'notice',
-]);
 
-// The parent keeps the last search state so switching activity views does not
-// lose it. That object is stored in this browser, with the query history.
+// The search sidebar owns its persisted view state. It used to live in the
+// parent's shared `lean.vscode.frontend` blob under `searchSidebar`; read that
+// copy once as a migration fallback.
+const SEARCH_SIDEBAR_KEY = 'lean.vscode.searchSidebar';
 const SEARCH_HISTORY_KEY = 'lean.vscode.searchHistory';
+
+function readInitialState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(SEARCH_SIDEBAR_KEY) || 'null');
+    if (raw && typeof raw === 'object') return raw;
+  } catch { /* unreadable value → fall through to defaults */ }
+  try {
+    const shared = JSON.parse(localStorage.getItem('lean.vscode.frontend') || 'null');
+    if (!shared || typeof shared !== 'object') return {};
+    const legacy = shared.searchSidebar && typeof shared.searchSidebar === 'object'
+      ? { ...shared.searchSidebar } : {};
+    // Older settings kept the details toggle as a top-level key.
+    if (typeof legacy.detailsOpen !== 'boolean' && typeof shared.searchDetailsOpen === 'boolean')
+      legacy.detailsOpen = shared.searchDetailsOpen;
+    if (Object.keys(legacy).length) writeInitialState(legacy);
+    return legacy;
+  } catch {
+    return {};
+  }
+}
+
+function writeInitialState(state) {
+  try { localStorage.setItem(SEARCH_SIDEBAR_KEY, JSON.stringify(state)); } catch { /* private mode */ }
+}
 
 function readSearchHistory() {
   try {
@@ -153,8 +171,7 @@ function writeSearchHistory(list) {
   try { localStorage.setItem(SEARCH_HISTORY_KEY, JSON.stringify(list.slice(0, 50))); } catch { /* private mode */ }
 }
 
-const initial = (props.initialState && typeof props.initialState === 'object')
-  ? props.initialState : {};
+const initial = readInitialState();
 const initialString = (key) => typeof initial[key] === 'string' ? initial[key] : '';
 const initialBool = (key) => initial[key] === true;
 
@@ -187,10 +204,23 @@ const self = new Vue({
       history: readSearchHistory(),
       historyIndex: -1,
       draft: '',
+      // Path of the result row currently under the pointer; Shift+Alt+C in the
+      // parent reads it through the Search ref. Cleared on mouseleave/unmount.
+      searchFocusPath: '',
     };
   },
 
   computed: {
+    /* Parent-owned editor/git state, read directly instead of through props. */
+    status() {
+      return this.$parent?.currentStatus ?? { staged: [], changes: [] };
+    },
+    openPaths() {
+      return this.$parent?.searchOpenPaths ?? [];
+    },
+    statusLoaded() {
+      return this.$parent?.statusLoaded ?? false;
+    },
     /* Sidebar width is parent-owned UI state; read it directly (reactive). */
     sidebarWidth() {
       return this.$parent?.sidebarWidth ?? 260;
@@ -257,7 +287,7 @@ const self = new Vue({
   watch: {
     searchState: {
       deep: true,
-      handler() { this.emitState(); },
+      handler(state) { writeInitialState(state); },
     },
     statusLoaded(loaded) {
       // "Search only in Changed Files" needs the parent's git status before
@@ -270,7 +300,7 @@ const self = new Vue({
   },
 
   mounted() {
-    this.emitState();
+    writeInitialState(this.searchState);
     if (this.query.trim()) {
       if (this.onlyChangedFiles && !this.statusLoaded) {
         this._pendingRestoreSearch = true;
@@ -294,11 +324,14 @@ const self = new Vue({
 
   unmounted() {
     window.removeEventListener('keydown', this._onKeydown);
+    // Do not leave the last hovered result path behind: the parent reads it
+    // through this component's ref for Shift+Alt+C, and a stale value would
+    // copy an unrelated file after the view was switched away.
+    this.searchFocusPath = '';
   },
 
   methods: {
     /* ---- helpers ---- */
-    emitState() { emit('state', this.searchState); },
     baseName(p) {
       const i = p.lastIndexOf('/');
       return i >= 0 ? p.slice(i + 1) : p;
@@ -415,7 +448,7 @@ const self = new Vue({
        (VSCode "Replace All" in the Search view). */
     async replaceAll() {
       const q = this.query.trim();
-      if (!q) { emit('notice', 'Nothing to replace', 'err'); return; }
+      if (!q) { this.showNotice('Nothing to replace', 'err'); return; }
       // The server implements whole-word by wrapping the literal query in
       // `\b(?:…)\b`. A leading/trailing non-word character (e.g. the `[` and
       // `)` in `[client](../AGENTS.md)`) makes `\b` impossible there, so
@@ -444,14 +477,14 @@ const self = new Vue({
           noIgnore: !this.useExcludeSettings,
           preserveCase: this.preserveCase,
         });
-        if (!data || !data.ok) { emit('notice', (data && data.error) || 'Replace failed', 'err'); return; }
-        emit('after-mutation');
+        if (!data || !data.ok) { this.showNotice((data && data.error) || 'Replace failed', 'err'); return; }
+        await this.$parent?.afterMutation?.();
         await this.runSearch(false);
         const n = data.replacements;
         const f = data.changedFiles;
-        emit('notice', `Replaced ${n} occurrence${n === 1 ? '' : 's'} in ${f} file${f === 1 ? '' : 's'}`, 'ok');
+        this.showNotice(`Replaced ${n} occurrence${n === 1 ? '' : 's'} in ${f} file${f === 1 ? '' : 's'}`, 'ok');
       } catch (e) {
-        emit('notice', `Replace failed: ${String(e?.message || e)}`, 'err');
+        this.showNotice(`Replace failed: ${String(e?.message || e)}`, 'err');
       }
     },
     /* Search-details toggles (VSCode patternInputWidget buttons). */
@@ -549,13 +582,33 @@ const self = new Vue({
       this.collapsed = next;
     },
 
-    /* ---- actions delegated to the parent ---- */
+    /* ---- actions that touch parent-owned editors/status ---- */
     toggleDetails() { this.detailsOpen = !this.detailsOpen; },
-    focusPath(path) { emit('focus-path', path); },
-    openResult(filePath, line) { emit('open-result', filePath, line); },
+    focusPath(path) { this.searchFocusPath = path; },
+    showNotice(text, type = 'ok') { this.$parent?.showNotice?.(text, type); },
+    openResult(filePath, line) { this.$parent?.openSearchResult?.(filePath, line); },
+    /* Open the result set as a search-editor tab. One tab per distinct query:
+       re-opening it refreshes and reveals the existing tab. */
     async openEditor() {
       if (this.query.trim() && !this.results) await this.runSearch();
-      emit('open-editor', { query: this.query, results: this.results, options: this.searchOptions() });
+      const p = this.$parent;
+      if (!p) return;
+      const query = this.query;
+      const results = this.results;
+      const options = this.searchOptions();
+      const q = String(query || '').trim();
+      if (!q) return;
+      const existing = (p.searchEditors || []).find((e) => String(e.query || '').trim() === q);
+      if (existing) {
+        p.updateSearchEditor(existing.id, { results, options: options || existing.options || {} });
+        p.searchEditorActiveId = existing.id;
+      } else {
+        const id = `se-${++p.searchEditorSeq}`;
+        p.searchEditors = [...p.searchEditors, { id, query, options: options || {}, results }];
+        p.searchEditorActiveId = id;
+      }
+      p.trimOpenEditors?.();
+      p.restorePanelForEditor?.();
     },
     /* Search options captured with the search-editor tab, so it can be
        persisted (and re-run on restore) like a real editor. */

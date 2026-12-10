@@ -831,11 +831,13 @@ public theorem valued_uniformizer :
   rw [valued_algebraMap, intValuation_uniformizer]
 
 
-def uniformizerUnit : (v.adicCompletion K)ˣ :=
+def uniformizerUnitMatrix : (v.adicCompletion K)ˣ :=
   Units.mk0 (algebraMap K (v.adicCompletion K) (algebraMap R K (uniformizer v))) fun h => by
     have := valued_uniformizer K v
     rw [h, map_zero] at this
     exact WithZero.exp_ne_zero this.symm
+
+local notation "uniformizerUnit" => uniformizerUnitMatrix
 
 public theorem valued_uniformizerUnit :
     Valued.v (uniformizerUnit K v : v.adicCompletion K) = WithZero.exp (-1 : ℤ) :=
@@ -884,7 +886,7 @@ export Matrix.AdelicLevel (
   isClosed_levelOne diagOne diagOne_coe_apply finIncl finIncl_apply_fst finIncl_apply_snd localUnit
   localUnit_apply_self localUnit_apply_of_ne heckeGenAt heckeGenAt_fst heckeGenAt_snd_apply_of_ne
   heckeGenAt_snd_apply_self heckeGenAt_inv_mul_heckeGenAt_mem_levelOne uniformizer
-  intValuation_uniformizer valued_uniformizer uniformizerUnit valued_uniformizerUnit heckeGen
+  intValuation_uniformizer valued_uniformizer valued_uniformizerUnit heckeGen
   heckeGen_inv_mul_heckeGenAt_mem_levelOne
 )
 end NumberField.AdelicLevel

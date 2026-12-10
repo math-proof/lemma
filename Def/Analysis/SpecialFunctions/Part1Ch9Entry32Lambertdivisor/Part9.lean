@@ -66,7 +66,7 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def Phi32 (t : ℝ) : ℝ :=
+@[expose] noncomputable def Phi32 (t : ℝ) : ℝ :=
   F32 (s32_of_t t) - 2 * G32 t
 
 end

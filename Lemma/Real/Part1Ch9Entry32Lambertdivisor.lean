@@ -2,32 +2,29 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry32Lambertdivisor.Part9
-open Ramanujan.Part1Ch9.Entry32Lambertdivisor
+open Ramanujan.Part1Ch9.Entry32Lambertdivisor hiding A32_zero D32_zero F32_hasDerivAt_of_mem F32_hasDerivAt_of_norm_lt_one F32_majorant F32_s32_eq F32_term_hasDerivAt F32_zero G32_deriv_eq_arctan_div G32_deriv_zero G32_hasDerivAt_of_mem G32_hasDerivAt_of_norm_lt_one G32_majorant G32_term_hasDerivAt G32_zero H32_zero Phi32_eq_zero_of_mem Phi32_zero S32_eq_of_mem S32_hasDerivAt_of_mem S32_hasDerivAt_of_norm_lt_one S32_majorant S32_sq_eq S32_term_hasDerivAt S32_zero aCoeff32_le aCoeff32_nonneg aCoeff32_rec aCoeff32_zero abs_s32_of_t_lt_one arcsin_s32_eq bCoeff32_le_rpow bCoeff32_le_two_succ bCoeff32_one bCoeff32_pow4_le bCoeff32_succ bCoeff32_zero continuousAt_D32_zero continuousAt_S32_zero continuousOn_F32_Icc continuousOn_G32_Icc continuousOn_LHS32 continuousOn_RHS32 continuousOn_RHS32mul continuous_A32 continuous_mu32 cos32_pos eq_at_neg_pi_div_four eq_at_pi_div_four eq_of_abs_lt err32_tendsto_zero finite_ode_S32 hasDerivAt_A32 hasDerivAt_D32_zero hasDerivAt_H32 hasDerivAt_Phi32 hasDerivAt_Phi32_zero' hasDerivAt_Phi32_of_ne hasDerivAt_mu32 hasDerivAt_s32_of_t leftTerm_eq_F32term mem_Ioo_of_norm_lt_one mu32_ne_zero mu32_pos mu32_sq mu32_zero ode_S32_of_norm_lt_one poly32_step rpow32_div_eq rpow32_fourth s32_of_t_zero sin_two_eq_s32_of_tan sqrt_one_sub_s32_sq summable32_left summable32_maj2 summable32_maj54 summable32_tan summable_F32_zero summable_G32_zero summable_S32_of_norm_lt_one summable_S32deriv_of_norm_lt_one summable_sq_mul_pow32 summable_succ_mul_pow32 summable_succ_mul_succ_pow32 tan32_abs_le tanTerm_eq_G32term tan_abs_lt_one_of_abs_lt tendsto_one_div_succ tsum_left_eq_F32 tsum_tan_eq_G32
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 
-public section
+@[expose] public section
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
-[bCoeff32_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_pos (k : ℕ) : 0 < bCoeff32 k := by
+private lemma main (k : ℕ) : 0 < bCoeff32 k := by
   unfold bCoeff32
   positivity
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_succ (k : ℕ) :
+private lemma bCoeff32_succ (k : ℕ) :
   bCoeff32 (k + 1) = bCoeff32 k * (2 * ((k : ℝ) + 1) / (2 * (k : ℝ) + 1)) := by
   unfold bCoeff32
   have h1 : (((k + 1).factorial : ℕ) : ℝ) = ((k : ℝ) + 1) * ((k.factorial : ℕ) : ℝ) := by
@@ -50,40 +47,34 @@ private theorem bCoeff32_succ (k : ℕ) :
   field_simp
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_one : bCoeff32 1 = 2 := by
+private lemma bCoeff32_one : bCoeff32 1 = 2 := by
   norm_num [bCoeff32, Nat.factorial]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [poly32_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem poly32_step (k : ℕ) (hk : 1 ≤ k) :
+private lemma poly32_step (k : ℕ) (hk : 1 ≤ k) :
   16 * ((k : ℝ) + 1) ^ 7 ≤ (2 * (k : ℝ) + 1) ^ 4 * ((k : ℝ) + 2) ^ 3 := by
   have hk1 : (1 : ℝ) ≤ (k : ℝ) := by exact_mod_cast hk
   nlinarith [sq_nonneg ((k : ℝ)), sq_nonneg ((k : ℝ) ^ 2), sq_nonneg ((k : ℝ) ^ 3),
     mul_nonneg (show (0:ℝ) ≤ (k:ℝ) - 1 by linarith) (show (0:ℝ) ≤ (k:ℝ)^2 by positivity)]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_pow4_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_pow4_le (k : ℕ) : (bCoeff32 k) ^ 4 ≤ 2 * ((k : ℝ) + 1) ^ 3 := by
+private lemma bCoeff32_pow4_le (k : ℕ) : (bCoeff32 k) ^ 4 ≤ 2 * ((k : ℝ) + 1) ^ 3 := by
   induction k using Nat.strong_induction_on with
   | _ k ih =>
     match k with
@@ -109,15 +100,13 @@ private theorem bCoeff32_pow4_le (k : ℕ) : (bCoeff32 k) ^ 4 ≤ 2 * ((k : ℝ)
         _ ≤ 2 * (↑(k + 1) + 1 + 1) ^ 3 := hstep
         _ = 2 * ((((k + 2 : ℕ)) : ℝ) + 1) ^ 3 := by push_cast; ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [rpow32_fourth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem rpow32_fourth (k : ℕ) :
+private lemma rpow32_fourth (k : ℕ) :
   ((2 : ℝ) ^ ((1/4 : ℝ)) * (((k : ℝ) + 1) ^ ((3/4 : ℝ)))) ^ 4
     = 2 * ((k : ℝ) + 1) ^ 3 := by
   rw [mul_pow]
@@ -131,34 +120,30 @@ private theorem rpow32_fourth (k : ℕ) :
     rw [he, Real.rpow_natCast]
   rw [h1, h2]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_le_rpow (k : ℕ) :
+private lemma bCoeff32_le_rpow (k : ℕ) :
   bCoeff32 k ≤ (2 : ℝ) ^ ((1/4 : ℝ)) * (((k : ℝ) + 1) ^ ((3/4 : ℝ))) := by
   have h4 := bCoeff32_pow4_le k
   have hC4 := rpow32_fourth k
   have hle : (bCoeff32 k) ^ 4
     ≤ ((2 : ℝ) ^ ((1/4 : ℝ)) * (((k : ℝ) + 1) ^ ((3/4 : ℝ)))) ^ 4 := by
     rw [hC4]; exact h4
-  have h0 : (0:ℝ) ≤ bCoeff32 k := le_of_lt (bCoeff32_pos k)
+  have h0 : (0:ℝ) ≤ bCoeff32 k := le_of_lt (main k)
   have h1 : (0:ℝ) ≤ (2 : ℝ) ^ ((1/4 : ℝ)) * (((k : ℝ) + 1) ^ ((3/4 : ℝ))) := by positivity
   exact (pow_le_pow_iff_left₀ h0 h1 (by norm_num)).mp hle
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable32_maj54](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable32_maj54 :
+private lemma summable32_maj54 :
   Summable (fun k : ℕ => ((((k : ℝ) + 1) ^ ((5/4 : ℝ)))⁻¹)) := by
   have hbase : Summable (fun n : ℕ => ((((n : ℝ)) ^ ((5/4 : ℝ)))⁻¹)) :=
     (Real.summable_nat_rpow_inv).mpr (by norm_num)
@@ -171,15 +156,13 @@ private theorem summable32_maj54 :
     ring_nf
   rwa [heq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [rpow32_div_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem rpow32_div_eq (k : ℕ) :
+private lemma rpow32_div_eq (k : ℕ) :
   (((k : ℝ) + 1) ^ ((3/4 : ℝ))) / (((k : ℝ) + 1) ^ (2:ℕ))
     = ((((k : ℝ) + 1) ^ ((5/4 : ℝ)))⁻¹) := by
   have hpos : (0:ℝ) < (k : ℝ) + 1 := by positivity
@@ -188,15 +171,13 @@ private theorem rpow32_div_eq (k : ℕ) :
     show (3/4 : ℝ) + (-((2:ℕ) : ℝ)) = -((5/4) : ℝ) by norm_num,
     Real.rpow_neg (le_of_lt hpos)]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [cos32_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem cos32_pos (x : ℝ) (hx : |x| ≤ Real.pi / 4) : 0 < Real.cos x := by
+private lemma cos32_pos (x : ℝ) (hx : |x| ≤ Real.pi / 4) : 0 < Real.cos x := by
   have hmem : x ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
     have hneg : -(Real.pi / 4) ≤ x := neg_le_of_abs_le hx
     have hle : x ≤ Real.pi / 4 := le_of_abs_le hx
@@ -204,15 +185,13 @@ private theorem cos32_pos (x : ℝ) (hx : |x| ≤ Real.pi / 4) : 0 < Real.cos x 
     constructor <;> linarith
   exact Real.cos_pos_of_mem_Ioo hmem
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tan32_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tan32_abs_le (x : ℝ) (hx : |x| ≤ Real.pi / 4) : |Real.tan x| ≤ 1 := by
+private lemma tan32_abs_le (x : ℝ) (hx : |x| ≤ Real.pi / 4) : |Real.tan x| ≤ 1 := by
   have h1 : -(Real.pi / 4) ≤ x := neg_le_of_abs_le hx
   have h2 : x ≤ Real.pi / 4 := le_of_abs_le hx
   have hmem1 : (-(Real.pi / 4)) ∈ Set.Ioo (-(Real.pi / 2)) (Real.pi / 2) := by
@@ -233,15 +212,13 @@ private theorem tan32_abs_le (x : ℝ) (hx : |x| ≤ Real.pi / 4) : |Real.tan x|
   rw [abs_le]
   constructor <;> linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable32_maj2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable32_maj2 :
+private lemma summable32_maj2 :
   Summable (fun k : ℕ => (1 : ℝ) / (((k : ℝ) + 1) ^ 2)) := by
   have h2 : Summable (fun n : ℕ => (1 : ℝ) / ((n : ℝ) ^ 2)) :=
     (Real.summable_one_div_nat_pow (p := 2)).mpr (by norm_num)
@@ -254,15 +231,13 @@ private theorem summable32_maj2 :
     ring_nf
   rwa [heq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable32_tan](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable32_tan (x : ℝ) (hx : |x| ≤ Real.pi / 4) :
+private lemma summable32_tan (x : ℝ) (hx : |x| ≤ Real.pi / 4) :
   Summable (chapter9Entry19TanTerm x) := by
   have htan : |Real.tan x| ≤ 1 := tan32_abs_le x hx
   have hmaj := summable32_maj2
@@ -290,15 +265,13 @@ private theorem summable32_tan (x : ℝ) (hx : |x| ≤ Real.pi / 4) :
           _ = ((((2 * k + 1 : ℕ)) : ℝ) ^ 2) := by ring
   exact (summable_abs_iff).mp habs
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable32_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable32_left (x : ℝ) : Summable (chapter9Entry32LeftTerm x) := by
+private lemma summable32_left (x : ℝ) : Summable (chapter9Entry32LeftTerm x) := by
   have hs : |Real.sin (2 * x)| ≤ 1 := Real.abs_sin_le_one _
   have hCnn : (0:ℝ) ≤ (2 : ℝ) ^ ((1/4 : ℝ)) := by positivity
   have hMnn : ∀ k : ℕ, (0:ℝ) ≤ (((k : ℝ) + 1) ^ ((3/4 : ℝ))) := fun k => by positivity
@@ -314,9 +287,9 @@ private theorem summable32_left (x : ℝ) : Summable (chapter9Entry32LeftTerm x)
         exact pow_le_one₀ (abs_nonneg _) hs
       calc |bCoeff32 k| * |Real.sin (2 * x) ^ (2 * k + 1)|
           = bCoeff32 k * |Real.sin (2 * x) ^ (2 * k + 1)| :=
-            by rw [abs_of_nonneg (le_of_lt (bCoeff32_pos k))]
+            by rw [abs_of_nonneg (le_of_lt (main k))]
         _ ≤ bCoeff32 k * 1 :=
-          mul_le_mul_of_nonneg_left hpow (le_of_lt (bCoeff32_pos k))
+          mul_le_mul_of_nonneg_left hpow (le_of_lt (main k))
         _ = bCoeff32 k := mul_one _
     have hD2pos : (0:ℝ) < (((k : ℝ) + 1) ^ (2:ℕ)) := by positivity
     have hDle : (((k : ℝ) + 1) ^ (2:ℕ)) ≤ ((((2 * k + 1 : ℕ)) : ℝ) ^ (2:ℕ)) := by
@@ -349,26 +322,22 @@ private theorem summable32_left (x : ℝ) : Summable (chapter9Entry32LeftTerm x)
         rw [rpow32_div_eq]
   exact (summable_abs_iff).mp habs
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_zero : bCoeff32 0 = 1 := by
+private lemma bCoeff32_zero : bCoeff32 0 = 1 := by
   norm_num [bCoeff32]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [bCoeff32_le_two_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem bCoeff32_le_two_succ (k : ℕ) :
+private lemma bCoeff32_le_two_succ (k : ℕ) :
   bCoeff32 k ≤ 2 * ((k : ℝ) + 1) := by
   have h4 := bCoeff32_pow4_le k
   have hle : 2 * ((k : ℝ) + 1) ^ 3 ≤ (2 * ((k : ℝ) + 1)) ^ 4 := by
@@ -384,44 +353,38 @@ private theorem bCoeff32_le_two_succ (k : ℕ) :
       _ = (2 * ((k : ℝ) + 1)) ^ 4 := by ring
   have hB : (bCoeff32 k) ^ 4 ≤ (2 * ((k : ℝ) + 1)) ^ 4 := by
     linarith [h4, hle]
-  have h0 : (0:ℝ) ≤ bCoeff32 k := le_of_lt (bCoeff32_pos k)
+  have h0 : (0:ℝ) ≤ bCoeff32 k := le_of_lt (main k)
   have h1 : (0:ℝ) ≤ 2 * ((k : ℝ) + 1) := by positivity
   exact (pow_le_pow_iff_left₀ h0 h1 (by norm_num)).mp hB
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [aCoeff32_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem aCoeff32_nonneg (k : ℕ) : 0 ≤ aCoeff32 k := by
+private lemma aCoeff32_nonneg (k : ℕ) : 0 ≤ aCoeff32 k := by
   unfold aCoeff32
-  exact div_nonneg (le_of_lt (bCoeff32_pos k)) (Nat.cast_nonneg _)
+  exact div_nonneg (le_of_lt (main k)) (Nat.cast_nonneg _)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [aCoeff32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem aCoeff32_zero : aCoeff32 0 = 1 := by
+private lemma aCoeff32_zero : aCoeff32 0 = 1 := by
   unfold aCoeff32
   rw [bCoeff32_zero]
   norm_num
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [aCoeff32_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem aCoeff32_le (k : ℕ) :
+private lemma aCoeff32_le (k : ℕ) :
   aCoeff32 k ≤ 2 * ((k : ℝ) + 1) := by
   unfold aCoeff32
   have hD : (1:ℝ) ≤ (((2 * k + 1 : ℕ)) : ℝ) := by
@@ -437,15 +400,13 @@ private theorem aCoeff32_le (k : ℕ) :
       div_le_div_of_nonneg_left hCnn (by norm_num) hD
     _ = 2 * ((k : ℝ) + 1) := by ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [aCoeff32_rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem aCoeff32_rec (k : ℕ) :
+private lemma aCoeff32_rec (k : ℕ) :
   (2 * (k : ℝ) + 3) * aCoeff32 (k + 1)
     = 2 * ((k : ℝ) + 1) * aCoeff32 k := by
   unfold aCoeff32
@@ -459,75 +420,65 @@ private theorem aCoeff32_rec (k : ℕ) :
   rw [hD1, hD0]
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [leftTerm_eq_F32term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem leftTerm_eq_F32term (x : ℝ) (k : ℕ) :
+private lemma leftTerm_eq_F32term (x : ℝ) (k : ℕ) :
   chapter9Entry32LeftTerm x k
     = bCoeff32 k * Real.sin (2 * x) ^ (2 * k + 1)
       / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2) := by
   unfold chapter9Entry32LeftTerm bCoeff32
   field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tsum_left_eq_F32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tsum_left_eq_F32 (x : ℝ) :
+private lemma tsum_left_eq_F32 (x : ℝ) :
   (∑' k : ℕ, chapter9Entry32LeftTerm x k) = F32 (Real.sin (2 * x)) := by
   unfold F32
   apply tsum_congr
   intro k
   exact leftTerm_eq_F32term x k
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tanTerm_eq_G32term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tanTerm_eq_G32term (x : ℝ) (k : ℕ) :
+private lemma tanTerm_eq_G32term (x : ℝ) (k : ℕ) :
   chapter9Entry19TanTerm x k
     = (-1 : ℝ) ^ k * Real.tan x ^ (2 * k + 1)
       / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2) := by
   unfold chapter9Entry19TanTerm
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tsum_tan_eq_G32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tsum_tan_eq_G32 (x : ℝ) :
+private lemma tsum_tan_eq_G32 (x : ℝ) :
   (∑' k : ℕ, chapter9Entry19TanTerm x k) = G32 (Real.tan x) := by
   unfold G32
   apply tsum_congr
   intro k
   exact tanTerm_eq_G32term x k
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_succ_mul_pow32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_succ_mul_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
+private lemma summable_succ_mul_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
   Summable (fun n : ℕ => ((n : ℝ) + 1) * r ^ n) := by
   have h1 : Summable (fun n : ℕ => (n : ℝ) * r ^ n) := by
     simpa [pow_one] using
@@ -541,28 +492,24 @@ private theorem summable_succ_mul_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
   rw [heq]
   exact h1.add h0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_sq_mul_pow32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_sq_mul_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
+private lemma summable_sq_mul_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
   Summable (fun n : ℕ => (n : ℝ) ^ 2 * r ^ n) := by
   simpa [Nat.cast_pow] using
     summable_pow_mul_geometric_of_norm_lt_one 2 hr
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_succ_mul_succ_pow32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_succ_mul_succ_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
+private lemma summable_succ_mul_succ_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
   Summable (fun n : ℕ => ((n : ℝ) + 1) * ((n : ℝ) + 2) * r ^ n) := by
   have h2 := summable_sq_mul_pow32 hr
   have h1 : Summable (fun n : ℕ => (n : ℝ) * r ^ n) := by
@@ -578,15 +525,13 @@ private theorem summable_succ_mul_succ_pow32 {r : ℝ} (hr : ‖r‖ < 1) :
   rw [heq]
   exact (h2.add (h1.mul_left 3)).add (h0.mul_left 2)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_S32_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma summable_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   Summable (fun k : ℕ => aCoeff32 k * z ^ k) := by
   have hr : ‖(‖z‖ : ℝ)‖ < 1 := by
     rwa [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
@@ -604,15 +549,13 @@ private theorem summable_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
       mul_le_mul_of_nonneg_right ha (pow_nonneg (norm_nonneg _) _)
     _ = 2 * (((k : ℝ) + 1) * ‖z‖ ^ k) := by ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_zero : S32 0 = 1 := by
+private lemma S32_zero : S32 0 = 1 := by
   unfold S32
   have hsingle : HasSum (fun k : ℕ => aCoeff32 k * (0 : ℝ) ^ k) 1 := by
     have h0 : aCoeff32 0 * (0 : ℝ) ^ (0 : ℕ) = 1 := by
@@ -626,15 +569,13 @@ private theorem S32_zero : S32 0 = 1 := by
     rwa [h0] at hS
   exact hsingle.tsum_eq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_zero : F32 0 = 0 := by
+private lemma F32_zero : F32 0 = 0 := by
   unfold F32
   have hzero : (fun k : ℕ => bCoeff32 k * (0 : ℝ) ^ (2 * k + 1)
     / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)) = fun _ => 0 := by
@@ -644,15 +585,13 @@ private theorem F32_zero : F32 0 = 0 := by
     simp
   rw [hzero, tsum_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_zero : G32 0 = 0 := by
+private lemma G32_zero : G32 0 = 0 := by
   unfold G32
   have hzero : (fun k : ℕ => (-1 : ℝ) ^ k * (0 : ℝ) ^ (2 * k + 1)
     / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)) = fun _ => 0 := by
@@ -662,15 +601,13 @@ private theorem G32_zero : G32 0 = 0 := by
     simp
   rw [hzero, tsum_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_F32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_F32_zero :
+private lemma summable_F32_zero :
   Summable (fun k : ℕ => bCoeff32 k * (0 : ℝ) ^ (2 * k + 1)
     / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)) := by
   have hzero : (fun k : ℕ => bCoeff32 k * (0 : ℝ) ^ (2 * k + 1)
@@ -682,15 +619,13 @@ private theorem summable_F32_zero :
   rw [hzero]
   exact summable_zero
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_G32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_G32_zero :
+private lemma summable_G32_zero :
   Summable (fun k : ℕ => (-1 : ℝ) ^ k * (0 : ℝ) ^ (2 * k + 1)
     / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)) := by
   have hzero : (fun k : ℕ => (-1 : ℝ) ^ k * (0 : ℝ) ^ (2 * k + 1)
@@ -702,15 +637,13 @@ private theorem summable_G32_zero :
   rw [hzero]
   exact summable_zero
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_term_hasDerivAt (k : ℕ) (y : ℝ) :
+private lemma S32_term_hasDerivAt (k : ℕ) (y : ℝ) :
   HasDerivAt (fun z : ℝ => aCoeff32 k * z ^ k)
     (aCoeff32 k * (k : ℝ) * y ^ (k - 1)) y := by
   have hpow : HasDerivAt (fun z : ℝ => z ^ k)
@@ -721,15 +654,13 @@ private theorem S32_term_hasDerivAt (k : ℕ) (y : ℝ) :
     = aCoeff32 k * (k : ℝ) * y ^ (k - 1) := by ring
   rwa [heq] at hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_majorant {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
+private lemma S32_majorant {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   (k : ℕ) (y : ℝ) (hy : y ∈ Set.Ioo (-r) r) :
   ‖aCoeff32 k * (k : ℝ) * y ^ (k - 1)‖
     ≤ 2 * (((k : ℝ) + 1) * ((k : ℝ) + 2) * r ^ k / r) := by
@@ -790,15 +721,13 @@ private theorem S32_majorant {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   rw [norm_mul, norm_mul, norm_pow]
   linarith [hmain, h2]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_hasDerivAt_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
+private lemma S32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   (hy : y ∈ Set.Ioo (-r) r) :
   HasDerivAt S32 (∑' k : ℕ, aCoeff32 k * (k : ℝ) * y ^ (k - 1)) y := by
   have hrN : ‖r‖ < 1 := by
@@ -835,15 +764,13 @@ private theorem S32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     rfl
   rwa [efun] at hmain
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_term_hasDerivAt (k : ℕ) (y : ℝ) :
+private lemma F32_term_hasDerivAt (k : ℕ) (y : ℝ) :
   HasDerivAt
     (fun s : ℝ => bCoeff32 k * s ^ (2 * k + 1)
       / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2))
@@ -863,15 +790,13 @@ private theorem F32_term_hasDerivAt (k : ℕ) (y : ℝ) :
     field_simp
   rwa [hsimp] at hdiv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_majorant {r : ℝ}
+private lemma F32_majorant {r : ℝ}
   (k : ℕ) (y : ℝ) (hy : y ∈ Set.Ioo (-r) r) :
   ‖aCoeff32 k * y ^ (2 * k)‖ ≤ 2 * (((k : ℝ) + 1) * (r ^ 2) ^ k) := by
   have hyr : ‖y‖ < r := by
@@ -895,15 +820,13 @@ private theorem F32_majorant {r : ℝ}
       mul_le_mul ha hpow (by positivity) (by positivity)
     _ = 2 * (((k : ℝ) + 1) * (r ^ 2) ^ k) := by ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_hasDerivAt_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
+private lemma F32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   (hy : y ∈ Set.Ioo (-r) r) :
   HasDerivAt F32 (∑' k : ℕ, aCoeff32 k * y ^ (2 * k)) y := by
   have hr2 : ‖(r ^ 2 : ℝ)‖ < 1 := by
@@ -936,15 +859,13 @@ private theorem F32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     rfl
   rwa [efun] at hmain
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_term_hasDerivAt (k : ℕ) (y : ℝ) :
+private lemma G32_term_hasDerivAt (k : ℕ) (y : ℝ) :
   HasDerivAt
     (fun t : ℝ => (-1 : ℝ) ^ k * t ^ (2 * k + 1)
       / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2))
@@ -962,15 +883,13 @@ private theorem G32_term_hasDerivAt (k : ℕ) (y : ℝ) :
     field_simp
   rwa [hsimp] at hdiv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_majorant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_majorant {r : ℝ}
+private lemma G32_majorant {r : ℝ}
   (k : ℕ) (y : ℝ) (hy : y ∈ Set.Ioo (-r) r) :
   ‖(-1 : ℝ) ^ k * y ^ (2 * k) / (((2 * k + 1 : ℕ)) : ℝ)‖
     ≤ (r ^ 2) ^ k := by
@@ -1001,15 +920,13 @@ private theorem G32_majorant {r : ℝ}
       apply div_le_div_of_nonneg_left (by positivity) (by norm_num) hD
     _ = (r ^ 2) ^ k := by ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_hasDerivAt_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
+private lemma G32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
   (hy : y ∈ Set.Ioo (-r) r) :
   HasDerivAt G32
     (∑' k : ℕ, (-1 : ℝ) ^ k * y ^ (2 * k)
@@ -1042,15 +959,13 @@ private theorem G32_hasDerivAt_of_mem {r y : ℝ} (hr0 : 0 < r) (hr1 : r < 1)
     rfl
   rwa [efun] at hmain
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [finite_ode_S32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem finite_ode_S32 (N : ℕ) (z : ℝ) :
+private lemma finite_ode_S32 (N : ℕ) (z : ℝ) :
   2 * z * (1 - z) * S32partialDeriv (N + 1) z
     + (1 - 2 * z) * S32partial (N + 1) z
     = 1 - 2 * ((N : ℝ) + 1) * aCoeff32 N * z ^ (N + 1) := by
@@ -1093,15 +1008,13 @@ private theorem finite_ode_S32 (N : ℕ) (z : ℝ) :
     rw [hS, hD, hpow1, ← hpow2]
     linear_combination ih + (z * z ^ n) * hrec
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [err32_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem err32_tendsto_zero {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma err32_tendsto_zero {z : ℝ} (hz : ‖z‖ < 1) :
   Tendsto (fun N : ℕ => 2 * ((N : ℝ) + 1) * aCoeff32 N * z ^ (N + 1))
     atTop (𝓝 0) := by
   have hr : ‖(‖z‖ : ℝ)‖ < 1 := by
@@ -1136,15 +1049,13 @@ private theorem err32_tendsto_zero {z : ℝ} (hz : ‖z‖ < 1) :
         mul_le_mul_of_nonneg_left
           (mul_le_mul_of_nonneg_right hle1 (by positivity)) (by positivity)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [mem_Ioo_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem mem_Ioo_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma mem_Ioo_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   ∃ r : ℝ, 0 < r ∧ r < 1 ∧ z ∈ Set.Ioo (-r) r := by
   refine ⟨(‖z‖ + 1) / 2, by positivity, by linarith [hz], ?_⟩
   have habs : |z| < (‖z‖ + 1) / 2 := by
@@ -1154,56 +1065,48 @@ private theorem mem_Ioo_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   rw [Set.mem_Ioo]
   constructor <;> linarith [habs.1, habs.2]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_hasDerivAt_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_hasDerivAt_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma S32_hasDerivAt_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   HasDerivAt S32 (∑' k : ℕ, aCoeff32 k * (k : ℝ) * z ^ (k - 1)) z := by
   obtain ⟨r, hr0, hr1, hy⟩ := mem_Ioo_of_norm_lt_one hz
   exact S32_hasDerivAt_of_mem hr0 hr1 hy
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_hasDerivAt_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_hasDerivAt_of_norm_lt_one {s : ℝ} (hs : ‖s‖ < 1) :
+private lemma F32_hasDerivAt_of_norm_lt_one {s : ℝ} (hs : ‖s‖ < 1) :
   HasDerivAt F32 (∑' k : ℕ, aCoeff32 k * s ^ (2 * k)) s := by
   obtain ⟨r, hr0, hr1, hy⟩ := mem_Ioo_of_norm_lt_one hs
   exact F32_hasDerivAt_of_mem hr0 hr1 hy
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_hasDerivAt_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_hasDerivAt_of_norm_lt_one {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma G32_hasDerivAt_of_norm_lt_one {t : ℝ} (ht : ‖t‖ < 1) :
   HasDerivAt G32
     (∑' k : ℕ, (-1 : ℝ) ^ k * t ^ (2 * k)
       / (((2 * k + 1 : ℕ)) : ℝ)) t := by
   obtain ⟨r, hr0, hr1, hy⟩ := mem_Ioo_of_norm_lt_one ht
   exact G32_hasDerivAt_of_mem hr0 hr1 hy
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [summable_S32deriv_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem summable_S32deriv_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma summable_S32deriv_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   Summable (fun k : ℕ => aCoeff32 k * (k : ℝ) * z ^ (k - 1)) := by
   obtain ⟨r, hr0, hr1, hy⟩ := mem_Ioo_of_norm_lt_one hz
   have hrN : ‖r‖ < 1 := by
@@ -1222,15 +1125,13 @@ private theorem summable_S32deriv_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   intro k
   exact S32_majorant hr0 hr1 k z hy
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [ode_S32_of_norm_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem ode_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
+private lemma ode_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
   2 * z * (1 - z) * deriv S32 z + (1 - 2 * z) * S32 z = 1 := by
   have hSsum := summable_S32_of_norm_lt_one hz
   have hDsum := summable_S32deriv_of_norm_lt_one hz
@@ -1290,42 +1191,36 @@ private theorem ode_S32_of_norm_lt_one {z : ℝ} (hz : ‖z‖ < 1) :
     Tendsto.congr hEq hLHS
   exact tendsto_nhds_unique hLHS2 hRHS
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [mu32_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem mu32_pos {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma mu32_pos {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   0 < mu32 z := by
   unfold mu32
   apply Real.sqrt_pos.mpr
   have h1 : (0:ℝ) < 1 - z := by linarith
   exact mul_pos hz0 h1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [mu32_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem mu32_ne_zero {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma mu32_ne_zero {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   mu32 z ≠ 0 :=
   ne_of_gt (mu32_pos hz0 hz1)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [mu32_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem mu32_sq {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
+private lemma mu32_sq {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
   mu32 z ^ 2 = z * (1 - z) := by
   unfold mu32
   have hnn : (0:ℝ) ≤ z * (1 - z) := by
@@ -1333,39 +1228,33 @@ private theorem mu32_sq {z : ℝ} (hz0 : 0 ≤ z) (hz1 : z ≤ 1) :
     exact mul_nonneg hz0 h1
   rw [Real.sq_sqrt hnn]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [mu32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem mu32_zero : mu32 0 = 0 := by
+private lemma mu32_zero : mu32 0 = 0 := by
   unfold mu32
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [A32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem A32_zero : A32 0 = 0 := by
+private lemma A32_zero : A32 0 = 0 := by
   unfold A32
   simp [Real.arcsin_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_mu32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_mu32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma hasDerivAt_mu32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   HasDerivAt mu32 ((1 - 2 * z) / (2 * mu32 z)) z := by
   have hg : HasDerivAt (fun w : ℝ => w * (1 - w)) (1 - 2 * z) z := by
     have h1 : HasDerivAt (fun w : ℝ => w) 1 z := hasDerivAt_id' z
@@ -1386,15 +1275,13 @@ private theorem hasDerivAt_mu32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
     rfl
   rwa [e1, e2] at hsqrt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_A32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_A32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma hasDerivAt_A32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   HasDerivAt A32 (1 / (2 * mu32 z)) z := by
   have hzN : z ≠ 0 := ne_of_gt hz0
   have hsqrt : HasDerivAt (fun w : ℝ => √(w)) (1 / (2 * √z)) z :=
@@ -1429,15 +1316,13 @@ private theorem hasDerivAt_A32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
     field_simp
   rwa [hval] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_H32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_H32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma hasDerivAt_H32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   HasDerivAt H32 (1 / (2 * mu32 z)) z := by
   have hzN : ‖z‖ < 1 := by
     rwa [Real.norm_eq_abs, abs_of_pos hz0]
@@ -1467,15 +1352,13 @@ private theorem hasDerivAt_H32 {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
     hEq
   rwa [e2] at hH
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuous_mu32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuous_mu32 : Continuous mu32 := by
+private lemma continuous_mu32 : Continuous mu32 := by
   have hinner : Continuous (fun z : ℝ => z * (1 - z)) := by continuity
   have hcomp : Continuous (Real.sqrt ∘ (fun z : ℝ => z * (1 - z))) :=
     Real.continuous_sqrt.comp hinner
@@ -1484,15 +1367,13 @@ private theorem continuous_mu32 : Continuous mu32 := by
     rfl
   rwa [e] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuous_A32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuous_A32 : Continuous A32 := by
+private lemma continuous_A32 : Continuous A32 := by
   have hcomp : Continuous (Real.arcsin ∘ Real.sqrt) :=
     Real.continuous_arcsin.comp Real.continuous_sqrt
   have e : (Real.arcsin ∘ Real.sqrt) = A32 := by
@@ -1500,53 +1381,45 @@ private theorem continuous_A32 : Continuous A32 := by
     rfl
   rwa [e] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousAt_S32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousAt_S32_zero : ContinuousAt S32 0 := by
+private lemma continuousAt_S32_zero : ContinuousAt S32 0 := by
   have h0 : ‖(0:ℝ)‖ < 1 := by norm_num
   exact (S32_hasDerivAt_of_norm_lt_one h0).continuousAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [H32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem H32_zero : H32 0 = 0 := by
+private lemma H32_zero : H32 0 = 0 := by
   unfold H32
   rw [mu32_zero, S32_zero]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [D32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem D32_zero : D32 0 = 0 := by
+private lemma D32_zero : D32 0 = 0 := by
   unfold D32
   rw [H32_zero, A32_zero]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousAt_D32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousAt_D32_zero : ContinuousAt D32 0 := by
+private lemma continuousAt_D32_zero : ContinuousAt D32 0 := by
   have hH : ContinuousAt H32 0 := by
     have hmu : ContinuousAt mu32 0 := continuous_mu32.continuousAt
     have hS := continuousAt_S32_zero
@@ -1562,15 +1435,13 @@ private theorem continuousAt_D32_zero : ContinuousAt D32 0 := by
     rfl
   rwa [e] at hsub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_D32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_D32_zero {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma hasDerivAt_D32_zero {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   HasDerivAt D32 0 z := by
   have hH := hasDerivAt_H32 hz0 hz1
   have hA := hasDerivAt_A32 hz0 hz1
@@ -1582,15 +1453,13 @@ private theorem hasDerivAt_D32_zero {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   have e2 : (1 / (2 * mu32 z)) - (1 / (2 * mu32 z)) = (0:ℝ) := by ring
   rwa [e2] at hsub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_eq_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_eq_of_mem {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
+private lemma S32_eq_of_mem {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
   S32 z = A32 z / mu32 z := by
   have hopen : IsOpen (Set.Ioo (0:ℝ) 1) := isOpen_Ioo
   have hpre : IsPreconnected (Set.Ioo (0:ℝ) 1) := isPreconnected_Ioo
@@ -1659,15 +1528,13 @@ private theorem S32_eq_of_mem {z : ℝ} (hz0 : 0 < z) (hz1 : z < 1) :
     linear_combination hHA
   exact hEq2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [S32_sq_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem S32_sq_eq {s : ℝ} (hs : ‖s‖ < 1) (hs0 : s ≠ 0) :
+private lemma S32_sq_eq {s : ℝ} (hs : ‖s‖ < 1) (hs0 : s ≠ 0) :
   S32 (s ^ 2) = Real.arcsin s / (s * √(1 - s ^ 2)) := by
   have hs0' : (0:ℝ) < s ^ 2 := sq_pos_of_ne_zero hs0
   have hs1 : s ^ 2 < 1 := by
@@ -1696,15 +1563,13 @@ private theorem S32_sq_eq {s : ℝ} (hs : ‖s‖ < 1) (hs0 : s ≠ 0) :
     rw [habs, Real.arcsin_neg]
     field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [deriv_F32_eq_S32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem deriv_F32_eq_S32 {s : ℝ} (hs : ‖s‖ < 1) :
+private lemma deriv_F32_eq_S32 {s : ℝ} (hs : ‖s‖ < 1) :
   deriv F32 s = S32 (s ^ 2) := by
   have hHas := F32_hasDerivAt_of_norm_lt_one hs
   have hDeriv : deriv F32 s
@@ -1718,15 +1583,13 @@ private theorem deriv_F32_eq_S32 {s : ℝ} (hs : ‖s‖ < 1) :
   rw [e]
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_deriv_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_deriv_zero : (∑' k : ℕ, (-1 : ℝ) ^ k * (0:ℝ) ^ (2 * k)
+private lemma G32_deriv_zero : (∑' k : ℕ, (-1 : ℝ) ^ k * (0:ℝ) ^ (2 * k)
   / (((2 * k + 1 : ℕ)) : ℝ)) = 1 := by
   have hsingle : HasSum
     (fun k : ℕ => (-1 : ℝ) ^ k * (0:ℝ) ^ (2 * k)
@@ -1743,15 +1606,13 @@ private theorem G32_deriv_zero : (∑' k : ℕ, (-1 : ℝ) ^ k * (0:ℝ) ^ (2 * 
     rwa [h0] at hS
   exact hsingle.tsum_eq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [G32_deriv_eq_arctan_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem G32_deriv_eq_arctan_div {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
+private lemma G32_deriv_eq_arctan_div {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
   (∑' k : ℕ, (-1 : ℝ) ^ k * t ^ (2 * k) / (((2 * k + 1 : ℕ)) : ℝ))
     = Real.arctan t / t := by
   have hArctan := Real.hasSum_arctan ht
@@ -1766,15 +1627,13 @@ private theorem G32_deriv_eq_arctan_div {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t �
     field_simp
   rwa [hEq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [deriv_G32_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem deriv_G32_eq {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
+private lemma deriv_G32_eq {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
   deriv G32 t = Real.arctan t / t := by
   have hHas := G32_hasDerivAt_of_norm_lt_one ht
   have hDeriv : deriv G32 t
@@ -1784,15 +1643,13 @@ private theorem deriv_G32_eq {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
   rw [hDeriv]
   exact G32_deriv_eq_arctan_div ht ht0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [deriv_G32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem deriv_G32_zero : deriv G32 0 = 1 := by
+private lemma deriv_G32_zero : deriv G32 0 = 1 := by
   have h0 : ‖(0:ℝ)‖ < 1 := by norm_num
   have hHas := G32_hasDerivAt_of_norm_lt_one h0
   have hDeriv : deriv G32 0
@@ -1801,27 +1658,23 @@ private theorem deriv_G32_zero : deriv G32 0 = 1 := by
     hHas.deriv
   rw [hDeriv, G32_deriv_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [s32_of_t_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem s32_of_t_zero : s32_of_t 0 = 0 := by
+private lemma s32_of_t_zero : s32_of_t 0 = 0 := by
   unfold s32_of_t
   norm_num
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [abs_s32_of_t_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem abs_s32_of_t_lt_one {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma abs_s32_of_t_lt_one {t : ℝ} (ht : ‖t‖ < 1) :
   ‖s32_of_t t‖ < 1 := by
   have habs : |t| < 1 := by
     rwa [← Real.norm_eq_abs]
@@ -1844,15 +1697,13 @@ private theorem abs_s32_of_t_lt_one {t : ℝ} (ht : ‖t‖ < 1) :
   rw [Real.norm_eq_abs, hAbs]
   rwa [div_lt_one hDpos]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_s32_of_t](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_s32_of_t (t : ℝ) :
+private lemma hasDerivAt_s32_of_t (t : ℝ) :
   HasDerivAt s32_of_t (2 * (1 - t ^ 2) / (1 + t ^ 2) ^ 2) t := by
   have h1 : HasDerivAt (fun w : ℝ => 2 * w) 2 t := by
     have h := hasDerivAt_id' t
@@ -1870,15 +1721,13 @@ private theorem hasDerivAt_s32_of_t (t : ℝ) :
     = 2 * (1 - t ^ 2) / (1 + t ^ 2) ^ 2 := by ring
   rwa [hval] at hdiv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [sqrt_one_sub_s32_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem sqrt_one_sub_s32_sq {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma sqrt_one_sub_s32_sq {t : ℝ} (ht : ‖t‖ < 1) :
   √(1 - (s32_of_t t) ^ 2) = (1 - t ^ 2) / (1 + t ^ 2) := by
   have habs : |t| < 1 := by
     rwa [← Real.norm_eq_abs]
@@ -1896,15 +1745,13 @@ private theorem sqrt_one_sub_s32_sq {t : ℝ} (ht : ‖t‖ < 1) :
     ring
   rw [hEq, Real.sqrt_sq (by positivity)]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [arcsin_s32_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem arcsin_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma arcsin_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
   Real.arcsin (s32_of_t t) = 2 * Real.arctan t := by
   have habs : |t| < 1 := by
     rwa [← Real.norm_eq_abs]
@@ -1940,28 +1787,24 @@ private theorem arcsin_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
     Real.arcsin_sin hy1 hy2
   rwa [hsin] at hEq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [Phi32_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem Phi32_zero : Phi32 0 = 0 := by
+private lemma Phi32_zero : Phi32 0 = 0 := by
   unfold Phi32
   rw [s32_of_t_zero, F32_zero, G32_zero]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_Phi32_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_Phi32_of_ne {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
+private lemma hasDerivAt_Phi32_of_ne {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠ 0) :
   HasDerivAt Phi32 0 t := by
   have hs : ‖s32_of_t t‖ < 1 := abs_s32_of_t_lt_one ht
   have hDpos : (0:ℝ) < 1 + t ^ 2 := by positivity
@@ -2020,15 +1863,13 @@ private theorem hasDerivAt_Phi32_of_ne {t : ℝ} (ht : ‖t‖ < 1) (ht0 : t ≠
     hEq
   rwa [eDeriv] at hSub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_Phi32_zero'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_Phi32_zero' : HasDerivAt Phi32 0 0 := by
+private lemma hasDerivAt_Phi32_zero' : HasDerivAt Phi32 0 0 := by
   have ht : ‖(0:ℝ)‖ < 1 := by norm_num
   have hs : ‖s32_of_t 0‖ < 1 := by
     rwa [s32_of_t_zero]
@@ -2069,30 +1910,26 @@ private theorem hasDerivAt_Phi32_zero' : HasDerivAt Phi32 0 0 := by
   have hEq : (1:ℝ) * 2 - 2 * (1:ℝ) = (0:ℝ) := eDeriv
   rwa [hEq] at hSub
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [hasDerivAt_Phi32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem hasDerivAt_Phi32 {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma hasDerivAt_Phi32 {t : ℝ} (ht : ‖t‖ < 1) :
   HasDerivAt Phi32 0 t := by
   by_cases ht0 : t = 0
   · subst ht0
     exact hasDerivAt_Phi32_zero'
   · exact hasDerivAt_Phi32_of_ne ht ht0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [Phi32_eq_zero_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem Phi32_eq_zero_of_mem {t : ℝ} (ht : t ∈ Set.Ioo (-1 : ℝ) 1) :
+private lemma Phi32_eq_zero_of_mem {t : ℝ} (ht : t ∈ Set.Ioo (-1 : ℝ) 1) :
   Phi32 t = 0 := by
   have hopen : IsOpen (Set.Ioo (-1 : ℝ) 1) := isOpen_Ioo
   have hpre : IsPreconnected (Set.Ioo (-1 : ℝ) 1) := isPreconnected_Ioo
@@ -2122,15 +1959,13 @@ private theorem Phi32_eq_zero_of_mem {t : ℝ} (ht : t ∈ Set.Ioo (-1 : ℝ) 1)
   have h := hEq ht
   simpa using h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [F32_s32_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem F32_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
+private lemma F32_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
   F32 (s32_of_t t) = 2 * G32 t := by
   have hmem : t ∈ Set.Ioo (-1 : ℝ) 1 := by
     have habs : |t| < 1 := by
@@ -2142,15 +1977,13 @@ private theorem F32_s32_eq {t : ℝ} (ht : ‖t‖ < 1) :
   unfold Phi32 at hPhi
   linarith [hPhi]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tan_abs_lt_one_of_abs_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tan_abs_lt_one_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
+private lemma tan_abs_lt_one_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
   ‖Real.tan x‖ < 1 := by
   have h1 : -(Real.pi / 4) < x := by
     have := abs_lt.mp hx
@@ -2174,15 +2007,13 @@ private theorem tan_abs_lt_one_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
   rw [Real.norm_eq_abs, abs_lt]
   constructor <;> linarith [hlt1, hlt2]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [sin_two_eq_s32_of_tan](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem sin_two_eq_s32_of_tan {x : ℝ} (hx : |x| ≤ Real.pi / 4) :
+private lemma sin_two_eq_s32_of_tan {x : ℝ} (hx : |x| ≤ Real.pi / 4) :
   Real.sin (2 * x) = s32_of_t (Real.tan x) := by
   have hcos : Real.cos x ≠ 0 := ne_of_gt (cos32_pos x hx)
   have htan : Real.tan x = Real.sin x / Real.cos x :=
@@ -2207,15 +2038,13 @@ private theorem sin_two_eq_s32_of_tan {x : ℝ} (hx : |x| ≤ Real.pi / 4) :
       ring
     _ = s32_of_t (Real.tan x) := by rw [← htan]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [eq_of_abs_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem eq_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
+private lemma eq_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
   (∑' k : ℕ, chapter9Entry32LeftTerm x k)
     = 2 * ∑' k : ℕ, chapter9Entry19TanTerm x k := by
   have hx_le : |x| ≤ Real.pi / 4 := le_of_lt hx
@@ -2224,15 +2053,13 @@ private theorem eq_of_abs_lt {x : ℝ} (hx : |x| < Real.pi / 4) :
   have hF := F32_s32_eq ht
   rwa [tsum_left_eq_F32, tsum_tan_eq_G32, hsin]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousOn_F32_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousOn_F32_Icc :
+private lemma continuousOn_F32_Icc :
   ContinuousOn F32 (Set.Icc (-1 : ℝ) 1) := by
   have hu : Summable
     (fun k : ℕ => (2:ℝ) ^ ((1/4 : ℝ))
@@ -2266,14 +2093,14 @@ private theorem continuousOn_F32_Icc :
       have hle : |s| ^ (2 * k + 1) ≤ 1 := hpow
       calc bCoeff32 k * |s| ^ (2 * k + 1)
         ≤ bCoeff32 k * 1 :=
-          mul_le_mul_of_nonneg_left hle (le_of_lt (bCoeff32_pos k))
+          mul_le_mul_of_nonneg_left hle (le_of_lt (main k))
         _ = bCoeff32 k := mul_one _
     have hnorm : ‖bCoeff32 k * s ^ (2 * k + 1)
       / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)‖
       = bCoeff32 k * |s| ^ (2 * k + 1)
         / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2) := by
       simp only [norm_div, norm_mul, norm_pow, Real.norm_eq_abs]
-      rw [abs_of_nonneg (le_of_lt (bCoeff32_pos k)),
+      rw [abs_of_nonneg (le_of_lt (main k)),
         abs_of_nonneg (Nat.cast_nonneg (α := ℝ) (n := 2 * k + 1))]
     rw [hnorm]
     calc bCoeff32 k * |s| ^ (2 * k + 1) / ((((2*k+1:ℕ)):ℝ) ^ 2)
@@ -2292,15 +2119,13 @@ private theorem continuousOn_F32_Icc :
       _ = (2:ℝ) ^ ((1/4 : ℝ)) * ((((k : ℝ) + 1) ^ ((5/4 : ℝ)))⁻¹) := by
         rw [rpow32_div_eq]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousOn_G32_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousOn_G32_Icc :
+private lemma continuousOn_G32_Icc :
   ContinuousOn G32 (Set.Icc (-1 : ℝ) 1) := by
   apply continuousOn_tsum (fun k => ?_) summable32_maj2
     (fun k t ht => ?_)
@@ -2339,15 +2164,13 @@ private theorem continuousOn_G32_Icc :
       _ ≤ 1 / (((k : ℝ) + 1) ^ 2) :=
         one_div_le_one_div_of_le hqpos hDle
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousOn_LHS32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousOn_LHS32 :
+private lemma continuousOn_LHS32 :
   ContinuousOn (fun x : ℝ => F32 (Real.sin (2 * x)))
     (Set.Icc (-Real.pi / 4) (Real.pi / 4)) := by
   have hsin : Continuous (fun x : ℝ => Real.sin (2 * x)) := by continuity
@@ -2365,15 +2188,13 @@ private theorem continuousOn_LHS32 :
     rfl
   rwa [e] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousOn_RHS32](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousOn_RHS32 :
+private lemma continuousOn_RHS32 :
   ContinuousOn (fun x : ℝ => G32 (Real.tan x))
     (Set.Icc (-Real.pi / 4) (Real.pi / 4)) := by
   have htan : ContinuousOn Real.tan (Set.Icc (-Real.pi / 4) (Real.pi / 4)) := by
@@ -2401,28 +2222,24 @@ private theorem continuousOn_RHS32 :
     rfl
   rwa [e] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [continuousOn_RHS32mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem continuousOn_RHS32mul :
+private lemma continuousOn_RHS32mul :
   ContinuousOn (fun x : ℝ => 2 * G32 (Real.tan x))
     (Set.Icc (-Real.pi / 4) (Real.pi / 4)) :=
   continuousOn_RHS32.const_mul 2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [tendsto_one_div_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem tendsto_one_div_succ :
+private lemma tendsto_one_div_succ :
   Tendsto (fun n : ℕ => (1:ℝ) / ((n : ℝ) + 2)) atTop (𝓝 0) := by
   have h1 : Tendsto (fun k : ℕ => (1:ℝ) / ((k : ℝ) + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
@@ -2437,15 +2254,13 @@ private theorem tendsto_one_div_succ :
     ring
   rwa [e] at hcomp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [eq_at_pi_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem eq_at_pi_div_four :
+private lemma eq_at_pi_div_four :
   (∑' k : ℕ, chapter9Entry32LeftTerm (Real.pi / 4) k)
     = 2 * ∑' k : ℕ, chapter9Entry19TanTerm (Real.pi / 4) k := by
   have hIcc : (Real.pi / 4) ∈ Set.Icc (-Real.pi / 4) (Real.pi / 4) := by
@@ -2516,15 +2331,13 @@ private theorem eq_at_pi_div_four :
     tendsto_nhds_unique hLHSlim hRHSlim
   rwa [tsum_left_eq_F32, tsum_tan_eq_G32]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [eq_at_neg_pi_div_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-private theorem eq_at_neg_pi_div_four :
+private lemma eq_at_neg_pi_div_four :
   (∑' k : ℕ, chapter9Entry32LeftTerm (-Real.pi / 4) k)
     = 2 * ∑' k : ℕ, chapter9Entry19TanTerm (-Real.pi / 4) k := by
   have hIcc : (-Real.pi / 4) ∈ Set.Icc (-Real.pi / 4) (Real.pi / 4) := by
@@ -2595,15 +2408,13 @@ private theorem eq_at_neg_pi_div_four :
     tendsto_nhds_unique hLHSlim hRHSlim
   rwa [tsum_left_eq_F32, tsum_tan_eq_G32]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 /--
 [Part1Ch9Entry32Lambertdivisor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry32Lambertdivisor.lean)
 -/
 @[path]
-theorem ramanujan_part1_ch9_entry32_lambertdivisor
+private lemma ramanujan_part1_ch9_entry32_lambertdivisor
 -- given
   (x : ℝ)
   (hx : |x| ≤ Real.pi / 4) :
@@ -2628,7 +2439,6 @@ theorem ramanujan_part1_ch9_entry32_lambertdivisor
       have hxPi : x = -Real.pi / 4 := by linarith [hEq, hxAbs]
       rw [hxPi]
       exact eq_at_neg_pi_div_four
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry32Lambertdivisor
 
 
 

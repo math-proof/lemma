@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.ModularForms.MeromorphicAtCusps
-public import Theorem.Nat.ModularForms.MeromorphicAtCusps
+public import Lemma.Nat.ModularForms.MeromorphicAtCusps
 open scoped UpperHalfPlane MatrixGroups
 
 public section
@@ -22,5 +22,5 @@ example (c : ℂ) : ModularFunction.IsMeromorphicAtCusps (fun _ ↦ c) :=
 
 example {f : ℍ → ℂ} (hf : ModularFunction.IsMeromorphicAtCusps f) :
     ModularFunction.IsMeromorphicAtInfty f :=
-  hf.at_infty
+  Nat.ModularForms.MeromorphicAtCusps hf
 

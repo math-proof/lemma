@@ -49,7 +49,7 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-noncomputable def adoWord
+@[expose] noncomputable def adoWord
     {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     {d : ℕ} (b : Module.Basis (Fin d) K L) (w : List (Fin d)) : adoUEA K L :=
   (w.map fun i => UniversalEnvelopingAlgebra.ι K (b i)).prod

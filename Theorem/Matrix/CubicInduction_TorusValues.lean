@@ -2,12 +2,13 @@ module
 public import Def.LanglandsTunnell_CubicInduction_HeckeDatum
 public import Theorem.Matrix.CubicInduction_IotaTorus
 public import Def.LanglandsTunnell_CubicInduction_TorusValues
+import all Def.LanglandsTunnell_CubicInduction_TorusValues
 set_option autoImplicit false
 open IsDedekindDomain NumberField Matrix
 open LanglandsTunnell.RankinSelberg
 
 
-public section
+@[expose] public section
 
 noncomputable section
 
@@ -20,7 +21,7 @@ variable {A : Type*} [CommRing A]
 
 
 @[simp] theorem coe_diagUnits2 (x y : Aˣ) :
-    ((diagUnits2 x y : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![(x : A), 0; 0, (y : A)] :=
+    ((diagUnits2 x y : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![(x : A), 0; 0, (y : A)] := by
   rfl
 
 theorem diagUnits2_one_right (x : Aˣ) : diagUnits2 x 1 = diagUnitGL2 x := by

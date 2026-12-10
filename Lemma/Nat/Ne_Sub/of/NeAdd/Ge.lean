@@ -1,5 +1,5 @@
-import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.EqAdd_Sub.of.Ge
+module
+public import Lemma.Nat.EqAdd_Sub.of.Ge
 open Nat
 
 
@@ -14,10 +14,14 @@ private lemma left
 -- proof
   by_contra h'
   rw [h'] at h₁
-  rw [EqAdd_Sub.of.Ge (by assumption)] at h₁
+  rw [EqAdd_Sub.of.Ge h₀] at h₁
   contradiction
 
-
+/--
+attribute generated:
+- [path](?lemma=Nat.Ne_Sub.of.NeAdd.Ge)
+- [comm 2](?lemma=Nat.NeSub.of.Ne_Add.Ge)
+-/
 @[path, comm 2]
 private lemma main
   {x a b : ℕ}
@@ -29,8 +33,9 @@ private lemma main
 -- proof
   by_contra h'
   rw [h'] at h₁
-  rw [EqAddSub.of.Ge (by assumption)] at h₁
+  rw [EqAddSub.of.Ge h₀] at h₁
   contradiction
 
 
 -- created on 2025-06-11
+-- updated on 2026-12-10

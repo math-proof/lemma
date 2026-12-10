@@ -1,7 +1,7 @@
 module
 
 public import Def.NumberField_AdelicTraceProducer
-public import Theorem.Filter.IntegralAdelicTrace
+public import Def.NumberField_IntegralAdelicTrace
 public import Def.NumberField_AdelicBox
 public import Def.NumberField_StandardGlobalAddChar
 public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace

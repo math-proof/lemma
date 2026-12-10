@@ -921,8 +921,14 @@ function pickSection(sigNode, sections, extra = {}) {
   // `min` / `max` / `ite` are helpers; a `Nat` token inside one is not the subject.
   const CONTAINER_HEADS = ["Matrix", "Tensor", "Vector"];
   const containerOfType = (ty) => {
-    if (isMatrixType(ty)) return "Matrix";
-    const head = binderTypeHead(ty);
+    let u = unwrapParen(ty);
+    // A higher-order operation is still about its result container:
+    // `ℛ : (Fin d → α) → α ^ [d + d, d + d]` has a matrix codomain.
+    while (cls(u) === "Lean_rightarrow" && (u.args || []).length === 2) {
+      u = unwrapParen(u.args[1]);
+    }
+    if (isMatrixType(u)) return "Matrix";
+    const head = binderTypeHead(u);
     return CONTAINER_HEADS.includes(head) ? head : null;
   };
   const containerSubjects = new Set();

@@ -90,7 +90,7 @@ variable {N : ℕ}
 variable {σ : Type*}
 
 /-- sortTupleFinsupp applied to a Finsupp. -/
-noncomputable def sortTupleFinsupp (d : Fin N →₀ ℕ) : NPartition N :=
+@[expose] noncomputable def sortTupleFinsupp (d : Fin N →₀ ℕ) : NPartition N :=
   sortTuple (Finsupp.equivFunOnFinite d)
 
 end SymmetricFunctions

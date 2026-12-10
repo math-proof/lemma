@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.NumberTheory.AbGeneralizedFibonacciSequence
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.NumberTheory.AbGeneralizedFibonacciSequence
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [AbGeneralizedFibonacciSequence.ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/AbGeneralizedFibonacciSequence.lean)
 -/
 @[path]
-lemma AbGeneralizedFibonacciSequence.ext
+private lemma main
   {x y : AbGeneralizedFibonacciSequence}
 -- given
   (ha : x.a = y.a)
@@ -21,13 +19,11 @@ lemma AbGeneralizedFibonacciSequence.ext
 -- proof
   cases x
   cases y
-  cases ha
-  cases hb
-  cases hF
+  subst ha
+  subst hb
+  subst hF
   rfl
-
-end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

@@ -40,7 +40,7 @@ public import Theorem.v1.Atlas.AlgebraicGeometryI.code.AdjunctionSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AdjunctionSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AdjustedResolutions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyCharacterization
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietySpec
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AlgebraicEquivalence
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ArithmeticGeometricGenus
@@ -153,7 +153,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21Chevalley
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec21NormalExtension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec22GenericSmoothness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23AdaptedResolution
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DeltaFunctorDefs
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DeltaFunctorDefs
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec23DerivedFunctors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec24RiemannRochSerre
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarieties
@@ -213,7 +213,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersec
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveSpaceDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop22PicCaCl
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop24DegreePicard
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop30SmoothLocusDense
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop30SmoothLocusDense
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop34BlowupProperties
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Proposition40DegreeMap
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PullbackCanonical

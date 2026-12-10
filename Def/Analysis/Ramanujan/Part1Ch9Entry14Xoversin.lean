@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.Ramanujan.Part1Ch9Entry13Bernoulligen
-public import Theorem.Real.Part1Ch9Entry13Bernoulligen
+public import Lemma.Real.Part1Ch9Entry13Bernoulligen
 
 
 public section

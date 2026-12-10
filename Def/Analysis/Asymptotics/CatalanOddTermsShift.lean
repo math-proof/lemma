@@ -3,7 +3,7 @@ public import Mathlib.Topology.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.Data.Nat.Choose.Basic
 public import Theorem.Analysis.Asymptotics.CatalanAsymptoticExpansion.Part8
-public import Theorem.Real.Asymptotics.CatalanAsymptoticExpansion
+public import Lemma.Real.Asymptotics.CatalanAsymptoticExpansion
 public import Mathlib.Analysis.Analytic.Composition
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv

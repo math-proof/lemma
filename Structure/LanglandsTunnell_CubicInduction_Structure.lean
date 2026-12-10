@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 open Matrix IsDedekindDomain NumberField MeasureTheory
 
-public noncomputable section
+@[expose] public noncomputable section
 
 namespace LanglandsTunnell.CubicInduction
 

@@ -96,7 +96,7 @@ variable {σ : Type*}
 
 
 /-- The N-partition (1, 1, ..., 1, 0, 0, ..., 0) with n ones and N-n zeros. -/
-def onesThenZeros (n : ℕ) (_hn : n ≤ N) : NPartition N where
+@[expose] def onesThenZeros (n : ℕ) (_hn : n ≤ N) : NPartition N where
   parts := fun i => if i.val < n then 1 else 0
   antitone := by
     intro i j hij
@@ -108,7 +108,7 @@ def onesThenZeros (n : ℕ) (_hn : n ≤ N) : NPartition N where
     · exact le_refl 0
 
 /-- The N-partition (n, 0, 0, ..., 0) with n in the first position and zeros elsewhere. -/
-def singletonPartition (n : ℕ) (_hN : 0 < N) : NPartition N where
+@[expose] def singletonPartition (n : ℕ) (_hN : 0 < N) : NPartition N where
   parts := fun i => if i.val = 0 then n else 0
   antitone := by
     intro i j hij
@@ -136,21 +136,21 @@ polynomials in terms of products over all variables with appropriate exponents.
 -/
 
 /-- The indicator tuple for a set S. -/
-def indicatorTuple (S : Finset (Fin N)) : Fin N → ℕ := fun j => if j ∈ S then 1 else 0
+@[expose] def indicatorTuple (S : Finset (Fin N)) : Fin N → ℕ := fun j => if j ∈ S then 1 else 0
 
 /-- The single tuple with n at position i. -/
-def singleTuple (i : Fin N) (n : ℕ) : Fin N → ℕ := fun j => if j = i then n else 0
+@[expose] def singleTuple (i : Fin N) (n : ℕ) : Fin N → ℕ := fun j => if j = i then n else 0
 
 /-- The count tuple for a Sym element. -/
-def countTuple {n : ℕ} (s : Sym (Fin N) n) : Fin N → ℕ := fun i => Multiset.count i s.1
+@[expose] def countTuple {n : ℕ} (s : Sym (Fin N) n) : Fin N → ℕ := fun i => Multiset.count i s.1
 
 /-- The inverse map for indicator tuples: the support of a 0-1 tuple. -/
-def indicatorSupport (a : Fin N → ℕ) : Finset (Fin N) :=
+@[expose] def indicatorSupport (a : Fin N → ℕ) : Finset (Fin N) :=
   Finset.univ.filter (fun i => a i = 1)
 
 /-- The set of N-partitions of a given size, as a finite set.
     This is finite because each entry is bounded by the size. -/
-def NPartitionsOfSize (n : ℕ) : Finset (NPartition N) :=
+@[expose] def NPartitionsOfSize (n : ℕ) : Finset (NPartition N) :=
   (Fintype.piFinset (fun _ => Finset.range (n + 1))).image
     (fun f => sortTuple f) |>.filter (fun mu => mu.size = n)
 

@@ -37,7 +37,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpBernoulliPolynomialEval (n : ℕ) (x : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpBernoulliPolynomialEval (n : ℕ) (x : ℝ) : ℝ :=
   Polynomial.aeval x (Polynomial.bernoulli n)
 
 end MetaMathlibExt

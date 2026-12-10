@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.AffineVarietyDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
 
 public section
 

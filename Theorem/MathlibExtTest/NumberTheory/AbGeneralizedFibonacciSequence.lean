@@ -2,7 +2,7 @@
 module
 
 public import Structure.NumberTheory.AbGeneralizedFibonacciSequence
-public import Theorem.Nat.AbGeneralizedFibonacciSequence
+public import Lemma.Nat.AbGeneralizedFibonacciSequence
 public import Def.MathlibExtTest.NumberTheory.AbGeneralizedFibonacciSequence
 
 public section
@@ -27,10 +27,7 @@ example :
   impulseGeneralizedFibonacci.gen_eq
 
 example (x y : AbGeneralizedFibonacciSequence)
-    (ha : x.a = y.a) (hb : x.b = y.b) (hF : x.F = y.F) : x = y := by
-  ext
-  · exact ha
-  · exact hb
-  · exact congrFun hF _
+    (ha : x.a = y.a) (hb : x.b = y.b) (hF : x.F = y.F) : x = y :=
+  Nat.AbGeneralizedFibonacciSequence ha hb hF
 
 end MetaMathlibExt

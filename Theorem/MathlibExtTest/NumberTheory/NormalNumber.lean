@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.NormalNumber
-public import Theorem.Nat.NormalNumber
+public import Lemma.Nat.NormalNumber
 open MetaMathlibExt.NormalNumber
 
 public section
@@ -10,7 +10,7 @@ public section
 example (b n : ℕ) (x : ℝ) : digitSeq b x n = ⌊(b : ℝ) ^ (n + 1) * Int.fract x⌋₊ % b :=
   rfl
 
-#check IsNormalInBase.isSimplyNormalInBase
+#check Nat.NormalNumber
 #check IsAbsolutelyNormal
 
 #print axioms digitSeq

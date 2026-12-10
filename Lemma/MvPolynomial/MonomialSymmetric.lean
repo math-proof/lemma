@@ -1,8 +1,12 @@
 module
+
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Young.MonomialSymmetric.Part6
 public import Lemma.Partition.NPartition
+
+@[expose] public section
+
 open MvPolynomial hiding R
 open Finset
 open Equiv
@@ -10,8 +14,6 @@ open AlgebraicCombinatorics.SymmetricFunctions hiding NPartition
 open AlgebraicCombinatorics.SymmetricFunctions.NPartition
 open scoped Polynomial BigOperators
 
-
-public section
 
 section
 -- ac-theorems
@@ -31,7 +33,7 @@ variable {N : ℕ}
 variable {σ : Type*}
 
 namespace NPartition
-lemma ofPartition_injective (n : ℕ) :
+public theorem ofPartition_injective (n : ℕ) :
     Function.Injective (fun x : {p : Nat.Partition n // Multiset.card p.parts ≤ N} =>
       ofPartition x.val x.property) := by
   intro ⟨p₁, hp₁⟩ ⟨p₂, hp₂⟩ heq
@@ -91,7 +93,7 @@ lemma ofPartition_injective (n : ℕ) :
     (Proposition prop.sf.Npar-as-par)
 
     This is a corollary of `equivPartition` stating that the map is bijective. -/
-lemma bijection_partition (n : ℕ) :
+public theorem bijection_partition (n : ℕ) :
     Function.Bijective (fun x : {p : Nat.Partition n // Multiset.card p.parts ≤ N} =>
       (equivPartition n x : {mu : NPartition N // mu.size = n})) :=
   (equivPartition n).bijective
@@ -100,12 +102,12 @@ end NPartition
 
 /-- Coefficient of the monomial x^a in monomialExp a is 1. -/
 @[simp]
-lemma monomialExp_coeff_self (a : Fin N → ℕ) :
+public theorem monomialExp_coeff_self (a : Fin N → ℕ) :
     coeff (Finsupp.equivFunOnFinite.symm a) (monomialExp a : MvPolynomial (Fin N) R) = 1 := by
   simp [monomialExp_eq_monomial, coeff, coeff_monomial]
 
 /-- Coefficient of a different monomial in monomialExp a is 0. -/
-lemma monomialExp_coeff_ne (a b : Fin N → ℕ) (h : a ≠ b) :
+public theorem monomialExp_coeff_ne (a b : Fin N → ℕ) (h : a ≠ b) :
     coeff (Finsupp.equivFunOnFinite.symm b) (monomialExp a : MvPolynomial (Fin N) R) = 0 := by
   simp only [monomialExp_eq_monomial, coeff, coeff_monomial, ite_eq_right_iff]
   intro heq
@@ -114,31 +116,31 @@ lemma monomialExp_coeff_ne (a b : Fin N → ℕ) (h : a ≠ b) :
   exact Finsupp.equivFunOnFinite.symm.injective heq
 
 /-- The total degree of monomialExp a is the sum of entries of a (when nonzero). -/
-lemma monomialExp_totalDegree [Nontrivial R] (a : Fin N → ℕ) :
+public theorem monomialExp_totalDegree [Nontrivial R] (a : Fin N → ℕ) :
     (monomialExp a : MvPolynomial (Fin N) R).totalDegree = ∑ i, a i := by
   rw [monomialExp_eq_monomial, MvPolynomial.totalDegree_monomial _ one_ne_zero]
   simp [Finsupp.sum_fintype, Finsupp.equivFunOnFinite_symm_apply_apply]
 
 /-- monomialExp 0 is 1. -/
 @[simp]
-lemma monomialExp_zero : (monomialExp (0 : Fin N → ℕ) : MvPolynomial (Fin N) R) = 1 := by
+public theorem monomialExp_zero : (monomialExp (0 : Fin N → ℕ) : MvPolynomial (Fin N) R) = 1 := by
   simp [monomialExp]
 
 /-- monomialExp is multiplicative in the exponent. -/
-lemma monomialExp_add (a b : Fin N → ℕ) :
+public theorem monomialExp_add (a b : Fin N → ℕ) :
     (monomialExp (a + b) : MvPolynomial (Fin N) R) = monomialExp a * monomialExp b := by
   simp only [monomialExp, Pi.add_apply, pow_add]
   rw [Finset.prod_mul_distrib]
 
 /-- Sorting is idempotent: sorting an already sorted tuple gives the same tuple. -/
-lemma sortTuple_idempotent (a : Fin N → ℕ) :
+public theorem sortTuple_idempotent (a : Fin N → ℕ) :
     sortTuple (sortTuple a).parts = sortTuple a :=
   sortTuple_of_NPartition (sortTuple a)
 
 
 /-- Two tuples have the same sort if and only if one is a permutation of the other.
     (Two tuples have the same multiset of values iff they sort to the same N-partition.) -/
-lemma sortTuple_eq_iff (a b : Fin N → ℕ) :
+public theorem sortTuple_eq_iff (a b : Fin N → ℕ) :
     sortTuple a = sortTuple b ↔
     (Finset.univ.val.map a) = (Finset.univ.val.map b) := by
   constructor
@@ -204,7 +206,7 @@ lemma sortTuple_eq_iff (a b : Fin N → ℕ) :
 
 
 /-- The product over a subset equals the product with indicator exponents. -/
-lemma prod_subset_eq_prod_indicator (S : Finset (Fin N)) :
+public theorem prod_subset_eq_prod_indicator (S : Finset (Fin N)) :
     (∏ i ∈ S, X i : MvPolynomial (Fin N) R) =
     ∏ j : Fin N, X j ^ (if j ∈ S then 1 else 0) := by
   conv_rhs =>
@@ -217,7 +219,7 @@ lemma prod_subset_eq_prod_indicator (S : Finset (Fin N)) :
   rw [Finset.prod_const_one, mul_one]
 
 /-- The power X i ^ n equals the product with a single nonzero exponent. -/
-lemma X_pow_eq_prod_single (i : Fin N) (n : ℕ) :
+public theorem X_pow_eq_prod_single (i : Fin N) (n : ℕ) :
     (X i : MvPolynomial (Fin N) R) ^ n = ∏ j : Fin N, X j ^ (if j = i then n else 0) := by
   conv_rhs =>
     arg 2
@@ -228,7 +230,7 @@ lemma X_pow_eq_prod_single (i : Fin N) (n : ℕ) :
   simp
 
 /-- Multiset product as product over all elements with count exponents. -/
-lemma multiset_prod_map_X_eq_prod_pow (s : Multiset (Fin N)) :
+public theorem multiset_prod_map_X_eq_prod_pow (s : Multiset (Fin N)) :
     (s.map (X : Fin N → MvPolynomial (Fin N) R)).prod =
     ∏ i : Fin N, X i ^ (Multiset.count i s) := by
   rw [Finset.prod_multiset_map_count s X]
@@ -239,7 +241,7 @@ lemma multiset_prod_map_X_eq_prod_pow (s : Multiset (Fin N)) :
   simp
 
 /-- The indicator tuple of an n-element subset sorts to onesThenZeros n. -/
-lemma sortTuple_indicatorTuple {n : ℕ} (S : Finset (Fin N)) (hn : S.card = n) (hn' : n ≤ N) :
+public theorem sortTuple_indicatorTuple {n : ℕ} (S : Finset (Fin N)) (hn : S.card = n) (hn' : n ≤ N) :
     sortTuple (indicatorTuple S) = onesThenZeros n hn' := by
   -- Key insight: Both indicatorTuple S and onesThenZeros.parts have the same multiset of values
   -- (n ones and N-n zeros), so they sort to the same result.
@@ -329,7 +331,7 @@ lemma sortTuple_indicatorTuple {n : ℕ} (S : Finset (Fin N)) (hn : S.card = n) 
       rw [h1, h2]
 
 /-- The single tuple with n at position i sorts to singletonPartition n. -/
-lemma sortTuple_singleTuple (i : Fin N) (n : ℕ) (hN : 0 < N) :
+public theorem sortTuple_singleTuple (i : Fin N) (n : ℕ) (hN : 0 < N) :
     sortTuple (singleTuple i n) = singletonPartition n hN := by
   -- Key insight: singleTuple i n = (singletonPartition n hN).parts ∘ (swap ⟨0, hN⟩ i)
   -- This is because singleTuple has n at position i and 0 elsewhere,
@@ -352,7 +354,7 @@ lemma sortTuple_singleTuple (i : Fin N) (n : ℕ) (hN : 0 < N) :
   rw [h_eq, sortTuple_comp_perm, sortTuple_of_NPartition]
 
 /-- The count tuple sorts to an N-partition of size n. -/
-lemma sortTuple_countTuple_size {n : ℕ} (s : Sym (Fin N) n) :
+public theorem sortTuple_countTuple_size {n : ℕ} (s : Sym (Fin N) n) :
     (sortTuple (countTuple s)).size = n := by
   rw [sortTuple_size]
   simp only [countTuple]
@@ -367,7 +369,7 @@ lemma sortTuple_countTuple_size {n : ℕ} (s : Sym (Fin N) n) :
   rw [h, s.2]
 
 /-- Indicator tuple is in sortPreimage of onesThenZeros. -/
-lemma indicatorTuple_mem_sortPreimage {n : ℕ} (S : Finset (Fin N)) (hn : S.card = n) (hn' : n ≤ N) :
+public theorem indicatorTuple_mem_sortPreimage {n : ℕ} (S : Finset (Fin N)) (hn : S.card = n) (hn' : n ≤ N) :
     indicatorTuple S ∈ sortPreimage (onesThenZeros n hn') := by
   simp only [sortPreimage, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range]
   constructor
@@ -403,7 +405,7 @@ lemma indicatorTuple_mem_sortPreimage {n : ℕ} (S : Finset (Fin N)) (hn : S.car
   · exact sortTuple_indicatorTuple S hn hn'
 
 /-- Single tuple is in sortPreimage of singletonPartition. -/
-lemma singleTuple_mem_sortPreimage (i : Fin N) (n : ℕ) (hN : 0 < N) :
+public theorem singleTuple_mem_sortPreimage (i : Fin N) (n : ℕ) (hN : 0 < N) :
     singleTuple i n ∈ sortPreimage (singletonPartition n hN) := by
   simp only [sortPreimage, Finset.mem_filter, Fintype.mem_piFinset, Finset.mem_range]
   constructor
@@ -421,7 +423,7 @@ lemma singleTuple_mem_sortPreimage (i : Fin N) (n : ℕ) (hN : 0 < N) :
 
 /-- monomialExp of singleTuple i n equals X i ^ n.
     This is a key helper for `power_sum_eq_monomialSymm`. -/
-lemma monomialExp_singleTuple (i : Fin N) (n : ℕ) :
+public theorem monomialExp_singleTuple (i : Fin N) (n : ℕ) :
     (monomialExp (singleTuple i n) : MvPolynomial (Fin N) R) = X i ^ n := by
   simp only [monomialExp, singleTuple]
   conv_lhs =>
@@ -434,7 +436,7 @@ lemma monomialExp_singleTuple (i : Fin N) (n : ℕ) :
 
 /-- Values in sortPreimage of singletonPartition are either 0 or n.
     This follows because sortTuple preserves multisets, and singletonPartition has only 0s and one n. -/
-lemma sortPreimage_singletonPartition_values (a : Fin N → ℕ) (n : ℕ) (hN : 0 < N)
+public theorem sortPreimage_singletonPartition_values (a : Fin N → ℕ) (n : ℕ) (hN : 0 < N)
     (ha : a ∈ sortPreimage (singletonPartition n hN)) (i : Fin N) :
     a i = 0 ∨ a i = n := by
   simp only [sortPreimage, Finset.mem_filter] at ha
@@ -456,7 +458,7 @@ lemma sortPreimage_singletonPartition_values (a : Fin N → ℕ) (n : ℕ) (hN :
     left; exact hj.symm
 
 /-- If a ∈ sortPreimage (singletonPartition n hN) and n > 0, then a = singleTuple i n for some i. -/
-lemma mem_sortPreimage_singletonPartition_exists_singleTuple (a : Fin N → ℕ) (n : ℕ) (hn : n ≠ 0) (hN : 0 < N)
+public theorem mem_sortPreimage_singletonPartition_exists_singleTuple (a : Fin N → ℕ) (n : ℕ) (hn : n ≠ 0) (hN : 0 < N)
     (ha : a ∈ sortPreimage (singletonPartition n hN)) :
     ∃ i, a = singleTuple i n := by
   -- The sum of a equals n (since sortTuple preserves sum and singletonPartition has size n)
@@ -504,7 +506,7 @@ lemma mem_sortPreimage_singletonPartition_exists_singleTuple (a : Fin N → ℕ)
       omega
 
 /-- indicatorSupport ∘ indicatorTuple = id -/
-lemma indicatorSupport_indicatorTuple (S : Finset (Fin N)) :
+public theorem indicatorSupport_indicatorTuple (S : Finset (Fin N)) :
     indicatorSupport (indicatorTuple S) = S := by
   ext i
   simp only [indicatorSupport, Finset.mem_filter, Finset.mem_univ, true_and]
@@ -519,7 +521,7 @@ lemma indicatorSupport_indicatorTuple (S : Finset (Fin N)) :
 
 /-- Values in sortPreimage of onesThenZeros are in {0, 1}.
     This follows because sortTuple preserves multisets, and onesThenZeros has only 0s and 1s. -/
-lemma sortPreimage_onesThenZeros_values {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
+public theorem sortPreimage_onesThenZeros_values {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
     (ha : a ∈ sortPreimage (onesThenZeros n hn')) (i : Fin N) :
     a i = 0 ∨ a i = 1 := by
   simp only [sortPreimage, Finset.mem_filter] at ha
@@ -541,7 +543,7 @@ lemma sortPreimage_onesThenZeros_values {n : ℕ} (a : Fin N → ℕ) (hn' : n �
     left; exact hj.symm
 
 /-- indicatorTuple ∘ indicatorSupport = id for elements of sortPreimage of onesThenZeros. -/
-lemma indicatorTuple_indicatorSupport {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
+public theorem indicatorTuple_indicatorSupport {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
     (ha : a ∈ sortPreimage (onesThenZeros n hn')) :
     indicatorTuple (indicatorSupport a) = a := by
   ext i
@@ -551,7 +553,7 @@ lemma indicatorTuple_indicatorSupport {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤
   · simp [h1]
 
 /-- The cardinality of indicatorSupport for elements of sortPreimage of onesThenZeros equals n. -/
-lemma indicatorSupport_card {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
+public theorem indicatorSupport_card {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
     (ha : a ∈ sortPreimage (onesThenZeros n hn')) :
     (indicatorSupport a).card = n := by
   simp only [sortPreimage, Finset.mem_filter] at ha
@@ -586,7 +588,7 @@ lemma indicatorSupport_card {n : ℕ} (a : Fin N → ℕ) (hn' : n ≤ N)
   rw [← h, hsum]
 
 /-- The product over a subset equals monomialExp of the indicator tuple. -/
-lemma prod_subset_eq_monomialExp (S : Finset (Fin N)) :
+public theorem prod_subset_eq_monomialExp (S : Finset (Fin N)) :
     (∏ i ∈ S, X i : MvPolynomial (Fin N) R) = monomialExp (indicatorTuple S) := by
   simp only [monomialExp, indicatorTuple]
   rw [prod_subset_eq_prod_indicator]
@@ -599,7 +601,7 @@ lemma prod_subset_eq_monomialExp (S : Finset (Fin N)) :
     All indicator functions of n-element subsets sort to the same N-partition (1,...,1,0,...,0).
 
     Label: prop.sf.ehp-through-m.a -/
-lemma elem_symm_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≤ N) :
+public theorem elem_symm_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≤ N) :
     esymm (Fin N) R n = monomialSymm (onesThenZeros n hn) := by
   -- esymm n = ∑_{S : |S| = n} ∏_{i ∈ S} X_i
   -- monomialSymm (1,...,1,0,...,0) = ∑_{a : sort(a) = (1,...,1,0,...,0)} X^a
@@ -626,7 +628,7 @@ lemma elem_symm_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≤ N) :
 
 /-- The set of N-partitions of size n is finite (set version).
     This is the Set.Finite version of fintype_of_size. -/
-lemma finite_of_size (n : ℕ) : Set.Finite { μ : NPartition N | μ.size = n } := by
+public theorem finite_of_size (n : ℕ) : Set.Finite { μ : NPartition N | μ.size = n } := by
   haveI : Fintype { μ : NPartition N // μ.size = n } := fintype_of_size n
   haveI : Finite { μ : NPartition N // μ.size = n } := Finite.of_fintype _
   exact Set.finite_coe_iff.mp this
@@ -640,7 +642,7 @@ lemma finite_of_size (n : ℕ) : Set.Finite { μ : NPartition N | μ.size = n } 
     so hsymm n = ∑_{|μ| = n} m_μ.
 
     Label: prop.sf.ehp-through-m.b -/
-lemma homog_symm_eq_sum_monomialSymm [DecidableEq (Fin N)] (n : ℕ) :
+public theorem homog_symm_eq_sum_monomialSymm [DecidableEq (Fin N)] (n : ℕ) :
     hsymm (Fin N) R n = ∑ mu ∈ NPartitionsOfSize n, monomialSymm mu := by
   -- hsymm n = ∑_{s : Sym (Fin N) n} (s.1.map X).prod
   --         = ∑_{s : Sym (Fin N) n} ∏ i, X i ^ (count i s)
@@ -744,7 +746,7 @@ lemma homog_symm_eq_sum_monomialSymm [DecidableEq (Fin N)] (n : ℕ) :
     tuples (0,...,0,n,0,...,0), giving the bijection needed for the proof.
 
     Label: prop.sf.ehp-through-m.c -/
-lemma power_sum_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≠ 0) (hN : 0 < N) :
+public theorem power_sum_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≠ 0) (hN : 0 < N) :
     psum (Fin N) R n = monomialSymm (singletonPartition n hN) := by
   -- psum n = ∑ i, X i ^ n
   --        = ∑ i, ∏ j, X j ^ (if j = i then n else 0)
@@ -788,10 +790,10 @@ lemma power_sum_eq_monomialSymm [DecidableEq (Fin N)] (n : ℕ) (hn : n ≠ 0) (
     - `monomialSymm (singletonPartition 0 hN) = 1` (single monomial x^0 = 1)
 
     These are equal only when N = 1. -/
-lemma psum_zero_eq_N : psum (Fin N) R 0 = N := by
+public theorem psum_zero_eq_N : psum (Fin N) R 0 = N := by
   simp only [psum, pow_zero, Finset.sum_const, Finset.card_fin, nsmul_eq_mul, mul_one]
 
-lemma monomialSymm_zero_partition_eq_one (hN : 0 < N) :
+public theorem monomialSymm_zero_partition_eq_one (hN : 0 < N) :
     monomialSymm (R := R) (singletonPartition 0 hN) = 1 := by
   -- The zero partition (0, 0, ..., 0) has sortPreimage = {(0, 0, ..., 0)}
   -- and monomialExp (0, ..., 0) = x^0 = 1
@@ -848,7 +850,7 @@ lemma monomialSymm_zero_partition_eq_one (hN : 0 < N) :
     [x₁^{a₁} x₂^{a₂} ⋯ x_N^{a_N}](σ · f) = [x₁^{a_{σ(1)}} x₂^{a_{σ(2)}} ⋯ x_N^{a_{σ(N)}}] f
 
     Label: prop.sf.sigma-pol-coeff -/
-lemma sigma_coeff_permute (sigma : Perm (Fin N)) (f : MvPolynomial (Fin N) R)
+public theorem sigma_coeff_permute (sigma : Perm (Fin N)) (f : MvPolynomial (Fin N) R)
     (a : Fin N → ℕ) :
     coeff (Finsupp.equivFunOnFinite.symm a) (rename sigma f) =
     coeff (Finsupp.equivFunOnFinite.symm (a ∘ sigma)) f := by
@@ -866,7 +868,7 @@ lemma sigma_coeff_permute (sigma : Perm (Fin N)) (f : MvPolynomial (Fin N) R)
     (Theorem thm.sf.m-basis (a), linear independence part)
 
     Label: thm.sf.m-basis.a.indep -/
-lemma monomialSymm_linearIndependent (S : Finset (NPartition N)) :
+public theorem monomialSymm_linearIndependent (S : Finset (NPartition N)) :
     LinearIndependent R (fun mu : S => (monomialSymm mu.val : MvPolynomial (Fin N) R)) := by
   rw [Fintype.linearIndependent_iffₛ]
   intro f g hfg mu
@@ -898,14 +900,14 @@ lemma monomialSymm_linearIndependent (S : Finset (NPartition N)) :
   exact key
 
 /-- For symmetric f, support is closed under permutation. -/
-lemma support_closed_under_perm (f : MvPolynomial (Fin N) R) (hf : f.IsSymmetric)
+public theorem support_closed_under_perm (f : MvPolynomial (Fin N) R) (hf : f.IsSymmetric)
     (d : Fin N →₀ ℕ) (hd : d ∈ f.support) (σ : Perm (Fin N)) :
     Finsupp.mapDomain σ d ∈ f.support := by
   rw [mem_support_iff] at hd ⊢
   simpa [coeff_perm_eq_of_symmetric f hf d σ] using hd
 
 /-- sortTupleFinsupp is invariant under permutation. -/
-lemma sortTupleFinsupp_perm (d : Fin N →₀ ℕ) (σ : Perm (Fin N)) :
+public theorem sortTupleFinsupp_perm (d : Fin N →₀ ℕ) (σ : Perm (Fin N)) :
     sortTupleFinsupp (Finsupp.mapDomain σ d) = sortTupleFinsupp d := by
   unfold sortTupleFinsupp
   have h : Finsupp.equivFunOnFinite (Finsupp.mapDomain σ d) =
@@ -920,7 +922,7 @@ lemma sortTupleFinsupp_perm (d : Fin N →₀ ℕ) (σ : Perm (Fin N)) :
     (Theorem thm.sf.m-basis (b))
 
     Label: thm.sf.m-basis.b -/
-lemma symm_eq_sum_coeff_monomialSymm (f : MvPolynomial (Fin N) R) (hf : f.IsSymmetric)
+public theorem symm_eq_sum_coeff_monomialSymm (f : MvPolynomial (Fin N) R) (hf : f.IsSymmetric)
     (S : Finset (NPartition N)) (hS : ∀ mu : NPartition N, mu.size ≤ f.totalDegree → mu ∈ S) :
     f = ∑ mu ∈ S, (coeff (Finsupp.equivFunOnFinite.symm mu.parts) f) • monomialSymm mu := by
   -- Helper: sortTupleFinsupp_parts
@@ -1012,7 +1014,7 @@ end
 [MonomialSymmetric](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/SymmetricFunctions/MonomialSymmetric.lean)
 -/
 @[path]
-private lemma ms_coeff_rename_mapDomain
+private lemma main
   [CommSemiring R]
 -- given
   (f : σ → τ)

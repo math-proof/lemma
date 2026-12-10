@@ -6,8 +6,8 @@ public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
 public import Lemma.Nat.EqSubAdd
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
-public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
-public import Theorem.Nat.Ne_Sub.of.NeAdd.Ge
+public import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
+public import Lemma.Nat.Ne_Sub.of.NeAdd.Ge
 public import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
 public import Lemma.List.GetElem.eq.None.of.LeLength
 public import Lemma.Bool.NotAnd.is.OrNotS

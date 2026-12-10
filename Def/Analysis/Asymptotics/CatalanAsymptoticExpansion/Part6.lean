@@ -35,10 +35,10 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpBernoulliSum (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpBernoulliSum (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   ∑ j ∈ Finset.range M, catalanExpBernoulliCoeff α β (j + 1) * y ^ (j + 1)
 
-noncomputable def catalanExpShiftRemainder (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpShiftRemainder (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   ∑ j ∈ Finset.range M, catalanExpBernoulliCoeff α β (j + 1) *
     (y ^ (j + 1) *
       ((1 + y) ^ (-((j + 1 : ℕ) : ℝ)) -

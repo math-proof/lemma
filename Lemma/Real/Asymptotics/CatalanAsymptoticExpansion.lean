@@ -3,30 +3,28 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.Asymptotics.CatalanAsymptoticExpansion.Part8
 open scoped BigOperators
+open MetaMathlibExt
 
 
-public section
+@[expose] public section
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulliPolynomialEval_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulliPolynomialEval_eq_lemma (n : ℕ) (x : ℝ) :
+private lemma main (n : ℕ) (x : ℝ) :
   catalanExpBernoulliPolynomialEval n x =
     Polynomial.aeval x (Polynomial.bernoulli n) :=
   rfl
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_hasseDeriv_bernoulli](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_hasseDeriv_bernoulli_eq_lemma (n k : ℕ) :
+private lemma catalanExp_hasseDeriv_bernoulli_eq_lemma (n k : ℕ) :
   Polynomial.hasseDeriv k (Polynomial.bernoulli n) =
     (n.choose k : ℚ) • Polynomial.bernoulli (n - k) := by
   ext i
@@ -49,15 +47,13 @@ private theorem catalanExp_hasseDeriv_bernoulli_eq_lemma (n k : ℕ) :
       simp
     · simp [Nat.choose_eq_zero_of_lt (lt_of_not_ge hk)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_eval_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_eval_add_eq_lemma (n : ℕ) (x y : ℚ) :
+private lemma catalanExp_bernoulli_eval_add_eq_lemma (n : ℕ) (x y : ℚ) :
   (Polynomial.bernoulli n).eval (x + y) =
     ∑ k ∈ Finset.range (n + 1),
       (n.choose k : ℚ) * (Polynomial.bernoulli (n - k)).eval x * y ^ k := by
@@ -92,15 +88,13 @@ private theorem catalanExp_bernoulli_eval_add_eq_lemma (n : ℕ) (x y : ℚ) :
       intro k hk
       rw [Polynomial.eval_monomial]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_eval_add'](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_eval_add'_eq_lemma (n : ℕ) (x y : ℚ) :
+private lemma catalanExp_bernoulli_eval_add'_eq_lemma (n : ℕ) (x y : ℚ) :
   (Polynomial.bernoulli n).eval (x + y) =
     ∑ k ∈ Finset.range (n + 1),
       (n.choose k : ℚ) * (Polynomial.bernoulli k).eval x * y ^ (n - k) := by
@@ -111,28 +105,24 @@ private theorem catalanExp_bernoulli_eval_add'_eq_lemma (n : ℕ) (x y : ℚ) :
   rw [show n + 1 - 1 - k = n - k by omega]
   rw [show n - (n - k) = k by omega, Nat.choose_symm hkn]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_pow_mul_inv_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_pow_mul_inv_pow_eq_lemma {a : ℚ} (ha : a ≠ 0) {k n : ℕ} (hkn : k ≤ n) :
+private lemma catalanExp_pow_mul_inv_pow_eq_lemma {a : ℚ} (ha : a ≠ 0) {k n : ℕ} (hkn : k ≤ n) :
   a ^ n * a⁻¹ ^ (n - k) = a ^ k := by
   rw [inv_pow, ← pow_sub_mul_pow a hkn]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_sum_range_even_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_sum_range_even_odd_eq_lemma {R : Type*} [AddCommMonoid R]
+private lemma catalanExp_sum_range_even_odd_eq_lemma {R : Type*} [AddCommMonoid R]
   (f : ℕ → R) (m : ℕ) :
   ∑ k ∈ Finset.range (2 * m + 2), f k =
     ∑ r ∈ Finset.range (m + 1), (f (2 * r) + f (2 * r + 1)) := by
@@ -147,42 +137,36 @@ private theorem catalanExp_sum_range_even_odd_eq_lemma {R : Type*} [AddCommMonoi
     simp only [show 2 * m + 2 = 2 * (m + 1) by omega,
       show 2 * m + 2 + 1 = 2 * (m + 1) + 1 by omega, add_assoc]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_eval_half_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_eval_half_odd_eq_lemma (m : ℕ) :
+private lemma catalanExp_bernoulli_eval_half_odd_eq_lemma (m : ℕ) :
   (Polynomial.bernoulli (2 * m + 1)).eval (1 / 2 : ℚ) = 0 := by
   have h := Polynomial.bernoulli_eval_one_sub (2 * m + 1) (1 / 2 : ℚ)
   norm_num [Even.neg_one_pow, Odd.neg_one_pow, show Odd (2 * m + 1) from ⟨m, by omega⟩] at h
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_eval_zero_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_eval_zero_odd_eq_lemma (m : ℕ) (hm : 0 < m) :
+private lemma catalanExp_bernoulli_eval_zero_odd_eq_lemma (m : ℕ) (hm : 0 < m) :
   (Polynomial.bernoulli (2 * m + 1)).eval 0 = 0 := by
   rw [Polynomial.bernoulli_eval_zero,
     bernoulli_eq_zero_of_odd (⟨m, by omega⟩ : Odd (2 * m + 1)) (by omega)]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_weighted_bernoulli_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_weighted_bernoulli_add_eq_lemma (n : ℕ) (x a : ℚ) (ha : a ≠ 0) :
+private lemma catalanExp_weighted_bernoulli_add_eq_lemma (n : ℕ) (x a : ℚ) (ha : a ≠ 0) :
   ∑ k ∈ Finset.range (n + 1),
     (n.choose k : ℚ) * (Polynomial.bernoulli k).eval x * a ^ k =
     a ^ n * (Polynomial.bernoulli n).eval (x + a⁻¹) := by
@@ -198,15 +182,13 @@ private theorem catalanExp_weighted_bernoulli_add_eq_lemma (n : ℕ) (x a : ℚ)
     _ = a ^ n * ((n.choose k : ℚ) * (Polynomial.bernoulli k).eval x *
       a⁻¹ ^ (n - k)) := by ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_odd_weighted_bernoulli_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_odd_weighted_bernoulli_sum_eq_lemma (m : ℕ) (hm : 0 < m) :
+private lemma catalanExp_odd_weighted_bernoulli_sum_eq_lemma (m : ℕ) (hm : 0 < m) :
   ∑ r ∈ Finset.range (m + 1),
     ((2 * m + 1).choose (2 * r + 1) : ℚ) *
       (Polynomial.bernoulli (2 * r + 1)).eval (1 / 4) *
@@ -254,26 +236,22 @@ private theorem catalanExp_odd_weighted_bernoulli_sum_eq_lemma (m : ℕ) (hm : 0
   rw [← Finset.mul_sum] at hdiff
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExpEulerEvenQ_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExpEulerEvenQ_zero_eq_lemma : catalanExpEulerEvenQ 0 = 1 := by
+private lemma catalanExpEulerEvenQ_zero_eq_lemma : catalanExpEulerEvenQ 0 = 1 := by
   norm_num [catalanExpEulerEvenQ, Polynomial.bernoulli_one]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExpEulerEvenQ_recurrence](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExpEulerEvenQ_recurrence_eq_lemma (m : ℕ) :
+private lemma catalanExpEulerEvenQ_recurrence_eq_lemma (m : ℕ) :
   ∑ r ∈ Finset.range (m + 1),
     ((2 * m).choose (2 * r) : ℚ) * catalanExpEulerEvenQ r =
     if m = 0 then 1 else 0 := by
@@ -325,15 +303,13 @@ private theorem catalanExpEulerEvenQ_recurrence_eq_lemma (m : ℕ) :
         exact hterm r
       _ = 0 := by rw [catalanExp_odd_weighted_bernoulli_sum m hmpos, mul_zero]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_even_binom_sum_reflect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_even_binom_sum_reflect_eq_lemma (m : ℕ) (f : ℕ → ℚ) :
+private lemma catalanExp_even_binom_sum_reflect_eq_lemma (m : ℕ) (f : ℕ → ℚ) :
   ∑ j ∈ Finset.range (m + 1), ((2 * m).choose (2 * j) : ℚ) * f (m - j) =
     ∑ j ∈ Finset.range (m + 1), ((2 * m).choose (2 * j) : ℚ) * f j := by
   rw [← Finset.sum_range_reflect]
@@ -345,15 +321,13 @@ private theorem catalanExp_even_binom_sum_reflect_eq_lemma (m : ℕ) (f : ℕ �
     Nat.choose_symm (by omega : 2 * j ≤ 2 * m),
     show m - (m - j) = j by omega]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_even_E_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_even_E_eq_lemma (E : ℕ → ℤ)
+private lemma catalanExp_even_E_eq_lemma (E : ℕ → ℤ)
   (hE : E 0 = 1 ∧ ∀ n : ℕ, 0 < n →
     (∑ j ∈ Finset.range (n / 2 + 1),
       (n.choose (2 * j) : ℤ) * E (n - 2 * j)) = 0) (m : ℕ) :
@@ -391,15 +365,13 @@ private theorem catalanExp_even_E_eq_lemma (E : ℕ → ℤ)
       simp only [Nat.choose_self, Nat.cast_one, one_mul] at hEoriented hQ
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_quarter_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_quarter_eq_lemma (E : ℕ → ℤ)
+private lemma catalanExp_bernoulli_quarter_eq_lemma (E : ℕ → ℤ)
   (hE : E 0 = 1 ∧ ∀ n : ℕ, 0 < n →
     (∑ j ∈ Finset.range (n / 2 + 1),
       (n.choose (2 * j) : ℤ) * E (n - 2 * j)) = 0) (m : ℕ) :
@@ -413,28 +385,24 @@ private theorem catalanExp_bernoulli_quarter_eq_lemma (E : ℕ → ℤ)
   push_cast at h ⊢
   linear_combination h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulliPolynomialEval_eq_fun](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulliPolynomialEval_eq_fun_eq_lemma (n : ℕ) (x : ℝ) :
+private lemma catalanExp_bernoulliPolynomialEval_eq_fun_eq_lemma (n : ℕ) (x : ℝ) :
   catalanExpBernoulliPolynomialEval n x = bernoulliFun n x := by
   rw [catalanExp_bernoulliPolynomialEval_eq]
   simp only [bernoulliFun, Polynomial.aeval_def, Polynomial.eval_map]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulliPolynomialEval_rat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulliPolynomialEval_rat_eq_lemma (n : ℕ) (x : ℚ) :
+private lemma catalanExp_bernoulliPolynomialEval_rat_eq_lemma (n : ℕ) (x : ℚ) :
   catalanExpBernoulliPolynomialEval n (x : ℝ) =
     algebraMap ℚ ℝ ((Polynomial.bernoulli n).eval x) := by
   rw [catalanExp_bernoulliPolynomialEval_eq_fun]
@@ -444,15 +412,13 @@ private theorem catalanExp_bernoulliPolynomialEval_rat_eq_lemma (n : ℕ) (x : �
   exact Polynomial.eval_map_apply (f := algebraMap ℚ ℝ)
     (p := Polynomial.bernoulli n) x
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulliPolynomialEval_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulliPolynomialEval_two_eq_lemma (n : ℕ) (hn : n ≠ 1) :
+private lemma catalanExp_bernoulliPolynomialEval_two_eq_lemma (n : ℕ) (hn : n ≠ 1) :
   catalanExpBernoulliPolynomialEval n 2 = (bernoulli n : ℝ) + n := by
   rw [show (2 : ℝ) = ((2 : ℚ) : ℝ) by norm_num,
     catalanExp_bernoulliPolynomialEval_rat]
@@ -467,15 +433,13 @@ private theorem catalanExp_bernoulliPolynomialEval_two_eq_lemma (n : ℕ) (hn : 
         norm_num
   simpa only [map_add, map_natCast, eq_ratCast] using congrArg (algebraMap ℚ ℝ) hQ
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_first_bernoulli_difference](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_first_bernoulli_difference_eq_lemma (j : ℕ) :
+private lemma catalanExp_first_bernoulli_difference_eq_lemma (j : ℕ) :
   catalanExpBernoulliPolynomialEval (j + 2) (1 / 2) -
     catalanExpBernoulliPolynomialEval (j + 2) 2 =
     (((2 : ℝ) ^ (j + 1))⁻¹ - 2) * (bernoulli (j + 2) : ℝ) -
@@ -490,15 +454,13 @@ private theorem catalanExp_first_bernoulli_difference_eq_lemma (j : ℕ) :
   push_cast
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_second_odd_bernoulli_difference](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_second_odd_bernoulli_difference_eq_lemma (r : ℕ) :
+private lemma catalanExp_second_odd_bernoulli_difference_eq_lemma (r : ℕ) :
   catalanExpBernoulliPolynomialEval (2 * r + 2) (-1 / 4) -
     catalanExpBernoulliPolynomialEval (2 * r + 2) (5 / 4) = 0 := by
   have hQ : (Polynomial.bernoulli (2 * r + 2)).eval (-1 / 4) -
@@ -514,15 +476,13 @@ private theorem catalanExp_second_odd_bernoulli_difference_eq_lemma (r : ℕ) :
     catalanExp_bernoulliPolynomialEval_rat]
   simpa only [map_sub, map_zero] using congrArg (algebraMap ℚ ℝ) hQ
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_second_even_coefficient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_second_even_coefficient_eq_lemma (E : ℕ → ℤ)
+private lemma catalanExp_second_even_coefficient_eq_lemma (E : ℕ → ℤ)
   (hE : E 0 = 1 ∧ ∀ n : ℕ, 0 < n →
     (∑ j ∈ Finset.range (n / 2 + 1),
       (n.choose (2 * j) : ℤ) * E (n - 2 * j)) = 0)
@@ -578,15 +538,13 @@ private theorem catalanExp_second_even_coefficient_eq_lemma (E : ℕ → ℤ)
   push_cast at hcast ⊢
   simpa only [eq_ratCast] using hcast
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_centralBinom_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_centralBinom_cast_eq_lemma (n : ℕ) :
+private lemma catalanExp_centralBinom_cast_eq_lemma (n : ℕ) :
   (n.centralBinom : ℝ) = ((2 * n).factorial : ℝ) /
     ((n.factorial : ℝ) * (n.factorial : ℝ)) := by
   have hle : n ≤ 2 * n := by omega
@@ -600,29 +558,25 @@ private theorem catalanExp_centralBinom_cast_eq_lemma (n : ℕ) :
   rw [eq_div_iff (mul_ne_zero hf.ne' hf.ne')]
   exact_mod_cast hchoose
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_catalan_cast](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_catalan_cast_eq_lemma (n : ℕ) :
+private lemma catalanExp_catalan_cast_eq_lemma (n : ℕ) :
   (catalan n : ℝ) = (n.centralBinom : ℝ) / ((n : ℝ) + 1) := by
   have h := succ_mul_catalan_eq_centralBinom n
   rw [eq_div_iff (by positivity : (n : ℝ) + 1 ≠ 0), mul_comm]
   exact_mod_cast h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_stirling_model_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_stirling_model_identity_eq_lemma (n : ℕ) (hn : 1 ≤ n) :
+private lemma catalanExp_stirling_model_identity_eq_lemma (n : ℕ) (hn : 1 ≤ n) :
   ((Real.sqrt (2 * (2 * n : ℝ) * Real.pi) *
     ((2 * n : ℝ) / Real.exp 1) ^ (2 * n) /
     ((Real.sqrt (2 * (n : ℝ) * Real.pi) *
@@ -680,15 +634,13 @@ private theorem catalanExp_stirling_model_identity_eq_lemma (n : ℕ) (hn : 1 �
   ring_nf
   rw [hs2]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_first_log_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_first_log_tendsto_zero_eq_lemma :
+private lemma catalanExp_first_log_tendsto_zero_eq_lemma :
   Filter.Tendsto (fun n : ℕ =>
     Real.log ((catalan n : ℝ) * ((n : ℝ) * Real.sqrt (Real.pi * n)) /
       (4 : ℝ) ^ n)) Filter.atTop (nhds 0) := by
@@ -793,15 +745,13 @@ private theorem catalanExp_first_log_tendsto_zero_eq_lemma :
     Filter.Tendsto.congr' hCatalanModel hfactorialModel
   simpa using htarget.log (by norm_num : (1 : ℝ) ≠ 0)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_catalan_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_catalan_pos_eq_lemma (n : ℕ) : (0 : ℝ) < catalan n := by
+private lemma catalanExp_catalan_pos_eq_lemma (n : ℕ) : (0 : ℝ) < catalan n := by
   have h := succ_mul_catalan_eq_centralBinom n
   have hpos : 0 < (n + 1) * catalan n := by
     rw [h]
@@ -811,15 +761,13 @@ private theorem catalanExp_catalan_pos_eq_lemma (n : ℕ) : (0 : ℝ) < catalan 
     simp only [hzero, mul_zero, lt_self_iff_false] at hpos
   exact_mod_cast Nat.pos_of_ne_zero hne
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_catalan_succ_ratio](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_catalan_succ_ratio_eq_lemma (n : ℕ) :
+private lemma catalanExp_catalan_succ_ratio_eq_lemma (n : ℕ) :
   (catalan (n + 1) : ℝ) / catalan n =
     2 * (2 * (n : ℝ) + 1) / ((n : ℝ) + 2) := by
   have hcentral := Nat.succ_mul_centralBinom_succ n
@@ -839,15 +787,13 @@ private theorem catalanExp_catalan_succ_ratio_eq_lemma (n : ℕ) :
     simpa [mul_comm] using hcat
   exact_mod_cast hcat'
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_sum_bernoulli_aeval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_sum_bernoulli_aeval_eq_lemma (n : ℕ) (x : ℝ) :
+private lemma catalanExp_sum_bernoulli_aeval_eq_lemma (n : ℕ) (x : ℝ) :
   (∑ k ∈ Finset.range (n + 1),
     ((n + 1).choose k : ℝ) * Polynomial.aeval x (Polynomial.bernoulli k)) =
     (n + 1 : ℝ) * x ^ n := by
@@ -855,15 +801,13 @@ private theorem catalanExp_sum_bernoulli_aeval_eq_lemma (n : ℕ) (x : ℝ) :
   simp only [map_sum, map_smul, Polynomial.aeval_monomial] at h
   simpa only [Algebra.smul_def, map_natCast, map_add, map_one] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_bernoulli_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_bernoulli_coeff_eq_lemma (r : ℕ) (hr : 2 ≤ r) (α β : ℝ) :
+private lemma catalanExp_bernoulli_coeff_eq_lemma (r : ℕ) (hr : 2 ≤ r) (α β : ℝ) :
   (∑ k ∈ Finset.range (r - 1),
     ((r - 1).choose k : ℝ) *
       (Polynomial.aeval α (Polynomial.bernoulli (k + 2)) -
@@ -930,15 +874,13 @@ private theorem catalanExp_bernoulli_coeff_eq_lemma (r : ℕ) (hr : 2 ≤ r) (α
       rw [hshift]
       field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_log_sub_taylor_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_log_sub_taylor_isBigO_eq_lemma (a : ℝ) (N : ℕ) :
+private lemma catalanExp_log_sub_taylor_isBigO_eq_lemma (a : ℝ) (N : ℕ) :
   (fun y : ℝ => Real.log (1 + a * y) - catalanExpLogTaylor a N y) =O[nhds 0]
     fun y : ℝ => y ^ (N + 1) := by
   apply Asymptotics.IsBigO.of_bound (2 * |a| ^ (N + 1))
@@ -976,15 +918,13 @@ private theorem catalanExp_log_sub_taylor_isBigO_eq_lemma (a : ℝ) (N : ℕ) :
       rw [abs_mul, mul_pow, Real.norm_eq_abs, abs_pow]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_choose_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_choose_neg_nat_eq_lemma (k l : ℕ) (hk : 1 ≤ k) :
+private lemma catalanExp_choose_neg_nat_eq_lemma (k l : ℕ) (hk : 1 ≤ k) :
   Ring.choose (-(k : ℝ)) l =
     (-1 : ℝ) ^ l * ((k + l - 1).choose l : ℝ) := by
   rw [Ring.choose_neg]
@@ -997,15 +937,13 @@ private theorem catalanExp_choose_neg_nat_eq_lemma (k l : ℕ) (hk : 1 ≤ k) :
     (-1 : ℝ) ^ l * ((k + l - 1).choose l : ℝ)
   rw [Units.smul_def, zsmul_eq_mul, Int.cast_negOnePow_natCast]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_binomial_partialSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_binomial_partialSum_eq_lemma (k N : ℕ) (hk : 1 ≤ k) (y : ℝ) :
+private lemma catalanExp_binomial_partialSum_eq_lemma (k N : ℕ) (hk : 1 ≤ k) (y : ℝ) :
   (binomialSeries ℝ (-(k : ℝ))).partialSum N y =
     ∑ l ∈ Finset.range N,
       (-1 : ℝ) ^ l * ((k + l - 1).choose l : ℝ) * y ^ l := by
@@ -1017,15 +955,13 @@ private theorem catalanExp_binomial_partialSum_eq_lemma (k N : ℕ) (hk : 1 ≤ 
   rw [catalanExp_choose_neg_nat k l hk]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_rpow_sub_invTaylor_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_rpow_sub_invTaylor_isBigO_eq_lemma (k N : ℕ) (hk : 1 ≤ k) :
+private lemma catalanExp_rpow_sub_invTaylor_isBigO_eq_lemma (k N : ℕ) (hk : 1 ≤ k) :
   (fun y : ℝ => (1 + y) ^ (-(k : ℝ)) - catalanExpInvTaylor k N y) =O[nhds 0]
     fun y : ℝ => y ^ N := by
   have h := (Real.one_add_rpow_hasFPowerSeriesAt_zero (a := -(k : ℝ))).isBigO_sub_partialSum_pow N
@@ -1036,15 +972,13 @@ private theorem catalanExp_rpow_sub_invTaylor_isBigO_eq_lemma (k N : ℕ) (hk : 
   apply Asymptotics.IsBigO.of_norm_right
   simpa only [zero_add, Real.norm_eq_abs, abs_pow] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_logTaylor_combination](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_logTaylor_combination_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
+private lemma catalanExp_logTaylor_combination_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
   catalanExpLogTaylor α (M + 1) y - catalanExpLogTaylor β (M + 1) y +
     (β - α) * catalanExpLogTaylor 1 (M + 1) y =
     catalanExpDiffTaylor α β M y := by
@@ -1083,15 +1017,13 @@ private theorem catalanExp_logTaylor_combination_eq_lemma (α β : ℝ) (M : ℕ
     rw [hTaylor α, hTaylor β, hTaylor 1, hDiff]
     linear_combination ih + hnew
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shiftInner_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shiftInner_succ_eq_lemma (M j : ℕ) (hj : j < M) (y : ℝ) :
+private lemma catalanExp_shiftInner_succ_eq_lemma (M j : ℕ) (hj : j < M) (y : ℝ) :
   catalanExpShiftInner (M + 1) j y = catalanExpShiftInner M j y +
     (-1 : ℝ) ^ (M - j + 1) * ((M + 1).choose (M - j + 1) : ℝ) * y ^ (M + 2) := by
   unfold catalanExpShiftInner
@@ -1100,15 +1032,13 @@ private theorem catalanExp_shiftInner_succ_eq_lemma (M j : ℕ) (hj : j < M) (y 
   rw [show j + (M - j) + 1 = M + 1 by omega,
     show j + (M - j) + 2 = M + 2 by omega]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shiftTaylor_succ_raw](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shiftTaylor_succ_raw_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
+private lemma catalanExp_shiftTaylor_succ_raw_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
   catalanExpShiftTaylor α β (M + 1) y = catalanExpShiftTaylor α β M y +
     ∑ j ∈ Finset.range (M + 1),
       catalanExpBernoulliCoeff α β (j + 1) *
@@ -1137,15 +1067,13 @@ private theorem catalanExp_shiftTaylor_succ_raw_eq_lemma (α β : ℝ) (M : ℕ)
   rw [Finset.sum_range_succ, Finset.sum_range_succ, hlast, hsum]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shift_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shift_diagonal_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
+private lemma catalanExp_shift_diagonal_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
   (∑ j ∈ Finset.range (M + 1),
     catalanExpBernoulliCoeff α β (j + 1) *
       ((-1 : ℝ) ^ (M - j + 1) * ((M + 1).choose (M - j + 1) : ℝ) *
@@ -1210,15 +1138,13 @@ private theorem catalanExp_shift_diagonal_eq_lemma (α β : ℝ) (M : ℕ) (y : 
       unfold catalanExpDiffCoeff
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shiftTaylor_eq_diffTaylor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shiftTaylor_eq_diffTaylor_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
+private lemma catalanExp_shiftTaylor_eq_diffTaylor_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ) :
   catalanExpShiftTaylor α β M y = catalanExpDiffTaylor α β M y := by
   induction M with
   | zero => simp [catalanExpShiftTaylor, catalanExpDiffTaylor]
@@ -1227,15 +1153,13 @@ private theorem catalanExp_shiftTaylor_eq_diffTaylor_eq_lemma (α β : ℝ) (M :
     unfold catalanExpDiffTaylor
     rw [Finset.sum_range_succ]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_mul_invTaylor_sub_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_mul_invTaylor_sub_one_eq_lemma (M j : ℕ) (hj : j < M) (y : ℝ) :
+private lemma catalanExp_mul_invTaylor_sub_one_eq_lemma (M j : ℕ) (hj : j < M) (y : ℝ) :
   y ^ (j + 1) * (catalanExpInvTaylor (j + 1) (M + 1 - j) y - 1) =
     catalanExpShiftInner M j y := by
   have hsub : M + 1 - j = (M - j) + 1 := by omega
@@ -1253,15 +1177,13 @@ private theorem catalanExp_mul_invTaylor_sub_one_eq_lemma (M j : ℕ) (hj : j < 
     _ = _ := by
       rw [← pow_add, show j + 1 + (q + 1) = j + q + 2 by omega]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shiftRemainder_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shiftRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
+private lemma catalanExp_shiftRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
   catalanExpShiftRemainder α β M =O[nhds 0] fun y : ℝ => y ^ (M + 2) := by
   unfold catalanExpShiftRemainder
   have hsum : (∑ j ∈ Finset.range M, fun y : ℝ =>
@@ -1285,15 +1207,13 @@ private theorem catalanExp_shiftRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ
   intro y
   exact Finset.sum_apply y (Finset.range M) _
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shift_sub_eq_remainder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shift_sub_eq_remainder_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ)
+private lemma catalanExp_shift_sub_eq_remainder_eq_lemma (α β : ℝ) (M : ℕ) (y : ℝ)
   (hy : 0 < 1 + y) :
   catalanExpBernoulliSum α β M (y / (1 + y)) -
     catalanExpBernoulliSum α β M y - catalanExpShiftTaylor α β M y =
@@ -1310,15 +1230,13 @@ private theorem catalanExp_shift_sub_eq_remainder_eq_lemma (α β : ℝ) (M : �
   rw [hratio, ← catalanExp_mul_invTaylor_sub_one M j hj y]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_logRemainder_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_logRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
+private lemma catalanExp_logRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
   catalanExpLogRemainder α β M =O[nhds 0] fun y : ℝ => y ^ (M + 2) := by
   unfold catalanExpLogRemainder
   have h1 : (fun y : ℝ => Real.log (1 + y) - catalanExpLogTaylor 1 (M + 1) y) =O[nhds 0]
@@ -1331,15 +1249,13 @@ private theorem catalanExp_logRemainder_isBigO_eq_lemma (α β : ℝ) (M : ℕ) 
     (catalanExp_log_sub_taylor_isBigO β (M + 1))).add
       (h1.const_mul_left (β - α))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_localResidual_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_localResidual_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
+private lemma catalanExp_localResidual_isBigO_eq_lemma (α β : ℝ) (M : ℕ) :
   catalanExpLocalResidual α β M =O[nhds 0] fun y : ℝ => y ^ (M + 2) := by
   have hO := (catalanExp_logRemainder_isBigO α β M).sub
     (catalanExp_shiftRemainder_isBigO α β M)
@@ -1359,15 +1275,13 @@ private theorem catalanExp_localResidual_isBigO_eq_lemma (α β : ℝ) (M : ℕ)
   unfold catalanExpLogRemainder
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_sum_range_inv_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_sum_range_inv_sq_eq_lemma (n N : ℕ) (hn : 1 ≤ n) :
+private lemma catalanExp_sum_range_inv_sq_eq_lemma (n N : ℕ) (hn : 1 ≤ n) :
   (∑ k ∈ Finset.range N, (((k + n : ℕ) : ℝ) ^ 2)⁻¹) =
     ∑ i ∈ Finset.Ioc (n - 1) ((n - 1) + N), (((i : ℕ) : ℝ) ^ 2)⁻¹ := by
   induction N with
@@ -1378,15 +1292,13 @@ private theorem catalanExp_sum_range_inv_sq_eq_lemma (n N : ℕ) (hn : 1 ≤ n) 
       Finset.sum_Ioc_succ_top (by omega : n - 1 ≤ n - 1 + N)]
     rw [show N + n = n - 1 + N + 1 by omega]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_sum_range_inv_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_sum_range_inv_sq_le_eq_lemma (n N : ℕ) (hn : 2 ≤ n) :
+private lemma catalanExp_sum_range_inv_sq_le_eq_lemma (n N : ℕ) (hn : 2 ≤ n) :
   (∑ k ∈ Finset.range N, (((k + n : ℕ) : ℝ) ^ 2)⁻¹) ≤ 2 / (n : ℝ) := by
   calc
     (∑ k ∈ Finset.range N, (((k + n : ℕ) : ℝ) ^ 2)⁻¹) =
@@ -1406,15 +1318,13 @@ private theorem catalanExp_sum_range_inv_sq_le_eq_lemma (n N : ℕ) (hn : 2 ≤ 
       have hnr : (2 : ℝ) ≤ n := by exact_mod_cast hn
       linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_tendsto_nat_pow_mul_of_diff_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_tendsto_nat_pow_mul_of_diff_isBigO_eq_lemma (e : ℕ → ℝ) (M : ℕ)
+private lemma catalanExp_tendsto_nat_pow_mul_of_diff_isBigO_eq_lemma (e : ℕ → ℝ) (M : ℕ)
   (he : Filter.Tendsto e Filter.atTop (nhds 0))
   (hd : (fun n : ℕ => e (n + 1) - e n) =O[Filter.atTop]
     fun n : ℕ => (((n : ℝ) ^ (M + 2))⁻¹)) :
@@ -1488,9 +1398,7 @@ private theorem catalanExp_tendsto_nat_pow_mul_of_diff_isBigO_eq_lemma (e : ℕ 
       dsimp [A]
       field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [tendsto_pow_mul_sub_bernoulli_sum_of_log_diff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
@@ -1500,7 +1408,7 @@ undetermined additive constant. Its coefficients use Mathlib's
 `Polynomial.bernoulli`, evaluated by `Polynomial.aeval`.
 -/
 @[path]
-theorem _root_.Real.tendsto_pow_mul_sub_bernoulli_sum_of_log_diff_eq_lemma
+private lemma tendsto_pow_mul_sub_bernoulli_sum_of_log_diff_eq_lemma
   {u : ℕ → ℝ} (α β c : ℝ)
   (hu : Filter.Tendsto u Filter.atTop (nhds 0))
   (hstep : ∀ᶠ n : ℕ in Filter.atTop,
@@ -1592,15 +1500,13 @@ theorem _root_.Real.tendsto_pow_mul_sub_bernoulli_sum_of_log_diff_eq_lemma
   simpa only [x, y, e, catalanExpBernoulliSum, catalanExpBernoulliCoeff,
     one_div_pow, Nat.add_assoc] using hresult
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shifted_log_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shifted_log_eq_lemma (c : ℝ) (n : ℕ) (hn : 0 < n)
+private lemma catalanExp_shifted_log_eq_lemma (c : ℝ) (n : ℕ) (hn : 0 < n)
   (hx : 0 < (n : ℝ) + c) :
   Real.log ((catalan n : ℝ) *
     Real.sqrt (Real.pi * ((n : ℝ) + c) ^ 3) / (4 : ℝ) ^ n) =
@@ -1626,15 +1532,13 @@ private theorem catalanExp_shifted_log_eq_lemma (c : ℝ) (n : ℕ) (hn : 0 < n)
     Real.log_mul Real.pi_ne_zero hnR.ne', Real.log_pow, Real.log_pow]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shifted_log_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shifted_log_tendsto_zero_eq_lemma (c : ℝ) :
+private lemma catalanExp_shifted_log_tendsto_zero_eq_lemma (c : ℝ) :
   Filter.Tendsto (fun n : ℕ =>
     Real.log ((catalan n : ℝ) *
       Real.sqrt (Real.pi * ((n : ℝ) + c) ^ 3) / (4 : ℝ) ^ n))
@@ -1676,15 +1580,13 @@ private theorem catalanExp_shifted_log_tendsto_zero_eq_lemma (c : ℝ) :
   exact Filter.Tendsto.congr' heq.symm <| by
     simpa only [add_zero] using catalanExp_first_log_tendsto_zero.add hcorr
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_base_log_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_base_log_step_eq_lemma (n : ℕ) (hn : 0 < n) :
+private lemma catalanExp_base_log_step_eq_lemma (n : ℕ) (hn : 0 < n) :
   Real.log ((catalan (n + 1) : ℝ) *
     ((n + 1 : ℝ) * Real.sqrt (Real.pi * (n + 1 : ℝ))) /
       (4 : ℝ) ^ (n + 1)) -
@@ -1726,15 +1628,13 @@ private theorem catalanExp_base_log_step_eq_lemma (n : ℕ) (hn : 0 < n) :
   push_cast
   linear_combination hcatlog
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_shifted_log_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_shifted_log_step_eq_lemma (c : ℝ) :
+private lemma catalanExp_shifted_log_step_eq_lemma (c : ℝ) :
   ∀ᶠ n : ℕ in Filter.atTop,
     Real.log ((catalan (n + 1) : ℝ) *
       Real.sqrt (Real.pi * ((n + 1 : ℝ) + c) ^ 3) /
@@ -1775,15 +1675,13 @@ private theorem catalanExp_shifted_log_step_eq_lemma (c : ℝ) :
     Real.log_div hx1.ne' hx.ne']
   linear_combination hbase
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [_root_.tendsto_pow_mul_log_catalan_sub_bernoulli_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-theorem _root_.tendsto_pow_mul_log_catalan_sub_bernoulli_sum_eq_lemma
+private lemma _root_.tendsto_pow_mul_log_catalan_sub_bernoulli_sum_eq_lemma
   {c : ℝ} :
 -- imply
   ∀ M : ℕ,
@@ -1808,15 +1706,13 @@ theorem _root_.tendsto_pow_mul_log_catalan_sub_bernoulli_sum_eq_lemma
   simpa only [Nat.cast_add, Nat.cast_one,
     show (2 - c) - (1 / 2 - c) = (3 / 2 : ℝ) by ring] using hn
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_first_log_eventuallyEq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_first_log_eventuallyEq_eq_lemma :
+private lemma catalanExp_first_log_eventuallyEq_eq_lemma :
   (fun n : ℕ => Real.log ((catalan n : ℝ) *
     Real.sqrt (Real.pi * (n : ℝ) ^ 3) / (4 : ℝ) ^ n)) =ᶠ[Filter.atTop]
   (fun n : ℕ => Real.log ((catalan n : ℝ) *
@@ -1827,15 +1723,13 @@ private theorem catalanExp_first_log_eventuallyEq_eq_lemma :
   have h := catalanExp_shifted_log_eq 0 n hn0 (by positivity)
   simpa only [add_zero, div_self hnR, Real.log_one, mul_zero, add_zero] using h
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_first_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_first_sum_eq_lemma (m n : ℕ) :
+private lemma catalanExp_first_sum_eq_lemma (m n : ℕ) :
   (∑ j ∈ Finset.range m,
     (-1 : ℝ) ^ (j + 2) *
       (catalanExpBernoulliPolynomialEval (j + 2) (1 / 2) -
@@ -1852,15 +1746,13 @@ private theorem catalanExp_first_sum_eq_lemma (m n : ℕ) :
   intro j hj
   rw [catalanExp_first_bernoulli_difference]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_sum_range_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_sum_range_two_mul_eq_lemma {R : Type*} [AddCommMonoid R]
+private lemma catalanExp_sum_range_two_mul_eq_lemma {R : Type*} [AddCommMonoid R]
   (f : ℕ → R) (m : ℕ) :
   ∑ k ∈ Finset.range (2 * m), f k =
     ∑ r ∈ Finset.range m, (f (2 * r) + f (2 * r + 1)) := by
@@ -1874,15 +1766,13 @@ private theorem catalanExp_sum_range_two_mul_eq_lemma {R : Type*} [AddCommMonoid
     rw [ih]
     simp only [add_assoc]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [catalanExp_second_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem catalanExp_second_sum_eq_lemma (E : ℕ → ℤ)
+private lemma catalanExp_second_sum_eq_lemma (E : ℕ → ℤ)
   (hE : E 0 = 1 ∧ ∀ n : ℕ, 0 < n →
     (∑ j ∈ Finset.range (n / 2 + 1),
       (n.choose (2 * j) : ℤ) * E (n - 2 * j)) = 0)
@@ -1907,13 +1797,12 @@ private theorem catalanExp_second_sum_eq_lemma (E : ℕ → ℤ)
     (fun z : ℝ => z * (1 / ((n : ℝ) + 3 / 4) ^ (2 * (r + 1)))) hcoef
   convert hmul using 1
 
-end MetaMathlibExt
 
 /--
 [catalan_stirling_asymptotic_expansions](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-theorem catalan_stirling_asymptotic_expansions_eq_lemma
+private lemma catalan_stirling_asymptotic_expansions_eq_lemma
 -- given
   (E : ℕ → ℤ)
   (hE : E 0 = 1 ∧ ∀ n : ℕ, 0 < n →
@@ -1954,7 +1843,7 @@ theorem catalan_stirling_asymptotic_expansions_eq_lemma
 [_root_.Real.tendsto_pow_mul_sub_bernoulli_sum_of_log_diff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Asymptotics/CatalanAsymptoticExpansion.lean)
 -/
 @[path]
-private theorem Real_tendsto_pow_mul_sub_bernoulli_sum_of_log_diff_eq_lemma
+private lemma Real_tendsto_pow_mul_sub_bernoulli_sum_of_log_diff_eq_lemma
   {u : ℕ → ℝ} {α β c : ℝ}
 -- given
   (hu : Filter.Tendsto u Filter.atTop (nhds 0))

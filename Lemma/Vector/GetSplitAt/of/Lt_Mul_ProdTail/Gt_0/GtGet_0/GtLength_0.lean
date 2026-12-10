@@ -10,7 +10,7 @@ import Lemma.Nat.MulDiv.eq.Sub_Mod
 import Lemma.List.ProdDrop.dvd.ProdTail.of.Gt_0
 import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
 import Lemma.Nat.DivMul.eq.Mul_Div.of.Dvd
-import Theorem.Nat.EqDivMul.of.Ne_0
+import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.ModAdd.eq.Mod.of.Dvd
 import Lemma.Nat.AddAdd.eq.Add_Add
 import Lemma.Nat.Add.is.Eq

@@ -14,6 +14,8 @@ namespace LanglandsTunnell.TateLocal
 open MeasureTheory NumberField Matrix.AdelicLevel IsDedekindDomain Matrix
 open IsDedekindDomain.HeightOneSpectrum
 
+local notation "uniformizerUnit" => NumberField.AdelicLevel.uniformizerUnit
+
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
 
@@ -96,7 +98,6 @@ theorem localLFactorAt_of_hasConductorExponentAt_zero {χ : (v.adicCompletion K)
     localLFactorAt K v χ s
       = (1 - (χ (uniformizerUnit K v) : ℂ) * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s))⁻¹ := by
   rw [localLFactorAt, if_pos hχ]
-  rfl
 
 theorem localLFactorAt_of_not_hasConductorExponentAt_zero {χ : (v.adicCompletion K)ˣ →* ℂˣ}
     (hχ : ¬ HasConductorExponentAt K v χ 0) (s : ℂ) : localLFactorAt K v χ s = 1 := by

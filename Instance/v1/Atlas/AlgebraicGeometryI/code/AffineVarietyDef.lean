@@ -42,4 +42,7 @@ noncomputable instance specIsAffineVariety (k : Type u) [Field k] (A : Type u) [
       (RingHom.finiteType_algebraMap.mpr inferInstance)
   isReduced := inferInstance
 
+attribute [instance] IsAffineVariety.toSpecΓ_isIso IsAffineVariety.locallyOfFiniteType
+  IsAffineVariety.isReduced
+
 end AlgebraicGeometry.Scheme

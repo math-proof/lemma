@@ -2,7 +2,7 @@ import Instance.Data.Tensor.Tensor
 import Lemma.Nat.Ne_0.of.GtMul
 import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
 import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
-import Theorem.Nat.EqDivMul.of.Ne_0
+import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.ModAddMul.eq.Mod
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop

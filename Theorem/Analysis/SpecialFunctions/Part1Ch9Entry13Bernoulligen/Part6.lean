@@ -21,6 +21,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.Analysis.PSeriesComplex
 public import Mathlib.Basic.Complex.Basic
 public import Mathlib.Data.Finset.Defs
 public import Mathlib.Data.Nat.Factorial.Basic
@@ -602,7 +603,7 @@ theorem entry13_zeta_re (n : ℕ) (hn : 1 ≤ n) :
       (fun k : ℕ => (1 : ℂ) / ((k : ℂ) + 1) ^ (((n + 1 : ℕ)) : ℂ)) := by
     have hbase : Summable
         (fun k : ℕ => (1 : ℂ) / (k : ℂ) ^ (((n + 1 : ℕ)) : ℂ)) :=
-      Complex.summable_one_div_nat_cpow.mpr hs
+      Complex.summable_one_div_nat_cpow.mpr (by simpa using hs)
     have hshift := (summable_nat_add_iff 1).mpr hbase
     have hfun : (fun k : ℕ => (1 : ℂ) / ((k : ℂ) + 1) ^ (((n + 1 : ℕ)) : ℂ))
         = (fun k : ℕ => (1 : ℂ) / (((k + 1 : ℕ)) : ℂ) ^ (((n + 1 : ℕ)) : ℂ)) := by

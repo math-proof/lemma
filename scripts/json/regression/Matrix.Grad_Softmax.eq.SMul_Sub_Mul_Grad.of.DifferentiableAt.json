@@ -6,62 +6,6 @@
   "suggestion": [
     "SMulSoftmax_Sub_VecMul_Grad"
   ],
-  "dag": [
-    [
-      {
-        "token": "SMul"
-      },
-      {
-        "token": "Softmax"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "group": [
-          1,
-          2
-        ]
-      },
-      {
-        "token": "Sub"
-      },
-      {
-        "token": "Grad"
-      },
-      {
-        "group": [
-          5,
-          2,
-          2
-        ]
-      },
-      {
-        "token": "VecMul"
-      },
-      {
-        "group": [
-          7,
-          3,
-          6
-        ]
-      },
-      {
-        "group": [
-          4,
-          6,
-          8
-        ]
-      },
-      {
-        "sequence": [
-          0,
-          3,
-          9
-        ]
-      }
-    ]
-  ],
   "json": {
     "SMul": [
       {

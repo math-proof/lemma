@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.Composite
-public import Theorem.Nat.Composite
+public import Lemma.Nat.Composite
 
 public section
 
@@ -12,27 +12,27 @@ example : Nat.IsComposite 4 := by
 
 example : ¬ Nat.IsComposite 0 := by
   intro h
-  have hlt := h.one_lt
+  have hlt := Nat.Composite.one_lt h
   omega
 
 example : ¬ Nat.IsComposite 1 := by
   intro h
-  have hlt := h.one_lt
+  have hlt := Nat.Composite.one_lt h
   omega
 
 example : ¬ Nat.IsComposite 2 := by
   intro h
-  have hnp := h.not_prime
+  have hnp := Nat.Composite h
   exact hnp (by decide)
 
 example : ¬ Nat.IsComposite 7 := by
   intro h
-  have hnp := h.not_prime
+  have hnp := Nat.Composite h
   exact hnp (by decide)
 
 example (h : Nat.IsComposite 4) : 1 < 4 :=
-  h.one_lt
+  Nat.Composite.one_lt h
 
 example (h : Nat.IsComposite 4) : ¬ Nat.Prime 4 :=
-  h.not_prime
+  Nat.Composite h
 

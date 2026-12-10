@@ -2,35 +2,32 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.SpecialFunctions.Part1Ch9Entry13Bernoulligen.Part6
-open Ramanujan.Part1Ch9.Entry13Bernoulligen
+open Ramanujan.Part1Ch9.Entry13Bernoulligen hiding chapter9ClausenTerm_base_pos chapter9ClausenTerm_norm_bound chapter9ClausenTerm_shift_summable chapter9ClausenTerm_summable_of_two_le chapter9Clausen_of_two_le chapter9Clausen_one chapter9Clausen_zero entry13D_eq_sq entry13D_ge_two_mul entry13D_hasDerivAt entry13D_ne_zero entry13D_pos entry13Ext_continuousAt_of_ne entry13Ext_continuousAt_zero entry13Ext_continuousOn entry13K_continuous entry13_C_eq_cm entry13_C_hasDerivAt entry13_C_one_hasDerivAt entry13_C_succ_hasDerivAt entry13_C_tendsto entry13_G_hasDerivAt entry13_G_zero entry13_Gterm_hasDerivAt entry13_H1_hasSum entry13_H1_tsum entry13_H1_unshifted entry13_H3_identity entry13_K_limit_value entry13_abs_le_of_mem_uIcc entry13_ae_eq entry13_c1closed_tendsto entry13_cancel_pair entry13_clausenTerm_norm_le_one entry13_clausenTerm_succ_hasDerivAt entry13_clausen_zero_of_even entry13_clausen_zero_of_odd entry13_cm_succ_hasDerivAt entry13_cm_tendsto entry13_conjunct2 entry13_consec_even entry13_const_term entry13_cos_even entry13_cos_odd entry13_cos_term_hasDerivAt entry13_dirichlet_limit entry13_dominated entry13_even_of_not_even_succ entry13_eventually_mem_Ioo entry13_exp_pow entry13_exp_pow_re entry13_geom_bound entry13_geom_succ_summable entry13_intervalIntegrable entry13_neglog_re entry13_norm_one_sub_w entry13_not_even_of_even_succ entry13_odd_of_even_succ entry13_one_sub_cos entry13_pointwise_eq entry13_powK_intervalIntegrable entry13_sign_cancel entry13_sin_term_hasDerivAt entry13_tendsto entry13_tendsto_D entry13_tendsto_K entry13_tendsto_integral entry13_tri_succ entry13_two_sub_cos_pos entry13_zeta_re entry13c1closed_hasDerivAt entry13eps_eq entry13eps_eq_neg_one_of_odd entry13eps_eq_one_of_even entry13s_even entry13s_succ entry13w_im entry13w_norm entry13w_pow entry13w_pow_div_re entry13w_re half_div_sin_tendsto half_tendsto_punctured ramanujan_part1_ch9_entry13_bernoulligen sin_div_tendsto sin_half_div_tendsto sin_half_ne_zero_of_mem zero_pow_eq_entry13F0
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Filter Finset Topology MeasureTheory
 
 
-public section
+@[expose] public section
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
-[chapter9ClausenTerm_base_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem chapter9ClausenTerm_base_pos (m : ℕ) (k : ℕ) :
+private lemma main (m : ℕ) (k : ℕ) :
   (0 : ℝ) < ((((k + 1 : ℕ)) : ℝ) ^ m) := by
   apply pow_pos
   have hcast : ((((k + 1 : ℕ))) : ℝ) = (k : ℝ) + 1 := by push_cast; ring
   have hnn : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem chapter9ClausenTerm_norm_bound
+private lemma chapter9ClausenTerm_norm_bound
 -- given
   (m : ℕ)
   (x : ℝ)
@@ -38,7 +35,7 @@ theorem chapter9ClausenTerm_norm_bound
 -- imply
   ‖chapter9ClausenTerm m x k‖ ≤ 1 / (((k + 1 : ℕ) : ℝ) ^ m) := by
 -- proof
-  have hpos := chapter9ClausenTerm_base_pos m k
+  have hpos := main m k
   unfold chapter9ClausenTerm
   split_ifs with h
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hpos]
@@ -46,29 +43,25 @@ theorem chapter9ClausenTerm_norm_bound
   · rw [Real.norm_eq_abs, abs_div, abs_of_pos hpos]
     exact div_le_div_of_nonneg_right (Real.abs_cos_le_one _) (le_of_lt hpos)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [chapter9ClausenTerm_shift_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem chapter9ClausenTerm_shift_summable (m : ℕ) (hm : 2 ≤ m) :
+private lemma chapter9ClausenTerm_shift_summable (m : ℕ) (hm : 2 ≤ m) :
   Summable (fun k : ℕ => (1 : ℝ) / ((((k + 1 : ℕ)) : ℝ) ^ m)) := by
   have h : Summable (fun n : ℕ => (1 : ℝ) / ((n : ℝ) ^ m)) :=
     (Real.summable_one_div_nat_pow).mpr (by omega)
   exact (summable_nat_add_iff 1).mpr h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem chapter9ClausenTerm_summable_of_two_le
+private lemma chapter9ClausenTerm_summable_of_two_le
 -- given
   (m : ℕ)
   (hm : 2 ≤ m)
@@ -79,15 +72,13 @@ theorem chapter9ClausenTerm_summable_of_two_le
   Summable.of_norm_bounded (chapter9ClausenTerm_shift_summable m hm)
     (chapter9ClausenTerm_norm_bound m x)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem chapter9Clausen_zero
+private lemma chapter9Clausen_zero
 -- given
   (x : ℝ) :
 -- imply
@@ -95,15 +86,13 @@ theorem chapter9Clausen_zero
 -- proof
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem chapter9Clausen_one
+private lemma chapter9Clausen_one
 -- given
   (x : ℝ) :
 -- imply
@@ -111,15 +100,13 @@ theorem chapter9Clausen_one
 -- proof
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem chapter9Clausen_of_two_le
+private lemma chapter9Clausen_of_two_le
 -- given
   (m : ℕ)
   (hm : 2 ≤ m)
@@ -133,15 +120,13 @@ theorem chapter9Clausen_of_two_le
   · omega
   · rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [sin_half_ne_zero_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem sin_half_ne_zero_of_mem {x u : ℝ} (hx : |x| < 2 * Real.pi)
+private lemma sin_half_ne_zero_of_mem {x u : ℝ} (hx : |x| < 2 * Real.pi)
   (hu : u ∈ Set.uIcc 0 x) (hu0 : u ≠ 0) : Real.sin (u / 2) ≠ 0 := by
   intro hsin
   rw [Real.sin_eq_zero_iff] at hsin
@@ -185,15 +170,13 @@ private theorem sin_half_ne_zero_of_mem {x u : ℝ} (hx : |x| < 2 * Real.pi)
       _ = |2 * Real.pi| * |(k : ℝ)| := by rw [abs_of_nonneg hnn]
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [sin_div_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem sin_div_tendsto :
+private lemma sin_div_tendsto :
   Filter.Tendsto (fun y : ℝ => Real.sin y / y)
     (nhdsWithin 0 {0}ᶜ) (nhds 1) := by
   have h := (Real.hasDerivAt_sin 0).tendsto_slope
@@ -203,15 +186,13 @@ private theorem sin_div_tendsto :
     simp [slope, sub_zero, Real.sin_zero, div_eq_inv_mul, smul_eq_mul]
   exact h.congr' (Eventually.of_forall (fun y => heq y))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [half_tendsto_punctured](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem half_tendsto_punctured :
+private lemma half_tendsto_punctured :
   Filter.Tendsto (fun u : ℝ => u / 2)
     (nhdsWithin 0 {0}ᶜ) (nhdsWithin 0 {0}ᶜ) := by
   apply tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ _ _
@@ -224,43 +205,37 @@ private theorem half_tendsto_punctured :
     simp only [Set.mem_compl_iff, Set.mem_singleton_iff] at hu ⊢
     exact div_ne_zero hu two_ne_zero
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [sin_half_div_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem sin_half_div_tendsto :
+private lemma sin_half_div_tendsto :
   Filter.Tendsto (fun u : ℝ => Real.sin (u / 2) / (u / 2))
     (nhdsWithin 0 {0}ᶜ) (nhds 1) :=
   sin_div_tendsto.comp half_tendsto_punctured
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [half_div_sin_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem half_div_sin_tendsto :
+private lemma half_div_sin_tendsto :
   Filter.Tendsto (fun u : ℝ => (u / 2) / Real.sin (u / 2))
     (nhdsWithin 0 {0}ᶜ) (nhds 1) := by
   have h := sin_half_div_tendsto.inv₀ one_ne_zero
   rw [inv_one] at h
   exact h.congr' (Eventually.of_forall (fun u => inv_div _ _))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_pointwise_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_pointwise_eq (n : ℕ) (hn : 1 ≤ n) (u : ℝ) :
+private lemma entry13_pointwise_eq (n : ℕ) (hn : 1 ≤ n) (u : ℝ) :
   chapter9Entry13Integrand n u =
     u ^ (n - 1) * Real.cos (u / 2) * ((u / 2) / Real.sin (u / 2)) := by
   unfold chapter9Entry13Integrand
@@ -273,15 +248,13 @@ private theorem entry13_pointwise_eq (n : ℕ) (hn : 1 ≤ n) (u : ℝ) :
     rw [hpow]
     field_simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [zero_pow_eq_entry13F0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem zero_pow_eq_entry13F0 (n : ℕ) (hn : 1 ≤ n) :
+private lemma zero_pow_eq_entry13F0 (n : ℕ) (hn : 1 ≤ n) :
   (0 : ℝ) ^ (n - 1) = entry13F0 n := by
   unfold entry13F0
   by_cases hn1 : n = 1
@@ -290,15 +263,13 @@ private theorem zero_pow_eq_entry13F0 (n : ℕ) (hn : 1 ≤ n) :
     simp only [hn1, ite_false]
     exact zero_pow hne
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_tendsto (n : ℕ) (hn : 1 ≤ n) :
+private lemma entry13_tendsto (n : ℕ) (hn : 1 ≤ n) :
   Filter.Tendsto (chapter9Entry13Integrand n)
     (nhdsWithin 0 {0}ᶜ) (nhds (entry13F0 n)) := by
   have hpow : Filter.Tendsto (fun u : ℝ => u ^ (n - 1))
@@ -315,15 +286,13 @@ private theorem entry13_tendsto (n : ℕ) (hn : 1 ≤ n) :
   simp only [mul_one] at hprod
   exact hprod.congr' (Eventually.of_forall (fun u => (entry13_pointwise_eq n hn u).symm))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13Ext_continuousAt_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13Ext_continuousAt_zero (n : ℕ) (hn : 1 ≤ n) :
+private lemma entry13Ext_continuousAt_zero (n : ℕ) (hn : 1 ≤ n) :
   ContinuousAt (entry13Ext n) 0 := by
   have hg := entry13_tendsto n hn
   have heq : (entry13Ext n) =ᶠ[nhdsWithin 0 {0}ᶜ] (chapter9Entry13Integrand n) := by
@@ -343,15 +312,13 @@ private theorem entry13Ext_continuousAt_zero (n : ℕ) (hn : 1 ≤ n) :
   have hval : entry13Ext n 0 = entry13F0 n := by simp [entry13Ext]
   rwa [hval]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13Ext_continuousAt_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13Ext_continuousAt_of_ne (n : ℕ) (x : ℝ) (hx : |x| < 2 * Real.pi)
+private lemma entry13Ext_continuousAt_of_ne (n : ℕ) (x : ℝ) (hx : |x| < 2 * Real.pi)
   (u : ℝ) (hu : u ∈ Set.uIcc 0 x) (hu0 : u ≠ 0) :
   ContinuousAt (entry13Ext n) u := by
   have hsin := sin_half_ne_zero_of_mem hx hu hu0
@@ -372,15 +339,13 @@ private theorem entry13Ext_continuousAt_of_ne (n : ℕ) (x : ℝ) (hx : |x| < 2 
     simp [entry13Ext, hv]
   exact hg.congr heq.symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13Ext_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13Ext_continuousOn (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
+private lemma entry13Ext_continuousOn (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
   (hx : |x| < 2 * Real.pi) :
   ContinuousOn (entry13Ext n) (Set.uIcc 0 x) := by
   intro u hu
@@ -389,15 +354,13 @@ private theorem entry13Ext_continuousOn (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
     exact (entry13Ext_continuousAt_zero n hn).continuousWithinAt
   · exact (entry13Ext_continuousAt_of_ne n x hx u hu hu0).continuousWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_ae_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_ae_eq (n : ℕ) (x : ℝ) :
+private lemma entry13_ae_eq (n : ℕ) (x : ℝ) :
   (chapter9Entry13Integrand n) =ᵐ[volume.restrict (Set.uIoc 0 x)] (entry13Ext n) := by
   change ∀ᵐ u ∂ (volume.restrict (Set.uIoc 0 x)),
     chapter9Entry13Integrand n u = entry13Ext n u
@@ -411,43 +374,37 @@ private theorem entry13_ae_eq (n : ℕ) (x : ℝ) :
   have h0 : (volume.restrict (Set.uIoc 0 x)) ({0} : Set ℝ) = 0 := by simp
   exact MeasureTheory.measure_mono_null hsub h0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_intervalIntegrable (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
+private lemma entry13_intervalIntegrable (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
   (hx : |x| < 2 * Real.pi) :
   IntervalIntegrable (chapter9Entry13Integrand n) volume 0 x := by
   have hF : IntervalIntegrable (entry13Ext n) volume 0 x :=
     (entry13Ext_continuousOn n x hn hx).intervalIntegrable
   exact (intervalIntegrable_congr_ae (entry13_ae_eq n x)).mpr hF
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13D_eq_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13D_eq_sq (r u : ℝ) :
+private lemma entry13D_eq_sq (r u : ℝ) :
   entry13D r u = (1 - r) ^ 2 + 2 * r * (1 - Real.cos u) := by
   unfold entry13D
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13D_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13D_pos {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (u : ℝ) :
+private lemma entry13D_pos {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (u : ℝ) :
   0 < entry13D r u := by
   rw [entry13D_eq_sq]
   have h1 : 0 < (1 - r) ^ 2 := by
@@ -459,98 +416,84 @@ private theorem entry13D_pos {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (u : ℝ) :
     positivity
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13D_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13D_ne_zero {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (u : ℝ) :
+private lemma entry13D_ne_zero {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (u : ℝ) :
   entry13D r u ≠ 0 :=
   ne_of_gt (entry13D_pos hr0 hr1 u)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13D_ge_two_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13D_ge_two_mul (r u : ℝ) :
+private lemma entry13D_ge_two_mul (r u : ℝ) :
   2 * r * (1 - Real.cos u) ≤ entry13D r u := by
   rw [entry13D_eq_sq]
   have : (0 : ℝ) ≤ (1 - r) ^ 2 := sq_nonneg _
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_one_sub_cos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_one_sub_cos (u : ℝ) :
+private lemma entry13_one_sub_cos (u : ℝ) :
   1 - Real.cos u = 2 * Real.sin (u / 2) ^ 2 := by
   have h2 : u = 2 * (u / 2) := by ring
   conv_lhs => rw [h2, Real.cos_two_mul]
   have hsq := Real.sin_sq_add_cos_sq (u / 2)
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13w_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13w_re (r x : ℝ) : (entry13w r x).re = r * Real.cos x := by
+private lemma entry13w_re (r x : ℝ) : (entry13w r x).re = r * Real.cos x := by
   unfold entry13w
   rw [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13w_im](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13w_im (r x : ℝ) : (entry13w r x).im = r * Real.sin x := by
+private lemma entry13w_im (r x : ℝ) : (entry13w r x).im = r * Real.sin x := by
   unfold entry13w
   rw [Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im,
     Complex.exp_ofReal_mul_I_re, Complex.exp_ofReal_mul_I_im]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13w_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13w_norm {r : ℝ} (hr0 : 0 ≤ r) (x : ℝ) :
+private lemma entry13w_norm {r : ℝ} (hr0 : 0 ≤ r) (x : ℝ) :
   ‖entry13w r x‖ = r := by
   unfold entry13w
   rw [norm_mul, Complex.norm_real, Complex.norm_exp_ofReal_mul_I,
     Real.norm_of_nonneg hr0, mul_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13w_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13w_pow (r x : ℝ) (n : ℕ) :
+private lemma entry13w_pow (r x : ℝ) (n : ℕ) :
   entry13w r x ^ n =
     ((r ^ n : ℝ) : ℂ) * Complex.exp (((((n : ℝ) * x : ℝ)) : ℂ) * Complex.I) := by
   unfold entry13w
@@ -560,15 +503,13 @@ private theorem entry13w_pow (r x : ℝ) (n : ℕ) :
   congr 1
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13w_pow_div_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13w_pow_div_re (r x : ℝ) (n : ℕ) :
+private lemma entry13w_pow_div_re (r x : ℝ) (n : ℕ) :
   (entry13w r x ^ n / (n : ℂ)).re
     = r ^ n * Real.cos ((n : ℝ) * x) / (n : ℝ) := by
   by_cases hn : n = 0
@@ -587,15 +528,13 @@ private theorem entry13w_pow_div_re (r x : ℝ) (n : ℕ) :
     simp only [zero_mul, sub_zero]
     ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_norm_one_sub_w](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_norm_one_sub_w (r x : ℝ) :
+private lemma entry13_norm_one_sub_w (r x : ℝ) :
   ‖(1 : ℂ) - entry13w r x‖ ^ 2 = entry13D r x := by
   rw [Complex.sq_norm, Complex.normSq_apply]
   have hre : ((1 : ℂ) - entry13w r x).re = 1 - r * Real.cos x := by
@@ -607,15 +546,13 @@ private theorem entry13_norm_one_sub_w (r x : ℝ) :
   have hsq := Real.sin_sq_add_cos_sq x
   linear_combination (r ^ 2) * hsq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_neglog_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_neglog_re (r x : ℝ) :
+private lemma entry13_neglog_re (r x : ℝ) :
   (-Complex.log (1 - entry13w r x)).re = entry13c1closed r x := by
   have hnorm : ‖(1 : ℂ) - entry13w r x‖ ^ 2 = entry13D r x :=
     entry13_norm_one_sub_w r x
@@ -629,15 +566,13 @@ private theorem entry13_neglog_re (r x : ℝ) :
   rw [hlog]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_H1_unshifted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_H1_unshifted {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
+private lemma entry13_H1_unshifted {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
   HasSum (fun n : ℕ => r ^ n * Real.cos ((n : ℝ) * x) / (n : ℝ))
     (entry13c1closed r x) := by
   have hnorm : ‖entry13w r x‖ < 1 := by
@@ -650,15 +585,13 @@ private theorem entry13_H1_unshifted {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x 
     fun n => (entry13w_pow_div_re r x n).symm
   exact HasSum.congr_fun hr hterm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_H1_hasSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_H1_hasSum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
+private lemma entry13_H1_hasSum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
   HasSum (fun k : ℕ => r ^ (k + 1) * chapter9ClausenTerm 1 x k)
     (entry13c1closed r x) := by
   have hr2 := entry13_H1_unshifted hr0 hr1 x
@@ -679,27 +612,23 @@ private theorem entry13_H1_hasSum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : �
     ring
   exact HasSum.congr_fun hshift hT
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_H1_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_H1_tsum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
+private lemma entry13_H1_tsum {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
   entry13cm 1 r x = entry13c1closed r x :=
   (entry13_H1_hasSum hr0 hr1 x).tsum_eq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13D_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13D_hasDerivAt (r x : ℝ) :
+private lemma entry13D_hasDerivAt (r x : ℝ) :
   HasDerivAt (fun x => entry13D r x) (2 * r * Real.sin x) x := by
   have hcos : HasDerivAt Real.cos (-Real.sin x) x := Real.hasDerivAt_cos x
   have hmul : HasDerivAt (fun y => 2 * r * Real.cos y)
@@ -720,15 +649,13 @@ private theorem entry13D_hasDerivAt (r x : ℝ) :
     rfl
   rwa [hfun] at h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13c1closed_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13c1closed_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13c1closed_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   HasDerivAt (fun x => entry13c1closed r x) (-entry13K r x) x := by
   have hD := entry13D_hasDerivAt r x
@@ -748,15 +675,13 @@ private theorem entry13c1closed_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 
     rfl
   rwa [hfun, hK] at hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_clausenTerm_norm_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_clausenTerm_norm_le_one (m : ℕ) (x : ℝ) (k : ℕ) :
+private lemma entry13_clausenTerm_norm_le_one (m : ℕ) (x : ℝ) (k : ℕ) :
   ‖chapter9ClausenTerm m x k‖ ≤ 1 := by
   have hbase : (1 : ℝ) ≤ (((k + 1 : ℕ) : ℝ) ^ m) := by
     apply one_le_pow₀
@@ -764,20 +689,18 @@ private theorem entry13_clausenTerm_norm_le_one (m : ℕ) (x : ℝ) (k : ℕ) :
     rw [hcast]
     have hnn : (0 : ℝ) ≤ (k : ℝ) := Nat.cast_nonneg k
     linarith
-  have hpos := chapter9ClausenTerm_base_pos m k
+  have hpos := main m k
   have h2 : (1 : ℝ) / ((((k + 1 : ℕ)) : ℝ) ^ m) ≤ 1 := by
     rwa [div_le_one hpos]
   exact le_trans (chapter9ClausenTerm_norm_bound m x k) h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_sin_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_sin_term_hasDerivAt (m k : ℕ) (x : ℝ) :
+private lemma entry13_sin_term_hasDerivAt (m k : ℕ) (x : ℝ) :
   HasDerivAt
     (fun y => Real.sin (((k + 1 : ℕ) : ℝ) * y) / (((k + 1 : ℕ) : ℝ) ^ (m + 1)))
     (Real.cos (((k + 1 : ℕ) : ℝ) * x) / (((k + 1 : ℕ) : ℝ) ^ m)) x := by
@@ -801,15 +724,13 @@ private theorem entry13_sin_term_hasDerivAt (m k : ℕ) (x : ℝ) :
     ring
   rwa [hderiv] at hsin
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cos_term_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cos_term_hasDerivAt (m k : ℕ) (x : ℝ) :
+private lemma entry13_cos_term_hasDerivAt (m k : ℕ) (x : ℝ) :
   HasDerivAt
     (fun y => Real.cos (((k + 1 : ℕ) : ℝ) * y) / (((k + 1 : ℕ) : ℝ) ^ (m + 1)))
     (-(Real.sin (((k + 1 : ℕ) : ℝ) * x) / (((k + 1 : ℕ) : ℝ) ^ m))) x := by
@@ -833,55 +754,47 @@ private theorem entry13_cos_term_hasDerivAt (m k : ℕ) (x : ℝ) :
     ring
   rwa [hderiv] at hcos
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13eps_eq_one_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13eps_eq_one_of_even (m : ℕ) (hm : Even (m + 1)) :
+private lemma entry13eps_eq_one_of_even (m : ℕ) (hm : Even (m + 1)) :
   entry13eps m = 1 := by
   unfold entry13eps
   simp only [hm, ite_true]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13eps_eq_neg_one_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13eps_eq_neg_one_of_odd (m : ℕ) (hm : ¬Even (m + 1)) :
+private lemma entry13eps_eq_neg_one_of_odd (m : ℕ) (hm : ¬Even (m + 1)) :
   entry13eps m = -1 := by
   unfold entry13eps
   simp only [hm, ite_false]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_not_even_of_even_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_not_even_of_even_succ (m : ℕ) (hm : Even (m + 1)) :
+private lemma entry13_not_even_of_even_succ (m : ℕ) (hm : Even (m + 1)) :
   ¬Even m := by
   obtain ⟨t, ht⟩ := hm
   rintro ⟨s, hs⟩
   omega
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_even_of_not_even_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_even_of_not_even_succ (m : ℕ) (hm : ¬Even (m + 1)) :
+private lemma entry13_even_of_not_even_succ (m : ℕ) (hm : ¬Even (m + 1)) :
   Even m := by
   obtain h | h := Nat.even_or_odd m
   · exact h
@@ -890,15 +803,13 @@ private theorem entry13_even_of_not_even_succ (m : ℕ) (hm : ¬Even (m + 1)) :
     obtain ⟨s, hs⟩ := h
     exact ⟨s + 1, by omega⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_clausenTerm_succ_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_clausenTerm_succ_hasDerivAt (m k : ℕ) (r x : ℝ) :
+private lemma entry13_clausenTerm_succ_hasDerivAt (m k : ℕ) (r x : ℝ) :
   HasDerivAt (fun y => r ^ (k + 1) * chapter9ClausenTerm (m + 1) y k)
     (entry13eps m * (r ^ (k + 1) * chapter9ClausenTerm m x k)) x := by
   by_cases hm : Even (m + 1)
@@ -946,27 +857,23 @@ private theorem entry13_clausenTerm_succ_hasDerivAt (m k : ℕ) (r x : ℝ) :
       ring
     rwa [hderiv] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_geom_succ_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_geom_succ_summable {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+private lemma entry13_geom_succ_summable {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
   Summable (fun k : ℕ => r ^ (k + 1)) :=
   (summable_nat_add_iff 1).mpr (summable_geometric_of_lt_one hr0 hr1)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cm_succ_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cm_succ_hasDerivAt (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
+private lemma entry13_cm_succ_hasDerivAt (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
   (hr1 : r < 1) (x : ℝ) :
   HasDerivAt (fun y => entry13cm (m + 1) r y)
     (entry13eps m * entry13cm m r x) x := by
@@ -1012,15 +919,13 @@ private theorem entry13_cm_succ_hasDerivAt (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
     = entry13eps m * entry13cm m r x := rfl
   rwa [hfun, hderiv] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_C_eq_cm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_C_eq_cm (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13_C_eq_cm (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   entry13C m r x = entry13cm m r x := by
   unfold entry13C
@@ -1030,15 +935,13 @@ private theorem entry13_C_eq_cm (m : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1
     exact (entry13_H1_tsum hr0 hr1 x).symm
   · simp only [hm, ite_false]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_C_one_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_C_one_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13_C_one_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   HasDerivAt (fun y => entry13C 1 r y) (-entry13K r x) x := by
   have hfun : (fun y => entry13C 1 r y) = (fun y => entry13c1closed r y) := by
@@ -1048,15 +951,13 @@ private theorem entry13_C_one_hasDerivAt {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   rw [hfun]
   exact entry13c1closed_hasDerivAt hr0 hr1 x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_C_succ_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_C_succ_hasDerivAt (j : ℕ) (hj : 1 ≤ j) {r : ℝ}
+private lemma entry13_C_succ_hasDerivAt (j : ℕ) (hj : 1 ≤ j) {r : ℝ}
   (hr0 : 0 ≤ r) (hr1 : r < 1) (x : ℝ) :
   HasDerivAt (fun y => entry13C (j + 1) r y)
     (entry13eps j * entry13C j r x) x := by
@@ -1072,42 +973,36 @@ private theorem entry13_C_succ_hasDerivAt (j : ℕ) (hj : 1 ≤ j) {r : ℝ}
     (entry13_C_eq_cm j hr0 hr1 x).symm
   rwa [hC] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_odd_of_even_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_odd_of_even_succ (j : ℕ) (h : Even (j + 1)) : Odd j := by
+private lemma entry13_odd_of_even_succ (j : ℕ) (h : Even (j + 1)) : Odd j := by
   obtain ⟨t, ht⟩ := h
   exact ⟨t - 1, by omega⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_consec_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_consec_even (j : ℕ) : Even ((j - 1) * j) := by
+private lemma entry13_consec_even (j : ℕ) : Even ((j - 1) * j) := by
   obtain h | h := Nat.even_or_odd j
   · exact h.mul_left (j - 1)
   · obtain ⟨s, hs⟩ := h
     have h1 : Even (j - 1) := ⟨s, by omega⟩
     exact h1.mul_right j
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_tri_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_tri_succ (j : ℕ) (hj : 1 ≤ j) :
+private lemma entry13_tri_succ (j : ℕ) (hj : 1 ≤ j) :
   j * (j + 1) / 2 = (j - 1) * j / 2 + j := by
   obtain ⟨a, ha⟩ := entry13_consec_even j
   have h1 : j * (j + 1) = (j - 1) * j + 2 * j := by
@@ -1126,29 +1021,25 @@ private theorem entry13_tri_succ (j : ℕ) (hj : 1 ≤ j) :
     exact Nat.mul_div_cancel_left a (by norm_num : (0 : ℕ) < 2)
   rw [hA, hB]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13s_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13s_succ (j : ℕ) (hj : 1 ≤ j) :
+private lemma entry13s_succ (j : ℕ) (hj : 1 ≤ j) :
   entry13s j = entry13s (j - 1) * (-1 : ℝ) ^ j := by
   have hj1 : j - 1 + 1 = j := Nat.sub_add_cancel hj
   unfold entry13s
   rw [hj1, entry13_tri_succ j hj, pow_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13eps_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13eps_eq (j : ℕ) : entry13eps j = -(-1 : ℝ) ^ j := by
+private lemma entry13eps_eq (j : ℕ) : entry13eps j = -(-1 : ℝ) ^ j := by
   unfold entry13eps
   by_cases h : Even (j + 1)
   · simp only [h, ite_true]
@@ -1158,15 +1049,13 @@ private theorem entry13eps_eq (j : ℕ) : entry13eps j = -(-1 : ℝ) ^ j := by
     have hj : Even j := entry13_even_of_not_even_succ j h
     rw [hj.neg_one_pow]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_sign_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_sign_cancel (j : ℕ) (hj : 1 ≤ j) :
+private lemma entry13_sign_cancel (j : ℕ) (hj : 1 ≤ j) :
   entry13s j * entry13eps j = -entry13s (j - 1) := by
   rw [entry13s_succ j hj, entry13eps_eq j]
   have hsq : ((-1 : ℝ) ^ j) * ((-1 : ℝ) ^ j) = 1 := by
@@ -1175,15 +1064,13 @@ private theorem entry13_sign_cancel (j : ℕ) (hj : 1 ≤ j) :
     exact hev.neg_one_pow
   rw [mul_neg, mul_assoc, hsq, mul_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_C_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_C_hasDerivAt (j : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13_C_hasDerivAt (j : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   HasDerivAt (fun y => entry13C (j + 1) r y) (entry13Cp j r x) x := by
   unfold entry13Cp
@@ -1195,15 +1082,13 @@ private theorem entry13_C_hasDerivAt (j : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : 
     have hj1 : 1 ≤ j := Nat.one_le_iff_ne_zero.mpr hj
     exact entry13_C_succ_hasDerivAt j hj1 hr0 hr1 x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_Gterm_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_Gterm_hasDerivAt (n j : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
+private lemma entry13_Gterm_hasDerivAt (n j : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
   (hr1 : r < 1) (x : ℝ) :
   HasDerivAt
     (fun y => entry13s j * (n.factorial : ℝ) / ((n - j).factorial : ℝ)
@@ -1239,15 +1124,13 @@ private theorem entry13_Gterm_hasDerivAt (n j : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
     ring
   rwa [hderiv] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cancel_pair](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cancel_pair (n j : ℕ) (hj : j < n) {r : ℝ} (x : ℝ) :
+private lemma entry13_cancel_pair (n j : ℕ) (hj : j < n) {r : ℝ} (x : ℝ) :
   (entry13s j * (n.factorial : ℝ) / ((n - j).factorial : ℝ)
     * (((n - j : ℕ) : ℝ) * x ^ (n - j - 1) * entry13C (j + 1) r x)
     + entry13s (j + 1) * (n.factorial : ℝ) / ((n - (j + 1)).factorial : ℝ)
@@ -1311,15 +1194,13 @@ private theorem entry13_cancel_pair (n j : ℕ) (hj : j < n) {r : ℝ} (x : ℝ)
     ring
   rw [hbracket, mul_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_G_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_G_hasDerivAt (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13_G_hasDerivAt (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   HasDerivAt (fun y => entry13G n r y) (x ^ n * entry13K r x) x := by
   have hterm : ∀ j ∈ Finset.range (n + 1), HasDerivAt
@@ -1404,15 +1285,13 @@ private theorem entry13_G_hasDerivAt (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : 
     linarith [hpair0]
   rwa [hderiv] at hneg
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_G_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_G_zero (n : ℕ) (r : ℝ) :
+private lemma entry13_G_zero (n : ℕ) (r : ℝ) :
   entry13G n r 0
     = -(entry13s n * (n.factorial : ℝ) * entry13C (n + 1) r 0) := by
   have h0 : (∑ j ∈ Finset.range n,
@@ -1432,15 +1311,13 @@ private theorem entry13_G_zero (n : ℕ) (r : ℝ) :
   rw [hnn]
   simp only [pow_zero, Nat.factorial_zero, Nat.cast_one, div_one, mul_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13K_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13K_continuous {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+private lemma entry13K_continuous {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
   Continuous (fun u => entry13K r u) := by
   unfold entry13K entry13D
   apply Continuous.div
@@ -1449,28 +1326,24 @@ private theorem entry13K_continuous {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
   · intro u
     exact entry13D_ne_zero hr0 hr1 u
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_powK_intervalIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_powK_intervalIntegrable (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
+private lemma entry13_powK_intervalIntegrable (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r)
   (hr1 : r < 1) (x : ℝ) :
   IntervalIntegrable (fun u => u ^ n * entry13K r u) MeasureTheory.volume 0 x :=
   ((continuous_pow n).mul (entry13K_continuous hr0 hr1)).continuousOn.intervalIntegrable
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_H3_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_H3_identity (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
+private lemma entry13_H3_identity (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1)
   (x : ℝ) :
   (∫ u in (0 : ℝ)..x, u ^ n * entry13K r u)
     = entry13s n * (n.factorial : ℝ) * entry13C (n + 1) r 0
@@ -1488,15 +1361,13 @@ private theorem entry13_H3_identity (n : ℕ) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r
   unfold entry13G at hFTC
   linear_combination hFTC
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_eventually_mem_Ioo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_eventually_mem_Ioo :
+private lemma entry13_eventually_mem_Ioo :
   ∀ᶠ r in nhdsWithin (1 : ℝ) (Set.Iio 1), r ∈ Set.Ioo (0 : ℝ) 1 := by
   have h1 : ∀ᶠ r in nhdsWithin (1 : ℝ) (Set.Iio 1), r < 1 :=
     self_mem_nhdsWithin
@@ -1506,15 +1377,13 @@ private theorem entry13_eventually_mem_Ioo :
   filter_upwards [h0, h1] with r hr0 hr1
   exact ⟨hr0, hr1⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_abs_le_of_mem_uIcc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_abs_le_of_mem_uIcc {x u : ℝ} (hu : u ∈ Set.uIcc 0 x) :
+private lemma entry13_abs_le_of_mem_uIcc {x u : ℝ} (hu : u ∈ Set.uIcc 0 x) :
   |u| ≤ |x| := by
   rw [Set.mem_uIcc] at hu
   obtain ⟨h1, h2⟩ | ⟨h1, h2⟩ := hu
@@ -1531,15 +1400,13 @@ private theorem entry13_abs_le_of_mem_uIcc {x u : ℝ} (hu : u ∈ Set.uIcc 0 x)
     · have hxlt : 0 < x := lt_of_not_ge hxnn
       linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_tendsto_D](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_tendsto_D (u : ℝ) :
+private lemma entry13_tendsto_D (u : ℝ) :
   Filter.Tendsto (fun r : ℝ => entry13D r u) (nhdsWithin 1 (Set.Iio 1))
     (𝓝 (2 - 2 * Real.cos u)) := by
   have hcont : Continuous (fun r : ℝ => entry13D r u) := by
@@ -1553,15 +1420,13 @@ private theorem entry13_tendsto_D (u : ℝ) :
     (hcont.tendsto 1).mono_left nhdsWithin_le_nhds
   rwa [h1] at h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_two_sub_cos_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_two_sub_cos_pos {x u : ℝ} (hx : |x| < 2 * Real.pi)
+private lemma entry13_two_sub_cos_pos {x u : ℝ} (hx : |x| < 2 * Real.pi)
   (hu : u ∈ Set.uIcc 0 x) (hu0 : u ≠ 0) :
   0 < 2 - 2 * Real.cos u := by
   have habs : |u| < 2 * Real.pi :=
@@ -1576,15 +1441,13 @@ private theorem entry13_two_sub_cos_pos {x u : ℝ} (hx : |x| < 2 * Real.pi)
   have hlt : Real.cos u < 1 := lt_of_le_of_ne hle hne
   linarith
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_tendsto_K](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_tendsto_K {x u : ℝ} (hx : |x| < 2 * Real.pi)
+private lemma entry13_tendsto_K {x u : ℝ} (hx : |x| < 2 * Real.pi)
   (hu : u ∈ Set.uIcc 0 x) (hu0 : u ≠ 0) :
   Filter.Tendsto (fun r : ℝ => entry13K r u) (nhdsWithin 1 (Set.Iio 1))
     (𝓝 (Real.sin u / (2 - 2 * Real.cos u))) := by
@@ -1609,15 +1472,13 @@ private theorem entry13_tendsto_K {x u : ℝ} (hx : |x| < 2 * Real.pi)
     rw [one_mul]
   rwa [hfun, hval] at hdiv
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_dominated](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_dominated (n : ℕ) {r u : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) 1) :
+private lemma entry13_dominated (n : ℕ) {r u : ℝ} (hr : r ∈ Set.Ioo (0 : ℝ) 1) :
   ‖u ^ n * entry13K r u‖ ≤ ‖chapter9Entry13Integrand n u‖ := by
   have hr0 : 0 < r := hr.1
   have hr1 : r < 1 := hr.2
@@ -1692,15 +1553,13 @@ private theorem entry13_dominated (n : ℕ) {r u : ℝ} (hr : r ∈ Set.Ioo (0 :
     rw [Real.norm_eq_abs, Real.norm_eq_abs, e1, e3]
     exact mul_le_mul_of_nonneg_left e2 (pow_nonneg (abs_nonneg u) n)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_K_limit_value](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_K_limit_value (n : ℕ) {x u : ℝ} (hx : |x| < 2 * Real.pi)
+private lemma entry13_K_limit_value (n : ℕ) {x u : ℝ} (hx : |x| < 2 * Real.pi)
   (hu : u ∈ Set.uIoc 0 x) (hu0 : u ≠ 0) :
   u ^ n * (Real.sin u / (2 - 2 * Real.cos u))
     = chapter9Entry13Integrand n u := by
@@ -1720,15 +1579,13 @@ private theorem entry13_K_limit_value (n : ℕ) {x u : ℝ} (hx : |x| < 2 * Real
   rw [hsin, hcos, ← mul_div_assoc, div_mul_div_comm, div_eq_div_iff h1 h2]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_tendsto_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_tendsto_integral (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
+private lemma entry13_tendsto_integral (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
   (hx : |x| < 2 * Real.pi) :
   Filter.Tendsto (fun r : ℝ => ∫ u in (0 : ℝ)..x, u ^ n * entry13K r u)
     (nhdsWithin 1 (Set.Iio 1))
@@ -1754,15 +1611,13 @@ private theorem entry13_tendsto_integral (n : ℕ) (x : ℝ) (hn : 1 ≤ n)
       tendsto_const_nhds.mul hK
     rwa [entry13_K_limit_value n hx hu hu0] at hlim
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cm_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cm_tendsto (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
+private lemma entry13_cm_tendsto (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
   Filter.Tendsto (fun r : ℝ => entry13cm m r x)
     (nhdsWithin 1 (Set.Iio 1)) (𝓝 (chapter9Clausen m x)) := by
   have hf : ∀ k : ℕ, ContinuousOn
@@ -1821,15 +1676,13 @@ private theorem entry13_cm_tendsto (m : ℕ) (hm : 2 ≤ m) (x : ℝ) :
     exact nhdsWithin_eq_nhdsWithin hmemIoi isOpen_Ioi hinter
   rwa [← hfilter] at htend2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_C_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_C_tendsto (j : ℕ) (hj : 1 ≤ j) (x : ℝ) :
+private lemma entry13_C_tendsto (j : ℕ) (hj : 1 ≤ j) (x : ℝ) :
   Filter.Tendsto (fun r : ℝ => entry13C (j + 1) r x)
     (nhdsWithin 1 (Set.Iio 1)) (𝓝 (chapter9Clausen (j + 1) x)) := by
   have hfun : (fun r : ℝ => entry13C (j + 1) r x)
@@ -1842,15 +1695,13 @@ private theorem entry13_C_tendsto (j : ℕ) (hj : 1 ≤ j) (x : ℝ) :
   have hm : 2 ≤ j + 1 := by omega
   exact entry13_cm_tendsto (j + 1) hm x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_c1closed_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_c1closed_tendsto (x : ℝ) (hx0 : x ≠ 0)
+private lemma entry13_c1closed_tendsto (x : ℝ) (hx0 : x ≠ 0)
   (hx : |x| < 2 * Real.pi) :
   Filter.Tendsto (fun r : ℝ => entry13c1closed r x)
     (nhdsWithin 1 (Set.Iio 1)) (𝓝 (chapter9Clausen 1 x)) := by
@@ -1886,15 +1737,13 @@ private theorem entry13_c1closed_tendsto (x : ℝ) (hx0 : x ≠ 0)
     ring
   rwa [hval] at hmul
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_clausen_zero_of_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_clausen_zero_of_odd (n : ℕ) (hn : 1 ≤ n) (hodd : Odd n) :
+private lemma entry13_clausen_zero_of_odd (n : ℕ) (hn : 1 ≤ n) (hodd : Odd n) :
   chapter9Clausen (n + 1) 0 = 0 := by
   have hne0 : n + 1 ≠ 0 := by omega
   have hne1 : n + 1 ≠ 1 := by omega
@@ -1909,15 +1758,13 @@ private theorem entry13_clausen_zero_of_odd (n : ℕ) (hn : 1 ≤ n) (hodd : Odd
   · exact tsum_congr hT
   · exact tsum_zero
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cos_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cos_odd (n : ℕ) (hodd : Odd n) :
+private lemma entry13_cos_odd (n : ℕ) (hodd : Odd n) :
   Real.cos ((n : ℝ) * Real.pi / 2) = 0 := by
   obtain ⟨m, hm⟩ := hodd
   have hmR : (n : ℝ) = 2 * (m : ℝ) + 1 := by exact_mod_cast hm
@@ -1927,15 +1774,13 @@ private theorem entry13_cos_odd (n : ℕ) (hodd : Odd n) :
   rw [harg, Real.cos_add_pi_div_two, Real.sin_nat_mul_pi]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_clausen_zero_of_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_clausen_zero_of_even (n m : ℕ) (hn : 1 ≤ n)
+private lemma entry13_clausen_zero_of_even (n m : ℕ) (hn : 1 ≤ n)
   (hn2 : n = 2 * m) :
   chapter9Clausen (n + 1) 0
     = ∑' k : ℕ, (1 : ℝ) / ((((k + 1 : ℕ))) : ℝ) ^ (n + 1) := by
@@ -1950,15 +1795,13 @@ private theorem entry13_clausen_zero_of_even (n m : ℕ) (hn : 1 ≤ n)
   unfold chapter9ClausenTerm
   simp only [hneven, ite_false, mul_zero, Real.cos_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13s_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13s_even (n m : ℕ) (hn2 : n = 2 * m) :
+private lemma entry13s_even (n m : ℕ) (hn2 : n = 2 * m) :
   entry13s n = (-1 : ℝ) ^ m := by
   have hexp : n * (n + 1) / 2 = m * (2 * m + 1) := by
     have hmul : n * (n + 1) = 2 * (m * (2 * m + 1)) := by
@@ -1975,15 +1818,13 @@ private theorem entry13s_even (n m : ℕ) (hn2 : n = 2 * m) :
   unfold entry13s
   rwa [hexp]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_cos_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_cos_even (n m : ℕ) (hn2 : n = 2 * m) :
+private lemma entry13_cos_even (n m : ℕ) (hn2 : n = 2 * m) :
   Real.cos ((n : ℝ) * Real.pi / 2) = (-1 : ℝ) ^ m := by
   have hnR : (n : ℝ) = 2 * (m : ℝ) := by exact_mod_cast hn2
   have harg : (n : ℝ) * Real.pi / 2 = (m : ℝ) * Real.pi := by
@@ -1991,15 +1832,13 @@ private theorem entry13_cos_even (n m : ℕ) (hn2 : n = 2 * m) :
     ring
   rw [harg, Real.cos_nat_mul_pi]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_zeta_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_zeta_re (n : ℕ) (hn : 1 ≤ n) :
+private lemma entry13_zeta_re (n : ℕ) (hn : 1 ≤ n) :
   (∑' k : ℕ, (1 : ℝ) / (((k + 1 : ℕ) : ℝ) ^ (n + 1)))
     = (riemannZeta (((n + 1 : ℕ)) : ℂ)).re := by
   have hs : (1 : ℝ) < ((((n + 1 : ℕ)) : ℂ)).re := by
@@ -2027,17 +1866,16 @@ private theorem entry13_zeta_re (n : ℕ) (hn : 1 ≤ n) :
     rw [← Nat.cast_add_one, Complex.cpow_natCast, ← Nat.cast_pow,
       ← Complex.ofReal_natCast, ← Complex.ofReal_one, ← Complex.ofReal_div,
       Complex.ofReal_re, Nat.cast_pow]
-  rwa [tsum_congr hterm] at hre
+  rw [tsum_congr hterm] at hre
+  exact hre.symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_const_term](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_const_term (n : ℕ) (hn : 1 ≤ n) :
+private lemma entry13_const_term (n : ℕ) (hn : 1 ≤ n) :
   entry13s n * chapter9Clausen (n + 1) 0
     = Real.cos ((n : ℝ) * Real.pi / 2)
       * (riemannZeta ((((n + 1 : ℕ))) : ℂ)).re := by
@@ -2053,15 +1891,13 @@ private theorem entry13_const_term (n : ℕ) (hn : 1 ≤ n) :
     have hc0 := entry13_cos_odd n hodd
     rw [hCl0, hc0, mul_zero, zero_mul]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_exp_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_exp_pow (x : ℝ) (m : ℕ) :
+private lemma entry13_exp_pow (x : ℝ) (m : ℕ) :
   Complex.exp ((x : ℂ) * Complex.I) ^ m
     = Complex.exp (((((m : ℝ) * x : ℝ)) : ℂ) * Complex.I) := by
   have harg : (m : ℂ) * ((x : ℂ) * Complex.I)
@@ -2070,28 +1906,24 @@ private theorem entry13_exp_pow (x : ℝ) (m : ℕ) :
     ring
   rw [← Complex.exp_nat_mul, harg]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_exp_pow_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_exp_pow_re (x : ℝ) (m : ℕ) :
+private lemma entry13_exp_pow_re (x : ℝ) (m : ℕ) :
   (Complex.exp ((x : ℂ) * Complex.I) ^ m).re
     = Real.cos ((m : ℝ) * x) := by
   rw [entry13_exp_pow, Complex.exp_ofReal_mul_I_re]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_geom_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_geom_bound (x : ℝ) (hx0 : x ≠ 0)
+private lemma entry13_geom_bound (x : ℝ) (hx0 : x ≠ 0)
   (hx : |x| < 2 * Real.pi) :
   ∃ b : ℝ, ∀ n : ℕ, ‖∑ i ∈ Finset.range n,
     Real.cos (((((i + 1 : ℕ))) : ℝ) * x)‖ ≤ b := by
@@ -2155,15 +1987,13 @@ private theorem entry13_geom_bound (x : ℝ) (hx0 : x ≠ 0)
   rw [Real.norm_eq_abs, hRe]
   exact le_trans (Complex.abs_re_le_norm _) hboundC
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_dirichlet_limit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_dirichlet_limit (x : ℝ) (hx0 : x ≠ 0)
+private lemma entry13_dirichlet_limit (x : ℝ) (hx0 : x ≠ 0)
   (hx : |x| < 2 * Real.pi) :
   ∃ l : ℝ, Filter.Tendsto
     (fun N : ℕ => ∑ k ∈ Finset.range N,
@@ -2201,15 +2031,13 @@ private theorem entry13_dirichlet_limit (x : ℝ) (hx0 : x ≠ 0)
   simp only [hsmul] at h2
   exact h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [entry13_conjunct2](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-private theorem entry13_conjunct2 (x : ℝ) (hx0 : x ≠ 0)
+private lemma entry13_conjunct2 (x : ℝ) (hx0 : x ≠ 0)
   (hx : |x| < 2 * Real.pi) :
   Filter.Tendsto
     (fun N : ℕ => ∑ k ∈ Finset.range N,
@@ -2263,15 +2091,13 @@ private theorem entry13_conjunct2 (x : ℝ) (hx0 : x ≠ 0)
   have hl_eq : l = chapter9Clausen 1 x := tendsto_nhds_unique hc1l hc1Cl
   rwa [hl_eq] at hl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch9.Entry13Bernoulligen
 
 /--
 [Part1Ch9Entry13Bernoulligen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch9Entry13Bernoulligen.lean)
 -/
 @[path]
-theorem ramanujan_part1_ch9_entry13_bernoulligen
+private lemma ramanujan_part1_ch9_entry13_bernoulligen
 -- given
   (n : ℕ)
   (x : ℝ)
@@ -2296,7 +2122,7 @@ theorem ramanujan_part1_ch9_entry13_bernoulligen
   · exact entry13_intervalIntegrable n x hn hx
   · exact entry13_conjunct2 x hx0 hx
   · intro m hm2 _hmn
-    exact chapter9ClausenTerm_summable_of_two_le m x hm2
+    exact chapter9ClausenTerm_summable_of_two_le m hm2 x
   · have hL := entry13_tendsto_integral n x hn hx
     have hC0 : Filter.Tendsto (fun r : ℝ => entry13C (n + 1) r 0)
       (nhdsWithin 1 (Set.Iio 1)) (𝓝 (chapter9Clausen (n + 1) 0)) :=

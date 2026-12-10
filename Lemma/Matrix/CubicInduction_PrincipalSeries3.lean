@@ -1,9 +1,12 @@
 import Theorem.Matrix.CubicInduction_Structure
+-- updated on 2026-12-10
 import Mathlib.NumberTheory.NumberField.Completion.FinitePlace
 
 set_option autoImplicit false
 
 open Matrix IsDedekindDomain NumberField Matrix.AdelicLevel LanglandsTunnell.TateLocal
+
+local notation "uniformizerUnit" => uniformizerUnitMatrix
 
 noncomputable section
 
@@ -53,7 +56,7 @@ private theorem toAdd_unzero_exp (n : ℤ) (h : (WithZero.exp n : WithZero (Mult
 private theorem norm_uniformizerUnit :
     ‖(uniformizerUnit ℚ v : v.adicCompletion ℚ)‖ = (((Ideal.absNorm v.asIdeal : ℕ) : ℝ))⁻¹ := by
   rw [NumberField.FinitePlace.norm_def, valued_uniformizerUnit,
-    WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, toAdd_unzero_exp]
+    WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, WithZero.log_exp]
   simp
 
 theorem halfModulus3_uniformizerUnit :

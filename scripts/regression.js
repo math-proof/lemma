@@ -1,7 +1,7 @@
 /**
  * regression.js — JSON / hole-regex regression over `scripts/json/regression/*.json`.
  *
- * Fixtures can use parallel `regex`, `suggestion`, and `dag` arrays, stored in
+ * Fixtures can use parallel `regex` and `suggestion` arrays, stored in
  * canonical order: shortest regex first, so the base is not necessarily index 0.
  * Legacy fixtures store the base and plural values in separate fields.
  *
@@ -18,9 +18,7 @@
  *   4. `suggestion` — match the stored path against `regex`.
  *   5. `pluralSuggestion` — match each stored path against its paired `plural`
  *      regex in fixture order.
- *   6. `dag` — check each indexed graph and compare the base DAG from JSON
- *      with the base DAG from the regex string.
- *   7. `fingerprint` — require the display infix rendering of `toJSON` to equal
+ *   6. `fingerprint` — require the display infix rendering of `toJSON` to equal
  *      the stored field. Free leaves are named by first appearance, so `√a + a²`
  *      is `√f₁ + f₁²` while `√a + b²` is `√f₁ + f₂²`. Bound variables of sums,
  *      products, and quantifiers are De Bruijn `b₀`, `b₁`, … (`b₀` is nearest);
@@ -36,7 +34,7 @@ import path from "path";
 import { fileURLToPath } from "url";
 import { compile } from "../server/parser/lean.js";
 import { strStmt } from "../server/parser/lean/utility.js";
-import { dag2suggession, json2dag, json2regex, json2plural, json2pathPatterns, regex2dag, suggestionMatches } from "../server/parser/lean/json2regex.js";
+import { json2regex, json2plural, json2pathPatterns, suggestionMatches } from "../server/parser/lean/json2regex.js";
 import { infixFingerprint } from "../server/lean/infixFingerprint.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -173,29 +171,6 @@ for (const name of files) {
         problems.push(`suggestion[${i}] mismatch\n  path:  ${show(suggestion)}\n  regex: ${show(regex)}`);
       }
     });
-  }
-
-  if (indexed) {
-    if (!Array.isArray(doc.dag) || doc.dag.length !== regexes.length) {
-      problems.push(`dag must contain one graph for each of the ${regexes.length} regexes`);
-    } else {
-      regexes.forEach((regex, i) => {
-        if (typeof regex !== "string") return;
-        try {
-          const isBase = regex === rendered;
-          const graph = isBase ? json2dag(doc.json) : regex2dag(regex);
-          if (canon(doc.dag[i]) !== canon(graph)) problems.push(`dag[${i}] mismatch`);
-          if (isBase && canon(graph) !== canon(regex2dag(regex))) {
-            problems.push(`dag[${i}] differs between the JSON node and the regex string`);
-          }
-          if (!suggestionMatches(regex, dag2suggession(graph))) {
-            problems.push(`dag[${i}] did not generate a matching suggestion`);
-          }
-        } catch (e) {
-          problems.push(`dag[${i}] error: ${e.message}`);
-        }
-      });
-    }
   }
 
   let node = null;

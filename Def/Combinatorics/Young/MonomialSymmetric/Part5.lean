@@ -95,7 +95,7 @@ variable {σ : Type*}
     𝒮_n = {homogeneous symmetric polynomials of degree n}
 
     Label: thm.sf.m-basis.c -/
-def symmHomogeneous (N : ℕ) (R : Type*) [CommSemiring R] (n : ℕ) :
+@[expose] def symmHomogeneous (N : ℕ) (R : Type*) [CommSemiring R] (n : ℕ) :
     Submodule R (MvPolynomial (Fin N) R) where
   carrier := {f | f.IsSymmetric ∧ f.IsHomogeneous n}
   add_mem' := by

@@ -3,6 +3,7 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 -/
 module
 
+public import Mathlib.Analysis.PSeries
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 public import Mathlib.NumberTheory.Bernoulli

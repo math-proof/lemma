@@ -22,7 +22,7 @@ theorem ext
 -- imply
   T = T' :=
 -- proof
-  Set.StrictTotalOrder.ext h
+  Set.StrictTotalOrder h
 
 end MathlibExt.Combinatorics.Matching.GaleShapley.StrictTotalOrder
 

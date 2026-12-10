@@ -6,17 +6,16 @@ open MathlibExt.NumberTheory.Ramanujan.Part1Ch3
 open Entry16Corollary1JensenSeries
 
 
-public section
+@[expose] public section
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
-[summable_jensen_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 `‖term k‖ ≤ C * q ^ k` with `q = |n| * exp (1 - n) < 1` on the range
 `-ρ < n < 1` (using `ρ * exp (ρ + 1) = 1` at the left endpoint) and
 `C = exp (‖x‖ / |n|)`; the case `n = 0` is the exponential series. -/
 @[path]
-private theorem summable_jensen_series (ρ : ℝ) (hρ_pos : 0 < ρ)
+private lemma main (ρ : ℝ) (hρ_pos : 0 < ρ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1) (x : ℂ) :
   Summable (fun k : ℕ => (x + (k : ℂ) * (n : ℂ)) ^ k /
     ((Nat.factorial k : ℂ) * Complex.exp ((k : ℂ) * (n : ℂ)))) := by
@@ -168,15 +167,13 @@ private theorem summable_jensen_series (ρ : ℝ) (hρ_pos : 0 < ρ)
         (by rwa [Real.norm_eq_abs, abs_of_nonneg hqnn])
       exact Summable.of_norm_bounded (hgeom.mul_left C) hbound
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensen_series_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensen_series_zero (x : ℂ) :
+private lemma jensen_series_zero (x : ℂ) :
   HasSum (fun k : ℕ => (x + (k : ℂ) * (((0 : ℝ)) : ℂ)) ^ k /
     ((Nat.factorial k : ℂ) * Complex.exp ((k : ℂ) * (((0 : ℝ)) : ℂ))))
     (Complex.exp x / (1 - (((0 : ℝ)) : ℂ))) := by
@@ -190,15 +187,13 @@ private theorem jensen_series_zero (x : ℂ) :
     rw [hfun, hval]
     exact NormedSpace.expSeries_div_hasSum_exp x
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [choose_descFactorial_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem choose_descFactorial_sum (N j : ℕ) :
+private lemma choose_descFactorial_sum (N j : ℕ) :
   ∑ k ∈ Finset.range (N + 1),
     ((N.choose k : ℕ) : ℂ) * (-1 : ℂ) ^ k *
       ((Nat.descFactorial k j : ℕ) : ℂ)
@@ -304,15 +299,13 @@ private theorem choose_descFactorial_sum (N j : ℕ) :
         rw [h2]
         simp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [finite_diff_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem finite_diff_pow (N : ℕ) (y n : ℂ) :
+private lemma finite_diff_pow (N : ℕ) (y n : ℂ) :
   ∑ k ∈ Finset.range (N + 1),
     ((N.choose k : ℕ) : ℂ) * (-1 : ℂ) ^ k * (y - (k : ℂ) * n) ^ N
     = (Nat.factorial N : ℂ) * n ^ N := by
@@ -434,15 +427,13 @@ private theorem finite_diff_pow (N : ℕ) (y n : ℂ) :
         omega
     exact hsingle
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [descFactorial_succ_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem descFactorial_succ_mul (N j : ℕ) :
+private lemma descFactorial_succ_mul (N j : ℕ) :
   Nat.descFactorial (N + 1) (j + 1) = (N + 1) * Nat.descFactorial N j := by
   induction j generalizing N with
   | zero =>
@@ -459,15 +450,13 @@ private theorem descFactorial_succ_mul (N j : ℕ) :
     rw [hsub, h2]
     ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [finite_jensen_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem finite_jensen_sum (N : ℕ) (x y n : ℂ) :
+private lemma finite_jensen_sum (N : ℕ) (x y n : ℂ) :
   ∑ k ∈ Finset.range (N + 1),
     ((N.choose k : ℕ) : ℂ) * (x + (k : ℂ) * n) ^ k * (y - (k : ℂ) * n) ^ (N - k)
     = ∑ j ∈ Finset.range (N + 1),
@@ -722,15 +711,13 @@ private theorem finite_jensen_sum (N : ℕ) (x y n : ℂ) :
       linear_combination hconcl
     simpa using hfinal
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [rho_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem rho_lt_one (ρ : ℝ) (hρ_pos : 0 < ρ)
+private lemma rho_lt_one (ρ : ℝ) (hρ_pos : 0 < ρ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) : ρ < 1 := by
     by_contra h
     have h1ρ : (1 : ℝ) ≤ ρ := not_lt.mp h
@@ -743,30 +730,26 @@ private theorem rho_lt_one (ρ : ℝ) (hρ_pos : 0 < ρ)
         _ ≤ ρ * Real.exp (ρ + 1) := mul_le_mul h1ρ h3 (by norm_num) hρ_pos.le
     linarith [hρ_eq]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [abs_n_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem abs_n_lt_one (ρ : ℝ) (hρ_pos : 0 < ρ)
+private lemma abs_n_lt_one (ρ : ℝ) (hρ_pos : 0 < ρ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1) :
   |n| < 1 := by
   have hρ1 := rho_lt_one ρ hρ_pos hρ_eq
   rw [abs_lt]
   constructor <;> linarith
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [q_lt_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem q_lt_one (ρ : ℝ)
+private lemma q_lt_one (ρ : ℝ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1) :
   |n| * Real.exp (1 - n) < 1 := by
   obtain hn0 | hn0 | hn0 := lt_trichotomy n 0
@@ -797,15 +780,13 @@ private theorem q_lt_one (ρ : ℝ)
     have hfin := mul_lt_mul_of_pos_left hexp hn0
     rwa [mul_inv_cancel₀ (ne_of_gt hn0)] at hfin
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [descFactorial_le_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem descFactorial_le_pow (N j : ℕ) :
+private lemma descFactorial_le_pow (N j : ℕ) :
   Nat.descFactorial N j ≤ N ^ j := by
   induction j generalizing N with
   | zero => simp
@@ -813,15 +794,13 @@ private theorem descFactorial_le_pow (N j : ℕ) :
     rw [Nat.descFactorial_succ, pow_succ']
     exact Nat.mul_le_mul (Nat.sub_le N j) (ih N)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [descFactorial_div_pow_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem descFactorial_div_pow_le_one (N j : ℕ) (hN : 1 ≤ N) :
+private lemma descFactorial_div_pow_le_one (N j : ℕ) (hN : 1 ≤ N) :
   ((Nat.descFactorial N j : ℕ) : ℝ) / (N : ℝ) ^ j ≤ 1 := by
   have hpos : (0 : ℝ) < (N : ℝ) ^ j := by
     apply pow_pos
@@ -829,15 +808,13 @@ private theorem descFactorial_div_pow_le_one (N j : ℕ) (hN : 1 ≤ N) :
   rw [div_le_one hpos]
   exact_mod_cast descFactorial_le_pow N j
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [binom_prob_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem binom_prob_le_one (N k : ℕ) (hN : 1 ≤ N) (hk : k ≤ N) :
+private lemma binom_prob_le_one (N k : ℕ) (hN : 1 ≤ N) (hk : k ≤ N) :
   ((N.choose k : ℕ) : ℝ) * ((k : ℝ) / (N : ℝ)) ^ k *
     ((((N - k : ℕ)) : ℝ) / (N : ℝ)) ^ (N - k) ≤ 1 := by
     have hNpos : (0 : ℝ) < (N : ℝ) := by
@@ -868,15 +845,13 @@ private theorem binom_prob_le_one (N k : ℕ) (hN : 1 ≤ N) (hk : k ≤ N) :
       = p ^ k * q ^ (N - k) * ((N.choose k : ℕ) : ℝ) := by ring
     rwa [hring]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [one_add_div_pow_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem one_add_div_pow_le_exp (u : ℝ) (hu : 0 ≤ u) (M : ℕ) (hM : 1 ≤ M) :
+private lemma one_add_div_pow_le_exp (u : ℝ) (hu : 0 ≤ u) (M : ℕ) (hM : 1 ≤ M) :
   (1 + u / (M : ℝ)) ^ M ≤ Real.exp u := by
   have hMpos : (0 : ℝ) < (M : ℝ) := by
     exact_mod_cast Nat.pos_of_ne_zero (by omega)
@@ -889,15 +864,13 @@ private theorem one_add_div_pow_le_exp (u : ℝ) (hu : 0 ≤ u) (M : ℕ) (hM : 
   have h3 : (M : ℝ) * (u / (M : ℝ)) = u := by field_simp
   rwa [h3] at h2
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_descFactorial_div_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_descFactorial_div_pow (j : ℕ) :
+private lemma tendsto_descFactorial_div_pow (j : ℕ) :
   Filter.Tendsto (fun N : ℕ => ((Nat.descFactorial N j : ℕ) : ℝ) / (N : ℝ) ^ j)
     Filter.atTop (nhds 1) := by
   induction j with
@@ -941,15 +914,13 @@ private theorem tendsto_descFactorial_div_pow (j : ℕ) :
     rw [mul_one] at hmul
     exact hmul.congr' (Filter.Eventually.of_forall fun N => (hpt N).symm)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_one_sub_div_pow_exp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_one_sub_div_pow_exp (w : ℂ) :
+private lemma tendsto_one_sub_div_pow_exp (w : ℂ) :
   Filter.Tendsto (fun N : ℕ => (1 - w / (N : ℂ)) ^ N) Filter.atTop
     (nhds (Complex.exp (-w))) := by
     refine Complex.tendsto_pow_exp_of_isLittleO_sub_add_div (-w) ?_
@@ -959,15 +930,13 @@ private theorem tendsto_one_sub_div_pow_exp (w : ℂ) :
     rw [h0]
     exact Asymptotics.isLittleO_zero _ _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_one_sub_div_pow_shift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_one_sub_div_pow_shift (w : ℂ) (k : ℕ) :
+private lemma tendsto_one_sub_div_pow_shift (w : ℂ) (k : ℕ) :
   Filter.Tendsto (fun N : ℕ => (1 - w / (N : ℂ)) ^ (N - k)) Filter.atTop
     (nhds (Complex.exp (-w))) := by
     have hbase := tendsto_one_sub_div_pow_exp w
@@ -1008,69 +977,59 @@ private theorem tendsto_one_sub_div_pow_shift (w : ℂ) (k : ℕ) :
       rw [hsplit]
       exact mul_div_cancel_right₀ _ hak
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenF_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenF_of_le (x : ℂ) (n : ℝ) (N k : ℕ) (hk : k ≤ N) :
+private lemma jensenF_of_le (x : ℂ) (n : ℝ) (N k : ℕ) (hk : k ≤ N) :
   jensenF x n N k = ((N.choose k : ℕ) : ℂ) * (x + (k : ℂ) * (n : ℂ)) ^ k *
     ((N : ℂ) - x - (k : ℂ) * (n : ℂ)) ^ (N - k) / (N : ℂ) ^ N := by
   unfold jensenF
   simp only [hk, ite_true]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenF_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenF_of_gt (x : ℂ) (n : ℝ) (N k : ℕ) (hk : ¬ k ≤ N) :
+private lemma jensenF_of_gt (x : ℂ) (n : ℝ) (N k : ℕ) (hk : ¬ k ≤ N) :
   jensenF x n N k = 0 := by
   unfold jensenF
   simp only [hk, ite_false]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenG_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenG_of_le (n : ℝ) (N j : ℕ) (hj : j ≤ N) :
+private lemma jensenG_of_le (n : ℝ) (N j : ℕ) (hj : j ≤ N) :
   jensenG n N j = ((Nat.descFactorial N j : ℕ) : ℂ) * (n : ℂ) ^ j *
     ((N : ℂ) ^ (N - j)) / (N : ℂ) ^ N := by
   unfold jensenG
   simp only [hj, ite_true]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenG_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenG_of_gt (n : ℝ) (N j : ℕ) (hj : ¬ j ≤ N) :
+private lemma jensenG_of_gt (n : ℝ) (N j : ℕ) (hj : ¬ j ≤ N) :
   jensenG n N j = 0 := by
   unfold jensenG
   simp only [hj, ite_false]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tsum_jensenF_eq_tsum_jensenG](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tsum_jensenF_eq_tsum_jensenG (x : ℂ) (n : ℝ) (N : ℕ) :
+private lemma tsum_jensenF_eq_tsum_jensenG (x : ℂ) (n : ℝ) (N : ℕ) :
   ∑' k, jensenF x n N k = ∑' j, jensenG n N j := by
     have hF : ∑' k, jensenF x n N k
       = (∑ k ∈ Finset.range (N + 1), ((N.choose k : ℕ) : ℂ) *
@@ -1112,15 +1071,13 @@ private theorem tsum_jensenF_eq_tsum_jensenG (x : ℂ) (n : ℝ) (N : ℕ) :
     rw [hxy] at hfin
     rw [hfin]
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_jensenG](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_jensenG (n : ℝ) (j : ℕ) :
+private lemma tendsto_jensenG (n : ℝ) (j : ℕ) :
   Filter.Tendsto (fun N => jensenG n N j) Filter.atTop (nhds ((n : ℂ) ^ j)) := by
   have hreal := tendsto_descFactorial_div_pow j
   have hofReal : Filter.Tendsto
@@ -1152,15 +1109,13 @@ private theorem tendsto_jensenG (n : ℝ) (j : ℕ) :
   intro N hN
   exact hid N (le_trans (Nat.le_max_left _ _) hN) (le_trans (Nat.le_max_right _ _) hN)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [norm_jensenG_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem norm_jensenG_le (n : ℝ) (N j : ℕ) (hN : 1 ≤ N) :
+private lemma norm_jensenG_le (n : ℝ) (N j : ℕ) (hN : 1 ≤ N) :
   ‖jensenG n N j‖ ≤ |n| ^ j := by
   by_cases hj : j ≤ N
   · rw [jensenG_of_le n N j hj]
@@ -1180,15 +1135,13 @@ private theorem norm_jensenG_le (n : ℝ) (N j : ℕ) (hN : 1 ≤ N) :
   · rw [jensenG_of_gt n N j hj, norm_zero]
     exact pow_nonneg (abs_nonneg _) _
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_tsum_jensenG](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_tsum_jensenG (ρ : ℝ) (hρ_pos : 0 < ρ)
+private lemma tendsto_tsum_jensenG (ρ : ℝ) (hρ_pos : 0 < ρ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1) :
   Filter.Tendsto (fun N => ∑' j, jensenG n N j) Filter.atTop
     (nhds (1 / (1 - (n : ℂ)))) := by
@@ -1211,15 +1164,13 @@ private theorem tendsto_tsum_jensenG (ρ : ℝ) (hρ_pos : 0 < ρ)
       exact tsum_geometric_of_norm_lt_one hnorm
     rwa [hgeom] at hlim
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_jensenF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_jensenF (x : ℂ) (n : ℝ) (k : ℕ) :
+private lemma tendsto_jensenF (x : ℂ) (n : ℝ) (k : ℕ) :
   Filter.Tendsto (fun N => jensenF x n N k) Filter.atTop (nhds (jensenL x n k)) := by
   have hreal := tendsto_descFactorial_div_pow k
   have hofReal : Filter.Tendsto
@@ -1277,15 +1228,13 @@ private theorem tendsto_jensenF (x : ℂ) (n : ℝ) (k : ℕ) :
   intro N hN
   exact hid N (le_trans (Nat.le_max_left _ _) hN) (le_trans (Nat.le_max_right _ _) hN)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenF_R1_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenF_R1_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) :
+private lemma jensenF_R1_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) :
   (‖x + (k : ℂ) * (n : ℂ)‖ / (k : ℝ)) ^ k ≤ (|n| + ‖x‖ / (k : ℝ)) ^ k := by
   have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk0
   have hkne : (k : ℝ) ≠ 0 := ne_of_gt hkpos
@@ -1299,15 +1248,13 @@ private theorem jensenF_R1_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) :
     linarith [hle]
   exact pow_le_pow_left₀ hnn hle2 k
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenF_R2_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenF_R2_le (x : ℂ) (n : ℝ) (N k : ℕ) (hkN : k < N) (hn1 : n < 1) :
+private lemma jensenF_R2_le (x : ℂ) (n : ℝ) (N k : ℕ) (hkN : k < N) (hn1 : n < 1) :
   (‖(N : ℂ) - x - (k : ℂ) * (n : ℂ)‖ / (((N - k : ℕ)) : ℝ)) ^ (N - k)
     ≤ Real.exp ((k : ℝ) * (1 - n) + ‖x‖) := by
     have hkNle : k ≤ N := le_of_lt hkN
@@ -1359,15 +1306,13 @@ private theorem jensenF_R2_le (x : ℂ) (n : ℝ) (N k : ℕ) (hkN : k < N) (hn1
     rw [habs1] at hpow hexp
     exact le_trans hpow hexp
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [jensenF_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem jensenF_pow_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) (hn0 : n ≠ 0) :
+private lemma jensenF_pow_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) (hn0 : n ≠ 0) :
   (|n| + ‖x‖ / (k : ℝ)) ^ k ≤ |n| ^ k * Real.exp (‖x‖ / |n|) := by
   have hkpos : (0 : ℝ) < (k : ℝ) := by exact_mod_cast hk0
   have habs : (0 : ℝ) < |n| := abs_pos.mpr hn0
@@ -1382,15 +1327,13 @@ private theorem jensenF_pow_le (x : ℂ) (n : ℝ) (k : ℕ) (hk0 : 0 < k) (hn0 
     one_add_div_pow_le_exp (‖x‖ / |n|) (div_nonneg (norm_nonneg _) habs.le) k hk0
   exact mul_le_mul_of_nonneg_left hle hnn
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [norm_jensenF_mid](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem norm_jensenF_mid (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
+private lemma norm_jensenF_mid (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
   (hk0 : 0 < k) (hkN : k < N) (hn1 : n < 1) (hn0 : n ≠ 0) :
   ‖jensenF x n N k‖
     ≤ Real.exp ‖x‖ * Real.exp (‖x‖ / |n|) * (|n| * Real.exp (1 - n)) ^ k := by
@@ -1454,15 +1397,13 @@ private theorem norm_jensenF_mid (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
         rw [mul_pow, ← Real.exp_nat_mul]
         ring
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [norm_jensenF_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem norm_jensenF_top (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N)
+private lemma norm_jensenF_top (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N)
   (hn1 : n < 1) (hn0 : n ≠ 0) :
   ‖jensenF x n N N‖
     ≤ Real.exp ‖x‖ * Real.exp (‖x‖ / |n|) * (|n| * Real.exp (1 - n)) ^ N := by
@@ -1496,15 +1437,13 @@ private theorem norm_jensenF_top (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N)
     rw [heq]
     exact le_mul_of_one_le_right hnn h1
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [norm_jensenF_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem norm_jensenF_zero (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N) :
+private lemma norm_jensenF_zero (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N) :
   ‖jensenF x n N 0‖
     ≤ Real.exp ‖x‖ * Real.exp (‖x‖ / |n|) * (|n| * Real.exp (1 - n)) ^ 0 := by
     have hNpos : (0 : ℝ) < (N : ℝ) := by
@@ -1532,15 +1471,13 @@ private theorem norm_jensenF_zero (x : ℂ) (n : ℝ) (N : ℕ) (hN : 1 ≤ N) :
         (Real.one_le_exp (div_nonneg (norm_nonneg _) (abs_nonneg _)))
     exact le_trans hpow (le_trans hexp hC)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [norm_jensenF_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem norm_jensenF_le (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
+private lemma norm_jensenF_le (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
   (hn1 : n < 1) (hn0 : n ≠ 0) :
   ‖jensenF x n N k‖
     ≤ Real.exp ‖x‖ * Real.exp (‖x‖ / |n|) * (|n| * Real.exp (1 - n)) ^ k := by
@@ -1555,15 +1492,13 @@ private theorem norm_jensenF_le (x : ℂ) (n : ℝ) (N k : ℕ) (hN : 1 ≤ N)
       exact mul_nonneg (mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
         (pow_nonneg (mul_nonneg (abs_nonneg _) (Real.exp_pos _).le) _)
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tendsto_tsum_jensenF](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tendsto_tsum_jensenF (ρ : ℝ)
+private lemma tendsto_tsum_jensenF (ρ : ℝ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1)
   (x : ℂ) (hn0 : n ≠ 0) :
   Filter.Tendsto (fun N => ∑' k, jensenF x n N k) Filter.atTop
@@ -1589,20 +1524,18 @@ private theorem tendsto_tsum_jensenF (ρ : ℝ)
       (bound := fun k => Real.exp ‖x‖ * Real.exp (‖x‖ / |n|) *
         (|n| * Real.exp (1 - n)) ^ k) hM (fun k => tendsto_jensenF x n k) hdom
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [tsum_jensenL_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-private theorem tsum_jensenL_eq (ρ : ℝ) (hρ_pos : 0 < ρ)
+private lemma tsum_jensenL_eq (ρ : ℝ) (hρ_pos : 0 < ρ)
   (hρ_eq : ρ * Real.exp (ρ + 1) = 1) (n : ℝ) (hn : -ρ < n ∧ n < 1) (x : ℂ) :
   ∑' k, jensenL x n k = Complex.exp (-x) * ∑' (k : ℕ),
     ((x + (k : ℂ) * (n : ℂ)) ^ k /
       ((Nat.factorial k : ℂ) * Complex.exp ((k : ℂ) * (n : ℂ)))) := by
-    have hS := summable_jensen_series ρ hρ_pos hρ_eq n hn x
+    have hS := main ρ hρ_pos hρ_eq n hn x
     have hpt : ∀ k : ℕ, jensenL x n k = Complex.exp (-x) *
       ((x + (k : ℂ) * (n : ℂ)) ^ k /
         ((Nat.factorial k : ℂ) * Complex.exp ((k : ℂ) * (n : ℂ)))) := by
@@ -1631,15 +1564,13 @@ private theorem tsum_jensenL_eq (ρ : ℝ) (hρ_pos : 0 < ρ)
     have huniq := hHasL.unique hLsum.hasSum
     exact huniq.symm
 
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
-namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 /--
 [ramanujan_part1_ch3_entry16_corollary1_jensen_series](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry16Corollary1JensenSeries.lean)
 -/
 @[path]
-theorem ramanujan_part1_ch3_entry16_corollary1_jensen_series
+private lemma ramanujan_part1_ch3_entry16_corollary1_jensen_series
   {ρ n : ℝ}
   {x : ℂ}
 -- given
@@ -1654,7 +1585,7 @@ theorem ramanujan_part1_ch3_entry16_corollary1_jensen_series
   by_cases hn0 : n = 0
   · subst hn0
     exact jensen_series_zero x
-  · have hS := summable_jensen_series ρ hρ_pos hρ_eq n hn x
+  · have hS := main ρ hρ_pos hρ_eq n hn x
     rw [hS.hasSum_iff]
     have hF := tendsto_tsum_jensenF ρ hρ_eq n hn x hn0
     have hG := tendsto_tsum_jensenG ρ hρ_pos hρ_eq n hn
@@ -1679,7 +1610,6 @@ theorem ramanujan_part1_ch3_entry16_corollary1_jensen_series
             rw [← mul_assoc, hexp1, one_mul]
       _ = Complex.exp x * (1 / (1 - (n : ℂ))) := by rw [hfin]
       _ = Complex.exp x / (1 - (n : ℂ)) := by rw [mul_one_div]
-end MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry16Corollary1JensenSeries
 
 
 

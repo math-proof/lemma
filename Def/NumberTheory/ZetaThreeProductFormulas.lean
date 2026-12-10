@@ -13,7 +13,7 @@ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.Topology.Algebra.InfiniteSum.NatInt
 public import Def.Analysis.Ramanujan.Part1Ch9Entry13Bernoulligen
-public import Theorem.Real.Part1Ch9Entry13Bernoulligen
+public import Lemma.Real.Part1Ch9Entry13Bernoulligen
 
 
 public section

@@ -128,6 +128,9 @@ variable [Fintype n] [DecidableEq n]
 @[reducible] public def glBorel :
     MeasurableSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) := borel _
 
+public instance instMeasurableSpaceGL :
+    MeasurableSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) := glBorel n R K
+
 public theorem borelSpace_glBorel :
     @BorelSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) _ (glBorel n R K) :=
   @BorelSpace.mk _ _ (glBorel n R K) rfl
@@ -150,5 +153,11 @@ public theorem isHaarMeasure_adelicGLHaar :
 end GeneralLinear
 
 end Measure.AdelicHaar
+
+namespace NumberField.AdelicHaar
+
+export Measure.AdelicHaar (adelicGLHaar glBorel borelSpace_glBorel)
+
+end NumberField.AdelicHaar
 
 end

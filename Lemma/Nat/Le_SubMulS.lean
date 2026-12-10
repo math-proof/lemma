@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.Le_SubMulS.of.Lt
+public import Lemma.Nat.Le_SubMulS.of.Lt
 open Nat
 
 

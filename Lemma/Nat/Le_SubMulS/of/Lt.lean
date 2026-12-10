@@ -1,6 +1,7 @@
-import Lemma.Nat.AddMul.le.Mul.of.Lt
-import Lemma.Nat.Le_Sub.of.LeAdd
-import Lemma.Nat.Add
+module
+public import Lemma.Nat.AddMul.le.Mul.of.Lt
+public import Lemma.Nat.Le_Sub.of.LeAdd
+public import Lemma.Nat.Add
 open Nat
 
 
@@ -32,4 +33,4 @@ private lemma main
 
 
 -- created on 2025-05-31
--- updated on 2026-12-04
+-- updated on 2026-12-10

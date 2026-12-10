@@ -167,6 +167,8 @@ export const RULES = {
     'calc-in-brackets': Q.calcIn,
     'paren-by-multiline': Q.parenBy,
     'paren-by-semicolon': Q.parenBy,
+    // not an AGENTS.md rule (user request via Tensor): no multiline `by` as a direct `⟨…⟩` argument
+    'angle-by-multiline': null,
     'from-by': Q.fromBy,
     'by-exact': Q.byExact,
     // not an AGENTS.md rule (user request): a single-`exact` proof → term mode; the warning text carries the layout

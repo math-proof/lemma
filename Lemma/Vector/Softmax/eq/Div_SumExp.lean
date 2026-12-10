@@ -1,4 +1,5 @@
 import Instance.Data.Vector.Functions
+import Def.Function.Function
 open Exp
 
 
@@ -13,6 +14,16 @@ private lemma main
   unfold List.Vector.softmax
   simp [Exp.exp]
 
+@[path]
+private lemma Fun
+  [Exp α]
+-- given
+  (x : Fin n → α) :
+-- imply
+  x.softmax = exp x / (exp x).sum := by
+-- proof
+  rfl
+
 
 -- created on 2025-10-03
--- updated on 2026-11-30
+-- updated on 2026-12-10

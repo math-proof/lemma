@@ -91,7 +91,7 @@ variable {σ : Type*}
 
 /-- The function that maps N-partitions of size n into the submodule of homogeneous 
     symmetric polynomials of degree n. -/
-noncomputable def monomialSymmRestricted (n : ℕ) :
+@[expose] noncomputable def monomialSymmRestricted (n : ℕ) :
     {nu : NPartition N // nu.size = n} → symmHomogeneous N R n :=
   fun mu => ⟨monomialSymm mu.val, monomialSymm_mem_symmHomogeneous' mu.val n mu.property⟩
 
@@ -102,7 +102,7 @@ noncomputable def monomialSymmRestricted (n : ℕ) :
     and spanning (`monomialSymm_homogeneous_spans`).
 
     Label: thm.sf.m-basis.d -/
-noncomputable def monomialSymm_basis_homogeneous (n : ℕ) :
+@[expose] noncomputable def monomialSymm_basis_homogeneous (n : ℕ) :
     Module.Basis {nu : NPartition N // nu.size = n} R (symmHomogeneous N R n) := by
   let v := monomialSymmRestricted (R := R) (N := N) n
   -- v is linearly independent

@@ -2,7 +2,7 @@ import Lemma.Vector.GetAppend.eq.Get.of.Lt
 import Lemma.Vector.Get_AddMul.eq.GetUnflatten.of.Lt
 import Lemma.Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge
 import Lemma.Vector.Get.of.SEq.Lt
-import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
+import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
 open Vector Nat
 
 

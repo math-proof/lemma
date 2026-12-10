@@ -3,7 +3,7 @@
 module
 
 public import Def.NumberTheory.ModularForms.MeromorphicAtCusps
-public import Theorem.Nat.ModularForms.MeromorphicAtCusps
+public import Lemma.Nat.ModularForms.MeromorphicAtCusps
 
 @[expose] public section
 

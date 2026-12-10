@@ -49,24 +49,24 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoWordsLt
+@[expose] def adoWordsLt
     {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     {d : ℕ} (b : Module.Basis (Fin d) K L) (n : ℕ) : Set (adoUEA K L) :=
   {u | ∃ w : List (Fin d), w.length < n ∧ adoWord b w = u}
 
-def adoModWords
+@[expose] def adoModWords
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     {d : ℕ} (Q : Ideal (adoUEA K L)) (b : Module.Basis (Fin d) K L) (n : ℕ) :
     Submodule K (adoUEA K L) :=
   (Q : Submodule (adoUEA K L) (adoUEA K L)).restrictScalars K ⊔
     Submodule.span K (adoWordsLt b n)
 
-def adoAllWords
+@[expose] def adoAllWords
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     {d : ℕ} (b : Module.Basis (Fin d) K L) : Set (adoUEA K L) :=
   Set.range (adoWord b)
 
-def adoQuotientRepresentation
+@[expose] def adoQuotientRepresentation
     {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M]
     (ρ : L →ₗ⁅K⁆ Module.End K M) (P : Submodule K M)
@@ -96,7 +96,7 @@ def adoQuotientRepresentation
     change Submodule.Quotient.mk ((ρ x (ρ y m)) - (ρ y (ρ x m))) = _
     rfl
 
-noncomputable def adoSemidirectEquivOfIsCompl
+@[expose] noncomputable def adoSemidirectEquivOfIsCompl
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (I : LieIdeal K L) (H : LieSubalgebra K L)
     (hc : IsCompl I.toSubmodule H.toSubmodule) :
@@ -116,7 +116,7 @@ noncomputable def adoSemidirectEquivOfIsCompl
     rw [sub_eq_add_neg, hskew]
     abel
 
-def adoRestrictIdeal
+@[expose] def adoRestrictIdeal
     {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (N : LieSubmodule K L M) (I : LieIdeal K L) : LieSubmodule K I M where

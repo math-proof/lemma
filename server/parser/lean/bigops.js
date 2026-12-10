@@ -359,6 +359,16 @@ export class LeanBigOperator extends LeanArgs {
             }
             return { In: [bound.lhs.toJSON(ctx), bound.rhs.toJSON(ctx)] };
         }
+        // `k : Fin n` is the same index range as `k < n`; normalize both
+        // spellings to `Lt [k, n]` in the fingerprint. This is binder-domain
+        // only — a plain ascription such as `(d + d : ℝ)` keeps its own JSON.
+        const fin = !(this instanceof L.LeanQuantifier) && this.finRangeBound();
+        if (fin) {
+            const [lhs, n] = fin;
+            const rhs = n.toJSON(ctx);
+            if (useDB && this.bindsVariable()) this.pushBinderNames(ctx);
+            return { Lt: [lhs.toJSON(ctx), rhs] };
+        }
         if (bound instanceof L.LeanColon) {
             if (useDB && this.bindsVariable()) {
                 const rhs = bound.rhs.toJSON(ctx);
@@ -402,6 +412,11 @@ export class LeanBigOperator extends LeanArgs {
         const bound = this.bound;
         if (bound instanceof L.Lean_in)
             return { In: [bound.lhs.toJSON(ctx), bound.rhs.toJSON(ctx)] };
+        const fin = !(this instanceof L.LeanQuantifier) && this.finRangeBound();
+        if (fin) {
+            const [lhs, n] = fin;
+            return { Lt: [lhs.toJSON(ctx), n.toJSON(ctx)] };
+        }
         if (bound instanceof L.LeanColon)
             return { Colon: [bound.lhs.toJSON(ctx), bound.rhs.toJSON(ctx)] };
         if (bound instanceof L.LeanEq)

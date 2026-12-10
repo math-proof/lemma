@@ -69,13 +69,13 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def S32 (z : ℝ) : ℝ :=
+@[expose] noncomputable def S32 (z : ℝ) : ℝ :=
   ∑' k : ℕ, aCoeff32 k * z ^ k
 
-noncomputable def F32 (s : ℝ) : ℝ :=
+@[expose] noncomputable def F32 (s : ℝ) : ℝ :=
   ∑' k : ℕ, bCoeff32 k * s ^ (2 * k + 1) / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)
 
-noncomputable def G32 (t : ℝ) : ℝ :=
+@[expose] noncomputable def G32 (t : ℝ) : ℝ :=
   ∑' k : ℕ, (-1 : ℝ) ^ k * t ^ (2 * k + 1) / ((((2 * k + 1 : ℕ)) : ℝ) ^ 2)
 
 end

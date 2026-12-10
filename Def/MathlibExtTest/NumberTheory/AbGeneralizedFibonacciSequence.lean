@@ -3,7 +3,7 @@
 module
 
 public import Structure.NumberTheory.AbGeneralizedFibonacciSequence
-public import Theorem.Nat.AbGeneralizedFibonacciSequence
+public import Lemma.Nat.AbGeneralizedFibonacciSequence
 
 @[expose] public section
 

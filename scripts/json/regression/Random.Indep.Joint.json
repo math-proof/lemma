@@ -6,33 +6,6 @@
   "suggestion": [
     "IndepJoint"
   ],
-  "dag": [
-    [
-      {
-        "token": "Indep"
-      },
-      {
-        "token": "Joint"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "group": [
-          1,
-          2,
-          2
-        ]
-      },
-      {
-        "sequence": [
-          0,
-          3,
-          2
-        ]
-      }
-    ]
-  ],
   "json": {
     "Indep": [
       {

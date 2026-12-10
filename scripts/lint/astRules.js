@@ -13,11 +13,10 @@ import { json2regex } from '../../server/parser/lean/json2regex.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
-AST_RULES.add('prefer-sqrt-notation');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -865,6 +864,25 @@ function parenAppArg(ctx, node) {
     ctx.warnAst('paren-apparg', node,
         `\`(${show(inner)})\` → \`${show(inner)}\`: parentheses around a bare identifier / const app argument are redundant`,
         1);
+}
+
+/**
+ * `⟨i, by ⏎ …⟩` / `⟨by ⏎ …, _⟩`: a multi-line tactic block is not allowed as a
+ * direct constructor argument inside `⟨…⟩`. Pull it into a separate `have` and
+ * pass the resulting name, or make it a one-liner. Parenthesized `(by ⏎ …)` is
+ * owned by `paren-by-multiline`; nested brackets are visited separately.
+ */
+function angleByMultiline(sink, node) {
+    const { LeanAngleBracket, LeanArgsCommaSeparated, LeanBy } = Lean.classes;
+    if (!(node instanceof LeanAngleBracket)) return;
+    const arg = node.arg;
+    const args = arg instanceof LeanArgsCommaSeparated ? arg.args ?? [] : [arg];
+    for (const a of args) {
+        if (!(a instanceof LeanBy) || !String(a).includes('\n')) continue;
+        sink.warnAst('angle-by-multiline', a,
+            'multi-line tactic block inside `⟨…⟩` is not allowed (`⟨by multiline_tactics, _⟩` / `⟨_, by multiline_tactics⟩`): prove it in a separate `have` and pass the name, or make it a one-liner',
+            2);
+    }
 }
 
 
@@ -2351,6 +2369,7 @@ export function astRules(ctx, tree) {
             if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
         }
         else {
+            if (enabled('angle-by-multiline')) angleByMultiline(sink, node);
             if (enabled('paren-getelem')) parenGetElem(sink, node);
             if (enabled('fin-index-val')) finIndexVal(sink, node);
             if (enabled('getelem-explicit-app')) getelemExplicitApp(sink, node);

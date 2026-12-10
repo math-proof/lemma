@@ -34,8 +34,7 @@ public import Mathlib.NumberTheory.ZetaValues
 public import Mathlib.Tactic
 public import Def.Analysis.Calculus.EulerMaclaurinFormula
 public import Theorem.Real.Calculus.EulerMaclaurinFormula
-public import Theorem.Real.ExpSubOneMittagLeffler
-public import Def.Analysis.SpecialFunctions.ExpSubOneMittagLeffler
+public import Lemma.Real.ExpSubOneMittagLeffler
 
 
 public section

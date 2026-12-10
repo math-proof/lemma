@@ -69,10 +69,10 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def S32partial (N : ℕ) (z : ℝ) : ℝ :=
+@[expose] noncomputable def S32partial (N : ℕ) (z : ℝ) : ℝ :=
   ∑ k ∈ Finset.range N, aCoeff32 k * z ^ k
 
-noncomputable def S32partialDeriv (N : ℕ) (z : ℝ) : ℝ :=
+@[expose] noncomputable def S32partialDeriv (N : ℕ) (z : ℝ) : ℝ :=
   ∑ k ∈ Finset.range N, aCoeff32 k * (k : ℝ) * z ^ (k - 1)
 
 end

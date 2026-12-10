@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.PrimeCounting.BrunTitchmarsh
-public import Theorem.Nat.PrimeCounting.BrunTitchmarsh
+public import Lemma.Nat.PrimeCounting.BrunTitchmarsh
 public import Mathlib.Tactic.NormNum
 
 

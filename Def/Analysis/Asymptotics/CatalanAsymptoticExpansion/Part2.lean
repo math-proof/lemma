@@ -38,7 +38,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpEulerEvenQ (m : ℕ) : ℚ :=
+@[expose] noncomputable def catalanExpEulerEvenQ (m : ℕ) : ℚ :=
   -(4 : ℚ) ^ (2 * m + 1) *
       (Polynomial.bernoulli (2 * m + 1)).eval (1 / 4) / (2 * m + 1 : ℕ)
 

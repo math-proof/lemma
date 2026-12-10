@@ -2,7 +2,7 @@ import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Def.Data.Tensor.Defs.Part2
 import Lemma.Bool.EqCast.of.HEq
 import Lemma.Fin.HEqFinS.of.Eq.Eq.Lt
-import Theorem.Nat.EqDivMul.of.Ne_0
+import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.EqValCast.of.Lt.Eq
 import Lemma.Tensor.Unsqueeze.eq.TensorMap_FunGetData
 import Lemma.Vector.MapMap.eq.Map_Comp

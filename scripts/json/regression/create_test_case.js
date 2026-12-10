@@ -7,15 +7,13 @@
  *
  * The output matches the indexed format consumed by `scripts/regression.js`
  * (see `Complex.AbsCeilSubDivMul3Arg.le.One.json`): `lean`, `regex[]`,
- * `suggestion[]`, `dag[]`, `json`, `fingerprint`. The file is overwritten.
+ * `suggestion[]`, `json`, `fingerprint`. The file is overwritten.
  */
 import fs from "node:fs";
 import path from "node:path";
 import { compile } from "../../../server/parser/lean.js";
 import { strStmt } from "../../../server/parser/lean/utility.js";
-import {
-  json2regex, json2dag, json2pathPatterns, regex2dag,
-} from "../../../server/parser/lean/json2regex.js";
+import { json2pathPatterns } from "../../../server/parser/lean/json2regex.js";
 import { infixFingerprint } from "../../../server/lean/infixFingerprint.js";
 
 const USAGE =
@@ -77,15 +75,12 @@ function buildFixture(lean) {
 
   const toJson = () => node.toJSON({ leaves: new Map(), binders: [] });
   const json = toJson();
-  const base = json2regex(json);
   const patterns = json2pathPatterns(json);
-  const dag = patterns.map(({ regex }) => (regex === base ? json2dag(json) : regex2dag(regex)));
 
   return {
     lean,
     regex: patterns.map(({ regex }) => regex),
     suggestion: patterns.map(({ token }) => token),
-    dag,
     json,
     fingerprint: infixFingerprint(toJson()),
   };

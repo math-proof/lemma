@@ -36,7 +36,7 @@ public import Mathlib.Tactic.Linarith
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.Ring
 public import Def.NumberTheory.Ramanujan.Part1Ch3Entry16Corollary1JensenSeries
-public import Theorem.Nat.Ramanujan.Part1Ch3Entry16Corollary1JensenSeries
+public import Lemma.Nat.Ramanujan.Part1Ch3Entry16Corollary1JensenSeries
 
 
 public section

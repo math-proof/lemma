@@ -66,7 +66,7 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def s32_of_t (t : ℝ) : ℝ := 2 * t / (1 + t ^ 2)
+@[expose] noncomputable def s32_of_t (t : ℝ) : ℝ := 2 * t / (1 + t ^ 2)
 
 end
 end Entry32Lambertdivisor

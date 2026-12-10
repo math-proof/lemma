@@ -69,9 +69,9 @@ open Asymptotics Filter Finset Complex Topology MeasureTheory
 
 noncomputable section
 
-noncomputable def mu32 (z : ℝ) : ℝ := √(z * (1 - z))
+@[expose] noncomputable def mu32 (z : ℝ) : ℝ := √(z * (1 - z))
 
-noncomputable def A32 (z : ℝ) : ℝ := Real.arcsin (√z)
+@[expose] noncomputable def A32 (z : ℝ) : ℝ := Real.arcsin (√z)
 
 end
 end Entry32Lambertdivisor

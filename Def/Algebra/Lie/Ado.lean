@@ -48,14 +48,14 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoDirectSum
+@[expose] def adoDirectSum
     {K L V W : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W]
     (ρ : L →ₗ⁅K⁆ Module.End K V) (σ : L →ₗ⁅K⁆ Module.End K W) :
     L →ₗ⁅K⁆ Module.End K (V × W) :=
   (LinearMap.prodMapAlgHom K V W).toLieHom.comp (ρ.prod σ)
 
-def adoAbelianShearLinear
+@[expose] def adoAbelianShearLinear
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
     L →ₗ[K] Module.End K (L × K) where
   toFun x :=
@@ -71,7 +71,7 @@ def adoAbelianShearLinear
   map_smul' c x := by
     ext p <;> simp [smul_smul, mul_comm]
 
-def adoAbelianShear
+@[expose] def adoAbelianShear
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] [IsLieAbelian L] :
     L →ₗ⁅K⁆ Module.End K (L × K) where
   toLinearMap := adoAbelianShearLinear
@@ -80,7 +80,7 @@ def adoAbelianShear
     rw [trivial_lie_zero L L]
     ext p <;> simp [adoAbelianShearLinear, Module.End.lie_apply]
 
-def adoLieDerivationToSquareZero
+@[expose] def adoLieDerivationToSquareZero
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D : LieDerivation K L L) :
     L →ₗ⁅K⁆ TrivSqZeroExt (UniversalEnvelopingAlgebra K L)

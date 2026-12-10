@@ -15,7 +15,7 @@ public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.Over
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.AffineVarietyDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
 public import Class.v1.Atlas.AlgebraicGeometryI.code.Lec2AlgebraicVariety
 @[expose] public section
 

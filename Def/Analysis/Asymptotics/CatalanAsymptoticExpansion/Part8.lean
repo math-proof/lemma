@@ -35,7 +35,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpLocalResidual (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpLocalResidual (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   catalanExpLogStep α β y -
     (catalanExpBernoulliSum α β M (y / (1 + y)) -
       catalanExpBernoulliSum α β M y)

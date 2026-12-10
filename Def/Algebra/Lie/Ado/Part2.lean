@@ -49,7 +49,7 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoExtendDerivation
+@[expose] def adoExtendDerivation
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D : LieDerivation K L L) :
     UniversalEnvelopingAlgebra K L →ₗ[K] UniversalEnvelopingAlgebra K L :=

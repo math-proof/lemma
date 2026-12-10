@@ -137,6 +137,9 @@ function node(head, children) {
 /** `HAdd.hAdd` -> `Add`, `Union.union` -> `Union`, `Set.Subset` -> `Subset`. */
 function infixHead(op) {
   const seg = lastSegment(op);
+  // `u ⬝ᵥ v` elaborates to `dotProduct`, while the source parser stores `Dot`
+  // for both `⬝` and `⬝ᵥ`.
+  if (seg === 'dotProduct') return 'Dot';
   if (/^h[A-Z]/.test(seg)) return seg.slice(1);
   return cap(seg);
 }
@@ -162,7 +165,7 @@ function isUniv(type) {
 /** Domain JSON for one binder, mirroring `jsonBinderDomain`:
  *  the set/type is converted *before* the binder is pushed (so a free `$n`),
  *  the bound variable *after* (so `?0`). */
-function binderDomain(binder, ctx) {
+function binderDomain(binder, ctx, inferredType = null) {
   const name = String(binder.name ?? '');
   const type = binder.type ?? null;
   const bound = isBinderName(name);
@@ -176,8 +179,62 @@ function binderDomain(binder, ctx) {
     if (bound) ctx.binders.push(name);
     return { Colon: [leaf(name, ctx), rhs] };
   }
+  // `∑ k : Fin n, …` elaborates to `∑ k ∈ Finset.univ, …`, so the explicit
+  // domain is otherwise lost. Recover it from an occurrence of `k` in the body
+  // when that occurrence still carries its `Fin n` type.
+  if (inferredType) {
+    const rhs = convert(inferredType, ctx);
+    if (bound) ctx.binders.push(name);
+    return { Colon: [leaf(name, ctx), rhs] };
+  }
   if (bound) ctx.binders.push(name);
   return leaf(name, ctx);
+}
+
+/**
+ * Find the `Fin n` type of an unshadowed occurrence of `name` in `root`.
+ * Nested lambdas/operators that rebind the same name shadow the outer one.
+ */
+function occurrenceFinType(root, name, initiallyShadowed = new Set()) {
+  let found = null;
+  const visit = (node, shadowed) => {
+    if (found || !node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+      for (const item of node) visit(item, shadowed);
+      return;
+    }
+    if (node.kind === 'symbol' && node.name === name && !shadowed.has(name)) {
+      const bound = finBound(node.type);
+      // The source fingerprint spells the domain as `Fin n`, not bare `n`.
+      if (bound) found = { kind: 'typeclass', name: 'Fin', args: [bound] };
+      return;
+    }
+    if (node.kind === 'fun' || node.kind === 'forall' || node.kind === 'exists') {
+      const next = new Set(shadowed);
+      for (const binder of node.binders ?? []) {
+        visit(binder.type, shadowed);
+        if (binder.name === name) next.add(name);
+      }
+      visit(node.body, next);
+      return;
+    }
+    if (node.kind === 'limits') {
+      const args = node.args ?? [];
+      const next = new Set(shadowed);
+      for (const binder of args.slice(1)) {
+        visit(binder?.type, shadowed);
+        if (binder?.name === name) next.add(name);
+      }
+      visit(args[0], next);
+      return;
+    }
+    // Only expression children; `type` belongs to symbols/binders and was
+    // handled above, so walking it here could inspect a shadowed declaration.
+    if (node.args) visit(node.args, shadowed);
+    if (node.body) visit(node.body, shadowed);
+  };
+  visit(root, new Set(initiallyShadowed));
+  return found;
 }
 
 /** `∀`/`∃`/`fun`/big operators: domains first, then the scoped body. */
@@ -225,7 +282,17 @@ function quantified(kind, struct, ctx) {
   }
   const depth = ctx.binders.length;
   try {
-    const domains = binders.map((binder) => binderDomain(binder, ctx));
+    const domains = binders.map((binder, i) => {
+      let inferredType = null;
+      if (kind === 'limits') {
+        const name = String(binder?.name ?? '');
+        // A later same-named binder shadows this one throughout the body.
+        const shadowed = new Set(binders.slice(i + 1)
+          .filter((other) => other?.name === name).map((other) => String(other.name)));
+        inferredType = occurrenceFinType(bodyStruct, name, shadowed);
+      }
+      return binderDomain(binder, ctx, inferredType);
+    });
     const body = convert(bodyStruct, ctx);
     const args = [];
     if (domains.length > 1) args.push({ And: domains.reverse() });
@@ -259,6 +326,55 @@ function integralApplication(args, ctx) {
   }
 }
 
+/** `Fin n` binder type, in the three spellings `Expr.toJson` emits. */
+function finBound(type) {
+  if (!type || !['typeclass', 'function', 'operatorname'].includes(type.kind)) return null;
+  if (lastSegment(type.name) !== 'Fin') return null;
+  return type.args?.[0] ?? null;
+}
+
+/**
+ * `Matrix.of (fun (i : Fin n) => body)` is the matrix stack notation
+ * `[i < n] body` (see `Expr.asMatrixOf?` in the Lean pretty-printer). The plain
+ * Fun conversion keeps only the bound leaf and drops `n`, turning it into
+ * `Of (fun i ↦ body)`. Rebuild the `Stack` domains here, innermost first, so
+ * De Bruijn indices and free-leaf numbering match `LeanStack.toJSON`.
+ */
+function matrixOfStack(lambda, ctx) {
+  if (lambda?.kind !== 'fun') return null;
+  // Nested row binders (`fun i => fun j => …`) are the adjacent brackets
+  // `[i < m][j < n]`. Collect them innermost first, outermost last.
+  let binders = [];
+  let bodyStruct = lambda;
+  const matrixBinder = (binder) => {
+    const name = String(binder?.name ?? '');
+    return binder?.binder === 'default' && isBinderName(name) && finBound(binder.type) != null;
+  };
+  while (bodyStruct?.kind === 'fun' && Array.isArray(bodyStruct.binders)
+    && bodyStruct.binders.length > 0 && bodyStruct.binders.every(matrixBinder)) {
+    binders = [...bodyStruct.binders, ...binders];
+    bodyStruct = bodyStruct.body;
+  }
+  if (binders.length === 0) return null;
+  const outerFirst = [...binders].reverse();
+  const depth = ctx.binders.length;
+  try {
+    for (const binder of outerFirst) ctx.binders.push(String(binder.name));
+    const domains = [];
+    for (const binder of binders) {
+      const rhs = convert(finBound(binder.type), ctx);
+      domains.push(node('Lt', [leaf(String(binder.name), ctx), rhs]));
+    }
+    const body = convert(bodyStruct, ctx);
+    const domain = domains.length === 1
+      ? domains[0]
+      : node('And', domains);
+    return node('Stack', [domain, body]);
+  } finally {
+    ctx.binders.length = depth;
+  }
+}
+
 /**
  * `FunLike.coe f a` / `DFunLike.coe Matrix.of a` is the elaboration of `f a` /
  * `Matrix.of a`. A constant head drops its namespace, matching
@@ -267,6 +383,10 @@ function integralApplication(args, ctx) {
  */
 function funLikeCoe(args, ctx) {
   const fn = args?.[0];
+  if (fn?.kind === 'const' && fn.value === 'Matrix.of' && args.length === 2) {
+    const stack = matrixOfStack(args[1], ctx);
+    if (stack) return stack;
+  }
   const rest = (args ?? []).slice(1).map((arg) => convert(arg, ctx));
   if (fn?.kind === 'const') {
     const seg = lastSegment(fn.value);
@@ -282,6 +402,10 @@ function funLikeCoe(args, ctx) {
 /** Application forms: mimic `LeanArgsSpaceSeparated.toJSON`. */
 function application(name, args, ctx) {
   if (/(^|\.)D?FunLike\.coe$/.test(name)) return funLikeCoe(args, ctx);
+  if (/(^|\.)Matrix\.of$/.test(name) && (args ?? []).length === 1) {
+    const stack = matrixOfStack(args[0], ctx);
+    if (stack) return stack;
+  }
   // `x[:k]` and `y[t]` are notations in the source; elaboration exposes the
   // implementation constants, which fold back to `Get`.
   if (name === 'Function.getSlice' || (name === 'JointRandomSymbol' && (args ?? []).length >= 3)) {

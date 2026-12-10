@@ -122,7 +122,7 @@ def entry13w (r x : ℝ) : ℂ := (r : ℂ) * Complex.exp ((x : ℂ) * Complex.I
 def entry13Cp (j : ℕ) (r x : ℝ) : ℝ :=
   if j = 0 then -entry13K r x else entry13eps j * entry13C j r x
 
-def entry13G (n : ℕ) (r x : ℝ) : ℝ :=
+@[expose] def entry13G (n : ℕ) (r x : ℝ) : ℝ :=
   -∑ j ∈ Finset.range (n + 1),
     entry13s j * (n.factorial : ℝ) / ((n - j).factorial : ℝ)
       * x ^ (n - j) * entry13C (j + 1) r x

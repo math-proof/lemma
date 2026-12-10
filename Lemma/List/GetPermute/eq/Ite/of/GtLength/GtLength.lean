@@ -11,7 +11,7 @@ public import Lemma.List.GetSlice.eq.Get_Add.of.GtLengthSlice
 public import Lemma.Nat.SubAdd.eq.Add_Sub.of.Ge
 public import Lemma.Nat.AddAdd.eq.Add_Add
 public import Lemma.Nat.EqSubAdd
-public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
+public import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
 public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.LengthCons.eq.Add1Length
 public import Lemma.List.LengthDrop.eq.SubLength

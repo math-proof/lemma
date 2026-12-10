@@ -7,15 +7,14 @@ open Finset MeasureTheory
 open MathlibExt.NumberTheory.PrimeCounting
 
 
-public section
+@[expose] public section
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
-[btSieveWeight_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btSieveWeight_hasDerivAt (z : ℕ) (t : ℝ)
+private lemma main (z : ℕ) (t : ℝ)
   (ht : -(z : ℝ) ≠ t) :
   HasDerivAt (btSieveWeight z) (-btSieveKernel z t) t := by
   have hne : (z : ℝ) + t ≠ 0 := by
@@ -29,15 +28,13 @@ private theorem btSieveWeight_hasDerivAt (z : ℕ) (t : ℝ)
   · simp only [Pi.add_apply, id_eq, zero_mul, zero_add]
     ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btAbelDecomposition](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btAbelDecomposition (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
+private lemma btAbelDecomposition (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
   (hz : 6 ≤ z) :
   (∑ q ∈ (Icc 1 z : Finset ℕ), btSieveWeight z (q : ℝ) * c q) =
     ∑ q ∈ (Icc 1 6 : Finset ℕ),
@@ -54,10 +51,10 @@ private theorem btAbelDecomposition (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
   have hdiff : ∀ t ∈ Set.Icc (6 : ℝ) z,
     DifferentiableAt ℝ (btSieveWeight z) t := by
     intro t ht
-    exact (btSieveWeight_hasDerivAt z t (hne t ht)).differentiableAt
+    exact (main z t (hne t ht)).differentiableAt
   have hderiv (t : ℝ) (ht : t ∈ Set.Icc (6 : ℝ) z) :
     deriv (btSieveWeight z) t = -btSieveKernel z t :=
-    (btSieveWeight_hasDerivAt z t (hne t ht)).deriv
+    (main z t (hne t ht)).deriv
   have hint : IntegrableOn (deriv (btSieveWeight z)) (Set.Icc (6 : ℝ) z) := by
     have hk : ContinuousOn (fun t : ℝ ↦ -btSieveKernel z t)
       (Set.Icc (6 : ℝ) z) := by
@@ -121,15 +118,13 @@ private theorem btAbelDecomposition (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum]
   ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btIntegralPrefixLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btIntegralPrefixLower (c : ℕ → ℝ) (C : ℝ) (z : ℕ)
+private lemma btIntegralPrefixLower (c : ℕ → ℝ) (C : ℝ) (z : ℕ)
   (hz : 6 ≤ z)
   (hD : ∀ n : ℕ, 6 ≤ n → Real.log (n + 1) + C ≤ btWeightedPrefix c n) :
   (∫ t in Set.Ioc (6 : ℝ) z,
@@ -178,20 +173,18 @@ private theorem btIntegralPrefixLower (c : ℕ → ℝ) (C : ℝ) (z : ℕ)
     positivity
   exact mul_le_mul_of_nonneg_left hprefix hker
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSieveAntiderivative_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btSieveAntiderivative_hasDerivAt (z : ℕ) (C t : ℝ)
+private lemma btSieveAntiderivative_hasDerivAt (z : ℕ) (C t : ℝ)
   (ht : 0 < t) :
   HasDerivAt (btSieveAntiderivative z C)
     (btSieveKernel z t * (Real.log t + C)) t := by
   have hzsum : (z : ℝ) + t ≠ 0 := by positivity
-  have hweight := btSieveWeight_hasDerivAt z t (by intro heq; linarith)
+  have hweight := main z t (by intro heq; linarith)
   have hlog := Real.hasDerivAt_log ht.ne'
   have hsum := (hasDerivAt_const t (z : ℝ)).add (hasDerivAt_id t)
   have hlogsum := (Real.hasDerivAt_log hzsum).comp t hsum
@@ -205,15 +198,13 @@ private theorem btSieveAntiderivative_hasDerivAt (z : ℕ) (C t : ℝ)
     field_simp
     ring
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btIntegralKernelLog_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btIntegralKernelLog_eq (C : ℝ) (z : ℕ) (hz : 6 ≤ z) :
+private lemma btIntegralKernelLog_eq (C : ℝ) (z : ℕ) (hz : 6 ≤ z) :
   (∫ t in Set.Ioc (6 : ℝ) z,
     btSieveKernel z t * (Real.log t + C)) =
     btSieveAntiderivative z C z - btSieveAntiderivative z C 6 := by
@@ -240,15 +231,13 @@ private theorem btIntegralKernelLog_eq (C : ℝ) (z : ℕ) (hz : 6 ≤ z) :
     rw [intervalIntegrable_iff_integrableOn_Icc_of_le hzR]
     exact hcont.integrableOn_Icc
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btCorrectionLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btCorrectionLower (c : ℕ → ℝ) (z : ℕ) (hz : 100 ≤ z)
+private lemma btCorrectionLower (c : ℕ → ℝ) (z : ℕ) (hz : 100 ≤ z)
   (h1 : c 1 = 1) (h2 : c 2 = 1) (h3 : c 3 = 1 / 2)
   (h4 : c 4 = 0) (h5 : c 5 = 1 / 4) :
   (967 / 100 : ℝ) / (z + 6) <
@@ -265,15 +254,13 @@ private theorem btCorrectionLower (c : ℕ → ℝ) (z : ℕ) (hz : 100 ≤ z)
       340104 * (z - 100) ^ 3 + 864 * (z - 100) ^ 4 := by positivity
   nlinarith [hpoly]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btLogOneAddLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btLogOneAddLower (z : ℕ) (hz : 0 < z) :
+private lemma btLogOneAddLower (z : ℕ) (hz : 0 < z) :
   (6 : ℝ) / (z + 6) < Real.log (1 + 6 / z) := by
   have hzR : (0 : ℝ) < z := by exact_mod_cast hz
   let x : ℝ := 1 + 6 / z
@@ -292,15 +279,13 @@ private theorem btLogOneAddLower (z : ℕ) (hz : 0 < z) :
     _ < x * Real.log x := hlog
     _ = x * Real.log (1 + 6 / z) := by rfl
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btEndpointLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btEndpointLower (C : ℝ) (z : ℕ) (hz : 0 < z) :
+private lemma btEndpointLower (C : ℝ) (z : ℕ) (hz : 0 < z) :
   Real.log z + C - Real.log 2 +
     (6 - 6 * (Real.log 6 + C)) / (z + 6) <
     (1 / 2 : ℝ) * (Real.log z + C) +
@@ -325,15 +310,13 @@ private theorem btEndpointLower (C : ℝ) (z : ℕ) (hz : 0 < z) :
   ring_nf at hlog ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btFinalConstant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btFinalConstant (z : ℕ) (hz : 100 ≤ z) :
+private lemma btFinalConstant (z : ℕ) (hz : 100 ≤ z) :
   (36 / 100 : ℝ) < 107 / 100 - Real.log 2 +
     (1567 / 100 - 6 * (Real.log 6 + 107 / 100)) / (z + 6) := by
   let B : ℝ := 1567 / 100 -
@@ -362,15 +345,13 @@ private theorem btFinalConstant (z : ℕ) (hz : 100 ≤ z) :
     norm_num
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btWeightedPrefixLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btWeightedPrefixLower (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
+private lemma btWeightedPrefixLower (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
   (hz : 100 ≤ z)
   (hD : ∀ n : ℕ, 6 ≤ n → Real.log (n + 1) + 107 / 100 < btWeightedPrefix c n)
   (h1 : c 1 = 1) (h2 : c 2 = 1) (h3 : c 3 = 1 / 2)
@@ -409,26 +390,22 @@ private theorem btWeightedPrefixLower (c : ℕ → ℝ) (z : ℕ) (hc : c 0 = 0)
     ring
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_zero : btMoebiusTotientTerm 0 = 0 := by
+private lemma btMoebiusTotientTerm_zero : btMoebiusTotientTerm 0 = 0 := by
   norm_num [btMoebiusTotientTerm, ArithmeticFunction.moebius]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btWeightedPrefix_eq_moebiusSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btWeightedPrefix_eq_moebiusSum (z : ℕ) :
+private lemma btWeightedPrefix_eq_moebiusSum (z : ℕ) :
   btWeightedPrefix btMoebiusTotientTerm z =
     ∑ q ∈ Icc 1 z, btMoebiusTotientTerm q := by
   rw [btWeightedPrefix]
@@ -440,54 +417,46 @@ private theorem btWeightedPrefix_eq_moebiusSum (z : ℕ) :
   · simp [btMoebiusTotientTerm_zero]
   · exact Finset.disjoint_left.mpr (by simp)
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_one : btMoebiusTotientTerm 1 = 1 := by
+private lemma btMoebiusTotientTerm_one : btMoebiusTotientTerm 1 = 1 := by
   norm_num [btMoebiusTotientTerm, ArithmeticFunction.moebius]
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_two : btMoebiusTotientTerm 2 = 1 := by
+private lemma btMoebiusTotientTerm_two : btMoebiusTotientTerm 2 = 1 := by
   rw [btMoebiusTotientTerm,
     ArithmeticFunction.moebius_apply_prime Nat.prime_two,
     Nat.totient_prime Nat.prime_two]
   norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_three : btMoebiusTotientTerm 3 = 1 / 2 := by
+private lemma btMoebiusTotientTerm_three : btMoebiusTotientTerm 3 = 1 / 2 := by
   rw [btMoebiusTotientTerm,
     ArithmeticFunction.moebius_apply_prime Nat.prime_three,
     Nat.totient_prime Nat.prime_three]
   norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_four](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_four : btMoebiusTotientTerm 4 = 0 := by
+private lemma btMoebiusTotientTerm_four : btMoebiusTotientTerm 4 = 0 := by
   have h4 : ¬Squarefree 4 := by
     intro hs
     exact (Nat.squarefree_iff_prime_squarefree.mp hs 2 Nat.prime_two) (by norm_num)
@@ -495,43 +464,37 @@ private theorem btMoebiusTotientTerm_four : btMoebiusTotientTerm 4 = 0 := by
     ArithmeticFunction.moebius_eq_zero_of_not_squarefree h4]
   norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btMoebiusTotientTerm_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btMoebiusTotientTerm_five : btMoebiusTotientTerm 5 = 1 / 4 := by
+private lemma btMoebiusTotientTerm_five : btMoebiusTotientTerm 5 = 1 / 4 := by
   have h5 : Nat.Prime 5 := by norm_num
   rw [btMoebiusTotientTerm, ArithmeticFunction.moebius_apply_prime h5,
     Nat.totient_prime h5]
   norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [btSieveWeight_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-private theorem btSieveWeight_eq (z q : ℕ) (hz : 0 < z) :
+private lemma btSieveWeight_eq (z q : ℕ) (hz : 0 < z) :
   btSieveWeight z q = (1 + (q : ℝ) / z)⁻¹ := by
   rw [btSieveWeight]
   have hzR : (0 : ℝ) < z := by exact_mod_cast hz
   field_simp
 
-end MathlibExt.NumberTheory.PrimeCounting
 
-namespace MathlibExt.NumberTheory.PrimeCounting
 
 /--
 [squarefreeTotientWeightedLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/SquarefreeTotientWeighted.lean)
 -/
 @[path]
-theorem squarefreeTotientWeightedLower
+private lemma squarefreeTotientWeightedLower
   {z : ℕ}
 -- given
   (hz : 100 ≤ z) :
@@ -559,7 +522,6 @@ theorem squarefreeTotientWeightedLower
       rw [btSieveWeight_eq z q (by omega : 0 < z)]
       rfl
 
-end MathlibExt.NumberTheory.PrimeCounting
 
 
 -- created on 2026-10-20

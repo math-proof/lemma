@@ -2,21 +2,22 @@ import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type
 import Instance.LinearAlgebra.Matrix.SignPow
-open Matrix Real
+open Matrix
 open scoped Matrix
 
 
 /-- If each frequency row is linear in the token index, its entries are scalar multiples of the base row. -/
 private lemma theta_apply
+  [CommRing α]
   {n d : ℕ}
-  {θ : ℝ ^ [n, d]}
-  {τ : Fin d → ℝ}
+  {θ : α ^ [n, d]}
+  {τ : Fin d → α}
 -- given
-  (hθ : θ = [i < n] ((i : ℝ) • τ))
+  (hθ : θ = [i < n] ((i : α) • τ))
   (p : Fin n)
   (t : Fin d) :
 -- imply
-  θ p t = τ[t] * (p : ℝ) := by
+  θ p t = τ[t] * (p : α) := by
 -- proof
   simp [hθ, Pi.smul_apply]
   ring
@@ -29,20 +30,22 @@ for any family \(\mathcal{R}\) that sends zero to the identity and negation to t
 -/
 @[path]
 private lemma main
+  [CommRing α]
   {n d : ℕ}
-  {θ : ℝ ^ [n, d]}
-  {τ : Fin d → ℝ}
-  {ℛ : (Fin d → ℝ) → ℝ ^ [d + d, d + d]}
+  {τ : Fin d → α}
+  {ℛ : (Fin d → α) → α ^ [d + d, d + d]}
 -- given
-  (hθ : θ = [i < n] ((i : ℝ) • τ))
   (h : ∀ φ, ℛ (-φ) = (ℛ φ)⁻¹)
   (hzero : ℛ 0 = 1)
   (i k : Fin n) :
 -- imply
+  let θ := [i < n] ((i : α) • τ)
   ℛ ((θ[k] - θ[i])) =
-    ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → ℝ) ^
+    ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → α) ^
       (k - i : ℤ).sign := by
 -- proof
+  intro θ
+  have hθ : θ = [i < n] ((i : α) • τ) := rfl
   if hlt : (k : ℕ) < (i : ℕ) then
     have hsign : (k - i : ℤ).sign = -1 := by
       apply Int.sign_eq_neg_one_of_neg
@@ -55,8 +58,8 @@ private lemma main
       rw [hcoe i, hcoe k, (Int.ofNat_sub hle).symm]
       simp
     rw [hsign]
-    rw [show ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → ℝ) ^ (-1 : ℤ) =
-        Matrix.signPow (A := ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → ℝ)) (-1) from rfl]
+    rw [show ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → α) ^ (-1 : ℤ) =
+        Matrix.signPow (A := ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → α)) (-1) from rfl]
     simp [Matrix.signPow]
     rw [← h]
     apply congrArg
@@ -70,7 +73,7 @@ private lemma main
       have hsub : (k : ℤ) - (i : ℤ) = 0 := by omega
       simp [hsub]
     rw [hsign]
-    change _ = (1 : ℝ ^ [d + d, d + d])
+    change _ = (1 : α ^ [d + d, d + d])
     rw [← hzero]
     apply congrArg
     funext t
@@ -86,8 +89,8 @@ private lemma main
     have habs : (k - i : ℤ).natAbs = (k : ℕ) - (i : ℕ) := by
       omega
     rw [hsign]
-    rw [show ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → ℝ) ^ (1 : ℤ) =
-        Matrix.signPow (A := ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → ℝ)) 1 from rfl]
+    rw [show ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → α) ^ (1 : ℤ) =
+        Matrix.signPow (A := ℛ (θ[(⟨(k - i : ℤ).natAbs, by omega⟩ : Fin n)] : Fin d → α)) 1 from rfl]
     simp [Matrix.signPow]
     apply congrArg
     funext t

@@ -99,7 +99,7 @@ namespace NPartition
     - Backward: remove trailing zeros from N-partition to get partition
 
     Note: We state this as an `Equiv` which is the proper way to express a bijection in Mathlib. -/
-noncomputable def equivPartition (n : ℕ) :
+@[expose] noncomputable def equivPartition (n : ℕ) :
     {p : Nat.Partition n // Multiset.card p.parts ≤ N} ≃
     {mu : NPartition N // mu.size = n} where
   toFun := fun ⟨p, hp⟩ => ⟨ofPartition p hp, ofPartition_size p hp⟩
@@ -179,12 +179,12 @@ end NPartition
 
 /-- The monomial x^a = x₁^{a₁} x₂^{a₂} ⋯ x_N^{a_N} for a tuple a ∈ ℕ^N.
     (Definition def.sf.sort (a)) -/
-noncomputable def monomialExp (a : Fin N → ℕ) : MvPolynomial (Fin N) R :=
+@[expose] noncomputable def monomialExp (a : Fin N → ℕ) : MvPolynomial (Fin N) R :=
   ∏ i, X i ^ a i
 
 /-- Sort a tuple in weakly decreasing order to get an N-partition.
     (Definition def.sf.sort (b)) -/
-def sortTuple (a : Fin N → ℕ) : NPartition N where
+@[expose] def sortTuple (a : Fin N → ℕ) : NPartition N where
   parts := fun i =>
     let sorted := (Finset.univ.val.map a).sort (· ≥ ·)
     if h : i.val < sorted.length then sorted.get ⟨i.val, h⟩ else 0

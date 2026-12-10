@@ -4,6 +4,7 @@ public import Theorem.Complex.ArchEpsilon
 public import Theorem.Polynomial.HonestLDatum
 public import Theorem.Measure.TateGlobalZeta
 public import Theorem.Set.HeckeEigenfunction
+public import Theorem.Matrix.CubicInduction_IotaTorus
 public import Def.LanglandsTunnell_ConverseData
 set_option autoImplicit false
 

@@ -38,24 +38,24 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpBernoulliCoeff (α β : ℝ) (k : ℕ) : ℝ :=
+@[expose] noncomputable def catalanExpBernoulliCoeff (α β : ℝ) (k : ℕ) : ℝ :=
   (-1 : ℝ) ^ (k + 1) *
     (Polynomial.aeval α (Polynomial.bernoulli (k + 1)) -
       Polynomial.aeval β (Polynomial.bernoulli (k + 1))) /
     ((k : ℝ) * (k + 1 : ℕ))
 
-noncomputable def catalanExpDiffCoeff (α β : ℝ) (r : ℕ) : ℝ :=
+@[expose] noncomputable def catalanExpDiffCoeff (α β : ℝ) (r : ℕ) : ℝ :=
   (-1 : ℝ) ^ (r + 1) * (α ^ r - β ^ r + β - α) / r
 
-noncomputable def catalanExpShiftInner (M j : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpShiftInner (M j : ℕ) (y : ℝ) : ℝ :=
   ∑ q ∈ Finset.range (M - j),
     (-1 : ℝ) ^ (q + 1) * ((j + q + 1).choose (q + 1) : ℝ) * y ^ (j + q + 2)
 
-noncomputable def catalanExpShiftTaylor (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpShiftTaylor (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   ∑ j ∈ Finset.range M,
     catalanExpBernoulliCoeff α β (j + 1) * catalanExpShiftInner M j y
 
-noncomputable def catalanExpDiffTaylor (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpDiffTaylor (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   ∑ j ∈ Finset.range M, catalanExpDiffCoeff α β (j + 2) * y ^ (j + 2)
 
 end MetaMathlibExt

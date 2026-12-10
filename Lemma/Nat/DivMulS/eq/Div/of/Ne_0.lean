@@ -1,5 +1,5 @@
 import Lemma.Nat.DivDiv.eq.Div_Mul
-import Theorem.Nat.EqDivMul.of.Ne_0
+import Lemma.Nat.EqDivMul.of.Ne_0
 open Nat
 
 

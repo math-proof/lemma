@@ -2,12 +2,12 @@
 module
 
 public import Def.NumberTheory.NicolNumber
-public import Theorem.Nat.NicolNumber
+public import Lemma.Nat.NicolNumber
 open MetaMathlibExt
 open scoped BigOperators
 
 public section
 
 example : IsNicolNumber 1 :=
-  test_t_nicol_two_one.isNicolNumber
+  Nat.NicolNumber test_t_nicol_two_one
 

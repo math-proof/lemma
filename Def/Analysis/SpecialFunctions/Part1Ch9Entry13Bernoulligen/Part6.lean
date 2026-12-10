@@ -65,7 +65,7 @@ open Filter Finset Topology MeasureTheory
 
 noncomputable section
 
-def entry13G (n : ℕ) (r x : ℝ) : ℝ :=
+@[expose] def entry13G (n : ℕ) (r x : ℝ) : ℝ :=
   -∑ j ∈ Finset.range (n + 1),
     entry13s j * (n.factorial : ℝ) / ((n - j).factorial : ℝ)
       * x ^ (n - j) * entry13C (j + 1) r x

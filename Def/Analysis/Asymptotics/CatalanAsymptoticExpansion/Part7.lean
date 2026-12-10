@@ -35,11 +35,11 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpLogStep (α β : ℝ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpLogStep (α β : ℝ) (y : ℝ) : ℝ :=
   Real.log (1 + α * y) - Real.log (1 + β * y) +
     (β - α) * Real.log (1 + y)
 
-noncomputable def catalanExpLogRemainder (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpLogRemainder (α β : ℝ) (M : ℕ) (y : ℝ) : ℝ :=
   (Real.log (1 + α * y) - catalanExpLogTaylor α (M + 1) y) -
     (Real.log (1 + β * y) - catalanExpLogTaylor β (M + 1) y) +
     (β - α) * (Real.log (1 + y) - catalanExpLogTaylor 1 (M + 1) y)

@@ -17,16 +17,6 @@
       <Search
         v-else-if="currentActivity === 'search' && settingsLoaded"
         :ref="$refs.Search"
-        :status="currentStatus"
-        :open-paths="searchOpenPaths"
-        :status-loaded="statusLoaded"
-        :initial-state="searchSidebarState"
-        @open-result="openSearchResult"
-        @open-editor="openSearchEditorFromChild"
-        @focus-path="searchFocusPath = $event"
-        @state="searchSidebarState = $event"
-        @after-mutation="afterMutation"
-        @notice="showNotice"
       />
 
       <!-- vertical sash: drag to resize the sidebar (Source Control) -->
@@ -270,11 +260,8 @@ const self = new Vue({
 				settingsTimer: null,
 				settingsDirty: false,   // a debounced save is pending (flushed on pagehide)
 				settingsBaseline: null, // snapshot last written to localStorage
-				// Search view: the query/results state is owned by Search.vue; the
-				// parent keeps the search editor tab, the hovered path (copy path),
-				// the details toggle, and history (persisted).
-				searchFocusPath: '',
-				searchSidebarState: null,
+				// Search view state (query/options/hover) is owned and persisted by
+				// Search.vue; the parent keeps only the search editor tabs below.
 				// Search editors are ordinary editor tabs, one per query:
 				// [{ id, query, options, results }]
 				searchEditors: [],
@@ -457,7 +444,6 @@ const self = new Vue({
 					id: e.id, query: e.query, options: e.options || {},
 				})),
 				searchEditorActiveId: this.searchEditorActiveId,
-				searchSidebar: this.searchSidebarState || {},
 				openCursorOffset: this.isPlainFile ? this.cursorOffset : 0,
 			};
 		},
@@ -972,13 +958,6 @@ const self = new Vue({
 					}
 					if (s[k] !== undefined) this[k] = s[k];
 				}
-				this.searchSidebarState = s.searchSidebar && typeof s.searchSidebar === 'object'
-					? s.searchSidebar : null;
-				// Older settings kept the details toggle as a top-level key.
-				const sidebar = { ...(this.searchSidebarState || {}) };
-				if (typeof sidebar.detailsOpen !== 'boolean' && typeof s.searchDetailsOpen === 'boolean')
-					sidebar.detailsOpen = s.searchDetailsOpen;
-				if (Object.keys(sidebar).length) this.searchSidebarState = sidebar;
 				// Restore the editor tabs: one italic preview (diff) plus pinned files.
 				const pf = s.previewFile;
 				this.previewTab = previewTabSetting(pf);
@@ -1487,24 +1466,6 @@ const self = new Vue({
 		toggleSidebar() {
 			this.ActivityBar?.toggleSidebar?.();
 		},
-			/* Search.vue asks the parent to open its result set in the main editor.
-			   One search tab per distinct query: re-opening a query reveals and
-			   refreshes the existing tab instead of duplicating it. */
-			openSearchEditorFromChild({ query, results, options }) {
-				const q = String(query || '').trim();
-				if (!q) return;
-				const existing = this.searchEditors.find((e) => String(e.query || '').trim() === q);
-				if (existing) {
-					this.updateSearchEditor(existing.id, { results, options: options || existing.options || {} });
-					this.searchEditorActiveId = existing.id;
-				} else {
-					const id = `se-${++this.searchEditorSeq}`;
-					this.searchEditors = [...this.searchEditors, { id, query, options: options || {}, results }];
-					this.searchEditorActiveId = id;
-				}
-				this.trimOpenEditors();
-				this.restorePanelForEditor();
-			},
 			/* Enter in the search editor: adopt the edited query/filters and re-run. */
 			onSearchEditorRun({ query, options }) {
 				const ed = this.activeSearchEditor;
@@ -1743,18 +1704,25 @@ const self = new Vue({
 				this.saveFile();
 				return;
 			}
-			// VSCode "Copy Path of Active File" (Shift+Alt+C) while editing the
-			// right (Working Tree) comparison cell or a plain single-file editor:
-			// copy the path relative to the repo root. In the Search sidebar it
-			// copies the path of the result row under the pointer (or the active
-			// editor if none).
+			// VSCode "Copy Path of Active File" (Shift+Alt+C). The active editor
+			// wins whenever the editor or its tab strip has focus. A search result
+			// row under the pointer is copied only while the Search sidebar itself
+			// owns focus (its input/results); Search also clears that hover path on
+			// mouseleave/unmount, so a stale hover can never override the open file.
 			if (e.altKey && e.shiftKey && (e.key === 'c' || e.key === 'C')) {
 				const el = document.activeElement;
 				const inDiffCell = el && el.matches && el.matches('td.code.new[contenteditable="true"]');
 				const inPlain = !!(el && el.closest && el.closest('.plain-editor'));
 				const inSearch = this.currentActivity === 'search';
-				const target = (inSearch && this.searchFocusPath)
-					|| ((inDiffCell || inPlain || inSearch) && this.selected ? this.selected.path : null);
+				const searchFocused = !!(el && el.closest && el.closest('.search-view'));
+				let target = null;
+				if (inDiffCell || inPlain) {
+					target = this.selected ? this.selected.path : null;
+				} else if (inSearch && searchFocused) {
+					target = this.Search?.searchFocusPath || (this.selected ? this.selected.path : null);
+				} else if (this.selected) {
+					target = this.selected.path;
+				}
 				if (target) {
 					e.preventDefault();
 					this.copyPathToClipboard(target);
@@ -1999,10 +1967,8 @@ const {
 	rightSelRange,
 	plainText, plainCaret, onPlainInput, onEditorCursor,
 	cursorLine, cursorCol, fileLanguage, onRightCursor,
-	searchFocusPath,
-	searchSidebarState, statusLoaded, settingsLoaded,
+	settingsLoaded,
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
-	searchOpenPaths, openSearchEditorFromChild,
 	openSearchResult, onSearchEditorRun,
 	missingPaths,
 	quickOpen,

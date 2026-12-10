@@ -6,53 +6,6 @@
   "suggestion": [
     "EqNormInv_InvNorm"
   ],
-  "dag": [
-    [
-      {
-        "token": "Eq"
-      },
-      {
-        "token": "Norm"
-      },
-      {
-        "token": "Inv"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "group": [
-          2,
-          3
-        ]
-      },
-      {
-        "group": [
-          1,
-          4
-        ]
-      },
-      {
-        "group": [
-          1,
-          3
-        ]
-      },
-      {
-        "group": [
-          2,
-          6
-        ]
-      },
-      {
-        "sequence": [
-          0,
-          5,
-          7
-        ]
-      }
-    ]
-  ],
   "json": {
     "Eq": [
       {

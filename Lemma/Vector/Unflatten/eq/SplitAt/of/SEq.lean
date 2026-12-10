@@ -1,7 +1,6 @@
-import Def.Data.Vector.Basic.Part2
-import Instance.Data.Vector.Vector
 import Lemma.Bool.EqCast.of.SEq
-open Bool
+import Lemma.Vector.SplitAt.eq.UnflattenCast
+open Bool Vector
 
 
 @[path]
@@ -20,6 +19,21 @@ private lemma main
   congr
   apply Eq_Cast.of.SEq h
 
+@[path]
+private lemma Fun
+  {s : List ℕ}
+  {d : Fin s.length}
+  {v : Fin s.prod → α}
+  {v' : Fin ((s.take d).prod * (s.drop d).prod) → α}
+-- given
+  (h : v'.SEq v) :
+-- imply
+  v'.unflatten = v.splitAt d := by
+-- proof
+  rw [SplitAt.eq.UnflattenCast.fun v d]
+  congr 1
+  exact Eq_Cast.of.SEq (Vector := fun k => Fin k → α) h
+
 
 -- created on 2025-07-08
--- updated on 2026-11-20
+-- updated on 2026-12-10

@@ -8,48 +8,6 @@
     "IffSEqS",
     "Iff_SEq"
   ],
-  "dag": [
-    [
-      {
-        "token": "IffSEqS"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "sequence": [
-          0,
-          1,
-          1
-        ]
-      }
-    ],
-    [
-      {
-        "token": "Iff"
-      },
-      {
-        "token": "SEq"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "group": [
-          1,
-          2,
-          2
-        ]
-      },
-      {
-        "sequence": [
-          0,
-          3,
-          3
-        ]
-      }
-    ]
-  ],
   "json": {
     "Iff": [
       {

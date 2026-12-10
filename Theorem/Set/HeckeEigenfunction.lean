@@ -1,6 +1,7 @@
 module
 
 public import Theorem.Measure.CarrierPins
+public import Def.AutomorphicForm_HeckeEigenfunction
 public import Def.AutomorphicForm_HeckeEigensystem
 public import Theorem.Matrix.AdelicLevel
 public import Instance.AbstractHeckeOperator
@@ -8,7 +9,7 @@ public import Def.AbstractHeckeOperator_Main
 public import Theorem.AbstractHeckeOperator_Main
 public import Abbrev.AutomorphicForm_HeckeEigenfunction
 
-public noncomputable section
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -24,27 +25,21 @@ section Defs
 variable (F : Type) [Field F] [NumberField F]
 
 
-@[simp] public theorem rightTranslationEmbed_smul_apply (g x : AdelicGL2 (𝓞 F) F)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) :
-    (rightTranslationEmbed F g • φ) x = φ (x * g) := rfl
-
-
 def rightTranslationEmbed : AdelicGL2 (𝓞 F) F →* RightTranslationGroup F where
   toFun g := DomMulAct.mk (MulOpposite.op g)
   map_one' := rfl
   map_mul' _ _ := rfl
 
-@[simp] theorem rightTranslationEmbed_smul_apply (g x : AdelicGL2 (𝓞 F) F)
+@[simp] public theorem rightTranslationEmbed_smul_apply (g x : AdelicGL2 (𝓞 F) F)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     (rightTranslationEmbed F g • φ) x = φ (x * g) := rfl
 
-def uniformizerIdele (v : HeightOneSpectrum (𝓞 F)) : (AdeleRing (𝓞 F) F)ˣ :=
-  Units.map (finIncl (𝓞 F) F) (localUnit (𝓞 F) F v (uniformizerUnit F v))
-
+variable {F} in
 def levelRT (pins : CarrierPins F) (N : Ideal (𝓞 F)) :
     Subgroup (RightTranslationGroup F) :=
   (pins.U N).map (rightTranslationEmbed F)
 
+variable {F} in
 def IsHeckeEigenfunctionOf (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) (Φ : HeckeEigensystem F ℂ) : Prop :=
   ∃ hmem : φ ∈ fixedPoints (levelRT pins Φ.level) (AdelicGL2 (𝓞 F) F → ℂ),
@@ -61,6 +56,10 @@ def IsHeckeEigenfunctionOf (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
       ∧ ∃ hz : uniformizerIdele F v ∈ pins.Z,
           Φ.b v = (Nat.card ((𝓞 F) ⧸ v.asIdeal) : ℂ)
             * ((ξ ⟨uniformizerIdele F v, hz⟩ : ℂˣ) : ℂ)
+
+end Defs
+
+variable {F : Type} [Field F] [NumberField F]
 
 public theorem agreesAwayFromFinite_of_level_eq {pins : CarrierPins F} {ξ : pins.Z →* ℂˣ}
     {φ : AdelicGL2 (𝓞 F) F → ℂ} {Φ Φ' : HeckeEigensystem F ℂ}
@@ -92,9 +91,6 @@ public theorem agreesAwayFromFinite_of_level_eq {pins : CarrierPins F} {ξ : pin
     simp only [Pi.smul_apply, smul_eq_mul] at hpt
     exact mul_right_cancel₀ hx₀ hpt
   · exact hb.trans hb'.symm
-
-end IsHeckeEigenfunctionOf
-
 
 public theorem isHeckeEigenfunctionOf_zero_inhabitant :
     ∃ (pins : CarrierPins ℚ) (ξ : pins.Z →* ℂˣ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)

@@ -31,7 +31,7 @@ private lemma Fun
   simp only [Function.SEq]
   constructor
   .
-    exact (EqMin_SubMulS m n i).symm
+    exact (EqMin_SubMulS n i).symm
   .
     apply HEq.of.Val.fun
     apply ValGet.eq.ValArraySliceFlatten.fun

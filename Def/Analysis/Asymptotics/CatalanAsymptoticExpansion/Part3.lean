@@ -38,7 +38,7 @@ namespace MetaMathlibExt
 
 open scoped BigOperators
 
-noncomputable def catalanExpLogTaylor (a : ℝ) (N : ℕ) (y : ℝ) : ℝ :=
+@[expose] noncomputable def catalanExpLogTaylor (a : ℝ) (N : ℕ) (y : ℝ) : ℝ :=
   ∑ i ∈ Finset.range N,
     (-1 : ℝ) ^ i * a ^ (i + 1) / (i + 1 : ℕ) * y ^ (i + 1)
 

@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.Enumerative.MarkedStepInAMarkedDyckPath.Part2
-public import Theorem.Finset.Enumerative.MarkedStepInAMarkedDyckPath
+public import Lemma.Finset.Enumerative.MarkedStepInAMarkedDyckPath
 
 public section
 

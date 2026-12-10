@@ -1,6 +1,6 @@
 module
 public import Theorem.Analysis.Asymptotics.CatalanAsymptoticExpansion.Part8
-public import Theorem.Real.Asymptotics.CatalanAsymptoticExpansion
+public import Lemma.Real.Asymptotics.CatalanAsymptoticExpansion
 
 
 public section

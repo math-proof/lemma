@@ -6,52 +6,6 @@
   "suggestion": [
     "Sum_Mul_PartitionCountSub"
   ],
-  "dag": [
-    [
-      {
-        "token": "Sum"
-      },
-      {
-        "token": "_"
-      },
-      {
-        "token": "Mul"
-      },
-      {
-        "token": "PartitionCount"
-      },
-      {
-        "token": "Sub"
-      },
-      {
-        "group": [
-          4,
-          1,
-          1
-        ]
-      },
-      {
-        "group": [
-          3,
-          5
-        ]
-      },
-      {
-        "group": [
-          2,
-          1,
-          6
-        ]
-      },
-      {
-        "sequence": [
-          0,
-          1,
-          7
-        ]
-      }
-    ]
-  ],
   "json": {
     "Sum": [
       {

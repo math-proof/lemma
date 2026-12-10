@@ -49,7 +49,7 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoExtendDerivationHom
+@[expose] def adoExtendDerivationHom
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
     LieDerivation K L L →ₗ⁅K⁆
       Module.End K (UniversalEnvelopingAlgebra K L) where
@@ -59,7 +59,7 @@ def adoExtendDerivationHom
       map_smul' := adoExtendDerivation_smul }
   map_lie' := fun {D E} => adoExtendDerivation_lie D E
 
-def adoIdealAd
+@[expose] def adoIdealAd
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (I : LieIdeal K L) : L →ₗ⁅K⁆ LieDerivation K I I where
   toLinearMap :=
@@ -84,13 +84,13 @@ def adoIdealAd
     ext z
     exact lie_lie x y z.1
 
-def adoLeftRegularLie
+@[expose] def adoLeftRegularLie
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L] :
     L →ₗ⁅K⁆ Module.End K (UniversalEnvelopingAlgebra K L) :=
   (Algebra.lmul K (UniversalEnvelopingAlgebra K L)).toLieHom.comp
     (UniversalEnvelopingAlgebra.ι K)
 
-def adoSemidirectRepresentation
+@[expose] def adoSemidirectRepresentation
     {K I H : Type*} [Field K] [LieRing I] [LieAlgebra K I]
     [LieRing H] [LieAlgebra K H] (ψ : H →ₗ⁅K⁆ LieDerivation K I I) :
     (I ⋊⁅ψ⁆ H) →ₗ⁅K⁆ Module.End K (UniversalEnvelopingAlgebra K I) where

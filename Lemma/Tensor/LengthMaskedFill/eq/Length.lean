@@ -16,5 +16,20 @@ private lemma main
   split_ifs
   repeat grind
 
+@[path]
+private lemma ndarray
+  [Zero α]
+-- given
+  (X : NDArray α s)
+  (d : ℤ)
+  (cmp : ℤ → ℤ → Bool) :
+-- imply
+  (X.masked_fill d cmp).length = X.length := by
+-- proof
+  cases s <;>
+  ·
+    simp [NDArray.length]
+
 
 -- created on 2026-07-29
+-- updated on 2026-12-10

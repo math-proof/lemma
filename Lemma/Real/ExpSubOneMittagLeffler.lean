@@ -3,18 +3,18 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.Analysis.SpecialFunctions.ExpSubOneMittagLeffler.Part3
 open scoped BigOperators
+open MetaMathlibExt
 open Complex
 
 
-public section
+@[expose] public section
 
-namespace MetaMathlibExt
 
 /--
 [ExpSubOneMittagLeffler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-theorem one_div_exp_sub_one_eq_tsum_eq_lemma
+private lemma main
 -- given
   (u : ℝ)
   (hu : u ≠ 0) :
@@ -109,40 +109,34 @@ theorem one_div_exp_sub_one_eq_tsum_eq_lemma
   have hr := Complex.ofReal_inj.mp hscaled
   linarith
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOnePole_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOnePole_pos_eq_lemma (m : ℕ) : 0 < expSubOnePole m := by
+private lemma expSubOnePole_pos_eq_lemma (m : ℕ) : 0 < expSubOnePole m := by
   unfold expSubOnePole
   positivity
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneBound_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneBound_nonneg_eq_lemma (N : ℕ) : 0 ≤ expSubOneBound N := by
+private lemma expSubOneBound_nonneg_eq_lemma (N : ℕ) : 0 ≤ expSubOneBound N := by
   unfold expSubOneBound
   exact mul_nonneg (by positivity) (tsum_nonneg fun m =>
     inv_nonneg.mpr (pow_nonneg (expSubOnePole_pos m).le _))
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOnePole_inv_pow_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOnePole_inv_pow_summable_eq_lemma (q : ℕ) (hq : 2 ≤ q) :
+private lemma expSubOnePole_inv_pow_summable_eq_lemma (q : ℕ) (hq : 2 ≤ q) :
   Summable (fun m : ℕ => (expSubOnePole m ^ q)⁻¹) := by
   have hs : Summable (fun m : ℕ => 1 / (((m + 1 : ℕ) : ℝ) ^ q)) := by
     simpa only [Nat.cast_add, Nat.cast_one] using
@@ -155,15 +149,13 @@ private theorem expSubOnePole_inv_pow_summable_eq_lemma (q : ℕ) (hq : 2 ≤ q)
   rw [mul_pow]
   field_simp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderTerm_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
+private lemma expSubOneRemainderTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
   |expSubOneRemainderTerm N v m| ≤
     2 * |v| ^ (2 * N + 1) * (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
   have ha := expSubOnePole_pos m
@@ -189,15 +181,13 @@ private theorem expSubOneRemainderTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) (m : 
       rw [← pow_add]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderTerm_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderTerm_summable_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainderTerm_summable_eq_lemma (N : ℕ) (v : ℝ) :
   Summable (expSubOneRemainderTerm N v) := by
   have hw := expSubOnePole_inv_pow_summable (2 * N + 2) (by omega)
   have hmajorant := hw.mul_left (2 * |v| ^ (2 * N + 1))
@@ -205,15 +195,13 @@ private theorem expSubOneRemainderTerm_summable_eq_lemma (N : ℕ) (v : ℝ) :
     rw [Real.norm_eq_abs]
     exact expSubOneRemainderTerm_abs_le N v m
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderTerm_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderTerm_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
+private lemma expSubOneRemainderTerm_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
   HasDerivAt (fun y => expSubOneRemainderTerm N y m)
     (expSubOneRemainderDerivTerm N v m) v := by
   let a := expSubOnePole m
@@ -240,15 +228,13 @@ private theorem expSubOneRemainderTerm_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) (
   field_simp [ha, hd]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderDerivTerm_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderDerivTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
+private lemma expSubOneRemainderDerivTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
   |expSubOneRemainderDerivTerm N v m| ≤
     2 * (2 * N + 3 : ℕ) * |v| ^ (2 * N) *
       (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
@@ -305,15 +291,13 @@ private theorem expSubOneRemainderDerivTerm_abs_le_eq_lemma (N : ℕ) (v : ℝ) 
       rw [pow_add]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderDerivTerm_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderDerivTerm_summable_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainderDerivTerm_summable_eq_lemma (N : ℕ) (v : ℝ) :
   Summable (expSubOneRemainderDerivTerm N v) := by
   have hw := expSubOnePole_inv_pow_summable (2 * N + 2) (by omega)
   have hm := hw.mul_left (2 * (2 * N + 3 : ℕ) * |v| ^ (2 * N))
@@ -321,15 +305,13 @@ private theorem expSubOneRemainderDerivTerm_summable_eq_lemma (N : ℕ) (v : ℝ
     rw [Real.norm_eq_abs]
     exact expSubOneRemainderDerivTerm_abs_le N v m
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) :
   HasDerivAt (expSubOneRemainder N)
     (∑' m : ℕ, expSubOneRemainderDerivTerm N v m) v := by
   let R := |v| + 1
@@ -366,15 +348,13 @@ private theorem expSubOneRemainder_hasDerivAt_eq_lemma (N : ℕ) (v : ℝ) :
             (inv_nonneg.mpr (pow_nonneg (expSubOnePole_pos m).le _)))
     hv (expSubOneRemainderTerm_summable N v) hv
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_deriv_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_deriv_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_deriv_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
   |∑' m : ℕ, expSubOneRemainderDerivTerm N v m| ≤
     2 * (2 * N + 3 : ℕ) * |v| ^ (2 * N) *
       ∑' m : ℕ, (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
@@ -394,15 +374,13 @@ private theorem expSubOneRemainder_deriv_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
       ∑' m : ℕ, (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
       rw [tsum_mul_left]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_deriv_abs_le_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_deriv_abs_le_bound_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_deriv_abs_le_bound_eq_lemma (N : ℕ) (v : ℝ) :
   |∑' m : ℕ, expSubOneRemainderDerivTerm N v m| ≤
     expSubOneBound N * |v| ^ (2 * N) := by
   calc
@@ -414,15 +392,13 @@ private theorem expSubOneRemainder_deriv_abs_le_bound_eq_lemma (N : ℕ) (v : �
       unfold expSubOneBound
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_abs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
   |expSubOneRemainder N v| ≤
     2 * |v| ^ (2 * N + 1) * ∑' m : ℕ, (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
   have hr := expSubOneRemainderTerm_summable N v
@@ -442,15 +418,13 @@ private theorem expSubOneRemainder_abs_le_eq_lemma (N : ℕ) (v : ℝ) :
       ∑' m : ℕ, (expSubOnePole m ^ (2 * N + 2))⁻¹ := by
       rw [tsum_mul_left]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_abs_le_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_abs_le_bound_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_abs_le_bound_eq_lemma (N : ℕ) (v : ℝ) :
   |expSubOneRemainder N v| ≤ expSubOneBound N * |v| ^ (2 * N + 1) := by
   calc
     |expSubOneRemainder N v| ≤
@@ -475,27 +449,23 @@ private theorem expSubOneRemainder_abs_le_bound_eq_lemma (N : ℕ) (v : ℝ) :
             |v| ^ (2 * N + 1) :=
           mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hc hW) hp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderTerm_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderTerm_zero_eq_lemma (v : ℝ) (m : ℕ) :
+private lemma expSubOneRemainderTerm_zero_eq_lemma (v : ℝ) (m : ℕ) :
   expSubOneRemainderTerm 0 v m = expSubOneKernelTerm v m := by
   simp [expSubOneRemainderTerm, expSubOneKernelTerm]
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainderTerm_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainderTerm_succ_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
+private lemma expSubOneRemainderTerm_succ_eq_lemma (N : ℕ) (v : ℝ) (m : ℕ) :
   expSubOneRemainderTerm N v m =
     2 * (-1 : ℝ) ^ N * v ^ (2 * N + 1) / expSubOnePole m ^ (2 * N + 2) +
       expSubOneRemainderTerm (N + 1) v m := by
@@ -505,29 +475,25 @@ private theorem expSubOneRemainderTerm_succ_eq_lemma (N : ℕ) (v : ℝ) (m : �
   field_simp [ha, hd]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneKernelCoeff_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneKernelCoeff_summable_eq_lemma (n : ℕ) :
+private lemma expSubOneKernelCoeff_summable_eq_lemma (n : ℕ) :
   Summable (expSubOneKernelCoeff n) := by
   unfold expSubOneKernelCoeff
   simpa only [div_eq_mul_inv] using
     (expSubOnePole_inv_pow_summable (2 * n + 2) (by omega)).mul_left (2 * (-1 : ℝ) ^ n)
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOne_tsum_one_div_succ_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOne_tsum_one_div_succ_pow_eq_lemma (k : ℕ) (hk : 1 ≤ k) :
+private lemma expSubOne_tsum_one_div_succ_pow_eq_lemma (k : ℕ) (hk : 1 ≤ k) :
   (∑' m : ℕ, 1 / (((m + 1 : ℕ) : ℝ) ^ (2 * k))) =
     (-1 : ℝ) ^ (k + 1) * 2 ^ (2 * k - 1) * Real.pi ^ (2 * k) *
       (bernoulli (2 * k) : ℝ) / ((2 * k).factorial : ℝ) := by
@@ -539,15 +505,13 @@ private theorem expSubOne_tsum_one_div_succ_pow_eq_lemma (k : ℕ) (hk : 1 ≤ k
   simp [zero_pow hk2] at hdecomp
   simpa only [Nat.cast_add, Nat.cast_one, one_div] using hdecomp
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneKernelCoeff_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneKernelCoeff_tsum_eq_lemma (n : ℕ) :
+private lemma expSubOneKernelCoeff_tsum_eq_lemma (n : ℕ) :
   (∑' m : ℕ, expSubOneKernelCoeff n m) =
     (bernoulli (2 * n + 2) : ℝ) / ((2 * n + 2).factorial : ℝ) := by
   let k := n + 1
@@ -585,15 +549,13 @@ private theorem expSubOneKernelCoeff_tsum_eq_lemma (n : ℕ) :
         show 2 * n + 2 = (2 * n + 1) + 1 by omega, pow_succ]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_succ_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_succ_eq_lemma (N : ℕ) (v : ℝ) :
   expSubOneRemainder N v =
     (bernoulli (2 * N + 2) : ℝ) / ((2 * N + 2).factorial : ℝ) *
       v ^ (2 * N + 1) + expSubOneRemainder (N + 1) v := by
@@ -626,15 +588,13 @@ private theorem expSubOneRemainder_succ_eq_lemma (N : ℕ) (v : ℝ) :
       rw [expSubOneKernelCoeff_tsum]
       ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneKernel_tsum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneKernel_tsum_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneKernel_tsum_eq_lemma (N : ℕ) (v : ℝ) :
   (∑' m : ℕ, expSubOneKernelTerm v m) =
     (∑ n ∈ Finset.range N,
       (bernoulli (2 * n + 2) : ℝ) / ((2 * n + 2).factorial : ℝ) *
@@ -650,15 +610,13 @@ private theorem expSubOneKernel_tsum_eq_lemma (N : ℕ) (v : ℝ) :
     rw [ih, expSubOneRemainder_succ, Finset.sum_range_succ]
     ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneKernelTerm_eq_mittag](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneKernelTerm_eq_mittag_eq_lemma (v : ℝ) (m : ℕ) :
+private lemma expSubOneKernelTerm_eq_mittag_eq_lemma (v : ℝ) (m : ℕ) :
   expSubOneKernelTerm v m =
     2 * v / (v ^ 2 + 4 * Real.pi ^ 2 * (m + 1 : ℕ) ^ 2) := by
   unfold expSubOneKernelTerm expSubOnePole
@@ -666,15 +624,13 @@ private theorem expSubOneKernelTerm_eq_mittag_eq_lemma (v : ℝ) (m : ℕ) :
   congr 2
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneKernel_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneKernel_eq_lemma (N : ℕ) (v : ℝ) (hv : v ≠ 0) :
+private lemma expSubOneKernel_eq_lemma (N : ℕ) (v : ℝ) (hv : v ≠ 0) :
   1 / (Real.exp v - 1) - 1 / v + 1 / 2 -
     ∑ n ∈ Finset.range N,
       (bernoulli (2 * n + 2) : ℝ) / ((2 * n + 2).factorial : ℝ) *
@@ -685,15 +641,13 @@ private theorem expSubOneKernel_eq_lemma (N : ℕ) (v : ℝ) (hv : v ≠ 0) :
   rw [hmittag, expSubOneKernel_tsum_eq]
   ring
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [expSubOneRemainder_eq_oneDivExpSubOneLaurentRemainder](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-private theorem expSubOneRemainder_eq_oneDivExpSubOneLaurentRemainder_eq_lemma (N : ℕ) (v : ℝ) :
+private lemma expSubOneRemainder_eq_oneDivExpSubOneLaurentRemainder_eq_lemma (N : ℕ) (v : ℝ) :
   expSubOneRemainder N v = oneDivExpSubOneLaurentRemainder N v := by
   by_cases hv : v = 0
   · subst v
@@ -701,15 +655,13 @@ private theorem expSubOneRemainder_eq_oneDivExpSubOneLaurentRemainder_eq_lemma (
   · simp only [oneDivExpSubOneLaurentRemainder, hv, ↓reduceIte]
     exact (expSubOneKernel_eq N v hv).symm
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ExpSubOneMittagLeffler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-theorem differentiable_oneDivExpSubOneLaurentRemainder_eq_lemma
+private lemma differentiable_oneDivExpSubOneLaurentRemainder_eq_lemma
 -- given
   (N : ℕ) :
 -- imply
@@ -721,15 +673,13 @@ theorem differentiable_oneDivExpSubOneLaurentRemainder_eq_lemma
   rw [hfun]
   exact fun v => (expSubOneRemainder_hasDerivAt N v).differentiableAt
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ExpSubOneMittagLeffler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-theorem oneDivExpSubOneLaurentRemainder_abs_le_eq_lemma
+private lemma oneDivExpSubOneLaurentRemainder_abs_le_eq_lemma
 -- given
   (N : ℕ)
   (v : ℝ) :
@@ -742,15 +692,13 @@ theorem oneDivExpSubOneLaurentRemainder_abs_le_eq_lemma
   rw [← expSubOneRemainder_eq_oneDivExpSubOneLaurentRemainder]
   simpa only [expSubOneBound, expSubOnePole] using expSubOneRemainder_abs_le_bound N v
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ExpSubOneMittagLeffler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-theorem abs_deriv_oneDivExpSubOneLaurentRemainder_le_eq_lemma
+private lemma abs_deriv_oneDivExpSubOneLaurentRemainder_le_eq_lemma
 -- given
   (N : ℕ)
   (v : ℝ) :
@@ -766,15 +714,13 @@ theorem abs_deriv_oneDivExpSubOneLaurentRemainder_le_eq_lemma
   rw [hfun, (expSubOneRemainder_hasDerivAt N v).deriv]
   simpa only [expSubOneBound, expSubOnePole] using expSubOneRemainder_deriv_abs_le_bound N v
 
-end MetaMathlibExt
 
-namespace MetaMathlibExt
 
 /--
 [ExpSubOneMittagLeffler](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/ExpSubOneMittagLeffler.lean)
 -/
 @[path]
-theorem abs_one_div_exp_sub_one_sub_laurent_le_eq_lemma
+private lemma abs_one_div_exp_sub_one_sub_laurent_le_eq_lemma
 -- given
   (N : ℕ) :
 -- imply
@@ -800,7 +746,6 @@ theorem abs_one_div_exp_sub_one_sub_laurent_le_eq_lemma
     _ = C * |v| ^ (2 * N + 1) := by
       unfold C
       ring
-end MetaMathlibExt
 
 
 

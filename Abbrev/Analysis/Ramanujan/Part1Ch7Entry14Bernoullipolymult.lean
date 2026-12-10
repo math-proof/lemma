@@ -4,7 +4,7 @@ public import Theorem.Analysis.Ramanujan.Part1Ch7DirichletBeta
 public import Theorem.Complex.Part1Ch7DirichletBeta
 public import Theorem.Real.Part1Ch7Entry13Bernoullipolyadd
 public import Theorem.Real.Ramanujan.Part1Ch7Entry14Bernoulliasymptotic
-public import Theorem.Real.ExpSubOneMittagLeffler
+public import Lemma.Real.ExpSubOneMittagLeffler
 public import Def.Analysis.Ramanujan.Part1Ch7Entry13Bernoullipolyadd
 public import Def.Analysis.Ramanujan.Part1Ch7Entry14Bernoulliasymptotic
 public import Mathlib.Analysis.Calculus.Deriv.Slope

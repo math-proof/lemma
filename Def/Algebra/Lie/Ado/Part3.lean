@@ -49,7 +49,7 @@ representations from quotients of universal enveloping algebras, then uses the L
 
 namespace MathlibExt.Algebra.Lie.LandmarkWanted
 
-def adoDerivationToSquareZero
+@[expose] def adoDerivationToSquareZero
     {K A : Type*} [Field K] [Ring A] [Algebra K A]
     (d : A →ₗ[K] A) (hd : ∀ u v, d (u * v) = u * d v + d u * v) :
     A →ₐ[K] TrivSqZeroExt A A := by

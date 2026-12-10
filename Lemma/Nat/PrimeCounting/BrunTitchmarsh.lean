@@ -5,15 +5,14 @@ public import Def.NumberTheory.PrimeCounting.BrunTitchmarsh
 open MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 
-public section
+@[expose] public section
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
-[btLogSevenUpper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLogSevenUpper :
+private lemma main :
   Real.log 7 < (8 * Real.log 2 + 4 * Real.log 3) / 5 := by
   have hpow : (7 : ℝ) ^ 5 < 2 ^ 8 * 3 ^ 4 := by norm_num
   have hlog : Real.log ((7 : ℝ) ^ 5) < Real.log ((2 : ℝ) ^ 8 * 3 ^ 4) :=
@@ -23,15 +22,13 @@ private theorem btLogSevenUpper :
   norm_num at hlog ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_hasDerivAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_hasDerivAt (α β v : ℝ) (hv : v ≠ 0) :
+private lemma btSieveFunction_hasDerivAt (α β v : ℝ) (hv : v ≠ 0) :
   HasDerivAt (btSieveFunction α β)
     ((α * v + β * (1 - Real.log v)) / v ^ 2) v := by
   have hdiv : HasDerivAt (fun w : ℝ => β / w) (-β / v ^ 2) v := by
@@ -47,15 +44,13 @@ private theorem btSieveFunction_hasDerivAt (α β v : ℝ) (hv : v ≠ 0) :
   · field_simp
     ring
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_twenty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_twenty :
+private lemma btSieveFunction_twenty :
   btSieveFunction (1 / 4) (3 / 2) 20 < 1 := by
   have hlog : Real.log (20 : ℝ) = 2 * Real.log 2 + Real.log 5 := by
     rw [show (20 : ℝ) = 2 ^ 2 * 5 by norm_num,
@@ -67,15 +62,13 @@ private theorem btSieveFunction_twenty :
   norm_num at h2 h5 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_eighteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_eighteen :
+private lemma btSieveFunction_eighteen :
   btSieveFunction (1 / 6) 3 18 < 1 := by
   have hlog : Real.log (18 : ℝ) = Real.log 2 + 2 * Real.log 3 := by
     rw [show (18 : ℝ) = 2 * 3 ^ 2 by norm_num,
@@ -87,15 +80,13 @@ private theorem btSieveFunction_eighteen :
   norm_num at h2 h3 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_twoSeventy](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_twoSeventy :
+private lemma btSieveFunction_twoSeventy :
   btSieveFunction (1 / 6) 3 270 < 1 := by
   have hlog : Real.log (270 : ℝ) =
     Real.log 2 + 3 * Real.log 3 + Real.log 5 := by
@@ -110,15 +101,13 @@ private theorem btSieveFunction_twoSeventy :
   norm_num at h2 h3 h5 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_fortyTwo](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_fortyTwo :
+private lemma btSieveFunction_fortyTwo :
   btSieveFunction (2 / 15) (11 / 2) 42 < 1 := by
   have hlog : Real.log (42 : ℝ) =
     Real.log 2 + Real.log 3 + Real.log 7 := by
@@ -128,19 +117,17 @@ private theorem btSieveFunction_fortyTwo :
   rw [btSieveFunction, hlog]
   have h2 := Real.log_two_lt_d9
   have h3 := Real.log_three_lt_d9
-  have h7 := btLogSevenUpper
+  have h7 := main
   norm_num at h2 h3 h7 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_thousand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_thousand :
+private lemma btSieveFunction_thousand :
   btSieveFunction (2 / 15) (11 / 2) 1000 < 1 := by
   have hlog : Real.log (1000 : ℝ) =
     3 * (Real.log 2 + Real.log 5) := by
@@ -153,15 +140,13 @@ private theorem btSieveFunction_thousand :
   norm_num at h2 h5 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_sevenHundred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_sevenHundred :
+private lemma btSieveFunction_sevenHundred :
   btSieveFunction (96 / 1001) 35 700 < 1 := by
   have hlog : Real.log (700 : ℝ) =
     Real.log 7 + 2 * (Real.log 2 + Real.log 5) := by
@@ -173,19 +158,17 @@ private theorem btSieveFunction_sevenHundred :
   have h2 := Real.log_two_lt_d9
   have h3 := Real.log_three_lt_d9
   have h5 := Real.log_five_lt_d9
-  have h7 := btLogSevenUpper
+  have h7 := main
   norm_num at h2 h3 h5 h7 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_twentyThousand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_twentyThousand :
+private lemma btSieveFunction_twentyThousand :
   btSieveFunction (96 / 1001) 35 20000 < 1 := by
   have hlog : Real.log (20000 : ℝ) =
     5 * Real.log 2 + 4 * Real.log 5 := by
@@ -198,15 +181,13 @@ private theorem btSieveFunction_twentyThousand :
   norm_num at h2 h5 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveDerivNumerator_mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveDerivNumerator_mono {α β x y : ℝ}
+private lemma btSieveDerivNumerator_mono {α β x y : ℝ}
   (hα : 0 < α) (hβ : 0 < β) (hx : β / α ≤ x) (hxy : x ≤ y) :
   α * x + β * (1 - Real.log x) ≤
     α * y + β * (1 - Real.log y) := by
@@ -228,15 +209,13 @@ private theorem btSieveDerivNumerator_mono {α β x y : ℝ}
     exact hfirst.trans hsecond
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_le_max_endpoints](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_le_max_endpoints {α β L U v : ℝ}
+private lemma btSieveFunction_le_max_endpoints {α β L U v : ℝ}
   (hα : 0 < α) (hβ : 0 < β) (hturn : β / α ≤ L)
   (hLv : L ≤ v) (hvU : v ≤ U) :
   btSieveFunction α β v ≤
@@ -280,15 +259,13 @@ private theorem btSieveFunction_le_max_endpoints {α β L U v : ℝ}
         exact div_nonneg (hsign'.trans hnum) (sq_nonneg x)
     exact (hmono ⟨le_rfl, hvU⟩ ⟨hvU, le_rfl⟩ hvU).trans (le_max_right _ _)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btFirstDerivNumerator_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btFirstDerivNumerator_pos {v : ℝ} (hv : 0 < v) :
+private lemma btFirstDerivNumerator_pos {v : ℝ} (hv : 0 < v) :
   0 < (1 / 4 : ℝ) * v + (3 / 2) * (1 - Real.log v) := by
   have hlog6 : Real.log (6 : ℝ) < 2 := by
     rw [show (6 : ℝ) = 2 * 3 by norm_num,
@@ -303,15 +280,13 @@ private theorem btFirstDerivNumerator_pos {v : ℝ} (hv : 0 < v) :
   norm_num at hratio ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_firstRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_firstRange {v : ℝ} (hv : 1 < v) (hv20 : v ≤ 20) :
+private lemma btSieveFunction_firstRange {v : ℝ} (hv : 1 < v) (hv20 : v ≤ 20) :
   btSieveFunction (1 / 4) (3 / 2) v < 1 := by
   have hmono : MonotoneOn (btSieveFunction (1 / 4) (3 / 2)) (Set.Ici 1) := by
     apply monotoneOn_of_deriv_nonneg (convex_Ici 1)
@@ -331,45 +306,39 @@ private theorem btSieveFunction_firstRange {v : ℝ} (hv : 1 < v) (hv20 : v ≤ 
       exact div_nonneg (btFirstDerivNumerator_pos hxpos).le (sq_nonneg x)
   exact (hmono hv.le (by norm_num) hv20).trans_lt btSieveFunction_twenty
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_secondRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_secondRange {v : ℝ} (h18v : 18 ≤ v) (hv270 : v ≤ 270) :
+private lemma btSieveFunction_secondRange {v : ℝ} (h18v : 18 ≤ v) (hv270 : v ≤ 270) :
   btSieveFunction (1 / 6) 3 v < 1 := by
   have hmax := btSieveFunction_le_max_endpoints
     (α := (1 / 6 : ℝ)) (β := 3) (L := 18) (U := 270) (v := v)
     (by norm_num) (by norm_num) (by norm_num) h18v hv270
   exact hmax.trans_lt (max_lt btSieveFunction_eighteen btSieveFunction_twoSeventy)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_thirdRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_thirdRange {v : ℝ} (h42v : 42 ≤ v) (hv1000 : v ≤ 1000) :
+private lemma btSieveFunction_thirdRange {v : ℝ} (h42v : 42 ≤ v) (hv1000 : v ≤ 1000) :
   btSieveFunction (2 / 15) (11 / 2) v < 1 := by
   have hmax := btSieveFunction_le_max_endpoints
     (α := (2 / 15 : ℝ)) (β := (11 / 2 : ℝ)) (L := 42) (U := 1000) (v := v)
     (by norm_num) (by norm_num) (by norm_num) h42v hv1000
   exact hmax.trans_lt (max_lt btSieveFunction_fortyTwo btSieveFunction_thousand)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_fourthRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_fourthRange {v : ℝ}
+private lemma btSieveFunction_fourthRange {v : ℝ}
   (h700v : 700 ≤ v) (hv20000 : v ≤ 20000) :
   btSieveFunction (96 / 1001) 35 v < 1 := by
   have hmax := btSieveFunction_le_max_endpoints
@@ -378,15 +347,13 @@ private theorem btSieveFunction_fourthRange {v : ℝ}
   exact hmax.trans_lt
     (max_lt btSieveFunction_sevenHundred btSieveFunction_twentyThousand)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveFunction_smallRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveFunction_smallRange (v : ℝ) (hv : 1 < v) (hv20000 : v ≤ 20000) :
+private lemma btSieveFunction_smallRange (v : ℝ) (hv : 1 < v) (hv20000 : v ≤ 20000) :
   btSieveFunction (1 / 4) (3 / 2) v < 1 ∨
     btSieveFunction (1 / 6) 3 v < 1 ∨
     btSieveFunction (2 / 15) (11 / 2) v < 1 ∨
@@ -401,30 +368,26 @@ private theorem btSieveFunction_smallRange (v : ℝ) (hv : 1 < v) (hv20000 : v �
   exact Or.inr (Or.inr (Or.inr
     (btSieveFunction_fourthRange (by linarith) hv20000)))
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSumMoebiusDivisors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSumMoebiusDivisors (n : ℕ) :
+private lemma btSumMoebiusDivisors (n : ℕ) :
   (∑ d ∈ n.divisors, ArithmeticFunction.moebius d) =
     if n = 1 then 1 else 0 := by
   have h := congrArg (fun f : ArithmeticFunction ℤ => f n)
     ArithmeticFunction.moebius_mul_coe_zeta
   rwa [ArithmeticFunction.coe_mul_zeta_apply, ArithmeticFunction.one_apply] at h
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btDivisorsGcd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btDivisorsGcd (P n : ℕ) (hP : P ≠ 0) :
+private lemma btDivisorsGcd (P n : ℕ) (hP : P ≠ 0) :
   (Nat.gcd P n).divisors = P.divisors.filter (· ∣ n) := by
   have hg : Nat.gcd P n ≠ 0 :=
     (Nat.gcd_pos_of_pos_left n (Nat.pos_of_ne_zero hP)).ne'
@@ -436,30 +399,26 @@ private theorem btDivisorsGcd (P n : ℕ) (hP : P ≠ 0) :
   · rintro ⟨⟨hdP, -⟩, hdn⟩
     exact ⟨Nat.dvd_gcd hdP hdn, hg⟩
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btMobiusCoprimeIndicator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btMobiusCoprimeIndicator (P n : ℕ) (hP : P ≠ 0) :
+private lemma btMobiusCoprimeIndicator (P n : ℕ) (hP : P ≠ 0) :
   (∑ d ∈ P.divisors,
     if d ∣ n then ArithmeticFunction.moebius d else 0) =
     if Nat.Coprime P n then 1 else 0 := by
   rw [← Finset.sum_filter, ← btDivisorsGcd P n hP]
   rw [btSumMoebiusDivisors]
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCountModEq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCountModEq_le (X m a : ℕ) (hm : 0 < m) :
+private lemma btCountModEq_le (X m a : ℕ) (hm : 0 < m) :
   (X + 1).count (· ≡ a [MOD m]) ≤ X / m + 1 := by
   rw [Nat.count_modEq_card (X + 1) hm a, Nat.succ_div]
   by_cases hd : m ∣ X + 1
@@ -468,15 +427,13 @@ private theorem btCountModEq_le (X m a : ℕ) (hm : 0 < m) :
   · simp [hd]
     split <;> omega
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardRangeModEq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardRangeModEq_le (X m a : ℕ) (hm : 0 < m) :
+private lemma btCardRangeModEq_le (X m a : ℕ) (hm : 0 < m) :
   (((Finset.range (X + 1)).filter (· ≡ a [MOD m])).card : ℝ) ≤
     (X : ℝ) / m + 1 := by
   have hnat := btCountModEq_le X m a hm
@@ -489,15 +446,13 @@ private theorem btCardRangeModEq_le (X m a : ℕ) (hm : 0 < m) :
       simpa only [add_comm] using
         (add_le_add_right (Nat.cast_div_le (α := ℝ) (m := X) (n := m)) 1)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardRangeModSubDivAbsLe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardRangeModSubDivAbsLe (N m b : ℕ)
+private lemma btCardRangeModSubDivAbsLe (N m b : ℕ)
   (hm : 0 < m) (hb : b < m) :
   |(((Finset.range N).filter (fun n ↦ n % m = b)).card : ℝ) - (N : ℝ) / m| ≤ 1 := by
   have hcount := Nat.count_modEq_card N hm b
@@ -546,15 +501,13 @@ private theorem btCardRangeModSubDivAbsLe (N m b : ℕ)
       abs_of_nonneg hfracNonneg]
     exact hfracLeOne
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btModEq_succ_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btModEq_succ_iff (m c n : ℕ) (hm : 0 < m) :
+private lemma btModEq_succ_iff (m c n : ℕ) (hm : 0 < m) :
   n + 1 ≡ c [MOD m] ↔ n ≡ (c + m - 1) % m [MOD m] := by
   have hshift : n + 1 ≡ c [MOD m] ↔ n ≡ c + m - 1 [MOD m] := by
     constructor
@@ -574,15 +527,13 @@ private theorem btModEq_succ_iff (m c n : ℕ) (hm : 0 < m) :
   rw [hshift]
   simp only [Nat.ModEq, Nat.mod_mod]
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardIocModEq_eq_rangeShift](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardIocModEq_eq_rangeShift (X m c : ℕ) (hm : 0 < m) :
+private lemma btCardIocModEq_eq_rangeShift (X m c : ℕ) (hm : 0 < m) :
   ((Finset.Ioc 0 X).filter (· ≡ c [MOD m])).card =
     ((Finset.range X).filter (· ≡ (c + m - 1) % m [MOD m])).card := by
   let b := (c + m - 1) % m
@@ -603,15 +554,13 @@ private theorem btCardIocModEq_eq_rangeShift (X m c : ℕ) (hm : 0 < m) :
       exact ⟨by omega, (btModEq_succ_iff m c n hm).mpr hn.2⟩
     · omega
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardIocModSubDivAbsLe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardIocModSubDivAbsLe (X m c : ℕ) (hm : 0 < m) :
+private lemma btCardIocModSubDivAbsLe (X m c : ℕ) (hm : 0 < m) :
   |(((Finset.Ioc 0 X).filter (· ≡ c [MOD m])).card : ℝ) - (X : ℝ) / m| ≤ 1 := by
   let b := (c + m - 1) % m
   have hb : b < m := Nat.mod_lt _ hm
@@ -624,15 +573,13 @@ private theorem btCardIocModSubDivAbsLe (X m c : ℕ) (hm : 0 < m) :
   rw [hcard, hfilter]
   exact btCardRangeModSubDivAbsLe X m b hm hb
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardIocModEqDvdSubDivAbsLe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardIocModEqDvdSubDivAbsLe (X q a d : ℕ)
+private lemma btCardIocModEqDvdSubDivAbsLe (X q a d : ℕ)
   (hq : 0 < q) (hd : 0 < d) (hcop : d.Coprime q) :
   |(((Finset.Ioc 0 X).filter (fun n ↦ n ≡ a [MOD q] ∧ d ∣ n)).card : ℝ) -
     (X : ℝ) / (d * q)| ≤ 1 := by
@@ -660,9 +607,7 @@ private theorem btCardIocModEqDvdSubDivAbsLe (X q a d : ℕ)
   simpa only [Nat.cast_mul] using
     btCardIocModSubDivAbsLe X (d * q) c (Nat.mul_pos hd hq)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 private theorem btInv_apply (n : ℕ) : btInv n = (n : ℝ)⁻¹ := rfl
 
@@ -670,22 +615,20 @@ private theorem btInv_apply (n : ℕ) : btInv n = (n : ℝ)⁻¹ := rfl
 [btInv_mult](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btInv_mult : btInv.IsMultiplicative := by
+private lemma btInv_mult : btInv.IsMultiplicative := by
   constructor
   · simp [btInv_apply]
   · intro m n _
     simp [btInv_apply, Nat.cast_mul]
     exact mul_comm _ _
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btMobiusDivisorMain](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btMobiusDivisorMain {P : ℕ} (hP : Squarefree P) :
+private lemma btMobiusDivisorMain {P : ℕ} (hP : Squarefree P) :
   (∑ d ∈ P.divisors,
     ((ArithmeticFunction.moebius d : ℤ) : ℝ) / d) =
     ∏ p ∈ P.primeFactors, (1 - 1 / (p : ℝ)) := by
@@ -694,15 +637,13 @@ private theorem btMobiusDivisorMain {P : ℕ} (hP : Squarefree P) :
   symm
   simpa only [btInv_apply, div_eq_mul_inv, one_mul] using h
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btCardDivisorsOfSquarefree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btCardDivisorsOfSquarefree {P : ℕ} (hP0 : P ≠ 0)
+private lemma btCardDivisorsOfSquarefree {P : ℕ} (hP0 : P ≠ 0)
   (hP : Squarefree P) : P.divisors.card = 2 ^ P.primeFactors.card := by
   rw [Nat.card_divisors hP0]
   have hfactor : ∀ p ∈ P.primeFactors, P.factorization p + 1 = 2 := by
@@ -714,15 +655,13 @@ private theorem btCardDivisorsOfSquarefree {P : ℕ} (hP0 : P ≠ 0)
       ∏ _p ∈ P.primeFactors, 2 := Finset.prod_congr rfl hfactor
     _ = 2 ^ P.primeFactors.card := Finset.prod_const 2
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSiftedCardEqMobiusSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSiftedCardEqMobiusSum (X q a P : ℕ) (hP0 : P ≠ 0) :
+private lemma btSiftedCardEqMobiusSum (X q a P : ℕ) (hP0 : P ≠ 0) :
   ((((Finset.Ioc 0 X).filter (fun n ↦ n ≡ a [MOD q])).filter
     (Nat.Coprime P)).card : ℝ) =
     ∑ d ∈ P.divisors, ((ArithmeticFunction.moebius d : ℤ) : ℝ) *
@@ -761,15 +700,13 @@ private theorem btSiftedCardEqMobiusSum (X q a P : ℕ) (hP0 : P ≠ 0) :
         tauto
       rw [hfilter]
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btEratosthenesSiftedBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btEratosthenesSiftedBound (X q a P : ℕ) (hq : 0 < q)
+private lemma btEratosthenesSiftedBound (X q a P : ℕ) (hq : 0 < q)
   (hP0 : P ≠ 0) (hPq : P.Coprime q) (hPsq : Squarefree P) :
   ((((Finset.Ioc 0 X).filter (fun n ↦ n ≡ a [MOD q])).filter
     (Nat.Coprime P)).card : ℝ) ≤
@@ -836,30 +773,26 @@ private theorem btEratosthenesSiftedBound (X q a P : ℕ) (hq : 0 < q)
       rw [btCardDivisorsOfSquarefree hP0 hPsq]
       norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimes_eq_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimes_eq_filter (z q : ℕ) :
+private lemma btPrimes_eq_filter (z q : ℕ) :
   btPrimes z q = z.primesLE.filter (fun p ↦ ¬p ∣ q) := by
   ext p
   simp only [btPrimes, Finset.mem_filter, Finset.mem_range, Nat.mem_primesLE,
     Nat.lt_succ_iff]
   tauto
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeProduct_squarefree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeProduct_squarefree (z q : ℕ) :
+private lemma btPrimeProduct_squarefree (z q : ℕ) :
   Squarefree (btPrimeProduct z q) := by
   unfold btPrimeProduct btPrimes
   apply Finset.squarefree_prod_of_pairwise_isCoprime
@@ -871,30 +804,26 @@ private theorem btPrimeProduct_squarefree (z q : ℕ) :
     simp only [Finset.mem_filter, Finset.mem_range] at hp
     exact hp.2.1.prime.squarefree
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeProduct_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeProduct_ne_zero (z q : ℕ) : btPrimeProduct z q ≠ 0 := by
+private lemma btPrimeProduct_ne_zero (z q : ℕ) : btPrimeProduct z q ≠ 0 := by
   unfold btPrimeProduct
   rw [Finset.prod_ne_zero_iff]
   intro p hp
   simp only [btPrimes, Finset.mem_filter, Finset.mem_range] at hp
   exact hp.2.1.ne_zero
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrime_dvd_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrime_dvd_product (z q p : ℕ) (hp : p.Prime) :
+private lemma btPrime_dvd_product (z q p : ℕ) (hp : p.Prime) :
   p ∣ btPrimeProduct z q ↔ p ≤ z ∧ ¬p ∣ q := by
   constructor
   · intro hdiv
@@ -910,28 +839,24 @@ private theorem btPrime_dvd_product (z q p : ℕ) (hp : p.Prime) :
     simp only [btPrimes, Finset.mem_filter, Finset.mem_range]
     exact ⟨Nat.lt_succ_iff.mpr hpz, hp, hpq⟩
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeProduct_coprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeProduct_coprime (z q : ℕ) : (btPrimeProduct z q).Coprime q := by
+private lemma btPrimeProduct_coprime (z q : ℕ) : (btPrimeProduct z q).Coprime q := by
   apply Nat.coprime_of_dvd
   intro p hp hpP hpq
   exact (btPrime_dvd_product z q p hp).mp hpP |>.2 hpq
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeFactors_product](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeFactors_product (z q : ℕ) :
+private lemma btPrimeFactors_product (z q : ℕ) :
   (btPrimeProduct z q).primeFactors = btPrimes z q := by
   ext p
   simp only [Nat.mem_primeFactors]
@@ -946,15 +871,13 @@ private theorem btPrimeFactors_product (z q : ℕ) :
     exact ⟨hp.2.1, (btPrime_dvd_product z q p hp.2.1).mpr
       ⟨Nat.lt_succ_iff.mp hp.1, hp.2.2⟩, btPrimeProduct_ne_zero z q⟩
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeCount_le_small_add_sifted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeCount_le_small_add_sifted (X q a z : ℕ) :
+private lemma btPrimeCount_le_small_add_sifted (X q a z : ℕ) :
   (Nat.primeCountingMod X q a : ℝ) ≤ (Nat.primeCounting z : ℝ) +
     ((((Finset.Ioc 0 X).filter (fun n ↦ n ≡ a [MOD q])).filter
       (Nat.Coprime (btPrimeProduct z q))).card : ℝ) := by
@@ -992,15 +915,13 @@ private theorem btPrimeCount_le_small_add_sifted (X q a z : ℕ) :
   rw [hTcard] at hcast
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btEratosthenesBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btEratosthenesBound (X q a z : ℕ) (hq : 0 < q) :
+private lemma btEratosthenesBound (X q a z : ℕ) (hq : 0 < q) :
   (Nat.primeCountingMod X q a : ℝ) ≤
     (X : ℝ) / q * ∏ p ∈ btPrimes z q, (1 - 1 / (p : ℝ)) +
       (2 : ℝ) ^ Nat.primeCounting z + Nat.primeCounting z := by
@@ -1032,15 +953,13 @@ private theorem btEratosthenesBound (X q a z : ℕ) (hq : 0 < q) :
     _ = (X : ℝ) / q * ∏ p ∈ btPrimes z q, (1 - 1 / (p : ℝ)) +
       (2 : ℝ) ^ Nat.primeCounting z + Nat.primeCounting z := by ring
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btTotientMulSieveProduct_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btTotientMulSieveProduct_le (q z : ℕ) (hq : 0 < q) :
+private lemma btTotientMulSieveProduct_le (q z : ℕ) (hq : 0 < q) :
   (Nat.totient q : ℝ) / q *
     ∏ p ∈ btPrimes z q, (1 - 1 / (p : ℝ)) ≤
     ∏ p ∈ z.primesLE, (1 - 1 / (p : ℝ)) := by
@@ -1093,15 +1012,13 @@ private theorem btTotientMulSieveProduct_le (q z : ℕ) (hq : 0 < q) :
       rw [btPrimes_eq_filter]
       exact Finset.prod_filter_mul_prod_filter_not z.primesLE (fun p ↦ p ∣ q) f
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSmallRangeFromSieve](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSmallRangeFromSieve (X q a z : ℕ) (α β : ℝ)
+private lemma btSmallRangeFromSieve (X q a z : ℕ) (α β : ℝ)
   (hq : 0 < q) (hqX : q < X)
   (hprod : (∏ p ∈ z.primesLE, (1 - 1 / (p : ℝ))) = 2 * α)
   (herr : (2 : ℝ) ^ Nat.primeCounting z + Nat.primeCounting z = 2 * β)
@@ -1176,15 +1093,13 @@ private theorem btSmallRangeFromSieve (X q a z : ℕ) (α β : ℝ)
   rw [hleft, hright] at hscaled
   simpa only [C, v] using hscaled
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeData_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeData_two :
+private lemma btPrimeData_two :
   (∏ p ∈ (2 : ℕ).primesLE, (1 - 1 / (p : ℝ))) = 2 * (1 / 4 : ℝ) ∧
     (2 : ℝ) ^ Nat.primeCounting 2 + Nat.primeCounting 2 = 2 * (3 / 2 : ℝ) := by
   have h : (2 : ℕ).primesLE = {2} := by decide
@@ -1194,15 +1109,13 @@ private theorem btPrimeData_two :
   · rw [← Nat.primesLE_card_eq_primeCounting, h]
     norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeData_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeData_three :
+private lemma btPrimeData_three :
   (∏ p ∈ (3 : ℕ).primesLE, (1 - 1 / (p : ℝ))) = 2 * (1 / 6 : ℝ) ∧
     (2 : ℝ) ^ Nat.primeCounting 3 + Nat.primeCounting 3 = 2 * (3 : ℝ) := by
   have h : (3 : ℕ).primesLE = {2, 3} := by decide
@@ -1212,15 +1125,13 @@ private theorem btPrimeData_three :
   · rw [← Nat.primesLE_card_eq_primeCounting, h]
     norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeData_five](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeData_five :
+private lemma btPrimeData_five :
   (∏ p ∈ (5 : ℕ).primesLE, (1 - 1 / (p : ℝ))) = 2 * (2 / 15 : ℝ) ∧
     (2 : ℝ) ^ Nat.primeCounting 5 + Nat.primeCounting 5 = 2 * (11 / 2 : ℝ) := by
   have h : (5 : ℕ).primesLE = {2, 3, 5} := by decide
@@ -1230,15 +1141,13 @@ private theorem btPrimeData_five :
   · rw [← Nat.primesLE_card_eq_primeCounting, h]
     norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btPrimeData_thirteen](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btPrimeData_thirteen :
+private lemma btPrimeData_thirteen :
   (∏ p ∈ (13 : ℕ).primesLE, (1 - 1 / (p : ℝ))) = 2 * (96 / 1001 : ℝ) ∧
     (2 : ℝ) ^ Nat.primeCounting 13 + Nat.primeCounting 13 = 2 * (35 : ℝ) := by
   have h : (13 : ℕ).primesLE = {2, 3, 5, 7, 11, 13} := by decide
@@ -1248,15 +1157,13 @@ private theorem btPrimeData_thirteen :
   · rw [← Nat.primesLE_card_eq_primeCounting, h]
     norm_num
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btBrunTitchmarsh_smallRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btBrunTitchmarsh_smallRange (X q a : ℕ) (hq : 0 < q)
+private lemma btBrunTitchmarsh_smallRange (X q a : ℕ) (hq : 0 < q)
   (hqX : q < X) (hX : X ≤ 20000 * q) :
   (Nat.primeCountingMod X q a : ℝ) ≤
     2 * (X : ℝ) /
@@ -1279,15 +1186,13 @@ private theorem btBrunTitchmarsh_smallRange (X q a : ℕ) (hq : 0 < q)
   · exact btSmallRangeFromSieve X q a 13 (96 / 1001) 35 hq hqX
       btPrimeData_thirteen.1 btPrimeData_thirteen.2 hf
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btLogNatLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLogNatLower (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btLogNatLower (N : ℕ) (hN : 15000 ≤ N) :
   (48 / 5 : ℝ) < Real.log N := by
   have h15000 : (48 / 5 : ℝ) < Real.log 15000 := by
     have hfactor : Real.log (15000 : ℝ) =
@@ -1306,15 +1211,13 @@ private theorem btLogNatLower (N : ℕ) (hN : 15000 ≤ N) :
   · norm_num
   · exact_mod_cast hN
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btLogBoundaryUpper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLogBoundaryUpper : Real.log 15000 < (481 / 50 : ℝ) := by
+private lemma btLogBoundaryUpper : Real.log 15000 < (481 / 50 : ℝ) := by
   have hfactor : Real.log (15000 : ℝ) =
     3 * Real.log 2 + Real.log 3 + 4 * Real.log 5 := by
     rw [show (15000 : ℝ) = 2 ^ 3 * 3 * 5 ^ 4 by norm_num,
@@ -1328,27 +1231,23 @@ private theorem btLogBoundaryUpper : Real.log 15000 < (481 / 50 : ℝ) := by
   norm_num at h2 h3 h5 ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btExpFourLeBoundary](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btExpFourLeBoundary : Real.exp 4 ≤ (15000 : ℝ) := by
+private lemma btExpFourLeBoundary : Real.exp 4 ≤ (15000 : ℝ) := by
   apply (Real.le_log_iff_exp_le (by norm_num)).mp
   linarith [btLogNatLower 15000 (by norm_num)]
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btLogSqBound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLogSqBound (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btLogSqBound (N : ℕ) (hN : 15000 ≤ N) :
   25 * Real.log N ^ 2 < 19 * Real.sqrt N := by
   have hmono := Real.log_div_self_rpow_antitoneOn (a := (1 / 4 : ℝ)) (by norm_num)
   have hratio : Real.log N / (N : ℝ) ^ (1 / 4 : ℝ) ≤
@@ -1385,15 +1284,13 @@ private theorem btLogSqBound (N : ℕ) (hN : 15000 ≤ N) :
   rw [div_le_div_iff₀ hsqrtN hsqrt15000] at hsq
   nlinarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveLevelData](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveLevelData (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btSieveLevelData (N : ℕ) (hN : 15000 ≤ N) :
   let z := Nat.sqrt (2 * N / 3)
   100 ≤ z ∧ (4 / 5 : ℝ) * Real.sqrt N < z ∧
     (Nat.primeCounting z : ℝ) ≤ Real.sqrt N / 2 + 1 := by
@@ -1441,15 +1338,13 @@ private theorem btSieveLevelData (N : ℕ) (hN : 15000 ≤ N) :
     linarith
   · linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btSieveDensityLower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btSieveDensityLower (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btSieveDensityLower (N : ℕ) (hN : 15000 ≤ N) :
   let z := Nat.sqrt (2 * N / 3)
   (Real.log N + 13 / 50) / (2 * N) <
     ∑ r ∈ Finset.Icc 1 z,
@@ -1480,7 +1375,7 @@ private theorem btSieveDensityLower (N : ℕ) (hN : 15000 ≤ N) :
     rw [Real.log_mul (by norm_num : (4 / 5 : ℝ) ≠ 0) (by positivity), hlogSqrt]
       at hlogScale
     linarith
-  have hweighted := squarefreeTotientWeightedLower hz100
+  have hweighted := _root_.Nat.PrimeCounting.SquarefreeTotientWeighted.squarefreeTotientWeightedLower hz100
   have hW : Real.log N / 2 + 13 / 100 <
     ∑ r ∈ Finset.Icc 1 z, (1 + (r : ℝ) / z)⁻¹ *
       (((ArithmeticFunction.moebius r : ℤ) : ℝ) ^ 2 / Nat.totient r) := by
@@ -1546,15 +1441,13 @@ private theorem btSieveDensityLower (N : ℕ) (hN : 15000 ≤ N) :
       exact mul_lt_mul_of_pos_left hW (by positivity)
     _ ≤ _ := hsum
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btNumericalDenominator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btNumericalDenominator (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btNumericalDenominator (N : ℕ) (hN : 15000 ≤ N) :
   Real.sqrt N / 2 + 1 + 2 * N / (Real.log N + 13 / 50) <
     (2 * N - 2) / Real.log N := by
   let L := Real.log N
@@ -1614,15 +1507,13 @@ private theorem btNumericalDenominator (N : ℕ) (hN : 15000 ≤ N) :
   rw [hrhs]
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btLargeSieveDenominator](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLargeSieveDenominator (N : ℕ) (hN : 15000 ≤ N) :
+private lemma btLargeSieveDenominator (N : ℕ) (hN : 15000 ≤ N) :
   let z := Nat.sqrt (2 * N / 3)
   (Nat.primeCounting z : ℝ) +
     (∑ r ∈ Finset.Icc 1 z,
@@ -1652,15 +1543,13 @@ private theorem btLargeSieveDenominator (N : ℕ) (hN : 15000 ≤ N) :
   dsimp only [D, z] at hInv hprime ⊢
   linarith
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [btLargeRange](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-private theorem btLargeRange (X q a : ℕ) (haq : Nat.Coprime a q)
+private lemma btLargeRange (X q a : ℕ) (haq : Nat.Coprime a q)
   (hq : 0 < q) (hlargeX : 20000 * q < X) :
   (Nat.primeCountingMod X q a : ℝ) ≤
     2 * (X : ℝ) /
@@ -1744,7 +1633,7 @@ private theorem btLargeRange (X q a : ℕ) (haq : Nat.Coprime a q)
       (((ArithmeticFunction.moebius r : ℤ) : ℝ) ^ 2 / Nat.totient r)
   have hsieve : D * S.card ^ 2 ≤ ((q : ℝ) / Nat.totient q) * S.card := by
     simpa only [D] using
-      arithmeticLargeSieve_progression hz hq hS hSprime hSlarge
+      _root_.Nat.PrimeCounting.ArithmeticLargeSieve.arithmeticLargeSieve_progression hz hq hS hSprime hSlarge
   have hDensity : (Real.log N + 13 / 50) / (2 * N) < D :=
     btSieveDensityLower N hN
   have hDensityBase : 0 < (Real.log N + 13 / 50) / (2 * N) := by
@@ -1833,15 +1722,13 @@ private theorem btLargeRange (X q a : ℕ) (haq : Nat.Coprime a q)
     convert hscaled using 1 <;> ring
   exact hcountRatio.le.trans hfinalCompare
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
-namespace MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 /--
 [brun_titchmarsh](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/BrunTitchmarsh.lean)
 -/
 @[path]
-theorem brun_titchmarsh
+private lemma brun_titchmarsh
   {X q a : ℕ}
 -- given
   (haq : Nat.Coprime a q)
@@ -1856,7 +1743,6 @@ theorem brun_titchmarsh
   · exact btBrunTitchmarsh_smallRange X q a hqpos hqX hsmall
   · exact btLargeRange X q a haq hqpos (lt_of_not_ge hsmall)
 
-end MathlibExt.NumberTheory.PrimeCounting.BrunTitchmarshWanted
 
 
 -- created on 2026-10-20
