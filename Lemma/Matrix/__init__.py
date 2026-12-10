@@ -27,4 +27,4 @@ from . import XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS
 from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
 from . import BandPart
 from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_SliceAdd
-from . import MulSoftmaxDivMul_TStack_MulVecGetS
+from . import MulSoftmaxMul_TStack_MulVecGetS
