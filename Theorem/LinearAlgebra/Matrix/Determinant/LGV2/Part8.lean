@@ -85,7 +85,7 @@ variable {V : Type*} [DecidableEq V]
 theorem PathTuple.minCrowdedPathIndex_mem {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) :
     pt.minCrowdedPathIndex hip ∈ pt.crowdedPathIndices :=
-  Finset.min'_mem _ _
+  Finset.min'_mem _ (pt.isIntersecting_iff_crowdedPathIndices_nonempty.mp hip)
 
 /-- The crowded vertices on the minimum path are nonempty -/
 theorem PathTuple.crowdedVerticesOnPath_minCrowded_nonempty {D : SimpleDigraph V} {k : ℕ}

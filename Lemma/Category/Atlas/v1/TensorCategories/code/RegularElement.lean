@@ -1,19 +1,13 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Structure.v1.Atlas.TensorCategories.code.RegularElement
 open Finset FusionRing
 
-
-public section
-
-namespace FusionRing
 
 /--
 [RegularElement.isRegularElement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/RegularElement.lean)
 -/
 @[path]
-lemma RegularElement.isRegularElement
+private lemma regularElement_isRegularElement
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
@@ -24,34 +18,26 @@ lemma RegularElement.isRegularElement
 -- proof
   reg.left_absorb
 
-end FusionRing
-
-namespace FusionRing
-
 /--
 [IsRegularElement.coeffs_pos_of_regularElement](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/RegularElement.lean)
 -/
 @[path]
-lemma IsRegularElement.coeffs_pos_of_regularElement
+private lemma isRegularElement_coeffs_pos
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
   {fpd : R.FPdimData}
   {reg : R.RegularElement fpd} :
 -- imply
-  ∀ i, 0 < reg.r i :=
+  ∀ i, reg.r i > 0 :=
 -- proof
   reg.r_pos
-
-end FusionRing
-
-namespace FusionRing
 
 /--
 [proposition_1_45_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/RegularElement.lean)
 -/
 @[path]
-lemma proposition_1_45_8
+private lemma main
   [DecidableEq ι]
   [Fintype ι]
   {A : FusionRing ι}
@@ -63,9 +49,8 @@ lemma proposition_1_45_8
 -- imply
   fpd.d (star X) = fpd.d X :=
 -- proof
-  fpd.fpdim_antiAut_invariant star hstar X
-
-end FusionRing
+  FusionRing.FPdimData.fpdim_antiAut_invariant (R := A) (fpd := fpd) (ψ := star) (i := X) hstar
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

@@ -29,6 +29,17 @@ namespace GroupCounts
 
 section Z2Z4
 
+theorem natcard_G₂₄ : Nat.card G₂₄ = 16 := by
+  rw [Nat.card_eq_fintype_card]
+  simp [G₂₄]
+
+theorem G₂₄_inv_eq_self (a : G₂₄) : a⁻¹ = a := by
+  apply inv_eq_of_mul_eq_one_right
+  exact Multiplicative.toAdd.injective (by
+    change Multiplicative.toAdd (a * a) = Multiplicative.toAdd 1
+    simp only [toAdd_mul, toAdd_one]
+    fin_cases a <;> decide)
+
 noncomputable def subgroupToFinset₂₄ (H : Subgroup G₂₄) : Finset G₂₄ :=
   Finset.univ.filter (· ∈ H)
 

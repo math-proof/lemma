@@ -1,14 +1,16 @@
 import Lemma.Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet
 import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Mathlib
+import Def.FunctionFin_Real.Matrix_Fin_Real
+import Def.Fin.FinAdd
 open Fin Matrix
 open scoped Matrix
 set_option maxHeartbeats 500000
 
 
 private lemma div_two_lt
--- given
   {d : ℕ}
+-- given
   (j : Fin (d + d)) :
 -- imply
   (j : ℕ) / 2 < d := by
@@ -17,8 +19,8 @@ private lemma div_two_lt
   omega
 
 private lemma neg_cos
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ) :
 -- imply
   (-θ).cos = θ.cos := by
@@ -27,8 +29,8 @@ private lemma neg_cos
   simp [Function.cos, Cos.cos, Pi.neg_apply, Real.cos_neg]
 
 private lemma neg_sin
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ) :
 -- imply
   (-θ).sin = -θ.sin := by
@@ -38,7 +40,7 @@ private lemma neg_sin
 
 /--
 Interleaved rotation transposed, applied to a vector, entrywise: the transpose
-swaps the roles of `sin` and its sign relative to `Matrix.rotary' θ *ᵥ x`.
+swaps the roles of `sin` and its sign relative to `θ.rotary' *ᵥ x`.
 -/
 @[path]
 private lemma main
@@ -47,7 +49,7 @@ private lemma main
   (θ : Fin d → ℝ)
   (x : Fin (d + d) → ℝ) :
 -- imply
-  (Matrix.rotary' θ)ᵀ *ᵥ x =
+  (θ.rotary')ᵀ *ᵥ x =
     fun j : Fin (d + d) =>
       if (j : ℕ) % 2 = 0 then
         x[j] * θ.cos ⟨(j : ℕ) / 2, div_two_lt j⟩ +
@@ -70,3 +72,4 @@ private lemma main
 
 
 -- created on 2023-06-03
+-- updated on 2026-12-10

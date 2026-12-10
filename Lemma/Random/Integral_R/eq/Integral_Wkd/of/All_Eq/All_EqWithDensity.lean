@@ -5,7 +5,7 @@ import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
 import Lemma.Random.Map.eq.BindK.of.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.EqMapStageK_12.of.All_EqWithDensity
+import Lemma.Random.EqMapStageK_Circ.Measure
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
@@ -32,7 +32,7 @@ private lemma map_s0_eq_init
   have : (M θ).map (s 0) = ((M θ).map (fun ω ↦ ω 0)).map (fun z ↦ z.2.1) := by
     rw [Measure.map_map measurable_snd.fst (measurable_pi_apply 0)]; rfl
   rw [this, Map.eq.BindStageK.of.All_EqWithDensity,
-    EqMapStageK_12.of.All_EqWithDensity]
+    EqMapStageK_Circ.Measure]
 
 /-- `κ.comap f ∘ₘ μ = κ ∘ₘ (μ.map f)`. -/
 private lemma comp_comap_eq_comp_map

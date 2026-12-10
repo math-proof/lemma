@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.v1.Atlas.NumberTheoryI.code.DirichletSeries.Part4
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletSeries
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.DirichletSeries
 
 
 public section

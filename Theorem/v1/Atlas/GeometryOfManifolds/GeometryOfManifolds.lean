@@ -112,7 +112,7 @@ public import Structure.v1.Atlas.GeometryOfManifolds.code.PontrjaginObstructions
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SWModuliGoal62
 public import Def.v1.Atlas.GeometryOfManifolds.code.SWModuliQuotient
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWNonVacuousVerification
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.SmoothingOpVerify
 public import Class.v1.Atlas.GeometryOfManifolds.code.SpinCConnectionsAffine.Part2
 public import Instance.v1.Atlas.GeometryOfManifolds.code.Symp2TangentSpaces

@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
-import Lemma.Random.All_EqIntegral_ProbJoint.of.PSpace_Joint
+import Lemma.Random.All_EqIntegral.SinglePSpacePi
 import Initialize.Tactic.Attr.Basic
 open Random MeasureTheory Measure
 
@@ -36,7 +36,7 @@ private lemma main
   have hleft : ∀ᵐ y₀ ∂ReferenceMeasure.measure,
       ∫⁻ x₀, π.prob (x, y) (x₀, y₀) ∂ReferenceMeasure.measure =
         π.prob y y₀ :=
-    All_EqIntegral_ProbJoint.of.PSpace_Joint.left hP
+    All_EqIntegral.SinglePSpacePi.left hP
   have hall := by
     rw [hα, hβ] at hleft
     exact ae_count_iff.mp hleft

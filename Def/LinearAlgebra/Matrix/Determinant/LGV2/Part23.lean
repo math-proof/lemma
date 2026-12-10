@@ -86,7 +86,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Apply a step to a lattice point -/
-def LatticeStep'.apply (s : LatticeStep') (p : ℤ × ℤ) : ℤ × ℤ :=
+@[expose] def LatticeStep'.apply (s : LatticeStep') (p : ℤ × ℤ) : ℤ × ℤ :=
   match s with
   | east => (p.1 + 1, p.2)
   | north => (p.1, p.2 + 1)

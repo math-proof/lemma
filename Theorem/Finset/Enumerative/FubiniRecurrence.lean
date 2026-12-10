@@ -5,7 +5,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.Combinatorics.Enumerative.FubiniNumber
 public import Theorem.Finset.Enumerative.FubiniNumber
 public import Theorem.Finset.Enumerative.SignedStirlingFirst
-public import Theorem.Finset.Enumerative.StirlingMatrices
+public import Lemma.Finset.Enumerative.StirlingMatrices
 public import Def.Combinatorics.Enumerative.SignedStirlingFirst
 public import Def.Combinatorics.Enumerative.StirlingMatrices
 

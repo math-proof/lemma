@@ -1,7 +1,7 @@
 import Lemma.Real.Anchors.RobbinsMonroβ
 import Lemma.Real.Any_And_Ge_0_All_Le.of.Summable
 import Lemma.Random.Any_Ge_0AndAll_All_LeNormSub_MulNormSub
-import Lemma.Random.Any_Ge_0AndAll_All_LeNormSub_MulSumIco_Exp.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.All_Ge_0.IteratesOfResidual
+import Lemma.Real.Any_AndLe0_All_LeNorm_MulSum_Mul_AddNorm_1ExpSum_Mul.Any_AndLe0_All_Le_Mul_NormSub.All_Le0.IteratesOfResidual
 import Initialize.Tactic.Attr.Basic
 open Real Iterates Random Finset
 
@@ -16,7 +16,7 @@ private lemma main
   have hα : RobbinsMonro sk.α := sk.anc.hα
   have hβ : RobbinsMonro sk.anc.β := Real.Anchors.RobbinsMonroβ
   obtain ⟨C₁, hC₁, hβC⟩ := Any_And_Ge_0_All_Le.of.Summable hβ.sqsum
-  obtain ⟨C₂, hC₂, hgrowth⟩ := Any_Ge_0AndAll_All_LeNormSub_MulSumIco_Exp.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.All_Ge_0.IteratesOfResidual sk.hx (fun n => (hα.pos n).le) sk.hFlip
+  obtain ⟨C₂, hC₂, hgrowth⟩ := Any_AndLe0_All_LeNorm_MulSum_Mul_AddNorm_1ExpSum_Mul.Any_AndLe0_All_Le_Mul_NormSub.All_Le0.IteratesOfResidual sk.hx (fun n => (hα.pos n).le) sk.hFlip
   obtain ⟨C₃, hC₃, hG⟩ := Random.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (sk := sk)
   refine ⟨C₃ * C₂ * rexp (C₁ * C₂), by positivity, fun ω n => ?_⟩
   have hβn := hβ.pos n

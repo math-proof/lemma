@@ -40,7 +40,6 @@ import '@xterm/xterm/css/xterm.css';
 
 const props = defineProps({
 });
-const emit = defineEmits(['focus-folder']);
 
 /* ---- terminal file links -------------------------------------------------
    Compiler diagnostics print `relative/path.lean:15:111: error: ...`, and build
@@ -198,6 +197,14 @@ const self = new Vue({
 			// `diffCursor` is the existing line/col request consumed by loadDiff()
 			// once the file text arrives; offsetAtLineCol clamps to line length.
 			p?.openPlainTab?.(path, 0, { line: line || 1, col: col || 1 });
+		},
+		/* Ctrl/Cmd+click on a terminal folder link: focus it in the Explorer. */
+		focusTerminalFolder({ path } = {}) {
+			if (!path) return;
+			const p = this.$parent;
+			p?.setActivity?.('explorer');
+			// Explorer is v-if, so the ref appears after the flush that mounts it.
+			this.$nextTick(() => p?.$refs?.Explorer?.value?.revealPath?.(path));
 		},
 		startPanelResize(e) {
 			const startY = e.clientY;
@@ -515,7 +522,7 @@ const self = new Vue({
 						if (!event.ctrlKey && !event.metaKey) return;
 						try { event.preventDefault(); } catch { /* noop */ }
 						this._hideFileLinkTooltip();
-						if (isDir) emit('focus-folder', { path: rel });
+						if (isDir) this.focusTerminalFolder({ path: rel });
 						else this.openTerminalFileAt({ path: rel, line: lineNo, col: colNo });
 					},
 					hover: (event) => this._showFileLinkTooltip(event, isDir),

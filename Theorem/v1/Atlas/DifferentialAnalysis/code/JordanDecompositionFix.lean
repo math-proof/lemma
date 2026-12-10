@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.DifferentialAnalysis.code.JordanDecomposition.Part5
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.JordanDecomposition
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.JordanDecomposition
 
 
 public section

@@ -14,9 +14,9 @@ private lemma main
 -- proof
   rw [Fin.sub_def]
   simp
-  rw [Add.comm (a := n - ↑j)]
+  rw [add_comm (a := n - ↑j)]
   rw [Add_Sub.eq.SubAdd.of.Gt j.isLt]
-  rw [Add.comm (a := (i : ℕ))]
+  rw [add_comm (a := (i : ℕ))]
   rw [EqMod.of.Lt]
   apply LtSub.of.Lt_Add.Ge
   ·
@@ -26,3 +26,4 @@ private lemma main
 
 
 -- created on 2026-09-01
+-- updated on 2026-12-10

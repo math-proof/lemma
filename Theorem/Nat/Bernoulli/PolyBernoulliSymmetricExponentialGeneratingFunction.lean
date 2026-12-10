@@ -1,7 +1,7 @@
 module
 
 public import Mathlib
-public import Theorem.Finset.Enumerative.StirlingSecondExplicit
+public import Lemma.Finset.Enumerative.StirlingSecondExplicit
 
 public section
 

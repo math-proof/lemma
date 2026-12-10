@@ -23,7 +23,7 @@ private lemma main
   (h : k ≥ t)
   (hθ : θ = [i < n] ((i : ℝ) • τ)) :
 -- imply
-  (Matrix.rotary θ[t])ᵀ * Matrix.rotary θ[k] = Matrix.rotary θ[k - t] := by
+  θ[t].rotaryᵀ * θ[k].rotary = θ[k - t].rotary := by
 -- proof
   apply Eq.trans (MulT_Rotary.eq.Rotary__Sub θ[t] θ[k])
   congr 1
@@ -36,3 +36,4 @@ private lemma main
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

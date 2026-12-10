@@ -1,13 +1,13 @@
 <template>
   <!-- Alt+Arrow editor switcher: held open while Alt is down; releasing Alt
        activates the highlighted entry. -->
-  <div class="editor-switch-backdrop" @click="$emit('close')">
+  <div class="editor-switch-backdrop" @click="close()">
     <div class="editor-switch" @click.stop>
       <div class="es-list">
         <div v-for="(tab, i) in tabs" :key="tab.kind + ':' + (tab.kind === 'search' ? tab.id : tab.path)"
              class="es-item" :class="{ active: i === index }"
-             @mousemove="$emit('hover', i)"
-             @click="$emit('select', i)">
+             @mousemove="hover(i)"
+             @click="choose(i)">
           <span class="codicon" :class="tab.kind === 'search' ? 'codicon-search' : 'codicon-file'" aria-hidden="true"></span>
           <span class="es-name">{{ label(tab) }}</span>
           <span v-if="directory(tab)" class="es-dir">{{ directory(tab) }}</span>
@@ -26,7 +26,6 @@ const props = defineProps({
   tabs: Array,
   index: Number,
 });
-const emit = defineEmits(['select', 'hover', 'close']);
 
 const self = new Vue({
   props,
@@ -59,13 +58,16 @@ const self = new Vue({
         else if (ar.bottom > lr.bottom) list.scrollTop += ar.bottom - lr.bottom;
       });
     },
-    choose(i) { emit('select', i); },
-    hover(i) { emit('hover', i); },
-    close() { emit('close'); },
+    choose(i) { this.$parent?.selectEditorSwitch?.(i); },
+    hover(i) {
+      const p = this.$parent;
+      if (p && p.editorSwitch) p.editorSwitch.index = i;
+    },
+    close() { this.$parent?.cancelEditorSwitch?.(); },
   },
 });
 
-const { label, directory } = self.globals;
+const { label, directory, choose, hover, close } = self.globals;
 </script>
 
 <style scoped>

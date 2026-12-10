@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.Rotary
+import Def.FunctionFin_Real.Matrix_Fin_Real
 import Lemma.Fin.OfSplit.eq.Ite_Mul2
 import Lemma.Fin.ToSplit.eq.Ite_Div_2
 import Mathlib
@@ -75,10 +75,11 @@ private lemma main
   (θ : Fin d → ℝ)
   (i j : Fin (d + d)) :
 -- imply
-  Matrix.rotary' θ i j = Matrix.rotary θ i.toSplit j.toSplit := by
+  θ.rotary' i j = θ.rotary i.toSplit j.toSplit := by
 -- proof
-  simp only [Matrix.rotary', Matrix.rotary, Matrix.rotaryOn, Matrix.of_apply,
+  simp only [Function.rotary', Function.rotary, Function.rotaryOn, Matrix.of_apply,
     toSplit_eq_castAdd_iff, toSplit_eq_natAdd_iff]
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

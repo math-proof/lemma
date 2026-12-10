@@ -37,26 +37,34 @@
 import Vue from "../js/vue.js";
 import axios from "axios";
 
-const emit = defineEmits(['clear-notice']);
-
-const props = defineProps({
-  status: Object,
-  hasChanges: Boolean,
-  blameRequest: Number,
-  cursorLine: Number,
-  cursorCol: Number,
-  fileLanguage: String,
-  notice: Object,            // transient operation feedback from the parent
-});
+/* Stable fallback so prop-less computed reads don't churn. */
+const EMPTY_STATUS = { staged: [], changes: [] };
 
 const self = new Vue({
-  props,
-
   data() {
     return { blame: {} };
   },
 
   computed: {
+    /* Git status / caret / notice are owned by vscode.vue. */
+    status() {
+      return this.$parent?.currentStatus ?? EMPTY_STATUS;
+    },
+    notice() {
+      return this.$parent?.notice ?? null;
+    },
+    blameRequest() {
+      return this.$parent?.blameRequest ?? 0;
+    },
+    cursorLine() {
+      return this.$parent?.cursorLine ?? 1;
+    },
+    cursorCol() {
+      return this.$parent?.cursorCol ?? 1;
+    },
+    fileLanguage() {
+      return this.$parent?.fileLanguage ?? '';
+    },
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
@@ -133,8 +141,12 @@ const self = new Vue({
       if (!this.notice) return;
       this._noticeTimer = setTimeout(() => {
         this._noticeTimer = null;
-        emit('clear-notice');
+        this.clearNotice();
       }, 4000);
+    },
+    /* Timed feedback is owned by the parent's `notice` field. */
+    clearNotice() {
+      if (this.$parent) this.$parent.notice = null;
     },
     scheduleBlame() {
       if (this._blameTimer) clearTimeout(this._blameTimer);
@@ -174,6 +186,7 @@ const self = new Vue({
 });
 
 const {
+  status, notice, cursorLine, cursorCol, fileLanguage,
   selected, wslDistro, remoteTooltip, stagedCount, unstagedCount, branchTooltip, syncTooltip,
   blameText, blameTooltip,
 } = self.globals;

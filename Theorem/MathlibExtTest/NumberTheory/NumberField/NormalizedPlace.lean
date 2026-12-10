@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.NumberField.NormalizedPlace
-public import Theorem.Nat.NumberField.NormalizedPlace
+public import Lemma.Nat.NumberField.NormalizedPlace
 open NumberField
 
 public section
@@ -25,15 +25,15 @@ example (v : FinitePlace K) (x : K) :
     v.normalizedAbsoluteValue x =
       (HeightOneSpectrum.adicAbv K v.maximalIdeal x) ^
         (1 / (Module.finrank ℚ K : ℝ)) := by
-  exact v.normalizedAbsoluteValue_apply_eq_adicAbv x
+  exact FinitePlace.normalizedAbsoluteValue_apply_eq_adicAbv (v := v) (x := x)
 
 example (v : InfinitePlace K) (hv : v.IsReal) (x : K) :
     v.normalizedAbsoluteValue x = v x ^ (1 / (Module.finrank ℚ K : ℝ)) := by
-  exact v.normalizedAbsoluteValue_apply_of_isReal hv x
+  exact InfinitePlace.normalizedAbsoluteValue_apply_of_isReal (v := v) (x := x) hv
 
 example (v : InfinitePlace K) (hv : v.IsComplex) (x : K) :
     v.normalizedAbsoluteValue x = v x ^ (2 / (Module.finrank ℚ K : ℝ)) := by
-  exact v.normalizedAbsoluteValue_apply_of_isComplex hv x
+  exact InfinitePlace.normalizedAbsoluteValue_apply_of_isComplex (v := v) (x := x) hv
 
 example (x : ℚ) : Rat.infinitePlace.normalizedAbsoluteValue x = |x| := by
   rw [Rat.infinitePlace.normalizedAbsoluteValue_apply_of_isReal Rat.isReal_infinitePlace]

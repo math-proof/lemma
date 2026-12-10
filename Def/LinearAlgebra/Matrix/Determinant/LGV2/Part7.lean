@@ -84,7 +84,7 @@ variable {V : Type*} [DecidableEq V]
 /-- Exchange the tails of two paths at a common vertex.
     If p goes A → v → B and q goes A' → v → B', then after exchange:
     p' goes A → v → B' and q' goes A' → v → B -/
-noncomputable def exchangeTails {D : SimpleDigraph V}
+@[expose] noncomputable def exchangeTails {D : SimpleDigraph V}
     (p q : SimpleDigraph.Path D) (v : V)
     (hv_p : v ∈ p.vertices) (hv_q : v ∈ q.vertices) :
     SimpleDigraph.Path D × SimpleDigraph.Path D :=

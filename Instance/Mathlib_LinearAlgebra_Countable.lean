@@ -9,7 +9,9 @@ public import Mathlib
 section
 
 
-instance (K : Type*) [Field K] [NumberField K] : Countable K :=
-  Countable.of_module_finite ℚ K
+instance (K : Type*) [Field K] [NumberField K] : Countable K := by
+  haveI : FiniteDimensional ℚ K := NumberField.to_finiteDimensional
+  let b := Module.finBasis ℚ K
+  exact Countable.of_equiv (Fin (Module.finrank ℚ K) → ℚ) b.equivFun.toEquiv.symm
 
 end

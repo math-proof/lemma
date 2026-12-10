@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example4Integrable
-public import Theorem.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
+public import Lemma.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
 
 @[expose] public section
 

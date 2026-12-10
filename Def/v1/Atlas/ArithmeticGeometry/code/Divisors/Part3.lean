@@ -13,7 +13,7 @@ module
 public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Instance.v1.Atlas.ArithmeticGeometry.code.Divisors
 
@@ -32,9 +32,9 @@ def IsDefinedOverK (G : Type*) [Group G] [MulAction G C]
   ∀ (σ : G), σ • D = D
 
 
-end GaloisAction
-
 noncomputable def divZeros (D : CurveDivisor C) : CurveDivisor C := D ⊔ 0
 
 noncomputable def divPoles (D : CurveDivisor C) : CurveDivisor C := (-D) ⊔ 0
+
+end CurveDivisor
 

@@ -8,7 +8,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.Hamiltonian
 public import Theorem.Combinatorics.SimpleGraph.VertexConnectivity
 public import Theorem.SimpleGraph.VertexConnectivity
-public import Theorem.SimpleGraph.HamiltonianCycle
+public import Lemma.SimpleGraph.HamiltonianCycle
 public import Def.Combinatorics.SimpleGraph.Square
 
 /-!

@@ -82,7 +82,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Construct a path from (0, -a) to (b, -b) given a b-element subset S of Fin a -/
-noncomputable def eastStepsToPath (a b : ℕ) (S : Finset (Fin a)) (_hcard : S.card = b) :
+@[expose] noncomputable def eastStepsToPath (a b : ℕ) (S : Finset (Fin a)) (_hcard : S.card = b) :
     SimpleDigraph.Path integerLattice where
   vertices := pathVerticesList a S
   nonempty := pathVerticesList_nonempty a S

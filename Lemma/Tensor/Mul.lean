@@ -1,4 +1,3 @@
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.Map₂.eq.Map.of.Eq_1
 import Instance.Data.Tensor.Defs.Part2
@@ -19,6 +18,24 @@ private lemma main
   rfl
 
 @[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (X Y : NDArray α []) :
+-- imply
+  X * Y = Mul.mul X Y := by
+-- proof
+  simp only [HMul.hMul, Mul.mul, NDArray.mk.injEq]
+  funext i
+  congr 2
+  apply Fin.ext
+  have hi : i.val < 1 := by
+    have := i.isLt
+    simpa [List.prod] using this
+  change (0 : ℕ) = i.val
+  omega
+
+@[path]
 private lemma Comm
   [CommMagma α]
 -- given
@@ -34,6 +51,18 @@ private lemma Comm
   rw [_root_.mul_comm]
 
 @[path]
+private lemma ndarray_Comm
+  [CommMagma α]
+-- given
+  (X Y : NDArray α []) :
+-- imply
+  Mul.mul X Y = Mul.mul Y X := by
+-- proof
+  simp only [Mul.mul, NDArray.mk.injEq]
+  funext i
+  exact _root_.mul_comm (X.data i) (Y.data i)
+
+@[path]
 private lemma hComm
 -- given
   (X Y : Tensor ℝ []) :
@@ -42,6 +71,16 @@ private lemma hComm
 -- proof
   rw [main, main (X := Y) (Y := X)]
   apply Comm
+
+@[path]
+private lemma ndarray_hComm
+-- given
+  (X Y : NDArray ℝ []) :
+-- imply
+  X * Y = Y * X := by
+-- proof
+  rw [ndarray, ndarray (X := Y) (Y := X)]
+  apply ndarray_Comm
 
 @[path, comm]
 private lemma nat
@@ -64,6 +103,21 @@ private lemma nat
   rw [hn]
   exact (Nat.cast_commute n _).symm.eq
 
+@[path, comm]
+private lemma ndarray_nat
+  [Semiring α]
+  [CharZero α]
+-- given
+  (x : NDArray α [])
+  (n : ℕ) :
+-- imply
+  x * (n : NDArray α []) = (n : NDArray α []) * x := by
+-- proof
+  rw [ndarray, ndarray (X := (n : NDArray α [])) (Y := x)]
+  simp only [Mul.mul, NDArray.mk.injEq]
+  funext i
+  exact (Nat.cast_commute n (x.data i)).symm.eq
+
 
 -- created on 2026-09-02
--- updated on 2026-12-05
+-- updated on 2026-12-11

@@ -21,6 +21,9 @@ public import Mathlib.Analysis.Normed.Group.Bounded
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import Def.v1.Atlas.DifferentialAnalysis.code.ContinuousFunctions
 open Set Filter Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
 open scoped ZeroAtInfty
 
 public section

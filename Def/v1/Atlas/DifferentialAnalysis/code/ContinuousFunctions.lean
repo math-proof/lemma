@@ -24,6 +24,9 @@ public import Mathlib.Topology.MetricSpace.Lipschitz
 @[expose] public section
 
 open Set Filter Topology
+
+variable {X : Type*} [TopologicalSpace X]
+
 open scoped ZeroAtInfty
 
 

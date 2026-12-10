@@ -28,7 +28,7 @@ noncomputable section
 /-- Equivalence between degree-`d` monomials in `n` variables and `d`-element multisets in `Fin n`. -/
 def degreeEquivSym (n d : ℕ) :
     {s : Fin n →₀ ℕ | s.degree = d} ≃ Sym (Fin n) d :=
-  (Equiv.subtypeEquivRight (fun s => by simp [Finsupp.degree, Finsupp.sum, id])).trans
+  (Equiv.subtypeEquivRight (fun s => by simp [Finsupp.degree, Finsupp.sum, id]; rfl)).trans
     (Sym.equivNatSum (Fin n) d).symm
 
 /-- The Hilbert function of `P^n_k`: dimension of degree-`d` forms in `n + 1` variables. -/

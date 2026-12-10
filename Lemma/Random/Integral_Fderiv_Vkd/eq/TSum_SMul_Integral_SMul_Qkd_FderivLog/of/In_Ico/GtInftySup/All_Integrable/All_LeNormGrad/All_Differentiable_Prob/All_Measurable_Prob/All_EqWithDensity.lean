@@ -1,5 +1,5 @@
 import Lemma.Random.Fderiv.eq.AddIntegral_SMulSMul.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob
-import Lemma.Random.EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+import Lemma.Random.SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.Trans.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.GtInftySup.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob
@@ -116,7 +116,7 @@ private lemma main
           fderiv ℝ (fun θ' => Real.log (M.π θ' y u)) θ) := by
     intro y u
     have e :=
-      EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+      SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
         (M := M) h₂ θ y u
     rw [← e, smul_smul, smul_smul, mul_comm (Qf y u)]
   have hscore :

@@ -4,6 +4,7 @@ import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Lemma.Matrix.MulT_Rotary'.eq.Rotary'__Sub
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge
+import Def.FunctionFin_Real.Matrix_Fin_Real
 open Fin Matrix Nat
 
 
@@ -22,7 +23,7 @@ private lemma main
   (h : k ≥ t)
   (hθ : θ = [i < n] ((i : ℝ) • τ)) :
 -- imply
-  (Matrix.rotary' θ[t])ᵀ * Matrix.rotary' θ[k] = Matrix.rotary' θ[k - t] := by
+  θ[t].rotary'ᵀ * θ[k].rotary' = θ[k - t].rotary' := by
 -- proof
   apply Eq.trans (MulT_Rotary'.eq.Rotary'__Sub θ[t] θ[k])
   congr 1
@@ -35,3 +36,4 @@ private lemma main
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

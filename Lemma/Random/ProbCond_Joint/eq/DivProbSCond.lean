@@ -148,7 +148,7 @@ private lemma main
     rw [← h, ← hlaw_z, MeasureTheory.measure_univ]
   have hfin_z : ∀ᵐ c ∂ReferenceMeasure.measure, pz c < ⊤ :=
     MeasureTheory.ae_lt_top hmp_z (by rw [htot_z]; norm_num)
-  have hmul_yxz0 := All_Eq_MulProbCond.of.PSpace_Joint (x := y) (y := (x, z)) hPyxz
+  have hmul_yxz0 := All_EqProb_Joint.SinglePSpacePi (x := y) (y := (x, z)) hPyxz
   have hmul_yxz : ∀ᵐ b ∂ReferenceMeasure.measure, ∀ᵐ a ∂ReferenceMeasure.measure, ∀ᵐ c ∂ReferenceMeasure.measure,
       π.prob (y, (x, z)) (b, (a, c)) =
         π.condProb (y, (x, z)) (b, (a, c)) * p2 (a, c) := by
@@ -157,7 +157,7 @@ private lemma main
     filter_upwards [hb'] with a ha
     filter_upwards [ha] with c hc
     simpa [p2] using hc
-  have hmul_xz0 := All_Eq_MulProbCond.of.PSpace_Joint hPxz
+  have hmul_xz0 := All_EqProb_Joint.SinglePSpacePi hPxz
   have hmul_xz : ∀ᵐ a ∂ReferenceMeasure.measure, ∀ᵐ c ∂ReferenceMeasure.measure,
       π.condProb (x, z) (a, c) * pz c = p2 (a, c) := by
     filter_upwards [hmul_xz0] with a ha

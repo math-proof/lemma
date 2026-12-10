@@ -1,4 +1,4 @@
-import Def.Data.Fin.Step
+import Def.Fin.FinAdd
 import Initialize.Tactic.Attr.Basic
 import Mathlib
 

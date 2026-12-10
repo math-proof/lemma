@@ -9,7 +9,7 @@ module
 public import Def.AlgebraicGeometry.EllipticCurve.ManinSequence
 public import Theorem.Int.EllipticCurve.ManinSequence
 public import Theorem.Polynomial.PrimitiveTripleManinProjectiveDegreeEllipticCurve.of.All_False.Ne_0
-public import Theorem.Scheme.EllipticCurve.VariableChangePoint
+public import Lemma.Scheme.EllipticCurve.VariableChangePoint
 public import Theorem.Nat.FrobeniusTrace.eq.SubAddCardF1CardPoint.of.AffineF
 public import Def.AlgebraicGeometry.EllipticCurve.ManinProjectiveDegree
 public import Def.AlgebraicGeometry.EllipticCurve.VariableChangePoint.Part3

@@ -24,7 +24,7 @@ public import Def.Probability.CramerTheorem
 public import Lemma.Random.Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Lemma.Random.Measurable.of.Gt_0
-public import Theorem.Random.SatisfiesLDP
+public import Lemma.Random.SatisfiesLDP
 public import Structure.v1.Atlas.Probability.code.LargeDeviations
 public import Theorem.v1.Atlas.Probability.code.CramerRateFunction
 public import Theorem.v1.Atlas.Probability.code.LDPContraction

@@ -26,7 +26,7 @@
       <div v-for="f in files" :key="f.path" class="se-file">
         <div class="se-file-head"><span class="se-file-name">{{ f.path }}:</span></div>
         <div v-for="m in f.matches" :key="m.line" class="se-match"
-             @click="$emit('open-result', f.path, m.line)">
+             @click="openResult(f.path, m.line)">
           <span class="sr-line">{{ m.line }}</span>
           <span class="sr-text">{{ m.text }}</span>
         </div>
@@ -39,23 +39,16 @@
 <script setup>
 import Vue from "../js/vue.js";
 
-const props = defineProps({
-  query: String,
-  // Search options used for this editor (persisted with the tab):
-  // { caseSensitive, wholeWord, regex, include, exclude, useExcludeSettings,
-  //   onlyOpenEditors, onlyChangedFiles }
-  options: Object,
-  results: Object, // { files: [{ path, matches: [{ line, text }] }], total, fileCount }
-});
-const emit = defineEmits(['search', 'open-result']);
+/* Stable fallback so the options/results watchers do not retrigger on {} churn. */
+const EMPTY = {};
 
 const self = new Vue({
-  props,
-
   data() {
-    const o = props.options || {};
+    /* The active search tab is owned by vscode.vue; seed the fields from it. */
+    const editor = this.$parent?.activeSearchEditor || {};
+    const o = editor.options || {};
     return {
-      draftQuery: props.query || '',
+      draftQuery: editor.query || '',
       draftCase: !!o.caseSensitive,
       draftWord: !!o.wholeWord,
       draftRegex: !!o.regex,
@@ -65,6 +58,20 @@ const self = new Vue({
   },
 
   computed: {
+    /* Identity of the active search tab; swapping tabs reloads the fields
+       below (this replaces the `:key` the parent used to remount us with). */
+    editorId() {
+      return this.$parent?.activeSearchEditor?.id ?? '';
+    },
+    query() {
+      return this.$parent?.activeSearchEditor?.query ?? '';
+    },
+    options() {
+      return this.$parent?.activeSearchEditor?.options ?? EMPTY;
+    },
+    results() {
+      return this.$parent?.activeSearchEditor?.results ?? EMPTY;
+    },
     files() {
       return (this.results && this.results.files) || [];
     },
@@ -77,6 +84,8 @@ const self = new Vue({
   },
 
   watch: {
+    /* Switching to another search-editor tab: adopt its query/options. */
+    editorId() { this.resetDrafts(); },
     /* Parent replaced the tab's query/options (restore, sidebar sync). */
     query(next) { this.draftQuery = next || ''; },
     options(next) {
@@ -90,6 +99,17 @@ const self = new Vue({
   },
 
   methods: {
+    /* Seed the draft fields from the active tab (initial mount + tab switch). */
+    resetDrafts() {
+      const editor = this.$parent?.activeSearchEditor || {};
+      const o = editor.options || {};
+      this.draftQuery = editor.query || '';
+      this.draftCase = !!o.caseSensitive;
+      this.draftWord = !!o.wholeWord;
+      this.draftRegex = !!o.regex;
+      this.draftInclude = o.include || '';
+      this.draftExclude = o.exclude || '';
+    },
     /* Toggling a search option re-runs this editor's search immediately. */
     toggle(key) {
       if (key === 'caseSensitive') this.draftCase = !this.draftCase;
@@ -101,7 +121,7 @@ const self = new Vue({
     run() {
       const q = String(this.draftQuery || '').trim();
       if (!q) return;
-      emit('search', {
+      this.$parent?.onSearchEditorRun?.({
         query: q,
         options: {
           ...(this.options || {}),
@@ -113,12 +133,16 @@ const self = new Vue({
         },
       });
     },
+    /* A match row opens that file at the line (handled by vscode.vue). */
+    openResult(filePath, line) {
+      this.$parent?.openSearchResult?.(filePath, line);
+    },
   },
 });
 
 const {
   draftQuery, draftCase, draftWord, draftRegex, draftInclude, draftExclude,
-  files, resultSummary, toggle, run,
+  files, resultSummary, toggle, run, openResult,
 } = self.globals;
 </script>
 

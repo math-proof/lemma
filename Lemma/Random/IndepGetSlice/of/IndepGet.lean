@@ -1,7 +1,7 @@
 import Mathlib.Probability.Independence.Basic
 import Mathlib.Data.Fin.Tuple.Basic
 import Mathlib.MeasureTheory.MeasurableSpace.Prod
-import Lemma.Random.CondIndepJoint.of.Indep_Joint.Indep
+import Lemma.Random.IndepJoint.Indep.Indep_Joint.Measurable.Measurable.Measurable
 import Initialize.Tactic.Attr.Basic
 open ProbabilityTheory MeasureTheory
 
@@ -70,7 +70,7 @@ private lemma main
     have step_a' : r (t + k) ⟂ᵢ[π] (r_slice t k, s_past t) :=
       step_a.comp measurable_id measurable_swap
     have step_b : (r (t + k), r_slice t k) ⟂ᵢ[π] s_past t :=
-      Random.CondIndepJoint.of.Indep_Joint.Indep hr_tk hr_slice_m hs_past_m step_a' ih
+      Random.IndepJoint.Indep.Indep_Joint.Measurable.Measurable.Measurable hr_tk hr_slice_m hs_past_m step_a' ih
     let g : α × (Fin k → α) → Fin (k + 1) → α := fun p => @Fin.snoc k (fun _ => α) p.2 p.1
     have hg : Measurable g := by
       refine Measurable.of_eval fun i => ?_

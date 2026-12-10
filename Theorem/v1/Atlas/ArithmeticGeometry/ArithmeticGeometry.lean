@@ -62,9 +62,9 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.PicardGroup
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProductVarieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveMorphisms
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveVarieties
+public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticForms
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularFunctions
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannRoch
@@ -82,7 +82,7 @@ public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_20
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TorsorIffJacobian
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TraceNorm
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Twists
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuationRings
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuationRings
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuedFields
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Varieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.VarietyAlgebraEquiv

@@ -1,5 +1,6 @@
 module
 public import Mathlib
+public meta import Mathlib.Combinatorics.Enumerative.DyckWord
 public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part18
 open Finset BigOperators Matrix
 

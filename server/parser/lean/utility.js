@@ -122,9 +122,13 @@ export const constantHeads = Object.freeze(new Map([
     ['π', 'Pi'],
 ]));
 
-/** Lean identifier continuation token (supports Unicode letters like Ξ). */
+/**
+ * Lean identifier continuation token (supports Unicode letters like Ξ).
+ * `ᶜ` is a modifier letter (`Lm`) but a postfix notation, not a name character,
+ * so it stays separate even though `\p{L}` would accept it.
+ */
 export function isIdentContinueToken(s) {
-    if ('ᵀᴴ²³⁴'.includes(s)) return false;
+    if ('ᵀᴴ²³⁴ᶜ'.includes(s)) return false;
     return /^[\p{L}\p{N}_'!?₀-₉]+$/u.test(s);
 }
 

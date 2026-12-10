@@ -4,7 +4,7 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.Algebra.Polynomial.Taylor
 public import Mathlib.GroupTheory.Perm.Fin
 public import Def.Combinatorics.Enumerative.Stirling.Part4
-public import Theorem.Finset.Enumerative.Stirling
+public import Lemma.Finset.Enumerative.Stirling
 public import Structure.Combinatorics.Enumerative.ZagierCyclicPermutationProduct.Part3
 
 

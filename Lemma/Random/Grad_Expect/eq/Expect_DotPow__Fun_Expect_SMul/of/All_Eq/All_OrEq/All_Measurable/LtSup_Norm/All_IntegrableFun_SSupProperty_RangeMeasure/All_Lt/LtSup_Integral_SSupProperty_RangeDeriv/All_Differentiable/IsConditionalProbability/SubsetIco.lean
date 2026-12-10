@@ -169,7 +169,7 @@ With TD residuals `δ[j] = r[j] + γ * M.V θ γ (j, s[j+1)] - M.V θ γ (j, s[j
 `M[sₜ] θ'` is the action law `M.kernel θ' sₜ`.
 
 - [on-policy continuous GAE](?lemma=Random.Grad.eq.Expect_DotPow__Fun_SMulMulSub1_Dot_Fun_DotGrad_LogProb_CondGetS.of.All.All.LtSup.All_IntegrableFun_SSupProperty_RangeFun_Measure.All_BddAboveProperty_RangeFun.LtSup_Integral_SSupProperty_RangeFun_Deriv.All.IsConditionalProbability.Subset)
-- [importance-sampled advantage policy gradient](?lemma=Random.Eq.Dot.Grad.Expect.of.Eq_Conditioned.Eq_Expect.Eq_Expect.Eq_Sub.GtInftySup.A_Function.importance_sampling)
+- [importance-sampled advantage policy gradient](?lemma=Random.Grad_Expect.eq.Expect_DotPow_Fun_Expect.All_Eq.All_StronglyMeasurable.All_Measurable.LtInfty.StronglyMeasurableFun.All_IntegrableFun_Measure.All_BddAbove.LtSup_Integral_SSupInfty.All_Or.All_Differentiable.IsConditionalProbability.In_Ico)
 -/
 @[path]
 private lemma main

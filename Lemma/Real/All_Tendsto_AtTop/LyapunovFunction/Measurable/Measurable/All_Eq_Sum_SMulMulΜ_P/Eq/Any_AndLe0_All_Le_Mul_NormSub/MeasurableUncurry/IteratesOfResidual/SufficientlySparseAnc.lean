@@ -32,7 +32,7 @@ private lemma main
   have hα : RobbinsMonro α := anc.hα
   have hβ : RobbinsMonro anc.β := Anchors.RobbinsMonroβ
   have hmono : StrictMono anc.t := Anchors.StrictMonoTime
-  obtain ⟨C₁, hC₁, hgrowth⟩ := Any_Ge_0AndAll_All_LeNormSub_MulSumIco_Exp.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.All_Ge_0.IteratesOfResidual h₁ (fun n => (hα.pos n).le) h₃
+  obtain ⟨C₁, hC₁, hgrowth⟩ := Any_AndLe0_All_LeNorm_MulSum_Mul_AddNorm_1ExpSum_Mul.Any_AndLe0_All_Le_Mul_NormSub.All_Le0.IteratesOfResidual h₁ (fun n => (hα.pos n).le) h₃
   obtain ⟨C₂, hC₂, hβC⟩ := Any_And_Ge_0_All_Le.of.Summable hβ.sqsum
   have hβ0 : Tendsto anc.β atTop (𝓝 0) := by
     have := hβ.sqsum.tendsto_atTop_zero.sqrt

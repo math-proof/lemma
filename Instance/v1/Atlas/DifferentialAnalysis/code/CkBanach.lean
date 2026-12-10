@@ -28,6 +28,10 @@ namespace TestFunctions
 
 variable {n : ℕ}
 
+private lemma differentiableAt_of_contDiffOne (u : ContDiffZeroAtInfty n)
+    (x : EuclideanSpace ℝ (Fin n)) : DifferentiableAt ℝ (⇑u.1) x :=
+  (u.contDiff_one.differentiable (by norm_num)).differentiableAt
+
 /-- The zero element of `ContDiffZeroAtInfty n`: the constant `0`. -/
 instance : Zero (ContDiffZeroAtInfty n) where
   zero := ⟨0, contDiff_const, fun j => by
@@ -50,7 +54,7 @@ instance : Add (ContDiffZeroAtInfty n) where
         fderiv ℝ (⇑v.1) x (EuclideanSpace.single j 1))
     · intro j x
       rw [show (⇑(u.1 + v.1) : _ → ℂ) = ⇑u.1 + ⇑v.1 from funext (fun _ => rfl),
-        fderiv_add (u.differentiable x) (v.differentiable x),
+        fderiv_add ((differentiableAt_of_contDiffOne u x)) ((differentiableAt_of_contDiffOne v x)),
         ContinuousLinearMap.add_apply]
     · intro j
       rw [show (0 : ℂ) = 0 + 0 from (add_zero 0).symm]
@@ -76,7 +80,7 @@ instance : Sub (ContDiffZeroAtInfty n) where
         fderiv ℝ (⇑v.1) x (EuclideanSpace.single j 1))
     · intro j x
       rw [show (⇑(u.1 - v.1) : _ → ℂ) = ⇑u.1 - ⇑v.1 from funext (fun _ => rfl),
-        fderiv_sub (u.differentiable x) (v.differentiable x),
+        fderiv_sub ((differentiableAt_of_contDiffOne u x)) ((differentiableAt_of_contDiffOne v x)),
         ContinuousLinearMap.sub_apply]
     · intro j
       rw [show (0 : ℂ) = 0 - 0 from (sub_self 0).symm]
@@ -90,7 +94,7 @@ instance : SMul ℂ (ContDiffZeroAtInfty n) where
         c • (fderiv ℝ (⇑u.1) x (EuclideanSpace.single j 1)))
     · intro j x
       rw [show (⇑(c • u.1) : _ → ℂ) = c • ⇑u.1 from funext (fun _ => rfl),
-        fderiv_const_smul (u.differentiable x) c, ContinuousLinearMap.smul_apply]
+        fderiv_const_smul ((differentiableAt_of_contDiffOne u x)) c, ContinuousLinearMap.smul_apply]
     · intro j
       rw [show (0 : ℂ) = c • (0 : ℂ) from (smul_zero _).symm]
       exact (u.partialDeriv_zero_at_infty j).const_smul c⟩
@@ -103,7 +107,7 @@ instance : SMul ℕ (ContDiffZeroAtInfty n) where
         m • (fderiv ℝ (⇑u.1) x (EuclideanSpace.single j 1)))
     · intro j x
       have hcoe : (⇑(m • u.1) : _ → ℂ) = m • ⇑u.1 := by funext x; simp
-      rw [hcoe, fderiv_const_smul (u.differentiable x) m, ContinuousLinearMap.smul_apply]
+      rw [hcoe, fderiv_const_smul ((differentiableAt_of_contDiffOne u x)) m, ContinuousLinearMap.smul_apply]
     · intro j
       rw [show (0 : ℂ) = m • (0 : ℂ) from (smul_zero _).symm]
       exact (u.partialDeriv_zero_at_infty j).const_smul m⟩
@@ -116,7 +120,7 @@ instance : SMul ℤ (ContDiffZeroAtInfty n) where
         m • (fderiv ℝ (⇑u.1) x (EuclideanSpace.single j 1)))
     · intro j x
       have hcoe : (⇑(m • u.1) : _ → ℂ) = m • ⇑u.1 := by funext x; simp
-      rw [hcoe, fderiv_const_smul (u.differentiable x) m, ContinuousLinearMap.smul_apply]
+      rw [hcoe, fderiv_const_smul ((differentiableAt_of_contDiffOne u x)) m, ContinuousLinearMap.smul_apply]
     · intro j
       rw [show (0 : ℂ) = m • (0 : ℂ) from (smul_zero _).symm]
       exact (u.partialDeriv_zero_at_infty j).const_smul m⟩

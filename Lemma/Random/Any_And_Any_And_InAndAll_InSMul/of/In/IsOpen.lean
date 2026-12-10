@@ -1,6 +1,6 @@
 module
-public import Lemma.Random.Any_And.of.In.IsOpen
-public import Lemma.Random.Any_And_Any_And_InToRealMapMeasureAndAll_LtToNNRealIntegral_ENNReal.of.Gt_0
+public import Lemma.Random.Any_AndLt0_All_FunctionAll_LtArgsIndentedDistToNNReal_ToNNRealLintegral_Fun.In.IsOpen
+public import Lemma.Random.Any_AndMeasurable_Any_AndIsOpen_And_All_Function_All_DistToNNReal_LtToNNRealIntegral.Lt0
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 open Classical MeasureTheory Random
 open scoped ENNReal
@@ -28,9 +28,9 @@ private lemma main
         (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω ⟨i.1, i.2⟩),
           IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α) ∈ U := by
 -- proof
-  obtain ⟨s, ε, hε, hball⟩ := Any_And.of.In.IsOpen hU hν
+  obtain ⟨s, ε, hε, hball⟩ := Any_AndLt0_All_FunctionAll_LtArgsIndentedDistToNNReal_ToNNRealLintegral_Fun.In.IsOpen hU hν
   obtain ⟨N, φ, hφ, V, hVopen, hνV, hfiber⟩ :=
-    Any_And_Any_And_InToRealMapMeasureAndAll_LtToNNRealIntegral_ENNReal.of.Gt_0 (ν := ν) (s := s) hε
+    Any_AndMeasurable_Any_AndIsOpen_And_All_Function_All_DistToNNReal_LtToNNRealIntegral.Lt0 (ν := ν) (s := s) hε
   refine ⟨↥s → Fin (N + 1), inferInstance, inferInstance, inferInstance, φ, hφ, V, hVopen, hνV, ?_⟩
   intro n hn ω hmass
   let ρ : ProbabilityMeasure α :=

@@ -1,5 +1,5 @@
 <template>
-  <div class="quick-open-backdrop" @click="$emit('close')">
+  <div class="quick-open-backdrop" @click="close()">
     <div class="quick-open" @click.stop>
       <div class="quick-open-field">
         <input class="quick-open-input" v-model="query" spellcheck="false"
@@ -25,8 +25,6 @@
 import Vue from "../js/vue.js";
 import axios from "axios";
 
-const emit = defineEmits(['close']);
-
 // Module-level cache: the file index is fetched once per page load even though
 // the overlay is unmounted every time it closes (same as the old parent state).
 let filesCache = [];
@@ -47,7 +45,8 @@ const self = new Vue({
        > fuzzy subsequence. Empty query lists every file, path-sorted. */
     rows() {
       const files = this.files;
-      const q = String(this.query || '').trim().toLowerCase();
+      const raw = String(this.query || '').trim();
+      const q = raw.toLowerCase();
       if (!q) return files.slice(0, 100);
       const score = (p) => {
         const lower = p.toLowerCase();
@@ -72,7 +71,11 @@ const self = new Vue({
         if (s >= 0) scored.push({ p, s, len: p.length });
       }
       scored.sort((a, b) => (a.s - b.s) || (a.len - b.len) || a.p.localeCompare(b.p));
-      return scored.slice(0, 100).map((x) => x.p);
+      const out = scored.slice(0, 100).map((x) => x.p);
+      // An absolute path outside the repo (e.g. a Lean toolchain source under
+      // ~/.elan) is not in the index; offer the path itself so Enter opens it.
+      if (!out.length && raw.startsWith('/')) return [raw];
+      return out;
     },
   },
 
@@ -115,7 +118,7 @@ const self = new Vue({
         if (p) this.pick(p);
       } else if (e.key === 'Escape') {
         e.preventDefault();
-        emit('close');
+        this.close();
       }
     },
     scrollIntoView() {
@@ -126,8 +129,12 @@ const self = new Vue({
     },
     pick(row) {
       if (!row) return;
-      emit('close');
+      this.close();
       this.$parent?.openFileForEdit({ path: row });
+    },
+    /* Closing only flips the parent's overlay flag (the component is v-if'd). */
+    close() {
+      if (this.$parent) this.$parent.quickOpen = false;
     },
     base(p) {
       const s = String(p || '');
@@ -141,7 +148,7 @@ const self = new Vue({
   },
 });
 
-const { query, activeIndex, loading, rows, onKeydown, pick, base, dir } = self.globals;
+const { query, activeIndex, loading, rows, onKeydown, pick, close, base, dir } = self.globals;
 </script>
 
 <style scoped>

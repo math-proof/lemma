@@ -37,7 +37,7 @@ private lemma main
       apply EqAddDivS_2.of.Even h
     ·
       intro h
-      rw [Add.comm (a := 1)]
+      rw [add_comm (a := 1)]
       rw [Add_Add.eq.AddAdd]
       have h := Odd.of.NotEven h
       rw [AddDivS_2.eq.Sub_1.of.Odd h]
@@ -47,4 +47,4 @@ private lemma main
 
 
 -- created on 2025-08-12
--- updated on 2025-08-13
+-- updated on 2026-12-10

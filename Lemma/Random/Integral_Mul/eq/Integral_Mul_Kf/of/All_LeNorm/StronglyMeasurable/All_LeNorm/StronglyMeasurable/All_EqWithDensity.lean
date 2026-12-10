@@ -1,4 +1,4 @@
-import Lemma.Random.All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -27,7 +27,7 @@ private lemma main
 -- imply
   ∫ ω, G (ω t) * f (ω (t + j)) ∂(M θ) = ∫ ω, G (ω t) * M.Kf θ f j (ω t) ∂(M θ) :=
 -- proof
-  All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hf hC θ j t
     (G := fun h => G (h ⟨t, mem_Iic.2 le_rfl⟩))
     (hG.comp_measurable (measurable_pi_apply _)) (CG := CG) (fun _ => hCG _)

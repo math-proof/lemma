@@ -99,24 +99,24 @@ This selection is preserved under the involution because:
 
 
 /-- The set of path indices that have a crowded vertex (shared with another path) -/
-def PathTuple.crowdedPathIndices {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.crowdedPathIndices {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) : Finset (Fin k) :=
   Finset.univ.filter fun i =>
     ∃ j : Fin k, i ≠ j ∧ ((pt.paths i).vertices.toFinset ∩ (pt.paths j).vertices.toFinset).Nonempty
 
 /-- The set of crowded vertices on a specific path -/
-def PathTuple.crowdedVerticesOnPath {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.crowdedVerticesOnPath {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (i : Fin k) : Finset V :=
   (pt.paths i).vertices.toFinset.filter fun v =>
     ∃ j : Fin k, i ≠ j ∧ v ∈ (pt.paths j).vertices
 
 /-- The set of path indices that contain a given vertex -/
-def PathTuple.pathIndicesContaining {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.pathIndicesContaining {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (v : V) : Finset (Fin k) :=
   Finset.univ.filter fun i => v ∈ (pt.paths i).vertices
 
 /-- The index of the first crowded vertex on a path (by position) -/
-def PathTuple.firstCrowdedIndexOnPath {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.firstCrowdedIndexOnPath {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (i : Fin k) : ℕ :=
   (pt.paths i).vertices.findIdx fun v => v ∈ pt.crowdedVerticesOnPath i
 

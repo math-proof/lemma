@@ -98,7 +98,7 @@ This selection is preserved under the involution because:
 
 
 /-- Get the smallest crowded path index. -/
-def PathTuple.minCrowdedPathIndex {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.minCrowdedPathIndex {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) : Fin k :=
   pt.crowdedPathIndices.min' (pt.isIntersecting_iff_crowdedPathIndices_nonempty.mp hip)
 

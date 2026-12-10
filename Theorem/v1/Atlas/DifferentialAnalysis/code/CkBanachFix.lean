@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.CkBanach.Part2
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 public import Def.v1.Atlas.DifferentialAnalysis.code.CkBanachFix

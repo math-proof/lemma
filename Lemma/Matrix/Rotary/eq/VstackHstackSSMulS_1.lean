@@ -1,6 +1,6 @@
 import Def.Data.Vector.Functions
 import Def.LinearAlgebra.Matrix.HStack
-import Def.LinearAlgebra.Matrix.Rotary
+import Def.FunctionFin_Real.Matrix_Fin_Real
 import Def.LinearAlgebra.Matrix.VStack
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
@@ -17,8 +17,8 @@ private lemma sum_trig
   {d : ℕ}
   {u v : Fin d → Fin (d + d)}
 -- given
-  (hu : u.Injective)
-  (hv : v.Injective)
+  (h_u : u.Injective)
+  (h_v : v.Injective)
   (c : β → α)
   (φ : Fin d → β)
   (a b : Fin d) :
@@ -33,7 +33,7 @@ private lemma sum_trig
       simp
     ·
       intro t _ ht
-      simp [(hu.ne_iff).mpr ht.symm]
+      simp [(h_u.ne_iff).mpr ht.symm]
     ·
       intro h
       exact (h (Finset.mem_univ a)).elim
@@ -42,7 +42,7 @@ private lemma sum_trig
     refine Finset.sum_eq_zero fun t _ => ?_
     rw [ite_eq_right]
     intro h
-    exact hab ((hu h.1).trans (hv h.2).symm)
+    exact hab ((h_u h.1).trans (h_v h.2).symm)
 
 private lemma block_uu
   {d : ℕ}
@@ -50,15 +50,15 @@ private lemma block_uu
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  Matrix.rotaryOn (Fin.castAdd d) (Fin.natAdd d) θ (a.castAdd d) (b.castAdd d) =
+  θ.rotaryOn (Fin.castAdd d) (Fin.natAdd d) (a.castAdd d) (b.castAdd d) =
     if a = b then θ.cos[a] else 0 := by
 -- proof
-  unfold Matrix.rotaryOn
+  unfold Function.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   rw [sum_trig (Fin.castAdd_injective d d) (Fin.castAdd_injective d d) Real.cos θ a b]
   have hz :
-    (∑ t : Fin d, if (Fin.castAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.natAdd d)[t] then -(θ[t].sin) else 0) =
+    (∑ t : Fin d, if (Fin.castAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.natAdd d)[t] then -θ[t].sin else 0) =
       0 := by
     refine Finset.sum_eq_zero fun t _ => ?_
     rw [ite_eq_right]
@@ -89,10 +89,10 @@ private lemma block_uv
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  Matrix.rotaryOn (Fin.castAdd d) (Fin.natAdd d) θ (a.castAdd d) (b.natAdd d) =
+  θ.rotaryOn (Fin.castAdd d) (Fin.natAdd d) (a.castAdd d) (b.natAdd d) =
     if a = b then -θ.sin[a] else 0 := by
 -- proof
-  unfold Matrix.rotaryOn
+  unfold Function.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
@@ -128,10 +128,10 @@ private lemma block_vu
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  Matrix.rotaryOn (Fin.castAdd d) (Fin.natAdd d) θ (a.natAdd d) (b.castAdd d) =
+  θ.rotaryOn (Fin.castAdd d) (Fin.natAdd d) (a.natAdd d) (b.castAdd d) =
     if a = b then θ.sin[a] else 0 := by
 -- proof
-  unfold Matrix.rotaryOn
+  unfold Function.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
@@ -143,7 +143,7 @@ private lemma block_vu
     exact (CastAdd.ne.NatAdd t a).symm hc.1
   rw [hz]
   have hz :
-    (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.natAdd d)[t] then -(θ[t].sin) else 0) =
+    (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.castAdd d)[b] = (Fin.natAdd d)[t] then -θ[t].sin else 0) =
       0 := by
     refine Finset.sum_eq_zero fun t _ => ?_
     rw [ite_eq_right]
@@ -167,10 +167,10 @@ private lemma block_vv
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  Matrix.rotaryOn (Fin.castAdd d) (Fin.natAdd d) θ (a.natAdd d) (b.natAdd d) =
+  θ.rotaryOn (Fin.castAdd d) (Fin.natAdd d) (a.natAdd d) (b.natAdd d) =
     if a = b then θ.cos[a] else 0 := by
 -- proof
-  unfold Matrix.rotaryOn
+  unfold Function.rotaryOn
   rw [of_apply, Finset.sum_add_distrib, Finset.sum_add_distrib, Finset.sum_add_distrib]
   simp only [GetElem.fin.comm θ, GetElem.fin.comm (Fin.castAdd d), GetElem.fin.comm (Fin.natAdd d)]
   have hz :
@@ -182,7 +182,7 @@ private lemma block_vv
     exact (CastAdd.ne.NatAdd t a).symm hc.1
   rw [hz]
   have hz :
-    (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.natAdd d)[b] = (Fin.natAdd d)[t] then -(θ[t].sin) else 0) =
+    (∑ t : Fin d, if (Fin.natAdd d)[a] = (Fin.castAdd d)[t] ∧ (Fin.natAdd d)[b] = (Fin.natAdd d)[t] then -θ[t].sin else 0) =
       0 := by
     refine Finset.sum_eq_zero fun t _ => ?_
     rw [ite_eq_right]
@@ -206,7 +206,7 @@ private lemma main
 -- given
   (θ : Fin d → ℝ) :
 -- imply
-  Matrix.rotary θ =
+  θ.rotary =
     vstack (hstack (θ.cos • 1) (-θ.sin • 1)) (hstack (θ.sin • 1) (θ.cos • 1)) := by
 -- proof
   ext i j
@@ -214,23 +214,24 @@ private lemma main
   ·
     refine Fin.addCases (fun b => ?_) (fun b => ?_) j
     ·
-      simp only [Matrix.rotary]
+      simp only [Function.rotary]
       rw [block_uu θ a b]
       simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
     ·
-      simp only [Matrix.rotary]
+      simp only [Function.rotary]
       rw [block_uv θ a b]
       simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
   ·
     refine Fin.addCases (fun b => ?_) (fun b => ?_) j
     ·
-      simp only [Matrix.rotary]
+      simp only [Function.rotary]
       rw [block_vu θ a b]
       simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
     ·
-      simp only [Matrix.rotary]
+      simp only [Function.rotary]
       rw [block_vv θ a b]
       simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.Recurrences.LucasSequenceFirstKind
-public import Theorem.Nat.Recurrences.LucasSequenceFirstKind
+public import Lemma.Nat.Recurrences.LucasSequenceFirstKind
 public import Theorem.Nat.LucasSequence
 public import Def.NumberTheory.Recurrences.NondegenerateLucasPair
 public import Def.NumberTheory.LucasSequence
@@ -12,19 +12,19 @@ public section
 namespace MetaMathlibExt
 
 example {P Q : ℤ} {u : ℕ → ℤ} (h : IsLucasSequenceFirstKind P Q u) : u 0 = 0 :=
-  IsLucasSequenceFirstKind.initialZero h
+  Nat.Recurrences.LucasSequenceFirstKind.initialZero h
 
 example {P Q : ℤ} {u : ℕ → ℤ} (h : IsLucasSequenceFirstKind P Q u) : u 1 = 1 :=
-  IsLucasSequenceFirstKind.initialOne h
+  Nat.Recurrences.LucasSequenceFirstKind.initialOne h
 
 example {P Q : ℤ} {u : ℕ → ℤ} (h : IsLucasSequenceFirstKind P Q u) (n : ℕ) :
     u (n + 2) = P * u (n + 1) - Q * u n :=
-  IsLucasSequenceFirstKind.recurrenceStep h n
+  Nat.Recurrences.LucasSequenceFirstKind (n := n) h
 
 example {P Q : ℤ} {u : ℕ → ℤ} (h : IsLucasSequenceFirstKind P Q u) : u 2 = P := by
-  have h0 := IsLucasSequenceFirstKind.initialZero h
-  have h1 := IsLucasSequenceFirstKind.initialOne h
-  have h2 := IsLucasSequenceFirstKind.recurrenceStep h 0
+  have h0 := Nat.Recurrences.LucasSequenceFirstKind.initialZero h
+  have h1 := Nat.Recurrences.LucasSequenceFirstKind.initialOne h
+  have h2 := Nat.Recurrences.LucasSequenceFirstKind (n := 0) h
   simp only [zero_add] at h2
   rw [h0, h1] at h2
   simpa using h2

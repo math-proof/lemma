@@ -43,7 +43,7 @@ noncomputable def BNPair.BruhatProperties.fromAxioms
   cell_inv := fun w g hg => BNPair.cell_inv_from_bnpair bp w g hg
   cell_mul_in_parabolic := CellMulParabolic.cell_mul_in_parabolic_from_bnpair bp ax
   parabolicW_injective := fun S₁ S₂ h =>
-    M.toCoxeterSystem.parabolicSubgroup_injective S₁ S₂ h
+    Real.EqSigma.of.Ne.parabolicSubgroup_injective h
   subgroup_over_B_eq_parabolic := SubgroupOverB.subgroup_over_B_eq_parabolic_from_bnpair bp ax
   normalizer_in_parabolic := NormalizerParabolic.normalizer_in_parabolic_from_bnpair bp ax
   conjugator_in_target := ConjugatorProof.conjugator_in_target_from_bnpair bp ax

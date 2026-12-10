@@ -83,7 +83,7 @@ variable {V : Type*} [DecidableEq V]
 
 /-- Extract the set of east-step indices from a path.
     For a path p from (0, -a) to (b, -b), step i is east iff x increases at step i. -/
-noncomputable def pathToEastSteps (a : ℕ) (p : SimpleDigraph.Path integerLattice) 
+@[expose] noncomputable def pathToEastSteps (a : ℕ) (p : SimpleDigraph.Path integerLattice) 
     (hlen : p.vertices.length = a + 1) : Finset (Fin a) :=
   Finset.univ.filter fun i => 
     let hi : i.val + 1 < p.vertices.length := by rw [hlen]; omega

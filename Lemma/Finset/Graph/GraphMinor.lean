@@ -1,46 +1,36 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Graph.GraphMinor
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Graph.GraphMinor
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [IsMinor.refl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/GraphMinor.lean)
 -/
 @[path]
-lemma IsMinor.refl
+private lemma isMinor_refl
   {G : FinGraph} :
 -- imply
   IsMinor G G :=
 -- proof
   Relation.ReflTransGen.refl
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMinor.trans](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/GraphMinor.lean)
 -/
 @[path]
-lemma IsMinor.trans
+private lemma isMinor_trans
   {H K G : FinGraph} :
 -- imply
   IsMinor H K → IsMinor K G → IsMinor H G :=
 -- proof
   Relation.ReflTransGen.trans
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMinor.of_step](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/GraphMinor.lean)
 -/
 @[path]
-lemma IsMinor.of_step
+private lemma isMinor_of_step
   {H G : FinGraph}
 -- given
   (h : MinorStep H G) :
@@ -49,25 +39,19 @@ lemma IsMinor.of_step
 -- proof
   Relation.ReflTransGen.single h
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMinor.of_iso](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Graph/GraphMinor.lean)
 -/
 @[path]
-lemma IsMinor.of_iso
+private lemma main
   {H G : FinGraph}
 -- given
-  (e : H.G ≃g G.G) :
+  (e : SimpleGraph.Iso H.G G.G) :
 -- imply
   IsMinor H G :=
 -- proof
-  IsMinor.of_step (MinorStep.iso H G e)
-
-end MetaMathlibExt
+  isMinor_of_step (MinorStep.iso H G e)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

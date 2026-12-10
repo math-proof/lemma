@@ -1,4 +1,4 @@
-import Lemma.Random.EqMapStageK_12.of.All_EqWithDensity
+import Lemma.Random.EqMapStageK_Circ.Measure
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
@@ -20,7 +20,7 @@ private lemma main
   ∫ z, (f z.2.1) ∂(M.stageK θ y) = f y := by
 -- proof
   have hmap : (M.stageK θ y).map (fun z => z.2.1) = Measure.dirac y := by
-    have h := EqMapStageK_12.of.All_EqWithDensity (M := M) θ (Measure.dirac y)
+    have h := EqMapStageK_Circ.Measure (M := M) θ (Measure.dirac y)
     rwa [Measure.dirac_bind (Kernel.measurable (M.stageK θ))] at h
   rw [← integral_map_of_stronglyMeasurable measurable_snd.fst h₀, hmap]
   apply integral_dirac' f y h₀

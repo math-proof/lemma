@@ -17,6 +17,7 @@ public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.Algebra.Group.TypeTags.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+public meta import Def.v1.Atlas.NumberTheoryI.code.GroupCounts.Part2
 public import Def.v1.Atlas.NumberTheoryI.code.GroupCounts.Part2
 open scoped Classical
 

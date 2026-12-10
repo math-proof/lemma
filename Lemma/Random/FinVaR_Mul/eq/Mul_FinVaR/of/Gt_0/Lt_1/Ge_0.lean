@@ -1,4 +1,4 @@
-import Lemma.Random.EqFinVaR.of.StrictMono.Lt_1.Ge_0
+import Lemma.Random.EqFinVaR_Circ.StrictMono.Lt_1.Le0
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory
 
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   finVaR μ (fun ω => c * X ω) α = c * finVaR μ X α := by
 -- proof
-  exact Random.EqFinVaR.of.StrictMono.Lt_1.Ge_0 (f := (c * ·)) h₀ h₁ (fun _ _ h => mul_lt_mul_of_pos_left h h₂) X
+  exact Random.EqFinVaR_Circ.StrictMono.Lt_1.Le0 (f := (c * ·)) h₀ h₁ (fun _ _ h => mul_lt_mul_of_pos_left h h₂) X
 
 
 -- created on 2026-09-26

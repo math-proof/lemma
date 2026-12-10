@@ -82,7 +82,7 @@ public import Lemma.Finset.IsMaximalUnion.of.IsMaximalLinkComplex.In_Faces
 public import Theorem.Equiv.All_EqImage.of.EqImage.All_IffIn_Faces_InImageFaces.Bijective.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Apartments
 public import Theorem.Finset.OppositeSides.of.EqToSimplicialComplex.AreOppositeToSimplicialComplexToChamberComplex.IsMaximal.IsMaximal.In_Faces.In_Faces.In_Apartments.OppositeChamberHyp
 public import Theorem.Set.IsBoundedBorn.is.Any_IsBoundedOrbitSetAction
-public import Theorem.Finset.AreOpposite.of.AreOpposite
+public import Lemma.Finset.AreOpposite.of.AreOpposite
 public import Theorem.List.LengthMulHeadGetLast.le.SubLength1.of.IsChain_Any_Eq_Mul_Simple.Ne
 public import Theorem.Finset.Any_All_In_FacesAndIsMaximalAndAll_EqAndAll_EqDeltaSAndAll_EqDeltaSAndAll_EqOrAdjacent.of.IsMaximal.In_ApartmentsApartmentSystem
 public import Theorem.List.Any.of.Any_Not.Ne.IsChain

@@ -28,8 +28,10 @@ public theorem homogeneousSubmodule_finiteDimensional
 -- imply
   Module.Finite k (homogeneousSubmodule (Fin n) k d) := by
 -- proof
-  rwa [homogeneousSubmodule_eq_finsupp_supported]
-    (Finsupp.supportedEquivFinsupp (M := k) (R := k) {s : Fin n →₀ ℕ | s.degree = d}).symm
+  rw [homogeneousSubmodule_eq_finsupp_supported]
+  exact Module.Finite.equiv
+    (AddMonoidAlgebra.supportedEquivFinsupp (R := k) (S := k)
+      {s : Fin n →₀ ℕ | s.degree = d}).symm
 
 /--
 [homogeneousSubmodule_finrank_eq_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/GradedPolynomial.lean)
@@ -43,8 +45,9 @@ public theorem homogeneousSubmodule_finrank_eq_card
 -- proof
   rw [homogeneousSubmodule_eq_finsupp_supported]
   let S : Set (Fin n →₀ ℕ) := {s | s.degree = d}
-  show Module.finrank k ↥(Finsupp.supported k k S) = _
-  rw [LinearEquiv.finrank_eq (Finsupp.supportedEquivFinsupp (M := k) (R := k) S),
+  show Module.finrank k ↥(AddMonoidAlgebra.supported k k S) = _
+  rw [LinearEquiv.finrank_eq
+      (AddMonoidAlgebra.supportedEquivFinsupp (R := k) (S := k) S),
     Module.finrank_finsupp_self]
 
 /--
@@ -86,7 +89,7 @@ public theorem hilbert_fun_is_polynomial
 -- proof
   refine ⟨Polynomial.preHilbertPoly ℚ n 0, ?_, Polynomial.natDegree_preHilbertPoly ℚ n 0⟩
   intro d
-  rw [hilbert_fun_eq_choose, Polynomial.preHilbertPoly_eq_choose_sub_add ℚ n (Nat.zero_le d)]
+  rw [hilbert_fun_eq_choose, Polynomial.preHilbertPoly_eq_choose_add_sub ℚ n (Nat.zero_le (d + n))]
   simp [add_comm]
 
 /--

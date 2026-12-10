@@ -1,18 +1,13 @@
-import Theorem.SEq.IffSEqS
 import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
-import Def.Data.Tensor.Defs.Part4
+import Theorem.SEq.SEq
+import Def.Data.Tensor.Defs.Part3
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
-- [comm](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
-- [cast.comm](?lemma=Tensor.MapCast.as.MapBFn.of.Eq)
+- [comm](?lemma=Tensor.MapBFn.as.MapCast.of.Eq)
 -/
 @[path, comm, cast.comm]
 private lemma main
@@ -26,5 +21,19 @@ private lemma main
 -- proof
   aesop
 
+@[path, comm, cast.comm]
+private lemma ndarray
+  {f : α → α → α}
+-- given
+  (h : s = s')
+  (X : NDArray α s)
+  (n : NDArray α []) :
+-- imply
+  (cast (congrArg (NDArray α) h) X).map (f · (n.data ⟨0, by simp⟩)) ≃ X.map (f · (n.data ⟨0, by simp⟩)) := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2026-08-15
+-- updated on 2026-12-10

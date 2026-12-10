@@ -13,7 +13,7 @@ module
 public import Mathlib
 public import Def.v1.Atlas.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Theorem.v1.Atlas.ArithmeticGeometry.code.Divisors.Part3
 
@@ -29,7 +29,8 @@ variable {G : Type*} {C : Type*} [Group G] [MulAction G C]
 
 namespace CurveWithOrd
 
-variable {C : Type*} {F : Type*} [Field F] [FunctionFieldCurve C F]
+variable {C : Type*} {F k : Type*} [Field F] [Field k] [Algebra k F]
+  [FunctionFieldCurve C F]
 
 noncomputable def constantsEmb : kˣ →* Fˣ :=
   Units.map (algebraMap k F).toMonoidHom

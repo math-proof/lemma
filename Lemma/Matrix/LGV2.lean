@@ -1,37 +1,43 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.Determinant.LGV2
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part2
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part3
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part4
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part5
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part6
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part7
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part8
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part9
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part10
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part11
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part12
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part13
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part14
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part15
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part16
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part17
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part18
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part19
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part20
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part21
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part22
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part23
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part24
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part25
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part26
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part27
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part28
-import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
-import Abbrev.LinearAlgebra.Matrix.Determinant.LGV2
-import Syntax.LinearAlgebra.Matrix.Notation
+module
+
+public import Mathlib
+public meta import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part18
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part2
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part3
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part4
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part5
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part6
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part7
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part8
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part9
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part10
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part11
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part12
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part13
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part14
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part15
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part16
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part17
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part18
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part19
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part20
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part21
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part22
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part23
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part24
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part25
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part26
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part27
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part28
+public import Def.LinearAlgebra.Matrix.Determinant.LGV2.Part29
+public import Abbrev.LinearAlgebra.Matrix.Determinant.LGV2
+public import Syntax.LinearAlgebra.Matrix.Notation
 open scoped Matrix
+
+public section
+
 open Finset
 open Matrix
 open LGV
@@ -8332,5 +8338,11 @@ private lemma pv_nestedDyckPath_mid_y
   apply LGV.nestedDyckPath_mid_y n
 
 
+
+
+@[path]
+private def main := @lgv_start_mk
+
 -- created on 2026-10-23
 -- updated on 2026-11-16
+end

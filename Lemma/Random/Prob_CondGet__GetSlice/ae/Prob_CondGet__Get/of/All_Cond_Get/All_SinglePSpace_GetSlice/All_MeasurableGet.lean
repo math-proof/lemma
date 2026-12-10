@@ -1,8 +1,8 @@
 import Lemma.Random.GetSlice.eq.SnocGetSlice
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
-import Lemma.Random.All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice
-import Lemma.Random.All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice
-import Lemma.Random.All_Imp_EqProbSCond.of.CondIndep
+import Lemma.Random.All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice
+import Lemma.Random.All_SinglePSpacePiGet_Add_1Get.All_SinglePSpacePiGet_Slice
+import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
 import Lemma.Random.Map.eq.WithDensityProb
 import Notation.Probability.JointRv
 import Notation.Fun
@@ -40,8 +40,8 @@ private lemma main
 -- imply
   have : ∀ k : ℕ, Measurable s[:k] :=
     All_MeasurableGetSlice.of.All_MeasurableGet hs
-  have : SinglePSpace π (s[t + 1], s[:t.succ]) := All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice hP t.succ
-  have : SinglePSpace π (s[t + 1], s[t]) := All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice hP t
+  have : SinglePSpace π (s[t + 1], s[:t.succ]) := All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice hP t.succ
+  have : SinglePSpace π (s[t + 1], s[t]) := All_SinglePSpacePiGet_Add_1Get.All_SinglePSpacePiGet_Slice hP t
   ℙ[π](s[t + 1] | s[:t.succ]) =ᵐ[π] ℙ[π](s[t + 1] | s[t]) := by
 -- proof
   intro hs_pref hPstep_succ hPadj_t
@@ -237,7 +237,7 @@ private lemma main
     have hsndW : (fun ω => ((X, W) ω).2) = W := rfl
     rw [hsndY, hsndW, hn, hd]
   have hpoint :=
-    All_Imp_EqProbSCond.of.CondIndep
+    All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
       (hs (t + 1)) (hs_pref t) (hs t) hXW (hmarkov t)
   have hPyz : SinglePSpace π W := hW
   have hpyz_ne : ∀ᵐ ω ∂π, π.prob W (W ω) ≠ 0 := by

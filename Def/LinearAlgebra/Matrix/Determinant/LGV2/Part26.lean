@@ -99,7 +99,7 @@ The key insight is that each arc in the integer lattice uniquely determines a st
 
 /-- Convert an arc in the integer lattice to a step.
     This is the inverse operation to LatticeStep'.apply. -/
-def arcToStep' (u v : ℤ × ℤ) (_h : integerLattice.arc u v) : LatticeStep' :=
+@[expose] def arcToStep' (u v : ℤ × ℤ) (_h : integerLattice.arc u v) : LatticeStep' :=
   if v.1 = u.1 + 1 then LatticeStep'.east else LatticeStep'.north
 
 end LGV

@@ -4,7 +4,8 @@
       :selected-path="path"
       :selected-deleted="selectedDeleted"
       :missing-paths="missingPaths"
-      @pick-file="$emit('pick-file', $event)" />
+      :external="readonly"
+      @pick-file="pickFile($event)" />
     <div class="cm-host"></div>
   </div>
 </template>
@@ -31,16 +32,8 @@ import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { leanMode } from "../js/codemirror-lean.js";
 import { VSCodeSearchPanel, registerSearchView, unregisterSearchView } from "../js/findHistory.js";
 
-const props = defineProps({
-  text: String,
-  path: String,
-  // { offset, end, nonce } — parent-driven caret/focus request.
-  caret: Object,
-  // Breadcrumb context (the path bar lives inside this editor).
-  selectedDeleted: Boolean,
-  missingPaths: { type: Object, default: () => ({}) },
-});
-const emit = defineEmits(['input', 'cursor', 'pick-file']);
+/* Stable fallback so prop-less computed reads don't churn child props. */
+const EMPTY = {};
 
 /* Language by file extension. .vue is highlighted as HTML (Markup + embedded
    <script>/<style>), .sh/.lean via CodeMirror StreamLanguage modes. */
@@ -122,7 +115,27 @@ const vscodeHighlight = HighlightStyle.define([
 ]);
 
 const self = new Vue({
-  props,
+  computed: {
+    /* Editor content and breadcrumb context are owned by vscode.vue. */
+    text() {
+      return this.$parent?.plainText ?? '';
+    },
+    path() {
+      return this.$parent?.selected?.path ?? '';
+    },
+    caret() {
+      return this.$parent?.plainCaret ?? null;
+    },
+    readonly() {
+      return this.$parent?.isExternalFile ?? false;
+    },
+    selectedDeleted() {
+      return this.$parent?.selectedDeleted ?? false;
+    },
+    missingPaths() {
+      return this.$parent?.missingPaths ?? EMPTY;
+    },
+  },
 
   watch: {
     /* Parent replaced the document (file switch / disk load). */
@@ -139,6 +152,11 @@ const self = new Vue({
       if (!this._view) return;
       this._view.dispatch({ effects: this._lang.reconfigure(languageFor(this.path)) });
     },
+    /* Switching between a worktree file and an external read-only file. */
+    readonly() {
+      if (!this._view || !this._ro) return;
+      this._view.dispatch({ effects: this._ro.reconfigure(this.readonlyExtensions()) });
+    },
     /* Parent asked to focus/place the caret (load, tab switch, save, reveal line). */
     caret(req) {
       if (!this._view || !req) return;
@@ -148,6 +166,7 @@ const self = new Vue({
 
   mounted() {
     this._lang = new Compartment();
+    this._ro = new Compartment();
     const extensions = [
       lineNumbers(),
       history(),
@@ -158,6 +177,7 @@ const self = new Vue({
       highlightSelectionMatches(),
       search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
       this._lang.of(languageFor(this.path)),
+      this._ro.of(this.readonlyExtensions()),
       syntaxHighlighting(vscodeHighlight),
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
       vscodeTheme,
@@ -171,7 +191,7 @@ const self = new Vue({
       ]),
       EditorView.updateListener.of((update) => {
         if (update.docChanged && !this._syncing) {
-          emit('input', update.state.doc.toString());
+          this.$parent?.onPlainInput?.(update.state.doc.toString());
         }
         if (update.docChanged || update.selectionSet || update.focusChanged) {
           this.reportCursor(update.state);
@@ -198,6 +218,12 @@ const self = new Vue({
   },
 
   methods: {
+    /* CodeMirror read-only configuration for external (non-repo) files. */
+    readonlyExtensions() {
+      return this.readonly
+        ? [EditorState.readOnly.of(true), EditorView.editable.of(false)]
+        : [];
+    },
     applyCaret(req) {
       if (!this._view || !req) return;
       const len = this._view.state.doc.length;
@@ -207,10 +233,14 @@ const self = new Vue({
       this._view.focus();
       this.reportCursor(this._view.state);
     },
+    /* Breadcrumb dropdown picked another file: open it in the parent. */
+    pickFile(path) {
+      this.$parent?.pickPathFile?.(path);
+    },
     reportCursor(state) {
       const main = state.selection.main;
       const line = state.doc.lineAt(main.head);
-      emit('cursor', {
+      this.$parent?.onEditorCursor?.({
         offset: main.head,
         from: main.from,
         to: main.to,
@@ -221,7 +251,7 @@ const self = new Vue({
   },
 });
 
-const { applyCaret, reportCursor } = self.globals;
+const { path, readonly, selectedDeleted, missingPaths, applyCaret, reportCursor, pickFile } = self.globals;
 </script>
 
 <style scoped>

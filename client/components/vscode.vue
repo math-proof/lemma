@@ -28,60 +28,17 @@
         <Welcome v-if="!selected && !editorTabs?.length" />
         <template v-else>
           <div class="diff-tabs">
-            <OpenEditorTabs :tabs="editorTabs"
-                            :is-dirty="isDirty"
-                            :selected-deleted="selectedDeleted"
-                            :missing-paths="missingPaths"
-                            :status="currentStatus"
-                            @activate-tab="activateTab"
-                            @close-tab="closeTab" />
+            <OpenEditorTabs />
             <ActionToolbar
-              v-if="selected && !searchEditorActive && !isPlainFile"
-              :show-whitespace="showWhitespace"
-              :folds-collapsed="foldsCollapsed"
-              @open-file="openFile"
-              @goto-change="gotoChange"
-              @toggle-whitespace="toggleWhitespace"
-              @toggle-folds="toggleAllFolds" />
+              v-if="selected && !searchEditorActive && !isPlainFile" />
           </div>
           <!-- Search editor body (its tab lives in the shared tab strip) -->
-          <SearchEditor v-if="activeSearchEditor"
-                        :key="activeSearchEditor.id"
-                        :query="activeSearchEditor.query"
-                        :options="activeSearchEditor.options"
-                        :results="activeSearchEditor.results"
-                        @search="onSearchEditorRun"
-                        @open-result="openSearchResult" />
+          <SearchEditor v-if="activeSearchEditor" />
           <template v-else-if="selected">
           <!-- file with no git changes: plain single editor (editable).
                The breadcrumb path bar lives inside each editor. -->
-          <CodeEditor v-if="isPlainFile" :text="plainText" :path="selected.path"
-                      :caret="plainCaret"
-                      :selected-deleted="selectedDeleted"
-                      :missing-paths="missingPaths"
-                      @input="onPlainInput" @cursor="onEditorCursor"
-                      @pick-file="pickPathFile" />
-          <GitDiffEditor v-else
-                         :ref="$refs.GitDiffEditor"
-                         :rows="viewRows"
-                         :edits="edits"
-                         :sel-range="rightSelRange"
-                         :left-pane-pct="leftPanePct"
-                         :can-edit-right="canEditRight"
-                         :selected-path="selected.path"
-                         :selected-deleted="selectedDeleted"
-                         :missing-paths="missingPaths"
-                         :loading="diffLoading"
-                         :binary="!!(diff && diff.binary)"
-                         :staged="!!selected.staged"
-                         @fold-toggle="toggleFold"
-                         @edit="onRightInput"
-                         @cursor="onRightCursor"
-                         @clear-selection="clearRightSelection"
-                         @stage-block="stageBlock"
-                         @revert-block="revertBlock"
-                         @resize="leftPanePct = $event"
-                         @pick-file="pickPathFile" />
+          <CodeEditor v-if="isPlainFile" />
+          <GitDiffEditor v-else :ref="$refs.GitDiffEditor" />
           </template>
           <Welcome v-else />
         </template>
@@ -89,29 +46,20 @@
 
         <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`).
              TerminalPanel owns its visibility, height, sash and maximize state. -->
-        <TerminalPanel
-          :ref="$refs.TerminalPanel"
-          @focus-folder="focusTerminalFolder" />
+        <TerminalPanel :ref="$refs.TerminalPanel" />
       </main>
     </div>
 
     <!-- VSCode status bar -->
-    <StatusBar :status="currentStatus" :has-changes="hasChanges"
-               :cursor-line="cursorLine" :cursor-col="cursorCol"
-               :blame-request="blameRequest" :notice="notice"
-               :file-language="fileLanguage"
-               @clear-notice="notice = null" />
+    <StatusBar />
 
     <!-- Ctrl+P quick open (VSCode quick pick) -->
-    <QuickOpen v-if="quickOpen" @close="quickOpen = false" />
+    <QuickOpen v-if="quickOpen" />
 
     <!-- Alt+Arrow held editor switcher (release Alt to commit) -->
     <EditorSwitcher v-if="editorSwitch.open"
                     :tabs="editorTabs"
-                    :index="editorSwitch.index"
-                    @hover="editorSwitch.index = $event"
-                    @select="selectEditorSwitch"
-                    @close="cancelEditorSwitch" />
+                    :index="editorSwitch.index" />
 
   </div>
 </template>
@@ -358,6 +306,11 @@ const self = new Vue({
 		isPlainFile() {
 			return !!(this.selected && this.selected.plain);
 		},
+		/* A file outside the repo (e.g. a Lean toolchain source under ~/.elan):
+		   opened read-only through the external-file endpoint. */
+		isExternalFile() {
+			return !!(this.selected && this.selected.plain && this.selected.path.startsWith('/'));
+		},
 		/* Editor tab strip: one italic preview (diff) + any pinned plain files. */
 		editorTabs() {
 			const tabs = [];
@@ -556,6 +509,18 @@ const self = new Vue({
 							params: { path: this.selected.path, staged: this.selected.staged ? 1 : 0 },
 						});
 						text = oldTextFromUnifiedDiff(data && data.raw);
+					} else if (this.isExternalFile) {
+						// Outside the repo (Lean toolchain sources): a read-only
+						// endpoint serves the absolute path; there is no git diff.
+						try {
+							const { data } = await axios.get('api/file/external.json', {
+								params: { path: this.selected.path },
+							});
+							if (data && data.ok) text = data.content;
+							else this.showNotice(data?.error || `Unable to open ${baseName(this.selected.path)}`, 'err');
+						} catch {
+							this.showNotice(`Unable to open ${baseName(this.selected.path)}`, 'err');
+						}
 					} else {
 						const { data } = await axios.get('api/git/file.json', { params: { path: this.selected.path } });
 						if (data && data.ok) {
@@ -642,13 +607,6 @@ const self = new Vue({
 				: null;
 			this.openPlainTab(f.path, 0, fromDiff);
 		},
-		/* Terminal link to a folder: focus it in the Explorer sidebar. */
-		focusTerminalFolder({ path } = {}) {
-			if (!path) return;
-			this.setActivity('explorer');
-			// Explorer is v-if, so the ref appears after the flush that mounts it.
-			this.$nextTick(() => this.$refs?.Explorer?.value?.revealPath?.(path));
-		},
 		/* Deleted file: plain editor with the last committed content. The text is
 		   rebuilt in loadDiff() from the deletion diff (no worktree file to read). */
 		openDeletedFile(f, staged) {
@@ -692,7 +650,7 @@ const self = new Vue({
 			const paths = Array.from(new Set(
 				this.editorTabs.map((t) => t.path)
 					.concat(this.selected ? [this.selected.path] : [])
-					.filter((p) => p && !this.isUntitledPath(p)),
+					.filter((p) => p && !this.isUntitledPath(p) && !p.startsWith('/')),
 			));
 			if (!paths.length) {
 				if (Object.keys(this.missingPaths).length) this.missingPaths = {};
@@ -1262,6 +1220,8 @@ const self = new Vue({
 		},
 		async saveFile() {
 			if (this.saving) return;
+			// External files (toolchain sources) are read-only.
+			if (this.isExternalFile) return;
 			// A save attempt supersedes earlier hints such as "reverted — save…".
 			this.notice = null;
 			if (this.selected && this.selected.untitled) { await this.saveUntitled(); return; }
@@ -1918,28 +1878,18 @@ const self = new Vue({
 });
 
 const {
-	currentStatus, selected, diff, diffLoading,
-	notice, expandedFolds, edits, saving,
-	currentActivity, showWhitespace, foldsCollapsed,
-	hasChanges, viewRows, selectedEntry, selectedDeleted,
-	canEditRight, isDirty,
-	selectFile, setView, openFileForEdit, focusTerminalFolder,
+	selected,
+	expandedFolds, saving,
+	currentActivity,
+	selectedEntry,
+	selectFile, setView, openFileForEdit,
 	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
-	stageBlock, revertBlock, leftPanePct,
-	toggleFold,
-	onRightInput, closeFile, openFile, gotoChange, toggleWhitespace, toggleAllFolds, onKeydown,
-	pickPathFile,
-	isPlainFile, editorTabs, activateTab, closeTab,
-	rightSelRange,
-	plainText, plainCaret, onPlainInput, onEditorCursor,
-	cursorLine, cursorCol, fileLanguage, onRightCursor,
+	closeFile, onKeydown,
+	isPlainFile, editorTabs,
 	settingsLoaded,
 	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
-	openSearchResult, onSearchEditorRun,
-	missingPaths,
 	quickOpen,
-	editorSwitch, selectEditorSwitch, cancelEditorSwitch,
-	clearRightSelection,
+	editorSwitch,
 	panelOpen, panelMaximized, sidebarWidth, sidebarResizing, startSidebarResize, togglePanel, $refs,
 } = self.globals;
 </script>

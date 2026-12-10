@@ -1,191 +1,229 @@
+module
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.EllipticCurves.code.JInvariant
+
+
 open Polynomial
 
 
-variable [Field k]
 /--
-[shortWeierstrassCurve_c₄](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[shortWeierstrassCurve_c₄_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma shortWeierstrassCurve_c₄ (A B : k) :
+private lemma shortWeierstrassCurve_c₄_aux
+  [Field k]
+(A B : k) :
+-- imply
   (shortWeierstrassCurve A B).c₄ = -48 * A := by
+-- proof
   simp only [shortWeierstrassCurve, WeierstrassCurve.c₄, WeierstrassCurve.b₂,
     WeierstrassCurve.b₄]
   ring
 
 /--
-[shortWeierstrassCurve_Δ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
 @[path, simp]
-lemma shortWeierstrassCurve_Δ (A B : k) :
+private lemma main
+  [Field k]
+(A B : k) :
+-- imply
   (shortWeierstrassCurve A B).Δ = -16 * (4 * A ^ 3 + 27 * B ^ 2) := by
+-- proof
   simp only [shortWeierstrassCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂,
     WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
   ring
 
 /--
-[four_ne_zero_of_two_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[four_ne_zero_of_two_ne_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma four_ne_zero_of_two_ne_zero
+private lemma four_ne_zero_of_two_ne_zero_aux
+  [Field k]
+-- given
 -- given
   (h2 : (2 : k) ≠ 0) :
 -- imply
+  -- imply
   (4 : k) ≠ 0 := by
+-- proof
 -- proof
   have : (4 : k) = 2 ^ 2 := by norm_num
   rw [this]; exact pow_ne_zero 2 h2
 
 /--
-[sixteen_ne_zero_of_two_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[sixteen_ne_zero_of_two_ne_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma sixteen_ne_zero_of_two_ne_zero
+private lemma sixteen_ne_zero_of_two_ne_zero_aux
+  [Field k]
+-- given
 -- given
   (h2 : (2 : k) ≠ 0) :
 -- imply
+  -- imply
   (16 : k) ≠ 0 := by
+-- proof
 -- proof
   have : (16 : k) = 2 ^ 4 := by norm_num
   rw [this]; exact pow_ne_zero 4 h2
 
 /--
-[shortWeierstrassCurve_isElliptic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[shortWeierstrassCurve_isElliptic_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma shortWeierstrassCurve_isElliptic
+private lemma shortWeierstrassCurve_isElliptic_aux
+  [Field k]
   {A B : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0) :
 -- imply
+  -- imply
   (shortWeierstrassCurve A B).IsElliptic := by
 -- proof
+-- proof
   constructor
-  rw [isUnit_iff_ne_zero, shortWeierstrassCurve_Δ]
-  exact mul_ne_zero (neg_ne_zero.mpr (sixteen_ne_zero_of_two_ne_zero h2)) hΔ
+  rw [isUnit_iff_ne_zero, main]
+  exact mul_ne_zero (neg_ne_zero.mpr (sixteen_ne_zero_of_two_ne_zero_aux h2)) hΔ
 
 /--
-[j_eq_jInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[j_eq_jInvariant_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma j_eq_jInvariant
+private lemma j_eq_jInvariant_aux
+  [Field k]
   {A B : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0) :
 -- imply
+  -- imply
   letI : (shortWeierstrassCurve A B).IsElliptic :=
-    shortWeierstrassCurve_isElliptic (A := A) (B := B) h2 hΔ
+    shortWeierstrassCurve_isElliptic_aux (A := A) (B := B) h2 hΔ
   (shortWeierstrassCurve A B).j = jInvariant A B := by
 -- proof
+-- proof
   have : (shortWeierstrassCurve A B).IsElliptic :=
-    shortWeierstrassCurve_isElliptic (A := A) (B := B) h2 hΔ
-  rw [WeierstrassCurve.j_eq, jInvariant, shortWeierstrassCurve_Δ, shortWeierstrassCurve_c₄]
-  have h16 : (16 : k) ≠ 0 := sixteen_ne_zero_of_two_ne_zero h2
+    shortWeierstrassCurve_isElliptic_aux (A := A) (B := B) h2 hΔ
+  rw [WeierstrassCurve.j_eq, jInvariant, main, shortWeierstrassCurve_c₄_aux]
+  have h16 : (16 : k) ≠ 0 := sixteen_ne_zero_of_two_ne_zero_aux h2
   field_simp
   ring
 
 /--
-[jInvariant_of_A_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_of_A_eq_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_of_A_eq_zero
+private lemma jInvariant_of_A_eq_zero_aux
+  [Field k]
   {B : k} :
 -- imply
+  -- imply
   jInvariant (0 : k) B = 0 := by
+-- proof
 -- proof
   simp [jInvariant]
 
 /--
-[jInvariant_of_B_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_of_B_eq_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_of_B_eq_zero
+private lemma jInvariant_of_B_eq_zero_aux
+  [Field k]
   {A : k}
+-- given
 -- given
   (hA : A ≠ 0)
   (h2 : (2 : k) ≠ 0) :
 -- imply
+  -- imply
   jInvariant A (0 : k) = 1728 := by
+-- proof
 -- proof
   simp only [jInvariant, mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
     add_zero]
   rw [mul_div_cancel_right₀]
-  exact mul_ne_zero (four_ne_zero_of_two_ne_zero h2) (pow_ne_zero 3 hA)
+  exact mul_ne_zero (four_ne_zero_of_two_ne_zero_aux h2) (pow_ne_zero 3 hA)
 
 /--
-[twentyseven_ne_zero_of_three_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[twentyseven_ne_zero_of_three_ne_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma twentyseven_ne_zero_of_three_ne_zero
+private lemma twentyseven_ne_zero_of_three_ne_zero_aux
+  [Field k]
+-- given
 -- given
   (h3 : (3 : k) ≠ 0) :
 -- imply
+  -- imply
   (27 : k) ≠ 0 := by
+-- proof
 -- proof
   have : (27 : k) = 3 ^ 3 := by norm_num
   rw [this]; exact pow_ne_zero 3 h3
 
 /--
-[onehundredeight_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[onehundredeight_ne_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma onehundredeight_ne_zero
+private lemma onehundredeight_ne_zero_aux
+  [Field k]
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0) :
 -- imply
+  -- imply
   (108 : k) ≠ 0 := by
+-- proof
 -- proof
   have : (108 : k) = 2 ^ 2 * 3 ^ 3 := by norm_num
   rw [this]; exact mul_ne_zero (pow_ne_zero 2 h2) (pow_ne_zero 3 h3)
 
 /--
-[seventeentwentyeight_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[seventeentwentyeight_ne_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma seventeentwentyeight_ne_zero
+private lemma seventeentwentyeight_ne_zero_aux
+  [Field k]
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0) :
 -- imply
+  -- imply
   (1728 : k) ≠ 0 := by
+-- proof
 -- proof
   have : (1728 : k) = 2 ^ 6 * 3 ^ 3 := by norm_num
   rw [this]; exact mul_ne_zero (pow_ne_zero 6 h2) (pow_ne_zero 3 h3)
 
 /--
-[jInvariant_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_surjective_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_surjective
+private lemma jInvariant_surjective_aux
+  [Field k]
   {j₀ : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0) :
 -- imply
+  -- imply
   ∃ A B : k, 4 * A ^ 3 + 27 * B ^ 2 ≠ 0 ∧ jInvariant A B = j₀ := by
+-- proof
 -- proof
   by_cases hj0 : j₀ = 0
   ·
     refine ⟨0, 1, ?_, ?_⟩
     · simp only [mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_add,
       one_pow, mul_one]
-      exact twentyseven_ne_zero_of_three_ne_zero h3
+      exact twentyseven_ne_zero_of_three_ne_zero_aux h3
     · rw [hj0]; simp [jInvariant]
   · by_cases hj1728 : j₀ = 1728
     ·
       refine ⟨1, 0, ?_, ?_⟩
       · simp only [one_pow, mul_one, mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero,
         not_false_eq_true, add_zero]
-        exact four_ne_zero_of_two_ne_zero h2
+        exact four_ne_zero_of_two_ne_zero_aux h2
       · rw [hj1728]; unfold jInvariant
         simp only [one_pow, mul_one, mul_zero, zero_pow, ne_eq, OfNat.ofNat_ne_zero,
           not_false_eq_true, mul_zero, add_zero]
-        have h4 : (4 : k) ≠ 0 := four_ne_zero_of_two_ne_zero h2
+        have h4 : (4 : k) ≠ 0 := four_ne_zero_of_two_ne_zero_aux h2
         field_simp
     ·
       have h1728' : (1728 : k) - j₀ ≠ 0 := sub_ne_zero.mpr (Ne.symm hj1728)
@@ -193,26 +231,29 @@ lemma jInvariant_surjective
         27 * (2 * j₀ * (1728 - j₀) ^ 2) ^ 2 ≠ 0 := by
         rw [show 4 * (3 * j₀ * (1728 - j₀)) ^ 3 + 27 * (2 * j₀ * (1728 - j₀) ^ 2) ^ 2
           = 108 * 1728 * j₀ ^ 2 * (1728 - j₀) ^ 3 from by ring]
-        exact mul_ne_zero (mul_ne_zero (mul_ne_zero (onehundredeight_ne_zero h2 h3)
-          (seventeentwentyeight_ne_zero h2 h3)) (pow_ne_zero 2 hj0)) (pow_ne_zero 3 h1728')
+        exact mul_ne_zero (mul_ne_zero (mul_ne_zero (onehundredeight_ne_zero_aux h2 h3)
+          (seventeentwentyeight_ne_zero_aux h2 h3)) (pow_ne_zero 2 hj0)) (pow_ne_zero 3 h1728')
       refine ⟨3 * j₀ * (1728 - j₀), 2 * j₀ * (1728 - j₀) ^ 2, hdisc, ?_⟩
       unfold jInvariant
       rw [div_eq_iff hdisc]
       ring
 
 /--
-[short_weierstrass_iso_forward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[short_weierstrass_iso_forward_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma short_weierstrass_iso_forward
+private lemma short_weierstrass_iso_forward_aux
+  [Field k]
   {A B A' B' : k}
   {C : WeierstrassCurve.VariableChange k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
   (hC : C • (⟨0, 0, 0, A, B⟩ : WeierstrassCurve k) = ⟨0, 0, 0, A', B'⟩) :
 -- imply
+  -- imply
   C.s = 0 ∧ C.r = 0 ∧ C.t = 0 ∧ A' = (↑C.u⁻¹ : k) ^ 4 * A ∧ B' = (↑C.u⁻¹ : k) ^ 6 * B := by
+-- proof
 -- proof
   have ha₁ := congr_arg WeierstrassCurve.a₁ hC
   have ha₂ := congr_arg WeierstrassCurve.a₂ hC
@@ -240,49 +281,56 @@ lemma short_weierstrass_iso_forward
   exact ⟨hs, hr, ht, ha₄.symm, ha₆.symm⟩
 
 /--
-[short_weierstrass_iso_backward](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[short_weierstrass_iso_backward_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma short_weierstrass_iso_backward
+private lemma short_weierstrass_iso_backward_aux
+  [Field k]
   {A B : k}
   {μ : kˣ} :
 -- imply
+  -- imply
   (⟨μ⁻¹, 0, 0, 0⟩ : WeierstrassCurve.VariableChange k) • (⟨0, 0, 0, A, B⟩ : WeierstrassCurve k) = ⟨0, 0, 0, (↑μ : k) ^ 4 * A, (↑μ : k) ^ 6 * B⟩ := by
+-- proof
 -- proof
   ext <;> simp [WeierstrassCurve.variableChange_def]
 
 /--
-[short_weierstrass_iso_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[short_weierstrass_iso_iff_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma short_weierstrass_iso_iff
+private lemma short_weierstrass_iso_iff_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0) :
 -- imply
+  -- imply
   (∃ C : WeierstrassCurve.VariableChange k, C • (⟨0, 0, 0, A, B⟩ : WeierstrassCurve k) = ⟨0, 0, 0, A', B'⟩) ↔ (∃ μ : kˣ, A' = (↑μ : k) ^ 4 * A ∧ B' = (↑μ : k) ^ 6 * B) := by
+-- proof
 -- proof
   constructor
   ·
     rintro ⟨C, hC⟩
-    obtain ⟨_, _, _, hA', hB'⟩ := short_weierstrass_iso_forward h2 h3 hC
+    obtain ⟨_, _, _, hA', hB'⟩ := short_weierstrass_iso_forward_aux h2 h3 hC
     exact ⟨C.u⁻¹, hA', hB'⟩
   ·
     rintro ⟨μ, hA', hB'⟩
-    exact ⟨⟨μ⁻¹, 0, 0, 0⟩, by rw [hA', hB']; exact short_weierstrass_iso_backward (μ := μ)⟩
+    exact ⟨⟨μ⁻¹, 0, 0, 0⟩, by rw [hA', hB']; exact short_weierstrass_iso_backward_aux (μ := μ)⟩
 
 /--
-[jInvariant_scaling](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_scaling_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_scaling
-  {A B : k}
-  {μ : k}
+private lemma jInvariant_scaling_aux
+  [Field k]
+  {A B μ : k}
+-- given
 -- given
   (hμ : μ ≠ 0) :
 -- imply
+  -- imply
   jInvariant (μ ^ 4 * A) (μ ^ 6 * B) = jInvariant A B := by
+-- proof
 -- proof
   unfold jInvariant
   have hμ12 : μ ^ 12 ≠ 0 := pow_ne_zero 12 hμ
@@ -292,18 +340,21 @@ lemma jInvariant_scaling
     mul_div_mul_left _ _ hμ12]
 
 /--
-[A_eq_zero_of_jInvariant_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[A_eq_zero_of_jInvariant_eq_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma A_eq_zero_of_jInvariant_eq_zero
+private lemma A_eq_zero_of_jInvariant_eq_zero_aux
+  [Field k]
   {A B : k}
+-- given
 -- given
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
   (hj : jInvariant A B = 0) :
 -- imply
+  -- imply
   A = 0 := by
+-- proof
 -- proof
   unfold jInvariant at hj
   rw [div_eq_zero_iff] at hj
@@ -320,18 +371,21 @@ lemma A_eq_zero_of_jInvariant_eq_zero
   · exact absurd h hΔ
 
 /--
-[B_eq_zero_of_jInvariant_eq_1728](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[B_eq_zero_of_jInvariant_eq_1728_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma B_eq_zero_of_jInvariant_eq_1728
+private lemma B_eq_zero_of_jInvariant_eq_1728_aux
+  [Field k]
   {A B : k}
+-- given
 -- given
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
   (hj : jInvariant A B = 1728) :
 -- imply
+  -- imply
   B = 0 := by
+-- proof
 -- proof
   unfold jInvariant at hj
   rw [div_eq_iff hΔ] at hj
@@ -348,11 +402,12 @@ lemma B_eq_zero_of_jInvariant_eq_1728
   exact (pow_eq_zero_iff (by norm_num : 2 ≠ 0)).mp ((mul_eq_zero.mp hB2).resolve_left h27)
 
 /--
-[jInvariant_cross_multiply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_cross_multiply_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_cross_multiply
+private lemma jInvariant_cross_multiply_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
   (hΔ' : 4 * A' ^ 3 + 27 * B' ^ 2 ≠ 0)
@@ -360,7 +415,9 @@ lemma jInvariant_cross_multiply
   (h3 : (3 : k) ≠ 0)
   (hj : jInvariant A B = jInvariant A' B') :
 -- imply
+  -- imply
   A ^ 3 * (4 * A' ^ 3 + 27 * B' ^ 2) = A' ^ 3 * (4 * A ^ 3 + 27 * B ^ 2) := by
+-- proof
 -- proof
   unfold jInvariant at hj
   have h6912 : (6912 : k) ≠ 0 := by
@@ -377,16 +434,19 @@ lemma jInvariant_cross_multiply
       exact hj)
 
 /--
-[jInvariant_cross_multiply_B](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_cross_multiply_B_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_cross_multiply_B
+private lemma jInvariant_cross_multiply_B_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h3 : (3 : k) ≠ 0)
   (hjcross : A ^ 3 * (4 * A' ^ 3 + 27 * B' ^ 2) = A' ^ 3 * (4 * A ^ 3 + 27 * B ^ 2)) :
 -- imply
+  -- imply
   B ^ 2 * (4 * A' ^ 3 + 27 * B' ^ 2) = B' ^ 2 * (4 * A ^ 3 + 27 * B ^ 2) := by
+-- proof
 -- proof
   have h27 : (27 : k) ≠ 0 := by
     have : (27 : k) = 3 ^ 3 := by norm_num
@@ -406,11 +466,12 @@ lemma jInvariant_cross_multiply_B
     4 * (A ^ 3 * B' ^ 2) + 27 * B ^ 2 * B' ^ 2 from by ring, hab]
 
 /--
-[jInvariant_converse_generic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_converse_generic_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_converse_generic
+private lemma jInvariant_converse_generic_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
@@ -422,10 +483,12 @@ lemma jInvariant_converse_generic
   (hB' : B' ≠ 0)
   (hj : jInvariant A B = jInvariant A' B') :
 -- imply
+  -- imply
   ∃ u : k, u ≠ 0 ∧ A' = u ^ 2 * A ∧ B' = u ^ 3 * B := by
 -- proof
-  have hjcross := jInvariant_cross_multiply hΔ hΔ' h2 h3 hj
-  have hBcross := jInvariant_cross_multiply_B h3 hjcross
+-- proof
+  have hjcross := jInvariant_cross_multiply_aux hΔ hΔ' h2 h3 hj
+  have hBcross := jInvariant_cross_multiply_B_aux h3 hjcross
   have hden : (4 * A ^ 3 + 27 * B ^ 2) * A' * B' ≠ 0 :=
     mul_ne_zero (mul_ne_zero hΔ hA') hB'
   refine ⟨A * B * (4 * A' ^ 3 + 27 * B' ^ 2) / ((4 * A ^ 3 + 27 * B ^ 2) * A' * B'),
@@ -456,27 +519,30 @@ lemma jInvariant_converse_generic
       _ = B' * ((4 * A ^ 3 + 27 * B ^ 2) * A' * B') ^ 3 := by ring
 
 /--
-[jInvariant_eq_of_iso](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_eq_of_iso_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_eq_of_iso
-  {A B A' B' : k}
-  {μ : k}
+private lemma jInvariant_eq_of_iso_aux
+  [Field k]
+  {A B A' B' μ : k}
+-- given
 -- given
   (hμ : μ ≠ 0)
   (hA' : A' = μ ^ 4 * A)
   (hB' : B' = μ ^ 6 * B) :
 -- imply
+  -- imply
   jInvariant A B = jInvariant A' B' := by
 -- proof
-  rw [hA', hB', jInvariant_scaling hμ]
+-- proof
+  rw [hA', hB', jInvariant_scaling_aux hμ]
 
 /--
-[jInvariant_converse_ne_zero_ne_1728](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_converse_ne_zero_ne_1728_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_converse_ne_zero_ne_1728
+private lemma jInvariant_converse_ne_zero_ne_1728_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
@@ -486,7 +552,9 @@ lemma jInvariant_converse_ne_zero_ne_1728
   (hj0 : jInvariant A B ≠ 0)
   (hj1728 : jInvariant A B ≠ 1728) :
 -- imply
+  -- imply
   ∃ u : k, u ≠ 0 ∧ A' = u ^ 2 * A ∧ B' = u ^ 3 * B := by
+-- proof
 -- proof
   have hA : A ≠ 0 := by
     intro hA; apply hj0; rw [hA]; simp [jInvariant]
@@ -513,14 +581,15 @@ lemma jInvariant_converse_ne_zero_ne_1728
         have : (4 : k) = 2 ^ 2 := by norm_num
         rw [this]; exact pow_ne_zero 2 h2
       exact mul_ne_zero h4 (pow_ne_zero 3 hA'0)
-  exact jInvariant_converse_generic h2 h3 hΔ hΔ' hA hB hA' hB' hj
+  exact jInvariant_converse_generic_aux h2 h3 hΔ hΔ' hA hB hA' hB' hj
 
 /--
-[jInvariant_converse_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_converse_eq_zero_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_converse_eq_zero
+private lemma jInvariant_converse_eq_zero_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
@@ -529,17 +598,20 @@ lemma jInvariant_converse_eq_zero
   (hj : jInvariant A B = jInvariant A' B')
   (hj0 : jInvariant A B = 0) :
 -- imply
+  -- imply
   A = 0 ∧ A' = 0 := by
 -- proof
-  exact ⟨A_eq_zero_of_jInvariant_eq_zero hΔ h2 h3 hj0,
-    A_eq_zero_of_jInvariant_eq_zero hΔ' h2 h3 (hj ▸ hj0)⟩
+-- proof
+  exact ⟨A_eq_zero_of_jInvariant_eq_zero_aux hΔ h2 h3 hj0,
+    A_eq_zero_of_jInvariant_eq_zero_aux hΔ' h2 h3 (hj ▸ hj0)⟩
 
 /--
-[jInvariant_converse_eq_1728](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_converse_eq_1728_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_converse_eq_1728
+private lemma jInvariant_converse_eq_1728_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
@@ -548,40 +620,46 @@ lemma jInvariant_converse_eq_1728
   (hj : jInvariant A B = jInvariant A' B')
   (hj1728 : jInvariant A B = 1728) :
 -- imply
+  -- imply
   B = 0 ∧ B' = 0 := by
 -- proof
-  exact ⟨B_eq_zero_of_jInvariant_eq_1728 hΔ h2 h3 hj1728,
-    B_eq_zero_of_jInvariant_eq_1728 hΔ' h2 h3 (hj ▸ hj1728)⟩
+-- proof
+  exact ⟨B_eq_zero_of_jInvariant_eq_1728_aux hΔ h2 h3 hj1728,
+    B_eq_zero_of_jInvariant_eq_1728_aux hΔ' h2 h3 (hj ▸ hj1728)⟩
 
 /--
-[jInvariant_algebraMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[jInvariant_algebraMap_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma jInvariant_algebraMap
-  {K : Type*}
+private lemma jInvariant_algebraMap_aux
+  [Field k]
   [Field K]
   [Algebra k K]
   {A B : k} :
 -- imply
+  -- imply
   algebraMap k K (jInvariant A B) = jInvariant (algebraMap k K A) (algebraMap k K B) := by
+-- proof
 -- proof
   simp only [jInvariant, map_div₀, map_mul, map_pow, map_add, map_ofNat]
 
 /--
-[minpoly_natDegree_le_of_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[minpoly_natDegree_le_of_pow_eq_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma minpoly_natDegree_le_of_pow_eq
+private lemma minpoly_natDegree_le_of_pow_eq_aux
+  [Field k]
   [Field K]
   [Algebra k K]
   {μ : K}
   {a : k}
   {n : ℕ}
 -- given
+-- given
   (hn : 0 < n)
   (hμ : μ ^ n = algebraMap k K a) :
 -- imply
+  -- imply
   (minpoly k μ).natDegree ≤ n := by
+-- proof
 -- proof
   have hroot : aeval μ (X ^ n - C a : k[X]) = 0 := by simp [hμ]
   have hne : (X ^ n - C a : k[X]) ≠ 0 := X_pow_sub_C_ne_zero hn a
@@ -590,31 +668,34 @@ lemma minpoly_natDegree_le_of_pow_eq
   _ = n := natDegree_X_pow_sub_C
 
 /--
-[isomorphic_over_algClosure_iff_jInvariant_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
+[isomorphic_over_algClosure_iff_jInvariant_eq_aux](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
-lemma isomorphic_over_algClosure_iff_jInvariant_eq
+private lemma isomorphic_over_algClosure_iff_jInvariant_eq_aux
+  [Field k]
   {A B A' B' : k}
+-- given
 -- given
   (h2 : (2 : k) ≠ 0)
   (h3 : (3 : k) ≠ 0)
   (hΔ : 4 * A ^ 3 + 27 * B ^ 2 ≠ 0)
   (hΔ' : 4 * A' ^ 3 + 27 * B' ^ 2 ≠ 0) :
 -- imply
+  -- imply
   (∃ μ : AlgebraicClosure k, μ ≠ 0 ∧ algebraMap k _ A' = μ ^ 4 * algebraMap k _ A ∧ algebraMap k _ B' = μ ^ 6 * algebraMap k _ B) ↔ jInvariant A B = jInvariant A' B' := by
+-- proof
 -- proof
   have hinj := (algebraMap k (AlgebraicClosure k)).injective
   constructor
   ·
     rintro ⟨μ, hμ, hA', hB'⟩
     apply hinj
-    rw [jInvariant_algebraMap, jInvariant_algebraMap, hA', hB',
-      jInvariant_scaling hμ]
+    rw [jInvariant_algebraMap_aux, jInvariant_algebraMap_aux, hA', hB',
+      jInvariant_scaling_aux hμ]
   ·
     intro hj
     by_cases hj0 : jInvariant A B = 0
     ·
-      obtain ⟨hA0, hA'0⟩ := jInvariant_converse_eq_zero h2 h3 hΔ hΔ' hj hj0
+      obtain ⟨hA0, hA'0⟩ := jInvariant_converse_eq_zero_aux h2 h3 hΔ hΔ' hj hj0
       subst hA0; subst hA'0
       have hB : B ≠ 0 := by intro hB; apply hΔ; rw [hB]; ring
       have hB' : B' ≠ 0 := by intro hB'; apply hΔ'; rw [hB']; ring
@@ -629,7 +710,7 @@ lemma isomorphic_over_algClosure_iff_jInvariant_eq
         rwa [map_ne_zero_iff _ hinj]
     · by_cases hj1728 : jInvariant A B = 1728
       ·
-        obtain ⟨hB0, hB'0⟩ := jInvariant_converse_eq_1728 h2 h3 hΔ hΔ' hj hj1728
+        obtain ⟨hB0, hB'0⟩ := jInvariant_converse_eq_1728_aux h2 h3 hΔ hΔ' hj hj1728
         subst hB0; subst hB'0
         have hA : A ≠ 0 := by intro hA; apply hΔ; rw [hA]; ring
         have hA' : A' ≠ 0 := by intro hA'; apply hΔ'; rw [hA']; ring
@@ -643,7 +724,7 @@ lemma isomorphic_over_algClosure_iff_jInvariant_eq
           rwa [map_ne_zero_iff _ hinj]
         · simp [map_zero]
       ·
-        obtain ⟨u, hu, hA'u, hB'u⟩ := jInvariant_converse_ne_zero_ne_1728
+        obtain ⟨u, hu, hA'u, hB'u⟩ := jInvariant_converse_ne_zero_ne_1728_aux
           h2 h3 hΔ hΔ' hj hj0 hj1728
         obtain ⟨μ, hμsq⟩ := IsAlgClosed.exists_pow_nat_eq
           (algebraMap k (AlgebraicClosure k) u) (by norm_num : 0 < 2)
@@ -658,25 +739,58 @@ lemma isomorphic_over_algClosure_iff_jInvariant_eq
 /--
 [shortWeierstrassCurve_c](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
 private lemma shortWeierstrassCurve_c_eq
+  [Field k]
   {A B : k} :
 -- imply
+  -- imply
   (shortWeierstrassCurve A B).c₄ = -48 * A := by
 -- proof
-  apply shortWeierstrassCurve_c₄
+-- proof
+  apply shortWeierstrassCurve_c₄_aux
 
 /--
 [shortWeierstrassCurve_](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/EllipticCurves/code/JInvariant.lean)
 -/
-@[path]
 private lemma shortWeierstrassCurve_Delta_eq
+  [Field k]
   {A B : k} :
 -- imply
+  -- imply
   (shortWeierstrassCurve A B).Δ = -16 * (4 * A ^ 3 + 27 * B ^ 2) := by
 -- proof
-  apply shortWeierstrassCurve_Δ
+-- proof
+  apply main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-11-23
+
+public alias shortWeierstrassCurve_c₄ := shortWeierstrassCurve_c₄_aux
+public alias shortWeierstrassCurve_Δ := main
+public alias four_ne_zero_of_two_ne_zero := four_ne_zero_of_two_ne_zero_aux
+public alias sixteen_ne_zero_of_two_ne_zero := sixteen_ne_zero_of_two_ne_zero_aux
+public alias shortWeierstrassCurve_isElliptic := shortWeierstrassCurve_isElliptic_aux
+public alias j_eq_jInvariant := j_eq_jInvariant_aux
+public alias jInvariant_of_A_eq_zero := jInvariant_of_A_eq_zero_aux
+public alias jInvariant_of_B_eq_zero := jInvariant_of_B_eq_zero_aux
+public alias twentyseven_ne_zero_of_three_ne_zero := twentyseven_ne_zero_of_three_ne_zero_aux
+public alias onehundredeight_ne_zero := onehundredeight_ne_zero_aux
+public alias seventeentwentyeight_ne_zero := seventeentwentyeight_ne_zero_aux
+public alias jInvariant_surjective := jInvariant_surjective_aux
+public alias short_weierstrass_iso_forward := short_weierstrass_iso_forward_aux
+public alias short_weierstrass_iso_backward := short_weierstrass_iso_backward_aux
+public alias short_weierstrass_iso_iff := short_weierstrass_iso_iff_aux
+public alias jInvariant_scaling := jInvariant_scaling_aux
+public alias A_eq_zero_of_jInvariant_eq_zero := A_eq_zero_of_jInvariant_eq_zero_aux
+public alias B_eq_zero_of_jInvariant_eq_1728 := B_eq_zero_of_jInvariant_eq_1728_aux
+public alias jInvariant_cross_multiply := jInvariant_cross_multiply_aux
+public alias jInvariant_cross_multiply_B := jInvariant_cross_multiply_B_aux
+public alias jInvariant_converse_generic := jInvariant_converse_generic_aux
+public alias jInvariant_eq_of_iso := jInvariant_eq_of_iso_aux
+public alias jInvariant_converse_ne_zero_ne_1728 := jInvariant_converse_ne_zero_ne_1728_aux
+public alias jInvariant_converse_eq_zero := jInvariant_converse_eq_zero_aux
+public alias jInvariant_converse_eq_1728 := jInvariant_converse_eq_1728_aux
+public alias jInvariant_algebraMap := jInvariant_algebraMap_aux
+public alias minpoly_natDegree_le_of_pow_eq := minpoly_natDegree_le_of_pow_eq_aux
+public alias isomorphic_over_algClosure_iff_jInvariant_eq := isomorphic_over_algClosure_iff_jInvariant_eq_aux

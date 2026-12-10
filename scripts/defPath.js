@@ -161,12 +161,12 @@ function structToken(node) {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
     return structToken(args[args.length - 1]);
   }
-  // Argument lists (space-, newline-, comma-separated, …) concatenate their parts.
   if (kind === "LeanStatements" || kind.startsWith("LeanArgs")) {
-    return (n.args || [])
-      .filter((a) => a && cls(a) !== "LeanLineComment")
-      .map(structToken)
-      .join("");
+    const parts = (n.args || []).filter((a) => a && cls(a) !== "LeanLineComment");
+    if (parts.length === 1) return structToken(parts[0]);
+    // Comments would leak into `toJSON`, so only fingerprint a clean list.
+    const token = parts.length === (n.args || []).length ? fingerprintToken(n) : "";
+    return token || parts.map(structToken).join("");
   }
   // Arrows, operators, products, … are all named by the fingerprint.
   return fingerprintToken(n);

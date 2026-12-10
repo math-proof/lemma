@@ -1,4 +1,3 @@
-import Instance.Data.Tensor.Tensor
 import Syntax.Data.Tensor.Stack
 import Lemma.Vector.FlattenMul.eq.MulFlattenS
 import Lemma.Vector.MulMapS.eq.Map_FunMul
@@ -9,7 +8,7 @@ open Vector Nat Tensor
 /--
 attribute generated:
 - [path](?lemma=Tensor.MulStackS.eq.Stack_Mul)
-- [comm](?lemma=Tensor.MulStackS.eq.Stack_Mul)
+- [comm](?lemma=Tensor.Stack_Mul.eq.MulStackS)
 -/
 @[path, comm]
 private lemma main
@@ -32,6 +31,16 @@ private lemma main
   congr
   apply MulMapS.eq.Map_FunMul
 
+@[path, comm]
+private lemma ndarray
+  [Mul α]
+-- given
+  (A B : NDArray α (s₀ :: s)) :
+-- imply
+  NDArray.Stack s₀ (fun i => A[i]) * [i : s₀] B[i] = [i : s₀] A[i] * B[i] := by
+-- proof
+  rfl
+
 
 -- created on 2025-07-03
--- updated on 2026-11-21
+-- updated on 2026-12-11

@@ -85,13 +85,13 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 /-- An arc weight function assigns a ring element to each arc.
     Definition in Theorem thm.lgv.kpaths.wt -/
-def ArcWeight (D : SimpleDigraph V) (K : Type*) := (u v : V) → D.arc u v → K
+@[expose] def ArcWeight (D : SimpleDigraph V) (K : Type*) := (u v : V) → D.arc u v → K
 
 /-- Helper function to compute the product of arc weights along a vertex list.
     Uses recursion on the structure of the list.
     - For an empty list or single vertex, the weight is 1 (no arcs).
     - For a list [v₀, v₁, ...], the weight is w(v₀, v₁) * (weight of [v₁, ...]). -/
-noncomputable def pathWeightAux {D : SimpleDigraph V} (w : ArcWeight D K)
+@[expose] noncomputable def pathWeightAux {D : SimpleDigraph V} (w : ArcWeight D K)
     (vertices : List V) (arcs_valid : ∀ i : ℕ, ∀ hi : i + 1 < vertices.length,
       D.arc (vertices.get ⟨i, Nat.lt_of_succ_lt hi⟩) (vertices.get ⟨i + 1, hi⟩)) : K :=
   match vertices with
@@ -114,12 +114,12 @@ noncomputable def pathWeightAux {D : SimpleDigraph V} (w : ArcWeight D K)
 
 /-- The weight of a path is the product of weights of its arcs.
     w(p) := ∏_{a is an arc of p} w(a) -/
-noncomputable def pathWeight {D : SimpleDigraph V} (w : ArcWeight D K) (p : SimpleDigraph.Path D) : K :=
+@[expose] noncomputable def pathWeight {D : SimpleDigraph V} (w : ArcWeight D K) (p : SimpleDigraph.Path D) : K :=
   pathWeightAux w p.vertices p.arcs_valid
 
 /-- The weight of a path tuple is the product of weights of its component paths.
     w(𝐩) := w(p₁) w(p₂) ⋯ w(pₖ) -/
-noncomputable def pathTupleWeight {D : SimpleDigraph V} {k : ℕ} (w : ArcWeight D K)
+@[expose] noncomputable def pathTupleWeight {D : SimpleDigraph V} {k : ℕ} (w : ArcWeight D K)
     (ps : Fin k → SimpleDigraph.Path D) : K :=
   ∏ i, pathWeight w (ps i)
 

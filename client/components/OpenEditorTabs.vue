@@ -4,14 +4,14 @@
     <div v-for="tab in tabs" :key="tab.kind + ':' + tab.path"
          class="tab-side" :class="{ active: tabActive(tab), dirty: tabActive(tab) && isDirty }"
          :title="tabTooltip(tab)"
-         @click="$emit('activate-tab', tab)">
+         @click="activateTab(tab)">
       <span v-if="tab.kind === 'search'" class="codicon codicon-search tab-icon tab-search-icon" aria-hidden="true"></span>
       <svg v-else class="tab-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 1.5H4.5c-.55 0-1 .45-1 1v11c0 .55.45 1 1 1h7c.55 0 1-.45 1-1V5z"/><path d="M9 1.5V5h3.5"/></svg>
       <span class="tab-name" :class="{ preview: tab.kind === 'preview' && !tab.pinned, deleted: tab.kind !== 'search' && ((tabActive(tab) && selectedDeleted) || tabMissing(tab)) }">{{ tabLabel(tab) }}<template v-if="tab.kind === 'preview'"> {{ tab.staged ? '(Index)' : '(Working Tree)' }}</template></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && selected && selected.staged" class="tab-lock codicon codicon-lock" title="Read Only (staged)" aria-hidden="true"></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && isDirty" class="dirty-dot" title="Unsaved changes — Ctrl+S to save"></span>
       <span v-if="tab.kind !== 'search' && tabActive(tab) && (selectedDeleted || missingPaths[tab.path])" class="tab-deleted">(Deleted)</span>
-      <button class="tab-close" title="Close (Ctrl+Alt+W)" @click.stop="$emit('close-tab', tab)">×</button>
+      <button class="tab-close" title="Close (Ctrl+Alt+W)" @click.stop="closeTab(tab)">×</button>
     </div>
   </div>
 </template>
@@ -24,19 +24,24 @@ import {
   tabMissing as sharedTabMissing,
 } from "../js/editorTabs.js";
 
-const props = defineProps({
-  tabs: Array,             // editorTabs: [{ kind: 'preview'|'plain', path, staged?, untitled? }]
-  isDirty: Boolean,
-  selectedDeleted: Boolean,
-  missingPaths: Object,
-  status: Object,          // for the home-shortened path tooltip
-});
-defineEmits(['activate-tab', 'close-tab']);
-
 const self = new Vue({
-  props,
-
   computed: {
+    /* Tab strip contents and editor state are owned by vscode.vue. */
+    tabs() {
+      return this.$parent?.editorTabs ?? [];
+    },
+    isDirty() {
+      return this.$parent?.isDirty ?? false;
+    },
+    selectedDeleted() {
+      return this.$parent?.selectedDeleted ?? false;
+    },
+    missingPaths() {
+      return this.$parent?.missingPaths ?? {};
+    },
+    status() {
+      return this.$parent?.currentStatus ?? {};
+    },
     /* Active editor file; owned by vscode.vue and read through $parent. */
     selected() {
       return this.$parent?.selected ?? null;
@@ -55,6 +60,13 @@ const self = new Vue({
   },
 
   methods: {
+    /* Tab clicks act on the editor state owned by vscode.vue. */
+    activateTab(tab) {
+      this.$parent?.activateTab?.(tab);
+    },
+    closeTab(tab) {
+      this.$parent?.closeTab?.(tab);
+    },
     /* Tab semantics are shared with OpenEditors.vue (client/js/editorTabs.js). */
     tabLabel(tab) {
       return sharedTabLabel(tab);
@@ -118,7 +130,7 @@ const self = new Vue({
   },
 });
 
-const { selected, tabLabel, tabActive, tabMissing, tabTooltip } = self.globals;
+const { tabs, isDirty, selectedDeleted, missingPaths, selected, tabLabel, tabActive, tabMissing, tabTooltip, activateTab, closeTab } = self.globals;
 </script>
 
 <style scoped>

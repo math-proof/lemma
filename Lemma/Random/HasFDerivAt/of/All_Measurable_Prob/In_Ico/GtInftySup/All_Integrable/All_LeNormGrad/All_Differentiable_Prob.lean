@@ -1,6 +1,6 @@
 import Syntax.Order.Sup
 import Mathlib.Analysis.Calculus.SmoothSeries
-import Lemma.Random.Differentiable.All_LeNormFderivMulAdd_1MulAbs_R.of.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob
+import Lemma.Random.DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
 import Lemma.Random.Summable_MulPowWkd.of.In_Ico
 open MeasureTheory PolicyGradient Random Set
 
@@ -36,7 +36,7 @@ private lemma main
   have hg : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.π θ sₜ aₜ‖) ∂ReferenceMeasure.measure ≤ Cg := by
     intro x
     exact hCg ⟨x, rfl⟩
-  have hW := fun k => Differentiable.All_LeNormFderivMulAdd_1MulAbs_R.of.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob (M := M) h₅ h₀ hg hBdd hIntg R k sₜ
+  have hW := fun k => DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun (M := M) h₅ h₀ hg hBdd hIntg R k sₜ
   have hEq : (fun θ => M.V0 R θ γ sₜ) = fun θ => ∑' k, γ ^ k * M.Wkd R θ k sₜ := rfl
   rw [hEq]
   have hsum : Summable (fun k : ℕ => γ ^ k * ((k + 1) * (Cg * |R|))) := by

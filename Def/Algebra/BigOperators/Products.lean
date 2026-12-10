@@ -18,6 +18,14 @@ def Tensor.matProd
   | 0, _ => Tensor.eye m
   | n + 1, f => (matProd n (fun i => f i.castSucc)) ⬝ᵥ (f (Fin.last n))
 
+/-- Same ordered matrix product as `Tensor.matProd`, for `NDArray`. -/
+def NDArray.matProd
+    [Mul α] [AddMonoidWithOne α] [CharZero α]
+    {m : ℕ} :
+    (n : ℕ) → (Fin n → NDArray α [m, m]) → NDArray α [m, m]
+  | 0, _ => NDArray.eye m
+  | n + 1, f => (matProd n (fun i => f i.castSucc)) ⬝ᵥ (f (Fin.last n))
+
 
 /--
 `matProd f = f 0 * ⋯ * f (m - 1)`, and `matProd f = 1` when `m = 0`.

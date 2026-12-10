@@ -12,10 +12,11 @@ private lemma main
 -- given
   (α : Fin d → ℝ) :
 -- imply
-  Matrix.rotary (-α) * Matrix.rotary α = 1 := by
+  Function.rotary (-α) * α.rotary = 1 := by
 -- proof
   rw [RotaryNeg.eq.TRotary]
   apply MulT_Rotary.eq.Eye
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

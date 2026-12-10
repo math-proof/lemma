@@ -6,13 +6,14 @@ import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
+import Instance.Data.Tensor.Tensor
 open Tensor List Nat Vector Bool
 
 
 @[path]
 private lemma main
+  {X : Tensor α s}
 -- given
-  (X : Tensor α s)
   (f : α → α)
   (i : Fin X.length) :
 -- imply
@@ -43,4 +44,4 @@ private lemma main
 
 
 -- created on 2025-10-08
--- updated on 2026-11-21
+-- updated on 2026-12-10

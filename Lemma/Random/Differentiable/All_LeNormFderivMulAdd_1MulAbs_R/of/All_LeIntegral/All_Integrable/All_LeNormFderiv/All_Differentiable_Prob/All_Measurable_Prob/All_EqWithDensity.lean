@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Lemma.Random.Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity
-import Lemma.Random.Differentiable.All_LeNormFderivMulAdd_1MulAbs_R.of.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob
+import Lemma.Random.DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
 import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
@@ -44,7 +44,7 @@ private lemma main
       Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₀ hR θ t
   rw [e]
   have hW :=
-    Differentiable.All_LeNormFderivMulAdd_1MulAbs_R.of.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob
+    DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
       (M := M) hπ h₁ h₂ hBdd hIntg R t
   have hmeas : ∀ θ, Measurable (M.Wkd R θ t) := fun θ =>
     Measurable_Wkd.of.All_Measurable_Prob hπ R θ t

@@ -1,7 +1,7 @@
 module
 
-public import Lemma.Random.Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top
-public import Lemma.Random.Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0
+public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
+public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Lemma.Random.Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -94,7 +94,7 @@ by
       t < ∫ x, g x ∂(ν : Measure α) - log (∫ x, exp (g x) ∂μ) := by
     if htop : klDiv (ν : Measure α) μ = ⊤ then
       obtain ⟨g, hg, hC, hge⟩ :=
-        Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top htop (t + 1)
+        Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv htop (t + 1)
       exact ⟨g, hg, hC, lt_of_lt_of_le (by linarith) hge⟩
     else
       have hpair := (klDiv_ne_top_iff (μ := ν) (ν := μ)).mp htop
@@ -105,7 +105,7 @@ by
       have ht' : t < (klDiv (ν : Measure α) μ).toReal := EReal.coe_lt_coe_iff.mp ht
       have hε : 0 < ((klDiv (ν : Measure α) μ).toReal - t) / 2 := by linarith
       obtain ⟨g, hg, hC, hge⟩ :=
-        Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0 hpair.1 hpair.2 hε
+        Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll hpair.1 hpair.2 hε
       refine ⟨g, hg, hC, ?_⟩
       have : (klDiv (ν : Measure α) μ).toReal - ((klDiv (ν : Measure α) μ).toReal - t) / 2 =
           ((klDiv (ν : Measure α) μ).toReal + t) / 2 := by ring

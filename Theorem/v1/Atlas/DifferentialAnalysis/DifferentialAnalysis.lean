@@ -2,7 +2,7 @@ module
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.BorelMeasure
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.BorelMeasure
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CauchyKernelIntegrability
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CkBanachFix
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CommutatorEstimates
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.ConeSupportCorollary
@@ -32,7 +32,7 @@ public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.HeatEquationProp11
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.HilbertSpace
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.HormanderFundamental
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.Integration
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.JordanDecomposition
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.JordanDecomposition
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.Lemma11_5
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.Lemma71
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.MeasuresAndSigmaAlgebras
@@ -45,7 +45,7 @@ public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.PolynomialReciproc
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.PseudoDiffComposition
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.PseudoDiffOps
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.QuotientFDerivStep
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.RieszRepresentation
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.RieszRepresentation
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzComplete
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCompleteness
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzContinuity

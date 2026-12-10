@@ -4,7 +4,7 @@
 module
 
 public import Structure.Combinatorics.LinearPartition
-public import Theorem.Finset.LinearPartition
+public import Lemma.Finset.LinearPartition
 public import Mathlib.Tactic
 public import Def.MathlibExtTest.Combinatorics.LinearPartition
 @[expose] public section

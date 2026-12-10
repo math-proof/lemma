@@ -4,7 +4,7 @@
 module
 
 public import Def.Combinatorics.Graph.GraphMinor
-public import Theorem.Finset.Graph.GraphMinor
+public import Lemma.Finset.Graph.GraphMinor
 public import Theorem.MathlibExtTest.Combinatorics.Graph.GraphMinor
 
 @[expose] public section

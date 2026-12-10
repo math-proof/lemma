@@ -29,13 +29,13 @@ public import Theorem.Measure.Atlas.v1.Probability.code.CenteredConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.CharacteristicFunction
 public import Theorem.Measure.Atlas.v1.Probability.code.ConditionalVariance
 public import Theorem.Measure.Atlas.v1.Probability.code.ContinuousMapping
-public import Theorem.Measure.Atlas.v1.Probability.code.DeMoivreLaplace
+public import Lemma.Measure.Atlas.v1.Probability.code.DeMoivreLaplace
 public import Theorem.Measure.Atlas.v1.Probability.code.DominatedConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.DoobDecomposition
 public import Theorem.Measure.Atlas.v1.Probability.code.ExistRegularCondProb
 public import Theorem.Measure.Atlas.v1.Probability.code.FubiniTheorem
 public import Theorem.Measure.Atlas.v1.Probability.code.GeneralOptionalStopping
-public import Theorem.Measure.Atlas.v1.Probability.code.HellySelection
+public import Lemma.Measure.Atlas.v1.Probability.code.HellySelection
 public import Lemma.Measure.Atlas.v1.Probability.code.HewittSavage
 public import Theorem.Measure.Atlas.v1.Probability.code.IntegrationProperties
 public import Theorem.Measure.Atlas.v1.Probability.code.KolmogorovCycle
@@ -63,7 +63,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovChain
 public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovIID
 public import Theorem.Measure.Atlas.v1.Probability.code.SubmartingaleConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.SubmartingaleUIConvergence
-public import Theorem.Measure.Atlas.v1.Probability.code.Tightness
+public import Lemma.Measure.Atlas.v1.Probability.code.Tightness
 public import Theorem.Measure.Atlas.v1.Probability.code.UIEquivalences
 public import Theorem.Measure.Atlas.v1.Probability.code.WaldSecondEquation
 public import Def.Probability.BallotTheorem

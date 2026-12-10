@@ -82,7 +82,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- The list of vertices for the path determined by S -/
-def pathVerticesList (a : ℕ) (S : Finset (Fin a)) : List (ℤ × ℤ) :=
+@[expose] def pathVerticesList (a : ℕ) (S : Finset (Fin a)) : List (ℤ × ℤ) :=
   List.ofFn (fun i : Fin (a + 1) => vertexAtPos a S i.val)
 
 end LGV

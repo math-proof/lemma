@@ -14,7 +14,7 @@ import Lemma.Random.PSpace_Path.of.All_PSpace
 import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
 import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.NormClip.le.Abs_R
@@ -96,11 +96,11 @@ private lemma zero_V0
     ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
   have hCclip : ∀ (w : ℝ × 𝒮 × 𝒜), ‖clip w.1 (-R) R‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
-  have h1 := All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have h1 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hclip hCclip θ 1 n hG hCG
-  have h2 := All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have h2 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2 n hG hCG
-  have h3 := All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have h3 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 1 n hG hCG
   have i1 := int_hist_mul M θ n (n + 1) hG hCG hclip hCclip
   have i2 := int_hist_mul M θ n (n + 2) hG hCG hfV hCV

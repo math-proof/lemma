@@ -82,50 +82,50 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- The set of intersecting path tuples with permutation is finite. -/
-noncomputable def ipatWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def ipatWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Set.Finite (ipatWithPermSet (D := D) A B) := by
   have : Finite (pathTupleWithPerm (D := D) A B) := pathTupleWithPermFinite hpf A B
   exact Set.finite_univ.subset (fun _ _ => trivial)
 
 /-- Convert ipatWithPermSet to Finset -/
-noncomputable def ipatWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def ipatWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Finset (pathTupleWithPerm (D := D) A B) :=
   (ipatWithPermSetFinite hpf A B).toFinset
 
 /-- The set of all path tuples with permutation -/
-def allPathTupleWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def allPathTupleWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (pathTupleWithPerm (D := D) A B) :=
   Set.univ
 
 /-- The set of all path tuples with permutation is finite -/
-noncomputable def allPathTupleWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def allPathTupleWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Set.Finite (allPathTupleWithPermSet (D := D) A B) := by
   have : Finite (pathTupleWithPerm (D := D) A B) := pathTupleWithPermFinite hpf A B
   exact Set.finite_univ
 
 /-- Convert allPathTupleWithPermSet to Finset -/
-noncomputable def allPathTupleWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def allPathTupleWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Finset (pathTupleWithPerm (D := D) A B) :=
   (allPathTupleWithPermSetFinite hpf A B).toFinset
 
 /-- The set of non-intersecting path tuples with permutation -/
-def nipatWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def nipatWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (pathTupleWithPerm (D := D) A B) :=
   {sp | sp.2.isNonIntersecting}
 
 /-- The set of non-intersecting path tuples with permutation is finite -/
-noncomputable def nipatWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def nipatWithPermSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Set.Finite (nipatWithPermSet (D := D) A B) := by
   have : Finite (pathTupleWithPerm (D := D) A B) := pathTupleWithPermFinite hpf A B
   exact Set.finite_univ.subset (fun _ _ => trivial)
 
 /-- Convert nipatWithPermSet to Finset -/
-noncomputable def nipatWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def nipatWithPermFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Finset (pathTupleWithPerm (D := D) A B) :=
   (nipatWithPermSetFinite hpf A B).toFinset
@@ -140,17 +140,17 @@ contributes to the sum.
 
 
 /-- The x-coordinate of a lattice point -/
-def xCoord : ℤ × ℤ → ℤ := Prod.fst
+@[expose] def xCoord : ℤ × ℤ → ℤ := Prod.fst
 
 /-- The y-coordinate of a lattice point -/
-def yCoord : ℤ × ℤ → ℤ := Prod.snd
+@[expose] def yCoord : ℤ × ℤ → ℤ := Prod.snd
 
 /-- A k-vertex has weakly decreasing x-coordinates -/
-def xDecreasing {k : ℕ} (A : kVertex (ℤ × ℤ) k) : Prop :=
+@[expose] def xDecreasing {k : ℕ} (A : kVertex (ℤ × ℤ) k) : Prop :=
   ∀ i j : Fin k, i ≤ j → xCoord (A j) ≤ xCoord (A i)
 
 /-- A k-vertex has weakly increasing y-coordinates -/
-def yIncreasing {k : ℕ} (A : kVertex (ℤ × ℤ) k) : Prop :=
+@[expose] def yIncreasing {k : ℕ} (A : kVertex (ℤ × ℤ) k) : Prop :=
   ∀ i j : Fin k, i ≤ j → yCoord (A i) ≤ yCoord (A j)
 
 /-!
@@ -179,12 +179,12 @@ These satisfy the sorting conditions for lgv_nonpermutable.
 
 /-- The source lattice points for the binomial coefficient determinant:
     A_i = (0, -a_i) for the LGV lemma application. -/
-def binomLatticeA {k : ℕ} (a : Fin k → ℕ) : kVertex (ℤ × ℤ) k :=
+@[expose] def binomLatticeA {k : ℕ} (a : Fin k → ℕ) : kVertex (ℤ × ℤ) k :=
   fun i => (0, -(a i : ℤ))
 
 /-- The target lattice points for the binomial coefficient determinant:
     B_i = (b_i, -b_i) for the LGV lemma application. -/
-def binomLatticeB {k : ℕ} (b : Fin k → ℕ) : kVertex (ℤ × ℤ) k :=
+@[expose] def binomLatticeB {k : ℕ} (b : Fin k → ℕ) : kVertex (ℤ × ℤ) k :=
   fun i => (b i, -(b i : ℤ))
 
 /-!
@@ -199,13 +199,13 @@ is constructed using the following helpers:
 
 
 /-- Count of east steps before index i: |{j ∈ S : j < i}| -/
-def eastStepCount (a : ℕ) (S : Finset (Fin a)) (i : ℕ) : ℕ :=
+@[expose] def eastStepCount (a : ℕ) (S : Finset (Fin a)) (i : ℕ) : ℕ :=
   (S.filter fun j => j.val < i).card
 
 /-- Vertex at position i in the path determined by east-step set S.
     x-coordinate = number of east steps taken so far
     y-coordinate = -a + (i - number of east steps) = -a + number of north steps -/
-def vertexAtPos (a : ℕ) (S : Finset (Fin a)) (i : ℕ) : ℤ × ℤ :=
+@[expose] def vertexAtPos (a : ℕ) (S : Finset (Fin a)) (i : ℕ) : ℤ × ℤ :=
   let e := eastStepCount a S i
   ((e : ℤ), -(a : ℤ) + ((i : ℤ) - (e : ℤ)))
 

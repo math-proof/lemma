@@ -1,6 +1,6 @@
 import Lemma.Random.MEq_ExpectCond.MEq_ExpectCond.MEq_ExpectCond.of.MEqExpectS.All_MEq_ExpectCondDot.All_MEq_ExpectCondDot.GtInftySup.In_Ico
 import Lemma.Random.MEqCondExp_Integral.of.Integrable.Measurable
-import Lemma.Random.Eq.of.Ne_0.MEq
+import Lemma.Random.Eq.Ne_0.MEq_Fun
 import Theorem.Probability.CondExpectation
 import Theorem.Probability.JointRv.AsRV
 import Initialize.Tactic.Attr.Basic
@@ -14,7 +14,7 @@ Bellman equations with a finite state space and a general (e.g. continuous) acti
 `Random.MEq_ExpectCond.MEq_ExpectCond.MEq_ExpectCond.of.MEqExpectS.All_MEq_ExpectCondDot.All_MEq_ExpectCondDot.GtInftySup.In_Ico`).
 The `V`-identities are read off on atoms of `s t` with positive mass
 (`Random.MEqCondExp_Integral.of.Integrable.Measurable`,
-`Random.Eq.of.Ne_0.MEq`); the `Q`-identity stays almost sure.
+`Random.Eq.Ne_0.MEq_Fun`); the `Q`-identity stays almost sure.
 `V t (s t)` is a version of `𝔼[… | s t]` at every time (`condEval_comp_ae_eq_condSigma`).
 -/
 @[path]
@@ -97,7 +97,7 @@ private lemma main
     rw [Expectation.condEval_eq_integral hpa (hsm t)
       (show Measurable fun integ : ℕ → A ↦ Q t x (integ t) from (h₃ t x).comp (measurable_pi_apply t))
       (hmap_of hpos)]
-    rw [Random.Eq.of.Ne_0.MEq (u := V t) (v := fun y ↦ ∫ ω, Q t (s t ω) (a t ω) ∂π[|s t ⁻¹' {y}])
+    rw [Random.Eq.Ne_0.MEq_Fun (u := V t) (v := fun y ↦ ∫ ω, Q t (s t ω) (a t ω) ∂π[|s t ⁻¹' {y}])
       (h₈.trans (Random.MEqCondExp_Integral.of.Integrable.Measurable (hsm t) hQi)) hpos]
     exact integral_congr_ae ((ae_cond_mem (hsm t (measurableSet_singleton x))).mono fun ω hω ↦ by
       dsimp only
@@ -105,7 +105,7 @@ private lemma main
   · intro hpos
     simp only [Expectation.asRV_process]
     rw [Expectation.condEval_eq_integral hpr (hsm t) hf (hmap_of hpos)]
-    exact Random.Eq.of.Ne_0.MEq (u := V t)
+    exact Random.Eq.Ne_0.MEq_Fun (u := V t)
       (v := fun y ↦ ∫ ω, r t ω + γ * V (t + 1) (s (t + 1) ω) ∂π[|s t ⁻¹' {y}])
       (h₉.trans (Random.MEqCondExp_Integral.of.Integrable.Measurable (hsm t) hF)) hpos
 

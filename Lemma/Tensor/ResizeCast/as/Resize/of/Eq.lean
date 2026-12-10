@@ -1,13 +1,13 @@
-import Theorem.SEq.IffSEqS
 import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
-import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Resize
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.ResizeCast.as.Resize.of.Eq)
+- [cast](?lemma=Tensor.ResizeCast.eq.Cast_Resize.of.Eq)
+-/
 @[path, cast]
 private lemma main
   [Zero α]
@@ -24,5 +24,22 @@ private lemma main
   simp
   rfl
 
+@[path, cast]
+private lemma ndarray
+  [Zero α]
+  {s : List ℕ}
+-- given
+  (h_s : s = s')
+  (X : NDArray α s)
+  (d : Fin s'.length)
+  (n : ℕ) :
+-- imply
+  (cast (congrArg (NDArray α) h_s) X).resize d n ≃ X.resize ⟨d, by grind⟩ n := by
+-- proof
+  subst h_s
+  simp
+  rfl
+
 
 -- created on 2026-07-10
+-- updated on 2026-12-11

@@ -21,7 +21,7 @@ open Polynomial
 
 section FormalDerivative
 
-variable {R : Type*}
+variable {R : Type*} [Semiring R]
 
 def IsSimpleRoot (f : R[X]) (a : R) : Prop :=
   f.eval a = 0 ∧ (derivative f).eval a ≠ 0

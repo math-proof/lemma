@@ -1,5 +1,6 @@
 import Def.LinearAlgebra.Matrix.Interleave
-import Def.LinearAlgebra.Matrix.Rotary
+import Def.FunctionFin_Real.Matrix_Fin_Real
+import Syntax.LinearAlgebra.Matrix.Pow
 import Lemma.Fin.OfSplit.eq.Ite_Mul2
 import Lemma.Nat.Delta.eq.Ite
 import Lemma.Nat.Delta_OfSplit.eq.Delta_ToSplit
@@ -84,7 +85,7 @@ private lemma interleave_eq
 private lemma transpose_mul_interleave
   {d : ℕ}
 -- given
-  (R : Matrix (Fin (d + d)) (Fin (d + d)) ℝ) :
+  (R : ℝ ^ [(d + d), (d + d)]) :
 -- imply
   (Matrix.interleave d)ᵀ * R = R.submatrix Fin.toSplit id := by
 -- proof
@@ -106,7 +107,7 @@ private lemma transpose_mul_interleave
 private lemma submatrix_mul_interleave
   {d : ℕ}
 -- given
-  (R : Matrix (Fin (d + d)) (Fin (d + d)) ℝ) :
+  (R : ℝ ^ [(d + d), (d + d)]) :
 -- imply
   R.submatrix Fin.toSplit id * Matrix.interleave d =
     R.submatrix Fin.toSplit Fin.toSplit := by
@@ -131,10 +132,10 @@ private lemma rotary_eq_submatrix
 -- given
   (θ : Fin d → ℝ) :
 -- imply
-  Matrix.rotary' θ = (Matrix.rotary θ).submatrix Fin.toSplit Fin.toSplit := by
+  θ.rotary' = (θ.rotary).submatrix Fin.toSplit Fin.toSplit := by
 -- proof
   ext i j
-  simp only [Matrix.rotary', Matrix.rotary, Matrix.rotaryOn, Matrix.of_apply,
+  simp only [Function.rotary', Function.rotary, Function.rotaryOn, Matrix.of_apply,
     Matrix.submatrix_apply, toSplit_eq_castAdd_iff, toSplit_eq_natAdd_iff]
 
 /-- The interleaved rotary matrix is the half-split rotary matrix conjugated by the
@@ -145,11 +146,12 @@ private lemma main
 -- given
   (θ : Fin d → ℝ) :
 -- imply
-  Matrix.rotary' θ =
-    (Matrix.interleave d)ᵀ * Matrix.rotary θ * Matrix.interleave d := by
+  θ.rotary' =
+    (Matrix.interleave d)ᵀ * θ.rotary * Matrix.interleave d := by
 -- proof
   rw [transpose_mul_interleave, submatrix_mul_interleave]
   exact rotary_eq_submatrix θ
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

@@ -915,7 +915,7 @@ export class Lean extends IndentedNode {
             for (const k of Object.keys(token2classname)) if (k.length === 1 && k.charCodeAt(0) > 0x7f) set.add(k);
             for (const k of Object.keys(leanInfixContinue)) if (k.length === 1 && k.charCodeAt(0) > 0x7f) set.add(k);
             // non-ASCII `case` labels of `parse` that are not infix operators:
-            for (const ch of '⟨⟩⌈⌉⌊⌋⟦⟧«»⟪⟫‹›←∀∃∑∏⋃⋂⨅⨆∫¬∂∇√∛∜↑⇑²³⁴ᵀᴴ⁺ˣ⁻ᵥ·‖') set.add(ch);
+            for (const ch of '⟨⟩⌈⌉⌊⌋⟦⟧«»⟪⟫‹›←∀∃∑∏⋃⋂⨅⨆∫¬∂∇√∛∜↑⇑²³⁴ᵀᴴᶜ⁺ˣ⁻ᵥ·‖') set.add(ch);
             Lean.unicodeSpecial = set;
         }
         return Lean.unicodeSpecial.has(tok);
@@ -1933,6 +1933,12 @@ export class Lean extends IndentedNode {
                 return this.push_post_unary('LeanTranspose');
             case 'ᴴ':
                 return this.push_post_unary('LeanAdjoint');
+            case 'ᶜ':
+                // Mathlib `postfix:1024 "ᶜ"` — set / lattice complement (`sᶜ` = `compl s`).
+                // A space makes `ᶜ` its own word, as for `ˣ`.
+                if (this instanceof L.LeanCaret || (self.start_idx && tokens[self.start_idx - 1] === ' '))
+                    return this.parent.insert_word(this, token);
+                return this.push_post_unary('LeanCompl');
             case '⁺':
                 return this.push_post_unary('LeanPosPart');
             case 'ˣ':

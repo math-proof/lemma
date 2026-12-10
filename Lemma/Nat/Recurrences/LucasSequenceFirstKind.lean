@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Recurrences.LucasSequenceFirstKind
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Recurrences.LucasSequenceFirstKind
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [IsLucasSequenceFirstKind.initialZero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/LucasSequenceFirstKind.lean)
 -/
 @[path]
-lemma IsLucasSequenceFirstKind.initialZero
+private lemma initialZero
   {P Q : ℤ}
   {u : ℕ → ℤ}
 -- given
@@ -20,15 +18,11 @@ lemma IsLucasSequenceFirstKind.initialZero
 -- proof
   h.1
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsLucasSequenceFirstKind.initialOne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/LucasSequenceFirstKind.lean)
 -/
 @[path]
-lemma IsLucasSequenceFirstKind.initialOne
+private lemma initialOne
   {P Q : ℤ}
   {u : ℕ → ℤ}
 -- given
@@ -38,15 +32,11 @@ lemma IsLucasSequenceFirstKind.initialOne
 -- proof
   h.2.1
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsLucasSequenceFirstKind.recurrenceStep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/LucasSequenceFirstKind.lean)
 -/
 @[path]
-lemma IsLucasSequenceFirstKind.recurrenceStep
+private lemma main
   {P Q : ℤ}
   {u : ℕ → ℤ}
   {n : ℕ}
@@ -57,8 +47,6 @@ lemma IsLucasSequenceFirstKind.recurrenceStep
 -- proof
   h.2.2 n
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

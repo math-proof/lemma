@@ -4,7 +4,8 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar, splitGivenProposition, givenPropositionRunMessage } from './scan.js';
+import { parseSignature, hasWord, isBinderKeywordContext, isIdentChar, splitGivenProposition, givenPropositionRunMessage, findTop } from './scan.js';
+import { isMathVariable } from '../../server/parser/lean/utility.js';
 
 const REL = /[=≠<>≤≥∈∉⊆⊂⊇⊃∣↔∧∨¬≈≡]|∀|∃|\bTrue\b|\bFalse\b/;
 const isLemma = (d) => d.kind === 'lemma' || d.kind === 'theorem';
@@ -789,6 +790,48 @@ function implyUnusedRule(ctx, d, sig) {
     }
 }
 
+/**
+ * Data-variable names follow `isMathVariable`: one letter with optional subscripts/primes,
+ * or the descriptive `x_length` form. Proof hypotheses (`h…`) and instances have their own
+ * naming conventions and are checked elsewhere.
+ */
+function binderMathNameRule(ctx, groups, getPropClasses) {
+    for (const g of groups) {
+        if (!g.names.length || g.kind === 'instImplicit') continue;
+        if (isPropositionType(g.type, getPropClasses())) continue;
+        // `hP : P` has an unknown predicate variable, not a syntactically recognizable proposition head.
+        const unknownPredicate = /^[A-Z][\p{L}\p{N}_']*$/u.test(String(g.type || '').trim());
+
+        const colon = findTop(g.text, (text, index) => text[index] === ':' && text[index + 1] !== '=');
+        const nameSource = colon < 0 ? g.text : g.text.slice(0, colon);
+        let searchFrom = 0;
+        for (const name of g.names) {
+            let line = g.line;
+            let col = g.col + 2; // 1-based column of the first character inside the opener
+            const offset = nameSource.indexOf(name, searchFrom);
+            if (offset >= 0) {
+                searchFrom = offset + name.length;
+                const before = nameSource.slice(0, offset);
+                const lastNewline = before.lastIndexOf('\n');
+                if (lastNewline < 0) col += offset;
+                else {
+                    line += [...before].filter((ch) => ch === '\n').length;
+                    col = offset - lastNewline;
+                }
+            }
+            if (unknownPredicate && /^_?h/u.test(name)) continue;
+            if (name !== '_' && !isMathVariable(name)) {
+                ctx.warn(
+                    'binder-math-name',
+                    line + 1,
+                    col,
+                    `local variable \`${name}\` is multi-letter variable, which does not conform with \`isMathVariable\``,
+                );
+            }
+        }
+    }
+}
+
 export function signatureRules(ctx) {
     const { P, decls } = ctx;
     for (const d of decls) {
@@ -1034,6 +1077,15 @@ export function signatureRules(ctx) {
                 g.col + 1,
                 `\`${g.open}${g.flat}${closeOf(g.open)}\` is auto-bound (autoImplicit): omit it`,
             );
+        }
+
+        // ---- local data-variable names must parse as math variables -------------------------------------------
+        {
+            let propClasses = null;
+            binderMathNameRule(ctx, groups, () => {
+                if (propClasses == null) propClasses = propClassNames(ctx.root);
+                return propClasses;
+            });
         }
 
         // ---- default arguments must be in the given section ----------------------------------------------------

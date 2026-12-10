@@ -4,7 +4,7 @@
       :selected-path="selectedPath"
       :selected-deleted="selectedDeleted"
       :missing-paths="missingPaths"
-      @pick-file="$emit('pick-file', $event)" />
+      @pick-file="pickFile($event)" />
 
     <div v-if="loading" class="empty">loading…</div>
     <div v-else-if="binary" class="empty">Binary file — diff not shown.</div>
@@ -31,7 +31,7 @@
                   <button class="blk-btn" title="Revert Block" @mousedown.prevent @click.stop="revertBlock">
                     <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9"/><path d="M9 5l3 3-3 3"/></svg>
                   </button>
-                  <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="$emit('stage-block')">
+                  <button class="blk-btn" title="Stage Block" @mousedown.prevent @click.stop="stageBlock()">
                     <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10"/><path d="M3 8h10"/></svg>
                   </button>
                 </div>
@@ -39,11 +39,11 @@
             </tr>
             <tr v-else :key="'lf' + i" class="row-fold"
                 :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
-                @dblclick="$emit('fold-toggle', item.key)">
+                @dblclick="foldToggle(item.key)">
               <td colspan="3" class="fold-cell">
                 <button class="fold-toggle"
                         :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
-                        @click.stop="$emit('fold-toggle', item.key)">
+                        @click.stop="foldToggle(item.key)">
                   <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
                   </svg>
@@ -79,18 +79,18 @@
                   spellcheck="false"
                   @focus="onRightFocus(item)"
                   @blur="onRightBlur"
-                  @mousedown="$emit('clear-selection')"
+                  @mousedown="clearSelection()"
                   @click="onRightCursor(item)"
                   @keyup="onRightCursor(item)"
                   @input="onRightInput(item, $event)"><template v-if="!hasEdit(item.gIdx) && intraSegments(item, 'right')"><span v-for="(s, si) in intraSegments(item, 'right')" :key="si" :class="{ 'intra-add': s.changed }">{{ s.text }}</span></template><template v-else>{{ hasEdit(item.gIdx) ? (edits[item.gIdx] == null ? '' : edits[item.gIdx]) : (item.row.right ? item.row.right.text : '') }}</template></td>
             </tr>
             <tr v-else :key="'rf' + i" class="row-fold"
                 :title="item.expanded ? 'Double click to collapse' : 'Double click to unfold'"
-                @dblclick="$emit('fold-toggle', item.key)">
+                @dblclick="foldToggle(item.key)">
               <td colspan="2" class="fold-cell">
                 <button class="fold-toggle"
                         :title="item.expanded ? 'Fold Unchanged Region' : 'Show Unchanged Region'"
-                        @click.stop="$emit('fold-toggle', item.key)">
+                        @click.stop="foldToggle(item.key)">
                   <svg v-if="item.expanded" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M4 3.2l4 4 4-4"/><path d="M4 12.8l4-4 4 4"/>
                   </svg>
@@ -114,28 +114,10 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 import FilePathSelector from "./FilePathSelector.vue";
 
-const props = defineProps({
-  rows: Array,               // flattened view rows (viewRows in the parent)
-  edits: Object,             // gIdx -> edited right-pane text (unsaved)
-  selRange: Object,          // { lo, hi } | null — cross-row selection in the right pane
-  leftPanePct: Number,
-  canEditRight: Boolean,
-  // Breadcrumb + diff-state context (fallback placeholders live here too).
-  selectedPath: { type: String, default: "" },
-  selectedDeleted: Boolean,
-  missingPaths: { type: Object, default: () => ({}) },
-  loading: Boolean,          // diff is being fetched
-  binary: Boolean,           // diff is a binary file
-  staged: Boolean,           // whether the current view is the staged (Index) side
-});
-const emit = defineEmits([
-  'fold-toggle', 'edit', 'cursor',
-  'clear-selection', 'stage-block', 'revert-block', 'resize', 'pick-file',
-]);
+/* Stable fallback so prop-less computed reads don't churn child props. */
+const EMPTY = {};
 
 const self = new Vue({
-  props,
-
   data() {
     return {
       resizing: false,
@@ -146,6 +128,40 @@ const self = new Vue({
   },
 
   computed: {
+    /* Diff rows/edits and file context are owned by vscode.vue. */
+    rows() {
+      return this.$parent?.viewRows ?? [];
+    },
+    edits() {
+      return this.$parent?.edits ?? EMPTY;
+    },
+    selRange() {
+      return this.$parent?.rightSelRange ?? null;
+    },
+    leftPanePct() {
+      return this.$parent?.leftPanePct ?? 50;
+    },
+    canEditRight() {
+      return this.$parent?.canEditRight ?? false;
+    },
+    selectedPath() {
+      return this.$parent?.selected?.path ?? '';
+    },
+    selectedDeleted() {
+      return this.$parent?.selectedDeleted ?? false;
+    },
+    missingPaths() {
+      return this.$parent?.missingPaths ?? EMPTY;
+    },
+    loading() {
+      return this.$parent?.diffLoading ?? false;
+    },
+    binary() {
+      return !!this.$parent?.diff?.binary;
+    },
+    staged() {
+      return !!this.$parent?.selected?.staged;
+    },
     shownBlockGIdx() {
       const gIdx = this.hoveredBlockGIdx != null ? this.hoveredBlockGIdx : this.activeBlockGIdx;
       if (gIdx == null) return null;
@@ -177,6 +193,19 @@ const self = new Vue({
   },
 
   methods: {
+    /* Block/selection actions and breadcrumb picks are handled by vscode.vue. */
+    pickFile(path) {
+      this.$parent?.pickPathFile?.(path);
+    },
+    stageBlock() {
+      this.$parent?.stageBlock?.();
+    },
+    foldToggle(key) {
+      this.$parent?.toggleFold?.(key);
+    },
+    clearSelection() {
+      this.$parent?.clearRightSelection?.();
+    },
     isReverted(gIdx) {
       return gIdx != null && Object.prototype.hasOwnProperty.call(this.revertedRows || {}, gIdx);
     },
@@ -225,7 +254,7 @@ const self = new Vue({
       this.revertedRows = next;
       this.activeBlockGIdx = null;
       this.hoveredBlockGIdx = null;
-      emit('revert-block', range);
+      this.$parent?.revertBlock?.(range);
     },
     onRightInput(item, event) {
       if (this.isReverted(item.gIdx)) {
@@ -233,7 +262,7 @@ const self = new Vue({
         delete next[item.gIdx];
         this.revertedRows = next;
       }
-      emit('edit', item, event);
+      this.$parent?.onRightInput?.(item, event);
     },
     onBlockHover(item) {
       this.hoveredBlockGIdx = this.blockStartFor(item);
@@ -266,7 +295,7 @@ const self = new Vue({
         if (node && node.nodeType === 3) col = sel.anchorOffset + 1;
         else if (node && node.nodeType === 1) col = (sel.anchorOffset || 0) + 1;
       }
-      emit('cursor', { line, col });
+      this.$parent?.onRightCursor?.({ line, col });
     },
     /* First row of a contiguous, non-reverted change block — shows the actions. */
     isBlockStart(i) {
@@ -309,7 +338,7 @@ const self = new Vue({
         const r = splitEl.getBoundingClientRect();
         let pct = ((ev.clientX - r.left) / r.width) * 100;
         pct = Math.max(20, Math.min(80, pct));
-        emit('resize', pct);
+        if (this.$parent) this.$parent.leftPanePct = pct;
       };
       const up = () => {
         this.resizing = false;
@@ -415,7 +444,7 @@ const self = new Vue({
   },
 });
 
-const { inSel, isBlockStart, blockLen, displayKind, isReverted, intraSegments, syncScroll, startResize, reapplyEdits, hasRightCell, hasEdit, resizing, shownBlockGIdx, onBlockHover, onDiffLeave, onRightFocus, onRightBlur, onRightCursor, onRightInput, revertBlock } = self.globals;
+const { rows, edits, selRange, leftPanePct, canEditRight, selectedPath, selectedDeleted, missingPaths, loading, binary, staged, inSel, isBlockStart, blockLen, displayKind, isReverted, intraSegments, syncScroll, startResize, reapplyEdits, hasRightCell, hasEdit, resizing, shownBlockGIdx, onBlockHover, onDiffLeave, onRightFocus, onRightBlur, onRightCursor, onRightInput, revertBlock, pickFile, stageBlock, foldToggle, clearSelection } = self.globals;
 </script>
 
 <style scoped>

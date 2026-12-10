@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.LieGroups.code.SL2Classification
-public import Theorem.Complex.Nonempty_Realization
+public import Lemma.Complex.Nonempty_Realization
 public import Inductive.v1.Atlas.LieGroups.code.SL2RepWired
 
 

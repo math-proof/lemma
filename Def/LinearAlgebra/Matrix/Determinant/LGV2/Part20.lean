@@ -85,7 +85,7 @@ variable {V : Type*} [DecidableEq V]
 
     **Note:** The vertices are constructed as (i, y_i) where y_i = #U - #D in the first i steps.
     The Dyck word conditions ensure y_i ≥ 0 and the path stays in the valid region. -/
-def dyckWordToPath (w : DyckWord) : SimpleDigraph.Path dyckDigraph where
+@[expose] def dyckWordToPath (w : DyckWord) : SimpleDigraph.Path dyckDigraph where
   vertices := dyckWordToVertices w
   nonempty := dyckWordToVertices_nonempty w
   arcs_valid := by
@@ -133,6 +133,6 @@ def dyckWordToPath (w : DyckWord) : SimpleDigraph.Path dyckDigraph where
       · exact dyckWord_y_pos_before_D w i hi' hD
 
 /-- Translation function for vertices in the Dyck digraph -/
-def translateVertex (d : ℤ) (v : ℤ × ℕ) : ℤ × ℕ := (v.1 + d, v.2)
+@[expose] def translateVertex (d : ℤ) (v : ℤ × ℕ) : ℤ × ℕ := (v.1 + d, v.2)
 
 end LGV

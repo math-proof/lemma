@@ -21,7 +21,7 @@ private lemma main
     simp [d, h₀]
   rw [h_eq]
   rw [EqSubAdd]
-  rw [Add.comm (b := j)]
+  rw [add_comm (b := j)]
   rw [Add_Add.eq.AddAdd]
   rw [EqAddSub.of.Gt h₂]
   simp
@@ -31,3 +31,4 @@ private lemma main
 
 
 -- created on 2025-06-21
+-- updated on 2026-12-10

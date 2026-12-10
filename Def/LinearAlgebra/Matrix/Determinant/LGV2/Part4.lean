@@ -84,19 +84,19 @@ namespace LGV
 variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 /-- Two paths have a vertex in common -/
-def pathsIntersect {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] def pathsIntersect {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (p q : SimpleDigraph.Path D) : Prop :=
   ∃ v, v ∈ p.vertices ∧ v ∈ q.vertices
 
 /-- A path tuple is non-intersecting (nipat) if no two paths share a vertex.
     Definition def.lgv.path-tups(d) -/
-def PathTuple.isNonIntersecting {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.isNonIntersecting {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) : Prop :=
   ∀ i j, i ≠ j → ¬pathsIntersect (pt.paths i) (pt.paths j)
 
 /-- A path tuple is intersecting (ipat) if some two paths share a vertex.
     Definition def.lgv.path-tups(e) -/
-def PathTuple.isIntersecting {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def PathTuple.isIntersecting {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) : Prop :=
   ¬pt.isNonIntersecting
 
@@ -108,18 +108,18 @@ The matrix M where M_{i,j} = ∑_{p : Aᵢ → Bⱼ} w(p).
 
 
 /-- The set of paths from u to v in a path-finite digraph -/
-noncomputable def pathsFromTo {V : Type*} [DecidableEq V] (D : SimpleDigraph V)
+@[expose] noncomputable def pathsFromTo {V : Type*} [DecidableEq V] (D : SimpleDigraph V)
     (hpf : D.IsPathFinite) (u v : V) : Finset (SimpleDigraph.Path D) :=
   (hpf u v).toFinset
 
 /-- The sum of weights of all paths from u to v.
     ∑_{p : u → v} w(p) -/
-noncomputable def pathWeightSum {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def pathWeightSum {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) (w : ArcWeight D K) (u v : V) : K :=
   ∑ p ∈ pathsFromTo D hpf u v, pathWeight w p
 
 /-- The path weight matrix M_{i,j} = ∑_{p : Aᵢ → Bⱼ} w(p) -/
-noncomputable def pathWeightMatrix {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def pathWeightMatrix {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) (w : ArcWeight D K) {k : ℕ}
     (A B : kVertex V k) : Matrix (Fin k) (Fin k) K :=
   Matrix.of fun i j => pathWeightSum hpf w (A i) (B j)
@@ -133,12 +133,12 @@ det(M) = ∑_{σ ∈ Sₖ} (-1)^σ ∑_{𝐩 nipat from 𝐀 to σ(𝐁)} w(𝐩
 
 
 /-- The set of non-intersecting path tuples from 𝐀 to 𝐁 -/
-noncomputable def nipatSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def nipatSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (PathTuple D k A B) :=
   {pt | pt.isNonIntersecting}
 
 /-- The set of nipats is finite (follows from path-finiteness) -/
-noncomputable def nipatSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def nipatSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : Set.Finite (nipatSet (D := D) A B) := by
   -- The set of all path tuples from A to B is finite
   have h_all_finite : Set.Finite {pt : PathTuple D k A B | True} := by
@@ -164,14 +164,14 @@ noncomputable def nipatSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph 
   exact h_all_finite.subset (fun _ _ => trivial)
 
 /-- Convert nipatSet to Finset using the finiteness proof -/
-noncomputable def nipatFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def nipatFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : Finset (PathTuple D k A B) :=
   (nipatSetFinite hpf A B).toFinset
 
 /-- Sum of weights over all nipats from 𝐀 to 𝐁
     Note: σ is not used in this definition since the permutation is already
     encoded in B (which should be permuteKVertex σ B' for some B') -/
-noncomputable def nipatWeightSum {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def nipatWeightSum {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) (w : ArcWeight D K) {k : ℕ}
     (A B : kVertex V k) (_σ : Equiv.Perm (Fin k)) : K :=
   ∑ pt ∈ nipatFinset hpf A B, pathTupleWeight w pt.paths
@@ -188,7 +188,7 @@ This uses `Finset.prod_univ_sum` and a bijection between PathTuple and the piFin
 
 /-- Bijection between PathTuple and the piFinset of pathsFromTo.
     This is the key to converting the product of sums to a sum over path tuples. -/
-noncomputable def pathTupleEquivPiFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def pathTupleEquivPiFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) :
     PathTuple D k A B ≃ (Fintype.piFinset (fun j => pathsFromTo D hpf (A j) (B j))) := by
   refine ⟨?toFun, ?invFun, ?left_inv, ?right_inv⟩
@@ -233,7 +233,7 @@ The proof uses a sign-reversing involution on intersecting path tuples. The key 
 variable {V : Type*} [DecidableEq V]
 
 /-- A crowded point in a path tuple is a vertex that appears in at least two paths -/
-def PathTuple.isCrowded {D : SimpleDigraph V} {k : ℕ} {A B : kVertex V k}
+@[expose] def PathTuple.isCrowded {D : SimpleDigraph V} {k : ℕ} {A B : kVertex V k}
     (pt : PathTuple D k A B) (v : V) : Prop :=
   ∃ i j : Fin k, i ≠ j ∧ v ∈ (pt.paths i).vertices ∧ v ∈ (pt.paths j).vertices
 

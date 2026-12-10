@@ -1,13 +1,13 @@
 import Def.Dynamics.MarkovRewardProcess.Part4
-import Lemma.Random.AeTendsto.of.LyapunovFunction.Measurable.Measurable.LipschitzWith.Eq.Adapted.Any_Ge_0AndAeAll_LeNormMulMulSquare.All_MEqCondExp_0.Adapted.Any_Ge_0AndAeAll_LeNormMulMul.Iterates
+import Lemma.Random.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.LipschitzWith.Eq.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_MulMul_Square_Add_1.All_EqGet.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_Mul_Add_1.Iterates
 import Lemma.Real.AdaptedOnSamplePath.IteratesOfResidual
 import Lemma.Random.Measurable.of.AdaptedOnSamplePath
-import Lemma.Random.Any_Ge_0AndAll_LeNorm.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.IteratesOfResidual
-import Lemma.Random.Any_Ge_0AndAll_LeNormSub_MulNormSub.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.All_Eq_Sum_Sum_SMul
+import Lemma.Real.Any_AndLe0_All_LeNorm.Any_AndLe0_All_Le_Mul_NormSub.IteratesOfResidual
+import Lemma.Matrix.Any_AndLe0_All_Le_Mul_NormSub.Any_AndLe0_All_Le_Mul_NormSub.All_Eq_Sum_SMulMul
 import Lemma.Real.Any_Ge_0AndAll_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_LeNormSub_MulNormSub
 import Lemma.Measure.Measurable_Apply_PiLE
 import Lemma.Measure.MEqCondExpIteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le
-open Filter MeasureTheory ProbabilityTheory Finset Topology Preorder Iterates Real Measure Random
+open Filter MeasureTheory ProbabilityTheory Finset Topology Preorder Iterates Real Measure Random Matrix
 
 
 @[path]
@@ -36,7 +36,7 @@ private lemma main
   have hP : RowStochastic MRP.P := inferInstance
   have hμ : StochasticVec MRP.μ := inferInstance
   have hα : RobbinsMonro α := inferInstance
-  obtain ⟨L, hL, hf⟩ := Any_Ge_0AndAll_LeNormSub_MulNormSub.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.All_Eq_Sum_Sum_SMul h₄ h₂
+  obtain ⟨L, hL, hf⟩ := Any_AndLe0_All_Le_Mul_NormSub.Any_AndLe0_All_Le_Mul_NormSub.All_Eq_Sum_SMulMul h₄ h₂
   have hLip : LipschitzWith ⟨L, hL⟩ f := lipschitzWith_iff_norm_sub_le.2 hf
   have hfm : Measurable f := hLip.continuous.measurable
   obtain ⟨C₁, hC₁, hF⟩ := Any_Ge_0AndAll_All_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub h₂
@@ -62,10 +62,10 @@ private lemma main
   have hAd : Adapted ((Filtration.piLE (X := fun _ => S × S)).shift 1) fun n => e₁ (n + 1) := fun n => by
     simp only [e₁, Nat.add_sub_cancel]
     exact (((h₁.comp (((hxm n).mono (Filtration.piLE.mono (Nat.le_succ n)) le_rfl).prodMk (Measurable_Apply_PiLE (n + 1)))).sub (hfm.comp ((hxm n).mono (Filtration.piLE.mono (Nat.le_succ n)) le_rfl))).const_smul (α n))
-  refine AeTendsto.of.LyapunovFunction.Measurable.Measurable.LipschitzWith.Eq.Adapted.Any_Ge_0AndAeAll_LeNormMulMulSquare.All_MEqCondExp_0.Adapted.Any_Ge_0AndAeAll_LeNormMulMul.Iterates hIt hb hAd ?_ ⟨0, le_rfl, ae_of_all _ fun ω n => by simp⟩ (fun n => measurable_const) h₃ hLip h₅ h₆ h₇
+  refine All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.LipschitzWith.Eq.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_MulMul_Square_Add_1.All_EqGet.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_Mul_Add_1.Iterates hIt hb hAd ?_ ⟨0, le_rfl, ae_of_all _ fun ω n => by simp⟩ (fun n => measurable_const) h₃ hLip h₅ h₆ h₇
   intro n
   obtain ⟨xn, hxnm, hxn⟩ := hA.property n
-  obtain ⟨C₃, -, hC₃⟩ := Any_Ge_0AndAll_LeNorm.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.IteratesOfResidual h₀ h₂ n
+  obtain ⟨C₃, -, hC₃⟩ := Any_AndLe0_All_LeNorm.Any_AndLe0_All_Le_Mul_NormSub.IteratesOfResidual h₀ h₂ n
   let H (p : EuclideanVec d × S × S) : EuclideanVec d := α n • (F p.1 p.2 - f p.1)
   have hHm : Measurable H := (h₁.sub (hfm.comp measurable_fst)).const_smul (α n)
   have he : e₁ (n + 1) = iterates_update (Nat.le_succ n) H xn := by

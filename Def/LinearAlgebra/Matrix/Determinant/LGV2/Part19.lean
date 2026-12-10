@@ -88,7 +88,7 @@ variable {V : Type*} [DecidableEq V]
     The key properties are:
     - count_U_eq_count_D: follows from start.2 = 0 = finish.2
     - count_D_le_count_U: follows from y ≥ 0 throughout the path (Dyck condition) -/
-def dyckPathToWord (p : SimpleDigraph.Path dyckDigraph) (hstart : p.start = (0, 0))
+@[expose] def dyckPathToWord (p : SimpleDigraph.Path dyckDigraph) (hstart : p.start = (0, 0))
     (hfinish : p.finish.2 = 0) : DyckWord where
   toList := dyckPathToSteps p
   count_U_eq_count_D := by
@@ -141,11 +141,11 @@ def dyckPathToWord (p : SimpleDigraph.Path dyckDigraph) (hstart : p.start = (0, 
       omega
 
 /-- Helper function to compute the y-coordinate at position i in a DyckWord path -/
-def dyckWordY (w : DyckWord) (i : ℕ) : ℕ :=
+@[expose] def dyckWordY (w : DyckWord) (i : ℕ) : ℕ :=
   (w.toList.take i).count DyckStep.U - (w.toList.take i).count DyckStep.D
 
 /-- Convert a DyckWord to a list of vertices -/
-def dyckWordToVertices (w : DyckWord) : List (ℤ × ℕ) :=
+@[expose] def dyckWordToVertices (w : DyckWord) : List (ℤ × ℕ) :=
   (List.finRange (w.toList.length + 1)).map fun ⟨i, _⟩ => ((i : ℤ), dyckWordY w i)
 
 end LGV

@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.Combinatorics.LinearPartition
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.Combinatorics.LinearPartition
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [LinearPartition.ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/LinearPartition.lean)
 -/
 @[path]
-lemma LinearPartition.ext
+private lemma ext
   [DecidableEq V]
   {G : SimpleGraph V}
   {k : ℕ}
@@ -22,18 +20,14 @@ lemma LinearPartition.ext
 -- proof
   cases P
   cases Q
-  cases h
+  subst h
   rfl
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
 
 /--
 [LinearPartition.existsUniqueBlock](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/LinearPartition.lean)
 -/
 @[path]
-lemma LinearPartition.existsUniqueBlock
+private lemma existsUniqueBlock
   [DecidableEq V]
   {G : SimpleGraph V}
   {k : ℕ}
@@ -44,15 +38,11 @@ lemma LinearPartition.existsUniqueBlock
 -- proof
   P.covers v
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [LinearPartition.consecutive_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/LinearPartition.lean)
 -/
 @[path]
-lemma LinearPartition.consecutive_mem
+private lemma main
   [DecidableEq V]
   {G : SimpleGraph V}
   {k : ℕ}
@@ -65,8 +55,6 @@ lemma LinearPartition.consecutive_mem
 -- proof
   P.consecutive L hL
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

@@ -1,6 +1,6 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Lemma.Random.RealPreimageS.eq.Sum_MulRealPn.of.All_EqWithDensity
-import Lemma.Random.Differentiable.All_LeNormFderivMulAdd_1Mul_C.of.All_LeNorm.StronglyMeasurable.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob
+import Lemma.Random.DifferentiableFun.et.All_LeNorm_MulAdd_MulCgCf.LeCf.All_Le.StronglyMeasurable.All_IntegrableFun_SSupPropertySetRangeMeasure.All_BddAbovePropertySetRangeFun.All_LeIntegral_SSupPropertySetRangeDeriv_Cg.All_Differentiable.All_Measurable
 import Lemma.Real.StronglyMeasurable_Eq12
 import Lemma.Real.Norm_Eq12.le.One
 import Class.Dynamics.MarkovDecisionProcess
@@ -41,7 +41,7 @@ private lemma main
       RealPreimageS.eq.Sum_MulRealPn.of.All_EqWithDensity (M := M) h₀ θ t y
   rw [e]
   exact fun θ => DifferentiableAt.fun_sum fun x _ =>
-    ((Differentiable.All_LeNormFderivMulAdd_1Mul_C.of.All_LeNorm.StronglyMeasurable.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob
+    ((DifferentiableFun.et.All_LeNorm_MulAdd_MulCgCf.LeCf.All_Le.StronglyMeasurable.All_IntegrableFun_SSupPropertySetRangeMeasure.All_BddAbovePropertySetRangeFun.All_LeIntegral_SSupPropertySetRangeDeriv_Cg.All_Differentiable.All_Measurable
       (M := M) hπ h₁ h₂ hBdd hIntg (Real.StronglyMeasurable_Eq12 y) (Norm_Eq12.le.One y) zero_le_one t x).1 θ).const_mul _
 
 

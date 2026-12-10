@@ -1,16 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.ValuationRings.Part4
-open Ideal Submodule
-open IsLocalRing Module
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.ValuationRings.Part4
+open Ideal Submodule IsLocalRing Module
 
 
 /--
 [valuationRing_isLocal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma valuationRing_isLocal
-  {R : Type*}
+private lemma main
   [CommRing R]
   [IsDomain R]
   [ValuationRing R] :
@@ -18,13 +17,12 @@ lemma valuationRing_isLocal
   IsLocalRing R :=
 -- proof
   inferInstance
-section Lemma1619
 
 /--
 [ValuationRing.ideal_le_or_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma ValuationRing.ideal_le_or_le
+private lemma ideal_le_or_le
   [CommRing R]
   [IsDomain R]
   [ValuationRing R]
@@ -33,13 +31,12 @@ lemma ValuationRing.ideal_le_or_le
   𝔞 ≤ 𝔟 ∨ 𝔟 ≤ 𝔞 :=
 -- proof
   (ValuationRing.iff_ideal_total.mp ‹_›).total 𝔞 𝔟
-end Lemma1619
 
 /--
 [ValuationRing.fg_isPrincipal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma ValuationRing.fg_isPrincipal
+private lemma fg_isPrincipal
   [CommRing R]
   [IsDomain R]
   [ValuationRing R]
@@ -50,14 +47,12 @@ lemma ValuationRing.fg_isPrincipal
   I.IsPrincipal :=
 -- proof
   IsBezout.isPrincipal_of_FG I hI
-section Lemma1622
 
 /--
 [valuationRing_iff_of_localRing](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma valuationRing_iff_of_localRing
-  {R : Type*}
+private lemma valuationRing_iff_of_localRing
   [CommRing R]
   [IsDomain R]
   [IsLocalRing R] :
@@ -71,21 +66,19 @@ lemma valuationRing_iff_of_localRing
   ·
     rintro ⟨hNF, _⟩
     exact ⟨inferInstance, hNF⟩
-end Lemma1622
-section LocalRing
 
 /--
 [localRing_iff_unique_maximal_ideal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma localRing_iff_unique_maximal_ideal
-  {R : Type*}
+private lemma localRing_iff_unique_maximal_ideal
   [CommSemiring R] :
 -- imply
   IsLocalRing R ↔ ∃! I : Ideal R, I.IsMaximal := by
 -- proof
   constructor
-  · intro _
+  ·
+    intro _
     exact IsLocalRing.maximal_ideal_unique R
   · exact IsLocalRing.of_unique_max_ideal
 
@@ -93,8 +86,7 @@ lemma localRing_iff_unique_maximal_ideal
 [isLocalRing_iff_nonunits_isIdeal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma isLocalRing_iff_nonunits_isIdeal
-  {R : Type*}
+private lemma isLocalRing_iff_nonunits_isIdeal
   [CommRing R] :
 -- imply
   IsLocalRing R ↔ ∃ I : Ideal R, (I : Set R) = nonunits R := by
@@ -121,32 +113,31 @@ lemma isLocalRing_iff_nonunits_isIdeal
 [regularLocalRing_dim_one_iff_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma regularLocalRing_dim_one_iff_dvr
-  {R : Type*}
+private lemma regularLocalRing_dim_one_iff_dvr
   [CommRing R]
   [IsDomain R] :
 -- imply
   (IsRegularLocalRing R ∧ ringKrullDim R = 1) ↔ IsDiscreteValuationRing R := by
 -- proof
   constructor
-  · rintro ⟨hreg, hdim⟩
+  ·
+    rintro ⟨hreg, hdim⟩
     haveI := hreg.toIsLocalRing
     haveI : IsNoetherianRing R := inferInstance
     rw [← finrank_CotangentSpace_eq_one_iff]
     have hfin := (IsRegularLocalRing.iff_finrank_cotangentSpace R).mp hreg
     exact_mod_cast hfin.trans hdim
-  · intro hdvr
+  ·
+    intro hdvr
     refine ⟨inferInstance, ?_⟩
     exact IsPrincipalIdealRing.ringKrullDim_eq_one R
       (isField_iff_maximalIdeal_eq.not.mpr (IsDiscreteValuationRing.not_a_field R))
-section DVR_Noetherian
 
 /--
 [valuationRing_noetherian_iff_dvr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma valuationRing_noetherian_iff_dvr
-  {R : Type*}
+private lemma valuationRing_noetherian_iff_dvr
   [CommRing R]
   [IsDomain R]
 -- given
@@ -155,24 +146,22 @@ lemma valuationRing_noetherian_iff_dvr
   (ValuationRing R ∧ IsNoetherianRing R) ↔ IsDiscreteValuationRing R := by
 -- proof
   constructor
-  · rintro ⟨hV, hN⟩
+  ·
+    rintro ⟨hV, hN⟩
     haveI := hV
     haveI := hN
-    exact ((IsDiscreteValuationRing.TFAE R hR).out 1 0).mp hV
-  · intro hdvr
+    exact ((IsDiscreteValuationRing.TFAE R hR).out 2 1).mp hV
+  ·
+    intro hdvr
     exact ⟨inferInstance, inferInstance⟩
-end DVR_Noetherian
-section LocalizationAtPrime
 
 /--
 [localizationAtPrime.maximalIdeal_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma localizationAtPrime.maximalIdeal_eq
-  {R : Type*}
+private lemma maximalIdeal_eq
   [CommRing R]
-  {𝔭 : Ideal R}
-  [𝔭.IsPrime] :
+  {𝔭 : Ideal R} [𝔭.IsPrime] :
 -- imply
   IsLocalRing.maximalIdeal (Localization.AtPrime 𝔭) = 𝔭.map (algebraMap R (Localization.AtPrime 𝔭)) :=
 -- proof
@@ -182,7 +171,7 @@ lemma localizationAtPrime.maximalIdeal_eq
 [valuation_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma valuation_mul
+private lemma valuation_mul
   [CommRing R]
   [IsDomain R]
   [ValuationRing R]
@@ -199,7 +188,7 @@ lemma valuation_mul
 [maximalIdealAtPoint_isMaximal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/ValuationRings.lean)
 -/
 @[path]
-lemma maximalIdealAtPoint_isMaximal
+private lemma maximalIdealAtPoint_isMaximal
   [CommRing R]
   [Field k]
   {φ : R →+* k}
@@ -224,3 +213,4 @@ private lemma isValuationSubring_iff_forall_units_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

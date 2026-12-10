@@ -38,7 +38,7 @@ public import Theorem.MvPolynomial.ReynoldsOperator.in.PolynomialInvariantSubalg
 public import Theorem.Int.Level1.ne.Top
 public import Theorem.Complex.IsKFinite0
 public import Theorem.Complex.inner.of.IsUnitary
-public import Theorem.Complex.In_WeightSpace.is.H.eq.SMul
+public import Lemma.Complex.In_WeightSpace.is.H.eq.SMul
 public import Theorem.Int.Zero.in.DominantWeights
 public import Lemma.Finset.Form.Gt_0.of.In_PosRoots
 public import Theorem.Submodule.In_OfUEASubmoduleHcompat.is.In
@@ -51,7 +51,7 @@ public import Theorem.Int.GetLift_ToEndSubMulS.eq.Zero.of.All_EqGetLiftSMul
 public import Theorem.Int.IsDirectSummand
 public import Lemma.Nat.basisHC.eq.SMul
 public import Lemma.Matrix.LinearIndependent.of.LpSingle
-public import Theorem.Complex.Nonempty_Realization
+public import Lemma.Complex.Nonempty_Realization
 public import Theorem.LinearMap.BijectiveNegIntertwiningLinearMap.of.All_Ne_0
 public import Theorem.Set.KtypeBoundedness.eq.BoundedBoth.is.BddAboveKtypeSetAndBddBelowKtypeSet
 public import Lemma.Complex.IsIsomorphicGK.of.IsIsomorphicGK.IsIsomorphicGK

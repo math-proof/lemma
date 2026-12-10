@@ -225,7 +225,7 @@ function pruneOpens(source, fingerprint, baseline) {
 
 // Lean resolves each top-level module prefix from a single search root.
 // Overlay the existing artifacts alongside the two modules rebuilt by the probe.
-function linkProbeArtifacts(build, artifacts, replaced) {
+export function linkProbeArtifacts(build, artifacts, replaced) {
   if (!fs.existsSync(build)) return;
   fs.mkdirSync(artifacts, { recursive: true });
   for (const entry of fs.readdirSync(build, { withFileTypes: true })) {
@@ -234,7 +234,10 @@ function linkProbeArtifacts(build, artifacts, replaced) {
     const descendants = replaced.filter(file => file.startsWith(entry.name + path.sep));
     if (descendants.length) {
       linkProbeArtifacts(input, output, descendants.map(file => file.slice(entry.name.length + 1)));
-    } else if (!replaced.some(file => entry.name === file || entry.name.startsWith(file + "."))) {
+    } else if (entry.isDirectory() ||
+        !replaced.some(file => entry.name === file || entry.name.startsWith(file + "."))) {
+      // A replaced file and a same-named directory of submodules coexist. Only
+      // suppress stale file artifacts; the directory's submodules must stay visible.
       fs.symlinkSync(input, output, entry.isDirectory() ? "dir" : "file");
     }
   }

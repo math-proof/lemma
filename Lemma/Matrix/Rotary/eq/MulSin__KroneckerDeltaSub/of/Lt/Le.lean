@@ -15,7 +15,7 @@ private lemma main
   (hj : (j : ℕ) < d)
   (θ : Fin d → ℝ) :
 -- imply
-  Matrix.rotary θ i j =
+  θ.rotary i j =
     θ.sin ⟨j, hj⟩ *
       (KroneckerDelta (α := Fin d) ⟨(i : ℕ) - d, by omega⟩ ⟨j, hj⟩ : ℝ) := by
 -- proof
@@ -29,3 +29,4 @@ private lemma main
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

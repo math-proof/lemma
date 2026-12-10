@@ -1,5 +1,5 @@
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+import Lemma.Random.SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -64,7 +64,7 @@ private lemma main
             fderiv ℝ (fun θ' => Real.log (M.π θ' y u)) θ) := by
         simp only [smul_smul, mul_comm (M.π θ y u)]
       rw [hswap,
-        EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+        SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
           (M := M) h₁ θ y u]
   simp_rw [hassoc]
 

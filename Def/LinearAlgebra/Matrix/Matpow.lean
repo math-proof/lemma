@@ -21,4 +21,11 @@ noncomputable def Tensor.MatPow [CommRing α] [CharZero α] (X : Tensor α [n, n
   else
     Tensor.matProd (-d).toNat (fun _ => X.inv)
 
+/-- Same integer matrix power as `Tensor.MatPow`, for `NDArray`. -/
+noncomputable def NDArray.MatPow [CommRing α] [CharZero α] (X : NDArray α [n, n]) (d : Int) : NDArray α [n, n] :=
+  if d ≥ 0 then
+    NDArray.matProd d.toNat (fun _ => X)
+  else
+    NDArray.matProd (-d).toNat (fun _ => X.inv)
+
 

@@ -11,7 +11,7 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticStandardBasis
 open Module FiniteDimensional
 

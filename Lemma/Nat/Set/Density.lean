@@ -109,7 +109,7 @@ lemma univ
   by_cases h : atTop (α := β) = ⊥
   · simp [h, HasDensity]
   · simp only [HasDensity, partialDensity, inter_self, univ_inter]
-    let ⟨b, hb⟩ := Set.Iio_eventually_ncard_ne_zero β
+    let ⟨b, hb⟩ := Set.Interval.Finset.Basic (β := β)
     refine tendsto_const_nhds.congr' ?_
     exact (eventually_ge_atTop b).mono fun n hn ↦ (div_self <| mod_cast hb n hn).symm
 

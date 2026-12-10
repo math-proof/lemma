@@ -3,7 +3,7 @@ module
 
 public import Mathlib.Tactic.FinCases
 public import Structure.Combinatorics.SimpleGraph.Deza
-public import Theorem.SimpleGraph.Deza
+public import Lemma.SimpleGraph.Deza
 open SimpleGraph
 
 public section

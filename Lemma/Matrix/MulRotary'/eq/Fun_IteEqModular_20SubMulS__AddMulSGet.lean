@@ -2,14 +2,16 @@ import Lemma.Fin.Sum.eq.AddSumS
 import Lemma.Matrix.Rotary.eq.VstackHstackSSMulS_1
 import Lemma.Matrix.Rotary'.eq.Rotary
 import Mathlib
+import Def.FunctionFin_Real.Matrix_Fin_Real
+import Def.Fin.FinAdd
 open Fin Matrix
 open scoped Matrix
 set_option maxHeartbeats 500000
 
 
 private lemma div_two_lt
--- given
   {d : ℕ}
+-- given
   (j : Fin (d + d)) :
 -- imply
   (j : ℕ) / 2 < d := by
@@ -18,8 +20,8 @@ private lemma div_two_lt
   omega
 
 private lemma toSplit_stepEven
--- given
   {d : ℕ}
+-- given
   (a : Fin d) :
 -- imply
   (a.stepEven).toSplit = a.castAdd d := by
@@ -28,8 +30,8 @@ private lemma toSplit_stepEven
   simp [Fin.toSplit, Fin.stepEven, Fin.castAdd]
 
 private lemma toSplit_stepOdd
--- given
   {d : ℕ}
+-- given
   (a : Fin d) :
 -- imply
   (a.stepOdd).toSplit = a.natAdd d := by
@@ -39,24 +41,24 @@ private lemma toSplit_stepOdd
   omega
 
 private lemma block_ee
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  rotary' θ a.stepEven b.stepEven = if a = b then θ.cos a else 0 := by
+  θ.rotary' a.stepEven b.stepEven = if a = b then θ.cos a else 0 := by
 -- proof
   rw [Rotary'.eq.Rotary, toSplit_stepEven, toSplit_stepEven, Rotary.eq.VstackHstackSSMulS_1]
   simp only [vstack, hstack, of_apply, vec_smul_apply, one_apply]
   by_cases h : a = b <;> simp [h]
 
 private lemma block_eo
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  rotary' θ a.stepEven b.stepOdd = if a = b then -θ.sin a else 0 := by
+  θ.rotary' a.stepEven b.stepOdd = if a = b then -θ.sin a else 0 := by
 -- proof
   have hb : ¬ ((b.natAdd d : Fin (d + d)) : ℕ) < d := by
     simp only [Fin.val_natAdd]
@@ -66,12 +68,12 @@ private lemma block_eo
   by_cases h : a = b <;> simp [h]
 
 private lemma block_oe
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  rotary' θ a.stepOdd b.stepEven = if a = b then θ.sin a else 0 := by
+  θ.rotary' a.stepOdd b.stepEven = if a = b then θ.sin a else 0 := by
 -- proof
   have ha : ¬ ((a.natAdd d : Fin (d + d)) : ℕ) < d := by
     simp only [Fin.val_natAdd]
@@ -81,12 +83,12 @@ private lemma block_oe
   by_cases h : a = b <;> simp [h]
 
 private lemma block_oo
--- given
   {d : ℕ}
+-- given
   (θ : Fin d → ℝ)
   (a b : Fin d) :
 -- imply
-  rotary' θ a.stepOdd b.stepOdd = if a = b then θ.cos a else 0 := by
+  θ.rotary' a.stepOdd b.stepOdd = if a = b then θ.cos a else 0 := by
 -- proof
   have ha : ¬ ((a.natAdd d : Fin (d + d)) : ℕ) < d := by
     simp only [Fin.val_natAdd]
@@ -111,7 +113,7 @@ private lemma main
   (θ : Fin d → ℝ)
   (x : Fin (d + d) → ℝ) :
 -- imply
-  rotary' θ *ᵥ x =
+  θ.rotary' *ᵥ x =
     fun j : Fin (d + d) =>
       if (j : ℕ) % 2 = 0 then
         x[j] * θ.cos ⟨(j : ℕ) / 2, div_two_lt j⟩ -
@@ -130,11 +132,11 @@ private lemma main
       simp [Fin.stepEven, t0]
       omega
     rw [Sum.eq.AddSumS]
-    have h1 : ∀ t : Fin d, rotary' θ j t.stepEven = if t0 = t then θ.cos t0 else 0 := by
+    have h1 : ∀ t : Fin d, θ.rotary' j t.stepEven = if t0 = t then θ.cos t0 else 0 := by
       intro t
       rw [hj_eq]
       exact block_ee θ t0 t
-    have h2 : ∀ t : Fin d, rotary' θ j t.stepOdd = if t0 = t then -θ.sin t0 else 0 := by
+    have h2 : ∀ t : Fin d, θ.rotary' j t.stepOdd = if t0 = t then -θ.sin t0 else 0 := by
       intro t
       rw [hj_eq]
       exact block_eo θ t0 t
@@ -155,11 +157,11 @@ private lemma main
       simp [Fin.stepOdd, t0]
       omega
     rw [Sum.eq.AddSumS]
-    have h1 : ∀ t : Fin d, rotary' θ j t.stepEven = if t0 = t then θ.sin t0 else 0 := by
+    have h1 : ∀ t : Fin d, θ.rotary' j t.stepEven = if t0 = t then θ.sin t0 else 0 := by
       intro t
       rw [hj_eq]
       exact block_oe θ t0 t
-    have h2 : ∀ t : Fin d, rotary' θ j t.stepOdd = if t0 = t then θ.cos t0 else 0 := by
+    have h2 : ∀ t : Fin d, θ.rotary' j t.stepOdd = if t0 = t then θ.cos t0 else 0 := by
       intro t
       rw [hj_eq]
       exact block_oo θ t0 t
@@ -171,3 +173,4 @@ private lemma main
 
 
 -- created on 2023-05-22
+-- updated on 2026-12-10

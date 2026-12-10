@@ -2,8 +2,8 @@ import Lemma.Random.Prob_GetSlice.ae.Prob.of.All_SinglePSpace_GetSlice.All_Measu
 import Lemma.Random.Prob_GetSlice.ae.MulProbS.of.All_SinglePSpace.All_Measurable
 import Lemma.Random.Prob_CondGet__GetSlice.ae.Prob_CondGet__Get.of.All_Cond_Get.All_SinglePSpace_GetSlice.All_MeasurableGet
 import Lemma.Random.Prob_GetSlice.ae.Prod_Prob_Cond.of.All_SinglePSpace.All_Measurable
-import Lemma.Random.All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice
-import Lemma.Random.All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice
+import Lemma.Random.All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice
+import Lemma.Random.All_SinglePSpacePiGet_Add_1Get.All_SinglePSpacePiGet_Slice
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
 import Notation.Probability.JointRv
 import Notation.Fun
@@ -47,8 +47,8 @@ private lemma main
     All_MeasurableGetSlice.of.All_MeasurableGet hs
   have : SinglePSpace π s[:n + 1] := hP (n + 1)
   have : SinglePSpace π s[0] :=
-    SinglePSpace.of.SinglePSpace.fst (All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice hP 0)
-  have : ∀ k, SinglePSpace π (s[k + 1], s[k]) := All_SinglePSpace_JointGet_Add_1_Get.of.All_SinglePSpace_GetSlice hP
+    SinglePSpace.of.SinglePSpace.fst (All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice hP 0)
+  have : ∀ k, SinglePSpace π (s[k + 1], s[k]) := All_SinglePSpacePiGet_Add_1Get.All_SinglePSpacePiGet_Slice hP
   ℙ[π](s[:n + 1]) =ᵐ[π]
     ℙ[π](s[0]) * ∏ k ∈ Finset.range n, ℙ[π](s[k + 1] | s[k]) := by
 -- proof

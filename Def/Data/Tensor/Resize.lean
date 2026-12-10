@@ -24,6 +24,8 @@ def Tensor.resize [Zero α] (X : Tensor α s) (dim : Fin s.length) (n : ℕ) : T
 
 /-- Same axis resize as `Tensor.resize`, indexed by `Fin`. -/
 def NDArray.resize [Zero α] (X : NDArray α s) (dim : Fin s.length) (n : ℕ) : NDArray α (s.set dim n) :=
-  let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
-  ⟨fun i => (Xt.resize dim n).data.get i⟩
+  let r := n * (s.drop dim.succ).prod
+  have h_prod := MulProd_Mul_Prod.eq.ProdSet.of.GtLength dim.isLt n
+  ⟨cast (congrArg (fun k => Fin k → α) h_prod)
+    (Function.flatten fun i => Function.resize (Function.splitAt X.data dim i) r)⟩
 

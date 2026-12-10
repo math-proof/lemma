@@ -10,9 +10,10 @@ private lemma main
 -- imply
   a + c - (b + c) = a - b := by
 -- proof
-  rw [Add.comm (a := b)]
+  rw [add_comm (a := b)]
   rw [Sub_Add.eq.SubSub]
   rw [EqSubAdd]
 
 
 -- created on 2025-11-15
+-- updated on 2026-12-10

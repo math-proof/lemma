@@ -82,7 +82,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Convert a vertex list to a step list (partial inverse of toVertices) -/
-def verticesToSteps' : (vs : List (ℤ × ℤ)) → 
+@[expose] def verticesToSteps' : (vs : List (ℤ × ℤ)) → 
     (harcs : ∀ i : ℕ, ∀ hi : i + 1 < vs.length, 
       integerLattice.arc (vs.get ⟨i, Nat.lt_of_succ_lt hi⟩) (vs.get ⟨i + 1, hi⟩)) → 
     LatticePath'
@@ -93,7 +93,7 @@ def verticesToSteps' : (vs : List (ℤ × ℤ)) →
     arcToStep' u v h :: verticesToSteps' (v :: rest) (fun i hi => harcs (i + 1) (by simp at hi ⊢; omega))
 
 /-- Convert a SimpleDigraph.Path to a LatticePath' -/
-def pathToLatticePath' (p : SimpleDigraph.Path integerLattice) : LatticePath' :=
+@[expose] def pathToLatticePath' (p : SimpleDigraph.Path integerLattice) : LatticePath' :=
   verticesToSteps' p.vertices p.arcs_valid
 
 end LGV

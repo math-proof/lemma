@@ -86,12 +86,12 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Compute the endpoint of a lattice path starting from a given point -/
-def LatticePath'.endpoint (path : LatticePath') (start : ℤ × ℤ) : ℤ × ℤ :=
+@[expose] def LatticePath'.endpoint (path : LatticePath') (start : ℤ × ℤ) : ℤ × ℤ :=
   path.foldl (fun p s => s.apply p) start
 
 /-- Compute all vertices visited by a lattice path, including start.
     For path = [s₁, s₂, ..., sₙ], this returns [start, s₁(start), s₂(s₁(start)), ...] -/
-def LatticePath'.toVertices (path : LatticePath') (start : ℤ × ℤ) : List (ℤ × ℤ) :=
+@[expose] def LatticePath'.toVertices (path : LatticePath') (start : ℤ × ℤ) : List (ℤ × ℤ) :=
   match path with
   | [] => [start]
   | s :: rest => start :: LatticePath'.toVertices rest (s.apply start)

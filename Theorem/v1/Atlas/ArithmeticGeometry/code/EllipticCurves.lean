@@ -24,7 +24,7 @@ public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 public import Mathlib.LinearAlgebra.Lagrange
 public import Instance.v1.Atlas.ArithmeticGeometry.code.CompleteVarieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CompleteVarieties
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveComplete
 public import Def.v1.Atlas.ArithmeticGeometry.code.RationalLineCriterion
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveComplete

@@ -29,6 +29,8 @@ public import Theorem.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties
 
 open MvPolynomial Finsupp
 
+attribute [local instance] MvPolynomial.gradedAlgebra
+
 namespace HomogeneousPolynomial
 
 variable {σ : Type*} {R : Type*} [CommSemiring R]

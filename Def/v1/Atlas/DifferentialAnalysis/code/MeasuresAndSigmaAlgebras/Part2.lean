@@ -11,6 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Mathlib.MeasureTheory.OuterMeasure.Caratheodory
+public import Mathlib.MeasureTheory.Measure.OuterMeasure
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.MeasureTheory.Measure.Regular
 public import Mathlib.MeasureTheory.Measure.Content
@@ -35,8 +36,9 @@ def IsOuterMeasureMeasurable {X : Type*} (μstar : Set X → ENNReal) (E : Set X
 
 /-- The measure on the Carathéodory σ-algebra induced by an outer measure `μ` by
 restriction. -/
-noncomputable def caratheodoryMeasure : @Measure X μ.caratheodory :=
+noncomputable def caratheodoryMeasure {X : Type*} (μ : OuterMeasure X) :
+    @Measure X μ.caratheodory :=
   letI : MeasurableSpace X := μ.caratheodory
-  μ.toMeasure le_rfl
+  μ.toMeasure (le_refl μ.caratheodory)
 
 end MeasuresAndSigmaAlgebras

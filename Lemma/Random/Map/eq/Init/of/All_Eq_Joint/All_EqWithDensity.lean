@@ -1,5 +1,5 @@
 import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
-import Lemma.Random.EqMapStageK_12.of.All_EqWithDensity
+import Lemma.Random.EqMapStageK_Circ.Measure
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -29,7 +29,7 @@ private lemma main
   have : (M θ).map (s 0) = ((M θ).map (fun ω ↦ ω 0)).map (fun z ↦ z.2.1) := by
     rw [Measure.map_map measurable_snd.fst (measurable_pi_apply 0)]; rfl
   rw [this, Map.eq.BindStageK.of.All_EqWithDensity,
-    EqMapStageK_12.of.All_EqWithDensity]
+    EqMapStageK_Circ.Measure]
 
 
 -- created on 2026-10-20

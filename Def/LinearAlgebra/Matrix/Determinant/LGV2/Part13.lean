@@ -81,7 +81,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 variable {V : Type*} [DecidableEq V]
 
-noncomputable def getCanonicalIntersectionData {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def getCanonicalIntersectionData {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) :
     { data : (i : Fin k) × (j : Fin k) × { v : V // v ∈ (pt.paths i).vertices ∧ v ∈ (pt.paths j).vertices } // 
       data.1 ≠ data.2.1 } :=
@@ -120,7 +120,7 @@ noncomputable def getCanonicalIntersectionData {D : SimpleDigraph V} {k : ℕ}
     **Implementation note:** The permutation component is `sp.1 * Equiv.swap i j` where
     i and j are the intersection indices. The path tuple component uses `exchangeTails`
     to swap the tails of paths i and j at the crowded vertex v. -/
-noncomputable def signReversing {D : SimpleDigraph V} (_hac : D.IsAcyclic) {k : ℕ}
+@[expose] noncomputable def signReversing {D : SimpleDigraph V} (_hac : D.IsAcyclic) {k : ℕ}
     {A B : kVertex V k}
     (sp : pathTupleWithPerm (D := D) A B)
     (hip : sp.2.isIntersecting) : pathTupleWithPerm (D := D) A B :=
@@ -165,12 +165,12 @@ the LGV theorem proof. The key steps are:
 
 
 /-- The set of all path tuples from A to B -/
-def allPathTupleSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def allPathTupleSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (PathTuple D k A B) :=
   Set.univ
 
 /-- The set of all path tuples is finite (follows from path-finiteness) -/
-noncomputable def allPathTupleSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def allPathTupleSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : 
     Set.Finite (allPathTupleSet (D := D) A B) := by
   -- The proof is essentially the same as nipatSetFinite
@@ -192,28 +192,28 @@ noncomputable def allPathTupleSetFinite {V : Type*} [DecidableEq V] {D : SimpleD
   exact Set.finite_coe_iff.mp h_finite
 
 /-- Convert allPathTupleSet to Finset -/
-noncomputable def allPathTupleFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def allPathTupleFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : Finset (PathTuple D k A B) :=
   (allPathTupleSetFinite hpf A B).toFinset
 
 /-- The set of intersecting path tuples (ipats) -/
-def ipatSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def ipatSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (PathTuple D k A B) :=
   {pt | pt.isIntersecting}
 
 /-- The set of ipats is finite -/
-noncomputable def ipatSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def ipatSetFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : Set.Finite (ipatSet (D := D) A B) :=
   (allPathTupleSetFinite hpf A B).subset (fun _ _ => trivial)
 
 /-- Convert ipatSet to Finset -/
-noncomputable def ipatFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
+@[expose] noncomputable def ipatFinset {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
     (hpf : D.IsPathFinite) {k : ℕ} (A B : kVertex V k) : Finset (PathTuple D k A B) :=
   (ipatSetFinite hpf A B).toFinset
 
 /-- The set of all intersecting path tuples with permutation.
     This is the domain of the sign-reversing involution. -/
-def ipatWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
+@[expose] def ipatWithPermSet {V : Type*} [DecidableEq V] {D : SimpleDigraph V} {k : ℕ}
     (A B : kVertex V k) : Set (pathTupleWithPerm (D := D) A B) :=
   {sp | sp.2.isIntersecting}
 

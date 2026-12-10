@@ -27,7 +27,6 @@ private lemma main
 -- proof
   apply BFnIteS.eq.IteAnd Add.add
 
-
 @[path]
 private lemma swap
   [Decidable p]
@@ -50,8 +49,8 @@ private lemma swap
   else
     a' + b' :=
 -- proof
-  BFnIteS.eq.IteAnd.of.All_Eq fun a b => Add.comm (a := a) (b := b)
+  BFnIteS.eq.IteAnd.of.All_Eq fun a b => add_comm (a := a) (b := b)
 
 
 -- created on 2018-02-23
--- updated on 2025-04-28
+-- updated on 2026-12-10

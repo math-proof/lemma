@@ -63,7 +63,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2Instance
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctorProjective
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ReductiveGroup
-public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularElement
+public import Lemma.Category.Atlas.v1.TensorCategories.code.RegularElement
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularObject
 public import Theorem.Category.Atlas.v1.TensorCategories.code.RigidMonoidalDuality
 public import Theorem.Category.Atlas.v1.TensorCategories.code.SemisimpleMultitensor

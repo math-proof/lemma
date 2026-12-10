@@ -1,4 +1,4 @@
-import Lemma.Random.All_Eq_MulProbCond.of.PSpace_Joint
+import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Random
 
@@ -23,7 +23,7 @@ private lemma main
     ℙ[π](x = «\sf{x}» ∧ y = «\sf{y}») ≠ 0 ↔
       ℙ[π](x = «\sf{x}» | y = «\sf{y}») ≠ 0 := by
 -- proof
-  have hmul := All_Eq_MulProbCond.of.PSpace_Joint hP
+  have hmul := All_EqProb_Joint.SinglePSpacePi hP
   have := SinglePSpace.of.SinglePSpace.snd hP
   have hzero : ∀ (a : α) (b : β),
       π.prob (x, y) (a, b) = 0 → π.condProb (x, y) (a, b) = 0 :=

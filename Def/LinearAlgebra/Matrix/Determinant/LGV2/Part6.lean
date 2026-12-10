@@ -88,7 +88,7 @@ variable {V : Type*} [DecidableEq V]
 /-- Concatenate two paths where the first path ends at v and the second starts at v.
     The resulting path goes from the start of the first to the end of the second.
     The vertex v appears once in the result (not duplicated). -/
-noncomputable def SimpleDigraph.Path.concat {D : SimpleDigraph V} (p q : SimpleDigraph.Path D) 
+@[expose] noncomputable def SimpleDigraph.Path.concat {D : SimpleDigraph V} (p q : SimpleDigraph.Path D) 
     (hpq : p.finish = q.start) : SimpleDigraph.Path D :=
   let vertices := p.vertices ++ q.vertices.tail
   have h_ne : vertices ≠ [] := by

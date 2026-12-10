@@ -26,6 +26,17 @@ def Tensor.permuteHead (X : Tensor α s) (size : ℕ) : Tensor α ((s.take size)
   let X := X.rotate 1
   ⟨cast (by simp_all) X.data.flatten⟩
 
+/-- The `NDArray` counterpart of `Tensor.permuteHead`, acting directly on flat function data. -/
+def NDArray.permuteHead (X : NDArray α s) (size : ℕ) :
+    NDArray α ((s.take size).rotate 1 ++ s.drop size) :=
+  let rows : NDArray (Fin (s.drop size).prod → α) (s.take size) :=
+    ⟨Function.splitAt X.data size⟩
+  have hprod : ((s.take size).rotate 1 ++ s.drop size).prod =
+      ((s.take size).rotate 1).prod * (s.drop size).prod := by
+    simp [List.prod_append]
+  ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
+    (Function.flatten (NDArray.rotate rows 1).data)⟩
+
 def Tensor.permuteTail (X : Tensor α s) (size : ℕ) : Tensor α (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)) :=
   let data : List.Vector (List.Vector α ((s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).prod) (s.take (s.length - size)).prod := (X.data.splitAt (s.length - size)).map fun data =>
     let X : Tensor _ (s.drop (s.length - size)) := ⟨data⟩
@@ -69,6 +80,34 @@ def Tensor.permute (X : Tensor α s) (i : Fin s.length) (d : ℤ) : Tensor α (s
       have h1 := ProdPermute__Neg.eq.MulProd_ProdDrop i d.succ
       have h2 : (d + 2) ⊓ (↑i + 1) - 1 = (d + 1) ⊓ ↑i := by omega
       ⟨cast (by simp_all [NegSucc.eq.NegCoeAdd_1]) ((⟨X.data.splitAt (i + 1)⟩ : Tensor (List.Vector α (s.drop (i + 1)).prod) (s.take (i + 1))).permuteTail (d + 2)).data.flatten⟩
+
+/-- The `NDArray` counterpart of `Tensor.permute`, acting directly on flat function data. -/
+def NDArray.permute (X : NDArray α s) (i : Fin s.length) (d : ℤ) : NDArray α (s.permute i d) :=
+  match d with
+  | .ofNat d =>
+    match d with
+    | 0 =>
+      cast (by simp [EqPermute]) X
+    | d + 1 =>
+      if h : i.val = 0 then
+        have := Permute.eq.AppendRotateTake___Drop.of.EqVal_0 h d.succ
+        cast (by simp_all) (X.permuteHead (d + 2))
+      else
+        have := ProdPermute.eq.MulProd_ProdAppend i d.succ
+        ⟨cast (by simp_all) (Function.flatten fun j =>
+          (NDArray.permuteHead (s := s.drop i)
+            (X := ⟨Function.splitAt X.data i j⟩) (d + 2)).data)⟩
+  | .negSucc d =>
+    if h : i.val = s.length - 1 then
+      have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 h d.succ
+      cast (by simp_all [NegSucc.eq.NegAdd_1]) (X.permuteTail (d + 2))
+    else
+      have h1 := ProdPermute__Neg.eq.MulProd_ProdDrop i d.succ
+      have h2 : (d + 2) ⊓ (↑i + 1) - 1 = (d + 1) ⊓ ↑i := by omega
+      let rows : NDArray (Fin (s.drop (i + 1)).prod → α) (s.take (i + 1)) :=
+        ⟨Function.splitAt X.data (i + 1)⟩
+      ⟨cast (by simp_all [NegSucc.eq.NegCoeAdd_1])
+        (Function.flatten (NDArray.permuteTail rows (d + 2)).data)⟩
 
 /--
 [torch.transpose](https://docs.pytorch.org/docs/stable/generated/torch.transpose.html)

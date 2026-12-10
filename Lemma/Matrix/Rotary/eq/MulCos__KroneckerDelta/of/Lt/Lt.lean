@@ -15,7 +15,7 @@ private lemma main
   (hj : (j : ℕ) < d)
   (θ : Fin d → ℝ) :
 -- imply
-  Matrix.rotary θ i j =
+  θ.rotary i j =
     θ.cos ⟨j, hj⟩ * (KroneckerDelta (α := Fin d) ⟨i, hi⟩ ⟨j, hj⟩ : ℝ) := by
 -- proof
   rw [Rotary.eq.VstackHstackSSMulS_1]
@@ -27,3 +27,4 @@ private lemma main
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

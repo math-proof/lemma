@@ -1,14 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Mathlib
+open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [IsHamiltonian.of_cyclic_list](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/HamiltonianCycle.lean)
 -/
 @[path]
-lemma IsHamiltonian.of_cyclic_list
+private lemma main
   [Fintype V] [DecidableEq V]
   {G : SimpleGraph V}
   {l : List V}
@@ -18,7 +18,7 @@ lemma IsHamiltonian.of_cyclic_list
   (hchain : l.IsChain G.Adj)
   (hnodup : l.tail.Nodup)
   (hmem : ∀ v, v ∈ l.tail)
-  (hthree : 3 ≤ l.length - 1) :
+  (hthree : l.length - 1 ≥ 3) :
 -- imply
   G.IsHamiltonian := by
 -- proof
@@ -34,9 +34,9 @@ lemma IsHamiltonian.of_cyclic_list
   have hp_cycle : p.IsCycle := by
     rw [Walk.isCycle_iff_isPath_tail_and_le_length]
     constructor
-    · rw [Walk.isPath_def, p.support_tail_of_not_nil hp_not_nil, hp_support]
-      exact hnodup
-    · omega
+    ·
+      simpa only [Walk.isPath_def, p.support_tail_of_not_nil hp_not_nil, hp_support] using hnodup
+    · simpa only [hp_length] using hthree
   intro _
   refine ⟨l.head hne, p, Walk.IsHamiltonianCycle.mk hp_cycle ?_⟩
   apply hp_cycle.isPath_tail.isHamiltonian_of_mem
@@ -44,8 +44,6 @@ lemma IsHamiltonian.of_cyclic_list
   rw [p.support_tail_of_not_nil hp_not_nil, hp_support]
   exact hmem v
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

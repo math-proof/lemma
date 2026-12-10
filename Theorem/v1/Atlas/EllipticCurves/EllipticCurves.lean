@@ -10,7 +10,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexAnalysis
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexMultiplication
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ComplexTorus
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.CurveMorphism
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CyclicSublattices
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.CyclicSublattices
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DiscreteValuation
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.DivisionPolynomials
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Divisors
@@ -35,8 +35,8 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IntegerFactorization
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyVolcano
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.JInvariant
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.JInvariantDef
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.JInvariant
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.JInvariantDef
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Lattice
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.LocalRingAtPoint
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.ModularCurves

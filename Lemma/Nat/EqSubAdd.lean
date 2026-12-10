@@ -1,5 +1,5 @@
 module
-public import Class.Data.Int.Integers
+public import Instance.Data.Int.Integers
 public import Lemma.Nat.Add
 open Nat
 

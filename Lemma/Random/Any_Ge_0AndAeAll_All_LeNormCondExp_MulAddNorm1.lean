@@ -17,7 +17,7 @@ private lemma main
   refine ⟨C, hC, ae_all_iff.2 fun k => ae_all_iff.2 fun j => ?_⟩
   have hm : Measurable[Filtration.piLE k] (fun ω => C * (‖sk.x k ω‖ + 1)) :=
     ((measurable_norm.comp (Measurable.of.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx) k)).add_const 1).const_mul C
-  obtain ⟨C', -, hC'⟩ := Any_Ge_0AndAll_LeNorm.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.IteratesOfResidual sk.hx sk.hFlip k
+  obtain ⟨C', -, hC'⟩ := Any_AndLe0_All_LeNorm.Any_AndLe0_All_Le_Mul_NormSub.IteratesOfResidual sk.hx sk.hFlip k
   have hi : Integrable (fun ω => C * (‖sk.x k ω‖ + 1)) μ :=
     Integrable.of_bound (hm.mono (Filtration.piLE.le k) le_rfl).aestronglyMeasurable (C * (C' + 1)) (ae_of_all _ fun ω => by
       rw [Real.norm_eq_abs, abs_of_nonneg (by positivity)]

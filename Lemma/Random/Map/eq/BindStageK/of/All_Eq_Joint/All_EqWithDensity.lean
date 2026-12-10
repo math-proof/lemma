@@ -1,4 +1,4 @@
-import Lemma.Random.EqMapStageK_12.of.All_EqWithDensity
+import Lemma.Random.EqMapStageK_Circ.Measure
 import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
 import Lemma.Random.Map.eq.BindK.of.All_EqWithDensity
 import Class.Dynamics.MarkovDecisionProcess
@@ -31,10 +31,10 @@ private lemma main
   rw [h]
   cases t with
   | zero =>
-    rw [Map.eq.BindStageK.of.All_EqWithDensity, EqMapStageK_12.of.All_EqWithDensity]
+    rw [Map.eq.BindStageK.of.All_EqWithDensity, EqMapStageK_Circ.Measure]
   | succ t =>
     rw [Map.eq.BindK.of.All_EqWithDensity, Model.K, ← Measure.comp_assoc,
-      EqMapStageK_12.of.All_EqWithDensity]
+      EqMapStageK_Circ.Measure]
 
 
 -- created on 2026-10-20

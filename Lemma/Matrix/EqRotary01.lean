@@ -11,11 +11,12 @@ open Fin Matrix
 private lemma main
   {d : ℕ} :
 -- imply
-  Matrix.rotary (0 : Fin d → ℝ) = 1 := by
+  Function.rotary (0 : Fin d → ℝ) = 1 := by
 -- proof
-  simpa [Matrix.rotary] using
+  simpa [Function.rotary] using
     EqRotaryOn__01.of.All_Any_In_Brace.All_Ne.Injective.Injective (castAdd_injective d d) (InjectiveNatAdd d)
       CastAdd.ne.NatAdd Any_In_BraceCastAdd__NatAdd
 
 
 -- created on 2026-11-25
+-- updated on 2026-12-10

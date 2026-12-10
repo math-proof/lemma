@@ -1,6 +1,6 @@
 import Lemma.Random.Prob_GetSlice.ae.Prod_Prob_Cond.of.All_SinglePSpace.All_Measurable
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
-import Lemma.Random.All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice
+import Lemma.Random.All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice
 import Notation.Probability.JointRv
 import Notation.Fun
 import Syntax.Probability.Probability
@@ -32,7 +32,7 @@ private lemma main
     All_MeasurableGetSlice.of.All_MeasurableGet hs
   have : SinglePSpace π (s[:n.succ] : Ω → Fin n.succ → 𝒮) := hP n.succ
   have : SinglePSpace π (s[:n] : Ω → Fin n → 𝒮) := hP n
-  have : SinglePSpace π (s[n], fun ω => s[:n] ω) := All_SinglePSpace_Joint.of.All_SinglePSpace_GetSlice hP n
+  have : SinglePSpace π (s[n], fun ω => s[:n] ω) := All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice hP n
   ℙ[π](s[:n.succ]) =ᵐ[π] ℙ[π](s[n] | s[:n]) * ℙ[π](s[:n]) := by
 -- proof
   intro _ _ _ _

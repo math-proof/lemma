@@ -82,7 +82,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Create translated path by shifting x-coordinates -/
-def translatePath (d : ℤ) (p : SimpleDigraph.Path dyckDigraph) :
+@[expose] def translatePath (d : ℤ) (p : SimpleDigraph.Path dyckDigraph) :
     SimpleDigraph.Path dyckDigraph where
   vertices := p.vertices.map (translateVertex d)
   nonempty := by simp [p.nonempty]
@@ -114,7 +114,7 @@ At step i (0 ≤ i ≤ 4n), the vertex is (i - 2n, min(i, 4n - i)).
 
 
 /-- The vertices of the nested Dyck path from (-2n, 0) to (2n, 0) -/
-def nestedDyckVertices (n : ℕ) : List (ℤ × ℕ) :=
+@[expose] def nestedDyckVertices (n : ℕ) : List (ℤ × ℕ) :=
   (List.finRange (4 * n + 1)).map fun ⟨i, _⟩ =>
     ((i : ℤ) - 2 * n, min i (4 * n - i))
 

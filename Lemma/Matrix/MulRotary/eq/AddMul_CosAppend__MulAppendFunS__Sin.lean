@@ -15,7 +15,7 @@ private lemma main
   (θ : Fin d → ℝ)
   (x : Fin (d + d) → ℝ) :
 -- imply
-  Matrix.rotary θ *ᵥ x =
+  θ.rotary *ᵥ x =
     x * (Fin.append θ θ).cos +
       Fin.append (fun a : Fin d => -x[a.natAdd d]) (fun a : Fin d => x[a.castAdd d]) *
         (Fin.append θ θ).sin := by
@@ -32,3 +32,4 @@ private lemma main
 
 
 -- created on 2023-06-06
+-- updated on 2026-12-10

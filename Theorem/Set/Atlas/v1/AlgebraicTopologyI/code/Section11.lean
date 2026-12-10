@@ -13,7 +13,6 @@ open Function
 /--
 [isCover_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
-@[path]
 lemma isCover_iff
   [TopologicalSpace X]
   {𝒜 : Set (Set X)} :
@@ -28,7 +27,6 @@ namespace MayerVietoris
 /--
 [exact_sequence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
-@[path]
 lemma exact_sequence
   [TopologicalSpace X]
   [AddCommGroup Aprev]
@@ -78,7 +76,6 @@ end MayerVietoris
 /--
 [exact_at_prod](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
-@[path]
 private lemma exact_at_prod_eq
   [TopologicalSpace X]
   [AddCommGroup A]
@@ -115,7 +112,6 @@ private lemma exact_at_prod_eq
 /--
 [exact_at_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
-@[path]
 private lemma exact_at_A_eq
   [TopologicalSpace X]
   [AddCommGroup A]
@@ -142,7 +138,6 @@ private lemma exact_at_A_eq
 /--
 [exact_at_C'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicTopologyI/code/Section11.lean)
 -/
-@[path]
 private lemma exact_at_C'_eq
   [TopologicalSpace X]
   [AddCommGroup A]
@@ -168,4 +163,4 @@ private lemma exact_at_C'_eq
 
 
 -- created on 2026-10-23
-end
+end AlgebraicTopologyI

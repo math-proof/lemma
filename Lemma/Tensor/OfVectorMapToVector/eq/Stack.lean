@@ -1,4 +1,3 @@
-import Instance.Data.Tensor.Tensor
 import Syntax.Data.Tensor.Stack
 import Lemma.Vector.EqGetRange
 import Lemma.Vector.GetMap.eq.UFnGet
@@ -7,8 +6,8 @@ open Vector
 
 @[path]
 private lemma main
+  {g : List ℕ → List ℕ}
 -- given
-  (g : List ℕ → List ℕ)
   (f : Tensor α s → Tensor α (g s))
   (X : Tensor α (n :: s)) :
 -- imply
@@ -25,6 +24,17 @@ private lemma main
   simp [GetElem.getElem]
   rfl
 
+@[path]
+private lemma ndarray
+  {g : List ℕ → List ℕ}
+-- given
+  (f : NDArray α s → NDArray α (g s))
+  (X : NDArray α (n :: s)) :
+-- imply
+  NDArray.OfVector (fun i : Fin n => f X[i]) = [i : n] f X[i] := by
+-- proof
+  rfl
+
 
 -- created on 2025-07-13
--- updated on 2026-11-20
+-- updated on 2026-12-11

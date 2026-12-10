@@ -1,6 +1,7 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.HellySelection
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.HellySelection
 open Filter Set Function
 open scoped Topology
 
@@ -9,13 +10,13 @@ open scoped Topology
 [IsDistributionFunction.nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HellySelection.lean)
 -/
 @[path]
-lemma IsDistributionFunction.nonneg
+private lemma main
   {F : ℝ → ℝ}
   {x : ℝ}
 -- given
   (hF : IsDistributionFunction F) :
 -- imply
-  0 ≤ F x :=
+  F x ≥ 0 :=
 -- proof
   le_of_tendsto hF.tendsto_atBot (eventually_atBot.mpr ⟨x, fun _ hy => hF.mono hy⟩)
 
@@ -23,7 +24,7 @@ lemma IsDistributionFunction.nonneg
 [IsDistributionFunction.le_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HellySelection.lean)
 -/
 @[path]
-lemma IsDistributionFunction.le_one
+private lemma le_one
   {F : ℝ → ℝ}
   {x : ℝ}
 -- given
@@ -37,7 +38,7 @@ lemma IsDistributionFunction.le_one
 [IsDistributionFunction.mem_Icc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HellySelection.lean)
 -/
 @[path]
-lemma IsDistributionFunction.mem_Icc
+private lemma mem_Icc
   {F : ℝ → ℝ}
   {x : ℝ}
 -- given
@@ -45,28 +46,30 @@ lemma IsDistributionFunction.mem_Icc
 -- imply
   F x ∈ Icc (0 : ℝ) 1 :=
 -- proof
-  ⟨hF.nonneg, hF.le_one⟩
-namespace HellySelection
+  ⟨main hF, le_one hF⟩
 
 /--
 [sSup_image_rat_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HellySelection.lean)
 -/
 @[path]
-lemma sSup_image_rat_eq
+private lemma sSup_image_rat_eq
   {g : ℚ → ℝ}
   {q : ℚ}
 -- given
   (hg_mono : ∀ q₁ q₂ : ℚ, q₁ ≤ q₂ → g q₁ ≤ g q₂)
-  (hg_bdd : ∀ q, 0 ≤ g q ∧ g q ≤ 1) :
+  (hg_bdd : ∀ q, g q ≥ 0 ∧ g q ≤ 1) :
 -- imply
   sSup (g '' { r : ℚ | (r : ℝ) ≤ ↑q }) = g q := by
 -- proof
   apply le_antisymm
-  · apply csSup_le
+  ·
+    apply csSup_le
     · exact ⟨g q, ⟨q, show (q : ℝ) ≤ ↑q from le_rfl, rfl⟩⟩
-    · rintro _ ⟨r, (hr : (r : ℝ) ≤ ↑q), rfl⟩
+    ·
+      rintro _ ⟨r, (hr : (r : ℝ) ≤ ↑q), rfl⟩
       exact hg_mono r q (Rat.cast_le.mp hr)
-  · apply le_csSup
+  ·
+    apply le_csSup
     · exact ⟨1, by rintro _ ⟨r, _, rfl⟩; exact (hg_bdd r).2⟩
     · exact Set.mem_image_of_mem g (le_rfl : (q : ℝ) ≤ (q : ℝ))
 
@@ -74,7 +77,7 @@ lemma sSup_image_rat_eq
 [helly_selection](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/HellySelection.lean)
 -/
 @[path]
-lemma helly_selection
+private lemma helly_selection
   {F : ℕ → ℝ → ℝ}
 -- given
   (hF : ∀ n, IsDistributionFunction (F n)) :
@@ -83,25 +86,26 @@ lemma helly_selection
 -- proof
   classical
   let v : ℕ → ℚ → Set.Icc (0 : ℝ) 1 :=
-    fun n q => ⟨F n ↑q, (hF n).nonneg, (hF n).le_one⟩
+    fun n q => ⟨F n ↑q, main (hF n), le_one (hF n)⟩
   obtain ⟨a, φ, hφ_strict, hφ_conv⟩ := CompactSpace.tendsto_subseq v
   have hconv_rat : ∀ q : ℚ, Tendsto (fun k => F (φ k) (↑q)) atTop (𝓝 ↑(a q)) := by
     intro q
     have h1 : Tendsto (fun k => (v ∘ φ) k q) atTop (𝓝 (a q)) := tendsto_pi_nhds.mp hφ_conv q
     exact (continuous_subtype_val.tendsto _).comp h1
-  let g : ℚ → ℝ := fun q => ↑(a q)
+  let g (q : ℚ) : ℝ := ↑(a q)
   have hg_mono : ∀ q₁ q₂ : ℚ, q₁ ≤ q₂ → g q₁ ≤ g q₂ := by
     intro p q hpq
     exact le_of_tendsto_of_tendsto (hconv_rat p) (hconv_rat q)
       (Eventually.of_forall fun k => (hF (φ k)).mono (Rat.cast_le.mpr hpq))
-  have hg_bdd : ∀ q, 0 ≤ g q ∧ g q ≤ 1 := fun q => (a q).2
-  let h : ℝ → ℝ := fun x => sSup (g '' { q : ℚ | (q : ℝ) ≤ x })
+  have hg_bdd : ∀ q, g q ≥ 0 ∧ g q ≤ 1 := fun q => (a q).2
+  let h (x : ℝ) : ℝ := sSup (g '' { q : ℚ | (q : ℝ) ≤ x })
   have hh_mono : Monotone h := by
     intro a b hab
     simp only [h]
     apply csSup_le_csSup
     · exact ⟨1, by rintro _ ⟨q, _, rfl⟩; exact (hg_bdd q).2⟩
-    · obtain ⟨q, hq⟩ := exists_rat_lt a
+    ·
+      obtain ⟨q, hq⟩ := exists_rat_lt a
       exact ⟨g q, ⟨q, le_of_lt hq, rfl⟩⟩
     · exact image_mono (fun q (hq : (q : ℝ) ≤ a) => le_trans hq hab)
   have hh_rat : ∀ q : ℚ, h (↑q) = g q := fun q => sSup_image_rat_eq (g := g) hg_mono hg_bdd
@@ -156,7 +160,6 @@ lemma helly_selection
   rw [Real.dist_eq, abs_lt]
   constructor <;> linarith
 
-end HellySelection
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

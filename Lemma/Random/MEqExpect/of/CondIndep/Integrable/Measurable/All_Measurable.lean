@@ -13,7 +13,7 @@ The py lemma assumes only the plain independence `r t ⟂ (s[:t], a[:t])`, which
 (counterexample: fair bits `a 0, a 1` and `r 1 = a 0 xor a 1`).
 Density-free: σ-algebra conditional expectations, via
 `Random.MEqExpectS.of.CondIndep.Integrable.MeasurableJoint.Measurable`.
-The hypothesis `h₃` follows from the one-step Markov property by `Random.CondIndep.of.All_CondIndep.All_Measurable`.
+The hypothesis `h₃` follows from the one-step Markov property by `Random.CondIndepGetS_Slice.All_CondIndep_Get_Slice.All_Measurable`.
 -/
 @[path]
 private lemma main

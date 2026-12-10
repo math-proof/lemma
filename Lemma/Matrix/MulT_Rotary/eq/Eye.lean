@@ -11,10 +11,11 @@ private lemma main
 -- given
   (θ : Fin d → ℝ) :
 -- imply
-  (Matrix.rotary θ)ᵀ * Matrix.rotary θ = 1 := by
+  (θ.rotary)ᵀ * θ.rotary = 1 := by
 -- proof
   rw [MulT_Rotary.eq.Rotary__Sub]
   simp [EqRotary01]
 
 
 -- created on 2023-06-16
+-- updated on 2026-12-10

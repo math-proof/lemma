@@ -43,7 +43,7 @@ theorem isHomogeneous_eval_smul (f : MvPolynomial σ R) (d : ℕ) (hf : f.IsHomo
   congr 1
   ext s
   simp only [eval_monomial]
-  by_cases hs : coeff s f = 0
+  by_cases hs : f.coeff s = 0
   · simp [hs]
   · have hdeg : s.degree = d := by
       rw [degree_eq_weight_one]; exact hf hs

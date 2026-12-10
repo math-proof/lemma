@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.CkBanach.Part2
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.CkBanach
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Topology.ContinuousMap.ZeroAtInfty
 open scoped ZeroAtInfty
@@ -29,7 +29,8 @@ variable {n : ℕ}
 def ContDiffZeroAtInfty.partialDerivC0 (u : ContDiffZeroAtInfty n) (j : Fin n) :
     C₀(EuclideanSpace ℝ (Fin n), ℂ) where
   toFun x := fderiv ℝ (⇑u.toZeroAtInftyContinuousMap) x (EuclideanSpace.single j 1)
-  continuous_toFun := u.continuous_partialDeriv j
+  continuous_toFun :=
+    (u.contDiff_one.continuous_fderiv (by norm_num)).clm_apply continuous_const
   zero_at_infty' := u.partialDeriv_zero_at_infty j
 
 end TestFunctions

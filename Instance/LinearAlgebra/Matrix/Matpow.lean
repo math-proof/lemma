@@ -9,3 +9,5 @@ public import Def.LinearAlgebra.Matrix.Matpow
 
 noncomputable instance [CommRing α] [CharZero α] : HPow (Tensor α [m, m]) Int (Tensor α [m, m]) := ⟨Tensor.MatPow⟩
 
+noncomputable instance [CommRing α] [CharZero α] : HPow (NDArray α [m, m]) Int (NDArray α [m, m]) := ⟨NDArray.MatPow⟩
+

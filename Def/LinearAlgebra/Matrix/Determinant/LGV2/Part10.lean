@@ -81,7 +81,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 variable {V : Type*} [DecidableEq V]
 
-noncomputable def PathTuple.firstCrowdedVertex {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def PathTuple.firstCrowdedVertex {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) : V :=
   let i := pt.minCrowdedPathIndex hip
   let crowded := pt.crowdedVerticesOnPath i

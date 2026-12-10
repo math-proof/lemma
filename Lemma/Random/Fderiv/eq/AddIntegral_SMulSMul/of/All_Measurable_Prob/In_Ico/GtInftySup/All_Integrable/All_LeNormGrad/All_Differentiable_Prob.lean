@@ -1,7 +1,7 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
-import Lemma.Random.DifferentiableAt.Fderiv.eq.SMul.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob
+import Lemma.Real.DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable
 import Lemma.Random.Measurable_Qkd.of.All_Measurable_Prob
 import Lemma.Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
 import Lemma.Random.NormRkd.le.Abs_R
@@ -62,7 +62,7 @@ private lemma main
     have : ‖∇[θ] M.π θ sₜ aₜ‖ ≤ g sₜ aₜ := le_csSup (hBdd sₜ aₜ) ⟨θ, rfl⟩
     simpa [gradient, LinearIsometryEquiv.norm_map] using this
   obtain ⟨C, hCV⟩ := GtInftySup.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob (M := M) h₀ h₁ hBdd hIntg h₄ h₅ R
-  have hQ := fun u θ => DifferentiableAt.Fderiv.eq.SMul.of.All_Measurable_Prob.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob (M := M) h₀ h₁ hBdd hIntg h₄ h₅ hQA hR sₜ u θ
+  have hQ := fun u θ => DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable (M := M) h₀ h₁ hBdd hIntg h₄ h₅ hQA hR sₜ u θ
   have hQb : ∀ θ u, ‖M.Q0 θ γ sₜ u‖ ≤ |R| + γ * ((1 - γ)⁻¹ * |R|) :=
     fun θ u =>
       NormQkd.le.AddAbs_RMulInvSub1Abs_R.of.In_Ico (M := M) h₄ θ sₜ u

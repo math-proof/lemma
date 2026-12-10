@@ -1,6 +1,5 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveVarieties
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms.Part6
 
@@ -28,8 +27,6 @@ open MvPolynomial
 open scoped LinearAlgebra.Projectivization
 
 open ProjectiveRegularFunction
-
-open ProjectiveRatMap
 
 variable {m n : ℕ} (k : Type*) [Field k]
 

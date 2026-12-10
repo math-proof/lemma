@@ -5,7 +5,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FrobeniusPerron
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
-public import Theorem.Category.Atlas.v1.TensorCategories.code.RegularElement
+public import Lemma.Category.Atlas.v1.TensorCategories.code.RegularElement
 public import Theorem.v1.Atlas.TensorCategories.code.GrothendieckRing.Part2
 public import Structure.v1.Atlas.TensorCategories.code.RegularElement
 

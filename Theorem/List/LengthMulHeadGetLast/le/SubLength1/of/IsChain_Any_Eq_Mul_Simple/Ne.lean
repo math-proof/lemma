@@ -522,7 +522,7 @@ public theorem wall_separates_opposite_gen
       have h : cc.toSimplicialComplex.IsMaximal f''C := hf''C_max
       rwa [hcc] at h
     have hf''C_bmax := 𝒜.maximal_in_apt_is_maximal A hA _ hf''C_max_A
-    have hopp' := areOpposite_symm hopp
+    have hopp' := Finset.AreOpposite.of.AreOpposite hopp
     have hle := hopp'.2.2 D (C.image f''.morph.toFun) hopp'.1 hf''C_bmax
     exact Nat.not_lt.mpr hle hdist_lt
 

@@ -1,4 +1,4 @@
-import Lemma.Random.All_EqIntegral_ProbJoint.of.PSpace_Joint
+import Lemma.Random.All_EqIntegral.SinglePSpacePi
 import Initialize.Tactic.Attr.Basic
 open Random
 
@@ -18,7 +18,7 @@ private lemma main
     ∀ᵐ «\sf{y}» ∂ν.measure,
       ℙ[π](x = «\sf{x}» ∧ y = «\sf{y}») = 0 := by
 -- proof
-  refine (All_EqIntegral_ProbJoint.of.PSpace_Joint hP).mono fun z hz hzero => ?_
+  refine (All_EqIntegral.SinglePSpacePi hP).mono fun z hz hzero => ?_
   apply (MeasureTheory.lintegral_eq_zero_iff (f := fun «\sf{y}» => π.prob (x, y) (z, «\sf{y}»)) ((MeasureTheory.Measure.measurable_rnDeriv _ _).comp (measurable_const.prodMk measurable_id))).mp
   rw [hz, hzero]
 

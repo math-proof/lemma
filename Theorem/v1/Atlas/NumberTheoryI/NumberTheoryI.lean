@@ -42,7 +42,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DifferentDiscriminant
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirectLimits
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletCharacters
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletL
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletSeries
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.DirichletSeries
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DirichletUnits
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EisensteinRamified
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EtaleAlgebrasProps

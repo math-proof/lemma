@@ -10,7 +10,7 @@ public import Mathlib.Basic.Real.Basic
 public import Mathlib.Data.Nat.Choose.Basic
 public import Def.Combinatorics.Enumerative.HeilermannWeightedMotzkinDeterminant
 public import Theorem.Finset.Enumerative.HeilermannWeightedMotzkinDeterminant
-public import Theorem.Finset.Enumerative.StirlingSecondExplicit
+public import Lemma.Finset.Enumerative.StirlingSecondExplicit
 public import Def.NumberTheory.HankelTransform
 public import Mathlib.Combinatorics.Enumerative.Stirling
 public import Mathlib.Data.Nat.Factorial.Basic

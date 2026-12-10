@@ -4,6 +4,7 @@ import Lemma.Fin.InjectiveRopeOdd
 import Lemma.Fin.RopeEven.ne.RopeOdd
 import Lemma.Fin.Sum.eq.AddSumS
 import Lemma.Matrix.MulT_RotaryOn.eq.RotaryOn__Sub.of.All_EqSum__Add.All_OrAnyS_Eq.All_Ne.Injective.Injective
+import Def.FunctionFin_Real.Matrix_Fin_Real
 open Fin Matrix
 open scoped Matrix
 
@@ -28,11 +29,12 @@ private lemma main
 -- given
   (α β : Fin d → ℝ) :
 -- imply
-  (Matrix.rotary' α)ᵀ * Matrix.rotary' β = Matrix.rotary' (β - α) := by
+  (α.rotary')ᵀ * β.rotary' = (β - α).rotary' := by
 -- proof
-  simpa [Matrix.rotary'] using
+  simpa [Function.rotary'] using
     MulT_RotaryOn.eq.RotaryOn__Sub.of.All_EqSum__Add.All_OrAnyS_Eq.All_Ne.Injective.Injective
       (InjectiveRopeEven d) (InjectiveRopeOdd d) (RopeEven.ne.RopeOdd d) surj Sum.eq.AddSumS α β
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-11

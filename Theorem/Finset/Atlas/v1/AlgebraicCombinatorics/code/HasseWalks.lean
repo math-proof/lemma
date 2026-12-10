@@ -103,7 +103,7 @@ public theorem walk_card_eq
     exact congrArg (fun d => (d.card : ℤ)) walk.start_eq
   | succ n ih =>
     have hn_lt : n < steps.length := Nat.lt_of_succ_le hk
-    have h_step := walk_card_step walk ⟨n, hn_lt⟩
+    have h_step := walk_card_step (walk := walk) (i := ⟨n, hn_lt⟩)
     rw [h_step, ih (Nat.le_of_lt hn_lt)]
     rw [← List.take_concat_get' steps n hn_lt]
     simp only [List.map_append, List.sum_append, List.map_cons, List.map_nil,
@@ -128,16 +128,17 @@ public theorem walk_exists_necessity
 -- proof
   have h_bot_card : (⊥ : YoungDiagram).card = 0 := by simp [YoungDiagram.card]
   constructor
-  · have h_end := walk_card_eq walk (expandBlocks w).length le_rfl
+  · have h_end := walk_card_eq (walk := walk) (k := (expandBlocks w).length) le_rfl
     simp only [walk.target_eq, List.take_length] at h_end
-    rwa [hn, h_bot_card, Nat.cast_zero, zero_add, expandBlocks_toInt_sum] at h_end
+    rw [hn, h_bot_card, Nat.cast_zero, zero_add, expandBlocks_toInt_sum] at h_end
+    exact h_end.symm
   · intro j _ hj_le
     set pos := (expandBlocks (w.take j)).length
     have hpos_le : pos ≤ (expandBlocks w).length := by
       have : expandBlocks w = expandBlocks (w.take j) ++ expandBlocks (w.drop j) := by
         rw [← expandBlocks_append, List.take_append_drop]
       rw [this]; simp only [List.length_append, pos]; omega
-    have h_pos := walk_card_eq walk pos hpos_le
+    have h_pos := walk_card_eq (walk := walk) (k := pos) hpos_le
     rw [h_bot_card, Nat.cast_zero, zero_add] at h_pos
     have h_take : (expandBlocks w).take pos = expandBlocks (w.take j) := by
       conv_lhs => rw [← List.take_append_drop j w, expandBlocks_append]
@@ -222,9 +223,9 @@ public theorem isLowerSet_erase_corner
   have ha1 : c.1 ≤ a.1 := hab.1
   have ha2 : c.2 ≤ a.2 := hab.2
   obtain ha1_lt | ha1_eq := Nat.lt_or_eq_of_le ha1
-  · exact h1 (ν.isLowerSet (show (c.1 + 1, c.2) ≤ a from ⟨ha1_lt, ha2⟩) ha_ν)
+  · exact h0 (ν.isLowerSet (show (c.1 + 1, c.2) ≤ a from ⟨ha1_lt, ha2⟩) ha_ν)
   · rcases Nat.lt_or_eq_of_le ha2 with ha2_lt | ha2_eq
-    · exact h2 (ν.isLowerSet (show (c.1, c.2 + 1) ≤ a from ⟨ha1, ha2_lt⟩) ha_ν)
+    · exact h1 (ν.isLowerSet (show (c.1, c.2 + 1) ≤ a from ⟨ha1, ha2_lt⟩) ha_ν)
     · exact ha_ne (Prod.ext ha1_eq.symm ha2_eq.symm)
 
 end HasseWalks
@@ -242,7 +243,7 @@ public theorem covBy_erase_corner
   (h0 : (c.1 + 1, c.2) ∉ ν.cells)
   (h1 : (c.1, c.2 + 1) ∉ ν.cells) :
 -- imply
-  (⟨ν.cells.erase c, isLowerSet_erase_corner ν c hc h0 h1⟩ : YoungDiagram) ⋖ ν := by
+  (⟨ν.cells.erase c, isLowerSet_erase_corner (ν := ν) (c := c) hc h0 h1⟩ : YoungDiagram) ⋖ ν := by
 -- proof
   constructor
   · show (⟨ν.cells.erase c, _⟩ : YoungDiagram) < ν
@@ -270,9 +271,9 @@ public theorem exists_covBy_below
   ∃ μ : YoungDiagram, μ ⋖ ν := by
 -- proof
   have hne : ν.cells.Nonempty := Finset.card_pos.mp hν
-  obtain ⟨c, hc, h1, h2⟩ := exists_removable_cell ν hne
-  exact ⟨⟨ν.cells.erase c, isLowerSet_erase_corner ν c hc h1 h2⟩,
-    covBy_erase_corner ν c hc h1 h2⟩
+  obtain ⟨c, hc, h1, h2⟩ := exists_removable_cell (ν := ν) hne
+  exact ⟨⟨ν.cells.erase c, isLowerSet_erase_corner (ν := ν) (c := c) hc h1 h2⟩,
+    covBy_erase_corner (ν := ν) (c := c) hc h1 h2⟩
 
 end HasseWalks
 
@@ -395,7 +396,7 @@ public theorem walk_from_bot_exists
   induction s using List.reverseRecOn generalizing target with
   | nil =>
     have hcard0 : target.card = 0 := by
-      have : (target.card : ℤ) = 0 := by convert hcard using 1
+      have : (target.card : ℤ) = 0 := by simpa using hcard
       exact_mod_cast this
     have := card_zero_eq_bot hcard0; subst this
     exact ⟨⟨fun _ => ⊥, rfl, rfl, fun i => i.elim0, fun i => i.elim0⟩⟩
@@ -415,21 +416,21 @@ public theorem walk_from_bot_exists
         intro k hk
         have h := hpartial k (by simp; omega)
         rwa [List.take_append_of_le_length (by omega)] at h
-      exact nonempty_walk_extend (ih mid hcard_mid hpartial_s)
-        (fun _ => hmid) (fun h => absurd h (by decide))
+      exact nonempty_walk_extend (hw := ih (target := mid) hcard_mid hpartial_s)
+        (hU := fun _ => hmid) (hD := fun h => absurd h (by decide))
     | D =>
       have hsum_s : ((s.map HStep.toInt).sum) = (target.card : ℤ) + 1 := by
         simp only [List.map_append, List.sum_append, List.map_singleton, List.sum_cons,
           List.sum_nil, add_zero, HStep.toInt] at hcard; linarith
-      obtain ⟨mid, hmid⟩ := exists_covBy_above target
+      obtain ⟨mid, hmid⟩ := exists_covBy_above (μ := target)
       have hccs := card_covBy_succ hmid
       have hcard_mid : (mid.card : ℤ) = (s.map HStep.toInt).sum := by omega
       have hpartial_s : ∀ k, k ≤ s.length → 0 ≤ ((s.take k).map HStep.toInt).sum := by
         intro k hk
         have h := hpartial k (by simp; omega)
         rwa [List.take_append_of_le_length (by omega)] at h
-      exact nonempty_walk_extend (ih mid hcard_mid hpartial_s)
-        (fun h => absurd h (by decide)) (fun _ => hmid)
+      exact nonempty_walk_extend (hw := ih (target := mid) hcard_mid hpartial_s)
+        (hU := fun h => absurd h (by decide)) (hD := fun _ => hmid)
 
 end HasseWalks
 
@@ -505,8 +506,8 @@ public theorem expandBlocks_partial_nonneg_aux
           (expandBlock p).length + (List.flatMap expandBlock w').length :=
           List.length_append
         omega
-      have ih_applied := ih (base + ((p.1 : ℤ) - (p.2 : ℤ))) hbase' hpartial'
-        (k - (expandBlock p).length) hk_tail
+      have ih_applied := ih (base := base + ((p.1 : ℤ) - (p.2 : ℤ)))
+        hbase' hpartial' (k := k - (expandBlock p).length) hk_tail
       have : expandBlocks w' = List.flatMap expandBlock w' := rfl
       rw [this] at ih_applied
       linarith
@@ -531,8 +532,8 @@ public theorem walk_exists_sufficiency
   apply walk_from_bot_exists
   · rw [expandBlocks_toInt_sum, hn]; exact hvalid.1.symm
   · intro k hk
-    have := expandBlocks_partial_nonneg_aux w 0 (le_refl _)
-      (fun j hj1 hj2 => by simp only [zero_add]; exact hvalid.2 j hj1 hj2) k hk
+    have := expandBlocks_partial_nonneg_aux (w := w) (base := 0) (k := k) (le_refl _)
+      (fun j hj1 hj2 => by simp only [zero_add]; exact hvalid.2 j hj1 hj2) hk
     simp only [zero_add] at this; exact this
 
 end HasseWalks
@@ -551,8 +552,8 @@ public theorem valid_word_iff_walk_exists
 -- imply
   Nonempty (HasseWalk (expandBlocks w) ⊥ lam) ↔ IsValidWord w n :=
 -- proof
-  ⟨fun ⟨walk⟩ => walk_exists_necessity w lam n hn walk,
-    fun hvalid => walk_exists_sufficiency w lam n hn hvalid⟩
+  ⟨fun ⟨walk⟩ => walk_exists_necessity (w := w) (lam := lam) (n := n) (walk := walk) hn,
+    fun hvalid => walk_exists_sufficiency (w := w) (lam := lam) (n := n) hn hvalid⟩
 
 end HasseWalks
 

@@ -4,7 +4,7 @@ public import Mathlib.Topology.Sequences
 public import Theorem.v1.Atlas.Probability.code.CramerTheorem
 public import Theorem.v1.Atlas.Probability.code.CramerRateIDCore
 public import Theorem.v1.Atlas.Probability.code.LDPContraction
-public import Theorem.Random.SatisfiesLDP
+public import Lemma.Random.SatisfiesLDP
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace

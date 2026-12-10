@@ -82,7 +82,7 @@ theorem surj_completionResidueMap :
       (max_le hxle (le_of_lt (by rwa [Valuation.map_sub_swap] at hy)))
   have hkval : 𝔭.valuation K k ≤ 1 := by
     rwa [show Valued.v (algebraMap K (𝔭.adicCompletion K) k) = 𝔭.valuation K k from by
-      erw [Valued.valuedCompletion_apply]; rfl] at hkle
+      exact IsDedekindDomain.HeightOneSpectrum.adicCompletion.valued_coe K 𝔭 k] at hkle
 
   obtain ⟨a, ⟨b, hb⟩, hkab⟩ := 𝔭.exists_primeCompl_mul_eq_of_integer k hkval
 
@@ -122,7 +122,7 @@ theorem surj_completionResidueMap :
         algebraMap K (𝔭.adicCompletion K) (algebraMap A K (a * t) - k) from by rw [map_sub]]
     rw [show Valued.v (algebraMap K (𝔭.adicCompletion K) (algebraMap A K (a * t) - k)) =
         𝔭.valuation K (algebraMap A K (a * t) - k) from by
-      erw [Valued.valuedCompletion_apply]; rfl]
+      exact IsDedekindDomain.HeightOneSpectrum.adicCompletion.valued_coe K 𝔭 (algebraMap A K (a * t) - k)]
     exact hval_bound
 
   have hsplit : algebraMap K (𝔭.adicCompletion K) (algebraMap A K (a * t)) - ↑x =

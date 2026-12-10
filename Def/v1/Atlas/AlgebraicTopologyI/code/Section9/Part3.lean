@@ -14,11 +14,12 @@ public import Mathlib.Algebra.FiveLemma
 public import Mathlib.Algebra.Homology.HomologySequence
 public import Theorem.v1.Atlas.AlgebraicTopologyI.code.Section11
 public import Theorem.Set.Atlas.v1.AlgebraicTopologyI.code.Section11
+public import Def.v1.Atlas.AlgebraicTopologyI.code.Section11.Part2
 public import Structure.v1.Atlas.AlgebraicTopologyI.code.Section9.Part2
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory EilenbergSteenrod
 
 
 namespace FiveLemma
@@ -43,8 +44,8 @@ variable (L : LongExactLadder)
 
 /-- Forgetting the subspace data: a map of pairs `(X, A) → (Y, B)` induces a map between
 the trivial pairs `(X, ∅) → (Y, ∅)`. Used in the Eilenberg–Steenrod packaging. -/
-def MapOfPairs.toSpaceMap {P Q : TopPair} (f : MapOfPairs P Q) :
-    MapOfPairs (TopPair.ofSpace P.space) (TopPair.ofSpace Q.space) where
+def MapOfPairs.toSpaceMap {P Q : EilenbergSteenrod.TopPair} (f : EilenbergSteenrod.MapOfPairs P Q) :
+    EilenbergSteenrod.MapOfPairs (EilenbergSteenrod.TopPair.ofSpace P.space) (EilenbergSteenrod.TopPair.ofSpace Q.space) where
   toFun := f.toFun
   continuous_toFun := f.continuous_toFun
   mapsTo := fun _ h => h.elim

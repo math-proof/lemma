@@ -7,7 +7,7 @@ import Mathlib.Probability.Kernel.CondDistrib
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Measure.WithDensity
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
-import Lemma.Random.All_Eq_MulProbCond.of.PSpace_Joint
+import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Lemma.Random.Map.eq.WithDensityProb
 import Notation.Probability.JointRv
 import Syntax.Probability.Indep
@@ -263,7 +263,7 @@ private lemma main
   let ξ : Measure γ := ReferenceMeasure.measure
   have hmul : ∀ᵐ b ∂ν, ∀ᵐ c ∂ξ,
       π.prob (y, z) (b, c) = π.condProb (y, z) (b, c) * π.prob z c :=
-    All_Eq_MulProbCond.of.PSpace_Joint hPyz
+    All_EqProb_Joint.SinglePSpacePi hPyz
   have hpyz : Measurable (π.prob (y, z)) := Measure.measurable_rnDeriv _ _
   have hpz : Measurable (π.prob z) := Measure.measurable_rnDeriv _ _
   have hlaw_yz : π.map (y, z) = (ν.prod ξ).withDensity (π.prob (y, z)) :=

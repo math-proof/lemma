@@ -1002,6 +1002,19 @@ export class LeanUnits extends LeanUnaryArithmeticPost {
     }
 }
 
+/** Postfix complement `ᶜ` (`Bᶜ`). Mathlib `postfix:1024 "ᶜ" => compl`. */
+export class LeanCompl extends LeanUnaryArithmeticPost {
+    static { this.register(); }
+
+    static input_priority = 1024;
+    get operator() {
+        return 'ᶜ';
+    }
+    get command() {
+        return '^{c}';
+    }
+}
+
 /** Postfix inverse `⁻¹`. Lean `postfix:max` (tighter than `^`). */
 export class LeanInv extends LeanUnaryArithmeticPost {
     static { this.register(); }

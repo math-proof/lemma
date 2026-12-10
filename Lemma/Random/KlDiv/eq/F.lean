@@ -1,6 +1,6 @@
 module
-public import Lemma.Random.Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top
-public import Lemma.Random.Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0
+public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
+public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
 public import Lemma.Random.Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
@@ -20,7 +20,7 @@ private lemma variational [TopologicalSpace α] [PolishSpace α] [MeasurableSpac
       rw [htop]
       refine (iSup_eq_top.mpr fun b hb => ?_).ge
       obtain ⟨g, hg, ⟨C, hC⟩, hge⟩ :=
-        Any_And_Any_All_LeAbsAndLe_Integral_Sub_Log_Integral_Exp.of.EqKlDiv_Top htop (b.toReal + 1)
+        Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv htop (b.toReal + 1)
       let φ := ofNormedAddCommGroup g hg C fun x => by simpa [Real.norm_eq_abs] using hC x
       have hcoe : (φ : α → ℝ) = g := coe_ofNormedAddCommGroup g hg C _
       refine ⟨φ, ?_⟩
@@ -57,7 +57,7 @@ private lemma variational [TopologicalSpace α] [PolishSpace α] [MeasurableSpac
         have hε : 0 < ((n : ℝ) + 1)⁻¹ :=
           inv_pos.mpr (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) one_pos)
         obtain ⟨g, hg, ⟨C, hC⟩, hge⟩ :=
-          Any_ContinuousAndAny_All_LeAbsAndLeSubToRealIntegral_Sub_Log.of.Lt0 hpair.1 hpair.2 hε
+          Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll hpair.1 hpair.2 hε
         let φ := ofNormedAddCommGroup g hg C fun x => by simpa [Real.norm_eq_abs] using hC x
         have hcoe : (φ : α → ℝ) = g := coe_ofNormedAddCommGroup g hg C _
         have hge' : r - ((n : ℝ) + 1)⁻¹ ≤ expr φ := by

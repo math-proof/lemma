@@ -28,7 +28,7 @@ variable {X : Type*} [MetricSpace X]
 
 /-- The positive-part functional extended to arbitrary (signed) `C₀` functions via the
 decomposition `f = f⁺ - f⁻`. -/
-noncomputable def posPartFn (u : C₀Map X →L[ℝ] ℝ) (f : C₀Map X) : ℝ :=
+@[expose] noncomputable def posPartFn (u : C₀Map X →L[ℝ] ℝ) (f : C₀Map X) : ℝ :=
   posPartSup u (zeroAtInftyPosPart f) - posPartSup u (zeroAtInftyNegPart f)
 
 end PosPartConstruction

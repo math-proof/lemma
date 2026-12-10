@@ -38,6 +38,17 @@ private lemma main
         simp [List.Vector.map₂, List.zipWith]
         exact (pow_succ a m).symm
 
+@[path]
+private lemma ndarray
+  [Monoid α]
+-- given
+  (a : α)
+  (n : ℕ) :
+-- imply
+  (a : NDArray α []) ^ n = ⟨fun _ => a ^ n⟩ := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-07
--- updated on 2026-11-20
+-- updated on 2026-12-11

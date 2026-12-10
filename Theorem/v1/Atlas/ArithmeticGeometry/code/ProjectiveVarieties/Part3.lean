@@ -31,6 +31,90 @@ open MvPolynomial Finsupp
 
 open scoped LinearAlgebra.Projectivization
 
+namespace Theorem1323
+
+variable {n : ℕ}
+
+lemma homogenize_mem_homogenizeIdeal {k : Type*} [Field k]
+    {I : Ideal (MvPolynomial (Fin n) k)} {f : MvPolynomial (Fin n) k} (hf : f ∈ I) :
+    ProjectiveClosure.homogenize f ∈ ProjectiveClosure.homogenizeIdeal I :=
+  Ideal.subset_span ⟨f, hf, rfl⟩
+
+lemma eval_single_homogenized_monomial {k : Type*} [Field k]
+    (m : Fin n →₀ ℕ) (c : k) (d : ℕ) (P : Fin n → k) :
+    eval ((0 : Fin (n + 1)).insertNth (1 : k) P)
+      (monomial (m.mapDomain Fin.succ + Finsupp.single 0 (d - m.sum fun _ e => e)) c) =
+        c * m.prod (fun i e => P i ^ e) := by
+  rw [eval_monomial, prod_add_index (by simp) (by intros; rw [pow_add]),
+    prod_mapDomain_index (by simp) (by intros; rw [pow_add]),
+    prod_single_index (by simp)]
+  simp [Fin.insertNth_apply_same, one_pow]
+
+lemma eval_homogenize_at_one_cons {k : Type*} [Field k]
+    (f : MvPolynomial (Fin n) k) (P : Fin n → k) :
+    eval ((0 : Fin (n + 1)).insertNth (1 : k) P) (ProjectiveClosure.homogenize f) =
+      eval P f := by
+  simp only [ProjectiveClosure.homogenize, map_sum]
+  conv_rhs => rw [f.as_sum, map_sum]
+  congr 1; ext m
+  rw [eval_single_homogenized_monomial, eval_monomial]
+
+lemma eval_comp_dehomogenize_eq (k : Type*) [Field k] (P : Fin n → k) :
+    (eval P).comp (AffineParts.dehomogenize k (0 : Fin (n + 1))) =
+      eval ((0 : Fin (n + 1)).insertNth (1 : k) P) := by
+  apply ringHom_ext
+  · intro a; simp [AffineParts.dehomogenize]
+  · intro j
+    simp only [RingHom.comp_apply, AffineParts.dehomogenize, eval₂Hom_X']
+    by_cases hj : j = (0 : Fin (n + 1))
+    · subst hj; simp [Fin.insertNth_apply_same]
+    · obtain ⟨l, rfl⟩ := Fin.exists_succAbove_eq hj; simp
+
+lemma eval_dehomogenize_eq (k : Type*) [Field k]
+    (g : MvPolynomial (Fin (n + 1)) k) (P : Fin n → k) :
+    eval P (AffineParts.dehomogenize k (0 : Fin (n + 1)) g) =
+      eval ((0 : Fin (n + 1)).insertNth (1 : k) P) g := by
+  rw [← RingHom.comp_apply, eval_comp_dehomogenize_eq]
+
+lemma eval_homogenize_dehomogenize_eq (k : Type*) [Field k]
+    (f : MvPolynomial (Fin (n + 1)) k) (P : Fin n → k) :
+    eval ((0 : Fin (n + 1)).insertNth (1 : k) P)
+        (ProjectiveClosure.homogenize (AffineParts.dehomogenize k 0 f)) =
+      eval ((0 : Fin (n + 1)).insertNth (1 : k) P) f := by
+  rw [eval_homogenize_at_one_cons, eval_dehomogenize_eq]
+
+lemma homogenize_dehomogenize_mem_homogenizeIdeal (k : Type*) [Field k]
+    {I : Ideal (MvPolynomial (Fin (n + 1)) k)} {f : MvPolynomial (Fin (n + 1)) k}
+    (hf : f ∈ I) :
+    ProjectiveClosure.homogenize (AffineParts.dehomogenize k 0 f) ∈
+      ProjectiveClosure.homogenizeIdeal (I.map (AffineParts.dehomogenize k 0)) :=
+  homogenize_mem_homogenizeIdeal (Ideal.mem_map_of_mem _ hf)
+
+lemma projective_closure_cap_affine_eq (k : Type*) [Field k]
+    (I : Ideal (MvPolynomial (Fin n) k)) :
+    {P : Fin n → k | ∀ g ∈ ProjectiveClosure.homogenizeIdeal I,
+      eval ((0 : Fin (n + 1)).insertNth (1 : k) P) g = 0} =
+    {P : Fin n → k | ∀ f ∈ I, eval P f = 0} := by
+  ext P
+  simp only [Set.mem_setOf_eq]
+  constructor
+  · intro hP f hf
+    rw [← eval_homogenize_at_one_cons]
+    exact hP _ (homogenize_mem_homogenizeIdeal hf)
+  · intro hP g hg
+    have hgen : ∀ s ∈ ProjectiveClosure.homogenizeSet I,
+      eval ((0 : Fin (n + 1)).insertNth (1 : k) P) s = 0 := by
+      rintro _ ⟨f, hf, rfl⟩
+      rw [eval_homogenize_at_one_cons]
+      exact hP f hf
+    have hker : ProjectiveClosure.homogenizeIdeal I ≤
+      RingHom.ker (eval ((0 : Fin (n + 1)).insertNth (1 : k) P)) := by
+      rw [ProjectiveClosure.homogenizeIdeal]
+      exact Ideal.span_le.mpr fun s hs => hgen s hs
+    exact hker hg
+
+end Theorem1323
+
 namespace Theorem1324
 
 variable {n : ℕ} (k : Type*) [Field k]

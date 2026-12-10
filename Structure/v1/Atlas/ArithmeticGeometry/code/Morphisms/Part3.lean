@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveVarieties
+public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Varieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.VarietyAlgebraEquiv
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem1324

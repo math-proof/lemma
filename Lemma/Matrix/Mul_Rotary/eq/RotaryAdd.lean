@@ -11,9 +11,9 @@ private lemma main
 -- given
   (α β : Fin d → ℝ) :
 -- imply
-  Matrix.rotary α * Matrix.rotary β = Matrix.rotary (α + β) := by
+  α.rotary * β.rotary = Function.rotary (α + β) := by
 -- proof
-  have h : Matrix.rotary α = (Matrix.rotary (-α))ᵀ := by
+  have h : α.rotary = (Function.rotary (-α))ᵀ := by
     simpa using RotaryNeg.eq.TRotary (-α)
   rw [h]
   rw [MulT_Rotary.eq.Rotary__Sub]
@@ -22,3 +22,4 @@ private lemma main
 
 
 -- created on 2026-11-28
+-- updated on 2026-12-10

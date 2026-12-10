@@ -7,8 +7,8 @@
     <template v-for="(seg, idx) in pathParts" :key="idx">
       <span v-if="idx" class="pb-sep">›</span>
       <span class="pb-file-wrap">
-        <button class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]) }" :title="selectedPath" @click.stop="togglePathMenu(idx)">{{ seg }}<span v-if="idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
-        <div v-if="pathMenuIdx === idx" class="path-menu" @click.stop>
+        <button class="pb-file" :class="{ deleted: idx === pathParts.length - 1 && (selectedDeleted || missingPaths[selectedPath]), readonly: external }" :title="selectedPath" @click.stop="external ? null : togglePathMenu(idx)">{{ seg }}<span v-if="!external && idx === pathParts.length - 1" class="pb-caret">⌄</span></button>
+        <div v-if="!external && pathMenuIdx === idx" class="path-menu" @click.stop>
           <div v-for="row in menuRows" :key="row.kind + ':' + row.path"
                class="path-menu-item"
                :class="{ 'path-menu-dir': row.kind === 'dir', active: row.kind === 'file' && row.path === selectedPath, current: row.kind === 'dir' && row.path === currentChild }"
@@ -34,6 +34,8 @@ const props = defineProps({
   selectedPath: { type: String, default: "" },
   selectedDeleted: Boolean,
   missingPaths: { type: Object, default: () => ({}) },
+  // File outside the repo: show the absolute path, no folder dropdowns.
+  external: Boolean,
 });
 
 const emit = defineEmits(["pick-file"]);
@@ -52,7 +54,12 @@ const self = new Vue({
 
   computed: {
     pathParts() {
-      return (this.selectedPath || "").split("/");
+      const p = this.selectedPath || "";
+      if (!this.external) return p.split("/");
+      // Absolute path: keep the leading "/" as its own crumb.
+      const parts = p.split("/");
+      if (parts[0] === "") parts[0] = "/";
+      return parts;
     },
     /* The entry that continues the open file's path at the level of the
        dropdown currently open (its parent segment's child). */
@@ -182,6 +189,8 @@ const { pathParts, menuRows, pathMenuIdx, currentChild, togglePathMenu, toggleMe
   color: #cccccc; font: inherit; cursor: pointer; border-radius: 2px;
 }
 .pb-file:hover { background: #2a2d2e; color: #ffffff; }
+.pb-file.readonly { cursor: default; }
+.pb-file.readonly:hover { background: transparent; color: #cccccc; }
 .pb-file.deleted {
   color: #f48771;
   text-decoration: line-through;

@@ -469,7 +469,7 @@ History irrelevance (one-step Markov property) of the continuous-action trajecto
 conditionally independent of the history `(r, s, a)[:n]`.
 Built into the Ionescu-Tulcea construction: `Model.step` only reads the last stage, and
 the policy and environment are Markov (they do not read history).
-Feeds `Random.CondIndep.of.All_CondIndep.All_MeasurableJoint`.
+Feeds `Random.CondIndepGet_SliceAdd_1Joint.All_CondIndep_Get_Slice.All_Measurable`.
 -/
 @[path]
 private lemma main

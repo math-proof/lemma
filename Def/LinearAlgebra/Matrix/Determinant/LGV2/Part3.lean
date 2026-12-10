@@ -85,7 +85,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 /-- Permute a k-vertex by a permutation σ: σ(𝐀) = (A_{σ(1)}, A_{σ(2)}, ..., A_{σ(k)}).
     Definition def.lgv.path-tups(b) -/
-def permuteKVertex {V : Type*} {k : ℕ} (σ : Equiv.Perm (Fin k)) (A : kVertex V k) : kVertex V k :=
+@[expose] def permuteKVertex {V : Type*} {k : ℕ} (σ : Equiv.Perm (Fin k)) (A : kVertex V k) : kVertex V k :=
   fun i => A (σ i)
 
 end LGV

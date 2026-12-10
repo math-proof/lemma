@@ -1,8 +1,8 @@
 import Mathlib.MeasureTheory.Constructions.Pi
 import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 import Mathlib.MeasureTheory.Measure.Count
-import Lemma.Random.All_EqIntegral_ProbJoint.of.PSpace_Joint
-import Lemma.Random.All_Eq_MulProbCond.of.PSpace_Joint
+import Lemma.Random.All_EqIntegral.SinglePSpacePi
+import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Instance.Probability.Rv
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Random
@@ -62,7 +62,7 @@ private lemma integral_probJoint_fst
   have := SinglePSpace.of.SinglePSpace.fst hP
   ∫⁻ w : β, π.prob (x, y) (v, w) ∂ReferenceMeasure.measure =
     π.prob x v := by
-  have hmain := All_EqIntegral_ProbJoint.of.PSpace_Joint hP
+  have hmain := All_EqIntegral.SinglePSpacePi hP
   simp at hmain
   rw [hα] at hmain
   exact Measure.ae_count_iff.mp hmain v
@@ -82,7 +82,7 @@ private lemma mulProbJoint_fst
       π.prob y w *
         @MeasureTheory.Measure.condProb Ω α β _ _ _ _ π (x, y) hP (v, w)) =ᵐ[ReferenceMeasure.measure]
     fun w : β => π.prob (x, y) (v, w) := by
-  have hmul := All_Eq_MulProbCond.of.PSpace_Joint hP
+  have hmul := All_EqProb_Joint.SinglePSpacePi hP
   rw [hα, Measure.ae_count_iff] at hmul
   exact (hmul v).mono fun w h => (mul_comm _ _).trans h.symm
 

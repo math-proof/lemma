@@ -86,22 +86,22 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- The vertices visited by a path in a LatticePath'Tuple -/
-def LatticePath'Tuple.verticesOf {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
+@[expose] def LatticePath'Tuple.verticesOf {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
     (pt : LatticePath'Tuple k A B) (i : Fin k) : Set (ℤ × ℤ) :=
   { p | p ∈ LatticePath'.toVertices (pt.paths i) (A i) }
 
 /-- A LatticePath'Tuple is non-intersecting if no two paths share a vertex -/
-def LatticePath'Tuple.isNonIntersecting {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
+@[expose] def LatticePath'Tuple.isNonIntersecting {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
     (pt : LatticePath'Tuple k A B) : Prop :=
   ∀ i j, i ≠ j → Disjoint (pt.verticesOf i) (pt.verticesOf j)
 
 /-- A LatticePath'Tuple is intersecting if it is not non-intersecting -/
-def LatticePath'Tuple.isIntersecting {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
+@[expose] def LatticePath'Tuple.isIntersecting {k : ℕ} {A B : kVertex (ℤ × ℤ) k} 
     (pt : LatticePath'Tuple k A B) : Prop :=
   ¬pt.isNonIntersecting
 
 /-- Convert a LatticePath'Tuple to a PathTuple -/
-noncomputable def latticePath'TupleToPathTuple {k : ℕ} {A B : kVertex (ℤ × ℤ) k}
+@[expose] noncomputable def latticePath'TupleToPathTuple {k : ℕ} {A B : kVertex (ℤ × ℤ) k}
     (pt : LatticePath'Tuple k A B) : PathTuple integerLattice k A B where
   paths := fun i => LatticePath'.toPath (pt.paths i) (A i)
   starts := fun i => LatticePath'.toPath_start (pt.paths i) (A i)
@@ -110,7 +110,7 @@ noncomputable def latticePath'TupleToPathTuple {k : ℕ} {A B : kVertex (ℤ × 
     exact pt.valid i
 
 /-- Convert a PathTuple to a LatticePath'Tuple -/
-noncomputable def pathTupleToLatticePath'Tuple {k : ℕ} {A B : kVertex (ℤ × ℤ) k}
+@[expose] noncomputable def pathTupleToLatticePath'Tuple {k : ℕ} {A B : kVertex (ℤ × ℤ) k}
     (pt : PathTuple integerLattice k A B) : LatticePath'Tuple k A B where
   paths := fun i => pathToLatticePath' (pt.paths i)
   valid := fun i => by
@@ -132,7 +132,7 @@ noncomputable def pathTupleToLatticePath'Tuple {k : ℕ} {A B : kVertex (ℤ × 
     rw [h_endpoint, hfinish]
 
 /-- The bijection between LatticePath'Tuple and PathTuple -/
-noncomputable def latticePath'TupleEquiv {k : ℕ} (A B : kVertex (ℤ × ℤ) k) :
+@[expose] noncomputable def latticePath'TupleEquiv {k : ℕ} (A B : kVertex (ℤ × ℤ) k) :
     LatticePath'Tuple k A B ≃ PathTuple integerLattice k A B where
   toFun := latticePath'TupleToPathTuple
   invFun := pathTupleToLatticePath'Tuple

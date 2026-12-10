@@ -91,7 +91,7 @@ theorem IsHamiltonian.square_of_cyclic_list
 -- imply
   G.square.IsHamiltonian := by
 -- proof
-  apply IsHamiltonian.of_cyclic_list G.square l hne hclosed
+  apply HamiltonianCycle G.square l hne hclosed
   · exact hsteps
   · exact hnodup
   · exact hmem

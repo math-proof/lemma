@@ -44,6 +44,22 @@ private lemma main
         rw [LengthInsertIdx.eq.Length.of.LtLength (by assumption)]
         simp
 
+@[path]
+private lemma ndarray
+-- given
+  (h : d > 0)
+  (X : NDArray α s) :
+-- imply
+  (X.unsqueeze d).length = X.length := by
+-- proof
+  cases d with
+  | zero => exact False.elim (Nat.lt_irrefl 0 h)
+  | succ d =>
+    cases s with
+    | nil => simp [NDArray.length]
+    | cons s₀ s =>
+      simp [NDArray.length]
+
 
 -- created on 2025-07-12
--- updated on 2026-11-21
+-- updated on 2026-12-10

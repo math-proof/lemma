@@ -1,6 +1,6 @@
 module
 public import Def.Combinatorics.Enumerative.Stirling.Part4
-public import Theorem.Finset.Enumerative.Stirling
+public import Lemma.Finset.Enumerative.Stirling
 
 
 public section

@@ -4,6 +4,7 @@
  */
 import express from 'express';
 import path from 'path';
+import os from 'node:os';
 import fs from 'fs/promises';
 import zlib from 'node:zlib';
 import {
@@ -76,6 +77,16 @@ import { findLeanDefinition } from './lean/definitionLookup.js';
 const TERMINAL_ENABLED = process.env.LEAN_TERMINAL !== 'disabled';
 
 const VIEWS = path.join(REPO_ROOT, 'server', 'views');
+
+// Ctrl+P may select toolchain sources outside the checkout. External reads are
+// limited to the Lean toolchain; in-repo files use api/git/file.json.
+const ELAN_ROOT = path.join(os.homedir(), '.elan');
+const REPO_REAL_ROOT_PROMISE = fs.realpath(REPO_ROOT).catch(() => path.resolve(REPO_ROOT));
+
+/** True when `target` is `root` or a descendant of it (both already resolved). */
+function isInsidePath(root, target) {
+  return target === root || target.startsWith(root + path.sep);
+}
 
 const app = express();
 const PORT = Number(process.env.PORT || 80);
@@ -428,6 +439,48 @@ app.get('/:userSegment/api/git/file.json', ensureProjectUser, async (req, res) =
     res.json(await readFileContent(String(req.query.path ?? '')));
   } catch (e) {
     console.error('[git file]', e);
+    res.status(500).json({ ok: false, error: String(e?.message || e) });
+  }
+});
+
+/**
+ * Read an absolute toolchain file for Ctrl+P selections outside the checkout.
+ * Read-only; symlinks are resolved before the ~/.elan containment check, so a
+ * link cannot expose the repo or any other directory.
+ */
+app.get('/:userSegment/api/file/external.json', ensureProjectUser, async (req, res) => {
+  const requested = String(req.query.path ?? '');
+  if (!requested || !path.isAbsolute(requested)) {
+    res.status(400).json({ ok: false, error: 'invalid path' });
+    return;
+  }
+  let real;
+  try {
+    real = await fs.realpath(requested);
+  } catch (e) {
+    if (e?.code === 'ENOENT' || e?.code === 'ENOTDIR') {
+      res.status(404).json({ ok: false, error: 'not found' });
+      return;
+    }
+    res.status(400).json({ ok: false, error: 'invalid path' });
+    return;
+  }
+  const [repoReal, elanReal] = await Promise.all([
+    REPO_REAL_ROOT_PROMISE,
+    fs.realpath(ELAN_ROOT).catch(() => ELAN_ROOT),
+  ]);
+  if (!isInsidePath(elanReal, real) || isInsidePath(repoReal, real)) {
+    res.status(400).json({ ok: false, error: 'invalid path' });
+    return;
+  }
+  try {
+    const content = await fs.readFile(real, 'utf8');
+    res.json({ ok: true, path: real, content });
+  } catch (e) {
+    if (e?.code === 'ENOENT' || e?.code === 'EISDIR' || e?.code === 'ENOTDIR') {
+      res.status(404).json({ ok: false, error: 'not found' });
+      return;
+    }
     res.status(500).json({ ok: false, error: String(e?.message || e) });
   }
 });

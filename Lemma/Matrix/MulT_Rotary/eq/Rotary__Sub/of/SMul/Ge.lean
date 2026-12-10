@@ -7,14 +7,13 @@ open scoped Matrix
 rotation at offset `k`, is the rotation at the relative offset `k - t`. -/
 @[path]
 private lemma main
-  {d : ℕ}
+  {d k t : ℕ}
 -- given
-  {k t : ℕ}
   (h : t ≤ k)
   (τ : Fin d → ℝ) :
 -- imply
-  (Matrix.rotary (((t : ℕ) : ℝ) • τ))ᵀ * Matrix.rotary (((k : ℕ) : ℝ) • τ) =
-    Matrix.rotary (((k - t : ℕ) : ℝ) • τ) := by
+  (Function.rotary (((t : ℕ) : ℝ) • τ))ᵀ * Function.rotary (((k : ℕ) : ℝ) • τ) =
+    Function.rotary (((k - t : ℕ) : ℝ) • τ) := by
 -- proof
   rw [MulT_Rotary.eq.Rotary__Sub]
   congr 1
@@ -22,3 +21,4 @@ private lemma main
 
 
 -- created on 2023-09-16
+-- updated on 2026-12-10

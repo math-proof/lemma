@@ -81,13 +81,13 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 variable {V : Type*} [DecidableEq V]
 
-noncomputable def PathTuple.maxOtherPathIndex {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def PathTuple.maxOtherPathIndex {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) : Fin k :=
   (pt.otherPathsContainingFirstCrowded hip).max' (pt.otherPathsContainingFirstCrowded_nonempty hip)
 
 /-- Helper function to extract intersection indices from an intersecting path tuple.
     Returns a pair (i, j) with i ≠ j such that paths i and j intersect. -/
-noncomputable def getIntersectionIndices {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def getIntersectionIndices {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) :
     { p : Fin k × Fin k // p.1 ≠ p.2 } :=
   Classical.choice (by
@@ -98,7 +98,7 @@ noncomputable def getIntersectionIndices {D : SimpleDigraph V} {k : ℕ}
 
 /-- Helper function to extract full intersection data from an intersecting path tuple.
     Returns (i, j, v, hvi, hvj) where i ≠ j and v is on both paths i and j. -/
-noncomputable def getIntersectionData {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def getIntersectionData {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) :
     { data : (i : Fin k) × (j : Fin k) × { v : V // v ∈ (pt.paths i).vertices ∧ v ∈ (pt.paths j).vertices } // 
       data.1 ≠ data.2.1 } :=

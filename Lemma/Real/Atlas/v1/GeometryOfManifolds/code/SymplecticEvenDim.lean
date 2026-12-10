@@ -1,7 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
-import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part3
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
+
+public section
+
 open Module FiniteDimensional
 
 
@@ -10,8 +15,7 @@ namespace SymplecticLinearAlgebra
 /--
 [symplectic_even_dim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticEvenDim.lean)
 -/
-@[path]
-lemma symplectic_even_dim
+public theorem symplectic_even_dim
   [AddCommGroup V]
   [Module ℝ V]
   [FiniteDimensional ℝ V]
@@ -45,5 +49,9 @@ lemma symplectic_even_dim
 
 end SymplecticLinearAlgebra
 
+
+
+@[path]
+private def main := @SymplecticLinearAlgebra.symplectic_even_dim
 
 -- created on 2026-10-23

@@ -1,10 +1,10 @@
-import Def.Data.Tensor.Defs.Part4
+import Def.Data.Tensor.Defs.Part3
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.MapData.eq.DataMap)
-- [comm](?lemma=Tensor.MapData.eq.DataMap)
+- [comm](?lemma=Tensor.DataMap.eq.MapData)
 -/
 @[path, comm]
 private lemma main
@@ -16,5 +16,16 @@ private lemma main
 -- proof
   rfl
 
+@[path, comm]
+private lemma ndarray
+  {f : α → β}
+-- given
+  (X : NDArray α s) :
+-- imply
+  (fun i => f (X.data i)) = (X.map f).data := by
+-- proof
+  rfl
+
 
 -- created on 2026-07-29
+-- updated on 2026-12-10

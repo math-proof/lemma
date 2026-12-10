@@ -88,7 +88,7 @@ theorem pathTupleFinite {V : Type*} [DecidableEq V] {D : SimpleDigraph V}
   have h := allPathTupleSetFinite hpf A B
   -- allPathTupleSet A B = Set.univ, so h : Set.Finite Set.univ
   -- We need to convert this to Finite (PathTuple D k A B)
-  rw [allPathTupleSet] at h
+  unfold allPathTupleSet at h
   exact Set.finite_univ_iff.mp h
 
 /-- pathTupleWithPerm is finite when the digraph is path-finite. -/

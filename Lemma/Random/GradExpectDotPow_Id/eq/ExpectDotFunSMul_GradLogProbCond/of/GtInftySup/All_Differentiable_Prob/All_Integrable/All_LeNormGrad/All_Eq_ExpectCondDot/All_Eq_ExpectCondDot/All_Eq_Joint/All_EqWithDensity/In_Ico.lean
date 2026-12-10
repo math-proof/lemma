@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
 import Def.Data.List.List.Basic
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.ExpectDotPow_Id.eq.Integral_ExtDotPow_Id.of.All_EqWithDensity
 import Lemma.Random.GetTSum_SMul.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
@@ -342,7 +342,7 @@ private lemma integral_mul_return_eq_Qf
       have ha : (ω t).2.2 = a t ω := congrArg (fun z => z.2.2) h
       rw [hs, ha]
     have hmark :=
-      All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
         (M := M) hf hclipC θ (j + 1) t hG hCG
     have hfun : (fun ω => clipf (ω (t + (j + 1))) * c (s t ω) (a t ω)) =
         fun ω => G (Preorder.frestrictLe (π := fun _ : ℕ => ℝ × 𝒮 × 𝒜) t ω) *

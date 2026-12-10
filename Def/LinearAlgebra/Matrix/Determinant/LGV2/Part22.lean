@@ -82,7 +82,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- The nested Dyck path from (-2n, 0) to (2n, 0) -/
-def nestedDyckPath (n : ℕ) : SimpleDigraph.Path dyckDigraph where
+@[expose] def nestedDyckPath (n : ℕ) : SimpleDigraph.Path dyckDigraph where
   vertices := nestedDyckVertices n
   nonempty := nestedDyckVertices_nonempty n
   arcs_valid := nestedDyckVertices_arcs_valid n

@@ -27,16 +27,17 @@ section PosPartConstruction
 variable {X : Type*} [MetricSpace X]
 
 /-- The positive part of a continuous linear functional `u` packaged as a linear map. -/
-noncomputable def posPartLinearMap (u : C₀Map X →L[ℝ] ℝ) : C₀Map X →ₗ[ℝ] ℝ where
+@[expose] noncomputable def posPartLinearMap (u : C₀Map X →L[ℝ] ℝ) : C₀Map X →ₗ[ℝ] ℝ where
   toFun := posPartFn u
   map_add' := posPartFn_add u
   map_smul' c f := by
     simp only [posPartFn_smul, smul_eq_mul, RingHom.id_apply]
 
 /-- The positive part of a continuous linear functional `u` on `C₀(X, ℝ)`, packaged as a CLM. -/
-noncomputable def posPartCLM {X : Type*} [MetricSpace X]
+@[expose] noncomputable def posPartCLM {X : Type*} [MetricSpace X]
     (u : C₀Map X →L[ℝ] ℝ) : C₀Map X →L[ℝ] ℝ :=
-  (posPartLinearMap u).mkContinuous ‖u‖ (fun f => posPartFn_bound u f)
+  (posPartLinearMap u).mkContinuous ‖u‖ (fun f => by
+    exact posPartFn_bound u f)
 
 end PosPartConstruction
 end ContinuousFunctions

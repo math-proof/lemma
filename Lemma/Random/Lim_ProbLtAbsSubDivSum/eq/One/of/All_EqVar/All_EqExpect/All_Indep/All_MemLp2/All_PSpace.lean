@@ -6,7 +6,7 @@ import Notation.Analysis.Real.Numbers
 import Def.Analysis.Real.Limits.Basic
 import Lemma.Random.Var.eq.Integral
 import Lemma.Random.Expect.eq.Integral
-import Lemma.Random.All_Indep.of.All_Indep_GetSlice
+import Lemma.Random.All_IndepGetS.All_IndepGetS
 import Theorem.Probability.JointRv.AsRV
 open MeasureTheory ProbabilityTheory Finset Filter Random
 
@@ -37,7 +37,7 @@ private lemma main
   have h₃' : ∀ i : ℕ, π[x[i]] = μ := fun i => by
     have := h₀ i
     simpa [← Expect.eq.Integral, Expectation.asRV_function] using h₃ i
-  have hpair : ∀ (i j : ℕ) (_ : i ≠ j), x[i] ⟂ᵢ[π] x[j] := All_Indep.of.All_Indep_GetSlice h₂
+  have hpair : ∀ (i j : ℕ) (_ : i ≠ j), x[i] ⟂ᵢ[π] x[j] := All_IndepGetS.All_IndepGetS h₂
   let avg : ℕ → Ω → ℝ := fun n ω => (n : ℝ)⁻¹ * ∑ i < n, x[i] ω
   have hmem : ∀ n, MemLp (avg n) 2 π := fun n => by
     simpa [avg, Nat.Iio_eq_range, Finset.sum_apply] using

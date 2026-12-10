@@ -1,8 +1,9 @@
 import Mathlib.Probability.Independence.Conditional
-import Lemma.Random.All_Imp_EqProbSCond.of.CondIndep
+import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
 import Lemma.Random.SinglePSpace.of.Measurable
 import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Initialize.Tactic.Attr.Basic
+import Notation.Probability.JointRv
 open ProbabilityTheory MeasureTheory Measure Random
 
 
@@ -44,7 +45,7 @@ private lemma main
     SinglePSpace.of.Measurable (hy.prodMk hz)
   have hPxz : SinglePSpace π (x, z) :=
     SinglePSpace.of.Measurable (hx.prodMk hz)
-  have h := All_Imp_EqProbSCond.of.CondIndep hx hy hz hPxyz hCI
+  have h := All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable hx hy hz hPxyz hCI
   simp only [hα, hβ, hγ, ae_count_iff] at h
   have h := h u v w
   have e₁ : ((y, z)) ⁻¹' {(v, w)} = y ⁻¹' {v} ∩ z ⁻¹' {w} := by

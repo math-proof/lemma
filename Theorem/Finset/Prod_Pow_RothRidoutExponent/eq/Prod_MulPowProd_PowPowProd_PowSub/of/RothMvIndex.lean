@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.NumberTheory.RothAuxiliary.Part7
 public import Lemma.Int.RothFinsuppL1_Single.eq.NatAbs
-public import Theorem.Finset.RothFinsuppL1_Sum.le.Sum_RothFinsuppL1
+public import Lemma.Finset.RothFinsuppL1_Sum.le.Sum_RothFinsuppL1
 public import Lemma.Fin.RothKroneckerEncode.eq.Add_Mul_RothKroneckerEncode
 public import Lemma.Fin.RothWeight_RothRidoutBoxComplement.eq.Sub_RothWeight.of.All_Gt_0.RothBox
 public import Lemma.Fin.CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvIndex

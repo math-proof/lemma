@@ -1,4 +1,4 @@
-import Lemma.Random.All_Eq_MulProbCond.of.PSpace_Joint
+import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Lemma.Random.PSpace_JointJoint.is.PSpace_Joint_Joint
 import Lemma.Random.Map.eq.WithDensityProb
 import Initialize.Tactic.Attr.Basic
@@ -49,7 +49,7 @@ private lemma main
   have hfin2 : ∀ᵐ b ∂ν, ∀ᵐ c ∂ξ, p2 (b, c) < ⊤ :=
     Measure.ae_ae_of_ae_prod (ae_lt_top hmp2 (by rw [htot2]; norm_num))
   -- Joint density factorisation against the (y, z) marginal: p3' = p(x|y,z) * p2
-  have hI := All_Eq_MulProbCond.of.PSpace_Joint hP
+  have hI := All_EqProb_Joint.SinglePSpacePi hP
   have hI3 : ∀ᵐ a ∂μ, ∀ᵐ b ∂ν, ∀ᵐ c ∂ξ,
       p3' (a, (b, c)) =
         π.condProb xyz (a, (b, c)) * p2 (b, c) := by

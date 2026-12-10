@@ -22,8 +22,8 @@ private lemma main
   (α β : Fin d → ℝ)
   (q k : Fin (d + d) → ℝ) :
 -- imply
-  Matrix.rotaryOn u v α *ᵥ q ⬝ᵥ Matrix.rotaryOn u v β *ᵥ k =
-    q ⬝ᵥ Matrix.rotaryOn u v (β - α) *ᵥ k := by
+  α.rotaryOn u v *ᵥ q ⬝ᵥ β.rotaryOn u v *ᵥ k =
+    q ⬝ᵥ (β - α).rotaryOn u v *ᵥ k := by
 -- proof
   have hdisj : ∀ i : Fin (d + d), (∃ t, u t = i) ∨ (∃ t, v t = i) := by
     intro i
@@ -33,8 +33,8 @@ private lemma main
     · exact Or.inr ⟨t, h.symm⟩
   have hmul := MulT_RotaryOn.eq.RotaryOn__Sub.of.All_EqSum__Add.All_OrAnyS_Eq.All_Ne.Injective.Injective hu hv huv hdisj hsum α β
   rw [← hmul, ← Matrix.mulVec_mulVec, dotProduct_comm]
-  exact (Matrix.dotProduct_transpose_mulVec (Matrix.rotaryOn u v α) q
-    (Matrix.rotaryOn u v β *ᵥ k)).symm
+  exact (Matrix.dotProduct_transpose_mulVec (α.rotaryOn u v) q
+    (β.rotaryOn u v *ᵥ k)).symm
 
 
 -- created on 2026-11-27

@@ -59,6 +59,8 @@ export const RULES = {
     'indent-odd': Q.indent,
     'indent-deep': Q.indent,
     'binder-auto-bound': null, // not an AGENTS.md rule (user request): omit `{α : Type*}` / `⦃α : Sort*⦄` / `{α : Type}` before `-- imply`
+    // not an AGENTS.md rule (user request): data-variable names must be one math letter (plus tail), or `x_length`
+    'binder-math-name': null,
     'binder-order': Q.order,
     'binder-dep-inst': Q.order,
     'binder-grouping': Q.order,
@@ -237,7 +239,7 @@ const STEPS = [
     [unicodeTypeNotation, 'unicode-type-notation'],
     [signatureRules, 'section-given', 'section-given-empty', 'section-imply', 'section-proof',
         'assign-by-proof', 'binder-nezero-fuse', 'binder-order', 'binder-dep-inst', 'binder-grouping',
-        'binder-auto-bound', 'default-arg-given', 'explicit-above-given', 'inst-under-given',
+        'binder-auto-bound', 'binder-math-name', 'default-arg-given', 'explicit-above-given', 'inst-under-given',
         'implicit-under-given', 'given-inst', 'prop-default-arg', 'given-implicit-dep',
         'given-prop-consecutive', 'given-hyp-index', 'redundant-set-ascription', 'binder-combine',
         'given-unused', 'inst-unused', 'imply-semicolon', 'imply-unused'],

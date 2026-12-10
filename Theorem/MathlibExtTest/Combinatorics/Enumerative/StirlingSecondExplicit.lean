@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Combinatorics/Enumerative/StirlingSecondExplicit.lean -/
 module
 
-public import Theorem.Finset.Enumerative.StirlingSecondExplicit
+public import Lemma.Finset.Enumerative.StirlingSecondExplicit
 open scoped BigOperators
 
 public section

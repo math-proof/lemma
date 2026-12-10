@@ -28,7 +28,7 @@ variable {X : Type*} [MetricSpace X]
 
 /-- The positive part of `u` evaluated at `f`: defined as `sup {u g | 0 ≤ g ≤ f}`. This is the
 classical construction used to extract the positive component in the Jordan decomposition. -/
-noncomputable def posPartSup (u : C₀Map X →L[ℝ] ℝ) (f : C₀Map X) : ℝ :=
+@[expose] noncomputable def posPartSup (u : C₀Map X →L[ℝ] ℝ) (f : C₀Map X) : ℝ :=
   sSup (posPartSet u f)
 
 end PosPartConstruction

@@ -1,6 +1,6 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.ParametricIntegral
-import Lemma.Random.EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+import Lemma.Random.SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
@@ -59,7 +59,7 @@ private lemma main
       (Filter.Eventually.of_forall fun u θ' _ => hBound θ' sₜ u)
       (h₁ sₜ)
       (Filter.Eventually.of_forall fun u θ' _ => ((h₀ sₜ u) θ').hasFDerivAt)
-  simp_rw [EqSMulProb_FderivLog_Prob_Fderiv_FunProb.of.All_All_Differentiable_FunPolProb.All_EqWithDensity
+  simp_rw [SMul_FderivRealFun_LogΠ.eq.FderivRealFun_Π.All_DifferentiableRealFun_Π
     (M := M) h₀ θ sₜ]
   have e := hF.fderiv
   have hint : (fun θ' => ∫ u, M.π θ' sₜ u ∂ReferenceMeasure.measure) =

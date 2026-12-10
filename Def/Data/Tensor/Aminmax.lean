@@ -33,6 +33,42 @@ def Tensor.aminmax [NeZero s.prod] (X : Tensor α s) (cmp : α → α → Prop) 
   else
     cast (by simp at h_dim; rw [EqEraseIdx.of.LeLength h_dim]) X
 
+private def ndArrayAminmaxValue (cmp : α → α → Prop) [DecidableRel cmp] :
+    (n : ℕ) → (n ≠ 0) → (Fin n → α) → α
+  | 0, h_n, _ => False.elim (h_n rfl)
+  | n + 1, _, f =>
+    if h_n : n = 0 then
+      f 0
+    else
+      let tail := ndArrayAminmaxValue cmp n h_n (fun i => f i.succ)
+      if cmp (f 0) tail then tail else f 0
+
+/-- Same reduction as `Tensor.aminmax`, indexed directly by the flat `NDArray` data. -/
+def NDArray.aminmax [NeZero s.prod] (X : NDArray α s) (cmp : α → α → Prop) [DecidableRel cmp] (dim : ℕ := s.length - 1) : NDArray α (s.eraseIdx dim) :=
+  if h_dim : dim < s.length then
+    ⟨fun q =>
+      let outer := (s.take dim).prod
+      let axis := s[dim]
+      let suffix := (s.drop (dim + 1)).prod
+      have h_drop : s.drop dim = s[dim] :: s.drop (dim + 1) :=
+        List.drop_eq_getElem_cons h_dim
+      have h_prod : s.prod = outer * (axis * suffix) := by
+        rw [← List.prod_take_mul_prod_drop s dim, h_drop, List.prod_cons]
+      have h_out : (s.eraseIdx dim).prod = outer * suffix := by
+        rw [List.eraseIdx_eq_take_drop_succ, List.prod_append_nat]
+      have h_axis : axis ≠ 0 := by
+        intro h_zero
+        apply NeZero.ne s.prod
+        rw [h_prod, h_zero]
+        simp
+      let p := (finProdFinEquiv (m := outer) (n := suffix)).symm (Fin.cast h_out q)
+      let x : Fin axis → α := fun a =>
+        X.data (Fin.cast h_prod.symm
+          (finProdFinEquiv (p.1, finProdFinEquiv (a, p.2))))
+      ndArrayAminmaxValue cmp axis h_axis x⟩
+  else
+    cast (by simp at h_dim; rw [EqEraseIdx.of.LeLength h_dim]) X
+
 /--
 Reduces the tensor along `dim` by returning the indices of the minimum/maximum values.
 Analogous to `Tensor.aminmax` but returns indices.

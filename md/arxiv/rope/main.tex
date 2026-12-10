@@ -41,7 +41,7 @@
 \small Project artifact: \href{https://github.com/math-proof/lemma}{github.com/math-proof/lemma}\\[0.4em]
 \small
 Relative:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}{softmax},
+\href{http://www.lemma.cn/lean/?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{softmax},
 \quad
 pairing:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}{$q^\top R_{n-m}k$},
@@ -163,7 +163,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}:
     \(\rot'(\alpha)^\top\rot'(\beta)=\rot'(\beta-\alpha)\).
   \item \textbf{Relative attention.}
-    \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}:
+    \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}:
     after applying \(\rot(\theta_i)\) to every query and key,
     each unnormalized attention weight depends on \(\rot(\theta_k-\theta_i)\),
     and under \(\theta_i=i\,\tau\) this matrix is
@@ -734,7 +734,8 @@ The RoPE attention map is
 
 \begin{theorem}[Relative softmax]
 \label{thm:soft}
-\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}.
+\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}.
+The certified statement is temperature-free: it is stated for \(\tilde Q=Q/\sqrt{d+d}\), so the scaling in~\eqref{eq:rope-attn} is applied to the query before the lemma is invoked.
 Under Definition~\ref{def:lin}, the map~\eqref{eq:rope-attn} equals
 \begin{equation}
   \label{eq:soft}
@@ -784,7 +785,7 @@ Second, the partition function is not rewritten with \(\Rel\): it remains
 The two forms are equal by the same pairing, but the certified identity only rewrites the weights that multiply \(V\).
 
 Equation~\eqref{eq:soft} is the sense in which ``RoPE is a relative position embedding'': after the rotations are applied, every unnormalized weight is an ordinary inner product of the unrotated query against a key that has been rotated by a matrix depending only on $k-i$.
-The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
+The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
 
 \section{Library structure}
 \label{sec:artifact}
@@ -792,7 +793,7 @@ The same reduction holds with $\rot'$ everywhere on the interleaved layout, by c
 Interactive visualizations of the public statements:
 \begin{itemize}[noitemsep]
   \item Relative softmax:
-    \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}
+    \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}
   \item RoFormer pairing~\eqref{eq:roformer-rel}:
     \lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}
   \item Conjugation \(R'=P^\top RP\):
@@ -840,7 +841,7 @@ Module & Content \\
 {\footnotesize\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul}} & Lemma~\ref{lem:ite} \\
 \texttt{Matrix.MulDotMul\_\_Rotary.eq.Dot\_MulRotarySub} & Theorem~\ref{thm:pair} \\
-{\footnotesize\lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft} \\
+{\footnotesize\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft} \\
 \hline
 \end{tabular}
 \end{table}
@@ -853,7 +854,7 @@ Figure~\ref{fig:deps} lists the import graph of the headline modules.
 \begin{figure}[ht]
 \footnotesize
 \begin{verbatim}
-Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS
+Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS
 |-- Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub
 |   `-- Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub...
 `-- Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul
@@ -895,7 +896,7 @@ Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\th
 
 \paragraph{Layout.}
 Both pairings are formalized (\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}, \lmod{Matrix.Rotary'.eq.Rotary}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
-Kernel realization (\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxDivMulStack_MulGetS__T_SqrtAdd.eq.Stack_DivSumS}) follow by conjugation.
+Kernel realization (\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}) follow by conjugation.
 The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
 
 \paragraph{Frequencies.}

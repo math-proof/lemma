@@ -13,3 +13,7 @@ Reduces the tensor along `dim` by taking the maximum value.
 def Tensor.max [NeZero s.prod] [LT α] [DecidableLT α] (X : Tensor α s) (dim : ℕ := s.length - 1) : Tensor α (s.eraseIdx dim) :=
   X.aminmax LT.lt dim
 
+/-- Same maximum reduction as `Tensor.max`, for `NDArray`. -/
+def NDArray.max [NeZero s.prod] [LT α] [DecidableLT α] (X : NDArray α s) (dim : ℕ := s.length - 1) : NDArray α (s.eraseIdx dim) :=
+  X.aminmax LT.lt dim
+

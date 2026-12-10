@@ -86,7 +86,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- Convert a lattice path to a SimpleDigraph.Path -/
-noncomputable def LatticePath'.toPath (path : LatticePath') (start : ℤ × ℤ) : 
+@[expose] noncomputable def LatticePath'.toPath (path : LatticePath') (start : ℤ × ℤ) : 
     SimpleDigraph.Path integerLattice where
   vertices := LatticePath'.toVertices path start
   nonempty := LatticePath'.toVertices_nonempty path start

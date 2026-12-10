@@ -35,7 +35,7 @@ public import Mathlib.Topology.Basic
 public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 public import Def.NumberTheory.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
 public import Theorem.Nat.Ramanujan.Part1Ch3Entry9IiGeneralizedbellgeneratingDefining
-public import Theorem.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
+public import Lemma.Nat.Ramanujan.Part1Ch3Section8Example4Integrable
 public import Def.NumberTheory.Ramanujan.Part1Ch3Section8Example4Integrable
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Calculus.Deriv.Add

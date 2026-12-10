@@ -85,7 +85,7 @@ variable {V : Type*} [DecidableEq V]
     
     This establishes that the two path representations are equivalent, which is the key
     step needed to bridge LGV1.lean's counting results with LGV2.lean's weighted results. -/
-noncomputable def latticePath'Equiv (start : ℤ × ℤ) :
+@[expose] noncomputable def latticePath'Equiv (start : ℤ × ℤ) :
     LatticePath' ≃ { p : SimpleDigraph.Path integerLattice // p.start = start } where
   toFun path := ⟨LatticePath'.toPath path start, LatticePath'.toPath_start path start⟩
   invFun p := pathToLatticePath' p.val

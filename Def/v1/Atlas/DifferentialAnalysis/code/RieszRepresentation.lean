@@ -7,8 +7,6 @@ public import Mathlib.MeasureTheory.Measure.Real
 public import Mathlib.MeasureTheory.Measure.LevyConvergence
 public import Mathlib.Topology.UrysohnsLemma
 public import Def.v1.Atlas.DifferentialAnalysis.code.JordanDecomposition.Part5
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.JordanDecomposition
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.MeasuresAndSigmaAlgebras
 public import Def.v1.Atlas.DifferentialAnalysis.code.MeasuresAndSigmaAlgebras.Part3
 
 
@@ -40,13 +38,13 @@ variable {X : Type*} [MetricSpace X] [LocallyCompactSpace X]
 
 /-- Restrict a positive continuous linear functional on `C₀(X, ℝ)` to the subspace of compactly
 supported continuous functions, producing a positive linear functional on `C_c(X, ℝ)`. -/
-def restrictPositiveCLFToCc
+@[expose] def restrictPositiveCLFToCc
     {X : Type*} [MetricSpace X] [LocallyCompactSpace X]
     [MeasurableSpace X] [BorelSpace X]
     (u : ZeroAtInftyContinuousMap X ℝ →L[ℝ] ℝ)
     (hu : ContinuousFunctions.IsPositiveFunctional u) :
     C_c(X, ℝ) →ₚ[ℝ] ℝ :=
-  MeasuresAndSigmaAlgebras.restrictC0ToCc u.toLinearMap (fun f hf => hu f hf)
+  restrictC0ToCc u.toLinearMap (fun f hf => hu f hf)
 
 end RieszRepresentation
 end

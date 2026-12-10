@@ -1,5 +1,4 @@
-import Def.Data.Tensor.Prod
-import Theorem.Data.Tensor.Functions
+import Def.Data.Tensor.Min
 open List
 
 
@@ -20,5 +19,23 @@ private lemma main
   ·
     rfl
 
+@[path]
+private lemma ndarray
+  [NeZero s.prod]
+  [LT α] [DecidableLT α]
+-- given
+  (h : s.length ≤ d)
+  (X : NDArray α s) :
+-- imply
+  X.min d = cast (congrArg (NDArray α) (EqEraseIdx.of.LeLength h).symm) X := by
+-- proof
+  unfold NDArray.min NDArray.aminmax
+  split_ifs with h_0
+  ·
+    omega
+  ·
+    rfl
+
 
 -- created on 2025-12-04
+-- updated on 2026-12-11

@@ -18,7 +18,7 @@ private lemma main
   (hsum : ∀ f : Fin (d + d) → ℝ, ∑ i, f i = ∑ t, f (u t) + ∑ t, f (v t))
   (φ : Fin d → ℝ) :
 -- imply
-  (Matrix.rotaryOn u v φ)⁻¹ = (Matrix.rotaryOn u v φ)ᵀ := by
+  (φ.rotaryOn u v)⁻¹ = (φ.rotaryOn u v)ᵀ := by
 -- proof
   apply Matrix.inv_eq_left_inv
   have hdisj : ∀ i : Fin (d + d), (∃ t, u t = i) ∨ (∃ t, v t = i) := by

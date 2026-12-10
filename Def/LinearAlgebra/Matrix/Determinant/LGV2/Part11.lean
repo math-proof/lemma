@@ -81,7 +81,7 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 
 variable {V : Type*} [DecidableEq V]
 
-noncomputable def PathTuple.otherPathsContainingFirstCrowded {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def PathTuple.otherPathsContainingFirstCrowded {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (pt : PathTuple D k A B) (hip : pt.isIntersecting) : Finset (Fin k) :=
   (pt.pathIndicesContaining (pt.firstCrowdedVertex hip)).filter 
     (fun j => j ≠ pt.minCrowdedPathIndex hip)

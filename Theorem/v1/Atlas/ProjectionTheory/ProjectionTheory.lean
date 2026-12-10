@@ -7,7 +7,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BKTLemma3
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.BSGProposition
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BorsukUlam
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BourgainCorollary
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.CellDecomposition
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.CellDecomposition
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.DilatedSumsetExpansion
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingLower
@@ -60,7 +60,7 @@ public import Lemma.Real.Atlas.v1.ProjectionTheory.code.HamSandwichFinite
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2BoundLineSum
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ParsevalFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.Plunnecke
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.RuzsaTriangle
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.RuzsaTriangle
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.SieveTheorem1S
 public import Theorem.v1.Atlas.ProjectionTheory.code.BKTSumProduct
 public import Theorem.v1.Atlas.ProjectionTheory.code.BKTTheorem

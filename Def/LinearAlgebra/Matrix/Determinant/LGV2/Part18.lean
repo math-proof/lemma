@@ -88,7 +88,7 @@ variable {V : Type*} [DecidableEq V]
     - A path has exactly b east-steps (x-coordinate goes from 0 to b)
     - A path is uniquely determined by which of its a steps are east-steps
     - This gives a bijection to b-element subsets of Fin a -/
-noncomputable def paths_equiv_powersetCard (a b : ℕ) :
+@[expose] noncomputable def paths_equiv_powersetCard (a b : ℕ) :
     (pathsFromTo integerLattice integerLattice_pathFinite (0, -(a : ℤ)) (b, -(b : ℤ))) ≃
       (Finset.powersetCard b (Finset.univ : Finset (Fin a))) := by
   -- The bijection: path ↔ set of east-step indices
@@ -142,7 +142,7 @@ The unit weight function assigns weight 1 to every arc. With this weight:
 
 
 /-- The unit arc weight function assigns 1 to every arc -/
-noncomputable def unitArcWeight : ArcWeight integerLattice ℤ :=
+@[expose] noncomputable def unitArcWeight : ArcWeight integerLattice ℤ :=
   fun _ _ _ => 1
 
 /-!
@@ -159,12 +159,12 @@ using the LGV lemma with Dyck paths.
 
 /-- The Catalan Hankel matrix of size k×k, where entry (i,j) is c_{i+j}.
     Uses Mathlib's `catalan` function directly. -/
-def catalanHankelMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℤ :=
+@[expose] def catalanHankelMatrix (k : ℕ) : Matrix (Fin k) (Fin k) ℤ :=
   Matrix.of fun i j => (catalan ((i : ℕ) + (j : ℕ)) : ℤ)
 
 /-- The explicit 7×7 Catalan Hankel matrix for native_decide.
     Using explicit matrix avoids timeout issues with `native_decide` on `catalanHankelMatrix 7`. -/
-def catalanHankelMatrix7 : Matrix (Fin 7) (Fin 7) ℤ := 
+@[expose] def catalanHankelMatrix7 : Matrix (Fin 7) (Fin 7) ℤ := 
   ![![1, 1, 2, 5, 14, 42, 132],
     ![1, 2, 5, 14, 42, 132, 429],
     ![2, 5, 14, 42, 132, 429, 1430],
@@ -179,7 +179,7 @@ def catalanHankelMatrix7 : Matrix (Fin 7) (Fin 7) ℤ :=
     A Dyck path from (0,0) to (2n,0) corresponds to a balanced sequence of n up-steps
     and n down-steps that never goes below the x-axis. A Dyck path is a lattice path
     that stays on or above the x-axis, where each step goes either up-right or down-right. -/
-def dyckDigraph : SimpleDigraph (ℤ × ℕ) where
+@[expose] def dyckDigraph : SimpleDigraph (ℤ × ℕ) where
   arc u v := (v.1 = u.1 + 1 ∧ v.2 = u.2 + 1) ∨
              (v.1 = u.1 + 1 ∧ v.2 + 1 = u.2 ∧ 0 < u.2)
   arc_irrefl := by
@@ -195,12 +195,12 @@ Infrastructure for connecting the Catalan Hankel matrix to the LGV lemma.
 
 
 /-- Unit arc weight for the Dyck digraph -/
-noncomputable def dyckUnitArcWeight : ArcWeight dyckDigraph ℤ :=
+@[expose] noncomputable def dyckUnitArcWeight : ArcWeight dyckDigraph ℤ :=
   fun _ _ _ => 1
 
 /-- Convert a Dyck path to a list of DyckSteps.
     Each arc (x,y) → (x+1,y+1) becomes U, each arc (x,y) → (x+1,y-1) becomes D. -/
-def dyckPathToSteps (p : SimpleDigraph.Path dyckDigraph) : List DyckStep :=
+@[expose] def dyckPathToSteps (p : SimpleDigraph.Path dyckDigraph) : List DyckStep :=
   (List.finRange (p.vertices.length - 1)).map fun ⟨i, hi⟩ =>
     have hi' : i + 1 < p.vertices.length := by omega
     let u := p.vertices.get ⟨i, Nat.lt_of_succ_lt hi'⟩

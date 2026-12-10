@@ -14,7 +14,7 @@ public import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticLinearAlgebra.Part
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticStandardBasis
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HamiltonianVectorFields
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticEvenDim
 public import Theorem.v1.Atlas.GeometryOfManifolds.code.SymplecticStandardBasis
 public import Def.v1.Atlas.GeometryOfManifolds.code.HamiltonianVectorFields.Part3
 

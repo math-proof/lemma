@@ -1,4 +1,4 @@
-import Lemma.Random.EqProbJoint.All_Eq_Mul_MulProbSCond.of.All_CondIndep.All_CondIndep.EqMeasureCount.EqMeasureCount.All_Measurable.All_Measurable
+import Lemma.Random.Prob_JointGetS_Slice.eq.Prob.et.All_EqProb_JointGetS_SliceAdd_1MulProb_JointGetS_Slice_MulProbS_Cond.All_CondIndep_JointGetS_Slice.All_CondIndep_JointGetS_Slice.All_Measurable.All_Measurable
 import Lemma.Random.Prob.eq.Mul_ProbS.Prob.eq.Mul_MulProbS.of.CondIndep.CondIndep
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
@@ -72,7 +72,7 @@ private lemma mdp
         ℙ[π](a[i] = «\sf{a}»[i] | s[i] = «\sf{s}»[i]) * ℙ[π](s[i + 1] = «\sf{s}»[i + 1] | s[i] = «\sf{s}»[i] ∧ a[i] = «\sf{a}»[i]) := by
 -- proof
   intro _ _ _ _
-  obtain ⟨h₀, h₁⟩ := EqProbJoint.All_Eq_Mul_MulProbSCond.of.All_CondIndep.All_CondIndep.EqMeasureCount.EqMeasureCount.All_Measurable.All_Measurable
+  obtain ⟨h₀, h₁⟩ := Prob_JointGetS_Slice.eq.Prob.et.All_EqProb_JointGetS_SliceAdd_1MulProb_JointGetS_Slice_MulProbS_Cond.All_CondIndep_JointGetS_Slice.All_CondIndep_JointGetS_Slice.All_Measurable.All_Measurable
     («\sf{s}» := «\sf{s}») («\sf{a}» := «\sf{a}») hs ha hpol htrans
   simp only [fun_getElem]
   induction t with

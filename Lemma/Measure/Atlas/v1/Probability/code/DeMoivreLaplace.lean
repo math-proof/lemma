@@ -1,17 +1,17 @@
+module
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Probability.DeMoivreLaplace.Part2
+
+
 open MeasureTheory ProbabilityTheory Filter
 open scoped unitInterval NNReal Topology Real
 
-
-namespace ProbabilityTheory
-
 /--
-[charFun_stdNormal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma charFun_stdNormal
+private lemma main
   {t : ℝ} :
 -- imply
   charFun (gaussianReal 0 (1 : NNReal)) t = Complex.exp (-(t ^ 2 / 2)) := by
@@ -19,22 +19,18 @@ lemma charFun_stdNormal
   rw [charFun_gaussianReal]
   simp [NNReal.coe_one]
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [charFun_map_affine](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma charFun_map_affine
+private lemma charFun_map_affine
   {μ : Measure ℝ}
   {a s t : ℝ} :
 -- imply
   charFun (μ.map (fun x => (x - a) / s)) t = charFun μ (t * s⁻¹) * Complex.exp (↑(-(a * (t * s⁻¹))) * Complex.I) := by
 -- proof
   have decomp : μ.map (fun x => (x - a) / s) =
-    (μ.map (fun x => x + (-a))).map (fun x => s⁻¹ * x) := by
+    (μ.map (fun x => x + -a)).map (fun x => s⁻¹ * x) := by
     rw [Measure.map_map (by fun_prop) (by fun_prop)]
     congr 1; ext x; simp [Function.comp, sub_eq_add_neg, div_eq_mul_inv, mul_comm]
   rw [decomp, charFun_map_mul, charFun_map_add_const]
@@ -45,21 +41,17 @@ lemma charFun_map_affine
     simp only [RCLike.toInnerProductSpaceReal, Inner.rclikeToReal]
     simp [RCLike.inner_apply, mul_comm]
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [binomial_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma binomial_measure_singleton
+private lemma binomial_measure_singleton
   {n k : ℕ}
   {p : I}
 -- given
   (hk : k ≤ n) :
 -- imply
-  (binomial n p) {k} = n.choose k * (unitInterval.toNNReal p) ^ k * (unitInterval.toNNReal (σ p)) ^ (n - k) := by
+  (binomial n p) {k} = n.choose k * unitInterval.toNNReal p ^ k * unitInterval.toNNReal (σ p) ^ (n - k) := by
 -- proof
   unfold binomial
   rw [Measure.map_apply (by fun_prop) (by measurability)]
@@ -105,15 +97,11 @@ lemma binomial_measure_singleton
   rw [hae_eq, hsum, Finset.sum_congr rfl hterm, Finset.sum_const]
   rw [Finset.card_powersetCard]; simp; ring
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [binomial_singleton_of_gt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma binomial_singleton_of_gt
+private lemma binomial_singleton_of_gt
   {n k : ℕ}
   {p : I}
 -- given
@@ -138,15 +126,11 @@ lemma binomial_singleton_of_gt
         omega
     _ = 0 := hae
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [integrable_binomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma integrable_binomial_measure
+private lemma integrable_binomial_measure
   {n : ℕ}
   {p : I}
   {f : ℕ → ℂ} :
@@ -166,15 +150,11 @@ lemma integrable_binomial_measure
       rw [ENNReal.sum_lt_top]; intro k _
       exact ENNReal.mul_lt_top (by finiteness) (measure_lt_top _ _)
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [binomial_singleton_toReal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma binomial_singleton_toReal
+private lemma binomial_singleton_toReal
   {n k : ℕ}
   {p : I}
 -- given
@@ -187,15 +167,11 @@ lemma binomial_singleton_toReal
     ENNReal.toReal_natCast, ENNReal.coe_toReal, ENNReal.coe_toReal]
   simp [unitInterval.coe_toNNReal]
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [integral_binomial_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma integral_binomial_eq_sum
+private lemma integral_binomial_eq_sum
   {n : ℕ}
   {p : I}
   {f : ℕ → ℂ} :
@@ -216,20 +192,16 @@ lemma integral_binomial_eq_sum
       rw [binomial_singleton_toReal (by omega), Complex.real_smul]
       push_cast; ring
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [charFun_binomial_real](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma charFun_binomial_real
+private lemma charFun_binomial_real
   {n : ℕ}
   {p : I}
   {t : ℝ} :
 -- imply
-  charFun Bin(ℝ, n, p) t = ((1 - (p : ℝ)) + (p : ℝ) * Complex.exp (↑t * Complex.I)) ^ n := by
+  charFun Bin(ℝ, n, p) t = (1 - (p : ℝ) + (p : ℝ) * Complex.exp (↑t * Complex.I)) ^ n := by
 -- proof
   have h1 : charFun Bin(ℝ, n, p) t =
     ∫ k, Complex.exp (↑(↑k * t) * Complex.I) ∂(binomial n p) := by
@@ -241,7 +213,7 @@ lemma charFun_binomial_real
     simp [RCLike.inner_apply, mul_comm]
   rw [h1, integral_binomial_eq_sum]
   set pe : ℂ := ((p : ℝ) : ℂ) * Complex.exp (↑t * Complex.I)
-  set q : ℂ := ((1 - (p : ℝ)) : ℂ)
+  set q : ℂ := (1 - (p : ℝ) : ℂ)
   rw [show q + pe = pe + q from add_comm q pe]
   rw [Commute.add_pow (Commute.all pe q)]
   apply Finset.sum_congr rfl
@@ -251,35 +223,27 @@ lemma charFun_binomial_real
     Complex.exp_nat_mul]
   push_cast; ring
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [charFun_standardizedBinomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma charFun_standardizedBinomial
+private lemma charFun_standardizedBinomial
   {n : ℕ}
   {p : I}
   {t : ℝ} :
 -- imply
-  let s := √(↑n * ↑p * (1 - ↑p))
+  let s := Real.sqrt (↑n * ↑p * (1 - ↑p))
   charFun (standardizedBinomial n p) t = charFun Bin(ℝ, n, p) (t * s⁻¹) * Complex.exp (↑(-(↑n * (↑p : ℝ) * (t * s⁻¹))) * Complex.I) := by
 -- proof
   intro s
   unfold standardizedBinomial
   exact charFun_map_affine
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [exp_taylor2_err](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma exp_taylor2_err
+private lemma exp_taylor2_err
   {z : ℂ}
 -- given
   (hz : ‖z‖ ≤ 1) :
@@ -297,15 +261,11 @@ lemma exp_taylor2_err
     _ ≤ ‖z‖ ^ 3 * 2 := by gcongr; norm_num
     _ = 2 * ‖z‖ ^ 3 := by ring
 
-end ProbabilityTheory
-
-namespace ProbabilityTheory
-
 /--
 [tendsto_charFun_standardizedBinomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma tendsto_charFun_standardizedBinomial
+private lemma tendsto_charFun_standardizedBinomial
   {p : I}
   {t : ℝ}
 -- given
@@ -320,19 +280,19 @@ lemma tendsto_charFun_standardizedBinomial
   have hpp_pos : 0 < pp := hp₀
   have hpq_pos : 0 < pp * qq := mul_pos hpp_pos hqq_pos
   set B : ℕ → ℂ := fun n =>
-    let s := √(↑n * pp * qq)
+    let s := Real.sqrt (↑n * pp * qq)
     let u := t * s⁻¹
     ↑qq * Complex.exp (↑(-(pp * u)) * Complex.I) +
       ↑pp * Complex.exp (↑(qq * u) * Complex.I)
-  suffices h_conv : Tendsto (fun n => (B n) ^ n) atTop (𝓝 (Complex.exp (-(t ^ 2 / 2)))) by
+  suffices h_conv : Tendsto (fun n => B n ^ n) atTop (𝓝 (Complex.exp (-(t ^ 2 / 2)))) by
     apply h_conv.congr
     intro n
     simp only [B]
     rw [charFun_standardizedBinomial, charFun_binomial_real]
-    set s := √(↑n * pp * qq)
+    set s := Real.sqrt (↑n * pp * qq)
     set u := t * s⁻¹
     show (↑qq * Complex.exp (↑(-(pp * u)) * Complex.I) + ↑pp * Complex.exp (↑(qq * u) * Complex.I)) ^ n =
-      ((1 - pp) + pp * Complex.exp (↑u * Complex.I)) ^ n *
+      (1 - pp + pp * Complex.exp (↑u * Complex.I)) ^ n *
         Complex.exp (↑(-(↑n * pp * u)) * Complex.I)
     rw [show (↑(-(↑n * pp * u)) : ℂ) * Complex.I = ↑n * (↑(-(pp * u)) * Complex.I) by push_cast; ring]
     rw [Complex.exp_nat_mul, ← mul_pow]
@@ -351,7 +311,7 @@ lemma tendsto_charFun_standardizedBinomial
   rw [Asymptotics.isLittleO_iff]
   intro ε hε
   set K := 2 * |t| ^ 3 / (pp * qq) ^ (3/2 : ℝ)
-  have hN_bound : ∀ᶠ (n : ℕ) in atTop, |t| / √(↑n * (pp * qq)) ≤ 1 := by
+  have hN_bound : ∀ᶠ (n : ℕ) in atTop, |t| / Real.sqrt (↑n * (pp * qq)) ≤ 1 := by
     filter_upwards [Filter.eventually_ge_atTop (⌈t ^ 2 / (pp * qq)⌉.toNat + 1)] with n hn
     rw [div_le_one (Real.sqrt_pos.mpr (mul_pos (Nat.cast_pos.mpr (by omega)) hpq_pos))]
     rw [← Real.sqrt_sq_eq_abs]
@@ -366,7 +326,7 @@ lemma tendsto_charFun_standardizedBinomial
       exact_mod_cast hnat
     have hceil_le_n : (⌈t ^ 2 / (pp * qq)⌉ : ℝ) ≤ (n : ℝ) := hto.trans hnR
     exact hceil.trans (mul_le_mul_of_nonneg_right hceil_le_n (le_of_lt hpq_pos))
-  have hK_bound : ∀ᶠ (n : ℕ) in atTop, K / √n ≤ ε := by
+  have hK_bound : ∀ᶠ (n : ℕ) in atTop, K / Real.sqrt n ≤ ε := by
     filter_upwards [Filter.eventually_ge_atTop (⌈(K / ε) ^ 2⌉.toNat + 1)] with n hn
     have hn_pos : 0 < n := by omega
     rw [div_le_iff₀ (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn_pos))]
@@ -376,11 +336,11 @@ lemma tendsto_charFun_standardizedBinomial
         _ ≤ ↑(⌈(K / ε) ^ 2⌉.toNat) := by exact_mod_cast Int.self_le_toNat _
         _ ≤ ↑n := by exact_mod_cast this
     calc K ≤ K / ε * ε := by rw [div_mul_cancel₀]; exact ne_of_gt hε
-      _ ≤ √(↑n) * ε := by
+      _ ≤ Real.sqrt ↑n * ε := by
         gcongr; exact Real.le_sqrt_of_sq_le h1
-      _ = ε * √(↑n) := mul_comm _ _
+      _ = ε * Real.sqrt ↑n := mul_comm _ _
   filter_upwards [hN_bound, hK_bound, Filter.eventually_ge_atTop 1] with n hsmall hK_small hn_pos
-  set sig := √(↑n * pp * qq) with hsig_def
+  set sig := Real.sqrt (↑n * pp * qq) with hsig_def
   set u := t * sig⁻¹ with hu_def
   set a : ℂ := ↑(-(pp * u)) * Complex.I with ha_def
   set b : ℂ := ↑(qq * u) * Complex.I with hb_def
@@ -405,7 +365,7 @@ lemma tendsto_charFun_standardizedBinomial
     have h : (qq * (-(pp * u) ^ 2 / 2) + pp * (-(qq * u) ^ 2 / 2) : ℝ) = -(t ^ 2 / 2) / ↑n := by
       show qq * (-(pp * (t * sig⁻¹)) ^ 2 / 2) + pp * (-(qq * (t * sig⁻¹)) ^ 2 / 2) = -(t ^ 2 / 2) / ↑n
       rw [hqq]; rw [hqq] at hsig_sq; field_simp; rw [hsig_sq]; ring
-    have := congr_arg (fun (x : ℝ) => (x : ℂ)) h
+    have := congr_arg (fun x : ℝ => (x : ℂ)) h
     simp only [Complex.ofReal_add, Complex.ofReal_mul, Complex.ofReal_neg, Complex.ofReal_pow,
       Complex.ofReal_div, Complex.ofReal_natCast, Complex.ofReal_ofNat] at this
     convert this using 1 <;> push_cast <;> ring
@@ -414,11 +374,11 @@ lemma tendsto_charFun_standardizedBinomial
     have hexp_b : Complex.exp b = 1 + b + b ^ 2 / 2 + R_b := by simp [R_b]
     rw [hB_unfold, hexp_a, hexp_b]
     have : ↑qq * (1 + a + a ^ 2 / 2 + R_a) + ↑pp * (1 + b + b ^ 2 / 2 + R_b) - (1 + z₀ / ↑↑n) =
-      (↑qq + ↑pp - 1) + (↑qq * a + ↑pp * b) + (↑qq * (a ^ 2 / 2) + ↑pp * (b ^ 2 / 2) - z₀ / ↑↑n) +
+      ↑qq + ↑pp - 1 + (↑qq * a + ↑pp * b) + (↑qq * (a ^ 2 / 2) + ↑pp * (b ^ 2 / 2) - z₀ / ↑↑n) +
       (↑qq * R_a + ↑pp * R_b) := by ring
     rw [this, hqq_pp, hlin, hquad]; ring
   have hsmall_sig : |t| / sig ≤ 1 := by
-    rwa [show sig = √(↑n * (pp * qq)) from by rw [hsig_def]; ring_nf]
+    rwa [show sig = Real.sqrt (↑n * (pp * qq)) by rw [hsig_def]; ring_nf]
   have hu_abs : |u| = |t| / sig := by
     rw [hu_def, abs_mul, abs_inv, abs_of_pos hsig_pos, div_eq_mul_inv]
   have ha_norm : ‖a‖ ≤ 1 := by
@@ -468,40 +428,36 @@ lemma tendsto_charFun_standardizedBinomial
     _ ≤ ε * (1 / ↑n) := by
       have hn_pos_r : (0 : ℝ) < ↑n := hn_pos'
       rw [div_pow, mul_div, mul_one_div, div_le_div_iff₀ (pow_pos hsig_pos 3) hn_pos_r]
-      rw [show sig ^ 3 = sig * sig ^ 2 from by ring, hsig_sq]
-      have hK_le : K ≤ ε * √(↑n) := by
-        have hK_rewrite : K = K / √(↑n) * √(↑n) := by
+      rw [show sig ^ 3 = sig * sig ^ 2 by ring, hsig_sq]
+      have hK_le : K ≤ ε * Real.sqrt ↑n := by
+        have hK_rewrite : K = K / Real.sqrt ↑n * Real.sqrt ↑n := by
           rw [div_mul_cancel₀ _ (ne_of_gt (Real.sqrt_pos.mpr hn_pos_r))]
         rw [hK_rewrite]
         gcongr
       have h2t3 : 2 * |t| ^ 3 = K * (pp * qq) ^ (3/2 : ℝ) := by
         simp only [K]; field_simp
-      have hrpow : (pp * qq) ^ (3/2 : ℝ) = √(pp * qq) * (pp * qq) := by
-        rw [Real.sqrt_eq_rpow, show (3 : ℝ)/2 = 1/2 + 1 from by norm_num,
+      have hrpow : (pp * qq) ^ (3/2 : ℝ) = Real.sqrt (pp * qq) * (pp * qq) := by
+        rw [Real.sqrt_eq_rpow, show (3 : ℝ)/2 = 1/2 + 1 by norm_num,
           Real.rpow_add hpq_pos, Real.rpow_one]
-      have hsig_eq : sig = √(↑n * (pp * qq)) := by
+      have hsig_eq : sig = Real.sqrt (↑n * (pp * qq)) := by
         rw [← Real.sqrt_sq hsig_pos.le, hsig_sq]; ring_nf
-      have hsqrt_prod : √(↑n) * √(pp * qq) = sig := by
+      have hsqrt_prod : Real.sqrt ↑n * Real.sqrt (pp * qq) = sig := by
         rw [hsig_eq, ← Real.sqrt_mul hn_pos_r.le]
-      have hkey : √(↑n) * (pp * qq) ^ (3/2 : ℝ) * ↑n = sig * (↑n * pp * qq) := by
-        rw [hrpow, show √(↑n) * (√(pp * qq) * (pp * qq)) * ↑n =
-          (√(↑n) * √(pp * qq)) * (pp * qq) * ↑n from by ring,
+      have hkey : Real.sqrt ↑n * (pp * qq) ^ (3/2 : ℝ) * ↑n = sig * (↑n * pp * qq) := by
+        rw [hrpow, show Real.sqrt ↑n * (Real.sqrt (pp * qq) * (pp * qq)) * ↑n =
+          Real.sqrt ↑n * Real.sqrt (pp * qq) * (pp * qq) * ↑n from by ring,
           hsqrt_prod]; ring
       calc 2 * |t| ^ 3 * ↑n
         = K * (pp * qq) ^ (3/2 : ℝ) * ↑n := by rw [h2t3]
-        _ ≤ (ε * √(↑n)) * (pp * qq) ^ (3/2 : ℝ) * ↑n := by gcongr
-        _ = ε * (√(↑n) * (pp * qq) ^ (3/2 : ℝ) * ↑n) := by ring
+        _ ≤ ε * Real.sqrt ↑n * (pp * qq) ^ (3/2 : ℝ) * ↑n := by gcongr
+        _ = ε * (Real.sqrt ↑n * (pp * qq) ^ (3/2 : ℝ) * ↑n) := by ring
         _ = ε * (sig * (↑n * pp * qq)) := by rw [hkey]
-
-end ProbabilityTheory
-
-namespace ProbabilityTheory
 
 /--
 [deMoivreLaplace_clt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/DeMoivreLaplace.lean)
 -/
 @[path]
-lemma deMoivreLaplace_clt
+private lemma deMoivreLaplace_clt
   {p : I}
 -- given
   (hp₀ : (0 : ℝ) < p)
@@ -513,7 +469,7 @@ lemma deMoivreLaplace_clt
   intro t
   have hcf : charFun (↑stdNormalProb : Measure ℝ) t = Complex.exp (-(t ^ 2 / 2)) := by
     show charFun (gaussianReal 0 1) t = _
-    exact charFun_stdNormal
+    exact main
   have hcf_n : ∀ n, charFun (↑(standardizedBinomialProb n p) : Measure ℝ) t =
     charFun (standardizedBinomial n p) t := by
     intro n
@@ -521,7 +477,5 @@ lemma deMoivreLaplace_clt
   simp_rw [hcf_n, hcf]
   exact tendsto_charFun_standardizedBinomial hp₀ hp₁
 
-end ProbabilityTheory
-
-
 -- created on 2026-10-23
+-- updated on 2026-12-10

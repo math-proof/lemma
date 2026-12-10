@@ -38,16 +38,17 @@ set_option maxHeartbeats 800000 in
 lemma intValuation_algebraMap_eq
     {R : Type*} [CommRing R] [IsDedekindDomain R]
     {S : Type*} [CommRing S] [IsDedekindDomain S] [Algebra R S] [FaithfulSMul R S]
-    (P : HeightOneSpectrum R) (Q : HeightOneSpectrum S) [Q.asIdeal.LiesOver P.asIdeal]
+    (P : IsDedekindDomain.HeightOneSpectrum R) (Q : IsDedekindDomain.HeightOneSpectrum S)
+    [Q.asIdeal.LiesOver P.asIdeal]
     (r : R) :
     Q.intValuation (algebraMap R S r) =
-      (P.intValuation r) ^ (Ideal.ramificationIdx P.asIdeal Q.asIdeal) := by
+      (P.intValuation r) ^ (Ideal.ramificationIdx' P.asIdeal Q.asIdeal) := by
   classical
   by_cases hr : r = 0
   · subst hr
     simp only [map_zero]
-    have he : Ideal.ramificationIdx P.asIdeal Q.asIdeal ≠ 0 :=
-      Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver Q.asIdeal P.ne_bot
+    have he : Ideal.ramificationIdx' P.asIdeal Q.asIdeal ≠ 0 :=
+      Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver Q.asIdeal P.ne_bot
     exact (zero_pow he).symm
   have hsr : algebraMap R S r ≠ 0 := by
     intro h
@@ -66,12 +67,12 @@ lemma intValuation_algebraMap_eq
   have hQirr : Irreducible Q.asIdeal := Q.irreducible
   set n := Multiset.count P.asIdeal
     (UniqueFactorizationMonoid.normalizedFactors (Ideal.span {r}))
-  set e := Ideal.ramificationIdx P.asIdeal Q.asIdeal
+  set e := Ideal.ramificationIdx' P.asIdeal Q.asIdeal
   have hcount : Multiset.count Q.asIdeal (UniqueFactorizationMonoid.normalizedFactors
       (Ideal.map (algebraMap R S) (Ideal.span {r}))) = e * n := by
     have h1 : emultiplicity Q.asIdeal (Ideal.map (algebraMap R S) (Ideal.span {r})) =
         ↑e * emultiplicity P.asIdeal (Ideal.span {r}) :=
-      Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx_mul
+      Ideal.IsDedekindDomain.emultiplicity_map_eq_ramificationIdx'_mul
         (by rwa [ne_eq, ← Ideal.zero_eq_bot]) hPirr hQirr Q.ne_bot
     rw [UniqueFactorizationMonoid.emultiplicity_eq_count_normalizedFactors hQirr
           (by rwa [ne_eq, ← Ideal.zero_eq_bot] :
@@ -94,10 +95,11 @@ theorem valuation_extends_with_ramificationIdx
     (L : Type*) [Field L] [Algebra S L] [IsFractionRing S L]
     [Algebra R L] [IsScalarTower R S L]
     [Algebra K L] [IsScalarTower R K L]
-    (P : HeightOneSpectrum R) (Q : HeightOneSpectrum S) [Q.asIdeal.LiesOver P.asIdeal]
+    (P : IsDedekindDomain.HeightOneSpectrum R) (Q : IsDedekindDomain.HeightOneSpectrum S)
+    [Q.asIdeal.LiesOver P.asIdeal]
     (x : K) :
     Q.valuation L (algebraMap K L x) =
-      (P.valuation K x) ^ (Ideal.ramificationIdx P.asIdeal Q.asIdeal) := by
+      (P.valuation K x) ^ (Ideal.ramificationIdx' P.asIdeal Q.asIdeal) := by
   obtain ⟨⟨a, ⟨b, hb⟩⟩, rfl⟩ := IsLocalization.mk'_surjective (nonZeroDivisors R) x
   simp only
   rw [P.valuation_of_mk', IsFractionRing.mk'_eq_div, map_div₀, Valuation.map_div]

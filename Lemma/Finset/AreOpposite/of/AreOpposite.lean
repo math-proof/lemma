@@ -1,13 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.Buildings.code.Building.Spherical
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.Buildings.code.Building.Spherical
 
 
 /--
 [areOpposite_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/Spherical.lean)
 -/
 @[path]
-lemma areOpposite_symm
+private lemma main
   [DecidableEq V]
   {K : SimplicialComplex V}
   {C D : Finset V}
@@ -18,7 +18,7 @@ lemma areOpposite_symm
 -- proof
   obtain ⟨hC, hD, hmax⟩ := h
   refine ⟨hD, hC, fun C' D' hC' hD' => ?_⟩
-  rw [galleryDist_comm K D C]
+  rw [galleryDist_comm (K := K) (C := D) (D := C)]
   exact hmax C' D' hC' hD'
 
 private lemma SimplicialComplex.mem_chambers_iff
@@ -37,7 +37,7 @@ private lemma SimplicialComplex.chambers_subset_faces
   K.chambers ⊆ K.faces := by
 -- proof
   intro C hC
-  exact ((K.mem_chambers_iff C).mp hC).1
+  exact (K.mem_chambers_iff.mp hC).1
 
 private lemma Building.IsSpherical.finite_chambers
   [DecidableEq V]
@@ -47,10 +47,11 @@ private lemma Building.IsSpherical.finite_chambers
   (hsph : b.IsSpherical)
   (hA : A ∈ b.apartmentSystem.apartments) :
 -- imply
-  Set.Finite (A.chambers) := by
+  Set.Finite A.chambers := by
 -- proof
   apply Set.Finite.subset (hsph A hA)
   exact A.chambers_subset_faces
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-10

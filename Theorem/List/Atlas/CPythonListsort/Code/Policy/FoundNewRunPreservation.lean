@@ -5,7 +5,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.CPythonListsort.Code.Policy.PendingLayout
 public import Def.CPythonListsort.Code.Policy.StackPowers
 public import Def.CPythonListsort.Code.Policy.BoundaryPowerGeometry
-public import Theorem.List.Atlas.CPythonListsort.Code.Policy.BoundaryPowerGeometry
+public import Lemma.List.Atlas.CPythonListsort.Code.Policy.BoundaryPowerGeometry
 public import Def.CPythonListsort.Code.Equivalence.PowerloopResults.Part2
 public import Structure.CPythonListsort.Code.Transcription.MergeAt
 public import Def.CPythonListsort.Code.Transcription.MergeAt.Part3

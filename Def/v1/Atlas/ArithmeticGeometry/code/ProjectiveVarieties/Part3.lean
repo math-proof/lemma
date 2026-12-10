@@ -86,7 +86,7 @@ open scoped LinearAlgebra.Projectivization
 
 namespace ProjectiveClosure
 
-variable {n : ℕ} {R : Type*} [CommSemiring R]
+variable {n : ℕ} {R : Type*} [CommSemiring R] (k : Type*) [Field k]
 
 /-- Homogenization with respect to a new variable $X_0$: given
 $f \in R[X_1, \ldots, X_n]$ of degree $d$, produce the homogeneous polynomial
@@ -96,7 +96,7 @@ def homogenize (f : MvPolynomial (Fin n) R) : MvPolynomial (Fin (n + 1)) R :=
   f.support.sum fun m =>
     MvPolynomial.monomial
       (m.mapDomain Fin.succ + Finsupp.single 0 (d - (m.sum fun _ e => e)))
-      (MvPolynomial.coeff m f)
+      (f.coeff m)
 
 
 /-- Image of an ideal $I$ under homogenization, as a set of homogeneous

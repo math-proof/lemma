@@ -20,7 +20,7 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Theorem.Set.ImageIioDiv_2.eq.InterSetOfEven_Iio
-public import Theorem.Set.Interval.Finset.Basic
+public import Lemma.Set.Interval.Finset.Basic
 public import Instance.Data.Set.Interval
 public import Mathlib.Order.Interval.Finset.Nat
 public import Mathlib.Order.Interval.Set.Nat

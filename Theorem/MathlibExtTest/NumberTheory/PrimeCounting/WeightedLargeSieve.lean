@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.PrimeCounting.WeightedLargeSieve
-public import Theorem.Nat.PrimeCounting.WeightedLargeSieve
+public import Lemma.Nat.PrimeCounting.WeightedLargeSieve
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 

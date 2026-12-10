@@ -86,22 +86,22 @@ variable {V : Type*} [DecidableEq V] {K : Type*} [CommRing K]
 variable {V : Type*} [DecidableEq V]
 
 /-- The sign of a path tuple with permutation is (-1)^σ -/
-def signOfPathTupleWithPerm {D : SimpleDigraph V} {k : ℕ}
+@[expose] def signOfPathTupleWithPerm {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (sp : pathTupleWithPerm (D := D) A B) : ℤˣ :=
   Equiv.Perm.sign sp.1
 
 /-- The weight of a path tuple with permutation -/
-noncomputable def weightOfPathTupleWithPerm {D : SimpleDigraph V} {k : ℕ}
+@[expose] noncomputable def weightOfPathTupleWithPerm {D : SimpleDigraph V} {k : ℕ}
     {A B : kVertex V k} (w : ArcWeight D K) (sp : pathTupleWithPerm (D := D) A B) : K :=
   pathTupleWeight w sp.2.paths
 
 /-- The index of the first occurrence of a vertex in a path's vertex list -/
-def firstIndexIn {D : SimpleDigraph V} (p : SimpleDigraph.Path D) (v : V) : ℕ :=
+@[expose] def firstIndexIn {D : SimpleDigraph V} (p : SimpleDigraph.Path D) (v : V) : ℕ :=
   p.vertices.findIdx (· = v)
 
 /-- Split a path at a vertex v, returning (head ending at v, tail starting at v).
     The head includes v, the tail starts at v. -/
-noncomputable def SimpleDigraph.Path.splitAt {D : SimpleDigraph V} (p : SimpleDigraph.Path D) 
+@[expose] noncomputable def SimpleDigraph.Path.splitAt {D : SimpleDigraph V} (p : SimpleDigraph.Path D) 
     (v : V) (hv : v ∈ p.vertices) : SimpleDigraph.Path D × SimpleDigraph.Path D :=
   let idx := p.vertices.findIdx (· = v)
   let head := p.vertices.take (idx + 1)

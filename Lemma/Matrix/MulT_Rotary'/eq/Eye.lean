@@ -1,5 +1,6 @@
 import Lemma.Matrix.EqRotary'01
 import Lemma.Matrix.MulT_Rotary'.eq.Rotary'__Sub
+import Def.FunctionFin_Real.Matrix_Fin_Real
 open Matrix
 open scoped Matrix
 
@@ -11,10 +12,11 @@ private lemma main
 -- given
   (θ : Fin d → ℝ) :
 -- imply
-  (Matrix.rotary' θ)ᵀ * Matrix.rotary' θ = 1 := by
+  (θ.rotary')ᵀ * θ.rotary' = 1 := by
 -- proof
   rw [MulT_Rotary'.eq.Rotary'__Sub]
   simp [EqRotary'01]
 
 
 -- created on 2023-06-16
+-- updated on 2026-12-10

@@ -80,8 +80,12 @@ theorem geneuclidSevenRepresentatives_subset [Fact (Nat.Prime 7)] [NeZero 7]
   rcases hu with rfl | rfl | rfl | rfl | rfl
   all_goals
     apply geneuclid_squarefree_mem_units_of_primeFactors 7 l hmin
-    · apply geneuclid_squarefree_thirty.squarefree_of_dvd
-      norm_num
+    · have hsf : Squarefree 30 := by
+        rw [show 30 = (2 * 3) * 5 by norm_num, Nat.squarefree_mul (by decide),
+          Nat.squarefree_mul (by decide)]
+        exact ⟨⟨Nat.prime_two.squarefree, Nat.prime_three.squarefree⟩,
+          Nat.prime_five.squarefree⟩
+      exact hsf.squarefree_of_dvd (by norm_num)
     · intro p hp
       apply geneuclid_prime_lt_seven_of_dvd_thirty (Nat.prime_of_mem_primeFactors hp)
       exact (Nat.dvd_of_mem_primeFactors hp).trans (by norm_num)
@@ -95,8 +99,14 @@ theorem geneuclidThirteenRepresentatives_subset [Fact (Nat.Prime 13)] [NeZero 13
   rcases hu with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
   all_goals
     apply geneuclid_squarefree_mem_units_of_primeFactors 13 l hmin
-    · apply geneuclid_squarefree_two_thousand_three_hundred_ten.squarefree_of_dvd
-      norm_num
+    · have hsf : Squarefree 2310 := by
+        rw [show 2310 = (((2 * 3) * 5) * 7) * 11 by norm_num,
+          Nat.squarefree_mul (by decide), Nat.squarefree_mul (by decide),
+          Nat.squarefree_mul (by decide), Nat.squarefree_mul (by decide)]
+        exact ⟨⟨⟨⟨Nat.prime_two.squarefree, Nat.prime_three.squarefree⟩,
+          Nat.prime_five.squarefree⟩, Nat.prime_seven.squarefree⟩,
+          Nat.prime_eleven.squarefree⟩
+      exact hsf.squarefree_of_dvd (by norm_num)
     · intro p hp
       apply geneuclid_prime_lt_thirteen_of_dvd_primorial
         (Nat.prime_of_mem_primeFactors hp)

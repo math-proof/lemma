@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Combinatorics/Enumerative/StirlingSecondAddition.lean -/
 module
 
-public import Theorem.Finset.Enumerative.StirlingSecondAddition
+public import Lemma.Finset.Enumerative.StirlingSecondAddition
 
 public section
 

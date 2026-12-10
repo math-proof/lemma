@@ -5,13 +5,11 @@ public import Def.v1.Atlas.LieGroups.code.KTypeDecomposition.Part3
 open Module SL2GKModule
 
 
-public section
-
 /--
-[mem_weightSpace_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/KTypeDecomposition.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/KTypeDecomposition.lean)
 -/
 @[path]
-private lemma mem_weightSpace_iff
+private lemma main
   [LieRing 𝔤]
   [LieAlgebra ℂ 𝔤]
   [Group K]
@@ -20,8 +18,9 @@ private lemma mem_weightSpace_iff
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+-- given
+  (M : SL2GKModule 𝔤 K 𝔨 A V)
   (n : ℤ)
   (v : V) :
 -- imply
@@ -42,16 +41,16 @@ private lemma H_acts_as_scalar_on_weight_space
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (n : ℤ)
-  (v : V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n : ℤ}
+  {v : V}
 -- given
   (hv : v ∈ weightSpace M n) :
 -- imply
   (Bracket.bracket M.H v) = (n : ℂ) • v :=
 -- proof
-  (mem_weightSpace_iff M n v).mp hv
+  (main M n v).mp hv
 
 /--
 [E_shifts_weight](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/LieGroups/code/KTypeDecomposition.lean)
@@ -66,16 +65,16 @@ private lemma E_shifts_weight
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (n : ℤ)
-  (v : V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n : ℤ}
+  {v : V}
 -- given
   (hv : v ∈ M.weightSpace n) :
 -- imply
   (Bracket.bracket M.E v) ∈ M.weightSpace (n + 2) := by
 -- proof
-  rw [mem_weightSpace_iff] at hv ⊢
+  rw [main] at hv ⊢
   rw [leibniz_lie]
   rw [M.bracket_HE, zsmul_lie]
   rw [hv, lie_smul]
@@ -97,16 +96,16 @@ private lemma F_shifts_weight
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (n : ℤ)
-  (v : V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n : ℤ}
+  {v : V}
 -- given
   (hv : v ∈ weightSpace M n) :
 -- imply
   (Bracket.bracket M.F v) ∈ weightSpace M (n - 2) := by
 -- proof
-  rw [mem_weightSpace_iff] at hv ⊢
+  rw [main] at hv ⊢
   rw [leibniz_lie M.H M.F v, M.bracket_HF, hv, zsmul_lie, lie_smul]
   rw [← Int.cast_smul_eq_zsmul ℂ (-2 : ℤ) (Bracket.bracket M.F v)]
   rw [← add_smul]
@@ -127,11 +126,11 @@ private lemma iterLie_E_weight_shift
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (n : ℤ)
-  (v : V)
-  (k : ℕ)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n : ℤ}
+  {v : V}
+  {k : ℕ}
 -- given
   (hv : v ∈ M.weightSpace n) :
 -- imply
@@ -144,7 +143,8 @@ private lemma iterLie_E_weight_shift
   ·
     intro k ih
     simp only [iterLie_succ]
-    have hstep := E_shifts_weight M (n + 2 * (k : ℤ)) (iterLie M.E v k) ih
+    have hstep := E_shifts_weight (M := M) (n := n + 2 * (k : ℤ))
+      (v := iterLie M.E v k) ih
     convert hstep using 1
     congr 1
     omega
@@ -162,11 +162,11 @@ private lemma iterLie_F_weight_shift
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (n : ℤ)
-  (v : V)
-  (k : ℕ)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n : ℤ}
+  {v : V}
+  {k : ℕ}
 -- given
   (hv : v ∈ M.weightSpace n) :
 -- imply
@@ -179,7 +179,8 @@ private lemma iterLie_F_weight_shift
   ·
     intro k ih
     simp only [iterLie_succ]
-    have hstep := F_shifts_weight M (n - 2 * (k : ℤ)) (iterLie M.F v k) ih
+    have hstep := F_shifts_weight (M := M) (n := n - 2 * (k : ℤ))
+      (v := iterLie M.F v k) ih
     convert hstep using 1
     congr 1
     omega
@@ -204,10 +205,9 @@ private lemma submodule_eq_of_le_sup_disjoint
     have h : A ⊓ C ⊔ B = A ⊓ (C ⊔ B) := inf_sup_assoc_of_le C hB_le_A
     have key : A ≤ A ⊓ C ⊔ B := by
       intro x hx
-      have : x ∈ A ⊓ (C ⊔ B) :=
-        ⟨hx, by
-          rw [sup_comm]
-          exact (hBC_top ▸ Submodule.mem_top)⟩
+      have hxCB : x ∈ C ⊔ B :=
+        (sup_comm C B).trans hBC_top ▸ Submodule.mem_top
+      have : x ∈ A ⊓ (C ⊔ B) := ⟨hx, hxCB⟩
       rwa [← h] at this
     rwa [hAC_bot, bot_sup_eq] at key
   ·
@@ -246,8 +246,9 @@ private lemma sl2_generates
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+-- given
+  (M : SL2GKModule 𝔤 K 𝔨 A V)
   (X : 𝔤) :
 -- imply
   ∃ a b c : ℂ, X = a • M.H + b • M.E + c • M.F :=
@@ -267,11 +268,12 @@ private lemma K_centralizes_H
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+-- given
+  (M : SL2GKModule 𝔤 K 𝔨 A V)
   (k : K) :
 -- imply
-  Ad k M.H = M.H :=
+  A k M.H = M.H :=
 -- proof
   M.K_centralizes k
 
@@ -288,17 +290,17 @@ private lemma K_preserves_weightSpace
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  (j : ℤ)
-  (k : K)
-  (v : V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {j : ℤ}
+  {k : K}
+  {v : V}
 -- given
   (hv : v ∈ M.weightSpace j) :
 -- imply
   M.toGKModule.σ k v ∈ M.weightSpace j := by
 -- proof
-  rw [mem_weightSpace_iff] at hv ⊢
+  rw [main] at hv ⊢
   have heq := (M.toGKModule.equivariance k M.H v).symm
   rwa [K_centralizes_H M k, hv, map_smul] at heq
 
@@ -315,12 +317,11 @@ private lemma lie_action_preserves_parity_submodule
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
-  {n₀ : ℤ}
-  (X : 𝔤)
-  (v : V)
-  (j : ℤ)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
+  {n₀ j : ℤ}
+  {X : 𝔤}
+  {v : V}
 -- given
   (hv : v ∈ M.weightSpace j)
   (hparity : ∃ k : ℤ, j = n₀ + 2 * k) :
@@ -332,10 +333,12 @@ private lemma lie_action_preserves_parity_submodule
   simp only [add_lie, smul_lie]
   obtain ⟨kj, hkj⟩ := hparity
   have hHv : (Bracket.bracket M.H v) ∈ M.weightSpace j := by
-    rw [H_acts_as_scalar_on_weight_space M j v hv]
+    rw [H_acts_as_scalar_on_weight_space (M := M) (n := j) (v := v) hv]
     exact Submodule.smul_mem _ _ hv
-  have hEv : (Bracket.bracket M.E v) ∈ M.weightSpace (j + 2) := E_shifts_weight M j v hv
-  have hFv : (Bracket.bracket M.F v) ∈ M.weightSpace (j - 2) := F_shifts_weight M j v hv
+  have hEv : (Bracket.bracket M.E v) ∈ M.weightSpace (j + 2) :=
+    E_shifts_weight (M := M) (n := j) (v := v) hv
+  have hFv : (Bracket.bracket M.F v) ∈ M.weightSpace (j - 2) :=
+    F_shifts_weight (M := M) (n := j) (v := v) hv
   apply Submodule.add_mem _
   ·
     apply Submodule.add_mem _
@@ -367,11 +370,11 @@ private lemma pbw_weight_same_parity
   [LieRingModule 𝔤 V]
   [LieModule ℂ 𝔤 V]
   {𝔨 : LieSubalgebra ℂ 𝔤}
-  {Ad : K →* (𝔤 →ₗ[ℂ] 𝔤)}
-  (M : SL2GKModule 𝔤 K 𝔨 Ad V)
+  {A : K →* (𝔤 →ₗ[ℂ] 𝔤)}
+  {M : SL2GKModule 𝔤 K 𝔨 A V}
   {n m : ℤ}
 -- given
-  (hIrr : M.toGKModule.IsIrreducibleGKModule)
+  (h : M.toGKModule.IsIrreducibleGKModule)
   (hn : n ∈ M.ktypeSet)
   (hm : m ∈ M.ktypeSet) :
 -- imply
@@ -385,14 +388,16 @@ private lemma pbw_weight_same_parity
       intro X w hw
       exact Submodule.iSup_induction (motive := fun w => (Bracket.bracket X w) ∈ S)
         _ hw
-        (fun k v hv => lie_action_preserves_parity_submodule (n₀ := n) M X v (n + 2 * k) hv ⟨k, rfl⟩)
+        (fun k v hv => lie_action_preserves_parity_submodule (n₀ := n) (M := M)
+          (X := X) (v := v) (j := n + 2 * k) hv ⟨k, rfl⟩)
         (by simp [lie_zero])
         (fun a b ha hb => by show (Bracket.bracket X (a + b)) ∈ S; rw [lie_add]; exact Submodule.add_mem S ha hb)
     ·
       intro k w hw
       exact Submodule.iSup_induction (motive := fun w => M.toGKModule.σ k w ∈ S)
         _ hw
-        (fun j v hv => Submodule.mem_iSup_of_mem j (K_preserves_weightSpace M (n + 2 * j) k v hv))
+        (fun j v hv => Submodule.mem_iSup_of_mem j
+          (K_preserves_weightSpace (M := M) (j := n + 2 * j) (k := k) (v := v) hv))
         (by simp [map_zero])
         (fun a b ha hb => by show M.toGKModule.σ k (a + b) ∈ S; rw [map_add]; exact Submodule.add_mem S ha hb)
   have hS_ne_bot : S ≠ ⊥ := by
@@ -403,12 +408,7 @@ private lemma pbw_weight_same_parity
       _ = M.weightSpace (n + 2 * 0) := by ring_nf
       _ ≤ S := le_iSup (fun k : ℤ => M.weightSpace (n + 2 * k)) 0
       _ = ⊥ := hbot
-  have hS_top : S = ⊤ := by
-    obtain hbot | htop := hIrr S hS_sub
-    ·
-      exact absurd hbot hS_ne_bot
-    ·
-      exact htop
+  have hS_top : S = ⊤ := (h S hS_sub).resolve_left hS_ne_bot
   have hne : ∀ k : ℤ, (m : ℂ) ≠ (↑(n + 2 * k) : ℂ) := by
     intro k heq
     have hmk : m = n + 2 * k := by exact_mod_cast heq
@@ -437,6 +437,7 @@ private lemma iterLie_zero_eq
   [LieRing 𝔤]
   [AddCommGroup V]
   [LieRingModule 𝔤 V]
+-- given
   (X : 𝔤)
   (v : V) :
 -- imply
@@ -452,6 +453,7 @@ private lemma iterLie_succ_eq
   [LieRing 𝔤]
   [AddCommGroup V]
   [LieRingModule 𝔤 V]
+-- given
   (X : 𝔤)
   (v : V)
   (k : ℕ) :
@@ -472,4 +474,4 @@ private lemma sl2_linearIndependent_eq :
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-10

@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProjectiveVarieties
+public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Mathlib.Algebra.MvPolynomial.Monad
 public import Structure.v1.Atlas.ArithmeticGeometry.code.ProjectiveMorphisms
 
@@ -36,7 +36,7 @@ noncomputable def HomogeneousRep.evalAt (r : HomogeneousRep n k)
   eval P.rep r.num / eval P.rep r.den
 
 /-- Two homogeneous representatives are equivalent on a set $X$ iff $\text{num}_1 \cdot \text{den}_2 - \text{num}_2 \cdot \text{den}_1$ vanishes on $X$ (i.e., they define the same rational function on $X$). -/
-def HomogeneousRep.equivOn (r₁ r₂ : HomogeneousRep n k)
+@[expose] def HomogeneousRep.equivOn (r₁ r₂ : HomogeneousRep n k)
     (X : Set (ℙ k (Fin (n + 1) → k))) : Prop :=
   ∀ P ∈ X, eval P.rep (r₁.num * r₂.den - r₂.num * r₁.den) = 0
 

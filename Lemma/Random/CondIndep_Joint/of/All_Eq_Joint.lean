@@ -1,6 +1,6 @@
 import Lemma.Random.CondIndepJointS.of.All_Eq_Joint
 import Lemma.Random.CondIndep.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.CondIndep.of.All_CondIndep.All_MeasurableJoint
+import Lemma.Random.CondIndepGet_SliceAdd_1Joint.All_CondIndep_Get_Slice.All_Measurable
 import Notation.Probability.JointRv
 import Notation.Fun
 import Mathlib.Data.Nat.Notation
@@ -70,7 +70,7 @@ Markov property of the continuous-action trajectory model `M θ`
 Built from the one-step Markov property
 [(a n, r n, s (n + 1)) ⟂ᵢ[M θ] (r, s, a)[:n] | s n](?lemma=Random.CondIndep.of.All_Eq_Joint.All_EqWithDensity)
 by
-[r[t + 1:] ⟂ᵢ[π] (s t, a t) | s (t + 1)](?lemma=Random.CondIndep.of.All_CondIndep.All_MeasurableJoint).
+[r[t + 1:] ⟂ᵢ[π] (s t, a t) | s (t + 1)](?lemma=Random.CondIndepGet_SliceAdd_1Joint.All_CondIndep_Get_Slice.All_Measurable).
 -/
 @[path]
 private lemma future_reward
@@ -88,7 +88,7 @@ private lemma future_reward
   let : ∀ (t : ℕ), Measurable (r[t], s[t], a[t]) := fun t ↦ (h₀ t) ▸ measurable_pi_apply t
   r[t + 1:] ⟂ᵢ[M θ] (s[t], a[t]) | s[t + 1] :=
 -- proof
-  CondIndep.of.All_CondIndep.All_MeasurableJoint (fun t ↦ (h₀ t) ▸ measurable_pi_apply t)
+  CondIndepGet_SliceAdd_1Joint.All_CondIndep_Get_Slice.All_Measurable (fun t ↦ (h₀ t) ▸ measurable_pi_apply t)
     fun n ↦ CondIndep.of.All_Eq_Joint.All_EqWithDensity h₀ (n := n)
 
 

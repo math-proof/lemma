@@ -18,3 +18,12 @@ use `X.inv` for the matrix inverse.
 noncomputable def Tensor.inv [CommRing α] (X : Tensor α [n, n]) : Tensor α [n, n] :=
   [i < n] [j < n] (X.toMatrix)⁻¹ i j
 
+/-- Same matrix inverse as `Tensor.inv`, with entries read directly from `X.data`. -/
+noncomputable def NDArray.inv [CommRing α] (X : NDArray α [n, n]) : NDArray α [n, n] :=
+  ⟨fun k =>
+    have hprod : [n, n].prod = n * n := by simp
+    let p := (finProdFinEquiv (m := n) (n := n)).symm (Fin.cast hprod k)
+    let A : Matrix (Fin n) (Fin n) α := fun i j =>
+      X.data (Fin.cast hprod.symm (finProdFinEquiv (i, j)))
+    A⁻¹ p.1 p.2⟩
+

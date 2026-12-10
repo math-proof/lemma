@@ -5,7 +5,7 @@ public import Def.v1.Atlas.DifferentialAnalysis.code.ContinuousFunctions.Part2
 
 public section
 
-open Set Filter Topology Bornology Metric ContinuousFunctions ContinuousLinearFunctional
+open Set Filter Topology Bornology Metric ContinuousFunctions
 open scoped ZeroAtInfty
 open Bornology Metric Set
 
@@ -140,8 +140,9 @@ public theorem bounded_image_closedBall_of_continuousAt_zero
   obtain ⟨f, hf, rfl⟩ := hy
   simp only [mem_setOf_eq] at hf
   have norm_scaled : ‖(δ / 2) • f‖ < δ := by
-    calc ‖(δ / 2) • f‖ = δ / 2 * ‖f‖ := by
-      rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ2_pos]
+    calc
+      _ = δ / 2 * ‖f‖ := by
+        rw [norm_smul, Real.norm_eq_abs, abs_of_pos hδ2_pos]
       _ ≤ δ / 2 * 1 := by gcongr
       _ < δ := by linarith
   have hd : dist (u ((δ / 2) • f)) (u 0) < 1 := hδ (by rwa [dist_zero_right])
@@ -177,8 +178,9 @@ public theorem bound_of_bounded_image_closedBall
         inv_mul_cancel₀ hfn, le_refl]
     have hbound := hC (u (‖f‖⁻¹ • f)) ⟨‖f‖⁻¹ • f, normalized_in_ball, rfl⟩
     rw [map_smul, smul_eq_mul, norm_mul, norm_inv, norm_norm] at hbound
-    calc ‖u f‖ = ‖f‖ * (‖f‖⁻¹ * ‖u f‖) := by
-      rw [← mul_assoc, mul_inv_cancel₀ hfn, one_mul]
+    calc
+      _ = ‖f‖ * (‖f‖⁻¹ * ‖u f‖) := by
+        rw [← mul_assoc, mul_inv_cancel₀ hfn, one_mul]
       _ ≤ ‖f‖ * C := by gcongr
       _ = C * ‖f‖ := mul_comm _ _
 
@@ -215,10 +217,10 @@ public theorem linearFunctional_continuous_tfae
 -- imply
   List.TFAE [ Continuous u, ContinuousAt u 0, IsBounded (u '' {f : V | ‖f‖ ≤ 1}), ∃ C, ∀ f : V, ‖u f‖ ≤ C * ‖f‖ ] := by
 -- proof
-  tfae_have 1 → 2 := continuousAt_zero_of_continuous u
-  tfae_have 2 → 3 := bounded_image_closedBall_of_continuousAt_zero u
-  tfae_have 3 → 4 := bound_of_bounded_image_closedBall u
-  tfae_have 4 → 1 := continuous_of_bound u
+  tfae_have 1 → 2 := continuousAt_zero_of_continuous (u := u)
+  tfae_have 2 → 3 := bounded_image_closedBall_of_continuousAt_zero (u := u)
+  tfae_have 3 → 4 := bound_of_bounded_image_closedBall (u := u)
+  tfae_have 4 → 1 := continuous_of_bound (u := u)
   tfae_finish
 
 end ContinuousLinearFunctional
@@ -233,7 +235,7 @@ public theorem posPart_apply_eq
 -- imply
   zeroAtInftyPosPart f x = max (f x) 0 := by
 -- proof
-  apply ContinuousFunctions.posPart_apply f x
+  exact ContinuousFunctions.posPart_apply f x
 
 /--
 [negPart_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -245,7 +247,7 @@ public theorem negPart_apply_eq
 -- imply
   zeroAtInftyNegPart f x = max (-f x) 0 := by
 -- proof
-  apply ContinuousFunctions.negPart_apply f x
+  exact ContinuousFunctions.negPart_apply f x
 
 /--
 [decompose_pos_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -256,7 +258,7 @@ public theorem decompose_pos_neg_eq
 -- imply
   f = zeroAtInftyPosPart f - zeroAtInftyNegPart f := by
 -- proof
-  apply ContinuousFunctions.decompose_pos_neg f
+  exact ContinuousFunctions.decompose_pos_neg f
 
 /--
 [posPart_le_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -266,9 +268,9 @@ public theorem posPart_le_abs_eq
   {f : C₀(X, ℝ)}
   {x : X} :
 -- imply
-  zeroAtInftyPosPart f x ≤ := by
+  zeroAtInftyPosPart f x ≤ |f x| := by
 -- proof
-  apply ContinuousFunctions.posPart_le_abs f x
+  exact ContinuousFunctions.posPart_le_abs f x
 
 /--
 [negPart_le_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -278,9 +280,9 @@ public theorem negPart_le_abs_eq
   {f : C₀(X, ℝ)}
   {x : X} :
 -- imply
-  zeroAtInftyNegPart f x ≤ := by
+  zeroAtInftyNegPart f x ≤ |f x| := by
 -- proof
-  apply ContinuousFunctions.negPart_le_abs f x
+  exact ContinuousFunctions.negPart_le_abs f x
 
 /--
 [posPart_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -292,7 +294,7 @@ public theorem posPart_nonneg_eq
 -- imply
   0 ≤ zeroAtInftyPosPart f x := by
 -- proof
-  apply ContinuousFunctions.posPart_nonneg f x
+  exact ContinuousFunctions.posPart_nonneg f x
 
 /--
 [negPart_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/ContinuousFunctions.lean)
@@ -304,7 +306,7 @@ public theorem negPart_nonneg_eq
 -- imply
   0 ≤ zeroAtInftyNegPart f x := by
 -- proof
-  apply ContinuousFunctions.negPart_nonneg f x
+  exact ContinuousFunctions.negPart_nonneg f x
 
 
 -- created on 2026-10-23
