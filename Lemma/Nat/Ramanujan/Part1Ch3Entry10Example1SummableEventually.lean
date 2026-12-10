@@ -7,7 +7,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry10Example1SummableEven
 /--
 [ramanujan_part1_ch3_entry10_example1_summable_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry10Example1SummableEventually.lean)
 -/
-@[path]
 lemma ramanujan_part1_ch3_entry10_example1_summable_eventually
   :
 -- imply

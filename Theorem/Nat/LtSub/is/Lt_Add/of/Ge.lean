@@ -1,6 +1,6 @@
 module
 
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 public import Initialize.Tactic.Attr.Basic
 
 public section
@@ -30,7 +30,7 @@ public theorem Nat.LtSub.is.Lt_Add.of.Ge
   a - b < c ↔ a < b + c := by
 -- proof
   rw [LtSub.is.Lt_Add.of.Ge.right h]
-  rw [Nat.Add.Comm]
+  rw [Nat.Add.comm]
 
 
 public theorem Nat.LtSub.of.Lt_Add.Ge

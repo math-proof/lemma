@@ -8,7 +8,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_le_four_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_le_four_pow (n : ℕ) : catalan n ≤ 4 ^ n := by
   rw [catalan_eq_centralBinom_div, Nat.centralBinom_eq_two_mul_choose]
   calc (2 * n).choose n / (n + 1) ≤ (2 * n).choose n := Nat.div_le_self _ _
@@ -24,7 +23,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_summable_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_summable_norm (t : ℝ) (ht : |t| < 1 / 4) :
   Summable (fun n : ℕ => ‖(catalan n : ℝ) * t ^ n‖) := by
   have hr : 4 * |t| < 1 := by linarith
@@ -32,9 +30,10 @@ private lemma catalan_summable_norm (t : ℝ) (ht : |t| < 1 / 4) :
   refine Summable.of_norm_bounded (summable_geometric_of_lt_one hr0 hr) (fun n => ?_)
   have hc : (0 : ℝ) ≤ (catalan n : ℝ) := by positivity
   have hcat : (catalan n : ℝ) ≤ (4 : ℝ) ^ n := by exact_mod_cast catalan_le_four_pow n
-  calc ‖‖(catalan n : ℝ) * t ^ n‖‖ = (catalan n : ℝ) * |t| ^ n := by
-    rw [norm_norm, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow,
-      abs_of_nonneg hc]
+  calc
+    ‖‖(catalan n : ℝ) * t ^ n‖‖ = (catalan n : ℝ) * |t| ^ n := by
+      rw [norm_norm, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow,
+        abs_of_nonneg hc]
     _ ≤ 4 ^ n * |t| ^ n :=
       mul_le_mul_of_nonneg_right hcat (pow_nonneg (abs_nonneg _) _)
     _ = (4 * |t|) ^ n := (mul_pow _ _ _).symm
@@ -46,7 +45,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_summable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_summable (t : ℝ) (ht : |t| < 1 / 4) :
   Summable (fun n : ℕ => (catalan n : ℝ) * t ^ n) :=
   (catalan_summable_norm t ht).of_norm
@@ -58,7 +56,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_fiber_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_fiber_eq (t : ℝ) (n : ℕ) :
   (∑ kl ∈ Finset.HasAntidiagonal.antidiagonal n,
     ((catalan kl.1 : ℝ) * t ^ kl.1) * ((catalan kl.2 : ℝ) * t ^ kl.2))
@@ -83,7 +80,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_fun_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_fun_eq (t : ℝ) (ht : |t| < 1 / 4) :
   (∑' n : ℕ, (catalan n : ℝ) * t ^ n) =
     1 + t * ((∑' n : ℕ, (catalan n : ℝ) * t ^ n)
@@ -125,7 +121,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_abs_le_of_mem_uIcc](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_abs_le_of_mem_uIcc {x t : ℝ} (ht : t ∈ Set.uIcc 0 x) : |t| ≤ |x| := by
   rw [Set.mem_uIcc] at ht
   rw [abs_le]
@@ -144,7 +139,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 private lemma catalan_continuousOn (x : ℝ) (hx : |x| < 1 / 4) :
   ContinuousOn (fun t : ℝ => ∑' n : ℕ, (catalan n : ℝ) * t ^ n) (Set.uIcc 0 x) := by
   have hr : 4 * |x| < 1 := by linarith
@@ -155,8 +149,9 @@ private lemma catalan_continuousOn (x : ℝ) (hx : |x| < 1 / 4) :
   have hc : (0 : ℝ) ≤ (catalan n : ℝ) := by positivity
   have hcat : (catalan n : ℝ) ≤ (4 : ℝ) ^ n := by exact_mod_cast catalan_le_four_pow n
   have hpow : |t| ^ n ≤ |x| ^ n := pow_le_pow_left₀ (abs_nonneg _) habs n
-  calc ‖(catalan n : ℝ) * t ^ n‖ = (catalan n : ℝ) * |t| ^ n := by
-    rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_nonneg hc]
+  calc
+    ‖(catalan n : ℝ) * t ^ n‖ = (catalan n : ℝ) * |t| ^ n := by
+      rw [norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, abs_pow, abs_of_nonneg hc]
     _ ≤ (catalan n : ℝ) * |x| ^ n :=
       mul_le_mul_of_nonneg_left hpow hc
     _ ≤ 4 ^ n * |x| ^ n :=
@@ -170,7 +165,6 @@ namespace MetaMathlibExt.CatalanGeneratingFunction
 /--
 [catalan_generating_function_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Enumerative/CatalanGeneratingFunction.lean)
 -/
-@[path]
 lemma catalan_generating_function_sqrt
   {x : ℝ}
 -- given
@@ -187,11 +181,12 @@ lemma catalan_generating_function_sqrt
     have hSq : t * ((∑' n : ℕ, (catalan n : ℝ) * t ^ n)
       * (∑' n : ℕ, (catalan n : ℝ) * t ^ n))
       = (∑' n : ℕ, (catalan n : ℝ) * t ^ n) - 1 := by linarith
-    calc (1 - 2 * t * (∑' n : ℕ, (catalan n : ℝ) * t ^ n)) ^ 2
-      = 1 - 4 * (t * (∑' n : ℕ, (catalan n : ℝ) * t ^ n))
-        + 4 * (t * ((∑' n : ℕ, (catalan n : ℝ) * t ^ n)
-          * (∑' n : ℕ, (catalan n : ℝ) * t ^ n))) * t := by
-        ring
+    calc
+      (1 - 2 * t * (∑' n : ℕ, (catalan n : ℝ) * t ^ n)) ^ 2
+        = 1 - 4 * (t * (∑' n : ℕ, (catalan n : ℝ) * t ^ n))
+          + 4 * (t * ((∑' n : ℕ, (catalan n : ℝ) * t ^ n)
+            * (∑' n : ℕ, (catalan n : ℝ) * t ^ n))) * t := by
+          ring
       _ = 1 - 4 * t := by rw [hSq]; ring
   have hS0 : (∑' n : ℕ, (catalan n : ℝ) * (0 : ℝ) ^ n) = 1 := by
     rw [tsum_eq_single 0]
@@ -214,7 +209,7 @@ lemma catalan_generating_function_sqrt
       rw [Set.mem_uIcc]
       refine Or.inr ⟨hle', ?_⟩
       change (0 : ℝ) ≤ 1 - 2 * 0 * (∑' n : ℕ, (catalan n : ℝ) * (0 : ℝ) ^ n)
-      rwa [hY0]
+      rw [hY0]; norm_num
     obtain ⟨t, htmem, ht0⟩ := intermediate_value_uIcc hcontY hmem
     have habs : |t| ≤ |x| := catalan_abs_le_of_mem_uIcc htmem
     have htab : |t| < 1 / 4 := lt_of_le_of_lt habs hx
@@ -232,9 +227,9 @@ lemma catalan_generating_function_sqrt
   have h2x : (2 : ℝ) * x ≠ 0 := mul_ne_zero two_ne_zero hx0
   rw [eq_div_iff h2x]
   linarith [hYsqrt]
-end
+end MetaMathlibExt.CatalanGeneratingFunction
 
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-09

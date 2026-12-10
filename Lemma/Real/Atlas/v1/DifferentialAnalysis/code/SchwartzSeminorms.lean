@@ -1,7 +1,14 @@
 import Mathlib
+-- updated on 2026-12-10
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialAnalysis.code.SchwartzSeminorms
 open scoped SchwartzMap
+open TemperedDistributions
+
+variable
+  {𝕜 : Type*} [NormedField 𝕜]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 
 namespace TemperedDistributions
@@ -9,10 +16,9 @@ namespace TemperedDistributions
 /--
 [japaneseBracket_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracket_nonneg
   [NormedAddCommGroup E]
-  {x : E} :
+  (x : E) :
 -- imply
   0 ≤ japaneseBracket x :=
 -- proof
@@ -25,10 +31,9 @@ namespace TemperedDistributions
 /--
 [japaneseBracket_le_one_add_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracket_le_one_add_norm
   [NormedAddCommGroup E]
-  {x : E} :
+  (x : E) :
 -- imply
   japaneseBracket x ≤ 1 + ‖x‖ :=
 -- proof
@@ -41,10 +46,9 @@ namespace TemperedDistributions
 /--
 [one_add_norm_le_sqrt_two_mul_japaneseBracket](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma one_add_norm_le_sqrt_two_mul_japaneseBracket
   [NormedAddCommGroup E]
-  {x : E} :
+  (x : E) :
 -- imply
   1 + ‖x‖ ≤ √2 * japaneseBracket x :=
 -- proof
@@ -57,11 +61,9 @@ namespace TemperedDistributions
 /--
 [japaneseBracket_pow_le_one_add_norm_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracket_pow_le_one_add_norm_pow
-  [NormedAddCommGroup E]
-  {x : E}
-  {k : ℕ} :
+  (x : E)
+  (k : ℕ) :
 -- imply
   japaneseBracket x ^ k ≤ (1 + ‖x‖) ^ k :=
 -- proof
@@ -74,11 +76,9 @@ namespace TemperedDistributions
 /--
 [one_add_norm_pow_le_sqrt_two_pow_mul_japaneseBracket_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma one_add_norm_pow_le_sqrt_two_pow_mul_japaneseBracket_pow
-  [NormedAddCommGroup E]
-  {x : E}
-  {k : ℕ} :
+  (x : E)
+  (k : ℕ) :
 -- imply
   (1 + ‖x‖) ^ k ≤ √2 ^ k * japaneseBracket x ^ k := by
 -- proof
@@ -92,7 +92,6 @@ namespace TemperedDistributions
 /--
 [weighted_norm_le_sup_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weighted_norm_le_sup_seminorm
   {K : ℕ}
   {k n : ℕ}
@@ -113,11 +112,10 @@ namespace TemperedDistributions
 /--
 [monomial_norm_le_weighted_norm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomial_norm_le_weighted_norm
   {k n : ℕ}
   {f : 𝓢(E, F)}
-  {x : E} :
+  (x : E) :
 -- imply
   ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖ := by
 -- proof
@@ -131,10 +129,9 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_bounds_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_bounds_nonempty
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   { c : ℝ | 0 ≤ c ∧ ∀ x, (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ c }.Nonempty := by
 -- proof
@@ -171,10 +168,9 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_bounds_bddBelow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_bounds_bddBelow
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   BddBelow { c : ℝ | 0 ≤ c ∧ ∀ x, (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ c } :=
 -- proof
@@ -187,14 +183,13 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_nonneg
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   0 ≤ weightedCkNorm K n f :=
 -- proof
-  le_csInf (weightedCkNorm_bounds_nonempty K n f) fun _ hc => hc.1
+  le_csInf (weightedCkNorm_bounds_nonempty (K := K) (n := n) (f := f)) fun _ hc => hc.1
 
 end TemperedDistributions
 
@@ -203,15 +198,14 @@ namespace TemperedDistributions
 /--
 [le_weightedCkNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma le_weightedCkNorm
-  {K n : ℕ}
-  {f : 𝓢(E, F)}
-  {x : E} :
+  (K n : ℕ)
+  (f : 𝓢(E, F))
+  (x : E) :
 -- imply
   (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ weightedCkNorm K n f :=
 -- proof
-  le_csInf (weightedCkNorm_bounds_nonempty K n f) fun _ hc => hc.2 x
+  le_csInf (weightedCkNorm_bounds_nonempty (K := K) (n := n) (f := f)) fun _ hc => hc.2 x
 
 end TemperedDistributions
 
@@ -220,7 +214,6 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_le_sup_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_le_sup_seminorm
   {K : ℕ}
   {n : ℕ}
@@ -230,7 +223,7 @@ lemma weightedCkNorm_le_sup_seminorm
 -- imply
   weightedCkNorm K n f ≤ 2 ^ K * (Finset.Iic (K, K)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f := by
 -- proof
-  apply csInf_le (weightedCkNorm_bounds_bddBelow K n f)
+  apply csInf_le (weightedCkNorm_bounds_bddBelow (K := K) (n := n) (f := f))
   exact ⟨by positivity, fun x =>
     SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := 𝕜) (m := (K, K)) le_rfl hn f x⟩
 
@@ -241,7 +234,6 @@ namespace TemperedDistributions
 /--
 [seminorm_le_weightedCkNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma seminorm_le_weightedCkNorm
   {K : ℕ}
   {k n : ℕ}
@@ -257,11 +249,12 @@ lemma seminorm_le_weightedCkNorm
     pow_le_pow_left₀ (norm_nonneg x) (le_add_of_nonneg_left zero_le_one) k
   have h2 : (1 + ‖x‖) ^ k ≤ (1 + ‖x‖) ^ K :=
     pow_le_pow_right₀ (by linarith [norm_nonneg x] : 1 ≤ 1 + ‖x‖) hk
-  calc ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖
-    ≤ (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ := by
-      apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
-      exact le_trans h1 h2
-    _ ≤ weightedCkNorm K n f := le_weightedCkNorm K n f x
+  calc
+    ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (⇑f) x‖
+      ≤ (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ := by
+        apply mul_le_mul_of_nonneg_right _ (norm_nonneg _)
+        exact le_trans h1 h2
+    _ ≤ weightedCkNorm K n f := le_weightedCkNorm (K := K) (n := n) (f := f) (x := x)
 
 end TemperedDistributions
 
@@ -270,7 +263,6 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_le_weightedCkNormSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_le_weightedCkNormSup
   {K : ℕ}
   {n : ℕ}
@@ -291,7 +283,6 @@ namespace TemperedDistributions
 /--
 [seminorm_le_weightedCkNormSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma seminorm_le_weightedCkNormSup
   {K : ℕ}
   {k n : ℕ}
@@ -302,7 +293,8 @@ lemma seminorm_le_weightedCkNormSup
 -- imply
   SchwartzMap.seminorm 𝕜 k n f ≤ weightedCkNormSup (E := E) (F := F) K f :=
 -- proof
-  le_trans (seminorm_le_weightedCkNorm hk f) (weightedCkNorm_le_weightedCkNormSup K hn f)
+  le_trans (seminorm_le_weightedCkNorm (hk := hk) (f := f))
+    (weightedCkNorm_le_weightedCkNormSup (hn := hn) (f := f))
 
 end TemperedDistributions
 
@@ -311,7 +303,6 @@ namespace TemperedDistributions
 /--
 [weightedCkNormSup_le_sup_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNormSup_le_sup_seminorm
   {K : ℕ}
   {f : 𝓢(E, F)} :
@@ -321,7 +312,7 @@ lemma weightedCkNormSup_le_sup_seminorm
   unfold weightedCkNormSup
   simp only [Finset.sup'_le_iff, Finset.mem_range]
   intro n hn
-  exact weightedCkNorm_le_sup_seminorm (Nat.lt_succ_iff.mp hn) f
+  exact weightedCkNorm_le_sup_seminorm (hn := Nat.lt_succ_iff.mp hn) (f := f)
 
 end TemperedDistributions
 
@@ -330,10 +321,9 @@ namespace TemperedDistributions
 /--
 [monomialDerivNormSum_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivNormSum_nonneg
-  {K : ℕ}
-  {f : 𝓢(E, F)} :
+  (K : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   0 ≤ monomialDerivNormSum (𝕜 := 𝕜) (E := E) (F := F) K f :=
 -- proof
@@ -346,7 +336,6 @@ namespace TemperedDistributions
 /--
 [sup_seminorm_le_monomialDerivNormSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma sup_seminorm_le_monomialDerivNormSum
   {K : ℕ}
   {f : 𝓢(E, F)} :
@@ -366,7 +355,6 @@ namespace TemperedDistributions
 /--
 [card_Iic_pair](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma card_Iic_pair
   {K : ℕ} :
 -- imply
@@ -382,7 +370,6 @@ namespace TemperedDistributions
 /--
 [weightedCkNormSup_le_two_pow_mul_monomialDerivNormSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNormSup_le_two_pow_mul_monomialDerivNormSum
   {K : ℕ}
   {f : 𝓢(E, F)} :
@@ -391,9 +378,9 @@ lemma weightedCkNormSup_le_two_pow_mul_monomialDerivNormSum
 -- proof
   calc weightedCkNormSup (E := E) (F := F) K f
     ≤ 2 ^ K * (Finset.Iic (K, K)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) f :=
-      weightedCkNormSup_le_sup_seminorm K f
+      weightedCkNormSup_le_sup_seminorm (K := K) (f := f)
     _ ≤ 2 ^ K * monomialDerivNormSum (𝕜 := 𝕜) (E := E) (F := F) K f := by
-      apply mul_le_mul_of_nonneg_left (sup_seminorm_le_monomialDerivNormSum K f)
+      apply mul_le_mul_of_nonneg_left (sup_seminorm_le_monomialDerivNormSum (K := K) (f := f))
       positivity
 
 end TemperedDistributions
@@ -403,7 +390,6 @@ namespace TemperedDistributions
 /--
 [monomialDerivNormSum_le_sq_mul_weightedCkNormSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivNormSum_le_sq_mul_weightedCkNormSup
   {K : ℕ}
   {f : 𝓢(E, F)} :
@@ -414,7 +400,8 @@ lemma monomialDerivNormSum_le_sq_mul_weightedCkNormSup
   have hbound : ∀ m ∈ Finset.Iic (K, K),
     (SchwartzMap.seminorm 𝕜 m.1 m.2) f ≤ weightedCkNormSup (E := E) (F := F) K f := by
     intro m hm
-    exact seminorm_le_weightedCkNormSup (Finset.mem_Iic.mp hm).1 (Finset.mem_Iic.mp hm).2 f
+    exact seminorm_le_weightedCkNormSup (hk := (Finset.mem_Iic.mp hm).1)
+      (hn := (Finset.mem_Iic.mp hm).2) (f := f)
   have h1 := Finset.sum_le_card_nsmul _ _ _ hbound
   rw [card_Iic_pair] at h1
   rwa [nsmul_eq_mul] at h1
@@ -429,11 +416,10 @@ namespace MultiIndexBridge
 /--
 [multiIndexOrder_tupleToMultiIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma multiIndexOrder_tupleToMultiIndex
   {m : ℕ}
   {n : ℕ}
-  {σ : Fin n → Fin m} :
+  (σ : Fin n → Fin m) :
 -- imply
   multiIndexOrder (tupleToMultiIndex σ) = n := by
 -- proof
@@ -450,11 +436,10 @@ namespace MultiIndexBridge
 /--
 [multiIndexDirections_eq_single](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma multiIndexDirections_eq_single
   {m : ℕ}
-  {β : Fin m → ℕ}
-  {k : Fin (multiIndexOrder β)} :
+  (β : Fin m → ℕ)
+  (k : Fin (multiIndexOrder β)) :
 -- imply
   ∃ i : Fin m, multiIndexDirections β k = EuclideanSpace.single i 1 :=
 -- proof
@@ -467,11 +452,10 @@ namespace MultiIndexBridge
 /--
 [norm_multiIndexDirections_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma norm_multiIndexDirections_le
   {m : ℕ}
-  {β : Fin m → ℕ}
-  {k : Fin (multiIndexOrder β)} :
+  (β : Fin m → ℕ)
+  (k : Fin (multiIndexOrder β)) :
 -- imply
   ‖multiIndexDirections β k‖ ≤ 1 := by
 -- proof
@@ -486,17 +470,16 @@ namespace MultiIndexBridge
 /--
 [abs_realMonomial_le_norm_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma abs_realMonomial_le_norm_pow
   {m : ℕ}
-  {α : Fin m → ℕ}
-  {x : EuclideanSpace ℝ (Fin m)} :
+  (α : Fin m → ℕ)
+  (x : EuclideanSpace ℝ (Fin m)) :
 -- imply
   |realMonomial α x| ≤ ‖x‖ ^ multiIndexOrder α := by
 -- proof
   simp only [realMonomial, multiIndexOrder]
   rw [← Finset.prod_pow_eq_pow_sum, Finset.abs_prod]
-  apply Finset.prod_le_prod
+  apply Finset.prod_le_prod₀
   · intro i _
     positivity
   · intro i _
@@ -511,14 +494,13 @@ namespace MultiIndexBridge
 /--
 [norm_multiIndexPartialDeriv_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma norm_multiIndexPartialDeriv_le
   {m : ℕ}
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
-  {β : Fin m → ℕ}
-  {f : EuclideanSpace ℝ (Fin m) → F}
-  {x : EuclideanSpace ℝ (Fin m)} :
+  (β : Fin m → ℕ)
+  (f : EuclideanSpace ℝ (Fin m) → F)
+  (x : EuclideanSpace ℝ (Fin m)) :
 -- imply
   ‖multiIndexPartialDeriv β f x‖ ≤ ‖iteratedFDeriv ℝ (multiIndexOrder β) f x‖ := by
 -- proof
@@ -528,34 +510,31 @@ lemma norm_multiIndexPartialDeriv_le
       (iteratedFDeriv ℝ (multiIndexOrder β) f x).le_opNorm _
     _ ≤ ‖iteratedFDeriv ℝ (multiIndexOrder β) f x‖ * 1 := by
       gcongr
-      apply Finset.prod_le_one (fun k _ => norm_nonneg _)
+      apply Finset.prod_le_one₀ (fun k _ => norm_nonneg _)
       intro k _
       exact norm_multiIndexDirections_le β k
     _ = ‖iteratedFDeriv ℝ (multiIndexOrder β) f x‖ := mul_one _
-end
 end MultiIndexBridge
-open MultiIndexBridge in
-open scoped SchwartzMap
-/-- The iterated Fréchet derivative norm of a Schwartz function is bounded by the sum over tuples of the corresponding mixed partial derivative norms. -/
-namespace MultiIndexBridge
-open scoped SchwartzMap
-noncomputable section
-variable {𝕜 : Type*} [NormedField 𝕜]
-  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
+
+end
 
 end MultiIndexBridge
+
+namespace MultiIndexBridge
+open scoped SchwartzMap
+
+variable {𝕜 : Type*} [NormedField 𝕜]
+  {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace 𝕜 F] [SMulCommClass ℝ 𝕜 F]
 
 namespace MultiIndexBridge
 
 /--
 [monomial_iteratedFDeriv_le_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomial_iteratedFDeriv_le_seminorm
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)}
-  {x : EuclideanSpace ℝ (Fin m)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F))
+  (x : EuclideanSpace ℝ (Fin m)) :
 -- imply
   |realMonomial α x| * ‖iteratedFDeriv ℝ (multiIndexOrder β) (⇑f) x‖ ≤ SchwartzMap.seminorm 𝕜 (multiIndexOrder α) (multiIndexOrder β) f :=
 -- proof
@@ -572,18 +551,19 @@ namespace MultiIndexBridge
 /--
 [norm_le_sum_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma norm_le_sum_abs
-  [NormedField 𝕜]
-  {x : EuclideanSpace ℝ (Fin m)} :
+  (x : EuclideanSpace ℝ (Fin m)) :
 -- imply
   ‖x‖ ≤ ∑ i : Fin m, |x i| := by
 -- proof
   refine le_of_sq_le_sq ?_ (Finset.sum_nonneg fun i _ => abs_nonneg _)
   rw [EuclideanSpace.real_norm_sq_eq]
-  calc ∑ i : Fin m, (x i) ^ 2
-    = ∑ i : Fin m, |x i| ^ 2 := by
-      congr 1; ext i; rw [sq_abs]
+  calc
+    ∑ i : Fin m, (x i) ^ 2
+      = ∑ i : Fin m, |x i| ^ 2 := by
+        apply Finset.sum_congr rfl
+        intro i _
+        rw [sq_abs]
     _ ≤ (∑ i : Fin m, |x i|) ^ 2 :=
       Finset.sum_sq_le_sq_sum_of_nonneg (fun i _ => abs_nonneg (x i))
 
@@ -594,11 +574,9 @@ namespace MultiIndexBridge
 /--
 [norm_pow_le_sum_coord_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma norm_pow_le_sum_coord_pow
-  [NormedField 𝕜]
-  {x : EuclideanSpace ℝ (Fin m)}
-  {k : ℕ} :
+  (x : EuclideanSpace ℝ (Fin m))
+  (k : ℕ) :
 -- imply
   ‖x‖ ^ (k + 1) ≤ (m : ℝ) ^ k * ∑ i : Fin m, |x i| ^ (k + 1) := by
 -- proof
@@ -619,11 +597,9 @@ namespace MultiIndexBridge
 /--
 [multiIndexOrder_coordMultiIndex](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma multiIndexOrder_coordMultiIndex
-  [NormedField 𝕜]
-  {k : ℕ}
-  {i : Fin m} :
+  (k : ℕ)
+  (i : Fin m) :
 -- imply
   multiIndexOrder (coordMultiIndex k i) = k := by
 -- proof
@@ -638,12 +614,10 @@ namespace MultiIndexBridge
 /--
 [abs_coord_pow_eq_abs_realMonomial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma abs_coord_pow_eq_abs_realMonomial
-  [NormedField 𝕜]
-  {x : EuclideanSpace ℝ (Fin m)}
-  {i : Fin m}
-  {k : ℕ} :
+  (x : EuclideanSpace ℝ (Fin m))
+  (i : Fin m)
+  (k : ℕ) :
 -- imply
   |x i| ^ k = |realMonomial (coordMultiIndex k i) x| := by
 -- proof
@@ -666,9 +640,7 @@ namespace MultiIndexBridge
 /--
 [mem_boundedMultiIndices_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma mem_boundedMultiIndices_iff
-  [NormedField 𝕜]
   {α : Fin m → ℕ}
   {K : ℕ} :
 -- imply
@@ -683,9 +655,7 @@ namespace MultiIndexBridge
 /--
 [mem_boundedMultiIndices_of_multiIndexOrder_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma mem_boundedMultiIndices_of_multiIndexOrder_le
-  [NormedField 𝕜]
   {α : Fin m → ℕ}
   {K : ℕ}
 -- given
@@ -706,10 +676,8 @@ namespace MultiIndexBridge
 /--
 [card_boundedMultiIndices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma card_boundedMultiIndices
-  [NormedField 𝕜]
-  {m K : ℕ} :
+  (m K : ℕ) :
 -- imply
   (boundedMultiIndices m K).card = (K + 1) ^ m := by
 -- proof
@@ -722,9 +690,7 @@ namespace MultiIndexBridge
 /--
 [mem_totalOrderBoundedMultiIndices_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma mem_totalOrderBoundedMultiIndices_iff
-  [NormedField 𝕜]
   {α : Fin m → ℕ}
   {K : ℕ} :
 -- imply
@@ -742,9 +708,7 @@ namespace MultiIndexBridge
 /--
 [coordMultiIndex_mem_totalOrderBoundedMultiIndices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma coordMultiIndex_mem_totalOrderBoundedMultiIndices
-  [NormedField 𝕜]
   {k : ℕ}
   {i : Fin m}
   {K : ℕ}
@@ -763,9 +727,7 @@ namespace MultiIndexBridge
 /--
 [tupleToMultiIndex_mem_totalOrderBoundedMultiIndices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma tupleToMultiIndex_mem_totalOrderBoundedMultiIndices
-  [NormedField 𝕜]
   {n : ℕ}
   {σ : Fin n → Fin m}
   {K : ℕ}
@@ -783,11 +745,9 @@ namespace MultiIndexBridge
 /--
 [monomialDerivSupNorm_bounds_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivSupNorm_bounds_nonempty
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F)) :
 -- imply
   ∃ c, c ∈ { c | 0 ≤ c ∧ ∀ x, |realMonomial α x| * ‖multiIndexPartialDeriv β (⇑f) x‖ ≤ c } := by
 -- proof
@@ -807,11 +767,9 @@ namespace MultiIndexBridge
 /--
 [monomialDerivSupNorm_bounds_bddBelow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivSupNorm_bounds_bddBelow
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F)) :
 -- imply
   BddBelow { c | 0 ≤ c ∧ ∀ x, |realMonomial α x| * ‖multiIndexPartialDeriv β (⇑f) x‖ ≤ c } :=
 -- proof
@@ -824,11 +782,9 @@ namespace MultiIndexBridge
 /--
 [monomialDerivSupNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivSupNorm_nonneg
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F)) :
 -- imply
   0 ≤ monomialDerivSupNorm α β f :=
 -- proof
@@ -841,12 +797,10 @@ namespace MultiIndexBridge
 /--
 [le_monomialDerivSupNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma le_monomialDerivSupNorm
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)}
-  {x : EuclideanSpace ℝ (Fin m)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F))
+  (x : EuclideanSpace ℝ (Fin m)) :
 -- imply
   |realMonomial α x| * ‖multiIndexPartialDeriv β (⇑f) x‖ ≤ monomialDerivSupNorm α β f :=
 -- proof
@@ -859,11 +813,9 @@ namespace MultiIndexBridge
 /--
 [monomialDerivSupNorm_le_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivSupNorm_le_bound
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)}
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F))
   {M : ℝ}
 -- given
   (hMp : 0 ≤ M)
@@ -880,11 +832,9 @@ namespace MultiIndexBridge
 /--
 [monomialDerivSupNorm_le_seminorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma monomialDerivSupNorm_le_seminorm
-  [NormedField 𝕜]
-  {α β : Fin m → ℕ}
-  {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
+  (α β : Fin m → ℕ)
+  (f : 𝓢(EuclideanSpace ℝ (Fin m), F)) :
 -- imply
   monomialDerivSupNorm α β f ≤ SchwartzMap.seminorm 𝕜 (multiIndexOrder α) (multiIndexOrder β) f := by
 -- proof
@@ -904,9 +854,7 @@ namespace MultiIndexBridge
 /--
 [bookMultiIndexNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma bookMultiIndexNorm_nonneg
-  [NormedField 𝕜]
   {K : ℕ}
   {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
 -- imply
@@ -923,9 +871,7 @@ namespace MultiIndexBridge
 /--
 [bookMultiIndexNorm_le_monomialDerivNormSum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma bookMultiIndexNorm_le_monomialDerivNormSum
-  [NormedField 𝕜]
   {K : ℕ}
   {f : 𝓢(EuclideanSpace ℝ (Fin m), F)} :
 -- imply
@@ -989,10 +935,8 @@ namespace MultiIndexBridge
 /--
 [euclidean_sum_single_decomp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma euclidean_sum_single_decomp
-  [NormedField 𝕜]
-  {v : EuclideanSpace ℝ (Fin m)} :
+  (v : EuclideanSpace ℝ (Fin m)) :
 -- imply
   v = ∑ i : Fin m, (v i) • EuclideanSpace.single i (1 : ℝ) := by
 -- proof
@@ -1010,9 +954,7 @@ namespace MultiIndexBridge
 /--
 [multilinear_basis_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma multilinear_basis_expansion
-  [NormedField 𝕜]
   {n : ℕ}
   {v : Fin n → EuclideanSpace ℝ (Fin m)}
 -- given
@@ -1027,7 +969,8 @@ lemma multilinear_basis_expansion
   simp only [Fintype.piFinset_univ]
   congr 1; ext σ
   exact M.map_smul_univ (fun k => (v k) (σ k)) (fun k => EuclideanSpace.single (σ k) 1)
-end
+end MultiIndexBridge
+
 namespace TemperedDistributions
 open MultiIndexBridge
 open scoped SchwartzMap
@@ -1045,14 +988,13 @@ namespace TemperedDistributions
 /--
 [japaneseBracketCkNorm_bounds_nonempty](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracketCkNorm_bounds_nonempty
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   { c : ℝ | 0 ≤ c ∧ ∀ x, japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ c }.Nonempty := by
 -- proof
@@ -1071,14 +1013,13 @@ namespace TemperedDistributions
 /--
 [japaneseBracketCkNorm_bounds_bddBelow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracketCkNorm_bounds_bddBelow
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   BddBelow { c : ℝ | 0 ≤ c ∧ ∀ x, japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ c } :=
 -- proof
@@ -1091,14 +1032,13 @@ namespace TemperedDistributions
 /--
 [japaneseBracketCkNorm_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracketCkNorm_nonneg
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   0 ≤ japaneseBracketCkNorm (F := F) K n f :=
 -- proof
@@ -1111,15 +1051,14 @@ namespace TemperedDistributions
 /--
 [le_japaneseBracketCkNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma le_japaneseBracketCkNorm
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)}
-  {x : E} :
+  (K n : ℕ)
+  (f : 𝓢(E, F))
+  (x : E) :
 -- imply
   japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ ≤ japaneseBracketCkNorm K n f :=
 -- proof
@@ -1132,14 +1071,13 @@ namespace TemperedDistributions
 /--
 [japaneseBracketCkNorm_le_weightedCkNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracketCkNorm_le_weightedCkNorm
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   japaneseBracketCkNorm (F := F) K n f ≤ weightedCkNorm K n f := by
 -- proof
@@ -1148,7 +1086,7 @@ lemma japaneseBracketCkNorm_le_weightedCkNorm
   calc japaneseBracket x ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖
     ≤ (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖ :=
       mul_le_mul_of_nonneg_right (japaneseBracket_pow_le_one_add_norm_pow x K) (norm_nonneg _)
-    _ ≤ weightedCkNorm K n f := le_weightedCkNorm K n f x
+    _ ≤ weightedCkNorm K n f := le_weightedCkNorm (K := K) (n := n) (f := f) (x := x)
 
 end TemperedDistributions
 
@@ -1157,19 +1095,18 @@ namespace TemperedDistributions
 /--
 [weightedCkNorm_le_sqrt_two_pow_mul_japaneseBracketCkNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNorm_le_sqrt_two_pow_mul_japaneseBracketCkNorm
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {K n : ℕ}
-  {f : 𝓢(E, F)} :
+  (K n : ℕ)
+  (f : 𝓢(E, F)) :
 -- imply
   weightedCkNorm (E := E) K n f ≤ √2 ^ K * japaneseBracketCkNorm (F := F) K n f := by
 -- proof
   have hjb_nn := japaneseBracketCkNorm_nonneg (E := E) K n f
-  apply csInf_le (weightedCkNorm_bounds_bddBelow K n f)
+  apply csInf_le (weightedCkNorm_bounds_bddBelow (K := K) (n := n) (f := f))
   refine ⟨mul_nonneg (pow_nonneg (Real.sqrt_nonneg 2) K) hjb_nn, fun x => ?_⟩
   have hle := le_japaneseBracketCkNorm (E := E) K n f x
   calc (1 + ‖x‖) ^ K * ‖iteratedFDeriv ℝ n (⇑f) x‖
@@ -1187,7 +1124,6 @@ namespace TemperedDistributions
 /--
 [japaneseBracketCkNormSup_le_weightedCkNormSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma japaneseBracketCkNormSup_le_weightedCkNormSup
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -1211,7 +1147,6 @@ namespace TemperedDistributions
 /--
 [weightedCkNormSup_le_sqrt_two_pow_mul_japaneseBracketCkNormSup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzSeminorms.lean)
 -/
-@[path]
 lemma weightedCkNormSup_le_sqrt_two_pow_mul_japaneseBracketCkNormSup
   [NormedAddCommGroup F]
   [NormedSpace ℝ F]
@@ -1230,12 +1165,9 @@ lemma weightedCkNormSup_le_sqrt_two_pow_mul_japaneseBracketCkNormSup
       mul_le_mul_of_nonneg_left
         (Finset.le_sup' (fun n => japaneseBracketCkNorm (E := E) (F := F) K n f) hn)
         (pow_nonneg (Real.sqrt_nonneg 2) K)
-end
+
 end TemperedDistributions
-open MultiIndexBridge TemperedDistributions in
-open scoped SchwartzMap
-/-- Corollary 7.2 (Melrose): equivalence of the Japanese-bracket weighted `C^K` norm and the book multi-index norm up to constants `C₁, C₂ > 0`. -/
 
-
+-- Corollary 7.2 (Melrose): equivalence of the Japanese-bracket weighted `C^K` norm and the book multi-index norm up to constants `C₁, C₂ > 0`.
 
 -- created on 2026-10-23

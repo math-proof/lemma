@@ -12,7 +12,7 @@ module
 public import Mathlib.Analysis.Normed.Unbundled.SpectralNorm
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.Norm.Basic

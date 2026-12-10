@@ -7,7 +7,7 @@ open Finset in
 [finite_nonneg_bounded_of_pd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/AffineCoxeter/LatticeFiniteness.lean)
 -/
 @[path]
-lemma finite_nonneg_bounded_of_pd
+private lemma finite_nonneg_bounded_of_pd
   [Fintype B]
   {f : (B → ℝ) → (B → ℝ) → ℝ}
   {C : ℝ}

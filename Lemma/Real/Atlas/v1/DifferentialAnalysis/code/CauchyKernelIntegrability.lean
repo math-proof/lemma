@@ -10,7 +10,6 @@ namespace CauchyKernel
 /--
 [norm_polar](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CauchyKernelIntegrability.lean)
 -/
-@[path]
 lemma norm_polar
   {r θ : ℝ}
 -- given
@@ -32,7 +31,6 @@ namespace CauchyKernel
 /--
 [norm_cauchyKernelBare_polarCoord_symm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CauchyKernelIntegrability.lean)
 -/
-@[path]
 lemma norm_cauchyKernelBare_polarCoord_symm
   {r θ : ℝ}
 -- given
@@ -40,7 +38,7 @@ lemma norm_cauchyKernelBare_polarCoord_symm
 -- imply
   ‖cauchyKernelBare (polarCoord.symm (r, θ))‖ = r⁻¹ := by
 -- proof
-  simp only [polarCoord_symm_apply, cauchyKernelBare, norm_inv, norm_polar r θ hr]
+  simp only [polarCoord_symm_apply, cauchyKernelBare, norm_inv, norm_polar hr]
 
 end CauchyKernel
 
@@ -49,7 +47,6 @@ namespace CauchyKernel
 /--
 [polar_in_closedBall_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CauchyKernelIntegrability.lean)
 -/
-@[path]
 lemma polar_in_closedBall_bound
   {r θ R : ℝ}
 -- given
@@ -69,7 +66,7 @@ lemma polar_in_closedBall_bound
   calc r ≤ √(2 * R ^ 2) := by rw [← Real.sqrt_sq hr.le]; exact Real.sqrt_le_sqrt h3
     _ = R * √2 := by
       rw [Real.sqrt_mul (by norm_num : (2 : ℝ) ≥ 0), Real.sqrt_sq hR]; ring
-end
+end CauchyKernel
 set_option maxHeartbeats 800000 in
 
 
@@ -77,7 +74,7 @@ set_option maxHeartbeats 800000 in
 [integrableOn_cauchyKernelBare_closedBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CauchyKernelIntegrability.lean)
 -/
 @[path]
-lemma integrableOn_cauchyKernelBare_closedBall
+private lemma integrableOn_cauchyKernelBare_closedBall
   {R : ℝ}
 -- given
   (hR : 0 < R) :
@@ -126,7 +123,7 @@ lemma integrableOn_cauchyKernelBare_closedBall
             ENNReal.ofReal_one]]
         rw [Set.indicator_of_mem (show (r, θ) ∈ S from
           ⟨⟨hr_pos, polar_in_closedBall_bound hr_pos hmem⟩, hθ⟩)]
-      · rw [Set.indicator_of_notMem hmem, smul_zero]; exact zero_le _
+      · rw [Set.indicator_of_notMem hmem, smul_zero]; exact zero_le
     calc ∫⁻ p in polarCoord.target, F p
       ≤ ∫⁻ p in polarCoord.target, S.indicator (fun _ => 1) p :=
         setLIntegral_mono (by measurability) (fun p hp => hpw p hp)
@@ -141,15 +138,16 @@ noncomputable section
 [cauchyKernelBare_locallyIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/CauchyKernelIntegrability.lean)
 -/
 @[path]
-lemma cauchyKernelBare_locallyIntegrable :
+private lemma cauchyKernelBare_locallyIntegrable :
 -- imply
   LocallyIntegrable cauchyKernelBare := by
 -- proof
   rw [locallyIntegrable_iff]
   intro K hK
   obtain ⟨R, hR, hKR⟩ := hK.isBounded.subset_closedBall_lt 0 0
-  exact (integrableOn_cauchyKernelBare_closedBall R hR).mono_set hKR
+  exact (integrableOn_cauchyKernelBare_closedBall hR).mono_set hKR
 end
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

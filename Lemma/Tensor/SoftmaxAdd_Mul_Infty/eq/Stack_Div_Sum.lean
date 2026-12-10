@@ -15,6 +15,7 @@ import Lemma.Tensor.XEqDivS_Sum_0.of.XEq.NotInfinitesimalSum.Ge_0
 import Lemma.Tensor.XEqGetS.of.XEq.GtLength
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
 import Def.Data.Tensor.Sum
+import Def.Tactic.Logic.Part4
 open Tensor Hyperreal
 set_option maxHeartbeats 800000
 
@@ -151,7 +152,7 @@ private lemma main
   apply @Tensor.XEq.of.All_XEqGetS.fin
   intro i
   have hi : (i : ℕ) < n := i.isLt
-  have h_Ξᵢ := XEqGetS.of.XEq.GtLength.fin (i := i) (by grind) h_Ξ
+  have h_Ξᵢ := XEqGetS.of.XEq.GtLength.fin (i := i) (by simpa [Tensor.length] using hi) h_Ξ
   simp at h_Ξᵢ
   have hmuld : (Exp.exp A' * Ξ).get ⟨↑i, by grind⟩ = (Exp.exp A').get ⟨↑i, hi⟩ * Ξ.get ⟨↑i, hi⟩ := by
     convert GetMul.eq.MulGetS.fin (Exp.exp A') Ξ ⟨↑i, hi⟩ <;> rfl
@@ -190,4 +191,4 @@ private lemma main
 
 
 -- created on 2026-10-01
--- updated on 2026-11-13
+-- updated on 2026-12-09

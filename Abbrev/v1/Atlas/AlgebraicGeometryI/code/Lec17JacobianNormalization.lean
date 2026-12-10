@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 
 module
 
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.Localization.FractionRing

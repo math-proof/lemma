@@ -10,7 +10,6 @@ namespace CM8
 /--
 [normSq_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma normSq_pos
   {x : Fin 3 → ℝ}
 -- given
@@ -29,7 +28,6 @@ namespace CM8
 /--
 [euclidNorm_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma euclidNorm_pos
   {x : Fin 3 → ℝ}
 -- given
@@ -46,7 +44,6 @@ namespace CM8
 /--
 [continuous_euclidNorm3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma continuous_euclidNorm3 :
 -- imply
   Continuous (euclidNorm : (Fin 3 → ℝ) → ℝ) := by
@@ -61,7 +58,6 @@ namespace CM8
 /--
 [isOpen_euclidNorm_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma isOpen_euclidNorm_ne :
 -- imply
   IsOpen {y : Fin 3 → ℝ | euclidNorm y ≠ 0} :=
@@ -75,7 +71,6 @@ namespace CM8
 /--
 [hasFDerivAt_normSq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasFDerivAt_normSq
   {x : Fin 3 → ℝ} :
 -- imply
@@ -95,7 +90,6 @@ namespace CM8
 /--
 [normSq_CLM_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma normSq_CLM_apply
   {x : Fin 3 → ℝ}
   {i : Fin 3} :
@@ -113,7 +107,6 @@ namespace CM8
 /--
 [hasDerivAt_g](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasDerivAt_g
   {s : ℝ}
 -- given
@@ -126,7 +119,8 @@ lemma hasDerivAt_g
     ((-1/(4*π)) * (-(√s ^ 2)⁻¹)) (√s) := by
     convert (hasDerivAt_inv hsqrt_ne).const_mul (-1/(4*π)) using 1; ext r; ring
   convert h_h.comp s (Real.hasDerivAt_sqrt (ne_of_gt hs)) using 1
-  field_simp; ring
+  · ext r; rfl
+  · field_simp; ring
 
 end CM8
 
@@ -135,7 +129,6 @@ namespace CM8
 /--
 [hasFDerivAt_Phi3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasFDerivAt_Phi3
   {y : Fin 3 → ℝ}
 -- given
@@ -143,8 +136,10 @@ lemma hasFDerivAt_Phi3
 -- imply
   HasFDerivAt Phi3 ((1 / (8 * π * (euclidNorm y) ^ 3)) • normSq_CLM y) y := by
 -- proof
-  have h := (hasDerivAt_g (normSq y) (normSq_pos y hy)).comp_hasFDerivAt y (hasFDerivAt_normSq y)
+  have h := (hasDerivAt_g (s := normSq y) (normSq_pos (x := y) hy)).comp_hasFDerivAt y (hasFDerivAt_normSq (x := y))
   convert h using 1
+  · ext z; simp [Phi3, euclidNorm, normSq, Function.comp]
+  · simp [euclidNorm, normSq]
 
 end CM8
 
@@ -153,7 +148,6 @@ namespace CM8
 /--
 [fderiv_Phi3_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma fderiv_Phi3_apply
   {y : Fin 3 → ℝ}
   {i : Fin 3}
@@ -162,7 +156,7 @@ lemma fderiv_Phi3_apply
 -- imply
   fderiv ℝ Phi3 y (Pi.single i 1) = y i / (4 * π * (euclidNorm y) ^ 3) := by
 -- proof
-  rw [(hasFDerivAt_Phi3 y hy).fderiv]
+  rw [(hasFDerivAt_Phi3 (y := y) hy).fderiv]
   simp [ContinuousLinearMap.smul_apply, normSq_CLM_apply]; ring
 
 end CM8
@@ -172,7 +166,6 @@ namespace CM8
 /--
 [hasDerivAt_sqrt_cube](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasDerivAt_sqrt_cube
   {s : ℝ}
 -- given
@@ -189,7 +182,6 @@ namespace CM8
 /--
 [hasDerivAt_inv_4pi_R3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasDerivAt_inv_4pi_R3
   {s : ℝ}
 -- given
@@ -198,7 +190,7 @@ lemma hasDerivAt_inv_4pi_R3
   HasDerivAt (fun s => (4 * π * (√s) ^ 3)⁻¹) (-(4 * π * ((3 / 2) * √s)) / (4 * π * (√s) ^ 3) ^ 2) s := by
 -- proof
   have hdenom_ne : 4 * π * (√s) ^ 3 ≠ 0 := by positivity
-  have h_R3 := hasDerivAt_sqrt_cube s hs
+  have h_R3 := hasDerivAt_sqrt_cube (s := s) hs
   have h_denom : HasDerivAt (fun s => 4 * π * (√s) ^ 3)
     (4 * π * ((3/2) * √s)) s := h_R3.const_mul _
   exact h_denom.inv hdenom_ne
@@ -210,7 +202,6 @@ namespace CM8
 /--
 [hasFDerivAt_h](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasFDerivAt_h
   {y : Fin 3 → ℝ}
 -- given
@@ -218,8 +209,10 @@ lemma hasFDerivAt_h
 -- imply
   HasFDerivAt (fun y => (4 * π * (euclidNorm y) ^ 3)⁻¹) ((-(4 * π * ((3 / 2) * euclidNorm y)) / (4 * π * (euclidNorm y) ^ 3) ^ 2) • normSq_CLM y) y := by
 -- proof
-  have h := (hasDerivAt_inv_4pi_R3 (normSq y) (normSq_pos y hy)).comp_hasFDerivAt y (hasFDerivAt_normSq y)
+  have h := (hasDerivAt_inv_4pi_R3 (s := normSq y) (normSq_pos (x := y) hy)).comp_hasFDerivAt y (hasFDerivAt_normSq (x := y))
   convert h using 1
+  · ext z; simp [euclidNorm, normSq, Function.comp]
+  · simp [euclidNorm, normSq]
 
 end CM8
 
@@ -228,7 +221,6 @@ namespace CM8
 /--
 [differentiableAt_F](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma differentiableAt_F
   {x : Fin 3 → ℝ}
   {i : Fin 3}
@@ -240,7 +232,7 @@ lemma differentiableAt_F
   have h1 : DifferentiableAt ℝ (fun y : Fin 3 → ℝ => y i) x :=
     (ContinuousLinearMap.proj (R := ℝ) (ι := Fin 3) (φ := fun _ => ℝ) i).differentiableAt
   have h2 : DifferentiableAt ℝ (fun y => (4 * π * (euclidNorm y) ^ 3)⁻¹) x :=
-    (hasFDerivAt_h x hx).differentiableAt
+    (hasFDerivAt_h (y := x) hx).differentiableAt
   have : (fun y : Fin 3 → ℝ => y i / (4 * π * (euclidNorm y) ^ 3)) =
     (fun y => y i * (4 * π * (euclidNorm y) ^ 3)⁻¹) := by ext y; ring
   rw [this]; exact h1.mul h2
@@ -252,7 +244,6 @@ namespace CM8
 /--
 [euclidNorm_update_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma euclidNorm_update_sq
   {x : Fin 3 → ℝ}
   {i : Fin 3}
@@ -270,7 +261,6 @@ namespace CM8
 /--
 [hasDerivAt_phi_2d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma hasDerivAt_phi_2d
   {t C : ℝ}
 -- given
@@ -302,7 +292,6 @@ namespace CM8
 /--
 [Phi3_harmonic_away](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma Phi3_harmonic_away
   {x : Fin 3 → ℝ}
 -- given
@@ -317,7 +306,7 @@ lemma Phi3_harmonic_away
     intro i; apply Filter.EventuallyEq.fderiv_eq
     exact Filter.eventuallyEq_iff_exists_mem.mpr
       ⟨{y | euclidNorm y ≠ 0}, isOpen_euclidNorm_ne.mem_nhds hx,
-        fun y hy => fderiv_Phi3_apply y hy i⟩
+        fun y hy => fderiv_Phi3_apply (y := y) (i := i) hy⟩
   simp_rw [h_eq]
   have h_bridge : ∀ i : Fin 3,
     fderiv ℝ (fun y => y i / (4 * π * (euclidNorm y) ^ 3)) x (Pi.single i 1) =
@@ -326,7 +315,7 @@ lemma Phi3_harmonic_away
     intro i
     have hf' : DifferentiableAt ℝ (fun y => y i / (4 * π * (euclidNorm y) ^ 3))
       (Function.update x i (x i)) := by
-      rw [Function.update_eq_self]; exact differentiableAt_F x hx i
+      rw [Function.update_eq_self]; exact differentiableAt_F (x := x) (i := i) hx
     have h_comp := hf'.hasFDerivAt.comp_hasDerivAt (x i) (hasDerivAt_update x i (x i))
     simp only [Function.comp_def] at h_comp
     rw [h_comp.deriv]; simp [Function.update_eq_self]
@@ -337,7 +326,7 @@ lemma Phi3_harmonic_away
     (fun t => t / (4 * π * (√(t ^ 2 + restSq x i)) ^ 3)) := by
     intro i; ext t; simp only [Function.update_self, euclidNorm, euclidNorm_update_sq]
   simp_rw [h_1d]
-  have hR_pos : 0 < euclidNorm x := euclidNorm_pos x hx
+  have hR_pos : 0 < euclidNorm x := euclidNorm_pos (x := x) hx
   have hR_sq : euclidNorm x ^ 2 = ∑ j : Fin 3, x j ^ 2 :=
     Real.sq_sqrt (Finset.sum_nonneg (fun j _ => sq_nonneg (x j)))
   have h_sum_split : ∀ i : Fin 3, x i ^ 2 + restSq x i = ∑ j : Fin 3, x j ^ 2 := by
@@ -350,7 +339,7 @@ lemma Phi3_harmonic_away
   have h_deriv : ∀ i : Fin 3,
     deriv (fun t => t / (4 * π * (√(t ^ 2 + restSq x i)) ^ 3)) (x i) =
     (restSq x i - 2 * (x i) ^ 2) / (4 * π * (√(x i ^ 2 + restSq x i)) ^ 5) :=
-    fun i => (hasDerivAt_phi_2d (x i) (restSq x i) (hpos i)).deriv
+    fun i => (hasDerivAt_phi_2d (t := x i) (C := restSq x i) (hpos i)).deriv
   simp_rw [h_deriv]
   have h_norm : ∀ i : Fin 3, √(x i ^ 2 + restSq x i) = euclidNorm x := by
     intro i; unfold euclidNorm; congr 1; exact h_sum_split i
@@ -371,7 +360,6 @@ namespace CM8
 /--
 [laplacian_sub](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/IntroductionToPartialDifferentialEquations/code/CM8/GreenFunctions.lean)
 -/
-@[path]
 lemma laplacian_sub
   {n : ℕ}
   {f g : (Fin n → ℝ) → ℝ}
@@ -404,3 +392,4 @@ end CM8
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

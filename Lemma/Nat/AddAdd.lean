@@ -17,8 +17,7 @@ private lemma main
 -- imply
   a + b + c = a + c + b := by
 -- proof
-  repeat rw [Add.comm (b := c)]
-  rw [Add_Add.eq.AddAdd]
+  grind
 
 @[path, comm]
 private lemma rotate
@@ -43,4 +42,4 @@ private lemma swap
 
 
 -- created on 2025-06-06
--- updated on 2026-12-07
+-- updated on 2026-12-10

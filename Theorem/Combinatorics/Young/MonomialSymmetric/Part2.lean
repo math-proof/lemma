@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Enumerative.Partition.NPartition.Part9
-public import Theorem.LaurentSeries.LaurentSeries
+public import Lemma.LaurentSeries.LaurentSeries
 public import Lemma.Partition.NPartition
 public import Abbrev.Combinatorics.Young.MonomialSymmetric.Part2
 open scoped Polynomial

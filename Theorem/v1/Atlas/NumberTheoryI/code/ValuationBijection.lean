@@ -9,7 +9,7 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib.RingTheory.DedekindDomain.Dvr
 public import Mathlib.RingTheory.Ideal.Over

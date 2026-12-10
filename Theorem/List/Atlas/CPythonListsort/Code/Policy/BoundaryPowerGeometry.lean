@@ -10,14 +10,13 @@ public section
 open CPythonListsort
 
 
-namespace CPythonListsort
 
 /--
 [ofNat64_toNat_of_le_pyListMax](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
 by the selected 64-bit `Py_ssize_t` model.
 -/
 @[path]
-private theorem ofNat64_toNat_of_le_pyListMax {x : Nat}
+private theorem main {x : Nat}
   (hx : x ≤ PY_LIST_MAX) :
   (BitVec.ofNat 64 x).toNat = x := by
   rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt]
@@ -25,9 +24,7 @@ private theorem ofNat64_toNat_of_le_pyListMax {x : Nat}
   norm_num at hx ⊢
   omega
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [ofNat64_nonnegative_of_le_pyListMax](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -38,20 +35,18 @@ private theorem ofNat64_nonnegative_of_le_pyListMax {x : Nat}
   (hx : x ≤ PY_LIST_MAX) :
   PySSize.Nonnegative (BitVec.ofNat 64 x) := by
   rw [PySSize.Nonnegative, BitVec.msb_eq_false_iff_two_mul_lt]
-  rw [ofNat64_toNat_of_le_pyListMax hx]
+  rw [main hx]
   rw [pyListMax_eq] at hx
   norm_num at hx ⊢
   omega
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
-[validPowerloopInput_ofNat](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
 -/
 @[path]
-public lemma validPowerloopInput_ofNat
+private lemma validPowerloopInput_ofNat
   {s u v n : Nat}
 -- given
   (hu : 0 < u)
@@ -68,18 +63,16 @@ public lemma validPowerloopInput_ofNat
     ofNat64_nonnegative_of_le_pyListMax huMax,
     ofNat64_nonnegative_of_le_pyListMax hvMax,
     ofNat64_nonnegative_of_le_pyListMax hnmax, ?_, ?_, ?_, ?_⟩
-  · rwa [ofNat64_toNat_of_le_pyListMax huMax]
-  · rwa [ofNat64_toNat_of_le_pyListMax hvMax]
-  · rw [ofNat64_toNat_of_le_pyListMax hs,
-    ofNat64_toNat_of_le_pyListMax huMax,
-    ofNat64_toNat_of_le_pyListMax hvMax,
-    ofNat64_toNat_of_le_pyListMax hnmax]
+  · rwa [main huMax]
+  · rwa [main hvMax]
+  · rw [main hs,
+    main huMax,
+    main hvMax,
+    main hnmax]
     exact hfits
-  · rwa [ofNat64_toNat_of_le_pyListMax hnmax]
+  · rwa [main hnmax]
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [scaledQuotient_mod_two](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -89,9 +82,7 @@ private theorem scaledQuotient_mod_two (x n k : Nat) :
   scaledQuotient x n k % 2 = powerloopQuotientBit x n k := by
   rfl
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [scaledQuotient_succ_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -109,9 +100,7 @@ private theorem scaledQuotient_succ_div_two (x n k : Nat) :
       congr 1 <;> ring
     _ = 2 ^ k * x / n := Nat.mul_div_mul_left (2 ^ k * x) n htwo
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [scaledQuotient_eq_of_bits_eq_up_to](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -154,9 +143,7 @@ private theorem scaledQuotient_eq_of_bits_eq_up_to
     have hysplit := Nat.mod_add_div (scaledQuotient y n (k + 1)) 2
     omega
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [quotientBits_eq_of_between](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -182,9 +169,7 @@ private theorem quotientBits_eq_of_between
   have hscaled : scaledQuotient x n j = scaledQuotient q n j := by omega
   rw [← scaledQuotient_mod_two, ← scaledQuotient_mod_two, hscaled]
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [firstDifferingQuotientBit_unique](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
@@ -204,15 +189,13 @@ private theorem firstDifferingQuotientBit_unique
   · have := hpriorK l hlk
     omega
 
-end CPythonListsort
 
-namespace CPythonListsort
 
 /--
 [boundaryPowerGeometry](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Policy/BoundaryPowerGeometry.lean)
 -/
 @[path]
-public lemma boundaryPowerGeometry
+private lemma boundaryPowerGeometry
   {s a b c n : Nat}
 -- given
   (ha : 0 < a)
@@ -233,7 +216,7 @@ public lemma boundaryPowerGeometry
   have habMax : a + b ≤ PY_LIST_MAX := by omega
   have hbcMax : b + c ≤ PY_LIST_MAX := by omega
   have hnNat : (BitVec.ofNat 64 n).toNat = n :=
-    ofNat64_toNat_of_le_pyListMax hnmax
+    main hnmax
   have hABValid := validPowerloopInput_ofNat (s := s) (n := n) ha hb (by omega) hnmax
   have hBCValid := validPowerloopInput_ofNat (s := s + a) (n := n) hb hc
     (by omega : (s + a) + b + c ≤ n) hnmax
@@ -255,18 +238,18 @@ public lemma boundaryPowerGeometry
   have hLeftResult := List.Atlas.CPythonListsort.Code.Equivalence.PowerloopResults.powerloopResult
     (BitVec.ofNat 64 s) (BitVec.ofNat 64 (a + b)) (BitVec.ofNat 64 c)
     (BitVec.ofNat 64 n) hLeftValid
-  simp only [ofNat64_toNat_of_le_pyListMax hs,
-    ofNat64_toNat_of_le_pyListMax haMax,
-    ofNat64_toNat_of_le_pyListMax hbMax, hnNat] at hABResult
-  simp only [ofNat64_toNat_of_le_pyListMax hsaMax,
-    ofNat64_toNat_of_le_pyListMax hbMax,
-    ofNat64_toNat_of_le_pyListMax hcMax, hnNat] at hBCResult
-  simp only [ofNat64_toNat_of_le_pyListMax hs,
-    ofNat64_toNat_of_le_pyListMax haMax,
-    ofNat64_toNat_of_le_pyListMax hbcMax, hnNat] at hRightResult
-  simp only [ofNat64_toNat_of_le_pyListMax hs,
-    ofNat64_toNat_of_le_pyListMax habMax,
-    ofNat64_toNat_of_le_pyListMax hcMax, hnNat] at hLeftResult
+  simp only [main hs,
+    main haMax,
+    main hbMax, hnNat] at hABResult
+  simp only [main hsaMax,
+    main hbMax,
+    main hcMax, hnNat] at hBCResult
+  simp only [main hs,
+    main haMax,
+    main hbcMax, hnNat] at hRightResult
+  simp only [main hs,
+    main habMax,
+    main hcMax, hnNat] at hLeftResult
   obtain ⟨_, kAB, _, hpAB, hkAB⟩ := hABResult
   obtain ⟨_, kBC, _, hpBC, hkBC⟩ := hBCResult
   obtain ⟨_, kRight, _, hpRight, hkRight⟩ := hRightResult
@@ -342,7 +325,10 @@ public lemma boundaryPowerGeometry
       firstDifferingQuotientBit_unique hkLeft' hkCandidate
     omega
 
-end CPythonListsort
 
 
 -- created on 2026-10-23
+
+public alias CPythonListsort.ofNat64_toNat_of_le_pyListMax := main
+public alias CPythonListsort.validPowerloopInput_ofNat := validPowerloopInput_ofNat
+public alias CPythonListsort.boundaryPowerGeometry := boundaryPowerGeometry

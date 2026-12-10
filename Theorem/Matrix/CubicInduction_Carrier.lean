@@ -2,6 +2,7 @@ module
 
 public import Def.AutomorphicForm_AdelicLsXi
 public import Def.AutomorphicForm_ConstantTerm
+public import Def.LanglandsTunnell_CubicInduction_Carrier
 public import Theorem.Matrix.AdelicLevel
 public import Abbrev.LanglandsTunnell_CubicInduction_Carrier
 
@@ -20,6 +21,11 @@ section Carrier
 variable (n : ℕ) (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
+end Carrier
+
+section Unipotent
+
+variable {A : Type*} [CommRing A]
 
 @[simp] public theorem upperUnipotent3_coe (x y z : A) :
     (upperUnipotent3 x y z : Matrix (Fin 3) (Fin 3) A) = !![1, x, z; 0, 1, y; 0, 0, 1] := rfl
@@ -64,18 +70,6 @@ section Iota
 variable {A : Type*} [CommRing A]
 
 
-public theorem embedMat2_one : embedMat2 (1 : Matrix (Fin 2) (Fin 2) A) = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
-
-public theorem embedMat2_mul (M N : Matrix (Fin 2) (Fin 2) A) :
-    embedMat2 (M * N) = embedMat2 M * embedMat2 N := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_three]
-
-
 @[simp] public theorem coe_iotaGL (h : GL (Fin 2) A) :
     ((iotaGL h : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) = embedMat2 h := rfl
 
@@ -107,30 +101,6 @@ section LocalCompact
 
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   (v : HeightOneSpectrum R)
-
-
-public theorem valued_one_entry_le3 (i j : Fin 3) :
-    Valued.v ((1 : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) i j) ≤ 1 := by
-  by_cases h : i = j
-  · subst h
-    rw [Matrix.one_apply_eq, map_one]
-  · rw [Matrix.one_apply_ne h, map_zero]
-    exact zero_le
-
-
-public theorem valued_mul_apply_le3 {C : WithZero (Multiplicative ℤ)}
-    {a b : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)} {i j : Fin 3}
-    (ha : ∀ l, Valued.v (a i l) ≤ C) (hb : ∀ l, Valued.v (b l j) ≤ 1) :
-    Valued.v ((a * b) i j) ≤ C := by
-  have hterm : ∀ l, Valued.v (a i l * b l j) ≤ C := fun l => by
-    rw [map_mul]
-    calc Valued.v (a i l) * Valued.v (b l j) ≤ Valued.v (a i l) * 1 :=
-          mul_le_mul_right (hb l) _
-      _ = Valued.v (a i l) := mul_one _
-      _ ≤ C := ha l
-  rw [Matrix.mul_apply, Fin.sum_univ_three]
-  refine le_trans (Valuation.map_add _ _ _) (max_le ?_ (hterm 2))
-  exact le_trans (Valuation.map_add _ _ _) (max_le (hterm 0) (hterm 1))
 
 
 public theorem mem_localMaximalCompact3_iff {k : GL (Fin 3) (v.adicCompletion K)} :

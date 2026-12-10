@@ -9,7 +9,6 @@ namespace MetaMathlibExt
 /--
 [log_factorial_eq_sum_vonMangoldt_mul_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma log_factorial_eq_sum_vonMangoldt_mul_div (N : ℕ) :
   Real.log (N.factorial : ℝ) =
     ∑ d ∈ Finset.Icc 1 N, vonMangoldt d * ((N / d : ℕ) : ℝ) := by
@@ -61,7 +60,6 @@ namespace MetaMathlibExt
 /--
 [abs_sum_vonMangoldt_div_sub_log_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_sum_vonMangoldt_div_sub_log_le (x : ℝ) (hx : 1 ≤ x) :
   |∑ n ∈ Finset.Icc 1 ⌊x⌋₊, vonMangoldt n / (n : ℝ) - Real.log x|
     ≤ Real.log 4 + 6 := by
@@ -176,7 +174,6 @@ namespace MetaMathlibExt
 /--
 [integral_inv_mul_log_facts_a](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma integral_inv_mul_log_facts_a (x : ℝ) (hx : 2 ≤ x) :
   ∫ t in Set.Ioc 2 x, 1 / (t * Real.log t)
     = Real.log (Real.log x) - Real.log (Real.log 2) := by
@@ -214,7 +211,6 @@ namespace MetaMathlibExt
 /--
 [integral_inv_mul_log_sq_facts_b](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma integral_inv_mul_log_sq_facts_b (x : ℝ) (hx : 2 ≤ x) :
   ∫ t in Set.Ioc 2 x, 1 / (t * Real.log t ^ 2)
     = 1 / Real.log 2 - 1 / Real.log x := by
@@ -256,7 +252,6 @@ namespace MetaMathlibExt
 /--
 [geom_prime_pow_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma geom_prime_pow_le (p N : ℕ) (hp : 2 ≤ p) :
   ∑ k ∈ Finset.Icc 2 N, ((1 : ℝ) / p) ^ k ≤ 2 / (p : ℝ) ^ 2 := by
   have hpR : (2:ℝ) ≤ p := by exact_mod_cast hp
@@ -287,7 +282,6 @@ namespace MetaMathlibExt
 /--
 [nonprime_primePow_eq_prime_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma nonprime_primePow_eq_prime_pow (N : ℕ) (n : ℕ)
   (hn : n ∈ (Finset.Icc 1 N).filter (fun n => IsPrimePow n ∧ ¬ n.Prime)) :
   ∃ p k : ℕ, Nat.Prime p ∧ 2 ≤ k ∧ k ≤ N ∧ p ≤ N ∧ p ^ k = n := by
@@ -317,7 +311,6 @@ namespace MetaMathlibExt
 /--
 [sum_inv_nonprime_primePow_le_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_inv_nonprime_primePow_le_two (N : ℕ) :
   ∑ n ∈ (Finset.Icc 1 N).filter (fun n => IsPrimePow n ∧ ¬ n.Prime), (1 : ℝ) / n ≤ 2 := by
   rcases Nat.lt_or_ge N 1 with hN | hN
@@ -420,7 +413,6 @@ namespace MetaMathlibExt
 /--
 [cardFactors_eq_sum_primeFactors](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma cardFactors_eq_sum_primeFactors (n : ℕ) :
   ArithmeticFunction.cardFactors n = ∑ p ∈ n.primeFactors, n.factorization p := by
   rw [ArithmeticFunction.cardFactors_eq_sum_factorization, ← Nat.support_factorization]
@@ -433,7 +425,6 @@ namespace MetaMathlibExt
 /--
 [cardFactors_sub_card_primeFactors_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma cardFactors_sub_card_primeFactors_eq (n : ℕ) :
   (ArithmeticFunction.cardFactors n : ℝ) - (n.primeFactors.card : ℝ)
     = ∑ p ∈ n.primeFactors, ((n.factorization p : ℝ) - 1) := by
@@ -447,7 +438,6 @@ namespace MetaMathlibExt
 /--
 [hfree_term_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma hfree_term_bound (h N n : ℕ) (hh : 2 ≤ h)
   (hn : n ∈ (Finset.Icc 1 N).filter
     (fun n => ∀ p ∈ n.primeFactors, n.factorization p < h)) :
@@ -514,7 +504,6 @@ namespace MetaMathlibExt
 /--
 [Icc_one_eq_Ioc_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma Icc_one_eq_Ioc_zero (N : ℕ) : Finset.Icc 1 N = Finset.Ioc 0 N := by
   ext x
   simp [Finset.mem_Icc, Finset.mem_Ioc]
@@ -528,7 +517,6 @@ namespace MetaMathlibExt
 /--
 [card_hfree_sq_dvd_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma card_hfree_sq_dvd_le (N p h : ℕ) :
   ({n ∈ (Finset.Icc 1 N).filter
     (fun n => ∀ p ∈ n.primeFactors, n.factorization p < h) | p ^ 2 ∣ n}.card : ℝ)
@@ -556,7 +544,6 @@ namespace MetaMathlibExt
 /--
 [sum_inv_sq_primes_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_inv_sq_primes_le_one (N : ℕ) (hN : 1 ≤ N) :
   ∑ p ∈ (Finset.Icc 1 N).filter Nat.Prime, (1:ℝ) / (p:ℝ)^2 ≤ 1 := by
   have hIcc : Finset.Icc 1 N = Finset.Ioc 0 N := Icc_one_eq_Ioc_zero N
@@ -588,7 +575,6 @@ namespace MetaMathlibExt
 /--
 [sum_cardFactors_sub_card_primeFactors_hfree_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_cardFactors_sub_card_primeFactors_hfree_le (h N : ℕ) (hh : 2 ≤ h) :
   0 ≤ ∑ n ∈ (Finset.Icc 1 N).filter
     (fun n => ∀ p ∈ n.primeFactors, n.factorization p < h),
@@ -662,7 +648,6 @@ namespace MetaMathlibExt
 /--
 [abs_sum_vonMangoldt_div_mul_log_sub_loglog_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_sum_vonMangoldt_div_mul_log_sub_loglog_le :
   ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
     |∑ n ∈ Finset.Icc 0 ⌊x⌋₊, (Real.log (n:ℝ))⁻¹ * (vonMangoldt n / (n:ℝ))
@@ -982,7 +967,6 @@ namespace MetaMathlibExt
 /--
 [factorization_pow_apply](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma factorization_pow_apply (d h p : ℕ) :
   (d ^ h).factorization p = h * d.factorization p := by
   rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul]
@@ -995,7 +979,6 @@ namespace MetaMathlibExt
 /--
 [summable_moebius_div_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma summable_moebius_div_pow (h : ℕ) (hh : 2 ≤ h) :
   Summable (fun d : ℕ => (moebius d : ℝ) / (d : ℝ) ^ h) := by
   have hsum1 : Summable (fun n : ℕ => (1:ℝ)/(n:ℝ)^h) :=
@@ -1020,7 +1003,6 @@ namespace MetaMathlibExt
 /--
 [riemannZeta_natCast_eq_ofReal_tsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma riemannZeta_natCast_eq_ofReal_tsum (h : ℕ) (hh : 2 ≤ h) :
   riemannZeta (h:ℂ) = ((∑' n : ℕ, (1:ℝ)/(n:ℝ)^h : ℝ):ℂ) := by
   rw [zeta_nat_eq_tsum_of_gt_one (by omega : 1 < h), Complex.ofReal_tsum]
@@ -1037,7 +1019,6 @@ namespace MetaMathlibExt
 /--
 [one_le_riemannZeta_natCast_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma one_le_riemannZeta_natCast_re (h : ℕ) (hh : 2 ≤ h) :
   1 ≤ (riemannZeta (h:ℂ)).re := by
   have hsum1 : Summable (fun n : ℕ => (1:ℝ)/(n:ℝ)^h) :=
@@ -1058,7 +1039,6 @@ namespace MetaMathlibExt
 /--
 [tsum_moebius_div_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma tsum_moebius_div_pow_eq (h : ℕ) (hh : 2 ≤ h) :
   (∑' d : ℕ, (moebius d : ℝ) / (d : ℝ) ^ h)
     = 1 / (riemannZeta (h : ℂ)).re := by
@@ -1108,7 +1088,6 @@ namespace MetaMathlibExt
 /--
 [sum_moebius_pow_dvd_eq_ite_hfree](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_moebius_pow_dvd_eq_ite_hfree (h n : ℕ) (hh : 1 ≤ h)
   (hn : 1 ≤ n) :
   ∑ d ∈ n.divisors.filter (fun d => d ^ h ∣ n), moebius d
@@ -1211,7 +1190,6 @@ namespace MetaMathlibExt
 /--
 [abs_tsum_moebius_div_pow_sub_partial_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_tsum_moebius_div_pow_sub_partial_le (h : ℕ) (hh : 2 ≤ h)
   (y : ℝ) (hy : 1 ≤ y) :
   |1 / (riemannZeta (h:ℂ)).re
@@ -1484,7 +1462,6 @@ namespace MetaMathlibExt
 /--
 [card_hfree_eq_sum_moebius_mul_div](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma card_hfree_eq_sum_moebius_mul_div (h N : ℕ) (hh : 1 ≤ h) :
   ((((Finset.Icc 1 N).filter
     (fun n => ∀ p ∈ n.primeFactors, n.factorization p < h)).card : ℕ):ℤ)
@@ -1561,7 +1538,6 @@ namespace MetaMathlibExt
 /--
 [abs_sum_prime_inv_sub_loglog_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_sum_prime_inv_sub_loglog_le :
   ∃ C : ℝ, ∀ x : ℝ, 2 ≤ x →
     |∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime, (1 : ℝ) / p
@@ -1736,7 +1712,6 @@ namespace MetaMathlibExt
 /--
 [sum_inv_sqrt_le_two_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_inv_sqrt_le_two_sqrt (N : ℕ) :
   ∑ n ∈ Finset.Icc 1 N, (1:ℝ)/√(n : ℝ) ≤ 2*√(N : ℝ) := by
   induction N with
@@ -1784,7 +1759,6 @@ namespace MetaMathlibExt
 /--
 [abs_nat_div_sub_div_le_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_nat_div_sub_div_le_one (M b : ℕ) (hb : 0 < b) :
   |(((M/b : ℕ)):ℝ) - (M:ℝ)/(b:ℝ)| ≤ 1 := by
   have hbRpos : (0:ℝ) < (b:ℝ) := by exact_mod_cast hb
@@ -1818,7 +1792,6 @@ namespace MetaMathlibExt
 /--
 [abs_card_hfree_sub_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_card_hfree_sub_le (h : ℕ) (hh : 2 ≤ h) (y : ℝ) (hy : 0 ≤ y) :
   |((((Finset.Icc 1 ⌊y⌋₊).filter
     (fun n => ∀ p ∈ n.primeFactors, n.factorization p < h)).card : ℕ) : ℝ)
@@ -2020,7 +1993,6 @@ namespace MetaMathlibExt
 /--
 [abs_sum_prime_card_hfree_sub_main_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma abs_sum_prime_card_hfree_sub_main_le (h : ℕ) (hh : 2 ≤ h)
   (x : ℝ) (hx : 1 ≤ x) :
   |∑ p ∈ (Finset.Icc 1 ⌊x⌋₊).filter Nat.Prime,
@@ -2140,7 +2112,6 @@ namespace MetaMathlibExt
 /--
 [sum_card_primeFactors_hfree_double_count](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 private lemma sum_card_primeFactors_hfree_double_count (h : ℕ)
   (hh : 2 ≤ h) (x : ℝ) (hx : 0 ≤ x) :
   ∑ n ∈ (Finset.Icc 1 ⌊x⌋₊).filter
@@ -2542,7 +2513,6 @@ namespace MetaMathlibExt
 /--
 [average_cardFactors_over_h_free](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/AverageOmegaHFree.lean)
 -/
-@[path]
 lemma average_cardFactors_over_h_free
 -- given
   (h : ℕ)

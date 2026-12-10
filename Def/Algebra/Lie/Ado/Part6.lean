@@ -26,7 +26,7 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.NoncommRing
 public import Def.Algebra.Lie.LeviDecomposition.Part15
-public import Theorem.Fin.EqSum_SMul.of.Basis
+public import Lemma.Fin.EqSum_SMul.of.Basis
 public import Theorem.Algebra.Lie.Ado.Part4
 
 

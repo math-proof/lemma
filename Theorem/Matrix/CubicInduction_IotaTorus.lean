@@ -3,7 +3,7 @@ module
 public import Theorem.Matrix.CubicInduction_Carrier
 public import Instance.LanglandsTunnell_CubicInduction_IotaTorus
 
-public noncomputable section
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -18,11 +18,6 @@ section DiagHom
 variable {A : Type*} [CommRing A]
 
 
-@[simp] public theorem coe_diagUnitGL2 (x : Aˣ) :
-    ((diagUnitGL2 x : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![(x : A), 0; 0, 1] :=
-  rfl
-
-
 def diagUnitGL2 (x : Aˣ) : GL (Fin 2) A where
   val := !![(x : A), 0; 0, 1]
   inv := !![((x⁻¹ : Aˣ) : A), 0; 0, 1]
@@ -33,7 +28,7 @@ def diagUnitGL2 (x : Aˣ) : GL (Fin 2) A where
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-@[simp] theorem coe_diagUnitGL2 (x : Aˣ) :
+@[simp] public theorem coe_diagUnitGL2 (x : Aˣ) :
     ((diagUnitGL2 x : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![(x : A), 0; 0, 1] :=
   rfl
 
@@ -68,17 +63,13 @@ public theorem ratPrimeAt_ne_zero : ratPrimeAt v ≠ 0 := by
   exact Nat.cast_ne_zero.mpr (by omega)
 
 
-@[simp] public theorem iotaTorusLocal_zero : iotaTorusLocal v 0 = 1 := by
-  simp only [iotaTorusLocal, pow_zero, map_one]
-
-
 def ratPrimeUnit : (v.adicCompletion ℚ)ˣ :=
   Units.mk0 (ratPrimeAt v) (ratPrimeAt_ne_zero v)
 
 def iotaTorusLocal (n : ℕ) : GL (Fin 3) (v.adicCompletion ℚ) :=
   iotaGL (diagHom (ratPrimeUnit v ^ n))
 
-@[simp] theorem iotaTorusLocal_zero : iotaTorusLocal v 0 = 1 := by
+@[simp] public theorem iotaTorusLocal_zero : iotaTorusLocal v 0 = 1 := by
   simp only [iotaTorusLocal, pow_zero, map_one]
 
 public theorem iotaTorusLocal_add (m n : ℕ) :

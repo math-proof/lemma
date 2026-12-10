@@ -109,7 +109,7 @@ See `PowerSeries.WithPiTopology` for details.
 /-- A family of FPS is summable if for each coefficient index n,
     all but finitely many family members have that coefficient equal to zero.
     (Definition def.fps.summable) -/
-def SummableFPS {ι : Type*} (f : ι → R⟦X⟧) : Prop :=
+@[expose] def SummableFPS {ι : Type*} (f : ι → R⟦X⟧) : Prop :=
   ∀ n : ℕ, {i | coeff n (f i) ≠ 0}.Finite
 
 /-- The sum of a summable family of FPS.
@@ -117,7 +117,7 @@ def SummableFPS {ι : Type*} (f : ι → R⟦X⟧) : Prop :=
 
     For a summable family (fᵢ)_{i ∈ I}, the sum ∑_{i ∈ I} fᵢ is the FPS whose
     n-th coefficient is ∑_{i ∈ I} [x^n] fᵢ (an essentially finite sum). -/
-noncomputable def summableFPSSum {ι : Type*} (f : ι → R⟦X⟧) (_hf : SummableFPS f) : R⟦X⟧ :=
+@[expose] noncomputable def summableFPSSum {ι : Type*} (f : ι → R⟦X⟧) (_hf : SummableFPS f) : R⟦X⟧ :=
   PowerSeries.mk (fun n => ∑ᶠ i, coeff n (f i))
 
 end FPS

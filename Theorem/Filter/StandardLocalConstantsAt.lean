@@ -1,11 +1,10 @@
 module
 public import Theorem.Filter.AdelicTraceFin
 public import Theorem.Measure.TateLocalConstantsAt
-public import Def.LanglandsTunnell_StandardLocalConstantsAt
 set_option autoImplicit false
 
 
-public section
+@[expose] public section
 
 noncomputable section
 
@@ -16,6 +15,19 @@ namespace NumberField.StandardAddChar
 
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
+
+open scoped Classical in
+public def finAdeleSingleAt : v.adicCompletion K →+ FiniteAdeleRing (𝓞 K) K where
+  toFun x := (RestrictedProduct.single
+    (fun w : HeightOneSpectrum (𝓞 K) => w.adicCompletionIntegers K) v x : FiniteAdeleRing (𝓞 K) K)
+  map_zero' := RestrictedProduct.single_zero _ v
+  map_add' x y := RestrictedProduct.single_add _ v x y
+
+public def adeleSingleAt : v.adicCompletion K →+ AdeleRing (𝓞 K) K :=
+  (AddMonoidHom.inr (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)).comp (finAdeleSingleAt K v)
+
+public def psiLocal : AddChar (v.adicCompletion K) ℂ :=
+  (stdAddChar K).compAddMonoidHom (adeleSingleAt K v)
 
 open scoped Classical in
 theorem finAdeleSingleAt_apply_self (x : v.adicCompletion K) : finAdeleSingleAt K v x v = x :=
@@ -61,8 +73,10 @@ theorem continuous_adeleSingleAt : Continuous (adeleSingleAt K v) :=
 theorem psiLocal_apply (x : v.adicCompletion K) :
     psiLocal K v x = stdAddChar K ((0 : InfiniteAdeleRing K), finAdeleSingleAt K v x) := rfl
 
-theorem continuous_psiLocal : Continuous (psiLocal K v) :=
-  (adelicTraceData K).continuous_psiK.comp (continuous_adeleSingleAt K v)
+theorem continuous_psiLocal : Continuous (psiLocal K v) := by
+  have htr : Continuous ((adelicTraceData K).adelicTrace) :=
+    (adelicTraceData K).continuous_traceInf.prodMap (adelicTraceData K).continuous_traceFin
+  exact (continuous_psiQ.comp htr).comp (continuous_adeleSingleAt K v)
 
 end NumberField.StandardAddChar
 
@@ -75,6 +89,9 @@ section Level
 variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)}
 
 
+public def addCharLevel (ψ : AddChar (v.adicCompletion K) ℂ) : ℤ :=
+  sSup {n : ℤ | ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1}
+
 theorem addCharLevel_def (ψ : AddChar (v.adicCompletion K) ℂ) :
     addCharLevel ψ
       = sSup {n : ℤ | ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1} := rfl
@@ -86,6 +103,36 @@ section Std
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
 
+@[reducible] public def localBorel : MeasurableSpace (v.adicCompletion K) := borel _
+
+public def integersPositiveCompacts : TopologicalSpace.PositiveCompacts (v.adicCompletion K) where
+  carrier := (v.adicCompletionIntegers K : Set (v.adicCompletion K))
+  isCompact' := isCompact_iff_compactSpace.mpr
+    (show CompactSpace (v.adicCompletionIntegers K) from inferInstance)
+  interior_nonempty' := by
+    have h : IsOpen (v.adicCompletionIntegers K : Set (v.adicCompletion K)) :=
+      Valued.isOpen_valuationSubring _
+    rw [h.interior_eq]
+    exact ⟨0, (v.adicCompletionIntegers K).zero_mem⟩
+
+public def selfDualHaarAt : @Measure (v.adicCompletion K) (localBorel K v) := by
+  letI := localBorel K v
+  haveI : BorelSpace (v.adicCompletion K) := ⟨rfl⟩
+  exact ((Ideal.absNorm v.asIdeal : NNReal) ^ (-(addCharLevel (psiLocal K v) : ℝ) / 2))
+    • Measure.addHaarMeasure (integersPositiveCompacts K v)
+
+open Classical in
+public def stdTestFunAt (χ : (v.adicCompletion K)ˣ →* ℂˣ) : v.adicCompletion K → ℂ :=
+  if HasConductorExponentAt K v χ 0 then
+    (v.adicCompletionIntegers K : Set (v.adicCompletion K)).indicator fun _ => (1 : ℂ)
+  else
+    (((↑) : (v.adicCompletion K)ˣ → v.adicCompletion K) ''
+        higherUnitsAt K v (conductorExponentAt K v χ)).indicator fun _ => (1 : ℂ)
+
+public def stdEpsilonAt (χ : (v.adicCompletion K)ˣ →* ℂˣ) (s : ℂ) : ℂ := by
+  letI := localBorel K v
+  exact localEpsilonAt K v (selfDualHaarAt K v) (psiLocal K v) (stdTestFunAt K v χ) χ s
+
 theorem borelSpace_localBorel : @BorelSpace (v.adicCompletion K) _ (localBorel K v) :=
   @BorelSpace.mk _ _ (localBorel K v) rfl
 
@@ -93,6 +140,9 @@ theorem borelSpace_localBorel : @BorelSpace (v.adicCompletion K) _ (localBorel K
 theorem coe_integersPositiveCompacts :
     (integersPositiveCompacts K v : Set (v.adicCompletion K)) = v.adicCompletionIntegers K := rfl
 
+
+public def stdRootNumberAt (χ : (v.adicCompletion K)ˣ →* ℂˣ) : ℂ :=
+  stdEpsilonAt K v χ (1 / 2)
 
 theorem stdRootNumberAt_def (χ : (v.adicCompletion K)ˣ →* ℂˣ) :
     stdRootNumberAt K v χ = stdEpsilonAt K v χ (1 / 2) := rfl

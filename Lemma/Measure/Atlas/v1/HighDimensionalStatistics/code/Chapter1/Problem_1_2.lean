@@ -9,7 +9,7 @@ open MeasureTheory Real Set
 [problem_1_2a_mgf_chi_squared](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-lemma problem_1_2a_mgf_chi_squared
+private lemma problem_1_2a_mgf_chi_squared
   {n : ℕ}
   {s : ℝ}
 -- given
@@ -46,7 +46,7 @@ lemma problem_1_2a_mgf_chi_squared
 [deriv_helper_p12b](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-lemma deriv_helper_p12b
+private lemma deriv_helper_p12b
   {n : ℕ}
   {x : ℝ}
 -- given
@@ -68,13 +68,15 @@ lemma deriv_helper_p12b
     have := (HasDerivAt.log
       ((hasDerivAt_const x 1).sub ((hasDerivAt_const x 2).mul (hasDerivAt_id x))) h1)
     simp at this; exact this.const_mul (1/2)
-  convert (hd_quot.add (hasDerivAt_id x)).add hd_log using 1; field_simp; ring
+  convert (hd_quot.add (hasDerivAt_id x)).add hd_log using 1
+  · ext s; simp only [Pi.add_apply, id_eq]
+  · field_simp [h1]; ring
 
 /--
 [problem_1_2b_mgf_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-lemma problem_1_2b_mgf_bound
+private lemma problem_1_2b_mgf_bound
   {n : ℕ}
   {s : ℝ}
 -- given
@@ -91,18 +93,24 @@ lemma problem_1_2b_mgf_bound
     have g0 : f 0 = 0 := by simp [f, Real.log_one]
     rw [← g0]; show f 0 ≤ f s
     exact (monotoneOn_of_deriv_nonneg (convex_Icc 0 s)
-      (by apply ContinuousOn.add; apply ContinuousOn.add
-        · exact (continuousOn_pow 2).div
-          (continuousOn_const.sub (continuousOn_const.mul continuousOn_id))
-          (fun x hx => by simp; linarith [hx.2, hs_lt])
-        · exact continuousOn_id
-        · exact continuousOn_const.mul
+      (by
+        have hA : ContinuousOn (fun x : ℝ => x ^ 2 / (1 - 2 * x)) (Icc 0 s) :=
+          (continuousOn_pow 2).div
+            (continuousOn_const.sub (continuousOn_const.mul continuousOn_id))
+            (fun x hx => by simp; linarith [hx.2, hs_lt])
+        have hB : ContinuousOn (fun x : ℝ => x) (Icc 0 s) := continuousOn_id
+        have hC : ContinuousOn (fun x : ℝ => (1 / 2 : ℝ) * Real.log (1 - 2 * x)) (Icc 0 s) :=
           ((continuousOn_const.sub (continuousOn_const.mul continuousOn_id)).log
-            (fun x hx => by simp; linarith [hx.2, hs_lt])))
-      (by intro x hx; rw [interior_Icc] at hx
-        exact (deriv_helper_p12b x (by linarith [hx.2])).differentiableAt.differentiableWithinAt)
-      (by intro x hx; rw [interior_Icc] at hx
-        rw [(deriv_helper_p12b x (by linarith [hx.2])).deriv]
+            (fun x hx => by simp; linarith [hx.2, hs_lt])).const_mul (1 / 2)
+        exact (hA.add hB).add hC)
+      (by
+        intro x hx
+        rw [interior_Icc] at hx
+        exact (deriv_helper_p12b (n := n) (x := x) (by linarith [hx.2])).differentiableAt.differentiableWithinAt)
+      (by
+        intro x hx
+        rw [interior_Icc] at hx
+        rw [(deriv_helper_p12b (n := n) (x := x) (by linarith [hx.2])).deriv]
         exact div_nonneg (mul_nonneg (by positivity) (sq_nonneg x)) (sq_nonneg _)))
       (left_mem_Icc.mpr hs_pos.le) (right_mem_Icc.mpr hs_pos.le) hs_pos.le
   have hsqrt : √(1 - 2 * s) = Real.exp (1/2 * Real.log (1 - 2 * s)) := by
@@ -121,7 +129,7 @@ lemma problem_1_2b_mgf_bound
 [problem_1_2c_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-lemma problem_1_2c_tail_bound
+private lemma problem_1_2c_tail_bound
   {n : ℕ}
   {t : ℝ}
 -- given
@@ -176,7 +184,7 @@ lemma problem_1_2c_tail_bound
       exact integrable_exp_neg_mul_sq (by linarith)
     exact measure_ge_le_exp_mul_mgf u hs₀_pos.le hint
   have hmgf : mgf (fun x => x ^ 2 - 1) stdGaussianMeasure s₀ =
-    rexp (-s₀) / √(1 - 2 * s₀) := problem_1_2a_mgf_chi_squared s₀ hs₀_lt
+    rexp (-s₀) / √(1 - 2 * s₀) := problem_1_2a_mgf_chi_squared (n := n) hs₀_lt
   have h_s0_times_up1 : s₀ * (u + 1) = t + √t := by
     rw [hs₀_def]; field_simp
   have h_1m2s : 1 - 2 * s₀ = 1 / (u + 1) := by
@@ -213,7 +221,7 @@ lemma problem_1_2c_tail_bound
 [problem_1_2d_chi_squared_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Problem_1_2.lean)
 -/
 @[path]
-lemma problem_1_2d_chi_squared_concentration
+private lemma problem_1_2d_chi_squared_concentration
   {n : ℕ}
   {_ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -343,9 +351,9 @@ lemma problem_1_2d_chi_squared_concentration
       exact h2
     exact congr_fun (mgf_congr_identDistrib hident) s
   have hmgf_val : mgf (fun x : ℝ => x ^ 2 - 1) stdGaussianMeasure s =
-    rexp (-s) / √(1 - 2 * s) := problem_1_2a_mgf_chi_squared s hs_lt
+    rexp (-s) / √(1 - 2 * s) := problem_1_2a_mgf_chi_squared (n := n) hs_lt
   have hmgf_bound : rexp (-s) / √(1 - 2 * s) ≤ rexp (s ^ 2 / (1 - 2 * s)) :=
-    problem_1_2b_mgf_bound s hs_pos hs_lt
+    problem_1_2b_mgf_bound (n := n) hs_pos hs_lt
   have hmgf_sum_bound : mgf (fun ω => ∑ i, Y i ω) μ s ≤
     rexp ((n : ℝ) * s ^ 2 / (1 - 2 * s)) := by
     rw [hmgf_factor]
@@ -353,8 +361,8 @@ lemma problem_1_2d_chi_squared_concentration
       simp [hmgf_each, Finset.prod_const, Finset.card_univ]
     rw [h1, hmgf_val]
     calc (rexp (-s) / √(1 - 2 * s)) ^ n
-      ≤ (rexp (s ^ 2 / (1 - 2 * s))) ^ n := by
-        apply pow_le_pow_left₀ (by positivity) hmgf_bound
+        ≤ (rexp (s ^ 2 / (1 - 2 * s))) ^ n := by
+          apply pow_le_pow_left₀ (by positivity) hmgf_bound
       _ = rexp ((n : ℝ) * (s ^ 2 / (1 - 2 * s))) := by
         rw [← Real.exp_nat_mul]
       _ = rexp ((n : ℝ) * s ^ 2 / (1 - 2 * s)) := by ring_nf
@@ -387,3 +395,4 @@ lemma problem_1_2d_chi_squared_concentration
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

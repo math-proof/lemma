@@ -25,7 +25,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-def leviQuotientMk
+@[expose] def leviQuotientMk
     {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     (I : LieIdeal K L) : L →ₗ⁅K⁆ L ⧸ I :=
   { (LieSubmodule.Quotient.mk' I : L →ₗ[K] L ⧸ I) with

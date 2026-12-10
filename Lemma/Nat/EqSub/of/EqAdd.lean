@@ -1,6 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
+public import Instance.Data.Int.Integers
 open Nat
 
 

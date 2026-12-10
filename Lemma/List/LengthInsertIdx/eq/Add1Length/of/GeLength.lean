@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthInsertIdx.eq.Add_Length_1.of.GeLength
 public import Def.Data.List.List.Basic
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 open List Nat
 public section
 
@@ -17,7 +17,7 @@ private lemma main
   (s.insertIdx i a).length = 1 + s.length := by
 -- proof
   rw [LengthInsertIdx.eq.Add_Length_1.of.GeLength h]
-  rw [Nat.Add.Comm]
+  rw [Nat.Add.comm]
 
 
 -- created on 2025-06-08

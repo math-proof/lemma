@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.LengthCons.eq.AddLength_1
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 open List Nat
 public section
 
@@ -15,7 +15,7 @@ private lemma main
   (a :: l).length = 1 + l.length := by
 -- proof
   have := LengthCons.eq.AddLength_1 a l
-  rwa [Nat.Add.Comm] at this
+  rwa [Nat.Add.comm] at this
 
 
 -- created on 2025-05-08

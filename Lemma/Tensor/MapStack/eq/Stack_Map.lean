@@ -15,11 +15,11 @@ private lemma main
   apply Eq.of.All_EqGetS.fin
   intro i
   rw [EqGetStack.fin]
-  erw [GetMap.eq.MapGet.fin (i := ⟨i, by grind⟩)]
+  erw [GetMap.eq.MapGet.fin (i := ⟨i, by simpa [Tensor.length] using i.isLt⟩)]
   congr 1
   erw [EqGetStack.fin]
   rfl
 
 
 -- created on 2026-07-29
--- updated on 2026-10-26
+-- updated on 2026-12-09

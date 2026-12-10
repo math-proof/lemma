@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter9.Martingales
-open MeasureTheory Filter Set SimpleGraph ShamirSpencer Martingales
+open MeasureTheory Filter Set SimpleGraph ShamirSpencer
 open MeasureTheory ProbabilityTheory Real
 open scoped NNReal
 
@@ -11,7 +11,6 @@ namespace ShamirSpencer
 /--
 [colorable_of_induce_compl_colorable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma colorable_of_induce_compl_colorable
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
@@ -23,8 +22,8 @@ lemma colorable_of_induce_compl_colorable
 -- imply
   G.Colorable (u + 3) := by
 -- proof
-  obtain ⟨c1⟩ := h1
-  obtain ⟨c2⟩ := h2
+  obtain ⟨c1⟩ := h0
+  obtain ⟨c2⟩ := h1
   constructor
   refine ⟨fun v => ?_, ?_⟩
   · by_cases hv : (v : Fin n) ∈ S
@@ -60,7 +59,6 @@ namespace ShamirSpencer
 /--
 [chromaticNumberNat_le_of_deletion](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma chromaticNumberNat_le_of_deletion
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
@@ -72,7 +70,7 @@ lemma chromaticNumberNat_le_of_deletion
 -- imply
   chromaticNumberNat n G ≤ u + 3 :=
 -- proof
-  ENat.toNat_le_of_le_coe (colorable_of_induce_compl_colorable G u S h1 h2).chromaticNumber_le
+  ENat.toNat_le_of_le_coe (colorable_of_induce_compl_colorable h0 h1).chromaticNumber_le
 
 end ShamirSpencer
 
@@ -81,7 +79,6 @@ namespace ShamirSpencer
 /--
 [three_events_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma three_events_subset
   {n : ℕ}
   {u : ℕ}
@@ -92,12 +89,14 @@ lemma three_events_subset
   intro G hG
   obtain ⟨⟨hG1, hG2⟩, hG3⟩ := hG
   obtain ⟨S, hS_card, hS_col⟩ := hG1
-  exact ⟨hG3, chromaticNumberNat_le_of_deletion G u S hS_col (hG2 S hS_card)⟩
-/-- **Shamir–Spencer four-value concentration of the chromatic number.** For sparse Erdős–Rényi
+  exact ⟨hG3, chromaticNumberNat_le_of_deletion hS_col (hG2 S hS_card)⟩
+/-
+  **Shamir–Spencer four-value concentration of the chromatic number.** For sparse Erdős–Rényi
 graphs $G(n, p)$ with $p < n^{-\alpha}$ and $\alpha > 5/6$, there exists a sequence $u(n)$ such
 that with probability at least $1 - 3\varepsilon$, $u(n) \le \chi(G) \le u(n) + 3$ for all
 sufficiently large $n$. The proof combines the Azuma-type bounded-difference inequality with
-a $3$-colourability property of small induced subgraphs. -/
+a $3$-colourability property of small induced subgraphs.
+-/
 end ShamirSpencer
 namespace Martingales
 open MeasureTheory ProbabilityTheory Real
@@ -109,7 +108,6 @@ namespace Martingales
 /--
 [azuma_inequality_alt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma azuma_inequality_alt
   {mΩ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -161,7 +159,6 @@ namespace Martingales
 /--
 [hoeffding_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma hoeffding_lemma
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -197,7 +194,6 @@ namespace Martingales
 /--
 [azuma_doob_martingale_subG](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma azuma_doob_martingale_subG
   {mΩ : MeasurableSpace Ω}
   [StandardBorelSpace Ω]
@@ -225,6 +221,9 @@ lemma azuma_doob_martingale_subG
     rw [NNReal.coe_sum]
     simp only [hcY_def, hoeffdingSubGParam, NNReal.coe_mk]
     rw [Finset.sum_div]
+    apply Finset.sum_congr rfl
+    intro i hi
+    rfl
   rw [hcY_eq]
   by_cases hS : ∑ x ∈ Finset.range n, c x ^ 2 = 0
   · simp [hS]
@@ -240,7 +239,6 @@ namespace Martingales
 /--
 [hasSubgaussianMGF_of_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Martingales.lean)
 -/
-@[path]
 lemma hasSubgaussianMGF_of_bounded
   {mΩ : MeasurableSpace Ω}
   [StandardBorelSpace Ω]
@@ -264,13 +262,17 @@ lemma hasSubgaussianMGF_of_bounded
     rw [Real.nnnorm_of_nonneg hc]
     ext
     push_cast
-    ring
+    rw [show (c / 2) ^ 2 = c ^ 2 / 4 by ring]
+    rfl
   rwa [hparam] at h
-/-- Conditional version of `hasSubgaussianMGF_of_bounded`: a variable with vanishing conditional
+/-
+  Conditional version of `hasSubgaussianMGF_of_bounded`: a variable with vanishing conditional
 mean given $m$ and contained in an interval $[a(\omega), a(\omega) + c]$ (with $a$ being
-$m$-measurable) has a conditionally sub-Gaussian MGF with the Hoeffding parameter $c^{2}/4$. -/
+$m$-measurable) has a conditionally sub-Gaussian MGF with the Hoeffding parameter $c^{2}/4$.
+-/
 
 end Martingales
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

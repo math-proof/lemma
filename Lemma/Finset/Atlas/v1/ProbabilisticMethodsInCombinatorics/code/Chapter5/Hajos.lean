@@ -9,7 +9,6 @@ namespace Hajos
 /--
 [hajosParam_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma hajosParam_ge
   {n : ℕ} :
 -- imply
@@ -24,7 +23,6 @@ namespace Hajos
 /--
 [hajosParam_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma hajosParam_le
   {n : ℕ} :
 -- imply
@@ -39,17 +37,17 @@ namespace Hajos
 /--
 [hajosParam_sq_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma hajosParam_sq_ge
   {n : ℕ} :
 -- imply
   100 * (n : ℝ) ≤ ((hajosParam n : ℕ) : ℝ) ^ 2 := by
 -- proof
-  have h := hajosParam_ge n
+  have h := hajosParam_ge (n := n)
   have ht_nn : (0 : ℝ) ≤ ((hajosParam n : ℕ) : ℝ) := Nat.cast_nonneg _
   have h10_nn : (0:ℝ) ≤ 10 * √(n : ℝ) := mul_nonneg (by norm_num) (Real.sqrt_nonneg _)
-  calc (100 : ℝ) * (n : ℝ) = (10 * √(n : ℝ)) ^ 2 := by
-    rw [mul_pow, sq_sqrt (Nat.cast_nonneg n)]; ring
+  calc
+    (100 : ℝ) * (n : ℝ) = (10 * √(n : ℝ)) ^ 2 := by
+      rw [mul_pow, sq_sqrt (Nat.cast_nonneg n)]; ring
     _ ≤ ((hajosParam n : ℕ) : ℝ) ^ 2 := sq_le_sq' (by linarith) h
 
 end Hajos
@@ -59,7 +57,6 @@ namespace Hajos
 /--
 [subdivisionUnionBound_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma subdivisionUnionBound_nonneg
   {n : ℕ} :
 -- imply
@@ -75,9 +72,7 @@ namespace Hajos
 /--
 [log_le_sqrt_div_ten](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
-lemma log_le_sqrt_div_ten
--- imply
+lemma log_le_sqrt_div_ten :
   ∀ᶠ (n : ℕ) in atTop, Real.log (n : ℝ) ≤ (1/10) * Real.sqrt (n : ℝ) := by
 -- proof
   have h := (isLittleO_log_rpow_atTop (show (0:ℝ) < 1/2 by norm_num)).bound
@@ -103,13 +98,11 @@ namespace Hajos
 /--
 [hajosParam_log_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
-lemma hajosParam_log_bound
--- imply
+lemma hajosParam_log_bound :
   ∀ᶠ (n : ℕ) in atTop, (hajosParam n : ℝ) * Real.log (n : ℝ) ≤ 2 * (n : ℝ) := by
 -- proof
   filter_upwards [log_le_sqrt_div_ten, Filter.eventually_ge_atTop 1] with n hlog hn1
-  have ht_le := hajosParam_le n
+  have ht_le := hajosParam_le (n := n)
   have hnR : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn1
   have hlog_nonneg : 0 ≤ Real.log (n : ℝ) := Real.log_nonneg hnR
   have hsqrt_nonneg : 0 ≤ √(n : ℝ) := Real.sqrt_nonneg _
@@ -131,7 +124,6 @@ namespace Hajos
 /--
 [pow_eq_exp_mul_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma pow_eq_exp_mul_log
   {n : ℕ}
   {t : ℕ}
@@ -150,9 +142,7 @@ namespace Hajos
 /--
 [tendsto_exp_neg_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
-lemma tendsto_exp_neg_nat
--- imply
+lemma tendsto_exp_neg_nat :
   Tendsto (fun n : ℕ => Real.exp (-(n : ℝ))) atTop (nhds 0) :=
 -- proof
   Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp tendsto_natCast_atTop_atTop)
@@ -164,22 +154,21 @@ namespace Hajos
 /--
 [subdivisionUnionBound_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
-lemma subdivisionUnionBound_le_exp
--- imply
+lemma subdivisionUnionBound_le_exp :
   ∀ᶠ (n : ℕ) in atTop, subdivisionUnionBound n ≤ Real.exp (-(n : ℝ)) := by
 -- proof
   filter_upwards [hajosParam_log_bound, Filter.eventually_ge_atTop 1] with n hlog hn1
   unfold subdivisionUnionBound
   have hn' : (0 : ℝ) < (n : ℝ) := by exact_mod_cast hn1
-  calc (n.choose (hajosParam n) : ℝ) * Real.exp (-(hajosParam n : ℝ) ^ 2 / 10)
-    ≤ (n : ℝ) ^ (hajosParam n) * Real.exp (-(hajosParam n : ℝ) ^ 2 / 10) := by
-      gcongr; exact_mod_cast Nat.choose_le_pow n (hajosParam n)
+  calc
+    (n.choose (hajosParam n) : ℝ) * Real.exp (-(hajosParam n : ℝ) ^ 2 / 10)
+      ≤ (n : ℝ) ^ (hajosParam n) * Real.exp (-(hajosParam n : ℝ) ^ 2 / 10) := by
+        gcongr; exact_mod_cast Nat.choose_le_pow n (hajosParam n)
     _ = Real.exp ((hajosParam n : ℝ) * Real.log (n : ℝ) +
-      (-(hajosParam n : ℝ) ^ 2 / 10)) := by
-      rw [pow_eq_exp_mul_log n hn' (hajosParam n), ← Real.exp_add]
+        (-(hajosParam n : ℝ) ^ 2 / 10)) := by
+        rw [pow_eq_exp_mul_log (n := n) (t := hajosParam n) hn', ← Real.exp_add]
     _ ≤ Real.exp (-(n : ℝ)) := by
-      apply Real.exp_le_exp_of_le; linarith [hajosParam_sq_ge n]
+        apply Real.exp_le_exp_of_le; linarith [hajosParam_sq_ge (n := n)]
 
 end Hajos
 
@@ -188,13 +177,11 @@ namespace Hajos
 /--
 [subdivision_union_bound_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
-lemma subdivision_union_bound_tendsto_zero
--- imply
+lemma subdivision_union_bound_tendsto_zero :
   Tendsto subdivisionUnionBound atTop (nhds 0) := by
 -- proof
   apply squeeze_zero'
-  · filter_upwards with n using subdivisionUnionBound_nonneg n
+  · filter_upwards with n using subdivisionUnionBound_nonneg
   · filter_upwards [subdivisionUnionBound_le_exp] with n hn using hn
   · exact tendsto_exp_neg_nat
 
@@ -205,7 +192,6 @@ namespace Hajos
 /--
 [hajos_conjecture_counterexample](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter5/Hajos.lean)
 -/
-@[path]
 lemma hajos_conjecture_counterexample
   {probKtSubdiv : ℕ → ℝ}
 -- given
@@ -224,3 +210,4 @@ end Hajos
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

@@ -10,7 +10,6 @@ namespace MultiplicativeConvolution
 /--
 [norm_mulConv_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BKTLemma2.lean)
 -/
-@[path]
 lemma norm_mulConv_le
   [Fintype G]
   [Group G]
@@ -38,7 +37,6 @@ namespace MultiplicativeConvolution
 /--
 [linftyNorm_mulConv_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/BKTLemma2.lean)
 -/
-@[path]
 lemma linftyNorm_mulConv_le
   [Fintype G]
   [Group G]
@@ -47,9 +45,11 @@ lemma linftyNorm_mulConv_le
   (⨆ a : G, ‖mulConv f g a‖) ≤ l2Norm f * l2Norm g := by
 -- proof
   apply ciSup_le
-  exact norm_mulConv_le f g
+  intro a
+  exact norm_mulConv_le (f := f) (g := g) (a := a)
 
 end MultiplicativeConvolution
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

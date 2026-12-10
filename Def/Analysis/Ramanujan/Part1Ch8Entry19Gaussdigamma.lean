@@ -46,7 +46,7 @@ public import Mathlib.Tactic.FunProp
 public import Mathlib.Tactic.NormNum
 public import Def.Analysis.Calculus.EulerMaclaurinFormula
 public import Theorem.Real.Calculus.EulerMaclaurinFormula
-public import Theorem.Real.Ramanujan.Part1Ch7Entry1Powersum
+public import Lemma.Real.Ramanujan.Part1Ch7Entry1Powersum
 public import Def.Analysis.Ramanujan.Part1Ch7Entry1Powersum
 
 @[expose] public section

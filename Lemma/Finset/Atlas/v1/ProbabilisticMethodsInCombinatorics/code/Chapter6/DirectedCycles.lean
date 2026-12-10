@@ -9,7 +9,6 @@ namespace DirectedCycles.DirectedWalk
 /--
 [length_cast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma length_cast
   {G : Digraph V}
   {u v u' v' : V}
@@ -29,7 +28,6 @@ namespace DirectedCycles
 /--
 [consWalk_length](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma consWalk_length
   {G : Digraph V}
   {seq : ℕ → V}
@@ -50,7 +48,6 @@ namespace DirectedCycles
 /--
 [mem_consWalk_support](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma mem_consWalk_support
   {G : Digraph V}
   {seq : ℕ → V}
@@ -85,7 +82,6 @@ namespace DirectedCycles
 /--
 [consWalk_support_nodup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma consWalk_support_nodup
   {G : Digraph V}
   {seq : ℕ → V}
@@ -104,7 +100,7 @@ lemma consWalk_support_nodup
     · rw [mem_consWalk_support]
       intro ⟨i, hi, heq⟩
       exact absurd (hinj 0 (i + 1) (Nat.zero_le _) (by omega) heq) (by omega)
-    · exact ih _ _ (fun i j hi hj heq => by
+    · exact ih (fun n => hadj (n + 1)) (fun i j hi hj heq => by
       have := hinj (i + 1) (j + 1) (by omega) (by omega) heq; omega)
 
 end DirectedCycles
@@ -114,7 +110,6 @@ namespace DirectedCycles
 /--
 [consWalk_tail_nodup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma consWalk_tail_nodup
   {G : Digraph V}
   {seq : ℕ → V}
@@ -130,8 +125,9 @@ lemma consWalk_tail_nodup
   | zero => omega
   | succ m =>
     simp only [consWalk, DirectedWalk.support, List.tail_cons]
-    exact consWalk_support_nodup G _ _ m (fun i j hi hj heq => by
-      have := hinj (i + 1) (j + 1) (by omega) (by omega) (by omega) (by omega) heq; omega)
+    exact consWalk_support_nodup (m := m) (fun n => hadj (n + 1))
+      (fun i j hi hj heq => by
+        have := hinj (i + 1) (j + 1) (by omega) (by omega) (by omega) (by omega) heq; omega)
 
 end DirectedCycles
 
@@ -140,7 +136,6 @@ namespace DirectedCycles
 /--
 [DirectedWalk.support_cast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma DirectedWalk.support_cast
   {u v u' v' : V}
   {G : Digraph V}
@@ -160,7 +155,6 @@ namespace DirectedCycles
 /--
 [cycle_of_successor_labeling](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma cycle_of_successor_labeling
   {G : Digraph V}
   [Fintype V]
@@ -223,7 +217,7 @@ lemma cycle_of_successor_labeling
     rw [DirectedWalk.length_cast, consWalk_length]; exact hm_pos
   ·
     rw [DirectedWalk.support_cast]
-    apply consWalk_tail_nodup _ _ _ _ hm_pos
+    apply consWalk_tail_nodup hshifted_adj hm_pos
     intro a b ha hb ha' hb' heq
     have ha_le : i + a ≤ j := by
       have h1 : a ≤ j - i := hb
@@ -266,7 +260,6 @@ namespace DirectedCycles
 /--
 [exists_nat_le_div_one_add_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter6/DirectedCycles.lean)
 -/
-@[path]
 lemma exists_nat_le_div_one_add_log
   {k : ℕ}
 -- given
@@ -315,3 +308,4 @@ end DirectedCycles
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

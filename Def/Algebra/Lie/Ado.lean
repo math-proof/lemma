@@ -26,7 +26,7 @@ public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.Tactic.Abel
 public import Mathlib.Tactic.NoncommRing
 public import Def.Algebra.Lie.LeviDecomposition.Part15
-public import Theorem.Fin.EqSum_SMul.of.Basis
+public import Lemma.Fin.EqSum_SMul.of.Basis
 
 
 public section
@@ -100,7 +100,7 @@ def adoLieDerivationToSquareZero
       simp only [Ring.lie_def]
       noncomm_ring
 
-def adoUniversalLift
+@[expose] def adoUniversalLift
     {K L : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     (D : LieDerivation K L L) :
     UniversalEnvelopingAlgebra K L →ₐ[K]

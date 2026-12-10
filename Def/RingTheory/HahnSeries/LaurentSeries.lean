@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.RingTheory.LaurentSeries.Part11
 public import Theorem.PowerSeries.InfiniteProducts2
-public import Theorem.LaurentSeries.LaurentSeries
+public import Lemma.LaurentSeries.LaurentSeries
 public import Lemma.Partition.NPartition
 open scoped LaurentPolynomial Polynomial
 open LaurentPolynomial HahnSeries

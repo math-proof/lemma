@@ -1,6 +1,6 @@
 module
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Ideal.Over
 public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2

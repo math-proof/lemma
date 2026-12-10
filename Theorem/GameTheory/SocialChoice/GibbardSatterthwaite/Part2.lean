@@ -1,7 +1,7 @@
 module
 public import Mathlib.Data.Fintype.Basic
 public import Instance.Order.StrictTotalOrder
-public import Theorem.Set.StrictTotalOrder
+public import Lemma.Set.StrictTotalOrder
 public import Theorem.Set.SocialChoice.Arrow
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Finset.Powerset

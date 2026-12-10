@@ -10,7 +10,6 @@ namespace Chapter3
 /--
 [trigBasis_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_8.lean)
 -/
-@[path]
 lemma trigBasis_one
   {x : ℝ} :
 -- imply
@@ -25,7 +24,6 @@ namespace Chapter3
 /--
 [trigBasis_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Ex_3_8.lean)
 -/
-@[path]
 lemma trigBasis_bounded
   {j : ℕ}
   {x : ℝ} :

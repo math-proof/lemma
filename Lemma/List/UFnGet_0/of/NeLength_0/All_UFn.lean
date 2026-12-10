@@ -15,9 +15,12 @@ private lemma main
 -- imply
   p s[0] := by
 -- proof
-  apply h_all s[0]
-  have h_in : s[0] ∈ s[0] :: s.tail := List.Expr.in.Cons
-  rwa [EqCons_Tail.of.NeLength_0 h_ne] at h_in
+  cases s with
+  | nil => contradiction
+  | cons head tail =>
+    apply h_all head
+    simp
 
 
 -- created on 2024-07-01
+-- updated on 2026-12-10

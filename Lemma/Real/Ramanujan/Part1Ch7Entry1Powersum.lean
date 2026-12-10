@@ -1,24 +1,26 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Ramanujan.Part1Ch7Entry1Powersum
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.Ramanujan.Part1Ch7Entry1Powersum
+
+@[expose] public section
+
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
 open MathlibExt.Analysis.Ramanujan.Part1Ch7
 open Entry1Powersum
 
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
-[ch7Entry1NatCpow_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
+[main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
 -/
 @[path]
-private lemma ch7Entry1NatCpow_one (r : ℂ) : chapter7NatCpow 1 r = 1 := by
+private lemma main (r : ℂ) : chapter7NatCpow 1 r = 1 := by
   simp [chapter7NatCpow]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1NatCpow_norm_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -28,9 +30,7 @@ private lemma ch7Entry1NatCpow_norm_of_pos {n : ℕ} (hn : 0 < n) (r : ℂ) :
   ‖chapter7NatCpow n r‖ = Real.rpow (n : ℝ) r.re :=
 Complex.norm_natCast_cpow_of_pos hn r
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Kernel_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -41,9 +41,7 @@ private lemma ch7Entry1Kernel_periodic (p : ℕ) :
   intro x
   simp [ch7Entry1Kernel, Int.fract_add_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Kernel_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -56,9 +54,7 @@ private lemma ch7Entry1Kernel_continuous {p : ℕ} (hp : p ≠ 1) :
     (continuous_bernoulliFun p).continuousOn.comp_fract''
       (bernoulliFun_endpoints_eq_of_ne_one hp).symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Kernel_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -71,9 +67,7 @@ private lemma ch7Entry1Kernel_one (N : ℕ) (hN : 0 < N) :
   simp [ch7Entry1Kernel, bernoulliFun_eval_zero,
     bernoulli_eq_zero_of_odd hodd hgt]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinBase_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -92,9 +86,7 @@ private lemma ch7Entry1MellinBase_continuous (N : ℕ) (hN : 0 < N) :
   subst x
   simp [ch7Entry1Kernel_one N hN]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinBase_locallyIntegrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -104,9 +96,7 @@ private lemma ch7Entry1MellinBase_locallyIntegrable (N : ℕ) (hN : 0 < N) :
   LocallyIntegrableOn (ch7Entry1MellinBase N) (Set.Ioi 0) :=
   (ch7Entry1MellinBase_continuous N hN).continuousOn.locallyIntegrableOn measurableSet_Ioi
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Kernel_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -119,9 +109,7 @@ private lemma ch7Entry1Kernel_norm_le (N : ℕ) (hN : 0 < N) :
     one_ne_zero (ch7Entry1Kernel_continuous hp)).exists_norm_le
   exact ⟨C, fun x => hC _ ⟨x, rfl⟩⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinBase_isBigO_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -134,9 +122,7 @@ private lemma ch7Entry1MellinBase_isBigO_atTop (N : ℕ) (hN : 0 < N) :
   filter_upwards [eventually_ge_atTop (1 : ℝ)] with x hx
   simpa [ch7Entry1MellinBase, hx] using hC x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinBase_isBigO_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -150,9 +136,7 @@ private lemma ch7Entry1MellinBase_isBigO_zero (N : ℕ) (b : ℝ) :
   filter_upwards [he] with x hx
   simp [ch7Entry1MellinBase, not_le.mpr hx]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinIntegral_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -179,9 +163,7 @@ private lemma ch7Entry1MellinIntegral_differentiableAt
   convert hm.comp r hg using 1
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1MellinIntegral_eq_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -204,9 +186,7 @@ private lemma ch7Entry1MellinIntegral_eq_integral
     · simp [ch7Entry1MellinBase, not_le.mpr hlt]
     · simp [ch7Entry1MellinBase, ch7Entry1Kernel_one N hN]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Tail_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -234,9 +214,7 @@ private lemma ch7Entry1Tail_integrable
   rw [hsr]
   simp [ch7Entry1MellinBase, (Set.mem_Ioi.mp hx).le, smul_eq_mul]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Falling_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -247,9 +225,7 @@ private lemma ch7Entry1Falling_succ (r : ℂ) (q : ℕ) :
     chapter7FallingGammaRatio r q * (r - (q : ℂ)) := by
   simp [chapter7FallingGammaRatio, Finset.prod_range_succ]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_iteratedDeriv_cpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -271,7 +247,7 @@ private lemma ch7Entry1_iteratedDeriv_cpow
     by_cases he : r - (q : ℕ) = 0
     · simp [he, ch7Entry1Falling_succ]
     · have hd := (hasDerivAt_ofReal_cpow_const hx he).const_mul
-      (chapter7FallingGammaRatio r q)
+        (chapter7FallingGammaRatio r q)
       rw [hd.deriv]
       rw [ch7Entry1Falling_succ]
       rw [show r - ((q + 1 : ℕ) : ℂ) = r - (q : ℂ) - 1 by
@@ -279,9 +255,7 @@ private lemma ch7Entry1_iteratedDeriv_cpow
         ring]
       ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_cpow_contDiffAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -294,9 +268,7 @@ private lemma ch7Entry1_cpow_contDiffAt
     (analyticAt_id.cpow analyticAt_const (Complex.ofReal_mem_slitPlane.mpr hx)).contDiffAt
   exact (hc.restrict_scalars ℝ).comp x Complex.ofRealCLM.contDiff.contDiffAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_cpow_contDiffOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -309,9 +281,7 @@ private lemma ch7Entry1_cpow_contDiffOn
   intro x hx
   exact (ch7Entry1_cpow_contDiffAt r (lt_of_lt_of_le zero_lt_one hx.1)).contDiffWithinAt
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_iteratedDerivWithin_cpow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -326,9 +296,7 @@ private lemma ch7Entry1_iteratedDerivWithin_cpow
     (ch7Entry1_cpow_contDiffAt r (lt_of_lt_of_le zero_lt_one hx.1)) hx]
   exact ch7Entry1_iteratedDeriv_cpow r q (ne_of_gt (lt_of_lt_of_le zero_lt_one hx.1))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_bernoulli_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -342,9 +310,7 @@ private lemma ch7Entry1_bernoulli_coeff (j : ℕ) :
     simp [bernoulli_one]
   · simp [hj]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_bernoulliFun_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -384,9 +350,7 @@ private lemma ch7Entry1_bernoulliFun_eq_sum (p : ℕ) (x : ℝ) :
   rw [← ch7Entry1_bernoulli_coeff j, Nat.choose_symm (by omega : j ≤ p)]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Kernel_eq_of_spec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -407,9 +371,7 @@ private lemma ch7Entry1Kernel_eq_of_spec
   rw [← hfract, hunit (Int.fract x) ⟨Int.fract_nonneg x, Int.fract_lt_one x⟩]
   exact (ch7Entry1_bernoulliFun_eq_sum p (Int.fract x)).symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1EulerMaclaurin_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -431,9 +393,7 @@ private lemma ch7Entry1EulerMaclaurin_real
     MetaMathlibExt.eulerMaclaurinFormula a b p f hab hp hdf
   simpa only [ch7Entry1Kernel_eq_of_spec P p hper hunit] using hformula
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_iteratedDerivWithin_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -450,9 +410,7 @@ private lemma ch7Entry1_iteratedDerivWithin_re
   rw [Complex.reCLM.iteratedFDerivWithin_comp_left hf hs hx le_rfl]
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_iteratedDerivWithin_im](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -469,9 +427,7 @@ private lemma ch7Entry1_iteratedDerivWithin_im
   rw [Complex.imCLM.iteratedFDerivWithin_comp_left hf hs hx le_rfl]
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1EulerMaclaurin_complex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -598,9 +554,7 @@ private lemma ch7Entry1EulerMaclaurin_complex
     rw [← hrem_im]
     simpa [s] using hI
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_sum_int_eq_powerSum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -626,9 +580,7 @@ private lemma ch7Entry1_sum_int_eq_powerSum (r : ℂ) (n : ℕ) :
   · intro k hk
     norm_cast
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_sum_Icc_eq_range](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -653,9 +605,7 @@ private lemma ch7Entry1_sum_Icc_eq_range {M : Type*} [AddCommMonoid M]
   · intro j hj
     rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_intervalIntegral_eq_mellin_sub_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -684,9 +634,7 @@ private lemma ch7Entry1_intervalIntegral_eq_mellin_sub_tail
       rw [ch7Entry1MellinIntegral_eq_integral N hN r]
       rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_eulerMaclaurin_raw](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -809,9 +757,7 @@ private lemma ch7Entry1_eulerMaclaurin_raw
     ring
   rwa [hlast] at hem
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1_exact_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -838,7 +784,7 @@ private lemma ch7Entry1_exact_expansion
     apply Finset.sum_congr rfl
     intro j hj
     simp only [chapter7Entry1Term]
-    simp only [ch7Entry1NatCpow_one]
+    simp only [main]
     have he : r - ((2 * (j + 1) : ℕ) : ℂ) + 1 =
       r - ((2 * j + 2 : ℕ) : ℂ) + 1 := by
       push_cast
@@ -849,9 +795,7 @@ private lemma ch7Entry1_exact_expansion
   unfold ch7Entry1Constant
   linear_combination hraw
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1NatCpow_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -878,9 +822,7 @@ private lemma ch7Entry1NatCpow_tendsto_zero (s : ℂ) (hs : s.re < 0) :
     rw [ch7Entry1NatCpow_norm_of_pos (Nat.succ_pos n)]
     simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1PowerSum_tendsto_zeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -901,7 +843,8 @@ private lemma ch7Entry1PowerSum_tendsto_zeta (r : ℂ) (hr : r.re < -1) :
     rw [hfg]
     exact (summable_nat_add_iff 1).mpr (Complex.summable_one_div_nat_cpow.mpr hs)
   have hf : HasSum f (riemannZeta (-r)) := by
-    rwa [zeta_eq_tsum_one_div_nat_add_one_cpow hs]
+    rw [zeta_eq_tsum_one_div_nat_add_one_cpow hs]
+    exact hfsum.hasSum
   have heq (n : ℕ) : f n = chapter7NatCpow (n + 1) r := by
     dsimp [f, chapter7NatCpow]
     rw [Complex.cpow_neg]
@@ -913,9 +856,7 @@ private lemma ch7Entry1PowerSum_tendsto_zeta (r : ℂ) (hr : r.re < -1) :
   unfold chapter7PowerSum
   exact (ch7Entry1_sum_Icc_eq_range n (chapter7NatCpow · r)).symm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Tail_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -926,9 +867,7 @@ private lemma ch7Entry1Tail_tendsto_zero (N : ℕ) (r : ℂ) :
   unfold ch7Entry1Tail
   exact MeasureTheory.tendsto_integral_Ioi_zero tendsto_natCast_atTop_atTop
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Term_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -949,9 +888,7 @@ private lemma ch7Entry1Term_tendsto_zero (r : ℂ) (j : ℕ) (hr : r.re < -1) :
     tendsto_const_nhds.mul hp
   simpa only [chapter7Entry1Term, mul_zero] using ht
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Terms_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -963,9 +900,7 @@ private lemma ch7Entry1Terms_tendsto_zero (r : ℂ) (N : ℕ) (hr : r.re < -1) :
   simpa only [Finset.sum_const_zero] using
     tendsto_finsetSum (Finset.range N) (fun j _ => ch7Entry1Term_tendsto_zero r j hr)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Constant_eq_zeta_of_re_lt_neg_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1014,9 +949,7 @@ private lemma ch7Entry1Constant_eq_zeta_of_re_lt_neg_one
     hrhs.congr' heq
   exact tendsto_nhds_unique hconst (ch7Entry1PowerSum_tendsto_zeta r hr)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Falling_differentiable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1027,9 +960,7 @@ private lemma ch7Entry1Falling_differentiable (q : ℕ) :
   unfold chapter7FallingGammaRatio
   fun_prop
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Term_one_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1037,13 +968,11 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 @[path]
 private lemma ch7Entry1Term_one_differentiableAt (j : ℕ) (r : ℂ) :
   DifferentiableAt ℂ (fun z => chapter7Entry1Term z 1 j) r := by
-  simpa only [chapter7Entry1Term, ch7Entry1NatCpow_one, mul_one] using
+  simpa only [chapter7Entry1Term, main, mul_one] using
     (ch7Entry1Falling_differentiable (2 * (j + 1) - 1)).differentiableAt.const_mul
       (((bernoulli (2 * (j + 1)) : ℚ) : ℂ) / ((2 * (j + 1)).factorial : ℂ))
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Constant_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1073,9 +1002,7 @@ private lemma ch7Entry1Constant_differentiableAt
   exact (((differentiableAt_const (c := (1 / 2 : ℂ))).sub hinv).sub hsum).add
     (hfactor.mul hm)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Zeta_differentiableAt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1091,9 +1018,7 @@ private lemma ch7Entry1Zeta_differentiableAt (r : ℂ) (hr : r ≠ -1) :
       _ = -1 := by rw [h]
   exact (differentiableAt_riemannZeta hnr).comp r (by fun_prop)
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Constant_eq_zeta_on_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1112,9 +1037,7 @@ private lemma ch7Entry1Constant_eq_zeta_on_convex
   exact (hf.analyticOnNhd hUopen).eqOn_of_preconnected_of_eventuallyEq
     (hg.analyticOnNhd hUopen) hUconv.isPreconnected hz₀ heq
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Constant_eq_zeta](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1217,19 +1140,17 @@ private lemma ch7Entry1Constant_eq_zeta
   obtain hlt | hre | hgt := lt_trichotomy r.re (-1)
   · exact ch7Entry1Constant_eq_zeta_of_re_lt_neg_one N hN r hlt
   · have him0 : r.im ≠ 0 := by
-    intro him
-    apply hr
-    apply Complex.ext
-    · simpa using hre
-    · simp [him]
+      intro him
+      apply hr
+      apply Complex.ext
+      · simpa using hre
+      · simp [him]
     obtain him | him := lt_or_gt_of_ne him0
     · exact heql ⟨hu, him⟩
     · exact hequ ⟨hu, him⟩
   · exact heqd ⟨hgt, hu⟩
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ch7Entry1Tail_isBigO](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
@@ -1297,15 +1218,13 @@ private lemma ch7Entry1Tail_isBigO
       field_simp [hb0, ne_of_gt hden]
       ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch7.Entry1Powersum
 
 /--
 [ramanujan_part1_ch7_entry1_powersum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch7Entry1Powersum.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch7_entry1_powersum
+private lemma ramanujan_part1_ch7_entry1_powersum
   {r : ℂ}
   {N : ℕ}
 -- given
@@ -1326,7 +1245,6 @@ lemma ramanujan_part1_ch7_entry1_powersum
     ch7Entry1Constant_eq_zeta N hN r hr hu]
   unfold chapter7Entry1Approx
   ring
-end
 
 
 

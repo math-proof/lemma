@@ -14,7 +14,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselLemmas
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ScalingStep
 public import Instance.v1.Atlas.NumberTheoryI.code.ScalingStep
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 public import Mathlib.RingTheory.Ideal.Over

@@ -4,7 +4,7 @@
 
 # 摘要
 
-生产级 GPT 式解码器依赖 key–value（KV）cache，以避免在每一步自回归解码中重复计算过去的 key 与 value。Hugging Face Transformers、vLLM 及相关系统将 cache 张量与新 token 拼接，并在滑动因果窗口上计算注意力，但这一增量更新靠测试验证，而非证明为张量恒等式。
+生产级 GPT 式解码器依赖 key–value（KV）cache，以避免在每一步自回归解码中重复计算过去的 key 与 value。Hugging Face Transformers、vLLM 及相关系统将 cache 张量与新 token 拼接，并在滑动因果窗口上计算注意力，但这一增量更新靠测试验证，而非证明为矩阵恒等式。
 
 我们在 `lemma` 库中陈述并机器检验如下恒等式：若每个前缀输出 \(Z(n)\) 等于滑动窗口 masked scaled dot-product attention，则 \(Z(n+1)\) 等于 \(Z(n)\) 再拼接一行——该行由 cache 窗口与新 key/value 算出的 attention 行。证明于 Lean 4 中检验完成。
 
@@ -30,7 +30,7 @@ K_{:n+1}=K_{:n}\mathbin{+\mkern-4mu+}[k_n],\qquad V_{:n+1}=V_{:n}\mathbin{+\mker
 
 Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://huggingface.co/docs/transformers/en/main_classes/text_generation) 的默认值）。张量以 `past_key_values` 传递；默认容器为 [`DynamicCache`](https://huggingface.co/docs/transformers/en/kv_cache)，每层一对 \((K,V)\)，形状 `[batch, heads, seq_len, head_dim]`。注意力模块内部将当前 \(k,v\) 与 cache 拼接，在长度为 `past_kv_length + 1` 的 mask 上计算（[cache 说明](https://huggingface.co/docs/transformers/en/cache_explanation)）。Prefill 对整段 prompt 运行一次；decode 则每步输入一个新 `input_id` 与 cache。滑动窗口模型只保留最近 \(\ell\) 对，与本文 Lean 陈述一致；经典 GPT 保留全前缀，当 \(\ell>n+1\) 时由同一陈述还原。
 
-这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的形状索引实张量类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
+这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的实矩阵类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
 
 公开交互陈述见 lemma.cn 的 [Lean 4](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)；源码文件为 `All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1.lean`（[GitHub](https://github.com/math-proof/lemma)）。
 
@@ -38,17 +38,17 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 **运行时系统。** PyTorch、Hugging Face Transformers（[cache 说明](https://huggingface.co/docs/transformers/en/cache_explanation)）、[vLLM](https://github.com/vllm-project/vllm) 与 [SGLang](https://arxiv.org/abs/2312.07104) 将 KV cache 与滑动窗口实现为生产系统。正确性靠测试，而非证明为张量方程。
 
-**形式化库。** [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) 有超实数分析，但无 PyTorch 张量演算、无 `band_part`、无与 PyTorch 语义一致的 softmax-attention 引理。OrthoCache 机器检验 Walsh–Hadamard 变换的 Parseval 与谱 eviction 的全变差界；**未**证明增量 cache 一行等于全 masked attention。TorchLean / BatchInvariantInference 指定 schedule 显式的 CUDA attention 与 batch 不变性——属于 kernel 对指称的 refinement，而非本库带 `band_part` 与超实数 \(\infty\) 的张量恒等式。`fak` 项目在 Go 中报告 bit 一致的 cache 测试（\(\max|\Delta|=0\)）；属经验见证，非 Lean 定理。
+**形式化库。** [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) 有超实数分析，但无 PyTorch 张量演算、无 `band_part`、无与 PyTorch 语义一致的 softmax-attention 引理。OrthoCache 机器检验 Walsh–Hadamard 变换的 Parseval 与谱 eviction 的全变差界；**未**证明增量 cache 一行等于全 masked attention。TorchLean / BatchInvariantInference 指定 schedule 显式的 CUDA attention 与 batch 不变性——属于 kernel 对指称的 refinement，而非本库带 `band_part` 与超实数 \(\infty\) 的矩阵恒等式。`fak` 项目在 Go 中报告 bit 一致的 cache 测试（\(\max|\Delta|=0\)）；属经验见证，非 Lean 定理。
 
 **超实数 closeness。** 经典非标准分析（Keisler）与 Mathlib 以 \(a-b\) 无穷小定义「无穷接近」，等价于两者有限时 \(\operatorname{st}(a)=\operatorname{st}(b)\)。无穷超实数无 standard part，该关系在 \(\mathbb{R}^*\) 上不全。[`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html) 是 IEEE 浮点代码：\(|x-y|\le \mathrm{rtol}\cdot|y|+\mathrm{atol}\)；非有限值 close 当且仅当相等。它既非定理，也非超实数语义。
 
-本库的 \(\approx\) 关系（[`Hyperreal.XEq.is.InfinitesimalDivAbsSub`](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）填补这一空白：在 \(\mathbb{R}^*\) 上全定义、可机器检验，以无穷小相对容差 mimic `torch.isclose`。KV cache 引理是首批大规模使用该关系的张量恒等式之一：\(\exp(-\infty)\approx 0\)，masked softmax 与窗口堆叠在 \(\mathbb{R}\) 中不等义相等，但在 \(\approx\) 下成立。
+本库的 \(\approx\) 关系（[`Hyperreal.XEq.is.InfinitesimalDivAbsSub`](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）填补这一空白：在 \(\mathbb{R}^*\) 上全定义、可机器检验，以无穷小相对容差 mimic `torch.isclose`。KV cache 引理是首批大规模使用该关系的矩阵恒等式之一：\(\exp(-\infty)\approx 0\)，masked softmax 与窗口堆叠在 \(\mathbb{R}\) 中不等义相等，但在 \(\approx\) 下成立。
 
 # 3 预备知识
 
-## 3.1 张量与记号
+## 3.1 矩阵与记号
 
-本库把形状 `s` 的实张量记为 \(\mathbb{R}^s\)，其运算与 PyTorch 一致：矩阵乘（`@`）、转置 \((\cdot)^{\top}\)、`softmax`、`tril`、`triu`、`masked_fill`、切片 `[start:stop]`、堆叠 \([i<n]\,f(i)\)、拼接 \(\mathbin{+\mkern-4mu+}\)。提升到超实数域即在 \(\mathbb{R}^*\) 上解释条目。形状 cast 相等记为 \(\simeq\)（`SEq`）。
+本库把形状 \([m,n]\) 的实矩阵记为 \(\mathbb{R}^{m\times n}\)，即 Mathlib 的 `Matrix (Fin m) (Fin n) ℝ`（库内形状记号 `ℝ ^ [m, n]`）。其运算与 PyTorch 对应：矩阵乘（`*`）、转置 \((\cdot)^{\top}\)、`softmax`、切片 `[start:stop]`、堆叠 \([i<n]\,f(i)\)、拼接 \(\mathbin{+\mkern-4mu+}\)（`vstack` / `hstack`）。提升系数到 \(\mathbb{R}^*\) 即在超实数上解释条目。形状 cast 相等记为 \(\simeq\)（`SEq`）。
 
 **`band_part`（非 PyTorch 原生 API）。** PyTorch 无 `band_part`。本库的 Lean 定义 `Matrix.band_part` 沿用 TensorFlow 算子 [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part) 的命名与语义，用索引谓词直接判定，而非由张量算子复合。等价的 PyTorch 代码：
 
@@ -95,7 +95,7 @@ a\approx b
 \frac{|a-b|}{|a|+|b|+1}\to 0,
 \]
 
-即相对差距为无穷小。张量上 \(\approx\) 为该标量关系的逐分量提升。
+即相对差距为无穷小。矩阵上 \(\approx\) 为该标量关系的逐分量提升。
 
 这*不是* Mathlib 的无穷接近（\(a-b\) 无穷小）。它 mimic [`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html)：绝对容差 effectively 为 0（无穷小绝对误差可推出 \(\approx\)，反之不然）；相对容差为上式分式，分母 \(+1\) 保证零附近稳定。两个无穷大可相差无穷大仍 \(\approx\)，朴素 \(|a-b|\) 测试不允许。
 
@@ -267,10 +267,9 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 5. Hugging Face. [Generation](https://huggingface.co/docs/transformers/en/main_classes/text_generation), 2024.
 6. H. Jerome Keisler. *Elementary Calculus: An Infinitesimal Approach*, second edition. Prindle, Weber & Schmidt, 1986.
 7. Woosuk Kwon et al. [vLLM: Easy, Fast, and Cheap LLM Serving](https://github.com/vllm-project/vllm), 2023.
-8. math-proof. [lemma: machine-checked tensor calculus](https://github.com/math-proof/lemma), 2026.
-9. Mathlib community. [Mathlib: Hyperreal numbers](https://leanprover-community.github.io/mathlib4_docs/), 2026.
-10. PyTorch. [torch.isclose](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html), 2024.
-11. Alec Radford et al. *Language Models are Unsupervised Multitask Learners*. OpenAI Technical Report, 2019.
-12. [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part), 2024.
-13. Ashish Vaswani et al. *Attention Is All You Need*. NeurIPS, volume 30, 2017.
-14. Lianmin Zheng et al. *SGLang: Efficient Execution of Structured Language Model Programs*, 2024.
+8. Mathlib community. [Mathlib: Hyperreal numbers](https://leanprover-community.github.io/mathlib4_docs/), 2026.
+9. PyTorch. [torch.isclose](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html), 2024.
+10. Alec Radford et al. *Language Models are Unsupervised Multitask Learners*. OpenAI Technical Report, 2019.
+11. [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part), 2024.
+12. Ashish Vaswani et al. *Attention Is All You Need*. NeurIPS, volume 30, 2017.
+13. Lianmin Zheng et al. *SGLang: Efficient Execution of Structured Language Model Programs*, 2024.

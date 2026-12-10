@@ -1,6 +1,7 @@
 module
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
 public import Lemma.Nat.MinAddS.eq.AddMin
+public import Instance.Data.Int.Integers
 open Nat
 
 

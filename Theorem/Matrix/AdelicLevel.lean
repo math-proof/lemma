@@ -2,8 +2,9 @@ module
 
 public import Instance.NumberField_AdelicHaar
 public import Structure.NumberField_AdelicLevel
+import all Structure.NumberField_AdelicLevel
 
-public noncomputable section
+@[expose] public section
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField NumberField.AdelicLevel RestrictedProduct Matrix
 open scoped Topology

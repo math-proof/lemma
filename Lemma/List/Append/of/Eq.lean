@@ -1,4 +1,5 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 @[path]
@@ -12,7 +13,6 @@ private lemma left
 -- proof
   rw [h]
 
-
 @[path]
 private lemma main
   {a b c : List α}
@@ -25,3 +25,4 @@ private lemma main
 
 
 -- created on 2025-06-17
+-- updated on 2026-12-10

@@ -14,7 +14,7 @@ public import Mathlib.AlgebraicGeometry.FunctionField
 public import Mathlib.NumberTheory.RamificationInertia.Basic
 public import Mathlib.CategoryTheory.Yoneda
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 public import Mathlib.RingTheory.Localization.FractionRing

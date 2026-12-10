@@ -3,6 +3,8 @@ module
 public import Def.NumberField_AdelicFourier
 public import Def.NumberField_AdelicVolume
 public import Def.NumberField_TateGlobalZeta
+public import Theorem.Matrix.AdelicLevel
+public import Mathlib.MeasureTheory.Measure.Haar.DistribChar
 
 public noncomputable section
 
@@ -22,7 +24,7 @@ variable (F : Type) [Field F] [NumberField F]
 variable {F}
 
 public theorem ideleNorm_pos (x : (AdeleRing (𝓞 F) F)ˣ) : 0 < ideleNorm F x :=
-  NNReal.coe_pos.mpr (distribHaarChar_pos)
+  NNReal.coe_pos.mpr (distribHaarChar_pos (A := AdeleRing (𝓞 F) F) (g := x))
 
 
 public theorem ideleNorm_mul (x y : (AdeleRing (𝓞 F) F)ˣ) : ideleNorm F (x * y) = ideleNorm F x * ideleNorm F y := by

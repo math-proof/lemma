@@ -7,7 +7,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7
 /--
 [ramanujan_part1_ch2_entry7](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7.lean)
 -/
-@[path]
 lemma ramanujan_part1_ch2_entry7
   (n : ℝ)
   (r : ℕ)

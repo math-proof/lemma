@@ -17,10 +17,6 @@ namespace LDatum
 variable {ι : Type*} (D : LDatum ι)
 
 
-@[simp] public theorem badFactor_zero (s : ℂ) : badFactor 0 s = 1 := by
-  simp [badFactor]
-
-
 def LFun (s : ℂ) : ℂ :=
   ∏' i, ((D.euler i).eval ((D.norm i : ℂ) ^ (-s)))⁻¹
 

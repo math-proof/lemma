@@ -25,7 +25,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-def leviComapMap
+@[expose] def leviComapMap
     {K L L' : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [LieRing L'] [LieAlgebra K L'] (f : L →ₗ⁅K⁆ L') (J : LieIdeal K L') :
     J.comap f →ₗ⁅K⁆ J where

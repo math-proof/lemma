@@ -25,7 +25,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-def leviStabilizer
+@[expose] def leviStabilizer
     {K L : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     (I : LieIdeal K L) (f : leviHomScalarMaps (L := L) I) :
     LieSubalgebra K L where

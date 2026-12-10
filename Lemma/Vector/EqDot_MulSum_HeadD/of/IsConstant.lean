@@ -1,7 +1,4 @@
-import Instance.Data.Vector.Basic.Dot
-import Lemma.List.SumCons.eq.Add_Sum
 import Lemma.Vector.SumMap_FunMul.eq.DotMapS
-import Lemma.Vector.EqMap_Id
 import Lemma.Vector.Map.eq.Replicate
 import Lemma.Vector.EqReplicate_HeadD.of.IsConstant
 import Lemma.Vector.SumMap_FunMul.eq.MulSumMap
@@ -32,5 +29,26 @@ private lemma main
   simp at h_eq
   rw [h_eq_sum.symm, h_eq]
 
+@[path]
+private lemma Fun
+  [NonUnitalNonAssocSemiring α]
+  {s s' : Fin n → α}
+-- given
+  (h : s is constant)
+  (default : α) :
+-- imply
+  s' ⬝ᵥ s = s'.sum * s.headD default := by
+-- proof
+  have h_eq_sum := SumMap_FunMul.eq.DotMapS.fun s' id (fun _ => s.headD default)
+  have h_eq := Eq_Replicate_HeadD.of.IsConstant.fun
+    h default (s := s)
+  change (s'.map fun x => x * s.headD default).sum =
+    s' ⬝ᵥ (s'.map fun _ => s.headD default) at h_eq_sum
+  rw [Map.eq.Replicate.fun, h_eq.symm] at h_eq_sum
+  have h_mul_sum := SumMap_FunMul.eq.MulSumMap.fun s' id (s.headD default)
+  change (s'.map fun x => x * s.headD default).sum = s'.sum * s.headD default at h_mul_sum
+  rw [h_eq_sum.symm, h_mul_sum]
+
 
 -- created on 2024-07-01
+-- updated on 2026-12-10

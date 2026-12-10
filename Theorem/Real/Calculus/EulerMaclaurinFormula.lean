@@ -1,6 +1,7 @@
 module
 
 public import Mathlib
+public import Def.Analysis.Calculus.EulerMaclaurinFormula
 public import Theorem.Analysis.Calculus.EulerMaclaurinFormula.Part2
 
 public section
@@ -947,7 +948,6 @@ public theorem eulerMaclaurinFormula
         ((-1 : ℝ) ^ (p + 1) / (Nat.factorial p : ℝ) *
           (∫ x in (↑a)..(↑b), P p x * iteratedDerivWithin p f (Set.Icc (↑a) (↑b)) x)) := by
 -- proof
-  intro a b p f hab hp hdf
   refine ⟨fun m x => bernoulliFun m (Int.fract x), ?_, ?_, ?_⟩
   · intro m x
     change bernoulliFun m (Int.fract (x + 1)) = bernoulliFun m (Int.fract x)
@@ -959,8 +959,8 @@ public theorem eulerMaclaurinFormula
     rw [Int.fract_eq_self.mpr ⟨hx.1, hx.2⟩]
     exact bernoulliFun_eq_sum p x
   · exact em_assembly a b p f hab hp hdf
-end
 
+end MetaMathlibExt
 
 
 -- created on 2026-10-09

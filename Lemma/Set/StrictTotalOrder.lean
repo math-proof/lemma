@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.Order.StrictTotalOrder
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Instance.Order.StrictTotalOrder
 open MathlibExt.Order
-
-
-namespace MathlibExt.Order
 
 /--
 [StrictTotalOrder.ext](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/StrictTotalOrder.lean)
 -/
 @[path]
-lemma StrictTotalOrder.ext
+private lemma ext
   {T T' : StrictTotalOrder α}
 -- given
   (h : T.lt = T'.lt) :
@@ -22,8 +20,6 @@ lemma StrictTotalOrder.ext
   cases h
   rfl
 
-end MathlibExt.Order
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

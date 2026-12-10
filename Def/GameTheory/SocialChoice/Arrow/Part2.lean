@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Data.Fintype.Basic
 public import Instance.Order.StrictTotalOrder
-public import Theorem.Set.StrictTotalOrder
+public import Lemma.Set.StrictTotalOrder
 public import Mathlib.Algebra.Order.Ring.Nat
 public import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.Data.Nat.Cast.Order.Basic

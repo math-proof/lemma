@@ -9,7 +9,6 @@ namespace SelbergExpansion
 /--
 [groupConv_reflect](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma groupConv_reflect
   [Fintype G]
   [DecidableEq G]
@@ -33,7 +32,6 @@ namespace SelbergExpansion
 /--
 [groupConv_assoc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma groupConv_assoc
   [Fintype G]
   [DecidableEq G]
@@ -58,7 +56,6 @@ namespace SelbergExpansion
 /--
 [groupConv_delta_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma groupConv_delta_right
   [Fintype G]
   [DecidableEq G]
@@ -80,7 +77,6 @@ namespace SelbergExpansion
 /--
 [groupConv_delta_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma groupConv_delta_left
   [Fintype G]
   [DecidableEq G]
@@ -99,7 +95,6 @@ namespace SelbergExpansion
 /--
 [groupConv_comm_convPow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma groupConv_comm_convPow
   [Fintype G]
   [DecidableEq G]
@@ -124,7 +119,6 @@ namespace SelbergExpansion
 /--
 [convPow_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma convPow_symmetric
   [Fintype G]
   [DecidableEq G]
@@ -153,7 +147,6 @@ namespace SelbergExpansion
 /--
 [convPow_conj](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma convPow_conj
   [Fintype G]
   [DecidableEq G]
@@ -177,7 +170,6 @@ namespace SelbergExpansion
 /--
 [convPow_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma convPow_add
   [Fintype G]
   [DecidableEq G]
@@ -190,7 +182,7 @@ lemma convPow_add
   induction n with
   | zero =>
     simp only [Nat.add_zero, convPow]
-    exact (groupConv_delta_right _).symm
+    exact groupConv_delta_right.symm
   | succ n ih =>
     rw [show m + (n + 1) = (m + n) + 1 from by omega]
     show groupConv (convPow μ (m + n)) μ = groupConv (convPow μ m) (groupConv (convPow μ n) μ)
@@ -203,7 +195,6 @@ namespace SelbergExpansion
 /--
 [cayleyEdgeCount_eq_card_mul_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma cayleyEdgeCount_eq_card_mul_sum
   [Fintype G]
   [DecidableEq G]
@@ -241,7 +232,6 @@ namespace SelbergExpansion
 /--
 [weighted_jensen_univ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma weighted_jensen_univ
   [Fintype G]
   [DecidableEq G]
@@ -270,7 +260,6 @@ namespace SelbergExpansion
 /--
 [l2NormSq_convOp_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma l2NormSq_convOp_le
   [Fintype G]
   [DecidableEq G]
@@ -310,14 +299,15 @@ lemma l2NormSq_convOp_le
       congr 1; ext g₂; ring
     rw [eq1]
     calc ‖∑ g₂ : G, μ g₂ * f (g * g₂⁻¹)‖ ^ 2
-      ≤ (∑ g₂ : G, ‖μ g₂ * f (g * g₂⁻¹)‖) ^ 2 := by
-        gcongr; exact norm_sum_le _ _
+        ≤ (∑ g₂ : G, ‖μ g₂ * f (g * g₂⁻¹)‖) ^ 2 := by
+          exact pow_le_pow_left₀ (norm_nonneg _) (norm_sum_le _ _) 2
       _ = (∑ g₂ : G, (μ g₂).re * ‖f (g * g₂⁻¹)‖) ^ 2 := by
         congr 1
         apply Finset.sum_congr rfl
         intro g₂ _; rw [norm_mul, hμ_norm]
       _ ≤ (∑ g₂ : G, (μ g₂).re) * (∑ g₂ : G, (μ g₂).re * ‖f (g * g₂⁻¹)‖ ^ 2) :=
-        weighted_jensen_univ (fun g₂ => (μ g₂).re) (fun g₂ => ‖f (g * g₂⁻¹)‖) hμ_nonneg
+        weighted_jensen_univ (w := fun g₂ => (μ g₂).re)
+          (x := fun g₂ => ‖f (g * g₂⁻¹)‖) hμ_nonneg
       _ = ∑ g₂ : G, (μ g₂).re * ‖f (g * g₂⁻¹)‖ ^ 2 := by
         rw [hμ_re_sum, one_mul]
   calc l2NormSq (convOp μ f)
@@ -343,7 +333,6 @@ namespace SelbergExpansion
 /--
 [l2NormSq_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma l2NormSq_nonneg
   [Fintype G]
   [DecidableEq G]
@@ -363,7 +352,6 @@ namespace SelbergExpansion
 /--
 [symmetric_l2_norm_eq_identity_eval](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma symmetric_l2_norm_eq_identity_eval
   [Fintype G]
   [DecidableEq G]
@@ -376,8 +364,8 @@ lemma symmetric_l2_norm_eq_identity_eval
 -- imply
   (l2NormSq (convPow μ K) : ℂ) = convPow μ (2 * K) 1 := by
 -- proof
-  have hsym := convPow_symmetric μ hμ K
-  have hconj := convPow_conj μ hreal K
+  have hsym := convPow_symmetric (μ := μ) (K := K) hμ
+  have hconj := convPow_conj (μ := μ) (K := K) hreal
   have key : (l2NormSq (convPow μ K) : ℂ) = groupConv (convPow μ K) (convPow μ K) 1 := by
     simp only [l2NormSq, groupConv, mul_one]
     push_cast
@@ -398,7 +386,6 @@ namespace SelbergExpansion
 /--
 [l2NormSq_nonneg'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma l2NormSq_nonneg'
   [Fintype G]
   {f : G → ℂ} :
@@ -414,7 +401,6 @@ namespace SelbergExpansion
 /--
 [l2NormSq_pos_of_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma l2NormSq_pos_of_ne
   [Fintype G]
   {f : G → ℂ}
@@ -423,7 +409,7 @@ lemma l2NormSq_pos_of_ne
 -- imply
   0 < l2NormSq f :=
 -- proof
-  lt_of_le_of_ne (l2NormSq_nonneg' f) (Ne.symm h)
+  lt_of_le_of_ne l2NormSq_nonneg' (Ne.symm h)
 
 end SelbergExpansion
 
@@ -432,7 +418,6 @@ namespace SelbergExpansion
 /--
 [sqrt_div_le_sqrt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma sqrt_div_le_sqrt
   {A B C : ℝ}
 -- given
@@ -452,7 +437,6 @@ namespace SelbergExpansion
 /--
 [sigma1_sq_le_of_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma sigma1_sq_le_of_bound
   [Fintype G]
   [DecidableEq G]
@@ -504,7 +488,6 @@ namespace SelbergExpansion
 /--
 [sl2ZBall_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProjectionTheory/code/SelbergExpansion.lean)
 -/
-@[path]
 lemma sl2ZBall_finite
   {T : ℝ} :
 -- imply
@@ -532,8 +515,9 @@ lemma sl2ZBall_finite
     ext i j
     fin_cases i <;> fin_cases j <;>
       [exact heq.1; exact heq.2.1; exact heq.2.2.1; exact heq.2.2.2]
-  · exact (Set.finite_Icc _ _).prod
-    ((Set.finite_Icc _ _).prod ((Set.finite_Icc _ _).prod (Set.finite_Icc _ _)))
+  · exact (Set.finite_Icc (α := ℤ) (-N) N).prod
+      ((Set.finite_Icc (α := ℤ) (-N) N).prod
+        ((Set.finite_Icc (α := ℤ) (-N) N).prod (Set.finite_Icc (α := ℤ) (-N) N)))
 -- The cardinality of `sl2ZBall T` grows like `T²`: there exist `c, C > 0` such
 -- that `c·T² ≤ |sl2ZBall T| ≤ C·T²` for all `T ≥ 2`.
 
@@ -541,3 +525,4 @@ end SelbergExpansion
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

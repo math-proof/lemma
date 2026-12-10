@@ -7,7 +7,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12SummableSuccN
 /--
 [ramanujan_part1_ch3_entry12_summable_succ_n_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12SummableSuccN.lean)
 -/
-@[path]
 lemma ramanujan_part1_ch3_entry12_summable_succ_n_general
   (r : ℤ)
   (n a : ℂ)
@@ -320,7 +319,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch3.Entry12SummableSuccN
 /--
 [ramanujan_part1_ch3_entry12_summable_succ_n](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch3Entry12SummableSuccN.lean)
 -/
-@[path]
 lemma ramanujan_part1_ch3_entry12_summable_succ_n
   {r : ℤ}
   {n a : ℂ}

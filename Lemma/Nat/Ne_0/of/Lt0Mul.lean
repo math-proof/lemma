@@ -1,4 +1,5 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 @[path]
@@ -6,7 +7,7 @@ private lemma left
   [PartialOrder α] [MulZeroClass α]
   {a b : α}
 -- given
-  (h : a * b > 0) :
+  (h : 0 < a * b) :
 -- imply
   a ≠ 0 := by
 -- proof
@@ -14,13 +15,12 @@ private lemma left
   rw [h'] at h
   simp at h
 
-
 @[path]
 private lemma main
   [PartialOrder α] [MulZeroClass α]
   {a b : α}
 -- given
-  (h : a * b > 0) :
+  (h : 0 < a * b) :
 -- imply
   b ≠ 0 := by
 -- proof
@@ -30,4 +30,4 @@ private lemma main
 
 
 -- created on 2024-11-30
--- updated on 2026-10-26
+-- updated on 2026-12-10

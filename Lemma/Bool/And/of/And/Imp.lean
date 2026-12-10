@@ -1,4 +1,5 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 @[path]
@@ -9,13 +10,8 @@ private lemma left
 -- imply
   q ∧ r := by
 -- proof
-  -- Split the conjunction h₀ into its components r and p
   let ⟨hp, hr⟩ := h₁
-  -- Apply the implication h₁ to hp to get q
-  have hq := h₀ hp
-  -- Combine hr and hq to form the conjunction r ∧ q
-  exact ⟨hq, hr⟩
-
+  exact ⟨h₀ hp, hr⟩
 
 @[path]
 private lemma main
@@ -25,12 +21,9 @@ private lemma main
 -- imply
   r ∧ q := by
 -- proof
-  -- Split the conjunction h₀ into its components r and p
   let ⟨hr, hp⟩ := h₁
-  -- Apply the implication h₁ to hp to get q
-  have hq := h₀ hp
-  -- Combine hr and hq to form the conjunction r ∧ q
-  exact ⟨hr, hq⟩
+  exact ⟨hr, h₀ hp⟩
 
 
 -- created on 2025-04-12
+-- updated on 2026-12-10

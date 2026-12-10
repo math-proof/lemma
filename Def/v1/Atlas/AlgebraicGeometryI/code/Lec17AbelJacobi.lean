@@ -23,7 +23,7 @@ public import Mathlib.RingTheory.ClassGroup
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 
 @[expose] public section
 

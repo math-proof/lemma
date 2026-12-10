@@ -8,7 +8,6 @@ namespace SubGaussianMoments
 /--
 [moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma moment_bound
   [MeasurableSpace Ω]
   {μ : Measure Ω}
@@ -91,7 +90,6 @@ namespace SubGaussianMoments
 /--
 [gamma_half_le_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma gamma_half_le_rpow
   {k : ℕ}
 -- given
@@ -148,7 +146,6 @@ namespace SubGaussianMoments
 /--
 [log_div_le_inv_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma log_div_le_inv_exp
   {x : ℝ}
 -- given
@@ -175,7 +172,6 @@ namespace SubGaussianMoments
 /--
 [rpow_inv_le_exp_inv_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma rpow_inv_le_exp_inv_exp
   {k : ℕ}
 -- given
@@ -196,7 +192,6 @@ namespace SubGaussianMoments
 /--
 [kth_root_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma kth_root_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -278,7 +273,6 @@ namespace SubGaussianMoments
 /--
 [first_moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma first_moment_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -326,7 +320,6 @@ namespace SubGaussianMoments
 /--
 [subgaussian_moment_bounds](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
-@[path]
 lemma subgaussian_moment_bounds
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -349,7 +342,7 @@ end SubGaussianMoments
 [lemma_1_4_moment_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_4.lean)
 -/
 @[path]
-lemma lemma_1_4_moment_bound
+private lemma lemma_1_4_moment_bound
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]

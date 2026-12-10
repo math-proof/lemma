@@ -1,6 +1,7 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Lemma.Set.StrictTotalOrder
 public import Theorem.Combinatorics.Matching.GaleShapley.Part7
 open MathlibExt.Combinatorics.Matching.GaleShapley
 open StrictTotalOrder
@@ -21,7 +22,7 @@ theorem ext
 -- imply
   T = T' :=
 -- proof
-  MathlibExt.Order.StrictTotalOrder.ext h
+  Set.StrictTotalOrder.ext h
 
 end MathlibExt.Combinatorics.Matching.GaleShapley.StrictTotalOrder
 

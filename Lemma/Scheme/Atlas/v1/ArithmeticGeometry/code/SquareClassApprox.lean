@@ -7,7 +7,6 @@ open scoped BigOperators
 /--
 [PadicSameSquareClass.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
-@[path]
 lemma PadicSameSquareClass.refl
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -22,7 +21,6 @@ lemma PadicSameSquareClass.refl
 /--
 [PadicSameSquareClass.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
-@[path]
 lemma PadicSameSquareClass.trans
   {p : ℕ}
   [Fact (Nat.Prime p)]
@@ -33,19 +31,19 @@ lemma PadicSameSquareClass.trans
 -- imply
   PadicSameSquareClass p a c := by
 -- proof
-  obtain ⟨u, hu, hab⟩ := h1
-  obtain ⟨v, hv, hbc⟩ := h2
+  obtain ⟨u, hu, hbc⟩ := h1
+  obtain ⟨v, hv, hab⟩ := h0
   exact ⟨u * v, mul_ne_zero hu hv, by rw [hab, hbc]; ring⟩
 
 /--
 [square_class_mul_of_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma square_class_mul_of_div
+private lemma square_class_mul_of_div
   {p : ℕ}
   [Fact (Nat.Prime p)]
-  {r s : ℚ}
-  {x : ℚ_[p]}
+  (r s : ℚ)
+  (x : ℚ_[p])
 -- given
   (hx : x ≠ 0)
   (hs : (s : ℚ) ≠ 0)
@@ -64,7 +62,7 @@ lemma square_class_mul_of_div
 [real_same_sign_same_square_class](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma real_same_sign_same_square_class
+private lemma real_same_sign_same_square_class
   {a b : ℝ}
 -- given
   (ha : a ≠ 0)
@@ -86,7 +84,7 @@ lemma real_same_sign_same_square_class
 [padicValRat_prime_zpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padicValRat_prime_zpow
+private lemma padicValRat_prime_zpow
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {v : ℤ} :
@@ -96,15 +94,15 @@ lemma padicValRat_prime_zpow
   have hp0 : (p : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
   obtain n | n := v
   · simp only [Int.ofNat_eq_natCast, zpow_natCast]
-    rw [padicValRat.pow hp0]; simp [padicValRat.of_nat]
+    rw [padicValRat.pow]; simp [padicValRat.of_nat]
   · simp only [zpow_negSucc]
-    rw [padicValRat.inv, padicValRat.pow hp0]; simp [padicValRat.of_nat]; omega
+    rw [padicValRat.inv, padicValRat.pow]; simp [padicValRat.of_nat]; omega
 
 /--
 [padicNorm_prime_self_zpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padicNorm_prime_self_zpow
+private lemma padicNorm_prime_self_zpow
   {p : ℕ}
   [hp : Fact (Nat.Prime p)]
   {v : ℤ} :
@@ -118,13 +116,12 @@ lemma padicNorm_prime_self_zpow
 [padicNorm_prime_zpow_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padicNorm_prime_zpow_ne
-  {p q : ℕ}
+private lemma padicNorm_prime_zpow_ne
+  (p q : ℕ)
   [hp : Fact (Nat.Prime p)]
   [hq : Fact (Nat.Prime q)]
-  {v : ℤ}
--- given
-  (hpq : p ≠ q) :
+  (hpq : p ≠ q)
+  (v : ℤ) :
 -- imply
   padicNorm q ((p : ℚ) ^ v) = 1 := by
 -- proof
@@ -137,24 +134,23 @@ lemma padicNorm_prime_zpow_ne
     exact fun h => hpq ((Nat.prime_dvd_prime_iff_eq hq.out hp.out).mp h).symm
   obtain n | n := v
   · simp only [Int.ofNat_eq_natCast, zpow_natCast]
-    rw [padicValRat.pow (Nat.cast_ne_zero.mpr hp.out.ne_zero)]
+    rw [padicValRat.pow]
     simp [padicValRat.of_nat, hval]
   · simp only [zpow_negSucc]
-    rw [padicValRat.inv, padicValRat.pow (Nat.cast_ne_zero.mpr hp.out.ne_zero)]
+    rw [padicValRat.inv, padicValRat.pow]
     simp [padicValRat.of_nat, hval]
 
 /--
 [padicNorm_prod_at_prime](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padicNorm_prod_at_prime
-  {n : ℕ}
-  {primes : Fin n → ℕ}
-  {vals : Fin n → ℤ}
-  {i : Fin n}
--- given
+private lemma padicNorm_prod_at_prime
+  (n : ℕ)
+  (primes : Fin n → ℕ)
   (hp : ∀ i, Fact (Nat.Prime (primes i)))
-  (hinj : Function.Injective primes) :
+  (hinj : Function.Injective primes)
+  (vals : Fin n → ℤ)
+  (i : Fin n) :
 -- imply
   padicNorm (primes i) (∏ j : Fin n, (primes j : ℚ) ^ vals j) = padicNorm (primes i) ((primes i : ℚ) ^ vals i) := by
 -- proof
@@ -181,14 +177,13 @@ lemma padicNorm_prod_at_prime
 [padicNorm_prod_primes_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padicNorm_prod_primes_eq_one
-  {n : ℕ}
-  {primes : Fin n → ℕ}
-  {vals : Fin n → ℤ}
-  {q : ℕ}
-  [hq : Fact (Nat.Prime q)]
--- given
+private lemma padicNorm_prod_primes_eq_one
+  (n : ℕ)
+  (primes : Fin n → ℕ)
   (hp : ∀ i, Fact (Nat.Prime (primes i)))
+  (vals : Fin n → ℤ)
+  (q : ℕ)
+  [hq : Fact (Nat.Prime q)]
   (hq_not : ∀ i, q ≠ primes i) :
 -- imply
   padicNorm q (∏ i : Fin n, (primes i : ℚ) ^ vals i) = 1 := by
@@ -209,14 +204,13 @@ lemma padicNorm_prod_primes_eq_one
 [padic_unit_square_class_of_congr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padic_unit_square_class_of_congr
-  {p : ℕ}
+private lemma padic_unit_square_class_of_congr
+  (p : ℕ)
   [Fact (Nat.Prime p)]
-  {u v : ℤ_[p]}
-  {e : ℕ}
--- given
+  (u v : ℤ_[p])
   (hu : IsUnit u)
   (hv : IsUnit v)
+  (e : ℕ)
   (he : e = if p = 2 then 3 else 1)
   (hcong : PadicInt.toZModPow e u = PadicInt.toZModPow e v) :
 -- imply
@@ -283,13 +277,12 @@ lemma padic_unit_square_class_of_congr
 [exists_prime_approx_units](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma exists_prime_approx_units
-  {n : ℕ}
-  {primes : Fin n → ℕ}
-  {u : (i : Fin n) → ℚ_[primes i]}
--- given
+private lemma exists_prime_approx_units
+  (n : ℕ)
+  (primes : Fin n → ℕ)
   (hp : ∀ i, Fact (Nat.Prime (primes i)))
   (hinj : Function.Injective primes)
+  (u : (i : Fin n) → ℚ_[primes i])
   (hu_unit : ∀ i, ‖u i‖ = 1) :
 -- imply
   ∃ p₀ : ℕ, Nat.Prime p₀ ∧ (∀ i, p₀ ≠ primes i) ∧ ∀ i, @PadicSameSquareClass (primes i) (hp i) (↑(p₀ : ℚ)) (u i) := by
@@ -350,20 +343,20 @@ lemma exists_prime_approx_units
   have hsq := padic_unit_square_class_of_congr (primes i) (p₀ : ℤ_[primes i]) (u_int i)
     hp₀_unit (hu_isunit i) (e i) rfl hcong
   convert hsq using 1
+  · push_cast; ring
 
 /--
 [padic_unit_norm_of_prod_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma padic_unit_norm_of_prod_div
-  {n : ℕ}
-  {primes : Fin n → ℕ}
-  {x_fin : (i : Fin n) → ℚ_[primes i]}
-  {y : ℚ}
--- given
+private lemma padic_unit_norm_of_prod_div
+  (n : ℕ)
+  (primes : Fin n → ℕ)
   (hp : ∀ i, Fact (Nat.Prime (primes i)))
   (_hinj : Function.Injective primes)
+  (x_fin : (i : Fin n) → ℚ_[primes i])
   (hx_fin : ∀ i, x_fin i ≠ 0)
+  (y : ℚ)
   (_hy : y ≠ 0)
   (hy_norm : ∀ i, ‖(↑y : ℚ_[primes i])‖ = ‖x_fin i‖) :
 -- imply
@@ -378,16 +371,15 @@ lemma padic_unit_norm_of_prod_div
 [lemma_11_11](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/SquareClassApprox.lean)
 -/
 @[path]
-lemma lemma_11_11
-  {n : ℕ}
-  {primes : Fin n → ℕ}
-  {x_fin : (i : Fin n) → ℚ_[primes i]}
-  {infInS : Bool}
-  {x_inf : ℝ}
--- given
+private lemma lemma_11_11
+  (n : ℕ)
+  (primes : Fin n → ℕ)
   (hp : ∀ i, Fact (Nat.Prime (primes i)))
   (hinj : Function.Injective primes)
+  (x_fin : (i : Fin n) → ℚ_[primes i])
   (hx_fin : ∀ i, x_fin i ≠ 0)
+  (infInS : Bool)
+  (x_inf : ℝ)
   (hx_inf : infInS = true → x_inf ≠ 0) :
 -- imply
   ∃ (x : ℚ), x ≠ 0 ∧ (∀ i, @PadicSameSquareClass (primes i) (hp i) (↑x) (x_fin i)) ∧ (infInS = true → RealSameSquareClass (↑x : ℝ) x_inf) ∧ (∃ (exceptions : Finset ℕ), exceptions.card ≤ 1 ∧ ∀ (q : ℕ) (_hq : Fact (Nat.Prime q)), q ∉ (Finset.image primes Finset.univ) → q ∉ exceptions → ‖(↑x : ℚ_[q])‖ = 1) := by
@@ -475,3 +467,4 @@ lemma lemma_11_11
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

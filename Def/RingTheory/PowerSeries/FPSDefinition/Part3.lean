@@ -76,16 +76,16 @@ We connect this to Mathlib's `Finsupp.sum` infrastructure.
 
 
 /-- Finset support of an essentially finite family (unfolds the Prop alias). -/
-noncomputable def essFinSupport {ι : Type*} {f : ι → R} (hf : EssentiallyFinite f) : Finset ι :=
+@[expose] noncomputable def essFinSupport {ι : Type*} {f : ι → R} (hf : EssentiallyFinite f) : Finset ι :=
   (_root_.EssentiallyFinite.finite_support hf).toFinset
 
 /-- The sum of an essentially finite family, defined as the finite sum over non-zero elements.
     (Definition def.infsum.essfin (b)) -/
-noncomputable def essFinSum {ι : Type*} (f : ι → R) (hf : EssentiallyFinite f) : R :=
+@[expose] noncomputable def essFinSum {ι : Type*} (f : ι → R) (hf : EssentiallyFinite f) : R :=
   ∑ i ∈ essFinSupport hf, f i
 
 /-- Connection to Finsupp: an essentially finite family can be converted to a Finsupp -/
-noncomputable def essentiallyFiniteToFinsupp {ι : Type*} (f : ι → R) (hf : EssentiallyFinite f) :
+@[expose] noncomputable def essentiallyFiniteToFinsupp {ι : Type*} (f : ι → R) (hf : EssentiallyFinite f) :
     ι →₀ R :=
   Finsupp.ofSupportFinite f hf
 
@@ -109,7 +109,7 @@ the FPS (a₀, a₁, a₂, ...) = a₀ + a₁x + a₂x² + ...
 
 
 /-- The generating function of a sequence is just the FPS with those coefficients -/
-def generatingFunction (a : ℕ → R) : R⟦X⟧ := PowerSeries.mk a
+@[expose] def generatingFunction (a : ℕ → R) : R⟦X⟧ := PowerSeries.mk a
 
 /-!
 ## Vandermonde / Chu-Vandermonde Identity

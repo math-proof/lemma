@@ -1,7 +1,7 @@
 module
 public import Mathlib.Data.Fintype.Card
 public import Instance.Order.StrictTotalOrder
-public import Theorem.Set.StrictTotalOrder
+public import Lemma.Set.StrictTotalOrder
 public import Mathlib.Algebra.Group.Action.Defs
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Theorem.Combinatorics.Matching.GaleShapley.Part5

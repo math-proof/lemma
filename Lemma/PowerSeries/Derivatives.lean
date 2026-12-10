@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Theorem.RingTheory.PowerSeries.Derivatives
-import Theorem.PowerSeries.FPSDefinition
+import Lemma.PowerSeries.FPSDefinition
 open PowerSeries Polynomial
 open scoped PowerSeries
 open AlgebraicCombinatorics.FPS
@@ -216,16 +216,18 @@ lemma derivative_eq_imp_diff_const {R : Type*} [CommRing R] [IsAddTorsionFree R]
   | zero => exact absurd rfl hn
   | succ m =>
     simp only [Nat.add_sub_cancel] at heq
-    rw [← Nat.cast_succ, mul_comm, ← nsmul_eq_mul, mul_comm, ← nsmul_eq_mul,
-        smul_right_inj (Nat.succ_ne_zero m)] at heq
-    exact sub_eq_zero.mpr heq
+    rw [← Nat.cast_succ, mul_comm, ← nsmul_eq_mul, mul_comm, ← nsmul_eq_mul] at heq
+    exact sub_eq_zero.mpr (eq_of_nsmul_eq_nsmul_of_addCommute
+      (Nat.succ_ne_zero m) (AddCommute.all _ _) heq)
 
 /-- Equivalent formulation: if two power series have equal derivatives and equal
 constant terms, they are equal. This is `PowerSeries.derivative.ext` in Mathlib. -/
 lemma eq_of_derivative_eq_of_constantCoeff_eq {R : Type*} [CommRing R] [IsAddTorsionFree R]
     {f g : R⟦X⟧} (hD : d⁄dX f = d⁄dX g) (hc : constantCoeff f = constantCoeff g) :
-    f = g :=
-  PowerSeries.derivative.ext hD hc
+    f = g := by
+  haveI : HasUniqueDiv R := ⟨fun {n} hn _ _ hab =>
+    eq_of_nsmul_eq_nsmul_of_addCommute hn (AddCommute.all _ _) hab⟩
+  exact PowerSeries.derivative.ext hD hc
 
 end DerivativeRules
 

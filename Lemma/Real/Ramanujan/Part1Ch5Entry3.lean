@@ -1,20 +1,24 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Analysis.Ramanujan.Part1Ch5Entry3
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.Ramanujan.Part1Ch5Entry3
+
+@[expose] public section
+
 open scoped Nat Real BigOperators Interval Polynomial ContDiff
 open Asymptotics Filter Finset Complex Topology MeasureTheory
-open Entry1Euleriangf Entry4
 open MathlibExt.Analysis.Ramanujan.Part1Ch5
+open Entry1Euleriangf Entry4
 open Entry3
 
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_deriv_iter_X_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
 -/
 @[path]
-private lemma aux_deriv_iter_X_pow (n k : ℕ) :
+private lemma main (n k : ℕ) :
   (Polynomial.derivative^[n] ((Polynomial.X ^ k : ℂ[X]))) =
     if n ≤ k then Polynomial.C ((Nat.descFactorial k n : ℕ) : ℂ) * Polynomial.X ^ (k - n)
     else 0 := by
@@ -45,9 +49,7 @@ private lemma aux_deriv_iter_X_pow (n k : ℕ) :
         rw [Function.iterate_succ_apply', ihk]
         simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Dexp_X_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -62,13 +64,11 @@ private lemma aux_Dexp_X_pow (a : ℕ → ℂ) (h : ℂ) (k : ℕ) :
   apply Finset.sum_congr rfl
   intro n hn
   have hnk : n ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hn)
-  rw [aux_deriv_iter_X_pow n k]
+  rw [main n k]
   simp only [hnk, ite_true]
   rw [← mul_assoc, ← Polynomial.C_mul]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp_X_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -83,9 +83,7 @@ private lemma aux_eval_Dexp_X_pow (a : ℕ → ℂ) (h x : ℂ) (k : ℕ) :
   intro n hn
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Sexp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -96,9 +94,7 @@ private lemma aux_eval_Sexp (h x : ℂ) (q : Polynomial ℂ) :
   rw [Polynomial.taylor_apply, Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X,
     Polynomial.eval_C]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp_at_self](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -120,9 +116,7 @@ private lemma aux_eval_Dexp_at_self (a : ℕ → ℂ) (h : ℂ) (k : ℕ) :
     = (h ^ n * h ^ (k - n)) * (a n * ↑(Nat.descFactorial k n)) := by ring
     _ = h ^ k * (a n * ↑(Nat.descFactorial k n)) := by rw [hpow]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -142,9 +136,7 @@ private lemma aux_eval_Dexp_at_zero (a : ℕ → ℂ) (h : ℂ) (k : ℕ) :
   · intro habs
     simp at habs
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Op_at_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -158,9 +150,7 @@ private lemma aux_eval_Op_at_zero (p : ℂ) (a : ℕ → ℂ) (h : ℂ) (k : ℕ
   rw [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_C, aux_eval_Sexp]
   simp only [zero_add]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp_one_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -174,9 +164,7 @@ private lemma aux_eval_Dexp_one_one (a : ℕ → ℂ) (k : ℕ) :
   intro n hn
   simp only [one_pow, mul_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp_one_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -188,9 +176,7 @@ private lemma aux_eval_Dexp_one_zero (a : ℕ → ℂ) (k : ℕ) :
   have h := aux_eval_Dexp_at_zero a 1 k
   simpa using h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_eval_Dexp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -205,9 +191,7 @@ private lemma aux_eval_Dexp (a : ℕ → ℂ) (h : ℂ) (psi : Polynomial ℂ) (
   intro n hn
   rw [Polynomial.eval_mul, Polynomial.eval_C]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Dexp_eval_big](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -229,13 +213,11 @@ private lemma aux_Dexp_eval_big (a : ℕ → ℂ) (h y : ℂ) (k N : ℕ) (hN : 
     have hmem : n ∈ Finset.range (k + 1) := Finset.mem_range.mpr (by omega)
     exact hnmem hmem
   have hder : (((Polynomial.derivative^[n]) (Polynomial.X ^ k : ℂ[X])).eval y) = 0 := by
-    rw [aux_deriv_iter_X_pow n k]
+    rw [main n k]
     simp only [hnk, ite_false, Polynomial.eval_zero]
   rw [hder, mul_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_rec_of_op_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -263,9 +245,7 @@ private lemma aux_rec_of_op_eq (p : ℂ) (a : ℕ → ℂ)
       exact zero_pow hk0
     rw [this]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_rec_unique](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -316,9 +296,7 @@ private lemma aux_rec_unique (p : ℂ) (hp : p ≠ -1) (a c : ℕ → ℂ)
       (mul_eq_zero.mp key).resolve_right hprod
     exact sub_eq_zero.mp hsub0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E_unfold](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -329,9 +307,7 @@ private lemma aux_E_unfold (n k : ℕ) : eulerianNumber (n + 1) k =
     (n + 1 - k) * (if k = 0 then 0 else eulerianNumber n (k - 1)) :=
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E_strict_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -358,9 +334,7 @@ private lemma aux_E_strict_vanish : ∀ n k : ℕ, n + 1 ≤ k → eulerianNumbe
     rw [e1, e2]
     simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E_diag_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -372,9 +346,7 @@ private lemma aux_E_diag_vanish (n : ℕ) : eulerianNumber (n + 1) (n + 1) = 0 :
   rw [e1]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Q_top_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -385,9 +357,7 @@ private lemma aux_Q_top_zero (k : ℕ) (t : ℂ) :
   rw [aux_E_diag_vanish]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Q_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -449,9 +419,7 @@ private lemma aux_Q_succ (k : ℕ) (t : ℂ) :
   intro m hm
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_M_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -468,9 +436,7 @@ private lemma aux_M_zero (t : ℂ) : auxM 0 t = 1 - t := by
   rw [e00]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_choose_mul_pred](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -491,9 +457,7 @@ private lemma aux_choose_mul_pred (k j : ℕ) :
       = Nat.choose k j * (k + 1) := h.symm
       _ = (k + 1) * Nat.choose k j := mul_comm _ _
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_mul_choose_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -508,9 +472,7 @@ private lemma aux_mul_choose_succ (k i : ℕ) :
     _ = Nat.choose k i * (k - i) := h1
     _ = k * Nat.choose (k - 1) i := h2
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E00](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -519,9 +481,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E00 : eulerianNumber 0 0 = 1 :=
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E10](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -530,9 +490,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E10 : eulerianNumber 1 0 = 1 :=
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E11](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -541,9 +499,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E11 : eulerianNumber 1 1 = 0 :=
   aux_E_diag_vanish 0
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E20](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -552,9 +508,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E20 : eulerianNumber 2 0 = 1 :=
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E21](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -563,9 +517,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E21 : eulerianNumber 2 1 = 1 :=
   rfl
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_E22](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -574,9 +526,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 private lemma aux_E22 : eulerianNumber 2 2 = 0 :=
   aux_E_diag_vanish 1
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Qpoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -589,9 +539,7 @@ private lemma Qpoly_eval (j : ℕ) (t : ℂ) : (Qpoly j).eval t = auxQ j t := by
   intro i hi
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Vpoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -604,9 +552,7 @@ private lemma Vpoly_eval (j : ℕ) (t : ℂ) : (Vpoly j).eval t = auxV j t := by
   intro i hi
   rw [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Spoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -620,9 +566,7 @@ private lemma Spoly_eval (k : ℕ) (t : ℂ) : (Spoly k).eval t = auxS k t := by
   rw [Polynomial.eval_mul, Polynomial.eval_mul, Polynomial.eval_C, Qpoly_eval,
     Polynomial.eval_pow, Polynomial.eval_sub, Polynomial.eval_X, Polynomial.eval_one]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Mpoly_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -633,9 +577,7 @@ private lemma Mpoly_eval (k : ℕ) (t : ℂ) : (Mpoly k).eval t = auxM k t := by
   rw [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_X, Spoly_eval,
     Qpoly_eval]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Qpoly_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -646,9 +588,7 @@ private lemma Qpoly_zero : Qpoly 0 = 1 := by
   rw [Finset.sum_range_one]
   simp [aux_E00]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Qpoly_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -659,9 +599,7 @@ private lemma Qpoly_one : Qpoly 1 = 1 := by
   rw [Finset.sum_range_succ, Finset.sum_range_one]
   simp [aux_E10, aux_E11]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Vpoly_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -672,9 +610,7 @@ private lemma Vpoly_zero : Vpoly 0 = 0 := by
   rw [Finset.sum_range_one]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Vpoly_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -685,9 +621,7 @@ private lemma Vpoly_one : Vpoly 1 = 0 := by
   rw [Finset.sum_range_succ, Finset.sum_range_one]
   simp [aux_E11]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Qpoly_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -705,9 +639,7 @@ private lemma Qpoly_succ (k : ℕ) :
     Vpoly_eval]
   exact h
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Vpoly_eq_X_deriv_Qpoly](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -725,15 +657,14 @@ private lemma Vpoly_eq_X_deriv_Qpoly (j : ℕ) :
   · subst hi0
     simp
   · have hpow : (Polynomial.X : Polynomial ℂ) ^ (i - 1) * Polynomial.X =
-    Polynomial.X ^ i := by
-    have hi1 : i - 1 + 1 = i := by omega
-    calc (Polynomial.X : Polynomial ℂ) ^ (i - 1) * Polynomial.X
-      = Polynomial.X ^ (i - 1) * Polynomial.X ^ 1 := by rw [pow_one]
-      _ = Polynomial.X ^ ((i - 1) + 1) := by rw [pow_add]
-      _ = Polynomial.X ^ i := by rw [hi1]
+        Polynomial.X ^ i := by
+      have hi1 : i - 1 + 1 = i := by omega
+      calc (Polynomial.X : Polynomial ℂ) ^ (i - 1) * Polynomial.X
+        = Polynomial.X ^ (i - 1) * Polynomial.X ^ 1 := by rw [pow_one]
+        _ = Polynomial.X ^ ((i - 1) + 1) := by rw [pow_add]
+        _ = Polynomial.X ^ i := by rw [hi1]
     calc Polynomial.C ((i : ℂ) * (eulerianNumber j i : ℂ)) * Polynomial.X ^ i
-      = Polynomial.C ((eulerianNumber j i : ℂ) * (i : ℂ)) * Polynomial.X ^ i := by
-        rw [mul_comm (i : ℂ)]
+      = Polynomial.C ((eulerianNumber j i : ℂ) * (i : ℂ)) * Polynomial.X ^ i := by ring
       _ = Polynomial.C (eulerianNumber j i : ℂ) * Polynomial.C (i : ℂ) *
         Polynomial.X ^ i := by
         rw [Polynomial.C_mul]
@@ -742,9 +673,7 @@ private lemma Vpoly_eq_X_deriv_Qpoly (j : ℕ) :
         rw [← hpow]
         ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Spoly_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -779,8 +708,8 @@ private lemma Spoly_succ (k : ℕ) :
       rw [e, pow_succ']
       ring
     · have hjk_eq : j = k := by
-      have hjk : j ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
-      omega
+        have hjk : j ≤ k := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
+        omega
       rw [hjk_eq]
       have h0 : Polynomial.C (Nat.choose k (k + 1) : ℂ) = 0 := by
         rw [Nat.choose_eq_zero_of_lt (Nat.lt_succ_self k)]
@@ -836,9 +765,7 @@ private lemma Spoly_succ (k : ℕ) :
   rw [hSpoly, hsum, hF0]
   linear_combination (Polynomial.X - 1) * hreidx
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Tpoly_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -892,9 +819,7 @@ private lemma Tpoly_expand (k : ℕ) (hk : 1 ≤ k) :
   rw [hsum, hJ]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Upoly_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -960,9 +885,7 @@ private lemma Upoly_eq (k : ℕ) (hk : 1 ≤ k) :
   rw [Finset.sum_add_distrib, hA, hB]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Mpoly_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -973,9 +896,7 @@ private lemma Mpoly_one : Mpoly 1 = 0 := by
   rw [Finset.sum_range_succ, Finset.sum_range_one, Qpoly_zero, Qpoly_one]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Mpoly_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -993,9 +914,7 @@ private lemma Mpoly_two : Mpoly 2 = 0 := by
   simp only [Polynomial.C_ofNat]
   ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [Mpoly_main](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1044,9 +963,7 @@ private lemma Mpoly_main (n : ℕ) (hn : 1 ≤ n) : Mpoly n = 0 := by
         rw [hS, hT, hT', hU, hD, hSm, hSm1, hQ, hV]
         ring
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_M_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1057,9 +974,7 @@ private lemma aux_M_eq_zero (k : ℕ) (hk : 1 ≤ k) (t : ℂ) : auxM k t = 0 :=
   rw [← Mpoly_eval, h]
   simp
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [auxQ_eq_Psi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1077,9 +992,7 @@ private lemma auxQ_eq_Psi (j : ℕ) (p : ℂ) : auxQ j (-p) = chapter5Psi j p :=
     simp only [Nat.succ_ne_zero, ite_false]
     rw [Finset.sum_range_succ, htop, add_zero]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Rec_of_coeff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1161,9 +1074,7 @@ private lemma aux_Rec_of_coeff (p : ℂ) (hp : p ≠ -1) :
   · rw [hM k (by omega), mul_zero]
     simp only [hk0, ite_false]
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Op_X_pow_of_Rec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1358,9 +1269,7 @@ private lemma aux_Op_X_pow_of_Rec (p : ℂ) (a : ℕ → ℂ) (ha : auxRec p a) 
     Finset.sum_eq_single m h0 h1]
   exact hSm
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [aux_Op_eq_of_monomials](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
@@ -1462,15 +1371,13 @@ private lemma aux_Op_eq_of_monomials (p : ℂ) (a : ℕ → ℂ)
       _ = phi.coeff m * ((Polynomial.X ^ m : ℂ[X]).eval x) := by rw [Hm]
   · exact Hphi x
 
-end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
-namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry3
 
 /--
 [ramanujan_part1_ch5_entry3](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry3.lean)
 -/
 @[path]
-lemma ramanujan_part1_ch5_entry3
+private lemma ramanujan_part1_ch5_entry3
   {p : ℂ}
 -- given
   (hp : p ≠ -1) :

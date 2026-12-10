@@ -1,20 +1,34 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Notation.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Lemma_4_2
+import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_17
 open MeasureTheory Matrix Real Finset ENNReal
+
+local notation "⟪" x ", " y "⟫ᵣ" => @inner ℝ _ _ x y
+
+private lemma lemma_1_18_covering_number_euclidean_ball
+  {d : ℕ}
+  {ε : ℝ}
+  (hd : 0 < d)
+  (hε_pos : 0 < ε)
+  (hε_lt : ε < 1) :
+  ∃ (N : Finset (EuclideanSpace ℝ (Fin d))),
+    IsEpsilonNet (Metric.closedBall 0 1) (N : Set (EuclideanSpace ℝ (Fin d))) ε ∧
+    N.card ≤ Nat.ceil ((3 / ε) ^ d) := by
+  sorry
 
 
 /--
 [subGaussian_chernoff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Lemma_4_2.lean)
 -/
 @[path]
-lemma subGaussian_chernoff
+private lemma subGaussian_chernoff
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
   {X : Ω → ℝ}
   {σsq : ℝ}
-  {t : ℝ}
+  (t : ℝ)
 -- given
   (hσ : 0 < σsq)
   (hsg : IsSubGaussian X σsq μ)
@@ -30,12 +44,12 @@ lemma subGaussian_chernoff
     intro ω hω; simp only [Set.mem_setOf_eq] at *
     exact ENNReal.ofReal_le_ofReal (Real.exp_le_exp_of_le (by nlinarith))
   have h_meas : AEMeasurable (fun ω => ENNReal.ofReal (Real.exp (s * X ω))) μ :=
-    (hsg.exp_integrable s).1.aemeasurable.ennreal_ofReal
+    (hsg.exp_integrable (s := s)).1.aemeasurable.ennreal_ofReal
   have hmark := mul_meas_ge_le_lintegral₀ h_meas (ENNReal.ofReal (Real.exp (s * t)))
   have h_nn : (fun _ => (0 : ℝ)) ≤ᵐ[μ] fun ω => Real.exp (s * X ω) :=
     ae_of_all μ (fun ω => (Real.exp_pos (s * X ω)).le)
-  have h_lint := (ofReal_integral_eq_lintegral_ofReal (hsg.exp_integrable s) h_nn).symm
-  have h_mgf := hsg.mgf_bound s
+  have h_lint := (ofReal_integral_eq_lintegral_ofReal (hsg.exp_integrable (s := s)) h_nn).symm
+  have h_mgf := hsg.mgf_bound (s := s)
   have h_exp_pos : (0 : ℝ) < Real.exp (s * t) := Real.exp_pos _
   have h_ne_zero : ENNReal.ofReal (Real.exp (s * t)) ≠ 0 :=
     ENNReal.ofReal_pos.mpr h_exp_pos |>.ne'
@@ -65,7 +79,7 @@ lemma subGaussian_chernoff
 [ceil_twelve_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Lemma_4_2.lean)
 -/
 @[path]
-lemma ceil_twelve_pow
+private lemma ceil_twelve_pow
   {n : ℕ} :
 -- imply
   Nat.ceil ((3 / (1/4 : ℝ)) ^ n) = 12 ^ n := by
@@ -78,12 +92,11 @@ lemma ceil_twelve_pow
 [lemma_4_2_eps_net_reduction](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Lemma_4_2.lean)
 -/
 @[path]
-lemma lemma_4_2_eps_net_reduction
+private lemma lemma_4_2_eps_net_reduction
   {d T : ℕ}
-  {A : Matrix (Fin d) (Fin T) ℝ}
+  (A : Matrix (Fin d) (Fin T) ℝ)
   {N₁ : Finset (EuclideanSpace ℝ (Fin d))}
   {N₂ : Finset (EuclideanSpace ℝ (Fin T))}
-  {M : ℝ}
 -- given
   (hN₁_net : ∀ u : EuclideanSpace ℝ (Fin d), ‖u‖ = 1 → ∃ x ∈ N₁, dist u x ≤ 1/4)
   (hN₂_net : ∀ v : EuclideanSpace ℝ (Fin T), ‖v‖ = 1 → ∃ y ∈ N₂, dist v y ≤ 1/4)
@@ -91,6 +104,7 @@ lemma lemma_4_2_eps_net_reduction
   (hN₂_sub : ∀ y ∈ N₂, ‖y‖ ≤ 1)
   (hN₁_ne : N₁.Nonempty)
   (hN₂_ne : N₂.Nonempty)
+  (M : ℝ)
   (hM : ∀ x ∈ N₁, ∀ y ∈ N₂, dotProduct (EuclideanSpace.equiv (Fin d) ℝ x) (A.mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) ≤ M) :
 -- imply
   matrixOpNorm A ≤ 2 * M := by
@@ -103,8 +117,8 @@ lemma lemma_4_2_eps_net_reduction
   show α ≤ 2 * M
   suffices h_self : α ≤ M + α / 2 by linarith
   have inner_eq_dot : ∀ (x : EuclideanSpace ℝ (Fin d)) (y : EuclideanSpace ℝ (Fin T)),
-    ⟪x, f y⟫ᵣ = dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      (A.mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) := by
+      ⟪x, f y⟫ᵣ = dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
+        (A.mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) := by
     intro x y
     have h1 : ∀ i, (f y : EuclideanSpace ℝ (Fin d)) i = (A.mulVec ((WithLp.equiv 2 (Fin T → ℝ)) y)) i := by
       intro i; rfl
@@ -228,7 +242,7 @@ lemma lemma_4_2_eps_net_reduction
         exact inv_mul_cancel₀ (ne_of_gt hv_norm_pos)
       have hfv1 : ‖f v1‖ ≤ M + α / 2 := h_unit_bound v1 hv1_norm
       calc ‖f v‖ = ‖f (‖v‖ • v1)‖ := by
-        rw [hv1_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hv_norm_pos), one_smul]
+            rw [hv1_def, smul_smul, mul_inv_cancel₀ (ne_of_gt hv_norm_pos), one_smul]
         _ = ‖‖v‖ • f v1‖ := by rw [map_smul]
         _ = ‖v‖ * ‖f v1‖ := by rw [norm_smul, Real.norm_of_nonneg (le_of_lt hv_norm_pos)]
         _ ≤ ‖v‖ * (M + α / 2) := mul_le_mul_of_nonneg_left hfv1 (le_of_lt hv_norm_pos)
@@ -238,19 +252,19 @@ lemma lemma_4_2_eps_net_reduction
 [lemma_4_2_operator_norm_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Lemma_4_2.lean)
 -/
 @[path]
-lemma lemma_4_2_operator_norm_tail
+private lemma lemma_4_2_operator_norm_tail
   {d T : ℕ}
   {_ : MeasurableSpace Ω}
   {μ : Measure Ω}
   {A : Ω → Matrix (Fin d) (Fin T) ℝ}
   {σsq : ℝ}
-  {t : ℝ}
 -- given
   (hd : 0 < d)
   (hT : 0 < T)
   (hμ : IsProbabilityMeasure μ)
   (hσ : 0 < σsq)
   (hsg : @IsSubGaussianMatrix Ω _ d T A σsq μ hμ)
+  (t : ℝ)
   (ht : 0 < t) :
 -- imply
   μ {ω | matrixOpNorm (A ω) > t} ≤ ENNReal.ofReal ((12 : ℝ) ^ (d + T) * Real.exp (-(t ^ 2 / (8 * σsq)))) := by
@@ -258,9 +272,9 @@ lemma lemma_4_2_operator_norm_tail
   have heps : (0 : ℝ) < 1 / 4 := by norm_num
   have heps_lt : (1 : ℝ) / 4 < 1 := by norm_num
   obtain ⟨N₁, hN₁_net, hN₁_card⟩ :=
-    lemma_1_18_covering_number_euclidean_ball hd (1/4) heps heps_lt
+    lemma_1_18_covering_number_euclidean_ball (d := d) (ε := (1 / 4)) hd heps heps_lt
   obtain ⟨N₂, hN₂_net, hN₂_card⟩ :=
-    lemma_1_18_covering_number_euclidean_ball hT (1/4) heps heps_lt
+    lemma_1_18_covering_number_euclidean_ball (d := T) (ε := (1 / 4)) hT heps heps_lt
   have hN₁_card' : N₁.card ≤ 12 ^ d := by rw [← ceil_twelve_pow]; exact hN₁_card
   have hN₂_card' : N₂.card ≤ 12 ^ T := by rw [← ceil_twelve_pow]; exact hN₂_card
   have hN₁_sub : ∀ x ∈ N₁, ‖x‖ ≤ 1 := by
@@ -283,11 +297,11 @@ lemma lemma_4_2_operator_norm_tail
     exact ⟨y, hy_mem, by rwa [dist_comm]⟩
   have hN₁_ne : N₁.Nonempty := by
     obtain ⟨x, hx, _⟩ := hN₁_cov (EuclideanSpace.single (⟨0, hd⟩ : Fin d) 1) (by
-      rw [EuclideanSpace.norm_single]; simp)
+      rw [PiLp.norm_single]; simp)
     exact ⟨x, hx⟩
   have hN₂_ne : N₂.Nonempty := by
     obtain ⟨y, hy, _⟩ := hN₂_cov (EuclideanSpace.single (⟨0, hT⟩ : Fin T) 1) (by
-      rw [EuclideanSpace.norm_single]; simp)
+      rw [PiLp.norm_single]; simp)
     exact ⟨y, hy⟩
   have h_contain : {ω | matrixOpNorm (A ω) > t} ⊆
     ⋃ x ∈ N₁, ⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
@@ -310,17 +324,17 @@ lemma lemma_4_2_operator_norm_tail
     intro x hx y hy
     by_cases hx0 : x = 0
     · have h_empty : {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2} = ∅ := by
-      ext ω; simp [hx0, show ¬ (0 : ℝ) > t / 2 from by linarith]
-      rw [h_empty, measure_empty]; exact zero_le _
+        ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2} = ∅ := by
+        ext ω; simp [hx0, show ¬ (0 : ℝ) > t / 2 from by linarith]
+      rw [h_empty, measure_empty]; exact zero_le
     by_cases hy0 : y = 0
     · have : ∀ ω, dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) = 0 := by
-      intro ω; rw [hy0]; simp [dotProduct, mulVec, EuclideanSpace.equiv]
+        ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) = 0 := by
+        intro ω; rw [hy0]; simp [dotProduct, mulVec, EuclideanSpace.equiv]
       have h_empty : {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
         ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2} = ∅ := by
         ext ω; simp [this ω, show ¬ (0 : ℝ) > t / 2 from by linarith]
-      rw [h_empty, measure_empty]; exact zero_le _
+      rw [h_empty, measure_empty]; exact zero_le
     have hx_pos : 0 < ‖x‖ := norm_pos_iff.mpr hx0
     have hy_pos : 0 < ‖y‖ := norm_pos_iff.mpr hy0
     set xHat := (‖x‖⁻¹ : ℝ) • x
@@ -330,7 +344,7 @@ lemma lemma_4_2_operator_norm_tail
     have hyn : ‖yHat‖ = 1 := by
       rw [norm_smul, norm_inv, norm_norm]; exact inv_mul_cancel₀ (ne_of_gt hy_pos)
     have hsg_unit := hsg xHat yHat hxn hyn
-    have h_chern := subGaussian_chernoff hσ hsg_unit (t / 2) (by linarith)
+    have h_chern := subGaussian_chernoff (t / 2) hσ hsg_unit (by linarith)
     have h_prod_le : ‖x‖ * ‖y‖ ≤ 1 := by
       have := mul_le_mul (hN₁_sub x hx) (hN₂_sub y hy) (norm_nonneg _) zero_le_one
       simpa using this
@@ -365,35 +379,35 @@ lemma lemma_4_2_operator_norm_tail
         nlinarith [h_prod_le, h_pos_dp]
       linarith [h_ineq, hω]
     calc μ {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}
-      ≤ μ {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ xHat)
-        ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ yHat)) > t / 2} :=
-          measure_mono h_sub_event
+          ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}
+        ≤ μ {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ xHat)
+          ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ yHat)) > t / 2} :=
+            measure_mono h_sub_event
       _ ≤ ENNReal.ofReal (Real.exp (-((t / 2) ^ 2 / (2 * σsq)))) := h_chern
       _ = ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) := by
-        congr 1; congr 1; ring
+          congr 1; congr 1; ring
   calc μ {ω | matrixOpNorm (A ω) > t}
-    ≤ μ (⋃ x ∈ N₁, ⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}) :=
-      measure_mono h_contain
+      ≤ μ (⋃ x ∈ N₁, ⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
+          ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}) :=
+          measure_mono h_contain
     _ ≤ ∑ x ∈ N₁, μ (⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-      ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}) := by
-      exact measure_biUnion_finset_le N₁ _
+          ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2}) := by
+        exact measure_biUnion_finset_le N₁ _
     _ ≤ ∑ x ∈ N₁, ∑ y ∈ N₂,
-      ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) := by
-      apply Finset.sum_le_sum; intro x hx
-      calc μ (⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-        ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2})
-        ≤ ∑ y ∈ N₂, μ {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
-          ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2} :=
-            measure_biUnion_finset_le N₂ _
-        _ ≤ ∑ y ∈ N₂, ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) :=
-          Finset.sum_le_sum (fun y hy => h_each x hx y hy)
+          ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) := by
+        apply Finset.sum_le_sum; intro x hx
+        calc μ (⋃ y ∈ N₂, {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
+              ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2})
+            ≤ ∑ y ∈ N₂, μ {ω | dotProduct (EuclideanSpace.equiv (Fin d) ℝ x)
+              ((A ω).mulVec (EuclideanSpace.equiv (Fin T) ℝ y)) > t / 2} :=
+                measure_biUnion_finset_le N₂ _
+          _ ≤ ∑ y ∈ N₂, ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) :=
+              Finset.sum_le_sum (fun y hy => h_each x hx y hy)
     _ = ↑(N₁.card * N₂.card) * ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) := by
       rw [Finset.sum_const, Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul,
         ← mul_assoc, ← Nat.cast_mul]
     _ ≤ ↑(12 ^ (d + T)) * ENNReal.ofReal (Real.exp (-(t ^ 2 / (8 * σsq)))) := by
-      apply mul_le_mul_right'
+      apply mul_le_mul_left
       have h_card : N₁.card * N₂.card ≤ 12 ^ (d + T) := by
         calc N₁.card * N₂.card
           ≤ 12 ^ d * 12 ^ T := Nat.mul_le_mul hN₁_card' hN₂_card'
@@ -410,7 +424,7 @@ lemma lemma_4_2_operator_norm_tail
 [lemma_4_2_operator_norm_high_prob](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Lemma_4_2.lean)
 -/
 @[path]
-lemma lemma_4_2_operator_norm_high_prob
+private lemma lemma_4_2_operator_norm_high_prob
   {d T : ℕ}
   {_ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -437,7 +451,7 @@ lemma lemma_4_2_operator_norm_high_prob
     rw [one_div]; exact (one_lt_inv₀ hδ_pos).mpr hδ_lt)
   have hsqrt_σ : 0 < √σsq := Real.sqrt_pos_of_pos hσ
   have ht₀_pos : 0 < t₀ := by positivity
-  have h_tail := lemma_4_2_operator_norm_tail hd hT hμ hσ hsg t₀ ht₀_pos
+  have h_tail := lemma_4_2_operator_norm_tail hd hT hμ hσ hsg (t := t₀) ht₀_pos
   calc μ {ω | matrixOpNorm (A ω) > t₀}
     ≤ ENNReal.ofReal ((12 : ℝ) ^ (d + T) * Real.exp (-(t₀ ^ 2 / (8 * σsq)))) := h_tail
     _ ≤ ENNReal.ofReal δ := by
@@ -471,8 +485,8 @@ lemma lemma_4_2_operator_norm_high_prob
         ↑(d + T) * Real.log 12 + Real.log (1 / δ) := by
         have h8σ_pos : 0 < 8 * σsq := by positivity
         calc t₀ ^ 2 / (8 * σsq)
-          ≥ (a ^ 2 + b ^ 2) / (8 * σsq) := by
-            exact div_le_div_of_nonneg_right ht₀_sq_ge (by positivity)
+            ≥ (a ^ 2 + b ^ 2) / (8 * σsq) := by
+              exact div_le_div_of_nonneg_right ht₀_sq_ge (by positivity)
           _ = a ^ 2 / (8 * σsq) + b ^ 2 / (8 * σsq) := by
             rw [add_div]
           _ ≥ ↑(d + T) * Real.log 12 + Real.log (1 / δ) := by
@@ -489,10 +503,11 @@ lemma lemma_4_2_operator_norm_high_prob
           Real.exp_log (by positivity : (0 : ℝ) < (1 / δ)⁻¹)]
         field_simp
       calc (12 : ℝ) ^ (d + T) * Real.exp (-(t₀ ^ 2 / (8 * σsq)))
-        ≤ 12 ^ (d + T) * Real.exp (-(↑(d + T) * Real.log 12 + Real.log (1 / δ))) := by
-          apply mul_le_mul_of_nonneg_left _ h12_pos.le
-          exact Real.exp_le_exp_of_le (by linarith [h_exp_bound])
+          ≤ 12 ^ (d + T) * Real.exp (-(↑(d + T) * Real.log 12 + Real.log (1 / δ))) := by
+            apply mul_le_mul_of_nonneg_left _ h12_pos.le
+            exact Real.exp_le_exp_of_le (by linarith [h_exp_bound])
         _ = δ := h_key
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

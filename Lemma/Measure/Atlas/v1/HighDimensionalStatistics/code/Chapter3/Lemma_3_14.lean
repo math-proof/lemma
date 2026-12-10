@@ -1,6 +1,8 @@
 import Mathlib
+-- updated on 2026-12-10
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter3.Lemma_3_14
+import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.TrigOrtho
 open Finset Real Set MeasureTheory
 
 
@@ -8,7 +10,7 @@ open Finset Real Set MeasureTheory
 [summable_mul_of_summable_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma summable_mul_of_summable_sq
+private lemma summable_mul_of_summable_sq
   {f g : ι → ℝ}
 -- given
   (hf : Summable (fun j => f j ^ 2))
@@ -25,7 +27,7 @@ lemma summable_mul_of_summable_sq
 [tsum_inner_mul_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma tsum_inner_mul_le
+private lemma tsum_inner_mul_le
   {f g : ι → ℝ}
 -- given
   (hf : Summable (fun j => f j ^ 2))
@@ -67,7 +69,7 @@ lemma tsum_inner_mul_le
 [sobolevCoeff_succ_ge](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolevCoeff_succ_ge
+private lemma sobolevCoeff_succ_ge
   {β : ℝ}
   {j : ℕ}
 -- given
@@ -85,7 +87,7 @@ lemma sobolevCoeff_succ_ge
 [sobolevCoeff_succ_ge_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolevCoeff_succ_ge_of_le
+private lemma sobolevCoeff_succ_ge_of_le
   {β : ℝ}
   {M j : ℕ}
 -- given
@@ -96,13 +98,13 @@ lemma sobolevCoeff_succ_ge_of_le
 -- proof
   calc (M : ℝ) ^ β ≤ (j : ℝ) ^ β :=
       rpow_le_rpow (Nat.cast_nonneg M) (by exact_mod_cast hj) hβ.le
-    _ ≤ Chapter3.sobolevCoeff β (j + 1) := sobolevCoeff_succ_ge β hβ j
+    _ ≤ Chapter3.sobolevCoeff β (j + 1) := sobolevCoeff_succ_ge (j := j) hβ
 
 /--
 [sobolevCoeff_succ_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolevCoeff_succ_pos
+private lemma sobolevCoeff_succ_pos
   {β : ℝ}
   {j : ℕ}
 -- given
@@ -121,7 +123,7 @@ lemma sobolevCoeff_succ_pos
 [sobolevCoeff_succ_ne_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolevCoeff_succ_ne_zero
+private lemma sobolevCoeff_succ_ne_zero
   {β : ℝ}
   {j : ℕ}
 -- given
@@ -130,13 +132,13 @@ lemma sobolevCoeff_succ_ne_zero
 -- imply
   Chapter3.sobolevCoeff β (j + 1) ≠ 0 :=
 -- proof
-  ne_of_gt (sobolevCoeff_succ_pos β hβ j hj)
+  ne_of_gt (sobolevCoeff_succ_pos (j := j) hβ hj)
 
 /--
 [sobolev_weight_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolev_weight_ge_one
+private lemma sobolev_weight_ge_one
   {β : ℝ}
   {j : ℕ}
 -- given
@@ -146,7 +148,7 @@ lemma sobolev_weight_ge_one
   (1 : ℝ) ≤ (Chapter3.sobolevCoeff β (j + 1)) ^ 2 := by
 -- proof
   have h1 : (1 : ℝ) ≤ (j : ℝ) ^ β := one_le_rpow (by exact_mod_cast hj) hβ.le
-  have h2 := sobolevCoeff_succ_ge β hβ j
+  have h2 := sobolevCoeff_succ_ge (j := j) hβ
   have h3 : (1 : ℝ) ≤ Chapter3.sobolevCoeff β (j + 1) := le_trans h1 h2
   nlinarith [sq_nonneg (Chapter3.sobolevCoeff β (j + 1) - 1)]
 
@@ -154,7 +156,7 @@ lemma sobolev_weight_ge_one
 [sobolev_weight_ge_rpow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolev_weight_ge_rpow
+private lemma sobolev_weight_ge_rpow
   {β : ℝ}
   {M j : ℕ}
 -- given
@@ -163,14 +165,15 @@ lemma sobolev_weight_ge_rpow
 -- imply
   (M : ℝ) ^ (2 * β) ≤ (Chapter3.sobolevCoeff β (j + 1)) ^ 2 := by
 -- proof
-  have hcoeff := sobolevCoeff_succ_ge_of_le β hβ M j hj
+  have hcoeff := sobolevCoeff_succ_ge_of_le hβ hj
   have hM_nn : (0 : ℝ) ≤ (M : ℝ) := Nat.cast_nonneg M
   have hcoeff_nn : (0 : ℝ) ≤ Chapter3.sobolevCoeff β (j + 1) :=
     le_trans (rpow_nonneg hM_nn _) hcoeff
   have hM_rpow_nn : (0 : ℝ) ≤ (M : ℝ) ^ β := rpow_nonneg hM_nn _
   calc (M : ℝ) ^ (2 * β)
-    = ((M : ℝ) ^ β) ^ 2 := by
-      rw [← rpow_natCast ((M : ℝ) ^ β) 2, ← rpow_mul hM_nn]; ring_nf
+      = ((M : ℝ) ^ β) ^ 2 := by
+        rw [← rpow_natCast ((M : ℝ) ^ β) 2, ← rpow_mul hM_nn]
+        norm_num; ring_nf
     _ ≤ (Chapter3.sobolevCoeff β (j + 1)) ^ 2 := by
       exact pow_le_pow_left₀ hM_rpow_nn hcoeff 2
 
@@ -178,7 +181,7 @@ lemma sobolev_weight_ge_rpow
 [summable_sq_of_sobolev](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma summable_sq_of_sobolev
+private lemma summable_sq_of_sobolev
   {β Q : ℝ}
   {θ : ℕ → ℝ}
 -- given
@@ -196,29 +199,30 @@ lemma summable_sq_of_sobolev
     exact Summable.of_nonneg_of_le (fun j => sq_nonneg _)
       (fun j => by
         nlinarith [sq_nonneg (θ (j + 1)),
-          sobolev_weight_ge_one β hβ_pos (j + 1) (by omega)])
+          sobolev_weight_ge_one (j := j + 1) hβ_pos (by omega)])
       hsumshift
   exact (summable_nat_add_iff 1).mp h_tail
 
 /--
 [trigBasis_L2_orthonormal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
-@[path]
-lemma trigBasis_L2_orthonormal
+private lemma trigBasis_continuous
+  {j : ℕ} :
+  Continuous (Chapter3.trigBasis j) := by
+  unfold Chapter3.trigBasis; split_ifs <;> fun_prop
+
+private lemma trigBasis_L2_orthonormal
   {j k : ℕ}
--- given
   (hj : 0 < j)
   (hk : 0 < k) :
--- imply
   ∫ x in Icc (0 : ℝ) 1, Chapter3.trigBasis j x * Chapter3.trigBasis k x = if j = k then 1 else 0 :=
--- proof
-  trigBasis_L2_orthonormal' j k hj hk
+  trigBasis_L2_orthonormal' hj hk
 
 /--
 [summable_of_sobolev](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma summable_of_sobolev
+private lemma summable_of_sobolev
   {β Q : ℝ}
   {θ : ℕ → ℝ}
 -- given
@@ -232,7 +236,7 @@ lemma summable_of_sobolev
   suffices h_tail : Summable (fun j : ℕ => θ (j + 1)) by
     exact (summable_nat_add_iff 1).mp h_tail
   have ha_pos : ∀ j : ℕ, 0 < Chapter3.sobolevCoeff β (j + 1 + 1) :=
-    fun j => sobolevCoeff_succ_pos β hβ_pos (j + 1) (by omega)
+    fun j => sobolevCoeff_succ_pos (j := j + 1) hβ_pos (by omega)
   have ha_ne : ∀ j : ℕ, Chapter3.sobolevCoeff β (j + 1 + 1) ≠ 0 :=
     fun j => ne_of_gt (ha_pos j)
   set f : ℕ → ℝ := fun j => Chapter3.sobolevCoeff β (j + 1 + 1) * |θ (j + 1)|
@@ -263,24 +267,26 @@ lemma summable_of_sobolev
     intro j; simp only [g]
     have hj1_pos : (0 : ℝ) < (j : ℝ) + 1 := by positivity
     have hj1β_pos : (0 : ℝ) < ((j : ℝ) + 1) ^ β := rpow_pos_of_pos hj1_pos _
-    have h_ge := sobolevCoeff_succ_ge β hβ_pos (j + 1)
+    have h_ge := sobolevCoeff_succ_ge (j := j + 1) hβ_pos
     rw [show (↑(j + 1) : ℝ) = (j : ℝ) + 1 from by push_cast; ring] at h_ge
     calc (Chapter3.sobolevCoeff β (j + 1 + 1))⁻¹ ^ 2
-      ≤ (((j : ℝ) + 1) ^ β)⁻¹ ^ 2 := by
-        apply pow_le_pow_left₀ (inv_nonneg.mpr (le_of_lt (ha_pos j)))
-        exact inv_anti₀ hj1β_pos h_ge
+        ≤ (((j : ℝ) + 1) ^ β)⁻¹ ^ 2 := by
+          apply pow_le_pow_left₀ (inv_nonneg.mpr (le_of_lt (ha_pos j)))
+          exact inv_anti₀ hj1β_pos h_ge
       _ = ((j : ℝ) + 1) ^ (-(2 * β)) := by
         rw [inv_pow, ← rpow_natCast (((j : ℝ) + 1) ^ β) 2,
           rpow_neg hj1_pos.le, ← rpow_mul hj1_pos.le]
         norm_num; ring_nf
   have hfg_sum := summable_mul_of_summable_sq hf_sq hg_sq
-  rwa [hfg_eq] at hfg_sum
+  have hfg_abs : Summable (fun j => |θ (j + 1)|) := by
+    simpa [hfg_eq] using hfg_sum
+  exact Summable.of_abs hfg_abs
 
 /--
 [summable_trigBasis_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma summable_trigBasis_mul
+private lemma summable_trigBasis_mul
   {θ : ℕ → ℝ}
   {x : ℝ}
 -- given
@@ -294,14 +300,14 @@ lemma summable_trigBasis_mul
     simp only [Real.norm_eq_abs, abs_mul]
     calc |θ j| * |Chapter3.trigBasis (j + 1) x|
       ≤ |θ j| * √2 :=
-        mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
+        mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded) (abs_nonneg _)
       _ = √2 * |θ j| := mul_comm _ _
 
 /--
 [tsum_sub_sum_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma tsum_sub_sum_range
+private lemma tsum_sub_sum_range
   {f : ℕ → ℝ}
   {M : ℕ}
 -- given
@@ -310,7 +316,9 @@ lemma tsum_sub_sum_range
   ∑' j, f j - ∑ j ∈ Finset.range M, f j = ∑' (j : ↑(Set.Ici M)), f ↑j := by
 -- proof
   have h_shift : HasSum (fun n => f (n + M)) (∑' j, f j - ∑ j ∈ Finset.range M, f j) := by
-    rwa [hasSum_nat_add_iff M, sub_add_cancel]
+    rw [hasSum_nat_add_iff M]
+    convert hf.hasSum using 1
+    abel
   have h1 : ∑' n, f (n + M) = ∑' j, f j - ∑ j ∈ Finset.range M, f j := h_shift.tsum_eq
   let equiv : ℕ ≃ ↑(Set.Ici M) :=
     { toFun := fun k => ⟨k + M, by simp [Set.mem_Ici]⟩
@@ -325,7 +333,7 @@ lemma tsum_sub_sum_range
 [integrand_tsum_sub_finsum_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma integrand_tsum_sub_finsum_sq
+private lemma integrand_tsum_sub_finsum_sq
   {θ : ℕ → ℝ}
   {M : ℕ}
 -- given
@@ -336,13 +344,14 @@ lemma integrand_tsum_sub_finsum_sq
   congr 1
   ext x
   congr 1
-  exact tsum_sub_sum_range (summable_trigBasis_mul θ x h_abs_sum) M
+  exact tsum_sub_sum_range (f := fun j => θ j * Chapter3.trigBasis (j + 1) x)
+    (summable_trigBasis_mul h_abs_sum)
 
 /--
 [integral_sq_tsum_eq_double_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma integral_sq_tsum_eq_double_sum
+private lemma integral_sq_tsum_eq_double_sum
   {θ : ℕ → ℝ}
   {M : ℕ}
 -- given
@@ -388,7 +397,7 @@ lemma integral_sq_tsum_eq_double_sum
       · intro k; simp only [Real.norm_eq_abs, abs_mul]
         calc |a k| * |Chapter3.trigBasis (k + M + 1) x|
           ≤ |a k| * √2 :=
-            mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
+            mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded) (abs_nonneg _)
           _ = √2 * |a k| := mul_comm _ _
     set C := √2 * ∑' k, |a k| with hC_def
     have hC_nn : 0 ≤ C := mul_nonneg (Real.sqrt_nonneg _) (tsum_nonneg (fun k => abs_nonneg _))
@@ -405,7 +414,7 @@ lemma integral_sq_tsum_eq_double_sum
           congr 1; ext k; exact abs_mul _ _
         _ ≤ ∑ k ∈ Finset.range N, (|a k| * √2) := by
           apply Finset.sum_le_sum; intro k _
-          exact mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded _ _) (abs_nonneg _)
+          exact mul_le_mul_of_nonneg_left (Chapter3.trigBasis_bounded) (abs_nonneg _)
         _ = √2 * ∑ k ∈ Finset.range N, |a k| := by
           rw [Finset.sum_congr rfl (fun i _ => show |a i| * √2 = √2 * |a i| from mul_comm _ _)]
           rw [← Finset.mul_sum]
@@ -427,7 +436,7 @@ lemma integral_sq_tsum_eq_double_sum
     have h_DCT := tendsto_integral_of_dominated_convergence
       (fun _ : ℝ => C ^ 2)
       (fun N => ((continuous_finset_sum _ (fun k _ =>
-        (Chapter3.trigBasis_continuous (k + M + 1)).const_mul _)).pow _).aestronglyMeasurable)
+        (trigBasis_continuous (j := k + M + 1)).const_mul _)).pow _).aestronglyMeasurable)
       hC2_integrable
       (fun N => by
         apply Filter.Eventually.of_forall; intro x
@@ -449,22 +458,26 @@ lemma integral_sq_tsum_eq_double_sum
         (Icc (0:ℝ) 1) := by
         intro k l
         exact ContinuousOn.integrableOn_compact isCompact_Icc
-          ((continuous_const.mul ((Chapter3.trigBasis_continuous _).mul
-            (Chapter3.trigBasis_continuous _))).continuousOn)
+          ((continuous_const.mul ((trigBasis_continuous (j := k + M + 1)).mul
+            (trigBasis_continuous (j := l + M + 1)))).continuousOn)
       rw [integral_finset_sum _ (fun k _ => integrable_finset_sum _ (fun l _ => hint k l))]
       simp_rw [integral_finset_sum _ (fun l _ => hint _ l)]
       simp_rw [MeasureTheory.integral_const_mul,
-        trigBasis_L2_orthonormal _ _ (Nat.succ_pos _) (Nat.succ_pos _)]
+        trigBasis_L2_orthonormal (Nat.succ_pos _) (Nat.succ_pos _)]
       simp_rw [show ∀ k l, k + M + 1 = l + M + 1 ↔ k = l from fun k l => by omega]
       apply Finset.sum_congr rfl; intro k hk
       simp only [mul_ite, mul_one, mul_zero]
-      rw [Finset.sum_ite_eq, if_pos hk]; ring
+      rw [Finset.sum_ite_eq, if_pos hk]
+      ring
     have h_lim_lhs := h_DCT
-    simp_rw [h_fin_parseval] at h_lim_lhs
+    have h_lim_lhs' : Filter.Tendsto (fun N => ∑ k ∈ Finset.range N, a k ^ 2)
+      Filter.atTop (nhds (∫ x in Icc (0 : ℝ) 1,
+        (∑' k, a k * Chapter3.trigBasis (k + M + 1) x) ^ 2)) :=
+      h_lim_lhs.congr (fun N => h_fin_parseval N)
     have h_lim_rhs : Filter.Tendsto (fun N => ∑ k ∈ Finset.range N, a k ^ 2)
       Filter.atTop (nhds (∑' k, a k ^ 2)) :=
       (h_sq_sum.comp_injective (fun x y h => by omega)).hasSum.tendsto_sum_nat
-    exact tendsto_nhds_unique h_lim_lhs h_lim_rhs
+    exact tendsto_nhds_unique h_lim_lhs' h_lim_rhs
   congr 1
   ext ⟨j, hj⟩
   conv_lhs =>
@@ -473,7 +486,7 @@ lemma integral_sq_tsum_eq_double_sum
       Chapter3.trigBasis ((⟨j, hj⟩ : ↑(Ici M)).val + 1) x *
       Chapter3.trigBasis (k.val + 1) x =
       if j = k.val then 1 else 0 from by
-        rw [trigBasis_L2_orthonormal (j + 1) (k.val + 1) (Nat.succ_pos j) (Nat.succ_pos k.val)]
+        rw [trigBasis_L2_orthonormal (Nat.succ_pos j) (Nat.succ_pos k.val)]
         simp only [Nat.succ_inj]]
   rw [tsum_eq_single ⟨j, hj⟩]
   · simp [sq]
@@ -485,7 +498,7 @@ lemma integral_sq_tsum_eq_double_sum
 [parseval_truncation_L2_error](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma parseval_truncation_L2_error
+private lemma parseval_truncation_L2_error
   {θ : ℕ → ℝ}
   {M : ℕ}
 -- given
@@ -494,8 +507,8 @@ lemma parseval_truncation_L2_error
 -- imply
   ∫ x in Icc (0 : ℝ) 1, (∑' j, θ j * Chapter3.trigBasis (j + 1) x - ∑ j ∈ Finset.range M, θ j * Chapter3.trigBasis (j + 1) x) ^ 2 = ∑' (j : ↑(Set.Ici M)), (θ ↑j) ^ 2 := by
 -- proof
-  rw [integrand_tsum_sub_finsum_sq θ M h_abs_sum]
-  rw [integral_sq_tsum_eq_double_sum θ M h_sq_sum h_abs_sum]
+  rw [integrand_tsum_sub_finsum_sq h_abs_sum]
+  rw [integral_sq_tsum_eq_double_sum h_sq_sum h_abs_sum]
   congr 1
   ext ⟨j, hj⟩
   conv_lhs =>
@@ -504,7 +517,7 @@ lemma parseval_truncation_L2_error
       Chapter3.trigBasis ((⟨j, hj⟩ : ↑(Set.Ici M)).val + 1) x *
       Chapter3.trigBasis (k.val + 1) x =
       if j = k.val then 1 else 0 from by
-        rw [trigBasis_L2_orthonormal (j + 1) (k.val + 1) (Nat.succ_pos j) (Nat.succ_pos k.val)]
+        rw [trigBasis_L2_orthonormal (Nat.succ_pos j) (Nat.succ_pos k.val)]
         simp only [Nat.succ_inj]]
   rw [tsum_eq_single ⟨j, hj⟩]
   · simp [sq]
@@ -516,7 +529,7 @@ lemma parseval_truncation_L2_error
 [approx_error_sobolev](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma approx_error_sobolev
+private lemma approx_error_sobolev
   {M : ℕ}
   {β Q : ℝ}
   {θ : ℕ → ℝ}
@@ -531,7 +544,7 @@ lemma approx_error_sobolev
   have hβ_pos : (0 : ℝ) < β := by linarith
   have hM_pos : (0 : ℝ) < (M : ℝ) := Nat.cast_pos.mpr hM
   have hMinv_pos : (0 : ℝ) < (M : ℝ) ^ (-(2 * β)) := rpow_pos_of_pos hM_pos _
-  have hsq_sum := summable_sq_of_sobolev hβ θ ⟨hsum, hle⟩
+  have hsq_sum := summable_sq_of_sobolev hβ ⟨hsum, hle⟩
   have h_term : ∀ (j : ↑(Set.Ici M)),
     (θ ↑j) ^ 2 ≤ (M : ℝ) ^ (-(2 * β)) *
       ((Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1)) ^ 2 * (θ ↑j) ^ 2) := by
@@ -543,7 +556,7 @@ lemma approx_error_sobolev
     rw [rpow_neg hM_pos.le, inv_mul_eq_div,
       le_div_iff₀ (rpow_pos_of_pos hM_pos _)]
     simp only [one_mul]
-    exact sobolev_weight_ge_rpow β hβ_pos M j hj
+    exact sobolev_weight_ge_rpow (M := M) (j := j) hβ_pos hj
   calc ∑' (j : ↑(Set.Ici M)), (θ ↑j) ^ 2
     _ ≤ ∑' (j : ↑(Set.Ici M)), (M : ℝ) ^ (-(2 * β)) *
       ((Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1)) ^ 2 * (θ ↑j) ^ 2) :=
@@ -566,7 +579,7 @@ lemma approx_error_sobolev
 [Q_nonneg_of_sobolev](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma Q_nonneg_of_sobolev
+private lemma Q_nonneg_of_sobolev
   {β Q : ℝ}
   {θ : ℕ → ℝ}
 -- given
@@ -583,7 +596,7 @@ lemma Q_nonneg_of_sobolev
 [tail_abs_sum_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma tail_abs_sum_sq_le
+private lemma tail_abs_sum_sq_le
   {M : ℕ}
   {β Q : ℝ}
   {θ : ℕ → ℝ}
@@ -600,7 +613,7 @@ lemma tail_abs_sum_sq_le
   have ha_pos : ∀ (j : ↑(Set.Ici M)), 0 < Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) := by
     intro ⟨j, hj⟩
     simp only [Set.mem_Ici] at hj
-    exact sobolevCoeff_succ_pos β hβ_pos j (by omega)
+    exact sobolevCoeff_succ_pos (j := j) hβ_pos (by omega)
   have ha_ne : ∀ (j : ↑(Set.Ici M)), Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) ≠ 0 :=
     fun j => ne_of_gt (ha_pos j)
   set f' : ↑(Set.Ici M) → ℝ := fun j => Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) * |θ ↑j|
@@ -653,7 +666,7 @@ lemma tail_abs_sum_sq_le
 [tsum_Ici_eq_tsum_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma tsum_Ici_eq_tsum_add
+private lemma tsum_Ici_eq_tsum_add
   {f : ℕ → ℝ}
   {n : ℕ} :
 -- imply
@@ -665,7 +678,7 @@ lemma tsum_Ici_eq_tsum_add
 [finite_sum_le_integral_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma finite_sum_le_integral_bound
+private lemma finite_sum_le_integral_bound
   {n N : ℕ}
   {p : ℝ}
 -- given
@@ -702,7 +715,7 @@ lemma finite_sum_le_integral_bound
 [summable_shifted_rpow_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma summable_shifted_rpow_neg
+private lemma summable_shifted_rpow_neg
   {n : ℕ}
   {p : ℝ}
 -- given
@@ -717,7 +730,7 @@ lemma summable_shifted_rpow_neg
 [sobolev_inv_weight_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma sobolev_inv_weight_tail_bound
+private lemma sobolev_inv_weight_tail_bound
   {n : ℕ}
   {β : ℝ}
 -- given
@@ -736,12 +749,12 @@ lemma sobolev_inv_weight_tail_bound
     simp only [Set.mem_Ici] at hj
     have hj1 : 1 ≤ j := by omega
     have h_ne : Chapter3.sobolevCoeff β (j + 1) ≠ 0 :=
-      sobolevCoeff_succ_ne_zero β hβ_pos j hj1
+      sobolevCoeff_succ_ne_zero (j := j) hβ_pos hj1
     simp only [h_ne, ite_false]
-    have h_ge := sobolevCoeff_succ_ge β hβ_pos j
+    have h_ge := sobolevCoeff_succ_ge (j := j) hβ_pos
     have hj_pos : (0 : ℝ) < (j : ℝ) := by exact_mod_cast show 0 < j by omega
     have hj_rpow_pos : (0 : ℝ) < (j : ℝ) ^ β := rpow_pos_of_pos hj_pos _
-    have h_coeff_pos := sobolevCoeff_succ_pos β hβ_pos j hj1
+    have h_coeff_pos := sobolevCoeff_succ_pos (j := j) hβ_pos hj1
     have : (Chapter3.sobolevCoeff β (j + 1)) ^ (-(2 : ℝ)) ≤ ((j : ℝ) ^ β) ^ (-(2 : ℝ)) := by
       apply Real.rpow_le_rpow_of_nonpos hj_rpow_pos h_ge (by norm_num)
     calc (Chapter3.sobolevCoeff β (j + 1)) ^ (-(2 : ℝ))
@@ -751,9 +764,20 @@ lemma sobolev_inv_weight_tail_bound
         congr 1; ring
   have h_rpow_bound : ∑' (j : ↑(Set.Ici n)), ((↑j : ℕ) : ℝ) ^ (-(2 * β)) ≤
     2 * β / (2 * β - 1) * (n : ℝ) ^ (1 - 2 * β) := by
-    rw [tsum_Ici_eq_tsum_add (fun j => ((j : ℝ)) ^ (-(2 * β))) n]
+    have h_tsum_eq : ∑' (j : ↑(Set.Ici n)), ((↑j : ℕ) : ℝ) ^ (-(2 * β)) =
+        ∑' (k : ℕ), ((k + n : ℕ) : ℝ) ^ (-(2 * β)) := by
+      let e : ℕ ≃ ↑(Set.Ici n) :=
+        { toFun := fun k => ⟨k + n, by simp [Set.mem_Ici]⟩
+          invFun := fun j => (↑j : ℕ) - n
+          left_inv := fun k => by simp [Nat.add_sub_cancel_left]
+          right_inv := fun j => by
+            have hj : (n : ℕ) ≤ ↑j := j.prop
+            apply Subtype.ext
+            simp only [Nat.sub_add_cancel hj] }
+      exact (e.tsum_eq (fun j : ↑(Set.Ici n) => ((↑j : ℕ) : ℝ) ^ (-(2 * β)))).symm
+    rw [h_tsum_eq]
     have hsum_shift : Summable (fun k : ℕ => ((k + n : ℕ) : ℝ) ^ (-(2 * β))) :=
-      summable_shifted_rpow_neg n (2 * β) h2β
+      summable_shifted_rpow_neg (n := n) h2β
     rw [hsum_shift.tsum_eq_zero_add]
     simp only [Nat.zero_add]
     have h_eq : (fun k : ℕ => ((k + 1 + n : ℕ) : ℝ) ^ (-(2 * β))) =
@@ -770,11 +794,11 @@ lemma sobolev_inv_weight_tail_bound
             simp only [Finset.mem_range]
             exact Nat.lt_succ_of_le (Finset.le_sup (f := id) hx)⟩
         calc ∑ k ∈ u, ((k + n + 1 : ℕ) : ℝ) ^ (-(2 * β))
-          ≤ ∑ k ∈ Finset.range M, ((k + n + 1 : ℕ) : ℝ) ^ (-(2 * β)) := by
-            apply Finset.sum_le_sum_of_subset_of_nonneg hM
-            intro k _ _; exact Real.rpow_nonneg (by positivity) _
+            ≤ ∑ k ∈ Finset.range M, ((k + n + 1 : ℕ) : ℝ) ^ (-(2 * β)) := by
+              apply Finset.sum_le_sum_of_subset_of_nonneg hM
+              intro k _ _; exact Real.rpow_nonneg (by positivity) _
           _ ≤ (n : ℝ) ^ (1 - 2 * β) / (2 * β - 1) :=
-            finite_sum_le_integral_bound n M (2 * β) h2β (by omega)
+            finite_sum_le_integral_bound (n := n) (N := M) (p := 2 * β) h2β (by omega)
     have h_npow : (n : ℝ) ^ (-(2 * β)) ≤ (n : ℝ) ^ (1 - 2 * β) :=
       Real.rpow_le_rpow_of_exponent_le (by exact_mod_cast hn) (by linarith)
     have h_split : 2 * β / (2 * β - 1) * (n : ℝ) ^ (1 - 2 * β) =
@@ -785,26 +809,30 @@ lemma sobolev_inv_weight_tail_bound
   calc ∑' (j : ↑(Set.Ici n)),
     (if Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) = 0 then 0
       else (Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1)) ^ (-(2 : ℝ)))
-    ≤ ∑' (j : ↑(Set.Ici n)), ((↑j : ℕ) : ℝ) ^ (-(2 * β)) := by
-      have h_rpow_sum : Summable (fun (i : ↑(Set.Ici n)) => ((↑i : ℕ) : ℝ) ^ (-(2 * β))) :=
-        (Real.summable_nat_rpow.mpr (show -(2 * β) < -1 by linarith)).subtype _
-      apply Summable.tsum_le_tsum h_term_bound
-      · apply Summable.of_nonneg_of_le
-        · intro j
-          split_ifs with h
-          · exact le_refl 0
-          · have hj_ge : 1 ≤ (↑j : ℕ) := le_trans hn j.2
-            exact Real.rpow_nonneg (le_of_lt (sobolevCoeff_succ_pos β (by linarith) (↑j : ℕ) hj_ge)) _
-        · exact h_term_bound
-        · exact h_rpow_sum
-      · exact h_rpow_sum
+      ≤ ∑' (j : ↑(Set.Ici n)), ((↑j : ℕ) : ℝ) ^ (-(2 * β)) := by
+        have h_rpow_sum : Summable (fun (i : ↑(Set.Ici n)) => ((↑i : ℕ) : ℝ) ^ (-(2 * β))) :=
+          (Real.summable_nat_rpow.mpr (show -(2 * β) < -1 by linarith)).subtype _
+        have h_ite_nonneg : ∀ (j : ↑(Set.Ici n)),
+            0 ≤ (if Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) = 0 then 0
+              else (Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1)) ^ (-(2 : ℝ))) := by
+          intro j
+          by_cases h : Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) = 0
+          · simp only [h, if_pos, le_refl]
+          · simp only [h, if_false]
+            exact Real.rpow_nonneg
+              (le_of_lt (sobolevCoeff_succ_pos (j := ↑j) (by linarith) (le_trans hn j.2))) _
+        have h_ite_sum : Summable (fun (j : ↑(Set.Ici n)) =>
+            (if Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1) = 0 then 0
+              else (Chapter3.sobolevCoeff β (↑(↑j : ℕ) + 1)) ^ (-(2 : ℝ)))) :=
+          Summable.of_nonneg_of_le h_ite_nonneg h_term_bound h_rpow_sum
+        exact Summable.tsum_le_tsum h_term_bound h_ite_sum h_rpow_sum
     _ ≤ 2 * β / (2 * β - 1) * (n : ℝ) ^ (1 - 2 * β) := h_rpow_bound
 
 /--
 [approx_error_sobolev_empirical_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma approx_error_sobolev_empirical_bound
+private lemma approx_error_sobolev_empirical_bound
   {n : ℕ}
   {β Q : ℝ}
   {θ : ℕ → ℝ}
@@ -816,8 +844,8 @@ lemma approx_error_sobolev_empirical_bound
 -- imply
   2 * (n : ℝ) * (∑' (j : ↑(Set.Ici n)), |θ ↑j|) ^ 2 ≤ 4 * β / (2 * β - 1) * Q * (n : ℝ) ^ (2 - 2 * β) := by
 -- proof
-  have hCS := tail_abs_sum_sq_le n β Q hβ hn θ hθ h_inv_sum
-  have hTail := sobolev_inv_weight_tail_bound n β hβ hn
+  have hCS := tail_abs_sum_sq_le hβ hn hθ h_inv_sum
+  have hTail := sobolev_inv_weight_tail_bound hβ hn
   have hQ := Q_nonneg_of_sobolev hθ
   have hn_pos : (0 : ℝ) < (n : ℝ) := Nat.cast_pos.mpr hn
   calc 2 * (n : ℝ) * (∑' (j : ↑(Set.Ici n)), |θ ↑j|) ^ 2
@@ -837,7 +865,7 @@ lemma approx_error_sobolev_empirical_bound
 [lemma_3_14](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_14.lean)
 -/
 @[path]
-lemma lemma_3_14
+private lemma lemma_3_14
   {n : ℕ}
   {β Q : ℝ}
   {θ : ℕ → ℝ}
@@ -849,8 +877,8 @@ lemma lemma_3_14
 -- imply
   (∑' (j : ↑(Set.Ici n)), (θ ↑j) ^ 2 ≤ Q * (n : ℝ) ^ (-(2 * β))) ∧ (2 * (n : ℝ) * (∑' (j : ↑(Set.Ici n)), |θ ↑j|) ^ 2 ≤ 4 * β / (2 * β - 1) * Q * (n : ℝ) ^ (2 - 2 * β)) :=
 -- proof
-  ⟨approx_error_sobolev n β Q hβ hn θ hθ,
-    approx_error_sobolev_empirical_bound n β Q hβ hn θ hθ h_inv_sum⟩
+  ⟨approx_error_sobolev hβ hn hθ,
+    approx_error_sobolev_empirical_bound hβ hn hθ h_inv_sum⟩
 
 
 -- created on 2026-10-23

@@ -2,7 +2,7 @@
 
 module
 
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.Valuation.Integral

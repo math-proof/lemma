@@ -13,7 +13,7 @@ public import Lemma.Int.Sub_Add.eq.SubSub
 public import Lemma.Nat.Sub_Add.eq.SubSub
 public import Lemma.Nat.Le.of.Sub.eq.Zero
 public import Lemma.Nat.AddMul.eq.MulAdd_1
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
 open Nat Int Rat
 public section
 

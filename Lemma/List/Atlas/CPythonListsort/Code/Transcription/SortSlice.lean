@@ -324,3 +324,8 @@ private lemma memmoveFrom_entries_size_of_eq_some
 
 
 -- created on 2026-10-23
+
+public alias CPythonListsort.SortSlice.write_entries_size_of_eq_some :=
+  List.Atlas.CPythonListsort.Code.Transcription.SortSlice.write_entries_size_of_eq_some
+public alias CPythonListsort.SortSlice.copyDecr_entries_size_of_eq_some :=
+  List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyDecr_entries_size_of_eq_some

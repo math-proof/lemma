@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.RingTheory.PowerSeries.FPSDefinition.Part3
-public import Theorem.PowerSeries.FPSDefinition
+public import Lemma.PowerSeries.FPSDefinition
 open PowerSeries Polynomial
 open scoped PowerSeries
 open AlgebraicCombinatorics.FPS (SummableFPS summableFPSSum coeff_summableFPSSum)

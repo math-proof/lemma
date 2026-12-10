@@ -8,7 +8,6 @@ namespace Rigollet.Chapter1
 /--
 [hasDerivAt_neg_exp_neg_sq_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma hasDerivAt_neg_exp_neg_sq_div_two
   {x : ℝ} :
 -- imply
@@ -29,7 +28,6 @@ namespace Rigollet.Chapter1
 /--
 [tendsto_neg_exp_neg_sq_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma tendsto_neg_exp_neg_sq_div_two :
 -- imply
   Tendsto (fun x : ℝ => -exp (-(x ^ 2 / 2))) atTop (nhds 0) := by
@@ -50,7 +48,6 @@ namespace Rigollet.Chapter1
 /--
 [integral_Ioi_x_mul_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma integral_Ioi_x_mul_exp
   {t : ℝ}
 -- given
@@ -60,7 +57,7 @@ lemma integral_Ioi_x_mul_exp
 -- proof
   have hderiv : ∀ x ∈ Ici t,
     HasDerivAt (fun x => -exp (-(x ^ 2 / 2))) (x * exp (-(x ^ 2 / 2))) x :=
-    fun x _ => hasDerivAt_neg_exp_neg_sq_div_two x
+    fun x _ => hasDerivAt_neg_exp_neg_sq_div_two
   have hpos : ∀ x ∈ Ioi t, 0 ≤ x * exp (-(x ^ 2 / 2)) := by
     intro x hx
     exact mul_nonneg (le_of_lt (lt_trans ht hx)) (le_of_lt (exp_pos _))
@@ -74,7 +71,6 @@ namespace Rigollet.Chapter1
 /--
 [integrableOn_exp_neg_sq_div_two](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma integrableOn_exp_neg_sq_div_two
   {t : ℝ}
 -- given
@@ -97,7 +93,6 @@ namespace Rigollet.Chapter1
 /--
 [integrableOn_inv_t_x_mul_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma integrableOn_inv_t_x_mul_exp
   {t : ℝ}
 -- given
@@ -107,7 +102,7 @@ lemma integrableOn_inv_t_x_mul_exp
 -- proof
   have hderiv : ∀ x ∈ Ici t,
     HasDerivAt (fun x => -exp (-(x ^ 2 / 2))) (x * exp (-(x ^ 2 / 2))) x :=
-    fun x _ => hasDerivAt_neg_exp_neg_sq_div_two x
+    fun x _ => hasDerivAt_neg_exp_neg_sq_div_two
   have hpos : ∀ x ∈ Ioi t, 0 ≤ x * exp (-(x ^ 2 / 2)) := by
     intro x hx
     exact mul_nonneg (le_of_lt (lt_trans ht hx)) (le_of_lt (exp_pos _))
@@ -121,7 +116,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_inequality
   {t : ℝ}
 -- given
@@ -140,15 +134,16 @@ lemma proposition_1_1_mills_inequality
       = 1 * exp (-(x ^ 2 / 2)) := by ring
       _ ≤ (x / t) * exp (-(x ^ 2 / 2)) :=
         mul_le_mul_of_nonneg_right hxt (le_of_lt (exp_pos _))
-  have hint_lhs := integrableOn_exp_neg_sq_div_two t ht
-  have hint_rhs := integrableOn_inv_t_x_mul_exp t ht
+  have hint_lhs := integrableOn_exp_neg_sq_div_two ht
+  have hint_rhs := integrableOn_inv_t_x_mul_exp ht
   have h_le := setIntegral_mono_on hint_lhs hint_rhs measurableSet_Ioi hpointwise
   calc ∫ x in Ioi t, exp (-(x ^ 2 / 2))
     ≤ ∫ x in Ioi t, t⁻¹ * (x * exp (-(x ^ 2 / 2))) := h_le
     _ = t⁻¹ * ∫ x in Ioi t, x * exp (-(x ^ 2 / 2)) := integral_const_mul _ _
-    _ = t⁻¹ * exp (-(t ^ 2 / 2)) := by rw [integral_Ioi_x_mul_exp t ht]
+    _ = t⁻¹ * exp (-(t ^ 2 / 2)) := by rw [integral_Ioi_x_mul_exp ht]
 
 end Rigollet.Chapter1
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

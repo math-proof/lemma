@@ -2,7 +2,7 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Limits
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.Localization.Integral
 public import Mathlib.RingTheory.Polynomial.ScaleRoots
 public import Mathlib.Algebra.Polynomial.Lifts

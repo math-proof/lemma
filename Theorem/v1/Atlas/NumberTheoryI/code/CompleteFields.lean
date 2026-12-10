@@ -21,7 +21,7 @@ public import Mathlib.Analysis.Normed.Ring.WithAbs
 public import Mathlib.Analysis.AbsoluteValue.Equivalence
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.DedekindDomain.AdicValuation
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.Ideal.Over
 public import Def.v1.Atlas.NumberTheoryI.code.Chapter1.AbsoluteValues.Part2
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues

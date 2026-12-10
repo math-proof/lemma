@@ -87,7 +87,7 @@ The extractor `PowerSeries.coeff n : R⟦X⟧ → R` retrieves the n-th coeffici
     is a sequence (a₀, a₁, a₂, ...) of elements of R.
 
     The forward direction extracts coefficients, the inverse constructs the FPS. -/
-noncomputable def fpsEquivSeq : R⟦X⟧ ≃ (ℕ → R) where
+@[expose] noncomputable def fpsEquivSeq : R⟦X⟧ ≃ (ℕ → R) where
   toFun f := fun n => coeff n f
   invFun a := PowerSeries.mk a
   left_inv f := by ext n; simp [coeff_mk]

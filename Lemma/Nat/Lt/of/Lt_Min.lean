@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Theorem.Nat.LeMin
+public import Lemma.Nat.LeMin
 public import Lemma.Nat.Lt.of.Lt.Le
 open Nat
 public section

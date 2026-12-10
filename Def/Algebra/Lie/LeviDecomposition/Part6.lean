@@ -25,7 +25,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-noncomputable def leviFactorAction
+@[expose] noncomputable def leviFactorAction
     {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (I : LieIdeal K L) (hI : ∀ x ∈ I, ∀ m : M, ⁅x, m⁆ = 0) :
@@ -48,7 +48,7 @@ noncomputable def leviFactorAction
             change f ⁅x, y⁆ = ⁅f x, f y⁆
             exact f.map_lie x y }
 
-@[instance_reducible] noncomputable def leviFactorLieRingModule
+@[expose, instance_reducible] noncomputable def leviFactorLieRingModule
     {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (I : LieIdeal K L) (hI : ∀ x ∈ I, ∀ m : M, ⁅x, m⁆ = 0) :

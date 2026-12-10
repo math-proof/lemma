@@ -7,7 +7,6 @@ namespace MetaMathlibExt
 /--
 [tsum_int_eq_sum_range_tsum_mul_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma tsum_int_eq_sum_range_tsum_mul_add (f : ℤ → ℂ) (hf : Summable f) (P : ℕ)
   (hP : 0 < P) :
   ∑' (n : ℤ), f n = ∑ r ∈ Finset.range P, ∑' (m : ℤ), f (m * (P : ℤ) + (r : ℤ)) := by
@@ -36,7 +35,6 @@ namespace MetaMathlibExt
 /--
 [summable_mul_cexp_neg_pi_mul_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma summable_mul_cexp_neg_pi_mul_sq (c : ℤ → ℂ) (hc : ∀ n, ‖c n‖ ≤ 1)
   (t : ℂ) (ht : 0 < t.re) :
   Summable (fun n : ℤ => c n * Complex.exp (-(Real.pi : ℂ) * t * (n : ℂ) ^ 2)) := by
@@ -68,7 +66,6 @@ namespace MetaMathlibExt
 /--
 [ls_c1_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_c1_periodic (p q : ℕ) (hp : 1 ≤ p) (n : ℤ) :
   Complex.exp (2 * (Real.pi : ℂ) * Complex.I *
     ((((n + (p : ℤ)) : ℤ) : ℂ) ^ 2 * (q : ℂ) / (p : ℂ)))
@@ -88,7 +85,6 @@ namespace MetaMathlibExt
 /--
 [ls_c1_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_c1_norm (p q : ℕ) (n : ℤ) :
   ‖Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (((n : ℂ)) ^ 2 * (q : ℂ) / (p : ℂ)))‖ ≤ 1 := by
   have hre : (2 * (Real.pi : ℂ) * Complex.I * (((n : ℂ)) ^ 2 * (q : ℂ) / (p : ℂ))).re = 0 := by
@@ -105,7 +101,6 @@ namespace MetaMathlibExt
 /--
 [ls_c2_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_c2_periodic (p q : ℕ) (hq : 1 ≤ q) (n : ℤ) :
   Complex.exp (-(Real.pi : ℂ) * Complex.I *
     (((((n + ((2 * q : ℕ) : ℤ))) : ℤ) : ℂ) ^ 2 * (p : ℂ) / (2 * (q : ℂ))))
@@ -125,7 +120,6 @@ namespace MetaMathlibExt
 /--
 [ls_c2_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_c2_norm (p q : ℕ) (n : ℤ) :
   ‖Complex.exp (-(Real.pi : ℂ) * Complex.I * (((n : ℂ)) ^ 2 * (p : ℂ) / (2 * (q : ℂ))))‖ ≤ 1 := by
   have hre : (-(Real.pi : ℂ) * Complex.I * (((n : ℂ)) ^ 2 * (p : ℂ) / (2 * (q : ℂ)))).re = 0 := by
@@ -142,7 +136,6 @@ namespace MetaMathlibExt
 /--
 [ls_a_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_a_re (p q : ℕ) (s : ℝ) :
   (((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)).re = s⁻¹ := by
   simp [Complex.mul_re, Complex.mul_im, Complex.div_re,
@@ -156,7 +149,6 @@ namespace MetaMathlibExt
 /--
 [ls_w_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_w_re (p q : ℕ) (hp : 1 ≤ p) (s : ℝ) :
   ((4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ))).re
     = 4 * (q : ℝ) ^ 2 * s / (p : ℝ) ^ 2 := by
@@ -173,7 +165,6 @@ namespace MetaMathlibExt
 /--
 [ls_key_inv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_key_inv (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   (1 : ℂ) / (((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ))
   = Complex.I * (p : ℂ) / (2 * (q : ℂ))
@@ -217,7 +208,6 @@ namespace MetaMathlibExt
 /--
 [ls_inv_re1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_inv_re1 (p : ℕ) (hp : 1 ≤ p) (s : ℝ) (hs : 0 < s) :
   (1 / ((p : ℂ) ^ 2 * ((s : ℂ))⁻¹)).re = s / (p : ℝ) ^ 2 := by
   have hp0 : (p : ℂ) ≠ 0 := by exact_mod_cast (by omega : p ≠ 0)
@@ -234,7 +224,6 @@ namespace MetaMathlibExt
 /--
 [ls_residue_poisson](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_residue_poisson (P : ℕ) (hP : 0 < P) (r : ℤ) (t : ℂ) (ht : 0 < t.re) :
   ((P : ℂ)^2 * t) ^ ((1/2 : ℂ)) * ∑' (m : ℤ), Complex.exp
     (-(Real.pi : ℂ) * t * (((m : ℂ) * (P : ℂ) + (r : ℂ))^2))
@@ -307,7 +296,6 @@ namespace MetaMathlibExt
 /--
 [ls_cusp_limit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_cusp_limit {α : Type*} {l : Filter α} (W : α → ℂ)
   (hW : Filter.Tendsto (fun x => (W x).re) l Filter.atTop)
   (g : ℤ → ℂ) (hg1 : ∀ k, ‖g k‖ ≤ 1) (hg0 : g 0 = 1) :
@@ -385,7 +373,6 @@ namespace MetaMathlibExt
 /--
 [ls_normalized_residue](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_normalized_residue {α : Type*} {l : Filter α} (P : ℕ) (hP : 0 < P) (r : ℤ)
   (t : α → ℂ)
   (ht : Filter.Tendsto (fun x => (1 / (((P : ℂ) ^ 2 * t x))).re) l Filter.atTop) :
@@ -439,7 +426,6 @@ namespace MetaMathlibExt
 /--
 [ls_normalized_periodic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_normalized_periodic {α : Type*} {l : Filter α} (P : ℕ) (hP : 0 < P) (c : ℤ → ℂ)
   (hper : Function.Periodic c ((P : ℤ))) (hbd : ∀ n, ‖c n‖ ≤ 1) (t : α → ℂ)
   (ht : Filter.Tendsto (fun x => (1 / (((P : ℂ) ^ 2 * t x))).re) l Filter.atTop) :
@@ -528,7 +514,6 @@ namespace MetaMathlibExt
 /--
 [ls_a_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_a_ne (p q : ℕ) (s : ℝ) (hs : 0 < s) :
   ((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) : ℂ) ≠ 0 := by
   have hre : ((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ)) : ℂ).re = s⁻¹ := by
@@ -548,7 +533,6 @@ namespace MetaMathlibExt
 /--
 [ls_w_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_w_ne (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   ((4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ)) : ℂ) ≠ 0 := by
   have hre : ((4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ)) : ℂ).re
@@ -576,7 +560,6 @@ namespace MetaMathlibExt
 /--
 [ls_inv_w_re](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_inv_w_re (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   (0:ℝ) < (1 / (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) /
     (p : ℂ))).re := by
@@ -602,7 +585,6 @@ namespace MetaMathlibExt
 /--
 [ls_exp_id](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_exp_id (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) (n : ℤ) :
   -(Real.pi : ℂ) / ((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ))) * (n : ℂ)^2
   = -(Real.pi : ℂ) * Complex.I * ((n : ℂ)^2 * (p:ℂ) / (2 * (q:ℂ)))
@@ -633,7 +615,6 @@ namespace MetaMathlibExt
 /--
 [ls_inv_re5](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_inv_re5 (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   (1 / ((((2 * q : ℕ)) : ℂ)^2 * (1 /
     (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I * (q : ℂ) / (p : ℂ))))).re = s /
@@ -666,7 +647,6 @@ namespace MetaMathlibExt
 /--
 [ls_aY](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_aY (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   ((((s : ℂ))⁻¹ - 2 * Complex.I * (q : ℂ) / (p : ℂ))) *
     ((((2 * q : ℕ)) : ℂ)^2 * (1 / (4 * (q : ℂ) ^ 2 * (s : ℂ) / (p : ℂ) ^ 2 + 2 * Complex.I *
@@ -700,7 +680,6 @@ namespace MetaMathlibExt
 /--
 [ls_twisted](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_twisted (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   ∑' (n : ℤ), Complex.exp (2 * (Real.pi : ℂ) * Complex.I * ((n : ℂ) ^ 2 * (q : ℂ) / (p : ℂ))) *
     Complex.exp (-(Real.pi : ℂ) * ((s : ℂ))⁻¹ * (n : ℂ)^2)
@@ -741,7 +720,6 @@ namespace MetaMathlibExt
 /--
 [cpow_mul_of_arg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma cpow_mul_of_arg {x y z : ℂ} (hx : x ≠ 0) (hy : y ≠ 0)
   (harg : x.arg + y.arg ∈ Set.Ioc (-Real.pi) Real.pi) :
   (x * y) ^ z = x ^ z * y ^ z := by
@@ -758,7 +736,6 @@ namespace MetaMathlibExt
 /--
 [ls_sqrt_const](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 private lemma ls_sqrt_const (p q : ℕ) (hp : 1 ≤ p) (hq : 1 ≤ q) (s : ℝ) (hs : 0 < s) :
   ((((p : ℂ)^2 * ((s : ℂ))⁻¹) ^ ((1/2 : ℂ))))
   = ((((√(p : ℝ) : ℂ)) * Complex.exp ((Real.pi : ℂ) * Complex.I / 4) /
@@ -874,7 +851,6 @@ namespace MetaMathlibExt
 /--
 [landsberg_schaar](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/LandsbergSchaar.lean)
 -/
-@[path]
 lemma landsberg_schaar
   {p q : ℕ}
 -- given

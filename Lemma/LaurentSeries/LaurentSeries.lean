@@ -1,6 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.RingTheory.LaurentSeries.Part11
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.RingTheory.LaurentSeries.Part11
+public meta import Inductive.RingTheory.LaurentSeries
+
+@[expose] public section
+
 open AlgebraicCombinatorics
 open AlgebraicCombinatorics.BinaryRepresentation
 
@@ -852,7 +858,7 @@ end
 [LaurentSeries](https://github.com/facebookresearch/algebraic-combinatorics/blob/main/AlgebraicCombinatorics/LaurentSeries.lean)
 -/
 @[path]
-private lemma binary_representation_exists_is
+private lemma main
 -- given
   (n : ℕ) :
 -- imply
@@ -1687,3 +1693,4 @@ private lemma pv_sum_powers_of_three_eq_zero_aux
 
 -- created on 2026-10-11
 -- updated on 2026-10-26
+end

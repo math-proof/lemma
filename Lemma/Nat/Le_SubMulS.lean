@@ -1,4 +1,6 @@
-import Theorem.Nat.Le_SubMulS.of.Lt
+module
+public import Initialize.Tactic.Attr.Basic
+public import Theorem.Nat.Le_SubMulS.of.Lt
 open Nat
 
 
@@ -9,9 +11,7 @@ private lemma left
 -- imply
   m ≤ m * n - m * i := by
 -- proof
-  have hi := i.isLt
-  apply Le_SubMulS.of.Lt.left hi
-
+  apply Le_SubMulS.of.Lt.left i.isLt
 
 @[path]
 private lemma main
@@ -20,9 +20,8 @@ private lemma main
 -- imply
   m ≤ n * m - i * m := by
 -- proof
-  have hi := i.isLt
-  apply Le_SubMulS.of.Lt hi
+  apply Le_SubMulS.of.Lt i.isLt
 
 
 -- created on 2025-05-06
--- updated on 2025-05-31
+-- updated on 2026-12-10

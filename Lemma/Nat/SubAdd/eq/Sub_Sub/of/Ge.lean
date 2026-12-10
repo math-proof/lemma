@@ -1,6 +1,7 @@
 module
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
 public import Lemma.Nat.Sub_Add.eq.SubSub
+public import Instance.Data.Int.Integers
 open Nat
 
 
@@ -23,10 +24,10 @@ private lemma main
     simp [d, h]
   rw [h_b]
   rw [EqSubAdd]
-  rw [Add.comm (a := d)]
+  rw [_root_.add_comm d c]
   rw [Sub_Add.eq.SubSub]
   rw [EqSubAdd]
 
 
 -- created on 2025-06-20
--- updated on 2026-12-07
+-- updated on 2026-12-10

@@ -10,7 +10,6 @@ namespace Rigollet
 /--
 [theorem_2_15_lasso_slow_rate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma theorem_2_15_lasso_slow_rate
   {n d : ℕ}
   {X : Matrix (Fin n) (Fin d) ℝ}
@@ -85,7 +84,6 @@ namespace Rigollet
 /--
 [theorem_2_15_lasso_slow_rate_mse](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma theorem_2_15_lasso_slow_rate_mse
   {n d : ℕ}
   {X : Matrix (Fin n) (Fin d) ℝ}
@@ -101,7 +99,7 @@ lemma theorem_2_15_lasso_slow_rate_mse
 -- imply
   (1 / (n : ℝ)) * sqL2norm (X.mulVec (θhat - θstar)) ≤ 4 * τ * l1norm θstar := by
 -- proof
-  have hmain := theorem_2_15_lasso_slow_rate hn X θstar ε τ hτ θhat hY hXeps
+  have hmain := theorem_2_15_lasso_slow_rate hn hτ hY hXeps
   have h1 : 0 < 1 / (↑n : ℝ) := by positivity
   have h2 : 1 / (↑n : ℝ) * sqL2norm (X.mulVec (θhat - θstar)) ≤
     1 / (↑n : ℝ) * (4 * ↑n * τ * l1norm θstar) :=
@@ -117,7 +115,6 @@ namespace Rigollet
 /--
 [exp_neg_le_inv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma exp_neg_le_inv
   {a b : ℝ}
 -- given
@@ -136,7 +133,6 @@ namespace Rigollet
 /--
 [union_bound_subgaussian_cols](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma union_bound_subgaussian_cols
   {n d : ℕ}
   [MeasurableSpace Ω]
@@ -177,7 +173,6 @@ namespace Rigollet
 /--
 [tail_bound_le_delta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma tail_bound_le_delta
   {d : ℕ}
   {δ : ℝ}
@@ -205,7 +200,6 @@ namespace Rigollet
 /--
 [book_tau_satisfies_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma book_tau_satisfies_bound
   {n d : ℕ}
   {σ : ℝ}
@@ -254,7 +248,6 @@ namespace Rigollet
 /--
 [theorem_2_15_probabilistic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma theorem_2_15_probabilistic
   {n d : ℕ}
   [MeasurableSpace Ω]
@@ -279,7 +272,7 @@ lemma theorem_2_15_probabilistic
   simp only [Set.mem_setOf_eq] at hω ⊢
   by_contra h
   push Not at h
-  have hmse := theorem_2_15_lasso_slow_rate_mse hn X θstar (ε ω) τ hτ (θhat ω) (hLasso ω) h
+  have hmse := theorem_2_15_lasso_slow_rate_mse hn hτ (hLasso ω) h
   linarith
 
 end Rigollet
@@ -289,7 +282,6 @@ namespace Rigollet
 /--
 [theorem_2_15_with_union_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma theorem_2_15_with_union_bound
   {n d : ℕ}
   [MeasurableSpace Ω]
@@ -313,8 +305,8 @@ lemma theorem_2_15_with_union_bound
 -- imply
   μ {ω | (1 / (n : ℝ)) * sqL2norm (X.mulVec (θhat ω - θstar)) > 4 * τ * l1norm θstar} ≤ ENNReal.ofReal δ := by
 -- proof
-  apply theorem_2_15_probabilistic hn μ X θstar ε τ hτ θhat hLasso
-  have hunion := union_bound_subgaussian_cols μ X ε σ hSubG (↑n * τ) (by positivity)
+  apply theorem_2_15_probabilistic hn hτ hLasso
+  have hunion := union_bound_subgaussian_cols (t := ↑n * τ) hSubG (by positivity)
   have htail : 2 * ↑d * Real.exp (-((↑n * τ) ^ 2 / (2 * ↑n * σ ^ 2))) ≤ δ :=
     tail_bound_le_delta hd hδ htau_bound
   have hconv : -(↑n * τ) ^ 2 / (2 * ↑n * σ ^ 2) = -((↑n * τ) ^ 2 / (2 * ↑n * σ ^ 2)) :=
@@ -331,7 +323,6 @@ namespace Rigollet
 /--
 [layer_cake_parametric_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter2/Thm_2_15.lean)
 -/
-@[path]
 lemma layer_cake_parametric_tail_bound
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -354,16 +345,16 @@ lemma layer_cake_parametric_tail_bound
     simp only [zero_mul, mul_zero, add_zero] at htail ⊢
     refine ⟨1, one_pos, ?_⟩
     have h0 : μ {ω | Z ω > 0} = 0 := by
-      apply le_antisymm _ (zero_le _)
+      apply le_antisymm _ zero_le
       apply ENNReal.le_of_forall_pos_le_add
       intro ε hε _
       simp only [zero_add]
       have hεR : (0 : ℝ) < (ε : ℝ) := by exact_mod_cast hε
       calc μ {ω | Z ω > 0}
-        ≤ ENNReal.ofReal (min (ε : ℝ) (1/2)) := by
-          apply htail
-          · exact lt_min hεR (by norm_num)
-          · exact lt_of_le_of_lt (min_le_right _ _) (by norm_num : (1:ℝ)/2 < 1)
+          ≤ ENNReal.ofReal (min (ε : ℝ) (1/2)) := by
+            apply htail
+            · exact lt_min hεR (by norm_num)
+            · exact lt_of_le_of_lt (min_le_right _ _) (by norm_num : (1:ℝ)/2 < 1)
         _ ≤ ENNReal.ofReal (ε : ℝ) := ENNReal.ofReal_le_ofReal (min_le_left _ _)
         _ = ε := ENNReal.ofReal_coe_nnreal
     have hZ0 : ∀ᵐ ω ∂μ, Z ω = 0 := by
@@ -390,7 +381,7 @@ lemma layer_cake_parametric_tail_bound
       refine ⟨1, one_pos, ?_⟩
       rw [MeasureTheory.integral_undef hInt]
       linarith
-/-- Lasso MSE tail bound (sup-norm version): with `2τ = 2σ √(2 log(2d)/n) + 2σ √(2 log(1/δ)/n)`,
+/- Lasso MSE tail bound (sup-norm version): with `2τ = 2σ √(2 log(2d)/n) + 2σ √(2 log(1/δ)/n)`,
 the Lasso MSE exceeds `4 ‖θ*‖₁ τ` only with probability at most `δ`. This is the
 high-probability statement underlying Theorem 2.15. -/
 
@@ -398,3 +389,4 @@ end Rigollet
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

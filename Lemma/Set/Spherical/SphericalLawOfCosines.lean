@@ -8,7 +8,6 @@ namespace MetaMathlibExt
 /--
 [spherical_law_of_cosines_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Spherical/SphericalLawOfCosines.lean)
 -/
-@[path]
 lemma spherical_law_of_cosines_general
   {a b c C : ℝ}
   {u v w : Fin 3 → ℝ}
@@ -91,7 +90,6 @@ lemma spherical_law_of_cosines_general
     rw [hC_angle]
     field_simp
   linear_combination -hmul
-set_option linter.unusedVariables false in
 
 end MetaMathlibExt
 
@@ -100,7 +98,6 @@ namespace MetaMathlibExt
 /--
 [spherical_law_of_cosines](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Spherical/SphericalLawOfCosines.lean)
 -/
-@[path]
 lemma spherical_law_of_cosines
   {a b c C : ℝ}
   {u v w : Fin 3 → ℝ}
@@ -119,11 +116,11 @@ lemma spherical_law_of_cosines
 -- imply
   Real.cos c = Real.cos a * Real.cos b + Real.sin a * Real.sin b * Real.cos C := by
 -- proof
-  exact spherical_law_of_cosines_general a b c C u v w ha hb hu hv hw ha_side hb_side hc_side
+  exact spherical_law_of_cosines_general ha hb hu hv hw ha_side hb_side hc_side
     hC_angle
 
 end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-09

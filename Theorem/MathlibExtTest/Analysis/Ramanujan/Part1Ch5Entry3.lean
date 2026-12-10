@@ -2,7 +2,7 @@
 module
 
 public import Def.Analysis.Ramanujan.Part1Ch5Entry3
-public import Theorem.Real.Ramanujan.Part1Ch5Entry3
+public import Lemma.Real.Ramanujan.Part1Ch5Entry3
 
 /-!
 # Ramanujan's Notebooks, Part I, Chapter 5, Entry 3 API checks
@@ -40,14 +40,14 @@ example (p h : ℂ) (hp : p ≠ -1) (phi : ℂ[X]) :
     taylor h
           (chapter5DerivativeExpansion (fun n => chapter5Entry3Coeff n p) h phi) +
         C p * chapter5DerivativeExpansion (fun n => chapter5Entry3Coeff n p) h phi = phi :=
-  (ramanujan_part1_ch5_entry3 p hp).1 h phi
+  (_root_.Real.Ramanujan.Part1Ch5Entry3.ramanujan_part1_ch5_entry3 hp).1 h phi
 
 example (p : ℂ) (hp : p ≠ -1) (a : ℕ → ℂ)
     (ha : ∀ (h : ℂ) (phi : ℂ[X]),
       taylor h (chapter5DerivativeExpansion a h phi) +
         C p * chapter5DerivativeExpansion a h phi = phi) :
     a 0 = 1 / (p + 1) := by
-  rw [(ramanujan_part1_ch5_entry3 p hp).2 a ha 0]
+  rw [(_root_.Real.Ramanujan.Part1Ch5Entry3.ramanujan_part1_ch5_entry3 hp).2 a ha 0]
   simp [chapter5Entry3Coeff, chapter5Psi]
 
 end MathlibExtTest.Analysis.Ramanujan.Part1Ch5Entry3

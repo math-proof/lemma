@@ -7,7 +7,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [halg_core](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma halg_core (s : ℝ) (h1 : s ^ 2 + s - 1 ≠ 0) (h2 : (s + 1) ^ 2 + (s + 1) - 1 ≠ 0)
   (hv : (s + 1) ^ 2 ≠ 0)
   (hden : (1 + ((2 * s + 1) / (s ^ 2 + s - 1)) * ((2 * (s + 1) + 1) / ((s + 1) ^ 2 + (s + 1) - 1))) ≠ 0) :
@@ -42,7 +41,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [halg_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma halg_of_pos (s : ℝ) (hs : 0 < s) (h1 : s ^ 2 + s - 1 ≠ 0) :
   (((2 * s + 1) / (s ^ 2 + s - 1) - ((2 * (s + 1) + 1) / ((s + 1) ^ 2 + (s + 1) - 1))) /
   (1 + ((2 * s + 1) / (s ^ 2 + s - 1)) * ((2 * (s + 1) + 1) / ((s + 1) ^ 2 + (s + 1) - 1)))) =
@@ -78,7 +76,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [harctan_sub_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma harctan_sub_of_pos (s : ℝ) (hs : 0 < s)
   (hd1 : 0 < s ^ 2 + s - 1) (hd2 : 0 < (s + 1) ^ 2 + (s + 1) - 1)
   (halg : (((2 * s + 1) / (s ^ 2 + s - 1) - ((2 * (s + 1) + 1) / ((s + 1) ^ 2 + (s + 1) - 1))) /
@@ -117,7 +114,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hstep_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hstep_pos (s : ℝ) (hs1 : 1 < s) :
   Real.arctan (2 / (s + 1) ^ 2)
     = Real.arctan ((2 * s + 1) / (s ^ 2 + s - 1))
@@ -136,7 +132,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hstep_zero_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hstep_zero_pos (n : ℝ) (hn_pos : 0 < n) (hd : 0 < n ^ 2 + n - 1) :
   Real.arctan (2 / (n + 1) ^ 2)
     = Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1))
@@ -153,7 +148,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hgt_of_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hgt_of_neg (n1 n2 d1 d2 : ℝ)
   (hn1 : 0 < n1) (hn2 : 0 < n2) (hd1 : d1 < 0) (hd2 : 0 < d2)
   (hD : 0 < d1 * d2 + n1 * n2) :
@@ -174,7 +168,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [harctan_sub_of_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma harctan_sub_of_neg (s : ℝ)
   (ha_neg : (2 * s + 1) / (s ^ 2 + s - 1) < 0)
   (hgt : 1 < ((2 * s + 1) / (s ^ 2 + s - 1)) * (-((2 * (s + 1) + 1) / ((s + 1) ^ 2 + (s + 1) - 1))))
@@ -204,7 +197,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hstep_zero_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hstep_zero_neg (n : ℝ) (hn_pos : 0 < n) (hd : n ^ 2 + n - 1 < 0) :
   Real.arctan (2 / (n + 1) ^ 2)
     = Real.arctan ((2 * n + 1) / (n ^ 2 + n - 1))
@@ -235,7 +227,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hden0](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hden0 (n : ℝ) (hn_pos : 0 < n) (hn_ne : n ≠ (√5 - 1) / 2) :
   n ^ 2 + n - 1 ≠ 0 := by
   intro h
@@ -253,7 +244,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hsign](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hsign (n : ℝ) (hn_pos : 0 < n) :
   (n < (√5 - 1) / 2 ↔ n ^ 2 + n - 1 < 0) := by
   have h2 : (2 * n + 1) ^ 2 - 5 = 4 * (n ^ 2 + n - 1) := by ring
@@ -280,7 +270,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hsum (n : ℝ) (hn_pos : 0 < n)
   (f : ℕ → ℝ) (hf : f = fun k : ℕ => Real.arctan (2 / ((n + (k : ℝ) + 1) ^ 2))) :
   Summable f := by
@@ -322,7 +311,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hTlim](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hTlim (n : ℝ) (hn_pos : 0 < n)
   (T : ℕ → ℝ)
   (hT : T = fun k : ℕ => Real.arctan ((2 * (n + (k : ℝ)) + 1) / ((n + (k : ℝ)) ^ 2 + (n + (k : ℝ)) - 1))) :
@@ -383,7 +371,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [hpart](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 private lemma hpart (n : ℝ)
   (f T : ℕ → ℝ)
   (hzero : f 0 = T 0 - T 1 + (if n < (√5 - 1) / 2 then Real.pi else 0))
@@ -408,7 +395,6 @@ namespace MathlibExt.NumberTheory.Ramanujan.Part1Ch2.Entry7Example1
 /--
 [ramanujan_part1_ch2_entry7_example1](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Ramanujan/Part1Ch2Entry7Example1.lean)
 -/
-@[path]
 lemma ramanujan_part1_ch2_entry7_example1
   {n : ℝ}
 -- given

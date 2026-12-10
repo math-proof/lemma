@@ -34,13 +34,13 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 [bernoulli_egf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 public theorem bernoulli_egf :
-  (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+  (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ - 1) = PowerSeries.X := by
   have h := Polynomial.bernoulli_generating_function (A := ℚ) (0 : ℚ)
   have hid : algebraMap ℚ ℚ = RingHom.id ℚ := by simp
   have hmk : (PowerSeries.mk fun n => (Polynomial.aeval (0:ℚ))
     ((1/(n.factorial:ℚ)) • Polynomial.bernoulli n))
-    = PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ) := by
+    = PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ) := by
     apply PowerSeries.ext_iff.mpr
     intro n
     simp only [PowerSeries.coeff_mk]
@@ -76,7 +76,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 -/
 public theorem rescale_two_egf :
   (PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     ((PowerSeries.rescale (2:ℚ)) (PowerSeries.exp ℚ) - 1)
     = PowerSeries.C 2 * PowerSeries.X := by
   have h := congrArg (fun f => (PowerSeries.rescale (2:ℚ)) f) bernoulli_egf
@@ -120,7 +120,8 @@ public theorem rescale_two_exp :
       exact_mod_cast Nat.factorial_ne_zero (n-k)
     have hD : (((k.factorial : ℕ)) : ℚ) * ((((n-k).factorial : ℕ)) : ℚ) ≠ 0 :=
       mul_ne_zero hk0 hnk0
-    rwa [div_mul_div_comm, one_mul, div_mul_eq_mul_div, one_mul, div_eq_iff hD]
+    rw [div_mul_div_comm, one_mul, div_mul_eq_mul_div, one_mul, div_eq_iff hD]
+    exact ecast.symm
   rw [Nat.succ_eq_add_one]
   have hfin : (2:ℚ)^n * (1/((n.factorial:ℕ):ℚ)) = (2:ℚ)^n / ((n.factorial:ℕ):ℚ) := by
     ring
@@ -147,24 +148,24 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 -/
 public theorem e2_mul_add_one :
   (PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ + 1)
     = PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) := by
+      (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) := by
   have hne : PowerSeries.exp ℚ - 1 ≠ 0 := by
     intro hcon
     have h1 := congrArg (PowerSeries.coeff 1) hcon
     simp only [map_sub, hexp_coeff, PowerSeries.coeff_one] at h1
     norm_num at h1
   have hzero : ((PowerSeries.rescale (2:ℚ))
-    (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ)) *
+    (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ)) *
     (PowerSeries.exp ℚ + 1)
     - PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ))) *
+      (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ))) *
     (PowerSeries.exp ℚ - 1) = 0 := by
     linear_combination rescale_two_egf
       - ((PowerSeries.rescale (2:ℚ))
-        (PowerSeries.mk fun n => (bernoulli n : ℚ) / (n.factorial : ℚ))) *
+        (PowerSeries.mk fun n => (_root_.bernoulli n : ℚ) / (n.factorial : ℚ))) *
         rescale_two_exp_sub_one
       - (PowerSeries.C 2) * bernoulli_egf
   have hsub := (mul_eq_zero.mp hzero).resolve_right hne
@@ -178,20 +179,20 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 [key_mul](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 public theorem key_mul :
-  (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ)) *
+  (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ)) *
     (PowerSeries.exp ℚ + 1) = PowerSeries.X := by
-  have hA : (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ))
-    = (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ))
+  have hA : (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ))
+    = (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ))
       - (PowerSeries.rescale (2:ℚ))
-        (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) := by
+        (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) := by
     apply PowerSeries.ext_iff.mpr
     intro n
     simp only [PowerSeries.coeff_mk, map_sub, PowerSeries.coeff_rescale]
     ring
   have hsplit : PowerSeries.exp ℚ + 1 = (PowerSeries.exp ℚ - 1) + 2 := by ring
-  have hb2 : (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) * 2
+  have hb2 : (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) * 2
     = PowerSeries.C 2 *
-      (PowerSeries.mk fun n => (bernoulli n:ℚ)/(n.factorial:ℚ)) := by
+      (PowerSeries.mk fun n => (_root_.bernoulli n:ℚ)/(n.factorial:ℚ)) := by
     rw [show (2 : PowerSeries ℚ) = PowerSeries.C 2 from (map_ofNat _ _).symm]
     ring
   rw [hA, hsplit, sub_mul, mul_add, bernoulli_egf, ← hsplit, e2_mul_add_one, hb2,
@@ -205,15 +206,15 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 [bernoulli_weighted_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 public theorem bernoulli_weighted_sum (m : ℕ) :
-  (∑ n ∈ Finset.range m, ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * bernoulli n)))
-    + 2 * ((1 - (2:ℚ)^m) * bernoulli m)
+  (∑ n ∈ Finset.range m, ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * _root_.bernoulli n)))
+    + 2 * ((1 - (2:ℚ)^m) * _root_.bernoulli m)
     = if m = 1 then (1:ℚ) else 0 := by
   have hcoeff : ∀ j : ℕ, (PowerSeries.coeff j) (PowerSeries.exp ℚ + 1)
     = 1/(((j.factorial:ℕ)):ℚ) + (if j = 0 then (1:ℚ) else 0) := by
     intro j
     rw [map_add, hexp_coeff, PowerSeries.coeff_one]
   have hA : ∀ k : ℕ, (PowerSeries.coeff k)
-    (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(bernoulli n:ℚ))/(n.factorial:ℚ))
+    (PowerSeries.mk fun n => ((1-(2:ℚ)^n)*(_root_.bernoulli n:ℚ))/(n.factorial:ℚ))
     = (((1-(2:ℚ)^k)*(bernoulli k:ℚ)))/(((k.factorial:ℕ)):ℚ) :=
     fun k => PowerSeries.coeff_mk k _
   have h := congrArg (PowerSeries.coeff m) key_mul
@@ -269,14 +270,14 @@ public theorem bernoulli_weighted_sum (m : ℕ) :
     rw [hX, div_mul_eq_mul_div, div_eq_iff hD]
     linear_combination -((((1-(2:ℚ)^k)*(bernoulli k:ℚ)))) * ecast
   rw [Finset.sum_congr rfl hterm] at hmul
-  have hAm : ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+  have hAm : ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
     (((m.factorial : ℕ)) : ℚ)
-    + ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+    + ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
       (((m.factorial : ℕ)) : ℚ)
-    = 2 * (((1-(2:ℚ)^m)*(bernoulli m:ℚ))) := by
-    have e1 : ((((1-(2:ℚ)^m)*(bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
+    = 2 * (((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ))) := by
+    have e1 : ((((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ)))/(((m.factorial:ℕ)):ℚ)) * 1 *
       (((m.factorial : ℕ)) : ℚ)
-      = (((1-(2:ℚ)^m)*(bernoulli m:ℚ))) := by
+      = (((1-(2:ℚ)^m)*(_root_.bernoulli m:ℚ))) := by
       rw [mul_one, div_mul_cancel₀ _ hfact]
     rw [e1]
     ring
@@ -297,15 +298,15 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 [bernoulli_weighted_sum_real](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/Ramanujan/Part1Ch5Entry1Euleriangf.lean)
 -/
 public theorem bernoulli_weighted_sum_real (m : ℕ) :
-  (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (bernoulli n : ℝ))))
-    + 2 * ((1 - (2:ℝ)^m) * (bernoulli m : ℝ))
+  (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ))))
+    + 2 * ((1 - (2:ℝ)^m) * (_root_.bernoulli m : ℝ))
     = if m = 1 then (1:ℝ) else 0 := by
   have h := bernoulli_weighted_sum m
   have hcast : ((((∑ n ∈ Finset.range m,
-    ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * bernoulli n)))
-    + 2 * ((1 - (2:ℚ)^m) * bernoulli m) : ℚ)) : ℝ)
-    = (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (bernoulli n : ℝ))))
-    + 2 * ((1 - (2:ℝ)^m) * (bernoulli m : ℝ)) := by
+    ((m.choose n : ℚ) * ((1 - (2:ℚ)^n) * _root_.bernoulli n)))
+    + 2 * ((1 - (2:ℚ)^m) * _root_.bernoulli m) : ℚ)) : ℝ)
+    = (∑ n ∈ Finset.range m, ((m.choose n : ℝ) * ((1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ))))
+    + 2 * ((1 - (2:ℝ)^m) * (_root_.bernoulli m : ℝ)) := by
     push_cast
     ring
   have hRHS : ((((if m = 1 then (1:ℚ) else 0) : ℚ)) : ℝ)
@@ -533,7 +534,7 @@ namespace MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 -/
 public theorem a0_mul_descFactorial (m n : ℕ) (h : n ≤ m) :
   chapter5Entry1PlusCoeff n * (((m.descFactorial n : ℕ)):ℝ)
-    = (1 - (2:ℝ)^n) * (bernoulli n : ℝ) * (((m.choose n : ℕ)):ℝ) := by
+    = (1 - (2:ℝ)^n) * (_root_.bernoulli n : ℝ) * (((m.choose n : ℕ)):ℝ) := by
   unfold chapter5Entry1PlusCoeff
   rw [descFactorial_eq_choose_mul_factorial m n h]
   push_cast
@@ -719,7 +720,7 @@ public theorem shift_term_factor (c h : ℝ) (k j n : ℕ) (hjk : j ≤ k) (hnm 
   (chapter5Entry1PlusCoeff n * h^n * (c * (((k.descFactorial n : ℕ)):ℝ))) *
     (((((k-n).choose j : ℕ)):ℝ) * h^(k-n-j))
     = c * h^(k-j) * (((k.choose j : ℕ)):ℝ) *
-      (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) := by
+      (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) := by
   have hjn : j + n ≤ k := by omega
   have e1 := descFactorial_mul_choose k n j hjn
   have e2 := a0_mul_descFactorial (k-j) n hnm
@@ -729,7 +730,7 @@ public theorem shift_term_factor (c h : ℝ) (k j n : ℕ) (hjk : j ≤ k) (hnm 
   linear_combination
     (c * h^n * h^(k-n-j) * chapter5Entry1PlusCoeff n) * e1 +
     (c * h^n * h^(k-n-j) * (((k.choose j : ℕ)):ℝ)) * e2 +
-    (c * (((k.choose j : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)) *
+    (c * (((k.choose j : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)) *
       ((((k-j).choose n : ℕ)):ℝ))) * e3
 
 end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
@@ -828,7 +829,7 @@ public theorem monomial_case (c h : ℝ) (k : ℕ) :
       (chapter5Entry1PlusCoeff n * h^n * (c * (((k.descFactorial n : ℕ)):ℝ))) *
         (((((k-n).choose j : ℕ)):ℝ) * h^(k-n-j))
       = (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
-        (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) := by
+        (((((k-j).choose n : ℕ)):ℝ) * (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) := by
       intro n hn
       have hnm : n ≤ k - j := Nat.le_of_lt_succ (Finset.mem_range.mp hn)
       exact shift_term_factor c h k j n hjk hnm
@@ -842,13 +843,13 @@ public theorem monomial_case (c h : ℝ) (k : ℕ) :
     rw [hE2]
     have hF : (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
       ((∑ n ∈ Finset.range (k-j), (((k-j).choose n : ℕ):ℝ) *
-        (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) +
+        (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) +
         ((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ))) +
       (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
         ((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ))
       = (c * h^(k-j) * (((k.choose j : ℕ)):ℝ)) *
         ((∑ n ∈ Finset.range (k-j), (((k-j).choose n : ℕ):ℝ) *
-          (((1-(2:ℝ)^n) * (bernoulli n : ℝ)))) +
+          (((1-(2:ℝ)^n) * (_root_.bernoulli n : ℝ)))) +
           2 * (((1-(2:ℝ)^(k-j)) * (bernoulli (k-j) : ℝ)))) := by
       ring
     rw [hF]
@@ -1084,7 +1085,7 @@ public theorem ramanujan_part1_ch5_entry1_euleriangf :
         a = chapter5Entry1PlusCoeff := by
 -- proof
   exact ⟨existence_part, uniqueness_part⟩
-end
+end MathlibExt.Analysis.Ramanujan.Part1Ch5.Entry1Euleriangf
 
 
 

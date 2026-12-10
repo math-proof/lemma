@@ -3,7 +3,8 @@ module
 public import Def.NumberField_AdelicTraceProducer
 public import Theorem.Filter.IntegralAdelicTrace
 public import Def.NumberField_AdelicBox
-public import Mathlib.Filter.Algebra.RestrictedProduct.TopologicalSpace
+public import Def.NumberField_StandardGlobalAddChar
+public import Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace
 
 public noncomputable section
 
@@ -20,7 +21,7 @@ section FiniteTrace
 variable (K : Type) [Field K] [NumberField K]
 
 
-private def sm (z : Π v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) : FiniteAdeleRing (𝓞 K) K :=
+@[expose] public def sm (z : Π v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) : FiniteAdeleRing (𝓞 K) K :=
   RestrictedProduct.structureMap (fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletion K)
     (fun v => (v.adicCompletionIntegers K : Set (v.adicCompletion K))) Filter.cofinite z
 
@@ -57,7 +58,7 @@ public theorem sm_diag (a : 𝓞 K) :
     rfl
 
 
-private def pre (z : FiniteAdeleRing (𝓞 K) K) (hz : z ∈ integralFiniteAdeles (𝓞 K) K) :
+@[expose] public def pre (z : FiniteAdeleRing (𝓞 K) K) (hz : z ∈ integralFiniteAdeles (𝓞 K) K) :
     Π v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K := fun v => ⟨z v, hz v⟩
 
 public theorem sm_pre (z : FiniteAdeleRing (𝓞 K) K) (hz : z ∈ integralFiniteAdeles (𝓞 K) K) :
@@ -87,7 +88,7 @@ public theorem exists_eq_of_algebraMap_mem {ξ : K}
 variable (F : Type) [Field F] [NumberField F]
 
 
-private def traceFinAux (x : FiniteAdeleRing (𝓞 F) F) (k : F)
+@[expose] public def traceFinAux (x : FiniteAdeleRing (𝓞 F) F) (k : F)
     (hk : algebraMap F (FiniteAdeleRing (𝓞 F) F) k + x ∈ integralFiniteAdeles (𝓞 F) F) :
     FiniteAdeleRing (𝓞 ℚ) ℚ :=
   sm ℚ (traceInt F (pre F _ hk)) - algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) (Algebra.trace ℚ F k)
@@ -213,11 +214,11 @@ public theorem continuous_traceFinHom : Continuous (traceFinHom F) := by
   have ht := hc.tendsto 0
   rwa [h00] at ht
 
-namespace NumberField.StandardAddChar
 def adelicTraceData : AdelicTraceData F :=
   archTraceDataOf F (traceFinHom F) (traceFinHom_algebraMap F) (continuous_traceFinHom F)
-end NumberField.StandardAddChar
 
-namespace NumberField.StandardAddChar
 abbrev stdAddChar : AddChar (AdeleRing (𝓞 F) F) ℂ := (adelicTraceData F).psiK
-end NumberField.StandardAddChar
+
+end FiniteTrace
+
+end

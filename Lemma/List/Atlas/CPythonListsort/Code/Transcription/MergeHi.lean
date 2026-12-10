@@ -14,11 +14,6 @@ public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.SortSlice
 
 open CPythonListsort
 
-public alias CPythonListsort.SortSlice.write_entries_size_of_eq_some :=
-  List.Atlas.CPythonListsort.Code.Transcription.SortSlice.write_entries_size_of_eq_some
-public alias CPythonListsort.SortSlice.copyDecr_entries_size_of_eq_some :=
-  List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyDecr_entries_size_of_eq_some
-
 
 
 /--

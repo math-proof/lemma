@@ -9,7 +9,6 @@ namespace Chapter3
 /--
 [sobolevCoeff_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma sobolevCoeff_mono
   {β β' : ℝ}
   {j : ℕ}
@@ -37,7 +36,6 @@ namespace Chapter3
 /--
 [sobolev_ellipsoid_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma sobolev_ellipsoid_monotone
   {M : ℕ}
   {β β' Q : ℝ}
@@ -54,8 +52,8 @@ lemma sobolev_ellipsoid_monotone
     ≤ ∑ j : Fin M, (sobolevCoeff β (j.val + 1)) ^ 2 * (θ j) ^ 2 :=
       Finset.sum_le_sum fun j _ =>
         mul_le_mul_of_nonneg_right
-          (pow_le_pow_left₀ (sobolevCoeff_nonneg (le_of_lt hβ') (j.val + 1))
-            (sobolevCoeff_mono hβ' (le_of_lt hββ') (j.val + 1)) 2)
+          (pow_le_pow_left₀ (sobolevCoeff_nonneg (β := β') (j := j.val + 1))
+            (sobolevCoeff_mono (j := j.val + 1) hβ' (le_of_lt hββ')) 2)
           (sq_nonneg _)
     _ ≤ Q := hθ
 
@@ -66,7 +64,6 @@ namespace Chapter3
 /--
 [sobolev_summable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma sobolev_summable
   {M : ℕ}
   {β Q : ℝ}
@@ -111,7 +108,6 @@ namespace Chapter3
 /--
 [prop_3_12_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma prop_3_12_monotone
   {M : ℕ}
   {β β' Q : ℝ}
@@ -131,7 +127,6 @@ namespace Chapter3
 /--
 [sobolevCoeff_ge_rpow_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma sobolevCoeff_ge_rpow_shift
   {β : ℝ}
   {j : ℕ}
@@ -155,7 +150,6 @@ namespace Chapter3
 /--
 [sobolevCoeff_pos_shift](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma sobolevCoeff_pos_shift
   {β : ℝ}
   {j : ℕ}
@@ -165,7 +159,7 @@ lemma sobolevCoeff_pos_shift
   0 < sobolevCoeff β (j + 2) :=
 -- proof
   lt_of_lt_of_le (Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < j + 1 by omega)) β)
-    (sobolevCoeff_ge_rpow_shift hβ j)
+    (sobolevCoeff_ge_rpow_shift (j := j) hβ)
 
 end Chapter3
 
@@ -174,7 +168,6 @@ namespace Chapter3
 /--
 [prop_3_12_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma prop_3_12_continuous
   {β Q : ℝ}
   {θ : ℕ → ℝ}
@@ -200,14 +193,15 @@ lemma prop_3_12_continuous
       (f := fun j : ℕ => (((j + 1 : ℕ) : ℝ) ^ β)⁻¹ ^ 2)
     · intro j
       apply pow_le_pow_left₀
-        (div_nonneg zero_le_one (le_of_lt (sobolevCoeff_pos_shift hβ_pos j)))
-      rwa [one_div]
+        (div_nonneg zero_le_one (le_of_lt (sobolevCoeff_pos_shift (j := j) hβ_pos)))
+      rw [one_div]
+      exact inv_anti₀
         (Real.rpow_pos_of_pos (by exact_mod_cast (show 0 < j + 1 by omega)) β)
-        (sobolevCoeff_ge_rpow_shift hβ_pos j)
+        (sobolevCoeff_ge_rpow_shift (j := j) hβ_pos)
     · have key : ∀ j : ℕ, (((j + 1 : ℕ) : ℝ) ^ β)⁻¹ ^ 2 =
-      (((j + 1 : ℕ) : ℝ) ^ (2 * β))⁻¹ := by
-      intro j; rw [inv_pow, ← Real.rpow_natCast (((j + 1 : ℕ) : ℝ) ^ β) 2,
-        ← Real.rpow_mul (Nat.cast_nonneg _)]; ring_nf
+          (((j + 1 : ℕ) : ℝ) ^ (2 * β))⁻¹ := by
+        intro j; rw [inv_pow, ← Real.rpow_natCast (((j + 1 : ℕ) : ℝ) ^ β) 2,
+          ← Real.rpow_mul (Nat.cast_nonneg _)]; ring_nf
       simp_rw [key]
       exact (summable_nat_add_iff
         (f := fun n : ℕ => ((n : ℝ) ^ (2 * β))⁻¹) 1).mpr
@@ -222,7 +216,7 @@ lemma prop_3_12_continuous
         (sobolevCoeff β (j + 2) * |θ (j + 1)|) *
           (1 / sobolevCoeff β (j + 2)) := by
       apply Finset.sum_congr rfl; intro j _
-      field_simp [ne_of_gt (sobolevCoeff_pos_shift hβ_pos j)]
+      field_simp [ne_of_gt (sobolevCoeff_pos_shift (j := j) hβ_pos)]
     rw [heq]
     calc ∑ j ∈ Finset.range N,
       (sobolevCoeff β (j + 2) * |θ (j + 1)|) *
@@ -250,7 +244,7 @@ lemma prop_3_12_continuous
         (by unfold trigBasis; split_ifs <;> fun_prop)
     · exact hsum.mul_right _
     · intro j x; simp only [Real.norm_eq_abs, abs_mul]
-      exact mul_le_mul_of_nonneg_left (trigBasis_bounded _ _) (abs_nonneg _)
+      exact mul_le_mul_of_nonneg_left trigBasis_bounded (abs_nonneg _)
   exact ⟨hsum, hcont⟩
 
 end Chapter3
@@ -260,15 +254,15 @@ namespace Chapter3
 /--
 [prop_3_12](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Prop_3_12.lean)
 -/
-@[path]
 lemma prop_3_12 :
 -- imply
   (∀ {M : ℕ} {β β' Q : ℝ}, 0 < β' → β' < β → 0 < Q → SobolevEllipsoid β Q M ⊆ SobolevEllipsoid β' Q M) ∧ (∀ {β Q : ℝ}, 1/2 < β → 0 < Q → ∀ (θ : ℕ → ℝ), (∀ M, ∑ j ∈ Finset.range M, (sobolevCoeff β (j + 1))^2 * (θ j)^2 ≤ Q) → Summable (fun j => ‖θ j‖) ∧ Continuous (fun x : ℝ => ∑' j, θ j * trigBasis (j + 1) x)) :=
 -- proof
   ⟨fun hβ' hββ' hQ => prop_3_12_monotone hβ' hββ' hQ,
-    fun hβ hQ θ hθ => prop_3_12_continuous hβ hQ θ hθ⟩
+    fun hβ hQ θ hθ => prop_3_12_continuous hβ hQ hθ⟩
 
 end Chapter3
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

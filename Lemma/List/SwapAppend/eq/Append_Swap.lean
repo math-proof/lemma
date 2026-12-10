@@ -4,14 +4,14 @@ public import Lemma.Bool.IffEqS.of.Eq
 public import Lemma.List.LengthAppend.eq.AddLengthS
 public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
 public import Lemma.List.GetAppend.eq.Get_Sub_Length.of.GtLengthAppend.GeLength
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
 public import Lemma.List.GetAppend.eq.Get.of.GtLength
 public import Theorem.Nat.LtSub.is.Lt_Add.of.Ge
 public import Theorem.Nat.Ne_Sub.of.NeAdd.Ge
 public import Lemma.List.GetSwap.eq.Get.of.GtLengthSwap.GtLength
 public import Lemma.List.GetElem.eq.None.of.LeLength
 public import Lemma.Bool.NotAnd.is.OrNotS
-public import Theorem.List.EqSwap.of.LeLength
+public import Lemma.List.EqSwap.of.LeLength
 public import Lemma.List.LengthSwap.eq.Length
 open List Bool Nat
 public section

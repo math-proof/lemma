@@ -9,7 +9,6 @@ namespace TalagrandCertifiable
 /--
 [tail_sum_small](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Certifiable.lean)
 -/
-@[path]
 lemma tail_sum_small
   {n : ℕ}
   {Ω : Fin n → Type*}
@@ -67,10 +66,7 @@ namespace TalagrandCertifiable
 /--
 [lis_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/Certifiable.lean)
 -/
-@[path]
 lemma lis_concentration
-  {n : ℕ}
-  {Ω : Fin n → Type*}
   {n : ℕ}
   {Ω : Fin n → Type*}
   [∀ i, MeasurableSpace (Ω i)]
@@ -91,7 +87,7 @@ lemma lis_concentration
 -- imply
   ∃ C : ℝ, 0 < C ∧ (Measure.pi μ {x | |f x - m| > C * (n : ℝ) ^ ((1:ℝ)/4)}).toReal ≤ ε := by
 -- proof
-  obtain ⟨C₀, hC₀_pos, hC₀_bound⟩ := tail_sum_small K hK ε hε
+  obtain ⟨C₀, hC₀_pos, hC₀_bound⟩ := tail_sum_small (n := n) (Ω := Ω) hK hε
   use C₀
   refine ⟨hC₀_pos, ?_⟩
   set t := C₀ * (n : ℝ) ^ ((1:ℝ)/4)
@@ -114,18 +110,19 @@ lemma lis_concentration
   have h_meas_le : (Measure.pi μ {x | |f x - m| > t}).toReal ≤
     (Measure.pi μ {x | f x ≤ m - t}).toReal +
       (Measure.pi μ {x | f x ≥ m + t}).toReal := by
-    calc (Measure.pi μ {x | |f x - m| > t}).toReal
-      ≤ (Measure.pi μ ({x | f x ≤ m - t} ∪ {x | f x ≥ m + t})).toReal := by
-        apply ENNReal.toReal_mono (measure_ne_top _ _)
-        exact measure_mono h_subset
+    calc
+      (Measure.pi μ {x | |f x - m| > t}).toReal
+        ≤ (Measure.pi μ ({x | f x ≤ m - t} ∪ {x | f x ≥ m + t})).toReal := by
+          apply ENNReal.toReal_mono (measure_ne_top _ _)
+          exact measure_mono h_subset
       _ ≤ (Measure.pi μ {x | f x ≤ m - t} +
-        Measure.pi μ {x | f x ≥ m + t}).toReal := by
-        apply ENNReal.toReal_mono
-        · exact ENNReal.add_ne_top.mpr ⟨measure_ne_top _ _, measure_ne_top _ _⟩
-        · exact measure_union_le _ _
+          Measure.pi μ {x | f x ≥ m + t}).toReal := by
+          apply ENNReal.toReal_mono
+          · exact ENNReal.add_ne_top.mpr ⟨measure_ne_top _ _, measure_ne_top _ _⟩
+          · exact measure_union_le _ _
       _ = (Measure.pi μ {x | f x ≤ m - t}).toReal +
-        (Measure.pi μ {x | f x ≥ m + t}).toReal :=
-        ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)
+          (Measure.pi μ {x | f x ≥ m + t}).toReal :=
+          ENNReal.toReal_add (measure_ne_top _ _) (measure_ne_top _ _)
   have h_low := h_lower t ht_pos
   have h_up := h_upper t ht_pos
   have hn_pos : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
@@ -188,3 +185,4 @@ end TalagrandCertifiable
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

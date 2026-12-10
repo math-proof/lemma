@@ -17,7 +17,7 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.Normal.Basic
 public import Mathlib.FieldTheory.SplittingField.IsSplittingField
 public import Mathlib.NumberTheory.Transcendental.Lindemann.AnalyticalPart
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import Mathlib.RingTheory.IsGaloisGroup.Defs
 public import Mathlib.RingTheory.Polynomial.ScaleRoots

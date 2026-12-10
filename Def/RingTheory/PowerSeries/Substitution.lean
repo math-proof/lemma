@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.RingTheory.PowerSeries.FPSDefinition.Part3
-public import Theorem.PowerSeries.FPSDefinition
+public import Lemma.PowerSeries.FPSDefinition
 
 
 public section

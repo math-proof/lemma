@@ -2,6 +2,7 @@ import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_2
 import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
+import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_4
 open MeasureTheory Real Set Measure Filter
 
 
@@ -9,7 +10,7 @@ open MeasureTheory Real Set Measure Filter
 [exp_mul_one_add_le_exp_double](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma exp_mul_one_add_le_exp_double
+private lemma exp_mul_one_add_le_exp_double
   {u : ℝ} :
 -- imply
   exp u * (1 + u) ≤ exp (2 * u) := by
@@ -21,7 +22,7 @@ lemma exp_mul_one_add_le_exp_double
 [integrable_pow_of_exp_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma integrable_pow_of_exp_integrable
+private lemma integrable_pow_of_exp_integrable
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {X : Ω → ℝ}
@@ -65,7 +66,7 @@ lemma integrable_pow_of_exp_integrable
 [mgf_taylor_interchange](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma mgf_taylor_interchange
+private lemma mgf_taylor_interchange
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -109,16 +110,20 @@ lemma mgf_taylor_interchange
         simp only [NormedSpace.expSeries_apply_eq_div] at h; exact h
       have hhs : HasSum (fun k => |s * X ω| ^ k / (↑k.factorial : ℝ)) (rexp |s * X ω|) := by
         rw [exp_eq_exp_ℝ, NormedSpace.exp_eq_tsum_div]; exact hsumm_abs.hasSum
-      have hnorm_eq : ∀ k, ‖(s * X ω) ^ k / (↑k.factorial : ℝ)‖₊ =
-        ⟨|s * X ω| ^ k / ↑k.factorial, by positivity⟩ := by
-        intro k; ext
-        simp [coe_nnnorm, Real.norm_eq_abs]
-      have hnn_hs : HasSum (fun k => ‖(s * X ω) ^ k / (↑k.factorial : ℝ)‖₊)
-        ⟨rexp |s * X ω|, (exp_pos _).le⟩ := by
-        rw [← NNReal.hasSum_coe]
-        simp_rw [hnorm_eq, NNReal.coe_mk]; exact hhs
-      rw [← ENNReal.coe_tsum hnn_hs.summable, hnn_hs.tsum_eq, ENNReal.coe_le_coe]
-      exact le_of_eq (by ext; simp [coe_nnnorm, Real.norm_of_nonneg (exp_pos _).le])
+      have hnorm_eq : ∀ k, (‖(s * X ω) ^ k / (↑k.factorial : ℝ)‖₊ : ENNReal) =
+          ENNReal.ofReal (|s * X ω| ^ k / ↑k.factorial) := by
+        intro k
+        rw [← enorm_eq_nnnorm, Real.enorm_eq_ofReal_abs]
+        congr 1
+        rw [abs_div, abs_pow, abs_mul]
+        have hpos : (0 : ℝ) < ↑k.factorial := Nat.cast_pos.mpr (Nat.factorial_pos k)
+        rw [abs_of_pos hpos]
+      have hpw_eq : ∀ k, F k ω = (s * X ω) ^ k / (↑k.factorial : ℝ) := fun k => rfl
+      simp_rw [hpw_eq]
+      rw [tsum_congr hnorm_eq]
+      rw [← ENNReal.ofReal_tsum_of_nonneg (fun k => by positivity) hsumm_abs]
+      rw [hhs.tsum_eq]
+      rw [← enorm_eq_nnnorm, Real.enorm_eq_ofReal (exp_pos _).le]
     rw [← lintegral_tsum (fun k => (hF_meas k).enorm)]
     exact ne_top_of_le_ne_top (h_abs_exp.hasFiniteIntegral.ne) (lintegral_mono hpw)
   conv_lhs => rw [show (fun ω => Real.exp (s * X ω)) = fun ω => ∑' k, F k ω from
@@ -135,7 +140,7 @@ lemma mgf_taylor_interchange
 [factorial_eq_double_factorial_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma factorial_eq_double_factorial_mul
+private lemma factorial_eq_double_factorial_mul
   {m : ℕ}
 -- given
   (hm : 1 ≤ m) :
@@ -165,7 +170,7 @@ lemma factorial_eq_double_factorial_mul
 [factorial_two_mul_add_one_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma factorial_two_mul_add_one_eq
+private lemma factorial_two_mul_add_one_eq
   {m : ℕ}
 -- given
   (hm : 1 ≤ m) :
@@ -174,7 +179,7 @@ lemma factorial_two_mul_add_one_eq
 -- proof
   have h1 : (2 * m + 1).factorial = (2 * m + 1) * (2 * m).factorial := by
     rw [show 2 * m + 1 = (2 * m) + 1 from by omega, Nat.factorial_succ]
-  have h2 := factorial_eq_double_factorial_mul m hm
+  have h2 := factorial_eq_double_factorial_mul hm
   have h3 := Nat.doubleFactorial_two_mul m
   rw [h1, h2, h3]
   ring
@@ -183,7 +188,7 @@ lemma factorial_two_mul_add_one_eq
 [gamma_factorial_ratio_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma gamma_factorial_ratio_le :
+private lemma gamma_factorial_ratio_le :
 -- imply
   ∀ n : ℕ, 2 ≤ n → ↑n * Real.Gamma (↑n / 2) * ↑((n / 2).factorial) ≤ ↑(n.factorial) := by
 -- proof
@@ -235,7 +240,7 @@ lemma gamma_factorial_ratio_le :
     have hreal_div : (↑(2 * m + 1) : ℝ) / 2 = ↑m + 1/2 := by push_cast; ring
     rw [hreal_div]
     rw [Real.Gamma_nat_add_half]
-    have hfact := factorial_two_mul_add_one_eq m hm1
+    have hfact := factorial_two_mul_add_one_eq hm1
     have hfact_real : (↑((2 * m + 1).factorial) : ℝ) =
       ↑(2 * m + 1) * ↑((2 * m - 1).doubleFactorial) * ((2 : ℝ) ^ m * ↑(m.factorial)) := by
       rw [hfact]; push_cast; ring
@@ -259,7 +264,7 @@ lemma gamma_factorial_ratio_le :
 [rpow_half_eq_sqrt_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma rpow_half_eq_sqrt_pow
+private lemma rpow_half_eq_sqrt_pow
   {x : ℝ}
   {n : ℕ}
 -- given
@@ -274,7 +279,7 @@ lemma rpow_half_eq_sqrt_pow
 [mul_sqrt_pow_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma mul_sqrt_pow_eq
+private lemma mul_sqrt_pow_eq
   {σsq s : ℝ}
   {n : ℕ}
 -- given
@@ -291,7 +296,7 @@ lemma mul_sqrt_pow_eq
 [series_term_bound_via_gamma](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma series_term_bound_via_gamma
+private lemma series_term_bound_via_gamma
   {σsq s : ℝ}
   {moments : ℕ → ℝ}
   {n : ℕ}
@@ -301,7 +306,8 @@ lemma series_term_bound_via_gamma
   (hmom : ∀ k : ℕ, 1 ≤ k → |moments k| ≤ (2 * σsq) ^ ((k : ℝ)/2) * k * Real.Gamma (k/2))
   (hn : 2 ≤ n) :
 -- imply
-  s ^ n / ↑(n.factorial) * := by
+  s ^ n / ↑(n.factorial) * |moments n| ≤
+    (Real.sqrt (2 * σsq * s ^ 2)) ^ n / ↑((n / 2).factorial) := by
 -- proof
   have hn1 : 1 ≤ n := by omega
   have hmom_n := hmom n hn1
@@ -318,8 +324,8 @@ lemma series_term_bound_via_gamma
       ring
     _ = (√(2 * σsq * s ^ 2)) ^ n * (↑n * Real.Gamma (↑n/2)) / ↑(n.factorial) := by
       congr 1; congr 1
-      rw [rpow_half_eq_sqrt_pow (2 * σsq) (by positivity) n]
-      exact mul_sqrt_pow_eq σsq s hσ hs n
+      rw [rpow_half_eq_sqrt_pow (x := 2 * σsq) (by positivity)]
+      exact mul_sqrt_pow_eq hσ hs
     _ ≤ (√(2 * σsq * s ^ 2)) ^ n / ↑((n / 2).factorial) := by
       exact (div_le_div_iff₀ hfact_pos hfact2_pos).mpr
         (by nlinarith [gamma_factorial_ratio_le n hn])
@@ -328,7 +334,7 @@ lemma series_term_bound_via_gamma
 [gamma_factorial_series_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma gamma_factorial_series_bound
+private lemma gamma_factorial_series_bound
   {σsq : ℝ}
   {s : ℝ}
   {moments : ℕ → ℝ}
@@ -337,7 +343,8 @@ lemma gamma_factorial_series_bound
   (hs : 0 < s)
   (hmom_bound : ∀ k : ℕ, 1 ≤ k → |moments k| ≤ (2 * σsq) ^ ((k : ℝ)/2) * k * Real.Gamma (k/2)) :
 -- imply
-  ∑' k : ℕ, (s ^ (k + 2) / ↑((k + 2).factorial)) * := by
+  ∑' k : ℕ, (s ^ (k + 2) / ↑((k + 2).factorial)) * |moments (k + 2)| ≤
+    exp (2 * σsq * s ^ 2) * (1 + 2 * σsq * s ^ 2) - 1 := by
 -- proof
   set u := 2 * σsq * s ^ 2 with hu_def
   have hu_pos : 0 < u := by positivity
@@ -353,7 +360,7 @@ lemma gamma_factorial_series_bound
     set g : ℕ → ℝ := fun k =>
       (√u) ^ (k + 2) / ↑(((k + 2) / 2).factorial)
     have hf_le_g : ∀ k, f k ≤ g k :=
-      fun k => series_term_bound_via_gamma σsq s hσ hs moments hmom_bound (k + 2) (by omega)
+      fun k => series_term_bound_via_gamma hσ hs hmom_bound (by omega)
     have hse : HasSum (fun n : ℕ => u ^ (n + 1) / ↑((n + 1).factorial)) (rexp u - 1) := by
       have hfull := NormedSpace.expSeries_div_hasSum_exp (𝔸 := ℝ) u
       rw [← Real.exp_eq_exp_ℝ] at hfull
@@ -396,7 +403,7 @@ lemma gamma_factorial_series_bound
       have hexp_neg : 1 - u ≤ rexp (-u) := by linarith [add_one_le_exp (-u)]
       have hprod : rexp u * rexp (-u) = 1 := by rw [← exp_add]; simp
       calc rexp u * (1 - √u) ≤ rexp u * (1 - u) := by
-        nlinarith [exp_pos u]
+            nlinarith [exp_pos u]
         _ ≤ 1 := by nlinarith [exp_pos u]
   ·
     rwa [tsum_eq_zero_of_not_summable hsumm]
@@ -406,7 +413,7 @@ noncomputable section
 [moment_bound_series_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma moment_bound_series_le
+private lemma moment_bound_series_le
   {σsq : ℝ}
   {s : ℝ}
   {moments : ℕ → ℝ}
@@ -417,19 +424,20 @@ lemma moment_bound_series_le
   (_hm0 : moments 0 = 1)
   (_hm1 : moments 1 = 0) :
 -- imply
-  1 + ∑' k : ℕ, (s ^ (k + 2) / ↑((k + 2).factorial)) * := by
+  1 + ∑' k : ℕ, (s ^ (k + 2) / ↑((k + 2).factorial)) * |moments (k + 2)| ≤
+    exp (2 * σsq * s ^ 2) * (1 + 2 * σsq * s ^ 2) := by
 -- proof
   set u := 2 * σsq * s ^ 2 with hu_def
   have hu_nn : 0 ≤ u := by positivity
   suffices hsuff : ∑' k : ℕ, (s ^ (k + 2) / ↑((k + 2).factorial)) * |moments (k + 2)| ≤
     exp u * (1 + u) - 1 by linarith
-  exact gamma_factorial_series_bound σsq hσ s hs moments hmom_bound
+  exact gamma_factorial_series_bound hσ hs hmom_bound
 
 /--
 [lemma_1_5_mgf_bound_from_tails](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma lemma_1_5_mgf_bound_from_tails
+private lemma lemma_1_5_mgf_bound_from_tails
   {_ : MeasurableSpace Ω}
   {μ : Measure Ω}
   {X : Ω → ℝ}
@@ -452,10 +460,10 @@ lemma lemma_1_5_mgf_bound_from_tails
   suffices h : ∫ ω, Real.exp (s * X ω) ∂μ ≤ Real.exp u * (1 + u) by
     calc ∫ ω, Real.exp (s * X ω) ∂μ
       ≤ Real.exp u * (1 + u) := h
-      _ ≤ Real.exp (2 * u) := exp_mul_one_add_le_exp_double u
+      _ ≤ Real.exp (2 * u) := exp_mul_one_add_le_exp_double
       _ = Real.exp (4 * σsq * s ^ 2) := by
         congr 1; rw [hu_def]; ring
-  have hB := mgf_taylor_interchange hX_meas hX_exp_int s
+  have hB := mgf_taylor_interchange (s := s) hX_meas hX_exp_int
   set moments : ℕ → ℝ := fun k => ∫ ω, (X ω) ^ k ∂μ with hmoments_def
   have hm0 : moments 0 = 1 := by
     simp only [hmoments_def, pow_zero]
@@ -467,7 +475,7 @@ lemma lemma_1_5_mgf_bound_from_tails
     |moments k| ≤ (2 * σsq) ^ ((k : ℝ) / 2) * ↑k * Real.Gamma (↑k / 2) := by
     intro k hk
     have h_int_k : Integrable (fun ω => (X ω) ^ k) μ :=
-      integrable_pow_of_exp_integrable hX_meas hX_exp_int k
+      integrable_pow_of_exp_integrable (k := k) hX_meas hX_exp_int
     have h_triangle : |moments k| ≤ ∫ ω, |X ω| ^ k ∂μ := by
       have h1 : ‖∫ ω, (X ω) ^ k ∂μ‖ ≤ ∫ ω, ‖(X ω) ^ k‖ ∂μ :=
         norm_integral_le_integral_norm _
@@ -490,7 +498,7 @@ lemma lemma_1_5_mgf_bound_from_tails
       congr 1; ext ω; rw [h_pow_eq]
     have hL14 : ∫⁻ ω, ENNReal.ofReal (|X ω| ^ (↑k : ℝ)) ∂μ ≤
       ENNReal.ofReal ((2 * σsq) ^ ((↑k : ℝ)/2) * ↑k * Real.Gamma (↑k/2)) :=
-      lemma_1_4_moment_bound hσ hX_meas hX_tail k hk
+      lemma_1_4_moment_bound hσ hX_meas hX_tail hk
     have hRHS_nn : (0 : ℝ) ≤ (2 * σsq) ^ ((↑k : ℝ) / 2) * ↑k * Real.Gamma (↑k / 2) := by
       apply mul_nonneg
       · apply mul_nonneg
@@ -504,7 +512,7 @@ lemma lemma_1_5_mgf_bound_from_tails
         ENNReal.toReal_mono ENNReal.ofReal_ne_top hL14
       _ = (2 * σsq) ^ ((↑k : ℝ) / 2) * ↑k * Real.Gamma (↑k / 2) :=
         ENNReal.toReal_ofReal hRHS_nn
-  have hC := moment_bound_series_le σsq hσ s hs moments hmom_bound hm0 hm1
+  have hC := moment_bound_series_le hσ hs hmom_bound hm0 hm1
   rw [hB]
   set f : ℕ → ℝ := fun k => (s ^ k / ↑k.factorial) * moments k with hf_def
   have hsumm : Summable f := by
@@ -558,7 +566,7 @@ lemma lemma_1_5_mgf_bound_from_tails
 [lemma_1_5_implies_subgaussian](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma lemma_1_5_implies_subgaussian
+private lemma lemma_1_5_implies_subgaussian
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]
@@ -576,7 +584,7 @@ lemma lemma_1_5_implies_subgaussian
 -- proof
   refine ⟨hX_int, hX_mean, hX_exp_int, fun s => ?_⟩
   by_cases hs_pos : 0 < s
-  · have h := lemma_1_5_mgf_bound_from_tails inferInstance hσ hX_int hX_mean hX_meas hX_tail hX_exp_int s hs_pos
+  · have h := lemma_1_5_mgf_bound_from_tails (s := s) inferInstance hσ hX_int hX_mean hX_meas hX_tail hX_exp_int hs_pos
     calc ∫ ω, exp (s * X ω) ∂μ
       ≤ exp (4 * σsq * s ^ 2) := h
       _ = exp (8 * σsq * s ^ 2 / 2) := by ring_nf
@@ -599,9 +607,9 @@ lemma lemma_1_5_implies_subgaussian
         have : (fun ω => exp (r * (-X ω))) = (fun ω => exp ((-r) * X ω)) := by
           ext ω; ring_nf
         rw [this]; exact hX_exp_int (-r)
-      have h := lemma_1_5_mgf_bound_from_tails inferInstance hσ hX_int.neg
+      have h := lemma_1_5_mgf_bound_from_tails (s := -s) inferInstance hσ hX_int.neg
         (by simp [integral_neg, hX_mean]) hX_meas.neg hX_neg_tail hX_neg_exp_int
-        (-s) (neg_pos.mpr hs_neg)
+        (neg_pos.mpr hs_neg)
       calc ∫ ω, exp ((-s) * (-X ω)) ∂μ
         ≤ exp (4 * σsq * (-s) ^ 2) := h
         _ = exp (8 * σsq * s ^ 2 / 2) := by ring_nf
@@ -611,7 +619,7 @@ end
 [integrable_of_exp_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Lemma_1_5.lean)
 -/
 @[path]
-lemma integrable_of_exp_integrable
+private lemma integrable_of_exp_integrable
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   {X : Ω → ℝ}
@@ -621,9 +629,9 @@ lemma integrable_of_exp_integrable
 -- imply
   Integrable X μ := by
 -- proof
-  have := integrable_pow_of_exp_integrable hX_meas hX_exp_int 1
+  have := integrable_pow_of_exp_integrable (k := 1) hX_meas hX_exp_int
   simpa [pow_one] using this
-end SubGaussianTailBound
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-10

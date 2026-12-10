@@ -1,7 +1,7 @@
 module
 
 public import Class.AlgebraicCurve_DivisorPushPull
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.RingTheory.RamificationInertia.Basic
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.Algebra.Polynomial.Lifts

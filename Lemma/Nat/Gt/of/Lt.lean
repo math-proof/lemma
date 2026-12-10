@@ -17,7 +17,6 @@ private lemma main
   exact h
 
 
-@[path]
 private lemma reverse.given
   {a x : ℝ}
 -- given

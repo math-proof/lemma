@@ -1,4 +1,5 @@
 import Mathlib
+-- updated on 2026-12-10
 import Initialize.Tactic.Attr.Basic
 open scoped BigOperators
 open scoped MeasureTheory
@@ -9,7 +10,6 @@ namespace MetaMathlibExt
 /--
 [kh_ae_all_of_finset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_ae_all_of_finset {Ω : Type*} [MeasurableSpace Ω] {μ : MeasureTheory.Measure Ω}
   {ι : Type*} {s : Finset ι} {p : ι → Ω → Prop}
   (h : ∀ i ∈ s, ∀ᵐ ω ∂μ, p i ω) : ∀ᵐ ω ∂μ, ∀ i ∈ s, p i ω := by
@@ -32,7 +32,6 @@ namespace MetaMathlibExt
 /--
 [kh_integral_rademacher_pow_even](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_integral_rademacher_pow_even {Ω : Type*} [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (X : Ω → ℝ) (hae : ∀ᵐ ω ∂μ, X ω = 1 ∨ X ω = -1) {n : ℕ} (hev : Even n) :
@@ -52,7 +51,6 @@ namespace MetaMathlibExt
 /--
 [kh_integral_rademacher_pow_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_integral_rademacher_pow_odd {Ω : Type*} [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω)
   (X : Ω → ℝ) (hae : ∀ᵐ ω ∂μ, X ω = 1 ∨ X ω = -1)
@@ -72,7 +70,6 @@ namespace MetaMathlibExt
 /--
 [kh_integrable_rademacher_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_integrable_rademacher_pow {Ω : Type*} [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (X : Ω → ℝ) (hX : Measurable X) (hae : ∀ᵐ ω ∂μ, X ω = 1 ∨ X ω = -1) (n : ℕ) :
@@ -95,7 +92,6 @@ namespace MetaMathlibExt
 /--
 [kh_second_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_second_moment (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (ε : Fin N → Ω → ℝ)
@@ -185,7 +181,6 @@ namespace MetaMathlibExt
 /--
 [kh_even_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_even_moment (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (ε : Fin N → Ω → ℝ)
@@ -255,11 +250,12 @@ private lemma kh_even_moment (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [Measura
       refine MeasureTheory.Integrable.of_bound hae'
         (|a j| ^ m * (∑ i ∈ s', |a i|) ^ (2 * k - m) * ‖((2 * k).choose m : ℝ)‖) ?_
       filter_upwards [hYb, hXb] with ω hY hX
-      calc ‖(a j * ε j ω) ^ m * (∑ i ∈ s', a i * ε i ω) ^ (2 * k - m)
-        * ((2 * k).choose m : ℝ)‖
-        ≤ ‖(a j * ε j ω)‖ ^ m * ‖(∑ i ∈ s', a i * ε i ω)‖ ^ (2 * k - m)
-          * ‖((2 * k).choose m : ℝ)‖ := by
-          rw [norm_mul, norm_mul, norm_pow, norm_pow]
+      calc
+        ‖(a j * ε j ω) ^ m * (∑ i ∈ s', a i * ε i ω) ^ (2 * k - m)
+          * ((2 * k).choose m : ℝ)‖
+          ≤ ‖(a j * ε j ω)‖ ^ m * ‖(∑ i ∈ s', a i * ε i ω)‖ ^ (2 * k - m)
+            * ‖((2 * k).choose m : ℝ)‖ := by
+            rw [norm_mul, norm_mul, norm_pow, norm_pow]
         _ ≤ |a j| ^ m * (∑ i ∈ s', |a i|) ^ (2 * k - m)
           * ‖((2 * k).choose m : ℝ)‖ := by
           gcongr
@@ -381,13 +377,14 @@ private lemma kh_even_moment (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [Measura
       have htau_nonneg : (0 : ℝ) ≤ (∑ i ∈ s', (a i) ^ 2) :=
         Finset.sum_nonneg (fun i _ => by positivity)
       rw [hEY]
-      calc ((2 * k).choose (2 * t) : ℝ) * ((a j) ^ (2 * t)
-        * (MeasureTheory.integral μ
-          (fun ω => (∑ i ∈ s', a i * ε i ω) ^ (2 * k - 2 * t))))
-        ≤ ((2 * k).choose (2 * t) : ℝ) * ((a j) ^ (2 * t)
-          * ((Nat.factorial (2 * (k - t)) : ℝ) * (((∑ i ∈ s', (a i) ^ 2)) ^ (k - t)))) := by
-          apply mul_le_mul_of_nonneg_left _ hnonneg1
-          apply mul_le_mul_of_nonneg_left hEX hnonneg2
+      calc
+        ((2 * k).choose (2 * t) : ℝ) * ((a j) ^ (2 * t)
+          * (MeasureTheory.integral μ
+            (fun ω => (∑ i ∈ s', a i * ε i ω) ^ (2 * k - 2 * t))))
+          ≤ ((2 * k).choose (2 * t) : ℝ) * ((a j) ^ (2 * t)
+            * ((Nat.factorial (2 * (k - t)) : ℝ) * (((∑ i ∈ s', (a i) ^ 2)) ^ (k - t)))) := by
+            apply mul_le_mul_of_nonneg_left _ hnonneg1
+            apply mul_le_mul_of_nonneg_left hEX hnonneg2
         _ = ((((2 * k).choose (2 * t) : ℝ) * (Nat.factorial (2 * (k - t)) : ℝ))
           * (((((a j) ^ 2)) ^ t) * (((∑ i ∈ s', (a i) ^ 2)) ^ (k - t)))) := by
           rw [hpow_a]; ring
@@ -497,13 +494,14 @@ private lemma kh_even_moment (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [Measura
             * (MeasureTheory.integral μ
               (fun ω => (∑ i ∈ s', a i * ε i ω) ^ (2 * k - m)))))
       rwa [← h1, hsum_odd_zero, add_zero, ← himage]
-    calc MeasureTheory.integral μ
-      (fun ω => ((∑ i ∈ insert j s', a i * ε i ω) ^ (2 * k)))
-      = ∑ m ∈ Finset.range (2 * k + 1),
-        (((2 * k).choose m : ℝ)
-          * ((MeasureTheory.integral μ (fun ω => (a j * ε j ω) ^ m))
-            * (MeasureTheory.integral μ
-              (fun ω => (∑ i ∈ s', a i * ε i ω) ^ (2 * k - m))))) := hInt_eq
+    calc
+      MeasureTheory.integral μ
+        (fun ω => ((∑ i ∈ insert j s', a i * ε i ω) ^ (2 * k)))
+        = ∑ m ∈ Finset.range (2 * k + 1),
+          (((2 * k).choose m : ℝ)
+            * ((MeasureTheory.integral μ (fun ω => (a j * ε j ω) ^ m))
+              * (MeasureTheory.integral μ
+                (fun ω => (∑ i ∈ s', a i * ε i ω) ^ (2 * k - m))))) := hInt_eq
       _ = ∑ t ∈ Finset.range (k + 1),
         (((2 * k).choose (2 * t) : ℝ)
           * ((MeasureTheory.integral μ (fun ω => (a j * ε j ω) ^ (2 * t)))
@@ -533,7 +531,6 @@ namespace MetaMathlibExt
 /--
 [kh_S_meas](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_S_meas (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (ε : Fin N → Ω → ℝ) (hmeas : ∀ i, Measurable (ε i)) :
   Measurable (fun ω => ∑ i, a i * ε i ω) :=
@@ -546,7 +543,6 @@ namespace MetaMathlibExt
 /--
 [kh_S_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_S_bound (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω)
   (ε : Fin N → Ω → ℝ) (hae : ∀ i, ∀ᵐ ω ∂μ, ε i ω = 1 ∨ ε i ω = -1) :
@@ -570,7 +566,6 @@ namespace MetaMathlibExt
 /--
 [kh_S_memlp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_S_memlp (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (ε : Fin N → Ω → ℝ) (hmeas : ∀ i, Measurable (ε i))
@@ -586,7 +581,6 @@ namespace MetaMathlibExt
 /--
 [kh_ebridge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_ebridge (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω)
   (ε : Fin N → Ω → ℝ)
@@ -621,7 +615,6 @@ namespace MetaMathlibExt
 /--
 [kh_lyapunov](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_lyapunov (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (ε : Fin N → Ω → ℝ)
@@ -647,7 +640,6 @@ namespace MetaMathlibExt
 /--
 [kh_mom_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_mom_two (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω) [MeasureTheory.IsProbabilityMeasure μ]
   (ε : Fin N → Ω → ℝ)
@@ -670,7 +662,6 @@ namespace MetaMathlibExt
 /--
 [kh_rpowint_eq_powint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_rpowint_eq_powint (N : ℕ) (a : Fin N → ℝ) (Ω : Type*) [MeasurableSpace Ω]
   (μ : MeasureTheory.Measure Ω)
   (ε : Fin N → Ω → ℝ) (k : ℕ) :
@@ -687,7 +678,6 @@ namespace MetaMathlibExt
 /--
 [kh_ennreal_split](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 private lemma kh_ennreal_split (e : ENNReal) {u v : ℝ} (hu : 0 < u) (hv : 0 < v)
   (he : e ≠ ⊤) : e ^ u * e ^ v = e ^ (u + v) := by
   by_cases h0 : e = 0
@@ -703,7 +693,6 @@ namespace MetaMathlibExt
 /--
 [khintchine_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/KhintchineInequality.lean)
 -/
-@[path]
 lemma khintchine_inequality
   :
 -- imply
@@ -751,12 +740,12 @@ lemma khintchine_inequality
         (fun ω => Real.rpow_nonneg (abs_nonneg _) p))
     by_cases hσ : ∑ i, (a i) ^ 2 = 0
     · have ha0 : ∀ i, a i = 0 := by
-      have h := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ)
-        (fun i _ => by positivity : ∀ i ∈ Finset.univ, (0 : ℝ) ≤ (a i) ^ 2)).mp
-        hσ
-      intro i
-      have hi := h i (Finset.mem_univ i)
-      exact (pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hi
+        have h := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ)
+          (fun i _ => by positivity : ∀ i ∈ Finset.univ, (0 : ℝ) ≤ (a i) ^ 2)).mp
+          hσ
+        intro i
+        have hi := h i (Finset.mem_univ i)
+        exact (pow_eq_zero_iff (by norm_num : (2 : ℕ) ≠ 0)).mp hi
       have hM0 : MeasureTheory.integral μ (fun ω => |∑ i, a i * ε i ω| ^ p)
         = 0 := by
         have heq : (fun ω => |∑ i, a i * ε i ω| ^ p) = fun _ => (0 : ℝ) := by
@@ -771,7 +760,7 @@ lemma khintchine_inequality
       rw [hσ, Real.sqrt_zero, hN0]
       exact ⟨by simp, by simp⟩
     · have hσpos : (0 : ℝ) < ∑ i, (a i) ^ 2 :=
-      lt_of_le_of_ne hσnn (Ne.symm hσ)
+        lt_of_le_of_ne hσnn (Ne.symm hσ)
       have hN2 := kh_mom_two N a Ω μ ε hmeas hae hmean hindep
       have hlower : min (1:ℝ) (24 ^ (-((2 - p) / p)))
         * Real.sqrt (∑ i, (a i) ^ 2)
@@ -806,7 +795,8 @@ lemma khintchine_inequality
             (kh_S_meas N a Ω ε hmeas).aemeasurable.enorm
           have hetop : ∀ ω, ‖(∑ i, a i * ε i ω)‖ₑ ≠ ⊤ := by
             intro ω
-            rwa [Real.enorm_eq_ofReal_abs]
+            rw [Real.enorm_eq_ofReal_abs]
+            exact ENNReal.ofReal_ne_top
           have hHoelder := ENNReal.lintegral_mul_norm_pow_le (μ := μ)
             (f := fun ω => ‖(∑ i, a i * ε i ω)‖ₑ ^ p)
             (g := fun ω => ‖(∑ i, a i * ε i ω)‖ₑ ^ (4 : ℝ))
@@ -1041,13 +1031,14 @@ lemma khintchine_inequality
               (fun ω => |∑ i, a i * ε i ω| ^ p)) ^ (1 / p))
               ^ (p * (2 / (4 - p))) := by
             rw [hRHS, hE1, hE2, hMp_eq]
-            calc 24 ^ (-2 * ((2 - p) / (4 - p)))
-              * (∑ i, (a i) ^ 2) ^ (1 - 2 * ((2 - p) / (4 - p)))
-              ≤ 24 ^ (-((2 - p) / (4 - p)))
-                * (∑ i, (a i) ^ 2) ^ (1 - 2 * ((2 - p) / (4 - p))) := by
-                apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg hσnn _)
-                apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
-                linarith [hq'pos]
+            calc
+              24 ^ (-2 * ((2 - p) / (4 - p)))
+                * (∑ i, (a i) ^ 2) ^ (1 - 2 * ((2 - p) / (4 - p)))
+                ≤ 24 ^ (-((2 - p) / (4 - p)))
+                  * (∑ i, (a i) ^ 2) ^ (1 - 2 * ((2 - p) / (4 - p))) := by
+                  apply mul_le_mul_of_nonneg_right _ (Real.rpow_nonneg hσnn _)
+                  apply Real.rpow_le_rpow_of_exponent_le (by norm_num)
+                  linarith [hq'pos]
               _ = (∑ i, (a i) ^ 2) ^ (1 - 2 * ((2 - p) / (4 - p)))
                 * 24 ^ (-((2 - p) / (4 - p))) := by ring
               _ ≤ (MeasureTheory.integral μ
@@ -1079,9 +1070,9 @@ lemma khintchine_inequality
             * Real.sqrt (∑ i, (a i) ^ 2) :=
             le_mul_of_one_le_left hsqrt_nonneg hB_ge1
         · have hkR : (1 : ℝ) ≤ (⌈p / 2⌉₊ : ℝ) := by
-          have h1 : (1 : ℝ) < p / 2 := by linarith
-          have h2 : p / 2 ≤ (⌈p / 2⌉₊ : ℝ) := Nat.le_ceil _
-          linarith
+            have h1 : (1 : ℝ) < p / 2 := by linarith
+            have h2 : p / 2 ≤ (⌈p / 2⌉₊ : ℝ) := Nat.le_ceil _
+            linarith
           have hk1 : 1 ≤ ⌈p / 2⌉₊ := by exact_mod_cast hkR
           have hkne : (⌈p / 2⌉₊ : ℝ) ≠ 0 :=
             ne_of_gt (lt_of_lt_of_le (by norm_num) hkR)
@@ -1149,7 +1140,7 @@ lemma khintchine_inequality
               apply mul_le_mul_of_nonneg_right _ hsqrt_nonneg
               exact le_max_right _ _
       exact ⟨hlower, hupper⟩
-end
+end MetaMathlibExt
 
 
 

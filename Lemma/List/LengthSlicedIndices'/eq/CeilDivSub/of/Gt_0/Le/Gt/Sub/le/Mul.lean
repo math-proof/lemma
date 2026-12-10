@@ -8,7 +8,7 @@ public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.Nat.AddMul.eq.MulAdd_1
 public import Lemma.Nat.NotLt.is.Ge
 public import Lemma.Nat.LeCoeS.is.Le
-public import Theorem.Nat.EqSubAdd
+public import Lemma.Nat.EqSubAdd
 public import Lemma.Int.SubSub
 public import Lemma.Nat.SubSub
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Gt

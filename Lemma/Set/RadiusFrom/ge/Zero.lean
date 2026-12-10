@@ -8,10 +8,10 @@ open Set Filter Topology
 [radiusFrom_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma radiusFrom_nonneg
+private lemma radiusFrom_nonneg
   [MetricSpace M]
-  {x : M}
-  {Y : Set M} :
+  (x : M)
+  (Y : Set M) :
 -- imply
   0 ≤ radiusFrom x Y := by
 -- proof
@@ -22,10 +22,10 @@ lemma radiusFrom_nonneg
 [bddAbove_dist_range](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma bddAbove_dist_range
+private lemma bddAbove_dist_range
   [MetricSpace M]
-  {x : M}
-  {Y : Set M}
+  (x : M)
+  (Y : Set M)
 -- given
   (hbd : Bornology.IsBounded Y) :
 -- imply
@@ -42,9 +42,9 @@ lemma bddAbove_dist_range
 [dist_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma dist_le_radiusFrom
+private lemma dist_le_radiusFrom
   [MetricSpace M]
-  {x : M}
+  (x : M)
   {Y : Set M}
   {y : M}
 -- given
@@ -59,9 +59,9 @@ lemma dist_le_radiusFrom
 [circumradius_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma circumradius_nonneg
+private lemma circumradius_nonneg
   [MetricSpace M]
-  {Y : Set M} :
+  (Y : Set M) :
 -- imply
   0 ≤ circumradius Y := by
 -- proof
@@ -73,10 +73,10 @@ lemma circumradius_nonneg
 [circumradius_le_radiusFrom](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma circumradius_le_radiusFrom
+private lemma circumradius_le_radiusFrom
   [MetricSpace M]
-  {x : M}
-  {Y : Set M} :
+  (x : M)
+  (Y : Set M) :
 -- imply
   circumradius Y ≤ radiusFrom x Y :=
 -- proof
@@ -86,13 +86,12 @@ lemma circumradius_le_radiusFrom
 [isometry_radiusFrom_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma isometry_radiusFrom_eq
+private lemma isometry_radiusFrom_eq
   [MetricSpace M]
-  {φ : M → M}
-  {x : M}
-  {Y : Set M}
--- given
-  (hφ : Isometry φ) :
+  (φ : M → M)
+  (hφ : Isometry φ)
+  (x : M)
+  (Y : Set M) :
 -- imply
   radiusFrom (φ x) (φ '' Y) = radiusFrom x Y := by
 -- proof
@@ -111,14 +110,13 @@ lemma isometry_radiusFrom_eq
 [circumcenter_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma circumcenter_exists
-  [MetricSpace M]
-  {M : Type*}
+private lemma circumcenter_exists
+  (M : Type*)
   [MetricSpace M]
   [CompleteSpace M]
-  {Y : Set M}
 -- given
   (hNCI : NegativeCurvatureInequality M)
+  (Y : Set M)
   (hne : Y.Nonempty)
   (hbd : Bornology.IsBounded Y) :
 -- imply
@@ -202,7 +200,8 @@ lemma circumcenter_exists
     unfold radiusFrom; apply ciSup_le; intro ⟨y, hy⟩
     exact le_of_tendsto_of_tendsto
       (hc.dist tendsto_const_nhds)
-      (by have h := @tendsto_one_div_add_atTop_nhds_zero_nat ℝ _ _ _ _
+      (by
+        have h := @tendsto_one_div_add_atTop_nhds_zero_nat ℝ _ _ _ _
         have := Filter.Tendsto.add (show Tendsto (fun _ : ℕ => r) atTop (nhds r) from
           tendsto_const_nhds) h
         rwa [add_zero] at this)
@@ -216,16 +215,15 @@ lemma circumcenter_exists
 [circumcenter_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma circumcenter_unique
+private lemma circumcenter_unique
+  (M : Type*)
   [MetricSpace M]
-  {M : Type*}
-  [MetricSpace M]
-  {Y : Set M}
-  {c₁ c₂ : M}
 -- given
   (hNCI : NegativeCurvatureInequality M)
+  (Y : Set M)
   (hne : Y.Nonempty)
   (hbd : Bornology.IsBounded Y)
+  (c₁ c₂ : M)
   (h₁ : IsCircumcenter c₁ Y)
   (h₂ : IsCircumcenter c₂ Y) :
 -- imply
@@ -263,14 +261,14 @@ lemma circumcenter_unique
 [stable_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma stable_image_eq
+private lemma stable_image_eq
   [MetricSpace M]
   [Group G]
-  {act : IsometricAction G M}
-  {Y : Set M}
-  {g : G}
+  (act : IsometricAction G M)
+  (Y : Set M)
 -- given
-  (hstab : act.IsStable Y) :
+  (hstab : act.IsStable Y)
+  (g : G) :
 -- imply
   act.smul g '' Y = Y := by
 -- proof
@@ -284,8 +282,7 @@ lemma stable_image_eq
 [BruhatTitsFixedPoint](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/Building/BruhatTitsFixedPoint.lean)
 -/
 @[path]
-lemma BruhatTitsFixedPoint
-  [MetricSpace M]
+private lemma BruhatTitsFixedPoint
   {M : Type*}
   [MetricSpace M]
   [CompleteSpace M]
@@ -306,11 +303,12 @@ lemma BruhatTitsFixedPoint
   have hgc : IsCircumcenter (act.smul g c) Y := by
     unfold IsCircumcenter
     calc radiusFrom (act.smul g c) Y
-      = radiusFrom (act.smul g c) (act.smul g '' Y) := by
-        rw [stable_image_eq act Y hstab g]
+        = radiusFrom (act.smul g c) (act.smul g '' Y) := by
+          rw [stable_image_eq act Y hstab g]
       _ = radiusFrom c Y := isometry_radiusFrom_eq (act.smul g) (act.isometry_smul g) c Y
       _ = circumradius Y := hc
   exact (circumcenter_unique M hNCI Y hne hbd c (act.smul g c) hc hgc).symm
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

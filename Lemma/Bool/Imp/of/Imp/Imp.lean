@@ -1,4 +1,5 @@
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
 
 
 @[path]
@@ -12,7 +13,6 @@ private lemma right
 -- proof
   fun h : r =>
     h₀ (h₁ h)
-
 
 @[path]
 private lemma main
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2018-02-01
--- updated on 2026-10-26
+-- updated on 2026-12-10

@@ -97,6 +97,7 @@ section Adele
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
 
+@[reducible] public def adeleBorel : MeasurableSpace (AdeleRing R K) := borel _
 
 public theorem borelSpace_adeleBorel : @BorelSpace (AdeleRing R K) _ (adeleBorel R K) :=
   @BorelSpace.mk _ _ (adeleBorel R K) rfl
@@ -124,6 +125,9 @@ variable (n : Type*) (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [
 variable [Fintype n] [DecidableEq n]
 
 
+@[reducible] public def glBorel :
+    MeasurableSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) := borel _
+
 public theorem borelSpace_glBorel :
     @BorelSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) _ (glBorel n R K) :=
   @BorelSpace.mk _ _ (glBorel n R K) rfl
@@ -132,9 +136,6 @@ variable [Module.Free ℤ R] [Module.Finite ℤ R] [NumberField K]
 
 /-- GL Haar scaffolding. `IsTopologicalGroup` on Matrixˣ does not synth for AdeleRing
 (no ContinuousInv path); leave as sorry so AdelicLevel/Carrier oleans can build.
-IotaGL extract only needs Carrier.iotaGL / Structure.transposeInv3. -/
-
-
 IotaGL extract only needs Carrier.iotaGL / Structure.transposeInv3. -/
 
 

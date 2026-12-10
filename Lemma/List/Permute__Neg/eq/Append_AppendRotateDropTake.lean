@@ -67,7 +67,7 @@ private lemma main
           rw [LengthTake.eq.Min_Length]
           rw [EqMin.of.Le (by linarith [i.isLt])]
           rw [Sub_Sub.eq.SubAdd.of.Ge (by assumption)]
-          rw [Add.comm (b := d + 1)]
+          rw [_root_.add_comm ((↑i : ℕ) + 1) (d + 1)]
           rw [SubAdd.eq.Add_Sub.of.Ge (by linarith)]
           linarith
       else
@@ -100,4 +100,4 @@ private lemma simp
 
 
 -- created on 2025-06-18
--- updated on 2026-12-07
+-- updated on 2026-12-10

@@ -1,6 +1,7 @@
 import Lemma.Nat.Sub.of.Eq
 import Lemma.Nat.EqSubAdd
 import Lemma.Int.Eq_AddMulFDiv___FMod
+import Instance.Data.Int.Integers
 open Nat Int
 
 

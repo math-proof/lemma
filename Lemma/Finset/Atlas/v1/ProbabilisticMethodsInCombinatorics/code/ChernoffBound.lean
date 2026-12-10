@@ -9,7 +9,6 @@ namespace ChernoffBound
 /--
 [chernoff_bound_bounded_rv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/ChernoffBound.lean)
 -/
-@[path]
 lemma chernoff_bound_bounded_rv
   {mΩ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -44,7 +43,6 @@ lemma chernoff_bound_bounded_rv
       simp only [NNReal.coe_one, mul_one, mul_pow,
         Real.sq_sqrt (Nat.cast_nonneg' n)]
       field_simp
-set_option maxHeartbeats 400000 in
 
 end ChernoffBound
 
@@ -53,7 +51,6 @@ namespace ChernoffBound
 /--
 [chernoff_bernoulli_upper_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/ChernoffBound.lean)
 -/
-@[path]
 lemma chernoff_bernoulli_upper_tail
   {mΩ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -131,7 +128,6 @@ lemma chernoff_bernoulli_upper_tail
       congr 1
       simp only [mul_one, mul_pow, Real.sq_sqrt (Nat.cast_nonneg' n)]
       field_simp
-set_option maxHeartbeats 400000 in
 
 end ChernoffBound
 
@@ -140,7 +136,6 @@ namespace ChernoffBound
 /--
 [chernoff_bernoulli_lower_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/ChernoffBound.lean)
 -/
-@[path]
 lemma chernoff_bernoulli_lower_tail
   {mΩ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -226,7 +221,6 @@ namespace ChernoffBound
 /--
 [chernoff_bernoulli_tail](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/ChernoffBound.lean)
 -/
-@[path]
 lemma chernoff_bernoulli_tail
   {mΩ : MeasurableSpace Ω}
   {μ : Measure Ω}
@@ -249,3 +243,4 @@ end ChernoffBound
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

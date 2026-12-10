@@ -8,7 +8,6 @@ namespace Nat
 [ankeny_lattice_value_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 by both `m` and `k` (which are coprime since `m ∣ k + 1`) and below `2 * m * k`
 must equal `m * k`. -/
-@[path]
 private lemma ankeny_lattice_value_eq {m k : ℕ} (hm : 0 < m) (hk : 0 < k)
   (hmk : m ∣ k + 1) {b : ℤ} (hb : (k : ℤ) ∣ b ^ 2 + (m : ℤ))
   {R X T : ℤ} (hne : ¬ (R = 0 ∧ X = 0 ∧ T = 0))
@@ -123,7 +122,6 @@ namespace Nat
 /--
 [even_padicValInt_sq_add_mul_sq_of_not_isSquare](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 `X ^ 2 + d * T ^ 2` has even `p`-adic valuation. -/
-@[path]
 private lemma even_padicValInt_sq_add_mul_sq_of_not_isSquare {p : ℕ} [Fact p.Prime]
   {d : ℤ} (hd : ¬ IsSquare (-(d : ZMod p))) (X T : ℤ) :
   Even (padicValInt p (X ^ 2 + d * T ^ 2)) := by
@@ -246,7 +244,6 @@ namespace Nat
 [ankeny_exists_two_sq_of_rep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 with `m` squarefree and no prime factor of `k` congruent to `3 mod 4`,
 conclude `N` is a sum of two natural squares. -/
-@[path]
 private lemma ankeny_exists_two_sq_of_rep {m k : ℕ} (hm : Squarefree m)
   (hk : 0 < k) (hmk : m ∣ k + 1)
   (hk4 : ∀ p : ℕ, p.Prime → p ∣ k → p % 4 ≠ 3)
@@ -397,7 +394,6 @@ namespace Nat
 /--
 [isSquare_neg_of_one_mod_four_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 private lemma isSquare_neg_of_one_mod_four_case {q m : ℕ} [Fact q.Prime]
   (hq : q % 4 = 1) (hm : m % 4 = 1) (hdvd : m ∣ q + 1) :
   IsSquare (-((m : ℕ) : ZMod q)) ∧ (-((m : ℕ) : ZMod q)) ≠ 0 := by
@@ -453,7 +449,6 @@ namespace Nat
 /--
 [isSquare_neg_of_three_mod_eight_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 private lemma isSquare_neg_of_three_mod_eight_case {q m : ℕ} [Fact q.Prime]
   (hq : q % 4 = 1) (hm : m % 8 = 3) (hdvd : m ∣ 2 * q + 1) :
   IsSquare (-((m : ℕ) : ZMod q)) ∧ (-((m : ℕ) : ZMod q)) ≠ 0 := by
@@ -519,7 +514,6 @@ namespace Nat
 /--
 [isSquare_neg_of_two_mod_four_case](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 nonzero square in `ZMod q`. Here `m = 2 * m'` with `m'` odd. -/
-@[path]
 private lemma isSquare_neg_of_two_mod_four_case {q m : ℕ} [Fact q.Prime]
   (hm : m % 4 = 2) (hdvd : m ∣ q + 1) (hq8 : q % 8 = (m - 1) % 8) :
   q % 4 = 1 ∧ IsSquare (-((m : ℕ) : ZMod q))
@@ -607,7 +601,6 @@ namespace Nat
 /--
 [ankeny_coprime_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 private lemma ankeny_coprime_aux {a n : ℕ} (hodd : Odd a)
   (hcop : Nat.Coprime a n) : Nat.Coprime a (4 * n) := by
   have h2 : Nat.Coprime a 2 := by
@@ -631,7 +624,6 @@ namespace Nat
 /--
 [ankeny_dirichlet_prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 `q ≡ a (mod 4 * m)` exceeding `4 * m`. -/
-@[path]
 private lemma ankeny_dirichlet_prime {m a : ℕ} (hm : 0 < m)
   (hcop : Nat.Coprime a (4 * m)) :
   ∃ q : ℕ, q.Prime ∧ (4 * m) < q ∧ q % (4 * m) = a % (4 * m) := by
@@ -650,7 +642,6 @@ namespace Nat
 /--
 [ankeny_sq_root_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 private lemma ankeny_sq_root_mod {q m : ℕ} [NeZero q]
   (hsq : IsSquare (-((m : ℕ) : ZMod q))) :
   ∃ b₀ : ℤ, (q : ℤ) ∣ b₀ ^ 2 + (m : ℤ) := by
@@ -670,7 +661,6 @@ namespace Nat
 /--
 [volume_setOf_sum_sq_lt_fin_three](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 openness. It is the preimage of the Euclidean ball under `WithLp.toLp`. -/
-@[path]
 private lemma volume_setOf_sum_sq_lt_fin_three {r : ℝ} (hr : 0 < r) :
   MeasureTheory.volume {x : Fin 3 → ℝ | ∑ i, (x i) ^ 2 < r ^ 2}
     = ENNReal.ofReal r ^ 3 * ENNReal.ofReal (Real.pi * 4 / 3)
@@ -718,7 +708,6 @@ namespace Nat
 [exists_int_ne_zero_sum_sq_mulVec_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 determinant sends some nonzero integer vector into the ball of radius `r`,
 provided `8 * |det M| < (π * 4 / 3) * r ^ 3`. -/
-@[path]
 private lemma exists_int_ne_zero_sum_sq_mulVec_lt
   (M : Matrix (Fin 3) (Fin 3) ℝ) (hdet : M.det ≠ 0)
   (r : ℝ) (hr : 0 < r)
@@ -809,7 +798,6 @@ namespace Nat
 [ankeny_exists_small_lattice_point](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 there are integers `R, X, T`, not all zero, with `m ∣ R - X`, `k ∣ X - b * T`
 and `k * R ^ 2 + X ^ 2 + m * T ^ 2 < 2 * m * k`. -/
-@[path]
 private lemma ankeny_exists_small_lattice_point {m k : ℕ} (hm : 0 < m) (hk : 0 < k)
   (b : ℤ) :
   ∃ R X T : ℤ, ¬ (R = 0 ∧ X = 0 ∧ T = 0) ∧ (m : ℤ) ∣ R - X ∧ (k : ℤ) ∣ X - b * T ∧
@@ -945,7 +933,6 @@ namespace Nat
 [ankeny_exists_three_sq_of_aux](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 `k ∣ b ^ 2 + m`, no prime factor of `k` is `3 mod 4`), the small lattice value
 `m * k` yields `m` as a sum of three natural squares. -/
-@[path]
 private lemma ankeny_exists_three_sq_of_aux {m k : ℕ} (hm : Squarefree m)
   (hk : 0 < k) (hmk : m ∣ k + 1) {b : ℤ} (hb : (k : ℤ) ∣ b ^ 2 + (m : ℤ))
   (hk4 : ∀ p : ℕ, p.Prime → p ∣ k → p % 4 ≠ 3) :
@@ -987,7 +974,6 @@ namespace Nat
 [ankeny_exists_aux_modulus](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 `m % 8 ∈ {1, 2, 3, 5, 6}` there are `k > 0` and `b` with `m ∣ k + 1`,
 `k ∣ b ^ 2 + m`, and no prime factor of `k` is `3 mod 4`. -/
-@[path]
 private lemma ankeny_exists_aux_modulus {m : ℕ} (hm : 0 < m)
   (hmod : m % 8 = 1 ∨ m % 8 = 2 ∨ m % 8 = 3 ∨ m % 8 = 5 ∨ m % 8 = 6) :
   ∃ k : ℕ, 0 < k ∧ ∃ b : ℤ, m ∣ k + 1 ∧ (k : ℤ) ∣ b ^ 2 + (m : ℤ)
@@ -1176,7 +1162,6 @@ namespace Nat
 /--
 [exists_three_sq_of_squarefree_of_mod_eight_ne_seven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 natural squares. -/
-@[path]
 private lemma exists_three_sq_of_squarefree_of_mod_eight_ne_seven {m : ℕ}
   (hm : Squarefree m) (h7 : m % 8 ≠ 7) :
   ∃ x y z : ℕ, x ^ 2 + y ^ 2 + z ^ 2 = m := by
@@ -1211,7 +1196,6 @@ namespace Nat
 /--
 [odd_mod_eight](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 private lemma odd_mod_eight {c : ℕ} (h : Odd c) :
   c % 8 = 1 ∨ c % 8 = 3 ∨ c % 8 = 5 ∨ c % 8 = 7 := by
   obtain ⟨t, ht⟩ := h
@@ -1224,7 +1208,6 @@ namespace Nat
 /--
 [exists_three_squares_of_not_four_pow_mul_eight_mul_add_seven](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/QuadraticForms/LegendreThreeSquare.lean)
 -/
-@[path]
 lemma exists_three_squares_of_not_four_pow_mul_eight_mul_add_seven
   (n : Nat)
 -- given

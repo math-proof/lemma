@@ -1,5 +1,6 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
+import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Prop_1_1
 open MeasureTheory Set Real Filter Topology ProbabilityTheory ENNReal
 
 
@@ -8,7 +9,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianPDFReal_zero_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianPDFReal_zero_one
   {x : ℝ} :
 -- imply
@@ -24,7 +24,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianReal_Iio_neg_eq_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianReal_Iio_neg_eq_Ioi
   {t : ℝ} :
 -- imply
@@ -43,7 +42,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_upper](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_upper
   {t : ℝ}
 -- given
@@ -62,7 +60,7 @@ lemma proposition_1_1_mills_prob_upper
   rw [h_eq]
   calc (√(2 * π))⁻¹ * ∫ x in Ioi t, rexp (-(x ^ 2 / 2))
     ≤ (√(2 * π))⁻¹ * (t⁻¹ * rexp (-(t ^ 2 / 2))) :=
-      mul_le_mul_of_nonneg_left (proposition_1_1_mills_inequality t ht) (by positivity)
+      mul_le_mul_of_nonneg_left (proposition_1_1_mills_inequality ht) (by positivity)
     _ = (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2)) := by ring
 
 end Rigollet.Chapter1
@@ -72,7 +70,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_lower](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_lower
   {t : ℝ}
 -- given
@@ -81,7 +78,7 @@ lemma proposition_1_1_mills_prob_lower
   gaussianReal 0 1 (Iio (-t)) ≤ ENNReal.ofReal ((√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) := by
 -- proof
   rw [gaussianReal_Iio_neg_eq_Ioi]
-  exact proposition_1_1_mills_prob_upper t ht
+  exact proposition_1_1_mills_prob_upper ht
 
 end Rigollet.Chapter1
 
@@ -90,7 +87,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_abs](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_abs
   {t : ℝ}
 -- given
@@ -115,7 +111,7 @@ lemma proposition_1_1_mills_prob_abs
     simp only [mem_Ioi, mem_Iio] at h1 h2; linarith
   rw [measure_union hdisj measurableSet_Iio]
   rw [gaussianReal_Iio_neg_eq_Ioi]
-  have hupper := proposition_1_1_mills_prob_upper t ht
+  have hupper := proposition_1_1_mills_prob_upper ht
   have hnn : 0 ≤ (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2)) := by positivity
   calc gaussianReal 0 1 (Ioi t) + gaussianReal 0 1 (Ioi t)
     ≤ ENNReal.ofReal ((√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / 2))) +
@@ -133,7 +129,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianReal_shift_Ioi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianReal_shift_Ioi
   {m : ℝ}
   {v : NNReal}
@@ -154,7 +149,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianReal_shift_Iio](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianReal_shift_Iio
   {m : ℝ}
   {v : NNReal}
@@ -175,7 +169,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianReal_zero_scale_Ioi_div](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianReal_zero_scale_Ioi_div
   {σ t : ℝ}
 -- given
@@ -198,7 +191,6 @@ namespace Rigollet.Chapter1
 /--
 [gaussianReal_zero_Iio_neg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussianReal_zero_Iio_neg
   {v : NNReal}
   {s : ℝ} :
@@ -218,7 +210,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_upper_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_upper_general
   {m : ℝ}
   {σ : ℝ}
@@ -229,9 +220,10 @@ lemma proposition_1_1_mills_prob_upper_general
 -- imply
   gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (m + t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
 -- proof
-  rw [gaussianReal_shift_Ioi, gaussianReal_zero_scale_Ioi_div σ t hσ]
+  rw [gaussianReal_shift_Ioi (m := m) (v := (⟨σ ^ 2, sq_nonneg σ⟩ : NNReal)) (s := t)]
+  rw [gaussianReal_zero_scale_Ioi_div (σ := σ) (t := t) hσ]
   have htσ : 0 < t / σ := div_pos ht hσ
-  have h := proposition_1_1_mills_prob_upper (t / σ) htσ
+  have h := proposition_1_1_mills_prob_upper htσ
   convert h using 2
   have hσ' : σ ≠ 0 := ne_of_gt hσ
   have ht' : t ≠ 0 := ne_of_gt ht
@@ -244,7 +236,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_lower_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_lower_general
   {m : ℝ}
   {σ : ℝ}
@@ -256,11 +247,12 @@ lemma proposition_1_1_mills_prob_lower_general
   gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (m - t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) := by
 -- proof
   have hshift : m - t = m + (-t) := by ring
-  rw [hshift, gaussianReal_shift_Iio]
-  rw [gaussianReal_zero_Iio_neg]
-  rw [gaussianReal_zero_scale_Ioi_div σ t hσ]
+  rw [hshift]
+  rw [gaussianReal_shift_Iio (m := m) (v := (⟨σ ^ 2, sq_nonneg σ⟩ : NNReal)) (s := -t)]
+  rw [gaussianReal_zero_Iio_neg (v := (⟨σ ^ 2, sq_nonneg σ⟩ : NNReal)) (s := t)]
+  rw [gaussianReal_zero_scale_Ioi_div (σ := σ) (t := t) hσ]
   have htσ : 0 < t / σ := div_pos ht hσ
-  have h := proposition_1_1_mills_prob_upper (t / σ) htσ
+  have h := proposition_1_1_mills_prob_upper htσ
   convert h using 2
   have hσ' : σ ≠ 0 := ne_of_gt hσ
   have ht' : t ≠ 0 := ne_of_gt ht
@@ -273,7 +265,6 @@ namespace Rigollet.Chapter1
 /--
 [proposition_1_1_mills_prob_abs_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma proposition_1_1_mills_prob_abs_general
   {m : ℝ}
   {σ : ℝ}
@@ -303,8 +294,8 @@ lemma proposition_1_1_mills_prob_abs_general
     rw [Set.disjoint_iff]; intro x ⟨h1, h2⟩
     simp only [mem_Ioi, mem_Iio] at h1 h2; linarith
   rw [measure_union hdisj measurableSet_Iio]
-  have hupper := proposition_1_1_mills_prob_upper_general m σ hσ t ht
-  have hlower := proposition_1_1_mills_prob_lower_general m σ hσ t ht
+  have hupper := proposition_1_1_mills_prob_upper_general (m := m) hσ ht
+  have hlower := proposition_1_1_mills_prob_lower_general (m := m) hσ ht
   have hnn : 0 ≤ σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2))) := by positivity
   calc gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (m + t)) +
     gaussianReal m ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (m - t))
@@ -323,7 +314,6 @@ namespace GaussianTailBound
 /--
 [gaussian_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter1/Prop_1_1_full.lean)
 -/
-@[path]
 lemma gaussian_tail_bound
   {μ : ℝ}
   {σ : ℝ}
@@ -334,11 +324,12 @@ lemma gaussian_tail_bound
 -- imply
   gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Ioi (μ + t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ (Iio (μ - t)) ≤ ENNReal.ofReal (σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) ∧ gaussianReal μ ⟨σ ^ 2, sq_nonneg σ⟩ {x : ℝ | t < |x - μ|} ≤ ENNReal.ofReal (2 * σ * (√(2 * π))⁻¹ * t⁻¹ * rexp (-(t ^ 2 / (2 * σ ^ 2)))) :=
 -- proof
-  ⟨proposition_1_1_mills_prob_upper_general μ σ hσ t ht,
-    proposition_1_1_mills_prob_lower_general μ σ hσ t ht,
-    proposition_1_1_mills_prob_abs_general μ σ hσ t ht⟩
+  ⟨Rigollet.Chapter1.proposition_1_1_mills_prob_upper_general (m := μ) hσ ht,
+    Rigollet.Chapter1.proposition_1_1_mills_prob_lower_general (m := μ) hσ ht,
+    Rigollet.Chapter1.proposition_1_1_mills_prob_abs_general (m := μ) hσ ht⟩
 
 end GaussianTailBound
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

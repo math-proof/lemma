@@ -25,7 +25,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-noncomputable def leviHomScalar
+@[expose] noncomputable def leviHomScalar
     {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (W : LieSubmodule K L M) (hW : W ≠ ⊥) :

@@ -1,6 +1,6 @@
 module
 
-public import Theorem.List.Append.of.Eq
+public import Lemma.List.Append.of.Eq
 public import Lemma.List.AppendAppend.eq.Append_Append
 public import Lemma.List.Drop.eq.ListGet.of.GtLength_0
 public import Lemma.List.DropLast.eq.Take_SubLength_1

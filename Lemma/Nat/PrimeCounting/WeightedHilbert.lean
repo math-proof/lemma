@@ -12,7 +12,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [convex_midpoint_mul_le_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma convex_midpoint_mul_le_integral (g : ℝ → ℝ) {A B c w : ℝ}
   (hw : 0 < w) (hg : ConvexOn ℝ (Icc A B) g)
   (hgc : ContinuousOn g (Icc A B))
@@ -65,7 +64,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [convex_packed_sum_le_integral](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma convex_packed_sum_le_integral {ι : Type*} [Fintype ι]
   (g : ℝ → ℝ) (c w : ι → ℝ) {A B : ℝ}
   (hAB : A ≤ B) (hw : ∀ i, 0 < w i)
@@ -129,7 +127,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [sin_pi_mul_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma sin_pi_mul_pos {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
   0 < Real.sin (Real.pi * y) := by
   apply Real.sin_pos_of_pos_of_lt_pi
@@ -143,7 +140,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSq {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
   HasDerivAt cscSq (cscSqDeriv y) y := by
   have harg : HasDerivAt (fun t : ℝ => Real.pi * t) Real.pi y := by
@@ -167,7 +163,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqDeriv {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
   HasDerivAt cscSqDeriv (cscSqDeriv2 y) y := by
   have harg : HasDerivAt (fun t : ℝ => Real.pi * t) Real.pi y := by
@@ -194,7 +189,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSq_of_sin_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSq_of_sin_ne {y : ℝ}
   (hne : Real.sin (Real.pi * y) ≠ 0) :
   HasDerivAt cscSq (cscSqDeriv y) y := by
@@ -217,7 +211,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqDeriv_of_sin_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqDeriv_of_sin_ne {y : ℝ}
   (hne : Real.sin (Real.pi * y) ≠ 0) :
   HasDerivAt cscSqDeriv (cscSqDeriv2 y) y := by
@@ -243,7 +236,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSq_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSq_continuousOn {A B : ℝ} (hA : 0 < A) (hB : B < 1) :
   ContinuousOn cscSq (Icc A B) := by
   intro y hy
@@ -256,7 +248,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSq_convexOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSq_convexOn {A B : ℝ} (hA : 0 < A) (hB : B < 1) :
   ConvexOn ℝ (Icc A B) cscSq := by
   apply convexOn_of_hasDerivWithinAt2_nonneg (convex_Icc A B)
@@ -281,7 +272,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqProduct {a y : ℝ}
   (hy : Real.sin (Real.pi * y) ≠ 0)
   (hya : Real.sin (Real.pi * (y - a)) ≠ 0) :
@@ -306,7 +296,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqProductDeriv](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqProductDeriv {a y : ℝ}
   (hy : Real.sin (Real.pi * y) ≠ 0)
   (hya : Real.sin (Real.pi * (y - a)) ≠ 0) :
@@ -339,7 +328,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSqProductDeriv2_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSqProductDeriv2_nonneg {a y : ℝ}
   (hy : Real.sin (Real.pi * y) ≠ 0)
   (hya : Real.sin (Real.pi * (y - a)) ≠ 0) :
@@ -370,7 +358,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSqProduct_convexOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSqProduct_convexOn {a A B : ℝ}
   (hy : ∀ y ∈ Icc A B, Real.sin (Real.pi * y) ≠ 0)
   (hya : ∀ y ∈ Icc A B, Real.sin (Real.pi * (y - a)) ≠ 0) :
@@ -397,7 +384,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSqProduct_continuousOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSqProduct_continuousOn {a A B : ℝ}
   (hy : ∀ y ∈ Icc A B, Real.sin (Real.pi * y) ≠ 0)
   (hya : ∀ y ∈ Icc A B, Real.sin (Real.pi * (y - a)) ≠ 0) :
@@ -412,7 +398,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cotPi_of_sin_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cotPi_of_sin_ne {y : ℝ}
   (hne : Real.sin (Real.pi * y) ≠ 0) :
   HasDerivAt cotPi (-Real.pi * cscSq y) y := by
@@ -433,7 +418,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_logAbsSinPi_of_sin_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_logAbsSinPi_of_sin_ne {y : ℝ}
   (hne : Real.sin (Real.pi * y) ≠ 0) :
   HasDerivAt logAbsSinPi (Real.pi * cotPi y) y := by
@@ -465,7 +449,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cscSqProduct_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cscSqProduct_identity {a y : ℝ}
   (ha : Real.sin (Real.pi * a) ≠ 0)
   (hy : Real.sin (Real.pi * y) ≠ 0)
@@ -525,7 +508,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqProductAnti](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqProductAnti {a y : ℝ}
   (ha : Real.sin (Real.pi * a) ≠ 0)
   (hy : Real.sin (Real.pi * y) ≠ 0)
@@ -564,7 +546,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [integral_cscSqProduct](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma integral_cscSqProduct {a A B : ℝ} (hAB : A ≤ B)
   (ha : Real.sin (Real.pi * a) ≠ 0)
   (hy : ∀ y ∈ Icc A B, Real.sin (Real.pi * y) ≠ 0)
@@ -588,7 +569,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotPi_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotPi_neg (y : ℝ) : cotPi (-y) = -cotPi y := by
   simp only [cotPi, mul_neg, Real.cos_neg, Real.sin_neg]
   ring
@@ -600,7 +580,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotPi_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotPi_one_sub (y : ℝ) : cotPi (1 - y) = -cotPi y := by
   simp only [cotPi]
   rw [show Real.pi * (1 - y) = Real.pi - Real.pi * y by ring,
@@ -614,7 +593,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [logAbsSinPi_neg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma logAbsSinPi_neg (y : ℝ) : logAbsSinPi (-y) = logAbsSinPi y := by
   simp only [logAbsSinPi, mul_neg, Real.sin_neg, abs_neg]
 
@@ -625,7 +603,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [logAbsSinPi_one_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma logAbsSinPi_one_sub (y : ℝ) :
   logAbsSinPi (1 - y) = logAbsSinPi y := by
   simp only [logAbsSinPi]
@@ -639,7 +616,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [sinPi_add_sub_diff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma sinPi_add_sub_diff (a g : ℝ) :
   Real.sin (Real.pi * (a + g)) - Real.sin (Real.pi * (a - g)) =
     2 * Real.cos (Real.pi * a) * Real.sin (Real.pi * g) := by
@@ -655,7 +631,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotPi_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotPi_antitone {u v : ℝ} (hu : 0 < u) (huv : u ≤ v) (hv : v < 1) :
   cotPi v ≤ cotPi u := by
   have hsu := sin_pi_mul_pos hu (huv.trans_lt hv)
@@ -684,7 +659,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotPi_half_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotPi_half_le {d : ℝ} (hd : 0 < d) (hd1 : d < 1) :
   cotPi (d / 2) ≤ 2 / (Real.pi * d) := by
   let z : ℝ := Real.pi * (d / 2)
@@ -715,7 +689,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [integral_cscSqProduct_two_arcs_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma integral_cscSqProduct_two_arcs_le {a d e : ℝ}
   (hd : 0 < d) (he : 0 < e)
   (hleft : (d + e) / 2 ≤ a) (hright : (d + e) / 2 ≤ 1 - a) :
@@ -924,7 +897,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hasDerivAt_cscSqAnti](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hasDerivAt_cscSqAnti {y : ℝ} (hy0 : 0 < y) (hy1 : y < 1) :
   HasDerivAt cscSqAnti (cscSq y) y := by
   have harg : HasDerivAt (fun t : ℝ => Real.pi * t) Real.pi y := by
@@ -950,7 +922,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [integral_cscSq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma integral_cscSq {A B : ℝ} (hA : 0 < A) (hAB : A ≤ B) (hB : B < 1) :
   ∫ y in A..B, cscSq y = cscSqAnti B - cscSqAnti A := by
   apply intervalIntegral.integral_eq_sub_of_hasDerivAt
@@ -968,7 +939,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_mem {ι : Type*} (x : ι → ℝ) (s r : ι) :
   circleCoord x s r ∈ Ico (0 : ℝ) 1 := by
   simpa only [circleCoord, zero_add] using
@@ -982,7 +952,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_coe {ι : Type*} (x : ι → ℝ) (s r : ι) :
   ((circleCoord x s r : ℝ) : AddCircle (1 : ℝ)) =
     ((x r - x s : ℝ) : AddCircle (1 : ℝ)) :=
@@ -995,7 +964,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_norm_le_left](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_norm_le_left {ι : Type*} (x : ι → ℝ) (s r : ι) :
   ‖((x r - x s : ℝ) : AddCircle (1 : ℝ))‖ ≤ circleCoord x s r := by
   rw [← circleCoord_coe x s r]
@@ -1011,7 +979,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_norm_le_right](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_norm_le_right {ι : Type*} (x : ι → ℝ) (s r : ι) :
   ‖((x r - x s : ℝ) : AddCircle (1 : ℝ))‖ ≤ 1 - circleCoord x s r := by
   have hcoe :
@@ -1035,7 +1002,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_sub_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_sub_coe {ι : Type*} (x : ι → ℝ) (s r t : ι) :
   (((circleCoord x s r - circleCoord x s t : ℝ) : AddCircle (1 : ℝ))) =
     ((x r - x t : ℝ) : AddCircle (1 : ℝ)) := by
@@ -1051,7 +1017,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circleCoord_dist_ge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circleCoord_dist_ge {ι : Type*} (x : ι → ℝ) (s r t : ι) :
   ‖((x r - x t : ℝ) : AddCircle (1 : ℝ))‖ ≤
     |circleCoord x s r - circleCoord x s t| := by
@@ -1065,7 +1030,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [sin_pi_circleCoord_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma sin_pi_circleCoord_sq {ι : Type*} (x : ι → ℝ) (s r : ι) :
   Real.sin (Real.pi * (x r - x s)) ^ 2 =
     Real.sin (Real.pi * circleCoord x s r) ^ 2 := by
@@ -1094,7 +1058,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [sin_pi_circleCoord_sub_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma sin_pi_circleCoord_sub_sq {ι : Type*} (x : ι → ℝ) (s r t : ι) :
   Real.sin (Real.pi * (x r - x t)) ^ 2 =
     Real.sin (Real.pi * (circleCoord x s r - circleCoord x s t)) ^ 2 := by
@@ -1126,7 +1089,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [integral_cscSq_symmetric_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma integral_cscSq_symmetric_le {d : ℝ} (hd : 0 < d) (hdhalf : d ≤ 1 / 2) :
   ∫ y in d / 2..1 - d / 2, cscSq y ≤ 4 / (Real.pi ^ 2 * d) := by
   have hA : 0 < d / 2 := by positivity
@@ -1171,7 +1133,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circle_cscSq_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circle_cscSq_sum_le {ι : Type*} [Fintype ι] [DecidableEq ι]
   (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r t, r ≠ t →
@@ -1263,7 +1224,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [circle_cscSqProduct_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma circle_cscSqProduct_sum_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r t, r ≠ t →
@@ -1457,7 +1417,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedMatrix_isHermitian](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedMatrix_isHermitian {ι : Type*} (δ : ι → ℝ)
   (K : ι → ι → ℝ)
   (hK : ∀ r s, K s r = -K r s) :
@@ -1479,7 +1438,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [hermitian_norm_le_of_eigenvalues_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma hermitian_norm_le_of_eigenvalues_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] [Nonempty ι] (A : Matrix ι ι ℂ) (hA : A.IsHermitian)
   (C : ℝ) (hC : ∀ i, |hA.eigenvalues i| ≤ C) : ‖A‖ ≤ C := by
@@ -1513,7 +1471,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [bilinear_le_of_weightedMatrix_norm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma bilinear_le_of_weightedMatrix_norm {ι : Type*} [Fintype ι]
   [DecidableEq ι] (δ : ι → ℝ) (K : ι → ι → ℝ) (C : ℝ)
   (hδ : ∀ r, 0 < δ r) (z : ι → ℂ)
@@ -1573,7 +1530,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedKernel_norm_sum_expand](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedKernel_norm_sum_expand {ι : Type*} [Fintype ι]
   (δ : ι → ℝ) (K : ι → ι → ℝ) (u : ι → ℂ) :
   ((∑ r, δ r * ‖∑ s, (K r s : ℂ) * u s‖ ^ 2 : ℝ) : ℂ) =
@@ -1598,7 +1554,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedKernel_main_terms_cancel](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedKernel_main_terms_cancel {ι : Type*} [Fintype ι]
   (δ : ι → ℝ) (K L : ι → ι → ℝ) (u : ι → ℂ) (μ : ℝ)
   (hK : ∀ r s, K s r = -K r s)
@@ -1672,7 +1627,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedKernel_triple_reduce](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedKernel_triple_reduce {ι : Type*} [Fintype ι]
   [DecidableEq ι] (δ : ι → ℝ) (K L : ι → ι → ℝ) (u : ι → ℂ) (μ : ℝ)
   (hK : ∀ r s, K s r = -K r s)
@@ -1749,7 +1703,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedKernel_eigenvalue_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedKernel_eigenvalue_sq_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] (δ : ι → ℝ) (K L : ι → ι → ℝ) (u : ι → ℂ) (μ : ℝ)
   (hδ : ∀ r, 0 < δ r)
@@ -2064,7 +2017,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedMatrix_norm_le_three_halves](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma weightedMatrix_norm_le_three_halves {ι : Type*} [Fintype ι]
   [DecidableEq ι] [Nonempty ι] (δ : ι → ℝ) (K L : ι → ι → ℝ)
   (hδ : ∀ r, 0 < δ r)
@@ -2150,7 +2102,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_skew](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_skew {ι : Type*} [DecidableEq ι]
   (x : ι → ℝ) (r s : ι) :
   cosecantKernel x s r = -cosecantKernel x r s := by
@@ -2168,7 +2119,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotangentKernel_skew](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotangentKernel_skew {ι : Type*} [DecidableEq ι]
   (x : ι → ℝ) (r s : ι) :
   cotangentKernel x s r = -cotangentKernel x r s := by
@@ -2187,7 +2137,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cotangentKernel_abs_le_cosecantKernel_abs](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cotangentKernel_abs_le_cosecantKernel_abs {ι : Type*}
   [DecidableEq ι] (x : ι → ℝ) (r s : ι) :
   |cotangentKernel x r s| ≤ |cosecantKernel x r s| := by
@@ -2204,7 +2153,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_mul_identity](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_mul_identity {ι : Type*} [DecidableEq ι]
   (x : ι → ℝ)
   (hsin : ∀ r s, r ≠ s → Real.sin (Real.pi * (x r - x s)) ≠ 0)
@@ -2251,7 +2199,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [sine_ne_zero_of_circle_separated](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma sine_ne_zero_of_circle_separated {ι : Type*}
   (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
@@ -2278,7 +2225,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [two_circle_norm_le_abs_sin_pi](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma two_circle_norm_le_abs_sin_pi (d : ℝ) :
   2 * ‖(d : AddCircle (1 : ℝ))‖ ≤ |Real.sin (Real.pi * d)| := by
   let y : ℝ := (AddCircle.equivIco (1 : ℝ) (-1 / 2 : ℝ)
@@ -2323,7 +2269,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_sq_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_sq_le {ι : Type*} [DecidableEq ι]
   (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
@@ -2359,7 +2304,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_sq_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_sq_sum_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
@@ -2398,7 +2342,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_fourth_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_fourth_sum_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
@@ -2441,7 +2384,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [cosecantKernel_product_sum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 private lemma cosecantKernel_product_sum_le {ι : Type*} [Fintype ι]
   [DecidableEq ι] (x δ : ι → ℝ) (hδ : ∀ r, 0 < δ r)
   (hsep : ∀ r s, r ≠ s →
@@ -2508,7 +2450,6 @@ namespace MathlibExt.NumberTheory.PrimeCounting
 /--
 [weightedHilbertCosecant](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeCounting/WeightedHilbert.lean)
 -/
-@[path]
 lemma weightedHilbertCosecant
   [Fintype ι] [DecidableEq ι]
   (x δ : ι → ℝ)

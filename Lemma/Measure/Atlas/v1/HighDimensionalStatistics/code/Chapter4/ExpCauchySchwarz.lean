@@ -8,7 +8,7 @@ open MeasureTheory Real Filter
 [exp_cauchy_schwarz_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/ExpCauchySchwarz.lean)
 -/
 @[path]
-lemma exp_cauchy_schwarz_bound
+private lemma exp_cauchy_schwarz_bound
   [MeasurableSpace Ω]
   {μ : Measure Ω}
   [IsProbabilityMeasure μ]

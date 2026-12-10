@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.MulAdd.eq.AddMulS
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 open Nat
 public section
 
@@ -22,7 +22,7 @@ private lemma main
     simp_all
     rw [MulAdd.eq.AddMulS]
     simp
-    rw [Nat.Add.Comm]
+    rw [Nat.Add.comm]
 
 
 -- created on 2025-06-28

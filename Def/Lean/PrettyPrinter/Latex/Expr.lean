@@ -647,6 +647,10 @@ def Expr.latexFormat : Expr → String
       else if let some _ := e.asMatrixEntryCoe? then
         -- `Matrix.of (fun i j ↦ ↑ (A i j))` is the entrywise coercion of `A`
         "%s"
+      else if let some (bs, _fn) := e.asMatrixOf? then
+        -- `Matrix.of (fun i ↦ body)` is the matrix notation `[i < n] body`
+        let arg := level.toColor false
+        ("\\left[%s < %s\\right]".repeat bs.length) ++ s!" {arg}"
       else if let some ("toReal", _) := e.asNamedApp? then
         -- lean.js `toReal` → `%s` (ENNReal→ℝ); also lets inner `condProb` hit `asCondProb?`
         "%s"
@@ -1373,6 +1377,10 @@ where
         [x.toLatex]
       else if let some base := e.asMatrixEntryCoe? then
         map [base]
+      else if let some (bs, fn) := e.asMatrixOf? then
+        (bs.flatMap fun ⟨i, t⟩ =>
+            [i.bvarLatex "\\ ", (t.finBound?.map (·.toLatex)).getD "\\_"]) ++
+          [fn.toLatex]
       else if let some ("toReal", [x]) := e.asNamedApp? then
         [x.toLatex]
       else if let some ("RandomVariable", [inner]) := e.asNamedApp? then

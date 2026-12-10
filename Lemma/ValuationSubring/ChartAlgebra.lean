@@ -1,4 +1,4 @@
-import Mathlib.RingTheory.Ideal.IntegralClosure
+import Mathlib
 import Mathlib.RingTheory.DedekindDomain.AdicValuation
 import Mathlib.RingTheory.Localization.Integral
 import Mathlib.RingTheory.Valuation.Integral

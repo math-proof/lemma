@@ -5,7 +5,7 @@ public import Theorem.Measure.AdelicHaar
 public import Def.AutomorphicForm_AdelicLsXi
 public import Structure.AutomorphicForm_CarrierPins
 
-public noncomputable section
+@[expose] public section
 
 open IsDedekindDomain NumberField Measure.AdelicHaar MeasureTheory Measure
 

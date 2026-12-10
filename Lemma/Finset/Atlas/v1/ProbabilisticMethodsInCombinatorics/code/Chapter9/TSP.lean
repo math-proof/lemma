@@ -9,7 +9,6 @@ namespace TSPConcentration
 /--
 [sum_inv_sub_le_log](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/TSP.lean)
 -/
-@[path]
 lemma sum_inv_sub_le_log
   {n : ℕ} :
 -- imply
@@ -37,7 +36,6 @@ namespace TSPConcentration
 /--
 [azuma_variance_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/TSP.lean)
 -/
-@[path]
 lemma azuma_variance_bound
   {n : ℕ}
   {C : ℝ} :
@@ -54,7 +52,7 @@ lemma azuma_variance_bound
     rw [div_pow, sq_sqrt (le_of_lt h_pos)]; ring
   rw [Finset.sum_congr rfl h_terms, ← Finset.mul_sum]
   gcongr
-  exact sum_inv_sub_le_log n
+  exact sum_inv_sub_le_log (n := n)
 
 end TSPConcentration
 
@@ -63,7 +61,6 @@ namespace TSPConcentration
 /--
 [rhee_talagrand_tsp_concentration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/TSP.lean)
 -/
-@[path]
 lemma rhee_talagrand_tsp_concentration
   [MeasurableSpace Ω]
   {μ : MeasureTheory.Measure Ω}
@@ -83,7 +80,7 @@ lemma rhee_talagrand_tsp_concentration
     Real.log_pos (by exact_mod_cast show (1 : ℕ) < n from by omega)
   have h_denom_pos : (0 : ℝ) < 2 * C ^ 2 * (1 + Real.log ↑n) := by positivity
   have hbd := hAzuma t ht
-  have h_var := azuma_variance_bound n C
+  have h_var := azuma_variance_bound (n := n) (C := C)
   calc μ {ω | t ≤ |L ω - ∫ ω', L ω' ∂μ|}
     ≤ ENNReal.ofReal (2 * exp (-(t ^ 2 /
       (2 * (∑ i ∈ Finset.range n, (C / √(↑(n - i) : ℝ)) ^ 2))))) := hbd
@@ -95,14 +92,14 @@ lemma rhee_talagrand_tsp_concentration
       apply neg_le_neg
       apply div_le_div_of_nonneg_left (sq_nonneg t)
       · have h_sum_pos : (0 : ℝ) < ∑ i ∈ Finset.range n,
-        (C / √(↑(n - i) : ℝ)) ^ 2 := by
-        apply Finset.sum_pos
-        · intro i hi
-          have hi_lt : i < n := Finset.mem_range.mp hi
-          have h_pos : (0 : ℝ) < ↑(n - i) := by exact_mod_cast Nat.sub_pos_of_lt hi_lt
-          positivity
-        · exact ⟨0, Finset.mem_range.mpr (by omega)⟩
-        positivity
+            (C / √(↑(n - i) : ℝ)) ^ 2 := by
+          apply Finset.sum_pos
+          · intro i hi
+            have hi_lt : i < n := Finset.mem_range.mp hi
+            have h_pos : (0 : ℝ) < ↑(n - i) := by exact_mod_cast Nat.sub_pos_of_lt hi_lt
+            positivity
+          · exact ⟨0, Finset.mem_range.mpr (by omega)⟩
+        linarith [h_sum_pos]
       · linarith [h_var]
     _ = ENNReal.ofReal (2 * exp (-(t ^ 2 /
       (√(2 * C ^ 2 * (1 + Real.log ↑n))) ^ 2))) := by
@@ -113,3 +110,4 @@ end TSPConcentration
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

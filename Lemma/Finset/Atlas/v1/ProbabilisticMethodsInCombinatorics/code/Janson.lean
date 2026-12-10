@@ -12,7 +12,6 @@ namespace Janson
 /--
 [triangle_free_delta_over_mu_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma triangle_free_delta_over_mu_tendsto
   {p : ℕ → ℝ}
 -- given
@@ -74,9 +73,9 @@ lemma triangle_free_delta_over_mu_tendsto
       push_cast; ring
     rw [h_lhs_eq, h_rhs_eq]; exact_mod_cast h_nat_bound
   calc (n.choose 2 : ℝ) * ((n : ℝ) - 2) * ((n : ℝ) - 3) / (n.choose 3 : ℝ) * p n ^ 2
-    ≤ 3 * (n : ℝ) * p n ^ 2 := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ hcn3_pos]
-      nlinarith [sq_nonneg (p n), h_real_bound]
+      ≤ 3 * (n : ℝ) * p n ^ 2 := by
+        rw [div_mul_eq_mul_div, div_le_iff₀ hcn3_pos]
+        nlinarith [sq_nonneg (p n), h_real_bound]
     _ = 3 * ((n : ℝ) * p n ^ 2) := by ring
 
 end Janson
@@ -86,7 +85,6 @@ namespace Janson
 /--
 [choose_three_cast](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma choose_three_cast
   {n : ℕ}
 -- given
@@ -114,7 +112,6 @@ namespace Janson
 /--
 [const_div_n_mul_sqrt_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma const_div_n_mul_sqrt_tendsto
   {c : ℝ} :
 -- imply
@@ -140,7 +137,6 @@ namespace Janson
 /--
 [mu_triangles_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma mu_triangles_tendsto
   {c : ℝ}
 -- given
@@ -153,7 +149,7 @@ lemma mu_triangles_tendsto
     filter_upwards [Filter.eventually_ge_atTop 3] with n hn
     simp only [mu_triangles]
     have hn_pos : (0 : ℝ) < (n : ℝ) := by exact_mod_cast (show 0 < n by omega)
-    rw [choose_three_cast n (by omega : 3 ≤ n)]
+    rw [choose_three_cast (by omega : 3 ≤ n)]
     have hn_ne : (n : ℝ) ≠ 0 := ne_of_gt hn_pos
     field_simp
   have hlim : Tendsto (fun n : ℕ => c ^ 3 / 6 * (1 - 1 / (n : ℝ)) * (1 - 2 / (n : ℝ)))
@@ -179,7 +175,6 @@ namespace Janson
 /--
 [cor_triangle_free_delta_over_mu](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma cor_triangle_free_delta_over_mu
   {c : ℝ}
 -- given
@@ -190,7 +185,7 @@ lemma cor_triangle_free_delta_over_mu
   apply triangle_free_delta_over_mu_tendsto
   · filter_upwards [Filter.eventually_ge_atTop 1] with n hn
     exact div_pos hc (by exact_mod_cast (show 0 < n by omega))
-  · exact const_div_n_mul_sqrt_tendsto c
+  · exact const_div_n_mul_sqrt_tendsto
 
 end Janson
 
@@ -199,7 +194,6 @@ namespace Janson
 /--
 [delta_triangles_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma delta_triangles_tendsto_zero
   {c : ℝ}
 -- given
@@ -207,8 +201,8 @@ lemma delta_triangles_tendsto_zero
 -- imply
   Tendsto (fun n : ℕ => delta_triangles n (c / (n : ℝ))) atTop (𝓝 0) := by
 -- proof
-  have hmu := mu_triangles_tendsto c hc
-  have h_ratio := cor_triangle_free_delta_over_mu c hc
+  have hmu := mu_triangles_tendsto (c := c) hc
+  have h_ratio := cor_triangle_free_delta_over_mu (c := c) hc
   have hmu_pos : ∀ᶠ n : ℕ in atTop, 0 < mu_triangles n (c / (n : ℝ)) := by
     have : (0 : ℝ) < c ^ 3 / 6 := by positivity
     exact hmu.eventually (eventually_gt_nhds this)
@@ -227,7 +221,6 @@ namespace Janson
 /--
 [corollary_8_1_7](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma corollary_8_1_7
   {c : ℝ}
   {prob_tf : ℕ → ℝ}
@@ -263,11 +256,11 @@ lemma corollary_8_1_7
     have h_half_delta : Tendsto (fun n : ℕ => delta_triangles n (c / (n : ℝ)) / 2)
       atTop (𝓝 0) := by
       rw [show (0 : ℝ) = 0 / 2 from by ring]
-      exact (delta_triangles_tendsto_zero c hc).div_const 2
+      exact (delta_triangles_tendsto_zero (c := c) hc).div_const 2
     conv_rhs => rw [show c ^ 3 / 6 = c ^ 3 / 6 - 0 from by ring]
-    exact (mu_triangles_tendsto c hc).sub h_half_delta
+    exact (mu_triangles_tendsto (c := c) hc).sub h_half_delta
   have h_upper_lim : Tendsto (fun n : ℕ => mu_triangles n (c / (n : ℝ)))
-    atTop (𝓝 (c ^ 3 / 6)) := mu_triangles_tendsto c hc
+    atTop (𝓝 (c ^ 3 / 6)) := mu_triangles_tendsto (c := c) hc
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le' h_lower_lim h_upper_lim
     h_squeeze_lower h_squeeze_upper
 
@@ -278,7 +271,6 @@ namespace JansonInequalities
 /--
 [janson_inequality_II](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma janson_inequality_II
   {μ Δ v : ℝ}
 -- given
@@ -304,7 +296,6 @@ namespace JansonInequalities
 /--
 [mu_sq_over_delta_isTheta](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Janson.lean)
 -/
-@[path]
 lemma mu_sq_over_delta_isTheta
   {μ Δ p : ℕ → ℝ}
 -- given
@@ -355,3 +346,4 @@ private lemma isTheta_natCast_sub_const_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

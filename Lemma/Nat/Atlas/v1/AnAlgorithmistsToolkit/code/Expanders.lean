@@ -14,7 +14,6 @@ namespace ExpanderDiameter
 /--
 [smul_matrix_pow](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma smul_matrix_pow
   [Fintype V]
   [DecidableEq V]
@@ -35,7 +34,6 @@ namespace ExpanderDiameter
 /--
 [polynomial_diameter_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma polynomial_diameter_bound
   [Fintype V]
   [DecidableEq V]
@@ -85,7 +83,6 @@ namespace ExpanderDiameter
 /--
 [aeval_matrix_diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma aeval_matrix_diagonal
   [Fintype m]
   [DecidableEq m]
@@ -111,7 +108,6 @@ namespace ExpanderDiameter
 /--
 [aeval_conjStarAlgAut_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma aeval_conjStarAlgAut_eq
   [Fintype m]
   [DecidableEq m]
@@ -134,7 +130,6 @@ namespace ExpanderDiameter
 /--
 [conjStarAlgAut_diagonal_entry_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma conjStarAlgAut_diagonal_entry_eq
   [Fintype m]
   [DecidableEq m]
@@ -159,7 +154,6 @@ namespace ExpanderDiameter
 /--
 [aeval_hermitian_entry](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma aeval_hermitian_entry
   [Fintype m]
   [DecidableEq m]
@@ -183,7 +177,6 @@ namespace ExpanderDiameter
 /--
 [unitary_row_sq_sum_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma unitary_row_sq_sum_eq_one
   [Fintype m]
   [DecidableEq m]
@@ -206,7 +199,6 @@ namespace ExpanderDiameter
 /--
 [walk_matrix_mulVec_ones](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma walk_matrix_mulVec_ones
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
@@ -239,7 +231,6 @@ namespace ExpanderDiameter
 /--
 [walk_matrix_eigenvalues₀_zero_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma walk_matrix_eigenvalues₀_zero_eq_one {n : ℕ} (hn : 0 < n)
   (G : SimpleGraph (Fin n)) [DecidableRel G.Adj]
   {d : ℕ} (hd : 0 < d) (hreg : G.IsRegularOfDegree d)
@@ -326,7 +317,6 @@ namespace ExpanderDiameter
 /--
 [poly_degree_bounds_diameter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma poly_degree_bounds_diameter
   {n : ℕ}
   {G : SimpleGraph (Fin n)}
@@ -557,7 +547,6 @@ namespace ExpanderDiameter
 /--
 [one_sub_lt_exp_neg_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma one_sub_lt_exp_neg_of_pos
   {lam : ℝ}
 -- given
@@ -574,7 +563,6 @@ namespace ExpanderDiameter
 /--
 [spectral_gap_rpow_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma spectral_gap_rpow_bound
   {lam : ℝ}
   {n : ℕ}
@@ -603,7 +591,6 @@ namespace ExpanderDiameter
 /--
 [spectral_gap_nat_pow_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma spectral_gap_nat_pow_bound
   {lam : ℝ}
   {n : ℕ}
@@ -634,7 +621,6 @@ namespace ExpanderDiameter
 /--
 [diameter_spectral_gap_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 lemma diameter_spectral_gap_bound
   [Fintype V]
   [DecidableEq V]
@@ -716,7 +702,6 @@ namespace SimpleGraph
 /--
 [walk_matrix_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AnAlgorithmistsToolkit/code/Expanders.lean)
 -/
-@[path]
 private lemma walk_matrix_eigenvalues_eq
   [Fintype V]
   [DecidableEq V]

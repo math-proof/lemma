@@ -1,7 +1,7 @@
 import Lemma.Vector.EqCons_Tail
 import Lemma.List.DropDrop.eq.Drop_Add
 import Lemma.Bool.UFn.of.Eq
-import Theorem.Nat.EqMin_SubMulS
+import Lemma.Nat.EqMin_SubMulS
 open Vector List Bool
 
 

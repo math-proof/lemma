@@ -10,7 +10,6 @@ namespace GaussMapDegree
 /--
 [det_augmented_eq_det_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma det_augmented_eq_det_mul
   {n : ℕ}
   {H : Matrix (Fin n) (Fin n) ℝ}
@@ -79,7 +78,6 @@ namespace GaussMapDegree
 /--
 [det_jacobian_formula](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma det_jacobian_formula
   {n : ℕ}
   {Df : Matrix (Fin (n + 1)) (Fin n) ℝ}
@@ -93,7 +91,7 @@ lemma det_jacobian_formula
 -- imply
   H.det = (augmentedMatrix Dφf ν_tilde).det / √((Dfᵀ * Df).det) := by
 -- proof
-  have hdet_aug := det_augmented_eq_det_mul H Df ν_tilde
+  have hdet_aug := det_augmented_eq_det_mul (H := H) (A := Df) (ν := ν_tilde)
   rw [hchain] at hdet_aug
   have hG_ne_zero : (augmentedMatrix Df ν_tilde).det ≠ 0 := ne_of_gt hG_pos
   have hG_nonneg : (0 : ℝ) ≤ (augmentedMatrix Df ν_tilde).det := le_of_lt hG_pos
@@ -108,7 +106,6 @@ namespace GaussMapDegree
 /--
 [SmoothHypersurfaceMap.chain_rule_matrices](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma SmoothHypersurfaceMap.chain_rule_matrices
   {n : ℕ}
   {Φ : SmoothHypersurfaceMap n}
@@ -127,7 +124,6 @@ namespace GaussMapDegree
 /--
 [det_augmented_sq_of_orthonormal_last_col](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma det_augmented_sq_of_orthonormal_last_col
   {n : ℕ}
   {A : Matrix (Fin (n + 1)) (Fin n) ℝ}
@@ -158,7 +154,7 @@ lemma det_augmented_sq_of_orthonormal_last_col
       simp only [finSumFinEquiv_apply_left, Fin.val_castAdd]
       have hi' : (i : ℕ) < n := i.isLt
       have hj' : (j : ℕ) < n := j.isLt
-      simp only [hi', hj', dite_true]
+      simp [hi', hj']
     ·
       simp only [Matrix.submatrix_apply, Matrix.fromBlocks_apply₁₂,
         Matrix.zero_apply, P, M, Matrix.mul_apply, Matrix.transpose_apply,
@@ -167,7 +163,7 @@ lemma det_augmented_sq_of_orthonormal_last_col
         Fin.val_castAdd, Fin.val_natAdd]
       have hi' : (i : ℕ) < n := i.isLt
       have hj_not : ¬((n + (j : ℕ)) < n) := by omega
-      simp only [hi', dite_true, hj_not, dite_false]
+      simp [hi', hj_not]
       exact horth i
     ·
       simp only [Matrix.submatrix_apply, Matrix.fromBlocks_apply₂₁,
@@ -177,7 +173,7 @@ lemma det_augmented_sq_of_orthonormal_last_col
         Fin.val_castAdd, Fin.val_natAdd]
       have hi_not : ¬((n + (i : ℕ)) < n) := by omega
       have hj' : (j : ℕ) < n := j.isLt
-      simp only [hi_not, dite_false, hj', dite_true]
+      simp [hi_not, hj']
       have := horth j
       rw [show (∑ x, ν x * A x ⟨↑j, hj'⟩) = ∑ i, A i j * ν i from
         Finset.sum_congr rfl (fun k _ => by ring)]
@@ -188,7 +184,7 @@ lemma det_augmented_sq_of_orthonormal_last_col
       simp only [finSumFinEquiv_apply_right, Fin.val_natAdd]
       have hi_not : ¬((n + (i : ℕ)) < n) := by omega
       have hj_not : ¬((n + (j : ℕ)) < n) := by omega
-      simp only [hi_not, hj_not, dite_false]
+      simp [hi_not, hj_not]
       simp only [Matrix.one_apply]
       have hij : i = j := Subsingleton.elim i j
       simp only [hij, if_true]
@@ -205,7 +201,6 @@ namespace GaussMapDegree
 /--
 [det_jacobian_formula_geometric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma det_jacobian_formula_geometric
   {n : ℕ}
   {Φ : SmoothHypersurfaceMap n}
@@ -226,9 +221,9 @@ lemma det_jacobian_formula_geometric
   rw [hGram]
   have hG_sq : (augmentedMatrix (Φ.sourceJacobian u) ν_tilde).det ^ 2 =
     ((Φ.sourceJacobian u)ᵀ * (Φ.sourceJacobian u)).det :=
-    det_augmented_sq_of_orthonormal_last_col (Φ.sourceJacobian u) ν_tilde horth hnorm
-  exact det_jacobian_formula (Φ.sourceJacobian u) (Φ.composedJacobian u)
-    ν_tilde (Φ.jacobianMatrix u) hchain hpos hG_sq
+    det_augmented_sq_of_orthonormal_last_col (A := Φ.sourceJacobian u) (ν := ν_tilde) horth hnorm
+  exact det_jacobian_formula (Df := Φ.sourceJacobian u) (Dφf := Φ.composedJacobian u)
+    (ν_tilde := ν_tilde) (H := Φ.jacobianMatrix u) hchain hpos hG_sq
 
 end GaussMapDegree
 
@@ -237,7 +232,6 @@ namespace GaussMapDegree
 /--
 [det_jacobian_formula_geometric_target](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussMapDegree.lean)
 -/
-@[path]
 lemma det_jacobian_formula_geometric_target
   {n : ℕ}
   {Φ : SmoothHypersurfaceMap n}
@@ -250,13 +244,14 @@ lemma det_jacobian_formula_geometric_target
   Φ.jacobianDet u = (augmentedMatrix (Φ.composedJacobian u) (Φ.ν_tilde (Φ.h u))).det / √((gramMatrix n Φ.σ u).det) := by
 -- proof
   have hchain : (Φ.sourceJacobian u) * (Φ.jacobianMatrix u) =
-    Φ.composedJacobian u := Φ.chain_rule_matrices u hu
+    Φ.composedJacobian u := Φ.chain_rule_matrices hu
   have hnorm : ∑ i : Fin (n + 1), (Φ.ν_tilde (Φ.h u)) i ^ 2 = 1 :=
     Φ.ν_tilde_norm (Φ.h u) (Φ.h_maps u hu)
-  exact det_jacobian_formula_geometric Φ u (Φ.ν_tilde (Φ.h u))
+  exact det_jacobian_formula_geometric (ν_tilde := Φ.ν_tilde (Φ.h u))
     htarget_orth_source hnorm hpos hchain
 
 end GaussMapDegree
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

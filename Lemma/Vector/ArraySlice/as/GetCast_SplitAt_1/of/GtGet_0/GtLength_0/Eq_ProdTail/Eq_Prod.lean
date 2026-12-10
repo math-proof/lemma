@@ -1,5 +1,5 @@
 import Lemma.Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0
-import Theorem.Nat.Mul.of.Eq
+import Lemma.Nat.Mul.of.Eq
 open Vector List Bool Nat
 
 

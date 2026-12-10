@@ -38,7 +38,7 @@ public import Mathlib.RingTheory.Henselian
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic
 public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Theorem.v1.Atlas.NumberTheoryI.code.HenselFactorization
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.HenselFactorization
 public import Abbrev.v1.Atlas.NumberTheoryI.code.LocalExtensions

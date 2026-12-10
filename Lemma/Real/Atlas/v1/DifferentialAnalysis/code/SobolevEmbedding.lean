@@ -1,4 +1,5 @@
 import Mathlib
+-- updated on 2026-12-10
 import Initialize.Tactic.Attr.Basic
 import Def.v1.Atlas.DifferentialAnalysis.code.SobolevEmbedding.Part5
 open MeasureTheory Filter Topology SobolevEmbedding SchwartzRepresentation
@@ -11,7 +12,6 @@ namespace SobolevEmbedding
 /--
 [schwartz_iteratedFDeriv_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma schwartz_iteratedFDeriv_tendsto_zero
   {n : ℕ}
   {φ : SchwartzMap (EuclideanSpace ℝ (Fin n)) ℂ}
@@ -41,7 +41,6 @@ namespace SobolevEmbedding
 /--
 [tendsto_zero_of_tendstoUniformly_of_vanish'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma tendsto_zero_of_tendstoUniformly_of_vanish'
   [TopologicalSpace α]
   [SeminormedAddCommGroup E]
@@ -75,9 +74,7 @@ namespace SchwartzRepresentation
 /--
 [mem_multiIndicesBall_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma mem_multiIndicesBall_iff
-  {n : ℕ}
   {n m : ℕ}
   {α : Fin n → ℕ} :
 -- imply
@@ -96,7 +93,6 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDerivCoord_map_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDerivCoord_map_add
   {n : ℕ}
   {j : Fin n}
@@ -110,7 +106,7 @@ lemma iterSchwartzDerivCoord_map_add
   | zero => simp
   | succ k ih =>
     simp only [Function.iterate_succ, Function.comp_apply, LineDerivAdd.lineDerivOp_add]
-    exact ih _ _
+    exact ih
 
 end SchwartzRepresentation
 
@@ -119,7 +115,6 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDeriv_map_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDeriv_map_add
   {n : ℕ}
   {β : Fin n → ℕ}
@@ -132,7 +127,7 @@ lemma iterSchwartzDeriv_map_add
   | nil => simp
   | cons j l ih =>
     simp only [List.foldr_cons, ih]
-    exact iterSchwartzDerivCoord_map_add j (β j) _ _
+    exact iterSchwartzDerivCoord_map_add (j := j) (k := β j)
 
 end SchwartzRepresentation
 
@@ -141,7 +136,6 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDerivCoord_map_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDerivCoord_map_smul
   {n : ℕ}
   {j : Fin n}
@@ -156,7 +150,7 @@ lemma iterSchwartzDerivCoord_map_smul
   | zero => simp
   | succ k ih =>
     simp only [Function.iterate_succ, Function.comp_apply, LineDerivSMul.lineDerivOp_smul]
-    exact ih _
+    exact ih
 
 end SchwartzRepresentation
 
@@ -165,7 +159,6 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDeriv_map_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDeriv_map_smul
   {n : ℕ}
   {β : Fin n → ℕ}
@@ -179,7 +172,7 @@ lemma iterSchwartzDeriv_map_smul
   | nil => simp
   | cons j l ih =>
     simp only [List.foldr_cons, ih]
-    exact iterSchwartzDerivCoord_map_smul j (β j) c _
+    exact iterSchwartzDerivCoord_map_smul (j := j) (k := β j) (c := c)
 
 end SchwartzRepresentation
 
@@ -188,7 +181,6 @@ namespace SchwartzRepresentation
 /--
 [schwartzToLp_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma schwartzToLp_add
   {n : ℕ}
   {α : Fin n → ℕ}
@@ -213,7 +205,6 @@ namespace SchwartzRepresentation
 /--
 [schwartzToLp_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma schwartzToLp_smul
   {n : ℕ}
   {α : Fin n → ℕ}
@@ -231,7 +222,6 @@ lemma schwartzToLp_smul
     simp [SchwartzMap.smul_apply]
   rw [MemLp.toLp_congr _ ((schwartzDerivMemLp n α φ).const_smul c) heq]
   exact MemLp.toLp_const_smul c _
-end SchwartzProdLp
 
 end SchwartzRepresentation
 
@@ -240,9 +230,7 @@ namespace SchwartzRepresentation
 /--
 [hahn_banach_riesz_product_l2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma hahn_banach_riesz_product_l2
-  {n : ℕ}
   [MeasureSpace E]
   [MeasureTheory.SigmaFinite (MeasureTheory.volume : MeasureTheory.Measure E)]
   [DecidableEq ι]
@@ -392,9 +380,7 @@ namespace SchwartzRepresentation
 /--
 [schwartz_functional_l2_deriv_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma schwartz_functional_l2_deriv_bound
-  {n : ℕ}
   {n : ℕ}
   {u : 𝓢(EuclideanSpace ℝ (Fin n), ℂ) →L[ℂ] ℂ}
   {m : ℕ}
@@ -410,8 +396,9 @@ lemma schwartz_functional_l2_deriv_bound
     (ι := Fin n → ℕ)
     (A := multiIndicesBall n m)
     (V := 𝓢(EuclideanSpace ℝ (Fin n), ℂ))
-    (u.toLinearMap)
-    (fun α φ x => (iterSchwartzDeriv α φ) x)
+    (L := u.toLinearMap)
+    (T := fun α φ x => (iterSchwartzDeriv α φ) x)
+    (C := C)
     (fun α _ φ => schwartzDerivMemLp n α φ)
     (fun α _ φ ψ => by
       apply Filter.EventuallyEq.of_eq; ext x
@@ -419,7 +406,7 @@ lemma schwartz_functional_l2_deriv_bound
     (fun α _ c φ => by
       apply Filter.EventuallyEq.of_eq; ext x
       simp [iterSchwartzDeriv_map_smul, SchwartzMap.smul_apply, Pi.smul_apply])
-    C hC hbd
+    hC hbd
 
 end SchwartzRepresentation
 
@@ -428,9 +415,7 @@ namespace SchwartzRepresentation
 /--
 [l2_schwartz_pairing_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma l2_schwartz_pairing_bound
-  {n : ℕ}
   {n j : ℕ}
   {g : EuclideanSpace ℝ (Fin n) → ℂ}
 -- given
@@ -512,9 +497,7 @@ namespace SchwartzRepresentation
 /--
 [l2_schwartz_mul_integrable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma l2_schwartz_mul_integrable
-  {n : ℕ}
   {n : ℕ}
   {g : EuclideanSpace ℝ (Fin n) → ℂ}
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)}
@@ -532,9 +515,7 @@ namespace SchwartzRepresentation
 /--
 [schwartz_lineDerivOp_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma schwartz_lineDerivOp_comm
-  {n : ℕ}
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -548,7 +529,12 @@ lemma schwartz_lineDerivOp_comm
   ext x
   simp only [SchwartzMap.lineDerivOp_apply_eq_fderiv]
   have hd : DifferentiableAt ℝ (fderiv ℝ (φ : E → F)) x := by
-    convert (SchwartzMap.fderivCLM ℝ E F φ).differentiableAt using 1
+    have hdiff : Differentiable ℝ (⇑(SchwartzMap.fderivCLM ℝ E F φ)) :=
+      (SchwartzMap.fderivCLM ℝ E F φ).differentiable
+    have hfun : fderiv ℝ (φ : E → F) = ⇑(SchwartzMap.fderivCLM ℝ E F φ) :=
+      funext fun y => (SchwartzMap.fderivCLM_apply ℝ φ y).symm
+    rw [hfun]
+    exact hdiff.differentiableAt
   rw [show ⇑(LineDeriv.lineDerivOp w φ : 𝓢(E, F)) = fun y => fderiv ℝ (↑φ) y w from
     funext fun y => SchwartzMap.lineDerivOp_apply_eq_fderiv w φ y,
     fderiv_clm_apply hd (differentiableAt_const w),
@@ -567,9 +553,7 @@ namespace SchwartzRepresentation
 /--
 [iterate_lineDerivOp_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterate_lineDerivOp_comm
-  {n : ℕ}
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -585,7 +569,7 @@ lemma iterate_lineDerivOp_comm
   | zero => simp
   | succ k ih =>
     simp only [Function.iterate_succ, Function.comp_apply]
-    rw [schwartz_lineDerivOp_comm v w φ, ih]
+    rw [schwartz_lineDerivOp_comm (v := v) (w := w) (φ := φ), ih]
 
 end SchwartzRepresentation
 
@@ -594,9 +578,7 @@ namespace SchwartzRepresentation
 /--
 [iterate_iterate_lineDerivOp_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterate_iterate_lineDerivOp_comm
-  {n : ℕ}
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -612,9 +594,9 @@ lemma iterate_iterate_lineDerivOp_comm
   | zero => simp
   | succ m ih =>
     simp only [Function.iterate_succ, Function.comp_apply]
-    rw [ih (LineDeriv.lineDerivOp w φ)]
+    rw [ih]
     congr 1
-    exact iterate_lineDerivOp_comm v w k φ
+    exact iterate_lineDerivOp_comm (v := v) (w := w) (k := k) (φ := φ)
 
 end SchwartzRepresentation
 
@@ -623,9 +605,7 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDerivCoord_comm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDerivCoord_comm
-  {n : ℕ}
   {n : ℕ}
   {i j : Fin n}
   {a b : ℕ}
@@ -634,7 +614,8 @@ lemma iterSchwartzDerivCoord_comm
   iterSchwartzDerivCoord i a (iterSchwartzDerivCoord j b φ) = iterSchwartzDerivCoord j b (iterSchwartzDerivCoord i a φ) := by
 -- proof
   simp only [iterSchwartzDerivCoord]
-  exact iterate_iterate_lineDerivOp_comm _ _ a b φ
+  exact iterate_iterate_lineDerivOp_comm (v := EuclideanSpace.single i 1)
+    (w := EuclideanSpace.single j 1) (k := a) (m := b) (φ := φ)
 
 end SchwartzRepresentation
 
@@ -643,9 +624,7 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDerivCoord_comm_foldr](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDerivCoord_comm_foldr
-  {n : ℕ}
   {n : ℕ}
   {j : Fin n}
   {k : ℕ}
@@ -659,7 +638,7 @@ lemma iterSchwartzDerivCoord_comm_foldr
   | nil => simp
   | cons i l ih =>
     simp only [List.foldr_cons]
-    rw [iterSchwartzDerivCoord_comm j i k (γ i), ih]
+    rw [iterSchwartzDerivCoord_comm (i := j) (j := i) (a := k) (b := γ i), ih]
 
 end SchwartzRepresentation
 
@@ -668,9 +647,7 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDerivCoord_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDerivCoord_add
-  {n : ℕ}
   {n : ℕ}
   {j : Fin n}
   {a b : ℕ}
@@ -688,9 +665,7 @@ namespace SchwartzRepresentation
 /--
 [iterSchwartzDeriv_comp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma iterSchwartzDeriv_comp
-  {n : ℕ}
   {n : ℕ}
   {α β : Fin n → ℕ}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
@@ -702,8 +677,8 @@ lemma iterSchwartzDeriv_comp
   | nil => simp
   | cons j l ih =>
     simp only [List.foldr_cons, Pi.add_apply]
-    conv_lhs => rw [← iterSchwartzDerivCoord_comm_foldr j (α j) β l]
-    rw [iterSchwartzDerivCoord_add j (α j) (β j), ih]
+    conv_lhs => rw [← iterSchwartzDerivCoord_comm_foldr (j := j) (k := α j) (γ := β) (l := l)]
+    rw [iterSchwartzDerivCoord_add (j := j) (a := α j) (b := β j), ih]
     simp only [Pi.add_apply]
 
 end SchwartzRepresentation
@@ -713,9 +688,7 @@ namespace SchwartzRepresentation
 /--
 [multiIndexOrder_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma multiIndexOrder_add
-  {n : ℕ}
   {n : ℕ}
   {α β : Fin n → ℕ} :
 -- imply
@@ -730,9 +703,7 @@ namespace SchwartzRepresentation
 /--
 [multiIndicesBall_mono](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma multiIndicesBall_mono
-  {n : ℕ}
   {n : ℕ}
   {m m' : ℕ}
 -- given
@@ -751,7 +722,6 @@ namespace SchwartzRepresentation
 /--
 [c0SchwartzPairing_sum_finset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma c0SchwartzPairing_sum_finset
   {n : ℕ}
   {s : Finset ι}
@@ -783,7 +753,6 @@ namespace SchwartzRepresentation
 /--
 [monomial_zero_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma monomial_zero_eq
   {n : ℕ} :
 -- imply
@@ -799,7 +768,6 @@ namespace SchwartzRepresentation
 /--
 [c0SchwartzPairing_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma c0SchwartzPairing_zero
   {n : ℕ}
   {ψ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :
@@ -816,9 +784,7 @@ namespace SchwartzRepresentation
 /--
 [zero_mem_multiIndicesBall](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma zero_mem_multiIndicesBall
-  {n : ℕ}
   {n M : ℕ} :
 -- imply
   (0 : Fin n → ℕ) ∈ multiIndicesBall n M := by
@@ -833,9 +799,7 @@ namespace SchwartzRepresentation
 /--
 [representation_rewrite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma representation_rewrite
-  {n : ℕ}
   {n M : ℕ}
   {v : (Fin n → ℕ) → C₀(EuclideanSpace ℝ (Fin n), ℂ)} :
 -- imply
@@ -851,10 +815,10 @@ lemma representation_rewrite
       c0SchwartzPairing (if α = 0 then v β else 0)
         (iterSchwartzDeriv β (SchwartzMap.smulLeftCLM ℂ (monomial α) φ))
   symm
-  rw [Finset.sum_eq_single_of_mem (0 : Fin n → ℕ) (zero_mem_multiIndicesBall n M)
+  rw [Finset.sum_eq_single_of_mem (0 : Fin n → ℕ) (zero_mem_multiIndicesBall (n := n) (M := M))
     (fun α _ hα => by
       simp only [hα, ite_false]
-      exact Finset.sum_eq_zero fun β _ => c0SchwartzPairing_zero _)]
+      exact Finset.sum_eq_zero fun β _ => c0SchwartzPairing_zero)]
   simp [hsmul]
 
 end SchwartzRepresentation
@@ -864,9 +828,7 @@ namespace SchwartzRepresentation
 /--
 [representation_rewrite_form2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SobolevEmbedding.lean)
 -/
-@[path]
 lemma representation_rewrite_form2
-  {n : ℕ}
   {n M : ℕ}
   {v : (Fin n → ℕ) → C₀(EuclideanSpace ℝ (Fin n), ℂ)} :
 -- imply
@@ -933,7 +895,6 @@ private lemma partialDeriv_iteratedFDeriv_memLp_eq
 -/
 @[path]
 private lemma schwartzDerivMemLp_eq
-  {n : ℕ}
   {n : ℕ}
   {α : Fin n → ℕ}
   {φ : 𝓢(EuclideanSpace ℝ (Fin n), ℂ)} :

@@ -10,7 +10,6 @@ namespace Chapter3
 /--
 [discrete_orthogonality](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma discrete_orthogonality
   {n : ℕ}
   {k : ℤ}
@@ -47,7 +46,6 @@ namespace Chapter3
 /--
 [cos_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma cos_sum_zero
   {n : ℕ}
   {k : ℤ}
@@ -76,7 +74,6 @@ namespace Chapter3
 /--
 [sin_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma sin_sum_zero
   {n : ℕ}
   {k : ℤ}
@@ -105,7 +102,6 @@ namespace Chapter3
 /--
 [not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma not_dvd
   {n : ℕ}
   {k : ℤ}
@@ -133,7 +129,6 @@ namespace Chapter3
 /--
 [natAbs_coe_add_coe_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma natAbs_coe_add_coe_lt
   {a b n : ℕ}
 -- given
@@ -150,7 +145,6 @@ namespace Chapter3
 /--
 [natAbs_coe_sub_coe_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma natAbs_coe_sub_coe_lt
   {a b n : ℕ}
 -- given
@@ -168,7 +162,6 @@ namespace Chapter3
 /--
 [natAbs_two_mul_coe_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma natAbs_two_mul_coe_lt
   {a n : ℕ}
 -- given
@@ -185,7 +178,6 @@ namespace Chapter3
 /--
 [cos_sq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma cos_sq_sum
   {n : ℕ}
   {k : ℤ}
@@ -218,7 +210,6 @@ namespace Chapter3
 /--
 [sin_sq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma sin_sq_sum
   {n : ℕ}
   {k : ℤ}
@@ -251,7 +242,6 @@ namespace Chapter3
 /--
 [cos_cos_cross_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma cos_cos_cross_sum_zero
   {n : ℕ}
   {k k' : ℤ}
@@ -288,7 +278,6 @@ namespace Chapter3
 /--
 [sin_sin_cross_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma sin_sin_cross_sum_zero
   {n : ℕ}
   {k k' : ℤ}
@@ -325,7 +314,6 @@ namespace Chapter3
 /--
 [cos_sin_sum_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma cos_sin_sum_zero
   {n : ℕ}
   {k k' : ℤ}
@@ -368,7 +356,6 @@ namespace Chapter3
 /--
 [sqrt2_factor](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma sqrt2_factor
   {a b : ℝ} :
 -- imply
@@ -385,7 +372,6 @@ namespace Chapter3
 /--
 [lemma_3_13](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter3/Lemma_3_13.lean)
 -/
-@[path]
 lemma lemma_3_13
   {n M : ℕ}
 -- given

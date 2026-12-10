@@ -6,7 +6,7 @@ import Theorem.GetElem.EqGet.Fin.FunctionFin
 open Vector
 
 
-@[path, subst 1]
+@[path, fin, subst 1]
 private lemma main
   [One α]
 -- given
@@ -28,4 +28,4 @@ private lemma Fun
 
 
 -- created on 2025-09-23
--- updated on 2026-11-29
+-- updated on 2026-12-09

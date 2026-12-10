@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Def.Data.List.List.Basic
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 open Nat
 public section
 
@@ -16,7 +16,7 @@ private lemma main
   (s.array_slice i d).length = s.length - i := by
 -- proof
   simp [List.array_slice]
-  rwa [Nat.Add.Comm]
+  rwa [Nat.Add.comm]
 
 
 -- created on 2025-05-13

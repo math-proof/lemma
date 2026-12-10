@@ -9,7 +9,6 @@ namespace Thm48
 /--
 [theorem_4_8_left](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma theorem_4_8_left
   {d : ℕ}
   {vtilde v : EuclideanSpace ℝ (Fin d)}
@@ -50,7 +49,6 @@ namespace Thm48
 /--
 [smul_mulVec_distrib](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma smul_mulVec_distrib
   {d : ℕ}
   {θ : ℝ}
@@ -69,7 +67,6 @@ namespace Thm48
 /--
 [vecMulVec_self_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma vecMulVec_self_mulVec
   {d : ℕ}
   {v x : Fin d → ℝ} :
@@ -86,7 +83,6 @@ namespace Thm48
 /--
 [dotProduct_vecMulVec_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma dotProduct_vecMulVec_self
   {d : ℕ}
   {v x : Fin d → ℝ} :
@@ -103,7 +99,6 @@ namespace Thm48
 /--
 [rayleigh_spiked_model](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma rayleigh_spiked_model
   {d : ℕ}
   {θ : ℝ}
@@ -122,7 +117,6 @@ namespace Thm48
 /--
 [dotProduct_self_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma dotProduct_self_unit
   {d : ℕ}
   {u : EuclideanSpace ℝ (Fin d)}
@@ -144,7 +138,6 @@ namespace Thm48
 /--
 [inner_eq_dotProduct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma inner_eq_dotProduct
   {d : ℕ}
   {u v : EuclideanSpace ℝ (Fin d)} :
@@ -161,7 +154,6 @@ namespace Thm48
 /--
 [toEuclideanLin_ofLp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma toEuclideanLin_ofLp
   {d : ℕ}
   {A : Matrix (Fin d) (Fin d) ℝ}
@@ -179,7 +171,6 @@ namespace Thm48
 /--
 [inner_toEuclideanLin](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma inner_toEuclideanLin
   {d : ℕ}
   {A : Matrix (Fin d) (Fin d) ℝ}
@@ -200,7 +191,6 @@ namespace Thm48
 /--
 [symmetric_dotProduct_mulVec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma symmetric_dotProduct_mulVec
   {d : ℕ}
   {M : Matrix (Fin d) (Fin d) ℝ}
@@ -221,7 +211,6 @@ namespace Thm48
 /--
 [bilinear_identity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma bilinear_identity
   {d : ℕ}
   {M : Matrix (Fin d) (Fin d) ℝ}
@@ -242,7 +231,6 @@ namespace Thm48
 /--
 [inner_toEuclideanLin'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma inner_toEuclideanLin'
   {d : ℕ}
   {A : Matrix (Fin d) (Fin d) ℝ}
@@ -262,7 +250,6 @@ namespace Thm48
 /--
 [abs_bilinear_le_opNorm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma abs_bilinear_le_opNorm
   {d : ℕ}
   {A : Matrix (Fin d) (Fin d) ℝ}
@@ -287,7 +274,6 @@ namespace Thm48
 /--
 [spiked_transpose_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma spiked_transpose_eq
   {d : ℕ}
   {θ : ℝ}
@@ -307,7 +293,6 @@ namespace Thm48
 /--
 [davis_kahan_sin_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma davis_kahan_sin_bound
   {d : ℕ}
   {Sig : Matrix (Fin d) (Fin d) ℝ}
@@ -431,7 +416,6 @@ namespace Thm48
 /--
 [theorem_4_8_right](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma theorem_4_8_right
   {d : ℕ}
   {Sig : Matrix (Fin d) (Fin d) ℝ}
@@ -467,7 +451,6 @@ namespace Thm48
 /--
 [theorem_4_8](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/HighDimensionalStatistics/code/Chapter4/Thm_4_8.lean)
 -/
-@[path]
 lemma theorem_4_8
   {d : ℕ}
   {Sig : Matrix (Fin d) (Fin d) ℝ}

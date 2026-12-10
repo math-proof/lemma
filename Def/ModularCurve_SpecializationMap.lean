@@ -18,7 +18,7 @@ public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Data.Int.CharZero
 public import Mathlib.Data.Nat.Prime.Int
-public import Mathlib.RingTheory.Ideal.IntegralClosure
+public import Mathlib
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Algebra
 public import Mathlib.RingTheory.Ideal.Maps
 public import Mathlib.RingTheory.Ideal.Maximal

@@ -16,7 +16,7 @@ private lemma main
   simp [GetElem.getElem]
   rw [Sub.eq.Add_Neg]
   erw [GetAdd.eq.AddGetS.fin]
-  have := GetNeg.eq.NegGet.fin (i := ⟨i, by grind⟩) B
+  have := GetNeg.eq.NegGet.fin (i := ⟨i, by simpa [Tensor.length] using i.isLt⟩) B
   simp at this
   erw [this]
   erw [Sub.eq.Add_Neg]
@@ -24,3 +24,4 @@ private lemma main
 
 
 -- created on 2025-12-08
+-- updated on 2026-12-09

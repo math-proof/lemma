@@ -35,11 +35,6 @@ Woosuk Kwon et~al.
 \newblock vllm: Easy, fast, and cheap llm serving.
 \newblock \url{https://github.com/vllm-project/vllm}, 2023.
 
-\bibitem{lemma_repo}
-math proof.
-\newblock lemma: machine-checked tensor calculus.
-\newblock \url{https://github.com/math-proof/lemma}, 2026.
-
 \bibitem{mathlib_hyperreal}
 {Mathlib community}.
 \newblock Mathlib: Hyperreal numbers.

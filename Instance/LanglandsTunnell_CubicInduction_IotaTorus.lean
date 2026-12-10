@@ -2,6 +2,8 @@
 
 module
 
+public import Abbrev.LanglandsTunnell_CubicInduction_Carrier
+
 @[expose] public section
 
 set_option autoImplicit false

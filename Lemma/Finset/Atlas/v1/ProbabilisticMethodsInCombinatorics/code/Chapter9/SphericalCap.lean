@@ -9,7 +9,6 @@ namespace SphericalCap
 /--
 [sphericalCapMeasure_eq_zero_of_gt_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma sphericalCapMeasure_eq_zero_of_gt_one
   {n : ℕ}
   {ε : ℝ}
@@ -51,7 +50,6 @@ namespace SphericalCap
 /--
 [sqrt_one_sub_sq_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma sqrt_one_sub_sq_le_exp
   {ε : ℝ} :
 -- imply
@@ -74,7 +72,6 @@ namespace SphericalCap
 /--
 [inv_two_mul_le_exp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma inv_two_mul_le_exp
   {ε : ℝ}
 -- given
@@ -116,7 +113,6 @@ namespace SphericalCap
 /--
 [pow_le_exp_of_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma pow_le_exp_of_le
   {r ε : ℝ}
   {n : ℕ}
@@ -130,9 +126,11 @@ lemma pow_le_exp_of_le
     ≤ (Real.exp (-(ε ^ 2 / 2))) ^ n := pow_le_pow_left₀ hr h n
     _ = Real.exp (↑n * (-(ε ^ 2 / 2))) := by rw [← Real.exp_nat_mul]
     _ = Real.exp (-(↑n * ε ^ 2 / 2)) := by congr 1; ring
-/-- **Spherical cap concentration** (Theorem 9.4.11). For a uniformly random unit vector
-$x \sim S^{n-1}$ and $\varepsilon \ge 0$,
-$\mathbb{P}(x_1 \ge \varepsilon) \le \exp(-n \varepsilon^{2}/2)$. -/
+/-
+  **Spherical cap concentration** (Theorem 9.4.11). For a uniformly random unit vector
+  $x \sim S^{n-1}$ and $\varepsilon \ge 0$,
+  $\mathbb{P}(x_1 \ge \varepsilon) \le \exp(-n \varepsilon^{2}/2)$.
+-/
 end SphericalCap
 namespace SphericalCap
 
@@ -143,7 +141,6 @@ namespace SphericalCap
 /--
 [sphereVolume_pos_of_normalizedSphereMeasure_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma sphereVolume_pos_of_normalizedSphereMeasure_pos
   {n : ℕ}
   {A : Set (↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1))}
@@ -167,7 +164,6 @@ namespace SphericalCap
 /--
 [normalizedSphereMeasure_nonempty_of_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter9/SphericalCap.lean)
 -/
-@[path]
 lemma normalizedSphereMeasure_nonempty_of_pos
   {n : ℕ}
   {A : Set (↥(Metric.sphere (0 : EuclideanSpace ℝ (Fin n)) 1))}
@@ -182,11 +178,14 @@ lemma normalizedSphereMeasure_nonempty_of_pos
     unfold normalizedSphereMeasure
     rw [hempty, measure_empty, ENNReal.toReal_zero, zero_div]
   linarith
-/-- Key intermediate step in the concentration of measure on $S^{n-1}$: if $\mu(A) \ge 1/2$,
-then $1 - \mu(A_t) \le \mathbb{P}\!\big(x_1 \ge t/\sqrt{2}\big)$ for every $t \ge 0$,
-obtained from Lévy's isoperimetric inequality. -/
+/-
+  Key intermediate step in the concentration of measure on $S^{n-1}$: if $\mu(A) \ge 1/2$,
+  then $1 - \mu(A_t) \le \mathbb{P}\!\big(x_1 \ge t/\sqrt{2}\big)$ for every $t \ge 0$,
+  obtained from Lévy's isoperimetric inequality.
+-/
 
 end SphericalCap
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

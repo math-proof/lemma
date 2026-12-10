@@ -28,7 +28,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-noncomputable def leviCasimir
+@[expose] noncomputable def leviCasimir
     {K L M : Type*} [Field K] [LieRing L] [LieAlgebra K L]
     [Module.Finite K L] [AddCommGroup M] [Module K M] [LieRingModule L M]
     [LieModule K L M] [Module.Free K M] [Module.Finite K M]

@@ -8,7 +8,7 @@ open Matrix Finset BigOperators
 [firstFundamentalForm_eq_conjTranspose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma firstFundamentalForm_eq_conjTranspose_mul
+private lemma firstFundamentalForm_eq_conjTranspose_mul
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
@@ -22,7 +22,7 @@ lemma firstFundamentalForm_eq_conjTranspose_mul
 [jacobian_mulVec_eq_fderiv](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma jacobian_mulVec_eq_fderiv
+private lemma jacobian_mulVec_eq_fderiv
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x v : Fin n → ℝ} :
@@ -41,7 +41,7 @@ lemma jacobian_mulVec_eq_fderiv
 [firstFundamentalForm_posDef](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma firstFundamentalForm_posDef
+private lemma firstFundamentalForm_posDef
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -64,8 +64,7 @@ lemma firstFundamentalForm_posDef
 [secondFundamentalForm_symmetric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma secondFundamentalForm_symmetric
-  {n : ℕ}
+private lemma secondFundamentalForm_symmetric
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ}
@@ -98,7 +97,7 @@ lemma secondFundamentalForm_symmetric
 [dotProduct_sum_smul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma dotProduct_sum_smul
+private lemma dotProduct_sum_smul
   {n : ℕ}
   {m k : ℕ}
   {v : Fin k → (Fin m → ℝ)}
@@ -117,8 +116,7 @@ lemma dotProduct_sum_smul
 [generalizedCross_linear_combination](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma generalizedCross_linear_combination
-  {n : ℕ}
+private lemma generalizedCross_linear_combination
   {n : ℕ}
   {v : Fin n → (Fin (n + 1) → ℝ)}
   {A : Matrix (Fin n) (Fin n) ℝ} :
@@ -140,8 +138,7 @@ lemma generalizedCross_linear_combination
 [gaussNormal_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma gaussNormal_coordinate_change
-  {n : ℕ}
+private lemma gaussNormal_coordinate_change
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -191,8 +188,7 @@ lemma gaussNormal_coordinate_change
 [firstFundamentalForm_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma firstFundamentalForm_coordinate_change
-  {n : ℕ}
+private lemma firstFundamentalForm_coordinate_change
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -237,8 +233,7 @@ lemma firstFundamentalForm_coordinate_change
 [secondFundamentalForm_coordinate_change_of_entries](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma secondFundamentalForm_coordinate_change_of_entries
-  {n : ℕ}
+private lemma secondFundamentalForm_coordinate_change_of_entries
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -257,8 +252,7 @@ lemma secondFundamentalForm_coordinate_change_of_entries
 [shapeOperator_coordinate_change](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma shapeOperator_coordinate_change
-  {n : ℕ}
+private lemma shapeOperator_coordinate_change
   {n : ℕ}
   {patch tildeP : HypersurfacePatch n}
   {φ : (Fin n → ℝ) → (Fin n → ℝ)}
@@ -287,8 +281,8 @@ lemma shapeOperator_coordinate_change
     simp only [mul_one, mul_assoc]
     rw [← mul_assoc G G⁻¹, mul_nonsing_inv _ hG_det, one_mul]
   have key := congr_arg ((Dφ.transpose * G * Dφ)⁻¹ * ·) h
-  simp only at key
-  rwa [nonsing_inv_mul_cancel_left _ _ hAtBA] at key
+  rw [nonsing_inv_mul_cancel_left _ _ hAtBA] at key
+  exact key.symm
 noncomputable section
 open Matrix Finset BigOperators
 
@@ -296,15 +290,14 @@ open Matrix Finset BigOperators
 [firstFundamentalForm_eq_transpose_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma firstFundamentalForm_eq_transpose_mul
-  {n : ℕ}
+private lemma firstFundamentalForm_eq_transpose_mul
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
 -- imply
   firstFundamentalForm patch x = (jacobianMatrix patch x).transpose * (jacobianMatrix patch x) := by
 -- proof
-  have h := firstFundamentalForm_eq_conjTranspose_mul patch x
+  have h := firstFundamentalForm_eq_conjTranspose_mul (patch := patch) (x := x)
   rwa [conjTranspose_eq_transpose_of_trivial] at h
 end
 noncomputable section
@@ -314,8 +307,7 @@ open Matrix Finset BigOperators
 [dotProduct_self_eq_one_of_sqrt_eq_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma dotProduct_self_eq_one_of_sqrt_eq_one
-  {n : ℕ}
+private lemma dotProduct_self_eq_one_of_sqrt_eq_one
   {n : ℕ}
   {ν : Fin (n + 1) → ℝ}
 -- given
@@ -332,7 +324,7 @@ lemma dotProduct_self_eq_one_of_sqrt_eq_one
 [det_gram_eq_cross_dotProduct_self](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma det_gram_eq_cross_dotProduct_self
+private lemma det_gram_eq_cross_dotProduct_self
   {n : ℕ}
   {v : Fin 2 → (Fin 3 → ℝ)} :
 -- imply
@@ -356,8 +348,7 @@ open Matrix Finset BigOperators
 [shapeOperatorLinkingMatrix_det](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/Hypersurfaces.lean)
 -/
 @[path]
-lemma shapeOperatorLinkingMatrix_det
-  {n : ℕ}
+private lemma shapeOperatorLinkingMatrix_det
   {n : ℕ}
   {patch : HypersurfacePatch n}
   {x : Fin n → ℝ} :
@@ -396,3 +387,4 @@ end
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

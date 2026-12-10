@@ -7,7 +7,6 @@ namespace MetaMathlibExt
 /--
 [dist_sq_coord](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma dist_sq_coord (P Q : EuclideanSpace ℝ (Fin 2)) :
   dist P Q ^ 2 = (P.ofLp 0 - Q.ofLp 0) ^ 2 + (P.ofLp 1 - Q.ofLp 1) ^ 2 := by
   have h : ∀ i, ‖(P - Q).ofLp i‖ ^ 2 = (P.ofLp i - Q.ofLp i) ^ 2 := fun i => by
@@ -21,7 +20,6 @@ namespace MetaMathlibExt
 /--
 [centroid_coord](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma centroid_coord (B C D : EuclideanSpace ℝ (Fin 2)) (i : Fin 2) :
   (((1 / 3 : ℝ) • (B + C + D)).ofLp i) = ((B.ofLp i + C.ofLp i + D.ofLp i) / 3) := by
   rw [WithLp.ofLp_smul 2, WithLp.ofLp_add 2, WithLp.ofLp_add 2]
@@ -35,7 +33,6 @@ namespace MetaMathlibExt
 /--
 [apex_formula](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma apex_formula (bx byy cx cyy ax ay : ℝ)
   (h1 : (ax - bx) ^ 2 + (ay - byy) ^ 2 = (bx - cx) ^ 2 + (byy - cyy) ^ 2)
   (h2 : (ax - cx) ^ 2 + (ay - cyy) ^ 2 = (bx - cx) ^ 2 + (byy - cyy) ^ 2)
@@ -87,7 +84,7 @@ private lemma apex_formula (bx byy cx cyy ax ay : ℝ)
   have hts : (t * 2 / r) * (r / 2) = t := by field_simp
   refine ⟨t * 2 / r, hs2, ?_, ?_⟩
   · have hax : ax - (bx + cx) / 2 = -((t * 2 / r) * (r / 2) * (cyy - byy)) := by
-    linear_combination htx.symm + (cyy - byy) * hts
+      linear_combination htx.symm + (cyy - byy) * hts
     linear_combination hax
   · have huy' : ay - (byy + cyy) / 2 = t * (cx - bx) := huy.symm
     have hay : ay - (byy + cyy) / 2 = (t * 2 / r) * (r / 2) * (cx - bx) := by
@@ -101,7 +98,6 @@ namespace MetaMathlibExt
 /--
 [signs_equal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma signs_equal (s1 s2 W : ℝ) (hs1 : s1 ^ 2 = 1) (hs2 : s2 ^ 2 = 1)
   (h1 : s1 * W < 0) (h2 : s2 * W < 0) : s1 = s2 := by
   have hWW : (s1 * W) * (s2 * W) > 0 := mul_pos_of_neg_of_neg h1 h2
@@ -125,7 +121,6 @@ namespace MetaMathlibExt
 /--
 [napoleon_final](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma napoleon_final
   (ax ay bx byy cx cyy a2x a2y b2x b2y c2x c2y g1x g1y g2x g2y g3x g3y s r : ℝ)
   (hs : s ^ 2 = 1) (hr : r ^ 2 = 3)
@@ -156,7 +151,6 @@ namespace MetaMathlibExt
 /--
 [napoleon_side_sq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 private lemma napoleon_side_sq (ax ay bx byy cx cyy a2x a2y b2x b2y g1x g1y g2x g2y s r : ℝ)
   (hs : s ^ 2 = 1) (hr : r ^ 2 = 3)
   (hA2x : a2x = (bx + cx) / 2 - s * (r / 2) * (cyy - byy))
@@ -180,7 +174,6 @@ namespace MetaMathlibExt
 /--
 [napoleon_theorem_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 lemma napoleon_theorem_general
   {A B C A2 B2 C2 G1 G2 G3 : EuclideanSpace ℝ (Fin 2)}
 -- given
@@ -366,7 +359,7 @@ lemma napoleon_theorem_general
       have n3 : 0 ≤ dist G3 G1 := dist_nonneg
       linarith
   · have hside := napoleon_side_sq Ax Ay Bx Byy Cx Cyy A2x A2y B2x B2y G1x G1y G2x G2y s1
-    (√3) hs1 (Real.sq_sqrt (by norm_num)) ha2x ha2y hB2x hB2y hg1x hg1y hg2x hg2y
+      (√3) hs1 (Real.sq_sqrt (by norm_num)) ha2x ha2y hB2x hB2y hg1x hg1y hg2x hg2y
     rw [← hWdef] at hside
     have hq : 0 ≤ (Bx - Ax) ^ 2 + (Byy - Ay) ^ 2 + (Cx - Ax) ^ 2 + (Cyy - Ay) ^ 2
       - ((Bx - Ax) * (Cx - Ax) + (Byy - Ay) * (Cyy - Ay)) := by
@@ -389,7 +382,6 @@ namespace MetaMathlibExt
 /--
 [napoleon_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Euclidean/NapoleonTheorem.lean)
 -/
-@[path]
 lemma napoleon_theorem
   :
 -- imply
@@ -419,7 +411,7 @@ lemma napoleon_theorem
 -- proof
   intro A B C A2 B2 C2 G1 G2 G3 _ _ _ _ hBA2 hCA2 hCB2 hAB2 hAC2 hBC2 hout1 hout2 hout3
     hG1 hG2 hG3
-  obtain ⟨h12, h23, -⟩ := napoleon_theorem_general A B C A2 B2 C2 G1 G2 G3 hBA2 hCA2 hCB2
+  obtain ⟨h12, h23, -⟩ := napoleon_theorem_general hBA2 hCA2 hCB2
     hAB2 hAC2 hBC2 hout1 hout2 hout3 hG1 hG2 hG3
   exact ⟨h12, h23⟩
 
@@ -427,4 +419,4 @@ end MetaMathlibExt
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-09

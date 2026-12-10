@@ -1,6 +1,7 @@
 module
 
 public import Def.NumberField_AdelicBox
+public import Theorem.NumberField_AdelicBox
 public import Mathlib.RingTheory.DedekindDomain.Factorization
 public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.NumberTheory.NumberField.Basic
@@ -22,6 +23,11 @@ open scoped nonZeroDivisors
 
 variable (F : Type) [Field F] [NumberField F]
 
+@[expose] public def valBox (N : ℕ) : Set (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F) :=
+  {z | ∀ v, Valued.v ((z v : v.adicCompletion F))
+    ≤ Valued.v (algebraMap (𝓞 F) (v.adicCompletion F) (N : 𝓞 F))}
+
+variable {F}
 
 public theorem mem_valBox {N : ℕ} {z : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F} :
     z ∈ valBox F N ↔ ∀ v, Valued.v ((z v : v.adicCompletion F))
@@ -224,6 +230,8 @@ open Topology Filter Set
 
 variable (K : Type) [Field K] [NumberField K]
 
+@[expose] public def diag : 𝓞 K →+* (Π v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) :=
+  RingHom.pi fun v => algebraMap (𝓞 K) (v.adicCompletionIntegers K)
 
 @[simp] public theorem diag_apply (a : 𝓞 K) (v : HeightOneSpectrum (𝓞 K)) :
     diag K a v = algebraMap (𝓞 K) (v.adicCompletionIntegers K) a := rfl
@@ -287,6 +295,9 @@ open Topology Filter Set
 
 variable (F : Type) [Field F] [NumberField F]
 
+@[expose] public def traceDiag : 𝓞 F →+ (Π w : HeightOneSpectrum (𝓞 ℚ), w.adicCompletionIntegers ℚ) :=
+  (diag ℚ).toAddMonoidHom.comp
+    ((algebraMap ℤ (𝓞 ℚ)).toAddMonoidHom.comp (Algebra.trace ℤ (𝓞 F)).toAddMonoidHom)
 
 @[simp] public theorem traceDiag_apply (a : 𝓞 F) :
     traceDiag F a = diag ℚ (algebraMap ℤ (𝓞 ℚ) (Algebra.trace ℤ (𝓞 F) a)) := rfl
@@ -302,6 +313,9 @@ public theorem traceDiag_sub_mem_valBox {N : ℕ} (hN : N ≠ 0) {a b : 𝓞 F}
   congr 1
 
 
+@[expose] public def S : AddSubgroup (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F) :=
+  (diag F).toAddMonoidHom.range
+
 public theorem dense_S :
     Dense ((S F : AddSubgroup (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F)) :
       Set (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F)) := by
@@ -312,9 +326,15 @@ public theorem dense_S :
   exact denseRange_diag F
 
 
+@[expose] public def eS : 𝓞 F ≃+ S F :=
+  AddMonoidHom.ofInjective (f := (diag F).toAddMonoidHom) (diag_injective F)
+
 public theorem eS_apply_coe (a : 𝓞 F) :
     ((eS F a : S F) : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F) = diag F a := rfl
 
+
+@[expose] public def f₀ : S F →+ (Π w : HeightOneSpectrum (𝓞 ℚ), w.adicCompletionIntegers ℚ) :=
+  (traceDiag F).comp (eS F).symm.toAddMonoidHom
 
 public theorem f₀_eS (a : 𝓞 F) : f₀ F (eS F a) = traceDiag F a := by
   simp [f₀]
@@ -349,6 +369,23 @@ public theorem tendsto_f₀ (b : Π v : HeightOneSpectrum (𝓞 F), v.adicComple
   uniformly_extend_exists isUniformEmbedding_subtype_val.isUniformInducing (dense_S F).denseRange_val
     (uniformContinuous_f₀ F) b
 
+
+@[expose] public def traceInt : (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F)
+    →+ (Π w : HeightOneSpectrum (𝓞 ℚ), w.adicCompletionIntegers ℚ) where
+  toFun := (di F).extend (f₀ F)
+  map_zero' := by
+    have := (di F).extend_eq (continuous_f₀ F) (0 : S F)
+    simpa using this
+  map_add' := by
+    have hc : Continuous ((di F).extend (f₀ F)) := (di F).continuous_extend (tendsto_f₀ F)
+    intro x y
+    refine DenseRange.induction_on₂ (p := fun x y => (di F).extend (f₀ F) (x + y)
+        = (di F).extend (f₀ F) x + (di F).extend (f₀ F) y) (dense_S F).denseRange_val ?_ ?_ x y
+    · exact isClosed_eq (hc.comp (continuous_fst.add continuous_snd))
+        ((hc.comp continuous_fst).add (hc.comp continuous_snd))
+    · intro s t
+      rw [← AddSubgroup.coe_add, (di F).extend_eq (continuous_f₀ F), (di F).extend_eq (continuous_f₀ F),
+        (di F).extend_eq (continuous_f₀ F), map_add]
 
 public theorem continuous_traceInt : Continuous (traceInt F) :=
   (di F).continuous_extend (tendsto_f₀ F)

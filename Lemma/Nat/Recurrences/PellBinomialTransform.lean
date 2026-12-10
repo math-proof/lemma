@@ -7,7 +7,6 @@ namespace MetaMathlibExt
 /--
 [pell_complex_binet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma pell_complex_binet (P : ℕ → ℤ) (h0 : P 0 = 0) (h1 : P 1 = 1)
   (hrec : ∀ n, P (n + 2) = 2 * P (n + 1) + P n) (s : ℂ) (hs2 : s ^ 2 = 2)
   (i : ℕ) : (P i : ℂ) = ((1 + s) ^ i - (1 - s) ^ i) / (2 * s) := by
@@ -46,7 +45,6 @@ namespace MetaMathlibExt
 /--
 [binom_sum_pow](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private theorem binom_sum_pow (z : ℂ) (n : ℕ) :
   ∑ i ∈ Finset.range (n + 1), (n.choose i : ℂ) * z ^ i = (1 + z) ^ n := by
   have h := add_pow z (1 : ℂ) n
@@ -63,7 +61,6 @@ namespace MetaMathlibExt
 /--
 [pell_binom_closed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma pell_binom_closed (P : ℕ → ℤ) (h0 : P 0 = 0) (h1 : P 1 = 1)
   (hrec : ∀ n, P (n + 2) = 2 * P (n + 1) + P n) (s : ℂ) (hs2 : s ^ 2 = 2)
   (n : ℕ) :
@@ -92,7 +89,6 @@ namespace MetaMathlibExt
 /--
 [omega_pow_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma omega_pow_mod (w : ℂ) (hw8 : w ^ 8 = 1) (k : ℕ) : w ^ k = w ^ (k % 8) := by
   conv_lhs => rw [← Nat.div_add_mod k 8]
   rw [pow_add, pow_mul, hw8, one_pow, one_mul]
@@ -104,7 +100,6 @@ namespace MetaMathlibExt
 /--
 [omega_pow3_mod](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma omega_pow3_mod (w : ℂ) (hw8 : w ^ 8 = 1) (k : ℕ) :
   w ^ (3 * k) = w ^ ((3 * k) % 8) := by
   have e : 3 * k = 8 * (3 * (k / 8)) + 3 * (k % 8) := by
@@ -124,7 +119,6 @@ namespace MetaMathlibExt
 /--
 [kron_filter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma kron_filter (s w : ℂ) (hs2 : s ^ 2 = 2) (hs0 : s ≠ 0)
   (hw : w = (1 + Complex.I) / s) (k : ℕ) :
   2 * s * (if k % 2 = 0 then (0 : ℂ)
@@ -235,7 +229,6 @@ namespace MetaMathlibExt
 /--
 [kron_symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma kron_symm (w : ℂ) (hw0 : w ≠ 0) (n : ℕ) :
   2 * (∑ k ∈ Finset.range (n + 1),
     (w ^ k + (w ^ k)⁻¹ - w ^ (3 * k) - (w ^ (3 * k))⁻¹) *
@@ -428,7 +421,6 @@ namespace MetaMathlibExt
 /--
 [kron_geom](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private theorem kron_geom (s w : ℂ) (hs2 : s ^ 2 = 2) (hs0 : s ≠ 0)
   (hw : w = (1 + Complex.I) / s) (n : ℕ) :
   (∑ m ∈ Finset.range (2 * n + 1),
@@ -569,7 +561,6 @@ namespace MetaMathlibExt
 /--
 [kron_sum_closed](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 private lemma kron_sum_closed (s w : ℂ) (hs2 : s ^ 2 = 2) (hs0 : s ≠ 0)
   (hw : w = (1 + Complex.I) / s) (n : ℕ) :
   ∑ k ∈ Finset.range (n + 1),
@@ -628,7 +619,6 @@ namespace MetaMathlibExt
 /--
 [pell_binomial_transform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Recurrences/PellBinomialTransform.lean)
 -/
-@[path]
 lemma pell_binomial_transform
   {P : ℕ → ℤ}
   {n : ℕ}

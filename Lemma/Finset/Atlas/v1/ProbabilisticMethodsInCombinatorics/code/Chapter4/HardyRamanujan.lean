@@ -4,13 +4,11 @@ import Def.v1.Atlas.ProbabilisticMethodsInCombinatorics.code.Chapter4.HardyRaman
 open Filter Real Finset HardyRamanujan
 
 
-namespace HardyRamanujan
-
 /--
 [chebyshev_step](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ProbabilisticMethodsInCombinatorics/code/Chapter4/HardyRamanujan.lean)
 -/
 @[path]
-lemma chebyshev_step
+private lemma main
   {N : ℕ}
   {C fN μ : ℝ}
 -- given
@@ -28,8 +26,8 @@ lemma chebyshev_step
     have h1 : (S.card : ℝ) * (fN * √μ) ^ 2 ≤
       ∑ x ∈ Finset.Icc 1 N, ((omega x : ℝ) - μ) ^ 2 := by
       calc (S.card : ℝ) * (fN * √μ) ^ 2
-        = ∑ _x ∈ S, (fN * √μ) ^ 2 := by
-          rw [Finset.sum_const, nsmul_eq_mul]
+          = ∑ _x ∈ S, (fN * √μ) ^ 2 := by
+            rw [Finset.sum_const, nsmul_eq_mul]
         _ ≤ ∑ x ∈ S, ((omega x : ℝ) - μ) ^ 2 := by
           apply Finset.sum_le_sum
           intro x hx
@@ -48,11 +46,12 @@ lemma chebyshev_step
     nlinarith [h_sq_bound, mul_assoc (S.card : ℝ) (fN ^ 2) μ]
   rw [div_le_div_iff₀ hN' (pow_pos hfN 2)]
   linarith
-/-- Hardy–Ramanujan theorem (Theorem 4.5.1): for any $f(N) \to \infty$, the proportion of
+
+/-
+  Hardy–Ramanujan theorem (Theorem 4.5.1): for any $f(N) \to \infty$, the proportion of
   $x \in [1, N]$ with $|\omega(x) - \log \log N| \ge f(N) \sqrt{\log \log N}$ tends to $0$;
-  equivalently, $\omega(x) = (1 + o(1)) \log \log N$ for almost all $x \le N$. -/
-
-end HardyRamanujan
-
+  equivalently, $\omega(x) = (1 + o(1)) \log \log N$ for almost all $x \le N$.
+-/
 
 -- created on 2026-10-23
+-- updated on 2026-12-09

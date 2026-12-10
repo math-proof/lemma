@@ -28,7 +28,7 @@ open LieAlgebra
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
-def leviHomVanishing
+@[expose] def leviHomVanishing
     {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (W : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] W) where
@@ -43,7 +43,7 @@ def leviHomVanishing
     have hfw := hf (⟨⁅x, w.1⁆, W.lie_mem w.2⟩ : W)
     simpa using hfw
 
-def leviHomScalarMaps
+@[expose] def leviHomScalarMaps
     {K L M : Type*} [CommRing K] [LieRing L] [LieAlgebra K L]
     [AddCommGroup M] [Module K M] [LieRingModule L M] [LieModule K L M]
     (W : LieSubmodule K L M) : LieSubmodule K L (M →ₗ[K] W) where

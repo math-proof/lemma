@@ -2,7 +2,7 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.DropTake.eq.ListGet.of.GtLength
 public import Lemma.List.ProdTake.eq.Mul_ProdDropTake.of.Ge
-public import Theorem.Nat.Mul.of.Eq
+public import Lemma.Nat.Mul.of.Eq
 open List Nat
 public section
 

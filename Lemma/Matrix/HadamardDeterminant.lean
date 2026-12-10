@@ -69,7 +69,6 @@ namespace MathlibExt.LinearAlgebra.Matrix.HadamardDeterminant
 /--
 [hadamard_determinant_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/HadamardDeterminant.lean)
 -/
-@[path]
 lemma hadamard_determinant_inequality
   {n : ℕ}
   {A : Matrix (Fin n) (Fin n) ℂ} :

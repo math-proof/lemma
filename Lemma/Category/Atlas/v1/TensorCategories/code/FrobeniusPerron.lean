@@ -1,20 +1,18 @@
-module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
-public import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
-open FusionRing in FusionRing.FPdimData PerronFrobeniusGeneral PerronFrobeniusFin2
+import Mathlib
+-- updated on 2026-12-10
+import Initialize.Tactic.Attr.Basic
+import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part2
+import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part3
+import Def.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part6
+import Theorem.v1.Atlas.TensorCategories.code.FrobeniusPerron.Part2
 open Real FusionRing
 open scoped Matrix
-
-
-public section
 
 namespace FusionRing
 
 /--
 [sum_pos_mul_nonneg_eq_zero_imp](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma sum_pos_mul_nonneg_eq_zero_imp
   [Fintype ι]
   {a : ι → ℝ}
@@ -40,7 +38,6 @@ namespace FusionRing
 /--
 [mulVec_diff_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma mulVec_diff_eq
   [Fintype ι]
   [DecidableEq ι]
@@ -73,7 +70,6 @@ namespace FusionRing
 /--
 [pfUnique_general](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma pfUnique_general
   [DecidableEq ι]
   [Fintype ι]
@@ -105,7 +101,7 @@ lemma pfUnique_general
     show w j - w j / v j * v j = 0; rw [div_mul_cancel₀ (w j) (hv_ne j)]; ring
   have hw_j_eq : w j = c * v j := by linarith
   have hMu_j' : ∑ i, M j i * (w i - c * v i) = (r₂ - r₁) * c * v j := by
-    rw [mulVec_diff_eq M r₁ r₂ v w c hev hew j, hw_j_eq]; ring
+    rw [mulVec_diff_eq (hev := hev) (hew := hew) (k := j), hw_j_eq]; ring
   have hMu_nonneg : 0 ≤ ∑ i, M j i * (w i - c * v i) :=
     Finset.sum_nonneg fun i _ => mul_nonneg (le_of_lt (hM j i)) (hu_nonneg i)
   have hr₂_ge : r₁ ≤ r₂ := by
@@ -127,7 +123,7 @@ lemma pfUnique_general
       show v k - v k / w k * w k = 0; rw [div_mul_cancel₀ (v k) (hw_ne k)]; ring
     linarith
   have hMu'_k' : ∑ i, M k i * (v i - d * w i) = (r₁ - r₂) * d * w k := by
-    rw [mulVec_diff_eq M r₂ r₁ w v d hew hev k, hv_k_eq]; ring
+    rw [mulVec_diff_eq (hev := hew) (hew := hev) (k := k) (c := d), hv_k_eq]; ring
   have hMu'_nonneg : 0 ≤ ∑ i, M k i * (v i - d * w i) :=
     Finset.sum_nonneg fun i _ => mul_nonneg (le_of_lt (hM k i)) (hu'_nonneg i)
   have hr₁_ge : r₂ ≤ r₁ := by
@@ -138,17 +134,13 @@ lemma pfUnique_general
   have hr_eq : r₁ = r₂ := le_antisymm hr₂_ge hr₁_ge
   have hMu_zero : ∑ i, M j i * (w i - c * v i) = 0 := by rw [hMu_j']; simp [hr_eq]
   have hu_zero : ∀ i, w i - c * v i = 0 :=
-    sum_pos_mul_nonneg_eq_zero_imp (M j ·) _ (hM j) hu_nonneg hMu_zero
+    sum_pos_mul_nonneg_eq_zero_imp (a := M j) (u := fun i => w i - c * v i)
+      (hM j) hu_nonneg hMu_zero
   exact ⟨c, fun i => by linarith [hu_zero i]⟩
-namespace PerronFrobeniusFin1
-open FusionRing
-
-end FusionRing
 
 /--
 [star_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma star_injective
   [DecidableEq ι]
   [Fintype ι]
@@ -166,7 +158,6 @@ namespace FusionRing
 /--
 [star_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma star_surjective
   [DecidableEq ι]
   [Fintype ι]
@@ -183,7 +174,6 @@ namespace FusionRing
 /--
 [star_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma star_bijective
   [DecidableEq ι]
   [Fintype ι]
@@ -200,7 +190,6 @@ namespace FusionRing
 /--
 [star_unit](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma star_unit
   [DecidableEq ι]
   [Fintype ι]
@@ -221,7 +210,6 @@ namespace FusionRing
 /--
 [star_isAntiAutomorphism](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma star_isAntiAutomorphism
   [DecidableEq ι]
   [Fintype ι]
@@ -240,7 +228,6 @@ namespace FusionRing
 /--
 [mulMatrix_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma mulMatrix_apply
   [DecidableEq ι]
   [Fintype ι]
@@ -258,7 +245,6 @@ namespace FusionRing
 /--
 [perron_frobenius_spectral_dominance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma perron_frobenius_spectral_dominance
   [DecidableEq ι]
   [Fintype ι]
@@ -295,10 +281,12 @@ lemma perron_frobenius_spectral_dominance
       rw [← norm_mul]; congr 1
       have := congr_fun hy_eig j; simp [Pi.smul_apply] at this; exact this.symm
     have step2 : ‖(M_ℂ.mulVec y) j‖ ≤ ∑ k, M j k * ‖y k‖ := by
-      calc ‖(M_ℂ.mulVec y) j‖ ≤ ∑ k, ‖M_ℂ j k * y k‖ := by
-        simp only [Matrix.mulVec, dotProduct]; exact norm_sum_le _ _
+      calc
+        ‖(M_ℂ.mulVec y) j‖ ≤ ∑ k, ‖M_ℂ j k * y k‖ := by
+          simp only [Matrix.mulVec, dotProduct]; exact norm_sum_le _ _
         _ = ∑ k, M j k * ‖y k‖ := by
-          congr 1; ext k
+          apply Finset.sum_congr rfl
+          intro k _
           rw [norm_mul, show ‖M_ℂ j k‖ = M j k from by
             simp only [M_ℂ, Matrix.map_apply]
             rw [Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (hM j k)]]
@@ -308,8 +296,12 @@ lemma perron_frobenius_spectral_dominance
       have hevj : ∑ k, M j k * evec k = ev * evec j := by
         have := congr_fun hev j
         simp [Matrix.mulVec, dotProduct, Pi.smul_apply] at this; exact this
-      calc ∑ k, M j k * (c * evec k) = c * ∑ k, M j k * evec k := by
-        rw [Finset.mul_sum]; congr 1; ext k; ring
+      calc
+        ∑ k, M j k * (c * evec k) = c * ∑ k, M j k * evec k := by
+          rw [Finset.mul_sum]
+          apply Finset.sum_congr rfl
+          intro k _
+          ring
         _ = c * (ev * evec j) := by rw [hevj]
         _ = c * ev * evec j := by ring
     linarith [step1, step2, step3, step4]
@@ -330,7 +322,6 @@ namespace FusionRing
 /--
 [leftMulMatrixR_eq_map_leftMulMatrixZ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma leftMulMatrixR_eq_map_leftMulMatrixZ
   [DecidableEq ι]
   [Fintype ι]
@@ -349,7 +340,6 @@ namespace FusionRing
 /--
 [sum_N_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma sum_N_pos
   [DecidableEq ι]
   [Fintype ι]
@@ -383,7 +373,6 @@ namespace FusionRing
 /--
 [sum_N_pos'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma sum_N_pos'
   [DecidableEq ι]
   [Fintype ι]
@@ -392,7 +381,8 @@ lemma sum_N_pos'
 -- imply
   0 < ∑ i : ι, R.N j i k := by
 -- proof
-  simp_rw [R.N_star_transpose j _ k]; exact R.sum_N_pos (R.star j) k
+  simp_rw [R.N_star_transpose j _ k]
+  exact sum_N_pos (R := R) (X := R.star j) (j := k)
 
 end FusionRing
 
@@ -401,7 +391,6 @@ namespace FusionRing
 /--
 [left_transitive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma left_transitive
   [DecidableEq ι]
   [Fintype ι]
@@ -410,7 +399,7 @@ lemma left_transitive
 -- imply
   ∃ Y : ι, 0 < R.N X Y Z := by
 -- proof
-  have h := R.sum_N_pos' X Z
+  have h := sum_N_pos' (R := R) (j := X) (k := Z)
   by_contra h_all; push Not at h_all
   have hz : ∀ i, R.N X i Z = 0 := fun i => Nat.le_zero.mp (h_all i)
   have : ∑ i : ι, R.N X i Z = 0 := Finset.sum_eq_zero (fun i _ => hz i)
@@ -423,7 +412,6 @@ namespace FusionRing
 /--
 [right_transitive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma right_transitive
   [DecidableEq ι]
   [Fintype ι]
@@ -458,7 +446,6 @@ namespace FusionRing
 /--
 [isTransitive](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma isTransitive
   [DecidableEq ι]
   [Fintype ι]
@@ -466,7 +453,8 @@ lemma isTransitive
 -- imply
   R.IsTransitive :=
 -- proof
-  ⟨R.left_transitive, R.right_transitive⟩
+  ⟨fun X Z => left_transitive (R := R) (X := X) (Z := Z),
+    fun X Z => right_transitive (R := R) (X := X) (Z := Z)⟩
 
 end FusionRing
 
@@ -475,7 +463,6 @@ namespace FusionRing
 /--
 [perron_frobenius_fusion_ring](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma perron_frobenius_fusion_ring
   [DecidableEq ι]
   [Fintype ι]
@@ -486,7 +473,9 @@ lemma perron_frobenius_fusion_ring
   ∃ (d : ι → ℝ), d R.unit = 1 ∧ (∀ i, d i > 0) ∧ (∀ i j, d i * d j = ∑ k : ι, (R.N i j k : ℝ) * d k) := by
 -- proof
   have hMR_pos : ∀ j k, (0 : ℝ) < R.rightMulMatrix j k := by
-    intro j k; simp only [rightMulMatrix, Matrix.of_apply]; exact_mod_cast R.sum_N_pos' j k
+    intro j k
+    simp only [rightMulMatrix, Matrix.of_apply]
+    exact_mod_cast sum_N_pos' (R := R) (j := j) (k := k)
   let pf := perron_frobenius_pos_matrix R.rightMulMatrix hMR_pos
   let v := pf.evec
   have hv_pos : ∀ i, (0 : ℝ) < v i := pf.evec_pos
@@ -515,7 +504,7 @@ lemma perron_frobenius_fusion_ring
     intro X j
     simp only [leftMulMatrixR, Matrix.mulVec, dotProduct, Matrix.of_apply]
     obtain ⟨m, hm⟩ : ∃ m, 0 < R.N X j m := by
-      have := R.sum_N_pos X j
+      have := sum_N_pos (R := R) (X := X) (j := j)
       by_contra h_all; push Not at h_all
       have hz : ∀ m, R.N X j m = 0 := fun m => Nat.le_zero.mp (h_all m)
       have : ∑ m : ι, R.N X j m = 0 := Finset.sum_eq_zero (fun m _ => hz m)
@@ -552,7 +541,6 @@ namespace FusionRing
 /--
 [d_star_of_d_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_star_of_d_mul
   [DecidableEq ι]
   [Fintype ι]
@@ -607,7 +595,6 @@ namespace FusionRing
 /--
 [exists_FPdimData](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma exists_FPdimData
   [DecidableEq ι]
   [Fintype ι]
@@ -617,7 +604,7 @@ lemma exists_FPdimData
 -- imply
   Nonempty R.FPdimData := by
 -- proof
-  obtain ⟨d, hunit, hpos, hmul⟩ := perron_frobenius_fusion_ring R
+  obtain ⟨d, hunit, hpos, hmul⟩ := perron_frobenius_fusion_ring (R := R)
   exact ⟨{
     d := d
     d_unit := hunit
@@ -625,7 +612,6 @@ lemma exists_FPdimData
     d_mul := hmul
   }⟩
 variable {R}
-namespace FPdimData
 
 end FusionRing
 
@@ -634,19 +620,17 @@ namespace FusionRing.FPdimData
 /--
 [d_star](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_star
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   {i : ι} :
 -- imply
   fpd.d (R.star i) = fpd.d i :=
 -- proof
-  d_star_of_d_mul R fpd.d fpd.d_pos fpd.d_mul i
+  d_star_of_d_mul (R := R) (d := fpd.d) (d_pos := fpd.d_pos) (d_mul := fpd.d_mul) (i := i)
 
 end FusionRing.FPdimData
 
@@ -655,14 +639,12 @@ namespace FusionRing.FPdimData
 /--
 [d_ge_one](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_ge_one
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
-  {i : ι} :
+  (i : ι) :
 -- imply
   fpd.d i ≥ 1 := by
 -- proof
@@ -689,16 +671,14 @@ namespace FusionRing.FPdimData
 /--
 [catDim_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma catDim_pos
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι] :
 -- imply
-  fpd.catDim > 0 := by
+  catDim R fpd > 0 := by
 -- proof
   unfold catDim
   apply Finset.sum_pos
@@ -712,15 +692,13 @@ namespace FusionRing.FPdimData
 /--
 [catDim_ge_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma catDim_ge_card
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData} :
 -- imply
-  fpd.catDim ≥ (Fintype.card ι : ℝ) := by
+  catDim R fpd ≥ (Fintype.card ι : ℝ) := by
 -- proof
   unfold catDim
   have hcard : (Fintype.card ι : ℝ) = ∑ _i : ι, (1 : ℝ) := by
@@ -736,16 +714,14 @@ namespace FusionRing.FPdimData
 /--
 [fpDim_unique_character](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma fpDim_unique_character
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   [HasPerronFrobeniusProperty ι]
-  {χ : ι → ℝ}
+  (χ : ι → ℝ)
 -- given
   (hχ_unit : χ R.unit = 1)
   (hχ_pos : ∀ i, χ i > 0)
@@ -754,27 +730,39 @@ lemma fpDim_unique_character
   ∀ i, χ i = fpd.d i := by
 -- proof
   have hMR_pos : ∀ j k, (0 : ℝ) < R.rightMulMatrix j k := by
-    intro j k; simp only [rightMulMatrix, Matrix.of_apply]; exact_mod_cast R.sum_N_pos' j k
+    intro j k
+    simp only [rightMulMatrix, Matrix.of_apply]
+    exact_mod_cast sum_N_pos' (R := R) (j := j) (k := k)
   have hd_eig : R.rightMulMatrix.mulVec fpd.d = (∑ i : ι, fpd.d i) • fpd.d := by
     ext j; simp only [Matrix.mulVec, dotProduct, rightMulMatrix, Matrix.of_apply,
       Pi.smul_apply, smul_eq_mul]
-    calc ∑ k, (∑ i, (R.N j i k : ℝ)) * fpd.d k
-      = ∑ k, ∑ i, (R.N j i k : ℝ) * fpd.d k := by
-        congr 1; ext k; rw [Finset.sum_mul]
+    calc
+      ∑ k, (∑ i, (R.N j i k : ℝ)) * fpd.d k
+        = ∑ k, ∑ i, (R.N j i k : ℝ) * fpd.d k := by
+          apply Finset.sum_congr rfl
+          intro k _
+          rw [Finset.sum_mul]
       _ = ∑ i, ∑ k, (R.N j i k : ℝ) * fpd.d k := Finset.sum_comm
       _ = ∑ i, fpd.d j * fpd.d i := by
-        congr 1; ext i; rw [← fpd.d_mul j i]
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [← fpd.d_mul j i]
       _ = fpd.d j * ∑ i, fpd.d i := by rw [← Finset.mul_sum]
       _ = (∑ i, fpd.d i) * fpd.d j := by ring
   have hχ_eig : R.rightMulMatrix.mulVec χ = (∑ i : ι, χ i) • χ := by
     ext j; simp only [Matrix.mulVec, dotProduct, rightMulMatrix, Matrix.of_apply,
       Pi.smul_apply, smul_eq_mul]
-    calc ∑ k, (∑ i, (R.N j i k : ℝ)) * χ k
-      = ∑ k, ∑ i, (R.N j i k : ℝ) * χ k := by
-        congr 1; ext k; rw [Finset.sum_mul]
+    calc
+      ∑ k, (∑ i, (R.N j i k : ℝ)) * χ k
+        = ∑ k, ∑ i, (R.N j i k : ℝ) * χ k := by
+          apply Finset.sum_congr rfl
+          intro k _
+          rw [Finset.sum_mul]
       _ = ∑ i, ∑ k, (R.N j i k : ℝ) * χ k := Finset.sum_comm
       _ = ∑ i, χ j * χ i := by
-        congr 1; ext i; rw [← hχ_mul j i]
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [← hχ_mul j i]
       _ = χ j * ∑ i, χ i := by rw [← Finset.mul_sum]
       _ = (∑ i, χ i) * χ j := by ring
   obtain ⟨c, hc⟩ := HasPerronFrobeniusProperty.pfUnique R.rightMulMatrix hMR_pos
@@ -790,14 +778,12 @@ namespace FusionRing.FPdimData
 /--
 [d_is_eigenvalue_of_mulMatrix](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_is_eigenvalue_of_mulMatrix
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
-  {i : ι} :
+  (i : ι) :
 -- imply
   (R.leftMulMatrixR i).mulVec fpd.d = fpd.d i • fpd.d := by
 -- proof
@@ -813,14 +799,12 @@ namespace FusionRing.FPdimData
 /--
 [d_right_mul](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_right_mul
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
-  {j Y : ι} :
+  (j Y : ι) :
 -- imply
   ∑ k, (R.N j Y k : ℝ) * fpd.d k = fpd.d j * fpd.d Y :=
 -- proof
@@ -833,17 +817,15 @@ namespace FusionRing.FPdimData
 /--
 [d_unique_positive_eigenvector](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_unique_positive_eigenvector
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   [HasPerronFrobeniusProperty ι]
-  {w : ι → ℝ}
-  {r : ℝ}
+  (w : ι → ℝ)
+  (r : ℝ)
 -- given
   (hw_pos : ∀ i, 0 < w i)
   (hw_eig : R.rightMulMatrix.mulVec w = r • w) :
@@ -851,16 +833,23 @@ lemma d_unique_positive_eigenvector
   ∃ c : ℝ, ∀ i, w i = c * fpd.d i := by
 -- proof
   have hMR_pos : ∀ j k, (0 : ℝ) < R.rightMulMatrix j k := by
-    intro j k; simp only [rightMulMatrix, Matrix.of_apply]; exact_mod_cast R.sum_N_pos' j k
+    intro j k
+    simp only [rightMulMatrix, Matrix.of_apply]
+    exact_mod_cast sum_N_pos' (R := R) (j := j) (k := k)
   have hd_eig : R.rightMulMatrix.mulVec fpd.d = (∑ i : ι, fpd.d i) • fpd.d := by
     ext j; simp only [Matrix.mulVec, dotProduct, rightMulMatrix, Matrix.of_apply,
       Pi.smul_apply, smul_eq_mul]
-    calc ∑ k, (∑ i, (R.N j i k : ℝ)) * fpd.d k
-      = ∑ k, ∑ i, (R.N j i k : ℝ) * fpd.d k := by
-        congr 1; ext k; rw [Finset.sum_mul]
+    calc
+      ∑ k, (∑ i, (R.N j i k : ℝ)) * fpd.d k
+        = ∑ k, ∑ i, (R.N j i k : ℝ) * fpd.d k := by
+          apply Finset.sum_congr rfl
+          intro k _
+          rw [Finset.sum_mul]
       _ = ∑ i, ∑ k, (R.N j i k : ℝ) * fpd.d k := Finset.sum_comm
       _ = ∑ i, fpd.d j * fpd.d i := by
-        congr 1; ext i; rw [← fpd.d_mul j i]
+          apply Finset.sum_congr rfl
+          intro i _
+          rw [← fpd.d_mul j i]
       _ = fpd.d j * ∑ i, fpd.d i := by rw [← Finset.mul_sum]
       _ = (∑ i, fpd.d i) * fpd.d j := by ring
   exact HasPerronFrobeniusProperty.pfUnique R.rightMulMatrix hMR_pos
@@ -873,12 +862,10 @@ namespace FusionRing.FPdimData
 /--
 [d_dominates_eigenvalues](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_dominates_eigenvalues
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   {i : ι}
@@ -890,8 +877,8 @@ lemma d_dominates_eigenvalues
 -- proof
   have hM : ∀ j k, 0 ≤ (R.leftMulMatrixR i) j k := by
     intro j k; simp only [leftMulMatrixR, Matrix.of_apply]; exact Nat.cast_nonneg _
-  exact perron_frobenius_spectral_dominance _ hM _ _ fpd.d_pos
-    (fpd.d_is_eigenvalue_of_mulMatrix i) μ hμ
+  exact perron_frobenius_spectral_dominance (M := R.leftMulMatrixR i) (ev := fpd.d i)
+    (evec := fpd.d) hM fpd.d_pos (fpd.d_is_eigenvalue_of_mulMatrix i) μ hμ
 
 end FusionRing.FPdimData
 
@@ -900,12 +887,10 @@ namespace FusionRing.FPdimData
 /--
 [d_eq_one_invertible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_eq_one_invertible
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   {i : ι}
 -- given
@@ -947,12 +932,10 @@ namespace FusionRing.FPdimData
 /--
 [d_eq_one_of_invertible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma d_eq_one_of_invertible
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   {i : ι}
 -- given
@@ -980,18 +963,17 @@ namespace FusionRing.FPdimData
 /--
 [corollary_1_45_9](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma corollary_1_45_9
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   {i : ι} :
 -- imply
   fpd.d i = 1 ↔ (∀ k, k ≠ R.unit → R.N i (R.star i) k = 0) :=
 -- proof
-  ⟨fpd.d_eq_one_invertible i, fpd.d_eq_one_of_invertible i⟩
+  ⟨fun hi k hk => d_eq_one_invertible (fpd := fpd) (i := i) hi k hk,
+    fun h => d_eq_one_of_invertible (fpd := fpd) (i := i) h⟩
 
 end FusionRing.FPdimData
 
@@ -1000,12 +982,10 @@ namespace FusionRing.FPdimData
 /--
 [proposition_1_45_5_part1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_5_part1
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData} :
 -- imply
   fpd.d R.unit = 1 ∧ (∀ i j, fpd.d i * fpd.d j = ∑ k : ι, (R.N i j k : ℝ) * fpd.d k) :=
@@ -1019,21 +999,19 @@ namespace FusionRing.FPdimData
 /--
 [proposition_1_45_5_part2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_5_part2
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   [HasPerronFrobeniusProperty ι] :
 -- imply
-  (∀ X, (R.leftMulMatrixR X).mulVec fpd.d = fpd.d X • fpd.d) ∧ (∀ i, fpd.d i > 0) ∧ (fpd.catDim > 0) ∧ (∀ j Y, ∑ k, (R.N j Y k : ℝ) * fpd.d k = fpd.d j * fpd.d Y) ∧ (∀ (w : ι → ℝ) (r : ℝ), (∀ i, 0 < w i) → R.rightMulMatrix.mulVec w = r • w → ∃ c : ℝ, ∀ i, w i = c * fpd.d i) :=
+  (∀ X, (R.leftMulMatrixR X).mulVec fpd.d = fpd.d X • fpd.d) ∧ (∀ i, fpd.d i > 0) ∧ (catDim R fpd > 0) ∧ (∀ j Y, ∑ k, (R.N j Y k : ℝ) * fpd.d k = fpd.d j * fpd.d Y) ∧ (∀ (w : ι → ℝ) (r : ℝ), (∀ i, 0 < w i) → R.rightMulMatrix.mulVec w = r • w → ∃ c : ℝ, ∀ i, w i = c * fpd.d i) :=
 -- proof
-  ⟨fpd.d_is_eigenvalue_of_mulMatrix, fpd.d_pos, fpd.catDim_pos,
-    fpd.d_right_mul,
-    fun w r hw_pos hw_eig => fpd.d_unique_positive_eigenvector w hw_pos r hw_eig⟩
+  ⟨fpd.d_is_eigenvalue_of_mulMatrix, fpd.d_pos, catDim_pos (fpd := fpd),
+    fun j Y => d_right_mul (fpd := fpd) j Y,
+    fun w r hw_pos hw_eig => d_unique_positive_eigenvector (fpd := fpd) w r hw_pos hw_eig⟩
 
 end FusionRing.FPdimData
 
@@ -1042,12 +1020,10 @@ namespace FusionRing.FPdimData
 /--
 [proposition_1_45_5_part3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_5_part3
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   [HasPerronFrobeniusProperty ι]
@@ -1066,13 +1042,14 @@ lemma proposition_1_45_5_part3
       rw [hmul]
       have hdual : R.N k (R.star k) R.unit = 1 := by
         rw [R.duality]; simp
-      calc ∑ m : ι, (R.N k (R.star k) m : ℝ) * χ m
-        ≥ (R.N k (R.star k) R.unit : ℝ) * χ R.unit :=
-        Finset.single_le_sum (f := fun m => (R.N k (R.star k) m : ℝ) * χ m)
-          (fun m _ => mul_nonneg (Nat.cast_nonneg _) (hχ_nonneg m)) (Finset.mem_univ R.unit)
+      calc
+        ∑ m : ι, (R.N k (R.star k) m : ℝ) * χ m
+          ≥ (R.N k (R.star k) R.unit : ℝ) * χ R.unit :=
+          Finset.single_le_sum (f := fun m => (R.N k (R.star k) m : ℝ) * χ m)
+            (fun m _ => mul_nonneg (Nat.cast_nonneg _) (hχ_nonneg m)) (Finset.mem_univ R.unit)
         _ = 1 := by simp [hdual, hχ_unit]
     nlinarith [hχ_nonneg k, hχ_nonneg (R.star k)]
-  exact fpd.fpDim_unique_character χ hχ_unit hχ_pos hχ_mul
+  exact fpDim_unique_character (fpd := fpd) χ hχ_unit hχ_pos hχ_mul
 
 end FusionRing.FPdimData
 
@@ -1081,12 +1058,10 @@ namespace FusionRing.FPdimData
 /--
 [proposition_1_45_5_part4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_5_part4
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   {i : ι} :
 -- imply
@@ -1101,12 +1076,10 @@ namespace FusionRing.FPdimData
 /--
 [fpdim_antiAut_invariant](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma fpdim_antiAut_invariant
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   {ψ : ι → ι}
   {i : ι}
@@ -1155,21 +1128,19 @@ namespace FusionRing.FPdimData
 /--
 [isIntegral_d](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma isIntegral_d
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
-  {i : ι} :
+  (i : ι) :
 -- imply
   IsIntegral ℤ (fpd.d i) := by
 -- proof
   haveI : Nonempty ι := ⟨R.unit⟩
   set M := R.leftMulMatrixR i
   set MZ := R.leftMulMatrixZ i
-  have hmap : M = MZ.map (algebraMap ℤ ℝ) := R.leftMulMatrixR_eq_map_leftMulMatrixZ i
+  have hmap : M = MZ.map (algebraMap ℤ ℝ) := leftMulMatrixR_eq_map_leftMulMatrixZ (R := R) (X := i)
   have hv := fpd.d_is_eigenvalue_of_mulMatrix i
   have hne : fpd.d ≠ 0 := by
     intro h
@@ -1202,14 +1173,12 @@ namespace FusionRing.FPdimData
 /--
 [isIntegral_d_sq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma isIntegral_d_sq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
-  {i : ι} :
+  (i : ι) :
 -- imply
   IsIntegral ℤ (fpd.d i ^ 2) :=
 -- proof
@@ -1222,15 +1191,13 @@ namespace FusionRing.FPdimData
 /--
 [isIntegral_catDim](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma isIntegral_catDim
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData} :
 -- imply
-  IsIntegral ℤ fpd.catDim := by
+  IsIntegral ℤ (catDim R fpd) := by
 -- proof
   apply IsIntegral.sum
   intro i _
@@ -1243,29 +1210,28 @@ namespace FusionRing.FPdimData
 /--
 [proposition_1_45_4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_4
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData}
   [Nonempty ι]
   {i : ι} :
 -- imply
   IsIntegral ℤ (fpd.d i) ∧ (∀ μ : ℂ, IsComplexEigenvalue (R.leftMulMatrixR i) μ → ‖μ‖ ≤ fpd.d i) ∧ fpd.d i ≥ 1 :=
 -- proof
-  ⟨fpd.isIntegral_d i, fpd.d_dominates_eigenvalues i, fpd.d_ge_one i⟩
+  ⟨isIntegral_d (fpd := fpd) i, fun μ hμ => d_dominates_eigenvalues (fpd := fpd) (i := i) hμ,
+    d_ge_one (fpd := fpd) i⟩
+
+end FusionRing.FPdimData
+
 section Kronecker
 open Real FusionRing
 open scoped Matrix
 
-end FusionRing.FPdimData
-
 /--
 [kronecker_theorem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma kronecker_theorem
   {q : ℂ}
 -- given
@@ -1306,7 +1272,6 @@ lemma kronecker_theorem
 /--
 [norm_eq_one_of_quadratic_bounded](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma norm_eq_one_of_quadratic_bounded
   {β : ℂ}
   {μ : ℝ}
@@ -1346,7 +1311,6 @@ lemma norm_eq_one_of_quadratic_bounded
 /--
 [cos_two_pi_mul_div_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma cos_two_pi_mul_div_le
   {m k : ℕ}
 -- given
@@ -1383,7 +1347,6 @@ lemma cos_two_pi_mul_div_le
 /--
 [cos_two_pi_p_div_odd](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma cos_two_pi_p_div_odd
   {p : ℕ} :
 -- imply
@@ -1397,7 +1360,6 @@ lemma cos_two_pi_p_div_odd
 /--
 [cos_pi_div_2p1_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma cos_pi_div_2p1_pos
   {p : ℕ}
 -- given
@@ -1416,7 +1378,6 @@ lemma cos_pi_div_2p1_pos
 /--
 [cos_pi_div_odd_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma cos_pi_div_odd_lt
   {p : ℕ}
 -- given
@@ -1434,7 +1395,6 @@ lemma cos_pi_div_odd_lt
 /--
 [coprime_p_two_p_succ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma coprime_p_two_p_succ
   {p : ℕ} :
 -- imply
@@ -1446,24 +1406,23 @@ lemma coprime_p_two_p_succ
 /--
 [odd_m_violates_dominance](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma odd_m_violates_dominance
   {p : ℕ}
 -- given
   (hp : 1 ≤ p) :
 -- imply
-  2 * cos (2 * π / (2 * ↑p + 1)) < := by
+  2 * cos (2 * π / (2 * ↑p + 1)) <
+    |2 * cos (2 * π * ↑p / (2 * ↑p + 1))| := by
 -- proof
   rw [cos_two_pi_p_div_odd]
   simp only [mul_neg, abs_neg]
-  have hcp := cos_pi_div_2p1_pos p hp
+  have hcp := cos_pi_div_2p1_pos hp
   rw [abs_of_pos (by linarith : 0 < 2 * cos (π / (2 * ↑p + 1)))]
-  linarith [cos_pi_div_odd_lt p hp]
+  linarith [cos_pi_div_odd_lt hp]
 
 /--
 [ev_nonneg_of_nonneg_matrix_pos_eigvec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma ev_nonneg_of_nonneg_matrix_pos_eigvec
   [Fintype ι]
   [Nonempty ι]
@@ -1488,11 +1447,11 @@ lemma ev_nonneg_of_nonneg_matrix_pos_eigvec
   exact nonneg_of_mul_nonneg_left (heq ▸ hmv) hvi
 namespace PerronFrobeniusGeneral
 open FusionRing
+open FusionRing.PerronFrobeniusFin2
 
 /--
 [proposition_1_45_4](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 lemma proposition_1_45_4
   [DecidableEq ι]
   [Fintype ι]
@@ -1503,27 +1462,25 @@ lemma proposition_1_45_4
 -- imply
   IsIntegral ℤ (fpd.d i) ∧ (∀ μ : ℂ, FusionRing.IsComplexEigenvalue (R.leftMulMatrixR i) μ → ‖μ‖ ≤ fpd.d i) ∧ fpd.d i ≥ 1 :=
 -- proof
-  fpd.proposition_1_45_4 i
+  FusionRing.FPdimData.proposition_1_45_4 (fpd := fpd) (i := i)
 
 /--
 [proposition_1_45_5](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma proposition_1_45_5_eq
   [DecidableEq ι]
   [Fintype ι]
   {R : FusionRing ι}
-  {R}
   {fpd : R.FPdimData} :
 -- imply
   (fpd.d R.unit = 1 ∧ (∀ i j, fpd.d i * fpd.d j = ∑ k : ι, (R.N i j k : ℝ) * fpd.d k)) ∧ (∀ X, (R.leftMulMatrixR X).mulVec fpd.d = fpd.d X • fpd.d) ∧ (∀ i, fpd.d i > 0) := by
 -- proof
-  apply FusionRing.FPdimData.proposition_1_45_5 R fpd
+  exact ⟨FusionRing.FPdimData.proposition_1_45_5_part1 (fpd := fpd),
+    fun X => FusionRing.FPdimData.d_is_eigenvalue_of_mulMatrix (fpd := fpd) X, fpd.d_pos⟩
 
 /--
 [pfDiscriminant_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfDiscriminant_pos_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1536,7 +1493,6 @@ private lemma pfDiscriminant_pos_eq
 /--
 [pfEigenvalue_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfEigenvalue_pos_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1549,7 +1505,6 @@ private lemma pfEigenvalue_pos_eq
 /--
 [sqrt_disc_gt_diff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma sqrt_disc_gt_diff_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1562,7 +1517,6 @@ private lemma sqrt_disc_gt_diff_eq
 /--
 [pfEigenvec_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfEigenvec_pos_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1575,7 +1529,6 @@ private lemma pfEigenvec_pos_eq
 /--
 [pfEigenvalue_char_poly](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfEigenvalue_char_poly_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1588,7 +1541,6 @@ private lemma pfEigenvalue_char_poly_eq
 /--
 [pfEigenvec_is_eigenvec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfEigenvec_is_eigenvec_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
 -- given
@@ -1601,7 +1553,6 @@ private lemma pfEigenvec_is_eigenvec_eq
 /--
 [pfUnique_fin2](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma pfUnique_fin2_eq
   {M : Matrix (Fin 2) (Fin 2) ℝ}
   {r₁ r₂ : ℝ}
@@ -1620,7 +1571,6 @@ private lemma pfUnique_fin2_eq
 /--
 [theorem_1_44_1_uniqueness](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/FrobeniusPerron.lean)
 -/
-@[path]
 private lemma theorem_1_44_1_uniqueness_eq
   [DecidableEq ι]
   [Fintype ι]

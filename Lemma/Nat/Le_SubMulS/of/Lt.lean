@@ -1,6 +1,6 @@
 import Lemma.Nat.AddMul.le.Mul.of.Lt
 import Lemma.Nat.Le_Sub.of.LeAdd
-import Theorem.Nat.Add
+import Lemma.Nat.Add
 open Nat
 
 

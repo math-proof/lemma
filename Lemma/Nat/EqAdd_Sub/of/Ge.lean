@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.EqAddSub.of.Ge
-public import Theorem.Nat.Add
+public import Lemma.Nat.Add
 open Nat
 public section
 
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   m + (n - m) = n := by
 -- proof
-  rw [Nat.Add.Comm]
+  rw [Nat.Add.comm]
   apply EqAddSub.of.Ge h
 
 

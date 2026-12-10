@@ -7,7 +7,6 @@ namespace MetaMathlibExt
 /--
 [eq_zero_of_dvd_of_abs_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThueLemma.lean)
 -/
-@[path]
 private lemma eq_zero_of_dvd_of_abs_lt {u v : ℤ} (hdiv : u ∣ v)
   (hlt : |v| < |u|) : v = 0 := by
   obtain rfl | hu := eq_or_ne u 0
@@ -27,7 +26,6 @@ namespace MetaMathlibExt
 /--
 [thue_raw](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThueLemma.lean)
 -/
-@[path]
 private lemma thue_raw (a n : ℤ) (N A u v : ℕ)
   (hnN : ((N : ℕ) : ℤ) = n) (haA : ((A : ℕ) : ℤ) = a % n)
   (hNpos : 0 < N) (hlt : N < (u + 1) * (v + 1)) :
@@ -86,7 +84,6 @@ namespace MetaMathlibExt
 /--
 [thue_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThueLemma.lean)
 -/
-@[path]
 private lemma thue_ne (n a x y : ℤ) (N : ℕ)
   (hnN : ((N : ℕ) : ℤ) = n)
   (hcop : IsCoprime n a)
@@ -121,7 +118,6 @@ namespace MetaMathlibExt
 /--
 [thue_lemma_general](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThueLemma.lean)
 -/
-@[path]
 lemma thue_lemma_general
   (a n : ℤ)
 -- given
@@ -285,7 +281,6 @@ namespace MetaMathlibExt
 /--
 [thue_lemma](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/ThueLemma.lean)
 -/
-@[path]
 lemma thue_lemma
   {a n : ℤ}
 -- given

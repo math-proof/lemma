@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 public import Mathlib.LinearAlgebra.Matrix.Adjugate
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
-public noncomputable section
+@[expose] public section
 
 set_option autoImplicit false
 
@@ -29,6 +29,11 @@ section TransposeInverse
 
 variable {R : Type*} [CommRing R]
 
+public def transposeInvN (g : GL ι R) : GL ι R where
+  val := ((g⁻¹ : GL ι R) : Matrix ι ι R)ᵀ
+  inv := ((g : GL ι R) : Matrix ι ι R)ᵀ
+  val_inv := by rw [← Matrix.transpose_mul, Units.mul_inv, Matrix.transpose_one]
+  inv_val := by rw [← Matrix.transpose_mul, Units.inv_mul, Matrix.transpose_one]
 
 public theorem coe_transposeInvN (g : GL ι R) :
     ((transposeInvN ι g : GL ι R) : Matrix ι ι R) = ((g⁻¹ : GL ι R) : Matrix ι ι R)ᵀ :=
@@ -54,6 +59,15 @@ section Kernels
 
 variable (F : Type) [Field F]
 
+public def archEntriesN (g : GL ι (InfiniteAdeleRing F)) : ι → ι → mixedEmbedding.mixedSpace F :=
+  fun i j => InfiniteAdeleRing.ringEquiv_mixedSpace F ((g : Matrix ι ι (InfiniteAdeleRing F)) i j)
+
+public def orthN : Set (GL ι (InfiniteAdeleRing F)) :=
+  {k | (k : Matrix ι ι (InfiniteAdeleRing F))ᵀ * k = 1}
+
+public def IsLeftOrthFiniteN (α : GL ι (InfiniteAdeleRing F) → ℂ) : Prop :=
+  ∃ S : Finset (GL ι (InfiniteAdeleRing F) → ℂ),
+    ∀ k ∈ orthN ι F, (fun x => α (k * x)) ∈ Submodule.span ℂ (S : Set (GL ι (InfiniteAdeleRing F) → ℂ))
 
 public theorem archEntriesN_apply (g : GL ι (InfiniteAdeleRing F)) (i j : ι) :
     archEntriesN ι F g i j =
@@ -66,6 +80,13 @@ public theorem isLeftOrthFiniteN_zero : IsLeftOrthFiniteN ι F (fun _ => 0) :=
 
 variable [NumberField F]
 
+public def IsArchTestFactorN (α : GL ι (InfiniteAdeleRing F) → ℂ) : Prop :=
+  (∃ Φ : (ι → ι → mixedEmbedding.mixedSpace F) → ℂ,
+      ContDiff ℝ (⊤ : ℕ∞) Φ ∧ ∀ g, α g = Φ (archEntriesN ι F g)) ∧
+    HasCompactSupport α
+
+public def IsSmoothingKernelN (α : GL ι (InfiniteAdeleRing F) → ℂ) : Prop :=
+  IsArchTestFactorN ι F α ∧ IsLeftOrthFiniteN ι F α
 
 public theorem isArchTestFactorN_zero : IsArchTestFactorN ι F (fun _ => 0) :=
   ⟨⟨fun _ => 0, contDiff_const, fun _ => rfl⟩, HasCompactSupport.zero⟩
@@ -80,6 +101,9 @@ section Inclusion
 
 variable (F : Type) [Field F] [NumberField F]
 
+public def archMatrixInclN (M : Matrix ι ι (InfiniteAdeleRing F)) : Matrix ι ι (AdeleRing (𝓞 F) F) :=
+  Matrix.of fun i j =>
+    ((M i j, (1 : Matrix ι ι (FiniteAdeleRing (𝓞 F) F)) i j) : InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F)
 
 public theorem adeleArch_archMatrixInclN (M : Matrix ι ι (InfiniteAdeleRing F)) (i j : ι) :
     AdelicLevel.adeleArch (𝓞 F) F (archMatrixInclN ι F M i j) = M i j :=
@@ -126,6 +150,15 @@ public theorem archMatrixInclN_mul (M N : Matrix ι ι (InfiniteAdeleRing F)) :
     rw [← Matrix.mul_apply, Matrix.one_mul]
 
 
+omit [Fintype ι] in
+public def archMatrixInclHomN : Matrix ι ι (InfiniteAdeleRing F) →* Matrix ι ι (AdeleRing (𝓞 F) F) where
+  toFun := archMatrixInclN ι F
+  map_one' := archMatrixInclN_one ι F
+  map_mul' := archMatrixInclN_mul ι F
+
+public def archInclN : GL ι (InfiniteAdeleRing F) →* GL ι (AdeleRing (𝓞 F) F) :=
+  Units.map (archMatrixInclHomN ι F)
+
 public theorem archComponentN_archInclN (h : GL ι (InfiniteAdeleRing F)) :
     archComponentN ι (𝓞 F) F (archInclN ι F h) = h := by
   ext i j
@@ -161,6 +194,7 @@ section Haar
 
 variable (F : Type) [Field F] [NumberField F]
 
+@[reducible] public def archGLBorelN : MeasurableSpace (GL ι (InfiniteAdeleRing F)) := borel _
 
 public theorem borelSpace_archGLBorelN : @BorelSpace (GL ι (InfiniteAdeleRing F)) _ (archGLBorelN ι F) :=
   @BorelSpace.mk _ _ (archGLBorelN ι F) rfl
@@ -171,6 +205,13 @@ public theorem locallyCompactSpace_archGLN : LocallyCompactSpace (GL ι (Infinit
     inferInstanceAs (LocallyCompactSpace (ι → ι → InfiniteAdeleRing F))
   exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
+
+public def archGLHaarN : @Measure (GL ι (InfiniteAdeleRing F)) (archGLBorelN ι F) := by
+  letI := archGLBorelN ι F
+  haveI := borelSpace_archGLBorelN ι F
+  haveI : T2Space (Matrix ι ι (InfiniteAdeleRing F)) := inferInstanceAs (T2Space (ι → ι → InfiniteAdeleRing F))
+  haveI := locallyCompactSpace_archGLN ι F
+  exact Measure.haar
 
 public theorem isHaarMeasure_archGLHaarN :
     @Measure.IsHaarMeasure (GL ι (InfiniteAdeleRing F)) _ _ (archGLBorelN ι F) (archGLHaarN ι F) := by
@@ -187,6 +228,16 @@ section Convolution
 
 variable (F : Type) [Field F] [NumberField F]
 
+public def convN (Ψ α : GL ι (InfiniteAdeleRing F) → ℂ) : GL ι (InfiniteAdeleRing F) → ℂ :=
+  fun x =>
+    (letI := archGLBorelN ι F
+     ∫ h, Ψ (x * h) * α h ∂(archGLHaarN ι F))
+
+public def archConvN (Φ : GL ι (AdeleRing (𝓞 F) F) → ℂ) (α : GL ι (InfiniteAdeleRing F) → ℂ) :
+    GL ι (AdeleRing (𝓞 F) F) → ℂ :=
+  fun g =>
+    (letI := archGLBorelN ι F
+     ∫ h, Φ (g * archInclN ι F h) * α h ∂(archGLHaarN ι F))
 
 public theorem convN_apply (Ψ α : GL ι (InfiniteAdeleRing F) → ℂ) (x : GL ι (InfiniteAdeleRing F)) :
     convN ι F Ψ α x = (letI := archGLBorelN ι F; ∫ h, Ψ (x * h) * α h ∂(archGLHaarN ι F)) :=
@@ -253,6 +304,9 @@ section FiniteInclusion
 
 variable (F : Type) [Field F] [NumberField F]
 
+public def finMatrixInclN (M : Matrix ι ι (FiniteAdeleRing (𝓞 F) F)) : Matrix ι ι (AdeleRing (𝓞 F) F) :=
+  Matrix.of fun i j =>
+    (((1 : Matrix ι ι (InfiniteAdeleRing F)) i j, M i j) : InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F)
 
 public theorem adeleArch_finMatrixInclN (M : Matrix ι ι (FiniteAdeleRing (𝓞 F) F)) (i j : ι) :
     AdelicLevel.adeleArch (𝓞 F) F (finMatrixInclN ι F M i j) = (1 : Matrix ι ι (InfiniteAdeleRing F)) i j :=
@@ -298,6 +352,15 @@ public theorem finMatrixInclN_mul (M N : Matrix ι ι (FiniteAdeleRing (𝓞 F) 
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [map_mul, adeleFin_finMatrixInclN, adeleFin_finMatrixInclN]
 
+
+omit [Fintype ι] in
+public def finMatrixInclHomN : Matrix ι ι (FiniteAdeleRing (𝓞 F) F) →* Matrix ι ι (AdeleRing (𝓞 F) F) where
+  toFun := finMatrixInclN ι F
+  map_one' := finMatrixInclN_one ι F
+  map_mul' := finMatrixInclN_mul ι F
+
+public def finInclN : GL ι (FiniteAdeleRing (𝓞 F) F) →* GL ι (AdeleRing (𝓞 F) F) :=
+  Units.map (finMatrixInclHomN ι F)
 
 public theorem archComponentN_finInclN (u : GL ι (FiniteAdeleRing (𝓞 F) F)) :
     archComponentN ι (𝓞 F) F (finInclN ι F u) = 1 := by
@@ -348,10 +411,16 @@ section FiniteAverage
 variable (F : Type) [Field F] [NumberField F]
 variable (U : Subgroup (GL ι (FiniteAdeleRing (𝓞 F) F))) [CompactSpace U]
 
+@[reducible] public def compactBorelN : MeasurableSpace U := borel U
 
 public theorem borelSpace_compactBorelN : @BorelSpace U _ (compactBorelN ι F U) :=
   @BorelSpace.mk _ _ (compactBorelN ι F U) rfl
 
+
+public def compactHaarN : @Measure U (compactBorelN ι F U) := by
+  letI := compactBorelN ι F U
+  haveI := borelSpace_compactBorelN ι F U
+  exact Measure.haarMeasure ⊤
 
 public theorem isProbabilityMeasure_compactHaarN : @IsProbabilityMeasure U (compactBorelN ι F U) (compactHaarN ι F U) := by
   letI := compactBorelN ι F U
@@ -366,6 +435,11 @@ public theorem isMulLeftInvariant_compactHaarN :
   rw [compactHaarN]
   infer_instance
 
+
+public def finAvgN (Φ : GL ι (AdeleRing (𝓞 F) F) → ℂ) : GL ι (AdeleRing (𝓞 F) F) → ℂ :=
+  fun g =>
+    (letI := compactBorelN ι F U
+     ∫ u : U, Φ (g * finInclN ι F (u : GL ι (FiniteAdeleRing (𝓞 F) F))) ∂(compactHaarN ι F U))
 
 public theorem finAvgN_apply (Φ : GL ι (AdeleRing (𝓞 F) F) → ℂ) (g : GL ι (AdeleRing (𝓞 F) F)) :
     finAvgN ι F U Φ g =
@@ -413,6 +487,39 @@ noncomputable section
 
 namespace AutomorphicForm.StandardKernel
 
+public def entrySize (M : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  Matrix.trace (Mᵀ * M)
+
+public def adjugateT (M : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
+  (adjugate M)ᵀ
+
+public def detSq (M : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  M.det ^ 2
+
+public def unitCutoff : ContDiffBump (9 / 4 : ℝ) :=
+  ⟨7 / 4, 2, by norm_num, by norm_num⟩
+
+public def reciprocalCutoff (t : ℝ) : ℝ :=
+  unitCutoff t * t⁻¹
+
+public def logBump : ContDiffBump (0 : ℝ) :=
+  ⟨Real.log 2 / 2, Real.log 2, by have := Real.log_pos (by norm_num : (1 : ℝ) < 2); positivity,
+    by have := Real.log_pos (by norm_num : (1 : ℝ) < 2); linarith⟩
+
+public def detCutoff (t : ℝ) : ℝ :=
+  if t ≤ 0 then 0 else logBump (Real.log t) * logBump (-Real.log t)
+
+public def sizeBump : ContDiffBump (6 : ℝ) :=
+  ⟨1, 2, one_pos, by norm_num⟩
+
+public def sizeInvariant (M : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  entrySize M + entrySize (adjugateT M) * reciprocalCutoff (detSq M)
+
+public def standardKernelCore (M : Matrix (Fin 3) (Fin 3) ℝ) : ℝ :=
+  sizeBump (sizeInvariant M) * detCutoff (detSq M)
+
+public def coreOfEntries (m : Fin 3 → Fin 3 → ℝ) : ℝ :=
+  standardKernelCore (Matrix.of m)
 
 public theorem entrySize_eq_sum (M : Matrix (Fin 3) (Fin 3) ℝ) : entrySize M = ∑ i, ∑ j, M i j ^ 2 := by
   simp only [entrySize, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.transpose_apply, sq]
@@ -733,6 +840,36 @@ noncomputable section
 
 namespace AutomorphicForm.StandardKernel
 
+public def realCoord : InfiniteAdeleRing ℚ →+* ℝ :=
+  (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace).toRingHom.comp
+    (Pi.evalRingHom (fun w : InfinitePlace ℚ => w.Completion) Rat.infinitePlace)
+
+public def ofReal (r : ℝ) : InfiniteAdeleRing ℚ :=
+  fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm r
+
+public def realGL : GL (Fin 3) (InfiniteAdeleRing ℚ) →* GL (Fin 3) ℝ :=
+  Units.map (realCoord.mapMatrix (m := Fin 3)).toMonoidHom
+
+public def realMat (g : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) ℝ :=
+  (realGL g : Matrix (Fin 3) (Fin 3) ℝ)
+
+public def standardKernel (g : GL (Fin 3) (InfiniteAdeleRing ℚ)) : ℂ :=
+  (standardKernelCore (realMat g) : ℂ)
+
+public def mixedCoord (x : mixedEmbedding.mixedSpace ℚ) : ℝ :=
+  x.1 ⟨Rat.infinitePlace, Rat.isReal_infinitePlace⟩
+
+public def entryFunction (m : Fin 3 → Fin 3 → mixedEmbedding.mixedSpace ℚ) : ℂ :=
+  (coreOfEntries (fun i j => mixedCoord (m i j)) : ℂ)
+
+public def entryBox : Set (Matrix (Fin 3) (Fin 3) ℝ) :=
+  Set.pi Set.univ fun _ => Set.pi Set.univ fun _ => Set.Icc (-3 : ℝ) 3
+
+public def adelicEntryBox : Set (Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :=
+  (fun Y : Matrix (Fin 3) (Fin 3) ℝ => Y.map ofReal) '' entryBox
+
+public def carrierSet : Set (GL (Fin 3) (InfiniteAdeleRing ℚ)) :=
+  Units.embedProduct _ ⁻¹' (adelicEntryBox ×ˢ (MulOpposite.op '' adelicEntryBox))
 
 public theorem realCoord_apply (x : InfiniteAdeleRing ℚ) :
     realCoord x = InfinitePlace.Completion.extensionEmbeddingOfIsReal Rat.isReal_infinitePlace (x Rat.infinitePlace) :=

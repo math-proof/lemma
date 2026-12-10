@@ -318,7 +318,7 @@ function renameModule(from, to) {
 
   if (created && created < '2024-07-01') {
     console.warn('warning: ' + srcFile + ': -- created on ' + created + ' is earlier than 2024-07-01');
-    console.warn('@py: ' + srcFile + ' was renamed to ' + dstFile + '; follow py/AGENTS.md (ps1/run.ps1 -> http://localhost:8080/py/ -> commit and push).');
+    console.warn('@py: ' + srcFile + ' was renamed to ' + dstFile + '; follow py/AGENTS.md (ps1/run.ps1 -> http://localhost:8080/py/ -> commit and push), don not modify proof code.');
   }
 }
 

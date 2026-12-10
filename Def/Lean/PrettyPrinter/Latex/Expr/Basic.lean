@@ -52,6 +52,30 @@ def Expr.isBareSymbol (n : Name) : Expr → Bool
   | Symbol name _ => name == n
   | _ => false
 
+/-- `Matrix.of` as a constant. -/
+def Expr.isMatrixOfConst : Expr → Bool
+  | const (.ident `Matrix.of) => true
+  | _ => false
+
+/-- `Matrix.of (fun i ↦ body)` is the matrix notation `[i < n] body`. -/
+def Expr.asMatrixOf? : Expr → Option (List (Name × Expr) × Expr)
+  | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe))
+      [ofFn, Basic (.ExprWithLimits .Lean_lambda) (body :: binders) _] _ =>
+    if isMatrixOfConst ofFn then
+      let bs := binders.filterMap fun
+        | Binder .default name ty nil => some (name, ty)
+        | _ => none
+      if bs.isEmpty || bs.length != binders.length then none else some (bs.reverse, body)
+    else none
+  | _ => none
+
+/-- Bound `n` of a `Fin n` binder type; `none` when the index type is not `Fin`. -/
+def Expr.finBound? : Expr → Option Expr
+  | Basic (.ExprWithAttr (.Lean_typeclass `Fin)) [n] _
+  | Basic (.ExprWithAttr (.Lean_function `Fin)) [n] _
+  | Basic (.ExprWithAttr (.Lean_operatorname `Fin)) [n] _ => some n
+  | _ => none
+
 /-- `Matrix.of (fun i j ↦ ↑ (A i j))` is the entrywise coercion of the matrix `A`. -/
 partial def Expr.asMatrixEntryCoe? : Expr → Option Expr
   | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe)) [ofFn, lam] _ =>
@@ -60,10 +84,6 @@ partial def Expr.asMatrixEntryCoe? : Expr → Option Expr
     asEntrywiseMatrix? lam
   | _ => none
 where
-  isMatrixOfConst : Expr → Bool
-    | const (.ident `Matrix.of) => true
-    | _ => false
-
   asEntrywiseMatrix? : Expr → Option Expr
     | Basic (.ExprWithLimits .Lean_lambda) (body :: binders) _ =>
       let names := binders.flatMap binderNames
