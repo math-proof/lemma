@@ -9,7 +9,7 @@ Authors: AlgebraicCombinatorics contributors
 module
 
 public import Mathlib
-public import Theorem.PowerSeries.InfiniteProducts2
+public import Lemma.PowerSeries.InfiniteProducts2
 public import Lemma.Partition.NPartition
 public import Def.RingTheory.LaurentSeries.Part3
 @[expose] public section

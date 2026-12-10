@@ -12,6 +12,15 @@ def Tensor.rotate (X : Tensor α s) (i : ℕ): Tensor α (s.rotate i) :=
   let data : List.Vector α (List.drop k s ++ List.take k s).prod := cast (by simp) (X.data.splitAt k).transpose.flatten
   ⟨cast (by rw [Eq.symm (Rotate.eq.AppendDrop__Take s i)]) data⟩
 
+/-- The `NDArray` counterpart of `Tensor.rotate`, acting directly on flat function data. -/
+def NDArray.rotate (X : NDArray α s) (i : ℕ) : NDArray α (s.rotate i) :=
+  let k := i % s.length
+  have hprod : (s.rotate i).prod = (s.drop k).prod * (s.take k).prod := by
+    rw [Rotate.eq.AppendDrop__Take s i]
+    simp [List.prod_append, k]
+  ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
+    (Function.flatten (fun j i => Function.splitAt X.data k i j))⟩
+
 def Tensor.permuteHead (X : Tensor α s) (size : ℕ) : Tensor α ((s.take size).rotate 1 ++ s.drop size) :=
   let X : Tensor _ (s.take size) := ⟨X.data.splitAt size⟩
   let X := X.rotate 1
@@ -22,6 +31,19 @@ def Tensor.permuteTail (X : Tensor α s) (size : ℕ) : Tensor α (s.take (s.len
     let X : Tensor _ (s.drop (s.length - size)) := ⟨data⟩
     (X.rotate (size ⊓ s.length - 1)).data
   ⟨cast (by simp_all) data.flatten⟩
+
+/-- The `NDArray` counterpart of `Tensor.permuteTail`, acting directly on flat function data. -/
+def NDArray.permuteTail (X : NDArray α s) (size : ℕ) :
+    NDArray α (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)) :=
+  have hprod : (s.take (s.length - size) ++
+      (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).prod =
+      (s.take (s.length - size)).prod *
+        ((s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).prod := by
+    simp [List.prod_append]
+  ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
+    (Function.flatten fun i =>
+      (NDArray.rotate (X := ⟨Function.splitAt X.data (s.length - size) i⟩)
+        (size ⊓ s.length - 1)).data)⟩
 
 /--
 [torch.permute](https://docs.pytorch.org/docs/stable/generated/torch.permute.html)

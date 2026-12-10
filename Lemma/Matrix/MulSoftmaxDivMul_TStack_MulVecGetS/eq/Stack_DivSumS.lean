@@ -13,7 +13,7 @@ import Lemma.Matrix.InvRotary.eq.TRotary
 import Lemma.Matrix.InvRotary'.eq.TRotary'
 import Lemma.Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub
 import Lemma.Matrix.DotMulSRotary.eq.Dot_MulRotarySub
-import Lemma.Matrix.MulSoftmaxDivMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
+import Lemma.Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
 import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Lemma.Matrix.RotaryNeg.eq.TRotary
 open Fin Matrix Real
@@ -39,14 +39,15 @@ private lemma main
   let ℛ (i k : Fin n) :=
     R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
   (([i < n] (R[i] *ᵥ Q[i])) *
-      ([i < n] (R[i] *ᵥ K[i]))ᵀ / √(d + d : ℝ)).softmax * V =
+      ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k] / √(d + d : ℝ)).exp • V[k]) /
+      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k]).exp • V[k]) /
         ∑ k : Fin n,
-          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp :=
+          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
 -- proof
-  MulSoftmaxDivMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
-    DotMulSRotary.eq.Dot_MulRotarySub (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm) EqRotary01 Q K V
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
+    DotMulSRotary.eq.Dot_MulRotarySub
+    (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm) EqRotary01 Q K V
 
 /-- Adjacent-pair form of the same identity. `Matrix.rotary'` rotates planes `(2j, 2j + 1)`. -/
 @[path]
@@ -61,14 +62,15 @@ private lemma interleave
   let ℛ (i k : Fin n) :=
     R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
   (([i < n] (R[i] *ᵥ Q[i])) *
-      ([i < n] (R[i] *ᵥ K[i]))ᵀ / √(d + d : ℝ)).softmax * V =
+      ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k] / √(d + d : ℝ)).exp • V[k]) /
+      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k]).exp • V[k]) /
         ∑ k : Fin n,
-          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] / √(d + d : ℝ)).exp :=
+          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
 -- proof
-  MulSoftmaxDivMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
-    DotMulSRotary'.eq.Dot_MulRotary'Sub (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm) EqRotary'01 Q K V
+  MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
+    DotMulSRotary'.eq.Dot_MulRotary'Sub
+    (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm) EqRotary'01 Q K V
 
 
 -- created on 2023-06-09

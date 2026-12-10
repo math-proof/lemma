@@ -2,7 +2,7 @@
 module
 
 public import Structure.NumberTheory.NumberField.HilbertClassField
-public import Theorem.Nat.NumberField.HilbertClassField
+public import Lemma.Nat.NumberField.HilbertClassField
 open scoped NumberField
 
 public section
@@ -82,5 +82,5 @@ example {K L M : Type u} [Field K] [Field L] [NumberField K] [NumberField L]
       Algebra.IsUnramifiedIn (𝓞 M) 𝔭.asIdeal)
     (hinfU : IsUnramifiedAtInfinitePlaces K M) :
     Nonempty (M →ₐ[K] L) :=
-  h.apply_maximal hfin hgal hfinU hinfU
+  Nat.NumberField.HilbertClassField h hfin hgal hfinU hinfU
 

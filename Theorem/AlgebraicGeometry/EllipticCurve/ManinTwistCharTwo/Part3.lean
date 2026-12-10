@@ -43,6 +43,57 @@ universe u
 
 variable {F : Type u} [Field F]
 
+private theorem eval_frobeniusTail (h k : F[X]) (x : F) (e : ℕ) :
+    (frobeniusTail h k e).eval x =
+      frobeniusValue (h.eval x) (k.eval x) e := by
+  induction e with
+  | zero => simp [frobeniusTail, frobeniusValue]
+  | succ e ih => simp [frobeniusTail, frobeniusValue, ih]
+
+private theorem frobenius_pow_eq_linear_add_value [CharP F 2]
+    {b c y : F} (hy : y ^ 2 + b * y = c) (e : ℕ) :
+    y ^ (2 ^ e) = b ^ (2 ^ e - 1) * y + frobeniusValue c b e := by
+  induction e with
+  | zero => simp [frobeniusValue]
+  | succ e ih =>
+    let q := 2 ^ e
+    have hq : 2 ^ (e + 1) = 2 * q := by simp [q, pow_succ, mul_comm]
+    have hqpos : 0 < q := by simp [q]
+    have hy' : y ^ 2 = b * y + c := by
+      calc
+        y ^ 2 = c - b * y := eq_sub_of_add_eq hy
+        _ = c + b * y := by
+          simp only [sub_eq_add_neg, CharTwo.neg_eq]
+        _ = b * y + c := add_comm _ _
+    have hbpow : (b ^ (q - 1)) ^ 2 = b ^ (2 * q - 2) := by
+      rw [← pow_mul]
+      congr 1
+      omega
+    have hbnext : b ^ (2 * q - 2) * (b * y) = b ^ (2 * q - 1) * y := by
+      calc
+        b ^ (2 * q - 2) * (b * y) =
+          (b ^ (2 * q - 2) * b) * y := by ring
+        _ = b ^ (2 * q - 2 + 1) * y := by rw [pow_succ]
+        _ = b ^ (2 * q - 1) * y := by congr 2; omega
+    rw [hq]
+    calc
+      y ^ (2 * q) = (y ^ q) ^ 2 := by
+        rw [← pow_mul]
+        congr 1
+        omega
+      _ = (b ^ (q - 1) * y + frobeniusValue c b e) ^ 2 := by
+        rw [show q = 2 ^ e by rfl, ih]
+      _ = b ^ (2 * q - 2) * y ^ 2 + frobeniusValue c b e ^ 2 := by
+        rw [CharTwo.add_sq, mul_pow, hbpow]
+      _ = b ^ (2 * q - 2) * (b * y + c) +
+        frobeniusValue c b e ^ 2 := by rw [hy']
+      _ = b ^ (2 * q - 1) * y +
+        (frobeniusValue c b e ^ 2 + b ^ (2 * q - 2) * c) := by
+        rw [mul_add, hbnext]
+        ring
+      _ = b ^ (2 * q - 1) * y + frobeniusValue c b (e + 1) := by
+        rw [frobeniusValue, hq]
+
 lemma frobeniusValue_eq_zero_of_mem_fiber [Finite F] [CharP F 2]
     {b c y : F} (hb : b ≠ 0) (hy : y ^ 2 + b * y = c) :
     frobeniusValue c b (charTwoExponent (F := F)) = 0 := by

@@ -18,9 +18,9 @@ public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety.Part4
 public import Structure.CPythonListsort.Code.Assembly.MergeHiSafety.Part5
 public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.AccessTrace
 public import Theorem.List.Atlas.CPythonListsort.Code.Transcription.MergeMemory
-public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
-public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.MergeTracePrimitives
-public import Theorem.List.Atlas.CPythonListsort.Code.Assembly.GallopSafety
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.MergeTracePrimitives
+public import Lemma.List.Atlas.CPythonListsort.Code.Assembly.GallopSafety
 public import Lemma.List.Atlas.CPythonListsort.Code.Transcription.MergeHi
 public import Theorem.CPythonListsort.Code.Assembly.AccessTrace.Part2
 /-!

@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.ListColoring
-public import Theorem.SimpleGraph.ListColoring
+public import Lemma.SimpleGraph.ListColoring
 open SimpleGraph
 
 public section
@@ -20,10 +20,10 @@ example : (⊥ : SimpleGraph (Fin 1)).IsChoiceNumber 1 := by
 /-- Requiring larger lists preserves list colorability. -/
 example {V : Type*} (G : SimpleGraph V) (hG : G.IsListColorable 2) :
     G.IsListColorable 3 :=
-  hG.mono (by decide)
+  SimpleGraph.ListColoring.mono hG (by decide)
 
 /-- The shared notion specializes to ordinary Mathlib vertex colorability. -/
 example {V : Type*} (G : SimpleGraph V) (q : ℕ) (hG : G.IsListColorable q) :
     G.Colorable q :=
-  hG.colorable
+  SimpleGraph.ListColoring hG
 

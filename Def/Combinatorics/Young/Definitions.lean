@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Instance.GroupTheory.Perm.Basics.Part2
-public import Theorem.PowerSeries.CommutativeRings
+public import Lemma.PowerSeries.CommutativeRings
 public import Abbrev.Combinatorics.Young.Definitions
 open scoped Polynomial
 open MvPolynomial Finset
@@ -74,7 +74,7 @@ In Mathlib, this is given by `MvPolynomial.rename σ f` where σ : Equiv.Perm (F
 /-- The action of a permutation on a polynomial by renaming variables.
     This is σ · f = f[x_{σ(1)}, ..., x_{σ(N)}] in the source.
     Label: def.sf.PS -/
-noncomputable def permAction (σ : Equiv.Perm (Fin N)) (f : P K N) : P K N :=
+@[expose] noncomputable def permAction (σ : Equiv.Perm (Fin N)) (f : P K N) : P K N :=
   rename σ f
 
 end SymmetricPolynomials

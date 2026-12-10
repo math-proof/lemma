@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Instance.GroupTheory.Perm.Basics.Part2
-public import Theorem.PowerSeries.CommutativeRings
+public import Lemma.PowerSeries.CommutativeRings
 public import Theorem.Combinatorics.Young.Definitions.Part4
 open scoped Polynomial
 open MvPolynomial Finset

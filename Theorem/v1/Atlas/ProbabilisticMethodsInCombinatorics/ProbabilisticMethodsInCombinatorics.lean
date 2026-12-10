@@ -39,7 +39,7 @@ public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.C
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.DirectedCycles
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.HypergraphColoring
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.HypergraphColoring2
-public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.IndependentTransversal
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.IndependentTransversal
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.LatinSquares
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.LopsidedLLL
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.LovaszLocalLemma

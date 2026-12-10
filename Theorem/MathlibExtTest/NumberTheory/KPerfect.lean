@@ -2,7 +2,7 @@
 module
 
 public import Instance.NumberTheory.KPerfect
-public import Theorem.Nat.KPerfect
+public import Lemma.Nat.KPerfect
 
 public section
 
@@ -22,8 +22,8 @@ example : ¬Nat.IsKPerfect 0 6 := by
   decide
 
 example {k n : ℕ} (h : Nat.IsKPerfect k n) : 0 < k :=
-  h.pos_k
+  Nat.KPerfect.pos_k h
 
 example (n : ℕ) : Nat.IsKPerfect 2 n ↔ n.Perfect :=
-  Nat.isKPerfect_two_iff n
+  Nat.KPerfect (n := n)
 

@@ -1,6 +1,6 @@
 module
 public import Def.Combinatorics.Matroid.Algebraic.Part2
-public import Theorem.Finset.Matroid.Algebraic
+public import Lemma.Finset.Matroid.Algebraic
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import Mathlib.Algebra.Field.ZMod
 public import Def.MathlibExtTest.Combinatorics.Matroid.Algebraic.Part4
@@ -15,10 +15,10 @@ example : Transcendental (ZMod 2) (RatFunc.X : RatFunc (ZMod 2)) :=
   RatFunc.transcendental_X
 
 example : Matroid.IsAlgebraicOver (ZMod 2) testMatroidTrans :=
-  repTrans.toIsAlgebraicOver
+  Finset.Matroid.Algebraic.toIsAlgebraicOver (self := repTrans)
 
 example : Matroid.IsAlgebraic testMatroidTrans :=
-  repSomeTrans.toIsAlgebraic
+  Finset.Matroid.Algebraic (self := repSomeTrans)
 
 example : testMatroidTrans =
     (AlgebraicIndependent.matroid (ZMod 2) (RatFunc (ZMod 2))).comapOn

@@ -43,7 +43,7 @@ universe u
 
 variable {F : Type u} [Field F]
 
-def frobeniusValue (c b : F) : ℕ → F
+@[expose] def frobeniusValue (c b : F) : ℕ → F
   | 0 => 0
   | e + 1 => frobeniusValue c b e ^ 2 + b ^ (2 ^ (e + 1) - 2) * c
 

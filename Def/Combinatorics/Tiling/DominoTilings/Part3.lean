@@ -18,7 +18,7 @@ def minCol (d : Domino) : ℕ := min d.cell1.1 d.cell2.1
 def maxCol (d : Domino) : ℕ := max d.cell1.1 d.cell2.1
 
 
-def shiftNat (d : Domino) (k : ℕ) : Domino where
+@[expose] def shiftNat (d : Domino) (k : ℕ) : Domino where
   cell1 := (d.cell1.1 + k, d.cell1.2)
   cell2 := (d.cell2.1 + k, d.cell2.2)
   distinct := by

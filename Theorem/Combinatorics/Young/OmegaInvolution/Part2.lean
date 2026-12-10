@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.Combinatorics.Young.Definitions.Part8
-public import Theorem.PowerSeries.InfiniteProducts2
+public import Lemma.PowerSeries.InfiniteProducts2
 public import Theorem.MvPolynomial.SymmetricDefinitions
 public import Def.Combinatorics.Young.OmegaInvolution
 open MvPolynomial Finset BigOperators AlgebraicCombinatorics.SymmetricPolynomials

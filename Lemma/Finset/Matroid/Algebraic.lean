@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.Matroid.Algebraic.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.Matroid.Algebraic.Part2
 open Matroid
 
-
-namespace Matroid
 
 /--
 [AlgebraicRepresentation.toIsAlgebraicOver](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Matroid/Algebraic.lean)
 -/
 @[path]
-lemma AlgebraicRepresentation.toIsAlgebraicOver
+private lemma toIsAlgebraicOver
   {K : Type u} [Field K]
   {E : Type v}
   {M : Matroid E}
@@ -20,15 +18,11 @@ lemma AlgebraicRepresentation.toIsAlgebraicOver
 -- proof
   ⟨self⟩
 
-end Matroid
-
-namespace Matroid
-
 /--
 [AlgebraicRepresentationSomeField.toIsAlgebraic](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/Matroid/Algebraic.lean)
 -/
 @[path]
-lemma AlgebraicRepresentationSomeField.toIsAlgebraic
+private lemma main
   {E : Type v}
   {M : Matroid E}
   {self : AlgebraicRepresentationSomeField M} :
@@ -37,8 +31,6 @@ lemma AlgebraicRepresentationSomeField.toIsAlgebraic
 -- proof
   ⟨self⟩
 
-end Matroid
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

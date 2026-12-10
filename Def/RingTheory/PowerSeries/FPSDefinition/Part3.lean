@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.RingTheory.PowerSeries.InfiniteProducts2.Part6
-public import Theorem.PowerSeries.InfiniteProducts2
+public import Lemma.PowerSeries.InfiniteProducts2
 public import Abbrev.RingTheory.PowerSeries.FPSDefinition
 open scoped Polynomial
 open PowerSeries Finset Finset.HasAntidiagonal Finset.Nat

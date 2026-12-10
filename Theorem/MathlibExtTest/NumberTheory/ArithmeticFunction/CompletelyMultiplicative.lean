@@ -8,7 +8,7 @@ Authors: Adam Kiezun
 module
 
 public import Def.NumberTheory.ArithmeticFunction.CompletelyMultiplicative
-public import Theorem.Nat.ArithmeticFunction.CompletelyMultiplicative
+public import Lemma.Nat.ArithmeticFunction.CompletelyMultiplicative
 
 /-!
 # Tests for completely multiplicative arithmetic functions
@@ -27,14 +27,14 @@ namespace ArithmeticFunctionTest
 example {R : Type*} [Mul R] [Zero R] (f : ArithmeticFunction R)
     (hf : f.IsCompletelyMultiplicative) (m n : ℕ) :
     f (m * n) = f m * f n :=
-  hf.map_mul m n
+  Nat.ArithmeticFunction.CompletelyMultiplicative.isCompletelyMultiplicative_map_mul hf
 
 -- Normalization bridge: completely multiplicative + `f 1 = 1` gives
 -- Mathlib's `IsMultiplicative`.
 example {R : Type*} [MonoidWithZero R] (f : ArithmeticFunction R)
     (hf : f.IsCompletelyMultiplicative) (h1 : f 1 = 1) :
     f.IsMultiplicative :=
-  hf.isMultiplicative h1
+  Nat.ArithmeticFunction.CompletelyMultiplicative hf h1
 
 -- The zero arithmetic function is completely multiplicative.
 example {R : Type*} [MulZeroClass R] :

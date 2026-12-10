@@ -3,7 +3,7 @@ import Lemma.Random.G.eq.Sum_Sum_SMul
 import Lemma.Random.Any_Ge_0AndAll_All_LeNormG
 import Lemma.Matrix.Any_Gt_0AndLt_1AndGe_0AndAll_LeSum_AbsSubMul_Pow
 import Lemma.Matrix.GetPowKernelMatAugChainMarkov.eq.MulGetPowPSub_1P.of.Ge_1
-import Lemma.Random.AdaptedOnSamplePath.of.IteratesOfResidual
+import Lemma.Real.AdaptedOnSamplePath.IteratesOfResidual
 import Lemma.Kernel.IntegralPow.eq.Sum_SMulPowKernelMat
 import Lemma.Measure.MEqCondExpIteratesUpdate.of.Measurable.Any_All_LeNorm.Measurable.Le
 import Initialize.Tactic.Attr.Basic
@@ -22,7 +22,7 @@ private lemma main
   obtain ⟨C₁, hC₁, hG⟩ := Any_Ge_0AndAll_All_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (Random.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (sk := sk))
   obtain ⟨ρ, C₂, hρ0, hρ1, hC₂, hmix⟩ := Matrix.Any_Gt_0AndLt_1AndGe_0AndAll_LeSum_AbsSubMul_Pow (MRP := sk.mrp)
   obtain ⟨C₃, hC₃, hsparse⟩ := sk.hanc
-  have hA := Random.AdaptedOnSamplePath.of.IteratesOfResidual sk.hx
+  have hA := Real.AdaptedOnSamplePath.IteratesOfResidual sk.hx
   have := sk.mrp.aug_chain_markov.markov_kernel
   have h1ρ : 0 < 1 - ρ := by linarith
   refine ⟨C₃ * C₂ / (1 - ρ) * C₁, by positivity, ae_all_iff.2 fun n => ?_⟩

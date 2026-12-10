@@ -8,16 +8,10 @@
       <SourceControl v-show="currentActivity === 'scm'" :ref="$refs.SourceControl" />
 
       <!-- Explorer sidebar (VSCode file tree) -->
-      <Explorer
-        v-if="currentActivity === 'explorer'"
-        :ref="$refs.Explorer"
-      />
+      <Explorer v-if="currentActivity === 'explorer'" :ref="$refs.Explorer" />
 
       <!-- Search sidebar (VSCode Search view) -->
-      <Search
-        v-else-if="currentActivity === 'search' && settingsLoaded"
-        :ref="$refs.Search"
-      />
+      <Search v-else-if="currentActivity === 'search' && settingsLoaded" :ref="$refs.Search" />
 
       <!-- vertical sash: drag to resize the sidebar (Source Control) -->
       <div class="sidebar-sash" v-if="currentActivity === 'explorer' || currentActivity === 'search' || currentActivity === 'scm'" :class="{ active: sidebarResizing }" @mousedown="startSidebarResize"></div>
@@ -93,15 +87,10 @@
         </template>
         </div>
 
-        <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`) -->
-        <div v-if="panelOpen" class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
+        <!-- Bottom panel: integrated terminal (Ctrl+J / Ctrl+`).
+             TerminalPanel owns its visibility, height, sash and maximize state. -->
         <TerminalPanel
-          v-if="panelOpen"
-          :height="panelHeight"
-          :maximized="panelMaximized"
-          @close="togglePanel()"
-          @toggle-maximize="togglePanelMaximized()"
-          @open-file-at="openTerminalFileAt"
+          :ref="$refs.TerminalPanel"
           @focus-folder="focusTerminalFolder" />
       </main>
     </div>
@@ -213,6 +202,7 @@ const self = new Vue({
 		SourceControl: null,
 		Explorer: null,
 		Search: null,
+		TerminalPanel: null,
 	},
 
 	data() {
@@ -248,11 +238,8 @@ const self = new Vue({
 				previewTab: null,      // single italic preview tab: { path, staged }
 				// Explorer tree state is owned by Explorer.vue.
 				missingPaths: {},        // open editor path -> true when gone from disk
-				// Bottom panel (integrated terminal, Ctrl+J)
-				panelOpen: false,
-				panelHeight: 220,
-				panelResizing: false,
-				panelMaximized: false,
+				// Bottom-panel state (open/height/resizing/maximized) is owned by
+				// TerminalPanel.vue; panelOpen/panelMaximized are computed views below.
 				sidebarWidth: 260,
 				sidebarResizing: false,
 				textSel: null,          // cross-row selection in the editable diff pane: { anchor, focus } gIdx
@@ -277,6 +264,14 @@ const self = new Vue({
 		   Falls back to 'scm' before the child has mounted (first paint). */
 		currentActivity() {
 			return this.ActivityBar?.activity ?? 'scm';
+		},
+		/* TerminalPanel owns the bottom panel; these two views drive the
+		   editor-group maximize class before/after the child mounts. */
+		panelOpen() {
+			return this.TerminalPanel?.panelOpen ?? false;
+		},
+		panelMaximized() {
+			return this.TerminalPanel?.panelMaximized ?? false;
 		},
 		/* SourceControl owns `status`; the parent reads it through $refs.
 		   Falls back to an empty shape before the child mounts. */
@@ -422,9 +417,9 @@ const self = new Vue({
 		persistentSettings() {
 			return {
 				activity: this.currentActivity,
-				panelOpen: this.panelOpen,
-				panelHeight: this.panelHeight,
-				panelMaximized: this.panelMaximized,
+				panelOpen: this.TerminalPanel?.panelOpen ?? false,
+				panelHeight: this.TerminalPanel?.panelHeight ?? 220,
+				panelMaximized: this.TerminalPanel?.panelMaximized ?? false,
 				sidebarWidth: this.sidebarWidth,
 				viewAsTree: this.SourceControl?.viewAsTree ?? false,
 				showWhitespace: this.showWhitespace,
@@ -646,15 +641,6 @@ const self = new Vue({
 				? { line: this.cursorLine, col: this.cursorCol }
 				: null;
 			this.openPlainTab(f.path, 0, fromDiff);
-		},
-		/* Open a terminal diagnostic link (`path:line:col`) in the plain editor. */
-		openTerminalFileAt({ path, line, col } = {}) {
-			if (!path) return;
-			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
-			this.restorePanelForEditor();
-			// `diffCursor` is the existing line/col request consumed by loadDiff()
-			// once the file text arrives; offsetAtLineCol clamps to line length.
-			this.openPlainTab(path, 0, { line: line || 1, col: col || 1 });
 		},
 		/* Terminal link to a folder: focus it in the Explorer sidebar. */
 		focusTerminalFolder({ path } = {}) {
@@ -946,6 +932,14 @@ const self = new Vue({
 						if (s.activity !== undefined && this.$mounted?.ActivityBar) this.ActivityBar.activity = s.activity;
 						continue;
 					}
+					if (k === 'panelOpen' || k === 'panelHeight' || k === 'panelMaximized') {
+						// TerminalPanel owns the bottom-panel layout state.
+						if (s[k] !== undefined && this.$mounted?.TerminalPanel) {
+							this.TerminalPanel[k] = k === 'panelHeight'
+								? (Number(s[k]) || 220) : !!s[k];
+						}
+						continue;
+					}
 					if (k === 'viewAsTree') {
 						// SourceControl owns the SCM flat/tree preference.
 						if (s.viewAsTree !== undefined && this.$mounted?.SourceControl) this.SourceControl.viewAsTree = !!s.viewAsTree;
@@ -1000,43 +994,15 @@ const self = new Vue({
 			this.settingsLoaded = true;
 			this.settingsBaseline = JSON.parse(JSON.stringify(this.persistentSettings));
 		},
-		startPanelResize(e) {
-			const startY = e.clientY;
-			let startH = this.panelHeight;
-			if (this.panelMaximized) {
-				const el = this.$el.querySelector('.panel');
-				startH = el ? el.offsetHeight : this.panelHeight;
-				this.panelMaximized = false;
-				this.panelHeight = startH;
-			}
-			this.panelResizing = true;
-			const onMove = (ev) => {
-				const h = startH + (startY - ev.clientY);
-				this.panelHeight = Math.max(60, Math.min(h, window.innerHeight - 120));
-			};
-			const onUp = () => {
-				this.panelResizing = false;
-				window.removeEventListener('mousemove', onMove);
-				window.removeEventListener('mouseup', onUp);
-			};
-			window.addEventListener('mousemove', onMove);
-			window.addEventListener('mouseup', onUp);
-			e.preventDefault();
-		},
-		togglePanelMaximized() {
-			this.panelMaximized = !this.panelMaximized;
-		},
 		/* Opening a file while the panel is maximized must reveal the editor
 		   (real VSCode restores the editor area when a file is opened). The
 		   terminal stays open at its normal size. */
 		restorePanelForEditor() {
-			if (!this.panelOpen || !this.panelMaximized) return;
-			this.panelMaximized = false;
+			this.TerminalPanel?.restorePanelForEditor?.();
 		},
-		/* Open/close the bottom panel. The terminal panel is mounted only while
-		   open, so opening creates the PTY shell and closing frees it. */
+		/* Open/close the bottom panel (Ctrl+J / Ctrl+`). */
 		togglePanel() {
-			this.panelOpen = !this.panelOpen;
+			this.TerminalPanel?.togglePanel?.();
 		},
 
 		/* ---- Alt+Arrow editor switcher ---- */
@@ -1957,7 +1923,7 @@ const {
 	currentActivity, showWhitespace, foldsCollapsed,
 	hasChanges, viewRows, selectedEntry, selectedDeleted,
 	canEditRight, isDirty,
-	selectFile, setView, openFileForEdit, openTerminalFileAt, focusTerminalFolder,
+	selectFile, setView, openFileForEdit, focusTerminalFolder,
 	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
 	stageBlock, revertBlock, leftPanePct,
 	toggleFold,
@@ -1974,7 +1940,7 @@ const {
 	quickOpen,
 	editorSwitch, selectEditorSwitch, cancelEditorSwitch,
 	clearRightSelection,
-	panelOpen, panelHeight, panelResizing, startPanelResize, sidebarWidth, sidebarResizing, startSidebarResize, panelMaximized, togglePanelMaximized, togglePanel, $refs,
+	panelOpen, panelMaximized, sidebarWidth, sidebarResizing, startSidebarResize, togglePanel, $refs,
 } = self.globals;
 </script>
 
@@ -2104,31 +2070,7 @@ const {
 
 /* ---------- status bar moved to StatusBar.vue ---------- */
 
-/* ---------- bottom panel: integrated terminal ---------- */
-/* VSCode grid sash: 4px hit area between the editor and panel, transparent at
-   rest and painted with the focusBorder color (#007FD4) on hover/drag. */
-.panel-sash {
-  flex-shrink: 0;
-  height: 4px;
-  box-sizing: border-box;
-  position: relative;
-  cursor: ns-resize;
-  background: #181818;
-  border-top: 1px solid #2b2b2b;
-}
-.panel-sash::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 100%;
-  border-radius: 2px;
-  background: transparent;
-  transition: background-color .1s ease-out;
-}
-.panel-sash:hover::before,
-.panel-sash.active::before { background: #007FD4; }
+/* ---------- bottom panel: sash/panel styles live in TerminalPanel.vue ---------- */
 /* Maximized panel: hide the entire editor group (file tab, breadcrumb,
    content) so the panel fills the main area — matches real VSCode. */
 .main.panel-maximized .editor-group { display: none; }

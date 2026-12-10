@@ -6,7 +6,7 @@ import Lemma.Random.Any_Ge_0AndAll_All_LeNormSubUpdateTarget_MulNormSub
 import Lemma.Random.ExpectedUpdateTarget.eq.Sum_Sum_SMul
 import Lemma.Random.ExpectedUpdateTargetOptimalQ.eq.OptimalQ
 import Lemma.Random.LyapunovFunctionHalfSq
-import Lemma.Random.AeTendsto.of.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_Sum_SMul.Eq.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.MeasurableUncurry.IteratesOfResidual
+import Lemma.Real.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_SMulMulΜ_P.Eq.Any_AndLe0_All_Le_Mul_NormSub.MeasurableUncurry.IteratesOfResidual
 import Initialize.Tactic.Attr.Basic
 open Filter Topology
 
@@ -22,7 +22,7 @@ private lemma main
   ∀ᵐ ω ∂spec.MRP.iid_samples, Tendsto (fun n => q n ω) atTop (𝓝 spec.optimal_q) := by
 -- proof
   have h2p : 2 ≤ spec.pmin := le_max_left _ _
-  exact Random.AeTendsto.of.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_Sum_SMul.Eq.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.MeasurableUncurry.IteratesOfResidual (MRP := spec.MRP)
+  exact Real.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_SMulMulΜ_P.Eq.Any_AndLe0_All_Le_Mul_NormSub.MeasurableUncurry.IteratesOfResidual (MRP := spec.MRP)
     ⟨h.init, fun n ω => by rw [h.step, QLearningSpec.update_target, add_sub_cancel_right]⟩
     Random.MeasurableUncurryUpdateTarget Random.Any_Ge_0AndAll_All_LeNormSubUpdateTarget_MulNormSub
     Random.ExpectedUpdateTargetOptimalQ.eq.OptimalQ.symm Random.ExpectedUpdateTarget.eq.Sum_Sum_SMul

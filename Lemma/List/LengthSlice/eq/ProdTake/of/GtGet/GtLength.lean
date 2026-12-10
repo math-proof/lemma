@@ -1,7 +1,6 @@
 module
 public import Lemma.List.LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength
 public import Lemma.List.ProdTake.eq.MulProdTake.of.GtLength
-public section
 open List
 
 
@@ -20,7 +19,6 @@ private lemma simp
   .
     exact h_d
 
-
 @[path]
 private lemma main
   {s : List ℕ}
@@ -30,8 +28,9 @@ private lemma main
 -- imply
   (⟨i, ((List.map Nat.cast s).take (d + 1)).prod, s[d]⟩ : Slice).length (s.take (d + 1)).prod = (s.take d).prod := by
 -- proof
-  rw [List.ProdTakeMapCast.eq.ProdTake]
+  rw [ProdTakeMapCast.eq.ProdTake]
   apply simp h_d h_i
 
 
 -- created on 2025-11-15
+-- updated on 2026-12-10

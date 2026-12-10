@@ -1,6 +1,11 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.Donsker.Part2
+module
+
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.Donsker.Part2
+
+public section
+
 open MeasureTheory ProbabilityTheory Filter Topology
 open scoped ENNReal NNReal ProbabilityTheory Real
 open MathlibExt.Probability.DonskerWanted
@@ -11,8 +16,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerWeight_eq_one_of_lt_floor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerWeight_eq_one_of_lt_floor (n i : ℕ) (t : Set.Icc (0 : ℝ) 1)
+public theorem donskerWeight_eq_one_of_lt_floor (n i : ℕ) (t : Set.Icc (0 : ℝ) 1)
   (hi : i < Nat.floor ((n : ℝ) * t.1)) : donskerWeight n i t = 1 := by
   have ha0 : 0 ≤ (n : ℝ) * t.1 := mul_nonneg (Nat.cast_nonneg n) t.2.1
   have hi' : (i : ℝ) + 1 ≤ (n : ℝ) * t.1 := by
@@ -31,8 +35,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerWeight_floor](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerWeight_floor (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
+public theorem donskerWeight_floor (n : ℕ) (t : Set.Icc (0 : ℝ) 1) :
   donskerWeight n (Nat.floor ((n : ℝ) * t.1)) t =
     (n : ℝ) * t.1 - Nat.floor ((n : ℝ) * t.1) := by
   have ha0 : 0 ≤ (n : ℝ) * t.1 := mul_nonneg (Nat.cast_nonneg n) t.2.1
@@ -47,8 +50,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerWeight_eq_zero_of_floor_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerWeight_eq_zero_of_floor_lt (n i : ℕ) (t : Set.Icc (0 : ℝ) 1)
+public theorem donskerWeight_eq_zero_of_floor_lt (n i : ℕ) (t : Set.Icc (0 : ℝ) 1)
   (hi : Nat.floor ((n : ℝ) * t.1) < i) : donskerWeight n i t = 0 := by
   have ha0 : 0 ≤ (n : ℝ) * t.1 := mul_nonneg (Nat.cast_nonneg n) t.2.1
   have hi' : (n : ℝ) * t.1 < (i : ℝ) := (Nat.floor_lt ha0).mp hi
@@ -62,8 +64,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_weighted_sum_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_weighted_sum_eq {Ω : Type*} (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω)
+public theorem donsker_weighted_sum_eq {Ω : Type*} (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω)
   (t : Set.Icc (0 : ℝ) 1) :
   (∑ i ∈ Finset.range n, X i ω * donskerWeight n i t) =
     (∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * t.1)), X i ω) +
@@ -105,8 +106,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerProcess_apply_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-lemma donskerProcess_apply_eq
+public theorem donskerProcess_apply_eq
   {n : ℕ}
   {X : ℕ → Ω → ℝ}
   {ω : Ω}
@@ -119,11 +119,11 @@ lemma donskerProcess_apply_eq
     if Nat.floor ((n : ℝ) * t.1) < n then
     X (Nat.floor ((n : ℝ) * t.1)) ω *
     ((n : ℝ) * t.1 - Nat.floor ((n : ℝ) * t.1))
-    else 0) / √(n : ℝ) := by
+    else 0) / Real.sqrt (n : ℝ) := by
 -- proof
   simp only [donskerProcess, hn, ↓reduceIte]
   simp only [ContinuousMap.smul_apply, ContinuousMap.sum_apply]
-  change (√(n : ℝ))⁻¹ *
+  change (Real.sqrt (n : ℝ))⁻¹ *
     (∑ i ∈ Finset.range n, X i ω * donskerWeight n i t) = _
   rw [donsker_weighted_sum_eq]
   ring
@@ -135,8 +135,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerProcess_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerProcess_measurable {Ω : Type*} [MeasurableSpace Ω]
+public theorem donskerProcess_measurable {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ n, Measurable (X n)) (n : ℕ) :
   Measurable (fun ω => donskerProcess n X ω) := by
   apply ContinuousMap.measurable_iff_eval.2
@@ -154,8 +153,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [continuous_iccToNNReal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma continuous_iccToNNReal : Continuous iccToNNReal :=
+public theorem continuous_iccToNNReal : Continuous iccToNNReal :=
 continuous_subtype_val.subtype_mk _
 
 end MathlibExt.Probability.DonskerWanted
@@ -165,8 +163,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianPath_apply_of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianPath_apply_of_continuous {Ω' : Type*}
+public theorem donskerBrownianPath_apply_of_continuous {Ω' : Type*}
   (B : NNReal → Ω' → ℝ) (ω : Ω') (hω : Continuous (fun s => B s ω))
   (t : Set.Icc (0 : ℝ) 1) :
   donskerBrownianPath B ω t = B (iccToNNReal t) ω := by
@@ -181,8 +178,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianApproximation_aemeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianApproximation_aemeasurable {Ω' : Type*} [MeasurableSpace Ω']
+public theorem donskerBrownianApproximation_aemeasurable {Ω' : Type*} [MeasurableSpace Ω']
   {P' : Measure Ω'} (B : NNReal → Ω' → ℝ) (hB : IsPreBrownianReal B P') (n : ℕ) :
   AEMeasurable (donskerBrownianApproximation n B) P' := by
   let hcoeff (k : Fin (n + 1)) := hB.aemeasurable (iccToNNReal (bernstein.z k))
@@ -210,8 +206,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianApproximation_eq_bernstein](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianApproximation_eq_bernstein {Ω' : Type*} (n : ℕ)
+public theorem donskerBrownianApproximation_eq_bernstein {Ω' : Type*} (n : ℕ)
   (B : NNReal → Ω' → ℝ) (ω : Ω') (hω : Continuous (fun s => B s ω)) :
   donskerBrownianApproximation n B ω =
     bernsteinApproximation n (donskerBrownianPath B ω) := by
@@ -227,8 +222,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianApproximation_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianApproximation_tendsto {Ω' : Type*}
+public theorem donskerBrownianApproximation_tendsto {Ω' : Type*}
   (B : NNReal → Ω' → ℝ) (ω : Ω') (hω : Continuous (fun s => B s ω)) :
   Filter.Tendsto (fun n => donskerBrownianApproximation n B ω) Filter.atTop
     (𝓝 (donskerBrownianPath B ω)) := by
@@ -242,8 +236,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianPath_aemeasurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianPath_aemeasurable {Ω' : Type*} [MeasurableSpace Ω']
+public theorem donskerBrownianPath_aemeasurable {Ω' : Type*} [MeasurableSpace Ω']
   {P' : Measure Ω'} (B : NNReal → Ω' → ℝ) (hB : IsBrownianReal B P') :
   AEMeasurable (donskerBrownianPath B) P' := by
   apply aemeasurable_of_tendsto_metrizable_ae'
@@ -258,8 +251,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianPath_ae_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianPath_ae_eq {Ω' : Type*} [MeasurableSpace Ω']
+public theorem donskerBrownianPath_ae_eq {Ω' : Type*} [MeasurableSpace Ω']
   {P' : Measure Ω'} (B : NNReal → Ω' → ℝ) (hB : IsBrownianReal B P') :
   ∀ᵐ ω ∂P', ∀ t : Set.Icc (0 : ℝ) 1,
     donskerBrownianPath B ω t = B (iccToNNReal t) ω := by
@@ -273,8 +265,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_continuousMap_measurableSpace_eq_comap](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_continuousMap_measurableSpace_eq_comap :
+public theorem donsker_continuousMap_measurableSpace_eq_comap :
   (inferInstance : MeasurableSpace C(Set.Icc (0 : ℝ) 1, ℝ)) =
     MeasurableSpace.comap
       (fun f : C(Set.Icc (0 : ℝ) 1, ℝ) => (f : Set.Icc (0 : ℝ) 1 → ℝ))
@@ -290,8 +281,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_measure_eq_of_map_coe_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_measure_eq_of_map_coe_eq
+public theorem donsker_measure_eq_of_map_coe_eq
   {μ ν : Measure C(Set.Icc (0 : ℝ) 1, ℝ)}
   (hmap : μ.map (fun f : C(Set.Icc (0 : ℝ) 1, ℝ) =>
     (f : Set.Icc (0 : ℝ) 1 → ℝ)) =
@@ -317,8 +307,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [continuousMap_measure_ext_of_finset_eval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-lemma continuousMap_measure_ext_of_finset_eval
+public theorem continuousMap_measure_ext_of_finset_eval
   {μ ν : Measure C(Set.Icc (0 : ℝ) 1, ℝ)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 -- given
   (h : ∀ I : Finset (Set.Icc (0 : ℝ) 1), μ.map (fun f => I.restrict (fun t => f t)) = ν.map (fun f => I.restrict (fun t => f t))) :
@@ -355,8 +344,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [second_moment](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma second_moment
+public theorem second_moment
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : Ω → ℝ) (hX : AEMeasurable X P) (hmean : P[X] = 0) (hvar : Var[X; P] = 1) :
   P[X ^ 2] = 1 := by
@@ -370,10 +358,9 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [bsum_eq_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma bsum_eq_sub {Ω : Type*} (a b : ℝ) (hab : a ≤ b)
+public theorem bsum_eq_sub {Ω : Type*} (a b : ℝ) (hab : a ≤ b)
   (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
-  bsum a b n X ω = (√(n : ℝ))⁻¹ *
+  bsum a b n X ω = (Real.sqrt (n : ℝ))⁻¹ *
     ((∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * b)), X i ω) -
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * a)), X i ω) := by
   have hfloor : Nat.floor ((n : ℝ) * a) ≤ Nat.floor ((n : ℝ) * b) :=
@@ -394,8 +381,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [floor_mul_div_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma floor_mul_div_tendsto (t : ℝ) (ht : 0 ≤ t) :
+public theorem floor_mul_div_tendsto (t : ℝ) (ht : 0 ≤ t) :
   Tendsto (fun n : ℕ => (Nat.floor ((n : ℝ) * t) : ℝ) / (n : ℝ)) atTop (𝓝 t) := by
   have hinv : Tendsto (fun n : ℕ => ((n : ℝ))⁻¹) atTop (𝓝 0) :=
     tendsto_inv_atTop_zero.comp tendsto_natCast_atTop_atTop
@@ -424,8 +410,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [bsize_ratio_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma bsize_ratio_tendsto (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) :
+public theorem bsize_ratio_tendsto (a b : ℝ) (ha : 0 ≤ a) (hab : a ≤ b) :
   Tendsto (fun n : ℕ => (bsize a b n : ℝ) / (n : ℝ)) atTop (𝓝 (b - a)) := by
   have hfloor (n : ℕ) : Nat.floor ((n : ℝ) * a) ≤ Nat.floor ((n : ℝ) * b) :=
     Nat.floor_mono (mul_le_mul_of_nonneg_left hab (Nat.cast_nonneg n))
@@ -444,8 +429,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [bsize_tendsto_atTop](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma bsize_tendsto_atTop (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) :
+public theorem bsize_tendsto_atTop (a b : ℝ) (ha : 0 ≤ a) (hab : a < b) :
   Tendsto (bsize a b) atTop atTop := by
   have hratio := bsize_ratio_tendsto a b ha hab.le
   rw [tendsto_atTop]
@@ -474,8 +458,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tid_reindex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tid_reindex
+public theorem tid_reindex
   {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -494,8 +477,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tid_of_identDistrib](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tid_of_identDistrib
+public theorem tid_of_identDistrib
   {Ω Ω' E : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
@@ -517,8 +499,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [shifted_ident](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma shifted_ident
+public theorem shifted_ident
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -548,16 +529,15 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [normalized_brownian_increment_hasLaw](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma normalized_brownian_increment_hasLaw
+public theorem normalized_brownian_increment_hasLaw
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
   (B : NNReal → Ω' → ℝ) (hB : IsPreBrownianReal B P')
   (a b : NNReal) (hab : a < b) :
-  HasLaw (fun ω => (B b ω - B a ω) / √((b : ℝ) - (a : ℝ)))
+  HasLaw (fun ω => (B b ω - B a ω) / Real.sqrt ((b : ℝ) - (a : ℝ)))
     (gaussianReal 0 1) P' := by
   have hd : 0 < (b : ℝ) - (a : ℝ) := sub_pos.mpr (by exact_mod_cast hab)
   have hinc := hB.hasLaw_sub b a
-  convert gaussianReal_div_const hinc (√((b : ℝ) - (a : ℝ))) using 1
+  convert gaussianReal_div_const hinc (Real.sqrt ((b : ℝ) - (a : ℝ))) using 1
   congr 2
   · simp
   · ext
@@ -570,8 +550,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [bsum_tendstoInDistribution_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma bsum_tendstoInDistribution_of_lt
+public theorem bsum_tendstoInDistribution_of_lt
   {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
@@ -582,11 +561,11 @@ private lemma bsum_tendstoInDistribution_of_lt
   TendstoInDistribution (fun n => bsum a b n X) atTop (B b - B a)
     (fun _ => P) P' := by
   let d : ℝ := (b : ℝ) - (a : ℝ)
-  let G : Ω' → ℝ := fun ω => (B b ω - B a ω) / √d
+  let G : Ω' → ℝ := fun ω => (B b ω - B a ω) / Real.sqrt d
   let W : ℕ → Ω → ℝ := fun m ω =>
-    (√(m : ℝ))⁻¹ * ∑ i ∈ Finset.range m, X i ω
+    (Real.sqrt (m : ℝ))⁻¹ * ∑ i ∈ Finset.range m, X i ω
   let m : ℕ → ℕ := bsize a b
-  let r : ℕ → ℝ := fun n => √(m n : ℝ) / √(n : ℝ)
+  let r : ℕ → ℝ := fun n => Real.sqrt (m n : ℝ) / Real.sqrt (n : ℝ)
   have ha : 0 ≤ (a : ℝ) := a.2
   have habR : (a : ℝ) < (b : ℝ) := by exact_mod_cast hab
   have hd : 0 < d := sub_pos.mpr habR
@@ -601,23 +580,23 @@ private lemma bsum_tendstoInDistribution_of_lt
     tid_reindex hclt m hm
   have hratio : Tendsto (fun n => (m n : ℝ) / (n : ℝ)) atTop (𝓝 d) :=
     bsize_ratio_tendsto a b ha habR.le
-  have hr : Tendsto r atTop (𝓝 (√d)) := by
+  have hr : Tendsto r atTop (𝓝 (Real.sqrt d)) := by
     have hsqrt := Real.continuous_sqrt.continuousAt.tendsto.comp hratio
-    have heq : r = fun n => √((m n : ℝ) / (n : ℝ)) := by
+    have heq : r = fun n => Real.sqrt ((m n : ℝ) / (n : ℝ)) := by
       funext n
       exact (Real.sqrt_div (Nat.cast_nonneg (m n)) (n : ℝ)).symm
     rwa [heq]
-  have hrMeasure : TendstoInMeasure P (fun n _ω => r n) atTop (fun _ω => √d) := by
+  have hrMeasure : TendstoInMeasure P (fun n _ω => r n) atTop (fun _ω => Real.sqrt d) := by
     apply tendstoInMeasure_of_tendsto_ae
     · intro n
       fun_prop
     · exact .of_forall fun _ω => hr
   have hmul : TendstoInDistribution (fun n ω => r n * W (m n) ω) atTop
-    (fun ω => √d * G ω) (fun _ => P) P' := by
+    (fun ω => Real.sqrt d * G ω) (fun _ => P) P' := by
     exact hsub.continuous_comp_prodMk_of_tendstoInMeasure_const
       (g := fun p : ℝ × ℝ => p.2 * p.1) (by fun_prop) hrMeasure (fun _ => by fun_prop)
   have hprefix : TendstoInDistribution
-    (fun (n : ℕ) ω => (√(n : ℝ))⁻¹ * ∑ i ∈ Finset.range (m n), X i ω)
+    (fun (n : ℕ) ω => (Real.sqrt (n : ℝ))⁻¹ * ∑ i ∈ Finset.range (m n), X i ω)
     atTop (B b - B a) (fun _ => P) P' := by
     refine hmul.congr (fun n => .of_forall fun ω => ?_) (.of_forall fun ω => ?_)
     · dsimp [r, W]
@@ -625,15 +604,15 @@ private lemma bsum_tendstoInDistribution_of_lt
       · simp [hn]
       by_cases hmm : m n = 0
       · simp [hmm]
-      have hnR : √(n : ℝ) ≠ 0 := by positivity
-      have hmR : √(m n : ℝ) ≠ 0 := by positivity
+      have hnR : Real.sqrt (n : ℝ) ≠ 0 := by positivity
+      have hmR : Real.sqrt (m n : ℝ) ≠ 0 := by positivity
       field_simp
     · dsimp [G]
       field_simp [Real.sqrt_ne_zero'.mpr hd]
   apply tid_of_identDistrib hprefix
   intro n
   exact ((shifted_ident X hIndep hIdent (Nat.floor ((n : ℝ) * (a : ℝ))) (m n)).symm.comp
-    (u := fun z : ℝ => (√(n : ℝ))⁻¹ * z) (by fun_prop))
+    (u := fun z : ℝ => (Real.sqrt (n : ℝ))⁻¹ * z) (by fun_prop))
 
 end MathlibExt.Probability.DonskerWanted
 
@@ -642,8 +621,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [bsum_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma bsum_tendstoInDistribution
+public theorem bsum_tendstoInDistribution
   {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
@@ -672,8 +650,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [indepFun_blockVec_bsum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma indepFun_blockVec_bsum
+public theorem indepFun_blockVec_bsum
   {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (u : Fin (d + 2) → NNReal) (hu : Monotone u) (n : ℕ) :
@@ -701,7 +678,7 @@ private lemma indepFun_blockVec_bsum
     hIndep.indepFun_finset S T hST hMeas
   let φ : (S → ℝ) → EuclideanSpace ℝ (Fin d) := fun z =>
     WithLp.toLp 2 (fun j =>
-      (√(n : ℝ))⁻¹ *
+      (Real.sqrt (n : ℝ))⁻¹ *
         ∑ i : Fin (bsize (u j.castSucc.castSucc) (u j.succ.castSucc) n),
           z ⟨Nat.floor ((n : ℝ) * (u j.castSucc.castSucc : ℝ)) + i, by
             have hj : j.succ.castSucc ≤ q := by
@@ -721,7 +698,7 @@ private lemma indepFun_blockVec_bsum
               simpa [bsize] using i.isLt
             exact Finset.mem_range.mpr (by omega)⟩)
   let ψ : (T → ℝ) → ℝ := fun z =>
-    (√(n : ℝ))⁻¹ *
+    (Real.sqrt (n : ℝ))⁻¹ *
       ∑ i : Fin (finish - start),
         z ⟨start + i, by
           rw [Finset.mem_Ico]
@@ -755,8 +732,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [indepFun_brownian_blockVec_sub](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma indepFun_brownian_blockVec_sub
+public theorem indepFun_brownian_blockVec_sub
   {d : ℕ} {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
   (B : NNReal → Ω' → ℝ) (hB : IsPreBrownianReal B P')
   (u : Fin (d + 2) → NNReal) (hu : Monotone u) :
@@ -805,8 +781,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tid_pair_of_indep](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tid_pair_of_indep
+public theorem tid_pair_of_indep
   {Ω Ω' E F : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
@@ -841,8 +816,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [continuous_appendVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma continuous_appendVec {d : ℕ} : Continuous (@appendVec d) := by
+public theorem continuous_appendVec {d : ℕ} : Continuous (@appendVec d) := by
   apply (PiLp.continuous_toLp 2 (fun _ : Fin (d + 1) => ℝ)).comp
   apply continuous_pi
   intro i
@@ -861,8 +835,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [blockVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma blockVec_tendstoInDistribution
+public theorem blockVec_tendstoInDistribution
   {d : ℕ} {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -923,8 +896,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [continuous_cumVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma continuous_cumVec {d : ℕ} : Continuous (@cumVec d) := by
+public theorem continuous_cumVec {d : ℕ} : Continuous (@cumVec d) := by
   apply (PiLp.continuous_toLp 2 (fun _ : Fin d => ℝ)).comp
   apply continuous_pi
   intro j
@@ -938,8 +910,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [fin_sum_sub_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma fin_sum_sub_eq (n : ℕ) (A : Fin (n + 1) → ℝ) :
+public theorem fin_sum_sub_eq (n : ℕ) (A : Fin (n + 1) → ℝ) :
   (∑ k : Fin n, (A k.succ - A k.castSucc)) = A (Fin.last n) - A 0 := by
   induction n with
   | zero => simp
@@ -960,13 +931,12 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [cumVec_blockVec_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma cumVec_blockVec_eq
+public theorem cumVec_blockVec_eq
   {d : ℕ} {Ω : Type*} (u : Fin (d + 1) → NNReal) (hu : Monotone u)
   (hu0 : u 0 = 0) (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
   cumVec (blockVec u n X ω) =
     WithLp.toLp 2 (fun j : Fin d =>
-      (√(n : ℝ))⁻¹ *
+      (Real.sqrt (n : ℝ))⁻¹ *
         ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω) := by
   apply congrArg (WithLp.toLp 2)
   funext j
@@ -980,18 +950,18 @@ private lemma cumVec_blockVec_eq
       bsum (u (⟨k, by omega⟩ : Fin d).castSucc)
         (u (⟨k, by omega⟩ : Fin d).succ) n X ω =
       ∑ k : Fin (j + 1),
-        (√(n : ℝ))⁻¹ * (A k.succ - A k.castSucc) := by
+        (Real.sqrt (n : ℝ))⁻¹ * (A k.succ - A k.castSucc) := by
           apply Finset.sum_congr rfl
           intro k _
           rw [bsum_eq_sub]
           · congr 2
           · exact_mod_cast hu (Fin.castSucc_le_succ (⟨k, by omega⟩ : Fin d))
-    _ = (√(n : ℝ))⁻¹ *
+    _ = (Real.sqrt (n : ℝ))⁻¹ *
       ∑ k : Fin (j + 1), (A k.succ - A k.castSucc) := by
       rw [Finset.mul_sum]
-    _ = (√(n : ℝ))⁻¹ * (A (Fin.last (j + 1)) - A 0) := by
+    _ = (Real.sqrt (n : ℝ))⁻¹ * (A (Fin.last (j + 1)) - A 0) := by
       rw [fin_sum_sub_eq]
-    _ = (√(n : ℝ))⁻¹ *
+    _ = (Real.sqrt (n : ℝ))⁻¹ *
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω := by
       have helast : e (Fin.last (j + 1)) = j.succ := by
         apply Fin.ext
@@ -999,7 +969,7 @@ private lemma cumVec_blockVec_eq
       have hA0 : A 0 = 0 := by
         simp [A, e, hu0]
       rw [hA0, sub_zero]
-      change (√(n : ℝ))⁻¹ *
+      change (Real.sqrt (n : ℝ))⁻¹ *
         (∑ i ∈ Finset.range
           (Nat.floor ((n : ℝ) * (u (e (Fin.last (j + 1))) : ℝ))), X i ω) = _
       rw [helast]
@@ -1011,8 +981,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [cumVec_brownianBlockVec_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma cumVec_brownianBlockVec_eq
+public theorem cumVec_brownianBlockVec_eq
   {d : ℕ} {Ω' : Type*} (u : Fin (d + 1) → NNReal)
   (B : NNReal → Ω' → ℝ) (ω : Ω') :
   cumVec (brownianBlockVec u B ω) =
@@ -1033,8 +1002,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [prefixVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma prefixVec_tendstoInDistribution
+public theorem prefixVec_tendstoInDistribution
   {d : ℕ} {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -1062,8 +1030,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationCoeff_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationCoeff_nonneg (n : ℕ) (t : NNReal) :
+public theorem interpolationCoeff_nonneg (n : ℕ) (t : NNReal) :
   0 ≤ interpolationCoeff n t := by
   rw [interpolationCoeff]
   split_ifs
@@ -1078,9 +1045,8 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationCoeff_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationCoeff_le (n : ℕ) (t : NNReal) :
-  interpolationCoeff n t ≤ (√(n : ℝ))⁻¹ := by
+public theorem interpolationCoeff_le (n : ℕ) (t : NNReal) :
+  interpolationCoeff n t ≤ (Real.sqrt (n : ℝ))⁻¹ := by
   rw [interpolationCoeff]
   split_ifs
   · exact mul_le_of_le_one_right (inv_nonneg.mpr (Real.sqrt_nonneg _))
@@ -1094,8 +1060,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationCoeff_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationCoeff_tendsto_zero (t : NNReal) :
+public theorem interpolationCoeff_tendsto_zero (t : NNReal) :
   Tendsto (fun n => interpolationCoeff n t) atTop (nhds 0) := by
   apply tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds
     (tendsto_inv_atTop_zero.comp
@@ -1110,8 +1075,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationErrorVec_eq_sum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationErrorVec_eq_sum {d : ℕ} {Ω : Type*}
+public theorem interpolationErrorVec_eq_sum {d : ℕ} {Ω : Type*}
   (u : Fin d → NNReal) (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
   interpolationErrorVec u n X ω =
     ∑ j : Fin d, PiLp.single 2 j
@@ -1127,8 +1091,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationErrorVec_eLpNorm_tendsto_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationErrorVec_eLpNorm_tendsto_zero
+public theorem interpolationErrorVec_eLpNorm_tendsto_zero
   {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
   (hMemLp : MemLp (X 0) 2 P)
@@ -1204,8 +1167,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationErrorVec_tendstoInMeasure](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationErrorVec_tendstoInMeasure
+public theorem interpolationErrorVec_tendstoInMeasure
   {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
   (hMemLp : MemLp (X 0) 2 P)
@@ -1222,8 +1184,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [interpolationErrorVec_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma interpolationErrorVec_measurable
+public theorem interpolationErrorVec_measurable
   {d : ℕ} {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
   (u : Fin d → NNReal) (n : ℕ) :
@@ -1239,8 +1200,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [processValueVec_eq_prefix_add_error](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma processValueVec_eq_prefix_add_error
+public theorem processValueVec_eq_prefix_add_error
   {d : ℕ} {Ω : Type*}
   (t : Fin d → Set.Icc (0 : ℝ) 1)
   (u : Fin (d + 1) → NNReal)
@@ -1251,7 +1211,7 @@ private lemma processValueVec_eq_prefix_add_error
   apply PiLp.ext
   intro j
   change donskerProcess n X ω (t j) =
-    (√(n : ℝ))⁻¹ *
+    (Real.sqrt (n : ℝ))⁻¹ *
       ∑ i ∈ Finset.range (Nat.floor ((n : ℝ) * (u j.succ : ℝ))), X i ω +
       interpolationCoeff n (u j.succ) *
         X (Nat.floor ((n : ℝ) * (u j.succ : ℝ))) ω
@@ -1274,8 +1234,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [processValueVec_measurable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma processValueVec_measurable
+public theorem processValueVec_measurable
   {d : ℕ} {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
   (t : Fin d → Set.Icc (0 : ℝ) 1) (n : ℕ) :
@@ -1297,8 +1256,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [processValueVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma processValueVec_tendstoInDistribution
+public theorem processValueVec_tendstoInDistribution
   {d : ℕ} {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -1350,8 +1308,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [finsetTimesWithZero_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma finsetTimesWithZero_zero (I : Finset (Set.Icc (0 : ℝ) 1)) :
+public theorem finsetTimesWithZero_zero (I : Finset (Set.Icc (0 : ℝ) 1)) :
   finsetTimesWithZero I 0 = 0 := by
   rfl
 
@@ -1362,8 +1319,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [finsetTimesWithZero_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma finsetTimesWithZero_succ (I : Finset (Set.Icc (0 : ℝ) 1))
+public theorem finsetTimesWithZero_succ (I : Finset (Set.Icc (0 : ℝ) 1))
   (j : Fin I.card) :
   finsetTimesWithZero I j.succ = iccToNNReal (finsetTimes I j) := by
   rfl
@@ -1375,8 +1331,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [finsetTimesWithZero_monotone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma finsetTimesWithZero_monotone (I : Finset (Set.Icc (0 : ℝ) 1)) :
+public theorem finsetTimesWithZero_monotone (I : Finset (Set.Icc (0 : ℝ) 1)) :
   Monotone (finsetTimesWithZero I) := by
   rw [Fin.monotone_iff_le_succ]
   intro j
@@ -1408,8 +1363,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [continuous_orderedToFinset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma continuous_orderedToFinset (I : Finset (Set.Icc (0 : ℝ) 1)) :
+public theorem continuous_orderedToFinset (I : Finset (Set.Icc (0 : ℝ) 1)) :
   Continuous (orderedToFinset I) := by
   apply continuous_pi
   intro i
@@ -1422,8 +1376,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [orderedToFinset_processValueVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma orderedToFinset_processValueVec
+public theorem orderedToFinset_processValueVec
   {Ω : Type*} (I : Finset (Set.Icc (0 : ℝ) 1))
   (n : ℕ) (X : ℕ → Ω → ℝ) (ω : Ω) :
   orderedToFinset I
@@ -1442,8 +1395,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [orderedToFinset_brownianValueVec](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma orderedToFinset_brownianValueVec
+public theorem orderedToFinset_brownianValueVec
   {Ω' : Type*} (I : Finset (Set.Icc (0 : ℝ) 1))
   (B : NNReal → Ω' → ℝ) (ω : Ω') :
   orderedToFinset I (brownianValueVec (finsetTimesWithZero I) B ω) =
@@ -1461,8 +1413,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [finsetEval_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma finsetEval_tendstoInDistribution
+public theorem finsetEval_tendstoInDistribution
   {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -1489,8 +1440,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [measurable_psum](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma measurable_psum {Ω : Type*} [MeasurableSpace Ω]
+public theorem measurable_psum {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hX : ∀ i, Measurable (X i)) (k : ℕ) :
   Measurable (psum X k) := by
   unfold psum
@@ -1503,8 +1453,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [measurableSet_level](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma measurableSet_level {Ω : Type*} [MeasurableSpace Ω]
+public theorem measurableSet_level {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hX : ∀ i, Measurable (X i)) (a : ℝ) (k : ℕ) :
   MeasurableSet (level X a k) :=
 measurableSet_le measurable_const (measurable_psum X hX k).norm
@@ -1516,8 +1465,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [measurableSet_firstHit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma measurableSet_firstHit {Ω : Type*} [MeasurableSpace Ω]
+public theorem measurableSet_firstHit {Ω : Type*} [MeasurableSpace Ω]
   (X : ℕ → Ω → ℝ) (hX : ∀ i, Measurable (X i)) (a : ℝ) (k : ℕ) :
   MeasurableSet (firstHit X a k) :=
 MeasurableSet.disjointed (measurableSet_level X hX a) k
@@ -1529,8 +1477,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tuplePsum_prefixTuple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tuplePsum_prefixTuple
+public theorem tuplePsum_prefixTuple
   {Ω : Type*} (X : ℕ → Ω → ℝ) (k : ℕ) (ω : Ω) (j : Fin (k + 1)) :
   tuplePsum k (prefixTuple X k ω) j = psum X j ω := by
   rw [tuplePsum, psum]
@@ -1544,8 +1491,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [measurableSet_tupleFirstHit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma measurableSet_tupleFirstHit (k : ℕ) (a : ℝ) :
+public theorem measurableSet_tupleFirstHit (k : ℕ) (a : ℝ) :
   MeasurableSet (tupleFirstHit k a) := by
   have hsum (j : Fin (k + 1)) :
     Measurable (fun z : Finset.range k → ℝ => tuplePsum k z j) := by
@@ -1566,8 +1512,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [measurableSet_tupleTailLarge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma measurableSet_tupleTailLarge (k n : ℕ) (a : ℝ) :
+public theorem measurableSet_tupleTailLarge (k n : ℕ) (a : ℝ) :
   MeasurableSet (tupleTailLarge k n a) :=
 measurableSet_lt measurable_const (by fun_prop)
 
@@ -1578,8 +1523,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [firstHit_eq_preimage_prefixTuple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma firstHit_eq_preimage_prefixTuple
+public theorem firstHit_eq_preimage_prefixTuple
   {Ω : Type*} (X : ℕ → Ω → ℝ) (a : ℝ) (k : ℕ) :
   firstHit X a k = prefixTuple X k ⁻¹' tupleFirstHit k a := by
   ext ω
@@ -1610,8 +1554,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tailLarge_eq_preimage_tailTuple](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tailLarge_eq_preimage_tailTuple
+public theorem tailLarge_eq_preimage_tailTuple
   {Ω : Type*} (X : ℕ → Ω → ℝ) (a : ℝ) (k n : ℕ) (hkn : k ≤ n) :
   {ω | a < |psum X n ω - psum X k ω|} =
     tailTuple X k n ⁻¹' tupleTailLarge k n a := by
@@ -1628,8 +1571,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [firstHit_inter_tailLarge_measure](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma firstHit_inter_tailLarge_measure
+public theorem firstHit_inter_tailLarge_measure
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hX : ∀ i, Measurable (X i))
   (hIndep : iIndepFun X P) (a b : ℝ) (k n : ℕ) (hkn : k ≤ n) :
@@ -1655,8 +1597,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [tailLarge_subset_level_union](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma tailLarge_subset_level_union
+public theorem tailLarge_subset_level_union
   {Ω : Type*} (X : ℕ → Ω → ℝ) (a : ℝ) (k n : ℕ) :
   {ω | 2 * a < |psum X n ω - psum X k ω|} ⊆
     level X a n ∪ level X a k := by
@@ -1674,8 +1615,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [firstHit_subset_level_union_inter_tail](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma firstHit_subset_level_union_inter_tail
+public theorem firstHit_subset_level_union_inter_tail
   {Ω : Type*} (X : ℕ → Ω → ℝ) (a : ℝ) (k n : ℕ) :
   firstHit X (3 * a) k ⊆
     level X a n ∪
@@ -1701,8 +1641,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [biUnion_firstHit_eq_biUnion_level](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma biUnion_firstHit_eq_biUnion_level
+public theorem biUnion_firstHit_eq_biUnion_level
   {Ω : Type*} (X : ℕ → Ω → ℝ) (a : ℝ) (n : ℕ) :
   ⋃ k ∈ Finset.range (n + 1), firstHit X a k =
     ⋃ k ∈ Finset.range (n + 1), level X a k := by
@@ -1720,8 +1659,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [etemadi_maximal_inequality](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-lemma etemadi_maximal_inequality
+public theorem etemadi_maximal_inequality
   [MeasurableSpace Ω]
   {P : Measure Ω} [IsProbabilityMeasure P]
   {X : ℕ → Ω → ℝ}
@@ -1821,8 +1759,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_memLp_ident](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_memLp_ident
+public theorem donsker_memLp_ident
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMemLp : MemLp (X 0) 2 P) (i : ℕ) :
@@ -1836,8 +1773,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_memLp](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_memLp
+public theorem donsker_psum_memLp
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMemLp : MemLp (X 0) 2 P) (k : ℕ) :
@@ -1853,8 +1789,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_mean](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_mean
+public theorem donsker_psum_mean
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMemLp : MemLp (X 0) 2 P) (hMean : P[X 0] = 0) (k : ℕ) :
@@ -1871,8 +1806,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_variance](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_variance
+public theorem donsker_psum_variance
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -1897,8 +1831,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_tail_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_tail_le
+public theorem donsker_psum_tail_le
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -1918,8 +1851,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_tail_real_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_tail_real_le
+public theorem donsker_psum_tail_real_le
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -1938,14 +1870,13 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_normalized_psum_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_normalized_psum_tendstoInDistribution
+public theorem donsker_normalized_psum_tendstoInDistribution
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMean : P[X 0] = 0) (hVar : Var[X 0; P] = 1) :
   TendstoInDistribution
-    (fun (n : ℕ) ω => (√(n : ℝ))⁻¹ * ∑ i ∈ Finset.range n, X i ω)
+    (fun (n : ℕ) ω => (Real.sqrt (n : ℝ))⁻¹ * ∑ i ∈ Finset.range n, X i ω)
     atTop id (fun _ => P) (gaussianReal 0 1) := by
   exact tendstoInDistribution_inv_sqrt_mul_sum HasLaw.id hMean
     (second_moment (X 0) (hIdent 0).aemeasurable_fst hMean hVar) hIndep hIdent
@@ -1957,8 +1888,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_gaussian_tail_fourth](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_gaussian_tail_fourth {a : ℝ} (ha : 0 < a) :
+public theorem donsker_gaussian_tail_fourth {a : ℝ} (ha : 0 < a) :
   a ^ 4 * (gaussianReal 0 1).real {x | a ≤ |x|} ≤ donskerGaussianFourthBound := by
   have h := mul_meas_ge_le_pow_eLpNorm' (gaussianReal 0 1)
     (p := (4 : ENNReal)) (f := (id : ℝ → ℝ))
@@ -1987,8 +1917,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_gaussian_tail_frontier_null](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_gaussian_tail_frontier_null {a : ℝ} (ha : 0 ≤ a) :
+public theorem donsker_gaussian_tail_frontier_null {a : ℝ} (ha : 0 ≤ a) :
   gaussianReal 0 1 (frontier {x : ℝ | a ≤ |x|}) = 0 := by
   let _ := nullSingletonClass_gaussianReal (μ := 0) (v := 1) (by norm_num)
   have hset : {x : ℝ | a ≤ |x|} = (Metric.ball 0 a)ᶜ := by
@@ -2007,8 +1936,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_normalized_psum_tail_tendsto](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_normalized_psum_tail_tendsto
+public theorem donsker_normalized_psum_tail_tendsto
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2049,8 +1977,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_normalized_psum_tail_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_normalized_psum_tail_eventually
+public theorem donsker_normalized_psum_tail_eventually
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2073,8 +2000,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_normalized_psum_tail_scaled_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_normalized_psum_tail_scaled_eventually
+public theorem donsker_normalized_psum_tail_scaled_eventually
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2110,19 +2036,18 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_tail_subset_normalized](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_tail_subset_normalized
+public theorem donsker_psum_tail_subset_normalized
   {Ω : Type*} (X : ℕ → Ω → ℝ) {c : ℝ} (hc : 0 ≤ c)
   {k m : ℕ} (hk0 : 0 < k) (hkm : k ≤ m) :
-  {ω | c * √(m : ℝ) ≤ |psum X k ω|} ⊆
-    {ω | c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|} := by
+  {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ⊆
+    {ω | c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|} := by
   intro ω hω
   have hkR : 0 < (k : ℝ) := by exact_mod_cast hk0
-  have hsqrtk : 0 < √(k : ℝ) := Real.sqrt_pos.2 hkR
-  have hsqrt_le : √(k : ℝ) ≤ √(m : ℝ) := by
+  have hsqrtk : 0 < Real.sqrt (k : ℝ) := Real.sqrt_pos.2 hkR
+  have hsqrt_le : Real.sqrt (k : ℝ) ≤ Real.sqrt (m : ℝ) := by
     exact Real.sqrt_le_sqrt (by exact_mod_cast hkm)
-  change c * √(m : ℝ) ≤ |psum X k ω| at hω
-  change c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|
+  change c * Real.sqrt (m : ℝ) ≤ |psum X k ω| at hω
+  change c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|
   rw [abs_mul, abs_inv, abs_of_nonneg (Real.sqrt_nonneg _), inv_mul_eq_div,
     le_div_iff₀ hsqrtk]
   exact (mul_le_mul_of_nonneg_left hsqrt_le hc).trans hω
@@ -2134,22 +2059,21 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_tail_small_index](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_tail_small_index
+public theorem donsker_psum_tail_small_index
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMemLp : MemLp (X 0) 2 P) (hMean : P[X 0] = 0)
   (hVar : Var[X 0; P] = 1) {c ρ : ℝ} (hc : 0 < c)
   {k m : ℕ} (hm0 : 0 < m) (hkρ : (k : ℝ) ≤ ρ * m) :
-  c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤ ρ := by
+  c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤ ρ := by
   have hmR : 0 < (m : ℝ) := by exact_mod_cast hm0
-  have hsqrtm : 0 < √(m : ℝ) := Real.sqrt_pos.2 hmR
+  have hsqrtm : 0 < Real.sqrt (m : ℝ) := Real.sqrt_pos.2 hmR
   have htail := donsker_psum_tail_real_le X hIndep hIdent hMemLp hMean hVar k
     (mul_pos hc hsqrtm)
   calc
-    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|}
-      ≤ c ^ 2 * ((k : ℝ) / (c * √(m : ℝ)) ^ 2) :=
+    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|}
+      ≤ c ^ 2 * ((k : ℝ) / (c * Real.sqrt (m : ℝ)) ^ 2) :=
       mul_le_mul_of_nonneg_left htail (sq_nonneg c)
     _ = (k : ℝ) / m := by
       rw [mul_pow, Real.sq_sqrt hmR.le]
@@ -2165,22 +2089,21 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_tail_large_index_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_tail_large_index_eventually
+public theorem donsker_psum_tail_large_index_eventually
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMean : P[X 0] = 0) (hVar : Var[X 0; P] = 1)
   {c η : ℝ} (hc : 0 < c) (hη : 0 < η) :
   ∀ᶠ k : ℕ in atTop, ∀ m, k ≤ m →
-    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤
+    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤
       donskerGaussianFourthBound / c ^ 2 + η := by
   have hev := donsker_normalized_psum_tail_scaled_eventually X hIndep hIdent hMean hVar hc hη
   filter_upwards [hev, eventually_gt_atTop (0 : ℕ)] with k hk hk0
   intro m hkm
   have hmono :
-    P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤
-      P.real {ω | c ≤ |(√(k : ℝ))⁻¹ * psum X k ω|} :=
+    P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤
+      P.real {ω | c ≤ |(Real.sqrt (k : ℝ))⁻¹ * psum X k ω|} :=
     measureReal_mono (donsker_psum_tail_subset_normalized X hc.le hk0 hkm)
   exact (mul_le_mul_of_nonneg_left hmono (sq_nonneg c)).trans hk
 
@@ -2191,8 +2114,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_fourth_bound_div_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_fourth_bound_div_eventually {ε : ℝ} (hε : 0 < ε) :
+public theorem donsker_fourth_bound_div_eventually {ε : ℝ} (hε : 0 < ε) :
   ∃ L > 0, ∀ c, L ≤ c → donskerGaussianFourthBound / c ^ 2 ≤ ε := by
   have hC : 0 ≤ donskerGaussianFourthBound := by
     unfold donskerGaussianFourthBound
@@ -2224,15 +2146,14 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_partial_sum_tail_uniform
+public theorem donsker_partial_sum_tail_uniform
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
   (hMemLp : MemLp (X 0) 2 P) (hMean : P[X 0] = 0)
   (hVar : Var[X 0; P] = 1) {η : ℝ} (hη : 0 < η) :
   ∃ L > 0, ∀ c, L ≤ c → ∀ᶠ m : ℕ in atTop, ∀ k ≤ m,
-    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum X k ω|} ≤ η := by
+    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum X k ω|} ≤ η := by
   obtain ⟨L, hL, hfourth⟩ := donsker_fourth_bound_div_eventually (half_pos hη)
   refine ⟨L, hL, fun c hLc => ?_⟩
   have hc : 0 < c := hL.trans_le hLc
@@ -2260,26 +2181,25 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_etemadi_scaled_of_tail_bound](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_etemadi_scaled_of_tail_bound
+public theorem donsker_etemadi_scaled_of_tail_bound
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (Y : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (Y i)) (hIndep : iIndepFun Y P)
   {c η : ℝ} (hc : 0 < c) (hη : 0 < η) {m : ℕ}
   (htail : ∀ k ≤ m,
-    c ^ 2 * P.real {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤ η / 3) :
+    c ^ 2 * P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤ η / 3) :
   c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ η := by
+    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ η := by
   have hc2 : 0 < c ^ 2 := sq_pos_of_pos hc
   let M : ENNReal := ⨆ k ∈ Finset.range (m + 1),
-    P {ω | c * √(m : ℝ) ≤ |psum Y k ω|}
+    P {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|}
   have hq : 0 ≤ (η / 3) / c ^ 2 := div_nonneg (div_nonneg hη.le (by norm_num)) hc2.le
   have hpoint (k : ℕ) (hk : k ∈ Finset.range (m + 1)) :
-    P {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤
+    P {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤
       ENNReal.ofReal ((η / 3) / c ^ 2) := by
     have hkm : k ≤ m := by
       have := Finset.mem_range.mp hk
       omega
-    have hreal : P.real {ω | c * √(m : ℝ) ≤ |psum Y k ω|} ≤
+    have hreal : P.real {ω | c * Real.sqrt (m : ℝ) ≤ |psum Y k ω|} ≤
       (η / 3) / c ^ 2 := by
       rw [le_div_iff₀ hc2]
       simpa only [mul_comm] using htail k hkm
@@ -2292,18 +2212,18 @@ private lemma donsker_etemadi_scaled_of_tail_bound
   have hMreal : M.toReal ≤ (η / 3) / c ^ 2 := by
     have := (ENNReal.toReal_le_toReal hMtop ENNReal.ofReal_ne_top).2 hMbound
     simpa only [ENNReal.toReal_ofReal hq] using this
-  have het := etemadi_maximal_inequality (X := Y) (n := m) (a := c * √(m : ℝ))
+  have het := etemadi_maximal_inequality (X := Y) (n := m) (a := c * Real.sqrt (m : ℝ))
     hMeas hIndep
   change P {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M at het
+    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M at het
   have hthreeMtop : (3 * M : ENNReal) ≠ ∞ := ENNReal.mul_ne_top (by norm_num) hMtop
   have hetReal := (ENNReal.toReal_le_toReal (measure_ne_top P _) hthreeMtop).2 het
   have hmax : P.real {ω | ∃ k ∈ Finset.range (m + 1),
-    3 * (c * √(m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M.toReal := by
+    3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|} ≤ 3 * M.toReal := by
     simpa only [measureReal_def, ENNReal.toReal_mul, ENNReal.toReal_ofNat] using hetReal
   calc
     c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-      3 * (c * √(m : ℝ)) ≤ |psum Y k ω|}
+      3 * (c * Real.sqrt (m : ℝ)) ≤ |psum Y k ω|}
       ≤ c ^ 2 * (3 * M.toReal) := mul_le_mul_of_nonneg_left hmax hc2.le
     _ ≤ c ^ 2 * (3 * ((η / 3) / c ^ 2)) := by gcongr
     _ = η := by field_simp
@@ -2315,8 +2235,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_maximal_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_maximal_partial_sum_tail_uniform
+public theorem donsker_maximal_partial_sum_tail_uniform
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2324,7 +2243,7 @@ private lemma donsker_maximal_partial_sum_tail_uniform
   (hVar : Var[X 0; P] = 1) {η : ℝ} (hη : 0 < η) :
   ∃ L > 0, ∀ c, L ≤ c → ∀ᶠ m : ℕ in atTop,
     c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (m + 1),
-      3 * (c * √(m : ℝ)) ≤ |psum X k ω|} ≤ η := by
+      3 * (c * Real.sqrt (m : ℝ)) ≤ |psum X k ω|} ≤ η := by
   obtain ⟨L, hL, htail⟩ :=
     donsker_partial_sum_tail_uniform X hIndep hIdent hMemLp hMean hVar
       (div_pos hη (by norm_num : (0 : ℝ) < 3))
@@ -2340,8 +2259,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_shifted_psum_tail_real_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_shifted_psum_tail_real_eq
+public theorem donsker_shifted_psum_tail_real_eq
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P) (start k : ℕ) (a : ℝ) :
@@ -2362,8 +2280,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_block_maximal_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_block_maximal_partial_sum_tail_uniform
+public theorem donsker_block_maximal_partial_sum_tail_uniform
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2394,8 +2311,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_psum_add](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_psum_add {Ω : Type*} (X : ℕ → Ω → ℝ) (ω : Ω)
+public theorem donsker_psum_add {Ω : Type*} (X : ℕ → Ω → ℝ) (ω : Ω)
   (start k : ℕ) :
   psum X (start + k) ω =
     psum X start ω + psum (fun i => X (start + i)) k ω := by
@@ -2408,15 +2324,14 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerProcess_apply_eq_convex](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerProcess_apply_eq_convex {Ω : Type*} (n : ℕ)
+public theorem donskerProcess_apply_eq_convex {Ω : Type*} (n : ℕ)
   (X : ℕ → Ω → ℝ) (ω : Ω) (t : Set.Icc (0 : ℝ) 1) (hn : n ≠ 0) :
   let j := Nat.floor ((n : ℝ) * t.1)
   let r := (n : ℝ) * t.1 - j
   donskerProcess n X ω t =
     if j < n then
-      ((1 - r) * psum X j ω + r * psum X (j + 1) ω) / √(n : ℝ)
-    else psum X j ω / √(n : ℝ) := by
+      ((1 - r) * psum X j ω + r * psum X (j + 1) ω) / Real.sqrt (n : ℝ)
+    else psum X j ω / Real.sqrt (n : ℝ) := by
   rw [donskerProcess_apply_eq (n := n) (X := X) (ω := ω) (t := t) hn]
   dsimp only
   split_ifs with hj
@@ -2435,8 +2350,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_abs_convex_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_abs_convex_le {a b r A : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
+public theorem donsker_abs_convex_le {a b r A : ℝ} (hr0 : 0 ≤ r) (hr1 : r ≤ 1)
   (ha : |a| ≤ A) (hb : |b| ≤ A) :
   |(1 - r) * a + r * b| ≤ A := by
   calc
@@ -2453,8 +2367,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerProcess_sub_psum_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerProcess_sub_psum_le {Ω : Type*} (n : ℕ)
+public theorem donskerProcess_sub_psum_le {Ω : Type*} (n : ℕ)
   (X : ℕ → Ω → ℝ) (ω : Ω) (t : Set.Icc (0 : ℝ) 1) (hn : n ≠ 0)
   (start M : ℕ) (A : ℝ)
   (hstart : start ≤ Nat.floor ((n : ℝ) * t.1))
@@ -2503,8 +2416,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_bad_oscillation_subset_block_max](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_bad_oscillation_subset_block_max
+public theorem donsker_bad_oscillation_subset_block_max
   {Ω : Type*} (X : ℕ → Ω → ℝ) {n m : ℕ} (hn : 0 < n) (hm : 0 < m)
   {ε : ℝ} (hε : 0 < ε) :
   {ω | ∃ s t : Set.Icc (0 : ℝ) 1,
@@ -2620,8 +2532,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_oscillation_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_oscillation_eventually
+public theorem donsker_oscillation_eventually
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2640,14 +2551,14 @@ private lemma donsker_oscillation_eventually
   let q := Nat.ceil (R ^ 2) + 1
   have hR : 0 < R := by dsimp only [R]; positivity
   have hq : 0 < q := by dsimp only [q]; omega
-  let c := ε * √(q : ℝ) / 30
+  let c := ε * Real.sqrt (q : ℝ) / 30
   have hc : 0 < c := by dsimp only [c]; positivity
   have hR2q : R ^ 2 ≤ (q : ℝ) := by
     have hceil := Nat.le_ceil (R ^ 2)
     dsimp only [q]
     norm_num only [Nat.cast_add, Nat.cast_one]
     linarith
-  have hRsqrt : R ≤ √(q : ℝ) :=
+  have hRsqrt : R ≤ Real.sqrt (q : ℝ) :=
     (Real.le_sqrt hR.le (Nat.cast_nonneg q)).2 hR2q
   have hLc : L ≤ c := by
     dsimp only [R] at hRsqrt
@@ -2663,7 +2574,7 @@ private lemma donsker_oscillation_eventually
   have hn : 0 < n := lt_of_lt_of_le (by positivity : 0 < 3 * q) hn3q
   let m := Nat.ceil ((n : ℝ) / q)
   let M := 2 * m + 1
-  let A := ε * √(n : ℝ) / 3
+  let A := ε * Real.sqrt (n : ℝ) / 3
   have hqR : 0 < (q : ℝ) := by exact_mod_cast hq
   have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
   have hm : 0 < m := by
@@ -2696,20 +2607,20 @@ private lemma donsker_oscillation_eventually
       (q : ℝ) * ((2 : ℝ) * m + 1)
         ≤ q * (3 * ((n : ℝ) / q)) := mul_le_mul_of_nonneg_left this hqR.le
       _ = 3 * n := by field_simp
-  have hsqrtProd : √(q : ℝ) * √(M : ℝ) ≤
-    2 * √(n : ℝ) := by
+  have hsqrtProd : Real.sqrt (q : ℝ) * Real.sqrt (M : ℝ) ≤
+    2 * Real.sqrt (n : ℝ) := by
     apply (sq_le_sq₀ (mul_nonneg (Real.sqrt_nonneg _) (Real.sqrt_nonneg _))
       (mul_nonneg (by norm_num) (Real.sqrt_nonneg _))).1
     rw [mul_pow, Real.sq_sqrt (Nat.cast_nonneg q), Real.sq_sqrt (Nat.cast_nonneg M),
       mul_pow, Real.sq_sqrt hnR.le]
     nlinarith
-  have hthreshold : 3 * (c * √(M : ℝ)) ≤ A := by
+  have hthreshold : 3 * (c * Real.sqrt (M : ℝ)) ≤ A := by
     calc
-      3 * (c * √(M : ℝ)) =
-        ε / 10 * (√(q : ℝ) * √(M : ℝ)) := by
+      3 * (c * Real.sqrt (M : ℝ)) =
+        ε / 10 * (Real.sqrt (q : ℝ) * Real.sqrt (M : ℝ)) := by
         dsimp only [c]
         ring
-      _ ≤ ε / 10 * (2 * √(n : ℝ)) :=
+      _ ≤ ε / 10 * (2 * Real.sqrt (n : ℝ)) :=
         mul_le_mul_of_nonneg_left hsqrtProd (by positivity)
       _ ≤ A := by
         dsimp only [A]
@@ -2727,7 +2638,7 @@ private lemma donsker_oscillation_eventually
   have hblockProb (start : ℕ) : P.real (block start) ≤ θ / c ^ 2 := by
     have hsubset : block start ⊆
       {ω | ∃ k ∈ Finset.range (M + 1),
-        3 * (c * √(M : ℝ)) ≤
+        3 * (c * Real.sqrt (M : ℝ)) ≤
           |psum (fun i => X (start + i)) k ω|} := by
       rintro ω ⟨k, hk, hkA⟩
       exact ⟨k, hk, hthreshold.trans hkA⟩
@@ -2779,18 +2690,17 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_norm_tail_subset_max](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_norm_tail_subset_max
+public theorem donsker_norm_tail_subset_max
   {Ω : Type*} (X : ℕ → Ω → ℝ) {n : ℕ} (hn : 0 < n) {c : ℝ} (hc : 0 < c) :
   {ω | 3 * c < ‖donskerProcess n X ω‖} ⊆
     {ω | ∃ k ∈ Finset.range (n + 1),
-      3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := by
+      3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := by
   intro ω hω
   by_contra hlarge
   have hblock (k : ℕ) (hk : k ≤ n) :
-    |psum (fun i => X (0 + i)) k ω| ≤ 3 * (c * √(n : ℝ)) := by
+    |psum (fun i => X (0 + i)) k ω| ≤ 3 * (c * Real.sqrt (n : ℝ)) := by
     have hkmem : k ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
-    have hnot : ¬3 * (c * √(n : ℝ)) ≤ |psum X k ω| := by
+    have hnot : ¬3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω| := by
       intro hklarge
       exact hlarge ⟨k, hkmem, hklarge⟩
     simpa only [zero_add] using (lt_of_not_ge hnot).le
@@ -2802,10 +2712,10 @@ private lemma donsker_norm_tail_subset_max
   have hpoint (t : Set.Icc (0 : ℝ) 1) :
     |donskerProcess n X ω t| ≤ 3 * c := by
     have h := donskerProcess_sub_psum_le n X ω t hn.ne' 0 n
-      (3 * (c * √(n : ℝ))) (Nat.zero_le _)
+      (3 * (c * Real.sqrt (n : ℝ))) (Nat.zero_le _)
       (by simpa only [zero_add] using hfloor t) (by intro; omega) hblock
     have hnR : 0 < (n : ℝ) := by exact_mod_cast hn
-    have hsqrt : 0 < √(n : ℝ) := Real.sqrt_pos.2 hnR
+    have hsqrt : 0 < Real.sqrt (n : ℝ) := Real.sqrt_pos.2 hnR
     simpa only [psum, Finset.sum_range_zero, zero_div, sub_zero, mul_div_assoc,
       div_self hsqrt.ne', mul_one] using h
   have hnorm : ‖donskerProcess n X ω‖ ≤ 3 * c := by
@@ -2822,8 +2732,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_norm_tail_eventually](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_norm_tail_eventually
+public theorem donsker_norm_tail_eventually
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -2845,9 +2754,9 @@ private lemma donsker_norm_tail_eventually
   calc
     P.real {ω | 3 * c < ‖donskerProcess n X ω‖}
       ≤ P.real {ω | ∃ k ∈ Finset.range (n + 1),
-        3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := hmono
+        3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := hmono
     _ ≤ c ^ 2 * P.real {ω | ∃ k ∈ Finset.range (n + 1),
-      3 * (c * √(n : ℝ)) ≤ |psum X k ω|} := by
+      3 * (c * Real.sqrt (n : ℝ)) ≤ |psum X k ω|} := by
       exact le_mul_of_one_le_left measureReal_nonneg hc1
     _ ≤ η := hnmax
 
@@ -2858,8 +2767,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_isCompact_equicontinuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_isCompact_equicontinuous
+public theorem donsker_isCompact_equicontinuous
   {C : Set C(Set.Icc (0 : ℝ) 1, ℝ)} (hC : IsCompact C) :
   Equicontinuous ((↑) : C → Set.Icc (0 : ℝ) 1 → ℝ) := by
   have hcompact : IsCompact (C ×ˢ (Set.univ : Set (Set.Icc (0 : ℝ) 1))) :=
@@ -2887,8 +2795,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_isCompact_closure_of_bounded_equicontinuous](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_isCompact_closure_of_bounded_equicontinuous
+public theorem donsker_isCompact_closure_of_bounded_equicontinuous
   {A : Set C(Set.Icc (0 : ℝ) 1, ℝ)} {R : ℝ}
   (hbound : ∀ f ∈ A, ‖f‖ ≤ R)
   (hequi : Equicontinuous ((↑) : A → Set.Icc (0 : ℝ) 1 → ℝ)) :
@@ -2939,8 +2846,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_compact_capture](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_compact_capture
+public theorem donsker_compact_capture
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {W : Ω → C(Set.Icc (0 : ℝ) 1, ℝ)} (hW : Measurable W)
   {b : ℝ} (hb : 0 < b) :
@@ -2964,8 +2870,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_oscillation_schedule](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_oscillation_schedule
+public theorem donsker_oscillation_schedule
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -3003,8 +2908,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_good_family_compact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_good_family_compact
+public theorem donsker_good_family_compact
   (C : ℕ → Set C(Set.Icc (0 : ℝ) 1, ℝ)) (hC : ∀ n, IsCompact (C n))
   (R : ℝ) (NR : ℕ) (δ : ℕ → ℝ) (N : ℕ → ℕ)
   (hδ : ∀ j, 0 < δ j) :
@@ -3059,8 +2963,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_laws_isTightMeasureSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_laws_isTightMeasureSet
+public theorem donsker_laws_isTightMeasureSet
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i)) (hIndep : iIndepFun X P)
   (hIdent : ∀ i, IdentDistrib (X i) (X 0) P P)
@@ -3187,8 +3090,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_continuous_finsetEval](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_continuous_finsetEval
+public theorem donsker_continuous_finsetEval
   (I : Finset (Set.Icc (0 : ℝ) 1)) :
   Continuous (fun f : C(Set.Icc (0 : ℝ) 1, ℝ) =>
     I.restrict (fun t => f t)) := by
@@ -3204,8 +3106,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donskerBrownianPath_finsetEval_map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donskerBrownianPath_finsetEval_map
+public theorem donskerBrownianPath_finsetEval_map
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
   (B : NNReal → Ω' → ℝ) (hB : IsBrownianReal B P')
   (I : Finset (Set.Icc (0 : ℝ) 1)) :
@@ -3227,8 +3128,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_law_cluster_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_law_cluster_eq
+public theorem donsker_law_cluster_eq
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -3278,8 +3178,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_process_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-private lemma donsker_process_tendstoInDistribution
+public theorem donsker_process_tendstoInDistribution
   {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasure P]
   {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'} [IsProbabilityMeasure P']
   (X : ℕ → Ω → ℝ) (hMeas : ∀ i, Measurable (X i))
@@ -3352,8 +3251,7 @@ namespace MathlibExt.Probability.DonskerWanted
 /--
 [donsker_invariance_principle](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Probability/Donsker.lean)
 -/
-@[path]
-lemma donsker_invariance_principle
+public theorem donsker_invariance_principle
   [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} [IsProbabilityMeasure P]
   {P' : Measure Ω'} [IsProbabilityMeasure P']
@@ -3379,6 +3277,650 @@ lemma donsker_invariance_principle
 end MathlibExt.Probability.DonskerWanted
 
 
+
+
+
+/--
+[donskerWeight_eq_one_of_lt_floor](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def main := @_root_.MathlibExt.Probability.DonskerWanted.donskerWeight_eq_one_of_lt_floor
+
+/--
+[donskerWeight_floor](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerWeight_floor := @_root_.MathlibExt.Probability.DonskerWanted.donskerWeight_floor
+
+/--
+[donskerWeight_eq_zero_of_floor_lt](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerWeight_eq_zero_of_floor_lt := @_root_.MathlibExt.Probability.DonskerWanted.donskerWeight_eq_zero_of_floor_lt
+
+/--
+[donsker_weighted_sum_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_weighted_sum_eq := @_root_.MathlibExt.Probability.DonskerWanted.donsker_weighted_sum_eq
+
+/--
+[donskerProcess_apply_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerProcess_apply_eq := @_root_.MathlibExt.Probability.DonskerWanted.donskerProcess_apply_eq
+
+/--
+[donskerProcess_measurable](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerProcess_measurable := @_root_.MathlibExt.Probability.DonskerWanted.donskerProcess_measurable
+
+/--
+[continuous_iccToNNReal](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_continuous_iccToNNReal := @_root_.MathlibExt.Probability.DonskerWanted.continuous_iccToNNReal
+
+/--
+[donskerBrownianPath_apply_of_continuous](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianPath_apply_of_continuous := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianPath_apply_of_continuous
+
+/--
+[donskerBrownianApproximation_aemeasurable](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianApproximation_aemeasurable := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianApproximation_aemeasurable
+
+/--
+[donskerBrownianApproximation_eq_bernstein](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianApproximation_eq_bernstein := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianApproximation_eq_bernstein
+
+/--
+[donskerBrownianApproximation_tendsto](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianApproximation_tendsto := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianApproximation_tendsto
+
+/--
+[donskerBrownianPath_aemeasurable](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianPath_aemeasurable := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianPath_aemeasurable
+
+/--
+[donskerBrownianPath_ae_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianPath_ae_eq := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianPath_ae_eq
+
+/--
+[donsker_continuousMap_measurableSpace_eq_comap](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_continuousMap_measurableSpace_eq_comap := @_root_.MathlibExt.Probability.DonskerWanted.donsker_continuousMap_measurableSpace_eq_comap
+
+/--
+[donsker_measure_eq_of_map_coe_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_measure_eq_of_map_coe_eq := @_root_.MathlibExt.Probability.DonskerWanted.donsker_measure_eq_of_map_coe_eq
+
+/--
+[continuousMap_measure_ext_of_finset_eval](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_continuousMap_measure_ext_of_finset_eval := @_root_.MathlibExt.Probability.DonskerWanted.continuousMap_measure_ext_of_finset_eval
+
+/--
+[second_moment](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_second_moment := @_root_.MathlibExt.Probability.DonskerWanted.second_moment
+
+/--
+[bsum_eq_sub](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_bsum_eq_sub := @_root_.MathlibExt.Probability.DonskerWanted.bsum_eq_sub
+
+/--
+[floor_mul_div_tendsto](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_floor_mul_div_tendsto := @_root_.MathlibExt.Probability.DonskerWanted.floor_mul_div_tendsto
+
+/--
+[bsize_ratio_tendsto](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_bsize_ratio_tendsto := @_root_.MathlibExt.Probability.DonskerWanted.bsize_ratio_tendsto
+
+/--
+[bsize_tendsto_atTop](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_bsize_tendsto_atTop := @_root_.MathlibExt.Probability.DonskerWanted.bsize_tendsto_atTop
+
+/--
+[tid_reindex](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tid_reindex := @_root_.MathlibExt.Probability.DonskerWanted.tid_reindex
+
+/--
+[tid_of_identDistrib](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tid_of_identDistrib := @_root_.MathlibExt.Probability.DonskerWanted.tid_of_identDistrib
+
+/--
+[shifted_ident](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_shifted_ident := @_root_.MathlibExt.Probability.DonskerWanted.shifted_ident
+
+/--
+[normalized_brownian_increment_hasLaw](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_normalized_brownian_increment_hasLaw := @_root_.MathlibExt.Probability.DonskerWanted.normalized_brownian_increment_hasLaw
+
+/--
+[bsum_tendstoInDistribution_of_lt](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_bsum_tendstoInDistribution_of_lt := @_root_.MathlibExt.Probability.DonskerWanted.bsum_tendstoInDistribution_of_lt
+
+/--
+[bsum_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_bsum_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.bsum_tendstoInDistribution
+
+/--
+[indepFun_blockVec_bsum](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_indepFun_blockVec_bsum := @_root_.MathlibExt.Probability.DonskerWanted.indepFun_blockVec_bsum
+
+/--
+[indepFun_brownian_blockVec_sub](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_indepFun_brownian_blockVec_sub := @_root_.MathlibExt.Probability.DonskerWanted.indepFun_brownian_blockVec_sub
+
+/--
+[tid_pair_of_indep](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tid_pair_of_indep := @_root_.MathlibExt.Probability.DonskerWanted.tid_pair_of_indep
+
+/--
+[continuous_appendVec](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_continuous_appendVec := @_root_.MathlibExt.Probability.DonskerWanted.continuous_appendVec
+
+/--
+[blockVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_blockVec_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.blockVec_tendstoInDistribution
+
+/--
+[continuous_cumVec](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_continuous_cumVec := @_root_.MathlibExt.Probability.DonskerWanted.continuous_cumVec
+
+/--
+[fin_sum_sub_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_fin_sum_sub_eq := @_root_.MathlibExt.Probability.DonskerWanted.fin_sum_sub_eq
+
+/--
+[cumVec_blockVec_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_cumVec_blockVec_eq := @_root_.MathlibExt.Probability.DonskerWanted.cumVec_blockVec_eq
+
+/--
+[cumVec_brownianBlockVec_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_cumVec_brownianBlockVec_eq := @_root_.MathlibExt.Probability.DonskerWanted.cumVec_brownianBlockVec_eq
+
+/--
+[prefixVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_prefixVec_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.prefixVec_tendstoInDistribution
+
+/--
+[interpolationCoeff_nonneg](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationCoeff_nonneg := @_root_.MathlibExt.Probability.DonskerWanted.interpolationCoeff_nonneg
+
+/--
+[interpolationCoeff_le](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationCoeff_le := @_root_.MathlibExt.Probability.DonskerWanted.interpolationCoeff_le
+
+/--
+[interpolationCoeff_tendsto_zero](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationCoeff_tendsto_zero := @_root_.MathlibExt.Probability.DonskerWanted.interpolationCoeff_tendsto_zero
+
+/--
+[interpolationErrorVec_eq_sum](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationErrorVec_eq_sum := @_root_.MathlibExt.Probability.DonskerWanted.interpolationErrorVec_eq_sum
+
+/--
+[interpolationErrorVec_eLpNorm_tendsto_zero](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationErrorVec_eLpNorm_tendsto_zero := @_root_.MathlibExt.Probability.DonskerWanted.interpolationErrorVec_eLpNorm_tendsto_zero
+
+/--
+[interpolationErrorVec_tendstoInMeasure](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationErrorVec_tendstoInMeasure := @_root_.MathlibExt.Probability.DonskerWanted.interpolationErrorVec_tendstoInMeasure
+
+/--
+[interpolationErrorVec_measurable](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_interpolationErrorVec_measurable := @_root_.MathlibExt.Probability.DonskerWanted.interpolationErrorVec_measurable
+
+/--
+[processValueVec_eq_prefix_add_error](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_processValueVec_eq_prefix_add_error := @_root_.MathlibExt.Probability.DonskerWanted.processValueVec_eq_prefix_add_error
+
+/--
+[processValueVec_measurable](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_processValueVec_measurable := @_root_.MathlibExt.Probability.DonskerWanted.processValueVec_measurable
+
+/--
+[processValueVec_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_processValueVec_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.processValueVec_tendstoInDistribution
+
+/--
+[finsetTimesWithZero_zero](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_finsetTimesWithZero_zero := @_root_.MathlibExt.Probability.DonskerWanted.finsetTimesWithZero_zero
+
+/--
+[finsetTimesWithZero_succ](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_finsetTimesWithZero_succ := @_root_.MathlibExt.Probability.DonskerWanted.finsetTimesWithZero_succ
+
+/--
+[finsetTimesWithZero_monotone](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_finsetTimesWithZero_monotone := @_root_.MathlibExt.Probability.DonskerWanted.finsetTimesWithZero_monotone
+
+/--
+[continuous_orderedToFinset](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_continuous_orderedToFinset := @_root_.MathlibExt.Probability.DonskerWanted.continuous_orderedToFinset
+
+/--
+[orderedToFinset_processValueVec](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_orderedToFinset_processValueVec := @_root_.MathlibExt.Probability.DonskerWanted.orderedToFinset_processValueVec
+
+/--
+[orderedToFinset_brownianValueVec](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_orderedToFinset_brownianValueVec := @_root_.MathlibExt.Probability.DonskerWanted.orderedToFinset_brownianValueVec
+
+/--
+[finsetEval_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_finsetEval_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.finsetEval_tendstoInDistribution
+
+/--
+[measurable_psum](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_measurable_psum := @_root_.MathlibExt.Probability.DonskerWanted.measurable_psum
+
+/--
+[measurableSet_level](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_measurableSet_level := @_root_.MathlibExt.Probability.DonskerWanted.measurableSet_level
+
+/--
+[measurableSet_firstHit](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_measurableSet_firstHit := @_root_.MathlibExt.Probability.DonskerWanted.measurableSet_firstHit
+
+/--
+[tuplePsum_prefixTuple](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tuplePsum_prefixTuple := @_root_.MathlibExt.Probability.DonskerWanted.tuplePsum_prefixTuple
+
+/--
+[measurableSet_tupleFirstHit](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_measurableSet_tupleFirstHit := @_root_.MathlibExt.Probability.DonskerWanted.measurableSet_tupleFirstHit
+
+/--
+[measurableSet_tupleTailLarge](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_measurableSet_tupleTailLarge := @_root_.MathlibExt.Probability.DonskerWanted.measurableSet_tupleTailLarge
+
+/--
+[firstHit_eq_preimage_prefixTuple](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_firstHit_eq_preimage_prefixTuple := @_root_.MathlibExt.Probability.DonskerWanted.firstHit_eq_preimage_prefixTuple
+
+/--
+[tailLarge_eq_preimage_tailTuple](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tailLarge_eq_preimage_tailTuple := @_root_.MathlibExt.Probability.DonskerWanted.tailLarge_eq_preimage_tailTuple
+
+/--
+[firstHit_inter_tailLarge_measure](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_firstHit_inter_tailLarge_measure := @_root_.MathlibExt.Probability.DonskerWanted.firstHit_inter_tailLarge_measure
+
+/--
+[tailLarge_subset_level_union](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_tailLarge_subset_level_union := @_root_.MathlibExt.Probability.DonskerWanted.tailLarge_subset_level_union
+
+/--
+[firstHit_subset_level_union_inter_tail](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_firstHit_subset_level_union_inter_tail := @_root_.MathlibExt.Probability.DonskerWanted.firstHit_subset_level_union_inter_tail
+
+/--
+[biUnion_firstHit_eq_biUnion_level](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_biUnion_firstHit_eq_biUnion_level := @_root_.MathlibExt.Probability.DonskerWanted.biUnion_firstHit_eq_biUnion_level
+
+/--
+[etemadi_maximal_inequality](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_etemadi_maximal_inequality := @_root_.MathlibExt.Probability.DonskerWanted.etemadi_maximal_inequality
+
+/--
+[donsker_memLp_ident](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_memLp_ident := @_root_.MathlibExt.Probability.DonskerWanted.donsker_memLp_ident
+
+/--
+[donsker_psum_memLp](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_memLp := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_memLp
+
+/--
+[donsker_psum_mean](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_mean := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_mean
+
+/--
+[donsker_psum_variance](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_variance := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_variance
+
+/--
+[donsker_psum_tail_le](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_tail_le := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_tail_le
+
+/--
+[donsker_psum_tail_real_le](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_tail_real_le := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_tail_real_le
+
+/--
+[donsker_normalized_psum_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_normalized_psum_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.donsker_normalized_psum_tendstoInDistribution
+
+/--
+[donsker_gaussian_tail_fourth](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_gaussian_tail_fourth := @_root_.MathlibExt.Probability.DonskerWanted.donsker_gaussian_tail_fourth
+
+/--
+[donsker_gaussian_tail_frontier_null](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_gaussian_tail_frontier_null := @_root_.MathlibExt.Probability.DonskerWanted.donsker_gaussian_tail_frontier_null
+
+/--
+[donsker_normalized_psum_tail_tendsto](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_normalized_psum_tail_tendsto := @_root_.MathlibExt.Probability.DonskerWanted.donsker_normalized_psum_tail_tendsto
+
+/--
+[donsker_normalized_psum_tail_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_normalized_psum_tail_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_normalized_psum_tail_eventually
+
+/--
+[donsker_normalized_psum_tail_scaled_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_normalized_psum_tail_scaled_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_normalized_psum_tail_scaled_eventually
+
+/--
+[donsker_psum_tail_subset_normalized](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_tail_subset_normalized := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_tail_subset_normalized
+
+/--
+[donsker_psum_tail_small_index](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_tail_small_index := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_tail_small_index
+
+/--
+[donsker_psum_tail_large_index_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_tail_large_index_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_tail_large_index_eventually
+
+/--
+[donsker_fourth_bound_div_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_fourth_bound_div_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_fourth_bound_div_eventually
+
+/--
+[donsker_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_partial_sum_tail_uniform := @_root_.MathlibExt.Probability.DonskerWanted.donsker_partial_sum_tail_uniform
+
+/--
+[donsker_etemadi_scaled_of_tail_bound](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_etemadi_scaled_of_tail_bound := @_root_.MathlibExt.Probability.DonskerWanted.donsker_etemadi_scaled_of_tail_bound
+
+/--
+[donsker_maximal_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_maximal_partial_sum_tail_uniform := @_root_.MathlibExt.Probability.DonskerWanted.donsker_maximal_partial_sum_tail_uniform
+
+/--
+[donsker_shifted_psum_tail_real_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_shifted_psum_tail_real_eq := @_root_.MathlibExt.Probability.DonskerWanted.donsker_shifted_psum_tail_real_eq
+
+/--
+[donsker_block_maximal_partial_sum_tail_uniform](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_block_maximal_partial_sum_tail_uniform := @_root_.MathlibExt.Probability.DonskerWanted.donsker_block_maximal_partial_sum_tail_uniform
+
+/--
+[donsker_psum_add](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_psum_add := @_root_.MathlibExt.Probability.DonskerWanted.donsker_psum_add
+
+/--
+[donskerProcess_apply_eq_convex](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerProcess_apply_eq_convex := @_root_.MathlibExt.Probability.DonskerWanted.donskerProcess_apply_eq_convex
+
+/--
+[donsker_abs_convex_le](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_abs_convex_le := @_root_.MathlibExt.Probability.DonskerWanted.donsker_abs_convex_le
+
+/--
+[donskerProcess_sub_psum_le](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerProcess_sub_psum_le := @_root_.MathlibExt.Probability.DonskerWanted.donskerProcess_sub_psum_le
+
+/--
+[donsker_bad_oscillation_subset_block_max](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_bad_oscillation_subset_block_max := @_root_.MathlibExt.Probability.DonskerWanted.donsker_bad_oscillation_subset_block_max
+
+/--
+[donsker_oscillation_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_oscillation_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_oscillation_eventually
+
+/--
+[donsker_norm_tail_subset_max](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_norm_tail_subset_max := @_root_.MathlibExt.Probability.DonskerWanted.donsker_norm_tail_subset_max
+
+/--
+[donsker_norm_tail_eventually](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_norm_tail_eventually := @_root_.MathlibExt.Probability.DonskerWanted.donsker_norm_tail_eventually
+
+/--
+[donsker_isCompact_equicontinuous](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_isCompact_equicontinuous := @_root_.MathlibExt.Probability.DonskerWanted.donsker_isCompact_equicontinuous
+
+/--
+[donsker_isCompact_closure_of_bounded_equicontinuous](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_isCompact_closure_of_bounded_equicontinuous := @_root_.MathlibExt.Probability.DonskerWanted.donsker_isCompact_closure_of_bounded_equicontinuous
+
+/--
+[donsker_compact_capture](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_compact_capture := @_root_.MathlibExt.Probability.DonskerWanted.donsker_compact_capture
+
+/--
+[donsker_oscillation_schedule](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_oscillation_schedule := @_root_.MathlibExt.Probability.DonskerWanted.donsker_oscillation_schedule
+
+/--
+[donsker_good_family_compact](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_good_family_compact := @_root_.MathlibExt.Probability.DonskerWanted.donsker_good_family_compact
+
+/--
+[donsker_laws_isTightMeasureSet](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_laws_isTightMeasureSet := @_root_.MathlibExt.Probability.DonskerWanted.donsker_laws_isTightMeasureSet
+
+/--
+[donsker_continuous_finsetEval](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_continuous_finsetEval := @_root_.MathlibExt.Probability.DonskerWanted.donsker_continuous_finsetEval
+
+/--
+[donskerBrownianPath_finsetEval_map](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donskerBrownianPath_finsetEval_map := @_root_.MathlibExt.Probability.DonskerWanted.donskerBrownianPath_finsetEval_map
+
+/--
+[donsker_law_cluster_eq](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_law_cluster_eq := @_root_.MathlibExt.Probability.DonskerWanted.donsker_law_cluster_eq
+
+/--
+[donsker_process_tendstoInDistribution](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_process_tendstoInDistribution := @_root_.MathlibExt.Probability.DonskerWanted.donsker_process_tendstoInDistribution
+
+/--
+[donsker_invariance_principle](https://github.com/facebookresearch/atlas-lean)
+-/
+@[path]
+private def MathlibExt_Probability_DonskerWanted_donsker_invariance_principle := @_root_.MathlibExt.Probability.DonskerWanted.donsker_invariance_principle
 
 -- created on 2026-10-20
 -- updated on 2026-10-26

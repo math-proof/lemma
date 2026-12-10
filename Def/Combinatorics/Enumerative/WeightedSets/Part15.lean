@@ -66,7 +66,7 @@ namespace DominoTilingsZ
 
 
 /-- The partial sum of widths up to (but not including) index i -/
-def partialWidthSum (k : ℕ) 
+@[expose] def partialWidthSum (k : ℕ)
     (ts : Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'}))
     (i : Fin k) : ℕ :=
   ∑ j : Fin i.val, (ts ⟨j.val, Nat.lt_trans j.isLt i.isLt⟩).1

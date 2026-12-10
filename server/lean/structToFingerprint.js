@@ -165,7 +165,7 @@ function isUniv(type) {
 /** Domain JSON for one binder, mirroring `jsonBinderDomain`:
  *  the set/type is converted *before* the binder is pushed (so a free `$n`),
  *  the bound variable *after* (so `?0`). */
-function binderDomain(binder, ctx, inferredType = null) {
+function binderDomain(binder, ctx) {
   const name = String(binder.name ?? '');
   const type = binder.type ?? null;
   const bound = isBinderName(name);
@@ -179,62 +179,10 @@ function binderDomain(binder, ctx, inferredType = null) {
     if (bound) ctx.binders.push(name);
     return { Colon: [leaf(name, ctx), rhs] };
   }
-  // `∑ k : Fin n, …` elaborates to `∑ k ∈ Finset.univ, …`, so the explicit
-  // domain is otherwise lost. Recover it from an occurrence of `k` in the body
-  // when that occurrence still carries its `Fin n` type.
-  if (inferredType) {
-    const rhs = convert(inferredType, ctx);
-    if (bound) ctx.binders.push(name);
-    return { Colon: [leaf(name, ctx), rhs] };
-  }
+  // `∑ k : Fin n, …` elaborates to `∑ k ∈ Finset.univ, …`; the explicit type
+  // is not recorded, so the fingerprint keeps the bare binder `∑ k, …`.
   if (bound) ctx.binders.push(name);
   return leaf(name, ctx);
-}
-
-/**
- * Find the `Fin n` type of an unshadowed occurrence of `name` in `root`.
- * Nested lambdas/operators that rebind the same name shadow the outer one.
- */
-function occurrenceFinType(root, name, initiallyShadowed = new Set()) {
-  let found = null;
-  const visit = (node, shadowed) => {
-    if (found || !node || typeof node !== 'object') return;
-    if (Array.isArray(node)) {
-      for (const item of node) visit(item, shadowed);
-      return;
-    }
-    if (node.kind === 'symbol' && node.name === name && !shadowed.has(name)) {
-      const bound = finBound(node.type);
-      // The source fingerprint spells the domain as `Fin n`, not bare `n`.
-      if (bound) found = { kind: 'typeclass', name: 'Fin', args: [bound] };
-      return;
-    }
-    if (node.kind === 'fun' || node.kind === 'forall' || node.kind === 'exists') {
-      const next = new Set(shadowed);
-      for (const binder of node.binders ?? []) {
-        visit(binder.type, shadowed);
-        if (binder.name === name) next.add(name);
-      }
-      visit(node.body, next);
-      return;
-    }
-    if (node.kind === 'limits') {
-      const args = node.args ?? [];
-      const next = new Set(shadowed);
-      for (const binder of args.slice(1)) {
-        visit(binder?.type, shadowed);
-        if (binder?.name === name) next.add(name);
-      }
-      visit(args[0], next);
-      return;
-    }
-    // Only expression children; `type` belongs to symbols/binders and was
-    // handled above, so walking it here could inspect a shadowed declaration.
-    if (node.args) visit(node.args, shadowed);
-    if (node.body) visit(node.body, shadowed);
-  };
-  visit(root, new Set(initiallyShadowed));
-  return found;
 }
 
 /** `∀`/`∃`/`fun`/big operators: domains first, then the scoped body. */
@@ -282,17 +230,7 @@ function quantified(kind, struct, ctx) {
   }
   const depth = ctx.binders.length;
   try {
-    const domains = binders.map((binder, i) => {
-      let inferredType = null;
-      if (kind === 'limits') {
-        const name = String(binder?.name ?? '');
-        // A later same-named binder shadows this one throughout the body.
-        const shadowed = new Set(binders.slice(i + 1)
-          .filter((other) => other?.name === name).map((other) => String(other.name)));
-        inferredType = occurrenceFinType(bodyStruct, name, shadowed);
-      }
-      return binderDomain(binder, ctx, inferredType);
-    });
+    const domains = binders.map((binder) => binderDomain(binder, ctx));
     const body = convert(bodyStruct, ctx);
     const args = [];
     if (domains.length > 1) args.push({ And: domains.reverse() });

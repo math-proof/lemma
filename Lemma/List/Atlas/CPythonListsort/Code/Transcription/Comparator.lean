@@ -13,7 +13,7 @@ open CPythonListsort
 [iflt_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Transcription/Comparator.lean)
 -/
 @[path]
-public lemma iflt_eq
+private lemma main
   {lt : BoolComparator α}
   {x y : α} :
 -- imply
@@ -23,3 +23,5 @@ public lemma iflt_eq
 
 
 -- created on 2026-10-23
+
+public alias CPythonListsort.iflt_eq := List.Atlas.CPythonListsort.Code.Transcription.Comparator

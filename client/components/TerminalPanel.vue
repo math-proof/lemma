@@ -1,5 +1,7 @@
 <template>
-	<div class="panel" :class="{ maximized: maximized }" :style="maximized ? null : { height: height + 'px' }">
+	<div class="panel-host" :class="{ maximized: panelMaximized }" v-show="panelOpen">
+		<div class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
+		<div class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
 		<div class="panel-header">
 			<div class="panel-tabs">
 				<div class="panel-tab active" title="Terminal (Ctrl+`)">Terminal</div>
@@ -7,7 +9,7 @@
 			<div class="panel-actions">
 				<button class="panel-act" title="New Terminal (Ctrl+Shift+`)" @click="newTerminal"><span class="codicon codicon-add" aria-hidden="true"></span></button>
 				<button class="panel-act" title="Kill Terminal" @click="clearTerminal"><span class="codicon codicon-trash" aria-hidden="true"></span></button>
-				<button class="panel-act" :title="maximized ? 'Restore Panel Size' : 'Maximize Panel Size'" @click="toggleMaximize"><span class="codicon" :class="maximized ? 'codicon-screen-normal' : 'codicon-screen-full'" aria-hidden="true"></span></button>
+				<button class="panel-act" :title="panelMaximized ? 'Restore Panel Size' : 'Maximize Panel Size'" @click="togglePanelMaximized"><span class="codicon" :class="panelMaximized ? 'codicon-screen-normal' : 'codicon-screen-full'" aria-hidden="true"></span></button>
 				<button class="panel-act" title="Close Panel (Ctrl+J)" @click="closePanel"><span class="codicon codicon-close" aria-hidden="true"></span></button>
 			</div>
 		</div>
@@ -25,6 +27,7 @@
 			</div>
 			<div v-if="termConnecting" class="term-connecting">Connecting terminal…</div>
 		</div>
+		</div>
 	</div>
 </template>
 
@@ -36,10 +39,8 @@ import { FitAddon } from 'xterm-addon-fit';
 import '@xterm/xterm/css/xterm.css';
 
 const props = defineProps({
-	height: Number,
-	maximized: Boolean,
 });
-const emit = defineEmits(['close', 'toggle-maximize', 'open-file-at', 'focus-folder']);
+const emit = defineEmits(['focus-folder']);
 
 /* ---- terminal file links -------------------------------------------------
    Compiler diagnostics print `relative/path.lean:15:111: error: ...`, and build
@@ -136,14 +137,21 @@ const self = new Vue({
 			repoRoot: '',
 			// Real PTY terminal (xterm.js). Instances live on non-reactive
 			// instance props: this._xterm, this._fit, this._ws.
+			// Bottom-panel layout state (Ctrl+J / Ctrl+`).
+			panelOpen: false,
+			panelHeight: 220,
+			panelResizing: false,
+			panelMaximized: false,
 		};
 	},
 
-	/* The panel height/maximize state lives in the parent (persisted); refit
-	   whenever either changes, debounced so dragging the sash stays smooth. */
-	$watch: {
-		height() { this.scheduleFit(); },
-		maximized() { this.scheduleFit(); },
+	watch: {
+		panelHeight() { this.scheduleFit(); },
+		panelMaximized() { this.scheduleFit(); },
+		panelOpen(open) {
+			if (open) this.$nextTick(() => this.ensureTerminal());
+			else this.destroyTerminal();
+		},
 	},
 
 	async mounted() {
@@ -159,7 +167,7 @@ const self = new Vue({
 			this.enabled = false;
 		} finally {
 			this.availabilityLoaded = true;
-			if (this.enabled) this.$nextTick(() => this.ensureTerminal());
+			if (this.enabled && this.panelOpen) this.$nextTick(() => this.ensureTerminal());
 		}
 	},
 
@@ -171,8 +179,49 @@ const self = new Vue({
 	},
 
 	methods: {
-		closePanel() { emit('close'); },
-		toggleMaximize() { emit('toggle-maximize'); },
+		closePanel() { this.panelOpen = false; },
+		togglePanel() { this.panelOpen = !this.panelOpen; },
+		togglePanelMaximized() { this.panelMaximized = !this.panelMaximized; },
+		/* Opening a file while maximized restores the editor area but keeps the
+		   terminal open at its normal size (VSCode behaviour). */
+		restorePanelForEditor() {
+			if (!this.panelOpen || !this.panelMaximized) return;
+			this.panelMaximized = false;
+		},
+		/* Ctrl/Cmd+click on a terminal diagnostic link (`path:line:col`): open it
+		   in the parent's plain editor. */
+		openTerminalFileAt({ path, line, col } = {}) {
+			if (!path) return;
+			const p = this.$parent;
+			if (p?.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
+			this.restorePanelForEditor();
+			// `diffCursor` is the existing line/col request consumed by loadDiff()
+			// once the file text arrives; offsetAtLineCol clamps to line length.
+			p?.openPlainTab?.(path, 0, { line: line || 1, col: col || 1 });
+		},
+		startPanelResize(e) {
+			const startY = e.clientY;
+			let startH = this.panelHeight;
+			if (this.panelMaximized) {
+				const el = this.$el.querySelector('.panel');
+				startH = el ? el.offsetHeight : this.panelHeight;
+				this.panelMaximized = false;
+				this.panelHeight = startH;
+			}
+			this.panelResizing = true;
+			const onMove = (ev) => {
+				const h = startH + (startY - ev.clientY);
+				this.panelHeight = Math.max(60, Math.min(h, window.innerHeight - 120));
+			};
+			const onUp = () => {
+				this.panelResizing = false;
+				window.removeEventListener('mousemove', onMove);
+				window.removeEventListener('mouseup', onUp);
+			};
+			window.addEventListener('mousemove', onMove);
+			window.addEventListener('mouseup', onUp);
+			e.preventDefault();
+		},
 
 		scheduleFit() {
 			// A hidden browser tab reports a 0-size viewport. Sending that to the
@@ -467,7 +516,7 @@ const self = new Vue({
 						try { event.preventDefault(); } catch { /* noop */ }
 						this._hideFileLinkTooltip();
 						if (isDir) emit('focus-folder', { path: rel });
-						else emit('open-file-at', { path: rel, line: lineNo, col: colNo });
+						else this.openTerminalFileAt({ path: rel, line: lineNo, col: colNo });
 					},
 					hover: (event) => this._showFileLinkTooltip(event, isDir),
 					leave: () => this._hideFileLinkTooltip(),
@@ -747,7 +796,9 @@ const self = new Vue({
 
 const {
 	enabled, availabilityLoaded,
-	termConnecting, newTerminal, clearTerminal, focusTerminalInput, closePanel, toggleMaximize,
+	termConnecting, newTerminal, clearTerminal, focusTerminalInput, closePanel,
+	panelOpen, panelHeight, panelResizing, panelMaximized,
+	startPanelResize, togglePanelMaximized,
 } = self.globals;
 </script>
 
@@ -768,6 +819,38 @@ const {
 .codicon-screen-full::before { content: "\eb4c"; }
 .codicon-screen-normal::before { content: "\eb4d"; }
 
+.panel-host {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  min-height: 0;
+}
+/* Maximized host fills the main area; the panel itself flexes inside it. */
+.panel-host.maximized { flex: 1; min-height: 0; }
+/* VSCode grid sash: 4px hit area between the editor and panel, transparent at
+   rest and painted with the focusBorder color (#007FD4) on hover/drag. */
+.panel-sash {
+  flex-shrink: 0;
+  height: 4px;
+  box-sizing: border-box;
+  position: relative;
+  cursor: ns-resize;
+  background: #181818;
+  border-top: 1px solid #2b2b2b;
+}
+.panel-sash::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color .1s ease-out;
+}
+.panel-sash:hover::before,
+.panel-sash.active::before { background: #007FD4; }
 .panel {
   flex-shrink: 0;
   height: 220px;

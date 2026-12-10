@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.ListColoring
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.ListColoring
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [IsListColorable.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/ListColoring.lean)
 -/
 @[path]
-lemma IsListColorable.mono
+private lemma mono
   {G : SimpleGraph V}
   {q r : ℕ}
 -- given
@@ -22,28 +20,22 @@ lemma IsListColorable.mono
   intro C _ lists hlists
   exact hG C lists fun v => hqr.trans (hlists v)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsListColorable.colorable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/ListColoring.lean)
 -/
 @[path]
-lemma IsListColorable.colorable
+private lemma main
   {G : SimpleGraph V}
-  {q r : ℕ}
+  {q : ℕ}
 -- given
   (hG : G.IsListColorable q) :
 -- imply
   G.Colorable q := by
 -- proof
-  let lists : V → Finset (Fin q) := fun _ => Finset.univ
+  let lists (_ : V) : Finset (Fin q) := Finset.univ
   obtain ⟨color, _⟩ := hG (Fin q) lists (by simp [lists])
   exact ⟨color⟩
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

@@ -1,31 +1,25 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.SophieGermainPrime
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.SophieGermainPrime
 open Nat
 
-
-namespace Nat
 
 /--
 [isSophieGermainPrime_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SophieGermainPrime.lean)
 -/
 @[path]
-lemma isSophieGermainPrime_iff
+private lemma main
   {p : ℕ} :
 -- imply
   IsSophieGermainPrime p ↔ Nat.Prime p ∧ Nat.Prime (2 * p + 1) :=
 -- proof
   Iff.rfl
 
-end Nat
-
-namespace Nat
-
 /--
 [IsSophieGermainPrime.prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SophieGermainPrime.lean)
 -/
 @[path]
-lemma IsSophieGermainPrime.prime
+private lemma prime
   {p : ℕ}
 -- given
   (h : IsSophieGermainPrime p) :
@@ -34,15 +28,11 @@ lemma IsSophieGermainPrime.prime
 -- proof
   h.1
 
-end Nat
-
-namespace Nat
-
 /--
 [IsSophieGermainPrime.prime_two_mul_add_one](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SophieGermainPrime.lean)
 -/
 @[path]
-lemma IsSophieGermainPrime.prime_two_mul_add_one
+private lemma prime_two_mul_add_one
   {p : ℕ}
 -- given
   (h : IsSophieGermainPrime p) :
@@ -51,8 +41,6 @@ lemma IsSophieGermainPrime.prime_two_mul_add_one
 -- proof
   h.2
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

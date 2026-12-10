@@ -3,7 +3,7 @@
 module
 
 public import Def.Combinatorics.Matroid.Algebraic.Part2
-public import Theorem.Finset.Matroid.Algebraic
+public import Lemma.Finset.Matroid.Algebraic
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import Mathlib.Algebra.Field.ZMod
 public import Instance.MathlibExtTest.Combinatorics.Matroid.Algebraic

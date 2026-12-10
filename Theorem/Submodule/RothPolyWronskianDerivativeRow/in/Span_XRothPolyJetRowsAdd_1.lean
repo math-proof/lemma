@@ -161,7 +161,7 @@ public import Lemma.Fin.RothMvHasse.eq.SMul.of.RothMvIndex
 public import Lemma.Polynomial.Det_PowDerivativeGetVal.ne.Zero.of.LinearIndependent
 public import Lemma.Polynomial.PowDen.le.NatAbsLeadingCoeff.of.Ne_0
 public import Lemma.Fin.EqRothFlip.of.RothBox.Ne
-public import Theorem.Fin.AbsEval.le.MulRothMvL1Prod_PowMax
+public import Lemma.Fin.AbsEval.le.MulRothMvL1Prod_PowMax
 public import Lemma.Fin.RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox
 public import Lemma.Fin.NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBaseSum.of.RothBox
 public import Lemma.Fin.RothCentered_RothFlip.eq.RothCentered.of.RothBox.Ne

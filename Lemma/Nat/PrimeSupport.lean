@@ -1,31 +1,25 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PrimeSupport
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PrimeSupport
 open Nat
 
-
-namespace Nat
 
 /--
 [samePrimeSupport_refl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeSupport.lean)
 -/
 @[path]
-lemma samePrimeSupport_refl
+private lemma samePrimeSupport_refl
   {a : ℕ} :
 -- imply
   SamePrimeSupport a a :=
 -- proof
   fun _ _ => Iff.rfl
 
-end Nat
-
-namespace Nat
-
 /--
 [SamePrimeSupport.symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeSupport.lean)
 -/
 @[path]
-lemma SamePrimeSupport.symm
+private lemma samePrimeSupport_symm
   {a b : ℕ}
 -- given
   (h : SamePrimeSupport a b) :
@@ -34,15 +28,11 @@ lemma SamePrimeSupport.symm
 -- proof
   fun p hp => Iff.symm (h p hp)
 
-end Nat
-
-namespace Nat
-
 /--
 [SamePrimeSupport.trans](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PrimeSupport.lean)
 -/
 @[path]
-lemma SamePrimeSupport.trans
+private lemma main
   {a b c : ℕ}
 -- given
   (h0 : SamePrimeSupport a b)
@@ -52,8 +42,6 @@ lemma SamePrimeSupport.trans
 -- proof
   fun p hp => (h0 p hp).trans (h1 p hp)
 
-end Nat
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10

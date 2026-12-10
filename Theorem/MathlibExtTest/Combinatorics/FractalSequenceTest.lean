@@ -2,7 +2,7 @@
 module
 
 public import Structure.Combinatorics.FractalSequence
-public import Theorem.Finset.FractalSequence
+public import Lemma.Finset.FractalSequence
 public import Mathlib.Tactic
 
 public section

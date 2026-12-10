@@ -1,7 +1,7 @@
 module
 public import Mathlib
 public import Def.RingTheory.LaurentSeries.Part11
-public import Theorem.PowerSeries.InfiniteProducts2
+public import Lemma.PowerSeries.InfiniteProducts2
 public import Lemma.LaurentSeries.LaurentSeries
 public import Lemma.Partition.NPartition
 public import Abbrev.RingTheory.HahnSeries.LaurentSeries

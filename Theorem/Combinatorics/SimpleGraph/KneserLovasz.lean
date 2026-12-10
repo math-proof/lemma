@@ -28,7 +28,10 @@ namespace MathlibExt.Combinatorics.SimpleGraph.KneserLovaszWanted
 
 open Finset
 
-theorem knNegLabel_inj {n : ℕ} : Function.Injective (@knNegLabel n) :=
-  knNegLabel_invol.injective
+theorem knNegLabel_inj {n : ℕ} : Function.Injective (@knNegLabel n) := by
+  intro a b h
+  unfold knNegLabel at h
+  obtain ⟨hfst, hsnd⟩ := Prod.ext_iff.mp h
+  exact Prod.ext (Bool.not_inj hfst) hsnd
 
 end MathlibExt.Combinatorics.SimpleGraph.KneserLovaszWanted

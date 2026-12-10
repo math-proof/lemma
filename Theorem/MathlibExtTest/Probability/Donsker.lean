@@ -2,7 +2,7 @@
 module
 
 public import Def.Probability.Donsker.Part2
-public import Theorem.Measure.Donsker
+public import Lemma.Measure.Donsker
 public import Mathlib.MeasureTheory.Constructions.BorelSpace.ContinuousMap
 public import Mathlib.Probability.Moments.Variance
 open scoped BigOperators

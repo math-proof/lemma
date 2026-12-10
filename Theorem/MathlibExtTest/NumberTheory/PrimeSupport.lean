@@ -2,17 +2,17 @@
 module
 
 public import Def.NumberTheory.PrimeSupport
-public import Theorem.Nat.PrimeSupport
+public import Lemma.Nat.PrimeSupport
 public import Mathlib.Tactic.NormNum
 
 public section
 
 example (n : ℕ) : Nat.SamePrimeSupport n n :=
-  Nat.samePrimeSupport_refl n
+  Nat.PrimeSupport.samePrimeSupport_refl (a := n)
 
 example {a b c : ℕ} (hab : Nat.SamePrimeSupport a b)
     (hbc : Nat.SamePrimeSupport b c) : Nat.SamePrimeSupport c a :=
-  (hab.trans hbc).symm
+  Nat.PrimeSupport.samePrimeSupport_symm (Nat.PrimeSupport hab hbc)
 
 example : ¬ Nat.SamePrimeSupport 0 1 := by
   intro h

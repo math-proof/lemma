@@ -63,7 +63,7 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- Shift a set of dominos -/
-def shiftDominos (ds : Set Domino) (offset : ℤ) : Set Domino :=
+@[expose] def shiftDominos (ds : Set Domino) (offset : ℤ) : Set Domino :=
   ds.image (fun d => d.shift offset)
 
 end DominoTilingsZ

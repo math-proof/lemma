@@ -1,6 +1,6 @@
 module
 public import Def.Combinatorics.Matroid.Algebraic.Part2
-public import Theorem.Finset.Matroid.Algebraic
+public import Lemma.Finset.Matroid.Algebraic
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
 public import Mathlib.Algebra.Field.ZMod
 public import Def.MathlibExtTest.Combinatorics.Matroid.Algebraic.Part2
@@ -12,10 +12,10 @@ public section
 namespace AlgebraicMatroidTest
 
 example : Matroid.IsAlgebraicOver ℚ testMatroid :=
-  repId.toIsAlgebraicOver
+  Finset.Matroid.Algebraic.toIsAlgebraicOver (self := repId)
 
 example : Matroid.IsAlgebraic testMatroid :=
-  repSomeId.toIsAlgebraic
+  Finset.Matroid.Algebraic (self := repSomeId)
 
 example : testMatroid =
     (AlgebraicIndependent.matroid ℚ ℚ).comapOn testMatroid.E repId.realize :=

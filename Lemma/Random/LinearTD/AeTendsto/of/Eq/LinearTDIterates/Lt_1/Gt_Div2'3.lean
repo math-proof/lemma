@@ -6,7 +6,7 @@ import Lemma.Random.LinearTD.Any_Ge_0AndAll_All_LeNormSubUpdateTarget_MulNormSub
 import Lemma.Random.LinearTD.ExpectedUpdateTarget.eq.Sum_Sum_SMul
 import Lemma.Random.LinearTD.ExpectedUpdateTdFixedPoint.eq.Zero
 import Lemma.Random.LinearTD.LyapunovFunctionHalfSq
-import Lemma.Random.AeTendsto.of.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_Sum_SMul.Eq.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.MeasurableUncurry.IteratesOfResidual.Lt_1.Gt_Div2'3
+import Lemma.Real.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_SMulMulΜ_P.Eq.Any_AndLe0_All_Le_Mul_NormSub.MeasurableUncurry.IteratesOfResidual.Lt_1.LtDiv23
 import Initialize.Tactic.Attr.Basic
 open Filter Topology
 
@@ -26,7 +26,7 @@ private lemma main
 -- imply
   ∀ᵐ ω ∂spec.markov_samples, Tendsto (fun n => w n ω) atTop (𝓝 spec.td_fixed_point) :=
 -- proof
-  Random.AeTendsto.of.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_Sum_SMul.Eq.Any_Ge_0AndAll_All_LeNormSub_MulNormSub.MeasurableUncurry.IteratesOfResidual.Lt_1.Gt_Div2'3 (MRP := spec.toFiniteMRP) h₀ h₁
+  Real.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_SMulMulΜ_P.Eq.Any_AndLe0_All_Le_Mul_NormSub.MeasurableUncurry.IteratesOfResidual.Lt_1.LtDiv23 (MRP := spec.toFiniteMRP) h₀ h₁
     ⟨h₂.init, fun n ω => by rw [h₂.step, h₃, LinearTDSpec.update_target, add_sub_cancel_right]⟩
     (Random.LinearTD.MeasurableUncurryUpdateTarget (spec := spec)) Random.LinearTD.Any_Ge_0AndAll_All_LeNormSubUpdateTarget_MulNormSub
     (by rw [LinearTDSpec.expected_update_target, Pi.add_apply, Random.LinearTD.ExpectedUpdateTdFixedPoint.eq.Zero, zero_add]; rfl) Random.LinearTD.ExpectedUpdateTarget.eq.Sum_Sum_SMul

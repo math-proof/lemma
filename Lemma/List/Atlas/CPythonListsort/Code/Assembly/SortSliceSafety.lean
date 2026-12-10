@@ -418,10 +418,10 @@ private lemma falseMode_somePayload_violates_invariant
 
 
 /--
-[ValuesModeInvariant.read_matches_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_read_matches_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.read_matches_of_eq_some
+private lemma ValuesModeInvariant_read_matches_of_eq_some
   {valuesPresent : Bool}
   {slice : SortSlice κ ν}
   {index : Int}
@@ -449,10 +449,10 @@ private lemma ValuesModeInvariant.read_matches_of_eq_some
 
 
 /--
-[ValuesModeInvariant.write_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_write_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.write_preserved_of_eq_some
+private lemma ValuesModeInvariant_write_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice updated : SortSlice κ ν}
   {index : Int}
@@ -482,10 +482,10 @@ private lemma ValuesModeInvariant.write_preserved_of_eq_some
 
 
 /--
-[ValuesModeInvariant.copyFrom_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copyFrom_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copyFrom_preserved_of_eq_some
+private lemma ValuesModeInvariant_copyFrom_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination source updated : SortSlice κ ν}
   {dst src : Int}
@@ -500,16 +500,16 @@ private lemma ValuesModeInvariant.copyFrom_preserved_of_eq_some
   split at hcopy
   · simp at hcopy
   · rename_i entry hread
-    exact hdestination.write_preserved_of_eq_some
-      (hsource.read_matches_of_eq_some hread) hcopy
+    exact ValuesModeInvariant_write_preserved_of_eq_some hdestination
+      (ValuesModeInvariant_read_matches_of_eq_some hsource hread) hcopy
 
 
 
 /--
-[ValuesModeInvariant.copy_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copy_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copy_preserved_of_eq_some
+private lemma ValuesModeInvariant_copy_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice updated : SortSlice κ ν}
   {dst src : Int}
@@ -519,15 +519,15 @@ private lemma ValuesModeInvariant.copy_preserved_of_eq_some
 -- imply
   ValuesModeInvariant valuesPresent updated :=
 -- proof
-  hinvariant.copyFrom_preserved_of_eq_some hinvariant hcopy
+  ValuesModeInvariant_copyFrom_preserved_of_eq_some hinvariant hinvariant hcopy
 
 
 
 /--
-[ValuesModeInvariant.copyFromIncr_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copyFromIncr_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copyFromIncr_preserved_of_eq_some
+private lemma ValuesModeInvariant_copyFromIncr_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination source : SortSlice κ ν}
   {dst src : Int}
@@ -548,15 +548,15 @@ private lemma ValuesModeInvariant.copyFromIncr_preserved_of_eq_some
         CursorResult κ ν) = result := by
       simpa using hcopy
     rw [← hresult]
-    exact hdestination.copyFrom_preserved_of_eq_some hsource hstep
+    exact ValuesModeInvariant_copyFrom_preserved_of_eq_some hdestination hsource hstep
 
 
 
 /--
-[ValuesModeInvariant.copyFromDecr_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copyFromDecr_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copyFromDecr_preserved_of_eq_some
+private lemma ValuesModeInvariant_copyFromDecr_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination source : SortSlice κ ν}
   {dst src : Int}
@@ -577,15 +577,15 @@ private lemma ValuesModeInvariant.copyFromDecr_preserved_of_eq_some
         CursorResult κ ν) = result := by
       simpa using hcopy
     rw [← hresult]
-    exact hdestination.copyFrom_preserved_of_eq_some hsource hstep
+    exact ValuesModeInvariant_copyFrom_preserved_of_eq_some hdestination hsource hstep
 
 
 
 /--
-[ValuesModeInvariant.copyIncr_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copyIncr_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copyIncr_preserved_of_eq_some
+private lemma ValuesModeInvariant_copyIncr_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice : SortSlice κ ν}
   {dst src : Int}
@@ -596,15 +596,15 @@ private lemma ValuesModeInvariant.copyIncr_preserved_of_eq_some
 -- imply
   ValuesModeInvariant valuesPresent result.slice :=
 -- proof
-  hinvariant.copyFromIncr_preserved_of_eq_some hinvariant hcopy
+  ValuesModeInvariant_copyFromIncr_preserved_of_eq_some hinvariant hinvariant hcopy
 
 
 
 /--
-[ValuesModeInvariant.copyDecr_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_copyDecr_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.copyDecr_preserved_of_eq_some
+private lemma ValuesModeInvariant_copyDecr_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice : SortSlice κ ν}
   {dst src : Int}
@@ -615,15 +615,15 @@ private lemma ValuesModeInvariant.copyDecr_preserved_of_eq_some
 -- imply
   ValuesModeInvariant valuesPresent result.slice :=
 -- proof
-  hinvariant.copyFromDecr_preserved_of_eq_some hinvariant hcopy
+  ValuesModeInvariant_copyFromDecr_preserved_of_eq_some hinvariant hinvariant hcopy
 
 
 
 /--
-[ValuesModeInvariant.memcpyCore_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memcpyCore_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memcpyCore_preserved_of_eq_some
+private lemma ValuesModeInvariant_memcpyCore_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination source updated : SortSlice κ ν}
   {dst src : Int}
@@ -646,16 +646,16 @@ private lemma ValuesModeInvariant.memcpyCore_preserved_of_eq_some
     · simp at hcopy
     · rename_i first hfirst
       exact ih
-        (hdestination.copyFrom_preserved_of_eq_some hsource hfirst)
+        (ValuesModeInvariant_copyFrom_preserved_of_eq_some hdestination hsource hfirst)
         hcopy
 
 
 
 /--
-[ValuesModeInvariant.memcpy_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memcpy_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memcpy_preserved_of_eq_some
+private lemma ValuesModeInvariant_memcpy_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination updated : SortSlice κ ν}
   {dst src : Int}
@@ -670,16 +670,16 @@ private lemma ValuesModeInvariant.memcpy_preserved_of_eq_some
 -- proof
   unfold memcpy? at hcopy
   split at hcopy
-  · exact hdestination.memcpyCore_preserved_of_eq_some count hsource hcopy
+  · exact ValuesModeInvariant_memcpyCore_preserved_of_eq_some hdestination count hsource hcopy
   · simp at hcopy
 
 
 
 /--
-[ValuesModeInvariant.memmoveForward_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memmoveForward_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memmoveForward_preserved_of_eq_some
+private lemma ValuesModeInvariant_memmoveForward_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice updated : SortSlice κ ν}
   {dst src : Int}
@@ -700,15 +700,15 @@ private lemma ValuesModeInvariant.memmoveForward_preserved_of_eq_some
     split at hmove
     · simp at hmove
     · rename_i first hfirst
-      exact ih (hinvariant.copy_preserved_of_eq_some hfirst) hmove
+      exact ih (ValuesModeInvariant_copy_preserved_of_eq_some hinvariant hfirst) hmove
 
 
 
 /--
-[ValuesModeInvariant.memmoveBackward_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memmoveBackward_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memmoveBackward_preserved_of_eq_some
+private lemma ValuesModeInvariant_memmoveBackward_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice updated : SortSlice κ ν}
   {dst src : Int}
@@ -729,15 +729,15 @@ private lemma ValuesModeInvariant.memmoveBackward_preserved_of_eq_some
     split at hmove
     · simp at hmove
     · rename_i first hfirst
-      exact ih (hinvariant.copy_preserved_of_eq_some hfirst) hmove
+      exact ih (ValuesModeInvariant_copy_preserved_of_eq_some hinvariant hfirst) hmove
 
 
 
 /--
-[ValuesModeInvariant.memmove_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memmove_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memmove_preserved_of_eq_some
+private lemma ValuesModeInvariant_memmove_preserved_of_eq_some
   {valuesPresent : Bool}
   {slice updated : SortSlice κ ν}
   {dst src : Int}
@@ -750,16 +750,16 @@ private lemma ValuesModeInvariant.memmove_preserved_of_eq_some
 -- proof
   unfold memmove? at hmove
   split at hmove
-  · exact hinvariant.memmoveForward_preserved_of_eq_some count hmove
-  · exact hinvariant.memmoveBackward_preserved_of_eq_some count hmove
+  · exact ValuesModeInvariant_memmoveForward_preserved_of_eq_some hinvariant count hmove
+  · exact ValuesModeInvariant_memmoveBackward_preserved_of_eq_some hinvariant count hmove
 
 
 
 /--
-[ValuesModeInvariant.memmoveFrom_preserved_of_eq_some](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
+[ValuesModeInvariant_memmoveFrom_preserved_of_eq_some ValuesModeInvariant](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma ValuesModeInvariant.memmoveFrom_preserved_of_eq_some
+private lemma ValuesModeInvariant_memmoveFrom_preserved_of_eq_some
   {valuesPresent : Bool}
   {destination updated : SortSlice κ ν}
   {dst src : Int}
@@ -774,9 +774,9 @@ private lemma ValuesModeInvariant.memmoveFrom_preserved_of_eq_some
 -- proof
   cases source with
   | sameBacking =>
-    exact hdestination.memmove_preserved_of_eq_some hmove
+    exact ValuesModeInvariant_memmove_preserved_of_eq_some hdestination hmove
   | distinctBacking source =>
-    exact hdestination.memcpyCore_preserved_of_eq_some count hsource hmove
+    exact ValuesModeInvariant_memcpyCore_preserved_of_eq_some hdestination count hsource hmove
 
 
 
@@ -795,7 +795,7 @@ private lemma copyFromTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent updated := by
 -- proof
-  apply hdestination.copyFrom_preserved_of_eq_some hsource
+  apply ValuesModeInvariant_copyFrom_preserved_of_eq_some hdestination hsource
   rwa [← erase_copyFromTraced valuesPresent destination source dst src]
 
 
@@ -814,7 +814,7 @@ private lemma copyTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent updated := by
 -- proof
-  apply hinvariant.copy_preserved_of_eq_some
+  apply ValuesModeInvariant_copy_preserved_of_eq_some hinvariant
   rwa [← erase_copyTraced valuesPresent slice dst src]
 
 
@@ -835,7 +835,7 @@ private lemma copyFromIncrTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent result.slice := by
 -- proof
-  apply hdestination.copyFromIncr_preserved_of_eq_some hsource
+  apply ValuesModeInvariant_copyFromIncr_preserved_of_eq_some hdestination hsource
   rwa [← erase_copyFromIncrTraced valuesPresent destination source dst src]
 
 
@@ -856,7 +856,7 @@ private lemma copyFromDecrTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent result.slice := by
 -- proof
-  apply hdestination.copyFromDecr_preserved_of_eq_some hsource
+  apply ValuesModeInvariant_copyFromDecr_preserved_of_eq_some hdestination hsource
   rwa [← erase_copyFromDecrTraced valuesPresent destination source dst src]
 
 
@@ -919,7 +919,7 @@ private lemma memcpyTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent updated := by
 -- proof
-  apply hdestination.memcpy_preserved_of_eq_some count source hsource
+  apply ValuesModeInvariant_memcpy_preserved_of_eq_some hdestination count source hsource
   rwa [← erase_memcpyTraced valuesPresent count destination source dst src]
 
 
@@ -939,7 +939,7 @@ private lemma memmoveTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent updated := by
 -- proof
-  apply hinvariant.memmove_preserved_of_eq_some
+  apply ValuesModeInvariant_memmove_preserved_of_eq_some hinvariant
   rwa [← erase_memmoveTraced valuesPresent slice dst src count]
 
 
@@ -962,7 +962,7 @@ private lemma memmoveFromTraced_valuesModeInvariant
 -- imply
   ValuesModeInvariant valuesPresent updated := by
 -- proof
-  apply hdestination.memmoveFrom_preserved_of_eq_some source hsource
+  apply ValuesModeInvariant_memmoveFrom_preserved_of_eq_some hdestination source hsource
   rwa [← erase_memmoveFromTraced valuesPresent destination source dst src count]
 
 
@@ -1286,7 +1286,7 @@ private lemma copyFrom_eq_some_of_bounds
 [RangeInBounds.head](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma RangeInBounds.head
+private lemma RangeInBounds_head
   {slice : SortSlice κ ν}
   {start : Int}
   {count : Nat}
@@ -1307,7 +1307,7 @@ private lemma RangeInBounds.head
 [RangeInBounds.tail](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma RangeInBounds.tail
+private lemma RangeInBounds_tail
   {slice : SortSlice κ ν}
   {start : Int}
   {count : Nat}
@@ -1328,7 +1328,7 @@ private lemma RangeInBounds.tail
 [RangeInBounds.prefix](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma RangeInBounds.prefix
+private lemma RangeInBounds_prefix
   {slice : SortSlice κ ν}
   {start : Int}
   {count : Nat}
@@ -1349,7 +1349,7 @@ private lemma RangeInBounds.prefix
 [RangeInBounds.last](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma RangeInBounds.last
+private lemma RangeInBounds_last
   {slice : SortSlice κ ν}
   {start : Int}
   {count : Nat}
@@ -1370,7 +1370,7 @@ private lemma RangeInBounds.last
 [RangeInBounds.of_size_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma RangeInBounds.of_size_eq
+private lemma RangeInBounds_of_size_eq
   {first second : SortSlice κ ν}
   {start : Int}
   {count : Nat}
@@ -1388,7 +1388,7 @@ private lemma RangeInBounds.of_size_eq
 [IndexInBounds.of_size_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma IndexInBounds.of_size_eq
+private lemma IndexInBounds_of_size_eq
   {first second : SortSlice κ ν}
   {index : Int}
 -- given
@@ -1405,7 +1405,7 @@ private lemma IndexInBounds.of_size_eq
 [IndexInBounds.cursorInRange](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma IndexInBounds.cursorInRange
+private lemma IndexInBounds_cursorInRange
   {slice : SortSlice κ ν}
   {index : Int}
 -- given
@@ -1421,7 +1421,7 @@ private lemma IndexInBounds.cursorInRange
 [IndexInBounds.increment_cursorInRange](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma IndexInBounds.increment_cursorInRange
+private lemma IndexInBounds_increment_cursorInRange
   {slice : SortSlice κ ν}
   {index : Int}
 -- given
@@ -1438,7 +1438,7 @@ private lemma IndexInBounds.increment_cursorInRange
 [IndexInBounds.decrement_cursorInRange](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma IndexInBounds.decrement_cursorInRange
+private lemma IndexInBounds_decrement_cursorInRange
   {slice : SortSlice κ ν}
   {index : Int}
 -- given
@@ -1456,7 +1456,7 @@ private lemma IndexInBounds.decrement_cursorInRange
 [CursorInRange.of_size_eq](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private lemma CursorInRange.of_size_eq
+private lemma CursorInRange_of_size_eq
   {first second : SortSlice κ ν}
   {cursor : Int}
 -- given
@@ -1487,8 +1487,8 @@ private lemma memcpyKeysTraced_safe
   | zero =>
     exact ⟨destination, rfl, by simp [memcpyKeysTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstHead := hdst.head
-    have hsrcHead := hsrc.head
+    have hdstHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hdst
+    have hsrcHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hsrc
     rcases copyFrom_eq_some_of_bounds destination source dst src hdstHead
       hsrcHead with ⟨first, hcopy⟩
     have hfirst :
@@ -1496,10 +1496,11 @@ private lemma memcpyKeysTraced_safe
       change (copyKeysFromTraced? destination source dst src).erase = some first
       rwa [erase_copyKeysFromTraced]
     have hfirstSize : first.entries.size = destination.entries.size :=
-      copyFrom_entries_size_of_eq_some destination source first dst src hcopy
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some destination source first dst src hcopy
     have hdstTail : RangeInBounds first (dst + 1) count :=
-      hdst.tail.of_size_eq hfirstSize
-    have hsrcTail : RangeInBounds source (src + 1) count := hsrc.tail
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hdst) hfirstSize
+    have hsrcTail : RangeInBounds source (src + 1) count :=
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hsrc
     rcases ih first (dst + 1) (src + 1) hdstTail hsrcTail with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1532,8 +1533,8 @@ private lemma memcpyValuesTraced_safe
   | zero =>
     exact ⟨destination, rfl, by simp [memcpyValuesTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstHead := hdst.head
-    have hsrcHead := hsrc.head
+    have hdstHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hdst
+    have hsrcHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hsrc
     rcases copyFrom_eq_some_of_bounds destination source dst src hdstHead
       hsrcHead with ⟨first, hcopy⟩
     have hfirst :
@@ -1541,10 +1542,11 @@ private lemma memcpyValuesTraced_safe
       change (copyValuesFromTraced? destination source dst src).erase = some first
       rwa [erase_copyValuesFromTraced]
     have hfirstSize : first.entries.size = destination.entries.size :=
-      copyFrom_entries_size_of_eq_some destination source first dst src hcopy
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some destination source first dst src hcopy
     have hdstTail : RangeInBounds first (dst + 1) count :=
-      hdst.tail.of_size_eq hfirstSize
-    have hsrcTail : RangeInBounds source (src + 1) count := hsrc.tail
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hdst) hfirstSize
+    have hsrcTail : RangeInBounds source (src + 1) count :=
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hsrc
     rcases ih first (dst + 1) (src + 1) hdstTail hsrcTail with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1662,8 +1664,8 @@ private lemma memmoveForwardKeysTraced_safe
   | zero =>
     exact ⟨slice, rfl, by simp [memmoveForwardKeysTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstHead := hdst.head
-    have hsrcHead := hsrc.head
+    have hdstHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hdst
+    have hsrcHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hsrc
     rcases copyFrom_eq_some_of_bounds slice slice dst src hdstHead hsrcHead with
       ⟨first, hcopy⟩
     have hfirst :
@@ -1671,11 +1673,11 @@ private lemma memmoveForwardKeysTraced_safe
       change (copyKeysFromTraced? slice slice dst src).erase = some first
       rwa [erase_copyKeysFromTraced]
     have hfirstSize : first.entries.size = slice.entries.size :=
-      copyFrom_entries_size_of_eq_some slice slice first dst src hcopy
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some slice slice first dst src hcopy
     have hdstTail : RangeInBounds first (dst + 1) count :=
-      hdst.tail.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hdst) hfirstSize
     have hsrcTail : RangeInBounds first (src + 1) count :=
-      hsrc.tail.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hsrc) hfirstSize
     rcases ih first (dst + 1) (src + 1) hdstTail hsrcTail with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1708,8 +1710,8 @@ private lemma memmoveForwardValuesTraced_safe
   | zero =>
     exact ⟨slice, rfl, by simp [memmoveForwardValuesTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstHead := hdst.head
-    have hsrcHead := hsrc.head
+    have hdstHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hdst
+    have hsrcHead := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_head hsrc
     rcases copyFrom_eq_some_of_bounds slice slice dst src hdstHead hsrcHead with
       ⟨first, hcopy⟩
     have hfirst :
@@ -1717,11 +1719,11 @@ private lemma memmoveForwardValuesTraced_safe
       change (copyValuesFromTraced? slice slice dst src).erase = some first
       rwa [erase_copyValuesFromTraced]
     have hfirstSize : first.entries.size = slice.entries.size :=
-      copyFrom_entries_size_of_eq_some slice slice first dst src hcopy
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some slice slice first dst src hcopy
     have hdstTail : RangeInBounds first (dst + 1) count :=
-      hdst.tail.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hdst) hfirstSize
     have hsrcTail : RangeInBounds first (src + 1) count :=
-      hsrc.tail.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_tail hsrc) hfirstSize
     rcases ih first (dst + 1) (src + 1) hdstTail hsrcTail with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1754,8 +1756,8 @@ private lemma memmoveBackwardKeysTraced_safe
   | zero =>
     exact ⟨slice, rfl, by simp [memmoveBackwardKeysTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstLast := hdst.last
-    have hsrcLast := hsrc.last
+    have hdstLast := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_last hdst
+    have hsrcLast := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_last hsrc
     rcases copyFrom_eq_some_of_bounds slice slice
       (dst + Int.ofNat count) (src + Int.ofNat count) hdstLast hsrcLast with
       ⟨first, hcopy⟩
@@ -1770,12 +1772,12 @@ private lemma memmoveBackwardKeysTraced_safe
         (src + (count : Int))).result = some first := by
       simpa using hfirst
     have hfirstSize : first.entries.size = slice.entries.size :=
-      copyFrom_entries_size_of_eq_some slice slice first
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some slice slice first
         (dst + Int.ofNat count) (src + Int.ofNat count) hcopy
     have hdstPrefix : RangeInBounds first dst count :=
-      hdst.prefix.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_prefix hdst) hfirstSize
     have hsrcPrefix : RangeInBounds first src count :=
-      hsrc.prefix.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_prefix hsrc) hfirstSize
     rcases ih first dst src hdstPrefix hsrcPrefix with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1810,8 +1812,8 @@ private lemma memmoveBackwardValuesTraced_safe
   | zero =>
     exact ⟨slice, rfl, by simp [memmoveBackwardValuesTraced?, TraceResult.pure], rfl⟩
   | succ count ih =>
-    have hdstLast := hdst.last
-    have hsrcLast := hsrc.last
+    have hdstLast := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_last hdst
+    have hsrcLast := List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_last hsrc
     rcases copyFrom_eq_some_of_bounds slice slice
       (dst + Int.ofNat count) (src + Int.ofNat count) hdstLast hsrcLast with
       ⟨first, hcopy⟩
@@ -1826,12 +1828,12 @@ private lemma memmoveBackwardValuesTraced_safe
         (src + (count : Int))).result = some first := by
       simpa using hfirst
     have hfirstSize : first.entries.size = slice.entries.size :=
-      copyFrom_entries_size_of_eq_some slice slice first
+      List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some slice slice first
         (dst + Int.ofNat count) (src + Int.ofNat count) hcopy
     have hdstPrefix : RangeInBounds first dst count :=
-      hdst.prefix.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_prefix hdst) hfirstSize
     have hsrcPrefix : RangeInBounds first src count :=
-      hsrc.prefix.of_size_eq hfirstSize
+      List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.rangeInBounds_prefix hsrc) hfirstSize
     rcases ih first dst src hdstPrefix hsrcPrefix with
       ⟨updated, hrest, hrestBounds, hrestSize⟩
     refine ⟨updated, ?_, ?_, hrestSize.trans hfirstSize⟩
@@ -1910,8 +1912,7 @@ private lemma memmoveTraced_safe
 /--
 [memmoveTraced_phase_order](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
-@[path]
-private lemma memmoveTraced_phase_order
+public lemma memmoveTraced_phase_order
   (valuesPresent : Bool)
   (slice : SortSlice κ ν)
   (dst src : Int)
@@ -2103,7 +2104,7 @@ private lemma copyFromTraced_safe
   exact ⟨updated, hresult,
     copyFromTraced_allAccessesInBounds valuesPresent destination source dst src
       hdst hsrc,
-    copyFrom_entries_size_of_eq_some destination source updated dst src hcopy⟩
+    List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some destination source updated dst src hcopy⟩
 
 
 
@@ -2155,9 +2156,10 @@ private lemma copyFromIncrTraced_safe
   · exact copyFromIncrTraced_valuesModeInvariant valuesPresent destination
       source dst src result hdestination hsource hresult
   · change CursorInRange updated (dst + 1)
-    exact hdst.increment_cursorInRange.of_size_eq hsize
+    exact List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.cursorInRange_of_size_eq
+      (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.indexInBounds_increment_cursorInRange hdst) hsize
   · change CursorInRange source (src + 1)
-    exact hsrc.increment_cursorInRange
+    exact List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.indexInBounds_increment_cursorInRange hsrc
 
 
 
@@ -2192,9 +2194,9 @@ private lemma copyFromDecrTraced_safe
   · exact copyFromDecrTraced_valuesModeInvariant valuesPresent destination
       source dst src result hdestination hsource hresult
   · change CursorInRange updated (dst - 1)
-    exact (hdst.decrement_cursorInRange hdstPositive).of_size_eq hsize
+    exact List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.cursorInRange_of_size_eq (List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.indexInBounds_decrement_cursorInRange hdst hdstPositive) hsize
   · change CursorInRange source (src - 1)
-    exact hsrc.decrement_cursorInRange hsrcPositive
+    exact List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.indexInBounds_decrement_cursorInRange hsrc hsrcPositive
 
 
 
@@ -2217,7 +2219,7 @@ private lemma copyIncrTraced_safe
     hinvariant hinvariant hdst hsrc with
     ⟨result, hresult, hbounds, hsize, hmode, _, hdstCursor, hsrcCursor⟩
   exact ⟨result, hresult, hbounds, hsize, hmode, hdstCursor,
-    hsrcCursor.of_size_eq hsize⟩
+    List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.cursorInRange_of_size_eq hsrcCursor hsize⟩
 
 
 
@@ -2242,7 +2244,7 @@ private lemma copyDecrTraced_safe
     hinvariant hinvariant hdst hsrc hdstPositive hsrcPositive with
     ⟨result, hresult, hbounds, hsize, hmode, _, hdstCursor, hsrcCursor⟩
   exact ⟨result, hresult, hbounds, hsize, hmode, hdstCursor,
-    hsrcCursor.of_size_eq hsize⟩
+    List.Atlas.CPythonListsort.Code.Assembly.SortSliceSafety.cursorInRange_of_size_eq hsrcCursor hsize⟩
 
 
 
@@ -2404,7 +2406,7 @@ private lemma copyFromTraced_entries_size_of_eq_some
 -- imply
   updated.entries.size = destination.entries.size := by
 -- proof
-  apply copyFrom_entries_size_of_eq_some destination source updated dst src
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFrom_entries_size_of_eq_some destination source updated dst src
   rwa [← erase_copyFromTraced valuesPresent destination source dst src]
 
 
@@ -2422,7 +2424,7 @@ private lemma copyTraced_entries_size_of_eq_some
 -- imply
   updated.entries.size = slice.entries.size := by
 -- proof
-  apply copy_entries_size_of_eq_some slice updated dst src
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copy_entries_size_of_eq_some slice updated dst src
   rwa [← erase_copyTraced valuesPresent slice dst src]
 
 
@@ -2441,7 +2443,7 @@ private lemma copyFromIncrTraced_entries_size_of_eq_some
 -- imply
   result.slice.entries.size = destination.entries.size := by
 -- proof
-  apply copyFromIncr_entries_size_of_eq_some destination source dst src result
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFromIncr_entries_size_of_eq_some destination source dst src result
   rwa [← erase_copyFromIncrTraced valuesPresent destination source dst src]
 
 
@@ -2460,7 +2462,7 @@ private lemma copyFromDecrTraced_entries_size_of_eq_some
 -- imply
   result.slice.entries.size = destination.entries.size := by
 -- proof
-  apply copyFromDecr_entries_size_of_eq_some destination source dst src result
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.copyFromDecr_entries_size_of_eq_some destination source dst src result
   rwa [← erase_copyFromDecrTraced valuesPresent destination source dst src]
 
 
@@ -2519,7 +2521,7 @@ private lemma memcpyTraced_entries_size_of_eq_some
 -- imply
   updated.entries.size = destination.entries.size := by
 -- proof
-  apply memcpy_entries_size_of_eq_some count destination source updated dst src
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memcpy_entries_size_of_eq_some count destination source updated dst src
   rwa [← erase_memcpyTraced valuesPresent count destination source dst src]
 
 
@@ -2538,7 +2540,7 @@ private lemma memmoveTraced_entries_size_of_eq_some
 -- imply
   updated.entries.size = slice.entries.size := by
 -- proof
-  apply memmove_entries_size_of_eq_some slice updated dst src count
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmove_entries_size_of_eq_some slice updated dst src count
   rwa [← erase_memmoveTraced valuesPresent slice dst src count]
 
 
@@ -2559,7 +2561,7 @@ private lemma memmoveFromTraced_entries_size_of_eq_some
 -- imply
   updated.entries.size = destination.entries.size := by
 -- proof
-  apply memmoveFrom_entries_size_of_eq_some destination source updated dst src count
+  apply List.Atlas.CPythonListsort.Code.Transcription.SortSlice.memmoveFrom_entries_size_of_eq_some destination source updated dst src count
   rwa [← erase_memmoveFromTraced valuesPresent destination source dst src count]
 
 
@@ -2656,7 +2658,7 @@ private lemma sortslice_primitives_safe :
 [memcpyTraced_sameBacking_overlap_rejected](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private theorem memcpyTraced_sameBacking_overlap_rejected_eq
+private lemma memcpyTraced_sameBacking_overlap_rejected_eq
   {valuesPresent : Bool}
   {count : Nat}
   {destination : SortSlice κ ν}
@@ -2672,7 +2674,7 @@ private theorem memcpyTraced_sameBacking_overlap_rejected_eq
 [CursorMovementInRange.result](https://github.com/facebookresearch/atlas-lean/blob/main/Atlas/CPythonListsort/Code/Assembly/SortSliceSafety.lean)
 -/
 @[path]
-private theorem result_eq
+private lemma result_eq
   {slice : SortSlice κ ν}
   {index amount : Int}
 -- given
@@ -2681,9 +2683,6 @@ private theorem result_eq
   CursorInRange slice (advance index amount) := by
 -- proof
   apply CursorMovementInRange.result h
-
-
--- created on 2026-10-23
 
 
 public alias CPythonListsort.SortSlice.memmoveFromTraced_sameBacking := main
@@ -2708,20 +2707,20 @@ public alias CPythonListsort.SortSlice.erase_advanceTraced := erase_advanceTrace
 public alias CPythonListsort.SortSlice.read_eq_some_of_indexInBounds := read_eq_some_of_indexInBounds
 public alias CPythonListsort.SortSlice.write_eq_some_of_indexInBounds := write_eq_some_of_indexInBounds
 public alias CPythonListsort.SortSlice.falseMode_somePayload_violates_invariant := falseMode_somePayload_violates_invariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
-public alias CPythonListsort.SortSlice.ValuesModeInvariant := ValuesModeInvariant
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.read_matches_of_eq_some := ValuesModeInvariant_read_matches_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.write_preserved_of_eq_some := ValuesModeInvariant_write_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copyFrom_preserved_of_eq_some := ValuesModeInvariant_copyFrom_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copy_preserved_of_eq_some := ValuesModeInvariant_copy_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copyFromIncr_preserved_of_eq_some := ValuesModeInvariant_copyFromIncr_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copyFromDecr_preserved_of_eq_some := ValuesModeInvariant_copyFromDecr_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copyIncr_preserved_of_eq_some := ValuesModeInvariant_copyIncr_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.copyDecr_preserved_of_eq_some := ValuesModeInvariant_copyDecr_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memcpyCore_preserved_of_eq_some := ValuesModeInvariant_memcpyCore_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memcpy_preserved_of_eq_some := ValuesModeInvariant_memcpy_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memmoveForward_preserved_of_eq_some := ValuesModeInvariant_memmoveForward_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memmoveBackward_preserved_of_eq_some := ValuesModeInvariant_memmoveBackward_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memmove_preserved_of_eq_some := ValuesModeInvariant_memmove_preserved_of_eq_some
+public alias CPythonListsort.SortSlice.ValuesModeInvariant.memmoveFrom_preserved_of_eq_some := ValuesModeInvariant_memmoveFrom_preserved_of_eq_some
 public alias CPythonListsort.SortSlice.copyFromTraced_valuesModeInvariant := copyFromTraced_valuesModeInvariant
 public alias CPythonListsort.SortSlice.copyTraced_valuesModeInvariant := copyTraced_valuesModeInvariant
 public alias CPythonListsort.SortSlice.copyFromIncrTraced_valuesModeInvariant := copyFromIncrTraced_valuesModeInvariant
@@ -2745,16 +2744,16 @@ public alias CPythonListsort.SortSlice.copyDecrTraced_allAccessesInBounds := cop
 public alias CPythonListsort.SortSlice.copyKeysFromTraced_allAccessesInBounds := copyKeysFromTraced_allAccessesInBounds
 public alias CPythonListsort.SortSlice.copyValuesFromTraced_allAccessesInBounds := copyValuesFromTraced_allAccessesInBounds
 public alias CPythonListsort.SortSlice.copyFrom_eq_some_of_bounds := copyFrom_eq_some_of_bounds
-public alias CPythonListsort.SortSlice.RangeInBounds := RangeInBounds
-public alias CPythonListsort.SortSlice.RangeInBounds := RangeInBounds
-public alias CPythonListsort.SortSlice.RangeInBounds := RangeInBounds
-public alias CPythonListsort.SortSlice.RangeInBounds := RangeInBounds
-public alias CPythonListsort.SortSlice.RangeInBounds := RangeInBounds
-public alias CPythonListsort.SortSlice.IndexInBounds := IndexInBounds
-public alias CPythonListsort.SortSlice.IndexInBounds := IndexInBounds
-public alias CPythonListsort.SortSlice.IndexInBounds := IndexInBounds
-public alias CPythonListsort.SortSlice.IndexInBounds := IndexInBounds
-public alias CPythonListsort.SortSlice.CursorInRange := CursorInRange
+public alias CPythonListsort.SortSlice.RangeInBounds.head := RangeInBounds_head
+public alias CPythonListsort.SortSlice.RangeInBounds.tail := RangeInBounds_tail
+public alias CPythonListsort.SortSlice.RangeInBounds.prefix := RangeInBounds_prefix
+public alias CPythonListsort.SortSlice.RangeInBounds.last := RangeInBounds_last
+public alias CPythonListsort.SortSlice.RangeInBounds.of_size_eq := RangeInBounds_of_size_eq
+public alias CPythonListsort.SortSlice.IndexInBounds.of_size_eq := IndexInBounds_of_size_eq
+public alias CPythonListsort.SortSlice.IndexInBounds.cursorInRange := IndexInBounds_cursorInRange
+public alias CPythonListsort.SortSlice.IndexInBounds.increment_cursorInRange := IndexInBounds_increment_cursorInRange
+public alias CPythonListsort.SortSlice.IndexInBounds.decrement_cursorInRange := IndexInBounds_decrement_cursorInRange
+public alias CPythonListsort.SortSlice.CursorInRange.of_size_eq := CursorInRange_of_size_eq
 public alias CPythonListsort.SortSlice.memcpyKeysTraced_safe := memcpyKeysTraced_safe
 public alias CPythonListsort.SortSlice.memcpyValuesTraced_safe := memcpyValuesTraced_safe
 public alias CPythonListsort.SortSlice.memcpyTraced_safe := memcpyTraced_safe
@@ -2765,7 +2764,6 @@ public alias CPythonListsort.SortSlice.memmoveForwardValuesTraced_safe := memmov
 public alias CPythonListsort.SortSlice.memmoveBackwardKeysTraced_safe := memmoveBackwardKeysTraced_safe
 public alias CPythonListsort.SortSlice.memmoveBackwardValuesTraced_safe := memmoveBackwardValuesTraced_safe
 public alias CPythonListsort.SortSlice.memmoveTraced_safe := memmoveTraced_safe
-public alias CPythonListsort.SortSlice.memmoveTraced_phase_order := memmoveTraced_phase_order
 public alias CPythonListsort.SortSlice.memmoveFromTraced_safe := memmoveFromTraced_safe
 public alias CPythonListsort.SortSlice.memmoveFromTraced_phase_order := memmoveFromTraced_phase_order
 public alias CPythonListsort.SortSlice.memmoveFromTraced_sameBacking_phase_order := memmoveFromTraced_sameBacking_phase_order
@@ -2792,3 +2790,12 @@ public alias CPythonListsort.SortSlice.memcpyTraced_entries_size_of_eq_some := m
 public alias CPythonListsort.SortSlice.memmoveTraced_entries_size_of_eq_some := memmoveTraced_entries_size_of_eq_some
 public alias CPythonListsort.SortSlice.memmoveFromTraced_entries_size_of_eq_some := memmoveFromTraced_entries_size_of_eq_some
 public alias CPythonListsort.SortSlice.sortslice_primitives_safe := sortslice_primitives_safe
+public alias CPythonListsort.SortSlice.memcpyTraced_sameBacking_overlap_rejected_eq := memcpyTraced_sameBacking_overlap_rejected_eq
+public alias CPythonListsort.SortSlice.result_eq := result_eq
+
+public alias CPythonListsort.SortSlice.memmoveTraced_phase_order := memmoveTraced_phase_order
+
+@[path]
+private def path_memmoveTraced_phase_order := @_root_.memmoveTraced_phase_order
+
+-- created on 2026-10-23

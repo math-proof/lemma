@@ -63,7 +63,7 @@ def positiveQuadraticDegreeData (q N : ℕ) (a : ℤ)
   nonnegativeQuadraticDegreeData q N a ha (fun n ↦ (hpos n).le)
     (fun n hn _ ↦ by nlinarith [hpos n])
 
-def frobeniusTail (h k : F[X]) : ℕ → F[X]
+@[expose] def frobeniusTail (h k : F[X]) : ℕ → F[X]
   | 0 => 0
   | e + 1 => frobeniusTail h k e ^ 2 + k ^ (2 ^ (e + 1) - 2) * h
 

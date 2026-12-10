@@ -19,6 +19,24 @@ private lemma main
   rw [Length.eq.Get_0.of.GtLength_0 h_set, Length.eq.Get_0.of.GtLength_0 h_length]
   apply GetSet.eq.Get.of.Ne.GtLength h_length (Nat.ne_of_gt h)
 
+@[path]
+private lemma ndarray
+  {d : Fin s.length}
+-- given
+  (h : d.val > 0)
+  (X : NDArray α s)
+  (n : ℕ) :
+-- imply
+  (X.repeat d n).length = X.length := by
+-- proof
+  cases s with
+  | nil => exact d.elim0
+  | cons a rest =>
+    obtain ⟨k, hk⟩ := d
+    cases k with
+    | zero => simp at h
+    | succ k => rfl
+
 
 -- created on 2026-07-04
--- updated on 2026-11-21
+-- updated on 2026-12-10

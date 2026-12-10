@@ -12,7 +12,7 @@ module
 public import Mathlib
 public import Def.v1.Atlas.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BSGProposition
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.BSGProposition
 public import Def.v1.Atlas.ProjectionTheory.code.BSGProposition
 
 public section

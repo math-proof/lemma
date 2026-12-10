@@ -23,5 +23,23 @@ private lemma main
   ·
     grind
 
+@[path]
+private lemma ndarray
+  [Zero α]
+-- given
+  (X : NDArray α s)
+  (i : Fin s.length) :
+-- imply
+  (X.resize i (s[0]'(by linarith [i.isLt]))).length = X.length := by
+-- proof
+  cases s with
+  | nil => exact i.elim0
+  | cons a rest =>
+    obtain ⟨k, hk⟩ := i
+    cases k with
+    | zero => rfl
+    | succ k => rfl
+
 
 -- created on 2026-07-09
+-- updated on 2026-12-10

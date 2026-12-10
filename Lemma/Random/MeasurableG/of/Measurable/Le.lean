@@ -1,8 +1,8 @@
 import Def.Dynamics.MarkovSamples
 import Lemma.Random.Measurable.of.AdaptedOnSamplePath
-import Lemma.Random.AdaptedOnSamplePath.of.IteratesOfResidual
+import Lemma.Real.AdaptedOnSamplePath.IteratesOfResidual
 import Initialize.Tactic.Attr.Basic
-open MeasureTheory Iterates Random
+open MeasureTheory Iterates Random Real
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
 -- imply
   Measurable[Filtration.piLE m] (fun ω => sk.G (sk.x i ω) (g ω)) := by
 -- proof
-  have hx := (Measurable.of.AdaptedOnSamplePath (AdaptedOnSamplePath.of.IteratesOfResidual sk.hx) i).mono (Filtration.piLE.mono h₀) le_rfl
+  have hx := (Measurable.of.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx) i).mono (Filtration.piLE.mono h₀) le_rfl
   exact (sk.hFm.comp (hx.prodMk h₁)).sub hx
 
 

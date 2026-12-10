@@ -1110,6 +1110,19 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         if (
             func instanceof L.LeanProperty &&
             func.rhs instanceof L.LeanToken &&
+            func.rhs.text === 'exp' &&
+            args.length === 2
+        ) {
+            // Match bare `exp x`: peel a parenthesized quotient so the
+            // exponent is a bare fraction (`e ^ {a / b}`).
+            let arg = args[1];
+            if (arg instanceof L.LeanParenthesis && arg.arg instanceof L.LeanDiv)
+                arg = arg.arg;
+            return [arg.toLatex(syntax)];
+        }
+        if (
+            func instanceof L.LeanProperty &&
+            func.rhs instanceof L.LeanToken &&
             (func.rhs.text === 'card' || func.rhs.text === 'det') &&
             args.length === 2
         ) {
@@ -1264,6 +1277,11 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         } else if (this.is_Sum() || this.is_Prod()) {
             return `\\${this.args[0].rhs.text}\\limits_{\\substack{%s}} {%s}`;
         } else if (func instanceof L.LeanProperty && func.rhs instanceof L.LeanToken) {
+            // `Exp.exp x` — same `e ^ x` notation as `x.exp` (handled by
+            // `LeanProperty.latexFormat`) and bare `exp x`. `Real.exp` is
+            // lint-discouraged, so it is not part of the supported spelling.
+            if (func.rhs.text === 'exp' && args.length === 2)
+                return '{\\color{RoyalBlue} e} ^ {%s}';
             if (func.rhs.text === 'fmod' && args.length === 2) return '{%s}{%s}';
             if (func.rhs.text === 'choose' && (args.length === 2 || args.length === 3))
                 return '\\binom{%s}{%s}';

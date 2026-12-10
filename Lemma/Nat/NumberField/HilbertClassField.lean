@@ -1,19 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.NumberTheory.NumberField.HilbertClassField
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.NumberTheory.NumberField.HilbertClassField
 open scoped NumberField
 open NumberField
 
-
-namespace NumberField
 
 /--
 [IsHilbertClassField.apply_maximal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/NumberField/HilbertClassField.lean)
 -/
 @[path]
-lemma IsHilbertClassField.apply_maximal
-  {K L : Type u} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L]
-  {M : Type u} [Field M] [NumberField M] [Algebra K M]
+private lemma main
+  {K L M : Type u} [Field K] [Field L] [NumberField K] [NumberField L] [Algebra K L] [Field M] [NumberField M] [Algebra K M]
 -- given
   (h : IsHilbertClassField K L)
   (hfin : FiniteDimensional K M)
@@ -25,8 +22,6 @@ lemma IsHilbertClassField.apply_maximal
 -- proof
   h.maximal M hfin hgal hfinU hinfU
 
-end NumberField
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-10
