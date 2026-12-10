@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[1].subs(i, k)
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[-1])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[-1])
 
     Eq << Eq.eq_grad.subs(Eq[-3], Eq[-1])
 
@@ -77,7 +77,7 @@ def prove(Eq):
 
     Eq << Eq.eq_grad.subs(Eq[-1])
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[2], Y.bvar)
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[2], Y.bvar)
 
     Eq << Eq[-1].subs(Eq.Y_def.reversed)
 

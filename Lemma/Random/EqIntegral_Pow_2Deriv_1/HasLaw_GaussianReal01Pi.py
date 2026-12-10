@@ -15,7 +15,7 @@ def prove(Eq):
     n = Symbol(integer=True, positive=True)
     Eq << apply(Distributed(x, NormalDistribution(0, 1)))
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[0])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[0])
 
     y = Symbol(real=True, nonnegative=True)
     Eq << Random.HasLaw_WithDensityMeasure.MEqProb.Measurable.apply(Eq[1], y)

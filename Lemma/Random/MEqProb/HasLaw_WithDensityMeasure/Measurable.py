@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, var=None):
     expr, dist = self.of(Distributed)
     if var is None:

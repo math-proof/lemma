@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(dist):
     x, (μ, Σ) = dist.of(Distributed[NormalDistribution])
     return Equal(μ, Expectation(x)), Equal(Σ, Variance(x))
@@ -17,7 +17,7 @@ def prove(Eq):
     Σ = Symbol(shape=(n, n), real=True)
     Eq << apply(Distributed(x, NormalDistribution(μ, Σ)))
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[0])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[0])
 
     Eq << Expectation(x).this.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 

@@ -30,8 +30,8 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Integral).apply(Real.Integral.limits.separate)
 
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[1])
-    Eq << Random.EqProb.of.Distributed.apply(Eq[2])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[1])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[2])
 
     Eq << Eq[-3].subs(Eq[-2], Eq[-1])
 

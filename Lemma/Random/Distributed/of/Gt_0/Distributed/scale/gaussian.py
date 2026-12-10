@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq.eq_prob.lhs.this.apply(Random.Prob.eq.Grad)
 
-    Eq << Random.EqProb.of.Distributed.apply(Eq[1])
+    Eq << Random.MEqProb.HasLaw_WithDensityMeasure.Measurable.apply(Eq[1])
 
     Eq << Eq[-2].subs(Eq[-1])
 

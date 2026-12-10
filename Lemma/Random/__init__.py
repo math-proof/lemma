@@ -33,7 +33,6 @@ from . import AbsExpect
 from . import GeKL
 from . import Inf
 from . import Le
-from . import EqMul
 from . import Ge
 from . import Lim
 from . import Eq_Prob
@@ -66,7 +65,6 @@ from . import Integral_TSum_PowMul
 from . import Integral_TSum_MulPow
 from . import Zero
 from . import Eq_Sub_MulMul
-from . import EqIntegralAndAll_EqCovariance
 from . import GradExpectDotPow_Id
 from . import HasLawAdd
 from . import NeProb_0
@@ -116,3 +114,5 @@ from . import All_IndepJointFun
 from . import All_IndepJointS
 from . import Integral_DivSum_SquareSub
 from . import EqSum_Deriv
+from . import MulGetSPiCond
+from . import MEqProb
