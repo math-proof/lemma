@@ -12,3 +12,4 @@ from . import Fin
 from . import Bool
 from . import Random
 from . import ENNReal
+from . import Measure

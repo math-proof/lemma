@@ -1,1 +1,1 @@
-from . import of
+from . import CondIndep_Joint

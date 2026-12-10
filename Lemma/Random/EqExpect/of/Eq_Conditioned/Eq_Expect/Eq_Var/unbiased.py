@@ -70,7 +70,7 @@ def prove(Eq):
     Eq << Eq[-1].this.rhs.args[1::2].apply(Finset.Mul.eq.Mul.Binom)
 
     j = Eq[-1].lhs.variable
-    Eq << Random.Eq.Sum.Expect.of.Eq_Conditioned.Eq_Expect.apply(Eq[0], Eq[1], j, n)
+    Eq << Random.Sum_Integral_Mul.eq.MulChoose_2Pow.All_Function_EqIntegral_Mul.apply(Eq[0], Eq[1], j, n)
 
 
 if __name__ == '__main__':

@@ -18,9 +18,9 @@ def prove(Eq):
     f, g = Function(real=True)
     Eq << apply(f(x.bvar) >= g(x.bvar), (x,))
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
-    Eq << Eq[-1].this.rhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.rhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Random.Prob.ge.Zero.apply(Eq[-1].find(Pr))
 

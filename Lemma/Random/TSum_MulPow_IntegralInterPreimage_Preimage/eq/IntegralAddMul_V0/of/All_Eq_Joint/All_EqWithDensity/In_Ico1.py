@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Random.ExpectAdd.eq.AddExpectS)
 
-    Eq << Eq[-1].this.find(Expectation[2]).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.find(Expectation[2]).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(Integral[Mul]).apply(Real.Integral.eq.Mul)
 
@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq.eq_add = Eq[-1].this.find(Expectation[Conditioned[Mul]]).apply(Random.ExpectMul.eq.Mul_Expect)
 
-    Eq << Eq.eq_add.find(Mul[~Expectation]).this.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq.eq_add.find(Mul[~Expectation]).this.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(Pr).apply(Random.All_Eq_Integral_ProbJoint.of.PSpace_Joint, s[t + 1])
 
@@ -70,15 +70,15 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Equal[Sliced]).apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.EqConditioned.of.Eq_Conditioned.joint.independence_assumption.apply(Eq[0])
+    Eq << Random.All_IndepJointS.All_Indep_Fun.All_Measurable.All_Measurable.All_Measurable.apply(Eq[0])
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(*Eq[-2:])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(*Eq[-2:])
 
     Eq << Eq.eq_expect.subs(Eq[-1])
 
     Eq << Eq.final.rhs.find(MatMul).this.apply(Random.Dot.eq.Expect)
 
-    Eq << Eq[-1].this.rhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.rhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-3].subs(Eq[-1].reversed)
 

@@ -46,11 +46,11 @@ def prove(Eq):
     y, k = Eq.first_order_markov_assumption.rhs.lhs.of(Indexed)
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq.x_independence)
 
-    Eq << Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[-1])
+    Eq << Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 
     Eq << Random.All_Imp_Ne0ProbCond.apply(Eq[-3], y[:k])
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[-2], x[:k + 1], y[k])
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-2], x[:k + 1], y[k])
 
     Eq << Eq[-1].this.lhs.arg.apply(Tensor.Stack.Is.Stack.UFn, i=2, j=0)
 
@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq << Eq[-3].subs(Eq[-1])
 
-    Eq.xy_joint_probability = Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[2], x[:k])
+    Eq.xy_joint_probability = Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[2], x[:k])
 
     Eq << Eq[-1].subs(Eq.xy_joint_probability.reversed)
 
@@ -72,7 +72,7 @@ def prove(Eq):
 
     Eq << Random.IndepJoint.of.Indep.Indep_Joint.apply(Eq[-1], Eq.xy_independence)
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq[-1], Eq[0])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[-1], Eq[0])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
@@ -82,7 +82,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_OrNot.apply(Eq[-1])
 
-    _, Eq.y_nonzero_assumption = Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq.xy_nonzero_assumption)
+    _, Eq.y_nonzero_assumption = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq.xy_nonzero_assumption)
 
     Eq <<= Eq[-1] & Eq.y_nonzero_assumption
 
@@ -98,7 +98,7 @@ def prove(Eq):
 
     Eq << Random.Indep.of.Indep_Joint.apply(Eq.x_independence, wrt=y[:k])
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq.y_joint_y_historic, Eq[-1])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq.y_joint_y_historic, Eq[-1])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 

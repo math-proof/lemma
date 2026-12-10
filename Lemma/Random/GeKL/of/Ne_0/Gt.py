@@ -13,7 +13,7 @@ def apply(ne_zero_lhs, ne_zero_rhs, gt):
 
 @prove
 def prove(Eq):
-    from Lemma import Random
+    from Lemma import Random, Measure
 
     D, m, n = Symbol(integer=True, positive=True)
     θ, θ_quote = Symbol(real=True, shape=(D,))
@@ -22,9 +22,9 @@ def prove(Eq):
                 Unequal(Pr[θ_quote](x[:m]), 0),
                 m > n)
 
-    Eq << Random.And.Ne_0.of.Ne_0.Gt.apply(Eq[0], Eq[2])
+    Eq << Measure.Ne_0.et.Ne_0.Ne_0.Subset.Subset.apply(Eq[0], Eq[2])
 
-    Eq << Random.And.Ne_0.of.Ne_0.Gt.apply(Eq[1], Eq[2])
+    Eq << Measure.Ne_0.et.Ne_0.Ne_0.Subset.Subset.apply(Eq[1], Eq[2])
 
     # notes: it is illegal to access x[n:m] because it is not proven to be existent due to indexOutOfBound error
     # we can only access it through a proven result that containing the expression we want

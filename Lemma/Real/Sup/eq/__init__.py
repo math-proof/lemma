@@ -7,3 +7,4 @@ from . import Max
 from . import Neg
 from . import Add
 from . import Min
+from . import Sup_Add_Mul

@@ -16,9 +16,9 @@ def prove(Eq):
     y, x = Symbol(real=True, random=True) # rewards
     Eq << apply(Equal(y | x, y))
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
-    Eq << Random.Eq.Mul.Prob.of.Eq_Conditioned.apply(Eq[0])
+    Eq << Random.Eq_Mul.EqGetPiCondPreimageS.MeasurableSet.Measurable.apply(Eq[0])
 
     Eq << Eq[-2].subs(Eq[-1])
 

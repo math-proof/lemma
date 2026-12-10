@@ -19,9 +19,9 @@ def prove(Eq):
     x = Symbol(real=True, random=True)
     Eq << apply(Limit[n:oo](Expectation(f[n](x))))
 
-    Eq << Eq[0].this.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[0].this.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
-    Eq << Eq[-1].this.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.lhs.find(Limit).apply(Real.Lim.eq.Mul)
 

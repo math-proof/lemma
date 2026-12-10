@@ -29,16 +29,16 @@ def prove(Eq):
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0])
 
-    Eq.y_nonzero, Eq.z_nonzero = Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[-1])
+    Eq.y_nonzero, Eq.z_nonzero = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 
-    Eq.xy_probability = Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq.y_nonzero, x)
+    Eq.xy_probability = Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq.y_nonzero, x)
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[2], x)
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[2], x)
 
     Eq << Eq[-1].subs(Eq[0])
 
-    Eq <<= Random.All_EqIntegral_ProbJoint.of.PSpace_Joint.apply(Integral[z.bvar](Eq[-1].lhs)), \
-        Random.All_EqIntegral_ProbJoint.of.PSpace_Joint.apply(Integral[z.bvar](Eq[2].lhs)), \
+    Eq <<= Random.All_EqIntegral.SinglePSpacePi.apply(Integral[z.bvar](Eq[-1].lhs)), \
+        Random.All_EqIntegral.SinglePSpacePi.apply(Integral[z.bvar](Eq[2].lhs)), \
         Real.Integral.of.All_Eq.apply(Eq[-1], (z.bvar,))
 
     Eq << Eq[-3].subs(Eq.xy_probability)

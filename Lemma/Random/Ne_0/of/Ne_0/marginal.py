@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << Random.All_ImpNe0ProbCond.apply(Eq[0])
 
-    Eq << Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[-1])
+    Eq << Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 
 
 if __name__ == '__main__':

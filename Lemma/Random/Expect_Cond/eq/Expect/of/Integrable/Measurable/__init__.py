@@ -104,13 +104,13 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(Expectation(Expectation(f(x, y) | y.random_argument)))
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
-    Eq << Eq[-1].this.lhs.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(Mul[Integral]).apply(Real.Mul_Integral.eq.Integral_Mul)
 
-    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond__DivProbS.of.SinglePSpace)
+    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond.SinglePSpacePi)
 
     Eq << Eq[-1].this.lhs.apply(Random.Integral.eq.Expect)
 

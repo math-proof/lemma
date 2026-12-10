@@ -18,9 +18,9 @@ def prove(Eq):
 
     Eq << apply(Equal(x | y, x), Unequal(Pr(x), 0))
 
-    Eq << Random.Eq.Mul.Prob.of.Eq_Conditioned.apply(Eq[0])
+    Eq << Random.Eq_Mul.EqGetPiCondPreimageS.MeasurableSet.Measurable.apply(Eq[0])
 
-    Eq << Random.Eq.of.Ne_0.Eq.independence.apply(Eq[-1], Eq[1])
+    Eq << Random.EqGetPiCondPreimageS.Ne_0.MeasurableSet.MeasurableSet.Measurable.Indep.apply(Eq[-1], Eq[1])
 
 
 if __name__ == '__main__':

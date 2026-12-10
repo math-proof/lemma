@@ -222,3 +222,7 @@ from . import MulCotTan
 from . import Ceil
 from . import LeSum_Mul
 from . import MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice
+from . import Sub_Mul
+from . import All_Le
+from . import Sum_Mul_MulDiv1
+from . import DivIntegral_Mul3_SubIntegralS_ExpNeg

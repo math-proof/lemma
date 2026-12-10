@@ -19,17 +19,17 @@ def prove(Eq):
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0])
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[-1], x, y)
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-1], x, y)
 
     Eq.lhs = Nat.Div.of.Eq.nonzero.apply(Eq[-2], Eq[-1])
 
     Eq << Random.All_ImpNe0ProbCond.apply(Eq[0])
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[-1], x)
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-1], x)
 
     Eq << Nat.Div.of.Eq.nonzero.apply(Eq[-2], Eq[-1]).reversed
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[2], y)
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[2], y)
 
     Eq << Nat.Div.of.Eq.nonzero.apply(Eq[2], Eq[-1]).reversed
 

@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Random.EqProb.of.Distributed.apply(Eq[0])
 
-    Eq << Expectation(x).this.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Expectation(x).this.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].subs(Eq[-2])
 

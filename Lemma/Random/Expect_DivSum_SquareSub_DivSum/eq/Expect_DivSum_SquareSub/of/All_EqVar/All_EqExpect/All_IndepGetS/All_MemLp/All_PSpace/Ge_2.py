@@ -24,7 +24,7 @@ def prove(Eq):
     n = Symbol(domain=Range(2, oo))
     Eq << apply(Equal(x[k] | x[:k], x[k]), Equal(Expectation(x[k]), μ), Equal(Variance(x[k]), σ ** 2), n)
 
-    Eq << Random.EqExpect.of.Eq_Conditioned.Eq_Expect.Eq_Var.apply(*Eq[:3], n)
+    Eq << Random.Integral_DivSum_SquareSub.eq.Pow_2.Lt0.All_MemLp_2Pi.All_EqVariance_PiSquare.All_EqGetPi.apply(*Eq[:3], n)
 
     Eq << Random.EqExpect.of.Eq_Conditioned.Eq_Expect.Eq_Var.unbiased.apply(*Eq[:3], n)
 

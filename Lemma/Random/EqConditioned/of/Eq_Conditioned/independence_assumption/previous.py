@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Random.IndepGetSlice.of.IndepGet.infty.apply(Eq[0])
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq[-2], Eq[-1])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.find(And).apply(Tensor.Stack.UFn.Is.Stack)
 

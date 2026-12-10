@@ -17,7 +17,7 @@ def prove(Eq):
     Eq << apply(KL(Pr[θ](Equal(x, x.bvar)), Pr[θ_quote](Equal(x, x.bvar))))
 
     Eq << Eq[-1].this.find(KL).apply(Random.KL.eq.Expect)
-    Eq << Eq[-1].this.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
 
 if __name__ == '__main__':

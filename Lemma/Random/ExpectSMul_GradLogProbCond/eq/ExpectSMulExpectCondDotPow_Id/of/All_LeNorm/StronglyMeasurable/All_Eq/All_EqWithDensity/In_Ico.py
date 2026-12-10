@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Expectation[Conditioned[MatMul]]).apply(Random.ExpectDot.eq.Dot_Expect)
 
-    Eq << Random.CondIndep.of.All_CondIndep.All_Measurable.forget_history.apply(Eq[0])#.subs(t, t + 1)
+    Eq << Random.CondIndepGetS_Slice.All_CondIndep_Get_Slice.All_Measurable.apply(Eq[0])#.subs(t, t + 1)
 
     Eq << Eq[-2].subs(Eq[-1])
 

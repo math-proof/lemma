@@ -24,9 +24,9 @@ def prove(Eq):
     t = Symbol(integer=True)
     Eq << apply(Expectation[r[t]](r[t] | s[t] & a[t]))
 
-    Eq << Integral[s[t + 1].bvar](Pr(s[t + 1] & r[t], given=s[t] & a[t])).this.apply(Random.All_EqIntegral_ProbJoint.of.PSpace_Joint)
+    Eq << Integral[s[t + 1].bvar](Pr(s[t + 1] & r[t], given=s[t] & a[t])).this.apply(Random.All_EqIntegral.SinglePSpacePi)
 
-    Eq << Eq[0].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[0].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].subs(Eq[-2].reversed)
 

@@ -14,9 +14,9 @@ def prove(Eq):
     x, y = Symbol(real=True, random=True)
     Eq << apply(Integral[x.bvar](Pr(x | y)))
 
-    Eq << Eq[-1].this.lhs.expr.apply(Random.All_EqProb_Cond__DivProbS.of.SinglePSpace)
+    Eq << Eq[-1].this.lhs.expr.apply(Random.All_EqProb_Cond.SinglePSpacePi)
 
-    Eq << Eq[-1].this.find(Integral).apply(Random.All_EqIntegral_ProbJoint.of.PSpace_Joint)
+    Eq << Eq[-1].this.find(Integral).apply(Random.All_EqIntegral.SinglePSpacePi)
 
 
 

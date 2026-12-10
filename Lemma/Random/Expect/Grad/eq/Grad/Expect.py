@@ -22,9 +22,9 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(Expectation[x](Derivative[θ](f[θ](x))))
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
-    Eq << Eq[-1].this.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.rhs.apply(Real.Grad.eq.Integral)
 

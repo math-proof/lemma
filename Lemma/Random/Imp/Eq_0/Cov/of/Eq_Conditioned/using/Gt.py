@@ -20,7 +20,7 @@ def prove(Eq):
     Eq << apply(
         Equal(r[t] | s[:t], r[t]), i) # history-irrelevant conditional independence assumption
 
-    Eq << Random.All.Eq_Conditioned.of.Eq_Conditioned.independence_assumption.apply(Eq[0], i)
+    Eq << Random.All_EqGetPiCond.All_Ne_0.All_Eq_Mul.All_MeasurableSet.apply(Eq[0], i)
 
     Eq << Eq[-1].this.expr.apply(Random.Eq_0.Cov.of.Eq_Conditioned, swap=True)
 

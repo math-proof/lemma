@@ -70,7 +70,7 @@ def prove(Eq):
     a, k = Eq[1].rhs.of(Indexed)
     Eq.ne_zero = Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[3], [slice(0, k), slice(0, k), slice(0, k + 1)])
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq.ne_zero, s[k + 1], a[k], r[k])
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq.ne_zero, s[k + 1], a[k], r[k])
 
     Eq << Eq[-1].this.lhs.arg.apply(Tensor.Stack.Is.Stack.UFn, i=3, j=0)
 
@@ -96,21 +96,21 @@ def prove(Eq):
 
     Eq << Eq.ne_zero.this.find(Equal[3]).apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq[1], Eq[-1])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[1], Eq[-1])
 
     Eq << Eq[-3].subs(Eq[-1])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
-    Eq.ne_zero_a, Eq[-1] = Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[3], 1)
+    Eq.ne_zero_a, Eq[-1] = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[3], 1)
 
-    Eq.ne_zero_r, Eq.ne_zero_s = Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[-1])
+    Eq.ne_zero_r, Eq.ne_zero_s = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 
     Eq << Random.IndepJoint.of.Indep.Indep_Joint.apply(Eq[0], Eq[2])
 
     Eq << Random.All_Imp_Ne0ProbCond.apply(Eq.ne_zero_sar, a[k], s[k])
 
-    Eq << Random.Conditioned.of.ProbCond.ne.Zero.EqConditioned.joint.apply(Eq[-2], Eq[-1])
+    Eq << Random.GetPiCond_Inter.eq.GetPiCond.Ne_0.Ne_0.Eq_Mul.Eq_Mul.MeasurableSetInter.MeasurableSet.apply(Eq[-2], Eq[-1])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
@@ -124,11 +124,11 @@ def prove(Eq):
 
     Eq << Random.NeProb_0.of.NeProb_0.Le.apply(Eq.ne_zero_s, 0)
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[-1], a[0], r[0], s[1])
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-1], a[0], r[0], s[1])
 
     Eq.final = Eq[-3].subs(Eq[-1])
 
-    Eq << Random.All_NeProb_0.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[3], slice(0, None, 2))[0]
+    Eq << Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[3], slice(0, None, 2))[0]
 
     Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[-1], [0, 0])
 

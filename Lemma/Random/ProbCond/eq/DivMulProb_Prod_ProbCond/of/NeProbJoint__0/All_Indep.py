@@ -19,7 +19,7 @@ def apply(eq, ne):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool, Tensor, Finset, Nat
+    from Lemma import Random, Bool, Tensor, Finset, Nat, Measure
 
     m, n, t = Symbol(integer=True, positive=True)
     # suppose you have a set of documents y which is labeled with some semantic tags called keywords x;
@@ -30,11 +30,11 @@ def prove(Eq):
     Eq << apply(Equal(y[t] | y[:t], y[t]), Unequal(Pr(y, x), 0))
 
     j = Eq[-1].find(Product).variable
-    Eq << Random.Eq.ProbCond.eq.Div.ProbCond.of.Ne_0.bayes.apply(Eq[1])
+    Eq << Measure.ToRealGetPiCond.eq.DivMulToRealS.Ne_0.MeasurableSet.MeasurableSet.apply(Eq[1])
 
     Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[1], [None, slice(0, t)])
 
-    Eq.yt_given_y_historic = Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq[0], Eq[-1])
+    Eq.yt_given_y_historic = Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[0], Eq[-1])
 
     Eq.yt_given_x_nonzero = Random.All_Imp_Ne0ProbCond.apply(Eq[-1], x)
 

@@ -30,9 +30,9 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq.hypothesis)
 
-    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond__DivProbS.of.SinglePSpace)
+    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond.SinglePSpacePi)
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqIntegral_ProbJoint.of.PSpace_Joint)
+    Eq << Eq[-1].this.lhs.apply(Random.All_EqIntegral.SinglePSpacePi)
 
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)

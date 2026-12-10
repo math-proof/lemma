@@ -14,7 +14,7 @@ def apply(ne_zero_prob_y_tilde_overline, y_tilde_overline_given_y, y_tilde_overl
 
 @prove
 def prove(Eq):
-    from Lemma import Random
+    from Lemma import Random, Measure
 
     m, n = Symbol(integer=True, positive=True)
     x = Symbol(real=True, shape=(n,), random=True)
@@ -28,15 +28,15 @@ def prove(Eq):
     )
     Eq.ne_zero_xy = Random.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq[0], 0)
 
-    Eq.eq_div = Random.Eq.ProbCond.eq.Div.ProbCond.of.Ne_0.bayes.apply(Eq[0], slice(2, None, -2))
+    Eq.eq_div = Measure.ToRealGetPiCond.eq.DivMulToRealS.Ne_0.MeasurableSet.MeasurableSet.apply(Eq[0], slice(2, None, -2))
 
     Eq << Random.All_NeProb_0.of.All_Ne0ProbJoint.apply(Eq.ne_zero_xy)
 
-    Eq << Random.All_Eq_MulProbCond.of.PSpace_Joint.apply(Eq[-1], y)
+    Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-1], y)
 
     Eq << Random.All_EqProbCondJoint.apply(Eq.ne_zero_xy, y_tilde_overline, y)
 
-    Eq << Random.All_Imp_EqProbSCond.of.CondIndep.apply(Eq.ne_zero_xy, Eq[1])
+    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq.ne_zero_xy, Eq[1])
 
     Eq << Eq[-3].reversed
 

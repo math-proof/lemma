@@ -19,7 +19,7 @@ def prove(Eq):
     Eq << apply(a > 0, Distributed(x, NormalDistribution(mu, sigma ** 2)), b)
 
     y = Symbol(real=True)
-    Eq << Random.Distributed.given.Eq.Prob.apply(Eq[-1], y)
+    Eq << Random.HasLaw_WithDensityMeasure.MEqProb.Measurable.apply(Eq[-1], y)
 
     Eq << Int.EqAbs.of.Gt_0.apply(Eq[0])
 

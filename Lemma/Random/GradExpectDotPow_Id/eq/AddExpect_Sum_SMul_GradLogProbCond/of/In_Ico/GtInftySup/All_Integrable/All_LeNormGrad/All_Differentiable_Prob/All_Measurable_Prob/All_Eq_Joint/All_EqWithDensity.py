@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(s[0].bvar, s[0])
 
-    Eq << Random.EqExpect.of.Eq.apply(Eq[-1])
+    Eq << Random.Expect.All_Eq.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(MatMul).apply(Random.Dot.eq.Expect)
 
@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Random.Grad.Expect.eq.Expect.Grad).reversed
 
-    Eq << Eq[-1].this.rhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.rhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Random.Zero.eq.AddSum_SMulPowSum_SMul_SMulPow_Sum_SMul.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqReal.apply(*Eq[:3], n)
 

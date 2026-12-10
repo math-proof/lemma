@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Int.Le0Sub.of.Ge.apply(Eq[-1])
 
-    Eq << Eq[-1].this.lhs.apply(Random.AddExpectS.eq.Expect_Add.of.Integrable.Integrable)
+    Eq << Eq[-1].this.lhs.apply(Random.Add_Expect.eq.Expect_Add.Integrable_MapPi.Integrable_MapPi)
 
     Eq << Eq[-1].this.lhs.simplify()
 
@@ -138,7 +138,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Expectation).apply(Random.Expect.limits.desimp)
 
-    Eq << Random.And.Ge.of.Eq_Conditioned.Eq_Expect.Eq_Expect.Eq_Expect.Ge.drift.apply(*Eq[:3], Eq[-1], Eq.ge_MDV)
+    Eq << Random.All_GeV0S.et.GeIntegral_V0S.All_GeMirrorS.All_Le0.All_Eq_0.In_Ico01.apply(*Eq[:3], Eq[-1], Eq.ge_MDV)
 
     # https://arxiv.org/pdf/2201.02373.pdf
     # https://arxiv.org/pdf/2211.11030.pdf

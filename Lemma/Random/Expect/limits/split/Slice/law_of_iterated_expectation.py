@@ -44,21 +44,21 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(f[~Sliced]).apply(Tensor.SEq_Append, i)
 
-    Eq << Eq[-1].this.rhs.find(Expectation).apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.rhs.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
 
 
-    Eq << Eq[-1].this.rhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.rhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(Mul[Integral]).apply(Real.Mul_Integral.eq.Integral_Mul)
 
-    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond__DivProbS.of.SinglePSpace)
+    Eq << Eq[-1].this.find(Pr[Conditioned]).apply(Random.All_EqProb_Cond.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(And).apply(Tensor.Stack.UFn.Is.Stack)
 
     Eq << Eq[-1].this.rhs.apply(Real.Integral_UFnProd.eq.Integral)
 
-    Eq << Eq[-1].this.lhs.apply(Random.All_EqExpect_Cond.of.Measurable.SinglePSpace)
+    Eq << Eq[-1].this.lhs.apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 
     Eq << Eq[-1].this.find(f[~Sliced]).apply(Tensor.SEq_Append, i)
 
