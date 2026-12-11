@@ -5,6 +5,7 @@ import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Bool.SEqCast.of.Eq
 import Lemma.Vector.GetUnflatten.as.ArraySlice.of.Lt
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Bool Nat
 
 
@@ -41,9 +42,9 @@ private lemma Fun
   (b : Fin (n * k) → α)
   (i : Fin m) :
 -- imply
-  Function.SEq a.unflatten[i] (Function.array_slice (a ++ b) (i * k) k) := by
+  a.unflatten[i] ＝ (Function.array_slice (a ++ b) (i * k) k) := by
 -- proof
-  simp only [Function.SEq]
+  unfold HEqual.hEqual instHEqualFinFun
   have h_im : i.val + 1 ≤ m := i.isLt
   have h_ik : i.val * k + k ≤ m * k := by
     have h_mul : (i.val + 1) * k ≤ m * k := Nat.mul_le_mul_right k h_im

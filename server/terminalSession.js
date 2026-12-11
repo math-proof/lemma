@@ -40,6 +40,7 @@ export const TERMINAL_FRAME = {
   EXIT: 4,
   KILL: 5,
   ATTACH: 6,
+  RESYNC: 7,
 };
 
 export function newTerminalSessionId() {
@@ -194,6 +195,8 @@ function runWorker(sid, cols, rows) {
   });
 
   const clients = new Set();
+  const attached = new Set();
+  let outputOffset = 0;
   let ring = Buffer.alloc(0);
   let dead = false;
   let ptyPath = null;
@@ -203,6 +206,7 @@ function runWorker(sid, cols, rows) {
   let ptyWaitTimer = null;
   /** Coalesced different-size request; applied only after any in-flight redraw pair. */
   let queuedResize = null;
+  let recoveryRedraw = false;
   /**
    * Same-size redraw: `stty` nudge, wait for exit, then `stty` the real size.
    * `final` stays until that second call is spawned — a later resize cannot drop it.
@@ -222,6 +226,7 @@ function runWorker(sid, cols, rows) {
     const frame = encodeTerminalFrame(type, payload);
     for (const socket of clients) {
       if (socket.destroyed) { clients.delete(socket); continue; }
+      if (type === TERMINAL_FRAME.OUTPUT && !attached.has(socket)) continue;
       try { socket.write(frame); } catch { clients.delete(socket); }
     }
   };
@@ -234,6 +239,7 @@ function runWorker(sid, cols, rows) {
   const appendOutput = (chunk) => {
     if (dead || !chunk?.length) return;
     const data = Buffer.from(chunk);
+    outputOffset += data.length;
     remember(data);
     broadcast(TERMINAL_FRAME.OUTPUT, data);
   };
@@ -261,10 +267,15 @@ function runWorker(sid, cols, rows) {
     } else if (queuedResize) {
       next = queuedResize;
       queuedResize = null;
+      if (sameSize(next, lastApplied) && next.allowNudge === false) return pumpStty();
       if (sameSize(next, lastApplied)) {
         redraw = { nudge: nudgeSize(next), final: next, phase: 'nudge' };
         next = redraw.nudge;
       }
+    } else if (recoveryRedraw && lastApplied) {
+      recoveryRedraw = false;
+      redraw = { nudge: nudgeSize(lastApplied), final: lastApplied, phase: 'nudge' };
+      next = redraw.nudge;
     } else {
       return;
     }
@@ -286,8 +297,9 @@ function runWorker(sid, cols, rows) {
     proc.on('error', () => done(1));
   };
 
-  const resize = (nextCols, nextRows) => {
+  const resize = (nextCols, nextRows, allowNudge = true) => {
     const next = {
+      allowNudge,
       cols: Math.max(2, Math.min(300, Number(nextCols) || cols)),
       rows: Math.max(2, Math.min(200, Number(nextRows) || rows)),
     };
@@ -300,7 +312,8 @@ function runWorker(sid, cols, rows) {
     ) {
       return;
     }
-    if (sameSize(next, lastApplied)) {
+    if (sameSize(next, lastApplied) && next.allowNudge === false) return pumpStty();
+      if (sameSize(next, lastApplied)) {
       // Force SIGWINCH: stty(rows-1) [or cols-1], wait, then stty(real).
       if (redraw && sameSize(redraw.final, next)) {
         pumpStty();
@@ -340,22 +353,40 @@ function runWorker(sid, cols, rows) {
     clients.add(socket);
     resetIdle();
     socket.setKeepAlive(true, 60_000);
-    // The first ATTACH says whether this view needs the scrollback replay
-    // (a freshly created xterm) or already owns the screen (a reconnect).
+    let offsetProtocol = false;
     const parse = createTerminalFrameParser((type, payload) => {
       if (dead) return;
       if (type === TERMINAL_FRAME.ATTACH) {
-        try {
-          const hello = JSON.parse(payload.toString('utf8') || '{}');
-          if (hello.replay && ring.length)
-            socket.write(encodeTerminalFrame(TERMINAL_FRAME.OUTPUT, ring));
-        } catch { /* no replay for a malformed hello */ }
+        if (attached.has(socket)) return;
+        let hello;
+        try { hello = JSON.parse(payload.toString('utf8')); } catch { return; }
+        if (!hello || typeof hello !== 'object') return;
+        offsetProtocol = Object.hasOwn(hello, 'offset');
+        const first = outputOffset - ring.length;
+        let start = hello.replay ? first : outputOffset;
+        let recovery = false;
+        if (offsetProtocol) {
+          start = hello.offset;
+          if (!Number.isSafeInteger(start) || start < first || start > outputOffset) {
+            start = first;
+            recovery = true;
+            socket.write(encodeTerminalFrame(TERMINAL_FRAME.RESYNC, JSON.stringify({ type: 'resync', offset: first })));
+          }
+        }
+        // Socket writes are queued synchronously before this view joins live output.
+        if (start < outputOffset)
+          socket.write(encodeTerminalFrame(TERMINAL_FRAME.OUTPUT, ring.subarray(start - first)));
+        attached.add(socket);
+        if (recovery) {
+          recoveryRedraw = true;
+          pumpStty();
+        }
       } else if (type === TERMINAL_FRAME.INPUT) {
         try { child.stdin.write(payload); } catch { /* noop */ }
       } else if (type === TERMINAL_FRAME.RESIZE) {
         try {
           const next = JSON.parse(payload.toString('utf8'));
-          resize(next.cols, next.rows);
+          resize(next.cols, next.rows, !offsetProtocol);
         } catch { /* ignore malformed resize */ }
       } else if (type === TERMINAL_FRAME.KILL) {
         shutdown('killed');
@@ -365,7 +396,7 @@ function runWorker(sid, cols, rows) {
       try { parse(chunk); } catch { socket.destroy(); }
     });
     socket.on('error', () => { clients.delete(socket); });
-    socket.on('close', () => { clients.delete(socket); resetIdle(); });
+    socket.on('close', () => { clients.delete(socket); attached.delete(socket); resetIdle(); });
   });
 
   server.on('error', (error) => {

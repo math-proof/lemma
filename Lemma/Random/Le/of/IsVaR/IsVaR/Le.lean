@@ -1,5 +1,5 @@
 import Def.Probability.Decision.Risk.ValueAtRisk
-import Lemma.Random.IsCofinalFor.of.Le
+import Lemma.Random.IsCofinalFor_QuantileLower.Le
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory
 
@@ -17,7 +17,7 @@ private lemma main
 -- imply
   v₁ ≤ v₂ := by
 -- proof
-  exact upperBounds_mono_of_isCofinalFor (Random.IsCofinalFor.of.Le h₀ α) h₂.isGreatest.2 h₁.isGreatest.1
+  exact upperBounds_mono_of_isCofinalFor (Random.IsCofinalFor_QuantileLower.Le h₀ α) h₂.isGreatest.2 h₁.isGreatest.1
 
 
 -- created on 2026-09-26

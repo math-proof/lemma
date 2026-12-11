@@ -2,7 +2,7 @@ import Lemma.Random.Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.
 import Lemma.Real.FderivFun.eq.AddIntegral_SMul.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimagePreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupPropertyMeasure.All_BddAbovePropertyRange.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable
 import Lemma.Random.Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Real.StronglyMeasurable_Eq12
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Instance.Dynamics.PolicyTrajectory
@@ -30,7 +30,7 @@ private lemma integral_stageK_eq
     simp [f]
     split_ifs <;> simp
   have e :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ sₜ
   have hinner : ∀ u, ∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u)) =
     if sₜ = y then (1 : ℝ) else 0 := by
@@ -75,7 +75,7 @@ private lemma integral_trans_real_stageK
     have hle : (M.trans z.2).toMeasure.real {y} ≤ 1 := measureReal_le_one
     simp [f, Real.norm_eq_abs]
   have e :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ sₜ
   have hinner : ∀ u, ∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u)) =
     (M.trans (sₜ, u)).toMeasure.real {y} := by

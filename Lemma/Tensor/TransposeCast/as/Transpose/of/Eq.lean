@@ -9,6 +9,11 @@ import Def.Data.Tensor.Defs.Part4
 import Notation.Data.Tensor.Permute
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.TransposeCast.as.Transpose.of.Eq)
+- [cast](?lemma=Tensor.TransposeCast.eq.Cast_Transpose.of.Eq)
+-/
 @[path, cast]
 private lemma main
 -- given
@@ -21,6 +26,20 @@ private lemma main
   subst h
   rfl
 
+@[path, cast]
+private lemma ndarray
+-- given
+  (h : s = s')
+  (X : NDArray α s)
+  (i j : ℕ) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape)
+    (cast (congrArg (NDArray α) h) X |>.transpose i j)
+    (X.transpose i j) := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2026-07-11
--- updated on 2026-10-26
+-- updated on 2026-12-11

@@ -1,6 +1,6 @@
 import Theorem.Probability.CondExpectation
 import Class.Dynamics.PolicyTrajectory
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
@@ -75,7 +75,7 @@ private lemma integral_stageK_indClip
   have hf := stronglyMeasurable_indClip (M := M) R sₜ aₜ
   have hC := leNorm_indClip (M := M) R sₜ aₜ
   have e :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M)
       (f := fun z : ℝ × 𝒮 × 𝒜 =>
         (if z.2 = (sₜ, aₜ) then (1 : ℝ) else 0) * clip z.1 (-R) R)
@@ -138,7 +138,7 @@ private lemma integral_stageK_ind
     else
       simp [h]
   have e :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) (f := fun z : ℝ × 𝒮 × 𝒜 => (if z.2 = (sₜ, aₜ) then (1 : ℝ) else 0))
       (C := (1 : ℝ)) hf hC θ y
   refine e.trans ?_

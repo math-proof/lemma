@@ -1,5 +1,4 @@
-import Def.Data.Tensor.Defs.Part4
-import Def.Data.Tensor.Prod
+import Def.Data.Tensor.Defs.Part3
 
 
 @[path]
@@ -13,5 +12,17 @@ private lemma main
 -- proof
   simp [Tensor.map]
 
+@[path]
+private lemma ndarray
+  {s : List ℕ}
+-- given
+  (v : Fin s.prod → α)
+  (f : α → β) :
+-- imply
+  (⟨v.map f⟩ : NDArray β s) = (⟨v⟩ : NDArray α s).map f := by
+-- proof
+  rfl
+
 
 -- created on 2026-08-07
+-- updated on 2026-12-11

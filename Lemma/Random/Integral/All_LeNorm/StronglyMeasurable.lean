@@ -1,0 +1,31 @@
+import Mathlib
+import Initialize.Tactic.Attr.Basic
+open MeasureTheory ProbabilityTheory
+
+
+/--
+Integral against a kernel composition, for a bounded strongly measurable integrand:
+`∫ b, f b ∂(κ ∘ₘ μ) = ∫ a, ∫ b, f b ∂(κ a) ∂μ`.
+-/
+@[path]
+private lemma main
+  [MeasurableSpace α] [MeasurableSpace β] [NormedAddCommGroup ℰ] [NormedSpace ℝ ℰ]
+  {μ : Measure α} [IsProbabilityMeasure μ]
+  {κ : Kernel α β} [IsMarkovKernel κ]
+  {f : β → ℰ}
+  {C : ℝ}
+-- given
+  (h₀ : StronglyMeasurable f)
+  (hC : ∀ b, ‖f b‖ ≤ C) :
+-- imply
+  ∫ b, f b ∂(κ ∘ₘ μ) = ∫ a, ∫ b, f b ∂(κ a) ∂μ := by
+-- proof
+  rw [← μ.snd_compProd κ, Measure.snd, integral_map measurable_snd.aemeasurable
+    h₀.aestronglyMeasurable]
+  rw [Measure.integral_compProd]
+  exact Integrable.of_bound (h₀.comp_measurable measurable_snd).aestronglyMeasurable C
+    (Filter.Eventually.of_forall fun p => hC p.2)
+
+
+-- created on 2026-10-07
+-- updated on 2026-12-11

@@ -1,6 +1,7 @@
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.GetCast.eq.Get.of.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -34,7 +35,7 @@ private lemma Fun
   (a b : Fin n → α) :
 -- imply
   have h := (congrArg (fun n => Fin n → α) h)
-  Function.SEq (cast h a / cast h b) (a / b) := by
+  cast h a / cast h b ＝ a / b := by
 -- proof
   intro h
   apply Vector.SEq.of.All_EqGetS.Eq.fun (by aesop)

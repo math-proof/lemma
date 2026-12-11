@@ -21,8 +21,8 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.MetricSpace.Polish
 public import Def.Probability.CramerTheorem
-public import Lemma.Random.Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Lemma.Random.Measurable.of.Gt_0
 public import Lemma.Random.SatisfiesLDP
 public import Structure.v1.Atlas.Probability.code.LargeDeviations
@@ -86,7 +86,7 @@ noncomputable def cramerRateFromSanov {d : ℕ}
 @[expose]
 noncomputable def empiricalProbabilityMeasure {α : Type*} [MeasurableSpace α]
     {n : ℕ} (hn : 0 < n) (ω : Fin n → α) : ProbabilityMeasure α :=
-  ⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i), IsProbabilityMeasure.of.Gt_0 hn⟩
+  ⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i), IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩
 
 /-- Product-space empirical-mean law (Sanov sample space). -/
 @[expose]
@@ -260,7 +260,7 @@ theorem ofReal_inner_barycenter_sub_log_le_klDiv
   have hDV :
       ∫ x, ⟪t, x⟫_ℝ ∂(ν : Measure _) - Real.log (∫ x, Real.exp (⟪t, x⟫_ℝ) ∂μ₀) ≤
         (klDiv (ν : Measure _) μ₀).toReal :=
-    Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+    Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
       hνμ hint_llr hf hC
   rw [integral_inner_eq_inner_barycenter ν t hint_id] at hDV
   exact ENNReal.ofReal_le_of_le_toReal hDV
@@ -603,7 +603,7 @@ theorem ofReal_inner_barycenter_sub_log_le_klDiv_of_expNorm {d : ℕ}
         (klDiv ν.toMeasure μ₀).toReal := by
     intro n
     have hR : 0 < (n : ℝ) + 1 := Nat.cast_add_one_pos n
-    exact Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+    exact Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
       hνμ hint_llr (continuous_inner_radialClamp t hR)
       ⟨‖t‖ * ((n : ℝ) + 1), fun x => abs_inner_radialClamp_le t hR.le x⟩
   have hL := tendsto_integral_inner_radialClamp ν t hint_id
@@ -880,7 +880,7 @@ theorem integrable_id_of_klDiv_ne_top_of_HasFiniteMGF {d : ℕ}
         simp only [abs_of_nonneg (norm_nonneg _)]
         exact norm_radialClamp_le hR.le x⟩
     have hle :=
-      Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+      Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
         hreg.1 hreg.2 hf hC
     have hexp_clamp : Integrable
         (fun x => Real.exp ‖radialClamp ((n : ℝ) + 1) x‖) μ₀ :=

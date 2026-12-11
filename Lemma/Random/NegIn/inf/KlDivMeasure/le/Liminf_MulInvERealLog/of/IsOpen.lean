@@ -1,7 +1,7 @@
 module
 public import Lemma.Fin.GetMapSMul.eq.DivCountVec.of.Measurable
 public import Lemma.Random.Any_And_Any_And_InAndAll_InSMul.of.In.IsOpen
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Theorem.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
 public import Lemma.Random.Measurable.of.Gt_0
 public import Lemma.Random.SatisfiesLDP_MapPiFun_DivCountVec.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToRealGetMap.Measurable
@@ -51,14 +51,14 @@ private lemma main
       ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
         (fun ω => if hn : 0 < n then
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         else μ.toProbabilityMeasure)
         (Measure.pi fun _ : Fin n => μ)) U)) atTop := by
 -- proof
   let emp (n : ℕ) (ω : Fin n → α) : ProbabilityMeasure α :=
     if hn : 0 < n then
       (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-        IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+        IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
     else
       μ.toProbabilityMeasure
   let law (n : ℕ) : Measure (ProbabilityMeasure α) :=
@@ -145,7 +145,7 @@ private lemma main
       if hn : 0 < n then
         let rhs : (Fin n → α) → ProbabilityMeasure α :=
           fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         have heq : emp n = rhs := by
           funext ω
           unfold emp

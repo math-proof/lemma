@@ -1,4 +1,4 @@
-import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulEqS.eq.MulRealPreimageSIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
@@ -67,7 +67,7 @@ private lemma main
   have hK :=
     StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
       (M := M) hf hC θ 1
-  refine (Integral_Mul.eq.Integral_Mul_Kf.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  refine (Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
     (M := M) hf hC (Real.StronglyMeasurable_Eq12 sₜ) Norm_1.le.One θ t 1).trans ?_
   refine (Integral_MulEqS.eq.MulRealPreimageSIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
     h₀ (M := M) hK.1 hK.2 θ t sₜ).trans ?_

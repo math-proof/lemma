@@ -5,7 +5,7 @@ open Tensor Vector
 /--
 attribute generated:
 - [path](?lemma=Tensor.Sub)
-- [comm](?lemma=Tensor.Sub)
+- [comm](?lemma=Tensor.Sub.comm)
 -/
 @[path, comm]
 private lemma main
@@ -32,6 +32,16 @@ private lemma main
   apply Fin.ext
   simp [hi]
 
+@[path, comm]
+private lemma ndarray
+  [SubNegMonoid α]
+-- given
+  (X Y : NDArray α []) :
+-- imply
+  X - Y = Sub.sub X Y := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-02
--- updated on 2026-11-20
+-- updated on 2026-12-11

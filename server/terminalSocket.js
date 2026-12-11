@@ -3,9 +3,11 @@
  *
  * Browser text/binary messages are raw keystrokes except the existing 5-byte
  * resize frame `[1, cols_hi, cols_lo, rows_hi, rows_lo]`. A JSON text frame
- * `{"type":"attach","replay":true}` requests the output-ring replay.
+ * `{"type":"attach","offset":N}` resumes output at byte N. Legacy clients can
+ * send `{"type":"attach","replay":true}` for a full retained replay.
  *
- * Server browser frames are raw output bytes; a text JSON control frame
+ * Server browser frames are raw output bytes. A text resync frame announces
+ * the retained starting offset before replay. The text control frame
  * `{"type":"exit","reason":...}` tells the client the shell actually ended.
  */
 import {
@@ -34,6 +36,7 @@ export async function attachTerminalPty(ws, req) {
   let closed = false;
   let upstream = null;
   let drainTimer = null;
+  let attached = false;
   ws.on('message', (msg, isBinary) => {
     if (closed) return;
     if (!upstream) { pending.push([msg, isBinary]); return; }
@@ -70,11 +73,13 @@ export async function attachTerminalPty(ws, req) {
 
   const parse = createTerminalFrameParser((type, payload) => {
     if (ws.readyState !== 1) return;
-    if (type === TERMINAL_FRAME.OUTPUT) {
+    if (type === TERMINAL_FRAME.OUTPUT && attached) {
       try {
         ws.send(payload);
         if (ws.bufferedAmount > 256 * 1024) upstream.pause();
       } catch { closeBoth(); }
+    } else if (type === TERMINAL_FRAME.RESYNC && attached) {
+      try { ws.send(payload.toString('utf8')); } catch { closeBoth(); }
     } else if (type === TERMINAL_FRAME.EXIT) {
       let reason = 'pty exited';
       try { reason = JSON.parse(payload.toString('utf8')).reason || reason; } catch { /* noop */ }
@@ -101,7 +106,14 @@ export async function attachTerminalPty(ws, req) {
       try {
         const control = JSON.parse(msg.toString('utf8'));
         if (control.type === 'attach') {
-          upstream.write(encodeTerminalFrame(TERMINAL_FRAME.ATTACH, JSON.stringify({ replay: !!control.replay })));
+          if (attached) return;
+          const hello = { replay: !!control.replay };
+          if (Object.hasOwn(control, 'offset')) {
+            hello.offset = control.offset;
+            if (!Object.hasOwn(control, 'replay')) hello.replay = control.offset === 0;
+          }
+          upstream.write(encodeTerminalFrame(TERMINAL_FRAME.ATTACH, JSON.stringify(hello)));
+          attached = true;
           return;
         }
       } catch { /* not JSON: treat as keystrokes */ }

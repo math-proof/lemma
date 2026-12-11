@@ -1,4 +1,4 @@
-import Lemma.Random.Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Class.Dynamics.MarkovDecisionProcess
@@ -39,7 +39,7 @@ private lemma main
     refine h₁.trans ?_
     have hKf := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
       (M := M) hf hC θ j
-    refine (Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    refine (Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
       (M := M) (n := n) hG hCG hKf.1 hKf.2 θ).trans ?_
     simp_rw [← Kf.eq.Integral.All_EqWithDensity (M := M) θ j]
 

@@ -1,4 +1,4 @@
-import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
+import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Lemma.Random.Sum.eq.Prob
 import Def.Function.Type
 import Def.Algebra.BigOperators.Reduced
@@ -7,7 +7,7 @@ import Lemma.Fin.IteSnoc.eq.Ite.of.Le
 import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Fin.Sum.eq.SumSumSnoc
 import Lemma.Random.All_FunctionAll_Eq.IsHiddenMarkovFacPi
-import Lemma.Random.IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr
+import Lemma.Random.IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi
 import Instance.Algebra.BigOperators.Reduced
 import Instance.Algebra.BigOperators.Reduced.Part3
 import Instance.Analysis.SpecialFunctions.Exponential
@@ -122,8 +122,8 @@ private lemma main
       (ENNReal.div_lt_top (measure_ne_top _ _)
         (fun h0 => hne (measure_mono_null Set.inter_subset_right h0))).ne
   have hPr : IsHiddenMarkovPr π (x) (y) («\sf{x}») :=
-    IsHiddenMarkovPr.of.CondIndep.CondIndep h₀
-  have hFac := IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr hPr hPdef
+    IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀
+  have hFac := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi hPr hPdef
   have h₂ : ∀ t («\sf{y}» : ℕ → Y), s t «\sf{y}» = (P t («\sf{y}»)).log := fun t «\sf{y}» => by rw [h₂, hPdef]
   have hpre := All_FunctionAll_Eq.IsHiddenMarkovFacPi hFac
   have hx' : ∀ (t : ℕ) (a : Y), x' (t) a = Real.log (z (t) a) := fun t a => by

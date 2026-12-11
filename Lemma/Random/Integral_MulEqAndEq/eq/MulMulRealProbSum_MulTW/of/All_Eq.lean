@@ -1,4 +1,4 @@
-import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
@@ -75,7 +75,7 @@ private lemma main
           dsimp only
           rw [h])
   rw [hrc]
-  rw [Integral_Mul.eq.Integral_Mul_Kf.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  rw [Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
     (M := M) hclip hclipbound hG hGbound θ t (j + 1)]
   have hKf : ∀ z,
       M.Kf θ (fun z ↦ clip z.1 (-R) R) (j + 1) z =

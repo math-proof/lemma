@@ -8,7 +8,7 @@ import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Expect_DotPow_Id.eq.Integral_DotPow_Id_Deriv
 import Lemma.Random.GetTSum_SMul.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_Fderiv_Vkd.eq.TSum_SMul_Integral_SMul_Qkd_FderivLog.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
@@ -56,7 +56,7 @@ private lemma avg_Kf_clip
   induction j generalizing sₜ with
   | zero =>
     have e :=
-      Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ sₜ
     simpa [clipf, Model.Kf, Model.Wkd, Model.rkd, smul_eq_mul] using e
   | succ j ih =>
@@ -94,7 +94,7 @@ private lemma avg_Kf_clip
       funext z
       exact hpt z
     rw [hfun]
-    refine (Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    refine (Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hfw hCw θ sₜ).trans ?_
     simp only [Model.Wkd, smul_eq_mul]
     congr 1
@@ -291,7 +291,7 @@ private lemma integral_mul_return_eq_Qf
           ∫ u, M.prob θ y u • (M.rkd R y u * c y u) ∂ReferenceMeasure.measure := by
       intro y
       have e :=
-        Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
           (M := M) hf' hCf θ y
       refine e.trans (integral_congr_ae (Filter.Eventually.of_forall fun u => ?_))
       have hinner : ∫ ρ, clipf (ρ, y, u) * c y u ∂(M.reward (y, u)) =

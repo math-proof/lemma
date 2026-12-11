@@ -1,4 +1,5 @@
-import Lemma.Random.IsQuantile.of.IsQuantile.Monotone
+import Lemma.Random.IsQuantile_Circ.IsQuantile.Monotone
+import Def.Probability.Quantile
 open MeasureTheory Random
 
 
@@ -15,7 +16,7 @@ private lemma main
   f '' quantile μ X α ⊆ quantile μ (f ∘ X) α := by
 -- proof
   rintro _ ⟨q, hq, rfl⟩
-  exact IsQuantile.of.IsQuantile.Monotone h₀ hq
+  exact IsQuantile_Circ.IsQuantile.Monotone h₀ hq
 
 
 -- created on 2026-09-26

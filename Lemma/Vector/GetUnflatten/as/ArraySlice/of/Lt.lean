@@ -1,4 +1,5 @@
 import Lemma.Vector.GetUnflatten.as.ArraySlice
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -24,7 +25,7 @@ private lemma Fun
   (h : i < m)
   (v : Fin (m * n) → α) :
 -- imply
-  Function.SEq v.unflatten[i] (v.array_slice (i * n) n) := by
+  v.unflatten[i] ＝ v.array_slice (i * n) n := by
 -- proof
   have := GetUnflatten.as.ArraySlice.fun v ⟨i, h⟩
   aesop

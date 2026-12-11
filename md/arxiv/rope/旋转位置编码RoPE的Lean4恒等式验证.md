@@ -1,6 +1,6 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin)，加法：[群律](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
+定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.HEqualMulVecRotary)，加法：[群律](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
 
 # 摘要
 
@@ -42,10 +42,10 @@ Transformer 需要次序的表示[[4]](https://arxiv.org/abs/1706.03762)。旋�
 **贡献。** 下列一维 RoPE 事实均经机器检验。每个公开名是库中的模块路径；路径即陈述。
 
 1. **两种布局。** [Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1) 是 Hugging Face 的 `rotate_half`；[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 是 RoFormer 矩阵。二者被奇偶聚集 \(\boldsymbol{P}=\mathrm{interleave}\,d\) 共轭：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary) 陈述 \(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 陈述逐元形式。
-2. **实现。** [Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin](?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin)：Hugging Face 矩阵上的 kernel 公式。
+2. **实现。** [Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)：Hugging Face 矩阵上的 kernel 公式。
 3. **正交。** [Matrix.MulT_Rotary.eq.Eye](?lemma=Matrix.MulT_Rotary.eq.Eye)：\(\mathrm{R}(\alpha)^{\top}\mathrm{R}(\alpha)=I_{d+d}\)，以及 \(\mathrm{R}(-\alpha)=\mathrm{R}(\alpha)^{\top}\) 与 \(\mathrm{R}(-\alpha)\mathrm{R}(\alpha)=I_{d+d}\)。
 4. **可加。** [Matrix.Mul_Rotary.eq.RotaryAdd](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)：\(\mathrm{R}(\alpha)\mathrm{R}(\beta)=\mathrm{R}(\alpha+\beta)\)，对任意角向量，不限于整数 token 下标。
-5. **配对。** [DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)：自由角上的 RoFormer 配对（矩阵版）。RoFormer 布局上同样的转置积是 [Matrix.MulT_Rotary%27.eq.Rotary%27__Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27__Sub)：\(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)。
+5. **配对。** [DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)：自由角上的 RoFormer 配对（矩阵版）。RoFormer 布局上同样的转置积是 [Real.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)：\(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)。
 6. **相对注意力。** [Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)：对每个 query、key 作用 \(\mathrm{R}(\theta_{i})\) 后，未归一化权重依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)；在 \(\theta_{i}=i\,\tau\) 下该矩阵为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。
 
 数学并不新。这里打包的是一对形式对象——RoFormer 矩阵与 Hugging Face 矩阵——二者之间已检验的共轭、不强于下标线性的频率假设，以及从 Hugging Face 定义到 softmax 恒等式的完整链条。
@@ -200,14 +200,14 @@ Kernel 实现（§5）是关于 \(\mathrm{R}\) 的陈述，因为那是 `rotate_
 
 稠密地乘对半矩阵并不是 Hugging Face RoPE 的跑法。Kernel 形式只要一份余弦、一份正弦，再加一次半交换。
 
-**定理 5.1**（实现，[Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin](?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin)）。设 \(\alpha\in\mathbb{R}^{d}\)、\(x\in\mathbb{R}^{d+d}\)，并写
+**定理 5.1**（实现，[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)）。设 \(\alpha\in\mathbb{R}^{d}\)、\(x\in\mathbb{R}^{d+d}\)，并写
 
 \[
-x_{0}:=\mathrm{cast}(x_{[:d]}),\qquad
-x_{1}:=\mathrm{cast}(x_{[d:]}),
+x_{0}:=x_{[:d]},\qquad
+x_{1}:=x_{[d:]},
 \]
 
-其中 cast 沿 [List.ConsLengthSlice.eq.List](?lemma=List.ConsLengthSlice.eq.List) 搬运依赖切片形状。则
+为其两半。Lean 陈述使用异构乘法与加法：操作数长度可以不同，运算内部把它们缩放到最大长度；一旦两个切片长度都归结为 \(d\)，结果长度即为 \(d+d\)，陈述中的异构等号也就成为普通等号。则
 
 \[
 \mathrm{R}(\alpha)\,@\,x
@@ -217,9 +217,9 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 \bigl((-x_{1})\mathbin{+\mkern-4mu+}x_{0}\bigr) \odot \bigl(\sin(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr).
 \]
 
-证明先在库的形状 cast 相等 \(\simeq\) 下认出 \(x=x_{0}\mathbin{+\mkern-4mu+}x_{1}\)，再套已拆开的恒等式 [Matrix.MulRotary_Append.eq.AddMulSAppend](?lemma=Matrix.MulRotary_Append.eq.AddMulSAppend)：展开定义 4.1，四块乘 \(x_{0}\mathbin{+\mkern-4mu+}x_{1}\)，再拼回。\((-x_{1})\mathbin{+\mkern-4mu+}x_{0}\) 正是 Hugging Face 的 `rotate_half`[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)。定理 5.1 因此证明 kernel 与 Hugging Face 矩阵是同一映射。交错矩阵 \(\mathrm{R}'\) 随后由定理 4.4 恢复。
+证明先认出 \(x=x_{0}\mathbin{+\mkern-4mu+}x_{1}\)；沿 [List.ConsLengthSlice.eq.List](?lemma=List.ConsLengthSlice.eq.List) 的 cast 仍出现在证明内部，用于识别两个 slice append。随后套用已拆开的恒等式 [Matrix.MulRotary_Append.eq.AddMulSAppend](?lemma=Matrix.MulRotary_Append.eq.AddMulSAppend)：展开定义 4.1，四块乘 \(x_{0}\mathbin{+\mkern-4mu+}x_{1}\)，再拼回。\((-x_{1})\mathbin{+\mkern-4mu+}x_{0}\) 正是 Hugging Face 的 `rotate_half`[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)。定理 5.1 因此证明 kernel 与 Hugging Face 矩阵是同一映射。交错矩阵 \(\mathrm{R}'\) 随后由定理 4.4 恢复。
 
-交错布局的 kernel 完全类似：对半复制变为逐对复制，`rotate_half` 变为逐对交换取反 \(J\)（[Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet](?lemma=Matrix.MulRotary%27.eq.Fun_IteEqModular_20SubMulS__AddMulSGet)）。
+交错布局的 kernel 完全类似：对半复制变为逐对复制，`rotate_half` 变为逐对交换取反 \(J\)（[Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet](?lemma=Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet)）。
 
 # 6 正交性
 
@@ -250,13 +250,13 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 \mathrm{R}(\alpha)^{\top} @ \mathrm{R}(\alpha) = I_{d+d}.
 \]
 
-由 §7 的差恒等式得 \(\mathrm{R}(\alpha)^{\top}@\mathrm{R}(\alpha)=\mathrm{R}(\alpha-\alpha)=\mathrm{R}(0)\)，再套引理 6.2。结合引理 6.1 得另一侧左逆（[Matrix.EqMulRotaryS__1](?lemma=Matrix.EqMulRotaryS__1)）：\(\mathrm{R}(-\alpha)\,@\,\mathrm{R}(\alpha)=I_{d+d}\)。
+由 §7 的差恒等式得 \(\mathrm{R}(\alpha)^{\top}@\mathrm{R}(\alpha)=\mathrm{R}(\alpha-\alpha)=\mathrm{R}(0)\)，再套引理 6.2。结合引理 6.1 得另一侧左逆（[Real.EqMulRotaryS_1](?lemma=Real.EqMulRotaryS_1)）：\(\mathrm{R}(-\alpha)\,@\,\mathrm{R}(\alpha)=I_{d+d}\)。
 
 **交错布局。** 三条恒等式均直接迁移到 \(\mathrm{R}'\)：\(\mathrm{R}'(-\alpha)=\mathrm{R}'(\alpha)^{\top}\)（[Matrix.Rotary%27Neg.eq.TRotary%27](?lemma=Matrix.Rotary%27Neg.eq.TRotary%27)），\(\mathrm{R}'(0)=I_{d+d}\)（[Matrix.EqRotary%2701](?lemma=Matrix.EqRotary%2701)），\(\mathrm{R}'(\alpha)^{\top}@\mathrm{R}'(\alpha)=I_{d+d}\)（[Matrix.MulT_Rotary%27.eq.Eye](?lemma=Matrix.MulT_Rotary%27.eq.Eye)）。
 
 # 7 可加性
 
-**定理 7.1**（转置积，[Matrix.MulT_Rotary.eq.Rotary__Sub](?lemma=Matrix.MulT_Rotary.eq.Rotary__Sub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
+**定理 7.1**（转置积，[Real.MulT_Rotary.eq.RotarySub](?lemma=Real.MulT_Rotary.eq.RotarySub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
 
 \[
 \mathrm{R}(\alpha)^{\top} @ \mathrm{R}(\beta) = \mathrm{R}(\beta-\alpha).
@@ -273,7 +273,7 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 
 RoFormer 矩阵由共轭满足同一律。
 
-**定理 7.2**（[Matrix.MulT_Rotary%27.eq.Rotary%27__Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27__Sub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
+**定理 7.2**（[Real.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
 
 \[
 \mathrm{R}'(\alpha)^{\top} @ \mathrm{R}'(\beta) = \mathrm{R}'(\beta-\alpha).
@@ -299,7 +299,7 @@ RoFormer 矩阵由共轭满足同一律。
 \mathrm{R}(\theta_{t})^{\top} @ \mathrm{R}(\theta_{k}) = \mathrm{R}(\theta_{k-t}).
 \]
 
-RoFormer 布局上同一算术（以固定 \(\tau\) 的偏移量 \(t\le k\) 表述）为 [Matrix.MulT_Rotary%27.eq.Rotary%27__Sub.of.SMul.Ge](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27__Sub.of.SMul.Ge)：\((\mathrm{R}'(t\tau))^{\top}@\mathrm{R}'(k\tau)=\mathrm{R}'((k-t)\tau)\)。
+RoFormer 布局上同一算术（以固定 \(\tau\) 的偏移量 \(t\le k\) 表述）为 [Real.MulT_Rotary%27SMul.eq.Rotary%27SMulSub.Le](?lemma=Real.MulT_Rotary%27SMul.eq.Rotary%27SMulSub.Le)：\((\mathrm{R}'(t\tau))^{\top}@\mathrm{R}'(k\tau)=\mathrm{R}'((k-t)\tau)\)。
 
 定理 7.1 之外唯一的算术是 \(\theta_{k}-\theta_{t}=\theta_{k-t}\)（[Matrix.Sub_Get.eq.Get_Sub.of.Eq_Stack_SMul.Ge](?lemma=Matrix.Sub_Get.eq.Get_Sub.of.Eq_Stack_SMul.Ge)），即一旦把 \(k-t\) 读成值而非回绕，便是 \((k-t)\tau\)（[Nat.CoeSub.eq.SubCoeS.of.Ge](?lemma=Nat.CoeSub.eq.SubCoeS.of.Ge)）。
 
@@ -326,7 +326,7 @@ q\,@\,\bigl(\mathrm{R}(\beta-\alpha)\,@\,k\bigr).
 
 **定理 8.1**（RoFormer 配对）。对 \(\alpha,\beta\in\mathbb{R}^{d}\) 与 \(q,k\in\mathbb{R}^{d+d}\)，上式成立。
 
-矩阵版在 Lean 中由一般化的 [Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub...](?lemma=Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective) 直接实例化；数学内容是如下链条。先把向量–矩阵积挪过内积：
+矩阵版在 Lean 中由一般化的 [Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub...](?lemma=Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective) 直接实例化；数学内容是如下链条。先把向量–矩阵积挪过内积：
 
 \[
 (\mathrm{R}(\alpha)\,@\,q)\,@\,(\mathrm{R}(\beta)\,@\,k)
@@ -448,7 +448,7 @@ R(i-k)^{\top} & \text{若 }k<i,
 - 共轭 \(R'=P^{\top}RP\)：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)
 - Hugging Face 矩阵：[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)
 - RoFormer 矩阵：[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)
-- 实现：[Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin](?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin)
+- 实现：[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)
 - 加法群律：[Matrix.Mul_Rotary.eq.RotaryAdd](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)
 - 正交：[Matrix.MulT_Rotary.eq.Eye](?lemma=Matrix.MulT_Rotary.eq.Eye)
 
@@ -464,7 +464,7 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 **检验了什么，没检验什么。** 我们认证的是张量相等，不是近似质量、长度外推，也不是 RoPE 与训练权重的相互作用。定理 8.4 对每一 \(Q,K,V\) 与每一线性 \(\theta\) 都是恒等式；它不说训练模型在推理时以某种特定方式使用相对矩阵，也不说注意力随距离衰减[[8]](https://arxiv.org/abs/2410.06205)。
 
-**布局。** 两种配对都形式化了（[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，[Matrix.Rotary'.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)）；置换引理为 [Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)。Kernel 实现（[Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin](?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin)）与矩阵版配对（[Matrix.DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)）写在 Hugging Face 布局上；交错版本（[Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet](?lemma=Matrix.MulRotary%27.eq.Fun_IteEqModular_20SubMulS__AddMulSGet)，[Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub](?lemma=Matrix.DotMulSRotary%27.eq.Dot_MulRotary%27Sub)，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)）由共轭直接得到。RoFormer 布局上匹配的矩阵恒等式为 [Matrix.MulT_Rotary'.eq.Rotary'__Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27__Sub)。
+**布局。** 两种配对都形式化了（[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，[Matrix.Rotary'.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)）；置换引理为 [Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)。Kernel 实现（[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)）与矩阵版配对（[Matrix.DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)）写在 Hugging Face 布局上；交错版本（[Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet](?lemma=Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet)，[Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub](?lemma=Matrix.DotMulSRotary%27.eq.Dot_MulRotary%27Sub)，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)）由共轭直接得到。RoFormer 布局上匹配的矩阵恒等式为 [Real.MulT_Rotary'.eq.Rotary'Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)。
 
 **频率。** 定义 8.2 对引理 8.3 充分，且严格弱于古典几何表。它并非必要：任何满足 \(\theta_{k}-\theta_{t}\equiv\theta_{k-t}\pmod{2\pi}\) 的 \(\theta\) 给出同一 \(\mathrm{R}\)。
 

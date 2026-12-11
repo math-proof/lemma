@@ -1,12 +1,13 @@
-import Theorem.SEq.IffSEqS
 import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
-import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Sum
+
+
+/--
+attribute generated:
+- [path](?lemma=Tensor.SumCast.as.Sum.of.Eq)
+- [cast](?lemma=Tensor.SumCast.eq.Cast_Sum.of.Eq)
+-/
 @[path, cast]
 private lemma main
   [Add α] [Zero α]
@@ -20,5 +21,20 @@ private lemma main
   subst h
   rfl
 
+@[path, cast]
+private lemma ndarray
+  [Add α] [Zero α]
+-- given
+  (h : s = s')
+  (X : NDArray α s)
+  (i : ℕ) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape)
+    ((cast (congrArg (NDArray α) h) X).sum i) (X.sum i) := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2025-10-31
+-- updated on 2026-12-11

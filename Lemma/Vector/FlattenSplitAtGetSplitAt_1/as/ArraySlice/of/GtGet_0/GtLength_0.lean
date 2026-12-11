@@ -1,5 +1,6 @@
 import Lemma.Vector.EqFlattenSplitAt
 import Lemma.Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector List Bool
 
 
@@ -31,7 +32,7 @@ private lemma Fun
   (d : ℕ) :
 -- imply
   have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s] using h_i
-  Function.SEq (Function.flatten ((v.splitAt 1)[i].splitAt d))
+  Function.flatten ((v.splitAt 1)[i].splitAt d) ＝
     (v.array_slice (i * s.tail.prod) s.tail.prod) := by
 -- proof
   intro h_i'

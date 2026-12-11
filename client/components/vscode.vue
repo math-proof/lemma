@@ -711,14 +711,19 @@ const self = new Vue({
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.pinnedPath = p;
 			// No git baseline (unknown or untracked) → plain editable editor.
-			const inStaged = this.currentStatus.staged.some((f) => f.path === p);
-			const entry = [...this.currentStatus.changes, ...this.currentStatus.staged].find((f) => f.path === p);
+			const changeEntry = this.currentStatus.changes.find((f) => f.path === p);
+			const stagedEntry = this.currentStatus.staged.find((f) => f.path === p);
+			const entry = changeEntry || stagedEntry;
 			const plain = !entry || !!entry.untracked;
 			if (plain) { this.openPlainTab(p); return; }
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = null;
-			this.previewTab = { path: p, staged: (inStaged && !entry) };
-			this.selected = { path: p, staged: (inStaged && !entry) };
+			// Prefer the working-tree diff when it has unstaged changes. A file
+			// that exists only in the index (e.g. a newly staged file) must open
+			// the Index diff; `staged: false` would request an empty worktree diff.
+			const staged = !changeEntry && !!stagedEntry;
+			this.previewTab = { path: p, staged };
+			this.selected = { path: p, staged };
 			this.loadDiff();
 		},
 

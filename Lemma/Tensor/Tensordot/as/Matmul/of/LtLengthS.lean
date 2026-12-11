@@ -1,9 +1,13 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Def.Data.Tensor.Reshape
-import Instance.LinearAlgebra.Matrix.Matmul
+import Def.LinearAlgebra.Matrix.Matmul
 open List Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Tensordot.as.Matmul.of.LtLengthS)
+- [cast](?lemma=Tensor.Tensordot.eq.Cast_Matmul.of.LtLengthS)
+-/
 @[path, cast]
 private lemma main
   [Mul α] [Add α] [Zero α]
@@ -35,5 +39,39 @@ private lemma main
   ·
     rfl
 
+@[path, cast]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+  {s s' : List ℕ}
+-- given
+  (h : s.length < s'.length)
+  (X : NDArray α (s ++ [m, n]))
+  (Y : NDArray α (s' ++ [n, k])) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape)
+    (X.tensordot Y)
+    ((X.reshape (s'.take (s'.length - s.length) ++ s ++ [m, n]) (by simp)).matmul Y (by grind)) := by
+-- proof
+  unfold NDArray.tensordot
+  simp [h]
+  apply SEqCast.of.SEq.Eq
+  ·
+    simp [Tensor.broadcast_shape]
+    split_ifs with h₀ h₁
+    ·
+      omega
+    ·
+      omega
+    ·
+      simp
+      rw [Append_Append.eq.AppendAppend]
+      apply Append.of.Eq
+      rw [ZipWith_Append.eq.AppendZipWithS]
+      apply Append.of.Eq
+      simp
+  ·
+    rfl
+
 
 -- created on 2026-01-11
+-- updated on 2026-12-11

@@ -1,5 +1,6 @@
 import Lemma.List.LengthSlice.eq.Min
 import Lemma.List.AddDiv.lt.LengthSlice.of.Gt_0
+import Instance.HEqual.FunctionFin.FunctionFin
 open List Vector Int Nat Rat Slice Matrix
 
 
@@ -87,7 +88,7 @@ private lemma Fun
   (f : Fin n → α)
   (a b d : ℕ) :
 -- imply
-  Function.SEq f[a: b: d]
+  f[a: b: d] ＝
     f[(a % d : ℕ): n: d][(a / d : ℕ): (a / d + (⟨a, b, d⟩ : Slice).length n : ℕ): 1] := by
 -- proof
   if h_d : d = 0 then

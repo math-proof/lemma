@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Class.Dynamics.MarkovDecisionProcess
@@ -33,7 +33,7 @@ private lemma main
   have h :=
     StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
       (M := M) hf hC θ (j + 1)
-  rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
     (M := M) h.1 h.2 θ sₜ]
   simp_rw [Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
     (M := M) hf hC θ j, smul_eq_mul]

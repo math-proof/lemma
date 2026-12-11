@@ -1,12 +1,12 @@
 import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
 import Lemma.Random.Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico
 import Lemma.Random.Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
-import Lemma.Random.Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
-import Lemma.Random.Integral_V0.eq.Integral_V0.of.In_Ico
+import Lemma.Random.Integral_V0.In_Ico01
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel Finset
 set_option maxHeartbeats 4000000
@@ -198,7 +198,7 @@ private lemma main
         refine ite_congr ?_ (fun _ => rfl) (fun _ => rfl)
         simp [Preorder.frestrictLe_apply]
       have hmark :=
-        Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
           (M := M) hG hCG hg hgC θ (n := t)
       have hωk : (fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
           (if (ω t).2.1 = sₜ ∧ (ω t).2.2 = aₜ then (1 : ℝ) else 0) *
@@ -228,7 +228,7 @@ private lemma main
               (M.trans (ω t).2).toMeasure.bind (M.stageK θ) := by
             rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
             simp [Model.transK]
-          rw [hKw, Integral_V0.eq.Integral_V0.of.In_Ico (M := M) h₀ R θ (ω t), hw]
+          rw [hKw, Integral_V0.In_Ico01 (M := M) h₀ R θ (ω t), hw]
         else
           simp [hω]
       simp_rw [hKpt]

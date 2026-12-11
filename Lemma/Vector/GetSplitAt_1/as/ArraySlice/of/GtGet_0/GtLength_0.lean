@@ -5,6 +5,7 @@ import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Bool.SEqCast.of.Eq
 import Lemma.Vector.EqGetRange.of.Lt
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open List Vector Bool Nat
 
 
@@ -53,7 +54,7 @@ private lemma Fun
   (v : Fin s.prod → α) :
 -- imply
   have : i < (s.take 1).prod := by simpa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s] using h_i
-  Function.SEq (v.splitAt 1)[i] (v.array_slice (i * s.tail.prod) s.tail.prod) := by
+  (v.splitAt 1)[i] ＝ v.array_slice (i * s.tail.prod) s.tail.prod := by
 -- proof
   intro h_i'
   cases s with

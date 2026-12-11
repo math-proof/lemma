@@ -360,8 +360,8 @@ function expressionPathPart(node) {
   return { node: expr, token, regex, patterns };
 }
 
-/** Module path budget. The dotted name itself, not a filesystem path. */
-const MODULE_PATH_MAX = 256;
+/** Leave 22 characters for `E:/github/py/Lemma/` and `.py` in a 256-character path. */
+const MODULE_PATH_MAX = 234;
 
 /**
  * A path token must keep at least two tree nodes when the expression has them.
@@ -489,7 +489,7 @@ function modulePath(section, implyParts, givenParts) {
 }
 
 /**
- * When the suggested module is longer than 256 characters, drop one leaf from
+ * When the suggested module exceeds the budget, drop one leaf from
  * every imply token and every given token, and repeat. Each tree loses the
  * same number of leaves until the path fits or no tree has a leaf left.
  */
@@ -502,7 +502,9 @@ function fitModulePath(section, implyParts, givenParts, max = MODULE_PATH_MAX) {
   }
   for (const part of givenParts) trees.push(part);
   let guard = 0;
-  while (modulePath(section, implyParts, givenParts).length > max && guard++ < 500) {
+  // Collapse redundant `X.eq.X` before measuring the final name.
+  let suggestion = collapseEqSelf(modulePath(section, implyParts, givenParts));
+  while (suggestion.length > max && guard++ < 500) {
     let dropped = 0;
     for (const tree of trees) {
       if (!tree?.regex) continue;
@@ -513,8 +515,12 @@ function fitModulePath(section, implyParts, givenParts, max = MODULE_PATH_MAX) {
       dropped++;
     }
     if (!dropped) break;
+    suggestion = collapseEqSelf(modulePath(section, implyParts, givenParts));
   }
-  return modulePath(section, implyParts, givenParts);
+  if (suggestion.length > max) {
+    throw new Error(`Could not shorten the lemma module path to ${max} characters (got ${suggestion.length})`);
+  }
+  return suggestion;
 }
 
 /** A usable path token: non-empty and not the `_` placeholder. */
@@ -548,9 +554,7 @@ export function suggestExpressionPath(filePath, lemmaName, options = {}) {
   const path = fitModulePath(section, implyParts, givenParts);
   const imply = joinImplyTokens(implyParts);
   const givenText = givenParts.map((part) => part.token).join(".");
-  // Collapse redundant `… .X.eq.X …` suffixes (e.g. Real.Sum_IteAnd.eq.Sum_IteAnd → Real.Sum_IteAnd).
-  const collapsedPath = collapseEqSelf(path);
-  return { section, imply, givens: givenText, path: collapsedPath, implyParts, givenParts };
+  return { section, imply, givens: givenText, path, implyParts, givenParts };
 }
 
 /**

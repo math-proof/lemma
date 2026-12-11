@@ -1,4 +1,4 @@
-import Lemma.Random.IsCofinalFor.of.Lt_1.Ge_0
+import Lemma.Random.IsCofinalForQuantileLower.Lt_1.Le0
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory
 
@@ -17,9 +17,9 @@ private lemma main
 -- proof
   constructor
   · intro h
-    exact ⟨⟨(⟨h.isGreatest.1.le_prob_ge⟩ : IsQuantileLower μ X α v), upperBounds_mono_of_isCofinalFor (Random.IsCofinalFor.of.Lt_1.Ge_0 h₀ h₁ X) h.isGreatest.2⟩⟩
+    exact ⟨⟨(⟨h.isGreatest.1.le_prob_ge⟩ : IsQuantileLower μ X α v), upperBounds_mono_of_isCofinalFor (Random.IsCofinalForQuantileLower.Lt_1.Le0 h₀ h₁ X) h.isGreatest.2⟩⟩
   · intro h
-    exact ⟨⟨Random.IsQuantile.of.IsVaR h, upperBounds_mono_of_isCofinalFor (fun q hq => ⟨q, (⟨hq.le_prob_ge⟩ : IsQuantileLower μ X α q), le_rfl⟩) h.isGreatest.2⟩⟩
+    exact ⟨⟨Random.IsQuantile.IsVaR h, upperBounds_mono_of_isCofinalFor (fun q hq => ⟨q, (⟨hq.le_prob_ge⟩ : IsQuantileLower μ X α q), le_rfl⟩) h.isGreatest.2⟩⟩
 
 
 -- created on 2026-09-26

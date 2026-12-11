@@ -1,5 +1,5 @@
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Class.Dynamics.MarkovDecisionProcess
@@ -66,7 +66,7 @@ private lemma main
   congr 1
   funext y
   have e₁ :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hCb θ y
   have e₂ : ∀ u, ∫ ρ, φ (ρ, y, u).2.1 (ρ, y, u).2.2 ∂(M.reward (y, u) : Measure ℝ) = φ y u :=
     fun u => by

@@ -1,7 +1,7 @@
 module
 public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
 public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
-public import Lemma.Random.Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+public import Lemma.Random.Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import Mathlib.Topology.Instances.ENNReal.Lemmas
@@ -74,7 +74,7 @@ private lemma variational [TopologicalSpace α] [PolishSpace α] [MeasurableSpac
     else
       have hpair := klDiv_ne_top_iff.mp htop
       have hle : expr f ≤ (klDiv ν μ).toReal :=
-        Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+        Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
           hpair.1 hpair.2 (map_continuous f)
           ⟨‖f‖, fun x => by simpa [Real.norm_eq_abs] using f.norm_coe_le_norm x⟩
       calc

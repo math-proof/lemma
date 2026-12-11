@@ -1,6 +1,7 @@
 import Notation.Logic.SEq
 import Lemma.Vector.ValGet.eq.ValArraySliceFlatten
 import Lemma.Vector.HEq.of.Val
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Nat
 
 
@@ -26,9 +27,9 @@ private lemma Fun
   (v : Fin m → Fin n → α)
   (i : Fin m) :
 -- imply
-  Function.SEq v[i] (v.flatten.array_slice (i * n) n) := by
+  v[i] ＝ v.flatten.array_slice (i * n) n := by
 -- proof
-  simp only [Function.SEq]
+  unfold HEqual.hEqual instHEqualFinFun
   constructor
   .
     exact (EqMin_SubMulS n i).symm

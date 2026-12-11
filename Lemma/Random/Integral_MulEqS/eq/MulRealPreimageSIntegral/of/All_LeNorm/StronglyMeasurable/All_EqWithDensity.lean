@@ -1,5 +1,5 @@
-import Lemma.Random.Integral.eq.Integral.of.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Integral_MulIte.eq.MulKroneckerDeltaIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral_MulIteEq12.eq.MulKroneckerDelta.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Def.Nat.Type.Type
@@ -44,9 +44,9 @@ private lemma main
       ∫ z, (if z.2.1 = sₜ then (1:ℝ) else 0) * g z ∂((M θ).map (fun ω => ω t)) := by
     rw [integral_map (measurable_pi_apply t).aemeasurable hm.aestronglyMeasurable]; simp only [hst]
   rw [e1, Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity h₀,
-    Integral.eq.Integral.of.All_LeNorm.StronglyMeasurable hm
+    Integral.All_LeNorm.StronglyMeasurable hm
       (LeNorm_Mul1.of.All_LeNorm (p := (fun z : ℝ × 𝒮 × 𝒜 => z.2.1 = sₜ)) hC)]
-  simp_rw [Integral_MulIte.eq.MulKroneckerDeltaIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  simp_rw [Integral_MulIteEq12.eq.MulKroneckerDelta.All_LeNorm.StronglyMeasurable
     (M := M) hg hC θ sₜ]
   have h₂ : ∀ y', (KroneckerDelta y' sₜ : ℝ) * ∫ z, g z ∂(M.stageK θ y') =
       (KroneckerDelta y' sₜ : ℝ) * ∫ z, g z ∂(M.stageK θ sₜ) := by

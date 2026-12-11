@@ -1,6 +1,7 @@
 import Lemma.Bool.SEq.of.SEq.SEq
 import Lemma.Vector.GetUnflatten.as.ArraySlice
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Bool
 
 
@@ -25,10 +26,10 @@ private lemma Fun
   {v : Fin N → α}
   {v' : Fin (m * n) → α}
 -- given
-  (h : v'.SEq v)
+  (h : v' ＝ v)
   (i : Fin m) :
 -- imply
-  Function.SEq v'.unflatten[i] (v.array_slice (i * n) n) := by
+  v'.unflatten[i] ＝ v.array_slice (i * n) n := by
 -- proof
   apply SEq.of.SEq.SEq (Vector := fun k => Fin k → α)
     (c := v'.array_slice (i * n) n)

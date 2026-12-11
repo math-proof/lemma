@@ -1,6 +1,7 @@
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Bool.SEqCast.of.Eq
 import Lemma.Vector.GetCast.eq.Get.of.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open List Vector Bool Nat
 
 
@@ -25,7 +26,7 @@ private lemma Fun
   (v : Fin s.prod → α)
   (d : ℕ) :
 -- imply
-  Function.SEq (Function.flatten (v.splitAt d)) v := by
+  Function.flatten (v.splitAt d) ＝ v := by
 -- proof
   have h_eq : s.prod = (s.take d).prod * (s.drop d).prod := Prod.eq.MulProdS s d
   have h_flat : Function.flatten (v.splitAt d) =

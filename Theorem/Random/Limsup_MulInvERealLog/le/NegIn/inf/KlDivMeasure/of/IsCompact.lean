@@ -2,7 +2,7 @@ module
 
 public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
 public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Lemma.Random.Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Data.EReal.Inv
@@ -76,7 +76,7 @@ public theorem openRate
       ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
         (fun ω => if hn : 0 < n then
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         else μ.toProbabilityMeasure)
         (Measure.pi fun _ : Fin n => μ)) (U ∩ K))) atTop ≤ -↑t :=
 -- proof
@@ -85,7 +85,7 @@ by
     @Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
       (fun ω => if hn : 0 < n then
         (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       else μ.toProbabilityMeasure)
       (Measure.pi fun _ : Fin n => μ)
   show ∃ U : Set (ProbabilityMeasure α), IsOpen U ∧ ν ∈ U ∧
@@ -152,7 +152,7 @@ public theorem Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompa
     ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
         (fun ω => if hn : 0 < n then
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         else μ.toProbabilityMeasure)
         (Measure.pi fun _ : Fin n => μ)) K)) atTop ≤
     -(⨅ ν ∈ K, (klDiv (ν : Measure α) μ : EReal)) :=
@@ -162,7 +162,7 @@ by
     @Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
       (fun ω => if hn : 0 < n then
         (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       else μ.toProbabilityMeasure)
       (Measure.pi fun _ : Fin n => μ)
   show limsup (fun n => ((n : ℕ) : EReal)⁻¹ * ENNReal.log (law n K)) atTop ≤

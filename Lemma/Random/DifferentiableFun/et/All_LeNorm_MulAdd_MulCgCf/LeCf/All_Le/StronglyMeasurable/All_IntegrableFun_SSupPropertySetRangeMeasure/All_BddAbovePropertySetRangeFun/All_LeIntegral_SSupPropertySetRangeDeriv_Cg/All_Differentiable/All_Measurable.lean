@@ -1,7 +1,7 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Probability.Kernel.MeasurableIntegral
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Real.HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
@@ -145,7 +145,7 @@ private lemma main
           (∫ ρ, f (ρ, sₜ, u) ∂(M.reward (sₜ, u))) ∂ReferenceMeasure.measure :=
       funext fun θ => by
         change ∫ z, f z ∂(M.stageK θ sₜ) = _
-        rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ sₜ]
         simp [smul_eq_mul]
     rw [e]

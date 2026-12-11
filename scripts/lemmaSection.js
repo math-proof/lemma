@@ -1103,6 +1103,12 @@ function pickSection(sigNode, sections, extra = {}) {
   if (concl && tokens.has("ℝ") && hasNode(concl, (n) => cls(n) === "Lean_lim")) add("Real", 3);
   if (concl && tokens.has("ℝ") && hasNode(concl, (n) => cls(n) === "LeanArgsSpaceSeparated" && cls(n.args?.[0]) === "LeanToken" && /^(sSup|sInf)$/.test(n.args[0].text || "") &&
       hasNode(n.args[1], (m) => cls(m) === "LeanToken" && m.text === "''"))) add("Real", 3);
+  // Postfix `ᵀ` (`LeanTranspose`) is a matrix identity. `ℝ` on a `Fin d → ℝ`
+  // carrier is only the scalar field, so it must not outrank Matrix.
+  if (concl && scores.has("Matrix") && hasNode(concl, (n) => cls(n) === "LeanTranspose")) {
+    add("Matrix", 6);
+    if ((scores.get("Real") ?? 0) > 1) scores.set("Real", 1);
+  }
   const existing = new Set(sections);
   const sigScore = (s) => (scores.get(s) ?? 0) - (importAdded.get(s) ?? 0);
   const rank = (s) => [scores.get(s) ?? 0, depths.get(s) ?? -1];

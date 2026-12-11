@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
@@ -23,7 +23,7 @@ private lemma main
     ∫ (aₜ : 𝒜), (M.prob θ sₜ aₜ * ∫ ρ, f (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)))
       ∂μ.measure := by
 -- proof
-  rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity (M := M) h₀ h₁ θ]
+  rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable (M := M) h₀ h₁ θ]
   simp [smul_eq_mul]
 
 

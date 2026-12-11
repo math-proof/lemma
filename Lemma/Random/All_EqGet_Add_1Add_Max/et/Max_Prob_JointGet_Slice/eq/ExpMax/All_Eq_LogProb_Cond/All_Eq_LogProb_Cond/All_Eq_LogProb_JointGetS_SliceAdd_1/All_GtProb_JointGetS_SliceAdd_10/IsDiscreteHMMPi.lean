@@ -1,4 +1,4 @@
-import Lemma.Random.IsHiddenMarkovPr.of.CondIndep.CondIndep
+import Lemma.Random.IsHiddenMarkovPrPi.IsDiscreteHMMPi
 import Syntax.Order.Max
 import Def.Function.Type
 import Instance.Algebra.BigOperators.Reduced.Part3
@@ -7,7 +7,7 @@ import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Finset.SupUniv.eq.SupUnivSupUnivSnoc
 import Lemma.Finset.SupAdd.eq.AddSup
 import Lemma.Random.All_FunctionAll_Eq.IsHiddenMarkovFacPi
-import Lemma.Random.IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr
+import Lemma.Random.IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi
 import Instance.GetElem.FunctionNat.Nat.Type.Fun_True
 open Fin Finset MeasureTheory Measure Random IsDiscreteHMM Fun
 open scoped ENNReal.ToRealCoe
@@ -93,7 +93,7 @@ private lemma main
       (ENNReal.div_lt_top (measure_ne_top _ _) (fun h0 => hne (measure_mono_null Set.inter_subset_right h0))).ne
   obtain ⟨P, hPdef⟩ : ∃ P : ℕ → (ℕ → Y) → ℝ, ∀ t (ys : ℕ → Y), P t ys = (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ) := ⟨fun t ys => (ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = ys[:t + 1]) : ℝ), fun _ _ => rfl⟩
   have h₁ : ∀ t (ys : ℕ → Y), P t ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
-  have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFac.of.All_Eq.IsHiddenMarkovPr (IsHiddenMarkovPr.of.CondIndep.CondIndep h₀) hPdef
+  have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀) hPdef
   have h₂ : ∀ t (ys : ℕ → Y), s t ys = (P t ys).log := fun t ys => by rw [h₂, hPdef]
   have hpre := All_FunctionAll_Eq.IsHiddenMarkovFacPi h₀
   have he : ∀ (t : ℕ) (a : Y),

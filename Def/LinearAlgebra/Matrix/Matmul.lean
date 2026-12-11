@@ -105,6 +105,50 @@ def Tensor.tensordot [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, n])) (
   else
     matmul X Y (by grind)
 
+/-- Same tensor dot product as `Tensor.tensordot`, indexed by `Fin`. -/
+def NDArray.tensordot [Mul α] [Add α] [Zero α]
+    (X : NDArray α (s ++ [m, n]))
+    (Y : NDArray α (s' ++ [n, k])) :
+    NDArray α (broadcast_shape s s' ++ [m, k]) :=
+  if h : s.length < s'.length then
+    let X := X.reshape (s'.take (s'.length - s.length) ++ s ++ [m, n]) (by simp)
+    cast (congrArg (NDArray α) (by
+      simp [broadcast_shape]
+      split_ifs with h_l h_u
+      .
+        grind
+      .
+        grind
+      .
+        simp
+        rw [Append_Append.eq.AppendAppend]
+        apply Append.of.Eq
+        rw [ZipWith_Append.eq.AppendZipWithS]
+        apply Append.of.Eq
+        simp
+    ))
+    (NDArray.matmul X Y (by grind))
+  else if h : s.length > s'.length then
+    let Y := Y.reshape (s.take (s.length - s'.length) ++ s' ++ [n, k]) (by simp)
+    cast (congrArg (NDArray α) (by
+      simp [broadcast_shape]
+      split_ifs with h_l h_u
+      .
+        grind
+      .
+        grind
+      .
+        simp
+        rw [Append_Append.eq.AppendAppend]
+        apply Append.of.Eq
+        rw [ZipWith__Append.eq.AppendZipWithS]
+        apply Append.of.Eq
+        simp
+    ))
+    (NDArray.matmul X Y (by grind))
+  else
+    NDArray.matmul X Y (by grind)
+
 /--
 perform matrix multiplication between two tensors like
 [torch.einsum](https://docs.pytorch.org/docs/stable/generated/torch.einsum.html)

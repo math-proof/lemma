@@ -1,5 +1,5 @@
 import Lemma.Random.Pnkd.eq.Integral
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Real.Norm_Eq12.le.One
 import Lemma.Real.StronglyMeasurable_Eq12
 import Class.Dynamics.MarkovDecisionProcess
@@ -23,7 +23,7 @@ private lemma main
 -- proof
   rw [Pnkd.eq.Integral (M := M) θ 0 sₜ y]
   change ∫ z, (if z.2.1 = y then (1:ℝ) else 0) ∂(M.stageK θ sₜ) = _
-  rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
     (M := M) (Real.StronglyMeasurable_Eq12 y) (Norm_Eq12.le.One y) θ sₜ]
   have hinter : ∀ u, ∫ ρ, (if sₜ = y then (1:ℝ) else 0) ∂(M.reward (sₜ, u) : Measure ℝ) =
       if sₜ = y then 1 else 0 := by

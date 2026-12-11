@@ -1,7 +1,4 @@
-import Def.Dynamics.PolicyTrajectory.ContinuousAction
-import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
-import Initialize.Tactic.Attr.Basic
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Real
 
 
@@ -12,7 +9,7 @@ Every real function of a measurable finite-valued random variable is integrable:
 private lemma main
   [MeasurableSpace 𝒮] [ReferenceMeasure 𝒜]
   [MeasurableSpace B] [MeasurableSingletonClass B] [Fintype B]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {X : (ℕ → ℝ × 𝒮 × 𝒜) → B}
 -- given
   (hX : Measurable X)
@@ -28,4 +25,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-11-18
+-- updated on 2026-12-11

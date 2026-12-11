@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Measure.Module
@@ -20,7 +20,7 @@ private lemma main
 -- imply
   Measurable (fun ω : Fin n → α =>
     (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-      IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)) := by
+      IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)) := by
 -- proof
   refine Measurable.subtype_mk ?_
   refine Measure.measurable_of_measurable_coe _ fun s hs => ?_

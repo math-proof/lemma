@@ -1,5 +1,5 @@
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
@@ -217,7 +217,7 @@ private lemma main
       ∫ z, clip z.1 (-R) R ∂(M.stageK θ y) = M.Wkd R θ 0 y := by
     intro y
     have e :=
-      Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hf hCb θ y
     refine e.trans ?_
     simp only [Model.Wkd, Model.rkd, smul_eq_mul]

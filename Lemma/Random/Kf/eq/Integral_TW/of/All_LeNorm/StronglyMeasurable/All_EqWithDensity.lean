@@ -1,5 +1,5 @@
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
-import Lemma.Random.Integral.eq.Integral.of.All_LeNorm.StronglyMeasurable
+import Lemma.Random.Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
@@ -35,7 +35,7 @@ private lemma main
   have hKf :=
     StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
       (M := M) hf hC θ j
-  rw [hK, Integral.eq.Integral.of.All_LeNorm.StronglyMeasurable hKf.1 hKf.2]
+  rw [hK, Integral.All_LeNorm.StronglyMeasurable hKf.1 hKf.2]
 
 
 -- created on 2026-11-13

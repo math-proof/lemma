@@ -1,6 +1,7 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Instance.Data.Fin.Exp
 import Instance.Data.Vector.Functions
+import Instance.HEqual.FunctionFin.FunctionFin
 open Bool Exp
 
 
@@ -31,10 +32,10 @@ private lemma Fun
   (h : n = n')
   (x : Fin n → α) :
 -- imply
-  Function.SEq (exp (cast (congrArg (fun k => Fin k → α) h) x)) (exp x) := by
+  exp (cast (congrArg (fun k => Fin k → α) h) x) ＝ exp x := by
 -- proof
   cases h
-  simp [Function.SEq]
+  exact ⟨rfl, HEq.rfl⟩
 
 
 -- created on 2025-11-29

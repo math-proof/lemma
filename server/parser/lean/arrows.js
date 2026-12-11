@@ -162,9 +162,14 @@ export class Lean_rightarrow extends LeanBinary {
 
     static input_priority = 25;
 
-    /** `α → β` is the function former: the fingerprint head is `Function`, not `Rightarrow`. */
+    /**
+     * `P → Q` between propositions is implication (`Imp`); data arrows such as
+     * `Ω → ℝ` remain `Function`. Check the operands directly: this node's own
+     * `isProp` defaults unknown tokens to `Prop` for declaration classification,
+     * which is too permissive here.
+     */
     get pathToken() {
-        return 'Function';
+        return this.lhs?.isProp?.({}) && this.rhs?.isProp?.({}) ? 'Imp' : 'Function';
     }
 
     /** `→ₗ` / `→L` / `→ₐ` / `→+*` — subscript letter or bundled-hom suffix. */

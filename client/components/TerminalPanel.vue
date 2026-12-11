@@ -238,8 +238,7 @@ const self = new Vue({
 			this._fitT = setTimeout(() => { this._fitT = null; this.fitTerminal(); }, 50);
 		},
 
-		/* Coming back to this tab: reconnect if the socket died while the page
-		   was hidden, then refit. htop repaints on the size signal. */
+		/* Reconnect if needed and refit to the visible viewport. */
 		onPageVisibility() {
 			if (document.hidden) {
 				if (this._fitT) { clearTimeout(this._fitT); this._fitT = null; }
@@ -251,7 +250,7 @@ const self = new Vue({
 				if (this._reconnectT) { clearTimeout(this._reconnectT); this._reconnectT = null; }
 				this._connectPty(this._xterm);
 			}
-			requestAnimationFrame(() => this.fitTerminal(true));
+			requestAnimationFrame(() => this.fitTerminal());
 		},
 
 		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
@@ -267,7 +266,7 @@ const self = new Vue({
 			this.destroyTerminal();
 			this._closing = false;
 			this._sessionEnded = false;
-			this._replayTerminal = true;
+			this._terminalOutputOffset = 0;
 			if (!this._termSid) this._termSid = this.readTerminalSessionId();
 			this.termConnecting = true;
 
@@ -328,46 +327,54 @@ const self = new Vue({
 			this.termConnecting = true;
 
 			ws.onopen = () => {
+				if (this._ws !== ws) return;
 				this.termConnecting = false;
 				this._reconnects = 0;
 				this._ptyCols = 0;
 				this._ptyRows = 0;
 				try {
-					ws.send(JSON.stringify({ type: 'attach', replay: !!this._replayTerminal }));
-					this._replayTerminal = false;
+					const offset = this._terminalOutputOffset;
+					ws.send(JSON.stringify({ type: 'attach', offset, replay: offset === 0 }));
 				} catch { /* onclose will retry */ }
 				this.fitTerminal();
 			};
 			ws.onmessage = (e) => {
+				if (this._ws !== ws) return;
 				const data = e.data;
 				if (typeof data === 'string') {
 					let control = null;
 					try { control = JSON.parse(data); } catch { /* plain text */ }
+					if (control?.type === 'resync' && Number.isSafeInteger(control.offset) && control.offset >= 0) {
+						this._terminalOutputOffset = control.offset;
+						// Reset after any queued writes and before the replay is parsed.
+						term.write('', () => term.reset());
+						return;
+					}
 					if (control?.type === 'exit') {
 						this._sessionEnded = true;
-						this._replayTerminal = false;
 						term.write(`\r\n[terminal session ended: ${control.reason || 'pty exited'}]\r\n`);
 						return;
 					}
 					term.write(data);
-				} else term.write(new Uint8Array(data));
+				} else {
+					const bytes = new Uint8Array(data);
+					term.write(bytes);
+					this._terminalOutputOffset += bytes.byteLength;
+				}
 				this._schedulePromptScan();
 			};
 			ws.onerror = () => {
-				this.termConnecting = false;
+				if (this._ws === ws) this.termConnecting = false;
 			};
 			ws.onclose = () => {
-				this.termConnecting = false;
 				// A close from destroyTerminal(), or from a socket we already replaced.
 				if (this._ws !== ws) return;
+				this.termConnecting = false;
 				this._ws = null;
 				if (this._closing || this._xterm !== term || this._sessionEnded) return;
 				const n = (this._reconnects || 0) + 1;
 				this._reconnects = n;
-				// The shell is still running. Resetting xterm and writing a
-				// reconnect line drops htop's alternate screen, and the next
-				// refresh paints over that line. Leave the last frame; the
-				// size signal after reconnect makes htop redraw it.
+				// Keep xterm's screen and resume the PTY stream at its last byte.
 				this.termConnecting = true;
 				const delay = document.hidden ? 0 : Math.min(5000, 400 * n);
 				this._reconnectT = setTimeout(() => {
@@ -397,7 +404,7 @@ const self = new Vue({
 		},
 		/* Reflow xterm to the panel viewport. Called on open, panel resize,
 		   maximize toggle, and window resize. */
-		fitTerminal(force) {
+		fitTerminal() {
 			if (document.hidden) return;
 			if (this._fit && this._xterm) {
 				// A tab switch can report a collapsed viewport before
@@ -408,14 +415,11 @@ const self = new Vue({
 					return;
 				try { this._fit.fit(); } catch { /* host not laid out yet */ }
 				this._renderTermDots();
-				this._sendPtySize(!!force);
+				this._sendPtySize();
 			}
 		},
-		/* Tell the PTY the grid xterm just fitted. htop redraws on that signal
-		   instead of painting the launch size over a resized viewport.
-		   `force` sends the size even when the numbers did not change, so a
-		   tab that was hidden still gets a repaint. */
-		_sendPtySize(force) {
+		/* Tell the PTY when xterm's grid changes. */
+		_sendPtySize() {
 			const ws = this._ws;
 			if (!ws || ws.readyState !== 1 || !this._fit || !this._fit.proposeDimensions) return;
 			const dims = this._fit.proposeDimensions();
@@ -423,7 +427,7 @@ const self = new Vue({
 			const cols = Math.max(2, Math.min(300, dims.cols | 0));
 			const rows = Math.max(2, Math.min(200, dims.rows | 0));
 			if (this._ptyCols && this._ptyRows && (cols < 20 || rows < 6)) return;
-			if (!force && this._ptyCols === cols && this._ptyRows === rows) return;
+			if (this._ptyCols === cols && this._ptyRows === rows) return;
 			this._ptyCols = cols;
 			this._ptyRows = rows;
 			const buf = new Uint8Array(5);

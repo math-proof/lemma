@@ -1,6 +1,6 @@
 module
 import Theorem.EReal.Le_Neg.of.All_Le_Neg
-import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 import Theorem.Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompact
 import Lemma.Random.LowerSemicontinuous_KlDivMeasure
 import Lemma.Random.Measurable.of.Gt_0
@@ -44,14 +44,14 @@ private lemma tight
       ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
         (fun ω => if hn : n > 0 then
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         else μ.toProbabilityMeasure)
         (Measure.pi fun _ : Fin n => μ)) Γᶜ)) atTop ≤ -↑M := by
 -- proof
   let emp (n : ℕ) (ω : Fin n → α) : ProbabilityMeasure α :=
     if hn : n > 0 then
       (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-        IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+        IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
     else
       μ.toProbabilityMeasure
   let law (n : ℕ) : Measure (ProbabilityMeasure α) :=
@@ -197,7 +197,7 @@ private lemma tight
     have hemp : Measurable (emp n) := by
       let rhs : (Fin n → α) → ProbabilityMeasure α :=
         fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       suffices heq : emp n = rhs from heq ▸ Measurable.of.Gt_0 (α := α) hn
       funext ω
       unfold emp
@@ -217,7 +217,7 @@ private lemma tight
         (n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i) := by
         have hempω : emp n ω =
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α) := by
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α) := by
           unfold emp
           exact dite_eq_left hn
         rw [hempω]
@@ -274,7 +274,7 @@ private lemma tight
       if hn : n > 0 then
         let rhs : (Fin n → α) → ProbabilityMeasure α :=
           fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         suffices heq : emp n = rhs from heq ▸ Measurable.of.Gt_0 (α := α) hn
         funext ω
         unfold emp
@@ -444,7 +444,7 @@ private lemma closedBound
     ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
       (fun ω => if hn : n > 0 then
         (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       else μ.toProbabilityMeasure)
       (Measure.pi fun _ : Fin n => μ)) F)) atTop ≤
     -⨅ ν ∈ F, (klDiv (ν : Measure α) μ : EReal) := by
@@ -452,7 +452,7 @@ private lemma closedBound
   let emp (n : ℕ) (ω : Fin n → α) : ProbabilityMeasure α :=
     if hn : n > 0 then
       (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-        IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+        IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
     else
       μ.toProbabilityMeasure
   let law (n : ℕ) : Measure (ProbabilityMeasure α) :=
@@ -554,7 +554,7 @@ private lemma main
       @Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
         (fun ω => if hn : n > 0 then
           (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-            IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+            IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
         else μ.toProbabilityMeasure)
         (Measure.pi fun _ : Fin n => μ))
     (fun ν : ProbabilityMeasure α => klDiv (ν : Measure α) μ) := by

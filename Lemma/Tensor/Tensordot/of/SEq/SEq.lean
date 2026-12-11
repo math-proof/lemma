@@ -1,5 +1,5 @@
 import Lemma.Bool.HEq.of.SEq
-import Instance.LinearAlgebra.Matrix.Matmul
+import Def.LinearAlgebra.Matrix.Matmul
 open Bool
 
 
@@ -25,5 +25,28 @@ private lemma main
   .
     apply HEq.of.SEq h_B
 
+@[path]
+private lemma ndarray
+  [Mul α] [Zero α] [Add α]
+  {A : NDArray α (s ++ [m, n])}
+  {A' : NDArray α (s ++ [m, n'])}
+  {B : NDArray α (s' ++ [n, k])}
+  {B' : NDArray α (s' ++ [n', k])}
+-- given
+  (h_A : SEq (Vector := fun shape => NDArray α shape) A A')
+  (h_B : SEq (Vector := fun shape => NDArray α shape) B B') :
+-- imply
+  A.tensordot B = A'.tensordot B' := by
+-- proof
+  congr 1
+  .
+    have h_A := h_A.left
+    simp_all
+  .
+    apply HEq.of.SEq h_A
+  .
+    apply HEq.of.SEq h_B
+
 
 -- created on 2026-07-10
+-- updated on 2026-12-11

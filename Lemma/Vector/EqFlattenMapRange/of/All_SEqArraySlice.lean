@@ -1,5 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.EqFlattenMapRange.of.All_EqGetUnflatten
+import Instance.HEqual.FunctionFin.FunctionFin
 open Bool Vector
 
 
@@ -29,7 +30,7 @@ private lemma Fun
   {v : Fin (m * n) → α}
   {u : Fin m → Fin n → α}
 -- given
-  (h : ∀ i : Fin m, Function.SEq (v.array_slice (i * n) n) u[i]) :
+  (h : ∀ i : Fin m, v.array_slice (i * n) n ＝ u[i]) :
 -- imply
   Function.flatten (Function.map (Function.range m) u) = v := by
 -- proof

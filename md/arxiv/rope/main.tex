@@ -49,7 +49,7 @@ pairing:
 layouts:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.Rotary'.eq.MulMul_Rotary}{$R'=P^\top RP$}\\[0.25em]
 realization:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}{kernel},
+\href{http://www.lemma.cn/lean/?lemma=Matrix.HEqualMulVecRotary}{kernel},
 \quad
 additive:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.Mul_Rotary.eq.RotaryAdd}{group law},
@@ -145,7 +145,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Matrix.Rotary'.eq.Rotary}
     states the entrywise form.
   \item \textbf{Realization.}
-    \lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}:
+    \lmod{Matrix.HEqualMulVecRotary}:
     equation~\eqref{eq:impl-intro} for the Hugging Face matrix.
   \item \textbf{Orthogonality.}
     \lmod{Matrix.MulT_Rotary.eq.Eye}:
@@ -160,7 +160,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     equation~\eqref{eq:roformer-rel} for free angle vectors,
     \((\rot(\alpha)\,q)^\top(\rot(\beta)\,k)=q^\top\rot(\beta-\alpha)\,k\).
     The same transpose product on the RoFormer layout is
-    \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}:
+    \lmod{Real.MulT_Rotary'.eq.Rotary'Sub}:
     \(\rot'(\alpha)^\top\rot'(\beta)=\rot'(\beta-\alpha)\).
   \item \textbf{Relative attention.}
     \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}:
@@ -417,14 +417,14 @@ The kernel form uses one cosine, one sine, and a half-swap.
 
 \begin{theorem}[Realization]
 \label{thm:real}
-\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}.
+\lmod{Matrix.HEqualMulVecRotary}.
 Let \(\alpha\in\R^d\) and \(x\in\R^{d+d}\), and write
 \[
-  x_0 := \mathrm{cast}(x_{[:d]}),\qquad
-  x_1 := \mathrm{cast}(x_{[d:]}),
+  x_0 := x_{[:d]},\qquad
+  x_1 := x_{[d:]},
 \]
-where the casts transport the dependent slice shapes along
-\lmod{List.ConsLengthSlice.eq.List}.
+for its two halves.
+The Lean statement uses heterogeneous multiplication and addition, which resize their operands to the maximum length internally; once the two slice lengths resolve to \(d\), the result has length \(d+d\), and the statement's heterogeneous equality becomes ordinary equality.
 Then
 \begin{equation}
   \label{eq:real}
@@ -436,14 +436,16 @@ Then
 \end{equation}
 \end{theorem}
 
-The proof first identifies \(x=x_0\concat x_1\) up to the library's shape-cast equality \(\simeq\), then applies the already-split identity
+The proof first identifies \(x=x_0\concat x_1\); the cast along
+\lmod{List.ConsLengthSlice.eq.List} is still used inside the proof when identifying the two slice appends.
+It then applies the already-split identity
 \lmod{Matrix.MulRotary_Append.eq.AddMulSAppend}:
 unfold Definition~\ref{def:rot}, multiply the four blocks against \(x_0\concat x_1\), and reassemble the concatenations.
 The identity \((-x_1)\concat x_0\) is exactly \texttt{rotate\_half} in Hugging Face Transformers~\cite{huggingface_rope_utils}.
 Theorem~\ref{thm:real} is therefore the certificate that the kernel and the Hugging Face matrix are the same map.
 The interleaved matrix \(\rot'\) is recovered afterwards by Theorem~\ref{thm:conj}.
 
-The interleaved layout carries the same kernel with half-duplication replaced by pairwise duplication and \texttt{rotate\_half} by the pairwise swap-and-negate~$J$ (\lmod{Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet}).
+The interleaved layout carries the same kernel with half-duplication replaced by pairwise duplication and \texttt{rotate\_half} by the pairwise swap-and-negate~$J$ (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}).
 
 \section{Orthogonality}
 \label{sec:orth}
@@ -503,7 +505,7 @@ Lemma~\ref{lem:R0} finishes the argument.
 \end{proof}
 
 A corollary, combining Lemma~\ref{lem:neg-T} and Theorem~\ref{thm:orth}, is the left inverse in the opposite order
-(\lmod{Matrix.EqMulRotaryS__1}):
+(\lmod{Real.EqMulRotaryS_1}):
 \begin{equation}
   \rot(-\alpha)\,@\,\rot(\alpha) = \eye_{d+d}.
 \end{equation}
@@ -521,7 +523,7 @@ Each follows from the corresponding identity for~\(\rot\) by conjugation (Theore
 
 \begin{theorem}[Transpose product]
 \label{thm:dotT}
-\lmod{Matrix.MulT_Rotary.eq.Rotary__Sub}.
+\lmod{Real.MulT_Rotary.eq.RotarySub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot(\alpha)^\top @ \rot(\beta) = \rot(\beta-\alpha).
@@ -544,7 +546,7 @@ The RoFormer matrix satisfies the same law by conjugation.
 
 \begin{theorem}
 \label{thm:dotTp}
-\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
+\lmod{Real.MulT_Rotary'.eq.Rotary'Sub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot'(\alpha)^\top @ \rot'(\beta) = \rot'(\beta-\alpha).
@@ -586,7 +588,7 @@ Then
   \rot(\theta_t)^\top @ \rot(\theta_k) = \rot(\theta_{k-t}).
 \end{equation}
 The same arithmetic on the RoFormer layout, phrased for the offsets \(t\le k\) of a fixed \(\tau\), is
-\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}:
+\lmod{Real.MulT_Rotary'SMul.eq.Rotary'SMulSub.Le}:
 \((\rot'(t\tau))^\top @ \rot'(k\tau)=\rot'((k-t)\tau)\).
 \end{proposition}
 
@@ -631,7 +633,7 @@ equation~\eqref{eq:pair-lean} holds.
 
 \begin{proof}
 The statement is proved in Lean as a matrix identity: it instantiates the general
-\lmod{Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective}
+\lmod{Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective}
 lemma.
 Mathematically the identity is the following chain.
 First, a vector--matrix product may be moved across the inner product:
@@ -803,7 +805,7 @@ Interactive visualizations of the public statements:
   \item RoFormer matrix:
     \lmod{Matrix.Rotary'.eq.Rotary}
   \item Realization:
-    \lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}
+    \lmod{Matrix.HEqualMulVecRotary}
   \item Additive group law:
     \lmod{Matrix.Mul_Rotary.eq.RotaryAdd}
   \item Orthogonality:
@@ -827,18 +829,18 @@ Module & Content \\
 \texttt{Matrix.Interleave.eq.KroneckerDelta\_ToSplit} & Definition~\ref{def:P} \\
 \texttt{Matrix.Rotary'.eq.MulMul\_Rotary} & Theorem~\ref{thm:conj} \\
 \texttt{Matrix.Rotary'.eq.Rotary} & Theorem~\ref{thm:entry} \\
-\texttt{Matrix.MulRotary.eq.AddMul\_CosAppend\_\_MulAppendFunS\_\_Sin} & Theorem~\ref{thm:real} \\
+\texttt{Matrix.HEqualMulVecRotary} & Theorem~\ref{thm:real} \\
 \texttt{Matrix.RotaryNeg.eq.TRotary} & Lemma~\ref{lem:neg-T} \\
 \texttt{Matrix.EqRotary01} & Lemma~\ref{lem:R0} \\
 \texttt{Matrix.EqRotary'01} & \(\rot'(0)=\eye\) \\
 \texttt{Matrix.MulT\_Rotary.eq.Eye} & Theorem~\ref{thm:orth} \\
-\texttt{Matrix.EqMulRotaryS\_\_1} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
-\texttt{Matrix.MulT\_Rotary.eq.Rotary\_\_Sub} & Theorem~\ref{thm:dotT} \\
+\texttt{Real.EqMulRotaryS\_1} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
+\texttt{Real.MulT\_Rotary.eq.RotarySub} & Theorem~\ref{thm:dotT} \\
 \texttt{Matrix.MulT\_Rotary'.eq.Rotary'\_\_Sub} & Theorem~\ref{thm:dotTp} \\
 \texttt{Matrix.Mul\_Rotary.eq.RotaryAdd} & Theorem~\ref{thm:add} \\
 \texttt{Matrix.Sub\_Get.eq.Get\_Sub.of.Eq\_Stack\_SMul.Ge} & \(\theta_k-\theta_t=\theta_{k-t}\) \\
 {\footnotesize\lmod{Matrix.MulT_RotaryGet.eq.RotaryGet_Sub.of.Eq_Stack_SMul.Ge}} & Proposition~\ref{prop:eqdott} \\
-{\footnotesize\lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub.of.SMul.Ge}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
+{\footnotesize\lmod{Real.MulT_Rotary'SMul.eq.Rotary'SMulSub.Le}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul}} & Lemma~\ref{lem:ite} \\
 \texttt{Matrix.MulDotMul\_\_Rotary.eq.Dot\_MulRotarySub} & Theorem~\ref{thm:pair} \\
 {\footnotesize\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft} \\
@@ -856,29 +858,29 @@ Figure~\ref{fig:deps} lists the import graph of the headline modules.
 \begin{verbatim}
 Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS
 |-- Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub
-|   `-- Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub...
+|   `-- Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub...
 `-- Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul
     |-- Matrix.Sub_Get.eq.Get_Sub.of.Eq_Stack_SMul.Ge
     `-- Matrix.RotaryNeg.eq.TRotary
 
 Matrix.Mul_Rotary.eq.RotaryAdd
-|-- Matrix.MulT_Rotary.eq.Rotary__Sub
+|-- Real.MulT_Rotary.eq.RotarySub
 `-- Matrix.RotaryNeg.eq.TRotary
 
 Matrix.MulT_Rotary.eq.Eye
-|-- Matrix.MulT_Rotary.eq.Rotary__Sub
+|-- Real.MulT_Rotary.eq.RotarySub
 `-- Matrix.EqRotary01
 
-Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin
+Matrix.HEqualMulVecRotary
 `-- Matrix.MulRotary_Append.eq.AddMulSAppend
 
 Matrix.Rotary'.eq.MulMul_Rotary
 |-- Matrix.Rotary'.eq.Rotary
 `-- Matrix.Rotary.eq.Mul{Cos,Sub,MulSin,MulNegSin}_*KroneckerDelta (four quadrants)
 
-Matrix.MulT_Rotary'.eq.Rotary'__Sub
+Real.MulT_Rotary'.eq.Rotary'Sub
 |-- Matrix.Rotary'.eq.MulMul_Rotary
-|-- Matrix.MulT_Rotary.eq.Rotary__Sub
+|-- Real.MulT_Rotary.eq.RotarySub
 |-- Matrix.MulT_Interleave.eq.Eye
 `-- Matrix.Mul_InterleaveT.eq.Eye
 \end{verbatim}
@@ -896,8 +898,8 @@ Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\th
 
 \paragraph{Layout.}
 Both pairings are formalized (\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}, \lmod{Matrix.Rotary'.eq.Rotary}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
-Kernel realization (\lmod{Matrix.MulRotary.eq.AddMul_CosAppend__MulAppendFunS__Sin}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulRotary'.eq.Fun_IteEqModular_20SubMulS__AddMulSGet}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}) follow by conjugation.
-The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'__Sub}.
+Kernel realization (\lmod{Matrix.HEqualMulVecRotary}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}) follow by conjugation.
+The matching matrix identity on the RoFormer layout is \lmod{Real.MulT_Rotary'.eq.Rotary'Sub}.
 
 \paragraph{Frequencies.}
 Definition~\ref{def:lin} is sufficient for Lemma~\ref{lem:ite} and strictly weaker than the classical geometric schedule.

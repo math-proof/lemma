@@ -1,7 +1,7 @@
 import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
 import Lemma.Random.V.eq.V0.of.Ne0Real_Preimage.In_Ico
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
-import Lemma.Random.Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
@@ -10,7 +10,7 @@ import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral_V0.eq.Integral_V0.of.In_Ico
+import Lemma.Random.Integral_V0.In_Ico01
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel Finset Filter
 set_option maxHeartbeats 800000
@@ -280,7 +280,7 @@ private lemma main
         refine ite_congr ?_ (fun _ => rfl) (fun _ => rfl)
         simp [Preorder.frestrictLe_apply]
       have hmark :=
-        Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
           (M := M) hG hCG hg hgC θ (n := t)
       have hωk : (fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
           (if (ω t).2.1 = sₜ then (1 : ℝ) else 0) *
@@ -309,7 +309,7 @@ private lemma main
               (M.trans (ω t).2).toMeasure.bind (M.stageK θ) := by
             rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
             simp [Model.transK]
-          rw [hKw, Integral_V0.eq.Integral_V0.of.In_Ico (M := M) h₀ R θ (ω t)]
+          rw [hKw, Integral_V0.In_Ico01 (M := M) h₀ R θ (ω t)]
         else
           simp [hω]
       simp_rw [hKpt]

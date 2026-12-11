@@ -4,6 +4,7 @@ import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.EqFlattenMapRange.of.All_EqGetUnflatten
 import Lemma.Vector.GetCast.eq.Get.of.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Nat Vector Fin Bool
 
 
@@ -38,7 +39,7 @@ private lemma Fun
 -- given
   (u : Fin 1 → Fin n → α) :
 -- imply
-  Function.SEq (Function.flatten (Function.map (Function.range 1) u)) u[0] := by
+  Function.flatten (Function.map (Function.range 1) u) ＝ u[0] := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
   intro i

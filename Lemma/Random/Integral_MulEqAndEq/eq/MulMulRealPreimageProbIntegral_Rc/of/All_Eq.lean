@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulEqS.eq.MulRealPreimageSIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
@@ -74,7 +74,7 @@ private lemma main
       ∂(M.stageK θ sₜ) =
       M.prob θ sₜ aₜ * μ.measure.real {aₜ} *
         ∫ ρ, clip (ρ, sₜ, aₜ).1 (-R) R ∂(M.reward (sₜ, aₜ)) := by
-    rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hgu (LeNorm_Mul1.of.All_LeNorm
         (p := (fun z : ℝ × 𝒮 × 𝒜 => z.2.2 = aₜ)) hbound) θ sₜ]
     have hv : ∀ v,

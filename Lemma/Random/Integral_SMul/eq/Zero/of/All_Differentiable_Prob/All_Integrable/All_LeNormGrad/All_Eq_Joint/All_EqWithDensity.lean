@@ -1,10 +1,10 @@
 import Def.Analysis.Calculus.Gradient.Operators
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Integral_SMulProbFderiv_FunLog_Prob.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_EqWithDensity
+import Lemma.Real.EqIntegral_ArgsIndentedSMul_FderivRealFun_LogProb.All_BddAbovePropertySetRangeFun_NormGrad_Prob.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
-open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random
+open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Real
 
 
 /--
@@ -60,7 +60,7 @@ private lemma main
       simp only [smul_smul, mul_comm (M.prob θ y u)]
   simp_rw [hassoc]
   rw [integral_smul,
-    Integral_SMulProbFderiv_FunLog_Prob.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_EqWithDensity
+    EqIntegral_ArgsIndentedSMul_FderivRealFun_LogProb.All_BddAbovePropertySetRangeFun_NormGrad_Prob.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_DifferentiableRealFun_Prob
       h₁ h₂ hBdd θ y,
     smul_zero]
   rfl

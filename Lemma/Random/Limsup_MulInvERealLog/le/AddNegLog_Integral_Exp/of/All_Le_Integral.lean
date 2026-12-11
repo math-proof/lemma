@@ -1,6 +1,6 @@
 module
 public import Lemma.Random.PropertyMeasurePi_BraceCond_Le_Sum.le.OfRealMulExp_PowIntegral_Exp_Deriv.BoundedContinuousFunction_Real
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Lemma.Random.Measurable.of.Gt_0
 public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -63,7 +63,7 @@ private lemma main
     ((@Measure.map (Fin n → α) (ProbabilityMeasure α) _ _
       (fun ω => if hn : 0 < n then
         (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       else μ.toProbabilityMeasure)
       (Measure.pi fun _ : Fin n => μ)) F)) atTop ≤
     ((-c + log (∫ x, exp (f x) ∂μ) : ℝ) : EReal) :=
@@ -72,7 +72,7 @@ by
   let emp (n : ℕ) (ω : Fin n → α) : ProbabilityMeasure α :=
     if hn : 0 < n then
       (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-        IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+        IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
     else
       μ.toProbabilityMeasure
   let law (n : ℕ) : Measure (ProbabilityMeasure α) :=
@@ -93,7 +93,7 @@ by
     if hn : 0 < n then
       let rhs : (Fin n → α) → ProbabilityMeasure α :=
         fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-          IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α)
+          IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
       have heq : emp n = rhs := by
         funext ω
         unfold emp
@@ -123,7 +123,7 @@ by
           (n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i) := by
         have hemp : emp n ω =
             (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
-              IsProbabilityMeasure.of.Gt_0 hn⟩ : ProbabilityMeasure α) := by
+              IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α) := by
           unfold emp
           exact dite_eq_left hn
         rw [hemp]

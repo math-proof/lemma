@@ -7,7 +7,7 @@ import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Theorem.Probability.CondExpectation
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
@@ -28,7 +28,7 @@ private lemma stage_clip
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖clip w.1 (-R) R‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
   have e :=
-    Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ y
   refine e.trans ?_
   simp only [Model.Wkd, Model.rkd, smul_eq_mul]
@@ -61,7 +61,7 @@ private lemma integral_Kf_clip_stage
           ∫ w, M.Kf θ (fun w ↦ clip w.1 (-R) R) j w ∂(M.K θ z) :=
       fun z => Kf.eq.Integral.All_EqWithDensity (M := M) θ j z
     have eS :=
-      Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hsm hbd θ sₜ
     have hKindep : ∀ ρ u,
         M.K θ (ρ, sₜ, u) = M.stageK θ ∘ₘ M.trans (sₜ, u) := by
@@ -171,10 +171,10 @@ private lemma integral_phi_r_eq_Wkd
         φ x * M.Wkd R θ j x := by
     intro sₜ
     have eS :=
-      Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hfun hfunC θ sₜ
     have eS0 :=
-      Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hKf.1 hKf.2 θ sₜ
     have hinner : ∀ u,
         ∫ ρ, φ sₜ * M.Kf θ (fun w ↦ clip w.1 (-R) R) j (ρ, sₜ, u)

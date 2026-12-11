@@ -369,7 +369,14 @@ const self = new Vue({
 			var {protocol, host, pathname, search, hash} = location;
             if (pathname.match(/\/lean\//)) {
                 pathname = '/py/';
-                search = search.replace(/(?<=[.\/\\])(in|is)(?=[.\/\\])/g, m => m.capitalize());
+                const params = new URLSearchParams(search);
+                const module = params.get('lemma') ?? params.get('module');
+                if (module !== null) {
+                    params.delete('lemma');
+                    params.set('module', module.replaceAll("'", '')
+                        .replace(/(?<=[.\/\\])(in|is)(?=[.\/\\])/g, m => m.capitalize()));
+                    search = '?' + params.toString();
+                }
             }
 			return `${protocol}\/\/${host}${pathname}${search}${hash}`;
         },

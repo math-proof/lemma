@@ -6,6 +6,7 @@ import Lemma.Nat.Ne_0
 import Lemma.Rat.Div.le.Zero.of.Le_0
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.SEq.of.Eq_0.Eq_0
+import Instance.HEqual.FunctionFin.FunctionFin
 open Int Nat Rat Vector List Fin Set
 
 
@@ -58,7 +59,7 @@ private lemma Fun
   (s : Fin (m * n) → α)
   (j : Fin n) :
 -- imply
-  Function.SEq s[j : m * n : n]
+  s[j : m * n : n] ＝
     ((Function.range m).map fun i : Fin m => s[i * n + j]'(AddMul.lt.Mul i j)) := by
 -- proof
   if h_m : m = 0 then

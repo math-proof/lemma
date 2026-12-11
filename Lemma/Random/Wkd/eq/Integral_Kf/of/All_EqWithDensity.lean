@@ -1,4 +1,4 @@
-import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
@@ -30,7 +30,7 @@ private lemma main
   | zero =>
     change ∫ u, M.prob θ sₜ u * M.rkd R sₜ u ∂ReferenceMeasure.measure =
       ∫ z, clip z.1 (-R) R ∂(M.stageK θ sₜ)
-    rw [Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    rw [Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ sₜ]
     simp [smul_eq_mul, Model.rkd]
   | succ k ih =>

@@ -5,7 +5,7 @@ public import Theorem.v1.Atlas.Probability.code.CramerTheorem
 public import Theorem.v1.Atlas.Probability.code.CramerRateIDCore
 public import Theorem.v1.Atlas.Probability.code.LDPContraction
 public import Lemma.Random.SatisfiesLDP
-public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
+public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 public import Mathlib.InformationTheory.KullbackLeibler.Basic
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.Probability.Moments.Basic
@@ -1068,7 +1068,7 @@ theorem ofReal_integral_inner_radialClamp_sub_log_le_klDiv {d : ℕ}
         (∫ x, ⟪t, radialClamp R x⟫_ℝ ∂ν.toMeasure) -
             Real.log (∫ x, Real.exp (⟪t, radialClamp R x⟫_ℝ) ∂μ₀) ≤
           (klDiv ν.toMeasure μ₀).toReal :=
-      Integral_Sub_Log_Integral_Exp.le.ToRealKlDiv.of.Any_All_LeAbs.Continuous.Integrable_Llr
+      Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
         hpair.1 hpair.2 (continuous_inner_radialClamp t hR)
         ⟨‖t‖ * R, fun x => abs_inner_radialClamp_le t hR.le x⟩
     exact ENNReal.ofReal_le_of_le_toReal hDV
