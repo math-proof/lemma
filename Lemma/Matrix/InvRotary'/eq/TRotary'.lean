@@ -2,12 +2,12 @@ import Lemma.Fin.RopeEven.ne.RopeOdd
 import Lemma.Fin.Any_In_BraceRopeEven__RopeOdd
 import Lemma.Fin.InjectiveRopeEven
 import Lemma.Fin.InjectiveRopeOdd
-import Lemma.Matrix.InvRotaryOn.eq.TRotaryOn.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+import Lemma.Real.InvRotaryOn.eq.TRotaryOn.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
 import Lemma.Fin.Sum.eq.AddSumS
 import Mathlib
 import Def.FunctionFin_Real.Matrix_Fin_Real
 open Fin Matrix Real
-open scoped Matrix
+open scoped Matrix Real
 
 
 /-- The interleaved rotary matrix is invertible with inverse its transpose. -/
@@ -20,7 +20,7 @@ private lemma main
   (φ.rotary')⁻¹ = (φ.rotary')ᵀ := by
 -- proof
   simpa [Function.rotary'] using
-    InvRotaryOn.eq.TRotaryOn.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+    InvRotaryOn.eq.TRotaryOn.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
       (InjectiveRopeEven d) (InjectiveRopeOdd d) (RopeEven.ne.RopeOdd d)
       (Any_In_BraceRopeEven__RopeOdd d) Sum.eq.AddSumS φ
 

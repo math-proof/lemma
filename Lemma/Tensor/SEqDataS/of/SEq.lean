@@ -1,11 +1,5 @@
-import Theorem.SEq.IffSEqS
-import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
-import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
-import Def.Data.Tensor.Defs.Part4
+import Notation.Logic.SEq
+import Structure.Data.Tensor.Defs
 
 
 @[path]
@@ -20,5 +14,18 @@ private lemma main
   simp [SEq] at h ⊢
   aesop
 
+@[path]
+private lemma ndarray
+  {A : NDArray α s}
+  {B : NDArray α s'}
+-- given
+  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+-- imply
+  Function.SEq A.data B.data := by
+-- proof
+  simp [SEq, Function.SEq] at h ⊢
+  aesop
+
 
 -- created on 2025-05-29
+-- updated on 2026-12-11

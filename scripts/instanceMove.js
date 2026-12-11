@@ -8,7 +8,9 @@
  * declaration (plus its docstring/attributes), not the whole module. The
  * source keeps a public import of the target for non-private instances:
  * downstream declarations may use the instance through typeclass synthesis
- * without ever mentioning its generated name.
+ * without ever mentioning its generated name. When that move leaves no
+ * declaration, the source is deleted and each direct importer receives the
+ * source's public imports in its place.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,14 +23,17 @@ import { unwrappedCommand } from "./defPath.js";
 import {
   collapseBlankRun,
   ensureImport,
+  expandImportOnlyModule,
   extractDefBlock,
   insertIntoNamespaceBody,
+  isImportOnly,
   minimizeCompiled,
   moveContext,
   namespaceEndLine,
   nextSiblingLine,
   normalizeModuleHeader,
   precedingDocLine,
+  pruneEmptyParents,
 } from "./defMove.js";
 import { compileInstanceSource, instancePaths } from "./instancePath.js";
 
@@ -141,22 +146,38 @@ export function moveInstance(filePath, selector, options = {}) {
   );
   targetText = minimized.target;
   const targetImports = importEntries(targetText).map((entry) => entry.module);
+  // The last instance left only imports and comments. Delete the umbrella and
+  // give each direct importer the public imports it was seeing through it,
+  // including the instance just moved.
+  const retire = !isPrivate && isImportOnly(newSource);
+  const callers = retire ? expandImportOnlyModule(sourceModule, sourceWithImport) : null;
+  if (retire && !callers) {
+    throw new Error(`Cannot retire ${sourceModule}: an importer uses an import form that cannot be rewritten`);
+  }
 
   let buildResult = null;
   if (!options.dryRun) {
     const edits = [
       { abs: targetAbs, original: existingTarget, updated: targetText },
-      { abs, original: source, updated: sourceWithImport },
+      ...(callers ?? []),
+      { abs, original: source, updated: callers ? null : sourceWithImport },
     ];
     const applied = [];
     try {
       for (const edit of edits) {
-        fs.mkdirSync(path.dirname(edit.abs), { recursive: true });
-        fs.writeFileSync(edit.abs, edit.updated, "utf8");
+        if (edit.updated === null) {
+          fs.unlinkSync(edit.abs);
+        } else {
+          fs.mkdirSync(path.dirname(edit.abs), { recursive: true });
+          fs.writeFileSync(edit.abs, edit.updated, "utf8");
+        }
         applied.push(edit);
       }
       if (options.build !== false) {
-        const modules = [targetModule, sourceModule];
+        const modules = [
+          targetModule,
+          ...(callers ? callers.map((caller) => caller.module) : [sourceModule]),
+        ];
         const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...modules], {
           cwd: REPO_ROOT,
           encoding: "utf8",
@@ -179,6 +200,7 @@ export function moveInstance(filePath, selector, options = {}) {
       }
       throw error;
     }
+    if (callers) pruneEmptyParents(path.dirname(abs));
   }
 
   return {
@@ -192,7 +214,77 @@ export function moveInstance(filePath, selector, options = {}) {
     targetModule,
     block: trimmedBlock,
     imports: targetImports,
+    retired: callers !== null,
+    callers: callers?.map((caller) => caller.file) ?? [],
     ...(options.dryRun ? { source: sourceWithImport, target: targetText } : {}),
+    build: buildResult,
+  };
+}
+
+/**
+ * Delete an instance module that no longer declares an instance, and rewrite
+ * each direct importer to the public imports that module was re-exporting.
+ * @param {string} filePath
+ * @param {{ dryRun?: boolean, build?: boolean, buildAll?: boolean }} [options]
+ */
+export function retireImportOnlyInstance(filePath, options = {}) {
+  const abs = path.resolve(filePath);
+  const source = fs.readFileSync(abs, "utf8");
+  if (!isImportOnly(source)) {
+    throw new Error(`${filePath} still has a declaration; move the last instance instead`);
+  }
+  const sourceModule = path.relative(REPO_ROOT, abs).replace(/\.lean$/, "").replaceAll(path.sep, ".");
+  const callers = expandImportOnlyModule(sourceModule, source);
+  if (!callers) {
+    throw new Error(`Cannot retire ${sourceModule}: an importer uses an import form that cannot be rewritten`);
+  }
+  let buildResult = null;
+  if (!options.dryRun) {
+    const edits = [
+      ...callers,
+      { abs, original: source, updated: null },
+    ];
+    const applied = [];
+    try {
+      for (const edit of edits) {
+        if (edit.updated === null) fs.unlinkSync(edit.abs);
+        else fs.writeFileSync(edit.abs, edit.updated, "utf8");
+        applied.push(edit);
+      }
+      if (options.build !== false) {
+        const modules = callers.map((caller) => caller.module);
+        const result = spawnSync("lake", options.buildAll ? ["build"] : ["build", ...modules], {
+          cwd: REPO_ROOT,
+          encoding: "utf8",
+          maxBuffer: 200 * 1024 * 1024,
+        });
+        buildResult = {
+          ok: result.status === 0,
+          status: result.status,
+          output: [result.error?.message, result.stdout, result.stderr].filter(Boolean).join("\n"),
+        };
+        if (!buildResult.ok) throw new Error(`lake build failed; restoring the original files.\n${buildResult.output}`);
+      }
+    } catch (error) {
+      for (const edit of applied.reverse()) {
+        if (edit.original === null) {
+          if (fileExists(edit.abs)) fs.unlinkSync(edit.abs);
+        } else fs.writeFileSync(edit.abs, edit.original, "utf8");
+      }
+      throw error;
+    }
+    pruneEmptyParents(path.dirname(abs));
+  }
+  return {
+    retired: true,
+    dryRun: !!options.dryRun,
+    from: path.relative(REPO_ROOT, abs),
+    sourceModule,
+    callers: callers.map((caller) => ({
+      file: caller.file,
+      module: caller.module,
+      imports: importEntries(caller.updated).map((entry) => entry.line.trim()),
+    })),
     build: buildResult,
   };
 }
@@ -206,6 +298,13 @@ function renderMove(report) {
     `  source import: ${report.targetModule}`,
     report.build ? `  build: ${report.build.ok ? "ok" : "FAILED (" + report.build.status + ")"}` : "  build: skipped",
   ];
+  if (report.retired) {
+    out.push(`  ${report.dryRun ? "would retire" : "retired"} import-only source`);
+    for (const caller of report.callers || []) {
+      const file = typeof caller === "string" ? caller : caller.file;
+      out.push(`  ${report.dryRun ? "would expand" : "expanded"} imports in ${file}`);
+    }
+  }
   if (report.imports) {
     out.push("  target imports:");
     if (report.imports.length === 0) out.push("    (none)");
@@ -237,7 +336,28 @@ function cli() {
       throw new Error("Usage: node scripts/instanceMove.js --instance <name|@line> [--to <Module.Path>] [--dry-run|--no-build|--build-all] <file.lean>");
     }
     const selector = options.get("--instance");
-    if (!selector) throw new Error("instanceMove requires --instance <name|@line>");
+    if (!selector) {
+      if (isImportOnly(fs.readFileSync(path.resolve(file), "utf8"))) {
+        const retired = retireImportOnlyInstance(file, {
+          dryRun: options.has("--dry-run"),
+          build: !options.has("--no-build"),
+          buildAll: options.has("--build-all"),
+        });
+        console.log(`${retired.dryRun ? "[dry-run] " : ""}retired ${retired.from}`);
+        for (const caller of retired.callers) {
+          console.log(`  ${caller.file}`);
+          for (const line of caller.imports) console.log(`    ${line}`);
+        }
+        console.log(retired.build ? `  build: ${retired.build.ok ? "ok" : "FAILED (" + retired.build.status + ")"}` : "  build: skipped");
+        if (!retired.build || retired.build.ok) process.exitCode = 0;
+        else {
+          process.exitCode = 1;
+          console.error(retired.build.output.split("\n").slice(-30).join("\n"));
+        }
+        return;
+      }
+      throw new Error("instanceMove requires --instance <name|@line>");
+    }
     const report = moveInstance(file, selector, {
       dryRun: options.has("--dry-run"),
       build: !options.has("--no-build"),

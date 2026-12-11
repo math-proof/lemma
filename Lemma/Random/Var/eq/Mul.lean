@@ -14,11 +14,11 @@ private lemma main
   [PSpace π x]
   [PSpace π (fun ω => c * x ω)] :
 -- imply
-  𝕍𝕒𝕣 π (fun ω => c * x ω) = c ^ 2 * 𝕍𝕒𝕣 π x := by
+  Var π (fun ω => c * x ω) = c ^ 2 * Var π x := by
 -- proof
   have e : ∀ ω, (c * x ω - c * ∫ ω', x ω' ∂π) ^ 2 = c ^ 2 * (x ω - ∫ ω', x ω' ∂π) ^ 2 := fun ω => by ring
   simp only [Random.Var.eq.Integral, integral_const_mul, e]
 
 
 -- created on 2023-04-19
--- updated on 2026-11-17
+-- updated on 2026-12-11

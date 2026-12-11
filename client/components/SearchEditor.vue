@@ -117,11 +117,15 @@ const self = new Vue({
       else if (key === 'regex') this.draftRegex = !this.draftRegex;
       this.run();
     },
-    /* Enter in any field re-runs the search for this editor. */
+    /* Enter in any field re-runs this editor's search: adopt the edited
+       query/filters into the tab, then let vscode.vue run that tab's query. */
     run() {
       const q = String(this.draftQuery || '').trim();
       if (!q) return;
-      this.$parent?.onSearchEditorRun?.({
+      const p = this.$parent;
+      const ed = p?.activeSearchEditor;
+      if (!ed) return;
+      p.updateSearchEditor?.(ed.id, {
         query: q,
         options: {
           ...(this.options || {}),
@@ -132,6 +136,7 @@ const self = new Vue({
           exclude: this.draftExclude,
         },
       });
+      p.runSearchEditorQuery?.(ed.id);
     },
     /* A match row opens that file at the line (handled by vscode.vue). */
     openResult(filePath, line) {

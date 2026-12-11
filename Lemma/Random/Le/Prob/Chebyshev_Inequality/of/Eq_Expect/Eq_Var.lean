@@ -14,7 +14,7 @@ private lemma main
   [PSpace π x]
   (h₀ : MemLp x 2 π)
   (h₁ : π[x] = μ)
-  (h₂ : 𝕍𝕒𝕣 π x = σ ^ 2)
+  (h₂ : Var π x = σ ^ 2)
   (h₃ : 0 < k)
   (h₄ : 0 < σ) :
 -- imply
@@ -29,4 +29,4 @@ private lemma main
 
 
 -- created on 2023-04-18
--- updated on 2026-11-17
+-- updated on 2026-12-11

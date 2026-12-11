@@ -42,6 +42,7 @@ const INFIX = {
   Le: { op: '≤', prec: 50, assoc: 'none' },
   Ge: { op: '≥', prec: 50, assoc: 'none' },
   HEq: { op: '≍', prec: 50, assoc: 'none' },
+  HEqual: { op: '＝', prec: 50, assoc: 'none' },
   In: { op: '∈', prec: 50, assoc: 'none' },
   Subset: { op: '⊆', prec: 50, assoc: 'none' },
   Supset: { op: '⊇', prec: 50, assoc: 'none' },

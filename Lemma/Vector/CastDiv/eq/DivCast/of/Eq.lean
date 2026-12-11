@@ -1,5 +1,6 @@
-import Instance.Data.Fin.Arithmetic
-import Instance.Data.Vector.Vector
+import Instance.HDiv.Function.Type.Function
+import Initialize.Tactic.Attr.Basic
+import Instance.Data.Vector.Basic.Arithmetic
 
 
 @[path]

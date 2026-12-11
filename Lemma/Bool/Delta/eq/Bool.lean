@@ -1,4 +1,4 @@
-import Def.Analysis.SpecialFunctions.TensorFunctions
+import Def.Nat.Type.Type
 import Initialize.Tactic.Attr.Basic
 
 

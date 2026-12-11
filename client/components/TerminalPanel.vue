@@ -238,11 +238,18 @@ const self = new Vue({
 			this._fitT = setTimeout(() => { this._fitT = null; this.fitTerminal(); }, 50);
 		},
 
-		/* Coming back to this tab: refit and force a redraw. htop repaints on the size signal. */
+		/* Coming back to this tab: reconnect if the socket died while the page
+		   was hidden, then refit. htop repaints on the size signal. */
 		onPageVisibility() {
 			if (document.hidden) {
 				if (this._fitT) { clearTimeout(this._fitT); this._fitT = null; }
 				return;
+			}
+			const ws = this._ws;
+			const down = !ws || ws.readyState === WebSocket.CLOSING || ws.readyState === WebSocket.CLOSED;
+			if (down && this._xterm && !this._closing && !this._sessionEnded) {
+				if (this._reconnectT) { clearTimeout(this._reconnectT); this._reconnectT = null; }
+				this._connectPty(this._xterm);
 			}
 			requestAnimationFrame(() => this.fitTerminal(true));
 		},
@@ -357,16 +364,12 @@ const self = new Vue({
 				if (this._closing || this._xterm !== term || this._sessionEnded) return;
 				const n = (this._reconnects || 0) + 1;
 				this._reconnects = n;
-				// Drop a half-parsed htop frame before the notice. Writing the
-				// notice into the alternate screen is what overlaps the two.
-				try { term.reset(); } catch { /* disposed */ }
-				term.write('\r\n[terminal channel closed');
-				if (n > 8) {
-					term.write(' — retrying; the shell session is preserved]\r\n');
-				} else {
-					term.write(' — reconnecting]\r\n');
-				}
-				const delay = Math.min(5000, 400 * n);
+				// The shell is still running. Resetting xterm and writing a
+				// reconnect line drops htop's alternate screen, and the next
+				// refresh paints over that line. Leave the last frame; the
+				// size signal after reconnect makes htop redraw it.
+				this.termConnecting = true;
+				const delay = document.hidden ? 0 : Math.min(5000, 400 * n);
 				this._reconnectT = setTimeout(() => {
 					this._reconnectT = null;
 					if (!this._closing && this.enabled && this._xterm === term && !this._ws) this._connectPty(term);
@@ -397,6 +400,12 @@ const self = new Vue({
 		fitTerminal(force) {
 			if (document.hidden) return;
 			if (this._fit && this._xterm) {
+				// A tab switch can report a collapsed viewport before
+				// `document.hidden` flips. Reflowing xterm to that grid is what
+				// scatters htop; keep the last real size instead.
+				const dims = this._fit.proposeDimensions && this._fit.proposeDimensions();
+				if (dims && this._ptyCols && this._ptyRows && (dims.cols < 20 || dims.rows < 6))
+					return;
 				try { this._fit.fit(); } catch { /* host not laid out yet */ }
 				this._renderTermDots();
 				this._sendPtySize(!!force);
@@ -413,6 +422,7 @@ const self = new Vue({
 			if (!dims || !dims.cols || !dims.rows) return;
 			const cols = Math.max(2, Math.min(300, dims.cols | 0));
 			const rows = Math.max(2, Math.min(200, dims.rows | 0));
+			if (this._ptyCols && this._ptyRows && (cols < 20 || rows < 6)) return;
 			if (!force && this._ptyCols === cols && this._ptyRows === rows) return;
 			this._ptyCols = cols;
 			this._ptyRows = rows;

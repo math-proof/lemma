@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 public import Class.Probability.Rv
 public import Notation.Fun
 
@@ -46,7 +47,7 @@ structure StochasticMDP (𝒮 𝒜 : Type*) [MeasurableSpace 𝒮] [MeasurableSp
 
 /-- A parameterized policy `π θ sₜ aₜ = π_θ(aₜ | sₜ)` on a general (e.g. continuous) action space. -/
 structure Policy (Θ 𝒮 𝒜 : Type*) [MeasurableSpace 𝒮] [ReferenceMeasure 𝒜] where
-  π : Θ → 𝒮 → 𝒜 → ℝ
+  prob : Θ → 𝒮 → 𝒜 → ℝ
 
 /-- A policy-gradient model is a `StochasticMDP` together with a density policy
 on a general action space. -/

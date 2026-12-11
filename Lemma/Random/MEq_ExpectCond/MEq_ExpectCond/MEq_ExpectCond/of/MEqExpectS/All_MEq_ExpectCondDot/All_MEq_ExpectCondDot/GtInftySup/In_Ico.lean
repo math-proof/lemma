@@ -16,7 +16,7 @@ Bellman equations on general state / action spaces, stated with σ-algebra condi
 return given `(s[t], a[t])`, resp. `s[t]`;
 `h₅` is the Markov property: given `(s[t], a[t], s[t+1])` the future return only depends on `s[t+1]`.
 The finite-state / general-action event-conditioning specialization is
-`Random.Eq_Expect.Eq_Expect.MEq_Expect.of.Expect.All_Eq_Expect.All_MEq_Expect.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico`.
+`Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.MEqExpect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1`.
 -/
 @[path]
 private lemma main

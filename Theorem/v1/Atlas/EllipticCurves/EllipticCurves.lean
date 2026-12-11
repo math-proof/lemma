@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.EllipticCurves.code.AlgebraicGeometry.Part6
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.AlgebraicGeometry
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.AlgebraicGeometry
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.AlgebraicNumbers
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.BerlekampRabin
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.CMDefinition

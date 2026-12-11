@@ -2,7 +2,7 @@ import Lemma.Random.Integral.eq.Integral.of.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulIte.eq.MulKroneckerDeltaIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
-import Def.Analysis.SpecialFunctions.TensorFunctions
+import Def.Nat.Type.Type
 import Lemma.Real.LeNorm_Mul1.of.All_LeNorm
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory

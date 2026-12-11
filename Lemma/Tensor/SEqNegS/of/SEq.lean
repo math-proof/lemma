@@ -15,6 +15,18 @@ private lemma main
 -- proof
   apply SEqUFnS.of.SEq h
 
+@[path]
+private lemma ndarray
+  [Neg α]
+  {X : NDArray α s}
+  {Y : NDArray α s'}
+-- given
+  (h : SEq (Vector := fun shape => NDArray α shape) X Y) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape) (-X) (-Y) := by
+-- proof
+  apply SEqUFnS.of.SEq h
+
 
 -- created on 2025-12-04
--- updated on 2026-11-20
+-- updated on 2026-12-11

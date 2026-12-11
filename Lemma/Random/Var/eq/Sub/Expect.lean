@@ -14,7 +14,7 @@ private lemma main
   (hx : Integrable x π)
   (hx2 : Integrable (fun ω => x ω ^ 2) π) :
 -- imply
-  𝕍𝕒𝕣 π x = ∫ ω, x ω ^ 2 ∂π - (∫ ω, x ω ∂π) ^ 2 := by
+  Var π x = ∫ ω, x ω ^ 2 ∂π - (∫ ω, x ω ∂π) ^ 2 := by
 -- proof
   have : IsProbabilityMeasure π := PSpace.toIsProbabilityMeasure (x := x)
   have e : ∀ ω, (x ω - ∫ ω', x ω' ∂π) ^ 2 = x ω ^ 2 - (2 * (∫ ω', x ω' ∂π) * x ω - (∫ ω', x ω' ∂π) ^ 2) := fun ω => by ring
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2023-03-24
--- updated on 2026-11-17
+-- updated on 2026-12-11

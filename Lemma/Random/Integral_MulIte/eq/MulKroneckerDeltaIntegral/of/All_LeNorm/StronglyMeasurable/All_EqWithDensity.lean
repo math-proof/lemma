@@ -1,4 +1,4 @@
-import Def.Analysis.SpecialFunctions.TensorFunctions
+import Def.Nat.Type.Type
 import Lemma.Random.Integral.eq.Integral_SMul.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Real.LeNorm_Mul1.of.All_LeNorm
 import Lemma.Real.StronglyMeasurable_Eq12

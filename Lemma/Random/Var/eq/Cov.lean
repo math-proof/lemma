@@ -13,11 +13,11 @@ private lemma main
 -- given
   [PSpace π x] :
 -- imply
-  𝕍𝕒𝕣 π x = ℂ𝕠𝕧 π x x := by
+  Var π x = Cov π x x := by
 -- proof
   rw [Random.Var.eq.Integral, Random.Cov.eq.Integral]
   simp only [sq]
 
 
 -- created on 2023-04-14
--- updated on 2026-11-17
+-- updated on 2026-12-11

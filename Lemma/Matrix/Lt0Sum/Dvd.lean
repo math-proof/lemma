@@ -1,4 +1,4 @@
-import Instance.Data.Fin.Arithmetic
+import Instance.LT.FunctionFin
 import Lemma.Matrix.Lt0Sum.is.LtToNat_Min_AddAdd
 open Matrix
 

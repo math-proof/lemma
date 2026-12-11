@@ -1,5 +1,6 @@
-import Lemma.Vector.GetDiv.eq.DivGetS
-import Instance.Data.Fin.Arithmetic
+import Instance.Data.Vector.Basic.Arithmetic
+import Initialize.Tactic.Attr.Basic
+import Instance.HDiv.Function.Type.Function
 open Vector
 
 

@@ -124,7 +124,7 @@ def Expectation.Macro.rewriteNestedExpectRA
 
 /-- Walk `stx` rewriting aliasable nested `ℙ` / `𝔼` RA sugar to observation form.
 Called from every `𝔼` elaborator that builds outer aliases (including partial forms);
-`mapChildren` descends into arbitrary operators (`𝕍𝕒𝕣`, `ℂ𝕠𝕧`, apps, …), so nested
+`mapChildren` descends into arbitrary operators (`𝕍𝕒𝕣`, `Cov`, apps, …), so nested
 `𝔼[…](b | ys,*)` is rewritten whenever *some* ancestor threaded `aliases`. -/
 partial def Expectation.Macro.desugarProbRA (aliases : List (Name × Ident)) (stx : Syntax) :
     MacroM Syntax := do
@@ -271,7 +271,7 @@ def Expectation.Macro.nestBinder (xs : Array Syntax) (joint : Name) : Ident :=
 open Lean.Elab.Term in
 /-- Elaborate one `𝔼` form. `build` receives the unpacked body.
 Threads outer aliases through `desugarProbRA` so nested aliasable `ℙ` / `𝔼` RA sugar
-(anywhere under the body, including under `𝕍𝕒𝕣`/`ℂ𝕠𝕧`/`ℙ`) becomes observation form. -/
+(anywhere under the body, including under `𝕍𝕒𝕣`/`Cov`/`ℙ`) becomes observation form. -/
 def Expectation.Macro.elabExpect (xs : Array Syntax) (body : Syntax)
     (build : Term → MacroM Term) : TermElabM Lean.Expr := do
   let aliases ← Expectation.Macro.mkOuterAliases xs

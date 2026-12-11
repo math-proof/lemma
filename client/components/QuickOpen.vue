@@ -29,6 +29,23 @@ import axios from "axios";
 // the overlay is unmounted every time it closes (same as the old parent state).
 let filesCache = [];
 
+/* Pasted browser links end with a GitHub line anchor (`…/Variance.lean#L18-L22`).
+   The fragment is a line target, not part of the path, so split it off before
+   matching/opening — otherwise the whole string is treated as a filename. */
+const LINE_FRAGMENT = /#L(\d+)(?:-L(\d+))?$/i;
+
+function parseTarget(raw) {
+  const s = String(raw || '').trim();
+  const m = LINE_FRAGMENT.exec(s);
+  if (!m) return { path: s, line: 0, endLine: 0 };
+  return {
+    path: s.slice(0, m.index),
+    line: Number(m[1]) || 0,
+    // Only `#L18-L22` (a range) selects; `#L18` just lands the caret on the line.
+    endLine: Number(m[2]) || 0,
+  };
+}
+
 const self = new Vue({
   data() {
     return {
@@ -45,7 +62,8 @@ const self = new Vue({
        > fuzzy subsequence. Empty query lists every file, path-sorted. */
     rows() {
       const files = this.files;
-      const raw = String(this.query || '').trim();
+      // `#L18-L22` is a line anchor, not part of the file path.
+      const raw = parseTarget(this.query).path;
       const q = raw.toLowerCase();
       if (!q) return files.slice(0, 100);
       const score = (p) => {
@@ -129,8 +147,15 @@ const self = new Vue({
     },
     pick(row) {
       if (!row) return;
+      const t = parseTarget(this.query);
+      // Carry the pasted `#L18-L22` anchor only when it really points at this
+      // file (the query may be an absolute path while the row is repo-relative).
+      const r = String(row);
+      const target = t.line && t.path && (r === t.path || r.endsWith(t.path) || t.path.endsWith(r))
+        ? { line: t.line, endLine: t.endLine }
+        : null;
       this.close();
-      this.$parent?.openFileForEdit({ path: row });
+      this.$parent?.openFileForEdit({ path: row, ...(target || {}) });
     },
     /* Closing only flips the parent's overlay flag (the component is v-if'd). */
     close() {

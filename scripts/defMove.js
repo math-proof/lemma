@@ -193,6 +193,40 @@ run_cmd do
       IO.println ("DEF_PATH_OPEN " ++ row.compress)
 `;
 
+// A bare `module` does not see `Lean.Expr` or `run_cmd`. The probe is appended
+// inside whatever section the file left open, so both imports are public.
+// `Lean.Elab.Command` must be `meta` for `run_cmd`, and that re-exports
+// `Lean.Expr` as meta; a separate non-meta `Lean.Expr` import keeps
+// `rawNatLit?` usable from an ordinary definition.
+function ensureProbeImport(text) {
+  const isModule = /^\s*module\b/m.test(text);
+  const lines = text.split("\n");
+  const wanted = isModule
+    ? ["public import Lean.Expr", "public meta import Lean.Elab.Command"]
+    : ["import Lean.Expr", "import Lean.Elab.Command"];
+  const importAt = (moduleName) => lines.findIndex(line =>
+    new RegExp(`^(?:public\\s+)?(?:meta\\s+)?import\\s+${moduleName}\\b`).test(line.trim()));
+  const moduleAt = lines.findIndex(line => /^\s*module\b/.test(line));
+  let insertAt = moduleAt >= 0 ? moduleAt + 1 : 0;
+  for (const line of wanted) {
+    const moduleName = line.split(/\s+/).pop().replace(/\./g, "\\.");
+    const idx = importAt(moduleName);
+    if (idx >= 0) {
+      if (isModule && lines[idx].trim() !== line)
+        lines[idx] = lines[idx].match(/^\s*/)[0] + line;
+      insertAt = Math.max(insertAt, idx + 1);
+      continue;
+    }
+    lines.splice(insertAt, 0, line);
+    insertAt++;
+  }
+  return lines.join("\n");
+}
+
+function withOpenProbe(text) {
+  return ensureProbeImport(text) + "\n" + openProbe;
+}
+
 function fingerprintRows(rows) {
   return rows ? rows.split("\n").map(row => JSON.parse(row)) : [];
 }
@@ -285,7 +319,7 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
   const probe = (file, text) => {
     const key = file + "\0" + text;
     if (fingerprints.has(key)) return fingerprints.get(key);
-    const result = run(file, text + "\n" + openProbe);
+    const result = run(file, withOpenProbe(text));
     const fingerprint = result.status !== 0 ? {
       error: result.error?.message || result.stdout?.split("\n")
         .filter(line => !line.startsWith(rowPrefix)).join("\n").trim() || result.stderr,
@@ -647,7 +681,7 @@ export function normalizeModuleHeader(source) {
 }
 
 /** Remove parent directories emptied by deleting an import-only source file. */
-function pruneEmptyParents(dir) {
+export function pruneEmptyParents(dir) {
   const stop = path.resolve(REPO_ROOT);
   let current = path.resolve(dir);
   while (current !== stop && current.startsWith(stop + path.sep)) {

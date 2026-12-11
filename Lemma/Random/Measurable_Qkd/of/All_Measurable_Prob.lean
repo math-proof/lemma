@@ -17,7 +17,7 @@ private lemma main
   {γ : ℝ}
   {R : ℝ}
 -- given
-  (h : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.π θ z.1 z.2))
+  (h : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (hγ : γ ∈ Set.Ico 0 1)
   (hQA : ∀ x u,
     (M θ).real
@@ -39,4 +39,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-11-18
+-- updated on 2026-12-11

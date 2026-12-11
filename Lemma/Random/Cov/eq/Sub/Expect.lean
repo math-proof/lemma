@@ -16,7 +16,7 @@ private lemma main
   (hy : Integrable y π)
   (hxy : Integrable (fun ω => x ω * y ω) π) :
 -- imply
-  ℂ𝕠𝕧 π x y = ∫ ω, x ω * y ω ∂π - (∫ ω, x ω ∂π) * ∫ ω, y ω ∂π := by
+  Cov π x y = ∫ ω, x ω * y ω ∂π - (∫ ω, x ω ∂π) * ∫ ω, y ω ∂π := by
 -- proof
   have : IsProbabilityMeasure π := PSpace.toIsProbabilityMeasure (x := x)
   have e : ∀ ω, (x ω - ∫ ω', x ω' ∂π) * (y ω - ∫ ω', y ω' ∂π) = x ω * y ω - ((∫ ω', x ω' ∂π) * y ω + (∫ ω', y ω' ∂π) * x ω - (∫ ω', x ω' ∂π) * ∫ ω', y ω' ∂π) := fun ω => by ring
@@ -32,4 +32,4 @@ private lemma main
 
 
 -- created on 2023-04-09
--- updated on 2026-11-17
+-- updated on 2026-12-11

@@ -1,4 +1,3 @@
-import Instance.Data.Fin.Arithmetic
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.Mul.of.Eq
 open Bool Vector

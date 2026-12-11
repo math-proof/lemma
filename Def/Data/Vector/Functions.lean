@@ -1,11 +1,8 @@
 module
 public import Def.Data.Vector.Basic.Part2
-public import Def.Function.Type
-public import Instance.Data.Vector.Vector
-public import Instance.Data.Fin.Arithmetic
-public import Instance.Data.Fin.Exp
-public import Instance.Analysis.SpecialFunctions.Exponential
-public import Def.Analysis.SpecialFunctions.Trigonometric.Part2
+public import Instance.Data.Vector.Basic.Arithmetic
+public import Class.Analysis.SpecialFunctions.Exponential
+public import Class.Analysis.SpecialFunctions.Trigonometric
 @[expose] public section
 
 

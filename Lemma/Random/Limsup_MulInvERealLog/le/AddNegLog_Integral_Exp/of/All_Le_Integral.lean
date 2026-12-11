@@ -1,5 +1,5 @@
 module
-public import Lemma.Random.GetPiFunSetOfGeSum_Mul.le.OfRealMulExpMulNegPowIntegral_Exp.of.BoundedContinuousFunction
+public import Lemma.Random.PropertyMeasurePi_BraceCond_Le_Sum.le.OfRealMulExp_PowIntegral_Exp_Deriv.BoundedContinuousFunction_Real
 public import Lemma.Random.IsProbabilityMeasure.of.Gt_0
 public import Lemma.Random.Measurable.of.Gt_0
 public import Mathlib.Analysis.SpecialFunctions.Exp
@@ -131,7 +131,7 @@ by
       rw [hcoe, integral_emp ω f, le_div_iff₀ (Nat.cast_pos.mpr hn)] at hint
       exact hint
     refine (measure_mono hsub).trans ?_
-    exact GetPiFunSetOfGeSum_Mul.le.OfRealMulExpMulNegPowIntegral_Exp.of.BoundedContinuousFunction
+    exact PropertyMeasurePi_BraceCond_Le_Sum.le.OfRealMulExp_PowIntegral_Exp_Deriv.BoundedContinuousFunction_Real
       f c n
   have hI : 0 < ∫ x, exp (f x) ∂μ := by
     have hge : ∀ x, exp (-‖f‖) ≤ exp (f x) := fun x => exp_le_exp.mpr (f.neg_norm_le_apply x)

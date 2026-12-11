@@ -38,6 +38,30 @@ def Tensor.matmul [Mul α] [Add α] [Zero α] (X : Tensor α (s ++ [m, t])) (Y :
       )
       (OfVector (List.Vector.map₂ (fun X Y => matmul X Y h) X.toVector Y.toVector))
 
+/-- Same batched matrix product as `Tensor.matmul`, indexed by `Fin`. -/
+def NDArray.matmul [Mul α] [Add α] [Zero α]
+    (X : NDArray α (s ++ [m, t])) (Y : NDArray α (s' ++ [t, k]))
+    (h : s.length = s'.length) :
+    NDArray α (broadcast_shape s s' ++ [m, k]) :=
+  match s, s' with
+  | [], [] =>
+    NDArray.bmm X Y
+  | n :: s, n' :: s' =>
+    have h : s.length = s'.length := by grind
+    let X : NDArray α (n ⊔ n' :: s ++ [m, t]) := X.resize ⟨0, by grind⟩ (n ⊔ n')
+    let Y : NDArray α (n ⊔ n' :: s' ++ [t, k]) := Y.resize ⟨0, by grind⟩ (n ⊔ n')
+    cast
+      (by
+        congr
+        simp [broadcast_shape]
+        split_ifs
+        repeat simp_all
+      )
+      (NDArray.OfVector (n := n ⊔ n') (fun i =>
+        let Xi := X.get (Fin.cast (by simp [NDArray.length]) i)
+        let Yi := Y.get (Fin.cast (by simp [NDArray.length]) i)
+        NDArray.matmul Xi Yi h))
+
 /--
 [torch.tensordot](https://docs.pytorch.org/docs/stable/generated/torch.tensordot.html)
 -/

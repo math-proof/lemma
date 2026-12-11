@@ -197,8 +197,18 @@ function runWorker(sid, cols, rows) {
   let ring = Buffer.alloc(0);
   let dead = false;
   let ptyPath = null;
-  let resizeTimer = null;
-  let queuedResize = { cols, rows };
+  /** Last size a successful `stty` applied to the PTY. */
+  let lastApplied = null;
+  let sttyBusy = false;
+  let ptyWaitTimer = null;
+  /** Coalesced different-size request; applied only after any in-flight redraw pair. */
+  let queuedResize = null;
+  /**
+   * Same-size redraw: `stty` nudge, wait for exit, then `stty` the real size.
+   * `final` stays until that second call is spawned — a later resize cannot drop it.
+   * @type {null | { nudge: { cols: number, rows: number }, final: { cols: number, rows: number }, phase: 'nudge' | 'final' }}
+   */
+  let redraw = null;
   let idleTimer = null;
 
   const resetIdle = () => {
@@ -228,39 +238,89 @@ function runWorker(sid, cols, rows) {
     broadcast(TERMINAL_FRAME.OUTPUT, data);
   };
 
-  const applyResize = () => {
-    resizeTimer = null;
-    if (dead || !queuedResize) return;
+  const sameSize = (a, b) => !!a && !!b && a.cols === b.cols && a.rows === b.rows;
+
+  /** Off-by-one size so the kernel delivers SIGWINCH before the real restore. */
+  const nudgeSize = (size) => {
+    if (size.rows > 2) return { cols: size.cols, rows: size.rows - 1 };
+    if (size.cols > 2) return { cols: size.cols - 1, rows: size.rows };
+    return { cols: size.cols, rows: size.rows + 1 };
+  };
+
+  const pumpStty = () => {
+    ptyWaitTimer = null;
+    if (dead || sttyBusy) return;
     if (!ptyPath) ptyPath = slavePts(child.pid);
     if (!ptyPath) {
-      resizeTimer = setTimeout(applyResize, 50);
+      ptyWaitTimer = setTimeout(pumpStty, 50);
       return;
     }
-    const next = queuedResize;
-    queuedResize = null;
+    let next = null;
+    if (redraw) {
+      next = redraw.phase === 'nudge' ? redraw.nudge : redraw.final;
+    } else if (queuedResize) {
+      next = queuedResize;
+      queuedResize = null;
+      if (sameSize(next, lastApplied)) {
+        redraw = { nudge: nudgeSize(next), final: next, phase: 'nudge' };
+        next = redraw.nudge;
+      }
+    } else {
+      return;
+    }
+    const redrawPhase = redraw ? redraw.phase : null;
+    sttyBusy = true;
     const proc = spawn('stty', ['-F', ptyPath, 'rows', String(next.rows), 'cols', String(next.cols)], {
       stdio: 'ignore',
     });
-    proc.on('error', () => { ptyPath = null; });
-    proc.on('exit', (code) => {
-      if (code !== 0) ptyPath = null;
-      if (queuedResize && !dead) applyResize();
-    });
+    const done = (code) => {
+      sttyBusy = false;
+      if (code === 0) lastApplied = { cols: next.cols, rows: next.rows };
+      else ptyPath = null;
+      // Advance the pair only when this exit was for that pair's current step.
+      if (redrawPhase === 'nudge' && redraw) redraw.phase = 'final';
+      else if (redrawPhase === 'final') redraw = null;
+      if (!dead) pumpStty();
+    };
+    proc.on('exit', done);
+    proc.on('error', () => done(1));
   };
 
   const resize = (nextCols, nextRows) => {
-    queuedResize = {
+    const next = {
       cols: Math.max(2, Math.min(300, Number(nextCols) || cols)),
       rows: Math.max(2, Math.min(200, Number(nextRows) || rows)),
     };
-    if (!resizeTimer && !dead) applyResize();
+    // A hidden tab can report a collapsed viewport; keep the last real size.
+    if (
+      lastApplied &&
+      lastApplied.cols >= 20 &&
+      lastApplied.rows >= 6 &&
+      (next.cols < 20 || next.rows < 6)
+    ) {
+      return;
+    }
+    if (sameSize(next, lastApplied)) {
+      // Force SIGWINCH: stty(rows-1) [or cols-1], wait, then stty(real).
+      if (redraw && sameSize(redraw.final, next)) {
+        pumpStty();
+        return;
+      }
+      redraw = { nudge: nudgeSize(next), final: next, phase: 'nudge' };
+      pumpStty();
+      return;
+    }
+    queuedResize = next;
+    pumpStty();
   };
 
   const shutdown = (reason) => {
     if (dead) return;
     dead = true;
     if (idleTimer) clearTimeout(idleTimer);
-    if (resizeTimer) clearTimeout(resizeTimer);
+    if (ptyWaitTimer) clearTimeout(ptyWaitTimer);
+    queuedResize = null;
+    redraw = null;
     broadcast(TERMINAL_FRAME.EXIT, JSON.stringify({ reason }));
     try { child.stdin.end(); } catch { /* noop */ }
     try { child.kill('SIGHUP'); } catch { /* noop */ }

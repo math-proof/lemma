@@ -221,6 +221,16 @@ import Vue from "../js/vue.js";
 import axios from "axios";
 import { nextChangeFile } from "../js/scmNavigation.js";
 
+/* First change whose path sorts after `path` (status lists are path-sorted),
+   wrapping to the last entry. Used when the neighbour we expected is already
+   gone from the fresh status (e.g. it was staged elsewhere meanwhile): pick the
+   row that now follows that position instead of jumping to the first file. */
+function nextChangeByPathOrder(files, path) {
+  const list = (Array.isArray(files) ? files : []).filter((f) => f && f.path);
+  if (!list.length) return null;
+  return list.find((f) => f.path > path) || list[list.length - 1] || null;
+}
+
 const self = new Vue({
   data() {
     return {
@@ -244,6 +254,9 @@ const self = new Vue({
       changesOpen: true,
       // Row the arrow keys move. Separate from the open editor so a folder can be focused.
       scmFocus: null,
+      // Where to move the editor selection once the status refresh after a
+      // stage completes: { from, nextPath } | null.
+      pendingStageNav: null,
     };
   },
 
@@ -534,7 +547,7 @@ const self = new Vue({
           return;
         }
         this.$parent?.showNotice?.(data.changed ? `Added ${label} to .gitignore` : `${label} is already ignored`, 'ok');
-        await this.$parent?.afterMutation?.();
+        await this.afterMutation();
       } catch (e) {
         this.$parent?.showNotice?.(`Could not update .gitignore: ${String(e?.message || e)}`, 'err');
       }
@@ -702,6 +715,13 @@ const self = new Vue({
       p.loadDiff();
     },
     openFileForEdit(f) { this.$parent?.openFileForEdit(f); },
+    /* Editor-side half of staging: remember where to move selection once the
+       status refresh lands. */
+    noteStageNavigation(f, nextPath) {
+      const sel = this.$parent?.selected;
+      const advance = !f.directory && sel && !sel.staged && sel.path === f.path;
+      this.pendingStageNav = advance ? { from: f.path, nextPath } : null;
+    },
     /* Stage one path (`git add -- path`). The git call belongs here with the
        rest of the SCM view; editor-side navigation is handed to the parent. */
     async stageFile(f) {
@@ -710,7 +730,7 @@ const self = new Vue({
         ? this.changesTreeRows.filter((row) => row.kind === 'file').map((row) => row.file)
         : this.status.changes;
       const next = nextChangeFile(rows, f.path);
-      this.$parent?.noteStageNavigation?.(f, next ? next.path : null);
+      this.noteStageNavigation(f, next ? next.path : null);
       try {
         const { data } = await axios.post('api/git/stage', { path: f.path });
         if (!data.ok) { this.$parent?.showNotice?.(data.error || 'stage failed', 'err'); return; }
@@ -718,7 +738,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`stage failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     stageFolder(path) { return this.stageFile({ path, directory: true }); },
     /* Unstage one path (index → HEAD), keeping its worktree content. */
@@ -731,7 +751,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`unstage failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     async stageAll() {
       try {
@@ -741,7 +761,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`stage all failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     async unstageAll() {
       try {
@@ -751,7 +771,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`unstage all failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     async discardFile(f) {
       if (!f) return;
@@ -764,7 +784,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`discard failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     discardFolder(path) { return this.discardFile({ path, directory: true }); },
     async discardAll() {
@@ -776,7 +796,7 @@ const self = new Vue({
         this.$parent?.showNotice?.(`discard all failed: ${String(e?.message || e)}`, 'err');
         return;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
     generateMessage() {
       const files = (this.status.staged.length ? this.status.staged : this.status.changes)
@@ -802,16 +822,100 @@ const self = new Vue({
       } finally {
         this.syncing = false;
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
-    /* Fetch the git status snapshot and hand it to the parent for editor-side
-       reconciliation. Called on mount, every 5s, and after mutations. */
+    /* Deleted-on-disk detection for open editors (VSCode strikes their names).
+       The open tabs/selection are read from vscode.vue; the result is stored
+       there too, since the tab strip renders it. */
+    async refreshMissingPaths() {
+      const p = this.$parent;
+      if (!p) return;
+      const paths = Array.from(new Set(
+        (p.editorTabs || []).map((t) => t.path)
+          .concat(p.selected ? [p.selected.path] : [])
+          .filter((x) => x && !p.isUntitledPath?.(x) && !x.startsWith('/')),
+      ));
+      if (!paths.length) {
+        if (Object.keys(p.missingPaths || {}).length) p.missingPaths = {};
+        return;
+      }
+      try {
+        const { data } = await axios.post('api/exists.json', { paths });
+        const missing = {};
+        for (const x of paths) {
+          if (data && data.exists && data.exists[x] === false) missing[x] = true;
+        }
+        p.missingPaths = missing;
+      } catch { /* transient — keep the previous state */ }
+    },
+    /* Called after each successful fetch: keeps the open editor in sync with
+       the fresh status (advance after staging, drop stale previews). The
+       editor/tabs themselves are owned by vscode.vue and reached via $parent. */
+    reconcileStatus(data) {
+      const p = this.$parent;
+      if (!p) return;
+      p.statusLoaded = true;
+      const sel = p.selected;
+      // A suggestion only applies while its source file remains active.
+      if (this.pendingStageNav && (!sel || sel.path !== this.pendingStageNav.from)) {
+        this.pendingStageNav = null;
+      }
+      const preferredPath = this.pendingStageNav && this.pendingStageNav.nextPath;
+      const stillThere = sel && (
+        (sel.staged && data.staged.some((f) => f.path === sel.path)) ||
+        (!sel.staged && data.changes.some((f) => f.path === sel.path))
+      );
+      // A file picked from the breadcrumb may have no pending changes; keep it.
+      // Exception: the user just staged that very file — notably a deletion,
+      // which opens in a pinned plain editor — so advance to the next change.
+      // On first load (no selection yet) stay on the empty welcome page —
+      // don't auto-open a comparative view.
+      const justStaged = !!(this.pendingStageNav && sel && this.pendingStageNav.from === sel.path);
+      if (sel && !stillThere && (justStaged || sel.path !== p.pinnedPath)) {
+        const preferred = preferredPath
+          ? data.changes.find((f) => f.path === preferredPath)
+          : null;
+        // If the expected successor is no longer in the list, keep the
+        // position: take the change that now sorts right after it.
+        const anchor = preferredPath || sel.path;
+        const nearest = preferred ? null : nextChangeByPathOrder(data.changes, anchor);
+        this.pendingStageNav = null;
+        // Entries in `data.changes` are the working-tree side. Their `staged`
+        // flag is about the index column (an `MD` file has staged=true), so it
+        // must NOT be forwarded — selecting the change view has to stay
+        // unstaged, otherwise a worktree deletion opens as a staged diff.
+        const nextChange = preferred || nearest;
+        if (nextChange) p.selectFile(nextChange, false);
+        else if (data.staged[0]) p.selectFile(data.staged[0], true);
+        else {
+          // The diff preview no longer exists. Drop that stale preview
+          // and fall back to the first pinned file/search tab, if any.
+          if (!sel.plain && p.previewTab && p.previewTab.path === sel.path)
+            p.previewTab = null;
+          p.selected = null;
+          p.diff = null;
+          p.activateFirstOpenEditor?.();
+        }
+      }
+      this.refreshMissingPaths();
+    },
+    /* Refresh the status snapshot, then let the open diff follow the new rows.
+       Called after every git mutation here; Search.vue reaches it through
+       $parent.SourceControl for its replace-all flow. */
+    async afterMutation() {
+      await this.loadStatus();
+      const p = this.$parent;
+      if (p?.selected) p.loadDiff?.();
+      else if (p) p.diff = null;
+    },
+    /* Fetch the git status snapshot and reconcile the open editor after it.
+       Called on mount, every 5s, and after mutations. */
     async loadStatus() {
       try {
         const { data } = await axios.get('api/git/status.json');
         if (data && data.ok) {
           this.status = data;
-          this.$parent?.reconcileStatus?.(data);
+          this.reconcileStatus(data);
         }
       } catch (e) { /* keep previous status; transient */ }
     },
@@ -841,7 +945,7 @@ const self = new Vue({
         const { data } = await axios.post('api/git/commit', { message: msg, amend: mode === 'amend' });
         if (!data.ok) {
           this.$parent?.showNotice?.(data.error || 'commit failed', 'err');
-          await this.$parent?.afterMutation?.();
+          await this.afterMutation();
           return;
         }
         this.commitMessage = '';
@@ -855,7 +959,7 @@ const self = new Vue({
       } catch (e) {
         this.$parent?.showNotice?.(`commit failed: ${String(e?.message || e)}`, 'err');
       }
-      await this.$parent?.afterMutation?.();
+      await this.afterMutation();
     },
   },
 });

@@ -1,10 +1,6 @@
-import Instance.Data.Fin.Arithmetic
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
-import Theorem.GetElem.EqGet.Fin.FunctionFin
+import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
+import Initialize.Tactic.Attr.Basic
 import Instance.Data.Vector.Basic.Arithmetic
-import Theorem.Data.Vector.Basic
 
 
 /--

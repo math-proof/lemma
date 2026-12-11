@@ -1,7 +1,7 @@
 import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Lemma.Random.SinglePSpace.of.Measurable
 import Lemma.Random.SinglePSpace.of.Measurable.Measurable
-import Lemma.Random.Indep.of.Lt0.All_Indep_GetSlice.All_Measurable
+import Lemma.Random.IndepGet_Add_1Get_0.Lt0.All_IndepGetS.All_MeasurableGet
 import Mathlib.Probability.Independence.Conditional
 import Notation.Fun
 import Initialize.Tactic.Attr.Basic
@@ -178,7 +178,7 @@ prefix `s[:t]` given `s[t]` at every time, then
 `ℙ(s[k + 1] | s[k]) * ℙ(s[k] | s[0]) = ℙ(s[k + 1] ∧ s[k] | s[0])`.
 
 The Markov hypothesis projects from the prefix `s[:k]` down to `s[0]` by
-[conditional independence of `s[k + 1]` and `s[0]` given `s[k]`](?lemma=Random.Indep.of.Lt0.All_Indep_GetSlice.All_Measurable).
+[conditional independence of `s[k + 1]` and `s[0]` given `s[k]`](?lemma=Random.IndepGet_Add_1Get_0.Lt0.All_IndepGetS.All_MeasurableGet).
 
 Python: [Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable](?lemma=Random.MulProbS_Cond.eq.Prob_CondJoint.of.All_Indep_GetSlice.All_Measurable).
 -/
@@ -255,7 +255,7 @@ private lemma main
     have hkpos : 0 < k := Nat.pos_of_ne_zero hk0
     have hmul :=
       mul_measure_of_condIndep (hs (k + 1)) (hs 0) (hs k)
-        (Indep.of.Lt0.All_Indep_GetSlice.All_Measurable hs hmarkov hkpos) sk1 s0 sk
+        (IndepGet_Add_1Get_0.Lt0.All_IndepGetS.All_MeasurableGet hs hmarkov hkpos) sk1 s0 sk
     have hinter : B ∩ C ∩ A = B ∩ A ∩ C := by
       ext ω
       simp [and_comm, and_left_comm]

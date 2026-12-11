@@ -15,7 +15,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CompletenessResidu
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CompletenessValuationCriterion
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Conics
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Corollary_20_4
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CotangentLocal
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.CotangentLocal
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CurveMorphisms
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CurveTheory
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback

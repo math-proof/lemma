@@ -22,7 +22,7 @@ private lemma main
 -- given
   (hθ : θ = [i < n] ((i : ℝ) • τ)) :
 -- imply
-  Function.rotary (θ[j] - θ[i]) =
+  (θ[j] - θ[i]).rotary =
     θ[(⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n)].rotary ^ (j - i : ℤ).sign := by
 -- proof
   simpa only [Function.rotary] using
@@ -35,4 +35,4 @@ private lemma main
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

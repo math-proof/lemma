@@ -1,7 +1,7 @@
-import Lemma.Matrix.MulT_Rotary.eq.Rotary__Sub
+import Lemma.Real.MulT_Rotary.eq.RotarySub
 import Lemma.Matrix.RotaryNeg.eq.TRotary
-open Matrix
-open scoped Matrix
+open Matrix Real
+open scoped Matrix Real
 
 
 /-- Multiplying two half-split rotations adds their angles: \(R(\alpha) R(\beta) = R(\alpha + \beta)\). -/
@@ -11,15 +11,15 @@ private lemma main
 -- given
   (α β : Fin d → ℝ) :
 -- imply
-  α.rotary * β.rotary = Function.rotary (α + β) := by
+  α.rotary * β.rotary = (α + β).rotary := by
 -- proof
-  have h : α.rotary = (Function.rotary (-α))ᵀ := by
+  have h : α.rotary = ((-α).rotary)ᵀ := by
     simpa using RotaryNeg.eq.TRotary (-α)
   rw [h]
-  rw [MulT_Rotary.eq.Rotary__Sub]
+  rw [MulT_Rotary.eq.RotarySub]
   congr 1
   rw [sub_neg_eq_add, add_comm]
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

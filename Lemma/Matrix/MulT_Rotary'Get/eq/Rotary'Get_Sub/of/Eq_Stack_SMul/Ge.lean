@@ -1,11 +1,11 @@
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Lemma.Matrix.MulT_Rotary'.eq.Rotary'__Sub
+import Lemma.Real.MulT_Rotary'.eq.Rotary'Sub
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge
 import Def.FunctionFin_Real.Matrix_Fin_Real
-open Fin Matrix Nat
+open Fin Matrix Nat Real
 
 
 /--
@@ -25,7 +25,7 @@ private lemma main
 -- imply
   θ[t].rotary'ᵀ * θ[k].rotary' = θ[k - t].rotary' := by
 -- proof
-  apply Eq.trans (MulT_Rotary'.eq.Rotary'__Sub θ[t] θ[k])
+  apply Eq.trans (MulT_Rotary'.eq.Rotary'Sub θ[t] θ[k])
   congr 1
   have hθ' : ∀ i : Fin n, θ[i] = (i : ℝ) • τ := by
     intro i
@@ -36,4 +36,4 @@ private lemma main
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

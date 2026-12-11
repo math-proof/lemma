@@ -478,7 +478,11 @@ const self = new Vue({
           preserveCase: this.preserveCase,
         });
         if (!data || !data.ok) { this.showNotice((data && data.error) || 'Replace failed', 'err'); return; }
-        await this.$parent?.afterMutation?.();
+        // Refresh Source Control after files changed on disk. `afterMutation`
+        // lives in SourceControl.vue (which owns the git status snapshot);
+        // `$parent.SourceControl` is the parent's mounted-child view, whereas
+        // `$parent.$refs.SourceControl` would hand back the raw Ref wrapper.
+        await this.$parent?.SourceControl?.afterMutation?.();
         await this.runSearch(false);
         const n = data.replacements;
         const f = data.changedFiles;

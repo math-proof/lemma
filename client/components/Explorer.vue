@@ -516,9 +516,11 @@ const self = new Vue({
       return abs;
     },
 
-    /* ---- Open Editors actions delegated to the parent ---- */
+    /* ---- Open Editors actions ---- */
     activateTab(tab) { this.$parent?.activateTab?.(tab); },
-    closeTab(tab) { this.$parent?.closeTab?.(tab); },
+    /* Tab closing is implemented by OpenEditorTabs.vue (mounted alongside the
+       tabs it renders); the Open Editors × routes there. */
+    closeTab(tab) { this.$parent?.OpenEditorTabs?.closeTab?.(tab); },
     newUntitled() {
       const p = this.$parent;
       if (!p) return;

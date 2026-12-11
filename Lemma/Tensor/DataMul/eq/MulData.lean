@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Defs.Part2
-import Instance.Data.Fin.Arithmetic
+import Instance.HMul.FunctionFin.Type.FunctionFin
 
 
 @[path]

@@ -1,4 +1,4 @@
-import Instance.Data.Fin.Arithmetic
+import Instance.HPow.FunctionFin.FunctionFin.FunctionFin
 import Lemma.Vector.EqGetRange
 open Vector
 

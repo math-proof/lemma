@@ -112,6 +112,8 @@
 <script setup>
 import Vue from "../js/vue.js";
 import axios from "axios";
+import { pinPreviewTab } from "../js/editorTabs.js";
+import { applyBlockRevert } from "../js/diffDraft.js";
 import FilePathSelector from "./FilePathSelector.vue";
 
 /* Stable fallback so prop-less computed reads don't churn child props. */
@@ -193,15 +195,20 @@ const self = new Vue({
   },
 
   methods: {
-    /* Block/selection actions and breadcrumb picks are handled by vscode.vue. */
+    /* Breadcrumb picks reach the editor state that vscode.vue owns; the
+       block action handlers themselves live here. */
     pickFile(path) {
       this.$parent?.pickPathFile?.(path);
     },
     stageBlock() {
-      this.$parent?.stageBlock?.();
+      const p = this.$parent;
+      const f = p?.selectedEntry;
+      if (f) p?.SourceControl?.stageFile?.(f);
     },
     foldToggle(key) {
-      this.$parent?.toggleFold?.(key);
+      const p = this.$parent;
+      if (!p) return;
+      p.expandedFolds = { ...p.expandedFolds, [key]: !p.expandedFolds[key] };
     },
     clearSelection() {
       this.$parent?.clearRightSelection?.();
@@ -254,7 +261,15 @@ const self = new Vue({
       this.revertedRows = next;
       this.activeBlockGIdx = null;
       this.hoveredBlockGIdx = null;
-      this.$parent?.revertBlock?.(range);
+      /* Also drop the block from the unsaved draft (editor state lives on the
+         parent: diff rows, per-cell edits, the pinned preview tab). */
+      const p = this.$parent;
+      if (!p || !p.selected || p.selected.staged) return;
+      const draft = applyBlockRevert(p.diff && p.diff.rows, p.edits, range);
+      if (!draft) return;
+      p.previewTab = pinPreviewTab(p.previewTab, p.selected);
+      p.edits = draft;
+      p.showNotice?.('Block reverted in editor — save to write it to disk.', 'ok');
     },
     onRightInput(item, event) {
       if (this.isReverted(item.gIdx)) {
@@ -262,7 +277,11 @@ const self = new Vue({
         delete next[item.gIdx];
         this.revertedRows = next;
       }
-      this.$parent?.onRightInput?.(item, event);
+      const p = this.$parent;
+      if (!p) return;
+      p.clearRightSelection?.();
+      p.previewTab = pinPreviewTab(p.previewTab, p.selected);
+      p.edits[item.gIdx] = event.target.innerText;
     },
     onBlockHover(item) {
       this.hoveredBlockGIdx = this.blockStartFor(item);
@@ -295,7 +314,10 @@ const self = new Vue({
         if (node && node.nodeType === 3) col = sel.anchorOffset + 1;
         else if (node && node.nodeType === 1) col = (sel.anchorOffset || 0) + 1;
       }
-      this.$parent?.onRightCursor?.({ line, col });
+      const p = this.$parent;
+      if (!p) return;
+      if (line != null) p.cursorLine = line;
+      if (col != null) p.cursorCol = col;
     },
     /* First row of a contiguous, non-reverted change block — shows the actions. */
     isBlockStart(i) {

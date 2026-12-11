@@ -191,7 +191,7 @@ const self = new Vue({
       ]),
       EditorView.updateListener.of((update) => {
         if (update.docChanged && !this._syncing) {
-          this.$parent?.onPlainInput?.(update.state.doc.toString());
+          this.onPlainInput(update.state.doc.toString());
         }
         if (update.docChanged || update.selectionSet || update.focusChanged) {
           this.reportCursor(update.state);
@@ -237,10 +237,23 @@ const self = new Vue({
     pickFile(path) {
       this.$parent?.pickPathFile?.(path);
     },
+    /* Edited text and caret position are state owned by vscode.vue. */
+    onPlainInput(value) {
+      const p = this.$parent;
+      if (p) p.plainText = value;
+    },
+    onEditorCursor({ offset, from, to, line, col }) {
+      const p = this.$parent;
+      if (!p) return;
+      p.cursorOffset = offset;
+      p.cursorSelectionEnd = to;
+      p.cursorLine = line;
+      p.cursorCol = col;
+    },
     reportCursor(state) {
       const main = state.selection.main;
       const line = state.doc.lineAt(main.head);
-      this.$parent?.onEditorCursor?.({
+      this.onEditorCursor({
         offset: main.head,
         from: main.from,
         to: main.to,

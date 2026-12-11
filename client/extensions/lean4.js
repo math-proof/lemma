@@ -8,6 +8,11 @@
  *
  * Chrome reserves F12 for DevTools (the page may never receive it), so
  * Ctrl+F12 — and Cmd+F12 on macOS — are bound to the same command.
+ *
+ * Field notation on a local function is resolved by the server: on a miss it
+ * inspects the file's Lean AST at the caret and retries `Function.<member>`
+ * when the receiver has a function type in scope. The client sends the file
+ * path and caret line/column with the definition request.
  */
 
 const IMPORT_RE = /^\s*(?:public\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)/;
@@ -53,6 +58,25 @@ export function moduleToPath(moduleName) {
 	return parts.length ? parts.join('/') + '.lean' : '';
 }
 
+async function lookupDefinition(name, context) {
+	try {
+		const url = new URL('api/lean/definition.json', document.baseURI || location.href);
+		url.searchParams.set('name', name);
+		// Let the server resolve local field notation (e.g. `θ.rotaryOn`) with
+		// its Lean AST. Only repo-relative files are readable there; external
+		// toolchain sources keep the direct-name lookup behavior.
+		if (context?.path && !String(context.path).startsWith('/')) {
+			url.searchParams.set('path', context.path);
+			if (context.getCaretLine) url.searchParams.set('line', String(context.getCaretLine() || 1));
+			if (context.getCaretColumn) url.searchParams.set('column', String(context.getCaretColumn() || 1));
+		}
+		const res = await fetch(url);
+		return await res.json();
+	} catch {
+		return null;
+	}
+}
+
 async function gotoDefinition(context) {
 	const line = context.getCurrentLine();
 	const match = line && IMPORT_RE.exec(line);
@@ -65,16 +89,9 @@ async function gotoDefinition(context) {
 	}
 	const name = identifierAt(line, context.getCaretColumn ? context.getCaretColumn() : 1);
 	if (!name) return false;
-	let data = null;
-	try {
-		const url = new URL('api/lean/definition.json', document.baseURI || location.href);
-		url.searchParams.set('name', name);
-		const res = await fetch(url);
-		data = await res.json();
-	} catch (e) {
-		context.showError(`Go to definition: cannot find ${name}`);
-		return false;
-	}
+	// On a direct-name miss the server may resolve local field notation using
+	// the file's Lean AST (e.g. `θ.rotaryOn` → `Function.rotaryOn`).
+	const data = await lookupDefinition(name, context);
 	if (!data || !data.ok || !data.path) {
 		context.showError(`Go to definition: cannot find ${name}`);
 		return false;

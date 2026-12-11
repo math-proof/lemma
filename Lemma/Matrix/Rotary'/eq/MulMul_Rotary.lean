@@ -1,4 +1,5 @@
-import Def.LinearAlgebra.Matrix.Interleave
+import Mathlib.Data.Nat.Cast.Defs
+import Def.Nat.Matrix_FinAdd
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Syntax.LinearAlgebra.Matrix.Pow
 import Lemma.Fin.OfSplit.eq.Ite_Mul2
@@ -73,11 +74,11 @@ private lemma interleave_eq
 -- given
   (k j : Fin (d + d)) :
 -- imply
-  Matrix.interleave d k j = (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : ℝ) := by
+  d.interleave (α := ℝ) k j = (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : ℝ) := by
 -- proof
   have hof :
-    Matrix.interleave d k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : ℝ) := by
-    simp only [Matrix.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
+    d.interleave (α := ℝ) k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : ℝ) := by
+    simp only [Nat.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
     split_ifs <;> rfl
   rw [hof]
   exact congrArg (fun n : ℕ => (n : ℝ)) (Delta_OfSplit.eq.Delta_ToSplit k j)
@@ -87,7 +88,7 @@ private lemma transpose_mul_interleave
 -- given
   (R : ℝ ^ [(d + d), (d + d)]) :
 -- imply
-  (Matrix.interleave d)ᵀ * R = R.submatrix Fin.toSplit id := by
+  (d.interleave (α := ℝ))ᵀ * R = R.submatrix Fin.toSplit id := by
 -- proof
   ext i j
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, id]
@@ -109,7 +110,7 @@ private lemma submatrix_mul_interleave
 -- given
   (R : ℝ ^ [(d + d), (d + d)]) :
 -- imply
-  R.submatrix Fin.toSplit id * Matrix.interleave d =
+  R.submatrix Fin.toSplit id * d.interleave (α := ℝ) =
     R.submatrix Fin.toSplit Fin.toSplit := by
 -- proof
   ext i j
@@ -147,11 +148,11 @@ private lemma main
   (θ : Fin d → ℝ) :
 -- imply
   θ.rotary' =
-    (Matrix.interleave d)ᵀ * θ.rotary * Matrix.interleave d := by
+    (d.interleave (α := ℝ))ᵀ * θ.rotary * d.interleave (α := ℝ) := by
 -- proof
   rw [transpose_mul_interleave, submatrix_mul_interleave]
   exact rotary_eq_submatrix θ
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

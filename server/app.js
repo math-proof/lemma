@@ -498,7 +498,11 @@ app.get('/:userSegment/api/lean/module.json', ensureProjectUser, async (req, res
 /** Resolve a qualified declaration name to a source file and line (`rg` over `*.lean`). */
 app.get('/:userSegment/api/lean/definition.json', ensureProjectUser, async (req, res) => {
   try {
-    res.json(await findLeanDefinition(String(req.query.name ?? '')));
+    res.json(await findLeanDefinition(String(req.query.name ?? ''), {
+      path: req.query.path,
+      line: req.query.line,
+      column: req.query.column,
+    }));
   } catch (e) {
     console.error('[lean definition]', e);
     res.status(500).json({ ok: false, error: String(e?.message || e) });

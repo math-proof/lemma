@@ -1,0 +1,35 @@
+{
+  "lean": "(-α).rotary * α.rotary = 1",
+  "regex": [
+    "Eq(MulRotaryS_)(1)",
+    "Eq(Mul(Rotary(Neg_))(Rotary_))(1)"
+  ],
+  "suggestion": [
+    "EqMulRotaryS_1",
+    "EqMulRotaryNeg_Rotary_1"
+  ],
+  "json": {
+    "Eq": [
+      {
+        "Mul": [
+          {
+            "Rotary": [
+              {
+                "Neg": [
+                  "$1"
+                ]
+              }
+            ]
+          },
+          {
+            "Rotary": [
+              "$1"
+            ]
+          }
+        ]
+      },
+      "1"
+    ]
+  },
+  "fingerprint": "Rotary (-f₁) * Rotary f₁ = 1"
+}

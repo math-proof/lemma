@@ -1,7 +1,7 @@
 import Lemma.Fin.Any_In_BraceCastAdd__NatAdd
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
-import Lemma.Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+import Lemma.Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
 import Lemma.Real.Sum.eq.Add_Sum
 open Fin Matrix Real
 open scoped Matrix
@@ -25,7 +25,7 @@ private lemma main
     q ⬝ᵥ (β - α).rotary *ᵥ k := by
 -- proof
   simpa [Function.rotary] using
-    MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+    DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
       (Fin.castAdd_injective d d) (InjectiveNatAdd d) CastAdd.ne.NatAdd Any_In_BraceCastAdd__NatAdd
       (Sum.eq.Add_Sum (d := d)) α β q k
 

@@ -27,6 +27,7 @@ export const leanRelationalTokens = Object.freeze({
     '≡': 'Lean_equiv',
     '≢': 'LeanNotEquiv',
     '≍': 'Lean_asymp',
+    '＝': 'LeanHEqual',
     '≃': 'Lean_simeq',
     '≈': 'Lean_approx',
     '∣': 'LeanDvd',

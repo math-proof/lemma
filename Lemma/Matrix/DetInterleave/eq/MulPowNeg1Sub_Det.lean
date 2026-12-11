@@ -1,7 +1,8 @@
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.Data.Matrix.Basic
-import Def.LinearAlgebra.Matrix.Interleave
+import Mathlib.Data.Nat.Cast.Defs
+import Def.Nat.Matrix_FinAdd
 import Lemma.Matrix.GetShiftMatrix.eq.DeltaShiftRow
 import Lemma.Matrix.DetShiftMatrix.eq.PowNeg1Sub
 import Lemma.Fin.ShiftRow.eq.Ite
@@ -14,29 +15,31 @@ open Matrix Nat Fin
 
 
 private lemma get_interleave
+  [CommRing α]
   (d : ℕ)
   (k j : Fin (d + d)) :
-    interleave d k j =
-      (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : ℝ) := by
+    d.interleave (α := α) k j =
+      (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : α) := by
   have hof :
-    interleave d k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : ℝ) := by
-    simp only [interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
+    d.interleave (α := α) k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : α) := by
+    simp only [Nat.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
     split_ifs <;> rfl
   rw [hof]
-  exact congrArg (fun n : ℕ => (n : ℝ)) (Delta_OfSplit.eq.Delta_ToSplit k j)
+  exact congrArg (fun n : ℕ => (n : α)) (Delta_OfSplit.eq.Delta_ToSplit k j)
 
 private lemma get_shift_mul
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d)) :
-    ((shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d) i j =
-      interleave d (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j := by
+    ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j =
+      d.interleave (α := α) (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j := by
   simp only [Matrix.mul_apply, GetShiftMatrix.eq.DeltaShiftRow]
   have hterm (k : Fin (d + d)) :
-    (KroneckerDelta (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) k : ℝ) *
-        interleave d k j =
+    (KroneckerDelta (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) k : α) *
+        d.interleave (α := α) k j =
       if k = i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩ then
-        interleave d (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j
+        d.interleave (α := α) (i.shiftRow ⟨d, by omega⟩ ⟨1, by omega⟩) j
       else
         0 := by
     rw [Delta.eq.Ite]
@@ -55,13 +58,14 @@ private lemma get_shift_mul
 
 -- Entry lemmas for the block decomposition (ported from Tensor)
 private lemma entry_lt_lt
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d))
   (hi : (i : ℕ) < 2)
   (hj : (j : ℕ) < 2) :
-    ((shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d) i j =
-      if (i : ℕ) = (j : ℕ) then (1 : ℝ) else 0 := by
+    ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j =
+      if (i : ℕ) = (j : ℕ) then (1 : α) else 0 := by
   rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hi01 : (i : ℕ) = 0 ∨ (i : ℕ) = 1 := by omega
@@ -97,12 +101,13 @@ private lemma entry_lt_lt
       simp [hσ, hi1, hj1]
 
 private lemma entry_lt_ge
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d))
   (hi : (i : ℕ) < 2)
   (hj : 2 ≤ (j : ℕ)) :
-    ((shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d) i j = 0 := by
+    ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j = 0 := by
   rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hi01 : (i : ℕ) = 0 ∨ (i : ℕ) = 1 := by omega
@@ -134,12 +139,13 @@ private lemma entry_lt_ge
       omega
 
 private lemma entry_ge_lt
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d))
   (hi : 2 ≤ (i : ℕ))
   (hj : (j : ℕ) < 2) :
-    ((shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d) i j = 0 := by
+    ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j = 0 := by
   rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hj01 : (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by omega
@@ -172,14 +178,14 @@ private lemma entry_ge_lt
       simp [hj1, this]
 
 private lemma entry_ge_ge
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d))
   (hi : 2 ≤ (i : ℕ))
   (hj : 2 ≤ (j : ℕ)) :
-    ((shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d) i j =
-      interleave (d - 1)
-        ⟨(i : ℕ) - 2, by have := i.isLt; omega⟩
+    ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j =
+      (d - 1).interleave (α := α)        ⟨(i : ℕ) - 2, by have := i.isLt; omega⟩
         ⟨(j : ℕ) - 2, by have := j.isLt; omega⟩ := by
   rw [get_shift_mul d hd i j]
   rw [get_interleave, get_interleave]
@@ -275,23 +281,23 @@ private lemma blockEquiv_symm_ge
   simp [blockEquiv, Equiv.symm, h]
 
 private lemma reindex_fromBlocks_apply
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d)
   (i j : Fin (d + d)) :
     (Matrix.reindex (blockEquiv d (by omega)) (blockEquiv d (by omega))
-        (Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0
-          (interleave (d - 1)))) i j =
+        (Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) α) 0 0
+          ((d - 1).interleave (α := α)))) i j =
       if hi : (i : ℕ) < 2 then
         if _ : (j : ℕ) < 2 then
-          if (i : ℕ) = (j : ℕ) then (1 : ℝ) else 0
+          if (i : ℕ) = (j : ℕ) then (1 : α) else 0
         else
           0
       else
         if _ : (j : ℕ) < 2 then
           0
         else
-          interleave (d - 1)
-            ⟨(i : ℕ) - 2, by have := i.isLt; omega⟩
+          (d - 1).interleave (α := α)            ⟨(i : ℕ) - 2, by have := i.isLt; omega⟩
             ⟨(j : ℕ) - 2, by have := j.isLt; omega⟩ := by
   simp only [Matrix.reindex, Matrix.submatrix]
   if hi : (i : ℕ) < 2 then
@@ -312,12 +318,13 @@ private lemma reindex_fromBlocks_apply
       simp [hbi, hbj, Matrix.fromBlocks_apply₂₂, hi, hj]
 
 private lemma shift_mul_block
+  [CommRing α]
   (d : ℕ)
   (hd : 1 < d) :
-    (shiftMatrix (α := ℝ) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * interleave d =
+    (shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α) =
       Matrix.reindex (blockEquiv d (by omega)) (blockEquiv d (by omega))
-        (Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) ℝ) 0 0
-          (interleave (d - 1))) := by
+        (Matrix.fromBlocks (1 : Matrix (Fin 2) (Fin 2) α) 0 0
+          ((d - 1).interleave (α := α))) := by
   ext i j
   rw [reindex_fromBlocks_apply d hd i j]
   if hi : (i : ℕ) < 2 then
@@ -337,34 +344,32 @@ private lemma shift_mul_block
 
 @[path]
 private lemma main
+  [CommRing α]
   {d : ℕ}
 -- given
   (hd : 1 < d) :
 -- imply
-  (interleave d).det = (-1 : ℝ) ^ (d - 1) * (interleave (d - 1)).det := by
+  (d.interleave (α := α)).det = (-1 : α) ^ (d - 1) * ((d - 1).interleave (α := α)).det := by
 -- proof
-  let S := shiftMatrix (α := ℝ) (⟨d, by omega⟩ : Fin (d + d)) (⟨1, by omega⟩ : Fin (d + d))
-  let P := interleave d
-  have hS : S.det = (-1 : ℝ) ^ (d - 1) :=
-    DetShiftMatrix.eq.PowNeg1Sub (α := ℝ) (i₀ := ⟨d, by omega⟩) (j₀ := ⟨1, by omega⟩) hd
-  have hSP : (S * P).det = (interleave (d - 1)).det := by
+  let S := shiftMatrix (α := α) (⟨d, by omega⟩ : Fin (d + d)) (⟨1, by omega⟩ : Fin (d + d))
+  let P := d.interleave (α := α)
+  have hS : S.det = (-1 : α) ^ (d - 1) :=
+    DetShiftMatrix.eq.PowNeg1Sub (α := α) (i₀ := ⟨d, by omega⟩) (j₀ := ⟨1, by omega⟩) hd
+  have hSP : (S * P).det = ((d - 1).interleave (α := α)).det := by
     rw [shift_mul_block d hd, Matrix.det_reindex_self, Matrix.det_fromBlocks_zero₂₁,
       Matrix.det_one, one_mul]
-  have hprod : S.det * P.det = (interleave (d - 1)).det :=
+  have hprod : S.det * P.det = ((d - 1).interleave (α := α)).det :=
     (Matrix.det_mul S P).symm.trans hSP
   -- multiply both sides by S.det = (-1)^(d-1)
   have hinv : S.det * S.det = 1 := by
-    rw [hS]
-    calc
-      _ = ((-1 : ℝ) ^ 2) ^ (d - 1) := by rw [← pow_mul]; ring_nf
-      _ = (1 : ℝ) ^ (d - 1) := by norm_num
-      _ = 1 := by simp
+    rw [hS, ← pow_two, ← pow_mul, Nat.mul_comm, pow_mul, neg_one_sq, one_pow]
   calc
     _ = 1 * P.det := by rw [one_mul]
     _ = (S.det * S.det) * P.det := by rw [hinv]
-    _ = S.det * (S.det * P.det) := by ring
-    _ = S.det * (interleave (d - 1)).det := by rw [hprod]
-    _ = (-1 : ℝ) ^ (d - 1) * (interleave (d - 1)).det := by rw [hS]
+    _ = S.det * (S.det * P.det) := by rw [mul_assoc]
+    _ = S.det * ((d - 1).interleave (α := α)).det := by rw [hprod]
+    _ = (-1 : α) ^ (d - 1) * ((d - 1).interleave (α := α)).det := by rw [hS]
 
 
 -- created on 2026-11-01
+-- updated on 2026-12-11

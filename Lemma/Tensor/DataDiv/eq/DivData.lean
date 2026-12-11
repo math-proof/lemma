@@ -1,4 +1,4 @@
-import Instance.Data.Fin.Arithmetic
+import Instance.HDiv.Function.Type.Function
 import Instance.Data.Tensor.Defs.Part2
 
 

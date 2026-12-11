@@ -321,10 +321,12 @@ function pluralTrees(node) {
         const shared = heads[0];
         const shape = commonShape(args);
         const children = headOf(shape) ? argsOf(shape) : [];
-        const identical = args.every((arg) => canon(arg) === canon(args[0]));
-        const collapsed = identical || children.some((child) => !isHole(child) && child !== "")
-            ? children
-            : args.map(() => "_");
+        // The S collapse absorbs the repeated head, leaving that head's own
+        // argument slots. `Rotary(Neg_)` and `Rotary_` therefore collapse to
+        // one `Rotary_` child (`MulRotaryS_`), not one hole per original
+        // argument (`MulRotaryS__`). Per-original-argument holes are only the
+        // fallback when the common shape has no child structure at all.
+        const collapsed = children.length ? children : args.map(() => "_");
         const collapsedTree = { [head + shared + "S"]: collapsed };
         out.push(collapsedTree);
         if (collapsed.length >= 2 && collapsed.every((child) => canon(child) === canon(collapsed[0]))) {

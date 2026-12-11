@@ -1,5 +1,6 @@
 import Lemma.Vector.GetDiv.eq.DivGet
 import Lemma.Vector.GetMul.eq.MulGet
+import Instance.Data.Vector.Vector
 open Vector
 
 

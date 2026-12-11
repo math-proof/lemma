@@ -22,7 +22,7 @@ private lemma main
   (sₜ y : 𝒮) :
 -- imply
   M.Pnkd θ (n + 1) sₜ y =
-    ∫ u, M.π θ sₜ u *
+    ∫ u, M.prob θ sₜ u *
       (∫ y', M.Pnkd θ n y' y ∂(M.trans (sₜ, u)))
       ∂ReferenceMeasure.measure := by
 -- proof
@@ -33,4 +33,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-11-17
+-- updated on 2026-12-11

@@ -13,10 +13,10 @@ private lemma main
   (h₀ : Integrable x π)
   (h₁ : Integrable (fun ω => x ω ^ 2) π) :
 -- imply
-  ∫ ω, x ω ^ 2 ∂π = (∫ ω, x ω ∂π) ^ 2 + 𝕍𝕒𝕣 π x := by
+  ∫ ω, x ω ^ 2 ∂π = (∫ ω, x ω ∂π) ^ 2 + Var π x := by
 -- proof
   linarith [Var.eq.Sub.Expect (π := π) (x := x) h₀ h₁]
 
 
 -- created on 2023-03-24
--- updated on 2026-11-17
+-- updated on 2026-12-11

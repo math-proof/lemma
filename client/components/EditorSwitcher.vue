@@ -22,13 +22,19 @@
 import Vue from "../js/vue.js";
 import { tabLabel } from "../js/editorTabs.js";
 
-const props = defineProps({
-  tabs: Array,
-  index: Number,
-});
+/* Stable fallback so prop-less computed reads don't churn. */
+const EMPTY = [];
 
 const self = new Vue({
-  props,
+  computed: {
+    /* Tab strip and highlighted entry are owned by vscode.vue. */
+    tabs() {
+      return this.$parent?.editorTabs ?? EMPTY;
+    },
+    index() {
+      return this.$parent?.editorSwitch?.index ?? 0;
+    },
+  },
 
   watch: {
     index() { this.queueReveal(); },
@@ -67,7 +73,7 @@ const self = new Vue({
   },
 });
 
-const { label, directory, choose, hover, close } = self.globals;
+const { tabs, index, label, directory, choose, hover, close } = self.globals;
 </script>
 
 <style scoped>

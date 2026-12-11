@@ -28,7 +28,7 @@
         <Welcome v-if="!selected && !editorTabs?.length" />
         <template v-else>
           <div class="diff-tabs">
-            <OpenEditorTabs />
+            <OpenEditorTabs :ref="$refs.OpenEditorTabs" />
             <ActionToolbar
               v-if="selected && !searchEditorActive && !isPlainFile" />
           </div>
@@ -57,9 +57,7 @@
     <QuickOpen v-if="quickOpen" />
 
     <!-- Alt+Arrow held editor switcher (release Alt to commit) -->
-    <EditorSwitcher v-if="editorSwitch.open"
-                    :tabs="editorTabs"
-                    :index="editorSwitch.index" />
+    <EditorSwitcher v-if="editorSwitch.open" />
 
   </div>
 </template>
@@ -110,17 +108,7 @@ import {
   previewTabSetting,
   pinPreviewTab,
 } from "../js/editorTabs.js";
-import { isDiffDirty, serializeDiffDraft, applyBlockRevert, deleteDiffRows } from "../js/diffDraft.js";
-
-/* First change whose path sorts after `path` (status lists are path-sorted),
-   wrapping to the last entry. Used when the neighbour we expected is already
-   gone from the fresh status (e.g. it was staged elsewhere meanwhile): pick the
-   row that now follows that position instead of jumping to the first file. */
-function nextChangeByPathOrder(files, path) {
-	const list = (Array.isArray(files) ? files : []).filter((f) => f && f.path);
-	if (!list.length) return null;
-	return list.find((f) => f.path > path) || list[list.length - 1] || null;
-}
+import { isDiffDirty, serializeDiffDraft, deleteDiffRows } from "../js/diffDraft.js";
 
 /* Fallback used before SourceControl (which owns `status`) has mounted. */
 const EMPTY_STATUS = { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 };
@@ -151,12 +139,11 @@ const self = new Vue({
 		Explorer: null,
 		Search: null,
 		TerminalPanel: null,
+		OpenEditorTabs: null,
 	},
 
 	data() {
 		return {
-			// Maximum entries in Open Editors (preview + pinned + search tabs).
-			openEditorsLimit: 20,
 			statusLoaded: false,
 			selected: null,     // { path, staged }
 			diff: null,
@@ -353,8 +340,6 @@ const self = new Vue({
 			searchOpenPaths() {
 				return this.editorTabs.filter((t) => t.kind !== 'search').map((t) => t.path);
 			},
-			/* The terminal prompt now comes from the real shell (xterm.js PTY),
-		   which renders ~/.bashrc's colored PS1 (green user@host, blue cwd). */
 		/* True when any right-pane cell has been edited since the last load/save,
 		   i.e. an entry in `edits` differs from the row's original right text. */
 		isDirty() {
@@ -422,61 +407,11 @@ const self = new Vue({
 
 		/* ---- data loading ---- */
 		/* SourceControl owns the status fetch + polling (it is always mounted).
-		   This delegator keeps existing callers — save/stage/commit/refresh —
+		   This delegator keeps the save flows, Explorer refreshes and mount
 		   working unchanged. */
 		async loadStatus() {
 			await this.SourceControl?.loadStatus?.();
 		},
-		/* Called by SourceControl after each successful fetch. The parent keeps
-		   only the editor-side reconciliation (selection/preview), since that
-		   touches tabs and the diff view it owns. */
-		reconcileStatus(data) {
-			this.statusLoaded = true;
-			const sel = this.selected;
-			// A suggestion only applies while its source file remains active.
-			if (this._pendingStageNav && (!sel || sel.path !== this._pendingStageNav.from)) {
-				this._pendingStageNav = null;
-			}
-			const preferredPath = this._pendingStageNav && this._pendingStageNav.nextPath;
-			const stillThere = sel && (
-				(sel.staged && data.staged.some((f) => f.path === sel.path)) ||
-				(!sel.staged && data.changes.some((f) => f.path === sel.path))
-			);
-			// A file picked from the breadcrumb may have no pending changes; keep it.
-			// Exception: the user just staged that very file — notably a deletion,
-			// which opens in a pinned plain editor — so advance to the next change.
-			// On first load (no selection yet) stay on the empty welcome page —
-			// don't auto-open a comparative view.
-			const justStaged = !!(this._pendingStageNav && sel && this._pendingStageNav.from === sel.path);
-			if (sel && !stillThere && (justStaged || sel.path !== this.pinnedPath)) {
-				const preferred = preferredPath
-					? data.changes.find((f) => f.path === preferredPath)
-					: null;
-				// If the expected successor is no longer in the list, keep the
-				// position: take the change that now sorts right after it.
-				const anchor = preferredPath || sel.path;
-				const nearest = preferred ? null : nextChangeByPathOrder(data.changes, anchor);
-				this._pendingStageNav = null;
-				// Entries in `data.changes` are the working-tree side. Their `staged`
-				// flag is about the index column (an `MD` file has staged=true), so it
-				// must NOT be forwarded — selecting the change view has to stay
-				// unstaged, otherwise a worktree deletion opens as a staged diff.
-				const nextChange = preferred || nearest;
-				if (nextChange) this.selectFile(nextChange, false);
-				else if (data.staged[0]) this.selectFile(data.staged[0], true);
-				else {
-					// The diff preview no longer exists. Drop that stale preview
-					// and fall back to the first pinned file/search tab, if any.
-					if (!sel.plain && this.previewTab && this.previewTab.path === sel.path)
-						this.previewTab = null;
-					this.selected = null;
-					this.diff = null;
-					this.activateFirstOpenEditor();
-				}
-			}
-			this.refreshMissingPaths();
-		},
-
 		async loadDiff() {
 			if (!this.selected) { this.diff = null; this.edits = {}; return; }
 			this.diffLoading = true;
@@ -538,13 +473,15 @@ const self = new Vue({
 					}
 					// Restore the saved caret position once the editor has the text.
 					if (this._pendingDiffCursor) {
-						const { line, col } = this._pendingDiffCursor;
+						const { line, col, endLine } = this._pendingDiffCursor;
 						this._pendingDiffCursor = null;
 						this._pendingCursorOffset = null;
 						const off = this.offsetAtLineCol(this.plainText, line, col);
+						// A pasted `#L18-L22` anchor selects that whole range.
+						const end = endLine ? this.offsetAtLineCol(this.plainText, endLine, 1e9) : off;
 						this.cursorLine = Math.max(1, Number(line) || 1);
 						this.cursorCol = Math.max(1, Number(col) || 1);
-						this.requestPlainCaret(off);
+						this.requestPlainCaret(off, Math.max(off, end));
 					} else if (this._pendingCursorOffset != null) {
 						const off = this._pendingCursorOffset;
 						this._pendingCursorOffset = null;
@@ -572,23 +509,10 @@ const self = new Vue({
 			}
 		},
 
-		async afterMutation() {
-			await this.loadStatus();
-			if (this.selected) this.loadDiff(); else this.diff = null;
-		},
-
 		/* Opening an SCM entry is implemented by SourceControl (it owns the click);
-		   this delegator keeps programmatic callers — status reconciliation,
-		   keyboard flows — working unchanged. */
+		   this delegator keeps status reconciliation working unchanged. */
 		selectFile(f, staged) {
 			return (this.SourceControl?.selectFile ?? (() => null))(f, staged);
-		},
-		setView(staged) {
-			if (!this.selected) return;
-			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch view?')) return;
-			this.pinnedPath = null;
-			this.selected = { ...this.selected, staged };
-			this.loadDiff();
 		},
 		/* SCM "Open File": open the file itself in a plain editor (not a diff). */
 		openFileForEdit(f) {
@@ -605,7 +529,10 @@ const self = new Vue({
 				&& this.selected.path === f.path
 				? { line: this.cursorLine, col: this.cursorCol }
 				: null;
-			this.openPlainTab(f.path, 0, fromDiff);
+			// Ctrl+P with a pasted `…Variance.lean#L18-L22` anchor: jump to that
+			// range (the fragment itself is stripped by QuickOpen.vue).
+			const fromLink = f.line ? { line: f.line, col: 1, endLine: f.endLine || 0 } : null;
+			this.openPlainTab(f.path, 0, fromLink || fromDiff);
 		},
 		/* Deleted file: plain editor with the last committed content. The text is
 		   rebuilt in loadDiff() from the deletion diff (no worktree file to read). */
@@ -627,9 +554,9 @@ const self = new Vue({
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
-		/* Single-click in Explorer: render the file but keep focus in the tree. */
 		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
-		openPlainTab(path, cursorOffset = 0, diffCursor = null, focusEditor = true) {			if (!path) return;
+		openPlainTab(path, cursorOffset = 0, diffCursor = null, focusEditor = true) {
+			if (!path) return;
 			this.stashUntitled();
 			// Any file editor wins over the search editor that may be showing.
 			this.searchEditorActiveId = null;
@@ -645,27 +572,8 @@ const self = new Vue({
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
-		/* Deleted-on-disk detection for open editors (VSCode strikes their names). */
-		async refreshMissingPaths() {
-			const paths = Array.from(new Set(
-				this.editorTabs.map((t) => t.path)
-					.concat(this.selected ? [this.selected.path] : [])
-					.filter((p) => p && !this.isUntitledPath(p) && !p.startsWith('/')),
-			));
-			if (!paths.length) {
-				if (Object.keys(this.missingPaths).length) this.missingPaths = {};
-				return;
-			}
-			try {
-				const { data } = await axios.post('api/exists.json', { paths });
-				const missing = {};
-				for (const p of paths) {
-					if (data && data.exists && data.exists[p] === false) missing[p] = true;
-				}
-				this.missingPaths = missing;
-			} catch { /* transient — keep the previous state */ }
-		},
-		/* ---- Untitled editors (Open Editors: New Untitled Text File) ---- */		isUntitledPath(p) {
+		/* ---- untitled editors (Open Editors: New Untitled Text File) ---- */
+		isUntitledPath(p) {
 			return this.plainTabs.some((t) => t.untitled && t.path === p);
 		},
 		stashUntitled() {
@@ -711,11 +619,11 @@ const self = new Vue({
 		tabActive(tab) {
 			return sharedTabActive(tab, this.selected, this.searchEditorActive);
 		},
-		/* Keep Open Editors at most `openEditorsLimit`. editorTabs order is
-		   oldest-first, so evict from the front; never close the tab being
-		   activated. Returns evicted tab keys. */
+		/* Keep Open Editors at most the strip's openEditorsLimit. editorTabs
+		   order is oldest-first, so evict from the front; never close the tab
+		   being activated. Returns evicted tab keys. */
 		trimOpenEditors() {
-			const limit = this.openEditorsLimit;
+			const limit = this.OpenEditorTabs?.openEditorsLimit ?? 20;
 			let excess = this.editorTabs.length - limit;
 			if (excess <= 0) return [];
 			const activeKey = this.activeSearchEditor
@@ -782,16 +690,6 @@ const self = new Vue({
 			this.selected = { path: tab.path, staged: !!tab.staged };
 			this.loadDiff();
 		},
-		closeTab(tab) {
-			if (!tab) return;
-			if (tab.kind === 'search') { this.closeSearchTab(tab); return; }
-			if (!this.tabActive(tab)) {
-				if (tab.kind === 'plain') this.plainTabs = this.plainTabs.filter((t) => t.path !== tab.path);
-				else if (this.previewTab && this.previewTab.path === tab.path) this.previewTab = null;
-				return;
-			}
-			this.closeFile();
-		},
 		/* Close one search editor tab; the tab to its left becomes active. */
 		closeSearchTab(tab) {
 			const id = tab && tab.id;
@@ -824,7 +722,6 @@ const self = new Vue({
 			this.loadDiff();
 		},
 
-		/* ---- actions (POST to api/git/*) ---- */
 		/* ---- bottom panel: integrated terminal ---- */
 		startSidebarResize(e) {
 			const startX = e.clientX;
@@ -1032,16 +929,6 @@ const self = new Vue({
 			return data;
 		},
 
-		/* Editor-side half of staging: remember where to move selection once the
-		   status refresh lands. SourceControl owns the git call itself. */
-		noteStageNavigation(f, nextPath) {
-			const advance = !f.directory && this.selected && !this.selected.staged
-				&& this.selected.path === f.path;
-			this._pendingStageNav = advance ? { from: f.path, nextPath } : null;
-		},
-
-		stageBlock() { const f = this.selectedEntry; if (f) this.SourceControl?.stageFile?.(f); },
-
 		/* Commit message lives in SourceControl (it owns the SCM input). */
 		setCommitMessage(text) {
 			if (this.SourceControl) this.SourceControl.commitMessage = String(text || '');
@@ -1054,32 +941,11 @@ const self = new Vue({
 			return this.SourceControl?.doCommit?.(mode);
 		},
 
-		/* ---- Ctrl+P quick open (VSCode "Go to File") ----
-		   The overlay, file cache and filtering live in QuickOpen.vue; the parent
-		   only toggles it (Ctrl+P) and opens the picked file. */
-
-		toggleFold(key) {
-			this.expandedFolds = { ...this.expandedFolds, [key]: !this.expandedFolds[key] };
-		},
-
 		/* ---- editable right pane (VSCode-style) ----
 		   The right-side cells are contenteditable. Cell text is driven by the
 		   row's original text in the template (so typing never re-renders and the
 		   cursor never jumps); edits are tracked in `edits[gIdx]` purely for dirty
 		   detection, save reconstruction, and restoring after a fold re-render. */
-		onRightInput(item, e) {
-			this.clearRightSelection();
-			this.previewTab = pinPreviewTab(this.previewTab, this.selected);
-			this.edits[item.gIdx] = e.target.innerText;
-		},
-		revertBlock(range) {
-			if (!this.selected || this.selected.staged) return;
-			const next = applyBlockRevert(this.diff && this.diff.rows, this.edits, range);
-			if (!next) return;
-			this.previewTab = pinPreviewTab(this.previewTab, this.selected);
-			this.edits = next;
-			this.showNotice('Block reverted in editor — save to write it to disk.', 'ok');
-		},
 		/* Cross-row text selection in the editable right pane. Each line is its
 		   own contenteditable cell, so the browser cannot extend a native
 		   selection across lines; track the row range here instead and paint it
@@ -1275,16 +1141,6 @@ const self = new Vue({
 				this.saving = false;
 			}
 		},
-		onPlainInput(value) {
-			this.plainText = value;
-		},
-		/* CodeEditor.vue reports the caret position and selection range. */
-		onEditorCursor({ offset, from, to, line, col }) {
-			this.cursorOffset = offset;
-			this.cursorSelectionEnd = to;
-			this.cursorLine = line;
-			this.cursorCol = col;
-		},
 		/* Ask CodeEditor.vue to focus and place the caret/selection. */
 		requestPlainCaret(offset = 0, end = offset) {
 			this.plainCaret = {
@@ -1292,16 +1148,13 @@ const self = new Vue({
 				nonce: (this._plainCaretNonce = (this._plainCaretNonce || 0) + 1),
 			};
 		},
-		onRightCursor({ line, col } = {}) {
-			if (line != null) this.cursorLine = line;
-			if (col != null) this.cursorCol = col;
-		},
 		/* Extension host API (client/extensions). */
 		extensionContext() {
 				return {
 					languageId: this.fileLanguage,
 					path: this.selected && this.selected.path,
 					getCurrentLine: () => this.currentEditorLine(),
+					getCaretLine: () => this.cursorLine,
 					getCaretColumn: () => this.cursorCol,
 					openFile: (rel) => this.openExtensionFile(rel),
 					openFileAt: (rel, line, col) => this.openExtensionFileAt(rel, line, col),
@@ -1392,13 +1245,6 @@ const self = new Vue({
 		toggleSidebar() {
 			this.ActivityBar?.toggleSidebar?.();
 		},
-			/* Enter in the search editor: adopt the edited query/filters and re-run. */
-			onSearchEditorRun({ query, options }) {
-				const ed = this.activeSearchEditor;
-				if (!ed) return;
-				this.updateSearchEditor(ed.id, { query, options: options || {} });
-				this.runSearchEditorQuery(ed.id);
-			},
 			updateSearchEditor(id, patch) {
 				this.searchEditors = this.searchEditors.map((e) => (e.id === id ? { ...e, ...patch } : e));
 			},
@@ -1519,41 +1365,6 @@ const self = new Vue({
 				if (!text) return;
 				const url = URL.createObjectURL(new Blob([text + '\n'], { type: 'text/plain' }));
 				window.open(url, '_blank');
-			},
-			gotoChange(dir) {
-				const rows = (this.diff && this.diff.rows) || [];
-				const starts = [];
-				for (let k = 0; k < rows.length; k++) {
-					if (rows[k].kind !== 'context' && (k === 0 || rows[k - 1].kind === 'context')) starts.push(k);
-				}
-				if (!starts.length) return;
-				let i = this.changeIdx;
-				if (i < 0 || i >= starts.length) i = dir > 0 ? -1 : starts.length;
-				i += dir > 0 ? 1 : -1;
-				if (i < 0) i = 0;
-				if (i >= starts.length) i = starts.length - 1;
-				this.changeIdx = i;
-				this.$nextTick(() => {
-					const root = this.$el || document;
-					const td = root.querySelector('td.code.new[data-row-idx="' + starts[i] + '"]');
-					const pane = td && td.closest('.d2h-pane');
-					const tr = td && td.closest('tr');
-					if (pane && tr) pane.scrollTop = Math.max(0, tr.offsetTop - pane.clientHeight / 2);
-				});
-			},
-			toggleWhitespace() {
-				this.showWhitespace = !this.showWhitespace;
-			},
-			toggleAllFolds() {
-				const folds = (this.viewRows || []).filter(r => r.type === 'fold');
-				if (!folds.length) return;
-				if (folds.some(f => !f.expanded)) {
-					const next = { ...this.expandedFolds };
-					folds.forEach(f => { next[f.key] = true; });
-					this.expandedFolds = next;
-				} else {
-					this.expandedFolds = {};
-				}
 			},
 			onKeydown(e) {
 				// Bottom panel toggle (VSCode: Ctrl+`); Ctrl+J also accepted.
@@ -1879,26 +1690,17 @@ const self = new Vue({
 
 const {
 	selected,
-	expandedFolds, saving,
 	currentActivity,
-	selectedEntry,
-	selectFile, setView, openFileForEdit,
-	loadDiff, openDeletedFile, stashUntitled, restorePanelForEditor, trimOpenEditors, previewTab, pinnedPath,
-	closeFile, onKeydown,
 	isPlainFile, editorTabs,
 	settingsLoaded,
-	searchEditors, searchEditorActiveId, activeSearchEditor, searchEditorActive,
+	activeSearchEditor, searchEditorActive,
 	quickOpen,
 	editorSwitch,
-	panelOpen, panelMaximized, sidebarWidth, sidebarResizing, startSidebarResize, togglePanel, $refs,
+	panelOpen, panelMaximized, sidebarResizing, startSidebarResize, $refs,
 } = self.globals;
 </script>
 
 <style scoped>
-/* ---------- welcome / default page moved to Welcome.vue ---------- */
-
-/* ---------- Search editor tab moved to SearchEditor.vue ---------- */
-
 .vscode-app {
   display: flex;
   flex-direction: column;
@@ -1990,7 +1792,6 @@ const {
 /* Contains the file tab, breadcrumb and editor content; hidden as a unit when
    the bottom panel is maximized so the panel can fill the whole main area. */
 .editor-group { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-.empty-big { font-size: 56px; color: #3c3c3c; margin-bottom: 12px; }
 
 .diff-tabs {
   display: flex;
@@ -2002,28 +1803,9 @@ const {
   min-width: 0;
   overflow: hidden;
 }
-/* Editor tab strip moved to OpenEditorTabs.vue */
-.tab-divider { width: 1px; align-self: stretch; background: #252526; }
-.diff-toggle { margin-left: auto; margin-right: 10px; display: flex; }
-.diff-toggle button {
-  background: #3c3c3c;
-  color: #cccccc;
-  border: 1px solid #3c3c3c;
-  padding: 3px 10px;
-  cursor: pointer;
-  font-size: 12px;
-}
-.diff-toggle button:first-child { border-radius: 2px 0 0 2px; }
-.diff-toggle button:last-child { border-radius: 0 2px 2px 0; border-left: none; }
-.diff-toggle button.active { background: #0e639c; color: #fff; border-color: #0e639c; }
-.diff-toggle button:hover:not(.active) { background: #4a4a4a; }
-
-/* ---------- status bar moved to StatusBar.vue ---------- */
 
 /* ---------- bottom panel: sash/panel styles live in TerminalPanel.vue ---------- */
 /* Maximized panel: hide the entire editor group (file tab, breadcrumb,
    content) so the panel fills the main area — matches real VSCode. */
 .main.panel-maximized .editor-group { display: none; }
-
-/* Ctrl+P quick open moved to QuickOpen.vue */
 </style>

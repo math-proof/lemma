@@ -3,7 +3,7 @@ import Lemma.Fin.InjectiveRopeEven
 import Lemma.Fin.InjectiveRopeOdd
 import Lemma.Fin.RopeEven.ne.RopeOdd
 import Lemma.Fin.Sum.eq.AddSumS
-import Lemma.Matrix.MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+import Lemma.Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
 import Def.FunctionFin_Real.Matrix_Fin_Real
 open Fin Matrix Real
 open scoped Matrix
@@ -24,7 +24,7 @@ private lemma main
     q ⬝ᵥ (β - α).rotary' *ᵥ k := by
 -- proof
   simpa [Function.rotary'] using
-    MulDotMul__RotaryOn.eq.Dot_MulRotaryOn__Sub.of.All_EqSum__Add.All_Any_In_Brace.All_Ne.Injective.Injective
+    DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
       (InjectiveRopeEven d) (InjectiveRopeOdd d) (RopeEven.ne.RopeOdd d)
       (Any_In_BraceRopeEven__RopeOdd d) Sum.eq.AddSumS α β q k
 

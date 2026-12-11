@@ -1,5 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
-import Instance.Data.Tensor.Tensor
+import Lemma.Fin.Eq.of.Val
+import Def.Data.Tensor.Select
 open Bool Fin
 
 
@@ -28,5 +29,32 @@ private lemma main
   subst h_i
   rfl
 
+@[path]
+private lemma ndarray
+  {A : NDArray α s}
+  {B : NDArray α s'}
+  {d : Fin s.length}
+  {d' : Fin s'.length}
+  {i : Fin s[d]}
+  {i' : Fin s'[d']}
+-- given
+  (h_d : d.val = d'.val)
+  (h_i : i.val = i'.val)
+  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape)
+    (A.select d i) (B.select d' i') := by
+-- proof
+  have h_s := h.left.symm
+  have h_s := h_s.symm
+  subst h_s
+  rw [Eq.of.SEq h]
+  have h_d := Eq.of.Val h_d
+  subst h_d
+  have h_i := Eq.of.Val h_i
+  subst h_i
+  rfl
+
 
 -- created on 2025-11-29
+-- updated on 2026-12-11

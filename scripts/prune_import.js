@@ -13,6 +13,25 @@ const log = console.log;
 const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
 const source = name => path.join(ROOT, name.replaceAll('.', '/') + '.lean');
 const isFile = file => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
+let packageRoots;
+// Repo files live at the root. Mathlib and the other lake packages live under
+// `.lake/packages/<pkg>/<Module>.lean`.
+function moduleFile(name) {
+  const rel = name.replaceAll('.', '/') + '.lean';
+  const local = path.join(ROOT, rel);
+  if (isFile(local)) return local;
+  if (!packageRoots) {
+    const dir = path.join(ROOT, '.lake', 'packages');
+    packageRoots = fs.existsSync(dir)
+      ? fs.readdirSync(dir).map(pkg => path.join(dir, pkg))
+      : [];
+  }
+  for (const root of packageRoots) {
+    const candidate = path.join(root, rel);
+    if (isFile(candidate)) return candidate;
+  }
+  return null;
+}
 const sorted = values => [...values].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b)));
 const placeholders = values => values.map(() => '?').join(', ');
 const render = (prefix, imports, rest) => prefix + imports.map(([, line]) => line).join('') + rest;
@@ -479,19 +498,61 @@ function planCallerFixes(module, original, current, dir) {
   return { edits, failures, preexisting };
 }
 
-// Replace a repo-local umbrella with its direct imports. For a module
-// header, only public children can replace a public dependency.
-function narrowerImports(candidate, line) {
-  const file = source(candidate);
-  if (!isFile(file)) return [];
-  const { prefix, imports } = parseImports(read(file));
+// Header imports, skipping the copyright comment that precedes `module` in
+// Mathlib files. `parseImports` stops at that comment and would see no imports.
+function headerImports(content) {
+  const stripped = content.replace(/\/-[\s\S]*?-\//g, '');
+  const lines = stripped.split('\n');
+  const imports = [];
+  let started = false;
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (!started) {
+      if (trimmed === '' || trimmed.startsWith('--') || /^module\b/.test(trimmed)) continue;
+      started = true;
+    } else if (trimmed === '' || trimmed.startsWith('--')) continue;
+    const match = IMPORT.exec(line);
+    if (!match) break;
+    imports.push([match[1], line]);
+  }
+  return { imports, isModule: /^\s*module\b/m.test(stripped) };
+}
+
+const MATHLIB_PACKAGE = path.join(ROOT, '.lake', 'packages', 'mathlib') + path.sep;
+
+function inMathlibPackage(file) {
+  return !!file && file.startsWith(MATHLIB_PACKAGE);
+}
+
+// Replace an umbrella with the modules it re-exports. A `public meta import`
+// still re-exports its public names, so it is a candidate; a private `meta
+// import` is not. The caller keeps a candidate only when the file still
+// compiles, which drops a sibling such as `Theorem.Lean.Meta.Expr` that does
+// not provide the names the file needs.
+//
+// `--prune-mathlib` opens modules in the mathlib package. Without it, a
+// `Mathlib.*` import is a leaf. Even with the flag, stop at
+// `Mathlib.Data.Nat.Init`: its child `Mathlib.Data.Nat.Notation` is enough for
+// `ℕ`, and opening that module is the extra compile.
+function narrowerImports(candidate, line, { pruneMathlib = false } = {}) {
+  const file = moduleFile(candidate);
+  if (!file) return [];
+  if (inMathlibPackage(file) && !pruneMathlib) return [];
+  // `ℕ` is introduced by Notation, which Init already imports. Do not open Init.
+  if (candidate === 'Mathlib.Data.Nat.Init') return [];
+  const { imports, isModule } = headerImports(read(file));
   const modifiers = line.slice(0, line.indexOf('import'));
-  if (/\bmeta\b/.test(modifiers)) return [];
-  const publicOnly = /\bpublic\b/.test(modifiers) && /^\s*module\s*$/m.test(prefix);
+  if (/\bmeta\b/.test(modifiers) && !/\bpublic\b/.test(modifiers)) return [];
+  const publicOnly = /\bpublic\b/.test(modifiers) && isModule;
   return imports
-    .filter(([, childLine]) => !/\bmeta\b/.test(childLine) &&
-      (!publicOnly || /^public\s+import\b/.test(childLine)))
-    .map(([child]) => child);
+    .filter(([, childLine]) => {
+      const isPublic = /^\s*public\b/.test(childLine);
+      const meta = /\bmeta\b/.test(childLine);
+      if (meta && !isPublic) return false;
+      if (publicOnly && !isPublic) return false;
+      return true;
+    })
+    .map(([child]) => child === 'Mathlib.Data.Nat.Notation' ? 'Mathlib.Data.Nat.Init' : child);
 }
 
 const importLine = /^(\s*)((?:(?:public|meta)[ \t]+)*import)[ \t]+([\p{L}\p{N}_.'₀-₉]+)(?:[ \t]*--.*)?[ \t]*\r?$/u;
@@ -506,9 +567,10 @@ export function importEntries(source) {
 /**
  * The crack-down algorithm is greedy import minimization with dependency
  * expansion. It tries deleting an import first. If deletion fails, it tries
- * replacing a repo-local umbrella import, which groups several modules, with
- * its direct dependencies. Later passes can remove the children the file
- * does not need.
+ * each direct public dependency alone, including a `public meta import`, and
+ * keeps the first one that still compiles. That is the least module at this
+ * step; the next pass narrows it further. The whole child list is only used
+ * when no single child compiles.
  *
  * The algorithm is greedy because it accepts the first edit that passes
  * the caller's validation and repeats until no supported edit succeeds.
@@ -536,7 +598,16 @@ export function minimizeImports(source, accepts, { dependencies = () => [], keep
       if (!deps?.length || deps.includes(entry.module)) continue;
       const duplicates = new Set(imports.filter(other => other.prefix === entry.prefix).map(other => other.module));
       const replacement = [...new Set(deps)].filter(module => !duplicates.has(module));
-      if (replacement.length && replace(replacement)) {
+      if (!replacement.length) continue;
+      let narrowed = false;
+      for (const module of replacement) {
+        if (replace([module])) {
+          narrowed = true;
+          break;
+        }
+      }
+      if (!narrowed) narrowed = replace(replacement);
+      if (narrowed) {
         changed = true;
         break;
       }
@@ -545,7 +616,7 @@ export function minimizeImports(source, accepts, { dependencies = () => [], keep
   }
 }
 
-async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun }) {
+async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, pruneMathlib = false }) {
   if (!imports.length) return;
   const originalFile = fs.readFileSync(file, 'utf8');
   const original = render(prefix, imports, rest);
@@ -576,7 +647,7 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun })
     if (!compiles(original)) throw new Error(`Original file failed the Lean probe: ${rel}`);
     current = minimizeImports(original, compiles, {
       dependencies: entry => {
-        const children = narrowerImports(entry.module, entry.line);
+        const children = narrowerImports(entry.module, entry.line, { pruneMathlib });
         return children.some(child => child === module ||
           fileClosure(child).has(entry.module)) ? [] : children;
       },
@@ -658,9 +729,55 @@ async function processFile(file, options) {
   await pruneUnused(file, rel, module, imports, prefix, rest, options);
 }
 
-const USAGE = 'usage: prune_import.js [-h] [--dry-run] [--update MODULE] [--rebuild] [lean_file]';
+const USAGE = 'usage: prune_import.js [-h] [--dry-run] [--prune-mathlib] [--update MODULE] [--rebuild] [lean_file]';
+
+// Each copy that elaborates a file holds one slot until it exits. The slot
+// count is LEAN_NUM_THREADS (default 4; `max` means no cap). flock, not a
+// process count: copies that start together cannot all pass a check and then
+// all start Lean. A copy that finds every slot busy sleeps and tries again.
+// It does not start Lean until a slot is locked.
+function leanThreadLimit() {
+  const raw = process.env.LEAN_NUM_THREADS;
+  if (raw == null || raw.trim() === '') return 4;
+  if (raw.trim() === 'max') return Infinity;
+  if (/^[1-9]\d*$/.test(raw.trim())) return Number(raw.trim());
+  console.error(`LEAN_NUM_THREADS='${raw}' not recognized; using 4`);
+  return 4;
+}
+
+const PRUNE_SLOT_WAIT_MS = 3000;
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function acquirePruneSlot() {
+  const limit = leanThreadLimit();
+  if (!Number.isFinite(limit)) return null;
+  let announced = false;
+  for (;;) {
+    for (let i = 0; i < limit; i++) {
+      const file = path.join('/tmp', `prune_import.slot.${i}`);
+      const fd = fs.openSync(file, 'a');
+      const result = spawnSync('flock', ['-n', '-E', '75', '3'], {
+        stdio: ['ignore', 'ignore', 'ignore', fd],
+      });
+      if (result.status === 0) return fd;
+      fs.closeSync(fd);
+      if (result.error) throw result.error;
+      if (result.status !== 75) throw new Error(`Cannot lock ${file}: flock exited ${result.status}`);
+    }
+    if (!announced) {
+      console.error(
+        `prune_import.js: ${limit} copies are already running (LEAN_NUM_THREADS=${limit}); waiting for a slot`,
+      );
+      announced = true;
+    }
+    await sleep(PRUNE_SLOT_WAIT_MS);
+  }
+}
 const OPTIONS = new Map([
-  ['--help', 'help'], ['--dry-run', 'dryRun'],
+  ['--help', 'help'], ['--dry-run', 'dryRun'], ['--prune-mathlib', 'pruneMathlib'],
   ['--update', 'update'], ['--rebuild', 'rebuild'],
 ]);
 class UsageError extends Error {}
@@ -706,10 +823,15 @@ async function main() {
       '  lean_file       path to a .lean file\n' +
       '  -h, --help      show this help message and exit\n' +
       '  --dry-run       analyze but do not write the file\n' +
+      '  --prune-mathlib narrow imports inside the mathlib package, stopping at\n' +
+      '                  Mathlib.Data.Nat.Init. Without this flag a Mathlib.* import is kept as-is\n' +
       '  --update MODULE incrementally update meta.callee for a changed module and its callers\n' +
-      '  --rebuild       recompute meta.callee for every module from current direct imports');
+      '  --rebuild       recompute meta.callee for every module from current direct imports\n' +
+      '  LEAN_NUM_THREADS  most copies that may elaborate at once (default 4; max disables the cap).\n' +
+      '                  A further copy waits until a slot is free and does not start Lean while over the cap.');
     return;
   }
+  let slot;
   try {
     if (options.rebuild) {
       await rebuild();
@@ -733,6 +855,7 @@ async function main() {
       if (!name) throw new UsageError('no lean file provided');
       const candidate = path.resolve(ROOT, name);
       if (!fs.existsSync(candidate)) throw new UsageError('file not found: ' + candidate);
+      slot = await acquirePruneSlot();
       await processFile(fs.realpathSync(candidate), options);
     }
   } catch (err) {
@@ -743,6 +866,7 @@ async function main() {
     }
     process.exitCode = 1;
   } finally {
+    if (slot != null) fs.closeSync(slot);
     await connection?.end();
   }
 }
@@ -753,9 +877,12 @@ if (entryPoint && fs.existsSync(entryPoint) &&
   try {
     await main();
   } catch (err) {
-    if (!(err instanceof UsageError)) throw err;
-    console.error(USAGE + '\nprune_import.js: error: ' + err.message);
-    process.exitCode = 2;
+    if (err instanceof UsageError) {
+      console.error(USAGE + '\nprune_import.js: error: ' + err.message);
+      process.exitCode = 2;
+    } else {
+      throw err;
+    }
   }
 }
 

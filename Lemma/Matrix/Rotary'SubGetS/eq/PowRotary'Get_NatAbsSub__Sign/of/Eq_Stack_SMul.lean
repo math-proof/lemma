@@ -2,8 +2,6 @@ import Lemma.Matrix.EqRotary'01
 import Lemma.Matrix.InvRotary'.eq.TRotary'
 import Lemma.Matrix.Rotary'Neg.eq.TRotary'
 import Lemma.Matrix.RotaryOn__SubGetS.eq.PowRotaryOn__Get_NatAbsSub__Sign.of.Eq_Stack_SMul
-import Def.FunctionFin_Real.Matrix_Fin_Real
-import Def.Fin.FinAdd
 open Fin Matrix
 open scoped Matrix
 
@@ -25,7 +23,7 @@ private lemma main
 -- given
   (hθ : θ = [i < n] ((i : ℝ) • τ)) :
 -- imply
-  Function.rotary' (θ[j] - θ[i]) =
+  (θ[j] - θ[i]).rotary' =
     θ[(⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n)].rotary' ^ (j - i : ℤ).sign := by
 -- proof
   simpa only [Function.rotary'] using
@@ -38,4 +36,4 @@ private lemma main
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

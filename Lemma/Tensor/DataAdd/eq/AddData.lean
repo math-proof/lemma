@@ -1,4 +1,4 @@
-import Instance.Data.Fin.Arithmetic
+import Instance.HAdd.FunctionFin.Type.FunctionFin
 import Instance.Data.Tensor.Defs.Part2
 
 

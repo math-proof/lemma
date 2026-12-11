@@ -1,4 +1,4 @@
-import Lemma.Random.IndepJoint.of.All_Eq_UFn_MulPreimageS
+import Lemma.Random.IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable
 open ProbabilityTheory MeasureTheory Random
 
 
@@ -16,7 +16,7 @@ private lemma main
 -- proof
   have hx_iff := (IndepFun_iff x (y, z) π).1 hx
   have hy_iff := (IndepFun_iff y z π).1 hy
-  apply IndepJoint.of.All_Eq_UFn_MulPreimageS mx my mz
+  apply IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable mx my mz
   intro A B V hA hB hV
   have hBC : MeasurableSet (B ×ˢ V) := hB.prod hV
   have hBuniv : MeasurableSet (B ×ˢ (Set.univ : Set γ)) := hB.prod MeasurableSet.univ

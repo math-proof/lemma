@@ -2,15 +2,15 @@
  * Canonical module path of a Lean `instance`.
  *
  * Unlike `defPath.js`, instances are not classified by their explicit value
- * arguments. An instance is identified by the typeclass it implements, the
- * arguments of that return type, and the instance premises it requires:
+ * arguments. An instance is identified by the typeclass it implements and the
+ * arguments of that return type:
  *
- *   Instance/<Class>/<Arg0Type>/<Arg1Type>/…/<Premise0>_<Premise1>.lean
+ *   Instance/<Class>/<Arg0Type>/<Arg1Type>/….lean
  *
- * The return-type arguments stay in source order. Instance premises are the
- * square-bracket binders (`[Exp α]`, `[NeZero n]`), sorted and joined with `_`
- * as the final component; implicit `{α}` and explicit `(x : T)` binders are not
- * path components because they normally occur in the return type already.
+ * The return-type arguments stay in source order. Square-bracket premises
+ * (`[Mul α]`, `[Zero α]`, `[Exp α]`) are not path components. Implicit `{α}`
+ * and explicit `(x : T)` binders are not path components either, because they
+ * normally occur in the return type already.
  * Function/proof terms used as class arguments are reduced to their structural
  * token (`fun _ i => i < n` → `Fun_Lt`); tactic proofs (`by …`) are omitted.
  *
@@ -74,6 +74,15 @@ function unwrapSingleton(node) {
     break;
   }
   return n;
+}
+
+/** `(priority := low)` and similar modifiers sit in front of the instance name. */
+function isInstanceModifier(node) {
+  if (cls(node) !== "LeanParenthesis") return false;
+  const inner = unwrapSingleton(firstMeaningful(node.args));
+  if (cls(inner) !== "LeanAssign") return false;
+  const lhs = inner.args?.[0];
+  return cls(lhs) === "LeanToken" && /^(priority|local|scoped)$/.test(lhs.text || "");
 }
 
 function nameText(node) {
@@ -181,15 +190,18 @@ export function instanceSignature(instanceNode) {
       const text = nameText(head);
       if (/^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(text)) name = text;
       else leading.push(head);
-    } else if (isGroup(head)) {
+    } else     if (isGroup(head)) {
       const children = meaningful(head.args);
-      const first = children[0];
-      if (first && (cls(first) === "LeanToken" || cls(first) === "LeanProperty" || cls(first) === "LeanGet")) {
-        const text = nameText(first);
-        if (/^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(text)) {
-          name = text;
-          children.shift();
-        }
+      const nameIndex = children.findIndex((node) => {
+        if (isInstanceModifier(node)) return false;
+        if (cls(node) !== "LeanToken" && cls(node) !== "LeanProperty" && cls(node) !== "LeanGet") return false;
+        return /^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(nameText(node));
+      });
+      // The name is the first identifier. A later token is a binder, not the name.
+      const beforeBinders = nameIndex >= 0 && children.slice(0, nameIndex).every(isInstanceModifier);
+      if (beforeBinders) {
+        name = nameText(children[nameIndex]);
+        children.splice(nameIndex, 1);
       }
       leading.push(...children);
     } else {
@@ -262,7 +274,6 @@ export function suggestedInstancePath(namespace, signature) {
     .sort();
 
   const components = [className, ...argumentTokens];
-  if (premises.length) components.push(premises.join("_"));
   if (!components.length || components.some((part) => !part)) return null;
   return {
     path: [ROOT, ...components].join("/") + ".lean",

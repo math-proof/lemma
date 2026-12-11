@@ -53,10 +53,10 @@ Python-aligned surface form (cf. `Expectation[x ~ D](f, given=…)` in `../py/sy
   `s t` after `|` is the random variable.
   **Nested under an outer random op that threads aliases** (today: any `𝔼[…]` elaborator
   that calls `desugarProbRA`, including partial/`| ys` forms; the walker also descends into
-  arbitrary subterms such as `𝕍𝕒𝕣`/`ℂ𝕠𝕧`/`ℙ` applications): the same surface `| s[t], a[t]`
+  arbitrary subterms such as `𝕍𝕒𝕣`/`Cov`/`ℙ` applications): the same surface `| s[t], a[t]`
   is rewritten (with outer aliases) to `| s₀ t = s t ∧ a₀ t = a t` → `Expectation.condEval`,
   matching handwritten `have s₀ := s; have a₀ := a` — so
-  `𝔼[s, a: π](𝔼[r: π](f | s[t], a[t]) • …)` (and the same nested `𝔼` under `𝕍𝕒𝕣`/`ℂ𝕠𝕧`/`ℙ`
+  `𝔼[s, a: π](𝔼[r: π](f | s[t], a[t]) • …)` (and the same nested `𝔼` under `𝕍𝕒𝕣`/`Cov`/`ℙ`
   in that body) needs no manual aliases.
   A binder is turned into `let x := «integ».…` inside the body, so `𝔼[x: π](f x)` reads `f` at the
   *value* of `x`. That rebinding is kept when `x` is not a local (a constant such as `reward`, or a

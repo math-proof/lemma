@@ -13,8 +13,9 @@ open Lean
 def Function.getSliceFrom (f : ℕ → α) (t : ℕ) : ℕ → α := fun k ↦ f (t + k)
 
 open Elab Term Meta in
-/-- `x[start:]`: for a sequence `x : ℕ → α` it is `Function.getSliceFrom x start : ℕ → α`; for any
-other receiver (lists, vectors, tensors, …) it is `x.getSlice ⟨start, x.length, 1⟩` as before.
+/-- `x[start:]`: for a sequence `x : ℕ → α` it is `Function.getSliceFrom x start : ℕ → α`; for a
+`Fin n → α` it is `Function.getSliceFin` from `start` through `x.length`; for any other receiver
+(lists, vectors, tensors, …) it is `x.getSlice ⟨start, x.length, 1⟩` as before.
 The receiver's type is inspected (without committing the elaboration) to choose the expansion. -/
 @[term_elab «term__[_:]»]
 meta def Slice.elabGetSliceFrom : TermElab := fun stx expectedType? =>
@@ -31,8 +32,23 @@ meta def Slice.elabGetSliceFrom : TermElab := fun stx expectedType? =>
     let isSeq := match ty? with
       | some (.forallE _ d b _) => d.isConstOf ``Nat && !b.hasLooseBVars
       | _ => false
+    -- `whnf`, not `whnfR`: `Matrix` is a semireducible `def` (`m → n → α`).
+    let type? ← match ty? with
+      | some type =>
+        try
+          pure (some (← whnf type))
+        catch _ =>
+          pure ty?
+      | none => pure none
+    let isFinFun ← match type? with
+      | some (.forallE _ domain body _) =>
+        pure (!body.hasLooseBVars && (← whnfR domain).isAppOfArity ``Fin 1
+          && (← getEnv).contains `Function.getSliceFin)
+      | _ => pure false
     if isSeq then
       elabTerm (← `(Function.getSliceFrom $x ($start))) expectedType?
+    else if isFinFun then
+      elabTerm (← `($(mkIdent `Function.getSliceFin) $x ⟨($start : ℤ), (($x).length : ℤ), (1 : ℤ)⟩)) expectedType?
     else
       elabTerm (← `(($x).getSlice ⟨($start : ℤ), (($x).length : ℤ), (1 : ℤ)⟩)) expectedType?
   | _ => throwUnsupportedSyntax

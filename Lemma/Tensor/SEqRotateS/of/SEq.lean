@@ -1,6 +1,5 @@
 import Lemma.Bool.SEqUFnS.of.SEq
-import Def.Data.Tensor.Defs.Part4
-import Notation.Data.Tensor.Permute
+import Def.Data.Tensor.Permute
 open Bool
 
 
@@ -16,5 +15,18 @@ private lemma main
 -- proof
   apply SEqUFnS.of.SEq h
 
+@[path]
+private lemma ndarray
+  {A : NDArray α s}
+  {B : NDArray α s'}
+-- given
+  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (i : ℕ) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape) (A.rotate i) (B.rotate i) := by
+-- proof
+  apply SEqUFnS.of.SEq h
+
 
 -- created on 2025-07-13
+-- updated on 2026-12-11

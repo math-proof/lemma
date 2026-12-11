@@ -25,6 +25,15 @@ import {
 } from "../js/editorTabs.js";
 
 const self = new Vue({
+  data() {
+    return {
+      /* Maximum entries in Open Editors (preview + pinned + search tabs).
+         vscode.vue's trimOpenEditors() reads this through $parent.OpenEditorTabs
+         when evicting old tabs. */
+      openEditorsLimit: 20,
+    };
+  },
+
   computed: {
     /* Tab strip contents and editor state are owned by vscode.vue. */
     tabs() {
@@ -64,8 +73,22 @@ const self = new Vue({
     activateTab(tab) {
       this.$parent?.activateTab?.(tab);
     },
+    /* Close one tab. This strip is mounted whenever a tab exists, so it owns the
+       behaviour: an inactive plain/preview tab is dropped from the parent's tab
+       lists, the active one closes the file itself, and search tabs go through
+       the parent's search-tab bookkeeping. Explorer.vue reaches this method for
+       its Open Editors × buttons too. */
     closeTab(tab) {
-      this.$parent?.closeTab?.(tab);
+      if (!tab) return;
+      const p = this.$parent;
+      if (!p) return;
+      if (tab.kind === 'search') { p.closeSearchTab?.(tab); return; }
+      if (!this.tabActive(tab)) {
+        if (tab.kind === 'plain') p.plainTabs = p.plainTabs.filter((t) => t.path !== tab.path);
+        else if (p.previewTab && p.previewTab.path === tab.path) p.previewTab = null;
+        return;
+      }
+      p.closeFile?.();
     },
     /* Tab semantics are shared with OpenEditors.vue (client/js/editorTabs.js). */
     tabLabel(tab) {

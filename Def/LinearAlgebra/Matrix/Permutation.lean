@@ -1,6 +1,6 @@
 module
 
-public import Def.Analysis.SpecialFunctions.TensorFunctions
+public import Def.Nat.Type.Type
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Logic.Equiv.Defs
 

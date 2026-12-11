@@ -10,10 +10,10 @@ private lemma main
 -- given
   (φ : Fin d → ℝ) :
 -- imply
-  Function.rotary (-φ) = (φ.rotary)ᵀ := by
+  (-φ).rotary = (φ.rotary)ᵀ := by
 -- proof
   simpa [Function.rotary] using RotaryOn__Neg.eq.TRotaryOn (u := Fin.castAdd d) (v := Fin.natAdd d) φ
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-11

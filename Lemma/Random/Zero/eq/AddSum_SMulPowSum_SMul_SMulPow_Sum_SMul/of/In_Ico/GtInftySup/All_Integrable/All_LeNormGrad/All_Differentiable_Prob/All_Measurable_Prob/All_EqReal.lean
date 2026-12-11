@@ -1,4 +1,4 @@
-import Lemma.Random.GradVkd.eq.AddIntegral_SMul_Sum_SMul.of.All_EqReal.All_Measurable_Prob.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.In_Ico
+import Lemma.Random.Grad_V0.eq.Add_SMul_Sum_SMulGrad.All_EqRealBrace.All_Measurable.All_IntegrableFun_SSupPropertySetRangeFun_Measure.All_BddAbovePropertySetRangeFun_Norm.LtSup_Integral_SSupPropertySetRangeFun_Deriv_Infty.All_DifferentiableFun.In_Ico
 import Lemma.Random.Pnkd0.eq.Eq
 import Lemma.Random.PnkdAdd_1.eq.Sum_MulPnkdP1kd.of.All_EqReal
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
@@ -23,11 +23,11 @@ private lemma main
   {p : 𝒮 → 𝒜 → 𝒮 → ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
-  (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.π θ sₜ aₜ))
-  (h₂ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.π θ sₜ aₜ‖) ∂ReferenceMeasure.measure) < ∞)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.π θ sₜ aₜ‖))
-  (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.π θ sₜ aₜ‖)) ReferenceMeasure.measure)
-  (h₅ : ∀ θ x, Measurable (M.π θ x))
+  (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
+  (h₂ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂ReferenceMeasure.measure) < ∞)
+  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
+  (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
+  (h₅ : ∀ θ x, Measurable (M.prob θ x))
   (h₆ : ∀ x u y, (M.trans (x, u)).toMeasure.real {y} = p x u y)
   (R : ℝ)
   (n : ℕ)
@@ -37,7 +37,7 @@ private lemma main
     ∑ t ∈ Finset.range n,
       γ ^ t • ∑ y, M.Pnkd θ t sₜ y •
         (∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
-          ∇[θ] M.π θ y u) ∂ReferenceMeasure.measure)
+          ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure)
   ∇[θ] M.V0 R θ γ sₜ = S + γ ^ n • ∑ y, M.Pnkd θ n sₜ y • ∇[θ] M.V0 R θ γ y := by
 -- proof
   induction n with
@@ -49,11 +49,11 @@ private lemma main
     have hBell : ∀ y,
         ∇[θ] M.V0 R θ γ y =
           (∫ u, ((M.rkd R y u + γ * ∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) •
-              ∇[θ] M.π θ y u) ∂ReferenceMeasure.measure) +
+              ∇[θ] M.prob θ y u) ∂ReferenceMeasure.measure) +
             γ • ∑ z, M.P1kd θ p y z • ∇[θ] M.V0 R θ γ z := by
       intro y
       exact
-        GradVkd.eq.AddIntegral_SMul_Sum_SMul.of.All_EqReal.All_Measurable_Prob.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.In_Ico
+        Grad_V0.eq.Add_SMul_Sum_SMulGrad.All_EqRealBrace.All_Measurable.All_IntegrableFun_SSupPropertySetRangeFun_Measure.All_BddAbovePropertySetRangeFun_Norm.LtSup_Integral_SSupPropertySetRangeFun_Deriv_Infty.All_DifferentiableFun.In_Ico
           (M := M) (θ := θ) (t := 0) («\sf{s}» := fun _ => y) h₀ h₁ h₂ hBdd hIntg h₅ h₆ R
     rw [ih, Finset.sum_range_succ, add_assoc]
     congr 1
@@ -86,4 +86,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-11-18
+-- updated on 2026-12-11

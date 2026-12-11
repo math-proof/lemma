@@ -1,5 +1,4 @@
 import Lemma.Bool.SEqUFnS.of.SEq
-import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Sum
 open Bool
 
@@ -17,6 +16,19 @@ private lemma main
 -- proof
   apply SEqUFnS.of.SEq h
 
+@[path]
+private lemma ndarray
+  [Add α] [Zero α]
+  {A : NDArray α s}
+  {B : NDArray α s'}
+-- given
+  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (i : ℕ) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape) (A.sum i) (B.sum i) := by
+-- proof
+  apply SEqUFnS.of.SEq h
+
 
 -- created on 2025-06-29
--- updated on 2026-10-26
+-- updated on 2026-12-11

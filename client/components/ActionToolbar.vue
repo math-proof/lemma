@@ -39,14 +39,48 @@ const self = new Vue({
     openFile() {
       this.$parent?.openFile?.();
     },
+    /* Jump to the previous/next changed block (VSCode Shift+Alt+F5 / Alt+F5).
+       Row list, current-change index and the fold map live in vscode.vue; the
+       scroll target is the diff pane's DOM. */
     gotoChange(dir) {
-      this.$parent?.gotoChange?.(dir);
+      const p = this.$parent;
+      if (!p) return;
+      const rows = (p.diff && p.diff.rows) || [];
+      const starts = [];
+      for (let k = 0; k < rows.length; k++) {
+        if (rows[k].kind !== 'context' && (k === 0 || rows[k - 1].kind === 'context')) starts.push(k);
+      }
+      if (!starts.length) return;
+      let i = p.changeIdx;
+      if (i < 0 || i >= starts.length) i = dir > 0 ? -1 : starts.length;
+      i += dir > 0 ? 1 : -1;
+      if (i < 0) i = 0;
+      if (i >= starts.length) i = starts.length - 1;
+      p.changeIdx = i;
+      p.$nextTick(() => {
+        const td = document.querySelector('td.code.new[data-row-idx="' + starts[i] + '"]');
+        const pane = td && td.closest('.d2h-pane');
+        const tr = td && td.closest('tr');
+        if (pane && tr) pane.scrollTop = Math.max(0, tr.offsetTop - pane.clientHeight / 2);
+      });
     },
     toggleWhitespace() {
-      this.$parent?.toggleWhitespace?.();
+      const p = this.$parent;
+      if (p) p.showWhitespace = !p.showWhitespace;
     },
+    /* Collapse every unchanged region, or unfold them all when already collapsed. */
     toggleFolds() {
-      this.$parent?.toggleAllFolds?.();
+      const p = this.$parent;
+      if (!p) return;
+      const folds = (p.viewRows || []).filter(r => r.type === 'fold');
+      if (!folds.length) return;
+      if (folds.some(f => !f.expanded)) {
+        const next = { ...p.expandedFolds };
+        folds.forEach(f => { next[f.key] = true; });
+        p.expandedFolds = next;
+      } else {
+        p.expandedFolds = {};
+      }
     },
   },
 });

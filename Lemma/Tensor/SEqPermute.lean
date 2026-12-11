@@ -1,14 +1,17 @@
-import Theorem.SEq.IffSEqS
-import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
+import Notation.Logic.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
-import Instance.Data.Tensor.Tensor
+import Theorem.SEq.SEq
+import Def.Data.Tensor.Permute
 open List
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SEqPermute)
+- [comm](?lemma=Tensor.SEq_Permute)
+- [cast](?lemma=Tensor.Permute.eq.Cast)
+- [subst 0](?lemma=Tensor.SEqPermute.of.Eq_0)
+-/
 @[path, comm, cast, subst 0]
 private lemma main
 -- given
@@ -25,6 +28,22 @@ private lemma main
     split_ifs <;>
       simp
 
+@[path, comm, cast, subst 0]
+private lemma ndarray
+-- given
+  (X : NDArray α s)
+  (i : Fin s.length) :
+-- imply
+  SEq (Vector := fun shape => NDArray α shape) (X.permute i 0) X := by
+-- proof
+  constructor
+  ·
+    rw [EqPermute]
+  ·
+    unfold NDArray.permute
+    split_ifs <;>
+      simp
+
 
 -- created on 2025-07-14
--- updated on 2026-10-26
+-- updated on 2026-12-11

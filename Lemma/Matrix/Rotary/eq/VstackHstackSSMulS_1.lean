@@ -9,6 +9,7 @@ import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Instance.LinearAlgebra.Matrix.SMul
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
+import Instance.Analysis.SpecialFunctions.Trigonometric
 open Fin Matrix
 
 

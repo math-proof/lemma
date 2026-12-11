@@ -14,7 +14,7 @@ private lemma offset
   [PSpace π (fun ω => x ω - ∫ ω', x ω' ∂π)]
   (hx : Integrable x π) :
 -- imply
-  𝕍𝕒𝕣 π (fun ω => x ω - ∫ ω', x ω' ∂π) = 𝕍𝕒𝕣 π x := by
+  Var π (fun ω => x ω - ∫ ω', x ω' ∂π) = Var π x := by
 -- proof
   have : IsProbabilityMeasure π := PSpace.toIsProbabilityMeasure (x := x)
   have h0 : ∫ ω, (x ω - ∫ ω', x ω' ∂π) ∂π = 0 := by
@@ -24,4 +24,4 @@ private lemma offset
 
 
 -- created on 2023-04-09
--- updated on 2026-11-17
+-- updated on 2026-12-11

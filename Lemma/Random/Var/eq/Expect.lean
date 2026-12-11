@@ -12,10 +12,10 @@ private lemma main
 -- given
   [PSpace π x] :
 -- imply
-  𝕍𝕒𝕣 π x = ∫ ω, (x ω - ∫ ω', x ω' ∂π) ^ 2 ∂π := by
+  Var π x = ∫ ω, (x ω - ∫ ω', x ω' ∂π) ^ 2 ∂π := by
 -- proof
   exact Random.Var.eq.Integral
 
 
 -- created on 2023-03-24
--- updated on 2026-11-17
+-- updated on 2026-12-11

@@ -1,5 +1,7 @@
 import Lemma.Int.NegMul.eq.MulNeg
 import Lemma.Vector.GetMul.eq.MulGet
+import Lemma.Vector.GetMul.eq.MulGetS
+import Lemma.Vector.GetNeg.eq.NegGet
 open Int Vector
 
 

@@ -1,30 +1,31 @@
 import Lemma.Matrix.DetInterleave.eq.MulPowNeg1Sub_Det
 import Lemma.Nat.Delta.eq.Ite
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix Nat Fin
 
 
 @[path]
-private lemma main :
+private lemma main
+  [CommRing α]
+  {d : ℕ} :
 -- imply
-  (interleave d).det = (-1 : ℝ) ^ (d / 2) := by
+  (d.interleave (α := α)).det = (-1 : α) ^ (d / 2) := by
 -- proof
   induction d with
   | zero =>
-    rw [Matrix.det_fin_zero]
-    norm_num
+    rw [Matrix.det_fin_zero, Nat.zero_div, pow_zero]
   | succ d ih =>
     cases d with
     | zero =>
-      have hP : interleave 1 = (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
+      have hP : (1 : ℕ).interleave (α := α) = (1 : α ^ [2, 2]) := by
         ext i j
         fin_cases i <;> fin_cases j <;>
-          simp [interleave, Delta.eq.Ite]
-      rw [hP, Matrix.det_one]
-      norm_num
+          simp [Nat.interleave, Delta.eq.Ite]
+      rw [hP, Matrix.det_one, show (1 : ℕ) / 2 = 0 by omega, pow_zero]
     | succ n =>
       have hd : 1 < n + 2 := by omega
-      have hrec := DetInterleave.eq.MulPowNeg1Sub_Det (hd := hd)
+      have hrec := DetInterleave.eq.MulPowNeg1Sub_Det (α := α) (hd := hd)
       have hdim : n + 2 - 1 = n + 1 := Nat.add_sub_cancel (n + 1) 1
       simp [hdim] at hrec
       rw [hrec, ih]
@@ -35,22 +36,22 @@ private lemma main :
         have hdiv : (2 * k - 1) / 2 = k - 1 := by omega
         rw [hgoal, hn, hdiv]
         have hodd : Odd (2 * k - 1) := ⟨k - 1, by omega⟩
-        rw [Odd.neg_one_pow hodd]
+        rw [hodd.neg_one_pow]
         obtain ⟨m, hm⟩ | ⟨m, hm⟩ := Nat.even_or_odd k
         ·
           have hkm : Odd (k - 1) := ⟨m - 1, by omega⟩
-          rw [Odd.neg_one_pow hkm, Even.neg_one_pow ⟨m, hm⟩]
-          norm_num
+          have hke : Even k := ⟨m, hm⟩
+          rw [hkm.neg_one_pow, hke.neg_one_pow, neg_one_mul, neg_neg]
         ·
           have hkm : Even (k - 1) := ⟨m, by omega⟩
-          rw [Even.neg_one_pow hkm, Odd.neg_one_pow ⟨m, hm⟩]
-          norm_num
+          have hko : Odd k := ⟨m, hm⟩
+          rw [hkm.neg_one_pow, hko.neg_one_pow, mul_one]
       ·
         have hn : n + 1 = 2 * k := by omega
         have hgoal : (n + 2) / 2 = k := by omega
         have hdiv : 2 * k / 2 = k := by omega
-        rw [hgoal, hn, hdiv, Even.neg_one_pow (even_two_mul k)]
-        ring
+        rw [hgoal, hn, hdiv, (even_two_mul k).neg_one_pow, one_mul]
 
 
 -- created on 2026-11-01
+-- updated on 2026-12-11

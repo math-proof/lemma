@@ -1,4 +1,4 @@
-import Instance.Data.Fin.Arithmetic
+import Instance.HSub.FunctionFin.Type.FunctionFin
 import Lemma.Vector.GetSub.eq.SubGetS
 open Vector
 

@@ -2,7 +2,7 @@ module
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.FunctionFieldGenerators
 public import Def.v1.Atlas.ArithmeticGeometry.code.ProductVarieties.Part5
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ProductVarieties
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.CotangentLocal
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.CotangentLocal
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularFunctions
 public import Def.v1.Atlas.ArithmeticGeometry.code.CotangentLocal.Part3
 public import Def.v1.Atlas.ArithmeticGeometry.code.RegularFunctions.Part9

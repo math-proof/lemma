@@ -1,4 +1,3 @@
-import Def.LinearAlgebra.Matrix.BandPart
 import Def.Matrix.Matrix
 import Def.LinearAlgebra.Matrix.Exp
 import Instance.LinearAlgebra.Matrix.Div
@@ -11,11 +10,7 @@ import Lemma.Hyperreal.XEq.of.Eq
 import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEqDivS.of.XEq.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type
-import Instance.Data.Fin.Arithmetic
 import Lemma.Matrix.Lt0Sum.is.LtToNat_Min_AddAdd
 open Fin Int Nat Matrix Hyperreal Vector
 open scoped Matrix

@@ -15,8 +15,8 @@ private lemma main
   (h₀ : MemLp x 2 π)
   (h₁ : MemLp y 2 π) :
 -- imply
-  𝕍𝕒𝕣 π (fun ω => x ω + y ω) =
-    𝕍𝕒𝕣 π x + ℂ𝕠𝕧 π x y + ℂ𝕠𝕧 π y x + 𝕍𝕒𝕣 π y := by
+  Var π (fun ω => x ω + y ω) =
+    Var π x + Cov π x y + Cov π y x + Var π y := by
 -- proof
   have hx : AEMeasurable x π := PSpace.aemeasurable
   have hy : AEMeasurable y π := PSpace.aemeasurable
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2023-04-19
--- updated on 2026-11-17
+-- updated on 2026-12-11

@@ -14,6 +14,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { REPO_ROOT } from './modulePath.js';
 import { findRipgrep } from '../vscode.js';
+import { resolveLocalFieldDefinition } from './localFieldDefinition.js';
 
 const DECL = 'def|theorem|lemma|abbrev|axiom|instance|class|structure|inductive|opaque';
 const NAME_RE = /^(?:[\p{L}_][\p{L}\p{N}_']*)(?:\.(?:[\p{L}_][\p{L}\p{N}_']*))*$/u;
@@ -131,11 +132,38 @@ function chosen(name, hits) {
   };
 }
 
+/** Retry a proven local receiver as `Function.<field>` after a direct miss. */
+async function localFieldFallback(name, context) {
+  if (!context?.path || context?.line == null || context?.line === '') return null;
+  if ((name.match(/\./g) || []).length !== 1) return null;
+  let resolved;
+  try {
+    resolved = await resolveLocalFieldDefinition({ ...context, name });
+  } catch {
+    return null;
+  }
+  if (!resolved?.ok || !resolved.resolvedName) return null;
+
+  let result;
+  try {
+    result = await findLeanDefinition(resolved.resolvedName);
+  } catch {
+    return null;
+  }
+  if (!result.ok || !result.path) return null;
+  return {
+    ...result,
+    resolvedName: resolved.resolvedName,
+    resolvedFrom: name,
+  };
+}
+
 /**
  * @param {string} rawName fully qualified declaration name, e.g. `Matrix.band_part`
- * @returns {Promise<{ ok: boolean, name?: string, path?: string, line?: number, column?: number, error?: string }>}
+ * @param {{path?: string, line?: string|number, column?: string|number}} [context]
+ * @returns {Promise<{ ok: boolean, name?: string, path?: string, line?: number, column?: number, error?: string, resolvedName?: string, resolvedFrom?: string }>}
  */
-export async function findLeanDefinition(rawName) {
+export async function findLeanDefinition(rawName, context = {}) {
   const name = String(rawName ?? '').trim();
   if (!NAME_RE.test(name) || name.length > 512) {
     return { ok: false, error: 'invalid name' };
@@ -172,7 +200,9 @@ export async function findLeanDefinition(rawName) {
     hits.push({ ...hit, column: columnOf(hit.text, tail) });
     if (hits.length >= 20) break;
   }
-  if (!hits.length) return { ok: false, error: `not found: ${name}` };
+  if (!hits.length) {
+    return (await localFieldFallback(name, context)) || { ok: false, error: `not found: ${name}` };
+  }
   hits.sort(byPreference);
   return chosen(name, hits);
 }

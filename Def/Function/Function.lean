@@ -1,7 +1,19 @@
 module
 public import Class.Analysis.SpecialFunctions.logarithm
 public import Def.Function.Type
-public import Instance.Data.Fin.Arithmetic
+public import Def.Data.Vector.Basic
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Nat.Notation
+public import Mathlib.Tactic.TypeStar
+public import Instance.HMul.FunctionFin.FunctionFin.FunctionFinMax
+public import Instance.HAdd.FunctionFin.Type.FunctionFin
+public import Instance.HSub.FunctionFin.Type.FunctionFin
+public import Instance.HDiv.Function.Type.Function
+public import Instance.HMul.FunctionFin.Type.FunctionFin
+public import Instance.HMul.Type.FunctionFin.FunctionFin
+public import Instance.HPow.FunctionFin.FunctionFin.FunctionFin
+public import Instance.LE.FunctionFin
+public import Instance.LT.FunctionFin
 public import Instance.Data.Fin.Exp
 @[expose] public section
 

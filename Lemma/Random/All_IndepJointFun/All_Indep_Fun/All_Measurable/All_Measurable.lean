@@ -1,4 +1,4 @@
-import Lemma.Random.IndepGetSlice.of.IndepGet
+import Lemma.Random.All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable
 open ProbabilityTheory MeasureTheory Random
 
 
@@ -40,7 +40,7 @@ private lemma main
     simp only [unsnoc, JointRandomSymbol, s_past]
     rfl
   have h1 : r_slice (t + 1) k ⟂ᵢ[π] s_past (t + 1) :=
-    IndepGetSlice.of.IndepGet hr hs h (t + 1) k
+    All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable hr hs h (t + 1) k
   refine (?_ : r_slice (t + 1) k ⟂ᵢ[π] (s_past t, s t)).comp measurable_id measurable_snd
   rw [h_eq]
   exact h1.comp measurable_id hunsnoc

@@ -1,6 +1,6 @@
-import Lemma.Matrix.MulT_Rotary.eq.Rotary__Sub
-open Matrix
-open scoped Matrix
+import Lemma.Real.MulT_Rotary.eq.RotarySub
+open Matrix Real
+open scoped Matrix Real
 
 
 /-- Per-offset form: for `t ≤ k` the transposed rotation at offset `t`, multiplied by the
@@ -12,13 +12,13 @@ private lemma main
   (h : t ≤ k)
   (τ : Fin d → ℝ) :
 -- imply
-  (Function.rotary (((t : ℕ) : ℝ) • τ))ᵀ * Function.rotary (((k : ℕ) : ℝ) • τ) =
-    Function.rotary (((k - t : ℕ) : ℝ) • τ) := by
+  ((((t : ℕ) : ℝ) • τ).rotary)ᵀ * (((k : ℕ) : ℝ) • τ).rotary =
+    (((k - t : ℕ) : ℝ) • τ).rotary := by
 -- proof
-  rw [MulT_Rotary.eq.Rotary__Sub]
+  rw [MulT_Rotary.eq.RotarySub]
   congr 1
   rw [← sub_smul, Nat.cast_sub h]
 
 
 -- created on 2023-09-16
--- updated on 2026-12-10
+-- updated on 2026-12-11

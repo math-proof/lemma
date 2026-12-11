@@ -1,6 +1,6 @@
 /**
  * Relational comparisons: `LeanRelational` and `>` / `<` / `≥` / `≤` / `=` /
- * `==` / `!=` / `≠` / `≡` / `≢` / `≃` / `≈` / `≍` / `∣` / `⟂` / `∼[π]`, plus JS `≪` / `≫`.
+ * `==` / `!=` / `≠` / `≡` / `≢` / `≃` / `≈` / `≍` / `＝` / `∣` / `⟂` / `∼[π]`, plus JS `≪` / `≫`.
  *
  * `LeanFilterRelational` stays in this module (only `≥` / `≤` use it).
  * `Lean_ll` and `Lean_gg` stay in the arithmetic module: there they extend
@@ -525,6 +525,29 @@ export class Lean_asymp extends LeanRelational {
         return super.latexArgs(syntax);
     }
 }
+/**
+ * `a ＝ b` — heterogeneous equality from `Notation/Logic/HEqual.lean`
+ * (`infix:50 " ＝ " => HEqual.hEqual`). Distinct from `≍` (`HEq`).
+ */
+export class LeanHEqual extends LeanRelational {
+    static { this.register(); }
+
+    static input_priority = 50;
+
+    get operator() {
+        return '＝';
+    }
+
+    get command() {
+        return '=';
+    }
+
+    latexArgs(syntax) {
+        if (syntax) syntax['＝'] = true;
+        return super.latexArgs(syntax);
+    }
+}
+
 export class LeanDvd extends LeanRelational {
     static { this.register(); }
 

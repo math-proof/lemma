@@ -1,5 +1,6 @@
-import Instance.Data.Vector.Vector
-import Instance.Data.Fin.Arithmetic
+import Instance.Data.Vector.Basic.Arithmetic
+import Initialize.Tactic.Attr.Basic
+import Instance.HMul.FunctionFin.Type.FunctionFin
 
 
 @[path]
