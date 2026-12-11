@@ -1,5 +1,6 @@
 import Lemma.Finset.NeUnivEmpty.of.Gt_0
 import Lemma.Vector.SEqSumS.of.All_SEq.Ne_Empty
+import Instance.HEqual.FunctionFin.FunctionFin
 open Finset Vector
 
 
@@ -27,9 +28,9 @@ private lemma Fun
   {y : Fin m → Fin n' → α}
 -- given
   (h_m : m > 0)
-  (h : ∀ i : Fin m, x[i].SEq y[i]) :
+  (h : ∀ i : Fin m, x[i] ＝ y[i]) :
 -- imply
-  Function.SEq (∑ i : Fin m, x[i]) (∑ i : Fin m, y[i]) := by
+  ∑ i : Fin m, x[i] ＝ ∑ i : Fin m, y[i] := by
 -- proof
   apply SEqSumS.of.All_SEq.Ne_Empty.fun
   ·

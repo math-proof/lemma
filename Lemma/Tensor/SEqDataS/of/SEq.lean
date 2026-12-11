@@ -1,5 +1,7 @@
 import Notation.Logic.SEq
 import Structure.Data.Tensor.Defs
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 
 
 @[path]
@@ -19,10 +21,11 @@ private lemma ndarray
   {A : NDArray α s}
   {B : NDArray α s'}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+  (h : A ＝ B) :
 -- imply
   Function.SEq A.data B.data := by
 -- proof
+  change SEq _ _ at h
   simp [SEq, Function.SEq] at h ⊢
   aesop
 

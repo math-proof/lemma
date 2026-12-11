@@ -1,5 +1,5 @@
-import Lemma.Random.IsVaR_FinVaR.of.Lt_1.Ge_0
-import Lemma.Random.IsVaR.of.IsVaR
+import Lemma.Random.IsVaR.Lt_1.Le0
+import Lemma.Random.IsVaR_Fun_Add.IsVaR
 open MeasureTheory Random
 
 
@@ -16,8 +16,8 @@ private lemma main
 -- imply
   finVaR μ (fun ω => X ω + c) α = finVaR μ X α + c := by
 -- proof
-  have h₂ := IsVaR_FinVaR.of.Lt_1.Ge_0 (μ := μ) (X := fun ω => X ω + c) h₀ h₁
-  have h₃ := IsVaR.of.IsVaR (IsVaR_FinVaR.of.Lt_1.Ge_0 (μ := μ) (X := X) h₀ h₁) c
+  have h₂ := IsVaR.Lt_1.Le0 (μ := μ) (X := fun ω => X ω + c) h₀ h₁
+  have h₃ := IsVaR_Fun_Add.IsVaR (IsVaR.Lt_1.Le0 (μ := μ) (X := X) h₀ h₁) c
   exact le_antisymm (h₃.isGreatest.2 h₂.isGreatest.1) (h₂.isGreatest.2 h₃.isGreatest.1)
 
 

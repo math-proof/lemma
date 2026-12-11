@@ -1,4 +1,4 @@
-import Lemma.Random.IsVaR_FinVaR.of.Lt_1.Ge_0
+import Lemma.Random.IsVaR.Lt_1.Le0
 import Lemma.Random.IsQuantile.IsVaR
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   (quantile μ X α).Nonempty := by
 -- proof
-  exact ⟨finVaR μ X α, Random.IsQuantile.IsVaR (Random.IsVaR_FinVaR.of.Lt_1.Ge_0 h₀ h₁)⟩
+  exact ⟨finVaR μ X α, Random.IsQuantile.IsVaR (Random.IsVaR.Lt_1.Le0 h₀ h₁)⟩
 
 
 -- created on 2026-09-26

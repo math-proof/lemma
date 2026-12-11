@@ -1,5 +1,5 @@
 import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.ProbJoint.eq.Mul_Prob_Pr
@@ -82,7 +82,7 @@ private lemma main
         ∫ y, (∫ w, M.Kf θ (fun z ↦ clip z.1 (-R) R) j w
           ∂(M.stageK θ y)) ∂(M.trans (z.2.1, z.2.2)) :=
     fun z =>
-      Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Kf.eq.Integral.All_LeNorm.StronglyMeasurable
         (M := M) hclip hclipbound θ j z
   have hfun :
     (fun ω =>

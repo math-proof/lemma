@@ -27,3 +27,17 @@ pointwise product after wrapping each axis (`wrapFlat`).
 
 
 end Tensor
+
+open Tensor
+
+/-- Heterogeneous NDArray multiplication, indexed directly by flat `Fin` data. -/
+@[expose] def NDArray.mul [Mul α] (A : NDArray α s) (B : NDArray α s') :
+    NDArray α (mul_shape s s') :=
+  ⟨fun i =>
+    if h : (mul_shape s s').prod = 0 then
+      Fin.elim0 (Fin.cast h i)
+    else
+      A.data ⟨wrapFlat (pad1 s (s.length ⊔ s'.length)) (mul_shape s s') i.val,
+        wrapFlat_lt_src s s' i.val h⟩ *
+      B.data ⟨wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s') i.val,
+        wrapFlat_lt_src' s s' i.val h⟩⟩

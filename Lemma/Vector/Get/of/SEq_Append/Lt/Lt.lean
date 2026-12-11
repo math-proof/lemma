@@ -1,5 +1,6 @@
 import Lemma.Vector.Get.of.Val.Lt.Lt
 import Lemma.Vector.Val.of.SEq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -26,7 +27,7 @@ private lemma Fun
   {i : Fin N}
 -- given
   (h₀ : i.val < m)
-  (h₁ : a.SEq (b ++ c)) :
+  (h₁ : a ＝ (b ++ c)) :
 -- imply
   a[i] = b[i] := by
 -- proof

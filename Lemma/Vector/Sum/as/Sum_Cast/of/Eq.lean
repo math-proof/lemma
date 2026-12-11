@@ -1,5 +1,6 @@
 import Lemma.Vector.GetSum.eq.Sum_Get
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -32,7 +33,7 @@ private lemma Fun
   (s : Finset ι)
   (x : ι → Fin n → α) :
 -- imply
-  Function.SEq (∑ i ∈ s, x i)
+  ∑ i ∈ s, x i ＝
     (∑ i ∈ s, cast (congrArg (fun n => Fin n → α) h) (x i)) := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun h

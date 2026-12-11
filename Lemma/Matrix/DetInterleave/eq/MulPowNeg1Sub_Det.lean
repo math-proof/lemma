@@ -7,25 +7,11 @@ import Lemma.Matrix.GetShiftMatrix.eq.DeltaShiftRow
 import Lemma.Matrix.DetShiftMatrix.eq.PowNeg1Sub
 import Lemma.Fin.ShiftRow.eq.Ite
 import Lemma.Fin.ToSplit.eq.Ite_Div_2
-import Lemma.Fin.OfSplit.eq.Ite_Mul2
-import Lemma.Nat.Delta_OfSplit.eq.Delta_ToSplit
+import Lemma.Matrix.Interleave.eq.KroneckerDelta_ToSplit
 import Lemma.Nat.Delta.eq.Ite
 open Matrix Nat Fin
 
 
-
-private lemma get_interleave
-  [CommRing α]
-  (d : ℕ)
-  (k j : Fin (d + d)) :
-    d.interleave (α := α) k j =
-      (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : α) := by
-  have hof :
-    d.interleave (α := α) k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : α) := by
-    simp only [Nat.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
-    split_ifs <;> rfl
-  rw [hof]
-  exact congrArg (fun n : ℕ => (n : α)) (Delta_OfSplit.eq.Delta_ToSplit k j)
 
 private lemma get_shift_mul
   [CommRing α]
@@ -66,7 +52,7 @@ private lemma entry_lt_lt
   (hj : (j : ℕ) < 2) :
     ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j =
       if (i : ℕ) = (j : ℕ) then (1 : α) else 0 := by
-  rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
+  rw [get_shift_mul d hd i j, Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hi01 : (i : ℕ) = 0 ∨ (i : ℕ) = 1 := by omega
   have hj01 : (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by omega
@@ -108,7 +94,7 @@ private lemma entry_lt_ge
   (hi : (i : ℕ) < 2)
   (hj : 2 ≤ (j : ℕ)) :
     ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j = 0 := by
-  rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
+  rw [get_shift_mul d hd i j, Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hi01 : (i : ℕ) = 0 ∨ (i : ℕ) = 1 := by omega
   obtain hi0 | hi1 := hi01
@@ -146,7 +132,7 @@ private lemma entry_ge_lt
   (hi : 2 ≤ (i : ℕ))
   (hj : (j : ℕ) < 2) :
     ((shiftMatrix (α := α) (⟨d, by have := hd; omega⟩ : Fin (d + d)) (⟨1, by have := hd; omega⟩ : Fin (d + d))) * d.interleave (α := α)) i j = 0 := by
-  rw [get_shift_mul d hd i j, get_interleave, Delta.eq.Ite]
+  rw [get_shift_mul d hd i j, Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
   simp only [ToSplit.eq.Ite_Div_2]
   have hj01 : (j : ℕ) = 0 ∨ (j : ℕ) = 1 := by omega
   if hmid : 1 < (i : ℕ) ∧ (i : ℕ) ≤ d then
@@ -188,7 +174,7 @@ private lemma entry_ge_ge
       (d - 1).interleave (α := α)        ⟨(i : ℕ) - 2, by have := i.isLt; omega⟩
         ⟨(j : ℕ) - 2, by have := j.isLt; omega⟩ := by
   rw [get_shift_mul d hd i j]
-  rw [get_interleave, get_interleave]
+  rw [Interleave.eq.KroneckerDelta_ToSplit, Interleave.eq.KroneckerDelta_ToSplit]
   simp [Delta.eq.Ite, ToSplit.eq.Ite_Div_2]
   if hmid : 1 < (i : ℕ) ∧ (i : ℕ) ≤ d then
     have hne : (i : ℕ) ≠ 1 := by omega

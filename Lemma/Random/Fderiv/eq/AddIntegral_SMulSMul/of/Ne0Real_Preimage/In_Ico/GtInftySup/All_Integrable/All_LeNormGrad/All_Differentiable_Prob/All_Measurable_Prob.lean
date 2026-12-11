@@ -1,7 +1,7 @@
 import Lemma.Random.Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
 import Lemma.Real.FderivFun.eq.AddIntegral_SMul.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimagePreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupPropertyMeasure.All_BddAbovePropertyRange.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable
 import Lemma.Random.Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Real.StronglyMeasurable_Eq12
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
@@ -124,7 +124,7 @@ private lemma RealPreimageS_succ
       Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
         (M := M) h₀ hf hC θ t 1 sₜ
     have hKf :=
-      Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      Kf.eq.Integral.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ 0
     have hK : ∀ z, M.Kf θ f 1 z =
       ∫ y', (∫ w, f w ∂(M.stageK θ y')) ∂(M.trans z.2) := fun z => by

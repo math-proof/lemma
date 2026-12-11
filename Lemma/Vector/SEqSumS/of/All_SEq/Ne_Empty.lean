@@ -1,6 +1,7 @@
 import Lemma.Finset.All_EqCast.of.All_SEq.Ne_Empty
 import Lemma.Finset.Sum.of.All_Eq
 import Lemma.Vector.Sum.as.Sum_Cast.of.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Finset Vector
 
 
@@ -33,9 +34,9 @@ private lemma Fun
   {y : ι → Fin n' → α}
 -- given
   (h_s : s ≠ ∅)
-  (h : ∀ i ∈ s, (x i).SEq (y i)) :
+  (h : ∀ i ∈ s, (x i) ＝ (y i)) :
 -- imply
-  Function.SEq (∑ i ∈ s, x i) (∑ i ∈ s, y i) := by
+  ∑ i ∈ s, x i ＝ ∑ i ∈ s, y i := by
 -- proof
   let ⟨i, hi⟩ := Any_In.of.Ne_Empty h_s
   have hi := h i hi

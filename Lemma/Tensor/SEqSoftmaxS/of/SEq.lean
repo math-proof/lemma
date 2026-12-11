@@ -1,5 +1,7 @@
 import Def.Data.Tensor.Softmax
 import Lemma.Bool.SEqUFnS.of.SEq
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -22,10 +24,10 @@ private lemma ndarray
   {A : NDArray α s}
   {B : NDArray α s'}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (h : A ＝ B)
   (i : ℕ) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (A.softmax i) (B.softmax i) :=
+  (A.softmax i) ＝ (B.softmax i) :=
 -- proof
   SEqUFnS.of.SEq h (fun {s : List ℕ} (X : NDArray α s) => X.softmax i)
 

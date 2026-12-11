@@ -6,6 +6,7 @@ import Theorem.SEq.EqCastCongrArg_Left
 import Theorem.NotSEq.NotSEq
 import Theorem.NotHEq.NotHEq
 import Instance.Data.Vector.Vector
+import Instance.HEqual.FunctionFin.FunctionFin
 
 
 @[path]
@@ -24,7 +25,7 @@ private lemma Fun
   {a : Fin n → α}
   {b : Fin m → α}
 -- given
-  (h : Function.SEq a b) :
+  (h : a ＝ b) :
 -- imply
   a.length = b.length := by
 -- proof

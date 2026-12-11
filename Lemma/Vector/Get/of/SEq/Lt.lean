@@ -1,5 +1,6 @@
 import Lemma.Vector.Length.of.SEq
 import Lemma.Vector.All_EqGetS.of.SEq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -43,7 +44,7 @@ private lemma Fun
   {b : Fin m → α}
   {i : Fin n}
 -- given
-  (h : a.SEq b) :
+  (h : a ＝ b) :
 -- imply
   a[i] = b[Fin.cast h.left i] := by
 -- proof

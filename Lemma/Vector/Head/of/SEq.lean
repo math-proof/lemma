@@ -7,6 +7,7 @@ import Theorem.NotSEq.NotSEq
 import Theorem.NotHEq.NotHEq
 import Lemma.Vector.Get.of.SEq.Lt
 import Lemma.Vector.Head.eq.Get_0
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -27,7 +28,7 @@ private lemma Fun
   {a : Fin (.succ n) → α}
   {b : Fin (.succ n') → α}
 -- given
-  (h : a.SEq b) :
+  (h : a ＝ b) :
 -- imply
   a.head = b.head := by
 -- proof

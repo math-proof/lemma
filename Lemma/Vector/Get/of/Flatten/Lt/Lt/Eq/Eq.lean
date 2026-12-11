@@ -1,5 +1,6 @@
 import Lemma.Vector.EqUnflattenFlatten
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul.of.Lt.Lt
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -34,7 +35,7 @@ private lemma Fun
 -- given
   (h_n : n' = n)
   (h_m : m' = m)
-  (h : X'.flatten.SEq X.flatten)
+  (h : X'.flatten ＝ X.flatten)
   (i : Fin m')
   (j : Fin n') :
 -- imply

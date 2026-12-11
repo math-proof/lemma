@@ -1,4 +1,4 @@
-import Lemma.Random.IsVaR_FinVaR.of.Lt_1.Ge_0
+import Lemma.Random.IsVaR.Lt_1.Le0
 import Lemma.Random.IsQuantile.IsVaR
 open MeasureTheory Random
 
@@ -16,7 +16,7 @@ private lemma main
   IsCofinalFor (quantileLower μ X α) (quantile μ X α) := by
 -- proof
   intro _ h
-  exact ⟨finVaR μ X α, IsQuantile.IsVaR (IsVaR_FinVaR.of.Lt_1.Ge_0 h₀ h₁), (IsVaR_FinVaR.of.Lt_1.Ge_0 h₀ h₁).isGreatest.2 h⟩
+  exact ⟨finVaR μ X α, IsQuantile.IsVaR (IsVaR.Lt_1.Le0 h₀ h₁), (IsVaR.Lt_1.Le0 h₀ h₁).isGreatest.2 h⟩
 
 
 -- created on 2026-09-26

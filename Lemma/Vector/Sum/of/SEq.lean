@@ -1,5 +1,6 @@
 import Def.Function.Type
 import Lemma.Vector.Val.of.SEq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -25,7 +26,7 @@ private lemma Fun
   {a : Fin n → α}
   {b : Fin m → α}
 -- given
-  (h : a.SEq b) :
+  (h : a ＝ b) :
 -- imply
   a.sum = b.sum := by
 -- proof

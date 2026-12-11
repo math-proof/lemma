@@ -1,6 +1,7 @@
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Nat.EqMin.of.Le
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Bool Nat
 
 
@@ -42,16 +43,16 @@ private lemma Fun
   (h₁ : n = n')
   (h₂ : i < m)
   (h₃ : i = i')
-  (h₄ : v.SEq v') :
+  (h₄ : v ＝ v') :
 -- imply
-  Function.SEq v.unflatten[i] v'.unflatten[i'] := by
+  v.unflatten[i] ＝ v'.unflatten[i'] := by
 -- proof
   subst h₀ h₁ h₃
   have hvv' : v = v' := eq_of_heq h₄.right
   subst v'
   let i_fin : Fin m := ⟨i, h₂⟩
-  change Function.SEq v.unflatten[i_fin] v.unflatten[i_fin]
-  simp [Function.SEq]
+  change v.unflatten[i_fin] ＝ v.unflatten[i_fin]
+  exact ⟨rfl, HEq.rfl⟩
 
 
 -- created on 2025-07-15

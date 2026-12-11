@@ -1,6 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.List.Eq.of.Append.Length
 import Instance.Data.Tensor.Defs.Part2
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool List
 
 
@@ -37,11 +39,12 @@ private lemma ndarray
   {B' : NDArray α (bz' ++ m' :: s')}
 -- given
   (h_bz : bz.length = bz'.length)
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
-  (h' : SEq (Vector := fun shape => NDArray α shape) A' B') :
+  (h : A ＝ B)
+  (h' : A' ＝ B') :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (A ++ A') (B ++ B') := by
+  (A ++ A') ＝ (B ++ B') := by
 -- proof
+  change SEq _ _ at h h' ⊢
   have h_s := h.left
   have h_s' := h'.left
   have h_bz' := Eq.of.Append.Length h_bz h_s

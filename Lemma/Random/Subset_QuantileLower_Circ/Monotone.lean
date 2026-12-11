@@ -1,4 +1,5 @@
-import Lemma.Random.IsQuantileLower.of.IsQuantileLower.Monotone
+import Lemma.Random.IsQuantileLower_Circ.IsQuantileLower.Monotone
+import Def.Probability.Quantile
 open MeasureTheory Random
 
 
@@ -15,7 +16,7 @@ private lemma main
   f '' quantileLower μ X α ⊆ quantileLower μ (f ∘ X) α := by
 -- proof
   rintro _ ⟨q, hq, rfl⟩
-  exact IsQuantileLower.of.IsQuantileLower.Monotone h₀ hq
+  exact IsQuantileLower_Circ.IsQuantileLower.Monotone h₀ hq
 
 
 -- created on 2026-09-26

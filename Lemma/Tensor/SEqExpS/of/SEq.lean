@@ -1,5 +1,7 @@
 import Lemma.Bool.SEqUFnS.of.SEq
 import Instance.Data.Tensor.Exp
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool Exp
 
 
@@ -21,10 +23,11 @@ private lemma ndarray
   {X : NDArray α s}
   {Y : NDArray α s'}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) X Y) :
+  (h : X ＝ Y) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (exp X) (exp Y) := by
+  (exp X) ＝ (exp Y) := by
 -- proof
+  change SEq _ _ at h ⊢
   apply SEqUFnS.of.SEq h
 
 

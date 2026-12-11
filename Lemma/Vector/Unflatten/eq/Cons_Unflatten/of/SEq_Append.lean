@@ -2,6 +2,7 @@ import Lemma.Nat.AddAdd.eq.Add_Add
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
 import Lemma.Vector.Get.of.SEq_Append.Lt.Lt
 import Lemma.Vector.Get_Add.eq.Get.of.SEq_Append.Lt.LtAdd
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Nat
 
 
@@ -50,7 +51,7 @@ private lemma Fun
   {head : Fin n → α}
   {tail : Fin (m * n) → α}
 -- given
-  (h : v.SEq (head ++ tail)) :
+  (h : v ＝ (head ++ tail)) :
 -- imply
   v.unflatten = Function.cons head tail.unflatten := by
 -- proof

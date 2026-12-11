@@ -1,4 +1,5 @@
 import Lemma.Vector.GetUnflatten.of.Eq.Eq.Lt.Eq.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -26,9 +27,9 @@ private lemma Fun
   (h₀ : m = m')
   (h₁ : n = n')
   (h₂ : i < m)
-  (h₃ : v.SEq v') :
+  (h₃ : v ＝ v') :
 -- imply
-  Function.SEq v.unflatten[i] v'.unflatten[i] := by
+  v.unflatten[i] ＝ v'.unflatten[i] := by
 -- proof
   apply GetUnflatten.of.Eq.Eq.Lt.Eq.Eq.fun
     (h₀ := h₀) (h₁ := h₁) (h₂ := h₂)

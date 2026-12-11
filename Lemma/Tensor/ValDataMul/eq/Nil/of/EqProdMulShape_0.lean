@@ -1,5 +1,5 @@
 import Lemma.Vector.ValCast.eq.Val.of.Eq
-open Tensor
+open Tensor Vector
 
 
 @[path]
@@ -12,9 +12,27 @@ private lemma main
 -- imply
   (A.mul B).data.val = [] := by
 -- proof
-  unfold mul
+  unfold Tensor.mul
   rw [dite_eq_left h]
-  exact Vector.ValCast.eq.Val.of.Eq h.symm List.Vector.nil
+  exact ValCast.eq.Val.of.Eq h.symm List.Vector.nil
+
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (A : NDArray α s)
+  (B : NDArray α s')
+  (h : (mul_shape s s').prod = 0) :
+-- imply
+  (A.mul B).data =
+    cast (congrArg (fun n => Fin n → α) h.symm) (fun i : Fin 0 => i.elim0) := by
+-- proof
+  funext i
+  unfold NDArray.mul
+  dsimp only
+  rw [dite_eq_left h]
+  exact Fin.elim0 (Fin.cast h i)
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-11

@@ -1,4 +1,5 @@
 import Lemma.Vector.EqFlattenSplitAt
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -23,10 +24,10 @@ private lemma Fun
   {v : Fin s.prod → α}
   {v' : Fin s'.prod → α}
 -- given
-  (h : v.SEq v')
+  (h : v ＝ v')
   (d : ℕ) :
 -- imply
-  ((v.splitAt d).flatten).SEq ((v'.splitAt d).flatten) := by
+  (v.splitAt d).flatten ＝ (v'.splitAt d).flatten := by
 -- proof
   have ha := EqFlattenSplitAt.fun v d
   have hb := EqFlattenSplitAt.fun v' d

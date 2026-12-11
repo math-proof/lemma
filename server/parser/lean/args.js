@@ -122,9 +122,10 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     /**
-     * Function head name and operands of a stack builder (`hstack` / `vstack`), in
-     * the bare (`hstack A B`), namespace (`Matrix.hstack A B`), or method (`A.hstack B`)
-     * form. Null when this application is not a stack builder.
+     * Function head name and operands of a stack builder (`hstack` / `vstack`,
+     * plus qualified `Fin.append`), in the bare (`hstack A B`), namespace
+     * (`Matrix.hstack A B`), or method (`A.hstack B`) form. Null when this
+     * application is not a stack builder.
      * @returns {{ name: string, operands: Lean[] } | null}
      */
     stackOperands() {
@@ -136,13 +137,21 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             operands = this.args.slice(1);
         } else if (func instanceof L.LeanProperty && func.rhs instanceof L.LeanToken) {
             name = func.rhs.text;
-            if (this.args.length === 2) operands = [func.lhs, this.args[1]];
+            if (name === 'append') {
+                // `Fin.append u v` concatenates two vectors into one row, just
+                // like `Matrix.hstack u v`. Only the qualified `Fin.append`
+                // spelling is a stack builder; `List.append` / `Vector.append`
+                // and method-style `u.append v` keep ordinary application layout.
+                if (!(func.lhs instanceof L.LeanToken) || func.lhs.text !== 'Fin' || this.args.length !== 3)
+                    return null;
+                operands = this.args.slice(1);
+            } else if (this.args.length === 2) operands = [func.lhs, this.args[1]];
             else if (this.args.length === 3) operands = this.args.slice(1);
             else return null;
         } else {
             return null;
         }
-        if (name !== 'hstack' && name !== 'vstack') return null;
+        if (name !== 'hstack' && name !== 'vstack' && name !== 'append') return null;
         return { name, operands };
     }
 
@@ -160,7 +169,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             const spec = inner instanceof L.LeanArgsSpaceSeparated ? inner.stackBlockSpec() : null;
             return spec ?? [[node]];
         };
-        if (stack.name === 'hstack') {
+        if (stack.name === 'hstack' || stack.name === 'append') {
             const row = [];
             for (const op of stack.operands) {
                 const rows = rowsOf(op);

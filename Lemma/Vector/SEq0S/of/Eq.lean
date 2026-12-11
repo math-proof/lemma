@@ -1,6 +1,7 @@
 import Theorem.SEq.SEq.Type
 import Initialize.Tactic.Attr.Basic
 import Instance.Data.Vector.Basic.Arithmetic
+import Instance.HEqual.FunctionFin.FunctionFin
 
 
 @[path]
@@ -19,7 +20,7 @@ private lemma Fun
 -- given
   (h : n = n') :
 -- imply
-  Function.SEq (0 : Fin n → α) (0 : Fin n' → α) := by
+  (0 : Fin n → α) ＝ (0 : Fin n' → α) := by
 -- proof
   refine ⟨h, ?_⟩
   subst h

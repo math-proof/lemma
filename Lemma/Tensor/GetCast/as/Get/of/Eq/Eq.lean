@@ -21,7 +21,7 @@ private lemma left
   subst h_s h_m
   rfl
 
-@[path]
+@[path, cast]
 private lemma ndarray_left
 -- given
   (h_s : s = s')
@@ -53,7 +53,7 @@ private lemma main
   subst h_s h_m
   rfl
 
-@[path]
+@[path, cast]
 private lemma ndarray
 -- given
   (h_s : s = s')

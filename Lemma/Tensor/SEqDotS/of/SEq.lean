@@ -1,5 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
 import Instance.LinearAlgebra.Matrix.Matmul
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -26,11 +28,12 @@ private lemma ndarray
   {A : NDArray α s_A}
   {B : NDArray α s_B}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (h : A ＝ B)
   (X : NDArray α s_X) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (A ⬝ᵥ X) (B ⬝ᵥ X) := by
+  (A ⬝ᵥ X) ＝ (B ⬝ᵥ X) := by
 -- proof
+  change SEq _ _ at h ⊢
   have h_s := h.left
   subst h_s
   have h := Eq.of.SEq h
@@ -60,11 +63,12 @@ private lemma ndarray_left
   {A : NDArray α s_A}
   {B : NDArray α s_B}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (h : A ＝ B)
   (X : NDArray α s_X) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (X ⬝ᵥ A) (X ⬝ᵥ B) := by
+  (X ⬝ᵥ A) ＝ (X ⬝ᵥ B) := by
 -- proof
+  change SEq _ _ at h ⊢
   have h_s := h.left
   subst h_s
   have h := Eq.of.SEq h

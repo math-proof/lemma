@@ -16,6 +16,10 @@ def Tensor.reshape (X : Tensor α s) (s' : List ℕ) (h : s.prod ∣ s'.prod) : 
 
 /-- Same reshape as `Tensor.reshape`, indexed by `Fin`. -/
 def NDArray.reshape (X : NDArray α s) (s' : List ℕ) (h : s.prod ∣ s'.prod) : NDArray α s' :=
-  let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
-  ⟨fun i => (Xt.reshape s' h).data.get i⟩
+  ⟨fun i =>
+    if h0 : s.prod = 0 then
+      have h0' : s'.prod = 0 := zero_dvd_iff.mp (h0 ▸ h)
+      Fin.elim0 (Fin.cast h0' i)
+    else
+      X.data ⟨i.val % s.prod, Nat.mod_lt _ (Nat.pos_of_ne_zero h0)⟩⟩
 

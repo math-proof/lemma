@@ -1,5 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.Data.Tensor.Reshape
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -30,11 +32,11 @@ private lemma ndarray
 -- given
   (h_dvd : s.prod ∣ s_A.prod)
   (h_s : s_A = s_B)
-  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+  (h : A ＝ B) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape)
-    (A.reshape s_A h_dvd) (B.reshape s_B (by rwa [← h_s, ← h.left])) := by
+  (A.reshape s_A h_dvd) ＝ (B.reshape s_B (by rwa [← h_s, ← h.left])) := by
 -- proof
+  change SEq _ _ at h ⊢
   subst h_s
   have h_s' := h.left
   subst h_s'

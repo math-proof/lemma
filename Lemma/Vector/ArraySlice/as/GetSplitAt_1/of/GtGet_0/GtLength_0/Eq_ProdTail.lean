@@ -1,6 +1,5 @@
 import Lemma.Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0
 import Lemma.Vector.SEqArraySliceS.of.Eq.Eq
-import Instance.HEqual.FunctionFin.FunctionFin
 open Vector List Bool
 
 
@@ -38,7 +37,7 @@ private lemma Fun
   (v : Fin s.prod → α) :
 -- imply
   have : i < (s.take 1).prod := by rwa [ProdTake_1.eq.Get_0.of.GtLength_0 h_s]
-  v.array_slice (i * n) n ＝ (v.splitAt 1)[i] := by
+  Function.SEq (v.array_slice (i * n) n) (v.splitAt 1)[i] := by
 -- proof
   intro h_i'
   apply SEq.of.SEq.SEq (Vector := fun k => Fin k → α) _

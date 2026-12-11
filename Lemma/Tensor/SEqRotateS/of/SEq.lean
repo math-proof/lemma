@@ -1,5 +1,7 @@
 import Lemma.Bool.SEqUFnS.of.SEq
 import Def.Data.Tensor.Permute
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -20,11 +22,12 @@ private lemma ndarray
   {A : NDArray α s}
   {B : NDArray α s'}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (h : A ＝ B)
   (i : ℕ) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape) (A.rotate i) (B.rotate i) := by
+  (A.rotate i) ＝ (B.rotate i) := by
 -- proof
+  change SEq _ _ at h ⊢
   apply SEqUFnS.of.SEq h
 
 

@@ -1,6 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
 import Def.Data.Tensor.Defs.Part2
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -28,10 +30,11 @@ private lemma ndarray
   {A : NDArray α (n :: s)}
   {B : NDArray α (n' :: s)}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+  (h : A ＝ B) :
 -- imply
   SEq (Vector := fun k => Fin k → NDArray α s) A.toVector B.toVector := by
 -- proof
+  change SEq _ _ at h
   have h_n := h.left
   simp at h_n
   subst h_n

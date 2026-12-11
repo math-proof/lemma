@@ -1,5 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Vector.Mul.of.Eq
+import Instance.HEqual.FunctionFin.FunctionFin
 open Bool Vector
 
 
@@ -26,10 +27,10 @@ private lemma Fun
   {x : Fin n → α}
   {y : Fin n' → α}
 -- given
-  (h : Function.SEq x y)
+  (h : x ＝ y)
   (a : α) :
 -- imply
-  Function.SEq (x * a) (y * a) := by
+  x * a ＝ y * a := by
 -- proof
   have h_n := h.left
   subst h_n

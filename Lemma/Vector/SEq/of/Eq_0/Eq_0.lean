@@ -1,4 +1,5 @@
 import Lemma.Vector.SEq.of.Val
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -24,7 +25,7 @@ private lemma Fun
   (a : Fin m → α)
   (b : Fin n → α) :
 -- imply
-  Function.SEq a b := by
+  a ＝ b := by
 -- proof
   subst h_m h_n
   refine ⟨rfl, ?_⟩

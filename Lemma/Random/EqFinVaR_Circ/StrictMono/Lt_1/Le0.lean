@@ -1,5 +1,5 @@
-import Lemma.Random.IsVaR_FinVaR.of.Lt_1.Ge_0
-import Lemma.Random.IsVaR.of.IsVaR.StrictMono
+import Lemma.Random.IsVaR.Lt_1.Le0
+import Lemma.Random.IsVaR_Circ.IsVaR.StrictMono
 open MeasureTheory Random
 
 
@@ -17,8 +17,8 @@ private lemma main
 -- imply
   finVaR μ (f ∘ X) α = f (finVaR μ X α) := by
 -- proof
-  have h₃ := IsVaR_FinVaR.of.Lt_1.Ge_0 (μ := μ) (X := f ∘ X) h₀ h₁
-  have h₄ := IsVaR.of.IsVaR.StrictMono h₂ (IsVaR_FinVaR.of.Lt_1.Ge_0 (μ := μ) (X := X) h₀ h₁)
+  have h₃ := IsVaR.Lt_1.Le0 (μ := μ) (X := f ∘ X) h₀ h₁
+  have h₄ := IsVaR_Circ.IsVaR.StrictMono h₂ (IsVaR.Lt_1.Le0 (μ := μ) (X := X) h₀ h₁)
   exact le_antisymm (h₄.isGreatest.2 h₃.isGreatest.1) (h₃.isGreatest.2 h₄.isGreatest.1)
 
 

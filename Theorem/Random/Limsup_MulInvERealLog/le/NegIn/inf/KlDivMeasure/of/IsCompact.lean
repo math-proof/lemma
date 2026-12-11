@@ -3,7 +3,7 @@ module
 public import Lemma.Random.Any_AndContinuous_And_Le_Sub_LogIntegral_Exp_Deriv.EqKlDiv
 public import Lemma.Random.Any_AndContinuous_AndAny_All_LeAbs.Lt0.IntegrableLlr.Ll
 public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
-public import Lemma.Random.Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral
+public import Lemma.Random.LimsupArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.EReal.Operations
@@ -133,7 +133,7 @@ by
   have hmem : ∀ ρ ∈ U ∩ K, c ≤ ∫ x, φ x ∂(ρ : Measure α) := by
     intro ρ hρ
     exact le_of_lt hρ.1
-  refine (Limsup_MulInvERealLog.le.AddNegLog_Integral_Exp.of.All_Le_Integral (μ := μ) (f := φ)
+  refine (LimsupArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.le.AddNeg_LogIntegral_Exp_Deriv.All_Le_Integral (μ := μ) (f := φ)
     (c := c) hmem).trans (EReal.coe_le_coe_iff.mpr hc)
 
 /--

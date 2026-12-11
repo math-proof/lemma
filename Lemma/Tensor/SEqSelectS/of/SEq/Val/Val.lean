@@ -1,6 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Fin.Eq.of.Val
 import Def.Data.Tensor.Select
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool Fin
 
 
@@ -40,11 +42,11 @@ private lemma ndarray
 -- given
   (h_d : d.val = d'.val)
   (h_i : i.val = i'.val)
-  (h : SEq (Vector := fun shape => NDArray α shape) A B) :
+  (h : A ＝ B) :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape)
-    (A.select d i) (B.select d' i') := by
+  (A.select d i) ＝ (B.select d' i') := by
 -- proof
+  change SEq _ _ at h ⊢
   have h_s := h.left.symm
   have h_s := h_s.symm
   subst h_s

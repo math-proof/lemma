@@ -1,6 +1,7 @@
 import Notation.Logic.SEq
 import Lemma.Vector.Val.eq.Nil.of.EqLength_0
 import Lemma.Vector.HEq.of.Val
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector
 
 
@@ -29,7 +30,7 @@ private lemma Fun
   (h₀ : a.length = 0)
   (h₁ : b.length = 0) :
 -- imply
-  Function.SEq a b := by
+  a ＝ b := by
 -- proof
   have hn : n = 0 := h₀
   have hm : m = 0 := h₁

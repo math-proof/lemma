@@ -2,9 +2,8 @@ import Mathlib.Data.Nat.Cast.Defs
 import Def.Nat.Matrix_FinAdd
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Syntax.LinearAlgebra.Matrix.Pow
-import Lemma.Fin.OfSplit.eq.Ite_Mul2
+import Lemma.Matrix.Interleave.eq.KroneckerDelta_ToSplit
 import Lemma.Nat.Delta.eq.Ite
-import Lemma.Nat.Delta_OfSplit.eq.Delta_ToSplit
 open Fin Matrix Nat
 
 
@@ -69,20 +68,6 @@ private lemma toSplit_eq_natAdd_iff
       show (i : ℕ) = 2 * (t : ℕ) + 1
       omega
 
-private lemma interleave_eq
-  {d : ℕ}
--- given
-  (k j : Fin (d + d)) :
--- imply
-  d.interleave (α := ℝ) k j = (KroneckerDelta (k : ℕ) (j.toSplit : ℕ) : ℝ) := by
--- proof
-  have hof :
-    d.interleave (α := ℝ) k j = (KroneckerDelta (j : ℕ) (k.ofSplit : ℕ) : ℝ) := by
-    simp only [Nat.interleave, Matrix.of_apply, OfSplit.eq.Ite_Mul2]
-    split_ifs <;> rfl
-  rw [hof]
-  exact congrArg (fun n : ℕ => (n : ℝ)) (Delta_OfSplit.eq.Delta_ToSplit k j)
-
 private lemma transpose_mul_interleave
   {d : ℕ}
 -- given
@@ -94,11 +79,11 @@ private lemma transpose_mul_interleave
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Matrix.submatrix_apply, id]
   rw [Finset.sum_eq_single (Fin.toSplit i)]
   ·
-    rw [interleave_eq, Delta.eq.Ite]
+    rw [Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
     simp
   ·
     intro k _ hk
-    rw [interleave_eq, Delta.eq.Ite]
+    rw [Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
     have hne : (k : ℕ) ≠ (Fin.toSplit i : ℕ) := fun h => hk (Fin.ext h)
     simp [hne]
   ·
@@ -117,11 +102,11 @@ private lemma submatrix_mul_interleave
   simp only [Matrix.mul_apply, Matrix.submatrix_apply, id]
   rw [Finset.sum_eq_single (Fin.toSplit j)]
   ·
-    rw [interleave_eq, Delta.eq.Ite]
+    rw [Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
     simp
   ·
     intro l _ hl
-    rw [interleave_eq, Delta.eq.Ite]
+    rw [Interleave.eq.KroneckerDelta_ToSplit, Delta.eq.Ite]
     have hne : (l : ℕ) ≠ (Fin.toSplit j : ℕ) := fun h => hl (Fin.ext h)
     simp [hne]
   ·

@@ -11,7 +11,7 @@ import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
-import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Finset Kernel
 set_option maxHeartbeats 800000
@@ -42,7 +42,7 @@ private lemma Kf_succ_eq_Wkd
     StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
       (M := M) hf hC θ j
   have hTW :=
-    Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Kf.eq.Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j z
   refine hTW.trans ?_
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)

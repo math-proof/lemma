@@ -1,5 +1,5 @@
 import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.ProbJoint.eq.Mul_Prob_Pr
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -83,7 +83,7 @@ private lemma main
       M.Kf θ (fun z => f z.2.1) 1 z =
         ∫ y, f y ∂(M.trans (z.2.1, z.2.2)) := by
     intro z
-    rw [Kf.eq.Integral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    rw [Kf.eq.Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf' hC' θ 0 z]
     simp [hW]
   rw [Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable

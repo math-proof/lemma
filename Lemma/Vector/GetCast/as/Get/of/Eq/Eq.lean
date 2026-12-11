@@ -5,7 +5,6 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.HEqual.FunctionFin.FunctionFin
 
 
 @[path, fin, cast, cast.fin]
@@ -28,11 +27,11 @@ private lemma Fun_left
   (v : Fin m → Fin n → α)
   (i : Fin m) :
 -- imply
-  (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] ＝ v[i] := by
+  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] v[i] := by
 -- proof
   cases h_n
   cases h_m
-  exact ⟨rfl, HEq.rfl⟩
+  simp [Function.SEq]
 
 /--
 attribute generated:
@@ -61,11 +60,11 @@ private lemma Fun
   (v : Fin m → Fin n → α)
   (i : Fin m') :
 -- imply
-  (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] ＝ v[i.cast h_m.symm] := by
+  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] v[i.cast h_m.symm] := by
 -- proof
   cases h_n
   cases h_m
-  exact ⟨rfl, HEq.rfl⟩
+  simp [Function.SEq]
 
 
 -- created on 2026-04-25

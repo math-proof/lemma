@@ -7,7 +7,6 @@ import Theorem.NotSEq.NotSEq
 import Theorem.NotHEq.NotHEq
 import Lemma.Vector.ValGetUnflatten.eq.ValArraySlice
 import Lemma.Vector.HEq.of.Val
-import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Nat
 
 
@@ -39,9 +38,9 @@ private lemma Fun
   (v : Fin (m * n) → α)
   (i : Fin m) :
 -- imply
-  v.unflatten[i] ＝ v.array_slice (i * n) n := by
+  Function.SEq v.unflatten[i] (v.array_slice (i * n) n) := by
 -- proof
-  unfold HEqual.hEqual instHEqualFinFun
+  simp only [Function.SEq]
   constructor
   .
     exact (EqMin_SubMulS n i).symm

@@ -1,5 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.LinearAlgebra.Matrix.Matmul
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -43,8 +45,8 @@ private lemma ndarray
   {B' : NDArray α (s_B' ++ [t, k])}
 -- given
   (h : s_A.length = s_B.length)
-  (h_A : SEq (Vector := fun shape => NDArray α shape) A A')
-  (h_B : SEq (Vector := fun shape => NDArray α shape) B B') :
+  (h_A : A ＝ A')
+  (h_B : B ＝ B') :
 -- imply
   have h_A' : s_A = s_A' := by
     have := h_A.left
@@ -54,10 +56,10 @@ private lemma ndarray
     have := h_B.left
     simp at this
     assumption
-  SEq (Vector := fun shape => NDArray α shape)
-    (A.matmul B h) (A'.matmul B' (by grind)) := by
+  (A.matmul B h) ＝ (A'.matmul B' (by grind)) := by
 -- proof
   intro h_A' h_B'
+  change SEq _ _ at h_A h_B ⊢
   have h_A' := h_A'
   have h_B' := h_B'
   subst h_A' h_B'

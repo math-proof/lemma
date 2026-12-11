@@ -1,4 +1,3 @@
-import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Unsqueeze
 
 
@@ -15,5 +14,19 @@ private lemma main
   subst h
   simp
 
+@[path]
+private lemma ndarray
+  {A B : NDArray α s}
+
+-- given
+  (h : A = B)
+  (d : ℕ) :
+-- imply
+  A.unsqueeze d = B.unsqueeze d := by
+-- proof
+  subst h
+  simp
+
 
 -- created on 2026-01-10
+-- updated on 2026-12-11

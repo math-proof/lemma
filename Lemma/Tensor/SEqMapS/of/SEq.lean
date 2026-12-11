@@ -1,5 +1,7 @@
 import Lemma.Bool.SEq.is.Eq
 import Def.Data.Tensor.Defs.Part3
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -24,11 +26,12 @@ private lemma ndarray
   {A : NDArray α s}
   {B : NDArray α s'}
 -- given
-  (h : SEq (Vector := fun shape => NDArray α shape) A B)
+  (h : A ＝ B)
   (f : α → β) :
 -- imply
-  SEq (Vector := fun shape => NDArray β shape) (A.map f) (B.map f) := by
+  (A.map f) ＝ (B.map f) := by
 -- proof
+  change SEq _ _ at h ⊢
   have h_s : s = s' := h.left
   subst h_s
   have h := Eq.of.SEq h

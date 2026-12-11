@@ -1,5 +1,7 @@
 import Notation.Logic.SEq
 import Def.Data.Tensor.Resize
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 
 
 @[path]
@@ -35,11 +37,11 @@ private lemma ndarray
 -- given
   (h_n : n = n')
   (h_d : d.val = d'.val)
-  (h : SEq (Vector := fun shape => NDArray α shape) X X') :
+  (h : X ＝ X') :
 -- imply
-  SEq (Vector := fun shape => NDArray α shape)
-    (X.resize d n) (X'.resize d' n') := by
+  (X.resize d n) ＝ (X'.resize d' n') := by
 -- proof
+  change SEq _ _ at h ⊢
   subst h_n
   have := h_d
   have h_s := h.left

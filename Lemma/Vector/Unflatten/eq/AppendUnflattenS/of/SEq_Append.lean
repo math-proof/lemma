@@ -3,6 +3,7 @@ import Lemma.Vector.Get_AddMul.eq.GetUnflatten.of.Lt
 import Lemma.Vector.GetAppend.eq.Get_Sub.of.Lt_Add.Ge
 import Lemma.Vector.Get.of.SEq.Lt
 import Lemma.Nat.LtSub.is.Lt_Add.of.Ge
+import Instance.HEqual.FunctionFin.FunctionFin
 open Vector Nat
 
 
@@ -85,7 +86,7 @@ private lemma Fun
   {a : Fin (m * k) → α}
   {b : Fin (n * k) → α}
 -- given
-  (h : v.SEq (a ++ b)) :
+  (h : v ＝ (a ++ b)) :
 -- imply
   v.unflatten = a.unflatten ++ b.unflatten := by
 -- proof

@@ -29,6 +29,31 @@ private lemma main
     simp [Nat.div_self (Nat.pos_of_ne_zero h)]
     rfl
 
+@[path]
+private lemma ndarray
+  {s : List ℕ}
+-- given
+  (X : NDArray α s)
+  (d : ℕ) :
+-- imply
+  X.unsqueeze d = ⟨cast (congrArg (fun n => Fin n → α) ((ProdInsertIdx.eq.Prod s d).symm)) X.data⟩ := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  have hp : (s.insertIdx d 1).prod = s.prod := ProdInsertIdx.eq.Prod s d
+  have hi : i.val < s.prod := hp ▸ i.isLt
+  have hcast : ∀ {n m : ℕ} (h : n = m) (v : Fin n → α) (j : Fin m),
+      cast (congrArg (fun n => Fin n → α) h) v j = v[Fin.cast h.symm j] := by
+    intro n m h
+    subst h
+    intro v j
+    rfl
+  rw [hcast hp.symm X.data i]
+  if h0 : s.prod = 0 then
+    omega
+  else
+    simp [h0, Nat.mod_eq_of_lt hi]
+
 
 -- created on 2026-07-10
--- updated on 2026-11-20
+-- updated on 2026-12-11

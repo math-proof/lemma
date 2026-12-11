@@ -1,5 +1,6 @@
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Vector.SplitAt.eq.UnflattenCast
+import Instance.HEqual.FunctionFin.FunctionFin
 open Bool Vector
 
 
@@ -26,7 +27,7 @@ private lemma Fun
   {v : Fin s.prod → α}
   {v' : Fin ((s.take d).prod * (s.drop d).prod) → α}
 -- given
-  (h : v'.SEq v) :
+  (h : v' ＝ v) :
 -- imply
   v'.unflatten = v.splitAt d := by
 -- proof

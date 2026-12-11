@@ -1,5 +1,7 @@
 import Lemma.Bool.HEq.of.SEq
 import Def.LinearAlgebra.Matrix.Matmul
+import Instance.HEqual.NDArray.NDArray
+import Notation.Logic.HEqual
 open Bool
 
 
@@ -33,11 +35,12 @@ private lemma ndarray
   {B : NDArray α (s' ++ [n, k])}
   {B' : NDArray α (s' ++ [n', k])}
 -- given
-  (h_A : SEq (Vector := fun shape => NDArray α shape) A A')
-  (h_B : SEq (Vector := fun shape => NDArray α shape) B B') :
+  (h_A : A ＝ A')
+  (h_B : B ＝ B') :
 -- imply
   A.tensordot B = A'.tensordot B' := by
 -- proof
+  change SEq _ _ at h_A h_B
   congr 1
   .
     have h_A := h_A.left
