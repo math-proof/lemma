@@ -1,1 +1,1 @@
-from . import of
+from . import All_Function_EqProb

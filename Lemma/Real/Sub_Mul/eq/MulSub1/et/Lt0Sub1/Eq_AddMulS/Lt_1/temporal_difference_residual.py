@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq, V_def, lt):
-    from Lemma.Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico import extract_QVA
+    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
     s, a, r, [π], γ, t, V_st_var = extract_QVA(eq, None, V_def, None, lt)
     At = r[t] + γ * V_st_var._subs(s[t].bvar, s[t + 1]) - V_st_var._subs(s[t].bvar, s[t])
     return Equal(γ ** Stack[t](t) @ Derivative[π](Expectation[r, a:π](r)),

@@ -44,7 +44,7 @@ def extract_QVA(eq, Q_def=None, V_def=None, A_def=None, lt_dV=None):
 
     return s, a, r, *weights, γ, t, *funcs
 
-@apply
+@apply(given=True)
 def apply(eq, Q_def, V_def):
     s, a, r, [π], γ, t, Q_st_var, V_st_var = extract_QVA(eq, Q_def, V_def)
     V_st = V_st_var._subs(s[t].bvar, s[t + 1])
