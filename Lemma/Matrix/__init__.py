@@ -28,3 +28,4 @@ from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDiv
 from . import BandPart
 from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_SliceAdd
 from . import MulSoftmaxMul_TStack_MulVecGetS
+from . import HEqualMulVecRotary
