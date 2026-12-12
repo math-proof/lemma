@@ -1,5 +1,4 @@
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 open Vector
 
@@ -26,7 +25,7 @@ private lemma main
   repeat rw [GetCast.eq.Get.of.Eq.fin (by assumption)]
   rw [GetDiv.eq.DivGetS.fin]
 
-@[path]
+@[path, cast]
 private lemma Fun
   [Div α]
 -- given
@@ -34,7 +33,7 @@ private lemma Fun
   (a b : Fin n → α) :
 -- imply
   have h := (congrArg (fun n => Fin n → α) h)
-  Function.SEq (cast h a / cast h b) (a / b) := by
+  SEq (Vector := fun k => Fin k → α) (cast h a / cast h b) (a / b) := by
 -- proof
   intro h
   apply Vector.SEq.of.All_EqGetS.Eq.fun (by aesop)
@@ -45,4 +44,4 @@ private lemma Fun
 
 
 -- created on 2025-10-08
--- updated on 2026-12-01
+-- updated on 2026-12-12

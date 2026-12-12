@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.Degeneracy
-public import Theorem.SimpleGraph.Degeneracy
+public import Lemma.SimpleGraph.Degeneracy
 
 public section
 
@@ -16,10 +16,10 @@ example {V : Type*} [Finite V] (U : Set V) : (⊥ : SimpleGraph V).IsDegenerateO
 
 example {V : Type*} [Finite V] {G : SimpleGraph V} {U : Set V} {k l : ℕ}
     (h : G.IsDegenerateOn U k) (hkl : k ≤ l) : G.IsDegenerateOn U l :=
-  h.mono hkl
+  SimpleGraph.Degeneracy h hkl
 
 example {V : Type*} [Finite V] {G : SimpleGraph V} {U : Set V} {k : ℕ}
     (h : G.IsDegenerate k) : G.IsDegenerateOn U k :=
-  h.isDegenerateOn U
+  SimpleGraph.Degeneracy.isDegenerateOn (U := U) h
 
 end SimpleGraph

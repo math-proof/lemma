@@ -2,9 +2,10 @@
 module
 
 public import Def.NumberTheory.CFiniteSequence
-public import Theorem.Nat.CFiniteSequence
+public import Lemma.Nat.CFiniteSequence
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Ring
+open Nat
 
 public section
 
@@ -39,26 +40,29 @@ example : (LinearRecurrence.mk 1 (fun _ => (2 : ℤ))).IsSolution (fun n => (2 :
   simp [pow_succ]
   ring
 
-example : IsIntegerCFiniteSequence (fun n => (2 : ℤ) ^ n) :=
-  isIntegerCFiniteSequence_of_isSolution (LinearRecurrence.mk 1 (fun _ => (2 : ℤ))) _ (by
-    intro n
-    simp [pow_succ]
-    ring)
+example : IsIntegerCFiniteSequence (fun n => (2 : ℤ) ^ n) := by
+  apply CFiniteSequence (E := LinearRecurrence.mk 1 (fun _ => (2 : ℤ)))
+    (s := fun n => (2 : ℤ) ^ n)
+  intro n
+  simp [pow_succ]
+  ring
 
 example : (LinearRecurrence.mk 1 (fun _ => (1 : ℤ))).IsSolution (fun _ => (7 : ℤ)) :=
   by
     simpa using
-      (isSolution_tail_of_cFiniteWitness (fun _ => (7 : ℤ)) 1 0 (fun _ => 1)
+      (CFiniteSequence.isSolution_tail_of_cFiniteWitness
+        (s := fun _ => (7 : ℤ)) (p := 1) (q := 0) (c := fun _ => 1)
         (fun n _ => by simp))
 
 example :
-    (LinearRecurrence.mk 1 (fun _ => (2 : ℤ))).IsSolution
-      (fun n => if n + 1 = 0 then 1 else (2 : ℤ) ^ (n + 1)) := by
-  let s : ℕ → ℤ := fun n => if n = 0 then 1 else 2 ^ n
+  (LinearRecurrence.mk 1 (fun _ => (2 : ℤ))).IsSolution
+    (fun n => if n + 1 = 0 then 1 else (2 : ℤ) ^ (n + 1)) := by
+  let s (n : ℕ) : ℤ := if n = 0 then 1 else 2 ^ n
   have hs : ∀ n, 1 ≤ n → s (n + 1) = ∑ i : Fin 1, (2 : ℤ) * s (n + (i : ℕ)) := by
     intro n hn
     have hn0 : n ≠ 0 := by omega
     simp [s, hn0, pow_succ, mul_comm]
-  simpa [s] using isSolution_tail_of_cFiniteWitness s 1 1 (fun _ => 2) hs
+  simpa [s] using CFiniteSequence.isSolution_tail_of_cFiniteWitness
+    (s := s) (p := 1) (q := 1) (c := fun _ => 2) hs
 
 end MetaMathlibExt

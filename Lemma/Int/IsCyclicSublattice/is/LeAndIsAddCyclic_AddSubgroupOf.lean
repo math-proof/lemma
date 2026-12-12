@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.CyclicSublattice
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.GroupTheory.CyclicSublattice
 open AddSubgroup
 
-
-namespace AddSubgroup
 
 /--
 [isCyclicSublattice_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/CyclicSublattice.lean)
 -/
 @[path]
-private lemma isCyclicSublattice_iff
+private lemma main
   [AddCommGroup A]
   {L' L : AddSubgroup A} :
 -- imply
@@ -19,15 +17,11 @@ private lemma isCyclicSublattice_iff
 -- proof
   Iff.rfl
 
-end AddSubgroup
-
-namespace AddSubgroup
-
 /--
 [IsCyclicSublattice.le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/CyclicSublattice.lean)
 -/
 @[path]
-private lemma IsCyclicSublattice.le
+private lemma le
   [AddCommGroup A]
   {L' L : AddSubgroup A}
 -- given
@@ -37,15 +31,11 @@ private lemma IsCyclicSublattice.le
 -- proof
   h.1
 
-end AddSubgroup
-
-namespace AddSubgroup
-
 /--
 [IsCyclicSublattice.isAddCyclic_quotient](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/CyclicSublattice.lean)
 -/
 @[path]
-private lemma IsCyclicSublattice.isAddCyclic_quotient
+private lemma isAddCyclic_quotient
   [AddCommGroup A]
   {L' L : AddSubgroup A}
 -- given
@@ -55,15 +45,11 @@ private lemma IsCyclicSublattice.isAddCyclic_quotient
 -- proof
   h.2
 
-end AddSubgroup
-
-namespace AddSubgroup
-
 /--
 [IsCyclicSublattice.mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/CyclicSublattice.lean)
 -/
 @[path]
-private lemma IsCyclicSublattice.mk
+private lemma mk
   [AddCommGroup A]
   {L' L : AddSubgroup A}
 -- given
@@ -74,8 +60,6 @@ private lemma IsCyclicSublattice.mk
 -- proof
   ⟨hle, hcyc⟩
 
-end AddSubgroup
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

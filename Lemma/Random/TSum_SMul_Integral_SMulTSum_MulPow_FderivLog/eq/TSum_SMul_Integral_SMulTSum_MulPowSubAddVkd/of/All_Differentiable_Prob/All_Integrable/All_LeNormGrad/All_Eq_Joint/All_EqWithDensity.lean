@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Real.Eq_0.Lim.of.LtAbs.GtInftySup
 import Instance.Dynamics.PolicyTrajectory
@@ -91,7 +91,7 @@ private lemma main
     rw [hG.tsum_add hbs, hbsum]
     simp only [hbd, pow_zero, one_mul, add_zero]
     ring
-  have hmeasV : Measurable (M.V0 R θ γ) := Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ γ
+  have hmeasV : Measurable (M.V0 R θ γ) := MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ
   have hscore_sm : StronglyMeasurable fun ω =>
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ :=
     hφ.comp_measurable
@@ -142,4 +142,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

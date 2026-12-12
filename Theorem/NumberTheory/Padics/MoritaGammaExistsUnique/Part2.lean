@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.Padics.MoritaGamma
-public import Theorem.Nat.Padics.MoritaGamma
+public import Lemma.Nat.Padics.MoritaGamma
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
@@ -11,6 +11,7 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Def.NumberTheory.Padics.MoritaGammaExistsUnique.Part2
+open Nat
 
 
 public section
@@ -55,7 +56,7 @@ theorem existsUnique_moritaPadicGamma (p : ℕ) [Fact p.Prime] (hp : p ≠ 2) :
   have hG0 : moritaGammaExtend p hp 0 = 1 := by
     have h0val := moritaGammaExtend_coe p hp 0
     rw [Nat.cast_zero] at h0val
-    exact h0val.trans (moritaGammaNat_zero p)
+    exact h0val.trans _root_.Nat.Padics.MoritaGamma
   have hnorm : ∀ x : PadicInt p, ‖moritaGammaExtend p hp x‖ = 1 := by
     have hcont : Continuous (fun x : PadicInt p => ‖moritaGammaExtend p hp x‖) :=
       hΓcont.norm

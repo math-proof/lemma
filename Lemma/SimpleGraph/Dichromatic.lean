@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Dichromatic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Dichromatic
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [DichromaticColorable.dichromaticNumber_eq_sInf](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Dichromatic.lean)
 -/
 @[path]
-lemma DichromaticColorable.dichromaticNumber_eq_sInf
+private lemma main
   {G : SimpleGraph V}
   {n : ℕ}
 -- given
@@ -21,15 +19,11 @@ lemma DichromaticColorable.dichromaticNumber_eq_sInf
   rw [ENat.natCast_sInf, dichromaticNumber]
   exact ⟨_, h⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsOrientation.of_edgeless](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Dichromatic.lean)
 -/
 @[path]
-lemma IsOrientation.of_edgeless
+private lemma isOrientation_of_edgeless
   {G : SimpleGraph V}
 -- given
   (hempty : ∀ u v, ¬ G.Adj u v) :
@@ -39,15 +33,11 @@ lemma IsOrientation.of_edgeless
   refine ⟨fun u v h => absurd h (by simp), fun u v hadj => ?_⟩
   exact absurd hadj (hempty u v)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [DichromaticColorable.of_edgeless](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Dichromatic.lean)
 -/
 @[path]
-lemma DichromaticColorable.of_edgeless
+private lemma dichromaticColorable_of_edgeless
   {G : SimpleGraph V}
 -- given
   (hempty : ∀ u v, ¬ G.Adj u v) :
@@ -56,12 +46,8 @@ lemma DichromaticColorable.of_edgeless
 -- proof
   intro D hD
   refine ⟨fun _ => 0, fun n f hdir => ?_⟩
-  have i0 : Fin (n + 1) := ⟨0, Nat.zero_lt_succ n⟩
-  have e : D (f i0.castSucc) (f i0.succ) := hdir.2 i0
-  exact absurd (hD.1 _ _ e) (hempty _ _)
-
-end SimpleGraph
+  exact absurd (hD.1 _ _ (hdir.2 ⟨0, Nat.zero_lt_succ n⟩)) (hempty _ _)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

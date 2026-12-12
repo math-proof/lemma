@@ -82,7 +82,7 @@ def restrictedCellsRow (lam : Fin N → ℕ) (i : Fin N) (j : ℕ) : Set ℕ :=
   {k | j ≤ k ∧ 0 < k ∧ k ≤ lam i}
 
 /-- The type of cells in column ≥ j with row index i. -/
-def contentColGeqType (lam : Fin N → ℕ) (j : ℕ) (i : Fin N) :=
+@[expose] def contentColGeqType (lam : Fin N → ℕ) (j : ℕ) (i : Fin N) :=
   {c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam zeroTuple ∧ c.2 ≥ j} //
    (⟨c.val, c.prop.1⟩ : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam zeroTuple}).val.1 = i}
 

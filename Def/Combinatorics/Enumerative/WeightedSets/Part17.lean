@@ -63,13 +63,13 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- The set of dominos for the i-th component in the composition, shifted appropriately -/
-def composeTilings_component_dominos (k : ℕ) 
+@[expose] def composeTilings_component_dominos (k : ℕ) 
     (ts : Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'}))
     (i : Fin k) : Set Domino :=
   (ts i).2.val.dominos.image (fun d => d.shiftNat (partialWidthSum k ts i))
 
 /-- The union of all shifted dominos for composition -/
-def composeTilings_dominos (k : ℕ) 
+@[expose] def composeTilings_dominos (k : ℕ) 
     (ts : Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'})) : Set Domino :=
   ⋃ i : Fin k, composeTilings_component_dominos k ts i
 

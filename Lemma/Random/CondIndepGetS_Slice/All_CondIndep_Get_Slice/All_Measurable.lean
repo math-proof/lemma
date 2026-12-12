@@ -10,7 +10,7 @@ History irrelevance of the future rewards from the one-step Markov property of a
 if every step `(a n, r n, s (n + 1))` is conditionally independent of the history `(r, s, a)[:n]` given `s n`,
 then the future reward path `r[t:]` is conditionally independent of the history `(r, s, a)[:t]` given the
 current step `(s t, a t)`. This is the hypothesis of
-`Random.MEqExpect.of.CondIndep.Integrable.Measurable.All_Measurable` (forgetting histories).
+`Random.Expect_Cond_Get_Slice.ae.Expect_Cond.CondIndepGetS_Slice.IntegrableAsRVCirc_ExpectationGet_Slice_Pi.Measurable.All_Measurable` (forgetting histories).
 Proof: the whole future `σ(X t, X (t + 1), …)`, `X m = (a m, r m, s (m + 1))`, is conditionally independent of
 the history given `s t` (contraction, by induction, then `condIndep_iSup_of_directed_le`); weak union then moves
 `a t`, a component of `X t`, into the conditioning.

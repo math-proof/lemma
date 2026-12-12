@@ -14,7 +14,7 @@ public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.Complexity
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ConfigReachability
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.ContextFree
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Decidability
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.GNFA
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.GNFA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.GNFAToRegex
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.GraphNonIsoIP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.HierarchyTheorems

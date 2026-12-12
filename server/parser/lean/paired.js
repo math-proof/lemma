@@ -575,7 +575,8 @@ export class LeanParenthesis extends LeanPairedGroup {
             if (arg.lhs instanceof LeanBrace) return arg.lhs.latexFormat() ?? '%s';
             if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool') return '\\left|{%s}\\right|';
             if (arg.isZeroOneTensor()) return '%s';
-            if (this.isLatexArgAscription()) return '%s';
+            if (this.isLatexArgAscription())
+                return this.keepParenForElidedAscription() ? this.toColor() : '%s';
         }
         if (this.isLatexGetElemOperand())
             return '%s';
@@ -816,6 +817,26 @@ export class LeanParenthesis extends LeanPairedGroup {
             cur = colon.lhs;
         }
         return cur;
+    }
+
+    /**
+     * `(f (α := T) x y : ℝ)` drops both the cast and the named argument in
+     * LaTeX. Removing the pair along with the ascription would make a following
+     * factor look like another argument (`a * f x y`), so this parenthesis stays
+     * even though the cast type itself is omitted. `KroneckerDelta i j` already
+     * renders as the single atom `\delta_{i j}`, so its pair is redundant.
+     */
+    keepParenForElidedAscription() {
+        const arg = this.latexContentArg();
+        if (!(arg instanceof L.LeanColon)) return false;
+        const lhs = arg.lhs;
+        if (!(lhs instanceof L.LeanArgsSpaceSeparated) || !lhs.hasNamedImplicitArgs()) return false;
+        const head = lhs.args[0];
+        if (
+            head instanceof L.LeanToken && head.text === 'KroneckerDelta' &&
+            lhs.latexPositionalArgs().length === 3
+        ) return false;
+        return true;
     }
 
     isLatexArgAscription() {

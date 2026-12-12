@@ -23,5 +23,20 @@ private lemma main
   rw [Cast_Mul.eq.MulCast.of.Eq]
   rw [h]
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (h : s = s')
+  (X : NDArray α s)
+  (a : α) :
+-- imply
+  have h := congrArg (NDArray α) h
+  cast h (X * a) = cast h X * a := by
+-- proof
+  subst s'
+  rfl
+
 
 -- created on 2025-12-01
+-- updated on 2026-12-12

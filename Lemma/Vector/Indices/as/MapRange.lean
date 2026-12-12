@@ -34,14 +34,14 @@ private lemma main
     apply EqLengthSlice_CoeMul.of.Lt
     simp
 
-@[path]
+@[path, cast]
 private lemma Fun
   {n : ℕ}
 -- given
   (j : Fin n)
   (m : ℕ) :
 -- imply
-  Function.SEq (Slice.indices ⟨j, m * n, n⟩ (m * n)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul i j⟩) := by
+  SEq (Vector := fun k => Fin k → Fin (m * n)) (Slice.indices ⟨j, m * n, n⟩ (m * n)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul i j⟩) := by
 -- proof
   have h_len : (⟨j, m * n, n⟩ : Slice).length (m * n) = m :=
     EqLengthSlice_CoeMul.of.Lt j.isLt m
@@ -73,14 +73,14 @@ private lemma Comm
     apply EqLengthSlice_CoeMul.of.Lt.comm
     simp
 
-@[path]
+@[path, cast]
 private lemma Fun_Comm
   {n : ℕ}
 -- given
   (j : Fin n)
   (m : ℕ) :
 -- imply
-  Function.SEq (Slice.indices ⟨j, n * m, n⟩ (n * m)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul.comm i j⟩) := by
+  SEq (Vector := fun k => Fin k → Fin (n * m)) (Slice.indices ⟨j, n * m, n⟩ (n * m)) ((Function.range m).map fun i : Fin m => ⟨↑i * n + j, AddMul.lt.Mul.comm i j⟩) := by
 -- proof
   have h_len : (⟨j, n * m, n⟩ : Slice).length (n * m) = m :=
     EqLengthSlice_CoeMul.of.Lt.comm j.isLt m
@@ -92,4 +92,4 @@ private lemma Fun_Comm
 
 
 -- created on 2025-11-10
--- updated on 2026-12-05
+-- updated on 2026-12-12

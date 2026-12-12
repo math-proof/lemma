@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Analysis.Meromorphic.Divisor
 public import Structure.Analysis.SpecialFunctions.Elliptic.Function
-public import Theorem.Complex.Function
+public import Lemma.Complex.Function
 public import Theorem.Complex.FundamentalParallelogram
 public import Def.Analysis.SpecialFunctions.Elliptic.FundamentalParallelogram
 

@@ -2,7 +2,7 @@
 module
 
 public import Structure.Analysis.SpecialFunctions.Elliptic.Function
-public import Theorem.Complex.Function
+public import Lemma.Complex.Function
 
 public section
 

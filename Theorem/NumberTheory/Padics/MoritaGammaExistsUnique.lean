@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.Padics.MoritaGamma
-public import Theorem.Nat.Padics.MoritaGamma
+public import Lemma.Nat.Padics.MoritaGamma
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.ZMod.UnitsCyclic
@@ -13,6 +13,7 @@ public import Mathlib.Topology.GDelta.MetrizableSpace
 public import Mathlib.Topology.MetricSpace.Ultra.TotallySeparated
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Def.NumberTheory.Padics.MoritaGammaExistsUnique
+open Nat
 
 /-!
 # Existence of Morita's p-adic gamma function

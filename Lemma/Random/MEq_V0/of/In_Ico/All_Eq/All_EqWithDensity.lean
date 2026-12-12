@@ -10,8 +10,8 @@ import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.NormWkd.le.Abs_R
 import Instance.Dynamics.PolicyTrajectory
@@ -267,7 +267,7 @@ private lemma main
     Integrable.of_bound hret.aestronglyMeasurable BV
       (by filter_upwards [hret_bd] with ω hω; exact hω k)
   have hV0m : Measurable (M.V0 R θ γ) :=
-    Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hV0s : Measurable fun ω => M.V0 R θ γ (s k ω) := hV0m.comp hs
   have hV0bd : ∀ ω, ‖M.V0 R θ γ (s k ω)‖ ≤ BV := fun ω =>
     NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) hγ R θ (s k ω)
@@ -291,7 +291,7 @@ private lemma main
       · simp [Set.indicator, hx]
       · simp [Set.indicator, hx]
     have hWm : ∀ j, Measurable (M.Wkd R θ j) := fun j =>
-      Measurable_Wkd.of.All_Measurable_Prob hπ R θ j
+      MeasurableWkd.All_MeasurableFun_Prob hπ R θ j
     have hWbd : ∀ j x, ‖M.Wkd R θ j x‖ ≤ |R| := fun j x =>
       NormWkd.le.Abs_R (M := M) R θ j x
     have hL :
@@ -418,4 +418,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-11
+-- updated on 2026-12-12

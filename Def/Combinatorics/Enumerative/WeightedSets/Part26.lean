@@ -93,7 +93,7 @@ def tiling_decomposition_isomorphism :
     
     The new tiling has dominos = {vertical 1 1} ∪ (T.dominos shifted right by 1).
     This is the inverse of restricting at fault 1 when a vertical domino is present. -/
-def prependVertical (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Rectangle (m + 1) 2) where
+@[expose] def prependVertical (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Rectangle (m + 1) 2) where
   dominos := {Domino.vertical 1 1} ∪ T.dominos.image (fun d => d.shiftNat 1)
   pairwise_disjoint := by
     intro d1 hd1 d2 hd2 hne
@@ -192,7 +192,7 @@ def prependVertical (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Rectangle (
     
     The new tiling has dominos = {horizontal 1 1, horizontal 1 2} ∪ (T.dominos shifted right by 2).
     This is the inverse of restricting at fault 2 when horizontal dominos are present. -/
-def prependHorizontalPair (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Rectangle (m + 2) 2) where
+@[expose] def prependHorizontalPair (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Rectangle (m + 2) 2) where
   dominos := {Domino.horizontal 1 1, Domino.horizontal 1 2} ∪ T.dominos.image (fun d => d.shiftNat 2)
   pairwise_disjoint := by
     intro d1 hd1 d2 hd2 hne
@@ -355,7 +355,7 @@ def prependHorizontalPair (m : ℕ) (T : Tiling (Rectangle m 2)) : Tiling (Recta
 
 
 /-- The set of dominos that fit within a rectangle -/
-def DominosInRectangle (n m : ℕ) : Set Domino :=
+@[expose] def DominosInRectangle (n m : ℕ) : Set Domino :=
   {d | d.toShape ⊆ Rectangle n m}
 
 end DominoTilingsZ

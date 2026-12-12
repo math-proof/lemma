@@ -108,7 +108,7 @@ def emptyTiling2 : Tiling (Rectangle 0 2) := by
   exact Tiling.empty
 
 /-- Cast a tiling along rectangle equality -/
-def Tiling.cast {S S' : Shape} (h : S = S') (T : Tiling S) : Tiling S' where
+@[expose] def Tiling.cast {S S' : Shape} (h : S = S') (T : Tiling S) : Tiling S' where
   dominos := T.dominos
   pairwise_disjoint := T.pairwise_disjoint
   cover := by rw [← h]; exact T.cover

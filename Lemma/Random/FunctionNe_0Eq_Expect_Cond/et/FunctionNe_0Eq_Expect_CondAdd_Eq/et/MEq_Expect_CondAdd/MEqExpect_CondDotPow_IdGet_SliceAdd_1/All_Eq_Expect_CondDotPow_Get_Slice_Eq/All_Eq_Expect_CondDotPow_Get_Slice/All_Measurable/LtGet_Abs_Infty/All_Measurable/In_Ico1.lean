@@ -1,5 +1,5 @@
-import Lemma.Random.MEq_ExpectCond.MEq_ExpectCond.MEq_ExpectCond.of.MEqExpectS.All_MEq_ExpectCondDot.All_MEq_ExpectCondDot.GtInftySup.In_Ico
-import Lemma.Random.MEqCondExp_Integral.of.Integrable.Measurable
+import Lemma.Random.MEq_Expect_Cond.et.MEq_Expect_CondAdd_Mul.et.MEq_Expect_CondAdd_Mul.MEq_Expect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_IdGet_Slice.All_Eq_Expect_CondDotPow_IdGet_Slice.LtGetSup_Abs_Infty.All_Measurable.In_Ico01
+import Lemma.Random.GetPiCond_Comap_InferInstance.ae.Fun_Integral.Integrable_Pi.Measurable
 import Lemma.Random.Eq.Ne_0.MEq_Fun
 import Theorem.Probability.CondExpectation
 open MeasureTheory ProbabilityTheory Random
@@ -9,9 +9,9 @@ open MeasureTheory ProbabilityTheory Random
 Bellman equations with a finite state space and a general (e.g. continuous) action space.
 `V` is the regular (observation) form of the conditional expected return `𝔼[… | s t = x]`;
 `Q` is the σ-algebra conditional expected return `𝔼[… | s t, a t]` (`=ᵐ[π]`, as in
-`Random.MEq_ExpectCond.MEq_ExpectCond.MEq_ExpectCond.of.MEqExpectS.All_MEq_ExpectCondDot.All_MEq_ExpectCondDot.GtInftySup.In_Ico`).
+`Random.MEq_Expect_Cond.et.MEq_Expect_CondAdd_Mul.et.MEq_Expect_CondAdd_Mul.MEq_Expect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_IdGet_Slice.All_Eq_Expect_CondDotPow_IdGet_Slice.LtGetSup_Abs_Infty.All_Measurable.In_Ico01`).
 The `V`-identities are read off on atoms of `s t` with positive mass
-(`Random.MEqCondExp_Integral.of.Integrable.Measurable`,
+(`Random.GetPiCond_Comap_InferInstance.ae.Fun_Integral.Integrable_Pi.Measurable`,
 `Random.Eq.Ne_0.MEq_Fun`); the `Q`-identity stays almost sure.
 `V t (s t)` is a version of `𝔼[… | s t]` at every time (`condEval_comp_ae_eq_condSigma`).
 -/
@@ -78,7 +78,7 @@ private lemma main
     simp only [Expectation.asRV_process] at hx hω ⊢
     exact hx.trans hω
   obtain ⟨h₈, h₉, h₁₀⟩ :=
-    MEq_ExpectCond.MEq_ExpectCond.MEq_ExpectCond.of.MEqExpectS.All_MEq_ExpectCondDot.All_MEq_ExpectCondDot.GtInftySup.In_Ico
+    MEq_Expect_Cond.et.MEq_Expect_CondAdd_Mul.et.MEq_Expect_CondAdd_Mul.MEq_Expect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_IdGet_Slice.All_Eq_Expect_CondDotPow_IdGet_Slice.LtGetSup_Abs_Infty.All_Measurable.In_Ico01
       h₀ h₁ h₂ h₄ h₅ae h₆
   have hQi : Integrable (fun ω ↦ Q t (s t ω) (a t ω)) π := integrable_condExp.congr (h₄ t).symm
   have hri : Integrable (r t) π :=
@@ -97,7 +97,7 @@ private lemma main
       (show Measurable fun integ : ℕ → A ↦ Q t x (integ t) from (h₃ t x).comp (measurable_pi_apply t))
       (hmap_of hpos)]
     rw [Eq.Ne_0.MEq_Fun (u := V t) (v := fun y ↦ ∫ ω, Q t (s t ω) (a t ω) ∂π[|s t ⁻¹' {y}])
-      (h₈.trans (MEqCondExp_Integral.of.Integrable.Measurable (hsm t) hQi)) hpos]
+      (h₈.trans (GetPiCond_Comap_InferInstance.ae.Fun_Integral.Integrable_Pi.Measurable (hsm t) hQi)) hpos]
     exact integral_congr_ae ((ae_cond_mem (hsm t (measurableSet_singleton x))).mono fun ω hω ↦ by
       dsimp only
       rw [show s t ω = x from hω])
@@ -107,7 +107,7 @@ private lemma main
     rw [Expectation.condEval_eq_integral hpr (hsm t) hf (hmap_of hpos)]
     exact Eq.Ne_0.MEq_Fun (u := V t)
       (v := fun y ↦ ∫ ω, r t ω + γ * V (t + 1) (s (t + 1) ω) ∂π[|s t ⁻¹' {y}])
-      (h₉.trans (MEqCondExp_Integral.of.Integrable.Measurable (hsm t) hF)) hpos
+      (h₉.trans (GetPiCond_Comap_InferInstance.ae.Fun_Integral.Integrable_Pi.Measurable (hsm t) hF)) hpos
 
 
 -- created on 2026-10-06

@@ -5,10 +5,10 @@ import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.St
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Map.eq.CompProd.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.KOTimesMap_Fun
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
-import Lemma.Random.Measurable_Qkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
@@ -131,7 +131,7 @@ private lemma integral_Vkd_succ_smul
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
   set a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω ↦ (ω t).2.2
   have hmeasV : Measurable (M.V0 R θ γ) :=
-    Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hf : StronglyMeasurable fun p : (ℝ × 𝒮 × 𝒜) × (ℝ × 𝒮 × 𝒜) =>
       M.V0 R θ γ p.2.2.1 • ψ p.1.2.1 p.1.2.2 :=
     (hmeasV.comp (measurable_snd.snd.fst)).stronglyMeasurable.smul
@@ -142,7 +142,7 @@ private lemma integral_Vkd_succ_smul
     rw [norm_smul]
     exact mul_le_mul (hBV p.2.2.1) (hMs _ _) (norm_nonneg _)
       ((norm_nonneg _).trans (hBV p.2.2.1))
-  have hcomp := Map.eq.CompProd.of.All_EqWithDensity (M := M) θ t
+  have hcomp := Map_Fun.eq.KOTimesMap_Fun (M := M) θ t
   have hInt : Integrable (fun p : (ℝ × 𝒮 × 𝒜) × (ℝ × 𝒮 × 𝒜) =>
       M.V0 R θ γ p.2.2.1 • ψ p.1.2.1 p.1.2.2)
       (((M θ).map (fun ω => ω t)) ⊗ₘ M.K θ) :=
@@ -267,7 +267,7 @@ private lemma main
     fun x => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ x
   set BV : ℝ := (1 - γ)⁻¹ * |R|
   have hmeasV : Measurable (M.V0 R θ γ) :=
-    Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hV0 :
       ∫ ω, M.V0 R θ γ (s t ω) • ψ (s t ω) (a t ω) ∂(M θ) = 0 :=
     Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
@@ -397,4 +397,4 @@ private lemma main
       simp only [Pi.smul_apply, integral_smul]
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

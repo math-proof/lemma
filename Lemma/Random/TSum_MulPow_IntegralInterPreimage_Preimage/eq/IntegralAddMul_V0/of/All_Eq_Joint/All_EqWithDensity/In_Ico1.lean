@@ -2,7 +2,7 @@ import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity
 import Lemma.Random.Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico
 import Lemma.Random.Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
@@ -96,8 +96,8 @@ private lemma main
       rfl
     rw [hQ, Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico (M := M) h₀ hQA hR]
     have hV0m : Measurable (M.V0 R θ γ) :=
-      Measurable_Vkd.of.All_Measurable_Prob (M := M)
-        (fun θ => hStoch.measurable_π θ) R θ γ
+      MeasurableV0.All_MeasurableFun_Prob (M := M)
+        (fun θ => hStoch.measurable_π θ) R γ θ
     have hV0b : ∀ y, ‖M.V0 R θ γ y‖ ≤ (1 - γ)⁻¹ * |R| :=
       fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y
     have hr_int : Integrable (fun ω => r t ω) (M θ)[|B] :=
@@ -247,4 +247,4 @@ private lemma main
 
 
 -- created on 2023-03-29
--- updated on 2026-11-18
+-- updated on 2026-12-12

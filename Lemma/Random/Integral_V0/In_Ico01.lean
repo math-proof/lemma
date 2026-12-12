@@ -1,4 +1,4 @@
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel
@@ -17,8 +17,8 @@ private lemma integral_V0_stageK
   ∫ z, M.V0 R θ γ z.2.1 ∂(M.stageK θ y) = M.V0 R θ γ y := by
 -- proof
   have hV0 : Measurable (M.V0 R θ γ) :=
-    Measurable_Vkd.of.All_Measurable_Prob (M := M)
-      (fun θ => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ) R θ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M)
+      (fun θ => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ) R γ θ
   have hsk :
     (M.stageK θ).map (fun z : ℝ × 𝒮 × 𝒜 => z.2.1) =
       Kernel.deterministic (id : 𝒮 → 𝒮) measurable_id := by
@@ -52,8 +52,8 @@ private lemma main
     ∫ y, M.V0 R θ γ y ∂(M.trans w.2) := by
 -- proof
   have hV0 : Measurable (M.V0 R θ γ) :=
-    Measurable_Vkd.of.All_Measurable_Prob (M := M)
-      (fun θ => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ) R θ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M)
+      (fun θ => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ) R γ θ
   have hg : StronglyMeasurable fun z : ℝ × 𝒮 × 𝒜 => M.V0 R θ γ z.2.1 :=
     (hV0.comp measurable_snd.fst).stronglyMeasurable
   have hV0b : ∀ y, ‖M.V0 R θ γ y‖ ≤ (1 - γ)⁻¹ * |R| :=
@@ -69,4 +69,4 @@ private lemma main
 
 
 -- created on 2026-11-17
--- updated on 2026-12-11
+-- updated on 2026-12-12

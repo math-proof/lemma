@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Convex.Side
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Theorem.MeasureTheory.Measure.Lebesgue.TriangleArea.Part3
-public import Theorem.Measure.Lebesgue.TriangleArea
+public import Lemma.Measure.Lebesgue.TriangleArea
 public import Theorem.Geometry.Dissections.Monsky.Part10
 
 

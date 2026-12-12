@@ -4,7 +4,7 @@ public import Mathlib
 public import Mathlib.NumberTheory.RamificationInertia.Ramification
 public import Mathlib.RingTheory.Ideal.Over
 public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields.Part2
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 open IsDedekindDomain UniformSpace
 set_option maxHeartbeats 800000
 
@@ -60,11 +60,11 @@ theorem algebraMap_withVal_continuous_general
     exact hAB h1
 
   have hval : ∀ x : K, 𝔮.valuation L (algebraMap K L x) =
-      (𝔭.valuation K x) ^ (Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal) :=
+      (𝔭.valuation K x) ^ (Ideal.ramificationIdx' 𝔭.asIdeal 𝔮.asIdeal) :=
     fun x => valuation_extends_with_ramificationIdx K L 𝔭 𝔮 x
-  let e := Ideal.ramificationIdx 𝔭.asIdeal 𝔮.asIdeal
+  let e := Ideal.ramificationIdx' 𝔭.asIdeal 𝔮.asIdeal
   have he : e ≠ 0 :=
-    Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver 𝔮.asIdeal 𝔭.ne_bot
+    Ideal.IsDedekindDomain.ramificationIdx'_ne_zero_of_liesOver 𝔮.asIdeal 𝔭.ne_bot
 
   let f : WithVal (𝔭.valuation K) →+* WithVal (𝔮.valuation L) :=
     (WithVal.equiv (𝔮.valuation L)).symm.toRingHom.comp
@@ -173,17 +173,17 @@ theorem continuous_algebraMap_adicCompletion
       ((algebraMap K L).comp (WithVal.equiv (𝔭.valuation K)).toRingHom) :
       WithVal (𝔭.valuation K) → 𝔮.adicCompletion L) := by
 
-  suffices h : Continuous ((Completion.coe' : WithVal (𝔮.valuation L) → 𝔮.adicCompletion L) ∘
+  suffices h : Continuous ((fun z : WithVal (𝔮.valuation L) =>
+      (z : 𝔮.adicCompletion L)) ∘
     ((WithVal.equiv (𝔮.valuation L)).symm ∘ (algebraMap K L) ∘
     (WithVal.equiv (𝔭.valuation K)))) by
     refine h.congr ?_
     intro x
     simp only [Function.comp, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-    have := congr_fun (HeightOneSpectrum.algebraMap_adicCompletion (S := L) B L 𝔮)
-      ((algebraMap K L) ((WithVal.equiv (𝔭.valuation K)) x))
-    simp only [Function.comp] at this
-    exact this.symm
-  exact (Completion.continuous_coe _).comp
+    rw [HeightOneSpectrum.algebraMap_adicCompletion]
+    simp
+  exact ((HeightOneSpectrum.adicCompletion.continuous_ofCompletion L 𝔮).comp
+    (Completion.continuous_coe _)).comp
     (algebraMap_withVal_continuous_general K 𝔭 𝔮 h𝔮_over_𝔭)
 
 end AdicCompletionAlgebra

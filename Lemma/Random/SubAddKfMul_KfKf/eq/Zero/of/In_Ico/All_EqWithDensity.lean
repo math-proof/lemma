@@ -3,8 +3,8 @@ import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.St
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
@@ -40,7 +40,7 @@ private lemma stage_Vkd
   (y : 𝒮) :
   ∫ w, M.V0 R θ γ w.2.1 ∂(M.stageK θ y) = M.V0 R θ γ y := by
   have hf : StronglyMeasurable fun w : ℝ × 𝒮 × 𝒜 ↦ M.V0 R θ γ w.2.1 :=
-    ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd.fst).stronglyMeasurable
+    ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖M.V0 R θ γ w.2.1‖ ≤ (1 - γ)⁻¹ * |R| :=
     fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
   have e :=
@@ -98,7 +98,7 @@ private lemma Kf_Vkd_one
   rw [Kernel.comp_apply, Kernel.comap_apply]
   change ∫ w, M.V0 R θ γ w.2.1 ∂(M.stageK θ ∘ₘ (M.transK z.2)) = _
   have hf : StronglyMeasurable fun w : ℝ × 𝒮 × 𝒜 ↦ M.V0 R θ γ w.2.1 :=
-    ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd.fst).stronglyMeasurable
+    ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖M.V0 R θ γ w.2.1‖ ≤ (1 - γ)⁻¹ * |R| :=
     fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
   have hbind : Integrable (fun w ↦ M.V0 R θ γ w.2.1)
@@ -131,7 +131,7 @@ private lemma main
   classical
   set f : ℝ × 𝒮 × 𝒜 → ℝ := fun w ↦ M.V0 R θ γ w.2.1
   have hf : StronglyMeasurable f :=
-    ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd.fst).stronglyMeasurable
+    ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖f w‖ ≤ (1 - γ)⁻¹ * |R| :=
     fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
   have h1 := Kf_clip_one (M := M) (θ := θ) (R := R) z
@@ -157,7 +157,7 @@ private lemma main
         (fun w : ℝ × 𝒮 × 𝒜 ↦ ∫ y', M.V0 R θ γ y' ∂(M.trans w.2)) :=
       ((StronglyMeasurable.integral_kernel_prod_right'
         (κ := M.transK) (f := fun p : (𝒮 × 𝒜) × 𝒮 ↦ M.V0 R θ γ p.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd).stronglyMeasurable).comp_measurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd).stronglyMeasurable).comp_measurable
         (measurable_snd : Measurable fun w : ℝ × 𝒮 × 𝒜 ↦ w.2))
     have hTC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖∫ y', M.V0 R θ γ y' ∂(M.trans w.2)‖ ≤
         (1 - γ)⁻¹ * |R| :=
@@ -195,10 +195,10 @@ private lemma main
       simp [Model.Wkd]
     linarith [hV, hW0]
   have hW : Integrable (M.Wkd R θ 0) (M.trans z.2) :=
-    Integrable.of_bound (Measurable_Wkd.of.All_Measurable_Prob (M := M) hπ R θ 0).aestronglyMeasurable
+    Integrable.of_bound (MeasurableWkd.All_MeasurableFun_Prob (M := M) hπ R θ 0).aestronglyMeasurable
       |R| (Filter.Eventually.of_forall fun y => NormWkd.le.Abs_R (M := M) R θ 0 y)
   have hVint : Integrable (M.V0 R θ γ) (M.trans z.2) :=
-    Integrable.of_bound (Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).aestronglyMeasurable
+    Integrable.of_bound (MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).aestronglyMeasurable
       ((1 - γ)⁻¹ * |R|)
       (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y)
   have hGbd : ∀ y, ‖∫ u, M.prob θ y u *
@@ -223,7 +223,7 @@ private lemma main
         ∫ y', M.V0 R θ γ y' ∂(M.trans z)) :=
       StronglyMeasurable.integral_kernel_prod_right'
         (κ := M.transK) (f := fun p : (𝒮 × 𝒜) × 𝒮 ↦ M.V0 R θ γ p.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd).stronglyMeasurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd).stronglyMeasurable
     exact ((hp.stronglyMeasurable.mul hT).integral_prod_right).aestronglyMeasurable
   have hG : Integrable
       (fun y ↦ ∫ u, M.prob θ y u *
@@ -270,4 +270,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

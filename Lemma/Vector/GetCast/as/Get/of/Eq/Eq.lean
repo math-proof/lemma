@@ -1,9 +1,5 @@
 import Theorem.SEq.SEq.Type
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
 
 
@@ -19,7 +15,7 @@ private lemma left
 -- proof
   aesop
 
-@[path]
+@[path, cast, cast.Fun]
 private lemma Fun_left
 -- given
   (h_n : n = n')
@@ -27,11 +23,11 @@ private lemma Fun_left
   (v : Fin m → Fin n → α)
   (i : Fin m) :
 -- imply
-  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] v[i] := by
+  SEq (Vector := fun k => Fin k → α) (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i.cast h_m] v[i] := by
 -- proof
   cases h_n
   cases h_m
-  simp [Function.SEq]
+  simp [SEq]
 
 /--
 attribute generated:
@@ -52,7 +48,7 @@ private lemma main
 -- proof
   aesop
 
-@[path]
+@[path, cast, cast.Fun]
 private lemma Fun
 -- given
   (h_n : n = n')
@@ -60,12 +56,12 @@ private lemma Fun
   (v : Fin m → Fin n → α)
   (i : Fin m') :
 -- imply
-  Function.SEq (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] v[i.cast h_m.symm] := by
+  SEq (Vector := fun k => Fin k → α) (cast (congrArg₂ (fun n m => Fin m → Fin n → α) h_n h_m) v)[i] v[i.cast h_m.symm] := by
 -- proof
   cases h_n
   cases h_m
-  simp [Function.SEq]
+  simp [SEq]
 
 
 -- created on 2026-04-25
--- updated on 2026-12-05
+-- updated on 2026-12-12

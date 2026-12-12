@@ -109,7 +109,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.CoordinateRingSingular
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Corollary2222
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DedekindDomains
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.FunctionFieldGenerators
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GeneratorsModM2
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.GeneratorsModM2
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowskiHelpers
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.IndependenceOfValuations
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Lemma22_10

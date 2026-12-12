@@ -1,31 +1,25 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Bridgeless
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Bridgeless
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [isBridgeless_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Bridgeless.lean)
 -/
 @[path]
-lemma isBridgeless_iff
+private lemma main
   {G : SimpleGraph V} :
 -- imply
   G.IsBridgeless ↔ ∀ e ∈ G.edgeSet, ¬ G.IsBridge e :=
 -- proof
   Iff.rfl
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsBridgeless.mk](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Bridgeless.lean)
 -/
 @[path]
-lemma IsBridgeless.mk
+private lemma mk
   {G : SimpleGraph V}
 -- given
   (h : ∀ e ∈ G.edgeSet, ¬ G.IsBridge e) :
@@ -34,15 +28,11 @@ lemma IsBridgeless.mk
 -- proof
   h
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsBridgeless.not_isBridge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Bridgeless.lean)
 -/
 @[path]
-lemma IsBridgeless.not_isBridge
+private lemma not_isBridge
   {G : SimpleGraph V}
   {e : Sym2 V}
 -- given
@@ -53,24 +43,17 @@ lemma IsBridgeless.not_isBridge
 -- proof
   h e he
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [isBridgeless_bot](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Bridgeless.lean)
 -/
 @[path]
-lemma isBridgeless_bot
-  :
+private lemma isBridgeless_bot :
 -- imply
   (⊥ : SimpleGraph V).IsBridgeless := by
 -- proof
   intro e he
   simp at he
 
-end SimpleGraph
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

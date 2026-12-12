@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Convex.Side
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Theorem.MeasureTheory.Measure.Lebesgue.TriangleArea.Part3
-public import Theorem.Measure.Lebesgue.TriangleArea
+public import Lemma.Measure.Lebesgue.TriangleArea
 public import Abbrev.Geometry.Dissections.Monsky
 
 
@@ -29,14 +29,14 @@ open MeasureTheory Set
 
 local notation "euclideanPlaneBasis" => EuclideanSpace.basisFun (Fin 2) ℝ
 
-noncomputable def monskyFaceLeft
+@[expose] noncomputable def monskyFaceLeft
     (T : Finset (Set (EuclideanSpace ℝ (Fin 2))))
     (htriangle : ∀ t ∈ T, ∃ a b c : EuclideanSpace ℝ (Fin 2),
       t = convexHull ℝ {a, b, c}) : MonskyFace T → EuclideanSpace ℝ (Fin 2)
   | .inl (t, i) => monskyVertices T htriangle t (i + 1)
   | .inr i => monskySquareCorner i
 
-noncomputable def monskyFaceRight
+@[expose] noncomputable def monskyFaceRight
     (T : Finset (Set (EuclideanSpace ℝ (Fin 2))))
     (htriangle : ∀ t ∈ T, ∃ a b c : EuclideanSpace ℝ (Fin 2),
       t = convexHull ℝ {a, b, c}) : MonskyFace T → EuclideanSpace ℝ (Fin 2)

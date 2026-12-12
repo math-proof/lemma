@@ -1,4 +1,3 @@
-import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Lemma.Matrix.MeasurableHalfSq.of.Ge_1
 import Lemma.Matrix.MeasurableHalfSq'.of.Ge_1
 import Lemma.Random.LinearTD.MeasurableUncurryUpdateTarget
@@ -7,7 +6,6 @@ import Lemma.Random.LinearTD.ExpectedUpdateTarget.eq.Sum_Sum_SMul
 import Lemma.Random.LinearTD.ExpectedUpdateTdFixedPoint.eq.Zero
 import Lemma.Random.LinearTD.LyapunovFunctionHalfSq
 import Lemma.Real.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.All_Eq_Sum_SMulMulΜ_P.Eq.Any_AndLe0_All_Le_Mul_NormSub.MeasurableUncurry.IteratesOfResidual
-import Initialize.Tactic.Attr.Basic
 open Filter Matrix Random Real Topology
 
 

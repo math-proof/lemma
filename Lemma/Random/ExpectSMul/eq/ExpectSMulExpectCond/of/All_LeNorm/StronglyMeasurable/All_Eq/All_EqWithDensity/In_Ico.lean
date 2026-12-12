@@ -1,6 +1,6 @@
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
-import Lemma.Random.Measurable_G.of.All_Measurable
+import Lemma.Random.MeasurableDotPow_IdGet_Slice.All_Measurable
 import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
 import Lemma.Random.PSpace_Path.of.All_PSpace
 import Instance.Probability.Moments.Variance
@@ -103,7 +103,7 @@ private lemma main
       ((measurable_pi_apply t).comp (measurable_snd.comp measurable_snd))
   have hGpath : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
       ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun k ↦ p.1 (t + k)) :=
-    (Measurable_G.of.All_Measurable
+    (MeasurableDotPow_IdGet_Slice.All_Measurable
       (r := fun j (p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜))) => p.1 j)
       (fun j => (measurable_pi_apply j).comp measurable_fst) γ t).stronglyMeasurable
   have hψpath3 : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
@@ -119,7 +119,7 @@ private lemma main
     exact (hGpath.smul hψpath3).aestronglyMeasurable
   have hg : StronglyMeasurable
     (fun path : ℕ → ℝ ↦ (γ ^ (id : ℕ → ℕ)) ⬝ᵥ path[t:]) :=
-    (Measurable_G.of.All_Measurable
+    (MeasurableDotPow_IdGet_Slice.All_Measurable
       (r := fun j (path : ℕ → ℝ) => path j)
       (fun j => measurable_pi_apply j) γ t).stronglyMeasurable
   have hEval : StronglyMeasurable

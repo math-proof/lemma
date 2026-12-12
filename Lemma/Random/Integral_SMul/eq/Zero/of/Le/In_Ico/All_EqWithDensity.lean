@@ -4,7 +4,7 @@ import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIn
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Def.Data.List.List.Basic
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity
 import Instance.Dynamics.PolicyTrajectory
@@ -223,7 +223,7 @@ private lemma main
     (hV_ae k).trans (MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity (M := M) h₀ h₁ hπ hR θ k).symm
   let fV : ℝ × 𝒮 × 𝒜 → ℝ := fun w => M.V0 R θ γ w.2.1
   have hfV : StronglyMeasurable fV :=
-    ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+    ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
       measurable_snd.fst).stronglyMeasurable
   have hCV : ∀ w, ‖fV w‖ ≤ BV := fun w =>
     NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
@@ -319,4 +319,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

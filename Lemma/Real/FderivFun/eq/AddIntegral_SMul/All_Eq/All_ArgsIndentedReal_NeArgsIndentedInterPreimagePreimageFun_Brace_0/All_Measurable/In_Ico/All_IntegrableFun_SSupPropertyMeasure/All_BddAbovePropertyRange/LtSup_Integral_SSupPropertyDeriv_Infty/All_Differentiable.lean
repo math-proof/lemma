@@ -1,6 +1,6 @@
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
 import Lemma.Real.DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable
-import Lemma.Random.Measurable_Qkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormQkd.le.AddAbs_RMulInvSub1Abs_R.of.In_Ico
 open MeasureTheory PolicyGradient Random Real
 set_option maxHeartbeats 900000
@@ -69,7 +69,7 @@ private lemma main
     (B₀ := |R| + γ * ((1 - γ)⁻¹ * |R|)) (B₁ := γ * C)
     (fun θ => (h₅ θ).comp (measurable_prodMk_left (x := sₜ))) (h₀ sₜ) (fun θ u => hStoch.nonneg θ sₜ u)
     (fun θ => hStoch.integral_eq_one θ sₜ) (fun θ u => hC θ sₜ u) (hgInt sₜ)
-    (fun θ => (Measurable_Qkd.of.All_Measurable_Prob (M := M) h₅ h₄
+    (fun θ => (MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob (M := M) h₅ h₄
       (fun y u => hQA θ y u) hR).comp (measurable_prodMk_left (x := sₜ)))
     (fun u θ => (hQ u θ).1) hQb hQ' θ
   have hb : (fun θ => M.V0 R θ γ sₜ) = fun θ => ∫ u, M.prob θ sₜ u * M.Q0 θ γ sₜ u ∂ReferenceMeasure.measure := by
@@ -87,7 +87,7 @@ private lemma main
     have hTm : Measurable (fun u => ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) :=
       ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ' γ).stronglyMeasurable.comp_measurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
           measurable_snd)).measurable).comp measurable_prodMk_left
     have hv : Integrable (fun u => M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u)))
         ReferenceMeasure.measure :=
@@ -163,12 +163,12 @@ lemma bellmanFderivClosed
       (F' := fun θ'' y => fderiv ℝ (fun θ'' => M.V0 R θ'' γ y) θ'') (s := Set.univ) (bound := fun _ => C)
       Filter.univ_mem
       (Filter.Eventually.of_forall fun θ'' =>
-        (Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ'' γ).aestronglyMeasurable)
-      (Integrable.of_bound (Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ' γ).aestronglyMeasurable
+        (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ'').aestronglyMeasurable)
+      (Integrable.of_bound (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').aestronglyMeasurable
         ((1 - γ)⁻¹ * |R|)
         (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ' y))
       (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
-        (fun θ'' => Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ'' γ)
+        (fun θ'' => MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ'')
         (fun y => (hVfd y θ').differentiableAt)).aestronglyMeasurable
       (Filter.Eventually.of_forall fun y θ'' _ => by
         have h := hCV ⟨(θ'', y), rfl⟩
@@ -206,7 +206,7 @@ lemma bellmanFderivClosed
       apply Measurable.const_mul
       exact ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ' γ).stronglyMeasurable.comp_measurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
           measurable_snd)).measurable).comp measurable_prodMk_left
   have hD := HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
     (ν := ReferenceMeasure.measure) (f := fun θ' u => M.prob θ' sₜ u)
@@ -232,7 +232,7 @@ lemma bellmanFderivClosed
     have hTm : Measurable (fun u => ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) :=
       ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) h₅ R θ' γ).stronglyMeasurable.comp_measurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
           measurable_snd)).measurable).comp measurable_prodMk_left
     have hv : Integrable (fun u => M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u)))
         ReferenceMeasure.measure :=
@@ -263,4 +263,4 @@ lemma bellmanFderivClosed
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

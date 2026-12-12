@@ -70,7 +70,7 @@ variable {R : Type*} [CommRing R]
 variable {N : ℕ}
 
 /-- The set of misstep indices for a tuple α. -/
-noncomputable def misstepSet (α : Fin N → ℕ) : Finset (Fin N) :=
+@[expose] noncomputable def misstepSet (α : Fin N → ℕ) : Finset (Fin N) :=
   Finset.univ.filter (fun k => isMisstep α k)
 
 /-- Find the smallest index k where α_k < α_{k+1}. Returns `none` if α is a partition. -/

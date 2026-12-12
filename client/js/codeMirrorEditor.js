@@ -938,6 +938,9 @@ where
 						var user = axiom_user();
 
 						var m;
+						// Set for the latex-alias query: its second result column says
+						// whether the typed alias is exact and has no longer alias.
+						var detectExactOnly = false;
 						var search_lemma = tokenString == '.' && prefix[0] != '\\' || prefix[0] =='.';
 						if (search_lemma || (prefix.indexOf('.') >= 0 && prefix[0] != '\\')) {
 							if (search_lemma) {
@@ -1018,17 +1021,18 @@ where name = '${hint}'`;
 								}
 							} else if (m = prefix.match(/^\\(.+)/)){
 								var hint = m[1];
+								detectExactOnly = true;
 								var sql = `
 with _t as (
-  select 
+  select
     unicode, jt.latex
-  from 
-    unicode 
+  from
+    unicode
   cross join json_table(
     latex,
     '$[*]' COLUMNS (latex varchar(255) PATH '$')
   ) as jt
-  where 
+  where
     jt.latex like binary "${hint}%"
 ),
 _longer as (
@@ -1036,30 +1040,33 @@ _longer as (
   where char_length(latex) > char_length("${hint}")
   limit 1
 )
-select 
-  unicode
-from 
+select
+  unicode,
+  1 as exact_only
+from
   _t
-where 
+where
   latex = binary "${hint}"
   and not exists (select 1 from _longer)
 union all
-select 
-  unicode
-from 
+select
+  unicode,
+  0 as exact_only
+from
   _t
-where 
+where
   latex = binary "${hint}"
   and exists (select 1 from _longer)
 union all
-select 
+select
   CASE
-    WHEN (SELECT COUNT(*) FROM _t) > 1 THEN 
+    WHEN (SELECT COUNT(*) FROM _t) > 1 THEN
       concat('\\\\', _t.latex)
-    ELSE 
+    ELSE
       unicode
-  END as unicode
-from 
+  END as unicode,
+  0 as exact_only
+from
   _t
 where
   latex != binary "${hint}"
@@ -1100,12 +1107,14 @@ where name REGEXP '^[\\\\p{Script=Greek}a-zA-Z][0-9]$'`;
                 			// Find the token at the cursor
 							if (!Array.isArray(list))
 								return accept(null);
+							const exactOnly = !detectExactOnly || (list.length === 1 && Number(list[0] && list[0][1]) === 1);
 							list = list.map(item => item && item[0]).filter(v => v != null && v !== '');
                 			console.log('hint = ' + list);
 							if (!list.length)
 								return accept(null);
                 			return accept({
                 				list,
+								exactOnly,
                 				from: Pos(cur.line, token.start),
                 				to: Pos(cur.line, token.end)
                 			});

@@ -76,7 +76,7 @@ variable {N : ℕ}
     if `nu` itself is an N-partition. Without this, the lemma
     `violatorColumns_nonempty_of_not_yamanouchi` would fail when `nu` is not an N-partition
     but `nu + contentColGeq T j` is an N-partition for all `j ≤ maxCol`. -/
-noncomputable def violatorColumns {lam mu : Fin N → ℕ} (nu : Fin N → ℕ)
+@[expose] noncomputable def violatorColumns {lam mu : Fin N → ℕ} (nu : Fin N → ℕ)
     (T : Tableau lam mu) : Finset ℕ :=
   let maxCol := Finset.sup Finset.univ lam
   (Finset.range (maxCol + 2)).filter (fun j => j > 0 ∧ ¬isPartitionAtColumn nu T j)
@@ -88,7 +88,7 @@ noncomputable def findViolatorColumn {lam mu : Fin N → ℕ} (nu : Fin N → �
   if h : (violatorColumns nu T).Nonempty then some ((violatorColumns nu T).max' h) else none
 
 /-- Check if index k is a misstep: α_k < α_{k+1}. -/
-def isMisstep (α : Fin N → ℕ) (k : Fin N) : Prop :=
+@[expose] def isMisstep (α : Fin N → ℕ) (k : Fin N) : Prop :=
   ∃ h : k.val + 1 < N, α k < α ⟨k.val + 1, h⟩
 
 end AlgebraicCombinatorics

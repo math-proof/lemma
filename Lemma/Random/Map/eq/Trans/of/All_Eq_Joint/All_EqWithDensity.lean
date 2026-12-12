@@ -1,4 +1,4 @@
-import Lemma.Random.Map.eq.BindK.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.K_MapCirc
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -43,7 +43,7 @@ private lemma main
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
   set a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω ↦ (ω t).2.2
   set μ := (M θ).map (fun ω ↦ ω t)
-  have hK := Map.eq.BindK.of.All_EqWithDensity (M := M) θ t
+  have hK := Map_Fun.eq.K_MapCirc (M := M) θ t
   have hmap :
     (M θ).map (s (t + 1)) =
       ((M θ).map (fun ω ↦ ω (t + 1))).map (fun z ↦ z.2.1) := by

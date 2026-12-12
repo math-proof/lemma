@@ -63,7 +63,7 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- Shift a domino by a natural number offset (for composition) -/
-def Domino.shiftNat (d : Domino) (offset : ℕ) : Domino :=
+@[expose] def Domino.shiftNat (d : Domino) (offset : ℕ) : Domino :=
   d.shift (offset : ℤ)
 
 end DominoTilingsZ

@@ -1,6 +1,6 @@
 import Lemma.Random.EqMapStageK_Circ.Measure
-import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
-import Lemma.Random.Map.eq.BindK.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
+import Lemma.Random.Map_Fun.eq.K_MapCirc
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -31,9 +31,9 @@ private lemma main
   rw [h]
   cases t with
   | zero =>
-    rw [Map.eq.BindStageK.of.All_EqWithDensity, EqMapStageK_Circ.Measure]
+    rw [Map_Fun.eq.StageK_Circ_Init, EqMapStageK_Circ.Measure]
   | succ t =>
-    rw [Map.eq.BindK.of.All_EqWithDensity, Model.K, ← Measure.comp_assoc,
+    rw [Map_Fun.eq.K_MapCirc, Model.K, ← Measure.comp_assoc,
       EqMapStageK_Circ.Measure]
 
 

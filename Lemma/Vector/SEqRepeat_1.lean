@@ -34,12 +34,12 @@ private lemma main
     simp
 
 /-- The function view of `SEqRepeat_1`: repeating a function once is the function itself. -/
-@[path]
+@[path, cast]
 private lemma Fun
 -- given
   (x : Fin m → α) :
 -- imply
-  (x.repeat 1).SEq x := by
+  SEq (Vector := fun k => Fin k → α) (x.repeat 1) x := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
   intro i
@@ -54,4 +54,4 @@ private lemma Fun
 
 
 -- created on 2026-01-10
--- updated on 2026-12-08
+-- updated on 2026-12-12

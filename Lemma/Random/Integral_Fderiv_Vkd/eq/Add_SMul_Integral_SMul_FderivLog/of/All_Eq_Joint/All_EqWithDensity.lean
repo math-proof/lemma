@@ -5,7 +5,7 @@ import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWit
 import Lemma.Random.Map.eq.Trans.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
 import Lemma.Random.HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.MeasurableRkd
@@ -82,7 +82,7 @@ private lemma main
       (M := M) h₂ h₃ hBdd hIntg h₀ hπ R y θ
   have hgm : StronglyMeasurable (fun y => fderiv ℝ (fun θ => M.V0 R θ γ y) θ) :=
     StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
-      (fun θ' => Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ' γ)
+      (fun θ' => MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ')
       (fun y => (hVfd y).differentiableAt)
   have hQb : ∀ x u, ‖Qf x u‖ ≤ |R| + γ * ((1 - γ)⁻¹ * |R|) := fun x u => by
     unfold Qf
@@ -99,7 +99,7 @@ private lemma main
     refine (MeasurableRkd (M := M) R).add (Measurable.const_mul ?_ γ)
     exact (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
       (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ γ z.2)
-      ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).stronglyMeasurable.comp_measurable
+      ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).stronglyMeasurable.comp_measurable
         measurable_snd)).measurable
   set BQ : ℝ := |R| + γ * ((1 - γ)⁻¹ * |R|)
   have hφQ : StronglyMeasurable
@@ -258,4 +258,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

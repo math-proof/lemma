@@ -1,5 +1,5 @@
 import Lemma.ENNReal.SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
-import Lemma.Random.MapPi.of.Measurable
+import Lemma.Random.MapPropertyMeasurePi_Fun_DivCountVecFun.eq.MapPropertyMeasurePi_Fun_DivCountVec.Measurable
 import Initialize.Tactic.Attr.Basic
 open ENNReal MeasureTheory Random Real
 
@@ -19,7 +19,7 @@ private lemma satisfies [MeasurableSpace β] [Fintype α] [DecidableEq α] [Meas
   have hfinite := SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 hpos hOn' hOut
   have heq : ∀ n, (Measure.pi fun _ : Fin n => μ).map (fun ω a => (countVec (fun i => φ (ω i)) a : ℝ) / n) = Measure.map (fun η : Fin n → α => fun a => (countVec η a : ℝ) / n) (Measure.pi fun _ : Fin n => p.toMeasure) := by
     intro n
-    rw [MapPi.of.Measurable hφ n]
+    rw [MapPropertyMeasurePi_Fun_DivCountVecFun.eq.MapPropertyMeasurePi_Fun_DivCountVec.Measurable hφ n]
     simp [hto]
   refine ⟨hfinite.isRateFunction, ?_, ?_⟩
   ·

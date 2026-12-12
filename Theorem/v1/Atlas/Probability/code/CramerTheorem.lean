@@ -23,7 +23,7 @@ public import Mathlib.Topology.MetricSpace.Polish
 public import Def.Probability.CramerTheorem
 public import Lemma.Random.Sub_LogIntegral_Exp_Deriv.le.ToRealKlDiv.Any_All_LeAbs.Continuous.IntegrableLlr.Ll
 public import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
-public import Lemma.Random.Measurable.of.Gt_0
+public import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
 public import Lemma.Random.SatisfiesLDP
 public import Structure.v1.Atlas.Probability.code.LargeDeviations
 public import Theorem.v1.Atlas.Probability.code.CramerRateFunction
@@ -151,7 +151,7 @@ theorem empiricalMeanLawPi_eq_map_barycenter {d : ℕ}
         barycenter := by
   have hemp : Measurable (fun ω : Fin n → EuclideanSpace ℝ (Fin d) =>
       empiricalProbabilityMeasure hn ω) :=
-    Measurable.of.Gt_0 hn
+    MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0 hn
   rw [empiricalMeanLawPi_eq_map_barycenter_comp μ hn, Measure.map_map hbary hemp]
   rfl
 

@@ -11,7 +11,7 @@ import Lemma.Random.Eq_SymmToDualTSum_SMulPow_Integral_SMulTSum_MulPow_FderivLog
 import Lemma.Random.AeAll_LeNorm_TSum_MulPowSubAddRMul_VkdVkdMulSub1DeltaBound.of.In_Ico.In_Ico.All_EqWithDensity
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.PSpace_Path.of.All_PSpace
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
@@ -89,7 +89,7 @@ private lemma zero_V0
   have hCG : ∀ h, ‖Gh h‖ ≤ Ms := fun h => hMsle _ _
   let fV : (ℝ × 𝒮 × 𝒜) → ℝ := fun w => M.V0 R θ γ w.2.1
   have hfV : StronglyMeasurable fV :=
-    ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp measurable_snd.fst).stronglyMeasurable
+    ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hCV : ∀ w, ‖fV w‖ ≤ (1 - γ)⁻¹ * |R| :=
     fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
   have hclip : StronglyMeasurable fun (w : ℝ × 𝒮 × 𝒜) => clip w.1 (-R) R :=
@@ -190,9 +190,9 @@ private lemma integral_delta_smul_eq_zero
           ψ (s t ω) (a t ω)) (M θ) := by
     refine Integrable.of_bound
       ((((Random.Measurable.of.All_Eq.fst h₁ (n + 1)).add
-          (((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+          (((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
             (Random.Measurable.of.All_Eq.snd.fst h₁ (n + 1 + 1))).const_mul γ)).sub
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
           (Random.Measurable.of.All_Eq.snd.fst h₁ (n + 1)))).stronglyMeasurable.smul
         (hψ.comp_measurable
           ((Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
@@ -260,9 +260,9 @@ private lemma collapse_V0
   have hδm : ∀ k, Measurable fun ω =>
       r (t + k) ω + γ * M.V0 R θ γ (s (t + k + 1) ω) - M.V0 R θ γ (s (t + k) ω) := fun k =>
     ((Random.Measurable.of.All_Eq.fst h₁ (t + k)).add
-      (((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+      (((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
         (Random.Measurable.of.All_Eq.snd.fst h₁ (t + k + 1))).const_mul γ)).sub
-      ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+      ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
         (Random.Measurable.of.All_Eq.snd.fst h₁ (t + k)))
   have hFi : ∀ k, Integrable (F k) (M θ) := fun k => by
     refine Integrable.of_bound
@@ -761,7 +761,7 @@ private lemma main
               continuous_const)).measurable
         change Measurable fun y => clip (M.V θ γ t y) (-BV) BV - M.V0 R θ γ y
         exact (hclipm.comp ((hVm (t)))).sub
-          (Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ)
+          (MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ)
       have hhC : ∀ y, ‖hh y‖ ≤ 2 * BV := fun y => by
         rw [Real.norm_eq_abs]
         have h2 : |clip (M.V θ γ t y) (-BV) BV - M.V0 R θ γ y| ≤
@@ -858,9 +858,9 @@ private lemma main
               M.V0 R θ γ (s (t + k) ω)) := by
           refine Measurable.tsum fun k => ?_
           exact (((Random.Measurable.of.All_Eq.fst h₁ (t + k)).add
-            (((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+            (((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
                 (Random.Measurable.of.All_Eq.snd.fst h₁ (t + k + 1))).const_mul γ)).sub
-            ((Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ).comp
+            ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
               (Random.Measurable.of.All_Eq.snd.fst h₁ (t + k)))).const_mul _
         have hscore : StronglyMeasurable fun ω =>
             fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ :=
@@ -983,4 +983,4 @@ private lemma main
 
 
 -- created on 2023-04-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

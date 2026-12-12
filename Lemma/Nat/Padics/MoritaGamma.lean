@@ -1,31 +1,25 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.Padics.MoritaGamma
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.Padics.MoritaGamma
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [moritaGammaNat_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/MoritaGamma.lean)
 -/
 @[path]
-lemma moritaGammaNat_zero
+private lemma main
   {p : ℕ} [Fact p.Prime] :
 -- imply
   moritaGammaNat p 0 = 1 := by
 -- proof
   simp [moritaGammaNat]
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMoritaPadicGamma.zero_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/MoritaGamma.lean)
 -/
 @[path]
-lemma IsMoritaPadicGamma.zero_eq
+private lemma zero_eq
   {p : ℕ} [Fact p.Prime]
   {Γ : C(PadicInt p, PadicInt p)}
 -- given
@@ -35,35 +29,26 @@ lemma IsMoritaPadicGamma.zero_eq
 -- proof
   hΓ.1
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMoritaPadicGamma.natCast_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/MoritaGamma.lean)
 -/
 @[path]
-lemma IsMoritaPadicGamma.natCast_eq
-  {p : ℕ} [Fact p.Prime]
+private lemma natCast_eq
+  {p n : ℕ} [Fact p.Prime]
   {Γ : C(PadicInt p, PadicInt p)}
-  {n : ℕ}
 -- given
   (hΓ : IsMoritaPadicGamma p Γ)
-  (hn : 0 < n) :
+  (hn : n > 0) :
 -- imply
   Γ (n : PadicInt p) = moritaGammaNat p n :=
 -- proof
   hΓ.2.1 n hn
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsMoritaPadicGamma.isUnit](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/Padics/MoritaGamma.lean)
 -/
 @[path]
-lemma IsMoritaPadicGamma.isUnit
+private lemma isUnit
   {p : ℕ} [Fact p.Prime]
   {Γ : C(PadicInt p, PadicInt p)}
   {x : PadicInt p}
@@ -74,8 +59,6 @@ lemma IsMoritaPadicGamma.isUnit
 -- proof
   hΓ.2.2 x
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

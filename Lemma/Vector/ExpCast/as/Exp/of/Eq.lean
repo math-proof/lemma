@@ -24,18 +24,18 @@ private lemma main
   .
     assumption
 
-@[path]
+@[path, cast]
 private lemma Fun
   [Exp α]
 -- given
   (h : n = n')
   (x : Fin n → α) :
 -- imply
-  Function.SEq (exp (cast (congrArg (fun k => Fin k → α) h) x)) (exp x) := by
+  SEq (Vector := fun k => Fin k → _) (exp (cast (congrArg (fun k => Fin k → α) h) x)) (exp x) := by
 -- proof
   cases h
-  simp [Function.SEq]
+  simp [SEq]
 
 
 -- created on 2025-11-29
--- updated on 2026-12-05
+-- updated on 2026-12-12

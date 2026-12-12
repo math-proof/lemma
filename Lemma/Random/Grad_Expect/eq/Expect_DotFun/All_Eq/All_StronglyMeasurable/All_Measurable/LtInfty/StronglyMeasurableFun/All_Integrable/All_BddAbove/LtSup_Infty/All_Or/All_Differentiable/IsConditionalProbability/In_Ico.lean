@@ -9,7 +9,7 @@ import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
 import Lemma.Random.ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
 import Lemma.Random.SinglePSpace.of.AEMeasurable.Distributed
 import Lemma.Random.PSpace_Path.of.All_PSpace
-import Lemma.Random.Measurable_G.of.All_Measurable
+import Lemma.Random.MeasurableDotPow_IdGet_Slice.All_Measurable
 import Lemma.Random.Eq_WithDensity_Pdf
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
@@ -360,7 +360,7 @@ private lemma integral_return_smul_eq_cond
       ((measurable_pi_apply t).comp (measurable_snd.comp measurable_snd))
   have hGpath : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
       ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun k ↦ p.1 (t + k)) :=
-    (Measurable_G.of.All_Measurable
+    (MeasurableDotPow_IdGet_Slice.All_Measurable
       (r := fun j (p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜))) => p.1 j)
       (fun j => (measurable_pi_apply j).comp measurable_fst) γ t).stronglyMeasurable
   have hψpath3 : StronglyMeasurable fun p : (ℕ → ℝ) × ((ℕ → 𝒮) × (ℕ → 𝒜)) ↦
@@ -371,7 +371,7 @@ private lemma integral_return_smul_eq_cond
       ((measurable_pi_apply t).comp measurable_snd)
   have hg : StronglyMeasurable
     (fun path : ℕ → ℝ ↦ (γ ^ (id : ℕ → ℕ)) ⬝ᵥ path[t:]) :=
-    (Measurable_G.of.All_Measurable
+    (MeasurableDotPow_IdGet_Slice.All_Measurable
       (r := fun j (path : ℕ → ℝ) => path j)
       (fun j => measurable_pi_apply j) γ t).stronglyMeasurable
   have hEval : StronglyMeasurable

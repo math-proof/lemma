@@ -236,7 +236,6 @@ lemma schwartzToLp_smul
     simp [SchwartzMap.smul_apply]
   rw [MemLp.toLp_congr _ ((schwartzDerivMemLp n α φ).const_smul c) heq]
   exact MemLp.toLp_const_smul c _
-end SchwartzProdLp
 
 end SchwartzRepresentation
 

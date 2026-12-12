@@ -3,8 +3,8 @@ import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
-import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.NormWkd.le.Abs_R
@@ -46,7 +46,7 @@ private lemma avg_Kf_clip
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
       fun θ' => hStoch.measurable_π θ'
     have hmeas : Measurable (M.Wkd R θ j) :=
-      Measurable_Wkd.of.All_Measurable_Prob (M := M) hπ R θ j
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) hπ R θ j
     have hφ : StronglyMeasurable (fun p : 𝒮 × 𝒜 => ∫ y, M.Wkd R θ j y ∂(M.trans p)) :=
       (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z => M.Wkd R θ j z.2)
@@ -153,7 +153,7 @@ private lemma joint_disint
     else
       have hC0 : (0 : ℝ) ≤ C := (norm_nonneg (g z)).trans (hC z)
       simpa [ι, hz] using hC0
-  have hmap := Map.eq.BindStageK.of.All_EqWithDensity (M := M) θ
+  have hmap := Map_Fun.eq.StageK_Circ_Init (M := M) θ
   have hInt : Integrable (fun z : ℝ × 𝒮 × 𝒜 => ι z * g z) (M.stageK θ ∘ₘ (M.init : Measure _)) :=
     Integrable.of_bound hf.aestronglyMeasurable C (Filter.Eventually.of_forall hCf)
   have e1 : ∫ ω, (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * g (ω 0) ∂(M θ) =
@@ -469,7 +469,7 @@ private lemma main
     simp_rw [hre]
     rw [tsum_mul_left]
     have hmeas : ∀ k, Measurable (M.Wkd R θ k) := fun k =>
-      Measurable_Wkd.of.All_Measurable_Prob (M := M) (fun θ' => hStoch.measurable_π θ') R θ k
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) (fun θ' => hStoch.measurable_π θ') R θ k
     have hbd : ∀ k y, ‖γ ^ k * M.Wkd R θ k y‖ ≤ γ ^ k * |R| := fun k y => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h.1]
       exact mul_le_mul_of_nonneg_left (NormWkd.le.Abs_R (M := M) R θ k y) (pow_nonneg h.1 k)
@@ -493,4 +493,4 @@ private lemma main
 
 
 -- created on 2026-11-02
--- updated on 2026-12-11
+-- updated on 2026-12-12

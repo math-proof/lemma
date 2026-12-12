@@ -1,7 +1,7 @@
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import Mathlib.MeasureTheory.Integral.Prod
 import Lemma.Random.Summable_MulPowWkd.of.In_Ico
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
@@ -42,7 +42,7 @@ private lemma main
   have hπm : Measurable (M.prob θ sₜ) := (h₀ θ).comp measurable_prodMk_left
   have hT : ∀ k, Measurable (fun u => ∫ y, M.Wkd R θ k y ∂(M.trans (sₜ, u))) := fun k =>
     ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK) (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.Wkd R θ k z.2)
-      ((Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ k).stronglyMeasurable.comp_measurable
+      ((MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ k).stronglyMeasurable.comp_measurable
         measurable_snd)).measurable).comp measurable_prodMk_left
   have hb : ∀ k y, ‖γ ^ k * M.Wkd R θ k y‖ ≤ γ ^ k * |R| := fun k y => by
     rw [norm_mul, norm_pow, Real.norm_of_nonneg h₁.1]
@@ -57,7 +57,7 @@ private lemma main
         (Filter.Eventually.of_forall fun y => by rw [norm_norm]; exact hb k y)
       simpa using h
     have h := hasSum_integral_of_summable_integral_norm (fun k => Integrable.of_bound
-      ((Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ k).const_mul _).aestronglyMeasurable
+      ((MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ k).const_mul _).aestronglyMeasurable
       (γ ^ k * |R|) (Filter.Eventually.of_forall (hb k))) hs
     simpa [integral_const_mul, hVy] using h
   have hFb : ∀ k u, ‖M.prob θ sₜ u * (γ ^ k * ∫ y, M.Wkd R θ k y ∂(M.trans (sₜ, u)))‖ ≤
@@ -110,4 +110,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

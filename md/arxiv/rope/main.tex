@@ -741,25 +741,22 @@ The certified statement is temperature-free: it is stated for \(\tilde Q=Q/\sqrt
 Under Definition~\ref{def:lin}, the map~\eqref{eq:rope-attn} equals
 \begin{equation}
   \label{eq:soft}
-  \Biggl[
-    i < n,\;
-    j < d+d
-  \Biggr]
+  \Biggl[i < n\Biggr]\Biggl[j < d+d\Biggr]
   \frac{
     \displaystyle\sum_{k}
       V_{k,j}\,
-      \exp\Bigl(
-        Q_i @ \bigl(\Rel(i,k)\,@\,K_k\bigr)
+      e^{\bigl(
+        Q_i @ (\Rel(i,k)\,@\,K_k)
         \big/\sqrt{d+d}
-      \Bigr)
+      \bigr)}
   }{
     \displaystyle
-      \sum\exp\Bigl(
-        \bigl(R(i)\,@\,Q_i\bigr)
+      \sum e^{\bigl(
+        (R(i)\,@\,Q_i)
         @
         (K^R)^\top
         \big/\sqrt{d+d}
-      \Bigr)
+      \bigr)}
   },
 \end{equation}
 where the relative matrix is the one from Lemma~\ref{lem:ite},
@@ -783,7 +780,7 @@ No extra hypothesis on \(Q,K,V\) is required.
 Two bookkeeping points match the Lean statement exactly.
 First, \(\Rel\) is bound in terms of \(R\), not by a second mention of \texttt{Matrix.rotary}, so the relative matrix is definitionally a rotary matrix or its transpose.
 Second, the partition function is not rewritten with \(\Rel\): it remains
-\(\sum\exp\bigl((R(i)@Q_i)@(K^R)^\top/\sqrt{d+d}\bigr)\).
+\(\sum e^{(R(i)@Q_i)@(K^R)^\top/\sqrt{d+d}}\).
 The two forms are equal by the same pairing, but the certified identity only rewrites the weights that multiply \(V\).
 
 Equation~\eqref{eq:soft} is the sense in which ``RoPE is a relative position embedding'': after the rotations are applied, every unnormalized weight is an ordinary inner product of the unrotated query against a key that has been rotated by a matrix depending only on $k-i$.

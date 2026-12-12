@@ -16,7 +16,7 @@ example (h : IsSquareFreeWord ([0, 1, 2] : List TernaryAlphabet)) :
     IsSquareFreeWord ([1, 2] : List TernaryAlphabet) ∧
       ¬ IsSquareFreeWord (([0, 1, 0] : List TernaryAlphabet).flatMap failingMorphism) := by
   constructor
-  · exact h.of_isInfix ⟨[0], [], by simp⟩
+  · exact Finset.InfiniteWord.SquareFreeWord.of_isInfix h ⟨[0], [], by simp⟩
   · intro hout
     apply hout [2, 0, 2, 0]
     · exact ⟨[0, 1], [1, 2], by decide⟩

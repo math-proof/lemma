@@ -1,7 +1,7 @@
 import Def.Dynamics.MarkovRewardProcess.Part4
 import Lemma.Random.All_Tendsto_AtTop.LyapunovFunction.Measurable.Measurable.LipschitzWith.Eq.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_MulMul_Square_Add_1.All_EqGet.AdaptedShift_1Fun.Any_AndLe0_All_LeNorm_Mul_Add_1.Iterates
 import Lemma.Real.AdaptedOnSamplePath.IteratesOfResidual
-import Lemma.Random.Measurable.of.AdaptedOnSamplePath
+import Lemma.Measure.GetMeasurablePiLE.AdaptedOnSamplePath
 import Lemma.Real.Any_AndLe0_All_LeNorm.Any_AndLe0_All_Le_Mul_NormSub.IteratesOfResidual
 import Lemma.Matrix.Any_AndLe0_All_Le_Mul_NormSub.Any_AndLe0_All_Le_Mul_NormSub.All_Eq_Sum_SMulMul
 import Lemma.Real.Any_Ge_0AndAll_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_LeNormSub_MulNormSub
@@ -42,7 +42,7 @@ private lemma main
   obtain ⟨C₁, hC₁, hF⟩ := Any_Ge_0AndAll_All_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub h₂
   obtain ⟨C₂, hC₂, hf'⟩ := Any_Ge_0AndAll_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_LeNormSub_MulNormSub ⟨L, hL, hf⟩
   have hA := AdaptedOnSamplePath.IteratesOfResidual h₀
-  have hxm := Measurable.of.AdaptedOnSamplePath hA
+  have hxm := GetMeasurablePiLE.AdaptedOnSamplePath hA
   let e₁ : ℕ → (ℕ → S × S) → EuclideanVec d := fun n ω => α (n - 1) • (F (x (n - 1) ω) (ω n) - f (x (n - 1) ω))
   have : IsProbabilityMeasure MRP.iid_samples := MRP.aug_chain_iid.traj_prob.prop
   have hIt : Iterates x x₀ f e₁ (fun _ _ => 0) α := by

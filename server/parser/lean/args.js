@@ -492,6 +492,27 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     /**
+     * True when this application supplies at least one `(name := value)` argument.
+     * Usually the head is index 0; after a source newline split, a continued
+     * application can start with the named argument itself.
+     */
+    hasNamedImplicitArgs() {
+        return this.args.some((arg) => this.isNamedImplicitArg(arg));
+    }
+
+    /**
+     * Application args for LaTeX: explicit named arguments such as
+     * `(α := Fin d)` are implementation details and do not render. A non-named
+     * head stays at index 0 so specialized arity checks keep working.
+     */
+    latexPositionalArgs() {
+        if (!this.hasNamedImplicitArgs()) return this.args;
+        if (this.isNamedImplicitArg(this.args[0]))
+            return this.args.filter((arg) => !this.isNamedImplicitArg(arg));
+        return [this.args[0], ...this.args.slice(1).filter((arg) => !this.isNamedImplicitArg(arg))];
+    }
+
+    /**
      * The single positional argument of `eye n` / `Tensor.eye n`, ignoring explicit
      * named-implicit args such as `(α := α)`; null for any other function or arity.
      */
@@ -1020,6 +1041,13 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         if (func instanceof L.LeanToken) {
             const fn = func.text;
             if (syntax) syntax[fn] = true;
+            if (fn === 'KroneckerDelta') {
+                // `KroneckerDelta (α := Fin d) i j` has extra named nodes; its
+                // mathematical operands are exactly the two positional args.
+                const positional = this.latexPositionalArgs();
+                if (positional.length === 3)
+                    return [positional[1].toLatex(syntax), positional[2].toLatex(syntax)];
+            }
             switch (args.length) {
                 case 2:
                     switch (fn) {
@@ -1187,7 +1215,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 arg = arg.arg;
             return [arg.toLatex(syntax)];
         }
-        return args.map((arg) => {
+        return this.latexPositionalArgs().map((arg) => {
             // Keep Expect/Prob binder parens around a Div body; only peel redundant (div).
             if (
                 arg instanceof L.LeanParenthesis &&
@@ -1230,6 +1258,8 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         const factorialPower = this.factorialPowerLatexFormat();
         if (factorialPower) return factorialPower;
         if (func instanceof L.LeanToken) {
+            if (func.text === 'KroneckerDelta' && this.latexPositionalArgs().length === 3)
+                return '\\delta_{%s %s}';
             switch (args.length) {
                 case 2:
                     switch (func.text) {
@@ -1340,7 +1370,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
                 return `\\${func.rhs.text} {%s}`;
             }
         }
-        const n = args.length;
+        const n = this.latexPositionalArgs().length;
         return Array(n)
             .fill('{%s}')
             .join('\\ ');

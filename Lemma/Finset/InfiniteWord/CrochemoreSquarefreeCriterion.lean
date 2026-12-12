@@ -107,7 +107,7 @@ private lemma croch_length_le_three_of_squarefree_not_mem (x : TernaryAlphabet)
   | [] | [_] | [_, _] | [_, _, _] => simp
   | a :: b :: c :: d :: r =>
     exfalso
-    have h4 : IsSquareFreeWord [a, b, c, d] := hw.of_isInfix ⟨[], r, by simp⟩
+    have h4 : IsSquareFreeWord [a, b, c, d] := Finset.InfiniteWord.SquareFreeWord.of_isInfix hw ⟨[], r, by simp⟩
     simp only [List.mem_cons, not_or] at hx
     have hne : x ≠ a ∧ x ≠ b ∧ x ≠ c ∧ x ≠ d :=
       ⟨hx.1, hx.2.1, hx.2.2.1, hx.2.2.2.1⟩
@@ -738,7 +738,7 @@ private lemma croch_midpoint_cover {T : Type*} (f : TernaryAlphabet → List T)
   (hxx : x ++ x = A ++ mid.flatMap f ++ C) :
   ∃ U b V P S, mid = U ++ b :: V ∧ f b = P ++ S ∧
     x = A ++ U.flatMap f ++ P ∧ x = S ++ V.flatMap f ++ C ∧ S ≠ [] := by
-  have hmid : IsSquareFreeWord mid := hq.of_isInfix ⟨[a], [c], by simp⟩
+  have hmid : IsSquareFreeWord mid := Finset.InfiniteWord.SquareFreeWord.of_isInfix hq ⟨[a], [c], by simp⟩
   have hxx' : x ++ x = A ++ (mid.flatMap f ++ C) := by
     simpa [List.append_assoc] using hxx
   obtain ⟨d, hAx, hxrest⟩ | := List.append_eq_append_iff.mp hxx'
@@ -1464,7 +1464,7 @@ lemma crochemore_squarefree_test_set
         rw [hwcover]
         simp [List.append_assoc]
       exact croch_synchronize_minimal_square f hne htest hx
-        (hw.of_isInfix hqinf) (hqinf.flatMap f) hmin hfa hfc hxxeq hAne hCne
+        (Finset.InfiniteWord.SquareFreeWord.of_isInfix hw hqinf) (hqinf.flatMap f) hmin hfa hfc hxxeq hAne hCne
 
 end MetaMathlibExt
 

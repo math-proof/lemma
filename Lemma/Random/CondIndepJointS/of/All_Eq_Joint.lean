@@ -1,4 +1,4 @@
-import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
 import Lemma.Measure.MapComap_MapId.eq.Map.of.Measurable
 import Def.Probability.Process.HiddenMarkovSequence.Part2
 import Notation.Probability.JointRv
@@ -421,7 +421,7 @@ private lemma map_YZR
         ·
           funext i
           exact Fin.elim0 i
-    have h0 := Map.eq.BindStageK.of.All_EqWithDensity (M := M) θ
+    have h0 := Map_Fun.eq.StageK_Circ_Init (M := M) θ
     have hL :
       μ.map
         (fun ω =>

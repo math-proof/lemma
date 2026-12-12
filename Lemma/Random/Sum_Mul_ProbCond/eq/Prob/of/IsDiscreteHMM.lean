@@ -1,5 +1,5 @@
-import Lemma.Random.MulMeasure.eq.MulMeasure.of.CondIndep
-import Lemma.Random.Measure.eq.Mul_MulDivS.of.Subset
+import Lemma.Random.Mul.CondIndep.Measurable.Measurable.Measurable
+import Lemma.Random.Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset
 import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Instance.Probability.Process.DiscreteHMM.Part2
 import Syntax.Algebra.BigOperators.Summations
@@ -110,7 +110,7 @@ private lemma main
         π (x (s + 1) ⁻¹' {u} ∩ y (s + 1) ⁻¹' {w}) * π (Ev p ∩ y (s + 1) ⁻¹' {w}) := by
     intro s p hp u w
     obtain ⟨S, hS⟩ := hrep p _ _ hp
-    have hpt := fun v => MulMeasure.eq.MulMeasure.of.CondIndep (hx (s + 1)) (hJ (s + 1) (s + 1)) (hy (s + 1))
+    have hpt := fun v => Mul.CondIndep.Measurable.Measurable.Measurable (hx (s + 1)) (hJ (s + 1) (s + 1)) (hy (s + 1))
       (h_emit s (hy (s + 1))) u v w
     have hm1 : MeasurableSet (x (s + 1) ⁻¹' {u} ∩ y (s + 1) ⁻¹' {w}) :=
       (hx _ (measurableSet_singleton u)).inter (hy _ (measurableSet_singleton w))
@@ -125,7 +125,7 @@ private lemma main
         π (y (s + 1) ⁻¹' {c} ∩ y s ⁻¹' {b}) * π (Ev p ∩ y s ⁻¹' {b}) := by
     intro s p hp c b
     obtain ⟨S, hS⟩ := hrep p _ _ hp
-    have hpt := fun v => MulMeasure.eq.MulMeasure.of.CondIndep (hy (s + 1)) (hJ (s + 1) s) (hy s)
+    have hpt := fun v => Mul.CondIndep.Measurable.Measurable.Measurable (hy (s + 1)) (hJ (s + 1) s) (hy s)
       (h_markov s (hy s)) c v b
     have hm1 : MeasurableSet (y (s + 1) ⁻¹' {c} ∩ y s ⁻¹' {b}) :=
       (hy _ (measurableSet_singleton c)).inter (hy _ (measurableSet_singleton b))
@@ -177,7 +177,7 @@ private lemma main
     have h₂ := hmark s _ hd2 c b
     rw [e1] at h₁
     rw [Set.inter_assoc, e2] at h₂
-    exact Measure.eq.Mul_MulDivS.of.Subset (C := Ev Q ∩ y s ⁻¹' {b}) (E := x (s + 1) ⁻¹' {«\sf{x}» (s + 1)})
+    exact Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset (C := Ev Q ∩ y s ⁻¹' {b}) (E := x (s + 1) ⁻¹' {«\sf{x}» (s + 1)})
       (F := y (s + 1) ⁻¹' {c}) (G := y s ⁻¹' {b}) Set.inter_subset_right h₁ h₂
   have hEvy : ∀ (Q : (ℕ → X) → (ℕ → Y) → Prop) (s : ℕ) (b : Y), Ev (fun f g => Q f g ∧ g s = b) = Ev Q ∩ y s ⁻¹' {b} := by
     intro Q s b
@@ -438,4 +438,4 @@ private lemma main
 
 
 -- created on 2026-10-03
--- updated on 2026-11-23
+-- updated on 2026-12-12

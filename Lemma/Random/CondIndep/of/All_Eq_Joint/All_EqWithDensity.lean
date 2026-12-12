@@ -1,4 +1,4 @@
-import Lemma.Random.Map.eq.CompProd.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.KOTimesMap_Fun
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Def.Probability.Process.HiddenMarkovSequence.Part2
 import Notation.Probability.JointRv
@@ -504,7 +504,7 @@ private lemma main
   have hZ : Measurable Z := by fun_prop
   have hSY :
     μ.map (fun ω => (Sn ω, Y ω)) = μ.map Sn ⊗ₘ κ := by
-    have hpair := Map.eq.CompProd.of.All_EqWithDensity (M := M) θ n
+    have hpair := Map_Fun.eq.KOTimesMap_Fun (M := M) θ n
     have hstage :=
       Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity (M := M) h₀ θ n
     have hmap :=

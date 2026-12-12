@@ -27,6 +27,32 @@ open MeasureTheory Set
 
 local notation "euclideanPlaneBasis" => EuclideanSpace.basisFun (Fin 2) ℝ
 
+/--
+[standardTriangle_isCompact](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Lebesgue/TriangleArea.lean)
+-/
+theorem standardTriangle_isCompact_aux : IsCompact standardTriangle := by
+  rw [standardTriangle]
+  exact (by simp : Set.Finite
+    ({0, euclideanPlaneBasis 0, euclideanPlaneBasis 1} :
+      Set (EuclideanSpace ℝ (Fin 2)))).isCompact_convexHull ℝ
+
+/--
+[standardTriangle_measurableSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Lebesgue/TriangleArea.lean)
+-/
+theorem standardTriangle_measurableSet_aux : MeasurableSet standardTriangle :=
+  standardTriangle_isCompact_aux.isClosed.measurableSet
+
+/--
+[measurePreserving_reflect](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/MeasureTheory/Measure/Lebesgue/TriangleArea.lean)
+-/
+theorem measurePreserving_reflect_aux :
+  MeasurePreserving reflect volume volume := by
+  change MeasurePreserving
+    ((fun x : EuclideanSpace ℝ (Fin 2) ↦ euclideanPlaneBasis 0 + euclideanPlaneBasis 1 + x) ∘
+      fun x ↦ -x) volume volume
+  exact (measurePreserving_add_left volume (euclideanPlaneBasis 0 + euclideanPlaneBasis 1)).comp
+    (LinearIsometryEquiv.neg ℝ).measurePreserving
+
 lemma mem_diagonal_iff (x : EuclideanSpace ℝ (Fin 2)) :
     x ∈ diagonal ↔
       ((euclideanPlaneBasis).toBasis.repr x) 0 +
@@ -69,13 +95,13 @@ lemma reflect_image_eq_preimage :
 lemma reflectedTriangle_measurableSet :
     MeasurableSet (reflect '' standardTriangle) := by
   rw [reflect_image_eq_preimage]
-  exact standardTriangle_measurableSet.preimage measurePreserving_reflect.measurable
+  exact standardTriangle_measurableSet_aux.preimage measurePreserving_reflect_aux.measurable
 
 lemma volume_reflectedTriangle :
     volume (reflect '' standardTriangle) = volume standardTriangle := by
   rw [reflect_image_eq_preimage]
-  exact measurePreserving_reflect.measure_preimage
-    standardTriangle_measurableSet.nullMeasurableSet
+  exact measurePreserving_reflect_aux.measure_preimage
+    standardTriangle_measurableSet_aux.nullMeasurableSet
 
 lemma two_volume_standardTriangle :
     volume standardTriangle + volume standardTriangle = 1 := by
@@ -96,7 +122,7 @@ lemma two_volume_standardTriangle :
 lemma toReal_volume_standardTriangle :
     (volume standardTriangle).toReal = 1 / 2 := by
   have hfinite : volume standardTriangle ≠ ⊤ :=
-    ne_of_lt standardTriangle_isCompact.measure_lt_top
+    ne_of_lt standardTriangle_isCompact_aux.measure_lt_top
   have hre := congrArg ENNReal.toReal two_volume_standardTriangle
   rw [ENNReal.toReal_add hfinite hfinite] at hre
   norm_num at hre ⊢

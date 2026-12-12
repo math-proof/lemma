@@ -1,5 +1,4 @@
 import Lemma.Tensor.DataAdd.eq.AddDataS
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Vector
 
@@ -20,5 +19,17 @@ private lemma main
   simp [GetAdd.eq.AddGetS.fin]
   simp [HAdd.hAdd]
 
+@[path]
+private lemma ndarray
+  [Add α]
+-- given
+  (X : NDArray α s)
+  (δ : α) :
+-- imply
+  X + δ = X + (⟨fun _ => δ⟩ : NDArray α s) := by
+-- proof
+  rfl
+
 
 -- created on 2025-12-04
+-- updated on 2026-12-12

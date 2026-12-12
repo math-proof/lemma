@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Theorem.v1.Atlas.TheoryOfComputation.code.GNFA
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.GNFA
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.GNFA
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
 public import Def.v1.Atlas.TheoryOfComputation.code.RegularLanguages
 public import Mathlib.Computability.RegularExpressions
@@ -25,6 +25,9 @@ public import Mathlib.Data.Fintype.Option
 @[expose] public section
 
 open Language Set
+
+public alias Sipser.GNFA.AcceptPath.trans := Nat.Atlas.v1.TheoryOfComputation.code.GNFA.acceptPath_trans
+public alias Sipser.GNFA.accepts_of_single_transition := Nat.Atlas.v1.TheoryOfComputation.code.GNFA.accepts_of_single_transition
 
 
 namespace Sipser

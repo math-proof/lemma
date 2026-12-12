@@ -105,7 +105,8 @@ public theorem forward {α β : Type*} [Fintype α] [Fintype β]
   by_cases em : ∃ a, code a = []
   · -- An empty codeword forces a singleton source alphabet, so the sum is one.
     obtain ⟨a₀, ha₀⟩ := em
-    have hsingle : ∀ a, a = a₀ := fun a => hPF.eq_of_mem_nil ha₀ a
+    have hsingle : ∀ a, a = a₀ := fun a =>
+      Real.PrefixFree.eq_of_mem_nil (a := a) hPF ha₀
     have hl0 : l a₀ = 0 := by simp [← hlen a₀, ha₀]
     have hsum : ∑ a : α, (1 : ℝ) / (Fintype.card β : ℝ) ^ (l a)
       = (1 : ℝ) / (Fintype.card β : ℝ) ^ (l a₀) := by
@@ -127,7 +128,7 @@ public theorem forward {α β : Type*} [Fintype α] [Fintype β]
       rwa [himg]
     have hne : Nonempty β := Fintype.card_pos_iff.mp (by omega)
     have hK := @InformationTheory.kraft_mcmillan_inequality _ _ _ hne hUDS
-    rw [Finset.sum_image (fun x _ y _ hxy => hPF.injective hxy)] at hK
+    rw [Finset.sum_image (fun x _ y _ hxy => Real.PrefixFree.injective hPF hxy)] at hK
     simpa [div_pow, one_pow, hlen] using hK
 
 end MathlibExt.InformationTheory.KraftMcMillan

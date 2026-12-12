@@ -1,7 +1,7 @@
 import Lemma.Random.Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormWkd.le.Abs_R
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Real
@@ -36,7 +36,7 @@ private lemma main
     Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₁ hR θ t
   simp_rw [hW]
   have hmeas : ∀ t, Measurable (M.Wkd R θ t) := fun t =>
-    Measurable_Wkd.of.All_Measurable_Prob hπ R θ t
+    MeasurableWkd.All_MeasurableFun_Prob hπ R θ t
   have hbd : ∀ t x, ‖M.Wkd R θ t x‖ ≤ |R| := fun t x =>
     NormWkd.le.Abs_R (M := M) R θ t x
   have hri : ∀ t, Integrable (fun x => γ ^ t * M.Wkd R θ t x) M.init.toMeasure :=
@@ -73,4 +73,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

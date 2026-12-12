@@ -9,7 +9,7 @@ module
 public import Mathlib.InformationTheory.Coding.UniquelyDecodable
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Def.InformationTheory.PrefixFree
-public import Theorem.Real.PrefixFree
+public import Lemma.Real.PrefixFree
 public import Theorem.Real.KraftMcMillan
 public import Mathlib.Algebra.BigOperators.Field
 public import Mathlib.Algebra.Ring.IsFormallyReal

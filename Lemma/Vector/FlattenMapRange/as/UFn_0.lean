@@ -33,12 +33,12 @@ private lemma main
 
 /-- The function view of `FlattenMapRange`: flattening the mapped range reads the matrix at its
 first row. -/
-@[path]
+@[path, cast]
 private lemma Fun
 -- given
   (u : Fin 1 → Fin n → α) :
 -- imply
-  Function.SEq (Function.flatten (Function.map (Function.range 1) u)) u[0] := by
+  SEq (Vector := fun k => Fin k → α) (Function.flatten (Function.map (Function.range 1) u)) u[0] := by
 -- proof
   apply SEq.of.All_EqGetS.Eq.fun (h_n := by simp)
   intro i
@@ -54,4 +54,4 @@ private lemma Fun
 
 
 -- created on 2025-11-11
--- updated on 2026-12-09
+-- updated on 2026-12-12

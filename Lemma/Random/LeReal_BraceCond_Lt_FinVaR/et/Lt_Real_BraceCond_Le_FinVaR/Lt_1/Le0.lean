@@ -1,5 +1,6 @@
-import Lemma.Random.NonemptyFilter_LeRealImageUniv.of.Ge_0
-import Lemma.Random.Lt_Sup'.of.LtRealLe_1
+import Lemma.Random.NonemptyPropertyImageUniv_FilterFun_LeReal_BraceCond_Lt.Le0
+import Lemma.Random.Lt_Sup'UnivUnivNonempty.LtReal_BraceCond_Le
+import Def.Probability.Decision.Risk.ValueAtRisk
 open MeasureTheory Random
 
 
@@ -16,13 +17,13 @@ private lemma main
   μ.real {ω | X ω < finVaR μ X α} ≤ α ∧ α < μ.real {ω | X ω ≤ finVaR μ X α} := by
 -- proof
   have := nonempty_of_isProbabilityMeasure μ
-  have hS := NonemptyFilter_LeRealImageUniv.of.Ge_0 (μ := μ) h₀ X
+  have hS := NonemptyPropertyImageUniv_FilterFun_LeReal_BraceCond_Lt.Le0 (μ := μ) h₀ X
   unfold finVaR
   rw [dite_eq_left hS]
   refine ⟨(Finset.mem_filter.mp (Finset.max'_mem _ hS)).2, not_le.mp fun hg => ?_⟩
   obtain ⟨ω₀, -, hω₀⟩ := Finset.univ.exists_mem_eq_sup' Finset.univ_nonempty X
   let T := (Finset.univ.image X).filter (Finset.max' _ hS < ·)
-  have hT : T.Nonempty := ⟨X ω₀, Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem X (Finset.mem_univ ω₀), hω₀ ▸ Lt_Sup'.of.LtRealLe_1 (μ := μ) (lt_of_le_of_lt hg h₁)⟩⟩
+  have hT : T.Nonempty := ⟨X ω₀, Finset.mem_filter.mpr ⟨Finset.mem_image_of_mem X (Finset.mem_univ ω₀), hω₀ ▸ Lt_Sup'UnivUnivNonempty.LtReal_BraceCond_Le (μ := μ) (lt_of_le_of_lt hg h₁)⟩⟩
   obtain ⟨hq, hq'⟩ := Finset.mem_filter.mp (T.min'_mem hT)
   have hsubset : {ω | X ω < T.min' hT} ⊆
     {ω | X ω ≤ Finset.max' ((Finset.univ.image X).filter fun t => μ.real {ω | X ω < t} ≤ α) hS} := by

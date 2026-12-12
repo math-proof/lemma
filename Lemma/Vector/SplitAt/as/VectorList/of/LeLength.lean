@@ -37,14 +37,14 @@ private lemma main
   ·
     rw [EqTake.of.LeLength h]
 
-@[path]
+@[path, cast]
 private lemma Fun
   {s : List ℕ}
 -- given
   (h : d ≥ s.length)
   (v : Fin s.prod → α) :
 -- imply
-  (v.splitAt d).SEq (v.map fun x => Function.replicate (s.drop d).prod x) := by
+  SEq (Vector := fun k => Fin k → Fin (s.drop d).prod → α) (v.splitAt d) (v.map fun x => Function.replicate (s.drop d).prod x) := by
 -- proof
   have h_drop : s.drop d = [] := Drop.eq.Nil.of.LeLength h
   have h_take : s.take d = s := EqTake.of.LeLength h
@@ -66,4 +66,4 @@ private lemma Fun
 
 
 -- created on 2026-07-22
--- updated on 2026-12-08
+-- updated on 2026-12-12

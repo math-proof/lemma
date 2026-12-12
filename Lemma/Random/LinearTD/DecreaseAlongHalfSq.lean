@@ -15,7 +15,7 @@ private lemma main
 -- imply
   DecreaseAlong (fun x : EuclideanVec d => half_sq (ofL2 2 x)) (fun x => (half_sq' (ofL2 2 x)).toL2) spec.expected_update_target := by
 -- proof
-  obtain ⟨η, hη⟩ := (Matrix.PosDefAsymm.is.Any_All_Le_Dot_MulVec (-spec.A)).1 (Random.LinearTD.NegDefAsymmA (spec := spec)).nd
+  obtain ⟨η, hη⟩ := (Matrix.PosDefAsymm.is.Any_All_Le_Dot_MulVec (-spec.A)).1 (Random.LinearTD.NegDefAsymmA (s := spec)).nd
   refine ⟨⟨2 * η, mul_pos two_pos η.2, fun z hz x => ?_⟩⟩
   have hz' : spec.A *ᵥ WithLp.ofLp z + spec.b = 0 := by
     have h₀ : spec.expected_update z = 0 := by
@@ -41,4 +41,4 @@ private lemma main
 
 
 -- created on 2026-09-26
--- updated on 2026-11-17
+-- updated on 2026-12-11

@@ -2,7 +2,7 @@
 module
 
 public import Def.InformationTheory.PrefixFree
-public import Theorem.Real.PrefixFree
+public import Lemma.Real.PrefixFree
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Data.Fintype.Card
 open MathlibExt.InformationTheory
@@ -28,10 +28,10 @@ example : IsPrefixFree (fun i : Fin 2 => [i.val == 0]) := by
 /-- Prefix-free codes are injective. -/
 example {α β : Type*} {code : α → List β} (h : IsPrefixFree code) :
     Function.Injective code :=
-  h.injective
+  Real.PrefixFree.injective h
 
 /-- An empty codeword identifies every symbol with its source. -/
 example {α β : Type*} {code : α → List β} (h : IsPrefixFree code)
     {a₀ a : α} (ha₀ : code a₀ = []) : a = a₀ :=
-  h.eq_of_mem_nil ha₀ a
+  Real.PrefixFree.eq_of_mem_nil (a := a) h ha₀
 

@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.SocialistPrime
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.SocialistPrime
 open Nat
 
-
-namespace Nat
 
 /--
 [IsSocialistPrime.prime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SocialistPrime.lean)
 -/
 @[path]
-lemma IsSocialistPrime.prime
+private lemma main
   {p : ℕ}
 -- given
   (h : IsSocialistPrime p) :
@@ -19,15 +17,11 @@ lemma IsSocialistPrime.prime
 -- proof
   h.1
 
-end Nat
-
-namespace Nat
-
 /--
 [IsSocialistPrime.five_lt](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SocialistPrime.lean)
 -/
 @[path]
-lemma IsSocialistPrime.five_lt
+private lemma five_lt
   {p : ℕ}
 -- given
   (h : IsSocialistPrime p) :
@@ -36,15 +30,11 @@ lemma IsSocialistPrime.five_lt
 -- proof
   h.2.1
 
-end Nat
-
-namespace Nat
-
 /--
 [IsSocialistPrime.pairwise](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SocialistPrime.lean)
 -/
 @[path]
-lemma IsSocialistPrime.pairwise
+private lemma pairwise
   {p : ℕ}
 -- given
   (h : IsSocialistPrime p) :
@@ -53,15 +43,11 @@ lemma IsSocialistPrime.pairwise
 -- proof
   h.2.2
 
-end Nat
-
-namespace Nat
-
 /--
 [IsSocialistPrime.factorial_mod_ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/SocialistPrime.lean)
 -/
 @[path]
-lemma IsSocialistPrime.factorial_mod_ne
+private lemma factorial_mod_ne
   {p a b : ℕ}
 -- given
   (h : IsSocialistPrime p)
@@ -71,10 +57,8 @@ lemma IsSocialistPrime.factorial_mod_ne
 -- imply
   a.factorial % p ≠ b.factorial % p :=
 -- proof
-  h.pairwise ha hb hab
-
-end Nat
+  pairwise h ha hb hab
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

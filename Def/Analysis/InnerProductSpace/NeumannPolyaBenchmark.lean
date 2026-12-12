@@ -15,7 +15,7 @@ namespace EuclideanLaplacian
 /-- Zero-based Neumann Pólya benchmark. The numerator `j` corresponds to
 the source's one-based eigenvalue number minus one, so index zero records the
 constant Neumann mode in positive dimension. -/
-noncomputable def neumannPolyaEigenvalueBenchmark {n : ℕ}
+@[expose] noncomputable def neumannPolyaEigenvalueBenchmark {n : ℕ}
     (Ω : Opens (EuclideanSpace ℝ (Fin n))) (j : ℕ) : ℝ :=
   (2 * Real.pi) ^ 2 *
     ((((j : ℕ) : ℝ) /

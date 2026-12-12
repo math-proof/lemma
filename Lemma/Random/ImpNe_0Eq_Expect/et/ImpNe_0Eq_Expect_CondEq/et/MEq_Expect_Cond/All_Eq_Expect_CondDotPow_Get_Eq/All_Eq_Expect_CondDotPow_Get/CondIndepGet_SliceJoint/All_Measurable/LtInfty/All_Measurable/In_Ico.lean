@@ -1,5 +1,5 @@
 import Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.MEqExpect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1
-import Lemma.Random.MEqExpectS.of.CondIndep.Integrable.MeasurableJoint.Measurable
+import Lemma.Random.Expect_Cond.ae.Expect_Cond.CondIndep.IntegrableCirc.Measurable.Measurable
 open MeasureTheory ProbabilityTheory Random
 
 
@@ -10,8 +10,8 @@ stated as conditional independence: given `s[t+1]`, the future reward path `r[t+
 Corollary of
 `Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.MEqExpect_CondDotPow_IdGet_SliceAdd_1.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1`,
 whose `h₆` (`𝔼[… | s t, a t, s (t + 1)] =ᵐ 𝔼[… | s (t + 1)]`) follows from conditional independence by
-`Random.MEqExpectS.of.CondIndep.Integrable.MeasurableJoint.Measurable`
-(as in `Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico`).
+`Random.Expect_Cond.ae.Expect_Cond.CondIndep.IntegrableCirc.Measurable.Measurable`
+(as in `Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01`).
 The `V`-identities are read off on atoms of `s t` with positive mass; the `Q`-identity stays almost sure.
 -/
 @[path]
@@ -63,7 +63,7 @@ private lemma main
   have hint : Integrable (fun ω ↦ (γ ^ (id : ℕ → ℕ)) ⬝ᵥ Expectation.asRV r[t + 1:] ω) π :=
     Integrable.of_bound (hg.comp hF).aestronglyMeasurable ((1 - γ)⁻¹ * |R|)
       (Filter.Eventually.of_forall fun ω ↦ tsum_of_norm_bounded hgeo (hb ω))
-  have h := MEqExpectS.of.CondIndep.Integrable.MeasurableJoint.Measurable
+  have h := Expect_Cond.ae.Expect_Cond.CondIndep.IntegrableCirc.Measurable.Measurable
     (a := (s t, a t))
     hg
     (hF.prodMk ((Random.MeasurableJoint.of.Measurable.Measurable (hsm t) (ham t)).prodMk (hsm (t + 1))))

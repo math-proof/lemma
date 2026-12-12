@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.InnerProductSpace.NeumannPolyaBenchmark
-public import Theorem.Real.InnerProductSpace.NeumannPolyaBenchmark
+public import Lemma.Real.InnerProductSpace.NeumannPolyaBenchmark
 open TopologicalSpace
 
 
@@ -22,7 +22,7 @@ example {n : ℕ} (Ω : Opens (EuclideanSpace ℝ (Fin n))) (j : ℕ) :
 
 example {n : ℕ} (Ω : Opens (EuclideanSpace ℝ (Fin n))) (j : ℕ) :
     0 ≤ EuclideanLaplacian.neumannPolyaEigenvalueBenchmark Ω j :=
-  EuclideanLaplacian.neumannPolyaEigenvalueBenchmark_nonneg Ω j
+  EuclideanLaplacian.neumannPolyaEigenvalueBenchmark_nonneg (Ω := Ω) (j := j)
 
 example {n : ℕ} (Ω : Opens (EuclideanSpace ℝ (Fin n))) (j : ℕ) :
     EuclideanLaplacian.neumannPolyaEigenvalueBenchmark Ω (j + 1) =

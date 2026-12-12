@@ -63,7 +63,7 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- The set of fault positions in a tiling -/
-def faultPositions (n : ℕ) (T : Tiling (Rectangle n 2)) : Set ℕ :=
+@[expose] def faultPositions (n : ℕ) (T : Tiling (Rectangle n 2)) : Set ℕ :=
   {k | hasFault n T k}
 
 end DominoTilingsZ

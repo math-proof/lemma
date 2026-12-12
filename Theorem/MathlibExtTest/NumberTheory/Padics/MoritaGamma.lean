@@ -2,25 +2,26 @@
 module
 
 public import Def.NumberTheory.Padics.MoritaGamma
-public import Theorem.Nat.Padics.MoritaGamma
+public import Lemma.Nat.Padics.MoritaGamma
+open Nat
 
 public section
 
 example (p n : ℕ) [Fact p.Prime] :
-    MetaMathlibExt.moritaGammaNat p n =
-      (-1 : PadicInt p) ^ n *
-        ∏ k ∈ (Finset.range n).filter (fun k => ¬p ∣ k), (k : PadicInt p) :=
+  MetaMathlibExt.moritaGammaNat p n =
+    (-1 : PadicInt p) ^ n *
+      ∏ k ∈ (Finset.range n).filter (fun k => ¬p ∣ k), (k : PadicInt p) :=
   rfl
 
 example (p : ℕ) [Fact p.Prime] :
-    MetaMathlibExt.moritaGammaNat p 0 = 1 :=
-  MetaMathlibExt.moritaGammaNat_zero p
+  MetaMathlibExt.moritaGammaNat p 0 = 1 :=
+  Padics.MoritaGamma
 
 example : MetaMathlibExt.moritaGammaNat 3 3 = (-2 : PadicInt 3) := by
   have h : (Finset.range 3).filter (fun k => ¬3 ∣ k) = {1, 2} := by
     decide
   calc
-    MetaMathlibExt.moritaGammaNat 3 3 = (-1 : PadicInt 3) ^ 3 * 2 := by
+    _ = (-1 : PadicInt 3) ^ (3 : ℕ) * 2 := by
       simp [MetaMathlibExt.moritaGammaNat, h]
     _ = -2 := by norm_num
 
@@ -28,22 +29,21 @@ example : MetaMathlibExt.moritaGammaNat 3 5 = (-8 : PadicInt 3) := by
   have h : (Finset.range 5).filter (fun k => ¬3 ∣ k) = {1, 2, 4} := by
     decide
   calc
-    MetaMathlibExt.moritaGammaNat 3 5 = (-1 : PadicInt 3) ^ 5 * (2 * 4) := by
+    _ = (-1 : PadicInt 3) ^ 5 * (2 * 4) := by
       simp [MetaMathlibExt.moritaGammaNat, h]
     _ = (-1 : PadicInt 3) ^ 5 * 8 := by norm_num
     _ = -8 := by norm_num
 
 example {p : ℕ} [Fact p.Prime] {Γ : C(PadicInt p, PadicInt p)}
-    (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) {n : ℕ} (hn : 0 < n) :
-    Γ (n : PadicInt p) = MetaMathlibExt.moritaGammaNat p n :=
-  hΓ.natCast_eq hn
+  (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) {n : ℕ} (hn : 0 < n) :
+  Γ (n : PadicInt p) = MetaMathlibExt.moritaGammaNat p n :=
+  Padics.MoritaGamma.natCast_eq hΓ hn
 
 example {p : ℕ} [Fact p.Prime] {Γ : C(PadicInt p, PadicInt p)}
-    (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) : Γ 0 = 1 :=
-  hΓ.zero_eq
+  (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) : Γ 0 = 1 :=
+  Padics.MoritaGamma.zero_eq hΓ
 
 example {p : ℕ} [Fact p.Prime] {Γ : C(PadicInt p, PadicInt p)}
-    (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) (x : PadicInt p) :
-    IsUnit (Γ x) :=
-  hΓ.isUnit x
-
+  (hΓ : MetaMathlibExt.IsMoritaPadicGamma p Γ) (x : PadicInt p) :
+  IsUnit (Γ x) :=
+  Padics.MoritaGamma.isUnit hΓ

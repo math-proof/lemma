@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.CondJensen
 import Lemma.Random.IntegrableG
 import Initialize.Tactic.Attr.Basic
-open MeasureTheory Iterates Real Random
+open MeasureTheory Iterates Real Random Measure
 
 
 @[path]
@@ -16,7 +16,7 @@ private lemma main
   obtain ⟨C, hC, h⟩ := Any_Ge_0AndAll_All_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (Random.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (sk := sk))
   refine ⟨C, hC, ae_all_iff.2 fun k => ae_all_iff.2 fun j => ?_⟩
   have hm : Measurable[Filtration.piLE k] (fun ω => C * (‖sk.x k ω‖ + 1)) :=
-    ((measurable_norm.comp (Measurable.of.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx) k)).add_const 1).const_mul C
+    ((measurable_norm.comp (GetMeasurablePiLE.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx) k)).add_const 1).const_mul C
   obtain ⟨C', -, hC'⟩ := Any_AndLe0_All_LeNorm.Any_AndLe0_All_Le_Mul_NormSub.IteratesOfResidual sk.hx sk.hFlip k
   have hi : Integrable (fun ω => C * (‖sk.x k ω‖ + 1)) μ :=
     Integrable.of_bound (hm.mono (Filtration.piLE.le k) le_rfl).aestronglyMeasurable (C * (C' + 1)) (ae_of_all _ fun ω => by

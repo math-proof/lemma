@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.InfiniteWord.SquareFreeWord.Part2
-public import Theorem.Finset.InfiniteWord.SquareFreeWord
+public import Lemma.Finset.InfiniteWord.SquareFreeWord
 
 public section
 

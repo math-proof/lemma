@@ -1,5 +1,5 @@
-import Lemma.Random.Measure.eq.Mul_MulDivS.of.Subset
-import Lemma.Random.MulMeasure.eq.MulMeasure.of.CondIndep
+import Lemma.Random.Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset
+import Lemma.Random.Mul.CondIndep.Measurable.Measurable.Measurable
 import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Instance.Probability.Process.DiscreteHMM.Part2
 import Initialize.Tactic.Attr.Basic
@@ -111,13 +111,13 @@ private lemma main
     have hJP : (x[:t + 1], y[:t + 1]) ⁻¹' {(«\sf{x}»[:t + 1], «\sf{y}»[:t + 1])} = P (t + 1) :=
       (hP (t + 1) (t + 1)).trans (hPdef _).symm
     have hJ₁ : Measurable (x[:t + 1], y[:t + 1]) := hJ (t + 1) (t + 1)
-    have h₁ := MulMeasure.eq.MulMeasure.of.CondIndep (hx (t + 1)) hJ₁ (hy (t + 1))
+    have h₁ := Mul.CondIndep.Measurable.Measurable.Measurable (hx (t + 1)) hJ₁ (hy (t + 1))
       (h_emit t (hy (t + 1))) («\sf{x}» (t + 1)) («\sf{x}»[:t + 1], «\sf{y}»[:t + 1]) («\sf{y}» (t + 1))
     rw [hJP] at h₁
     have hJP₂ : (x[:t + 1], y[:t]) ⁻¹' {(«\sf{x}»[:t + 1], «\sf{y}»[:t])} =
         {ω | (∀ i < t + 1, x i ω = «\sf{x}» i) ∧ ∀ i < t, y i ω = «\sf{y}» i} := hP (t + 1) t
     have hJ₂ : Measurable (x[:t + 1], y[:t]) := hJ (t + 1) t
-    have h₂ := MulMeasure.eq.MulMeasure.of.CondIndep (hy (t + 1)) hJ₂ (hy t)
+    have h₂ := Mul.CondIndep.Measurable.Measurable.Measurable (hy (t + 1)) hJ₂ (hy t)
       (h_markov t (hy t)) («\sf{y}» (t + 1)) («\sf{x}»[:t + 1], «\sf{y}»[:t]) («\sf{y}» t)
     have e₂ : {ω | (∀ i < t + 1, x i ω = «\sf{x}» i) ∧ ∀ i < t, y i ω = «\sf{y}» i} ∩ y t ⁻¹' {«\sf{y}» t} = P (t + 1) := by
       ext ω
@@ -128,11 +128,11 @@ private lemma main
         y (t + 1) ⁻¹' {«\sf{y}» (t + 1)} ∩ P (t + 1) := by
       rw [Set.inter_assoc, e₂]
     rw [hJP₂, e₁, e₂] at h₂
-    have h := Measure.eq.Mul_MulDivS.of.Subset hC h₁ h₂
+    have h := Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset hC h₁ h₂
     rw [show ℙ[π](x[:t + 1] = «\sf{x}»[:t + 1] ∧ y[:t + 1] = «\sf{y}»[:t + 1]) = π (P (t + 1)) from hQ (t + 1)]
     refine (hQ (t + 1 + 1)).trans ?_
     rwa [hcondy (t + 1) t, hcondx (t + 1) (t + 1), hset]
 
 
 -- created on 2026-10-02
--- updated on 2026-11-17
+-- updated on 2026-12-12

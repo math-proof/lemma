@@ -30,7 +30,7 @@ private lemma main
   have hmono : Monotone sk.anc.t := Real.Anchors.StrictMonoTime.monotone
   obtain ⟨L, hL, hf⟩ := Any_AndLe0_All_Le_Mul_NormSub.Any_AndLe0_All_Le_Mul_NormSub.All_Eq_Sum_SMulMul sk.hfF sk.hFlip
   have hLip : LipschitzWith ⟨L, hL⟩ sk.f := lipschitzWith_iff_norm_sub_le.2 hf
-  have hxm := Measurable.of.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx)
+  have hxm := GetMeasurablePiLE.AdaptedOnSamplePath (AdaptedOnSamplePath.IteratesOfResidual sk.hx)
   obtain ⟨C₁, hC₁, hcondb⟩ := Random.Any_Ge_0AndAeAll_All_LeNormCondExp_MulAddNorm1 (sk := sk) (μ := sk.mrp.markov_samples)
   obtain ⟨C₂, hC₂, hGb⟩ := Any_Ge_0AndAll_All_LeNorm_MulAddNorm1.of.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (Random.Any_Ge_0AndAll_All_LeNormSub_MulNormSub (sk := sk))
   have hb₁ : ∃ C, 0 ≤ C ∧ ∀ᵐ ω ∂sk.mrp.markov_samples, ∀ n, ‖sk.e₁ n.succ ω‖ ≤ C * sk.anc.β n * (‖sk.x (sk.anc.t n) ω‖ + 1) := by
@@ -50,7 +50,7 @@ private lemma main
     simp only [Skeleton.e₁, Nat.succ_eq_add_one, Nat.add_sub_cancel]
     refine Finset.measurable_sum _ fun i hi => ?_
     have := (mem_Ico.1 hi).2
-    exact ((MeasurableG.of.Measurable.Le (hmono (Nat.le_succ n)) ((Measurable_Apply_PiLE (X := fun _ : ℕ => S × S) (i + 1)).mono (Filtration.piLE.mono (show i + 1 ≤ sk.anc.t n.succ by simp only [Nat.succ_eq_add_one]; omega)) le_rfl)).sub
+    exact ((GetMeasurablePiLE_Fun_G_XSk.GetMeasurablePiLE.Le (hmono (Nat.le_succ n)) ((Measurable_Apply_PiLE (X := fun _ : ℕ => S × S) (i + 1)).mono (Filtration.piLE.mono (show i + 1 ≤ sk.anc.t n.succ by simp only [Nat.succ_eq_add_one]; omega)) le_rfl)).sub
       (stronglyMeasurable_condExp.measurable.mono (Filtration.piLE.mono (hmono (Nat.le_succ n))) le_rfl)).const_smul (sk.α i)
   have hAd₂ : Adapted (((Filtration.piLE (X := fun _ : ℕ => S × S)).subsequence hmono).shift 1) fun n => sk.e₂ n.succ := fun n => by
     show Measurable[Filtration.piLE (sk.anc.t n.succ)] (fun ω => sk.e₂₁ n.succ ω + sk.e₂₂ n.succ ω)
@@ -60,7 +60,7 @@ private lemma main
       have := (mem_Ico.1 hi).2
       have hj : Measurable[Filtration.piLE (sk.anc.t n.succ)] (fun ω : ℕ → S × S => ω (i + 1)) :=
         (Measurable_Apply_PiLE (X := fun _ : ℕ => S × S) (i + 1)).mono (Filtration.piLE.mono (by simp only [Nat.succ_eq_add_one]; omega)) le_rfl
-      exact ((MeasurableG.of.Measurable.Le (by simp only [Nat.succ_eq_add_one]; omega) hj).sub (MeasurableG.of.Measurable.Le (hmono (Nat.le_succ n)) hj)).const_smul (sk.α i)
+      exact ((GetMeasurablePiLE_Fun_G_XSk.GetMeasurablePiLE.Le (by simp only [Nat.succ_eq_add_one]; omega) hj).sub (GetMeasurablePiLE_Fun_G_XSk.GetMeasurablePiLE.Le (hmono (Nat.le_succ n)) hj)).const_smul (sk.α i)
     · exact ((stronglyMeasurable_condExp.measurable.mono (Filtration.piLE.mono (hmono (Nat.le_succ n))) le_rfl).sub
         ((hLip.continuous.measurable.sub measurable_id).comp ((hxm (sk.anc.t n)).mono (Filtration.piLE.mono (hmono (Nat.le_succ n))) le_rfl))).const_smul (sk.α i)
   have hMDS : ∀ n, sk.mrp.markov_samples[sk.e₁ n.succ | (Filtration.piLE (X := fun _ : ℕ => S × S)).subsequence hmono n] =ᵐ[sk.mrp.markov_samples] 0 := fun n => by

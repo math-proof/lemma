@@ -73,7 +73,7 @@ namespace DominoTilingsZ
     Implementation: We recursively find the minimum fault position, cut the tiling there,
     and decompose the right part. The left part at a minimum fault is always faultfree.
     If no faults exist, the entire tiling is faultfree and returned as a singleton. -/
-noncomputable def decomposeTiling : (n : ℕ) → (T : Tiling (Rectangle n 2)) → 
+@[expose] noncomputable def decomposeTiling : (n : ℕ) → (T : Tiling (Rectangle n 2)) → 
     Σ k : ℕ, Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'})
   | 0, _ => ⟨0, Fin.elim0⟩
   | n + 1, T => 

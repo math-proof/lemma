@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Lemma.Random.Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity
 import Lemma.Random.DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
 import Instance.Dynamics.PolicyTrajectory
@@ -47,7 +47,7 @@ private lemma main
     DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
       (M := M) hπ h₁ h₂ hBdd hIntg R t
   have hmeas : ∀ θ, Measurable (M.Wkd R θ t) := fun θ =>
-    Measurable_Wkd.of.All_Measurable_Prob hπ R θ t
+    MeasurableWkd.All_MeasurableFun_Prob hπ R θ t
   have hbd : ∀ θ x, ‖M.Wkd R θ t x‖ ≤ |R| := fun θ x =>
     NormWkd.le.Abs_R (M := M) R θ t x
   have hF : ∀ θ, HasFDerivAt (fun θ => ∫ x, M.Wkd R θ t x ∂(M.init : Measure _))
@@ -71,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

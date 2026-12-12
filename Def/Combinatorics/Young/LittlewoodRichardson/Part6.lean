@@ -89,7 +89,7 @@ def embedColGeq {lam mu : Fin N → ℕ} {j k : ℕ} (hjk : j ≤ k) :
 
 /-- The content of a restricted tableau col_{≥j}(T).
     Counts occurrences of each value in columns j and beyond. -/
-noncomputable def contentColGeq {lam mu : Fin N → ℕ}
+@[expose] noncomputable def contentColGeq {lam mu : Fin N → ℕ}
     (T : Tableau lam mu) (j : ℕ) : Fin N → ℕ := fun i =>
   Nat.card {c : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ j} // T ⟨c.val, c.prop.1⟩ = i}
 
@@ -118,7 +118,7 @@ for every positive integer j. -/
     column by column from right to left, the tally must remain weakly decreasing at every step.
     Since columns have distinct entries (strictly increasing), no candidate gains more than one
     vote at a time. -/
-def IsYamanouchi {lam mu : Fin N → ℕ}
+@[expose] def IsYamanouchi {lam mu : Fin N → ℕ}
     (nu : Fin N → ℕ) (T : Tableau lam mu) : Prop :=
   IsSemistandard T ∧
   ∀ j : ℕ, j > 0 → IsNPartition (nu + contentColGeq T j)

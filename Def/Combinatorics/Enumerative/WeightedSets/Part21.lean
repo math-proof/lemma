@@ -63,7 +63,7 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- Restrict a tiling to the left part at a fault position -/
-def restrictTilingLeft (n : ℕ) (T : Tiling (Rectangle n 2)) (k : ℕ) 
+@[expose] def restrictTilingLeft (n : ℕ) (T : Tiling (Rectangle n 2)) (k : ℕ) 
     (hk : hasFault n T k) : Tiling (Rectangle k 2) where
   dominos := {d ∈ T.dominos | d.inLeftPart k}
   pairwise_disjoint := by
@@ -95,7 +95,7 @@ def restrictTilingLeft (n : ℕ) (T : Tiling (Rectangle n 2)) (k : ℕ)
         omega
 
 /-- Restrict a tiling to the right part at a fault position, shifted to origin -/
-def restrictTilingRight (n : ℕ) (T : Tiling (Rectangle n 2)) (k : ℕ) 
+@[expose] def restrictTilingRight (n : ℕ) (T : Tiling (Rectangle n 2)) (k : ℕ) 
     (hk : hasFault n T k) : Tiling (Rectangle (n - k) 2) where
   dominos := ({d ∈ T.dominos | d.inRightPart k}).image (fun d => d.shiftNeg k)
   pairwise_disjoint := by

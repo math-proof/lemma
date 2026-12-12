@@ -8,7 +8,7 @@ import Theorem.Probability.CondExpectation
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
 import Lemma.Random.Kf.eq.Integral.All_LeNorm.StronglyMeasurable
@@ -414,7 +414,7 @@ private lemma main
     simp_rw [hre]
     rw [tsum_mul_left]
     have hmeas : ∀ k, Measurable (M.Wkd R θ k) := fun k =>
-      Measurable_Wkd.of.All_Measurable_Prob (M := M) (fun θ' => hStoch.measurable_π θ') R θ k
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) (fun θ' => hStoch.measurable_π θ') R θ k
     have hbd : ∀ k y, ‖γ ^ k * M.Wkd R θ k y‖ ≤ γ ^ k * |R| := fun k y => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h.1]
       exact mul_le_mul_of_nonneg_left (NormWkd.le.Abs_R (M := M) R θ k y) (pow_nonneg h.1 k)
@@ -438,4 +438,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

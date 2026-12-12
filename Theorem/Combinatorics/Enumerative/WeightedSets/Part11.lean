@@ -70,7 +70,7 @@ theorem Domino.shiftNat_zero (d : Domino) : d.shiftNat 0 = d := by
 /-- Shifting by natural number preserves shape structure -/
 theorem Domino.shiftNat_toShape (d : Domino) (offset : ℕ) :
     (d.shiftNat offset).toShape = d.toShape.image (fun p => (p.1 + (offset : ℤ), p.2)) :=
-  d.shift_toShape offset
+  d.shift_toShape (offset : ℤ)
 
 /-- Shifting twice by natural numbers is the same as shifting by the sum -/
 theorem Domino.shiftNat_shiftNat (d : Domino) (a b : ℕ) : 

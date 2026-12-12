@@ -63,11 +63,11 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- A domino is in the left part (all x-coordinates ≤ k) -/
-def Domino.inLeftPart (d : Domino) (k : ℕ) : Prop :=
+@[expose] def Domino.inLeftPart (d : Domino) (k : ℕ) : Prop :=
   ∀ p ∈ d.toShape, p.1 ≤ k
 
 /-- A domino is in the right part (all x-coordinates ≥ k+1) -/
-def Domino.inRightPart (d : Domino) (k : ℕ) : Prop :=
+@[expose] def Domino.inRightPart (d : Domino) (k : ℕ) : Prop :=
   ∀ p ∈ d.toShape, p.1 ≥ k + 1
 
 end DominoTilingsZ

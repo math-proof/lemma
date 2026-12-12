@@ -54,7 +54,7 @@ private lemma main
     simpa [gradient, LinearIsometryEquiv.norm_map] using h
   have hgm : StronglyMeasurable (fun y => fderiv ℝ (fun θ => M.V0 R θ γ y) θ) :=
     StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
-      (fun θ' => Measurable_Vkd.of.All_Measurable_Prob (M := M) h₃ R θ' γ)
+      (fun θ' => MeasurableV0.All_MeasurableFun_Prob (M := M) h₃ R γ θ')
       (fun y => (HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun (M := M) h₁ h₂ hBdd hIntg h₀ h₃ R y θ).differentiableAt)
   have hπ1 : ∫ a, M.prob θ sₜ a ∂ν.measure = 1 :=
     (inferInstance : StochasticPolicy M.toPolicy).integral_eq_one θ sₜ
@@ -130,4 +130,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-12-11
+-- updated on 2026-12-12

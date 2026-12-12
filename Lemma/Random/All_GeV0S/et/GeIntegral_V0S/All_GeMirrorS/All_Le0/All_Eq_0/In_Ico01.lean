@@ -1,6 +1,6 @@
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableRkd
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.Eq_WithDensity_Pdf
@@ -64,7 +64,7 @@ private lemma main
   have hπm : ∀ κ, Measurable (fun z : 𝒮 × 𝒜 => M.prob κ z.1 z.2) :=
     hStoch.measurable_π
   have hV : ∀ κ, Measurable (M.V0 R κ γ) := fun κ =>
-    Measurable_Vkd.of.All_Measurable_Prob (M := M) hπm R κ γ
+    MeasurableV0.All_MeasurableFun_Prob (M := M) hπm R γ κ
   have hBound : ∀ κ x, ‖M.V0 R κ γ x‖ ≤ (1 - γ)⁻¹ * |R| := fun κ x =>
     NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) hγ R κ x
   have hIntBound : ∀ {f : 𝒮 → ℝ} {C : ℝ} (sₜ : 𝒮) (aₜ : 𝒜),
@@ -289,4 +289,4 @@ private lemma main
 
 
 -- created on 2023-04-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

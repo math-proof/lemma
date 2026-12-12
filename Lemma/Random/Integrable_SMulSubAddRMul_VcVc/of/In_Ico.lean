@@ -1,6 +1,6 @@
 import Lemma.Random.AeNormSub.le.DeltaBound.of.In_Ico
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random
 
@@ -52,7 +52,7 @@ private lemma main
     ψ (s t ω) (a t ω)) (M θ) := by
 -- proof
   obtain ⟨Ms, hMs⟩ := hMs
-  have hV : Measurable (M.V0 R θ γ) := Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ
+  have hV : Measurable (M.V0 R θ γ) := MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hX : Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (s t ω, a t ω)) :=
     (Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
       (Random.Measurable.of.All_Eq.snd.snd h₁ t)
@@ -66,4 +66,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-11
+-- updated on 2026-12-12

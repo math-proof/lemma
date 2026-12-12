@@ -2,7 +2,7 @@ import Def.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import Lemma.Random.NormWkd.le.Abs_R
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Real.HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
 open MeasureTheory PolicyGradient Random Real
 
@@ -64,18 +64,18 @@ private lemma main
   | succ k ih =>
     have hT : ∀ θ, Measurable (fun u => ∫ y, M.Wkd R θ k y ∂(M.trans (sₜ, u))) := fun θ =>
       ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK) (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.Wkd R θ k z.2)
-        ((Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ k).stronglyMeasurable.comp_measurable
+        ((MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ k).stronglyMeasurable.comp_measurable
           measurable_snd)).measurable).comp measurable_prodMk_left
     have hI : ∀ u θ, HasFDerivAt (fun θ => ∫ y, M.Wkd R θ k y ∂(M.trans (sₜ, u)))
         (∫ y, fderiv ℝ (fun θ => M.Wkd R θ k y) θ ∂(M.trans (sₜ, u))) θ := fun u θ =>
       hasFDerivAt_integral_of_dominated_of_fderiv_le (F := fun θ y => M.Wkd R θ k y)
         (F' := fun θ y => fderiv ℝ (fun θ => M.Wkd R θ k y) θ) (s := Set.univ)
         (bound := fun _ => ((k : ℝ) + 1) * (Cg * |R|)) Filter.univ_mem
-        (Filter.Eventually.of_forall fun θ' => (Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ' k).aestronglyMeasurable)
-        (Integrable.of_bound (Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ k).aestronglyMeasurable |R|
+        (Filter.Eventually.of_forall fun θ' => (MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ' k).aestronglyMeasurable)
+        (Integrable.of_bound (MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ k).aestronglyMeasurable |R|
           (Filter.Eventually.of_forall fun y => NormWkd.le.Abs_R (M := M) R θ k y))
         (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
-          (fun θ' => Measurable_Wkd.of.All_Measurable_Prob (M := M) h₀ R θ' k) (fun y => (ih y).1 θ)).aestronglyMeasurable
+          (fun θ' => MeasurableWkd.All_MeasurableFun_Prob (M := M) h₀ R θ' k) (fun y => (ih y).1 θ)).aestronglyMeasurable
         (Filter.Eventually.of_forall fun y θ' _ => (ih y).2 θ')
         (integrable_const _)
         (Filter.Eventually.of_forall fun y θ' _ => ((ih y).1 θ').hasFDerivAt)
@@ -103,4 +103,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

@@ -1,4 +1,4 @@
-import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
 import Lemma.Random.EqMapStageK_Circ.Measure
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -28,7 +28,7 @@ private lemma main
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
   have : (M θ).map (s 0) = ((M θ).map (fun ω ↦ ω 0)).map (fun z ↦ z.2.1) := by
     rw [Measure.map_map measurable_snd.fst (measurable_pi_apply 0)]; rfl
-  rw [this, Map.eq.BindStageK.of.All_EqWithDensity,
+  rw [this, Map_Fun.eq.StageK_Circ_Init,
     EqMapStageK_Circ.Measure]
 
 

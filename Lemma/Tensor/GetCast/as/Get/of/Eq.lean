@@ -26,14 +26,14 @@ private lemma main
 -- proof
   aesop
 
-@[path, cast]
+@[path, fin, cast, cast.fin]
 private lemma ndarray
 -- given
   (h : s = s')
   (v : Fin n → NDArray α s)
   (i : Fin n) :
 -- imply
-  (cast (congrArg (fun s => Fin n → NDArray α s) h) v)[i] ≃ v[i] := by
+  (cast (congrArg (fun s => Fin n → NDArray α s) h) v) i ≃ v i := by
 -- proof
   aesop
 

@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Convex.Side
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Theorem.MeasureTheory.Measure.Lebesgue.TriangleArea.Part3
-public import Theorem.Measure.Lebesgue.TriangleArea
+public import Lemma.Measure.Lebesgue.TriangleArea
 public import Theorem.Geometry.Dissections.Monsky
 
 
@@ -29,7 +29,7 @@ open MeasureTheory Set
 
 local notation "euclideanPlaneBasis" => EuclideanSpace.basisFun (Fin 2) ℝ
 
-noncomputable def monskyVertices
+@[expose] noncomputable def monskyVertices
     (T : Finset (Set (EuclideanSpace ℝ (Fin 2))))
     (htriangle : ∀ t ∈ T, ∃ a b c : EuclideanSpace ℝ (Fin 2),
       t = convexHull ℝ {a, b, c}) (t : ↑T) :

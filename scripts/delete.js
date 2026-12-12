@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, statSync, unlinkSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, unlinkSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -136,6 +136,13 @@ function main(input) {
   if (!isFile(source)) {
     console.log(`error: ${source} does not exist`);
     return 1;
+  }
+
+  const created = /^-- created on[^\S\r\n]*(\d{4}-\d\d-\d\d)\r?$/m
+    .exec(readFileSync(source, 'utf8'))?.[1];
+  if (created && created < '2024-07-01') {
+    console.warn(`warning: ${source}: -- created on ${created} is earlier than 2024-07-01`);
+    console.warn(`@py: ${source} is being deleted; follow py/AGENTS.md: find a semantically equivalent Lean lemma and rename the py module to it (do not modify given, imply, or proof body), then run ps1/run.ps1.`);
   }
 
   remove(source);

@@ -70,7 +70,7 @@ variable {R : Type*} [CommRing R]
 variable {N : ℕ}
 
 /-- Check if ν + cont(col_{≥j}(T)) is an N-partition. -/
-noncomputable def isPartitionAtColumn {lam mu : Fin N → ℕ} (nu : Fin N → ℕ)
+@[expose] noncomputable def isPartitionAtColumn {lam mu : Fin N → ℕ} (nu : Fin N → ℕ)
     (T : Tableau lam mu) (j : ℕ) : Prop :=
   IsNPartition (nu + contentColGeq T j)
 

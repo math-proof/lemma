@@ -18,17 +18,17 @@ private lemma main
   have := GetUnflatten.as.ArraySlice v ⟨i, h⟩
   aesop
 
-@[path]
+@[path, cast]
 private lemma Fun
 -- given
   (h : i < m)
   (v : Fin (m * n) → α) :
 -- imply
-  Function.SEq v.unflatten[i] (v.array_slice (i * n) n) := by
+  SEq (Vector := fun k => Fin k → α) v.unflatten[i] (v.array_slice (i * n) n) := by
 -- proof
   have := GetUnflatten.as.ArraySlice.fun v ⟨i, h⟩
   aesop
 
 
 -- created on 2025-05-31
--- updated on 2026-12-07
+-- updated on 2026-12-12

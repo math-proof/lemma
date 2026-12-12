@@ -994,7 +994,7 @@ theorem map_sanovEmpirical_integral_radialClamp_eq_map_sampleClampMeanPi {d : �
         (sampleClampMeanPi (d := d) (n := n) R) := by
   have hemp : Measurable (fun ω : Fin n → EuclideanSpace ℝ (Fin d) =>
       empiricalProbabilityMeasure hn ω) :=
-    Measurable.of.Gt_0 hn
+    MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0 hn
   have hclamp : Measurable
       (fun ν : ProbabilityMeasure (EuclideanSpace ℝ (Fin d)) =>
         ∫ x, radialClamp R x ∂ν.toMeasure) :=

@@ -375,9 +375,11 @@ export function createEditor(parent, options = {}) {
           }));
           const typed = doc.sliceString(from, to);
           const latexAlias = typed.startsWith('\\');
-          // A finished latex alias (`\sqcup` → `⊔`) inserts by itself.
-          // A plain word (`ac` → `ac_rfl`) must not: that is natural language.
-          if (latexAlias && completions.length === 1) {
+          // A finished latex alias (`\sqcup` → `⊔`) inserts by itself, but only
+          // when the server says the typed alias is exact and has no longer
+          // alias. A unique prefix such as `\f<<>` still has to wait for the
+          // final `>`: auto-inserting «» there leaves the last `>` typed raw.
+          if (latexAlias && completions.length === 1 && result.exactOnly !== false) {
             const insert = completions[0].label;
             context.view.dispatch({
               changes: { from, to, insert },
@@ -393,7 +395,13 @@ export function createEditor(parent, options = {}) {
           return {
             from, to, filter: false, options: completions,
             ...(latexAlias ? {
-              commitCharacters: [' ', '+', '-', '*', '/', '=', '<', '>', '(', ')', '[', ']', '{', '}', ',', ';', ':'],
+              // Only characters that cannot continue a Lean abbreviation may
+              // accept the highlighted completion. `<`, `>`, `{`, `}`, `[`,
+              // `]` are themselves abbreviation suffixes (`\f<`, `\f<<`,
+              // `\f<<>>`, `\{{}}`, …), so accepting on them inserts the wrong
+              // shorter candidate and corrupts the typed sequence. Space and
+              // the remaining punctuation commit as before.
+              commitCharacters: [' ', '+', '-', '*', '/', '=', '(', ')', ',', ';', ':'],
             } : {}),
           };
         },

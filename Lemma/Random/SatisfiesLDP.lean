@@ -3,8 +3,8 @@ import Theorem.EReal.Le_Neg.of.All_Le_Neg
 import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
 import Theorem.Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompact
 import Lemma.Random.LowerSemicontinuous_KlDivMeasure
-import Lemma.Random.Measurable.of.Gt_0
-import Lemma.Random.NegIn.inf.KlDivMeasure.le.Liminf_MulInvERealLog.of.IsOpen
+import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
+import Lemma.Random.NegInf_KlDiv.le.LiminfArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.IsOpen
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 import Mathlib.Analysis.SpecificLimits.Basic
@@ -198,7 +198,7 @@ private lemma tight
       let rhs : (Fin n → α) → ProbabilityMeasure α :=
         fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
           IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
-      suffices heq : emp n = rhs from heq ▸ Measurable.of.Gt_0 (α := α) hn
+      suffices heq : emp n = rhs from heq ▸ MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0 (α := α) hn
       funext ω
       unfold emp
       exact dite_eq_left hn
@@ -275,7 +275,7 @@ private lemma tight
         let rhs : (Fin n → α) → ProbabilityMeasure α :=
           fun ω => (⟨(n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (ω i),
             IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0 hn⟩ : ProbabilityMeasure α)
-        suffices heq : emp n = rhs from heq ▸ Measurable.of.Gt_0 (α := α) hn
+        suffices heq : emp n = rhs from heq ▸ MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0 (α := α) hn
         funext ω
         unfold emp
         exact dite_eq_left hn
@@ -560,7 +560,7 @@ private lemma main
     (fun ν : ProbabilityMeasure α => klDiv (ν : Measure α) μ) := by
 -- proof
   refine ⟨⟨LowerSemicontinuous_KlDivMeasure (μ := μ)⟩,
-    fun U hU => NegIn.inf.KlDivMeasure.le.Liminf_MulInvERealLog.of.IsOpen (μ := μ) hU,
+    fun U hU => NegInf_KlDiv.le.LiminfArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.IsOpen (μ := μ) hU,
     fun F hF => closedBound (μ := μ) hF⟩
 
 

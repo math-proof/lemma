@@ -14,8 +14,8 @@ import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.MeasurableRkd
-import Lemma.Random.Measurable_Vkd.of.All_Measurable_Prob
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
@@ -66,7 +66,7 @@ private lemma avg_Kf_clip
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
       fun θ' => hStoch.measurable_π θ'
     have hmeas : Measurable (M.Wkd R θ j) :=
-      Measurable_Wkd.of.All_Measurable_Prob (M := M) hπ R θ j
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) hπ R θ j
     have hφ : StronglyMeasurable (fun p : 𝒮 × 𝒜 => ∫ y, M.Wkd R θ j y ∂(M.trans p)) :=
       (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : Prod (𝒮 × 𝒜) 𝒮 => M.Wkd R θ j z.2)
@@ -374,9 +374,9 @@ private lemma integral_mul_return_eq_Qf
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
       fun θ' => hStoch.measurable_π θ'
     have hV0m : Measurable (M.V0 R θ γ) :=
-      Measurable_Vkd.of.All_Measurable_Prob (M := M) hπ R θ γ
+      MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
     have hW : ∀ j, Measurable (M.Wkd R θ j) := fun j =>
-      Measurable_Wkd.of.All_Measurable_Prob (M := M) hπ R θ j
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) hπ R θ j
     have hinterW : ∀ j, StronglyMeasurable
       (fun p : 𝒮 × 𝒜 => ∫ y, M.Wkd R θ j y ∂(M.trans p)) := fun j =>
       (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
@@ -523,8 +523,8 @@ private lemma integral_mul_return_eq_Qf
       ((((measurable_const.mul
           (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
             (f := fun z : Prod (𝒮 × 𝒜) 𝒮 => M.V0 R θ γ z.2)
-            ((Measurable_Vkd.of.All_Measurable_Prob (M := M)
-                (fun θ' => hStoch.measurable_π θ') R θ γ).stronglyMeasurable.comp_measurable
+            ((MeasurableV0.All_MeasurableFun_Prob (M := M)
+                (fun θ' => hStoch.measurable_π θ') R γ θ).stronglyMeasurable.comp_measurable
               measurable_snd)).measurable).stronglyMeasurable).mul hc).comp_measurable
         (hs.prodMk ha)).aestronglyMeasurable (γ * BG * Cc')
       (Filter.Eventually.of_forall fun ω => by
@@ -638,8 +638,8 @@ private lemma integral_smul_return_eq_Qf
     exact ((MeasurableRkd (M := M) R).add (measurable_const.mul
       (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : Prod (𝒮 × 𝒜) 𝒮 => M.V0 R θ γ z.2)
-        ((Measurable_Vkd.of.All_Measurable_Prob (M := M)
-            (fun θ' => hStoch.measurable_π θ') R θ γ).stronglyMeasurable.comp_measurable
+        ((MeasurableV0.All_MeasurableFun_Prob (M := M)
+            (fun θ' => hStoch.measurable_π θ') R γ θ).stronglyMeasurable.comp_measurable
           measurable_snd)).measurable)).stronglyMeasurable
   have hRint : Integrable (fun ω => Qf (s t ω) (a t ω) • ψ (s t ω) (a t ω)) (M θ) :=
     Integrable.of_bound
@@ -1295,4 +1295,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-12-11
+-- updated on 2026-12-12

@@ -1,20 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.GeometryOfManifolds.code.SymplecticManifoldMathlib.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.GeometryOfManifolds.code.SymplecticManifoldMathlib
 open SymplecticGeometry
 open scoped TensorProduct
 
-
-namespace SymplecticGeometry
 
 /--
 [SymplecticManifold.map_perm](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticManifoldMathlib.lean)
 -/
 @[path]
-lemma SymplecticManifold.map_perm
-  {n : ℕ}
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  {n : ℕ}
   {S : SymplecticManifold n E}
   {x : E}
   {v : Fin 2 → E}
@@ -24,18 +22,14 @@ lemma SymplecticManifold.map_perm
 -- proof
   (S.ω x).map_perm v σ
 
-end SymplecticGeometry
-
-namespace SymplecticGeometry
-
 /--
 [SymplecticManifold.isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticManifoldMathlib.lean)
 -/
 @[path]
-lemma SymplecticManifold.isClosed
-  {n : ℕ}
+private lemma isClosed
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  {n : ℕ}
   {S : SymplecticManifold n E}
   {x : E} :
 -- imply
@@ -43,18 +37,14 @@ lemma SymplecticManifold.isClosed
 -- proof
   S.closed x
 
-end SymplecticGeometry
-
-namespace SymplecticGeometry
-
 /--
 [SymplecticManifold.isNondegenerate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/GeometryOfManifolds/code/SymplecticManifoldMathlib.lean)
 -/
 @[path]
-lemma SymplecticManifold.isNondegenerate
-  {n : ℕ}
+private lemma isNondegenerate
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  {n : ℕ}
   {S : SymplecticManifold n E}
   {x : E} :
 -- imply
@@ -62,7 +52,6 @@ lemma SymplecticManifold.isNondegenerate
 -- proof
   S.nondegenerate x
 
-end SymplecticGeometry
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-12

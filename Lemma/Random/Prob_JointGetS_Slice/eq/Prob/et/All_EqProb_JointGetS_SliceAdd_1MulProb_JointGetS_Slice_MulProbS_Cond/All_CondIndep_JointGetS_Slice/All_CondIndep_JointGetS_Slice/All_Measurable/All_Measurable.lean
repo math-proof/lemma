@@ -1,6 +1,6 @@
 import Lemma.Random.SinglePSpace.of.All_Measurable.All_Measurable
-import Lemma.Random.Measure.eq.Mul_MulDivS.of.Subset
-import Lemma.Random.MulMeasure.eq.MulMeasure.of.CondIndep
+import Lemma.Random.Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset
+import Lemma.Random.Mul.CondIndep.Measurable.Measurable.Measurable
 open MeasureTheory Random
 
 
@@ -88,11 +88,11 @@ private lemma main
     have hHist : (s[:(t : ℤ)], a[:(t : ℤ)]) ⁻¹' {(«\sf{s}»[:(t : ℤ)], «\sf{a}»[:(t : ℤ)])} = H t := by
       rw [hP t t, hHdef]
     -- policy: `a t ⟂ history | s t`
-    have hpol' := MulMeasure.eq.MulMeasure.of.CondIndep (ha t) (hJ t t) (hs t)
+    have hpol' := Mul.CondIndep.Measurable.Measurable.Measurable (ha t) (hJ t t) (hs t)
       (hpol t (hs t)) («\sf{a}» t) («\sf{s}»[:(t : ℤ)], «\sf{a}»[:(t : ℤ)]) («\sf{s}» t)
     rw [hHist] at hpol'
     -- transition: `s (t + 1) ⟂ history | (s t, a t)`
-    have htrans' := MulMeasure.eq.MulMeasure.of.CondIndep (hs (t + 1)) (hJ t t) hZm
+    have htrans' := Mul.CondIndep.Measurable.Measurable.Measurable (hs (t + 1)) (hJ t t) hZm
       (htrans t hZm) («\sf{s}» (t + 1)) («\sf{s}»[:(t : ℤ)], «\sf{a}»[:(t : ℤ)]) («\sf{s}» t, «\sf{a}» t)
     rw [hHist] at htrans'
     rw [hZ] at htrans'
@@ -114,7 +114,7 @@ private lemma main
         ext ω
         simp only [Set.mem_inter_iff]
         tauto
-    have h := Measure.eq.Mul_MulDivS.of.Subset hSsub h₁ h₂
+    have h := Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset hSsub h₁ h₂
     have hFS : (s t ⁻¹' {«\sf{s}» t} ∩ a t ⁻¹' {«\sf{a}» t}) ∩ s t ⁻¹' {«\sf{s}» t} = a t ⁻¹' {«\sf{a}» t} ∩ s t ⁻¹' {«\sf{s}» t} := by
       ext ω
       simp only [Set.mem_inter_iff]
@@ -125,4 +125,4 @@ private lemma main
 
 
 -- created on 2023-03-22
--- updated on 2026-11-17
+-- updated on 2026-12-12

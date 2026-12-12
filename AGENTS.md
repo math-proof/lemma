@@ -46,4 +46,7 @@ It is same with previous protocol, plus a Report section from both sides:
 - An agent may run executables under `scripts/` even though a script can modify files beyond that agent's own scope.
 - Direct hand-edits outside its scope are not allowed, to edit a file outside its own scope, an agent must either: 
   - coordinate with the agent that owns that scope (via inter-agent protocol above), or
-  - run a prebuilt `scripts/` tool that applies the change algorithmically. 
+  - run a prebuilt `scripts/` tool that applies the change algorithmically.
+
+## Control Agent
+You'll act as Control Agent responsible to infer what entry to process next and feed it to a spawned Sub Coding Agent who will follow ${given-prompt}.md until there is no next entry to process.

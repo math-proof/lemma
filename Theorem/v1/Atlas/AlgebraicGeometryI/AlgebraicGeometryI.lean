@@ -19,7 +19,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3ClosedImmersion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4NoetherianDecomp
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionResults
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec7ProperClosedImage
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lemma34DegreeAdditivity
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lemma34DegreeAdditivity
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocallyClosedSeparated
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.MaximalExtension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.MinpolyDegreeBound

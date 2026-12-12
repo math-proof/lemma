@@ -6,7 +6,7 @@ public import Mathlib.InformationTheory.Coding.KraftMcMillan
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import Def.InformationTheory.PrefixFree
-public import Theorem.Real.PrefixFree
+public import Lemma.Real.PrefixFree
 
 @[expose] public section
 

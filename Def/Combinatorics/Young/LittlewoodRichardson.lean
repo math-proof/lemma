@@ -141,7 +141,7 @@ for the explicit equivalences and conversion lemmas.
     
     The bijection between them is: (i, j) here ↔ (i, j-1) in NPartition/SchurBasics.
     See `SchurBasics.mem_skewYoungDiagram_iff_mem_LR_shifted` for the conversion lemma. -/
-def skewYoungDiagram (lam mu : Fin N → ℕ) : Set (Fin N × ℕ) :=
+@[expose] def skewYoungDiagram (lam mu : Fin N → ℕ) : Set (Fin N × ℕ) :=
   {c | mu c.1 < c.2 ∧ c.2 ≤ lam c.1}
 
 end AlgebraicCombinatorics

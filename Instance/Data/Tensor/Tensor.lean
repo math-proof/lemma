@@ -316,6 +316,10 @@ instance [AddCommGroup α] : AddCommGroup (NDArray α s) :=
   Function.Injective.addCommGroup NDArray.data ndarray_data_injective
     rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
 
+instance [AddGroup α] : AddGroup (NDArray α s) :=
+  Function.Injective.addGroup NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+
 instance [AddCommMonoid α] : AddCommMonoid (NDArray α s) :=
   Function.Injective.addCommMonoid NDArray.data ndarray_data_injective
     rfl (fun _ _ => rfl) (fun _ _ => rfl)
@@ -355,6 +359,25 @@ noncomputable instance (priority := low) [LinearOrder α] {s : List ℕ}
     [Fact (s.length = 0)] : LinearOrder (Tensor α s) :=
   List.eq_nil_of_length_eq_zero (Fact.out (p := s.length = 0)) ▸
     inferInstanceAs (LinearOrder (Tensor α []))
+
+/--
+0-d NDArrays inherit a linear order from the underlying scalar type.
+Note: this coexists with the pointwise `LE` instance on `NDArray`; absolute value
+uses the `Max` from this `LinearOrder`.
+-/
+noncomputable instance [LinearOrder α] : LinearOrder (NDArray α []) :=
+  LinearOrder.lift' NDArray.item (by
+    intro A B h
+    apply ndarray_data_injective
+    funext i
+    fin_cases i
+    exact h)
+
+/-- Transport `LinearOrder` along any shape with length 0 (i.e. `s = []`). -/
+noncomputable instance (priority := low) [LinearOrder α] {s : List ℕ}
+    [Fact (s.length = 0)] : LinearOrder (NDArray α s) :=
+  List.eq_nil_of_length_eq_zero (Fact.out (p := s.length = 0)) ▸
+    inferInstanceAs (LinearOrder (NDArray α []))
 
 /-- Two-element lists have length 2. -/
 instance {a b : ℕ} : Fact ([a, b].length = 2) := ⟨rfl⟩

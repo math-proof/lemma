@@ -1,6 +1,6 @@
 module
 public import Theorem.MeasureTheory.Measure.Lebesgue.TriangleArea.Part3
-public import Theorem.Measure.Lebesgue.TriangleArea
+public import Lemma.Measure.Lebesgue.TriangleArea
 public import Mathlib.Tactic
 open MeasureTheory
 

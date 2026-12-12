@@ -21,7 +21,7 @@ private lemma left
   subst h_s h_m
   rfl
 
-@[path, cast]
+@[path, fin, cast.fin]
 private lemma ndarray_left
 -- given
   (h_s : s = s')
@@ -29,7 +29,7 @@ private lemma ndarray_left
   (v : Fin m → NDArray α s)
   (i : Fin m) :
 -- imply
-  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v)[i] ≃ v[i] := by
+  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v) (Fin.cast h_m i) ≃ v i := by
 -- proof
   subst h_s h_m
   rfl
@@ -53,7 +53,7 @@ private lemma main
   subst h_s h_m
   rfl
 
-@[path, cast]
+@[path, fin, cast.fin]
 private lemma ndarray
 -- given
   (h_s : s = s')
@@ -61,7 +61,7 @@ private lemma ndarray
   (v : Fin m → NDArray α s)
   (i : Fin m') :
 -- imply
-  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v)[i] ≃ v[i] := by
+  (cast (congrArg₂ (fun s m => Fin m → NDArray α s) h_s h_m) v) i ≃ v (Fin.cast h_m.symm i) := by
 -- proof
   subst h_s h_m
   rfl

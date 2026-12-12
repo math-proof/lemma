@@ -1,6 +1,6 @@
 module
 public import Lemma.Random.PropertyMeasurePi_BraceCond_Le_Sum.le.OfRealMulExp_PowIntegral_Exp_Deriv.BoundedContinuousFunction_Real
-public import Lemma.Random.Measurable.of.Gt_0
+public import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
 public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
 open ENNReal Filter MeasureTheory Random Real
 open scoped ENNReal
@@ -98,7 +98,7 @@ private lemma main
         funext ω
         unfold emp
         exact dite_eq_left hn
-      refine heq.symm ▸ Measurable.of.Gt_0 (α := α) hn
+      refine heq.symm ▸ MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0 (α := α) hn
     else
       let rhs (_ : Fin n → α) : ProbabilityMeasure α := μ.toProbabilityMeasure
       have heq : emp n = rhs := by

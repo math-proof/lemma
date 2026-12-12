@@ -35,6 +35,34 @@ private lemma main
     rw [← DataAdd.eq.AddDataS, ← DataAdd.eq.AddDataS]
     exact DataAppend.as.AppendDataS (A + C) (B + D)
 
+@[path, comm]
+private lemma ndarray
+  [Add α]
+-- given
+  (A C : NDArray α (n :: s))
+  (B D : NDArray α (m :: s)) :
+-- imply
+  NDArray.vstack A B + NDArray.vstack C D = NDArray.vstack (A + C) (B + D) := by
+-- proof
+  have hcast_add {p q : ℕ} (h : p = q) (u v : Fin p → α) :
+    cast (congrArg (fun n => Fin n → α) h) u +
+    cast (congrArg (fun n => Fin n → α) h) v =
+    cast (congrArg (fun n => Fin n → α) h) (u + v) := by
+    subst h
+    rfl
+  have happ : Fin.append A.data B.data + Fin.append C.data D.data =
+      Fin.append (A.data + C.data) (B.data + D.data) := by
+    funext i
+    refine Fin.addCases ?_ ?_ i <;> intro k <;>
+      simp only [HAdd.hAdd, Add.add, Fin.append_left, Fin.append_right]
+  have hlen : (n :: s).prod + (m :: s).prod = ((n + m) :: s).prod := by
+    simp [List.prod_cons, Nat.right_distrib]
+  apply congrArg NDArray.mk
+  funext i
+  exact congrFun
+    ((hcast_add hlen (Fin.append A.data B.data) (Fin.append C.data D.data)).trans
+      (congrArg (cast (congrArg (fun n => Fin n → α) hlen)) happ)) i
+
 
 -- created on 2018-08-04
--- updated on 2026-11-21
+-- updated on 2026-12-12

@@ -1,19 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Degeneracy
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Degeneracy
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [IsDegenerateOn.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Degeneracy.lean)
 -/
 @[path]
-lemma IsDegenerateOn.mono
+private lemma main
   [Finite V]
   {G : SimpleGraph V}
-  {U T : Set V}
+  {U : Set V}
   {k l : ℕ}
 -- given
   (h : G.IsDegenerateOn U k)
@@ -25,19 +23,15 @@ lemma IsDegenerateOn.mono
   obtain ⟨v, hvW, hv⟩ := h W hWne hWU
   exact ⟨v, hvW, hv.trans hkl⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsDegenerateOn.of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Degeneracy.lean)
 -/
 @[path]
-lemma IsDegenerateOn.of_subset
+private lemma of_subset
   [Finite V]
   {G : SimpleGraph V}
   {U T : Set V}
-  {k l : ℕ}
+  {k : ℕ}
 -- given
   (h : G.IsDegenerateOn U k)
   (hTU : T ⊆ U) :
@@ -47,29 +41,22 @@ lemma IsDegenerateOn.of_subset
   intro W hWne hWT
   exact h W hWne (hWT.trans hTU)
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsDegenerate.isDegenerateOn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Degeneracy.lean)
 -/
 @[path]
-lemma IsDegenerate.isDegenerateOn
+private lemma isDegenerateOn
   [Finite V]
   {G : SimpleGraph V}
-  {U T : Set V}
-  {k l : ℕ}
   {U : Set V}
+  {k : ℕ}
 -- given
   (h : G.IsDegenerate k) :
 -- imply
   G.IsDegenerateOn U k :=
 -- proof
-  h.of_subset (Set.subset_univ U)
-
-end SimpleGraph
+  of_subset h (Set.subset_univ U)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

@@ -1,10 +1,6 @@
-import Theorem.SEq.IffSEqS
-import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
+import Notation.Logic.SEq
 import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
+import Theorem.SEq.SEq
 import Lemma.Vector.ValGetUnflatten.eq.ValArraySlice
 import Lemma.Vector.HEq.of.Val
 open Vector Nat
@@ -32,15 +28,15 @@ private lemma main
     apply HEq.of.Val
     apply ValGetUnflatten.eq.ValArraySlice
 
-@[path]
+@[path, cast]
 private lemma Fun
 -- given
   (v : Fin (m * n) → α)
   (i : Fin m) :
 -- imply
-  Function.SEq v.unflatten[i] (v.array_slice (i * n) n) := by
+  SEq (Vector := fun k => Fin k → α) v.unflatten[i] (v.array_slice (i * n) n) := by
 -- proof
-  simp only [Function.SEq]
+  simp only [SEq]
   constructor
   .
     exact (EqMin_SubMulS n i).symm
@@ -50,4 +46,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-12-03
+-- updated on 2026-12-12

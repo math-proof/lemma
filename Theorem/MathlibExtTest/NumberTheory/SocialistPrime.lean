@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.SocialistPrime
-public import Theorem.Nat.SocialistPrime
+public import Lemma.Nat.SocialistPrime
 
 public section
 
@@ -10,7 +10,7 @@ public section
 -- in [2,4] happen to be distinct.
 example : ¬ Nat.IsSocialistPrime 5 := by
   intro h
-  have h5 := h.five_lt
+  have h5 := Nat.SocialistPrime.five_lt h
   omega
 
 -- 3! = 6, 6! = 720; both ≡ 6 mod 7, witnessing the collision cited in required_tests.
@@ -23,7 +23,7 @@ example : (3 : ℕ).factorial % 7 = (6 : ℕ).factorial % 7 := by decide
 -- 7 is prime and >5 but fails pairwise distinctness via 3! ≡ 6! [MOD 7].
 example : ¬ Nat.IsSocialistPrime 7 := by
   intro h
-  have hp := h.pairwise
+  have hp := Nat.SocialistPrime.pairwise h
   have ha : (3 : ℕ) ∈ Set.Icc 2 (7 - 1) := by simp
   have hb : (6 : ℕ) ∈ Set.Icc 2 (7 - 1) := by simp
   have hne : (3 : ℕ) ≠ 6 := by omega
@@ -35,5 +35,5 @@ example : ¬ Nat.IsSocialistPrime 7 := by
 example {p a b : ℕ} (h : Nat.IsSocialistPrime p)
     (ha : a ∈ Set.Icc 2 (p - 1)) (hb : b ∈ Set.Icc 2 (p - 1)) (hab : a ≠ b) :
     a.factorial % p ≠ b.factorial % p :=
-  h.factorial_mod_ne ha hb hab
+  Nat.SocialistPrime.factorial_mod_ne h ha hb hab
 

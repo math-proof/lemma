@@ -20,22 +20,22 @@ lemma shortSquarefreeMorphism_test
   IsSquareFreeWord (w.flatMap shortSquarefreeMorphism) := by
 -- proof
   obtain _ | ⟨a, w⟩ := w
-  · rw [isSquareFreeWord_iff_inits_tails]
+  · rw [Finset.InfiniteWord.SquareFreeWord]
     decide
   obtain _ | ⟨b, w⟩ := w
-  · fin_cases a <;> rw [isSquareFreeWord_iff_inits_tails] <;> decide
+  · fin_cases a <;> rw [Finset.InfiniteWord.SquareFreeWord] <;> decide
   obtain _ | ⟨c, w⟩ := w
   · fin_cases a <;> fin_cases b <;>
-    simp_all +decide [isSquareFreeWord_iff_inits_tails, shortSquarefreeMorphism]
+    simp_all +decide [Finset.InfiniteWord.SquareFreeWord, shortSquarefreeMorphism]
   obtain _ | ⟨d, w⟩ := w
   · fin_cases a <;> fin_cases b <;> fin_cases c <;>
-    simp_all +decide [isSquareFreeWord_iff_inits_tails, shortSquarefreeMorphism]
+    simp_all +decide [Finset.InfiniteWord.SquareFreeWord, shortSquarefreeMorphism]
   obtain _ | ⟨e, w⟩ := w
   · fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;>
-    simp_all +decide [isSquareFreeWord_iff_inits_tails, shortSquarefreeMorphism]
+    simp_all +decide [Finset.InfiniteWord.SquareFreeWord, shortSquarefreeMorphism]
   obtain _ | ⟨g, w⟩ := w
   · fin_cases a <;> fin_cases b <;> fin_cases c <;> fin_cases d <;> fin_cases e <;>
-    simp_all +decide [isSquareFreeWord_iff_inits_tails, shortSquarefreeMorphism]
+    simp_all +decide [Finset.InfiniteWord.SquareFreeWord, shortSquarefreeMorphism]
   · simp at hlen
     omega
 

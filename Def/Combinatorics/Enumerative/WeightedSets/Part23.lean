@@ -63,7 +63,7 @@ variable {R : Type*} [CommSemiring R]
 namespace DominoTilingsZ
 
 /-- The minimum fault position in a tiling (when faults exist) -/
-noncomputable def minFault (n : ℕ) (T : Tiling (Rectangle n 2)) 
+@[expose] noncomputable def minFault (n : ℕ) (T : Tiling (Rectangle n 2)) 
     (hne : (faultPositions n T).Nonempty) : ℕ :=
   (faultPositions_finite n T).toFinset.min' (by
     rw [Set.Finite.toFinset_nonempty]

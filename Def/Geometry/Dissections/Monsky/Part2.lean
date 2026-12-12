@@ -7,7 +7,7 @@ public import Mathlib.Analysis.Convex.Measure
 public import Mathlib.Analysis.Convex.Side
 public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Theorem.MeasureTheory.Measure.Lebesgue.TriangleArea.Part3
-public import Theorem.Measure.Lebesgue.TriangleArea
+public import Lemma.Measure.Lebesgue.TriangleArea
 public import Theorem.Geometry.Dissections.Monsky.Part2
 
 
@@ -39,7 +39,7 @@ noncomputable def monskyTriangleBasis
     ⟨monskyVertices T htriangle t, monsky_vertices_independent T htriangle hcard hvolume t⟩
   exact ⟨s.points, s.independent, s.affineSpan_eq_top (by simp)⟩
 
-noncomputable def monskySquareCorner (i : Fin 4) :
+@[expose] noncomputable def monskySquareCorner (i : Fin 4) :
     EuclideanSpace ℝ (Fin 2) :=
   ![0, euclideanPlaneBasis 0, euclideanPlaneBasis 0 + euclideanPlaneBasis 1,
     euclideanPlaneBasis 1] i

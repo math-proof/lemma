@@ -3,7 +3,7 @@
 module
 
 public import Def.NumberTheory.Padics.MoritaGamma
-public import Theorem.Nat.Padics.MoritaGamma
+public import Lemma.Nat.Padics.MoritaGamma
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.NumberTheory.Padics.RingHoms
 public import Mathlib.RingTheory.ZMod.UnitsCyclic

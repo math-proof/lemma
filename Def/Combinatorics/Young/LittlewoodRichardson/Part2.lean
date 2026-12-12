@@ -70,11 +70,11 @@ variable {R : Type*} [CommRing R]
 variable {N : ℕ}
 
 /-- A tableau of shape lam/mu is a function from cells to [N]. -/
-def Tableau (lam mu : Fin N → ℕ) := {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} → Fin N
+@[expose] def Tableau (lam mu : Fin N → ℕ) := {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} → Fin N
 
 /-- A tableau is semistandard if entries weakly increase along rows
     and strictly increase down columns. -/
-def IsSemistandard {lam mu : Fin N → ℕ} (T : Tableau lam mu) : Prop :=
+@[expose] def IsSemistandard {lam mu : Fin N → ℕ} (T : Tableau lam mu) : Prop :=
   -- Weakly increasing along rows
   (∀ c₁ c₂ : {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu},
     c₁.val.1 = c₂.val.1 → c₁.val.2 < c₂.val.2 → T c₁ ≤ T c₂) ∧

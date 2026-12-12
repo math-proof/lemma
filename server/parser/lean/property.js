@@ -24,6 +24,32 @@ export class LeanProperty extends LeanBinary {
         return lhs instanceof L.LeanToken && /^\p{Lu}[\p{L}\p{N}_]+$/u.test(lhs.text || '');
     }
 
+    /**
+     * `Fin.append «θ»[i] «τ»[j]` can parse as `Fin.(append «θ»[i] «τ»[j])`
+     * when an argument starts with a guillemet identifier. The RHS is then the
+     * whole two-argument application rather than the field token. Let that
+     * application supply the row/matrix layout instead of printing `Fin.` as
+     * the receiver of a projected matrix.
+     */
+    finAppendApplication() {
+        if (!(this.lhs instanceof L.LeanToken) || this.lhs.text !== 'Fin') return null;
+        const app = this.rhs;
+        if (!(app instanceof L.LeanArgsSpaceSeparated) || app.args.length !== 3) return null;
+        const head = app.args[0];
+        if (!(head instanceof L.LeanToken) || head.text !== 'append') return null;
+        return app;
+    }
+
+    /**
+     * The property node renders exactly as the `Fin.append` application it wraps,
+     * so it is a block matrix too. Without this, the enclosing parenthesis keeps
+     * its pair and a projected matrix prints as `( \begin{bmatrix}…\end{bmatrix} ).rotary`.
+     */
+    matrixLatexSpec() {
+        const append = this.finAppendApplication();
+        return append ? append.matrixLatexSpec() : super.matrixLatexSpec();
+    }
+
     get stack_priority() {
         // Field projection is an atom: tighter than `infixl:100` (`⊙`, `⊗`), so
         // `A.exp ⊙ M` is `(A.exp) ⊙ M`, not `A.(exp ⊙ M)`.
@@ -186,6 +212,8 @@ export class LeanProperty extends LeanBinary {
     }
 
     latexArgs(syntax = null) {
+        const append = this.finAppendApplication();
+        if (append) return append.latexArgs(syntax);
         const [lhs, rhs] = this.args;
         var arg;
         if (rhs instanceof L.LeanToken) {
@@ -312,6 +340,8 @@ export class LeanProperty extends LeanBinary {
     }
 
     latexFormat() {
+        const append = this.finAppendApplication();
+        if (append) return append.latexFormat();
         const [lhs, rhs] = this.args;
         var arg;
         if (rhs instanceof L.LeanToken) {

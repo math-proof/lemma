@@ -20,7 +20,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter3.DedekindPropertie
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.SepClosedDecomp
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.TensorSplitting
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter4.Theorem440
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.CompleteFields
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.ComplexAnalysis
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ConductorOrders
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor1015

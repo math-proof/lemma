@@ -69,7 +69,7 @@ namespace DominoTilingsZ
     and the union of all shifted dominos forms the composed tiling.
     
     This is the inverse of decomposeTiling. -/
-def composeTilings (k : ℕ) 
+@[expose] def composeTilings (k : ℕ) 
     (ts : Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'})) :
     Σ n : ℕ, Tiling (Rectangle n 2) :=
   let totalWidth := ∑ i : Fin k, (ts i).1

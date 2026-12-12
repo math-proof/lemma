@@ -12,9 +12,9 @@ private lemma main
 -- imply
   spec.expected_update spec.td_fixed_point = 0 := by
 -- proof
-  have := Random.LinearTD.NegDefAsymmA (spec := spec)
+  have := Random.LinearTD.NegDefAsymmA (s := spec)
   rw [Random.LinearTD.ExpectedUpdate.eq.ToLpAddMulVecA, LinearTDSpec.td_fixed_point, WithLp.ofLp_toLp, mulVec_neg, mulVec_mulVec, mul_inv_of_invertible, one_mulVec, neg_add_cancel, WithLp.toLp_zero]
 
 
 -- created on 2026-09-26
--- updated on 2026-11-17
+-- updated on 2026-12-11

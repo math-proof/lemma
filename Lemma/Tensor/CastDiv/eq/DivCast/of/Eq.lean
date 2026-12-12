@@ -16,6 +16,20 @@ private lemma main
 -- proof
   Cast_MapBFn.eq.MapCast.of.Eq h X n
 
+@[path]
+private lemma ndarray
+  [Div α]
+-- given
+  (h : s = s')
+  (X : NDArray α s)
+  (n : NDArray α []) :
+-- imply
+  have h := congrArg (NDArray α) h
+  cast h (X / n) = cast h X / n := by
+-- proof
+  subst s'
+  rfl
+
 
 -- created on 2025-09-21
--- updated on 2026-11-20
+-- updated on 2026-12-12

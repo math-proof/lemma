@@ -2,7 +2,7 @@
 module
 
 public import Def.GroupTheory.CyclicSublattice
-public import Theorem.Int.IsCyclicSublattice.is.LeAndIsAddCyclic_AddSubgroupOf
+public import Lemma.Int.IsCyclicSublattice.is.LeAndIsAddCyclic_AddSubgroupOf
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 

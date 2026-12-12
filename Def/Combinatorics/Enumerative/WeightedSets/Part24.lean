@@ -66,7 +66,7 @@ namespace DominoTilingsZ
 
 
 /-- The tail of a tuple of faultfree tilings -/
-def faultfreeTilingsTail (k : ℕ) (hk : k ≥ 1)
+@[expose] def faultfreeTilingsTail (k : ℕ) (hk : k ≥ 1)
     (ts : Fin k → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'})) :
     Fin (k - 1) → (Σ m : ℕ, {T' : Tiling (Rectangle m 2) // isFaultfree m T'}) :=
   fun i => ts ⟨i.val + 1, by omega⟩

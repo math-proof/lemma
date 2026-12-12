@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.Bridgeless
-public import Theorem.SimpleGraph.Bridgeless
+public import Lemma.SimpleGraph.Bridgeless
 
 public section
 
@@ -17,18 +17,18 @@ example (h : G.edgeSet = ∅) : G.IsBridgeless := by
   exact he.elim
 
 example (V : Type*) : (⊥ : SimpleGraph V).IsBridgeless :=
-  isBridgeless_bot V
+  SimpleGraph.Bridgeless.isBridgeless_bot (V := V)
 
 example {V : Type*} {G : SimpleGraph V} (h : G.IsBridgeless) {e : Sym2 V}
     (he : e ∈ G.edgeSet) : ¬ G.IsBridge e :=
-  h.not_isBridge he
+  SimpleGraph.Bridgeless.not_isBridge h he
 
 example {V : Type*} {G : SimpleGraph V} (h : ∀ e ∈ G.edgeSet, ¬ G.IsBridge e) :
     G.IsBridgeless :=
-  IsBridgeless.mk h
+  SimpleGraph.Bridgeless.mk h
 
 example {V : Type*} {G : SimpleGraph V} :
     G.IsBridgeless ↔ ∀ e ∈ G.edgeSet, ¬ G.IsBridge e :=
-  isBridgeless_iff
+  SimpleGraph.Bridgeless
 
 end SimpleGraph

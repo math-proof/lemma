@@ -399,24 +399,21 @@ K^{R}_{i} = R(i)\,@\,K_{i}.
 **定理 8.4**（相对 softmax，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)）。Lean 陈述不含温度因子：它以上式中的 \(\tilde Q=Q/\sqrt{d+d}\) 为输入，即缩放先作用于 query 再调用引理。在定义 8.2 下，上式等于
 
 \[
-\Biggl[
-i < n,\;
-j < d+d
-\Biggr]
+\Biggl[i < n\Biggr]\Biggl[j < d+d\Biggr]
 \frac{
 \sum_{k}
 V_{k,j}\,
-\exp\Bigl(
-Q_{i} @ \bigl(\mathrm{Rel}(i,k)\,@\,K_{k}\bigr)
+e^{\bigl(
+Q_{i} @ (\mathrm{Rel}(i,k)\,@\,K_{k})
 \big/\sqrt{d+d}
-\Bigr)
+\bigr)}
 }{
-\sum\exp\Bigl(
-\bigl(R(i)\,@\,Q_{i}\bigr)
+\sum e^{\bigl(
+(R(i)\,@\,Q_{i})
 @
 (K^{R})^{\top}
 \big/\sqrt{d+d}
-\Bigr)
+\bigr)}
 },
 \]
 
@@ -435,7 +432,7 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 证明是按堆展开 softmax（[Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS)），再在每个分子项上对 \((i,k)\) 用定理 8.1、对所得角差用引理 8.3。对 \(Q,K,V\) 无额外假设。
 
-两点簿记与 Lean 陈述完全对齐。第一，\(\mathrm{Rel}\) 用 \(R\) 绑定，不再第二次写出 `rotaryMatrix`，故相对矩阵定义上就是旋转矩阵或其转置。第二，配分函数不用 \(\mathrm{Rel}\) 改写：它仍是 \(\sum\exp\bigl((R(i)@Q_{i})@(K^{R})^{\top}/\sqrt{d+d}\bigr)\)。两种形式由同一配对相等，但已认证的恒等式只改写乘 \(V\) 的那些权重。
+两点簿记与 Lean 陈述完全对齐。第一，\(\mathrm{Rel}\) 用 \(R\) 绑定，不再第二次写出 `rotaryMatrix`，故相对矩阵定义上就是旋转矩阵或其转置。第二，配分函数不用 \(\mathrm{Rel}\) 改写：它仍是 \(\sum e^{(R(i)@Q_{i})@(K^{R})^{\top}/\sqrt{d+d}}\)。两种形式由同一配对相等，但已认证的恒等式只改写乘 \(V\) 的那些权重。
 
 这就是「RoPE 是相对位置编码」的含义：旋转作用之后，每个未归一化权重是未旋转 query 与只依赖 \(k-i\) 的矩阵所旋转的 key 的普通内积。交错布局上同一归约处处由共轭得到（[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)，[Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)）。
 

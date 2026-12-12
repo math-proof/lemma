@@ -72,13 +72,13 @@ variable {N : ℕ}
 /-- The embedding from the domain of T to the domain of col_{≥1}(T).
 
     Since every cell in Y(λ/μ) has column ≥ 1, this is a natural inclusion. -/
-def embedColGeqOne {lam mu : Fin N → ℕ} :
+@[expose] def embedColGeqOne {lam mu : Fin N → ℕ} :
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} →
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ 1} :=
   fun c => ⟨c.val, ⟨c.prop, skewYoungDiagram_col_pos c⟩⟩
 
 /-- The projection from the domain of col_{≥1}(T) to the domain of T. -/
-def embedFromColGeqOne {lam mu : Fin N → ℕ} :
+@[expose] def embedFromColGeqOne {lam mu : Fin N → ℕ} :
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu ∧ c.2 ≥ 1} →
     {c : Fin N × ℕ // c ∈ skewYoungDiagram lam mu} :=
   fun c => ⟨c.val, c.prop.1⟩

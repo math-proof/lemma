@@ -67,7 +67,7 @@ namespace DominoTilingsZ
 
 
 /-- Shift a domino by a negative offset (for decomposition) -/
-def Domino.shiftNeg (d : Domino) (offset : ℕ) : Domino :=
+@[expose] def Domino.shiftNeg (d : Domino) (offset : ℕ) : Domino :=
   d.shift (-(offset : ℤ))
 
 end DominoTilingsZ

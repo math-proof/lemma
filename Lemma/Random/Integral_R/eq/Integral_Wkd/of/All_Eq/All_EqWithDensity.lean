@@ -2,13 +2,13 @@ import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Map.eq.BindStageK.of.All_EqWithDensity
-import Lemma.Random.Map.eq.BindK.of.All_EqWithDensity
+import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
+import Lemma.Random.Map_Fun.eq.K_MapCirc
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.EqMapStageK_Circ.Measure
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
-import Lemma.Random.Measurable_Wkd.of.All_Measurable_Prob
+import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -31,7 +31,7 @@ private lemma map_s0_eq_init
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
   have : (M θ).map (s 0) = ((M θ).map (fun ω ↦ ω 0)).map (fun z ↦ z.2.1) := by
     rw [Measure.map_map measurable_snd.fst (measurable_pi_apply 0)]; rfl
-  rw [this, Map.eq.BindStageK.of.All_EqWithDensity,
+  rw [this, Map_Fun.eq.StageK_Circ_Init,
     EqMapStageK_Circ.Measure]
 
 /-- `κ.comap f ∘ₘ μ = κ ∘ₘ (μ.map f)`. -/
@@ -64,7 +64,7 @@ private lemma map_s_succ
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
   set a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω ↦ (ω t).2.2
   set μ := (M θ).map (fun ω ↦ ω t)
-  have hK := Map.eq.BindK.of.All_EqWithDensity (M := M) θ t
+  have hK := Map_Fun.eq.K_MapCirc (M := M) θ t
   have hmap :
     (M θ).map (s (t + 1)) =
       ((M θ).map (fun ω ↦ ω (t + 1))).map (fun z ↦ z.2.1) := by
@@ -107,7 +107,7 @@ private lemma integral_Wkd_map_s
     rw [map_s0_eq_init h₀, zero_add]
   | succ t ih =>
     have hmeas : Measurable (M.Wkd R θ k) :=
-      Measurable_Wkd.of.All_Measurable_Prob hπ R θ k
+      MeasurableWkd.All_MeasurableFun_Prob hπ R θ k
     have hbd : ∀ y, ‖M.Wkd R θ k y‖ ≤ |R| := fun y =>
       NormWkd.le.Abs_R (M := M) R θ k y
     have hlaw := map_s_succ (M := M) h₀ θ t
@@ -227,4 +227,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12
