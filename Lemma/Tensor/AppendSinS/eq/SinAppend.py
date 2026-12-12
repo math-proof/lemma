@@ -9,13 +9,13 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n = Symbol(positive=True, integer=True)
     A, B, C, D = Symbol(shape=(n, n), real=True)
     Eq << apply(BlockMatrix([[Sin(A), Sin(B)], [Sin(C), Sin(D)]]))
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.SinAppend.eq.AppendSinS)
+    Eq << Eq[-1].this.rhs.apply(Matrix.SinVstack.eq.Vstack_Sin)
 
 
 if __name__ == '__main__':

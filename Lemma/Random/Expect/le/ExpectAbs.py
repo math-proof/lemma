@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Int.GeAbs.apply(f(x.bvar))
 
-    Eq << Random.LeExpect.of.Le.apply(Eq[-1], (x,), (θ,))
+    Eq << Random.LeIntegralS.Integrable.Integrable.All_Le.apply(Eq[-1], (x,), (θ,))
 
 
 

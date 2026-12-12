@@ -68,9 +68,9 @@ def prove(Eq):
 
     Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq.xy_nonzero_assumption, [k, k])
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq.x_independence)
+    Eq << Random.Indep.Indep_Joint.apply(Eq.x_independence)
 
-    Eq << Random.IndepJoint.of.Indep.Indep_Joint.apply(Eq[-1], Eq.xy_independence)
+    Eq << Random.IndepJoint.Indep_Joint.Indep.apply(Eq[-1], Eq.xy_independence)
 
     Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[-1], Eq[0])
 
@@ -96,7 +96,7 @@ def prove(Eq):
 
     Eq.recursion = Eq.recursion.subs(Eq.first_order_markov_assumption)
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq.x_independence, wrt=y[:k])
+    Eq << Random.Indep.Indep_Joint.apply(Eq.x_independence, wrt=y[:k])
 
     Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq.y_joint_y_historic, Eq[-1])
 

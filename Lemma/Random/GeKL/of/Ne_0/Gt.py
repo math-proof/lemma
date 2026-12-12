@@ -28,7 +28,7 @@ def prove(Eq):
 
     # notes: it is illegal to access x[n:m] because it is not proven to be existent due to indexOutOfBound error
     # we can only access it through a proven result that containing the expression we want
-    Eq << Random.GeKL.of.Ne_0.Ne_0.pdf.apply(Eq[-4], Eq[-2], Eq[-1].lhs.arg.lhs)
+    Eq << Measure.KlDivMapS_Fst.le.KlDiv.apply(Eq[-4], Eq[-2], Eq[-1].lhs.arg.lhs)
 
     Eq << Random.ArgsIndentedEqBrace_Inter_BraceCond_All_Eq.Lt.apply(Eq[2], Eq[0].lhs)
 

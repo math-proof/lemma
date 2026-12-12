@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(self, *vars):
-    from Lemma.Random.Expect_Cond.eq.Expect.of.Integrable.Measurable.joint import rewrite
+    from Lemma.Random.Expect_Expect_Cond.eq.Expect.Integrable.Measurable.Measurable import rewrite
     return Equal(self, rewrite(self, *vars))
 
 

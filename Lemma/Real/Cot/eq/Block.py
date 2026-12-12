@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(self):
-    from Lemma.Tensor.SinAppend.eq.AppendSinS import rewrite
+    from Lemma.Matrix.SinVstack.eq.Vstack_Sin import rewrite
     return Equal(self, rewrite(Cot, self))
 
 

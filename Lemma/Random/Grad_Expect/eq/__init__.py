@@ -1,1 +1,1 @@
-from . import Expect_DotPow_Fun_Expect
+from . import Expect_DotFun

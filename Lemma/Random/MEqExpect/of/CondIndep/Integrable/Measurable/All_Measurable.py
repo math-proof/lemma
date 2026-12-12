@@ -20,7 +20,7 @@ def prove(Eq):
     Eq << apply(
         Equal(r[t] | s[:t], r[t])) # history-irrelevant conditional independence assumption
 
-    Eq << Random.IndepGetSlice.of.IndepGet.infty.apply(Eq[0])
+    Eq << Random.All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable.infty.apply(Eq[0])
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0])
 

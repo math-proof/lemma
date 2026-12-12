@@ -22,7 +22,7 @@ def prove(Eq):
     n = Symbol(integer=True, positive=True)  # total time step
     Eq << apply(Equal(s[k] | s[:k], s[k] | s[k - 1]), n)
 
-    Eq << Random.EqProb.of.Eq.apply(Eq[0], simplify=False)
+    Eq << Random.Prob.Eq.apply(Eq[0], simplify=False)
 
     Eq << Finset.EqProd.of.Eq.apply(Eq[-1], (k, 1, n + 1))
 

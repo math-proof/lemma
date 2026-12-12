@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(eq, Q_def, V_def, A_def, lt):
-    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
+    from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, Q_st_var, V_st_var, A_st_var = extract_QVA(eq, Q_def, V_def, A_def, lt)
     return Equal(γ ** Stack[t](t) @ Derivative[π](Expectation[r, a:π](r)),
                  γ ** Stack[t](t) @ Stack[t](Expectation[a:π, s](Derivative[π](log(Pr[a:π](a[t].random_argument | s[t].random_argument))) * A_st_var._subs(s[t].bvar, s[t])._subs(a[t].bvar, a[t]))))
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq.hypothesis = Eq[-1].this.find(Expectation[Mul[NegativeOne]]).apply(Random.ExpectMul.eq.Mul_Expect)
 
-    Eq << Eq.hypothesis.rhs.find(-~Expectation).this.apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable.joint, s[t])
+    Eq << Eq.hypothesis.rhs.find(-~Expectation).this.apply(Random.Expect_Expect_Cond.eq.Expect.Integrable.Measurable.Measurable, s[t])
 
     Eq << Eq[-1].this.find(Expectation[~Expectation]).apply(Random.ExpectMul.eq.Mul_Expect)
 

@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq, Q_def, V_def, A_def, π_quote=None):
-    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
+    from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, Q_st_var, V_st_var, A_st_var = extract_QVA(eq, Q_def, V_def, A_def)
     assert π_quote.shape == π.shape
     return Equal(γ ** Stack[t](t) @ (Expectation[r, a:π_quote](r) - Expectation[r, a:π](r)),
@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum[~Expectation]).simplify()
 
-    Eq << Eq[-1].this.find(Sum[~Expectation]).apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable)
+    Eq << Eq[-1].this.find(Sum[~Expectation]).apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable)
 
     Eq << Eq[-1].this.find(Sum[Expectation]).apply(Random.Sum_Expect.eq.ExpectSum)
 
@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum[Mul[~Expectation]]).simplify()
 
-    Eq << Eq[-1].this.find(Sum[Mul[~Expectation]]).apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable)
+    Eq << Eq[-1].this.find(Sum[Mul[~Expectation]]).apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable)
 
     Eq << Eq[-1].this.find(Sum).apply(Finset.SumIco.eq.Sum_UFnAdd, -1)
 
@@ -91,7 +91,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Expectation[MatMul]).apply(Random.ExpectDot.eq.Dot_Expect)
 
-    Eq << Eq[-1].this.find(Expectation[Expectation]).apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable)
+    Eq << Eq[-1].this.find(Expectation[Expectation]).apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable)
 
     Eq << Eq[-1].this.rhs.find(MatMul[~Stack]).apply(Tensor.Stack_PowGetS.eq.Pow)
 

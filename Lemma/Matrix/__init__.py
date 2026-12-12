@@ -20,7 +20,6 @@ from . import XEqProperty_OfFun_ExpSub_Mul__OdotProperty_OfFun_Exp
 from . import MulT_Rotary
 from . import DotSoftmaxAdd_Mul_Infty
 from . import MulSoftmaxDivMul_T_Sqrt
-from . import MulRotary
 from . import MulTRotary
 from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
 from . import XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice
@@ -28,4 +27,9 @@ from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDiv
 from . import BandPart
 from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_SliceAdd
 from . import MulSoftmaxMul_TStack_MulVecGetS
+from . import MulVecRotary
 from . import HEqualMulVecRotary
+from . import EqVstackHstackS
+from . import SinVstack
+from . import CosVstack
+from . import MulT_RotarySMul

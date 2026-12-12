@@ -3,15 +3,16 @@ from util import *
 
 @apply(given=True)
 def apply(eq_theta, eq_R):
-    from Lemma.Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge import extract
+    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract
     Rk, d, alpha, θ, b, k, i, *_ = extract(eq_theta, eq_R)
     Ri = Rk.subs(k, i)
     return Equal(Ri.T, Ri ^ -1)
 
 @prove
 def prove(Eq):
-    from Lemma.Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge import rotary_matrix
-    from Lemma import Tensor
+    from Lemma import Real
+    from Lemma.Real.MulT_Rotary.eq.RotarySub import rotary_matrix
+    from Lemma import Tensor, Matrix
 
     # n denotes sequence length (seq_length)
     # b denotes 10000
@@ -28,13 +29,13 @@ def prove(Eq):
     λ = Symbol(real=True)
     Eq << apply(*rotary_matrix(R, θ, d, b, k, i, λ))
 
-    Eq << Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge.transpose.apply(*Eq[:2], t)
+    Eq << Real.MulT_Rotary.eq.RotarySub.transpose.apply(*Eq[:2], t)
 
     Eq << Eq[-1].subs(t, i).subs(k, i)
 
     Eq << Eq[1].subs(k, 0).subs(Eq[0].subs(k, 0))
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.AppendHstackS.eq.Eye)
+    Eq << Eq[-1].this.rhs.apply(Matrix.EqVstackHstackS)
 
     Eq << Eq[-3].subs(Eq[-1])
 

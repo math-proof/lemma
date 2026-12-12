@@ -20,12 +20,9 @@ from . import KL
 from . import Sum
 from . import Var
 from . import Eq_0
-from . import Imp
 from . import Grad
 from . import ReducedSum
 from . import Dot
-from . import GeExpect
-from . import LeExpect
 from . import Ne_0
 from . import Subs_Grad_KL
 from . import Sup
@@ -38,7 +35,6 @@ from . import Lim
 from . import Eq_Prob
 from . import Prob
 from . import ProbEqAdd
-from . import EqProb
 from . import KLProbSConditioned
 from . import ProbGeAbs
 from . import ExpectGradLogProb
@@ -52,8 +48,6 @@ from . import Prod_ProbCond
 from . import ProbCond
 from . import All_Imp_Ne0ProbCond
 from . import All_ImpNe0ProbCond
-from . import IndepGetSlice
-from . import IndepGetAdd
 from . import IndepJoint
 from . import All_EqProbCondJoint
 from . import Indep_Joint
@@ -67,11 +61,9 @@ from . import Zero
 from . import Eq_Sub_MulMul
 from . import GradExpectDotPow_Id
 from . import HasLawAdd
-from . import NeProb_0
 from . import Lim_ProbLtAbsSubDivSum
 from . import Expect_Mul
 from . import Expect_Mul_Sub1DivProbS
-from . import Expect_Cond
 from . import MEqExpect
 from . import MulProbS_Cond
 from . import Prob_Cond
@@ -117,4 +109,11 @@ from . import EqSum_Deriv
 from . import MulGetSPiCond
 from . import MEqProb
 from . import ArgsIndentedEqBrace_Inter_BraceCond_All_Eq
-from . import FunctionNe_0Eq_Expect_Cond
+from . import ImpNe_0Eq_Expect
+from . import All_Indep_JointFun
+from . import All_IndepJointSFun
+from . import Expect_Expect_Cond
+from . import GeExpectS
+from . import NeProb_Get_Slice_0
+from . import LeIntegralS
+from . import EqCovariance

@@ -24,7 +24,7 @@ def prove(Eq):
     Eq.eq_var = Eq[-1].this.find(Sum[2]).apply(Finset.Sum_Add.eq.AddSumS)
 
     j, i = Eq.eq_var.find(Sum[2]).variables
-    Eq << Random.Imp.Eq_0.Cov.of.Eq_Conditioned.apply(Eq[0], j)
+    Eq << Random.EqCovariance.MemLp_2Pi.MemLp_2Pi.Indep.Ne.apply(Eq[0], j)
 
     Eq.infer = Eq[-1].subs(n, i)
 

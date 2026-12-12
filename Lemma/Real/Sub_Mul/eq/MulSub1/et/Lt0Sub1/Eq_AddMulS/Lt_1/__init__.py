@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Bool.Eq.of.Eq.Eq.apply(Eq[2], Eq[-1])
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq[0], 1)
+    Eq << Random.Indep.Indep_Joint.apply(Eq[0], 1)
 
     Eq << Real.Sub_Mul.eq.MulSub1.et.Lt0Sub1.Eq_AddMulS.Lt_1.v_function.apply(Eq[-1], γ, t)
 

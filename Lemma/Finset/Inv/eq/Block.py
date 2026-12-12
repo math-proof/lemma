@@ -27,7 +27,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n, k, l = Symbol(integer=True, positive=True)
     # X = Symbol(real=True, shape=(n - k - l, l))
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << (Eq[0].lhs.find(BlockMatrix) @ Eq[0].rhs).this.apply(Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS, True)
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.AppendHstackS.eq.Eye)
+    Eq << Eq[-1].this.rhs.apply(Matrix.EqVstackHstackS)
 
     Eq << Tensor.EqInv.of.Eq_Dot.apply(Eq[-1], left=True)
 

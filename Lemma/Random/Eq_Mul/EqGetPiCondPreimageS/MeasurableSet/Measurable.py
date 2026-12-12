@@ -15,7 +15,7 @@ def prove(Eq):
     x, y = Symbol(real=True, random=True)
     Eq << apply(Equal(x | y, x))
 
-    Eq << Random.EqProb.of.Eq.apply(Eq[0], simplify=False)
+    Eq << Random.Prob.Eq.apply(Eq[0], simplify=False)
 
     Eq << Eq[-1].this.lhs.apply(Random.All_EqProb_Cond.SinglePSpacePi)
 

@@ -21,13 +21,13 @@ def prove(Eq):
     Eq << apply(
         Equal(r[t] | s[:t], r[t])) # history-irrelevant conditional independence assumption
 
-    Eq << Random.IndepGetSlice.of.IndepGet.infty.apply(Eq[0])
+    Eq << Random.All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable.infty.apply(Eq[0])
 
     Eq << Eq[-1].subs(t, t + 1)
 
     Eq << Eq[-1].this.find(Equal).apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq[-1], s[t])
+    Eq << Random.Indep.Indep_Joint.apply(Eq[-1], s[t])
 
 
 

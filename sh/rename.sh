@@ -9,6 +9,15 @@
 #              changes and the SQL, touch neither the repo nor the database.
 #   -u USER    value of the `user` column (default: basename of the repo, as get_user()).
 #   --no-db    rename the files only, leave the MySQL tables alone.
+#   --windows-root P
+#              Windows path for the repo root when it is accessed through a shorter
+#              subst drive (for example 'X:\' for `subst X: E:\github\py`).
+#   --path-limit N
+#              maximum Windows path characters (default: 259; use 32767 only when
+#              Windows long paths are enabled).
+#
+# The script refuses to start if a file it would create or rewrite exceeds the
+# Win32 MAX_PATH limit.  The check runs before any file or database mutation.
 #
 # What it does (same cases as rename.php):
 #   * NEW already a package   -> OLD's code is merged into NEW/__init__.py
@@ -28,17 +37,21 @@ USER_NAME=$(basename "$ROOT")
 DB=axiom
 DRY=0
 USE_DB=1
+WINDOWS_ROOT=${RENAME_WINDOWS_ROOT:-}
+PATH_LIMIT=${RENAME_PATH_LIMIT:-259}
 
 log() { echo "$*" >&2; }
 die() { echo "error: $*" >&2; [ -n "${SCRATCH:-}" ] && rm -rf "$SCRATCH"; exit 1; }
 
-usage() { sed -n '2,22p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,21p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 ARGS=()
 while [ $# -gt 0 ]; do
   case "$1" in
     -n|--dry-run) DRY=1 ;;
     --no-db) USE_DB=0 ;;
+    --windows-root) shift; WINDOWS_ROOT=${1:?--windows-root needs a path} ;;
+    --path-limit) shift; PATH_LIMIT=${1:?--path-limit needs a number} ;;
     -u|--user) shift; USER_NAME=${1:?-u needs a value} ;;
     -h|--help) usage 0 ;;
     --) shift; ARGS+=("$@"); break ;;
@@ -63,6 +76,104 @@ for m in "$OLD" "$NEW"; do
 done
 [ "$OLD" != "$NEW" ] || die "old and new names are the same"
 case "$NEW." in "$OLD."*) [ -d "$LEMMA/${OLD//.//}" ] || true ;; esac
+
+# ------------------------------------------------- Windows MAX_PATH preflight
+# The files below may not exist yet: compute their prospective absolute Windows
+# names from the repo root and reject them before creating directories, moving
+# files, or touching the database.  Win32 MAX_PATH is 260 including the NUL.
+[[ $PATH_LIMIT =~ ^[1-9][0-9]*$ ]] || die "--path-limit must be a positive integer (got '$PATH_LIMIT')"
+
+windows_repo_root() {
+  local real_root win rest drive
+  if [ -n "$WINDOWS_ROOT" ]; then
+    win=$WINDOWS_ROOT
+  else
+    real_root=$(cd "$ROOT" && pwd -P)
+    case "$real_root" in
+      [A-Za-z]:[\\/]*|\\\\*)
+        win=$real_root
+        ;;
+      *)
+        if command -v wslpath >/dev/null 2>&1; then
+          win=$(wslpath -w "$real_root" 2>/dev/null) || win=
+        elif command -v cygpath >/dev/null 2>&1; then
+          win=$(cygpath -w "$real_root" 2>/dev/null) || win=
+        fi
+        ;;
+    esac
+    if [ -z "${win:-}" ]; then
+      # Fallback for /mnt/<drive>/... when wslpath/cygpath is unavailable.
+      case "$real_root" in
+        /mnt/?/*|/mnt/?)
+          rest=${real_root#/mnt/}
+          drive=${rest%%/*}
+          if [ ${#drive} -eq 1 ]; then
+            rest=${rest#"$drive"}
+            rest=${rest#/}
+            win="${drive^^}:\\${rest//\//\\}"
+          fi
+          ;;
+      esac
+    fi
+  fi
+  [ -n "${win:-}" ] || return 1
+  win=${win//\//\\}
+  [[ $win == *\\ ]] || win+='\'
+  printf '%s' "$win"
+}
+
+PATH_CHECKED=0
+PATH_MAX_LEN=0
+WIN_ROOT=$(windows_repo_root) || WIN_ROOT=''
+if [ -z "$WIN_ROOT" ] && { [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /proc/version 2>/dev/null; }; then
+  die "cannot convert '$ROOT' to a Windows path; pass --windows-root (for example --windows-root 'E:\\github\\py\\')"
+fi
+
+check_windows_path() { # $1 = path relative to repo root, $2 = description
+  local rel=$1 kind=$2 win
+  [ -n "$WIN_ROOT" ] || return 0
+  rel=${rel#./}
+  rel=${rel#/}
+  win="$WIN_ROOT${rel//\//\\}"
+  PATH_CHECKED=$((PATH_CHECKED + 1))
+  if [ "${#win}" -gt "$PATH_MAX_LEN" ]; then
+    PATH_MAX_LEN=${#win}
+  fi
+  if [ "${#win}" -gt "$PATH_LIMIT" ]; then
+    cat >&2 <<EOF
+error: Windows path too long for $kind:
+  ${#win} characters (limit $PATH_LIMIT)
+  $win
+No files or database rows were changed.
+Use a shorter Lean/py target path, or access the repo through a short subst drive:
+  subst X: E:\\github\\py
+  sh/rename.sh --windows-root 'X:\\' OLD NEW
+Alternatively enable Windows long paths and pass --path-limit 32767.
+EOF
+    exit 1
+  fi
+}
+
+check_init_ancestors() { # $1 = module
+  local mod=$1 parts prefix='' i
+  IFS=. read -r -a parts <<< "$mod"
+  for ((i = 0; i < ${#parts[@]} - 1; i++)); do
+    if [ -n "$prefix" ]; then prefix+='.'; fi
+    prefix+=${parts[i]}
+    check_windows_path "Lemma/${prefix//.//}/__init__.py" "package initializer for $prefix"
+  done
+}
+
+if [ -n "$WIN_ROOT" ]; then
+  new_rel=${NEW//.//}
+  if [ -f "$LEMMA/$new_rel/__init__.py" ]; then
+    check_windows_path "Lemma/$new_rel/__init__.py" "target package $NEW"
+  else
+    check_windows_path "Lemma/$new_rel.py" "target module $NEW"
+  fi
+  check_init_ancestors "$NEW"
+  log "Windows path preflight: $PATH_CHECKED target Python paths checked; longest $PATH_MAX_LEN <= $PATH_LIMIT"
+fi
 
 # ---------------------------------------------------------------- database
 mysql_run() { # $1 = sql

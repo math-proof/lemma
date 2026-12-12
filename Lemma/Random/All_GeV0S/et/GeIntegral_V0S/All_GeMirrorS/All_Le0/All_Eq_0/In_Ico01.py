@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq, Q_def, V_def, MDV_def, ge):
-    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
+    from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, Q_st_var, V_st_var = extract_QVA(eq, Q_def, V_def)
     (((S[Q_st_var._subs(a[t].bvar, a[t])], S[s[t].as_boolean()]), (a, π_quote)), ((S[Pr[a:π_quote](a[t] | s[t])], S[Pr[a:π](a[t] | s[t])]), S[Pr[π, π_quote](s[t])], S[Pr[s:π](s[t])])), MDV_st_var = MDV_def.of(Equal[Expectation[Conditioned] - KL * Expr / Expr])
     S[MDV_st_var], S[MDV_st_var._subs(π_quote, π)] = ge.of(Expr >= Expr)
@@ -33,13 +33,13 @@ def prove(Eq):
 
     Eq << Nat.Ge.given.Ge_0.apply(Eq.ge_VF)
 
-    Eq.VQ, Eq.VV, Eq.QV = Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1.apply(*Eq[:3])
+    Eq.VQ, Eq.VV, Eq.QV = Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico.apply(*Eq[:3])
 
     Eq.Q_quote = Eq[1].subs(π, π_quote)
 
     Eq.V_quote = Eq[2].subs(π, π_quote)
 
-    Eq.VQ_quote, Eq.VV_quote, Eq.QV_quote = Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1.apply(Eq[0], Eq.Q_quote, Eq.V_quote)
+    Eq.VQ_quote, Eq.VV_quote, Eq.QV_quote = Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico.apply(Eq[0], Eq.Q_quote, Eq.V_quote)
 
     Eq << Eq[3].subs(π_quote, π)
 
@@ -115,13 +115,13 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.find(MatMul).apply(Random.Dot.eq.Expect), Eq[-1].this.find(MatMul).apply(Random.Dot.eq.Expect)
 
-    Eq <<= Eq[-2].this.rhs.apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable), Eq[-1].this.rhs.apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable)
+    Eq <<= Eq[-2].this.rhs.apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable), Eq[-1].this.rhs.apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable)
 
     Eq <<= Eq[-2].this.rhs.apply(Random.ExpectDot.eq.Dot_Expect), Eq[-1].this.rhs.apply(Random.ExpectDot.eq.Dot_Expect)
 
     Eq << Eq.ge_VF.subs(t, 0)
 
-    Eq << Random.GeExpect.of.Ge.apply(Eq[-1], (s[0],))
+    Eq << Random.GeExpectS.Ge.apply(Eq[-1], (s[0],))
 
     Eq << Eq[-1].subs(Eq[-3], Eq[-4])
 

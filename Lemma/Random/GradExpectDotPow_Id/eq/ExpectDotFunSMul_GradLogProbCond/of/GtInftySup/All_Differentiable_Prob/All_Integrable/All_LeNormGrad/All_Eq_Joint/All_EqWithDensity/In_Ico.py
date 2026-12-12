@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(eq, V_def, lt_dV, lt_V):
-    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
+    from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, V_st_var = extract_QVA(eq, None, V_def, None, lt_dV)
 
     S[V_st_var], [S[s[t].bvar]], [S[t]] = lt_V.of(Sup[Abs] < Infinity)
@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Expectation).apply(Random.ExpectMul.eq.Mul_Expect)
 
-    Eq << Eq[-1].find(-~Expectation).this.apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable.joint, s[t])
+    Eq << Eq[-1].find(-~Expectation).this.apply(Random.Expect_Expect_Cond.eq.Expect.Integrable.Measurable.Measurable, s[t])
 
     Eq << Eq[-1].this.find(Expectation[~Expectation]).apply(Random.ExpectMul.eq.Mul_Expect)
 

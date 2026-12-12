@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq, V_def, lt):
-    from Lemma.Random.FunctionNe_0Eq_Expect_Cond.et.FunctionNe_0Eq_Expect_CondAdd_Eq.et.MEq_Expect_CondAdd.All_Eq_Expect_CondDotPow_Get_Slice_Eq.All_Eq_Expect_CondDotPow_Get_Slice.CondIndepGet_SliceAdd_Joint.All_Measurable.LtGet_Abs_Infty.All_Measurable.In_Ico1 import extract_QVA
+    from Lemma.Random.ImpNe_0Eq_Expect.et.ImpNe_0Eq_Expect_CondEq.et.MEq_Expect_Cond.All_Eq_Expect_CondDotPow_Get_Eq.All_Eq_Expect_CondDotPow_Get.CondIndepGet_SliceJoint.All_Measurable.LtInfty.All_Measurable.In_Ico import extract_QVA
     s, a, r, [π], γ, t, V_st_var = extract_QVA(eq, None, V_def, None, lt)
     At = r[t] + γ * V_st_var._subs(s[t].bvar, s[t + 1]) - V_st_var._subs(s[t].bvar, s[t])
     return Equal(γ ** Stack[t](t) @ Derivative[π](Expectation[r, a:π](r)),
@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Mul[Expectation]).apply(Random.Mul_Expect.eq.ExpectMul)
 
-    Eq << Eq[-1].this.find(Expectation[Expectation]).apply(Random.Expect_Cond.eq.Expect.of.Integrable.Measurable)
+    Eq << Eq[-1].this.find(Expectation[Expectation]).apply(Random.Expect_Expect_Cond.eq.Expect.Integrable_Pi.Measurable)
 
 
 

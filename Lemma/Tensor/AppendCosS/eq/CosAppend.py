@@ -9,13 +9,13 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n = Symbol(positive=True, integer=True)
     A, B, C, D = Symbol(shape=(n, n), real=True)
     Eq << apply(BlockMatrix([[Cos(A), Cos(B)], [Cos(C), Cos(D)]]))
 
-    Eq << Eq[-1].this.rhs.apply(Tensor.CosAppend.eq.AppendCosS)
+    Eq << Eq[-1].this.rhs.apply(Matrix.CosVstack.eq.Vstack_Cos)
 
 
 if __name__ == '__main__':

@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq_R, x):
-    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import extract
+    from Lemma.Matrix.MulVecRotary.eq.Stack_IteEqMod_20_AddMulSGet import extract
     (Ri, d), b, (i, j, k) = extract(eq_R)
     return Equal(
         Ri.T @ x,
@@ -16,7 +16,7 @@ def apply(eq_R, x):
 @prove
 def prove(Eq):
     from Lemma import Set, Bool, Tensor, Nat, Int, Finset
-    from Lemma.Matrix.MulRotary.eq.Fun_IteEqModular_20SubMulS__AddMulSGet import rotary_matrix
+    from Lemma.Matrix.MulVecRotary.eq.Stack_IteEqMod_20_AddMulSGet import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
     n, b = Symbol(integer=True, positive=True)

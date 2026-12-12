@@ -74,7 +74,7 @@ def prove(Eq):
     Eq.eq_expect = Eq[-1].this.rhs.apply(Real.Integral.limits.separate)
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0]).subs(t, t + 1)
-    Eq << Random.NeProb_0.of.NeProb_0.Le.apply(Eq[-1], slice(t, t + 2))
+    Eq << Random.NeProb_Get_Slice_0.NeProb_Get_Slice_0.Le.apply(Eq[-1], slice(t, t + 2))
     Eq << Eq[-1].this.find(Equal[Sliced]).apply(Tensor.Eq.Is.GetSlice.Get)
     Eq << Random.All_IndepJointFun.All_Indep_Fun.All_Measurable.All_Measurable.apply(Eq[0])
 

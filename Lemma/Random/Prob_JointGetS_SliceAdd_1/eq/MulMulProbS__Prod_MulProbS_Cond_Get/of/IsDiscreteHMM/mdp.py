@@ -57,7 +57,7 @@ def apply(s_independence_assumption, a_independence_assumption, r_independence_a
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Tensor, Nat, Finset
+    from Lemma import Random, Tensor, Nat, Finset, Measure
 
     b, d, L = Symbol(domain=Range(2, oo))
     s = Symbol(shape=(L + 1, b), real=True, random=True)
@@ -86,7 +86,7 @@ def prove(Eq):
 
     Eq.ne_zero_sar = Eq[-1].this.find(Equal[4]).apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.Ne_0.Conditioned.of.Ne_0.Ne_0.apply(Eq.ne_zero, Eq[-1])
+    Eq << Measure.NeGetPiCond.Ne_0.MeasurableSet.apply(Eq.ne_zero, Eq[-1])
 
     Eq << Random.All_EqProbCondJoint.cond.apply(Eq[-1], r[k], s[k + 1])
 
@@ -106,7 +106,7 @@ def prove(Eq):
 
     Eq.ne_zero_r, Eq.ne_zero_s = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 
-    Eq << Random.IndepJoint.of.Indep.Indep_Joint.apply(Eq[0], Eq[2])
+    Eq << Random.IndepJoint.Indep_Joint.Indep.apply(Eq[0], Eq[2])
 
     Eq << Random.All_Imp_Ne0ProbCond.apply(Eq.ne_zero_sar, a[k], s[k])
 
@@ -122,7 +122,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Pr[~And]).args[-1].apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.NeProb_0.of.NeProb_0.Le.apply(Eq.ne_zero_s, 0)
+    Eq << Random.NeProb_Get_Slice_0.NeProb_Get_Slice_0.Le.apply(Eq.ne_zero_s, 0)
 
     Eq << Random.All_EqProb_Joint.SinglePSpacePi.apply(Eq[-1], a[0], r[0], s[1])
 

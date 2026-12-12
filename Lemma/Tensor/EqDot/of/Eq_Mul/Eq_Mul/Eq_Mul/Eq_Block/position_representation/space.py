@@ -13,7 +13,7 @@ def rotary_matrix(d_r, d_c, d_z, b_r, b_c, b_z, λ_r, λ_c, λ_z, θ_r, θ_c, θ
             [Identity(d) * sin(θ),  Identity(d) * cos(θ)]]))
 
 def extract(eq_theta_r, eq_theta_c, eq_theta_z, eq_R):
-    from Lemma.Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge import extract_theta
+    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract_theta
     d_r, b_r, λ_r, θ_r, i, h = extract_theta(eq_theta_r)
     d_c, b_c, λ_c, θ_c, j, S[h] = extract_theta(eq_theta_c)
     d_z, b_z, λ_z, θ_z, k, S[h] = extract_theta(eq_theta_z)
@@ -31,7 +31,7 @@ def apply(eq_theta_r, eq_theta_c, eq_theta_z, eq_R, i_, j_, k_):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool
+    from Lemma import Tensor, Bool, Matrix, Real
 
     # n denotes sequence length (seq_length)
     # b_r, b_c denotes 10000
@@ -67,9 +67,9 @@ def prove(Eq):
     i_quote, j_quote, k_quote = Symbol(integer=True)
     Eq << apply(*rotary_matrix(d_r, d_c, d_z, b_r, b_c, b_z, λ_r, λ_c, λ_z, θ_r, θ_c, θ_z, R, i, j, k, h), i_quote, j_quote, k_quote)
 
-    Eq << Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge.apply(Eq[0], i_quote)
+    Eq << Real.MulT_Rotary.eq.RotarySub.apply(Eq[0], i_quote)
 
-    Eq << Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge.apply(Eq[1], j_quote)
+    Eq << Real.MulT_Rotary.eq.RotarySub.apply(Eq[1], j_quote)
 
     Eq << Tensor.DotAppendSHstackS.eq.AppendHstackS.apply(*Eq[-2:])
 
@@ -79,7 +79,7 @@ def prove(Eq):
 
     Eq << Eq[-3].subs(*Eq[-2:])
 
-    Eq << Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge.apply(Eq[2], k_quote)
+    Eq << Real.MulT_Rotary.eq.RotarySub.apply(Eq[2], k_quote)
 
     Eq << Tensor.DotAppendSHstackS.eq.AppendHstackS.apply(*Eq[-2:])
 
@@ -151,7 +151,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.args[1:3].apply(Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS, deep=True)
 
-    Eq << Eq[-1].this.find(BlockMatrix[2]).apply(Tensor.AppendHstackS.eq.Eye)
+    Eq << Eq[-1].this.find(BlockMatrix[2]).apply(Matrix.EqVstackHstackS)
 
     Eq.eq_matmul = Bool.Eq.of.Eq.Eq.apply(Eq.eq_matmul, Eq[-1])
 
@@ -165,8 +165,8 @@ def prove(Eq):
 
     Eq << Eq[3].subs(i, i_quote).subs(j, j_quote).subs(k, k_quote).T @ Eq[3]
 
-    Eq <<= Eq[-1].find(cos).this.apply(Tensor.CosAppend.eq.AppendCosS), Eq[-1].find(sin).this.apply(Tensor.SinAppend.eq.AppendSinS), \
-        Eq[-1].find(BlockMatrix[2]).find(cos).this.apply(Tensor.CosAppend.eq.AppendCosS), Eq[-1].find(BlockMatrix[2]).find(sin).this.apply(Tensor.SinAppend.eq.AppendSinS)
+    Eq <<= Eq[-1].find(cos).this.apply(Matrix.CosVstack.eq.Vstack_Cos), Eq[-1].find(sin).this.apply(Matrix.SinVstack.eq.Vstack_Sin), \
+        Eq[-1].find(BlockMatrix[2]).find(cos).this.apply(Matrix.CosVstack.eq.Vstack_Cos), Eq[-1].find(BlockMatrix[2]).find(sin).this.apply(Matrix.SinVstack.eq.Vstack_Sin)
 
     Eq << Eq[-5].subs(*Eq[-4:], Eq.identity)
 
@@ -186,7 +186,7 @@ def prove(Eq):
 
     Eq << Eq[3].subs(i, i - i_quote).subs(j, j - j_quote).subs(k, k - k_quote)
 
-    Eq <<= Eq[-1].find(cos).this.apply(Tensor.CosAppend.eq.AppendCosS), Eq[-1].find(sin).this.apply(Tensor.SinAppend.eq.AppendSinS)
+    Eq <<= Eq[-1].find(cos).this.apply(Matrix.CosVstack.eq.Vstack_Cos), Eq[-1].find(sin).this.apply(Matrix.SinVstack.eq.Vstack_Sin)
 
     Eq << Eq[-3].subs(*Eq[-2:], Eq.identity)
 

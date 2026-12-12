@@ -21,17 +21,17 @@ def prove(Eq):
     Eq << apply(
         Equal(r[t] | s[:t] & a[:t], r[t])) # history-irrelevant conditional independence assumption
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq[0], 0)
+    Eq << Random.Indep.Indep_Joint.apply(Eq[0], 0)
 
-    Eq << Random.IndepGetSlice.of.IndepGet.infty.apply(Eq[-1])
+    Eq << Random.All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable.infty.apply(Eq[-1])
 
-    Eq << Random.Indep.of.Indep_Joint.apply(Eq[0], 1)
+    Eq << Random.Indep.Indep_Joint.apply(Eq[0], 1)
 
-    Eq << Random.IndepGetSlice.of.IndepGet.infty.apply(Eq[-1])
+    Eq << Random.All_IndepJointSFun.All_Indep_Fun.All_Measurable.All_Measurable.infty.apply(Eq[-1])
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0])
 
-    Eq << Random.Indep_Joint.of.CondIndep.Indep.apply(Eq[-1], Eq[-2], Eq[-4])
+    Eq << Random.Indep_Joint.Indep.CondIndep.Measurable.Measurable.Measurable.apply(Eq[-1], Eq[-2], Eq[-4])
 
     Eq << Eq[-2].subs(t, t + 1)
 
