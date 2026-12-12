@@ -33,4 +33,4 @@ from . import EqVstackHstackS
 from . import SinVstack
 from . import CosVstack
 from . import MulT_RotarySMul
-from . import MulT_GetGet
+from . import MulT_Get
