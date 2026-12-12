@@ -3,7 +3,7 @@ import Lemma.Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All
 import Lemma.Random.HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
-import Lemma.Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
+import Lemma.Random.Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory PolicyGradient Random Real
 
@@ -63,7 +63,7 @@ private lemma main
   have hEq : (fun θ' => M.Q0 θ' γ sₜ aₜ) =
       fun θ' => M.rkd R sₜ aₜ + γ * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, aₜ)) := by
     funext θ'
-    exact Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
+    exact Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
       (M := M) h₄ (hQA θ' sₜ aₜ) hR
   rw [hEq]
   refine ⟨(hI.differentiableAt.const_mul γ).const_add _, ?_⟩

@@ -66,7 +66,7 @@ public import Def.v1.Atlas.ArithmeticGeometry.code.ProjectiveVarieties.Part7
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.QuadraticForms
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RationalLineCriterion
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularFunctions
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannRoch
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannRochP1
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannTheorem

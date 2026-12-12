@@ -1,6 +1,5 @@
 import Def.Fin.FinAdd
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- An even interleaved coordinate never equals an odd one. -/

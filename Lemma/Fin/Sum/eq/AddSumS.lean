@@ -1,6 +1,5 @@
 import Def.Fin.FinAdd
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- Splitting a sum over `Fin (d + d)` into its even and odd interleaved coordinates. -/

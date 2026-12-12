@@ -1,16 +1,20 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Lemma.Bool.Cast.of.SEq.Eq
 import Lemma.Bool.SEq.is.Eq
-import Lemma.List.Eq_Nil.is.EqLength_0
 import Lemma.Tensor.DataMul.eq.MulData
 import Lemma.Tensor.DataMul.eq.Mul_Data
 import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.GetMul.eq.MulGet
 import Lemma.Vector.GetMul.eq.Mul_Get
-import Instance.LinearAlgebra.Matrix.Matmul
+import Def.LinearAlgebra.Matrix.Matmul
 open List Tensor Vector Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Einsum.as.Mul_GetData_0)
+- [cast](?lemma=Tensor.Einsum.eq.Cast_Mul_GetData_0)
+-/
 @[path, cast]
 private lemma main
   [Mul α] [Add α] [Zero α]
@@ -46,5 +50,28 @@ private lemma main
   .
     simp [matmul_shape]
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (X : NDArray α s)
+  (Y : NDArray α []) :
+-- imply
+  Function.SEq (X.einsum Y).data (X * Y.data ⟨0, by simp⟩).data := by
+-- proof
+  cases s with
+  | nil =>
+    refine ⟨rfl, ?_⟩
+    apply heq_of_eq
+    funext i
+    fin_cases i
+    rfl
+  | cons n s =>
+    refine ⟨rfl, ?_⟩
+    apply heq_of_eq
+    funext i
+    rfl
+
 
 -- created on 2026-01-06
+-- updated on 2026-12-12

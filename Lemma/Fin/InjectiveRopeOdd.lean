@@ -1,6 +1,5 @@
 import Def.Fin.FinAdd
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- The odd coordinate `2t + 1` of the interleaved rotary embedding is injective. -/

@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Floor.Defs
 
 public section
 

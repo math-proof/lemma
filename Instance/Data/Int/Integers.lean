@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic
+public import Mathlib.Data.ZMod.Defs
 public import Class.Data.Int.Integers
 
 @[expose] public section

@@ -72,7 +72,7 @@ private lemma main
     rfl
   have hE : ∀ (t : ℕ) (a : Y), (0 : ℝ) < (ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ℝ) := by
     intro t a
-    have hdiv := Prob_Cond.eq.Div.of.SinglePSpace inferInstance (π := π) (x := (x t)) (y := (y t))
+    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := (x t)) (y := (y t))
       («\sf{x}» t) a
     show 0 < ((ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ENNReal)).toReal
     rw [hdiv]
@@ -83,7 +83,7 @@ private lemma main
       (ENNReal.div_lt_top (measure_ne_top _ _) (fun h0 => hne (measure_mono_null Set.inter_subset_right h0))).ne
   have hT : ∀ (i : ℕ) (a b : Y), (0 : ℝ) < (ℙ[π]((y (i + 1)) = a | (y i) = b) : ℝ) := by
     intro i a b
-    have hdiv := Prob_Cond.eq.Div.of.SinglePSpace inferInstance (π := π) (x := (y (i + 1))) (y := (y i)) a b
+    have hdiv := Prob_Cond.eq.Div.SinglePSpacePi inferInstance (π := π) (x := (y (i + 1))) (y := (y i)) a b
     show 0 < ((ℙ[π]((y (i + 1)) = a | (y i) = b) : ENNReal)).toReal
     rw [hdiv]
     have hsub : {ω | (∀ k < i + 1 + 1, (x k) ω = («\sf{x}» k)) ∧ ∀ k < i + 1 + 1, (y k) ω = (fun k => if k = i + 1 then a else b) k} ⊆ (y (i + 1)) ⁻¹' {a} ∩ (y i) ⁻¹' {b} :=
@@ -149,4 +149,4 @@ private lemma main
 
 
 -- created on 2020-12-20
--- updated on 2026-12-10
+-- updated on 2026-12-12

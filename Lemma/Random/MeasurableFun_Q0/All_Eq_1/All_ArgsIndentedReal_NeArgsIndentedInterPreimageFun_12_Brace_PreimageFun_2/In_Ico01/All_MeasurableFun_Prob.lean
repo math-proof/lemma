@@ -1,5 +1,5 @@
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
+import Lemma.Random.Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
 open MeasureTheory PolicyGradient Random
 
 
@@ -27,7 +27,7 @@ private lemma main
   have hEq : (fun z : 𝒮 × 𝒜 => M.Q0 θ γ z.1 z.2) =
       fun z => M.rkd R z.1 z.2 + γ * ∫ y, M.V0 R θ γ y ∂(M.trans z) := by
     funext z
-    exact Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
+    exact Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
       (M := M) hγ (hQA z.1 z.2) hR
   rw [hEq]
   apply (MeasurableRkd (M := M) R).add (Measurable.const_mul _ γ)

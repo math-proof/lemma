@@ -1,13 +1,4 @@
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
-import Syntax.Probability.Probability
-import Notation.Fun
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.MeasurableSpace.Embedding
-import Mathlib.MeasureTheory.MeasurableSpace.Prod
-import Mathlib.MeasureTheory.Measure.Prod
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Random Fun
 
 
@@ -128,6 +119,10 @@ private lemma SinglePSpace_Get_GetSlice_prod
     rw [← hcomp, hmapE, hlaw', hwd]
 
 /--
+attribute generated:
+- [path](?lemma=Random.Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
+- [comm](?lemma=Random.Prod_Prob_CondGetS.ae.Prob_CondGet_Slice.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
+
 Chain rule for a process prefix, conditioned on an auxiliary random variable \(Z\).
 It holds almost surely with respect to \(\pi\), as a ratio of densities against the
 reference measures of the state spaces:
@@ -137,9 +132,6 @@ reference measures of the state spaces:
 The empty product (\(n = 0\)) is \(1\) off a \(\pi\)-null set where the density of \(Z\)
 vanishes. Prefixes are taken with respect to the product reference measure on
 \(\mathrm{Fin}\, n \to \mathcal{S}\).
-attribute generated:
-- [path](?lemma=Random.Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
-- [comm](?lemma=Random.Prod_Prob_CondGetS.ae.Prob_CondGet_Slice.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
 -/
 @[path, comm]
 private lemma main

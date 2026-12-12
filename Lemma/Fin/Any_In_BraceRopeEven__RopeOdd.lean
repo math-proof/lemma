@@ -1,6 +1,5 @@
 import Def.Fin.FinAdd
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- Every coordinate of `Fin (d + d)` lies in the interleaved pair \(\{2t, 2t + 1\}\). -/

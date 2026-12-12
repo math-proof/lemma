@@ -122,7 +122,7 @@ private lemma main
       have hjoint := measure_mono_null
         (Set.inter_subset_right (s := x[i] ⁻¹' {«\sf{x}»[i]})) hmeasure
       have hzero : ℙ[π](x[i] = «\sf{x}»[i] | y[:m] = «\sf{y}»[:m]) = 0 := by
-        rw [Prob_Cond.eq.Div.of.SinglePSpace (hxy i), hjoint, ENNReal.zero_div]
+        rw [Prob_Cond.eq.Div.SinglePSpacePi (hxy i), hjoint, ENNReal.zero_div]
       dsimp only at hmul
       rw [hzero, show ℙ[π](y[:m] = «\sf{y}»[:m]) = 0 from he] at hmul
       have hn := hmul.symm

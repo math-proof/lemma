@@ -65,7 +65,8 @@ const PREFIX = {
 /** Quantifier or big operator: `∀ binder, body`, `∑ binder, body`. */
 const BINDER = {
   All: '∀',
-  Exists: '∃',
+  // `∃` is stored under the path token `Any` (`Lean_exists.pathToken`).
+  Any: '∃',
   Sum: '∑',
   Prod: '∏',
   Integral: '∫',
@@ -325,7 +326,10 @@ function infix(json) {
   const binderPrec = NUMERIC_BINDERS.has(head) ? NUMERIC_BINDER_PREC : 10;
   if (binder && children.length >= 2) {
     const [dom, ...rest] = children;
-    return { text: `${binder} ${dom.text}, ${rest.map((part) => part.text).join(', ')}`, prec: binderPrec };
+    // `∃ t : Fin d, (i ∈ s)` — parenthesize a loose body. `∀ n, Measurable …` stays bare.
+    const logical = head === 'Any' || head === 'All';
+    const body = rest.map((part) => logical && part.prec < CALL ? `(${part.text})` : part.text).join(', ');
+    return { text: `${binder} ${dom.text}, ${body}`, prec: binderPrec };
   }
   if (binder && children.length === 1) return { text: `${binder} ${children[0].text}`, prec: binderPrec };
   // Plain application is Lean juxtaposition. A nested application is an

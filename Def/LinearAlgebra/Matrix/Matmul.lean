@@ -255,7 +255,12 @@ def Tensor.einsum [Mul α] [Add α] [Zero α] (X : Tensor α s) (Y : Tensor α s
 /-- Same contraction as `Tensor.einsum`, indexed by `Fin`. -/
 def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α s) (Y : NDArray α s') :
     NDArray α (matmul_shape s s') :=
-  let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
-  let Yt : Tensor α s' := ⟨List.Vector.ofFn Y.data⟩
-  ⟨fun i => (Tensor.einsum Xt Yt).data.get i⟩
+  if h_s : s.length = 0 then
+    cast (by simp_all [matmul_shape]) (X.data ⟨0, by simp_all⟩ * Y)
+  else if h_s' : s'.length = 0 then
+    cast (by simp_all [matmul_shape]) (X * Y.data ⟨0, by simp_all⟩)
+  else
+    let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
+    let Yt : Tensor α s' := ⟨List.Vector.ofFn Y.data⟩
+    ⟨fun i => (Tensor.einsum Xt Yt).data.get i⟩
 

@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Tactic
 public import Class.Analysis.SpecialFunctions.Exponential
 
 /-!

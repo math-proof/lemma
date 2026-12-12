@@ -1,6 +1,5 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.ArithmeticGeometry.code.RegularLocalRings
+module
+public import Initialize.Tactic.Attr.Basic
 open Order ValuationSubring
 
 
@@ -8,7 +7,7 @@ open Order ValuationSubring
 [ValuationSubring.ringKrullDim_eq_coheight](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/RegularLocalRings.lean)
 -/
 @[path]
-lemma ValuationSubring.ringKrullDim_eq_coheight
+private lemma main
   [Field K]
   {R : ValuationSubring K} :
 -- imply
@@ -22,7 +21,7 @@ lemma ValuationSubring.ringKrullDim_eq_coheight
 [ValuationSubring.ringKrullDim_add_one_le_of_lt](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/RegularLocalRings.lean)
 -/
 @[path]
-lemma ValuationSubring.ringKrullDim_add_one_le_of_lt
+private lemma ringKrullDim_add_one_le_of_lt
   [Field K]
   {R₁ R₂ : ValuationSubring K}
 -- given
@@ -30,22 +29,21 @@ lemma ValuationSubring.ringKrullDim_add_one_le_of_lt
 -- imply
   ringKrullDim R₂ + 1 ≤ ringKrullDim R₁ := by
 -- proof
-  rw [R₁.ringKrullDim_eq_coheight, R₂.ringKrullDim_eq_coheight]
+  rw [main (R := R₁), main (R := R₂)]
   exact_mod_cast coheight_add_one_le h
 
 /--
 [nakayama_lemma_18_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/RegularLocalRings.lean)
 -/
 @[path]
-lemma nakayama_lemma_18_3
-  [Field K]
+private lemma nakayama
   [CommRing R]
   [IsLocalRing R]
   [AddCommGroup M]
   [Module R M]
   [Module.Finite R M]
 -- given
-  (h : (IsLocalRing.maximalIdeal R) • (⊤ : Submodule R M) = ⊤) :
+  (h : IsLocalRing.maximalIdeal R • (⊤ : Submodule R M) = ⊤) :
 -- imply
   Subsingleton M := by
 -- proof
@@ -53,8 +51,8 @@ lemma nakayama_lemma_18_3
     apply Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (IsLocalRing.maximalIdeal R)
     · exact Module.Finite.fg_top
     · rw [h]
-    · rw [IsLocalRing.jacobson_eq_maximalIdeal]
-      exact bot_ne_top
+    ·
+      simp [IsLocalRing.jacobson_eq_maximalIdeal]
   rw [subsingleton_iff_forall_eq 0]
   intro x
   have hx : x ∈ (⊤ : Submodule R M) := Submodule.mem_top
@@ -63,3 +61,4 @@ lemma nakayama_lemma_18_3
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-12

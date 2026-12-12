@@ -1,6 +1,6 @@
 import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
 import Lemma.Random.SinglePSpace.of.Measurable
-import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
+import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Notation.Probability.JointRv
 open ProbabilityTheory MeasureTheory Measure Random
 
@@ -54,11 +54,11 @@ private lemma main
       π (x ⁻¹' {u} ∩ (y, z) ⁻¹' {(v, w)}) / π ((y, z) ⁻¹' {(v, w)}) := by
     have : SinglePSpace π (x, show Ω → β × γ from (y, z)) :=
       SinglePSpace.of.Measurable (hx.prodMk (hy.prodMk hz))
-    exact Prob_Cond.eq.Div.of.SinglePSpace inferInstance u (v, w)
+    exact Prob_Cond.eq.Div.SinglePSpacePi inferInstance u (v, w)
   have hdiv₂ :
     ℙ[π](x = u | z = w) = π (x ⁻¹' {u} ∩ z ⁻¹' {w}) / π (z ⁻¹' {w}) := by
     have := hPxz
-    exact Prob_Cond.eq.Div.of.SinglePSpace inferInstance u w
+    exact Prob_Cond.eq.Div.SinglePSpacePi inferInstance u w
   rw [EqProb, hdiv₁, hdiv₂, e₁, ← Set.inter_assoc] at h
   if hB : π (y ⁻¹' {v} ∩ z ⁻¹' {w}) = 0 then
     have hT : π (x ⁻¹' {u} ∩ y ⁻¹' {v} ∩ z ⁻¹' {w}) = 0 := by
@@ -80,4 +80,4 @@ private lemma main
 
 
 -- created on 2026-10-02
--- updated on 2026-11-17
+-- updated on 2026-12-12

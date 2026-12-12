@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.TensorCategories.code.Twists.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.Twists
+public import Lemma.Category.Atlas.v1.TensorCategories.code.Twists
 
 @[expose] public section
 

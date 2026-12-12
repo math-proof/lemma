@@ -424,7 +424,8 @@ function renameModule(from, to, options = {}) {
     explicit,
     exists: (module) => isFile(destinationFileFor(module)),
   });
-  const { realDst, sublemma } = resolved;
+  const { realDst } = resolved;
+  let { sublemma } = resolved;
   let dst = resolved.dst;
   console.log('src =', src);
   if (sublemma) {

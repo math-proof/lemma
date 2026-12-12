@@ -1,6 +1,7 @@
 module
 
 public import Lemma.Nat.LtSub_1.of.Le.Gt_0
+public import Mathlib.Data.Rat.Floor
 public import Structure.Data.List.Slice
 
 @[expose] public section

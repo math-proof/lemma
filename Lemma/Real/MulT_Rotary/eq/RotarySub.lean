@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_In_BraceCastAdd__NatAdd
+import Lemma.Fin.Any_In_BraceCastAdd
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
 import Lemma.Real.Sum.eq.Add_Sum
@@ -14,7 +14,7 @@ private lemma surj
   ∀ i : Fin (d + d), (∃ t, Fin.castAdd d t = i) ∨ ∃ t, Fin.natAdd d t = i := by
 -- proof
   intro i
-  obtain ⟨t, ht⟩ := Any_In_BraceCastAdd__NatAdd i
+  obtain ⟨t, ht⟩ := Any_In_BraceCastAdd i
   obtain (h1 | h2) : (Fin.castAdd d t = i) ∨ (Fin.natAdd d t = i) := by
     simpa [Set.mem_insert_iff, Set.mem_singleton_iff, eq_comm] using ht
   ·

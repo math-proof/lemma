@@ -1,4 +1,4 @@
-import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
+import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Lemma.Random.SinglePSpace.SinglePSpace.of.SinglePSpace
 import Mathlib.MeasureTheory.Function.FactorsThrough
 import Instance.Probability.Process.HiddenMarkovSequence
@@ -24,7 +24,7 @@ and an observed feature vector \(b\), the naïve Bayes factorization is
 
 When \(\mathbb P_\pi(X=a)=0\), the joint event \(X=a\land Y=b\) is also
 null, and both sides are zero. The
-[discrete conditional probability quotient](?lemma=Random.Prob_Cond.eq.Div.of.SinglePSpace)
+[discrete conditional probability quotient](?lemma=Random.Prob_Cond.eq.Div.SinglePSpacePi)
 uses extended nonnegative real division, with \(0/0=0\), so the identity
 also covers zero-probability evidence.
 
@@ -65,7 +65,7 @@ private lemma main
     have hjoint := measure_mono_null
       (Set.inter_subset_left (t := (show Ω → Fin m → β from y[:m]) ⁻¹' {«\sf{y}»[:m]}))
       hmeasure
-    rw [Prob_Cond.eq.Div.of.SinglePSpace inferInstance, hjoint, hp,
+    rw [Prob_Cond.eq.Div.SinglePSpacePi inferInstance, hjoint, hp,
       zero_mul, ENNReal.zero_div, ENNReal.zero_div]
   let a : α := «\sf{x}»
   let b : ℕ → β := «\sf{y}»
@@ -266,7 +266,7 @@ private lemma main
       ℙ[π](x = a | y[:m] = (show Fin m → β from b[:m])) =
         π (x ⁻¹' {a} ∩ (show Ω → Fin m → β from y[:m]) ⁻¹' {show Fin m → β from b[:m]}) /
           π ((show Ω → Fin m → β from y[:m]) ⁻¹' {show Fin m → β from b[:m]}) :=
-      Prob_Cond.eq.Div.of.SinglePSpace inferInstance a (show Fin m → β from b[:m])
+      Prob_Cond.eq.Div.SinglePSpacePi inferInstance a (show Fin m → β from b[:m])
     simpa [a, A, ys, Set.inter_comm] using h
   have hfac : ∀ j : Fin m, ℙ[π](y[j] = b j | x = a) =
     π (A ∩ y[j] ⁻¹' {b j}) / π A := by
@@ -274,7 +274,7 @@ private lemma main
     have h :
       ℙ[π](y[j] = b j | x = a) =
         π (y[j] ⁻¹' {b j} ∩ x ⁻¹' {a}) / π (x ⁻¹' {a}) :=
-      Prob_Cond.eq.Div.of.SinglePSpace inferInstance (b j) a
+      Prob_Cond.eq.Div.SinglePSpacePi inferInstance (b j) a
     simpa [a, A, Set.inter_comm] using h
   have hprod : ∏ j : Fin m, ℙ[π](y[j] = b j | x = a) =
     π (A ∩ prefixSet m) / π A := by

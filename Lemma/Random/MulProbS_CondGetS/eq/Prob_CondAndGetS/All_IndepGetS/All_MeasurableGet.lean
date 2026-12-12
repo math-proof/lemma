@@ -1,4 +1,4 @@
-import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
+import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Lemma.Random.SinglePSpace.of.Measurable.Measurable
 import Lemma.Random.IndepGet_Add_1Get_0.Lt0.All_IndepGetS.All_MeasurableGet
 open MeasureTheory ProbabilityTheory Measure Random Fun
@@ -207,14 +207,14 @@ private lemma main
   set C : Set Ω := s[0] ⁻¹' {s0}
   have hdiv_trans :
     ℙ[π](s[k + 1] = sk1 | s[k] = sk) = π (B ∩ A) / π A :=
-    Prob_Cond.eq.Div.of.SinglePSpace hPsk1k sk1 sk
+    Prob_Cond.eq.Div.SinglePSpacePi hPsk1k sk1 sk
   have hdiv_marg :
     ℙ[π](s[k] = sk | s[0] = s0) = π (A ∩ C) / π C :=
-    Prob_Cond.eq.Div.of.SinglePSpace hPsk0 sk s0
+    Prob_Cond.eq.Div.SinglePSpacePi hPsk0 sk s0
   have hdiv_joint :
     ℙ[π](s[k + 1] = sk1 ∧ s[k] = sk | s[0] = s0) = π (B ∩ A ∩ C) / π C := by
     apply Eq.trans _
-      ((Prob_Cond.eq.Div.of.SinglePSpace (x := (s[k + 1], s[k])) (y := s[0]) hPjoint (sk1, sk) s0).trans
+      ((Prob_Cond.eq.Div.SinglePSpacePi (x := (s[k + 1], s[k])) (y := s[0]) hPjoint (sk1, sk) s0).trans
         (congrArg (fun t => π t / π C) _))
     rfl
     ext ω
@@ -277,4 +277,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-11-23
+-- updated on 2026-12-12

@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.GeometryOfManifolds.code.GaugeAction.Part2
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.GaugeAction
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliGoal62
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliGoal62
 public import Structure.v1.Atlas.GeometryOfManifolds.code.SWModuliGoal62
 
 @[expose] public section

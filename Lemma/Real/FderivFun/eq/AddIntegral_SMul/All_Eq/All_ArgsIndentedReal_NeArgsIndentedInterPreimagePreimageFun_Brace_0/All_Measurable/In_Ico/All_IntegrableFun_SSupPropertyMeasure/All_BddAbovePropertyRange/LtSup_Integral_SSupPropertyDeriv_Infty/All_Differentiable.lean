@@ -101,7 +101,7 @@ private lemma main
         fun u => M.prob θ' sₜ u * M.rkd R sₜ u +
           γ * (M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) := by
       funext u
-      rw [Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
+      rw [Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
         (M := M) h₄ (hQA θ' sₜ u) hR]
       ring
     rw [hB, e, integral_add hr (hv.const_mul γ), integral_const_mul]

@@ -261,17 +261,21 @@ export class LeanGetElemQuote extends LeanGetElemBase(LeanArgs) {
 
     static input_priority = 67;
 
+    /**
+     * `v[i]'(proof)` is the explicit-bounds variant of `v[i]`: the third argument
+     * only proves `i` is in range. LaTeX shows the same subscript as `v[i]` and
+     * omits that proof, which would otherwise print as `v_{i'\ (by grind)}`.
+     */
     latexArgs(syntax) {
-        const idx = `${this.args[1].toLatex(syntax)}{\\color{red}\\text{'}}${this.args[2].toLatex(syntax)}`;
-        const spec = this.propertyGetElemLatex(syntax, idx);
+        const spec = this.propertyGetElemLatex(syntax, this.args[1].toLatex(syntax));
         if (spec) return spec.args;
-        return super.latexArgs(syntax);
+        return [this.args[0].toLatex(syntax), this.args[1].toLatex(syntax)];
     }
 
     latexFormat() {
         const spec = this.propertyGetElemLatex(null, '');
         if (spec) return spec.format;
-        return "{%s}_{%s{\\color{red}\\text{'}}%s}";
+        return '{%s}_{%s}';
     }
 
     strFormat() {

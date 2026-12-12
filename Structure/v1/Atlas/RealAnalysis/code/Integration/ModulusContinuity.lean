@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.RealAnalysis.code.Integration.Basic.Part2
-public import Theorem.Real.Atlas.v1.RealAnalysis.code.Integration.Basic
+public import Lemma.Real.Atlas.v1.RealAnalysis.code.Integration.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Data.Finset.Sort
 public import Mathlib.Topology.UniformSpace.HeineCantor

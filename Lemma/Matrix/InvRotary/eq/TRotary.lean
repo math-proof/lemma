@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_In_BraceCastAdd__NatAdd
+import Lemma.Fin.Any_In_BraceCastAdd
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
 import Lemma.Real.InvRotaryOn.eq.TRotaryOn.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
@@ -19,7 +19,7 @@ private lemma main
 -- proof
   simpa [Function.rotary] using
     InvRotaryOn.eq.TRotaryOn.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective (Fin.castAdd_injective d d)
-      (InjectiveNatAdd d) CastAdd.ne.NatAdd Any_In_BraceCastAdd__NatAdd
+      (InjectiveNatAdd d) CastAdd.ne.NatAdd Any_In_BraceCastAdd
       (Sum.eq.Add_Sum (d := d)) φ
 
 

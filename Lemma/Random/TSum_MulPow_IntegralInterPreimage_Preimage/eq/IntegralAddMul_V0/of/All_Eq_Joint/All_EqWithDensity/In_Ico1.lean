@@ -1,5 +1,5 @@
 import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
-import Lemma.Random.Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico
+import Lemma.Random.Q.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
 import Lemma.Random.Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
@@ -94,7 +94,7 @@ private lemma main
       rw [Expectation.condEval_eq_integral hpR hy hfG hmap, hpre]
       refine integral_congr_ae (Filter.Eventually.of_forall fun ω => ?_)
       rfl
-    rw [hQ, Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico (M := M) h₀ hQA hR]
+    rw [hQ, Q.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01 (M := M) h₀ hQA hR]
     have hV0m : Measurable (M.V0 R θ γ) :=
       MeasurableV0.All_MeasurableFun_Prob (M := M)
         (fun θ => hStoch.measurable_π θ) R γ θ

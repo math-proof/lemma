@@ -567,11 +567,10 @@ function finMatrixRowType(type) {
 
 /**
  * `fin-getelem-app`: a Fin-indexed function (`f : Fin d → α`; predicates `p : Fin d → Prop`
- * included) supports `f[t]` getElem indexing — the `GetElem (Fin n → α) ℕ α` instance from
- * `Instance.Data.Fin.Fun` coerces the Fin index to ℕ and `get_elem_tactic` discharges `t < d`.
- * The bracket form is preferred over `f t` for readability (it also renders as a subscript in
- * LaTeX). When the file does not import `Instance.Data.Fin.Fun` yet, the warning additionally
- * asks for that import so the simplification becomes available.
+ * included) supports `f[t]` getElem indexing. The `GetElem (Fin n → α) ℕ α` instance
+ * (`Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt`) coerces the Fin index to ℕ and
+ * `get_elem_tactic` discharges `t < d`. The bracket form is preferred over `f t` for
+ * readability (it also renders as a subscript in LaTeX).
  *
  * An anonymous-constructor index is exempt for functions: `f ⟨i, h⟩` (the function-view
  * translation of `v.get ⟨i, h⟩`) stays applied, because the bracket form needs an ascription
@@ -584,10 +583,23 @@ function finMatrixRowType(type) {
  * so the message asks for it when absent. Two rewrite traps are called out: a redundant
  * `(A[i])` would trip `paren-getelem`, and an anonymous-constructor index must be ascribed
  * (`A[(⟨…⟩ : Fin m)]`) or it is ambiguous with the ℕ-indexed function `GetElem`.
+ *
+ * A `Fin`-valued map (`c : Fin n → Fin n`, a re-indexing map) in a file that reaches the
+ * function-GetElem through a heavy Mathlib import (the module itself, or the `Mathlib` umbrella)
+ * gets one more note: that import is unnecessary for `c[i]`, so prune it with
+ * `node scripts/prune_import.js <file> --prune-mathlib`. A value function (`a : Fin n → ℝ`)
+ * keeps the plain message.
  */
 function finGetElemApp(ctx, sink, decl) {
-    const hasFinFunImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.Data.Fin.Fun');
     const hasMatrixImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.LinearAlgebra.Matrix.GetElem');
+    // `import Mathlib.GroupTheory.Perm.Cycle.Concrete` (direct) or the `import Mathlib` umbrella
+    // that re-exports it: a file that also writes `f t` for a `Fin`-indexed function only needs
+    // the local `GetElem` instance, so the heavy import is a prune candidate.
+    const heavyMathlib = !!ctx.scan?.imports?.some((i) =>
+        i.module === 'Mathlib.GroupTheory.Perm.Cycle.Concrete' || i.module === 'Mathlib');
+    const pruneNote = heavyMathlib
+        ? `; remove the unnecessary \`Mathlib.GroupTheory.Perm.Cycle.Concrete\` import (direct, or carried by \`import Mathlib\`) with \`node scripts/prune_import.js ${ctx.file ?? '<file>'} --prune-mathlib\``
+        : '';
     const {
         LeanBrace, LeanParenthesis, LeanBracket, LeanColon, Lean_rightarrow,
         LeanArgsSpaceSeparated, LeanToken, LeanRightarrow, LeanLambda, LeanAngleBracket,
@@ -639,14 +651,18 @@ function finGetElemApp(ctx, sink, decl) {
             const domain = type.lhs;
             if (!(domain instanceof LeanArgsSpaceSeparated)) continue;
             const head = domain.args[0];
-            if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun' });
+            // Only a `Fin`-valued map (`c : Fin n → Fin n`) carries the prune note below; a
+            // value function (`a : Fin n → ℝ`) keeps the historical message.
+            const codomain = unwrapParens(type.rhs);
+            const finValued = codomain instanceof LeanArgsSpaceSeparated &&
+                codomain.args[0] instanceof LeanToken && codomain.args[0].text === 'Fin';
+            if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun', finValued });
             continue;
         }
         const row = finMatrixRowType(type);
         if (row) addNames(n.lhs, { kind: 'matrix', row });
     }
     if (!binders.size) return;
-    const finSuffix = hasFinFunImport ? '' : '; add `import Instance.Data.Fin.Fun` to enable the simplification';
     const matrixNotes = [];
     if (!hasMatrixImport) {
         matrixNotes.push('add `import Instance.LinearAlgebra.Matrix.GetElem` (without it the bracket fails with `synthInstanceFailed`: `Matrix` is definitionally `m → n → α`, so no `GetElem` is found)');
@@ -684,7 +700,7 @@ function finGetElemApp(ctx, sink, decl) {
             continue;
         }
         sink.warnAst('fin-getelem-app', n,
-            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${finSuffix}`,
+            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${info.finValued ? pruneNote : ''}`,
             1);
     }
 }
@@ -2293,8 +2309,35 @@ function proofStructure(ctx, tree) {
     }
 }
 
+/**
+ * `+` `-` `*` `/` and `*ᵥ` whose right operand starts on a later line and is
+ * indented past the operator. `*ᵥ` is a `LeanMul` with subscript `ᵥ`. The tree
+ * records the split (`rhs.line` after the lhs, `rhs.indent` greater than the
+ * operator node). `opLeadIndent` stays unset when the operator remains on the
+ * lhs line.
+ */
+function arithRhsBreak(ctx, tree) {
+    if (!ctx.ruleEnabled('proof-binop-newline') || !tree) return;
+    const { LeanAdd, LeanSub, LeanMul, LeanDiv } = Lean.classes;
+    for (const n of walk(tree)) {
+        const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul;
+        if (!arith || typeof n.opLeadIndent === 'number') continue;
+        const lhsEnd = Lean.lastSourceLine(n.lhs);
+        const rhsLine = n.rhs?.line;
+        const rhsIndent = n.rhs?.indent;
+        if (!(lhsEnd >= 0 && typeof rhsLine === 'number' && rhsLine > lhsEnd)) continue;
+        if (typeof rhsIndent === 'number' && typeof n.indent === 'number' && rhsIndent <= n.indent) continue;
+        const spell = n.operator;
+        const src = ctx.P?.raw?.[lhsEnd - 1] ?? '';
+        const at = src.lastIndexOf(spell);
+        ctx.warn('proof-binop-newline', lhsEnd, at >= 0 ? at + 1 : 1,
+            `line ends with \`${spell}\`: keep the right operand on this line (do not indent it after \`${spell}\`)`);
+    }
+}
+
 export function astRules(ctx, tree) {
     proofStructure(ctx, tree);
+    arithRhsBreak(ctx, tree);
     const enabled = ctx.ruleEnabled;
     const notation = {
         dot: enabled('dot-notation'),

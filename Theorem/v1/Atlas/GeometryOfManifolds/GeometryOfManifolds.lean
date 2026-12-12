@@ -16,7 +16,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialFormsBr
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DolbeaultHodgeMathlib
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DonaldsonApproxHolomorphic
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DonaldsonHolomorphicApprox
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityBridge
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityBridge
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityConcrete
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EuclideanDFS
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EuclideanSymplectic
@@ -36,7 +36,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.NijenhuisGoals
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PolynomialDFS
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliGoal62
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliGoal62
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliQuotient
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.Symp2TangentSpaces
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticCapacity

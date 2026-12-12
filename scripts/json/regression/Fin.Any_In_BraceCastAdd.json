@@ -1,0 +1,45 @@
+{
+  "lean": "∃ t : Fin d, i ∈ ({t.castAdd d, t.natAdd d} : Set (Fin (d + d)))",
+  "regex": [
+    "Any_(In_(Brace(CastAdd__)(NatAdd__)))"
+  ],
+  "suggestion": [
+    "Any_In_BraceCastAdd"
+  ],
+  "json": {
+    "Any": [
+      {
+        "Colon": [
+          "?0",
+          {
+            "Fin": [
+              "$1"
+            ]
+          }
+        ]
+      },
+      {
+        "In": [
+          "$2",
+          {
+            "Brace": [
+              {
+                "CastAdd": [
+                  "?0",
+                  "$1"
+                ]
+              },
+              {
+                "NatAdd": [
+                  "?0",
+                  "$1"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "∃ b₀ : Fin f₁, (f₂ ∈ {CastAdd b₀ f₁, NatAdd b₀ f₁})"
+}

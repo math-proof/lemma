@@ -1,41 +1,27 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.Twists.Part2
-open CategoryTheory TensorCategories
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.TensorCategories.code.Twists.Part2
 open scoped TensorProduct
-open TensorCategories CategoryTheory
 
 
 /--
 [GaugeEquiv.equivalence](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Twists.lean)
 -/
 @[path]
-lemma GaugeEquiv.equivalence
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H] :
+private lemma main
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H] :
 -- imply
-  Equivalence (GaugeEquiv (R := R) (H := H)) where refl :=
+  Equivalence (GaugeEquiv (R := R) (H := H)) :=
 -- proof
-  GaugeEquiv.refl
-    symm := GaugeEquiv.symm
-    trans := GaugeEquiv.trans
-namespace BialgebraTwist
-variable (R : Type u) [CommSemiring R]
-variable (H : Type u) [Semiring H] [HopfAlgebra R H]
+  ⟨GaugeEquiv.refl, GaugeEquiv.symm, GaugeEquiv.trans⟩
 
 /--
 [GaugeEquiv.refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Twists.lean)
 -/
 @[path]
 private lemma refl_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J : (H ⊗[R] H)ˣ} :
 -- imply
   GaugeEquiv J J := by
@@ -47,29 +33,21 @@ private lemma refl_eq
 -/
 @[path]
 private lemma symm_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J₁ J₂ : (H ⊗[R] H)ˣ}
 -- given
   (h : GaugeEquiv J₁ J₂) :
 -- imply
   GaugeEquiv J₂ J₁ := by
 -- proof
-  apply GaugeEquiv.symm h
+  apply h.symm
 
 /--
 [GaugeEquiv.trans](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/Twists.lean)
 -/
 @[path]
 private lemma trans_eq
-  {R : Type u}
-  [CommSemiring R]
-  {H : Type u}
-  [Semiring H]
-  [Bialgebra R H]
+  {R H : Type u} [CommSemiring R] [Semiring H] [Bialgebra R H]
   {J₁ J₂ J₃ : (H ⊗[R] H)ˣ}
 -- given
   (h₁₂ : GaugeEquiv J₁ J₂)
@@ -81,3 +59,4 @@ private lemma trans_eq
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-12

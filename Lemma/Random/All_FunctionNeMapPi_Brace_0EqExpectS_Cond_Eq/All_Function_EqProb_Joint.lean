@@ -1,7 +1,7 @@
 import Instance.Analysis.Real.Numbers
 import Instance.Probability.SinglePSpaceMeasurable
 import Theorem.Probability.CondExpectation
-import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
+import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 open MeasureTheory ProbabilityTheory Random
 open scoped ENNReal.ToRealCoe
 
@@ -86,7 +86,7 @@ private lemma main
     rw [measureReal_def, Measure.map_apply hx (measurableSet_singleton «\sf{x}»),
       cond_apply (hs (measurableSet_singleton «\sf{s}»)), Set.inter_comm,
       ← ENNReal.div_eq_inv_mul,
-      _root_.Random.Prob_Cond.eq.Div.of.SinglePSpace inferInstance «\sf{x}» «\sf{s}»]
+      _root_.Random.Prob_Cond.eq.Div.SinglePSpacePi inferInstance «\sf{x}» «\sf{s}»]
   have hSum (φ : Measure Ω) [IsProbabilityMeasure φ] (g : α → ℰ) :
     ∫ ω, g (x ω) ∂φ[|s ⁻¹' {«\sf{s}»}] =
       ∑ «\sf{x}», (φ[|s ⁻¹' {«\sf{s}»}].map x).real {«\sf{x}»} • g «\sf{x}» := by
@@ -106,7 +106,7 @@ private lemma main
     have hp : (π[|s ⁻¹' {«\sf{s}»}].map x).real {«\sf{x}»} = 0 := by
       have hj' : π' (x ⁻¹' {«\sf{x}»} ∩ s ⁻¹' {«\sf{s}»}) = 0 := by
         rw [hMass π' «\sf{x}»,
-          _root_.Random.Prob_Cond.eq.Div.of.SinglePSpace
+          _root_.Random.Prob_Cond.eq.Div.SinglePSpacePi
             (inferInstance : SinglePSpace π' (x, s)) «\sf{x}» «\sf{s}»] at hq
         if hb : π' (s ⁻¹' {«\sf{s}»}) = 0 then
           have hle : π' (x ⁻¹' {«\sf{x}»} ∩ s ⁻¹' {«\sf{s}»}) ≤ π' (s ⁻¹' {«\sf{s}»}) :=
@@ -119,7 +119,7 @@ private lemma main
               (ENNReal.div_ne_top (measure_ne_top _ _) hb)).resolve_right
             (measure_ne_top _ _)
       rw [hMass π «\sf{x}»,
-        _root_.Random.Prob_Cond.eq.Div.of.SinglePSpace (inferInstance : SinglePSpace π (x, s)) «\sf{x}» «\sf{s}»,
+        _root_.Random.Prob_Cond.eq.Div.SinglePSpacePi (inferInstance : SinglePSpace π (x, s)) «\sf{x}» «\sf{s}»,
         ← hJoint π «\sf{x}» «\sf{s}», h₀ «\sf{x}» «\sf{s}» (by rw [hJoint π' «\sf{x}» «\sf{s}», hj'])]
       simp
     simp [hq, hp]
@@ -134,4 +134,4 @@ private lemma main
 
 
 -- created on 2023-04-03
--- updated on 2026-12-10
+-- updated on 2026-12-12

@@ -267,7 +267,7 @@ lemma dvr_valuation_subring_eq_of_le
   have h2 : ringKrullDim R₂ = 1 :=
     IsPrincipalIdealRing.ringKrullDim_eq_one R₂ (IsDiscreteValuationRing.not_isField R₂)
   have hdim : ringKrullDim R₂ + 1 ≤ ringKrullDim R₁ :=
-    ValuationSubring.ringKrullDim_add_one_le_of_lt hlt
+    Scheme.Atlas.v1.ArithmeticGeometry.code.RegularLocalRings.ringKrullDim_add_one_le_of_lt hlt
   rw [h1, h2] at hdim
   norm_num at hdim
 

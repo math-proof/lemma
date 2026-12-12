@@ -4,7 +4,6 @@ import Lemma.Fin.InjectiveRopeEven
 import Lemma.Fin.InjectiveRopeOdd
 import Lemma.Real.InvRotaryOn.eq.TRotaryOn.All_Eq_AddSumS_Get_Get.All_Any_In_BraceGetS.All_NeGetS.Injective.Injective
 import Lemma.Fin.Sum.eq.AddSumS
-import Mathlib
 import Def.FunctionFin_Real.Matrix_Fin_Real
 open Fin Matrix Real
 open scoped Matrix Real

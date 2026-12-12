@@ -1,7 +1,6 @@
 module
 
-public import Mathlib.Tactic
-public import Notation.Data.Int.Integers
+public import Mathlib.Algebra.Order.Floor.Defs
 public section
 
 export Int (fract sign)
