@@ -1,7 +1,7 @@
 {
   "lean": "[i < n] (A[i][β[i] : ζ[i]:d].softmax ᵥ* V[β[i] : ζ[i]:d])",
   "regex": [
-    "Stack_(VecMul(Softmax(Get(Get__)(Slice__)))(Get_(Slice__)))"
+    "Stack_(VecMul(Softmax(Get__(Slice__)))(Get_(Slice__)))"
   ],
   "suggestion": [
     "Stack_VecMulSoftmax_Get_Slice"
@@ -20,12 +20,8 @@
             "Softmax": [
               {
                 "Get": [
-                  {
-                    "Get": [
-                      "$2",
-                      "?0"
-                    ]
-                  },
+                  "$2",
+                  "?0",
                   {
                     "Slice": [
                       {
@@ -81,5 +77,5 @@
       }
     ]
   },
-  "fingerprint": "[b₀ < f₁] Softmax f₂[b₀][f₃[b₀] : f₄[b₀] : f₅] ᵥ* f₆[f₃[b₀] : f₄[b₀] : f₅]"
+  "fingerprint": "[b₀ < f₁] Softmax f₂[b₀, f₃[b₀] : f₄[b₀] : f₅] ᵥ* f₆[f₃[b₀] : f₄[b₀] : f₅]"
 }

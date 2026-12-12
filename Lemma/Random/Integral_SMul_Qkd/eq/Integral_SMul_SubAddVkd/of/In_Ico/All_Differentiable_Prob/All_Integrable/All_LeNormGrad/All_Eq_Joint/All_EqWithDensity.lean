@@ -9,7 +9,7 @@ import Lemma.Random.Map_Fun.eq.KOTimesMap_Fun
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.MeasurableRkd
@@ -264,7 +264,7 @@ private lemma main
     fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ
   have hψ : StronglyMeasurable (Function.uncurry ψ) := hφ
   have hBV : ∀ x, ‖M.V0 R θ γ x‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun x => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ x
+    fun x => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ x
   set BV : ℝ := (1 - γ)⁻¹ * |R|
   have hmeasV : Measurable (M.V0 R θ γ) :=
     MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ

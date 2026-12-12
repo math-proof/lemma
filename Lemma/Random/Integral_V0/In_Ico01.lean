@@ -1,5 +1,5 @@
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Kernel
 
@@ -57,7 +57,7 @@ private lemma main
   have hg : StronglyMeasurable fun z : ℝ × 𝒮 × 𝒜 => M.V0 R θ γ z.2.1 :=
     (hV0.comp measurable_snd.fst).stronglyMeasurable
   have hV0b : ∀ y, ‖M.V0 R θ γ y‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h R θ y
+    fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h R θ y
   have hint : Integrable (fun z : ℝ × 𝒮 × 𝒜 => M.V0 R θ γ z.2.1)
       ((M.trans w.2).toMeasure.bind (M.stageK θ)) :=
     Integrable.of_bound hg.aestronglyMeasurable ((1 - γ)⁻¹ * |R|)

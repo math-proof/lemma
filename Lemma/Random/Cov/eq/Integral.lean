@@ -17,8 +17,8 @@ private lemma main
     change 𝔼[z: π](z) = _
     apply Expect.eq.Integral
   rw [hId, hId]
-  exact OfRV.eq.Integral.of.AEStronglyMeasurable_Map (Continuous.aestronglyMeasurable (by fun_prop))
+  exact OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi (Continuous.aestronglyMeasurable (by fun_prop))
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

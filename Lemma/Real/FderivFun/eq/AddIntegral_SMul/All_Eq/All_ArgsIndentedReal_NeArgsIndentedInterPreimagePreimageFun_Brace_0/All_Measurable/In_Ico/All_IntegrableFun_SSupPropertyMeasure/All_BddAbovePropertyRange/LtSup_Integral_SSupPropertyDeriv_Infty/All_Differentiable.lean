@@ -1,7 +1,7 @@
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
 import Lemma.Real.DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable
 import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
-import Lemma.Random.NormQkd.le.AddAbs_RMulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormQ0.le.Add_Mul_MulInvSub1_Abs.All_Eq_1.Ne_0.In_Ico01
 open MeasureTheory PolicyGradient Random Real
 set_option maxHeartbeats 900000
 
@@ -53,7 +53,7 @@ private lemma main
   have hQ := fun u θ => DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable (M := M) h₀ h₁ h₂ h₃ h₄ h₅ hQA hR sₜ u θ
   have hQb : ∀ θ u, ‖M.Q0 θ γ sₜ u‖ ≤ |R| + γ * ((1 - γ)⁻¹ * |R|) :=
     fun θ u =>
-      NormQkd.le.AddAbs_RMulInvSub1Abs_R.of.In_Ico (M := M) h₄ θ sₜ u
+      NormQ0.le.Add_Mul_MulInvSub1_Abs.All_Eq_1.Ne_0.In_Ico01 (M := M) h₄ (θ := θ) (sₜ := sₜ) (aₜ := u)
         (by intro h0; exact hQA θ sₜ u (by simp [Measure.real, h0]))
         hR
   have hQ' : ∀ θ u, ‖fderiv ℝ (fun θ => M.Q0 θ γ sₜ u) θ‖ ≤ γ * C := fun θ u => by
@@ -94,7 +94,7 @@ private lemma main
       (hπi.mul_const ((1 - γ)⁻¹ * |R|)).mono' (hπm.mul hTm).aestronglyMeasurable
         (Filter.Eventually.of_forall fun u => by
           have h := norm_integral_le_of_norm_le_const (μ := M.trans (sₜ, u))
-            (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ' y)
+            (Filter.Eventually.of_forall fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₄ R θ' y)
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (by simpa using h) (hStoch.nonneg θ' sₜ u))
     have e : (fun u => M.prob θ' sₜ u * M.Q0 θ' γ sₜ u) =
@@ -166,7 +166,7 @@ lemma bellmanFderivClosed
         (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ'').aestronglyMeasurable)
       (Integrable.of_bound (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').aestronglyMeasurable
         ((1 - γ)⁻¹ * |R|)
-        (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ' y))
+        (Filter.Eventually.of_forall fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₄ R θ' y))
       (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
         (fun θ'' => MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ'')
         (fun y => (hVfd y θ').differentiableAt)).aestronglyMeasurable
@@ -189,7 +189,7 @@ lemma bellmanFderivClosed
     simpa only [norm_mul, Real.norm_of_nonneg h₄.1] using mul_le_mul_of_nonneg_left
       ((norm_integral_le_of_norm_le_const
         (Filter.Eventually.of_forall fun y =>
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ' y)).trans_eq (by simp))
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₄ R θ' y)).trans_eq (by simp))
       h₄.1
   have hQ' : ∀ θ' u, ‖fderiv ℝ (fun θ'' => Qf θ'' u) θ'‖ ≤ γ * C := fun θ' u => by
     have h := norm_integral_le_of_norm_le_const (μ := M.trans (sₜ, u)) (C := C)
@@ -239,7 +239,7 @@ lemma bellmanFderivClosed
       (hπi.mul_const ((1 - γ)⁻¹ * |R|)).mono' (hπm.mul hTm).aestronglyMeasurable
         (Filter.Eventually.of_forall fun u => by
           have h := norm_integral_le_of_norm_le_const (μ := M.trans (sₜ, u))
-            (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ' y)
+            (Filter.Eventually.of_forall fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₄ R θ' y)
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (by simpa using h) (hStoch.nonneg θ' sₜ u))
     have e : (fun u => M.prob θ' sₜ u * Qf θ' u) =

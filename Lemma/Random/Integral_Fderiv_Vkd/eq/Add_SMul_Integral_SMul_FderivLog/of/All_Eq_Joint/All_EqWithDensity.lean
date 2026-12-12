@@ -6,7 +6,7 @@ import Lemma.Random.Map.eq.Trans.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
 import Lemma.Random.HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormRkd.le.Abs_R
 import Lemma.Random.MeasurableRkd
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
@@ -92,7 +92,7 @@ private lemma main
     exact mul_le_mul_of_nonneg_left
       ((norm_integral_le_of_norm_le_const
         (Filter.Eventually.of_forall fun y =>
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y)).trans_eq (by simp))
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y)).trans_eq (by simp))
       h₀.1
   have hQm : Measurable (fun z : 𝒮 × 𝒜 => Qf z.1 z.2) := by
     unfold Qf

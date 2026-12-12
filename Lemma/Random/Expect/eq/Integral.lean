@@ -1,5 +1,6 @@
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Initialize.Tactic.Attr.Basic
+import Syntax.Probability.Expectation.Elab
 open MeasureTheory Random
 
 
@@ -14,9 +15,9 @@ private lemma main
   𝔼[x: π](x) = ∫ ω, x ω ∂π := by
 -- proof
   change Expectation.ofRV π x (fun a : ℝ ↦ a) = _
-  apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+  apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
   apply measurable_id.aestronglyMeasurable
 
 
 -- created on 2026-10-17
--- updated on 2026-11-17
+-- updated on 2026-12-12

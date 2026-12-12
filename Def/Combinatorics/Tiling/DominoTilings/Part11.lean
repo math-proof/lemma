@@ -1447,7 +1447,7 @@ def TilingC : DominoTiling 2 3 where
     all_goals (simp only [Domino.cells]; rw [Finset.disjoint_iff_ne]; decide)
 
 
-def reflectCell3 (c : Cell) : Cell := (c.1, 4 - c.2)
+@[expose] def reflectCell3 (c : Cell) : Cell := (c.1, 4 - c.2)
 
 
 end DominoTilings

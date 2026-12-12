@@ -1,8 +1,8 @@
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Random.MeasurableDotPow_IdGet_Slice.All_Measurable
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
@@ -40,13 +40,13 @@ private lemma main
   (t : ℕ) :
 -- imply
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   𝔼[r, s, a : M θ](((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) • ψ (s t) (a t)) =
     𝔼[s, a : M θ](
@@ -115,7 +115,7 @@ private lemma main
   have hL :
     𝔼[r, s, a : M θ](((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) • ψ (s t) (a t)) =
       ∫ ω, G ω • ψ (s t ω) (a t ω) ∂(M θ) := by
-    apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+    apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     exact (hGpath.smul hψpath3).aestronglyMeasurable
   have hg : StronglyMeasurable
     (fun path : ℕ → ℝ ↦ (γ ^ (id : ℕ → ℕ)) ⬝ᵥ path[t:]) :=
@@ -136,7 +136,7 @@ private lemma main
       𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s[t], a[t]) • ψ (s t) (a t)) =
       ∫ ω, condExp (MeasurableSpace.comap Y inferInstance) (M θ) G ω •
         ψ (s t ω) (a t ω) ∂(M θ) := by
-    have h := OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+    have h := OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
       (π := M θ) (x := (AsPathRV.path s, AsPathRV.path a))
       (f := fun p : (ℕ → 𝒮) × (ℕ → 𝒜) ↦
         Expectation.condEval (M θ) (AsPathRV.path r) Y
@@ -185,4 +185,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-11-23
+-- updated on 2026-12-12

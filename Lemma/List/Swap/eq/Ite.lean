@@ -1,11 +1,12 @@
-import Batteries.Data.List.Lemmas
-import Lemma.List.DropSet.eq.Drop.of.Lt
-import Lemma.List.TakeSet.eq.SetTake.of.Lt
-import Lemma.List.Slice.eq.DropTake
-import Lemma.Nat.Lt.of.Lt.Lt
-import Lemma.Nat.Le.of.Lt
-import Lemma.Nat.NotLt.is.Ge
-import Lemma.Nat.Lt.is.Le.Ne
+module
+public import Lemma.List.DropSet.eq.Drop.of.Lt
+public import Lemma.List.TakeSet.eq.SetTake.of.Lt
+public import Lemma.List.Slice.eq.DropTake
+public import Lemma.Nat.Lt.of.Lt.Lt
+public import Lemma.Nat.Le.of.Lt
+public import Lemma.Nat.NotLt.is.Ge
+public import Lemma.Nat.Lt.is.Le.Ne
+set_option backward.privateInPublic true
 open List Nat
 
 
@@ -26,7 +27,6 @@ private lemma of_Lt
   rw [Set.eq.AppendTake__Cons_Drop.of.GtLength (by simp; omega)]
   rw [TakeTake.eq.Take.of.Ge (Le.of.Lt h_ij)]
   rw [← Slice.eq.DropTake]
-
 
 @[path]
 private lemma main
@@ -72,4 +72,4 @@ private lemma main
 
 
 -- created on 2025-05-17
--- updated on 2026-08-24
+-- updated on 2026-12-12

@@ -5,10 +5,10 @@ import Lemma.Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.G
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Lemma.Random.ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
 import Lemma.Random.SinglePSpace.of.AEMeasurable.Distributed
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Lemma.Random.MeasurableDotPow_IdGet_Slice.All_Measurable
 import Lemma.Random.Eq_WithDensity_Pdf
 import Mathlib.MeasureTheory.Integral.Bochner.SumMeasure
@@ -337,13 +337,13 @@ private lemma integral_return_smul_eq_cond
   (t : ℕ) :
 -- imply
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω • ψ (s t ω) (a t ω) ∂(M θ) =
     ∫ ω, (𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = s t ω ∧ a t = a t ω)) •
@@ -386,14 +386,14 @@ private lemma integral_return_smul_eq_cond
   have hL :
     𝔼[r, s, a : M θ](((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) • ψ (s t) (a t)) =
       ∫ ω, G ω • ψ (s t ω) (a t ω) ∂(M θ) := by
-    apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+    apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     exact (hGpath.smul hψpath3).aestronglyMeasurable
   have hRight :
     𝔼[s, a : M θ](
       𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s[t], a[t]) • ψ (s t) (a t)) =
       ∫ ω, (𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = s t ω ∧ a t = a t ω)) •
         ψ (s t ω) (a t ω) ∂(M θ) := by
-    apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+    apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     exact ((hEval.smul hψ).comp_measurable hsa).aestronglyMeasurable
   refine hL.symm.trans (Eq.trans ?_ hRight)
   exact ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
@@ -609,11 +609,11 @@ private lemma main
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     hfactor.htr.singlePSpace_as (haj := hfactor.haj) θ t
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(hfactor.htr.measurable_s t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(hfactor.htr.measurable_s t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(hfactor.htr.measurable_a t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(hfactor.htr.measurable_a t).aemeasurable⟩)
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(hfactor.htr.measurable_r t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(hfactor.htr.measurable_r t).aemeasurable⟩)
   have hμker : ∀ (sₜ : 𝒮), (M[sₜ] θ' : Measure 𝒜) =
       (μ.measure : Measure 𝒜).withDensity (M.pdf θ' sₜ) :=
     Eq_WithDensity_Pdf (M := M) θ'
@@ -815,7 +815,7 @@ private lemma main
       filter_upwards [habs.ae_le hpdf] with u hu
       rw [hu]
     simp only [ψπc, GetElem.nat_apply]
-    rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfP]
+    rw [OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hfP]
     simp only [id]
     rw [integral_kernel (M := M) θ' sₜ]
     refine integral_congr_ae ?_
@@ -1154,7 +1154,7 @@ private lemma main
         exact withDensity_absolutelyContinuous _ _
       filter_upwards [habs.ae_le hpdf] with u hu
       rw [hu]
-    rw [hψw, OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfPu]
+    rw [hψw, OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hfPu]
     simp only [id]
     rw [integral_kernel (M := M) θ' y]
     refine (integral_congr_ae ?_).trans (hψπc_integral t y).symm
@@ -1191,7 +1191,7 @@ private lemma main
     𝔼[s : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦ ψπc t s[t]) =
       ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦ ψπc t (s[t] ω)) ∂(M θ) := by
     have : PSpace (M θ) (AsPathRV.path s) := hsP
-    refine (OfRV.eq.Integral.of.AEStronglyMeasurable_Map hdot_state).trans ?_
+    refine (OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hdot_state).trans ?_
     simp only [AsPathRV.path_process, GetElem.nat_apply]
   have hψ_ae : ∀ᵐ ω ∂(M θ), ∀ t, ψ t (s t ω) = ψπc t (s t ω) := by
     have h := (ae_all_iff (ι := ℕ)).mpr fun t =>
@@ -1229,7 +1229,7 @@ private lemma main
       ((M θ).map (AsPathRV.path s)) :=
       hdot_state.congr hdot_congr
     have : PSpace (M θ) (AsPathRV.path s) := hsP
-    refine (OfRV.eq.Integral.of.AEStronglyMeasurable_Map hf).trans ?_
+    refine (OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hf).trans ?_
     simp only [AsPathRV.path_process]
     refine integral_congr_ae ?_
     filter_upwards [hψ_ae] with ω hω
@@ -1297,7 +1297,7 @@ private lemma main
     refine tsum_congr fun k => ?_
     simp [add_assoc, add_comm, add_left_comm]
   try simp only [hfun, GetElem.nat_apply]
-  rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hLHS_sm]
+  rw [OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hLHS_sm]
   simp only [JointRandomSymbol, Expectation.asRV, AsPathRV.path_process, Dot.dot,
     Function.hPow_apply, id_eq]
   have htd_ae : ∀ᵐ ω ∂(M θ), ∀ t,
@@ -1593,4 +1593,4 @@ end
 
 
 -- created on 2023-04-04
--- updated on 2026-12-11
+-- updated on 2026-12-12

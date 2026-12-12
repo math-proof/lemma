@@ -1,6 +1,5 @@
 import Lemma.Random.IsVaR.Lt_1.Le0
 import Lemma.Random.IsQuantile.IsVaR
-import Initialize.Tactic.Attr.Basic
 open MeasureTheory Random
 
 

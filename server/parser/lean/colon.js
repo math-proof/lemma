@@ -32,7 +32,15 @@ export class LeanColon extends LeanBinary {
      */
     toJSON(ctx = { leaves: new Map() }) {
         const parent = this.parent;
-        if (parent instanceof L.LeanGet && parent.rhs === this)
+        const isGetIndex = (node) => {
+            const p = node.parent;
+            if (p instanceof L.LeanGet && p.rhs === node) return true;
+            // `X[a:b, c]`: the colon is one item of the Get's comma index group.
+            return (p instanceof L.LeanArgsCommaSeparated ||
+                p instanceof L.LeanArgsCommaNewLineSeparated) &&
+                p.parent instanceof L.LeanGet && p.args.includes(node);
+        };
+        if (isGetIndex(this))
             return { Slice: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         // `a:b:c` parses as `(a:b):c`: the inner colon's parent is a colon, not
         // a Get, so serialize the pair as a whole `Colon` node — otherwise the

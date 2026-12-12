@@ -41,6 +41,9 @@ def Lean.Expr.declName (e : Expr) : Name :=
   match e with
   | .app e _ => e.declName
   | .const declName _ => declName
+  -- Lean's field resolution looks up `Function.<field>` on a pi type
+  -- (`Lean.Elab.Term.resolveLValLoop`); mirror that namespace here.
+  | .forallE .. => `Function
   | _ => default
 
 

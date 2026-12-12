@@ -5,7 +5,7 @@ import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyM
 import Lemma.Random.NormClip.le.Abs_R
 import Def.Data.List.List.Basic
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Real Finset Filter Kernel
@@ -226,7 +226,7 @@ private lemma main
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
       measurable_snd.fst).stronglyMeasurable
   have hCV : ∀ w, ‖fV w‖ ≤ BV := fun w =>
-    NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
+    NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have h2V := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2 n hG hCG
   have h3V := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable

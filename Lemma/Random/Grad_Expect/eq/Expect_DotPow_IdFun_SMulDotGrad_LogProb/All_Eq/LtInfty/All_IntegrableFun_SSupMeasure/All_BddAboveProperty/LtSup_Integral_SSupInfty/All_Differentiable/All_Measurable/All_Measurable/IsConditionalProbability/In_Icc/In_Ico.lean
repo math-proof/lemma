@@ -160,11 +160,11 @@ private lemma main
   letI : M.IsPolicyTrajectory r s a := h_factor.htr
   letI : M.AbsContJointAS a s := h_factor.haj
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
   let : MeasurableSpace Θ := borel Θ
   let V_δ : ℕ → (ℕ → 𝒮) → ℕ → ℝ := (fun t δ k => M.V θ γ (t + k) (δ k))
   ∇[θ] 𝔼[r: M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) =
@@ -230,11 +230,11 @@ private lemma main
   let : MeasurableSpace Θ := borel Θ
   let : BorelSpace Θ := ⟨rfl⟩
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.fst h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst h_factor.htr.stage_eq t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h_factor.htr.stage_eq t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h_factor.htr.stage_eq t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h_factor.htr.stage_eq t).aemeasurable⟩)
   have hc : γ * ℓ ∈ Set.Ico 0 1 :=
     ⟨mul_nonneg h₀.1 h₁.1, (mul_le_of_le_one_right h₀.1 h₁.2).trans_lt h₀.2⟩
   -- parent / Integral_SMul still take the dual (`fderiv`) form of the score
@@ -412,4 +412,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

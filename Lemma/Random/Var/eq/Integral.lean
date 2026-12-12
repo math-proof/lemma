@@ -16,8 +16,8 @@ private lemma main
   rw [show Expectation.ofRV π x (fun a : ℝ ↦ a) = ∫ ω, x ω ∂π by
     change 𝔼[x: π](x) = _
     apply Expect.eq.Integral]
-  exact OfRV.eq.Integral.of.AEStronglyMeasurable_Map (Continuous.aestronglyMeasurable (by fun_prop))
+  exact OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi (Continuous.aestronglyMeasurable (by fun_prop))
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

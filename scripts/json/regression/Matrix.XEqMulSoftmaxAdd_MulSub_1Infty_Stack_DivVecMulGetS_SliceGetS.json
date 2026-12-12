@@ -1,16 +1,14 @@
 {
   "lean": "((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 1 - 1) * ∞).softmax * (V : ℝ* ^ [n, d_z]) ≈ ↑([i < n] (A.exp[i][β[i]:ζ[i]] ᵥ* V[β[i]:ζ[i]] / A.exp[i][β[i]:ζ[i]].sum) : ℝ ^ [n, d_z])",
   "regex": [
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMulGetS_(SliceGetS__))(Sum_)))",
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMulGetS_(Slice(Get__)(Get__)))(Sum_)))",
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Get(Exp_)_)(SliceGetS__))(Get_(SliceGetS__)))(Sum_)))",
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Get(Exp_)_)(Slice(Get__)(Get__)))(Get_(SliceGetS__)))(Sum_)))",
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Get(Exp_)_)(SliceGetS__))(Get_(Slice(Get__)(Get__))))(Sum_)))",
-    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)_)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Get(Exp_)_)(Slice(Get__)(Get__)))(Get_(Slice(Get__)(Get__))))(Sum_)))"
+    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)__)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMulGetS__)(Sum_)))",
+    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)__)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Exp_)_(SliceGetS__))(Get_(SliceGetS__)))(Sum_)))",
+    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)__)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Exp_)_(Slice(Get__)(Get__)))(Get_(SliceGetS__)))(Sum_)))",
+    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)__)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Exp_)_(SliceGetS__))(Get_(Slice(Get__)(Get__))))(Sum_)))",
+    "XEq(Mul(Softmax(Add_(Mul(Sub(BandPart(Get(1)__)_(0)(1))(1))(Infty))))_)(Stack_(Div(VecMul(Get(Exp_)_(Slice(Get__)(Get__)))(Get_(Slice(Get__)(Get__))))(Sum_)))"
   ],
   "suggestion": [
-    "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS",
-    "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_Slice_Get",
+    "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS",
     "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMul_Get_SliceGetS",
     "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMul_Get_SliceGetS",
     "XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMul_Get_Slice_Get",
@@ -36,10 +34,8 @@
                                   {
                                     "One": []
                                   },
-                                  [
-                                    "$2",
-                                    "$2"
-                                  ]
+                                  "$2",
+                                  "$2"
                                 ]
                               },
                               "$3",
@@ -77,15 +73,11 @@
                   {
                     "Get": [
                       {
-                        "Get": [
-                          {
-                            "Exp": [
-                              "$1"
-                            ]
-                          },
-                          "?0"
+                        "Exp": [
+                          "$1"
                         ]
                       },
+                      "?0",
                       {
                         "Slice": [
                           {
@@ -132,15 +124,11 @@
                   {
                     "Get": [
                       {
-                        "Get": [
-                          {
-                            "Exp": [
-                              "$1"
-                            ]
-                          },
-                          "?0"
+                        "Exp": [
+                          "$1"
                         ]
                       },
+                      "?0",
                       {
                         "Slice": [
                           {
@@ -167,5 +155,5 @@
       }
     ]
   },
-  "fingerprint": "Softmax (f₁ + (BandPart 𝟙[f₂, f₂] f₃ 0 1 - 1) * ∞) * f₄ ≈ ([b₀ < f₂] ((Exp f₁)[b₀][f₅[b₀] : f₆[b₀]] ᵥ* f₄[f₅[b₀] : f₆[b₀]]) / (∑ (Exp f₁)[b₀][f₅[b₀] : f₆[b₀]]))"
+  "fingerprint": "Softmax (f₁ + (BandPart 𝟙[f₂, f₂] f₃ 0 1 - 1) * ∞) * f₄ ≈ ([b₀ < f₂] ((Exp f₁)[b₀, f₅[b₀] : f₆[b₀]] ᵥ* f₄[f₅[b₀] : f₆[b₀]]) / (∑ (Exp f₁)[b₀, f₅[b₀] : f₆[b₀]]))"
 }

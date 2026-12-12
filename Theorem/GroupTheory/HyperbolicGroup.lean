@@ -4,8 +4,10 @@ module
 public import Mathlib.Geometry.Group.WordMetric
 public import Mathlib.GroupTheory.Finiteness
 public import Theorem.Topology.MetricSpace.GromovHyperbolic
-public import Theorem.Set.MetricSpace.GromovHyperbolic
+public import Lemma.Set.MetricSpace.GromovHyperbolic
 public import Def.GroupTheory.HyperbolicGroup
+
+open Set
 
 /-!
 # Hyperbolic groups

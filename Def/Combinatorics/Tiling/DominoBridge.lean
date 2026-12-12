@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.Combinatorics.Tiling.DominoTilings.Part13
 public import Def.Combinatorics.Enumerative.WeightedSets.Part26
-public import Theorem.PowerSeries.WeightedSets
+public import Lemma.PowerSeries.WeightedSets
 open Finset BigOperators
 
 
@@ -63,7 +63,7 @@ namespace DominoBridge
 
 /-- The cells covered by a DominoTilings.Domino, cast to ℤ coordinates.
     This allows comparison with DominoTilingsZ.Domino.toShape. -/
-def cellsZ (d : DominoTilings.Domino) : Set (ℤ × ℤ) :=
+@[expose] def cellsZ (d : DominoTilings.Domino) : Set (ℤ × ℤ) :=
   {((d.cell1.1 : ℤ), (d.cell1.2 : ℤ)), ((d.cell2.1 : ℤ), (d.cell2.2 : ℤ))}
 
 /-! ## Conversion from DominoTilings.Domino to DominoTilingsZ.Domino
@@ -77,7 +77,7 @@ from DominoTilings.lean via dot notation (e.g., `d.isHorizontal`). -/
     The conversion uses the minimum coordinate as the anchor point:
     - A horizontal domino becomes DominoTilingsZ.Domino.horizontal (min col) row
     - A vertical domino becomes DominoTilingsZ.Domino.vertical col (min row) -/
-def toDominoZ (d : DominoTilings.Domino) : DominoTilingsZ.Domino :=
+@[expose] def toDominoZ (d : DominoTilings.Domino) : DominoTilingsZ.Domino :=
   if d.isHorizontal then
     -- Horizontal: cells differ in first coordinate
     let minCol := min d.cell1.1 d.cell2.1
@@ -92,7 +92,7 @@ def toDominoZ (d : DominoTilings.Domino) : DominoTilingsZ.Domino :=
 
 /-- A DominoTilingsZ.Domino has positive coordinates if all its cells have positive coordinates.
     This is the precondition for converting to DominoTilings.Domino (which uses ℕ coordinates). -/
-def hasPositiveCoords : DominoTilingsZ.Domino → Prop
+@[expose] def hasPositiveCoords : DominoTilingsZ.Domino → Prop
   | .horizontal i j => i ≥ 1 ∧ j ≥ 1
   | .vertical i j => i ≥ 1 ∧ j ≥ 1
 

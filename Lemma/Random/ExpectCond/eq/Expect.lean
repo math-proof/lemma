@@ -18,7 +18,7 @@ private lemma main
   (hα : μ.measure = Measure.count)
   (hγ : ξ.measure = Measure.count) :
 -- imply
-  have : SinglePSpace π (x, y, y) := Random.PSpace_Joint_Joint.of.PSpace_Joint hP hα hγ
+  have : SinglePSpace π (x, y, y) := Random.SinglePSpacePi.EqMeasure_Count.EqMeasure_Count.SinglePSpacePi hP hα hγ
   Expectation.partialRV_RA π x y y f = 𝔼[x: π | y](f x y) := by
 -- proof
   intro _
@@ -32,4 +32,4 @@ private lemma main
 
 
 -- created on 2026-09-20
--- updated on 2026-11-17
+-- updated on 2026-12-12

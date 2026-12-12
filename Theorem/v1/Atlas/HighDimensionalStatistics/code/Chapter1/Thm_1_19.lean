@@ -1,6 +1,6 @@
 module
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_2
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Thm_1_14
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_18
 public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Thm_1_14

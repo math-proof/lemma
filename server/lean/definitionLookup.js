@@ -1,7 +1,7 @@
 /**
  * Locate a Lean declaration by its fully qualified name.
  *
- * `rg` scans `*.lean` sources (project tree and `.lake/packages`, not
+ * `rg` scans `*.lean` sources (the project, `.lake/packages`, and Lean core, not
  * `.lake/build` or `*.echo.lean`). A direct `def Matrix.band_part` matches
  * immediately. A Mathlib declaration written inside `namespace Matrix` as
  * `theorem of_apply` matches on a second pass: the declaration keyword plus
@@ -11,13 +11,34 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { REPO_ROOT } from './modulePath.js';
 import { findRipgrep } from '../vscode.js';
 import { resolveLocalFieldDefinition } from './localFieldDefinition.js';
 
 const DECL = 'def|theorem|lemma|abbrev|axiom|instance|class|structure|inductive|opaque';
-const NAME_RE = /^(?:[\p{L}_][\p{L}\p{N}_']*)(?:\.(?:[\p{L}_][\p{L}\p{N}_']*))*$/u;
+const NAME_RE = /^[\p{L}_][\p{L}\p{N}_'!?]*(?:\.[\p{L}_][\p{L}\p{N}_'!?]*)*$/u;
+
+function declarationPattern(name) {
+  return `(?:^|\\s)(?:${DECL})\\s+${escapeRegExp(name)}(?:[^\\p{L}\\p{N}_'.!?]|$)`;
+}
+
+async function searchRoots() {
+  // Pass gitignored dependencies explicitly so ripgrep searches them.
+  const roots = ['.'];
+  if (existsSync(path.join(REPO_ROOT, '.lake', 'packages'))) roots.push('.lake/packages');
+
+  // Resolve the project's installed Elan toolchain without invoking Elan,
+  // which could attempt an installation when the toolchain is absent.
+  const toolchain = (await fs.readFile(path.join(REPO_ROOT, 'lean-toolchain'), 'utf8').catch(() => '')).trim();
+  const installedName = toolchain.replaceAll('/', '--').replaceAll(':', '---');
+  if (/^[a-z\d][a-z\d._+-]*$/i.test(installedName)) {
+    const sources = path.join(os.homedir(), '.elan', 'toolchains', installedName, 'src', 'lean');
+    if (existsSync(sources)) roots.push(sources);
+  }
+  return roots;
+}
 
 function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -29,17 +50,14 @@ function parseHits(stdout) {
     if (!line) continue;
     const match = /^(.+?):(\d+):(.*)$/.exec(line);
     if (!match) continue;
-    const file = match[1].replace(/^\.\//, '');
+    const file = match[1].replaceAll('\\', '/').replace(/^\.\//, '');
     hits.push({ path: file, line: Number(match[2]), text: match[3] });
   }
   return hits;
 }
 
-function runRg(pattern) {
+function runRg(pattern, roots) {
   return new Promise((resolve) => {
-    // `.lake` is gitignored, so it must be passed as its own path or `rg` skips Mathlib.
-    const roots = ['.'];
-    if (existsSync(path.join(REPO_ROOT, '.lake', 'packages'))) roots.push('.lake/packages');
     const child = spawn(findRipgrep(), [
       '-n', '--no-heading', '--color', 'never',
       '-g', '*.lean',
@@ -108,6 +126,7 @@ function columnOf(text, token) {
 }
 
 function rank(hit) {
+  if (path.isAbsolute(hit.path)) return 2;
   return hit.path.startsWith('.lake/') ? 1 : 0;
 }
 
@@ -168,7 +187,8 @@ export async function findLeanDefinition(rawName, context = {}) {
   if (!NAME_RE.test(name) || name.length > 512) {
     return { ok: false, error: 'invalid name' };
   }
-  const qualified = await runRg(`(?:${DECL})\\s+${escapeRegExp(name)}\\b`);
+  const roots = await searchRoots();
+  const qualified = await runRg(declarationPattern(name), roots);
   if (!qualified.ok) return { ok: false, error: qualified.error || 'rg failed' };
   if (qualified.hits.length) {
     const hits = qualified.hits
@@ -181,7 +201,7 @@ export async function findLeanDefinition(rawName, context = {}) {
   if (dot <= 0) return { ok: false, error: `not found: ${name}` };
   const qualifier = name.slice(0, dot);
   const tail = name.slice(dot + 1);
-  const nested = await runRg(`(?:${DECL})\\s+${escapeRegExp(tail)}\\b`);
+  const nested = await runRg(declarationPattern(tail), roots);
   if (!nested.ok) return { ok: false, error: nested.error || 'rg failed' };
 
   const hits = [];
@@ -192,7 +212,7 @@ export async function findLeanDefinition(rawName, context = {}) {
     seen.add(key);
     let source;
     try {
-      source = await fs.readFile(path.join(REPO_ROOT, hit.path), 'utf8');
+      source = await fs.readFile(path.resolve(REPO_ROOT, hit.path), 'utf8');
     } catch {
       continue;
     }

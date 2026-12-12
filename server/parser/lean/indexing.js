@@ -19,14 +19,44 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
 
     static input_priority = 67;
 
-    collectGetElemChain() {
+    /**
+     * A colon index is a slice (or typed binder), not an ordinary coordinate.
+     * It ends the flattenable part of a Get chain: `X[a:b][c]` applies `[c]`
+     * to the sliced vector, unlike the multi-index `X[a:b, c]`.
+     */
+    static isSliceIndex(index) {
+        if (index instanceof L.LeanColon) return true;
+        if (index instanceof L.LeanParenthesis) return LeanGet.isSliceIndex(index.arg);
+        if (index instanceof L.LeanArgsCommaSeparated ||
+            index instanceof L.LeanArgsCommaNewLineSeparated) {
+            return index.args.some((arg) => LeanGet.isSliceIndex(arg));
+        }
+        return false;
+    }
+
+    collectGetElemChain({ sliceBoundary = false } = {}) {
         const indices = [];
         let node = /** @type {Lean} */ (this);
         while (node instanceof LeanGet) {
+            // Keep the Get node carrying the slice as `base`, so the outer
+            // indices render as a second subscript on the sliced expression.
+            // `toJSON` uses the same boundary for its fingerprint. Other parser
+            // decisions keep the historical whole-chain collection.
+            if (sliceBoundary && node !== this && LeanGet.isSliceIndex(node.rhs)) break;
             indices.unshift(node.rhs);
             node = node.lhs;
         }
         return {base: node, indices};
+    }
+
+    /**
+     * A slice starts a new rendering segment even though its node is still the
+     * `lhs` of the outer Get. Such a boundary node owns its own subscript; an
+     * ordinary inner `R[i]` leaves all indices to the outermost node.
+     */
+    isLatexChainRoot() {
+        if (!(this.parent instanceof LeanGet)) return true;
+        return this.parent.collectGetElemChain({ sliceBoundary: true }).base === this;
     }
 
     /**
@@ -56,9 +86,9 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
 
     latexArgs(syntax) {
         // Nested segment of a longer chain: outer node owns multi-index LaTeX.
-        if (this.parent instanceof LeanGet) return super.latexArgs(syntax);
+        if (!this.isLatexChainRoot()) return super.latexArgs(syntax);
 
-        const {base, indices} = this.collectGetElemChain();
+        const {base, indices} = this.collectGetElemChain({ sliceBoundary: true });
         if (base instanceof L.LeanToken && base.text === '𝔼') {
             return [
                 base.toLatex(syntax),
@@ -114,9 +144,9 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     }
 
     latexFormat() {
-        if (this.parent instanceof LeanGet) return '{%s}_{%s}';
+        if (!this.isLatexChainRoot()) return '{%s}_{%s}';
 
-        const {base, indices} = this.collectGetElemChain();
+        const {base, indices} = this.collectGetElemChain({ sliceBoundary: true });
         // `μ[|s]` — conditional measure `cond μ s`
         const limitsOp = LeanGet.limitsOperator(base, indices);
         // `\foo^{-1}\limits_{i}` / `\mathop{\foo^{-1}}\limits_{i}` promote `^{-1}` to an
@@ -153,6 +183,34 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
 
     strFormat() {
         return '%s[%s]';
+    }
+
+    /**
+     * Path fingerprint normalization: `R[i][j]` and `R[i, j]` are the same
+     * two-dimensional access. Emit `Get(R, i, j)` for both, flattening the
+     * cascaded chain and direct comma index groups. A parenthesized tuple
+     * remains one index because its node is not a comma-separated group.
+     */
+    toJSON(ctx = { leaves: new Map() }) {
+        const expanded = (index) =>
+            index instanceof L.LeanArgsCommaSeparated ||
+            index instanceof L.LeanArgsCommaNewLineSeparated
+                ? index.args
+                : [index];
+
+        // Collect the chain only until an inner slice. `X[i][j]` and `X[i, j]`
+        // flatten, but `X[a:b][c]` must stay `Get(Get(X, Slice(a,b)), c)`:
+        // its second index applies to the sliced rows, unlike `X[a:b, c]`.
+        const indices = [];
+        let node = this;
+        while (node instanceof LeanGet) {
+            if (node !== this && LeanGet.isSliceIndex(node.rhs)) break;
+            indices.unshift(...expanded(node.rhs));
+            node = node.lhs;
+        }
+        return {
+            Get: [node.toJSON(ctx), ...indices.map((index) => index.toJSON(ctx))],
+        };
     }
 }
 

@@ -1,5 +1,5 @@
 module
-public import Theorem.List.Swap.eq.Ite
+public import Lemma.List.Swap.eq.Ite
 public import Lemma.Bool.Ne.is.NotEq
 public import Lemma.List.ProdAppend_Cons_Drop.eq.Prod.of.Lt.GtLength
 open List Bool Nat
@@ -35,4 +35,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2026-12-07
+-- updated on 2026-12-12

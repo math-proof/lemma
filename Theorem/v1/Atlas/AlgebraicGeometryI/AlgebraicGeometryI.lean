@@ -277,7 +277,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafTensorExact
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafificationProperties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SingularLocus
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothCurveDivisors
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothPointVariety
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothPointVariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothSubvarietyCriterion
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothnessJacobianCriterion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SmoothnessOmega

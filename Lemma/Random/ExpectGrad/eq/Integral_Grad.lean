@@ -1,4 +1,4 @@
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Def.Dynamics.PolicyTrajectory.ContinuousAction
 import Def.Analysis.Calculus.Gradient.Operators
 import Class.Dynamics.MarkovDecisionProcess
@@ -22,7 +22,7 @@ private lemma main
   𝔼[s : M θ](∇[θ] (V θ (s n))) =
     ∫ ω, ∇[θ] (V θ (s n ω)) ∂(M θ) := by
 -- proof
-  apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+  apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     (f := fun path : ℕ → 𝒮 ↦ ∇[θ] (V θ (path n)))
   apply (StronglyMeasurable.comp_measurable
     (f := fun sₜ : 𝒮 ↦ ∇[θ] (V θ sₜ))
@@ -31,4 +31,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-11-18
+-- updated on 2026-12-12

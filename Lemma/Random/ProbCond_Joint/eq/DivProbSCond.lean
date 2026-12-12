@@ -1,6 +1,6 @@
 import Lemma.Random.All_EqProbCondJoint
 import Lemma.Random.PSpace_Joint
-import Lemma.Random.PSpace_Joint_Joint.of.PSpace_Joint_Joint
+import Lemma.Random.SinglePSpacePi.SinglePSpacePi
 import Initialize.Tactic.Attr.Basic
 open Random
 
@@ -20,7 +20,7 @@ private lemma main
       (SinglePSpace.of.SinglePSpace.fst
         (PSpace_JointJoint.of.PSpace_Joint_Joint
           (PSpace_Joint.comm (PSpace_JointJoint.of.PSpace_Joint_Joint hP))))
-  have _hPyxz : SinglePSpace π (y, x, z) := PSpace_Joint_Joint.of.PSpace_Joint_Joint hP
+  have _hPyxz : SinglePSpace π (y, x, z) := SinglePSpacePi.SinglePSpacePi hP
   ∀ᵐ «\sf{y}» ∂ν.measure,
     ∀ᵐ «\sf{x}» ∂μ.measure,
       ∀ᵐ «\sf{z}» ∂ξ.measure,
@@ -231,4 +231,4 @@ private lemma main
 
 
 -- created on 2023-10-13
--- updated on 2026-11-17
+-- updated on 2026-12-12

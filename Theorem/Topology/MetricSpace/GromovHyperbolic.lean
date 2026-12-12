@@ -4,6 +4,9 @@ module
 public import Mathlib.Topology.MetricSpace.Basic
 public import Mathlib.Topology.MetricSpace.GromovProduct
 public import Def.Topology.MetricSpace.GromovHyperbolic
+public import Lemma.Set.MetricSpace.GromovHyperbolic
+
+open Set
 
 /-!
 # Gromov-hyperbolic pseudometric spaces
@@ -43,5 +46,5 @@ public section
 
 -- A single point is `0`-hyperbolic (boundary case `δ = 0`).
 example : Metric.IsDeltaHyperbolic (PUnit : Type) 0 :=
-  Metric.isDeltaHyperbolic_zero_of_subsingleton
+  Set.MetricSpace.GromovHyperbolic
 

@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.Combinatorics.Tiling.DominoTilings.Part13
 public import Def.Combinatorics.Enumerative.WeightedSets.Part26
-public import Theorem.PowerSeries.WeightedSets
+public import Lemma.PowerSeries.WeightedSets
 public import Theorem.Combinatorics.Tiling.DominoBridge
 open Finset BigOperators
 
@@ -147,7 +147,7 @@ variable {n m : ℕ}
 
 
 /-- Convert a Finset of DominoTilings.Domino to a Set of DominoTilingsZ.Domino. -/
-def dominoFinsetToSet (ds : Finset DominoTilings.Domino) : Set DominoTilingsZ.Domino :=
+@[expose] def dominoFinsetToSet (ds : Finset DominoTilings.Domino) : Set DominoTilingsZ.Domino :=
   {toDominoZ d | d ∈ ds}
 
 end TilingEquivalence

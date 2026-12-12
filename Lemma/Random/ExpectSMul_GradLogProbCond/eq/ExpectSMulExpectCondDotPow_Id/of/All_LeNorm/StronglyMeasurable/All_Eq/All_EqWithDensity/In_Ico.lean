@@ -1,5 +1,5 @@
 import Lemma.Random.ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Def.Analysis.Calculus.Gradient.Operators
 import Instance.Analysis.Real.Numbers
@@ -38,13 +38,13 @@ private lemma main
   (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
 -- imply
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace
+    PSpacePiPath.All_PSpacePi
       (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   let : MeasurableSpace Θ := borel Θ
   𝔼[r, s, a : M θ](((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) • ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log) =
@@ -65,4 +65,4 @@ private lemma main
 
 
 -- created on 2023-04-01
--- updated on 2026-11-23
+-- updated on 2026-12-12

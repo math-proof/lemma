@@ -27,7 +27,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter5.P
 public import Theorem.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Cor_1_7
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Cor_1_7
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_17
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_18
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_3
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Lemma_1_8

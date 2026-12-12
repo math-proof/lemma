@@ -151,11 +151,11 @@ private lemma main
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ t
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(h_factor.htr.measurable_r t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(h_factor.htr.measurable_r t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(h_factor.htr.measurable_s t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(h_factor.htr.measurable_s t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(h_factor.htr.measurable_a t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(h_factor.htr.measurable_a t).aemeasurable⟩)
   have : ∀ sₜ : 𝒮, PSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun sₜ =>
     { aemeasurable := measurable_id.aemeasurable }
   have : ∀ sₜ : 𝒮, SinglePSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun sₜ =>
@@ -312,7 +312,7 @@ private lemma main
         hA.smul hgrad
       apply StronglyMeasurable.aestronglyMeasurable
       convert (hπ'.inv.stronglyMeasurable.smul hnum) using 1
-    rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map (ℰ := Θ) hsm]
+    rw [OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi (ℰ := Θ) hsm]
     simp only [id]
     rw [integral_kernel (M := M) (f := fπ) θ' sₜ]
     refine integral_congr_ae (Filter.Eventually.of_forall fun aₜ => ?_)
@@ -1335,4 +1335,4 @@ private lemma main
 
 
 -- created on 2026-11-11
--- updated on 2026-12-11
+-- updated on 2026-12-12

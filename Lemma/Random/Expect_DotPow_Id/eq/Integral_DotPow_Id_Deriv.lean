@@ -1,4 +1,4 @@
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory PolicyGradient PolicyGradient.Model Random Measure
 
@@ -18,7 +18,7 @@ private lemma main
   𝔼[r: M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) =
     ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) ω ∂(M θ) := by
 -- proof
-  apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+  apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     (f := fun path : ℕ → ℝ ↦ ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ path))
   simp only [Dot.dot, Function.hPow_apply, id_eq]
   exact (Measurable.tsum (L := SummationFilter.unconditional ℕ) fun t ↦
@@ -26,4 +26,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

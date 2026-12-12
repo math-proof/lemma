@@ -1,10 +1,10 @@
 {
   "lean": "[i < n] (A[i][β[i]:ζ[i]].softmax ᵥ* V[β[i]:ζ[i]])",
   "regex": [
-    "Stack_(VecMul(Softmax(Get(Get__)(SliceGetS__)))(Get_(SliceGetS__)))",
-    "Stack_(VecMul(Softmax(Get(Get__)(Slice(Get__)(Get__))))(Get_(SliceGetS__)))",
-    "Stack_(VecMul(Softmax(Get(Get__)(SliceGetS__)))(Get_(Slice(Get__)(Get__))))",
-    "Stack_(VecMul(Softmax(Get(Get__)(Slice(Get__)(Get__))))(Get_(Slice(Get__)(Get__))))"
+    "Stack_(VecMul(Softmax(Get__(SliceGetS__)))(Get_(SliceGetS__)))",
+    "Stack_(VecMul(Softmax(Get__(Slice(Get__)(Get__))))(Get_(SliceGetS__)))",
+    "Stack_(VecMul(Softmax(Get__(SliceGetS__)))(Get_(Slice(Get__)(Get__))))",
+    "Stack_(VecMul(Softmax(Get__(Slice(Get__)(Get__))))(Get_(Slice(Get__)(Get__))))"
   ],
   "suggestion": [
     "Stack_VecMulSoftmax_Get_SliceGetS",
@@ -26,12 +26,8 @@
             "Softmax": [
               {
                 "Get": [
-                  {
-                    "Get": [
-                      "$2",
-                      "?0"
-                    ]
-                  },
+                  "$2",
+                  "?0",
                   {
                     "Slice": [
                       {
@@ -77,5 +73,5 @@
       }
     ]
   },
-  "fingerprint": "[b₀ < f₁] Softmax f₂[b₀][f₃[b₀] : f₄[b₀]] ᵥ* f₅[f₃[b₀] : f₄[b₀]]"
+  "fingerprint": "[b₀ < f₁] Softmax f₂[b₀, f₃[b₀] : f₄[b₀]] ᵥ* f₅[f₃[b₀] : f₄[b₀]]"
 }

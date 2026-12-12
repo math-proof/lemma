@@ -8,7 +8,7 @@ public section
 
 namespace DominoTilings
 
-def reflectDomino3 (d : Domino) (h1 : d.cell1.2 ≤ 3) (h2 : d.cell2.2 ≤ 3) : Domino where
+@[expose] def reflectDomino3 (d : Domino) (h1 : d.cell1.2 ≤ 3) (h2 : d.cell2.2 ≤ 3) : Domino where
   cell1 := reflectCell3 d.cell1
   cell2 := reflectCell3 d.cell2
   distinct := by

@@ -12,7 +12,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_2
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
 public import Structure.v1.Atlas.HighDimensionalStatistics.code.Chapter4.Def_4_1.Part2
 
 @[expose] public section

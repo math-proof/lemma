@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Measure.Count
 import Mathlib.MeasureTheory.Measure.Prod
 import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
-import Lemma.Random.PSpace_Joint_Joint.of.PSpace_Joint
+import Lemma.Random.SinglePSpacePi.EqMeasure_Count.EqMeasure_Count.SinglePSpacePi
 import Lemma.Random.PSpace_JointJoint.is.PSpace_Joint_Joint
 import Lemma.Measure.EqRnDeriv_Count
 import Lemma.Measure.Count.eq.ProdCountS
@@ -25,7 +25,7 @@ private lemma main
   («\sf{x}» : α)
   («\sf{y}» : γ) :
 -- imply
-  have hPxyy : SinglePSpace π (x, y, y) := Random.PSpace_Joint_Joint.of.PSpace_Joint hP hα hγ
+  have hPxyy : SinglePSpace π (x, y, y) := Random.SinglePSpacePi.EqMeasure_Count.EqMeasure_Count.SinglePSpacePi hP hα hγ
   have : SinglePSpace π ((x, y), y) := PSpace_JointJoint.of.PSpace_Joint_Joint hPxyy
   ℙ[π](x = «\sf{x}» ∧ y = «\sf{y}» | y = «\sf{y}») = ℙ[π](x = «\sf{x}» | y = «\sf{y}») := by
 -- proof
@@ -86,4 +86,4 @@ private lemma main
 
 
 -- created on 2026-09-20
--- updated on 2026-11-17
+-- updated on 2026-12-12

@@ -1,8 +1,8 @@
 import Def.Dynamics.PolicyTrajectory.ContinuousAction
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
 import Initialize.Tactic.Attr.Basic
@@ -32,19 +32,19 @@ private lemma main
   have hr : ∀ t, PSpace (M θ) (r t) := fun t =>
     ⟨(Random.Measurable.of.All_Eq.fst h₀ t).aemeasurable⟩
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace hs
+    PSpacePiPath.All_PSpacePi hs
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace ha
+    PSpacePiPath.All_PSpacePi ha
   have : PSpace (M θ) (AsPathRV.path r) :=
-    PSpace_Path.of.All_PSpace hr
+    PSpacePiPath.All_PSpacePi hr
   𝔼[r, s, a : M θ](∑' t, γ ^ t * r t) =
     ∫ ω, ∑' t, γ ^ t * r t ω ∂(M θ) := by
 -- proof
   intro _ _ _ _ _ _
-  exact OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+  exact OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     (f := fun p : (ℕ → ℝ) × (ℕ → 𝒮) × (ℕ → 𝒜) => ∑' t, γ ^ t * p.1 t)
     ((Measurable.tsum fun t => ((measurable_pi_apply t).comp measurable_fst).const_mul _).aestronglyMeasurable)
 
 
 -- created on 2026-09-28
--- updated on 2026-11-18
+-- updated on 2026-12-12

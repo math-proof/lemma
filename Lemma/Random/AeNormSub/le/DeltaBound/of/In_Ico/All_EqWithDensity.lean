@@ -1,5 +1,5 @@
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random
 
@@ -39,9 +39,9 @@ private lemma main
         ·
           apply add_le_add (hr j)
           apply mul_le_mul_of_nonneg_left
-          · apply NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R
+          · apply NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R
           · apply h₀.1
-        · apply NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R
+        · apply NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R
       ·
         have hpos : 0 < 1 - γ := sub_pos.mpr h₀.2
         refine (le_of_eq (b := (2 * (1 - γ)⁻¹) * |R|) ?_).trans ?_
@@ -55,4 +55,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-11-18
+-- updated on 2026-12-12

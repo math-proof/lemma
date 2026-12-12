@@ -2,7 +2,9 @@
 module
 
 public import Theorem.Topology.MetricSpace.GromovHyperbolic
-public import Theorem.Set.MetricSpace.GromovHyperbolic
+public import Lemma.Set.MetricSpace.GromovHyperbolic
+
+open Set
 
 public section
 
@@ -12,7 +14,8 @@ tree-like configuration with basepoint `0` and points `-R, R, -R` follows
 directly through `IsDeltaHyperbolic.four_point`. With the basepoint mistakenly
 placed first in the definition, this configuration would force `R ≤ 0`. -/
 example (h : Metric.IsDeltaHyperbolic ℝ 0) (R : ℝ) :
-    min (Metric.gromovProduct (-R) R (0 : ℝ)) (Metric.gromovProduct R (-R) (0 : ℝ)) - 0 ≤
-      Metric.gromovProduct (-R) (-R) (0 : ℝ) :=
-  h.four_point 0 (-R) R (-R)
+  min (Metric.gromovProduct (-R) R (0 : ℝ)) (Metric.gromovProduct R (-R) (0 : ℝ)) - 0 ≤
+    Metric.gromovProduct (-R) (-R) (0 : ℝ) :=
+  Set.MetricSpace.GromovHyperbolic.four_point h
+    (w := 0) (x := -R) (y := R) (z := -R)
 

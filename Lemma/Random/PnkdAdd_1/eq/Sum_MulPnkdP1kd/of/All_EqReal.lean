@@ -1,5 +1,5 @@
 import Lemma.Random.Pnkd0.eq.Eq
-import Lemma.Random.Pnkd1.eq.P1kd.of.All_EqReal
+import Lemma.Random.Pnkd.eq.P1kd.All_EqRealToMeasure_Brace
 import Lemma.Random.PnkdAdd_1.eq.Integral_MulProbIntegral_TPnkd
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
@@ -93,7 +93,7 @@ private lemma main
 -- proof
   induction n generalizing sₜ with
   | zero =>
-    rw [Pnkd1.eq.P1kd.of.All_EqReal (M := M) h θ sₜ z]
+    rw [Pnkd.eq.P1kd.All_EqRealToMeasure_Brace (M := M) h θ sₜ z]
     simp [Pnkd0.eq.Eq]
   | succ n ih =>
     have hI : ∀ y, Integrable
@@ -180,4 +180,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

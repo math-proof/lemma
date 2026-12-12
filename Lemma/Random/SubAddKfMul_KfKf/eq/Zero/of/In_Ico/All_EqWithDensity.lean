@@ -5,7 +5,7 @@ import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyM
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Real.NormIntegral.le.of.All_LeNormMul.EqIntegral_1
@@ -42,7 +42,7 @@ private lemma stage_Vkd
   have hf : StronglyMeasurable fun w : ℝ × 𝒮 × 𝒜 ↦ M.V0 R θ γ w.2.1 :=
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖M.V0 R θ γ w.2.1‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
+    fun w => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have e :=
     Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ y
@@ -100,7 +100,7 @@ private lemma Kf_Vkd_one
   have hf : StronglyMeasurable fun w : ℝ × 𝒮 × 𝒜 ↦ M.V0 R θ γ w.2.1 :=
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖M.V0 R θ γ w.2.1‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
+    fun w => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have hbind : Integrable (fun w ↦ M.V0 R θ γ w.2.1)
       (M.stageK θ ∘ₘ (M.transK z.2)) :=
     Integrable.of_bound hf.aestronglyMeasurable _ (Filter.Eventually.of_forall hC)
@@ -133,7 +133,7 @@ private lemma main
   have hf : StronglyMeasurable f :=
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hC : ∀ (w : ℝ × 𝒮 × 𝒜), ‖f w‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
+    fun w => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have h1 := Kf_clip_one (M := M) (θ := θ) (R := R) z
   have h3 := Kf_Vkd_one (M := M) (θ := θ) (R := R) h₀ hπ z
   have hKf1w : ∀ w, M.Kf θ f 1 w = ∫ y, M.V0 R θ γ y ∂(M.trans w.2) :=
@@ -163,7 +163,7 @@ private lemma main
         (1 - γ)⁻¹ * |R| :=
       fun w => (norm_integral_le_of_norm_le_const
         (Filter.Eventually.of_forall fun y' =>
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y')).trans_eq (by simp)
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y')).trans_eq (by simp)
     have e :=
       Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
         (M := M) hTsm hTC θ y
@@ -200,7 +200,7 @@ private lemma main
   have hVint : Integrable (M.V0 R θ γ) (M.trans z.2) :=
     Integrable.of_bound (MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).aestronglyMeasurable
       ((1 - γ)⁻¹ * |R|)
-      (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y)
+      (Filter.Eventually.of_forall fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y)
   have hGbd : ∀ y, ‖∫ u, M.prob θ y u *
         (∫ y', M.V0 R θ γ y' ∂(M.trans (y, u))) ∂ReferenceMeasure.measure‖
       ≤ (1 - γ)⁻¹ * |R| := fun y => by
@@ -212,7 +212,7 @@ private lemma main
     exact mul_le_mul_of_nonneg_left
       ((norm_integral_le_of_norm_le_const
         (Filter.Eventually.of_forall fun y' =>
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y')).trans_eq (by simp))
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y')).trans_eq (by simp))
       hp
   have hGin : AEStronglyMeasurable
       (fun y : 𝒮 ↦ ∫ u, M.prob θ y u *

@@ -1,5 +1,5 @@
 import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableRkd
 import Lemma.Random.NormRkd.le.Abs_R
@@ -66,7 +66,7 @@ private lemma main
   have hV : ∀ κ, Measurable (M.V0 R κ γ) := fun κ =>
     MeasurableV0.All_MeasurableFun_Prob (M := M) hπm R γ κ
   have hBound : ∀ κ x, ‖M.V0 R κ γ x‖ ≤ (1 - γ)⁻¹ * |R| := fun κ x =>
-    NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) hγ R κ x
+    NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) hγ R κ x
   have hIntBound : ∀ {f : 𝒮 → ℝ} {C : ℝ} (sₜ : 𝒮) (aₜ : 𝒜),
       (∀ y, ‖f y‖ ≤ C) → ‖∫ y, f y ∂(M.trans (sₜ, aₜ))‖ ≤ C := by
     intro f C sₜ aₜ hf

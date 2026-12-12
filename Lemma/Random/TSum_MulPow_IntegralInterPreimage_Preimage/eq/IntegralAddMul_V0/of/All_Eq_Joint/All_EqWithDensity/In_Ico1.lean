@@ -3,7 +3,7 @@ import Lemma.Random.Q.eq.AddRkd_MulIntegral_V0.of.Ne0Real_Joint.In_Ico
 import Lemma.Random.Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.Integral_V0.In_Ico01
@@ -99,7 +99,7 @@ private lemma main
       MeasurableV0.All_MeasurableFun_Prob (M := M)
         (fun θ => hStoch.measurable_π θ) R γ θ
     have hV0b : ∀ y, ‖M.V0 R θ γ y‖ ≤ (1 - γ)⁻¹ * |R| :=
-      fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y
+      fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y
     have hr_int : Integrable (fun ω => r t ω) (M θ)[|B] :=
       Integrable.of_bound
         (measurable_fst.comp (measurable_pi_apply t)).aestronglyMeasurable

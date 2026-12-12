@@ -31,11 +31,19 @@ def ExprWithAttr.toTreeNode (declName : Name) (toExpr : Lean.Expr → List Expr 
             match binderInfo with
               | .default => some binderType.declName
               | _ => none
+          let isFunctionPredicate ←
+            if declName.getPrefix == `Function then
+              forallTelescope (← declName.toConstantInfo).type fun _ body => pure body.isProp
+            else
+              pure false
           if let some idx := defaultType.idxOf? classname then
-            if defaultType.length == 1 then
+            if defaultType.length == 1 && !isFunctionPredicate then
               pure ExprWithAttr.LeanProperty
             else if ← declName.is_Lemma then
               pure ExprWithAttr.LeanLemma
+            else if isFunctionPredicate then
+              -- `Function.Injective f` is a proposition about `f`, not `f.Injective`.
+              pure ExprWithAttr.Lean_operatorname
             else
               pure (fun name : Name => ExprWithAttr.LeanMethod name idx)
           else if ← declName.is_Lemma then

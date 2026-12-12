@@ -3,7 +3,7 @@ import Notation.Algebra.Power
 import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Instance.Probability.Process.HiddenMarkovSequence
 import Lemma.Random.Var.eq.Integral
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 open MeasureTheory ProbabilityTheory Finset Fun Random
 
 
@@ -30,7 +30,7 @@ private lemma main
 -- imply
   have : PSpace π (Expectation.asRV x) := by
     simpa [Expectation.asRV_process] using
-      PSpace_Path.of.All_PSpace (X := x) fun t => h₁ t
+      PSpacePiPath.All_PSpacePi (X := x) fun t => h₁ t
   𝔼[x: π]((∑ k < n, (x[k] - (∑ i < n, x[i]) / (n : ℝ))²) / ((n : ℝ) - 1)) =
     𝔼[x: π]((∑ k < n, (x[k] - μ)²) / (n : ℝ)) := by
 -- proof
@@ -65,7 +65,7 @@ private lemma main
     𝔼[x: π]((∑ k < n, (x[k] - μ)²) / (n : ℝ)) = σ² := by
     change Expectation.ofRV π (Expectation.asRV x)
       (fun integ => (∑ k < n, (integ k - μ)²) / (n : ℝ)) = σ²
-    rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfR]
+    rw [OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hfR]
     have hfun : (fun ω => (∑ k < n, (Expectation.asRV x ω k - μ)²) / (n : ℝ)) =
       fun ω => (∑ k < n, (x[k] ω - μ)²) / (n : ℝ) := by
       simp [GetElem.nat_apply]
@@ -149,7 +149,7 @@ private lemma main
     change Expectation.ofRV π (Expectation.asRV x)
       (fun integ => (∑ k < n,
         (integ k - (∑ i < n, integ i) / (n : ℝ))²) / ((n : ℝ) - 1)) = σ²
-    rw [OfRV.eq.Integral.of.AEStronglyMeasurable_Map hfL]
+    rw [OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hfL]
     have hfun : (fun ω => (∑ k < n,
         (Expectation.asRV x ω k - (∑ i < n, Expectation.asRV x ω i) / (n : ℝ))²) /
           ((n : ℝ) - 1)) =
@@ -162,4 +162,4 @@ private lemma main
 
 
 -- created on 2023-10-08
--- updated on 2026-12-11
+-- updated on 2026-12-12

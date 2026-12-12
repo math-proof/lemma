@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Real.Eq_0.Lim.of.LtAbs.GtInftySup
@@ -51,7 +51,7 @@ private lemma main
   classical
   obtain ⟨B, hBd⟩ : ∃ B : ℝ, ∀ x, |M.V0 R θ γ x| ≤ B :=
     ⟨(1 - γ)⁻¹ * |R|, fun x => by
-      simpa [Real.norm_eq_abs] using NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ x⟩
+      simpa [Real.norm_eq_abs] using NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ x⟩
   refine tsum_congr fun t => congrArg (fun z => γ ^ t • z) ?_
   have h₉ : ∀ᵐ ω ∂(M θ), ∑' k, γ ^ k * (r (t + k) ω + γ * M.V0 R θ γ (s (t + k + 1) ω) -
       M.V0 R θ γ (s (t + k) ω)) = (∑' k, γ ^ k * r (t + k) ω) - M.V0 R θ γ (s t ω) := by

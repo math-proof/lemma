@@ -1,5 +1,5 @@
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
 import Syntax.Analysis.Calculus.Gradient.Operators
 import Instance.Dynamics.PolicyTrajectory
@@ -35,9 +35,9 @@ private lemma main
   have : ∀ θ t, SinglePSpace (M θ) (s t) := fun θ t =>
     h₀.singlePSpace_s (hac := h₂) θ t
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace fun t => ⟨(h₀.measurable_s t).aemeasurable⟩
+    PSpacePiPath.All_PSpacePi fun t => ⟨(h₀.measurable_s t).aemeasurable⟩
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace fun t => ⟨(h₀.measurable_a t).aemeasurable⟩
+    PSpacePiPath.All_PSpacePi fun t => ⟨(h₀.measurable_a t).aemeasurable⟩
   𝔼[s, a : M θ](∑ t < n,
       (γ ^ t * Q t (s t) (a t)) • ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log) =
     ∫ ω, (∑ t < n,
@@ -45,7 +45,7 @@ private lemma main
         ∇[θ] (ℙ[M θ]((a t) = (a t ω) | (s t) = (s t ω)) : ℝ).log) ∂(M θ) := by
 -- proof
   intro _ _ _ _
-  apply OfRV.eq.Integral.of.AEStronglyMeasurable_Map
+  apply OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
     (f := fun p : (ℕ → 𝒮) × (ℕ → 𝒜) ↦
       ∑ t < n,
         (γ ^ t * Q t (p.1 t) (p.2 t)) •
@@ -62,4 +62,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-11
+-- updated on 2026-12-12

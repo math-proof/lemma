@@ -6,7 +6,7 @@ import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWit
 import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
@@ -128,7 +128,7 @@ private lemma main
       MeasurableV0.All_MeasurableFun_Prob (M := M)
         (fun θ => hStoch.measurable_π θ) R γ θ
     have hV0b : ∀ y, ‖M.V0 R θ γ y‖ ≤ (1 - γ)⁻¹ * |R| :=
-      fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y
+      fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y
     have hr_int : Integrable (fun ω => r t ω) (M θ)[|B] :=
       Integrable.of_bound
         (measurable_fst.comp (measurable_pi_apply t)).aestronglyMeasurable

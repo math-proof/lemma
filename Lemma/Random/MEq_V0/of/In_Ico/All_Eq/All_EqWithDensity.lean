@@ -12,7 +12,7 @@ import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormWkd.le.Abs_R
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Real Finset Filter Kernel
@@ -270,7 +270,7 @@ private lemma main
     MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hV0s : Measurable fun ω => M.V0 R θ γ (s k ω) := hV0m.comp hs
   have hV0bd : ∀ ω, ‖M.V0 R θ γ (s k ω)‖ ≤ BV := fun ω =>
-    NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) hγ R θ (s k ω)
+    NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) hγ R θ (s k ω)
   have hV0i : Integrable (fun ω => M.V0 R θ γ (s k ω)) (M θ) :=
     Integrable.of_bound hV0s.aestronglyMeasurable BV (Filter.Eventually.of_forall hV0bd)
   have hm : MeasurableSpace.comap (s k) inferInstance ≤

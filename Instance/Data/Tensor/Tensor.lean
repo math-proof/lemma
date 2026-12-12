@@ -306,6 +306,10 @@ instance [CommSemigroup α] : CommSemigroup (Tensor α s) where
 instance [CommMonoid α] : CommMonoid (Tensor α s) where
   mul_comm := mul_comm
 
+instance [CommMonoid α] : CommMonoid (NDArray α s) :=
+  Function.Injective.commMonoid NDArray.data ndarray_data_injective
+    rfl (fun _ _ => rfl) (fun _ _ => rfl)
+
 instance [CommSemiring α] : CommSemiring (Tensor α s) where
   mul_comm := mul_comm
 

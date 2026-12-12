@@ -18,10 +18,10 @@ import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.NormRkd.le.Abs_R
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormWkd.le.Abs_R
-import Lemma.Random.OfRV.eq.Integral.of.AEStronglyMeasurable_Map
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.TSum_SMul.eq.Integral_Fderiv_Vkd.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
@@ -536,7 +536,7 @@ private lemma integral_mul_return_eq_Qf
           (norm_integral_le_of_norm_le_const
             (μ := M.trans (s t ω, a t ω))
             (Filter.Eventually.of_forall fun y =>
-              NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y)))
+              NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y)))
   · ring
 
 /-- Vector-valued form of `integral_mul_return_eq_Qf hR`, obtained by pairing. -/
@@ -611,7 +611,7 @@ private lemma integral_smul_return_eq_Qf
         (norm_integral_le_of_norm_le_const
           (μ := M.trans (y, u))
           (Filter.Eventually.of_forall fun z =>
-            NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ z))
+            NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ z))
     have : ‖Qf y u‖ ≤ |R| + γ * BG := by
       simp only [Qf]
       refine (norm_add_le _ _).trans ?_
@@ -975,11 +975,11 @@ private lemma main
   (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
 -- imply
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   ∇[θ] 𝔼[r: M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) =
     𝔼[s, a : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦
       Q θ t (s t) (a t) • ∇[θ] Real.log (M.prob θ (s t) (a t))) := by
@@ -1001,11 +1001,11 @@ private lemma main
   have hr : ∀ θ' t, PSpace (M θ') (r t) := fun _ t =>
     ⟨(Random.Measurable.of.All_Eq.fst h₁ t).aemeasurable⟩
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun θ' =>
-    PSpace_Path.of.All_PSpace (hr θ')
+    PSpacePiPath.All_PSpacePi (hr θ')
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h₁ t).aemeasurable⟩)
   let L : StrongDual ℝ Θ ≃L[ℝ] Θ := (InnerProductSpace.toDual ℝ Θ).symm.toContinuousLinearEquiv
   have hL : ∀ φ, (InnerProductSpace.toDual ℝ Θ).symm φ = L φ := fun _ => rfl
   set BG : ℝ := (1 - γ)⁻¹ * |R|
@@ -1037,7 +1037,7 @@ private lemma main
         (fun θ' ↦ ∑' t, γ ^ t * ∫ ω, r t ω ∂(M θ')) := by
     funext θ'
     have : PSpace (M θ') (AsPathRV.path r) :=
-      PSpace_Path.of.All_PSpace (hr θ')
+      PSpacePiPath.All_PSpacePi (hr θ')
     refine (Expect_DotPow_Id.eq.Integral_DotPow_Id_Deriv
       (M := M) (θ := θ') (γ := γ) (r := r)).trans ?_
     simp only [Dot.dot, Function.hPow_apply, id_eq]
@@ -1290,7 +1290,7 @@ private lemma main
         ((measurable_pi_apply t).comp measurable_fst).prodMk
           ((measurable_pi_apply t).comp measurable_snd))
   refine hLHS.trans ((congrArg L hchain).trans (hLtsum.trans (hRHS_tsum.symm.trans ?_)))
-  refine ((OfRV.eq.Integral.of.AEStronglyMeasurable_Map hRHS_sm).trans ?_).symm
+  refine ((OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi hRHS_sm).trans ?_).symm
   simp only [JointRandomSymbol, AsPathRV.path]
 
 

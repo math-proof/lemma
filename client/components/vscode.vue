@@ -1213,18 +1213,18 @@ const self = new Vue({
 				this.openFileForEdit({ path: rel });
 				return true;
 			},
-			/* Open a repo-relative file and place the caret at a 1-based line/column.
-			   Used by Lean F12 (`api/lean/definition.json`), including `.lake/packages`. */
-			async openExtensionFileAt(rel, line, col) {
+			/* Open a project or toolchain source at a 1-based line/column. */
+			async openExtensionFileAt(path, line, col) {
+				const endpoint = path.startsWith('/') ? 'api/file/external.json' : 'api/git/file.json';
 				try {
-					const { data } = await axios.get('api/git/file.json', { params: { path: rel } });
+					const { data } = await axios.get(endpoint, { params: { path } });
 					if (!data || !data.ok) return false;
 				} catch (e) {
 					return false;
 				}
 				if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return false;
 				this.restorePanelForEditor();
-				await this.openPlainTab(rel, 0, {
+				await this.openPlainTab(path, 0, {
 					line: Math.max(1, Number(line) || 1),
 					col: Math.max(1, Number(col) || 1),
 				});

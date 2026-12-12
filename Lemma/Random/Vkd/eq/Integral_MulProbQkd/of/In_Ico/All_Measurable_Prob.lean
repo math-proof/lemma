@@ -2,7 +2,7 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 import Mathlib.MeasureTheory.Integral.Prod
 import Lemma.Random.Summable_MulPowWkd.of.In_Ico
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory PolicyGradient Random Real

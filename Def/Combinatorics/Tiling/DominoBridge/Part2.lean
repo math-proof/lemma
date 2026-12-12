@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Def.Combinatorics.Tiling.DominoTilings.Part13
 public import Def.Combinatorics.Enumerative.WeightedSets.Part26
-public import Theorem.PowerSeries.WeightedSets
+public import Lemma.PowerSeries.WeightedSets
 public import Instance.Combinatorics.Tiling.DominoBridge
 open Finset BigOperators
 

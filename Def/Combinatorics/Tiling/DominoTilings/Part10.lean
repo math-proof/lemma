@@ -170,7 +170,7 @@ def restrictAfterHorizontalPairGen (T : DominoTiling (n + 2) 2) (d1 d2 : Domino)
         (Finset.mem_insert_of_mem (Finset.mem_singleton_self _)) heq_orig
 
 
-def hasVerticalFirstColumn (T : DominoTiling (n + 2) 2) : Prop :=
+@[expose] def hasVerticalFirstColumn (T : DominoTiling (n + 2) 2) : Prop :=
   ∃ d ∈ T.dominos, d.cells = ({(1, 1), (1, 2)} : Finset Cell)
 
 end DominoTiling

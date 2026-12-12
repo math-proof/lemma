@@ -2,7 +2,7 @@ import Mathlib.MeasureTheory.Measure.Count
 import Lemma.Measure.EqRnDeriv_Count
 import Lemma.Measure.Count.eq.ProdCountS
 import Lemma.Random.PSpace_Joint
-import Lemma.Random.PSpace_Joint_Joint.of.PSpace_Joint_Joint
+import Lemma.Random.SinglePSpacePi.SinglePSpacePi
 import Lemma.Random.SinglePSpace.SinglePSpace.of.SinglePSpace
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Measure Random
@@ -45,7 +45,7 @@ private lemma main
           (PSpace_Joint.comm (PSpace_JointJoint.of.PSpace_Joint_Joint
             ‹SinglePSpace π (x, y, z)›))))
   have : SinglePSpace π (y, (x, z)) :=
-    PSpace_Joint_Joint.of.PSpace_Joint_Joint ‹SinglePSpace π (x, y, z)›
+    SinglePSpacePi.SinglePSpacePi ‹SinglePSpace π (x, y, z)›
   have : SinglePSpace π z :=
     SinglePSpace.of.SinglePSpace.snd ‹SinglePSpace π (x, z)›
   have : ReferenceMeasure.measure (α := α × β) = Measure.count := by
@@ -185,4 +185,4 @@ private lemma main
   · exact key hB0
 
 -- created on 2023-10-14
--- updated on 2026-11-17
+-- updated on 2026-12-12

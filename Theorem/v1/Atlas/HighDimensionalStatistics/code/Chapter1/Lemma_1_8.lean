@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.HighDimensionalStatistics.code.Chapter1.Def_1_2
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter1.Def_1_2
 public import Mathlib.Probability.Moments.SubGaussian
 open MeasureTheory Real ProbabilityTheory Set
 

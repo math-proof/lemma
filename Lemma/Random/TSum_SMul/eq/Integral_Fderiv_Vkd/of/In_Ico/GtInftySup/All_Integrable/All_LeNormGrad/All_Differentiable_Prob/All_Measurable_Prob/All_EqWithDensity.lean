@@ -4,7 +4,7 @@ import Lemma.Random.Integral_Vkd.eq.TSum_MulPowIntegral_R.of.In_Ico.All_EqWithDe
 import Lemma.Random.HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
 import Lemma.Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Real.StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Set Real
@@ -68,7 +68,7 @@ private lemma main
         (MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).aestronglyMeasurable
         ((1 - γ)⁻¹ * |R|)
         (Filter.Eventually.of_forall fun y =>
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y))
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y))
       (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
         (fun θ' => MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ')
         (fun y => (hV y θ).differentiableAt)).aestronglyMeasurable

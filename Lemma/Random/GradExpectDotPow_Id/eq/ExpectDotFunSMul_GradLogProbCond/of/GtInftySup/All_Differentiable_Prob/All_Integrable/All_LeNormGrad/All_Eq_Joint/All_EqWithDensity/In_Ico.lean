@@ -10,13 +10,13 @@ import Lemma.Random.Integral_SMul.of.In_Ico.In_Ico.All_EqWithDensity
 import Lemma.Random.Eq_SymmToDualTSum_SMulPow_Integral_SMulTSum_MulPow_FderivLogToRealProbCond.of.GtInftySup.All_Differentiable.AeAll_LeNormTSum_MulPow.All_Measurable.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.AeAll_LeNorm_TSum_MulPowSubAddRMul_VkdVkdMulSub1DeltaBound.of.In_Ico.In_Ico.All_EqWithDensity
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity
 import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
@@ -91,7 +91,7 @@ private lemma zero_V0
   have hfV : StronglyMeasurable fV :=
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp measurable_snd.fst).stronglyMeasurable
   have hCV : ∀ w, ‖fV w‖ ≤ (1 - γ)⁻¹ * |R| :=
-    fun w => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ w.2.1
+    fun w => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
   have hclip : StronglyMeasurable fun (w : ℝ × 𝒮 × 𝒜) => clip w.1 (-R) R :=
     ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
   have hCclip : ∀ (w : ℝ × 𝒮 × 𝒜), ‖clip w.1 (-R) R‖ ≤ |R| :=
@@ -543,11 +543,11 @@ private lemma main
   (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
 -- imply
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
   let : MeasurableSpace Θ := borel Θ
   let V_δ : ℕ → (ℕ → 𝒮) → ℕ → ℝ := (fun t δ k => M.V θ γ (t + k) (δ k))
   ∇[θ] 𝔼[r: M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) =
@@ -572,11 +572,11 @@ private lemma main
   have hr : ∀ θ' t, PSpace (M θ') (r t) := fun _ t =>
     ⟨(Random.Measurable.of.All_Eq.fst h₁ t).aemeasurable⟩
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun θ' =>
-    PSpace_Path.of.All_PSpace (hr θ')
+    PSpacePiPath.All_PSpacePi (hr θ')
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.fst h₁ t).aemeasurable⟩)
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h₁ t).aemeasurable⟩)
+    PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.snd.snd h₁ t).aemeasurable⟩)
   let L : StrongDual ℝ Θ ≃L[ℝ] Θ := (InnerProductSpace.toDual ℝ Θ).symm.toContinuousLinearEquiv
   have hL : ∀ φ, (InnerProductSpace.toDual ℝ Θ).symm φ = L φ := fun _ => rfl
   have hφg : StronglyMeasurable
@@ -616,7 +616,7 @@ private lemma main
         (fun θ' ↦ ∑' t, γ ^ t * ∫ ω, r t ω ∂(M θ')) := by
     funext θ'
     have : PSpace (M θ') (AsPathRV.path r) :=
-      PSpace_Path.of.All_PSpace (hr θ')
+      PSpacePiPath.All_PSpacePi (hr θ')
     refine (Expect_DotPow_Id.eq.Integral_DotPow_Id_Deriv
       (M := M) (θ := θ') (γ := γ) (r := r)).trans ?_
     simp only [Dot.dot, Function.hPow_apply, id_eq]
@@ -720,7 +720,7 @@ private lemma main
         exact hnorm k
       have hV0bd : ∀ y, |M.V0 R θ γ y| ≤ BV := fun y => by
         simpa [Real.norm_eq_abs, BV] using
-          NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₀ R θ y
+          NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ y
       have hteleV0 : ∀ᵐ ω ∂(M θ),
           (∑' k, γ ^ k * (r (t + k) ω + γ * M.V0 R θ γ (s (t + k + 1) ω) -
             M.V0 R θ γ (s (t + k) ω))) =

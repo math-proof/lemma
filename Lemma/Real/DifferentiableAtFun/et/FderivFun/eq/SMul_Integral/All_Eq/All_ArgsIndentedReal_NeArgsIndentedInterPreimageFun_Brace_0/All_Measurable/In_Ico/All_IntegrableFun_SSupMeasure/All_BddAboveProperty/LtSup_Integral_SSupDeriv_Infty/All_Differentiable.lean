@@ -2,7 +2,7 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import Lemma.Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
 import Lemma.Random.HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.NormVkd.le.MulInvSub1Abs_R.of.In_Ico
+import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.Qkd.eq.AddRkd_MulIntegral_Vkd.of.Ne0Real_Joint.In_Ico
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory PolicyGradient Random Real
@@ -51,7 +51,7 @@ private lemma main
       (F' := fun θ y => fderiv ℝ (fun θ => M.V0 R θ γ y) θ) (s := Set.univ) (bound := fun _ => C) Filter.univ_mem
       (Filter.Eventually.of_forall fun θ' => (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').aestronglyMeasurable)
       (Integrable.of_bound (MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ).aestronglyMeasurable
-        ((1 - γ)⁻¹ * |R|) (Filter.Eventually.of_forall fun y => NormVkd.le.MulInvSub1Abs_R.of.In_Ico (M := M) h₄ R θ y))
+        ((1 - γ)⁻¹ * |R|) (Filter.Eventually.of_forall fun y => NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₄ R θ y))
       (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
         (fun θ' => MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ')
         (fun y => (hV y θ).differentiableAt)).aestronglyMeasurable

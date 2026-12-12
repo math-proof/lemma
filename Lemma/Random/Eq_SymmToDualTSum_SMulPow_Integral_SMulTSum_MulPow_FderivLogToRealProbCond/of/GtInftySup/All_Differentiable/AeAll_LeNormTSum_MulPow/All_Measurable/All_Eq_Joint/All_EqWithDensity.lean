@@ -3,7 +3,7 @@ import Mathlib.Analysis.Calculus.Gradient.Basic
 import Def.Analysis.Calculus.Gradient.Operators
 import Def.Dynamics.PolicyTrajectory.ContinuousAction
 import Theorem.Probability.SymbolicProbability
-import Lemma.Random.PSpace_Path.of.All_PSpace
+import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Class.Dynamics.MarkovDecisionProcess
@@ -49,11 +49,11 @@ private lemma main
   have hr : ∀ t, PSpace (M θ) (r t) := fun t =>
     ⟨(Random.Measurable.of.All_Eq.fst h₁ t).aemeasurable⟩
   have : PSpace (M θ) (AsPathRV.path s) :=
-    PSpace_Path.of.All_PSpace hs
+    PSpacePiPath.All_PSpacePi hs
   have : PSpace (M θ) (AsPathRV.path a) :=
-    PSpace_Path.of.All_PSpace ha
+    PSpacePiPath.All_PSpacePi ha
   have : PSpace (M θ) (AsPathRV.path r) :=
-    PSpace_Path.of.All_PSpace hr
+    PSpacePiPath.All_PSpacePi hr
   let : MeasurableSpace Θ := borel Θ
   have : BorelSpace Θ := ⟨rfl⟩
   (InnerProductSpace.toDual ℝ Θ).symm (∑' t, γ ^ t • ∫ ω,
@@ -80,9 +80,9 @@ private lemma main
     ⟨(Random.Measurable.of.All_Eq.snd.snd h₁ t).aemeasurable⟩
   have hr' : ∀ t, PSpace (M θ) (r t) := fun t =>
     ⟨(Random.Measurable.of.All_Eq.fst h₁ t).aemeasurable⟩
-  have : PSpace (M θ) (AsPathRV.path s) := PSpace_Path.of.All_PSpace hs'
-  have : PSpace (M θ) (AsPathRV.path a) := PSpace_Path.of.All_PSpace ha'
-  have : PSpace (M θ) (AsPathRV.path r) := PSpace_Path.of.All_PSpace hr'
+  have : PSpace (M θ) (AsPathRV.path s) := PSpacePiPath.All_PSpacePi hs'
+  have : PSpace (M θ) (AsPathRV.path a) := PSpacePiPath.All_PSpacePi ha'
+  have : PSpace (M θ) (AsPathRV.path r) := PSpacePiPath.All_PSpacePi hr'
   let L : StrongDual ℝ Θ ≃L[ℝ] Θ := (InnerProductSpace.toDual ℝ Θ).symm.toContinuousLinearEquiv
   have hL : ∀ φ, (InnerProductSpace.toDual ℝ Θ).symm φ = L φ := fun _ => rfl
   let G : (ℕ → ℝ × 𝒮 × 𝒜) → Θ := fun ω => ∑' t, γ ^ t •
@@ -156,4 +156,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-12

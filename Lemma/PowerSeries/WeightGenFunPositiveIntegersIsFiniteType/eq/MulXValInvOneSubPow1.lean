@@ -1,7 +1,7 @@
 import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Def.Combinatorics.Enumerative.WeightedSets.Part26
-import Theorem.PowerSeries.WeightedSets
+import Lemma.PowerSeries.WeightedSets
 import Notation.Data.PNat
 open scoped BigOperators
 open PowerSeries Finset
