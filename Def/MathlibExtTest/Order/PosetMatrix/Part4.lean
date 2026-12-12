@@ -1,6 +1,6 @@
 module
 public import Def.Order.PosetMatrix
-public import Theorem.Set.PosetMatrix
+public import Lemma.Set.PosetMatrix
 public import Mathlib.Tactic.FinCases
 public import Theorem.MathlibExtTest.Order.PosetMatrix.Part3
 

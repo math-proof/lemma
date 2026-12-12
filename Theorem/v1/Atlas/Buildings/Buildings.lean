@@ -93,7 +93,7 @@ public import Theorem.Equiv.Any_And_In_Faces.is.Image.in.FacesAndEqImage.of.IsMa
 public import Theorem.Finset.EqImageRefl.of.Ne.EqImageToFun.EqImageToFun.IsMaximalToSimplicialComplex
 public import Lemma.Finset.Any_EqImageAndEqImage.of.Adjacent.HasSufficientFoldings
 public import Theorem.Finset.Adjacent
-public import Theorem.Nat.NotChamberAdjacent
+public import Lemma.Nat.NotChamberAdjacent
 public import Theorem.List.All.of.All.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings

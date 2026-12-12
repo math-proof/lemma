@@ -1,12 +1,12 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.HEqualMulVecRotary)，加法：[群律](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
+定义：[旋转矩阵](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，相对：[softmax](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)，配对：[内积](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)，布局：[共轭](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)，实现：[kernel](?lemma=Matrix.HEqualMulVecRotary)，加法：[群律](?lemma=Real.Mul_Rotary.eq.RotaryAdd)，正交：[单位阵](?lemma=Matrix.MulT_Rotary.eq.Eye)
 
 # 摘要
 
 旋转位置编码（RoPE）用二维平面上的旋转把 token 下标写进 query 与 key。使其有用的恒等式——kernel 求值、正交、角度相加、以及注意力化到相对偏移——本身是标准的，但通常只对 \(2\times 2\) 块或固定几何频率写出，且未经机器检验。
 
-我们在 `lemma` 库中用 Lean 4 展开一维 RoPE。对任意角向量 \(\alpha\in\mathbb{R}^{d}\)（此处 \(d\) 已是半维）定义两个矩阵 \(\mathrm{R}(\alpha),\mathrm{R}'(\alpha)\in\mathbb{R}^{(d+d)\times(d+d)}\)。不带撇的是 Hugging Face Transformers 的奇偶对半布局[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)；带撇的是苏剑林等原文的交错块对角布局[[1]](https://arxiv.org/abs/2104.09864)。二者被固定的奇偶聚集 \(\boldsymbol{P}\) 共轭：\(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，且逐元 \(\mathrm{R}'(\alpha)_{i,j}=\mathrm{R}(\alpha)_{i^{\mathrm{toSplit}},j^{\mathrm{toSplit}}}\)。
+我们在 `lemma` 库中用 Lean 4 展开一维与二维 RoPE。对任意角向量 \(\alpha\in\mathbb{R}^{d}\)（此处 \(d\) 已是半维）定义两个矩阵 \(\mathrm{R}(\alpha),\mathrm{R}'(\alpha)\in\mathbb{R}^{(d+d)\times(d+d)}\)。不带撇的是 Hugging Face Transformers 的奇偶对半布局[[3]](https://github.com/huggingface/transformers/blob/main/docs/source/en/internal/rope_utils.md)；带撇的是苏剑林等原文的交错块对角布局[[1]](https://arxiv.org/abs/2104.09864)。二者被固定的奇偶聚集 \(\boldsymbol{P}\) 共轭：\(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，且逐元 \(\mathrm{R}'(\alpha)_{i,j}=\mathrm{R}(\alpha)_{i^{\mathrm{toSplit}},j^{\mathrm{toSplit}}}\)。
 
 我们给出如下机器检验结果：实现公式 \(\mathrm{R}(\alpha)\,x=x\odot\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)+((-x_{1})\mathbin{+\mkern-4mu+}x_{0})\odot\sin(\alpha\mathbin{+\mkern-4mu+}\alpha)\)；正交 \(\mathrm{R}(\alpha)^{\top}\mathrm{R}(\alpha)=I_{d+d}\) 与 \(\mathrm{R}(-\alpha)=\mathrm{R}(\alpha)^{\top}\)；自由角群律 \(\mathrm{R}(\alpha)\mathrm{R}(\beta)=\mathrm{R}(\alpha+\beta)\)；RoFormer 配对 \((\mathrm{R}(\alpha)\,q)^{\top}(\mathrm{R}(\beta)\,k)=q^{\top}\mathrm{R}(\beta-\alpha)\,k\)；撇号布局上同样的转置积 \(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)；以及在线性假设 \(\theta_{i}=i\,\tau\) 下，softmax 注意力的相对形式——每个未归一化权重只依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)，并可改写为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。交互陈述见 [lemma.cn](http://www.lemma.cn/)。
 
@@ -39,14 +39,15 @@ Transformer 需要次序的表示[[4]](https://arxiv.org/abs/1706.03762)。旋�
 
 `rotaryMatrix` 是 Hugging Face 对半矩阵，`rotaryMatrix'` 是苏剑林等的原文交错矩阵。\(\mathrm{R}\) 不内建任何频率表。几何 RoPE 角 \(\theta_{i,p}=\lambda\,i/b^{p/d}\) 只在后文出现，且只作为常频率向量 \(\tau\in\mathbb{R}^{d}\) 的特例 \(\theta_{i}=i\,\tau\)。相对下标所需的算术仅此；YaRN 式缩放及其他学得或插值频率[[9]](https://arxiv.org/abs/2309.00071) 是同一条引理换一个 \(\tau\)。
 
-**贡献。** 下列一维 RoPE 事实均经机器检验。每个公开名是库中的模块路径；路径即陈述。
+**贡献。** 下列一维与二维 RoPE 事实均经机器检验。每个公开名是库中的模块路径；路径即陈述。
 
 1. **两种布局。** [Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1) 是 Hugging Face 的 `rotate_half`；[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 是 RoFormer 矩阵。二者被奇偶聚集 \(\boldsymbol{P}=\mathrm{interleave}\,d\) 共轭：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary) 陈述 \(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)，[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary) 陈述逐元形式。
 2. **实现。** [Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)：Hugging Face 矩阵上的 kernel 公式。
 3. **正交。** [Matrix.MulT_Rotary.eq.Eye](?lemma=Matrix.MulT_Rotary.eq.Eye)：\(\mathrm{R}(\alpha)^{\top}\mathrm{R}(\alpha)=I_{d+d}\)，以及 \(\mathrm{R}(-\alpha)=\mathrm{R}(\alpha)^{\top}\) 与 \(\mathrm{R}(-\alpha)\mathrm{R}(\alpha)=I_{d+d}\)。
-4. **可加。** [Matrix.Mul_Rotary.eq.RotaryAdd](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)：\(\mathrm{R}(\alpha)\mathrm{R}(\beta)=\mathrm{R}(\alpha+\beta)\)，对任意角向量，不限于整数 token 下标。
-5. **配对。** [DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)：自由角上的 RoFormer 配对（矩阵版）。RoFormer 布局上同样的转置积是 [Real.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)：\(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)。
-6. **相对注意力。** [Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)：对每个 query、key 作用 \(\mathrm{R}(\theta_{i})\) 后，未归一化权重依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)；在 \(\theta_{i}=i\,\tau\) 下该矩阵为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。
+4. **可加。** [Real.Mul_Rotary.eq.RotaryAdd](?lemma=Real.Mul_Rotary.eq.RotaryAdd)：\(\mathrm{R}(\alpha)\mathrm{R}(\beta)=\mathrm{R}(\alpha+\beta)\)，对任意角向量，不限于整数 token 下标。
+5. **配对。** [DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)：自由角上的 RoFormer 配对（矩阵版）。RoFormer 布局上同样的转置积是 [Matrix.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27Sub)：\(\mathrm{R}'(\alpha)^{\top}\mathrm{R}'(\beta)=\mathrm{R}'(\beta-\alpha)\)。
+6. **相对注意力。** [Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)：对每个 query、key 作用 \(\mathrm{R}(\theta_{i})\) 后，未归一化权重依赖 \(\mathrm{R}(\theta_{k}-\theta_{i})\)；在 \(\theta_{i}=i\,\tau\) 下该矩阵为 \(\mathrm{R}(\theta_{k-i})\) 或 \(\mathrm{R}(\theta_{i-k})^{\top}\)。
+7. **二维网格。** 同一模块还证明了两种布局上的网格版本（定理 8.5）：位于第 \(r_{i}\) 行、第 \(c_{i}\) 列的 token 由两轴频率表拼成的块旋转作用，两 token 之间的权重只依赖行差与列差。
 
 数学并不新。这里打包的是一对形式对象——RoFormer 矩阵与 Hugging Face 矩阵——二者之间已检验的共轭、不强于下标线性的频率假设，以及从 Hugging Face 定义到 softmax 恒等式的完整链条。
 
@@ -242,7 +243,7 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 
 **引理 6.2**（[Matrix.EqRotary01](?lemma=Matrix.EqRotary01)）。\(\mathrm{R}(0)=I_{d+d}\)。RoFormer 布局同一条：[Matrix.EqRotary%2701](?lemma=Matrix.EqRotary%2701) 陈述 \(\mathrm{R}'(0)=I_{d+d}\)。
 
-这是 \(\cos 0=1\)、\(\sin 0=0\) 与块恒等式 [Matrix.EqHstack0_1](?lemma=Matrix.EqHstack0_1)。
+这是 \(\cos 0=1\)、\(\sin 0=0\) 与块恒等式 [Matrix.EqVstackHstackS](?lemma=Matrix.EqVstackHstackS)。
 
 **定理 6.3**（正交，[Matrix.MulT_Rotary.eq.Eye](?lemma=Matrix.MulT_Rotary.eq.Eye)）。对每一 \(\alpha\in\mathbb{R}^{d}\)，
 
@@ -256,7 +257,7 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 
 # 7 可加性
 
-**定理 7.1**（转置积，[Real.MulT_Rotary.eq.RotarySub](?lemma=Real.MulT_Rotary.eq.RotarySub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
+**定理 7.1**（转置积，[Matrix.MulT_Rotary.eq.RotarySub](?lemma=Matrix.MulT_Rotary.eq.RotarySub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
 
 \[
 \mathrm{R}(\alpha)^{\top} @ \mathrm{R}(\beta) = \mathrm{R}(\beta-\alpha).
@@ -273,7 +274,7 @@ x \odot \bigl(\cos(\alpha\mathbin{+\mkern-4mu+}\alpha)\bigr)
 
 RoFormer 矩阵由共轭满足同一律。
 
-**定理 7.2**（[Real.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
+**定理 7.2**（[Matrix.MulT_Rotary%27.eq.Rotary%27Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27Sub)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
 
 \[
 \mathrm{R}'(\alpha)^{\top} @ \mathrm{R}'(\beta) = \mathrm{R}'(\beta-\alpha).
@@ -281,7 +282,7 @@ RoFormer 矩阵由共轭满足同一律。
 
 证明写 \(\mathrm{R}'(\alpha)=\boldsymbol{P}^{\top}\mathrm{R}(\alpha)\boldsymbol{P}\)（定理 4.4），消去 \(\boldsymbol{P}^{\top}@\boldsymbol{P}=I\) 与 \(\boldsymbol{P}@\boldsymbol{P}^{\top}=I\)，再套定理 7.1。
 
-**定理 7.3**（加法群律，[Matrix.Mul_Rotary.eq.RotaryAdd](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
+**定理 7.3**（加法群律，[Real.Mul_Rotary.eq.RotaryAdd](?lemma=Real.Mul_Rotary.eq.RotaryAdd)）。对所有 \(\alpha,\beta\in\mathbb{R}^{d}\)，
 
 \[
 \mathrm{R}(\alpha)\,@\,\mathrm{R}(\beta) = \mathrm{R}(\alpha+\beta).
@@ -396,7 +397,7 @@ Q^{R}_{i} = R(i)\,@\,Q_{i},\quad
 K^{R}_{i} = R(i)\,@\,K_{i}.
 \]
 
-**定理 8.4**（相对 softmax，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)）。Lean 陈述不含温度因子：它以上式中的 \(\tilde Q=Q/\sqrt{d+d}\) 为输入，即缩放先作用于 query 再调用引理。在定义 8.2 下，上式等于
+**定理 8.4**（相对 softmax，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)）。Lean 陈述不含温度因子：它以上式中的 \(\tilde Q=Q/\sqrt{d+d}\) 为输入，即缩放先作用于 query 再调用引理。在定义 8.2 下，上式等于
 
 \[
 \Biggl[i < n\Biggr]\Biggl[j < d+d\Biggr]
@@ -434,19 +435,65 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 两点簿记与 Lean 陈述完全对齐。第一，\(\mathrm{Rel}\) 用 \(R\) 绑定，不再第二次写出 `rotaryMatrix`，故相对矩阵定义上就是旋转矩阵或其转置。第二，配分函数不用 \(\mathrm{Rel}\) 改写：它仍是 \(\sum e^{(R(i)@Q_{i})@(K^{R})^{\top}/\sqrt{d+d}}\)。两种形式由同一配对相等，但已认证的恒等式只改写乘 \(V\) 的那些权重。
 
-这就是「RoPE 是相对位置编码」的含义：旋转作用之后，每个未归一化权重是未旋转 query 与只依赖 \(k-i\) 的矩阵所旋转的 key 的普通内积。交错布局上同一归约处处由共轭得到（[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)，[Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)）。
+这就是「RoPE 是相对位置编码」的含义：旋转作用之后，每个未归一化权重是未旋转 query 与只依赖 \(k-i\) 的矩阵所旋转的 key 的普通内积。交错布局上同一归约处处由共轭得到（[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#interleave](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#interleave)，[Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)）。
+
+## 8.4 二维 RoPE
+
+视觉 transformer 把 token \(i\) 放在网格的第 \(r_{i}\) 行、第 \(c_{i}\) 列，每个轴各有一组频率表 \(\tau^{r}\in\mathbb{R}^{d^{r}}\)、\(\tau^{c}\in\mathbb{R}^{d^{c}}\)。网格点 \((a,b)\) 取对半块旋转
+
+\[
+\mathrm{R}(a,b):=\mathrm{R}\bigl((a\cdot\tau^{r})\mathbin{+\mkern-4mu+}(b\cdot\tau^{c})\bigr)\in\mathbb{R}^{(d^{r}+d^{c})\times(d^{r}+d^{c})},
+\]
+
+作用于 \(2(d^{r}+d^{c})\) 维嵌入；交错布局把 \(\mathrm{rot}\) 换成 \(\mathrm{rot}'\)。token \(i\) 携带 \(\mathrm{R}_{r_{i},c_{i}}\)。
+
+**定理 8.5**（二维相对 softmax，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d) 与 [rotary'2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%272d)）。记 \(A_{i}:=\mathrm{R}_{r_{i},c_{i}}Q_{i}\)、\(B_{i}:=\mathrm{R}_{r_{i},c_{i}}K_{i}\)。对每个 \(Q,K,V\in\mathbb{R}^{n\times 2(d^{r}+d^{c})}\)，
+
+\[
+\bigl([i<n]\,A_{i}\;[i<n]\,B_{i}^{\top}\bigr)_{\mathrm{softmax}}V
+=
+\Biggl[i<n\Biggr]
+\frac{\sum_{j}V_{j}\,e^{Q_{i}\cdot(\Delta_{\mathrm{R}}(i,j)K_{j})}}{\sum_{j}e^{A_{i}\cdot B_{j}}},
+\]
+
+其中
+
+\[
+\Delta_{\mathrm{R}}(i,j):=\mathrm{R}_{\lvert r_{j}-r_{i}\rvert,0}^{\operatorname{sign}(r_{j}-r_{i})}\,\mathrm{R}_{0,\lvert c_{j}-c_{i}\rvert}^{\operatorname{sign}(c_{j}-c_{i})}
+\]
+
+是网格旋转在绝对行列偏移处的带符号幂。
+
+**因式分解。** 定理 8.5 的相对矩阵是各轴一维相对旋转的乘积：
+
+\[
+\Delta_{\mathrm{R}}(i,j)=\Delta_{r}(r_{i},r_{j})\,\Delta_{c}(c_{i},c_{j}),\qquad
+\Delta_{r}(a,b):=\mathrm{R}^{\operatorname{sign}(b-a)}_{\lvert b-a\rvert,0},\quad
+\Delta_{c}(a,b):=\mathrm{R}^{\operatorname{sign}(b-a)}_{0,\lvert b-a\rvert}.
+\]
+
+每个因子只转动自己那一轴的频率，故二者可交换，乘积次序无关。同一条分解在单个 token 的旋转上、取幂之前就成立：
+
+\[
+\mathrm{R}(a,b)=\mathrm{R}\bigl((a\cdot\tau^{r})\mathbin{+\mkern-4mu+}0\bigr)\;\mathrm{R}\bigl(0\mathbin{+\mkern-4mu+}(b\cdot\tau^{c})\bigr),
+\]
+
+因为 \(\mathrm{R}\) 在平面 \((j,j+d)\) 上分块对角，而角度为 \(\alpha_{j}+\beta_{j}\) 的平面旋转正是角度 \(\alpha_{j}\) 与 \(\beta_{j}\) 两个平面旋转之积。所以二维相对位置编码不是一个新矩阵：它因式分解为分别作用于行轴与列轴的一维编码。
+
+于是 token \(i,j\) 之间的权重只依赖行差 \(r_{j}-r_{i}\) 与列差 \(c_{j}-c_{i}\)，与这一对落在网格何处无关。两个差都非负时，\(\Delta_{\mathrm{R}}(i,j)\) 就是差分处的网格旋转（[Matrix.MulT_Get.eq.Get_Sub.Ge.Ge](?lemma=Matrix.MulT_Get.eq.Get_Sub.Ge.Ge)）。与定理 8.4 一样，Lean 陈述不含温度因子：应用时传入 \(Q/\sqrt{d^{r}+d^{c}}\)，把缩放吸收进 query。
 
 # 9 形式化工件
 
 已完成陈述的交互可视化：
 
-- 相对 softmax：[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)
+- 相对 softmax：[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#main)
+- 二维相对 softmax：[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary2d) 与 [rotary'2d](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#rotary%272d)
 - RoFormer 配对：[DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)
 - 共轭 \(R'=P^{\top}RP\)：[Matrix.Rotary%27.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)
 - Hugging Face 矩阵：[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)
 - RoFormer 矩阵：[Matrix.Rotary%27.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)
 - 实现：[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)
-- 加法群律：[Matrix.Mul_Rotary.eq.RotaryAdd](?lemma=Matrix.Mul_Rotary.eq.RotaryAdd)
+- 加法群律：[Real.Mul_Rotary.eq.RotaryAdd](?lemma=Real.Mul_Rotary.eq.RotaryAdd)
 - 正交：[Matrix.MulT_Rotary.eq.Eye](?lemma=Matrix.MulT_Rotary.eq.Eye)
 
 源码：<https://github.com/math-proof/lemma>。表中每个模块均 `lake build` 通过。
@@ -461,7 +508,7 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 **检验了什么，没检验什么。** 我们认证的是张量相等，不是近似质量、长度外推，也不是 RoPE 与训练权重的相互作用。定理 8.4 对每一 \(Q,K,V\) 与每一线性 \(\theta\) 都是恒等式；它不说训练模型在推理时以某种特定方式使用相对矩阵，也不说注意力随距离衰减[[8]](https://arxiv.org/abs/2410.06205)。
 
-**布局。** 两种配对都形式化了（[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，[Matrix.Rotary'.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)）；置换引理为 [Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)。Kernel 实现（[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)）与矩阵版配对（[Matrix.DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)）写在 Hugging Face 布局上；交错版本（[Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet](?lemma=Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet)，[Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub](?lemma=Matrix.DotMulSRotary%27.eq.Dot_MulRotary%27Sub)，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS)）由共轭直接得到。RoFormer 布局上匹配的矩阵恒等式为 [Real.MulT_Rotary'.eq.Rotary'Sub](?lemma=Real.MulT_Rotary%27.eq.Rotary%27Sub)。
+**布局。** 两种配对都形式化了（[Matrix.Rotary.eq.VstackHstackSSMulS_1](?lemma=Matrix.Rotary.eq.VstackHstackSSMulS_1)，[Matrix.Rotary'.eq.Rotary](?lemma=Matrix.Rotary%27.eq.Rotary)）；置换引理为 [Matrix.Rotary'.eq.MulMul_Rotary](?lemma=Matrix.Rotary%27.eq.MulMul_Rotary)。Kernel 实现（[Matrix.HEqualMulVecRotary](?lemma=Matrix.HEqualMulVecRotary)）与矩阵版配对（[Matrix.DotMulSRotary.eq.Dot_MulRotarySub](?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub)）写在 Hugging Face 布局上；交错版本（[Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet](?lemma=Matrix.MulVecRotary%27.eq.Stack_IteEqMod_20_AddMulSGet)，[Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub](?lemma=Matrix.DotMulSRotary%27.eq.Dot_MulRotary%27Sub)，[Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#interleave](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS#interleave)）由共轭直接得到。RoFormer 布局上匹配的矩阵恒等式为 [Matrix.MulT_Rotary'.eq.Rotary'Sub](?lemma=Matrix.MulT_Rotary%27.eq.Rotary%27Sub)。
 
 **频率。** 定义 8.2 对引理 8.3 充分，且严格弱于古典几何表。它并非必要：任何满足 \(\theta_{k}-\theta_{t}\equiv\theta_{k-t}\pmod{2\pi}\) 的 \(\theta\) 给出同一 \(\mathrm{R}\)。
 
@@ -469,7 +516,7 @@ R(i-k)^{\top} & \text{若 }k<i,
 
 # 11 结语
 
-一维 RoPE 的代数骨架，是关于平面旋转块矩阵的少数几条恒等式，布局可以是 Hugging Face 对半，也可以是苏剑林等的交错。我们在 Lean 4 中陈述了这两种矩阵，证明它们被固定的奇偶聚集共轭，并在两种布局上证明了 kernel 求值、自由角的正交与加法群律、RoFormer 配对，以及线性频率假设下 softmax 注意力的相对偏移形式。引言中点名的模块即该发展的公开接口。
+RoPE 的代数骨架，是关于平面旋转块矩阵的少数几条恒等式，布局可以是 Hugging Face 对半，也可以是苏剑林等的交错。我们在 Lean 4 中陈述了这两种矩阵，证明它们被固定的奇偶聚集共轭，并在两种布局上证明了 kernel 求值、自由角的正交与加法群律、RoFormer 配对，以及线性频率假设下 softmax 注意力的相对偏移形式。二维网格情形按轴逐块复用同一批恒等式。引言中点名的模块即该发展的公开接口。
 
 # 参考文献
 

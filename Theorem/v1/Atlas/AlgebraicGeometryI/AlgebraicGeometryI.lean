@@ -79,7 +79,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CoherentSpecFinite
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyAxiomsElimination
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyConnection
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyP1
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CompleteVarietyDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CompleteVarietyDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ConicRational
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ConservativeFunctor
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CoordinateRingRecovery

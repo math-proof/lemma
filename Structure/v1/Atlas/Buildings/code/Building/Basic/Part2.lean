@@ -12,7 +12,7 @@ module
 
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
 public import Theorem.Finset.Adjacent
-public import Theorem.Nat.NotChamberAdjacent
+public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.Order.Zorn
 public import Def.v1.Atlas.Buildings.code.Building.Basic

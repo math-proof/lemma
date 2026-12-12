@@ -1,7 +1,6 @@
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.EqData1'1
-import Lemma.List.EqGet__1
-import Theorem.Analysis.Real.Relational
+import Instance.Analysis.Real.Relational
 import Instance.Data.Tensor.Defs.Part3
 open Tensor Vector List
 
@@ -24,5 +23,16 @@ private lemma main
   ext i
   simp [List.EqGet__1.fin]
 
+@[path, comm]
+private lemma ndarray
+-- given
+  (s : List ℕ) :
+-- imply
+  (1 : NDArray ℝ* s) = (1 : NDArray ℝ s) := by
+-- proof
+  change (⟨fun _ => (1 : ℝ*)⟩ : NDArray ℝ* s) = (⟨fun _ => (1 : ℝ)⟩ : NDArray ℝ s)
+  congr 1
+
 
 -- created on 2026-07-29
+-- updated on 2026-12-12

@@ -584,22 +584,27 @@ function finMatrixRowType(type) {
  * `(A[i])` would trip `paren-getelem`, and an anonymous-constructor index must be ascribed
  * (`A[(⟨…⟩ : Fin m)]`) or it is ambiguous with the ℕ-indexed function `GetElem`.
  *
- * A `Fin`-valued map (`c : Fin n → Fin n`, a re-indexing map) in a file that reaches the
- * function-GetElem through a heavy Mathlib import (the module itself, or the `Mathlib` umbrella)
- * gets one more note: that import is unnecessary for `c[i]`, so prune it with
- * `node scripts/prune_import.js <file> --prune-mathlib`. A value function (`a : Fin n → ℝ`)
- * keeps the plain message.
+ * A `c`-headed application (`c : Fin n → Fin n`, the column map) gets one more note: the module
+ * `Mathlib.GroupTheory.Perm.Cycle.Concrete` — carried by the file itself or by any transitive
+ * import, possibly as `import Mathlib` — defines a global `c[…]` notation
+ * (`notation3 "c[" (l,*) "]" => Cycle.formPerm (Cycle.ofList l) …`), so `c[t]` would parse as a
+ * cycle literal instead of getElem. The note is plain prose: it says what to look for and how to
+ * prune that unnecessary import (`node scripts/prune_import.js <module> --prune-mathlib`), without
+ * lint resolving the import graph. Other heads (`a[…]`) are not claimed by that notation and keep
+ * the plain message.
  */
 function finGetElemApp(ctx, sink, decl) {
     const hasMatrixImport = !!ctx.scan?.imports?.some((i) => i.module === 'Instance.LinearAlgebra.Matrix.GetElem');
-    // `import Mathlib.GroupTheory.Perm.Cycle.Concrete` (direct) or the `import Mathlib` umbrella
-    // that re-exports it: a file that also writes `f t` for a `Fin`-indexed function only needs
-    // the local `GetElem` instance, so the heavy import is a prune candidate.
-    const heavyMathlib = !!ctx.scan?.imports?.some((i) =>
-        i.module === 'Mathlib.GroupTheory.Perm.Cycle.Concrete' || i.module === 'Mathlib');
-    const pruneNote = heavyMathlib
-        ? `; remove the unnecessary \`Mathlib.GroupTheory.Perm.Cycle.Concrete\` import (direct, or carried by \`import Mathlib\`) with \`node scripts/prune_import.js ${ctx.file ?? '<file>'} --prune-mathlib\``
-        : '';
+    // TEMPORARY notice: `Mathlib.GroupTheory.Perm.Cycle.Concrete` declares the global `c[…]`
+    // notation today (`c[1, 2, 3]` = `Cycle.formPerm (Cycle.ofList [1, 2, 3]) …`), and any file
+    // that reaches that module — directly, or through `import Mathlib` somewhere in its transitive
+    // imports — parses `c[t]` as a cycle literal instead of getElem. Mathlib may make those
+    // definitions private or move the notation at any time, so this note is a stopgap: delete it
+    // (and this constant) once the `c[…]` notation is no longer exported by Mathlib.
+    // Which module carries the import is left to the programmer (and `prune_import.js`), so the
+    // note is prose, not an import-graph search.
+    const cycleNote = '; temporary notice (delete when Mathlib changes): `Mathlib.GroupTheory.Perm.Cycle.Concrete` (carried by this file or by any transitively imported module, directly or as `import Mathlib`) claims the `c[…]` notation, so `c[t]` parses as a cycle literal — remove that unnecessary import with `node scripts/prune_import.js <the importing module>.lean --prune-mathlib`';
+
     const {
         LeanBrace, LeanParenthesis, LeanBracket, LeanColon, Lean_rightarrow,
         LeanArgsSpaceSeparated, LeanToken, LeanRightarrow, LeanLambda, LeanAngleBracket,
@@ -651,12 +656,7 @@ function finGetElemApp(ctx, sink, decl) {
             const domain = type.lhs;
             if (!(domain instanceof LeanArgsSpaceSeparated)) continue;
             const head = domain.args[0];
-            // Only a `Fin`-valued map (`c : Fin n → Fin n`) carries the prune note below; a
-            // value function (`a : Fin n → ℝ`) keeps the historical message.
-            const codomain = unwrapParens(type.rhs);
-            const finValued = codomain instanceof LeanArgsSpaceSeparated &&
-                codomain.args[0] instanceof LeanToken && codomain.args[0].text === 'Fin';
-            if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun', finValued });
+            if (head instanceof LeanToken && head.text === 'Fin') addNames(n.lhs, { kind: 'fun' });
             continue;
         }
         const row = finMatrixRowType(type);
@@ -690,17 +690,19 @@ function finGetElemApp(ctx, sink, decl) {
         // still warns, and the message asks for the ascription.
         const anon = unwrapParens(n.args[1]) instanceof LeanAngleBracket;
         if (info.kind !== 'matrix' && anon) continue;
+        // Only the `c` head collides with the `Mathlib.GroupTheory.Perm.Cycle.Concrete` notation.
+        const cycleNoteForHead = head.text === 'c' ? cycleNote : '';
         if (info.kind === 'matrix') {
             // `A ⟨…⟩` must become `A[(⟨…⟩ : Fin m)]`, not `A[⟨…⟩]`: the bare constructor is
             // ambiguous with the ℕ-indexed function `GetElem` reached by unfolding `Matrix`.
             const ascription = anon ? `; ascribe the anonymous-constructor index (\`${head.text}[(⟨…⟩ : ${info.row})]\`)` : '';
             sink.warnAst('fin-getelem-app', n,
-                `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-matrix \`${head.text}\`${ascription}${matrixSuffix}`,
+                `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-matrix \`${head.text}\`${ascription}${matrixSuffix}${cycleNoteForHead}`,
                 1);
             continue;
         }
         sink.warnAst('fin-getelem-app', n,
-            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${info.finValued ? pruneNote : ''}`,
+            `prefer \`${head.text}[…]\` getElem indexing over \`${head.text} …\` for the Fin-indexed function \`${head.text}\`${cycleNoteForHead}`,
             1);
     }
 }

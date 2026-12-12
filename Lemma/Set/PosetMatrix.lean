@@ -1,18 +1,17 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Order.PosetMatrix
+module
+public import Initialize.Tactic.Attr.Basic
+public import Syntax.LinearAlgebra.Matrix.Pow
+public import Def.Order.PosetMatrix
 open MetaMathlibExt
 
-
-namespace MetaMathlibExt
 
 /--
 [IsPosetMatrix.upper](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/PosetMatrix.lean)
 -/
 @[path]
-lemma IsPosetMatrix.upper
+private lemma main
   {n : ℕ}
-  {M : Matrix (Fin n) (Fin n) Bool}
+  {M : Bool ^ [n, n]}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -20,17 +19,13 @@ lemma IsPosetMatrix.upper
 -- proof
   h.1
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsPosetMatrix.diagonal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/PosetMatrix.lean)
 -/
 @[path]
-lemma IsPosetMatrix.diagonal
+private lemma diagonal
   {n : ℕ}
-  {M : Matrix (Fin n) (Fin n) Bool}
+  {M : Bool ^ [n, n]}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -38,17 +33,13 @@ lemma IsPosetMatrix.diagonal
 -- proof
   h.2.1
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsPosetMatrix.transitive](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/PosetMatrix.lean)
 -/
 @[path]
-lemma IsPosetMatrix.transitive
+private lemma transitive
   {n : ℕ}
-  {M : Matrix (Fin n) (Fin n) Bool}
+  {M : Bool ^ [n, n]}
 -- given
   (h : IsPosetMatrix n M) :
 -- imply
@@ -56,17 +47,13 @@ lemma IsPosetMatrix.transitive
 -- proof
   h.2.2
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsPosetMatrix.rel_refl](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/PosetMatrix.lean)
 -/
 @[path]
-lemma IsPosetMatrix.rel_refl
+private lemma rel_refl
   {n : ℕ}
-  {M : Matrix (Fin n) (Fin n) Bool}
+  {M : Bool ^ [n, n]}
   {i : Fin n}
 -- given
   (h : IsPosetMatrix n M) :
@@ -75,17 +62,13 @@ lemma IsPosetMatrix.rel_refl
 -- proof
   h.2.1 i
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsPosetMatrix.rel_trans](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Order/PosetMatrix.lean)
 -/
 @[path]
-lemma IsPosetMatrix.rel_trans
+private lemma rel_trans
   {n : ℕ}
-  {M : Matrix (Fin n) (Fin n) Bool}
+  {M : Bool ^ [n, n]}
   {i j k : Fin n}
 -- given
   (h : IsPosetMatrix n M)
@@ -96,8 +79,6 @@ lemma IsPosetMatrix.rel_trans
 -- proof
   h.2.2 i j k hij hjk
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

@@ -1,18 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.Toeplitz
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.Toeplitz
+public import Syntax.LinearAlgebra.Matrix.Pow
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
-
-/--
-[isToeplitzMatrix_of_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
--/
-@[path]
-lemma isToeplitzMatrix_of_witness
+public abbrev MetaMathlibExt.isToeplitzMatrix_of_witness
   {n : ℕ}
-  {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
   {c : ℤ → ℝ}
 -- given
   (h : ∀ i j, A i j = c ((i.val : ℤ) - (j.val : ℤ))) :
@@ -21,15 +16,9 @@ lemma isToeplitzMatrix_of_witness
 -- proof
   ⟨c, h⟩
 
-end MetaMathlibExt
-
-/--
-[isSymmetricToeplitzMatrix_of_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
--/
-@[path]
-lemma isSymmetricToeplitzMatrix_of_witness
+public abbrev MetaMathlibExt.isSymmetricToeplitzMatrix_of_witness
   {n : ℕ}
-  {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
   {c : ℤ → ℝ}
 -- given
   (hsym : ∀ k : ℤ, c (-k) = c k)
@@ -39,16 +28,44 @@ lemma isSymmetricToeplitzMatrix_of_witness
 -- proof
   ⟨c, hsym, h⟩
 
+/--
+[isToeplitzMatrix_of_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
+-/
+@[path]
+private lemma main
+  {n : ℕ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {c : ℤ → ℝ}
+-- given
+  (h : ∀ i j, A i j = c ((i.val : ℤ) - (j.val : ℤ))) :
+-- imply
+  IsToeplitzMatrix A :=
+-- proof
+  isToeplitzMatrix_of_witness h
 
-namespace MetaMathlibExt
+/--
+[isSymmetricToeplitzMatrix_of_witness](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
+-/
+@[path]
+private lemma isSymmetricToeplitzMatrix_of_witness
+  {n : ℕ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
+  {c : ℤ → ℝ}
+-- given
+  (hsym : ∀ k : ℤ, c (-k) = c k)
+  (h : ∀ i j, A i j = c ((i.val : ℤ) - (j.val : ℤ))) :
+-- imply
+  IsSymmetricToeplitzMatrix A :=
+-- proof
+  _root_.MetaMathlibExt.isSymmetricToeplitzMatrix_of_witness hsym h
 
 /--
 [IsSymmetricToeplitzMatrix.isToeplitz](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
 -/
 @[path]
-lemma IsSymmetricToeplitzMatrix.isToeplitz
+private lemma isToeplitz
   {n : ℕ}
-  {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
 -- given
   (h : IsSymmetricToeplitzMatrix A) :
 -- imply
@@ -57,17 +74,13 @@ lemma IsSymmetricToeplitzMatrix.isToeplitz
   obtain ⟨c, _, hr⟩ := h
   exact ⟨c, hr⟩
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
 /--
 [IsSymmetricToeplitzMatrix.entry_comm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/Toeplitz.lean)
 -/
 @[path]
-lemma IsSymmetricToeplitzMatrix.entry_comm
+private lemma entry_comm
   {n : ℕ}
-  {A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
+  {A : ℝ ^ [(n + 1), (n + 1)]}
   {i j : Fin (n + 1)}
 -- given
   (h : IsSymmetricToeplitzMatrix A) :
@@ -79,8 +92,6 @@ lemma IsSymmetricToeplitzMatrix.entry_comm
     omega
   rw [hr i j, hr j i, hdiff, hsym]
 
-end MetaMathlibExt
-
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-12

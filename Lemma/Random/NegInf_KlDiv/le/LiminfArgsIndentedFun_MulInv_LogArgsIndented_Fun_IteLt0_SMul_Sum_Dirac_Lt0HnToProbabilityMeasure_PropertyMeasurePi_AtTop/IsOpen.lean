@@ -1,9 +1,9 @@
 module
 public import Lemma.Fin.GetMapSMul.eq.DivCountVec.of.Measurable
 public import Lemma.Random.Any_And_Any_And_InAndAll_InSMul.of.In.IsOpen
-public import Theorem.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
+public import Lemma.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
 public import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
-public import Lemma.Random.SatisfiesLDP_MapPiFun_DivCountVec.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToRealGetMap.Measurable
+public import Lemma.Random.SatisfiesLDPFun_MapPropertyMeasurePi_Fun_DivCountVecFun.All_ImpNotAndAll_Le0_AndEq_1All_ImpEqS.All_Imp_ImpEq_1ImpAll_ImpEqS_0Eq_OfRealSum_Mul_LogDiv_ToReal.Measurable
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
 open Classical ENNReal Filter Fin Finset InformationTheory MeasureTheory OrderDual Random Real
 open scoped ENNReal
@@ -85,7 +85,7 @@ private lemma main
       simp only [I]
       rw [ite_eq_right hbad]
     have hfinite :=
-      SatisfiesLDP_MapPiFun_DivCountVec.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToRealGetMap.Measurable
+      SatisfiesLDPFun_MapPropertyMeasurePi_Fun_DivCountVecFun.All_ImpNotAndAll_Le0_AndEq_1All_ImpEqS.All_Imp_ImpEq_1ImpAll_ImpEqS_0Eq_OfRealSum_Mul_LogDiv_ToReal.Measurable
         (α := β) (β := α) hφ hOn hOut
     have hlow := hfinite.lower_bound V hV
     have hcell : ∀ n (ω : Fin n → α),
@@ -210,3 +210,4 @@ private lemma main
 
 
 -- created on 2026-11-02
+-- updated on 2026-12-12

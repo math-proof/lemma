@@ -7,7 +7,7 @@ private lemma main
   {n m : ℕ}
   {x y : Fin n → Fin m → ℂ}
 -- given
-  (h : ∀ (p : ℂ), p ≠ 0 →
+  (h : ∀ p : ℂ, p ≠ 0 →
     (fun k : Fin n => p ^ (k : ℕ)) ᵥ* x = (fun k : Fin n => p ^ (k : ℕ)) ᵥ* y) :
 -- imply
   x = y := by
@@ -18,4 +18,4 @@ private lemma main
 
 
 -- created on 2023-04-08
--- updated on 2026-11-21
+-- updated on 2026-12-12

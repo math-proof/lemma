@@ -9,6 +9,7 @@
 \g@addto@macro{\UrlBreaks}{\do\.\do\_\do\-}
 \makeatother
 \newcommand{\lmod}[1]{\href{http://www.lemma.cn/lean/?lemma=#1}{\nolinkurl{#1}}}
+\newcommand{\lmodat}[2]{\href{http://www.lemma.cn/lean/?lemma=#1\##2}{\nolinkurl{#1}\allowbreak\texttt{\##2}}}
 
 \hypersetup{
   colorlinks=true,
@@ -41,10 +42,10 @@
 \small Project artifact: \href{https://github.com/math-proof/lemma}{github.com/math-proof/lemma}\\[0.4em]
 \small
 Relative:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{softmax},
+\href{http://www.lemma.cn/lean/?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS\#main}{softmax},
 \quad
 pairing:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}{$q^\top R_{n-m}k$},
+\href{http://www.lemma.cn/lean/?lemma=Matrix.DotMulSRotary.eq.Dot_MulRotarySub}{$q^\top R_{n-m}k$},
 \quad
 layouts:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.Rotary'.eq.MulMul_Rotary}{$R'=P^\top RP$}\\[0.25em]
@@ -52,7 +53,7 @@ realization:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.HEqualMulVecRotary}{kernel},
 \quad
 additive:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.Mul_Rotary.eq.RotaryAdd}{group law},
+\href{http://www.lemma.cn/lean/?lemma=Real.Mul_Rotary.eq.RotaryAdd}{group law},
 \quad
 orthogonal:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.MulT_Rotary.eq.Eye}{$R^\top R=I$}}
@@ -64,7 +65,7 @@ orthogonal:
 \begin{abstract}
 Rotary position embedding (RoPE) encodes a token index by rotating query and key vectors in two-dimensional planes.
 The identities that make this useful---a kernel evaluation formula, orthogonality, angle addition, and the reduction of attention to a relative offset---are standard, but they are usually written for $2\times 2$ blocks or for a fixed geometric frequency schedule, and they are not machine-checked.
-We develop one-dimensional RoPE in the \texttt{lemma} library in Lean~4.
+We develop RoPE in one and two dimensions in the \texttt{lemma} library in Lean~4.
 Two matrices \(\rot(\alpha),\rot'(\alpha)\in\R^{(d+d)\times(d+d)}\) are defined for an arbitrary angle vector \(\alpha\in\R^d\) (here \(d\) is already the half-dimension).
 The unprimed matrix is the even/odd split-half layout of Hugging Face Transformers~\cite{huggingface_rope_utils}; the primed matrix is Su et al.'s original interleaved block-diagonal layout~\cite{su2021roformer}.
 They are conjugate by a fixed even/odd gather \(\boldsymbol{P}\):
@@ -100,7 +101,7 @@ RoFormer records the consequence that matters for attention,
 and introduces the relative matrix as a transpose product
 \(\rot_{\Theta,n-m}=(\rot_{\Theta,m})^\top\rot_{\Theta,n}\).
 Equation~\eqref{eq:roformer-rel} is machine-checked in Lean~4 as
-\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub};
+\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub};
 the proof is recorded in Section~\ref{sec:pair}.
 Later expositions isolate the two-by-two rules \(\rho(\theta)^\top=\rho(-\theta)\) and \(\rho(\theta)\rho(\theta')=\rho(\theta+\theta')\)~\cite{barbero2025round}.
 
@@ -129,7 +130,7 @@ The geometric RoPE angles \(\theta_{i,p}=\lambda\,i/b^{p/d}\) appear only later,
 That hypothesis is the arithmetic needed for relative indexing; YaRN-style scalings and other learned or interpolated frequencies~\cite{peng2023yarn} are the same lemma with a different \(\tau\).
 
 \paragraph{Contributions.}
-We machine-check the following groups of one-dimensional RoPE facts.
+We machine-check the following groups of one- and two-dimensional RoPE facts.
 Each public name below is a module path in the library; the path \emph{is} the statement.
 
 \begin{enumerate}[leftmargin=1.6em,itemsep=0.4em]
@@ -152,22 +153,28 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \(\rot(\alpha)^\top\rot(\alpha)=\eye_{d+d}\),
     together with \(\rot(-\alpha)=\rot(\alpha)^\top\) and \(\rot(-\alpha)\rot(\alpha)=\eye_{d+d}\).
   \item \textbf{Additivity.}
-    \lmod{Matrix.Mul_Rotary.eq.RotaryAdd}:
+    \lmod{Real.Mul_Rotary.eq.RotaryAdd}:
     \(\rot(\alpha)\rot(\beta)=\rot(\alpha+\beta)\)
     for arbitrary angle vectors, not only for integer token indices.
   \item \textbf{Pairing.}
-    \lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}:
+    \lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}:
     equation~\eqref{eq:roformer-rel} for free angle vectors,
     \((\rot(\alpha)\,q)^\top(\rot(\beta)\,k)=q^\top\rot(\beta-\alpha)\,k\).
     The same transpose product on the RoFormer layout is
-    \lmod{Real.MulT_Rotary'.eq.Rotary'Sub}:
+    \lmod{Matrix.MulT_Rotary'.eq.Rotary'Sub}:
     \(\rot'(\alpha)^\top\rot'(\beta)=\rot'(\beta-\alpha)\).
   \item \textbf{Relative attention.}
-    \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}:
+    \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{main}:
     after applying \(\rot(\theta_i)\) to every query and key,
     each unnormalized attention weight depends on \(\rot(\theta_k-\theta_i)\),
     and under \(\theta_i=i\,\tau\) this matrix is
     \(\rot(\theta_{k-i})\) or \(\rot(\theta_{i-k})^\top\).
+  \item \textbf{Two-dimensional grids.}
+    \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{rotary2d}
+    also proves the grid form (Theorem~\ref{thm:soft2d}) on both layouts:
+    a token at row \(r_i\), column \(c_i\) is rotated by a block of the two
+    per-axis schedules, and the weight between two tokens depends only on
+    the row and column gaps.
 \end{enumerate}
 
 The mathematics is not new.
@@ -487,7 +494,7 @@ The RoFormer layout satisfies the same identity:
 
 This is \(\cos 0=1\), \(\sin 0=0\)
 and the block identity
-\lmod{Matrix.EqHstack0_1}.
+\lmod{Matrix.EqVstackHstackS}.
 
 \begin{theorem}[Orthogonality]
 \label{thm:orth}
@@ -523,7 +530,7 @@ Each follows from the corresponding identity for~\(\rot\) by conjugation (Theore
 
 \begin{theorem}[Transpose product]
 \label{thm:dotT}
-\lmod{Real.MulT_Rotary.eq.RotarySub}.
+\lmod{Matrix.MulT_Rotary.eq.RotarySub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot(\alpha)^\top @ \rot(\beta) = \rot(\beta-\alpha).
@@ -546,7 +553,7 @@ The RoFormer matrix satisfies the same law by conjugation.
 
 \begin{theorem}
 \label{thm:dotTp}
-\lmod{Real.MulT_Rotary'.eq.Rotary'Sub}.
+\lmod{Matrix.MulT_Rotary'.eq.Rotary'Sub}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot'(\alpha)^\top @ \rot'(\beta) = \rot'(\beta-\alpha).
@@ -557,7 +564,7 @@ The proof writes \(\rot'(\alpha)=\boldsymbol{P}^\top\rot(\alpha)\boldsymbol{P}\)
 
 \begin{theorem}[Additive group law]
 \label{thm:add}
-\lmod{Matrix.Mul_Rotary.eq.RotaryAdd}.
+\lmod{Real.Mul_Rotary.eq.RotaryAdd}.
 For all \(\alpha,\beta\in\R^d\),
 \begin{equation}
   \rot(\alpha)\,@\,\rot(\beta) = \rot(\alpha+\beta).
@@ -621,12 +628,12 @@ On two \(1\)-tensors the library writes the inner product as \(@\), so~\eqref{eq
 The correspondence is \(\alpha\leftrightarrow\Theta_m\), \(\beta\leftrightarrow\Theta_n\), hence \(\beta-\alpha\leftrightarrow n-m\) in angle space.
 The Lean~4 statement is
 \begin{center}
-\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}.
+\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}.
 \end{center}
 
 \begin{theorem}[RoFormer pairing]
 \label{thm:pair}
-\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}.
+\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}.
 For \(\alpha,\beta\in\R^d\) and \(q,k\in\R^{d+d}\),
 equation~\eqref{eq:pair-lean} holds.
 \end{theorem}
@@ -673,7 +680,7 @@ The classical notation \(\rot_{\Theta,n-m}\) is recovered in the next subsection
 The same pairing holds on the interleaved layout,
 \((\rot'(\alpha)\,q)^\top(\rot'(\beta)\,k)=q^\top\rot'(\beta-\alpha)\,k\);
 its matrix version is
-(\lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}).
+(\lmod{Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub}).
 
 \subsection{Linear frequencies}
 
@@ -736,7 +743,7 @@ The RoPE attention map is
 
 \begin{theorem}[Relative softmax]
 \label{thm:soft}
-\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}.
+\lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{main}.
 The certified statement is temperature-free: it is stated for \(\tilde Q=Q/\sqrt{d+d}\), so the scaling in~\eqref{eq:rope-attn} is applied to the query before the lemma is invoked.
 Under Definition~\ref{def:lin}, the map~\eqref{eq:rope-attn} equals
 \begin{equation}
@@ -784,7 +791,63 @@ Second, the partition function is not rewritten with \(\Rel\): it remains
 The two forms are equal by the same pairing, but the certified identity only rewrites the weights that multiply \(V\).
 
 Equation~\eqref{eq:soft} is the sense in which ``RoPE is a relative position embedding'': after the rotations are applied, every unnormalized weight is an ordinary inner product of the unrotated query against a key that has been rotated by a matrix depending only on $k-i$.
-The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
+The same reduction holds with $\rot'$ everywhere on the interleaved layout, by conjugation at every step (\lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{interleave}, \lmod{Matrix.Rotary'.eq.MulMul_Rotary}).
+
+\subsection{Two-dimensional RoPE}
+\label{sec:rope2d}
+
+A vision transformer places token \(i\) at row \(r_i\) and column \(c_i\) of a token grid, with one frequency schedule per axis, \(\tau^r\in\R^{d^r}\) and \(\tau^c\in\R^{d^c}\).
+The rotation attached to a grid point \((a,b)\) is the split-half block
+\[
+  R(a,b) := \rot\bigl((a\cdot\tau^r)\concat(b\cdot\tau^c)\bigr)
+  \in \R^{(d^r+d^c)\times(d^r+d^c)}
+\]
+on the \(2(d^r+d^c)\)-dimensional embedding; the interleaved layout uses \(\rot'\) in the same place.
+Token \(i\) carries \(R_{r_i,c_i}\).
+
+\begin{theorem}[Two-dimensional relative softmax]
+\label{thm:soft2d}
+Both layouts are certified:
+\lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{rotary2d}
+for the split-half grid and
+\lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{rotary'2d}
+for the interleaved grid.
+Write \(A_i:=R_{r_i,c_i}Q_i\) and \(B_i:=R_{r_i,c_i}K_i\).
+For every \(Q,K,V\in\R^{n\times 2(d^r+d^c)}\),
+\[
+  \bigl(\bigl[i<n\bigr]A_i \;@\; \bigl[i<n\bigr]B_i^{\top}\bigr)_{\mathrm{softmax}}V
+  =
+  \Biggl[i<n\Biggr]
+  \frac{\sum_j V_j\,e^{Q_i\cdot(\Delta_R(i,j)\,@\,K_j)}}
+       {\sum_j e^{A_i\cdot B_j}},
+\]
+where
+\[
+  \Delta_R(i,j) :=
+  R_{\lvert r_j-r_i\rvert,0}^{\operatorname{sign}(r_j-r_i)}\;
+  R_{0,\lvert c_j-c_i\rvert}^{\operatorname{sign}(c_j-c_i)}
+\]
+is the signed power of the grid rotation at the absolute row and column offsets.
+\end{theorem}
+
+\paragraph{Factorization.}
+The relative matrix of Theorem~\ref{thm:soft2d} is a product of one-dimensional relative rotations, one per grid axis:
+\[
+  \Delta_R(i,j)=\Delta_r(r_i,r_j)\,\Delta_c(c_i,c_j),\qquad
+  \Delta_r(a,b):=R^{\operatorname{sign}(b-a)}_{\lvert b-a\rvert,0},\quad
+  \Delta_c(a,b):=R^{\operatorname{sign}(b-a)}_{0,\lvert b-a\rvert}.
+\]
+Each factor moves only the frequencies of its own axis, so the two commute and their order is immaterial.
+The same decomposition holds one level up, for the rotation of a single token, before any powers are taken:
+\[
+  R(a,b)=\rot\bigl((a\cdot\tau^r)\concat 0\bigr)\;\rot\bigl(0\concat(b\cdot\tau^c)\bigr),
+\]
+because \(\rot\) is block diagonal in the planes \((j,j+d)\), and a plane rotation by \(\alpha_j+\beta_j\) is the product of the plane rotations by \(\alpha_j\) and \(\beta_j\).
+So a two-dimensional relative position encoding is not a new matrix: it factorizes into the one-dimensional encoding applied independently to the row axis and to the column axis.
+
+So the weight between tokens \(i\) and \(j\) depends only on the row gap \(r_j-r_i\) and the column gap \(c_j-c_i\), not on where the pair sits.
+When both gaps are nonnegative, \(\Delta_R(i,j)\) is the grid rotation at the difference (\lmod{Matrix.MulT_Get.eq.Get_Sub.Ge.Ge}).
+As in Theorem~\ref{thm:soft}, the certified statement carries no temperature factor: applications pass \(Q/\sqrt{d^r+d^c}\), absorbing the scaling into the query.
 
 \section{Library structure}
 \label{sec:artifact}
@@ -792,9 +855,13 @@ The same reduction holds with $\rot'$ everywhere on the interleaved layout, by c
 Interactive visualizations of the public statements:
 \begin{itemize}[noitemsep]
   \item Relative softmax:
-    \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}
+    \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{main}
+  \item Two-dimensional relative softmax:
+    \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{rotary2d}
+    and
+    \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{rotary'2d}
   \item RoFormer pairing~\eqref{eq:roformer-rel}:
-    \lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}
+    \lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}
   \item Conjugation \(R'=P^\top RP\):
     \lmod{Matrix.Rotary'.eq.MulMul_Rotary}
   \item Hugging Face matrix:
@@ -804,7 +871,7 @@ Interactive visualizations of the public statements:
   \item Realization:
     \lmod{Matrix.HEqualMulVecRotary}
   \item Additive group law:
-    \lmod{Matrix.Mul_Rotary.eq.RotaryAdd}
+    \lmod{Real.Mul_Rotary.eq.RotaryAdd}
   \item Orthogonality:
     \lmod{Matrix.MulT_Rotary.eq.Eye}
 \end{itemize}
@@ -813,7 +880,7 @@ Every module in Table~\ref{tab:mods} builds with \texttt{lake build}.
 
 \begin{table}[t]
 \centering
-\caption{Lean modules for one-dimensional RoPE.
+\caption{Lean modules for RoPE.
 The public name of a lemma is the module path.}
 \label{tab:mods}
 \small
@@ -832,15 +899,15 @@ Module & Content \\
 \texttt{Matrix.EqRotary'01} & \(\rot'(0)=\eye\) \\
 \texttt{Matrix.MulT\_Rotary.eq.Eye} & Theorem~\ref{thm:orth} \\
 \texttt{Real.EqMulRotaryS\_1} & \(\rot(-\alpha)\rot(\alpha)=\eye\) \\
-\texttt{Real.MulT\_Rotary.eq.RotarySub} & Theorem~\ref{thm:dotT} \\
+\texttt{Matrix.MulT\_Rotary.eq.RotarySub} & Theorem~\ref{thm:dotT} \\
 \texttt{Matrix.MulT\_Rotary'.eq.Rotary'\_\_Sub} & Theorem~\ref{thm:dotTp} \\
-\texttt{Matrix.Mul\_Rotary.eq.RotaryAdd} & Theorem~\ref{thm:add} \\
+\texttt{Real.Mul\_Rotary.eq.RotaryAdd} & Theorem~\ref{thm:add} \\
 \texttt{Matrix.Sub\_Get.eq.Get\_Sub.of.Eq\_Stack\_SMul.Ge} & \(\theta_k-\theta_t=\theta_{k-t}\) \\
 {\footnotesize\lmod{Matrix.MulT_RotaryGet.eq.RotaryGet_Sub.of.Eq_Stack_SMul.Ge}} & Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Real.MulT_Rotary'SMul.eq.Rotary'SMulSub.Le}} & \(\rot'\) form of Proposition~\ref{prop:eqdott} \\
 {\footnotesize\lmod{Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul}} & Lemma~\ref{lem:ite} \\
 \texttt{Matrix.MulDotMul\_\_Rotary.eq.Dot\_MulRotarySub} & Theorem~\ref{thm:pair} \\
-{\footnotesize\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft} \\
+{\footnotesize\lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}} & Theorem~\ref{thm:soft}, \ref{thm:soft2d} \\
 \hline
 \end{tabular}
 \end{table}
@@ -854,18 +921,18 @@ Figure~\ref{fig:deps} lists the import graph of the headline modules.
 \footnotesize
 \begin{verbatim}
 Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS
-|-- Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub
+|-- Matrix.DotMulSRotary.eq.Dot_MulRotarySub
 |   `-- Matrix.DotMulVecSRotaryOn.eq.Dot_MulVecRotaryOnSub...
 `-- Matrix.RotarySubGetS.eq.PowRotaryGet_NatAbsSub__Sign.of.Eq_Stack_SMul
     |-- Matrix.Sub_Get.eq.Get_Sub.of.Eq_Stack_SMul.Ge
     `-- Matrix.RotaryNeg.eq.TRotary
 
-Matrix.Mul_Rotary.eq.RotaryAdd
-|-- Real.MulT_Rotary.eq.RotarySub
+Real.Mul_Rotary.eq.RotaryAdd
+|-- Matrix.MulT_Rotary.eq.RotarySub
 `-- Matrix.RotaryNeg.eq.TRotary
 
 Matrix.MulT_Rotary.eq.Eye
-|-- Real.MulT_Rotary.eq.RotarySub
+|-- Matrix.MulT_Rotary.eq.RotarySub
 `-- Matrix.EqRotary01
 
 Matrix.HEqualMulVecRotary
@@ -875,9 +942,9 @@ Matrix.Rotary'.eq.MulMul_Rotary
 |-- Matrix.Rotary'.eq.Rotary
 `-- Matrix.Rotary.eq.Mul{Cos,Sub,MulSin,MulNegSin}_*KroneckerDelta (four quadrants)
 
-Real.MulT_Rotary'.eq.Rotary'Sub
+Matrix.MulT_Rotary'.eq.Rotary'Sub
 |-- Matrix.Rotary'.eq.MulMul_Rotary
-|-- Real.MulT_Rotary.eq.RotarySub
+|-- Matrix.MulT_Rotary.eq.RotarySub
 |-- Matrix.MulT_Interleave.eq.Eye
 `-- Matrix.Mul_InterleaveT.eq.Eye
 \end{verbatim}
@@ -895,8 +962,8 @@ Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\th
 
 \paragraph{Layout.}
 Both pairings are formalized (\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}, \lmod{Matrix.Rotary'.eq.Rotary}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
-Kernel realization (\lmod{Matrix.HEqualMulVecRotary}) and pairing (\lmod{Matrix.MulDotMul__Rotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}, \lmod{Matrix.MulDotMul__Rotary'.eq.Dot_MulRotary'Sub}, \lmod{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}) follow by conjugation.
-The matching matrix identity on the RoFormer layout is \lmod{Real.MulT_Rotary'.eq.Rotary'Sub}.
+Kernel realization (\lmod{Matrix.HEqualMulVecRotary}) and pairing (\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}, \lmod{Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub}, \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{interleave}) follow by conjugation.
+The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'Sub}.
 
 \paragraph{Frequencies.}
 Definition~\ref{def:lin} is sufficient for Lemma~\ref{lem:ite} and strictly weaker than the classical geometric schedule.
@@ -912,7 +979,8 @@ We leave that packaging to later work.
 \section{Conclusion}
 \label{sec:conclusion}
 
-The algebraic skeleton of one-dimensional RoPE is a handful of identities about a block matrix of plane rotations, in either the Hugging Face split-half layout or Su et al.'s interleaved layout.
+The algebraic skeleton of RoPE is a handful of identities about a block matrix of plane rotations, in either the Hugging Face split-half layout or Su et al.'s interleaved layout.
+The two-dimensional case applies the same facts once per grid axis.
 We have stated both matrices in Lean~4, proved they are conjugate by a fixed even/odd gather, and, on both layouts, proved the kernel evaluation formula, the orthogonal and additive group laws for free angle vectors, the RoFormer pairing~\eqref{eq:roformer-rel}, and the relative-offset form of softmax attention under a linear frequency hypothesis.
 The modules named in the introduction are the public interface of that development.
 

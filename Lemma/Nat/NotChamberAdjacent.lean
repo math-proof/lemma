@@ -1,21 +1,14 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 open CoxeterComplex
 
 
-public section
-
-namespace Definitions
-end Definitions
-namespace CoxeterComplex
-
 /--
 [chamberAdjacent_irrefl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/CoxeterComplex.lean)
 -/
 @[path]
-private lemma chamberAdjacent_irrefl
+private lemma main
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -24,10 +17,6 @@ private lemma chamberAdjacent_irrefl
   ¬ChamberAdjacent M w w :=
 -- proof
   fun ⟨h, _⟩ => h rfl
-
-end CoxeterComplex
-
-namespace CoxeterComplex
 
 /--
 [isGallery_nil](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/CoxeterComplex.lean)
@@ -41,10 +30,6 @@ private lemma isGallery_nil
   IsGallery M ([] : List M.Group) :=
 -- proof
   trivial
-
-end CoxeterComplex
-
-namespace CoxeterComplex
 
 /--
 [isGallery_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/CoxeterComplex.lean)
@@ -60,10 +45,6 @@ private lemma isGallery_singleton
 -- proof
   trivial
 
-end CoxeterComplex
-
-namespace CoxeterComplex
-
 /--
 [isGallery_cons](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/CoxeterComplex.lean)
 -/
@@ -73,23 +54,19 @@ private lemma isGallery_cons
   [Fintype B]
   {M : CoxeterMatrix B}
   {w w' : M.Group}
-  {rest : List M.Group}
+  {l : List M.Group}
 -- given
-  (h : IsGallery M (w :: w' :: rest)) :
+  (h : IsGallery M (w :: w' :: l)) :
 -- imply
-  ChamberAdjacent M w w' ∧ IsGallery M (w' :: rest) :=
+  ChamberAdjacent M w w' ∧ IsGallery M (w' :: l) :=
 -- proof
   h
-
-end CoxeterComplex
-
-namespace CoxeterComplex
 
 /--
 [Simplex.isFaceOf_refl](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/ChamberComplex/CoxeterComplex.lean)
 -/
 @[path]
-private lemma Simplex.isFaceOf_refl
+private lemma isFaceOf_refl
   [DecidableEq B]
   [Fintype B]
   {M : CoxeterMatrix B}
@@ -99,7 +76,6 @@ private lemma Simplex.isFaceOf_refl
 -- proof
   ⟨Finset.Subset.refl _, ⟨1, by simp, Subgroup.one_mem _⟩⟩
 
-end CoxeterComplex
-
 
 -- created on 2026-10-24
+-- updated on 2026-12-12

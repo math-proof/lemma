@@ -1150,12 +1150,11 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             func.rhs.text === 'exp' &&
             args.length === 2
         ) {
-            // Match bare `exp x`: peel a parenthesized quotient so the
-            // exponent is a bare fraction (`e ^ {a / b}`).
-            let arg = args[1];
-            if (arg instanceof L.LeanParenthesis && arg.arg instanceof L.LeanDiv)
-                arg = arg.arg;
-            return [arg.toLatex(syntax)];
+            // Match bare `exp x`: the exponent slot is already braced, so source
+            // grouping parentheses add nothing — `Exp.exp (a / b)` → `e ^ {a / b}`,
+            // `Exp.exp (a *ᵥ b)` → `e ^ {a *ᵥ b}`. A tuple or `·` section keeps
+            // its pair (`strip_parenthesis`).
+            return [this.strip_parenthesis()[1].toLatex(syntax)];
         }
         if (
             func instanceof L.LeanProperty &&

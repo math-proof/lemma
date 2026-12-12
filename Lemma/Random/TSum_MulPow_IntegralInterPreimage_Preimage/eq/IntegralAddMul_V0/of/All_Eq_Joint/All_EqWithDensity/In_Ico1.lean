@@ -1,6 +1,6 @@
 import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
 import Lemma.Random.Q.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
-import Lemma.Random.Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
+import Lemma.Random.Rkd.eq.Expect_Cond_AndEqS.All_Eq_1.NeReal_Preimage_Brace_0.IsPolicyTrajectory
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
@@ -145,7 +145,7 @@ private lemma main
     have hP : (M θ).real ((fun ω => (s t ω, a t ω)) ⁻¹' {(sₜ, aₜ)}) ≠ 0 :=
       hpre ▸ hQA
     have hrkd :=
-      Rkd.eq.Expect_Cond.of.Ne0Real_Joint.IsPolicyTrajectory
+      Rkd.eq.Expect_Cond_AndEqS.All_Eq_1.NeReal_Preimage_Brace_0.IsPolicyTrajectory
         (M := M) (r := r) (s := s) (a := a) htraj hP hR
     have hf_r : Measurable (fun integ : ℕ → ℝ ↦ integ t) := measurable_pi_apply t
     have hr : ∫ ω, r t ω ∂(M θ)[|B] = M.rkd R sₜ aₜ := by

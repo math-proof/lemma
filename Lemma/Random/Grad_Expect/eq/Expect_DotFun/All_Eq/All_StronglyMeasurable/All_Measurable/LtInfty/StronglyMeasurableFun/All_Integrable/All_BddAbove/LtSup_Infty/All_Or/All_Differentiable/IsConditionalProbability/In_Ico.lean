@@ -7,7 +7,7 @@ import Lemma.Random.Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integra
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Lemma.Random.ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
-import Lemma.Random.SinglePSpace.of.AEMeasurable.Distributed
+import Lemma.Random.SinglePSpacePi.AEMeasurable_Pi.EqMapPi_WithDensityMeasure.Measurable
 import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Lemma.Random.MeasurableDotPow_IdGet_Slice.All_Measurable
 import Lemma.Random.Eq_WithDensity_Pdf
@@ -622,7 +622,7 @@ private lemma main
   have : ∀ (sₜ : 𝒮), PSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun x =>
     { aemeasurable := measurable_id.aemeasurable }
   have : ∀ (sₜ : 𝒮), SinglePSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun x =>
-    SinglePSpace.of.AEMeasurable.Distributed
+    SinglePSpacePi.AEMeasurable_Pi.EqMapPi_WithDensityMeasure.Measurable
       (hpdf x)
       (by rw [Measure.map_id, hμker x])
       measurable_id.aemeasurable

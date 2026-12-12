@@ -393,7 +393,7 @@ contracts to the empirical-mean LDP with rate `cramerRateFromSanov`. This is the
 Sanov-mean `hLDP` half used by residual wrappers such as
 `cramer_theorem_of_HasFiniteMGF_of_forall_bddAbove_of_meanSanovLDP`.
 The public `(hMGF)(hbdd)` entry lives in
-`Lemma.Random.SatisfiesLDP_EmpiricalMeanLawPi.of.HasFiniteMGF.ForallBddAbove`.
+`Lemma.Random.SatisfiesLDPFun_EmpiricalMeanLawPi.All_BddAbovePropertySetRangeFun_Sub_LogMGFVecFun.HasFiniteMGF`.
 
 **Residual.** Continuous barycenter on all of `ProbabilityMeasure (ℝᵈ)` is false
 without moment restrictions; replace Cont/Meas by truncation
@@ -580,7 +580,7 @@ theorem satisfiesLDP_empiricalMeanLawPi_of_HasEmpiricalMeanSanovLDP {d : ℕ}
 
 /-- Residual: `HasFiniteMGF` + `forall_bddAbove` + named `HasEmpiricalMeanSanovLDP`.
 Public `(hMGF)(hbdd)` entry (no explicit `hLDP`) is the Lemma
-`SatisfiesLDP_EmpiricalMeanLawPi.of.HasFiniteMGF.ForallBddAbove`. -/
+`SatisfiesLDPFun_EmpiricalMeanLawPi.All_BddAbovePropertySetRangeFun_Sub_LogMGFVecFun.HasFiniteMGF`. -/
 theorem cramer_theorem_of_HasFiniteMGF_of_forall_bddAbove_of_HasEmpiricalMeanSanovLDP
     {d : ℕ}
     (μ₀ : Measure (EuclideanSpace ℝ (Fin d))) [IsProbabilityMeasure μ₀]

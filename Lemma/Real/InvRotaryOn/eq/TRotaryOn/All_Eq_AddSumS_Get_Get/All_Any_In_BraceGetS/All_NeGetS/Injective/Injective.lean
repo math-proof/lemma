@@ -1,5 +1,5 @@
 import Lemma.Matrix.EqRotaryOn__01.of.All_Any_In_Brace.All_Ne.Injective.Injective
-import Lemma.Real.MulT_RotaryOn.eq.RotaryOnSub.All_Eq_AddSumS_Get_Get.All_OrAnyS_EqGet.All_NeGetS.Injective.Injective
+import Lemma.Matrix.MulT_RotaryOn.eq.RotaryOnSub.All_Eq_AddSumS_Get_Get.All_OrAnyS_EqGet.All_NeGetS.Injective.Injective
 open Fin Matrix Real
 open scoped Matrix Real
 

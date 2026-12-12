@@ -55,4 +55,6 @@ public import Def.v1.Atlas.RealAnalysis.code.Sequences.Subsequences
 public import Def.v1.Atlas.RealAnalysis.code.Series.Basic
 public import Def.v1.Atlas.RealAnalysis.code.SetTheory.Cardinality
 
+open Real
+
 public section

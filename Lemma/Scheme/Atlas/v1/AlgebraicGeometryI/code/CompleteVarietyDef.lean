@@ -1,53 +1,37 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.CompleteVarietyDef
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.CompleteVarietyDef
 open CategoryTheory AlgebraicGeometry
 
-
-namespace AlgebraicGeometry
 
 /--
 [isComplete_iff](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CompleteVarietyDef.lean)
 -/
 @[path]
-lemma isComplete_iff
-  {X S : Scheme.{u}}
-  [X.Over S] :
+private lemma main
+  {X S : Scheme.{u}} [X.Over S] :
 -- imply
-  IsComplete X S ↔ IsSeparated (X ↘ S) ∧ UniversallyClosed (X ↘ S) ∧ LocallyOfFiniteType (X ↘ S) := by
+  IsComplete X S ↔ IsSeparated (X ↘ S) ∧ UniversallyClosed (X ↘ S) ∧ LocallyOfFiniteType (X ↘ S) :=
 -- proof
-  simp only [IsComplete, isProper_iff]
-
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
+  isProper_iff (X ↘ S)
 
 /--
 [IsComplete.mk'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CompleteVarietyDef.lean)
 -/
 @[path]
-lemma IsComplete.mk'
-  {X S : Scheme.{u}}
-  [X.Over S]
-  [IsSeparated (X ↘ S)]
-  [UniversallyClosed (X ↘ S)]
-  [LocallyOfFiniteType (X ↘ S)] :
+private lemma mk'
+  {X S : Scheme.{u}} [X.Over S] [IsSeparated (X ↘ S)] [UniversallyClosed (X ↘ S)] [LocallyOfFiniteType (X ↘ S)] :
 -- imply
   IsComplete X S :=
 -- proof
   ⟨⟩
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
-
 /--
 [IsComplete.isSeparated](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CompleteVarietyDef.lean)
 -/
 @[path]
-lemma IsComplete.isSeparated
-  {X S : Scheme.{u}}
-  [X.Over S]
+private lemma isSeparated
+  {X S : Scheme.{u}} [X.Over S]
 -- given
   (h : IsComplete X S) :
 -- imply
@@ -55,17 +39,12 @@ lemma IsComplete.isSeparated
 -- proof
   h.toIsSeparated
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
-
 /--
 [IsComplete.universallyClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CompleteVarietyDef.lean)
 -/
 @[path]
-lemma IsComplete.universallyClosed
-  {X S : Scheme.{u}}
-  [X.Over S]
+private lemma universallyClosed
+  {X S : Scheme.{u}} [X.Over S]
 -- given
   (h : IsComplete X S) :
 -- imply
@@ -73,17 +52,12 @@ lemma IsComplete.universallyClosed
 -- proof
   h.toUniversallyClosed
 
-end AlgebraicGeometry
-
-namespace AlgebraicGeometry
-
 /--
 [IsComplete.locallyOfFiniteType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/CompleteVarietyDef.lean)
 -/
 @[path]
-lemma IsComplete.locallyOfFiniteType
-  {X S : Scheme.{u}}
-  [X.Over S]
+private lemma locallyOfFiniteType
+  {X S : Scheme.{u}} [X.Over S]
 -- given
   (h : IsComplete X S) :
 -- imply
@@ -91,7 +65,6 @@ lemma IsComplete.locallyOfFiniteType
 -- proof
   h.toLocallyOfFiniteType
 
-end AlgebraicGeometry
-
 
 -- created on 2026-10-23
+-- updated on 2026-12-12

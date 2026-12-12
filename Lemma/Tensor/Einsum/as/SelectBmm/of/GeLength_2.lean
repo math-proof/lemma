@@ -113,7 +113,12 @@ private lemma ndarray
   simp only [SEq] at hmain ⊢
   obtain ⟨hs, hheq⟩ := hmain
   refine ⟨hs, ?_⟩
-  rw [show X.einsum Y = toN ((toT X).einsum (toT Y)) from rfl]
+  have hs0 : s.length ≠ 0 := by omega
+  have hn0 : [n'].length ≠ 0 := by simp
+  rw [show X.einsum Y = toN ((toT X).einsum (toT Y)) from by
+    unfold NDArray.einsum
+    simp only [hs0, hn0]
+    rfl]
   let batch_size := s.take (s.length - 2)
   let k := s[s.length - 2]
   let n := s[s.length - 1]

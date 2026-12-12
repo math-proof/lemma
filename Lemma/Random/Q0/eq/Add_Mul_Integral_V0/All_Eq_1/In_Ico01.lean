@@ -2,22 +2,17 @@ import Theorem.Probability.CondExpectation
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
-import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
-import Lemma.Random.Map_Fun.eq.StageK_Circ_Init
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.NormWkd.le.Abs_R
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.Vkd.eq.TSum_MulPowWkd.of.Ne0Real_Preimage.In_Ico
-import Instance.Dynamics.PolicyTrajectory
 open Classical MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Finset Kernel
 set_option maxHeartbeats 900000
 
 
 private lemma avg_Kf_clip
   [MeasurableSpace 𝒮] [ReferenceMeasure 𝒜]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
 -- given
   (R : ℝ)
   (θ : Θ)
@@ -27,7 +22,7 @@ private lemma avg_Kf_clip
   ∫ z, M.Kf θ (fun w : ℝ × 𝒮 × 𝒜 ↦ clip w.1 (-R) R) j z ∂(M.stageK θ sₜ) =
     M.Wkd R θ j sₜ := by
 -- proof
-  let clipf : ℝ × 𝒮 × 𝒜 → ℝ := fun w ↦ clip w.1 (-R) R
+  let clipf (w : ℝ × 𝒮 × 𝒜) : ℝ := clip w.1 (-R) R
   have hf : StronglyMeasurable clipf := by
     unfold clipf clip
     exact ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
@@ -44,7 +39,7 @@ private lemma avg_Kf_clip
       StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
         (M := M) hf hC θ j
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
-      fun θ' => hStoch.measurable_π θ'
+      fun θ' => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ'
     have hmeas : Measurable (M.Wkd R θ j) :=
       MeasurableWkd.All_MeasurableFun_Prob (M := M) hπ R θ j
     have hφ : StronglyMeasurable (fun p : 𝒮 × 𝒜 => ∫ y, M.Wkd R θ j y ∂(M.trans p)) :=
@@ -84,7 +79,7 @@ private lemma avg_Kf_clip
 
 private lemma Kf_succ_eq_Wkd
   [MeasurableSpace 𝒮] [ReferenceMeasure 𝒜]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
 -- given
   (R : ℝ)
   (θ : Θ)
@@ -94,7 +89,7 @@ private lemma Kf_succ_eq_Wkd
   M.Kf θ (fun w : ℝ × 𝒮 × 𝒜 ↦ clip w.1 (-R) R) (j + 1) z =
     ∫ y, M.Wkd R θ j y ∂(M.trans z.2) := by
 -- proof
-  let clipf : ℝ × 𝒮 × 𝒜 → ℝ := fun w ↦ clip w.1 (-R) R
+  let clipf (w : ℝ × 𝒮 × 𝒜) : ℝ := clip w.1 (-R) R
   have hf : StronglyMeasurable clipf := by
     unfold clipf clip
     exact ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
@@ -116,22 +111,20 @@ private lemma Kf_succ_eq_Wkd
 private lemma joint_disint
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
   [μ : ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {g : ℝ × 𝒮 × 𝒜 → ℝ}
   {C : ℝ}
 -- given
-  (hg : StronglyMeasurable g)
+  (h₀ : StronglyMeasurable g)
   (hC : ∀ z, ‖g z‖ ≤ C)
   (θ : Θ)
   (sₜ : 𝒮)
   (aₜ : 𝒜) :
 -- imply
   ∫ ω, (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * g (ω 0) ∂(M θ) =
-    (M.init : Measure 𝒮).real {sₜ} * M.prob θ sₜ aₜ *
-      (μ.measure : Measure 𝒜).real {aₜ} *
-      ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
+    (M.init : Measure 𝒮).real {sₜ} * M.prob θ sₜ aₜ * (μ.measure : Measure 𝒜).real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
 -- proof
-  let ι : ℝ × 𝒮 × 𝒜 → ℝ := fun z => if z.2.1 = sₜ ∧ z.2.2 = aₜ then 1 else 0
+  let ι (z : ℝ × 𝒮 × 𝒜) : ℝ := if z.2.1 = sₜ ∧ z.2.2 = aₜ then 1 else 0
   have hs : MeasurableSet {z : ℝ × 𝒮 × 𝒜 | z.2.1 = sₜ ∧ z.2.2 = aₜ} :=
     (measurable_snd.fst (measurableSet_singleton sₜ)).inter
       (measurable_snd.snd (measurableSet_singleton aₜ))
@@ -145,7 +138,7 @@ private lemma joint_disint
       simp [ι]
     exact hι'.symm ▸ hset
   have hf : StronglyMeasurable (fun z => ι z * g z) :=
-    hι.mul hg
+    hι.mul h₀
   have hCf : ∀ z, ‖ι z * g z‖ ≤ C := by
     intro z
     if hz : z.2.1 = sₜ ∧ z.2.2 = aₜ then
@@ -164,8 +157,7 @@ private lemma joint_disint
   rw [e1, hmap, Integral.eq.Integral_Integral.of.Integrable_Bind hInt]
   have hinner : ∀ y, ∫ z, ι z * g z ∂(M.stageK θ y) =
       if y = sₜ then
-        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} *
-          ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))
+        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))
       else 0 := by
     intro y
     have e :=
@@ -205,12 +197,10 @@ private lemma joint_disint
   simp_rw [hinner]
   have hI : (fun y : 𝒮 =>
       if y = sₜ then
-        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} *
-          ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))
+        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))
       else 0) =
       ({sₜ} : Set 𝒮).indicator (fun _ =>
-        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} *
-          ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))) := by
+        M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} * ∫ ρ, g (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ))) := by
     funext y
     by_cases hy : y = sₜ <;> simp [hy, Set.indicator]
   rw [hI, integral_indicator (measurableSet_singleton sₜ), MeasureTheory.setIntegral_const, smul_eq_mul]
@@ -224,12 +214,11 @@ On a state-action pair charged at time 0,
 private lemma main
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
   [ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
-  {γ : ℝ}
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {γ R : ℝ}
   {θ : Θ}
   {sₜ : 𝒮}
   {aₜ : 𝒜}
-  {R : ℝ}
 -- given
   (h : γ ∈ Set.Ico 0 1)
   (hQA : (M θ).real
@@ -323,7 +312,7 @@ private lemma main
       funext k
       exact integral_const_mul _ _
   rw [hswap]
-  let clipf : ℝ × 𝒮 × 𝒜 → ℝ := fun w ↦ clip w.1 (-R) R
+  let clipf (w : ℝ × 𝒮 × 𝒜) : ℝ := clip w.1 (-R) R
   have hf : StronglyMeasurable clipf := by
     unfold clipf clip
     exact ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
@@ -382,8 +371,7 @@ private lemma main
       StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
         (M := M) hf hC θ k
     have hpull : ∫ ω, (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * clipf (ω k) ∂(M θ) =
-        (M θ).real B *
-          ∫ ρ, M.Kf θ clipf k (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
+        (M θ).real B * ∫ ρ, M.Kf θ clipf k (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
       have hωk : (fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
           (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * clipf (ω k)) =
           fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
@@ -394,14 +382,12 @@ private lemma main
       rw [hmark]
       have happ : (fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
           G (Preorder.frestrictLe (π := fun _ : ℕ => ℝ × 𝒮 × 𝒜) 0 ω) * M.Kf θ clipf k (ω 0)) =
-          fun ω => (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) *
-            M.Kf θ clipf k (ω 0) := by
+          fun ω => (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * M.Kf θ clipf k (ω 0) := by
         funext ω; simp [hGapp]
       rw [happ]
       have hslice := joint_disint (M := M) hKf.1 hKf.2 θ sₜ aₜ
       have hreal : (M θ).real B =
-          (M.init : Measure 𝒮).real {sₜ} * M.prob θ sₜ aₜ *
-            ReferenceMeasure.measure.real {aₜ} := by
+          (M.init : Measure 𝒮).real {sₜ} * M.prob θ sₜ aₜ * ReferenceMeasure.measure.real {aₜ} := by
         have h1 : (fun z : ℝ × 𝒮 × 𝒜 => (1 : ℝ)) = fun _ => 1 := rfl
         have hone := joint_disint (M := M)
           (g := fun _ : ℝ × 𝒮 × 𝒜 => (1 : ℝ)) (C := 1)
@@ -457,8 +443,7 @@ private lemma main
     exact mul_le_mul_of_nonneg_left hle (pow_nonneg h.1 k)
   rw [(hsum.tsum_eq_zero_add)]
   rw [hq0, pow_zero, one_mul]
-  have htail : ∑' k, γ ^ (k + 1) *
-      ∫ ρ, M.Kf θ clipf (k + 1) (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) =
+  have htail : ∑' k, γ ^ (k + 1) * ∫ ρ, M.Kf θ clipf (k + 1) (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) =
       γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, aₜ)) := by
     simp_rw [hqS]
     have hre : ∀ k, γ ^ (k + 1) * ∫ y, M.Wkd R θ k y ∂(M.trans (sₜ, aₜ)) =
@@ -469,7 +454,7 @@ private lemma main
     simp_rw [hre]
     rw [tsum_mul_left]
     have hmeas : ∀ k, Measurable (M.Wkd R θ k) := fun k =>
-      MeasurableWkd.All_MeasurableFun_Prob (M := M) (fun θ' => hStoch.measurable_π θ') R θ k
+      MeasurableWkd.All_MeasurableFun_Prob (M := M) (fun θ' => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ') R θ k
     have hbd : ∀ k y, ‖γ ^ k * M.Wkd R θ k y‖ ≤ γ ^ k * |R| := fun k y => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h.1]
       exact mul_le_mul_of_nonneg_left (NormWkd.le.Abs_R (M := M) R θ k y) (pow_nonneg h.1 k)

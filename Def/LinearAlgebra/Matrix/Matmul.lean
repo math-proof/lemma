@@ -259,8 +259,89 @@ def NDArray.einsum [Mul α] [Add α] [Zero α] {s s' : List ℕ} (X : NDArray α
     cast (by simp_all [matmul_shape]) (X.data ⟨0, by simp_all⟩ * Y)
   else if h_s' : s'.length = 0 then
     cast (by simp_all [matmul_shape]) (X * Y.data ⟨0, by simp_all⟩)
+  else if h_s : s.length = 1 then
+    match s with
+    | [n] =>
+      if h_s' : s'.length = 1 then
+        match s' with
+        | [n'] =>
+          let X : NDArray α [n ⊔ n'] := X.resize ⟨0, by grind⟩ (n ⊔ n')
+          let Y : NDArray α [n ⊔ n'] := Y.resize ⟨0, by grind⟩ (n ⊔ n')
+          (X * Y).sum
+      else
+        have h_s' : s'.length ≥ 2 := by omega
+        let batch_size' := s'.take (s'.length - 2)
+        let n' := s'[s'.length - 2]
+        let k' := s'[s'.length - 1]
+        let X : NDArray α [n ⊔ n'] := X.resize ⟨0, by grind⟩ (n ⊔ n')
+        let X := X.reshape ((batch_size' ++ [1, n ⊔ n'])) (by simp)
+        let Y : NDArray α (batch_size' ++ [n', k']) := cast (by
+          rw [← List.take_append_drop (s'.length - 2) s']
+          rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+        let Y : NDArray α (batch_size' ++ [n ⊔ n', k']) := cast (congrArg (NDArray α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
+        cast
+          (by
+            congr
+            simp [batch_size', k', matmul_shape]
+            have h_s' : s' ≠ [] := by grind
+            simp [h_s']
+            rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
+            simp [EraseIdx.eq.Append_Drop_Add_1]
+            simp [show s'.length - 2 + 1 = s'.length - 1 by omega]
+            rw [List.drop_eq_getElem_cons (by omega : s'.length - 1 < s'.length)]
+            simp [show s'.length - 1 + 1 = s'.length by omega]
+          )
+          ((X.bmm Y).select ⟨s'.length - 2, by simp [batch_size']⟩ ⟨0, by grind⟩)
+  else if h_s' : s'.length = 1 then
+    match s' with
+    | [n'] =>
+      have h_s : s.length ≥ 2 := by omega
+      let batch_size := s.take (s.length - 2)
+      let k := s[s.length - 2]
+      let n := s[s.length - 1]
+      let X : NDArray α (batch_size ++ [k, n]) := cast (by
+        rw [← List.take_append_drop (s.length - 2) s]
+        rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+      let X : NDArray α (batch_size ++ [k, n ⊔ n']) := cast (congrArg (NDArray α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
+      let Y : NDArray α [n ⊔ n'] := Y.resize ⟨0, by grind⟩ (n ⊔ n')
+      let Y := Y.reshape ((batch_size ++ [n ⊔ n', 1])) (by simp)
+      cast
+        (by
+          congr
+          simp [batch_size, k, matmul_shape]
+          have h_s : s ≠ [] := by grind
+          simp [h_s]
+          have h_s : s.length ≠ 1 := by grind
+          simp [h_s]
+          rw [EraseIdxAppend.eq.Append_EraseIdx.of.LeLength (by grind)]
+          simp [EraseIdx.eq.Append_Drop_Add_1]
+          simp [show s.length - 1 - (s.length - 2) = 1 by omega]
+          simp [show s.length - 2 + 1 = s.length - 1 by omega]
+          rw [DropLast.eq.Take_SubLength_1]
+        )
+        ((X.bmm Y).select ⟨s.length - 1, by simp [batch_size]; omega⟩ ⟨0, by grind⟩)
   else
-    let Xt : Tensor α s := ⟨List.Vector.ofFn X.data⟩
-    let Yt : Tensor α s' := ⟨List.Vector.ofFn Y.data⟩
-    ⟨fun i => (Tensor.einsum Xt Yt).data.get i⟩
+    have h_s : s.length ≥ 2 := by omega
+    have h_s' : s'.length ≥ 2 := by omega
+    let batch_size := s.take (s.length - 2)
+    let batch_size' := s'.take (s'.length - 2)
+    let m := s[s.length - 2]
+    let n := s[s.length - 1]
+    let n' := s'[s'.length - 2]
+    let k := s'[s'.length - 1]
+    let X : NDArray α (batch_size ++ [m, n]) := cast (by
+      rw [← List.take_append_drop (s.length - 2) s]
+      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) X
+    let X : NDArray α (batch_size ++ [m, n ⊔ n']) := cast (congrArg (NDArray α) (by simp)) (X.resize ⟨batch_size.length + 1, by grind⟩ (n ⊔ n'))
+    let Y : NDArray α (batch_size' ++ [n', k]) := cast (by
+      rw [← List.take_append_drop (s'.length - 2) s']
+      rw [List.Drop.eq.ListGetS.of.GeLength_2 (by omega)]) Y
+    let Y : NDArray α (batch_size' ++ [n ⊔ n', k]) := cast (congrArg (NDArray α) (by simp)) (Y.resize ⟨batch_size'.length, by grind⟩ (n ⊔ n'))
+    cast
+      (by
+        congr
+        simp [batch_size, batch_size', m, k, matmul_shape, broadcast_shape]
+        grind
+      )
+      (NDArray.tensordot X Y)
 

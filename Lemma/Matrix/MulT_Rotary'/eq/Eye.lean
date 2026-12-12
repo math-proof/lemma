@@ -1,5 +1,5 @@
 import Lemma.Matrix.EqRotary'01
-import Lemma.Real.MulT_Rotary'.eq.Rotary'Sub
+import Lemma.Matrix.MulT_Rotary'.eq.Rotary'Sub
 import Def.FunctionFin_Real.Matrix_Fin_Real
 open Matrix Real
 open scoped Matrix Real

@@ -1,5 +1,5 @@
 import Lemma.Measure.Count.eq.ProdCountS
-import Lemma.Random.SinglePSpace.of.AEMeasurable.Distributed
+import Lemma.Random.SinglePSpacePi.AEMeasurable_Pi.EqMapPi_WithDensityMeasure.Measurable
 import Def.Probability.Process.HiddenMarkovSequence.Part2
 import Initialize.Tactic.Attr.Basic
 open MeasureTheory Measure Random
@@ -59,7 +59,7 @@ private lemma main
       ((Measure.count : Measure (Fin t → S × A)).prod ((ReferenceMeasure.measure (α := S)).prod ReferenceMeasure.measure))
     rw [hmap, ← hΦ.map_eq, hD']
     exact (withDensity_absolutelyContinuous _ _).map hΦ.measurable
-  apply SinglePSpace.of.AEMeasurable.Distributed
+  apply SinglePSpacePi.AEMeasurable_Pi.EqMapPi_WithDensityMeasure.Measurable
     (Measure.measurable_rnDeriv (π.map (x, (s, a)[:t], ((s t, a t) : Ω → S × A))) ReferenceMeasure.measure)
     _ hY
   exact (withDensity_rnDeriv_eq _ _ hac).symm

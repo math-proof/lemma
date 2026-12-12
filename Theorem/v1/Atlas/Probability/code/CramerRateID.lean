@@ -21,7 +21,7 @@ Thin module re-exporting `CramerRateIDCore` for the Probability atlas import.
 
 The public `(hMGF)(hbdd)` Cramér entry
 `SatisfiesLDP empiricalMeanLawPi cramerRateFunction` lives in
-`Lemma.Random.SatisfiesLDP_EmpiricalMeanLawPi.of.HasFiniteMGF.ForallBddAbove`
+`Lemma.Random.SatisfiesLDPFun_EmpiricalMeanLawPi.All_BddAbovePropertySetRangeFun_Sub_LogMGFVecFun.HasFiniteMGF`
 (Sanov half in
 `Lemma.Random.SatisfiesLDP_EmpiricalMeanLawPi_CramerRateFromSanov.of.All_BddAbove.HasFiniteMGF`).
 Theorem-side residual wrappers that still take an explicit Sanov-mean `hLDP` remain in

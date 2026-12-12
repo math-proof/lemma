@@ -1,4 +1,4 @@
-import Lemma.Real.MulT_Rotary.eq.RotarySub
+import Lemma.Matrix.MulT_Rotary.eq.RotarySub
 open Matrix Real
 open scoped Matrix Real
 

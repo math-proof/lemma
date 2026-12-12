@@ -1,7 +1,7 @@
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Lemma.Real.MulT_Rotary.eq.RotarySub
+import Lemma.Matrix.MulT_Rotary.eq.RotarySub
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge
 open Fin Matrix Nat Real

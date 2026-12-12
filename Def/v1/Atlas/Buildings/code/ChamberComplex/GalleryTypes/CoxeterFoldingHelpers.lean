@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Theorem.List.All.of.All.IsChain.Ne
-public import Theorem.Nat.NotChamberAdjacent
+public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.GroupTheory.Coxeter.Length
 

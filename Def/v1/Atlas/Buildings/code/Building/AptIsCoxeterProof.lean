@@ -13,7 +13,7 @@ module
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 public import Theorem.List.All.of.All.IsChain.Ne
-public import Theorem.Nat.NotChamberAdjacent
+public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.GroupTheory.Coxeter.Length

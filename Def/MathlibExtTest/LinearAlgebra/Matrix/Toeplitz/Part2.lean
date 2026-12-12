@@ -3,9 +3,9 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Order
 public import Def.LinearAlgebra.Matrix.Toeplitz
-public import Theorem.Matrix.Toeplitz
+public import Lemma.Matrix.Toeplitz
 public import Theorem.MathlibExtTest.LinearAlgebra.Matrix.Toeplitz.Part2
-open MetaMathlibExt
+open MetaMathlibExt Matrix
 
 
 public section

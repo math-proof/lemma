@@ -1,4 +1,4 @@
-import Theorem.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
+import Lemma.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
 open Classical ENNReal InformationTheory MeasureTheory Random
 
 
@@ -46,3 +46,4 @@ private lemma main
 
 
 -- created on 2026-11-02
+-- updated on 2026-12-12

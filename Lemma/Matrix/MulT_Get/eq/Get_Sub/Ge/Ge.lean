@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Lemma.Real.MulT_Rotary.eq.RotarySub
+import Lemma.Matrix.MulT_Rotary.eq.RotarySub
 import Mathlib.Logic.Equiv.Fin.Basic
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow

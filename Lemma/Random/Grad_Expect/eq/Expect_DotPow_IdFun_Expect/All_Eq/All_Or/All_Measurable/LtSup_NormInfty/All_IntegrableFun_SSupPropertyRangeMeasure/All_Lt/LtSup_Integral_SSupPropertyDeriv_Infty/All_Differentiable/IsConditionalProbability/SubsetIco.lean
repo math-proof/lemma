@@ -159,7 +159,7 @@ private lemma main
   have : ∀ sₜ : 𝒮, PSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun sₜ =>
     { aemeasurable := measurable_id.aemeasurable }
   have : ∀ sₜ : 𝒮, SinglePSpace (M[sₜ] θ') (id : 𝒜 → 𝒜) := fun sₜ =>
-    SinglePSpace.of.AEMeasurable.Distributed (ρ := M.pdf θ' sₜ)
+    SinglePSpacePi.AEMeasurable_Pi.EqMapPi_WithDensityMeasure.Measurable (ρ := M.pdf θ' sₜ)
       ((M.measurable_pdf θ').comp (Measurable.prodMk measurable_const measurable_id))
       (by rw [Measure.map_id, Eq_WithDensity_Pdf (M := M) θ' sₜ])
       measurable_id.aemeasurable

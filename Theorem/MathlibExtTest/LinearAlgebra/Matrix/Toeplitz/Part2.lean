@@ -3,12 +3,11 @@ public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Tactic.Order
 public import Def.LinearAlgebra.Matrix.Toeplitz
-public import Theorem.Matrix.Toeplitz
+public import Lemma.Matrix.Toeplitz
 public import Def.MathlibExtTest.LinearAlgebra.Matrix.Toeplitz
-open MetaMathlibExt
-
-
+open MetaMathlibExt Matrix
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/LinearAlgebra/Matrix/Toeplitz.lean -/
 

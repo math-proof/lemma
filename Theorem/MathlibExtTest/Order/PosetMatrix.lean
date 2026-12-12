@@ -2,21 +2,25 @@
 module
 
 public import Def.Order.PosetMatrix
-public import Theorem.Set.PosetMatrix
+public import Lemma.Set.PosetMatrix
 public import Mathlib.Tactic.FinCases
 public import Def.MathlibExtTest.Order.PosetMatrix
-
+open Set
 public section
+
 
 namespace MetaMathlibExt
 
 example : IsPosetMatrix 0 emptyMat := by
   refine ⟨?_, ?_, ?_⟩
-  · intro i
+  ·
+    intro i
     exact Fin.elim0 i
-  · intro i
+  ·
+    intro i
     exact Fin.elim0 i
-  · intro i
+  ·
+    intro i
     exact Fin.elim0 i
 
 end MetaMathlibExt
