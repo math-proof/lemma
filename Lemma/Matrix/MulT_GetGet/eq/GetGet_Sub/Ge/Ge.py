@@ -21,7 +21,7 @@ def extract(eq_theta_r, eq_theta_c, eq_R):
     return d_r, d_c, θ_r, θ_c, Rij, i, j, k
 
 
-@apply
+@apply(given=True)
 def apply(eq_theta_r, eq_theta_c, eq_R, i_, j_):
     d_r, d_c, θ_r, θ_c, Rij, i, j, k = extract(eq_theta_r, eq_theta_c, eq_R)
     return Equal(Rij.subs(i, i_).subs(j, j_).T @ Rij, Rij.subs(i, i - i_).subs(j, j - j_))
