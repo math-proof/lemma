@@ -1,9 +1,4 @@
 import Lemma.Random.SinglePSpace.SinglePSpace.of.SinglePSpace
-import Mathlib.MeasureTheory.Constructions.Pi
-import Mathlib.MeasureTheory.MeasurableSpace.Embedding
-import Mathlib.MeasureTheory.Measure.Prod
-import Syntax.Probability.Probability
-import Notation.Fun
 open MeasureTheory ProbabilityTheory Random Fun
 
 

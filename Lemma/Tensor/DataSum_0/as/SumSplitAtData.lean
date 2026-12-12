@@ -40,20 +40,50 @@ private lemma main
 @[path]
 private lemma ndarray
   [Add α] [Zero α]
--- given
   (X : NDArray α s) :
--- imply
   Function.SEq (X.sum 0).data
-    (∑ i : Fin (s.take 1).prod, Function.splitAt X.data 1 i) := by
--- proof
+    (List.ofFn (Function.splitAt X.data 1)).sum := by
+  have hgo : ∀ (k : ℕ) (f : Fin k → α),
+      NDArray.sum.go k f = (List.ofFn f).sum := by
+    intro k
+    induction k with
+    | zero => intro f; exact NDArray.sum.go.eq_1 f
+    | succ k ih =>
+      intro f
+      rw [NDArray.sum.go.eq_2, List.ofFn_succ, List.sum_cons, ih]
+      congr 2 <;> funext i <;> exact congrArg f (Fin.ext rfl)
   cases s with
   | nil =>
-    apply Subsingleton.elim
-  | cons s₀ s =>
-    apply ndarray_data_injective
-    funext t
-    simp [NDArray.sum, Function.splitAt]
+    refine ⟨by simp, ?_⟩
+    apply heq_of_eq
+    funext i
+    fin_cases i
+    simp [NDArray.sum, hgo]
+  | cons n s =>
+    simp only [NDArray.sum, List.length_cons, Nat.zero_lt_succ, dite_eq_left,
+      List.take_zero, List.take_cons, List.prod_cons, List.drop_one]
+    by_cases hs : s.prod = 0
+    · refine ⟨by simp, ?_⟩
+      apply heq_of_eq
+      funext i
+      exact Fin.elim0 (hs ▸ i)
+    · refine ⟨by simp, ?_⟩
+      apply heq_of_eq
+      funext i
+      simp only [hs, dite_eq_right hs]
+      rw [hgo]
+      have hsum_apply {m : ℕ} (rows : List (Fin m → α)) (j : Fin m) :
+          rows.sum j = (rows.map (· j)).sum := by
+        induction rows with
+        | nil => rfl
+        | cons row rows ih => simp only [List.sum_cons, Pi.add_apply, List.map_cons, List.sum_cons, ih]
+      rw [hsum_apply]
+      simp only [List.ofFn_map, List.map_map, Function.comp_def]
+      congr 1
+      funext a
+      congr 1
+      apply Fin.ext
+      simp [Function.splitAt, Nat.mul_comm, Nat.add_comm, Nat.add_left_comm]
 
 
 -- created on 2026-07-22
--- updated on 2026-12-12

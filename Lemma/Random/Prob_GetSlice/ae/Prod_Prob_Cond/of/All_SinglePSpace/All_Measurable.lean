@@ -1,7 +1,7 @@
 import Lemma.Random.SinglePSpace.of.SinglePSpace
 import Lemma.Random.Prob_Cond_Joint.ae.Prob_Cond.of.SinglePSpace
-import Lemma.Random.Prob_Cond.ae.Prob.of.SinglePSpace.SinglePSpace
-import Lemma.Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable
+import Lemma.Random.Prob_Cond.ae.Prob.SinglePSpacePi.SinglePSpacePi
+import Lemma.Random.Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
 import Lemma.Random.All_SinglePSpacePiGet_Slice.All_SinglePSpacePiGet_Slice
 import Syntax.Probability.Probability
@@ -22,7 +22,7 @@ Chain rule for a process prefix:
 
 The identity holds almost surely with respect to \(\pi\), as a ratio of densities
 against the product reference measure on prefixes. It is the special case of
-[the conditional chain rule](?lemma=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
+[the conditional chain rule](?lemma=Random.Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
 with a deterministic auxiliary variable.
 -/
 @[path]
@@ -59,10 +59,10 @@ private lemma main
   have hutil :
     ℙ[π](s[:n] | Z) =ᵐ[π]
       ∏ k < n, ℙ[π](s[k] | s[:k], Z) :=
-    @Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable
+    @Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet
       Ω 𝒮 (Fin 0 → 𝒮) _ _ ReferenceMeasure.piFin π _ s Z hs hZ hPZ' n
   have hleft : ℙ[π](s[:n] | Z) =ᵐ[π] ℙ[π](s[:n]) :=
-    Prob_Cond.ae.Prob.of.SinglePSpace.SinglePSpace (hP n) (hPZ' n)
+    Prob_Cond.ae.Prob.SinglePSpacePi.SinglePSpacePi (hP n) (hPZ' n)
   have hstep (k : ℕ) :
     ℙ[π](s[k] | s[:k], Z) =ᵐ[π] ℙ[π](s[k] | s[:k]) :=
     Prob_Cond_Joint.ae.Prob_Cond.of.SinglePSpace (hPstep' k)
@@ -81,4 +81,4 @@ private lemma main
 
 
 -- created on 2023-04-08
--- updated on 2026-11-23
+-- updated on 2026-12-12

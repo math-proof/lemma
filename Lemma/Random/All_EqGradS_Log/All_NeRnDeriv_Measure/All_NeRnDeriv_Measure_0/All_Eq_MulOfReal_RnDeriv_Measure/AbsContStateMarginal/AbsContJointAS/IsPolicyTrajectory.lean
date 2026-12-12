@@ -1,5 +1,5 @@
 import Def.Analysis.Calculus.Gradient.Operators
-import Lemma.Random.ProbCond.eq.OfRealPol.of.NeDens_0.All_EqWithDensity.All_Eq_JointDens
+import Lemma.Random.Prob_Cond.eq.Prob.NeRnDeriv_Measure.NeRnDeriv_Measure.Eq_MulOfReal_RnDeriv_Measure.AbsContJointAS.IsPolicyTrajectory
 import Mathlib.Analysis.Calculus.Gradient.Basic
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -51,11 +51,11 @@ private lemma main
     (fun θ' => (ℙ[M θ']((a t) = (a t ω) | (s t) = (s t ω)) : ℝ).log) =
         (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) := by
     funext θ'
-    rw [ProbCond.eq.OfRealPol.of.NeDens_0.All_EqWithDensity.All_Eq_JointDens
+    rw [Prob_Cond.eq.Prob.NeRnDeriv_Measure.NeRnDeriv_Measure.Eq_MulOfReal_RnDeriv_Measure.AbsContJointAS.IsPolicyTrajectory
       (M := M) h₀ h₁ (h₂ θ' t (a t ω) (s t ω)) (h₃ θ' t (s t ω)) (h₄ θ' t (s t ω))]
   simp only [gradient]
   exact congrArg (InnerProductSpace.toDual ℝ Θ).symm (congrArg (fun f => fderiv ℝ f θ) hfun)
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

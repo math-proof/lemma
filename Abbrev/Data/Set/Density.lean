@@ -19,7 +19,7 @@ limitations under the License.
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
-public import Theorem.Set.ImageIioDiv_2.eq.InterSetOfEven_Iio
+public import Lemma.Set.ImageIioDiv_2.eq.InterSetOfEven_Iio
 public import Lemma.Set.Interval.Finset.Basic
 public import Instance.Data.Set.Interval
 public import Mathlib.Order.Interval.Finset.Nat

@@ -1,12 +1,3 @@
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Data.Matrix.Mul
-import Mathlib.Algebra.Module.Pi
-import Mathlib.Logic.Equiv.Fin.Basic
-import Mathlib.Tactic.Ring
-import Syntax.LinearAlgebra.Matrix.Notation
-import Syntax.LinearAlgebra.Matrix.Pow
 import Lemma.Matrix.EqRotary01
 import Lemma.Matrix.EqRotary'01
 import Lemma.Matrix.InvRotary.eq.TRotary
@@ -41,10 +32,10 @@ private lemma main
   (([i < n] (R[i] *ᵥ Q[i])) *
       ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n,
-        (Q[i] ⬝ᵥ R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign *ᵥ K[k]).exp • V[k]) /
-        ∑ k : Fin n,
-          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
+      (∑ j : Fin n,
+        (Q[i] ⬝ᵥ R[(j - i : ℤ).natAbs] ^ (j - i : ℤ).sign *ᵥ K[j]).exp • V[j]) /
+        ∑ j : Fin n,
+          (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp :=
 -- proof
   MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
     DotMulSRotary.eq.Dot_MulRotarySub
@@ -67,10 +58,10 @@ private lemma interleave
   (([i < n] (R[i] *ᵥ Q[i])) *
       ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n,
-        (Q[i] ⬝ᵥ R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign *ᵥ K[k]).exp • V[k]) /
-        ∑ k : Fin n,
-          (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
+      (∑ j : Fin n,
+        (Q[i] ⬝ᵥ R[(j - i : ℤ).natAbs] ^ (j - i : ℤ).sign *ᵥ K[j]).exp • V[j]) /
+        ∑ j : Fin n,
+          (R[i] *ᵥ Q[i] ⬝ᵥ R[j] *ᵥ K[j]).exp :=
 -- proof
   MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.Eq_1.All_Eq_Inv.All_EqDotS_MulVec
     DotMulSRotary'.eq.Dot_MulRotary'Sub

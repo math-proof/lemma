@@ -1,6 +1,4 @@
-import Initialize.Tactic.Attr.Basic
 import Lemma.Real.MulT_RotaryOn.eq.RotaryOnSub.All_Eq_AddSumS_Get_Get.All_OrAnyS_EqGet.All_NeGetS.Injective.Injective
-import Mathlib
 open Matrix Real
 open scoped Matrix Real
 

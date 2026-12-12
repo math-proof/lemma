@@ -1,9 +1,4 @@
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Mathlib
 
 
 /-- Commuting the conjunction inside `sum`-over-`Fin` with a conditional term. -/

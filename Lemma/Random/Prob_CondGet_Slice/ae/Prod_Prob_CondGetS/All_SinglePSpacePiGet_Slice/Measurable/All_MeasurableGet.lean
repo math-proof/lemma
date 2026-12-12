@@ -28,7 +28,7 @@ private lemma SinglePSpace_Get_GetSlice_prod
 -- proof
   let e :=
     MeasurableEquiv.piFinSuccAbove (fun _ : Fin k.succ => 𝒮) (Fin.last k)
-  let φ : (Fin k.succ → 𝒮) × 𝒵 ≃ᵐ 𝒮 × ((Fin k → 𝒮) × 𝒵) :=
+  let φ : (Fin k.succ → 𝒮) × 𝒵 ≃ᵐ 𝒮 × (Fin k → 𝒮) × 𝒵 :=
     (MeasurableEquiv.prodCongr e (MeasurableEquiv.refl 𝒵)).trans
       MeasurableEquiv.prodAssoc
   let E : Ω → (Fin k.succ → 𝒮) × 𝒵 :=
@@ -82,7 +82,7 @@ private lemma SinglePSpace_Get_GetSlice_prod
   have hpres :
     MeasurePreserving φ
       (ReferenceMeasure.measure (α := (Fin k.succ → 𝒮) × 𝒵))
-      (ReferenceMeasure.measure (α := 𝒮 × ((Fin k → 𝒮) × 𝒵))) := by
+      (ReferenceMeasure.measure (α := 𝒮 × (Fin k → 𝒮) × 𝒵)) := by
     have h := hpres_assoc.comp hpres_map
     convert h
     funext x
@@ -93,7 +93,7 @@ private lemma SinglePSpace_Get_GetSlice_prod
       (ReferenceMeasure.measure
         (α := (Fin k.succ → 𝒮) × 𝒵)).withDensity ρ := by
     exact hlaw
-  let ρ' : 𝒮 × ((Fin k → 𝒮) × 𝒵) → ENNReal := ρ ∘ φ.symm
+  let ρ' : 𝒮 × (Fin k → 𝒮) × 𝒵 → ENNReal := ρ ∘ φ.symm
   have hρ'm : Measurable ρ' := hρm.comp φ.symm.measurable
   have hE_ae : AEMeasurable E π := by
     exact (hPZ k.succ).aemeasurable
@@ -102,7 +102,7 @@ private lemma SinglePSpace_Get_GetSlice_prod
   have hwd :
     ((ReferenceMeasure.measure
         (α := (Fin k.succ → 𝒮) × 𝒵)).withDensity ρ).map φ =
-      (ReferenceMeasure.measure (α := 𝒮 × ((Fin k → 𝒮) × 𝒵))).withDensity ρ' := by
+      (ReferenceMeasure.measure (α := 𝒮 × (Fin k → 𝒮) × 𝒵)).withDensity ρ' := by
     ext t ht
     rw [Measure.map_apply φ.measurable ht,
       withDensity_apply _ (φ.measurable ht),
@@ -124,7 +124,7 @@ private lemma SinglePSpace_Get_GetSlice_prod
     exact φ.measurable.comp_aemeasurable hE_ae
   ·
     change π.map (fun ω => (s[k] ω, (s[:k] : Ω → Fin k → 𝒮) ω, Z ω)) =
-      (ReferenceMeasure.measure (α := 𝒮 × ((Fin k → 𝒮) × 𝒵))).withDensity ρ'
+      (ReferenceMeasure.measure (α := 𝒮 × (Fin k → 𝒮) × 𝒵)).withDensity ρ'
     rw [← hcomp, hmapE, hlaw', hwd]
 
 /--
@@ -138,8 +138,8 @@ The empty product (\(n = 0\)) is \(1\) off a \(\pi\)-null set where the density 
 vanishes. Prefixes are taken with respect to the product reference measure on
 \(\mathrm{Fin}\, n \to \mathcal{S}\).
 attribute generated:
-- [path](?lemma=Random.Prob_Cond.ae.Prod_Prob_Cond_Joint.of.Measurable.All_Measurable)
-- [comm](?lemma=Random.Prod_Prob_Cond_Joint.ae.Prob_Cond.of.Measurable.All_Measurable)
+- [path](?lemma=Random.Prob_CondGet_Slice.ae.Prod_Prob_CondGetS.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
+- [comm](?lemma=Random.Prod_Prob_CondGetS.ae.Prob_CondGet_Slice.All_SinglePSpacePiGet_Slice.Measurable.All_MeasurableGet)
 -/
 @[path, comm]
 private lemma main
@@ -207,7 +207,7 @@ private lemma main
       obtain ⟨u, htu, hu, hu0⟩ := exists_measurable_superset_of_null ht0
       have himg : MeasurableSet (Prod.mk u0 '' u) :=
         hfemb.measurableSet_image.mpr hu
-      have hpre : Prod.mk u0 ⁻¹' (Prod.mk u0 '' u) = u :=
+      have hpre : Prod.mk u0 ⁻¹' Prod.mk u0 '' u = u :=
         Function.Injective.preimage_image hfemb.injective u
       have : π.map e (Prod.mk u0 '' u) = 0 := by
         apply habs_e
@@ -266,7 +266,7 @@ private lemma main
         refine congrArg (fun i : ℕ => s[i] ω) ?_
         rw [Fin.succAbove_last_apply, Fin.val_castSucc]
     let φ :
-      (Fin (n + 1) → 𝒮) × 𝒵 ≃ᵐ 𝒮 × ((Fin n → 𝒮) × 𝒵) :=
+      (Fin (n + 1) → 𝒮) × 𝒵 ≃ᵐ 𝒮 × (Fin n → 𝒮) × 𝒵 :=
       (MeasurableEquiv.prodCongr
         (MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => 𝒮) (Fin.last n))
         (MeasurableEquiv.refl 𝒵)).trans
@@ -322,7 +322,7 @@ private lemma main
     have hpres :
       MeasurePreserving φ
         (ReferenceMeasure.measure (α := (Fin (n + 1) → 𝒮) × 𝒵))
-        (ReferenceMeasure.measure (α := 𝒮 × ((Fin n → 𝒮) × 𝒵))) := by
+        (ReferenceMeasure.measure (α := 𝒮 × (Fin n → 𝒮) × 𝒵)) := by
       have hcomp := hpres_assoc.comp hpres_map
       convert hcomp
       funext x
@@ -336,20 +336,20 @@ private lemma main
       rw [hρN]
       exact withDensity_absolutelyContinuous _ _
     have habs_f :
-      π.map f ≪ ReferenceMeasure.measure (α := 𝒮 × ((Fin n → 𝒮) × 𝒵)) := by
+      π.map f ≪ ReferenceMeasure.measure (α := 𝒮 × (Fin n → 𝒮) × 𝒵) := by
       rw [hρf]
       exact withDensity_absolutelyContinuous _ _
     have hmap_φ : (π.map eSucc).map φ = π.map f := by
       have hfun :
         φ ∘ (eSucc : Ω → (Fin (n + 1) → 𝒮) × 𝒵) =
-          (f : Ω → 𝒮 × ((Fin n → 𝒮) × 𝒵)) :=
+          (f : Ω → 𝒮 × (Fin n → 𝒮) × 𝒵) :=
         funext hφ
       have he_m : Measurable (eSucc : Ω → (Fin (n + 1) → 𝒮) × 𝒵) :=
         (hslice n1).prodMk hZ
       rw [Measure.map_map φ.measurable he_m, hfun]
     have href_φ :
       (ReferenceMeasure.measure (α := (Fin (n + 1) → 𝒮) × 𝒵)).map φ =
-        ReferenceMeasure.measure (α := 𝒮 × ((Fin n → 𝒮) × 𝒵)) :=
+        ReferenceMeasure.measure (α := 𝒮 × (Fin n → 𝒮) × 𝒵) :=
       hpres.map_eq
     have hrd :=
       φ.measurableEmbedding.rnDeriv_map (π.map eSucc)
@@ -421,4 +421,4 @@ private lemma main
 
 
 -- created on 2023-10-13
--- updated on 2026-11-23
+-- updated on 2026-12-12

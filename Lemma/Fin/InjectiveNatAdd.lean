@@ -1,5 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- `Fin.natAdd d` is injective. -/

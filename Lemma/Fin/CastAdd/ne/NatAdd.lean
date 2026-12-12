@@ -1,5 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- `Fin.castAdd` and `Fin.natAdd` land in disjoint halves. -/

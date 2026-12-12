@@ -1,4 +1,4 @@
-import Lemma.Random.ProbCond.eq.DivMulProb_Prod_ProbCond.of.NeProbJoint__0.All_Indep
+import Lemma.Random.Prob_Cond_Get_Slice.eq.DivMul_Prod_Prob_CondGet.All_ImpGt_0Imp_IndepGetS
 import Syntax.Order.ExprWithLimits
 import Notation.Probability.JointRv
 open MeasureTheory ProbabilityTheory Measure Random
@@ -112,7 +112,7 @@ private lemma main
         scale := by
     intro i
     have : Fact (Measurable x[i]) := ⟨hxi i⟩
-    have hmul := ProbCond.eq.DivMulProb_Prod_ProbCond.of.NeProbJoint__0.All_Indep
+    have hmul := Prob_Cond_Get_Slice.eq.DivMul_Prod_Prob_CondGet.All_ImpGt_0Imp_IndepGetS
       (x := x[i]) («\sf{x}» := «\sf{x}»[i])
       (y := y) («\sf{y}» := «\sf{y}»)
       (h₀ := fun t ht htm => h₀ i t ht htm)
@@ -166,4 +166,4 @@ private lemma main
 
 
 -- created on 2021-07-21
--- updated on 2026-11-23
+-- updated on 2026-12-12

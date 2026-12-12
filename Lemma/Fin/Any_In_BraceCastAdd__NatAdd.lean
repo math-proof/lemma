@@ -1,5 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- Every index of `Fin (d + d)` is one of the two coordinates `t.castAdd d`, `t.natAdd d`. -/

@@ -1,11 +1,4 @@
-import Def.Dynamics.PolicyTrajectory.ContinuousAction
-import Class.Dynamics.PolicyTrajectory
-import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
-import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 open scoped ENNReal.ToRealCoe
 open IsPolicyTrajectory
@@ -25,14 +18,14 @@ continuous densities), or derive it from the `stageK` disintegration in a dedica
 @[path]
 private lemma main
   [μ : ReferenceMeasure 𝒮] [ReferenceMeasure 𝒜]
-  {M : Model Θ 𝒮 𝒜} [hStoch : StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
+  {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ} {t : ℕ} {sₜ : 𝒮} {aₜ : 𝒜}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
 -- given
-  (h₀ : Model.IsPolicyTrajectory M r s a)
-  (h₁ : Model.AbsContJointAS M a s)
+  (h₀ : M.IsPolicyTrajectory r s a)
+  (h₁ : M.AbsContJointAS a s)
   (h₂ : (M θ).prob (a t, s t) (aₜ, sₜ) =
     ENNReal.ofReal (M.prob θ sₜ aₜ) *
       ((M θ).map (s t)).rnDeriv (μ.measure : Measure 𝒮) sₜ)
@@ -51,4 +44,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-11
+-- updated on 2026-12-12

@@ -60,5 +60,5 @@ def NDArray.sum [Add α] [Zero α] (X : NDArray α s) (dim : ℕ := s.length - 1
             exact hlt⟩⟩
   else
     ⟨fun i =>
-      X.data (Fin.cast (by rw [List.eraseIdx_of_length_le (Nat.le_of_not_lt h)]) i)⟩
+      X.data (Fin.cast (by rw [List.eraseIdx_of_length_le (Nat.le_of_not_lt h)]) i) + 0⟩
 

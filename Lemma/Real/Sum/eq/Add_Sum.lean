@@ -1,5 +1,4 @@
 import Initialize.Tactic.Attr.Basic
-import Mathlib
 
 
 /-- Split a sum over two halves: \(\sum_i f_i = \sum_t f(t) + \sum_t f(t + d)\). -/

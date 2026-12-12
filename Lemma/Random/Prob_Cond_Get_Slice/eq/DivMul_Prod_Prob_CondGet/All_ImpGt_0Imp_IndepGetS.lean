@@ -1,12 +1,8 @@
 import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Lemma.Random.SinglePSpace.SinglePSpace.of.SinglePSpace
-import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 import Mathlib.MeasureTheory.Function.FactorsThrough
-import Mathlib.Probability.Independence.Conditional
-import Def.Probability.Process.HiddenMarkovSequence.Part2
+import Instance.Probability.Process.HiddenMarkovSequence
 import Instance.Probability.SinglePSpaceMeasurable
-import Mathlib.Data.Nat.Notation
-import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Nat.FunctionNat
 open MeasureTheory ProbabilityTheory Measure Random Fun
 open scoped ProbabilityTheory
@@ -75,7 +71,7 @@ private lemma main
   let b : ℕ → β := «\sf{y}»
   let ys : Ω → Fin m → β := y[:m]
   let A : Set Ω := x ⁻¹' {a}
-  let prefixSet : ℕ → Set Ω := fun k => ⋂ j : Fin k, y[j] ⁻¹' {b j}
+  let prefixSet (k : ℕ) : Set Ω := ⋂ j : Fin k, y[j] ⁻¹' {b j}
   have hA : MeasurableSet A := ‹Fact (Measurable x)›.out (measurableSet_singleton a)
   have hAtop : π A ≠ ⊤ := measure_ne_top π A
   have hyj : ∀ j : Fin m, Measurable y[j] :=
@@ -224,7 +220,7 @@ private lemma main
                 rw [hs, ht]
           have hmassST : ∫ ω in A, (π⟦S ∩ T | MeasurableSpace.comap x inferInstance⟧) ω ∂π =
             (π (A ∩ (S ∩ T))).toReal := by
-            simpa [Set.inter_assoc, Set.inter_comm A (S ∩ T), Set.inter_left_comm A S T] using
+            simpa [Set.inter_assoc, A.inter_comm (S ∩ T), Set.inter_left_comm A S T] using
               hmass (S ∩ T) hST
           have hneL : π (A ∩ (S ∩ T)) ≠ ⊤ := measure_ne_top _ _
           have hneR : π (A ∩ S) * π (A ∩ T) / π A ≠ ⊤ :=
@@ -299,4 +295,4 @@ private lemma main
 
 
 -- created on 2024-06-18
--- updated on 2026-11-23
+-- updated on 2026-12-12
