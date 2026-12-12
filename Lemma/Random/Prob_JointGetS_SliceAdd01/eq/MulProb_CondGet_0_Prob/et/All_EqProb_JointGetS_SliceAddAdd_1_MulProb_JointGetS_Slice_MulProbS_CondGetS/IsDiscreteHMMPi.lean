@@ -1,15 +1,13 @@
 import Lemma.Random.Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset
 import Lemma.Random.Mul.CondIndep.Measurable.Measurable.Measurable
-import Lemma.Random.Prob_Cond.eq.Div.of.SinglePSpace
 import Instance.Probability.Process.DiscreteHMM.Part2
-import Initialize.Tactic.Attr.Basic
 open MeasureTheory Random IsDiscreteHMM
 
 
 /-- `f[i]` on a bare function. Local: a public `GetElem` would clash with Mathlib `P[X]`. -/
 @[reducible]
 local instance : GetElem (α → β) α β (fun _ _ => True) where
-  getElem f i _ := f i
+  getElem := fun f i _ => f i
 
 lemma fun_getElem (f : α → β) (i : α) : f[i] = f i := rfl
 

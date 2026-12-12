@@ -30,18 +30,17 @@ private lemma main
   (hzero : ℛ 0 = 1)
   (Q K V : α ^ [n, d + d]) :
 -- imply
-  let θ := [i < n] ((i : α) • τ)
-  let R (i : Fin n) := ℛ θ[i]
-  let Rₑ (i k : Fin n) :=
-    R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
+  let R (i : Fin n) := ℛ ((i : α) • τ)
   (([i < n] (R[i] *ᵥ Q[i])) *
       ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n, Exp.exp (Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k]) • V[k]) /
+      (∑ k : Fin n,
+        Exp.exp (Q[i] ⬝ᵥ R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign *ᵥ K[k]) • V[k]) /
         ∑ k : Fin n,
           Exp.exp (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]) := by
 -- proof
-  intro θ R Rₑ
+  intro R
+  let Rₑ (i k : Fin n) := R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
   trans
     [i < n][j < d + d]
       (∑ k : Fin n, V[k][j] * Exp.exp (Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k])) /
@@ -77,15 +76,14 @@ private lemma main
       S i k = R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k] := by
       simp [S, hprod, hRQ, hRK]
     have hRₑ (k : Fin n) :
-      Rₑ[i][k] = ℛ ((θ[k] - θ[i])) := by
-      simpa [Rₑ, R, instGetElemFinNat] using
-        (Eq_Pow_SignSub.Eq_1.All_Eq_Inv h hzero i k).symm
+      Rₑ[i][k] = ℛ ((k : α) • τ - (i : α) • τ) := by
+      exact (Eq_Pow_SignSub.Eq_1.All_Eq_Inv (τ := τ) h hzero i k).symm
     have hscore (k : Fin n) :
       S i k = Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k] := by
       rw [hentry k]
-      change ℛ θ[i] *ᵥ Q[i] ⬝ᵥ ℛ θ[k] *ᵥ K[k] =
+      change ℛ ((i : α) • τ) *ᵥ Q[i] ⬝ᵥ ℛ ((k : α) • τ) *ᵥ K[k] =
         Q[i] ⬝ᵥ Rₑ[i][k] *ᵥ K[k]
-      rw [hdot θ[i] θ[k] Q[i] K[k], ← hRₑ k]
+      rw [hdot, ← hRₑ k]
     rw [Matrix.mul_apply]
     simp_rw [hsm, ← hscore]
     have hden :
@@ -116,4 +114,4 @@ private lemma main
 
 
 -- created on 2026-11-21
--- updated on 2026-12-10
+-- updated on 2026-12-12

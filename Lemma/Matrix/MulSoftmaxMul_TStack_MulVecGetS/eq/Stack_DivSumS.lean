@@ -37,14 +37,12 @@ private lemma main
 -- given
   (Q K V : ℝ ^ [n, d + d]) :
 -- imply
-  let θ := [i < n] ((i : ℝ) • τ)
-  let R (i : Fin n) := θ[i].rotary
-  let ℛ (i k : Fin n) :=
-    R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
+  let R (i : Fin n) := ((i : ℝ) • τ).rotary
   (([i < n] (R[i] *ᵥ Q[i])) *
       ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k]).exp • V[k]) /
+      (∑ k : Fin n,
+        (Q[i] ⬝ᵥ R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign *ᵥ K[k]).exp • V[k]) /
         ∑ k : Fin n,
           (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
 -- proof
@@ -65,14 +63,12 @@ private lemma interleave
 -- given
   (Q K V : ℝ ^ [n, d + d]) :
 -- imply
-  let θ := [i < n] ((i : ℝ) • τ)
-  let R (i : Fin n) := θ[i].rotary'
-  let ℛ (i k : Fin n) :=
-    R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign
+  let R (i : Fin n) := ((i : ℝ) • τ).rotary'
   (([i < n] (R[i] *ᵥ Q[i])) *
       ([i < n] (R[i] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
-      (∑ k : Fin n, (Q[i] ⬝ᵥ ℛ[i][k] *ᵥ K[k]).exp • V[k]) /
+      (∑ k : Fin n,
+        (Q[i] ⬝ᵥ R[(k - i : ℤ).natAbs] ^ (k - i : ℤ).sign *ᵥ K[k]).exp • V[k]) /
         ∑ k : Fin n,
           (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k]).exp :=
 -- proof
@@ -82,4 +78,4 @@ private lemma interleave
 
 
 -- created on 2023-06-09
--- updated on 2026-12-10
+-- updated on 2026-12-12

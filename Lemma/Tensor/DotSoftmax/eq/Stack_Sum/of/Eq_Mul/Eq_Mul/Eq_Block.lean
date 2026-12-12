@@ -1,11 +1,5 @@
-import Initialize.Tactic.Attr.Basic
-import Def.FunctionFin_Real.Matrix_Fin_Real
 import Def.Matrix.Matrix
-import Instance.GetElem.Matrix.Type.Function.Fun_True
-import Mathlib.Algebra.BigOperators.Pi
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Instance.Analysis.SpecialFunctions.Exponential
-import Instance.LinearAlgebra.Matrix.Div
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type
@@ -22,12 +16,12 @@ rotated queries and keys collapses to relative positions: the score between toke
 The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
 -/
 @[path]
-private lemma plane
+private lemma main
   {n «d^{\color{magenta} r}» «d^{\color{magenta} c}» : ℕ}
   {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → ℝ}
   {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
   {r c : Fin n → Fin n}
-  {Q K V : ℝ ^ [n, («d^{\color{magenta} r}» + «d^{\color{magenta} c}») +
+  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» +
       («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]} :
 -- imply
   let θ (i : Fin n) : Fin («d^{\color{magenta} r}» + «d^{\color{magenta} c}») → ℝ :=
@@ -61,7 +55,7 @@ private lemma plane
       simp [S, RQ, RK]
     rw [hS]
     have hsm (k : Fin n) :
-        S.softmax i k = Exp.exp (S i k) / ∑ k' : Fin n, Exp.exp (S i k') := by
+      S.softmax i k = Exp.exp (S i k) / ∑ k' : Fin n, Exp.exp (S i k') := by
       unfold Matrix.softmax
       simp only [Matrix.of_apply]
       unfold Function.softmax HDiv.hDiv instHDivFintypeFun Exp.exp instExpPi
@@ -78,12 +72,18 @@ private lemma plane
       simpa [R, Rₑ] using DotMulSRotary.eq.Dot_MulRotarySub (θ i) (θ k) Q[i] K[k]
     rw [Matrix.mul_apply]
     simp_rw [hsm, ← hscore]
+    have hden :
+      (∑ k : Fin n, Exp.exp (R[i] *ᵥ Q[i] ⬝ᵥ R[k] *ᵥ K[k])) =
+        ∑ k : Fin n, Exp.exp (S i k) := by
+      refine Finset.sum_congr rfl fun k _ => ?_
+      rw [← hentry k]
+    rw [hden]
     let D : ℝ := ∑ k : Fin n, Exp.exp (S i k)
     have hdiv :
-        (∑ k : Fin n, Exp.exp (S i k) / D * V[k][j]) =
-          (∑ k : Fin n, V[k][j] * Exp.exp (S i k)) / D := by
+      (∑ k : Fin n, Exp.exp (S i k) / D * V[k][j]) =
+        (∑ k : Fin n, V[k][j] * Exp.exp (S i k)) / D := by
       have hterm (k : Fin n) :
-          Exp.exp (S i k) / D * V[k][j] = V[k][j] * Exp.exp (S i k) / D := by
+        Exp.exp (S i k) / D * V[k][j] = V[k][j] * Exp.exp (S i k) / D := by
         rw [div_mul_eq_mul_div, mul_comm]
       simp_rw [hterm]
       exact (Finset.sum_div Finset.univ (fun k => V[k][j] * Exp.exp (S i k)) D).symm

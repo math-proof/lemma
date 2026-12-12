@@ -1,6 +1,6 @@
 import Lemma.Random.Grad_V0.eq.Add_SMul_Sum_SMulGrad.All_EqRealBrace.All_Measurable.All_IntegrableFun_SSupPropertySetRangeFun_Measure.All_BddAbovePropertySetRangeFun_Norm.LtSup_Integral_SSupPropertySetRangeFun_Deriv_Infty.All_DifferentiableFun.In_Ico
 import Lemma.Random.Pnkd0.eq.Eq
-import Lemma.Random.PnkdAdd_1.eq.Sum_MulPnkdP1kd.of.All_EqReal
+import Lemma.Random.Pnkd.eq.Sum_Mul_P1kd.All_EqRealToMeasure_Brace
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 
 
@@ -82,8 +82,8 @@ private lemma main
         rw [← Finset.sum_smul]
       _ = γ ^ (n + 1) • ∑ z, M.Pnkd θ (n + 1) sₜ z • ∇[θ] M.V0 R θ γ z := by
         refine congrArg _ (Finset.sum_congr rfl fun z _ => ?_)
-        rw [← PnkdAdd_1.eq.Sum_MulPnkdP1kd.of.All_EqReal (M := M) h₆ θ n sₜ z]
+        rw [← Pnkd.eq.Sum_Mul_P1kd.All_EqRealToMeasure_Brace (M := M) h₆ θ n sₜ z]
 
 
 -- created on 2023-03-30
--- updated on 2026-12-11
+-- updated on 2026-12-12

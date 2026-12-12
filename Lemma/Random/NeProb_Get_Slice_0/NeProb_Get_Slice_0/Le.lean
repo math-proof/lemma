@@ -1,4 +1,4 @@
-import Lemma.Random.Prob.ne.Zero.of.NeProb_0
+import Lemma.Random.NeProb_Circ.NeProb.Measurable
 import Lemma.Random.SinglePSpace.of.AEMeasurable.Le
 open MeasureTheory Random Fun
 
@@ -49,7 +49,7 @@ private lemma main
     rwa [← hmap] at h
   have : Fact (Measurable x₀) := ⟨hx₀⟩
   have hne :=
-    Prob.ne.Zero.of.NeProb_0 (x := x₀) (g := g) («\sf{x}» := «\sf{x}»[:n]) hg (h := h0)
+    NeProb_Circ.NeProb.Measurable (x := x₀) (g := g) («\sf{x}» := «\sf{x}»[:n]) hg ⟨hx₀⟩ (h := h0)
   have hmapt : π.map (g ∘ x₀) = π.map x[:t] := by
     rw [← hgx]
     apply Measure.map_congr
@@ -59,4 +59,4 @@ private lemma main
 
 
 -- created on 2021-07-23
--- updated on 2026-11-23
+-- updated on 2026-12-12

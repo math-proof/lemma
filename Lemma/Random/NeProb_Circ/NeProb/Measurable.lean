@@ -1,8 +1,6 @@
-import Mathlib.MeasureTheory.Measure.Count
 import Lemma.Measure.EqRnDeriv_Count
 import Instance.Probability.SinglePSpaceMeasurable
 import Syntax.Probability.Probability
-import Initialize.Tactic.Attr.Basic
 open MeasureTheory Measure Random
 
 
@@ -23,12 +21,12 @@ private lemma main
 -- given
   («\sf{x}» : α)
   (hg : Measurable g)
-  [hx : Fact (Measurable x)]
+  (hx : Fact (Measurable x))
   (h : ℙ[π](x = «\sf{x}») ≠ 0) :
 -- imply
   have : SinglePSpace π (g ∘ x) :=
     SinglePSpace.of.Measurable (hg.comp hx.out)
-  Measure.prob π (g ∘ x) (g «\sf{x}») ≠ 0 := by
+  π.prob (g ∘ x) (g «\sf{x}») ≠ 0 := by
 -- proof
   intro hPg
   let y : Ω → β := g ∘ x
@@ -55,4 +53,4 @@ private lemma main
 
 
 -- created on 2026-10-23
--- updated on 2026-11-17
+-- updated on 2026-12-12

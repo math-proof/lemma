@@ -17,14 +17,21 @@ function resolvesModule(name, modules) {
     return false;
 }
 
+function moduleLinkMessage(module) {
+    return 'raw module path ' + JSON.stringify(module) + '. Use [latex/semantic label](?lemma=' + module + ')';
+}
+
 export function docstringFindings(text, modules, checkRaw = true) {
     const findings = [];
     const masked = text.split('');
     const mask = (start, end) => masked.fill(' ', start, end);
-    for (const span of text.matchAll(/(`+)[\s\S]*?\1|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g))
+    // Math delimiters are not module paths. Backticks are: a path written in
+    // code font is still a module path and is scanned on its own below.
+    for (const span of text.matchAll(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]/g))
         mask(span.index, span.index + span[0].length);
-    const prose = masked.join('');
+    const linkRanges = [];
     const brackets = [];
+    let prose = masked.join('');
     for (let i = 0; i < prose.length; i++) {
         if (prose[i] === '[') brackets.push(i);
         if (prose[i] !== ']' || !brackets.length) continue;
@@ -33,18 +40,33 @@ export function docstringFindings(text, modules, checkRaw = true) {
         if (!link) continue;
         if (!resolvesModule(link[1], modules))
             findings.push(['docstring-link-dangling', i + 2, 'unknown module ' + JSON.stringify(link[1])]);
-        mask(start, i + 1 + link[0].length);
+        const end = i + 1 + link[0].length;
+        linkRanges.push([start, end]);
+        mask(start, end);
         i += link[0].length;
     }
+    const backtickSpans = [...text.matchAll(/(`+)([\s\S]*?)\1/g)];
+    for (const span of backtickSpans) mask(span.index, span.index + span[0].length);
     if (checkRaw) {
-        for (const token of masked.join('').matchAll(/[A-Za-z0-9_'.]+/g)) {
+        prose = masked.join('');
+        for (const token of prose.matchAll(/[A-Za-z0-9_'.]+/g)) {
             let module = token[0].replace(/\.+$/, '');
             while (module && !modules.has(module)) {
                 const dot = module.lastIndexOf('.');
                 module = dot < 0 ? '' : module.slice(0, dot);
             }
-            if (module) findings.push(['docstring-module-link', token.index,
-                'raw module path ' + JSON.stringify(module) + '. Use [' + module + '](?lemma=' + module + ')']);
+            if (module) findings.push(['docstring-module-link', token.index, moduleLinkMessage(module)]);
+        }
+        for (const span of backtickSpans) {
+            const start = span.index;
+            const end = start + span[0].length;
+            // `[module](?lemma=module)` is already a link, even inside backticks.
+            if (linkRanges.some(([from, to]) => start >= from && end <= to)) continue;
+            const body = span[2];
+            const module = body.trim().replace(/\.+$/, '');
+            if (!module || !modules.has(module)) continue;
+            const at = start + span[1].length + (body.length - body.trimStart().length);
+            findings.push(['docstring-module-link', at, moduleLinkMessage(module)]);
         }
     }
     return findings;

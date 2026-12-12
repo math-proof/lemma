@@ -37,5 +37,23 @@ private lemma main
     rw [DataSum_0.eq.SumSplitAtData]
     rfl
 
+@[path]
+private lemma ndarray
+  [Add α] [Zero α]
+-- given
+  (X : NDArray α s) :
+-- imply
+  Function.SEq (X.sum 0).data
+    (∑ i : Fin (s.take 1).prod, Function.splitAt X.data 1 i) := by
+-- proof
+  cases s with
+  | nil =>
+    apply Subsingleton.elim
+  | cons s₀ s =>
+    apply ndarray_data_injective
+    funext t
+    simp [NDArray.sum, Function.splitAt]
+
 
 -- created on 2026-07-22
+-- updated on 2026-12-12

@@ -4,7 +4,11 @@ open Matrix Real
 open scoped Matrix Real
 
 
-/-- The half-split rotary matrix is orthogonal: `(R θ)ᵀ * R θ = 1`. -/
+/--
+The half-split rotary matrix is orthogonal: `(R θ)ᵀ * R θ = 1`.
+The interleaved counterpart is
+[the same identity](?lemma=Matrix.MulT_Rotary'.eq.Eye).
+-/
 @[path]
 private lemma main
   {d : ℕ}
@@ -18,4 +22,4 @@ private lemma main
 
 
 -- created on 2023-06-16
--- updated on 2026-12-11
+-- updated on 2026-12-12

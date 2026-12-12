@@ -1,5 +1,5 @@
 import Lemma.Random.Prob_JointGetS_Slice.eq.Prob.et.All_EqProb_JointGetS_SliceAdd_1MulProb_JointGetS_Slice_MulProbS_Cond.All_CondIndep_JointGetS_Slice.All_CondIndep_JointGetS_Slice.All_Measurable.All_Measurable
-import Lemma.Random.Prob.eq.Mul_ProbS.Prob.eq.Mul_MulProbS.of.CondIndep.CondIndep
+import Lemma.Random.Prob_JointGetS_SliceAdd01.eq.MulProb_CondGet_0_Prob.et.All_EqProb_JointGetS_SliceAddAdd_1_MulProb_JointGetS_Slice_MulProbS_CondGetS.IsDiscreteHMMPi
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Nat.FunctionNat
@@ -29,7 +29,7 @@ private lemma main
         ℙ[π](y[i] = «\sf{y}»[i] | y[i - 1] = «\sf{y}»[i - 1]) * ℙ[π](x[i] = «\sf{x}»[i] | y[i] = «\sf{y}»[i]) := by
 -- proof
   intro _ _
-  obtain ⟨h₀, h₁⟩ := Prob.eq.Mul_ProbS.Prob.eq.Mul_MulProbS.of.CondIndep.CondIndep
+  obtain ⟨h₀, h₁⟩ := Prob_JointGetS_SliceAdd01.eq.MulProb_CondGet_0_Prob.et.All_EqProb_JointGetS_SliceAddAdd_1_MulProb_JointGetS_Slice_MulProbS_CondGetS.IsDiscreteHMMPi
     («\sf{x}» := «\sf{x}») h «\sf{y}»
   simp only [fun_getElem]
   induction t with
@@ -88,4 +88,4 @@ private lemma mdp
 
 
 -- created on 2020-12-17
--- updated on 2026-11-25
+-- updated on 2026-12-12

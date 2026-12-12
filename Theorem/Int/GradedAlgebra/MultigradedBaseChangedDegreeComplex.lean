@@ -74,8 +74,9 @@ theorem MultigradedFreeResolution.multigradedBaseChange_nonempty
       intro α i _
       have := finiteBasis i
       exact mbc_finite_homology K _ i
-        (MultigradedFreeResolution.baseChangedDegreePiece_finite K n M
-          targetGraded resolution ι res α i) }⟩
+        (Int.GradedAlgebra.MultigradedBaseChangedDegreePieceFinite
+          (K := K) (n := n) (M := M) (g := targetGraded)
+          (C := resolution) (ι := ι) (r := res) (α := α) (i := i)) }⟩
 
 end MetaMathlibExt
 

@@ -10,7 +10,7 @@ public import Def.RingTheory.GradedAlgebra.MultigradedBetti.Part2
 public import Theorem.RingTheory.GradedAlgebra.MultigradedBaseChangedDifferential
 public import Theorem.Int.GradedAlgebra.MultigradedBaseChangedDifferential
 public import Def.RingTheory.GradedAlgebra.MultigradedBaseChangedTermDecomposition
-public import Theorem.Int.GradedAlgebra.MultigradedBaseChangedDegreePieceFinite
+public import Lemma.Int.GradedAlgebra.MultigradedBaseChangedDegreePieceFinite
 public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.Abelian

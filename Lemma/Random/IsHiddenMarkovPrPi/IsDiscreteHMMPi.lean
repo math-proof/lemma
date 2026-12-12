@@ -1,4 +1,4 @@
-import Lemma.Random.Prob.eq.Mul_ProbS.Prob.eq.Mul_MulProbS.of.CondIndep.CondIndep
+import Lemma.Random.Prob_JointGetS_SliceAdd01.eq.MulProb_CondGet_0_Prob.et.All_EqProb_JointGetS_SliceAddAdd_1_MulProb_JointGetS_Slice_MulProbS_CondGetS.IsDiscreteHMMPi
 open MeasureTheory IsDiscreteHMM Random
 open scoped ENNReal.ToRealCoe
 
@@ -23,7 +23,7 @@ private lemma main
   IsHiddenMarkovPr π x y x₀ := by
 -- proof
   intro hPy hPyy ys
-  obtain ⟨h₀, h₁⟩ := Prob.eq.Mul_ProbS.Prob.eq.Mul_MulProbS.of.CondIndep.CondIndep
+  obtain ⟨h₀, h₁⟩ := Prob_JointGetS_SliceAdd01.eq.MulProb_CondGet_0_Prob.et.All_EqProb_JointGetS_SliceAddAdd_1_MulProb_JointGetS_Slice_MulProbS_CondGetS.IsDiscreteHMMPi
     («\sf{x}» := x₀) h ys
   simp only [fun_getElem] at h₀ h₁
   refine ⟨?_, fun t => ?_⟩
@@ -32,4 +32,4 @@ private lemma main
 
 
 -- created on 2026-10-02
--- updated on 2026-12-11
+-- updated on 2026-12-12
