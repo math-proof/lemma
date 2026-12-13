@@ -29,7 +29,7 @@ def piecewise_to_ou(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     k = Symbol(integer=True, positive=True)
     x, p = Symbol(real=True, shape=(k,), given=True)
@@ -37,7 +37,7 @@ def prove(Eq):
     f, g = Function(shape=(k,), real=True)
     Eq << apply(Equal(p, Piecewise((f(x), Element(x, A)), (g(x), True))))
 
-    Eq << Eq[0].apply(Bool.AndOrS.of.Cond, cond=Element(x, A))
+    Eq << Eq[0].apply(Nat.Or.et.OrNot, cond=Element(x, A))
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 

@@ -33,7 +33,6 @@ from . import BFn_Ite__Ite
 from . import Iff_And
 from . import Ite__Ite
 from . import OrAnyS
-from . import AndOrS
 from . import Any_AndEq
 from . import EqSum
 from . import IffImpSAndEq
