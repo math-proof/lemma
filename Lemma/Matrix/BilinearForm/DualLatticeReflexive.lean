@@ -1,15 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.LinearAlgebra.BilinearForm.DualLatticeReflexive
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Lemma.Matrix.BilinearForm.DualLattice
 open LinearMap (BilinForm)
 open Module
+
+attribute [local instance] dualLatticeTorsionFreeFractionRing
 
 
 /--
 [LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLatticeReflexive.lean)
 -/
 @[path]
-lemma LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice
+private lemma main
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [FiniteDimensional K V] [IsDomain A]
   {B : BilinForm K V}
   {M : Submodule A V} [Submodule.IsLattice K M] [Module.IsReflexive A M]
@@ -22,7 +25,9 @@ lemma LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice
   · intro x hx
     -- Identify `D(M)` with the module dual via the pairing.
     let e : (B.dualSubmodule M) ≃ₗ[A] Module.Dual A M :=
-      B.dualSubmoduleLinearEquiv hB M Submodule.IsLattice.span_eq_top
+      LinearEquiv.ofBijective (B.dualSubmoduleToDual M)
+        (LinearMap.BilinForm.dualSubmoduleToDual_bijective
+          (B := B) (M := M) hB Submodule.IsLattice.span_eq_top)
     -- The functional on `D(M)` cut out by `x` against `B.flip`.
     let φ : Module.Dual A (B.dualSubmodule M) :=
       B.flip.dualSubmoduleToDual (B.dualSubmodule M) ⟨x, hx⟩
@@ -31,10 +36,11 @@ lemma LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice
       (Module.bijective_dual_eval A M).2 (φ.comp e.symm.toLinearMap)
     have key : ∀ g : Module.Dual A M, φ (e.symm g) = g m := fun g => by
       have hgm := LinearMap.congr_fun hm g
-      rwa [Module.Dual.eval_apply, LinearMap.comp_apply] at hgm
+      rw [Module.Dual.eval_apply, LinearMap.comp_apply] at hgm
+      exact hgm.symm
     -- It suffices to show `x = m`, comparing in the flip-double dual.
     have hspan₂ : Submodule.span K (B.dualSubmodule M : Set V) = ⊤ :=
-      B.dualSubmodule_span_eq_top M Submodule.IsLattice.fg
+      B.dualSubmodule_span_eq_top Submodule.IsLattice.fg
     have hinj := B.flip.dualSubmoduleToDual_injective hB.flip
       (B.dualSubmodule M) hspan₂
     have hme : (m : V) ∈ B.flip.dualSubmodule (B.dualSubmodule M) :=
@@ -47,25 +53,26 @@ lemma LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice
         have h := key (e z)
         rwa [LinearEquiv.symm_apply_apply] at h
       have h2 : (e z) m =
-        B.flip.dualSubmoduleParing ⟨(m : V), hme⟩ z := by
+        B.flip.dualSubmodulePairing ⟨(m : V), hme⟩ z := by
         apply FaithfulSMul.algebraMap_injective A K
-        change algebraMap A K (B.dualSubmoduleParing z m) = _
-        rw [BilinForm.dualSubmoduleParing_spec, BilinForm.dualSubmoduleParing_spec,
+        change algebraMap A K (B.dualSubmodulePairing z m) = _
+        rw [BilinForm.dualSubmodulePairing_spec, BilinForm.dualSubmodulePairing_spec,
           BilinForm.flip_apply]
       have h3 : ((B.flip.dualSubmoduleToDual (B.dualSubmodule M)) ⟨x, hx⟩) z =
         φ z := rfl
       have h4 : ((B.flip.dualSubmoduleToDual (B.dualSubmodule M)) ⟨(m : V), hme⟩) z =
-        B.flip.dualSubmoduleParing ⟨(m : V), hme⟩ z := rfl
+        B.flip.dualSubmodulePairing ⟨(m : V), hme⟩ z := rfl
       rw [h3, h4, h1, h2]
     have hveq : x = (m : V) := congrArg Subtype.val (hinj hfun)
-    rwa [hveq]
+    rw [hveq]
+    exact m.2
   · exact (BilinForm.le_flip_dualSubmodule (B := B)).mpr le_rfl
 
 /--
 [LinearMap.BilinForm.dualSubmodule_dualSubmodule_of_isLattice](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLatticeReflexive.lean)
 -/
 @[path]
-lemma LinearMap.BilinForm.dualSubmodule_dualSubmodule_of_isLattice
+private lemma dualSubmodule_dualSubmodule_of_isLattice_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [FiniteDimensional K V] [IsDedekindDomain A]
   {B : BilinForm K V}
   {M : Submodule A V} [Submodule.IsLattice K M]
@@ -82,8 +89,14 @@ lemma LinearMap.BilinForm.dualSubmodule_dualSubmodule_of_isLattice
   have : Module.Projective A M :=
     Module.Flat.projective_of_finitePresentation
   have hflip : B.flip = B := BilinForm.isSymm_iff_flip.mp hBsymm
-  have h := B.dualSubmodule_flip_dualSubmodule_of_isLattice hB M
+  have h := main (B := B) (M := M) hB
   rwa [hflip] at h
+
+public abbrev LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isLattice :=
+  @Matrix.BilinearForm.DualLatticeReflexive
+
+public abbrev LinearMap.BilinForm.dualSubmodule_dualSubmodule_of_isLattice :=
+  @Matrix.BilinearForm.DualLatticeReflexive.dualSubmodule_dualSubmodule_of_isLattice_path
 
 
 -- created on 2026-10-20

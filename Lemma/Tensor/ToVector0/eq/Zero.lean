@@ -1,4 +1,3 @@
-import Def.Data.Tensor.Defs.Part4
 import Lemma.Tensor.EqData0'0
 import Lemma.Vector.EqSplitAt0_0
 import Lemma.Vector.EqMap0_0.of.EqUFn_0
@@ -23,5 +22,24 @@ private lemma main
   rw [EqMap0_0.of.EqUFn_0 _ hf]
   rw [EqCast_0'0.of.Eq (by rw [List.ProdTake_1.eq.HeadD_1])]
 
+@[path]
+private lemma ndarray
+  [Zero α]
+-- given
+  (s : List ℕ) :
+-- imply
+  (0 : NDArray α s).toVector = 0 := by
+-- proof
+  cases s with
+  | nil =>
+    funext i
+    rfl
+  | cons n s =>
+    funext i
+    apply congrArg NDArray.mk
+    funext j
+    rfl
+
 
 -- created on 2026-09-16
+-- updated on 2026-12-14

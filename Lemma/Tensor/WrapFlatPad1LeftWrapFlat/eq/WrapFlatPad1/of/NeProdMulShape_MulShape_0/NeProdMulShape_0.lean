@@ -22,7 +22,7 @@ private lemma main
       wrapFlat (pad1 s' (s.length ⊔ s'.length ⊔ s''.length))
         (mul_shape s (mul_shape s' s'')) i := by
 -- proof
-  have h := WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 s' s'' s i hBC (by
+  have h := WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s') (s' := s'') (s'' := s) i hBC (by
     rwa [MulShape.comm])
   simp only [MulShape.comm (mul_shape s' s'') s,
     max_comm (mul_shape s' s'').length s.length,
@@ -32,3 +32,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-14

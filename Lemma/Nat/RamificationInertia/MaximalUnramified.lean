@@ -1,16 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.RamificationInertia.MaximalUnramified
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.RamificationInertia.MaximalUnramified
 open IntermediateField
 
 
-namespace IntermediateField
-
-/--
-[le_maximalUnramifiedSubextension](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
--/
-@[path]
-lemma le_maximalUnramifiedSubextension
+public abbrev IntermediateField.le_maximalUnramifiedSubextension
   [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   {E : IntermediateField K L}
 -- given
@@ -20,15 +14,22 @@ lemma le_maximalUnramifiedSubextension
 -- proof
   le_iSup_of_le E (le_iSup_of_le hE le_rfl)
 
-end IntermediateField
-
-namespace IntermediateField
-
 /--
-[maximalUnramifiedSubextension_le_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
+[le_maximalUnramifiedSubextension](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
 -/
 @[path]
-lemma maximalUnramifiedSubextension_le_iff
+private lemma main
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+  {E : IntermediateField K L}
+-- given
+  (hE : IsFiniteUnramified A E) :
+-- imply
+  E ≤ maximalUnramifiedSubextension A K L :=
+-- proof
+  IntermediateField.le_maximalUnramifiedSubextension hE
+
+
+public abbrev IntermediateField.maximalUnramifiedSubextension_le_iff
   [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   {F : IntermediateField K L} :
 -- imply
@@ -36,9 +37,11 @@ lemma maximalUnramifiedSubextension_le_iff
     ∀ E : IntermediateField K L, IsFiniteUnramified A E → E ≤ F := by
 -- proof
   constructor
-  · intro h E hE
-    exact (le_maximalUnramifiedSubextension hE).trans h
-  · intro h
+  ·
+    intro h E hE
+    exact (IntermediateField.le_maximalUnramifiedSubextension hE).trans h
+  ·
+    intro h
     unfold maximalUnramifiedSubextension
     apply iSup_le
     intro E
@@ -46,15 +49,21 @@ lemma maximalUnramifiedSubextension_le_iff
     intro hE
     exact h E hE
 
-end IntermediateField
-
-namespace IntermediateField
-
 /--
-[IsFiniteUnramified.map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
+[maximalUnramifiedSubextension_le_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
 -/
 @[path]
-lemma IsFiniteUnramified.map
+private lemma maximalUnramifiedSubextension_le_iff_path
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+  {F : IntermediateField K L} :
+-- imply
+  maximalUnramifiedSubextension A K L ≤ F ↔
+    ∀ E : IntermediateField K L, IsFiniteUnramified A E → E ≤ F :=
+-- proof
+  IntermediateField.maximalUnramifiedSubextension_le_iff
+
+
+public abbrev IntermediateField.IsFiniteUnramified.map
   [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
   {E : IntermediateField K L}
 -- given
@@ -65,25 +74,38 @@ lemma IsFiniteUnramified.map
 -- proof
   obtain ⟨hfin, hunr⟩ := hE
   constructor
-  · exact LinearEquiv.finiteDimensional
-      (IntermediateField.intermediateFieldMap σ E).toLinearEquiv
-  · let e : E ≃ₐ[A] E.map (σ : L →ₐ[K] L) :=
-      (IntermediateField.intermediateFieldMap σ E).restrictScalars A
+  ·
+    exact LinearEquiv.finiteDimensional
+      (E.intermediateFieldMap σ).toLinearEquiv
+  ·
+    let e : E ≃ₐ[A] E.map (σ : L →ₐ[K] L) :=
+      (E.intermediateFieldMap σ).restrictScalars A
     exact Algebra.FormallyUnramified.of_equiv e.mapIntegralClosure
 
-end IntermediateField
-
-namespace IntermediateField
-
-variable {A K L : Type*} [CommRing A] [Field K] [Field L]
-variable [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 /--
-[map_maximalUnramifiedSubextension_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
+[IsFiniteUnramified.map](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
 -/
 @[path]
-private lemma map_maximalUnramifiedSubextension_le (σ : L ≃ₐ[K] L) :
+private lemma isFiniteUnramified_map_path
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+  {E : IntermediateField K L}
+-- given
+  (hE : IsFiniteUnramified A E)
+  (σ : L ≃ₐ[K] L) :
+-- imply
+  IsFiniteUnramified A (E.map σ.toAlgHom) :=
+-- proof
+  IntermediateField.IsFiniteUnramified.map hE σ
+
+
+public abbrev IntermediateField.map_maximalUnramifiedSubextension_le
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+-- given
+  (σ : L ≃ₐ[K] L) :
+-- imply
   (maximalUnramifiedSubextension A K L).map σ.toAlgHom ≤
     maximalUnramifiedSubextension A K L := by
+-- proof
   unfold maximalUnramifiedSubextension
   rw [IntermediateField.map_iSup]
   apply iSup_le
@@ -91,17 +113,24 @@ private lemma map_maximalUnramifiedSubextension_le (σ : L ≃ₐ[K] L) :
   rw [IntermediateField.map_iSup]
   apply iSup_le
   intro hE
-  exact le_maximalUnramifiedSubextension (hE.map σ)
-
-end IntermediateField
-
-namespace IntermediateField
+  exact IntermediateField.le_maximalUnramifiedSubextension (hE.map σ)
 
 /--
-[map_maximalUnramifiedSubextension](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
+[map_maximalUnramifiedSubextension_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
 -/
 @[path]
-lemma map_maximalUnramifiedSubextension
+private lemma map_maximalUnramifiedSubextension_le_path
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+-- given
+  (σ : L ≃ₐ[K] L) :
+-- imply
+  (maximalUnramifiedSubextension A K L).map σ.toAlgHom ≤
+    maximalUnramifiedSubextension A K L :=
+-- proof
+  IntermediateField.map_maximalUnramifiedSubextension_le σ
+
+
+public abbrev IntermediateField.map_maximalUnramifiedSubextension
   [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
 -- given
   (σ : L ≃ₐ[K] L) :
@@ -110,17 +139,30 @@ lemma map_maximalUnramifiedSubextension
     maximalUnramifiedSubextension A K L := by
 -- proof
   apply le_antisymm
-  · exact map_maximalUnramifiedSubextension_le σ
-  · intro x hx
+  ·
+    exact IntermediateField.map_maximalUnramifiedSubextension_le σ
+  ·
+    intro x hx
     rw [IntermediateField.mem_map]
-    have hx' : σ.symm x ∈ maximalUnramifiedSubextension A K L := by
-      apply map_maximalUnramifiedSubextension_le σ.symm
-      rw [IntermediateField.mem_map]
-      exact ⟨x, hx, by simp⟩
-    exact ⟨σ.symm x, hx', by simp⟩
+    refine ⟨σ.symm x, ?_, by simp⟩
+    apply IntermediateField.map_maximalUnramifiedSubextension_le σ.symm
+    rw [IntermediateField.mem_map]
+    exact ⟨x, hx, by simp⟩
 
-end IntermediateField
+/--
+[map_maximalUnramifiedSubextension](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RamificationInertia/MaximalUnramified.lean)
+-/
+@[path]
+private lemma map_maximalUnramifiedSubextension_path
+  [CommRing A] [Field K] [Field L] [Algebra A K] [Algebra A L] [Algebra K L] [IsScalarTower A K L]
+-- given
+  (σ : L ≃ₐ[K] L) :
+-- imply
+  (maximalUnramifiedSubextension A K L).map σ.toAlgHom =
+    maximalUnramifiedSubextension A K L :=
+-- proof
+  IntermediateField.map_maximalUnramifiedSubextension σ
 
 
 -- created on 2026-10-20
--- updated on 2026-10-28
+-- updated on 2026-12-14

@@ -1,5 +1,5 @@
 import Lemma.Nat.Ne.of.Lt
-import Lemma.Bool.Eq.is.False.of.Ne
+import Lemma.Nat.Eq.is.False.Ne
 open Bool Nat
 
 
@@ -13,8 +13,8 @@ private lemma main
   a = b ↔ False := by
 -- proof
   have := Ne.of.Lt h
-  apply Eq.is.False.of.Ne this
+  apply Eq.is.False.Ne this
 
 
 -- created on 2025-03-27
--- updated on 2025-03-29
+-- updated on 2026-12-14

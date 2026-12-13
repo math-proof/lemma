@@ -1,19 +1,16 @@
-import Mathlib
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion.booleanAnalysis.weightedRegularGraph.edgeExpansion_empty
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.BooleanFunctions.code.EdgeExpansion
 open BooleanAnalysis Bool
 
 
-/--
-[WeightedRegularGraph.edgeExpansion_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/EdgeExpansion.lean)
--/
-@[path]
-private lemma main
+public abbrev BooleanAnalysis.WeightedRegularGraph.edgeExpansion_nonneg
   [Fintype V]
   [DecidableEq V]
   {G : WeightedRegularGraph V}
   {S : Finset V} :
 -- imply
-  0 ≤ G.edgeExpansion S := by
+  G.edgeExpansion S ≥ 0 := by
 -- proof
   unfold WeightedRegularGraph.edgeExpansion
   split_ifs with h
@@ -28,22 +25,23 @@ private lemma main
       exact G.weight_nonneg x y
     ·
       apply mul_nonneg
-      ·
-        exact le_of_lt G.degree_pos
-      ·
-        exact Nat.cast_nonneg _
+      · exact le_of_lt G.degree_pos
+      · exact Nat.cast_nonneg _
 
-
-lemma BooleanAnalysis.WeightedRegularGraph.edgeExpansion_nonneg
+/--
+[WeightedRegularGraph.edgeExpansion_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/EdgeExpansion.lean)
+-/
+@[path]
+private lemma main
   [Fintype V]
   [DecidableEq V]
   {G : WeightedRegularGraph V}
   {S : Finset V} :
 -- imply
-  0 ≤ G.edgeExpansion S := by
+  G.edgeExpansion S ≥ 0 := by
 -- proof
-  apply main
+  apply BooleanAnalysis.WeightedRegularGraph.edgeExpansion_nonneg
 
 
 -- created on 2026-10-23
--- updated on 2026-11-24
+-- updated on 2026-12-14

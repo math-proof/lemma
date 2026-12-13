@@ -3,6 +3,9 @@ import Def.Matrix.Matrix
 import Mathlib.Data.Fintype.Basic
 import Theorem.Matrix.EqSum₁.Type
 import Instance.HDiv.Matrix.Matrix.Matrix
+import Instance.HMul.Matrix_Fin.Matrix_Fin.Matrix_Fin
+import Theorem.Matrix_Fin.Eq_Add_IteLt.Fin.Fin.Matrix_Fin
+import Instance.LinearAlgebra.Matrix.FunSlice
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
@@ -17,6 +20,7 @@ import Lemma.Hyperreal.XEqExpAdd_NegInfty0
 import Lemma.List.LengthSlice.eq.Min
 import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Vector.EqGetIndices.of.Lt_Min
+import Lemma.Vector.EqResize
 import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Syntax.LinearAlgebra.Matrix.Ones
@@ -24,6 +28,64 @@ import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix Vector Hyperreal List
 open scoped Matrix
 
+
+private lemma resize_of_eq_apply
+  [Zero α]
+  {m N : ℕ}
+-- given
+  (h : N = m)
+  (v : Fin m → α)
+  (i : Fin N) :
+-- imply
+  v.resize N i = v[i.cast h] := by
+-- proof
+  subst N
+  simp [Vector.EqResize.fun v]
+
+private lemma hmul_eq_mul_reindex
+  [Mul α] [AddCommMonoid α]
+  {l m m' n : ℕ}
+-- given
+  (h : m' = m)
+  (A : α ^ [l, m])
+  (B : α ^ [m', n]) :
+-- imply
+  A * B = A * Matrix.reindex (finCongr h) (Equiv.refl (Fin n)) B := by
+-- proof
+  subst m'
+  ext i k
+  simp only [HMul.hMul, dotProduct, Matrix.reindex_apply, Matrix.submatrix_apply,
+    finCongr_symm, finCongr_apply, Equiv.refl_symm, Equiv.refl_apply]
+  let N := max m m
+  have hN : N = m := Nat.max_self m
+  let e : Fin N ≃ Fin m := finCongr hN
+  calc
+    _ = (∑ j, (fun x => A i x).resize N j * (fun x => B x k).resize N j) := rfl
+    _ = ∑ j, A i (Fin.cast hN j) * B (Fin.cast hN j) k := by
+      apply Finset.sum_congr rfl
+      intro j _
+      rw [resize_of_eq_apply hN, resize_of_eq_apply hN]
+      rfl
+    _ = ∑ x : Fin m, A i x * B x k :=
+      Fintype.sum_equiv e (fun j => A i (Fin.cast hN j) * B (Fin.cast hN j) k)
+        (fun x => A i x * B x k) (fun _ => rfl)
+
+private lemma hadd_eq_add_reindex
+  [Add α] [Zero α]
+  {l l' n : ℕ}
+-- given
+  (h : l' = l)
+  (A : α ^ [l, n])
+  (B : α ^ [l', n]) :
+-- imply
+  A + B = A + Matrix.reindex (finCongr h) (Equiv.refl (Fin n)) B := by
+-- proof
+  subst l'
+  ext i j
+  simp only [Matrix.add_fin_left_apply, Matrix.add_apply, dite_eq_left i.isLt,
+    Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
+    Equiv.refl_symm, Equiv.refl_apply]
+  exact congrArg (fun k => A i j + B k j) (Fin.ext rfl)
 
 /--
 py: `softmax(Q @ K.T / sqrt(d_z) + (-1 + [[0, 1], [1, 0]] + Identity(n)) * oo) @ V`, where the block matrix has zeros on the
@@ -40,9 +102,10 @@ identity and `1` the all-ones matrix). With `A = Q Kᵀ/√d_z` and the py defin
 \end{bmatrix}.
 \]
 The py hypothesis `h ∈ Range(1, n)` becomes `h < n` here; the proof does not need `1 ≤ h`.
-The py slices `V[:h]`, `V[h:]`, `D[:h]`, `D[h:]` are written with the repository's slice notation `V[:h]` etc.
-A slice of a `Fin n`-indexed matrix has shape `Fin (Slice.length s n)`, with `Slice.length ⟨0, h, 1⟩ n` only
-propositionally equal to `h` (resp. `n - h`), so each slice is `Matrix.reindex`ed along `finCongr` of `hl`/`ht`.
+The py slices are written with the repository's slice notation; `V[h:n]`/`D[h:n]` make the stop `n` explicit.
+A slice has row type `Fin (Slice.length s n)`, which is only propositionally equal to `h` (resp. `n - h`).
+The heterogeneous matrix product and left-biased addition accept those raw slice shapes directly; the proof transports
+them across `hl`/`ht` to the reindexed matrices used by the indexing calculation.
 As in py, the two blocks are stacked with `vstack`; in Lean `Matrix.vstack` returns `Fin (h + (n - h))` rows,
 so the result is `Matrix.reindex`ed to `Fin n`. The denominators `∑Ah`, `∑Al` are the py `ReducedSum`
 row sums `Matrix.sum₁`, broadcast across the `d_z` columns.
@@ -59,20 +122,26 @@ private lemma main
   let D : ℝ ^ [n, d_z] := Matrix.of fun (i : Fin n) (_ : Fin d_z) => Real.exp (A i i)
   let Ah : ℝ ^ [h, n - h] := Matrix.of fun (i : Fin h) (j : Fin (n - h)) => Real.exp (A ⟨i, by omega⟩ ⟨h + j, by omega⟩)
   let Al : ℝ ^ [n - h, h] := Matrix.of fun (i : Fin (n - h)) (j : Fin h) => Real.exp (A ⟨h + i, by omega⟩ ⟨j, by omega⟩)
+  let top : ℝ ^ [h, d_z] :=
+    (Ah * Matrix.of V[h:n] + Matrix.of D[:h] ⊙ Matrix.of V[:h]) /
+    ((Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ + Matrix.of D[:h])
+  let bot : ℝ ^ [n - h, d_z] :=
+    (Al * Matrix.of V[:h] + Matrix.of D[h:n] ⊙ Matrix.of V[h:n]) /
+    ((Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ + Matrix.of D[h:n])
+  let block : ℝ ^ [n, d_z] := Matrix.reindex (finCongr (Nat.add_sub_of_le (le_of_lt hn))) (Equiv.refl (Fin d_z)) (Matrix.vstack top bot)
+  (((A : ℝ* ^ [n, n]) + (Ξ - 1) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈ ↑block := by
+-- proof
+  intro A Ξ D Ah Al top bot block i a
   let hl : Slice.length ⟨(0 : ℤ), (h : ℤ), 1⟩ n = h :=
     by simp [LengthSlice.eq.Min, Nat.min_eq_left (le_of_lt hn)]
   let ht : Slice.length ⟨(h : ℤ), (n : ℤ), 1⟩ n = n - h :=
     by simp [LengthSlice.eq.SubMin]
   let Vh : ℝ ^ [h, d_z] := Matrix.reindex (finCongr hl) (Equiv.refl (Fin d_z)) (Matrix.of V[:h])
-  let Vt : ℝ ^ [n - h, d_z] := Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z)) (Matrix.of V[h:])
+  let Vt : ℝ ^ [n - h, d_z] := Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z)) (Matrix.of V[h:n])
   let Dh : ℝ ^ [h, d_z] := Matrix.reindex (finCongr hl) (Equiv.refl (Fin d_z)) (Matrix.of D[:h])
-  let Dt : ℝ ^ [n - h, d_z] := Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z)) (Matrix.of D[h:])
-  let top : ℝ ^ [h, d_z] := (Ah * Vt + Dh ⊙ Vh) / (Dh + (Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ)
-  let bot : ℝ ^ [n - h, d_z] := (Al * Vh + Dt ⊙ Vt) / (Dt + (Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ)
-  let block : ℝ ^ [n, d_z] := Matrix.reindex (finCongr (Nat.add_sub_of_le (le_of_lt hn))) (Equiv.refl (Fin d_z)) (Matrix.vstack top bot)
-  (((A : ℝ* ^ [n, n]) + (Ξ - 1) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈ ↑block := by
--- proof
-  intro A Ξ D Ah Al hl ht Vh Vt Dh Dt top bot block i a
+  let Dt : ℝ ^ [n - h, d_z] := Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z)) (Matrix.of D[h:n])
+  let topOld : ℝ ^ [h, d_z] := (Ah * Vt + Dh ⊙ Vh) / (Dh + (Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ)
+  let botOld : ℝ ^ [n - h, d_z] := (Al * Vh + Dt ⊙ Vt) / (Dt + (Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ)
   have hVh : ∀ (x : Fin h) (a : Fin d_z), Vh x a = V ⟨x, by omega⟩ a := by
     intro x a
     simp only [Vh, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.of_apply,
@@ -109,6 +178,36 @@ private lemma main
       Equiv.refl_apply]
     exact congrFun (Vector.GetGetSlice.eq.Get_Add.of.GtSubMin.fun
       (m := n) (n := n) (j := h) (i := (x : ℕ)) (by simp) D) a
+  have htop (x : Fin h) (a : Fin d_z) : top x a = topOld x a := by
+    have hmul := hmul_eq_mul_reindex ht Ah (Matrix.of V[h:n])
+    have hnum := hadd_eq_add_reindex hl (Ah * Vt)
+      (Matrix.of D[:h] ⊙ Matrix.of V[:h])
+    have hden := hadd_eq_add_reindex hl
+      ((Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ) (Matrix.of D[:h])
+    have hre : Matrix.reindex (finCongr hl) (Equiv.refl (Fin d_z))
+      (Matrix.of D[:h] ⊙ Matrix.of V[:h]) = Dh ⊙ Vh := by
+      ext y b
+      rfl
+    dsimp only [top]
+    rw [hmul, hnum, hden, hre]
+    change ((Ah * Vt + Dh ⊙ Vh) /
+    ((Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ + Dh)) x a = topOld x a
+    rw [_root_.add_comm (Ah.sum₁ • (𝟙[d_z, h] : ℝ ^ [d_z, h]))ᵀ Dh]
+  have hbot (x : Fin (n - h)) (a : Fin d_z) : bot x a = botOld x a := by
+    have hmul := hmul_eq_mul_reindex hl Al (Matrix.of V[:h])
+    have hnum := hadd_eq_add_reindex ht (Al * Vh)
+      (Matrix.of D[h:n] ⊙ Matrix.of V[h:n])
+    have hden := hadd_eq_add_reindex ht
+      ((Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ) (Matrix.of D[h:n])
+    have hre : Matrix.reindex (finCongr ht) (Equiv.refl (Fin d_z))
+      (Matrix.of D[h:n] ⊙ Matrix.of V[h:n]) = Dt ⊙ Vt := by
+      ext y b
+      rfl
+    dsimp only [bot]
+    rw [hmul, hnum, hden, hre]
+    change ((Al * Vh + Dt ⊙ Vt) /
+    ((Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ + Dt)) x a = botOld x a
+    rw [_root_.add_comm (Al.sum₁ • (𝟙[d_z, n - h] : ℝ ^ [d_z, n - h]))ᵀ Dt]
   let keep (j : Fin n) : Bool := decide (i = j ∨ ¬((i : ℕ) < h ↔ (j : ℕ) < h))
   let e (j : Fin n) : ℝ := if keep j then Real.exp (A i j) else 0
   let den : ℝ := ∑ j, e j
@@ -204,8 +303,8 @@ private lemma main
         (∑ j : Fin (n - h), Ah ⟨i, hi⟩ j * V ⟨h + j, by omega⟩ a + D i a * V i a) / (D i a + ∑ j : Fin (n - h), Ah ⟨i, hi⟩ j) := by
       simp only [block, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack,
         Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm,
-        Equiv.refl_apply, dite_eq_left hi, top, Matrix.mul_apply, Matrix.add_apply,
-        Matrix.hadamard_apply, hVt, hVh, hDh, Matrix.sum₁_apply,
+        Equiv.refl_apply, dite_eq_left hi, htop ⟨i, hi⟩ a, topOld, Matrix.mul_apply,
+        Matrix.add_apply, Matrix.hadamard_apply, hVt, hVh, hDh, Matrix.sum₁_apply,
         Matrix.div_matrix_apply, Matrix.transpose_apply, Matrix.vec_smul_apply,
         Nat.cast_one, mul_one]
     have hb' (hi : ¬ (i : ℕ) < h) :
@@ -213,15 +312,17 @@ private lemma main
         (∑ j : Fin h, Al ⟨i - h, by omega⟩ j * V ⟨j, by omega⟩ a + D i a * V i a) / (D i a + ∑ j : Fin h, Al ⟨i - h, by omega⟩ j) := by
       simp only [block, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack,
         Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm,
-        Equiv.refl_apply, dite_eq_right hi, bot, Matrix.mul_apply, Matrix.add_apply,
-        Matrix.hadamard_apply, hVt, hVh, hDt, Matrix.sum₁_apply,
-        Matrix.div_matrix_apply, Matrix.transpose_apply, Matrix.vec_smul_apply,
-        Nat.cast_one, mul_one, Nat.add_sub_of_le (not_lt.mp hi)]
+        Equiv.refl_apply, dite_eq_right hi, hbot ⟨i - h, by omega⟩ a, botOld,
+        Matrix.mul_apply, Matrix.add_apply, Matrix.hadamard_apply, hVt, hVh, hDt,
+        Matrix.sum₁_apply, Matrix.div_matrix_apply, Matrix.transpose_apply,
+        Matrix.vec_smul_apply, Nat.cast_one, mul_one,
+        Nat.add_sub_of_le (not_lt.mp hi)]
     have hsplit (f : Fin n → ℝ) :
       (∑ j : Fin n, f j) =
         (∑ j : Fin h, f ⟨j, by omega⟩) + ∑ j : Fin (n - h), f ⟨h + j, by omega⟩ := by
       have hcast : h + (n - h) = n := Nat.add_sub_of_le (le_of_lt hn)
-      let e : Fin h ⊕ Fin (n - h) ≃ Fin n := finSumFinEquiv.trans (Fin.castOrderIso hcast)
+      let e : (Fin h ⊕ Fin (n - h)) ≃ Fin n :=
+        finSumFinEquiv.trans (Fin.castOrderIso hcast)
       rw [← Fintype.sum_equiv e (fun x => f (e x)) f (fun x => rfl)]
       rw [Fintype.sum_sum_type]
       congr 1
@@ -359,3 +460,4 @@ private lemma main
 
 
 -- created on 2021-01-02
+-- updated on 2026-12-14

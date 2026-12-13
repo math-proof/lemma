@@ -49,7 +49,7 @@ public import Lemma.Real.LiouvilleWith.of.InfiniteSetOfLtAbsSub_Div1RpowDen.Gt_0
 public import Lemma.Nat.EqEquivMapDomain_EquivMapDomainSymm
 public import Lemma.Fin.RothMvVanishesBelow.of.All_RothMvVanishesBelow
 public import Lemma.Fin.LeNatDegreeRothLastEquiv
-public import Theorem.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
+public import Lemma.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
 public import Lemma.Fin.RothMvVanishesBelow
 public import Theorem.Submodule.RothPolyWronskianRow.in.Span_XRothPolyJetRows1
 public import Lemma.Real.RothCoordinateBase.Gt_0
@@ -106,7 +106,7 @@ public import Lemma.Fin.RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow
 public import Lemma.Fin.RothMvL1_Sum.le.Sum_RothMvL1
 public import Lemma.Real.RothPolyL1_RothScaledPowerCoord.le.PowRothCoordinateBase.of.Le
 public import Lemma.Real.RpowMul.le.RpowMul.of.LePow_Pow.Ge_0
-public import Theorem.Polynomial.RothPolyL1Mul.le.MulRothSPolyL1
+public import Lemma.Polynomial.RothPolyL1Mul.le.MulRothSPolyL1
 public import Lemma.Fin.Sub.le.RothMvWeightAndLe_RothMvWeight_RothRidoutComplement.of.In_SupportRothMvHasse_RothMvOfCoeff.LeRothMvWeight.RothMvIndex.All_Le_RothWeightAndLeRothWeight_Sub.RothCoeff.All_Gt_0
 public import Lemma.Fin.RothMvVanishesBelow.of.Le
 public import Lemma.Fin.RothKroneckerBounded_Sum.of.All_RothKroneckerBounded
@@ -198,7 +198,7 @@ public import Lemma.Polynomial.Eval_LastCasesRothMvHasse_RothLastIndex.eq.MulEva
 public import Lemma.Fin.CoeffRothAuxCombination.eq.Sum_MulCoeffRothAuxTerm.of.RothCoeff.RothBox
 public import Lemma.Real.Any_All_Le_Rpow.of.Gt_0
 public import Lemma.Fin.RothMvL1_Prod.le.Prod_RothMvL1
-public import Theorem.Polynomial.RothLastEquiv.eq.MulCMap.of.EqRothLastEquiv_Sum_MulCMapC
+public import Lemma.Polynomial.RothLastEquiv.eq.MulCMap.of.EqRothLastEquiv_Sum_MulCMapC
 public import Theorem.Real.AbsEval.le.MulMulMulPow8SumRothMvL1Prod_PowMaxRpow.of.All_LeProd_PowAbsSub_RpowMulNegRothMvWeight.Ge_1.Ge_0.RothMvIndex.All_Gt_0
 public import Lemma.Int.RothFinsuppL1Add.le.AddRothSFinsuppL1
 public import Lemma.Fin.RothMvL1Neg.eq.RothMvL1

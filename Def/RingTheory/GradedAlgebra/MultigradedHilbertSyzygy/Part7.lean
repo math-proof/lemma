@@ -8,7 +8,7 @@ module
 
 public import Structure.RingTheory.GradedAlgebra.MultigradedFreeResolution
 public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Theorem.Int.GradedAlgebra.FiniteHomogeneousGenerators
+public import Lemma.Int.GradedAlgebra.FiniteHomogeneousGenerators
 public import Def.RingTheory.Polynomial.HilbertSyzygy
 public import Theorem.Int.Polynomial.HilbertSyzygy
 public import Mathlib.Algebra.Category.ModuleCat.Projective

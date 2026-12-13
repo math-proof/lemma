@@ -1,15 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Topology.MetricSpace.LipschitzParametrizable
-open Finset
-open Set
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Topology.MetricSpace.LipschitzParametrizable
 
 
-/--
-[unitCube_zero_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
--/
-@[path]
-lemma unitCube_zero_mem
+public abbrev unitCube_zero_mem
   {d : ℕ} :
 -- imply
   (0 : Fin d → ℝ) ∈ unitCube d :=
@@ -17,10 +11,17 @@ lemma unitCube_zero_mem
   Set.mem_Icc.mpr ⟨le_rfl, fun _ => zero_le_one⟩
 
 /--
-[isLipschitzParametrizable_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
+[unitCube_zero_mem](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
 -/
 @[path]
-lemma isLipschitzParametrizable_empty
+private lemma main
+  {d : ℕ} :
+-- imply
+  (0 : Fin d → ℝ) ∈ unitCube d :=
+-- proof
+  unitCube_zero_mem
+
+public abbrev isLipschitzParametrizable_empty
   [MetricSpace X]
   {d : ℕ} :
 -- imply
@@ -35,10 +36,18 @@ lemma isLipschitzParametrizable_empty
   exact i.elim0
 
 /--
-[isLipschitzParametrizable_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
+[isLipschitzParametrizable_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
 -/
 @[path]
-lemma isLipschitzParametrizable_singleton
+private lemma isLipschitzParametrizable_empty_path
+  [MetricSpace X]
+  {d : ℕ} :
+-- imply
+  IsLipschitzParametrizable d (∅ : Set X) :=
+-- proof
+  isLipschitzParametrizable_empty
+
+public abbrev isLipschitzParametrizable_singleton
   [MetricSpace X]
   {d : ℕ}
   {x : X} :
@@ -49,18 +58,27 @@ lemma isLipschitzParametrizable_singleton
   ext y
   simp only [Set.mem_singleton_iff, Set.mem_iUnion, Set.mem_range]
   constructor
-  · rintro rfl
-    exact ⟨0, ⟨0, unitCube_zero_mem d⟩, rfl⟩
-  · rintro ⟨_, _, rfl⟩
+  ·
+    rintro rfl
+    exact ⟨0, ⟨0, unitCube_zero_mem⟩, rfl⟩
+  ·
+    rintro ⟨_, _, rfl⟩
     rfl
 
-namespace Finset
-
 /--
-[isLipschitzParametrizable_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
+[isLipschitzParametrizable_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
 -/
 @[path]
-lemma isLipschitzParametrizable_coe
+private lemma isLipschitzParametrizable_singleton_path
+  [MetricSpace X]
+  {d : ℕ}
+  {x : X} :
+-- imply
+  IsLipschitzParametrizable d ({x} : Set X) :=
+-- proof
+  isLipschitzParametrizable_singleton
+
+public abbrev Finset.isLipschitzParametrizable_coe
   [MetricSpace X]
   {d : ℕ}
   {s : Finset X} :
@@ -72,65 +90,103 @@ lemma isLipschitzParametrizable_coe
   ext x
   simp only [Set.mem_iUnion, Set.mem_range]
   constructor
-  · intro hx
-    refine ⟨Fintype.equivFin ↥s ⟨x, hx⟩, ⟨0, unitCube_zero_mem d⟩, ?_⟩
+  ·
+    intro hx
+    refine ⟨Fintype.equivFin ↥s ⟨x, hx⟩, ⟨0, unitCube_zero_mem⟩, ?_⟩
     show ((Fintype.equivFin ↥s).symm (Fintype.equivFin ↥s ⟨x, hx⟩) : ↥s).val = x
     rw [Equiv.symm_apply_apply]
-  · rintro ⟨i, _, rfl⟩
+  ·
+    rintro ⟨i, _, rfl⟩
     exact ((Fintype.equivFin ↥s).symm i).property
-end Finset
 
+/--
+[isLipschitzParametrizable_coe](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
+-/
+@[path]
+private lemma finset_isLipschitzParametrizable_coe_path
+  [MetricSpace X]
+  {d : ℕ}
+  {s : Finset X} :
+-- imply
+  IsLipschitzParametrizable d (↑s : Set X) :=
+-- proof
+  Finset.isLipschitzParametrizable_coe
 
-namespace Set
+public abbrev Set.Finite.isLipschitzParametrizable
+  [MetricSpace X]
+  {B : Set X}
+  {d : ℕ}
+-- given
+  (h : B.Finite) :
+-- imply
+  IsLipschitzParametrizable d B := by
+-- proof
+  obtain ⟨s, rfl⟩ := h.exists_finset_coe
+  exact Finset.isLipschitzParametrizable_coe
 
 /--
 [Finite.isLipschitzParametrizable](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
 -/
 @[path]
-lemma Finite.isLipschitzParametrizable
+private lemma finite_isLipschitzParametrizable_path
   [MetricSpace X]
   {B : Set X}
   {d : ℕ}
 -- given
-  (hB : B.Finite) :
+  (h : B.Finite) :
 -- imply
-  IsLipschitzParametrizable d B := by
+  IsLipschitzParametrizable d B :=
 -- proof
-  obtain ⟨s, rfl⟩ := hB.exists_finset_coe
-  exact Finset.isLipschitzParametrizable_coe d s
+  Set.Finite.isLipschitzParametrizable h
 
-end Set
-
-/--
-[IsLipschitzParametrizable.image_lipschitzWith](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
--/
-@[path]
-lemma IsLipschitzParametrizable.image_lipschitzWith
+public abbrev IsLipschitzParametrizable.image_lipschitzWith
   [MetricSpace X] [MetricSpace Y]
   {d : ℕ}
   {B : Set X}
   {f : X → Y}
   {K : NNReal}
 -- given
-  (hB : IsLipschitzParametrizable d B)
-  (hf : LipschitzWith K f) :
+  (h : IsLipschitzParametrizable d B)
+  (h' : LipschitzWith K f) :
 -- imply
   IsLipschitzParametrizable d (f '' B) := by
 -- proof
-  obtain ⟨n, charts, hLip, hEq⟩ := hB
+  obtain ⟨n, charts, hLip, hEq⟩ := h
   refine ⟨n, fun i => f ∘ charts i, fun i => ?_, ?_⟩
-  · obtain ⟨L, hL⟩ := hLip i
-    exact ⟨K * L, hf.comp hL⟩
-  · rw [hEq, Set.image_iUnion]
+  ·
+    obtain ⟨L, hL⟩ := hLip i
+    exact ⟨K * L, h'.comp hL⟩
+  ·
+    rw [hEq, Set.image_iUnion]
     refine Set.iUnion_congr fun i => ?_
     ext y
     simp only [Set.mem_image, Set.mem_range, Function.comp_apply]
     constructor
-    · rintro ⟨x, ⟨a, rfl⟩, rfl⟩
+    ·
+      rintro ⟨x, ⟨a, rfl⟩, rfl⟩
       exact ⟨a, rfl⟩
-    · rintro ⟨a, rfl⟩
+    ·
+      rintro ⟨a, rfl⟩
       exact ⟨charts i a, ⟨a, rfl⟩, rfl⟩
+
+/--
+[IsLipschitzParametrizable.image_lipschitzWith](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Topology/MetricSpace/LipschitzParametrizable.lean)
+-/
+@[path]
+private lemma image_lipschitzWith_path
+  [MetricSpace X] [MetricSpace Y]
+  {d : ℕ}
+  {B : Set X}
+  {f : X → Y}
+  {K : NNReal}
+-- given
+  (h : IsLipschitzParametrizable d B)
+  (h' : LipschitzWith K f) :
+-- imply
+  IsLipschitzParametrizable d (f '' B) :=
+-- proof
+  h.image_lipschitzWith h'
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-14

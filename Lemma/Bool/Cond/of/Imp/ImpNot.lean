@@ -1,6 +1,6 @@
 import Lemma.Bool.Or_Not
-import Lemma.Bool.Cond.of.Imp.ImpNot.domain_defined.given
-open Bool
+import Lemma.Real.GtDiv1_0.ImpNe_0GtDiv1.Ne_0
+open Bool Real
 
 
 @[path]
@@ -10,10 +10,10 @@ private lemma main
   (h₀ : p → q)
   (h₁ : ¬p → q) :
 -- imply
-  q := by
+  q :=
 -- proof
-  grind
+  Classical.byCases h₀ h₁
 
 
 -- created on 2018-05-07
--- updated on 2026-09-27
+-- updated on 2026-12-14

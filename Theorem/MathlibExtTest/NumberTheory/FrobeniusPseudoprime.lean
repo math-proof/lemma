@@ -9,7 +9,8 @@ ring `ZMod 6`. No nontrivial Frobenius pseudoprime is exhibited.
 module
 
 public import Def.NumberTheory.FrobeniusPseudoprime
-public import Theorem.Nat.FrobeniusPseudoprime
+public import Lemma.Nat.FrobeniusPseudoprime
+open Nat
 
 public section
 
@@ -22,18 +23,16 @@ example (f : Polynomial ℤ) : ¬ Nat.IsFrobeniusProbablePrime 1 f := by
 /-- `n = 2` cannot satisfy the probable-prime predicate. -/
 example (f : Polynomial ℤ) : ¬ Nat.IsFrobeniusProbablePrime 2 f := by
   intro h
-  have hO := Nat.IsFrobeniusProbablePrime.odd h
-  exact (by decide : ¬ Odd (2 : ℕ)) hO
+  exact (by decide : ¬ Odd (2 : ℕ)) (Nat.IsFrobeniusProbablePrime.odd h)
 
 /-- The nonmonic zero polynomial cannot satisfy the probable-prime predicate. -/
 example (n : ℕ) : ¬ Nat.IsFrobeniusProbablePrime n 0 := by
   intro h
-  have hm := Nat.IsFrobeniusProbablePrime.monic h
-  exact (by decide : ¬ (0 : Polynomial ℤ).Monic) hm
+  exact (by decide : ¬ (0 : Polynomial ℤ).Monic) (Nat.IsFrobeniusProbablePrime.monic h)
 
 /-- Reflexive gcmd example over `ZMod 5`. -/
 example : Polynomial.IsGreatestCommonMonicDivisor
-    (Polynomial.X : Polynomial (ZMod 5)) Polynomial.X Polynomial.X :=
+  (Polynomial.X : Polynomial (ZMod 5)) Polynomial.X Polynomial.X :=
   ⟨Polynomial.monic_X, Polynomial.monic_X, Polynomial.monic_X, by simp⟩
 
 /-- Reflexive gcmd example at `1` over `ZMod 7`. -/
@@ -42,31 +41,31 @@ example : Polynomial.IsGreatestCommonMonicDivisor (1 : Polynomial (ZMod 7)) 1 1 
 
 /-- Reflexive gcmd example over the composite ring `ZMod 6`. -/
 example : Polynomial.IsGreatestCommonMonicDivisor
-    (Polynomial.X : Polynomial (ZMod 6)) Polynomial.X Polynomial.X :=
+  (Polynomial.X : Polynomial (ZMod 6)) Polynomial.X Polynomial.X :=
   ⟨Polynomial.monic_X, Polynomial.monic_X, Polynomial.monic_X, by simp⟩
 
 /-- Projecting monicity from a probable-prime hypothesis. -/
 example {n : ℕ} {f : Polynomial ℤ}
-    (h : Nat.IsFrobeniusProbablePrime n f) : f.Monic :=
+  (h : Nat.IsFrobeniusProbablePrime n f) : f.Monic :=
   Nat.IsFrobeniusProbablePrime.monic h
 
 /-- Projecting oddness from a probable-prime hypothesis. -/
 example {n : ℕ} {f : Polynomial ℤ}
-    (h : Nat.IsFrobeniusProbablePrime n f) : Odd n :=
+  (h : Nat.IsFrobeniusProbablePrime n f) : Odd n :=
   Nat.IsFrobeniusProbablePrime.odd h
 
 /-- Projecting the lower bound from a probable-prime hypothesis. -/
 example {n : ℕ} {f : Polynomial ℤ}
-    (h : Nat.IsFrobeniusProbablePrime n f) : 1 < n :=
+  (h : Nat.IsFrobeniusProbablePrime n f) : 1 < n :=
   Nat.IsFrobeniusProbablePrime.one_lt h
 
 /-- Projecting compositeness from a pseudoprime hypothesis. -/
 example {n : ℕ} {f : Polynomial ℤ}
-    (h : Nat.IsFrobeniusPseudoprime n f) : ¬ n.Prime :=
+  (h : Nat.IsFrobeniusPseudoprime n f) : ¬ n.Prime :=
   Nat.IsFrobeniusPseudoprime.composite h
 
 /-- Projecting the probable-prime fact from a pseudoprime hypothesis. -/
 example {n : ℕ} {f : Polynomial ℤ}
-    (h : Nat.IsFrobeniusPseudoprime n f) : Nat.IsFrobeniusProbablePrime n f :=
+  (h : Nat.IsFrobeniusPseudoprime n f) : Nat.IsFrobeniusProbablePrime n f :=
   Nat.IsFrobeniusPseudoprime.probablePrime h
 

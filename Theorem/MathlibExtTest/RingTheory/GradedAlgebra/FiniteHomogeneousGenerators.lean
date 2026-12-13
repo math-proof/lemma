@@ -1,20 +1,20 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/GradedAlgebra/FiniteHomogeneousGenerators.lean -/
 module
 
-public import Theorem.Int.GradedAlgebra.FiniteHomogeneousGenerators
-open MetaMathlibExt
+public import Lemma.Int.GradedAlgebra.FiniteHomogeneousGenerators
+open MetaMathlibExt Int
 
 public section
 
-#check @MetaMathlibExt.MultigradedPolynomialModule.exists_finset_homogeneous_generators
+#check @Int.GradedAlgebra.FiniteHomogeneousGenerators
 
 
 example (K : Type*) [Field K] (n : ℕ) (M : Type*)
-    [AddCommGroup M] [Module (MvPolynomial (Fin n) K) M] [Module K M]
-    (targetGraded : MetaMathlibExt.MultigradedPolynomialModule K n M)
-    [Module.Finite (MvPolynomial (Fin n) K) M] :
+  [AddCommGroup M] [Module (MvPolynomial (Fin n) K) M] [Module K M]
+  (targetGraded : MetaMathlibExt.MultigradedPolynomialModule K n M)
+  [Module.Finite (MvPolynomial (Fin n) K) M] :
     ∃ s : Finset M,
       (∀ m ∈ s, ∃ α : Fin n →₀ Int, m ∈ targetGraded.component α) ∧
       Submodule.span (MvPolynomial (Fin n) K) (s : Set M) = ⊤ :=
-  MetaMathlibExt.MultigradedPolynomialModule.exists_finset_homogeneous_generators K n M targetGraded
+  Int.GradedAlgebra.FiniteHomogeneousGenerators (g := targetGraded)
 

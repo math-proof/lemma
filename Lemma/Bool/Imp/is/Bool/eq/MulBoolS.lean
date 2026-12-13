@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 attribute generated:
 - [path](?lemma=Bool.Imp.is.Bool.eq.MulBoolS)
 - [comm](?lemma=Bool.Bool.eq.MulBoolS.is.Imp)
-- [mp](?lemma=Bool.Bool.eq.MulBoolS.of.Imp)
+- [mp](?lemma=Bool.ToNat.eq.Mul_ToNat)
 - [mpr](?lemma=Bool.Imp.of.Bool.eq.MulBoolS)
 -/
 @[path, comm, mp, mpr]
@@ -19,4 +19,4 @@ private lemma main
 
 
 -- created on 2025-04-20
--- updated on 2026-12-04
+-- updated on 2026-12-14

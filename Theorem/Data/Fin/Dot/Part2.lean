@@ -4,7 +4,8 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Matrix.Mul
 public import Notation.Fun
 public import Syntax.Data.List
-public import Instance.Data.Fin.Dot.Part2
+public import Def.Data.Fin.Dot
+public import Instance.Dot.FunctionFin.Out.Type
 public import Notation.Data.Dot
 
 

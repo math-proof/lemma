@@ -1,6 +1,6 @@
 import Lemma.Complex.ExpMulI.eq.AddCos_MulISin
 import Lemma.Complex.Expr.eq.AddRe_MulIIm
-import Lemma.Bool.Eq.of.Eq.Eq
+import Lemma.Nat.Eq.Eq.Eq
 import Lemma.Nat.Mul_Add.eq.AddMulS
 import Lemma.Complex.MulNorm_CosArg.eq.Re
 import Lemma.Complex.MulNorm_SinArg.eq.Im
@@ -14,7 +14,7 @@ private lemma main
   z = ‖z‖ * (I * arg z).exp := by
 -- proof
   rw [ExpMulI.eq.AddCos_MulISin]
-  apply Eq.of.Eq.Eq (f := fun z _ => ↑z.re + I * ↑z.im) (h_a := (Expr.eq.AddRe_MulIIm (z := z)).symm)
+  apply Eq.Eq.Eq.eq_of_common_value (f := fun z _ => ↑z.re + I * ↑z.im) (h_a := (Expr.eq.AddRe_MulIIm (z := z)).symm)
   rw [Mul_Add.eq.AddMulS]
   apply Eq.of.Re.Im
   simp at *
@@ -30,3 +30,4 @@ private lemma main
 
 
 -- created on 2018-07-26
+-- updated on 2026-12-14

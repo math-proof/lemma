@@ -1,18 +1,12 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.NumberTheory.DickmanDeBruijn
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Analysis.SpecialFunctions.DickmanDeBruijn
 
 
-namespace Real
-
-/--
-[DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
--/
-@[path]
-lemma IsDickmanDeBruijn.eq_zero_of_neg_eq_lemma
+public abbrev Real.IsDickmanDeBruijn.eq_zero_of_neg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
   (hu : u < 0) :
 -- imply
@@ -20,52 +14,72 @@ lemma IsDickmanDeBruijn.eq_zero_of_neg_eq_lemma
 -- proof
   h.1 u hu
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.mapsTo_Ici_Icc_eq_lemma
+private lemma main
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u < 0) :
+-- imply
+  ρ u = 0 :=
+-- proof
+  Real.IsDickmanDeBruijn.eq_zero_of_neg_eq_lemma h hu
+
+
+public abbrev Real.IsDickmanDeBruijn.mapsTo_Ici_Icc_eq_lemma
+  {ρ : ℝ → ℝ}
+-- given
   (h : Real.IsDickmanDeBruijn ρ) :
 -- imply
   Set.MapsTo ρ (Set.Ici (0 : ℝ)) (Set.Icc (0 : ℝ) 1) :=
 -- proof
   h.2.1
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.continuousOn_Ici_eq_lemma
+private lemma mapsTo_Ici_Icc_eq_lemma
+  {ρ : ℝ → ℝ}
 -- given
-  (ρ : ℝ → ℝ)
+  (h : Real.IsDickmanDeBruijn ρ) :
+-- imply
+  Set.MapsTo ρ (Set.Ici (0 : ℝ)) (Set.Icc (0 : ℝ) 1) :=
+-- proof
+  Real.IsDickmanDeBruijn.mapsTo_Ici_Icc_eq_lemma h
+
+
+public abbrev Real.IsDickmanDeBruijn.continuousOn_Ici_eq_lemma
+  {ρ : ℝ → ℝ}
+-- given
   (h : Real.IsDickmanDeBruijn ρ) :
 -- imply
   ContinuousOn ρ (Set.Ici (0 : ℝ)) :=
 -- proof
   h.2.2.1
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.eq_one_of_mem_Icc_eq_lemma
+private lemma continuousOn_Ici_eq_lemma
+  {ρ : ℝ → ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
+  (h : Real.IsDickmanDeBruijn ρ) :
+-- imply
+  ContinuousOn ρ (Set.Ici (0 : ℝ)) :=
+-- proof
+  Real.IsDickmanDeBruijn.continuousOn_Ici_eq_lemma h
+
+
+public abbrev Real.IsDickmanDeBruijn.eq_one_of_mem_Icc_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
   (h : Real.IsDickmanDeBruijn ρ)
   (hu : u ∈ Set.Icc (0 : ℝ) 1) :
 -- imply
@@ -73,123 +87,185 @@ lemma IsDickmanDeBruijn.eq_one_of_mem_Icc_eq_lemma
 -- proof
   h.2.2.2.1 u hu
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.eq_one_of_nonneg_of_le_one_eq_lemma
+private lemma eq_one_of_mem_Icc_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (h0 : 0 ≤ u)
+  (hu : u ∈ Set.Icc (0 : ℝ) 1) :
+-- imply
+  ρ u = 1 :=
+-- proof
+  Real.IsDickmanDeBruijn.eq_one_of_mem_Icc_eq_lemma h hu
+
+
+public abbrev Real.IsDickmanDeBruijn.eq_one_of_nonneg_of_le_one_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (h0 : u ≥ 0)
   (h1 : u ≤ 1) :
 -- imply
   ρ u = 1 :=
 -- proof
-  h.eq_one_of_mem_Icc ⟨h0, h1⟩
-
-end Real
-
-namespace Real
+  Real.IsDickmanDeBruijn.eq_one_of_mem_Icc_eq_lemma h ⟨h0, h1⟩
 
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.differentiableAt_of_one_lt_eq_lemma
+private lemma eq_one_of_nonneg_of_le_one_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (hu : 1 < u) :
+  (h0 : u ≥ 0)
+  (h1 : u ≤ 1) :
+-- imply
+  ρ u = 1 :=
+-- proof
+  Real.IsDickmanDeBruijn.eq_one_of_nonneg_of_le_one_eq_lemma h h0 h1
+
+
+public abbrev Real.IsDickmanDeBruijn.differentiableAt_of_one_lt_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u > 1) :
 -- imply
   DifferentiableAt ℝ ρ u :=
 -- proof
   (h.2.2.2.2 u hu).1
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.delay_eq_lemma
+private lemma differentiableAt_of_one_lt_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (hu : 1 < u) :
+  (hu : u > 1) :
+-- imply
+  DifferentiableAt ℝ ρ u :=
+-- proof
+  (h.2.2.2.2 u hu).1
+
+
+public abbrev Real.IsDickmanDeBruijn.delay_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u > 1) :
 -- imply
   u * deriv ρ u + ρ (u - 1) = 0 :=
 -- proof
   (h.2.2.2.2 u hu).2
 
-end Real
-
-namespace Real
-
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.nonneg_of_nonneg_eq_lemma
+private lemma delay_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (hu : 0 ≤ u) :
+  (hu : u > 1) :
 -- imply
-  0 ≤ ρ u :=
+  u * deriv ρ u + ρ (u - 1) = 0 :=
 -- proof
-  (h.mapsTo_Ici_Icc hu).1
+  (h.2.2.2.2 u hu).2
 
-end Real
 
-namespace Real
+public abbrev Real.IsDickmanDeBruijn.nonneg_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u ≥ 0) :
+-- imply
+  ρ u ≥ 0 :=
+-- proof
+  (h.2.1 hu).1
 
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.le_one_of_nonneg_eq_lemma
+private lemma nonneg_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (hu : 0 ≤ u) :
+  (hu : u ≥ 0) :
+-- imply
+  ρ u ≥ 0 :=
+-- proof
+  (h.2.1 hu).1
+
+
+public abbrev Real.IsDickmanDeBruijn.le_one_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u ≥ 0) :
 -- imply
   ρ u ≤ 1 :=
 -- proof
-  (h.mapsTo_Ici_Icc hu).2
-
-end Real
-
-namespace Real
+  (h.2.1 hu).2
 
 /--
 [DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
 -/
 @[path]
-lemma IsDickmanDeBruijn.mem_Icc_of_nonneg_eq_lemma
+private lemma le_one_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
 -- given
-  (ρ : ℝ → ℝ)
-  (u : ℝ)
   (h : Real.IsDickmanDeBruijn ρ)
-  (hu : 0 ≤ u) :
+  (hu : u ≥ 0) :
+-- imply
+  ρ u ≤ 1 :=
+-- proof
+  (h.2.1 hu).2
+
+
+public abbrev Real.IsDickmanDeBruijn.mem_Icc_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u ≥ 0) :
 -- imply
   ρ u ∈ Set.Icc (0 : ℝ) 1 :=
 -- proof
-  h.mapsTo_Ici_Icc hu
+  h.2.1 hu
 
-end Real
+/--
+[DickmanDeBruijn](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Analysis/SpecialFunctions/DickmanDeBruijn.lean)
+-/
+@[path]
+private lemma mem_Icc_of_nonneg_eq_lemma
+  {ρ : ℝ → ℝ}
+  {u : ℝ}
+-- given
+  (h : Real.IsDickmanDeBruijn ρ)
+  (hu : u ≥ 0) :
+-- imply
+  ρ u ∈ Set.Icc (0 : ℝ) 1 :=
+-- proof
+  h.2.1 hu
 
 
 -- created on 2026-10-11
--- updated on 2026-10-26
+-- updated on 2026-12-14

@@ -66,7 +66,7 @@ public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter3.T
 public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Holder_Schatten
 public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Background_Weyl
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Cor_4_9
-public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Def_4_7
+public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Def_4_7
 public import Lemma.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.EuclideanBridge
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.ExpCauchySchwarz
 public import Theorem.Measure.Atlas.v1.HighDimensionalStatistics.code.Chapter4.Lemma_4_2

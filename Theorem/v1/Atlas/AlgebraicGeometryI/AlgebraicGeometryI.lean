@@ -90,7 +90,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CurveGenusGeometri
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CurvesNormalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DedekindCurve
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeAdditivity
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeFormula
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeFormula
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsConsolidation
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsDefs
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionCotangentRegularity
@@ -196,7 +196,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NakayamaApplicatio
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherNormalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherNullstellensatzChain
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherianTopological
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalizationVariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalCurves
@@ -271,7 +271,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerrePairingNondegen
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohDerived
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohomology
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafDefinitions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafTensorExact
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafificationProperties

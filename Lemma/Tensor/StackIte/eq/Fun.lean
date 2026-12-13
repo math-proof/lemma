@@ -5,8 +5,8 @@ open Tensor
 /-- n-block form: the piecewise stack equals the block concatenation (`finSigmaFinEquiv`). -/
 @[path]
 private lemma main
+  {m : ℕ}
 -- given
-  (m : ℕ)
   (s : Fin (m + 1) → ℕ)
   (f : Fin (m + 1) → ℕ → α) :
 -- imply
@@ -20,3 +20,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-14

@@ -17,7 +17,7 @@ public import Lemma.Fin.RothMvL1_RothHasseDet.le.MulFactorialPowMulPow2SumRothMv
 public import Lemma.Polynomial.Any_And_Le_AddNatDegree1AndAll_Eq_CoeffAndAll_LeNatDegreeAndLinearIndependentAndLinearIndependentAndEq_Sum_MulCMap.of.Ne_0
 public import Lemma.Polynomial.Det_HasseDerivVal.ne.Zero.of.LinearIndependent
 public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
-public import Theorem.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
+public import Lemma.Polynomial.RothLastEquiv.eq.Sum_MulCMap.of.RothMvIndex.Eq_Sum_MulCMapC
 open MathlibExt.NumberTheory.RothAuxiliary
 open Fin
 open Polynomial

@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.Expander
-public import Theorem.SimpleGraph.Expander
+public import Lemma.SimpleGraph.Expander
 public import Mathlib.Tactic.FinCases
 public import Mathlib.Tactic.NormNum
 public import Lean.Elab.Tactic.Omega
@@ -13,34 +13,34 @@ namespace SimpleGraph.ExpanderTest
 
 example : (1 : Fin 4) ∈
     (SimpleGraph.completeGraph (Fin 4)).externalNeighborSet {0} := by
-  simp only [SimpleGraph.mem_externalNeighborSet]
+  simp only [SimpleGraph.Expander]
   exact ⟨by decide, 0, by decide, by decide⟩
 
 example : (0 : Fin 4) ∉
     (SimpleGraph.completeGraph (Fin 4)).externalNeighborSet {0} := by
-  simp only [SimpleGraph.mem_externalNeighborSet, not_and]
+  simp only [SimpleGraph.Expander, not_and]
   intro h _
   exact h (by decide)
 
 example : Disjoint
     ((SimpleGraph.completeGraph (Fin 4)).externalNeighborSet {0}) {0} :=
-  SimpleGraph.externalNeighborSet_disjoint _ _
+  SimpleGraph.Expander.externalNeighborSet_disjoint
 
 example : ∃ a ∈ ({0, 2} : Set (Fin 4)),
     (SimpleGraph.completeGraph (Fin 4)).Adj a 1 := by
   have hmem : (1 : Fin 4) ∈
       (SimpleGraph.completeGraph (Fin 4)).externalNeighborSet {0, 2} := by
-    simp only [SimpleGraph.mem_externalNeighborSet]
+    simp only [SimpleGraph.Expander]
     exact ⟨by decide, 0, by decide, by decide⟩
-  exact SimpleGraph.exists_adj_of_mem_externalNeighborSet _ hmem
+  exact SimpleGraph.Expander.exists_adj_of_mem_externalNeighborSet hmem
 
-example : 0 < (1 : ℝ) := four_expander.pos
+example : 0 < (1 : ℝ) := SimpleGraph.Expander.isCExpander_pos four_expander
 
 example :
     (1 : ℝ) * ((({0} : Set (Fin 4)).ncard : ℝ)) ≤
       ((((SimpleGraph.completeGraph (Fin 4)).externalNeighborSet {0}).ncard :
         ℝ)) := by
-  apply four_expander.small_expansion
+  apply SimpleGraph.Expander.isCExpander_small_expansion four_expander
   rw [card_threshold]
   have e0 : ((({0} : Set (Fin 4)).ncard : ℝ)) = 1 := by
     simp [Set.ncard_singleton]
@@ -49,7 +49,7 @@ example :
 
 example : ∃ a ∈ ({0, 1} : Set (Fin 4)), ∃ b ∈ ({2, 3} : Set (Fin 4)),
     (SimpleGraph.completeGraph (Fin 4)).Adj a b := by
-  apply four_expander.large_edge
+  apply SimpleGraph.Expander.isCExpander_large_edge four_expander
   · rw [Set.disjoint_left]
     intro x hx hx2
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx hx2
@@ -68,12 +68,12 @@ example : ∃ a ∈ ({0, 1} : Set (Fin 4)), ∃ b ∈ ({2, 3} : Set (Fin 4)),
 
 example (h : ℝ) (hh : (SimpleGraph.completeGraph (Fin 4)).IsUniformVertexExpander h) :
     0 < h :=
-  hh.pos
+  SimpleGraph.Expander.isUniformVertexExpander_pos hh
 
 example (h : ℝ) (hh : (SimpleGraph.completeGraph (Fin 4)).IsUniformVertexExpander h)
     (S : Set (Fin 4)) (hS : (S.ncard : ℝ) ≤ (Nat.card (Fin 4) : ℝ) / 2) :
     h * (S.ncard : ℝ) ≤
       ((((SimpleGraph.completeGraph (Fin 4)).externalNeighborSet S).ncard : ℝ)) :=
-  hh.small_expansion (SimpleGraph.completeGraph (Fin 4)) S hS
+  SimpleGraph.Expander.isUniformVertexExpander_small_expansion hh hS
 
 end SimpleGraph.ExpanderTest

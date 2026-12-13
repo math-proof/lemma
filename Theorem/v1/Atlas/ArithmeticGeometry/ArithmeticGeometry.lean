@@ -33,7 +33,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.GenusZeroP1
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowski
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowskiProof
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Heights
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HenselsLemma
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HenselsLemma
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Hilbert2Adic
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Hilbert2AdicCore
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.HilbertBilinear

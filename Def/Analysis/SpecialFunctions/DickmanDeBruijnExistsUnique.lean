@@ -3,7 +3,7 @@
 module
 
 public import Def.Analysis.SpecialFunctions.DickmanDeBruijn
-public import Theorem.Real.DickmanDeBruijn
+public import Lemma.Real.DickmanDeBruijn
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Analysis.Calculus.Deriv.MeanValue
 public import Mathlib.Analysis.Calculus.MeanValue

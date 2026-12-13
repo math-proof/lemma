@@ -26,7 +26,7 @@ public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture13
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture14
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture16
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture17
-public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture2
+public import Lemma.Complex.Atlas.v1.ComplexVariables.code.Lecture2
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture21
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture6
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture8

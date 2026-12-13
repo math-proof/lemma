@@ -5,8 +5,8 @@ open Tensor
 @[path]
 private lemma main
   {i : ℕ}
+  {s : List ℕ}
 -- given
-  (s : List ℕ)
   (hi : i < s.prod) :
 -- imply
   wrapFlat s s i = i := by
@@ -29,3 +29,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-14

@@ -1,8 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/LinearAlgebra/BilinearForm/DualLatticeReflexive.lean -/
 module
 
-public import Theorem.LinearAlgebra.BilinearForm.DualLatticeReflexive
-public import Theorem.Matrix.BilinearForm.DualLatticeReflexive
+public import Lemma.Matrix.BilinearForm.DualLatticeReflexive
 open LinearMap (BilinForm)
 
 public section
@@ -17,14 +16,14 @@ example [FiniteDimensional K V] [IsDomain A] (B : BilinForm K V)
     (hB : B.Nondegenerate) (M : Submodule A V) [Submodule.IsLattice K M]
     [Module.IsReflexive A M] :
     B.flip.dualSubmodule (B.dualSubmodule M) = M :=
-  B.dualSubmodule_flip_dualSubmodule_of_isLattice hB M
+  B.dualSubmodule_flip_dualSubmodule_of_isLattice hB
 
 /-- The Dedekind corollary needs no `Module.IsReflexive` hypothesis. -/
 example [FiniteDimensional K V] [IsDedekindDomain A] (B : BilinForm K V)
     (hB : B.Nondegenerate) (hBsymm : B.IsSymm) (M : Submodule A V)
     [Submodule.IsLattice K M] :
     B.dualSubmodule (B.dualSubmodule M) = M :=
-  B.dualSubmodule_dualSubmodule_of_isLattice hB hBsymm M
+  B.dualSubmodule_dualSubmodule_of_isLattice hB hBsymm
 
 /-- Concrete rank-one example: the multiplication form on `ℚ` with lattice `ℤ ∙ 1`. -/
 example : LinearMap.BilinForm.dualSubmodule (LinearMap.mul ℚ ℚ)
@@ -51,5 +50,5 @@ example : LinearMap.BilinForm.dualSubmodule (LinearMap.mul ℚ ℚ)
     · have h := hy 1
       simpa [LinearMap.mul_apply'] using h
   exact LinearMap.BilinForm.dualSubmodule_dualSubmodule_of_isLattice
-    (LinearMap.mul ℚ ℚ) hB hBsymm _
+    (B := LinearMap.mul ℚ ℚ) (M := Submodule.span ℤ {(1 : ℚ)}) hB hBsymm
 

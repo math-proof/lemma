@@ -12,12 +12,12 @@ import Lemma.List.TailInsertIdx.eq.InsertIdxTail.of.Gt_0.GtLength_0
 import Lemma.Tensor.GetRepeat.as.RepeatGet.of.GtGet_0.GtVal_0
 import Lemma.List.GetInsertIdx.eq.Get.of.Gt.GeLength
 import Lemma.Tensor.GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0
-import Lemma.Bool.Eq.of.SEq.SEq
+import Lemma.Vector.Eq.SEq.SEq
 import Lemma.List.EqSetInsertIdxEraseIdx.of.Eq_Get.GtLength
 import Lemma.List.TailSet.eq.SetTail.of.Gt_0
 import Lemma.Tensor.UnsqueezeCast.as.Unsqueeze.of.Eq
 import Lemma.Tensor.SEqRepeatS.of.SEq.Val.Eq
-open Tensor List Nat Bool
+open Tensor List Nat Bool Vector
 
 
 @[path]
@@ -65,7 +65,7 @@ private lemma main
     rw [TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d]
     apply GtLengthInsertIdxEraseIdx.of.GtLength h_lt_length_tail
   rw [RepeatCast.eq.Cast_Repeat.of.Eq h_tail ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d] ⟨d - 1, h_lt_length⟩] at h
-  apply Eq.of.SEq.SEq h
+  apply Eq.SEq.SEq h
   apply SEqCast.of.SEq.Eq
   ·
     rw [EqSetInsertIdxEraseIdx.of.Eq_Get.GtLength (by simpa) (by simp)]

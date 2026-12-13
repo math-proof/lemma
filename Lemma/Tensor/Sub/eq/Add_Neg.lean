@@ -10,7 +10,7 @@ open Vector Tensor
 /--
 attribute generated:
 - [path](?lemma=Tensor.Sub.eq.Add_Neg)
-- [comm](?lemma=Tensor.Sub.eq.Add_Neg)
+- [comm](?lemma=Tensor.Add_Neg.eq.Sub)
 -/
 @[path, comm]
 private lemma main
@@ -25,6 +25,19 @@ private lemma main
   rw [DataAdd.eq.AddData]
   rw [DataSub.eq.SubData]
   rw [Sub.eq.Add_Neg]
+
+@[path, comm]
+private lemma ndarray
+  [SubNegMonoid α]
+-- given
+  (X : NDArray α s)
+  (a : α) :
+-- imply
+  X - a = X + -a := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact sub_eq_add_neg (X.data i) a
 
 @[path, comm]
 private lemma nil
@@ -48,6 +61,17 @@ private lemma nil
   apply Fin.ext
   simp [hi]
 
+@[path, comm]
+private lemma ndarray_nil
+-- given
+  (X Y : NDArray ℝ []) :
+-- imply
+  X - Y = Add.add X (-Y) := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact sub_eq_add_neg (X.data i) (Y.data i)
+
 
 -- created on 2025-12-04
--- updated on 2026-11-20
+-- updated on 2026-12-14

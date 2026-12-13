@@ -6,7 +6,7 @@ attribute generated:
 - [path](?lemma=Bool.Any_Or.is.OrAnyS)
 - [comm](?lemma=Bool.OrAnyS.is.Any_Or)
 - [mp](?lemma=Bool.OrAnyS.of.Any_Or)
-- [mpr](?lemma=Bool.Any_Or.of.OrAnyS)
+- [mpr](?lemma=Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists)
 -/
 @[path, comm, mp, mpr]
 private lemma main
@@ -15,7 +15,6 @@ private lemma main
   (∃ x : α, p x ∨ q x) ↔ (∃ x : α, p x) ∨ (∃ x : α, q x) := by
 -- proof
   grind
-
 
 @[path, comm, mp, mpr]
 private lemma set
@@ -26,5 +25,6 @@ private lemma set
 -- proof
   aesop
 
+
 -- created on 2019-02-28
--- updated on 2026-10-26
+-- updated on 2026-12-14

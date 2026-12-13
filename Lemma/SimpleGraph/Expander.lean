@@ -1,16 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.Expander
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.Expander
 open SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [mem_externalNeighborSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma mem_externalNeighborSet
+private lemma main
   {G : SimpleGraph V}
   {A : Set V}
   {v : V} :
@@ -19,15 +17,11 @@ lemma mem_externalNeighborSet
 -- proof
   Iff.rfl
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [externalNeighborSet_disjoint](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma externalNeighborSet_disjoint
+private lemma externalNeighborSet_disjoint
   {G : SimpleGraph V}
   {A : Set V} :
 -- imply
@@ -37,15 +31,11 @@ lemma externalNeighborSet_disjoint
   intro v hv hA
   exact hv.1 hA
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [exists_adj_of_mem_externalNeighborSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma exists_adj_of_mem_externalNeighborSet
+private lemma exists_adj_of_mem_externalNeighborSet
   {G : SimpleGraph V}
   {A : Set V}
   {v : V}
@@ -56,34 +46,26 @@ lemma exists_adj_of_mem_externalNeighborSet
 -- proof
   h.2
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsCExpander.pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma IsCExpander.pos
+private lemma isCExpander_pos
   [Finite V]
   {G : SimpleGraph V}
   {C : ℝ}
 -- given
   (h : G.IsCExpander C) :
 -- imply
-  0 < C :=
+  C > 0 :=
 -- proof
   h.1
-
-end SimpleGraph
-
-namespace SimpleGraph
 
 /--
 [IsCExpander.small_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma IsCExpander.small_expansion
+private lemma isCExpander_small_expansion
   [Finite V]
   {G : SimpleGraph V}
   {C : ℝ}
@@ -96,15 +78,11 @@ lemma IsCExpander.small_expansion
 -- proof
   h.2.1 A hA
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsCExpander.large_edge](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma IsCExpander.large_edge
+private lemma isCExpander_large_edge
   [Finite V]
   {G : SimpleGraph V}
   {C : ℝ}
@@ -119,48 +97,38 @@ lemma IsCExpander.large_edge
 -- proof
   h.2.2 A B hdis hA hB
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsUniformVertexExpander.pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma IsUniformVertexExpander.pos
+private lemma isUniformVertexExpander_pos
   [Finite V]
   {G : SimpleGraph V}
   {h : ℝ}
 -- given
-  (hh : G.IsUniformVertexExpander h) :
+  (h' : G.IsUniformVertexExpander h) :
 -- imply
-  0 < h :=
+  h > 0 :=
 -- proof
-  hh.1
-
-end SimpleGraph
-
-namespace SimpleGraph
+  h'.1
 
 /--
 [IsUniformVertexExpander.small_expansion](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/Expander.lean)
 -/
 @[path]
-lemma IsUniformVertexExpander.small_expansion
+private lemma isUniformVertexExpander_small_expansion
   [Finite V]
   {G : SimpleGraph V}
   {h : ℝ}
   {S : Set V}
 -- given
-  (hh : G.IsUniformVertexExpander h)
+  (h' : G.IsUniformVertexExpander h)
   (hS : (S.ncard : ℝ) ≤ (Nat.card V : ℝ) / 2) :
 -- imply
   h * (S.ncard : ℝ) ≤ ((G.externalNeighborSet S).ncard : ℝ) :=
 -- proof
-  hh.2 S hS
-
-end SimpleGraph
+  h'.2 S hS
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

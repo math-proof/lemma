@@ -1,7 +1,7 @@
 module
-public import Lemma.Bool.Eq.of.HEq
+public import Lemma.Nat.Eq.HEq
 public import Lemma.Bool.HEq.is.EqCast.of.Eq
-open Bool
+open Bool Nat
 
 
 /--
@@ -14,12 +14,12 @@ private lemma main
   {a : α}
   {b : β}
 -- given
-  (h : HEq a b) :
+  (h : a ≍ b) :
 -- imply
-  cast (Eq.of.HEq h) a = b :=
+  cast (Eq.HEq h) a = b :=
 -- proof
-  EqCast.of.HEq.Eq (Eq.of.HEq h) h
+  EqCast.of.HEq.Eq (Eq.HEq h) h
 
 
 -- created on 2025-07-16
--- updated on 2026-12-07
+-- updated on 2026-12-14

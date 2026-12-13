@@ -1,13 +1,13 @@
 import Lemma.Tensor.SEqSumS.of.SEq.Eq
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.Eq.of.SEq.SEq
+import Lemma.Vector.Eq.SEq.SEq
 import Lemma.List.GetPermute.eq.Get.of.Ge
 import Lemma.Tensor.SEq1S.of.Eq
 import Lemma.Tensor.Softmax.as.PermuteSoftmaxPermute.of.LtAdd_1Length
 import Lemma.Tensor.SumPermute.as.PermuteSum.of.Ge
 import Lemma.Tensor.SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0
 import Def.Data.Tensor.Sum
-open Bool List Nat Tensor Fin
+open Bool List Nat Tensor Fin Vector
 
 
 @[path]
@@ -29,7 +29,7 @@ private lemma main
   else
     have := Softmax.as.PermuteSoftmaxPermute.of.LtAdd_1Length (i := i) (by omega) X
     have := SEqSumS.of.SEq this i
-    apply Eq.of.SEq.SEq this
+    apply Eq.SEq.SEq this
     simp
     have := SumPermute.as.PermuteSum.of.Ge (i := ⟨s.length - 1, by simp; grind⟩) (d := s.length - 1 - i) (by simp) ((X.permute i ↑(s.length - 1 - i)).softmax (s.length - 1))
     simp at this

@@ -3,9 +3,8 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.RingTheory.DiscreteValuationRing.MaximalIdealPowQuotientTrace
 open IsLocalRing
-
-
 public section
+
 
 /--
 [trace_residueFieldMaximalIdealPowQuotient_succ](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DiscreteValuationRing/MaximalIdealPowQuotientTrace.lean)
@@ -46,15 +45,7 @@ theorem trace_residueFieldMaximalIdealPowQuotient_succ
       LinearMap.mul_apply', AlgHom.toLinearMap_apply, ← map_mul,
       factorResidueFieldMaximalIdealPowQuotient_mk]
   have htrace :=
-    LinearMap.trace_eq_trace_restrict_ker_add_of_surjective
-      (factorResidueFieldMaximalIdealPowQuotient A B n).toLinearMap
-      (Algebra.lmul (ResidueField A)
-        (ResidueFieldMaximalIdealPowQuotient A B (n + 1))
-        (Ideal.Quotient.mk _ b))
-      (Algebra.lmul (ResidueField A)
-        (ResidueFieldMaximalIdealPowQuotient A B n)
-        (Ideal.Quotient.mk _ b))
-      hsurj hcomm
+    LinearMap.trace_eq_trace_restrict_ker_add_of_surjective hsurj hcomm
   have hker : ∀ hi : LinearMap.ker
     (factorResidueFieldMaximalIdealPowQuotient A B n).toLinearMap ≤
     (LinearMap.ker

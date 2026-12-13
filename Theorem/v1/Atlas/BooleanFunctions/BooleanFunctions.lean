@@ -10,7 +10,7 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Claim32Lec8
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Convolution
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Corollary12Lec9
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.DisagreementStability
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierExpansion
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Friedgut
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.GaussianNoiseSemigroup

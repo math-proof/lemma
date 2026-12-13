@@ -1,5 +1,5 @@
-import Lemma.Bool.Any.of.Any.limits.subst.Neg
-open Bool
+import Lemma.Set.Any.Any
+open Bool Set
 
 
 @[path]
@@ -9,12 +9,11 @@ private lemma main
 -- imply
   (∃ i ∈ Set.Ico a b, f i) ↔ ∃ i ∈ Set.Ico (c + 1 - b) (c + 1 - a), f (c - i) := by
 -- proof
-  refine ⟨Any.of.Any.limits.subst.Neg, ?_⟩
+  refine ⟨Any.Any.exists_mem_ico_of_exists_mem_ico_c_sub, ?_⟩
   rintro ⟨i, hi, hf⟩
   refine ⟨c - i, ?_, hf⟩
   simp only [Set.mem_Ico] at hi ⊢
   omega
-
 
 @[path]
 private lemma real
@@ -37,3 +36,4 @@ private lemma real
 
 
 -- created on 2019-02-20
+-- updated on 2026-12-14

@@ -2,7 +2,9 @@
 module
 
 public import Def.Topology.MetricSpace.LipschitzParametrizable
-public import Theorem.Set.MetricSpace.LipschitzParametrizable
+public import Lemma.Set.MetricSpace.LipschitzParametrizable
+
+open Set
 
 /-!
 # Tests for N384 (Definition 19.4): Lipschitz parametrizable sets
@@ -12,51 +14,51 @@ public section
 
 -- The origin lies in the dimension-0 cube.
 example : (0 : Fin 0 → ℝ) ∈ unitCube 0 :=
-  unitCube_zero_mem 0
+  unitCube_zero_mem (d := 0)
 
 -- Empty set in dimension 0.
 example : IsLipschitzParametrizable 0 (∅ : Set ℝ) :=
-  isLipschitzParametrizable_empty 0
+  isLipschitzParametrizable_empty (d := 0)
 
 -- Singleton in dimension 0.
 example (x : ℝ) : IsLipschitzParametrizable 0 ({x} : Set ℝ) :=
-  isLipschitzParametrizable_singleton 0 x
+  isLipschitzParametrizable_singleton (d := 0) (x := x)
 
 -- Singleton in positive dimension.
 example (x : ℝ) : IsLipschitzParametrizable 1 ({x} : Set ℝ) :=
-  isLipschitzParametrizable_singleton 1 x
+  isLipschitzParametrizable_singleton (d := 1) (x := x)
 
 -- Finset coercion in positive dimension.
 example (s : Finset ℝ) : IsLipschitzParametrizable 2 (↑s : Set ℝ) :=
-  Finset.isLipschitzParametrizable_coe 2 s
+  Finset.isLipschitzParametrizable_coe (d := 2) (s := s)
 
 -- Finite sets in positive dimension.
 example {B : Set ℝ} (hB : B.Finite) : IsLipschitzParametrizable 3 B :=
-  hB.isLipschitzParametrizable 3
+  hB.isLipschitzParametrizable (d := 3)
 
 -- The definition unfolded: a singleton is one Lipschitz range over the cube.
 example (x : ℝ) :
-    ∃ (n : ℕ) (f : Fin n → (↥(unitCube 1) → ℝ)),
-      (∀ i, ∃ K : NNReal, LipschitzWith K (f i)) ∧
-        ({x} : Set ℝ) = ⋃ i, Set.range (f i) :=
-  isLipschitzParametrizable_singleton 1 x
+  ∃ (n : ℕ) (f : Fin n → (↥(unitCube 1) → ℝ)),
+    (∀ i, ∃ K : NNReal, LipschitzWith K (f i)) ∧
+      ({x} : Set ℝ) = ⋃ i, Set.range (f i) :=
+  isLipschitzParametrizable_singleton (d := 1) (x := x)
 
 namespace LipschitzParametrizableImageTest
 
 -- Generic API use: pushing any parametrizable set forward along a Lipschitz map.
 example {B : Set ℝ} (hB : IsLipschitzParametrizable 1 B) {f : ℝ → ℝ} {K : NNReal}
-    (hf : LipschitzWith K f) : IsLipschitzParametrizable 1 (f '' B) :=
+  (hf : LipschitzWith K f) : IsLipschitzParametrizable 1 (f '' B) :=
   hB.image_lipschitzWith hf
 
 -- Concrete example: the identity map preserves parametrizability.
 example {B : Set ℝ} (hB : IsLipschitzParametrizable 2 B) :
-    IsLipschitzParametrizable 2 (id '' B) :=
+  IsLipschitzParametrizable 2 (id '' B) :=
   hB.image_lipschitzWith LipschitzWith.id
 
 -- Concrete example: the identity map on a singleton source, end to end.
 example (x : ℝ) : IsLipschitzParametrizable 1 (id '' ({x} : Set ℝ)) := by
   have h : IsLipschitzParametrizable 1 ({x} : Set ℝ) :=
-    isLipschitzParametrizable_singleton 1 x
+    isLipschitzParametrizable_singleton (d := 1) (x := x)
   simpa using h.image_lipschitzWith LipschitzWith.id
 
 end LipschitzParametrizableImageTest

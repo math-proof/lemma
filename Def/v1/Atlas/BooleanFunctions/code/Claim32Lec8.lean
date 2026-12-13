@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.BooleanFunctions.code.EdgeExpansion
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Influence
 public import Def.v1.Atlas.BooleanFunctions.code.Influence
 public import Mathlib.Algebra.BigOperators.Field

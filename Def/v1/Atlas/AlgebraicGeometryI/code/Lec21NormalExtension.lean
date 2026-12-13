@@ -13,7 +13,7 @@ module
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import Def.v1.Atlas.AlgebraicGeometryI.code.NormalExtension
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
 
 @[expose] public section
 

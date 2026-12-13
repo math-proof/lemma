@@ -9,11 +9,12 @@ private lemma main
   (i : ℕ) :
 -- imply
   wrapFlat (pad1 s'' ((mul_shape s s').length ⊔ s''.length))
-      (mul_shape (mul_shape s s') s'') i =
-      wrapFlat (pad1 s'' (s.length ⊔ s'.length ⊔ s''.length))
-        (mul_shape (mul_shape s s') s'') i := by
+    (mul_shape (mul_shape s s') s'') i =
+    wrapFlat (pad1 s'' (s.length ⊔ s'.length ⊔ s''.length))
+      (mul_shape (mul_shape s s') s'') i := by
 -- proof
   rw [MaxLengthMulShape.eq.MaxMax]
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-14

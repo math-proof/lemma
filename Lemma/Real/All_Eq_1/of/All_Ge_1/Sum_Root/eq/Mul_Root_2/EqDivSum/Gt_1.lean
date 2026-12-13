@@ -17,7 +17,7 @@ private lemma main
 -- proof
   rw [Root_2.eq.Sqrt] at h₂
   by_contra h
-  have h := Any_Not.of.NotAll h
+  have h := Any_Not.NotAll h
   have := Sum_Root.lt.Mul_Sqrt.of.EqDivSum.Any_Ne_1.All_Ge_1.Gt_1 h₀ h₃ h h₁
   have := Ne.of.Lt this
   contradiction

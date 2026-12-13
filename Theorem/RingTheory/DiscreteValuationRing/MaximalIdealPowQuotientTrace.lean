@@ -1,15 +1,14 @@
 module
 public import Mathlib.RingTheory.Trace.Quotient
 public import Theorem.LinearAlgebra.Trace.InvariantSubmodule
-public import Theorem.Matrix.Trace.InvariantSubmodule
+public import Lemma.Matrix.Trace.InvariantSubmodule
 public import Theorem.Int.DiscreteValuationRing.MaximalIdealGradedPieceMul
 public import Theorem.Int.DiscreteValuationRing.MaximalIdealPowFactor
 public import Def.RingTheory.DiscreteValuationRing.MaximalIdealGradedPieceMul
 public import Def.RingTheory.DiscreteValuationRing.MaximalIdealPowFactor.Part3
-open IsLocalRing
-
-
+open IsLocalRing Matrix
 public section
+
 
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/DiscreteValuationRing/MaximalIdealPowQuotientTrace.lean -/
 /-

@@ -2,14 +2,13 @@ import Lemma.Tensor.DataCos.eq.CosData
 import Lemma.Tensor.DataSin.eq.SinData
 import Lemma.Tensor.DataSub.eq.SubDataS
 import Lemma.Vector.SinSub.eq.SubMulSSin_Cos
-import Theorem.Data.Tensor.Functions
 open Tensor Vector
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.SinSub.eq.SubMulSSin_Cos)
-- [comm](?lemma=Tensor.SinSub.eq.SubMulSSin_Cos)
+- [comm](?lemma=Tensor.SubMulSSin_Cos.eq.SinSub)
 -/
 @[path, comm]
 private lemma main
@@ -25,5 +24,17 @@ private lemma main
   simp [SinSub.eq.SubMulSSin_Cos]
   simp [DataSin.eq.SinData, DataCos.eq.CosData]
 
+@[path, comm]
+private lemma ndarray
+-- given
+  (X Y : NDArray ℝ s) :
+-- imply
+  (X - Y).sin = X.sin * Y.cos - Y.sin * X.cos := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact Real.SinSub.eq.SubMulSSin_Cos (X.data i) (Y.data i)
+
 
 -- created on 2026-09-02
+-- updated on 2026-12-14

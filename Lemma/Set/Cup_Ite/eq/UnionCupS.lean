@@ -7,13 +7,19 @@ import Lemma.Bool.Any_And.is.AnyAnd
 import Lemma.Set.In_Inter.is.In.In
 import Lemma.Set.In_SDiff.is.In.NotIn
 import Lemma.Set.Inter
-open Set Bool
+open Set Bool Bool.Any_Or
 
 
+/--
+attribute generated:
+- [path](?lemma=Set.Cup_Ite.eq.UnionCupS)
+- [comm](?lemma=Set.UnionCupS.eq.Cup_Ite)
+-/
 @[path, comm]
 private lemma main
+  {B : Set α}
 -- given
-  (A B : Set α)
+  (A : Set α)
   (f g : α → Set β)
   (h : (x : α) → Decidable (x ∈ B)) :
 -- imply
@@ -36,7 +42,7 @@ private lemma main
       aesop
   ·
     simp [In_Ite.is.OrAndS]
-    apply Any_Or.of.OrAnyS.set
+    apply of.OrAnyS.set
     simp [Any_And.is.AnyAnd.comm]
     have h := OrInS.of.In_Union h
     obtain h | h := h <;>
@@ -44,4 +50,4 @@ private lemma main
 
 
 -- created on 2018-10-03
--- updated on 2025-08-02
+-- updated on 2026-12-14

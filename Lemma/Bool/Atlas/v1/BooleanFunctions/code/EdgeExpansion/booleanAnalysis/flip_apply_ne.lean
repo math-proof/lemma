@@ -1,7 +1,20 @@
-import Mathlib
-import Lemma.Bool.Atlas.v1.BooleanFunctions.code.EdgeExpansion.booleanAnalysis.flip_apply_same
+module
+public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.BooleanFunctions.code.EdgeExpansion
 open BooleanAnalysis Bool
 
+
+public abbrev BooleanAnalysis.flip_apply_ne
+  {x : Fin n → Bool}
+  {i j : Fin n}
+-- given
+  (h : j ≠ i) :
+-- imply
+  BooleanAnalysis.flip x i j = x[j] := by
+-- proof
+  simp [BooleanAnalysis.flip, Function.update_of_ne h]
+  rfl
 
 /--
 [flip_apply_ne](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/BooleanFunctions/code/EdgeExpansion.lean)
@@ -13,21 +26,10 @@ private lemma main
 -- given
   (h : j ≠ i) :
 -- imply
-  BooleanAnalysis.flip x i j = x j := by
+  BooleanAnalysis.flip x i j = x[j] :=
 -- proof
-  simp [BooleanAnalysis.flip, Function.update_of_ne h]
-
-
-lemma BooleanAnalysis.flip_apply_ne
-  {x : Fin n → Bool}
-  {i j : Fin n}
--- given
-  (h : j ≠ i) :
--- imply
-  BooleanAnalysis.flip x i j = x j :=
--- proof
-  main h
+  BooleanAnalysis.flip_apply_ne h
 
 
 -- created on 2026-10-23
--- updated on 2026-11-24
+-- updated on 2026-12-14

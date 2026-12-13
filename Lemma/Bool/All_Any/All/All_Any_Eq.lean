@@ -1,4 +1,4 @@
-import Lemma.Bool.Any_UFn.of.All_UFn.Any_Eq
+import Lemma.Bool.Any.Any_Eq.All
 open Bool
 
 
@@ -15,8 +15,8 @@ private lemma main
   ∀ y | s y, ∃ x | r x, p (b x y) := by
 -- proof
   intro y hy
-  apply Any_UFn.of.All_UFn.Any_Eq (h₁ y hy) (h₀ y hy)
+  apply Any.Any_Eq.All (h₁ y hy) (h₀ y hy)
 
 
 -- created on 2018-12-25
--- updated on 2026-09-09
+-- updated on 2026-12-14

@@ -2,7 +2,9 @@
 module
 
 public import Def.NumberTheory.QuadraticForms.Reduced
-public import Theorem.Nat.QuadraticForms.Reduced
+public import Lemma.Nat.QuadraticForms.Reduced
+
+open Nat
 
 /-!
 # Tests for `BinaryQuadraticForm.IsGaussReduced`
@@ -74,7 +76,7 @@ example : ¬ BinaryQuadraticForm.IsGaussReduced 2 (-1) 2 := by
 
 -- Bridge: reduced implies loose signed bounds via _root_.abs_le
 example (a b c : ℤ) (h : BinaryQuadraticForm.IsGaussReduced a b c) :
-    -a ≤ b ∧ b ≤ a :=
+  -a ≤ b ∧ b ≤ a :=
   h.loose_bounds
 
 end BinaryQuadraticForm.IsGaussReducedTest
