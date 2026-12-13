@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_D, eq_Ah, eq_Al, V):
     # diagonal part
     ((K, Q), d_z), D = eq_D.of(Equal[Transpose[Ones * Exp[ReducedSum[Mul] * Expr ** (-S.One / 2)]]])
