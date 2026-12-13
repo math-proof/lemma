@@ -1,6 +1,6 @@
 # parser
 
-- Owns `server/parser/**` only. Everything else is inherited from the parent [server](../AGENTS.md) and the root [lean](../../AGENTS.md); this file adds parser-local rules, it does not restate them.
+- Owns `server/parser/**` only. Everything else is inherited from the parent [server](../AGENTS.md) and the root [root](../../AGENTS.md); this file adds parser-local rules, it does not restate them.
 
 ## Layout
 
@@ -36,4 +36,4 @@
 
 ## Escalation
 
-- Changes outside `server/parser/` (server views, `server/lean`, client components, Lean sources) go through the owning folder agent via the inter-agent communication rules in the root [lean](../../AGENTS.md). You may run prebuilt `scripts/` tools.
+- Changes outside `server/parser/` (server views, `server/lean`, client components, Lean sources) go through the owning folder agent via the inter-agent communication rules in the root [root](../../AGENTS.md). You may run prebuilt `scripts/` tools.

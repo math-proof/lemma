@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.UnitaryDivisor.Part2
 open Nat
@@ -12,8 +11,7 @@ public abbrev Nat.mem_unitaryDivisors
 -- proof
   simp [unitaryDivisors, Nat.mem_divisors, and_assoc]
 
-public abbrev Nat.unitaryDivisors_zero
-  :
+public abbrev Nat.unitaryDivisors_zero :
 -- imply
   unitaryDivisors 0 = ∅ := by
 -- proof
@@ -35,8 +33,7 @@ public abbrev Nat.sigmaStar_eq_sum
 -- proof
   rfl
 
-public abbrev Nat.sigmaStar_zero
-  :
+public abbrev Nat.sigmaStar_zero :
 -- imply
   sigmaStar 0 = 0 := by
 -- proof
@@ -109,8 +106,7 @@ private lemma main
 [unitaryDivisors_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/UnitaryDivisor.lean)
 -/
 @[path]
-private lemma unitaryDivisors_zero
-  :
+private lemma unitaryDivisors_zero :
 -- imply
   unitaryDivisors 0 = ∅ :=
 -- proof
@@ -144,8 +140,7 @@ private lemma sigmaStar_eq_sum
 [sigmaStar_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/UnitaryDivisor.lean)
 -/
 @[path]
-private lemma sigmaStar_zero
-  :
+private lemma sigmaStar_zero :
 -- imply
   sigmaStar 0 = 0 :=
 -- proof

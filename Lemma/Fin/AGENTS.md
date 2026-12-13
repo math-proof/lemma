@@ -1,6 +1,6 @@
 # Fin
 
-Agent scope: `Lemma/Fin` (agent name `Fin`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/Fin` (agent name `Fin`). Follows the parent [Lemma](../AGENTS.md) and the root [root](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/Fin` (agent name `Fin`). Follows the parent [Lemma](../AGENT
 - Work on finite index types `Fin n`: indexing, tuples, sums, permutations, and finite-domain identities.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [root](../../AGENTS.md).

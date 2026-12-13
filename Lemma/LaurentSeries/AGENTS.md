@@ -1,6 +1,6 @@
 # LaurentSeries
 
-Agent scope: `Lemma/LaurentSeries` (agent name `LaurentSeries`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/LaurentSeries` (agent name `LaurentSeries`). Follows the parent [Lemma](../AGENTS.md) and the root [root](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/LaurentSeries` (agent name `LaurentSeries`). Follows the par
 - Work on Laurent series, their fields of fractions, expansions, valuations, and Frobenius-related identities.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [root](../../AGENTS.md).

@@ -1,6 +1,6 @@
 # PadicInt
 
-Agent scope: `Lemma/PadicInt` (agent name `PadicInt`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/PadicInt` (agent name `PadicInt`). Follows the parent [Lemma](../AGENTS.md) and the root [root](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/PadicInt` (agent name `PadicInt`). Follows the parent [Lemma
 - Work on p-adic integers: arithmetic, topology, Hecke cosets, and related group computations.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [root](../../AGENTS.md).

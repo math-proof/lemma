@@ -1,6 +1,6 @@
 # SimpleGraph
 
-Agent scope: `Lemma/SimpleGraph` (agent name `SimpleGraph`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/SimpleGraph` (agent name `SimpleGraph`). Follows the parent [Lemma](../AGENTS.md) and the root [root](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/SimpleGraph` (agent name `SimpleGraph`). Follows the parent 
 - Work on graph theory: colorings, cliques, domination, saturation, connectivity, and Hamiltonian or Eulerian properties.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [root](../../AGENTS.md).

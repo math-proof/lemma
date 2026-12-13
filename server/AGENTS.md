@@ -10,4 +10,4 @@
 - PM2 does not reload JavaScript. After a change to a file the `lemma` process loads, restart with `./scripts/start.sh` before the change is done. An edit that is not restarted is still the previous process. That process is the import graph of `app.js` plus the views it renders (`vscode`, `lemma`, `search`, `package`, `hierarchy`, `mathlib`, `newTheorem`, `markdown`, `mdList`). `http://localhost/lean/vscode` and `http://localhost/lean` are that process.
 - `parser/node.js` is also imported by the markdown parser in [client/parser](../client/parser/markdown.js). A change there needs the restart and `npm run build:vue`.
 - Formalization pipeline: deploys the site for a lemma whose path was created by the [Lemma](../Lemma/AGENTS.md) agent, with LaTeX rendered by the [client](../client/AGENTS.md) agent.
-- Everything else is inherited from the parent [lean](../AGENTS.md).
+- Everything else is inherited from the parent [root](../AGENTS.md).
