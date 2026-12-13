@@ -24,7 +24,7 @@ private lemma main
   [CountableMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Fintype 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ R : ℝ}
+  {γ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -32,8 +32,7 @@ private lemma main
   (h₀ : γ ∈ Set.Ico 0 1)
   (h_factor : M.IsConditionalProbability r s a)
   (h₁ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
-  (h₂ : sup[θ, sₜ, aₜ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₂ : sup[θ, sₜ, aₜ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞) :
 -- imply
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
     PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h_factor.htr.stage_eq t).aemeasurable⟩)
@@ -92,8 +91,8 @@ private lemma main
   have hMssup : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞ :=
     ⟨Ms, by rintro _ ⟨p, rfl⟩; exact hMs p.1 p.2⟩
   exact GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico
-    (M := M) h₀ h_stage hmeas (fun _ => Measurable.of_discrete) h₁ h₅sup hBdd hIntg hφ hMssup hR
+    (M := M) h₀ h_stage hmeas (fun _ => Measurable.of_discrete) h₁ h₅sup hBdd hIntg hφ hMssup
 
 
 -- created on 2023-04-07
--- updated on 2026-12-12
+-- updated on 2026-12-13

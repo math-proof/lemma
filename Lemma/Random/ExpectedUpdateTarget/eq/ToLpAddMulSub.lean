@@ -1,6 +1,6 @@
 import Class.Dynamics.QLearning
 import Lemma.Matrix.PMRP.eq.MulPPi
-import Lemma.Random.Sum.eq.One.of.ProbabilityMeasure
+import Lemma.Random.EqSum.ProbabilityMeasure
 import Initialize.Tactic.Attr.Basic
 open Finset Matrix Random
 
@@ -29,7 +29,7 @@ private lemma main
     rw [Fintype.sum_prod_type]
     refine sum_congr rfl fun s' _ => ?_
     simp only [PMRP.eq.MulPPi]
-    rw [← sum_mul, ← mul_sum, Sum.eq.One.of.ProbabilityMeasure, mul_one]
+    rw [← sum_mul, ← mul_sum, EqSum.ProbabilityMeasure, mul_one]
   rw [QLearningSpec.expected_update_target, Pi.add_apply, id, PiLp.add_apply, PiLp.toLp_apply]
   congr 1
   simp only [QLearningSpec.expected_update, WithLp.ofLp_sum, Finset.sum_apply, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul, QLearningSpec.update, hx, mul_ite, mul_one, mul_zero]
@@ -45,4 +45,4 @@ private lemma main
 
 
 -- created on 2026-09-26
--- updated on 2026-11-17
+-- updated on 2026-12-12

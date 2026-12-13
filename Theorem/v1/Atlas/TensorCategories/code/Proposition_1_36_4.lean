@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
-public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
 open scoped TensorProduct
 open CategoryTheory

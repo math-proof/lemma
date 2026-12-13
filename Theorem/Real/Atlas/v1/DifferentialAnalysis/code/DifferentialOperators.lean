@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.DifferentialAnalysis.code.DifferentialOperators.Part2
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
 
 public section
 
@@ -985,7 +986,8 @@ lemma schwartz_compSubConstCLM_continuous
   show (schwartzSeminormFamily ℂ E ℂ (k, n)) _ < ε
   rw [SchwartzMap.compSubConstCLM_sub_eq ψ x x₀]
   set φ := SchwartzMap.compSubConstCLM ℂ (x - x₀) ψ - ψ
-  have hbound := TemperedDistributions.SchwartzMap.seminorm_compSubConst_le ℂ k n φ x₀
+  have hbound := Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+    (𝕜 := ℂ) (k := k) (n := n) (φ := φ) (x := x₀)
   have hsup_bound : ((Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm ℂ m.1 m.2)) φ ≤
     C * ‖x - x₀‖ := by
     apply Seminorm.finset_sup_apply_le (by positivity)

@@ -35,7 +35,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Cor2344
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CyclotomicDVRInstances
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.CyclotomicRamification
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DedekindExtensions
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DedekindFactorization
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.DedekindFactorization
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DedekindProperties
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Def2213
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.DifferentDiscriminant

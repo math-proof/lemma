@@ -21,6 +21,7 @@ private lemma main
   apply SEq.of.SEq.SEq this
   apply SEq.of.Eq
   rw [EqGetMapRange]
+  rfl
 
 @[path]
 private lemma ndarray

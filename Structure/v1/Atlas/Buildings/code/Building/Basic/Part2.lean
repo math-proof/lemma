@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
-public import Theorem.Finset.Adjacent
+public import Lemma.Finset.Adjacent
 public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.Order.Zorn

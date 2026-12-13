@@ -303,7 +303,7 @@ private lemma main
         (((γ ^ (id : ℕ → ℕ)) ⬝ᵥ (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:])) •
           ∇[θ] Real.log (M.prob θ (s t) (a t)))) :=
     GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico
-      (M := M) h₀ h_factor.htr.stage_eq hπ hVm h₂π h₃π hBddπ hIntgπ hφ' hMssup hR
+      (M := M) h₀ h_factor.htr.stage_eq hπ hVm h₂π h₃π hBddπ hIntgπ hφ' hMssup
   -- rewrite V_δ sugar into pointwise residual form for dual conversion
   have hbaseexp :
     ∇[θ] 𝔼[r: M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r) =
@@ -412,4 +412,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

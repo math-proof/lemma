@@ -1,5 +1,5 @@
 import Lemma.Random.NeProb_Circ.NeProb.Measurable
-import Lemma.Random.SinglePSpace.of.AEMeasurable.Le
+import Lemma.Random.SinglePSpacePiGet_Slice.AEMeasurableGet_Slice_Pi.Le
 open MeasureTheory Random Fun
 
 
@@ -24,7 +24,7 @@ private lemma main
   (h : ℙ[π](x[:n] = «\sf{x}»[:n]) ≠ 0) :
 -- imply
   have : SinglePSpace π x[:t] :=
-    SinglePSpace.of.AEMeasurable.Le t ht ‹SinglePSpace π x[:n]›.aemeasurable
+    SinglePSpacePiGet_Slice.AEMeasurableGet_Slice_Pi.Le ht ‹SinglePSpace π x[:n]›.aemeasurable
   ℙ[π](x[:t] = «\sf{x}»[:t]) ≠ 0 := by
 -- proof
   intro hxt
@@ -34,7 +34,7 @@ private lemma main
   let x₀ : Ω → Fin n → α := (‹SinglePSpace π x[:n]›.aemeasurable).mk x[:n]
   have hx₀ : Measurable x₀ := ‹SinglePSpace π x[:n]›.aemeasurable.measurable_mk
   have : SinglePSpace π x₀ :=
-    SinglePSpace.of.Measurable hx₀
+    SinglePSpacePi.Measurable hx₀
   have hgx : g ∘ x[:n] = x[:t] := by
     funext ω i
     rfl

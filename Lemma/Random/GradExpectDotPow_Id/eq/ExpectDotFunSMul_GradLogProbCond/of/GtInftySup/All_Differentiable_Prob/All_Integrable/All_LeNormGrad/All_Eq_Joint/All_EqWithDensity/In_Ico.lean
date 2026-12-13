@@ -12,10 +12,10 @@ import Lemma.Random.AeAll_LeNorm_TSum_MulPowSubAddRMul_VkdVkdMulSub1DeltaBound.o
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
-import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
+import Lemma.Random.EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity
@@ -105,11 +105,11 @@ private lemma zero_V0
   have i1 := int_hist_mul M θ n (n + 1) hG hCG hclip hCclip
   have i2 := int_hist_mul M θ n (n + 2) hG hCG hfV hCV
   have i3 := int_hist_mul M θ n (n + 1) hG hCG hfV hCV
-  have k1 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k1 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hclip hCclip θ 1
-  have k2 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k2 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2
-  have k3 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k3 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 1
   have j1 := int_hist_mul M θ n n hG hCG k1.1 k1.2
   have j2 := int_hist_mul M θ n n hG hCG k2.1 k2.2
@@ -129,7 +129,7 @@ private lemma zero_V0
           M.Kf θ (fun z ↦ clip z.1 (-R) R) 1 (ω n) +
         γ * (Gh (Preorder.frestrictLe n ω) * M.Kf θ fV 2 (ω n)) -
         Gh (Preorder.frestrictLe n ω) * M.Kf θ fV 1 (ω n) = 0 := fun ω => by
-    have := SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity (M := M) h₀ hπ R θ (ω n)
+    have := EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01 (M := M) h₀ hπ R θ (ω n)
     calc
       _ = Gh (Preorder.frestrictLe n ω) *
           (M.Kf θ (fun z ↦ clip z.1 (-R) R) 1 (ω n) +
@@ -527,7 +527,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -539,8 +538,7 @@ private lemma main
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
-  (hMs : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hMs : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞) :
 -- imply
   have : ∀ θ', PSpace (M θ') (AsPathRV.path r) := fun _ =>
     PSpacePiPath.All_PSpacePi (fun t => ⟨(Random.Measurable.of.All_Eq.fst (r := r) (s := s) (a := a) h₁ t).aemeasurable⟩)
@@ -555,6 +553,9 @@ private lemma main
       (((γ ^ (id : ℕ → ℕ)) ⬝ᵥ (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:])) •
         ∇[θ] Real.log (M.prob θ (s t) (a t)))) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   have hInt := hIntg
   obtain ⟨Ms, hMsb⟩ := id hMs
   have hMsle : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms :=
@@ -846,7 +847,7 @@ private lemma main
           ((1 - γ)⁻¹ * ((3 / (1 - γ) - 1) * |R|)) * Ms := by
         have hbd0 :=
           AeAll_LeNorm_TSum_MulPowSubAddRMul_VkdVkdMulSub1DeltaBound.of.In_Ico.In_Ico.All_EqWithDensity
-            (M := M) h₀ h₁ h₀ hR θ
+            (M := M) h₀ h₁ h₀ θ
         filter_upwards [hbd0] with ω h
         dsimp only [F0]
         rw [norm_smul]
@@ -983,4 +984,4 @@ private lemma main
 
 
 -- created on 2023-04-13
--- updated on 2026-12-12
+-- updated on 2026-12-13

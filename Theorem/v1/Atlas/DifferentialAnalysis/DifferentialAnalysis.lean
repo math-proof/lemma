@@ -58,7 +58,7 @@ public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzSeminorms
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzSeminormsFix
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzSingularSupport
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslateContinuity
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SmoothPartitionOfUnity
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SmoothingOperators
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevDerivatives

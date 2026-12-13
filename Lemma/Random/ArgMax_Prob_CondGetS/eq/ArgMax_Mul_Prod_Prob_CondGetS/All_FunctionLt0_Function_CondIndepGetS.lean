@@ -75,16 +75,16 @@ private lemma main
   have : ∀ j : Fin m, Measurable y[j] :=
     fun j => (measurable_pi_apply j).comp ‹Fact (Measurable y[:m])›.out
   have : SinglePSpace π y[:m] :=
-    SinglePSpace.of.Measurable ‹Fact (Measurable y[:m])›.out
+    SinglePSpacePi.Measurable ‹Fact (Measurable y[:m])›.out
   have : ∀ i : Fin n, SinglePSpace π (x i) :=
-    fun i => SinglePSpace.of.Measurable
+    fun i => SinglePSpacePi.Measurable
       ((measurable_pi_apply i).comp ‹Fact (Measurable x[:n])›.out)
   have : ∀ i : Fin n, SinglePSpace π (x[i], show Ω → Fin m → β from y[:m]) :=
-    fun i => SinglePSpace.of.Measurable.Measurable
+    fun i => SinglePSpacePi
       ((measurable_pi_apply i).comp ‹Fact (Measurable x[:n])›.out)
       ‹Fact (Measurable y[:m])›.out
   have : ∀ (i : Fin n) (j : Fin m), SinglePSpace π (y[j], x[i]) :=
-    fun i j => SinglePSpace.of.Measurable.Measurable
+    fun i j => SinglePSpacePi
       ((measurable_pi_apply j).comp ‹Fact (Measurable y[:m])›.out)
       ((measurable_pi_apply i).comp ‹Fact (Measurable x[:n])›.out)
   max⁻¹[i : Fin n] (ℙ[π](x[i] = «\sf{x}»[i] | y[:m] = «\sf{y}»[:m]) : ℝ) =

@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Lec3OpenImmersion
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Lec3OpenImmersion
 open TopologicalSpace Set
 
 
@@ -8,25 +8,27 @@ open TopologicalSpace Set
 [isIrreducibleComponent_iff_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3OpenImmersion.lean)
 -/
 @[path]
-lemma isIrreducibleComponent_iff_mem
+private lemma main
   [TopologicalSpace X]
   {s : Set X} :
 -- imply
   IsIrreducibleComponent s ↔ s ∈ irreducibleComponents X := by
 -- proof
   rw [irreducibleComponents_eq_maximals_closed]
-  simp only [Maximal, Set.mem_setOf_eq]
+  simp only [Maximal, Set.mem_ofPred_eq]
   constructor
-  · intro ⟨hc, hi, hmax⟩
+  ·
+    intro ⟨hc, hi, hmax⟩
     exact ⟨⟨hc, hi⟩, fun t ⟨htc, hti⟩ hst => (hmax t htc hti hst).le⟩
-  · intro ⟨⟨hc, hi⟩, hmax⟩
+  ·
+    intro ⟨⟨hc, hi⟩, hmax⟩
     exact ⟨hc, hi, fun t htc hti hst => le_antisymm (hmax ⟨htc, hti⟩ hst) hst⟩
 
 /--
 [IsIrreducibleComponent.isClosed](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3OpenImmersion.lean)
 -/
 @[path]
-lemma IsIrreducibleComponent.isClosed
+private lemma isClosed
   [TopologicalSpace X]
   {s : Set X}
 -- given
@@ -40,7 +42,7 @@ lemma IsIrreducibleComponent.isClosed
 [IsIrreducibleComponent.isIrreducible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3OpenImmersion.lean)
 -/
 @[path]
-lemma IsIrreducibleComponent.isIrreducible
+private lemma isIrreducible
   [TopologicalSpace X]
   {s : Set X}
 -- given
@@ -54,7 +56,7 @@ lemma IsIrreducibleComponent.isIrreducible
 [IsIrreducibleComponent.eq_of_subset](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3OpenImmersion.lean)
 -/
 @[path]
-lemma IsIrreducibleComponent.eq_of_subset
+private lemma eq_of_subset
   [TopologicalSpace X]
   {s t : Set X}
 -- given
@@ -71,15 +73,16 @@ lemma IsIrreducibleComponent.eq_of_subset
 [exists_isIrreducibleComponent_of_mem](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Lec3OpenImmersion.lean)
 -/
 @[path]
-lemma exists_isIrreducibleComponent_of_mem
+private lemma exists_isIrreducibleComponent_of_mem
   [TopologicalSpace X]
   {x : X} :
 -- imply
   ∃ s : Set X, IsIrreducibleComponent s ∧ x ∈ s :=
 -- proof
   ⟨irreducibleComponent x,
-    (isIrreducibleComponent_iff_mem _).mpr (irreducibleComponent_mem_irreducibleComponents x),
+    (main (s := irreducibleComponent x)).mpr (irreducibleComponent_mem_irreducibleComponents x),
     mem_irreducibleComponent⟩
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-13

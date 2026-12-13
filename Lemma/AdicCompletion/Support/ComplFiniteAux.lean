@@ -1,6 +1,6 @@
 import Mathlib
-import Lemma.AdicCompletion.RingHom.eq.of.Map.MaximalIdeal.le.of.forall.Apply.AlgebraMap.eq
-import Lemma.AdicCompletion.exists.RingEquiv.of.IsLocalization.AtPrime.of.IsMaximal
+import Lemma.AdicCompletion.Eq.All_Eq.All_In_MaximalIdeal.All_In_MaximalIdeal.FunctionAdicCompletionMaximalIdeal
+import Lemma.AdicCompletion.Any_All
 
 open IsLocalRing
 open scoped TensorProduct Pointwise

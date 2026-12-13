@@ -1,5 +1,5 @@
 import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
-import Lemma.Random.SinglePSpace.of.Measurable
+import Lemma.Random.SinglePSpacePi.Measurable
 import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Notation.Probability.JointRv
 open ProbabilityTheory MeasureTheory Measure Random
@@ -38,11 +38,11 @@ private lemma main
   have hγ : ReferenceMeasure.measure (α := γ) = Measure.count :=
     CountableMeasure.measure_eq_count
   have hPxyz : SinglePSpace π (x, y, z) :=
-    SinglePSpace.of.Measurable (hx.prodMk (hy.prodMk hz))
+    SinglePSpacePi.Measurable (hx.prodMk (hy.prodMk hz))
   have hPyz : SinglePSpace π (y, z) :=
-    SinglePSpace.of.Measurable (hy.prodMk hz)
+    SinglePSpacePi.Measurable (hy.prodMk hz)
   have hPxz : SinglePSpace π (x, z) :=
-    SinglePSpace.of.Measurable (hx.prodMk hz)
+    SinglePSpacePi.Measurable (hx.prodMk hz)
   have h := All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable hx hy hz hPxyz h₀
   simp only [hα, hβ, hγ, ae_count_iff] at h
   have h := h u v w
@@ -53,7 +53,7 @@ private lemma main
     ℙ[π](x = u | (y, z) = (v, w)) =
       π (x ⁻¹' {u} ∩ (y, z) ⁻¹' {(v, w)}) / π ((y, z) ⁻¹' {(v, w)}) := by
     have : SinglePSpace π (x, show Ω → β × γ from (y, z)) :=
-      SinglePSpace.of.Measurable (hx.prodMk (hy.prodMk hz))
+      SinglePSpacePi.Measurable (hx.prodMk (hy.prodMk hz))
     exact Prob_Cond.eq.Div.SinglePSpacePi inferInstance u (v, w)
   have hdiv₂ :
     ℙ[π](x = u | z = w) = π (x ⁻¹' {u} ∩ z ⁻¹' {w}) / π (z ⁻¹' {w}) := by

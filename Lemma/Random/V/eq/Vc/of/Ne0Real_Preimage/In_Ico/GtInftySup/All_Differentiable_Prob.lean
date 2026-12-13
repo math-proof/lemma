@@ -1,5 +1,5 @@
 import Lemma.Random.Differentiable_RealPreimageS.of.All_LeIntegral.All_Integrable.All_LeNormFderiv.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
-import Lemma.Random.V.eq.V0.of.Ne0Real_Preimage.In_Ico
+import Lemma.Random.V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01
 import Syntax.Order.Sup
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random
@@ -46,8 +46,8 @@ private lemma main
   filter_upwards [hc.eventually_ne h₄] with θ' ht
   have ht' : (M θ').real ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω t).2.1) ⁻¹' {sₜ}) ≠ 0 := by
     simpa [hs] using ht
-  exact V.eq.V0.of.Ne0Real_Preimage.In_Ico (M := M) h₀ ht' hR
+  exact V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01 (M := M) h₀ ht' hR
 
 
 -- created on 2026-10-06
--- updated on 2026-12-11
+-- updated on 2026-12-12

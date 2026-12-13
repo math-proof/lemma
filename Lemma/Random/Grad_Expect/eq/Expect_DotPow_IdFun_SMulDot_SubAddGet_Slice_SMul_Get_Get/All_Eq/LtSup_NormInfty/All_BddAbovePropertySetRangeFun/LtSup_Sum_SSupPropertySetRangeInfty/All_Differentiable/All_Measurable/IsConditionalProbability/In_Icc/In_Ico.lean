@@ -21,7 +21,7 @@ private lemma main
   [CountableMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Fintype 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -29,14 +29,12 @@ private lemma main
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ℓ ∈ Set.Icc 0 1)
   (h_factor : M.IsConditionalProbability r s a)
-  (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (h₂ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
+  (hπ : ∀ θ, Measurable (fun (sₜ, aₜ) => M.prob θ sₜ aₜ))
+  (hφ : StronglyMeasurable (fun (sₜ, aₜ) => ∇[θ] Real.log (M.prob θ sₜ aₜ)))
   (h₃ : sup[sₜ] (∑ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) < ∞)
-  (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
-  (hφ : StronglyMeasurable
-    (fun z : 𝒮 × 𝒜 => ∇[θ] Real.log (M.prob θ z.1 z.2)))
-  (hMs : sup[y, u] ‖∇[θ] Real.log (M.prob θ y u)‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hBdd : ∀ sₜ aₜ, sup[θ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
+  (hMs : sup[sₜ, aₜ] ‖∇[θ] Real.log (M.prob θ sₜ aₜ)‖ < ∞) :
 -- imply
   letI : M.IsPolicyTrajectory r s a := h_factor.htr
   letI : M.AbsContJointAS a s := h_factor.haj
@@ -89,6 +87,7 @@ private lemma main
   have hBddP : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = aₜ | s[0] = sₜ) : ℝ)‖) := by
     intro sₜ aₜ
     simpa [hnorm sₜ aₜ] using hBdd sₜ aₜ
+  obtain ⟨R, hR⟩ := M.toStochasticMDP.reward_bdd
   apply Grad_Expect.eq.Expect_DotPow_IdFun_SMulDotGrad_LogProb.All_Eq.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.All_Measurable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico
     (M := M) h₀ h₁ h_factor hπ hVm
     (fun t sb ab =>

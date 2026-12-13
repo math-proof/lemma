@@ -1,5 +1,5 @@
 import Lemma.Random.NormClip.le.Abs_R
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 
 
@@ -29,10 +29,10 @@ private lemma main
   have h :=
     norm_integral_le_of_norm_le_const (μ := M.stageK θ y)
       (Filter.Eventually.of_forall
-        (StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        (StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
           (M := M) hclip hbound θ j).2)
   rwa [Measure.real, measure_univ, ENNReal.toReal_one, mul_one] at h
 
 
 -- created on 2026-10-07
--- updated on 2026-11-18
+-- updated on 2026-12-12

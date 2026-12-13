@@ -36,7 +36,7 @@ private lemma avg_Kf_clip
     simpa [clipf, Model.Kf, Model.Wkd, Model.rkd, smul_eq_mul] using e
   | succ j ih =>
     have hKf :=
-      StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ j
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
       fun θ' => (inferInstance : StochasticPolicy M.toPolicy).measurable_π θ'
@@ -96,7 +96,7 @@ private lemma Kf_succ_eq_Wkd
   have hC : ∀ w : ℝ × 𝒮 × 𝒜, ‖clipf w‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j
   rw [Kf.eq.Integral.All_EqWithDensity (M := M) (f := clipf) θ j z]
   have hInt : Integrable (M.Kf θ clipf j) ((M.trans z.2).toMeasure.bind (M.stageK θ)) :=
@@ -368,7 +368,7 @@ private lemma main
       refine ite_congr ?_ (fun _ => rfl) (fun _ => rfl)
       simp [Preorder.frestrictLe_apply]
     have hKf :=
-      StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ k
     have hpull : ∫ ω, (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * clipf (ω k) ∂(M θ) =
         (M θ).real B * ∫ ρ, M.Kf θ clipf k (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
@@ -434,7 +434,7 @@ private lemma main
     have hpt : ∀ ρ, ‖M.Kf θ clipf k (ρ, sₜ, aₜ)‖ ≤ |R| := by
       intro ρ
       have hKf :=
-        StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ k
       simpa [norm_norm] using hKf.2 (ρ, sₜ, aₜ)
     have hle := norm_integral_le_of_norm_le_const (μ := M.reward (sₜ, aₜ)) (C := |R|)

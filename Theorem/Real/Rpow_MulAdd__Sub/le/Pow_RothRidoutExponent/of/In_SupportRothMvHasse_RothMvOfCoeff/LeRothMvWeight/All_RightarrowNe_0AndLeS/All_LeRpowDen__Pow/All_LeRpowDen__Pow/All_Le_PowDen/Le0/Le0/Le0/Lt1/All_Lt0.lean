@@ -6,7 +6,7 @@ public import Lemma.Fin.RothMvWeight.ge.Zero.of.RothMvIndex
 public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 public import Lemma.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
 public import Lemma.Real.Prod_MulPowRpowDenPowRpowDenSub.le.Pow_RothRidoutExponent.of.All_LeRpowDenPow.All_LeRpowDenPow.RothMvIndex
-public import Theorem.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
+public import Lemma.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
 public import Theorem.Real.RothFiniteDeps
 open MathlibExt.NumberTheory.RothAuxiliary
 open MvPolynomial Fin Real
@@ -116,8 +116,9 @@ private theorem main
       Real.rpow_le_rpow_of_exponent_le hQ.le hexp
     _ ≤ ∏ h, (Real.rpow ((q h).den : ℝ) (μ l)) ^ k h *
         (Real.rpow ((q h).den : ℝ) (ν l)) ^ (r h - k h) :=
-      Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
-        Q (μ l) (ν l) q r k (by linarith) hr hμ hν hpower hkbound
+      Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
+        (Q := Q) (μ := μ l) (ν := ν l) (q := q) (r := r) (k := k)
+        (by linarith) hr hμ hν hpower hkbound
     _ ≤ (p l : ℝ) ^ rothRidoutExponent r a b k l :=
       Prod_MulPowRpowDenPowRpowDenSub.le.Pow_RothRidoutExponent.of.All_LeRpowDenPow.All_LeRpowDenPow.RothMvIndex
         p q r a b μ ν k l ha hb

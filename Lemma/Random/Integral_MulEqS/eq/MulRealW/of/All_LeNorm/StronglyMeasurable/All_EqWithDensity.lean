@@ -1,6 +1,6 @@
 import Lemma.Random.Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral_MulEqS.eq.MulRealPreimageSIntegral.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Real.Norm_1.le.One
 import Lemma.Real.StronglyMeasurable_Eq12
 import Class.Dynamics.MarkovDecisionProcess
@@ -35,7 +35,7 @@ private lemma main
     (M θ).real (s t ⁻¹' {sₜ}) * ∫ z, M.Kf θ f j z ∂(M.stageK θ sₜ) := by
 -- proof
   obtain rfl : s = fun t ω ↦ (ω t).2.1 := funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₀ t) ω)).symm
-  have hK := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have hK := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) h₁ h₂ θ j
   exact (Integral_Mul.eq.Integral_Mul_Kf.All_LeNorm_CG.StronglyMeasurable.All_LeNorm.StronglyMeasurable
     (M := M) h₁ h₂ (Real.StronglyMeasurable_Eq12 sₜ) Norm_1.le.One θ t j).trans
@@ -44,4 +44,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-11-18
+-- updated on 2026-12-12

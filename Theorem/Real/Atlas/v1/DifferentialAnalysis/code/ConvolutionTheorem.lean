@@ -78,7 +78,8 @@ lemma tempDistSchwartzConv_polynomial_growth
     (1 + ‖x‖) ^ k * 2 ^ k * ↑C_φ := by
     apply Seminorm.finset_sup_apply_le (by positivity)
     intro m hm
-    have hbound := TemperedDistributions.SchwartzMap.seminorm_compSubConst_le ℂ m.1 m.2 φ x
+    have hbound := Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+      (𝕜 := ℂ) (k := m.1) (n := m.2) (φ := φ) (x := x)
     have hm1_le : m.1 ≤ k := Finset.le_sup (f := fun m => m.1) hm
     have h1x : 1 ≤ 1 + ‖x‖ := le_add_of_nonneg_right (norm_nonneg _)
     have hCφ_le : (Finset.Iic (m.1, m.2)).sup

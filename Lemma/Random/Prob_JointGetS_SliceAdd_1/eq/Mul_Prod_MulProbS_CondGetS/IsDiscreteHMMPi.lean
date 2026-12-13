@@ -56,13 +56,13 @@ private lemma mdp
   (t : ℕ) :
 -- imply
   have : ∀ i : ℕ, SinglePSpace π s[i] := fun i =>
-    SinglePSpace.of.Measurable (hs i)
+    SinglePSpacePi.Measurable (hs i)
   have : ∀ i j : ℕ, SinglePSpace π (a[i], s[j]) := fun i j =>
-    SinglePSpace.of.Measurable.Measurable (ha i) (hs j)
+    SinglePSpacePi (ha i) (hs j)
   have : ∀ i : ℕ, SinglePSpace π (s[i + 1], s[i], a[i]) := fun i =>
-    SinglePSpace.of.Measurable.Measurable (hs (i + 1)) ((hs i).prodMk (ha i))
+    SinglePSpacePi (hs (i + 1)) ((hs i).prodMk (ha i))
   have : ∀ n, SinglePSpace π (s[:n + 1], a[:n]) := fun _ =>
-    SinglePSpace.of.All_Measurable.All_Measurable hs ha
+    SinglePSpacePiGet_Slice_Get.All_Measurable.All_Measurable hs ha
   ℙ[π](s[:t + 1] = «\sf{s}»[:t + 1] ∧ a[:t] = «\sf{a}»[:t]) =
     ℙ[π](s[0] = «\sf{s}»[0])
       * ∏ i < t,

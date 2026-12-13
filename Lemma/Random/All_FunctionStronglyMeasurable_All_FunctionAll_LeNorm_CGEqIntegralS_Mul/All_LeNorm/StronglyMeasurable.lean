@@ -1,5 +1,5 @@
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Kf.eq.Integral.All_EqWithDensity
 import Class.Dynamics.MarkovDecisionProcess
 import Instance.Dynamics.PolicyTrajectory
@@ -37,7 +37,7 @@ private lemma main
     have e : n + (j + 1) = n + 1 + j := by omega
     rw [e]
     refine h₁.trans ?_
-    have hKf := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    have hKf := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j
     refine (Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
       (M := M) (n := n) hG hCG hKf.1 hKf.2 θ).trans ?_
@@ -45,4 +45,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-11-18
+-- updated on 2026-12-12

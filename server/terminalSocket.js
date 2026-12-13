@@ -5,8 +5,10 @@
  * resize frame `[1, cols_hi, cols_lo, rows_hi, rows_lo]`. A JSON text frame
  * `{"type":"attach","offset":N}` resumes output at byte N. Legacy clients can
  * send `{"type":"attach","replay":true}` for a full retained replay.
+ * `{"type":"redraw"}` requests a foreground application repaint.
  *
- * Server browser frames are raw output bytes. A text resync frame announces
+ * Server browser frames are raw output bytes. A text ready frame advertises
+ * redraw support after attach. A text resync frame announces
  * the retained starting offset before replay. The text control frame
  * `{"type":"exit","reason":...}` tells the client the shell actually ended.
  */
@@ -17,6 +19,8 @@ import {
   TERMINAL_FRAME,
   validTerminalSessionId,
 } from './terminalSession.js';
+
+const REDRAW_DELAY_MS = 250;
 
 export async function attachTerminalPty(ws, req) {
   let url;
@@ -37,6 +41,46 @@ export async function attachTerminalPty(ws, req) {
   let upstream = null;
   let drainTimer = null;
   let attached = false;
+  let viewport = { cols, rows };
+  let redrawTimer = null;
+  let nudged = false;
+
+  function resizeUpstream(size) {
+    upstream.write(encodeTerminalFrame(TERMINAL_FRAME.RESIZE, JSON.stringify(size)));
+  }
+
+  function detachUpstream() {
+    clearTimeout(redrawTimer);
+    redrawTimer = null;
+    if (!upstream || !upstream.writable) return;
+    // A view can disconnect during the nudge. Restore the real size before
+    // closing the helper connection so the shared shell keeps its viewport.
+    if (nudged) {
+      nudged = false;
+      upstream.end(encodeTerminalFrame(TERMINAL_FRAME.RESIZE, JSON.stringify(viewport)));
+    } else {
+      upstream.destroy();
+    }
+  }
+
+  function requestRedraw() {
+    if (!attached || closed || !upstream?.writable || redrawTimer) return;
+    // This also works with detached helpers that predate the redraw control.
+    // Leave time for their original resync nudge, then hold the new size long
+    // enough for ncurses to observe it before restoring the requested size.
+    redrawTimer = setTimeout(() => {
+      if (closed || !upstream?.writable) return;
+      const rows = viewport.rows > 6 ? viewport.rows - 1 : viewport.rows + 1;
+      resizeUpstream({ cols: viewport.cols, rows });
+      nudged = true;
+      redrawTimer = setTimeout(() => {
+        redrawTimer = null;
+        if (!closed && upstream?.writable) resizeUpstream(viewport);
+        nudged = false;
+      }, REDRAW_DELAY_MS);
+    }, REDRAW_DELAY_MS);
+  }
+
   ws.on('message', (msg, isBinary) => {
     if (closed) return;
     if (!upstream) { pending.push([msg, isBinary]); return; }
@@ -46,12 +90,12 @@ export async function attachTerminalPty(ws, req) {
     // Detach only. The helper keeps the shell and its output ring alive.
     closed = true;
     if (drainTimer) clearInterval(drainTimer);
-    try { upstream?.destroy(); } catch { /* noop */ }
+    detachUpstream();
   });
   ws.on('error', () => {
     closed = true;
     if (drainTimer) clearInterval(drainTimer);
-    try { upstream?.destroy(); } catch { /* noop */ }
+    detachUpstream();
   });
 
   try {
@@ -67,7 +111,7 @@ export async function attachTerminalPty(ws, req) {
     if (closed) return;
     closed = true;
     if (drainTimer) clearInterval(drainTimer);
-    try { upstream.destroy(); } catch { /* noop */ }
+    detachUpstream();
     try { ws.close(); } catch { /* noop */ }
   };
 
@@ -79,7 +123,10 @@ export async function attachTerminalPty(ws, req) {
         if (ws.bufferedAmount > 256 * 1024) upstream.pause();
       } catch { closeBoth(); }
     } else if (type === TERMINAL_FRAME.RESYNC && attached) {
-      try { ws.send(payload.toString('utf8')); } catch { closeBoth(); }
+      try {
+        ws.send(payload.toString('utf8'));
+        requestRedraw();
+      } catch { closeBoth(); }
     } else if (type === TERMINAL_FRAME.EXIT) {
       let reason = 'pty exited';
       try { reason = JSON.parse(payload.toString('utf8')).reason || reason; } catch { /* noop */ }
@@ -114,13 +161,23 @@ export async function attachTerminalPty(ws, req) {
           }
           upstream.write(encodeTerminalFrame(TERMINAL_FRAME.ATTACH, JSON.stringify(hello)));
           attached = true;
+          if (ws.readyState === 1) ws.send(JSON.stringify({ type: 'ready', redraw: true }));
+          return;
+        }
+        if (control.type === 'redraw') {
+          requestRedraw();
           return;
         }
       } catch { /* not JSON: treat as keystrokes */ }
     }
     if (Buffer.isBuffer(msg) && msg.length === 5 && msg[0] === 1) {
       const next = { cols: msg.readUInt16BE(1), rows: msg.readUInt16BE(3) };
-      upstream.write(encodeTerminalFrame(TERMINAL_FRAME.RESIZE, JSON.stringify(next)));
+      if (viewport.cols >= 20 && viewport.rows >= 6 && (next.cols < 20 || next.rows < 6)) return;
+      viewport = {
+        cols: Math.max(2, Math.min(300, next.cols || cols)),
+        rows: Math.max(2, Math.min(200, next.rows || rows)),
+      };
+      if (!nudged) resizeUpstream(viewport);
       return;
     }
     try { upstream.write(encodeTerminalFrame(TERMINAL_FRAME.INPUT, msg)); } catch { /* noop */ }

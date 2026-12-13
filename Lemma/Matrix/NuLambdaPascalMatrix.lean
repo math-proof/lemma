@@ -1,123 +1,170 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.NuLambdaPascalMatrix
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.LinearAlgebra.Matrix.NuLambdaPascalMatrix
+public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open scoped BigOperators
 open MetaMathlibExt
 
 
-namespace MetaMathlibExt
-
-/--
-[IsNuLambdaPascalMatrix.finite_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
--/
-@[path]
-lemma IsNuLambdaPascalMatrix.finite_support
-  {N n : ℕ}
-  {nu lam : ℂ}
-  {beta : Fin N → ℂ}
+public abbrev MetaMathlibExt.IsNuLambdaPascalMatrix.finite_support
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
   {S : ℕ → ℕ → ℂ}
-  {i j : ℕ}
 -- given
-  (hn : 0 < n)
-  (h : IsNuLambdaPascalMatrix N n nu lam beta S hn)
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
   (hij : 2 * n ≤ i ∨ 2 * n ≤ j) :
 -- imply
   S i j = 0 :=
 -- proof
   h.1 i j hij
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
-/--
-[IsNuLambdaPascalMatrix.skew](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
--/
-@[path]
-lemma IsNuLambdaPascalMatrix.skew
-  {N n : ℕ}
-  {nu lam : ℂ}
-  {beta : Fin N → ℂ}
+public abbrev MetaMathlibExt.IsNuLambdaPascalMatrix.skew
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
   {S : ℕ → ℕ → ℂ}
-  {i j : ℕ}
 -- given
-  (hn : 0 < n)
-  (h : IsNuLambdaPascalMatrix N n nu lam beta S hn) :
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn) :
 -- imply
   S i j = -S j i :=
 -- proof
   h.2.1 i j
 
-end MetaMathlibExt
-
-namespace MetaMathlibExt
-
-/--
-[IsNuLambdaPascalMatrix.corner](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
--/
-@[path]
-lemma IsNuLambdaPascalMatrix.corner
+public abbrev MetaMathlibExt.IsNuLambdaPascalMatrix.corner
   {N n : ℕ}
-  {nu lam : ℂ}
-  {beta : Fin N → ℂ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
   {S : ℕ → ℕ → ℂ}
 -- given
-  (hn : 0 < n)
-  (h : IsNuLambdaPascalMatrix N n nu lam beta S hn) :
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn) :
 -- imply
   S (2 * n - 2) (2 * n - 1) = 1 :=
 -- proof
   h.2.2.1
 
-end MetaMathlibExt
+public abbrev MetaMathlibExt.IsNuLambdaPascalMatrix.last_column
+  {N n j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
+  {S : ℕ → ℕ → ℂ}
+-- given
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
+  (hj : j < 2 * n - 2) :
+-- imply
+  S j (2 * n - 1) = ∑ t : Fin N, β[t] * S (j + t.val + 1) (2 * n - 1) :=
+-- proof
+  h.2.2.2.1 j hj
 
-namespace MetaMathlibExt
+public abbrev MetaMathlibExt.IsNuLambdaPascalMatrix.interior
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
+  {S : ℕ → ℕ → ℂ}
+-- given
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
+  (hi : i < 2 * n - 1)
+  (hj : j < 2 * n - 1) :
+-- imply
+  S i j = l * S (i + 1) (j + 1) + ν * (S (i + 1) j + S i (j + 1)) :=
+-- proof
+  h.2.2.2.2 i j hi hj
+
+
+/--
+[IsNuLambdaPascalMatrix.finite_support](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
+-/
+@[path]
+private lemma main
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
+  {S : ℕ → ℕ → ℂ}
+-- given
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
+  (hij : 2 * n ≤ i ∨ 2 * n ≤ j) :
+-- imply
+  S i j = 0 :=
+-- proof
+  _root_.MetaMathlibExt.IsNuLambdaPascalMatrix.finite_support hn h hij
+
+/--
+[IsNuLambdaPascalMatrix.skew](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
+-/
+@[path]
+private lemma skew
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
+  {S : ℕ → ℕ → ℂ}
+-- given
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn) :
+-- imply
+  S i j = -S j i :=
+-- proof
+  _root_.MetaMathlibExt.IsNuLambdaPascalMatrix.skew hn h
+
+/--
+[IsNuLambdaPascalMatrix.corner](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
+-/
+@[path]
+private lemma corner
+  {N n : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
+  {S : ℕ → ℕ → ℂ}
+-- given
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn) :
+-- imply
+  S (2 * n - 2) (2 * n - 1) = 1 :=
+-- proof
+  _root_.MetaMathlibExt.IsNuLambdaPascalMatrix.corner hn h
 
 /--
 [IsNuLambdaPascalMatrix.last_column](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
 -/
 @[path]
-lemma IsNuLambdaPascalMatrix.last_column
-  {N n : ℕ}
-  {nu lam : ℂ}
-  {beta : Fin N → ℂ}
+private lemma last_column
+  {N n j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
   {S : ℕ → ℕ → ℂ}
-  {j : ℕ}
 -- given
-  (hn : 0 < n)
-  (h : IsNuLambdaPascalMatrix N n nu lam beta S hn)
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
   (hj : j < 2 * n - 2) :
 -- imply
-  S j (2 * n - 1) = ∑ t : Fin N, beta t * S (j + t.val + 1) (2 * n - 1) :=
+  S j (2 * n - 1) = ∑ t : Fin N, β[t] * S (j + t.val + 1) (2 * n - 1) :=
 -- proof
-  h.2.2.2.1 j hj
-
-end MetaMathlibExt
-
-namespace MetaMathlibExt
+  _root_.MetaMathlibExt.IsNuLambdaPascalMatrix.last_column hn h hj
 
 /--
 [IsNuLambdaPascalMatrix.interior](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/Matrix/NuLambdaPascalMatrix.lean)
 -/
 @[path]
-lemma IsNuLambdaPascalMatrix.interior
-  {N n : ℕ}
-  {nu lam : ℂ}
-  {beta : Fin N → ℂ}
+private lemma interior_recurrence
+  {N n i j : ℕ}
+  {ν l : ℂ}
+  {β : Fin N → ℂ}
   {S : ℕ → ℕ → ℂ}
-  {i j : ℕ}
 -- given
-  (hn : 0 < n)
-  (h : IsNuLambdaPascalMatrix N n nu lam beta S hn)
+  (hn : n > 0)
+  (h : IsNuLambdaPascalMatrix N n ν l β S hn)
   (hi : i < 2 * n - 1)
   (hj : j < 2 * n - 1) :
 -- imply
-  S i j = lam * S (i + 1) (j + 1) + nu * (S (i + 1) j + S i (j + 1)) :=
+  S i j = l * S (i + 1) (j + 1) + ν * (S (i + 1) j + S i (j + 1)) :=
 -- proof
-  h.2.2.2.2 i j hi hj
-
-end MetaMathlibExt
+  _root_.MetaMathlibExt.IsNuLambdaPascalMatrix.interior hn h hi hj
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

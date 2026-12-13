@@ -37,5 +37,9 @@ group isomorphism, identifying the Weyl group $W$ of the Coxeter system with the
 quotient $N/T$ of the BN-pair. -/
 noncomputable def BNPair.quotientIso :
     bp.N ⧸ (bp.T.subgroupOf bp.N) ≃* M.Group :=
-  MulEquiv.ofBijective bp.quotientToW bp.quotientToW_bijective
+  (QuotientGroup.quotientMulEquivOfEq (by
+    ext ⟨x, hx⟩
+    simp only [Subgroup.mem_subgroupOf, MonoidHom.mem_ker]
+    exact (bp.π_ker ⟨x, hx⟩).symm)).trans
+    (QuotientGroup.quotientKerEquivOfSurjective bp.π bp.π_surj)
 

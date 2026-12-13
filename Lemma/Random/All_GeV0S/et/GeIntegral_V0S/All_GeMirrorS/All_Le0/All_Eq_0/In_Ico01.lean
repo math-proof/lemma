@@ -1,4 +1,4 @@
-import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
+import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.MeasurableRkd
@@ -150,7 +150,7 @@ private lemma main
   have hVQ : ∀ κ x, M.V0 R κ γ x = backup κ κ x := by
     intro κ sₜ
     have hBell :=
-      Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob (M := M) hπm hγ R κ sₜ
+      V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob (M := M) hπm hγ R κ sₜ
     have hr : Integrable (fun aₜ => M.prob κ sₜ aₜ * M.rkd R sₜ aₜ)
         ReferenceMeasure.measure :=
       hmulI sₜ ((MeasurableRkd (M := M) R).comp measurable_prodMk_left)

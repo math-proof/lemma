@@ -181,12 +181,14 @@ function runWorker(sid, cols, rows) {
     ...process.env,
     TERM: 'xterm-256color',
     COLORTERM: 'truecolor',
-    COLUMNS: String(cols),
-    LINES: String(rows),
     GIT_PAGER: 'cat',
     LANG: process.env.LANG || 'C.UTF-8',
     LC_ALL: process.env.LC_ALL || 'C.UTF-8',
   };
+  // ncurses treats exported dimensions as overrides and can ignore the PTY
+  // window size even after SIGWINCH. Only the PTY should supply these values.
+  delete env.COLUMNS;
+  delete env.LINES;
   const shell = process.env.SHELL || '/bin/bash';
   const child = spawn('script', ['-qefc', `exec ${shell} -il`, '/dev/null'], {
     cwd: REPO_ROOT,

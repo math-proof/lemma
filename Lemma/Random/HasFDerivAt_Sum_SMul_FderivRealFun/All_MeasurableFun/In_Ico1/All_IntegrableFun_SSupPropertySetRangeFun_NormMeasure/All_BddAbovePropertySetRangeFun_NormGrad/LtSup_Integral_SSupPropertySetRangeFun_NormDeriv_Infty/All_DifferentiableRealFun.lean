@@ -1,7 +1,7 @@
 import Syntax.Order.Sup
 import Mathlib.Analysis.Calculus.SmoothSeries
 import Lemma.Random.DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
-import Lemma.Random.Summable_MulPowWkd.of.In_Ico
+import Lemma.Random.SummableFun_Mul_Wkd.In_Ico01
 open MeasureTheory PolicyGradient Random Set
 
 
@@ -51,8 +51,8 @@ private lemma main
   apply hasFDerivAt_tsum hsum
     (fun k θ => ((hW k).1 θ).hasFDerivAt.const_mul (γ ^ k))
     hnorm
-    (Summable_MulPowWkd.of.In_Ico (M := M) h₂ R θ sₜ) θ
+    (SummableFun_Mul_Wkd.In_Ico01 (M := M) h₂ R θ sₜ) θ
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-12

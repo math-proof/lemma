@@ -1,6 +1,7 @@
-import Lemma.Random.SinglePSpace.of.All_Measurable.All_Measurable
+import Lemma.Random.SinglePSpacePiGet_Slice_Get.All_Measurable.All_Measurable
 import Lemma.Random.Eq_Mul_MulDivS.Eq_Mul.Eq_Mul.Subset
 import Lemma.Random.Mul.CondIndep.Measurable.Measurable.Measurable
+import Lemma.Random.SinglePSpacePi
 open MeasureTheory Random
 
 
@@ -20,13 +21,13 @@ private lemma main
     s (t + 1) ⟂ᵢ[π] (s[:t], a[:t]) | (s t, a t)) :
 -- imply
   have : ∀ i, SinglePSpace π (s i) := fun i =>
-    SinglePSpace.of.Measurable (hs i)
+    SinglePSpacePi.Measurable (hs i)
   have : ∀ i j, SinglePSpace π (a i, s j) := fun i j =>
-    SinglePSpace.of.Measurable.Measurable (ha i) (hs j)
+    SinglePSpacePi (ha i) (hs j)
   have : ∀ i, SinglePSpace π (s (i + 1), s i, a i) := fun i =>
-    SinglePSpace.of.Measurable.Measurable (hs (i + 1)) ((hs i).prodMk (ha i))
+    SinglePSpacePi (hs (i + 1)) ((hs i).prodMk (ha i))
   have : ∀ n, SinglePSpace π (s[:n + 1], a[:n]) := fun _ =>
-    SinglePSpace.of.All_Measurable.All_Measurable hs ha
+    SinglePSpacePiGet_Slice_Get.All_Measurable.All_Measurable hs ha
   ℙ[π](s[:0 + 1] = «\sf{s}»[:0 + 1] ∧ a[:0] = «\sf{a}»[:0]) = ℙ[π]((s 0) = «\sf{s}» 0) ∧
     ∀ t : ℕ, ℙ[π](s[:t + 1 + 1] = «\sf{s}»[:t + 1 + 1] ∧ a[:t + 1] = «\sf{a}»[:t + 1]) =
       ℙ[π](s[:t + 1] = «\sf{s}»[:t + 1] ∧ a[:t] = «\sf{a}»[:t]) *

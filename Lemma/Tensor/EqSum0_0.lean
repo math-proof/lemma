@@ -40,5 +40,44 @@ private lemma main
   ·
     simp [ProdEraseIdx.eq.MulProdS]
 
+@[path]
+private lemma ndarray
+  [AddZeroClass α]
+-- given
+  (s : List ℕ)
+  (d : ℕ) :
+-- imply
+  (0 : NDArray α s).sum d = 0 := by
+-- proof
+  have hgo : ∀ (k : ℕ) (f : Fin k → α), (∀ i : Fin k, f ⟨i.val, i.isLt⟩ = 0) →
+      NDArray.sum.go k f = 0 := by
+    intro k
+    induction k with
+    | zero => intro f hf; exact NDArray.sum.go.eq_1 f
+    | succ k ih =>
+      intro f hf
+      rw [NDArray.sum.go.eq_2, hf ⟨0, Nat.zero_lt_succ k⟩,
+        ih (fun i => f ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩)
+          (fun i => hf ⟨i.val + 1, Nat.succ_lt_succ i.isLt⟩),
+        _root_.zero_add]
+  rw [NDArray.sum.eq_1]
+  if h : d < s.length then
+    rw [dite_eq_left h]
+    apply congrArg NDArray.mk
+    funext i
+    if hs : (s.drop (d + 1)).prod = 0 then
+      rw [dite_eq_left hs]
+    else
+      rw [dite_eq_right hs]
+      apply hgo
+      intro a
+      rfl
+  else
+    rw [dite_eq_right h]
+    apply congrArg NDArray.mk
+    funext i
+    exact _root_.add_zero 0
+
 
 -- created on 2026-07-23
+-- updated on 2026-12-13

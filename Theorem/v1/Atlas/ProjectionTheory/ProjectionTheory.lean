@@ -36,7 +36,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultConvLinftyBound
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultConvProjection
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityTubes
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityTubes
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ParsevalHighFreq
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.PolynomialHamSandwich
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ProjectionSmoothing

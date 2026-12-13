@@ -156,7 +156,9 @@ const self = new Vue({
 	async mounted() {
 		this._onWindowResize = () => this.scheduleFit();
 		this._onPageVisibility = () => this.onPageVisibility();
+		this._onWindowFocus = () => this.onPageVisibility();
 		window.addEventListener('resize', this._onWindowResize);
+		window.addEventListener('focus', this._onWindowFocus);
 		document.addEventListener('visibilitychange', this._onPageVisibility);
 		try {
 			const { data } = await axios.get('api/terminal/info.json');
@@ -172,8 +174,10 @@ const self = new Vue({
 
 	unmounted() {
 		window.removeEventListener('resize', this._onWindowResize);
+		window.removeEventListener('focus', this._onWindowFocus);
 		document.removeEventListener('visibilitychange', this._onPageVisibility);
 		if (this._fitT) { clearTimeout(this._fitT); this._fitT = null; }
+		if (this._terminalResumeFrame != null) cancelAnimationFrame(this._terminalResumeFrame);
 		this.destroyTerminal();
 	},
 
@@ -250,7 +254,20 @@ const self = new Vue({
 				if (this._reconnectT) { clearTimeout(this._reconnectT); this._reconnectT = null; }
 				this._connectPty(this._xterm);
 			}
-			requestAnimationFrame(() => this.fitTerminal());
+			if (this._terminalResumeFrame != null) return;
+			this._terminalResumeFrame = requestAnimationFrame(() => {
+				this._terminalResumeFrame = null;
+				if (document.hidden) return;
+				this.fitTerminal();
+				const term = this._xterm;
+				// A covered browser window can regain focus without a visibility change.
+				if (!term) return;
+				term.refresh(0, term.rows - 1);
+				if (this._ptyCanRedraw && term.buffer.active.type === 'alternate' && this._ws?.readyState === WebSocket.OPEN) {
+					// Full-screen apps can redraw static content the xterm buffer lost.
+					try { this._ws.send(JSON.stringify({ type: 'redraw' })); } catch { /* socket closed */ }
+				}
+			});
 		},
 
 		/* Create the xterm.js terminal + PTY WebSocket if needed, then fit + focus. */
@@ -324,6 +341,7 @@ const self = new Vue({
 			const ws = new WebSocket(url);
 			ws.binaryType = 'arraybuffer';
 			this._ws = ws;
+			this._ptyCanRedraw = false;
 			this.termConnecting = true;
 
 			ws.onopen = () => {
@@ -338,16 +356,32 @@ const self = new Vue({
 				} catch { /* onclose will retry */ }
 				this.fitTerminal();
 			};
+			let outputInterrupted = false;
+			const writeOutput = (data, callback) => {
+				try {
+					term.write(data, callback);
+					return true;
+				} catch {
+					// xterm rejects writes when its buffer fills. Keep the
+					// offset at the first gap and resume on a fresh socket.
+					outputInterrupted = true;
+					ws.close();
+					return false;
+				}
+			};
 			ws.onmessage = (e) => {
-				if (this._ws !== ws) return;
+				if (this._ws !== ws || outputInterrupted) return;
 				const data = e.data;
 				if (typeof data === 'string') {
 					let control = null;
 					try { control = JSON.parse(data); } catch { /* plain text */ }
+					if (control?.type === 'ready') {
+						this._ptyCanRedraw = control.redraw === true;
+						return;
+					}
 					if (control?.type === 'resync' && Number.isSafeInteger(control.offset) && control.offset >= 0) {
-						this._terminalOutputOffset = control.offset;
 						// Reset after any queued writes and before the replay is parsed.
-						term.write('', () => term.reset());
+						if (writeOutput('', () => term.reset())) this._terminalOutputOffset = control.offset;
 						return;
 					}
 					if (control?.type === 'exit') {
@@ -355,10 +389,10 @@ const self = new Vue({
 						term.write(`\r\n[terminal session ended: ${control.reason || 'pty exited'}]\r\n`);
 						return;
 					}
-					term.write(data);
+					writeOutput(data);
 				} else {
 					const bytes = new Uint8Array(data);
-					term.write(bytes);
+					if (!writeOutput(bytes)) return;
 					this._terminalOutputOffset += bytes.byteLength;
 				}
 				this._schedulePromptScan();
@@ -376,7 +410,7 @@ const self = new Vue({
 				this._reconnects = n;
 				// Keep xterm's screen and resume the PTY stream at its last byte.
 				this.termConnecting = true;
-				const delay = document.hidden ? 0 : Math.min(5000, 400 * n);
+				const delay = Math.min(5000, 400 * n);
 				this._reconnectT = setTimeout(() => {
 					this._reconnectT = null;
 					if (!this._closing && this.enabled && this._xterm === term && !this._ws) this._connectPty(term);

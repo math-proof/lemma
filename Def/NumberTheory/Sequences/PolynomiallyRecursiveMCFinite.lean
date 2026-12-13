@@ -5,7 +5,7 @@ module
 public import Def.NumberTheory.PRecursiveSequence
 public import Mathlib.Algebra.MvPolynomial.Eval
 public import Abbrev.Dynamics.EventuallyPeriodicSequence
-public import Theorem.Set.EventuallyPeriodicSequence
+public import Lemma.Set.EventuallyPeriodicSequence
 public import Mathlib.Algebra.Polynomial.Eval.Coeff
 public import Mathlib.Data.ZMod.Basic
 

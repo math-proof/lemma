@@ -1,9 +1,9 @@
 import Lemma.Random.Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
-import Lemma.Random.V.eq.V0.of.Ne0Real_Preimage.In_Ico
-import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
+import Lemma.Random.V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01
+import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_Integral_SMul.of.All_Eq_Joint.All_EqWithDensity
-import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
+import Lemma.Random.Wkd.eq.Integral_Kf
 import Lemma.Random.Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
 import Lemma.Random.NormV0.le.MulInvSub1_Abs.In_Ico01
@@ -119,10 +119,10 @@ private lemma main
       rw [Expectation.condEval_eq_integral hpR hs hfG hmap]
       rfl
     have hVV0 : M.V θ γ t sₜ = M.V0 R θ γ sₜ :=
-      V.eq.V0.of.Ne0Real_Preimage.In_Ico (M := M) h₀ (by
+      V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01 (M := M) h₀ (by
         simpa [B, s, Measure.real] using hQA) hR
     rw [hVobs, hVV0,
-      Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob (M := M)
+      V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob (M := M)
         (fun θ => hStoch.measurable_π θ) h₀ R θ sₜ]
     have hV0m : Measurable (M.V0 R θ γ) :=
       MeasurableV0.All_MeasurableFun_Prob (M := M)
@@ -224,7 +224,7 @@ private lemma main
           refine integral_congr_ae ?_
           filter_upwards [hae] with z hz
           simp [hz]
-        rw [hcongr, integral_const_mul, Wkd.eq.Integral_Kf.of.All_EqWithDensity (M := M) R θ 0 y]
+        rw [hcongr, integral_const_mul, Wkd.eq.Integral_Kf (M := M) R θ 0 y]
         simp [Model.Kf]
       simp_rw [hy]
       have hite : (fun y : 𝒮 => (if y = sₜ then (1 : ℝ) else 0) * M.Wkd R θ 0 y) =

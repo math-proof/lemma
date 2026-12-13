@@ -1,4 +1,3 @@
-import Notation.Algebra.Power
 import Instance.Data.Tensor.Tensor
 import Lemma.Tensor.ItemMul.eq.MulItemS
 open Tensor
@@ -16,6 +15,16 @@ private lemma main
   change (Mul.mul a a).item = a.item * a.item
   exact ItemMul.eq.MulItemS a a
 
+@[path]
+private lemma ndarray
+  [Monoid α]
+-- given
+  (a : NDArray α []) :
+-- imply
+  a².item = a.item² := by
+-- proof
+  rfl
+
 
 -- created on 2026-09-07
--- updated on 2026-11-20
+-- updated on 2026-12-13

@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.DifferentialAnalysis.code.DifferentialOperators.Part2
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.DifferentialOperators
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.HormanderFundamental
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.DistributionSupport
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevDerivatives

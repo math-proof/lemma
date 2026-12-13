@@ -1,5 +1,5 @@
 import Lemma.Random.Integral.All_LeNorm.StronglyMeasurable
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random
 
 
@@ -30,10 +30,10 @@ private lemma main
     rw [Model.K, Kernel.comp_apply, Kernel.comap_apply]
     simp [Model.transK]
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) h₀ hC θ j
   rw [hK, Integral.All_LeNorm.StronglyMeasurable hKf.1 hKf.2]
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

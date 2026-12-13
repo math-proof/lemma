@@ -1,6 +1,4 @@
-import Lemma.Tensor.DataMul.eq.Mul_Data
 import Lemma.Tensor.Mul
-import Lemma.Vector.GetMul.eq.Mul_Get
 import Instance.Data.Tensor.Tensor
 open Tensor Vector
 
@@ -16,6 +14,18 @@ private lemma main
   rw [Tensor.Mul]
   apply one_mul
 
+@[path]
+private lemma ndarray
+  [MulOneClass α]
+-- given
+  (X : NDArray α []) :
+-- imply
+  (1 : NDArray α []) * X = X := by
+-- proof
+  apply ndarray_data_injective
+  funext i
+  fin_cases i
+  exact one_mul (X.data ⟨0, by simp⟩)
 
 @[path]
 private lemma nat
@@ -29,6 +39,22 @@ private lemma nat
   erw [Nat.cast_one]
   apply main
 
+@[path]
+private lemma ndarray_nat
+  [Semiring α]
+  [CharZero α]
+-- given
+  (x : NDArray α []) :
+-- imply
+  (↑(1 : ℕ) : NDArray α []) * x = x := by
+-- proof
+  have hcast : (↑(1 : ℕ) : NDArray α []) = 1 := by
+    apply ndarray_data_injective
+    funext i
+    exact Nat.cast_one
+  rw [hcast]
+  apply ndarray
+
 
 -- created on 2026-09-04
--- updated on 2026-10-26
+-- updated on 2026-12-13

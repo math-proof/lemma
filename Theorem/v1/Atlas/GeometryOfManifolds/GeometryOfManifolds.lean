@@ -37,9 +37,9 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.NijenhuisGoals
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PolynomialDFS
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliGoal62
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliQuotient
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SWModuliQuotient
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.Symp2TangentSpaces
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticCapacity
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticCapacity
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticFibrations
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticLinearAlgebra
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.SymplecticManifoldMathlib

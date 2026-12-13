@@ -25,7 +25,7 @@ private lemma main
   (h : ℙ[π](x = «\sf{x}») ≠ 0) :
 -- imply
   have : SinglePSpace π (g ∘ x) :=
-    SinglePSpace.of.Measurable (hg.comp hx.out)
+    SinglePSpacePi.Measurable (hg.comp hx.out)
   π.prob (g ∘ x) (g «\sf{x}») ≠ 0 := by
 -- proof
   intro hPg

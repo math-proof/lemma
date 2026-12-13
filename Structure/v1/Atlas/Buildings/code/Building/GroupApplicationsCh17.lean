@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.Buildings.code.Building.ApplicationsToGroups.Part4
-public import Theorem.Nat.TopologicalGroupDef
+public import Lemma.Nat.TopologicalGroupDef
 public import Mathlib.Topology.Algebra.Group.Basic
 public import Mathlib.Topology.Algebra.OpenSubgroup
 public import Mathlib.Topology.Compactness.Compact

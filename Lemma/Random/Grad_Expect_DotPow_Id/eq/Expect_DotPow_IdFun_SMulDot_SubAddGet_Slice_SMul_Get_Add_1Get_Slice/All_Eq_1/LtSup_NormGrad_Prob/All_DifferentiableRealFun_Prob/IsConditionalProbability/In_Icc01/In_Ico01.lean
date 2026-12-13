@@ -23,7 +23,7 @@ private lemma main
   [CountableMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Fintype 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -32,8 +32,7 @@ private lemma main
   (h₁ : ℓ ∈ Set.Icc 0 1)
   (h_factor : M.IsConditionalProbability r s a)
   (h₂ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
-  (h₃ : sup[θ, sₜ, aₜ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₃ : sup[θ, sₜ, aₜ] ‖∇[θ] M.prob θ sₜ aₜ‖ < ∞) :
 -- imply
   letI : M.IsPolicyTrajectory r s a := h_factor.htr
   letI : M.AbsContJointAS a s := h_factor.haj
@@ -82,9 +81,9 @@ private lemma main
     exact ⟨Ms, fun y u => hUB ⟨(y, u), rfl⟩⟩
   obtain ⟨Ms, hMs⟩ := hMsEx
   exact Grad_Expect.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Get.All_Eq.LtSup_NormInfty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico
-    (M := M) h₀ h₁ h_factor hmeas h₂ h₃sum hBdd hφ
-    ⟨Ms, by rintro _ ⟨p, rfl⟩; exact hMs p.1 p.2⟩ hR
+    (M := M) h₀ h₁ h_factor h₂ hmeas hφ h₃sum hBdd
+    ⟨Ms, by rintro _ ⟨p, rfl⟩; exact hMs p.1 p.2⟩
 
 
 -- created on 2026-10-21
--- updated on 2026-12-12
+-- updated on 2026-12-13

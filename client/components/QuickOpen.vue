@@ -53,6 +53,10 @@ const self = new Vue({
       activeIndex: 0,
       files: filesCache,
       loading: false,
+      // Exact repo-relative path validated outside the git index (ignored
+      // files such as tmp/*.md are absent from api/files.json).
+      probedPath: '',
+      probedExists: false,
     };
   },
 
@@ -93,6 +97,11 @@ const self = new Vue({
       // An absolute path outside the repo (e.g. a Lean toolchain source under
       // ~/.elan) is not in the index; offer the path itself so Enter opens it.
       if (!out.length && raw.startsWith('/')) return [raw];
+      if (this.probedExists && this.probedPath === raw) {
+        const at = out.indexOf(raw);
+        if (at >= 0) out.splice(at, 1);
+        out.unshift(raw);
+      }
       return out;
     },
   },
@@ -105,7 +114,32 @@ const self = new Vue({
     if (!filesCache.length) this.loadFiles();
   },
 
+  watch: {
+    query() {
+      this.probeExactPath();
+    },
+  },
+
   methods: {
+    /* Gitignored files are intentionally absent from api/files.json. When the
+       query is an exact repo-relative path, stat it through the same safe
+       endpoint Explorer uses; a hit adds a single row without indexing tmp/. */
+    probeExactPath() {
+      const raw = parseTarget(this.query).path;
+      const seq = (this._probeSeq || 0) + 1;
+      this._probeSeq = seq;
+      this.probedPath = '';
+      this.probedExists = false;
+      if (!raw || raw.startsWith('/') || raw.includes('\n')) return;
+      if (!raw.includes('/') && !/\.[A-Za-z0-9]+$/.test(raw)) return;
+      axios.post('api/exists.json', { paths: [raw] }).then(({ data }) => {
+        if (this._probeSeq !== seq || parseTarget(this.query).path !== raw) return;
+        if (data?.exists?.[raw] === true) {
+          this.probedPath = raw;
+          this.probedExists = true;
+        }
+      }).catch(() => { /* not a readable path — keep index results */ });
+    },
     async loadFiles() {
       this.loading = true;
       try {

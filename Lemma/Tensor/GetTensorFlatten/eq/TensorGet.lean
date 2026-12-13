@@ -1,9 +1,12 @@
-import Lemma.Tensor.Eq.is.EqDataS
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.DataGet.eq.Get.of.EqData_Flatten
 open Tensor Bool
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetTensorFlatten.eq.TensorGet)
+- [fin](?lemma=Tensor.GetTensorFlatten.eq.TensorGet.fin)
+-/
 @[path, fin]
 private lemma main
 -- given
@@ -22,6 +25,20 @@ private lemma main
   have := DataGet.eq.Get.of.EqData_Flatten h_eq i
   aesop
 
+@[path]
+private lemma ndarray
+-- given
+  (v : Fin n → (Fin s.prod → α))
+  (i : Fin n) :
+-- imply
+  (⟨v.flatten⟩ : NDArray α (n :: s))[i] = ⟨v ⟨i.val, i.isLt⟩⟩ := by
+-- proof
+  let X : NDArray α (n :: s) := ⟨v.flatten⟩
+  have h_t : X = ⟨v.flatten⟩ := rfl
+  rw [← h_t]
+  apply congrArg NDArray.mk
+  exact DataGet.eq.Get.of.EqData_Flatten.ndarray (congrArg NDArray.data h_t) i
+
 
 -- created on 2025-05-24
--- updated on 2026-10-26
+-- updated on 2026-12-13

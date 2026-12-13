@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Instance.v1.Atlas.FourierAnalysis.code.FourierSeries
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.FourierAnalysis.code.FourierSeries
 open Real TorusConvolution ApproximateIdentity FejerL1Density
 
 
@@ -8,7 +8,7 @@ open Real TorusConvolution ApproximateIdentity FejerL1Density
 [mulℂ](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/FourierAnalysis/code/FourierSeries.lean)
 -/
 @[path]
-private lemma mulℂ_eq :
+private lemma main :
 -- imply
   mulℂ = ContinuousLinearMap.mul ℂ ℂ :=
 -- proof
@@ -23,7 +23,7 @@ private lemma approximateIdentity_periodicConvolution_eq
   {x : ℝ} :
 -- imply
   ApproximateIdentity.periodicConvolution f K x =
-    (1 / (2 * π)) * ∫ y in (-π)..π, f (x - y) * K y :=
+    1 / (2 * π) * ∫ y in (-π)..π, f (x - y) * K y :=
 -- proof
   rfl
 
@@ -34,7 +34,7 @@ private lemma approximateIdentity_periodicConvolution_eq
 private lemma periodicL1Norm_eq
   {f : ℝ → ℝ} :
 -- imply
-  periodicL1Norm f = (1 / (2 * π)) * ∫ x in (-π)..π, |f x| :=
+  periodicL1Norm f = 1 / (2 * π) * ∫ x in (-π)..π, |f x| :=
 -- proof
   rfl
 
@@ -47,7 +47,7 @@ private lemma fejerL1Density_periodicConvolution_eq
   {x : ℝ} :
 -- imply
   FejerL1Density.periodicConvolution f K x =
-    (1 / (2 * π)) * ∫ y in (-π)..π, f (x - y) * K y :=
+    1 / (2 * π) * ∫ y in (-π)..π, f (x - y) * K y :=
 -- proof
   rfl
 
@@ -90,4 +90,4 @@ private lemma IsTrigPolynomial_iff
 
 
 -- created on 2026-10-23
--- updated on 2026-11-22
+-- updated on 2026-12-13

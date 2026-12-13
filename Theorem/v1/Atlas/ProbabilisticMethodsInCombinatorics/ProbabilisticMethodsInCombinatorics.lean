@@ -83,7 +83,7 @@ public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.C
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter1.RamseyLLL
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.IndependentSets
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.TetrahedronFree
-public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.Turan
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter2.Turan
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter3.HighGirthChromatic
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter3.MarkovInequality
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter3.RandomGreedyColoring.Theorem351

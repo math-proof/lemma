@@ -6,7 +6,7 @@ import Lemma.Vector.GetSplitAt_1.eq.GetUnflattenCast
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
-import Instance.Data.Tensor.Tensor
+import Def.Data.Tensor.Tensor
 open Tensor List Nat Vector Bool
 
 
@@ -42,6 +42,23 @@ private lemma main
   simp [GetUnflatten.eq.Get_AddMul.fin]
   rw [GetCast.eq.Get.of.Eq.fin h_s]
 
+@[path]
+private lemma ndarray
+  {X : NDArray α s}
+-- given
+  (f : α → α)
+  (i : Fin X.length) :
+-- imply
+  (X.map f).get (Fin.cast (LengthTensorMapData.eq.Length.ndarray X f).symm i) =
+    (X.get i).map f := by
+-- proof
+  cases s with
+  | nil => exact Fin.elim0 i
+  | cons n tail =>
+    apply congrArg NDArray.mk
+    funext j
+    rfl
+
 
 -- created on 2025-10-08
--- updated on 2026-12-10
+-- updated on 2026-12-13

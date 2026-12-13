@@ -373,7 +373,7 @@ public theorem ApartmentSystem.fold_decreases_dist_gen
   ∀ A ∈ 𝒜.apartments, ∀ (cc : ChamberComplex V), cc.toSimplicialComplex = A → ∀ (f : ChamberComplex.Folding cc), ∀ C D : Finset V, cc.toSimplicialComplex.IsMaximal C → cc.toSimplicialComplex.IsMaximal D → C.image f.morph.toFun = C → D.image f.morph.toFun ≠ D → galleryDist cc.toSimplicialComplex C (D.image f.morph.toFun) < galleryDist cc.toSimplicialComplex C D := by
 -- proof
   intro A _hA cc hcc f C D hCmax hDmax hfC hfD
-  rw [galleryDist_comm, galleryDist_comm cc.toSimplicialComplex C D]
+  rw [Finset.Adjacent.galleryDist_comm, Finset.Adjacent.galleryDist_comm cc.toSimplicialComplex C D]
   exact ChamberComplex.folding_shortens_dist cc f C D hCmax hDmax hfC hfD
 
 /--

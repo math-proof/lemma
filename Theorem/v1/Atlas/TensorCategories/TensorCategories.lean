@@ -31,7 +31,7 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.GrothendieckFusionRi
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckModuleIrreducible
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCategorical
-public import Theorem.Category.Atlas.v1.TensorCategories.code.GroupoidMultitensor
+public import Lemma.Category.Atlas.v1.TensorCategories.code.GroupoidMultitensor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HigherDerivation
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebraAntiHom
@@ -60,7 +60,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumGroupGenera
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2Concrete
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuantumSl2Instance
-public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctorProjective
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ReductiveGroup
 public import Lemma.Category.Atlas.v1.TensorCategories.code.RegularElement

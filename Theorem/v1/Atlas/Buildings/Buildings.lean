@@ -30,7 +30,7 @@ public import Lemma.Group.Atlas.v1.Buildings.code.BNPair.Parabolics
 public import Lemma.Group.Atlas.v1.Buildings.code.BNPair.PropositionParabolics
 public import Theorem.Set.ClosureSimple.eq.One
 public import Lemma.Set.BruhatCell.sub.SetG.of.In_BruhatCell.In_SetG.LeB
-public import Theorem.Nat.EqApartmentActionFun.of.InGT
+public import Lemma.Nat.EqApartmentActionFun.of.InGT
 public import Lemma.Fin.BuildingDist.ge.Zero
 public import Theorem.Nat.Embed_Add1S.ne.Zero
 public import Lemma.Fin.IsUpperTriangularModMIsometry.of.IsCongruentToIdentityIsometry
@@ -39,7 +39,7 @@ public import Lemma.Fin.DistFn.of.Any_In.Any_In.Any_In.Any_In
 public import Theorem.Set.IsHomothetic_πLattice
 public import Theorem.Set.IsOpen_SLVSet_SLV.of.IsOpen_SetOfIsInMaxIdeal.IsOpen_SetOfIsInO.All_Continuous.EqSet_SLVIwahoriSetSLV.IsAdicComplete_MaxIdeal
 public import Theorem.Finset.IsMaximalToSimplicialComplex.of.IsMaximal.In_Apartments
-public import Theorem.Nat.TopologicalGroupDef
+public import Lemma.Nat.TopologicalGroupDef
 public import Theorem.Finset.Any_And_All_EqAndAll_IsMaximalAndAll_EqImageSOrAdjacentAndAll_Eq.of.IsMaximal.In_Apartments
 public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 public import Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
@@ -92,7 +92,7 @@ public import Theorem.Finset.Any_And_EqImageToFunMorph.of.AdjacentToSimplicialCo
 public import Theorem.Equiv.Any_And_In_Faces.is.Image.in.FacesAndEqImage.of.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Apartments.In_Apartments
 public import Theorem.Finset.EqImageRefl.of.Ne.EqImageToFun.EqImageToFun.IsMaximalToSimplicialComplex
 public import Lemma.Finset.Any_EqImageAndEqImage.of.Adjacent.HasSufficientFoldings
-public import Theorem.Finset.Adjacent
+public import Lemma.Finset.Adjacent
 public import Lemma.Nat.NotChamberAdjacent
 public import Theorem.List.All.of.All.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap

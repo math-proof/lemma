@@ -11,7 +11,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDime
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GenusPlaneAdjunctionBridge
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Hauptidealsatz
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.IrreducibleSpaceDef
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.IrreducibleSpaceDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec12CoherentSubsheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec13AffineMorphisms
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec19Prop32SmoothCompletion
@@ -41,7 +41,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AdjunctionSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AdjustedResolutions
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyCharacterization
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietyDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietySpec
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.AffineVarietySpec
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.AlgebraicEquivalence
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ArithmeticGeometricGenus
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BertiniDegree
@@ -129,7 +129,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.IrreducibleComponent
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.IsFiniteTypeOfCoversTop
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.JacobianCriterion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.KahlerDifferentials
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.KrullDimensionAffineSpace
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.KrullDimensionAffineSpace
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec10CoherentSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec10SheafModules
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec10SheavesP1
@@ -162,7 +162,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2ProjectiveSpace
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Isomorphism
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Morphisms
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3OpenImmersion
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3OpenImmersion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3ProjectiveNoether
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Thm1
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4AffineMorphism
@@ -211,7 +211,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersec
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionBound
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveIntersectionNonempty
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ProjectiveSpaceDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop22PicCaCl
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop22PicCaCl
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop24DegreePicard
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop30SmoothLocusDense
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Prop34BlowupProperties
@@ -267,7 +267,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityLinear
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityStatement
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityTate
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerreDualityUnconditional
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerrePairingNondegenerate
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SerrePairingNondegenerate
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohCurvesFiniteness
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohDerived
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.SheafCohomology

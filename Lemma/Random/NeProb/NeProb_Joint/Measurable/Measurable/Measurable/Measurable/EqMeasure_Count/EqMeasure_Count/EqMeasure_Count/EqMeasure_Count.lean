@@ -1,5 +1,5 @@
 import Lemma.Measure.EqRnDeriv_Count
-import Lemma.Random.SinglePSpace.of.Measurable
+import Lemma.Random.SinglePSpacePi.Measurable
 import Instance.Probability.Rv.Part2
 import Syntax.Probability.Probability
 open MeasureTheory Measure Random
@@ -49,7 +49,7 @@ private lemma main
     let : CountableMeasure α' := { measure_eq_count := hα' }
     let : CountableMeasure β' := { measure_eq_count := hβ' }
     let : CountableMeasure (α' × β') := instCountableMeasureProd
-    exact SinglePSpace.of.Measurable ((hg.comp hx).prodMk (hk.comp hy))
+    exact SinglePSpacePi.Measurable ((hg.comp hx).prodMk (hk.comp hy))
   π.prob (g ∘ x, k ∘ y) (g v, k w) ≠ 0 := by
 -- proof
   intro href href' _
@@ -82,4 +82,4 @@ private lemma main
 
 
 -- created on 2020-12-12
--- updated on 2026-11-17
+-- updated on 2026-12-12

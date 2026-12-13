@@ -4,7 +4,7 @@ import Theorem.Probability.CondExpectation
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.NormWkd.le.Abs_R
-import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
+import Lemma.Random.Wkd.eq.Integral_Kf
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Finset Kernel
 set_option maxHeartbeats 800000
 
@@ -31,14 +31,14 @@ private lemma Kf_succ_eq_Wkd
   have hC : ∀ w : ℝ × 𝒮 × 𝒜, ‖clipf w‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j
   have hTW :=
     Kf.eq.Integral.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j z
   refine hTW.trans ?_
   refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  exact (Wkd.eq.Integral_Kf.of.All_EqWithDensity (M := M) R θ j y).symm
+  exact (Wkd.eq.Integral_Kf (M := M) R θ j y).symm
 
 private lemma joint_disint
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
@@ -311,7 +311,7 @@ private lemma main
       refine ite_congr ?_ (fun _ => rfl) (fun _ => rfl)
       simp [Preorder.frestrictLe_apply]
     have hKf :=
-      StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ k
     have hpull : ∫ ω, (if (ω t).2.1 = sₜ ∧ (ω t).2.2 = aₜ then (1 : ℝ) else 0) * clipf (ω (t + k)) ∂(M θ) =
         (M θ).real B * ∫ ρ, M.Kf θ clipf k (ρ, sₜ, aₜ) ∂(M.reward (sₜ, aₜ)) := by
@@ -376,7 +376,7 @@ private lemma main
     have hpt : ∀ ρ, ‖M.Kf θ clipf k (ρ, sₜ, aₜ)‖ ≤ |R| := by
       intro ρ
       have hKf :=
-        StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ k
       simpa [norm_norm] using hKf.2 (ρ, sₜ, aₜ)
     have hle := norm_integral_le_of_norm_le_const (μ := M.reward (sₜ, aₜ)) (C := |R|)

@@ -2,8 +2,8 @@ import Def.Analysis.Calculus.Gradient.Operators
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
-import Lemma.Random.WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Real.HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
 import Class.Dynamics.MarkovDecisionProcess
 import Initialize.Tactic.Attr.Basic
@@ -26,7 +26,7 @@ private lemma W_bnd
 -- proof
   have h := norm_integral_le_of_norm_le_const (μ := M.stageK θ y)
     (Filter.Eventually.of_forall
-      (StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      (StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ j).2)
   simpa using h
 
@@ -77,7 +77,7 @@ private lemma measurable_integral_W
     ∫ y, (∫ z, M.Kf θ f j z ∂(M.stageK θ y)) ∂(M.trans (sₜ, u))) := by
 -- proof
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j
   have hΦ :
     StronglyMeasurable (fun y : 𝒮 => ∫ z, M.Kf θ f j z ∂(M.stageK θ y)) :=
@@ -174,7 +174,7 @@ private lemma main
           (∫ y, (∫ z, M.Kf θ f j z ∂(M.stageK θ y)) ∂(M.trans (sₜ, u)))
           ∂ReferenceMeasure.measure :=
       funext fun θ =>
-        WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+        Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
           (M := M) hf hC θ j sₜ
     rw [e]
     have hT : ∀ θ, Measurable (fun u =>
@@ -193,19 +193,19 @@ private lemma main
         (Filter.Eventually.of_forall fun θ' =>
           (StronglyMeasurable.integral_kernel_prod_right' (κ := M.stageK θ')
             (f := fun p => M.Kf θ' f j p.2)
-            ((StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+            ((StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
               (M := M) hf hC θ' j).1.comp_measurable measurable_snd)).aestronglyMeasurable)
         (Integrable.of_bound
           (StronglyMeasurable.integral_kernel_prod_right' (κ := M.stageK θ)
             (f := fun p => M.Kf θ f j p.2)
-            ((StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+            ((StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
               (M := M) hf hC θ j).1.comp_measurable measurable_snd)).aestronglyMeasurable
           Cf (Filter.Eventually.of_forall fun y => W_bnd (M := M) hf hC θ j y))
         (StronglyMeasurable_Fderiv.of.All_DifferentiableAt.All_Measurable
           (fun θ' =>
             (StronglyMeasurable.integral_kernel_prod_right' (κ := M.stageK θ')
               (f := fun p => M.Kf θ' f j p.2)
-              ((StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+              ((StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
                 (M := M) hf hC θ' j).1.comp_measurable measurable_snd)).measurable)
           (fun y => (ih y).1 θ)).aestronglyMeasurable
         (Filter.Eventually.of_forall fun y θ' _ => (ih y).2 θ')
@@ -245,4 +245,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

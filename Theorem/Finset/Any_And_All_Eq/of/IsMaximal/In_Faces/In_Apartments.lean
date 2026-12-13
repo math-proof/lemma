@@ -115,7 +115,7 @@ public theorem ApartmentSystem.apt_gallery_boundary
     list_boundary_crossing (α := Finset V) (l := g.chambers)
       (fun C : Finset V => C ∈ Y₀) hg_ne hchain hhead_P hlast_nP
   have hb_max : cc.toSimplicialComplex.IsMaximal b := hab_adj.2.1
-  exact ⟨b, hb_max, hb_not, a, ha_in, cc.toSimplicialComplex.adjacent_symm hab_adj⟩
+  exact ⟨b, hb_max, hb_not, a, ha_in, Finset.Adjacent hab_adj⟩
 
 public theorem nonmaximal_galleryDist_zero
   [DecidableEq V]

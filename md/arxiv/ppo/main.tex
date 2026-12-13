@@ -61,7 +61,7 @@ Bellman:
 REINFORCE:
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico}{Lean~4}\\[0.25em]
 Unbiased advantage estimate:
-\href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico#advantage}{Lean~4},
+\href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico\#advantage}{Lean~4},
 \quad
 generalized advantage estimate:
 \href{http://www.lemma.cn/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico}{discrete},
@@ -429,7 +429,7 @@ The property that links the local normalization of Definition~\ref{def:model} to
 Let $p:\Theta\to A\to\R$ with $\sum_ap_{\theta'}(a)=1$ for all $\theta'$, $p_\theta(a)>0$ and $\theta'\mapsto p_{\theta'}(a)$ differentiable at $\theta$.
 Then $\displaystyle\E_{a\sim p_\theta}\bigl[\grad\log p_\theta(a)\bigr]=\sum_ap_\theta(a)\,\grad\log p_\theta(a)=0$.
 \end{lemma}
-Its conditional form for the policy of the trajectory model is \lmod{LogProb.eq.Zero.policy}{Random.ExpectConditionedGrad_LogProb.eq.Zero#policy}: $\E_\theta[\grad\log\pi_\theta(\av_t\mid\sv_t)\mid\sv_t=x]=0$ for a positive differentiable policy.
+Its conditional form for the policy of the trajectory model is \lmod{LogProb.eq.Zero.policy}{Random.ExpectConditionedGrad_LogProb.eq.Zero\#policy}: $\E_\theta[\grad\log\pi_\theta(\av_t\mid\sv_t)\mid\sv_t=x]=0$ for a positive differentiable policy.
 Inside the model file the same fact is used without positivity (terms with $\pi_\theta(u\mid x)=0$ vanish): for every $h:S\to\R$, $\E_\theta[h(\sv_t)\,\grad\log\pi_\theta(\av_t\mid\sv_t)]=0$ (\texttt{E\_h\_score}).
 This is why a baseline depending only on the state leaves the policy gradient unchanged, the step used in Section~\ref{sec:gae}.
 For a globally normalized CRF the analogue is different: $\E_{p(y\mid x)}[\grad\log p(y\mid x)]=0$ holds as well, but $\grad\log p=\grad\mathrm{score}-\E[\grad\mathrm{score}]$ contains the partition function; the identity $\grad\log Z=\E[\grad\mathrm{score}]$ is not formalized.
@@ -461,6 +461,15 @@ Then
 For $\lambda\in[0,1)$ the weighted-average form $\hat A^{\lambda}_t=(1-\lambda)\sum_{k\ge0}\lambda^k\sum_{i\le k}\gamma^i\delta_{t+i}$ of Schulman et al.~\cite{schulman2016gae} gives the same identity via the series identity.
 The statements concern the exact value function: with an approximate critic the terms $k\ge1$ need not have zero mean and $\lambda<1$ is biased~\cite{schulman2016gae}; that is not formalized.
 GAE is the advantage estimator used by PPO~\cite{schulman2017ppo}, in a truncated (finite-horizon) form (its Eqs.~(10)--(11)); the rest of PPO (clipped surrogate, importance ratio, KL penalty, learned critic) is not formalized.
+
+\subsection{Importance-sampled generalized advantage estimation}
+
+For continuous actions, the Lean statement samples the action from a proposal policy
+$\pi_{\theta'}(\cdot\mid\sv_t)$ while keeping the state marginal of the target policy $\pi_\theta$.
+Under the support condition that $\pi_{\theta'}(\av_t\mid\sv_t)=0$ implies
+$\pi_\theta(\av_t\mid\sv_t)=0$, the conditional GAE term is weighted by
+$\grad\pi_\theta(\av_t\mid\sv_t)/\pi_{\theta'}(\av_t\mid\sv_t)$.
+See \lmod{Importance-sampled GAE}{Random.Grad_Expect.eq.Expect_DotPow_IdFun_Expect.All_Eq.All_Or.All_Measurable.LtSup_NormInfty.All_IntegrableFun_SSupPropertyRangeMeasure.All_Lt.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable.IsConditionalProbability.SubsetIco}.
 
 \section{Beyond the core: labeling versus generation (conceptual)}
 \label{sec:gen}

@@ -24,7 +24,7 @@ public import Mathlib.RingTheory.Coalgebra.Basic
 public import Mathlib.Algebra.Category.FGModuleCat.Basic
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiBialgebra
 public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
-public import Theorem.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
+public import Lemma.Category.Atlas.v1.TensorCategories.code.QuasiTensorFunctor
 public import Def.v1.Atlas.TensorCategories.code.TannakaReconstruction
 
 @[expose] public section

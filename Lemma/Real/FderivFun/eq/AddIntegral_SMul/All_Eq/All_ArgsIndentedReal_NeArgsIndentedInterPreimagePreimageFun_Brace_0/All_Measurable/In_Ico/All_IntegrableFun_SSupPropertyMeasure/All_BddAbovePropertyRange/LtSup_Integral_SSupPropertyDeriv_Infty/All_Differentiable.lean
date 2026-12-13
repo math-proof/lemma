@@ -1,4 +1,4 @@
-import Lemma.Random.Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob
+import Lemma.Random.V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Real.DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable
 import Lemma.Random.MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob
 import Lemma.Random.NormQ0.le.Add_Mul_MulInvSub1_Abs.All_Eq_1.Ne_0.In_Ico01
@@ -74,7 +74,7 @@ private lemma main
     (fun u θ => (hQ u θ).1) hQb hQ' θ
   have hb : (fun θ => M.V0 R θ γ sₜ) = fun θ => ∫ u, M.prob θ sₜ u * M.Q0 θ γ sₜ u ∂ReferenceMeasure.measure := by
     funext θ'
-    have hB := Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob (M := M) h₅ h₄ R θ' sₜ
+    have hB := V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob (M := M) h₅ h₄ R θ' sₜ
     have hπi : Integrable (M.prob θ' sₜ) ReferenceMeasure.measure :=
       Integrable.of_integral_ne_zero (by erw [hStoch.integral_eq_one θ' sₜ]; exact one_ne_zero)
     have hπm : Measurable (M.prob θ' sₜ) := (h₅ θ').comp measurable_prodMk_left
@@ -219,7 +219,7 @@ lemma bellmanFderivClosed
   have hb : (fun θ' => M.V0 R θ' γ sₜ) =
       fun θ' => ∫ u, M.prob θ' sₜ u * Qf θ' u ∂ReferenceMeasure.measure := by
     funext θ'
-    have hB := Vkd.eq.Integral_MulProbQkd.of.In_Ico.All_Measurable_Prob (M := M) h₅ h₄ R θ' sₜ
+    have hB := V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob (M := M) h₅ h₄ R θ' sₜ
     have hπi : Integrable (M.prob θ' sₜ) ReferenceMeasure.measure :=
       Integrable.of_integral_ne_zero (by erw [hStoch.integral_eq_one θ' sₜ]; exact one_ne_zero)
     have hπm : Measurable (M.prob θ' sₜ) := (h₅ θ').comp measurable_prodMk_left

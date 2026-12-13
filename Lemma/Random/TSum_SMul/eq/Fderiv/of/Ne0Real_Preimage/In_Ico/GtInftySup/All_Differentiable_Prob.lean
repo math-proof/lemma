@@ -5,7 +5,7 @@ import Lemma.Random.Differentiable_RealPreimageS.of.All_LeIntegral.All_Integrabl
 import Lemma.Random.Integral.eq.MulRealPreimageSIntegral_MulEqS.of.All_EqWithDensity
 import Lemma.Random.Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.Wkd.eq.Integral_Kf.of.All_EqWithDensity
+import Lemma.Random.Wkd.eq.Integral_Kf
 import Lemma.Random.NormClip.le.Abs_R
 import Instance.Dynamics.PolicyTrajectory
 open MeasureTheory ProbabilityTheory Topology PolicyGradient PolicyGradient.Model Random Set Real
@@ -90,7 +90,7 @@ private lemma main
     have hW : (fun θ => M.Wkd R θ k sₜ) =
         fun θ => ∫ z, M.Kf θ (fun z => clip z.1 (-R) R) k z
           ∂(M.stageK θ sₜ) :=
-      funext fun θ => Wkd.eq.Integral_Kf.of.All_EqWithDensity (M := M) R θ k sₜ
+      funext fun θ => Wkd.eq.Integral_Kf (M := M) R θ k sₜ
     refine (Filter.EventuallyEq.fderiv_eq ?_).trans (by rw [hW])
     filter_upwards [hc.eventually_ne h₄] with θ' h
     exact cond_r_W (θ := θ') h₁ h hR
@@ -102,4 +102,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-11
+-- updated on 2026-12-12

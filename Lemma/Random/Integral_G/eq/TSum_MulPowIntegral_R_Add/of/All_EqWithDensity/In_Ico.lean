@@ -19,11 +19,9 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (B : Set (ℕ → ℝ × 𝒮 × 𝒜))
   (t : ℕ) :
@@ -31,6 +29,9 @@ private lemma main
   ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ)[|B] =
     ∑' k, γ ^ k * ∫ ω, r (t + k) ω ∂(M θ)[|B] := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   set r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω ↦ (ω t).1
@@ -43,7 +44,7 @@ private lemma main
     have hae : ∀ᵐ ω ∂(M θ)[|B], ∀ k, ‖r k ω‖ ≤ |R| := by
       apply cond_absolutelyContinuous.ae_le
       exact ae_all_iff.2 fun k =>
-        (MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ hR θ k).mono fun ω hω => by
+        (MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ θ k).mono fun ω hω => by
           rw [hω]
           exact NormClip.le.Abs_R R (ω k).1
     have hm : ∀ k, Measurable (r k) := fun k =>
@@ -70,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-11-18
+-- updated on 2026-12-13

@@ -13,7 +13,7 @@ public import Mathlib.Analysis.Distribution.SchwartzSpace.Basic
 public import Mathlib.Analysis.Calculus.MeanValue
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzTranslation
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzTranslation
 open scoped SchwartzMap Topology
 open Metric Filter
 

@@ -23,7 +23,7 @@ import Lemma.Random.NormWkd.le.Abs_R
 import Lemma.Random.OfRVPi.eq.Integral.AEStronglyMeasurable_MapPi
 import Lemma.Random.PSpacePiPath.All_PSpacePi
 import Instance.Probability.Moments.Variance
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.TSum_SMul.eq.Integral_Fderiv_Vkd.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
 import Instance.Dynamics.PolicyTrajectory
 import Mathlib.Data.Nat.Notation
@@ -61,7 +61,7 @@ private lemma avg_Kf_clip
     simpa [clipf, Model.Kf, Model.Wkd, Model.rkd, smul_eq_mul] using e
   | succ j ih =>
     have hKf :=
-      StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ j
     have hπ : ∀ θ', Measurable (fun z : 𝒮 × 𝒜 => M.prob θ' z.1 z.2) :=
       fun θ' => hStoch.measurable_π θ'
@@ -121,7 +121,7 @@ private lemma Kf_succ_eq_Wkd
   have hC : ∀ w : (ℝ × 𝒮 × 𝒜), ‖clipf w‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hf hC θ j
   rw [Kf.eq.Integral.All_EqWithDensity (M := M) (f := clipf) θ j z]
   have hInt : Integrable (M.Kf θ clipf j) ((M.trans z.2).toMeasure.bind (M.stageK θ)) :=

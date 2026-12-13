@@ -1,10 +1,10 @@
 项目工件：[math-proof/lemma](https://github.com/math-proof/lemma)
 
-CRF 损失函数：[CRF loss function](?lemma=Random.All_Eq_AddLogSumExpAdd.All_EqNegLogProb.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)，Viterbi：[crf.viterbi](?lemma=Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)，HMM 恒等式：[hmm_identity](?lemma=Random.Sum_Mul_ProbCond.eq.Prob.of.IsDiscreteHMM)
+CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)
 
-Bellman：[一般形式](?lemma=Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico)，[连续动作](?lemma=Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico)，REINFORCE：[Lean 4](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)
+期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)，策略梯度定理：[REINFORCE](/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)
 
-无偏优势估计：[Lean 4](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)，广义优势估计：[离散](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico)，[连续](?lemma=Random.Grad.eq.Expect_DotPow__Fun_SMulMulSub1_Dot_Fun_DotGrad_LogProb_CondGetS.of.All.All.LtSup.All_IntegrableFun_SSupProperty_RangeFun_Measure.All_BddAboveProperty_RangeFun.LtSup_Integral_SSupProperty_RangeFun_Deriv.All.IsConditionalProbability.Subset)
+无偏优势估计：[Unbiased advantage estimate](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob.All_DifferentiableRealFun_Prob.IsConditionalProbability.In_Ico01)，语言模型的GAE：[GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Get.All_Eq.LtSup_NormInfty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico)
 
 # 摘要
 
@@ -28,9 +28,9 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 **贡献**
 
-1. CRF 传播（第 4、5 节）：对数得分 [crf.markov.logits](?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits) 与 [crf.logits](?lemma=Tensor.Imp.of.Eq.crf.logits)，满足 \(-\log p(y\mid x)=\log Z-\text{score}\) 的前向递推 [CRF loss function](?lemma=Random.All_Eq_AddLogSumExpAdd.All_EqNegLogProb.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)，Viterbi 数值递推 [crf.viterbi](?lemma=Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)，以及HMM 恒等式 [hmm_identity](?lemma=Random.Sum_Mul_ProbCond.eq.Prob.of.IsDiscreteHMM)，针对离散隐马尔可夫模型。
-2. Bellman 方程：一般形式 [All_MeasurableJoint.In_Ico](?lemma=Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico)（不对 S/A 要求 Fintype，结论为 =ᵐ[π]，Markov 打包为 CondIndep）；[连续动作](?lemma=Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico)（S 有限、A 一般，Markov 作 CondIndep）。二者都建立在轨迹层面的 MDP 上，其轨迹律的马尔可夫性是已证明的（[joint_succ](?lemma=Random.Map.eq.CompProd.of.All_EqWithDensity)、[hist_step](?lemma=Random.Integral.of.All_LeNorm.StronglyMeasurable.history.All_EqWithDensity)）（第 6 节）。
-3. 对时间跨度归纳证明的策略梯度定理，截断、动作价值与 REINFORCE 三种形式（[policy_gradient_theorem](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)）；无偏优势估计 [unbiased_advantage_estimate](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)；以及对精确价值函数、所有 \(\lambda\in[0,1]\) 的 GAE [generalized_advantage_estimate](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico) 及其加权平均形式（第 7 节）。
+1. CRF 传播（第 4、5 节）：马尔可夫分解的对数递推：[Markov logits](/lean/?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits) 与 隐马尔可夫模型的对数得分：[CRF logits](/lean/?lemma=Tensor.Imp.of.Eq.crf.logits)，满足 \(-\log p(y\mid x)=\log Z-\text{score}\) 的前向递推 CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)，维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)，以及隐马尔可夫模型恒等式：[HMM identity](/lean/?lemma=Random.Sum_MulProbS.eq.Prob_Get_Slice.IsDiscreteHMMPi)，针对离散隐马尔可夫模型。
+2. 期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)适用于一般状态空间和动作空间。结论是轨迹测度下的几乎处处等式，马尔可夫性用条件独立表述。轨迹构造的相关引理包括相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)（第 6 节）。
+3. 对时间跨度归纳证明的策略梯度定理，截断、动作价值与 REINFORCE 三种形式（策略梯度定理：[REINFORCE](/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)）；无偏优势估计：[Unbiased advantage estimate](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob.All_DifferentiableRealFun_Prob.IsConditionalProbability.In_Ico01)；以及对精确价值函数、所有 \(\lambda\in[0,1]\) 的语言模型的GAE：[GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Get.All_Eq.LtSup_NormInfty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico) 及其加权平均形式（第 7 节）。
 4. 两张对比表（第 9 节）。
 
 库里为极限、期望与概率设计的教科书语法糖，让 Lean 陈述读起来像论文里的公式，在第 3 节概述。
@@ -69,7 +69,7 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 **零概率事件与极限** 由于 \(\mu[\,\cdot\mid B]=\mu(B)^{-1}\mu|_B\) 在 \(\mu(B)=0\) 时是零测度，在不可达状态上的条件期望是 \(0\)；因此关于价值函数的假设限制在**可达**取值 \(s_t\)，即 \(\mathbb P_\theta({\color{red}s}_t=s_t)\ne0\) 的那些。无穷和是 Lean 的 `tsum`（可和族的和，否则为 \(0\)），每个极限都是显式的 `Filter.Tendsto` 陈述。我们陈述的唯一极限引理如下，用于截断策略梯度的余项（第 7 节）。
 
-**引理 3.1（[Lim.of.LtAbs.GtInftySup](?lemma=Real.Eq_0.Lim.of.LtAbs.GtInftySup)）** 设 \(\gamma\in\mathbb R\)，\(x:\mathbb N\to\mathbb R\)，\(|\gamma|<1\) 且 \(\{|x_n|:n\in\mathbb N\}\) 有上界。则
+**引理 3.1（有界序列的折扣极限：[Discounted limit](/lean/?lemma=Real.Eq_0.Lim.of.LtAbs.GtInftySup)）** 设 \(\gamma\in\mathbb R\)，\(x:\mathbb N\to\mathbb R\)，\(|\gamma|<1\) 且 \(\{|x_n|:n\in\mathbb N\}\) 有上界。则
 
 \[
 \lim_{n\to\infty}\gamma^n x_n=0.
@@ -79,17 +79,17 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 **共同性质** 无论哪种应用，一阶马尔可夫假设都说：长度为 \(n\) 的对象的概率是 \(n\) 个单步因子的乘积，每个因子在合适的状态空间里只回看有限的一步。本文处处用到两个推论：（i）乘积的对数是各因子对数之和，所以得分是逐步项之和；（ii）乘积可以按长度归纳地构造、求和、取最大或求导，这给出线性时间的递推。模型之间的差别是因子如何归一化（第 9 节）。
 
-对隐马尔可夫模型和决策过程，这个乘积是同一个分解，只是角色分别是（标签，观测）与（状态，动作）：两者是同一个 Lean 模块 [Markov 乘积定理](?lemma=Random.ProbJoint.eq.Mul_Prod_MulProbSCond.of.IsDiscreteHMM) 里的两个声明（后者是 `crf.markov.mdp`）。
+对隐马尔可夫模型和决策过程，这个乘积是同一个分解，只是角色分别是（标签，观测）与（状态，动作）：两者是同一个 Lean 模块 马尔可夫乘积定理：[Markov product theorem](/lean/?lemma=Random.Prob_JointGetS_SliceAdd_1.eq.Mul_Prod_MulProbS_CondGetS.IsDiscreteHMMPi) 里的两个声明（后者是 `crf.markov.mdp`）。
 
 ## 4.1 条件独立：标准构件
 
 库里有三条引理，形式化了通常用来陈述马尔可夫假设的条件独立词汇。设 \(x,y,z\) 是概率空间上的可测随机变量。
 
-- [CondIndep.of.Indep_Joint](?lemma=Random.CondIndep.of.Indep_Joint)：若 \(x\perp(y,z)\)，则 \(x\perp y\mid z\)。
-- [Indep_Joint.of.CondIndep.Indep](?lemma=Random.Indep_Joint.of.CondIndep.Indep)：若 \(z\perp x\mid y\) 且 \(z\perp y\)，则 \(z\perp(x,y)\)。
-- [All_Imp_EqProbSCond.of.CondIndep](?lemma=Random.All_Imp_EqProbSCond.of.CondIndep)：若 \(x\perp y\mid z\)，则在参考测度几乎处处，只要 \(\mathbb P(y,z)\ne0\)，就有 \(\mathbb P(x\mid y,z)=\mathbb P(x\mid z)\)；这就是条件形式的马尔可夫性。
+- 联合独立推出条件独立：[Joint independence implies conditional independence](/lean/?lemma=Random.CondIndep.Indep_Joint.Measurable.Measurable.Measurable)：若 \(x\perp(y,z)\)，则 \(x\perp y\mid z\)。
+- 条件独立与独立推出联合独立：[Conditional independence and independence imply joint independence](/lean/?lemma=Random.Indep_Joint.Indep.CondIndep.Measurable.Measurable.Measurable)：若 \(z\perp x\mid y\) 且 \(z\perp y\)，则 \(z\perp(x,y)\)。
+- 条件独立下的条件概率等式：[Conditional probability under conditional independence](/lean/?lemma=Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable)：若 \(x\perp y\mid z\)，则在参考测度几乎处处，只要 \(\mathbb P(y,z)\ne0\)，就有 \(\mathbb P(x\mid y,z)=\mathbb P(x\mid z)\)；这就是条件形式的马尔可夫性。
 
-把联合概率逐个变量分解的链式法则，是离散引理 [ProbCond.eq.Mul.ProbCond](?lemma=Random.ProbCond.eq.Mul.ProbCond)：对值域可数、参考测度为计数测度的变量，\(\mathbb P(x\wedge y\mid z)=\mathbb P(x\mid z)\,\mathbb P(y\mid x\wedge z)\)。它是两变量、逐点的，并化归为条件独立的测度形式 [MulMeasure.eq.MulMeasure.of.CondIndep](?lemma=Random.MulMeasure.eq.MulMeasure.of.CondIndep)，\(\mathbb P(x{=}u,y{=}v,z{=}w)\,\mathbb P(z{=}w)=\mathbb P(x{=}u,z{=}w)\,\mathbb P(y{=}v,z{=}w)\)（由上面第三条引理得到，无需非零假设），以及把 \(\mathbb P(x\mid y)\) 等同于测度之比的 [ProbCond.eq.Div.of.Eq_Count.Eq_Count](?lemma=Random.Prob_Cond.eq.Div.of.SinglePSpace)。
+把联合概率逐个变量分解的链式法则，是离散引理 条件概率链式法则：[Conditional probability chain rule](/lean/?lemma=Random.ProbCond.eq.Mul.ProbCond)：对值域可数、参考测度为计数测度的变量，\(\mathbb P(x\wedge y\mid z)=\mathbb P(x\mid z)\,\mathbb P(y\mid x\wedge z)\)。它是两变量、逐点的，并化归为条件独立的测度形式 条件独立的测度乘积等式：[Conditional independence product identity](/lean/?lemma=Random.Mul.CondIndep.Measurable.Measurable.Measurable)，\(\mathbb P(x{=}u,y{=}v,z{=}w)\,\mathbb P(z{=}w)=\mathbb P(x{=}u,z{=}w)\,\mathbb P(y{=}v,z{=}w)\)（由上面第三条引理得到，无需非零假设），以及把 \(\mathbb P(x\mid y)\) 等同于测度之比的 条件概率的测度比值：[Conditional probability as a measure ratio](/lean/?lemma=Random.Prob_Cond.eq.Div.SinglePSpacePi)。
 
 # 5 线性链 CRF 的前向与后向传播
 
@@ -99,13 +99,13 @@ CRF 一侧，我们形式化了：对数得分分解为转移项与发射项、l
 
 记 \(G(a,b)=\log\mathbb P(y_{i+1}=a\mid y_i=b)\) 为从 \(b\) 到 \(a\) 的转移得分，\(e_t(a)=\log\mathbb P(x_t=xo_t\mid y_t=a)\) 为发射（一元）得分，\(s_t(ys)=\log P_t(ys)\) 为标签前缀的对数得分，其中对固定的观测序列 \(xo\) 与标签序列 \(ys:\mathbb N\to\mathcal Y\)，\(P_t(ys)=\mathbb P\bigl(x[{:}t{+}1]=xo[{:}t{+}1]\wedge y[{:}t{+}1]=ys[{:}t{+}1]\bigr)\) 是前 \(t+1\) 个观测与标签的联合概率。下面的陈述中所有概率都假设严格为正。
 
-**定理 5.1（[crf.markov.logits](?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits)）** 若前缀概率满足一步隐马尔可夫分解 \(P_{t+1}(ys)=P_t(ys)\cdot T(ys_t,ys_{t+1})\cdot E_{t+1}(ys_{t+1})\)，且 \(P,T,E>0\)（其中 \(T(a,b)\) 读作 \(\mathbb P(y_{i+1}=b\mid y_i=a)\)，\(E_i(b)\) 读作 \(\mathbb P(x_i=xo_i\mid y_i=b)\)），\(s_t=\log P_t\)，\(x_t=\log E_t\)，\(G(a,b)=\log T(b,a)\)。则对每个 \(t>0\)，
+**定理 5.1（马尔可夫分解的对数递推：[Markov logits](/lean/?lemma=Tensor.Eq.of.Ne_0.Eq.Eq.Eq.Eq_log.Eq_log.Eq_log.crf.markov.logits)）** 若前缀概率满足一步隐马尔可夫分解 \(P_{t+1}(ys)=P_t(ys)\cdot T(ys_t,ys_{t+1})\cdot E_{t+1}(ys_{t+1})\)，且 \(P,T,E>0\)（其中 \(T(a,b)\) 读作 \(\mathbb P(y_{i+1}=b\mid y_i=a)\)，\(E_i(b)\) 读作 \(\mathbb P(x_i=xo_i\mid y_i=b)\)），\(s_t=\log P_t\)，\(x_t=\log E_t\)，\(G(a,b)=\log T(b,a)\)。则对每个 \(t>0\)，
 
 \[
 s_t(ys)=G(ys_t,ys_{t-1})+s_{t-1}(ys)+x_t(ys_t).
 \]
 
-**定理 5.2（[crf.logits](?lemma=Tensor.Imp.of.Eq.crf.logits)）** 设 `IsHiddenMarkovPr π x y xo`，\(\mathbb P(y_0=a)\)、\(\mathbb P(y_{i+1}=a\mid y_i=b)\)、\(\mathbb P(x_t=xo_t\mid y_t=a)\) 为正，且 \(s_t,e_t,G\) 如上。则对每个 \(ys\)，
+**定理 5.2（隐马尔可夫模型的对数得分：[CRF logits](/lean/?lemma=Tensor.Imp.of.Eq.crf.logits)）** 设 `IsHiddenMarkovPr π x y xo`，\(\mathbb P(y_0=a)\)、\(\mathbb P(y_{i+1}=a\mid y_i=b)\)、\(\mathbb P(x_t=xo_t\mid y_t=a)\) 为正，且 \(s_t,e_t,G\) 如上。则对每个 \(ys\)，
 
 \[
 \begin{aligned}
@@ -120,7 +120,7 @@ s_t(ys)&=\log\mathbb P(y_0=ys_0)+\sum_{i=1}^{t}G(ys_i,ys_{i-1})+\sum_{i=0}^{t}e_
 
 设 \(\mathcal Y\) 有限、含 \(k\) 个元素，固定长度 \(m+1\)，令 \(z_t(a)=\sum_{ys\in\mathcal Y^{t+1},\;ys_t=a}e^{s_t(ys)}\)，\(\alpha_t(a)=\log z_t(a)\)。
 
-**定理 5.3（[CRF loss function](?lemma=Random.All_Eq_AddLogSumExpAdd.All_EqNegLogProb.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)）** 在定理 5.2 的假设下（前缀概率为正），
+**定理 5.3（CRF 损失函数：[CRF loss function](/lean/?lemma=Random.All_FunctionLtAdd_1_Eq_AddLogSum.et.All_EqNegLogProb_CondGetS_Slice_SubLogSum.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_Slice_0.IsDiscreteHMMPi)）** 在定理 5.2 的假设下（前缀概率为正），
 
 \[
 \alpha_{t+1}(a)=\log\sum_{b\in\mathcal Y}\exp\bigl(\alpha_t(b)+G(a,b)\bigr)+e_{t+1}(a),
@@ -136,7 +136,7 @@ s_t(ys)&=\log\mathbb P(y_0=ys_0)+\sum_{i=1}^{t}G(ys_i,ys_{i-1})+\sum_{i=0}^{t}e_
 
 把和换成最大值、把对数换成恒等映射，得到第二个递推。令 \(v_t(a)=\max_{ys\in\mathcal Y^{t+1},\,ys_t=a}s_t(ys)\)。
 
-**定理 5.4（[crf.viterbi](?lemma=Random.All_Eq_Add_MaxAdd.EqMax_ProbJoint.of.All_Eq_LogProbCond.All_Eq_LogProbCond.Eq_LogProbJoint.All_Lt0ProbJoint.IsDiscreteHMM)）** 在同样的假设下，
+**定理 5.4（维特比解码：[Viterbi recurrence](/lean/?lemma=Random.All_EqGet_Add_1Add_Max.et.Max_Prob_JointGet_Slice.eq.ExpMax.All_Eq_LogProb_Cond.All_Eq_LogProb_Cond.All_Eq_LogProb_JointGetS_SliceAdd_1.All_GtProb_JointGetS_SliceAdd_10.IsDiscreteHMMPi)）** 在同样的假设下，
 
 \[
 \begin{aligned}
@@ -177,19 +177,19 @@ p(y\mid x)=\frac1{Z(x)}\prod_{t}\psi_t(y_{t-1},y_t,x),\qquad Z(x)=\sum_{y'\in\ma
 
 有限维边缘分布具有马尔可夫乘积的形状 \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)\,T(s_{t+1}\mid s_t,a_t)\,R(\cdot\mid s_t,a_t)\)。它的对数是逐步项之和，而转移与奖励因子不依赖于 \(\theta\)，所以**轨迹的得分是各个动作得分之和**，\(\sum_t\nabla_\theta\log\pi_\theta(a_t\mid s_t)\)。这是定理 5.2 中 CRF 得分在 MDP 里的对应物；Lean 只通过下面的期望引理 `E_score` 用到它。
 
-**这里马尔可夫性是定理** \(\mathbb P_\theta\) 的马尔可夫性不是假设，而是由构造证出来的。轨迹引理包括 [joint_succ](?lemma=Random.Map.eq.CompProd.of.All_EqWithDensity)：\((\omega_t,\omega_{t+1})\) 的分布是 \(\omega_t\) 的分布与核 \(K_\theta\) 的复合；以及 [hist_step](?lemma=Random.Integral.of.All_LeNorm.StronglyMeasurable.history.All_EqWithDensity)：对有界可测的 \(\varphi\)，
+**这里马尔可夫性是定理** \(\mathbb P_\theta\) 的马尔可夫性不是假设，而是由构造证出来的。轨迹引理包括 相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)：\((\omega_t,\omega_{t+1})\) 的分布是 \(\omega_t\) 的分布与核 \(K_\theta\) 的复合；以及 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)：对有界可测的 \(\varphi\)，
 
 \[
 \mathbb E\bigl[\varphi(h_n,\omega_{n+1})\bigr]=\int\Bigl(\int\varphi(h,z)\,dK_\theta(\mathrm{last}\,h)(z)\Bigr)\,d\,\mathrm{law}(h_n)(h),
 \]
 
-其中 \(h_n=(\omega_0,\dots,\omega_n)\) 是历史，\(\mathrm{last}\,h\) 是它的最后一个阶段；下面还用到它们的迭代版本（[hist_mul](?lemma=Random.Integral_Mul.eq.Integral_Mul_Integral.of.All_LeNorm.StronglyMeasurable.All_LeNorm.StronglyMeasurable.All_EqWithDensity)、[hist_iter](?lemma=Random.All_EqIntegral_MulGIntegral_MulGKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity)）。状态与动作的联合律分解为 \(\mathbb P(s_t=x,a_t=u)=\mathbb P(s_t=x)\,\pi_\theta(u\mid x)\)（[ProbJoint.eq.Mul_Prob_Pr](?lemma=Random.ProbJoint.eq.Mul_Prob_Pr)）。
+其中 \(h_n=(\omega_0,\dots,\omega_n)\) 是历史，\(\mathrm{last}\,h\) 是它的最后一个阶段；下面还用到它们的迭代版本（历史乘积期望的单步公式：[One-step history expectation](/lean/?lemma=Random.Integral_Mul.eq.Integral.All_LeNorm.StronglyMeasurable.All_LeNorm_CG.StronglyMeasurable)、历史乘积期望的迭代公式：[Iterated history expectation](/lean/?lemma=Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable)）。状态与动作的联合律分解为 \(\mathbb P(s_t=x,a_t=u)=\mathbb P(s_t=x)\,\pi_\theta(u\mid x)\)（联合概率分解：[Joint probability factorization](/lean/?lemma=Random.ProbJoint.eq.Mul_Prob_Pr)）。
 
 ## 6.2 价值函数与 Bellman 方程
 
-对 \(\gamma\in[0,1)\)，从 \(t\) 起的折扣回报是 \(G_t=\sum_k{}'\,\gamma^k{\color{red}r}_{t+k}\)，\(V_t^\theta(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)，\(Q_t^\theta(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。目标函数是 \(J(\theta)=\mathbb E_\theta[\sum_t{}'\,\gamma^t{\color{red}r}_t]=\sum_t{}'\,\gamma^t\mathbb E_\theta[{\color{red}r}_t]\)。轨迹引理证明了：在可达状态上 \(V_t^\theta\) 等于一个与时间无关的闭式（[V_eq](?lemma=Random.V.eq.TSum_MulPowWRc.of.Ne0Real_Preimage.In_Ico)），\(|V_t|,|Q_t|\le(1-\gamma)^{-1}R_{\max}\)，并且对可微且梯度一致有界的策略，\(J\) 是 Fréchet 可微的。我们始终假设：(D) \(\gamma\in[0,1)\)；(P1) \(\theta\mapsto\pi_\theta(u\mid x)\) 可微；(P2) \(\sup_{\theta,x,u}\|\nabla_\theta\pi_\theta(u\mid x)\|<\infty\)。对 \(V_t\) 与 \(\nabla V_t\) 的界是推出来的，不是假设。
+对 \(\gamma\in[0,1)\)，从 \(t\) 起的折扣回报是 \(G_t=\sum_k{}'\,\gamma^k{\color{red}r}_{t+k}\)，\(V_t^\theta(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)，\(Q_t^\theta(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。目标函数是 \(J(\theta)=\mathbb E_\theta[\sum_t{}'\,\gamma^t{\color{red}r}_t]=\sum_t{}'\,\gamma^t\mathbb E_\theta[{\color{red}r}_t]\)。轨迹引理证明了：在可达状态上 \(V_t^\theta\) 等于一个与时间无关的闭式（价值函数的折扣级数：[Discounted value series](/lean/?lemma=Random.V.eq.TSum_MulPowWRc.of.Ne0Real_Preimage.In_Ico)），\(|V_t|,|Q_t|\le(1-\gamma)^{-1}R_{\max}\)，并且对可微且梯度一致有界的策略，\(J\) 是 Fréchet 可微的。我们始终假设：(D) \(\gamma\in[0,1)\)；(P1) \(\theta\mapsto\pi_\theta(u\mid x)\) 可微；(P2) \(\sup_{\theta,x,u}\|\nabla_\theta\pi_\theta(u\mid x)\|<\infty\)。对 \(V_t\) 与 \(\nabla V_t\) 的界是推出来的，不是假设。
 
-**定理 6.2（Bellman 方程；一般形式 [All_MeasurableJoint.In_Ico](?lemma=Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico)，[连续动作](?lemma=Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico)）** 设 (D) 成立，\(V\)、\(Q\) 满足 \(V_t(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)、\(Q_t(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。则
+**定理 6.2（期望方程组：[Bellman](/lean/?lemma=Random.MEq_Expect_Cond_Get.et.MEq_Expect_CondAdd_Mul_Get_Add_1Get.et.MEq_Expect.All_Eq_Expect_CondDotPow_IdGet_Slice_Get.All_Eq_Expect.CondIndepGet_SliceAdd_1JointGetS.LtGetSup_Abs_Infty.All_Measurable.In_Ico01)）** 设 (D) 成立，\(V\)、\(Q\) 满足 \(V_t(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)、\(Q_t(s_t,a_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t,{\color{red}a}_t]\)。则
 
 \[
 \begin{aligned}
@@ -199,7 +199,7 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 \end{aligned}
 \]
 
-一般形式 [All_MeasurableJoint.In_Ico](?lemma=Random.MEq_Expect.MEq_Expect.MEq_Expect.of.All_MEq_Expect.All_MEq_Expect.CondIndep_Joint.GtInftySup.All_MeasurableJoint.In_Ico) 去掉对 S、A 的 Fintype 假设，结论改为轨迹测度下几乎处处相等（=ᵐ[π]），并把马尔可夫性写成 CondIndep；[连续动作](?lemma=Random.Eq_Expect.Eq_Expect.MEq_Expect.of.All_Eq_Expect.All_MEq_Expect.CondIndep.All_Measurable.GtInftySup.All_MeasurableJoint.In_Ico) 保留有限状态空间、允许一般（例如连续）动作空间，同样把马尔可夫性写成 CondIndep；有限离散动作可由连续动作叶在 A 有限下涵盖。
+该定理适用于一般可测状态空间和动作空间，包括离散和连续情形。结论在轨迹测度下几乎处处成立，马尔可夫性以给定下一状态时的条件独立表述。
 
 在 Lean 文件里，三个恒等式对每个 \(t\) 与每一对 \((x,u)\) 都成立，没有可达性假设：在零概率的条件事件上两边都是 \(0\)（第 3 节）。从 \(t+1\) 到 \(t\) 读，第二个恒等式是价值函数的**后向**递推，方向与 CRF 的后向递推相同；第 6.3 节比较两者，但不声称有定理。这个递推的梯度是策略梯度定理的第一步（定理 7.1）。
 
@@ -224,41 +224,41 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 ## 7.1 归纳法证明策略梯度定理
 
-**定理 7.1（递推 [policy_gradient.recursion.discrete](?lemma=Random.GradVkd.eq.AddIntegral_SMul_Sum_SMul.of.All_EqReal.All_Measurable_Prob.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.In_Ico)，展开 [policy_gradient.induct](?lemma=Random.Zero.eq.AddSum_SMulPowSum_SMul_SMulPow_Sum_SMul.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqReal)）** 设 (D)、(P1)、(P2) 成立，\(s_0\) 可达。则在可达的 \(s_t\) 上 \(\nabla V_t(s_t)=\sum_uQ_t(s_t,u)\nabla\pi_\theta(u\mid s_t)+\gamma\sum_y\mathbb P_\theta({\color{red}s}_{t+1}=y\mid{\color{red}s}_t)\nabla V_{t+1}(y)\)，并且对每个 \(n\)，
+**定理 7.1（有限状态策略梯度递推：[Finite-state policy gradient recursion](/lean/?lemma=Random.Grad_V0.eq.Add_SMul_Sum_SMulGrad.All_EqRealBrace.All_Measurable.All_IntegrableFun_SSupPropertySetRangeFun_Measure.All_BddAbovePropertySetRangeFun_Norm.LtSup_Integral_SSupPropertySetRangeFun_Deriv_Infty.All_DifferentiableFun.In_Ico)，策略梯度的归纳恒等式：[Policy gradient induction identity](/lean/?lemma=Random.Zero.eq.AddSum_SMulPowSum_SMul_SMulPow_Sum_SMul.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqReal)）** 设 (D)、(P1)、(P2) 成立，\(s_0\) 可达。则在可达的 \(s_t\) 上 \(\nabla V_t(s_t)=\sum_uQ_t(s_t,u)\nabla\pi_\theta(u\mid s_t)+\gamma\sum_y\mathbb P_\theta({\color{red}s}_{t+1}=y\mid{\color{red}s}_t)\nabla V_{t+1}(y)\)，并且对每个 \(n\)，
 
 \[
 \nabla_\theta V_0(s_0)=\sum_{t<n}\gamma^t\sum_y\mathbb P_\theta({\color{red}s}_t=y\mid{\color{red}s}_0)\sum_uQ_t(y,u)\nabla_\theta\pi_\theta(u\mid y)+\gamma^n\sum_y\mathbb P_\theta({\color{red}s}_n=y\mid{\color{red}s}_0)\nabla_\theta V_n(y).
 \]
 
-**定理 7.2（截断策略梯度 [policy_gradient](?lemma=Random.GradExpectDotPow_Id.eq.AddExpect_Sum_SMul_GradLogProbCond.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_Eq_Joint.All_EqWithDensity)）** 设 (D)、(P1)、(P2) 成立。则对每个 \(n\in\mathbb N\)，
+**定理 7.2（截断策略梯度：[Truncated policy gradient](/lean/?lemma=Random.GradExpectDotPow_Id.eq.AddExpect_Sum_SMul_GradLogProbCond.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_Eq_Joint.All_EqWithDensity)）** 设 (D)、(P1)、(P2) 成立。则对每个 \(n\in\mathbb N\)，
 
 \[
 \sum_t{}'\,\gamma^t\nabla_\theta\mathbb E_\theta[{\color{red}r}_t]=\mathbb E_\theta\Bigl[\sum_{t<n}\gamma^tQ_t({\color{magenta}s}_t,{\color{magenta}a}_t)\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\Bigr]+\gamma^n\,\mathbb E_\theta\bigl[\nabla_\theta V_n({\color{magenta}s}_n)\bigr].
 \]
 
-虽然是有限和，该定理讨论的仍是折扣无穷视野目标：它对每个截断层级都精确成立，带显式余项。令 \(n\to\infty\)，余项由引理 3.1 和对 \(\nabla V_n\) 在可达状态上的界趋于 \(0\)，得到动作价值形式 [GtInftySup.Q_Function](?lemma=Random.Integral_Fderiv_Vkd.eq.TSum_SMul_Integral_SMul_Qkd_FderivLog.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity)：\(\nabla_\theta\mathbb E_\theta\bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\bigr]=\mathbb E_\theta\bigl[\sum_t{}'\,\gamma^t\,Q_t({\color{magenta}s}_t,{\color{magenta}a}_t)\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\bigr]\)；再用塔性质 [Q_Function.discounted](?lemma=Random.Eq.Dot.Grad.Expect.of.Eq_Conditioned.Q_Function.importance_sampling)，\(\mathbb E_\theta[G_t\nabla_\theta\log\pi_\theta]=\mathbb E_\theta[Q_t\nabla_\theta\log\pi_\theta]\)，得到 REINFORCE 形式。
+虽然是有限和，该定理讨论的仍是折扣无穷视野目标：它对每个截断层级都精确成立，带显式余项。令 \(n\to\infty\)，余项由引理 3.1 和对 \(\nabla V_n\) 在可达状态上的界趋于 \(0\)，得到动作价值形式的策略梯度：[Action-value policy gradient](/lean/?lemma=Random.Integral_Fderiv_Vkd.eq.TSum_SMul_Integral_SMul_Qkd_FderivLog.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity)：\(\nabla_\theta\mathbb E_\theta\bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\bigr]=\mathbb E_\theta\bigl[\sum_t{}'\,\gamma^t\,Q_t({\color{magenta}s}_t,{\color{magenta}a}_t)\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\bigr]\)；再用塔性质 折扣回报与动作价值的期望等式：[Discounted return and action-value identity](/lean/?lemma=Random.Eq.Dot.Grad.Expect.of.Eq_Conditioned.Q_Function.importance_sampling)，\(\mathbb E_\theta[G_t\nabla_\theta\log\pi_\theta]=\mathbb E_\theta[Q_t\nabla_\theta\log\pi_\theta]\)，得到 REINFORCE 形式。
 
-**定理 7.3（策略梯度，REINFORCE 形式 [policy_gradient_theorem](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)）** 设 \(\Theta\) 是实 Hilbert 空间，\(S\)、\(A\) 以计数测度为参考测度，(D)、(P1)、(P2) 成立。则
+**定理 7.3（策略梯度定理：[REINFORCE](/lean/?lemma=Random.GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico)）** 设 \(\Theta\) 是实 Hilbert 空间，\(S\)、\(A\) 以计数测度为参考测度，(D)、(P1)、(P2) 成立。则
 
 \[
 \nabla_\theta\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\Bigr]=\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t\,G_t\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\Bigr].
 \]
 
-这里级数在期望之内；这是因为奖励有界，共用引理 [Log.Pr.of.Bounded](?lemma=Random.Integral_Vkd.eq.TSum_MulPowIntegral_R.of.In_Ico.All_EqWithDensity) 与 [Log.Pr.of.Bounded.Discount](?lemma=Tensor.Dot.eq.Add.Mul.Dot.discounted_future_reward) 完成级数与期望的交换。
+这里级数在期望之内；这是因为奖励有界，共用引理 有界奖励的期望与级数交换：[Expectation of bounded discounted rewards](/lean/?lemma=Random.Integral_Vkd.eq.TSum_MulPowIntegral_R.of.In_Ico.All_EqWithDensity) 与 折扣未来回报递推：[Discounted future return recursion](/lean/?lemma=Tensor.Dot.eq.Add.Mul.Dot.discounted_future_reward) 完成级数与期望的交换。
 
 ## 7.2 归一化给出零均值得分
 
 把定义 6.1 的局部归一化与方差缩减联系起来的性质如下。
 
-**引理 7.4（[ExpectConditionedGrad_LogProb.eq.Zero](?lemma=Random.ExpectGradLogProb.eq.Zero)）** 设 \(p:\Theta\to A\to\mathbb R\)，对所有 \(\theta'\) 有 \(\sum_ap_{\theta'}(a)=1\)，\(p_\theta(a)>0\)，且 \(\theta'\mapsto p_{\theta'}(a)\) 在 \(\theta\) 可微。则 \(\mathbb E_{a\sim p_\theta}[\nabla_\theta\log p_\theta(a)]=\sum_ap_\theta(a)\nabla_\theta\log p_\theta(a)=0\)。
+**引理 7.4（对数概率梯度的零期望：[Zero expected score](/lean/?lemma=Random.ExpectGradLogProb.eq.Zero)）** 设 \(p:\Theta\to A\to\mathbb R\)，对所有 \(\theta'\) 有 \(\sum_ap_{\theta'}(a)=1\)，\(p_\theta(a)>0\)，且 \(\theta'\mapsto p_{\theta'}(a)\) 在 \(\theta\) 可微。则 \(\mathbb E_{a\sim p_\theta}[\nabla_\theta\log p_\theta(a)]=\sum_ap_\theta(a)\nabla_\theta\log p_\theta(a)=0\)。
 
-对轨迹模型里的策略，它的条件形式是 [LogProb.eq.Zero.policy](?lemma=Random.ExpectConditionedGrad_LogProb.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_EqWithDensity)：对正的可微策略，\(\mathbb E_\theta[\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\mid{\color{red}s}_t=x]=0\)。模型文件里同一事实不需要正性也成立（\(\pi_\theta(u\mid x)=0\) 的项为零）：对每个 \(h:S\to\mathbb R\)，\(\mathbb E_\theta[h({\color{red}s}_t)\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)]=0\)（`E_h_score`）。这就是只依赖状态的基线不改变策略梯度的原因，第 7.3 节用的就是这一步。对全局归一化的 CRF，对应的事实不同：\(\mathbb E_{p(y\mid x)}[\nabla\log p(y\mid x)]=0\) 同样成立，但 \(\nabla\log p=\nabla\text{score}-\mathbb E[\nabla\text{score}]\) 含有配分函数；恒等式 \(\nabla\log Z=\mathbb E[\nabla\text{score}]\) 没有形式化。
+对轨迹模型里的策略，它的条件形式是 策略得分的条件零期望：[Zero conditional policy score](/lean/?lemma=Random.ExpectConditionedGrad_LogProb.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_EqWithDensity)：对正的可微策略，\(\mathbb E_\theta[\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\mid{\color{red}s}_t=x]=0\)。模型文件里同一事实不需要正性也成立（\(\pi_\theta(u\mid x)=0\) 的项为零）：对每个 \(h:S\to\mathbb R\)，\(\mathbb E_\theta[h({\color{red}s}_t)\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)]=0\)（`E_h_score`）。这就是只依赖状态的基线不改变策略梯度的原因，第 7.3 节用的就是这一步。对全局归一化的 CRF，对应的事实不同：\(\mathbb E_{p(y\mid x)}[\nabla\log p(y\mid x)]=0\) 同样成立，但 \(\nabla\log p=\nabla\text{score}-\mathbb E[\nabla\text{score}]\) 含有配分函数；恒等式 \(\nabla\log Z=\mathbb E[\nabla\text{score}]\) 没有形式化。
 
 ## 7.3 无偏优势估计与广义优势估计
 
 记 \(\delta_j={\color{red}r}_j+\gamma V_{j+1}({\color{red}s}_{j+1})-V_j({\color{red}s}_j)\) 为价值函数 \(V\) 的时序差分残差。
 
-**定理 7.5（无偏优势估计 [unbiased_advantage_estimate](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Ico)）** 设 \(\Theta\) 是实 Hilbert 空间，\(S\)、\(A\) 以计数测度为参考测度，(D)、(P1)、(P2) 成立，且对所有 \(\theta,t\) 和所有可达 \(s_t\) 有 \(V^\theta_t(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)。令 \(\hat A_t=\sum_k{}'\,\gamma^k\delta_{t+k}\)，则
+**定理 7.5（无偏优势估计：[Unbiased advantage estimate](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob.All_DifferentiableRealFun_Prob.IsConditionalProbability.In_Ico01)）** 设 \(\Theta\) 是实 Hilbert 空间，\(S\)、\(A\) 以计数测度为参考测度，(D)、(P1)、(P2) 成立，且对所有 \(\theta,t\) 和所有可达 \(s_t\) 有 \(V^\theta_t(s_t)=\mathbb E_\theta[G_t\mid{\color{red}s}_t]\)。令 \(\hat A_t=\sum_k{}'\,\gamma^k\delta_{t+k}\)，则
 
 \[
 \nabla_\theta\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\Bigr]=\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t\,\hat A_t\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\Bigr].
@@ -266,13 +266,17 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 对有界的 \(V\)，级数裂项相消为 \(\hat A_t=G_t-V_t({\color{red}s}_t)\)，所以定理 7.5 化归为定理 7.3，加上基线项消失 \(\mathbb E_\theta[V_t({\color{red}s}_t)\nabla_\theta\log\pi_\theta]=0\)（第 7.2 节）。
 
-**定理 7.6（广义优势估计 [generalized_advantage_estimate](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.In_Icc.In_Ico)）** 在定理 7.5 的假设下，设 \(\lambda\in[0,1]\)，\(\hat A^{\lambda}_t=\sum_k{}'\,(\gamma\lambda)^k\delta_{t+k}\)。则
+**定理 7.6（语言模型的GAE：[GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_DotPow_IdFun_SMulDot_SubAddGet_Slice_SMul_Get_Get.All_Eq.LtSup_NormInfty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico)）** 在定理 7.5 的假设下，设 \(\lambda\in[0,1]\)，\(\hat A^{\lambda}_t=\sum_k{}'\,(\gamma\lambda)^k\delta_{t+k}\)。则
 
 \[
 \nabla_\theta\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t{\color{red}r}_t\Bigr]=\mathbb E_\theta\Bigl[\sum_t{}'\,\gamma^t\,\hat A^{\lambda}_t\,\nabla_\theta\log\pi_\theta({\color{red}a}_t\mid{\color{red}s}_t)\Bigr].
 \]
 
-对 \(\lambda\in[0,1)\)，[Schulman 等人](https://arxiv.org/abs/1506.02438) [23] 的加权平均形式 \(\hat A^{\lambda}_t=(1-\lambda)\sum_{k\ge0}\lambda^k\sum_{i\le k}\gamma^i\delta_{t+i}\) 给出同一个恒等式 [In_Ico.generalized_advantage_estimate](?lemma=Random.GradExpectDotPow_Id.eq.ExpectDot_FunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_NeProb_0.IsPolicyTrajectory.Subset_Ico)；其密度形式推广（All_Integrable / All_LeNormGrad / All_EqWithDensity）见 [All_EqWithDensity.Subset_Ico](?lemma=Random.Grad.eq.Expect_DotPow__Fun_SMulMulSub1_Dot_Fun_DotGrad_LogProb_CondGetS.of.All.All.LtSup.All_IntegrableFun_SSupProperty_RangeFun_Measure.All_BddAboveProperty_RangeFun.LtSup_Integral_SSupProperty_RangeFun_Deriv.All.IsConditionalProbability.Subset)，经由级数恒等式 [GtInftySup.generalized_advantage_estimate](?lemma=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01)。这些陈述针对精确价值函数：用近似的 critic 时，\(k\ge1\) 的项不一定零均值，\(\lambda<1\) 是有偏的 [23]；这一点没有形式化。GAE 是 PPO [25] 所用的优势估计器，PPO 用的是它的截断（有限视野）形式（其公式 (10)–(11)）；PPO 的其余部分（裁剪替代目标、重要性比、KL 惩罚、学习得到的 critic）没有形式化。
+对 \(\lambda\in[0,1)\)，[Schulman 等人](https://arxiv.org/abs/1506.02438) [23] 的加权平均形式 \(\hat A^{\lambda}_t=(1-\lambda)\sum_{k\ge0}\lambda^k\sum_{i\le k}\gamma^i\delta_{t+i}\) 给出同一个恒等式 加权平均形式的广义优势估计：[Weighted-average GAE](/lean/?lemma=Random.Grad_Expect_DotPow_Id.eq.Expect_DotPow_IdFun_SMulMul_Dot_Fun_DotPow_Range_SubAddGet_Slice_SMul_Get_Add_1Get_Slice.All_Eq_1.LtSup_NormGrad_Prob_CondGetS_0Infty.All_DifferentiableRealFun_Prob_CondGetS_0.IsConditionalProbability.Subset_Ico01)；其密度形式推广（All_Integrable / All_LeNormGrad / All_EqWithDensity）见 密度形式的加权广义优势估计：[Density-based weighted GAE](/lean/?lemma=Random.Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco)，经由级数恒等式 广义优势估计的级数恒等式：[GAE series identity](/lean/?lemma=Real.MulSub1_DotPow__Fun_DotPow_RangeAdd__Get_Slice.eq.DotPow__Get_Slice.of.Lt.SubsetBrace__Ico01)。这些陈述针对精确价值函数：用近似的 critic 时，\(k\ge1\) 的项不一定零均值，\(\lambda<1\) 是有偏的 [23]；这一点没有形式化。GAE 是 PPO [25] 所用的优势估计器，PPO 用的是它的截断（有限视野）形式（其公式 (10)–(11)）；PPO 的其余部分（裁剪替代目标、重要性比、KL 惩罚、学习得到的 critic）没有形式化。
+
+## 7.4 基于重要性采样的广义优势估计（GAE）
+
+对于连续动作，从提议策略 \(\pi_{\theta'}(\cdot\mid s_t)\) 采样动作，状态边缘分布仍由目标策略 \(\pi_\theta\) 决定。在 \(\pi_{\theta'}(a_t\mid s_t)=0\) 蕴含 \(\pi_\theta(a_t\mid s_t)=0\) 的条件下，用 \(\nabla_\theta\pi_\theta(a_t\mid s_t)/\pi_{\theta'}(a_t\mid s_t)\) 对条件 GAE 项加权。[Lean 4 定理](/lean/?lemma=Random.Grad_Expect.eq.Expect_DotPow_IdFun_Expect.All_Eq.All_Or.All_Measurable.LtSup_NormInfty.All_IntegrableFun_SSupPropertyRangeMeasure.All_Lt.LtSup_Integral_SSupPropertyDeriv_Infty.All_Differentiable.IsConditionalProbability.SubsetIco)
 
 # 8 超越核心：从标注到生成（概念性）
 
@@ -284,7 +288,7 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 -\log p(y\mid x)=\sum_t\Bigl(\log\sum_ve^{f_t(v)}-f_t(y_t)\Bigr)=\sum_t\bigl(\log Z_t-f_t(y_t)\bigr).
 \]
 
-每个加项正是 Lean 恒等式 [Log.Softmax.eq.Add.LogSumExp](?lemma=Tensor.Log.Softmax.eq.Add.LogSumExp)；乘积变求和这一步，是同一个“马尔可夫乘积的对数是逐步项之和”的性质。两种模型有同一个分子，只差分母：一个 \(Z(x)\) 对一串逐步归一化项的乘积。MEMM [18] 是 CRF 的局部归一化的同类，其 label bias 问题（出边少的状态不管观测如何都把全部质量传下去）对应于序列到序列模型的 exposure bias。Andor 等人 [1] 为全局归一化的神经句法分析器提出了同样的主张。
+每个加项正是 Lean 中的对数软最大值恒等式：[Log-softmax identity](/lean/?lemma=Tensor.Log.Softmax.eq.Add.LogSumExp)；乘积变求和这一步，是同一个“马尔可夫乘积的对数是逐步项之和”的性质。两种模型有同一个分子，只差分母：一个 \(Z(x)\) 对一串逐步归一化项的乘积。MEMM [18] 是 CRF 的局部归一化的同类，其 label bias 问题（出边少的状态不管观测如何都把全部质量传下去）对应于序列到序列模型的 exposure bias。Andor 等人 [1] 为全局归一化的神经句法分析器提出了同样的主张。
 
 **从标注到生成，什么变了**
 
@@ -298,14 +302,14 @@ Q_t(s_t,a_t)&=\mathbb E_\theta\bigl[{\color{red}r}_t+\gamma\,V_{t+1}({\color{mag
 
 ## 9.1 各模型中的马尔可夫假设
 
-表 2 比较各个模型分解的是什么、每个因子以什么为条件、如何归一化、Lean 里有什么。每一行里，长度为 \(n\) 的对象的概率都是单步因子的乘积，由此得到：（i）对数中是局部项之和；（ii）线性时间的递推（前向、后向、Viterbi、Bellman、值迭代）；（iii）以对 \(t\) 归纳作为证明技术（CRF 引理对 \(t\) 归纳；MDP 用 [hist_step](?lemma=Random.Integral.of.All_LeNorm.StronglyMeasurable.history.All_EqWithDensity) 与展开）。
+表 2 比较各个模型分解的是什么、每个因子以什么为条件、如何归一化、Lean 里有什么。每一行里，长度为 \(n\) 的对象的概率都是单步因子的乘积，由此得到：（i）对数中是局部项之和；（ii）线性时间的递推（前向、后向、Viterbi、Bellman、值迭代）；（iii）以对 \(t\) 归纳作为证明技术（CRF 引理对 \(t\) 归纳；MDP 用 历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable) 与展开）。
 
 | 模型 | 分解 | 条件于 | 归一化 | Lean |
 |---|---|---|---|---|
 | HMM | \(p(x,y)=\prod_tp(y_t\mid y_{t-1})\,p(x_t\mid y_t)\)（生成式） | 前一个标签；发射只依赖当前标签 | 局部，\(Z=1\) | `IsHiddenMarkovPr`，`crf.markov`（由条件独立推出） |
 | 线性链 CRF | \(p(y\mid x)=\frac1{Z(x)}\prod_t\psi_t(y_{t-1},y_t,x)\)（判别式） | 相邻标签；\(x\) 任意、完全可见 | 全局 \(Z(x)\)，对 \(k^n\) 条路径 | HMM-条件特例：`crf.logits`、\(\log Z-\)score、`crf.viterbi`；离散 HMM 的HMM 恒等式（`hmm_identity`）；一般 \(\psi_t\) 作为模型、归一化边缘与 \(\nabla\log Z\) 未形式化 |
 | MEMM | \(\prod_tp(y_t\mid y_{t-1},x)\) | 前一个标签与 \(x\) | 局部，逐步 softmax | 未形式化 |
-| MDP / 策略梯度 | \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)\) | 下一状态与奖励只依赖 \((s_t,a_t)\)；策略只依赖 \(s_t\) | 局部，\(Z=1\) | 轨迹测度、[joint_succ](?lemma=Random.Map.eq.CompProd.of.All_EqWithDensity)、[hist_step](?lemma=Random.Integral.of.All_LeNorm.StronglyMeasurable.history.All_EqWithDensity)、Bellman、策略梯度、优势、GAE |
+| MDP / 策略梯度 | \(\iota(s_0)\prod_t\pi_\theta(a_t\mid s_t)T(s_{t+1}\mid s_t,a_t)\) | 下一状态与奖励只依赖 \((s_t,a_t)\)；策略只依赖 \(s_t\) | 局部，\(Z=1\) | 轨迹测度、相邻轨迹阶段的联合律：[Successive-stage joint law](/lean/?lemma=Random.Map_Fun.eq.KOTimesMap_Fun)、历史上的单步马尔可夫性质：[One-step history property](/lean/?lemma=Random.Integral.eq.Integral_ArgsIndentedIntegral.All_LeNorm.StronglyMeasurable)、Bellman、策略梯度、优势、GAE |
 | PPO（算法） | 同样的轨迹律；目标 \(L^{\rm CLIP}\)，带比值 \(\rho_t\) 与学习得到的 critic | 同 MDP | 局部，\(Z=1\) | **无**：裁剪替代目标、比值、KL、价值裁剪、学习得到的 critic 都未形式化；只有策略梯度之内的（截断）GAE 优势得到论证（精确 \(V\)） |
 | 自回归语言模型 | \(\prod_tp(y_t\mid x,y_{<t})\) | 整个前缀 | 局部，逐步 softmax | 未形式化（只有 log-softmax 与两变量链式法则）；作为状态为 \((x,y_{<t})\) 的 MDP，马尔可夫性是平凡的 |
 

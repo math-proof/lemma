@@ -1,7 +1,7 @@
-import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
+import Lemma.Random.EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
 import Lemma.Random.All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
@@ -47,14 +47,14 @@ private lemma integral_Kf_clip_stage
     exact stage_clip (M := M) (θ := θ) sₜ
   | succ j ih =>
     have hKf :=
-      StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ j
     have hsm : StronglyMeasurable fun z : ℝ × 𝒮 × 𝒜 ↦
         M.Kf θ (fun w ↦ clip w.1 (-R) R) (j + 1) z :=
-      (StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      (StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ (j + 1)).1
     have hbd : ∀ z, ‖M.Kf θ (fun w ↦ clip w.1 (-R) R) (j + 1) z‖ ≤ |R| :=
-      (StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+      (StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ (j + 1)).2
     have hKf1 : ∀ z,
         M.Kf θ (fun w ↦ clip w.1 (-R) R) (j + 1) z =
@@ -141,7 +141,7 @@ private lemma integral_phi_r_eq_Wkd
         ∫ ω, G (Preorder.frestrictLe k ω) * clip (ω (k + j)).1 (-R) R ∂(M θ) :=
     integral_congr_ae (Filter.Eventually.of_forall fun ω => rfl)
   have hKf :=
-    StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
       (M := M) hfclip hCclip θ j
   have hfun : StronglyMeasurable fun z : ℝ × 𝒮 × 𝒜 =>
       φ z.2.1 * M.Kf θ (fun w ↦ clip w.1 (-R) R) j z :=

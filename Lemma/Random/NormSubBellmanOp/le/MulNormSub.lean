@@ -1,5 +1,5 @@
 import Lemma.Random.AbsSubMaxₐ.le.NormSub
-import Lemma.Random.Sum.eq.One.of.ProbabilityMeasure
+import Lemma.Random.EqSum.ProbabilityMeasure
 import Initialize.Tactic.Attr.Basic
 open Finset
 
@@ -25,8 +25,8 @@ private lemma main
         rw [abs_mul, NNReal.abs_eq]
         gcongr
         exact Random.AbsSubMaxₐ.le.NormSub q q' s'
-    _ = _ := by rw [← sum_mul, Random.Sum.eq.One.of.ProbabilityMeasure, one_mul]
+    _ = _ := by rw [← sum_mul, Random.EqSum.ProbabilityMeasure, one_mul]
 
 
 -- created on 2026-09-26
--- updated on 2026-11-17
+-- updated on 2026-12-12

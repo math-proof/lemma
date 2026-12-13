@@ -18,7 +18,7 @@ public import Lemma.Fin.Eval_0RothMvHasse.eq.Coeff.of.RothMvIndex
 public import Lemma.Nat.MulChooseS
 public import Lemma.Fin.MulMulMul4SquareCardRothLowIndices.le.CardRothBox.of.Gt_0.Gt_0.All_Gt_0
 public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothKroneckerBounded.LinearIndependent.Gt_1
-public import Theorem.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
+public import Lemma.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
 public import Lemma.Fin.Any_All_Eq_RothRidoutExponentAndAll_All_Le_RothRidoutExponentAndDvdProd_PowRothClearEval.of.All_DvdProd_Pow_Den.All_DvdProd_PowNum.NonemptySupport
 public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
 public import Lemma.Fin.EqRothLastTail.of.RothMvIndexAdd_1
@@ -183,7 +183,7 @@ public import Lemma.Fin.RothDegreeBoundAdd
 public import Lemma.Real.Mul.lt.Rpow.of.LtAdd.Le_Rpow.Le_Rpow.Ge_0.Gt_1
 public import Lemma.Real.FiniteSetOfLtAbsSub_Div1RpowDen.of.NotLiouvilleWith.Gt_0.Irrational
 public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
-public import Theorem.Int.RothFinsuppL1CoeffMul.le.MulRothSFinsuppL1Coeff
+public import Lemma.Int.RothFinsuppL1CoeffMul.le.MulRothSFinsuppL1Coeff
 public import Lemma.Fin.EqRothLastIndex.of.RothMvIndexAdd_1
 public import Theorem.Real.Any_AndNe_0AndRothVanishesBelow_Fun__Mul_SubDiv2_AndAll_Rightarrow_AndLeS__LeRothMvL1RothMvOfCoeff_PowMul8RothCoordinateBase_Sum.of.LeAddNatDegree_MulMul__Pow_2.LtAddNatDegree_MulMul4_Pow_2.Lt_Div2.Lt.Lt.All_Lt.IsAlgebraic
 public import Lemma.Fin.EqRothBoxIndex.of.RothBox
@@ -194,7 +194,7 @@ public import Lemma.Fin.RothMvL1Mul.le.MulRothSMvL1
 public import Lemma.MvPolynomial.AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
 public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
 public import Lemma.Polynomial.IsPrimitivePow.of.IsPrimitive
-public import Theorem.Polynomial.Eval_LastCasesRothMvHasse_RothLastIndex.eq.MulEvalRothMvHasseEvalHasseDeriv.of.RothMvIndex.EqRothLastEquiv_MulCMapC
+public import Lemma.Polynomial.Eval_LastCasesRothMvHasse_RothLastIndex.eq.MulEvalRothMvHasseEvalHasseDeriv.of.RothMvIndex.EqRothLastEquiv_MulCMapC
 public import Lemma.Fin.CoeffRothAuxCombination.eq.Sum_MulCoeffRothAuxTerm.of.RothCoeff.RothBox
 public import Lemma.Real.Any_All_Le_Rpow.of.Gt_0
 public import Lemma.Fin.RothMvL1_Prod.le.Prod_RothMvL1

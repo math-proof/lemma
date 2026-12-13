@@ -1,5 +1,5 @@
 import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
-import Lemma.Random.SinglePSpace.of.Measurable.Measurable
+import Lemma.Random.SinglePSpacePi
 import Lemma.Random.IndepGet_Add_1Get_0.Lt0.All_IndepGetS.All_MeasurableGet
 open MeasureTheory ProbabilityTheory Measure Random Fun
 open scoped ProbabilityTheory
@@ -189,11 +189,11 @@ private lemma main
   («\sf{s}» : ℕ → 𝒮) :
 -- imply
   have : SinglePSpace π (s[k + 1], s[k]) :=
-    SinglePSpace.of.Measurable.Measurable (hs (k + 1)) (hs k)
+    SinglePSpacePi (hs (k + 1)) (hs k)
   have : SinglePSpace π (s[k], s[0]) :=
-    SinglePSpace.of.Measurable.Measurable (hs k) (hs 0)
+    SinglePSpacePi (hs k) (hs 0)
   have : SinglePSpace π ((s[k + 1], s[k]), s[0]) :=
-    SinglePSpace.of.Measurable.Measurable ((hs (k + 1)).prodMk (hs k)) (hs 0)
+    SinglePSpacePi ((hs (k + 1)).prodMk (hs k)) (hs 0)
   ℙ[π](s[k + 1] = «\sf{s}»[k + 1] | s[k] = «\sf{s}»[k]) *
     ℙ[π](s[k] = «\sf{s}»[k] | s[0] = «\sf{s}»[0]) =
     ℙ[π](s[k + 1] = «\sf{s}»[k + 1] ∧ s[k] = «\sf{s}»[k] | s[0] = «\sf{s}»[0]) := by

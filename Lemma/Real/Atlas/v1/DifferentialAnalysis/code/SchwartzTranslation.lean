@@ -1,18 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzTranslation
-open TemperedDistributions
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open scoped SchwartzMap
 
-
-namespace TemperedDistributions
 
 /--
 [SchwartzMap.seminorm_compSubConst_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzTranslation.lean)
 -/
 @[path]
-lemma SchwartzMap.seminorm_compSubConst_le
-  {𝕜 : Type*}
+private lemma main
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
   [RCLike 𝕜]
   [NormedSpace 𝕜 ℂ]
   [SMulCommClass ℝ 𝕜 ℂ]
@@ -29,25 +27,21 @@ lemma SchwartzMap.seminorm_compSubConst_le
     ext z; simp [SchwartzMap.compSubConstCLM_apply]
   rw [hcoerce, iteratedFDeriv_comp_sub]
   set z := y - x with hz_def
-  have hy_le : ‖y‖ ≤ (1 + ‖z‖) * (1 + ‖x‖) := by
-    calc ‖y‖ = ‖z + x‖ := by rw [hz_def, sub_add_cancel]
+  have hy_le : ‖y‖ ≤ (1 + ‖z‖) * (1 + ‖x‖) := calc
+    _ = ‖z + x‖ := by rw [hz_def, sub_add_cancel]
     _ ≤ ‖z‖ + ‖x‖ := norm_add_le z x
     _ ≤ (1 + ‖z‖) * (1 + ‖x‖) := by nlinarith [norm_nonneg z, norm_nonneg x]
-  have hsup : (1 + ‖z‖) ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖ ≤
-    2 ^ k * (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ :=
+  have hsup : (1 + ‖z‖) ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖ ≤ 2 ^ k * (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ :=
     SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := 𝕜) (m := (k, n)) le_rfl le_rfl φ z
-  calc ‖y‖ ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖
-    ≤ ((1 + ‖z‖) * (1 + ‖x‖)) ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖ :=
+  calc
+    _ ≤ ((1 + ‖z‖) * (1 + ‖x‖)) ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖ :=
       mul_le_mul_of_nonneg_right (pow_le_pow_left₀ (norm_nonneg _) hy_le k) (norm_nonneg _)
     _ = (1 + ‖x‖) ^ k * ((1 + ‖z‖) ^ k * ‖iteratedFDeriv ℝ n (⇑φ) z‖) := by
       rw [mul_pow]; ring
-    _ ≤ (1 + ‖x‖) ^ k * (2 ^ k *
-      (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ) :=
+    _ ≤ (1 + ‖x‖) ^ k * (2 ^ k * (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ) :=
       mul_le_mul_of_nonneg_left hsup (by positivity)
-    _ = (1 + ‖x‖) ^ k * 2 ^ k *
-      (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ := by ring
-end TemperedDistributions
-
+    _ = (1 + ‖x‖) ^ k * 2 ^ k * (Finset.Iic (k, n)).sup (fun m => SchwartzMap.seminorm 𝕜 m.1 m.2) φ := by ring
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-13

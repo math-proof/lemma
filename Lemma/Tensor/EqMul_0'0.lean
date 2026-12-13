@@ -17,6 +17,24 @@ private lemma nat
   erw [Nat.cast_zero, Tensor.Mul]
   apply MulZeroClass.mul_zero
 
+@[path]
+private lemma ndarray_nat
+  [Semiring α]
+  [CharZero α]
+-- given
+  (x : NDArray α []) :
+-- imply
+  x * (↑(0 : ℕ) : NDArray α []) = 0 := by
+-- proof
+  have hcast : (↑(0 : ℕ) : NDArray α []) = 0 := by
+    apply ndarray_data_injective
+    funext i
+    exact Nat.cast_zero
+  rw [hcast]
+  apply ndarray_data_injective
+  funext i
+  fin_cases i
+  exact mul_zero (x.data ⟨0, by simp⟩)
 
 @[path]
 private lemma main
@@ -34,6 +52,17 @@ private lemma main
   erw [EqGet0_0.fin]
   apply MulZeroClass.mul_zero
 
+@[path]
+private lemma ndarray
+  [MulZeroClass α]
+-- given
+  (X : NDArray α s) :
+-- imply
+  X * (0 : NDArray α []) = 0 := by
+-- proof
+  apply ndarray_data_injective
+  funext i
+  exact mul_zero (X.data i)
 
 @[path]
 private lemma left
@@ -46,10 +75,22 @@ private lemma left
 -- proof
   apply Eq.of.EqDataS
   ext i
-  simp [HMul.hMul, EqData0'0, Vector.Zero.eq.Replicate,
+  simp [HMul.hMul, EqData0'0, Zero.eq.Replicate,
     List.Vector.get_replicate]
   exact MulZeroClass.mul_zero a
 
+@[path]
+private lemma ndarray_left
+  [MulZeroClass α]
+  {s : List ℕ}
+-- given
+  (a : α) :
+-- imply
+  a * (0 : NDArray α s) = 0 := by
+-- proof
+  apply ndarray_data_injective
+  funext i
+  exact mul_zero a
 
 @[path]
 private lemma right
@@ -62,10 +103,23 @@ private lemma right
 -- proof
   apply Eq.of.EqDataS
   ext i
-  simp [HMul.hMul, EqData0'0, Vector.Zero.eq.Replicate,
+  simp [HMul.hMul, EqData0'0, Zero.eq.Replicate,
     List.Vector.get_replicate]
   exact MulZeroClass.mul_zero (X.data.get i)
 
+@[path]
+private lemma ndarray_right
+  [MulZeroClass α]
+  {s : List ℕ}
+-- given
+  (X : NDArray α s) :
+-- imply
+  X * (0 : α) = 0 := by
+-- proof
+  apply ndarray_data_injective
+  funext i
+  exact mul_zero (X.data i)
+
 
 -- created on 2026-09-04
--- updated on 2026-10-26
+-- updated on 2026-12-13

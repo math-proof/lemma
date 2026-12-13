@@ -128,7 +128,7 @@ private lemma main
   [μ : ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Nonempty 𝒜] [StandardBorelSpace 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ θ' : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → (ℝ × 𝒮 × 𝒜)) → ℝ}
   {s : ℕ → (ℕ → (ℝ × 𝒮 × 𝒜)) → 𝒮}
   {a : ℕ → (ℕ → (ℝ × 𝒮 × 𝒜)) → 𝒜}
@@ -145,8 +145,7 @@ private lemma main
   (hMs : sup[«\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
     ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞)
   (hVm : ∀ t, Measurable (M.V θ γ t))
-  (hsup : ∀ sₜ aₜ, M.prob θ' sₜ aₜ ≠ 0 ∨ M.prob θ sₜ aₜ = 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hsup : ∀ sₜ aₜ, M.prob θ' sₜ aₜ ≠ 0 ∨ M.prob θ sₜ aₜ = 0) :
 -- imply
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ t
@@ -178,6 +177,7 @@ private lemma main
           (ℙ[M[s[t]] θ'](a[t] | s[t]) : ℝ)))) := by
 -- proof
   intro hPas _ _ _ _ _ _ Â s₀
+  obtain ⟨R, hR⟩ := M.toStochasticMDP.reward_bdd
   have hGAE := Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco
     (M := M) (θ := θ) (γ := γ) (ℓ := ℓ) (r := r) (s := s) (a := a)
     h₀ h_factor h₁ h₂ hBdd hIntg hφ hMs hVm hR
@@ -1335,4 +1335,4 @@ private lemma main
 
 
 -- created on 2026-11-11
--- updated on 2026-12-12
+-- updated on 2026-12-13

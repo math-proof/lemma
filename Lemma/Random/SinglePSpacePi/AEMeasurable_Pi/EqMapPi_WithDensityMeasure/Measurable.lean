@@ -2,7 +2,6 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Class.Probability.Rv
 open MeasureTheory
-public section
 
 
 @[path]
@@ -17,14 +16,12 @@ private lemma main
   (h : π.map x = μ.measure.withDensity ρ)
   (hx : AEMeasurable x π) :
 -- imply
-  SinglePSpace π x := by
+  SinglePSpace π x :=
 -- proof
-  exact {
-    toIsProbabilityMeasure := inferInstance
+  { toIsProbabilityMeasure := inferInstance
     aemeasurable := hx
-    exists_distribution := ⟨ρ, hρ, h⟩
-  }
+    exists_distribution := ⟨ρ, hρ, h⟩ }
 
 
 -- created on 2026-10-07
--- updated on 2026-11-29
+-- updated on 2026-12-12

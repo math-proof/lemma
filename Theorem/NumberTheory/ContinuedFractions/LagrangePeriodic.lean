@@ -10,7 +10,7 @@ public import Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat
 public import Mathlib.Algebra.Order.Archimedean.Real.Basic
 public import Mathlib.FieldTheory.Minpoly.Basic
 public import Abbrev.Dynamics.EventuallyPeriodicSequence
-public import Theorem.Set.EventuallyPeriodicSequence
+public import Lemma.Set.EventuallyPeriodicSequence
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.Algebra.Ring.IsFormallyReal

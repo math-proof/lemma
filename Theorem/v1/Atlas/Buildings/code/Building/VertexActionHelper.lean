@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
-public import Theorem.Finset.Adjacent
+public import Lemma.Finset.Adjacent
 public import Theorem.List.All.of.All.IsChain.Ne
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3

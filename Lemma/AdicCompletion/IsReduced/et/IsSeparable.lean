@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AdicCompletion.exists.RingEquiv.of.IsLocalization.AtPrime.of.IsMaximal
+import Lemma.AdicCompletion.Any_All
 import Lemma.Polynomial.IsSeparable.Pi.of.All_IsSeparable
 
 open IsLocalRing AdicCompletion Polynomial

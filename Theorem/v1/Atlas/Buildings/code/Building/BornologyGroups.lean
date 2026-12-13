@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.Buildings.code.Building.ApplicationsToGroups.Part4
-public import Theorem.Nat.TopologicalGroupDef
+public import Lemma.Nat.TopologicalGroupDef
 public import Mathlib.Topology.Bornology.Basic
 public import Def.v1.Atlas.Buildings.code.Building.BornologyGroups.Part2
 set_option linter.unusedSectionVars false

@@ -1,6 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.Prop22PicCaCl
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.Prop22PicCaCl
 open FractionalIdeal nonZeroDivisors
 
 
@@ -8,8 +8,7 @@ open FractionalIdeal nonZeroDivisors
 [Prop22.cartier_to_pic_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop22PicCaCl.lean)
 -/
 @[path]
-lemma Prop22.cartier_to_pic_surjective
-  {R : Type*}
+private lemma main
   [CommRing R]
   [IsDomain R] :
 -- imply
@@ -24,8 +23,7 @@ lemma Prop22.cartier_to_pic_surjective
 [Prop22.ker_cartier_to_pic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop22PicCaCl.lean)
 -/
 @[path]
-lemma Prop22.ker_cartier_to_pic
-  {R : Type*}
+private lemma ker_cartier_to_pic
   [CommRing R]
   [IsDomain R] :
 -- imply
@@ -35,26 +33,26 @@ lemma Prop22.ker_cartier_to_pic
   simp only [MonoidHom.mem_ker, Prop22.cartierToPicHom, MonoidHom.comp_apply,
     MulEquiv.coe_toMonoidHom, map_eq_one_iff _ (ClassGroup.equivPic R).injective,
     MonoidHom.mem_range]
+  have hmk : (QuotientGroup.mk x : ClassGroup R) =
+      ClassGroup.mk (K := FractionRing R) x := by
+    rw [← ClassGroup.Quot_mk_eq_mk]; rfl
   constructor
-  · intro h
-    have : (QuotientGroup.mk x : ClassGroup R) = 1 := by
-      rwa [show (QuotientGroup.mk x : ClassGroup R) =
-        ClassGroup.mk (K := FractionRing R) x from by
-        rw [← ClassGroup.Quot_mk_eq_mk]; rfl]
-    rwa [QuotientGroup.eq_one_iff] at this
-  · intro h
-    have : (QuotientGroup.mk x : ClassGroup R) = 1 := by
+  ·
+    intro h
+    have hq : (QuotientGroup.mk x : ClassGroup R) = 1 := by
+      rwa [hmk]
+    rwa [QuotientGroup.eq_one_iff] at hq
+  ·
+    intro h
+    have hq : (QuotientGroup.mk x : ClassGroup R) = 1 := by
       rwa [QuotientGroup.eq_one_iff]
-    rwa [show (QuotientGroup.mk x : ClassGroup R) =
-      ClassGroup.mk (K := FractionRing R) x from by
-      rw [← ClassGroup.Quot_mk_eq_mk]; rfl] at this
+    rwa [hmk] at hq
 
 /--
 [prop22_picard_iso_classGroup](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop22PicCaCl.lean)
 -/
 @[path]
-lemma prop22_picard_iso_classGroup
-  {R : Type*}
+private lemma prop22_picard_iso_classGroup
   [CommRing R]
   [IsDomain R] :
 -- imply
@@ -66,10 +64,8 @@ lemma prop22_picard_iso_classGroup
 [prop22_picard_iso_cartier_quotient_geometric](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/Prop22PicCaCl.lean)
 -/
 @[path]
-lemma prop22_picard_iso_cartier_quotient_geometric
-  {R : Type*}
+private lemma prop22_picard_iso_cartier_quotient_geometric
   [CommRing R]
-  [IsDomain R]
   [IsDedekindDomain R] :
 -- imply
   Nonempty (ClassGroup R ≃* CommRing.Pic R) :=
@@ -78,3 +74,4 @@ lemma prop22_picard_iso_cartier_quotient_geometric
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-13

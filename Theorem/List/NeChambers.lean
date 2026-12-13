@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
-public import Theorem.Finset.Adjacent
+public import Lemma.Finset.Adjacent
 
 public section
 

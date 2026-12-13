@@ -1,6 +1,5 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.NumberTheoryI.code.DedekindFactorization
+import Mathlib.RingTheory.DedekindDomain.Factorization
 open IsDedekindDomain
 open scoped nonZeroDivisors
 
@@ -9,6 +8,18 @@ open scoped nonZeroDivisors
 [FractionalIdeal.unique_factorization_exists](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindFactorization.lean)
 -/
 @[path]
+private lemma main
+  [CommRing R]
+  [IsDedekindDomain R]
+  [Field K] [Algebra R K] [IsFractionRing R K]
+  {I : FractionalIdeal R⁰ K}
+-- given
+  (hI : I ≠ 0) :
+-- imply
+  ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ I.count K v = I :=
+-- proof
+  FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI
+
 lemma FractionalIdeal.unique_factorization_exists
   [CommRing R]
   [IsDedekindDomain R]
@@ -17,14 +28,29 @@ lemma FractionalIdeal.unique_factorization_exists
 -- given
   (hI : I ≠ 0) :
 -- imply
-  ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ (FractionalIdeal.count K v I) = I :=
+  ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ I.count K v = I :=
 -- proof
-  FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI
+  main (K := K) hI
 
 /--
 [FractionalIdeal.unique_factorization_unique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindFactorization.lean)
 -/
 @[path]
+private lemma unique_factorization_unique
+  [CommRing R]
+  [IsDedekindDomain R]
+  [Field K] [Algebra R K] [IsFractionRing R K]
+  {I : FractionalIdeal R⁰ K}
+  {e : HeightOneSpectrum R → ℤ}
+-- given
+  (he : ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, e v = 0)
+  (hprod : ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ e v = I)
+  (v : HeightOneSpectrum R) :
+-- imply
+  e v = I.count K v := by
+-- proof
+  simpa only [hprod] using (FractionalIdeal.count_finprod K v e he).symm
+
 lemma FractionalIdeal.unique_factorization_unique
   [CommRing R]
   [IsDedekindDomain R]
@@ -32,23 +58,31 @@ lemma FractionalIdeal.unique_factorization_unique
   {I : FractionalIdeal R⁰ K}
   {e : HeightOneSpectrum R → ℤ}
 -- given
-  (_ : I ≠ 0)
   (he : ∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, e v = 0)
   (hprod : ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ e v = I)
   (v : HeightOneSpectrum R) :
 -- imply
-  e v = FractionalIdeal.count K v I := by
+  e v = I.count K v :=
 -- proof
-  have h1 : FractionalIdeal.count K v
-    (∏ᶠ w : HeightOneSpectrum R, (w.asIdeal : FractionalIdeal R⁰ K) ^ e w) = e v :=
-    FractionalIdeal.count_finprod K v e he
-  rw [hprod] at h1
-  exact h1.symm
+  _root_.unique_factorization_unique (K := K) (e := e) he hprod v
 
 /--
 [FractionalIdeal.unique_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/NumberTheoryI/code/DedekindFactorization.lean)
 -/
 @[path]
+private lemma unique_factorization
+  [CommRing R]
+  [IsDedekindDomain R]
+  [Field K] [Algebra R K] [IsFractionRing R K]
+  {I : FractionalIdeal R⁰ K}
+-- given
+  (hI : I ≠ 0) :
+-- imply
+  (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ I.count K v = I) ∧ (∀ e : HeightOneSpectrum R → ℤ, (∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, e v = 0) → (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ e v = I) → ∀ v : HeightOneSpectrum R, e v = I.count K v) :=
+-- proof
+  ⟨main (K := K) hI,
+    fun e he hprod v => unique_factorization_unique (K := K) (e := e) he hprod v⟩
+
 lemma FractionalIdeal.unique_factorization
   [CommRing R]
   [IsDedekindDomain R]
@@ -57,11 +91,10 @@ lemma FractionalIdeal.unique_factorization
 -- given
   (hI : I ≠ 0) :
 -- imply
-  (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ (FractionalIdeal.count K v I) = I) ∧ (∀ (e : HeightOneSpectrum R → ℤ), (∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, e v = 0) → (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ e v = I) → ∀ v : HeightOneSpectrum R, e v = FractionalIdeal.count K v I) :=
+  (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ I.count K v = I) ∧ (∀ e : HeightOneSpectrum R → ℤ, (∀ᶠ v : HeightOneSpectrum R in Filter.cofinite, e v = 0) → (∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^ e v = I) → ∀ v : HeightOneSpectrum R, e v = I.count K v) :=
 -- proof
-  ⟨FractionalIdeal.unique_factorization_exists (K := K) hI,
-    fun e he hprod v => FractionalIdeal.unique_factorization_unique (K := K) (e := e) hI he hprod v⟩
+  _root_.unique_factorization (K := K) hI
 
 
 -- created on 2026-10-23
--- updated on 2026-10-29
+-- updated on 2026-12-13

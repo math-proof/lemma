@@ -116,7 +116,7 @@ private lemma ApartmentSystem.apt_gallery_boundary
   obtain ⟨a, b, _ha_mem, _hb_mem, ha_in, hb_not, hab_adj⟩ :=
     list_boundary_crossing g.chambers (· ∈ Y₀) hg_ne hchain hhead_P hlast_nP
   have hb_max : cc.toSimplicialComplex.IsMaximal b := hab_adj.2.1
-  exact ⟨b, hb_max, hb_not, a, ha_in, cc.toSimplicialComplex.adjacent_symm _ _ hab_adj⟩
+  exact ⟨b, hb_max, hb_not, a, ha_in, Finset.Adjacent hab_adj⟩
 
 private lemma nonmaximal_galleryDist_zero
   [DecidableEq V]
@@ -184,3 +184,4 @@ private lemma galleryDist_pos_of_maximal_ne
 
 
 -- created on 2026-10-24
+-- updated on 2026-12-13

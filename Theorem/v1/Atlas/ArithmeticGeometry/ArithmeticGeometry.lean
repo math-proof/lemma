@@ -22,7 +22,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DegreePullback
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.DescentFiniteness
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.DivisorLineRatio
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Divisors
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.EffectiveDivisors
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.EffectiveDivisors
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.EllipticCurves
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.FiniteFields
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.FunctionFieldEquiv

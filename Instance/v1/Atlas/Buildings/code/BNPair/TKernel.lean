@@ -25,7 +25,11 @@ variable (bp : BNPair G M)
 
 /-- $T$ is normal in $N$, since $T = \ker \pi$ as a subgroup of $N$. -/
 instance BNPair.T_normal_in_N : (bp.T.subgroupOf bp.N).Normal := by
-  rw [bp.T_subgroupOf_eq_ker]
+  have hker : bp.T.subgroupOf bp.N = bp.π.ker := by
+    ext ⟨x, hx⟩
+    simp only [Subgroup.mem_subgroupOf, MonoidHom.mem_ker]
+    exact (bp.π_ker ⟨x, hx⟩).symm
+  rw [hker]
   exact MonoidHom.normal_ker bp.π
 
 

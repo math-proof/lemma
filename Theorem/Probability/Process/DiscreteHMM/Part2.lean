@@ -1,7 +1,7 @@
 module
-public import Lemma.Random.SinglePSpace.of.All_Measurable.All_Measurable
-public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
-public import Lemma.Random.SinglePSpace.of.Measurable
+public import Lemma.Random.SinglePSpacePiGet_Slice_Get.All_Measurable.All_Measurable
+public import Lemma.Random.SinglePSpacePi
+public import Lemma.Random.SinglePSpacePi.Measurable
 public import Def.Probability.Process.HiddenMarkovSequence.Part2
 public import Instance.Probability.Process.DiscreteHMM
 public import Instance.Probability.Rv
@@ -19,7 +19,7 @@ variable {Ω Y X : Type*} [MeasurableSpace Ω] [StandardBorelSpace Ω]
 
 omit [Countable X] [MeasurableSingletonClass X] in
 theorem IsDiscreteHMM.singlePSpace_yy [h : IsDiscreteHMM π x y] (i j : ℕ) : SinglePSpace π (y i, y j) :=
-  Random.SinglePSpace.of.Measurable.Measurable
+  Random.SinglePSpacePi
     (h.measurable_y i) (h.measurable_y j)
 
 omit [Countable Y] [MeasurableSingletonClass Y] in

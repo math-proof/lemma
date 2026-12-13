@@ -1,5 +1,5 @@
 import Lemma.Random.Pnkd.eq.Integral
-import Lemma.Random.WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Real.Norm_Eq12.le.One
 import Lemma.Real.StronglyMeasurable_Eq12
 import Class.Dynamics.MarkovDecisionProcess
@@ -27,10 +27,10 @@ private lemma main
       ∂ReferenceMeasure.measure := by
 -- proof
   rw [Pnkd.eq.Integral (M := M) θ (n + 1) sₜ y,
-    WAdd_1.eq.Integral_MulProbIntegral_TW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+    Integral_Kf.eq.Integral_ArgsIndentedMul_Integral.All_LeNorm.StronglyMeasurable
       (M := M) (Real.StronglyMeasurable_Eq12 y) (Norm_Eq12.le.One y) θ n sₜ]
   simp [Pnkd]
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-12

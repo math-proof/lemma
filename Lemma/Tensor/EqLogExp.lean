@@ -1,6 +1,5 @@
 import Lemma.Tensor.DataExp.eq.ExpData
 import Lemma.Tensor.DataLog.eq.LogData
-import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqLogExp
 open Exp Log Vector Tensor
 
@@ -18,5 +17,20 @@ private lemma main
   rw [DataExp.eq.ExpData]
   apply EqLogExp
 
+@[path]
+private lemma ndarray
+  [LogPos α]
+-- given
+  (X : NDArray α s) :
+-- imply
+  log (exp X) = X := by
+-- proof
+  apply ndarray_data_injective
+  rw [DataLog.eq.LogData.ndarray]
+  rw [DataExp.eq.ExpData.ndarray]
+  funext i
+  exact Real.EqLogExp (X.data i)
+
 
 -- created on 2025-12-04
+-- updated on 2026-12-13

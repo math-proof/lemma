@@ -1,110 +1,106 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
-open CategoryTheory MonoidalCategory TensorCategories in
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Abbrev.v1.Atlas.TensorCategories.code.QuasiTensorFunctor.Part5
+open CategoryTheory MonoidalCategory TensorCategories
 
-
-namespace TensorCategories
 
 /--
 [QuasiTensorFunctor.isLeftExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma QuasiTensorFunctor.isLeftExact
-  {k : Type w}
-  [Field k]
-  {QTF : QuasiTensorFunctor k C D} :
+private lemma main
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {Q : QuasiTensorFunctor k C D} :
 -- imply
-  QTF.F.PreservesMonomorphisms :=
+  Q.F.PreservesMonomorphisms :=
 -- proof
-  QTF.preservesMono
+  Q.preservesMono
 
-end TensorCategories
-
-namespace TensorCategories
+public abbrev TensorCategories.QuasiTensorFunctor.isLeftExact := @QuasiTensorFunctor.preservesMono
 
 /--
 [QuasiTensorFunctor.isRightExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma QuasiTensorFunctor.isRightExact
-  {k : Type w}
-  [Field k]
-  {QTF : QuasiTensorFunctor k C D} :
+private lemma quasiTensorFunctor_isRightExact
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {Q : QuasiTensorFunctor k C D} :
 -- imply
-  QTF.F.PreservesEpimorphisms :=
+  Q.F.PreservesEpimorphisms :=
 -- proof
-  QTF.preservesEpi
+  Q.preservesEpi
 
-end TensorCategories
-
-namespace TensorCategories
+public abbrev TensorCategories.QuasiTensorFunctor.isRightExact := @QuasiTensorFunctor.preservesEpi
 
 /--
 [QuasiTensorFunctor.isFaithful](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma QuasiTensorFunctor.isFaithful
-  {k : Type w}
-  [Field k]
-  {QTF : QuasiTensorFunctor k C D} :
+private lemma quasiTensorFunctor_isFaithful
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {Q : QuasiTensorFunctor k C D} :
 -- imply
-  QTF.F.Faithful :=
+  Q.F.Faithful :=
 -- proof
-  QTF.faithful
+  Q.faithful
 
-end TensorCategories
-
-namespace TensorCategories
+public abbrev TensorCategories.QuasiTensorFunctor.isFaithful := @QuasiTensorFunctor.faithful
 
 /--
 [TensorFunctor.isLeftExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma TensorFunctor.isLeftExact
-  {k : Type w}
-  [Field k]
-  {TF : TensorFunctor k C D} :
+private lemma tensorFunctor_isLeftExact
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {T : TensorFunctor k C D} :
 -- imply
-  TF.F.PreservesMonomorphisms :=
+  T.F.PreservesMonomorphisms :=
 -- proof
-  TF.preservesMono
+  T.preservesMono
 
-end TensorCategories
-
-namespace TensorCategories
+public abbrev TensorCategories.TensorFunctor.isLeftExact := @TensorFunctor.preservesMono
 
 /--
 [TensorFunctor.isRightExact](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma TensorFunctor.isRightExact
-  {k : Type w}
-  [Field k]
-  {TF : TensorFunctor k C D} :
+private lemma tensorFunctor_isRightExact
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {T : TensorFunctor k C D} :
 -- imply
-  TF.F.PreservesEpimorphisms :=
+  T.F.PreservesEpimorphisms :=
 -- proof
-  TF.preservesEpi
+  T.preservesEpi
 
-end TensorCategories
-
-namespace TensorCategories
+public abbrev TensorCategories.TensorFunctor.isRightExact := @TensorFunctor.preservesEpi
 
 /--
 [TensorFunctor.isFaithful](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/QuasiTensorFunctor.lean)
 -/
 @[path]
-lemma TensorFunctor.isFaithful
-  {k : Type w}
-  [Field k]
-  {TF : TensorFunctor k C D} :
+private lemma tensorFunctor_isFaithful
+  {k : Type w} [Field k]
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [Abelian C]
+  {D : Type u₁} [Category.{v₁} D] [MonoidalCategory D] [Abelian D]
+  {T : TensorFunctor k C D} :
 -- imply
-  TF.F.Faithful :=
+  T.F.Faithful :=
 -- proof
-  TF.faithful
+  T.faithful
 
-end TensorCategories
+public abbrev TensorCategories.TensorFunctor.isFaithful := @TensorFunctor.faithful
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-13

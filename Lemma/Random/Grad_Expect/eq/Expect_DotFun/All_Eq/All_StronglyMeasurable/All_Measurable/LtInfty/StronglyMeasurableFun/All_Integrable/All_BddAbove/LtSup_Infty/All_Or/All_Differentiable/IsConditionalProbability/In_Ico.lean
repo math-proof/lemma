@@ -657,7 +657,7 @@ private lemma main
     hStoch.measurable_π
   have hGAE :=
     GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity.In_Ico
-      (M := M) (θ := θ) (γ := γ) (r := r) (s := s) (a := a) h₀ hEq hmeas hVm h₁ hsupG hBdd hIntg hφ hMs hR
+      (M := M) (θ := θ) (γ := γ) (r := r) (s := s) (a := a) h₀ hEq hmeas hVm h₁ hsupG hBdd hIntg hφ hMs
   rw [hGAE]
   set BG : ℝ := (1 - γ)⁻¹ * |R|
   have hBG : 0 ≤ BG :=
@@ -1593,4 +1593,4 @@ end
 
 
 -- created on 2023-04-04
--- updated on 2026-12-12
+-- updated on 2026-12-13

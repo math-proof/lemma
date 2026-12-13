@@ -17,18 +17,19 @@ private lemma main
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
   {X : (ℕ → ℝ × 𝒮 × 𝒜) → B}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
   (hX : Measurable X)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (φ : B → ℝ)
   (t : ℕ) :
 -- imply
   Integrable (fun ω => φ (X ω) * r t ω) (M θ) := by
 -- proof
-  refine Integrable.of_bound (C := (∑ b, ‖φ b‖) * |R|) ?_ ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) hR θ t).mono fun ω h => ?_)
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  refine Integrable.of_bound (C := (∑ b, ‖φ b‖) * |R|) ?_ ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ t).mono fun ω h => ?_)
   · exact (((StronglyMeasurable.of_discrete (f := φ)).comp_measurable hX).mul
       (Random.Measurable.of.All_Eq.fst h₀ t).stronglyMeasurable).aestronglyMeasurable
   ·
@@ -39,4 +40,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-11-18
+-- updated on 2026-12-13

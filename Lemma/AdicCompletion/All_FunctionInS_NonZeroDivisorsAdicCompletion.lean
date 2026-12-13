@@ -1,5 +1,5 @@
 import Mathlib
-import Lemma.AdicCompletion.exists.RingEquiv.of.IsLocalization.AtPrime.of.IsMaximal
+import Lemma.AdicCompletion.Any_All
 
 open IsLocalRing
 open scoped TensorProduct

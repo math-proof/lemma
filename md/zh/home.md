@@ -26,12 +26,12 @@
   - [置盐定理](../?lemma=Matrix.Any_And_EqSMul_VecMul_UpdateCol.of.IsIrreducibleUpdateColAdd_Dot.LtDot_Add_SMul.EqSMul.All_Gt_0)
   - [Cholesky 分解](../?lemma=Matrix.Eq_Mul_Adjoint.of.All_Eq_Ite__Ite_Sqrt_0.All_Lt0Dot_MulVec.EqAdjoint), [PLU 分解](../?lemma=Matrix.EqMul_T_1.IsLowerTriangular.IsUpperTriangular.EqMulS)
   - [旋转位置编码 RoPE 的 恒等式验证](md/arxiv/rope/旋转位置编码RoPE的Lean4恒等式验证.md)
-  - [滑动窗口下 KV Cache 正确性验证](md/arxiv/kv_cache/滑动窗口下%20KV%20Cache%20正确性验证.md)
+  - [滑动窗口下KV-Cache正确性验证](md/arxiv/kv_cache/滑动窗口下KV-Cache正确性验证.md)
 * [Tensor](../?lemma=Tensor) 形式化张量演算，语义上与 **torch.Tensor** 对齐，用于深度学习算法的形式化表述与验证
 * [Random](../?lemma=Random) 概率论与随机过程，例：
-  - [独立高斯之和](../?lemma=Random.DistributedSum.of.All_Distributed_Gaussian.All_Indep)、[𝒳²(n)](../?lemma=Random.Distributed_ChiSquared.of.All_Distributed_Gaussian.All_Indep)、[Fisher](../?lemma=Random.Distributed_Fisher.of.All_And_Distributed_Gaussian.Gt_1.Gt_1)、[弱大数定律](../?lemma=Random.Lim_ProbLtAbsSubDivSum.eq.One.of.All_EqVar.All_EqExpect.All_Indep.All_MemLp2.All_PSpace)、[克拉默](../?lemma=Random.SatisfiesLDP_EmpiricalMeanLawPi.of.HasFiniteMGF.ForallBddAbove)
-  - [朴素贝叶斯文档分类](../?lemma=Random.ArgMax_ProbCond.eq.ArgMax_Mul_Prod_ProbCond.of.NeProbJoint__0.All_CondIndep)
-  - [Markov 模型：从 CRF 到 PPO](/md/arxiv/ppo/Markov模型的Lean4描述：从CRF到PPO.md)
+  - [独立高斯之和](../?lemma=Random.Distributed_GaussianRealSumS.All_Distributed_GaussianReal_SquareGet.All_IndepGetS)、[𝒳²(n)](../?lemma=Random.DistributedSum_Square_ChiSquare.All_Distributed_GaussianReal01.All_IndepGetS)、[Fisher](../?lemma=Random.Distributed_FisherReal_Mul_Sub_1.All_And_Distributed_GaussianReal_Square.Gt_1.Gt_1)、[弱大数定律](../?lemma=Random.EqLim_Prob_BraceLtAbsSubDivSum_Get.All_EqVar_Get.All_EqExpect_Get.All_IndepGetS.All_MemLp_2Pi.All_PSpacePiGet)、[克拉默](../?lemma=Random.SatisfiesLDP_EmpiricalMeanLawPi_CramerRateFromSanov.of.All_BddAbove.HasFiniteMGF)
+  - [朴素贝叶斯文档分类](../?lemma=Random.ArgMax_Prob_CondGetS.eq.ArgMax_Mul_Prod_Prob_CondGetS.All_FunctionLt0_Function_CondIndepGetS)
+  - [Markov 模型：从 CRF 到 PPO](md/arxiv/ppo/Markov模型的Lean4描述：从CRF到PPO.md)
 
 -------
 

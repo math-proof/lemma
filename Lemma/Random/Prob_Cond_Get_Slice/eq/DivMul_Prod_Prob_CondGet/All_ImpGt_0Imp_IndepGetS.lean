@@ -49,9 +49,9 @@ private lemma main
     SinglePSpace.of.SinglePSpace.fst
       (inferInstance : SinglePSpace π (x, show Ω → Fin m → β from y[:m]))
   have : SinglePSpace π y[:m] :=
-    SinglePSpace.of.Measurable ‹Fact (Measurable y[:m])›.out
+    SinglePSpacePi.Measurable ‹Fact (Measurable y[:m])›.out
   have : ∀ j : Fin m, SinglePSpace π (y[j], x) :=
-    fun j => SinglePSpace.of.Measurable.Measurable ((measurable_pi_apply j).comp ‹Fact (Measurable y[:m])›.out) ‹Fact (Measurable x)›.out
+    fun j => SinglePSpacePi ((measurable_pi_apply j).comp ‹Fact (Measurable y[:m])›.out) ‹Fact (Measurable x)›.out
   ℙ[π](x = «\sf{x}» | y[:m] = «\sf{y}»[:m]) =
     ℙ[π](x = «\sf{x}») *
       (∏ j : Fin m, ℙ[π](y[j] = «\sf{y}»[j] | x = «\sf{x}»)) /

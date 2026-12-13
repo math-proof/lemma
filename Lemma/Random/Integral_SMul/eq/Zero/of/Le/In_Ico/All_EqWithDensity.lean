@@ -1,7 +1,7 @@
-import Lemma.Random.SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity
+import Lemma.Random.EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
 import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
-import Lemma.Random.StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.NormClip.le.Abs_R
 import Def.Data.List.List.Basic
 import Lemma.Random.MeasurableV0.All_MeasurableFun_Prob
@@ -108,11 +108,11 @@ private lemma main
   have i1 := int_hist_mul M θ n (n + 1) hG hCG hclip hCclip
   have i2 := int_hist_mul M θ n (n + 2) hG hCG hfV2 hCV2
   have i3 := int_hist_mul M θ n (n + 1) hG hCG hfV1 hCV1
-  have k1 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k1 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hclip hCclip θ 1
-  have k2 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k2 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV2 hCV2 θ 2
-  have k3 := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k3 := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV1 hCV1 θ 1
   have j1 := int_hist_mul M θ n n hG hCG k1.1 k1.2
   have j2 := int_hist_mul M θ n n hG hCG k2.1 k2.2
@@ -231,9 +231,9 @@ private lemma main
     (M := M) hfV hCV θ 2 n hG hCG
   have h3V := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 1 n hG hCG
-  have k2V := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k2V := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2
-  have k3V := StronglyMeasurable_KfAndAll_LeNormKf.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
+  have k3V := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 1
   have j2V := int_hist_mul M θ n n hG hCG k2V.1 k2V.2
   have j3V := int_hist_mul M θ n n hG hCG k3V.1 k3V.2
@@ -307,7 +307,7 @@ private lemma main
           M.Kf θ (fun z ↦ clip z.1 (-R) R) 1 (ω n) +
         γ * (Gh (Preorder.frestrictLe n ω) * M.Kf θ fV 2 (ω n)) -
         Gh (Preorder.frestrictLe n ω) * M.Kf θ fV 1 (ω n) = 0 := fun ω => by
-    have := SubAddKfMul_KfKf.eq.Zero.of.In_Ico.All_EqWithDensity (M := M) h₀ hπ R θ (ω n)
+    have := EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01 (M := M) h₀ hπ R θ (ω n)
     calc
       _ = Gh (Preorder.frestrictLe n ω) *
           (M.Kf θ (fun z ↦ clip z.1 (-R) R) 1 (ω n) +

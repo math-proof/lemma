@@ -18,7 +18,7 @@ private lemma main
 -- proof
   obtain ⟨hC, hD, hmax⟩ := h
   refine ⟨hD, hC, fun C' D' hC' hD' => ?_⟩
-  rw [galleryDist_comm (K := K) (C := D) (D := C)]
+  rw [Finset.Adjacent.galleryDist_comm (K := K) (C := D) (D := C)]
   exact hmax C' D' hC' hD'
 
 private lemma SimplicialComplex.mem_chambers_iff
@@ -44,14 +44,14 @@ private lemma Building.IsSpherical.finite_chambers
   {b : Building V}
   {A : SimplicialComplex V}
 -- given
-  (hsph : b.IsSpherical)
+  (h : b.IsSpherical)
   (hA : A ∈ b.apartmentSystem.apartments) :
 -- imply
   Set.Finite A.chambers := by
 -- proof
-  apply Set.Finite.subset (hsph A hA)
+  apply Set.Finite.subset (h A hA)
   exact A.chambers_subset_faces
 
 
 -- created on 2026-10-24
--- updated on 2026-12-10
+-- updated on 2026-12-13

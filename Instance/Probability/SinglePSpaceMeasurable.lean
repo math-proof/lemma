@@ -1,7 +1,7 @@
 module
 
-public import Lemma.Random.SinglePSpace.of.Measurable
-public import Lemma.Random.SinglePSpace.of.Measurable.Measurable
+public import Lemma.Random.SinglePSpacePi.Measurable
+public import Lemma.Random.SinglePSpacePi
 
 @[expose] public section
 
@@ -18,11 +18,11 @@ instance {Ω α : Type*} [MeasurableSpace Ω]
     {π : Measure Ω} [IsProbabilityMeasure π]
     {x : Ω → α} [hx : Fact (Measurable x)] :
     SinglePSpace π x :=
-  SinglePSpace.of.Measurable hx.out
+  SinglePSpacePi.Measurable hx.out
 
 /--
 From `Fact (Measurable x)` and `Fact (Measurable y)`, infer a joint `SinglePSpace π (x, y)`
-via `SinglePSpace.of.Measurable.Measurable`. Prefer `[Fact (Measurable …)]` binders when the
+via `SinglePSpacePi`. Prefer `[Fact (Measurable …)]` binders when the
 goal is to drop an explicit `hslice : SinglePSpace …` argument; plain `(hx : Measurable …)`
 cannot feed typeclass search because `Measurable` is not a class.
 -/
@@ -34,5 +34,5 @@ instance {Ω α β : Type*} [MeasurableSpace Ω]
     {x : Ω → α} {y : Ω → β}
     [hx : Fact (Measurable x)] [hy : Fact (Measurable y)] :
     SinglePSpace π (x, y) :=
-  SinglePSpace.of.Measurable.Measurable hx.out hy.out
+  SinglePSpacePi hx.out hy.out
 

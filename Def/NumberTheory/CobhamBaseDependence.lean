@@ -8,7 +8,7 @@ module
 
 public import Mathlib.Data.Set.Basic
 public import Abbrev.Dynamics.EventuallyPeriodicSequence
-public import Theorem.Set.EventuallyPeriodicSequence
+public import Lemma.Set.EventuallyPeriodicSequence
 public import Theorem.Nat.BaseRecognizable
 public import Def.NumberTheory.BaseRecognizable
 public import Mathlib.Algebra.Order.Field.Basic

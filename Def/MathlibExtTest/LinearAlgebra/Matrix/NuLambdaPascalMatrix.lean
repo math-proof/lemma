@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Tactic
 public import Def.LinearAlgebra.Matrix.NuLambdaPascalMatrix
-public import Theorem.Matrix.NuLambdaPascalMatrix
+public import Lemma.Matrix.NuLambdaPascalMatrix
 
 @[expose] public section
 
