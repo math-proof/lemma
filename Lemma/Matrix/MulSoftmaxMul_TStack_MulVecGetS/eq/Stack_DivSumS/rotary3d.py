@@ -2,9 +2,9 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(eq_theta_r, eq_theta_c, eq_theta_z, eq_R, Q, K, V, r, c, z, t):
-    from Lemma.Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space import extract
+    from Lemma.Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge import extract
     d_r, d_c, d_z, θ_r, θ_c, θ_z, Rijk, i, j, k, h = extract(eq_theta_r, eq_theta_c, eq_theta_z, eq_R)
     n = Q.shape[0]
     Rt = Rijk.subs(i, r[t]).subs(j, c[t]).subs(k, z[t])
@@ -17,7 +17,7 @@ def apply(eq_theta_r, eq_theta_c, eq_theta_z, eq_R, Q, K, V, r, c, z, t):
 @prove
 def prove(Eq):
     from Lemma import Tensor, Finset, Nat, Matrix
-    from Lemma.Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space import rotary_matrix
+    from Lemma.Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge import rotary_matrix
     # n denotes sequence length (seq_length)
     # b_r, b_c denotes 10000
     n = Symbol(integer=True, positive=True)
@@ -53,13 +53,13 @@ def prove(Eq):
     Eq << Eq[-1].lhs.this.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS, i, j, t)
 
     i_quote, j_quote, k_quote = Symbol(integer=True)
-    Eq << Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space.apply(*Eq[:4], i_quote, j_quote, k_quote)
+    Eq << Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge.apply(*Eq[:4], i_quote, j_quote, k_quote)
 
     Eq << Eq[-1].subs(i, r[t]).subs(j, c[t]).subs(k, z[t]).subs(i_quote, r[i]).subs(j_quote, c[i]).subs(k_quote, z[i])
 
     Eq.final = Eq[-3].subs(Eq[-1])
 
-    Eq << Tensor.Dot.eq.Add.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space.apply(*Eq[:4], K[t], r, c, z)
+    Eq << Matrix.HEqualMulVecRotaryGet_Get.rotary3d.apply(*Eq[:4], K[t], r, c, z)
 
     Eq << Eq[-1].subs(r[h], r[t] - r[i]).subs(c[h], c[t] - c[i]).subs(z[h], z[t] - z[i])
 

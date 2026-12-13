@@ -1,9 +1,9 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_theta_r, eq_theta_c, eq_theta_z, eq_R, xt, r, c, z):
-    from Lemma.Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space import extract
+    from Lemma.Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge import extract
     d_r, d_c, d_z, θ_r, θ_c, θ_z, Rijk, i, j, k, h = extract(eq_theta_r, eq_theta_c, eq_theta_z, eq_R)
     alpha = [θ_r[r[h]], θ_c[c[h]], θ_z[z[h]], θ_r[r[h]], θ_c[c[h]], θ_z[z[h]]]
     d = d_r + d_c + d_z
@@ -15,7 +15,7 @@ def apply(eq_theta_r, eq_theta_c, eq_theta_z, eq_R, xt, r, c, z):
 @prove
 def prove(Eq):
     from Lemma import Tensor
-    from Lemma.Tensor.EqDot.of.Eq_Mul.Eq_Mul.Eq_Mul.Eq_Block.position_representation.space import rotary_matrix
+    from Lemma.Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge import rotary_matrix
     # n denotes sequence length (seq_length)
     # b_r, b_c denotes 10000
     n = Symbol(integer=True, positive=True)

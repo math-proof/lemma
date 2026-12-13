@@ -67,5 +67,4 @@ if __name__ == '__main__':
 # updated on 2023-06-24
 del Mul
 from . import shift
-from . import of
 from . import Mul

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_theta, eq_R, x):
     from Lemma.Real.MulT_Rotary.eq.RotarySub import extract
     Rk, d, alpha, θ, b, k, *_ = extract(eq_theta, eq_R)

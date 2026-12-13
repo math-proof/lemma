@@ -36,3 +36,4 @@ from . import MulT_RotarySMul
 from . import MulT_Get
 from . import EqMulT
 from . import HEqualMulVecRotaryGet_Get
+from . import HEqualMulVecTRotary

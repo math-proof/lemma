@@ -3,6 +3,7 @@
 this is designed for `E:\github\py` or `~/github/py` project, ie: you're working under `E:\github\py` or `~/github/py`
 
 ## Lemma rename
+- Link Python modules to Lean modules by semantic similarity. The formal statements may differ.
 - Rename a py lemma using `sh/rename.sh`.
 - Don't modify proof code.
 - Execute `ps1/run.ps1`, fixing errors if necessary. Do not modify the given, imply, or proof body. The result should be like:
