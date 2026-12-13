@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_R, i_, j_, clustered=False):
     if clustered:
         (cosi, sini, S[0], S[0], \
