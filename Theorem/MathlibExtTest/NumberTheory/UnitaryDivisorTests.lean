@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.UnitaryDivisor.Part2
-public import Theorem.Set.UnitaryDivisor
+public import Lemma.Set.UnitaryDivisor
 
 public section
 

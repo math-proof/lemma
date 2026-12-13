@@ -7,8 +7,8 @@ open Tensor List
 @[path]
 private lemma main
   {n m : ℕ}
+  {s s' : List ℕ}
 -- given
-  (s s' : List ℕ)
   (hn : s.length ⊔ s'.length ≤ n)
   (hm : n ≤ m) :
 -- imply
@@ -31,3 +31,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-13

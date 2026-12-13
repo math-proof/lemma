@@ -21,6 +21,16 @@ function moduleLinkMessage(module) {
     return 'raw module path ' + JSON.stringify(module) + '. Use [latex/semantic label](?lemma=' + module + ')';
 }
 
+/** Longest known module prefix of a dotted token; empty when none is indexed. */
+function knownModulePrefix(token, modules) {
+    let module = token.replace(/\.+$/, '');
+    while (module && !modules.has(module)) {
+        const dot = module.lastIndexOf('.');
+        module = dot < 0 ? '' : module.slice(0, dot);
+    }
+    return module;
+}
+
 export function docstringFindings(text, modules, checkRaw = true) {
     const findings = [];
     const masked = text.split('');
@@ -40,6 +50,19 @@ export function docstringFindings(text, modules, checkRaw = true) {
         if (!link) continue;
         if (!resolvesModule(link[1], modules))
             findings.push(['docstring-link-dangling', i + 2, 'unknown module ' + JSON.stringify(link[1])]);
+        if (checkRaw) {
+            // The destination may carry the module path; the visible label may not.
+            // `[Matrix.X](?lemma=Matrix.X)` is just as raw as bare `Matrix.X`, and
+            // masking the whole link below would otherwise hide it. Scan tokens so
+            // `[see Matrix.X]` and code-formatted labels are caught too.
+            const labelStart = start + 1;
+            const label = prose.slice(labelStart, i);
+            for (const token of label.matchAll(/[A-Za-z0-9_'.]+/g)) {
+                const module = knownModulePrefix(token[0], modules);
+                if (module)
+                    findings.push(['docstring-module-link', labelStart + token.index, moduleLinkMessage(module)]);
+            }
+        }
         const end = i + 1 + link[0].length;
         linkRanges.push([start, end]);
         mask(start, end);
@@ -50,11 +73,7 @@ export function docstringFindings(text, modules, checkRaw = true) {
     if (checkRaw) {
         prose = masked.join('');
         for (const token of prose.matchAll(/[A-Za-z0-9_'.]+/g)) {
-            let module = token[0].replace(/\.+$/, '');
-            while (module && !modules.has(module)) {
-                const dot = module.lastIndexOf('.');
-                module = dot < 0 ? '' : module.slice(0, dot);
-            }
+            const module = knownModulePrefix(token[0], modules);
             if (module) findings.push(['docstring-module-link', token.index, moduleLinkMessage(module)]);
         }
         for (const span of backtickSpans) {

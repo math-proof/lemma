@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.OddIndependent
-public import Theorem.SimpleGraph.OddIndependent
+public import Lemma.SimpleGraph.OddIndependent
 public import Mathlib.Combinatorics.SimpleGraph.Hasse
 
 /-!
@@ -14,11 +14,13 @@ parity condition on the three-vertex path.
 
 public section
 
+open SimpleGraph
+
 
 /-- Empty and singleton sanity checks for odd independence. -/
-example : (SimpleGraph.pathGraph 3).IsOddIndependent ∅ :=
-  (SimpleGraph.pathGraph 3).isOddIndependent_empty
+example : (pathGraph 3).IsOddIndependent ∅ :=
+  (pathGraph 3).isOddIndependent_empty
 
-example (a : Fin 3) : (SimpleGraph.pathGraph 3).IsOddIndependent {a} :=
-  (SimpleGraph.pathGraph 3).isOddIndependent_singleton a
+example (a : Fin 3) : (pathGraph 3).IsOddIndependent {a} :=
+  (pathGraph 3).isOddIndependent_singleton (a := a)
 

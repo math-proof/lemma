@@ -1,5 +1,6 @@
 import Instance.Data.Int.Integers
 import Initialize.Tactic.Attr.Basic
+import Notation.Data.Int.Integers
 
 
 @[path]

@@ -23,7 +23,6 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {θ : Θ}
-  {R : ℝ}
 -- given
   (hγ : γ ∈ Set.Ico 0 1)
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
@@ -32,9 +31,9 @@ private lemma main
   (h₂ : sup[sₜ] (∫ u, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ u‖) ∂ReferenceMeasure.measure) < ∞)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
-  (h₃ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₃ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   let Q (aₜ : 𝒜) : ℝ :=
     M.rkd R sₜ aₜ + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, aₜ));
   ∇[θ] M.V θ γ t sₜ =
@@ -42,10 +41,13 @@ private lemma main
       γ • ∫ u, (M.prob θ sₜ u •
         (∫ y, ∇[θ] M.V θ γ (t + 1) y ∂(M.trans (sₜ, u)))) ∂ReferenceMeasure.measure := by
 -- proof
-  intro Q
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  intro R Q
   have hF :=
     Fderiv.eq.AddIntegral_SMulSMul.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob
-      (M := M) hγ h₀ hπ h₁ h₂ hBdd hIntg h₃ hR
+      (M := M) hγ h₀ hπ h₁ h₂ hBdd hIntg h₃
   have hint₁ :
     (InnerProductSpace.toDual ℝ Θ).symm
       (∫ u, (M.rkd R sₜ u + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, u))) •
@@ -88,4 +90,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-12-11
+-- updated on 2026-12-13

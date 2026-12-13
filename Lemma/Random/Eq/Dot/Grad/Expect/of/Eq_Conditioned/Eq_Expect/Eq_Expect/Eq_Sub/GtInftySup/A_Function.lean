@@ -258,7 +258,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ (t : ℕ), (· t) = (r[t], s[t], a[t]))
@@ -272,8 +271,7 @@ private lemma main
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
-  (hMs : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hMs : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞) :
 -- imply
   have : ∀ θ, PSpace (M θ) (AsPathRV.path r) := fun _ ↦
     PSpacePiPath.All_PSpacePi (fun t ↦ ⟨(Measurable.of.All_Eq.fst h₁ t).aemeasurable⟩)
@@ -285,6 +283,9 @@ private lemma main
     𝔼[s, a : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦
       A θ t s[t] a[t] • ∇[θ] Real.log (M.prob θ s[t] a[t])) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro hrP hsP haP
   obtain ⟨Ms, hMsb⟩ := id hMs
   have hMsle : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms :=
@@ -293,7 +294,7 @@ private lemma main
   have h₃' := fun θ t (sb : ℕ → 𝒮) => h₃ θ t sb
   have hQ :=
     GradExpectDotPow_Id.eq.ExpectDotFunSMul_GradLogProbCond.of.GtInftySup.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_ExpectCondDot.All_Eq_ExpectCondDot.All_Eq_Joint.All_EqWithDensity.In_Ico
-      (M := M) (θ := θ) (γ := γ) (Q := Q) (V := V) (r := r) (s := s) (a := a) h₀ h₁ h₂' h₃' hπ h₅ h₆ hBdd hIntg hφ hMs hR
+      (M := M) (θ := θ) (γ := γ) (Q := Q) (V := V) (r := r) (s := s) (a := a) h₀ h₁ h₂' h₃' hπ h₅ h₆ hBdd hIntg hφ hMs
   refine hQ.trans ?_
   have hIntQ := expect_weight_score_eq_integral (W := fun t x u => Q θ t x u) (γ := γ)
     (s := s) (a := a) hsP haP
@@ -314,12 +315,12 @@ private lemma main
   have hGbd : ∀ (t : ℕ), ∀ᵐ (ω : ℕ → ℝ × 𝒮 × 𝒜) ∂(M θ), ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω‖ ≤ B := by
     intro t
     filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity
-      (M := M) (r := r) (s := s) (a := a) h₁ hR θ] with ω hrω
+      (M := M) (r := r) (s := s) (a := a) h₁ θ] with ω hrω
     have hsum : Summable fun k => γ ^ k * |R| :=
       (summable_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|
     have hle : ∀ k, ‖γ ^ k * r[t + k] ω‖ ≤ γ ^ k * |R| := fun k => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h₀.1]
-      apply mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hrω (t + k))
+      apply mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs, R] using hrω (t + k))
         (pow_nonneg h₀.1 k)
     have hsn : Summable fun k => ‖γ ^ k * r[t + k] ω‖ :=
       Summable.of_nonneg_of_le (fun k => norm_nonneg _) hle hsum
@@ -573,4 +574,4 @@ private lemma main
 
 
 -- created on 2023-04-13
--- updated on 2026-12-12
+-- updated on 2026-12-13

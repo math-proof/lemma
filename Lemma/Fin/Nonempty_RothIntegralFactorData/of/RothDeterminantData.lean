@@ -1,13 +1,7 @@
 module
-public import Initialize.Tactic.Attr.Basic
-public import Mathlib
-public import Lemma.Fin.LeNatDegreeRothLastSlice.of.RothMvIndex
 public import Lemma.Fin.RothPolyL1.le.MulAdd_1RothMvL1.of.RothMvIndex
-public import Theorem.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
-open Polynomial
-public section
+public import Lemma.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin Polynomial
 
 
 @[path]
@@ -26,7 +20,7 @@ private lemma main
   have hmapW : Polynomial.map (algebraMap ℤ ℚ) WZ =
     Polynomial.C (d.V.coeff i : ℚ) * d.W := by
     exact Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
-      d.U d.V d.W i d.factorization
+      (U := d.U) (V := d.V) (W := d.W) i d.factorization
   exact ⟨{
     coeffIndex := i
     coeff_ne := hcoeff
@@ -52,6 +46,5 @@ private lemma main
       ring
   }⟩
 
-
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-13

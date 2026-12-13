@@ -12,15 +12,19 @@ private lemma main
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
   [ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
-  {γ R : ℝ}
+  {γ : ℝ}
   {θ : Θ} {sₜ : 𝒮} {aₜ : 𝒜}
 -- given
   (h : γ ∈ Set.Ico 0 1)
-  (hpos : (M θ) ((fun ω => (ω 0).2.1) ⁻¹' {sₜ} ∩ (fun ω => (ω 0).2.2) ⁻¹' {aₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hpos : (M θ) ((fun ω => (ω 0).2.1) ⁻¹' {sₜ} ∩ (fun ω => (ω 0).2.2) ⁻¹' {aₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ‖M.Q0 θ γ sₜ aₜ‖ ≤ |R| + γ * ((1 - γ)⁻¹ * |R|) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   let r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω => (ω t).1
   let s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω => (ω t).2.1
   let a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω => (ω t).2.2
@@ -48,7 +52,7 @@ private lemma main
   rw [Expectation.condEval_eq_integral hpR hy hfG hmap]
   show ‖∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[0:]) ω ∂(M θ)[|(s 0, a 0) ⁻¹' {(sₜ, aₜ)}]‖ ≤ _
   have hG : ∀ᵐ ω ∂(M θ), ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[0:]) ω‖ ≤ (1 - γ)⁻¹ * |R| := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω hr
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) θ] with ω hr
     unfold instDotNatArrowProcess Dot.dot Function.getSliceFrom
     simp only [zero_add]
     refine tsum_of_norm_bounded ((hasSum_geometric_of_lt_one h.1 h.2).mul_right _) ?_
@@ -78,4 +82,4 @@ private lemma main
 
 
 -- created on 2026-11-02
--- updated on 2026-12-12
+-- updated on 2026-12-13

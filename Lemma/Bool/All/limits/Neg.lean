@@ -1,5 +1,5 @@
-import Lemma.Bool.All.of.All.limits.Neg
-open Bool
+import Lemma.Set.All.All
+open Bool Set
 
 
 @[path]
@@ -9,7 +9,8 @@ private lemma main
 -- imply
   (∀ i ∈ Set.Ico a b, f i) ↔ ∀ i ∈ Set.Ico (1 - b) (1 - a), f (-i) :=
 -- proof
-  ⟨All.of.All.limits.Neg, All.of.All.limits.Neg.given⟩
+  ⟨All.All, All.All.given⟩
 
 
 -- created on 2018-12-19
+-- updated on 2026-12-13

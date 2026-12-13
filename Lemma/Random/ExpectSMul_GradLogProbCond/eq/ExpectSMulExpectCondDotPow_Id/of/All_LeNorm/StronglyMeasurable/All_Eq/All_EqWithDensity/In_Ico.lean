@@ -28,14 +28,12 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜} [∀ θ t, SinglePSpace (M θ) (a t, s t)]
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hψ : StronglyMeasurable (fun p : 𝒮 × 𝒜 =>
     ∇[θ] (ℙ[M θ]((a t) = p.2 | (s t) = p.1) : ℝ).log))
-  (hC : ∀ x u, ‖∇[θ] (ℙ[M θ]((a t) = u | (s t) = x) : ℝ).log‖ ≤ C)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hC : ∀ x u, ‖∇[θ] (ℙ[M θ]((a t) = u | (s t) = x) : ℝ).log‖ ≤ C) :
 -- imply
   have : PSpace (M θ) (AsPathRV.path s) :=
     PSpacePiPath.All_PSpacePi
@@ -52,6 +50,9 @@ private lemma main
       𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s[t], a[t]) •
         ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro _ _ _
   let _ : MeasurableSpace Θ := borel Θ
   let ψ : 𝒮 → 𝒜 → Θ := fun x u =>
@@ -61,8 +62,8 @@ private lemma main
     simpa [ψ] using hψ
   convert
     ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
-      (M := M) (ψ := ψ) h₀ h₁ hψ' hC hR θ t
+      (M := M) (ψ := ψ) h₀ h₁ hψ' hC θ t
 
 
 -- created on 2023-04-01
--- updated on 2026-12-12
+-- updated on 2026-12-13

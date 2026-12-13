@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.GeometryOfManifolds.code.HodgeTheoryMathlib.Part6
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheoryMathlib
-open HodgeMathlib
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheoryMathlib
+open Real HodgeMathlib
 
 public section

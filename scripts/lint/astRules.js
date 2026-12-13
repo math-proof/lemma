@@ -17,6 +17,7 @@ export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-un
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
+AST_RULES.add('fin-append-infix');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -603,7 +604,7 @@ function finGetElemApp(ctx, sink, decl) {
     // (and this constant) once the `c[…]` notation is no longer exported by Mathlib.
     // Which module carries the import is left to the programmer (and `prune_import.js`), so the
     // note is prose, not an import-graph search.
-    const cycleNote = '; temporary notice (delete when Mathlib changes): `Mathlib.GroupTheory.Perm.Cycle.Concrete` (carried by this file or by any transitively imported module, directly or as `import Mathlib`) claims the `c[…]` notation, so `c[t]` parses as a cycle literal — remove that unnecessary import with `node scripts/prune_import.js <the importing module>.lean --prune-mathlib`';
+    const cycleNote = '; `Mathlib.GroupTheory.Perm.Cycle.Concrete` (carried by this file or by any transitively imported module, directly or as `import Mathlib`) claims the `c[…]` notation, so `c[t]` parses as a cycle literal — remove that unnecessary import with `node scripts/prune_import.js <the importing module>.lean --prune-mathlib`';
 
     const {
         LeanBrace, LeanParenthesis, LeanBracket, LeanColon, Lean_rightarrow,
@@ -2315,19 +2316,27 @@ function proofStructure(ctx, tree) {
  * `+` `-` `*` `/` and `*ᵥ` whose right operand starts on a later line and is
  * indented past the operator. `*ᵥ` is a `LeanMul` with subscript `ᵥ`. The tree
  * records the split (`rhs.line` after the lhs, `rhs.indent` greater than the
- * operator node). `opLeadIndent` stays unset when the operator remains on the
- * lhs line.
+ * operator node). `opLeadIndent` is the column when the operator itself opens
+ * the next line (`x * a.cos\n    + b.sin` as one `LeanAdd`). A proof line that
+ * already starts with that operator is reported by the proof text scan.
  */
 function arithRhsBreak(ctx, tree) {
     if (!ctx.ruleEnabled('proof-binop-newline') || !tree) return;
     const { LeanAdd, LeanSub, LeanMul, LeanDiv } = Lean.classes;
+    const warnedLine = (line) => (ctx.warnings || []).some((w) => w.rule === 'proof-binop-newline' && w.line === line);
     for (const n of walk(tree)) {
         const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul;
-        if (!arith || typeof n.opLeadIndent === 'number') continue;
+        if (!arith) continue;
         const lhsEnd = Lean.lastSourceLine(n.lhs);
         const rhsLine = n.rhs?.line;
         const rhsIndent = n.rhs?.indent;
         if (!(lhsEnd >= 0 && typeof rhsLine === 'number' && rhsLine > lhsEnd)) continue;
+        if (typeof n.opLeadIndent === 'number') {
+            if (warnedLine(rhsLine)) continue;
+            ctx.warn('proof-binop-newline', rhsLine, n.opLeadIndent + 1,
+                `line starts with \`${n.operator}\`: keep the binary operator on the previous line (no line break before \`${n.operator}\`)`);
+            continue;
+        }
         if (typeof rhsIndent === 'number' && typeof n.indent === 'number' && rhsIndent <= n.indent) continue;
         const spell = n.operator;
         const src = ctx.P?.raw?.[lhsEnd - 1] ?? '';
@@ -2335,6 +2344,36 @@ function arithRhsBreak(ctx, tree) {
         ctx.warn('proof-binop-newline', lhsEnd, at >= 0 ? at + 1 : 1,
             `line ends with \`${spell}\`: keep the right operand on this line (do not indent it after \`${spell}\`)`);
     }
+}
+
+/** Operand of `a ++ b`. Unary minus is tighter than `++`, so `(-x[d:])` prints as `-x[d:]`. */
+function finAppendOperand(node) {
+    const { LeanParenthesis, LeanNeg } = Lean.classes;
+    if (node instanceof LeanParenthesis) {
+        const inner = node.arg ?? node.args?.[0];
+        if (inner instanceof LeanNeg) return String(inner).trim().replace(/\s+/g, ' ');
+    }
+    return String(node).trim().replace(/\s+/g, ' ');
+}
+
+/**
+ * `fin-append-infix`: `Fin.append a b` is `a ++ b`.
+ * `Instance/Data/Fin/Append.lean` defines `instHAppendFinFun` as `⟨Fin.append⟩`.
+ * `Fin.append_left` / `Fin.append_right` are different names, not this application.
+ */
+function finAppendInfix(sink, node) {
+    const { LeanArgsSpaceSeparated, LeanProperty, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || node.args?.length !== 3) return;
+    const head = node.args[0];
+    if (!(head instanceof LeanProperty)) return;
+    const [obj, field] = head.args || [];
+    if (!(obj instanceof LeanToken) || obj.text !== 'Fin') return;
+    if (!(field instanceof LeanToken) || field.text !== 'append') return;
+    const left = finAppendOperand(node.args[1]);
+    const right = finAppendOperand(node.args[2]);
+    sink.warnAst('fin-append-infix', node,
+        `write \`${left} ++ ${right}\` instead of \`Fin.append\` (\`HAppend\` instance \`instHAppendFinFun\`)`,
+        1);
 }
 
 export function astRules(ctx, tree) {
@@ -2414,6 +2453,7 @@ export function astRules(ctx, tree) {
             if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
         }
         else {
+            if (enabled('fin-append-infix')) finAppendInfix(sink, node);
             if (enabled('angle-by-multiline')) angleByMultiline(sink, node);
             if (enabled('paren-getelem')) parenGetElem(sink, node);
             if (enabled('fin-index-val')) finIndexVal(sink, node);

@@ -361,7 +361,23 @@ export function attrDocstring(ctx) {
             .filter((t) => t !== 'main' && CUSTOM_ATTR_HEADS.has(t));
         if (!custom.length) continue;
         const before = src.slice(0, m.index);
-        if (/\/--\s*\nattribute generated:[\s\S]*?\n-\/\s*\n+$/.test(before)) continue;
+        const generated = /\/--\s*\nattribute generated:[\s\S]*?\n-\/\s*\n+$/.exec(before);
+        if (generated) {
+            // `-- prose` immediately before the generated block is outside the
+            // `/-- … -/` docstring, so Lean does not attach it to `main`. It
+            // usually remains from before `docstring.js` inserted the list.
+            const prose = before.slice(0, generated.index);
+            const comment = /(?:^|\n)([ \t]*--(?!\s*(?:given|imply|proof)\b|created on\b|updated on\b)[^\n]*)\n\s*$/.exec(prose);
+            if (comment) {
+                const start = comment.index + comment[0].lastIndexOf(comment[1]);
+                const line = prose.slice(0, start).split('\n').length;
+                const col = comment[1].length - comment[1].trimStart().length + 1;
+                ctx.warn('attr-docstring-prose', line, col,
+                    'this `--` comment is outside the `/-- … -/` attribute docstring and will not be attached to the lemma; ' +
+                    'move its text into the docstring prose above `attribute generated:` (or delete it if redundant)');
+            }
+            continue;
+        }
         const line = before.split('\n').length;
         ctx.warn('attr-docstring', line, 1,
             `\`@[path, ${m[1].trim()}]\` has no attribute docstring list; run \`node scripts/docstring.js ${ctx.file ?? '<file>'}\``);

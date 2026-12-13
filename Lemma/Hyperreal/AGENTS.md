@@ -1,6 +1,6 @@
 # Hyperreal
 
-Agent scope: `Lemma/Hyperreal` (agent name `Hyperreal`). Follows the parent [Lemma](../AGENTS.md) and the root [md](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/Hyperreal` (agent name `Hyperreal`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/Hyperreal` (agent name `Hyperreal`). Follows the parent [Lem
 - Work on hyperreal and nonstandard-real lemmas: infinitesimals, limits, transfer, exponentials, and logarithms.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [md](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).

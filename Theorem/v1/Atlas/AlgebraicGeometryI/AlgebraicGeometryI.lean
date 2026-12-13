@@ -77,7 +77,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CoherentSheaves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CoherentSheavesCurves
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CoherentSpecFinitelyGenerated
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyAxiomsElimination
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyConnection
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyConnection
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CohomologyP1
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.CompleteVarietyDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ConicRational
@@ -160,7 +160,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarietie
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarietySpec
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2ProjectiveSpace
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Isomorphism
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Isomorphism
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3Morphisms
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3OpenImmersion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3ProjectiveNoether

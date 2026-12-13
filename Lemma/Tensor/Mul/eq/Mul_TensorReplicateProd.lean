@@ -1,5 +1,4 @@
 import Lemma.Tensor.DataMul.eq.MulDataS
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Vector
 
@@ -20,5 +19,19 @@ private lemma main
   simp [GetMul.eq.MulGetS.fin]
   simp [HMul.hMul]
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (X : NDArray α s)
+  (δ : α) :
+-- imply
+  X * δ = X * (⟨Function.replicate s.prod δ⟩ : NDArray α s) := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  rfl
+
 
 -- created on 2025-12-04
+-- updated on 2026-12-13

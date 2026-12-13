@@ -93,7 +93,7 @@ private lemma rotary2d
   {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]} :
 -- imply
   let R (a b : Fin n) :=
-    (Fin.append ((a : ℝ) • «τ^{\color{magenta} r}») ((b : ℝ) • «τ^{\color{magenta} c}»)).rotary
+    ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary
   (([i < n] (R[r[i]][c[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
@@ -127,7 +127,7 @@ private lemma rotary'2d
   {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}»)]} :
 -- imply
   let R (a b : Fin n) :=
-    (Fin.append ((a : ℝ) • «τ^{\color{magenta} r}») ((b : ℝ) • «τ^{\color{magenta} c}»)).rotary'
+    ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}»).rotary'
   (([i < n] (R[r[i]][c[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]] *ᵥ K[i]))ᵀ).softmax * V =
     [i < n]
       (∑ j : Fin n,
@@ -141,6 +141,77 @@ private lemma rotary'2d
     (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm)
     DotMulSRotary'.eq.Dot_MulRotary'Sub
 
+/--
+3D rotary position encoding. Token `i` sits at `(r[i], c[i], z[i])`, and
+`R a b c` is the rotary embedding of that grid point.
+
+The score between tokens `i` and `j` depends only on the index gaps. Each gap is
+the signed power of `R` at the absolute offset along that axis, as in
+[the two-dimensional schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.rotary2d).
+When all three gaps are nonnegative this is
+[the grid rotation at the difference](?lemma=Matrix.MulT_Get.eq.Get_Sub.Ge.Ge.Ge).
+The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
+-/
+@[path]
+private lemma rotary3d
+  {n «d^{\color{magenta} r}» «d^{\color{magenta} c}» «d^{\color{magenta} z}» : ℕ}
+  {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → ℝ}
+  {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
+  {«τ^{\color{magenta} z}» : Fin «d^{\color{magenta} z}» → ℝ}
+  {r c z : Fin n → Fin n}
+  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]} :
+-- imply
+  let R (a b c : Fin n) :=
+    ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary
+  (([i < n] (R[r[i]][c[i]][z[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]][z[i]] *ᵥ K[i]))ᵀ).softmax * V =
+    [i < n]
+      (∑ j : Fin n,
+        Exp.exp (Q[i] ⬝ᵥ
+          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
+          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j]) :=
+-- proof
+  Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (Q := Q) (K := K) (V := V) (ℛ := Function.rotary)
+    EqRotary01
+    (fun φ => (RotaryNeg.eq.TRotary φ).trans (InvRotary.eq.TRotary φ).symm)
+    DotMulSRotary.eq.Dot_MulRotarySub
+
+/--
+Interleaved 3D rotary position encoding, the `Function.rotary'` counterpart of
+[the half-split 3D schedule](?lemma=Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.rotary3d).
+Token `i` sits at `(r[i], c[i], z[i])`, and `R a b c` is the interleaved rotary
+embedding of that grid point, whose planes are adjacent index pairs.
+
+The score between tokens `i` and `j` depends only on the index gaps. Each gap is
+the signed power of `R` at the absolute offset along that axis.
+The temperature \( 1/\sqrt{d} \) is absorbed into \( Q \) (pass \( Q/\sqrt{d} \)).
+-/
+@[path]
+private lemma rotary'3d
+  {n «d^{\color{magenta} r}» «d^{\color{magenta} c}» «d^{\color{magenta} z}» : ℕ}
+  {«τ^{\color{magenta} r}» : Fin «d^{\color{magenta} r}» → ℝ}
+  {«τ^{\color{magenta} c}» : Fin «d^{\color{magenta} c}» → ℝ}
+  {«τ^{\color{magenta} z}» : Fin «d^{\color{magenta} z}» → ℝ}
+  {r c z : Fin n → Fin n}
+  {Q K V : ℝ ^ [n, «d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}» + («d^{\color{magenta} r}» + «d^{\color{magenta} c}» + «d^{\color{magenta} z}»)]} :
+-- imply
+  let R (a b c : Fin n) :=
+    ((a : ℝ) • «τ^{\color{magenta} r}» ++ (b : ℝ) • «τ^{\color{magenta} c}» ++ (c : ℝ) • «τ^{\color{magenta} z}»).rotary'
+  (([i < n] (R[r[i]][c[i]][z[i]] *ᵥ Q[i])) * ([i < n] (R[r[i]][c[i]][z[i]] *ᵥ K[i]))ᵀ).softmax * V =
+    [i < n]
+      (∑ j : Fin n,
+        Exp.exp (Q[i] ⬝ᵥ
+          ((R[((r[j] : ℤ) - r[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt))[0]'(Nat.zero_lt_of_lt i.isLt) ^ ((r[j] : ℤ) - r[i]).sign *
+          (R[0]'(Nat.zero_lt_of_lt j.isLt))[((c[j] : ℤ) - c[i]).natAbs][0]'(Nat.zero_lt_of_lt i.isLt) ^ ((c[j] : ℤ) - c[i]).sign *
+          ((R[0]'(Nat.zero_lt_of_lt j.isLt))[0]'(Nat.zero_lt_of_lt i.isLt))[((z[j] : ℤ) - z[i]).natAbs] ^ ((z[j] : ℤ) - z[i]).sign) *ᵥ K[j]) • V[j]) /
+      ∑ j : Fin n, Exp.exp (R[r[i]][c[i]][z[i]] *ᵥ Q[i] ⬝ᵥ R[r[j]][c[j]][z[j]] *ᵥ K[j]) :=
+-- proof
+  Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS.All_EqDotS_MulVec.All_Eq_Inv.Eq_1.rotary3d (Q := Q) (K := K) (V := V) (ℛ := Function.rotary')
+    EqRotary'01
+    (fun φ => (Rotary'Neg.eq.TRotary' φ).trans (InvRotary'.eq.TRotary' φ).symm)
+    DotMulSRotary'.eq.Dot_MulRotary'Sub
+
 
 -- created on 2023-06-09
--- updated on 2026-12-12
+-- updated on 2026-12-13

@@ -1,0 +1,16 @@
+import Initialize.Tactic.Attr.Basic
+
+
+@[path]
+private lemma main
+  {f g : α → Prop}
+-- given
+  (h : ∀ e, g e → f e) :
+-- imply
+  ∀ e, ¬f e → ¬g e :=
+-- proof
+  fun e hf hg => hf (h e hg)
+
+
+-- created on 2018-12-15
+-- updated on 2026-12-13

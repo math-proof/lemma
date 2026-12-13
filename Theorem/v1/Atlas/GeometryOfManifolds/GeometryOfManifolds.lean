@@ -25,7 +25,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.GaugeAction
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HamiltonianVectorFields
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeRepresentative
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheory
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheoryMathlib
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.HodgeTheoryMathlib
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.Integration
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.KahlerManifolds
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.LefschetzPencils

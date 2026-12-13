@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Tactic
 public import Def.NumberTheory.Recurrences.PrimitiveDivisor
-public import Theorem.Nat.Recurrences.PrimitiveDivisor
+public import Lemma.Nat.Recurrences.PrimitiveDivisor
 
 @[expose] public section
 

@@ -14,17 +14,21 @@ private lemma ae_norm_residual
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {γ R : ℝ}
+  {γ : ℝ}
 -- given
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ j,
     ‖r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)‖ ≤
       2 / (1 - γ) * |R| := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -46,7 +50,7 @@ private lemma ae_norm_residual
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hcl : ∀ j,
         r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R := fun j =>
-      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ j
+      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M)  θ j
     have hcl' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hcl
@@ -136,7 +140,7 @@ private lemma main
   [μ : ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -154,8 +158,7 @@ private lemma main
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => ∇[θ] Real.log (M.prob θ z.1 z.2)))
   (hMs : sup[«\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
-    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞) :
 -- imply
   letI : M.IsPolicyTrajectory r s a := h_factor.htr
   letI : M.AbsContJointAS a s := h_factor.haj
@@ -172,6 +175,7 @@ private lemma main
         (((γ * ℓ) ^ (id : ℕ → ℕ) ⬝ᵥ (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:])) •
         ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
   obtain ⟨Ms, hMsb⟩ := id hMs
   have hMsle : ∀ («\sf{s}» : ℕ → 𝒮) («\sf{a}» : ℕ → 𝒜),
       ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ ≤ Ms :=
@@ -257,7 +261,7 @@ private lemma main
           (Random.Measurable.of.All_Eq.snd.fst h_factor.htr.stage_eq (k + 1))).const_mul γ)).sub
       (((hVm k)).comp
         (Random.Measurable.of.All_Eq.snd.fst h_factor.htr.stage_eq k))
-  have hδall := ae_norm_residual (M := M) hR h₀ h_factor.htr.stage_eq θ
+  have hδall := ae_norm_residual (M := M) h₀ h_factor.htr.stage_eq θ
   set B1 : ℝ := 2 / (1 - γ) * |R|
   have hbd : ∀ c ∈ Set.Ico (0 : ℝ) 1, ∀ᵐ ω ∂(M θ), ∀ t,
     ‖∑' k, c ^ k * (r (t + k) ω + γ * M.V θ γ (t + k + 1) (s (t + k + 1) ω) -
@@ -290,7 +294,7 @@ private lemma main
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) :=
     fun c hc' t =>
       Integral_SMul.of.In_Ico.In_Ico.All_EqWithDensity
-        (M := M) h₀ h_factor.htr.stage_eq hπ θ hVm hc' t ψ hψ ⟨Ms, hMs'⟩ hR
+        (M := M) h₀ h_factor.htr.stage_eq hπ θ hVm hc' t ψ hψ ⟨Ms, hMs'⟩
   have hMssup : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞ := by
     refine ⟨Ms, ?_⟩
     rintro y hy

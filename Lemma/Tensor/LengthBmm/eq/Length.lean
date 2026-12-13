@@ -3,7 +3,6 @@ import Lemma.Tensor.LengthMul.eq.Length.of.GtLength_0
 import Lemma.Tensor.LengthRepeat.eq.Length.of.GtVal_0
 import Lemma.Tensor.LengthSum.eq.Length.of.Gt_0.GtLength
 import Lemma.Tensor.LengthUnsqueeze.eq.Length.of.Gt_0
-import Def.Data.Tensor.Bmm
 open List Tensor
 
 
@@ -25,5 +24,17 @@ private lemma main
   rw [LengthCast.eq.Length.of.Eq (by rw [InsertIdxAppend.eq.Append_InsertIdx]; grind)]
   simp [LengthUnsqueeze.eq.Length.of.Gt_0]
 
+@[path]
+private lemma ndarray
+  [Mul α] [Add α] [Zero α]
+-- given
+  (X : NDArray α (bz ++ [m, k]))
+  (Y : NDArray α (bz ++ [k, n])) :
+-- imply
+  (X.bmm Y).length = X.length := by
+-- proof
+  cases bz <;> rfl
+
 
 -- created on 2026-07-04
+-- updated on 2026-12-13

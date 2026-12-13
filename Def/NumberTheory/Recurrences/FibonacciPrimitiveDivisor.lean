@@ -7,7 +7,7 @@ Authors: Adam Kiezun, Muse Spark 1.3
 module
 
 public import Def.NumberTheory.Recurrences.PrimitiveDivisor
-public import Theorem.Nat.Recurrences.PrimitiveDivisor
+public import Lemma.Nat.Recurrences.PrimitiveDivisor
 public import Mathlib.Data.Nat.Fib.Basic
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 public import Mathlib.NumberTheory.Padics.PadicVal.Basic

@@ -19,6 +19,6 @@ public section
 namespace Nat
 
 theorem dvd_of_mem_unitaryDivisors {n d : ℕ} (h : d ∈ unitaryDivisors n) : d ∣ n :=
-  (mem_unitaryDivisors.mp h).1
+  (Nat.mem_divisors.mp (Finset.mem_filter.mp h).1).1
 
 end Nat

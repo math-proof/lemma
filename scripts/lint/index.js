@@ -199,6 +199,8 @@ export const RULES = {
     'attr-mp': Q.mp,
     'attr-comm': Q.comm,
     'attr-docstring': Q.docstring,
+    // not an AGENTS.md rule: a `--` prose comment left outside the generated `/-- … -/` block is not lemma documentation
+    'attr-docstring-prose': null,
     'decl-keyword-dir': Q.declDir,
     'decl-keyword-lemma': Q.declKindLemma,
     'path-private': Q.pathPrivate,
@@ -210,6 +212,8 @@ export const RULES = {
     'getelem-explicit-app': null,
     // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
     'matrix-shape-notation': null,
+    // not an AGENTS.md rule (user request): `Fin.append a b` → `a ++ b` (`instHAppendFinFun`)
+    'fin-append-infix': null,
     'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ENNReal / NNRat / ℕ⁺',
 };
 
@@ -231,7 +235,7 @@ const STEPS = [
     [declKeywordDirText, 'decl-keyword-dir'],
     [declKeywordLemmaText, 'decl-keyword-lemma'],
     [pathPrivate, 'path-private'],
-    [attrDocstring, 'attr-docstring'],
+    [attrDocstring, 'attr-docstring', 'attr-docstring-prose'],
     [dates, ...DATE_RULES],
     [blankSublemmas, 'blank-sublemmas'],
     [lemmaNamespace, 'lemma-namespace'],
@@ -296,6 +300,7 @@ function lint(source, opts, readDateDiff, readHeadSource) {
         get scan() { return scan ??= scanImportsAndOpens(P); },
         astCovered: new Set(),
         astCursor: 0,
+        warnings,
         /** AST rules: quote the statement (`stmt`), find its line in the source when possible */
         warnAst(rule, node, msg, maxLines = 2, follow = null, extra = null) {
             const stmt = quote(node, 120, maxLines);

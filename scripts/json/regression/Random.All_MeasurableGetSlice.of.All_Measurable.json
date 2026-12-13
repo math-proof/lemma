@@ -33,5 +33,5 @@
       }
     ]
   },
-  "fingerprint": "∀ b₀ : ℕ, Measurable f₁[Slice b₀]"
+  "fingerprint": "∀ b₀ : ℕ, Measurable f₁[:b₀]"
 }

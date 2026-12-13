@@ -1,3 +1,3 @@
-import Lemma.Bool.And.of.And.Eq.continued.given
+import Lemma.Nat.Eq.et.Eq.Eq.Eq.Eq
 
 -- created on 2021-11-24

@@ -22,7 +22,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -34,9 +33,9 @@ private lemma main
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
   (hMs : sup[y, u] ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (n : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   let S :=
     ∑ t < n,
       γ ^ t • ∫ ω, (M.rkd R (s t ω) (a t ω) +
@@ -45,17 +44,17 @@ private lemma main
   ∑' t, γ ^ t • fderiv ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) θ =
     S + γ ^ n • ∫ x, fderiv ℝ (fun θ => M.V0 R θ γ x) θ ∂((M θ).map (s n)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  dsimp only
   have hinit := Map.eq.Init.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ θ
   rw [
     TSum_SMul.eq.Integral_Fderiv_Vkd.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
-      (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg hR θ,
+      (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg θ,
     ← hinit]
   induction n with
   | zero =>
-    dsimp only
-    simp
+    simp [R]
   | succ n ih =>
-    dsimp only at ih ⊢
     have hstep :=
       Integral_Fderiv_Vkd.eq.Add_SMul_Integral_SMul_FderivLog.of.All_Eq_Joint.All_EqWithDensity
         (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg hφ hMs R n
@@ -69,4 +68,4 @@ private lemma main
 
 
 -- created on 2023-04-04
--- updated on 2026-12-11
+-- updated on 2026-12-13

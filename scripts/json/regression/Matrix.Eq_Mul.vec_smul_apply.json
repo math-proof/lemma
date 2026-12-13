@@ -1,0 +1,30 @@
+{
+  "lean": "(v • A) i j = v j * A i j",
+  "regex": [
+    "Eq_(Mul__)"
+  ],
+  "suggestion": [
+    "Eq_Mul"
+  ],
+  "json": {
+    "Eq": [
+      [
+        {
+          "SMul": [
+            "$1",
+            "$2"
+          ]
+        },
+        "$3",
+        "$4"
+      ],
+      {
+        "Mul": [
+          "_",
+          "_"
+        ]
+      }
+    ]
+  },
+  "fingerprint": "(f₁ • f₂) f₃ f₄ = _ * _"
+}

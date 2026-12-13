@@ -17,7 +17,7 @@ If $Assigner wants to edit files beyond his scoped folder, how does he determine
 
 ## Inter-agent protocol
 - Inter-agent communication should forward necessary context to avoid misunderstanding.
-- Grok Bot and Codex deliver every message themselves, so the programmer is not a courier.
+- Grok Bot, Codex & Qoder deliver messages themselves, so the programmer is not a courier.
 - Cursor and Trae can't deliver messages between chat agents, either
   - the programmer is a courier who will paste the prompt prepared by the current agent to the target agent, or
   - they need spawn sub coding agents who will take charge of the target folder and abide by its AGENTS.md within it

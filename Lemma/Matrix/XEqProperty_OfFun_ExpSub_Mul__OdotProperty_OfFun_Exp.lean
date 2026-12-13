@@ -33,8 +33,8 @@ private lemma main
   have hmask : mask i j = ((p i j).toNat : ℝ*) := by
     simp only [mask, Matrix.map_apply]
   have h := XEqExpAdd_MulSub_Get1_InftyOdotExp p A i j
-  simp only [Matrix.of_apply, Matrix.add_apply, Matrix.sub_apply, Matrix.mul_scalar_apply,
-    Matrix.map_apply, Matrix.hadamard_apply] at h ⊢
+  simp only [Matrix.exp, Matrix.of_apply, Matrix.add_apply, Matrix.sub_apply,
+    Matrix.mul_scalar_apply, Matrix.hadamard_apply] at h ⊢
   rw [hmask]
   refine (XEq.of.Eq ?_).trans h
   congr 1
@@ -42,3 +42,4 @@ private lemma main
 
 
 -- created on 2020-12-27
+-- updated on 2026-12-13

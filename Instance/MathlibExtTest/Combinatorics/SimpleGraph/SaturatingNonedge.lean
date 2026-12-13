@@ -4,7 +4,7 @@
 module
 
 public import Def.Combinatorics.SimpleGraph.SaturatingNonedge
-public import Theorem.SimpleGraph.SaturatingNonedge
+public import Lemma.SimpleGraph.SaturatingNonedge
 public import Mathlib.Tactic.FinCases
 @[expose] public section
 

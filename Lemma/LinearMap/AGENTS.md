@@ -1,6 +1,6 @@
 # LinearMap
 
-Agent scope: `Lemma/LinearMap` (agent name `LinearMap`). Follows the parent [Lemma](../AGENTS.md) and the root [md](../../AGENTS.md); this file only declares the local subject scope.
+Agent scope: `Lemma/LinearMap` (agent name `LinearMap`). Follows the parent [Lemma](../AGENTS.md) and the root [lean](../../AGENTS.md); this file only declares the local subject scope.
 
 ## Allowed
 
@@ -8,4 +8,4 @@ Agent scope: `Lemma/LinearMap` (agent name `LinearMap`). Follows the parent [Lem
 - Work on linear maps and their kernels, images, compositions, tensor products, and cohomology applications.
 - Use the scripts listed in the parent [Lemma](../AGENTS.md), including its path and deletion tools when moving or removing a module.
 
-Anything outside this subtree is governed by the Edit Privilege in the root [md](../../AGENTS.md).
+Anything outside this subtree is governed by the Edit Privilege in the root [lean](../../AGENTS.md).

@@ -80,7 +80,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem1324
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_11
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_20
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TorsorIffJacobian
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TraceNorm
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TraceNorm
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Twists
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuationRings
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuedFields

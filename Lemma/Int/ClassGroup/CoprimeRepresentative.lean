@@ -1,5 +1,6 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open Ideal
 
 
@@ -7,7 +8,7 @@ open Ideal
 [Ideal.exists_isCoprime_mul_isPrincipal](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ClassGroup/CoprimeRepresentative.lean)
 -/
 @[path]
-lemma Ideal.exists_isCoprime_mul_isPrincipal
+private lemma main
   [CommRing A] [IsDedekindDomain A]
   {I a : Ideal A}
 -- given
@@ -19,43 +20,44 @@ lemma Ideal.exists_isCoprime_mul_isPrincipal
   have hle : I * a ≤ I := Ideal.mul_le_left
   have hne : I * a ≠ ⊥ := mul_ne_zero hI ha
   obtain ⟨x, hx⟩ := IsDedekindDomain.exists_sup_span_eq hle hne
-  have hx_le : Ideal.span {x} ≤ I := by rw [← hx]; exact le_sup_right
-  obtain ⟨J, hJ⟩ := Ideal.dvd_iff_le.mpr hx_le
+  obtain ⟨J, hJ⟩ :=
+    Ideal.dvd_iff_le.mpr (le_sup_right.trans_eq hx)
   refine ⟨J, ?_, ?_⟩
-  · have h1 : I * (a ⊔ J) = I * ⊤ := by
+  ·
+    apply Ideal.isCoprime_iff_sup_eq.mpr
+    rw [sup_comm]
+    apply mul_left_cancel₀ hI
     rw [Ideal.mul_sup, Ideal.mul_top, ← hJ, hx]
-    have h2 : a ⊔ J = ⊤ := mul_left_cancel₀ hI h1
-    exact Ideal.isCoprime_iff_sup_eq.mpr (by rw [sup_comm]; exact h2)
-  · rw [← hJ]
+  ·
+    rw [← hJ]
     exact ⟨⟨x, rfl⟩⟩
 
 /--
 [ClassGroup.exists_mk0_eq_and_isCoprime](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/RingTheory/ClassGroup/CoprimeRepresentative.lean)
 -/
 @[path]
-lemma ClassGroup.exists_mk0_eq_and_isCoprime
+private lemma exists_mk0_eq_and_isCoprime
   [CommRing A] [IsDedekindDomain A]
-  {c : ClassGroup A}
   {a : Ideal A}
 -- given
+  (c : ClassGroup A)
   (ha : a ≠ ⊥) :
 -- imply
   ∃ (K : Ideal A) (hK : K ≠ ⊥),
       ClassGroup.mk0 ⟨K, mem_nonZeroDivisors_iff_ne_zero.mpr hK⟩ = c ∧
         IsCoprime K a := by
 -- proof
-  obtain ⟨⟨J, hJ_mem⟩, hJ_class⟩ := ClassGroup.mk0_surjective c⁻¹
+  obtain ⟨⟨J, hJ_mem⟩, hJ_class⟩ := c⁻¹.mk0_surjective
   have hJ_ne : J ≠ ⊥ := mem_nonZeroDivisors_iff_ne_zero.mp hJ_mem
-  obtain ⟨K, hK_coprime, hK_principal⟩ :=
-    Ideal.exists_isCoprime_mul_isPrincipal J a hJ_ne ha
-  by_cases hK_ne : K = ⊥
-  · have hsup := Ideal.isCoprime_iff_sup_eq.mp hK_coprime
-    have ha_top : a = ⊤ := by rw [← hsup, hK_ne, bot_sup_eq]
-    obtain ⟨⟨Kprime, hKprime_mem⟩, hKprime_class⟩ := ClassGroup.mk0_surjective c
-    have hKprime_ne : Kprime ≠ ⊥ := mem_nonZeroDivisors_iff_ne_zero.mp hKprime_mem
-    refine ⟨Kprime, hKprime_ne, hKprime_class, ?_⟩
-    exact Ideal.isCoprime_iff_sup_eq.mpr (by rw [ha_top, sup_top_eq])
-  · refine ⟨K, hK_ne, ?_, hK_coprime⟩
+  obtain ⟨K, hK_coprime, _⟩ := main (I := J) (a := a) hJ_ne ha
+  if hK_ne : K = ⊥ then
+    have ha_top : a = ⊤ := by
+      rw [← Ideal.isCoprime_iff_sup_eq.mp hK_coprime, hK_ne, bot_sup_eq]
+    obtain ⟨⟨Kprime, hKprime_mem⟩, hKprime_class⟩ := c.mk0_surjective
+    exact ⟨Kprime, mem_nonZeroDivisors_iff_ne_zero.mp hKprime_mem, hKprime_class,
+      Ideal.isCoprime_iff_sup_eq.mpr (by rw [ha_top, sup_top_eq])⟩
+  else
+    refine ⟨K, hK_ne, ?_, hK_coprime⟩
     have hJK_ne : J * K ≠ ⊥ := mul_ne_zero hJ_ne hK_ne
     have h1 :
       ClassGroup.mk0 ⟨J * K, mem_nonZeroDivisors_iff_ne_zero.mpr hJK_ne⟩ =
@@ -63,8 +65,7 @@ lemma ClassGroup.exists_mk0_eq_and_isCoprime
       rwa [ClassGroup.mk0_eq_one_iff]
     have h2 :
       ClassGroup.mk0 ⟨J * K, mem_nonZeroDivisors_iff_ne_zero.mpr hJK_ne⟩ =
-        ClassGroup.mk0 ⟨J, hJ_mem⟩ *
-          ClassGroup.mk0 ⟨K, mem_nonZeroDivisors_iff_ne_zero.mpr hK_ne⟩ := by
+        ClassGroup.mk0 ⟨J, hJ_mem⟩ * ClassGroup.mk0 ⟨K, mem_nonZeroDivisors_iff_ne_zero.mpr hK_ne⟩ := by
       rw [← MonoidHom.map_mul]
       congr 1
     rw [h2, hJ_class] at h1
@@ -72,4 +73,4 @@ lemma ClassGroup.exists_mk0_eq_and_isCoprime
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

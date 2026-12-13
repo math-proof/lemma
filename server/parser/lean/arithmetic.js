@@ -33,6 +33,12 @@ export class LeanArithmetic extends LeanBinary {
             caret.indent = indent;
             return caret;
         }
+        // `x * cos\n    + y * sin` — `+` extends this term. Bubbling would make
+        // the `+` a fresh caret, and `base.js` would parse it as unary `LeanPlus`.
+        if (next === '+' && caret === this.rhs) {
+            this.pendingOpLead = indent;
+            return this;
+        }
         return this.parent.insert_newline(this, newline_count, indent, next);
     }
 

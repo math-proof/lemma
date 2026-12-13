@@ -1,13 +1,12 @@
 import Lemma.Tensor.DataMul.eq.MulData
 import Lemma.Tensor.DataSub.eq.SubDataS
-import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Vector
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.MulSub.eq.SubMulS)
-- [comm](?lemma=Tensor.MulSub.eq.SubMulS)
+- [comm](?lemma=Tensor.SubMulS.eq.MulSub)
 -/
 @[path, comm]
 private lemma main
@@ -29,6 +28,19 @@ private lemma main
   simp only [HMul.hMul, List.Vector.get_map, get_sub]
   apply sub_mul
 
+@[path, comm]
+private lemma ndarray
+  [NonUnitalNonAssocRing α]
+-- given
+  (A B : NDArray α s)
+  (x : α) :
+-- imply
+  (A - B) * x = A * x - B * x := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact sub_mul (A.data i) (B.data i) x
+
 
 -- created on 2025-12-29
--- updated on 2026-11-20
+-- updated on 2026-12-13

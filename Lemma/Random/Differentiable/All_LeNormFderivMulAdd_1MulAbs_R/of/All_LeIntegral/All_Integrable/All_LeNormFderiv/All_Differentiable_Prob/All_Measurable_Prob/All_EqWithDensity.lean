@@ -23,7 +23,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
@@ -31,17 +30,21 @@ private lemma main
   (h₂ : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (t : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   Differentiable ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) ∧
     ∀ θ, ‖fderiv ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) θ‖ ≤
     (t + 1) * (Cg * |R|) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have e : (fun θ => ∫ ω, r t ω ∂(M θ)) =
       fun θ => ∫ x, M.Wkd R θ t x ∂(M.init : Measure _) :=
     funext fun θ =>
-      Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₀ hR θ t
+      Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₀ θ t
   rw [e]
   have hW :=
     DifferentiableRealFun.et.All_LeNormMulAdd_1MulCgAbs.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.All_LeIntegral_SSupPropertySetRangeFun_NormDeriv_Cg.All_DifferentiableRealFun.All_MeasurableFun
@@ -71,4 +74,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

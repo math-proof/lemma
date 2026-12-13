@@ -263,7 +263,7 @@ function infix(json) {
     const pushIndexPart = (part) => {
       // `x[a : b : c]` is stored as `{Slice: [{Colon: [a, b]}, c]}`; print it in
       // source order instead of the generic application `Slice (a : b) c`.
-      // A 2-part slice keeps its existing `Slice a` spelling.
+      // A 2-part slice is `a : b`, or `a:` / `:b` when one bound is omitted.
       if (part && typeof part === 'object' && !Array.isArray(part)
         && Object.keys(part).length === 1 && Array.isArray(part.Slice)
         && part.Slice.length === 2) {
@@ -281,12 +281,16 @@ function infix(json) {
             return;
           }
         }
-        // `x[a : b]` is stored as `{Slice: [a, b]}`. An omitted bound is `""`,
-        // so `x[:b]` / `x[a:]` keeps its `Slice b₀` spelling below.
+        // `x[a : b]` is `{Slice: [a, b]}`. An omitted bound is `""`:
+        // `{Slice: [a, ""]}` is `a:` and `{Slice: ["", b]}` is `:b`.
         const startText = parenthesize(infix(part.Slice[0]), false);
         const stopText = parenthesize(infix(part.Slice[1]), false);
         if (startText && stopText) {
           indexParts.push(`${startText} : ${stopText}`);
+          return;
+        }
+        if (startText || stopText) {
+          indexParts.push(`${startText}:${stopText}`);
           return;
         }
       }

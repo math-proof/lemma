@@ -21,7 +21,6 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {θ : Θ}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -30,15 +29,16 @@ private lemma main
   (h₃ : sup[sₜ] (∫ u, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ u‖) ∂μ.measure) < ∞)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   fderiv ℝ (fun θ' => M.V θ' γ t sₜ) θ = fderiv ℝ (fun θ' => M.V0 R θ' γ sₜ) θ := by
 -- proof
+  dsimp only
   exact EventuallyEq.fderiv_eq
     (V.eq.Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
-      (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg h₄ hR)
+      (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg h₄)
 
 
 -- created on 2026-10-06
--- updated on 2026-12-11
+-- updated on 2026-12-13

@@ -29,7 +29,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -39,15 +38,19 @@ private lemma main
   (h₅ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
-  (hMs : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hMs : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∑' t, γ ^ t • ∫ ω, (∑' k, γ ^ k * r (t + k) ω) •
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) =
     ∑' t, γ ^ t • ∫ ω, (∑' k, γ ^ k * (r (t + k) ω + γ * M.V0 R θ γ (s (t + k + 1) ω) -
       M.V0 R θ γ (s (t + k) ω))) •
         fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   classical
   obtain ⟨B, hBd⟩ : ∃ B : ℝ, ∀ x, |M.V0 R θ γ x| ≤ B :=
     ⟨(1 - γ)⁻¹ * |R|, fun x => by
@@ -55,7 +58,7 @@ private lemma main
   refine tsum_congr fun t => congrArg (fun z => γ ^ t • z) ?_
   have h₉ : ∀ᵐ ω ∂(M θ), ∑' k, γ ^ k * (r (t + k) ω + γ * M.V0 R θ γ (s (t + k + 1) ω) -
       M.V0 R θ γ (s (t + k) ω)) = (∑' k, γ ^ k * r (t + k) ω) - M.V0 R θ γ (s t ω) := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω hr
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M)  θ] with ω hr
     have hb : ∀ k, |M.V0 R θ γ (s k ω)| ≤ B := fun k => hBd _
     set b : ℕ → ℝ := fun k => γ ^ k * M.V0 R θ γ (s (t + k) ω) with hbd
     have hlim : Tendsto b atTop (𝓝 0) :=
@@ -105,7 +108,7 @@ private lemma main
         (Random.Measurable.of.All_Eq.fst h₁ (t + k)).const_mul (γ ^ k)).stronglyMeasurable.smul
         hscore_sm).aestronglyMeasurable
     ·
-      filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω hr
+      filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M)  θ] with ω hr
       rw [norm_smul]
       have hret : ‖∑' k, γ ^ k * r (t + k) ω‖ ≤ (1 - γ)⁻¹ * |R| :=
         tsum_of_norm_bounded ((hasSum_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|) fun k => by
@@ -142,4 +145,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

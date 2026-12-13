@@ -17,17 +17,20 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ j, ‖r j ω + γ * M.V0 R θ γ (s (j + 1) ω) - M.V0 R θ γ (s j ω)‖ ≤
     (3 / (1 - γ) - 1) * |R| := by
 -- proof
-  filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω hr j
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
+  filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) θ] with ω hr j
   calc
     _ ≤ ‖r j ω‖ + ‖γ * M.V0 R θ γ (s (j + 1) ω)‖ + ‖M.V0 R θ γ (s j ω)‖ :=
       (norm_sub_le _ _).trans (by gcongr; apply norm_add_le)
@@ -55,4 +58,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

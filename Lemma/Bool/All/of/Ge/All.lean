@@ -1,1 +1,1 @@
-import Lemma.Bool.All.of.Ge.All.limits.restrict
+import Lemma.Set.All.All.Ge

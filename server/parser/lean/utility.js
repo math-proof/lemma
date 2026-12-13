@@ -99,8 +99,10 @@ export const leanInfixContinue = Object.freeze({
     '⟂': 'Lean_perp',
     // `p\n    ∧ q` and `(x : T)\n    ^ n` continue the term. Wrapping the
     // base into a newline list leaves an empty caret and an extra `^` line.
+    // `x * cos\n    + y * sin` is binary `+`. A caret for that line would be unary `+`.
     '∧': 'Lean_land',
     '^': 'LeanPow',
+    '+': 'LeanAdd',
     // `term\n    | cond` is one conditional. A caret for that line has no
     // non-whitespace span, so the line check anchors it to the term.
     '|': 'LeanCond',

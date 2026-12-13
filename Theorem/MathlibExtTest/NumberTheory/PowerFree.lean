@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.PowerFree
-public import Theorem.Nat.PowerFree
+public import Lemma.Nat.PowerFree
 
 /-!
 # Examples for power-free natural numbers
@@ -40,12 +40,12 @@ example (k : ℕ) : ¬Nat.IsPowerFree 0 k :=
 /-- `8 = 2 ^ 3` is excluded at level `3` by the visible divisor `2 ^ 3`. -/
 example : ¬Nat.IsPowerFree 8 3 := by
   intro h
-  exact h.not_dvd Nat.prime_two (show (2 : ℕ) ^ 3 ∣ 8 by decide)
+  exact h.not_dvd Nat.prime_two (by decide)
 
 /-- `12` is excluded at level `2` by the visible divisor `2 ^ 2`. -/
 example : ¬Nat.IsPowerFree 12 2 := by
   intro h
-  exact h.not_dvd Nat.prime_two (show (2 : ℕ) ^ 2 ∣ 12 by decide)
+  exact h.not_dvd Nat.prime_two (by decide)
 
 /-- Divisors of a power-free number are power-free: any divisor of a prime
 is `2`-free. -/

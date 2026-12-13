@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Data.Nat.Totient
 public import Def.NumberTheory.UnitaryDivisor.Part2
-public import Theorem.Set.UnitaryDivisor
+public import Lemma.Set.UnitaryDivisor
 public import Mathlib.FieldTheory.Finite.Basic
 
 @[expose] public section

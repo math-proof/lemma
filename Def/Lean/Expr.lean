@@ -30,6 +30,7 @@ def BinaryInfix.func : BinaryInfix → Func
     | `BEq.beq => ⟨50, "==", "=="⟩  -- LeanBEq
     | `bne => ⟨50, "!=", "!="⟩  -- Lean_bne
     | `HEq => ⟨50, "≍", "\\asymp"⟩  -- Lean_asymp
+    | `HEqual.hEqual => ⟨50, "＝", "\\text{＝}"⟩  -- LeanHEqual, distinct from homogeneous `=`
     | `SEq => ⟨50, "≃", "\\simeq"⟩  -- Lean_simeq
     | `Membership.mem
     | `List.Mem => ⟨50, "∈", "\\in"⟩  -- Lean_in ∋ \\ni
@@ -101,6 +102,7 @@ def BinaryInfix.isProp : BinaryInfix → Bool
     | `Eq
     | `Ne
     | `HEq
+    | `HEqual.hEqual
     | `SEq
     | `HasEquiv.Equiv
     | `And

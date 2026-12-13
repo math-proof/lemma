@@ -100,6 +100,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `Eq
     | `Ne
     | `HEq
+    | `HEqual.hEqual
     | `SEq
     | `HasEquiv.Equiv
     | `Nat.add

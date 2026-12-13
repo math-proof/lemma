@@ -14,14 +14,17 @@ private lemma ae_norm_residual
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (θ : Θ) :
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ j,
     ‖r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)‖ ≤
       (2 / (1 - γ)) * |R| := by
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -43,7 +46,7 @@ private lemma ae_norm_residual
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hcl : ∀ j,
         r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R := fun j =>
-      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ j
+      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M)  θ j
     have hcl' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hcl
@@ -129,8 +132,6 @@ private lemma integral_delta_smul_eq_zero
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (t n : ℕ)
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -143,6 +144,7 @@ private lemma integral_delta_smul_eq_zero
   (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms) :
   ∫ ω, (r (n + 1) ω + γ * M.V θ γ (n + 1 + 1) (s (n + 1 + 1) ω) - M.V θ γ (n + 1) (s (n + 1) ω)) •
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
+  set R := M.toStochasticMDP.reward_bdd.choose
   obtain ⟨Ms, hMs⟩ := hMs
   refine ContinuousLinearMap.ext fun v => ?_
   have hφ : StronglyMeasurable (Function.uncurry fun y u => (ψ y u) v) :=
@@ -166,16 +168,16 @@ private lemma integral_delta_smul_eq_zero
           ((Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
             (Random.Measurable.of.All_Eq.snd.snd h₁ t)))).aestronglyMeasurable
       (Bδ * Ms) ?_
-    filter_upwards [ae_norm_residual (M := M) hR h₀ h₁ θ] with ω hδ
+    filter_upwards [ae_norm_residual (M := M) h₀ h₁ θ] with ω hδ
     rw [norm_smul]
     have hB0 : 0 ≤ Bδ :=
       mul_nonneg (div_nonneg (by norm_num : (0 : ℝ) ≤ 2) (le_of_lt (sub_pos.2 h₀.2)))
         (abs_nonneg _)
-    exact mul_le_mul (hδ _) (hMs _ _) (norm_nonneg _) hB0
+    exact mul_le_mul (by simpa [R, Bδ] using hδ (n + 1)) (hMs _ _) (norm_nonneg _) hB0
   rw [ContinuousLinearMap.integral_apply hInt v]
   simp_rw [smul_apply, smul_eq_mul]
   exact Integral_SMul.eq.Zero.of.Le.In_Ico.All_EqWithDensity
-    (M := M) t n h₀ h₁ hπ h₂ θ hVm (fun y u => (ψ y u) v) hφ hφb hR
+    (M := M) t n h₀ h₁ hπ h₂ θ hVm (fun y u => (ψ y u) v) hφ hφb
 
 
 /--
@@ -193,7 +195,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -204,14 +205,16 @@ private lemma main
   (t : ℕ)
   (ψ : 𝒮 → 𝒜 → Θ →L[ℝ] ℝ)
   (hψ : StronglyMeasurable (Function.uncurry ψ))
-  (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms) :
 -- imply
   ∫ ω, (∑' k, c ^ k * (r (t + k) ω + γ * M.V θ γ (t + k + 1) (s (t + k + 1) ω) -
     M.V θ γ (t + k) (s (t + k) ω))) • ψ (s t ω) (a t ω) ∂(M θ) =
     ∫ ω, (r t ω + γ * M.V θ γ (t + 1) (s (t + 1) ω) - M.V θ γ t (s t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   classical
   obtain ⟨Ms, hMs⟩ := hMs
   let F : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → (Θ →L[ℝ] ℝ) := fun k ω =>
@@ -238,15 +241,15 @@ private lemma main
           ((Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
             (Random.Measurable.of.All_Eq.snd.snd h₁ t)))).aestronglyMeasurable
       (c ^ k * (Bδ * Ms)) ?_
-    filter_upwards [ae_norm_residual (M := M) hR h₀ h₁ θ] with ω h
+    filter_upwards [ae_norm_residual (M := M) h₀ h₁ θ] with ω h
     rw [hF, norm_smul, norm_smul, norm_pow, Real.norm_of_nonneg h₂.1]
     refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg h₂.1 k)
-    exact mul_le_mul (h _) (hMs _ _) (norm_nonneg _) hB0
+    exact mul_le_mul (by simpa [R, Bδ] using h (t + k)) (hMs _ _) (norm_nonneg _) hB0
   have hFb : ∀ k, ∀ᵐ ω ∂(M θ), ‖F k ω‖ ≤ c ^ k * (Bδ * Ms) := fun k => by
-    filter_upwards [ae_norm_residual (M := M) hR h₀ h₁ θ] with ω h
+    filter_upwards [ae_norm_residual (M := M) h₀ h₁ θ] with ω h
     rw [hF, norm_smul, norm_smul, norm_pow, Real.norm_of_nonneg h₂.1]
     refine mul_le_mul_of_nonneg_left ?_ (pow_nonneg h₂.1 k)
-    exact mul_le_mul (h _) (hMs _ _) (norm_nonneg _) hB0
+    exact mul_le_mul (by simpa [R, Bδ] using h (t + k)) (hMs _ _) (norm_nonneg _) hB0
   have hsum : Summable (fun k => ∫ ω, ‖F k ω‖ ∂(M θ)) := by
     refine Summable.of_nonneg_of_le (fun k => integral_nonneg fun _ => norm_nonneg _) (fun k => ?_)
       ((summable_geometric_of_lt_one h₂.1 h₂.2).mul_right (Bδ * Ms))
@@ -260,7 +263,7 @@ private lemma main
     obtain ⟨k', rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
     simp_rw [hF]
     rw [integral_smul]
-    have := integral_delta_smul_eq_zero (M := M) hR t (t + k') h₀ h₁ hπ (Nat.le_add_right t k') θ hVm ψ hψ ⟨Ms, hMs⟩
+    have := integral_delta_smul_eq_zero (M := M) t (t + k') h₀ h₁ hπ (Nat.le_add_right t k') θ hVm ψ hψ ⟨Ms, hMs⟩
     rw [show (fun ω => (r (t + k'.succ) ω + γ * M.V θ γ (t + k'.succ + 1) (s (t + k'.succ + 1) ω) -
         M.V θ γ (t + k'.succ) (s (t + k'.succ) ω)) • ψ (s t ω) (a t ω)) = fun ω => (r (t + k' + 1) ω +
         γ * M.V θ γ (t + k' + 1 + 1) (s (t + k' + 1 + 1) ω) - M.V θ γ (t + k' + 1) (s (t + k' + 1) ω)) • ψ (s t ω) (a t ω)
@@ -268,7 +271,7 @@ private lemma main
   have h0 : ∑' k, ∫ ω, F k ω ∂(M θ) = ∫ ω, F 0 ω ∂(M θ) := tsum_eq_single 0 hzero
   have hae : ∀ᵐ ω ∂(M θ), (∑' k, c ^ k * (r (t + k) ω + γ * M.V θ γ (t + k + 1) (s (t + k + 1) ω) -
         M.V θ γ (t + k) (s (t + k) ω))) • ψ (s t ω) (a t ω) = ∑' k, F k ω := by
-    filter_upwards [ae_norm_residual (M := M) hR h₀ h₁ θ] with ω h
+    filter_upwards [ae_norm_residual (M := M) h₀ h₁ θ] with ω h
     have hs : Summable (fun k => c ^ k * (r (t + k) ω + γ * M.V θ γ (t + k + 1) (s (t + k + 1) ω) -
         M.V θ γ (t + k) (s (t + k) ω))) := by
       refine Summable.of_norm_bounded ((summable_geometric_of_lt_one h₂.1 h₂.2).mul_right Bδ)
@@ -281,4 +284,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-11
+-- updated on 2026-12-13

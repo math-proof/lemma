@@ -1,7 +1,6 @@
 import Def.Data.Tensor.Reshape
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS
-import Lemma.Vector.Zero.eq.Replicate
 import Lemma.Vector.EqCast_0'0.of.Eq
 open Tensor Vector
 
@@ -26,6 +25,24 @@ private lemma main
   simp only [Tensor.reshape, EqData0'0, h_repeat]
   rw [EqCast_0'0.of.Eq (Nat.EqMulDiv.of.Dvd h)]
 
+@[path]
+private lemma ndarray
+  [Zero α]
+  {s s' : List ℕ}
+-- given
+  (h : s.prod ∣ s'.prod) :
+-- imply
+  (0 : NDArray α s).reshape s' h = 0 := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  simp only
+  split
+  next h0 =>
+    exact Fin.elim0 (Fin.cast (zero_dvd_iff.mp (h0 ▸ h)) i)
+  next h0 =>
+    rfl
+
 
 -- created on 2026-09-16
--- updated on 2026-11-20
+-- updated on 2026-12-13

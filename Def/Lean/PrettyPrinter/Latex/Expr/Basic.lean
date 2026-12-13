@@ -169,32 +169,25 @@ where
     | _ => false
 
 
-/-- Stack builder: `(kind, operands)` for `Matrix.hstack A B`, `A.hstack B`, etc.,
-plus qualified `Fin.append a b` (mirrors lean.js `stackOperands`). -/
+/-- Stack builder: `(kind, operands)` for `Matrix.hstack A B`, `A.hstack B`, etc.
+(mirrors lean.js `stackOperands`). -/
 def Expr.stackOperands : Expr → Option (String × List Expr)
   | Basic (.ExprWithAttr (.LeanMethod name idx)) args _ =>
-    if name == `Fin.append then
-      -- Exactly the two row vectors: `Fin.append a b k` is element lookup, not a row.
-      if args.length == 2 then some ("append", args) else none
+    let suffix := name.getLast.toString
+    if suffix == "hstack" || suffix == "vstack" then
+      some (suffix, args.swap 0 idx)
     else
-      let suffix := name.getLast.toString
-      if suffix == "hstack" || suffix == "vstack" then
-        some (suffix, args.swap 0 idx)
-      else
-        none
-  | Basic (.ExprWithAttr (.Lean_operatorname `Fin.append)) args _ =>
-    if args.length == 2 then some ("append", args) else none
+      none
   | _ => none
 
 /-- Block rows of a stack builder (mirrors lean.js `stackBlockSpec`).
-`hstack`/`Fin.append X₁ … Xₙ` is one row; `vstack Y₁ … Yₘ` stacks the block rows of each `Yᵢ`. -/
+`hstack X₁ … Xₙ` is one row; `vstack Y₁ … Yₘ` stacks the block rows of each `Yᵢ`. -/
 partial def Expr.stackBlockRows (e : Expr) : Option (List (List Expr)) :=
   match e with
   | Basic (.ExprWithAttr (.Lean_operatorname `id)) [inner] _ => inner.stackBlockRows
   | _ =>
     match e.stackOperands with
-    | some ("hstack", operands)
-    | some ("append", operands) =>
+    | some ("hstack", operands) =>
       let row : List Expr := operands.flatMap fun op =>
         match op.stackBlockRows with
         | some [r] => r
@@ -220,10 +213,6 @@ def Expr.is_BlockMatrix : Expr → Bool
   | e@(Basic (.ExprWithAttr (.LeanMethod `Matrix.hstack _)) ..) =>
     e.blockCells != none
   | e@(Basic (.ExprWithAttr (.LeanMethod `Matrix.vstack _)) ..) =>
-    e.blockCells != none
-  | e@(Basic (.ExprWithAttr (.LeanMethod `Fin.append _)) ..) =>
-    e.blockCells != none
-  | e@(Basic (.ExprWithAttr (.Lean_operatorname `Fin.append)) ..) =>
     e.blockCells != none
   | _ =>
     false

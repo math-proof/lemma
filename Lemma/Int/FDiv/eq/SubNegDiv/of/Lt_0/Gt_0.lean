@@ -1,3 +1,4 @@
+import Notation.Data.Int.Integers
 import Lemma.Int.NegSucc.eq.NegAdd_1
 import Lemma.Int.EqNegNeg
 import Lemma.Nat.EqSubAdd

@@ -743,11 +743,6 @@ def Expr.latexFormat : Expr → String
           if let some rows@(row0 :: _) := e.blockCells then
             Expr.bmatrixFormat rows.length row0.length
           else if args.isEmpty then opStr else "%s"
-        | `Fin.append =>
-          if let some rows@(row0 :: _) := e.blockCells then
-            Expr.bmatrixFormat rows.length row0.length
-          else
-            opStr
         | `Exp.exp
         | `Real.exp
         | `Matrix.exp => "{\\color{RoyalBlue} e} ^ %s"
@@ -871,12 +866,9 @@ def Expr.latexFormat : Expr → String
         if name == `Fin.append then
           -- Namespace call `Fin.append a b` / `Fin.append a b k`: `idx` points at the
           -- `Fin …` result type, not at a receiver, so never render it as `k.append …`.
-          if let some rows@(row0 :: _) := e.blockCells then
-            Expr.bmatrixFormat rows.length row0.length
-          else
-            let args := args.map fun arg =>
-              level.toColor (arg.priority ≥ func.priority || arg.is_Div || arg.is_BlockMatrix)
-            s!"{name.toString.escape_specials}\\ " ++ "\\ ".intercalate args
+          let args := args.map fun arg =>
+            level.toColor (arg.priority ≥ func.priority || arg.is_Div || arg.is_BlockMatrix)
+          s!"{name.toString.escape_specials}\\ " ++ "\\ ".intercalate args
         else match attr, args with
         | "ediv", [left, right] =>
           let divOperator : BinaryInfix := ⟨`HDiv.hDiv⟩
@@ -1482,7 +1474,7 @@ where
               map (args.swap 0 idx)
           | .str _ "append" =>
             if op == `Fin.append then
-              if let some rows := e.blockCells then map rows.flatten else map args
+              map args
             else
               map (args.swap 0 idx)
           | .str _ "softmax" =>
@@ -1609,8 +1601,6 @@ where
             map rows.flatten
           else
             map args
-        | .Lean_operatorname `Fin.append =>
-          if let some rows := e.blockCells then map rows.flatten else map args
         | .Lean_operatorname `Set.preimage =>
           match args with
           | [f, s] => preimageBase f :: map [s]

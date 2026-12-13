@@ -21,15 +21,18 @@ private lemma cond_r_W
   {θ : Θ}
   {t k : ℕ}
   {sₜ : 𝒮}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}] =
     ∫ z, M.Kf θ (fun z => clip z.1 (-R) R) k z ∂(M.stageK θ sₜ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have hf : StronglyMeasurable (fun z : ℝ × 𝒮 × 𝒜 => clip z.1 (-R) R) := by
     unfold clip
     exact ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
@@ -41,7 +44,7 @@ private lemma cond_r_W
       ∫ ω, (if s t ω = sₜ then (1:ℝ) else 0) *
         clip (ω (t + k)).1 (-R) R ∂(M θ) :=
     integral_congr_ae
-      ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) hR θ (t + k)).mono fun ω h => by
+      ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ (t + k)).mono fun ω h => by
         dsimp only
         rw [h])
   rw [h₂, Integral_MulEqS.eq.MulRealW.of.All_LeNorm.StronglyMeasurable.All_EqWithDensity
@@ -63,7 +66,6 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {θ : Θ}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -72,12 +74,12 @@ private lemma main
   (h₃ : sup[sₜ] (∫ u, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ u‖) ∂μ.measure) < ∞)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
   ∑' k, γ ^ k • fderiv ℝ (fun θ => ∫ ω, r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}]) θ =
     fderiv ℝ (fun θ => M.V θ γ t sₜ) θ := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
   obtain ⟨Cg, hCgbound⟩ := id h₃
   have h₅le : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg := fun x => hCgbound ⟨x, rfl⟩
   have h₃grad := h₃
@@ -93,13 +95,13 @@ private lemma main
       funext fun θ => Wkd.eq.Integral_Kf (M := M) R θ k sₜ
     refine (Filter.EventuallyEq.fderiv_eq ?_).trans (by rw [hW])
     filter_upwards [hc.eventually_ne h₄] with θ' h
-    exact cond_r_W (θ := θ') h₁ h hR
+    exact cond_r_W (θ := θ') h₁ h
   simp_rw [hk]
   rw [Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
-    (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg h₄ hR,
+    (M := M) h₀ h₁ hπ h₂ h₃ hBdd hIntg h₄,
     (HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun
       (M := M) h₂ h₃grad hBdd hIntg h₀ hπ R sₜ θ).fderiv]
 
 
 -- created on 2026-10-06
--- updated on 2026-12-12
+-- updated on 2026-12-13

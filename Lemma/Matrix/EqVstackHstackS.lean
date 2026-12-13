@@ -57,5 +57,5 @@ private lemma main
         simp [hi, hj, h, hsub, Fin.ext_iff]
 
 
--- created on 2026-11-29
+-- created on 2023-06-16
 -- updated on 2026-12-12

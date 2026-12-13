@@ -1,0 +1,23 @@
+import Initialize.Tactic.Attr.Basic
+
+
+@[path]
+private lemma main
+  [Preorder α] [Zero α]
+  {d : ℝ}
+  {f : ℝ → α}
+-- given
+  (h₀ : ∀ x ∈ Set.Ico 0 d, f x > 0)
+  (h₁ : ∀ x ∈ Set.Ioc (-d) 0, f x > 0) :
+-- imply
+  ∀ x ∈ Set.Ioo (-d) d, f x > 0 := by
+-- proof
+  intro x hx
+  obtain h | h := le_or_gt x 0
+  ·
+    exact h₁ x ⟨hx.1, h⟩
+  ·
+    exact h₀ x ⟨le_of_lt h, hx.2⟩
+
+
+-- created on 2019-06-22

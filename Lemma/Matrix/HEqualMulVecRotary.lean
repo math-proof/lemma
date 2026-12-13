@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Instance.Data.Fin.Append
 import Instance.HEqual.FunctionFin.FunctionFin
 import Instance.HAdd.FunctionFin.FunctionFin.FunctionFinMax
 import Instance.HMul.FunctionFin.FunctionFin.FunctionFinMax
@@ -24,20 +25,21 @@ private lemma pythonic
   (x : Fin (d + d) → ℝ) :
 -- imply
   Function.SEq
-    (Fin.append (fun a : Fin d => -x[a.natAdd d]) (fun a : Fin d => x[a.castAdd d]))
-    (Fin.append (-x[d:]) x[:d]) := by
+    ((fun a : Fin d => -x[a.natAdd d]) ++ (fun a : Fin d => x[a.castAdd d]))
+    (-x[d:] ++ x[:d]) := by
 -- proof
-  have h₁ : (⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d := by
-    simp only [Function.length, Int.natCast_one]
+  have h₁ : (⟨(d : ℤ), (x.length : ℤ), (1 : ℤ)⟩ : Slice).length (d + d) = d := by
+    simp only [Function.length]
     rw [LengthSlice.eq.SubMin]
     simp
-  have h₀ : (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d := by
+  have h₀ : (⟨(0 : ℤ), (d : ℤ), (1 : ℤ)⟩ : Slice).length (d + d) = d := by
+    change (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d
     simp only [Int.natCast_one]
     rw [LengthSlice.eq.SubMin]
     simp
   have hlen : d + d =
-      (⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) +
-      (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) := by
+      (⟨(d : ℤ), (x.length : ℤ), (1 : ℤ)⟩ : Slice).length (d + d) +
+      (⟨(0 : ℤ), (d : ℤ), (1 : ℤ)⟩ : Slice).length (d + d) := by
     rw [h₁, h₀]
   have htail : cast (congrArg (fun n => Fin n → ℝ) h₁) (-x[d:]) =
       fun a : Fin d => -x[a.natAdd d] := by
@@ -71,21 +73,24 @@ private lemma pythonic
       simp
     rw [hoff, Nat.zero_add] at hidx
     simpa [Slice.indices, List.Vector.get, Fin.val_cast, Int.natCast_one] using hidx
+  have append_eq {n m : ℕ} {β : Type} (u : Fin n → β) (v : Fin m → β) :
+    u ++ v = (Fin.append u) v := rfl
   refine ⟨hlen, ?_⟩
   apply HEq.trans (heq_of_eq _) (cast_heq (congrArg (fun n => Fin n → ℝ) hlen.symm) _)
   rw [← htail, ← hhead]
   funext i
   refine Fin.addCases (fun a => ?_) (fun a => ?_) i
   ·
-    rw [Fin.append_left]
-    have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (Fin.append (-x[d:]) x[:d]) (a.castAdd _)
+    conv_lhs => rw [append_eq, Fin.append_left]
+    have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (-x[d:] ++ x[:d]) (a.castAdd _)
     simp only [GetElem.fin] at hget
     rw [hget]
     have hidx : (a.castAdd d).cast hlen =
-        (⟨a, a.isLt.trans_eq h₁.symm⟩ : Fin ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d))).castAdd _ := by
+        (⟨a, a.isLt.trans_eq h₁.symm⟩ : Fin ((⟨(d : ℤ), (x.length : ℤ), (1 : ℤ)⟩ : Slice).length (d + d))).castAdd _ := by
       apply Fin.ext
       simp only [Fin.val_cast, Fin.val_castAdd]
-    rw [hidx, Fin.append_left]
+    rw [hidx]
+    conv_rhs => rw [append_eq, Fin.append_left]
     have hback := Vector.GetCast.eq.Get.of.Eq.fun h₁ (-x[d:]) a
     simp only [GetElem.fin] at hback
     have hsame : a.cast h₁.symm = ⟨a, a.isLt.trans_eq h₁.symm⟩ := by
@@ -93,15 +98,16 @@ private lemma pythonic
       simp [Fin.val_cast]
     simpa [hsame] using hback
   ·
-    rw [Fin.append_right]
-    have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (Fin.append (-x[d:]) x[:d]) (a.natAdd _)
+    conv_lhs => rw [append_eq, Fin.append_right]
+    have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (-x[d:] ++ x[:d]) (a.natAdd _)
     simp only [GetElem.fin] at hget
     rw [hget]
     have hidx : (a.natAdd d).cast hlen =
-        (⟨a, a.isLt.trans_eq h₀.symm⟩ : Fin ((⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d))).natAdd _ := by
+        (⟨a, a.isLt.trans_eq h₀.symm⟩ : Fin ((⟨(0 : ℤ), (d : ℤ), (1 : ℤ)⟩ : Slice).length (d + d))).natAdd _ := by
       apply Fin.ext
       simp only [Fin.val_cast, Fin.val_natAdd, h₁]
-    rw [hidx, Fin.append_right]
+    rw [hidx]
+    conv_rhs => rw [append_eq, Fin.append_right]
     have hback := Vector.GetCast.eq.Get.of.Eq.fun h₀ x[:d] a
     simp only [GetElem.fin] at hback
     have hsame : a.cast h₀.symm = ⟨a, a.isLt.trans_eq h₀.symm⟩ := by
@@ -133,6 +139,8 @@ second half mixes with the first half.
 
 The interleaved counterpart is
 [the same identity](?lemma=Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet).
+The 2D implementation for row-column grid positions is
+[the 2D rotary position encoding](?lemma=Matrix.HEqualMulVecRotaryGet_Get).
 -/
 @[path]
 private lemma main
@@ -142,24 +150,27 @@ private lemma main
   (x : Fin (d + d) → ℝ) :
 -- imply
   θ.rotary *ᵥ x ＝
-    x * (Fin.append θ θ).cos +
-      Fin.append (-x[d:]) x[:d] * (Fin.append θ θ).sin := by
+    x * (θ ++ θ).cos + (-x[d:] ++ x[:d]) * (θ ++ θ).sin := by
 -- proof
   have hp := pythonic x
-  have hx : x = Fin.append (fun a : Fin d => x[a.castAdd d]) (fun a : Fin d => x[a.natAdd d]) := by
+  have append_eq {n m : ℕ} {β : Type} (u : Fin n → β) (v : Fin m → β) :
+    u ++ v = (Fin.append u) v := rfl
+  have hx : x = (fun a : Fin d => x[a.castAdd d]) ++ (fun a : Fin d => x[a.natAdd d]) := by
     funext i
     refine Fin.addCases (fun a => ?_) (fun a => ?_) i
-    · simp only [Fin.append_left, GetElem.fin.comm x]
-    · simp only [Fin.append_right, GetElem.fin.comm x]
+    · simp only [append_eq, Fin.append_left, GetElem.fin.comm x]
+    · simp only [append_eq, Fin.append_right, GetElem.fin.comm x]
   have h := MulRotary_Append.eq.AddMulSAppend θ (fun a : Fin d => x[a.castAdd d])
     (fun a : Fin d => x[a.natAdd d])
+  rw [append_eq] at hx
   rw [← hx] at h
   have hpS : SEq (Vector := fun k => Fin k → ℝ)
-      (Fin.append (fun a : Fin d => -x[a.natAdd d]) (fun a : Fin d => x[a.castAdd d]))
-      (Fin.append (-x[d:]) x[:d]) := by
+      ((fun a : Fin d => -x[a.natAdd d]) ++ (fun a : Fin d => x[a.castAdd d]))
+      (-x[d:] ++ x[:d]) := by
     simpa [Function.SEq, SEq] using hp
   have happ := SEq.cast.comm hpS
   simp only [GetElem.fin] at h happ
+  rw [append_eq] at happ
   rw [happ] at h
   have h₁ : (⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d := by
     simp only [Function.length, Int.natCast_one]
@@ -170,22 +181,19 @@ private lemma main
     rw [LengthSlice.eq.SubMin]
     simp
   have hN : max (d + d) (max
-      ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) +
-       (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d)) = d + d := by
+      ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d)) = d + d := by
     have hAB := (pythonic x).1
     omega
   refine ⟨hN.symm, ?_⟩
   exact heq_of_eq h |>.trans (heq_het_rhs (N := d + d)
       (P := max
-        ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) +
-         (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d))
+        ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d))
       (Q := max (d + d) (max
-        ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) +
-         (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d)))
+        ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) (d + d)))
       (pythonic x).1.symm (by omega) hN x
-      (Fin.append θ θ).cos (Fin.append θ θ).sin
-      (Fin.append (-x[d:]) x[:d])).symm
+      (θ ++ θ).cos (θ ++ θ).sin
+      (-x[d:] ++ x[:d])).symm
 
 
 -- created on 2023-06-06
--- updated on 2026-12-11
+-- updated on 2026-12-13

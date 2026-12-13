@@ -177,10 +177,12 @@ private lemma main
           (ℙ[M[s[t]] θ'](a[t] | s[t]) : ℝ)))) := by
 -- proof
   intro hPas _ _ _ _ _ _ Â s₀
-  obtain ⟨R, hR⟩ := M.toStochasticMDP.reward_bdd
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   have hGAE := Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco
     (M := M) (θ := θ) (γ := γ) (ℓ := ℓ) (r := r) (s := s) (a := a)
-    h₀ h_factor h₁ h₂ hBdd hIntg hφ hMs hVm hR
+    h₀ h_factor h₁ h₂ hBdd hIntg hφ hMs hVm
   rw [hGAE]
   have hInst : ∀ θ' (t : ℕ), SinglePSpace (M θ') (fun ω => (a t ω, s t ω)) := fun θ' t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ' t
@@ -356,7 +358,7 @@ private lemma main
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hclip : ∀ j,
         r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R := fun j =>
-      MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁' hR θ j
+      MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁' θ j
     have hclip' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hclip

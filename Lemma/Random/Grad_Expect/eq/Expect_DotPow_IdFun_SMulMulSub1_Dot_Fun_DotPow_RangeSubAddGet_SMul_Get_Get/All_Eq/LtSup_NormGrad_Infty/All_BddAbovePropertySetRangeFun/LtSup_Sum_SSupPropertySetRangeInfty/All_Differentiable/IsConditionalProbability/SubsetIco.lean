@@ -24,7 +24,7 @@ private lemma main
   [CountableMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Fintype 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -36,8 +36,7 @@ private lemma main
   (h₂ : sup[x] (∑ u, sSup (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖)) < ∞)
   (hBdd : ∀ x u, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = u | s[0] = x) : ℝ)‖))
   (hMs : sup[«\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
-    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞) :
 -- imply
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ t
@@ -64,8 +63,8 @@ private lemma main
     (fun ((s0, a0) : 𝒮 × 𝒜) => ∇[θ] (ℙ[M θ](a[0] = a0 | s[0] = s0) : ℝ).log) :=
     StronglyMeasurable.of_discrete
   exact Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco
-    h₀ h_factor h₁ h₂dens hBdd hIntg hφ hMs (fun _ => Measurable.of_discrete) hR
+    h₀ h_factor h₁ h₂dens hBdd hIntg hφ hMs (fun _ => Measurable.of_discrete)
 
 
 -- created on 2026-11-02
--- updated on 2026-12-12
+-- updated on 2026-12-13

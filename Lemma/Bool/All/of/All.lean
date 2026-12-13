@@ -1,10 +1,9 @@
 import Initialize.Tactic.Attr.Basic
-import Lemma.Bool.All.of.All.limits.swap
-import Lemma.Bool.All.of.All.limits.insert
-import Lemma.Bool.All.of.All.limits.invert
-import Lemma.Bool.All.of.All.limits.domain_defined.given
-import Lemma.Bool.All.of.All.limits.domain_defined
-import Lemma.Bool.All.of.All.limits.delete
+import Lemma.Nat.All_ImpNotS.All_Function
+import Lemma.Nat.All.All.Le
+import Lemma.Nat.All.All
+import Lemma.Set.All.All
+open Bool Nat Set
 
 
 @[path]
@@ -21,3 +20,4 @@ private lemma subst
 
 
 -- created on 2024-06-25
+-- updated on 2026-12-13

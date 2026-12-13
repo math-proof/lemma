@@ -1,25 +1,15 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part7
-open Finset Real CombinatorialGaussBonnet SmoothGaussBonnet GaussBonnetBoundary
-open Real CombinatorialGaussBonnet
-open Real MeasureTheory
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part7
+open Finset Real CombinatorialGaussBonnet GaussBonnetBoundary
 
 
-namespace CombinatorialGaussBonnet
-
-/--
-[combinatorial_gauss_bonnet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
--/
-@[path]
-lemma combinatorial_gauss_bonnet
-  {S : CompactCombinatorialSurface}
-  {T : SurfaceTriangulation}
+public abbrev CombinatorialGaussBonnet.combinatorial_gauss_bonnet
   {T : SurfaceTriangulation} :
 -- imply
   Finset.univ.sum T.gaussCurvatureComb = 2 * π * (T.eulerCharacteristic : ℝ) := by
 -- proof
-  simp only [SurfaceTriangulation.gaussCurvatureComb]
+  unfold SurfaceTriangulation.gaussCurvatureComb
   rw [Finset.sum_sub_distrib]
   rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
   have hangle : Finset.univ.sum (fun v => (T.facesAt v).sum (T.angleAt v)) =
@@ -38,56 +28,22 @@ lemma combinatorial_gauss_bonnet
     exact_mod_cast T.two_edges_eq_three_faces
   push_cast
   linear_combination π * h2E3F
-end CombinatorialGaussBonnet
-namespace SmoothGaussBonnet
-open Real CombinatorialGaussBonnet
 
-
-namespace SmoothGaussBonnet
-
-/--
-[totalGaussianCurvature_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
--/
-@[path]
-lemma totalGaussianCurvature_eq_degree
-  {M : Set (Fin 3 → ℝ)}
-  {τ : Triangulation M}
+public abbrev SmoothGaussBonnet.totalGaussianCurvature_eq_degree
   {M : CompactSurface} :
 -- imply
   M.totalGaussianCurvature = (M.gaussMapDegree : ℝ) * (4 * Real.pi) :=
 -- proof
   M.gaussMapDegree_eq
 
-end SmoothGaussBonnet
-
-namespace SmoothGaussBonnet
-
-/--
-[eulerCharacteristic_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
--/
-@[path]
-lemma eulerCharacteristic_eq
-  {M : Set (Fin 3 → ℝ)}
-  {τ : Triangulation M}
+public abbrev SmoothGaussBonnet.eulerCharacteristic_eq
   {M : CompactSurface} :
 -- imply
   M.eulerCharacteristic = M.triangulation.eulerCharacteristic :=
 -- proof
   rfl
-end SmoothGaussBonnet
-namespace CompactSurfaceCurvature
-open Real MeasureTheory
 
-end SmoothGaussBonnet
-
-namespace GaussBonnetBoundary
-
-/--
-[GeodesicTriangleRegion.sum_exterior_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
--/
-@[path]
-lemma GeodesicTriangleRegion.sum_exterior_eq
-  {D : DiscRegion}
+public abbrev GaussBonnetBoundary.GeodesicTriangleRegion.sum_exterior_eq
   {Δ : GeodesicTriangleRegion} :
 -- imply
   Δ.toDiscRegion.sumExteriorAngles = 3 * π - (Δ.angle₁ + Δ.angle₂ + Δ.angle₃) := by
@@ -99,7 +55,51 @@ lemma GeodesicTriangleRegion.sum_exterior_eq
   rw [hconv, Fin.sum_univ_three, Δ.ext_angle_0, Δ.ext_angle_1, Δ.ext_angle_2]
   ring
 
-end GaussBonnetBoundary
+
+/--
+[combinatorial_gauss_bonnet](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
+-/
+@[path]
+private lemma main
+  {T : SurfaceTriangulation} :
+-- imply
+  Finset.univ.sum T.gaussCurvatureComb = 2 * π * (T.eulerCharacteristic : ℝ) :=
+-- proof
+  CombinatorialGaussBonnet.combinatorial_gauss_bonnet (T := T)
+
+/--
+[totalGaussianCurvature_eq_degree](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
+-/
+@[path]
+private lemma totalGaussianCurvature_eq_degree
+  {M : CompactSurface} :
+-- imply
+  M.totalGaussianCurvature = (M.gaussMapDegree : ℝ) * (4 * Real.pi) :=
+-- proof
+  SmoothGaussBonnet.totalGaussianCurvature_eq_degree (M := M)
+
+/--
+[eulerCharacteristic_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
+-/
+@[path]
+private lemma eulerCharacteristic_eq
+  {M : CompactSurface} :
+-- imply
+  M.eulerCharacteristic = M.triangulation.eulerCharacteristic :=
+-- proof
+  SmoothGaussBonnet.eulerCharacteristic_eq (M := M)
+
+/--
+[GeodesicTriangleRegion.sum_exterior_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialGeometry/code/GaussBonnet.lean)
+-/
+@[path]
+private lemma sum_exterior_eq
+  {Δ : GeodesicTriangleRegion} :
+-- imply
+  Δ.toDiscRegion.sumExteriorAngles = 3 * π - (Δ.angle₁ + Δ.angle₂ + Δ.angle₃) :=
+-- proof
+  GaussBonnetBoundary.GeodesicTriangleRegion.sum_exterior_eq (Δ := Δ)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-13

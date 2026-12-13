@@ -20,7 +20,7 @@ private lemma main
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
   [μ : ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
-  {γ R : ℝ}
+  {γ : ℝ}
 -- given
   (h₀ : ∀ sₜ aₜ, Differentiable ℝ (fun θ => M.prob θ sₜ aₜ))
   (h₁ : sup[sₜ] (∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure) < ∞)
@@ -32,14 +32,15 @@ private lemma main
     (M θ).real
       (((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω 0).2.1) ⁻¹' {x}) ∩
         ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω 0).2.2) ⁻¹' {u})) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (sₜ : 𝒮)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   fderiv ℝ (fun θ => M.V0 R θ γ sₜ) θ =
-    ∫ u, M.Q0 θ γ sₜ u • fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂μ.measure +
-      γ • ∫ u, M.prob θ sₜ u • ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, u)) ∂μ.measure := by
+    ∫ u, M.Q0 θ γ sₜ u • fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂μ.measure + γ • ∫ u, M.prob θ sₜ u • ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, u)) ∂μ.measure := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  dsimp only
   have hStoch : StochasticPolicy M.toPolicy := inferInstance
   let g : 𝒮 → 𝒜 → ℝ :=
     fun sₜ aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)
@@ -49,20 +50,19 @@ private lemma main
   have hC : ∀ θ sₜ aₜ, ‖fderiv ℝ (fun θ => M.prob θ sₜ aₜ) θ‖ ≤ g sₜ aₜ := fun θ sₜ aₜ => by
     have : ‖∇[θ] M.prob θ sₜ aₜ‖ ≤ g sₜ aₜ := le_csSup (h₂ sₜ aₜ) ⟨θ, rfl⟩
     simpa [gradient, LinearIsometryEquiv.norm_map] using this
-  obtain ⟨C, hCV⟩ := Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob (M := M) h₀ h₁ h₂ h₃ h₄ h₅ R
-  have hQ := fun u θ => DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable (M := M) h₀ h₁ h₂ h₃ h₄ h₅ hQA hR sₜ u θ
+  obtain ⟨C, hCV⟩ := Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob (M := M) h₀ h₁ h₂ h₃ h₄ h₅ R
+  have hQ := fun u θ => DifferentiableAtFun.et.FderivFun.eq.SMul_Integral.All_Eq.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_Brace_0.All_Measurable.In_Ico.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupDeriv_Infty.All_Differentiable (M := M) h₀ h₁ h₂ h₃ h₄ h₅ hQA sₜ u θ
   have hQb : ∀ θ u, ‖M.Q0 θ γ sₜ u‖ ≤ |R| + γ * ((1 - γ)⁻¹ * |R|) :=
     fun θ u =>
       NormQ0.le.Add_Mul_MulInvSub1_Abs.All_Eq_1.Ne_0.In_Ico01 (M := M) h₄ (θ := θ) (sₜ := sₜ) (aₜ := u)
         (by intro h0; exact hQA θ sₜ u (by simp [Measure.real, h0]))
-        hR
   have hQ' : ∀ θ u, ‖fderiv ℝ (fun θ => M.Q0 θ γ sₜ u) θ‖ ≤ γ * C := fun θ u => by
     have h := norm_integral_le_of_norm_le_const (μ := M.trans (sₜ, u)) (C := C)
       (f := fun y => fderiv ℝ (fun θ => M.V0 R θ γ y) θ) (Filter.Eventually.of_forall fun y => by
         have h := hCV ⟨(θ, y), rfl⟩
         simpa [gradient, LinearIsometryEquiv.norm_map] using h)
     rw [(hQ u θ).2, norm_smul, Real.norm_of_nonneg h₄.1]
-    exact mul_le_mul_of_nonneg_left (by simpa using h) h₄.1
+    exact mul_le_mul_of_nonneg_left (by simpa [R] using h) h₄.1
   have hD := HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
     (ν := ReferenceMeasure.measure) (f := fun θ u => M.prob θ sₜ u)
     (G := fun θ u => M.Q0 θ γ (sₜ, u).1 (sₜ, u).2) (g := g sₜ)
@@ -70,7 +70,7 @@ private lemma main
     (fun θ => (h₅ θ).comp (measurable_prodMk_left (x := sₜ))) (h₀ sₜ) (fun θ u => hStoch.nonneg θ sₜ u)
     (fun θ => hStoch.integral_eq_one θ sₜ) (fun θ u => hC θ sₜ u) (hgInt sₜ)
     (fun θ => (MeasurableFun_Q0.All_Eq_1.All_ArgsIndentedReal_NeArgsIndentedInterPreimageFun_12_Brace_PreimageFun_2.In_Ico01.All_MeasurableFun_Prob (M := M) h₅ h₄
-      (fun y u => hQA θ y u) hR).comp (measurable_prodMk_left (x := sₜ)))
+      (fun y u => hQA θ y u)).comp (measurable_prodMk_left (x := sₜ)))
     (fun u θ => (hQ u θ).1) hQb hQ' θ
   have hb : (fun θ => M.V0 R θ γ sₜ) = fun θ => ∫ u, M.prob θ sₜ u * M.Q0 θ γ sₜ u ∂ReferenceMeasure.measure := by
     funext θ'
@@ -98,16 +98,14 @@ private lemma main
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (by simpa using h) (hStoch.nonneg θ' sₜ u))
     have e : (fun u => M.prob θ' sₜ u * M.Q0 θ' γ sₜ u) =
-        fun u => M.prob θ' sₜ u * M.rkd R sₜ u +
-          γ * (M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) := by
+        fun u => M.prob θ' sₜ u * M.rkd R sₜ u + γ * (M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) := by
       funext u
       rw [Q0.eq.Add_Mul_Integral_V0.All_Eq_1.In_Ico01
-        (M := M) h₄ (hQA θ' sₜ u) hR]
+        (M := M) h₄ (hQA θ' sₜ u)]
       ring
     rw [hB, e, integral_add hr (hv.const_mul γ), integral_const_mul]
   have hV : HasFDerivAt (fun θ => M.V0 R θ γ sₜ)
-      (∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ => M.Q0 θ γ sₜ u) θ ∂ReferenceMeasure.measure +
-        ∫ u, M.Q0 θ γ sₜ u • fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂ReferenceMeasure.measure) θ := by
+      (∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ => M.Q0 θ γ sₜ u) θ ∂ReferenceMeasure.measure + ∫ u, M.Q0 θ γ sₜ u • fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂ReferenceMeasure.measure) θ := by
     simpa only [hb] using hD.1
   have hπQ : ∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ => M.Q0 θ γ sₜ u) θ ∂ReferenceMeasure.measure =
       γ • ∫ u, M.prob θ sₜ u • ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, u)) ∂ReferenceMeasure.measure := by
@@ -137,8 +135,7 @@ lemma bellmanFderivClosed
   (θ : Θ) :
   fderiv ℝ (fun θ => M.V0 R θ γ sₜ) θ =
     ∫ u, (M.rkd R sₜ u + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, u))) •
-        fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂ReferenceMeasure.measure +
-      γ • ∫ u, M.prob θ sₜ u •
+        fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂ReferenceMeasure.measure + γ • ∫ u, M.prob θ sₜ u •
         ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, u)) ∂ReferenceMeasure.measure := by
   have hStoch : StochasticPolicy M.toPolicy := inferInstance
   let g : 𝒮 → 𝒜 → ℝ :=
@@ -150,7 +147,7 @@ lemma bellmanFderivClosed
     have : ‖∇[θ] M.prob θ sₜ aₜ‖ ≤ g sₜ aₜ := le_csSup (h₂ sₜ aₜ) ⟨θ, rfl⟩
     simpa [gradient, LinearIsometryEquiv.norm_map] using this
   obtain ⟨C, hCV⟩ :=
-    Random.Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
+    Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob
       (M := M) h₀ h₁ h₂ h₃ h₄ h₅ R
   let Qf (θ' : Θ) (aₜ : 𝒜) : ℝ :=
     M.rkd R sₜ aₜ + γ * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, aₜ))
@@ -243,14 +240,12 @@ lemma bellmanFderivClosed
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (by simpa using h) (hStoch.nonneg θ' sₜ u))
     have e : (fun u => M.prob θ' sₜ u * Qf θ' u) =
-        fun u => M.prob θ' sₜ u * M.rkd R sₜ u +
-          γ * (M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) := by
+        fun u => M.prob θ' sₜ u * M.rkd R sₜ u + γ * (M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) := by
       funext u
       ring
     rw [hB, e, integral_add hr (hv.const_mul γ), integral_const_mul]
   have hVf : HasFDerivAt (fun θ' => M.V0 R θ' γ sₜ)
-      (∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ' => Qf θ' u) θ ∂ReferenceMeasure.measure +
-        ∫ u, Qf θ u • fderiv ℝ (fun θ' => M.prob θ' sₜ u) θ ∂ReferenceMeasure.measure) θ := by
+      (∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ' => Qf θ' u) θ ∂ReferenceMeasure.measure + ∫ u, Qf θ u • fderiv ℝ (fun θ' => M.prob θ' sₜ u) θ ∂ReferenceMeasure.measure) θ := by
     simpa only [hb] using hD.1
   have hπQ : ∫ u, M.prob θ sₜ u • fderiv ℝ (fun θ' => Qf θ' u) θ ∂ReferenceMeasure.measure =
       γ • ∫ u, M.prob θ sₜ u •
@@ -263,4 +258,4 @@ lemma bellmanFderivClosed
 
 
 -- created on 2026-10-07
--- updated on 2026-12-12
+-- updated on 2026-12-13

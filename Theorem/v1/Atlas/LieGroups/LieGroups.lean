@@ -41,7 +41,7 @@ public import Theorem.Complex.inner.of.IsUnitary
 public import Lemma.Complex.In_WeightSpace.is.H.eq.SMul
 public import Theorem.Int.Zero.in.DominantWeights
 public import Lemma.Finset.Form.Gt_0.of.In_PosRoots
-public import Theorem.Submodule.In_OfUEASubmoduleHcompat.is.In
+public import Lemma.Submodule.In_OfUEASubmoduleHcompat.is.In
 public import Theorem.Int.Any_EqUeaAction
 public import Theorem.Set.Any_And_All_IsSupportedIn.of.IsWeakStarCauchy
 public import Theorem.Int.Zero.in.NilpotentCone

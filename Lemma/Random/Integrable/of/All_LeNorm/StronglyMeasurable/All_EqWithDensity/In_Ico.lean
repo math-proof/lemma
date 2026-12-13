@@ -21,18 +21,19 @@ private lemma main
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
   {ψ : 𝒮 → 𝒜 → ℰ}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hψ : StronglyMeasurable fun p : 𝒮 × 𝒜 => ψ p.1 p.2)
   (hC : ∀ y u, ‖ψ y u‖ ≤ C)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ) :
 -- imply
   Integrable (fun ω => ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω • ψ (s t ω) (a t ω)) (M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg (·.1) (congrFun (h₁ t) ω)).symm
@@ -57,7 +58,7 @@ private lemma main
   have hψω : StronglyMeasurable fun ω => ψ (s t ω) (a t ω) :=
     hψ.comp_measurable hX
   have hbound : ∀ᵐ ω ∂(M θ), ‖G ω‖ ≤ (1 - γ)⁻¹ * |R| := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω h
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M)  θ] with ω h
     have hb : ∀ k, ‖γ ^ k * r (t + k) ω‖ ≤ γ ^ k * |R| := fun k => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h₀.1]
       exact mul_le_mul_of_nonneg_left (h (t + k)) (pow_nonneg h₀.1 k)
@@ -74,4 +75,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-11-18
+-- updated on 2026-12-13

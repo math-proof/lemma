@@ -103,14 +103,17 @@ private lemma integral_phi_r_eq_Wkd
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
   {φ : 𝒮 → ℝ} {Cφ : ℝ}
-  {R : ℝ}
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
   (hφ : StronglyMeasurable φ)
   (hφC : ∀ x, ‖φ x‖ ≤ Cφ)
   (θ : Θ) (k j : ℕ) :
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, φ (s k ω) * r (k + j) ω ∂(M θ) =
     ∫ x, φ x * M.Wkd R θ j x ∂((M θ).map (s k)) := by
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₀ t) ω)).symm
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
@@ -122,7 +125,7 @@ private lemma integral_phi_r_eq_Wkd
   have hCclip : ∀ (w : ℝ × 𝒮 × 𝒜),
       ‖clip w.1 (-R) R‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
-  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) hR θ (k + j)
+  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ (k + j)
   have hae : (fun ω => φ (s k ω) * r (k + j) ω) =ᵐ[M θ]
       fun ω => φ (s k ω) * clip (ω (k + j)).1 (-R) R := by
     filter_upwards [hclip] with ω hω
@@ -218,19 +221,22 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (hγ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 ↦ M.prob θ z.1 z.2))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (k : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   (fun ω => M.V0 R θ γ (s k ω)) =ᵐ[M θ]
     Expectation.condSigma (M θ) (fun ω i => r i ω) (s k)
       (fun integ => (γ ^ (id : ℕ → ℕ)) ⬝ᵥ integ[k:]) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   classical
   have hs : Measurable (s k) := Random.Measurable.of.All_Eq.snd.fst h₁ k
   have hrm : ∀ j, Measurable (r j) := fun j => Random.Measurable.of.All_Eq.fst h₁ j
@@ -246,7 +252,7 @@ private lemma main
     mul_nonneg (inv_nonneg.2 (le_of_lt (sub_pos.2 hγ.2))) (abs_nonneg _)
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hcl : ∀ j, r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R :=
-      fun j => MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ j
+      fun j => MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) θ j
     have hcl' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hcl
@@ -400,7 +406,7 @@ private lemma main
     have hterm_eq : ∀ j,
         ∫ ω, φ (s k ω) * (γ ^ j * r (k + j) ω) ∂(M θ) =
           ∫ x, φ x * (γ ^ j * M.Wkd R θ j x) ∂((M θ).map (s k)) := fun j => by
-      have e := integral_phi_r_eq_Wkd (M := M) hR h₁ hφ hφC θ k j
+      have e := integral_phi_r_eq_Wkd (M := M) h₁ hφ hφC θ k j
       have e' :
           ∫ ω, φ (s k ω) * (γ ^ j * r (k + j) ω) ∂(M θ) =
             γ ^ j * ∫ ω, φ (s k ω) * r (k + j) ω ∂(M θ) := by
@@ -418,4 +424,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-12
+-- updated on 2026-12-13

@@ -28,15 +28,14 @@ private lemma main
   {θ : Θ}
   {t : ℕ}
   {sₜ : 𝒮}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (aₜ : 𝒜)
   (y : 𝒮) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   let V (θ : Θ) (t : ℕ) (sₜ : 𝒮) : ℝ :=
     𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = sₜ);
   M.prob θ sₜ aₜ * μ.measure.real {aₜ} * (M.trans (sₜ, aₜ)).toMeasure.real {y} * V θ (t + 1) y =
@@ -44,7 +43,10 @@ private lemma main
       ∑' k, γ ^ k * ∫ z, M.Kf θ (fun z ↦ clip z.1 (-R) R) k z
         ∂(M.stageK θ y) := by
 -- proof
-  intro Vθ
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  intro R Vθ
   if hz : M.prob θ sₜ aₜ * μ.measure.real {aₜ} *
       (M.trans (sₜ, aₜ)).toMeasure.real {y} = 0 then
     rw [hz, zero_mul, zero_mul]
@@ -168,7 +170,7 @@ private lemma main
           ∫ ω, (if s (t + 1) ω = y then (1:ℝ) else 0) *
             clip (ω (t + 1 + k)).1 (-R) R ∂(M θ) :=
         integral_congr_ae
-          ((MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ (t + 1 + k)).mono
+          ((MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) θ (t + 1 + k)).mono
             fun ω h => by
               dsimp only
               rw [h])
@@ -200,7 +202,7 @@ private lemma main
       show ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t + 1:]) ω
         ∂(M θ)[|s (t + 1) ⁻¹' {y}] = _
       rw [Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
-        (M := M) h₀ h₁ hR θ (s (t + 1) ⁻¹' {y}) (t + 1)]
+        (M := M) h₀ h₁ θ (s (t + 1) ⁻¹' {y}) (t + 1)]
       congr 1
       funext k
       rw [Integral.eq.MulRealPreimageSIntegral_MulEqS.of.All_EqWithDensity h₁,
@@ -209,4 +211,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-12
+-- updated on 2026-12-13

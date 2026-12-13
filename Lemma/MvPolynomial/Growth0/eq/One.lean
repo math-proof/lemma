@@ -1,16 +1,9 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.GroupTheory.GroupGrowth
-open Group.Generators
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.GroupTheory.GroupGrowth
 
 
-namespace Group.Generators
-
-/--
-[growth_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma growth_zero
+public abbrev Group.Generators.growth_zero
   [Group G]
   {P : Group.Generators G ι} :
 -- imply
@@ -21,39 +14,20 @@ lemma growth_zero
   rw [P.wordLength_eq_zero_iff.mp (Nat.le_zero.mp a.2),
     P.wordLength_eq_zero_iff.mp (Nat.le_zero.mp b.2)]
 
-end Group.Generators
-
-namespace Group.Generators
-
-/--
-[growth_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma growth_pos
-  [Group G]
+public abbrev Group.Generators.growth_pos
+  [Group G] [Finite G]
   {P : Group.Generators G ι}
-  [Finite G]
   {n : ℕ} :
 -- imply
-  0 < P.growth n := by
+  P.growth n > 0 := by
 -- proof
   show 0 < Nat.card {g : G // P.wordLength g ≤ n}
-  have : Nonempty {g : G // P.wordLength g ≤ n} :=
+  exact Finite.card_pos_iff.mpr
     ⟨⟨1, by rw [P.wordLength_one]; exact Nat.zero_le n⟩⟩
-  exact Nat.card_pos
 
-end Group.Generators
-
-namespace Group.Generators
-
-/--
-[growth_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma growth_le_card
-  [Group G]
+public abbrev Group.Generators.growth_le_card
+  [Group G] [Finite G]
   {P : Group.Generators G ι}
-  [Finite G]
   {n : ℕ} :
 -- imply
   P.growth n ≤ Nat.card G := by
@@ -61,67 +35,122 @@ lemma growth_le_card
   show Nat.card {g : G // P.wordLength g ≤ n} ≤ Nat.card G
   exact Finite.card_subtype_le _
 
-end Group.Generators
-
-namespace Group.Generators
-
-/--
-[hasPolynomialGrowth_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma hasPolynomialGrowth_of_finite
+public abbrev Group.Generators.hasPolynomialGrowth_of_finite
   [Group G] [Finite G]
   {P : Group.Generators G ι} :
 -- imply
   P.HasPolynomialGrowth := by
 -- proof
   refine ⟨fun _ => inferInstance, Nat.card G, 0, fun n => ?_⟩
-  simpa using P.growth_le_card n
+  simpa using Group.Generators.growth_le_card (P := P) (n := n)
 
-end Group.Generators
-
-namespace Group.Generators
-
-/--
-[growth_pos_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma growth_pos_of_finite
+public abbrev Group.Generators.growth_pos_of_finite
   [Group G]
   {P : Group.Generators G ι}
   {n : ℕ}
 -- given
   (hfin : ∀ n, Finite {g : G // P.wordLength g ≤ n}) :
 -- imply
-  0 < P.growth n := by
+  P.growth n > 0 := by
 -- proof
-  haveI := hfin n
   show 0 < Nat.card {g : G // P.wordLength g ≤ n}
-  have : Nonempty {g : G // P.wordLength g ≤ n} :=
-    ⟨⟨1, by rw [P.wordLength_one]; exact Nat.zero_le n⟩⟩
-  exact Nat.card_pos
+  have : P.wordLength 1 ≤ n := by
+    rw [P.wordLength_one]
+    exact Nat.zero_le n
+  exact @Finite.card_pos _ (hfin n) ⟨⟨1, this⟩⟩
 
-end Group.Generators
-
-namespace Group.Generators
-
-/--
-[HasPolynomialGrowth.growth_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
--/
-@[path]
-lemma HasPolynomialGrowth.growth_pos
+public abbrev Group.Generators.HasPolynomialGrowth.growth_pos
   [Group G]
   {P : Group.Generators G ι}
   {n : ℕ}
 -- given
   (h : P.HasPolynomialGrowth) :
 -- imply
-  0 < P.growth n :=
+  P.growth n > 0 :=
 -- proof
-  P.growth_pos_of_finite h.1 n
+  Group.Generators.growth_pos_of_finite (P := P) (n := n) h.1
 
-end Group.Generators
+
+/--
+[growth_zero](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma main
+  [Group G]
+  {P : Group.Generators G ι} :
+-- imply
+  P.growth 0 = 1 :=
+-- proof
+  Group.Generators.growth_zero (P := P)
+
+/--
+[growth_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma growth_pos
+  [Group G] [Finite G]
+  {P : Group.Generators G ι}
+  {n : ℕ} :
+-- imply
+  P.growth n > 0 :=
+-- proof
+  Group.Generators.growth_pos (P := P) (n := n)
+
+/--
+[growth_le_card](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma growth_le_card
+  [Group G] [Finite G]
+  {P : Group.Generators G ι}
+  {n : ℕ} :
+-- imply
+  P.growth n ≤ Nat.card G :=
+-- proof
+  Group.Generators.growth_le_card (P := P) (n := n)
+
+/--
+[hasPolynomialGrowth_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma hasPolynomialGrowth_of_finite
+  [Group G] [Finite G]
+  {P : Group.Generators G ι} :
+-- imply
+  P.HasPolynomialGrowth :=
+-- proof
+  Group.Generators.hasPolynomialGrowth_of_finite (P := P)
+
+/--
+[growth_pos_of_finite](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma growth_pos_of_finite
+  [Group G]
+  {P : Group.Generators G ι}
+  {n : ℕ}
+-- given
+  (hfin : ∀ n, Finite {g : G // P.wordLength g ≤ n}) :
+-- imply
+  P.growth n > 0 :=
+-- proof
+  Group.Generators.growth_pos_of_finite (P := P) (n := n) hfin
+
+/--
+[HasPolynomialGrowth.growth_pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/GroupTheory/GroupGrowth.lean)
+-/
+@[path]
+private lemma hasPolynomialGrowth_growth_pos
+  [Group G]
+  {P : Group.Generators G ι}
+  {n : ℕ}
+-- given
+  (h : P.HasPolynomialGrowth) :
+-- imply
+  P.growth n > 0 :=
+-- proof
+  Group.Generators.HasPolynomialGrowth.growth_pos (P := P) (n := n) h
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

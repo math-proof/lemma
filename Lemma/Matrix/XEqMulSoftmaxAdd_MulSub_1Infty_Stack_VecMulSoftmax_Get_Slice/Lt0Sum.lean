@@ -1,6 +1,9 @@
 import Def.Matrix.Matrix
 import Def.LinearAlgebra.Matrix.Exp
-import Instance.LinearAlgebra.Matrix.Div
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Theorem.Matrix.Eq_Div.Type.Type.Type
+import Theorem.Matrix.Eq_Mul.Type.Type.Type
+import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Instance.LinearAlgebra.Matrix.IsClose
 import Lemma.Vector.SumGetSlice.eq.Sum_Get_GetIndices
 import Lemma.Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0

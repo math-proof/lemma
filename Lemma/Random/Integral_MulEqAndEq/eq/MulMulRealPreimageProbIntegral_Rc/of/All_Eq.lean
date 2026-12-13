@@ -20,19 +20,21 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ)
   (sₜ : 𝒮)
   (aₜ : 𝒜) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) * r t ω ∂(M θ) =
     (M θ).real (s t ⁻¹' {sₜ}) * (M.prob θ sₜ aₜ * μ.measure.real {aₜ}) *
       ∫ ρ, clip (ρ, sₜ, aₜ).1 (-R) R ∂(M.reward (sₜ, aₜ)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   have hclip : StronglyMeasurable
     (fun z : ℝ × 𝒮 × 𝒜 => clip z.1 (-R) R) := by
     unfold clip
@@ -56,7 +58,7 @@ private lemma main
   have h₁ : ∫ ω, (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) * r t ω ∂(M θ) =
       ∫ ω, (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) *
         clip (ω t).1 (-R) R ∂(M θ) :=
-    integral_congr_ae ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) hR θ t).mono
+    integral_congr_ae ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ t).mono
       fun ω h => by dsimp only; rw [h])
   have h₂ : ∀ ω,
     (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) *
@@ -111,4 +113,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-13

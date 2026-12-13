@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Lemma.Bool.All.of.All.Or.limits.delete
+import Lemma.Set.All.All_Or_NotIn
 
 
 -- created on 2026-09-27

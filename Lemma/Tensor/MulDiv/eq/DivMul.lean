@@ -26,6 +26,19 @@ private lemma main
   erw [GetMap₂.eq.BFnGetS.fin]
   apply div_mul_eq_mul_div
 
+@[path]
+private lemma ndarray
+  [Semifield α]
+-- given
+  (A C : NDArray α s)
+  (B : NDArray α []) :
+-- imply
+  A / B * C = A * C / B := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact div_mul_eq_mul_div (A.data i) (B.data ⟨0, by simp⟩) (C.data i)
+
 /-- `(a / B) * C = (a * C) / B` for scalar left factor. -/
 @[path]
 private lemma left
@@ -44,6 +57,19 @@ private lemma left
   erw [GetMap.eq.UFnGet.fin (i := i)]
   erw [GetMap.eq.UFnGet.fin (i := i)]
   apply div_mul_eq_mul_div
+
+@[path]
+private lemma ndarray_left
+  [Semifield α]
+-- given
+  (a B : α)
+  (C : NDArray α s) :
+-- imply
+  a / B * C = a * C / B := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact div_mul_eq_mul_div a B (C.data i)
 
 /-- `(A / B) * b = (A * b) / B` for scalar right factor. -/
 @[path]
@@ -65,6 +91,19 @@ private lemma right
   erw [GetMap.eq.UFnGet.fin (i := i)]
   apply div_mul_eq_mul_div
 
+@[path]
+private lemma ndarray_right
+  [Semifield α]
+-- given
+  (A : NDArray α s)
+  (b B : α) :
+-- imply
+  A / B * b = A * b / B := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  exact div_mul_eq_mul_div (A.data i) B b
+
 
 -- created on 2026-08-12
--- updated on 2026-11-20
+-- updated on 2026-12-13

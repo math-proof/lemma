@@ -22,7 +22,6 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {θ : Θ}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -31,11 +30,15 @@ private lemma main
   (h₃ : sup[sₜ] (∫ u, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ u‖) ∂μ.measure) < ∞)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) μ.measure)
-  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₄ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   (fun θ' => M.V θ' γ t sₜ) =ᶠ[𝓝 θ] fun θ' => M.V0 R θ' γ sₜ := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain ⟨Cg, hCgbound⟩ := id h₃
   have h₅le : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg := fun x => hCgbound ⟨x, rfl⟩
   have hs : s = fun t ω => (ω t).2.1 :=
@@ -46,8 +49,8 @@ private lemma main
   filter_upwards [hc.eventually_ne h₄] with θ' ht
   have ht' : (M θ').real ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω t).2.1) ⁻¹' {sₜ}) ≠ 0 := by
     simpa [hs] using ht
-  exact V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01 (M := M) h₀ ht' hR
+  exact V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01 (M := M) h₀ ht'
 
 
 -- created on 2026-10-06
--- updated on 2026-12-12
+-- updated on 2026-12-13

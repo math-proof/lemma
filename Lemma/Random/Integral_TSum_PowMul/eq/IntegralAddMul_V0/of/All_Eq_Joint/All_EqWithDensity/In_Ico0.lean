@@ -65,19 +65,22 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ)
   (sₜ : 𝒮) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∑' k, γ ^ k * ∫ ω, r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}] =
     ∫ ω, (γ * M.V0 R θ γ (s (t + 1) ω) + r t ω)
       ∂(M θ)[|s t ⁻¹' {sₜ}] := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -100,7 +103,7 @@ private lemma main
         (measure_ne_top (M θ) B))
     have hLHS :=
       Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
-        (M := M) h₀ h₁ hR θ B t
+        (M := M) h₀ h₁ θ B t
     rw [← hLHS]
     have hpR : Measurable (fun ω k ↦ r k ω) :=
       Measurable.of_eval fun k => measurable_fst.comp (measurable_pi_apply k)
@@ -120,7 +123,7 @@ private lemma main
       rfl
     have hVV0 : M.V θ γ t sₜ = M.V0 R θ γ sₜ :=
       V.eq.V0.All_Eq_1.NeReal_PreimageFun_12_Brace_0.In_Ico01 (M := M) h₀ (by
-        simpa [B, s, Measure.real] using hQA) hR
+        simpa [B, s, Measure.real] using hQA)
     rw [hVobs, hVV0,
       V0.eq.AddIntegral_MulProb.In_Ico01.All_MeasurableFun_Prob (M := M)
         (fun θ => hStoch.measurable_π θ) h₀ R θ sₜ]
@@ -134,7 +137,7 @@ private lemma main
         (measurable_fst.comp (measurable_pi_apply t)).aestronglyMeasurable
         |R|
         (cond_absolutelyContinuous.ae_le
-          ((MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ hR θ t).mono
+          ((MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ θ t).mono
             fun ω hω => by
               rw [hω]
               exact NormClip.le.Abs_R R (ω t).1))
@@ -180,8 +183,8 @@ private lemma main
           ∫ ω, (if (ω t).2.1 = sₜ then (1 : ℝ) else 0) *
             clip (ω t).1 (-R) R ∂(M θ) := by
         refine integral_congr_ae ?_
-        filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ hR θ t] with ω hω
-        simp [hω]
+        filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁ θ t] with ω hω
+        simp [hω, R]
       rw [hcr]
       have hmap_t :=
         Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ θ t
@@ -380,4 +383,4 @@ private lemma main
 
 
 -- created on 2023-03-27
--- updated on 2026-12-12
+-- updated on 2026-12-13

@@ -22,17 +22,20 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (hγ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 ↦ M.prob θ z.1 z.2))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (k : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   (fun ω => M.V θ γ k (s k ω)) =ᵐ[M θ] (fun ω => M.V0 R θ γ (s k ω)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have hs : Measurable (s k) := Random.Measurable.of.All_Eq.snd.fst h₁ k
   have hrm : ∀ j, Measurable (r j) := fun j => Random.Measurable.of.All_Eq.fst h₁ j
   have hpR : Measurable (fun ω i => r i ω) := Measurable.of_eval hrm
@@ -42,7 +45,7 @@ private lemma main
   set BV : ℝ := (1 - γ)⁻¹ * |R|
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hcl : ∀ j, r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R :=
-      fun j => MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ j
+      fun j => MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) θ j
     have hcl' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hcl
@@ -66,7 +69,7 @@ private lemma main
     Integrable.of_bound hret.aestronglyMeasurable BV
       (by filter_upwards [hret_bd] with ω hω; exact hω)
   have hV0 :=
-    MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity (M := M) hγ h₁ hπ hR θ k
+    MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity (M := M) hγ h₁ hπ θ k
   have hcomp :=
     Expectation.condEval_comp_ae_eq_condSigma
       (x := fun ω i => r i ω) (y := s k)
@@ -85,4 +88,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-12
+-- updated on 2026-12-13

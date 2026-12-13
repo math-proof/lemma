@@ -167,14 +167,17 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {aₜ : 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : M.IsPolicyTrajectory r s a)
-  (hP : Measure.real (μ := M θ) ((fun ω => (s t ω, a t ω)) ⁻¹' {(sₜ, aₜ)}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hP : Measure.real (μ := M θ) ((fun ω => (s t ω, a t ω)) ⁻¹' {(sₜ, aₜ)}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   M.rkd R sₜ aₜ = 𝔼[r : M θ](r t | s t = sₜ ∧ a t = aₜ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have hr : Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 ↦ fun k ↦ r k ω) := by
     have : (fun ω k ↦ r k ω) = fun ω k ↦ (ω k).1 := by
       funext ω k
@@ -197,7 +200,7 @@ private lemma main
     simp [Measure.real, hz]
   have hf : Measurable fun integ : ℕ → ℝ => integ t := measurable_pi_apply t
   have hstage : ∀ t, (· t) = (r t, s t, a t) := h₀.stage_eq
-  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) hstage hR θ t
+  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) hstage θ t
   have hmap := Map.eq.BindStageK.of.All_Eq_Joint.All_EqWithDensity (M := M) hstage θ t
   set fClip : ℝ × 𝒮 × 𝒜 → ℝ := fun z =>
     (if z.2 = (sₜ, aₜ) then (1 : ℝ) else 0) * clip z.1 (-R) R
@@ -336,4 +339,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-12
+-- updated on 2026-12-13

@@ -1,6 +1,9 @@
 import Def.Matrix.Matrix
 import Instance.Analysis.SpecialFunctions.Exponential
-import Instance.LinearAlgebra.Matrix.Div
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Theorem.Matrix.Eq_Div.Type.Type.Type
+import Theorem.Matrix.Eq_Mul.Type.Type.Type
+import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type

@@ -26,18 +26,20 @@ private lemma main
   {θ : Θ}
   {t : ℕ}
   {sₜ : 𝒮}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hP : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   let V (θ : Θ) (t : ℕ) (sₜ : 𝒮) : ℝ :=
     𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = sₜ);
   V θ t sₜ = ∑' k, γ ^ k * ∫ z, M.Kf θ (fun z ↦ clip z.1 (-R) R) k z
     ∂(M.stageK θ sₜ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro Vθ
   dsimp only [Vθ]
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -74,7 +76,7 @@ private lemma main
         ∫ ω, (if s t ω = sₜ then (1:ℝ) else 0) *
           clip (ω (t + k)).1 (-R) R ∂(M θ) :=
       integral_congr_ae
-        ((MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ (t + k)).mono
+        ((MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) θ (t + k)).mono
           fun ω h => by
             dsimp only
             rw [h])
@@ -100,7 +102,7 @@ private lemma main
   rw [Expectation.condEval_eq_integral hpR hs hfG hmap]
   show ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ)[|s t ⁻¹' {sₜ}] = _
   rw [Integral_G.eq.TSum_MulPowIntegral_R_Add.of.All_EqWithDensity.In_Ico
-    (M := M) h₀ h₁ hR θ (s t ⁻¹' {sₜ}) t]
+    (M := M) h₀ h₁ θ (s t ⁻¹' {sₜ}) t]
   congr 1
   funext k
   rw [Integral.eq.MulRealPreimageSIntegral_MulEqS.of.All_EqWithDensity h₁,
@@ -108,4 +110,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-12
+-- updated on 2026-12-13

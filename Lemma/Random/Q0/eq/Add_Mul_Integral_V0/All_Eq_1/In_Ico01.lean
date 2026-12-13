@@ -215,7 +215,7 @@ private lemma main
   [MeasurableSpace 𝒮] [MeasurableSingletonClass 𝒮]
   [ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
-  {γ R : ℝ}
+  {γ : ℝ}
   {θ : Θ}
   {sₜ : 𝒮}
   {aₜ : 𝒜}
@@ -223,11 +223,13 @@ private lemma main
   (h : γ ∈ Set.Ico 0 1)
   (hQA : (M θ).real
     (((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω 0).2.1) ⁻¹' {sₜ}) ∩
-      ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω 0).2.2) ⁻¹' {aₜ})) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+      ((fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (ω 0).2.2) ⁻¹' {aₜ})) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   M.Q0 θ γ sₜ aₜ = M.rkd R sₜ aₜ + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, aₜ)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  dsimp only
   classical
   let r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω => (ω t).1
   let s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω => (ω t).2.1
@@ -288,7 +290,7 @@ private lemma main
       have hae : ∀ᵐ ω ∂(M θ)[|B], ∀ k, ‖r k ω‖ ≤ |R| := by
         apply cond_absolutelyContinuous.ae_le
         exact ae_all_iff.2 fun k =>
-          (MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ hR θ k).mono fun ω hω => by
+          (MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ θ k).mono fun ω hω => by
             rw [hω]
             exact NormClip.le.Abs_R R (ω k).1
       have hm : ∀ k, Measurable (r k) := fun k => measurable_fst.comp (measurable_pi_apply k)
@@ -328,7 +330,7 @@ private lemma main
     simp_rw [hι]
     have hclip : (fun ω => (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * r k ω) =ᵐ[M θ]
         fun ω => (if (ω 0).2.1 = sₜ ∧ (ω 0).2.2 = aₜ then (1 : ℝ) else 0) * clipf (ω k) := by
-      filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ hR θ k] with ω hω
+      filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ θ k] with ω hω
       rw [hω]
     rw [integral_congr_ae hclip]
     let G : (Π _ : Finset.Iic 0, ℝ × 𝒮 × 𝒜) → ℝ :=
@@ -478,4 +480,4 @@ private lemma main
 
 
 -- created on 2026-11-02
--- updated on 2026-12-12
+-- updated on 2026-12-13

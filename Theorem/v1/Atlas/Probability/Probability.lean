@@ -48,7 +48,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.MarkovChainFDD
 public import Lemma.Measure.Atlas.v1.Probability.code.MarkovPropertyChain
 public import Theorem.Measure.Atlas.v1.Probability.code.MartingaleOrthogonality
 public import Theorem.Measure.Atlas.v1.Probability.code.MeasuresOnR
-public import Theorem.Measure.Atlas.v1.Probability.code.OptionalStoppingExpectation
+public import Lemma.Measure.Atlas.v1.Probability.code.OptionalStoppingExpectation
 public import Theorem.Measure.Atlas.v1.Probability.code.OptionalStoppingUI
 public import Theorem.Measure.Atlas.v1.Probability.code.PairwiseIndepSLLN
 public import Theorem.Measure.Atlas.v1.Probability.code.PoissonConvergence
@@ -64,7 +64,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.StrongMarkovIID
 public import Theorem.Measure.Atlas.v1.Probability.code.SubmartingaleConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.SubmartingaleUIConvergence
 public import Lemma.Measure.Atlas.v1.Probability.code.Tightness
-public import Theorem.Measure.Atlas.v1.Probability.code.UIEquivalences
+public import Lemma.Measure.Atlas.v1.Probability.code.UIEquivalences
 public import Theorem.Measure.Atlas.v1.Probability.code.WaldSecondEquation
 public import Def.Probability.BallotTheorem
 public import Def.Probability.code.BerryEsseen

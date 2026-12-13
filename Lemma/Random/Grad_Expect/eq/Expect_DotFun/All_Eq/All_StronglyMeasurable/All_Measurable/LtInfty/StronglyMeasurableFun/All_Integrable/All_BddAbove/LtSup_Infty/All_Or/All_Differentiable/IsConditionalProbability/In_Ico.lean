@@ -136,15 +136,18 @@ private lemma ae_bound_V
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ k, |M.V θ γ k (s k ω)| ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -164,12 +167,12 @@ private lemma ae_bound_V
   have hret_bd : ∀ᵐ ω ∂(M θ), ∀ k,
       ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ (fun j => r j ω)[k:])‖ ≤ BV := by
     have hgeo := (hasSum_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ hR θ] with ω hω k
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ] with ω hω k
     refine tsum_of_norm_bounded hgeo fun j => ?_
     have hid : (γ ^ (id : ℕ → ℕ)) j = γ ^ j := rfl
     have hslice : (fun i => r i ω)[k:] j = r (k + j) ω := rfl
     rw [hid, hslice, norm_mul, norm_pow, Real.norm_of_nonneg h₀.1, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hω (k + j))
+    exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs, R] using hω (k + j))
       (pow_nonneg h₀.1 j)
   have hret : ∀ k, Measurable fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
       (γ ^ (id : ℕ → ℕ)) ⬝ᵥ (fun j => r j ω)[k:] := fun k =>
@@ -218,12 +221,10 @@ private lemma ae_td_eq_return
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hVbd : ∀ᵐ ω ∂(M θ), ∀ k, |M.V θ γ k (s k ω)| ≤ (1 - γ)⁻¹ * |R|)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (t : ℕ) :
 -- imply
   ∀ᵐ ω ∂(M θ),
@@ -231,10 +232,13 @@ private lemma ae_td_eq_return
       M.V θ γ (t + k) (s (t + k) ω)) =
       ∑' k, γ ^ k * r (t + k) ω - M.V θ γ t (s t ω) := by
 -- proof
-  filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ hR θ, hVbd] with ω hr hv
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ, hVbd] with ω hr hv
   exact tsum_td_eq (r := fun k => r (t + k) ω)
     (v := fun k => M.V θ γ (t + k) (s (t + k) ω)) h₀.1 h₀.2
-    (fun k => by simpa [Real.norm_eq_abs] using hr (t + k))
+    (fun k => by simpa [Real.norm_eq_abs, R] using hr (t + k))
     (fun k => hv (t + k))
 
 /-- Integral against a density-policy kernel is the reference integral weighted by `π`. -/
@@ -326,13 +330,11 @@ private lemma integral_return_smul_eq_cond
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hψ : StronglyMeasurable (Function.uncurry ψ))
   (hC : ∀ y u, ‖ψ y u‖ ≤ C)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ) :
 -- imply
@@ -349,6 +351,9 @@ private lemma integral_return_smul_eq_cond
     ∫ ω, (𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = s t ω ∧ a t = a t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro hsP haP hrP
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
   set Y := fun ω => (s t ω, a t ω)
@@ -397,7 +402,7 @@ private lemma integral_return_smul_eq_cond
     exact ((hEval.smul hψ).comp_measurable hsa).aestronglyMeasurable
   refine hL.symm.trans (Eq.trans ?_ hRight)
   exact ExpectSMul.eq.ExpectSMulExpectCond.of.All_LeNorm.StronglyMeasurable.All_Eq.All_EqWithDensity.In_Ico
-    (M := M) (ψ := ψ) (C := C) (r := r) (s := s) (a := a) h₀ h₁ hψ hC hR θ t
+    (M := M) (ψ := ψ) (C := C) (r := r) (s := s) (a := a) h₀ h₁ hψ hC θ t
 
 /-- The proposal kernel's Radon–Nikodym density is the policy probability, almost everywhere. -/
 private lemma kernel_pdf
@@ -438,15 +443,18 @@ private lemma ae_bound_Q
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ k, |M.Q θ γ k (s k ω) (a k ω)| ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -468,12 +476,12 @@ private lemma ae_bound_Q
   have hret_bd : ∀ᵐ ω ∂(M θ), ∀ k,
       ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ (fun j => r j ω)[k:])‖ ≤ BG := by
     have hgeo := (hasSum_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ hR θ] with ω hω k
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ] with ω hω k
     refine tsum_of_norm_bounded hgeo fun j => ?_
     have hid : (γ ^ (id : ℕ → ℕ)) j = γ ^ j := rfl
     have hslice : (fun i => r i ω)[k:] j = r (k + j) ω := rfl
     rw [hid, hslice, norm_mul, norm_pow, Real.norm_of_nonneg h₀.1, Real.norm_eq_abs]
-    exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hω (k + j))
+    exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs, R] using hω (k + j))
       (pow_nonneg h₀.1 j)
   have hret : ∀ k, Measurable fun ω : ℕ → ℝ × 𝒮 × 𝒜 =>
       (γ ^ (id : ℕ → ℕ)) ⬝ᵥ (fun j => r j ω)[k:] := fun k =>
@@ -591,7 +599,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (hfactor : Model.IsConditionalProbability M r s a)
@@ -603,8 +610,7 @@ private lemma main
   (hφ : StronglyMeasurable (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun κ => Real.log (M.prob κ z.1 z.2)) θ))
   (hMs : sup[y, u] ‖fderiv ℝ (fun κ => Real.log (M.prob κ y u)) θ‖ < ∞)
   (hVm : ∀ k, Measurable (M.V θ γ k))
-  (hQm : ∀ k, StronglyMeasurable (fun z : 𝒮 × 𝒜 => M.Q θ γ k z.1 z.2))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hQm : ∀ k, StronglyMeasurable (fun z : 𝒮 × 𝒜 => M.Q θ γ k z.1 z.2)) :
 -- imply
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     hfactor.htr.singlePSpace_as (haj := hfactor.haj) θ t
@@ -634,6 +640,9 @@ private lemma main
           ((∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ)) /
             (ℙ[M[s[t]] θ'](a[t] | s[t]) : ℝ))))) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro hSP hsP haP hrP hμker hpdf hPker hSPker s₀
   have hEq : ∀ (t : ℕ), (· t) = (r[t], s[t], a[t]) := hfactor.htr.stage_eq
   let g : 𝒮 → 𝒜 → ℝ :=
@@ -663,7 +672,7 @@ private lemma main
   have hBG : 0 ≤ BG :=
     mul_nonneg (inv_nonneg.mpr (sub_nonneg.mpr (le_of_lt h₀.2))) (abs_nonneg _)
   have hVbd : ∀ᵐ ω ∂(M θ), ∀ k, |M.V θ γ k (s[k] ω)| ≤ BG :=
-    ae_bound_V (M := M) h₀ hEq hR θ
+    ae_bound_V (M := M) h₀ hEq θ
   let e : StrongDual ℝ Θ ≃ₗᵢ[ℝ] Θ := (InnerProductSpace.toDual ℝ Θ).symm
   let L := e.toContinuousLinearEquiv
   have hgradLogB : ∀ y u, ‖∇[θ] Real.log (M.prob θ y u)‖ ≤ Ms := fun y u => by
@@ -675,12 +684,12 @@ private lemma main
   have hGbd : ∀ t, ∀ᵐ ω ∂(M θ),
       ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω‖ ≤ BG := by
     intro t
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) hEq hR θ] with ω hr
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) hEq  θ] with ω hr
     have hsum : Summable fun k => γ ^ k * |R| :=
       (summable_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|
     have hle : ∀ k, ‖γ ^ k * r (t + k) ω‖ ≤ γ ^ k * |R| := fun k => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h₀.1]
-      exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hr (t + k))
+      exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs, R] using hr (t + k))
         (pow_nonneg h₀.1 k)
     have hsn : Summable fun k => ‖γ ^ k * r (t + k) ω‖ :=
       Summable.of_nonneg_of_le (fun k => norm_nonneg _) hle hsum
@@ -703,7 +712,7 @@ private lemma main
   have hpair_t : ∀ t, Measurable fun ω => (s t ω, a t ω) := fun t =>
     (hs_meas t).prodMk (ha_meas t)
   have hQbd : ∀ᵐ ω ∂(M θ), ∀ k, |M.Q θ γ k (s[k] ω) (a[k] ω)| ≤ BG :=
-    ae_bound_Q (M := M) h₀ hEq hR θ
+    ae_bound_Q (M := M) h₀ hEq θ
   have hAB_ae : ∀ t, ∀ᵐ ω ∂(M θ), ‖A θ t (s[t] ω) (a[t] ω)‖ ≤ 2 * BG := by
     intro t
     filter_upwards [hQbd, hVbd] with ω hq hv
@@ -1306,7 +1315,7 @@ private lemma main
         ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω - M.V θ γ t (s t ω) := by
     rw [ae_all_iff]
     intro t
-    filter_upwards [ae_td_eq_return (M := M) h₀ hEq hVbd hR t] with ω hω
+    filter_upwards [ae_td_eq_return (M := M) h₀ hEq hVbd t] with ω hω
     simpa [Dot.dot, Function.hPow_apply, id_eq, Function.getSliceFrom] using hω
   have hTDbd : ∀ t, ∀ᵐ ω ∂(M θ),
       ‖∑' k, γ ^ k * (r (t + k) ω + γ * M.V θ γ (t + k + 1) (s (t + k + 1) ω) -
@@ -1526,7 +1535,7 @@ private lemma main
       ∫ ω, (M.Q θ γ t (s t ω) (a t ω) •
         ∇[θ] Real.log (M.prob θ (s t ω) (a t ω))) ∂(M θ) := by
     have hret := integral_return_smul_eq_cond (M := M) (ψ := fun sₜ aₜ =>
-        ∇[θ] Real.log (M.prob θ sₜ aₜ)) h₀ hEq hgradSm (fun x u => hMs0 x u) hR θ t
+        ∇[θ] Real.log (M.prob θ sₜ aₜ)) h₀ hEq hgradSm (fun x u => hMs0 x u) θ t
     refine hret.trans (integral_congr_ae (Eventually.of_forall fun ω => ?_))
     have hq := Q_eq_expect (M := M) hEq θ γ t (s t ω) (a t ω)
     simp [hq, Expectation.asRV, AsPathRV.path_process]

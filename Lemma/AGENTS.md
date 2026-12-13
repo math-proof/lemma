@@ -1,5 +1,5 @@
 # Lemma
-Agents under `Lemma/` inherit this together with the root [md](../AGENTS.md)
+Agents under `Lemma/` inherit this together with the root [lean](../AGENTS.md)
 
 ## Workflow
 scripts to run:

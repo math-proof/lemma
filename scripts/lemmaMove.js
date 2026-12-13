@@ -13,10 +13,9 @@ const escapeRegex = (value) => value.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\$&');
 const lines = (source) => source.split(/\r?\n/);
 const privateLemma = (name) => new RegExp('^private lemma ' + name + '(?=\\s|:|$)');
 const datePart = (value) => String(value).padStart(2, '0');
-const leanIdentifier = /^[\p{L}_][\p{L}\p{N}_'!?]*$/u;
 const explicitSuffix = /^[a-z_][a-z0-9_']*$/;
 
-/** Parse `--suffix <name>` (also `--suffix=<name>`) anywhere among the positionals. */
+/** Parse `--suffix <semantic_name>` (also `--suffix=<name>`) anywhere among the positionals. */
 export function parseArgs(argv) {
   const positional = [];
   let suffix;
@@ -32,7 +31,7 @@ export function parseArgs(argv) {
     }
   }
   if (positional.length > 2) {
-    throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <name>]');
+    throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   }
   return { from: positional[0], to: positional[1], suffix };
 }
@@ -40,20 +39,29 @@ export function parseArgs(argv) {
 /** An explicit suffix becomes the published path component, so it must be a lowercase module part. */
 export function validateSuffix(name) {
   if (!explicitSuffix.test(String(name ?? ''))) {
-    throw new Error(`invalid --suffix "${name}": expected /^[a-z_][a-z0-9_']*$/`);
+    throw new Error(`invalid --suffix "${name}": expected /^[a-z_][a-z0-9_']*$/; choose a semantic label describing the moved lemma's own statement`);
   }
-  if (name === 'main') throw new Error('invalid --suffix "main": the merged sublemma cannot be named main');
+  if (name === 'main') throw new Error('invalid --suffix "main": the merged sublemma needs a semantic name, not main');
   return name;
 }
 
-/** Unique `private lemma` name for a source merged into an already-existing file. */
-function sublemmaName(destination, sourceLeaf) {
-  const existing = new Set([...destination.matchAll(/^private lemma ([^\s:(]+)/gm)].map((match) => match[1]));
-  let base = String(sourceLeaf || 'main').toLowerCase().replace(/[^\p{L}\p{N}_']+/gu, '_');
-  if (!leanIdentifier.test(base) || base === 'main') base = 'main_sub';
-  let name = base;
-  for (let i = 2; existing.has(name); i++) name = base + '_' + i;
-  return name;
+/** Destination exists and the caller did not supply a semantic sublemma label. */
+function missingSuffixError({ src, realDst, dstFile }) {
+  return new Error(
+    `${dstFile} already exists, so moving ${src} would merge the lemmas into one file.\n` +
+    '@coding-agent / programmer: a sublemma name is required — choose a semantic label that describes the moved lemma\'s own statement ' +
+    '(not its source filename, and not a generated or numeric name), then re-run:\n' +
+    `  node scripts/lemmaMove.js ${src} ${realDst} --suffix <semantic_name>`,
+  );
+}
+
+function sublemmaCollisionError({ dstFile, sublemma, src, realDst }) {
+  return new Error(
+    `${dstFile} already contains private lemma ${sublemma}.\n` +
+    '@coding-agent / programmer: sublemma names must be unique and semantic — choose a different label describing the moved lemma\'s distinct statement, ' +
+    'then re-run (do not append _2/_3 or another generated counter):\n' +
+    `  node scripts/lemmaMove.js ${src} ${realDst} --suffix <semantic_name>`,
+  );
 }
 
 function normalize(argument) {
@@ -425,8 +433,8 @@ function renameModule(from, to, options = {}) {
     exists: (module) => isFile(destinationFileFor(module)),
   });
   const { realDst } = resolved;
-  let { sublemma } = resolved;
-  let dst = resolved.dst;
+  const { sublemma } = resolved;
+  const dst = resolved.dst;
   console.log('src =', src);
   if (sublemma) {
     console.log('sublemma =', sublemma);
@@ -441,10 +449,7 @@ function renameModule(from, to, options = {}) {
     throw new Error('--suffix requires an existing destination file');
   }
   if (!sublemma && destinationExists) {
-    const suffix = sublemmaName(fs.readFileSync(dstFile, 'utf8'), src.split('.').at(-1));
-    console.warn(`warning: ${dstFile} exists; adding suffix "${suffix}" as a sublemma instead of \`main\``);
-    sublemma = suffix;
-    dst = `${realDst}.${suffix}`;
+    throw missingSuffixError({ src, realDst, dstFile });
   }
   console.log('dst =', dst);
 
@@ -456,10 +461,8 @@ function renameModule(from, to, options = {}) {
     }
     // Before mkdir, writes, builds, MySQL or the rename log.
     if (destinationExists && lines(fs.readFileSync(dstFile, 'utf8')).some((line) => named.test(line))) {
-      throw new Error(dstFile + ' already contains private lemma ' + sublemma);
+      throw sublemmaCollisionError({ dstFile, sublemma, src, realDst });
     }
-  } else if (destinationExists) {
-    throw new Error(dstFile + ' already exists');
   }
 
   const created = /^-- created on[^\S\r\n]*(\d{4}-\d\d-\d\d)\r?$/m.exec(source)?.[1];
@@ -599,7 +602,7 @@ function renameModule(from, to, options = {}) {
 
 export function main(argv = process.argv.slice(2)) {
   const { from, to, suffix } = parseArgs(argv);
-  if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <name>]');
+  if (!from) throw new Error('usage: node scripts/lemmaMove.js <source> [<destination>] [--suffix <semantic_name>]');
   renameModule(from, to, { suffix });
 }
 

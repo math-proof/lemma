@@ -2,7 +2,7 @@
 
 module
 
-public import Theorem.Matrix.Spectrum
+public import Lemma.Matrix.Spectrum
 
 @[expose] public section
 

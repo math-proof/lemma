@@ -1,16 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.OddIndependent
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.OddIndependent
 open SimpleGraph
 
 
-namespace SimpleGraph
-
-/--
-[IsOddIndependent.isIndepSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
--/
-@[path]
-lemma IsOddIndependent.isIndepSet
+public abbrev SimpleGraph.IsOddIndependent.isIndepSet
   {G : SimpleGraph V}
   {S : Set V}
 -- given
@@ -20,15 +14,7 @@ lemma IsOddIndependent.isIndepSet
 -- proof
   h.1
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[IsOddIndependent.finite_inter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
--/
-@[path]
-lemma IsOddIndependent.finite_inter
+public abbrev SimpleGraph.IsOddIndependent.finite_inter
   {G : SimpleGraph V}
   {S : Set V}
   {v : V}
@@ -40,15 +26,7 @@ lemma IsOddIndependent.finite_inter
 -- proof
   (h.2 v hv).1
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[IsOddIndependent.empty_or_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
--/
-@[path]
-lemma IsOddIndependent.empty_or_odd
+public abbrev SimpleGraph.IsOddIndependent.empty_or_odd
   {G : SimpleGraph V}
   {S : Set V}
   {v : V}
@@ -60,15 +38,7 @@ lemma IsOddIndependent.empty_or_odd
 -- proof
   (h.2 v hv).2
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[isOddIndependent_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
--/
-@[path]
-lemma isOddIndependent_empty
+public abbrev SimpleGraph.isOddIndependent_empty
   {G : SimpleGraph V} :
 -- imply
   G.IsOddIndependent ∅ := by
@@ -77,52 +47,112 @@ lemma isOddIndependent_empty
   rw [Set.inter_empty]
   exact ⟨Set.finite_empty, Or.inl rfl⟩
 
-end SimpleGraph
-
-namespace SimpleGraph
-
-/--
-[isOddIndependent_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
--/
-@[path]
-lemma isOddIndependent_singleton
+public abbrev SimpleGraph.isOddIndependent_singleton
   {G : SimpleGraph V}
   {a : V} :
 -- imply
   G.IsOddIndependent {a} := by
 -- proof
   constructor
-  · intro u hu w hw hne
+  ·
+    intro u hu w hw hne
     rw [Set.mem_singleton_iff] at hu hw
     exact absurd (hu.trans hw.symm) hne
-  · intro v _
-    have hfin : (G.neighborSet v ∩ {a}).Finite :=
-      Set.Finite.subset (Set.finite_singleton a) Set.inter_subset_right
-    refine ⟨hfin, ?_⟩
-    by_cases ha : a ∈ G.neighborSet v
-    · have heq : G.neighborSet v ∩ {a} = {a} := by
+  ·
+    intro v _
+    refine ⟨Set.Finite.subset (Set.finite_singleton a) Set.inter_subset_right, ?_⟩
+    obtain ha | ha := Classical.em (a ∈ G.neighborSet v)
+    ·
+      right
+      have heq : G.neighborSet v ∩ {a} = {a} := by
+        ext x
+        simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
+        constructor
+        · exact fun hx => hx.2
+        ·
+          intro hx
+          subst x
+          exact ⟨ha, rfl⟩
+      simp only [heq, Set.ncard_singleton]
+      exact odd_one
+    ·
+      left
       ext x
-      simp only [Set.mem_inter_iff, Set.mem_singleton_iff]
-      constructor
-      · intro hx
-        exact hx.2
-      · intro hx
-        rw [hx]
-        exact ⟨ha, rfl⟩
-      rw [heq, Set.ncard_singleton]
-      exact Or.inr odd_one
-    · have hempty : G.neighborSet v ∩ {a} = ∅ := by
-      ext x
-      constructor
-      · intro hx
-        rw [Set.mem_inter_iff, Set.mem_singleton_iff] at hx
-        exact absurd (hx.2 ▸ hx.1) ha
-      · intro hx
-        exact absurd hx (Set.notMem_empty x)
-      exact Or.inl hempty
+      simp only [Set.mem_inter_iff, Set.mem_singleton_iff, Set.mem_empty_iff_false,
+        iff_false]
+      rintro ⟨hxv, rfl⟩
+      exact ha hxv
 
-end SimpleGraph
+
+/--
+[IsOddIndependent.isIndepSet](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
+-/
+@[path]
+private lemma main
+  {G : SimpleGraph V}
+  {S : Set V}
+-- given
+  (h : G.IsOddIndependent S) :
+-- imply
+  G.IsIndepSet S :=
+-- proof
+  SimpleGraph.IsOddIndependent.isIndepSet h
+
+/--
+[IsOddIndependent.finite_inter](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
+-/
+@[path]
+private lemma finite_inter
+  {G : SimpleGraph V}
+  {S : Set V}
+  {v : V}
+-- given
+  (h : G.IsOddIndependent S)
+  (hv : v ∉ S) :
+-- imply
+  (G.neighborSet v ∩ S).Finite :=
+-- proof
+  SimpleGraph.IsOddIndependent.finite_inter h hv
+
+/--
+[IsOddIndependent.empty_or_odd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
+-/
+@[path]
+private lemma empty_or_odd
+  {G : SimpleGraph V}
+  {S : Set V}
+  {v : V}
+-- given
+  (h : G.IsOddIndependent S)
+  (hv : v ∉ S) :
+-- imply
+  (G.neighborSet v ∩ S) = ∅ ∨ Odd (G.neighborSet v ∩ S).ncard :=
+-- proof
+  SimpleGraph.IsOddIndependent.empty_or_odd h hv
+
+/--
+[isOddIndependent_empty](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
+-/
+@[path]
+private lemma isOddIndependent_empty
+  {G : SimpleGraph V} :
+-- imply
+  G.IsOddIndependent ∅ :=
+-- proof
+  SimpleGraph.isOddIndependent_empty
+
+/--
+[isOddIndependent_singleton](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/OddIndependent.lean)
+-/
+@[path]
+private lemma isOddIndependent_singleton
+  {G : SimpleGraph V}
+  {a : V} :
+-- imply
+  G.IsOddIndependent {a} :=
+-- proof
+  SimpleGraph.isOddIndependent_singleton (G := G) (a := a)
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

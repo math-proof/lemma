@@ -1,9 +1,10 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/Matrix/Spectrum.lean -/
 module
 
-public import Theorem.Matrix.Spectrum
+public import Lemma.Matrix.Spectrum
 public import Def.MathlibExtTest.Analysis.Matrix.Spectrum
 open scoped ComplexOrder Matrix.Norms.L2Operator
+open Matrix
 
 public section
 

@@ -1,65 +1,34 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.PowerFree
-open Nat
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.PowerFree
 
 
-namespace Nat
-
-/--
-[isPowerFree_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma isPowerFree_iff
+public abbrev Nat.isPowerFree_iff
   {n k : ℕ} :
 -- imply
-  n.IsPowerFree k ↔ 2 ≤ k ∧ 0 < n ∧ ∀ p : ℕ, p.Prime → ¬p ^ k ∣ n :=
+  n.IsPowerFree k ↔ k ≥ 2 ∧ n > 0 ∧ ∀ p : ℕ, p.Prime → ¬p ^ k ∣ n :=
 -- proof
   Iff.rfl
 
-end Nat
-
-namespace Nat
-
-/--
-[IsPowerFree.two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma IsPowerFree.two_le
+public abbrev Nat.IsPowerFree.two_le
   {n k : ℕ}
 -- given
   (h : n.IsPowerFree k) :
 -- imply
-  2 ≤ k :=
+  k ≥ 2 :=
 -- proof
   h.1
 
-end Nat
-
-namespace Nat
-
-/--
-[IsPowerFree.pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma IsPowerFree.pos
+public abbrev Nat.IsPowerFree.pos
   {n k : ℕ}
 -- given
   (h : n.IsPowerFree k) :
 -- imply
-  0 < n :=
+  n > 0 :=
 -- proof
   h.2.1
 
-end Nat
-
-namespace Nat
-
-/--
-[IsPowerFree.not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma IsPowerFree.not_dvd
+public abbrev Nat.IsPowerFree.not_dvd
   {n k p : ℕ}
 -- given
   (h : n.IsPowerFree k)
@@ -69,15 +38,7 @@ lemma IsPowerFree.not_dvd
 -- proof
   h.2.2 p hp
 
-end Nat
-
-namespace Nat
-
-/--
-[IsPowerFree.of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma IsPowerFree.of_dvd
+public abbrev Nat.IsPowerFree.of_dvd
   {m n k : ℕ}
 -- given
   (h : n.IsPowerFree k)
@@ -88,15 +49,7 @@ lemma IsPowerFree.of_dvd
   ⟨h.two_le, Nat.pos_of_dvd_of_pos hmn h.pos,
     fun _ hp hdiv => h.not_dvd hp (hdiv.trans hmn)⟩
 
-end Nat
-
-namespace Nat
-
-/--
-[IsPowerFree.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma IsPowerFree.mono
+public abbrev Nat.IsPowerFree.mono
   {n k l : ℕ}
 -- given
   (h : n.IsPowerFree k)
@@ -105,41 +58,120 @@ lemma IsPowerFree.mono
   n.IsPowerFree l := by
 -- proof
   refine ⟨le_trans h.two_le hkl, h.pos, fun p hp hdiv => ?_⟩
-  have hpk : p ^ k ∣ p ^ l := by
-    obtain ⟨d, rfl⟩ := Nat.le.dest hkl
-    rw [pow_add]
-    exact dvd_mul_right _ _
-  exact h.not_dvd hp (hpk.trans hdiv)
+  apply h.not_dvd hp
+  apply dvd_trans _ hdiv
+  obtain ⟨d, rfl⟩ := Nat.le.dest hkl
+  rw [pow_add]
+  exact dvd_mul_right _ _
 
-end Nat
-
-namespace Nat
-
-/--
-[isPowerFree_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
--/
-@[path]
-lemma isPowerFree_two
+public abbrev Nat.isPowerFree_two
   {n : ℕ} :
 -- imply
   n.IsPowerFree 2 ↔ Squarefree n := by
 -- proof
   constructor
-  · intro h
+  ·
+    intro h
     rw [squarefree_iff_prime_squarefree]
     intro x hx hdiv
     exact h.not_dvd hx (by rwa [pow_two])
-  · intro h
-    have hn0 : n ≠ 0 := by
-      rintro rfl
-      rw [squarefree_iff_prime_squarefree] at h
-      exact h 2 prime_two (dvd_zero _)
-    refine ⟨le_refl 2, Nat.pos_of_ne_zero hn0, fun p hp hdiv => ?_⟩
+  ·
+    intro h
+    refine ⟨le_refl 2, Nat.pos_of_ne_zero h.ne_zero, fun p hp hdiv => ?_⟩
     rw [squarefree_iff_prime_squarefree] at h
-    exact h p hp (by rw [← pow_two]; exact hdiv)
+    exact h p hp (by rwa [← pow_two])
 
-end Nat
+
+/--
+[isPowerFree_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma main
+  {n k : ℕ} :
+-- imply
+  n.IsPowerFree k ↔ k ≥ 2 ∧ n > 0 ∧ ∀ p : ℕ, p.Prime → ¬p ^ k ∣ n :=
+-- proof
+  Nat.isPowerFree_iff
+
+/--
+[IsPowerFree.two_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma two_le
+  {n k : ℕ}
+-- given
+  (h : n.IsPowerFree k) :
+-- imply
+  k ≥ 2 :=
+-- proof
+  Nat.IsPowerFree.two_le h
+
+/--
+[IsPowerFree.pos](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma pos
+  {n k : ℕ}
+-- given
+  (h : n.IsPowerFree k) :
+-- imply
+  n > 0 :=
+-- proof
+  Nat.IsPowerFree.pos h
+
+/--
+[IsPowerFree.not_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma not_dvd
+  {n k p : ℕ}
+-- given
+  (h : n.IsPowerFree k)
+  (h' : p.Prime) :
+-- imply
+  ¬p ^ k ∣ n :=
+-- proof
+  Nat.IsPowerFree.not_dvd h h'
+
+/--
+[IsPowerFree.of_dvd](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma of_dvd
+  {m n k : ℕ}
+-- given
+  (h : n.IsPowerFree k)
+  (hmn : m ∣ n) :
+-- imply
+  m.IsPowerFree k :=
+-- proof
+  Nat.IsPowerFree.of_dvd h hmn
+
+/--
+[IsPowerFree.mono](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma mono
+  {n k l : ℕ}
+-- given
+  (h : n.IsPowerFree k)
+  (hkl : k ≤ l) :
+-- imply
+  n.IsPowerFree l :=
+-- proof
+  Nat.IsPowerFree.mono h hkl
+
+/--
+[isPowerFree_two](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/PowerFree.lean)
+-/
+@[path]
+private lemma isPowerFree_two
+  {n : ℕ} :
+-- imply
+  n.IsPowerFree 2 ↔ Squarefree n :=
+-- proof
+  Nat.isPowerFree_two
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

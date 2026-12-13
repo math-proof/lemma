@@ -175,19 +175,22 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, r t ω ∂(M θ) = ∫ x, M.Wkd R θ t x ∂(M.init : Measure _) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₀ t) ω)).symm
   set r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω ↦ (ω t).1
-  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ hR θ t
+  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₀ θ t
   have hR :
     ∫ ω, r t ω ∂(M θ) =
       ∫ ω, clip (ω t).1 (-R) R ∂(M θ) :=
@@ -227,4 +230,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

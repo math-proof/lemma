@@ -21,17 +21,20 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {aₜ : 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hpos : (M θ) (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hpos : (M θ) (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   let Q (θ : Θ) (t : ℕ) (sₜ : 𝒮) (aₜ : 𝒜) : ℝ :=
     𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = sₜ ∧ a t = aₜ);
   ‖Q θ t sₜ aₜ‖ ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have hpR : Measurable (fun ω t ↦ r t ω) :=
     Measurable.of_eval (Random.Measurable.of.All_Eq.fst h₁)
   have hy : Measurable (s t, a t) :=
@@ -52,7 +55,7 @@ private lemma main
     ∂(M θ)[|s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}]‖ ≤ _
   have hbound : ∀ᵐ ω ∂(M θ),
     ‖((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω‖ ≤ (1 - γ)⁻¹ * |R| := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ hR θ] with ω h
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁  θ] with ω h
     apply tsum_of_norm_bounded
       ((hasSum_geometric_of_lt_one h₀.1 h₀.2).mul_right _)
     intro k
@@ -67,4 +70,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-11-18
+-- updated on 2026-12-13

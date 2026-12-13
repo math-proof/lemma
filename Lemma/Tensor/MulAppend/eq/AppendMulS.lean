@@ -43,6 +43,34 @@ private lemma scalar
     exact DataAppend.as.AppendDataS (A * c) (B * c)
 
 @[path]
+private lemma ndarray_scalar
+  [Mul α]
+-- given
+  (A : NDArray α (n :: s))
+  (B : NDArray α (m :: s))
+  (c : α) :
+-- imply
+  NDArray.vstack A B * c = NDArray.vstack (A * c) (B * c) := by
+-- proof
+  have hcast_mul {p q : ℕ} (h : p = q) (u : Fin p → α) :
+    cast (congrArg (fun n => Fin n → α) h) u * c =
+    cast (congrArg (fun n => Fin n → α) h) (u * c) := by
+    subst h
+    rfl
+  have happ : (A.data ++ B.data) * c =
+      A.data * c ++ B.data * c := by
+    funext i
+    refine Fin.addCases ?_ ?_ i <;> intro k <;>
+      simp only [HMul.hMul, HAppend.hAppend, Fin.append_left, Fin.append_right]
+  have hlen : (n :: s).prod + (m :: s).prod = ((n + m) :: s).prod := by
+    simp [List.prod_cons, Nat.right_distrib]
+  apply congrArg NDArray.mk
+  funext i
+  exact congrFun
+    ((hcast_mul hlen (A.data ++ B.data)).trans
+      (congrArg (cast (congrArg (fun n => Fin n → α) hlen)) happ)) i
+
+@[path]
 private lemma main
   [Mul α]
 -- given
@@ -57,6 +85,21 @@ private lemma main
   rw [Mul.eq.Mul_GetData_0 (X := B)]
   apply scalar
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (A : NDArray α (n :: s))
+  (B : NDArray α (m :: s))
+  (C : NDArray α []) :
+-- imply
+  NDArray.vstack A B * C = NDArray.vstack (A * C) (B * C) := by
+-- proof
+  rw [Mul.eq.Mul_GetData_0.ndarray]
+  rw [Mul.eq.Mul_GetData_0.ndarray (X := A)]
+  rw [Mul.eq.Mul_GetData_0.ndarray (X := B)]
+  apply ndarray_scalar
+
 
 -- created on 2021-12-30
--- updated on 2026-11-20
+-- updated on 2026-12-13

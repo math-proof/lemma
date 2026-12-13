@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Instance.LinearAlgebra.Matrix.SMul
+import Theorem.Matrix.Eq_Mul.Type.Type.Function
 import Mathlib.Data.Matrix.Mul
 import Syntax.LinearAlgebra.Matrix.Pow
 
@@ -22,9 +22,10 @@ private lemma main
 -- proof
   have h (v : Fin d → α) : v • (1 : α ^ [d, d]) = Matrix.diagonal v := by
     ext i j
-    simp [Matrix.vec_smul_apply, Matrix.one_apply, Matrix.diagonal_apply]
+    by_cases hij : i = j <;> simp [Matrix.vec_smul_apply, hij]
   rw [h a, h b, h (a * b)]
   apply Matrix.diagonal_mul_diagonal
 
 
 -- created on 2026-11-29
+-- updated on 2026-12-13

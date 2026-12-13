@@ -1,6 +1,10 @@
 import Def.LinearAlgebra.Matrix.Exp
 import Instance.Data.Nat.Nat
-import Instance.LinearAlgebra.Matrix.Div
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Mathlib.LinearAlgebra.Matrix.Hadamard
+import Theorem.Matrix.Eq_Div.Type.Type.Type
+import Theorem.Matrix.Eq_Mul.Type.Type.Type
+import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Instance.LinearAlgebra.Matrix.IsClose
 import Syntax.LinearAlgebra.Matrix.Ones
 import Syntax.LinearAlgebra.Matrix.Pow
@@ -42,3 +46,4 @@ private lemma main
 
 
 -- created on 2023-06-18
+-- updated on 2026-12-13

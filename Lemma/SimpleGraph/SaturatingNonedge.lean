@@ -1,17 +1,14 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Combinatorics.SimpleGraph.SaturatingNonedge
-open Finset
-open SimpleGraph
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Combinatorics.SimpleGraph.SaturatingNonedge
+open Finset SimpleGraph
 
-
-namespace SimpleGraph
 
 /--
 [isSaturatingNonedge_iff](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma isSaturatingNonedge_iff
+private lemma main
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W} :
@@ -21,15 +18,11 @@ lemma isSaturatingNonedge_iff
 -- proof
   Iff.rfl
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsSaturatingNonedge.symm](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma IsSaturatingNonedge.symm
+private lemma isSaturatingNonedge_symm
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W}
@@ -38,19 +31,14 @@ lemma IsSaturatingNonedge.symm
 -- imply
   IsSaturatingNonedge F G y x := by
 -- proof
-  have heq : edge x y = edge y x := edge_comm x y
   refine ⟨Ne.symm h.1, fun hadj => h.2.1 (G.adj_symm hadj), ?_⟩
-  rwa [← heq]
-
-end SimpleGraph
-
-namespace SimpleGraph
+  simpa only [edge_comm y x] using h.2.2
 
 /--
 [IsSaturatingNonedge.ne](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma IsSaturatingNonedge.ne
+private lemma ne
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W}
@@ -61,15 +49,11 @@ lemma IsSaturatingNonedge.ne
 -- proof
   h.1
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsSaturatingNonedge.not_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma IsSaturatingNonedge.not_adj
+private lemma not_adj
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W}
@@ -80,35 +64,27 @@ lemma IsSaturatingNonedge.not_adj
 -- proof
   h.2.1
 
-end SimpleGraph
-
-namespace SimpleGraph
-
 /--
 [IsSaturatingNonedge.newCopy_of_free](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma IsSaturatingNonedge.newCopy_of_free
+private lemma newCopy_of_free
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W}
 -- given
   (h : IsSaturatingNonedge F G x y)
-  (hfree : Free F G) :
+  (h₀ : Free F G) :
 -- imply
   IsContained F (G ⊔ edge x y) ∧ ¬IsContained F G :=
 -- proof
-  ⟨h.2.2, hfree⟩
-
-end SimpleGraph
-
-namespace SimpleGraph
+  ⟨h.2.2, h₀⟩
 
 /--
 [saturatingNonedgeGraph_adj](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma saturatingNonedgeGraph_adj
+private lemma saturatingNonedgeGraph_adj
   {F : SimpleGraph V}
   {G : SimpleGraph W}
   {x y : W} :
@@ -117,21 +93,19 @@ lemma saturatingNonedgeGraph_adj
 -- proof
   simp only [saturatingNonedgeGraph, fromRel_adj]
   constructor
-  · rintro ⟨_, h | h⟩
+  ·
+    rintro ⟨_, h | h⟩
     · exact h
-    · exact h.symm
-  · intro h
-    exact ⟨h.ne, Or.inl h⟩
-
-end SimpleGraph
-
-namespace SimpleGraph
+    · exact isSaturatingNonedge_symm h
+  ·
+    intro h
+    exact ⟨ne h, Or.inl h⟩
 
 /--
 [numSaturatingNonedges_eq_card_edgeFinset](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Combinatorics/SimpleGraph/SaturatingNonedge.lean)
 -/
 @[path]
-lemma numSaturatingNonedges_eq_card_edgeFinset
+private lemma numSaturatingNonedges_eq_card_edgeFinset
   {F : SimpleGraph V}
   {G : SimpleGraph W} [Fintype (saturatingNonedgeGraph F G).edgeSet] :
 -- imply
@@ -139,8 +113,33 @@ lemma numSaturatingNonedges_eq_card_edgeFinset
 -- proof
   rfl
 
-end SimpleGraph
+public abbrev SimpleGraph.isSaturatingNonedge_iff :=
+  @SimpleGraph.SaturatingNonedge
+
+public abbrev SimpleGraph.IsSaturatingNonedge.symm :=
+  @SimpleGraph.SaturatingNonedge.isSaturatingNonedge_symm
+
+public abbrev SimpleGraph.IsSaturatingNonedge.ne :=
+  @SimpleGraph.SaturatingNonedge.ne
+
+public abbrev SimpleGraph.IsSaturatingNonedge.not_adj :=
+  @SimpleGraph.SaturatingNonedge.not_adj
+
+public abbrev SimpleGraph.IsSaturatingNonedge.newCopy_of_free
+  (F : SimpleGraph V)
+  (G : SimpleGraph W)
+  {x y : W}
+  (h : IsSaturatingNonedge F G x y)
+  (h₁ : Free F G) :
+  IsContained F (G ⊔ edge x y) ∧ ¬IsContained F G :=
+  SimpleGraph.SaturatingNonedge.newCopy_of_free h h₁
+
+public abbrev SimpleGraph.saturatingNonedgeGraph_adj :=
+  @SimpleGraph.SaturatingNonedge.saturatingNonedgeGraph_adj
+
+public abbrev SimpleGraph.numSaturatingNonedges_eq_card_edgeFinset :=
+  @SimpleGraph.SaturatingNonedge.numSaturatingNonedges_eq_card_edgeFinset
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-13

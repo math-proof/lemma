@@ -23,7 +23,7 @@ private lemma main
   [μ : ReferenceMeasure 𝒜] [MeasurableSingletonClass 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -39,8 +39,7 @@ private lemma main
     (fun ((s0, a0) : 𝒮 × 𝒜) => ∇[θ] (ℙ[M θ](a[0] = a0 | s[0] = s0) : ℝ).log))
   (hMs : sup[«\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
     ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ).log‖ < ∞)
-  (hVm : ∀ t, Measurable (M.V θ γ t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hVm : ∀ t, Measurable (M.V θ γ t)) :
 -- imply
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ t
@@ -58,6 +57,7 @@ private lemma main
         (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:]))) •
         ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
   intro hPas _ _ _ _ V_δ
   have hInst : ∀ θ' (t : ℕ), SinglePSpace (M θ') (fun ω => (a t ω, s t ω)) := fun θ' t =>
     Model.IsPolicyTrajectory.singlePSpace_as (M := M) (r := r) (s := s) (a := a) θ' t
@@ -136,7 +136,7 @@ private lemma main
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hclip : ∀ j,
         r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R := fun j =>
-      MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁' hR θ j
+      MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁'  θ j
     have hclip' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hclip
@@ -319,7 +319,7 @@ private lemma main
     exact congrArg (fun δ => Dot.dot ((γ * ℓ) ^ (id : ℕ → ℕ) : ℕ → ℝ) δ)
       (hδθ (fun j => s j ω) (fun j => r j ω) t).symm
   refine (Grad_Expect.eq.Expect_DotPow_IdFun_SMulDotGrad_LogProb.All_Eq.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.All_Measurable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico
-    (M := M) (θ := θ) (r := r) (s := s) (a := a) hγ hℓ h_factor hπ hVm h₁ h₂ hBdd hIntg hφpol hMs hR).trans ?_
+    (M := M) (θ := θ) (r := r) (s := s) (a := a) hγ hℓ h_factor hπ hVm h₁ h₂ hBdd hIntg hφpol hMs).trans ?_
   symm
   have hFeq :
     (fun t (s : ℕ → 𝒮) (a : ℕ → 𝒜) (r : ℕ → ℝ) =>
@@ -354,4 +354,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-12
+-- updated on 2026-12-13

@@ -18,20 +18,22 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t j : ℕ)
   (sₜ : 𝒮)
   (aₜ : 𝒜) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) * r (t + (j + 1)) ω ∂(M θ) =
     (M θ).real (s t ⁻¹' {sₜ}) * (M.prob θ sₜ aₜ * μ.measure.real {aₜ}) *
       ∫ y, (∫ w, M.Kf θ (fun z ↦ clip z.1 (-R) R) j w ∂(M.stageK θ y))
         ∂(M.trans (sₜ, aₜ)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₀ t) ω)).symm
   obtain rfl : a = fun t ω ↦ (ω t).2.2 :=
@@ -70,7 +72,7 @@ private lemma main
       ∫ ω, (if s t ω = sₜ ∧ a t ω = aₜ then (1:ℝ) else 0) *
         clip (ω (t + (j + 1))).1 (-R) R ∂(M θ) :=
     integral_congr_ae
-      ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) hR θ (t + (j + 1))).mono
+      ((MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ (t + (j + 1))).mono
         fun ω h => by
           dsimp only
           rw [h])
@@ -122,4 +124,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-11
+-- updated on 2026-12-13

@@ -1,6 +1,9 @@
 import Def.LinearAlgebra.Matrix.BandPart
 import Def.Matrix.Matrix
-import Instance.LinearAlgebra.Matrix.Div
+import Mathlib.LinearAlgebra.Matrix.Defs
+import Theorem.Matrix.Eq_Div.Type.Type.Type
+import Theorem.Matrix.Eq_Mul.Type.Type.Type
+import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Lemma.Hyperreal.NotInfinite
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
 import Lemma.Hyperreal.NeInfty0

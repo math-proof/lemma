@@ -77,7 +77,7 @@ public theorem sigmaStar_zero
 -- imply
   sigmaStar 0 = 0 := by
 -- proof
-  simp [sigmaStar]
+  simp [sigmaStar, unitaryDivisors]
 end Nat
 
 

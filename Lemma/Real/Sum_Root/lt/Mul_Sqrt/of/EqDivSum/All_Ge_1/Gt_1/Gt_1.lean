@@ -57,7 +57,7 @@ private lemma main
       rw [Finset.mem_Ico] at hi
       exact this i hi.left hi.right
     have h_All_Ge_1 := AllIco.of.AllRange h₁ 1
-    have h_All_And := All_And.of.All.All h_All_Le_1 h_All_Ge_1
+    have h_All_And := All_And.All.All h_All_Le_1 h_All_Ge_1
     have : ∀ t : ℝ, t ≤ 1 ∧ t ≥ 1 → t = 1 := by
       intro t ht
       exact Eq.of.Le.Le ht.left ht.right

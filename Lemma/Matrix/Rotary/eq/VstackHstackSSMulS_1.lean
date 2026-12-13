@@ -6,7 +6,7 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Instance.LinearAlgebra.Matrix.SMul
+import Theorem.Matrix.Eq_Mul.Type.Type.Function
 import Lemma.Fin.CastAdd.ne.NatAdd
 import Lemma.Fin.InjectiveNatAdd
 import Instance.Analysis.SpecialFunctions.Trigonometric
@@ -217,22 +217,26 @@ private lemma main
     ·
       simp only [Function.rotary]
       rw [block_uu θ a b]
-      simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
+      simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply]
+      by_cases h : a = b <;> simp [h]
     ·
       simp only [Function.rotary]
       rw [block_uv θ a b]
-      simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
+      simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply]
+      by_cases h : a = b <;> simp [h]
   ·
     refine Fin.addCases (fun b => ?_) (fun b => ?_) j
     ·
       simp only [Function.rotary]
       rw [block_vu θ a b]
-      simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
+      simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply]
+      by_cases h : a = b <;> simp [h]
     ·
       simp only [Function.rotary]
       rw [block_vv θ a b]
-      simp [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply, Fin.val_inj]
+      simp only [Matrix.vstack, Matrix.hstack, Matrix.of_apply, vec_smul_apply, one_apply]
+      by_cases h : a = b <;> simp [h]
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-13

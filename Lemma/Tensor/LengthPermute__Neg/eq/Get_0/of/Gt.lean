@@ -1,7 +1,6 @@
 import Lemma.List.GetPermute__Neg.eq.Get_0.of.Gt
 import Lemma.Tensor.Length.eq.Get_0.of.GtLength_0
-import Def.Data.Tensor.Defs.Part4
-import Notation.Data.Tensor.Permute
+import Def.Data.Tensor.Permute
 open Tensor List
 
 
@@ -22,5 +21,23 @@ private lemma main
     simp
     grind
 
+@[path]
+private lemma ndarray
+  {i : Fin s.length}
+  {d : ℕ}
+-- given
+  (h : i > d)
+  (X : NDArray α s) :
+-- imply
+  (X.permute i (-d)).length = s[0]'(by grind) := by
+-- proof
+  rw [Length.eq.Get_0.of.GtLength_0.ndarray]
+  ·
+    apply GetPermute__Neg.eq.Get_0.of.Gt h
+  ·
+    simp
+    grind
+
 
 -- created on 2025-12-02
+-- updated on 2026-12-13

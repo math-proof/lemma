@@ -1,0 +1,89 @@
+{
+  "lean": "  (θ r[k] c[k]).rotary *ᵥ x ＝\n    x * (Fin.append (θ r[k] c[k]) (θ r[k] c[k])).cos\n    + Fin.append (-x[d:]) x[:d] * (Fin.append (θ r[k] c[k]) (θ r[k] c[k])).sin",
+  "regex": [
+    "HEqual(MulVec(Rotary_)_)(AddMulS__)",
+    "HEqual(MulVec(Rotary_)_)(Add(Mul_(Cos(Append__)))(Mul(Append(Neg(Get_(Slice_)))(Get_(Slice_)))(Sin(Append__))))"
+  ],
+  "suggestion": [
+    "HEqualMulVecRotary",
+    "HEqual_AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend"
+  ],
+  "json": {
+    "HEqual": [
+      {
+        "MulVec": [
+          {
+            "Rotary": [
+              "_"
+            ]
+          },
+          "$1"
+        ]
+      },
+      {
+        "Add": [
+          {
+            "Mul": [
+              "$1",
+              {
+                "Cos": [
+                  {
+                    "Append": [
+                      "_",
+                      "_"
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "Mul": [
+              {
+                "Append": [
+                  {
+                    "Neg": [
+                      {
+                        "Get": [
+                          "$1",
+                          {
+                            "Slice": [
+                              "$2",
+                              ""
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "Get": [
+                      "$1",
+                      {
+                        "Slice": [
+                          "",
+                          "$2"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "Sin": [
+                  {
+                    "Append": [
+                      "_",
+                      "_"
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "Rotary _ *ᵥ f₁ ＝ f₁ * Cos (_ ++ _) + (-f₁[f₂:] ++ f₁[:f₂]) * Sin (_ ++ _)"
+}

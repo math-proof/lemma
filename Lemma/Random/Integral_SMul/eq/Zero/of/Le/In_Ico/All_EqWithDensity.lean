@@ -42,7 +42,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (t n : ℕ)
   (h₀ : γ ∈ Set.Ico 0 1)
@@ -53,12 +52,14 @@ private lemma main
   (hVm : ∀ k, Measurable (M.V θ γ k))
   (ψ : 𝒮 → 𝒜 → ℝ)
   (hψ : StronglyMeasurable (Function.uncurry ψ))
-  (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms) :
 -- imply
   ∫ ω, (r (n + 1) ω + γ * M.V θ γ (n + 1 + 1) (s (n + 1 + 1) ω) - M.V θ γ (n + 1) (s (n + 1) ω)) *
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   classical
   obtain ⟨Ms, hMs⟩ := hMs
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
@@ -127,7 +128,7 @@ private lemma main
   have hr_bd : ∀ᵐ ω ∂(M θ), ∀ j, |r j ω| ≤ |R| := by
     have hcl : ∀ j,
         r j =ᵐ[M θ] fun ω => clip (ω j).1 (-R) R := fun j =>
-      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ j
+      MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M)  θ j
     have hcl' : ∀ᵐ ω ∂(M θ), ∀ j,
         r j ω = clip (ω j).1 (-R) R :=
       (ae_all_iff (ι := ℕ)).mpr hcl
@@ -184,7 +185,7 @@ private lemma main
         Gh (Preorder.frestrictLe n ω) * clip (ω (n + 1)).1 (-R) R +
           γ * (Gh (Preorder.frestrictLe n ω) * fV2 (ω (n + 2))) -
           Gh (Preorder.frestrictLe n ω) * fV1 (ω (n + 1)) := by
-    filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M) hR θ (n + 1),
+    filter_upwards [MEq_Clip.of.All_Eq.All_EqWithDensity h₁ (M := M)  θ (n + 1),
       hVbd] with ω hω hVb
     have hGω : Gh (Preorder.frestrictLe n ω) = ψ (s t ω) (a t ω) := rfl
     have hclipV : ∀ (x : ℝ), |x| ≤ BV → clip x (-BV) BV = x := fun x hx => by
@@ -220,7 +221,7 @@ private lemma main
   -- existing V0 Bellman identity for Kf.
   have hVV0 : ∀ k, (fun ω => M.V θ γ k (s k ω)) =ᵐ[M θ]
       (fun ω => M.V0 R θ γ (s k ω)) := fun k =>
-    (hV_ae k).trans (MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity (M := M) h₀ h₁ hπ hR θ k).symm
+    (hV_ae k).trans (MEq_V0.of.In_Ico.All_Eq.All_EqWithDensity (M := M) h₀ h₁ hπ θ k).symm
   let fV : ℝ × 𝒮 × 𝒜 → ℝ := fun w => M.V0 R θ γ w.2.1
   have hfV : StronglyMeasurable fV :=
     ((MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ).comp
@@ -319,4 +320,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

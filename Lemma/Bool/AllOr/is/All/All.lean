@@ -6,7 +6,7 @@ import Initialize.Tactic.Attr.Basic
 attribute generated:
 - [path](?lemma=Bool.AllOr.is.All.All)
 - [comm](?lemma=Bool.All.All.is.AllOr)
-- [mp](?lemma=Bool.All.All.of.AllOr)
+- [mp](?lemma=Nat.All.All.All)
 - [mpr](?lemma=Bool.AllOr.of.All.All)
 -/
 @[path, comm, mp, mpr]
@@ -20,3 +20,4 @@ private lemma main
 
 
 -- created on 2025-08-04
+-- updated on 2026-12-13

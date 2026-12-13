@@ -214,7 +214,6 @@ private lemma main
   {t : ℕ}
   {sₜ : 𝒮}
   {θ : Θ}
-  {R : ℝ}
 -- given
   (hγ : γ ∈ Set.Ico 0 1)
   (h₀ : ∀ t, (· t) = (r t, s t, a t))
@@ -223,9 +222,9 @@ private lemma main
   (h₂ : sup[sₜ] (∫ u, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ u‖) ∂ReferenceMeasure.measure) < ∞)
   (hBdd : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖))
   (hIntg : ∀ sₜ, Integrable (fun aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)) ReferenceMeasure.measure)
-  (h₃ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+  (h₃ : (M θ).real (s t ⁻¹' {sₜ}) ≠ 0) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   fderiv ℝ (fun θ' => M.V θ' γ t sₜ) θ =
     ∫ u, (M.rkd R sₜ u + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, u))) •
       fderiv ℝ (fun θ' => M.prob θ' sₜ u) θ ∂ReferenceMeasure.measure +
@@ -233,9 +232,13 @@ private lemma main
         ∫ y, fderiv ℝ (fun θ' => M.V θ' γ (t + 1) y) θ ∂(M.trans (sₜ, u)))
           ∂ReferenceMeasure.measure := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have h₂fderiv := h₂
   rw [Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
-    (M := M) hγ h₀ hπ h₁ h₂fderiv hBdd hIntg h₃ hR]
+    (M := M) hγ h₀ hπ h₁ h₂fderiv hBdd hIntg h₃]
   rw [bellmanFderivClosed (M := M) (R := R) h₁ h₂ hBdd hIntg hγ hπ sₜ θ]
   congr 1
   refine congrArg (fun z => γ • z) ?_
@@ -293,9 +296,9 @@ private lemma main
       RealPreimageS_succ (M := M) h₀ h₃ hμ
     have hfd :=
       Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
-        (M := M) hγ h₀ hπ h₁ h₂fderiv hBdd hIntg hy hR
-    simp [FV0, FV, hfd]
+        (M := M) hγ h₀ hπ h₁ h₂fderiv hBdd hIntg hy
+    simp [FV0, FV, hfd, R]
 
 
 -- created on 2026-11-13
--- updated on 2026-12-11
+-- updated on 2026-12-13

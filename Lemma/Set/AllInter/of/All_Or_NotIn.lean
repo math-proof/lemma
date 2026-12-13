@@ -1,5 +1,5 @@
 import Def.Tactic.Logic.Part4
-import Lemma.Bool.All.of.All_Or_Not
+import Lemma.Set.All.All_Or_NotIn
 import Lemma.Set.NotIn_Inter.of.OrNotSIn
 import Lemma.Bool.OrOr.is.Or_Or
 import Lemma.Bool.Imp.is.Or_Not
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   ∀ x ∈ A ∩ B, f x := by
 -- proof
-  apply All.of.All_Or_Not
+  apply All.All_Or_NotIn.of_or_notin
   intro e
   mpr [NotIn_Inter.of.OrNotSIn]
   rw [Or.comm (a := e ∉ A)]

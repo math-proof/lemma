@@ -15,18 +15,17 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ j, ‖r j ω + γ * M.V0 R θ γ (s (j + 1) ω) - M.V0 R θ γ (s j ω)‖ ≤
     (3 / (1 - γ) - 1) * |R| := by
 -- proof
-  exact AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity h₀ h₁ hR θ
+  exact AeNormSub.le.DeltaBound.of.In_Ico.All_EqWithDensity h₀ h₁ θ
 
 
 -- created on 2026-10-21
--- updated on 2026-11-18
+-- updated on 2026-12-13

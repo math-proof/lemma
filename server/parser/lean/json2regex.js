@@ -9,6 +9,10 @@
  *   it is not a hole: `{"Get":["_","0"]}` → `Get_(0)`, `{"Card":["_"]}` → `Card_`.
  * - `{"Get":[obj, {Slice: [lo, hi]}]}` keeps both constructors; the empty lower
  *   bound of `s[:k]` is dropped, so it becomes `Get_(Slice_)`.
+ * - A bare array is a headless JSON node: a compound-head application spine
+ *   `[headJson, …rest]` (see `LeanArgsSpaceSeparated.toJSON`) or a list such as
+ *   a comma-separated body (`LeanArgs.toJSON`), so it renders as one hole `_`;
+ *   a named application is `{Head: [args…]}` and keeps `Head`.
  *
  * Big operators ignore the binder/domain entirely (see `stripBinderDomains`), so
  * De Bruijn indices and the membership/type annotation never reach a suggestion.
@@ -34,10 +38,9 @@ function convert(node, format = regexFormat) {
     if (node === "") return "";
     if (isHole(node)) return null;
     if (typeof node === "string") return format.literal(node);
-    if (Array.isArray(node)) {
-        const parts = node.map((item) => convert(item, format)).filter((s) => s != null && s !== "");
-        return parts.length ? format.join(parts) : null;
-    }
+    // A bare array is a headless node (compound-head spine or comma list): it
+    // has no head name, so it is one hole.
+    if (Array.isArray(node)) return null;
     const entries = Object.entries(node);
     if (entries.length !== 1) return null;
     const [head, args0] = entries[0];

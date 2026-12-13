@@ -20,20 +20,23 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hπ : ∀ θ, Measurable (fun z : 𝒮 × 𝒜 => M.prob θ z.1 z.2))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ x, M.V0 R θ γ x ∂M.init.toMeasure =
     ∑' t, γ ^ t * ∫ ω, r t ω ∂(M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   have hW : ∀ t, ∫ ω, r t ω ∂(M θ) =
     ∫ x, M.Wkd R θ t x ∂M.init.toMeasure := fun t =>
-    Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₁ hR θ t
+    Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₁ θ t
   simp_rw [hW]
   have hmeas : ∀ t, Measurable (M.Wkd R θ t) := fun t =>
     MeasurableWkd.All_MeasurableFun_Prob hπ R θ t
@@ -73,4 +76,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

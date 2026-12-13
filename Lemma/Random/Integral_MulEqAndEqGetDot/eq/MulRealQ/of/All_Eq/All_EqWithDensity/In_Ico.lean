@@ -23,11 +23,9 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ)
   (sₜ : 𝒮)
@@ -37,6 +35,9 @@ private lemma main
       ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ) =
     (M θ).real (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) * M.Q θ γ t sₜ aₜ := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg (·.1) (congrFun (h₁ t) ω)).symm
@@ -79,7 +80,7 @@ private lemma main
     by_cases hω : ω ∈ B <;> simp [hω, Set.indicator]
   have hbound : ∀ᵐ ω ∂(M θ),
       ‖G ω‖ ≤ (1 - γ)⁻¹ * |R| := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M) hR θ] with ω h
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity h₁ (M := M)  θ] with ω h
     have hb : ∀ k, ‖γ ^ k * r (t + k) ω‖ ≤ γ ^ k * |R| := fun k => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h₀.1]
       exact mul_le_mul_of_nonneg_left (h (t + k)) (pow_nonneg h₀.1 k)
@@ -126,4 +127,4 @@ private lemma main
     rw [← hι1, hQ, hcond, ← mul_assoc, mul_inv_cancel₀ hQA, one_mul]
 
 -- created on 2026-11-14
--- updated on 2026-11-18
+-- updated on 2026-12-13

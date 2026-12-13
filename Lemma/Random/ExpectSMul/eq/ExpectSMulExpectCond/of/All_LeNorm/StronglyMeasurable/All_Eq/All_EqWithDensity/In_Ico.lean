@@ -29,13 +29,11 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hψ : StronglyMeasurable (Function.uncurry ψ))
   (hC : ∀ y u, ‖ψ y u‖ ≤ C)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (θ : Θ)
   (t : ℕ) :
 -- imply
@@ -52,6 +50,9 @@ private lemma main
     𝔼[s, a : M θ](
       𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s[t], a[t]) • ψ (s t) (a t)) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
   intro _ _ _
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
   set BG : ℝ := (1 - γ)⁻¹ * |R|
@@ -66,12 +67,12 @@ private lemma main
     intro ω
     simp [G, Dot.dot, Function.hPow_apply, id_eq, Function.getSliceFrom]
   have hGbd : ∀ᵐ ω ∂(M θ), ‖G ω‖ ≤ BG := by
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ hR θ] with ω hrω
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ] with ω hrω
     have hsum : Summable fun k => γ ^ k * |R| :=
       (summable_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|
     have hle : ∀ k, ‖γ ^ k * r (t + k) ω‖ ≤ γ ^ k * |R| := fun k => by
       rw [norm_mul, norm_pow, Real.norm_of_nonneg h₀.1]
-      exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs] using hrω (t + k))
+      exact mul_le_mul_of_nonneg_left (by simpa [Real.norm_eq_abs, R] using hrω (t + k))
         (pow_nonneg h₀.1 k)
     have hsn : Summable fun k => ‖γ ^ k * r (t + k) ω‖ :=
       Summable.of_nonneg_of_le (fun k => norm_nonneg _) hle hsum
@@ -185,4 +186,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-12-12
+-- updated on 2026-12-13

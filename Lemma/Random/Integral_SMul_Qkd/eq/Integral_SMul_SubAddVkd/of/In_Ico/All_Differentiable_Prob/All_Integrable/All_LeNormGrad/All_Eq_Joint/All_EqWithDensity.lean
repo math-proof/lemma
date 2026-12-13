@@ -29,14 +29,17 @@ private lemma integral_rkd_smul
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
   {ψ : 𝒮 → 𝒜 → Θ →L[ℝ] ℝ}
-  {R : ℝ}
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
   (hψ : StronglyMeasurable (Function.uncurry ψ))
   (hMs : ∀ y u, ‖ψ y u‖ ≤ Ms)
   (t : ℕ) :
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, r t ω • ψ (s t ω) (a t ω) ∂(M θ) =
     ∫ ω, M.rkd R (s t ω) (a t ω) • ψ (s t ω) (a t ω) ∂(M θ) := by
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₁ t) ω)).symm
   obtain rfl : a = fun t ω ↦ (ω t).2.2 :=
@@ -48,7 +51,7 @@ private lemma integral_rkd_smul
   set a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω ↦ (ω t).2.2
   have h₁' : ∀ t, (· t) = (r t, s t, a t) := fun t => funext fun ω => by
     simp only [r, s, a, JointRandomSymbol]
-  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁' hR θ t
+  have hclip := MEq_Clip.of.All_Eq.All_EqWithDensity (M := M) h₁'  θ t
   have hf : StronglyMeasurable fun z : ℝ × 𝒮 × 𝒜 =>
       clip z.1 (-R) R • ψ z.2.1 z.2.2 :=
     (((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable).smul
@@ -239,7 +242,6 @@ private lemma main
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
-  {R : ℝ}
 -- given
   (h₀ : γ ∈ Set.Ico 0 1)
   (h₁ : ∀ t, (· t) = (r t, s t, a t))
@@ -250,15 +252,19 @@ private lemma main
   (hφ : StronglyMeasurable
     (fun z : 𝒮 × 𝒜 => fderiv ℝ (fun θ' => Real.log (M.prob θ' z.1 z.2)) θ))
   (hMs : ∀ y u, ‖fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ‖ ≤ Ms)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1)
   (t : ℕ) :
 -- imply
+  let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, (M.rkd R (s t ω) (a t ω) +
       γ * ∫ y, M.V0 R θ γ y ∂(M.trans (s t ω, a t ω))) •
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) =
     ∫ ω, (r t ω + γ * M.V0 R θ γ (s (t + 1) ω) - M.V0 R θ γ (s t ω)) •
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) := by
 -- proof
+  set R := M.toStochasticMDP.reward_bdd.choose
+  have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
+    M.toStochasticMDP.reward_bdd.choose_spec
+  dsimp only
   classical
   set ψ : 𝒮 → 𝒜 → Θ →L[ℝ] ℝ := fun y u =>
     fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ
@@ -272,7 +278,7 @@ private lemma main
       ∫ ω, M.V0 R θ γ (s t ω) • ψ (s t ω) (a t ω) ∂(M θ) = 0 :=
     Integral_SMul.eq.Zero.of.All_Differentiable_Prob.All_Integrable.All_LeNormGrad.All_Eq_Joint.All_EqWithDensity
       (M := M) (θ := θ) h₁ h₂ h₃ hBdd (M.V0 R θ γ) hmeasV (fun y => by simpa [Real.norm_eq_abs] using hBV y) hφ hMs t
-  have hrkd := integral_rkd_smul (M := M) (θ := θ) (Ms := Ms) hR h₁ hψ hMs t
+  have hrkd := integral_rkd_smul (M := M) (θ := θ) (Ms := Ms) h₁ hψ hMs t
   have hVsucc := integral_Vkd_succ_smul (M := M) (θ := θ) (γ := γ) (Ms := Ms) (BV := BV)
     h₁ hπ hψ hMs hBV t
   have hIntR : Integrable (fun ω => r t ω • ψ (s t ω) (a t ω)) (M θ) := by
@@ -282,7 +288,7 @@ private lemma main
           ((Random.Measurable.of.All_Eq.snd.fst h₁ t).prodMk
             (Random.Measurable.of.All_Eq.snd.snd h₁ t)))).aestronglyMeasurable
       (|R| * Ms) ?_
-    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ hR θ] with ω hr
+    filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ] with ω hr
     rw [norm_smul]
     exact mul_le_mul (hr t) (hMs (s t ω) (a t ω)) (norm_nonneg _)
       ((norm_nonneg _).trans (hr t))
@@ -397,4 +403,4 @@ private lemma main
       simp only [Pi.smul_apply, integral_smul]
 
 -- created on 2026-10-20
--- updated on 2026-12-12
+-- updated on 2026-12-13

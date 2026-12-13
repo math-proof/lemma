@@ -7,7 +7,7 @@
 - That build writes `dist/vue/pages.js`, `dist/vue/codemirror.js`, one chunk per page under `dist/vue/chunks/*.js`, and `dist/vue/assets/style.css`. Pages load `dist/vue/pages.js`.
 - `client/parser/markdown.js`, `xml.js`, and `newline.js` are the markdown parser the Vue pages import. They use `server/parser/node.js` for the shared node base. The `lemma` process does not load them.
 - After any change to a `client/components/*.vue` file or to `client/parser/`, run `npm run build:vue` again before the change is done. A source edit that is not rebuilt is invisible on the site.
-- Everything else is inherited from the parent [md](../AGENTS.md).
+- Everything else is inherited from the parent [lean](../AGENTS.md).
 
 ## VS Code asset references
 

@@ -17,7 +17,7 @@ private lemma main
   [CountableMeasure 𝒜] [MeasurableSingletonClass 𝒜] [Fintype 𝒜]
   {M : Model Θ 𝒮 𝒜} [StochasticPolicy M.toPolicy] [Model.HasMeasurableEnv M]
   {θ : Θ}
-  {γ ℓ R : ℝ}
+  {γ ℓ : ℝ}
   {r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ}
   {s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮}
   {a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜}
@@ -27,8 +27,7 @@ private lemma main
   (h₁ : ∀ («\sf{s}» : ℕ → 𝒮) («\sf{a}» : ℕ → 𝒜),
     Differentiable ℝ (fun θ => (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ)))
   (h₂ : sup[θ, «\sf{s}» : ℕ → 𝒮, «\sf{a}» : ℕ → 𝒜]
-    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ)‖ < ∞)
-  (hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1) :
+    ‖∇[θ] (ℙ[M θ](a[0] = «\sf{a}»[0] | s[0] = «\sf{s}»[0]) : ℝ)‖ < ∞) :
 -- imply
   have : ∀ θ t, SinglePSpace (M θ) (a t, s t) := fun θ t =>
     h_factor.htr.singlePSpace_as (haj := h_factor.haj) θ t
@@ -93,8 +92,8 @@ private lemma main
     rintro _ ⟨κ, rfl⟩
     simpa using hC ⟨(κ, ((fun _ => x), (fun _ => u))), rfl⟩
   exact Grad_Expect.eq.Expect_DotPow_IdFun_SMulMulSub1_Dot_Fun_DotPow_RangeSubAddGet_SMul_Get_Get.All_Eq.LtSup_NormGrad_Infty.All_BddAbovePropertySetRangeFun.LtSup_Sum_SSupPropertySetRangeInfty.All_Differentiable.IsConditionalProbability.SubsetIco
-    h₀ h_factor hDiff hExistG hBdd hMs hR
+    h₀ h_factor hDiff hExistG hBdd hMs
 
 
 -- created on 2026-10-21
--- updated on 2026-12-12
+-- updated on 2026-12-13
