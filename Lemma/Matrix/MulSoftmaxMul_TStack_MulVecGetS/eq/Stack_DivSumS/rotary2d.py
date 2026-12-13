@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq.final = Eq[-3].subs(Eq[-1])
 
-    Eq << Tensor.Dot.eq.Add.of.Eq_Mul.Eq_Mul.Eq_Block.position_representation.plane.apply(*Eq[:3], K[t], r, c)
+    Eq << Matrix.HEqualMulVecRotaryGet_Get.apply(*Eq[:3], K[t], r, c)
 
     Eq << Eq[-1].subs(r[k], r[t] - r[i]).subs(c[k], c[t] - c[i])
 

@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(eq_theta_r, eq_theta_c, eq_R, xt, r, c):
     from Lemma.Matrix.MulT_Get.eq.Get_Sub.Ge.Ge import extract
     d_r, d_c, θ_r, θ_c, Rij, i, j, k = extract(eq_theta_r, eq_theta_c, eq_R)
