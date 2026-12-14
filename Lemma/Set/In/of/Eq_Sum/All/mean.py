@@ -96,7 +96,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.of.Cond.subst.apply(Eq.hypothesis, w[:n], w_)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=Eq[-2].rhs.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq[-2].rhs.lhs)
 
     Eq << Eq[-1].this.apply(Bool.Imp.swap)
 

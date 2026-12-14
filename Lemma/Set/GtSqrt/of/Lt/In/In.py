@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Real.GtSqrt_0.of.Gt_0.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq.x_contains, cond=Eq[-4].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq.x_contains, cond=Eq[-4].lhs)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

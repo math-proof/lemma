@@ -69,19 +69,19 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(boolalg.Or(Equal(b, 0) & Equal(c, 0) & Equal(d, 0) & Equal(f(x), 0), Equal(c, 0) & Equal(d, 0) & Equal(a, 0) & Equal(f(x), 1), Equal(a, 0) & Equal(b, 0) & Equal(d, 0) & Equal(f(x), 2), Equal(a, 0) & Equal(b, 0) & Equal(c, 0) & Equal(f(x), 3)))
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Equal(f(x), 0))
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 0))
 
     Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Equal(f(x), 1))
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 1))
 
     Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Equal(f(x), 2))
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 2))
 
     Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Equal(f(x), 3))
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 3))
 
     Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
 

@@ -28,7 +28,7 @@ def prove(Eq):
     e = Symbol(nonnegative=True)
     Eq << Set.AllSDiff.of.All.apply(Eq[1], Interval(a, b - e))
 
-    Eq << Bool.Imp.of.Cond.unbounded.apply(Eq[-1], e)
+    Eq << Bool.Imp.Cond.unbounded.apply(Eq[-1], e)
 
     e = Eq[-1].lhs.lhs
     Eq << Eq[-1].subs(e, b - c)

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, var=None):
     if var is None:
         var = self.wrt

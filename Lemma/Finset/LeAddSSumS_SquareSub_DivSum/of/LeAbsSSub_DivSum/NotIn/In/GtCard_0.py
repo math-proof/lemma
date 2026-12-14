@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Le.given.Eq)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-1] & Eq.suffice_eq
 
@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Int.Eq_0.of.Abs.le.Zero)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[2], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[2], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-1] & Eq[-2]
 
@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Ge_Add_1.of.Gt)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0] & Eq[1] & Eq[2], cond=Eq.ne.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0] & Eq[1] & Eq[2], cond=Eq.ne.lhs)
 
     Eq <<= Eq[-1] & Eq[-2]
 

@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Set.AllSDiff.of.All.apply(Eq[2], Interval(a, b, left_open=True, right_open=True))
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[1] & Eq[-1], cond=b > a)
+    Eq << Bool.Imp.Cond.apply(Eq[1] & Eq[-1], cond=b > a)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

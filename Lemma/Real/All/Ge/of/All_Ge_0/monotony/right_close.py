@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=a < b)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=a < b)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

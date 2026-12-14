@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Mul[~Binomial]).apply(Finset.Binom.eq.Div.Binom)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=t > 0)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=t > 0)
 
     Eq << Bool.All.of.All_Imp.apply(Eq[-1])
 

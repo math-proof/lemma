@@ -19,7 +19,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(All[x:domain](Derivative[x](f(x)) >= 0))
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=t < b)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=t < b)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

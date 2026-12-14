@@ -22,7 +22,7 @@ def prove(Eq):
     x = Eq[-1].variable
     Eq.is_negative, Eq.is_nonnegative = Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=U < 0)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=U >= 0)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=U >= 0)
 
     Eq << Bool.Imp_And.of.Cond.apply(Eq[1], cond=Eq[-1].lhs)
 

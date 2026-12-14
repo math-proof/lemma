@@ -125,7 +125,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(f[~Sum]).simplify()
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=Eq.induct1.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq.induct1.lhs)
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.Imp_Imp.And)
 
@@ -135,7 +135,7 @@ def prove(Eq):
 
     Eq.hypothesis = Eq[-1].this.find(GreaterEqual[Mul]) + w[n] * f(x[n])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Eq.induct1.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq.induct1.lhs)
 
     Eq << Eq[-1].this.find(Greater).apply(Bool.All.of.Cond, Eq[-1].find(Derivative).variable)
 
@@ -143,15 +143,15 @@ def prove(Eq):
 
     Eq << Element(x[n], domain, plausible=True)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=Eq[-2].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq[-2].lhs)
 
     Eq <<= Eq[-3] & Eq[-1]
 
-    Eq.suffices = Eq[-1].this.rhs.apply(Bool.Imp.of.Cond, cond=Eq.induct1.rhs.lhs)
+    Eq.suffices = Eq[-1].this.rhs.apply(Bool.Imp.Cond, cond=Eq.induct1.rhs.lhs)
 
     Eq << Element(x[i], domain, plausible=True)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=Eq.induct1.rhs.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq.induct1.rhs.lhs)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], index=1)
 
@@ -163,7 +163,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Set.In.of.Eq_Sum.All.mean)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[-1], cond=Eq.suffices.lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq.suffices.lhs)
 
     Eq <<= Eq.suffices & Eq[-1]
 

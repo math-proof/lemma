@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-1] & Eq[-2]
 
@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-1] & Eq[-2]
 

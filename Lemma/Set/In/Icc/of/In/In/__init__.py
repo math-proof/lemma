@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[1], cond=w<=0)
+    Eq << Bool.Imp.Cond.apply(Eq[1], cond=w<=0)
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[3], cond=w < 1)
 
@@ -44,11 +44,11 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=w >= 1)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=w >= 1)
 
     Eq << Eq.open_Interval.this.lhs.apply(Set.In.Icc.of.Lt.Gt, simplify=None)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0] & Eq[1], cond=Eq[-1].lhs)
+    Eq << Bool.Imp.Cond.apply(Eq[0] & Eq[1], cond=Eq[-1].lhs)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

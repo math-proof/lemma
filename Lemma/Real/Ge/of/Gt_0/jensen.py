@@ -34,13 +34,13 @@ def prove(Eq):
     x1 = fx1.arg
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=x0 <= x1)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=x0 <= x1)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=x0 <= x1)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Real.Ge.of.Le.Gt_0.jensen, w=w)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=x0 > x1)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=x0 > x1)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

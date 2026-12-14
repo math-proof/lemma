@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Set.Le.Le.of.In_Icc.apply(Eq[0])
 
-    Eq <<= Bool.Imp.of.Cond.apply(Eq[-2], cond=t > x), Bool.Imp.of.Cond.apply(Eq[-1], cond=t <= x)
+    Eq <<= Bool.Imp.Cond.apply(Eq[-2], cond=t > x), Bool.Imp.Cond.apply(Eq[-1], cond=t <= x)
 
     Eq <<= Bool.Imp_And.of.ImpAnd.apply(Eq[-2]), Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

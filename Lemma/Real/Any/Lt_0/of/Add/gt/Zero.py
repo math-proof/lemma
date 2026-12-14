@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=Equal(a, 0))
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(a, 0))
 
     Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
 

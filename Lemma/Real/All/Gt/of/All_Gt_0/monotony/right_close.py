@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[0], cond=a < b)
+    Eq << Bool.Imp.Cond.apply(Eq[0], cond=a < b)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

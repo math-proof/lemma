@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq.case0.this.apply(Bool.IffImpSAndEq)
 
-    Eq << Bool.Imp.of.Cond.apply(Eq[1], cond=x > 0)
+    Eq << Bool.Imp.Cond.apply(Eq[1], cond=x > 0)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 
