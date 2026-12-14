@@ -99,7 +99,7 @@ def prove(Eq):
 
     Eq << Eq.hypothesis.subs(m, n)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], 1)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], 1)
 
 
 

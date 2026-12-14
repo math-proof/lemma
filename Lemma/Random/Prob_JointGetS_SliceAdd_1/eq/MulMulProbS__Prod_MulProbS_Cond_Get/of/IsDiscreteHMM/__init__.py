@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1])
+    Eq << Bool.All.All_OrNot.apply(Eq[-1])
 
     _, Eq.y_nonzero_assumption = Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq.xy_nonzero_assumption)
 
@@ -117,7 +117,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1])
+    Eq << Bool.All.All_OrNot.apply(Eq[-1])
 
     Eq <<= Eq[-1] & Eq.first
 

@@ -25,9 +25,9 @@ def prove(Eq):
 
     Eq << Bool.Or_Not.of.All.apply(Eq[0])
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], pivot=1, wrt=x)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], pivot=1, wrt=x)
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.of.All_OrNot, pivot=1, wrt=y)
+    Eq << Eq[-1].this.expr.apply(Bool.All.All_OrNot, pivot=1, wrt=y)
 
 
 if __name__ == '__main__':

@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << apply(All[x:A, y:B](f(x, y) > 0))
 
-    Eq << Eq[1].this.expr.apply(Bool.All.of.All_OrNot, pivot=1)
+    Eq << Eq[1].this.expr.apply(Bool.All.All_OrNot, pivot=1)
 
 
 if __name__ == '__main__':

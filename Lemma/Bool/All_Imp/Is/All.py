@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq.suffice.this.lhs.apply(Bool.Or.of.ImpNot)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.of.All_OrNot, pivot=1, wrt=n)
+    Eq << Eq[-1].this.lhs.apply(Bool.All.All_OrNot, pivot=1, wrt=n)
 
     Eq << Eq.necessary.this.rhs.apply(Bool.Imp.given.Or_Not)
 

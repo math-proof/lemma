@@ -69,7 +69,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Set.NotInAdd.of.NotIn, 1)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], 1)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], 1)
 
     Eq << Bool.UFn.of.UFn.Eq.apply(Eq[-1].reversed, Eq[-5])
 

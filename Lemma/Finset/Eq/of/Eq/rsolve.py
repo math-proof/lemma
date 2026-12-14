@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(n, k)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], 1)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], 1)
 
     Eq << Fin.Sum.of.All_Eq.apply(Eq[-1], (k, 0, n))
 

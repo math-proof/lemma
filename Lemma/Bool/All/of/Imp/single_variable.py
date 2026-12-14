@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.Or.of.ImpNot.apply(Eq[0])
 
-    Eq << Eq[-1].apply(Bool.All.of.All_OrNot, pivot=1)
+    Eq << Eq[-1].apply(Bool.All.All_OrNot, pivot=1)
 
 
 if __name__ == '__main__':

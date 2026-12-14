@@ -108,7 +108,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Nat.Eq.of.Ge.In_Icc)
 
-    Eq.all_ne = Bool.All.of.All_OrNot.apply(Eq[-1], wrt=x)
+    Eq.all_ne = Bool.All.All_OrNot.apply(Eq[-1], wrt=x)
 
     Eq << Eq.ou.apply(Bool.AndAllSSetOf.of.All, cond=x < S.One / 4)
 
@@ -118,7 +118,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], wrt=x)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], wrt=x)
 
     Eq <<= Eq.all_ne & Eq[-1]
 

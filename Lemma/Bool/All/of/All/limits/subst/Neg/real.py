@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotInAdd.of.NotIn, c)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], pivot=1, wrt=x)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], pivot=1, wrt=x)
 
 
 

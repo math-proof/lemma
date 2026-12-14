@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Int.NotInSub.of.NotIn_Icc, 1)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], pivot=1, wrt=n)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], pivot=1, wrt=n)
 
 
 if __name__ == '__main__':

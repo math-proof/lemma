@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_Imp.apply(Eq[-1])
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.of.All_OrNot, 1)
+    Eq << Eq[-1].this.expr.apply(Bool.All.All_OrNot, 1)
 
 
 

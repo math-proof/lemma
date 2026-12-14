@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(_k, k)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], 1)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], 1)
 
     Eq << Eq[-3].this.lhs.subs(Eq[-1])
 

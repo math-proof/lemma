@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[0].apply(Bool.Or_Not.of.Imp)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], pivot=1, wrt=n)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], pivot=1, wrt=n)
 
 
 if __name__ == '__main__':

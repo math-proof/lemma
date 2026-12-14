@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(All).apply(Bool.Cond.of.All.subst, x, n(i))
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[-1], 1)
+    Eq << Bool.All.All_OrNot.apply(Eq[-1], 1)
 
 
 

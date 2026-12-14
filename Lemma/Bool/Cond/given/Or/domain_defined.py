@@ -18,7 +18,7 @@ def prove(Eq):
     x = Symbol(shape=(n,), real=True, given=True)
     Eq << apply(x[i] > 0, wrt=i)
 
-    Eq << Bool.All.of.All_OrNot.apply(Eq[1], pivot=1)
+    Eq << Bool.All.All_OrNot.apply(Eq[1], pivot=1)
 
 
 
