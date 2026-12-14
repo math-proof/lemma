@@ -4,7 +4,6 @@ import Instance.Analysis.SpecialFunctions.Exponential
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
-import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Syntax.LinearAlgebra.Matrix.Notation
 import Syntax.LinearAlgebra.Matrix.Pow
 import Theorem.Matrix.EqGet.Type
@@ -421,4 +420,4 @@ private lemma rotary3d
 
 
 -- created on 2026-11-21
--- updated on 2026-12-13
+-- updated on 2026-12-14

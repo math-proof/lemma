@@ -884,7 +884,10 @@ function renderLemmaCode(res, code, module, userSegment) {
 async function resolveTheoremPath(input) {
   const raw = String(input ?? '').trim();
   if (!raw) return null;
-  const cleaned = raw.replace(/[\\/]+$/, '');
+  const wslPath = process.platform === 'linux'
+    ? /^\/{2,}(?:wsl\.localhost|wsl\$)\/[^/]+(\/.*)$/i.exec(raw.replace(/\\/g, '/'))
+    : null;
+  const cleaned = (wslPath?.[1] ?? raw).replace(/[\\/]+$/, '');
   if (!cleaned.endsWith('.lean')) {
     const absModule = moduleToRepoLeanPath(cleaned);
     if (absModule && fileExists(absModule)) return absModule;

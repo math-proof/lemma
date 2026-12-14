@@ -1,29 +1,31 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.ArithmeticGeometry.code.CurveMorphisms
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.ArithmeticGeometry.code.CurveMorphisms
 open AlgebraicGeometry CategoryTheory TopologicalSpace Order Set
 
+
+public abbrev SmoothProjectiveCurve.morphism_isClosedMap
+  {C Y : Scheme} [SmoothProjectiveCurve C]
+  {f : C ⟶ Y} :
+-- imply
+  IsClosedMap f.base := by
+-- proof
+  exact @Scheme.Hom.isClosedMap C Y f
+    (SmoothProjectiveCurve.morphism_universallyClosed f)
 
 /--
 [SmoothProjectiveCurve.morphism_isClosedMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveMorphisms.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurve.morphism_isClosedMap
-  {C : Scheme}
-  [SmoothProjectiveCurve C]
-  {Y : Scheme}
+private lemma main
+  {C Y : Scheme} [SmoothProjectiveCurve C]
   {f : C ⟶ Y} :
 -- imply
-  IsClosedMap f.base := by
+  IsClosedMap f.base :=
 -- proof
-  haveI := morphism_universallyClosed f
-  exact Scheme.Hom.isClosedMap f
+  SmoothProjectiveCurve.morphism_isClosedMap (f := f)
 
-/--
-[irreducible_closed_eq_univ_of_not_subsingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveMorphisms.lean)
--/
-@[path]
-lemma irreducible_closed_eq_univ_of_not_subsingleton
+public abbrev irreducible_closed_eq_univ_of_not_subsingleton
   [TopologicalSpace Y]
   [T0Space Y]
   [IrreducibleSpace Y]
@@ -57,60 +59,92 @@ lemma irreducible_closed_eq_univ_of_not_subsingleton
     intro z hz
     have hle : closure ({z} : Set Y) ⊆ S :=
       closure_minimal (singleton_subset_iff.mpr hz) hS_closed
-    exact le_antisymm hle (by
-      by_contra h
-      exact hall z hz ⟨hle, h⟩)
+    apply le_antisymm hle
+    by_contra h
+    exact hall z hz ⟨hle, h⟩
   exact hne (Inseparable.eq ((inseparable_iff_closure_eq).mpr
     ((hcl_eq x hx).trans (hcl_eq y hy).symm)))
+
+/--
+[irreducible_closed_eq_univ_of_not_subsingleton](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveMorphisms.lean)
+-/
+@[path]
+private lemma irreducible_closed_eq_univ_of_not_subsingleton_path
+  [TopologicalSpace Y]
+  [T0Space Y]
+  [IrreducibleSpace Y]
+  {S : Set Y}
+-- given
+  (d : topologicalKrullDim Y ≤ 1)
+  (i : IsIrreducible S)
+  (c : IsClosed S)
+  (h : ¬ S.Subsingleton) :
+-- imply
+  S = Set.univ :=
+-- proof
+  irreducible_closed_eq_univ_of_not_subsingleton d i c h
+
+public abbrev SmoothProjectiveCurve.morphism_constant_or_surjective
+  {C₁ C₂ : Scheme} [SmoothProjectiveCurve C₁] [SmoothProjectiveCurve C₂]
+  {φ : C₁ ⟶ C₂} :
+-- imply
+  IsConstantMorphism φ ∨ Function.Surjective φ.base := by
+-- proof
+  obtain ⟨x₀⟩ := SmoothProjectiveCurve.nonempty (C := C₁)
+  if h : (range φ.base).Subsingleton then
+    exact Or.inl ⟨φ.base x₀, fun x => h ⟨x, rfl⟩ ⟨x₀, rfl⟩⟩
+  else
+    right
+    rw [← Set.range_eq_univ]
+    apply irreducible_closed_eq_univ_of_not_subsingleton (le_of_eq krullDim_eq)
+    ·
+      rw [← image_univ]
+      exact (IrreducibleSpace.isIrreducible_univ C₁).image φ.base
+        (Scheme.Hom.continuous φ).continuousOn
+    ·
+      rw [← image_univ]
+      exact SmoothProjectiveCurve.morphism_isClosedMap (f := φ) Set.univ isClosed_univ
+    · exact h
 
 /--
 [SmoothProjectiveCurve.morphism_constant_or_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveMorphisms.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurve.morphism_constant_or_surjective
-  {C₁ C₂ : Scheme}
-  [SmoothProjectiveCurve C₁]
-  [SmoothProjectiveCurve C₂]
+private lemma morphism_constant_or_surjective_path
+  {C₁ C₂ : Scheme} [SmoothProjectiveCurve C₁] [SmoothProjectiveCurve C₂]
   {φ : C₁ ⟶ C₂} :
 -- imply
-  IsConstantMorphism φ ∨ Function.Surjective φ.base := by
+  IsConstantMorphism φ ∨ Function.Surjective φ.base :=
 -- proof
-  by_cases h : (range φ.base).Subsingleton
-  ·
-    left
-    obtain ⟨x₀⟩ := SmoothProjectiveCurve.nonempty (C := C₁)
-    exact ⟨φ.base x₀, fun x => h ⟨x, rfl⟩ ⟨x₀, rfl⟩⟩
-  ·
-    right
-    have hclosed_range : IsClosed (range φ.base) := by
-      rw [← image_univ]
-      exact SmoothProjectiveCurve.morphism_isClosedMap φ _ isClosed_univ
-    have hirred_range : IsIrreducible (range φ.base) := by
-      rw [← image_univ]
-      exact (IrreducibleSpace.isIrreducible_univ C₁).image φ.base
-        (Scheme.Hom.continuous φ).continuousOn
-    have hdim : topologicalKrullDim C₂ ≤ 1 := le_of_eq krullDim_eq
-    have hrange_eq : range φ.base = Set.univ :=
-      irreducible_closed_eq_univ_of_not_subsingleton hdim hirred_range hclosed_range h
-    exact fun y => by rw [← mem_range]; simp [hrange_eq]
+  SmoothProjectiveCurve.morphism_constant_or_surjective (φ := φ)
+
+public abbrev SmoothProjectiveCurve.rationalMap_constant_or_surjective
+  {C₁ C₂ : Scheme} [SmoothProjectiveCurve C₁] [SmoothProjectiveCurve C₂]
+  {φ : C₁ ⤏ C₂}
+  {f : C₁ ⟶ C₂}
+-- given
+  (_ : f.toRationalMap = φ) :
+-- imply
+  IsConstantMorphism f ∨ Function.Surjective f.base :=
+-- proof
+  SmoothProjectiveCurve.morphism_constant_or_surjective (φ := f)
 
 /--
 [SmoothProjectiveCurve.rationalMap_constant_or_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/ArithmeticGeometry/code/CurveMorphisms.lean)
 -/
 @[path]
-lemma SmoothProjectiveCurve.rationalMap_constant_or_surjective
-  {C₁ C₂ : Scheme}
-  [SmoothProjectiveCurve C₁]
-  [SmoothProjectiveCurve C₂]
+private lemma rationalMap_constant_or_surjective_path
+  {C₁ C₂ : Scheme} [SmoothProjectiveCurve C₁] [SmoothProjectiveCurve C₂]
   {φ : C₁ ⤏ C₂}
   {f : C₁ ⟶ C₂}
 -- given
-  (_hf : f.toRationalMap = φ) :
+  (h : f.toRationalMap = φ) :
 -- imply
   IsConstantMorphism f ∨ Function.Surjective f.base :=
 -- proof
-  morphism_constant_or_surjective f
-/-- (Corollary 18.7) The unique morphism extending a rational map between smooth projective curves is either constant or surjective. -/
+  SmoothProjectiveCurve.rationalMap_constant_or_surjective (φ := φ) (f := f) h
+/- (Corollary 18.7) The unique morphism extending a rational map between smooth projective curves is either constant or surjective. -/
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-14

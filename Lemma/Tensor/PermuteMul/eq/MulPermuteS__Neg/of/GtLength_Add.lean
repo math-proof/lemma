@@ -7,7 +7,7 @@ import Lemma.Tensor.GetPermute__Neg.as.Permute__Neg_Get.of.GtGet_0.LtAdd_1Length
 import Lemma.Tensor.PermuteTailMul.eq.MulPermuteTailS
 import Lemma.Tensor.SEqMulS.of.SEq.SEq
 import Lemma.Tensor.SEqPermuteS.of.SEq.Eq.Eq.GtLength
-open Bool List Nat Tensor Vector
+open Bool List Nat Tensor Vector Fin
 set_option maxHeartbeats 250000
 
 
@@ -108,9 +108,8 @@ private lemma main
     simp [GetMul.eq.MulGetS.of.GtGet_0.GtLength_0.fin _ h_t] at h_AB
     have := SEqPermuteS.of.SEq.Eq.Eq.GtLength (s := s) (i := i + d + 1) (i' := i + 1 + d) (d := -d) (d' := -d) (by omega) (by omega) (by omega) (by rfl) (A := A * B)
     have := SEqGetS.of.SEq.GtLength.fin (i := t) (by rwa [LengthPermute__Neg.eq.Get_0.of.Gt (by simp)]) this
-    have h_AB := this.symm.trans h_AB
-    exact h_AB.symm
+    exact (this.symm.trans h_AB).symm
 
 
 -- created on 2025-12-02
--- updated on 2026-10-26
+-- updated on 2026-12-14

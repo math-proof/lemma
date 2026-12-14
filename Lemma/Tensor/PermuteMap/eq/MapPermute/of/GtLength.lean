@@ -4,9 +4,14 @@ import Lemma.Tensor.GetMap.eq.MapGet
 import Lemma.Tensor.GetPermute.as.PermuteGet.of.GtGet_0.LtAdd_1Length
 import Lemma.Tensor.MapCast.as.Map.of.Eq
 import Lemma.Tensor.PermuteHeadMap.eq.MapPermuteHead
-open Bool List Nat Tensor
+open Bool List Nat Tensor Fin
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.PermuteMap.eq.MapPermute.of.GtLength)
+- [comm](?lemma=Tensor.MapPermute.eq.PermuteMap.of.GtLength)
+-/
 @[path, comm]
 private lemma main
 -- given
@@ -57,3 +62,4 @@ private lemma main
 
 
 -- created on 2026-08-07
+-- updated on 2026-12-14

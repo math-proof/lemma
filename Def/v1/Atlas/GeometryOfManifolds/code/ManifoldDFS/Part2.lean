@@ -16,7 +16,7 @@ public import Mathlib.Geometry.Manifold.MFDeriv.SpecificFunctions
 public import Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin
 public import Mathlib.Analysis.Calculus.VectorField
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
 public import Def.v1.Atlas.GeometryOfManifolds.code.OmitIndex
 public import Instance.v1.Atlas.GeometryOfManifolds.code.ManifoldDFS
 

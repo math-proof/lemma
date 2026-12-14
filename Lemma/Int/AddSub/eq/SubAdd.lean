@@ -3,6 +3,11 @@ import Lemma.Nat.AddAdd.eq.Add_Add
 open Nat Int
 
 
+/--
+attribute generated:
+- [path](?lemma=Int.AddSub.eq.SubAdd)
+- [comm](?lemma=Int.SubAdd.eq.AddSub)
+-/
 @[path, comm]
 private lemma main
   [AddCommGroup α]
@@ -12,10 +17,10 @@ private lemma main
 -- proof
   rw [Sub.eq.Add_Neg]
   rw [AddAdd.eq.Add_Add]
-  rw [Add.comm (b := c)]
+  rw [Add.comm (a := c)]
   rw [Add_Add.eq.AddAdd]
   rw [Add_Neg.eq.Sub]
 
 
 -- created on 2025-03-04
--- updated on 2025-04-04
+-- updated on 2026-12-14

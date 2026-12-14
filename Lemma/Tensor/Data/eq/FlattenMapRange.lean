@@ -2,11 +2,11 @@ import Def.Data.Tensor.Stack
 import Instance.Data.Tensor.Tensor
 import Lemma.Vector.EqFlattenUnflatten
 import Lemma.Nat.Eq_0.of.Le_0
-import Lemma.Bool.EqCast.of.Eq
+import Lemma.Fin.EqCastCongrArgFin.Eq
 import Lemma.Vector.ArraySlice.as.GetSplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Bool.EqCast.of.SEq
-open Vector Bool Nat
+open Vector Bool Nat Fin
 
 
 @[path]
@@ -48,4 +48,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-06
--- updated on 2026-11-29
+-- updated on 2026-12-14

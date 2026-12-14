@@ -11,7 +11,7 @@ import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.EqGetMapRange
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetArraySlice.eq.Get_Add.of.Lt_Min_Sub
-open Bool Nat Vector Tensor
+open Bool Nat Vector Tensor Fin
 
 
 /--
@@ -52,7 +52,7 @@ private lemma main
   simp only [GetElem.getElem]
   simp [List.Vector.get]
   congr
-  apply EqCast.of.Eq
+  apply EqCastCongrArgFin.Eq
   repeat simp
 
 @[path, fin]
@@ -66,11 +66,11 @@ private lemma nat
   have h_z := z.isLt
   simp only [Tensor.EqLengthUnsqueeze_0'1] at h_z
   have h_z := Eq_0.of.Lt_1 h_z
-  have h_z := Fin.Eq_Fin.of.EqVal h_z
+  have h_z := Eq_Fin.of.EqVal h_z
   simp [h_z]
   have := main X
   aesop
 
 
 -- created on 2025-07-11
--- updated on 2026-12-07
+-- updated on 2026-12-14

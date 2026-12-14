@@ -38,4 +38,6 @@ structure HeckeConvolutionIdentities (k : Type u) [CommRing k]
   conv_right : ∀ (w : W) (σ : Ω),
     ch_weyl w * ch_omega σ = ch_full σ (omegaConj σ w)
 
+attribute [instance] HeckeConvolutionIdentities.ringH HeckeConvolutionIdentities.algH
+
 end GeneralizedHecke

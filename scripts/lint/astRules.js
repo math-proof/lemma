@@ -909,7 +909,7 @@ function angleByMultiline(sink, node) {
  * Binder / type ascription whose type is a bare ASCII number-type name:
  * `(s : Real)` / `{n : Nat}` / `(0 : Int)` → prefer Unicode `ℝ` / `ℕ` / `ℤ` / `ℚ` / `ℂ` / `ℝ*`.
  * Only when the ascription type is exactly that token (not `Real → Real`, `Set Real`, `Real.chiSquare`,
- * `import Real.…`, or `open Real`). Not an AGENTS.md rule (Body via Real / @js).
+ * `import Real.…`, or `open Real`). ENNReal also uses ℝ₊ in compound types.
  */
 const ASCII_TYPE = Object.freeze({
     Nat: 'ℕ',
@@ -920,8 +920,25 @@ const ASCII_TYPE = Object.freeze({
     Hyperreal: 'ℝ*',
 });
 
+/** Check the nearest enclosing type annotation or assignment boundary. */
+function inTypeAnnotation(node) {
+    const { LeanColon, LeanAssign, Lean_rightarrow, LeanCond, LeanBrace } = Lean.classes;
+    const parent = node.parent;
+    if (!parent || parent instanceof LeanAssign) return false;
+    if (parent instanceof LeanColon) return parent.rhs === node;
+    if (parent instanceof Lean_rightarrow) return true;
+    if (parent instanceof LeanCond && parent.parent instanceof LeanBrace) return parent.lhs === node;
+    return inTypeAnnotation(parent);
+}
+
 function preferUnicodeType(ctx, node) {
-    const { LeanColon, LeanToken, LeanParenthesis, LeanBrace } = Lean.classes;
+    const { LeanColon, LeanToken, LeanParenthesis, LeanBrace, LeanProperty } = Lean.classes;
+    if (node instanceof LeanToken && node.text === 'ENNReal') {
+        if (!(node.parent instanceof LeanProperty) && inTypeAnnotation(node)) {
+            ctx.warnAst('prefer-unicode-type', node, 'write `ℝ₊` in place of `ENNReal`', 1);
+        }
+        return;
+    }
     if (!(node instanceof LeanParenthesis || node instanceof LeanBrace)) return;
     const colon = node.arg;
     if (!(colon instanceof LeanColon)) return;

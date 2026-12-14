@@ -9,7 +9,7 @@ private lemma invert
 -- imply
   Bool.toNat p = 0 ↔ ¬p :=
 -- proof
-  ⟨Not.EqToNat_0.invert, Eq_0.of.Cond.invert.given⟩
+  ⟨Not.EqToNat_0.invert, EqToNat_0.Not⟩
 
 @[path]
 private lemma main

@@ -1,7 +1,7 @@
 import Instance.Data.Tensor.Defs.Part2
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Def.Data.Tensor.Prod
-open Bool
+open Bool Fin
 
 
 /--
@@ -28,4 +28,4 @@ private lemma main
 
 
 -- created on 2026-04-25
--- updated on 2026-11-20
+-- updated on 2026-12-14

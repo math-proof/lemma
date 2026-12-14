@@ -20,7 +20,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.UIConvergenceEquiv
 public import Theorem.Measure.Atlas.v1.Probability.code.WaldEquation
 public import Def.Probability.AeCauchyFromKMI
 public import Structure.v1.Atlas.Probability.code.BackwardsMartingales.Part2
-public import Theorem.Measure.Atlas.v1.Probability.code.BackwardsMartingales
+public import Lemma.Measure.Atlas.v1.Probability.code.BackwardsMartingales
 public import Theorem.Measure.Atlas.v1.Probability.code.BallotTheorem
 public import Theorem.Measure.Atlas.v1.Probability.code.Blumenthal01
 public import Theorem.Measure.Atlas.v1.Probability.code.CLT
@@ -53,7 +53,7 @@ public import Theorem.Measure.Atlas.v1.Probability.code.OptionalStoppingUI
 public import Theorem.Measure.Atlas.v1.Probability.code.PairwiseIndepSLLN
 public import Theorem.Measure.Atlas.v1.Probability.code.PoissonConvergence
 public import Theorem.Measure.Atlas.v1.Probability.code.Portmanteau
-public import Theorem.Measure.Atlas.v1.Probability.code.ProbMeasuresRd
+public import Lemma.Measure.Atlas.v1.Probability.code.ProbMeasuresRd
 public import Theorem.Measure.Atlas.v1.Probability.code.RandomWalkDichotomy
 public import Theorem.Measure.Atlas.v1.Probability.code.RandomWalkTailMeasurability
 public import Theorem.Measure.Atlas.v1.Probability.code.RegularConditionalDistribution

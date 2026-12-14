@@ -576,7 +576,9 @@ export class LeanParenthesis extends LeanPairedGroup {
             if (arg.rhs instanceof L.LeanToken && arg.rhs.text === 'Bool') return '\\left|{%s}\\right|';
             if (arg.isZeroOneTensor()) return '%s';
             if (this.isLatexArgAscription())
-                return this.keepParenForElidedAscription() ? this.toColor() : '%s';
+                return this.keepParenForElidedAscription() || this.elidedAscriptionNeedsParens()
+                    ? this.toColor()
+                    : '%s';
         }
         if (this.isLatexGetElemOperand())
             return '%s';
@@ -836,6 +838,30 @@ export class LeanParenthesis extends LeanPairedGroup {
             lhs.latexPositionalArgs().length === 3
         ) return false;
         return true;
+    }
+
+    /**
+     * `(a + b : T) * c`: the cast type is elided, but the inner operator still
+     * binds looser than the surrounding one, so the pair must stay — bare, the
+     * product would read as `a + (b * c)`. Same precedence comparison as
+     * `isLatexRedundantPrecedence` for an un-ascribed `(a + b)`.
+     */
+    elidedAscriptionNeedsParens() {
+        const arg = this.latexContentArg();
+        if (!(arg instanceof L.LeanColon)) return false;
+        const lhs = arg.lhs;
+        if (!(lhs instanceof L.LeanArithmetic)) return false;
+        const childPri = lhs.input_priority ?? lhs.constructor.input_priority ?? 0;
+        const p = this.parent;
+        if (p instanceof L.LeanArithmetic) {
+            const parentPri = p.input_priority ?? p.constructor.input_priority ?? 0;
+            return childPri <= parentPri;
+        }
+        if (this.isMatmulTokenOperand()) {
+            const matmulPri = L.LeanMatMul?.input_priority ?? 70;
+            return childPri <= matmulPri;
+        }
+        return false;
     }
 
     isLatexArgAscription() {

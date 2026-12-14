@@ -1,22 +1,12 @@
 module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
+public import Instance.LinearAlgebra.BilinearForm.TorsionFreeFractionRing
 open scoped nonZeroDivisors
 open Submodule
 
-public theorem dualLatticeTorsionFreeFractionRing (A K : Type*)
-    [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [IsDomain A] :
-    Module.IsTorsionFree A K :=
-  Module.isTorsionFree_iff_algebraMap_injective.mpr (IsFractionRing.injective A K)
 
-attribute [local instance] dualLatticeTorsionFreeFractionRing
-
-
-/--
-[Submodule.isLocalizedModule_subtype_of_span_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
--/
-@[path]
-private lemma main
+public abbrev Submodule.isLocalizedModule_subtype_of_span_eq_top
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V]
   {M : Submodule A V}
 -- given
@@ -45,9 +35,11 @@ private lemma main
         change ((s : A) * (t : A)) • x + ((s : A) * (t : A)) • z =
           (t : A) • ((a : M) : V) + (s : A) • ((b : M) : V)
         congr 1
-        · rw [mul_comm, mul_smul, hs]
+        ·
+          rw [mul_comm, mul_smul, hs]
           rfl
-        · rw [mul_smul, ht]
+        ·
+          rw [mul_smul, ht]
           rfl
       | smul c x _ hx =>
         obtain ⟨⟨a, s⟩, hs⟩ := hx
@@ -65,15 +57,25 @@ private lemma main
     exists_of_eq h := ⟨1, by simpa [Submonoid.smul_def] using h⟩
 
 /--
-[LinearMap.BilinForm.dualSubmoduleToDual_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
+[Submodule.isLocalizedModule_subtype_of_span_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
 -/
 @[path]
-private lemma dualSubmoduleToDual_surjective_path
+private lemma main
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V]
+  {M : Submodule A V}
+-- given
+  (hspan : Submodule.span K (M : Set V) = ⊤) :
+-- imply
+  IsLocalizedModule A⁰ M.subtype :=
+-- proof
+  Submodule.isLocalizedModule_subtype_of_span_eq_top hspan
+
+public abbrev LinearMap.BilinForm.dualSubmoduleToDual_surjective
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [FiniteDimensional K V]
   {B : LinearMap.BilinForm K V}
   {M : Submodule A V}
 -- given
-  (hB : B.Nondegenerate)
+  (h : B.Nondegenerate)
   (hspan : Submodule.span K (M : Set V) = ⊤) :
 -- imply
   Function.Surjective (B.dualSubmoduleToDual M) := by
@@ -83,7 +85,7 @@ private lemma dualSubmoduleToDual_surjective_path
   intro f
   let fK : V →ₗ[K] K :=
     IsLocalizedModule.mapExtendScalars A⁰ M.subtype (Algebra.linearMap A K) K f
-  set x := (B.toDual hB).symm fK with hx
+  set x := (B.toDual h).symm fK with hx
   have key : ∀ y : M, B x (y : V) = algebraMap A K (f y) := fun y => by
     rw [hx, LinearMap.BilinForm.apply_toDual_symm_apply]
     change (IsLocalizedModule.map A⁰ M.subtype (Algebra.linearMap A K) f) (M.subtype y) =
@@ -98,6 +100,35 @@ private lemma dualSubmoduleToDual_surjective_path
   rw [LinearMap.BilinForm.dualSubmodulePairing_spec, key y]
 
 /--
+[LinearMap.BilinForm.dualSubmoduleToDual_surjective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
+-/
+@[path]
+private lemma dualSubmoduleToDual_surjective_path
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [FiniteDimensional K V]
+  {B : LinearMap.BilinForm K V}
+  {M : Submodule A V}
+-- given
+  (h : B.Nondegenerate)
+  (hspan : Submodule.span K (M : Set V) = ⊤) :
+-- imply
+  Function.Surjective (B.dualSubmoduleToDual M) :=
+-- proof
+  LinearMap.BilinForm.dualSubmoduleToDual_surjective (B := B) (M := M) h hspan
+
+public abbrev LinearMap.BilinForm.dualSubmoduleToDual_bijective
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [FiniteDimensional K V]
+  {B : LinearMap.BilinForm K V}
+  {M : Submodule A V}
+-- given
+  (h : B.Nondegenerate)
+  (hspan : Submodule.span K (M : Set V) = ⊤) :
+-- imply
+  Function.Bijective (B.dualSubmoduleToDual M) :=
+-- proof
+  ⟨B.dualSubmoduleToDual_injective h M hspan,
+    LinearMap.BilinForm.dualSubmoduleToDual_surjective (B := B) (M := M) h hspan⟩
+
+/--
 [LinearMap.BilinForm.dualSubmoduleToDual_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
 -/
 @[path]
@@ -106,13 +137,26 @@ private lemma dualSubmoduleToDual_bijective_path
   {B : LinearMap.BilinForm K V}
   {M : Submodule A V}
 -- given
-  (hB : B.Nondegenerate)
+  (h : B.Nondegenerate)
   (hspan : Submodule.span K (M : Set V) = ⊤) :
 -- imply
   Function.Bijective (B.dualSubmoduleToDual M) :=
 -- proof
-  ⟨B.dualSubmoduleToDual_injective hB M hspan,
-    dualSubmoduleToDual_surjective_path (M := M) hB hspan⟩
+  LinearMap.BilinForm.dualSubmoduleToDual_bijective (B := B) (M := M) h hspan
+
+public abbrev LinearMap.BilinForm.dualSubmodule_fg
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [IsNoetherianRing A]
+  {M : Submodule A V} [Module.Finite A M]
+  {B : LinearMap.BilinForm K V}
+-- given
+  (h : B.Nondegenerate)
+  (hspan : Submodule.span K (M : Set V) = ⊤) :
+-- imply
+  (B.dualSubmodule M).FG := by
+-- proof
+  rw [← Module.Finite.iff_fg]
+  exact Module.Finite.of_injective (B.dualSubmoduleToDual M)
+    (B.dualSubmoduleToDual_injective h M hspan)
 
 /--
 [LinearMap.BilinForm.dualSubmodule_fg](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
@@ -120,36 +164,30 @@ private lemma dualSubmoduleToDual_bijective_path
 @[path]
 private lemma dualSubmodule_fg_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [IsNoetherianRing A]
-  {B : LinearMap.BilinForm K V}
   {M : Submodule A V} [Module.Finite A M]
+  {B : LinearMap.BilinForm K V}
 -- given
-  (hB : B.Nondegenerate)
+  (h : B.Nondegenerate)
   (hspan : Submodule.span K (M : Set V) = ⊤) :
 -- imply
-  (B.dualSubmodule M).FG := by
+  (B.dualSubmodule M).FG :=
 -- proof
-  rw [← Module.Finite.iff_fg]
-  exact Module.Finite.of_injective (B.dualSubmoduleToDual M)
-    (B.dualSubmoduleToDual_injective hB M hspan)
+  LinearMap.BilinForm.dualSubmodule_fg (B := B) (M := M) h hspan
 
-/--
-[LinearMap.BilinForm.dualSubmodule_span_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
--/
-@[path]
-private lemma dualSubmodule_span_eq_top_path
+public abbrev LinearMap.BilinForm.dualSubmodule_span_eq_top
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V]
   {B : LinearMap.BilinForm K V}
   {M : Submodule A V}
 -- given
-  (hfg : M.FG) :
+  (h : M.FG) :
 -- imply
   Submodule.span K (B.dualSubmodule M : Set V) = ⊤ := by
 -- proof
   rw [eq_top_iff]
   intro x _
-  obtain ⟨s, hs⟩ := hfg
+  obtain ⟨s, hs⟩ := h
   obtain ⟨d, hd⟩ := IsLocalization.exist_integer_multiples A⁰ s (fun y => B x y)
-  have hBsmul : ∀ y, B ((d : A) • x) y = (d : A) • B x y := fun y => by
+  have hsmul : ∀ y, B ((d : A) • x) y = (d : A) • B x y := fun y => by
     rw [← IsScalarTower.algebraMap_smul K]
     rw [map_smul, LinearMap.smul_apply, IsScalarTower.algebraMap_smul K]
   have hle : M ≤
@@ -158,7 +196,7 @@ private lemma dualSubmodule_span_eq_top_path
     intro y hy
     change B ((d : A) • x) y ∈ (1 : Submodule A K)
     obtain ⟨a, ha⟩ := hd y (Finset.mem_coe.mp hy)
-    exact Submodule.mem_one.mpr ⟨a, by simpa using ha.trans (hBsmul y).symm⟩
+    exact Submodule.mem_one.mpr ⟨a, by simpa using ha.trans (hsmul y).symm⟩
   have hmem : (d : A) • x ∈ B.dualSubmodule M := fun y hy => hle hy
   have hspanmem : (d : A) • x ∈ Submodule.span K (B.dualSubmodule M : Set V) :=
     Submodule.subset_span hmem
@@ -171,21 +209,59 @@ private lemma dualSubmodule_span_eq_top_path
   exact Submodule.smul_mem _ _ hspanmem
 
 /--
+[LinearMap.BilinForm.dualSubmodule_span_eq_top](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
+-/
+@[path]
+private lemma dualSubmodule_span_eq_top_path
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V]
+  {B : LinearMap.BilinForm K V}
+  {M : Submodule A V}
+-- given
+  (h : M.FG) :
+-- imply
+  Submodule.span K (B.dualSubmodule M : Set V) = ⊤ :=
+-- proof
+  LinearMap.BilinForm.dualSubmodule_span_eq_top (B := B) (M := M) h
+
+public abbrev LinearMap.BilinForm.dualSubmodule_isLattice
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [IsNoetherianRing A]
+  {M : Submodule A V} [Submodule.IsLattice K M]
+  {B : LinearMap.BilinForm K V}
+-- given
+  (h : B.Nondegenerate) :
+-- imply
+  Submodule.IsLattice K (B.dualSubmodule M) :=
+-- proof
+  ⟨B.dualSubmodule_fg h IsLattice.span_eq_top,
+    B.dualSubmodule_span_eq_top IsLattice.fg⟩
+
+/--
 [LinearMap.BilinForm.dualSubmodule_isLattice](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
 -/
 @[path]
 private lemma dualSubmodule_isLattice_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [IsNoetherianRing A]
-  {B : LinearMap.BilinForm K V}
   {M : Submodule A V} [Submodule.IsLattice K M]
+  {B : LinearMap.BilinForm K V}
 -- given
-  (hB : B.Nondegenerate) :
+  (h : B.Nondegenerate) :
 -- imply
-  Submodule.IsLattice K (B.dualSubmodule M) where
-    fg :=
+  Submodule.IsLattice K (B.dualSubmodule M) :=
 -- proof
-  dualSubmodule_fg_path (M := M) hB IsLattice.span_eq_top
-    span_eq_top := dualSubmodule_span_eq_top_path (B := B) (M := M) IsLattice.fg
+  LinearMap.BilinForm.dualSubmodule_isLattice (B := B) (M := M) h
+
+public abbrev LinearMap.BilinForm.dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective
+  [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [FiniteDimensional K V] [IsNoetherianRing A]
+  {M : Submodule A V} [Submodule.IsLattice K M]
+  {B : LinearMap.BilinForm K V}
+-- given
+  (h : B.Nondegenerate) :
+-- imply
+  Submodule.IsLattice K (B.dualSubmodule M) ∧
+    Function.Bijective (B.dualSubmoduleToDual M) :=
+-- proof
+  ⟨LinearMap.BilinForm.dualSubmodule_isLattice (B := B) (M := M) h,
+    LinearMap.BilinForm.dualSubmoduleToDual_bijective (B := B) (M := M) h IsLattice.span_eq_top⟩
 
 /--
 [LinearMap.BilinForm.dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/LinearAlgebra/BilinearForm/DualLattice.lean)
@@ -193,38 +269,17 @@ private lemma dualSubmodule_isLattice_path
 @[path]
 private lemma dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective_path
   [CommRing A] [Field K] [Algebra A K] [IsFractionRing A K] [AddCommGroup V] [Module A V] [Module K V] [IsScalarTower A K V] [IsDomain A] [FiniteDimensional K V] [IsNoetherianRing A]
-  {B : LinearMap.BilinForm K V}
   {M : Submodule A V} [Submodule.IsLattice K M]
+  {B : LinearMap.BilinForm K V}
 -- given
-  (hB : B.Nondegenerate) :
+  (h : B.Nondegenerate) :
 -- imply
   Submodule.IsLattice K (B.dualSubmodule M) ∧
     Function.Bijective (B.dualSubmoduleToDual M) :=
 -- proof
-  ⟨dualSubmodule_isLattice_path (M := M) hB,
-    dualSubmoduleToDual_bijective_path (M := M) hB IsLattice.span_eq_top⟩
-
-public abbrev Submodule.isLocalizedModule_subtype_of_span_eq_top :=
-  @Matrix.BilinearForm.DualLattice
-
-public abbrev LinearMap.BilinForm.dualSubmoduleToDual_surjective :=
-  @Matrix.BilinearForm.DualLattice.dualSubmoduleToDual_surjective_path
-
-public abbrev LinearMap.BilinForm.dualSubmoduleToDual_bijective :=
-  @Matrix.BilinearForm.DualLattice.dualSubmoduleToDual_bijective_path
-
-public abbrev LinearMap.BilinForm.dualSubmodule_fg :=
-  @Matrix.BilinearForm.DualLattice.dualSubmodule_fg_path
-
-public abbrev LinearMap.BilinForm.dualSubmodule_span_eq_top :=
-  @Matrix.BilinearForm.DualLattice.dualSubmodule_span_eq_top_path
-
-public abbrev LinearMap.BilinForm.dualSubmodule_isLattice :=
-  @Matrix.BilinearForm.DualLattice.dualSubmodule_isLattice_path
-
-public abbrev LinearMap.BilinForm.dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective :=
-  @Matrix.BilinearForm.DualLattice.dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective_path
+  LinearMap.BilinForm.dualSubmodule_isLattice_and_dualSubmoduleToDual_bijective
+    (B := B) (M := M) h
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-14

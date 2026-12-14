@@ -1,7 +1,7 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Instance.Data.Fin.Exp
 import Instance.Data.Vector.Functions
-open Bool Exp
+open Bool Exp Fin
 
 
 /--
@@ -38,4 +38,4 @@ private lemma Fun
 
 
 -- created on 2025-11-29
--- updated on 2026-12-12
+-- updated on 2026-12-14

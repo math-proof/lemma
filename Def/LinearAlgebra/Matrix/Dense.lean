@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.LinearAlgebra.Matrix.Defs
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 public import Instance.Data.Tensor.Tensor
 
 @[expose] public section
@@ -18,5 +14,19 @@ Mirrors [sympy.Matrix](https://github.com/sympy/sympy/blob/master/sympy/matrices
 -/
 def Tensor.toMatrix (X : Tensor α [m, n]) : Matrix (Fin m) (Fin n) (Tensor α []) :=
   fun i j => X[i.val, j.val]
+
+/--
+Convert a rank-2 `NDArray` to a mathlib `Matrix` of scalar NDArrays,
+reading the underlying data directly in row-major order.
+-/
+def NDArray.toMatrix (X : NDArray α [m, n]) : Matrix (Fin m) (Fin n) (NDArray α []) :=
+  fun i j =>
+    ⟨fun _ => X.data ⟨i.val * n + j.val, by
+      have h : i.val * n + j.val < (i.val + 1) * n := by
+        rw [Nat.succ_mul]
+        exact Nat.add_lt_add_left j.isLt _
+      have h' : (i.val + 1) * n ≤ m * n :=
+        Nat.mul_le_mul_right n (Nat.succ_le_of_lt i.isLt)
+      simpa [List.prod_cons] using Nat.lt_of_lt_of_le h h'⟩⟩
 
 

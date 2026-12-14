@@ -159,7 +159,7 @@ public import Theorem.Fin.IsCompl
 public import Theorem.Submodule.Any_All_EqMapSpacesSpacesAndAll_EqMapSpacesSpacesAndAll_EqMapSpacesSpacesAndAll_All_InSubToLinearMapBotAndToLinearMap.of.All_EqMapSpacesToLinearMap_Spaces.EqSpacesSubLen1_Top.GtLen0.All_EqSpaces_TopAndEqSpaces_Bot.Len
 public import Lemma.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceIso.IsNondegenerate'
 public import Lemma.Fin.Eq.of.Ne_0.All_Eq
-public import Theorem.Nat.BorelInLabelPreserving
+public import Lemma.Nat.BorelInLabelPreserving
 public import Theorem.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
 public import Theorem.Int.Basis.of.Basis
 public import Theorem.Int.InjectiveAlgHomOmega

@@ -12,7 +12,7 @@ public import Mathlib.LinearAlgebra.Multilinear.Curry
 public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Calculus.DifferentialForm.Basic
 public import Def.v1.Atlas.GeometryOfManifolds.code.DifferentialForms.Part2
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
 public import Def.v1.Atlas.GeometryOfManifolds.code.EuclideanDFS.Part2
 
 

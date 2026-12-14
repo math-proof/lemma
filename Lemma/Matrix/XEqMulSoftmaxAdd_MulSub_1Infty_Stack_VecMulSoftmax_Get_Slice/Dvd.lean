@@ -31,7 +31,7 @@ private lemma main
 -- imply
   let β (i : Fin n) : ℤ := ((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - 1) * ∞).softmax *
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
     ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
 -- proof
@@ -60,4 +60,4 @@ private lemma main
 
 
 -- created on 2026-12-06
--- updated on 2026-12-09
+-- updated on 2026-12-14

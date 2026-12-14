@@ -1,9 +1,14 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Def.Data.Tensor.Defs.Part4
 import Def.Data.Tensor.Repeat
-open Bool List
+open Bool List Fin
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.DataRepeat.as.FlattenMapSplitAtData)
+- [cast](?lemma=Tensor.DataRepeat.eq.Cast_FlattenMapSplitAtData)
+-/
 @[path, cast]
 private lemma main
   {s : List ℕ}
@@ -20,3 +25,4 @@ private lemma main
 
 
 -- created on 2025-11-18
+-- updated on 2026-12-14

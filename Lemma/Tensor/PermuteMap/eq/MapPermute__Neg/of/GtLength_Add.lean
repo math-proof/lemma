@@ -6,7 +6,7 @@ import Lemma.Tensor.GetPermute__Neg.as.Permute__Neg_Get.of.GtGet_0.LtAdd_1Length
 import Lemma.Tensor.MapCast.as.Map.of.Eq
 import Lemma.Tensor.PermuteTailMap.eq.MapPermuteTail
 import Lemma.Tensor.SEqPermuteS.of.SEq.Eq.Eq.GtLength
-open Bool List Nat Tensor Vector
+open Bool List Nat Tensor Vector Fin
 
 
 @[path, comm]
@@ -28,9 +28,9 @@ private lemma main
     split_ifs with h_d h_d_neg h_d_end
     ·
       subst h_d
-      have h_X_map := SEqPermute (i := ⟨0, h_i⟩) (s := s) (α := β) (X.map f)
-      have h_s := Eq_Permute ⟨0, h_i⟩
-      exact h_X_map.trans (SEq.symm (MapCast.as.Map.of.Eq h_s (X := X) (f := f)))
+      apply (SEqPermute (i := ⟨0, h_i⟩) (s := s) (α := β) (X.map f)).trans
+      apply SEq.symm
+      apply MapCast.as.Map.of.Eq (Eq_Permute ⟨0, h_i⟩) (X := X) (f := f)
     ·
       omega
     ·
@@ -92,3 +92,4 @@ private lemma main
 
 
 -- created on 2026-08-07
+-- updated on 2026-12-14

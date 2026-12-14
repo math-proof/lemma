@@ -5,7 +5,7 @@ import Lemma.Tensor.GetMul.eq.MulGetS.of.GtGet_0.GtLength_0
 import Lemma.Tensor.GetPermute.as.PermuteGet.of.GtGet_0.LtAdd_1Length
 import Lemma.Tensor.PermuteHeadMul.eq.MulPermuteHeadS
 import Lemma.Tensor.SEqMulS.of.SEq.SEq
-open Bool List Nat Tensor
+open Bool List Nat Tensor Fin
 
 
 @[path]
@@ -67,4 +67,4 @@ private lemma main
 
 
 -- created on 2025-12-01
--- updated on 2025-12-02
+-- updated on 2026-12-14

@@ -121,7 +121,7 @@ private lemma main
     (Z n : ℝ* ^ [n, d_z]) ≈
       (((Q[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z]) *
           ((K[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])ᵀ / √(d_z : ℝ*) +
-        ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - 1) * ∞).softmax *
+        ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
         ((V[:n] : ℝ ^ [n, d_z]) : ℝ* ^ [n, d_z])) :
 -- imply
   (Z (n + 1) : ℝ* ^ [n + 1, d_z]) ≈
@@ -521,4 +521,4 @@ private lemma main
 
 
 -- created on 2024-02-28
--- updated on 2026-12-08
+-- updated on 2026-12-14

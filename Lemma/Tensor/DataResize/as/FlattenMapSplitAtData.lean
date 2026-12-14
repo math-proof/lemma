@@ -1,8 +1,13 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Instance.Data.Tensor.Tensor
-open List Bool
+open List Bool Fin
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.DataResize.as.FlattenMapSplitAtData)
+- [cast](?lemma=Tensor.DataResize.eq.Cast_FlattenMapSplitAtData)
+-/
 @[path, cast]
 private lemma main
   [Zero α]
@@ -16,7 +21,8 @@ private lemma main
 -- proof
   apply SEq.of.Eq_Cast.Eq
   simp [Tensor.resize]
-  simp [List.ProdSet.eq.MulProd_Mul_Prod.of.GtLength d.isLt]
+  simp [ProdSet.eq.MulProd_Mul_Prod.of.GtLength d.isLt]
 
 
 -- created on 2026-07-13
+-- updated on 2026-12-14

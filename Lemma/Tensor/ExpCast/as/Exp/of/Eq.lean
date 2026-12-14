@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Instance.Data.Tensor.Exp
-open Bool
+open Bool Fin
 
 
 /--
@@ -40,4 +40,4 @@ private lemma ndarray
 
 
 -- created on 2025-11-29
--- updated on 2026-12-05
+-- updated on 2026-12-14

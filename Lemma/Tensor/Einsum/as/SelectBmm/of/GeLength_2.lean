@@ -2,7 +2,7 @@ import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Def.Data.Tensor.Reshape
 import Instance.LinearAlgebra.Matrix.Matmul
 import Def.Data.Tensor.Bmm
-open Bool List
+open Bool List Fin
 set_option maxHeartbeats 200000
 
 
@@ -91,8 +91,8 @@ private lemma ndarray
     rw [cast_irrel hc (congrArg (NDArray α) h)]
     subst h
     rfl
-  have toN_heq {s s' : List ℕ} {a : Tensor α s} {b : Tensor α s'} (hs : s = s') (h : HEq a b) :
-    HEq (toN a) (toN b) := by
+  have toN_heq {s s' : List ℕ} {a : Tensor α s} {b : Tensor α s'} (hs : s = s') (h : a ≍ b) :
+    (toN a) ≍ (toN b) := by
     subst hs
     cases h
     rfl
@@ -115,10 +115,11 @@ private lemma ndarray
   refine ⟨hs, ?_⟩
   have hs0 : s.length ≠ 0 := by omega
   have hn0 : [n'].length ≠ 0 := by simp
-  rw [show X.einsum Y = toN ((toT X).einsum (toT Y)) from by
+  have h_einsum : X.einsum Y = toN ((toT X).einsum (toT Y)) := by
     unfold NDArray.einsum
     simp only [hs0, hn0]
-    rfl]
+    rfl
+  rw [h_einsum]
   let batch_size := s.take (s.length - 2)
   let k := s[s.length - 2]
   let n := s[s.length - 1]
@@ -166,4 +167,4 @@ private lemma ndarray
 
 
 -- created on 2026-08-14
--- updated on 2026-11-30
+-- updated on 2026-12-14

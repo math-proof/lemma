@@ -1,5 +1,4 @@
 module
-
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Tensor.Select
 public import Def.Data.Tensor.Resize
@@ -15,7 +14,7 @@ public import Notation.Data.Tensor.Permute
 public import Def.Data.Tensor.Item
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
-public import Lemma.Bool.HEq.of.All_HEq
+public import Lemma.Bool.HEq.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.Nat.GtVal_0.of.Ne_0
@@ -51,38 +50,36 @@ public import Lemma.Tensor.EqLength
 public import Lemma.Tensor.LengthMap.eq.Length
 public import Lemma.Tensor.Eq.is.Item
 public import Def.Data.Tensor.Tensor
-
 @[expose] public section
-
 open Bool Nat Int List Tensor
 
 
 instance : GetElem (Tensor α s) ℕ (Tensor α s.tail) fun X i => i < X.length where
-  getElem X i h := X.get ⟨i, h⟩
+  getElem := fun X i h => X.get ⟨i, h⟩
 
 instance : GetElem (NDArray α s) ℕ (NDArray α s.tail) fun X i => i < X.length where
-  getElem X i h := X.get ⟨i, h⟩
+  getElem := fun X i h => X.get ⟨i, h⟩
 
 instance : GetElem (Tensor α s) ℤ (Tensor α s.tail) fun X i => i ∈ Ico (-X.length : ℤ) X.length where
-  getElem X i h :=
+  getElem := fun X i h => by
     have := LtToNatAdd_Mul_DivSub1Sign_2.of.In_IcoNeg h
     let i := Slice.Add_Mul_DivSub1Sign_2 X.length i
-    X[i.toNat]
+    exact X[i.toNat]
 
 instance : GetElem (Tensor α s) (Tensor ℕ []) (Tensor α s.tail) fun X i => i.data[0] < X.length where
-  getElem X i h := X[i.data[0]]
+  getElem := fun X i _ => X[i.data[0]]
 
 instance : GetElem (Tensor α s) (Tensor ℤ []) (Tensor α s.tail) fun X i => i.data[0] ∈ Ico (-X.length : ℤ) X.length where
-  getElem X i _ := X[i.data[0]]
+  getElem := fun X i _ => X[i.data[0]]
 
 instance : GetElem (Tensor α s) (Tensor ℕ [n].tail) (Tensor α s.tail) fun X i => i.data[0] < X.length where
-  getElem X i _ := X[i.data[0]]
+  getElem := fun X i _ => X[i.data[0]]
 
 instance : GetElem (Tensor α s) (Tensor ℤ [n].tail) (Tensor α s.tail) fun X i => i.data[0] ∈ Ico (-X.length : ℤ) X.length where
-  getElem X i _ := X[i.data[0]]
+  getElem := fun X i _ => X[i.data[0]]
 
 instance : GetElem (Tensor α (m :: s)) (Tensor (Fin k) [n].tail) (Tensor α s) fun _ _ => k ≤ m where
-  getElem X i h := X[i.data[0]]
+  getElem := fun X i _ => X[i.data[0]]
 
 instance [AddSemigroup α] : AddSemigroup (Tensor α s) where
   add_assoc a b c := by
@@ -205,6 +202,9 @@ instance [NatCast α] : NatCast (Tensor α n) where
 
 instance [NatCast α] : NatCast (NDArray α s) where
   natCast a := ⟨fun _ => NatCast.natCast a⟩
+
+instance [IntCast α] : IntCast (NDArray α s) where
+  intCast a := ⟨fun _ => IntCast.intCast a⟩
 
 instance [AddMonoidWithOne α] : AddMonoidWithOne (Tensor α s) where
   natCast_zero := by
@@ -330,9 +330,24 @@ instance [AddCommMonoid α] : AddCommMonoid (NDArray α s) :=
 
 instance [AddGroupWithOne α] : AddGroupWithOne (Tensor α s) where
 
+instance [AddGroupWithOne α] : AddGroupWithOne (NDArray α s) :=
+  Function.Injective.addGroupWithOne NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl)
+    (fun _ => rfl) (fun _ => rfl)
+
 instance [Ring α] : Ring (Tensor α s) where
 
+instance [Ring α] : Ring (NDArray α s) :=
+  Function.Injective.ring NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ => rfl)
+
 instance [CommRing α] : CommRing (Tensor α s) where
+
+instance [CommRing α] : CommRing (NDArray α s) :=
+  Function.Injective.commRing NDArray.data ndarray_data_injective
+    rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ _ => rfl)
+    (fun _ _ => rfl) (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) (fun _ => rfl)
 
 instance [Add α] [IsLeftCancelAdd α] : IsLeftCancelAdd (Tensor α s) where
   add_left_cancel a := by
@@ -360,7 +375,7 @@ noncomputable instance [LinearOrder α] : LinearOrder (Tensor α []) :=
 
 /-- Transport `LinearOrder` along any shape with length 0 (i.e. `s = []`). -/
 noncomputable instance (priority := low) [LinearOrder α] {s : List ℕ}
-    [Fact (s.length = 0)] : LinearOrder (Tensor α s) :=
+  [Fact (s.length = 0)] : LinearOrder (Tensor α s) :=
   List.eq_nil_of_length_eq_zero (Fact.out (p := s.length = 0)) ▸
     inferInstanceAs (LinearOrder (Tensor α []))
 
@@ -370,16 +385,16 @@ Note: this coexists with the pointwise `LE` instance on `NDArray`; absolute valu
 uses the `Max` from this `LinearOrder`.
 -/
 noncomputable instance [LinearOrder α] : LinearOrder (NDArray α []) :=
-  LinearOrder.lift' NDArray.item (by
+  LinearOrder.lift' NDArray.item <| by
     intro A B h
     apply ndarray_data_injective
     funext i
     fin_cases i
-    exact h)
+    exact h
 
 /-- Transport `LinearOrder` along any shape with length 0 (i.e. `s = []`). -/
 noncomputable instance (priority := low) [LinearOrder α] {s : List ℕ}
-    [Fact (s.length = 0)] : LinearOrder (NDArray α s) :=
+  [Fact (s.length = 0)] : LinearOrder (NDArray α s) :=
   List.eq_nil_of_length_eq_zero (Fact.out (p := s.length = 0)) ▸
     inferInstanceAs (LinearOrder (NDArray α []))
 
@@ -388,6 +403,6 @@ instance {a b : ℕ} : Fact ([a, b].length = 2) := ⟨rfl⟩
 
 /-- Batch shape of a square matrix determinant is empty. -/
 instance {s : List ℕ} [Fact (s.length = 2)] :
-    Fact ((s.take (s.length - 2)).length = 0) :=
+  Fact ((s.take (s.length - 2)).length = 0) :=
   ⟨by simp [Fact.out (p := s.length = 2)]⟩
 

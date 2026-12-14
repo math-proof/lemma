@@ -7,7 +7,7 @@ import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.GetMul.eq.MulGet
 import Lemma.Vector.GetMul.eq.Mul_Get
 import Def.LinearAlgebra.Matrix.Matmul
-open List Tensor Vector Bool
+open List Tensor Vector Bool Fin
 
 
 /--
@@ -74,4 +74,4 @@ private lemma ndarray
 
 
 -- created on 2026-01-06
--- updated on 2026-12-12
+-- updated on 2026-12-14

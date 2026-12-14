@@ -1,61 +1,66 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Probability.ProbMeasuresRd
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.Probability.ProbMeasuresRd
 open MeasureTheory MeasurableSpace Set
 
 
-namespace MeasureTheory
+public abbrev MeasureTheory.Real.isCountablySpanning_range_Iic :
+-- imply
+  IsCountablySpanning (range (Iic : ℝ → Set ℝ)) :=
+-- proof
+  by
+    refine ⟨fun n => Iic (n : ℝ), fun n => mem_range.mpr ⟨n, rfl⟩, ?_⟩
+    ext x; simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_univ, iff_true]
+    exact ⟨⌈x⌉₊, Nat.le_ceil x⟩
 
 /--
 [Real.isCountablySpanning_range_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma Real.isCountablySpanning_range_Iic :
+private lemma main :
 -- imply
   IsCountablySpanning (range (Iic : ℝ → Set ℝ)) :=
 -- proof
-  ⟨fun n => Iic (n : ℝ), fun n => mem_range.mpr ⟨n, rfl⟩, by
-    ext x; simp only [Set.mem_iUnion, Set.mem_Iic, Set.mem_univ, iff_true]
-    exact ⟨⌈x⌉₊, Nat.le_ceil x⟩⟩
+  Real.isCountablySpanning_range_Iic
 
-end MeasureTheory
 
-namespace MeasureTheory
-
-/--
-[Real.generateFrom_range_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
--/
-@[path]
-lemma Real.generateFrom_range_Iic :
+public abbrev MeasureTheory.Real.generateFrom_range_Iic :
 -- imply
   generateFrom (range (Iic : ℝ → Set ℝ)) = (inferInstance : MeasurableSpace ℝ) :=
 -- proof
   (borel_eq_generateFrom_Iic ℝ).symm.trans BorelSpace.measurable_eq.symm
 
-end MeasureTheory
-
-namespace MeasureTheory
-
 /--
-[isPiSystem_piIic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[Real.generateFrom_range_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma isPiSystem_piIic
+private lemma real_generateFrom_range_Iic_path :
+-- imply
+  generateFrom (range (Iic : ℝ → Set ℝ)) = (inferInstance : MeasurableSpace ℝ) :=
+-- proof
+  Real.generateFrom_range_Iic
+
+
+public abbrev MeasureTheory.isPiSystem_piIic
   {d : ℕ} :
 -- imply
   IsPiSystem (univ.pi '' univ.pi (fun _ : Fin d => range (Iic : ℝ → Set ℝ))) :=
 -- proof
   IsPiSystem.pi fun _ => isPiSystem_Iic
 
-end MeasureTheory
-
-namespace MeasureTheory
-
 /--
-[generateFrom_piIic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[isPiSystem_piIic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma generateFrom_piIic
+private lemma isPiSystem_piIic_path
+  {d : ℕ} :
+-- imply
+  IsPiSystem (univ.pi '' univ.pi (fun _ : Fin d => range (Iic : ℝ → Set ℝ))) :=
+-- proof
+  isPiSystem_piIic (d := d)
+
+
+public abbrev MeasureTheory.generateFrom_piIic
   {d : ℕ} :
 -- imply
   generateFrom (univ.pi '' univ.pi (fun _ : Fin d => range (Iic : ℝ → Set ℝ))) = (inferInstance : MeasurableSpace (Fin d → ℝ)) :=
@@ -64,19 +69,21 @@ lemma generateFrom_piIic
     (fun _ => Real.generateFrom_range_Iic)
     (fun _ => Real.isCountablySpanning_range_Iic)
 
-end MeasureTheory
-
-namespace MeasureTheory
-
 /--
-[ProbabilityMeasure.ext_of_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[generateFrom_piIic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma ProbabilityMeasure.ext_of_Iic
+private lemma generateFrom_piIic_path
+  {d : ℕ} :
+-- imply
+  generateFrom (univ.pi '' univ.pi (fun _ : Fin d => range (Iic : ℝ → Set ℝ))) = (inferInstance : MeasurableSpace (Fin d → ℝ)) :=
+-- proof
+  generateFrom_piIic (d := d)
+
+
+public abbrev MeasureTheory.ProbabilityMeasure.ext_of_Iic
   {d : ℕ}
-  {μ ν : Measure (Fin d → ℝ)}
-  [IsProbabilityMeasure μ]
-  [IsProbabilityMeasure ν]
+  {μ ν : Measure (Fin d → ℝ)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 -- given
   (h : ∀ a : Fin d → ℝ, μ (Iic a) = ν (Iic a)) :
 -- imply
@@ -99,13 +106,22 @@ lemma ProbabilityMeasure.ext_of_Iic
   ·
     simp [measure_univ]
 
-end MeasureTheory
-
 /--
-[isPiSystem_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[ProbabilityMeasure.ext_of_Iic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma isPiSystem_C_Ioc_pi :
+private lemma probabilityMeasure_ext_of_Iic_path
+  {d : ℕ}
+  {μ ν : Measure (Fin d → ℝ)} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
+-- given
+  (h : ∀ a : Fin d → ℝ, μ (Iic a) = ν (Iic a)) :
+-- imply
+  μ = ν :=
+-- proof
+  ProbabilityMeasure.ext_of_Iic (d := d) (μ := μ) (ν := ν) h
+
+
+public abbrev MeasureTheory.isPiSystem_C_Ioc_pi :
 -- imply
   IsPiSystem C_Ioc_pi := by
 -- proof
@@ -113,10 +129,17 @@ lemma isPiSystem_C_Ioc_pi :
   simp only [mem_univ, true_and] at this; exact this
 
 /--
-[generateFrom_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[isPiSystem_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma generateFrom_C_Ioc_pi :
+private lemma isPiSystem_C_Ioc_pi_path :
+-- imply
+  IsPiSystem C_Ioc_pi :=
+-- proof
+  isPiSystem_C_Ioc_pi
+
+
+public abbrev MeasureTheory.generateFrom_C_Ioc_pi :
 -- imply
   generateFrom C_Ioc_pi = (inferInstance : MeasurableSpace ℝ) := by
 -- proof
@@ -124,17 +147,39 @@ lemma generateFrom_C_Ioc_pi :
   exact (borel_eq_generateFrom_Ioc ℝ).symm
 
 /--
-[isCountablySpanning_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+[generateFrom_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
 -/
 @[path]
-lemma isCountablySpanning_C_Ioc_pi :
+private lemma generateFrom_C_Ioc_pi_path :
+-- imply
+  generateFrom C_Ioc_pi = (inferInstance : MeasurableSpace ℝ) :=
+-- proof
+  generateFrom_C_Ioc_pi
+
+
+public abbrev MeasureTheory.isCountablySpanning_C_Ioc_pi :
 -- imply
   IsCountablySpanning C_Ioc_pi := by
 -- proof
   refine ⟨fun n => Ioc (-(n : ℝ) - 1) (n + 1), ?_, ?_⟩
-  · intro n; exact ⟨-(n : ℝ) - 1, n + 1, by linarith, rfl⟩
-  · ext x; simp only [mem_iUnion, mem_Ioc, mem_univ, iff_true]
+  ·
+    intro n
+    exact ⟨-(n : ℝ) - 1, n + 1, by linarith, rfl⟩
+  ·
+    ext x; simp only [mem_iUnion, mem_Ioc, mem_univ, iff_true]
     obtain ⟨n, hn⟩ := exists_nat_gt (|x|)
     exact ⟨n, by linarith [neg_abs_le x], by linarith [le_abs_self x]⟩
 
+/--
+[isCountablySpanning_C_Ioc_pi](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfProbability/code/ProbMeasuresRd.lean)
+-/
+@[path]
+private lemma isCountablySpanning_C_Ioc_pi_path :
+-- imply
+  IsCountablySpanning C_Ioc_pi :=
+-- proof
+  isCountablySpanning_C_Ioc_pi
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-14

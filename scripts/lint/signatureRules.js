@@ -791,16 +791,13 @@ function implyUnusedRule(ctx, d, sig) {
 }
 
 /**
- * Data-variable names follow `isMathVariable`: one letter with optional subscripts/primes,
- * or the descriptive `x_length` form. Proof hypotheses (`h…`) and instances have their own
- * naming conventions and are checked elsewhere.
+ * Binder names follow `isMathVariable`: one letter with optional subscripts/primes,
+ * or the descriptive `x_length` / `h_m` form. Hypothesis binders use the same check
+ * (`h`, `h₀`, `h'`, `h_m`; not `hm` or `hn`). Instances and `_` stay unchecked.
  */
-function binderMathNameRule(ctx, groups, getPropClasses) {
+function binderMathNameRule(ctx, groups) {
     for (const g of groups) {
         if (!g.names.length || g.kind === 'instImplicit') continue;
-        if (isPropositionType(g.type, getPropClasses())) continue;
-        // `hP : P` has an unknown predicate variable, not a syntactically recognizable proposition head.
-        const unknownPredicate = /^[A-Z][\p{L}\p{N}_']*$/u.test(String(g.type || '').trim());
 
         const colon = findTop(g.text, (text, index) => text[index] === ':' && text[index + 1] !== '=');
         const nameSource = colon < 0 ? g.text : g.text.slice(0, colon);
@@ -819,7 +816,6 @@ function binderMathNameRule(ctx, groups, getPropClasses) {
                     col = offset - lastNewline;
                 }
             }
-            if (unknownPredicate && /^_?h/u.test(name)) continue;
             if (name !== '_' && !isMathVariable(name)) {
                 ctx.warn(
                     'binder-math-name',
@@ -1079,14 +1075,8 @@ export function signatureRules(ctx) {
             );
         }
 
-        // ---- local data-variable names must parse as math variables -------------------------------------------
-        {
-            let propClasses = null;
-            binderMathNameRule(ctx, groups, () => {
-                if (propClasses == null) propClasses = propClassNames(ctx.root);
-                return propClasses;
-            });
-        }
+        // ---- binder names, including hypotheses, must parse as math variables --------------------------------
+        binderMathNameRule(ctx, groups);
 
         // ---- default arguments must be in the given section ----------------------------------------------------
         for (const g of groups) {

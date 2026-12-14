@@ -2,7 +2,8 @@
 module
 
 public import Def.RingTheory.FractionalIdeal.Dual.Part2
-public import Theorem.Int.FractionalIdeal.Dual
+public import Lemma.Int.FractionalIdeal.Dual
+open Int
 open scoped nonZeroDivisors
 
 public section
@@ -16,7 +17,7 @@ example (M : Submodule A K) :
     LinearMap.BilinForm.dualSubmodule
         (LinearMap.mul K K : LinearMap.BilinForm K K) M =
       (1 : Submodule A K) / M :=
-  dualSubmodule_mul_eq_div M
+  dualSubmodule_mul_eq_div (M := M)
 
 example (M : Submodule A K) (hM : M ≠ ⊥) :
     Function.Surjective (LinearMap.BilinForm.dualSubmoduleToDual
@@ -31,7 +32,7 @@ example (M : Submodule A K) (hM : M ≠ ⊥) :
 example (M : Submodule A K) (hM : M ≠ ⊥) (f : Module.Dual A M) (m : M) :
     algebraMap A K (f m) =
       (Submodule.dualEquivMulDualSubmodule M hM f : K) * (m : K) :=
-  Submodule.dualEquivMulDualSubmodule_spec M hM f m
+  Submodule.dualEquivMulDualSubmodule_spec (M := M) (f := f) (m := m) hM
 
 example (I : FractionalIdeal A⁰ K) (hI : I ≠ 0) :
     ((I⁻¹ : FractionalIdeal A⁰ K) : Submodule A K) =
@@ -55,7 +56,8 @@ example :
         (LinearMap.mul ℚ ℚ : LinearMap.BilinForm ℚ ℚ)
         ((1 : FractionalIdeal ℤ⁰ ℚ) : Submodule ℤ ℚ) =
       (1 : Submodule ℤ ℚ) / ((1 : FractionalIdeal ℤ⁰ ℚ) : Submodule ℤ ℚ) :=
-  dualSubmodule_mul_eq_div ((1 : FractionalIdeal ℤ⁰ ℚ) : Submodule ℤ ℚ)
+  dualSubmodule_mul_eq_div
+    (M := ((1 : FractionalIdeal ℤ⁰ ℚ) : Submodule ℤ ℚ))
 
 example : IsUnit (1 : FractionalIdeal ℤ⁰ ℚ) := isUnit_one
 

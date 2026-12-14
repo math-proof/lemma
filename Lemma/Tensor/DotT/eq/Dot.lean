@@ -1,4 +1,4 @@
-import Lemma.Bool.EqCastS.of.SEq.Eq
+import Lemma.Vector.CastCongrArgVector.eq.CastCongrArgVectorTransSymmLeft.SEq.Eq
 import Def.Data.Tensor.Unsqueeze
 import Notation.Data.Tensor.Permute
 import Lemma.Tensor.Dot
@@ -14,7 +14,7 @@ import Lemma.Tensor.SelectSum.as.SumSelect.of.Gt
 import Lemma.Tensor.SelectUnsqueeze.as.UnsqueezeSelect.of.Lt.GeLength
 import Lemma.Tensor.UnsqueezeUnsqueeze_0
 import Instance.Data.Vector.Basic.Dot
-open Bool Nat Tensor
+open Bool Nat Tensor Vector
 set_option maxHeartbeats 500000
 
 
@@ -42,12 +42,12 @@ private lemma main
   ·
     erw [SelectCast.eq.Cast_Select.of.Eq (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by grind⟩)]
     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨0, by grind⟩) (by grind) (by grind)]
-    apply EqCastS.of.SEq.Eq (by simp)
+    apply CastCongrArgVector.eq.CastCongrArgVectorTransSymmLeft.SEq.Eq (by simp)
     erw [UnsqueezeUnsqueeze_0]
     erw [SelectRepeat.eq.Cast_RepeatSelect.of.Lt (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by simp⟩)]
     erw [GetRepeat.eq.Cast_RepeatGet.of.GtGet_0.GtVal_0.fin (d := ⟨1, by simp⟩) (by simp) (by grind)]
     apply SEq.of.Eq
-    apply EqCastS.of.SEq.Eq (by simp)
+    apply CastCongrArgVector.eq.CastCongrArgVectorTransSymmLeft.SEq.Eq (by simp)
     simp
     apply SEq.of.Eq
     congr 1
@@ -125,4 +125,4 @@ private lemma resize
 
 
 -- created on 2026-07-30
--- updated on 2026-12-04
+-- updated on 2026-12-14

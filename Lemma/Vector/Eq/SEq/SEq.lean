@@ -4,9 +4,9 @@ open Bool
 
 @[path]
 private lemma main
-  {Vector : α → Sort v}
-  {a c : Vector n}
-  {b : Vector n'}
+  {V : α → Sort v}
+  {a c : V n}
+  {b : V n'}
 -- given
   (h₀ : a ≃ b)
   (h₁ : b ≃ c) :
@@ -18,3 +18,4 @@ private lemma main
 
 
 -- created on 2025-10-10
+-- updated on 2026-12-14

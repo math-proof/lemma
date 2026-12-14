@@ -3,7 +3,6 @@ import Def.Matrix.Matrix
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
-import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Lemma.Hyperreal.NotInfinite
 import Lemma.Hyperreal.OfRealExp.eq.ExpOfReal
 import Lemma.Hyperreal.NeInfty0
@@ -55,7 +54,7 @@ private lemma mask_eq
     simp [sub_eq_add_neg]
 
 /--
-The softmax of `A + (Ξ - 1) * ∞`, multiplied by `V`, is infinitesimally close to
+The softmax of `A + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞`, multiplied by `V`, is infinitesimally close to
 the masked softmax average of `V`:
 
 \[
@@ -76,7 +75,7 @@ private lemma main
 -- imply
   let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1)
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - 1) * ∞).softmax *
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
         Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑(∑ j : Fin n,
         (if decide (-((l - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
@@ -99,14 +98,14 @@ private lemma main
   let e : Fin n → ℝ := fun j => if keep j then Real.exp (raw j) else 0
   let D : ℝ := ∑ j, e j
   let S : ℝ* ^ [n, n] :=
-    (Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - 1) * ∞
+    (Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞
   let V' : ℝ* ^ [n, d_z] := Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)
   change (S.softmax * V') i a ≈
     ↑(∑ j : Fin n,
       (if keep j then Real.exp (A i j) else 0) /
       (∑ j' : Fin n, if keep j' then Real.exp (A i j') else 0) * V j a)
   have hS (j : Fin n) : S i j = ↑(raw j) + (Ξ i j - 1) * ∞ := by
-    simp only [S, Matrix.add_apply, Matrix.sub_scalar_apply, Matrix.mul_scalar_apply, raw,
+    simp only [S, Matrix.add_apply, Matrix.sub_apply, Nat.cast_one, Matrix.mul_scalar_apply, raw,
       Matrix.of_apply]
   have hmask (j : Fin n) : (Ξ i j - 1) * ∞ = if keep j then (0 : ℝ*) else -(∞) := by
     simp only [Ξ, keep]
@@ -198,4 +197,4 @@ private lemma main
 
 
 -- created on 2020-12-28
--- updated on 2026-12-07
+-- updated on 2026-12-14

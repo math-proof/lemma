@@ -11,7 +11,7 @@ public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.ComplexProjectiveSpac
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ConnectionsCurvature
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.CotangentBundleBridge
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.Counterexamples
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialFormsBridge
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DolbeaultHodgeMathlib
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DonaldsonApproxHolomorphic

@@ -1,8 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.Bool.EqCast.of.Eq
+import Lemma.Fin.EqCastCongrArgFin.Eq
 import Lemma.Bool.SEq.of.SEq.SEq
-import Lemma.Bool.HEq.of.Eq_Cast
-open Bool
+import Lemma.Nat.HEq.Eq_Cast
+open Bool Fin Nat
 
 
 @[path]
@@ -19,7 +19,7 @@ private lemma main
   .
     simp_all
   .
-    apply HEq.of.Eq_Cast h₁
+    apply HEq.Eq_Cast h₁
 
 @[path]
 private lemma Fun
@@ -35,8 +35,8 @@ private lemma Fun
   .
     simp_all
   .
-    apply HEq.of.Eq_Cast h₁
+    apply HEq.Eq_Cast h₁
 
 
 -- created on 2025-07-07
--- updated on 2026-11-29
+-- updated on 2026-12-14

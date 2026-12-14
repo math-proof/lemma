@@ -214,7 +214,7 @@ export const RULES = {
     'matrix-shape-notation': null,
     // not an AGENTS.md rule (user request): `Fin.append a b` → `a ++ b` (`instHAppendFinFun`)
     'fin-append-infix': null,
-    'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ENNReal / NNRat / ℕ⁺',
+    'unicode-type-notation': 'ℝ≥0 / ℝ≥0∞ / ℚ≥0 / ℕ+ are not allowed; write NNReal / ℝ₊ / NNRat / ℕ⁺',
 };
 
 /** rules switched off by default (too noisy on the corpus; see the calibration notes in the README) */

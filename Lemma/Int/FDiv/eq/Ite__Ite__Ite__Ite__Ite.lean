@@ -2,7 +2,7 @@ import Lemma.Bool.BFn_Ite.is.Imp.Imp
 import Lemma.Int.FDiv.eq.Div.of.Ge_0
 import Lemma.Bool.NotAnd.is.OrNotS
 import Lemma.Nat.NotLe.is.Gt
-import Lemma.Bool.Eq_Ite.of.Cond.NotAnd.Eq
+import Lemma.Nat.Eq_Ite.Eq.NotAnd
 import Lemma.Bool.IffAndSAnd
 import Lemma.Nat.Gt.Lt.is.False
 import Lemma.Bool.Iff_True.of.Cond
@@ -39,7 +39,7 @@ private lemma main
   intro h_Or
   cases h_Or with
   | inl h_neg =>
-    apply Eq_Ite.of.Cond.NotAnd.Eq h_neg
+    apply Eq_Ite.Eq.NotAnd h_neg
     rw [IffAndSAnd]
     rw [Gt.Lt.is.False]
     simp
@@ -60,4 +60,4 @@ private lemma main
 
 
 -- created on 2025-03-21
--- updated on 2025-03-27
+-- updated on 2026-12-14

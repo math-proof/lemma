@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Def.LinearAlgebra.Matrix.Matmul
-open Bool List Tensor
+open Bool List Tensor Fin
 set_option maxHeartbeats 500000
 
 
@@ -75,4 +75,4 @@ private lemma ndarray
 
 
 -- created on 2026-07-20
--- updated on 2026-12-12
+-- updated on 2026-12-14

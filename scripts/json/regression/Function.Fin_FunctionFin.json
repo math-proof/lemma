@@ -1,0 +1,29 @@
+{
+  "lean": "(Fin m → Fin n → α)",
+  "regex": [
+    "Function(Fin_)(Function(Fin_)_)"
+  ],
+  "suggestion": [
+    "FunctionFin_Function"
+  ],
+  "json": {
+    "Function": [
+      {
+        "Fin": [
+          "$1"
+        ]
+      },
+      {
+        "Function": [
+          {
+            "Fin": [
+              "$2"
+            ]
+          },
+          "$3"
+        ]
+      }
+    ]
+  },
+  "fingerprint": "Fin f₁ → Fin f₂ → f₃"
+}

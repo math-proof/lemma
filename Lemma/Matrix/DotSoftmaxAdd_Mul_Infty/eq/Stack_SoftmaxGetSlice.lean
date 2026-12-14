@@ -32,7 +32,7 @@ private lemma main
 -- imply
   let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - 1) * ∞).softmax *
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
         Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑(∑ j : Fin n,
         (if decide ((j : ℤ) - (i : ℤ) ≤ 0) then Real.exp (A i j) else 0) /
@@ -74,3 +74,4 @@ private lemma main
 
 
 -- created on 2026-11-29
+-- updated on 2026-12-14

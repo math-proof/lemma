@@ -1,5 +1,5 @@
 import Instance.Data.Tensor.Tensor
-import Lemma.Bool.EqCastS.of.SEq.Eq
+import Lemma.Vector.CastCongrArgVector.eq.CastCongrArgVectorTransSymmLeft.SEq.Eq
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
 import Lemma.Vector.Get.of.Eq_FlattenTransposeSplitAt_1
 import Lemma.Vector.GetVal.eq.Get
@@ -32,7 +32,7 @@ private lemma main
       repeat erw [GetCast_Map.eq.UFnGet.of.Eq.Lt.fin (by simp_all) (by simp_all)]
       apply Eq.of.EqDataS
       simp
-      apply EqCastS.of.SEq.Eq (by simp)
+      apply CastCongrArgVector.eq.CastCongrArgVectorTransSymmLeft.SEq.Eq (by simp)
       repeat erw [GetSplitAt_1.eq.GetUnflatten.fin]
       repeat erw [Vector.GetVal.eq.Get.fin]
       repeat erw [GetSplitAt_1.eq.GetUnflatten.fin]
@@ -63,4 +63,4 @@ private lemma ndarray
 
 
 -- created on 2025-07-18
--- updated on 2026-12-05
+-- updated on 2026-12-14

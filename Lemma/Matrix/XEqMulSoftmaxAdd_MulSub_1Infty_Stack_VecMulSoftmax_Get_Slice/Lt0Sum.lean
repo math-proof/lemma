@@ -3,7 +3,6 @@ import Def.LinearAlgebra.Matrix.Exp
 import Mathlib.LinearAlgebra.Matrix.Defs
 import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
-import Theorem.Matrix.Eq_Sub.Type.Type.Type
 import Instance.LinearAlgebra.Matrix.IsClose
 import Lemma.Vector.SumGetSlice.eq.Sum_Get_GetIndices
 import Lemma.Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0
@@ -113,7 +112,7 @@ private lemma sum_filter_shift
     rfl
 
 /--
-The softmax of `A + (Ξ - 1) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
+The softmax of `A + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
 `i - l < j < i + u` and the step `d` divides `j - i + (l - 1)`, multiplied by `V`, is
 infinitesimally close to the masked softmax average of `V` over those entries: each
 output entry is the exponential-weighted average of the window entries with the step-`d`
@@ -139,7 +138,7 @@ private lemma entrywise
       Real.exp (A p q)
     else 0
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - 1) * ∞).softmax *
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
         Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑((E * V) i a / (E i).sum) := by
 -- proof
@@ -154,11 +153,11 @@ private lemma entrywise
   let e (j : Fin n) : ℝ := if keep j then Real.exp (raw j) else 0
   let D : ℝ := ∑ j, e j
   let S : ℝ* ^ [n, n] :=
-    (Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - 1) * ∞
+    (Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞
   let V' : ℝ* ^ [n, d_z] := Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)
   change (S.softmax * V') i a ≈ ↑((E * V) i a / (E i).sum)
   have hS (j : Fin n) : S i j = ↑(raw j) + (Ξ i j - 1) * ∞ := by
-    simp only [S, Matrix.add_apply, Matrix.sub_scalar_apply, Matrix.mul_scalar_apply, raw,
+    simp only [S, Matrix.add_apply, Matrix.sub_apply, Nat.cast_one, Matrix.mul_scalar_apply, raw,
       Matrix.of_apply]
   have hmask (j : Fin n) : (Ξ i j - 1) * ∞ = if keep j then (0 : ℝ*) else -∞ := by
     simp only [Ξ, keep]
@@ -305,7 +304,7 @@ private lemma slice_sum
 
 /--
 Dilated sliding-window attention with band lower reach `l`, upper reach `u` and step `d`:
-the softmax of `A + (Ξ - 1) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
+the softmax of `A + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞`, with the dilated band `Ξ` keeping entry `(i, j)` when
 `i - l ≤ j ≤ i + u` and the step `d` divides `j - i + l`, is infinitesimally close
 to the sliced exponential-weighted average of the value rows
 `β[i], β[i] + d, β[i] + 2d, …`
@@ -336,7 +335,7 @@ private lemma main
 -- imply
   let β (i : Fin n) : ℕ := (((i : ℤ) - l) ⊔ ((i : ℤ) - l) % d).toNat
   let ζ (i : Fin n) : ℕ := n ⊓ ((i : ℕ) + u + 1)
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - 1) * ∞).softmax *
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l u d - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
     ↑([i < n] (A[i][β[i]:ζ[i]:d].softmax ᵥ* V[β[i]:ζ[i]:d]) : ℝ ^ [n, d_z]) := by
 -- proof
@@ -528,4 +527,4 @@ private lemma main
 
 
 -- created on 2026-12-06
--- updated on 2026-12-09
+-- updated on 2026-12-14

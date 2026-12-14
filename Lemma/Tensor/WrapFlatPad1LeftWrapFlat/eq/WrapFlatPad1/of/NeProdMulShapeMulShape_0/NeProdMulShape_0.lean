@@ -53,8 +53,8 @@ private lemma main
   have hmid_ne : ((pad1 s r).zipWith Nat.lcm (pad1 s' r)).prod ≠ 0 := by
     simpa only [← hmid, pad1_prod] using hAB
   have hcomp :=
-    WrapFlatWrapFlat.eq.WrapFlat.of.NeProd_0.Forall₂Dvd.Forall₂Dvd (pad1 s r) ((pad1 s r).zipWith Nat.lcm (pad1 s' r))
-      (mul_shape (mul_shape s s') s'') i hsm hmo hmid_ne
+    WrapFlatWrapFlat.eq.WrapFlat.of.NeProd_0.Forall₂Dvd.Forall₂Dvd (s := pad1 s r) (u := (pad1 s r).zipWith Nat.lcm (pad1 s' r))
+      (o := mul_shape (mul_shape s s') s'') i hsm hmo hmid_ne
   have hpad :=
     WrapFlatPad1Pad1.eq.WrapFlatPad1.of.EqLength.Le.Le_Length (s := s) (o := mul_shape s s') le_sup_left hn hABlen
       (wrapFlat (pad1 (mul_shape s s')

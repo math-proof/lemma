@@ -17,7 +17,7 @@ public import Def.Data.Tensor.Item
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.VStack
 public import Def.Slice.FunFinS.Nat
-public import Lemma.Bool.HEq.of.All_HEq
+public import Lemma.Bool.HEq.All_HEq
 public import Lemma.Nat.Le_Sub_1.of.Lt
 public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.Nat.MulMul.eq.Mul_Mul
@@ -169,7 +169,7 @@ def Tensor.getSlices
       simp [← h_length]
       congr
       .
-        apply HEq.of.All_HEq
+        apply HEq.All_HEq
         .
           intros
           congr <;>

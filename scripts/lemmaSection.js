@@ -803,8 +803,50 @@ function genericSection(sigNode, tokens, existing) {
   return "Nat";
 }
 
+/** `Matrix (Fin m) (Fin n) α` or the shape sugar `α ^ [m, n]`. */
+function isMatrixType(h) {
+  const u = unwrapParen(h);
+  if (cls(u) === "LeanArgsSpaceSeparated") {
+    const head = unwrapParen(u.args?.[0]);
+    return cls(head) === "LeanToken" && head.text === "Matrix";
+  }
+  if (cls(u) === "LeanPow") {
+    const tail = unwrapParen(u.rhs ?? u.args?.[1]);
+    if (cls(tail) !== "LeanBracket") return false;
+    const parts = unwrapParen(tail.arg ?? tail.args?.[0]);
+    return cls(parts) === "LeanArgsCommaSeparated" && (parts.args || []).length === 2;
+  }
+  return false;
+}
+
+/** A declaration binder `(A : α ^ [m, n])`, including a matrix codomain. */
+function signatureBindsMatrix(sigNode) {
+  const isMatrix = (ty) => {
+    let u = unwrapParen(ty);
+    while (cls(u) === "Lean_rightarrow" && (u.args || []).length === 2) u = unwrapParen(u.args[1]);
+    return isMatrixType(u);
+  };
+  let found = false;
+  (function walk(n) {
+    if (found || !n || typeof n !== "object") return;
+    const c = cls(n);
+    if (c === "LeanParenthesis" || c === "LeanBrace") {
+      const a = n.args?.[0];
+      if (cls(a) === "LeanColon") {
+        const binder = a.args?.[0];
+        if (!(cls(binder) === "LeanToken" && /^(0|1)$/.test(binder.text || ""))) {
+          if (isMatrix(a.args?.[1])) { found = true; return; }
+        }
+      }
+    }
+    for (const x of n.args || []) walk(x);
+  })(sigNode);
+  return found;
+}
+
 function pickSection(sigNode, sections, extra = {}) {
-  if (extra.custom && !isSingletonSection(extra.custom, extra.file)) {
+  // `Equiv.refl` names the Equiv folder, but `(A : α ^ [m, n])` is the subject.
+  if (extra.custom && !isSingletonSection(extra.custom, extra.file) && !signatureBindsMatrix(sigNode)) {
     return { section: extra.custom, score: "custom", tokens: [...collectTokens(sigNode)].sort() };
   }
   const tokens = collectTokens(sigNode);
@@ -870,22 +912,6 @@ function pickSection(sigNode, sections, extra = {}) {
   if (hasVecMul(sigNode) && scores.has("Matrix")) scores.set("Matrix", scores.get("Matrix") + 2);
   // A matrix identity / zero literal `(1 : Matrix …)` / `(0 : Matrix …)` names the
   // subject even when the conclusion is a bare `*` / `•` over `Fin` indices.
-  const isMatrixType = (h) => {
-    const u = unwrapParen(h);
-    // `Matrix (Fin m) (Fin n) α`
-    if (cls(u) === "LeanArgsSpaceSeparated") {
-      const head = unwrapParen(u.args?.[0]);
-      return cls(head) === "LeanToken" && head.text === "Matrix";
-    }
-    // `α ^ [m, n]` sugar for `Matrix (Fin m) (Fin n) α`
-    if (cls(u) === "LeanPow") {
-      const tail = unwrapParen(u.rhs ?? u.args?.[1]);
-      if (cls(tail) !== "LeanBracket") return false;
-      const parts = unwrapParen(tail.arg ?? tail.args?.[0]);
-      return cls(parts) === "LeanArgsCommaSeparated" && (parts.args || []).length === 2;
-    }
-    return false;
-  };
   const isMatrixLiteral = (n) => {
     if (cls(n) !== "LeanParenthesis") return false;
     const a = n.args?.[0];

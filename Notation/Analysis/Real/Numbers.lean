@@ -14,4 +14,6 @@ notation "∞" => Hyperreal.omega
 
 notation "ℝ⁺" => { x : ℝ // 0 < x }
 
+notation "ℝ₊" => ENNReal
+
 notation "ℝ⁻" => { x : ℝ // x < 0 }

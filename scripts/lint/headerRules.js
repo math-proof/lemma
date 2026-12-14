@@ -152,7 +152,7 @@ export function headerSpacing(ctx) {
 
 /** `unicode-type-notation`: disallowed Unicode type notations; write the preferred form. */
 export function unicodeTypeNotation(ctx) {
-    const REPL = { 'ℝ≥0∞': 'ENNReal', 'ℝ≥0': 'NNReal', 'ℚ≥0': 'NNRat', 'ℕ+': 'ℕ⁺' };
+    const REPL = { 'ℝ≥0∞': 'ℝ₊', 'ℝ≥0': 'NNReal', 'ℚ≥0': 'NNRat', 'ℕ+': 'ℕ⁺' };
     for (const { line, col, text } of ctx.P.unicodeTypeNotations) {
         ctx.warn('unicode-type-notation', line, col, `\`${text}\` is not allowed; write \`${REPL[text]}\``);
     }

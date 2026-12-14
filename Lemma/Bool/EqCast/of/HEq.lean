@@ -1,7 +1,7 @@
 module
 public import Lemma.Nat.Eq.HEq
-public import Lemma.Bool.HEq.is.EqCast.of.Eq
-open Bool Nat
+public import Lemma.Nat.HEq.is.EqCast.Eq
+open Bool Nat Fin
 
 
 /--
@@ -18,7 +18,7 @@ private lemma main
 -- imply
   cast (Eq.HEq h) a = b :=
 -- proof
-  EqCast.of.HEq.Eq (Eq.HEq h) h
+  (HEq.is.EqCast.Eq (Eq.HEq h)).1 h
 
 
 -- created on 2025-07-16

@@ -122,6 +122,17 @@ export class LeanMul extends LeanArithmetic {
         }
         const lhs = this.lhs;
         const rhs = this.rhs;
+        // `(A_h : T)` / `(V[h:n] : T)` renders as its content (`A_{h}`, `V_{h:n}`),
+        // so classify a cast operand by what is actually shown.
+        const peelCast = (n) =>
+            n instanceof L.LeanParenthesis && n.isLatexArgAscription() ? n.latexContentArg().lhs : n;
+        const lhsShown = peelCast(lhs);
+        const rhsShown = peelCast(rhs);
+        // `A`, `A_h`, `d_z`: one letter with an optional subscript. Two such
+        // factors side by side (`A_hV`) read as a single identifier, so they keep
+        // an explicit operator; a numeric literal still juxtaposes (`2 x`).
+        const letterAtom = (n) =>
+            n instanceof L.LeanToken && /^\p{L}(_[\p{L}\p{N}]+)?$/u.test(n.text);
         const factorialPower = (n) =>
             n instanceof L.LeanArgsSpaceSeparated && !!n.factorialPowerLatexFormat();
         if (
@@ -145,9 +156,10 @@ export class LeanMul extends LeanArithmetic {
             // `x.item * y.item` — two field accesses side by side read as one term
             (lhs instanceof L.LeanProperty && rhs instanceof L.LeanProperty) ||
             // `c₀ * h[k]` / `B * n.descFactorial e` — a vanished space reads as one symbol
-            // (`c₀h_k`, `Bn^{\underline{e}}`)
-            lhs instanceof L.LeanGet ||
-            rhs instanceof L.LeanGet ||
+            // (`c₀h_k`, `Bn^{\underline{e}}`); same once a cast elides to the access
+            lhsShown instanceof L.LeanGet ||
+            rhsShown instanceof L.LeanGet ||
+            (letterAtom(lhsShown) && letterAtom(rhsShown)) ||
             factorialPower(lhs) ||
             factorialPower(rhs)
         ) {

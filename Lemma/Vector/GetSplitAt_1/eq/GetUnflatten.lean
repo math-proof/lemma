@@ -1,10 +1,10 @@
 import Def.Data.Vector.Basic.Part2
 import Instance.Data.Vector.Vector
-import Lemma.Bool.HEq.of.All_Eq.Eq.Eq
+import Lemma.Nat.HEq.All_Eq.Eq.Eq
 import Lemma.List.Prod.eq.Foldr
-import Lemma.Bool.HEq.of.All_HEq.Eq
+import Lemma.Bool.HEq.All_HEq.Eq
 import Lemma.Bool.Imp_Decidable.of.Eq
-open List Bool
+open List Bool Nat
 
 
 /--
@@ -39,8 +39,7 @@ private lemma Fun
   (v : Fin (n :: s).prod → α)
   (i : Fin n) :
 -- imply
-  (v.splitAt 1) ⟨i, by
-    simp [List.take_succ_cons, List.take_zero, List.prod_cons, List.prod_nil]⟩ = v.unflatten[i] := by
+  (v.splitAt 1) ⟨i, by simp [List.take_succ_cons, List.take_zero, List.prod_cons, List.prod_nil]⟩ = v.unflatten[i] := by
 -- proof
   funext j
   unfold Function.splitAt Function.unflatten finProdFinEquiv
@@ -51,4 +50,4 @@ private lemma Fun
 
 
 -- created on 2025-07-16
--- updated on 2026-11-30
+-- updated on 2026-12-14

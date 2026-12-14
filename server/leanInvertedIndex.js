@@ -125,6 +125,20 @@ export function countEdges(json, edges = new Map()) {
   return edges;
 }
 
+/**
+ * Each standalone `_` is its own hole. The parser records a free name once, so
+ * a repeated `_` would be one variable. Names (`h_m`), quotes, and comments stay.
+ * @param {string} expression
+ */
+export function independentWildcards(expression) {
+  const text = String(expression ?? "");
+  let prefix = "_searchWildcard";
+  while (text.includes(prefix)) prefix += "X";
+  let next = 0;
+  const token = /"(?:\\[\s\S]|[^"\\])*"|«[^»]*»|--[^\n]*|(?<![\p{L}\p{Nd}\p{M}_'!?.₀-₉])_(?![\p{L}\p{Nd}\p{M}_'!?.₀-₉])/gu;
+  return text.replace(token, (match) => (match === "_" ? prefix + next++ : match));
+}
+
 export function headsOfQuery(expr) {
   const sourceText = String(expr ?? "").trim();
   const source = `private lemma main : ${sourceText} := by\n  sorry\n`;
@@ -172,10 +186,12 @@ export function expandedQueries(expr) {
     seen.add(query.fingerprint);
     out.push(query);
   };
-  const base = headsOfQuery(expr);
+  const text = independentWildcards(expr);
+  const base = headsOfQuery(text);
   add(base);
   for (const source of binderQueryVariants(expr)) {
-    if (source !== expr) add(headsOfQuery(source));
+    const rewritten = independentWildcards(source);
+    if (rewritten !== text) add(headsOfQuery(rewritten));
   }
   return out;
 }
@@ -783,7 +799,7 @@ async function readSnapshot(db, fn) {
  */
 export async function searchLeanExact(expr, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false } = {}) {
   const db = pool ?? requirePool();
-  const query = headsOfQuery(expr);
+  const query = headsOfQuery(independentWildcards(expr));
   const result = await readSnapshot(db, (conn) => searchParsedQuery(query, { limit, offset, db: conn, sections, preferImply }));
   return { query, ...result };
 }
@@ -807,7 +823,8 @@ export async function searchLeanSimilar(expr, { limit = 100, offset = 0, pool = 
   const start = Math.max(0, Number(offset) || 0);
   const cap = Math.max(0, Number(limit) || 0);
   return readSnapshot(db, async (conn) => {
-    const exact = await searchLeanExact(expr, { limit: cap, offset: start, pool: conn, sections, preferImply });
+    const text = independentWildcards(expr);
+    const exact = await searchLeanExact(text, { limit: cap, offset: start, pool: conn, sections, preferImply });
     const similar = [];
     if ((exact.total ?? exact.hits.length) > 0) {
       return {
@@ -1051,7 +1068,7 @@ async function runStoreJson(opts) {
 
 async function runQuery(opts) {
   const pool = requirePool();
-  const query = headsOfQuery(opts.query);
+  const query = headsOfQuery(independentWildcards(opts.query));
   const ids = await filterInverted(pool, query.counts, query.edges);
   const need = [...query.counts].map(([h, n]) => `${h}:${n}`).join(", ");
   const edgeNeed = [...query.edges].map(([e, n]) => `${e}:${n}`).join(", ");

@@ -54,6 +54,8 @@ const INFIX = {
   Cond: { op: '|', prec: 32, assoc: 'left' },
   Or: { op: '∨', prec: 30, assoc: 'right' },
   Iff: { op: '↔', prec: 20, assoc: 'none' },
+  // Lean `infixr:25`. A right-nested codomain stays bare; a function domain does not.
+  Function: { op: '→', prec: 25, assoc: 'right' },
 };
 
 const PREFIX = {

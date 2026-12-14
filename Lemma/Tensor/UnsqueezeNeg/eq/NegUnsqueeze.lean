@@ -5,7 +5,7 @@ import Lemma.Tensor.DataNeg.eq.NegData
 import Lemma.Tensor.DataUnsqueeze.as.Data
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.SEqNegS.of.SEq
-open Bool List Tensor Vector
+open Bool List Tensor Vector Fin
 
 
 @[path]
@@ -28,3 +28,4 @@ private lemma main
 
 
 -- created on 2025-12-04
+-- updated on 2026-12-14

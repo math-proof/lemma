@@ -22,7 +22,7 @@ private lemma main
   (A : ℝ ^ [n, n])
   (V : ℝ ^ [n, d_z]) :
 -- imply
-  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - 1) * ∞).softmax *
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part l 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
     (V : ℝ* ^ [n, d_z]) ≈
     ↑([i < n] (A[i][((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)].softmax ᵥ*
         V[((i : ℕ) - l : ℕ):((i : ℕ) + 1 : ℕ)]) : ℝ ^ [n, d_z]) := by
@@ -41,4 +41,4 @@ private lemma main
 
 
 -- created on 2026-12-06
--- updated on 2026-12-08
+-- updated on 2026-12-14
