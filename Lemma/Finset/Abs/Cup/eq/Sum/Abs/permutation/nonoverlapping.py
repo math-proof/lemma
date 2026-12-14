@@ -13,7 +13,7 @@ def apply(n, Q=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     n = Symbol(integer=True, positive=True, given=True)
     Eq << apply(n)
@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Element).rhs.definition
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=1)
+    Eq << Bool.Any.Any_And.apply(Eq[-1], index=1)
 
     Eq << Set.All_CupFinset.eq.Ico.apply(Q[t])
 

@@ -67,7 +67,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.All_NotIn.of.NotIn)
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And.exists_sep_of_and, index=1)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any.Any_And.exists_sep_of_and, index=1)
 
     Eq << Eq[-1].this.rhs.apply(Set.Any.of.Any.limits.swap)
 

@@ -13,7 +13,7 @@ def apply(cond, exists):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set, Nat
+    from Lemma import Bool, Set
 
     y = Symbol(real=True)
     B = Symbol(etype=dtype.real, given=True)
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[1])
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=1)
+    Eq << Bool.Any.Any_And.apply(Eq[-1], index=1)
 
     Eq << ~Eq[-1]
 

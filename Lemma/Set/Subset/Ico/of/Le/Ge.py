@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq.any_ax, Eq.any_by = Any(Eq[-1].expr.args[0], *Eq[-1].limits, plausible=True), Any(Eq[-1].expr.args[1], *Eq[-1].limits, plausible=True)
 
-    Eq <<= Nat.Any.Any_And.exists_sep_of_and.apply(Eq.any_ax, index=1), Nat.Any.Any_And.exists_sep_of_and.apply(Eq.any_by, index=1)
+    Eq <<= Bool.Any.Any_And.exists_sep_of_and.apply(Eq.any_ax, index=1), Bool.Any.Any_And.exists_sep_of_and.apply(Eq.any_by, index=1)
 
     Eq <<= Eq[-2].this.expr.apply(Nat.Lt.of.Lt.Le), Eq[-1].this.expr.apply(Nat.Gt.of.Ge.Lt)
 

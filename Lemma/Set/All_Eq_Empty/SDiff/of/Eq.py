@@ -65,7 +65,7 @@ def prove(Eq):
 
     Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
-    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=1, simplify=None)
+    Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=1, simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Ne.of.In)
 

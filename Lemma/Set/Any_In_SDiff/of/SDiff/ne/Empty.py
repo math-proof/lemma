@@ -14,7 +14,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     A, B = Symbol(etype=dtype.integer, given=True)
     Eq << apply(Unequal(A - B, A.etype.emptySet))
@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[2].this.expr.apply(Bool.Cond.of.Imp.Cond, Eq[-2], simplify=None)
 
-    Eq << Eq[-1].apply(Nat.Any.Any_And.exists_sep_of_and, index=0, simplify=None)
+    Eq << Eq[-1].apply(Bool.Any.Any_And.exists_sep_of_and, index=0, simplify=None)
 
 
 if __name__ == '__main__':
