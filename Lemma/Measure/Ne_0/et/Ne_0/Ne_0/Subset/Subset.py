@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.of.Gt.split.Eq.apply(Eq[1], *Eq[0].lhs.arg.args)
 
-    Eq << Bool.Cond.of.Cond.All_Iff.apply(Eq[-1], Eq[0])
+    Eq << Bool.All.All.All_Iff.apply(Eq[-1], Eq[0])
 
     Eq << Random.Have.et.Have.All_NeProb_Joint1_2_0.SinglePSpacePi.apply(Eq[-1])
 

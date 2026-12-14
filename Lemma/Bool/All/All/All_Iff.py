@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(equivalent, condition):
     fn, fn1 = equivalent.of(Iff)
     return condition._subs(fn, fn1)
