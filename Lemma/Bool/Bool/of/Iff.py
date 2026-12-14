@@ -17,11 +17,11 @@ def prove(Eq):
 
     Eq << Bool.Imp.of.Iff.apply(Eq[0])
 
-    Eq << Bool.Bool.eq.MulBoolS.of.Imp.apply(Eq[-1])
+    Eq << Bool.ToNat.eq.Mul_ToNat.apply(Eq[-1])
 
     Eq << Bool.Imp.of.Iff.apply(Eq[0], reverse=True)
 
-    Eq << Bool.Bool.eq.MulBoolS.of.Imp.apply(Eq[-1])
+    Eq << Bool.ToNat.eq.Mul_ToNat.apply(Eq[-1])
 
     Eq << Eq[-1] - Eq[-3]
 
