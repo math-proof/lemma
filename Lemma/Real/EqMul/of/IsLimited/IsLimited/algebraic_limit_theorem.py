@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Real.EqMul.of.IsLimited.IsLimited.nonzero.algebraic_limit_theorem)
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq.mul_is_zero, Eq[-1])
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq.mul_is_zero, Eq[-1])
 
     Eq << Eq[-1].this.find(Equal[0]).apply(Set.Eq.given.In)
 

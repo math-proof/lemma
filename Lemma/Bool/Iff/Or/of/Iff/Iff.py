@@ -21,13 +21,13 @@ def prove(Eq):
 
     Eq << Bool.Imp.Iff.apply(Eq[1])
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq[-2], Eq[-1])
 
     Eq << Bool.Imp.Iff.apply(Eq[0], reverse=True)
 
     Eq << Bool.Imp.Iff.apply(Eq[1], reverse=True)
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq[-2], Eq[-1])
 
 
 

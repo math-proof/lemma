@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq.is_negative.this.lhs.apply(Int.Ge0Mul.of.Lt_0.Ge_0)
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq.is_zero, Eq.is_negative)
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq.is_zero, Eq.is_negative)
 
     Eq <<= Eq[0] & Eq[1]
 

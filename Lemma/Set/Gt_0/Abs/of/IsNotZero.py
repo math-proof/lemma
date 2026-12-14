@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.Ne.of.Gt)
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq.is_negative, Eq.is_positive)
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq.is_negative, Eq.is_positive)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq[-1])
 

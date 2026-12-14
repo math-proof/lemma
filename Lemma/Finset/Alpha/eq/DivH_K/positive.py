@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.rhs.apart(x=x[1])
 
-    Eq.n1 = Bool.ImpOrS.of.Imp.Imp.apply(Eq.n1, Eq.n2)
+    Eq.n1 = Bool.ImpOrS.Imp.Imp.apply(Eq.n1, Eq.n2)
 
     Eq.n0 = Imply(Equal(n, 0), Eq.hypothesis, plausible=True)
 
@@ -58,7 +58,7 @@ def prove(Eq):
                                H(x[0]).this.defun(),
                                K(x[0]).this.defun())
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq.n1, Eq.n0)
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq.n1, Eq.n0)
 
     Eq << Eq[-1].this.apply(Bool.All_Imp.Is.All, wrt=n)
 

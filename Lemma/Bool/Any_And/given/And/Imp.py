@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.Any_And.Any.All, simplify=None), Eq[-1].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
-    Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.ImpOrS.Imp.Imp.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[0].this.find(Imply).apply(Bool.Imp.Is.Or_Not)
 
