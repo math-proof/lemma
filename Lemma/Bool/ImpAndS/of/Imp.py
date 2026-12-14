@@ -19,11 +19,10 @@ def prove(Eq):
 
     Eq << Imply(LessEqual(a, b), LessEqual(a, b), plausible=True)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[0], simplify=None)
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-1], Eq[0], simplify=None)
 
 
 if __name__ == '__main__':
     run()
 # created on 2018-03-31
 
-from . import Imp

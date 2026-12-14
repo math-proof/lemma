@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Lt0Mul.of.Gt_0.Gt_0)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq.x_is_nonpositive, Eq[-1])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq.x_is_nonpositive, Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Nat.Gt.of.Le.Gt)
 
@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Set.In_Ioc.of.In_Icc.Gt), Eq[-1].this.rhs.apply(Set.In_Ioc.of.In_Icc.Gt)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[-2])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-1], Eq[-2])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Set.In.Icc.Inter.of.Le.In_Icc), Eq[-1].this.rhs.apply(Set.In.Icc.Inter.of.Le.In_Icc)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[-2])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-1], Eq[-2])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 

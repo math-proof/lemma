@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Imply((f[n] < g[n]) & (f[n + 1] < g[n + 1]), f[n + 1] < g[n + 1], plausible=True)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-1], Eq[2], simplify=None)
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-1], Eq[2], simplify=None)
 
     Eq <<= Eq[0] & Eq[1]
 

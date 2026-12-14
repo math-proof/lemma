@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.EqMul.of.Eq.Eq)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq.is_zero, Eq[-1])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq.is_zero, Eq[-1])
 
     Eq.mul_is_zero = Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq, reverse=True)
 

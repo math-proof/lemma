@@ -82,7 +82,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.And.of.And.delete, 1)
 
-    Eq << Eq[-1].this.expr.args[1:].apply(Bool.ImpAndS.of.Imp.Imp)
+    Eq << Eq[-1].this.expr.args[1:].apply(Bool.ImpAndS.Imp.Imp)
 
     Eq << Eq[-1].subs(π_quote, π_tilde)
 

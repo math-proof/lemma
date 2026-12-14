@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Imply(Equal(f[n], g[n]) & Element(n, A), Equal(f[n], g[n]), plausible=True)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[0], Eq[-1], simplify=False)
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[0], Eq[-1], simplify=False)
 
 
 if __name__ == '__main__':

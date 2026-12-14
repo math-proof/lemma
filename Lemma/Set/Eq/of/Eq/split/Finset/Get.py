@@ -74,7 +74,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.Eq.Eq.Eq), Eq[-1].this.rhs.apply(Nat.Ne.of.Eq.Ne)
 
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-2], Eq[-1])
 
     Eq << ~Eq[-1]
 

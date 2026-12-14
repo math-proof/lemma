@@ -88,7 +88,7 @@ def prove(Eq):
     Eq <<= Bool.Imp.Cond.apply(Eq[-2], cond=Eq.suffice.lhs.args[0]), Bool.Imp.Cond.apply(Eq[-1], cond=Eq.suffice.lhs.args[1])
     Eq <<= Bool.Imp_And.of.ImpAnd.apply(Eq[-2]), Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
     Eq <<= Eq[-2].this.rhs.apply(Set.In.of.In.Subset), Eq[-1].this.rhs.apply(Set.In.of.In.Subset)
-    Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-2], Eq[-1])
     Eq << Bool.Imp.Cond.apply(Eq.all_is_positive, cond=Eq[-1].lhs)
     Eq <<= Eq[-1] & Eq[-2] & Eq.suffice
     Eq << Eq[-1].this.rhs.apply(Real.In.of.Le.In.In.All_gt_0)
