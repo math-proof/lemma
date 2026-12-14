@@ -20,7 +20,7 @@ def prove(Eq):
     f, g, h = Function(integer=True)
     Eq << apply(Imply(x > y, (f(x) > g(y)) & (f(x) > h(y))))
 
-    Eq << Eq[0].apply(Bool.Imp.given.Or_Not)
+    Eq << Eq[0].apply(Bool.OrNot)
 
     Eq << Bool.Or.of.ImpNot.apply(Eq[1])
 

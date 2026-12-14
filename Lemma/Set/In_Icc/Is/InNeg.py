@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq <<= Eq[-2].apply(Bool.Imp.given.Or_Not), Eq[-1].apply(Bool.ImpNot.given.Or)
+    Eq <<= Eq[-2].apply(Bool.OrNot), Eq[-1].apply(Bool.ImpNot.given.Or)
 
     Eq << Eq[-2].this.args[0].apply(Set.In_Icc.given.InNeg)
 

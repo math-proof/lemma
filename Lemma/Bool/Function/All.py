@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << apply(All[n:Equal(f[n], g[n])](Equal(f[n + 1], g[n + 1])))
 
-    Eq << Eq[1].apply(Bool.Imp.given.Or_Not)
+    Eq << Eq[1].apply(Bool.OrNot)
 
     Eq << Bool.Or_Not.of.All.apply(Eq[0])
 

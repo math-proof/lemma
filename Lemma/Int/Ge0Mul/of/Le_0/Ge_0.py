@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs * y
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[-1])
+    Eq << Bool.OrNot.apply(Eq[-1])
 
     Eq.is_negative = Imply((x < 0) & (y >= 0), x * y <= 0, plausible=True)
 

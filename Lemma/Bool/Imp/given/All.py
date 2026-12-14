@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << apply(Imply(x > y, f(x) > g(y)))
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[0])
+    Eq << Bool.OrNot.apply(Eq[0])
 
     Eq << Eq[-1].apply(Bool.Or_Not.given.All, pivot=1)
 

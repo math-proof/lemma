@@ -17,7 +17,7 @@ def prove(Eq):
     p0, p1, q0, q1 = Symbol(bool=True)
     Eq << apply(Imply(p0, q0), Imply(p1, q1))
 
-    Eq << Eq[-1].apply(Bool.Imp.given.Or_Not)
+    Eq << Eq[-1].apply(Bool.OrNot)
 
     Eq << ~Eq[-1]
 

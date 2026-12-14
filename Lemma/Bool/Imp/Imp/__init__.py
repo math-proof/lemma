@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
 
-    Eq << Eq[2].apply(Bool.Imp.given.Or_Not)
+    Eq << Eq[2].apply(Bool.OrNot)
 
     Eq << ~Eq[-1]
 

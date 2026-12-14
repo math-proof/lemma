@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-4]), Bool.Imp_And.given.Imp.delete.apply(Eq[-3]), Bool.Imp_And.given.Imp.delete.apply(Eq[-2], 0), Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
 
-    Eq <<= Bool.Imp.given.Or_Not.apply(Eq[-4]), Bool.Imp.given.Or_Not.apply(Eq[-3]), Bool.Imp.given.Or_Not.apply(Eq[-2]), Bool.Imp.given.Or_Not.apply(Eq[-1])
+    Eq <<= Bool.OrNot.apply(Eq[-4]), Bool.OrNot.apply(Eq[-3]), Bool.OrNot.apply(Eq[-2]), Bool.OrNot.apply(Eq[-1])
 
     Eq <<= Set.Or.given.NotIn.Ico.apply(Eq[-2]), Set.Or.given.NotIn.Ico.apply(Eq[-1])
 

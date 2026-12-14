@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Imply(x <= y, Equal(x, y), plausible=True)
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[-1])
+    Eq << Bool.OrNot.apply(Eq[-1])
 
     Eq <<= Eq[3] & Eq[-1]
 

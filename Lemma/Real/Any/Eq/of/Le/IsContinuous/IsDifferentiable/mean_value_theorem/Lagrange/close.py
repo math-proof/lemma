@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Imply(b <= a, Equal(a, b), plausible=True)
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[-1]).reversed
+    Eq << Bool.OrNot.apply(Eq[-1]).reversed
 
     Eq <<= Eq[-2] & Eq[-1]
 

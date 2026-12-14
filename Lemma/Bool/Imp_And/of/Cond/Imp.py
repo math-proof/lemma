@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[-1])
+    Eq << Bool.OrNot.apply(Eq[-1])
 
     Eq << Bool.Or.of.Cond.apply(Eq[0], cond=x <= y)
 

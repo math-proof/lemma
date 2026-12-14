@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Nat.Lt_Add_1.of.Lt, b)
 
-    Eq << Bool.Imp.given.Or_Not.apply(Eq[-1])
+    Eq << Bool.OrNot.apply(Eq[-1])
 
 
 if __name__ == '__main__':

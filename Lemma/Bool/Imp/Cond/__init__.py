@@ -15,7 +15,7 @@ def prove(Eq):
     f = Function(integer=True, shape=())
     Eq << apply(f(e) > 0, cond=e > 0)
 
-    Eq << Eq[-1].apply(Bool.Imp.given.Or_Not)
+    Eq << Eq[-1].apply(Bool.OrNot)
 
     Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
 
