@@ -147,13 +147,13 @@ def prove(Eq):
 
     Eq << Eq[-1].this(j).find(Symbol < 0).simplify()
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.zij_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.zij_def, Eq[-1])
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, 0, n), (i, 0, n))
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_dquote_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.z_dquote_def, Eq[-1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
 
 
 

@@ -9,7 +9,7 @@ def apply(eq_x_bar):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Nat, Int, Tensor
+    from Lemma import Finset, Nat, Int, Tensor, Bool
 
     x = Symbol(real=True, shape=(oo,))
     n, k = Symbol(integer=True)
@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Eq.diff * n
 
-    Eq << Nat.Eq.Eq.Eq.apply(*Eq[-2:]).reversed
+    Eq << Bool.Eq.Eq.Eq.apply(*Eq[-2:]).reversed
 
 
 

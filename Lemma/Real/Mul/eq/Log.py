@@ -25,7 +25,7 @@ def prove(Eq):
     Eq <<= Eq[-1] * t, Bool.UFn.of.Eq.apply(Eq[-1], exp)
 
     Eq <<= Bool.UFn.of.Eq.apply(Eq[-2], exp), Nat.Pow.of.Eq.apply(Eq[-1], exp=t)
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
 
 if __name__ == '__main__':

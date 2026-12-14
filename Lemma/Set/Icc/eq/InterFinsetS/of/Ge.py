@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq.is_zero
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq)
 
     Eq << Imply(x <= y, Equal(x, y), plausible=True)
 

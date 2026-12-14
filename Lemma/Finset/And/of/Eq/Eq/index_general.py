@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Finset.Sum.eq.AddSumS, cond={0})
 
-    Eq.crossproduct = Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq.crossproduct = Bool.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
     Eq.s_j_definition_reversed = Eq.s_j_definition.this.rhs.limits[0][1].reversed.reversed
 
@@ -85,7 +85,7 @@ def prove(Eq):
     (a, *_), (b, *_) = Eq.inequality_ab.limits
     Eq << Eq[1].apply(Finset.Card.of.Eq)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[0])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[0])
 
     Eq << Set.All.Ne.SDiff.of.Eq.apply(Eq[-1], exclude=a)
 

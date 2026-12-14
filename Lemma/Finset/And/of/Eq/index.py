@@ -40,7 +40,7 @@ def apply(given, j=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Nat
+    from Lemma import Finset, Bool
 
     n = Symbol(domain=Range(2, oo))
 
@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq << Eq[-1].apply(Finset.Card.of.Eq)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[0], Eq[-2])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-2])
 
     Eq << Finset.And.of.Eq.Eq.index_general.apply(Eq[-2], Eq[-1])
 

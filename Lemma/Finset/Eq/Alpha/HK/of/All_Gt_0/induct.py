@@ -82,7 +82,7 @@ def prove(Eq):
 
     Eq <<= Eq.alpha_recurrence & Eq[-1]
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Eq.Eq.Eq, reverse=True)
+    Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq, reverse=True)
 
     Eq << Eq[-1].this.find(H).defun()
 

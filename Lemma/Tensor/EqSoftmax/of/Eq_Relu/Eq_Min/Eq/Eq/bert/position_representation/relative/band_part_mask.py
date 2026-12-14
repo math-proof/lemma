@@ -134,7 +134,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (i, 0, n))
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
 
 
 

@@ -12,7 +12,7 @@ def apply(given, reverse=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Complex, Nat
+    from Lemma import Set, Complex, Bool
 
     x = Symbol(complex=True)
     Eq << apply(Element(x, Interval(-oo, oo)))
@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Complex.Conj.of.Eq.apply(Eq[-1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
 
 

@@ -13,7 +13,7 @@ def apply(eq, lt):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Tensor, Random, Fin, Nat
+    from Lemma import Real, Tensor, Random, Fin, Bool
 
     b, D = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True) # states / observation
@@ -74,7 +74,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Random.Sum_Expect.eq.ExpectSum)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.eq_expect, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.eq_expect, Eq[-1])
 
     Eq << Eq[-1].this.find(Sum).apply(Tensor.Sum.eq.Dot, 1)
 

@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[-2]
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq)
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
 

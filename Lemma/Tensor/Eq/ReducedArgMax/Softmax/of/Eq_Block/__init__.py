@@ -53,7 +53,7 @@ def prove(Eq):
     z_quote = Symbol(Eq[-1].lhs)
     Eq.z_quote_def = z_quote.this.definition
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_quote_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.z_quote_def, Eq[-1])
 
     Eq << Eq[-1][i]
 

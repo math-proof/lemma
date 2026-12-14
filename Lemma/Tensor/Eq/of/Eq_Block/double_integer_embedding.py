@@ -9,7 +9,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Nat
+    from Lemma import Nat, Bool
 
     #|              63 - 32               |     31 - 16     | 15 - 8 | 7 - 0 |
     #|=======================================================================|
@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Mul).apply(Nat.Mul_Add.eq.AddMulS)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-3])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-3])
 
 
 

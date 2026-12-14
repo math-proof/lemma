@@ -23,7 +23,7 @@ def apply(f0, suffice, n=None, start=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool
     n = Symbol(integer=True, nonnegative=True)
     f, g = Symbol(integer=True, shape=(oo,))
 
@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.EqToNat_1.apply(Eq[0])
 
-    Eq.initial = Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq.initial = Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq.suffice = Imply(Equal(h[n], 1), Equal(h[n + 1], 1), plausible=True)
 

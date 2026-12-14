@@ -20,7 +20,7 @@ def apply(eq_V, eq_V_quote):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Nat, Set
+    from Lemma import Tensor, Nat, Set, Bool
 
     n, k = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq <<= Eq.V_upper & Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
 
 
 

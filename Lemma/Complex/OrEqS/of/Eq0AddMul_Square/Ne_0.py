@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq.t_squared = Eq[-1] ** 2
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq.t_squared)
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq.t_squared)
 
     Eq << Eq[-1] - Eq[-1].rhs
 

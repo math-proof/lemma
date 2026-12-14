@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Bool.ImpAndS.of.Imp.Imp.apply(Eq.is_zero, Eq[-1])
 
-    Eq.mul_is_zero = Eq[-1].this.rhs.apply(Nat.Eq.Eq.Eq, reverse=True)
+    Eq.mul_is_zero = Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq, reverse=True)
 
     is_nonzero = And(Element(Eq[0].lhs, Reals - {0}), Eq[1])
     Eq << Imply(is_nonzero, is_nonzero, plausible=True)

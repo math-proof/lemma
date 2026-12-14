@@ -11,7 +11,7 @@ def apply(ne_zero, z_given_x, z_given_y):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Nat
+    from Lemma import Random, Bool
 
     x, y, z = Symbol(real=True, random=True)
     Eq << apply(Unequal(Pr(x, y), 0), Equal(z | x, z), Equal(z | y, z))
@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[0], Eq[1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[2])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[2])
 
 
 if __name__ == '__main__':

@@ -11,7 +11,7 @@ def apply(self, offset):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Int, Nat
+    from Lemma import Real, Int, Bool
 
     x, x0 = Symbol(real=True)
     f, g = Function(real=True)
@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Real.Eq.of.Any_All.limit_definition.apply(Eq[-1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[1])
 
 
 if __name__ == '__main__':

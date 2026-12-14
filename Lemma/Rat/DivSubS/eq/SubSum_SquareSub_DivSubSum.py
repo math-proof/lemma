@@ -23,7 +23,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Int, Nat, Rat
+    from Lemma import Finset, Int, Nat, Rat, Bool
 
     i, j = Symbol(integer=True)
     n = Symbol(domain=Range(2, oo))
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Finset.EqSum.of.Eq_Ite.apply(Eq[1], Eq[-1].rhs)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq << Finset.Sum_SquareSub.eq.Sub_SquareSum.apply(Eq[-1].lhs.args[1])
 

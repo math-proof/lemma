@@ -77,8 +77,8 @@ def prove(Eq):
 
     Eq <<= Bool.UFn.of.Eq.apply(Eq[-2], exp), Bool.UFn.of.Eq.apply(Eq[-1], exp)
 
-    Eq.lower_part, Eq.upper_part = Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[0][i]), \
-        Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[1][i - h])
+    Eq.lower_part, Eq.upper_part = Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[0][i]), \
+        Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[1][i - h])
 
     Eq << Eq.divisor_definition.this.rhs.subs(Eq.lower_part, Eq.upper_part)
 
@@ -124,7 +124,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Stack).apply(Tensor.Stack.eq.ReducedSum)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
 
     # block-diagonal mask
     # https://arxiv.org/abs/2107.02027

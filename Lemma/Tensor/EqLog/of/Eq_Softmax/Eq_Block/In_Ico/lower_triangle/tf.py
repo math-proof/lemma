@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.lower_triangle.tf.apply(Eq[1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 
     i = Eq[2].lhs.index
     Eq << Eq[-1][i]

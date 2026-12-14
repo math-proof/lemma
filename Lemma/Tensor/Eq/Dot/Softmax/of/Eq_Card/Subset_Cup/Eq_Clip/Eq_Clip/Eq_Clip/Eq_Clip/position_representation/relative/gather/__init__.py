@@ -28,7 +28,7 @@ def apply(eq_cup, subset, eq_K_quote, eq_V_quote, eq_K_dquote, eq_V_dquote, Q, K
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Nat
+    from Lemma import Tensor, Bool
 
     n, k, m = Symbol(integer=True, positive=True)
     r = Symbol(shape=(n,), integer=True)
@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq <<= Tensor.EqTranspose.of.Eq.apply(Eq[-2], (0, 1)), Tensor.EqTranspose.of.Eq.apply(Eq[-1], (0, 1))
 
-    Eq <<= Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[4]), Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[5])
+    Eq <<= Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[4]), Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[5])
 
     Eq << Tensor.EqTranspose.of.Eq.apply(Eq[-2], (1, 1))
 

@@ -80,11 +80,11 @@ def prove(Eq):
 
     Eq <<= Tensor.EqSlice.of.Le.Eq.apply(Eq.le_zeta, Eq.K_quote[i], start=β[i]), Tensor.EqSlice.of.Le.Eq.apply(Eq.le_zeta, Eq.V_quote[i], start=β[i])
 
-    Eq <<= Nat.Eq.Eq.Eq.apply(Eq[-4], Eq[-2]), Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq <<= Bool.Eq.Eq.Eq.apply(Eq[-4], Eq[-2]), Bool.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
     Eq <<= Tensor.EqSlice.of.Le.Eq.apply(Eq.le_min, Eq.K_dquote[i]), Tensor.EqSlice.of.Le.Eq.apply(Eq.le_min, Eq.V_dquote[i])
 
-    Eq <<= Nat.Eq.Eq.Eq.apply(Eq[-4], Eq[-2]), Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq <<= Bool.Eq.Eq.Eq.apply(Eq[-4], Eq[-2]), Bool.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
     Eq << Eq[2].subs(Eq[-2], Eq[-1])
 

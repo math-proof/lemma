@@ -13,7 +13,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
     A, B = Symbol(etype=dtype.integer)
 
     Eq << apply(Equal(A & B, A.etype.emptySet))
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Set.AddIteS.eq.Ite.of.Inter.eq.Empty.apply(Eq[0], *Eq[-1].rhs.args)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[1].this.lhs.apply(Bool.Bool.eq.Ite)
 

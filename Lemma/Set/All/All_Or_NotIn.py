@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Bool.EqToNatNot_0.apply(Eq[1])
 
-    Eq << Eq[-2].this.expr.apply(Nat.Eq.Eq.Eq, Eq[-1])
+    Eq << Eq[-2].this.expr.apply(Bool.Eq.Eq.Eq, Eq[-1])
 
 
 if __name__ == '__main__':

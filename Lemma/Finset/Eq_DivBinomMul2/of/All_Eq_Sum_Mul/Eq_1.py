@@ -30,11 +30,11 @@ def prove(Eq):
 
     Eq << Real.Mul.Sum.eq.Sum.Sum.apply(C, C, n=n, k=k, x=x)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq << Eq.g_definition ** 2
 
-    Eq.g_squared = Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq.g_squared = Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq << Eq.g_definition.this.rhs.apply(Finset.SumIco.eq.Add_SumIco.of.Lt)
 
@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Finset.Mul_Sum.eq.Sum_Mul)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-3])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-3])
 
     Eq << Tensor.Eq_0.of.Eq.apply(Eq[-1])
 
@@ -166,7 +166,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.ratsimp()
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq.g_definition)
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq.g_definition)
 
     Eq << Real.Eq.series.Infty.of.Eq.coefficient.apply(Eq[-1].reversed, x=x)
 

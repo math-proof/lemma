@@ -73,9 +73,9 @@ def prove(Eq):
 
     Eq << Bool.Ite.of.Imp_Eq.apply(Eq.suffice, Eq[-1].rhs)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.eq2, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.eq2, Eq[-1])
 
     Eq << Eq.eq1.subs(Eq[-1])
 

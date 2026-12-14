@@ -15,7 +15,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Nat, Int
+    from Lemma import Real, Nat, Int, Bool
 
     x, x0 = Symbol(real=True)
     y = Symbol(real=True, zero=False)
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Abs[Mul]).apply(Int.Abs.eq.Mul)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.lhs, Eq[1] * y)
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.lhs, Eq[1] * y)
 
 
 

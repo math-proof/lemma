@@ -131,7 +131,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Min[Floor]).apply(Int.Min.eq.Floor).this.find(Min[Floor]).apply(Int.Min.eq.Floor).this.find(Min[Floor]).apply(Int.Min.eq.Floor)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.convolution_definition, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.convolution_definition, Eq[-1])
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (t, 0, n[2]), (j, 0, n[1]), (i, 0, n[0]), (k, 0, m))
 

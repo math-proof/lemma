@@ -65,7 +65,7 @@ def prove(Eq):
 
     Eq << Eq.limit.subs(Eq[-1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.eq_matmul, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.eq_matmul, Eq[-1])
 
     Eq << Eq[-1].this.find(Sum).apply(Tensor.Sum.eq.Dot)
 

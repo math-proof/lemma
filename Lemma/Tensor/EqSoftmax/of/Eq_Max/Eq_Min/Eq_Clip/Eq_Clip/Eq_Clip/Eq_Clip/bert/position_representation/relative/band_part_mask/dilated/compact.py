@@ -98,7 +98,7 @@ def prove(Eq):
 
     Eq <<= Tensor.EqSlice.of.Le.Eq.apply(Eq[-1], Eq[-3]), Tensor.EqSlice.of.Le.Eq.apply(Eq[-1], Eq[-2])
 
-    Eq <<= Nat.Eq.Eq.Eq.apply(Eq.slice_K_dquote, Eq[-2]), Nat.Eq.Eq.Eq.apply(Eq.slice_V_dquote, Eq[-1])
+    Eq <<= Bool.Eq.Eq.Eq.apply(Eq.slice_K_dquote, Eq[-2]), Bool.Eq.Eq.Eq.apply(Eq.slice_V_dquote, Eq[-1])
 
     Eq << Tensor.EqSoftmax.of.Eq_Max.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask.dilated.apply(Eq.beta, Eq.zeta, Eq[0], Eq[1], Q, K, V)
 

@@ -46,7 +46,7 @@ def prove(Eq):
     Eq << Nat.Any_And_And.Any.apply(Eq[-1])
     Eq << ~Eq[-2]
     Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[-4])
-    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
     Eq << Eq[-1].this.expr.apply(Set.Subset.of.Eq_0)
     Eq << Nat.Any_And_And.Any.apply(Eq[-1])
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1])

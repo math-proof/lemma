@@ -16,7 +16,7 @@ def apply(lt, self, n=None, k=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Rat, Nat
+    from Lemma import Real, Rat, Nat, Bool
 
     x, a, b = Symbol(real=True)
     f = Function(real=True, continuous=True)
@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Real.Integral.eq.Mul.Lim.Minima.Darboux.of.Lt.apply(Eq[0], Eq[1].lhs)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq << Nat.Gt_0.of.Lt.apply(Eq[0])
 

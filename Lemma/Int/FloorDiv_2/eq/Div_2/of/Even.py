@@ -9,7 +9,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Rat, Nat
+    from Lemma import Rat, Nat, Bool
 
     # n = q * d + r
     n = Symbol(integer=True)
@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Rat.Floor.of.Eq, ret=0)
 
-    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
 
     Eq << Eq[-1].reversed
 

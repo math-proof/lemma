@@ -20,7 +20,7 @@ def apply(eq_V, eq_V_quote):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Nat, Set
+    from Lemma import Tensor, Nat, Set, Bool
 
     n, k = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, Min(n, u + i) - i))
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.V_relu, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.V_relu, Eq[-1])
 
 
 

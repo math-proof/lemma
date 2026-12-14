@@ -146,7 +146,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Tensor.Stack.limits.swap.subst).this.rhs.expr.simplify()
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
 
 

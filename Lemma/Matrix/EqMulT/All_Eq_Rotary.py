@@ -37,7 +37,7 @@ def rotary_matrix(i, j, clustered=False):
             [     0,  sin(j),      0,  cos(j)]]
 @prove
 def prove(Eq):
-    from Lemma import Real, Nat
+    from Lemma import Real, Bool
 
     # n denotes sequence length (seq_length)
     n = Symbol(integer=True, positive=True)
@@ -68,7 +68,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(i, i - i_quote).subs(j, j - j_quote)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
 
 

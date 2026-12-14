@@ -102,9 +102,9 @@ def prove(Eq):
 
     Eq << Eq[-1] * Ones(d_z)
 
-    Eq.lower_part, Eq.upper_part, Eq.diagonal_part = Nat.Eq.Eq.Eq.apply(Eq[-4], Eq[1][i]), \
-        Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[2][i - h]), \
-        Nat.Eq.Eq.Eq.apply(Eq[-1], Eq.M_definition)
+    Eq.lower_part, Eq.upper_part, Eq.diagonal_part = Bool.Eq.Eq.Eq.apply(Eq[-4], Eq[1][i]), \
+        Bool.Eq.Eq.Eq.apply(Eq[-3], Eq[2][i - h]), \
+        Bool.Eq.Eq.Eq.apply(Eq[-1], Eq.M_definition)
 
     Eq << Eq.divisor_definition * Ones(d_z)
 
@@ -186,7 +186,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Stack).apply(Tensor.Stack.eq.ReducedSum)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
 
 
 

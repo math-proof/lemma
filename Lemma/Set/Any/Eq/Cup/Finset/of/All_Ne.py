@@ -69,7 +69,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.Any_And_And.Any, -1)
 
-    Eq << Eq[-1].this.find(And).args[:2].apply(Nat.Eq.Eq.Eq, -1)
+    Eq << Eq[-1].this.find(And).args[:2].apply(Bool.Eq.Eq.Eq, -1)
 
     Eq << Eq[-1].this.lhs.apply(Nat.Any_And_And.Any)
 

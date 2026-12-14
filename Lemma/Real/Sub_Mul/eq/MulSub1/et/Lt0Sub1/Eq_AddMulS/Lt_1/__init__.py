@@ -47,7 +47,7 @@ def apply(eq, Q_def, V_def):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Real, Nat
+    from Lemma import Random, Real, Bool
 
     b = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True) # states / observation
@@ -62,13 +62,13 @@ def prove(Eq):
 
     Eq << Real.Sub_Mul.eq.MulSub1.et.Lt0Sub1.Eq_AddMulS.Lt_1.v_function_2.apply(Eq[1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
 
     Eq << Random.Indep.Indep_Joint.apply(Eq[0], 1)
 
     Eq << Real.Sub_Mul.eq.MulSub1.et.Lt0Sub1.Eq_AddMulS.Lt_1.v_function.apply(Eq[-1], γ, t)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
 
     Eq << Eq[2].subs(t, t + 1)
 
@@ -78,7 +78,7 @@ def prove(Eq):
 
     Eq << Real.Sub_Mul.eq.MulSub1.et.Lt0Sub1.Eq_AddMulS.Lt_1.q_function.apply(Eq[0], γ, t)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
 
     Eq << Eq[-1].subs(Eq.v_next.reversed)
 

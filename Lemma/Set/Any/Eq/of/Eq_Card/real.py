@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Nat.Any_And_And.Any.apply(Eq[-1], 1)
 
-    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
 
 
 

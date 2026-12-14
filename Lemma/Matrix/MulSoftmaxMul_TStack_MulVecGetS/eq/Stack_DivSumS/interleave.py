@@ -13,7 +13,7 @@ def apply(eq_theta, eq_R, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Finset, Nat, Matrix
+    from Lemma import Tensor, Finset, Nat, Matrix, Bool
     from Lemma.Matrix.MulVecRotary.eq.Stack_IteEqMod_20_AddMulSGet import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
@@ -74,7 +74,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Finset.AddSumS.eq.Sum_Add_Sum)
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq.matmul_QRK)
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq.matmul_QRK)
 
     Eq << Eq.final.subs(Eq[-1].reversed)
 

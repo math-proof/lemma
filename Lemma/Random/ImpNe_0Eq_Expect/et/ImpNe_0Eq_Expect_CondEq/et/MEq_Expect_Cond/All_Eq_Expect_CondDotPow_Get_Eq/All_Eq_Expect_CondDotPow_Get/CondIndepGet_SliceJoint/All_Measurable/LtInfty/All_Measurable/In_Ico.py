@@ -55,7 +55,7 @@ def apply(eq, Q_def, V_def):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Nat
+    from Lemma import Random, Bool
 
     b, D = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True) # states / observation
@@ -71,13 +71,13 @@ def prove(Eq):
 
     Eq << Random.Integral_TSum_MulPow.eq.IntegralPreimage.of.All_Eq_ExpectCond.All_Eq_Joint.All_EqWithDensity.In_Ico0.apply(Eq[1])
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
 
     Eq << Random.Indep.Indep_Joint.apply(Eq[0], 1)
 
     Eq << Random.Integral_TSum_PowMul.eq.IntegralAddMul_V0.of.All_Eq_Joint.All_EqWithDensity.In_Ico0.apply(Eq[-1], γ, t, (a, π))
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[2], Eq[-1])
 
     Eq << Eq[2].subs(t, t + 1)
 
@@ -87,7 +87,7 @@ def prove(Eq):
 
     Eq << Random.TSum_MulPow_IntegralInterPreimage_Preimage.eq.IntegralAddMul_V0.of.All_Eq_Joint.All_EqWithDensity.In_Ico1.apply(Eq[0], γ, t, (a, π))
 
-    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
+    Eq << Bool.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
 
     Eq << Eq[-1].subs(Eq.v_next.reversed)
 

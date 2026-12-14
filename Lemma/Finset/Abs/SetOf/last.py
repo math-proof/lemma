@@ -15,7 +15,7 @@ def apply(n, P_quote=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Tensor, Nat
+    from Lemma import Set, Bool, Tensor
 
     n = Symbol(integer=True, positive=True)
     Eq << apply(n)
@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq.x_quote_n_definition, Eq[-2], simplify=False)
 
-    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq, reverse=True)
+    Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq, reverse=True)
 
     Eq.mapping_quote = All[x[:n + 1]:P_quote](Equal(x_quote, x[:n + 1]), plausible=True)
 
