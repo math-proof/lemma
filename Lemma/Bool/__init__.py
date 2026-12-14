@@ -5,7 +5,6 @@ from . import Any_And
 from . import EqToNat_1
 from . import Any_Ite
 from . import Bool
-from . import BoolNot
 from . import BoolOr
 from . import Cond
 from . import Eq
@@ -89,3 +88,4 @@ from . import AnyOr
 from . import All_Any_UFn
 from . import All_Any_And
 from . import Any_AllInter
+from . import EqToNatNot_0

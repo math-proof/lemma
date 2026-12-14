@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.EqToNat_1, split=False)
 
-    Eq << Bool.BoolNot.eq.Zero.of.Cond.apply(Eq[1])
+    Eq << Bool.EqToNatNot_0.apply(Eq[1])
 
     Eq << Eq[-2].this.expr.apply(Nat.Eq.Eq.Eq, Eq[-1])
 
