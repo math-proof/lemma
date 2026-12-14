@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(i, j)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-2], (i, Unequal(i, j)))
+    Eq << Set.All.All.apply(Eq[-2], (i, Unequal(i, j)))
 
     Eq << Set.CardUnion.ge.Card.apply(*Eq[-2].rhs.arg.args[::-1])
 

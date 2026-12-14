@@ -31,13 +31,13 @@ def prove(Eq):
 
     Eq << Eq.induct.this.expr.lhs.defun()
 
-    Eq << Eq[0].this.expr.apply(Bool.AllIn.of.All, (x[n:n + 2], CartesianSpace(Range(1, oo), 2)), simplify=None)
+    Eq << Eq[0].this.expr.apply(Set.All.All, (x[n:n + 2], CartesianSpace(Range(1, oo), 2)), simplify=None)
 
     Eq.is_positive = Tensor.All.of.All.limits.merge.apply(Eq[-1])
 
     Eq.hypothesis = Eq[0].subs(n, n + 1)
 
-    Eq << Eq.hypothesis.this.expr.apply(Bool.AllIn.of.All, (x[n + 1], 1, oo), simplify=None)
+    Eq << Eq.hypothesis.this.expr.apply(Set.All.All, (x[n + 1], 1, oo), simplify=None)
 
     Eq << Bool.All.And.of.All.apply(Eq[-1], index=0)
 

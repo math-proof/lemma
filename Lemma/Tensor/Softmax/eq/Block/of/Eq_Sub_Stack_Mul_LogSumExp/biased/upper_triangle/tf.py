@@ -24,7 +24,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Int, Nat
+    from Lemma import Tensor, Bool, Int, Nat, Set
 
     n, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq << Eq.A_def[i]#[i:i + Min(u, n)]
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (i, 0, n + 1 - Min(u, n)))
+    Eq << Set.All.All.apply(Eq[-1], (i, 0, n + 1 - Min(u, n)))
 
     Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(i, i + Min(u, n)))
 

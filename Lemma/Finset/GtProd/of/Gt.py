@@ -11,7 +11,7 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Finset
+    from Lemma import Finset, Set
     n = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
 
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << apply(Greater(f(i), g(i)), (i, 0, n))
 
-    Eq << Eq[0].apply(Bool.AllIn.of.All, (i, 0, n))
+    Eq << Eq[0].apply(Set.All.All, (i, 0, n))
 
     Eq << Finset.GtProd.of.All_Gt.apply(Eq[-1])
 

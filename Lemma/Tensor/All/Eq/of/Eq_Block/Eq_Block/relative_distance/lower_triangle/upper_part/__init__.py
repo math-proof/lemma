@@ -20,7 +20,7 @@ def apply(eq_V, eq_V_quote):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Nat
+    from Lemma import Tensor, Nat, Set
 
     n, k = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq <<= Eq[0][i]
 
-    Eq <<= Bool.AllIn.of.All.apply(Eq[-1], (i, 0, l), simplify=None)
+    Eq <<= Set.All.All.apply(Eq[-1], (i, 0, l), simplify=None)
 
     Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, i + 1))
 
@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Eq[1][i]
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (i, 0, l), simplify=None)
+    Eq << Set.All.All.apply(Eq[-1], (i, 0, l), simplify=None)
 
     Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, i + 1))
 

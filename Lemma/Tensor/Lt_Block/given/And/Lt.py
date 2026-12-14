@@ -15,7 +15,7 @@ def apply(le):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor, Nat
+    from Lemma import Bool, Tensor, Nat, Set
 
     n, m = Symbol(integer=True, positive=True)
     a = Symbol(shape=(n,), real=True)
@@ -30,7 +30,7 @@ def prove(Eq):
     Eq << Tensor.All.Lt.of.Lt.apply(Eq[1])
 
     i = Eq[-1].rhs.index
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (i, Range(-oo, n)), simplify=None)
+    Eq << Set.All.All.apply(Eq[-1], (i, Range(-oo, n)), simplify=None)
 
     Eq.infer_lt = Bool.Imp.of.AllSetOf.apply(Eq[-1])
 
@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(i, i - n)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (i, Range(n, oo)), simplify=None)
+    Eq << Set.All.All.apply(Eq[-1], (i, Range(n, oo)), simplify=None)
 
     Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
 

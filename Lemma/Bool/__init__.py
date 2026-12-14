@@ -1,5 +1,4 @@
 from . import All
-from . import AllIn
 from . import And
 from . import Any_And
 from . import EqToNat_1

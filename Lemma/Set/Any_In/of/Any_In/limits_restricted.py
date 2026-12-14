@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Set.Ne_Empty.of.Any_In.apply(Eq[0], simplify=None)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (t, S))
+    Eq << Set.All.All.apply(Eq[-1], (t, S))
 
     Eq <<= Eq[-1] & Eq[-3]
 

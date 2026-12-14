@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq[-4].reversed)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (x, Interval(0, oo)))
+    Eq << Set.All.All.apply(Eq[-1], (x, Interval(0, oo)))
 
     Eq << Real.All.Ge.of.All_Ge_0.monotony.right_open.apply(Eq[-1])
 

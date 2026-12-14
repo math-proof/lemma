@@ -38,13 +38,13 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_And.apply(Eq[-1], index=1)
 
-    Eq.final_statement = Bool.AllIn.of.All.apply(Eq[-1], (i_,), (j_,))
+    Eq.final_statement = Set.All.All.apply(Eq[-1], (i_,), (j_,))
 
     Eq << Finset.All.Eq.of.Eq.Stack.SwapMatrix.swap2.Eq.apply(Eq[0])
 
     Eq << Eq[-1].this.expr @ x
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (Eq[-1].limits[0].args[1].args[1].arg,))
+    Eq << Set.All.All.apply(Eq[-1], (Eq[-1].limits[0].args[1].args[1].arg,))
 
     Eq << Bool.All_And.of.All.All.apply(Eq.final_statement, Eq[-1])
 
@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Finset.EqSwapMatrix.of.Eq.swap.apply(Eq[0]).subs(j, 0)
 
-    Eq.given_i = Bool.AllIn.of.All.apply(Eq.given_i, (i_,))
+    Eq.given_i = Set.All.All.apply(Eq.given_i, (i_,))
 
     Eq << Eq.given_i.subs(Eq[-1].reversed)
 

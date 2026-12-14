@@ -18,7 +18,7 @@ def apply(given, m=None, b=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor
+    from Lemma import Bool, Tensor, Set
 
     n = Symbol(domain=Range(2, oo))
     m = Symbol(integer=True, nonnegative=True, given=False)
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], x, Eq[1].rhs.func(*Eq[1].rhs.args[:2]))
 
-    Eq << Eq[-1].apply(Bool.AllIn.of.All, (x, S))
+    Eq << Eq[-1].apply(Set.All.All, (x, S))
 
     Eq <<= Eq[-1] & Eq.hypothesis
 

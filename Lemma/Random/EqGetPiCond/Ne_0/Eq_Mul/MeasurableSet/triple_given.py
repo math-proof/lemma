@@ -15,7 +15,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool, Tensor
+    from Lemma import Random, Bool, Tensor, Set
 
     d, n = Symbol(domain=Range(2, oo))
     x = Symbol(shape=(n, d), real=True, random=True, given=True)
@@ -23,7 +23,7 @@ def prove(Eq):
     k = Symbol(integer=True)
     Eq << apply(Equal(y[k] | x[:k] & y[:k], y[k] | y[k - 1]))
 
-    Eq << Eq[0].apply(Bool.AllIn.of.All, (k, 2, oo))
+    Eq << Eq[0].apply(Set.All.All, (k, 2, oo))
 
     Eq << Eq[-1].this().expr.lhs.rhs.args[1].apply(Tensor.GetSlice.Get.of.Eq)
 

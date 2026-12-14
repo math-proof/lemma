@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Nat.Ge.of.Eq.Ge.apply(Eq.eq_grad, Eq[-1])
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (x, Interval(0, oo)))
+    Eq << Set.All.All.apply(Eq[-1], (x, Interval(0, oo)))
 
     Eq << Real.All.Ge.of.All_Ge_0.monotony.right_open.apply(Eq[-1])
 

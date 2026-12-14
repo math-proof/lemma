@@ -20,13 +20,13 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     e = Symbol(integer=True)
     A = Symbol(etype=dtype.integer, empty=False)
     f = Function(integer=True)
     Eq << apply(f(e) > 0, (e, A))
 
-    Eq << Bool.AllIn.of.All.apply(Eq[0], (e, A))
+    Eq << Set.All.All.apply(Eq[0], (e, A))
 
     Eq << Bool.Any.of.All.apply(Eq[-1])
 

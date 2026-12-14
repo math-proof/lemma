@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq << Nat.Gt.of.Eq.Gt.apply(Eq[-1], Eq.eq_grad)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (x, Interval(0, S.Pi, right_open=True)))
+    Eq << Set.All.All.apply(Eq[-1], (x, Interval(0, S.Pi, right_open=True)))
 
     Eq << Real.All.Gt.of.All_Gt_0.monotony.right_open.apply(Eq[-1])
 

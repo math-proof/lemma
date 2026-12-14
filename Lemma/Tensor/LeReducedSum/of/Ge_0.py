@@ -11,7 +11,7 @@ def apply(ge):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Finset, Vector, Nat, Tensor
+    from Lemma import Finset, Vector, Nat, Tensor, Set
 
     n = Symbol(integer=True, positive=True, given=True)
     x = Symbol(real=True, shape=(n,), given=True)
@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Nat.GeAddS.of.Eq.Ge.apply(Eq[-3], Eq[-1])
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (i, 0, n))
+    Eq << Set.All.All.apply(Eq[-1], (i, 0, n))
 
     Eq << Eq[-1].this(i).find(Element).simplify()
 

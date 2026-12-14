@@ -10,14 +10,14 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Real
+    from Lemma import Real, Set
 
     n = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
     f, g = Function(shape=(), real=True)
     Eq << apply(LessEqual(f(i), g(i)), (i, 0, n))
 
-    Eq << Eq[0].apply(Bool.AllIn.of.All, (i, 0, n))
+    Eq << Eq[0].apply(Set.All.All, (i, 0, n))
 
     Eq << Real.LeMinimaS.of.All_Le.apply(Eq[-1])
 

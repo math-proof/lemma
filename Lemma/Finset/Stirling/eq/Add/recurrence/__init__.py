@@ -11,7 +11,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool
+    from Lemma import Finset, Bool, Set
 
     k, n = Symbol(integer=True, positive=True)
     Eq << apply(Stirling(n + 1, k + 1))
@@ -23,7 +23,7 @@ def prove(Eq):
     k_ = Symbol('k', domain=Range(1, n))
     Eq << Finset.Stirling.eq.Add.recurrence.k_Less_than_n.apply(n, k_)
 
-    Eq << Eq[-1].apply(Bool.AllIn.of.All, (k_,))
+    Eq << Eq[-1].apply(Set.All.All, (k_,))
 
     Eq << Bool.All.given.And.All.apply(Eq[-2], cond=n.set)
 

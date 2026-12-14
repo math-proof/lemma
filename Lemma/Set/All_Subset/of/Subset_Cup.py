@@ -10,7 +10,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set
 
     n = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Set.Subset.of.Subset.split.Union.apply(Eq[-1])
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (k,))
+    Eq << Set.All.All.apply(Eq[-1], (k,))
 
 
 if __name__ == '__main__':

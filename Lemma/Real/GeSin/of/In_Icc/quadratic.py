@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Nat.Ge.of.Eq.Ge.apply(Eq.eq_grad, Eq[-1]) * 2
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (x, Interval(0, S.Pi / 2)))
+    Eq << Set.All.All.apply(Eq[-1], (x, Interval(0, S.Pi / 2)))
 
     Eq << Real.All.Ge.of.All_Ge_0.monotony.right_close.apply(Eq[-1])
 

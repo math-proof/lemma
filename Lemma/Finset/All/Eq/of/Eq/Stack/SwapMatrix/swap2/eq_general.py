@@ -51,9 +51,9 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Bool.Ite.subst, index=2)
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], (j,))
+    Eq << Set.All.All.apply(Eq[-1], (j,))
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], Eq[1].limits[0])
+    Eq << Set.All.All.apply(Eq[-1], Eq[1].limits[0])
 
     Eq << Eq[-1].this().expr.simplify()
 

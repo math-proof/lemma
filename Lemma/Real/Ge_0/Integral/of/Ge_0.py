@@ -21,7 +21,7 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Finset
+    from Lemma import Real, Finset, Set
 
     t = Symbol(real=True, positive=True)
     x = Symbol(real=True)
@@ -33,11 +33,11 @@ def prove(Eq):
     Eq << Eq[-1] / t
 
     limits = Eq[-1].find(Sum).limits
-    Eq << Bool.AllIn.of.All.apply(Eq[0], *Eq[-1].find(Maxima).limits)
+    Eq << Set.All.All.apply(Eq[0], *Eq[-1].find(Maxima).limits)
 
     Eq << Real.GeMaxima.of.All_Ge.apply(Eq[-1])
 
-    Eq << Bool.AllIn.of.All.apply(Eq[-1], *limits)
+    Eq << Set.All.All.apply(Eq[-1], *limits)
 
     Eq << Finset.GeSum.of.All_Ge.apply(Eq[-1])
 

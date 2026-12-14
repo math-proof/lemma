@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq.y_definition = y[i].this.definition
 
-    Eq << Eq.y_definition.apply(Bool.AllIn.of.All, (i, 0, n))
+    Eq << Eq.y_definition.apply(Set.All.All, (i, 0, n))
 
     Eq.yi_definition = Eq[-1].this().expr.rhs.simplify()
 
@@ -51,13 +51,13 @@ def prove(Eq):
 
     Eq.nonoverlapping = Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 
-    Eq << Eq.y_definition.apply(Bool.AllIn.of.All, (i, n, oo))
+    Eq << Eq.y_definition.apply(Set.All.All, (i, n, oo))
 
     Eq << Eq[-1].this().expr.rhs.simplify()
 
     Eq << Eq[-1].this.expr.apply(Set.EqInter.of.Eq, y[j])
 
-    Eq << Eq[-1].apply(Bool.AllIn.of.All, (j, j_domain))
+    Eq << Eq[-1].apply(Set.All.All, (j, j_domain))
 
     Eq <<= Eq[-1] & Eq.nonoverlapping
 

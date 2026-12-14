@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, *limits):
     limits = [*limits]
     for i, (x, *ab) in enumerate(limits):

@@ -24,7 +24,7 @@ def apply(m, d, w=None, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Matrix, Bool
+    from Lemma import Matrix, Bool, Set
 
     n = Symbol(domain=Range(2, oo))
     m = Symbol(integer=True, nonnegative=True, given=False)
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[0].lhs.simplify()
 
-    Eq << Eq[-1].apply(Bool.AllIn.of.All, Eq[-3].limits[0])
+    Eq << Eq[-1].apply(Set.All.All, Eq[-3].limits[0])
 
     Eq <<= Eq[-1] & Eq[2]
 

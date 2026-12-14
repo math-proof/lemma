@@ -16,14 +16,14 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     A, B = Symbol(etype=dtype.real)
     x, y = Symbol(real=True)
     f = Function(real=True)
 
     Eq << apply(All[x:A](f(x, y) > 0), (y, B))
 
-    Eq << Eq[0].this.expr.apply(Bool.AllIn.of.All, (y, B))
+    Eq << Eq[0].this.expr.apply(Set.All.All, (y, B))
 
     Eq << Bool.All.of.All.limits.swap.apply(Eq[-1])
 
