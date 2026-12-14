@@ -23,7 +23,7 @@ def apply(f0, suffice, n=None, start=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     n = Symbol(integer=True, nonnegative=True)
     f, g = Symbol(integer=True, shape=(oo,))
 
@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.lhs.apply(Bool.Bool.eq.Ite)
 
-    Eq << Bool.Eq.of.Eq.All_Imp.apply(Eq.initial, Eq.suffice, n=n)
+    Eq << Nat.Eq.All_ImpEqS.Eq.apply(Eq.initial, Eq.suffice, n=n)
 
     Eq << Eq[-1].this.lhs.definition
 

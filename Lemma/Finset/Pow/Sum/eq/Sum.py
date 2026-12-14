@@ -78,7 +78,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq.of.Eq.All_Imp.apply(Eq[1], Eq[-1], n, 1)
+    Eq << Nat.Eq.All_ImpEqS.Eq.apply(Eq[1], Eq[-1], n, 1)
 
 
 if __name__ == '__main__':

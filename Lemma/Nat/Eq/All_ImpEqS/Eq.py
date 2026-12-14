@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(f0, suffice, n=None, start=0):
     start = sympify(start)
     f0.of(Equal)

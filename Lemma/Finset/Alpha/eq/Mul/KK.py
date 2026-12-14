@@ -22,7 +22,7 @@ def apply(x):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat, Rat
+    from Lemma import Finset, Nat, Rat
     from Lemma.Finset.K.eq.Add.definition import K
     from Lemma.Finset.Alpha.gt.Zero import alpha
 
@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq.of.Eq.All_Imp.apply(Eq.initial, Eq[-1], n=n, start=1)
+    Eq << Nat.Eq.All_ImpEqS.Eq.apply(Eq.initial, Eq[-1], n=n, start=1)
 
 
 if __name__ == '__main__':

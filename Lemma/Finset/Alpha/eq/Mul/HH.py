@@ -20,7 +20,7 @@ def apply(x):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor, Nat, Rat
+    from Lemma import Finset, Tensor, Nat, Rat
     from Lemma.Finset.Alpha.gt.Zero import alpha
     from Lemma.Finset.H.eq.Add.definition import H
 
@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq.of.Eq.All_Imp.apply(Eq.initial, Eq[-1], n=n, start=2)
+    Eq << Nat.Eq.All_ImpEqS.Eq.apply(Eq.initial, Eq[-1], n=n, start=2)
 
 
 if __name__ == '__main__':
