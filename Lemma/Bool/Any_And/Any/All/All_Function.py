@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq.any = Nat.Any_And_And.Any.apply(Eq[1], simplify=False)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[0])
+    Eq << Bool.Function.All.apply(Eq[0])
 
     Eq << Eq[-1].this.lhs.apply(Int.Gt.given.Gt_Add, 1)
 

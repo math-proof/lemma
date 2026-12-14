@@ -25,7 +25,7 @@ def prove(Eq):
     i = Symbol(integer=True)
     Eq << apply(All[i:Range(n - u)](Equal(A[i], B[i])), slice(i, i + u))
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[0])
+    Eq << Bool.Function.All.apply(Eq[0])
 
     Eq <<= Eq[-1].this.lhs.apply(Set.In_Icc.Is.InAdd, u), Eq[-1].this.lhs.apply(Set.In_Union.of.In, Range(0, n))
 

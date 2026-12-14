@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << apply(All(Equal(x[i] & x[j], x[i].etype.emptySet), (j, Unequal(j, i))), n)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[0])
+    Eq << Bool.Function.All.apply(Eq[0])
 
     Eq << Eq[-1].this.lhs.apply(Nat.Ne.given.Lt)
 

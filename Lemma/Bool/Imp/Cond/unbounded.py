@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.Cond.apply(Eq[0])
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
 
 if __name__ == '__main__':

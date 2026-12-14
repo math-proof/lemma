@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.Cond.apply(Eq[-1], w)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq[-1])
 

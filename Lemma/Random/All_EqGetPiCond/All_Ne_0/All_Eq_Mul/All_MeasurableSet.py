@@ -33,7 +33,7 @@ def prove(Eq):
     Eq << Eq[-1].this.apply(Nat.All.limits.subst.offset, -t)
 
     j = Eq[-1].variable
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.reversed
 

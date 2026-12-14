@@ -90,3 +90,4 @@ from . import EqToNatNot_0
 from . import EqToNat_0
 from . import ToNat
 from . import Iff_And
+from . import Function

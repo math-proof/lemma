@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq <<= Bool.All.All.of.All_And.apply(Eq[-1]), Set.In_Union.of.In.apply(Eq[-2], S.Complexes)
 
-    Eq.A_lower = Bool.Imp.of.AllSetOf.apply(Eq[-3])
+    Eq.A_lower = Bool.Function.All.apply(Eq[-3])
 
     Eq.L_lower = Bool.All.of.Cond.All.push.apply(Eq[-1], Eq[-2])
 

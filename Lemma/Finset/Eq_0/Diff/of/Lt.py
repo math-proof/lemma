@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.Cond.apply(Eq[-1], d_quote)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq[-2].variable, d)
 

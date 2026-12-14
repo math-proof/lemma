@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.expr.apply(Int.Gt_Add_Mul.of.Eq_Add_Mul.Gt)
 
-    Eq <<= Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq <<= Bool.Function.All.apply(Eq[-1])
 
     epsilon = Symbol(positive=True)
     Eq <<= Eq[-1].subs(xi, b - epsilon)

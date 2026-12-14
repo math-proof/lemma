@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(f).defun()
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Nat.Le.of.Ge_0)
 

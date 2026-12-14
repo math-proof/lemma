@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.find(Derivative).apply(Real.Grad.eq.Lim.one_sided), Int.AllIco.of.AllIco.offset.apply(Eq[-2], c)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Int.InSub.of.In_Icc.apply(Eq[0], c)
 
@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq.Any_All = Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[2])
+    Eq << Bool.Function.All.apply(Eq[2])
 
     Eq << Eq[-1].subs(x, c)
 

@@ -32,7 +32,7 @@ def prove(Eq):
     i = Eq[-1].rhs.index
     Eq << Set.All.All.apply(Eq[-1], (i, Range(-oo, n)), simplify=None)
 
-    Eq.infer_lt = Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq.infer_lt = Bool.Function.All.apply(Eq[-1])
 
     Eq << Tensor.All.Ge.of.Ge.apply(Eq[2])
 
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Set.All.All.apply(Eq[-1], (i, Range(n, oo)), simplify=None)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Bool.Or.of.Imp.Imp.apply(Eq.infer_lt, Eq[-1])
 

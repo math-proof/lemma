@@ -46,7 +46,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(All[x[:n + 1]:CartesianSpace(Interval(a, b), n + 1)](f(x[:n + 1]) > 0), index=n)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[0])
+    Eq << Bool.Function.All.apply(Eq[0])
 
     Eq << Eq[-1].this.lhs.apply(Set.In_CartesianSpace.given.All.In)
 

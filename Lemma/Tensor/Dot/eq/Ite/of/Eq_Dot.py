@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.Cond.domain_defined.apply(Eq[0], k)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].this(t).find(Max).simplify()
 

@@ -71,7 +71,7 @@ def prove(Eq):
     print('logic error here:', f(0), 'is not defined at 0')
     Eq << Eq[-1].this.find(f).defun()
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq[-1])
 

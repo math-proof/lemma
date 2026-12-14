@@ -34,9 +34,9 @@ def prove(Eq):
 
     Eq << Set.All_In.of.Subset.apply(Eq[0], wrt=x)
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[1])
+    Eq << Bool.Function.All.apply(Eq[1])
 
     Eq << Bool.Imp.of.Imp.Imp.apply(Eq[-1], Eq[-2])
 

@@ -72,7 +72,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Nat.Lt.of.Lt.Le)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Imp.of.AllSetOf)
+    Eq << Eq[-1].this.expr.apply(Bool.Function.All)
 
     Eq << Eq[-1].this.find(Element).apply(Set.In.given.In.Sub, x0)
 

@@ -26,7 +26,7 @@ def prove(Eq):
     z = Symbol(real=True)
     Eq <<= Real.All.Le.of.LeSup.apply(Eq[-2]), Real.All.Any.Gt.of.GeSup.apply(Eq[-1], z)
 
-    Eq <<= Bool.Imp.of.AllSetOf.apply(Eq[-2]), Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq <<= Bool.Function.All.apply(Eq[-2]), Bool.Function.All.apply(Eq[-1])
 
     Eq <<= Bool.Imp_And.of.Cond.Imp.apply(Eq[0], Eq[-2]), Eq[-1].subs(z, z * Eq.reciprocal.lhs)
 

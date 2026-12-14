@@ -54,7 +54,7 @@ def prove(Eq):
     Eq << Bool.All.of.Cond.apply(Eq[-1], n_)
 
     _n = Eq[-1].variable
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].subs(_n, n)
 

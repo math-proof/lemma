@@ -29,7 +29,7 @@ def prove(Eq):
     Eq << Bool.All.of.Cond.apply(Eq[-1], t)
 
     t = Eq[-1].variable
-    Eq << Bool.Imp.of.AllSetOf.apply(Eq[-1])
+    Eq << Bool.Function.All.apply(Eq[-1])
 
     Eq << Eq[-1].subs(t, Eq.is_nonnegative.lhs)
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq.is_nonnegative, Eq[-1])
