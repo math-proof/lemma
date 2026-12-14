@@ -30,7 +30,6 @@ from . import Ite
 from . import Ne_0
 from . import AnySetOf
 from . import BFn_Ite__Ite
-from . import Iff_And
 from . import Ite__Ite
 from . import OrAnyS
 from . import Any_AndEq
