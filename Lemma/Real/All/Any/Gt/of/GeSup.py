@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Real.LeSup.of.All_Le)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Nat.Ge.of.Le.Ge)
     Eq << Bool.Any_And_And.Any.apply(Eq[-1])

@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.Any.apply(Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1])
 
 
 

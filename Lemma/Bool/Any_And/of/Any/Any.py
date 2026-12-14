@@ -21,9 +21,9 @@ def prove(Eq):
     f, g = Function(shape=(), integer=True)
     Eq << apply(Any[x:A](f(x, y) > 0), Any[y:B](g(y, x) > 0))
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[1])
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Any.All)
 
 
 if __name__ == '__main__':

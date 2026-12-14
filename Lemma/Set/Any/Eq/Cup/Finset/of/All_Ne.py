@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-2].this.lhs.apply(Bool.Any_And.Any.All)
 
     Eq << Eq[-1].this.find(And).args[1:].apply(Bool.Cond.of.Imp.Cond)
 
@@ -51,9 +51,9 @@ def prove(Eq):
 
     Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-2].this.lhs.apply(Bool.Any_And.Any.All)
 
-    Eq << Eq[-1].this.find(And).args[:2].apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.find(And).args[:2].apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-1].this.find(Equal & Greater).apply(Nat.Gt.of.Eq.Gt, ret=0)
 

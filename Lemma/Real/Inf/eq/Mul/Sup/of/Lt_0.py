@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Int.GeMulS.of.Le.Lt_0), Bool.ImpAndS.of.Imp.apply(Eq[-1], cond=Eq[0])
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-1].this.rhs.expr.apply(Int.LtMulS.of.Gt.Lt_0)
 

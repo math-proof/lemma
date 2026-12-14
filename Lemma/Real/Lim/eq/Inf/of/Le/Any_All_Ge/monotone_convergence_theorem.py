@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq.inf_is_real = Set.In_Ioo.of.Lt.Lt.apply(Eq[-2], Eq[-1], simplify=None)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq.inf_is_real, Eq.any_ge, simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq.inf_is_real, Eq.any_ge, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.GeSub.of.Ge.In)
 

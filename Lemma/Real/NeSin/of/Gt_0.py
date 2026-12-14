@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Real.Sin.In.Icc.apply(x)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].subs(Eq[2])
 
@@ -71,7 +71,7 @@ def prove(Eq):
 
     Eq << Real.AddSquareCosSquareSin.eq.One.apply(t)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.expr.args[:2].apply(Bool.UFn.of.UFn.Eq, swap=True)
 

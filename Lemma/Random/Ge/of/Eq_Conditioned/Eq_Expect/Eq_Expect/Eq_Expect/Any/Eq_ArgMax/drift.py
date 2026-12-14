@@ -86,7 +86,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(π_quote, π_tilde)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.infer)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.infer)
 
     Eq.any = Eq[-1].this.expr.args[1:].apply(Bool.Imp.Imp)
 
@@ -100,7 +100,7 @@ def prove(Eq):
 
     Eq << Eq.any.this.find(Imply[2]).apply(Bool.Ite.of.Imp_Eq, Eq[-1].find(Piecewise))
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.expr.args[:2].apply(Bool.UFn.of.UFn.Eq)
 
@@ -108,7 +108,7 @@ def prove(Eq):
 
     Eq << Nat.Gt_0.of.Ne_0.apply(Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-3])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-3])
 
     Eq << Eq[-1].this.expr.args[:2].apply(Rat.GeDivS.of.Ge.Gt_0)
 

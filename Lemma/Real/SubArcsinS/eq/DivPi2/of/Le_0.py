@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Set.Add.In.Ioc.of.In.In.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.any_eq, simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.any_eq, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, ret=0)
 

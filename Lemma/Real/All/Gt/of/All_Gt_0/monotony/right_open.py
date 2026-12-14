@@ -46,7 +46,7 @@ def prove(Eq):
     η = Symbol(real=True, positive=True)
     Eq << Eq[-1].this.find(Greater).apply(Real.Any.Gt.of.Gt_0, var=η)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.find(And).apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Bool.Any.of.Any.limits.swap.apply(Eq[-1], simplify=None)
 

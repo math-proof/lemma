@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this(j).expr.apply(Bool.Any.limits.separate)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0] & Eq[1], Eq[3], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[0] & Eq[1], Eq[3], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Matrix.Eq_Mul_Adjoint.of.All_Eq_Ite__Ite_Sqrt_0.All_Lt0Dot_MulVec.EqAdjoint, simplify=False, ret=0)
 

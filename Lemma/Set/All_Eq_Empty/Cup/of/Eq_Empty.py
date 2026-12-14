@@ -46,7 +46,7 @@ def prove(Eq):
     Eq << Eq[-4].subs(Eq[-1])
 
     Eq << Eq.paradox.this.expr.apply(Set.Gt_0.of.Ne_Empty)
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2])
 
 
 

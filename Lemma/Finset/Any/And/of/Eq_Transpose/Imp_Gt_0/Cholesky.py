@@ -48,7 +48,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.apply(Bool.Any.limits.swap)
     Eq << Eq[-1].this(j).expr.apply(Bool.Any.limits.separate)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0] & Eq[1], Eq[3], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[0] & Eq[1], Eq[3], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Finset.And.of.Eq_Transpose.Imp_Gt_0.Eq_Ite.Cholesky, simplify=False, ret=0)
 

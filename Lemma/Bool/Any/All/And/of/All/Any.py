@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Or).apply(Bool.Or.given.Cond, 0)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[1])
 
 
 if __name__ == '__main__':

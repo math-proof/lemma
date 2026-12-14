@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.args[1].apply(Set.Any_Eq.of.In, var='B', simplify=None)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.EqMul.of.Eq.Eq)
 

@@ -81,7 +81,7 @@ def prove(Eq):
 
     Eq << Nat.Gt.of.Ge.Ne.apply(Eq.is_nonzero, Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.any)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.any)
 
 
 

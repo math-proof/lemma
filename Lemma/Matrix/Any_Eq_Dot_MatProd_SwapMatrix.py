@@ -125,7 +125,7 @@ def prove(Eq):
 
     Eq <<= Eq.any_n_plausible & Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Any.All)
 
     Eq << Eq[-1].this.expr.expr.apply(Finset.EqImageRange.of.EqImageRange.Eq)
 

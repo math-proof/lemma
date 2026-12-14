@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp.And.of.Imp.apply(Eq[-2]), Bool.Imp.And.of.Imp.apply(Eq[-1])
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.Any_And.of.Any.All, simplify=None), Eq[-1].this.rhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq <<= Eq[-2].this.rhs.apply(Bool.Any_And.Any.All, simplify=None), Eq[-1].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Bool.ImpOrS.of.Imp.Imp.apply(Eq[-2], Eq[-1])
 

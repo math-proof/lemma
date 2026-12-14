@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Set.Any_Eq.of.In.apply(Eq[0], var='A')
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[1], Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[1], Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, ret=0)
 

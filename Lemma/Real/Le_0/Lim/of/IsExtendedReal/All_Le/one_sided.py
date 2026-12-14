@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Set.AllSDiff.of.All.apply(Eq[1], domain=Interval.open(x0, x0 + Min(delta, δ_quote)))
 
-    Eq << Bool.Any_And.of.Any.All.apply(*Eq[-2:])
+    Eq << Bool.Any_And.Any.All.apply(*Eq[-2:])
 
     Eq << Bool.Imp.given.And.Imp.invert.apply(Eq.infer, cond=Eq.ne_infinity)
 

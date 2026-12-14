@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq <<= Eq.x_n1_cup_finiteset & Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Any.All)
 
     Eq << Eq[3].this.expr.expr.rhs.definition
 

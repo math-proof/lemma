@@ -82,15 +82,15 @@ def prove(Eq):
 
     Eq <<= Bool.Or.given.Cond.apply(Eq[-3], 0), Bool.Or.given.Cond.apply(Eq[-1], 0)
 
-    Eq <<= Eq[-4].this.lhs.args[:2].apply(Bool.Any_And.of.Any.All, simplify=None), \
-        Eq[-2].this.lhs.args[:2].apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq <<= Eq[-4].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None), \
+        Eq[-2].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None)
 
-    Eq <<= Eq[-2].this.lhs.args[:2].apply(Bool.Any_And.of.Any.All, simplify=None), \
-        Eq[-1].this.lhs.args[:2].apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq <<= Eq[-2].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None), \
+        Eq[-1].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None)
 
-    Eq.Any_And_min = Eq[-2].this.lhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq.Any_And_min = Eq[-2].this.lhs.apply(Bool.Any_And.Any.All, simplify=None)
 
-    Eq.Any_And_max = Eq[-1].this.lhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq.Any_And_max = Eq[-1].this.lhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     et = And(*Eq.Any_And_max.lhs.expr.args)
     Eq <<= et.this.apply(Bool.Cond.of.And, slice(0, 4)), et.this.apply(Bool.Cond.of.And, slice(3, 2, -1))
@@ -134,7 +134,7 @@ def prove(Eq):
 
     Eq << Bool.And_Imp.given.And_ImpAnd.apply(Eq[4], Eq[-1])
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-1].this.find(And).args[:-1].apply(Set.Eq.of.In_Finset.In_Finset.Eq)
 

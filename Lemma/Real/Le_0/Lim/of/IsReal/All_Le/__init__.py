@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[1].this.find(And[~Greater]).apply(Nat.Gt.given.Gt.relax, lower=Min(δ_quote, delta))
 
-    Eq << Bool.Any_And.of.Any.All.apply(*Eq[-2:], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(*Eq[-2:], simplify=None)
 
     Eq << Eq[-1].subs(x, x0 + Min(δ_quote, delta) / 2)
 

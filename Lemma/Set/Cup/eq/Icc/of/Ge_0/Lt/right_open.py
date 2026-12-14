@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.args[:2].apply(Bool.UFn.of.UFn.Eq)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1])
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1])
 
     Eq << Eq[-1].this.expr.args[1:].apply(Nat.Ge.of.Ge.Ge, ret=1)
 

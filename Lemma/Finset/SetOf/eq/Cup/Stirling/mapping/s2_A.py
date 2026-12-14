@@ -154,7 +154,7 @@ def prove(Eq):
 
     Eq << Nat.Le.of.Le.Le.subst.apply(Eq[-2], Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.set_size_inequality)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.set_size_inequality)
 
     Eq << Eq[-1].this.expr.apply(Nat.LtAdd.of.Lt.Le)
 

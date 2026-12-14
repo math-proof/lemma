@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.Le.Le.of.In_Icc)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.args[1:].apply(Nat.Ge.of.Le.Ge, ret=0)
 

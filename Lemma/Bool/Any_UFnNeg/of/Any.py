@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(i, -i)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[0])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[0])
 
 
 if __name__ == '__main__':

@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.expr.apply(Nat.Lt.of.Eq.Gt.subst, Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1], simplify=False)
+    Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1], simplify=False)
 
     Eq.gt = Eq[-1].this.expr.apply(Int.GtSub.of.Eq.Lt)
 

@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Set.AllSDiff.of.All.apply(Eq[1], domain=Interval.open(x0, x0 + Min(δ_quote, delta)))
 
-    Eq << Bool.Any_And.of.Any.All.apply(*Eq[-2:], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(*Eq[-2:], simplify=None)
 
 
 

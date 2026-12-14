@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-1].this.lhs.expr.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-1].this.lhs.expr.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-2].this.rhs.expr.apply(Bool.Cond.Any.given.Any_And, simplify=None)
 

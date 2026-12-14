@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-3].this.lhs.apply(Finset.Sum.eq.AddSumS, cond={i})
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this().expr.find(Piecewise, Element).simplify()
 
@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Finset.Ge_0.Sum.of.All_Ge_0.apply(Eq[-1])
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.any_is_negative)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.any_is_negative)
 
 
 if __name__ == '__main__':

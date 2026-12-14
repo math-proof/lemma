@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Element(Eq[-1].expr.rhs, Reals, plausible=True)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True)
 

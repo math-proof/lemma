@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq <<= Bool.ImpAndS.of.Imp.apply(Eq[-2], cond=Eq[0]), Eq[-1].this.rhs.apply(Nat.GeMulS.of.Ge.Gt_0)
 
-    Eq << Eq[-2].this.rhs.apply(Bool.Any_And.of.Any.All, simplify=None)
+    Eq << Eq[-2].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.LtMul.of.Gt_0.Lt)
 

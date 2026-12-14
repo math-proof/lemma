@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Eq[0] - z
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True)
 

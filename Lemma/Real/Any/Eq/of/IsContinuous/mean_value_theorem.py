@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Bool.Any.Or.of.Or.apply(Eq[-1], simplify=None)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-3], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-3], simplify=None)
 
     Eq << Bool.Any.Any.of.Any_And.apply(Eq[-1])
 

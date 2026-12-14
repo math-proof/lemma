@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << GreaterEqual(Card(A), 0, plausible=True)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.apply(Set.In.Ico.of.Lt.Ge)
 

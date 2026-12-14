@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1], simplify=False)
 
-    Eq << Eq[-1].this.args[1].apply(Bool.Any_And.of.Any.All)
+    Eq << Eq[-1].this.args[1].apply(Bool.Any_And.Any.All)
 
     Eq << Bool.Cond.of.And.apply(Eq[-1], index=0)
 

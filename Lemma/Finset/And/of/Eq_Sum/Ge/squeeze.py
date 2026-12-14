@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-3].this.lhs.apply(Finset.Sum.eq.AddSumS, cond={i})
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this().expr.find(Piecewise, Element).simplify()
 

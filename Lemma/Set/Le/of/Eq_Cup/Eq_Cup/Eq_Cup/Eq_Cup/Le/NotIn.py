@@ -88,7 +88,7 @@ def prove(Eq):
 
     Eq << Set.Any.Eq.of.Eq_Cup.In.apply(Eq[1], Eq.contains)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq.given, Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq.given, Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, ret=0)
 
@@ -125,7 +125,7 @@ def prove(Eq):
 
     Eq << Eq[-2].subs(Eq[-1].reversed)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[1] & Eq[3], Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[1] & Eq[3], Eq[-1], simplify=None)
 
     Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 

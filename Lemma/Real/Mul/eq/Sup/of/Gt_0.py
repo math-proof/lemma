@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-2])
 
-    Eq << Eq[-3].this.rhs.apply(Bool.Any_And.of.Any.All, Eq[0], simplify=None)
+    Eq << Eq[-3].this.rhs.apply(Bool.Any_And.Any.All, Eq[0], simplify=None)
 
     Eq << Eq[-1].this.find(And).apply(Nat.GtMul.of.Gt_0.Gt)
 

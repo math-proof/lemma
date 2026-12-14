@@ -19,7 +19,7 @@ def prove(Eq):
     f, g = Function(integer=True)
     Eq << apply(Any[x:A]((g(x) > 0) & (f(x) > 0)))
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[1], Eq[2])
+    Eq << Bool.Any_And.Any.All.apply(Eq[1], Eq[2])
 
 
 if __name__ == '__main__':

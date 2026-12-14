@@ -55,7 +55,7 @@ def prove(Eq):
     δ = Symbol(real=True, negative=True)
     Eq << Set.Any_Eq.of.In.apply(Eq[-1], var=δ)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-3], Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-3], Eq[-1], simplify=None)
 
     Eq.Any_All = Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 
@@ -69,7 +69,7 @@ def prove(Eq):
 
     Eq << Eq.Any_All.this.find(All).limits_subs(x, Eq[-1].lhs.variable)
 
-    Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.Any_All, simplify=None)
+    Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.Any_All, simplify=None)
 
 
     Eq << Eq[-1].this.expr.apply(Real.Ge_0.Lim.of.IsExtendedReal.All_Ge.one_sided)
