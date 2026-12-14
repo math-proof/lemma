@@ -19,7 +19,7 @@ def apply(given, pivot=0, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool
 
     n = Symbol(integer=True, positive=True)
     x = Symbol(complex=True, shape=(n,))
@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Nat.Any_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And.Any.apply(Eq[-1])
 
     Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1])
 

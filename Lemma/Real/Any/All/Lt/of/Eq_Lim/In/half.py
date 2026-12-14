@@ -14,7 +14,7 @@ def apply(eq, is_nonzero_real, delta=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Real, Bool, Nat
+    from Lemma import Set, Real, Bool
 
     x, x0 = Symbol(real=True)
     A = Symbol(complex=True)
@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, simplify=None, ret=0)
 
-    Eq << Nat.Any_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Ne_0.of.In)
 

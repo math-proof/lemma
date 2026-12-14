@@ -9,7 +9,7 @@ def apply(given, index):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool
 
     n = Symbol(integer=True, positive=True)
     x = Symbol(real=True, shape=(oo,))
@@ -17,7 +17,7 @@ def prove(Eq):
     f_quote = Function(shape=(), integer=True)
     Eq << apply(Any[x[:n]:f(x[:n]) > 0, x[n]]((g(x[n]) > f_quote(x[:n])) & (h(x[:n + 1]) > 0)), index=0)
 
-    Eq << Nat.Any_And.Any.apply(Eq[1])
+    Eq << Bool.Any_And.Any.apply(Eq[1])
 
     Eq << Bool.AnySetOf.given.Any_And.apply(Eq[0])
 

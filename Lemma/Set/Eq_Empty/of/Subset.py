@@ -9,7 +9,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Nat
+    from Lemma import Set, Bool
 
     A, B = Symbol(etype=dtype.integer, given=True)
     Eq << apply(Subset(A, B))
@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.In.of.In.Subset, Eq[0])
 
-    Eq << Nat.Any_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And.Any.apply(Eq[-1])
 
 
 if __name__ == '__main__':
