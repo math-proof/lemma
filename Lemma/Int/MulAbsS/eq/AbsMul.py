@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq << -Eq.suffice.this.rhs
 
-    Eq << Eq[-1].apply(Nat.Iff_And)
+    Eq << Eq[-1].apply(Bool.Iff_And)
 
     Eq << Bool.Ite.of.Iff.apply(Eq[-1], Eq.equal.lhs)
 
