@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     p, q = Symbol(bool=True)
     Eq << apply(Iff(p, q))
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.rhs.apply(Bool.Imp.Imp.given.Iff)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Iff.of.Imp.Imp)
+    Eq << Eq[-1].this.lhs.apply(Nat.Iff)
 
 
 if __name__ == '__main__':
