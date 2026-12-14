@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     lhs, rhs = given.of(Equal)
     lhs = lhs.of(Bool)

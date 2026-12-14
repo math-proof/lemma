@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.arg.args[2].rhs.definition
 
-    Eq << Bool.Iff.of.Bool.apply(Eq[-1])
+    Eq << Bool.Iff.Eq_ToNat.apply(Eq[-1])
 
     Eq << Bool.All.All.All_Iff.apply(Eq[-1], Eq[-4])
 
