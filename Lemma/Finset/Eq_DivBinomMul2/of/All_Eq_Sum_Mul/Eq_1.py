@@ -134,7 +134,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[-1])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[-1])
 
     Eq << Eq[-1].this.args[1].apply(Set.NotIn.given.Or.Icc)
 

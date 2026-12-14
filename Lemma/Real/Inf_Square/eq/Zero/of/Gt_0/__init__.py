@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq <<= Bool.All_And.given.All.All.apply(Eq[-2]), Eq[-1].this.args[0].apply(Nat.Lt.given.Gt_0)
 
-    Eq <<= Bool.All.given.All_Or_Not.apply(Eq[-3]), Eq[-2].this.expr.apply(Set.In_Ico.given.Le.Lt), Bool.And_And.given.And.Cond.apply(Eq[-1])
+    Eq <<= Set.All.All_Or_NotIn.apply(Eq[-3]), Eq[-2].this.expr.apply(Set.In_Ico.given.Le.Lt), Bool.And_And.given.And.Cond.apply(Eq[-1])
 
     Eq <<= Eq[-4].this.args[1].apply(Set.NotIn_Icc.given.OrLtS)
 

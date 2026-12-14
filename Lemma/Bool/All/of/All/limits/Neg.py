@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotInNeg.of.NotIn_Icc)
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[1])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[1])
 
 
 

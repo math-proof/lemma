@@ -21,13 +21,13 @@ def apply(given, var=None):
 
 @prove(provable=False)
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     e = Symbol(positive=True)
     f = Function(integer=True)
     Eq << apply(f(e) > 0)
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[1])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[1])
 
 
 

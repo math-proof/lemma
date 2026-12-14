@@ -18,7 +18,7 @@ def apply(all, all_any):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x = Symbol(shape=(oo,), etype=dtype.integer)
     n, k = Symbol(integer=True, positive=True)
@@ -28,7 +28,7 @@ def prove(Eq):
     Eq << apply(All[i:Range(k + 1) - {j}, x[:k + 1]:s](Equal(x[i] & x[j], x[i].etype.emptySet)),
                 All[x[:k + 1]:s](Any[j](Subset({n}, x[j]))))
 
-    Eq << Eq[-1].this.expr.expr.apply(Bool.All.given.All_Or_Not)
+    Eq << Eq[-1].this.expr.expr.apply(Set.All.All_Or_NotIn)
 
     Eq << Eq[-1].this.expr.apply(Bool.Any_Or.given.OrAnyS, simplify=None)
 

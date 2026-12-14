@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Tensor.All.given.All.limits.split.apply(Eq[-1], index=1)
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[-1])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[-1])
 
     Eq.induct = Eq[0].subs(n, n + 2)
 

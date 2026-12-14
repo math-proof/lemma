@@ -14,11 +14,11 @@ def apply(y, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
     y = Symbol(complex=True)
     Eq << apply(y)
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[0])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[0])
 
 if __name__ == '__main__':
     run()

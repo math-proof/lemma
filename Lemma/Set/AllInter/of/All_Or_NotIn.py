@@ -38,7 +38,7 @@ def prove(Eq):
     f = Function(shape=(), real=True)
     Eq << apply(All[x:Interval(a, b)]((x <= c) | (f(x) >= 1)), index=0)
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[1])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[1])
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotIn_Inter.given.OrNotSIn, simplify=None)
 

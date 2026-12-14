@@ -26,13 +26,13 @@ def apply(given, *, cond=None, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     e = Symbol(integer=True)
     f = Function(integer=True, shape=())
     Eq << apply(f(e) > 0, cond=e > 0)
 
-    Eq <<= Bool.All.given.All_Or_Not.apply(Eq[-2]), Bool.All.given.All_Or_Not.apply(Eq[-1])
+    Eq <<= Set.All.All_Or_NotIn.apply(Eq[-2]), Set.All.All_Or_NotIn.apply(Eq[-1])
 
     Eq <<= Eq[-1] & Eq[-2]
 

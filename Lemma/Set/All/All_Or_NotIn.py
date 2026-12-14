@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply):
     from Lemma.Bool.Or_Not.of.All import rewrite_as_Or
     return rewrite_as_Or(imply)

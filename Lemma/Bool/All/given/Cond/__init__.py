@@ -10,14 +10,14 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     S = Symbol(etype=dtype.real)
     e = Symbol(real=True)
     f = Function(shape=(), integer=True)
     Eq << apply(All[e:S](f(e) > 0))
 
-    Eq << Bool.All.given.All_Or_Not.apply(Eq[0])
+    Eq << Set.All.All_Or_NotIn.apply(Eq[0])
 
     Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
 

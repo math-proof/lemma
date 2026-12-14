@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.given.All.All.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.All_Or_Not.apply(Eq[-2]), Bool.All.given.All_Or_Not.apply(Eq[-1])
+    Eq <<= Set.All.All_Or_NotIn.apply(Eq[-2]), Set.All.All_Or_NotIn.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.args[1].apply(Set.NotIn_Icc.given.OrLtS), Eq[-1].this.find(NotElement).apply(Set.NotIn_Icc.given.OrLtS)
 
