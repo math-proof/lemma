@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Derivative).apply(Real.Grad.eq.Add)
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Le.Le.of.In_Icc)
 

@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Nat.EqMul.of.Eq.Eq)
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Gt_0.of.IsPositive, simplify=None)
 

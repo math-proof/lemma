@@ -9,7 +9,7 @@ def apply(given, left_open=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Nat
+    from Lemma import Set, Nat, Bool
 
     x, y = Symbol(real=True, given=True)
     Eq << apply(x <= y)
@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).simplify()
 

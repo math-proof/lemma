@@ -23,7 +23,7 @@ def apply(subset, exist):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     n = Symbol(complex=True, positive=True)
     A, B = Symbol(etype=dtype.complex[n])
@@ -31,7 +31,7 @@ def prove(Eq):
     f = Function(complex=True, shape=())
     Eq << apply(Subset(B, A), Any[x:B](f(x) > 1))
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[1], simplify=None)
 
     Eq << Bool.Any_And.of.Any.All.apply(Eq[0], Eq[-1], simplify=None)
 

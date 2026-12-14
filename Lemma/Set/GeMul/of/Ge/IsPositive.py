@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Set.Any_Eq.of.In.apply(Eq[1])
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).simplify()
 

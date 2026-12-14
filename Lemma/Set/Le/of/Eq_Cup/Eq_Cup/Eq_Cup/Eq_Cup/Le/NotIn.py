@@ -33,7 +33,7 @@ def apply(eq_cup_X, eq_cup_Y, eq_cup_X_union, eq_cup_Y_complement, le, notcontai
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     x, y, i = Symbol(integer=True)
     y_quote = Symbol(integer=True, given=True)
@@ -127,13 +127,13 @@ def prove(Eq):
 
     Eq << Bool.Any_And.of.Any.All.apply(Eq[1] & Eq[3], Eq[-1], simplify=None)
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1], -2, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.EqSum.of.Eq.Eq.Eq.In, Eq[-1].find(Sum[2]).find(Sum), simplify=None, ret=slice(None))
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.args[3:5].apply(Bool.UFn.of.UFn.Eq, simplify=None)
 
@@ -141,7 +141,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.EqSum.of.Eq.Eq.Eq.In, Eq[-1].find(Sum[2]), simplify=None)
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)

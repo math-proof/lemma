@@ -33,7 +33,7 @@ def apply(forall, exists):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Int, Nat
+    from Lemma import Bool, Int
     y, x = Symbol(real=True)
     f, g = Function(integer=True)
 
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Bool.AnySetOf.given.Any_And.apply(Eq[-1])
 
-    Eq.any = Nat.Any_And_And.Any.apply(Eq[1], simplify=False)
+    Eq.any = Bool.Any_And_And.Any.apply(Eq[1], simplify=False)
 
     Eq << Bool.Function.All.apply(Eq[0])
 

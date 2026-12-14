@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Nat.Le.of.Le.Ge)
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1])
 
 
 

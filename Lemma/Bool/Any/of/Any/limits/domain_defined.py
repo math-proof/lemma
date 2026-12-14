@@ -26,14 +26,14 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     m, n = Symbol(integer=True, positive=True)
     f = Symbol(real=True, shape=(n,))
     i = Symbol(integer=True)
     Eq << apply(Any[i:Range(m)](f[i] > 0))
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[0], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[0], simplify=None)
 
     Eq << Bool.AnySetOf.given.Any_And.apply(Eq[1], simplify=None)
 

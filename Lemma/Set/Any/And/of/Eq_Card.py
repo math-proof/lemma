@@ -19,7 +19,7 @@ def apply(given, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat
+    from Lemma import Set, Bool
 
     k, n = Symbol(integer=True, positive=True)
     S = Symbol(etype=dtype.integer[k], given=True)
@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Set.Any.Eq.SetOf.Eq.of.Eq_Card.apply(Eq[0])
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True, simplify=None, ret=0)
 

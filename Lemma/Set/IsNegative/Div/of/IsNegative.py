@@ -11,14 +11,14 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Rat, Nat
+    from Lemma import Set, Bool, Rat
 
     x = Symbol(hyper_real=True)
     Eq << apply(Element(x, Interval.open(-oo, 0)))
 
     Eq << Set.Any_Eq.of.In.apply(Eq[0])
 
-    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).simplify()
 
