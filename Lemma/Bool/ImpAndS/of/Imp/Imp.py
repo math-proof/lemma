@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq <<= Imply(p0 & p1, p0, plausible=True), Imply(p0 & p1, p1, plausible=True)
 
-    Eq <<= Bool.Imp.of.Imp.Imp.apply(Eq[0], Eq[-2]), Bool.Imp.of.Imp.Imp.apply(Eq[1], Eq[-1])
+    Eq <<= Bool.Imp.Imp.apply(Eq[0], Eq[-2]), Bool.Imp.Imp.apply(Eq[1], Eq[-1])
 
 
 

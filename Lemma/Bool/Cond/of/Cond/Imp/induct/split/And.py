@@ -38,7 +38,7 @@ def prove(Eq):
     Eq << Eq[2].cond.this.apply(Bool.Cond.of.Cond.subst, x, t(x))
 
     Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
-    Eq.induct = Bool.Imp.of.Imp.Imp.apply(Eq[-1], Eq[1])
+    Eq.induct = Bool.Imp.Imp.apply(Eq[-1], Eq[1])
     Eq << Bool.Cond.of.All_Imp.Cond.apply(Eq[0], Eq.induct, n=n)
 
 

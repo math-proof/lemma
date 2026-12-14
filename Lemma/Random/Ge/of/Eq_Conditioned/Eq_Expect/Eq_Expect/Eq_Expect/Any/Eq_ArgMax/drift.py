@@ -88,7 +88,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.of.Any.All.apply(Eq[-1], Eq.infer)
 
-    Eq.any = Eq[-1].this.expr.args[1:].apply(Bool.Imp.of.Imp.Imp)
+    Eq.any = Eq[-1].this.expr.args[1:].apply(Bool.Imp.Imp)
 
     Eq << Eq.ge_sum.this.find(Sum).apply(Finset.Sum.eq.Sum_MulBool)
 
