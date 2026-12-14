@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, reverse=False):
     p, q = given.of(Iff)
     if reverse:

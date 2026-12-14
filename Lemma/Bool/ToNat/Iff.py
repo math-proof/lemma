@@ -15,11 +15,11 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,))
     Eq << apply(Iff(Equal(f[n], g[n]), Equal(f[n + 1], g[n + 1])))
 
-    Eq << Bool.Imp.of.Iff.apply(Eq[0])
+    Eq << Bool.Imp.Iff.apply(Eq[0])
 
     Eq << Bool.ToNat.eq.Mul_ToNat.apply(Eq[-1])
 
-    Eq << Bool.Imp.of.Iff.apply(Eq[0], reverse=True)
+    Eq << Bool.Imp.Iff.apply(Eq[0], reverse=True)
 
     Eq << Bool.ToNat.eq.Mul_ToNat.apply(Eq[-1])
 

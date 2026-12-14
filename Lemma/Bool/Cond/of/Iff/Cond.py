@@ -18,7 +18,7 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,))
     Eq << apply(LessEqual(f[0], g[0]), Iff(LessEqual(f[0], g[0]), LessEqual(f[n], g[n])))
 
-    Eq << Bool.Imp.of.Iff.apply(Eq[1])
+    Eq << Bool.Imp.Iff.apply(Eq[1])
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq[-1])
 

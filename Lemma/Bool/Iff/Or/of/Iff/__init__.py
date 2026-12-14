@@ -14,11 +14,11 @@ def prove(Eq):
     p, q, r = Symbol(bool=True)
     Eq << apply(boolalg.Iff(p, q), cond=r)
 
-    Eq << Bool.Imp.of.Iff.apply(Eq[0])
+    Eq << Bool.Imp.Iff.apply(Eq[0])
 
     Eq << Bool.Imp.Or.of.Imp.apply(Eq[-1], cond=r)
 
-    Eq << Bool.Imp.of.Iff.apply(Eq[0], reverse=True)
+    Eq << Bool.Imp.Iff.apply(Eq[0], reverse=True)
 
     Eq << Bool.Imp.Or.of.Imp.apply(Eq[-1], cond=r)
 
