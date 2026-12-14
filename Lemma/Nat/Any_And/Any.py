@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     expr, (x, *_) = given.of(Any)
     cond = given.limits_cond

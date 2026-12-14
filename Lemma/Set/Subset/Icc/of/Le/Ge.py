@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.Or.of.NotIn_Icc)
 
-    Eq << Bool.Any_And.of.AnySetOf.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Le.Le.of.In_Icc)
 

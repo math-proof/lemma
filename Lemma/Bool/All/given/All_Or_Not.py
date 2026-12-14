@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << ~Eq[0]
 
-    Eq << Bool.Any_And.of.AnySetOf.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.Bool.eq.One.of.Cond, split=False)
 

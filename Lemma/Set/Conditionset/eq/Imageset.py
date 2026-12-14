@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Set.Any.Eq.of.In.split.Imageset)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.AnySetOf)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any_And.Any)
 
     Eq << Eq[-1].this.rhs.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True, ret=0)
 
