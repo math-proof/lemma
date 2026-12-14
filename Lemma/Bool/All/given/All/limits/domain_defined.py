@@ -26,7 +26,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Bool, Nat
 
     m, n = Symbol(integer=True, positive=True, given=True)
     f = Symbol(real=True, shape=(n,), given=True)
@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.of.Any.All.apply(Eq[-2], Eq[-1])
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Range).apply(Set.Ico.Min.eq.union, simplify=None)
 

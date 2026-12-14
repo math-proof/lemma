@@ -12,13 +12,13 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Int
+    from Lemma import Set, Bool, Int, Nat
 
     n, m = Symbol(integer=True)
     f = Function(integer=True)
     Eq << apply(Any[n:m + 1](f(n) > 0), n, m - n)
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[0], simplify=None)
+    Eq << Nat.Any_And_And.Any.apply(Eq[0], simplify=None)
 
     Eq << Bool.Any_UFnNeg.of.Any.apply(Eq[-1])
 

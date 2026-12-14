@@ -18,7 +18,7 @@ def prove(Eq):
     z = Symbol(real=True)
     Eq << Real.Any.All.Lt.of.LtSup.apply(Eq[0], z)
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.args[0].simplify()
 

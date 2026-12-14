@@ -73,8 +73,8 @@ def prove(Eq):
 
     Eq.any_max, Eq.any_min, Eq.any_boundary = Bool.ImpOr.given.Imp.Imp.apply(Eq[-1], None)
 
-    Eq <<= Eq.any_min.this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf, simplify=None), \
-        Eq.any_max.this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf, simplify=None)
+    Eq <<= Eq.any_min.this.lhs.apply(Nat.Any_And_And.Any, simplify=None), \
+        Eq.any_max.this.lhs.apply(Nat.Any_And_And.Any, simplify=None)
 
     Eq <<= Eq[1] & Eq[2] & Eq[3]
 
@@ -130,7 +130,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.limits_subs(c0, x)
 
-    Eq << Eq.any_boundary.this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf, simplify=None)
+    Eq << Eq.any_boundary.this.lhs.apply(Nat.Any_And_And.Any, simplify=None)
 
     Eq << Bool.And_Imp.given.And_ImpAnd.apply(Eq[4], Eq[-1])
 

@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Real.Any_Le.of.LeMin.apply(Eq[-1])
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1])
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1])
 
     Eq << Eq[-1].this.expr.apply(Bool.All_And.of.All.Cond, simplify=None)
 

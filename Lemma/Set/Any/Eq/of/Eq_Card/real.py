@@ -25,13 +25,13 @@ def prove(Eq):
 
     Eq << Set.Any.Eq.of.Eq_Card.apply(Eq[0], x)
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1])
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1])
 
     Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], 0)
 
     Eq << Eq[-1].this.expr.apply(Set.Any.Eq.Cup.Finset.of.All_Ne)
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1], 1)
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1], 1)
 
     Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
 

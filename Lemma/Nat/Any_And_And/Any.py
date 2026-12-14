@@ -16,7 +16,7 @@ def limits_cond(limits, index):
             cond = Element(x, x.range(a, b))
     return x, cond
 
-@apply
+@apply(given=True)
 def apply(given, index=None):
     expr, *limits = given.of(Any)
     if index is None:

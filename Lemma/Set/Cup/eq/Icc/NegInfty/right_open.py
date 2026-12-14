@@ -26,7 +26,7 @@ def prove(Eq):
     x = Eq[-1].lhs.lhs
     Eq <<= Eq[-2].this.lhs.expr.apply(Set.Lt.of.In_Icc), Eq[-1].this.rhs.apply(Bool.Any_UFn.given.UFnUFn, k, -Floor(x) - 1)
 
-    Eq <<= Eq[-2].this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf, simplify=None), Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.apply(Nat.Any_And_And.Any, simplify=None), Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-3].this.lhs.find(Element).apply(Set.Le.of.In_Ico), Eq[-1].this.rhs.apply(Set.In_Ico.given.Ge.Le_Sub_1), Bool.Imp.given.Cond.apply(Eq[-2])
 

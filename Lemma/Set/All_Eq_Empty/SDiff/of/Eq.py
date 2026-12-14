@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this().expr.lhs.simplify()
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
     Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], index=1, simplify=None)
 

@@ -10,13 +10,13 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Bool, Nat
 
     i, a, b = Symbol(integer=True)
     f = Function(real=True)
     Eq << apply(Any[i:a:b](f(i) >= 0))
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[0], simplify=False)
+    Eq << Nat.Any_And_And.Any.apply(Eq[0], simplify=False)
 
     Eq << Bool.Any_UFnNeg.of.Any.apply(Eq[-1])
 

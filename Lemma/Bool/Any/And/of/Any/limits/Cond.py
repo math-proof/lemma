@@ -7,7 +7,7 @@ def apply(given, index=None):
     if index is None:
         cond = given.limits_cond
     else:
-        from Lemma.Bool.Any_And.of.AnySetOf_AnySetOf import limits_cond
+        from Lemma.Nat.Any_And_And.Any import limits_cond
         x, cond = limits_cond(limits, index)
 
     return Any((function & cond).simplify(), *limits)
@@ -15,13 +15,13 @@ def apply(given, index=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     x, y = Symbol(real=True)
     f, g, h = Function(shape=(), integer=True)
     Eq << apply(Any[x:f(x) > 0, y:g(y) > 0](h(x, y) > 0))
 
-    Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[0])
+    Eq << Nat.Any_And_And.Any.apply(Eq[0])
 
     Eq << Bool.AnySetOf.given.Any_And.apply(Eq[1])
 

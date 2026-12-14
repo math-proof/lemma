@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Lt0Mul.of.Gt_0.Gt_0)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any_And_And.Any)
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Gt.of.Gt.Eq)
 

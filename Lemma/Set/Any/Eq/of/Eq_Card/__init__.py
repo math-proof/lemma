@@ -19,7 +19,7 @@ def apply(given, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Tensor
+    from Lemma import Set, Bool, Tensor, Nat
 
     n = Symbol(domain=Range(2, oo), given=False)
     k = Symbol(integer=True, positive=True)
@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Set.Eq.of.Eq.union_Inter, A[n].set)
 
-    Eq << Eq[-1].this.find(Any).apply(Bool.Any_And.of.AnySetOf_AnySetOf, 0, simplify=None)
+    Eq << Eq[-1].this.find(Any).apply(Nat.Any_And_And.Any, 0, simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.EqUnion.of.In)
 

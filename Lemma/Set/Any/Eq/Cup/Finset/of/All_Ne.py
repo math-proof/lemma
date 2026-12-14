@@ -67,11 +67,11 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).args[:2].apply(Set.CupIcc.of.CupIco.Eq.Le, simplify=None)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf, -1)
+    Eq << Eq[-1].this.lhs.apply(Nat.Any_And_And.Any, -1)
 
     Eq << Eq[-1].this.find(And).args[:2].apply(Nat.Eq.Eq.Eq, -1)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.of.AnySetOf_AnySetOf)
+    Eq << Eq[-1].this.lhs.apply(Nat.Any_And_And.Any)
 
     Eq << Eq[-1].this.find(ReducedMax).apply(Tensor.ReducedMax.eq.Maxima)
 
