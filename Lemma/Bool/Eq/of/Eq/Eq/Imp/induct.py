@@ -18,7 +18,7 @@ def apply(f0, f1, suffice, n=None, start=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Nat
 
     n = Symbol(integer=True, positive=True)
     f, g = Symbol(integer=True, shape=(oo,))
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq[2].subs(n, 2 * m + 1)
 
-    Eq << Bool.Eq_0.of.Eq_0.All_Imp.apply(Eq.is_zero, Eq.suffice, n=m)
+    Eq << Nat.Eq_0.All_ImpEqS_0.Eq_0.apply(Eq.is_zero, Eq.suffice, n=m)
 
     Eq << Eq[-1].this.lhs.definition
 
@@ -65,7 +65,7 @@ def prove(Eq):
 
     Eq << Eq[2].subs(n, 2 * m + 2)
 
-    Eq << Bool.Eq_0.of.Eq_0.All_Imp.apply(Eq.is_zero_even, Eq.suffice_even, n=m)
+    Eq << Nat.Eq_0.All_ImpEqS_0.Eq_0.apply(Eq.is_zero_even, Eq.suffice_even, n=m)
 
     Eq << Eq[-1].this.lhs.definition
 

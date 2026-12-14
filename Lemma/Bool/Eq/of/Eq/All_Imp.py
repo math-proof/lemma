@@ -16,7 +16,7 @@ def apply(f0, suffice, n=None, start=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
     n = Symbol(integer=True, nonnegative=True, given=False)
     f, g = Symbol(integer=True, shape=(oo,))
 
@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.reversed
 
-    Eq << Bool.Eq_0.of.Eq_0.All_Imp.apply(Eq.is_zero, Eq.suffice, n=n)
+    Eq << Nat.Eq_0.All_ImpEqS_0.Eq_0.apply(Eq.is_zero, Eq.suffice, n=n)
 
     Eq << Eq[-1].this.lhs.definition
 
