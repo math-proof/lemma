@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Tensor.All.Eq.Slice.of.All_Eq.apply(Eq[-1], slice(0, Min(n, u + i) - i))
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.V_relu, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.V_relu, Eq[-1])
 
 
 

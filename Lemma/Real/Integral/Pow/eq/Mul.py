@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Bool, Nat
 
     x = Symbol(real=True)
     n = Symbol(integer=True, nonnegative=True)
@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.args[1].lhs.doit()
 
-    Eq << Eq[-1].this.expr.expr.apply(Bool.Eq.of.Eq.Eq)
+    Eq << Eq[-1].this.expr.expr.apply(Nat.Eq.Eq.Eq)
 
     Eq << Eq[-1].reversed
 

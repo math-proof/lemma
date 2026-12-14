@@ -24,7 +24,7 @@ def apply(piecewise, i=0, offset=1, evaluate=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     k = Symbol(integer=True, positive=True)
     x = Symbol(real=True, shape=(k,))
@@ -44,7 +44,7 @@ def prove(Eq):
     Eq << Eq[-1].this.lhs.apply(Bool.Ite__Ite.eq.IteAnd_Not__Ite, 0)
 
     Eq << Eq[-1].this.lhs.apply(Bool.Ite__Ite.eq.IteAnd_Not__Ite, 0)
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[1], Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
 
 
 

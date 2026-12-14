@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sign).apply(Int.Sign.eq.Neg.Sign)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.A_def, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.A_def, Eq[-1])
 
     Eq << Tensor.EqSigmoid.of.Eq.apply(Eq[-1])
 

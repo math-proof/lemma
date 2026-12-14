@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq <<= Tensor.EqSlice.of.Le.Eq.apply(Eq.le_zeta, Eq.K_quote[i], start=β[i], step=d), Tensor.EqSlice.of.Le.Eq.apply(Eq.le_zeta, Eq.V_quote[i], start=β[i], step=d)
 
-    Eq <<= Bool.Eq.of.Eq.Eq.apply(Eq[-4], Eq[-2]), Bool.Eq.of.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq <<= Nat.Eq.Eq.Eq.apply(Eq[-4], Eq[-2]), Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.apply(Tensor.Stack.Ico.simp), Eq[-1].this.rhs.apply(Tensor.Stack.Ico.simp)
 
@@ -88,7 +88,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Tensor.Stack.Ico.simp), Eq[-1].this.rhs.apply(Tensor.Stack.Ico.simp)
 
-    Eq <<= Bool.Eq.of.Eq.Eq.apply(Eq[-6], Eq[-2]), Bool.Eq.of.Eq.Eq.apply(Eq[-5], Eq[-1])
+    Eq <<= Nat.Eq.Eq.Eq.apply(Eq[-6], Eq[-2]), Nat.Eq.Eq.Eq.apply(Eq[-5], Eq[-1])
 
     Eq << Eq[2].subs(Eq[-2], Eq[-1])
 

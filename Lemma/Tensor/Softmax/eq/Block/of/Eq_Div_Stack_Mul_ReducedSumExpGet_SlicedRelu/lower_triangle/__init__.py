@@ -124,13 +124,13 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Element).apply(Set.In_Icc.Is.InNeg)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.zij_def, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.zij_def, Eq[-1])
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, 0, n), (i, 0, n))
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.z_dquote_def, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_dquote_def, Eq[-1])
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.z_def, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
 
 
 

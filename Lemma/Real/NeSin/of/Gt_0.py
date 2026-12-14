@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq.fx.subs(Eq[2])
 
-    Eq.eq = Bool.Eq.of.Eq.Eq.apply(Eq.f0, Eq[-1])
+    Eq.eq = Nat.Eq.Eq.Eq.apply(Eq.f0, Eq[-1])
 
     Eq.lt = Eq[0].reversed
 

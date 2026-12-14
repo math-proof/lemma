@@ -17,7 +17,7 @@ def apply(eq_max, eq_min, A, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Vector, Finset, Matrix
+    from Lemma import Tensor, Set, Bool, Vector, Finset, Matrix, Nat
 
     n, l, u, d_z, d = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -93,7 +93,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (i, 0, n))
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.z_definition, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_definition, Eq[-1])
 
 
 

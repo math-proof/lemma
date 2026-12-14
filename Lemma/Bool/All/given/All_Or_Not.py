@@ -9,7 +9,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     x = Symbol(integer=True)
     f = Function(shape=(), integer=True)
     A = Symbol(etype=dtype.integer, given=True)
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.BoolNot.eq.Zero.of.Cond.apply(Eq[1])
 
-    Eq << Eq[-2].this.expr.apply(Bool.Eq.of.Eq.Eq, Eq[-1])
+    Eq << Eq[-2].this.expr.apply(Nat.Eq.Eq.Eq, Eq[-1])
 
 
 if __name__ == '__main__':

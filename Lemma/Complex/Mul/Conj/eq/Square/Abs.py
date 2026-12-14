@@ -10,7 +10,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Complex, Nat, Int
+    from Lemma import Complex, Nat, Int
 
     x = Symbol(complex=True)
     Eq << apply(x * ~x)
@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1] * Eq[-1]
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[-3], Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[-3], Eq[-1])
 
 
 

@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq <<= Eq.V_lower & Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.Eq.of.Eq.Eq, reverse=True)
+    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq, reverse=True)
 
 
 

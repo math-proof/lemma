@@ -9,7 +9,7 @@ def apply(eq, a):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Matrix
+    from Lemma import Tensor, Bool, Matrix, Nat
 
     n = Symbol(integer=True, positive=True)
     h = Symbol(domain=Range(1, n))
@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.And_Or.Is.OrAndS)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.Ξ_quote_definition, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.Ξ_quote_definition, Eq[-1])
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (j, 0, n), (i, 0, n))
 

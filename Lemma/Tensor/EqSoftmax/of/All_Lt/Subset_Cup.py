@@ -11,7 +11,7 @@ def apply(all_lt, subset, A):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Vector, Finset, Matrix
+    from Lemma import Tensor, Vector, Finset, Matrix, Nat
 
     n, m = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, m), real=True)
@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq << Finset.Sum.of.All_In_Ico.All_Lt.apply(Eq[0], Eq[1], lambda i, j: exp(A[i, j]))
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[-2], Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Tensor.Sum.eq.ReducedSum)
 
@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq << Tensor.Stack.of.All_Eq.fin.apply(Eq[-1], (i, 0, n))
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.z_def, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.z_def, Eq[-1])
 
 
 

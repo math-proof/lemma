@@ -77,7 +77,7 @@ def prove(Eq):
 
     Eq << Complex.Arg.of.Eq.apply(Eq.p_cubic)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[-1], Eq[-2])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.rhs.apply(Complex.ArgExpMulI.eq.DivArg)
 
@@ -93,7 +93,7 @@ def prove(Eq):
 
     Eq << Complex.Arg.of.Eq.apply(Eq[-2])
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[-1], Eq[-2])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.rhs.arg.apply(Real.MulExpS.eq.ExpAdd)
 
@@ -123,7 +123,7 @@ def prove(Eq):
 
     Eq << Complex.Arg.of.Eq.apply(Eq[-2])
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[-1], Eq[-2])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.rhs.arg.apply(Real.MulExpS.eq.ExpAdd)
 

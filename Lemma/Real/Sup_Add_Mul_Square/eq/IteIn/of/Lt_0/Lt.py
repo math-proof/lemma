@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq <<= Eq[-4] & Eq[-3], Eq[-2] & Eq[-1]
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.Eq.of.Eq.Eq, reverse=True), Eq[-1].this.rhs.apply(Bool.Eq.of.Eq.Eq, reverse=True)
+    Eq <<= Eq[-2].this.rhs.apply(Nat.Eq.Eq.Eq, reverse=True), Eq[-1].this.rhs.apply(Nat.Eq.Eq.Eq, reverse=True)
 
     Eq <<= Eq[-2].this.rhs.rhs.expand(), Eq[-1].this.rhs.rhs.expand()
 

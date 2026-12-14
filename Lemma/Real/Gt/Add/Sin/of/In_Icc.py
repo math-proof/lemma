@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Eq[-2].subs(Eq[-1].reversed)
 
-    Eq.eq_grad = Bool.Eq.of.Eq.Eq.apply(Eq.eq_grad, Eq[-1])
+    Eq.eq_grad = Nat.Eq.Eq.Eq.apply(Eq.eq_grad, Eq[-1])
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq.eq_grad)
 

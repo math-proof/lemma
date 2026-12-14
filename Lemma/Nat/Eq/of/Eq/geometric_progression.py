@@ -19,7 +19,7 @@ def apply(given, n=None, a=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     n = Symbol(integer=True, nonnegative=True, given=False)
     r = Symbol(complex=True)
     f = Symbol(shape=(oo,), complex=True)
@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.powsimp()
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[0], Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 
     Eq << Imply(Eq[1], Eq.induct, plausible=True)
 

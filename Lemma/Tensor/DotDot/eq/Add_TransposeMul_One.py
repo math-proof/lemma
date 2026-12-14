@@ -12,7 +12,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Nat
+    from Lemma import Tensor, Nat
 
     n, d_z = Symbol(integer=True, positive=True)
     Q = Symbol(shape=(n, d_z), real=True)
@@ -39,13 +39,13 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Tensor.DotAppendSHstackS.eq.AppendHstackSAddSDotS, deep=True)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq.A_def_expand, Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq.A_def_expand, Eq[-1])
 
     Eq << Eq[-1].this.find(MatMul[Add]).apply(Tensor.Dot.eq.Add)
 
     Eq << Eq[-1].this.find(Transpose[~Mul]).apply(Nat.Mul_Add.eq.AddMulS)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[1], Eq[-1])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-1])
 
 
 if __name__ == '__main__':

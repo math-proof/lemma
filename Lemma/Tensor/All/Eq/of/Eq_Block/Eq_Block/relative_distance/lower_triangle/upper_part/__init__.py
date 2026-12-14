@@ -56,7 +56,7 @@ def prove(Eq):
 
     Eq <<= Eq.V_upper & Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.Eq.of.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
 
 
 

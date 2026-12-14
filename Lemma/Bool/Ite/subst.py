@@ -50,7 +50,7 @@ def apply(self, index=None, reverse=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     k = Symbol(integer=True, positive=True)
     x, y = Symbol(real=True, shape=(k,))
@@ -69,7 +69,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.rhs.apply(Bool.Ite__Ite.eq.Ite__IteAnd_Not)
 
-    Eq << Bool.Eq.of.Eq.Eq.apply(Eq[1], Eq[-2])
+    Eq << Nat.Eq.Eq.Eq.apply(Eq[1], Eq[-2])
 
 
 

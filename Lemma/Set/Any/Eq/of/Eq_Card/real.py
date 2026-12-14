@@ -15,7 +15,7 @@ def apply(given, x=None, k=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Bool, Nat
 
     n = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.of.AnySetOf_AnySetOf.apply(Eq[-1], 1)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Eq.of.Eq.Eq)
+    Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
 
 
 
