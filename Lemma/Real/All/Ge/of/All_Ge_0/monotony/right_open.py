@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Bool.Any.of.Any.limits.swap.apply(Eq[-1], simplify=None)
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], 1)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], 1)
 
     Eq << Eq.suffice.subs(e, η)
 

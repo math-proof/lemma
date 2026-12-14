@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Element).apply(Set.Ne_0.of.In)
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=0, simplify=None)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=0, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Real.Any.All.Gt.of.Ne_0.Eq_Lim)
 

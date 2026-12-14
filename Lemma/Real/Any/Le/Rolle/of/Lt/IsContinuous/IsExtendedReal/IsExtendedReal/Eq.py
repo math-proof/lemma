@@ -107,7 +107,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c1)
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And, 1)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And.exists_sep_of_and, 1)
 
     Eq << Eq[-1].this.rhs.limits_subs(c1, x)
 
@@ -126,7 +126,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c0)
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And, 1)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And.exists_sep_of_and, 1)
 
     Eq << Eq[-1].this.rhs.limits_subs(c0, x)
 

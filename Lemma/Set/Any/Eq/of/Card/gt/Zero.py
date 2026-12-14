@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, swap=True, reverse=True, simplify=None, ret=1)
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], 1)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], 1)
 
     Eq << Set.EqInter.of.In.apply(Eq[2])
 

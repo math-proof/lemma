@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All.All_Function)
 
-    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And, index=1)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And.exists_sep_of_and, index=1)
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Lt0Mul.of.Gt_0.Gt_0)
 

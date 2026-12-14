@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).args[1:].apply(Bool.All.of.Cond.All.push)
 
-    Eq << Eq[-1].this.lhs.apply(Nat.Any.Any_And, 1)
+    Eq << Eq[-1].this.lhs.apply(Nat.Any.Any_And.exists_sep_of_and, 1)
 
     Eq << Imply(Eq[2], Eq.induct, plausible=True)
 

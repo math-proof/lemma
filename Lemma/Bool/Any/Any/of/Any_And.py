@@ -14,15 +14,15 @@ def apply(given, index=-1):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
 
     x, c = Symbol(real=True)
     a, b = Symbol(real=True, given=True)
     f = Function(shape=(), real=True)
     Eq << apply(Any[x:a:b]((x <= c) & (f(x) >= 1)))
 
-    Eq << Bool.Any.of.Any_And.apply(Eq[0], index=0)
-    Eq << Bool.Any.of.Any_And.apply(Eq[0], index=1)
+    Eq << Nat.Any.Any_And.apply(Eq[0], index=0)
+    Eq << Nat.Any.Any_And.apply(Eq[0], index=1)
 
 
 

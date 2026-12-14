@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq.S_supset.this.expr.apply(Set.EqUnion.of.Subset, simplify=None, ret=0)
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=1)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=1)
 
     Eq << Eq[-1].this.expr.apply(Finset.Card.of.Eq)
 
@@ -49,7 +49,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.apply(Nat.Eq.Eq.Eq)
     Eq << Eq[-1].this.expr.apply(Set.Subset.of.Eq_0)
     Eq << Nat.Any_And_And.Any.apply(Eq[-1])
-    Eq << Nat.Any.Any_And.apply(Eq[-1])
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1])
     Eq << Eq[-1].this.expr.apply(Set.Eq.of.Subset.Subset.squeeze)
 
 

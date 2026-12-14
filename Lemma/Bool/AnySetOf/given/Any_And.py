@@ -17,9 +17,9 @@ def prove(Eq):
     f, g, h = Function(shape=(), integer=True)
     Eq << apply(Any[x:f(x) > 0, y:g(y) > 0](h(x, y) > 0))
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=0)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=0)
 
-    Eq << Nat.Any.Any_And.apply(Eq[-1], index=0)
+    Eq << Nat.Any.Any_And.exists_sep_of_and.apply(Eq[-1], index=0)
 
 
 if __name__ == '__main__':

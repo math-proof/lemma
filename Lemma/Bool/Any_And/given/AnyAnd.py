@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, index):
-    from Lemma.Nat.Any.Any_And import limits_absorb
+    from Lemma.Nat.Any.Any_And.exists_sep_of_and import limits_absorb
     return limits_absorb(given, index)
 
 

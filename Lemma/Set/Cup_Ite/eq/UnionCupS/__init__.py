@@ -27,10 +27,10 @@ def prove(Eq):
     Eq <<= Eq[-2].this.lhs.apply(Bool.OrAnyS.of.Any_Or), \
     Eq[-1].this.rhs.apply(Bool.Any_Or.given.OrAnyS)
 
-    Eq <<= Eq[-2].this.lhs.args[0].apply(Nat.Any.Any_And, index=0), \
+    Eq <<= Eq[-2].this.lhs.args[0].apply(Nat.Any.Any_And.exists_sep_of_and, index=0), \
     Eq[-1].this.rhs.args[0].apply(Bool.Any_And.given.AnyAnd, index=0)
 
-    Eq <<= Eq[-2].this.lhs.args[1].apply(Nat.Any.Any_And, index=1), \
+    Eq <<= Eq[-2].this.lhs.args[1].apply(Nat.Any.Any_And.exists_sep_of_and, index=1), \
     Eq[-1].this.rhs.args[1].apply(Bool.Any_And.given.AnyAnd, index=1)
 
     Eq <<= Eq[-2].this.rhs.apply(Set.In_Union.given.OrInS, simplify=None), \
