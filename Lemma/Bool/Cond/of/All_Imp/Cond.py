@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << h[0].this.definition
 
-    Eq << Bool.Bool.eq.One.of.Cond.apply(Eq[0])
+    Eq << Bool.EqToNat_1.apply(Eq[0])
 
     Eq.initial = Nat.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 

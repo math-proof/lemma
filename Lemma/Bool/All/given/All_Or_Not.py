@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Nat.Any_And.Any.apply(Eq[-1], simplify=None)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Bool.eq.One.of.Cond, split=False)
+    Eq << Eq[-1].this.expr.apply(Bool.EqToNat_1, split=False)
 
     Eq << Bool.BoolNot.eq.Zero.of.Cond.apply(Eq[1])
 

@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given):
     assert given.is_bool
     return Equal(Bool(given), 1)
