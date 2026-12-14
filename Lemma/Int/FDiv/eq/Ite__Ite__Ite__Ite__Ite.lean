@@ -2,10 +2,10 @@ import Lemma.Bool.BFn_Ite.is.Imp.Imp
 import Lemma.Int.FDiv.eq.Div.of.Ge_0
 import Lemma.Bool.NotAnd.is.OrNotS
 import Lemma.Nat.NotLe.is.Gt
-import Lemma.Nat.Eq_Ite.Eq.NotAnd
+import Lemma.Bool.Eq_Ite.Eq.NotAnd
 import Lemma.Bool.IffAndSAnd
 import Lemma.Nat.Gt.Lt.is.False
-import Lemma.Bool.Iff_True.of.Cond
+import Lemma.Nat.Iff_True
 import Lemma.Nat.Eq.is.False.of.Lt
 import Lemma.Nat.Gt.is.False.of.Lt
 import Lemma.Nat.Sub.eq.AddNeg
@@ -43,13 +43,13 @@ private lemma main
     rw [IffAndSAnd]
     rw [Gt.Lt.is.False]
     simp
-    have := Iff_True.of.Cond h_neg
+    have := Iff_True h_neg
     simp [this]
     rw [Add_Neg.eq.Sub]
     rw [SubNeg.comm]
     apply FDiv.eq.Ite__Ite.of.Lt_0 h_neg
   | inr h_neg =>
-    have := Iff_True.of.Cond h_neg
+    have := Iff_True h_neg
     simp [this]
     have := Eq.is.False.of.Lt h_neg
     simp [this]

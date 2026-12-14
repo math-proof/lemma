@@ -1,6 +1,6 @@
 import Def.Data.Vector.Basic.Part2
 import Instance.Data.Vector.Vector
-import Lemma.Nat.HEq.All_Eq.Eq.Eq
+import Lemma.Bool.HEq.All_Eq.Eq.Eq
 import Lemma.List.Prod.eq.Foldr
 import Lemma.Bool.HEq.All_HEq.Eq
 import Lemma.Bool.Imp_Decidable.of.Eq

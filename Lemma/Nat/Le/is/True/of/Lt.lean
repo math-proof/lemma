@@ -1,5 +1,5 @@
 import Lemma.Nat.Le.of.Lt
-import Lemma.Bool.Iff_True.of.Cond
+import Lemma.Nat.Iff_True
 open Bool Nat
 
 
@@ -13,7 +13,7 @@ private lemma main
   a ≤ b ↔ True := by
 -- proof
   have := Le.of.Lt h
-  apply Iff_True.of.Cond this
+  apply Iff_True this
 
 
 -- created on 2025-03-29

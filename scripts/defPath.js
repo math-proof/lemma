@@ -1,12 +1,12 @@
 /**
- * Canonical module path of a `def` or `theorem`, and a placement lint
- * for the `Def/` and `Theorem/` trees. `lemma` (`LeanLemma`) is not discovered.
+ * Canonical module path of a `def`, `abbrev`, or `theorem`, and a placement
+ * lint for the `Def/`, `Abbrev/`, and `Theorem/` trees. `lemma` (`LeanLemma`) is not discovered.
  *
  * The path scheme is
  *
  *   <Root>/ClassType/ReturnType/Arg0Type/Arg1Type/….lean
  *
- * where `<Root>` is `Def` for `def` and `Theorem` for `theorem`.
+ * where `<Root>` is `Def` for `def`, `Abbrev` for `abbrev`, and `Theorem` for `theorem`.
  *
  * `Arg0Type` is the type of the explicit argument with De Bruijn index 0 (the
  * last explicit argument), `Arg1Type` the type of the one with index 1, and so
@@ -132,9 +132,42 @@ function normalizeFingerprintToken(token) {
  * Fingerprint token of a node: the parser's own `toJSON` ⇒ DAG ⇒ suggestion
  * pipeline. `×` ⇒ `Times…`, `=` ⇒ `Eq`, `Fin n → Fin n` ⇒ `FunctionFinS`.
  */
-function fingerprintToken(node) {
+/** Temporarily spell signature-bound math variables as an underscore-prefixed
+ *  name so `toJSON` renders them as holes instead of constant heads (`π` ⇒
+ *  `Pi`, `I` literal). A `toJSON({ binders })` call would flip every `x ^ 2` to
+ *  `Square` as well. Field names (`x.foo`'s `foo`) are property names, not
+ *  variable references. */
+function withElidedTokens(node, names, fn) {
+  const bound = new Set(names);
+  const tokens = [];
+  const seen = new WeakSet();
+  (function collect(n) {
+    if (!n || typeof n !== "object" || seen.has(n)) return;
+    if (cls(n) === "LeanToken") {
+      const parent = n.parent;
+      const isFieldName = parent && cls(parent) === "LeanProperty" && parent.rhs === n;
+      if (!isFieldName && bound.has(n.text) && isElidedTypeVariable(n.text)) tokens.push(n);
+      return;
+    }
+    seen.add(n);
+    for (const child of n.args || []) collect(child);
+  })(node);
+  const saved = tokens.map((token) => token.text);
+  for (const token of tokens) token.text = "_α";
+  try {
+    return fn();
+  } finally {
+    tokens.forEach((token, i) => {
+      token.text = saved[i];
+    });
+  }
+}
+
+function fingerprintToken(node, binders) {
   if (typeof node.toJSON !== "function") return "";
-  const json = node.toJSON();
+  const json = binders?.length
+    ? withElidedTokens(node, binders, () => node.toJSON())
+    : node.toJSON();
   try {
     const token = json2pathPatterns(json)[0]?.token;
     if (token) return normalizeFingerprintToken(token);
@@ -151,7 +184,7 @@ function fingerprintToken(node) {
  * `Fin n → Fin n` ⇒ `FunctionFinS`, `Vector α n` ⇒ `Vector`. Type variables are
  * elided.
  */
-function structToken(node) {
+function structToken(node, binders) {
   const n = ungroup(node);
   if (!n) return "";
   const kind = cls(n);
@@ -159,17 +192,17 @@ function structToken(node) {
   // Dotted name: the last segment is the head (`Lean.Expr` ⇒ `Expr`).
   if (kind === "LeanProperty" || kind === "LeanGet") {
     const args = (n.args || []).filter((a) => cls(a) !== "LeanLineComment");
-    return structToken(args[args.length - 1]);
+    return structToken(args[args.length - 1], binders);
   }
   if (kind === "LeanStatements" || kind.startsWith("LeanArgs")) {
     const parts = (n.args || []).filter((a) => a && cls(a) !== "LeanLineComment");
-    if (parts.length === 1) return structToken(parts[0]);
+    if (parts.length === 1) return structToken(parts[0], binders);
     // Comments would leak into `toJSON`, so only fingerprint a clean list.
-    const token = parts.length === (n.args || []).length ? fingerprintToken(n) : "";
-    return token || parts.map(structToken).join("");
+    const token = parts.length === (n.args || []).length ? fingerprintToken(n, binders) : "";
+    return token || parts.map((part) => structToken(part, binders)).join("");
   }
   // Arrows, operators, products, … are all named by the fingerprint.
-  return fingerprintToken(n);
+  return fingerprintToken(n, binders);
 }
 
 /**
@@ -177,10 +210,12 @@ function structToken(node) {
  * `Fin n → α` ⇒ `FunctionFin`, `Fin (m * n) → α` ⇒ `FunctionFinMul`, `α → β` ⇒
  * `Function`, `α → β → γ` ⇒ `Function_Function`, `List α` ⇒ `List`,
  * `n = n'` ⇒ `Eq`; a bare type variable ⇒ `Type`, `ℕ` ⇒ `Nat`.
+ * `binders` lists the names bound in the enclosing signature, so a bound
+ * variable that doubles as a constant head (`π` ⇒ `Pi`) is still elided.
  */
-export function classNameOfType(node) {
+export function classNameOfType(node, binders) {
   if (!node) return "";
-  const token = structToken(node);
+  const token = structToken(node, binders);
   return token === "" ? "Type" : token;
 }
 
@@ -223,6 +258,16 @@ function binderNameCount(node) {
   return node ? 1 : 0;
 }
 
+function binderNames(node) {
+  if (!node) return [];
+  const kind = cls(node);
+  if (kind === "LeanToken") return node.text && node.text !== "_" ? [node.text] : [];
+  if (kind === "LeanStatements" || isGroup(node)) {
+    return (node.args || []).flatMap(binderNames);
+  }
+  return [];
+}
+
 function bindersOf(node) {
   const c = cls(node);
   if (c !== "LeanParenthesis" && c !== "LeanBrace" && c !== "LeanBracket") return null;
@@ -233,7 +278,8 @@ function bindersOf(node) {
   const kind = c === "LeanParenthesis" ? "explicit" : "other";
   // An instance binder introduces one parameter, even if its name is omitted.
   const count = c === "LeanBracket" ? 1 : binderNameCount(names);
-  return Array.from({ length: count }, () => ({ kind, typeNode }));
+  const bound = binderNames(names);
+  return Array.from({ length: count }, () => ({ kind, typeNode, names: bound }));
 }
 
 function collectBinders(node, out) {
@@ -261,7 +307,7 @@ function findColon(node) {
   return null;
 }
 
-/** Name, explicit binders and return type of a `def` node. */
+/** Name, explicit binders and return type of a `def`/`abbrev` node. */
 export function defSignature(defNode) {
   const args = defNode.args || [];
   const assignment = args.find(
@@ -318,11 +364,17 @@ function namespacesMatch(qualifier, classToken) {
   return Boolean(qualifier) && classToken === qualifier;
 }
 
+/** Names of every variable bound in the declaration's signature binders. */
+function boundVarNames(signature) {
+  return (signature?.binders || []).flatMap((binder) => binder.names || []);
+}
+
 function componentsFor(namespace, signature) {
   const { explicit, returnNode } = signature;
   if (!returnNode) return null;
-  const returnClass = classNameOfType(returnNode);
-  const argClass = (binder) => classNameOfType(binder.typeNode);
+  const bound = boundVarNames(signature);
+  const returnClass = classNameOfType(returnNode, bound);
+  const argClass = (binder) => classNameOfType(binder.typeNode, bound);
   const argHead = (binder) => headClassOf(binder.typeNode);
   const names = String(namespace ?? "").split(".").filter(Boolean);
   const qualifier = names.at(-1) || "";
@@ -351,12 +403,14 @@ function componentsFor(namespace, signature) {
 
 const DECLARATION_ROOTS = {
   LeanDef: "Def",
+  LeanAbbrev: "Abbrev",
   LeanTheorem: "Theorem",
 };
 
 /**
  * `Def/FunctionFin/FunctionFin/Function.lean` for a `Function.map` definition;
- * theorem signatures use the same components under `Theorem/`.
+ * abbrev and theorem signatures use the same components under `Abbrev/` and
+ * `Theorem/`.
  * `namespace` may be dotted (`SEq.cast`) or a bare component (`List`).
  */
 export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
@@ -368,7 +422,7 @@ export function suggestedDefPath(namespace, signature, kind = "LeanDef") {
 
 const DECLARATION_KINDS = new Set(Object.keys(DECLARATION_ROOTS));
 
-/** `def` and `theorem` have a name/binder/type/value signature. */
+/** `def`, `abbrev`, and `theorem` have a name/binder/type/value signature. */
 export function isDefLike(node) {
   return DECLARATION_KINDS.has(cls(node));
 }
@@ -407,7 +461,7 @@ export function unwrappedCommand(node) {
 }
 
 /**
- * Every `def` or `theorem` of a Lean file with its prescribed and actual path.
+ * Every `def`, `abbrev`, or `theorem` of a Lean file with its prescribed and actual path.
  *
  * @param {string} filePath
  * @param {{ source?: string, def?: string, root?: string }} [options]
@@ -444,7 +498,9 @@ export function defPaths(filePath, options = {}) {
       line: node.line,
       namespace,
       classType: suggestion?.classType ?? null,
-      returnType: signature.returnNode ? classNameOfType(signature.returnNode) : null,
+      returnType: signature.returnNode
+        ? classNameOfType(signature.returnNode, boundVarNames(signature))
+        : null,
       expected,
       actual,
       ok: !!expected && expected === actual,

@@ -10,11 +10,6 @@ public section
 open MeasureTheory
 
 
-attribute [instance] ReferenceMeasure.toSigmaFinite
-
-attribute [simp] CountableMeasure.measure_eq_count
-
-
 /--
 [sympy.Distribution](https://github.com/sympy/sympy/blob/master/sympy/stats/rv.py)
 

@@ -177,7 +177,9 @@ export async function resolveMissingModuleRedirect(moduleDot, lookupPaths = look
   const module = String(moduleDot ?? '').trim().replaceAll('/', '.');
   if (!validLemmaModule(module) || hasLemmaSource(module)) return null;
 
-  const anchor = /^(.+)\.([a-z]+)$/.exec(module);
+  // The suffix is a declaration name, not a namespace: lowercase-initial Lean identifier
+  // (`helper`, `rotary3d`, `rotary'2d`, `map_α`). `[a-z]+` alone misses digits/primes.
+  const anchor = /^(.+)\.([\p{Ll}_][\p{L}\p{N}_']*)$/u.exec(module);
   const parent = anchor?.[1];
   const parentOnDisk = parent != null && hasLemmaSource(parent);
   const paths = await lookupPaths(parent && !parentOnDisk ? [module, parent] : [module]);

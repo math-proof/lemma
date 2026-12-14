@@ -1,4 +1,4 @@
-import Lemma.Nat.Any_And.Any.All
+import Lemma.Bool.Any_And.Any.All
 import Lemma.Bool.UFn.of.UFn.Eq
 open Bool Nat
 

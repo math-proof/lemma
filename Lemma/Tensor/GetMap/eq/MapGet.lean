@@ -1,14 +1,18 @@
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.DataGet.eq.GetUnflattenData
-import Lemma.Tensor.Eq.is.EqDataS
 open Tensor Vector List
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetMap.eq.MapGet)
+- [fin](?lemma=Tensor.GetMap.eq.MapGet.fin)
+- [comm](?lemma=Tensor.MapGet.eq.GetMap)
+- [fin.comm](?lemma=Tensor.MapGet.eq.GetMap.fin)
+-/
 @[path, fin, comm, fin.comm]
 private lemma main
-  {β : Type*}
+  {X : Tensor α s}
 -- given
-  (X : Tensor α s)
   (f : α → β)
   (i : Fin X.length) :
 -- imply
@@ -33,5 +37,19 @@ private lemma main
     congr 1
     apply Get_AddMul.eq.GetUnflatten.fin
 
+@[path, comm]
+private lemma ndarray
+  {X : NDArray α s}
+-- given
+  (f : α → β)
+  (i : Fin X.length) :
+-- imply
+  (X.map f)[i]'(by grind) = X[i].map f := by
+-- proof
+  match s with
+  | [] => exact Fin.elim0 i
+  | n :: s => rfl
+
 
 -- created on 2025-12-23
+-- updated on 2026-12-14

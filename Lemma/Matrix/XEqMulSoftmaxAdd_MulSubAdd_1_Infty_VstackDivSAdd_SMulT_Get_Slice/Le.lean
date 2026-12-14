@@ -1,16 +1,11 @@
 import Def.LinearAlgebra.Matrix.HStack
 import Def.LinearAlgebra.Matrix.VStack
 import Def.Matrix.Matrix
-import Notation.Fun
 import Theorem.Matrix.EqSum₁.Type
 import Instance.CoeDep.Matrix_Fin.Type.Matrix_Fin
-import Instance.CoeDep.FunctionFin_Function.Type.FunctionFin_Function
 import Instance.CoeDep.FunctionFin_Function.Type.Matrix_Fin
 import Instance.HDiv.Matrix.Matrix.Matrix
 import Instance.HDiv.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
-import Instance.LinearAlgebra.Matrix.FunSlice
-import Mathlib.LinearAlgebra.Matrix.Defs
-import Theorem.Matrix.Eq_Div.Type.Type.Type
 import Theorem.Matrix.Eq_Mul.Type.Type.Type
 import Instance.LinearAlgebra.Matrix.IsClose
 import Theorem.Matrix.Eq_Mul.Type.Type.Function
@@ -20,13 +15,10 @@ import Lemma.Hyperreal.XEq.of.Eq
 import Lemma.Hyperreal.XEqSumS.of.All_XEq.OrAll_NotInfinite
 import Lemma.Hyperreal.XEqDivS.of.XEq.XEq.NotInfinitesimal
 import Lemma.Hyperreal.XEqExpAdd_NegInfty0
-import Lemma.List.LengthSlice.eq.Min
-import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Vector.EqGetIndices.of.Lt_Min
 import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
 import Instance.Transpose.FunctionFin.FunctionFin_FunctionFin1
 import Instance.SMul.FunctionFin_FunctionFin1.Matrix
@@ -36,30 +28,35 @@ open scoped Matrix Transpose
 
 
 /--
-py: `softmax(Q @ K.T / sqrt(d_z) + (-1 + [[0, 1], [1, 0]] + Identity(n)) * oo) @ V`, where the block matrix has zeros on the
-`k × k` and `(n-k) × (n-k)` diagonal blocks and ones elsewhere.
-Adding the identity matrix and subtracting the all-ones matrix gives zero on the diagonal
-and across blocks, and −1 elsewhere. The Lean statement takes the score matrix `A` as given. In py
-\[
-A : \mathbb{R}^{[n, n]} := Q K^{\top} / \sqrt{d_z}.
-\]
-The py definitions
-\(D = (\exp(\operatorname{ReducedSum}(Q K)/\sqrt{d_z}) 1_{d_z,n})^{\top}\), i.e. \(D_{ia} = e^{A_{ii}}\),
-\(A_h = \exp(Q_{:k} K_{k:}^{\top}/\sqrt{d_z})\), i.e. \(A_h_{ij} = e^{A_{i,k+j}}\),
-\(A_l = \exp(Q_{k:} K_{:k}^{\top}/\sqrt{d_z})\), i.e. \(A_l_{ij} = e^{A_{k+i,j}}\), the hyperreal masked softmax satisfies
-\[
-\operatorname{softmax}(A + (\Xi - 1)\infty) V \approx \begin{bmatrix}
-\dfrac{A_h \times V_{k:} + D_{:k} V_{:k}}{\sum A_h + D_{:k}} \\[2mm]
-\dfrac{A_l \times V_{:k} + D_{k:} V_{k:}}{\sum A_l + D_{k:}}
-\end{bmatrix}.
-\]
-The py hypothesis `k ∈ Range(1, n)` becomes `k ≤ n` here; the proof does not need `1 ≤ k`.
-The boundary `k = n` is included: the mask then reduces to the identity, and both sides equal `V`.
-`A_h` is `A[:k, k:].exp` and `A_l` is `A[k:, :k].exp`. The other py slices use the repository's slice notation; `V[k:n]`/`D[k:n]` make the stop `n` explicit.
-A slice has row type `Fin (Slice.length s n)`, which is only propositionally equal to `k` (resp. `n - k`).
-Each transposed diagonal slice scales the corresponding rows of the value matrix across all \(d_z\) columns.
-As in py, the two blocks are stacked with `vstack`. `Matrix.vstack` returns `Fin (k + (n - k))` rows, and `(· : ℝ* ^ [n, n])` casts them to `Fin n` through `CoeDep` once `k + (n - k) = n` is a `Fact`. The denominators `∑A_h`, `∑A_l` are the py `ReducedSum`
-row sums `Matrix.sum₁`, broadcast across the `d_z` columns.
+Block-diagonal masking of scaled dot-product attention
+(Vaswani et al., [Attention Is All You Need](https://arxiv.org/abs/1706.03762)).
+The additive mask is the identity minus the block-diagonal all-ones matrix \(B\), so multiplying by \(\infty\)
+masks exactly the block-diagonal part of the scores — the interaction inside each of the two blocks, except that
+every token keeps its own diagonal score. On the concatenation of two sequences of lengths \(k\) and \(n - k\)
+every token therefore attends to itself and to the tokens of the other sequence only. This is the two-block
+masking apparatus of packed-sequence attention, where the block-diagonal mask keeps packed sequences from
+cross-contamination (Krell et al., [Efficient Sequence Packing without Cross-contamination](https://arxiv.org/abs/2107.02027),
+xformers `BlockDiagonalMask`); here it acts in the complementary direction, masking the intra-sequence blocks so
+that only the inter-sequence interaction survives.
+
+With the two sequences read as a sentence pair, the surviving interaction is the inter-sentence (soft-alignment)
+attention of sentence-pair models, such as decomposable attention
+(Parikh et al., [A Decomposable Attention Model for Natural Language Inference](https://arxiv.org/abs/1606.01933))
+or ESIM (Chen et al., [Enhanced LSTM for Natural Language Inference](https://arxiv.org/abs/1609.06038)). Jointly
+encoding a pair with such cross-sequence attention is the cross-encoder used for sentence-pair classification and
+semantic textual similarity, as opposed to a bi-encoder
+(Reimers & Gurevych, [Sentence-BERT](https://arxiv.org/abs/1908.10084)).
+
+The score matrix \(A = Q K^{\top} / \sqrt{d_z}\) is taken as given; the lemma identifies the masked softmax with
+its closed block form. With the diagonal \(D_{ia} = e^{A_{ii}}\) and the cross blocks
+\((A_h)_{ij} = e^{A_{i,k+j}}\), \((A_l)_{ij} = e^{A_{k+i,j}}\), each output row is the softmax-weighted average of
+the token's own value vector (weights \(D\)) and of the value vectors of the other sequence (weights \(A_h\),
+respectively \(A_l\)); the denominators are the row sums of these weights.
+
+The hypothesis is \(k \le n\); the proof does not need \(1 \le k\). The boundary \(k = n\) is included: the mask
+then reduces to the identity and both sides equal \(V\). The slice lengths are only propositionally equal to
+\(k\) and \(n - k\), recorded as `Fact`s, and the two blocks are stacked with `vstack` and cast to \(n\) rows
+through `CoeDep` once \(k + (n - k) = n\) is a `Fact`.
 -/
 @[path]
 private lemma main

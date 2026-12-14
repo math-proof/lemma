@@ -1,6 +1,6 @@
 module
 public import Lemma.Bool.EqCast.of.HEq
-public import Lemma.Nat.HEq.All_Eq_CastSymm.Eq.Eq
+public import Lemma.Bool.HEq.All_Eq_CastSymm.Eq.Eq
 open Bool Nat
 
 

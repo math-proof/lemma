@@ -526,5 +526,5 @@ private lemma main
   simp only [Vs, Function.sum, finsum_eq_sum_of_fintype, HDiv.hDiv]
 
 
--- created on 2026-12-06
+-- created on 2021-12-26
 -- updated on 2026-12-14

@@ -1,4 +1,4 @@
-import Lemma.Nat.Any_Not.NotAll
+import Lemma.Bool.Any_Not.NotAll
 open Bool Nat
 
 

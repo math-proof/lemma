@@ -11,11 +11,6 @@ public import Instance.Probability.Rv
 open MeasureTheory
 
 
-attribute [instance] ReferenceMeasure.toSigmaFinite
-
-attribute [simp] CountableMeasure.measure_eq_count
-
-
 /-- Matches the `ReferenceMeasure (Fin n → α)` instance above (counting measure).
 Also provides that `ReferenceMeasure` via `extends`. Construct other instances by
 filling the parent fields (or `toReferenceMeasure := …`) plus `measure_eq_count`. -/

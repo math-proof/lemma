@@ -1,7 +1,7 @@
 import Def.Tactic.Logic.Part4
 import Lemma.Bool.BFn_Ite__Ite.is.And.ou.OrAndS
 import Lemma.Bool.And_NotAnd_Not.is.OrAndS
-import Lemma.Nat.And_And.is.And
+import Lemma.Bool.And_And.is.And
 import Lemma.Bool.IffOrAndS
 import Lemma.Bool.OrOr
 import Lemma.Bool.OrOr.is.Or_Or

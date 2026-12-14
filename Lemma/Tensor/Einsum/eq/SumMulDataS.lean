@@ -1,7 +1,7 @@
 import Lemma.Tensor.SEqResize_0.of.Eq_Get_0.GtLength_0
 import Instance.LinearAlgebra.Matrix.Matmul
 import Def.Data.Tensor.Sum
-open Bool Tensor
+open Bool Tensor Vector
 
 
 @[path]
@@ -28,20 +28,19 @@ private lemma main
   ·
     grind
   ·
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply SEqResize_0.of.Eq_Get_0.GtLength_0
     ·
       simp
     ·
       grind
   ·
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply SEqResize_0.of.Eq_Get_0.GtLength_0
     ·
       simp
     ·
       grind
-
 
 @[path]
 private lemma resize
@@ -61,4 +60,4 @@ private lemma resize
 
 
 -- created on 2026-01-05
--- updated on 2026-10-26
+-- updated on 2026-12-14

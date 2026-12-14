@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.All_ImpNotS.All_Function
+import Lemma.Bool.All_ImpNotS.All_Function
 import Lemma.Nat.All.All.Le
 import Lemma.Nat.All.All
 import Lemma.Set.All.All

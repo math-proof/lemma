@@ -12,7 +12,7 @@ by the matrix determinant lemma with `J` a column times a row of ones.
 private lemma det_ite
   [CommRing γ]
   {n : ℕ}
-  {h : n > 0}
+  {h : n > 0} :
 -- imply
   Matrix.det (fun i j : Fin n => if i = j then (0 : γ) else 1) =
     (-1 : γ) ^ (n - 1) * (n - 1 : ℕ) := by
@@ -62,7 +62,7 @@ tensor form of the determinant of the all-ones matrix minus the identity.
 private lemma main
   [CommRing β]
   {n : ℕ}
-  {h : n > 0}
+  {h : n > 0} :
 -- imply
   ([i < n] [j < n] (if i = j then (0 : β) else 1 : Tensor β [])).det =
     (↑((-1 : β) ^ (n - 1) * ↑(n - 1)) : Tensor β []) := by
@@ -79,7 +79,7 @@ private lemma main
     simp [GetElem.getElem] at hi hj ⊢
     erw [hi, hj]
     split_ifs <;> rfl
-  have hdet := det_ite (γ := Tensor β []) h
+  have hdet := det_ite (γ := Tensor β []) (n := n) (h := h)
   rw [Det.eq.DetToMatrix X, hM, hdet]
   have hneg1 : (-1 : Tensor β []) = ↑(-1 : β) := by
     apply Eq.of.EqDataS
@@ -102,7 +102,7 @@ private lemma main
 private lemma ndarray
   [CommRing β]
   {n : ℕ}
-  {h : n > 0}
+  {h : n > 0} :
 -- imply
   ([i : n] [j : n] (if i = j then (0 : β) else 1 : NDArray β [])).det =
     (↑((-1 : β) ^ (n - 1) * ↑(n - 1)) : NDArray β []) := by
@@ -127,7 +127,7 @@ private lemma ndarray
     simp only [List.prod_cons, List.prod_nil, mul_one, Nat.mod_one, Nat.div_one]
     simp only [hdiv, hmod]
     split_ifs <;> rfl
-  have hdet := det_ite (γ := NDArray β []) h
+  have hdet := det_ite (γ := NDArray β []) (n := n) (h := h)
   rw [Det.eq.DetToMatrix.ndarray X, hM, hdet]
   have hneg1 : (-1 : NDArray β []) = ↑(-1 : β) := by
     rfl

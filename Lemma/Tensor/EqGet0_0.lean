@@ -12,7 +12,7 @@ open Tensor Vector Bool List
 /--
 attribute generated:
 - [path](?lemma=Tensor.EqGet0_0)
-- [fin](?lemma=Tensor.EqGet0_0)
+- [fin](?lemma=Tensor.EqGet0_0.fin)
 -/
 @[path, fin]
 private lemma main
@@ -48,6 +48,22 @@ private lemma main
     rw [h_i]
     apply Length.eq.HeadD.of.GtLength_0 (by omega)
 
+@[path]
+private lemma ndarray
+  [Zero α]
+-- given
+  (i : Fin (0 : NDArray α s).length) :
+-- imply
+  (0 : NDArray α s)[i] = 0 := by
+-- proof
+  cases s with
+  | nil =>
+    exact i.elim0
+  | cons n s =>
+    apply congrArg NDArray.mk
+    funext j
+    rfl
+
 
 -- created on 2025-10-12
--- updated on 2026-11-21
+-- updated on 2026-12-14

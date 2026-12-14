@@ -28,7 +28,7 @@ private lemma main
   ·
     simp
   ·
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply SEq.of.All_EqGetS.Eq.fin (by simp)
     intro i
     have h_i := i.isLt

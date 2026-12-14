@@ -8,8 +8,103 @@
  */
 import { LeanBinary, LeanUnary } from './abstract.js';
 import { Lean } from './base.js';
+import { isMathVariable } from './utility.js';
 
 const L = Lean.classes;
+
+/** Logical connectives whose operands are propositions (`∧`, `∨`, `↔`, `¬`). */
+function isPropLogical(node) {
+    return node instanceof L.Lean_land ||
+        node instanceof L.Lean_lor ||
+        node instanceof L.Lean_leftrightarrow ||
+        node instanceof L.Lean_lnot ||
+        node instanceof L.LeanNot;
+}
+
+/**
+ * Mark bare variable atoms that occur in proposition positions of a known Prop
+ * formula. Relation operands (`x < y`) are data terms, so only logical
+ * connectives recurse into their operands.
+ */
+function markPropAtoms(node, propVars) {
+    if (node instanceof L.LeanParenthesis) return markPropAtoms(node.arg, propVars);
+    if (node instanceof L.LeanToken) {
+        if (isMathVariable(node.text)) propVars.add(node.text);
+        return;
+    }
+    if (node instanceof L.Lean_lnot || node instanceof L.LeanNot)
+        return markPropAtoms(node.arg, propVars);
+    if (node instanceof L.Lean_land || node instanceof L.Lean_lor ||
+        node instanceof L.Lean_leftrightarrow || node instanceof L.Lean_rightarrow) {
+        markPropAtoms(node.lhs, propVars);
+        markPropAtoms(node.rhs, propVars);
+    }
+}
+
+/**
+ * Proposition variables established by the enclosing declaration signature:
+ * explicit `{p q : Prop}` binders and logical hypotheses such as `(h : p ↔ q)`.
+ */
+function declarationPropVars(node) {
+    const Def = L.LeanDef;
+    let decl = node;
+    while (decl && !(Def && decl instanceof Def)) decl = decl.parent;
+    if (!decl?.assignment) return null;
+    let header = decl.assignment;
+    while (header) {
+        if (header instanceof L.LeanAssign || header instanceof L.LeanWhere ||
+            header instanceof L.LeanColon)
+            header = header.lhs;
+        else if (header instanceof L.LeanDeclarationEquations)
+            header = header.args[0];
+        else break;
+    }
+    const propVars = new Set();
+    const addBinder = (group) => {
+        if (!(group.arg instanceof L.LeanColon)) return;
+        const colon = group.arg;
+        let type = colon.rhs;
+        while (type instanceof L.LeanParenthesis) type = type.arg;
+        if (type instanceof L.LeanToken && type.text === 'Prop') {
+            for (const name of Lean._binderNames(colon.lhs))
+                if (name && name !== '_') propVars.add(name);
+        } else if (isPropLogical(type)) {
+            markPropAtoms(type, propVars);
+        }
+    };
+    const visit = (x) => {
+        if (!x || typeof x !== 'object') return;
+        if (x instanceof L.LeanBrace || x instanceof L.LeanParenthesis ||
+            x instanceof L.LeanBracket) {
+            addBinder(x);
+            return;
+        }
+        if (x instanceof L.LeanArgsIndented) {
+            visit(x.lhs);
+            visit(x.rhs);
+            return;
+        }
+        if (x instanceof L.LeanArgs) {
+            for (const arg of x.args ?? []) visit(arg);
+        }
+    };
+    visit(header);
+    return propVars;
+}
+
+/** Whether `node` is an arrow whose result must be a proposition from context. */
+function arrowInPropContext(node) {
+    let p = node.parent;
+    while (p) {
+        while (p instanceof L.LeanParenthesis) p = p.parent;
+        if (p instanceof Lean_rightarrow) {
+            p = p.parent;
+            continue;
+        }
+        return isPropLogical(p);
+    }
+    return false;
+}
 
 export class LeanRightarrow extends LeanBinary {
     static { this.register(); }
@@ -164,12 +259,21 @@ export class Lean_rightarrow extends LeanBinary {
 
     /**
      * `P → Q` between propositions is implication (`Imp`); data arrows such as
-     * `Ω → ℝ` remain `Function`. Check the operands directly: this node's own
-     * `isProp` defaults unknown tokens to `Prop` for declaration classification,
-     * which is too permissive here.
+     * `Ω → ℝ` remain `Function`. Bare tokens count as propositions only when
+     * established by the declaration (`{p q : Prop}`, `(h : p ↔ q)`) or when the
+     * arrow itself sits in a proposition context (`(p → q) ∧ …`).
      */
     get pathToken() {
-        return this.lhs?.isProp?.({}) && this.rhs?.isProp?.({}) ? 'Imp' : 'Function';
+        if (arrowInPropContext(this)) return 'Imp';
+        const propVars = declarationPropVars(this);
+        const isPropOperand = (n) => {
+            if (n instanceof L.LeanParenthesis) return isPropOperand(n.arg);
+            if (n instanceof Lean_rightarrow) return n.pathToken === 'Imp';
+            if (n instanceof L.LeanToken)
+                return propVars?.has(n.text) === true;
+            return Boolean(n?.isProp?.({}));
+        };
+        return isPropOperand(this.lhs) && isPropOperand(this.rhs) ? 'Imp' : 'Function';
     }
 
     /** `→ₗ` / `→L` / `→ₐ` / `→+*` — subscript letter or bundled-hom suffix. */

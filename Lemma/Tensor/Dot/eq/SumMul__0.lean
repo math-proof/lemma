@@ -11,8 +11,7 @@ open Bool Tensor Vector
 private lemma main
   [Mul α] [Add α] [Zero α]
 -- given
-  (A : Tensor α [n])
-  (B : Tensor α [n]) :
+  (A B : Tensor α [n]) :
 -- imply
   A ⬝ᵥ B = (A * B).sum 0 := by
 -- proof
@@ -31,7 +30,7 @@ private lemma main
   ·
     simp
   ·
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply SEqMulS.of.SEq.SEq <;>
     ·
       apply SEqDataS.of.SEq
@@ -43,3 +42,4 @@ private lemma main
 
 
 -- created on 2026-07-11
+-- updated on 2026-12-14

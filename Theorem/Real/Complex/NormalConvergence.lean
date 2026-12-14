@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.Analysis.Normed.Series.NormalConvergence
-public import Theorem.Real.NormalConvergence
+public import Lemma.Real.NormalConvergence
 
 public section
 

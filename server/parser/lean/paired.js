@@ -851,6 +851,9 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (!(arg instanceof L.LeanColon)) return false;
         const lhs = arg.lhs;
         if (!(lhs instanceof L.LeanArithmetic)) return false;
+        // `[i < n] ((A ++ B) : Fin n → ℝ)`: keep the grouping pair around the
+        // `++` body after hiding the cast, so the stack row stays one body.
+        if (lhs instanceof L.LeanAppend && this.isBigOperatorScopeBody()) return true;
         const childPri = lhs.input_priority ?? lhs.constructor.input_priority ?? 0;
         const p = this.parent;
         if (p instanceof L.LeanArithmetic) {
@@ -862,6 +865,18 @@ export class LeanParenthesis extends LeanPairedGroup {
             return childPri <= matmulPri;
         }
         return false;
+    }
+
+    isBigOperatorScopeBody() {
+        const p = this.parent;
+        return Boolean(
+            (p instanceof L.LeanBigOperator && p.scope === this) ||
+            (p instanceof L.LeanArgsNewLineSeparated &&
+                p.parent instanceof L.LeanBigOperator &&
+                p.parent.scope === p &&
+                p.args.length === 1 &&
+                p.args[0] === this)
+        );
     }
 
     isLatexArgAscription() {
@@ -919,6 +934,9 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (
             p instanceof L.LeanArgsSpaceSeparated ||
             p instanceof L.LeanArgsCommaSeparated ||
+            // `(e : T)` continued on a new line is the LHS of the indented
+            // application/operator chain (`LeanArgsIndented`), not a binder.
+            (p instanceof L.LeanArgsIndented && p.lhs === this) ||
             p instanceof L.LeanGet ||
             p instanceof L.LeanGetElemQue ||
             p instanceof L.LeanGetElemQuote ||
@@ -937,7 +955,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         ) return true;
         // Big-operator body: elide only in scope position —
         // a parenthesized binder (`sum (i : Fin n), ...`) keeps its type ascription.
-        if (p instanceof L.LeanBigOperator && p.scope === this) return true;
+        if (this.isBigOperatorScopeBody()) return true;
         // Standalone / `:=` imply: `(P[...](...) : R)` drop outer cast.
         if (
             arg.rhs instanceof L.LeanToken &&

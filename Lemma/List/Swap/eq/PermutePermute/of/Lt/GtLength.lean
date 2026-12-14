@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.Bool.IffEqS.of.Eq
+public import Lemma.Nat.Eq.is.Eq.Eq
 public import Lemma.List.LengthSwap.eq.Length
 public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.Lt
 public import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
@@ -8,9 +8,13 @@ public import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
 public import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 public import Lemma.List.GetElem.eq.None.of.LeLength
 open Bool List Nat
-public section
 
 
+/--
+attribute generated:
+- [path](?lemma=List.Swap.eq.PermutePermute.of.Lt.GtLength)
+- [comm](?lemma=List.PermutePermute.eq.Swap.of.Lt.GtLength)
+-/
 @[path, comm]
 private lemma main
   {s : List α}
@@ -30,7 +34,7 @@ private lemma main
   if h_k_length : k < s.length then
     have h_k : k < (s.swap i j).length := by
       simpa [LengthSwap.eq.Length]
-    apply IffEqS.of.Eq
+    apply Eq.is.Eq.Eq
     rw [List.getElem?_eq_getElem h_k]
     rw [GetSwap.eq.Ite.of.GtLength.GtLength.Lt h_ij h_j h_k_length]
     split_ifs with h_ki h_kj
@@ -74,4 +78,4 @@ private lemma main
 
 
 -- created on 2025-06-21
--- updated on 2026-11-29
+-- updated on 2026-12-14

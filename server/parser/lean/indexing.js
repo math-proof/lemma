@@ -34,17 +34,35 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         return false;
     }
 
+    /**
+     * Unwrap grouping parentheses around an explicit-bounds access
+     * `(z[i]'proof)`, which is `LeanParenthesis[LeanGetElemQuote]`, so an
+     * outer Get can continue the same index chain.
+     */
+    static getElemQuoteOf(node) {
+        while (node instanceof L.LeanParenthesis) node = node.arg;
+        return node instanceof L.LeanGetElemQuote ? node : null;
+    }
+
     collectGetElemChain({ sliceBoundary = false } = {}) {
         const indices = [];
         let node = /** @type {Lean} */ (this);
-        while (node instanceof LeanGet) {
-            // Keep the Get node carrying the slice as `base`, so the outer
-            // indices render as a second subscript on the sliced expression.
-            // `toJSON` uses the same boundary for its fingerprint. Other parser
-            // decisions keep the historical whole-chain collection.
-            if (sliceBoundary && node !== this && LeanGet.isSliceIndex(node.rhs)) break;
-            indices.unshift(node.rhs);
-            node = node.lhs;
+        for (;;) {
+            if (node instanceof LeanGet) {
+                // Keep the Get node carrying the slice as `base`, so the outer
+                // indices render as a second subscript on the sliced expression.
+                // `toJSON` uses the same boundary for its fingerprint. Other parser
+                // decisions keep the historical whole-chain collection.
+                if (sliceBoundary && node !== this && LeanGet.isSliceIndex(node.rhs)) break;
+                indices.unshift(node.rhs);
+                node = node.lhs;
+                continue;
+            }
+            const quote = LeanGet.getElemQuoteOf(node);
+            if (!quote) break;
+            if (sliceBoundary && LeanGet.isSliceIndex(quote.args[1])) break;
+            indices.unshift(quote.args[1]);
+            node = quote.args[0];
         }
         return {base: node, indices};
     }

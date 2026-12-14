@@ -1,4 +1,4 @@
-import Lemma.Nat.False.AndNot
+import Lemma.Bool.False.AndNot
 open Bool Nat
 
 

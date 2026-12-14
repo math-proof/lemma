@@ -318,11 +318,15 @@ export class LeanToken extends Lean {
         }
         if (this.text === 'I') return 'I';
         const constantHead = constantHeads.get(this.text);
-        if (constantHead) return { [constantHead]: [] };
-        if (this.is_variable() && !this.text.startsWith('_') && !isMathVariable(this.text)) {
-            const head = this.text.charAt(0).toUpperCase() + this.text.slice(1);
-            return { [head]: [] };
-        }
+        // A declaration-signature binder (`{π : Measure Ω}`) scopes over the
+        // declaration's types and body; it is a variable leaf like other math
+        // variables, not the constant head (`π` → `Pi`).
+        const namedHead = constantHead
+            || (this.is_variable() && !this.text.startsWith('_') && !isMathVariable(this.text)
+                ? this.text.charAt(0).toUpperCase() + this.text.slice(1)
+                : null);
+        if (namedHead && !Lean._declarationBinders(this).includes(this.text))
+            return constantHead ? { [constantHead]: [] } : { [namedHead]: [] };
         const leaves = ctx.leaves;
         if (!leaves.has(this.text)) leaves.set(this.text, leaves.size + 1);
         return `$${leaves.get(this.text)}`;

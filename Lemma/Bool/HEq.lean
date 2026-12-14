@@ -1,5 +1,5 @@
-import Lemma.Bool.HEq.of.Iff.Cond.Cond
-open Bool
+import Lemma.Bool.HEq.Iff
+open Bool Nat
 
 
 @[path]
@@ -21,7 +21,7 @@ private lemma main
 -- imply
   h_p ≍ h_q := by
 -- proof
-  apply HEq.of.Iff.Cond.Cond
+  apply HEq.Iff.heq_of_proofs_of_iff
   constructor <;>
   ·
     intro h

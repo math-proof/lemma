@@ -50,7 +50,7 @@ private lemma main
       ext k x
       if h : k < A.data.val.length then
         simp_all
-        apply IffEqS.of.Eq
+        apply Eq.is.Eq.Eq
         repeat rw [GetVal.eq.Get.of.Lt (by simp_all)]
         rw [← h₀, ← h₁] at h
         let ⟨q, r, h_eq⟩ := Any_Eq_AddMul.of.Lt_Mul h
@@ -75,15 +75,14 @@ private lemma main
         simp [EqGetRange.fin]
         simp [List.Vector.get]
         repeat rw [GetVal.eq.Get.of.Lt (by grind)]
-        have hq := h₂ q
-        have hq := Val.of.SEq hq
-        apply Get.of.Eq.GtLength (show r < A[q].data.val.length by simp_all) hq
+        apply Get.of.Eq.GtLength (show r < A[q].data.val.length by simp_all)
+        exact Val.of.SEq (h₂ q)
       else
-        apply IffEqS.of.Eq
+        apply Eq.is.Eq.Eq
         have h := Ge.of.NotLt h
         rw [GetElem.eq.None.of.LeLength h]
         simp_all
 
 
 -- created on 2025-05-23
--- updated on 2026-10-26
+-- updated on 2026-12-14

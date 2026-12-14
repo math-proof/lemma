@@ -1,6 +1,6 @@
 module
 public import Def.Analysis.Normed.Series.NormalConvergence
-public import Theorem.Real.NormalConvergence
+public import Lemma.Real.NormalConvergence
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Def.MathlibExtTest.Analysis.Normed.Series.NormalConvergence
 open Topology

@@ -1,7 +1,7 @@
 import Lemma.Vector.AppendValS.eq.Val.of.EqAdd
 import Lemma.Vector.ValFlattenCons.eq.ValAppend_Flatten
 import Lemma.Vector.Unflatten.eq.Cons_Unflatten.of.SEq_Append
-import Lemma.Bool.HEq.of.SEq
+import Lemma.Vector.HEq.SEq
 open Vector Bool Nat
 
 
@@ -76,7 +76,7 @@ private lemma main
     ·
       simp [Nat.succ_mul, Nat.add_comm]
     ·
-      apply HEq.of.SEq h_v_append.symm
+      apply HEq.SEq h_v_append.symm
 
 @[path, comm, Fun, Fun.comm]
 private lemma Fun
@@ -91,4 +91,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-12-09
+-- updated on 2026-12-14

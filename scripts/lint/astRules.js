@@ -13,11 +13,12 @@ import { json2regex } from '../../server/parser/lean/json2regex.js';
 /** rule ids implemented here; their text-scan versions only run when the AST is unavailable */
 import { splitGivenProposition, givenPropositionRunMessage } from './scan.js';
 
-export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
+export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-underscore', 'given-prop-consecutive', 'given-implicit-dep', 'tactic-haveI', 'tactic-letI', 'let-fun-binder', 'tactic-rcases', 'tactic-by-cases', 'by-calc', 'calc-in-brackets', 'from-by', 'by-exact', 'term-mode-exact', 'joint-random-symbol', 'calc-after-assign', 'decl-keyword-dir', 'decl-grouping', 'public-section', 'public-lemma', 'redundant-public-theorem', 'unused-private-lemma', 'paren-getelem', 'fin-index-val', 'fin-getelem-app', 'getelem-explicit-app', 'matrix-shape-notation', 'paren-apparg', 'paren-redundant-type', 'paren-redundant-sum-sub', 'paren-redundant-pow', 'paren-redundant-binder', 'paren-redundant-arith', 'paren-redundant-ascription', 'prefer-unicode-type', 'prefer-unicode-pow', 'range-binder', 'literal-comparison', 'dot-notation', 'prefer-sqrt-notation', 'angle-by-multiline']);
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
 AST_RULES.add('fin-append-infix');
+AST_RULES.add('proof-binop-newline');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -208,9 +209,15 @@ function signature(decl) {
 
 /** declaration name (first token of the signature), or null */
 function declName(decl) {
-    const { LeanToken } = Lean.classes;
-    const name = signature(decl)?.args[0];
-    return name instanceof LeanToken ? name.text : null;
+    const { LeanAssign, LeanColon, LeanToken, LeanProperty, LeanArgsIndented, LeanArgsSpaceSeparated } = Lean.classes;
+    let sig = decl.args.find((a) => a instanceof LeanAssign)?.lhs;
+    while (sig instanceof LeanAssign) sig = sig.lhs; // `lemma … : T := … := by` nests assigns
+    if (sig instanceof LeanColon) sig = sig.lhs;
+    while (sig instanceof LeanArgsIndented || sig instanceof LeanArgsSpaceSeparated) sig = sig.args?.[0];
+    if (sig instanceof LeanProperty && sig.lhs instanceof LeanToken && sig.rhs instanceof LeanToken) {
+        return `${sig.lhs.text}.${sig.rhs.text}`; // dotted name `Foo.bar`
+    }
+    return sig instanceof LeanToken ? sig.text : null;
 }
 
 /** inside a declaration's signature (binders / conclusion) rather than its proof */
@@ -2330,7 +2337,7 @@ function proofStructure(ctx, tree) {
 }
 
 /**
- * `+` `-` `*` `/` and `*ᵥ` whose right operand starts on a later line and is
+ * `+` `-` `*` `/` `++` and `*ᵥ` whose right operand starts on a later line and is
  * indented past the operator. `*ᵥ` is a `LeanMul` with subscript `ᵥ`. The tree
  * records the split (`rhs.line` after the lhs, `rhs.indent` greater than the
  * operator node). `opLeadIndent` is the column when the operator itself opens
@@ -2339,10 +2346,10 @@ function proofStructure(ctx, tree) {
  */
 function arithRhsBreak(ctx, tree) {
     if (!ctx.ruleEnabled('proof-binop-newline') || !tree) return;
-    const { LeanAdd, LeanSub, LeanMul, LeanDiv } = Lean.classes;
+    const { LeanAdd, LeanSub, LeanMul, LeanDiv, LeanAppend } = Lean.classes;
     const warnedLine = (line) => (ctx.warnings || []).some((w) => w.rule === 'proof-binop-newline' && w.line === line);
     for (const n of walk(tree)) {
-        const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul;
+        const arith = n instanceof LeanAdd || n instanceof LeanSub || n instanceof LeanDiv || n instanceof LeanMul || n instanceof LeanAppend;
         if (!arith) continue;
         const lhsEnd = Lean.lastSourceLine(n.lhs);
         const rhsLine = n.rhs?.line;
@@ -2391,6 +2398,41 @@ function finAppendInfix(sink, node) {
     sink.warnAst('fin-append-infix', node,
         `write \`${left} ++ ${right}\` instead of \`Fin.append\` (\`HAppend\` instance \`instHAppendFinFun\`)`,
         1);
+}
+
+/**
+ * `decl-grouping`: module-level `lemma` and `def` statements form two blocks.
+ * A def-like declaration (a `LeanDef` that is no `lemma` / `theorem`: `def`,
+ * `noncomputable def`, `abbrev`, …) may come before or after the lemma block,
+ * but not between two lemmas, which splits the lemma block. A leading or
+ * trailing def block is allowed. Nested `def`s inside proofs are out of scope.
+ * Not an AGENTS.md rule (user request via Tensor).
+ */
+function declGrouping(sink, tree) {
+    const { LeanDef, LeanLemma, LeanAbbrev, LeanInstance, LeanClass, LeanStructure, LeanInductive, LeanMacro, LeanSyntax, LeanNotation, LeanInitialize, LeanMacroRules } = Lean.classes;
+    const kindOf = new Map([
+        [LeanAbbrev, 'abbrev'], [LeanInstance, 'instance'], [LeanClass, 'class'],
+        [LeanStructure, 'structure'], [LeanInductive, 'inductive'], [LeanMacro, 'macro'],
+        [LeanSyntax, 'syntax'], [LeanNotation, 'notation'], [LeanInitialize, 'initialize'],
+        [LeanMacroRules, 'macro_rules'],
+    ]);
+    const decls = [];
+    for (const arg of tree.args ?? []) {
+        if (arg instanceof LeanLemma) decls.push({ lemma: true, node: arg });
+        else if (arg instanceof LeanDef) decls.push({ lemma: false, node: arg });
+    }
+    const first = decls.findIndex((d) => d.lemma);
+    const last = decls.findLastIndex((d) => d.lemma);
+    if (first < 0) return;
+    for (let i = first + 1; i < last; i++) {
+        const d = decls[i];
+        if (d.lemma) continue;
+        const kind = kindOf.get(d.node.constructor) ?? 'def';
+        const name = declName(d.node);
+        sink.warnAst('decl-grouping', d.node,
+            `${name ? `\`${kind}\` \`${name}\`` : `a \`${kind}\``} sits between \`lemma\` declarations: move all non-lemma declarations into one block before the lemmas so the two kinds do not interleave`,
+            1);
+    }
 }
 
 export function astRules(ctx, tree) {
@@ -2487,6 +2529,7 @@ export function astRules(ctx, tree) {
             if (enabled('range-binder')) rangeBinder(sink, node);
         }
     }
+    if (inLemma && enabled('decl-grouping')) declGrouping(sink, tree);
     found.sort((a, b) => order.get(a.node) - order.get(b.node));
     // Identical reprints (`Fin.ropeEven t` at lines 13 and 17) need their own lines: the
     // n-th `sequential` finding with a given text lands on the n-th exact source occurrence.

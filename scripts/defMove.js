@@ -38,15 +38,17 @@ function topChildren(ast) {
 }
 
 export function moveContext(children, defIndex) {
-  const scopes = [{ opens: [] }];
+  const scopes = [{ opens: [], scoped: false }];
   for (const node of children.slice(0, defIndex)) {
     switch (cls(node)) {
       case "Lean_namespace":
-        scopes.push({ namespace: namespaceName(node), opens: [] });
+        scopes.push({ namespace: namespaceName(node), opens: [], scoped: true });
         break;
-      case "Lean_section":
-        scopes.push({ opens: [] });
+      case "Lean_section": {
+        const publicSection = PUBLIC_SECTION.test(String(node).trim());
+        scopes.push({ opens: [], scoped: scopes.at(-1).scoped || !publicSection });
         break;
+      }
       case "Lean_end":
         if (scopes.length > 1) scopes.pop();
         break;
@@ -55,8 +57,12 @@ export function moveContext(children, defIndex) {
         break;
     }
   }
+  const topOpens = scopes.filter(scope => !scope.scoped).flatMap(scope => scope.opens);
+  const scopedOpens = scopes.filter(scope => scope.scoped).flatMap(scope => scope.opens);
   return {
-    opens: scopes.flatMap(scope => scope.opens),
+    opens: [...topOpens, ...scopedOpens],
+    topOpens,
+    scopedOpens,
     namespace: scopes.map(scope => scope.namespace).filter(Boolean).join("."),
   };
 }
@@ -680,6 +686,41 @@ export function normalizeModuleHeader(source) {
   return out.join("\n") + "\n";
 }
 
+/** Insert plain top-level `open` lines into a target's preamble. */
+export function insertPreambleOpens(source, opens) {
+  if (!opens.length) return source;
+  const lines = source.split("\n");
+  let at = 0;
+  if (/^module\b/.test(lines[0] ?? "")) {
+    let last = 0;
+    let openContinuation = false;
+    for (let i = 1; i < lines.length; i++) {
+      const line = lines[i];
+      if (/^\s*$/.test(line)) continue;
+      if (PREAMBLE_CMD.test(line)) {
+        last = i;
+        openContinuation = /^open\b/.test(line);
+        continue;
+      }
+      if (PUBLIC_SECTION.test(line)) {
+        last = i;
+        openContinuation = false;
+        continue;
+      }
+      if (openContinuation && /^\s+\S/.test(line)) {
+        last = i;
+        continue;
+      }
+      break;
+    }
+    at = last + 1;
+  } else {
+    at = (importEntries(source).at(-1)?.index ?? -1) + 1;
+  }
+  lines.splice(at, 0, ...opens.flatMap(open => open.split("\n")));
+  return lines.join("\n");
+}
+
 /** Remove parent directories emptied by deleting an import-only source file. */
 export function pruneEmptyParents(dir) {
   const stop = path.resolve(REPO_ROOT);
@@ -1022,9 +1063,15 @@ export function moveDef(filePath, defName, options = {}) {
   const docLine = precedingDocLine(children, defIndex);
   const nextLine = nextSiblingLine(children, defIndex, source.split("\n"));
   const { startIdx, endIdx, block } = extractDefBlock(source, children[defIndex].line, docLine, nextLine);
+  const created = !fileExists(targetAbs);
+  const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
+  const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);
   const context = moveContext(children, defIndex);
+  const hoistOpens = !targetHasDeclarations && context.topOpens.length > 0;
+  const bodyOpens = hoistOpens ? context.scopedOpens : context.opens;
+  const plainOpens = hoistOpens ? context.topOpens : [];
   const bodyBlock = [
-    ...context.opens.map(open => `${open} in`),
+    ...bodyOpens.map(open => `${open} in`),
     block.trimEnd(),
   ].join("\n");
   const trimmedBlock = context.namespace
@@ -1040,14 +1087,11 @@ export function moveDef(filePath, defName, options = {}) {
 
   const tgtModule = info.expected.replace(/\.lean$/, "").replace(/\//g, ".");
   const sourceIsModule = /^\s*module\s*$/m.test(source);
-  const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*(?:def|lemma|theorem)\b/.test(block);
-  const created = !fileExists(targetAbs);
-  const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
+  const isPrivate = /\bprivate\s+(?:(?:noncomputable|unsafe|partial)\s+)*(?:def|abbrev|lemma|theorem)\b/.test(block);
   // A public import of a non-empty target would re-export its other declarations
   // to everyone who imports the source. Keep the bridge only when the target
   // has nothing else to expose. Otherwise the source imports the target
   // privately, and only when its remaining text still mentions the declaration.
-  const targetHasDeclarations = existingTarget != null && !isImportOnly(existingTarget);
   const publicBridge = sourceIsModule && !isPrivate && !targetHasDeclarations;
   const sourceNeedsTarget = mentionsDeclaration(newSource, info.name);
   let sourceWithImport = (publicBridge || sourceNeedsTarget)
@@ -1065,6 +1109,7 @@ export function moveDef(filePath, defName, options = {}) {
     lines.splice(last + 1, 0, entry.line);
     targetSource = lines.join("\n");
   }
+  if (plainOpens.length) targetSource = insertPreambleOpens(targetSource, plainOpens);
   // Reuse the target's matching namespace block; a different namespace (for
   // example `Torch.Tensor` against a lone `Tensor`) still gets its own block.
   const namespaceEnd = existingTarget && context.namespace

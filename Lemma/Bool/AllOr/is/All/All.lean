@@ -6,7 +6,7 @@ import Initialize.Tactic.Attr.Basic
 attribute generated:
 - [path](?lemma=Bool.AllOr.is.All.All)
 - [comm](?lemma=Bool.All.All.is.AllOr)
-- [mp](?lemma=Nat.All.All.All)
+- [mp](?lemma=Bool.All.All.All)
 - [mpr](?lemma=Bool.AllOr.of.All.All)
 -/
 @[path, comm, mp, mpr]

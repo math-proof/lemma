@@ -1,6 +1,6 @@
 import Lemma.Vector.GetGetSlice.eq.Get
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
-open List Nat Vector
+open List Nat Vector Bool
 
 
 /--

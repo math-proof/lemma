@@ -10,9 +10,6 @@ public import Class.Probability.Rv
 open MeasureTheory
 
 
-attribute [instance] ReferenceMeasure.toSigmaFinite
-
-
 /-- Build a `ReferenceMeasure` from an explicit σ-finite measure. -/
 @[instance_reducible]
 def ReferenceMeasure.of {α : Type*} [MeasurableSpace α]

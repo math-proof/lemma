@@ -1,5 +1,5 @@
 module
-public import Theorem.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
+public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Polynomial
 
 
@@ -35,7 +35,7 @@ private lemma main
   {V : MvPolynomial (Fin n) ℚ}
   {W : ℚ[X]}
 -- given
-  (hfactor : rothLastEquiv ℚ n P =
+  (h : rothLastEquiv ℚ n P =
     C V * map MvPolynomial.C W)
   (x : Fin n → ℚ)
   (y : ℚ)
@@ -53,7 +53,7 @@ private lemma main
     rw [CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex]
     have hderiv : (hasseDeriv a (rothLastEquiv ℚ n P)).coeff b =
         V * MvPolynomial.C ((hasseDeriv a W).coeff b) := by
-      rw [hfactor, hasseDeriv_coeff, hasseDeriv_coeff, Polynomial.coeff_C_mul,
+      rw [h, hasseDeriv_coeff, hasseDeriv_coeff, Polynomial.coeff_C_mul,
         Polynomial.coeff_map]
       simp
       ring
@@ -71,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-13
+-- updated on 2026-12-14

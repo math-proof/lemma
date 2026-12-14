@@ -1,6 +1,7 @@
 module
-public import Theorem.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Polynomial
+public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
+public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Polynomial Fin
 
 
 private lemma mvHasse_zero
@@ -62,23 +63,23 @@ private lemma mvHasse_finset_sum
 @[path]
 private lemma main
   {n k : ℕ}
+  {Q : Polynomial (MvPolynomial (Fin n) ℚ)}
+  {f : Fin k → MvPolynomial (Fin n) ℚ}
+  {g : Fin k → ℚ[X]}
 -- given
-  (Q : Polynomial (MvPolynomial (Fin n) ℚ))
-  (f : Fin k → MvPolynomial (Fin n) ℚ)
-  (g : Fin k → ℚ[X])
-  (hQ : Q = ∑ j, C (f j) * map MvPolynomial.C (g j))
+  (h : Q = ∑ j : Fin k, C f[j] * map MvPolynomial.C g[j])
   (i : RothMvIndex n)
   (a : ℕ) :
 -- imply
   rothLastEquiv ℚ n
     (rothMvHasse (rothLastIndex i a) ((rothLastEquiv ℚ n).symm Q)) =
-    ∑ j, C (rothMvHasse i (f j)) * map MvPolynomial.C (hasseDeriv a (g j)) := by
+    ∑ j : Fin k, C (rothMvHasse i f[j]) * map MvPolynomial.C (hasseDeriv a g[j]) := by
 -- proof
   ext b l
   rw [CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex,
     AlgEquiv.apply_symm_apply, finsetSum_coeff]
   simp only [coeff_C_mul, hasseDeriv_coeff]
-  rw [hQ, finsetSum_coeff]
+  rw [h, finsetSum_coeff]
   simp only [coeff_C_mul, coeff_map]
   rw [← MvPolynomial.C_eq_coe_nat, ← MvPolynomial.smul_eq_C_mul,
     mvHasse_smul, mvHasse_finset_sum, MvPolynomial.coeff_smul,
@@ -86,13 +87,13 @@ private lemma main
   rw [Finset.smul_sum, MvPolynomial.coeff_sum]
   apply Finset.sum_congr rfl
   intro j _
-  have hf : f j * MvPolynomial.C ((g j).coeff (b + a)) =
-    (g j).coeff (b + a) • f j := by
+  have hf : f[j] * MvPolynomial.C (g[j].coeff (b + a)) =
+    g[j].coeff (b + a) • f[j] := by
     rw [MvPolynomial.smul_eq_C_mul]
     ring
   rw [hf, mvHasse_smul, MvPolynomial.coeff_smul]
   simp only [smul_eq_mul]
-  rw [mul_comm (rothMvHasse i (f j)), MvPolynomial.coeff_C_mul,
+  rw [mul_comm (rothMvHasse i f[j]), MvPolynomial.coeff_C_mul,
     hasseDeriv_coeff]
   ring
 

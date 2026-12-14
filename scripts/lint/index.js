@@ -29,7 +29,7 @@ const Q = {
     given: 'partition the lemma into `-- given`, `-- imply`, and `-- proof` (hypotheses under `given`, conclusion under `imply`, tactics under `proof`)',
     imply: 'conclusion must be put within the `imply` section',
     proof: 'proof body must be put within the `proof` section',
-    binop: 'binary operators `+` `-` `*` `/` should not be followed by an indented line; `:` `=` `≠` `>` `<` `≥` `≤` should not start an indented line',
+    binop: 'binary operators `+` `-` `*` `/` `++` should not be followed by an indented line; `:` `=` `≠` `>` `<` `≥` `≤` should not start an indented line',
     bullet: 'After a bullet tactic (`·`), put the next statement on a new line when that branch contains more than one step.',
     swap: 'Use `obtain` instead of `rcases`, `if … then … else …` instead of `by_cases` (if it is not followed by `<;>`), `have` instead of `haveI`, and `let` instead of `letI`.',
     haveOnce: 'inline `have` without introducing `show` if it is referenced only once, e.g.: prefer `apply` instead of `exact`, perhaps by creating some holes.',
@@ -203,6 +203,8 @@ export const RULES = {
     'attr-docstring-prose': null,
     'decl-keyword-dir': Q.declDir,
     'decl-keyword-lemma': Q.declKindLemma,
+    // not an AGENTS.md rule (user request): keep module-level `def`s and `lemma`s in two contiguous blocks
+    'decl-grouping': null,
     'path-private': Q.pathPrivate,
     // not an AGENTS.md rule (user request): an unreferenced private helper without `@[path]` is dead code
     'unused-private-lemma': null,

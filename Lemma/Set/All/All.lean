@@ -1,4 +1,4 @@
-import Lemma.Nat.All.et.All.All
+import Lemma.Bool.All.et.All.All
 open Bool Nat
 
 

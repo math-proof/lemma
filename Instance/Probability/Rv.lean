@@ -11,9 +11,6 @@ public import Def.Probability.Rv
 open MeasureTheory
 
 
-attribute [instance] ReferenceMeasure.toSigmaFinite
-
-
 /--
 The product of two state measure spaces is a state measure space on `α × β`, whose state
 measure is the product measure. This lets a joint random variable `(x, y) : Ω → α × β`

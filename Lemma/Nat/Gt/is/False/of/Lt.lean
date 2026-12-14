@@ -1,6 +1,6 @@
 import Lemma.Nat.Le.of.Lt
 import Lemma.Nat.NotGt.of.Le
-import Lemma.Bool.Iff_False.of.Not
+import Lemma.Nat.Iff_False.Not
 open Bool Nat
 
 
@@ -15,7 +15,7 @@ private lemma main
 -- proof
   have := Le.of.Lt h
   have := NotGt.of.Le this
-  apply Iff_False.of.Not this
+  apply Iff_False.Not this
 
 
 -- created on 2025-03-27

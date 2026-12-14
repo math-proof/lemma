@@ -53,7 +53,7 @@ function continuesTerm(P, i) {
 // ---------------------------------------------------------------------------------------------------------------
 // proof body
 
-const BINOPS = [':', '+', '-', '*', '/', '=', '≠', '>', '<', '≥', '≤'];
+const BINOPS = ['++', ':', '+', '-', '*', '/', '=', '≠', '>', '<', '≥', '≤'];
 const NOT_BINOP = /^(:=|<;>|<\||<->|<-|<;|=>|->|>>|\*>|\*\]|\*,|\*\)|-\/|-\]|-,|-⟩|\/\\|<>|<\$>|<\*>)/;
 /** a `calc` step head: `_ =`, `_ ≤`, `_ <`, … (not a lone binder `_`) */
 const CALC_STEP = /^_\s*[=≠<>≤≥↔∼≈≃≅]/;
@@ -90,6 +90,20 @@ export function proofRules(ctx) {
         for (const b of bodies(ctx)) {
             const d = b.decl;
             const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
+
+            // `++` opening a continuation line in a declaration statement: inside
+            // parentheses the parser keeps it as two unary `+`s, not `LeanAppend`.
+            if (wantBinop) {
+                const sigEnd = d.sig.assign.line;
+                for (let i = d.line; i <= sigEnd; i++) {
+                    const t = P.code[i].trim();
+                    if (!t || NOT_BINOP.test(t)) continue;
+                    const op = BINOPS.find((o) => t.startsWith(o));
+                    if (op !== '++') continue;
+                    ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1,
+                        'line starts with `++`: keep the binary operator on the previous line (no line break before `++`)');
+                }
+            }
 
             // binary operators at the start of a continuation line (proof only)
             if (b.isLemma && (wantBinop || wantBlank)) {

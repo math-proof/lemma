@@ -1,7 +1,7 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Syntax.LinearAlgebra.Matrix.Pow
-public import Theorem.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
+public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Polynomial Nat
 set_option maxHeartbeats 800000
 
@@ -16,7 +16,7 @@ private lemma main
   {f : Fin k → MvPolynomial (Fin n) ℚ}
   {g : Fin k → ℚ[X]}
 -- given
-  (hP : rothLastEquiv ℚ n P =
+  (h : rothLastEquiv ℚ n P =
     ∑ j : Fin k, C f[j] * map MvPolynomial.C g[j])
   (v : Fin k → RothMvIndex n) :
 -- imply
@@ -50,7 +50,7 @@ private lemma main
     rw [CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex,
       finsetSum_coeff]
     simp only [coeff_C_mul, hasseDeriv_coeff]
-    rw [hP, finsetSum_coeff]
+    rw [h, finsetSum_coeff]
     simp only [coeff_C_mul, coeff_map]
     rw [← MvPolynomial.C_eq_coe_nat, ← MvPolynomial.smul_eq_C_mul]
     simp only [mvHasse_coeff, MvPolynomial.coeff_smul, MvPolynomial.coeff_sum,

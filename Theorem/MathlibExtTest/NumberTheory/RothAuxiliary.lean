@@ -207,7 +207,7 @@ public import Lemma.Fin.RothMvWeight.le.DivRothMvOrder.of.All_Le.Gt_0.RothMvInde
 public import Lemma.Fin.RothMvWeight.eq.AddRothMvWeightDiv.of.RothMvIndex
 public import Lemma.Real.RpowMulSum_AddSub.le.Prod_Pow.of.All_Any_Eq_RothRidoutExponent.LeRothMvWeight.All_Le_RothWeightAndLeRothWeight_Sub.All_LeRpowDenPow.All_LeRpowDenPow.All_Le_PowDen.All_Ge_0.All_Ge_0.Ge_0.Gt_1.All_Gt_0.RothMvIndex.RothCoeff
 public import Lemma.Polynomial.DegreeRothPowerCoord.lt.NatDegree.of.GtNatDegree_0.Monic
-public import Theorem.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
+public import Lemma.Polynomial.CoeffRothLastEquiv_RothMvHasse_RothLastIndex.eq.RothMvHasse_CoeffHasseDerivRothLastEquiv.of.RothMvIndex
 public import Lemma.Fin.RothMvL1.eq.Sum_NatAbsCoeff
 public import Lemma.Fin.RothMvVanishesBelow_MulDiv.of.All_Gt_0.Gt_0
 public import Lemma.Fin.RothDegreeBound_ProdMulCard.of.All_RothDegreeBound

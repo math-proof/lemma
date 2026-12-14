@@ -800,7 +800,15 @@ function genericSection(sigNode, tokens, existing) {
   if (hasNode(sigNode, (n) => cls(n) === "LeanToken" && /^(Set\.)?I(cc|co|oc|oo)$/.test(n.text || ""))) return pick("Set");
   if (["Field", "GroupWithZero", "DivisionRing", "IsStrictOrderedRing", "LinearOrderedField"].some((t) => tokens.has(t)) && !hasNode(sigNode, (n) => cls(n) === "LeanAbs")) return pick("Rat");
   if (hasNode(sigNode, (n) => cls(n) === "LeanAbs") || ["AddGroup", "AddCommGroup", "Ring", "CommRing", "LinearOrderedAddCommGroup"].some((t) => tokens.has(t))) return pick("Int");
+  if (isPropositionalLogicSignature(sigNode, tokens)) return pick("Bool");
   return "Nat";
+}
+
+function isPropositionalLogicSignature(sigNode, tokens) {
+  if (tokens.has("Prop")) return true;
+  if (hasNode(sigNode, (n) => ["Lean_land", "Lean_lor", "Lean_lnot", "Lean_leftrightarrow"].includes(cls(n)))) return true;
+  if (tokens.has("Type") || tokens.has("Sort")) return false;
+  return hasNode(sigNode, (n) => cls(n) === "Lean_rightarrow");
 }
 
 /** `Matrix (Fin m) (Fin n) α` or the shape sugar `α ^ [m, n]`. */

@@ -1,6 +1,6 @@
 import Lemma.Complex.ExpMulI.eq.AddCos_MulISin
 import Lemma.Complex.Expr.eq.AddRe_MulIIm
-import Lemma.Nat.Eq.Eq.Eq
+import Lemma.Bool.Eq.Eq.Eq
 import Lemma.Nat.Mul_Add.eq.AddMulS
 import Lemma.Complex.MulNorm_CosArg.eq.Re
 import Lemma.Complex.MulNorm_SinArg.eq.Im

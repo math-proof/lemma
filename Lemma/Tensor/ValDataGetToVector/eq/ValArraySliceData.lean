@@ -1,6 +1,6 @@
 import Def.Data.Tensor.Defs.Part2
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
-import Lemma.Bool.HEq.of.SEq
+import Lemma.Vector.HEq.SEq
 import Lemma.Vector.GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0
 open Vector Bool Nat
 
@@ -27,7 +27,7 @@ private lemma main
     simp at this
     simp [GetElem.getElem]
     erw [this]
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0
     repeat grind
 
@@ -66,4 +66,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-18
--- updated on 2026-12-11
+-- updated on 2026-12-14

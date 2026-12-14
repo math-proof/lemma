@@ -1,6 +1,6 @@
-import Lemma.Bool.Imp.Any.of.Imp
+import Lemma.Nat.Imp_Any.All_Function
 import Lemma.Bool.Imp.of.Imp.Any
-open Bool
+open Bool Nat
 
 
 @[path]
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   (∀ x, p x → q x) ↔ ((∃ x, p x) → ∃ x, q x) :=
 -- proof
-  ⟨Imp.Any.of.Imp, fun h' => Imp.of.Imp.Any.given h' h⟩
+  ⟨Imp_Any.All_Function, fun h' => Imp.of.Imp.Any.given h' h⟩
 
 
 -- created on 2023-11-10

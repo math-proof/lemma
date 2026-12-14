@@ -1,5 +1,5 @@
 import Lemma.Nat.Ne.of.Lt
-import Lemma.Nat.Eq.is.False.Ne
+import Lemma.Bool.Eq.is.False.Ne
 open Bool Nat
 
 

@@ -1,8 +1,8 @@
-import Lemma.Bool.HEq.of.SEq
+import Lemma.Vector.HEq.SEq
 import Def.LinearAlgebra.Matrix.Matmul
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -23,9 +23,9 @@ private lemma main
     have h_A := h_A.left
     simp_all
   .
-    apply HEq.of.SEq h_A
+    apply HEq.SEq h_A
   .
-    apply HEq.of.SEq h_B
+    apply HEq.SEq h_B
 
 @[path]
 private lemma ndarray
@@ -46,10 +46,10 @@ private lemma ndarray
     have h_A := h_A.left
     simp_all
   .
-    apply HEq.of.SEq h_A
+    apply HEq.SEq h_A
   .
-    apply HEq.of.SEq h_B
+    apply HEq.SEq h_B
 
 
 -- created on 2026-07-10
--- updated on 2026-12-11
+-- updated on 2026-12-14

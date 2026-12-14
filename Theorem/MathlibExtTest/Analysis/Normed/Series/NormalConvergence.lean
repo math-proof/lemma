@@ -2,7 +2,7 @@
 module
 
 public import Def.Analysis.Normed.Series.NormalConvergence
-public import Theorem.Real.NormalConvergence
+public import Lemma.Real.NormalConvergence
 public import Mathlib.Analysis.Normed.Field.Basic
 open Topology
 open scoped ENNReal

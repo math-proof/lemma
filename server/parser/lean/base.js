@@ -16,6 +16,9 @@ import {
 import { IndentedNode } from '../node.js';
 import { tactics } from '../../../client/js/lean-tactics.js';
 
+/** Signature binder names per declaration node, computed on first lookup. */
+const declarationBindersCache = new WeakMap();
+
 /** `toJSON` head names are Title-cased (`le`→`Le`, `sum`→`Sum`, `fun`→`Fun`). */
 export function jsonHead(name) {
     const s = String(name || '');
@@ -2225,6 +2228,59 @@ export class Lean extends IndentedNode {
                 names.push(strStmt(y.arg).trim());
         };
         go(node);
+        return names;
+    }
+
+    /**
+     * Binder names declared in the signature of the enclosing declaration.
+     * A declaration's signature binders scope over its argument types, return
+     * type, and body; `toJSON` consults them so a signature-bound variable
+     * such as `{π : Measure Ω}` becomes a variable leaf instead of a constant
+     * head (`π` → `Pi`).
+     * @param {unknown} node
+     * @returns {string[]} names in source order; empty outside declarations
+     * @protected
+     */
+    static _declarationBinders(node) {
+        const Def = L.LeanDef;
+        let decl = node;
+        while (decl && !(Def && decl instanceof Def)) decl = decl.parent;
+        if (!decl) return [];
+        const cached = declarationBindersCache.get(decl);
+        if (cached) return cached;
+
+        let header = decl.assignment;
+        while (header) {
+            if (header instanceof L.LeanAssign || header instanceof L.LeanWhere || header instanceof L.LeanColon)
+                header = header.lhs;
+            else if (header instanceof L.LeanDeclarationEquations)
+                header = header.args[0];
+            else break;
+        }
+        const names = [];
+        const addBinder = (group) => {
+            if (!(group.arg instanceof L.LeanColon)) return;
+            for (const name of Lean._binderNames(group.arg.lhs)) {
+                if (name && name !== '_') names.push(name);
+            }
+        };
+        const visit = (x) => {
+            if (!x || typeof x !== 'object') return;
+            if (x instanceof L.LeanBrace || x instanceof L.LeanParenthesis || x instanceof L.LeanBracket) {
+                addBinder(x);
+                return;
+            }
+            if (x instanceof L.LeanArgsIndented) {
+                visit(x.lhs);
+                visit(x.rhs);
+                return;
+            }
+            if (x instanceof L.LeanArgs) {
+                for (const arg of x.args ?? []) visit(arg);
+            }
+        };
+        visit(header);
+        declarationBindersCache.set(decl, names);
         return names;
     }
 

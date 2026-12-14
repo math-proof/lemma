@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { suggestExpressionPath } from './lemmaPath.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const searchRoots = ['Lemma', 'Theorem', 'Def', 'Structure', 'Instance', 'Initialize', 'sympy'];
+const searchRoots = ['Lemma', 'Theorem', 'Def', 'Abbrev', 'Structure', 'Instance', 'Initialize'];
 const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile();
 const escapeRegex = (value) => value.replace(/[.*+?^\x24{}()|[\]\\]/g, '\\$&');
 const lines = (source) => source.split(/\r?\n/);
@@ -241,7 +241,7 @@ function logRename(src, realDst, dst, sublemma, now, today) {
 /** Lean module target for a file inside one of the lake libraries. */
 function lakeTarget(file) {
   const rel = path.relative(root, file).split(path.sep).join('/');
-  const lib = searchRoots.find((dir) => dir !== 'sympy' && rel.startsWith(dir + '/'));
+  const lib = searchRoots.find((dir) => rel.startsWith(dir + '/'));
   return lib ? lib + '.' + rel.slice(lib.length + 1, -'.lean'.length).replaceAll('/', '.') : null;
 }
 
@@ -415,7 +415,7 @@ function renameModule(from, to, options = {}) {
   const explicit = options.suffix;
   if (explicit !== undefined) validateSuffix(explicit);
   const directories = searchRoots.filter((dir) => fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory());
-  if (!directories.length) throw new Error('no search directories (Lemma/ and sympy/ missing)');
+  if (!directories.length) throw new Error('no search directories found');
   const src = normalize(from);
   const leanFile = (lib, mod) => path.join(lib, mod.replaceAll('.', '/') + '.lean');
   const lib = process.env.LEAN_LIB || ['Lemma', 'Theorem'].find((dir) => isFile(leanFile(dir, src)));

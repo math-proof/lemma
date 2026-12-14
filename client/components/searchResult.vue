@@ -2,7 +2,7 @@
 	<div class="page" :class="{ 'has-query': !!q }" @keydown=keydown>
 		<header class="search-header">
 			<div class="brand" :class="{ small: !!q }">
-				<a href=".">Lemma Search</a>
+				<a href=".">Lean Search</a>
 			</div>
 			<div class="search-slot">
 				<searchForm variant="google" :ref="$refs.searchForm" :q=q :mode=mode :regularExpression=regularExpression :wholeWord=wholeWord :caseSensitive=caseSensitive :docstring=docstring :lean=lean :section=section :replacement=replacement :limit=limit></searchForm>

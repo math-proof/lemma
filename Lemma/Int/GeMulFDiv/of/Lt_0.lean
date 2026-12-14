@@ -17,7 +17,7 @@ private lemma main
   n // d * d ≥ n := by
 -- proof
   rw [FDiv.eq.Ite__Ite__Ite__Ite__Ite]
-  have := Iff_True.of.Cond h
+  have := Iff_True h
   simp [this]
   have := Ge.is.False.of.Lt h
   simp [this]

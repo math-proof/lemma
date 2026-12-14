@@ -1,10 +1,10 @@
 import Lemma.List.LengthSwap.eq.Length
-import Lemma.Bool.IffEqS.of.Eq
+import Lemma.Nat.Eq.is.Eq.Eq
 import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
 import Lemma.List.EqSwap.of.LeLength
 import Lemma.List.Permute.of.Add.ge.SubLength_1
 import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
-open List Bool
+open List Bool Nat
 
 
 @[path]
@@ -27,7 +27,7 @@ private lemma main
     ext j t
     if h_j : j < s.length then
       simp_all
-      apply IffEqS.of.Eq
+      apply Eq.is.Eq.Eq
       rw [GetSwap.eq.Ite.of.GtLength.GtLength.GtLength (by simp; linarith) (by simp_all) (by simp_all)]
       split_ifs <;>
       ·
@@ -41,4 +41,4 @@ private lemma main
 
 
 -- created on 2025-06-07
--- updated on 2025-10-26
+-- updated on 2026-12-14

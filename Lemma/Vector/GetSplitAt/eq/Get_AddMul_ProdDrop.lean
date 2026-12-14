@@ -1,7 +1,7 @@
 import Def.Data.Vector.Basic.Part2
 import Lemma.Vector.GetUnflatten.eq.Get_AddMul
 import Lemma.List.Prod.eq.MulProdS
-import Lemma.Bool.HEq.of.SEq
+import Lemma.Vector.HEq.SEq
 import Lemma.Vector.Eq.of.Eq_Cast.Eq
 open Vector List Bool
 
@@ -40,7 +40,7 @@ private lemma main
   congr
   repeat rw [h]
   ·
-    apply HEq.of.SEq
+    apply HEq.SEq
     apply Eq.of.Eq_Cast.Eq (by simp)
     assumption
   ·
@@ -70,4 +70,4 @@ private lemma Fun
 
 
 -- created on 2025-07-08
--- updated on 2026-12-07
+-- updated on 2026-12-14

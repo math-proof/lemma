@@ -1,6 +1,6 @@
 import Lemma.Bool.NotImp.is.And_Not
 import Lemma.Bool.Imp.is.ImpNotS
-import Lemma.Nat.False.AndNot
+import Lemma.Bool.False.AndNot
 open Bool Nat
 
 

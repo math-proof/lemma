@@ -47,6 +47,9 @@ class CountableMeasure (α : Type*) extends ReferenceMeasure α where
   measure_eq_count : measure = Measure.count
 
 
+attribute [simp] CountableMeasure.measure_eq_count
+
+
 /--
 [sympy.PSpace](https://github.com/sympy/sympy/blob/master/sympy/stats/rv.py)
 

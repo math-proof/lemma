@@ -3,6 +3,8 @@ import Initialize.Tactic.Attr.Basic
 import Theorem.v1.Atlas.AlgebraicGeometryI.code.IsFiniteTypeOfCoversTop
 open CategoryTheory Limits SheafOfModules
 
+universe u
+
 
 /--
 [QuasicoherentData.bind_isFinitePresentation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
