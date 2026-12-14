@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.Any_In.of.In_Cup)
 
-    Eq << Bool.Any_And.of.Any.All.All_Imp.apply(Eq.x_union_s0, Eq[-1].reversed, simplify=None)
+    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq.x_union_s0, Eq[-1].reversed, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.Union.of.Eq.Eq)
 
@@ -68,7 +68,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq.all_s0_equality, Eq[-1], simplify=None)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.of.Any.All.All_Imp)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Any.All.All_Function)
 
     Eq.all_B_contains = Eq[-1].this.expr.expr.apply(Bool.UFn.of.UFn.Eq, swap=True).limits_subs(Eq[-1].variable, Eq.all_s0_equality.variable)
 

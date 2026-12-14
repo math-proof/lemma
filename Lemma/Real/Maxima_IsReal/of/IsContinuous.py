@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq[-1].limits_subs(Eq[-1].variable, Eq[-2].variable)
 
-    Eq << Bool.Any_And.of.Any.All.All_Imp.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[-2])
 
     Eq << Element(Eq[-1].expr.rhs, Reals, plausible=True)
 

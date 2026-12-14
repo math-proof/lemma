@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(forall, exists):
     fx, *limits_f = forall.of(All)
     fy, *limits_e = exists.of(Any)

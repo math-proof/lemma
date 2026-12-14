@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq <<= Eq.any & Eq[-1]
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.Any.All.All_Imp)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All.All_Function)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Any.Any_And, index=1)
 

@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq.All_And.this.expr.apply(Nat.EqMul.of.Eq.Eq)
 
-    Eq << Bool.Any_And.of.Any.All.All_Imp.apply(*Eq[-2:])
+    Eq << Bool.Any_And.Any.All.All_Function.apply(*Eq[-2:])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 

@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << ~Eq[4]
 
-    Eq << Bool.Any_And.of.Any.All.All_Imp.apply(Eq.All_is_nonnegative, Eq[-1])
+    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq.All_is_nonnegative, Eq[-1])
 
     Eq << Eq[-3].this.lhs.apply(Finset.Sum.eq.AddSumS, cond={i})
 

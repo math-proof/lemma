@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Set.Any_In.of.In_Cup.apply(Eq[0])
 
-    Eq << Bool.Any_And.of.Any.All.All_Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.expr.apply(Nat.Le.of.Eq.Le)
 
