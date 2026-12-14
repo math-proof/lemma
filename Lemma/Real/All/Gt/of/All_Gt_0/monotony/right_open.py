@@ -11,7 +11,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Set, Bool
+    from Lemma import Real, Set, Bool, Nat
 
     a, b = Symbol(real=True, given=True)
     domain = Interval(a, b, right_open=True)
@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Bool.Any.of.Any.limits.swap.apply(Eq[-1], simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1])
+    Eq << Nat.Any.Any_And.apply(Eq[-1])
 
     Eq << Eq.suffice.subs(e, η)
 

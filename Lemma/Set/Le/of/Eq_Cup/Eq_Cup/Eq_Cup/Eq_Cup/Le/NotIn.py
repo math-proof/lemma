@@ -94,7 +94,7 @@ def prove(Eq):
 
     Eq << Bool.Any.And.of.Any.limits.Cond.apply(Eq[-1], 0, simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], simplify=None)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.Le.of.Le_Abs.In, simplify=None, ret=1)
 
@@ -110,7 +110,7 @@ def prove(Eq):
 
     Eq << Bool.Any.And.of.Any.limits.Cond.apply(Eq[-1], 0, simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], -1, simplify=None)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], -1, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True)
 
@@ -129,7 +129,7 @@ def prove(Eq):
 
     Eq << Nat.Any_And_And.Any.apply(Eq[-1], simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], -2, simplify=None)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], -2, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.EqSum.of.Eq.Eq.Eq.In, Eq[-1].find(Sum[2]).find(Sum), simplify=None, ret=slice(None))
 
@@ -137,7 +137,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.args[3:5].apply(Bool.UFn.of.UFn.Eq, simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], -2, simplify=None)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], -2, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Set.EqSum.of.Eq.Eq.Eq.In, Eq[-1].find(Sum[2]), simplify=None)
 

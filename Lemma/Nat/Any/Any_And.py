@@ -65,7 +65,7 @@ def limits_absorb(given, index):
     return Any(function, *limits)
 
 
-@apply
+@apply(given=True)
 def apply(given, index=0):
     return limits_absorb(given, index)
 

@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Set.IsPositive.of.Gt_0, simplify=None)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], 0)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], 0)
 
 
 

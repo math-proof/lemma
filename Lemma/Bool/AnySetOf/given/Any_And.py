@@ -12,14 +12,14 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
     x, y = Symbol(real=True)
     f, g, h = Function(shape=(), integer=True)
     Eq << apply(Any[x:f(x) > 0, y:g(y) > 0](h(x, y) > 0))
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], index=0)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], index=0)
 
-    Eq << Bool.AnySetOf.of.Any_And.apply(Eq[-1], index=0)
+    Eq << Nat.Any.Any_And.apply(Eq[-1], index=0)
 
 
 if __name__ == '__main__':
