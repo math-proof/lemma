@@ -3653,7 +3653,7 @@ Tensor.Eq.Dot.Softmax.of.Eq_Card.Subset_Cup.position_representation.relative.gat
 Tensor.Eq.Dot.Softmax.of.Eq_Clip.Eq_Clip.position_representation.relative.indexed	2022-02-19
 Tensor.Eq.Dot.Softmax.of.Eq_Exp.Eq_Exp.cross_attention	2022-02-20
 Tensor.Eq.Dot.Softmax.of.Eq_Exp.Eq_Exp.Eq_Exp.cross_attention	2021-01-02
-Tensor.Eq.Dot.Softmax.of.Eq_Max.Eq_Min.band_part_mask.dilated.bert	2022-01-01
+Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum.bert	2022-01-01
 Tensor.Eq.Dot.Softmax.of.Eq_Relu.Eq_Min.Eq_Clip.Eq_Clip.Eq_Clip.Eq_Clip.position_representation.relative.band_part_mask.indexed	2021-12-15
 Tensor.Eq.Dot.Transpose.eq.Add.of.Eq_Mul.Eq_Block.position_representation.rotary	2023-06-09
 Tensor.Eq.Eq.given.Append	2020-08-28

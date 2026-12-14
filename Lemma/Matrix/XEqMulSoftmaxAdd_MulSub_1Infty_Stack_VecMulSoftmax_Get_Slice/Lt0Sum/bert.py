@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_max, eq_min, Q, K, V):
     (((i, l), (S[i - l + 1], d)), i_limit), β = eq_max.of(Equal[Stack[Max[Expr + 1 - Expr, Mod]]])
     S[i], S[0], n = i_limit
@@ -17,7 +17,7 @@ def apply(eq_max, eq_min, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n, l, u, d_z, d = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -28,7 +28,7 @@ def prove(Eq):
     (Eq.beta, Eq.zeta), Eq.objective = apply(Equal(β, Stack[i:n](Max(i - l + 1, (i - l + 1) % d))), Equal(ζ, Stack[i:n](Min(i + u, n))), Q, K, V)
 
     A = Symbol(Eq.objective.find(Mul[MatMul]))
-    Eq << Tensor.Eq.Dot.Softmax.of.Eq_Max.Eq_Min.band_part_mask.dilated.apply(Eq.beta, Eq.zeta, A, V)
+    Eq << Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice.Lt0Sum.apply(Eq.beta, Eq.zeta, A, V)
 
     Eq << Eq[-1].subs(A.this.definition)
 
