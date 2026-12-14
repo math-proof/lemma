@@ -20,7 +20,7 @@ def apply(given, index=0, invert=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     x, y = Symbol(integer=True)
     t, f, g = Function(integer=True)
@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Bool.ImpAnd.given.ImpAndS.apply(Eq[0], 1)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.And_BFnIte.given.And_BFn)
+    Eq << Eq[-1].this.rhs.apply(Nat.Eq.EqIte)
 
 
 

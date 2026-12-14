@@ -1,6 +1,7 @@
 from util import *
+from util.utility import given
 
-@apply
+@given
 def apply(given, imply, invert=None, reverse=False):
     if invert:
         old = given.invert()
