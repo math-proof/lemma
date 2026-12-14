@@ -9,14 +9,14 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Nat
+    from Lemma import Nat, Bool
     x = Symbol(real=True)
 
     Eq << apply(x >= 0)
 
     Eq << Eq[-1].this.lhs.apply(Nat.Min.eq.IteLe)
 
-    Eq << Nat.Eq.EqIte.apply(Eq[0], Eq[-1], reverse=True)
+    Eq << Bool.Eq.EqIte.apply(Eq[0], Eq[-1], reverse=True)
 
 
 if __name__ == '__main__':

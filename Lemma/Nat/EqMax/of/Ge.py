@@ -11,14 +11,14 @@ def apply(given, reverse=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Nat
+    from Lemma import Nat, Bool
 
     x, y = Symbol(real=True, given=True)
     Eq << apply(x >= y)
 
     Eq << Eq[-1].this.lhs.apply(Nat.Max.eq.IteGe)
 
-    Eq << Nat.Eq.EqIte.apply(Eq[0], Eq[-1])
+    Eq << Bool.Eq.EqIte.apply(Eq[0], Eq[-1])
 
 
 

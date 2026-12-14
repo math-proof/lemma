@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Bool.Ite__Ite.eq.IteAnd_Not__Ite)
 
-    Eq << Nat.Eq.EqIte.apply(Eq[0], Eq[-1])
+    Eq << Bool.Eq.EqIte.apply(Eq[0], Eq[-1])
 
 
 

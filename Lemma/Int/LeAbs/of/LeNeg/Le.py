@@ -10,7 +10,7 @@ def apply(le, ge):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Int, Nat
+    from Lemma import Bool, Int
 
     y, x = Symbol(real=True)
     Eq << apply(x <= y, x >= -y)
@@ -19,11 +19,11 @@ def prove(Eq):
 
     Eq << Eq[-1].apply(Bool.BFn_Ite.given.OrAndS)
 
-    Eq << Nat.Eq.EqIte.apply(Eq[0], Eq[-1])
+    Eq << Bool.Eq.EqIte.apply(Eq[0], Eq[-1])
 
     Eq << -Eq[1]
 
-    Eq << Nat.Eq.EqIte.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Eq.EqIte.apply(Eq[-1], Eq[-2])
 
 
 

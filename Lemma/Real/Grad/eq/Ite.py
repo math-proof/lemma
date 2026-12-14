@@ -20,7 +20,7 @@ def apply(self, *, simplify=True):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool
 
     x = Symbol(real=True)
     A = Symbol(etype=dtype.real)
@@ -29,9 +29,9 @@ def prove(Eq):
 
     Eq << Bool.BFn_Ite.given.OrAndS.apply(Eq[0])
 
-    Eq << Eq[-1].this.args[0].apply(Nat.Eq.EqIte)
+    Eq << Eq[-1].this.args[0].apply(Bool.Eq.EqIte)
 
-    Eq << Eq[-1].this.find(And).apply(Nat.Eq.EqIte, invert=True)
+    Eq << Eq[-1].this.find(And).apply(Bool.Eq.EqIte, invert=True)
 
 
 
