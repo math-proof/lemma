@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     fn, fn1 = given.of(Iff)
     return Equal(Bool(fn), Bool(fn1))
