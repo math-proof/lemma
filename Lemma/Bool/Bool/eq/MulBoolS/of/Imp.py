@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-2].apply(Bool.Or.of.ImpNot)
 
-    Eq << Eq[-1].this.args[1].apply(Bool.Bool.eq.Zero.of.Bool.ne.One)
+    Eq << Eq[-1].this.args[1].apply(Bool.EqToNat_0.NeToNat_1)
 
     Eq << Nat.MulSubS.eq.Zero.of.OrEqS.apply(Eq[-1])
 

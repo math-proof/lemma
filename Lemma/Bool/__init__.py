@@ -89,3 +89,4 @@ from . import All_Any_UFn
 from . import All_Any_And
 from . import Any_AllInter
 from . import EqToNatNot_0
+from . import EqToNat_0

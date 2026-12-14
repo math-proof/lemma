@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given):
     lhs, S[1] = given.of(Unequal)
     assert lhs.is_Bool
