@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 
-    Eq << Eq[1].apply(Nat.Or.et.OrNot, cond=x >= 0)
+    Eq << Eq[1].apply(Bool.Or.et.OrNot, cond=x >= 0)
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Nat.Le.of.Le.relax, Eq[2].rhs)
 
-    Eq << Eq[0].apply(Nat.Or.et.OrNot, cond=x > 0)
+    Eq << Eq[0].apply(Bool.Or.et.OrNot, cond=x > 0)
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
