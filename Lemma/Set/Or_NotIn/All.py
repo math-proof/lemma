@@ -25,7 +25,7 @@ def rewrite_as_Or(given):
     return Or(*eqs)
 
 
-@apply
+@apply(given=True)
 def apply(given):
     return rewrite_as_Or(given)
 

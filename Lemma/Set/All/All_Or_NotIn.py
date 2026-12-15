@@ -4,7 +4,7 @@ from util.utility import given
 
 @given
 def apply(imply):
-    from Lemma.Bool.Or_Not.of.All import rewrite_as_Or
+    from Lemma.Set.Or_NotIn.All import rewrite_as_Or
     return rewrite_as_Or(imply)
 
 

@@ -32,7 +32,7 @@ def apply(given, index=0, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set
 
     x, a, b, c = Symbol(real=True)
     f = Function(shape=(), real=True)
@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotIn_Ioi.given.Le, simplify=None)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[0])
+    Eq << Set.Or_NotIn.All.apply(Eq[0])
 
 
 

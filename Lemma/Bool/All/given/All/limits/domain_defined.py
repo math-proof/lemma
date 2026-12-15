@@ -33,7 +33,7 @@ def prove(Eq):
     i = Symbol(integer=True)
     Eq << apply(All[i:Range(m)](f[i] > 0))
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[1])
+    Eq << Set.Or_NotIn.All.apply(Eq[1])
 
     Eq << ~Eq[0]
 

@@ -11,13 +11,13 @@ def apply(given, var=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     e = Symbol(positive=True)
     f = Function(shape=(), integer=True)
     Eq << apply(f(e) > 0)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[1])
+    Eq << Set.Or_NotIn.All.apply(Eq[1])
 
     Eq << Eq[-1].subs(Eq[1].variable, e)
 

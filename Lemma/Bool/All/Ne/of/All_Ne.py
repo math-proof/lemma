@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Bool.AllOr.of.All.All.apply(Eq[-1], Eq[0])
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[-1])
+    Eq << Set.Or_NotIn.All.apply(Eq[-1])
 
     Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 1)
 

@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(imply):
-    from Lemma.Bool.Or_Not.of.All import rewrite_as_Or
+    from Lemma.Set.Or_NotIn.All import rewrite_as_Or
     return rewrite_as_Or(imply)
 
 
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Or_Not.of.All)
+    Eq << Eq[-2].this.lhs.apply(Set.Or_NotIn.All)
 
     Eq << Eq[-1].this.rhs.apply(Set.All.All_Or_NotIn)
 

@@ -13,7 +13,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     n = Symbol(integer=True)
 
     A = Symbol(etype=dtype.integer)
@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq.necessary.this.rhs.apply(Bool.OrNot)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Or_Not.of.All)
+    Eq << Eq[-1].this.lhs.apply(Set.Or_NotIn.All)
 
 
 if __name__ == '__main__':

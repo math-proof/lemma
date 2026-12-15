@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, old, new):
-    from Lemma.Bool.Or_Not.of.All import rewrite_as_Or
+    from Lemma.Set.Or_NotIn.All import rewrite_as_Or
     assert old in given.variables
     ou = rewrite_as_Or(given)
     return ou._subs(old, new)
@@ -11,7 +11,7 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
     x, y = Symbol(integer=True)
     a = Symbol(integer=True, positive=True)
 
@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << apply(All[x:A, y:B](f(x, y) > 0), x, a)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[0])
+    Eq << Set.Or_NotIn.All.apply(Eq[0])
 
     Eq << Eq[-1].subs(x, a)
 #

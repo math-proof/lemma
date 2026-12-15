@@ -31,7 +31,7 @@ def apply(given, index=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Set
     x, y = Symbol(integer=True)
     f = Function(shape=(), integer=True)
     A, B = Symbol(etype=dtype.integer)
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Set.All.All_Or_NotIn.apply(Eq[1])
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[0])
+    Eq << Set.Or_NotIn.All.apply(Eq[0])
 #
 
 

@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, old, new):
-    from Lemma.Bool.Or_Not.of.All import rewrite_as_Or
+    from Lemma.Set.Or_NotIn.All import rewrite_as_Or
     assert new not in old.domain
     domain = old.domain_bounded
     assert domain is not None and new not in domain

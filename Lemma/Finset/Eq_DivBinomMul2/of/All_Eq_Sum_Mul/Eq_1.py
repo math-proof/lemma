@@ -100,7 +100,7 @@ def prove(Eq):
 
     Eq << ~Eq.positive_sqrt
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[-1])
+    Eq << Set.Or_NotIn.All.apply(Eq[-1])
 
     Eq << Eq[-1].subs(x_var, x)
 
@@ -124,11 +124,11 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_And.apply(Eq[-1], index=0)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[-1])
+    Eq << Set.Or_NotIn.All.apply(Eq[-1])
 
     Eq << Bool.All.of.Cond.apply(Eq[-1], x)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[-1])
+    Eq << Set.Or_NotIn.All.apply(Eq[-1])
 
     Eq << Eq.negative_sqrt.apply(Bool.All.given.All.AllNot, cond=x < S.One / 4)
 

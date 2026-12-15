@@ -22,13 +22,13 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set
 
     i, a, b = Symbol(integer=True)
     f = Function(real=True)
     Eq << apply(All[i:a:b](f(i) >= 0))
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[0])
+    Eq << Set.Or_NotIn.All.apply(Eq[0])
 
     Eq << Eq[-1].subs(i, -i)
 

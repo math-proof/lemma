@@ -12,7 +12,7 @@ def apply(given, simplify=True):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     n = Symbol(integer=True, nonnegative=True)
     f, g = Symbol(integer=True, shape=(oo,))
 
@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[1].apply(Bool.OrNot)
 
-    Eq << Bool.Or_Not.of.All.apply(Eq[0])
+    Eq << Set.Or_NotIn.All.apply(Eq[0])
 
 
 if __name__ == '__main__':
