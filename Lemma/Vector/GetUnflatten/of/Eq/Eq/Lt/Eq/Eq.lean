@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Nat.EqMin.of.Le
 import Instance.HEqual.FunctionFin.FunctionFin
@@ -23,7 +23,7 @@ private lemma main
   unfold List.Vector.unflatten
   repeat rw [EqGetMapRange.of.Lt h₂]
   simp
-  apply SEqCastS.of.SEq.Eq.Eq
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
   repeat {
     rw [EqMin.of.Le]
     apply Le_SubMulS.of.Lt

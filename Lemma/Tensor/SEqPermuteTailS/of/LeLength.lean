@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.List.ProdRotate.eq.Prod
@@ -30,7 +30,7 @@ private lemma main
     rw [EqMin.of.Ge h]
   ·
     simp
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       rw [MulProdS.eq.ProdAppend]
     ·

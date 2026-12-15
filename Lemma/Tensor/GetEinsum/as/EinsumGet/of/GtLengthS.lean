@@ -14,7 +14,7 @@ import Lemma.Tensor.SEqReshape.of.Eq
 import Lemma.Tensor.SEqResizeS.of.SEq.Val.Eq
 import Lemma.Tensor.Tensordot.as.Matmul.of.LtLengthS
 import Lemma.Tensor.Tensordot.eq.Matmul.of.Length
-open Bool List Tensor
+open Bool List Tensor Vector
 set_option maxHeartbeats 500000
 
 
@@ -119,7 +119,7 @@ private lemma gt_case
         omega
     ·
       apply SEqMatmulS.of.SEq.SEq.Eq.Eq (by simp) (by rfl) (by simp; grind)
-      apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
       rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by simp) (by simp)]
       apply SEqCast.of.SEq.Eq (by simp)
       simp
@@ -131,7 +131,7 @@ private lemma gt_case
       erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by simpa)]
       ·
         simp
-        apply SEqCastS.of.SEq.Eq.Eq (by simpa) (by simpa)
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simpa) (by simpa)
         rfl
       ·
         apply SEqReshapeS.of.Eq.Eq.Dvd (by simp) (by simp) (by rfl)
@@ -201,7 +201,7 @@ private lemma eq_case
   ·
     rw [Tensordot.eq.Matmul.of.Length (by simp [h_s]; omega)]
     apply SEqMatmulS.of.SEq.SEq.Eq.Eq (by simp) (by rfl) (by simp; grind)
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by simp) (by simp)]
     apply SEqCast.of.SEq.Eq (by simp)
     simp
@@ -213,7 +213,7 @@ private lemma eq_case
     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by simpa)]
     ·
       simp
-      apply SEqCastS.of.SEq.Eq.Eq (by simpa) (by simpa)
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simpa) (by simpa)
       rfl
     ·
       apply SEq_Cast.of.SEq.Eq (by simp)

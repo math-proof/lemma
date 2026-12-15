@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Repeat
 import Def.Data.Tensor.Prod
 import Lemma.List.DropEraseIdx.eq.Drop.of.Le
@@ -51,7 +51,7 @@ private lemma main
     simp at h_length_slice
     have h_prod_set := ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength (s := s.eraseIdx d) (i := k - 1) (by grind) n
     have h_d_length : d < s.length := by omega
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp [← h_length_slice]
     ·

@@ -1,8 +1,8 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Sum
 import Lemma.Tensor.SEqSumS.of.All_SEq.Gt_0
 import Lemma.Tensor.Sum_0.as.Sum_Get.of.GtLength_0
-open Bool Tensor
+open Bool Tensor Vector
 
 
 @[path]
@@ -20,7 +20,7 @@ private lemma main
   have h_length' := h_s ▸ h_length
   rw [Sum_0.eq.Cast_Sum_Get.of.GtLength_0.fin (by assumption)]
   conv_rhs => rw [Sum_0.eq.Cast_Sum_Get.of.GtLength_0.fin (by assumption)]
-  apply SEqCastS.of.SEq.Eq.Eq
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
   repeat simp
   if h₀ : s[0] = 0 then
     match s with

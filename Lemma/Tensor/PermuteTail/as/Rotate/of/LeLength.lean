@@ -4,7 +4,7 @@ import Lemma.Nat.Eq.Eq.of.AddMul.Lt.Lt
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.Get
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
@@ -31,7 +31,7 @@ private lemma main
   ·
     simp_all
   ·
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp
     ·

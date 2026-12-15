@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.Finset.Prod.eq.MulProdS
@@ -56,7 +56,7 @@ private lemma main
       rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, ?_⟩) (by grind [List.length_rotate])]
       ·
         rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp
         ·

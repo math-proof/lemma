@@ -1,6 +1,6 @@
 import Initialize.Tactic.Attr.Basic
-import Def.LinearAlgebra.Matrix.HStack
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Mathlib.Data.Matrix.Basic
 open Matrix
 open scoped Matrix

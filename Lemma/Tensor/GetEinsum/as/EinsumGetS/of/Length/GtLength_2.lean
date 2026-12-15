@@ -5,7 +5,7 @@ import Lemma.Tensor.GetResize.as.ResizeGet.of.GtGet_0.GtVal_0
 import Lemma.Tensor.GetTensordot.as.TensordotGetS.of.Length.GtLength_0
 import Lemma.Tensor.GtLengthEinsum.of.GeLengthS.GeLength_2
 import Lemma.Tensor.SEqTensordotS.of.SEq.SEq.Eq.Eq
-open Bool List Tensor
+open Bool List Tensor Vector
 set_option maxHeartbeats 500000
 attribute [local irreducible] List.prod
 
@@ -33,7 +33,7 @@ private lemma main
   erw [Get.of.Eq.GtLength_0 (by grind [matmul_shape]) h_cast ⟨i, by grind [matmul_shape, broadcast_shape]⟩]
   erw [Einsum.eq.Cast_Tensordot.of.GeLength_2.GeLength_2 (by grind) (by grind) (X'.get ⟨i, by grind⟩) (Y'.get ⟨i, by grind⟩)]
   rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.right.fin (by grind [matmul_shape, broadcast_shape]) (by grind [matmul_shape, broadcast_shape])]
-  apply SEqCastS.of.SEq.Eq.Eq (by grind [matmul_shape, broadcast_shape]) (by grind [matmul_shape, broadcast_shape])
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by grind [matmul_shape, broadcast_shape]) (by grind [matmul_shape, broadcast_shape])
   simp
   erw [GetTensordot.eq.Cast_TensordotGetS.of.Length.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by grind)]
   simp
@@ -50,7 +50,7 @@ private lemma main
     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind)]
     apply SEqTensordotS.of.SEq.SEq.Eq.Eq (by grind) (by grind)
     ·
-      apply SEqCastS.of.SEq.Eq.Eq (by grind) (by simp)
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by grind) (by simp)
       erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by simp)]
       apply SEqCast.of.SEq.Eq (by simp)
       rw [GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0.fin (i := i) (by grind) (by grind)]
@@ -70,7 +70,7 @@ private lemma main
     ·
       erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) _]
       ·
-        apply SEqCastS.of.SEq.Eq.Eq (by grind) (by grind)
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by grind) (by grind)
         erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by grind)]
         apply SEqCast.of.SEq.Eq (by grind)
         rw [GetResize.eq.Cast_ResizeGet.of.GtGet_0.GtVal_0.fin (i := i) (by grind) (by grind)]

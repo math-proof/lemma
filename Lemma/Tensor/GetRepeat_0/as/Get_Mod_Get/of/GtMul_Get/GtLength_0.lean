@@ -1,7 +1,7 @@
 import Instance.Data.Tensor.Tensor
 import Lemma.Tensor.LengthRepeat.eq.Mul_Get_0.of.GtLength_0
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
 import Lemma.Vector.GetFlatten_AddMul.eq.Get.of.Lt.Lt
 import Lemma.Vector.GetMap.eq.UFnGet.of.Lt
@@ -53,7 +53,7 @@ private lemma main
       apply TailSet_0.eq.Tail
     ·
       simp
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
         simp
       ·

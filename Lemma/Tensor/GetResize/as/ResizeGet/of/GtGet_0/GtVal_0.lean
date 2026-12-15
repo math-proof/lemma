@@ -4,7 +4,7 @@ import Lemma.List.ProdDrop.eq.Mul_ProdDrop_Add_1.of.GtLength
 import Lemma.Nat.DivAdd.eq.AddDivS.of.Dvd
 import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.ModAddMul.eq.Mod
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.DropTail.eq.Drop
 import Lemma.List.GetSet.eq.Get_0.of.Gt_0.GtLength_0
 import Lemma.List.HeadD.eq.Get_0.of.GtLength_0
@@ -69,7 +69,7 @@ private lemma main
       rw [SetTail.eq.TailSet.of.Gt_0 (by assumption)]
     ·
       simp
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
         simp
       ·

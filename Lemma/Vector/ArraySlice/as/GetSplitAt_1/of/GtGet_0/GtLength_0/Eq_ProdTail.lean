@@ -23,7 +23,7 @@ private lemma main
 -- proof
   intro h_i'
   have := GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0 h_s h_i v
-  apply SEq.of.SEq.SEq _ this
+  apply SEq.SEq.SEq _ this
   apply SEqArraySliceS.of.Eq.Eq <;>
     rw [h_n]
 
@@ -40,7 +40,7 @@ private lemma Fun
   SEq (Vector := fun k => Fin k → α) (v.array_slice (i * n) n) (v.splitAt 1)[i] := by
 -- proof
   intro h_i'
-  apply SEq.of.SEq.SEq (Vector := fun k => Fin k → α) _
+  apply SEq.SEq.SEq (V := fun k => Fin k → α) _
     ((GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0.fun)
       h_s
       h_i
@@ -50,4 +50,4 @@ private lemma Fun
 
 
 -- created on 2025-07-12
--- updated on 2026-12-12
+-- updated on 2026-12-15

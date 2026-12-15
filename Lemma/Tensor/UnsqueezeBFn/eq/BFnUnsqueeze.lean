@@ -9,12 +9,27 @@ private lemma main
   (f : α → α → α)
   (X : Tensor α s)
   (B : Tensor α [])
-  (dim : ℕ) :
+  (d : ℕ) :
 -- imply
-  (X.map (f · B.data[0])).unsqueeze dim = (X.unsqueeze dim).map (f · B.data[0]) := by
+  (X.map (f · B.data[0])).unsqueeze d = (X.unsqueeze d).map (f · B.data[0]) := by
 -- proof
   simp only [Tensor.unsqueeze]
   apply ReshapeBFn.eq.BFnReshape.of.Dvd
 
+@[path]
+private lemma ndarray
+-- given
+  (f : α → α → α)
+  (X : NDArray α s)
+  (B : NDArray α [])
+  (d : ℕ) :
+-- imply
+  (X.map (f · (B.data ⟨0, by simp⟩))).unsqueeze d =
+    (X.unsqueeze d).map (f · (B.data ⟨0, by simp⟩)) := by
+-- proof
+  simp only [NDArray.unsqueeze]
+  apply ReshapeBFn.eq.BFnReshape.of.Dvd.ndarray
+
 
 -- created on 2026-08-16
+-- updated on 2026-12-15

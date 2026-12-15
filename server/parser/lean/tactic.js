@@ -512,11 +512,13 @@ export class LeanTactic extends LeanTacticSyntax {
     }
 
     insert_only(caret) {
-        if (caret !== this.args[this.args.length - 1]) {
-            throw new Error(`LeanTactic.insert_only: unexpected for ${this.constructor.name}`);
+        const last = this.args[this.args.length - 1];
+        if (caret === last && caret instanceof L.LeanCaret) {
+            this.only = true;
+            return caret;
         }
-        this.only = true;
-        return caret;
+        // `first | … | simp only […]`: branch tactics are words, so `only` is just the next word.
+        return this.insert_word(caret, 'only');
     }
 
     insert_semicolon(caret) {
@@ -592,7 +594,7 @@ export class LeanTactic extends LeanTacticSyntax {
     }
 
     is_inline_tactic_block() {
-        return this.tacticName === 'repeat' || this.tacticName === 'try';
+        return this.tacticName === 'repeat' || this.tacticName === 'try' || this.tacticName === 'all_goals';
     }
 
     toJSON() {

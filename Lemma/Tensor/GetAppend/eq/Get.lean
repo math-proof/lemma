@@ -34,9 +34,9 @@ private lemma main
   unfold List.Vector.splitAt
   simp
   apply Eq.of.SEq
-  apply SEq.of.SEq.SEq (c := A.data.unflatten[i])
+  apply SEq.SEq.SEq (c := A.data.unflatten[i])
   ·
-    apply SEq.of.SEq.SEq (c := (A.data ++ B.data).array_slice (i * s.prod) s.prod)
+    apply SEq.SEq.SEq (c := (A.data ++ B.data).array_slice (i * s.prod) s.prod)
     ·
       rw [GetUnflatten.eq.Cast_ArraySlice.of.Lt (by linarith)]
       apply SEqCast.of.SEq.Eq
@@ -92,7 +92,7 @@ private lemma ndarray
     exact lt_of_lt_of_le hlt_m hmn
   have hprod : ((m + n) :: s).prod = (m :: s).prod + (n :: s).prod := by
     simp [List.prod_cons, Nat.add_mul]
-  change cast (congrArg (fun l => Fin l → α) hprod.symm) (Fin.append A.data B.data)
+  change cast (congrArg (fun l => Fin l → α) hprod.symm) (A.data ++ B.data)
       ⟨i.val * s.prod + k.val, hlt'⟩ =
     A.data ⟨i.val * s.prod + k.val, hlt⟩
   rw [cast_fin_apply]
@@ -101,7 +101,7 @@ private lemma ndarray
     apply Fin.ext
     rfl
   calc
-    _ = (Fin.append A.data B.data)[Fin.castAdd (n :: s).prod
+    _ = (A.data ++ B.data)[Fin.castAdd (n :: s).prod
         ⟨i.val * s.prod + k.val, hlt⟩] := by
       simp only [hidx]
     _ = A.data ⟨i.val * s.prod + k.val, hlt⟩ :=
@@ -110,4 +110,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-31
--- updated on 2026-12-07
+-- updated on 2026-12-15

@@ -10,7 +10,7 @@ import Lemma.Tensor.SEqUnsqueezeS.of.SEq.Eq
 import Def.Data.Tensor.Bmm
 import Def.Data.Tensor.Sum
 import Instance.Data.Vector.Basic.Dot
-open Bool Tensor
+open Bool Tensor Vector
 
 
 @[path]
@@ -61,7 +61,7 @@ private lemma resize
   apply SEqSumS.of.SEq.Eq (by simp [broadcast_shape])
   apply SEqMulS.of.SEq.SEq
   ·
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [broadcast_shape])
     apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
     apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])
@@ -69,7 +69,7 @@ private lemma resize
     apply SEqResizeS.of.SEq.Val.Eq (by grind) (by grind)
     rfl
   ·
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [broadcast_shape])
     apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
     apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])

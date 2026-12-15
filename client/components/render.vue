@@ -395,6 +395,24 @@ const self = new Vue({
             this.echo(module).catch(err => console.error('[echo]', err));
         }
 
+        if (!this.meta || typeof this.meta !== 'object' || Array.isArray(this.meta))
+            this.meta = {error: []};
+        else if (!Array.isArray(this.meta.error))
+            this.meta.error = [];
+        var {error} = this.meta;
+        var sorry = [];
+        for (var err of reversed(error)) {
+            var {line, col, info} = err;
+            if (info == "declaration uses `sorry`")
+                sorry.push(err);
+            else
+                this.highlight(line, col, info);
+        }
+        if (sorry.length) {
+            this._sorryErrors = sorry;
+            this.highlight_sorry_errors();
+        }
+
         var {hash} = location;
         if (hash) {
             hash = hash.slice(1).decodeURI();
@@ -419,25 +437,7 @@ where
                 }
             }
         }
-
-        if (!this.meta || typeof this.meta !== 'object' || Array.isArray(this.meta))
-            this.meta = {error: []};
-        else if (!Array.isArray(this.meta.error))
-            this.meta.error = [];
-        var {error} = this.meta;
-        var sorry = [];
-        for (var err of reversed(error)) {
-            var {line, col, info} = err;
-            if (info == "declaration uses `sorry`")
-                sorry.push(err);
-            else
-                this.highlight(line, col, info);
-        }
-        if (sorry.length) {
-            this._sorryErrors = sorry;
-            this.highlight_sorry_errors();
-        }
-        else if (!hash)
+        else if (!sorry.length)
             this.focus_main_proof_when_ready();
     },
 
@@ -594,8 +594,8 @@ order by depth desc`);
                 if (colPart != null && colPart !== "")
                     col = parseInt(colPart);
             } else if ((index = this.lemma.findIndex(lem => lem.name == linePart)) >= 0) {
-                // #lemmaName → name field, not proof[0]
-                line = this.indices2line([index, "name"]);
+                // #lemmaName → that lemma's name, selected and scrolled into view
+                return this.focus_lemma_name(index, tries);
             } else {
                 var [indices] = this.regexp2indices(linePart.replace(/\./g, "\\."));
                 if (!indices) {
@@ -648,6 +648,31 @@ order by depth desc`);
             }
 
             this.highlight(line, col, undefined, end);
+            return true;
+        },
+
+        focus_lemma_name(index, tries) {
+            if (this.selectedIndex?.array_assign && !this.selectedIndex.equals?.([index, 'name']))
+                this.selectedIndex.array_assign([index, 'name']);
+            var input = this.$el?.querySelector(`input[name="lemma[${index}][name]"]`);
+            if (!input) {
+                if (tries < 180) {
+                    this.$nextTick(() => {
+                        requestAnimationFrame(() => this.apply_location_hash(tries + 1));
+                    });
+                    return true;
+                }
+                return false;
+            }
+            // Select after this turn's patches. A class update or a later
+            // editor focus() would otherwise clear the range.
+            this.$nextTick(() => {
+                var el = this.$el?.querySelector(`input[name="lemma[${index}][name]"]`);
+                if (!el) return;
+                el.focus();
+                el.setSelectionRange(0, el.value.length);
+                (el.closest('div.lemma') || el).scrollIntoView({ block: 'center', inline: 'nearest' });
+            });
             return true;
         },
 
@@ -1119,6 +1144,15 @@ where
                     cm.addSelection({ line, ch : start}, { line, ch: stop });
                 }
             }
+            // #lemmaName already selected that name. A later error mark must
+            // not move the caret onto another editor.
+            var nameHash = false;
+            if (location.hash) {
+                var h = decodeURIComponent(location.hash.slice(1));
+                nameHash = h && h !== 'window.close' && !/^\d/.test(h) && !h.includes(':');
+            }
+            if (nameHash)
+                return;
             cm.focus();
             try {
                 cm.getWrapperElement()?.scrollIntoView({ block: "center", inline: "nearest" });

@@ -1,8 +1,8 @@
 import Instance.Data.Tensor.Tensor
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Bool.SEqCast.of.Eq
-import Lemma.Bool.SEq.of.SEq.SEq
-open Bool
+import Lemma.Vector.SEq.SEq.SEq
+open Bool Vector
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
   let X' : Tensor α s' := cast (by rw [h₀]) X
   have h_X : X' = cast (by rw [h₀]) X := rfl
   rw [← h_X] at h₁
-  apply SEq.of.SEq.SEq (SEq.of.Eq h₁)
+  apply SEq.SEq.SEq (SEq.of.Eq h₁)
   apply SEq.symm
   apply SEqCast.of.Eq h₀ X
 
@@ -35,10 +35,10 @@ private lemma ndarray
   let X' : NDArray α s' := cast (by rw [h₀]) X
   have h_X : X' = cast (by rw [h₀]) X := rfl
   rw [← h_X] at h₁
-  apply SEq.of.SEq.SEq (SEq.of.Eq h₁)
+  apply SEq.SEq.SEq (SEq.of.Eq h₁)
   apply SEq.symm
   apply SEqCast.of.Eq h₀ X
 
 
 -- created on 2025-06-29
--- updated on 2026-11-30
+-- updated on 2026-12-15

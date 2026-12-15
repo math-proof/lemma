@@ -1,4 +1,4 @@
-import Lemma.Bool.SEq.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataMul.eq.MulData
 import Lemma.Tensor.DataAppend.as.AppendDataS
@@ -33,7 +33,7 @@ private lemma scalar
 -- proof
   apply Eq.of.EqDataS
   apply Eq.of.SEq
-  apply SEq.of.SEq.SEq (c := (A.data ++ B.data) * c)
+  apply SEq.SEq.SEq (c := (A.data ++ B.data) * c)
   ·
     rw [DataMul.eq.MulData]
     exact SEqMulS.of.SEq (DataAppend.as.AppendDataS A B) c
@@ -102,4 +102,4 @@ private lemma ndarray
 
 
 -- created on 2021-12-30
--- updated on 2026-12-13
+-- updated on 2026-12-15

@@ -1,5 +1,5 @@
-import Lemma.Bool.SEq.of.SEq.SEq
-import Lemma.Bool.SEqBFnS.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq.SEqBFnS
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataMul.eq.MulDataS
 import Lemma.Tensor.DataAppend.as.AppendDataS
@@ -38,10 +38,10 @@ private lemma main
 -- proof
   apply Eq.of.EqDataS
   apply Eq.of.SEq
-  apply SEq.of.SEq.SEq (c := (A.data ++ B.data) * (C.data ++ D.data))
+  apply SEq.SEq.SEq (c := (A.data ++ B.data) * (C.data ++ D.data))
   ·
     rw [DataMul.eq.MulDataS]
-    apply SEqBFnS.of.SEq.SEq
+    apply SEq.SEq.SEq.SEqBFnS
       (DataAppend.as.AppendDataS A B)
       (DataAppend.as.AppendDataS C D)
       (fun {n} (x y : List.Vector α n) => x * y)
@@ -81,4 +81,4 @@ private lemma ndarray
 
 
 -- created on 2023-06-08
--- updated on 2026-12-13
+-- updated on 2026-12-15

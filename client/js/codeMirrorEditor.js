@@ -1128,7 +1128,9 @@ where name REGEXP '^[\\\\p{Script=Greek}a-zA-Z][0-9]$'`;
 
         //this.editor.setSize('auto', 'auto');
         
-        if (this.focus)
+        // A #lemmaName anchor selects that name. Editors mount after the
+        // anchor (ensureCodeMirror is async) and must not take the selection.
+        if (this.focus && !location.hash)
         	this.editor.focus();
         
 		// Get the editor's wrapper element

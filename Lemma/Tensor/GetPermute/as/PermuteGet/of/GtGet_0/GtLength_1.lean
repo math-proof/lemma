@@ -1,6 +1,6 @@
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.ProdDrop.eq.MulProdS
 import Lemma.List.Prod.eq.MulProdS
 import Lemma.List.ProdPermute.eq.Prod
@@ -54,7 +54,7 @@ private lemma main
       ·
         simp
         rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (by simp; omega) (X.permute ⟨1, h⟩ d) ⟨k, by rwa [GetPermute.eq.Get.of.Gt (by simp)]⟩]
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp
         ·

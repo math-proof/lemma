@@ -1,7 +1,7 @@
 import Def.Data.Vector.Functions
-import Def.LinearAlgebra.Matrix.HStack
+import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.FunctionFin_Real.Matrix_Fin_Real
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin

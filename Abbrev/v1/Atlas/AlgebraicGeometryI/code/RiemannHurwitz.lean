@@ -17,7 +17,7 @@ public import Mathlib.RingTheory.Algebraic.Integral
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.NakayamaApplications
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NakayamaApplications
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannRochGeneral
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRochGeneral
 
 

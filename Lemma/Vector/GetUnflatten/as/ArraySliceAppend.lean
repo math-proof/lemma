@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.Bool.SEq.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
 import Lemma.Vector.Unflatten.eq.AppendUnflattenS.of.SEq_Append
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
@@ -23,12 +23,12 @@ private lemma main
   have h_ab : ab ≃ a ++ b := by
     simp [ab]
     apply SEqCast.of.Eq h_prod
-  apply SEq.of.SEq.SEq (c := ab.unflatten[i])
+  apply SEq.SEq.SEq (c := ab.unflatten[i])
   ·
     rw [Unflatten.eq.AppendUnflattenS.of.SEq_Append h_ab]
     rw [GetAppend.eq.Get]
   ·
-    apply SEq.of.SEq.SEq (c := ab.array_slice (i * k) k)
+    apply SEq.SEq.SEq (c := ab.array_slice (i * k) k)
     ·
       apply SEqArraySliceS.of.SEq.Eq.Eq rfl rfl ∘ SEq_Cast.of.SEq.Eq (by assumption) ∘ SEq.of.Eq
       rfl
@@ -68,4 +68,4 @@ private lemma Fun
 
 
 -- created on 2025-07-15
--- updated on 2026-12-09
+-- updated on 2026-12-15

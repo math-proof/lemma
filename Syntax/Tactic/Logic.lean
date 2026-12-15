@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Tactic
-public import Lemma.Bool.Or.of.Or.Imp
+public import Lemma.Bool.Or.Or
 public import Lemma.Bool.And.of.And.Imp
 public import Lemma.Bool.Imp.is.ImpNotS
 public import Lemma.Bool.Imp.Imp

@@ -28,16 +28,16 @@ private lemma main
   induction d generalizing X s with
   | zero =>
     have h := Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by simpa) (X.repeat ⟨0, h_s⟩ n)
-    apply SEq.of.SEq.SEq h
+    apply SEq.SEq.SEq h
     have h := Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by simp [LtMod.of.Lt_Mul h_i]) X (i := i % s[0])
-    apply SEq.of.SEq.SEq h
+    apply SEq.SEq.SEq h
     apply GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.fin
     assumption
   | succ d ih =>
     rw [Select.eq.Cast_OfVectorMapToVector.of.GtVal_0 (by grind)]
     conv_rhs => rw [Select.eq.Cast_OfVectorMapToVector.of.GtVal_0 (by grind)]
     simp
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
@@ -78,7 +78,7 @@ private lemma main
           have ih := ih X[t]
           simp only [GetElem.getElem] at ih ⊢
           simp only [h_fin', h_fin]
-          apply SEq.symm ∘ SEq.of.SEq.SEq ih.symm
+          apply SEq.symm ∘ SEq.SEq.SEq ih.symm
           rw [SelectCast.eq.Cast_Select.of.Eq (by simp) ((X.get ⟨t, by assumption⟩).repeat ⟨d, by simpa⟩ n) ⟨d, by simpa⟩ ⟨i, by simpa⟩]
           apply SEqCast.of.Eq
           simp
@@ -88,4 +88,4 @@ private lemma main
 
 
 -- created on 2025-10-05
--- updated on 2026-10-26
+-- updated on 2026-12-15

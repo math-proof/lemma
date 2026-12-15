@@ -8,7 +8,7 @@ public import Theorem.Algebra.Power.Part2
 public import Def.Data.List.List.Basic
 public import Def.Data.Vector.Basic.Part2
 public import Lean.Elab.Term
-public import Class.Data.Vector.Basic
+public import Class.Dot.Type.Type.OutParamType
 public import Notation.Data.Dot
 public import Instance.Data.Vector.Basic.Arithmetic
 

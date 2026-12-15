@@ -46,7 +46,7 @@ function renderLatex(el, latex) {
 // script setup re-runs per instance; keep one gate so only the first <a> auto-focuses.
 const focusGate = Vue.searchLinkFocus ??= { already: false };
 
-const props = defineProps(['data']);
+const props = defineProps(['data', 'searchMode']);
 
 const self = new Vue({
 	props,
@@ -69,6 +69,8 @@ const self = new Vue({
 		href() {
 			var {line, module, section, lemmaId, latexId} = this.data;
 			var href = `?lemma=${module}`;
+			if (this.searchMode == 'nlp')
+				return href;
 			if (section && lemmaId != null && latexId != null)
 				href += `#${lemmaId}:${section}:${latexId}`;
 			else if (line)

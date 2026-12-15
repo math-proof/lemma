@@ -1,4 +1,4 @@
-import Lemma.Bool.SEq.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
 import Lemma.Vector.GetUnflatten.as.ArraySlice
 import Lemma.Vector.SEqArraySliceS.of.SEq.Eq.Eq
 import Instance.HEqual.FunctionFin.FunctionFin
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   v'.unflatten[i] ≃ v.array_slice (i * n) n := by
 -- proof
-  apply SEq.of.SEq.SEq (c := v'.array_slice (i * n) n)
+  apply SEq.SEq.SEq (c := v'.array_slice (i * n) n)
   ·
     apply GetUnflatten.as.ArraySlice
   ·
@@ -31,7 +31,7 @@ private lemma Fun
 -- imply
   v'.unflatten[i] ＝ v.array_slice (i * n) n := by
 -- proof
-  apply SEq.of.SEq.SEq (Vector := fun k => Fin k → α)
+  apply SEq.SEq.SEq (V := fun k => Fin k → α)
     (c := v'.array_slice (i * n) n)
   ·
     apply GetUnflatten.as.ArraySlice.fun
@@ -41,4 +41,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-12-07
+-- updated on 2026-12-15

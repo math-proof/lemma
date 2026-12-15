@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.GetSet.eq.Get_0.of.Gt_0.GtLength_0
 import Lemma.List.ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength
 import Lemma.List.ProdTailSet.eq.Mul_ProdTailDrop.LtLength_0.Gt_0
@@ -45,7 +45,7 @@ private lemma main
   ·
     rw [GetMap.eq.UFnGet.of.Lt.fin]
     apply SEq.of.SEqDataS.Eq (by simp_all)
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp
     ·

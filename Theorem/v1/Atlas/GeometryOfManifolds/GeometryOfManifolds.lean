@@ -13,7 +13,7 @@ public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.CotangentBundleBridge
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.Counterexamples
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialForms
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DifferentialFormsBridge
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DolbeaultHodgeMathlib
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.DolbeaultHodgeMathlib
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DonaldsonApproxHolomorphic
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.DonaldsonHolomorphicApprox
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityBridge

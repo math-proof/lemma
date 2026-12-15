@@ -201,7 +201,11 @@ export class LeanAssign extends LeanBinary {
         // `· obtain p :=\n  term` — the value is a later line, aligned with the tactic.
         if (rhs instanceof L.LeanBy || rhs instanceof L.LeanCalc || this.parent instanceof L.LeanTactic) {
             const lhsEnd = Lean.lastSourceLine(this.lhs);
-            if (lhsEnd >= 0 && typeof rhs.line === 'number' && rhs.line > lhsEnd) return '\n';
+            const opLine =
+                typeof this.opLeadIndent === 'number' && typeof this._birthLine === 'number'
+                    ? this._birthLine
+                    : lhsEnd;
+            if (opLine >= 0 && typeof rhs.line === 'number' && rhs.line > opLine) return '\n';
         }
         if (
             rhs instanceof L.Lean_blacktriangleright &&
@@ -212,7 +216,11 @@ export class LeanAssign extends LeanBinary {
         }
         // `have h :=\n  term <| by` — the value starts on the next line.
         const lhsEnd = Lean.lastSourceLine(this.lhs);
-        if (lhsEnd >= 0 && typeof rhs?.line === 'number' && rhs.line > lhsEnd) return '\n';
+        const opLine =
+            typeof this.opLeadIndent === 'number' && typeof this._birthLine === 'number'
+                ? this._birthLine
+                : lhsEnd;
+        if (opLine >= 0 && typeof rhs?.line === 'number' && rhs.line > opLine) return '\n';
         return ' ';
     }
 
@@ -240,6 +248,9 @@ export class LeanAssign extends LeanBinary {
 
     strFormat() {
         const sep = this.sep();
+        if (typeof this.opLeadIndent === 'number') {
+            return `%s\n${' '.repeat(this.opLeadIndent)}${this.operator}${sep}%s`;
+        }
         return `%s ${this.operator}${sep}%s`;
     }
 

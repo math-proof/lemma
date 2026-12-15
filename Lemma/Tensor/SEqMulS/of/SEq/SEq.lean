@@ -1,6 +1,6 @@
-import Lemma.Bool.SEqBFnS.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq.SEqBFnS
 import Instance.Data.Tensor.Defs.Part2
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   A * B ≃ A' * B' :=
 -- proof
-  SEqBFnS.of.SEq.SEq h_A h_B (· * ·)
+  SEq.SEq.SEq.SEqBFnS h_A h_B (· * ·)
 
 @[path]
 private lemma ndarray
@@ -28,8 +28,8 @@ private lemma ndarray
   SEq (Vector := fun k => Fin k → α) (A * B).data (A' * B').data := by
 -- proof
   change Function.SEq (A.data * B.data) (A'.data * B'.data)
-  exact SEqBFnS.of.SEq.SEq h_A h_B (· * ·)
+  exact SEq.SEq.SEq.SEqBFnS h_A h_B (· * ·)
 
 
 -- created on 2025-12-01
--- updated on 2026-12-11
+-- updated on 2026-12-15

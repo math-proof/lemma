@@ -27,7 +27,7 @@ private lemma main
   rw [h_data]
   apply EqCast.of.SEq
   have := ArraySlice.as.GetSplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail (s := s₀ :: s) (n := s.prod) (i := i) (by simp_all) (by simp_all) (by simp_all) data
-  apply SEq.of.SEq.SEq this
+  apply SEq.SEq.SEq this
   erw [GetCast_Map.eq.UFnGet.of.Eq.Lt.fin (by grind) (by simp)]
   simp [GetElem.getElem]
   rfl
@@ -48,4 +48,4 @@ private lemma ndarray
 
 
 -- created on 2025-05-06
--- updated on 2026-12-14
+-- updated on 2026-12-15

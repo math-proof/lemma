@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.Int.OfNat.eq.Cast
@@ -47,7 +47,7 @@ private lemma main
     have h_s := Gt_0 d
     rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
     rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨i, by simp [GetPermute__Neg.eq.Get]⟩) (by simpa)]
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
     ·

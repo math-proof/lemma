@@ -10,7 +10,7 @@ import Lemma.Tensor.GetSelect_1.as.Get.of.Lt.GtGet_0.GtLength_0
 import Lemma.Tensor.GetSum_2.eq.SumGet__1
 import Lemma.Tensor.SEqRepeatS.of.SEq
 import Instance.Data.Vector.Basic.Dot
-open Bool List Tensor
+open Bool List Tensor Vector
 set_option maxHeartbeats 500000
 attribute [local irreducible] List.prod
 
@@ -36,22 +36,22 @@ private lemma main
   apply SEqMulS.of.SEq.SEq
   <;> erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (s' := [1, k', k ⊔ n']) (i := ⟨0, by grind⟩) (by grind) (by grind)]
   <;> conv_lhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (s' := [n, k', k ⊔ n']) (i := ⟨i, by grind⟩) (by grind) (by grind)];
-  <;> apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+  <;> apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
   ·
     erw [GetRepeat.eq.Cast_RepeatGet.of.GtGet_0.GtVal_0.fin (by grind) (by grind)]
     conv_rhs => erw [GetRepeat.eq.Cast_RepeatGet.of.GtGet_0.GtVal_0.fin (by grind) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqRepeatS.of.SEq
     erw [GetUnsqueeze.eq.Cast_UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0.fin (by grind) (by grind) (by grind)]
     conv_rhs => erw [GetUnsqueeze.eq.Cast_UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0.fin (by grind) (by grind) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqUnsqueezeS.of.SEq
     erw [EqGetUnsqueeze_0.fin]
     apply GetResize.as.ResizeGet.of.GtGet_0.GtVal_0 (by grind) (by grind)
   ·
     erw [GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin (by grind) (by grind)]
     conv_rhs => erw [GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin (by grind) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     erw [Tensor.EqGetUnsqueeze_0.fin]
     erw [Tensor.EqGetUnsqueeze_0.nat.fin]
     rfl

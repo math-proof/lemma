@@ -4,7 +4,7 @@ module
 public import Mathlib.Tactic.IntervalCases
 public import Mathlib.Tactic.NormNum
 public import Def.NumberTheory.HighlyComposite
-public import Theorem.Nat.HighlyComposite
+public import Lemma.Nat.HighlyComposite
 
 public section
 

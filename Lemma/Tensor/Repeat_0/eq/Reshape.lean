@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Reshape
 import Def.Data.Tensor.Repeat
 import Def.Data.Tensor.Prod
@@ -31,7 +31,7 @@ private lemma main
     rwa [Set_0.eq.Cons_Tail.of.GtLength_0]
   ·
     simp
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp
       rw [ProdSet__Mul_Get.eq.Mul_Prod.of.GtLength]

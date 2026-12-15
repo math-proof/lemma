@@ -1,6 +1,6 @@
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Int.OfNat.eq.Cast
 import Lemma.List.Append_TakeDrop.eq.Take.of.Ge
 import Lemma.List.EraseIdxPermute__Neg.eq.EraseIdx.of.Ge
@@ -186,7 +186,7 @@ private lemma main
           rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
           conv_rhs => rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
           simp
-          apply SEqCastS.of.SEq.Eq.Eq
+          apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
           ·
             simp [List.Vector.length]
             have := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength (s := (s.take (s.length - (d + 1)) ++ (s.drop (s.length - (d + 1))).rotate ((d + 1) ⊓ s.length - 1))) (d := ↑i - d) (i := t) (by simp; omega) (by simp)

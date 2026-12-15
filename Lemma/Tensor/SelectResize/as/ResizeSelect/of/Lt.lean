@@ -1,7 +1,7 @@
 import Lemma.List.AddMul_ProdDrop.lt.ProdDrop.of.GtProdDrop_Succ.GtGet.Gtlength
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.ProdTakeSet.eq.MulProdSetTake.of.Ne.GtLength
 import Lemma.List.EraseIdxSet.eq.SetEraseIdx.of.Lt
 import Lemma.List.GetSet.eq.Get.of.Lt.GtLength
@@ -49,7 +49,7 @@ private lemma main
     rw [List.ProdTakeMapCast.eq.ProdTake] at h_length_slice
     simp at h_length_slice
     have h_prod_set := ProdSet.eq.MulProd_Mul_Prod.of.GtLength (s := s.eraseIdx d) (i := k) (by grind) n
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp [← h_length_slice]
     ·

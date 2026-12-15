@@ -1,8 +1,8 @@
 import Lemma.Bool.SEq.is.Eq
 import Lemma.Fin.EqCastCongrArgFin.Eq
-import Lemma.Bool.SEq.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
 import Lemma.Nat.HEq.Eq_Cast
-open Bool Fin Nat
+open Bool Fin Nat Vector
 
 
 @[path]
@@ -39,4 +39,4 @@ private lemma Fun
 
 
 -- created on 2025-07-07
--- updated on 2026-12-14
+-- updated on 2026-12-15

@@ -1,0 +1,19 @@
+import Lemma.Bool.OrOr.is.Or_Or
+import Lemma.Bool.AndOr.is.OrAndS
+open Bool
+
+
+@[path]
+private lemma main
+-- given
+  (h : (p ∧ c) ∨ (q ∧ c) ∨ r) :
+-- imply
+  (p ∨ q) ∧ c ∨ r := by
+-- proof
+  rw [Or_Or.is.OrOr] at h
+  simp only [OrAndS.is.AndOr] at h
+  assumption
+
+
+-- created on 2018-01-15
+-- updated on 2026-12-15

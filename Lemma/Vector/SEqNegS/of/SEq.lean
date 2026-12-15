@@ -1,6 +1,5 @@
-import Instance.Data.Vector.Basic.Arithmetic
 import Lemma.Bool.SEqUFnS.of.SEq
-import Theorem.Data.Vector.Basic
+import Instance.Data.Vector.Basic.Arithmetic
 open Bool
 
 
@@ -22,12 +21,12 @@ private lemma Fun
   {x : Fin n → α}
   {y : Fin n' → α}
 -- given
-  (h : x ≃ y) :
+  (h : SEq (Vector := fun k => Fin k → α) x y) :
 -- imply
-  -x ≃ -y := by
+  SEq (Vector := fun k => Fin k → α) (-x) (-y) := by
 -- proof
   apply SEqUFnS.of.SEq h
 
 
 -- created on 2025-12-04
--- updated on 2026-11-29
+-- updated on 2026-12-15

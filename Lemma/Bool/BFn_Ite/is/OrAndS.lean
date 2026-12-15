@@ -5,7 +5,7 @@ import Initialize.Tactic.Attr.Basic
 attribute generated:
 - [path](?lemma=Bool.BFn_Ite.is.OrAndS)
 - [comm](?lemma=Bool.OrAndS.is.BFn_Ite)
-- [mp](?lemma=Bool.OrAndS.of.BFn_Ite)
+- [mp](?lemma=Bool.And_Eq.ou.AndNot_Eq.Eq_Ite)
 - [mpr](?lemma=Bool.BFn_Ite.of.OrAndS)
 -/
 @[path, comm, mp, mpr]
@@ -25,4 +25,4 @@ private lemma main
 
 
 -- created on 2025-01-12
--- updated on 2026-10-26
+-- updated on 2026-12-15

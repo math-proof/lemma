@@ -22,12 +22,12 @@ private lemma Fun
   {x : Fin n → α}
   {y : Fin n' → α}
 -- given
-  (h : x ≃ y) :
+  (h : SEq (Vector := fun k => Fin k → α) x y) :
 -- imply
-  exp x ≃ exp y := by
+  SEq (Vector := fun k => Fin k → α) (exp x) (exp y) := by
 -- proof
   apply SEqUFnS.of.SEq h
 
 
 -- created on 2025-12-04
--- updated on 2026-11-29
+-- updated on 2026-12-15

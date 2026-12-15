@@ -3,7 +3,7 @@ import Lemma.Nat.AddSub.eq.Sub_Sub.of.Ge.Ge
 import Lemma.Tensor.Tensordot.of.SEq.SEq
 import Lemma.Tensor.ResizeCast.as.Resize.of.Eq
 import Lemma.Tensor.SEqResize.of.Eq_Get
-open Bool List Nat Tensor
+open Bool List Nat Tensor Vector
 
 
 @[path, cast]
@@ -45,7 +45,7 @@ private lemma main
       simp
       apply Tensordot.of.SEq.SEq
       ·
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp
         ·
@@ -65,7 +65,7 @@ private lemma main
           ·
             rw [EqAppendTake__ListGet.of.GeLength_2 (by grind)]
       ·
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp
         ·

@@ -1,7 +1,7 @@
-import Lemma.Bool.SEqBFnS.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq.SEqBFnS
 import Instance.Data.Vector.Vector
 import Instance.HEqual.FunctionFin.FunctionFin
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -15,7 +15,7 @@ private lemma main
 -- imply
   a * b ≃ a' * b' :=
 -- proof
-  SEqBFnS.of.SEq.SEq h_a h_b (· * ·)
+  SEq.SEq.SEq.SEqBFnS h_a h_b (· * ·)
 
 @[path]
 private lemma Fun
@@ -35,4 +35,4 @@ private lemma Fun
 
 
 -- created on 2026-07-11
--- updated on 2026-12-07
+-- updated on 2026-12-15

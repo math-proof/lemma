@@ -1,7 +1,7 @@
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.FlattenCast.as.Flatten.of.Eq.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
@@ -29,7 +29,7 @@ private lemma main
   ·
     simp [h_take, h_drop]
   ·
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp
     ·

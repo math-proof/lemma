@@ -11,7 +11,7 @@ import Lemma.Tensor.GetUnsqueeze.as.UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0
 import Lemma.Tensor.Resize_0.as.AppendCast_Repeat_0.of.GtLength_0
 import Lemma.Tensor.SEq0S.of.Eq
 import Lemma.Tensor.UnsqueezeCast.as.Unsqueeze.of.Eq
-open Bool List Nat Tensor
+open Bool List Nat Tensor Vector
 set_option maxHeartbeats 500000
 
 
@@ -36,7 +36,7 @@ private lemma main
     conv_lhs => erw [Resize_0.eq.Cast_AppendCast_Repeat_0.of.GtLength_0 (by grind)]
     conv_lhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (s' := (s.insertIdx d 1).set 0 n) (i := ⟨i, by simpa [h_InsertIdx, EqAddMulDiv]⟩) (by grind) (by simp [h_InsertIdx, EqAddMulDiv])]
     conv_rhs => erw [GetUnsqueeze.eq.Cast_UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0.fin (by grind) (by grind) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp [EqAddMulDiv]
       rw [TailSet_0.eq.Tail]
@@ -51,7 +51,7 @@ private lemma main
         rw [GetAppend.eq.Get.of.Lt.fin (by simpa [h_InsertIdx])]
         conv_lhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (s' := n / (s.insertIdx d 1)[0]'(by grind) * (s.insertIdx d 1)[0]'(by grind) :: (s.insertIdx d 1).tail) (i := ⟨i, by grind⟩) (by grind) (by simp [h_InsertIdx])]
         conv_rhs => erw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq (by rw [EqAddMulDiv, Set_0.eq.Cons_Tail.of.GtLength_0 (h := by grind)])]
-        apply SEqCastS.of.SEq.Eq.Eq (by simp [h_InsertIdx])
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [h_InsertIdx])
         ·
           congr 1
           simp [TailSet_0.eq.Tail]
@@ -61,7 +61,7 @@ private lemma main
           conv_rhs => erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (s' := (n / s[0] * s[0] :: s.tail)) (i := ⟨i, by grind⟩) (by grind) (by rw [Set_0.eq.Cons_Tail.of.GtLength_0 (h := by grind)]; grind)]
           rw [GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin]
           conv_rhs => erw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq (by rw [Set_0.eq.Cons_Tail.of.GtLength_0 (h := by grind)]; grind)]
-          apply SEqCastS.of.SEq.Eq.Eq (by simp [h_InsertIdx])
+          apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [h_InsertIdx])
           ·
             simp [TailSet_0.eq.Tail]
           ·
@@ -69,7 +69,7 @@ private lemma main
             rw [GetUnsqueeze.eq.Cast_UnsqueezeGet.of.GtGet_0.Gt_0.GtLength_0.fin (by grind) h_d (Nat.mod_lt i.val (Gt_0.of.GtMul (Nat.zero_lt_of_lt h_lt)))]
             rw [GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin (by grind) (by grind)]
             conv_rhs => erw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq (by rw [Set_0.eq.Cons_Tail.of.GtLength_0 (by grind)]; grind)]
-            apply SEqCastS.of.SEq.Eq.Eq (by simp [h_InsertIdx]) (by rw [Set_0.eq.Cons_Tail.of.GtLength_0 (by grind)]; grind) (by rfl)
+            apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [h_InsertIdx]) (by rw [Set_0.eq.Cons_Tail.of.GtLength_0 (by grind)]; grind) (by rfl)
             grind
           ·
             grind

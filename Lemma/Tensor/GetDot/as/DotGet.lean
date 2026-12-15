@@ -10,7 +10,7 @@ import Lemma.Tensor.GetTensordot.as.MatmulGet.of.GtLength_0
 import Lemma.Tensor.SEqMatmulS.of.SEq.SEq.Eq.Eq
 import Lemma.Tensor.Tensordot.as.Matmul
 import Instance.Data.Vector.Basic.Dot
-open Bool List Tensor
+open Bool List Tensor Vector
 set_option maxHeartbeats 500000
 
 
@@ -97,7 +97,7 @@ private lemma tail
   have hbatch : 0 < batch.length := by simp [sX, batch]
   erw [GetTensordot.eq.Cast_MatmulGet.of.GtLength_0.fin hbatch _ _ ⟨i, by simp [sX, batch]⟩]
   simp [Tensordot.eq.Cast_Matmul]
-  apply SEqCastS.of.SEq.Eq.Eq
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
   ·
     exact cast_tail batch m k' hbatch
   ·
@@ -106,7 +106,7 @@ private lemma tail
     repeat simp_all
   ·
     apply SEqMatmulS.of.SEq.SEq.Eq.Eq (by simp [sX, sXi, m, mi]) (by rfl) (by simp [sX, batch])
-    apply SEqCastS.of.SEq.Eq.Eq (by simp [sX, batch]) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [sX, batch]) (by simp)
     dsimp only [Xr]
     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i.val, by simp [sX, batch]⟩) (by simp) hXr]
     apply SEqCast.of.SEq.Eq (by simp [sX, batch])
@@ -219,7 +219,7 @@ private lemma une
                     have h_cons := Cons_Append_List.eq.AppendTake_Length s s₀ k k
                     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨i, by grind⟩) (by grind) (by simpa)]
                     simp
-                    apply SEqCastS.of.SEq.Eq.Eq (by simpa) (by simpa) (by rfl)
+                    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simpa) (by simpa) (by rfl)
                 ·
                   rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.right.fin (by simp) (by simp)]
                   apply SEqCast.of.SEq.Eq (by simp)

@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Reshape
 import Def.Data.Tensor.Prod
 import Lemma.List.EqProd_0.is.In0
@@ -33,7 +33,7 @@ private lemma main
     simp
     rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨i, by grind⟩)]
     ·
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
         simp
       ·

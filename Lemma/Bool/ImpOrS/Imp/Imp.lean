@@ -28,7 +28,7 @@ private lemma main
   rw [And_And.is.AndAnd] at this
   rw [AndOr.is.OrAndS] at this
   simp at this
-  have := OrAndS.of.And_Or this.1 this.2
+  have := OrAndS.is.And_Or.mpr ⟨this.1, this.2⟩
   rw [And.comm (b := p₀)] at this
   rw [And_And.is.AndAnd] at this
   rw [And_And.is.AndAnd] at this
@@ -43,4 +43,4 @@ private lemma main
 
 
 -- created on 2018-02-09
--- updated on 2025-04-12
+-- updated on 2026-12-15

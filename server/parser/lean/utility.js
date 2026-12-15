@@ -289,12 +289,13 @@ export function LeanGetElemBase(Base) {
             if (!(prop instanceof LeanProperty)) return false;
             if (prop.is_space_separated()) return true;
             const spec = this.propertyGetElemLatex(null, '');
-            return spec != null && (spec.format.match(/%s/g) || []).length === 1;
+            return spec != null && (prop.latexFormat().match(/%s/g) || []).length === 1;
         }
 
         /**
-         * `θ.f[i]` — index belongs on `θ`, not as a subscript of the already-rendered `θ.f`.
-         * Uses `f`'s own property LaTeX, with the first argument replaced by `θ_i`.
+         * `x.f[i]` indexes the result of method `f`, not its receiver: `(f x)[i]`.
+         * Uses `f`'s own property LaTeX and appends the index as a subscript on
+         * the whole method application.
          */
         propertyGetElemLatex(syntax, indexLatex) {
             const {LeanProperty, LeanToken} = Lean.classes;
@@ -303,8 +304,10 @@ export function LeanGetElemBase(Base) {
             const fmt = prop.latexFormat();
             const args = prop.latexArgs(syntax);
             if (!args.length || !fmt.includes('%s')) return null;
-            args[0] = `{${prop.lhs.toLatex(syntax)}}_{${indexLatex}}`;
-            return {format: fmt, args};
+            return {
+                format: `{\\left(${fmt}\\right)}_{%s}`,
+                args: [...args, indexLatex],
+            };
         }
 
         push_left(funcName, prevToken) {

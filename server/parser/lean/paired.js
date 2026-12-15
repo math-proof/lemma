@@ -864,6 +864,18 @@ export class LeanParenthesis extends LeanPairedGroup {
             const matmulPri = L.LeanMatMul?.input_priority ?? 70;
             return childPri <= matmulPri;
         }
+        // `(a + b : T) i` / `f (a + b : T) i`: application juxtaposition binds
+        // tighter than arithmetic, so without the pair the arguments would
+        // spread into the sum (`a + b i`).
+        if (p instanceof L.LeanArgsSpaceSeparated) return true;
+        // `(a + b : T)[i]`: the subscript must apply to the whole sum, not
+        // only its last summand.
+        if (
+            (p instanceof L.LeanGet ||
+                p instanceof L.LeanGetElemQue ||
+                p instanceof L.LeanGetElemQuote) &&
+            p.args?.[0] === this
+        ) return true;
         return false;
     }
 

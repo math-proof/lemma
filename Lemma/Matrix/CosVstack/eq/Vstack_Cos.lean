@@ -1,4 +1,4 @@
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.Data.Fin.Trigonometric
 import Syntax.LinearAlgebra.Matrix.Pow
 open Matrix

@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Def.NumberTheory.DirichletCharacter.Quadratic
 public import Theorem.Nat.DirichletCharacter.Quadratic
-public import Theorem.Nat.DirichletCharacter.QuadraticCharacterAux
+public import Lemma.Nat.DirichletCharacter.QuadraticCharacterAux
 
 public section
 

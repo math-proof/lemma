@@ -1,16 +1,13 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.NumberTheory.HighlyComposite
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.NumberTheory.HighlyComposite
 open Nat
 
-
-namespace Nat
 
 /--
 [IsHighlyComposite.factorization_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HighlyComposite.lean)
 -/
-@[path]
-lemma IsHighlyComposite.factorization_antitone
+public abbrev Nat.IsHighlyComposite.factorization_antitone
   {H p q : ℕ}
 -- given
   (hH : H.IsHighlyComposite)
@@ -112,15 +109,11 @@ lemma IsHighlyComposite.factorization_antitone
   rw [hCard_eq] at hlt_card
   exact Nat.lt_irrefl _ hlt_card
 
-end Nat
-
-namespace Nat
 
 /--
 [IsHighlyComposite.dvd_of_prime_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HighlyComposite.lean)
 -/
-@[path]
-lemma IsHighlyComposite.dvd_of_prime_le
+public abbrev Nat.IsHighlyComposite.dvd_of_prime_le
   {H p q : ℕ}
 -- given
   (hH : H.IsHighlyComposite)
@@ -132,14 +125,46 @@ lemma IsHighlyComposite.dvd_of_prime_le
   p ∣ H := by
 -- proof
   have hHne0 : H ≠ 0 := Nat.ne_of_gt hH.1
-  have hAnt := hH.factorization_antitone hp hq hpq
-  have hq_le : 1 ≤ H.factorization q :=
-    (Nat.Prime.dvd_iff_one_le_factorization hq hHne0).mp hqH
-  have hp_le : 1 ≤ H.factorization p := hq_le.trans hAnt
-  exact (Nat.Prime.dvd_iff_one_le_factorization hp hHne0).mpr hp_le
+  exact (Nat.Prime.dvd_iff_one_le_factorization hp hHne0).mpr
+    (((Nat.Prime.dvd_iff_one_le_factorization hq hHne0).mp hqH).trans
+      (hH.factorization_antitone hp hq hpq))
 
-end Nat
+
+/--
+[IsHighlyComposite.factorization_antitone](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HighlyComposite.lean)
+-/
+@[path]
+private lemma main
+  {H p q : ℕ}
+-- given
+  (h₀ : H.IsHighlyComposite)
+  (h₁ : p.Prime)
+  (h₂ : q.Prime)
+  (h₃ : p ≤ q) :
+-- imply
+  H.factorization q ≤ H.factorization p :=
+-- proof
+  Nat.IsHighlyComposite.factorization_antitone
+    (H := H) (p := p) (q := q) h₀ h₁ h₂ h₃
+
+/--
+[IsHighlyComposite.dvd_of_prime_le](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/HighlyComposite.lean)
+-/
+@[path]
+private lemma dvd_of_prime_le
+  {H p q : ℕ}
+-- given
+  (h₀ : H.IsHighlyComposite)
+  (h₁ : p.Prime)
+  (h₂ : q.Prime)
+  (h₃ : p ≤ q)
+  (h₄ : q ∣ H) :
+-- imply
+  p ∣ H :=
+-- proof
+  Nat.IsHighlyComposite.dvd_of_prime_le
+    (H := H) (p := p) (q := q) h₀ h₁ h₂ h₃ h₄
 
 
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-15

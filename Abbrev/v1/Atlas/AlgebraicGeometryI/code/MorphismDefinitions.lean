@@ -16,7 +16,7 @@ public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.RingTheory.QuasiFinite.Basic
 public import Mathlib.Order.KrullDimension
 public import Mathlib.RingTheory.KrullDimension.Basic
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
 @[expose] public section
 
 open PrimeSpectrum

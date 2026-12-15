@@ -76,13 +76,13 @@ private lemma main
     have h_eq := TailEraseIdx.eq.EraseIdxTail.of.Gt_0.Lt_SubLength h_s h_d
     have h := Keepdim.as.RepeatUnsqueeze (cast (congrArg (Tensor α) h_eq) (X.get ⟨i, h_i⟩)) (d := ⟨d - 1, h_lt_length_tail⟩)
     simp at h
-    apply SEq.of.SEq.SEq _ h
+    apply SEq.SEq.SEq _ h
     rw [GetTail.eq.Get_Add_1.of.GtLengthTail h_lt_length_tail]
     rw [UnsqueezeCast.eq.Cast_Unsqueeze.of.Eq h_eq]
     have h_s : (s.eraseIdx d).tail.insertIdx (d - 1) 1 = (s.tail.eraseIdx (d - 1)).insertIdx (d - 1) 1 := by
       simp_all
     have := RepeatCast.as.Repeat.of.Eq h_s ((X.get ⟨i, h_i⟩).unsqueeze (d - 1)) s[d - 1 + 1] ⟨d - 1, h_lt_length⟩
-    apply SEq.of.SEq.SEq _ this
+    apply SEq.SEq.SEq _ this
     have h_tail_set : ((s.eraseIdx d).tail.insertIdx (d - 1) 1).set (d - 1) s[d] = (((s.eraseIdx d).insertIdx d 1).set d s[d]).tail := by
       rw [TailSet.eq.SetTail.of.Gt_0 h_d]
       rw [TailInsertIdx.eq.InsertIdxTail.of.Gt_0.GtLength_0 h_length_pos h_d]
@@ -95,4 +95,4 @@ private lemma main
 
 
 -- created on 2025-10-09
--- updated on 2026-10-26
+-- updated on 2026-12-15

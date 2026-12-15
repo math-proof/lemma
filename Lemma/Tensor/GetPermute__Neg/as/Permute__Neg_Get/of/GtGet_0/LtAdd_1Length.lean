@@ -79,7 +79,7 @@ private lemma main
     ·
       simp
       rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, h_k'⟩)]
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
         simp
       ·

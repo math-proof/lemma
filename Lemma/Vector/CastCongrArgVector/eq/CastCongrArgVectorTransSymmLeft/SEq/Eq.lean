@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
-open Bool
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
+open Bool Vector
 
 
 @[path]
@@ -15,7 +15,7 @@ private lemma left
   cast (congrArg V h_a) a = cast (congrArg V (h.left.symm.trans h_a)) b := by
 -- proof
   apply Eq.of.SEq
-  apply SEqCastS.of.SEq.Eq.Eq h_a (h.left.symm.trans h_a) h
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq h_a (h.left.symm.trans h_a) h
 
 @[path]
 private lemma main
@@ -29,7 +29,7 @@ private lemma main
   cast (congrArg V (h.left.trans h_b)) a = cast (congrArg V h_b) b := by
 -- proof
   apply Eq.of.SEq
-  apply SEqCastS.of.SEq.Eq.Eq (h.left.trans h_b) h_b h
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (h.left.trans h_b) h_b h
 
 
 -- created on 2026-07-30

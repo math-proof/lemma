@@ -45,7 +45,7 @@
 			<template v-else-if="q">
 				<ol v-if="data.length">
 					<li v-for="data, i of data">
-						<searchLink :data=data :ref="el => self.searchLink[i] = el"></searchLink>
+						<searchLink :data=data :searchMode=mode :ref="el => self.searchLink[i] = el"></searchLink>
 					</li>
 				</ol>
 				<p class="empty" v-else>No results for “{{q}}”.</p>

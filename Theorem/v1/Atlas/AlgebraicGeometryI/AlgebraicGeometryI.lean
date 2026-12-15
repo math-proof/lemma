@@ -7,7 +7,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CotangentSpaceDimL
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionTheoryLight
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FilteredColimitSheaf
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMapStrictChains
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GAGA
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GenusPlaneAdjunctionBridge
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Hauptidealsatz
@@ -170,7 +170,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4Dimension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4FiniteMorphisms
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4Grassmannian
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5BezoutPascal
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionTheory
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionTheory
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionWrappers
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec6FunctionFields
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec7ClosedProductSubvariety

@@ -7,7 +7,7 @@ import Lemma.Tensor.SEqResize.of.Eq_Get
 import Lemma.Tensor.SEqSelectS.of.SEq
 import Instance.LinearAlgebra.Matrix.Matmul
 import Def.Data.Tensor.Bmm
-open Bool List Nat Tensor
+open Bool List Nat Tensor Vector
 set_option maxHeartbeats 200000
 
 
@@ -47,7 +47,7 @@ private lemma main
         repeat rw [EqMax.of.Lt h_n]
         aesop
       ·
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp [EqMax.of.Lt h_n]
         ·

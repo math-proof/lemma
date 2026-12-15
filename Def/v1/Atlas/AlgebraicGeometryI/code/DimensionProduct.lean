@@ -12,7 +12,7 @@ module
 
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.KrullDimensionAffineSpace
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.KrullDimensionAffineSpace
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.FiniteMorphismDimension
 public import Mathlib.RingTheory.TensorProduct.MvPolynomial
 public import Mathlib.RingTheory.NoetherNormalization
 public import Mathlib.RingTheory.Flat.Basic

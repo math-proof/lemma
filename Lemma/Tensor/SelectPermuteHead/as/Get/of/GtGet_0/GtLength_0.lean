@@ -1,4 +1,4 @@
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
 import Lemma.Finset.Prod.eq.MulProdS
@@ -69,7 +69,7 @@ private lemma main
         simp at h_length_slice
         have h_EqAddSub := EqAddSub.of.Ge (show s.length ≥ 1 by omega)
         rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
-        apply SEqCastS.of.SEq.Eq.Eq
+        apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
         ·
           simp [h_length_slice]
           grind

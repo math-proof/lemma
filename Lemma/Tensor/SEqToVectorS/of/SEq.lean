@@ -1,9 +1,9 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Def.Data.Tensor.Defs.Part2
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
   unfold Tensor.toVector
   have h_n := h.left
   simp at h_n
-  apply SEqCastS.of.SEq.Eq.Eq (by simp)
+  apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp)
   simp
   subst h_n
   have h := Eq.of.SEq h

@@ -11,7 +11,7 @@ import Lemma.Tensor.SEqTS.of.SEq
 import Lemma.Tensor.SEqUnsqueezeS.of.SEq.Eq
 import Def.Data.Tensor.Sum
 import Instance.Data.Vector.Basic.Dot
-open Bool List Tensor
+open Bool List Tensor Vector
 
 
 @[path]
@@ -40,30 +40,30 @@ private lemma main
   apply SEqSumS.of.SEq.Eq (by simp)
   apply SEqMulS.of.SEq.SEq
   ·
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqRepeatS.of.SEq.Val.Eq
     ·
       simp
     ·
       simp
     ·
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       repeat simp [InsertIdxAppend.eq.Append_InsertIdx]
       apply SEqUnsqueezeS.of.SEq.Eq _ (by grind)
       apply SEqCast.of.SEq.Eq (by simp)
       rfl
   ·
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEqRepeatS.of.SEq.Val.Eq
     ·
       simp
     ·
       simp
     ·
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       repeat simp [InsertIdxAppend.eq.Append_Cons]
       apply SEqUnsqueezeS.of.SEq.Eq _ (by grind)
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       repeat rw [SwapAppend.eq.Append_Swap.of.LeLength.LeLength (by grind) (by grind)]; simp
       apply SEqTS.of.SEq
       apply SEqCast.of.Eq

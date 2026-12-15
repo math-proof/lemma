@@ -25,7 +25,7 @@
             <option v-for="value of accessibilities" :value=value>{{value}}</option>
         </select>
 
-        <span v-clipboard class=blue :data-clipboard-text=leanSourceCode>lemma</span> <input class=orange :name="`lemma[${index}][name]`" :value=name :size="name.length + 1" @keydown=keydown_input :title=leanSourceCode />
+        <span v-clipboard class=blue :data-clipboard-text=leanSourceCode>lemma</span> <input class=orange :class=class_name :name="`lemma[${index}][name]`" :value=name :size="name.length + 1" @keydown=keydown_input :title=leanSourceCode />
         {{ instImplicit || strictImplicit || implicit || given || explicit? '': ':'}}
         <renderLean v-if=instImplicit :text="given || explicit || strictImplicit || implicit? instImplicit: instImplicit + ' :'" :index="[index, 'instImplicit']"></renderLean>
         <renderLean v-if=strictImplicit :text="given || explicit || implicit? strictImplicit: strictImplicit + ' :'" :index="[index, 'strictImplicit']"></renderLean>
@@ -155,6 +155,10 @@ const self = new Vue({
 
     class_imply() {
         return this.selectedIndex.equals([this.index, 'imply'])? 'focus': '';
+    },
+
+    class_name() {
+        return this.selectedIndex.equals([this.index, 'name']) ? 'focus' : '';
     },
 
     class_comment() {
@@ -816,6 +820,7 @@ const {
   module,
   refresh,
   class_imply,
+  class_name,
   class_comment,
   proof_available,
   proof_show,

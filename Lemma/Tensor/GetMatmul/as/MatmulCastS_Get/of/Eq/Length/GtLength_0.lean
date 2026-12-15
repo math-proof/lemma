@@ -40,7 +40,7 @@ private lemma main
   ·
     grind
   repeat {
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       grind
     ·

@@ -28,15 +28,15 @@ private lemma main
   have h_s := Gt_0.of.Gt h_d
   induction d generalizing X s with
   | zero =>
-    apply SEq.of.SEq.SEq (Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by grind) (X.resize ⟨0, h_s⟩ (s[0] ⊔ n)) (i := i))
-    apply SEq.of.SEq.SEq (Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by grind) X (i := i))
+    apply SEq.SEq.SEq (Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by grind) (X.resize ⟨0, h_s⟩ (s[0] ⊔ n)) (i := i))
+    apply SEq.SEq.SEq (Select_0.as.Get.of.GtGet_0.GtLength_0 (by simpa) (by grind) X (i := i))
     simp only [GetElem.getElem]
     apply GetResize_0.as.Get.of.GtLength_0.fin (i := ⟨i, by grind⟩)
   | succ d ih =>
     rw [Select.eq.Cast_OfVectorMapToVector.of.GtVal_0 (by grind)]
     conv_rhs => rw [Select.eq.Cast_OfVectorMapToVector.of.GtVal_0 (by grind)]
     simp
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       rw [HeadD.eq.Get_0.of.GtLength_0 (by simpa)]
       rw [GetSet.eq.Get_0.of.Gt_0.GtLength_0 (by simpa) (by simp)]
@@ -76,7 +76,7 @@ private lemma main
           have ih := ih X[t]
           simp only [GetElem.getElem] at ih ⊢
           simp only [h_fin', h_fin]
-          apply SEq.symm ∘ SEq.of.SEq.SEq ih.symm
+          apply SEq.symm ∘ SEq.SEq.SEq ih.symm
           erw [SelectCast.eq.Cast_Select.of.Eq (by simp) ((X.get ⟨t, by assumption⟩).resize ⟨d, by simpa⟩ ((s.get ⟨d + 1, by grind⟩ ⊔ n))) ⟨d, by simpa⟩ ⟨i, by simp; grind⟩]
           apply SEqCast.of.SEq.Eq (by simp)
           simp
@@ -89,3 +89,4 @@ private lemma main
 
 
 -- created on 2026-07-30
+-- updated on 2026-12-15

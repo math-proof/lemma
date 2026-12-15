@@ -1,15 +1,10 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
+module
+public import Initialize.Tactic.Attr.Basic
+public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open Order PrimeSpectrum
 
 
-namespace FiniteMorphismDimension
-
-/--
-[PrimeSpectrum.comap_strictMono_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
--/
-@[path]
-lemma PrimeSpectrum.comap_strictMono_of_isIntegral
+public abbrev FiniteMorphismDimension.PrimeSpectrum.comap_strictMono_of_isIntegral
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -19,19 +14,11 @@ lemma PrimeSpectrum.comap_strictMono_of_isIntegral
 -- proof
   intro p q hpq
   have hpq' : p.asIdeal < q.asIdeal := hpq
-  obtain ⟨hle, x, hxq, hxp⟩ := SetLike.lt_iff_le_and_exists.mp hpq'
-  exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxq, hxp⟩
+  obtain ⟨hle, x, hxq, hxp⟩ := IsConcreteLE.lt_iff_le_and_exists.mp hpq'
+  exact Ideal.under_lt_under_of_integral_mem_sdiff hle ⟨hxq, hxp⟩
     (Algebra.IsIntegral.isIntegral x)
 
-end FiniteMorphismDimension
-
-namespace FiniteMorphismDimension
-
-/--
-[ringKrullDim_le_of_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
--/
-@[path]
-lemma ringKrullDim_le_of_integral
+public abbrev FiniteMorphismDimension.ringKrullDim_le_of_integral
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -41,15 +28,7 @@ lemma ringKrullDim_le_of_integral
 -- proof
   krullDim_le_of_strictMono _ PrimeSpectrum.comap_strictMono_of_isIntegral
 
-end FiniteMorphismDimension
-
-namespace FiniteMorphismDimension
-
-/--
-[exists_lift_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
--/
-@[path]
-lemma exists_lift_chain
+public abbrev FiniteMorphismDimension.exists_lift_chain
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -71,7 +50,7 @@ lemma exists_lift_chain
   | succ n ih =>
     have hf' : ∀ i : Fin n, (f ∘ Fin.castSucc) i.castSucc < (f ∘ Fin.castSucc) i.succ :=
       fun i => hf i.castSucc
-    obtain ⟨g', hg'_comap, hg'_strict⟩ := ih (f ∘ Fin.castSucc) hf'
+    obtain ⟨g', hg'_comap, hg'_strict⟩ := ih (f := f ∘ Fin.castSucc) hf'
     have hle : (g' (Fin.last n)).asIdeal.comap (algebraMap B A) ≤
       (f (Fin.last (n + 1))).asIdeal := by
       have h := congr_arg PrimeSpectrum.asIdeal (hg'_comap (Fin.last n))
@@ -85,8 +64,13 @@ lemma exists_lift_chain
     ·
       intro i
       refine Fin.lastCases ?_ ?_ i
-      · simp only [Fin.snoc_last]; exact PrimeSpectrum.ext hQ_comap
-      · intro j; simp only [Fin.snoc_castSucc]; exact hg'_comap j
+      ·
+        simp only [Fin.snoc_last]
+        exact PrimeSpectrum.ext hQ_comap
+      ·
+        intro j
+        simp only [Fin.snoc_castSucc]
+        exact hg'_comap j
     ·
       intro i
       refine Fin.lastCases ?_ ?_ i
@@ -98,21 +82,12 @@ lemma exists_lift_chain
           PrimeSpectrum.ext hQ_comap
         have h2 := hg'_comap (Fin.last n)
         simp only [Function.comp] at h2
-        have h3 : f (Fin.last (n + 1)) = f (Fin.castSucc (Fin.last n)) := by
-          rw [← h1, ← h2, heq]
-        exact absurd h3.symm (ne_of_lt (hf (Fin.last n)))
+        exact absurd (by rw [← h2, heq, h1, Fin.succ_last])
+          (ne_of_lt (hf (Fin.last n)))
       ·
         intro j; simp only [Fin.snoc_castSucc, Fin.succ_castSucc]; exact hg'_strict j
 
-end FiniteMorphismDimension
-
-namespace FiniteMorphismDimension
-
-/--
-[ringKrullDim_ge_of_injective_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
--/
-@[path]
-lemma ringKrullDim_ge_of_injective_integral
+public abbrev FiniteMorphismDimension.ringKrullDim_ge_of_injective_integral
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -125,18 +100,10 @@ lemma ringKrullDim_ge_of_injective_integral
   unfold ringKrullDim
   apply iSup_le
   intro chain_B
-  obtain ⟨g, _, hg_strict⟩ := exists_lift_chain hinj chain_B.length chain_B.toFun chain_B.step
+  obtain ⟨g, _, hg_strict⟩ := exists_lift_chain hinj (f := chain_B.toFun) chain_B.step
   exact le_iSup_of_le ⟨chain_B.length, g, hg_strict⟩ le_rfl
 
-end FiniteMorphismDimension
-
-namespace FiniteMorphismDimension
-
-/--
-[ringKrullDim_eq_of_injective_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
--/
-@[path]
-lemma ringKrullDim_eq_of_injective_finite
+public abbrev FiniteMorphismDimension.ringKrullDim_eq_of_injective_finite
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -146,10 +113,90 @@ lemma ringKrullDim_eq_of_injective_finite
 -- imply
   ringKrullDim A = ringKrullDim B := by
 -- proof
-  haveI : Algebra.IsIntegral B A := Algebra.IsIntegral.of_finite B A
-  exact le_antisymm ringKrullDim_le_of_integral (ringKrullDim_ge_of_injective_integral hinj)
+  have hintegral : Algebra.IsIntegral B A := Algebra.IsIntegral.of_finite B A
+  exact le_antisymm
+    (@ringKrullDim_le_of_integral B A _ _ _ hintegral)
+    (@ringKrullDim_ge_of_injective_integral B A _ _ _ hintegral hinj)
 
-end FiniteMorphismDimension
+/--
+[PrimeSpectrum.comap_strictMono_of_isIntegral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
+-/
+@[path]
+private lemma main
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  [Algebra.IsIntegral B A] :
+-- imply
+  StrictMono (PrimeSpectrum.comap (algebraMap B A)) :=
+-- proof
+  _root_.FiniteMorphismDimension.PrimeSpectrum.comap_strictMono_of_isIntegral
+
+/--
+[ringKrullDim_le_of_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
+-/
+@[path]
+private lemma ringKrullDim_le_of_integral_path
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  [Algebra.IsIntegral B A] :
+-- imply
+  ringKrullDim A ≤ ringKrullDim B :=
+-- proof
+  _root_.FiniteMorphismDimension.ringKrullDim_le_of_integral
+
+/--
+[exists_lift_chain](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
+-/
+@[path]
+private lemma exists_lift_chain_path
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  [Algebra.IsIntegral B A]
+  {n : ℕ}
+  {f : Fin (n + 1) → PrimeSpectrum B}
+-- given
+  (h : Function.Injective (algebraMap B A))
+  (h₀ : ∀ i : Fin n, f[i.castSucc] < f[i.succ]) :
+-- imply
+  ∃ g : Fin (n + 1) → PrimeSpectrum A, (∀ i, PrimeSpectrum.comap (algebraMap B A) (g i) = f[i]) ∧ (∀ i : Fin n, g i.castSucc < g i.succ) :=
+-- proof
+  _root_.FiniteMorphismDimension.exists_lift_chain h h₀
+
+/--
+[ringKrullDim_ge_of_injective_integral](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
+-/
+@[path]
+private lemma ringKrullDim_ge_of_injective_integral_path
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  [Algebra.IsIntegral B A]
+-- given
+  (h : Function.Injective (algebraMap B A)) :
+-- imply
+  ringKrullDim B ≤ ringKrullDim A :=
+-- proof
+  _root_.FiniteMorphismDimension.ringKrullDim_ge_of_injective_integral h
+
+/--
+[ringKrullDim_eq_of_injective_finite](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/FiniteMorphismDimension.lean)
+-/
+@[path]
+private lemma ringKrullDim_eq_of_injective_finite_path
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  [Module.Finite B A]
+-- given
+  (h : Function.Injective (algebraMap B A)) :
+-- imply
+  ringKrullDim A = ringKrullDim B :=
+-- proof
+  _root_.FiniteMorphismDimension.ringKrullDim_eq_of_injective_finite h
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-15

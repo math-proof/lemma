@@ -33,7 +33,7 @@ private lemma Fun
   (v.splitAt 1)[i] ＝ v.array_slice (i' * n) n := by
 -- proof
   rw [← h_eq_i]
-  apply SEq.of.SEq.SEq (Vector := fun k => Fin k → α)
+  apply SEq.SEq.SEq (V := fun k => Fin k → α)
     (c := v.array_slice (i * s.tail.prod) s.tail.prod)
   ·
     apply GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0.fun (h_s := h_s) (v := v)
@@ -45,4 +45,4 @@ private lemma Fun
 
 
 -- created on 2025-07-15
--- updated on 2026-12-07
+-- updated on 2026-12-15

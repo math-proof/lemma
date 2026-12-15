@@ -87,4 +87,69 @@ def elabMatrixOfRows : TermElab := fun stx expectedType? => do
   else
     elabTerm lam expectedType?
 
+/-- NumPy column `V[:, j]` of a matrix: the column `fun i => V i j`. -/
+syntax:max (name := matrixCol) term noWs "[:" ", " withoutPosition(term:60) "]" : term
+
+open Lean Elab Term Meta in
+/--
+`V[:, j]` → `Matrix.col V j`, the column `fun i => V i j : Fin n → α`.
+-/
+@[term_elab matrixCol]
+meta def elabMatrixCol : TermElab := fun stx expectedType? => do
+  match stx with
+  | `($x[:, $j]) => do
+    let saved ← saveState
+    let type? ← try
+        let receiver ← withoutErrToSorry <| elabTerm x none
+        -- `whnf`, not `whnfR`: `Matrix` is a semireducible `def` (`m → n → α`).
+        pure (some (← whnf (← instantiateMVars (← inferType receiver))))
+      catch _ => pure none
+    saved.restore
+    if let some type := type? then
+      if type.isMVar then tryPostpone
+      match type with
+      | .forallE _ _ (.forallE _ _ _ _) _ => pure ()
+      | _ => throwUnsupportedSyntax
+    elabTerm (← `(Matrix.col $x $j)) expectedType?
+  | _ => throwUnsupportedSyntax
+
+@[app_unexpander Matrix.col]
+meta def col.unexpand : PrettyPrinter.Unexpander
+  | `($_ $A $j) => `($A[:, $j])
+  | _ => throw ()
+
+/--
+Torch `torch.unsqueeze(1)` / NumPy newaxis (`None`) analogue for a matrix, using the Lean
+`_` shorthand: `Q[:, _]` inserts a singleton row axis between the row and column axes. For
+`Q : α ^ [n, d]`, it elaborates to
+`fun i => Matrix.of fun (_ : Fin 1) j => Q i j : Fin n → α ^ [1, d]`, so the entry
+`(Q[:, _] i) 0 j` is definitionally `Q i j`.
+-/
+syntax:max (name := matrixRowUnsqueeze) (priority := high + 1)
+  term noWs "[:" ", " "_" "]" : term
+
+open Lean Elab Term Meta in
+/--
+`Q[:, _]` → `fun i => Matrix.of fun (_ : Fin 1) j => Q i j`.
+-/
+@[term_elab matrixRowUnsqueeze]
+meta def elabMatrixRowUnsqueeze : TermElab := fun stx expectedType? => do
+  match stx with
+  | `($x[:, _]) => do
+    let saved ← saveState
+    let type? ← try
+        let receiver ← withoutErrToSorry <| elabTerm x none
+        -- `whnf`, not `whnfR`: `Matrix` is a semireducible `def` (`m → n → α`).
+        pure (some (← whnf (← instantiateMVars (← inferType receiver))))
+      catch _ => pure none
+    saved.restore
+    if let some type := type? then
+      if type.isMVar then tryPostpone
+      match type with
+      | .forallE _ _ (.forallE _ _ _ _) _ => pure ()
+      | _ => throwUnsupportedSyntax
+    withFreshMacroScope do
+      elabTerm (← `(fun i => Matrix.of fun (_ : Fin 1) j => $x i j)) expectedType?
+  | _ => throwUnsupportedSyntax
+
 end Matrix

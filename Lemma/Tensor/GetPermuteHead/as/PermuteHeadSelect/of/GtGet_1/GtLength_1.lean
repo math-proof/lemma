@@ -1,7 +1,7 @@
 import Lemma.Tensor.Select.as.OfVectorMapToVector.of.GtVal_0
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.List.EraseIdxTail.eq.Drop_2
 import Lemma.List.Get_0.dvd.ProdTakeEraseIdx.of.Gt_0.Gt_0.GtLength_1
 import Lemma.List.LengthEraseIdx.ge.SubLength_1
@@ -53,7 +53,7 @@ private lemma main
     simp
     rw [DataGet.eq.Cast_GetSplitAtData.of.GtLength_0.fin (i := ⟨k, ?_⟩)]
     ·
-      apply SEqCastS.of.SEq.Eq.Eq
+      apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
       ·
         simp
       ·

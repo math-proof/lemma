@@ -11,7 +11,7 @@ import Lemma.Tensor.SEqTS.of.SEq
 import Lemma.Tensor.SEqUnsqueezeS.of.SEq.Eq
 import Def.Data.Tensor.Sum
 import Instance.Data.Vector.Basic.Dot
-open Bool Tensor Nat
+open Bool Tensor Nat Vector
 
 
 @[path]
@@ -43,7 +43,7 @@ private lemma main
   apply SEqSumS.of.SEq.Eq (by simp [broadcast_shape])
   apply SEqMulS.of.SEq.SEq
   ·
-    apply SEqCastS.of.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [broadcast_shape]) (by simp)
     apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp [broadcast_shape])
     apply SEqCast.of.SEq.Eq (by simp [broadcast_shape])
     apply SEqUnsqueezeS.of.SEq.Eq _ (by simp [broadcast_shape])

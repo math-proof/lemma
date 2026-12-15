@@ -14,8 +14,8 @@ private lemma main
   {s s' s'' : List ℕ}
 -- given
   (i : ℕ)
-  (hAB : (mul_shape s s').prod ≠ 0)
-  (hC : (mul_shape (mul_shape s s') s'').prod ≠ 0) :
+  (h₀ : (mul_shape s s').prod ≠ 0)
+  (h₁ : (mul_shape (mul_shape s s') s'').prod ≠ 0) :
 -- imply
   wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
     (wrapFlat
@@ -25,7 +25,8 @@ private lemma main
     wrapFlat (pad1 s' (s.length ⊔ s'.length ⊔ s''.length))
       (mul_shape (mul_shape s s') s'') i := by
 -- proof
-  clear hC
+  have := h₁
+  clear this
   let r := s.length ⊔ s'.length ⊔ s''.length
   let n := s.length ⊔ s'.length
   have hn : n ≤ r := le_sup_left
@@ -51,7 +52,7 @@ private lemma main
     rw [this, hmid]
     exact Forall₂DvdLeft_ZipWithLcm.of.EqLengthS _ _ (by rw [LengthZipWithLcm.eq.Length.of.EqLengthS _ _ (by rw [pad1_length s r (by simp [r]), pad1_length s' r (by simp [r])]), pad1_length s r (by simp [r]), pad1_length s'' r (by simp [r])])
   have hmid_ne : ((pad1 s r).zipWith Nat.lcm (pad1 s' r)).prod ≠ 0 := by
-    simpa only [← hmid, pad1_prod] using hAB
+    simpa only [← hmid, pad1_prod] using h₀
   have hcomp :=
     WrapFlatWrapFlat.eq.WrapFlat.of.NeProd_0.Forall₂Dvd.Forall₂Dvd (s := pad1 s' r) (u := (pad1 s r).zipWith Nat.lcm (pad1 s' r))
       (o := mul_shape (mul_shape s s') s'') i hsm hmo hmid_ne
@@ -65,4 +66,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-14
+-- updated on 2026-12-15

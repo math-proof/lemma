@@ -125,10 +125,7 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();
             const args = base.latexArgs(syntax);
-            if (args.length && fmt.includes('%s')) {
-                args[0] = `{${base.lhs.toLatex(syntax)}}_{${indexLatex}}`;
-                return args;
-            }
+            if (args.length && fmt.includes('%s')) return [...args, ...indexParts];
         }
 
         if (indices.length >= 2) return [base.toLatex(syntax), ...indexParts];
@@ -183,7 +180,10 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
             return '{%s}\\left[{%s} \\,\\middle|\\, {%s}\\right]';
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();
-            if (fmt.includes('%s')) return fmt;
+            if (fmt.includes('%s')) {
+                const indexFmt = indices.map(() => '%s').join(', ');
+                return `{\\left(${fmt}\\right)}_{${indexFmt}}`;
+            }
         }
         if (base instanceof L.LeanToken && base.text === '𝔼') {
             if (indices.length >= 2)

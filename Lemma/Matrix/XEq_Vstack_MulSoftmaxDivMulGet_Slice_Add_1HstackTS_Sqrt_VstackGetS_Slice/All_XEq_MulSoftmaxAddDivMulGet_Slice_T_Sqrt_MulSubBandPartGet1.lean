@@ -2,8 +2,8 @@ import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Nat.FunctionNat
 import Theorem.Matrix.EqGet.Type
-import Def.LinearAlgebra.Matrix.HStack
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.LinearAlgebra.Matrix.FunSlice
 import Lemma.Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
 import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice

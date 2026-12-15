@@ -1,5 +1,5 @@
-import Lemma.Bool.SEq.of.SEq.SEq
-import Lemma.Bool.SEqBFnS.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq.SEqBFnS
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Tensor.DataAdd.eq.AddDataS
 import Lemma.Tensor.DataAppend.as.AppendDataS
@@ -23,10 +23,10 @@ private lemma main
 -- proof
   apply Eq.of.EqDataS
   apply Eq.of.SEq
-  apply SEq.of.SEq.SEq (c := A.data ++ B.data + (C.data ++ D.data))
+  apply SEq.SEq.SEq (c := A.data ++ B.data + (C.data ++ D.data))
   ·
     rw [DataAdd.eq.AddDataS]
-    apply SEqBFnS.of.SEq.SEq
+    apply SEq.SEq.SEq.SEqBFnS
       (DataAppend.as.AppendDataS A B)
       (DataAppend.as.AppendDataS C D)
       (fun {n} (x y : List.Vector α n) => x + y)
@@ -50,19 +50,19 @@ private lemma ndarray
     cast (congrArg (fun n => Fin n → α) h) (u + v) := by
     subst h
     rfl
-  have happ : Fin.append A.data B.data + Fin.append C.data D.data =
-      Fin.append (A.data + C.data) (B.data + D.data) := by
+  have happ : A.data ++ B.data + (C.data ++ D.data) =
+      A.data + C.data ++ (B.data + D.data) := by
     funext i
     refine Fin.addCases ?_ ?_ i <;> intro k <;>
-      simp only [HAdd.hAdd, Add.add, Fin.append_left, Fin.append_right]
+      simp only [HAdd.hAdd, Add.add, HAppend.hAppend, Fin.append_left, Fin.append_right]
   have hlen : (n :: s).prod + (m :: s).prod = ((n + m) :: s).prod := by
     simp [List.prod_cons, Nat.right_distrib]
   apply congrArg NDArray.mk
   funext i
   exact congrFun
-    ((hcast_add hlen (Fin.append A.data B.data) (Fin.append C.data D.data)).trans
+    ((hcast_add hlen (A.data ++ B.data) (C.data ++ D.data)).trans
       (congrArg (cast (congrArg (fun n => Fin n → α) hlen)) happ)) i
 
 
 -- created on 2018-08-04
--- updated on 2026-12-12
+-- updated on 2026-12-15

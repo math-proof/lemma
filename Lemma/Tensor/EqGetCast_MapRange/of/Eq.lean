@@ -1,4 +1,4 @@
-import Lemma.Bool.SEq.of.SEq.SEq
+import Lemma.Vector.SEq.SEq.SEq
 import Lemma.Vector.EqGetMapRange
 import Lemma.Tensor.GetCast.as.Get.of.Eq
 import Lemma.Bool.SEq.is.Eq
@@ -18,7 +18,7 @@ private lemma main
   have h_v : v = (List.Vector.range n).map f := rfl
   rw [← h_v]
   have := GetCast.as.Get.of.Eq h v i
-  apply SEq.of.SEq.SEq this
+  apply SEq.SEq.SEq this
   apply SEq.of.Eq
   rw [EqGetMapRange]
   rfl
@@ -36,4 +36,4 @@ private lemma ndarray
 
 
 -- created on 2025-06-29
--- updated on 2026-12-12
+-- updated on 2026-12-15

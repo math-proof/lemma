@@ -1,5 +1,5 @@
-import Def.LinearAlgebra.Matrix.HStack
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Def.Matrix.Matrix
 import Theorem.Matrix.EqSum₁.Type
 import Instance.CoeDep.Matrix_Fin.Type.Matrix_Fin

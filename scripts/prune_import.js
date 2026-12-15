@@ -9,6 +9,22 @@ const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta
 const normalize = name => name.replace(/^Lemma\./, '');
 const read = file => fs.readFileSync(file, 'utf8').replace(/\r\n?/g, '\n');
 const write = (file, text) => fs.writeFileSync(file, text, 'utf8');
+// Rename over the destination so a kill leaves either the previous complete
+// file or the new one, never a half-written Lean source.
+function replaceFile(file, text) {
+  const tmp = `${file}.${process.pid}.prune-tmp`;
+  const fd = fs.openSync(tmp, 'w');
+  try {
+    fs.writeFileSync(fd, text);
+    fs.fsyncSync(fd);
+  } catch (error) {
+    fs.closeSync(fd);
+    fs.rmSync(tmp, { force: true });
+    throw error;
+  }
+  fs.closeSync(fd);
+  fs.renameSync(tmp, file);
+}
 const log = console.log;
 const IMPORT = /^(?:(?:public|meta)\s+)*import\s+([\p{L}\p{N}_.']+)\s*$/u;
 const source = name => path.join(ROOT, name.replaceAll('.', '/') + '.lean');
@@ -564,30 +580,51 @@ export function importEntries(source) {
   });
 }
 
+/** Stable identity of one import statement, ignoring indentation and a trailing comment. */
+export function importKey(entry) {
+  return `${entry.prefix} ${entry.module}`;
+}
+
 /**
  * The crack-down algorithm is greedy import minimization with dependency
  * expansion. It tries deleting an import first. If deletion fails, it tries
  * each direct public dependency alone, including a `public meta import`, and
  * keeps the first one that still compiles. That is the least module at this
- * step; the next pass narrows it further. The whole child list is only used
- * when no single child compiles.
+ * step. The whole child list is only used when no single child compiles.
  *
- * The algorithm is greedy because it accepts the first edit that passes
- * the caller's validation and repeats until no supported edit succeeds.
+ * An import that has already been tried is skipped. `processed` is that set of
+ * `importKey` values; the caller persists it so the next run does not compile
+ * the same statement again. `onAccept` runs after each edit that compiles, with
+ * the source to publish. `onSettled` runs when a statement cannot be pruned.
  */
-export function minimizeImports(source, accepts, { dependencies = () => [], keep = () => false } = {}) {
-  // A rejected deletion can succeed after another edit changes the available imports.
+export function minimizeImports(source, accepts, {
+  dependencies = () => [],
+  keep = () => false,
+  processed = null,
+  onAccept = null,
+  onSettled = null,
+} = {}) {
+  const done = processed instanceof Set ? processed : null;
+  const settle = entry => {
+    if (!done) return;
+    const key = importKey(entry);
+    if (done.has(key)) return;
+    done.add(key);
+    onSettled?.(key);
+  };
   for (;;) {
     const imports = importEntries(source);
     let changed = false;
     for (const entry of imports) {
       if (keep(entry)) continue;
+      if (done?.has(importKey(entry))) continue;
       const replace = modules => {
         const lines = source.split("\n");
         lines.splice(entry.index, 1, ...modules.map(module => `${entry.prefix} ${module}`));
         const trial = lines.join("\n");
         if (!accepts(trial)) return false;
         source = trial;
+        onAccept?.(source, entry);
         return true;
       };
       if (replace([])) {
@@ -595,10 +632,16 @@ export function minimizeImports(source, accepts, { dependencies = () => [], keep
         break;
       }
       const deps = dependencies(entry);
-      if (!deps?.length || deps.includes(entry.module)) continue;
+      if (!deps?.length || deps.includes(entry.module)) {
+        settle(entry);
+        continue;
+      }
       const duplicates = new Set(imports.filter(other => other.prefix === entry.prefix).map(other => other.module));
       const replacement = [...new Set(deps)].filter(module => !duplicates.has(module));
-      if (!replacement.length) continue;
+      if (!replacement.length) {
+        settle(entry);
+        continue;
+      }
       let narrowed = false;
       for (const module of replacement) {
         if (replace([module])) {
@@ -611,9 +654,36 @@ export function minimizeImports(source, accepts, { dependencies = () => [], keep
         changed = true;
         break;
       }
+      settle(entry);
     }
     if (!changed) return source;
   }
+}
+
+function progressPath(rel) {
+  return path.join(ROOT, 'tmp', 'prune_progress', rel.replaceAll('/', '__') + '.json');
+}
+
+function readProgress(rel) {
+  const file = progressPath(rel);
+  if (!isFile(file)) return null;
+  try {
+    const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (data?.rel !== rel || typeof data.baseline !== 'string' || typeof data.written !== 'string' || !Array.isArray(data.processed)) {
+      return null;
+    }
+    return data;
+  } catch {
+    return null;
+  }
+}
+
+function writeProgress(data) {
+  const file = progressPath(data.rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = file + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(data));
+  fs.renameSync(tmp, file);
 }
 
 async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, pruneMathlib = false }) {
@@ -643,16 +713,44 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
     checked.set(body, ok);
     return ok;
   };
+  const crlf = originalFile.includes('\r\n');
+  const toDisk = text => crlf ? text.replaceAll('\n', '\r\n') : text;
+  const saved = dryRun ? null : readProgress(rel);
+  const resume = saved?.written === original;
+  const baseline = resume ? saved.baseline : original;
+  const processed = new Set(resume ? saved.processed : []);
+  const progress = () => ({ rel, baseline, written: current ?? original, processed: [...processed] });
+  const publish = next => {
+    if (dryRun) return;
+    const disk = fs.readFileSync(file, 'utf8');
+    const expected = toDisk(current ?? original);
+    if (disk !== expected && disk !== originalFile) {
+      throw new Error('File changed during import verification: ' + file);
+    }
+    replaceFile(file, toDisk(next));
+    current = next;
+    writeProgress(progress());
+    log(`saved ${rel}`);
+  };
+  if (!dryRun && !resume) writeProgress(progress());
+  if (resume) log(`resuming ${rel}: skipping ${processed.size} processed import(s)`);
   try {
     if (!compiles(original)) throw new Error(`Original file failed the Lean probe: ${rel}`);
     current = minimizeImports(original, compiles, {
+      processed,
+      onAccept: publish,
+      onSettled: key => {
+        if (dryRun) return;
+        writeProgress(progress());
+        log(`settled ${key}`);
+      },
       dependencies: entry => {
         const children = narrowerImports(entry.module, entry.line, { pruneMathlib });
         return children.some(child => child === module ||
           fileClosure(child).has(entry.module)) ? [] : children;
       },
     });
-    if (current !== original) callers = planCallerFixes(module, original, current, dir);
+    if (current !== baseline) callers = planCallerFixes(module, baseline, current, dir);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -670,17 +768,22 @@ async function pruneUnused(file, rel, module, imports, prefix, rest, { dryRun, p
     }
     process.exitCode = 1;
   }
-  if (current === original) {
+  if (current === baseline) {
     log('unused imports: no supported import changes');
   } else if (dryRun) {
     log(`dry-run: final imports for ${rel}\n${importEntries(current).map(entry => entry.line.trim()).join('\n')}`);
   } else if (callers.failures.length) {
-    log(`no files written: ${callers.failures.length} direct caller(s) could not be repaired`);
+    log(`target file already saved; ${callers.failures.length} direct caller(s) could not be repaired`);
   } else {
-    const after = originalFile.includes('\r\n') ? current.replaceAll('\n', '\r\n') : current;
-    const edits = [{ file, before: originalFile, after }, ...callers.edits];
+    const after = toDisk(current);
+    const diskNow = fs.readFileSync(file, 'utf8');
+    const edits = [
+      ...(diskNow === after ? [] : [{ file, before: diskNow, after }]),
+      ...callers.edits,
+    ];
     const written = [];
-    const lemmaEdits = edits.filter(edit => path.relative(ROOT, edit.file).startsWith('Lemma' + path.sep));
+    const lemmaEdits = [{ file, after }, ...callers.edits]
+      .filter(edit => path.relative(ROOT, edit.file).startsWith('Lemma' + path.sep));
     const db = lemmaEdits.length ? await getConnection() : null;
     await db?.beginTransaction();
     try {
@@ -819,7 +922,8 @@ function parseArgs(args) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    log(USAGE + '\n\nPrune imports and apply verified repairs to direct callers. Exit 1 if any direct caller cannot be verified.\n\n' +
+    log(USAGE + '\n\nPrune imports and apply verified repairs to direct callers. Exit 1 if any direct caller cannot be verified.\n' +
+      'A sound prune is written to the Lean file immediately. An import already tried is skipped on the next pass and the next run (tmp/prune_progress). A killed process keeps that half-done file.\n\n' +
       '  lean_file       path to a .lean file\n' +
       '  -h, --help      show this help message and exit\n' +
       '  --dry-run       analyze but do not write the file\n' +

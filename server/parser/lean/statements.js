@@ -107,6 +107,20 @@ export class LeanStatements extends LeanArgs {
                     idx--;
                 if (idx >= 0) {
                     const origin = this.args[idx];
+                    const cursor = this.args[this.args.length - 1];
+                    if (origin instanceof L.LeanDef && origin.assignment instanceof L.LeanColon) {
+                        const indent = cursor instanceof L.LeanCaret ? cursor.indent : origin.indent;
+                        const rhs = new L.LeanCaret(indent, origin.level);
+                        if (cursor instanceof L.LeanCaret && typeof cursor.line === 'number')
+                            rhs.line = cursor.line;
+                        if (this.args[this.args.length - 1] === cursor && cursor instanceof L.LeanCaret) {
+                            this.args.pop();
+                            cursor.parent = null;
+                        }
+                        origin.assignment.pendingOpLead = indent;
+                        origin.assignment = new Ctor(origin.assignment, rhs, origin.indent, origin.level);
+                        return rhs;
+                    }
                     const caret = new L.LeanCaret(origin.indent, origin.level);
                     this.replace(origin, new Ctor(origin, caret, origin.indent, origin.level));
                     return caret;

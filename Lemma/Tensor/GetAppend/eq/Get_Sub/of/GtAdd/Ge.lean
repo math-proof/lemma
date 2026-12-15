@@ -31,13 +31,13 @@ private lemma main
     repeat erw [GetCast_Map.eq.UFnGet.of.Eq.Lt (by simp_all) (by simp_all)]
     simp
     apply Eq.of.SEq
-    apply SEq.of.SEq.SEq (c := B.data.unflatten[i - m])
+    apply SEq.SEq.SEq (c := B.data.unflatten[i - m])
     ·
       have h_prod := AddProdSCons.eq.MulAdd m n s
-      apply SEq.of.SEq.SEq (c := (A.data ++ B.data).array_slice (i * s.prod) s.prod)
+      apply SEq.SEq.SEq (c := (A.data ++ B.data).array_slice (i * s.prod) s.prod)
       ·
         have := GetSplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0 (s := (m + n) :: s) (by simp) h₁ (cast (congrArg (List.Vector α) (AddProdSCons.eq.ProdConsAdd s m n)) (A.data ++ B.data))
-        apply SEq.of.SEq.SEq this
+        apply SEq.SEq.SEq this
         apply SEq.symm
         apply this.symm.trans
         apply GetCast_SplitAt_1.as.ArraySlice.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod <;>
@@ -49,13 +49,13 @@ private lemma main
         have h_ab : ab ≃ A.data ++ B.data := by
           simp [ab]
           apply SEqCast.of.Eq h_prod
-        apply SEq.of.SEq.SEq (c := ab.unflatten[i])
+        apply SEq.SEq.SEq (c := ab.unflatten[i])
         ·
           rw [Unflatten.eq.AppendUnflattenS.of.SEq_Append h_ab]
           rw [GetAppend.eq.Get_Sub.of.Lt_Add.Ge (by simp_all) (by simp_all)]
           rfl
         ·
-          apply SEq.of.SEq.SEq (c := ab.array_slice (i * s.prod) s.prod)
+          apply SEq.SEq.SEq (c := ab.array_slice (i * s.prod) s.prod)
           ·
             apply SEqArraySliceS.of.SEq.Eq.Eq rfl rfl
             simp [ab]
@@ -89,4 +89,4 @@ private lemma batch
 
 
 -- created on 2025-06-01
--- updated on 2026-12-06
+-- updated on 2026-12-15

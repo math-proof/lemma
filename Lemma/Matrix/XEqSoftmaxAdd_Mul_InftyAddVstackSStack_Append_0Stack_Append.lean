@@ -1,7 +1,7 @@
 import Def.Data.Tensor.Relu
 import Def.Function.Type
-import Def.LinearAlgebra.Matrix.HStack
-import Def.LinearAlgebra.Matrix.VStack
+import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
+import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
 import Instance.CoeDep.Matrix_Fin.Type.Matrix_Fin
 import Instance.Data.Fin.Append
@@ -16,35 +16,18 @@ import Lemma.Fin.SumFilter.eq.Sum
 import Lemma.Hyperreal.XEq.of.Eq
 import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Matrix.CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq
-import Lemma.Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax
+import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyStack_Ite_DivExp_Sum_0
 import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Lattice
 import Notation.Transpose
 import Mathlib.Tactic.Linarith
 import Syntax.LinearAlgebra.Matrix.Notation
+import Mathlib.Order.Interval.Set.Defs
 open Matrix Hyperreal List Vector Fin
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000
 
-
-private lemma off_nonneg
-  [NeZero (l : ℕ)]
-  {n : ℕ} {i j : Fin n}
--- given
-  (h : (i : ℤ) - (l : ℤ) < (j : ℤ)) :
--- imply
-  0 ≤ (j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1 := by
--- proof
-  have hi : (i : ℤ) < (n : ℤ) := by exact_mod_cast i.isLt
-  have hj : 0 ≤ (j : ℤ) := Int.natCast_nonneg _
-  obtain hm | hm := Nat.le_total l n
-  ·
-    rw [inf_eq_left.mpr hm]
-    linarith [h]
-  ·
-    rw [inf_eq_right.mpr hm]
-    omega
 
 private lemma idx_bound
   [NeZero (l : ℕ)] [NeZero (u : ℕ)]
@@ -110,16 +93,6 @@ private lemma cast_fun_apply {m m' : ℕ}
   subst h
   rfl
 
-private lemma getSliceFin_slice_eq {n : ℕ} {s s' : Slice}
--- given
-  (v : Fin n → α) (e : s = s') (j : ℕ) (h : j < s.length n) :
--- imply
-  v.getSliceFin s ⟨j, h⟩ =
-    v.getSliceFin s' ⟨j, by simpa [e] using h⟩ := by
--- proof
-  cases e
-  rfl
-
 private lemma slice_exp_sum_eq {l u n : ℕ}
 -- given
   (A : ℝ ^ [n, n]) (i : Fin n) :
@@ -181,7 +154,6 @@ private lemma slice_exp_sum_eq {l u n : ℕ}
   congr 1
 
 set_option linter.unnecessarySeqFocus false in
-set_option linter.unusedTactic false in
 private lemma scatter_get
   [NeZero (l : ℕ)]
   [NeZero (u : ℕ)]
@@ -191,14 +163,14 @@ private lemma scatter_get
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
-  have : ∀ i : Fin (l ⊓ n), Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+  have : ∀ i : Fin (l ⊓ n), Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
       ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ (l ⊓ n + u ⊓ n - 1) = i) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
-    have hs : (⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+    have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
         ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
-      ⟨((l ⊓ n - i - 1 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
+      ⟨((l ⊓ n - 1 - i : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
       congr 1 <;> omega
     rw [hs]
     simp only [LengthSlice.eq.SubMin]
@@ -217,15 +189,15 @@ private lemma scatter_get
       simp only [LengthSlice.eq.SubMin]
       omega
   have : Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - 1,
-      ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩
+      ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩
       (l ⊓ n + u ⊓ n - 1) = u ⊓ n) := by
     refine ⟨?_⟩
     obtain rfl | hn := Nat.eq_zero_or_pos n
     · simp [Slice.length, Slice.Add_Mul_DivSub1Sign_2]
     · have hl1 := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
       have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1,
-          ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩ : Slice) =
-        ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n - 1 + u ⊓ n : ℕ) : ℤ), 1⟩ := by
+          ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
+        ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n + u ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
         congr 1 <;> omega
       rw [hs]
       simp only [LengthSlice.eq.SubMin]
@@ -266,7 +238,7 @@ private lemma scatter_get
     have := inf_le_right (a := u) (b := n)
     omega
   have : ∀ i : Fin (u ⊓ n),
-      Fact (n - u ⊓ n + i + (u ⊓ n - i) = n) := by
+      Fact (i + n - u ⊓ n + (u ⊓ n - i) = n) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
@@ -274,14 +246,14 @@ private lemma scatter_get
     omega
   ((Matrix.vstack
         ([i < l ⊓ n]
-          (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - i - 1: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+          (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
         ([i < n - l ⊓ n]
           ((0 : Fin (i + 1) → ℝ) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
         ℝ ^ [n, n]) + (Matrix.vstack
           ([i < n - u ⊓ n]
-            ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n - 1 + u ⊓ n] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
+            ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
           ([i < u ⊓ n]
-            ((0 : Fin (n - u ⊓ n + i) → ℝ) ++ ((z[n - u ⊓ n + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ) : Fin n → ℝ)) :
+            ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ) : Fin n → ℝ)) :
           ℝ ^ [n, n])) i j =
     if hb : ((i : ℤ) - (l : ℤ) < (j : ℤ) ∧ (j : ℤ) < (i : ℤ) + (u : ℤ)) then
       z[i] ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat, idx_bound hb.1 hb.2⟩
@@ -333,9 +305,9 @@ private lemma scatter_get
               omega
           rw [fin_append_get_mk (h' := hju), fin_append_get_mk (h' := hji)]
           simp only [_root_.add_zero, Pi.zero_apply, hzget]
-          have hs : (⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+          have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
               ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
-            ⟨((l ⊓ n - i - 1 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
+            ⟨((l ⊓ n - 1 - i : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
             congr 1 <;> omega
           rw [hcast]
           ·
@@ -343,7 +315,7 @@ private lemma scatter_get
             rw [hindices hs]
             dsimp only
             rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n - 1)
-              (jj := l ⊓ n - i - 1) (ii := j) (by omega)]
+              (jj := l ⊓ n - 1 - i) (ii := j) (by omega)]
             apply congrArg₂ z
             ·
               refine Fin.ext ?_
@@ -361,9 +333,9 @@ private lemma scatter_get
           rw [hcast (q := n) (hp := by omega)]
           rw [fin_append_get_mk (h' := by simp only [Fin.val_cast]; omega)]
           simp only [_root_.add_zero, Pi.zero_apply, hzget]
-          have hs : (⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+          have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
               ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
-            ⟨((l ⊓ n - i - 1 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
+            ⟨((l ⊓ n - 1 - i : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
             congr 1 <;> omega
           rw [hcast]
           ·
@@ -371,7 +343,7 @@ private lemma scatter_get
             rw [hindices hs]
             dsimp only
             rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n - 1)
-              (jj := l ⊓ n - i - 1) (ii := j) (by omega)]
+              (jj := l ⊓ n - 1 - i) (ii := j) (by omega)]
             apply congrArg₂ z
             ·
               refine Fin.ext ?_
@@ -400,15 +372,15 @@ private lemma scatter_get
           rw [fin_append_get_mk (h' := hju), fin_append_get_right_mk (h' := by simp only [Fin.val_cast]; omega)]
           simp only [_root_.zero_add, Pi.zero_apply, Fin.val_cast, hzget]
           have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1,
-              ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩ : Slice) =
-            ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n - 1 + u ⊓ n : ℕ) : ℤ), 1⟩ := by
+              ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
+            ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n + u ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
             congr 1 <;> omega
           rw [hcast]
           ·
             unfold Function.getSliceFin
             rw [hindices hs]
             dsimp only
-            rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n - 1 + u ⊓ n)
+            rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n + u ⊓ n - 1)
               (jj := l ⊓ n - 1) (ii := j - i) (by omega)]
             apply congrArg₂ z
             ·
@@ -440,7 +412,7 @@ private lemma scatter_get
             rw [hidx (m := l ⊓ n + u ⊓ n - 1)
               (nn := l ⊓ n + u ⊓ n - 1 - (i - (n - u ⊓ n)))
               (jj := l ⊓ n - 1)
-              (ii := j - (n - u ⊓ n + (i - (n - u ⊓ n)))) (by omega)]
+              (ii := j - (i - (n - u ⊓ n) + n - u ⊓ n)) (by omega)]
             apply congrArg₂ z
             ·
               refine Fin.ext ?_
@@ -473,7 +445,8 @@ private lemma scatter_get
           simp only [_root_.add_zero, Pi.zero_apply, Fin.val_cast, hzget]
           have hs : (⟨(0 : ℤ), ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
             ⟨((0 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
-            congr 1 <;> omega
+            congr 1
+            omega
           rw [hcast]
           ·
             unfold Function.getSliceFin
@@ -501,7 +474,8 @@ private lemma scatter_get
           simp only [_root_.add_zero, Pi.zero_apply, Fin.val_cast, hzget]
           have hs : (⟨(0 : ℤ), ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
             ⟨((0 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
-            congr 1 <;> omega
+            congr 1
+            omega
           rw [hcast]
           ·
             unfold Function.getSliceFin
@@ -538,15 +512,15 @@ private lemma scatter_get
           rw [fin_append_get_mk (h' := hju), fin_append_get_right_mk (h' := by simp only [Fin.val_cast]; omega)]
           simp only [_root_.zero_add, Pi.zero_apply, Fin.val_cast, hzget]
           have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1,
-              ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩ : Slice) =
-            ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n - 1 + u ⊓ n : ℕ) : ℤ), 1⟩ := by
+              ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
+            ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n + u ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
             congr 1 <;> omega
           rw [hcast]
           ·
             unfold Function.getSliceFin
             rw [hindices hs]
             dsimp only
-            rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n - 1 + u ⊓ n)
+            rw [hidx (m := l ⊓ n + u ⊓ n - 1) (nn := l ⊓ n + u ⊓ n - 1)
               (jj := l ⊓ n - 1) (ii := j - i) (by omega)]
             apply congrArg₂ z
             ·
@@ -578,7 +552,7 @@ private lemma scatter_get
             rw [hidx (m := l ⊓ n + u ⊓ n - 1)
               (nn := l ⊓ n + u ⊓ n - 1 - (i - (n - u ⊓ n)))
               (jj := l ⊓ n - 1)
-              (ii := j - (n - u ⊓ n + (i - (n - u ⊓ n)))) (by omega)]
+              (ii := j - (i - (n - u ⊓ n) + n - u ⊓ n)) (by omega)]
             apply congrArg₂ z
             ·
               refine Fin.ext ?_
@@ -650,7 +624,7 @@ private lemma scatter_get
 /--
 The band-masked softmax: the sliding-window local attention of BERT-style encoders and of modern
 LLM decoders, a one-dimensional analogue of the local receptive field of a CNN. The band enters
-the masked-softmax primitive as an additive \( -\infty \) mask (Vaswani et al.,
+the masked-softmax primitive as an additive negative-infinity mask (Vaswani et al.,
 [Attention Is All You Need](https://arxiv.org/abs/1706.03762)); per-token local windows of this
 shape are canonical sliding-window BERT (Beltagy et al.,
 [Longformer](https://arxiv.org/abs/2004.05150)), computed here in the compact sliding-chunk form,
@@ -661,25 +635,10 @@ decoders (Jiang et al., [Mistral 7B](https://arxiv.org/abs/2310.06825)). Full bi
 attention (Devlin et al., [BERT](https://arxiv.org/abs/1810.04805)) is the baseline the
 sliding-window variant departs from.
 
-Each query row keeps only the band \( i - l < j < i + u \) — \( l - 1 \) subdiagonals of left
-context, \( u - 1 \) superdiagonals of right context. Block-split form of the hyperreal masked
-softmax for this band: with \( z \) the compact \( n \times (\min(l, n) + \min(u, n) - 1) \)
-window matrix of the banded exponentials (four blocks \( T_L, B_L, T_R, B_R \) stacked side by
-side and divided by the banded reduced sums of \( e^{A} \), the weight of column \( j \) of row
-\( i \) sitting at offset \( j - i + \min(l, n) - 1 \)), the masked softmax reassembles \( z \)
-from the band offsets, scattering its entries back to absolute columns with zeros outside the
-band; the clamped bounds \( \min(l, n) \), \( \min(u, n) \) keep the edge rows total (the py
-original slices with relu-clamped bounds, hence the `SlicedRelu` name):
-\[
-\operatorname{softmax}(A + (\operatorname{band}_{(l-1,u-1)} - 1)\infty)_{ij} \approx
-\begin{cases}
-z_{i,\; j - i + \min(l, n) - 1} & i - l < j < i + u, \\
-0 & \text{otherwise},
-\end{cases}
-\qquad
-z_{ik} = \frac{\mathbb{1}_{i-l < i+k-\min(l,n)+1 < i+u}\; e^{A_{i,\,i+k-\min(l,n)+1}}}
-  {\sum_{t} \mathbb{1}_{i-l < t < i+u}\; e^{A_{it}}} .
-\]
+Each query attends to a window of nearby tokens. The four blocks store the normalized
+weights by their offset from the query. Reassembling the blocks returns each weight to
+its original column and fills positions outside the window with zeros. Clamping the
+window at sequence boundaries accounts for the name `SlicedRelu` in the Python source.
 
 The sibling `..._Stack_MulLogSumExp` lemmas in this folder state the same algorithm for
 log-sum-exp weights, the numerically stable form.
@@ -694,14 +653,14 @@ private lemma main
 -- imply
   have : Fact (l ⊓ n + (n - l ⊓ n) = n) := ⟨Nat.add_sub_of_le inf_le_right⟩
   have : Fact (n - u ⊓ n + u ⊓ n = n) := ⟨Nat.sub_add_cancel inf_le_right⟩
-  have : ∀ i : Fin (l ⊓ n), Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+  have : ∀ i : Fin (l ⊓ n), Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
       ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ (l ⊓ n + u ⊓ n - 1) = i) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
-    have hs : (⟨((l ⊓ n : ℕ) : ℤ) - (i : ℤ) - 1,
+    have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1 - (i : ℤ),
         ((l ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
-      ⟨((l ⊓ n - i - 1 : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
+      ⟨((l ⊓ n - 1 - i : ℕ) : ℤ), ((l ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
       congr 1 <;> omega
     rw [hs]
     simp only [LengthSlice.eq.SubMin]
@@ -720,15 +679,15 @@ private lemma main
       simp only [LengthSlice.eq.SubMin]
       omega
   have : Fact (Slice.length ⟨((l ⊓ n : ℕ) : ℤ) - 1,
-      ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩
+      ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩
       (l ⊓ n + u ⊓ n - 1) = u ⊓ n) := by
     refine ⟨?_⟩
     obtain rfl | hn := Nat.eq_zero_or_pos n
     · simp [Slice.length, Slice.Add_Mul_DivSub1Sign_2]
     · have hl1 := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
       have hs : (⟨((l ⊓ n : ℕ) : ℤ) - 1,
-          ((l ⊓ n : ℕ) : ℤ) - 1 + ((u ⊓ n : ℕ) : ℤ), 1⟩ : Slice) =
-        ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n - 1 + u ⊓ n : ℕ) : ℤ), 1⟩ := by
+          ((l ⊓ n : ℕ) : ℤ) + ((u ⊓ n : ℕ) : ℤ) - 1, 1⟩ : Slice) =
+        ⟨((l ⊓ n - 1 : ℕ) : ℤ), ((l ⊓ n + u ⊓ n - 1 : ℕ) : ℤ), 1⟩ := by
         congr 1 <;> omega
       rw [hs]
       simp only [LengthSlice.eq.SubMin]
@@ -769,7 +728,7 @@ private lemma main
     have := inf_le_right (a := u) (b := n)
     omega
   have : ∀ i : Fin (u ⊓ n),
-      Fact (n - u ⊓ n + i + (u ⊓ n - i) = n) := by
+      Fact (i + n - u ⊓ n + (u ⊓ n - i) = n) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
@@ -817,13 +776,13 @@ private lemma main
     simp only [Nat.min_eq_left hin]
     omega
   have : ∀ i : Fin (u ⊓ n),
-      Fact (Slice.length ⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + ((i : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n = u ⊓ n - i) := by
+      Fact (Slice.length ⟨((i : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n = u ⊓ n - i) := by
     intro i
     refine ⟨?_⟩
     have hi := i.isLt
     have hun := inf_le_right (a := u) (b := n)
-    have hs : (⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + ((i : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
-        ⟨((n - u ⊓ n + i : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
+    have hs : (⟨((i : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
+        ⟨((i + n - u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
       congr 1
       omega
     rw [hs]
@@ -835,31 +794,32 @@ private lemma main
     have hi := i.isLt
     rw [Nat.sub_add_cancel]
     omega
-  let z : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
-    (Matrix.hstack (m := n) (n := l ⊓ n - 1)
+  let L := l ⊓ n
+  let U := u ⊓ n
+  let z : ℝ ^ [n, L + U - 1] :=
+    (Matrix.hstack (m := n) (n := L - 1)
       (Matrix.vstack
-        ([i < l ⊓ n] ((0 : Fin (l ⊓ n - 1 - i) → ℝ) ++ (A[i, :i].exp : Fin i → ℝ) : Fin (l ⊓ n - 1) → ℝ))
-        ([i < n - l ⊓ n] (A[i + l ⊓ n, i + 1:i + l ⊓ n].exp : Fin (l ⊓ n - 1) → ℝ)))
+        ([i < L] ((0 : Fin (L - 1 - i) → ℝ) ++ (A[i, :i].exp : Fin i → ℝ) : Fin (L - 1) → ℝ))
+        ([i < n - L] (A[i + L, i + 1:i + L].exp : Fin (L - 1) → ℝ)))
       (Matrix.vstack
-        ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n].exp : Fin (u ⊓ n) → ℝ))
-        ([i < u ⊓ n] ((A[i + n - u ⊓ n, n - u ⊓ n + i:n].exp : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
-        ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum))ᵀ
+        ([i < n - U] (A[i, i:i + U].exp : Fin U → ℝ))
+        ([i < U] ((A[i + n - U, i + n - U:n].exp : Fin (U - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin U → ℝ)) :
+        ℝ ^ [n, U]) :
+      ℝ ^ [n, L + U - 1]) / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum))ᵀ
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
     ↑((Matrix.vstack
-          ([i < l ⊓ n]
-            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - i - 1: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
-          ([i < n - l ⊓ n]
-            ((0 : Fin (i + 1) → ℝ) ++ ((z[i + l ⊓ n]'(by omega))[0: l ⊓ n - 1] : Fin (l ⊓ n - 1) → ℝ) ++ (0 : Fin (n - i - l ⊓ n) → ℝ) : Fin n → ℝ)) :
+          ([i < L]
+            (((z[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[L - 1 - i: L - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+          ([i < n - L]
+            ((0 : Fin (i + 1) → ℝ) ++ ((z[i + L]'(by omega))[0: L - 1] : Fin (L - 1) → ℝ) ++ (0 : Fin (n - i - L) → ℝ) : Fin n → ℝ)) :
           ℝ ^ [n, n]) + (Matrix.vstack
-            ([i < n - u ⊓ n]
-              ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n - 1 + u ⊓ n] : Fin (u ⊓ n) → ℝ) ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
-            ([i < u ⊓ n]
-              ((0 : Fin (n - u ⊓ n + i) → ℝ) ++ ((z[n - u ⊓ n + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ) : Fin n → ℝ)) :
+            ([i < n - U]
+              ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[L - 1: L + U - 1] : Fin U → ℝ) ++ (0 : Fin (n - i - U) → ℝ) : Fin n → ℝ))
+            ([i < U]
+              ((0 : Fin (i + n - U) → ℝ) ++ ((z[i + n - U]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[L - 1: L + U - 1 - i] : Fin (U - i) → ℝ) : Fin n → ℝ)) :
             ℝ ^ [n, n])) := by
 -- proof
-  intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ z i j
-  have hzget (r : Fin n) (c : Fin (l ⊓ n + u ⊓ n - 1)) : z[r] c = z r c := rfl
+  intro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ L U z i j
   have hget (hb : (i : ℤ) - (l : ℤ) < (j : ℤ) ∧ (j : ℤ) < (i : ℤ) + (u : ℤ)) :
     z i ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat,
         idx_bound hb.1 hb.2⟩ =
@@ -867,7 +827,16 @@ private lemma main
           (fun t : Fin n => ((i : ℤ) - (l : ℤ) < (t : ℤ) ∧ (t : ℤ) < (i : ℤ) + (u : ℤ))),
           Real.exp (A i t)) := by
     have hjn : (j : ℤ) < (n : ℤ) := by exact_mod_cast j.isLt
-    have hk0 : 0 ≤ (j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1 := off_nonneg hb.1
+    have hk0 : 0 ≤ (j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1 := by
+      have hi : (i : ℤ) < (n : ℤ) := by exact_mod_cast i.isLt
+      have hj : 0 ≤ (j : ℤ) := Int.natCast_nonneg _
+      obtain hm | hm := Nat.le_total l n
+      ·
+        rw [inf_eq_left.mpr hm]
+        linarith [hb.1]
+      ·
+        rw [inf_eq_right.mpr hm]
+        omega
     have hli : 1 ≤ l ⊓ n :=
       le_inf (Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)) (by omega)
     have hlu : u ⊓ n ≤ n := inf_le_right
@@ -893,7 +862,7 @@ private lemma main
       (M / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum))ᵀ) i c =
         M i c / (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum := by
       rfl
-    simp only [z]
+    simp only [z, L, U]
     rw [hdiv]
     rw [slice_exp_sum_eq A i]
     rw [hcastCol (q := l ⊓ n + u ⊓ n - 1),
@@ -1043,14 +1012,12 @@ private lemma main
         congr 1
         have hi := i.isLt
         have hu := inf_le_right (a := u) (b := n)
-        have hge : n - u ⊓ n ≤ (i : ℕ) := by omega
         have hrow : (i : ℕ) - (n - u ⊓ n) + n - u ⊓ n = (i : ℕ) := by omega
-        have hs : (⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + (((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
+        have hs : (⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
             ⟨((i : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
           congr 1
-          simp only [Nat.cast_sub hge]
           omega
-        have hSlice : Slice.length ⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + (((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n =
+        have hSlice : Slice.length ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n =
             u ⊓ n - ((i : ℕ) - (n - u ⊓ n)) := by
           rw [hs]
           simp only [LengthSlice.eq.SubMin]
@@ -1063,21 +1030,28 @@ private lemma main
         rw [cast_fun_apply hApp]
         change (((cast (congrArg (fun k => Fin k → ℝ) hSlice)
             (Function.exp (Function.getSliceFin A[(i : ℕ) - (n - u ⊓ n) + n - u ⊓ n]
-              ⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + (((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩)) :
+              ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩)) :
             Fin (u ⊓ n - ((i : ℕ) - (n - u ⊓ n))) → ℝ) ++ (0 : Fin ((i : ℕ) - (n - u ⊓ n)) → ℝ)) ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1), hcolApp⟩ :
             ℝ) = Real.exp (A i j)
         rw [fin_append_get_mk _ _ hcolApp hcolLeft]
         rw [cast_fun_apply hSlice]
         simp only [hrow]
         have hidx : ((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1) <
-            Slice.length ⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + (((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n := by
+            Slice.length ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n := by
           rwa [hSlice]
         change Function.exp (Function.getSliceFin A[i]
-          ⟨((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ) + (((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩)
+          ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩)
           ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1), hidx⟩ = Real.exp (A i j)
         simp only [Function.exp, Exp.exp]
         apply congrArg Real.exp
-        rw [getSliceFin_slice_eq A[i] hs _ hidx]
+        rw [Eq.rec
+          (motive := fun t e =>
+            Function.getSliceFin A[i]
+                ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩
+                ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1), hidx⟩ =
+              Function.getSliceFin A[i] t
+                ⟨((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1), e ▸ hidx⟩)
+          rfl hs]
         have hsliceIdx : ((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1) <
             n ⊓ n - (i : ℕ) := by omega
         have hidx2 : ((j : ℤ) - (i : ℤ) + ((l ⊓ n : ℕ) : ℤ) - 1).toNat - (l ⊓ n - 1) <
@@ -1097,79 +1071,252 @@ private lemma main
         dsimp only
         have hk_val := Int.toNat_of_nonneg hk0
         omega
-  have hl : ((l - 1 : ℕ) : ℤ) = (l : ℤ) - 1 := by
-    rw [Nat.cast_sub (NeZero.pos l)]
-    norm_num
-  have hu : ((u - 1 : ℕ) : ℤ) = (u : ℤ) - 1 := by
-    rw [Nat.cast_sub (NeZero.pos u)]
-    norm_num
-  have hpred (k : Fin n):
-    (-((l - 1 : ℕ) : ℤ) ≤ (k : ℤ) - (i : ℤ) ∧ (k : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ)) ↔
-      ((i : ℤ) - (l : ℤ) < (k : ℤ) ∧ (k : ℤ) < (i : ℤ) + (u : ℤ)) := by
-    rw [hl, hu]
-    constructor <;> intro hk <;> omega
-  have hsum (s : Fin n → ℝ):
-    (∑ k : Fin n, if -((l - 1 : ℕ) : ℤ) ≤ (k : ℤ) - (i : ℤ) ∧ (k : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ) then s k else 0) =
-      ∑ t ∈ Finset.univ.filter (fun t : Fin n => ((i : ℤ) - (l : ℤ) < (t : ℤ) ∧ (t : ℤ) < (i : ℤ) + (u : ℤ))), s t := by
-    rw [Finset.sum_filter]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    if hk : ((i : ℤ) - (l : ℤ) < (k : ℤ) ∧ (k : ℤ) < (i : ℤ) + (u : ℤ)) then
-      rw [ite_eq_left ((hpred k).mpr hk), ite_eq_left hk]
-    else
-      rw [ite_eq_right (mt (hpred k).mp hk), ite_eq_right hk]
-  have hVj:
-    (Matrix.of fun (p : Fin n) (q : Fin 1) =>
-      ((fun (p : Fin n) (_ : Fin 1) => if p = j then (1 : ℝ) else 0) p q : ℝ*)) j 0 = 1 := by
-    simp
-  have hVk (k : Fin n) (hk : k ≠ j):
-    (Matrix.of fun (p : Fin n) (q : Fin 1) =>
-      ((fun (p : Fin n) (_ : Fin 1) => if p = j then (1 : ℝ) else 0) p q : ℝ*)) k 0 = 0 := by
-    simp [hk]
-  have hid:
-    ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax i j =
-      (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin 1) =>
-        ((fun (p : Fin n) (_ : Fin 1) => if p = j then (1 : ℝ) else 0) p q : ℝ*)) i 0 := by
-    rw [Matrix.mul_apply, Finset.sum_eq_single j]
-    · rw [hVj, mul_one]
-    ·
-      intro k _ hk
-      rw [hVk k hk, MulZeroClass.mul_zero]
-    ·
-      intro hj
-      exact absurd (Finset.mem_univ j) hj
-  have h := DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax (l := l) (u := u) (n := n) (d_z := 1) A
-    (fun (p : Fin n) (_ : Fin 1) => if p = j then (1 : ℝ) else 0) i 0
-  refine (XEq.of.Eq hid).trans (h.trans (XEq.of.Eq ?_))
-  simp only [decide_eq_true_eq]
-  rw [Finset.sum_eq_single j]
+  have hband := XEqSoftmaxAdd_Mul_InftyStack_Ite_DivExp_Sum_0 (l := l) (u := u) A
+  refine (hband i j).trans (XEq.of.Eq ?_)
+  simp only [Matrix.of_apply, Set.mem_Ioo]
+  rw [scatter_get]
+  simp only [GetElem.fin]
+  simp only [GetElem.getElem]
+  if hb : ((i : ℤ) - (l : ℤ) < (j : ℤ) ∧ (j : ℤ) < (i : ℤ) + (u : ℤ)) then
+    have hslice := slice_exp_sum_eq (l := l) (u := u) A i
+    simp only [GetElem.getElem] at hslice
+    rw [dite_eq_left hb, ite_eq_left hb, hget hb, hslice]
+    exact (Filter.Germ.const_div _ _).symm
+  else
+    rw [dite_eq_right hb, ite_eq_right hb]
+    rfl
+
+set_option maxHeartbeats 800000
+
+
+private lemma append_apply {a b : ℕ}
+-- given
+  (x : Fin a → ℝ) (y : Fin b → ℝ) (j : Fin (a + b)) :
+-- imply
+  (x ++ y) j = if h : j.val < a then x ⟨j.val, h⟩ else y ⟨j.val - a, by omega⟩ := by
+-- proof
+  obtain ⟨k, hk⟩ := j
+  change Fin.append x y ⟨k, hk⟩ = _
+  split
   ·
-    rw [show (if j = j then (1 : ℝ) else 0) = 1 by simp, mul_one]
-    if hb : ((i : ℤ) - (l : ℤ) < (j : ℤ) ∧ (j : ℤ) < (i : ℤ) + (u : ℤ)) then
-      have hnum:
-        (if -((l - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧ (j : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ) then Real.exp (A i j) else 0) =
-          Real.exp (A i j) := by
-        exact ite_eq_left ((hpred j).mpr hb)
-      rw [hnum, hsum (fun k => Real.exp (A i k))]
-      simp only [Matrix.of_apply]
-      rw [scatter_get, dite_eq_left hb]
-      simp only [hzget]
-      rw [hget hb]
-    else
-      have hnum:
-        (if -((l - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧ (j : ℤ) - (i : ℤ) ≤ ((u - 1 : ℕ) : ℤ) then Real.exp (A i j) else 0) =
-          0 := by
-        exact ite_eq_right (mt (hpred j).mp hb)
-      rw [hnum, zero_div]
-      simp only [Matrix.of_apply]
-      rw [scatter_get, dite_eq_right hb]
+    rename_i h
+    conv_lhs => rw [← Fin.castAdd_castLT b ⟨k, hk⟩ h, Fin.append_left]
+    rfl
   ·
-    intro k _ hk
-    rw [show (if k = j then (1 : ℝ) else 0) = 0 by simp [hk], MulZeroClass.mul_zero]
-  ·
-    intro hj
-    exact absurd (Finset.mem_univ j) hj
+    rename_i h
+    conv_lhs => rw [← Fin.natAdd_subNat_cast (i := ⟨k, hk⟩) (Nat.le_of_not_gt h), Fin.append_right]
+    rfl
+
+private lemma cast_apply {a b : ℕ}
+-- given
+  (e : (Fin a → ℝ) = (Fin b → ℝ)) (h : a = b) (x : Fin a → ℝ) (j : Fin b) :
+-- imply
+  cast e x j = x ⟨j.val, by omega⟩ := by
+-- proof
+  subst h
+  rfl
+
+private lemma slice_apply {a b n : ℕ}
+-- given
+  (x : Fin n → ℝ)
+  (j : Fin (Slice.length ⟨(a : ℤ), (b : ℤ), 1⟩ n)) :
+-- imply
+  x.getSliceFin ⟨(a : ℤ), (b : ℤ), 1⟩ j = x ⟨a + j.val, by have hj := j.isLt; simp only [LengthSlice.eq.SubMin] at hj; omega⟩ := by
+-- proof
+  have hj := j.isLt
+  simp only [LengthSlice.eq.SubMin] at hj
+  exact Vector.GetGetSlice.eq.Get_Add.of.GtSubMin.fun hj x
+
+private lemma slice_length_zero
+-- given
+  (b n : ℕ) :
+-- imply
+  Slice.length ⟨0, b, 1⟩ n = b ⊓ n - 0 :=
+-- proof
+  LengthSlice.eq.SubMin b n 0
+
+private lemma slice_zero {b n : ℕ}
+-- given
+  (x : Fin n → ℝ)
+  (j : Fin (Slice.length ⟨0, (b : ℤ), 1⟩ n)) :
+-- imply
+  x.getSliceFin ⟨0, (b : ℤ), 1⟩ j = x ⟨0 + j.val, by have hj := j.isLt; simp only [slice_length_zero] at hj; omega⟩ :=
+-- proof
+  slice_apply (a := 0) (b := b) x j
+
+/--
+The compact band has \(L\) slots before the diagonal and \(U\) after it.
+Including the diagonal gives \(L+U+1\) columns. Pad missing columns with zero,
+normalize each row, then add the strictly lower and upper blocks.
+
+This is the TensorFlow-safe formulation of the band-masked softmax window: it
+has the same window entries and row sums as the torch counterpart
+`Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append`, and differs
+only in the four-block row partition. With \(l' = l \sqcap n\) and
+\(u' = u \sqcap n\), under \(l,u,n \ge 2\), the torch SlicedRelu partition keeps
+the boundary rows \(l'-1\) and \(n-u'\) in the top blocks, so its bottom-left
+stack has \(n-l'\) rows and its top-right stack has \(n-u'\) rows; each becomes
+empty once the window saturates the sequence, \(l \ge n\) or \(u \ge n\) (for
+example \(n=2\), \(l=u=2\) stacks two empty blocks). Stacking zero-shaped
+tensors is a known TensorFlow limitation (`tf.stack` of an empty list fails,
+graph-mode shape inference breaks on zero-sized dimensions, and XLA/TPU
+require static non-zero shapes), whereas PyTorch supports empty tensors
+natively. This `.tf` formulation instead assigns the boundary rows \(l'-1\) and
+\(n-u'\) to the bottom blocks, giving the four stack heights \(l'-1\),
+\(n-l'+1\), \(n-u'+1\), and \(u'-1\), all \(\ge 1\) for all \(l,u,n \ge 2\):
+never empty, which is why it works in TensorFlow. Its window zero-pads are all
+positive too; the only empty slice is the unavoidable left context at row
+\(0\), which is concatenated after non-empty zero padding rather than stacked.
+-/
+@[path]
+private lemma tf
+  [NeZero (l : ℕ)]
+  [NeZero (u : ℕ)]
+  {n : ℕ}
+-- given
+  (A : ℝ ^ [n, n]) :
+-- imply
+  let L := l ⊓ n - 1
+  let U := u ⊓ n - 1
+  have : Fact (L + (n - L) = n) := ⟨by unfold L; omega⟩
+  have : Fact (n - U + U = n) := ⟨by unfold U; omega⟩
+  have : ∀ i : Fin L, Fact (L - i.val + i.val = L) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin L, Fact (i.val + (n - i.val) = n) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin (n - L), Fact (i.val + L + (n - i.val - L) = n) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin (n - U), Fact (i.val + U + 1 + (n - i.val - U - 1) = n) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin U, Fact (U - i.val + (i.val + 1) = U + 1) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin U, Fact (n - U + i.val + (U - i.val) = n) := fun i => ⟨by have := i.isLt; dsimp only [L, U] at *; omega⟩
+  have : ∀ i : Fin L, Fact (Slice.length ⟨0, i.val, 1⟩ n = i.val) := by
+    intro i
+    have hi := i.isLt
+    refine ⟨?_⟩
+    rw [slice_length_zero]
+    dsimp only [L, U] at *
+    omega
+  have : ∀ i : Fin (n - L), Fact (Slice.length ⟨i.val, ↑(i.val + L), 1⟩ n = L) := by
+    intro i
+    have hi := i.isLt
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  have : ∀ i : Fin (n - U), Fact (Slice.length ⟨i.val, ↑(i.val + U + 1), 1⟩ n = U + 1) := by
+    intro i
+    have hi := i.isLt
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  have : ∀ i : Fin U, Fact (Slice.length ⟨↑(n - U + i.val), n, 1⟩ n = U - i.val) := by
+    intro i
+    have hi := i.isLt
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  have : ∀ i : Fin L, Fact (Slice.length ⟨↑(L - i.val), L, 1⟩ (L + U + 1) = i.val) := by
+    intro i
+    have hi := i.isLt
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  have : Fact (Slice.length ⟨0, L, 1⟩ (L + U + 1) = L) := by
+    refine ⟨?_⟩
+    rw [slice_length_zero]
+    dsimp only [L, U] at *
+    omega
+  have : Fact (Slice.length ⟨L, ↑(L + U + 1), 1⟩ (L + U + 1) = U + 1) := by
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  have : ∀ i : Fin U, Fact (Slice.length ⟨L, ↑(L + U - i.val), 1⟩ (L + U + 1) = U - i.val) := by
+    intro i
+    refine ⟨?_⟩
+    rw [LengthSlice.eq.SubMin]
+    dsimp only [L, U] at *
+    omega
+  let z : ℝ ^ [n, L + U + 1] :=
+    (Matrix.hstack (m := n) (n := L)
+      (Matrix.vstack
+        ([i < L] ((0 : Fin (L - i) → ℝ) ++ (A[i, 0:i].exp : Fin i → ℝ) : Fin L → ℝ))
+        ([i < n - L] (A[i + L, i:(i + L : ℕ)].exp : Fin L → ℝ)))
+      (Matrix.vstack
+        ([i < n - U] (A[i, i:(i + U + 1 : ℕ)].exp : Fin (U + 1) → ℝ))
+        ([i < U] ((A[n - U + i, (n - U + i : ℕ):n].exp : Fin (U - i) → ℝ) ++ (0 : Fin (i + 1) → ℝ) : Fin (U + 1) → ℝ)) :
+        ℝ ^ [n, U + 1])) / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum))ᵀ
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+    ↑((Matrix.vstack
+      ([i < L] (((z[i]'(by unfold L at *; omega))[(L - i : ℕ):L] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
+      ([i < n - L] ((0 : Fin i → ℝ) ++ ((z[i + L]'(by omega))[0:L] : Fin L → ℝ) ++ (0 : Fin (n - i - L) → ℝ) : Fin n → ℝ)) :
+      ℝ ^ [n, n]) + (Matrix.vstack
+      ([i < n - U] ((0 : Fin i → ℝ) ++ ((z[i]'(by omega))[L:(L + U + 1 : ℕ)] : Fin (U + 1) → ℝ) ++ (0 : Fin (n - i - U - 1) → ℝ) : Fin n → ℝ))
+      ([i < U] ((0 : Fin (n - U + i) → ℝ) ++ ((z[n - U + i]'(by unfold U at *; omega))[L:(L + U - i : ℕ)] : Fin (U - i) → ℝ) : Fin n → ℝ)) :
+      ℝ ^ [n, n])) := by
+-- proof
+  intro L U _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ z i j
+  have hz (i : Fin n) (c : Fin (L + U + 1)) :
+    z i c = (if h : L ≤ i.val + c.val ∧ i.val + c.val - L < n then
+      Real.exp (A i ⟨i.val + c.val - L, h.2⟩) else 0) / (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum := by
+    have div_get (M : ℝ ^ [n, L + U + 1]) (v : Fin n → Fin 1 → ℝ) :
+      (M / v) i c = M i c / v i 0 := rfl
+    unfold z
+    rw [div_get]
+    congr 1
+    rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le (show L ≤ n by unfold L; omega)),
+      CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel (show U ≤ n by have := i.isLt; unfold U; omega))]
+    simp only [
+      Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.hstack, Matrix.vstack,
+      Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm,
+      Equiv.refl_apply]
+    split_ifs <;> try omega
+    all_goals try simp (disch := first | omega | simp only [slice_length_zero, LengthSlice.eq.SubMin]; omega) [-Int.natCast_add, cast_apply, append_apply, Function.exp, slice_apply]
+    all_goals (try split_ifs) <;> try omega
+    all_goals try simp (disch := first | omega | simp only [slice_length_zero, LengthSlice.eq.SubMin, Fin.val_cast]; omega) [-Int.natCast_add, cast_apply, Function.exp, slice_apply, Fin.val_cast, GetElem.getElem]
+    all_goals
+      apply congrArg Real.exp
+      try rw [slice_zero]
+      congr 1
+      apply Fin.ext
+      simp
+      omega
+  have hband := XEqSoftmaxAdd_Mul_InftyStack_Ite_DivExp_Sum_0 (l := l) (u := u) A
+  refine (hband i j).trans (XEq.of.Eq ?_)
+  simp only [Matrix.of_apply, Set.mem_Ioo]
+  rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.add_sub_of_le (show L ≤ n by unfold L; omega)),
+    CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq (Nat.sub_add_cancel (show U ≤ n by unfold U; omega))]
+  simp only [Matrix.add_apply, Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack,
+    Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
+  split_ifs <;> try omega
+  all_goals
+    simp (disch := first | omega | simp only [slice_length_zero, LengthSlice.eq.SubMin, Fin.val_cast]; omega)
+      [-Int.natCast_add, cast_apply, append_apply, slice_apply, slice_zero, GetElem.getElem]
+  all_goals
+    dsimp only [L, U] at *
+    split_ifs <;> try omega
+  all_goals
+    (try simp only [hz])
+  all_goals (try split_ifs) <;> try omega
+  all_goals
+    have col {a : ℕ} {h : a < n} (ha : a = j.val) : (⟨a, h⟩ : Fin n) = j := Fin.ext ha
+    simp (disch := omega) [col, GetElem.getElem]
+  all_goals
+    exfalso
+    have hl : 1 ≤ l ⊓ n := by
+      have hj := j.isLt
+      have hl := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
+      omega
+    have hu : 1 ≤ u ⊓ n := by
+      have hj := j.isLt
+      have hu := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
+      omega
+    try rw [Nat.add_sub_cancel] at *
+    try rw [Nat.sub_add_cancel hu] at *
+    dsimp only [L, U] at *
+    simp only [Fin.lt_def, not_lt] at *
+    omega
 
 
 -- created on 2022-01-02
 -- updated on 2026-12-15
-

@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Tactic
-public import Lemma.Bool.Or.of.Or.Imp
+public import Lemma.Bool.Or.Or
 public import Lemma.Bool.And.of.And.Imp
 public import Lemma.Bool.Imp.is.ImpNotS
 public import Lemma.Bool.Imp.Imp
@@ -19,8 +19,8 @@ A helper that returns the correct lemma name for each path step.
 def lemmaName : String × Bool → Name
   | ("And", true)  => `Bool.And.of.And.Imp.left
   | ("And", false) => `Bool.And.of.And.Imp
-  | ("Or",  true)  => `Bool.Or.of.Or.Imp.left
-  | ("Or",  false) => `Bool.Or.of.Or.Imp
+  | ("Or",  true)  => `Bool.Or.Or.left
+  | ("Or",  false) => `Bool.Or.Or
   | ("Not",  _) => `Bool.ImpNotS.of.Imp
   | ("Imp",  true) => `Bool.Imp.Imp
   | ("Imp",  false) => `Bool.Imp.Imp.right

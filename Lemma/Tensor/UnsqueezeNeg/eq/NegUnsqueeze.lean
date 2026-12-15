@@ -1,6 +1,4 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Def.Data.Tensor.Unsqueeze
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.DataNeg.eq.NegData
 import Lemma.Tensor.DataUnsqueeze.as.Data
 import Lemma.Tensor.Eq.is.EqDataS
@@ -26,6 +24,24 @@ private lemma main
   apply SEqNegS.of.SEq
   apply SEq_Cast.of.Eq h_s
 
+@[path]
+private lemma ndarray
+  [Neg α]
+-- given
+  (X : NDArray α s)
+  (d : ℕ) :
+-- imply
+  (-X).unsqueeze d = -X.unsqueeze d := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  simp only [NDArray.unsqueeze, NDArray.reshape]
+  split
+  next h0 =>
+    exact Fin.elim0 (Fin.cast (zero_dvd_iff.mp (h0 ▸ (by rw [ProdInsertIdx.eq.Prod]))) i)
+  next h0 =>
+    rfl
+
 
 -- created on 2025-12-04
--- updated on 2026-12-14
+-- updated on 2026-12-15

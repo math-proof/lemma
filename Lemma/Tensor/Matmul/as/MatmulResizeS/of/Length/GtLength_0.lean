@@ -36,7 +36,7 @@ private lemma main
   match s, s' with
   | s₀ :: s, s'₀ :: s' =>
     simp
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp [broadcast_shape]
       split_ifs with h h

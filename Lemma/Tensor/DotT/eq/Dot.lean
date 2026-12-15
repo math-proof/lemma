@@ -66,7 +66,7 @@ private lemma main
     simp at h
     apply h.trans
     apply Eq.of.SEq
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     apply SEq.of.Eq
     erw [EqGetUnsqueeze_0.fin]
 
@@ -93,11 +93,11 @@ private lemma resize
   ·
     erw [SelectCast.eq.Cast_Select.of.Eq (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by grind⟩)]
     erw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.fin (i := ⟨0, by grind⟩) (by grind) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     erw [UnsqueezeUnsqueeze_0 (Y.resize 0 (n' ⊔ n))]
     erw [SelectRepeat.eq.Cast_RepeatSelect.of.Lt (by grind) (d := ⟨1, by grind⟩) (i := ⟨0, by simp⟩)]
     erw [GetRepeat.eq.Cast_RepeatGet.of.GtGet_0.GtVal_0.fin (d := ⟨1, by simp⟩) (by simp) (by grind)]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     simp
     apply SEqRepeatS.of.SEq.Val.Eq (by simp) (by simp)
     erw [SelectUnsqueeze.eq.Cast_UnsqueezeSelect.of.Lt.GeLength (by grind) (by grind) (i := ⟨0, by grind⟩)]
@@ -115,7 +115,7 @@ private lemma resize
     have h := SelectUnsqueeze.eq.Cast.of.GeLength (d := 1) (by simp) (Xᵀ.resize ⟨1, by simp⟩ (n ⊔ n'))
     simp at h
     apply (SEq.of.Eq h).trans
-    apply SEqCastS.of.SEq.Eq.Eq (by simp) (by simp)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp) (by simp)
     erw [EqGetUnsqueeze_0.fin]
     have hR : Xᵀ.resize ⟨1, by simp⟩ (n ⊔ n') ≃ Xᵀ.resize ⟨1, by simp⟩ (n' ⊔ n) :=
       SEqResizeS.of.SEq.Val.Eq (by rw [Max.comm]) (by simp) (by rfl)

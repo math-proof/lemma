@@ -1,6 +1,6 @@
 import Lemma.Tensor.GetMatmul.as.MatmulCastS_Get.of.Length.GtLength_0
 import Lemma.Tensor.SEqResizeS.of.SEq.Val.Eq
-open Bool List Tensor
+open Bool List Tensor Vector
 set_option maxHeartbeats 500000
 
 
@@ -36,7 +36,7 @@ private lemma main
   apply SEqMatmulS.of.SEq.SEq (by simp; grind)
   ·
     rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.right.fin (by grind) h_X X ⟨i, by grind⟩]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp [TailSet_0.eq.Tail]; grind) (by grind)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [TailSet_0.eq.Tail]; grind) (by grind)
     have h_resize := GetResize_0.as.Get.of.GtLength_0.fin (by grind) X ⟨i, by grind⟩ s'[0]
     simp at h_resize ⊢
     symm
@@ -46,7 +46,7 @@ private lemma main
     rfl
   ·
     rw [GetCast.eq.Cast_Get.of.Eq.GtLength_0.right.fin (by grind) h_Y Y ⟨i, by grind⟩]
-    apply SEqCastS.of.SEq.Eq.Eq (by simp [TailSet_0.eq.Tail]; grind) (by grind)
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq (by simp [TailSet_0.eq.Tail]; grind) (by grind)
     have h_resize := GetResize_0.as.Get.of.GtLength_0 (by grind) Y ⟨i, by grind⟩ s[0]
     simp at h_resize
     symm

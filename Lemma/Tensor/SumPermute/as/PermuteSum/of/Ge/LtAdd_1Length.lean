@@ -1,7 +1,7 @@
 import Lemma.Nat.ModAddMul.eq.Mod
 import Def.Data.Tensor.Prod
 import Notation.Data.Tensor.Permute
-import Lemma.Bool.SEqCastS.of.SEq.Eq.Eq
+import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Int.OfNat.eq.Cast
 import Lemma.List.DropPermute__Neg.eq.AppendDropTake.of.Ge.GtLength
 import Lemma.List.EraseIdxPermute__Neg.eq.EraseIdx.of.Ge
@@ -152,7 +152,7 @@ private lemma main
     conv_rhs => rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData]
     simp
     simp [h_get] at h_t
-    apply SEqCastS.of.SEq.Eq.Eq
+    apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
     ·
       simp
       rw [MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength]
