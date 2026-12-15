@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Set.OrInS.of.In_Union), Eq[-1].this.rhs.apply(Set.In_Union.given.OrInS)
 
-    Eq <<= Bool.ImpOr.given.Imp.Imp.apply(Eq[-2]), Eq[-1].this.apply(Bool.Imp.Is.ImpNotS)
+    Eq <<= Bool.ImpOr.apply(Eq[-2]), Eq[-1].this.apply(Bool.Imp.Is.ImpNotS)
 
     Eq <<= Eq[-3].this.lhs.apply(Set.Le.Le.of.In_Icc), Eq[-2].this.lhs.apply(Set.Le.Le.of.In_Icc), Eq[-1].this.lhs.args[0].apply(Set.Or.of.NotIn_Icc)
 
@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.rhs.args[:2].apply(Nat.Le.of.Le.Lt.relax), Eq[-2].this.rhs.args[::2].apply(Nat.Ge.of.Le.Ge),  Eq[-1].this.lhs.apply(Bool.OrAndS.of.And_Or)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq << Bool.ImpAnd.given.Imp.apply(Eq[-2])
 

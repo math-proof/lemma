@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Bool.BFn_Ite.given.Imp.Imp.apply(Eq[-1])
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.Lt.of.Lt.Le), Eq[-1].this.lhs.apply(Nat.Gt.of.Ge.Lt)
 

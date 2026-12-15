@@ -25,7 +25,7 @@ def prove(Eq):
     Eq << Eq.induct.this.lhs.lhs.apply(Real.Pow_Add.eq.MulPowS.of.Gt_0)
     Eq << Eq[-1].this.lhs.apply(Nat.OrEqS_0.of.Mul.eq.Zero)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
     Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n, start=1)

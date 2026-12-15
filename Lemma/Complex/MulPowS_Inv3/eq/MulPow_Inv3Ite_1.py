@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[-2])
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
 
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Complex.GtAddArgS.Is.EqCeilSubDivS, simplify=None)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-2]), Bool.Imp.given.ImpEq.apply(Eq[-1])
 

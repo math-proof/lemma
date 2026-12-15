@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq.suffice = Imply(Eq.equal.lhs.args[1].cond, Equal(x * y, 0), plausible=True)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq.suffice)
+    Eq << Bool.ImpOr.apply(Eq.suffice)
 
     Eq <<= Eq[-1].this.lhs.apply(Bool.Cond.of.And, index=0), Eq[-2].this.lhs.apply(Bool.Cond.of.And, index=0)
 
@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq.equivalent)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq.suffice)
+    Eq << Bool.ImpOr.apply(Eq.suffice)
 
     Eq << Eq[-2].this.lhs.apply(Int.Gt_0.of.Lt_0.Lt_0)
 

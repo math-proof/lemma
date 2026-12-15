@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.find(Element).apply(Set.In_Ico.Is.Le.Lt), Eq[-1].this.find(Element).apply(Set.In_Ico.Is.Le.Lt)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-2]), Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
 

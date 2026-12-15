@@ -71,7 +71,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.And.Imp.apply(Eq[5], cond=Eq[-1])
 
-    Eq.any_max, Eq.any_min, Eq.any_boundary = Bool.ImpOr.given.Imp.Imp.apply(Eq[-1], None)
+    Eq.any_max, Eq.any_min, Eq.any_boundary = Bool.ImpOr.apply(Eq[-1], None)
 
     Eq <<= Eq.any_min.this.lhs.apply(Bool.Any_And_And.Any, simplify=None), \
         Eq.any_max.this.lhs.apply(Bool.Any_And_And.Any, simplify=None)

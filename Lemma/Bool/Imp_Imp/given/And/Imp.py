@@ -16,7 +16,7 @@ def prove(Eq):
     Eq << apply(Imply((x > b) >> (x < a), f(x) > g(y)))
 
     Eq << Eq[0].this.lhs.apply(Bool.Or.of.ImpNot)
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
 
 if __name__ == '__main__':

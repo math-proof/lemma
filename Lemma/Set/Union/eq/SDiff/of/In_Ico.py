@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Symbol >= Add).apply(Nat.Ge.Is.Gt.strengthen)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-1]), Bool.Imp_And.given.Imp.Imp.apply(Eq[-2])
 

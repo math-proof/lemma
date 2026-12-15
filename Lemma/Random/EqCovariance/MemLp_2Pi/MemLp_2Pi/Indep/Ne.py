@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[1].this.lhs.apply(Bool.Or.of.Ne)
 
-    Eq << Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq << Random.EqCovariance.MemLp_2Pi.MemLp_2Pi.Indep.Gt.apply(Eq[0], i)
 

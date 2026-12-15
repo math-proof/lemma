@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Eq[-1].this.lhs.apply(Set.Or.of.NotIn_Icc)
 
-    Eq <<= Eq[-2].this.lhs.apply(Set.SupAddMul_Square.eq.Sub.of.Lt_0.In, Eq[-2].find(Sup).expr, x), Bool.ImpOr.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.apply(Set.SupAddMul_Square.eq.Sub.of.Lt_0.In, Eq[-2].find(Sup).expr, x), Bool.ImpOr.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.find(Sup).apply(Real.Sup.limits.subst.offset, Eq[3].lhs * -b /2), Eq[-1].this.find(Sup).apply(Real.Sup.limits.subst.offset, Eq[3].lhs * -b /2)
 
