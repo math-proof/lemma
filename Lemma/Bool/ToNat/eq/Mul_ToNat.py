@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.lhs.apply(Bool.Bool.eq.Ite)
 
-    Eq << Eq[-2].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[-2].apply(Bool.OrNot.ImpNot)
 
     Eq << Eq[-1].this.args[1].apply(Bool.EqToNat_0.NeToNat_1)
 

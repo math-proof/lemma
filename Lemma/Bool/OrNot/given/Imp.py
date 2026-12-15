@@ -27,7 +27,7 @@ def prove(Eq):
     f, g = Function(complex=True, shape=())
     Eq << apply(Unequal(f(x), 1) | Unequal(g(x), 1) | Equal(x, y), pivot=(0, 1))
 
-    Eq << Eq[1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[1].apply(Bool.OrNot.ImpNot)
 
 
 if __name__ == '__main__':

@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.BFn.of.BFnIte.Cond.apply(Eq[0], Eq[-1])
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[1])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[1])
 
     Eq << ~Eq[-1]
 

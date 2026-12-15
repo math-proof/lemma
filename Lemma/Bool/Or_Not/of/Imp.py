@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[0].reversed
 
-    Eq << Eq[-1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[-1].apply(Bool.OrNot.ImpNot)
 
 
 if __name__ == '__main__':

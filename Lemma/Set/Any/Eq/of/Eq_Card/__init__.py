@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.of.Cond.subst.apply(Eq[2], S, Eq.size_deduction.rhs.expr.lhs.arg)
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[-1])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[-1])
 
     Eq << Bool.Any.Or.of.Or.apply(Eq[-1])
 

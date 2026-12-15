@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq.suffice.this.lhs.apply(Bool.Or.of.ImpNot)
+    Eq << Eq.suffice.this.lhs.apply(Bool.OrNot.ImpNot)
 
     Eq << Eq[-1].this.lhs.apply(Bool.All.All_OrNot, pivot=1, wrt=n)
 

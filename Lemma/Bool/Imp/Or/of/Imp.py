@@ -15,7 +15,7 @@ def prove(Eq):
     p, q, r = Symbol(bool=True)
     Eq << apply(boolalg.Imply(p, q), cond=r)
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[0])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[0])
 
     Eq << Bool.OrNot.apply(Eq[1])
 

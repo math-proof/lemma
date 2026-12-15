@@ -15,7 +15,7 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,), given=True)
     Eq << apply(LessEqual(f[0], g[0]), Imply(LessEqual(f[0], g[0]), LessEqual(f[n], g[n])))
 
-    Eq << Eq[1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[1].apply(Bool.OrNot.ImpNot)
 
     Eq <<= Eq[-1] & Eq[0]
 

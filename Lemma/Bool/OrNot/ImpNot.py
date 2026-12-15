@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given):
     p, q = given.of(boolalg.Imply)
     return p.invert() | q

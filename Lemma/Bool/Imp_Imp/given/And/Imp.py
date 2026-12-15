@@ -15,7 +15,7 @@ def prove(Eq):
     f, g = Function(integer=True)
     Eq << apply(Imply((x > b) >> (x < a), f(x) > g(y)))
 
-    Eq << Eq[0].this.lhs.apply(Bool.Or.of.ImpNot)
+    Eq << Eq[0].this.lhs.apply(Bool.OrNot.ImpNot)
     Eq << Bool.ImpOr.apply(Eq[-1])
 
 

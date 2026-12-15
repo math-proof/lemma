@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[0].reversed
 
-    Eq << Eq[1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[1].apply(Bool.OrNot.ImpNot)
 
     Eq.is_multiplication_zero = Nat.MulSubS.eq.Zero.of.OrEqS.apply(Eq.or_statement)
 

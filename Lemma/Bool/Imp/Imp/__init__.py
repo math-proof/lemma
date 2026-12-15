@@ -19,9 +19,9 @@ def prove(Eq):
     p, q, r = Symbol(bool=True)
     Eq << apply(Imply(p, q), Imply(q, r))
 
-    Eq << Eq[0].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[0].apply(Bool.OrNot.ImpNot)
 
-    Eq << Eq[1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[1].apply(Bool.OrNot.ImpNot)
 
     Eq <<= Eq[-1] & Eq[-2]
 

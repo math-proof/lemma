@@ -22,9 +22,9 @@ def prove(Eq):
 
     Eq << Eq[0].apply(Bool.OrNot)
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[1])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[1])
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[2])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[2])
 
     Eq <<= Eq[-1] & Eq[-2]
 

@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[1])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[1])
 
     Eq <<= Eq[-1] & Eq[-2]
 
@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Bool.And_Or.Is.OrAndS)
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[2])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[2])
 
     Eq <<= Eq[-1] & Eq[-2]
 

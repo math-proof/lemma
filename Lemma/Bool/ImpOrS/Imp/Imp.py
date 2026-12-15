@@ -21,13 +21,13 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Eq[0].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[0].apply(Bool.OrNot.ImpNot)
 
     Eq <<= Eq[-2] & Eq[-1]
 
     Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
 
-    Eq << Eq[1].apply(Bool.Or.of.ImpNot)
+    Eq << Eq[1].apply(Bool.OrNot.ImpNot)
 
     Eq <<= Eq[-2] & Eq[-1]
 

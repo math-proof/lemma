@@ -19,7 +19,7 @@ def prove(Eq):
     t = Symbol(positive=True)
     Eq << (t <= b).this.apply(Real.LeLog.of.Le)
 
-    Eq << Bool.Or.of.ImpNot.apply(Eq[-1])
+    Eq << Bool.OrNot.ImpNot.apply(Eq[-1])
 
     Eq << Bool.Or.of.Cond.subst.apply(Eq[-1], t, x)
 

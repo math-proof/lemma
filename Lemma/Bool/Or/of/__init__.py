@@ -1,6 +1,5 @@
 from . import Cond
 from . import Imp
-from . import ImpNot
 from . import Or
 from . import Ge_0
 from . import Gt_0
