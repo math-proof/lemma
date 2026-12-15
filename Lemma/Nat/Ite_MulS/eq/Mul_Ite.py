@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[-1].args[:2].apply(Bool.Eq.EqIte, invert=True)
 
-    Eq << Bool.Or_OrAndS.given.Or_And_Or.apply(Eq[-1], cond=Unequal(x, y), simplify=None)
+    Eq << Bool.Or_OrAndS.Or_And_Or.apply(Eq[-1], cond=Unequal(x, y), simplify=None)
 
 
 

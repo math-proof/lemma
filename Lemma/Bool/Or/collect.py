@@ -17,7 +17,7 @@ def prove(Eq):
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.OrAndOr.Or_OrAnd, cond=y > 0)
-    Eq << Eq[-1].this.rhs.apply(Bool.Or_OrAndS.given.Or_And_Or, cond=y > 0)
+    Eq << Eq[-1].this.rhs.apply(Bool.Or_OrAndS.Or_And_Or, cond=y > 0)
 
 
 if __name__ == '__main__':

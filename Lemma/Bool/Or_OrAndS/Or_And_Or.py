@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, *, cond=None):
     from Lemma.Bool.OrAndOr.Or_OrAnd import collect
     return collect(given, cond)
