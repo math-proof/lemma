@@ -1,5 +1,5 @@
 import Lemma.Nat.NotGe.of.Lt
-import Lemma.Nat.Iff_False.Not
+import Lemma.Bool.Iff_False.Not
 open Bool Nat
 
 

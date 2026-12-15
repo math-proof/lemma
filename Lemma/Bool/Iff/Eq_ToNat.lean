@@ -1,4 +1,4 @@
-import Lemma.Bool.Imp.of.Bool
+import Lemma.Bool.Function.Eq_ToNat
 open Bool
 
 
@@ -13,9 +13,10 @@ private lemma main
 -- proof
   constructor
   ·
-    apply Imp.of.Bool h
+    apply Function.Eq_ToNat h
   ·
-    apply Imp.of.Bool h.symm
+    apply Function.Eq_ToNat h.symm
 
 
 -- created on 2018-03-22
+-- updated on 2026-12-15

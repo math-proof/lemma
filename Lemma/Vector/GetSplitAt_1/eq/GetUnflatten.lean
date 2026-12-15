@@ -3,7 +3,7 @@ import Instance.Data.Vector.Vector
 import Lemma.Bool.HEq.All_Eq.Eq.Eq
 import Lemma.List.Prod.eq.Foldr
 import Lemma.Bool.HEq.All_HEq.Eq
-import Lemma.Bool.Imp_Decidable.of.Eq
+import Lemma.Bool.Function_Decidable.Eq
 open List Bool Nat
 
 
@@ -50,4 +50,4 @@ private lemma Fun
 
 
 -- created on 2025-07-16
--- updated on 2026-12-14
+-- updated on 2026-12-15

@@ -2,11 +2,14 @@ import Initialize.Tactic.Attr.Basic
 
 
 @[path]
-private lemma contraposition :
+private lemma main
+-- given
+  (h₀ : p → q)
+  (h₁ : q → p) :
 -- imply
-  (p ↔ q) ↔ (¬q ↔ ¬p) := by
+  p ↔ q :=
 -- proof
-  by_cases hp : p <;> by_cases hq : q <;> simp [hp, hq]
+  ⟨h₀, h₁⟩
 
 
--- created on 2022-01-27
+-- created on 2018-01-23

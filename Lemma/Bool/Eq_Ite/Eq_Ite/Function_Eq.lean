@@ -1,4 +1,4 @@
-import Lemma.Bool.Ite.of.Imp_Eq
+import Lemma.Bool.Ite.Function_Eq
 open Bool
 
 
@@ -24,8 +24,8 @@ private lemma main
   else
     c := by
 -- proof
-  rwa [Ite.of.Imp_Eq h₀] at h₁
+  rwa [Ite.Function_Eq h₀] at h₁
 
 
 -- created on 2025-04-19
--- updated on 2026-12-14
+-- updated on 2026-12-15

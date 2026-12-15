@@ -1,16 +1,61 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Theorem.v1.Atlas.AlgebraicGeometryI.code.IsFiniteTypeOfCoversTop
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
 open CategoryTheory Limits SheafOfModules
 
-universe u
 
+public abbrev QuasicoherentData.bind_isFinitePresentation
+  {C : Type u}
+  [Category.{u} C]
+  {J : GrothendieckTopology C}
+  {R : Sheaf J RingCat.{u}}
+  {M : SheafOfModules.{u} R}
+  {I : Type u}
+  {X : I → C}
+  {D : Π i, QuasicoherentData.{u, u, u, u} (M.over (X i))}
+-- given
+  (hX : J.CoversTop X)
+  (hD : ∀ i, (D i).IsFinitePresentation) :
+-- imply
+  (QuasicoherentData.bind M X hX D).IsFinitePresentation :=
+-- proof
+  {
+    isFinite_presentation := fun ij => {
+      isFiniteType_generators := {
+        finite := by
+          simp only [QuasicoherentData.bind, Presentation.ofIsIso_generators,
+            GeneratingSections.ofEpi_I]
+          exact ((hD ij.1).isFinite_presentation ij.2).isFiniteType_generators.finite
+      }
+      isFiniteType_relations := {
+        finite := by
+          simp only [QuasicoherentData.bind, Presentation.ofIsIso_relations,
+            GeneratingSections.ofEpi_I]
+          exact ((hD ij.1).isFinite_presentation ij.2).isFiniteType_relations.finite
+      }
+    }
+  }
 
 /--
 [QuasicoherentData.bind_isFinitePresentation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
 -/
 @[path]
-lemma QuasicoherentData.bind_isFinitePresentation
+private lemma main
+  {C I : Type u} [Category.{u} C]
+  {J : GrothendieckTopology C}
+  {R : Sheaf J RingCat.{u}}
+  {M : SheafOfModules.{u} R}
+  {X : I → C}
+  {D : Π i, QuasicoherentData.{u, u, u, u} (M.over (X i))}
+-- given
+  (h : J.CoversTop X)
+  (h₀ : ∀ i, (D i).IsFinitePresentation) :
+-- imply
+  (QuasicoherentData.bind M X h D).IsFinitePresentation :=
+-- proof
+  QuasicoherentData.bind_isFinitePresentation h h₀
+
+public abbrev QuasicoherentData.bind_localGeneratorsData_isFiniteType
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -18,34 +63,43 @@ lemma QuasicoherentData.bind_isFinitePresentation
   {M : SheafOfModules.{u} R}
   {I : Type u}
   {X : I → C}
-  {D : Π i, QuasicoherentData (M.over (X i))}
+  {D : Π i, QuasicoherentData.{u, u, u, u} (M.over (X i))}
 -- given
   (hX : J.CoversTop X)
-  (hD : ∀ i, (D i).IsFinitePresentation) :
+  (hD : ∀ (i : I) (j : (D i).I), ((D i).presentation j).generators.IsFiniteType) :
 -- imply
-  (QuasicoherentData.bind M X hX D).IsFinitePresentation where isFinite_presentation ij :=
+  (QuasicoherentData.bind M X hX D).localGeneratorsData.IsFiniteType :=
 -- proof
   {
-    isFiniteType_generators := {
+    isFiniteType := fun ij => {
       finite := by
-        simp only [QuasicoherentData.bind, Presentation.of_isIso_generators,
-          GeneratingSections.ofEpi_I, Presentation.map_generators_I]
-        exact ((hD ij.1).isFinite_presentation ij.2).isFiniteType_generators.finite
+        change Finite ((QuasicoherentData.bind M X hX D).presentation ij).generators.I
+        simp only [QuasicoherentData.bind, Presentation.ofIsIso_generators,
+          GeneratingSections.ofEpi_I]
+        exact (hD ij.1 ij.2).finite
     }
-    finite_relations := by
-      have := ((hD ij.1).isFinite_presentation ij.2).finite_relations
-      rw [show ((QuasicoherentData.bind M X hX D).presentation ij).relations.I =
-        ((D ij.1).presentation ij.2).relations.I from by
-        simp only [QuasicoherentData.bind, Presentation.of_isIso,
-          GeneratingSections.ofEpi_I, Presentation.map_relations_I]]
-      exact this
-    }
+  }
 
 /--
 [QuasicoherentData.bind_localGeneratorsData_isFiniteType](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
 -/
 @[path]
-lemma QuasicoherentData.bind_localGeneratorsData_isFiniteType
+private lemma bind_localGeneratorsData_isFiniteType
+  {C I : Type u} [Category.{u} C]
+  {J : GrothendieckTopology C}
+  {R : Sheaf J RingCat.{u}}
+  {M : SheafOfModules.{u} R}
+  {X : I → C}
+  {D : Π i, QuasicoherentData.{u, u, u, u} (M.over (X i))}
+-- given
+  (h : J.CoversTop X)
+  (h₀ : ∀ (i : I) (j : (D i).I), ((D i).presentation j).generators.IsFiniteType) :
+-- imply
+  (QuasicoherentData.bind M X h D).localGeneratorsData.IsFiniteType :=
+-- proof
+  QuasicoherentData.bind_localGeneratorsData_isFiniteType h h₀
+
+public abbrev IsFinitePresentation.of_coversTop
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -53,28 +107,36 @@ lemma QuasicoherentData.bind_localGeneratorsData_isFiniteType
   {M : SheafOfModules.{u} R}
   {I : Type u}
   {X : I → C}
-  {D : Π i, QuasicoherentData (M.over (X i))}
+  [∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))]
 -- given
-  (hX : J.CoversTop X)
-  (hD : ∀ (i : I) (j : (D i).I), ((D i).presentation j).generators.IsFiniteType) :
+  (hX : J.CoversTop X) :
 -- imply
-  (QuasicoherentData.bind M X hX D).localGeneratorsData.IsFiniteType where isFiniteType ij :=
+  IsFinitePresentation.{u, u, u} M := by
 -- proof
-  {
-    finite := by
-      simp only [QuasicoherentData.localGeneratorsData_generators]
-      have h := (hD ij.1 ij.2).finite
-      rw [show ((QuasicoherentData.bind M X hX D).presentation ij).generators.I =
-        ((D ij.1).presentation ij.2).generators.I from by
-        simp only [QuasicoherentData.bind, Presentation.of_isIso_generators,
-          GeneratingSections.ofEpi_I, Presentation.map_generators_I]]
-      exact h }
+  have h₂ : ∀ i, ∃ (q : QuasicoherentData.{u, u, u, u} (M.over (X i))), q.IsFinitePresentation :=
+    fun i => IsFinitePresentation.exists_quasicoherentData (M.over (X i))
+  choose D h₀ using h₂
+  refine IsFinitePresentation.mk (M := M) ?_
+  exact ⟨QuasicoherentData.bind M X hX D,
+    QuasicoherentData.bind_isFinitePresentation (M := M) (X := X) (D := D) hX h₀⟩
 
 /--
 [IsFinitePresentation.of_coversTop](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
 -/
 @[path]
-lemma IsFinitePresentation.of_coversTop
+private lemma of_coversTop
+  {C I : Type u} [Category.{u} C]
+  {J : GrothendieckTopology C}
+  {R : Sheaf J RingCat.{u}}
+  {M : SheafOfModules.{u} R} {X : I → C} [∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))]
+-- given
+  (h : J.CoversTop X) :
+-- imply
+  IsFinitePresentation.{u, u, u} M :=
+-- proof
+  _root_.IsFinitePresentation.of_coversTop h
+
+public abbrev IsFiniteType.of_coversTop_of_isFinitePresentation
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -82,44 +144,32 @@ lemma IsFinitePresentation.of_coversTop
   {M : SheafOfModules.{u} R}
   {I : Type u}
   {X : I → C}
-  [∀ i, IsFinitePresentation (M.over (X i))]
+  [hFP : ∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))]
 -- given
   (hX : J.CoversTop X) :
 -- imply
-  IsFinitePresentation M where exists_quasicoherentData := by
+  IsFiniteType.{u, u, u} M := by
 -- proof
-  have h : ∀ i, ∃ (q : QuasicoherentData (M.over (X i))), q.IsFinitePresentation :=
-    fun i => IsFinitePresentation.exists_quasicoherentData (M.over (X i))
-  choose D hD using h
-  exact ⟨QuasicoherentData.bind M X hX D,
-    QuasicoherentData.bind_isFinitePresentation M X hX D hD⟩
+  have := IsFinitePresentation.of_coversTop (M := M) (X := X) hX
+  infer_instance
 
 /--
 [IsFiniteType.of_coversTop_of_isFinitePresentation](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
 -/
 @[path]
-lemma IsFiniteType.of_coversTop_of_isFinitePresentation
-  {C : Type u}
-  [Category.{u} C]
+private lemma of_coversTop_of_isFinitePresentation
+  {C I : Type u} [Category.{u} C]
   {J : GrothendieckTopology C}
   {R : Sheaf J RingCat.{u}}
-  {M : SheafOfModules.{u} R}
-  {I : Type u}
-  {X : I → C}
-  [∀ i, IsFinitePresentation (M.over (X i))]
+  {M : SheafOfModules.{u} R} {X : I → C} [∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))]
 -- given
-  (hX : J.CoversTop X) :
+  (h : J.CoversTop X) :
 -- imply
-  IsFiniteType M := by
+  IsFiniteType.{u, u, u} M :=
 -- proof
-  have := IsFinitePresentation.of_coversTop M X hX
-  infer_instance
+  _root_.IsFiniteType.of_coversTop_of_isFinitePresentation h
 
-/--
-[IsFiniteType.of_coversTop_of_isFinitePresentation'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
--/
-@[path]
-lemma IsFiniteType.of_coversTop_of_isFinitePresentation'
+public abbrev IsFiniteType.of_coversTop_of_isFinitePresentation'
   {C : Type u}
   [Category.{u} C]
   {J : GrothendieckTopology C}
@@ -129,12 +179,30 @@ lemma IsFiniteType.of_coversTop_of_isFinitePresentation'
   {X : I → C}
 -- given
   (hX : J.CoversTop X)
-  (hFP : ∀ i, IsFinitePresentation (M.over (X i))) :
+  (hFP : ∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))) :
 -- imply
-  IsFiniteType M := by
+  IsFiniteType.{u, u, u} M := by
 -- proof
-  haveI : ∀ i, IsFinitePresentation (M.over (X i)) := hFP
-  exact IsFiniteType.of_coversTop_of_isFinitePresentation M X hX
+  exact IsFiniteType.of_coversTop_of_isFinitePresentation (M := M) (X := X) (hFP := hFP) hX
+
+/--
+[IsFiniteType.of_coversTop_of_isFinitePresentation'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/IsFiniteTypeOfCoversTop.lean)
+-/
+@[path]
+private lemma of_coversTop_of_isFinitePresentation'
+  {C I : Type u} [Category.{u} C]
+  {J : GrothendieckTopology C}
+  {R : Sheaf J RingCat.{u}}
+  {M : SheafOfModules.{u} R}
+  {X : I → C}
+-- given
+  (h : J.CoversTop X)
+  (h₀ : ∀ i, IsFinitePresentation.{u, u, u} (M.over (X i))) :
+-- imply
+  IsFiniteType.{u, u, u} M :=
+-- proof
+  _root_.IsFiniteType.of_coversTop_of_isFinitePresentation' h h₀
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-15

@@ -641,7 +641,7 @@ def Expr.latexFormat : Expr → String
       | _ =>
         opStr
     | .ExprWithAttr op =>
-      -- Pre-check foldings first (work for both Lean_function and Lean_operatorname)
+      -- Pre-check foldings first (work for both LeanFunction and LeanOperatorname)
       if e.unwrapAsRV?.isSome then
         "%s"
       else if let some _ := e.asMatrixEntryCoe? then
@@ -655,7 +655,7 @@ def Expr.latexFormat : Expr → String
         -- lean.js `toReal` → `%s` (ENNReal→ℝ); also lets inner `condProb` hit `asCondProb?`
         "%s"
       else if let some ("RandomVariable", [_]) := e.asNamedApp? then
-        -- value-level wrap of a Lean_function head (`a` in `a t`) → red plain name
+        -- value-level wrap of a LeanFunction head (`a` in `a t`) → red plain name
         "{\\color{red} {%s}}"
       else if let some (_, subs) := e.asSubst? then
         Expr.substLatexFormat subs.length
@@ -720,11 +720,11 @@ def Expr.latexFormat : Expr → String
       else if let some (_) := e.asEtaPair? then
         "%s, %s"
       else match op with
-      | .Lean_function _ =>
+      | .LeanFunction _ =>
         let args := args.map fun arg =>
           level.toColor ((arg.priority > func.priority || arg.is_Div || arg.is_BlockMatrix) && !arg.is_JointRandomSymbol)
         opStr ++ "\\ " ++ "\\ ".intercalate args
-      | .Lean_operatorname name =>
+      | .LeanOperatorname name =>
         match name with
         | `DFunLike.coe =>
           match args with
@@ -967,7 +967,7 @@ def Expr.latexFormat : Expr → String
             obj.methodFormat args func attr level
           else
             opStr
-      | .Lean_typeclass _ =>
+      | .LeanTypeclass _ =>
         let args := args.map fun arg =>
           level.toColor (arg.priority > func.priority || arg.toList != none || arg.is_Div || arg.is_BlockMatrix)
         let args := "\\ ".intercalate args
@@ -1056,8 +1056,8 @@ partial def Expr.markNamesAsRVHeads (e : Expr) (names : List Name) : Expr :=
     if name.toString.isObservedName then Symbol name type
     else if rvNamesContain names name then markAsRandomVariable (Symbol name type)
     else Symbol name type
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [_] _ => e
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [_] _ => e
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [_] _ => e
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [_] _ => e
   | Basic f@(.ExprWithLimits op) (body :: binders) level =>
     match op with
     | .Lean_lambda | .Lean_forall | .Lean_let =>
@@ -1076,7 +1076,7 @@ partial def Expr.markNamesAsRVHeads (e : Expr) (names : List Name) : Expr :=
     Basic f [a.markNamesAsRVHeads names, b.markNamesAsRVHeads names] level
   | e@(Basic (.ExprWithAttr attr) args level) =>
     match attr with
-    | .Lean_function n | .Lean_operatorname n | .LeanProperty n | .LeanMethod n _ =>
+    | .LeanFunction n | .LeanOperatorname n | .LeanProperty n | .LeanMethod n _ =>
       if rvNamesContain names n then
         -- `a` or `a t`: mark the bare head (lean.js colors the token, index stays black)
         let head := Basic (.ExprWithAttr attr) [] level
@@ -1378,7 +1378,7 @@ where
       else
         map args
     | .ExprWithAttr op =>
-      -- Pre-check foldings first (work for both Lean_function and Lean_operatorname)
+      -- Pre-check foldings first (work for both LeanFunction and LeanOperatorname)
       if let some x := e.unwrapAsRV? then
         [x.toLatex]
       else if let some base := e.asMatrixEntryCoe? then
@@ -1499,19 +1499,19 @@ where
               map swapped
           | _ =>
             map (args.swap 0 idx)
-        | .Lean_operatorname `Stack =>
+        | .LeanOperatorname `Stack =>
           if let [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default i _ nil] _] := args then
             i.bvarLatex "\\ " :: map [n, fn]
           else
             map args
-        | .Lean_operatorname `Tensor.matProd
-        | .Lean_operatorname `Matrix.matProd =>
+        | .LeanOperatorname `Tensor.matProd
+        | .LeanOperatorname `Matrix.matProd =>
           match Expr.asMatProd? e with
           | some (i, n, fn) =>
             i :: map [n, fn]
           | none =>
             map args
-        | .Lean_operatorname `intervalIntegral =>
+        | .LeanOperatorname `intervalIntegral =>
           match Expr.asIntervalIntegral? e with
           | some (i, a, b, fn, μ) =>
             if μ.isVolume then
@@ -1520,12 +1520,12 @@ where
               map [a, b, fn, μ] ++ [i]
           | none =>
             map args
-        | .Lean_operatorname `letFun =>
+        | .LeanOperatorname `letFun =>
           if let [_, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder _ h hType _] _] := args then
             h.bvarLatex "\\ " :: map [hType, fn]
           else
             map args
-        | .Lean_operatorname `cast =>
+        | .LeanOperatorname `cast =>
           match args with
           | [Basic func .., a] =>
             match func with
@@ -1536,7 +1536,7 @@ where
               map args
           | args =>
             map args
-        | .Lean_operatorname `OfScientific.ofScientific =>
+        | .LeanOperatorname `OfScientific.ofScientific =>
           if let [mantissa, exponentSign, decimalExponent] := args then
             let mantissa :=
               if let const (.natVal mantissa) := mantissa then
@@ -1559,7 +1559,7 @@ where
             [sign, integer, fraction]
           else
             map args
-        | .Lean_operatorname `Subtype =>
+        | .LeanOperatorname `Subtype =>
           let args :=
             match args with
             -- consider special cases:
@@ -1578,7 +1578,7 @@ where
             | _ =>
               args
           map args
-        | .Lean_typeclass `HEq =>
+        | .LeanTypeclass `HEq =>
           match args with
           | [a, Basic (.ExprWithAttr _) ..] =>
             map [a] ++ ["\\cdots"]
@@ -1596,19 +1596,19 @@ where
               map args
           | args =>
             map args
-        | .Lean_operatorname `id =>
+        | .LeanOperatorname `id =>
           if let some rows := e.blockCells then
             map rows.flatten
           else
             map args
-        | .Lean_operatorname `Set.preimage =>
+        | .LeanOperatorname `Set.preimage =>
           match args with
           | [f, s] => preimageBase f :: map [s]
           | _ => map args
-        | .Lean_operatorname `Function.getSliceFrom =>
+        | .LeanOperatorname `Function.getSliceFrom =>
           -- `Function.getSliceFrom f t` → args [f, t] for `{%s}_{%s:}`
           map args
-        | .Lean_operatorname `Function.getSlice =>
+        | .LeanOperatorname `Function.getSlice =>
           if let [base, Basic (.Special ⟨`Slice.mk⟩) [start, stop, step] _] := args.map (fun a =>
               match a with
               | Basic f@(.Special ⟨`Slice.mk⟩) bounds level => Basic f (bounds.map stripNatCast) level
@@ -1625,7 +1625,7 @@ where
                 map [base, start, stop, step]
           else
             map args
-        | .Lean_operatorname `Tensor.eye =>
+        | .LeanOperatorname `Tensor.eye =>
           []
         | .LeanProperty name =>
           if name.getLast == `toFun then

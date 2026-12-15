@@ -1,5 +1,5 @@
 import Initialize.Tactic.Attr.Basic
-import Lemma.Nat.All.All_FunctionAll
+import Lemma.Nat.All.All_ImpAll
 open Nat
 
 

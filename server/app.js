@@ -835,19 +835,19 @@ async function renderLemmaPage(res, module, userSegment) {
     return;
   }
 
-  const code = await loadLemmaVueCode(module, abs);
+  const code = await loadLemmaVueCode(module, abs, { proof: false });
   renderLemmaCode(res, code, module, userSegment);
 }
 
 /** Lemma payload for the page and for the deferred proof POST. */
-async function loadLemmaVueCode(module, abs) {
+async function loadLemmaVueCode(module, abs, { proof = true } = {}) {
   const echoAbs = leanEchoPath(abs);
   let code = null;
   if (shouldLoadLemmaFromMysql(abs, echoAbs)) {
     try {
-      const row = await fetchLemmaRowFromMysql(module);
+      const row = await fetchLemmaRowFromMysql(module, { proof });
       if (row) {
-        code = codeFromMysqlRow(row, module, PROJECT_USER);
+        code = codeFromMysqlRow(row, module, PROJECT_USER, { proof });
         if (code && !fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
       }
     } catch (e) {
@@ -855,7 +855,7 @@ async function loadLemmaVueCode(module, abs) {
     }
   }
   if (!code) {
-    code = render2vueFromSource(readLeanFile(abs), { user: PROJECT_USER });
+    code = render2vueFromSource(readLeanFile(abs), { user: PROJECT_USER, proof });
     code.module = stripDeclFolderPrefix(module);
   }
   return code;
@@ -863,9 +863,13 @@ async function loadLemmaVueCode(module, abs) {
 
 /** First response omits proof text so given and imply can paint first. */
 function withoutProof(code) {
-  const shell = JSON.parse(JSON.stringify(code));
-  for (const lemma of shell.lemma || []) lemma.proof = null;
-  return shell;
+  if (!Array.isArray(code.lemma)) return code;
+  return {
+    ...code,
+    lemma: code.lemma.map((lemma) =>
+      lemma && typeof lemma === 'object' ? { ...lemma, proof: null } : lemma
+    ),
+  };
 }
 
 function renderLemmaCode(res, code, module, userSegment) {
@@ -923,23 +927,7 @@ async function renderTheoremPage(res, abs, userSegment) {
   }
   // Same cache logic as `?lemma=` (`renderLemmaPage`): serve the MySQL row while the
   // echo file is stale/missing, otherwise parse-only; the client's echo POST fills proof LaTeX.
-  const echoAbs = leanEchoPath(abs);
-  let code = null;
-  if (shouldLoadLemmaFromMysql(abs, echoAbs)) {
-    try {
-      const row = await fetchLemmaRowFromMysql(module);
-      if (row) {
-        code = codeFromMysqlRow(row, module, PROJECT_USER);
-        if (code && !fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
-      }
-    } catch (e) {
-      console.warn('[lean mysql]', e.message);
-    }
-  }
-  if (!code) {
-    code = render2vueFromSource(readLeanFile(abs), { user: PROJECT_USER });
-    code.module = stripDeclFolderPrefix(module);
-  }
+  const code = await loadLemmaVueCode(module, abs, { proof: false });
   renderLemmaCode(res, code, module, userSegment);
 }
 

@@ -17,7 +17,7 @@ public inductive Operator where
   | UnaryPostfix (op : UnaryPostfix)
   | ExprWithLimits (op : ExprWithLimits)
   | Special (op : Special)
-  | ExprWithAttr (op : ExprWithAttr)
+  | ExprWithAttr (op : Lean.ExprWithAttr)
 deriving BEq, Repr
 
 #eval mkCtorName ``Operator

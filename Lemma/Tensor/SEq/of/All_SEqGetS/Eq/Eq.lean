@@ -1,12 +1,9 @@
 import Lemma.Vector.SEq.of.EqLength_0.EqLength_0
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.All_SEqDataSGet.of.All_SEqGetS.Eq
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Tensor.Data.eq.FlattenMapRange
 import Lemma.Vector.GetVal.eq.Get.of.Lt
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Tensor.HEq.of.SEqDataS.Eq
-import Lemma.Fin.Eq.of.Val
 import Lemma.Vector.SEq.of.Val
 open Tensor Vector List Bool Nat Fin Set
 
@@ -83,6 +80,55 @@ private lemma main
         rw [GetElem.eq.None.of.LeLength h]
         simp_all
 
+@[path]
+private lemma ndarray
+  {A : NDArray α (n :: s₀)}
+  {B : NDArray α (m :: s₁)}
+-- given
+  (h₀ : n = m)
+  (h₁ : s₀ = s₁)
+  (h₂ : ∀ i : Fin n, A[i] ＝ B[(⟨i, by simp [← h₀]⟩ : Fin m)]) :
+-- imply
+  A ＝ B := by
+-- proof
+  change SEq _ _
+  subst h₀
+  subst h₁
+  constructor
+  · rfl
+  ·
+    apply HEq.of.SEqDataS.Eq.ndarray rfl
+    change Function.SEq A.data B.data
+    constructor
+    · rfl
+    ·
+      apply heq_of_eq
+      funext k
+      have hrow : ∀ i : Fin n, Function.SEq A[i].data B[i].data :=
+        All_SEqDataSGet.of.All_SEqGetS.Eq.ndarray rfl h₂
+      if hp : s₀.prod = 0 then
+        exact Fin.elim0 (Fin.cast (by simp [hp]) k)
+      else
+        have hp0 : 0 < s₀.prod := Nat.pos_of_ne_zero hp
+        have hq : k.val / s₀.prod < n := by
+          rw [Nat.div_lt_iff_lt_mul hp0]
+          simpa [List.prod_cons, Nat.mul_comm] using k.isLt
+        let q : Fin n := ⟨k.val / s₀.prod, hq⟩
+        let r : Fin s₀.prod := ⟨k.val % s₀.prod, Nat.mod_lt _ hp0⟩
+        have hkval : q.val * s₀.prod + r.val = k.val := by
+          dsimp [q, r]
+          rw [Nat.mul_comm]
+          exact Nat.div_add_mod k.val s₀.prod
+        have hbound : q.val * s₀.prod + r.val < (n :: s₀).prod := by
+          simpa only [hkval] using k.isLt
+        have hk : k = ⟨q.val * s₀.prod + r.val, hbound⟩ := by
+          apply Fin.ext
+          change k.val = k.val / s₀.prod * s₀.prod + k.val % s₀.prod
+          rw [Nat.mul_comm]
+          exact (Nat.div_add_mod k.val s₀.prod).symm
+        rw [hk]
+        exact congrFun (eq_of_heq (hrow q).right) r
+
 
 -- created on 2025-05-23
--- updated on 2026-12-14
+-- updated on 2026-12-15

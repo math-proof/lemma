@@ -1,4 +1,4 @@
-import Lemma.Nat.Iff_False.Not
+import Lemma.Bool.Iff_False.Not
 import Lemma.Nat.NotLe.of.Gt
 open Bool Nat
 

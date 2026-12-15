@@ -59,7 +59,7 @@ def Expr.isMatrixOfConst : Expr → Bool
 
 /-- `Matrix.of (fun i ↦ body)` is the matrix notation `[i < n] body`. -/
 def Expr.asMatrixOf? : Expr → Option (List (Name × Expr) × Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe))
+  | Basic (.ExprWithAttr (.LeanOperatorname `DFunLike.coe))
       [ofFn, Basic (.ExprWithLimits .Lean_lambda) (body :: binders) _] _ =>
     if isMatrixOfConst ofFn then
       let bs := binders.filterMap fun
@@ -71,16 +71,16 @@ def Expr.asMatrixOf? : Expr → Option (List (Name × Expr) × Expr)
 
 /-- Bound `n` of a `Fin n` binder type; `none` when the index type is not `Fin`. -/
 def Expr.finBound? : Expr → Option Expr
-  | Basic (.ExprWithAttr (.Lean_typeclass `Fin)) [n] _
-  | Basic (.ExprWithAttr (.Lean_function `Fin)) [n] _
-  | Basic (.ExprWithAttr (.Lean_operatorname `Fin)) [n] _ => some n
+  | Basic (.ExprWithAttr (.LeanTypeclass `Fin)) [n] _
+  | Basic (.ExprWithAttr (.LeanFunction `Fin)) [n] _
+  | Basic (.ExprWithAttr (.LeanOperatorname `Fin)) [n] _ => some n
   | _ => none
 
 /-- `Matrix.of (fun i j ↦ ↑ (A i j))` is the entrywise coercion of the matrix `A`. -/
 partial def Expr.asMatrixEntryCoe? : Expr → Option Expr
-  | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe)) [ofFn, lam] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `DFunLike.coe)) [ofFn, lam] _ =>
     if isMatrixOfConst ofFn then asEntrywiseMatrix? lam else none
-  | Basic (.ExprWithAttr (.Lean_operatorname `Matrix.of)) [lam] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `Matrix.of)) [lam] _ =>
     asEntrywiseMatrix? lam
   | _ => none
 where
@@ -164,8 +164,8 @@ def Expr.is_SetLike : Expr → Bool
   | _ => false
 where
   is_SetType : Expr → Bool
-    | Basic (.ExprWithAttr (.Lean_typeclass `Set)) .. => true
-    | Basic (.ExprWithAttr (.Lean_typeclass `Finset)) .. => true
+    | Basic (.ExprWithAttr (.LeanTypeclass `Set)) .. => true
+    | Basic (.ExprWithAttr (.LeanTypeclass `Finset)) .. => true
     | _ => false
 
 
@@ -184,7 +184,7 @@ def Expr.stackOperands : Expr → Option (String × List Expr)
 `hstack X₁ … Xₙ` is one row; `vstack Y₁ … Yₘ` stacks the block rows of each `Yᵢ`. -/
 partial def Expr.stackBlockRows (e : Expr) : Option (List (List Expr)) :=
   match e with
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [inner] _ => inner.stackBlockRows
+  | Basic (.ExprWithAttr (.LeanOperatorname `id)) [inner] _ => inner.stackBlockRows
   | _ =>
     match e.stackOperands with
     | some ("hstack", operands) =>
@@ -206,7 +206,7 @@ def Expr.blockCells (e : Expr) : Option (List (List Expr)) :=
   | _ => none
 
 def Expr.is_BlockMatrix : Expr → Bool
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `id)) [e] _ =>
     e.is_BlockMatrix
   | e@(Basic (.ExprWithAttr (.LeanMethod `Tensor.hstack _)) ..) =>
     e.blockCells != none
@@ -361,8 +361,8 @@ def Expr.is_LeanProperty : Expr → Bool
   | _ => false
 
 def Expr.is_Eye : Expr → Bool
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ => e.is_Eye
-  | Basic (.ExprWithAttr (.Lean_operatorname `Tensor.eye)) .. => true
+  | Basic (.ExprWithAttr (.LeanOperatorname `id)) [e] _ => e.is_Eye
+  | Basic (.ExprWithAttr (.LeanOperatorname `Tensor.eye)) .. => true
   | _ => false
 
 def Expr.toList : Expr → Option (List Expr)
@@ -399,15 +399,15 @@ def Expr.traceCases (e : Expr) : ℕ × Expr :=
     ⟨0, e⟩
 
 def Expr.asStack? : Expr → Option (String × Expr × Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `Stack)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `Stack)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _ =>
     some (binderName.bvarLatex "\\ ", n, fn)
   | _ =>
     none
 
 /-- `Tensor.matProd` / `Matrix.matProd n (fun i => body)` → `(i, n, body)`. -/
 def Expr.asMatProd? : Expr → Option (String × Expr × Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `Tensor.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _
-  | Basic (.ExprWithAttr (.Lean_operatorname `Matrix.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `Tensor.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _
+  | Basic (.ExprWithAttr (.LeanOperatorname `Matrix.matProd)) [n, Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _] _ =>
     some (binderName.bvarLatex "\\ ", n, fn)
   | _ =>
     none
@@ -417,9 +417,9 @@ def Expr.isVolume : Expr → Bool
   | const (.ident name) => name.toString.endsWith "volume"
   | Basic (.ExprWithAttr op) _ _ =>
     match op with
-    | .Lean_function name
-    | .Lean_operatorname name
-    | .Lean_typeclass name
+    | .LeanFunction name
+    | .LeanOperatorname name
+    | .LeanTypeclass name
     | .LeanLemma name
     | .LeanMethod name _
     | .LeanProperty name => name.toString.endsWith "volume"
@@ -427,17 +427,17 @@ def Expr.isVolume : Expr → Bool
 
 /-- `intervalIntegral (fun i => body) a b μ` → `(i, a, b, body, μ)`. -/
 def Expr.asIntervalIntegral? : Expr → Option (String × Expr × Expr × Expr × Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `intervalIntegral))
+  | Basic (.ExprWithAttr (.LeanOperatorname `intervalIntegral))
       [Basic (.ExprWithLimits .Lean_lambda) [fn, Binder .default binderName _ nil] _, a, b, μ] _ =>
     some (binderName.bvarLatex "\\ ", a, b, fn, μ)
   | _ =>
     none
 
-/-- Read final name segment from any `.Lean_function`/`.Lean_operatorname`/`.Lean_typeclass`/`.LeanLemma`/`.LeanProperty`/`.LeanMethod` attr. -/
+/-- Read final name segment from any `.LeanFunction`/`.LeanOperatorname`/`.LeanTypeclass`/`.LeanLemma`/`.LeanProperty`/`.LeanMethod` attr. -/
 def Expr.getAttrNameSuffix : Expr → Option String
-  | Basic (.ExprWithAttr (.Lean_function name)) _ _
-  | Basic (.ExprWithAttr (.Lean_operatorname name)) _ _
-  | Basic (.ExprWithAttr (.Lean_typeclass name)) _ _
+  | Basic (.ExprWithAttr (.LeanFunction name)) _ _
+  | Basic (.ExprWithAttr (.LeanOperatorname name)) _ _
+  | Basic (.ExprWithAttr (.LeanTypeclass name)) _ _
   | Basic (.ExprWithAttr (.LeanLemma name)) _ _
   | Basic (.ExprWithAttr (.LeanProperty name)) _ _
   | Basic (.ExprWithAttr (.LeanMethod name _)) _ _ =>
@@ -458,7 +458,7 @@ def Expr.asNamedApp? (e : Expr) : Option (String × List Expr) :=
   | Basic (.ExprWithAttr attr) args _ =>
     let name : String :=
       match attr with
-      | .Lean_function n | .Lean_operatorname n | .Lean_typeclass n
+      | .LeanFunction n | .LeanOperatorname n | .LeanTypeclass n
       | .LeanLemma n | .LeanProperty n => n.toString
       | .LeanMethod n _ => n.toString
     some ((name.splitOn ".").getLastD name, args)
@@ -612,25 +612,25 @@ partial def Expr.markAsRandomVariable : Expr → Expr
     if type.isRandomVariable then Symbol name type
     else match type with
       -- keep magenta random-argument markers (condSigma conditioners)
-      | Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [_] _ => Symbol name type
-      | _ => Symbol name (.Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [type] type.level)
+      | Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [_] _ => Symbol name type
+      | _ => Symbol name (.Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [type] type.level)
   -- Already wrapped (value-level RandomVariable around a function head)
-  | e@(Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [_] _) => e
-  | e@(Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [_] _) => e
-  -- lean.js `headTokens`: mark the head of `a t` / `s (t+1)` (Symbol or Lean_function / operatorname)
+  | e@(Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [_] _) => e
+  | e@(Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [_] _) => e
+  -- lean.js `headTokens`: mark the head of `a t` / `s (t+1)` (Symbol or LeanFunction / operatorname)
   | Basic f@(.Special ⟨.anonymous⟩) (x :: rest) level =>
     Basic f (x.markAsRandomVariable :: rest) level
   | Basic f@(.Special ⟨.str _ "mk"⟩) [a, b] level =>
     Basic f [a.markAsRandomVariable, b.markAsRandomVariable] level
   | e@(Basic (.ExprWithAttr attr) args level) =>
     match attr with
-    | .Lean_function _ | .Lean_operatorname _ | .LeanProperty _ | .LeanMethod _ _ =>
+    | .LeanFunction _ | .LeanOperatorname _ | .LeanProperty _ | .LeanMethod _ _ =>
       if args.isEmpty then
         -- bare projection / const head a -> wrap so latex prints color red
         -- Nonempty apps (asRV x, a t) stay intact here unless they are a slice /
         -- joint whose head must be marked (see below). markNamesAsRVHeads splits
         -- known RV heads (a t) without breaking asRV/joint.
-        Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [e] level
+        Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [e] level
       else
         -- getSlice / getSliceFrom are ExprWithAttr apps;
         -- the catch-all Basic f (x :: rest) arm below never runs for them, so mark
@@ -661,7 +661,7 @@ partial def Expr.markAsRandomVariable : Expr → Expr
 /-- True when `e` is marked as a random-argument type via the `RandomArgument` wrapper
 (see `Expr.markAsRandomArgument`); such a `Symbol` renders magenta. -/
 def Expr.isRandomArgument : Expr → Bool
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [_] _ => true
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [_] _ => true
   | _ => false
 
 /-- Like `markAsRandomVariable`, but marks a *random argument* (magenta, lean.js `isRandomArgument`):
@@ -673,9 +673,9 @@ partial def Expr.markAsRandomArgument : Expr → Expr
     if type.isRandomArgument then Symbol name type
     else
       let type := match type with
-        | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [t] _ => t
+        | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [t] _ => t
         | t => t
-      Symbol name (.Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [type] type.level)
+      Symbol name (.Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [type] type.level)
   | Basic f@(.Special ⟨.anonymous⟩) (x@(Symbol ..) :: rest) level =>
     Basic f (x.markAsRandomArgument :: rest) level
   | Basic f@(.Special ⟨.str _ "mk"⟩) [a, b] level =>
@@ -697,8 +697,8 @@ partial def Expr.markAsRandomArgument : Expr → Expr
 /-- Head of `a`, `a t`, `a (t+1)`, `a[t:]` (lean.js `headTokens`). -/
 partial def Expr.headName? : Expr → Option Name
   | Symbol name _ => some (rvKey name)
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [inner] _
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [inner] _ => inner.headName?
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [inner] _
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [inner] _ => inner.headName?
   | Basic (.Special ⟨.anonymous⟩) (f :: _) _ => f.headName?
   | e@(Basic (.ExprWithAttr attr) _ _) =>
     match e.asNamedApp? with
@@ -707,15 +707,15 @@ partial def Expr.headName? : Expr → Option Name
     | some ("toFun", b :: _) => b.headName?
     | _ =>
       match attr with
-      | .Lean_function n | .Lean_operatorname n | .LeanProperty n
-      | .LeanMethod n _ | .LeanLemma n | .Lean_typeclass n => some (rvKey n)
+      | .LeanFunction n | .LeanOperatorname n | .LeanProperty n
+      | .LeanMethod n _ | .LeanLemma n | .LeanTypeclass n => some (rvKey n)
   | _ => none
 
 /-- Display text for a red RV head: plain `a`, not `\\operatorname{a}` (lean.js token latex). -/
 def Expr.rvDisplayName : Expr → String
   | Symbol name _ => name.bvarLatex "."
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [inner] _
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomArgument)) [inner] _ => inner.rvDisplayName
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [inner] _
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomArgument)) [inner] _ => inner.rvDisplayName
   | Basic (.ExprWithAttr attr) _ _ =>
     attr.name.getLast.toString.escape_specials
   | e =>
@@ -735,7 +735,7 @@ partial def Expr.foldRVHeadNames (e : Expr) (acc : List Name) : List Name :=
     match e with
     | Symbol _ type =>
       if type.isRandomVariable then add e.headName? acc else acc
-    | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [inner] _ =>
+    | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [inner] _ =>
       add inner.headName? acc
     | _ =>
       match e.asJointRandomSymbol? with
@@ -856,7 +856,7 @@ def Expr.asIicBound? : Expr → Option (String × Expr × Expr)
 
 /-- `∑/∏ i : Fin n, f` → `(i, n, f)`; rendered `\\sum_{i < n}` (same sugar as lean.js `finRangeBound`). -/
 def Expr.asFinSumBound? : Expr → Option (String × Expr × Expr)
-  | Basic (.ExprWithLimits op) [body, Binder .default name (Basic (.ExprWithAttr (.Lean_typeclass `Fin)) [n] _) nil] _ =>
+  | Basic (.ExprWithLimits op) [body, Binder .default name (Basic (.ExprWithAttr (.LeanTypeclass `Fin)) [n] _) nil] _ =>
     match op with
     | .Lean_sum | .Lean_prod =>
       some (name.toString.bvarLatex.escapeBvarLatex, n, body)
@@ -958,9 +958,9 @@ def Expr.asTsum? : Expr → Option (String × Expr × Expr)
 /-- Extract the last name segment from any ExprWithAttr or ExprWithLimits. -/
 def Expr.getAttrNameSuffix? : Expr → Option String
   | Basic (.ExprWithAttr (.LeanProperty name)) _ _
-  | Basic (.ExprWithAttr (.Lean_function name)) _ _
-  | Basic (.ExprWithAttr (.Lean_operatorname name)) _ _
-  | Basic (.ExprWithAttr (.Lean_typeclass name)) _ _
+  | Basic (.ExprWithAttr (.LeanFunction name)) _ _
+  | Basic (.ExprWithAttr (.LeanOperatorname name)) _ _
+  | Basic (.ExprWithAttr (.LeanTypeclass name)) _ _
   | Basic (.ExprWithAttr (.LeanLemma name)) _ _
   | Basic (.ExprWithAttr (.LeanMethod name _)) _ _ =>
     some (name.toString.splitOn "." |>.getLastD "")
@@ -1020,9 +1020,9 @@ def Expr.asMapDirect? : Expr → Option (Expr × List Expr)
 random variable. Other `.map` receivers (`Matrix.map`, `List.map`, `MvPowerSeries.map`, …) take an
 ordinary function and must stay black (lean.js `measureMapBase`). -/
 def Expr.isMeasureMap : Expr → Bool
-  | Basic (.ExprWithAttr (.Lean_function name)) _ _
-  | Basic (.ExprWithAttr (.Lean_operatorname name)) _ _
-  | Basic (.ExprWithAttr (.Lean_typeclass name)) _ _
+  | Basic (.ExprWithAttr (.LeanFunction name)) _ _
+  | Basic (.ExprWithAttr (.LeanOperatorname name)) _ _
+  | Basic (.ExprWithAttr (.LeanTypeclass name)) _ _
   | Basic (.ExprWithAttr (.LeanLemma name)) _ _
   | Basic (.ExprWithAttr (.LeanProperty name)) _ _
   | Basic (.ExprWithAttr (.LeanMethod name _)) _ _ => name == `MeasureTheory.Measure.map
@@ -1040,7 +1040,7 @@ def Expr.mapHead? : Expr → Option Expr
   | _ => none
 
 def Expr.asMap? : Expr → Option (Expr × List Expr)
-  | Basic (.ExprWithAttr (.Lean_operatorname `DFunLike.coe)) [F, a] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `DFunLike.coe)) [F, a] _ =>
     if a.isBoundObservation then
       F.asMapDirect?.map (fun (obj, fns) => (obj, F.markMapFns fns))
     else none
@@ -1062,7 +1062,7 @@ def Expr.asMap? : Expr → Option (Expr × List Expr)
 
 /-- Peel value-level `RandomVariable` wraps (asMap marks bare `Real.sin` this way). -/
 partial def Expr.peelRandomVariable : Expr → Expr
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [inner] _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [inner] _ =>
     inner.peelRandomVariable
   | e => e
 

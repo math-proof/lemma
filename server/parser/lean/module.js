@@ -669,8 +669,11 @@ function leanModuleMergeProof(proof, echo, syntax = {}) {
     });
 }
 
-function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
+function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) {
     if (!echo) mod.relocate_last_comment();
+    // `opts.proof === false` omits proof construction: the initial lemma page sends
+    // `proof: null` and the client fetches proofs from `request/proof` on demand.
+    const withProof = opts?.proof !== false;
     const $import = [];
     const open = [];
     const set_option = [];
@@ -1110,26 +1113,28 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     }
 
                     const proof = innerAssign.rhs;
-                    let proofOut;
-                    let proofNode = proof;
-                    if (
-                        assignIdx >= 0 &&
-                        !(proof instanceof L.LeanBy || proof instanceof L.LeanCalc) &&
-                        (proof instanceof L.LeanCaret || !(proof.args && proof.args.length))
-                    ) {
-                        let end = assignIdx + 1;
-                        for (; end < args.length; ++end) {
-                            const x = args[end];
-                            if (x instanceof L.LeanLineComment && /^(created|updated)\s/i.test(String(x.text || '')))
-                                break;
-                        }
-                        proofNode = { args: args.slice(assignIdx + 1, end) };
-                    }
                     syntax.letBindings = buildLetBindings(imply.length ? imply : flatImplyStmts);
-                    if (by) {
-                        proofOut = { [by]: leanModuleMergeProof(proofNode.arg ?? proofNode, echo, syntax) };
-                    } else {
-                        proofOut = leanModuleMergeProof(proofNode, echo, syntax);
+                    let proofOut = null;
+                    if (withProof) {
+                        let proofNode = proof;
+                        if (
+                            assignIdx >= 0 &&
+                            !(proof instanceof L.LeanBy || proof instanceof L.LeanCalc) &&
+                            (proof instanceof L.LeanCaret || !(proof.args && proof.args.length))
+                        ) {
+                            let end = assignIdx + 1;
+                            for (; end < args.length; ++end) {
+                                const x = args[end];
+                                if (x instanceof L.LeanLineComment && /^(created|updated)\s/i.test(String(x.text || '')))
+                                    break;
+                            }
+                            proofNode = { args: args.slice(assignIdx + 1, end) };
+                        }
+                        if (by) {
+                            proofOut = { [by]: leanModuleMergeProof(proofNode.arg ?? proofNode, echo, syntax) };
+                        } else {
+                            proofOut = leanModuleMergeProof(proofNode, echo, syntax);
+                        }
                     }
 
                     const implicitStr = unindentTwo(
@@ -1249,13 +1254,15 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}) {
                     }
                     syntax.letBindings = buildLetBindings(flatImplyStmts ?? []);
                     const proof = innerAssign.rhs;
-                    let proofOut;
-                    const proofArg = proof && typeof proof === 'object' && 'arg' in proof ? proof.arg : proof;
-                    const hasProofArgs = proofArg && typeof proofArg === 'object' && Array.isArray(proofArg.args);
-                    if (by) {
-                        proofOut = { [by]: hasProofArgs ? leanModuleMergeProof(proofArg, echo, syntax) : [] };
-                    } else {
-                        proofOut = hasProofArgs ? leanModuleMergeProof(proofArg, echo, syntax) : [{ lean: strStmt(proof || ''), latex: null }];
+                    let proofOut = null;
+                    if (withProof) {
+                        const proofArg = proof && typeof proof === 'object' && 'arg' in proof ? proof.arg : proof;
+                        const hasProofArgs = proofArg && typeof proofArg === 'object' && Array.isArray(proofArg.args);
+                        if (by) {
+                            proofOut = { [by]: hasProofArgs ? leanModuleMergeProof(proofArg, echo, syntax) : [] };
+                        } else {
+                            proofOut = hasProofArgs ? leanModuleMergeProof(proofArg, echo, syntax) : [{ lean: strStmt(proof || ''), latex: null }];
+                        }
                     }
                     let attribute = extractAttribute(stmt.attribute);
                     const name = simpleName ?? stmt.assignment;
@@ -1524,8 +1531,8 @@ export class LeanModule extends LeanStatements {
         return vars;
     }
 
-    render2vue(echo, modify = null, syntax = {}) {
-        return leanModuleRender2vue(this, echo, modify, syntax);
+    render2vue(echo, modify = null, syntax = {}, opts = {}) {
+        return leanModuleRender2vue(this, echo, modify, syntax, opts);
     }
 
     static merge_proof(proof, echo, syntax = {}) {

@@ -6,23 +6,23 @@ public import Inductive.Lean.Expr.Part5
 
 @[expose] public section
 open Lean.Meta
-open Lean (Name Json Level BinderInfo getMCtx)
+open Lean (Name Json Level BinderInfo getMCtx ExprWithAttr)
 set_option linter.unusedVariables false
 
 
-def ExprWithAttr.toTreeNode (declName : Name) (toExpr : Lean.Expr → List Expr → Nat → MetaM Expr) (level : Nat) : MetaM TreeNode := do
+def Lean.ExprWithAttr.toTreeNode (declName : Name) (toExpr : Lean.Expr → List _root_.Expr → Nat → MetaM _root_.Expr) (level : Nat) : MetaM TreeNode := do
   let op : Name → ExprWithAttr ←
     if Lean.isClass (← Lean.getEnv) declName then
-      pure ExprWithAttr.Lean_typeclass
+      pure ExprWithAttr.LeanTypeclass
     else
       if (← toExpr (← declName.toConstantInfo).type [] level).isTypeClass then
-        pure ExprWithAttr.Lean_typeclass
+        pure ExprWithAttr.LeanTypeclass
       else
         match declName with
         | .anonymous
         | .num _ _
         | .str .anonymous _ =>
-          pure ExprWithAttr.Lean_operatorname
+          pure ExprWithAttr.LeanOperatorname
         | .str classname _ =>
           let binderInfo ← declName.binderInfo
           let binderType ← declName.binderType
@@ -43,13 +43,13 @@ def ExprWithAttr.toTreeNode (declName : Name) (toExpr : Lean.Expr → List Expr 
               pure ExprWithAttr.LeanLemma
             else if isFunctionPredicate then
               -- `Function.Injective f` is a proposition about `f`, not `f.Injective`.
-              pure ExprWithAttr.Lean_operatorname
+              pure ExprWithAttr.LeanOperatorname
             else
               pure (fun name : Name => ExprWithAttr.LeanMethod name idx)
           else if ← declName.is_Lemma then
             pure ExprWithAttr.LeanLemma
           else
-            pure ExprWithAttr.Lean_operatorname
+            pure ExprWithAttr.LeanOperatorname
   return .Operator (.ExprWithAttr (op declName))
 
 partial def Expr.func (e : Lean.Expr) (toExpr : Lean.Expr → List Expr → Nat → MetaM Expr) (binders : List Expr) (level : Nat) : MetaM TreeNode := do
@@ -173,7 +173,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
 
     | `DFunLike.coe =>
       -- `coe` has two explicit args (F, a) despite being unary notation `⇑ F` in source
-      return .Operator (.ExprWithAttr (.Lean_operatorname declName))
+      return .Operator (.ExprWithAttr (.LeanOperatorname declName))
 
     | `Inv.inv =>
       return .Operator (.UnaryPostfix ⟨declName⟩)
@@ -183,7 +183,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `Real.arccos
     | `Real.arcsin
     | `Complex.arg =>
-      return .Operator (.ExprWithAttr (.Lean_function declName))
+      return .Operator (.ExprWithAttr (.LeanFunction declName))
 
     | `id
     | `Exp.exp
@@ -214,7 +214,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `List.Vector.replicate
     | `toIcoDiv
     | `Int.subNatNat =>
-      return .Operator (.ExprWithAttr (.Lean_operatorname declName))
+      return .Operator (.ExprWithAttr (.LeanOperatorname declName))
 
     -- instImplicit
     | `Set
@@ -227,7 +227,7 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
     | `Bullet
     | `List.Vector
     | `Tensor =>
-      return .Operator (.ExprWithAttr (.Lean_typeclass declName))
+      return .Operator (.ExprWithAttr (.LeanTypeclass declName))
 
     | `abs                 -- LeanAbs
     | `Bool.toNat          -- LeanAbs
@@ -301,9 +301,9 @@ e = {e}, e = {← ppExpr e}, e.type = {← inferType e}"
       if op.endsWithNumberedWord "match" || op == "mk" then
         return .Operator (.Special ⟨declName⟩)
       else
-        ExprWithAttr.toTreeNode declName toExpr level
+        Lean.ExprWithAttr.toTreeNode declName toExpr level
     | _ =>
-      ExprWithAttr.toTreeNode declName toExpr level
+      Lean.ExprWithAttr.toTreeNode declName toExpr level
 
   | .app fn arg =>
     let op ← Expr.func fn toExpr binders level
@@ -405,7 +405,7 @@ def Expr.isProp : Expr → Bool
 /-- True when `e` is marked as a random variable type via `RandomVariable` wrapper
 (see `parser.lean` where `MeasurableSpace` instances are synthesized). -/
 def Expr.isRandomVariable : Expr → Bool
-  | Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [_] _ => true
+  | Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [_] _ => true
   | _ => false
 
 

@@ -219,12 +219,22 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         // Collect the chain only until an inner slice. `X[i][j]` and `X[i, j]`
         // flatten, but `X[a:b][c]` must stay `Get(Get(X, Slice(a,b)), c)`:
         // its second index applies to the sliced rows, unlike `X[a:b, c]`.
+        // A chain also continues through `v[i]'(proof)`, whose proof is
+        // ignored, just like `getElemQuoteOf` in `collectGetElemChain`.
         const indices = [];
         let node = this;
-        while (node instanceof LeanGet) {
-            if (node !== this && LeanGet.isSliceIndex(node.rhs)) break;
-            indices.unshift(...expanded(node.rhs));
-            node = node.lhs;
+        for (;;) {
+            if (node instanceof LeanGet) {
+                if (node !== this && LeanGet.isSliceIndex(node.rhs)) break;
+                indices.unshift(...expanded(node.rhs));
+                node = node.lhs;
+                continue;
+            }
+            const quote = LeanGet.getElemQuoteOf(node);
+            if (!quote) break;
+            if (LeanGet.isSliceIndex(quote.args[1])) break;
+            indices.unshift(...expanded(quote.args[1]));
+            node = quote.args[0];
         }
         return {
             Get: [node.toJSON(ctx), ...indices.map((index) => index.toJSON(ctx))],
@@ -298,5 +308,13 @@ export class LeanGetElemQuote extends LeanGetElemBase(LeanArgs) {
 
     strFormat() {
         return "%s[%s]'%s";
+    }
+
+    /**
+     * `v[i]'(proof)` fingerprints as the ordinary access `v[i]`: the range proof
+     * is an implementation detail, so `args[2]` is omitted.
+     */
+    toJSON(ctx = { leaves: new Map() }) {
+        return { Get: [this.args[0].toJSON(ctx), this.args[1].toJSON(ctx)] };
     }
 }

@@ -1,6 +1,6 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Lemma.Nat.Eq.is.Eq.Eq
+public import Lemma.Bool.Eq.is.Eq.Eq
 public import Lemma.List.LengthSwap.eq.Length
 public import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.Lt
 public import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength

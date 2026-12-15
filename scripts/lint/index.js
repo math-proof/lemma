@@ -212,6 +212,10 @@ export const RULES = {
     'fin-getelem-app': 'Notation convention: prefer `f[t]` getElem indexing over `f t` for a Fin-indexed function / Fin-indexed matrix',
     // not an AGENTS.md rule (user request): explicit `getElem a i h` → `a[i]'h`
     'getelem-explicit-app': null,
+    // not an AGENTS.md rule (user request via Tensor): `if decide p then a else b` → `if p then a else b`
+    'if-decide': null,
+    // not an AGENTS.md rule (user request): avoid disabling `linter.unusedTactic` via `set_option`
+    'unused-tactic-option': null,
     // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
     'matrix-shape-notation': null,
     // not an AGENTS.md rule (user request): `Fin.append a b` → `a ++ b` (`instHAppendFinFun`)

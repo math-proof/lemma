@@ -234,15 +234,21 @@ function isEmptyDecodedLemmaField(v) {
  * @param {Record<string, unknown>} row
  * @param {string} module
  * @param {string} user
+ * @param {{ proof?: boolean }} [options] `proof: false` sets each lemma's `proof` to null.
  * @returns {object | null} Vue payload, or null if row is unusable
  */
-export function codeFromMysqlRow(row, module, user) {
+export function codeFromMysqlRow(row, module, user, { proof = true } = {}) {
   if (!row) return null;
   const code = { ...row };
   code.imports = decode(code.imports);
   code.open = decode(code.open);
   code.preamble = decode(code.preamble);
   code.lemma = decode(code.lemma);
+  if (!proof && Array.isArray(code.lemma)) {
+    for (const lemma of code.lemma) {
+      if (lemma && typeof lemma === 'object' && !Array.isArray(lemma)) lemma.proof = null;
+    }
+  }
   let meta = decode(code.meta);
   if (meta == null || typeof meta !== 'object' || Array.isArray(meta))
     meta = {};
@@ -257,10 +263,29 @@ export function codeFromMysqlRow(row, module, user) {
 }
 
 /**
+ * Lemma array elements with `proof` removed, in stored array order. `JSON_TABLE` +
+ * `JSON_REMOVE` keeps proof JSON out of the initial-page read and parse.
+ * @param {import('mysql2/promise').Pool | import('mysql2/promise').PoolConnection} conn
+ * @param {number} id
+ * @returns {Promise<unknown[]>}
+ */
+async function fetchLemmaElementsWithoutProof(conn, id) {
+  const [rows] = await conn.query(
+    "SELECT jt.ord, CASE WHEN JSON_TYPE(jt.doc) = 'OBJECT' THEN JSON_REMOVE(jt.doc, '$.proof') ELSE jt.doc END AS doc " +
+      'FROM lemma AS l ' +
+      "CROSS JOIN JSON_TABLE(l.lemma, '$[*]' COLUMNS (ord FOR ORDINALITY, doc JSON PATH '$')) AS jt " +
+      'WHERE l.id = ? ORDER BY jt.ord',
+    [id]
+  );
+  return Array.isArray(rows) ? rows.map((r) => decode(r.doc)) : [];
+}
+
+/**
  * @param {string} module
+ * @param {{ proof?: boolean }} [options] `proof: false` omits each lemma's `proof` column content.
  * @returns {Promise<Record<string, unknown> | null>}
  */
-export async function fetchLemmaRowFromMysql(module) {
+export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
   const p = getMysqlPool();
   if (!p) return null;
   const key = lemmaModuleKey(module);
@@ -271,13 +296,14 @@ export async function fetchLemmaRowFromMysql(module) {
     const legacy = `${folder}.${key}`;
     if (key && !keys.includes(legacy)) keys.push(legacy);
   }
+  const select = proof
+    ? 'SELECT * FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1'
+    : 'SELECT id, module, imports, `open`, set_option, preamble, meta, date FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1';
   for (const k of keys) {
-    const [rows] = await p.query(
-      'SELECT * FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1',
-      [k]
-    );
+    const [rows] = await p.query(select, [k]);
     if (Array.isArray(rows) && rows.length > 0) {
       const row = /** @type {Record<string, unknown>} */ (rows[0]);
+      if (!proof) row.lemma = await fetchLemmaElementsWithoutProof(p, row.id);
       await applyDocstringComments(p, row);
       return row;
     }

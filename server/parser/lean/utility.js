@@ -103,6 +103,7 @@ export const leanInfixContinue = Object.freeze({
     '∧': 'Lean_land',
     '^': 'LeanPow',
     '+': 'LeanAdd',
+    '/': 'LeanDiv',
     // `term\n    | cond` is one conditional. A caret for that line has no
     // non-whitespace span, so the line check anchors it to the term.
     '|': 'LeanCond',

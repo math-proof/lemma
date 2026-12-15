@@ -1,5 +1,4 @@
 import Lemma.Tensor.SEqPermuteHeadS.of.SEq.Eq
-import Notation.Data.Tensor.Permute
 open Tensor
 
 
@@ -11,8 +10,21 @@ private lemma main
 -- imply
   X.permuteHead i ≃ X.permuteHead i' := by
 -- proof
-  apply Tensor.SEqPermuteHeadS.of.SEq.Eq h_i
+  apply SEqPermuteHeadS.of.SEq.Eq h_i
   rfl
+
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α s)
+  (h_i : i = i') :
+-- imply
+  X.permuteHead i ＝ X.permuteHead i' := by
+-- proof
+  apply Tensor.SEqPermuteHeadS.of.SEq.Eq.ndarray h_i
+  change SEq _ _
+  exact ⟨rfl, HEq.rfl⟩
 
 
 -- created on 2026-04-16
+-- updated on 2026-12-15

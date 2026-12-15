@@ -1,22 +1,22 @@
 import Lemma.Tensor.StackIte.eq.Fun
+open Tensor
 
 
 @[path]
 private lemma main
-  {α : Type*}
   {m : ℕ}
+-- given
   (s : Fin (m + 1) → ℕ)
   (f : Fin (m + 1) → ℕ → α) :
 -- imply
-  (fun i : Fin (∑ j, s j) => Tensor.stackIte m s f i) = fun i => f (finSigmaFinEquiv.symm i).1 (finSigmaFinEquiv.symm i).2 := by
+  (fun i : Fin (∑ j, s j) => Tensor.stackIte m s f i) = fun i => f (finSigmaFinEquiv.symm i).1 (finSigmaFinEquiv.symm i).2 :=
 -- proof
-  exact Tensor.StackIte.eq.Fun m s f
-
+  StackIte.eq.Fun (m := m) s f
 
 @[path]
 private lemma two
-  {α : Type*}
   {a b : ℕ}
+-- given
   (f : Fin a → α)
   (g : Fin b → α) :
 -- imply
@@ -31,3 +31,4 @@ private lemma two
 
 
 -- created on 2021-12-30
+-- updated on 2026-12-15

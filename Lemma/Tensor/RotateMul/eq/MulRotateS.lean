@@ -1,4 +1,4 @@
-import Notation.Data.Tensor.Permute
+import Def.Data.Tensor.Permute
 import Lemma.Tensor.TensorMul.eq.MulTensorS
 import Lemma.Vector.Cast_Mul.eq.MulCastS.of.Eq
 import Lemma.Vector.FlattenMul.eq.MulFlattenS
@@ -28,5 +28,35 @@ private lemma main
     rw [MulProdS.eq.ProdAppend]
     rw [Rotate.eq.AppendDrop__Take]
 
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (A B : NDArray α s)
+  (i : ℕ) :
+-- imply
+  (A * B).rotate i = A.rotate i * B.rotate i := by
+-- proof
+  let k := i % s.length
+  have hprod : (s.rotate i).prod = (s.drop k).prod * (s.take k).prod := by
+    rw [Rotate.eq.AppendDrop__Take s i]
+    simp [List.prod_append, k]
+  apply congrArg NDArray.mk
+  change cast (congrArg (fun n => Fin n → α) hprod.symm)
+      (Function.flatten fun j l => Function.splitAt (A.data * B.data) k l j) =
+    cast (congrArg (fun n => Fin n → α) hprod.symm)
+      (Function.flatten fun j l => Function.splitAt A.data k l j) *
+    cast (congrArg (fun n => Fin n → α) hprod.symm)
+      (Function.flatten fun j l => Function.splitAt B.data k l j)
+  have hmulcast {m n : ℕ} (h : m = n) (a b : Fin m → α) :
+    cast (congrArg (fun k => Fin k → α) h) (a * b) =
+      cast (congrArg (fun k => Fin k → α) h) a *
+      cast (congrArg (fun k => Fin k → α) h) b := by
+    cases h
+    rfl
+  rw [← hmulcast hprod.symm]
+  rfl
+
 
 -- created on 2025-12-03
+-- updated on 2026-12-15

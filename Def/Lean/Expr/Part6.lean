@@ -2,7 +2,8 @@ module
 
 public import Def.Lean.Meta.Expr
 public import Def.Lean.Expr.Singleton
-public import Inductive.Lean.Expr.Part2
+public import Def.Lean.Expr.Part5
+public import Inductive.Lean.LeanFunctionName.LeanOperatornameName.LeanTypeclassName.LeanLemmaName.LeanMethodNameNat.LeanPropertyName
 
 @[expose] public section
 open Lean.Meta
@@ -10,18 +11,23 @@ open Lean (Name Json Level BinderInfo getMCtx)
 set_option linter.unusedVariables false
 
 
+namespace Lean
+
+open ExprWithAttr
+
+
 def ExprWithAttr.func : ExprWithAttr → Func
-  | Lean_function name =>
+  | LeanFunction name =>
     let name := name.getLast.toString
     ⟨75, name, "\\" ++ name⟩
-  | Lean_operatorname name =>
+  | LeanOperatorname name =>
     let name := name.getLast.toString
     ⟨
       75,
       name,
       "\\operatorname{%s}".format name.escape_specials
     ⟩
-  | Lean_typeclass name =>
+  | LeanTypeclass name =>
     let name := name.getLast.toString
     ⟨
       75,
@@ -40,9 +46,9 @@ def ExprWithAttr.func : ExprWithAttr → Func
 
 
 def ExprWithAttr.name : ExprWithAttr → Name
-  | Lean_function name
-  | Lean_operatorname name
-  | Lean_typeclass name
+  | LeanFunction name
+  | LeanOperatorname name
+  | LeanTypeclass name
   | LeanLemma name
   | LeanMethod name idx
   | LeanProperty name => name
@@ -51,5 +57,8 @@ def ExprWithAttr.name : ExprWithAttr → Name
 def ExprWithAttr.isProp : ExprWithAttr → Bool
   | .LeanProperty `IsConstant.is_constant => true
   | _ => false
+
+
+end Lean
 
 

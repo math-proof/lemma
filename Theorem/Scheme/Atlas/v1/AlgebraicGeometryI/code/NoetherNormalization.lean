@@ -108,7 +108,7 @@ theorem noether_normalization_dimension
   ∃ d : ℕ, ∃ g : MvPolynomial (Fin d) k →ₐ[k] A, Function.Injective g ∧ g.Finite ∧ ringKrullDim A = ↑d := by
 -- proof
   obtain ⟨d, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k A
-  exact ⟨d, g, hinj, hfin, ringKrullDim_eq_of_noetherNormalization d g hinj hfin⟩
+  exact ⟨d, g, hinj, hfin, ringKrullDim_eq_of_noetherNormalization (s := d) (g := g) hinj hfin⟩
 
 /--
 [noether_normalization_dim_is_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherNormalization.lean)
@@ -125,7 +125,7 @@ theorem noether_normalization_dim_is_nat
 -- imply
   ∃ d : ℕ, ringKrullDim A = ↑d :=
 -- proof
-  ringKrullDim_fg_algebra_eq_nat k A
+  ringKrullDim_fg_algebra_eq_nat (k := k) (R := A)
 
 /--
 [dim_preserved_by_finite_injective](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/NoetherNormalization.lean)

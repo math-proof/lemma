@@ -1,5 +1,5 @@
 import Theorem.Data.Set.Sets
-import Lemma.Nat.Eq.is.Eq.Eq
+import Lemma.Bool.Eq.is.Eq.Eq
 import Lemma.List.GetPermute__Neg.eq.Ite.of.GtLength
 import Lemma.List.GetPermute.eq.Ite.of.GtLength.GtLength
 import Lemma.List.GetElem.eq.None.of.LeLength

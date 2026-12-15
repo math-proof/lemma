@@ -6,7 +6,7 @@ import Lemma.Fin.IteSnoc.eq.Ite.of.Le
 import Lemma.Fin.Snoc_Last.eq.Last
 import Lemma.Finset.SupUniv.eq.SupUnivSupUnivSnoc
 import Lemma.Finset.SupAdd.eq.AddSup
-import Lemma.Random.All_FunctionAll_Eq.IsHiddenMarkovFacPi
+import Lemma.Random.All_ImpAll_Eq.IsHiddenMarkovFac
 import Lemma.Random.IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi
 import Instance.GetElem.FunctionNat.Nat.Type.Fun_True
 open Fin Finset MeasureTheory Measure Random IsDiscreteHMM Fun
@@ -95,7 +95,7 @@ private lemma main
   have h₁ : ∀ t (ys : ℕ → Y), P t ys > 0 := fun t ys => by rw [hPdef]; exact h₁ t ys
   have h₀ : IsHiddenMarkovFac π x y («\sf{x}») P := IsHiddenMarkovFacPi.All_Eq_Prob_JointGetS_SliceAdd_1.IsHiddenMarkovPrPi (IsHiddenMarkovPrPi.IsDiscreteHMMPi h₀) hPdef
   have h₂ : ∀ t (ys : ℕ → Y), s t ys = (P t ys).log := fun t ys => by rw [h₂, hPdef]
-  have hpre := All_FunctionAll_Eq.IsHiddenMarkovFacPi h₀
+  have hpre := All_ImpAll_Eq.IsHiddenMarkovFac h₀
   have he : ∀ (t : ℕ) (a : Y),
       e t a = (ℙ[π]((x t) = («\sf{x}» t) | (y t) = a) : ℝ).log :=
     fun t a => h₃ t (fun _ => a)

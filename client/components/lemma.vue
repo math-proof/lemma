@@ -60,19 +60,21 @@
                 <input type=hidden :name="`lemma[${index}][imply]`" :value=imply.lean />
             </template>
         </div>
-        <template v-if=proof>
+        <template v-if=proof_available>
             <hr>
             <a style='font-size: inherit' :href="`?caller=${module}`" title='caller hierarchy' target="_blank">
                 <span class=green><b>-- proof</b></span>
             </a>
-
-            <div v-for="(code, i) in get_proof_list(proof)" :key="`${refresh}-${index}-proof-${i}`" class="proof-step">
-                <renderLean :text=code.lean :index="get_index(index, i)"></renderLean>
-                <div v-if="proofLatex(code)" class="latex-hover" @mouseenter="demandFingerprint('proof', i)">
-                    <p v-latex.block="proofLatex(code)"></p>
-                    <a v-if="fingerprintOf('proof', i)" class="fingerprint" :href="fingerprintHref('proof', i)" @click.stop>{{ fingerprintOf('proof', i) }}</a>
+            <button type=button class=transparent @click=click_proof :title=proof_button_title>{{proof_button_text}}</button>
+            <template v-if="proof_show && proof">
+                <div v-for="(code, i) in get_proof_list(proof)" :key="`${refresh}-${index}-proof-${i}`" class="proof-step">
+                    <renderLean :text=code.lean :index="get_index(index, i)"></renderLean>
+                    <div v-if="proofLatex(code)" class="latex-hover" @mouseenter="demandFingerprint('proof', i)">
+                        <p v-latex.block="proofLatex(code)"></p>
+                        <a v-if="fingerprintOf('proof', i)" class="fingerprint" :href="fingerprintHref('proof', i)" @click.stop>{{ fingerprintOf('proof', i) }}</a>
+                    </div>
                 </div>
-            </div>
+            </template>
         </template>
     </div>
 </template>
@@ -87,7 +89,7 @@ import MarkdownParser from "../parser/markdown.js";
 
 console.log('import lemma.vue');
 
-const props = defineProps(['comment', 'attribute', 'accessibility', 'name', 'instImplicit', 'strictImplicit', 'implicit', 'explicit', 'given', 'default', 'imply', 'proof', 'index']);
+const props = defineProps(['comment', 'attribute', 'accessibility', 'name', 'instImplicit', 'strictImplicit', 'implicit', 'explicit', 'given', 'default', 'imply', 'proof', 'proofOpen', 'index']);
 
 const self = new Vue({
   props,
@@ -157,6 +159,22 @@ const self = new Vue({
 
     class_comment() {
         return this.selectedIndex.equals([this.index, 'comment', null]) ? 'focus' : '';
+    },
+
+    proof_available() {
+        return !!(this.proof || (this.$parent && typeof this.$parent.fetch_proof === 'function'));
+    },
+
+    proof_show() {
+        return this.proof_available && !!this.proofOpen;
+    },
+
+    proof_button_text() {
+        return this.proof_show? '«««' : '»»»';
+    },
+
+    proof_button_title() {
+        return this.proof_show? 'click to collapse' : 'click to expand';
     },
 
     regexp_section() {
@@ -447,6 +465,11 @@ ${latex}
             var i = host ? host.getAttribute('index') : null;
             this.$parent.selectedIndex.array_assign(i == null? [index, 'imply']: [index, 'given', i]);
             console.log('click_select(event) in lemma.vue', this.selectedIndex);
+        },
+
+        click_proof() {
+            if (this.$parent && typeof this.$parent.toggle_proof === 'function')
+                this.$parent.toggle_proof(this.index);
         },
 
         async keydown_div(event) {
@@ -794,8 +817,13 @@ const {
   refresh,
   class_imply,
   class_comment,
+  proof_available,
+  proof_show,
+  proof_button_text,
+  proof_button_title,
   leanSourceCode,
   lemmaName,
+  click_proof,
   maybeDeleteAttributeToken,
   gather,
   proofLatex,
@@ -841,6 +869,16 @@ div {
 
 span.blue {
     color: blue;
+}
+
+button.transparent {
+    background-color: inherit;
+    border-style: none;
+    outline: none;
+}
+
+button.transparent:hover {
+    background-color: red;
 }
 
 .lemma-attr-part {

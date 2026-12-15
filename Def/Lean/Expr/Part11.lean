@@ -81,8 +81,8 @@ def Expr.asMapAtTopBotLambda? : Expr → Option (Name × LimTo × Expr)
     let pair? : Option (Expr × Expr) :=
       match func, args with
       | .ExprWithAttr (.LeanMethod `Filter.map _), [fn, filt]
-      | .ExprWithAttr (.Lean_operatorname `Filter.map), [fn, filt]
-      | .ExprWithAttr (.Lean_function `Filter.map), [fn, filt]
+      | .ExprWithAttr (.LeanOperatorname `Filter.map), [fn, filt]
+      | .ExprWithAttr (.LeanFunction `Filter.map), [fn, filt]
       | .BinaryInfix ⟨`Functor.map⟩, [fn, filt] =>
         some (fn, filt)
       | .ExprWithAttr (.LeanMethod name _), [fn, filt] =>

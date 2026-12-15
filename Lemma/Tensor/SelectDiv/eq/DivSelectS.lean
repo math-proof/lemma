@@ -1,10 +1,7 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Nat.Ne_0
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
-import Lemma.Tensor.Eq.is.EqDataS
-import Lemma.Vector.GetDiv.eq.DivGetS
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetGetSlice.eq.Get.of.GtGet.GtLength
@@ -16,9 +13,9 @@ open Bool List Nat Tensor Vector Fin
 @[path]
 private lemma main
   [Div α]
+  {d : Fin s.length}
 -- given
   (A B : Tensor α s)
-  (d : Fin s.length)
   (i : Fin s[d]) :
 -- imply
   (A / B).select d i = A.select d i / B.select d i := by
@@ -51,5 +48,30 @@ private lemma main
   repeat rw [GetGetSlice.eq.Get.of.GtGet.GtLength d.isLt i.isLt]
   repeat rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
 
+@[path]
+private lemma ndarray
+  [Div α]
+  {d : Fin s.length}
+-- given
+  (A B : NDArray α s)
+  (i : Fin s[d]) :
+-- imply
+  (A / B).select d i = A.select d i / B.select d i := by
+-- proof
+  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
+  apply congrArg NDArray.mk
+  funext j
+  simp only [NDArray.select]
+  have hcast {m n : ℕ} (h : m = n) (a b : Fin m → α) (j : Fin n) :
+    cast (congrArg (fun k => Fin k → α) h) (a / b) j =
+      cast (congrArg (fun k => Fin k → α) h) a j /
+      cast (congrArg (fun k => Fin k → α) h) b j := by
+    cases h
+    rfl
+  rw [← hcast _ _ _ j]
+  rfl
+  simpa [h_length_slice] using h_length_slice
+
 
 -- created on 2025-11-17
+-- updated on 2026-12-15

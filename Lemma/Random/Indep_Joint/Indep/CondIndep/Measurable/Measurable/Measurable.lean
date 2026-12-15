@@ -1,5 +1,5 @@
 import Mathlib.Probability.ConditionalExpectation
-import Lemma.Random.IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable
+import Lemma.Random.IndepJoint.All_Imp_ImpMeasurableSet_Imp_Eq_Mul.Measurable.Measurable.Measurable
 import Notation.Probability.JointRv
 open ProbabilityTheory MeasureTheory Random
 open scoped ProbabilityTheory
@@ -117,7 +117,7 @@ private lemma main
     refine le_antisymm
       (ENNReal.toReal_le_toReal hne1 hne2 |>.mp hreal.le)
       (ENNReal.toReal_le_toReal hne2 hne1 |>.mp hreal.symm.le)
-  refine (IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable
+  refine (IndepJoint.All_Imp_ImpMeasurableSet_Imp_Eq_Mul.Measurable.Measurable.Measurable
     mx my mz ?_).symm
   intro A B W hA hB hW
   have h := hrect W A B hW hA hB

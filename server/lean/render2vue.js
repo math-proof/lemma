@@ -10,20 +10,21 @@ export function mergeProof(proof, echo, syntax = {}) {
     return LeanModule.merge_proof(proof, echo, syntax);
 }
 
-export function render2vue(mod, echo, modify = null, syntax = {}) {
-    return mod.render2vue(echo, modify, syntax);
+export function render2vue(mod, echo, modify = null, syntax = {}, opts = {}) {
+    return mod.render2vue(echo, modify, syntax, opts);
 }
 
 /**
  * @param {string} source
  * @param {boolean} [echo]
+ * @param {{ proof?: boolean }} [opts] `proof: false` leaves each lemma's `proof` null.
  */
-export function render2vueFromSource(source, echo = false) {
+export function render2vueFromSource(source, echo = false, opts = {}) {
     const tree = compile(source);
     if (!(tree instanceof LeanModule)) throw new Error('compile() root must be LeanModule');
     const modify = { value: false };
     const syntax = {};
-    return tree.render2vue(echo, modify, syntax);
+    return tree.render2vue(echo, modify, syntax, opts);
 }
 
 /**

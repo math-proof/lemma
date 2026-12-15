@@ -1,6 +1,6 @@
 import Lemma.Random.EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.NormClip.le.Abs_R
 import Lemma.Random.Measurable.Measurable.Measurable.of.All_Eq
@@ -137,7 +137,7 @@ private lemma integral_phi_r_eq_Wkd
     hφ.comp_measurable (measurable_snd.fst.comp (measurable_pi_apply _))
   have hCG : ∀ h, ‖G h‖ ≤ max Cφ 0 := fun h => hφC' _
   have e2 :=
-    All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+    All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
       (M := M) hfclip hCclip θ j k hG hCG
   have e3 :
       ∫ ω, φ (s k ω) * clip (ω (k + j)).1 (-R) R ∂(M θ) =

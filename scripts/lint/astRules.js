@@ -19,6 +19,8 @@ AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
 AST_RULES.add('fin-append-infix');
 AST_RULES.add('proof-binop-newline');
+AST_RULES.add('if-decide');
+AST_RULES.add('unused-tactic-option');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -2401,6 +2403,46 @@ function finAppendInfix(sink, node) {
 }
 
 /**
+ * Warn on `set_option linter.unusedTactic false`, including the local
+ * `set_option linter.unusedTactic false in` form (both parse as `LeanSetOption`).
+ * Not an AGENTS.md rule (user request).
+ */
+function unusedTacticOption(ctx, node) {
+    const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    const arg = node.arg;
+    if (!(arg instanceof LeanArgsSpaceSeparated) || arg.args?.length !== 2) return;
+    const [option, value] = arg.args;
+    if (String(option).trim() !== 'linter.unusedTactic') return;
+    if (!(value instanceof LeanToken) || value.text !== 'false') return;
+    ctx.warn('unused-tactic-option', node.line, null,
+        'avoid `set_option linter.unusedTactic false`; fix the underlying tactic instead of disabling the unused-tactic linter');
+}
+
+/**
+ * `if decide p then a else b` → `if p then a else b`.
+ * The parser represents a bare `decide` condition as a `LeanTactic` with
+ * `tacticName === 'decide'`; a parenthesized `(decide p)` is a regular
+ * two-argument application. Not an AGENTS.md rule (user request via Tensor).
+ */
+function ifDecide(sink, node) {
+    const { LeanIte, LeanTactic, LeanParenthesis, LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanIte)) return;
+    let cond = node.if;
+    while (cond instanceof LeanParenthesis) cond = cond.arg;
+    let arg = null;
+    if (cond instanceof LeanTactic && cond.tacticName === 'decide') {
+        arg = (cond.args || []).find((a) => a && !(a instanceof LeanToken && a.text === 'decide'));
+    } else if (cond instanceof LeanArgsSpaceSeparated && cond.args?.length === 2
+        && cond.args[0] instanceof LeanToken && cond.args[0].text === 'decide') {
+        arg = cond.args[1];
+    }
+    if (!arg) return;
+    sink.warnAst('if-decide', node,
+        '`if decide p then a else b` can be simplified to `if p then a else b` (the proposition condition gets an implicit `Decidable` instance)',
+        1);
+}
+
+/**
  * `decl-grouping`: module-level `lemma` and `def` statements form two blocks.
  * A def-like declaration (a `LeanDef` that is no `lemma` / `theorem`: `def`,
  * `noncomputable def`, `abbrev`, …) may come before or after the lemma block,
@@ -2510,10 +2552,12 @@ export function astRules(ctx, tree) {
         }
         else if (node instanceof LeanSetOption) {
             if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
+            if (enabled('unused-tactic-option')) unusedTacticOption(ctx, node);
         }
         else {
             if (enabled('fin-append-infix')) finAppendInfix(sink, node);
             if (enabled('angle-by-multiline')) angleByMultiline(sink, node);
+            if (enabled('if-decide')) ifDecide(sink, node);
             if (enabled('paren-getelem')) parenGetElem(sink, node);
             if (enabled('fin-index-val')) finIndexVal(sink, node);
             if (enabled('getelem-explicit-app')) getelemExplicitApp(sink, node);

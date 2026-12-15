@@ -1,5 +1,5 @@
 import Lemma.List.LengthSwap.eq.Length
-import Lemma.Nat.Eq.is.Eq.Eq
+import Lemma.Bool.Eq.is.Eq.Eq
 import Lemma.List.GetSwap.eq.Ite.of.GtLength.GtLength.GtLength
 import Lemma.List.EqSwap.of.LeLength
 import Lemma.List.Permute.of.Add.ge.SubLength_1

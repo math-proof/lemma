@@ -1,7 +1,7 @@
 import Lemma.Random.GetSlice.eq.SnocGetSlice
 import Lemma.Random.All_MeasurableGet.is.All_MeasurableGetSlice
 import Lemma.Random.All_SinglePSpacePiGet_Add_1Get.All_SinglePSpacePiGet_Slice
-import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
+import Lemma.Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable
 import Notation.Probability.JointRv
 open MeasureTheory ProbabilityTheory Random Fun
 open scoped ProbabilityTheory
@@ -226,7 +226,7 @@ private lemma main
     have hsndW : (fun ω => ((X, W) ω).2) = W := rfl
     rw [hsndY, hsndW, hn, hd]
   have hpoint :=
-    All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
+    All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable
       (hs (t + 1)) (hs_pref t) (hs t) hXW (hmarkov t)
   have hPyz : SinglePSpace π W := hW
   have hpyz_ne : ∀ᵐ ω ∂π, π.prob W (W ω) ≠ 0 := by

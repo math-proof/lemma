@@ -1,6 +1,6 @@
 import Lemma.Random.EqSubAdd_Mul_Kf.All_MeasurableFun_Prob.In_Ico01
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
-import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
 import Lemma.Random.NormClip.le.Abs_R
 import Def.Data.List.List.Basic
@@ -100,11 +100,11 @@ private lemma main
     ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
   have hCclip : ∀ (w : ℝ × 𝒮 × 𝒜), ‖clip w.1 (-R) R‖ ≤ |R| :=
     fun w => NormClip.le.Abs_R R w.1
-  have h1 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  have h1 := All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hclip hCclip θ 1 n hG hCG
-  have h2 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  have h2 := All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV2 hCV2 θ 2 n hG hCG
-  have h3 := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  have h3 := All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV1 hCV1 θ 1 n hG hCG
   have i1 := int_hist_mul M θ n (n + 1) hG hCG hclip hCclip
   have i2 := int_hist_mul M θ n (n + 2) hG hCG hfV2 hCV2
@@ -228,9 +228,9 @@ private lemma main
       measurable_snd.fst).stronglyMeasurable
   have hCV : ∀ w, ‖fV w‖ ≤ BV := fun w =>
     NormV0.le.MulInvSub1_Abs.In_Ico01 (M := M) h₀ R θ w.2.1
-  have h2V := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  have h2V := All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2 n hG hCG
-  have h3V := All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  have h3V := All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 1 n hG hCG
   have k2V := StronglyMeasurableKf.et.All_LeNormKf.All_LeNorm.StronglyMeasurable
     (M := M) hfV hCV θ 2

@@ -1,46 +1,30 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionProduct
+module
+public import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionProduct
 open MvPolynomial
 
 
-/--
-[ringKrullDim_tensorProduct_mvPolynomial_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma ringKrullDim_tensorProduct_mvPolynomial_field
-  {k : Type*}
+public abbrev ringKrullDim_tensorProduct_mvPolynomial_field
   [Field k]
   {n m : ℕ} :
 -- imply
   ringKrullDim (TensorProduct k (MvPolynomial (Fin n) k) (MvPolynomial (Fin m) k)) = ↑n + ↑m := by
 -- proof
-  rw [dim_eq_of_ringEquiv (mvPolynomialTensorAlgEquiv k n m).toRingEquiv,
+  rw [dim_eq_of_ringEquiv (e := (mvPolynomialTensorAlgEquiv k n m).toRingEquiv),
     MvPolynomial.ringKrullDim_of_isNoetherianRing]
   simp
 
-/--
-[ringKrullDim_tensorProduct_mvPolynomial_eq_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma ringKrullDim_tensorProduct_mvPolynomial_eq_add
-  {k : Type*}
+public abbrev ringKrullDim_tensorProduct_mvPolynomial_eq_add
   [Field k]
   {n m : ℕ} :
 -- imply
   ringKrullDim (TensorProduct k (MvPolynomial (Fin n) k) (MvPolynomial (Fin m) k)) = ringKrullDim (MvPolynomial (Fin n) k) + ringKrullDim (MvPolynomial (Fin m) k) := by
 -- proof
-  rw [ringKrullDim_tensorProduct_mvPolynomial_field,
+  rw [_root_.ringKrullDim_tensorProduct_mvPolynomial_field,
     ringKrullDim_mvPolynomial_field, ringKrullDim_mvPolynomial_field]
 
-/--
-[ringKrullDim_eq_of_noetherNormalization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma ringKrullDim_eq_of_noetherNormalization
+public abbrev ringKrullDim_eq_of_noetherNormalization
   [Field k]
-  [CommRing R]
-  [Algebra k R]
+  {R : Type u} [CommRing R] [Algebra k R]
   {s : ℕ}
   {g : MvPolynomial (Fin s) k →ₐ[k] R}
 -- given
@@ -49,45 +33,28 @@ lemma ringKrullDim_eq_of_noetherNormalization
 -- imply
   ringKrullDim R = ↑s := by
 -- proof
-  letI : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
-  haveI : Module.Finite (MvPolynomial (Fin s) k) R := hfin
-  have : ringKrullDim R = ringKrullDim (MvPolynomial (Fin s) k) :=
+  let _ : Algebra (MvPolynomial (Fin s) k) R := g.toRingHom.toAlgebra
+  have : Module.Finite (MvPolynomial (Fin s) k) R := hfin
+  have hdim : ringKrullDim R = ringKrullDim (MvPolynomial (Fin s) k) :=
     @FiniteMorphismDimension.ringKrullDim_eq_of_injective_finite
       (MvPolynomial (Fin s) k) R _ _ g.toRingHom.toAlgebra ‹_› hinj
-  rw [this, ringKrullDim_mvPolynomial_field]
+  rw [hdim, ringKrullDim_mvPolynomial_field]
 
-/--
-[ringKrullDim_fg_algebra_eq_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma ringKrullDim_fg_algebra_eq_nat
-  {k : Type*}
+public abbrev ringKrullDim_fg_algebra_eq_nat
   [Field k]
-  {R : Type*}
-  [CommRing R]
-  [Nontrivial R]
-  [Algebra k R]
-  [Algebra.FiniteType k R] :
+  {R : Type u} [CommRing R] [Nontrivial R] [Algebra k R] [Algebra.FiniteType k R] :
 -- imply
   ∃ s : ℕ, ringKrullDim R = ↑s := by
 -- proof
-  obtain ⟨s, g, hinj, hfin⟩ := exists_finite_inj_algHom_of_fg k R
-  exact ⟨s, ringKrullDim_eq_of_noetherNormalization s g hinj hfin⟩
+  obtain ⟨s, g, h, h₀⟩ := exists_finite_inj_algHom_of_fg k R
+  exact ⟨s, _root_.ringKrullDim_eq_of_noetherNormalization h h₀⟩
 
-/--
-[Algebra.TensorProduct.map_injective_of_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma Algebra.TensorProduct.map_injective_of_field
+public abbrev Algebra.TensorProduct.map_injective_of_field
   [Field k]
-  [CommRing A]
-  [CommRing B]
-  [CommRing C]
-  [CommRing D]
-  [Algebra k A]
-  [Algebra k B]
-  [Algebra k C]
-  [Algebra k D]
+  {A : Type u} [CommRing A] [Algebra k A]
+  {B : Type v} [CommRing B] [Algebra k B]
+  {C : Type w} [CommRing C] [Algebra k C]
+  {D : Type x} [CommRing D] [Algebra k D]
   {f : A →ₐ[k] C}
   {g : B →ₐ[k] D}
 -- given
@@ -96,54 +63,126 @@ lemma Algebra.TensorProduct.map_injective_of_field
 -- imply
   Function.Injective (Algebra.TensorProduct.map f g) := by
 -- proof
-  have := TensorProduct.map_injective_of_flat_flat
-    (f.toLinearMap) (g.toLinearMap) hf hg
+  have hinj := TensorProduct.map_injective_of_flat_flat
+    f.toLinearMap g.toLinearMap hf hg
   intro x y hxy
-  exact this hxy
+  exact hinj hxy
 
-/--
-[ringKrullDim_tensorProduct_fg_algebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
--/
-@[path]
-lemma ringKrullDim_tensorProduct_fg_algebra
-  {k : Type*}
+public abbrev ringKrullDim_tensorProduct_fg_algebra
   [Field k]
-  {A B : Type*}
-  [CommRing A]
-  [CommRing B]
-  [Algebra k A]
-  [Algebra k B]
-  [Algebra.FiniteType k A]
-  [Algebra.FiniteType k B]
-  [Nontrivial A]
-  [Nontrivial B]
-  [Nontrivial (TensorProduct k A B)] :
+  {A : Type u} [CommRing A] [Algebra k A] [Algebra.FiniteType k A] [Nontrivial A]
+  {B : Type v} [CommRing B] [Algebra k B] [Algebra.FiniteType k B] [Nontrivial B] [Nontrivial (TensorProduct k A B)] :
 -- imply
   ringKrullDim (TensorProduct k A B) = ringKrullDim A + ringKrullDim B := by
 -- proof
-  obtain ⟨n, gA, hinjA, hfinA⟩ := exists_finite_inj_algHom_of_fg k A
-  obtain ⟨m, gB, hinjB, hfinB⟩ := exists_finite_inj_algHom_of_fg k B
+  obtain ⟨n, gA, h, h₀⟩ := exists_finite_inj_algHom_of_fg k A
+  obtain ⟨m, gB, h₁, h₂⟩ := exists_finite_inj_algHom_of_fg k B
   have hdimA : ringKrullDim A = ↑n :=
-    ringKrullDim_eq_of_noetherNormalization n gA hinjA hfinA
+    _root_.ringKrullDim_eq_of_noetherNormalization h h₀
   have hdimB : ringKrullDim B = ↑m :=
-    ringKrullDim_eq_of_noetherNormalization m gB hinjB hfinB
+    _root_.ringKrullDim_eq_of_noetherNormalization h₁ h₂
   let f := Algebra.TensorProduct.map gA gB
   have hf_inj : Function.Injective f :=
-    Algebra.TensorProduct.map_injective_of_field gA gB hinjA hinjB
+    _root_.Algebra.TensorProduct.map_injective_of_field h h₁
   let e := mvPolynomialTensorAlgEquiv k n m
   let g : MvPolynomial (Fin (n + m)) k →ₐ[k] TensorProduct k A B :=
     f.comp e.symm.toAlgHom
   have hg_inj : Function.Injective g := hf_inj.comp e.symm.injective
   have hg_fin : g.Finite := by
-    have h1 : e.symm.toAlgHom.Finite :=
-      AlgHom.Finite.of_surjective _ e.symm.surjective
-    have h2 : f.Finite :=
-      RingHom.Finite.tensorProductMap hfinA hfinB
-    exact h2.comp h1
+    exact (RingHom.Finite.tensorProductMap h₀ h₂).comp
+      (AlgHom.Finite.of_surjective e.symm.toAlgHom e.symm.surjective)
   have hdimAB : ringKrullDim (TensorProduct k A B) = ↑(n + m) :=
-    ringKrullDim_eq_of_noetherNormalization (n + m) g hg_inj hg_fin
+    _root_.ringKrullDim_eq_of_noetherNormalization hg_inj hg_fin
   rw [hdimAB, hdimA, hdimB]
   simp [Nat.cast_add]
 
 
+/--
+[ringKrullDim_tensorProduct_mvPolynomial_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma main
+  [Field k]
+  {n m : ℕ} :
+-- imply
+  ringKrullDim (TensorProduct k (MvPolynomial (Fin n) k) (MvPolynomial (Fin m) k)) = ↑n + ↑m :=
+-- proof
+  _root_.ringKrullDim_tensorProduct_mvPolynomial_field
+
+/--
+[ringKrullDim_tensorProduct_mvPolynomial_eq_add](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma ringKrullDim_tensorProduct_mvPolynomial_eq_add_path
+  [Field k]
+  {n m : ℕ} :
+-- imply
+  ringKrullDim (TensorProduct k (MvPolynomial (Fin n) k) (MvPolynomial (Fin m) k)) = ringKrullDim (MvPolynomial (Fin n) k) + ringKrullDim (MvPolynomial (Fin m) k) :=
+-- proof
+  _root_.ringKrullDim_tensorProduct_mvPolynomial_eq_add
+
+/--
+[ringKrullDim_eq_of_noetherNormalization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma ringKrullDim_eq_of_noetherNormalization_path
+  [Field k]
+  {R : Type u} [CommRing R] [Algebra k R]
+  {s : ℕ}
+  {g : MvPolynomial (Fin s) k →ₐ[k] R}
+-- given
+  (h : Function.Injective g)
+  (h₀ : g.Finite) :
+-- imply
+  ringKrullDim R = ↑s :=
+-- proof
+  _root_.ringKrullDim_eq_of_noetherNormalization h h₀
+
+/--
+[ringKrullDim_fg_algebra_eq_nat](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma ringKrullDim_fg_algebra_eq_nat_path
+  [Field k]
+  {R : Type u} [CommRing R] [Nontrivial R] [Algebra k R] [Algebra.FiniteType k R] :
+-- imply
+  ∃ s : ℕ, ringKrullDim R = ↑s :=
+-- proof
+  _root_.ringKrullDim_fg_algebra_eq_nat (k := k)
+
+/--
+[Algebra.TensorProduct.map_injective_of_field](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma map_injective_of_field_path
+  [Field k]
+  {A : Type u} [CommRing A] [Algebra k A]
+  {B : Type v} [CommRing B] [Algebra k B]
+  {C : Type w} [CommRing C] [Algebra k C]
+  {D : Type x} [CommRing D] [Algebra k D]
+  {f : A →ₐ[k] C}
+  {g : B →ₐ[k] D}
+-- given
+  (h : Function.Injective f)
+  (h₀ : Function.Injective g) :
+-- imply
+  Function.Injective (Algebra.TensorProduct.map f g) :=
+-- proof
+  _root_.Algebra.TensorProduct.map_injective_of_field h h₀
+
+/--
+[ringKrullDim_tensorProduct_fg_algebra](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/DimensionProduct.lean)
+-/
+@[path]
+private lemma ringKrullDim_tensorProduct_fg_algebra_path
+  [Field k]
+  {A : Type u} [CommRing A] [Algebra k A] [Algebra.FiniteType k A] [Nontrivial A]
+  {B : Type v} [CommRing B] [Algebra k B] [Algebra.FiniteType k B] [Nontrivial B] [Nontrivial (TensorProduct k A B)] :
+-- imply
+  ringKrullDim (TensorProduct k A B) = ringKrullDim A + ringKrullDim B :=
+-- proof
+  _root_.ringKrullDim_tensorProduct_fg_algebra (k := k)
+
+
 -- created on 2026-10-23
+-- updated on 2026-12-15

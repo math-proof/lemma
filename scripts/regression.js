@@ -72,11 +72,13 @@ function parseStatement(lean) {
   return findNodeByText(tree, lean);
 }
 
-/** Canonical JSON text: object keys sorted, so key order cannot fail a check. */
+/** Canonical JSON text: object keys sorted, `undefined` keys dropped as JSON does. */
 function canon(value) {
-  if (Array.isArray(value)) return `[${value.map(canon).join(",")}]`;
+  if (Array.isArray(value)) {
+    return `[${value.map((item) => item === undefined ? "null" : canon(item)).join(",")}]`;
+  }
   if (value && typeof value === "object") {
-    const keys = Object.keys(value).sort();
+    const keys = Object.keys(value).filter((k) => value[k] !== undefined).sort();
     return `{${keys.map((k) => JSON.stringify(k) + ":" + canon(value[k])).join(",")}}`;
   }
   return JSON.stringify(value);

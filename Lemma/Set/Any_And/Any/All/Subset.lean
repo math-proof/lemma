@@ -1,4 +1,4 @@
-import Lemma.Bool.Any_And.Any.All.All_Function
+import Lemma.Bool.Any_And.Any.All.All_Imp
 open Bool
 
 
@@ -13,7 +13,7 @@ private lemma main
 -- imply
   ∃ x ∈ A, p x ∧ q x :=
 -- proof
-  Any_And.Any.All.All_Function h₀ h₁ h₂
+  Any_And.Any.All.All_Imp h₀ h₁ h₂
 
 
 -- created on 2018-12-03

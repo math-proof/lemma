@@ -1,5 +1,5 @@
 import Lemma.Nat.Le.of.Lt
-import Lemma.Nat.Iff_True
+import Lemma.Bool.Iff_True
 open Bool Nat
 
 

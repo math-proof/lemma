@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
-public import Theorem.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
 public import Theorem.Category.Atlas.v1.TensorCategories.code.CoradicalFiltration
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
 public import Def.v1.Atlas.TensorCategories.code.CoradicalFiltration.Part8

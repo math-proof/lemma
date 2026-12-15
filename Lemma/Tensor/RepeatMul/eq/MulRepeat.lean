@@ -9,13 +9,26 @@ private lemma main
 -- given
   (X : Tensor α s)
   (B : Tensor α [])
-  (dim : Fin s.length)
+  (d : Fin s.length)
   (n : ℕ) :
 -- imply
-  (X * B).repeat dim n = X.repeat dim n * B :=
+  (X * B).repeat d n = X.repeat d n * B :=
 -- proof
-  RepeatBFn.eq.BFnRepeat (f := (· * · : α → α → α)) X B dim n
+  RepeatBFn.eq.BFnRepeat (f := (· * · : α → α → α)) X B d n
+
+@[path]
+private lemma ndarray
+  [Mul α]
+-- given
+  (X : NDArray α s)
+  (B : NDArray α [])
+  (d : Fin s.length)
+  (n : ℕ) :
+-- imply
+  (X * B).repeat d n = X.repeat d n * B :=
+-- proof
+  RepeatBFn.eq.BFnRepeat.ndarray (f := (· * · : α → α → α)) X B d n
 
 
 -- created on 2026-08-15
--- updated on 2026-11-21
+-- updated on 2026-12-15

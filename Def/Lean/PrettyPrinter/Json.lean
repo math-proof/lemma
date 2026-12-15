@@ -61,21 +61,21 @@ partial def Expr.toJson (this : Expr) : Json :=
       ("args", Json.arr (args.toArray.map Expr.toJson)),
     ]
 
-  | Basic (.ExprWithAttr (.Lean_function name)) args _ =>
+  | Basic (.ExprWithAttr (.LeanFunction name)) args _ =>
     Json.mkObj [
       ("kind", "function"),
       ("name", name.toString),
       ("args", Json.arr (args.toArray.map Expr.toJson)),
     ]
 
-  | Basic (.ExprWithAttr (.Lean_operatorname name)) args _ =>
+  | Basic (.ExprWithAttr (.LeanOperatorname name)) args _ =>
     Json.mkObj [
       ("kind", "operatorname"),
       ("name", name.toString),
       ("args", Json.arr (args.toArray.map Expr.toJson)),
     ]
 
-  | Basic (.ExprWithAttr (.Lean_typeclass name)) args _ =>
+  | Basic (.ExprWithAttr (.LeanTypeclass name)) args _ =>
     Json.mkObj [
       ("kind", "typeclass"),
       ("name", name.toString),

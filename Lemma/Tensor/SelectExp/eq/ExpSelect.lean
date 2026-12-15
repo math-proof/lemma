@@ -6,16 +6,20 @@ import Lemma.Vector.ExpCast.as.Exp.of.Eq
 import Lemma.Vector.ExpFlatten.eq.FlattenExp
 import Lemma.Vector.ExpGetSlice.eq.GetSliceExp
 import Lemma.Vector.ExpSplitAt.eq.SplitAtExp
-import Theorem.Data.Tensor.Functions
-open Bool List Tensor Vector
+open Bool Exp List Tensor Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SelectExp.eq.ExpSelect)
+- [comm](?lemma=Tensor.ExpSelect.eq.SelectExp)
+-/
 @[path, comm]
 private lemma main
   [Exp α]
+  {d : Fin s.length}
 -- given
   (X : Tensor α s)
-  (d : Fin s.length)
   (i : Fin s[d]) :
 -- imply
   (exp X).select d i = exp (X.select d i) := by
@@ -41,6 +45,29 @@ private lemma main
   ·
     simp [h_length_slice]
 
+@[path, comm]
+private lemma ndarray
+  [Exp α]
+  {d : Fin s.length}
+-- given
+  (X : NDArray α s)
+  (i : Fin s[d]) :
+-- imply
+  (exp X).select d i = exp (X.select d i) := by
+-- proof
+  have h_length_slice := MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength (s := s) (i := i) (d := d) (by simp) (by simp)
+  apply congrArg NDArray.mk
+  funext j
+  simp only [NDArray.select]
+  have hcast {m n : ℕ} (h : m = n) (v : Fin m → α) (j : Fin n) :
+    Exp.exp (cast (congrArg (fun k => Fin k → α) h) v) j =
+      cast (congrArg (fun k => Fin k → α) h) (Exp.exp v) j := by
+    cases h
+    rfl
+  rw [hcast _ _ j]
+  congr 1
+  simpa [h_length_slice] using h_length_slice
+
 
 -- created on 2025-11-17
--- updated on 2026-10-26
+-- updated on 2026-12-15

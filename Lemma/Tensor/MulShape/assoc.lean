@@ -18,23 +18,24 @@ private lemma main
     rw [mul_shape_length]
     simp [r, max_comm, max_left_comm]
   have hL :
-      mul_shape (mul_shape s s') s'' =
+    mul_shape (mul_shape s s') s'' =
         (pad1 (mul_shape s s') r).zipWith Nat.lcm (pad1 s'' r) := by
     rw [mul_shape_eq, hABlen]
   have hR :
-      mul_shape s (mul_shape s' s'') =
+    mul_shape s (mul_shape s' s'') =
         (pad1 s r).zipWith Nat.lcm (pad1 (mul_shape s' s'') r) := by
     rw [mul_shape_eq, hBClen]
   have hABpad :
-      pad1 (mul_shape s s') r =
+    pad1 (mul_shape s s') r =
         (pad1 s r).zipWith Nat.lcm (pad1 s' r) := by
     rw [mul_shape_eq]
-    exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength s s' le_rfl le_sup_left
+    exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength le_rfl le_sup_left
   have hBCpad :
-      pad1 (mul_shape s' s'') r =
+    pad1 (mul_shape s' s'') r =
         (pad1 s' r).zipWith Nat.lcm (pad1 s'' r) := by
     rw [mul_shape_eq]
-    exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength s' s'' le_rfl (by simp [r])
+    exact Pad1ZipWithLcmPad1.eq.ZipWithLcmPad1.of.Le.LeMaxLength le_rfl
+      (by simp [r, max_comm, max_left_comm])
   rw [hL, hR, hABpad, hBCpad]
   apply ZipWithLcm.assoc.of.EqLengthS.EqLengthS
   ·
@@ -44,3 +45,4 @@ private lemma main
 
 
 -- created on 2026-10-07
+-- updated on 2026-12-15

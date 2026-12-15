@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 public import Lemma.Bool.Or.of.Or.Imp
 public import Lemma.Bool.And.of.And.Imp
 public import Lemma.Bool.Imp.is.ImpNotS
-public import Lemma.Bool.Imp.of.Imp.Imp
+public import Lemma.Bool.Imp.Imp
 public import Def.Lean.Meta.Expr -- using Lean.Expr.is_Prop
 public import Def.Lean.FVarId
 public import Def.Tactic.Logic.Part3

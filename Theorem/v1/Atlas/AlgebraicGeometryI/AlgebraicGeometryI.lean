@@ -95,7 +95,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsCon
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsDefs
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionCotangentRegularity
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionProduct
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionProduct
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionTheory
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DirectLimitSections
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DivisorsPicard
@@ -126,7 +126,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.HomSheafCoherent
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.HypersurfaceDim
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.IntersectionDimension
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.IrreducibleComponentDef
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.IsFiniteTypeOfCoversTop
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.IsFiniteTypeOfCoversTop
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.JacobianCriterion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.KahlerDifferentials
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.KrullDimensionAffineSpace

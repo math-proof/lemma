@@ -213,13 +213,11 @@ function extractPathLemmaSource(source) {
   return "import Mathlib\n\n" + body;
 }
 
-function compileLemmaSource(source) {
-  const attempts = [];
-  const mini = extractPathLemmaSource(source);
-  if (mini && /\bnoncomputable\s+section\b/.test(source)) attempts.push(mini);
-  attempts.push(source);
+export function compileLemmaSource(source) {
+  const attempts = [source];
   const cut = truncateMainProof(source);
   if (cut !== source) attempts.push(cut);
+  const mini = extractPathLemmaSource(source);
   if (mini && !attempts.includes(mini)) attempts.push(mini);
   let lastErr;
   for (const src of attempts) {
@@ -271,7 +269,7 @@ function readPathSignature(filePath, lemmaName, options) {
     const refuse = definitionsRenameRefuseReason(source);
     if (refuse) throw new Error(refuse);
   }
-  const ast = compileLemmaSource(source);
+  const ast = options.ast ?? compileLemmaSource(source);
   const lemma = extractLemma(ast, lemmaName);
   if (!lemma) throw new Error("No LeanLemma found");
   const sig = extractSignature(lemma);
@@ -305,6 +303,374 @@ function readPathSignature(filePath, lemmaName, options) {
     );
   }
   return { sig, section, givens };
+}
+
+
+const KNOWN_PROP_TOKENS = new Set(["True", "False"]);
+const LOGICAL_CONNECTIVES = new Set([
+  "Lean_land",
+  "Lean_lor",
+  "Lean_leftrightarrow",
+  "Lean_lnot",
+  "LeanNot",
+]);
+
+function baseClassName(node, name) {
+  for (let proto = Object.getPrototypeOf(node); proto; proto = Object.getPrototypeOf(proto)) {
+    if (proto.constructor?.name === name) return true;
+  }
+  return false;
+}
+
+function isQuantifierNode(node) {
+  const c = cls(node);
+  return c === "Lean_forall" || c === "Lean_exists" || baseClassName(node, "LeanQuantifier");
+}
+
+function meaningfulChildren(node) {
+  return (node?.args || []).filter((a) => {
+    const c = cls(a);
+    return c && c !== "LeanLineComment" && c !== "LeanCaret";
+  });
+}
+
+function stripExprWrapper(node) {
+  let n = node;
+  while (n && typeof n === "object") {
+    const c = cls(n);
+    if (c === "LeanParenthesis" || c === "LeanBrace" || c === "LeanBracket") {
+      n = n.arg ?? n.args?.[0];
+      continue;
+    }
+    if (c === "LeanStatements" || c === "LeanArgsNewLineSeparated" || c === "LeanArgsIndented") {
+      const meaningful = meaningfulChildren(n);
+      if (meaningful.length === 1) {
+        n = meaningful[0];
+        continue;
+      }
+    }
+    break;
+  }
+  return n;
+}
+
+function predicateTypeArity(typeNode) {
+  let n = stripExprWrapper(typeNode);
+  let count = 0;
+  while (cls(n) === "Lean_rightarrow") {
+    if (n.subscript || n.modifier) return 0;
+    count++;
+    n = stripExprWrapper(n.rhs ?? n.args?.[1]);
+  }
+  return cls(n) === "LeanToken" && n.text === "Prop" ? count : 0;
+}
+
+function collectBinderNames(node, names = []) {
+  if (!node || typeof node !== "object") return names;
+  const c = cls(node);
+  if (c === "LeanToken") {
+    if (node.text && node.text !== "_") names.push(node.text);
+    return names;
+  }
+  if (c === "LeanCaret" || c === "LeanLineComment") return names;
+  if (c === "LeanParenthesis" || c === "LeanBrace" || c === "LeanBracket") {
+    return collectBinderNames(node.arg ?? node.args?.[0], names);
+  }
+  for (const child of node.args || []) collectBinderNames(child, names);
+  return names;
+}
+
+function signatureBinderColons(sig) {
+  const colons = [];
+  const seen = new Set();
+  const collectArg = (arg) => {
+    if (!arg || typeof arg !== "object" || seen.has(arg)) return;
+    const c = cls(arg);
+    if (c === "LeanColon") {
+      colons.push(arg);
+      return;
+    }
+    if (c === "LeanAssign") {
+      const lhs = arg.lhs ?? arg.args?.[0];
+      if (cls(lhs) === "LeanColon") colons.push(lhs);
+      return;
+    }
+    if (c === "LeanArgsIndented") {
+      seen.add(arg);
+      collectArg(arg.rhs ?? arg.args?.[1]);
+      return;
+    }
+    if (c === "LeanArgsSpaceSeparated" || c === "LeanArgsNewLineSeparated" || c === "LeanStatements") {
+      seen.add(arg);
+      for (const child of arg.args || []) collectArg(child);
+      return;
+    }
+    if (c === "LeanBrace" || c === "LeanParenthesis" || c === "LeanBracket") {
+      seen.add(arg);
+      collectArg(arg.arg ?? arg.args?.[0]);
+    }
+  };
+  collectArg(sig.colon?.lhs);
+  return colons;
+}
+
+function clearEnvName(env, name) {
+  env.propVars.delete(name);
+  env.predicateArity.delete(name);
+  env.dataVars.delete(name);
+}
+
+function defineBinder(env, name, typeNode) {
+  if (!name) return;
+  clearEnvName(env, name);
+  const type = stripExprWrapper(typeNode);
+  if (cls(type) === "LeanToken" && type.text === "Prop") {
+    env.propVars.add(name);
+    return;
+  }
+  const arity = predicateTypeArity(type);
+  if (arity > 0) env.predicateArity.set(name, arity);
+  else env.dataVars.add(name);
+}
+
+function markPropAtoms(node, env) {
+  const n = stripExprWrapper(node);
+  if (!n || typeof n !== "object") return;
+  const c = cls(n);
+  if (c === "LeanToken") {
+    if (n.text && n.text !== "Prop" && n.text !== "Type" && n.text !== "Sort")
+      env.propVars.add(n.text);
+    return;
+  }
+  if (c === "Lean_rightarrow") {
+    markPropAtoms(n.lhs ?? n.args?.[0], env);
+    markPropAtoms(n.rhs ?? n.args?.[1], env);
+    return;
+  }
+  if (c === "Lean_lnot" || c === "LeanNot") {
+    markPropAtoms(n.arg ?? n.args?.[0], env);
+    return;
+  }
+  if (c === "Lean_land" || c === "Lean_lor" || c === "Lean_leftrightarrow") {
+    markPropAtoms(n.lhs ?? n.args?.[0], env);
+    markPropAtoms(n.rhs ?? n.args?.[1], env);
+    return;
+  }
+  if (isQuantifierNode(n)) {
+    markPropAtoms(n.scope ?? n.args?.[1], env);
+  }
+}
+
+function inferPropAtoms(node, env) {
+  const n = stripExprWrapper(node);
+  if (!n || typeof n !== "object") return;
+  const c = cls(n);
+  if (c === "Lean_rightarrow") {
+    inferPropAtoms(n.lhs ?? n.args?.[0], env);
+    inferPropAtoms(n.rhs ?? n.args?.[1], env);
+    return;
+  }
+  if (c === "Lean_lnot" || c === "LeanNot") {
+    markPropAtoms(n.arg ?? n.args?.[0], env);
+    return;
+  }
+  if (c === "Lean_land" || c === "Lean_lor" || c === "Lean_leftrightarrow") {
+    markPropAtoms(n.lhs ?? n.args?.[0], env);
+    markPropAtoms(n.rhs ?? n.args?.[1], env);
+    return;
+  }
+  if (isQuantifierNode(n)) {
+    inferPropAtoms(n.scope ?? n.args?.[1], env);
+  }
+}
+
+function buildLemmaEnv(sig) {
+  const env = { propVars: new Set(), predicateArity: new Map(), dataVars: new Set() };
+  const binders = signatureBinderColons(sig);
+  const entries = [];
+  for (const colon of binders) {
+    const names = collectBinderNames(colon.lhs ?? colon.args?.[0]);
+    const typeNode = colon.rhs ?? colon.args?.[1];
+    entries.push({ names, typeNode });
+    for (const name of names) defineBinder(env, name, typeNode);
+  }
+  for (const { typeNode } of entries) {
+    if (typeNode) inferPropAtoms(typeNode, env);
+  }
+  return env;
+}
+
+function cloneEnv(env) {
+  return {
+    propVars: new Set(env.propVars),
+    predicateArity: new Map(env.predicateArity),
+    dataVars: new Set(env.dataVars),
+  };
+}
+
+function bindQuantifierEnv(bound, env) {
+  const local = cloneEnv(env);
+  const visit = (node) => {
+    if (!node || typeof node !== "object") return;
+    const c = cls(node);
+    if (c === "LeanToken") {
+      defineBinder(local, node.text, null);
+      return;
+    }
+    if (c === "LeanColon") {
+      const names = collectBinderNames(node.lhs ?? node.args?.[0]);
+      const typeNode = node.rhs ?? node.args?.[1];
+      for (const name of names) defineBinder(local, name, typeNode);
+      return;
+    }
+    if (c === "LeanCond") {
+      visit(node.lhs ?? node.args?.[0]);
+      return;
+    }
+    if (c === "LeanAssign") {
+      visit(node.lhs ?? node.args?.[0]);
+      return;
+    }
+    if (c === "LeanParenthesis" || c === "LeanBrace" || c === "LeanBracket") {
+      const arg = node.arg ?? node.args?.[0];
+      if (cls(arg) === "LeanColon") {
+        visit(arg);
+        return;
+      }
+      visit(arg);
+      return;
+    }
+    if (c === "LeanArgsSpaceSeparated" || c === "LeanArgsNewLineSeparated" ||
+        c === "LeanArgsIndented" || c === "LeanStatements") {
+      for (const child of node.args || []) visit(child);
+    }
+  };
+  visit(bound);
+  return local;
+}
+
+function isPropApplication(node, env) {
+  const args = (node.args || []).filter((a) => {
+    const c = cls(a);
+    return c && c !== "LeanCaret" && c !== "LeanLineComment";
+  });
+  const head = stripExprWrapper(args[0]);
+  if (!head) return false;
+  let headName = null;
+  if (cls(head) === "LeanToken") headName = head.text;
+  else if (cls(head) === "LeanProperty" && cls(head.lhs) === "LeanToken" && cls(head.rhs) === "LeanToken")
+    headName = `${head.lhs.text}.${head.rhs.text}`;
+  if (headName && env.predicateArity.has(headName)) {
+    const arity = env.predicateArity.get(headName);
+    return args.length - 1 >= arity;
+  }
+  try {
+    if (typeof node.isProp === "function" && node.isProp({}) === true) return true;
+  } catch {
+    // parser isProp expects declaration vars; the local env above is authoritative
+  }
+  return false;
+}
+
+function isPropNode(rawNode, env) {
+  const node = stripExprWrapper(rawNode);
+  if (!node || typeof node !== "object") return false;
+  const c = cls(node);
+  if (c === "LeanToken") {
+    const text = node.text || "";
+    if (env.dataVars.has(text)) return false;
+    if (env.propVars.has(text)) return true;
+    return KNOWN_PROP_TOKENS.has(text);
+  }
+  if (c === "Lean_rightarrow") {
+    return isPropNode(node.lhs ?? node.args?.[0], env) &&
+      isPropNode(node.rhs ?? node.args?.[1], env);
+  }
+  if (isQuantifierNode(node)) return true;
+  if (LOGICAL_CONNECTIVES.has(c)) return true;
+  if (c === "LeanArgsSpaceSeparated") return isPropApplication(node, env);
+  if (c === "LeanProperty") {
+    try {
+      if (typeof node.isProp === "function" && node.isProp({}) === true) return true;
+    } catch {
+      // fall through
+    }
+    return false;
+  }
+  if (c === "LeanColon") return isPropNode(node.rhs ?? node.args?.[1], env);
+  try {
+    if (typeof node.isProp === "function" && node.isProp({}) === true) return true;
+  } catch {
+    // fall through
+  }
+  return false;
+}
+
+function setArrowPathToken(node, token) {
+  Object.defineProperty(node, "pathToken", {
+    value: token,
+    configurable: true,
+    enumerable: false,
+  });
+}
+
+function classifyExpression(node, env, propContext, seen) {
+  if (!node || typeof node !== "object" || seen.has(node)) return;
+  seen.add(node);
+  const c = cls(node);
+  if (c === "LeanLineComment" || c === "LeanCaret") return;
+  if (c === "Lean_rightarrow") {
+    const lhs = node.lhs ?? node.args?.[0];
+    const rhs = node.rhs ?? node.args?.[1];
+    const isImp = propContext || (isPropNode(lhs, env) && isPropNode(rhs, env));
+    setArrowPathToken(node, isImp ? "Imp" : "Function");
+    classifyExpression(lhs, env, isImp, seen);
+    classifyExpression(rhs, env, isImp, seen);
+    return;
+  }
+  if (LOGICAL_CONNECTIVES.has(c)) {
+    for (const child of meaningfulChildren(node)) classifyExpression(child, env, true, seen);
+    return;
+  }
+  if (isQuantifierNode(node)) {
+    const bound = node.bound ?? node.args?.[0];
+    const scope = node.scope ?? node.args?.[1];
+    classifyExpression(bound, env, false, seen);
+    const localEnv = bindQuantifierEnv(bound, env);
+    classifyExpression(scope, localEnv, true, seen);
+    return;
+  }
+  if (c === "LeanParenthesis" || c === "LeanBrace" || c === "LeanBracket") {
+    const arg = node.arg ?? node.args?.[0];
+    classifyExpression(arg, env, propContext, seen);
+    return;
+  }
+  if (c === "LeanStatements" || c === "LeanArgsNewLineSeparated" || c === "LeanArgsIndented") {
+    for (const child of meaningfulChildren(node)) classifyExpression(child, env, propContext, seen);
+    return;
+  }
+  if (c === "LeanColon") {
+    const lhs = node.lhs ?? node.args?.[0];
+    const rhs = node.rhs ?? node.args?.[1];
+    classifyExpression(lhs, env, false, seen);
+    classifyExpression(rhs, env, false, seen);
+    return;
+  }
+  for (const child of node.args || []) classifyExpression(child, env, false, seen);
+}
+
+function annotateLemmaArrows(sig, givens) {
+  const env = buildLemmaEnv(sig);
+  const seen = new Set();
+  const conclusion = conclusionNode(sig.colon);
+  if (conclusion) inferPropAtoms(conclusion, env);
+  for (const given of givens) {
+    if (given?.typeNode) inferPropAtoms(given.typeNode, env);
+  }
+  if (conclusion) classifyExpression(conclusion, env, false, seen);
+  for (const given of givens) {
+    if (given?.typeNode) classifyExpression(given.typeNode, env, false, seen);
+  }
 }
 
 const EXPRESSION_RELATIONS = new Map([
@@ -531,6 +897,7 @@ function isRealPathToken(token) {
 /** Suggest a dotted lemma path using the base and plural expression DAGs. */
 export function suggestExpressionPath(filePath, lemmaName, options = {}) {
   const { sig, section, givens } = readPathSignature(filePath, lemmaName, options);
+  annotateLemmaArrows(sig, givens);
   const conclusion = conclusionNode(sig.colon);
   if (!conclusion) throw new Error("Could not find the lemma conclusion");
   const implyParts = (splitTopConjunction(conclusion, true) ?? [conclusion]).map((node) => {

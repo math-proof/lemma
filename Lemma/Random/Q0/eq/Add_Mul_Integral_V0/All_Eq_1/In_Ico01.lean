@@ -1,6 +1,6 @@
 import Theorem.Probability.CondExpectation
 import Lemma.Kernel.Integral.eq.Integral_Integral.of.Integrable_Bind
-import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 import Lemma.Random.Integral.eq.Integral_ArgsIndentedSMul_Integral.All_LeNorm.StronglyMeasurable
 import Lemma.Random.MeasurableWkd.All_MeasurableFun_Prob
 import Lemma.Random.MEq_Clip.of.All_Eq.All_EqWithDensity
@@ -360,7 +360,7 @@ private lemma main
       else
         simp [G, hh]
     have hmark :=
-      All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+      All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
         (M := M) hf hC θ k 0 hG hCG
     have hGapp : ∀ ω : ℕ → ℝ × 𝒮 × 𝒜,
         G (Preorder.frestrictLe (π := fun _ : ℕ => ℝ × 𝒮 × 𝒜) 0 ω) =

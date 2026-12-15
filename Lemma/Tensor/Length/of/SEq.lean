@@ -1,10 +1,4 @@
-import Theorem.SEq.IffSEqS
-import Theorem.SEq.SEq.Type
-import Theorem.SEq.SEq.SEq
-import Theorem.SEq.Eq_CastCongrArg_SymmLeft
-import Theorem.SEq.EqCastCongrArg_Left
-import Theorem.NotSEq.NotSEq
-import Theorem.NotHEq.NotHEq
+import Notation.Logic.SEq
 import Lemma.Tensor.Length.of.Eq
 open Tensor
 
@@ -20,6 +14,16 @@ private lemma main
 -- proof
   apply Length.of.Eq h.left
 
+@[path]
+private lemma ndarray
+  {X : NDArray α s}
+  {Y : NDArray α s'}
+-- given
+  (h : X ≃ Y) :
+-- imply
+  X.length = Y.length := by
+-- proof
+  apply Length.of.Eq.ndarray h.left X Y
 
 @[path]
 private lemma shape
@@ -32,6 +36,17 @@ private lemma shape
 -- proof
   rw [h.left]
 
+@[path]
+private lemma ndarray_shape
+  {X : NDArray α s}
+  {Y : NDArray α s'}
+-- given
+  (h : X ≃ Y) :
+-- imply
+  s.length = s'.length := by
+-- proof
+  rw [h.left]
+
 
 -- created on 2025-06-24
--- updated on 2026-10-26
+-- updated on 2026-12-15

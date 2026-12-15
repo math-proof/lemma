@@ -1,5 +1,5 @@
 import Mathlib.Probability.ConditionalExpectation
-import Lemma.Random.IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable
+import Lemma.Random.IndepJoint.All_Imp_ImpMeasurableSet_Imp_Eq_Mul.Measurable.Measurable.Measurable
 import Notation.Probability.JointRv
 open ProbabilityTheory MeasureTheory Random
 open scoped ProbabilityTheory
@@ -19,7 +19,7 @@ private lemma main
 -- imply
   (x, y) ⟂ᵢ[π] z := by
 -- proof
-  refine IndepJoint.All_FunctionMeasurableSet_Function_Function_Eq_Mul.Measurable.Measurable.Measurable mx my mz ?_
+  refine IndepJoint.All_Imp_ImpMeasurableSet_Imp_Eq_Mul.Measurable.Measurable.Measurable mx my mz ?_
   have hmz := mz.comap_le
   have hmxle := mx.comap_le
   have hmyle := my.comap_le

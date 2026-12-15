@@ -100,7 +100,7 @@ def markRandomVariable (leanType : Lean.Expr) (type : Expr) : MetaM Expr := do
       let codMeas? ← try? (Lean.Meta.synthInstance
         (← Lean.Meta.mkAppM `MeasurableSpace #[codomain]))
       if codMeas?.isSome then
-        return .Basic (.ExprWithAttr (.Lean_operatorname `RandomVariable)) [type] type.level
+        return .Basic (.ExprWithAttr (.LeanOperatorname `RandomVariable)) [type] type.level
       else
         return type
     else
@@ -318,7 +318,7 @@ cond = {← ppExpr cond}
           return arg
       | `DFunLike.coe =>
         if let const (.ident name) :: args@(.cons ..) := args then
-          return Basic (.ExprWithAttr (.Lean_operatorname name)) args level
+          return Basic (.ExprWithAttr (.LeanOperatorname name)) args level
         -- local FunLike carrier (e.g. `μ s` for a local `μ : Measure α`):
         -- render as plain function application instead of the raw class name
         if let sym@(Symbol _ _) :: args@(.cons ..) := args then
@@ -413,7 +413,7 @@ cond = {← ppExpr cond}
               return ← construct_ite e body binders subject values
       | _ =>
         pure ()
-    | .ExprWithAttr (.Lean_operatorname name) =>
+    | .ExprWithAttr (.LeanOperatorname name) =>
       if args == [] then
         return const (Constant.ident name)
     | .BinaryInfix ⟨op⟩ =>

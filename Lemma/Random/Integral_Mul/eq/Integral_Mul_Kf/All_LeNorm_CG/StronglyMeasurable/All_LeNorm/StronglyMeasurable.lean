@@ -1,4 +1,4 @@
-import Lemma.Random.All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+import Lemma.Random.All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
 open MeasureTheory ProbabilityTheory PolicyGradient PolicyGradient.Model Random Finset
 
 
@@ -22,7 +22,7 @@ private lemma main
 -- imply
   ∫ ω, G (ω t) * f (ω (t + j)) ∂(M θ) = ∫ ω, G (ω t) * M.Kf θ f j (ω t) ∂(M θ) :=
 -- proof
-  All_FunctionStronglyMeasurable_All_FunctionAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
+  All_ImpStronglyMeasurable_All_ImpAll_LeNorm_CGEqIntegralS_Mul.All_LeNorm.StronglyMeasurable
     (M := M) h₀ h₁ θ j t
     (G := fun h => G (h ⟨t, mem_Iic.2 le_rfl⟩))
     (h₂.comp_measurable (measurable_pi_apply _)) (CG := C₀) (fun _ => h₃ _)

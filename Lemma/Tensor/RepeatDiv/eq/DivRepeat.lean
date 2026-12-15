@@ -9,13 +9,26 @@ private lemma main
 -- given
   (X : Tensor α s)
   (B : Tensor α [])
-  (dim : Fin s.length)
+  (d : Fin s.length)
   (n : ℕ) :
 -- imply
-  (X / B).repeat dim n = X.repeat dim n / B :=
+  (X / B).repeat d n = X.repeat d n / B :=
 -- proof
-  RepeatBFn.eq.BFnRepeat (· / ·) X B dim n
+  RepeatBFn.eq.BFnRepeat (· / ·) X B d n
+
+@[path]
+private lemma ndarray
+  [Div α]
+-- given
+  (X : NDArray α s)
+  (B : NDArray α [])
+  (d : Fin s.length)
+  (n : ℕ) :
+-- imply
+  (X / B).repeat d n = X.repeat d n / B :=
+-- proof
+  RepeatBFn.eq.BFnRepeat.ndarray (· / ·) X B d n
 
 
 -- created on 2026-08-12
--- updated on 2026-11-21
+-- updated on 2026-12-15

@@ -1,5 +1,5 @@
 import Notation.Data.Int.Integers
-import Lemma.Bool.Imp.of.Cond
+import Lemma.Bool.Imp.Cond
 import Lemma.Int.FDiv.eq.Ite__Ite__Ite__Ite__Ite
 open Bool Int
 
@@ -27,9 +27,9 @@ private lemma main
   intro h
   rw [h]
   norm_num
-  apply Imp.of.Cond
+  apply Imp.Cond
   apply FDiv.eq.Ite__Ite__Ite__Ite__Ite
 
 
 -- created on 2025-03-21
--- updated on 2025-03-27
+-- updated on 2026-12-15

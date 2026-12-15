@@ -8,7 +8,7 @@
             <input type=hidden name=set_option :value=JSON.stringify(set_option) />
             <input type=hidden name=date :value=JSON.stringify(date) />
             <preamble v-for="lean, index in self.preamble" :lean=lean :index=index />
-            <lemma v-for="row, index in self.lemma" :comment=row.comment :attribute=row.attribute :accessibility=row.accessibility :name=row.name :instImplicit=row.instImplicit :strictImplicit=row.strictImplicit :implicit=row.implicit :explicit=row.explicit :given=row.given :default=row.default :imply=row.imply :proof=row.proof :index=index />
+            <lemma v-for="row, index in self.lemma" :comment=row.comment :attribute=row.attribute :accessibility=row.accessibility :name=row.name :instImplicit=row.instImplicit :strictImplicit=row.strictImplicit :implicit=row.implicit :explicit=row.explicit :given=row.given :default=row.default :imply=row.imply :proof=row.proof :proofOpen="!!self.proofOpen[index]" :index=index />
         </form>
 
         <template v-if="meta.error.length != 0">
@@ -219,6 +219,7 @@ const self = new Vue({
             }
         };
         return {
+            proofOpen: (this.lemma || []).map(row => !!(row && row.proof)),
         	renderLean: [],
             refresh: false,
             action: '',
@@ -394,10 +395,6 @@ const self = new Vue({
             this.echo(module).catch(err => console.error('[echo]', err));
         }
 
-        // Start proof fetch before #anchor so regexp2indices can see proof text.
-        if (this.lemma.any(lemma => !lemma.proof))
-            this.fetch_proof(module).catch(err => console.error('[fetch_proof]', err));
-
         var {hash} = location;
         if (hash) {
             hash = hash.slice(1).decodeURI();
@@ -437,21 +434,10 @@ where
                 this.highlight(line, col, info);
         }
         if (sorry.length) {
-            var sorryRegexp = /(?<!^ *--.*)\bsorry\b/;
-            var [...indices] = this.regexp2indices(sorryRegexp, false, false);
-            for (var [err, index] of zip(sorry, indices)) {
-                var line = this.indices2line(index);
-                var offset = index.pop();
-                var code = getitem(this.lemma, ...index);
-                var m = code.lean.split('\n')[offset].match(sorryRegexp);
-                if (m)
-                    col = m.index;
-                this.highlight(line, col, err.info);
-                err.line = line;
-                err.col = col;
-            }
+            this._sorryErrors = sorry;
+            this.highlight_sorry_errors();
         }
-        else if (!hash && !this.lemma.any(lemma => !lemma.proof))
+        else if (!hash)
             this.focus_main_proof_when_ready();
     },
 
@@ -574,7 +560,7 @@ order by depth desc`);
                 var section = formula[2];
                 var latexId = formula[3] != null ? parseInt(formula[3]) : 0;
                 var found = this.lemma?.[lemmaIndex];
-                if (!found || (section === "proof" && !found.proof)) {
+                if (!found) {
                     if (tries < 120) {
                         this.$nextTick(() => {
                             requestAnimationFrame(() => this.apply_location_hash(tries + 1));
@@ -582,6 +568,19 @@ order by depth desc`);
                         return true;
                     }
                     return false;
+                }
+                if (section === "proof") {
+                    if (tries === 0)
+                        this.demand_proof(lemmaIndex);
+                    if (!found.proof) {
+                        if (tries < 120) {
+                            this.$nextTick(() => {
+                                requestAnimationFrame(() => this.apply_location_hash(tries + 1));
+                            });
+                            return true;
+                        }
+                        return false;
+                    }
                 }
                 return this.focus_formula(lemmaIndex, section, latexId);
             }
@@ -600,7 +599,9 @@ order by depth desc`);
             } else {
                 var [indices] = this.regexp2indices(linePart.replace(/\./g, "\\."));
                 if (!indices) {
-                    // Proof may still be loading (fetch_proof) or about to remount (echo).
+                    // Proof text may hold the anchor; demand it rather than scanning on load.
+                    if (tries === 0 && this.lemma.any(l => !l.proof))
+                        this.fetch_proof(this.module).catch(err => console.error('[fetch_proof]', err));
                     if (tries < 120 && this.lemma.any(l => !l.proof)) {
                         this.$nextTick(() => {
                             requestAnimationFrame(() => this.apply_location_hash(tries + 1));
@@ -609,6 +610,8 @@ order by depth desc`);
                     }
                     return false;
                 }
+                if (indices[1] === 'proof')
+                    this.demand_proof(indices[0]);
                 line = this.indices2line(indices);
                 var offset = indices[indices.length - 1];
                 var leanNode = getitem(this.lemma, ...indices.slice(0, -1));
@@ -656,8 +659,10 @@ order by depth desc`);
                 switch (attr) {
                 case 'proof':
                     var a = this.$el.querySelectorAll('a[title="caller hierarchy"]')[index];
+                    if (a) {
                         a.focus();
                         this.select_span(a.firstChild);
+                    }
                     break;
                 case 'given':
                     var span = this.$el.querySelector(`span.green[data-clipboard-text][index="${index}"]`);
@@ -1197,7 +1202,10 @@ where
         },
 
         select(indices, line, col, title, end) {
-            var text = getitem(this.lemma, ...indices).lean.split('\n')[line];
+            var item = getitem(this.lemma, ...indices);
+            if (!item || item.lean == null)
+                return false;
+            var text = item.lean.split('\n')[line];
             var cm = getitem(this.renderLean, ...indices);
             if (cm) {
                 if (end != null && end !== undefined) {
@@ -1574,14 +1582,50 @@ where
             }
         },
 
-        async fetch_proof(module) {
+        set_proof_open(index, open) {
+            var next = [...this.proofOpen];
+            next[index] = open;
+            this.proofOpen = next;
+        },
+
+        demand_proof(index) {
+            if (!this.proofOpen[index])
+                this.set_proof_open(index, true);
+            if (!this._proofFetched)
+                this.fetch_proof(this.module).catch(err => console.error('[fetch_proof]', err));
+        },
+
+        toggle_proof(index) {
+            var open = !this.proofOpen[index];
+            this.set_proof_open(index, open);
+            if (open && !this._proofFetched)
+                this.fetch_proof(this.module).catch(err => console.error('[fetch_proof]', err));
+        },
+
+        fetch_proof(module) {
+            if (this._proofFetched)
+                return Promise.resolve();
+            if (!this.lemma.any(lemma => !lemma.proof)) {
+                this._proofFetched = true;
+                return Promise.resolve();
+            }
+            if (!this._proofPromise) {
+                this._proofPromise = this.load_proof(module).finally(() => {
+                    this._proofPromise = null;
+                });
+            }
+            return this._proofPromise;
+        },
+
+        async load_proof(module) {
             var proofs = await form_post('request/proof', { module });
+            this._proofFetched = true;
             if (!proofs?.length)
                 return;
-            // Given and imply have already painted. Fill proof on the next frame.
+            // Given and imply have painted. Fill proof on the next frame.
             await new Promise((resolve) => requestAnimationFrame(resolve));
             for (var [i, proof] of enumerate(proofs)) {
-                if (proof)
+                if (proof && this.lemma[i])
                     this.lemma[i].proof = proof;
             }
             this.refresh = true;
@@ -1592,10 +1636,32 @@ where
                 requestAnimationFrame(() => {
                     if (location.hash)
                         this.apply_location_hash();
-                    else
-                        this.focus_main_proof_when_ready();
+                    this.highlight_sorry_errors();
                 });
             });
+        },
+
+        highlight_sorry_errors() {
+            var sorry = this._sorryErrors;
+            if (!sorry || !sorry.length)
+                return;
+            if (this.lemma.any(lemma => !lemma.proof))
+                return;
+            this._sorryErrors = null;
+            var sorryRegexp = /(?<!^ *--.*)\bsorry\b/;
+            var [...indices] = this.regexp2indices(sorryRegexp, false, false);
+            for (var [err, index] of zip(sorry, indices)) {
+                var line = this.indices2line(index);
+                var offset = index.pop();
+                var code = getitem(this.lemma, ...index);
+                var col = err.col;
+                var m = code?.lean?.split('\n')[offset]?.match(sorryRegexp);
+                if (m)
+                    col = m.index;
+                this.highlight(line, col, err.info);
+                err.line = line;
+                err.col = col;
+            }
         },
 
         focus_main_proof() {
@@ -1603,15 +1669,33 @@ where
             if (i < 0)
                 i = 0;
             var proofLean = getitem(this.renderLean, i, 'proof');
-            if (!proofLean)
+            if (proofLean) {
+                var attr = proofLean.by ? 'by' : (proofLean.calc ? 'calc' : null);
+                var step = attr ? proofLean[attr][0] : proofLean[0];
+                var cm = step?.editor;
+                if (!cm)
+                    return false;
+                cm.setCursor(0, 0);
+                cm.focus();
+                return true;
+            }
+            // Proof is collapsed: keep default focus on the main lemma and
+            // bring its visible editor into view without fetching proof.
+            var lemmaEl = this.$el?.querySelectorAll?.('div.lemma')?.[i];
+            if (!lemmaEl)
                 return false;
-            var attr = proofLean.by ? 'by' : (proofLean.calc ? 'calc' : null);
-            var step = attr ? proofLean[attr][0] : proofLean[0];
-            var cm = step?.editor;
-            if (!cm)
-                return false;
-            cm.setCursor(0, 0);
-            cm.focus();
+            var editor = document.activeElement?.closest?.('.cm-editor');
+            if (!editor || !lemmaEl.contains(editor)) {
+                var editors = lemmaEl.querySelectorAll('.cm-editor');
+                editor = editors.length ? editors[editors.length - 1] : null;
+                if (!editor && !this.$el.querySelector('.cm-editor'))
+                    return false;
+                var content = editor?.querySelector('.cm-content');
+                if (content && typeof content.focus === 'function')
+                    content.focus({ preventScroll: true });
+            }
+            var target = editor || lemmaEl.querySelector('button.transparent') || lemmaEl;
+            target.scrollIntoView({ block: 'center', inline: 'nearest' });
             return true;
         },
 

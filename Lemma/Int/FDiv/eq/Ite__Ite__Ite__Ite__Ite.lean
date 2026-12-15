@@ -5,7 +5,7 @@ import Lemma.Nat.NotLe.is.Gt
 import Lemma.Bool.Eq_Ite.Eq.NotAnd
 import Lemma.Bool.IffAndSAnd
 import Lemma.Nat.Gt.Lt.is.False
-import Lemma.Nat.Iff_True
+import Lemma.Bool.Iff_True
 import Lemma.Nat.Eq.is.False.of.Lt
 import Lemma.Nat.Gt.is.False.of.Lt
 import Lemma.Nat.Sub.eq.AddNeg

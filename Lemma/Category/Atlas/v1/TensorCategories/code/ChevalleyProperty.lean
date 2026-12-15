@@ -1,188 +1,147 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+module
+public import Structure.v1.Atlas.TensorCategories.code.ChevalleyProperty.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open CategoryTheory MonoidalCategory CategoryTheory.Limits
 
-
-namespace CategoryTheory
 
 /--
 [LoewyLengthData.loewyLength_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma LoewyLengthData.loewyLength_spec
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  {LD : LoewyLengthData C}
+private lemma main
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C]
+  {L : LoewyLengthData C}
   {X : C} :
 -- imply
-  LD.hasSemisimpleFiltration X (LD.loewyLength X) :=
+  L.hasSemisimpleFiltration X (L.loewyLength X) :=
 -- proof
-  @Nat.find_spec _ (LD.hasSemisimpleFiltration_dec X)
-    (LD.hasSemisimpleFiltration_exists X)
-
-end CategoryTheory
-
-namespace CategoryTheory
+  @Nat.find_spec _ (L.hasSemisimpleFiltration_dec X)
+    (L.hasSemisimpleFiltration_exists X)
 
 /--
 [LoewyLengthData.loewyLength_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma LoewyLengthData.loewyLength_le
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  {LD : LoewyLengthData C}
+private lemma loewyLength_le_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C]
+  {L : LoewyLengthData C}
   {X : C}
   {n : ℕ}
 -- given
-  (h : LD.hasSemisimpleFiltration X n) :
+  (h : L.hasSemisimpleFiltration X n) :
 -- imply
-  LD.loewyLength X ≤ n :=
+  L.loewyLength X ≤ n :=
 -- proof
-  @Nat.find_le _ _ (LD.hasSemisimpleFiltration_dec X)
-    (LD.hasSemisimpleFiltration_exists X) h
-
-end CategoryTheory
-
-namespace CategoryTheory
+  @Nat.find_le _ _ (L.hasSemisimpleFiltration_dec X)
+    (L.hasSemisimpleFiltration_exists X) h
 
 /--
 [LoewyLengthData.loewyLength_pos](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma LoewyLengthData.loewyLength_pos
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  {LD : LoewyLengthData C}
+private lemma loewyLength_pos_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C]
+  {L : LoewyLengthData C}
   {X : C} :
 -- imply
-  1 ≤ LD.loewyLength X :=
+  L.loewyLength X ≥ 1 :=
 -- proof
-  LD.hasSemisimpleFiltration_pos X _ (LD.loewyLength_spec X)
-
-end CategoryTheory
-
-namespace CategoryTheory
+  L.hasSemisimpleFiltration_pos X _ (main (L := L) (X := X))
 
 /--
 [LoewyLengthData.loewyLength_tensor_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma LoewyLengthData.loewyLength_tensor_le
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  [hChev : HasChevalleyProperty C]
-  {LD : LoewyLengthData C}
+private lemma loewyLength_tensor_le_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C] [HasChevalleyProperty C]
+  {L : LoewyLengthData C}
   {X Y : C} :
 -- imply
-  LD.loewyLength (X ⊗ Y) ≤ LD.loewyLength X + LD.loewyLength Y - 1 := by
+  L.loewyLength (X ⊗ Y) ≤ L.loewyLength X + L.loewyLength Y - 1 := by
 -- proof
-  have hX := LD.loewyLength_spec X
-  have hY := LD.loewyLength_spec Y
-  have hXpos := LD.loewyLength_pos X
-  have hYpos := LD.loewyLength_pos Y
-  let fX := LD.toFiltration X _ hX
-  let fY := LD.toFiltration Y _ hY
+  have hX := main (L := L) (X := X)
+  have hY := main (L := L) (X := Y)
+  have hXpos := loewyLength_pos_aux (L := L) (X := X)
+  have hYpos := loewyLength_pos_aux (L := L) (X := Y)
+  let fX := L.toFiltration X _ hX
+  let fY := L.toFiltration Y _ hY
   obtain ⟨candidateGP, hdecomp, hvalid⟩ :=
-    LD.filtration_tensor X Y _ _ hXpos hYpos fX fY
-  have hss : ∀ r, IsSemisimpleObject C (candidateGP r) := by
-    intro r
-    obtain ⟨k, pairs, hb, hpairs_are_tensors, ⟨iso_r⟩⟩ := hdecomp r
-    have hpairs_ss : ∀ p, IsSemisimpleObject C (pairs p) := by
-      intro p
-      obtain ⟨i, j, heq⟩ := hpairs_are_tensors p
-      rw [heq]
-      exact hChev.tensor_semisimple _ _
-        (fX.gradedPiece_semisimple i) (fY.gradedPiece_semisimple j)
-    exact isSemisimpleObject_of_iso iso_r (LD.semisimple_biproduct pairs hb hpairs_ss)
-  exact LD.loewyLength_le _ _ (hvalid hss)
-
-end CategoryTheory
-
-namespace CategoryTheory
+    L.filtration_tensor X Y _ _ hXpos hYpos fX fY
+  apply loewyLength_le_aux (L := L) (X := X ⊗ Y)
+  apply hvalid
+  intro r
+  obtain ⟨k, pairs, hb, hpairs_are_tensors, ⟨iso_r⟩⟩ := hdecomp r
+  apply isSemisimpleObject_of_iso (i := iso_r)
+  apply L.semisimple_biproduct pairs hb
+  intro p
+  obtain ⟨i, j, heq⟩ := hpairs_are_tensors p
+  rw [heq]
+  exact HasChevalleyProperty.tensor_semisimple _ _
+    (fX.gradedPiece_semisimple i) (fY.gradedPiece_semisimple j)
 
 /--
 [LoewyLengthData.loewyLength_tensor_le'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma LoewyLengthData.loewyLength_tensor_le'
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  [HasChevalleyProperty C]
-  {LD : LoewyLengthData C}
+private lemma loewyLength_tensor_le_prime_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C] [HasChevalleyProperty C]
+  {L : LoewyLengthData C}
   {X Y : C} :
 -- imply
-  LD.loewyLength (X ⊗ Y) + 1 ≤ LD.loewyLength X + LD.loewyLength Y := by
+  L.loewyLength (X ⊗ Y) + 1 ≤ L.loewyLength X + L.loewyLength Y := by
 -- proof
-  have h := LD.loewyLength_tensor_le X Y
-  have hX := LD.loewyLength_pos X
-  have hY := LD.loewyLength_pos Y
+  have h := loewyLength_tensor_le_aux (L := L) (X := X) (Y := Y)
+  have hX := loewyLength_pos_aux (L := L) (X := X)
+  have hY := loewyLength_pos_aux (L := L) (X := Y)
   omega
-
-end CategoryTheory
-
-namespace CategoryTheory
 
 /--
 [Proposition_1_31_3](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma Proposition_1_31_3
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  [HasChevalleyProperty C]
-  {LD : LoewyLengthData C}
+private lemma proposition_1_31_3_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C] [HasChevalleyProperty C]
+  {L : LoewyLengthData C}
   {X Y : C} :
 -- imply
-  LD.loewyLength (X ⊗ Y) ≤ LD.loewyLength X + LD.loewyLength Y - 1 :=
+  L.loewyLength (X ⊗ Y) ≤ L.loewyLength X + L.loewyLength Y - 1 :=
 -- proof
-  LD.loewyLength_tensor_le X Y
-
-end CategoryTheory
-
-namespace CategoryTheory
+  loewyLength_tensor_le_aux (L := L) (X := X) (Y := Y)
 
 /--
 [pointed_coradicalFiltration_isHopfAlgebraFiltration](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ChevalleyProperty.lean)
 -/
 @[path]
-lemma pointed_coradicalFiltration_isHopfAlgebraFiltration
-  {C : Type u}
-  [Category.{v} C]
-  [MonoidalCategory C]
-  [HasZeroMorphisms C]
-  {C}
-  [hChev : HasChevalleyProperty C]
-  {LD : LoewyLengthData C} :
+private lemma pointed_coradicalFiltration_isHopfAlgebraFiltration_aux
+  {C : Type u} [Category.{v} C] [MonoidalCategory C] [HasZeroMorphisms C] [HasChevalleyProperty C]
+  {L : LoewyLengthData C} :
 -- imply
-  IsHopfAlgebraFiltration C LD where filtration_tensor_compat := by
+  IsHopfAlgebraFiltration C L := by
 -- proof
-  intro X Y i j hi hj
-  have h := LD.loewyLength_tensor_le X Y
-  have hX := LD.loewyLength_pos X
-  have hY := LD.loewyLength_pos Y
-  omega
+    constructor
+    intro X Y i j hi hj
+    have h := loewyLength_tensor_le_aux (L := L) (X := X) (Y := Y)
+    have hX := loewyLength_pos_aux (L := L) (X := X)
+    have hY := loewyLength_pos_aux (L := L) (X := Y)
+    omega
 
-end CategoryTheory
+
+public abbrev CategoryTheory.LoewyLengthData.loewyLength_spec := @main
+
+public abbrev CategoryTheory.LoewyLengthData.loewyLength_le := @loewyLength_le_aux
+
+public abbrev CategoryTheory.LoewyLengthData.loewyLength_pos := @loewyLength_pos_aux
+
+public abbrev CategoryTheory.LoewyLengthData.loewyLength_tensor_le := @loewyLength_tensor_le_aux
+
+public abbrev CategoryTheory.LoewyLengthData.loewyLength_tensor_le' := @loewyLength_tensor_le_prime_aux
+
+public abbrev CategoryTheory.Proposition_1_31_3 := @proposition_1_31_3_aux
+
+public abbrev CategoryTheory.pointed_coradicalFiltration_isHopfAlgebraFiltration :=
+  @pointed_coradicalFiltration_isHopfAlgebraFiltration_aux
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-15

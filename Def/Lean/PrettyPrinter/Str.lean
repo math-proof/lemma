@@ -178,8 +178,8 @@ def Expr.strFormat : Expr → String
 
     | .ExprWithAttr op =>
       match op with
-      | .Lean_function _
-      | .Lean_operatorname _ =>
+      | .LeanFunction _
+      | .LeanOperatorname _ =>
         let args := args.map fun arg =>
           if func.priority ≥ arg.priority then
             "(%s)"
@@ -226,7 +226,7 @@ def Expr.strFormat : Expr → String
             s!"{obj}.{attr} {args}"
           else
             opStr
-      | .Lean_typeclass _ =>
+      | .LeanTypeclass _ =>
         let args := args.map fun arg =>
           if func.priority ≥ arg.priority then
             "(%s)"

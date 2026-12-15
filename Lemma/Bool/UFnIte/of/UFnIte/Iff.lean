@@ -1,4 +1,4 @@
-import Lemma.Bool.Ite.of.Iff
+import Lemma.Bool.Ite.Iff
 open Bool
 
 
@@ -21,7 +21,8 @@ private lemma main
   else
     f b) :=
 -- proof
-  (Ite.of.Iff h₀) ▸ h₁
+  Ite.Iff h₀ ▸ h₁
 
 
 -- created on 2018-07-20
+-- updated on 2026-12-15

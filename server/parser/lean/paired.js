@@ -914,9 +914,19 @@ export class LeanParenthesis extends LeanPairedGroup {
             p.parent.lhs === p && p.parent.parent instanceof L.Lean_fun
         ) return false;
         // A declaration telescope `(A : T)` sits in `name (A : T) : …`. That is a
-        // binder, not a function argument, so the type stays.
-        if (p instanceof L.LeanArgsSpaceSeparated && p.parent instanceof L.LeanColon && p.parent.lhs === p)
-            return false;
+        // binder, not a function argument, so the type stays. The signature colon
+        // belongs to a declaration header (`:=`, `where`, or equation arms); a
+        // term ascription `(f … (arg : T) : U)` has its colon inside a parenthesis.
+        const signature = p.parent?.parent;
+        if (
+            p instanceof L.LeanArgsSpaceSeparated &&
+            p.parent instanceof L.LeanColon &&
+            p.parent.lhs === p &&
+            ((signature instanceof L.LeanAssign && signature.lhs === p.parent) ||
+                (signature instanceof L.LeanWhere && signature.lhs === p.parent) ||
+                (signature instanceof L.LeanDeclarationEquations &&
+                    signature.args?.[0] === p.parent))
+        ) return false;
         // A two-sided slice `a[(lo : ℕ):(hi : ℕ)]`: both endpoint casts are
         // redundant because the slice bounds already have the expected type.
         // Only direct endpoints of the Get's slice colon qualify; binders and
@@ -937,6 +947,11 @@ export class LeanParenthesis extends LeanPairedGroup {
             // `(e : T)` continued on a new line is the LHS of the indented
             // application/operator chain (`LeanArgsIndented`), not a binder.
             (p instanceof L.LeanArgsIndented && p.lhs === this) ||
+            // `(Matrix.hstack … : T)\n  / d`: a line of a `def` / `let` body
+            // (`LeanArgsNewLineSeparated` as the assignment RHS), not a binder.
+            (p instanceof L.LeanArgsNewLineSeparated &&
+                p.parent instanceof L.LeanAssign &&
+                p.parent.rhs === p) ||
             p instanceof L.LeanGet ||
             p instanceof L.LeanGetElemQue ||
             p instanceof L.LeanGetElemQuote ||

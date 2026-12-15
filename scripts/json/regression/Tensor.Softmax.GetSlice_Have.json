@@ -1,0 +1,52 @@
+{
+  "lean": "z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega)[l ⊓ n - 1:l ⊓ n - 1 + u ⊓ n]",
+  "regex": [
+    "Get__(Slice(Sub(Min__)(1))(Add(Sub(Min__)(1))(Min__)))"
+  ],
+  "suggestion": [
+    "Get"
+  ],
+  "json": {
+    "Get": [
+      "$1",
+      "$2",
+      {
+        "Slice": [
+          {
+            "Sub": [
+              {
+                "Min": [
+                  "$3",
+                  "$4"
+                ]
+              },
+              "1"
+            ]
+          },
+          {
+            "Add": [
+              {
+                "Sub": [
+                  {
+                    "Min": [
+                      "$3",
+                      "$4"
+                    ]
+                  },
+                  "1"
+                ]
+              },
+              {
+                "Min": [
+                  "$5",
+                  "$4"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "f₁[f₂, (f₃ ⊓ f₄ - 1) : (f₃ ⊓ f₄ - 1 + (f₅ ⊓ f₄))]"
+}

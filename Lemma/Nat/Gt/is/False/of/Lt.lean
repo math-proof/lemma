@@ -1,6 +1,6 @@
 import Lemma.Nat.Le.of.Lt
 import Lemma.Nat.NotGt.of.Le
-import Lemma.Nat.Iff_False.Not
+import Lemma.Bool.Iff_False.Not
 open Bool Nat
 
 

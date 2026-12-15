@@ -10,7 +10,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.AlgebraicGeometryI.code.DimensionProduct
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionProduct
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DimensionProduct
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NakayamaApplications
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.NakayamaApplications
 public import Instance.v1.Atlas.AlgebraicGeometryI.code.Lec2AlgebraicVariety

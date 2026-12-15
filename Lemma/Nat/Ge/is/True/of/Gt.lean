@@ -1,4 +1,4 @@
-import Lemma.Nat.Iff_True
+import Lemma.Bool.Iff_True
 import Lemma.Nat.Ge.of.Gt
 open Bool Nat
 

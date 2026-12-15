@@ -1,4 +1,4 @@
-import Lemma.Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable
+import Lemma.Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable
 import Lemma.Random.SinglePSpacePi.Measurable
 import Lemma.Random.Prob_Cond.eq.Div.SinglePSpacePi
 import Notation.Probability.JointRv
@@ -43,7 +43,7 @@ private lemma main
     SinglePSpacePi.Measurable (hy.prodMk hz)
   have hPxz : SinglePSpace π (x, z) :=
     SinglePSpacePi.Measurable (hx.prodMk hz)
-  have h := All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable hx hy hz hPxyz h₀
+  have h := All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable hx hy hz hPxyz h₀
   simp only [hα, hβ, hγ, ae_count_iff] at h
   have h := h u v w
   have e₁ : ((y, z)) ⁻¹' {(v, w)} = y ⁻¹' {v} ∩ z ⁻¹' {w} := by

@@ -15,7 +15,7 @@ def Expr.priority : Expr → Nat
   | sort ..
   | const _ => 2048
   | Symbol .. => 2048
-  | Basic (.ExprWithAttr (.Lean_operatorname `id)) [e] _ => e.priority
+  | Basic (.ExprWithAttr (.LeanOperatorname `id)) [e] _ => e.priority
   | Basic op ..  => op.priority
   | Binder binder .. => binder.func.priority
 
@@ -29,7 +29,7 @@ def Expr.isEmpty : Expr → Bool
 
 /-- Shape argument of `Tensor α s`, if this node is that type. -/
 def Expr.tensorShape? : Expr → Option Expr
-  | Basic (.ExprWithAttr (.Lean_typeclass `Tensor)) args _ =>
+  | Basic (.ExprWithAttr (.LeanTypeclass `Tensor)) args _ =>
     match args with
     | [_, shape] => some shape
     | [shape] => some shape

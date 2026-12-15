@@ -149,7 +149,7 @@ public import Lemma.Fin.DegreeRothAuxTerm.lt.NatDegreeRothIntegralPolynomial.of.
 public import Lemma.Rat.NatDegreeRothIntegralPolynomial.Gt_0.of.IsAlgebraic
 public import Lemma.Nat.Add_1.le.Pow2.of.Gt_0
 public import Lemma.Fin.RothMvVanishesBelowAdd
-public import Theorem.Polynomial.Eval.of.RothMvIndex
+public import Lemma.Polynomial.Eval.of.RothMvIndex
 public import Lemma.Polynomial.DvdPowSubMulCDenXCNum
 public import Lemma.Fin.CoeffRothLastSlice.eq.CoeffRothLastIndex.of.RothMvIndex
 public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LtAbsSub_Div1RpowDen.All_Le_PowDen.Gt_0.Ge_0.All_Gt_0

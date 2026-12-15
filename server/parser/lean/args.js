@@ -109,35 +109,39 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
     }
 
     /**
-     * `A.hstack B` or `Tensor.hstack A B` → `[A, B]`.
+     * `A.hstack B` or `Tensor.hstack A B` → `[A, B]`. Named implicit arguments
+     * such as `(m := n)` on `Matrix.hstack` are not operands.
      * @returns {Lean[] | null}
      */
     hstackBlocks() {
         const func = this.args[0];
         if (!(func instanceof L.LeanProperty) || !(func.rhs instanceof L.LeanToken) || func.rhs.text !== 'hstack')
             return null;
-        if (this.args.length === 2) return [func.lhs, this.args[1]];
-        if (this.args.length === 3) return [this.args[1], this.args[2]];
+        const rest = this.args.slice(1).filter((arg) => !this.isNamedImplicitArg(arg));
+        if (rest.length === 1) return [func.lhs, rest[0]];
+        if (rest.length === 2) return rest;
         return null;
     }
 
     /**
      * Function head name and operands of a stack builder (`hstack` / `vstack`), in the bare (`hstack A B`), namespace
-     * (`Matrix.hstack A B`), or method (`A.hstack B`) form. Null when this
-     * application is not a stack builder.
+     * (`Matrix.hstack A B`), or method (`A.hstack B`) form. Named implicit arguments
+     * (`Matrix.hstack (m := n) (n := k) A B`) are skipped before matching the operands.
+     * Null when this application is not a stack builder.
      * @returns {{ name: string, operands: Lean[] } | null}
      */
     stackOperands() {
         const func = this.args[0];
+        const rest = this.args.slice(1).filter((arg) => !this.isNamedImplicitArg(arg));
         let name = null;
         let operands;
         if (func instanceof L.LeanToken) {
             name = func.text;
-            operands = this.args.slice(1);
+            operands = rest;
         } else if (func instanceof L.LeanProperty && func.rhs instanceof L.LeanToken) {
             name = func.rhs.text;
-            if (this.args.length === 2) operands = [func.lhs, this.args[1]];
-            else if (this.args.length === 3) operands = this.args.slice(1);
+            if (rest.length === 1) operands = [func.lhs, rest[0]];
+            else if (rest.length === 2) operands = rest;
             else return null;
         } else {
             return null;

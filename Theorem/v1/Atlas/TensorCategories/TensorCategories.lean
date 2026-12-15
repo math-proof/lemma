@@ -5,7 +5,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.AlgebrasInCategori
 public import Lemma.Category.Atlas.v1.TensorCategories.code.BasicMonoidalDefs
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Bimodule
 public import Lemma.Category.Atlas.v1.TensorCategories.code.Ch1Theorems
-public import Theorem.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ChevalleyProperty
 public import Lemma.Category.Atlas.v1.TensorCategories.code.CoalgebraBialgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.ComoduleDuals
 public import Theorem.Category.Atlas.v1.TensorCategories.code.CoradicalFiltration

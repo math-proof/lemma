@@ -1,10 +1,7 @@
 import Lemma.Bool.SEq.is.EqCast.of.Eq
-import Def.Data.Tensor.Prod
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.List.MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
 import Lemma.Tensor.DataSelect.as.FlattenGetSliceSplitAtData
-import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetGetSlice.eq.Get.of.GtGet.GtLength
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
@@ -14,8 +11,8 @@ open Bool Fin List Nat Tensor Vector
 
 @[path]
 private lemma main
+  {d : Fin s.length}
 -- given
-  (d : Fin s.length)
   (i : Fin s[d])
   (a : α) :
 -- imply
@@ -43,5 +40,36 @@ private lemma main
   rw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]
   simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
 
+@[path]
+private lemma ndarray
+  {s : List ℕ}
+  {d : Fin s.length}
+-- given
+  (i : Fin s[d])
+  (a : α) :
+-- imply
+  (⟨fun _ => a⟩ : NDArray α s).select d i = ⟨fun _ => a⟩ := by
+-- proof
+  apply congrArg NDArray.mk
+  funext j
+  have hflat : @Function.flatten
+    (Slice.length ⟨i.val, (s.take (d.val + 1)).prod, s[d]⟩ (s.take (d.val + 1)).prod)
+    (s.drop (d.val + 1)).prod α
+    (Function.getSliceFin
+      (@Function.splitAt s α (fun _ => a) (d.val + 1))
+      ⟨i.val, (s.take (d.val + 1)).prod, s[d]⟩) = fun _ => a := rfl
+  simp only [hflat]
+  have h_length_slice : (⟨i.val, (s.take (d.val + 1)).prod, s[d]⟩ : Slice).length
+    (s.take (d.val + 1)).prod * (s.drop (d.val + 1)).prod = (s.eraseIdx d).prod := by
+    simp
+    rw [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength]
+    grind
+  have hcast {m n : ℕ} (h : m = n) (j : Fin n) :
+    cast (congrArg (fun k => Fin k → α) h) (fun _ => a) j = a := by
+    cases h
+    rfl
+  exact hcast h_length_slice j
+
 
 -- created on 2025-12-01
+-- updated on 2026-12-15

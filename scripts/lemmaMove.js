@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { suggestExpressionPath } from './lemmaPath.js';
+import { compileLemmaSource, suggestExpressionPath } from './lemmaPath.js';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const searchRoots = ['Lemma', 'Theorem', 'Def', 'Abbrev', 'Structure', 'Instance', 'Initialize'];
@@ -305,14 +305,32 @@ function lakeBuild(target) {
   return { target, ok: result.status === 0, output };
 }
 
+function errorPathNormalizer(renamed) {
+  const toSlash = (value) => String(value).replaceAll('\\', '/');
+  const stripDot = (value) => toSlash(value).replace(/^(?:\.\/)+/, '');
+  if (!renamed) return stripDot;
+  const forms = (file) => new Set([
+    stripDot(file),
+    stripDot(path.resolve(root, file)),
+  ]);
+  const aliases = new Set([...forms(renamed.from), ...forms(renamed.to)]);
+  const canonical = stripDot(path.relative(root, path.resolve(root, renamed.to))) || stripDot(renamed.to);
+  return (file) => {
+    const normalized = stripDot(file);
+    return aliases.has(normalized) ? canonical : toSlash(file);
+  };
+}
+
 /** Error identity counts; line/column shifts in a merged file are not new errors. */
-function errorFingerprints(output) {
+export function errorFingerprints(output, renamed) {
+  const normalizePath = errorPathNormalizer(renamed);
   const errors = new Map();
   const add = (key) => errors.set(key, (errors.get(key) ?? 0) + 1);
   for (const line of String(output).split(/\r?\n/)) {
-    const located = /^(.*\.lean):\d+:\d+: error: (.*)$/.exec(line);
+    const located = /^(.*\.lean):\d+:\d+: error: (.*)$/.exec(line) ??
+      /^error: (.*\.lean):\d+:\d+: (.*)$/.exec(line);
     if (located) {
-      add(`${located[1].replaceAll(path.sep, '/')}: ${located[2]}`);
+      add(`${normalizePath(located[1])}: ${located[2]}`);
       continue;
     }
     if (/^error:/.test(line) && !/build failed/i.test(line)) add(line.trim());
@@ -321,7 +339,7 @@ function errorFingerprints(output) {
 }
 
 /** Every post error must have at least as many matching pre-existing occurrences. */
-function novelErrors(after, before) {
+export function novelErrors(after, before) {
   const remaining = new Map(before);
   const novel = [];
   for (const [error, count] of after) {
@@ -333,12 +351,214 @@ function novelErrors(after, before) {
   return novel;
 }
 
-function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage }) {
+const nodeType = (node) => node?.constructor?.name ?? '';
+const TRIVIA_TYPES = new Set(['LeanCaret', 'LeanLineComment', 'LeanBlockComment', 'LeanDocString']);
+const HEADER_WRAPPERS = new Set([
+  'LeanArgsIndented', 'LeanArgsSpaceSeparated', 'LeanArgsNewLineSeparated',
+  'LeanArgsCommaSeparated', 'LeanArgsCommaNewLineSeparated', 'LeanArgsSemicolonSeparated',
+  'LeanStatements', 'LeanParenthesis', 'LeanBracket', 'LeanBrace',
+]);
+const ATTRIBUTE_LIST_TYPES = new Set([
+  'LeanArgsIndented', 'LeanArgsNewLineSeparated', 'LeanArgsCommaSeparated',
+  'LeanArgsCommaNewLineSeparated', 'LeanArgsSemicolonSeparated',
+]);
+const ATTRIBUTE_BLOCK_TYPES = new Set([
+  'LeanArgsIndented', 'LeanArgsSpaceSeparated', 'LeanArgsNewLineSeparated',
+]);
+const DECLARATION_TYPES = new Set(['LeanLemma', 'LeanTheorem', 'LeanDef', 'LeanAbbrev']);
+const DECLARATION_KEYWORDS = new Set(['lemma', 'theorem', 'def', 'abbrev']);
+
+function isTriviaNode(node) {
+  if (!node || typeof node !== 'object') return true;
+  return TRIVIA_TYPES.has(nodeType(node)) ||
+    (typeof node.is_comment === 'function' && node.is_comment());
+}
+
+function quotedText(node) {
+  const inner = propertyText(node?.arg ?? node?.args?.[0]);
+  return inner == null ? null : `«${inner}»`;
+}
+
+function propertyText(node) {
+  const type = nodeType(node);
+  if (type === 'LeanToken') return node.text ?? null;
+  if (type === 'LeanProperty') {
+    const lhs = propertyText(node.lhs ?? node.args?.[0]);
+    const rhs = propertyText(node.rhs ?? node.args?.[1]);
+    if (lhs == null) return rhs;
+    if (rhs == null) return lhs;
+    return `${lhs}.${rhs}`;
+  }
+  if (type === 'LeanDoubleAngleQuotation') return quotedText(node);
+  return null;
+}
+
+function declarationHeaderName(node) {
+  if (!node || typeof node !== 'object' || isTriviaNode(node)) return null;
+  const type = nodeType(node);
+  if (type === 'LeanToken') return node.text ?? null;
+  if (type === 'LeanProperty') return propertyText(node);
+  if (type === 'LeanDoubleAngleQuotation') return quotedText(node);
+  if (type === 'LeanAssign' || type === 'LeanColon') {
+    return declarationHeaderName(node.lhs ?? node.args?.[0]);
+  }
+  if (HEADER_WRAPPERS.has(type)) {
+    for (const child of node.args ?? []) {
+      const name = declarationHeaderName(child);
+      if (name != null) return name;
+    }
+  }
+  return null;
+}
+
+function declarationName(decl) {
+  let assignment = decl?.assignment;
+  if (nodeType(assignment) !== 'LeanAssign') {
+    assignment = (decl?.args ?? []).find((arg) => nodeType(arg) === 'LeanAssign') ?? null;
+  }
+  if (!assignment) return null;
+  let sig = assignment.lhs ?? assignment.args?.[0] ?? null;
+  while (nodeType(sig) === 'LeanAssign' || nodeType(sig) === 'LeanColon') {
+    sig = sig.lhs ?? sig.args?.[0] ?? null;
+  }
+  return declarationHeaderName(sig);
+}
+
+function isTrackedDeclaration(node) {
+  return node && typeof node === 'object' &&
+    DECLARATION_TYPES.has(nodeType(node)) &&
+    DECLARATION_KEYWORDS.has(node.func);
+}
+
+function attributeItemName(node) {
+  if (isTriviaNode(node)) return null;
+  const type = nodeType(node);
+  if (type === 'LeanToken') return node.text ?? null;
+  if (type === 'LeanProperty') return propertyText(node);
+  if (type === 'LeanDoubleAngleQuotation') return quotedText(node);
+  if (type === 'LeanParenthesis') return attributeItemName(node.arg ?? node.args?.[0]);
+  if (type === 'LeanArgsSpaceSeparated') {
+    for (const child of node.args ?? []) {
+      if (isTriviaNode(child)) continue;
+      if (nodeType(child) === 'LeanToken' && (child.text === 'local' || child.text === 'scoped')) continue;
+      return attributeItemName(child);
+    }
+    return null;
+  }
+  if (ATTRIBUTE_LIST_TYPES.has(type)) {
+    for (const child of node.args ?? []) {
+      const name = attributeItemName(child);
+      if (name != null) return name;
+    }
+  }
+  return null;
+}
+
+function collectAttributeNames(node, names) {
+  if (isTriviaNode(node)) return;
+  const type = nodeType(node);
+  if (ATTRIBUTE_LIST_TYPES.has(type)) {
+    for (const child of node.args ?? []) collectAttributeNames(child, names);
+    return;
+  }
+  if (type === 'LeanBracket' || type === 'LeanParenthesis' || type === 'LeanBrace' ||
+      type === 'LeanGet' || type === 'LeanAssign' || type === 'LeanColon') return;
+  const name = attributeItemName(node);
+  if (name != null) names.push(name);
+}
+
+function collectAttributeContents(node, contents) {
+  if (isTriviaNode(node)) return;
+  const type = nodeType(node);
+  if (type === 'LeanAttribute') {
+    collectAttributeContents(node.arg ?? node.args?.[0], contents);
+    return;
+  }
+  if (type === 'LeanBracket') {
+    contents.push(node.arg ?? node.args?.[0]);
+    return;
+  }
+  if (type === 'LeanGet') {
+    const lhs = node.lhs ?? node.args?.[0];
+    if (nodeType(lhs) === 'LeanToken' && lhs.text === '@') {
+      const rhs = node.rhs ?? node.args?.[1];
+      if (nodeType(rhs) === 'LeanBracket') collectAttributeContents(rhs, contents);
+      else contents.push(rhs);
+    }
+    return;
+  }
+  if (ATTRIBUTE_BLOCK_TYPES.has(type)) {
+    for (const child of node.args ?? []) collectAttributeContents(child, contents);
+    return;
+  }
+  contents.push(node);
+}
+
+function attributeHasPath(attr) {
+  const contents = [];
+  collectAttributeContents(attr, contents);
+  return contents.some((content) => {
+    const names = [];
+    collectAttributeNames(content, names);
+    return names.includes('path');
+  });
+}
+
+function shortDeclarationSuffix(name) {
+  if (name == null || name === '') return null;
+  return name === 'main' ? '' : '.' + name.charAt(0).toLowerCase() + name.slice(1);
+}
+
+/** Unqualified suffixes (`''`, `.foo`, ...) exported by declarations in a parsed module. */
+function exportedShortSuffixes(ast) {
+  const pathSuffixes = new Set();
+  const anyPrivateSuffixes = new Set();
+  let pendingPath = false;
+  let sawPath = false;
+  for (const node of ast?.args ?? []) {
+    if (isTriviaNode(node)) continue;
+    if (nodeType(node) === 'LeanAttribute') {
+      if (attributeHasPath(node)) {
+        sawPath = true;
+        pendingPath = true;
+      }
+      continue;
+    }
+    const firstArg = Array.isArray(node?.args) ? node.args[0] : null;
+    const attachedPath = nodeType(firstArg) === 'LeanAttribute' && attributeHasPath(firstArg);
+    if (attachedPath) sawPath = true;
+    if (isTrackedDeclaration(node)) {
+      const suffix = shortDeclarationSuffix(declarationName(node));
+      if (suffix !== null) {
+        if (pendingPath || attachedPath) pathSuffixes.add(suffix);
+        if (/\bprivate\b/.test(String(node.kwargs?.accessibility ?? ''))) anyPrivateSuffixes.add(suffix);
+      }
+      pendingPath = false;
+    } else {
+      pendingPath = false;
+    }
+  }
+  return sawPath ? pathSuffixes : anyPrivateSuffixes;
+}
+
+export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast }) {
   const srcPattern = escapeRegex(src);
   const tail = "((?:\\.[a-z0-9_']+)*(?:\\b[^.\\r\\n]|$))";
   const qualified = new RegExp('\\b' + srcPattern + tail, 'gm');
-  const short = new RegExp('([^.]\\b|^)' + escapeRegex(srcShort) + tail, 'gm');
-  const hasShort = new RegExp('\\b' + escapeRegex(srcShort) + tail, 'm');
+  const short = new RegExp('([^.]\\b|^)' + escapeRegex(srcShort) + "((?:\\.[a-z0-9_']+)*)(?=\\b[^.\\r\\n]|$)", 'gm');
+  const hasShort = new RegExp('\\b' + escapeRegex(srcShort) + "((?:\\.[a-z0-9_']+)*)(?=\\b[^.\\r\\n]|$)", 'gm');
+  let allowedShort = null;
+  if (ast != null) allowedShort = exportedShortSuffixes(ast);
+  else if (source !== undefined) {
+    allowedShort = exportedShortSuffixes(compileLemmaSource(String(source).replace(/\r/g, '')));
+  }
+  const hasShortReference = (content) => {
+    hasShort.lastIndex = 0;
+    for (let match; (match = hasShort.exec(content));) {
+      if (!allowedShort || allowedShort.has(match[1])) return true;
+    }
+    return false;
+  };
   const hasDstOpen = new RegExp('open(?: [\\p{L}\\p{N}_.]+)* ' + escapeRegex(dstPackage) + '\\b', 'u');
   const oldImport = new RegExp('^import Lemma\\.' + srcPattern + '\\b', 'm');
   const oldImportLine = new RegExp('^import Lemma\\.' + srcPattern + '\\b[^\\n]*(?:\\n|$)', 'gm');
@@ -352,7 +572,7 @@ function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPack
     }
     content = content.replace(qualified, (_, suffix) => dst + suffix);
     const isLemmaFile = !file || path.relative(root, file).split(path.sep)[0] === 'Lemma';
-    if (srcPackage !== dstPackage && isLemmaFile && hasShort.test(content)) {
+    if (srcPackage !== dstPackage && isLemmaFile && hasShortReference(content)) {
       content = content.replace(/^[^\S\r\n]*open[^\S\r\n]+[^\r\n]*/gm, (line) => {
         const words = line.trim().split(/\s+/);
         return words.slice(1).includes(srcPackage) && !words.slice(1).includes(dstPackage)
@@ -361,7 +581,10 @@ function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPack
       });
     }
     if ((srcPackage === dstPackage || srcShort !== dstShort) && hasDstOpen.test(content)) {
-      content = content.replace(short, (_, prefix, suffix) => prefix + dstShort + suffix);
+      content = content.replace(short, (match, prefix, suffix) => {
+        if (allowedShort && !allowedShort.has(suffix)) return match;
+        return prefix + dstShort + suffix;
+      });
     }
     return content;
   };
@@ -422,9 +645,16 @@ function renameModule(from, to, options = {}) {
   if (!lib) throw new Error('no Lemma or Theorem file for ' + src);
   const srcFile = leanFile(lib, src);
   if (!isFile(srcFile)) throw new Error(srcFile + ' does not exist');
+  const source = fs.readFileSync(srcFile, 'utf8');
+  const parsedSource = source.replace(/\r\n/g, '\n');
+  let ast;
+  const sourceAst = () => {
+    if (ast === undefined) ast = compileLemmaSource(parsedSource);
+    return ast;
+  };
   // No destination: use the path lemmaPath would suggest for this file.
   const toModule = to === undefined ? undefined : normalize(to);
-  const suggested = normalize(toModule ?? suggestExpressionPath(srcFile).path);
+  const suggested = normalize(toModule ?? suggestExpressionPath(srcFile, undefined, { source: parsedSource, ast: sourceAst() }).path);
   const destinationFileFor = (module) => leanFile(lib, module);
   const resolved = resolveDestination({
     suggested,
@@ -453,7 +683,6 @@ function renameModule(from, to, options = {}) {
   }
   console.log('dst =', dst);
 
-  const source = fs.readFileSync(srcFile, 'utf8');
   if (sublemma) {
     const named = privateLemma(sublemma);
     if (!lines(source).some((line) => privateLemma('main').test(line) || named.test(line))) {
@@ -478,7 +707,7 @@ function renameModule(from, to, options = {}) {
   const shortName = (module) => module.includes('.') ? module.slice(module.indexOf('.') + 1) : module;
   const srcShort = shortName(src);
   const dstShort = shortName(dst);
-  const rewrite = makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage });
+  const rewrite = makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast: sourceAst() });
 
   // Discover affected callers before mutation so their pre-operation build can
   // serve as the baseline for tolerating existing failures.
@@ -567,17 +796,18 @@ function renameModule(from, to, options = {}) {
     }
 
     const postTargets = [...new Set([...(dstTarget ? [dstTarget] : []), ...callerTargets])];
+    const moved = { from: srcFile, to: dstFile };
     for (const target of postTargets) {
       const result = lakeBuild(target);
       if (result.ok) continue;
       const oldErrors = new Map();
       for (const [oldTarget, oldResult] of baseline) {
         if (!oldResult || oldResult.ok) continue;
-        for (const [error, count] of errorFingerprints(oldResult.output)) {
+        for (const [error, count] of errorFingerprints(oldResult.output, moved)) {
           oldErrors.set(error, Math.max(oldErrors.get(error) ?? 0, count));
         }
       }
-      const afterErrors = errorFingerprints(result.output);
+      const afterErrors = errorFingerprints(result.output, moved);
       const novel = novelErrors(afterErrors, oldErrors);
       if (novel.length || afterErrors.size === 0) {
         throw new Error(`build failed for ${target}${novel.length ? ' with new errors' : ''}:\n${result.output}`);
