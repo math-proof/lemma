@@ -129,3 +129,4 @@ from . import Binom
 from . import PowNeg1Mul_Add_1
 from . import Iff
 from . import Function
+from . import Eq_IteEq_0

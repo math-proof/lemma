@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Finset
+    from Lemma import Finset, Nat
 
     x = Symbol(real=True)
     f = Function(complex=True)
@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq[1], plausible=True)
 
-    Eq << Bool.Eq_Ite.of.All_Imp.apply(Eq[-1], n)
+    Eq << Nat.Eq_IteEq_0.All_ImpEqS.apply(Eq[-1], n)
 
 
 if __name__ == '__main__':

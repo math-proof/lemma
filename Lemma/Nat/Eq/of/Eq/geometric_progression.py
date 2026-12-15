@@ -19,7 +19,7 @@ def apply(given, n=None, a=0):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     n = Symbol(integer=True, nonnegative=True, given=False)
     r = Symbol(complex=True)
     f = Symbol(shape=(oo,), complex=True)
@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[1], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq_Ite.of.All_Imp.apply(Eq[-1], n=n)
+    Eq << Nat.Eq_IteEq_0.All_ImpEqS.apply(Eq[-1], n=n)
 
 
 if __name__ == '__main__':

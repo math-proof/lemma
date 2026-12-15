@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, n=None, start=0):
     start = sympify(start)
     fn, fn1 = given.of(Imply)

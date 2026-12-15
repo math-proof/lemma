@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool, Tensor, Finset
+    from Lemma import Random, Tensor, Finset, Nat
 
     b = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True)  # states / observation
@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq[1], plausible=True)
 
-    Eq << Bool.Eq_Ite.of.All_Imp.apply(Eq[-1], n=n, start=0)
+    Eq << Nat.Eq_IteEq_0.All_ImpEqS.apply(Eq[-1], n=n, start=0)
 
 
 

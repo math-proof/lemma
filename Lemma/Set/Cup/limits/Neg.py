@@ -11,7 +11,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Nat
 
     i = Symbol(integer=True)
     n = Symbol(integer=True, nonnegative=True, given=False)
@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Eq_Ite.of.All_Imp.apply(Eq[-1], n=n, start=0)
+    Eq << Nat.Eq_IteEq_0.All_ImpEqS.apply(Eq[-1], n=n, start=0)
 
 
 if __name__ == '__main__':

@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat, Real
+    from Lemma import Finset, Nat, Real
 
     k = Symbol(integer=True)
     n = Symbol(integer=True, nonnegative=True, given=False)
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq[1], plausible=True)
 
-    Eq << Bool.Eq_Ite.of.All_Imp.apply(Eq[-1], n, 0)
+    Eq << Nat.Eq_IteEq_0.All_ImpEqS.apply(Eq[-1], n, 0)
 
 
 
