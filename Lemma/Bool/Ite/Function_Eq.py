@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, piecewise, index=None, reverse=False):
     cond, q = given.of(Imply)
     old, new = q.of(Equal)

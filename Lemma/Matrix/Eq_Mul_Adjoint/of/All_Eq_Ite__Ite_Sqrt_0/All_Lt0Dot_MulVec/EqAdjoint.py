@@ -97,7 +97,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.lhs.apply(Tensor.Square.Norm.eq.Dot.Conj, swap=True)
 
-    Eq << Bool.Ite.of.Imp_Eq.apply(Eq[-2], Eq[-3].rhs)
+    Eq << Bool.Ite.Function_Eq.apply(Eq[-2], Eq[-3].rhs)
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-4], Eq[-1])
 

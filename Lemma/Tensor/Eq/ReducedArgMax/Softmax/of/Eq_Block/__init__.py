@@ -145,11 +145,11 @@ def prove(Eq):
 
     Eq.block1 = Eq[-1].this.rhs.apply(Int.EqAdd.Is.Eq_Sub, rhs=slice(0, 3))
 
-    Eq << Bool.Ite.of.Imp_Eq.apply(Eq.block0, Eq.four_blocks.rhs, index=0, reverse=True)
+    Eq << Bool.Ite.Function_Eq.apply(Eq.block0, Eq.four_blocks.rhs, index=0, reverse=True)
 
-    Eq << Bool.Ite.of.Imp_Eq.apply(Eq.block1, Eq[-1].rhs, index=1, reverse=True)
+    Eq << Bool.Ite.Function_Eq.apply(Eq.block1, Eq[-1].rhs, index=1, reverse=True)
 
-    Eq << Bool.Ite.of.Imp_Eq.apply(Eq.block3, Eq[-1].rhs, index=1, reverse=True)
+    Eq << Bool.Ite.Function_Eq.apply(Eq.block3, Eq[-1].rhs, index=1, reverse=True)
 
     Eq << Bool.Eq.of.And.apply(Eq.four_blocks & Eq[-1] & Eq[-2] & Eq[-3]).reversed
 
