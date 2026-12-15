@@ -16,9 +16,9 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Eq[-1].this.args[0].apply(Bool.Or_AndNot.of.Or, pivot=1)
+    Eq << Eq[-1].this.args[0].apply(Bool.Or_AndNot.Or, pivot=1)
 
-    Eq << Eq[-1].this.args[1].apply(Bool.Or_AndNot.of.Or, pivot=1)
+    Eq << Eq[-1].this.args[1].apply(Bool.Or_AndNot.Or, pivot=1)
 
     Eq << Bool.And.ou.And.AndOr.apply(Eq[-1], simplify=None)
 

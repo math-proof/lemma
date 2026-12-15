@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
-    Eq <<= Bool.Or_AndNot.of.Or.apply(Eq[-2], pivot=1), Bool.Or_AndNot.of.Or.apply(Eq[-1], pivot=1)
+    Eq <<= Bool.Or_AndNot.Or.apply(Eq[-2], pivot=1), Bool.Or_AndNot.Or.apply(Eq[-1], pivot=1)
 
     Eq <<= Eq[-2].this.find(And).apply(Bool.BFn.of.BFnIte.Cond, invert=True, swap=True, ret=1), Eq[-1].this.find(And).apply(Bool.BFn.of.BFnIte.Cond, swap=True, ret=1)
 

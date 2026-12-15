@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, pivot=0):
     [*or_eqs] = given.of(Or)
 

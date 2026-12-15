@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
-    Eq << Bool.Or_AndNot.of.Or.apply(Eq[-2])
+    Eq << Bool.Or_AndNot.Or.apply(Eq[-2])
 
     Eq << Eq[-1].this.find(And).apply(Nat.LtSquare.of.Ge_0.Lt)
 
@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
-    Eq << Bool.Or_AndNot.of.Or.apply(Eq[-2])
+    Eq << Bool.Or_AndNot.Or.apply(Eq[-2])
 
     Eq << Eq[-1].this.find(And).apply(Int.LtSquare.of.Le_0.Gt)
 
