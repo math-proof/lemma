@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Nat.Function.All_Function.apply(Eq[-1], m, start=1)
+    Eq << Nat.Imp.All_Imp.apply(Eq[-1], m, start=1)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq.hypothesis)
 

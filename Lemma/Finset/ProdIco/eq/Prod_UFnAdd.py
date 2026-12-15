@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Nat.Function.All_Function.apply(Eq[-1], n=m, start=0)
+    Eq << Nat.Imp.All_Imp.apply(Eq[-1], n=m, start=0)
 
 
 if __name__ == '__main__':

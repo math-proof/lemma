@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Nat.Function.All_Function.apply(Eq[-1], n=k)
+    Eq << Nat.Imp.All_Imp.apply(Eq[-1], n=k)
 
 
 
