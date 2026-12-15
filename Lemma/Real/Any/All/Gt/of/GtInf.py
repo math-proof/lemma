@@ -11,7 +11,7 @@ def apply(le, M=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Set
 
     M, M0, x, a, b = Symbol(real=True)
     f = Function(real=True)
@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << -Eq[-1].this.find(Less)
 
-    Eq << Bool.Any.of.Any.limits.Neg.apply(Eq[-1])
+    Eq << Set.Any.Any.apply(Eq[-1])
 
 
 

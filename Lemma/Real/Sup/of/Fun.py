@@ -11,7 +11,7 @@ def apply(eq, interval, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Nat
+    from Lemma import Real, Bool, Nat, Set
 
     m, M = Symbol(real=True, given=True)
     x = Symbol(real=True)
@@ -26,7 +26,7 @@ def prove(Eq):
     z = Symbol(real=True)
     Eq <<= Real.All.Le.of.LeSup.apply(Eq[-3]), Real.All.Any.Gt.of.GeSup.apply(Eq[-2], z), Nat.Eq.given.And.squeeze.apply(Eq[-1])
 
-    Eq <<= Bool.All.of.All.limits.subst.Neg.real.apply(Eq[-4], x, -x), Eq[-3].this.expr.apply(Bool.Any.of.Any.limits.Neg), Real.LeSup.given.All.Le.apply(Eq[-2]), Real.GeSup.given.All_Any_Gt.apply(Eq[-1], z)
+    Eq <<= Bool.All.of.All.limits.subst.Neg.real.apply(Eq[-4], x, -x), Eq[-3].this.expr.apply(Set.Any.Any), Real.LeSup.given.All.Le.apply(Eq[-2]), Real.GeSup.given.All_Any_Gt.apply(Eq[-1], z)
 
     Eq << Eq[-2].subs(Eq[0])
 

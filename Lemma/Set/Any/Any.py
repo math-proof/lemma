@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self):
     expr, (i, *ab) = self.of(Any)
     from Lemma.Bool.All.of.All.limits.Neg import negate
