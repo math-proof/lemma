@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq.le = Element(t, Interval(a, b, left_open=True)).this.apply(Set.Le.of.In_Icc)
 
-    Eq <<= Bool.Imp_And.of.Cond.Imp.apply(Eq.is_continuous, Eq.le), Bool.Imp_And.of.Cond.Imp.apply(Eq.is_differentiable, Eq.le)
+    Eq <<= Bool.Function_And.Imp.apply(Eq.is_continuous, Eq.le), Bool.Function_And.Imp.apply(Eq.is_differentiable, Eq.le)
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.All.of.Le.All.limits.restrict), Eq[-1].this.rhs.apply(Bool.All.of.Le.All.limits.restrict)
 
@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq.any = Eq[-1].this.rhs.find(Unequal).apply(Set.Sub.gt.Zero.of.Ioc.ne.Empty, simplify=None)
 
-    Eq << Bool.Imp_And.of.Cond.Imp.apply(Eq[1], Eq.le)
+    Eq << Bool.Function_And.Imp.apply(Eq[1], Eq.le)
 
     Eq << Eq[-1].this.rhs.apply(Bool.All.of.Le.All.limits.restrict)
 

@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq <<= Bool.Function.All.apply(Eq[-2]), Bool.Function.All.apply(Eq[-1])
 
-    Eq <<= Bool.Imp_And.of.Cond.Imp.apply(Eq[0], Eq[-2]), Eq[-1].subs(z, z * Eq.reciprocal.lhs)
+    Eq <<= Bool.Function_And.Imp.apply(Eq[0], Eq[-2]), Eq[-1].subs(z, z * Eq.reciprocal.lhs)
 
     Eq <<= Eq[-2].this.rhs.apply(Int.GeMulS.of.Le.Lt_0), Bool.ImpAndS.Imp.apply(Eq[-1], cond=Eq[0])
 

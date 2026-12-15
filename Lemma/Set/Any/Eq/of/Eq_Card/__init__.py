@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Bool.Any.Or.of.Or.apply(Eq[-1])
 
-    Eq << Bool.Imp_And.of.Cond.Imp.apply(Eq[-1], Eq.size_deduction)
+    Eq << Bool.Function_And.Imp.apply(Eq[-1], Eq.size_deduction)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Any_And.of.Any.Any)
 

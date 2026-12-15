@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Set.InterFinsetS.subset.Icc.apply(x, y)
 
-    Eq << Bool.Imp_And.of.Cond.Imp.apply(Eq[-1], Eq.is_zero)
+    Eq << Bool.Function_And.Imp.apply(Eq[-1], Eq.is_zero)
 
     Eq << Eq[-1].this.rhs.apply(Bool.UFn.of.UFn.Eq)
 

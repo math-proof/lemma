@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.rhs.apply(Nat.EqMin.of.Ge), Eq[-2].this.rhs.apply(Nat.EqMin.of.Lt)
 
-    Eq <<= Bool.Imp_And.of.Cond.Imp.apply(Eq[-2], Eq[-6]), Bool.Imp_And.of.Cond.Imp.apply(Eq[-1], Eq[-5])
+    Eq <<= Bool.Function_And.Imp.apply(Eq[-2], Eq[-6]), Bool.Function_And.Imp.apply(Eq[-1], Eq[-5])
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1), Eq[-1].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1)
 

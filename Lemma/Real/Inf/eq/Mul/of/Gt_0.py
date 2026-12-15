@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq <<= Bool.Function.All.apply(Eq[-2]), Bool.Function.All.apply(Eq[-1])
 
-    Eq <<= Eq[-2].subs(z, z * Eq.reciprocal.lhs), Bool.Imp_And.of.Cond.Imp.apply(Eq[0], Eq[-1])
+    Eq <<= Eq[-2].subs(z, z * Eq.reciprocal.lhs), Bool.Function_And.Imp.apply(Eq[0], Eq[-1])
 
     Eq <<= Bool.ImpAndS.Imp.apply(Eq[-2], cond=Eq[0]), Eq[-1].this.rhs.apply(Nat.GeMulS.of.Ge.Gt_0)
 

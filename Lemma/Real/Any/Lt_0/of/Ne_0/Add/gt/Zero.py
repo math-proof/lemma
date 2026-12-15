@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.rhs.apply(Real.Any.Lt_0.of.Gt_0.Add.gt.Zero, x=x)
 
-    Eq << Bool.Imp_And.of.Cond.Imp.apply(Eq[1], Eq[-1])
+    Eq << Bool.Function_And.Imp.apply(Eq[1], Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Real.Any.Lt_0.of.Lt_0.Add.gt.Zero, x=x)
 

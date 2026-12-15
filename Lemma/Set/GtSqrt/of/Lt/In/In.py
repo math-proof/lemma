@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Set.In_SDiff.of.In.Ne)
 
-    Eq << Bool.Imp_And.of.Cond.Imp.apply(Eq.y_contains & Eq[0], Eq[-1])
+    Eq << Bool.Function_And.Imp.apply(Eq.y_contains & Eq[0], Eq[-1])
     Eq << Eq[-1].this.rhs.apply(Set.Gt.Sqrt.Ioo.of.Lt.In.In)
 
 

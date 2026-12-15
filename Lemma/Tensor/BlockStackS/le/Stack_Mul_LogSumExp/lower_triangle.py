@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq <<= Eq.ou.find(Less).this.apply(Tensor.Relu.eq.Zero.of.Lt), Eq.ou.find(GreaterEqual).this.apply(Tensor.EqRelu.of.Ge)
 
-    Eq <<= Bool.Imp_And.of.Cond.Imp.apply(Eq[-2], Eq[-4]), Bool.Imp_And.of.Cond.Imp.apply(Eq[-1], Eq[-3])
+    Eq <<= Bool.Function_And.Imp.apply(Eq[-2], Eq[-4]), Bool.Function_And.Imp.apply(Eq[-1], Eq[-3])
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1), Eq[-1].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1)
 

@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], index=0)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.of.Cond.Imp)
+    Eq << Eq[-1].this.rhs.apply(Bool.Function_And.Imp)
 
     Eq << Eq[-1].this.rhs.rhs.args[1:].apply(Real.Any.GtSquare.of.Gt_0.Lt)
 

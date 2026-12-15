@@ -93,3 +93,4 @@ from . import Iff_And
 from . import Function
 from . import Any_And_And
 from . import FunctionEq
+from . import Function_And
