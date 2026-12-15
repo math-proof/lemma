@@ -18,7 +18,7 @@ def apply(f0, suffice, n=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Nat
     n = Symbol(integer=True, nonnegative=True, given=False)
     f = Symbol(integer=True, shape=(oo,))
     Eq << apply(Equal(f[0], 0), Imply(Equal(f[n], 0), Equal(f[n + 1], 0)), n=n)
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.reversed
 
-    Eq << Bool.Ne_0.of.Ne_0.All_Imp.apply(Eq.is_nonzero, Eq.suffice, n=n)
+    Eq << Nat.Ne_0.All_ImpNeS_0.Ne_0.apply(Eq.is_nonzero, Eq.suffice, n=n)
 
     Eq << Eq[-1].this.lhs.definition
 

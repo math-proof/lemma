@@ -26,7 +26,6 @@ from . import BFn
 from . import BFnIte
 from . import ImpOr
 from . import Ite
-from . import Ne_0
 from . import AnySetOf
 from . import BFn_Ite__Ite
 from . import Ite__Ite

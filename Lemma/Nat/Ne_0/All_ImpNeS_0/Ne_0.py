@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(f0, suffice, n=None):
     assert n.is_given == False
 
