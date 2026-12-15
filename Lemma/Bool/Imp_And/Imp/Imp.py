@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(is_imply_P, is_imply_Q):
     p, x = is_imply_P.of(Imply)
     q, y = is_imply_Q.of(Imply)

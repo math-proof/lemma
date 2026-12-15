@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Iff.apply(Eq[1], reverse=True)
 
-    Eq << Bool.Imp_And.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-2], Eq[-1])
 
 
 
