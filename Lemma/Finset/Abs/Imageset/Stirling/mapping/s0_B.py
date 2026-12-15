@@ -60,7 +60,7 @@ def prove(Eq):
     x_hat = Symbol(r"\hat{x}", Stack[i](Piecewise((x[i] - {n} , Equal(i, j)), (x[i], True))))
     Eq.x_hat_definition = x_hat[i].this.definition
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq.x_hat_definition)
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq.x_hat_definition)
 
     Eq.B_assertion = Set.All_Any_Eq.split.Imageset.apply(B)
 

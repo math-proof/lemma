@@ -19,7 +19,7 @@ def prove(Eq):
     f, g, h = Function(shape=(k,), real=True)
     Eq << apply(Equal(f(x), p) & Element(x, A) | Equal(p, g(x)) & Element(x, B - A) | Equal(p, h(x)) & NotElement(x, A | B), wrt=p)
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq[1])
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq[1])
 
     Eq << Eq[-1].this.args[1].args[0].reversed
 

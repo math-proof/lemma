@@ -35,7 +35,7 @@ def prove(Eq):
     p = Symbol(Eq[0].lhs)
     Eq << p.this.definition
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq[-1])
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq[-1])
 
     Eq << Bool.BFn_Ite__Ite.of.And.ou.OrAndS.apply(Eq[-1], wrt=p)
 

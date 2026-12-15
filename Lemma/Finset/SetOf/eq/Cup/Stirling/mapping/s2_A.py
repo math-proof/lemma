@@ -84,7 +84,7 @@ def prove(Eq):
 
     Eq.SqueezeTheorem = Eq[-4] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(x_quote_abs)
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(x_quote_abs)
 
     Eq << Eq[-1].subs(i, j)
 

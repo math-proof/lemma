@@ -55,7 +55,7 @@ def prove(Eq):
     u = Eq[-1].lhs.arg
     Eq.SqueezeTheorem = Finset.CardBiUnion.le.Sum_Card.apply(u.expr, *u.limits)
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(x_quote_abs)
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(x_quote_abs)
 
     Eq << Eq[-1].subs(i, j)
 
@@ -105,7 +105,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.subs(Eq.x_quote_definition)
 
-    Eq << Eq[-1].this.expr.apply(Bool.OrAndS.of.BFn_Ite)
+    Eq << Eq[-1].this.expr.apply(Bool.And_Eq.ou.AndNot_Eq.Eq_Ite)
 
     Eq << ~Eq[-1]
 

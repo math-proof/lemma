@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.lhs.apply(Int.Abs.eq.IteGe_0)
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq[-1])
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq[-1])
 
     Eq << ~Eq[1]
 

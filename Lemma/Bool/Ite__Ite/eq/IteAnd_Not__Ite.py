@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << q.this.definition
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq[-1])
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Complement[Complement]).args[1].apply(Set.SDiff_SDiff.eq.UnionInter)
 

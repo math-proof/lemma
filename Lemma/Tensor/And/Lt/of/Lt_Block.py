@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Tensor.All.Lt.of.Lt.apply(Eq[0])
 
-    Eq << Bool.OrAndS.of.BFn_Ite.apply(Eq[-1])
+    Eq << Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.apply(Eq[-1])
 
     Eq << Bool.Imp_Or_And.Imp_Or_And.of.OrAndS.apply(Eq[-1])
 

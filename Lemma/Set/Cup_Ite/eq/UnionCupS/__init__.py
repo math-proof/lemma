@@ -21,7 +21,7 @@ def prove(Eq):
     Eq <<= Eq[-2].this.lhs.apply(Set.Any_In.of.In_Cup), \
     Eq[-1].this.rhs.apply(Set.In_Cup.given.Any_In)
 
-    Eq <<= Eq[-2].this.lhs.expr.apply(Bool.OrAndS.of.BFn_Ite), \
+    Eq <<= Eq[-2].this.lhs.expr.apply(Bool.And_Eq.ou.AndNot_Eq.Eq_Ite), \
     Eq[-1].this.rhs.expr.apply(Bool.BFn_Ite.given.OrAndS)
 
     Eq <<= Eq[-2].this.lhs.apply(Bool.OrAnyS.of.Any_Or), \

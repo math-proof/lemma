@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given):
-    from Lemma.Bool.OrAndS.of.BFn_Ite import piecewise_to_ou
+    from Lemma.Bool.And_Eq.ou.AndNot_Eq.Eq_Ite import piecewise_to_ou
     return piecewise_to_ou(given)
 
 
