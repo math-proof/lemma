@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].simplify()
 
-    Eq << Bool.Any.Any.of.Any_And.apply(Eq[-1])
+    Eq << Bool.Any.et.Any.Any_And.apply(Eq[-1])
 
 
 if __name__ == '__main__':

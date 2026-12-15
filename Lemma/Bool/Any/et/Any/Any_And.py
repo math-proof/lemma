@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=-1):
     eqs, *limits = given.of(Any[And])
     first = And(*eqs[:index])
