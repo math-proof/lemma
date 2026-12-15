@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Equal(Pr(x), 0))
 
-    Eq << Bool.ImpAnd.of.Imp.cond.apply(Eq[0] & Eq[1], Eq[-1])
+    Eq << Bool.ImpAnd.Cond.apply(Eq[0] & Eq[1], Eq[-1])
 
 
 

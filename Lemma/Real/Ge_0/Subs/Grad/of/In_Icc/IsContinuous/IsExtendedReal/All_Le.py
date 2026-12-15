@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq.lt_zero = Set.Gt.of.In_Icc.apply(Eq[-1]).this.apply(Nat.Lt_0.of.Gt)
 
-    Eq << Bool.ImpAnd.of.Imp.cond.apply(Eq[-1], Eq[-2])
+    Eq << Bool.ImpAnd.Cond.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.lhs.apply(Set.In.In.given.And.In, stop=True)
 

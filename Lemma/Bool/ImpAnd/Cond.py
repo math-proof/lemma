@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(cond, suffice):
     p, q = suffice.of(Imply)
     return Imply(p & cond, q)
