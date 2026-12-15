@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Bool.All.given.Imp.apply(Eq[-1])
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq << Bool.Function_And.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq << Eq[-1].this.rhs.apply(Real.Any.GtSquare.of.Lt.Lt_Max)
 

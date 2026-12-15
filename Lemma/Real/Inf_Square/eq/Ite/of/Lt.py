@@ -19,7 +19,7 @@ def prove(Eq):
     x = Symbol(real=True)
     Eq << apply(m < M, x=x)
 
-    Eq <<= Bool.Imp_And.of.Cond.apply(Eq[0], cond=m >= 0), Bool.Imp_And.of.Cond.apply(Eq[0], cond=M <= 0)
+    Eq <<= Bool.Function_And.apply(Eq[0], cond=m >= 0), Bool.Function_And.apply(Eq[0], cond=M <= 0)
 
     Eq <<= Eq[-2].this.rhs.apply(Real.Inf_Square.eq.Square.of.Ge_0.Lt), Eq[-2].this.rhs.apply(Nat.EqMin.of.Ge_0.Lt), \
         Eq[-1].this.rhs.apply(Real.Inf_Square.eq.Square.of.Le_0.Lt), Eq[-1].this.rhs.apply(Nat.EqMin.of.Le_0.Lt)

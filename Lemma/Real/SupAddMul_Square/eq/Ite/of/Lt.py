@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.Cond.apply(Eq[-1])
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[0], cond=a > 0)
+    Eq << Bool.Function_And.apply(Eq[0], cond=a > 0)
 
     Eq << Eq[-1].this.rhs.apply(Real.Sup.eq.MaxAddS_Mul_Square.of.Gt_0.Lt, a * x ** 2 + b * x + c, x)
 

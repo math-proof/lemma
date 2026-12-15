@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Nat.GtSquare.of.Ge_0.Gt.apply(Eq[0], Eq[-1])
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[-1], cond=U < m ** 2)
+    Eq << Bool.Function_And.apply(Eq[-1], cond=U < m ** 2)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Gt.of.Gt.Lt)
 
@@ -58,7 +58,7 @@ def prove(Eq):
 
     Eq.is_nonnegative = Eq[-2].this.rhs.apply(Nat.Mul.gt.Zero.given.And.Gt_0)
 
-    Eq <<= Bool.Imp_And.of.Cond.apply(Eq[2], cond=U >= 0)
+    Eq <<= Bool.Function_And.apply(Eq[2], cond=U >= 0)
 
     Eq << Eq[-1].this.rhs.apply(Real.LtSqrt.of.Ge_0.Lt)
 
@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.lhs.apply(Real.GeSqrt_0)
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[1].reversed, cond=U >= m ** 2)
+    Eq << Bool.Function_And.apply(Eq[1].reversed, cond=U >= m ** 2)
 
     Eq << Eq[-1].this.rhs.args[1].apply(Real.GeSqrt.of.Ge)
 

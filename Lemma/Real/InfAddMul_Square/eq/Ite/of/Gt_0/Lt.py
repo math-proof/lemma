@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[1] + Eq[3].lhs * b /2
 
-    Eq <<= Bool.Imp_And.of.Cond.apply(Eq[-1] & Eq[0], cond=Eq[-1].lhs >= 0), Bool.Imp_And.of.Cond.apply(Eq[-1] & Eq[0], cond=Eq[-1].rhs <= 0)
+    Eq <<= Bool.Function_And.apply(Eq[-1] & Eq[0], cond=Eq[-1].lhs >= 0), Bool.Function_And.apply(Eq[-1] & Eq[0], cond=Eq[-1].rhs <= 0)
 
     Eq <<= Eq[-2].this.rhs.apply(Real.Inf_Square.eq.Square.of.Gt_0.Ge_0.Lt), \
         Eq[-2].this.rhs.apply(Nat.Min.eq.Square.of.Gt_0.Ge_0.Lt),\

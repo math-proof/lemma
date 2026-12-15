@@ -25,10 +25,10 @@ def prove(Eq):
 
     Eq <<= Eq[-4].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-3].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
-    Eq <<= Bool.Imp_And.of.Cond.apply(Eq[0] & Eq[1], cond=Eq[-4].lhs),\
-        Bool.Imp_And.of.Cond.apply(Eq[0] & Eq[1], cond=Eq[-3].lhs),\
+    Eq <<= Bool.Function_And.apply(Eq[0] & Eq[1], cond=Eq[-4].lhs),\
+        Bool.Function_And.apply(Eq[0] & Eq[1], cond=Eq[-3].lhs),\
         Eq[-2].this.lhs.apply(Nat.Lt.of.Le.Gt),\
-        Bool.Imp_And.of.Cond.apply(Eq[0] & Eq[1], cond=Eq[-1].lhs)
+        Bool.Function_And.apply(Eq[0] & Eq[1], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-3].this.rhs.apply(Bool.And.Imp.And.of.Cond.split, cond=M + m > 0), \
         Eq[-1].this.rhs.args[::2].apply(Nat.EqMax.of.Le_0.Lt, simplify=None, ret=slice(None)), \

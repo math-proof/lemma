@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq.sqrt_is_positive = Real.GtSqrt_0.of.OrNeS_0.apply(Eq[0])
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq.sqrt_is_positive, cond=Eq.x_is_nonnegative.lhs)
+    Eq << Bool.Function_And.apply(Eq.sqrt_is_positive, cond=Eq.x_is_nonnegative.lhs)
 
     Eq << Eq[-1].this.rhs.apply(Rat.GeDivS.of.Ge.Gt_0)
 
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Pow[~Add]).apply(Rat.SubDivS1.eq.DivSub.of.Ne_0.Ne_0)
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq.sqrt_is_positive, cond=Eq.x_is_negative.lhs)
+    Eq << Bool.Function_And.apply(Eq.sqrt_is_positive, cond=Eq.x_is_negative.lhs)
 
     Eq << Eq[-1].this.rhs.apply(Nat.LtDiv.of.Gt_0.Lt)
 

@@ -20,13 +20,13 @@ def prove(Eq):
     x = Symbol(real=True)
     Eq << apply(M > 0, m <= 0, x=x)
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[0], cond=m < 0)
+    Eq << Bool.Function_And.apply(Eq[0], cond=m < 0)
 
     Eq << Eq[-1].this.rhs.apply(Real.Inf_Square.eq.Zero.of.Gt_0.Lt_0)
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[2], cond=m < 0)
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[0] & Eq[1], cond=m >= 0)
+    Eq << Bool.Function_And.apply(Eq[0] & Eq[1], cond=m >= 0)
 
     Eq << Eq[-1].this.rhs.args[1:].apply(Nat.Eq.of.Le.Ge)
 

@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[1], cond=a >= 0)
 
-    Eq <<= Bool.Imp_And.of.Cond.apply(Eq[0], cond=Eq[-2].lhs), Bool.Imp_And.of.Cond.apply(Eq[0], cond=Eq[-1].lhs)
+    Eq <<= Bool.Function_And.apply(Eq[0], cond=Eq[-2].lhs), Bool.Function_And.apply(Eq[0], cond=Eq[-1].lhs)
 
     Eq <<= Eq[-2].this.rhs.apply(Set.Cup.eq.Icc.of.Ge_0.Lt.right_open), Eq[-1].this.rhs.apply(Set.Cup.eq.Icc.of.Lt_0.Lt.right_open)
 

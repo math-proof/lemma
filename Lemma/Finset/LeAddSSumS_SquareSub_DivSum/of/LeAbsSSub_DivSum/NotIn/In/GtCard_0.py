@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq.eq, Eq.ne = Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Equal(Card(Y), 1))
 
-    Eq.suffice_et = Bool.Imp_And.of.Cond.apply(Eq[1], cond=Eq.eq.lhs)
+    Eq.suffice_et = Bool.Function_And.apply(Eq[1], cond=Eq.eq.lhs)
 
     Eq << Eq.suffice_et.this.rhs.apply(Set.Eq_Empty.of.Eq.In)
 
@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Set.GeCard.of.In.apply(Eq[1])
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[-1], cond=Eq.ne.lhs)
+    Eq << Bool.Function_And.apply(Eq[-1], cond=Eq.ne.lhs)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Ge_Add_1.of.Gt)
 

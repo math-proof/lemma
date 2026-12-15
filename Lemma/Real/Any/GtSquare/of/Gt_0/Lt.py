@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=U >= 0)
 
-    Eq << Bool.Imp_And.of.Cond.apply(Eq[1], cond=Eq[-1].lhs)
+    Eq << Bool.Function_And.apply(Eq[1], cond=Eq[-1].lhs)
 
     Eq << Eq[-1].this.rhs.apply(Real.LtSqrt.of.Ge_0.Lt)
 
