@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Nat.Lt0Mul.of.Gt_0.Gt_0)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq.any)
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq.any)
 
     Eq << Eq[-1].this.expr.apply(Nat.Gt.of.Gt.Eq)
 

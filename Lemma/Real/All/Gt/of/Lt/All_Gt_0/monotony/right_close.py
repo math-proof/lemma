@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq <<= Eq.any & Eq[-1]
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All.All_Function)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any_And.Any.All.All_Imp)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Any.Any_And.exists_sep_of_and, index=1)
 

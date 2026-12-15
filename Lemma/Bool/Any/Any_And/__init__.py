@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[0])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[0])
 
 
 

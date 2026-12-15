@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.expr.apply(Set.Subset_Union.of.Subset, Eq[1].find(Cup))
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-2], Eq[-1])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-2], Eq[-1])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 

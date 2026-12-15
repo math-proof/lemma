@@ -101,7 +101,7 @@ def prove(Eq):
 
     Eq << Eq.j_equality.limits_subs(k, a)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq.j_equality.reversed, Eq.distribute_ab)
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq.j_equality.reversed, Eq.distribute_ab)
 
     Eq << Eq[-1].this.expr.args[::2].apply(Bool.UFn.of.UFn.Eq, ret=0)
 
@@ -109,7 +109,7 @@ def prove(Eq):
 
     Eq << Eq.j_equality.limits_subs(a, b)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq.j_equality, Eq[-1])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq.j_equality, Eq[-1])
 
     Eq <<= Eq.ou & ~Eq.inequality_ab
 

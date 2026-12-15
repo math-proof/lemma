@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << apply(Any[x:S](Equal(g(x), f(x))), All[x:S](g(x) > y))
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[0], Eq[1])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[0], Eq[1])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 

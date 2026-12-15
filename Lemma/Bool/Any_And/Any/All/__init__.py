@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1].simplify()
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[1])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[1])
 
     Eq << Bool.Any.Any_And.apply(Eq[-1], index=1)
 
@@ -38,4 +38,4 @@ if __name__ == '__main__':
 
 # created on 2018-04-11
 # updated on 2023-05-20
-from . import All_Function
+from . import All_Imp

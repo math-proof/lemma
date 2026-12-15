@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq.suffice.subs(e, η)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[-2])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[-2])
 
 
 

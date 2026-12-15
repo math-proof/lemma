@@ -99,7 +99,7 @@ def prove(Eq):
     Eq <<= Eq[-1] & Eq.is_nonnegative
     Eq <<= Eq[-1].this.rhs.apply(Int.Le0Mul.of.Ge_0.Ge_0)
     Eq << Bool.All.of.All_Imp.apply(Eq[-1], wrt=(x_, x__))
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq.any)
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq.any)
     Eq << Eq[-1].this.expr.apply(Nat.Ge.of.Ge.Eq)
     Eq << Bool.And_And.of.And.apply(Eq[-1])
     Eq << Eq[-1] + Eq[2].rhs

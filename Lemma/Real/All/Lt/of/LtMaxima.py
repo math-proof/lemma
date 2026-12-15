@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Bool.And_Imp.given.And_ImpAnd.apply(Eq[-1], Eq.infer_is_empty)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.Any.All.All_Function)
+    Eq << Eq[-1].this.lhs.apply(Bool.Any_And.Any.All.All_Imp)
 
     Eq << Eq[-1].this.lhs.expr.apply(Nat.Le.of.Eq.Le)
 

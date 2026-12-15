@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_And.apply(Eq[-1], index=0)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[-3])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[-3])
 
     Eq << Set.Eq.of.All_Eq_Empty.nonoverlapping.setlimit.apply(Eq.nonoverlapping)
 

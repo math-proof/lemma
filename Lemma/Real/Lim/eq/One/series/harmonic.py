@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Bool.All.All.of.All_And.apply(Eq[-1])
 
-    Eq <<= Bool.Any_And.Any.All.All_Function.apply(Eq[-2], Eq.mean_value_theorem), Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq.mean_value_theorem)
+    Eq <<= Bool.Any_And.Any.All.All_Imp.apply(Eq[-2], Eq.mean_value_theorem), Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq.mean_value_theorem)
 
     Eq <<= Eq[-2].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True), \
     Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, reverse=True)

@@ -45,7 +45,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.apply(Nat.EqDelta.of.Ne_0)
     Eq << Bool.Any_And_And.Any.apply(Eq[-1])
     Eq << ~Eq[-2]
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[-4])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[-4])
     Eq << Eq[-1].this.expr.apply(Bool.Eq.Eq.Eq)
     Eq << Eq[-1].this.expr.apply(Set.Subset.of.Eq_0)
     Eq << Bool.Any_And_And.Any.apply(Eq[-1])

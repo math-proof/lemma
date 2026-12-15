@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Set.Any_In_SDiff.of.SDiff.ne.Empty.apply(Eq[-1], simplify=False, wrt=Eq[1].variable)
 
-    Eq << Bool.Any_And.Any.All.All_Function.apply(Eq[-1], Eq[1])
+    Eq << Bool.Any_And.Any.All.All_Imp.apply(Eq[-1], Eq[1])
 
 
 if __name__ == '__main__':
