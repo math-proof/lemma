@@ -3869,7 +3869,7 @@ Tensor.SinAppend.eq.AppendSinS	2023-06-08
 Tensor.Slice.eq.Block	2020-03-12
 Tensor.Slice.given.Slice.Eq.Lt	2019-03-24
 Tensor.Softmax.eq.DivExp_KeepdimSumExp	2020-12-28
-Tensor.Softmax.eq.AddBlockS.of.Eq_DivBlock__Stack_Mul_ReducedSumExpGet_SlicedRelu	2022-01-02
+Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append	2022-01-02
 Tensor.Softmax.eq.AddBlockS.of.Eq_Div_Stack_Mul_Exp.tf	2022-01-01
 Tensor.Softmax.eq.AddBlockS.of.Eq_Sub_Stack_Mul_LogSumExp.tf	2022-01-03
 Tensor.Softmax.eq.AddBlockS.of.Eq_Sub_Stack_Mul_LogSumExpAdd_Block.biased	2022-03-14

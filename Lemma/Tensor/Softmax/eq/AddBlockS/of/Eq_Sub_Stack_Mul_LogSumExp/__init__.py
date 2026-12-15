@@ -36,7 +36,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Real, Nat
+    from Lemma import Tensor, Bool, Real, Nat, Matrix
 
     n, l, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Stack).apply(Tensor.Stack_PowGetS.eq.Pow)
 
-    Eq << Tensor.Softmax.eq.AddBlockS.of.Eq_DivBlock__Stack_Mul_ReducedSumExpGet_SlicedRelu.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.apply(Eq[-1])
 
 
 
