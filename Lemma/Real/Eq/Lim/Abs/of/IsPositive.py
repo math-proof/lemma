@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Nat.Gt_Sub_1.of.Gt, 0)
 
-    Eq << Bool.Any_AllInter.of.Any_All.Any_All.apply(Eq[-1], Eq[3])
+    Eq << Set.Any_All_And.Any_All.Any_All.apply(Eq[-1], Eq[3])
 
     Eq << Eq[-1].this.find(Less & Less).args[:2].apply(Nat.Lt.Lt.given.Lt_Min)
 

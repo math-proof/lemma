@@ -16,7 +16,7 @@ def apply(limited_f, limited_g):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Int, Nat
+    from Lemma import Real, Bool, Int, Nat, Set
 
     x, x0 = Symbol(real=True)
     f, g = Function(real=True)
@@ -33,7 +33,7 @@ def prove(Eq):
     assert B > 0
     Eq << Eq[-2].subs(ε, ε / B)
 
-    Eq << Bool.Any_AllInter.of.Any_All.Any_All.apply(Eq[-1], Eq[-2])
+    Eq << Set.Any_All_And.Any_All.Any_All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.expr.apply(Int.Lt.Abs.Mul.of.Lt.Lt)
 

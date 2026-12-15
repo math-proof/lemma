@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(Any_All_0, Any_All_1):
     from Lemma.Bool.Any.All.And.of.All.Any import limits_dependent
     from sympy.concrete.limits import limits_intersect
