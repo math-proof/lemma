@@ -1,9 +1,9 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
-    ((((((A, i), (S[0], S[i])), (S[i], S[0], (l, n))), (S[A[i + Min(l, n) - 1, i:i + Min(l, n) - 1]], (S[i], S[0], S[n - Min(l, n) + 1]))), ((((S[A], S[i]), (S[i], (S[i], (S[n], u)))), (S[i], S[0], (S[1], S[n], S[-Min(n, u)]))), (((S[A], S[i + n - Min(n, u) + 1]), (S[i + n - Min(n, u) + 1], S[n])), (S[i], S[0], (S[n], S[u]))))), (S[A[i][relu(i - l + 1):Min(n, i + u)]], (S[i], S[0], S[n]))), z = \
+    ((((((A, i), (S[0], S[i])), (S[i], S[0], (l, n))), (S[A[i + Min(l, n), i + 1:i + Min(l, n)]], (S[i], S[0], S[n - Min(l, n)]))), ((((S[A], S[i]), (S[i], (S[i], (S[n], u)))), (S[i], S[0], (S[n], S[-Min(n, u)]))), (((S[A], S[i + n - Min(n, u)]), (S[i + n - Min(n, u)], S[n])), (S[i], S[0], (S[n], S[u]))))), (S[A[i][relu(i - l + 1):Min(n, i + u)]], (S[i], S[0], S[n]))), z = \
     eq.of(Equal[BlockMatrix[1][
         BlockMatrix[
             Stack[
@@ -11,7 +11,7 @@ def apply(eq):
                     Zeros,
                     Exp[Sliced[Indexed]]
                 ],
-                Tuple[Min - 1]
+                Tuple[Min]
                 ],
             Stack[Exp]
             ],
@@ -22,7 +22,7 @@ def apply(eq):
                     Exp[Sliced[Indexed]],
                     Zeros
                     ],
-                Tuple[Min - 1]
+                Tuple[Min]
                 ]
             ]
         ] / Stack[Ones * ReducedSum[Exp]]])
@@ -30,10 +30,10 @@ def apply(eq):
     assert n >= 2 and u >= 2
     breadth = Add(Min(l, n), Min(u, n), -1)
     return Equal(softmax(A + (BandPart[l - 1, u - 1](Ones(n, n)) - 1) * oo), BlockMatrix(
-        Stack[i:Min(l, n) - 1](BlockMatrix(z[i, Min(l, n) - 1 - i:Min(l, n) - 1], Zeros(n - i))),
-        Stack[i:n - Min(l, n) + 1](BlockMatrix(Zeros(i), z[i + Min(l, n) - 1,:Min(l, n) - 1], Zeros(n - i - Min(l, n) + 1)))) + BlockMatrix(
-        Stack[i:n - Min(u, n) + 1](BlockMatrix(Zeros(i), z[i, Min(l, n) - 1:], Zeros(n - i - Min(u, n)))),
-        Stack[i:Min(u, n) - 1](BlockMatrix(Zeros(n - Min(u, n) + i + 1), z[i + n - Min(u, n) + 1, Min(l, n) - 1:breadth - i - 1]))))
+        Stack[i:Min(l, n)](BlockMatrix(z[i, Min(l, n) - i - 1:Min(l, n) - 1], Zeros(n - i))),
+        Stack[i:n - Min(l, n)](BlockMatrix(Zeros(i + 1), z[i + Min(l, n), :Min(l, n) - 1], Zeros(n - i - Min(l, n))))) + BlockMatrix(
+        Stack[i:n - Min(u, n)](BlockMatrix(Zeros(i), z[i, Min(l, n) - 1:], Zeros(n - i - Min(u, n)))),
+        Stack[i:Min(u, n)](BlockMatrix(Zeros(n - Min(u, n) + i), z[i + n - Min(u, n), Min(l, n) - 1:breadth - i]))))
 
 
 @prove
@@ -47,11 +47,11 @@ def prove(Eq):
     z = Symbol(shape=(n, breadth), real=True)
     Eq << apply(Equal(z, BlockMatrix[1](
         BlockMatrix(
-            Stack[i:Min(l, n) - 1](BlockMatrix(Zeros(Min(l, n) - i - 1), Exp(A[i,:i]))),
-            Stack[i:n - Min(l, n) + 1](Exp(A[i + Min(l, n) - 1, i:i + Min(l, n) - 1]))),
+            Stack[i:Min(l, n)](BlockMatrix(Zeros(Min(l, n) - i - 1), Exp(A[i, :i]))),
+            Stack[i:n - Min(l, n)](Exp(A[i + Min(l, n), i + 1:i + Min(l, n)]))),
         BlockMatrix(
-        Stack[i:n - Min(u, n) + 1](Exp(A[i, i:i + Min(u, n)])),
-        Stack[i:Min(u, n) - 1](BlockMatrix(Exp(A[i + n - Min(u, n) + 1, n - Min(u, n) + i + 1:]), Zeros(i + 1))))) / Stack[i:n](Ones(breadth) * ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)])))))
+        Stack[i:n - Min(u, n)](Exp(A[i, i:i + Min(u, n)])),
+        Stack[i:Min(u, n)](BlockMatrix(Exp(A[i + n - Min(u, n), n - Min(u, n) + i:]), Zeros(i + 1))))) / Stack[i:n](Ones(breadth) * ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)])))))
 
     Ξ = Symbol(Eq[1].find(BandPart))
     Eq.ksi_def = Ξ.this.definition
@@ -131,11 +131,11 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.And.collect, cond=Eq[-1].find(Element))
 
-    Eq << Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.In.Ico.BandPart.lower.offset)
+    Eq << Eq[-1].this(i, j).find(And).apply(Set.OrLt.Or.Is.In.Ico.BandPart.lower)
 
     Eq << Eq[-1].this.find(And).apply(Bool.And.collect, cond=Eq[-1].rhs.args[1].find(Element))
 
-    Eq.zij_dquote_def = Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.In.Ico.BandPart.upper.offset)
+    Eq.zij_dquote_def = Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.In.Ico.BandPart.upper.Min)
 
     Eq.zi_quote_def = Eq[0][i]
 
@@ -161,5 +161,10 @@ def prove(Eq):
 
 if __name__ == '__main__':
     run()
-# created on 2022-01-01
+# created on 2022-01-02
+
 # updated on 2023-05-21
+
+
+
+from . import tf
