@@ -64,7 +64,7 @@ def subs(self, old, new, simplify=True, assumptions={}, index=None, limits=None)
     return self
 
 
-@apply
+@apply(given=True)
 def apply(All_Eq, f_eq, reverse=False, simplify=True, assumptions={}):
     assert not f_eq.is_Quantifier
     (lhs, rhs), *limits = All_Eq.of(All[Equal])

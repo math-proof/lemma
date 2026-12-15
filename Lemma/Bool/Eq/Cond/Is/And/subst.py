@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(eq, f_eq, *, reverse=False, simplify=True, assumptions={}, index=None):
-    from Lemma.Bool.All_UFn.of.UFn.All_Eq import subs
+    from Lemma.Bool.All.All.All_Eq import subs
     lhs, rhs = eq.of(Equal)
     if reverse:
         lhs, rhs = rhs, lhs
