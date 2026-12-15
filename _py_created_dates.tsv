@@ -3877,7 +3877,7 @@ Tensor.Softmax.eq.AddBlockS.of.Eq_SubAddBlockS__Stack_MulLogSumExp.bilinear_matr
 Tensor.Softmax.eq.AddBlockS.of.Eq_SubAddBlockS__Stack_Mul_LogSumExp.biased.tf	2022-03-15
 Tensor.Softmax.eq.AddBlockS.of.Eq_Sub_Stack_Mul_LogSumExpAdd_Block.bilinear_matrix_attention.biased	2022-01-04
 Tensor.Softmax.eq.Block.of.Eq_DivBlock_Stack_ExpGet_Sliced_Add_Min.lower_triangle	2022-01-02
-Tensor.Softmax.eq.Block.of.Eq_Div_Stack_Mul_ReducedSumExp.upper_triangle	2022-01-02
+Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append	2022-01-02
 Tensor.Softmax.eq.Block.of.Eq_SubBlock__Stack_Mul_LogSumExp.upper_triangle	2022-01-03
 Tensor.Softmax.eq.Block.of.Eq_Block.Eq_Block.Eq_Sub_Stack_Mul_LogSumExp.relative_distance.upper_triangle	2022-03-30
 Tensor.Softmax.eq.Block.of.Eq_Block.Eq_Block.Eq_Sub_Stack_Mul_LogSumExp.relative_distance.lower_triangle.tf	2022-03-29

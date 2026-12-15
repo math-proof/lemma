@@ -1,9 +1,9 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
-    (((((A, i), (S[i], (S[i], u))), (S[i], S[0], (n,  S[u]))), (A[i + n - Min(n, u), i + n - Min(n, u):], (S[i], S[0], S[u]))), (A[i, i:Min(n, i + u)], (S[i], S[0], S[n]))), z = \
+    (((((A, i), (S[i], (S[i], W))), (S[i], S[0], (n, S[W]))), (A[i + n - W, i + n - W:], (S[i], S[0], S[W]))), (sliced, (S[i], S[0], S[n]))), z = \
     eq.of(Equal[
         BlockMatrix[
             Stack[
@@ -17,25 +17,29 @@ def apply(eq):
             ]
         ] / Stack[Ones * ReducedSum[Exp]]])
 
-    assert n >= 2 and u >= 2 and u <= n
+    if W.func is Min:
+        u, = [arg for arg in W.args if arg != n]
+    else:
+        u = W
+    assert sliced == A[i, i:Min(n, i + u)]
+    assert n >= 2 and u >= 2
 
     return Equal(softmax(A + (BandPart[0, u - 1](Ones(n, n)) - 1) * oo), BlockMatrix(
-        Stack[i:n - u](BlockMatrix(Zeros(i), z[i], Zeros(n - i - u))),
-        Stack[i:u](BlockMatrix(Zeros(n - u + i), z[i + n - u, :u - i]))))
+        Stack[i:n - W](BlockMatrix(Zeros(i), z[i], Zeros(n - i - W))),
+        Stack[i:W](BlockMatrix(Zeros(n - W + i), z[i + n - W, :W - i]))))
 
 
 @prove
 def prove(Eq):
     from Lemma import Tensor, Set, Bool, Nat, Vector, Int, Matrix
 
-    n = Symbol(domain=Range(2, oo))
-    u = Symbol(domain=Range(2, n + 1))
+    n, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
     i = Symbol(integer=True)
-    z = Symbol(shape=(n, u), real=True)
+    z = Symbol(shape=(n, Min(n, u)), real=True)
     Eq << apply(Equal(z, BlockMatrix(
-        Stack[i:n - u](Exp(A[i, i:i + u])),
-        Stack[i:u](BlockMatrix(Exp(A[i + n - u, n - u + i:]), Zeros(i)))) / Stack[i:n](Ones(u) * ReducedSum(Exp(A[i, i:Min(n, i + u)])))))
+        Stack[i:n - Min(n, u)](Exp(A[i, i:i + Min(n, u)])),
+        Stack[i:Min(n, u)](BlockMatrix(Exp(A[i + n - Min(n, u), n - Min(n, u) + i:]), Zeros(i)))) / Stack[i:n](Ones(Min(n, u)) * ReducedSum(Exp(A[i, i:Min(n, i + u)])))))
 
     i = Eq[1].find(Stack).variable
     Ξ = Symbol(Eq[1].find(BandPart))
@@ -113,7 +117,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.And.collect, cond=Eq[-1].find(Element))
 
-    Eq << Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.In.Ico.BandPart.upper)
+    Eq << Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.In.Ico.BandPart.upper.Min)
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq.zij_def, Eq[-1])
 
