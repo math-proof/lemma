@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Fin.Sum_BFn.comm)
 
-    Eq << Bool.Ite.of.Iff.apply(Eq[0], Eq[-1].lhs)
+    Eq << Bool.Ite.Iff.apply(Eq[0], Eq[-1].lhs)
 
 
 if __name__ == '__main__':
