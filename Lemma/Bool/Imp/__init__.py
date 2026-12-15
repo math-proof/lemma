@@ -1,3 +1,4 @@
+from . import et
 from . import given
 from . import Is
 from . import of
@@ -8,7 +9,7 @@ from . import And
 from . import fold
 from . import Or
 from . import Any
-from . import ImpNot
 from . import Cond
 from . import Iff
 from . import ImpAnd_Not
+from . import ImpNot

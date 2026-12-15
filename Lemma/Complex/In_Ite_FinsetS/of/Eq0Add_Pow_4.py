@@ -39,7 +39,7 @@ def prove(Eq):
     fx = x ** 4 + alpha * x ** 2 + beta * x + gamma
     Eq << apply(Equal(fx, 0), x=x)
 
-    Eq << Bool.Imp.ImpNot.of.Cond.apply(Eq[0], cond=Equal(beta, 0))
+    Eq << Bool.Imp.et.ImpNot.apply(Eq[0], cond=Equal(beta, 0))
 
     Eq <<= Bool.ImpEq.of.ImpEq.subst.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
 

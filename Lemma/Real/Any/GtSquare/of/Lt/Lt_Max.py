@@ -62,7 +62,7 @@ def prove(Eq):
     Eq.is_positive, Eq.is_nonpositive = Eq[-2].this.rhs.rhs.apply(Real.Any.GtSquare.of.Le_0.Gt_0.Lt),\
         Eq[-1].this.rhs.apply(Bool.Imp_And.ImpAnd)
 
-    Eq <<= Eq.is_nonpositive.this.rhs.rhs.apply(Bool.Imp.ImpNot.of.Cond, cond=m + M < 0)
+    Eq <<= Eq.is_nonpositive.this.rhs.rhs.apply(Bool.Imp.et.ImpNot, cond=m + M < 0, split=False)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Imp.Imp.of.Imp_And)
 

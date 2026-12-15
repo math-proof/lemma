@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << -Eq[-2].this.rhs
 
-    Eq << Bool.Imp.ImpNot.of.Cond.apply(Eq[0], cond=a > b)
+    Eq << Bool.Imp.et.ImpNot.apply(Eq[0], cond=a > b)
 
     Eq <<= Eq[-2].this.rhs.apply(Real.Integral.eq.Mul.Lim.Lebesgue.of.Ge_0, Eq[-3].find(Integral)), Eq[-1].this.rhs.apply(Real.Integral.eq.Mul.Lim.Lebesgue.of.Ge_0, Eq[-4].find(Integral))
 
