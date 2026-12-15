@@ -20,7 +20,7 @@ def prove(Eq):
     Eq << apply(Imply(Equal(f[n], g[n]) & Element(x, A), Equal(f[n + 1], g[n + 1])))
 
     Eq << Bool.ImpAndS.Imp.apply(Eq[1], cond=Element(x, A))
-    Eq << Bool.Imp.of.Imp_And.apply(Eq[-1], index=0)
+    Eq << Bool.Function.Function_And.apply(Eq[-1], index=0)
 
 
 if __name__ == '__main__':

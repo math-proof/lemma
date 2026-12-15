@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Gt.of.Gt.Eq)
 
-    Eq << Bool.Imp.of.Imp_And.apply(Eq[-1], 1)
+    Eq << Bool.Function.Function_And.apply(Eq[-1], 1)
 
     Eq << Bool.All.of.All_Imp.apply(Eq[-1])
 

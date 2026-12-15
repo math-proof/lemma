@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=0):
     fx, fy = given.of(Imply)
     eqs = fy.of(And)
