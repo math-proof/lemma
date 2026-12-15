@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Random.All_EqProbCondJoint.cond, r[t])
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Expectation).apply(Random.All_Eq_Integral_SMulProb_Cond.Measurable.SinglePSpacePi)
 

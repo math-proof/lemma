@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_Ite.given.Imp.apply(Eq[-2]), Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Eq[-1].this.lhs.apply(Real.EqZero.of.Ne, f, x)
 

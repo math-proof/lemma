@@ -40,19 +40,19 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Random.All_EqProb_Joint.SinglePSpacePi, y)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Sum).simplify()
 
     Eq << Eq[-1].this.find(Sum).apply(Random.Sum.eq.One.Conditioned)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[1])
 
     Eq << Eq[-1].this.rhs.reversed
 
     Eq << Eq[-1].this.lhs.apply(Random.All_Imp_All_EqProbJoint__0, y)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
 
 

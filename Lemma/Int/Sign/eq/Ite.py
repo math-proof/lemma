@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Equal(x, 0))
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
 
@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.EqAbs.of.Gt_0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Eq.lt_zero.this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.Abs.eq.Neg.of.Lt_0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
 
 

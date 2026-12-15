@@ -81,7 +81,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.All.apply(Eq.gt_infer, i)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq.eq_infer)
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq.eq_infer)
 
     Eq << Bool.Imp.given.Cond.apply(Eq[-1])
 
@@ -93,7 +93,7 @@ def prove(Eq):
 
     Eq << Imply(Equal(j, i), Equal(Eq[-1].rhs.args[1].expr, Eq[-1].rhs.args[2].expr), plausible=True)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.lhs.apply(Tensor.Square.Norm.eq.Dot.Conj, swap=True)
 

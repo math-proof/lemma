@@ -17,11 +17,11 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[1], cond=Equal(x, 0))
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Equal(x, S.Pi))
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 

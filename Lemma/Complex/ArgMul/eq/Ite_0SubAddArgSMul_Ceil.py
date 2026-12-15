@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.MulSubS.eq.Zero.of.OrEqS)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[2], invert=True)
 

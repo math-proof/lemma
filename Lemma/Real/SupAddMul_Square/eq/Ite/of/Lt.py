@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Real.Sup_Add_Mul_Square.eq.IteIn.of.Lt_0.Lt, a * x ** 2 + b * x + c, x)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Bool.Imp.given.Cond.apply(Eq[-1])
 

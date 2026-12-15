@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq[-2], cond=A_t > 0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Bool.Imp.given.Imp_And.apply(Eq[-3]), Bool.Imp.given.Imp_And.apply(Eq[-2])
 
@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.reversed
 
-    Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-2]), Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.find(Min).apply(Nat.Min.eq.Mul), Eq[-1].this.find(Min).apply(Nat.Min.eq.Mul.Max)
 

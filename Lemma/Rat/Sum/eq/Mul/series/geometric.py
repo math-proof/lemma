@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Bool.BFn_Ite.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Eq[-1].this.lhs.apply(Rat.EqSum.of.Ne.geometric_series, Eq[0].lhs)
 

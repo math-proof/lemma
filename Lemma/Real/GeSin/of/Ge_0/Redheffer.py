@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq[-1], cond=x >= 0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Bool.Imp.given.Cond.invert.apply(Eq[-1])
 
@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq.ge, cond=x > S.Pi)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     t = Symbol(x - S.Pi)
     Eq << t.this.definition

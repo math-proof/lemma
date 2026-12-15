@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Sum).apply(Finset.Sum.limits.separate)
 

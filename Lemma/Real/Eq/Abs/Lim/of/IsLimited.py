@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1], None)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-3])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-3])
 
     Eq << Eq[-1].this.lhs.apply(Real.Eq_0.Lim.Abs.of.Eq_0)
 

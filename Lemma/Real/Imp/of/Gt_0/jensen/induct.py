@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq.initial.this.lhs.apply(Bool.UFn.of.UFn.Eq, ret=0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq.induct = Eq[1].subs(n, n + 1)
 

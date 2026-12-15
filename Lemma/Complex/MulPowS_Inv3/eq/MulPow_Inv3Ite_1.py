@@ -25,15 +25,15 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[2], invert=True)
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Eq[-1].find(ExprCondPair[~Equal]))
 
-    Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-2]), Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
+    Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Complex.OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero)
 
@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 
-    Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-2]), Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
     Eq <<= Eq[-2].this.lhs.apply(Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS)

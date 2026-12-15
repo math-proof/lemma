@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Real.Integral.eq.Lim.Riemann.of.Gt, Eq[0].lhs)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
 
 if __name__ == '__main__':

@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq.le_zero, cond=n < 0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2])
 

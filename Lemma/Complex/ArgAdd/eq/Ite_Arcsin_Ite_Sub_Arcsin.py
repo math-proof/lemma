@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.EqAbs.of.Ge_0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq.eq2 = Bool.Ite.of.Imp_Eq.apply(Eq.suffice, Eq.eq1.lhs)
 
@@ -67,7 +67,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.Abs.eq.Neg.of.Lt_0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq << Bool.Ite__Ite.eq.Ite__IteAnd_Not.apply(Eq.eq2.rhs, 1, 2)
 

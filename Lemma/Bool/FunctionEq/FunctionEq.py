@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given):
     eq, f = given.of(Imply)
     old, new = eq.of(Equal)

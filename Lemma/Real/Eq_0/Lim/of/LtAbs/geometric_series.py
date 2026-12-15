@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq.lt_zero, Eq.is_zero = Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq.le_zero, cond=γ < 0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq.is_zero)
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq.is_zero)
 
     Eq << Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq.gt_zero)
 

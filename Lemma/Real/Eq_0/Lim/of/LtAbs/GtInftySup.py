@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq.lt_zero, Eq.is_zero = Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq.le_zero, cond=λ < 0)
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq.is_zero)
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq.is_zero)
 
     Eq << Eq[-1].this.find(Limit)().expr.simplify()
 

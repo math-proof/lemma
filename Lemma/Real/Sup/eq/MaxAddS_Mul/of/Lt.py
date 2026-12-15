@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.lhs.apply(Real.Sup.eq.MaxAddS_Mul.of.Gt_0.Lt, a * x + b, x), Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
-    Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.apply(Real.Sup.eq.MaxAddS_Mul.of.Lt_0.Lt, a * x + b, x), Bool.Imp.given.Cond.apply(Eq[-1])
 

@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[1], cond=Equal(S, S.etype.emptySet))
 
-    Eq << Bool.Imp.given.ImpEq.apply(Eq[-2])
+    Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Lt.given.And)
 

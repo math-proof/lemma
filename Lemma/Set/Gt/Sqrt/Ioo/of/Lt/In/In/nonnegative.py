@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[3], cond=Equal(x, 0))
 
-    Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-2]), Bool.Imp_And.of.Cond.apply(Eq[1], cond=Eq[-1].lhs)
+    Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.Imp_And.of.Cond.apply(Eq[1], cond=Eq[-1].lhs)
 
     Eq << Bool.Imp.given.Cond.apply(Eq[-2])
 

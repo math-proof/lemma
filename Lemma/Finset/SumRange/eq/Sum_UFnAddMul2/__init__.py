@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.Odd.of.Ne_0)
 
-    Eq <<= Bool.Imp.given.ImpEq.apply(Eq[-3]), Bool.Imp.given.ImpEq.apply(Eq[-1])
+    Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-3]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.OddAdd_1.of.Even, ret=0), Eq[-1].this.lhs.apply(Nat.EvenAdd_1.of.Odd, ret=0)
 
