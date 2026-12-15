@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this().expr.lhs.simplify()
 
-    Eq << Bool.Any.of.All_Eq.Any.subst.apply(Eq.x_union_s0, Eq[-1])
+    Eq << Set.Any_InAddMul.Any_InAddMul.All_Eq.apply(Eq.x_union_s0, Eq[-1])
 
     Eq << Eq.plausible_notcontains.this.expr.apply(Set.Inter_Finset.eq.Empty.of.NotIn)
 

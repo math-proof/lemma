@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << ~Eq[1]
 
-    Eq << Bool.Any.of.All_Eq.Any.subst.apply(Eq[-1], Eq[-2])
+    Eq << Set.Any_InAddMul.Any_InAddMul.All_Eq.apply(Eq[-1], Eq[-2])
 
 
 

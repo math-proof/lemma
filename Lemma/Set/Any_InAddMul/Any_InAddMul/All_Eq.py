@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq, any, reverse=False):
     (lhs, rhs), *limits_f = eq.of(All[Equal])
     f_eq, *limits_e = any.of(Any)
