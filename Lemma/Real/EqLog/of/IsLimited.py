@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Set.In.Icc.of.Lt.Gt)
 
-    Eq << Bool.Any.All.And.of.Cond.Any_All.apply(Eq.A_is_positive, Eq[-1])
+    Eq << Set.Any_All_And.Any_All.apply(Eq.A_is_positive, Eq[-1])
 
     Eq << Eq[-1].this.expr.expr.apply(Set.In.Div.of.Gt_0.In)
 

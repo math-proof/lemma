@@ -41,13 +41,13 @@ def prove(Eq):
 
     Eq.A_is_positive = Set.Gt_0.Abs.of.IsNotZero.apply(Eq.is_nonzero_real)
 
-    Eq << Bool.Any.All.And.of.Cond.Any_All.apply(Eq.A_is_positive / 2, Eq[-1])
+    Eq << Set.Any_All_And.Any_All.apply(Eq.A_is_positive / 2, Eq[-1])
 
     Eq << Eq[-1].this.expr.expr.apply(Nat.LtInv.of.Gt_0.Gt)
 
     Eq << Rat.Lt0Div.of.Gt_0.apply(Eq.A_is_positive)
 
-    Eq << Bool.Any.All.And.of.Cond.Any_All.apply(Eq[-1], Eq[-2])
+    Eq << Set.Any_All_And.Any_All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.expr.apply(Nat.LtMul.of.Gt_0.Lt)
 

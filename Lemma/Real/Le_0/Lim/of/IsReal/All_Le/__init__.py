@@ -15,7 +15,7 @@ def apply(el, all_le):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Nat
+    from Lemma import Real, Bool, Nat, Set
 
     x = Symbol(real=True)
     x0 = Symbol(real=True, given=True)
@@ -35,7 +35,7 @@ def prove(Eq):
     δ_quote = Symbol(real=True, positive=True)
     Eq << Real.Any.All.Gt.of.Gt_0.Eq_Lim.apply(*Eq[-2:], delta=δ_quote)
 
-    Eq << Bool.Any.All.And.of.Cond.Any_All.apply(Eq[-2] / 2, Eq[-1])
+    Eq << Set.Any_All_And.Any_All.apply(Eq[-2] / 2, Eq[-1])
 
     Eq << Eq[-1].this.find(And).apply(Nat.Gt.of.Gt.Gt)
 
