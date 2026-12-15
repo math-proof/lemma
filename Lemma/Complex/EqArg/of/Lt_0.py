@@ -9,7 +9,7 @@ def apply(is_negative, z):
 
 @prove
 def prove(Eq):
-    from Lemma import Nat, Bool, Real
+    from Lemma import Nat, Real, Set
 
     z = Symbol(complex=True, given=True)
     r = Symbol(real=True)
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq <<= Eq[1] & Eq[-1]
 
-    Eq << Eq[-1].this.apply(Bool.Cond.Any.given.Any_And, simplify=None)
+    Eq << Eq[-1].this.apply(Set.Any_And.Any, simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Nat.Eq.UFn.given.Eq.UFn)
 

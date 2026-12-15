@@ -12,7 +12,7 @@ def apply(fraction):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat, Int
+    from Lemma import Bool, Nat, Int, Set
 
     n = Symbol(integer=True)
     Eq << apply(frac(-n / 2))
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.find(Equal[0]).apply(Nat.Eq_even.given.Any), Eq[-1].this.rhs.find(Unequal[0]).apply(Int.Mod.ne.Zero.given.Any)
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.Cond.Any.given.Any_And, simplify=None), Eq[-1].this.rhs.apply(Bool.Cond.Any.given.Any_And, simplify=None)
+    Eq <<= Eq[-2].this.rhs.apply(Set.Any_And.Any, simplify=None), Eq[-1].this.rhs.apply(Set.Any_And.Any, simplify=None)
 
     Eq <<= Eq[-2].this.find(And).apply(Nat.Eq.UFn.given.Eq.UFn), Eq[-1].this.find(And).apply(Nat.Eq.UFn.given.Eq.UFn)
 

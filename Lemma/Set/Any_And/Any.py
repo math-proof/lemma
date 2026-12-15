@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(cond, any):
     fn, *limits = any.of(Any)
 
