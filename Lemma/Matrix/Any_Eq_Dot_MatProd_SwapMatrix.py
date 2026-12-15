@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq << Eq.limits_assertion.this.expr.apply(Set.In.Subset.of.EqInsert)
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Eq[-2].this.expr.apply(Set.Delta0.eq.Sub1.of.In).reversed
 

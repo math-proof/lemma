@@ -11,13 +11,13 @@ def apply(given, index):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x, y, z, a, b, c = Symbol(real=True)
     f, g = Function(shape=(), real=True)
     Eq << apply(All[x:0:a](Any[y:0:b](All[z:0:c]((g(x, y, z) <= 1) & (f(x, y, z) >= 1)))), index=0)
 
-    Eq << Eq[0].this.find(All).apply(Bool.All.All.of.All_And)
+    Eq << Eq[0].this.find(All).apply(Set.All_And_All.All_And)
 
     Eq << Eq[-1].this.expr.apply(Bool.Any.Any.of.Any_And)
 

@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq.A_diagonal, *Eq[-2:] = Bool.And_And.of.And.apply(Eq[-1], None)
 
-    Eq <<= Bool.All.All.of.All_And.apply(Eq[-1]), Set.In_Union.of.In.apply(Eq[-2], Reals)
+    Eq <<= Set.All_And_All.All_And.apply(Eq[-1]), Set.In_Union.of.In.apply(Eq[-2], Reals)
 
     Eq.A_lower = Bool.Function.All.apply(Eq[-3])
 

@@ -10,13 +10,13 @@ def apply(all_a, all_b):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     e = Symbol(real=True)
     f, g, h = Function(integer=True)
     Eq << apply(All[e:g(e) > 0](f(e) > 0), All[e:g(e) > 0](h(e) > 0))
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
 
 

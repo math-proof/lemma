@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=-1):
     eqs, *limits = given.of(All[And])
     if index is None:

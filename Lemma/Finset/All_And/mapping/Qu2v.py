@@ -38,11 +38,11 @@ def prove(Eq):
     Q = Eq[2].lhs.base
     Eq << Set.All_CupFinset.eq.Ico.apply(Q[u])
 
-    Eq.x_slice_last, Eq.x_slice_domain = Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq.x_slice_last, Eq.x_slice_domain = Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Eq.x_slice_domain.this.expr.apply(Finset.And.of.Eq.index, v)
 
-    Eq.h_domain, Eq.x_h_equality = Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq.h_domain, Eq.x_h_equality = Set.All_And_All.All_And.apply(Eq[-1])
 
     hv = Eq.x_h_equality.expr.lhs.indices[0]
     Eq << Matrix.All_InDotSwapMatrix.of.Eq_SetOf_EqRange.apply(n + 1, w=w)

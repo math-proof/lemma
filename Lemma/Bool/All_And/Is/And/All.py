@@ -9,7 +9,7 @@ def apply(self, simplify=True):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     i = Symbol(integer=True)
     n = Symbol(integer=True, positive=True, given=False)
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.All.All.of.All_And)
+    Eq << Eq[-2].this.lhs.apply(Set.All_And_All.All_And)
 
     Eq << Eq[-1].this.rhs.apply(Bool.All_And.given.All.All)
 

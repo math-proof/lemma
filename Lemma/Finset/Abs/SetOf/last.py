@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Set.All_CupFinset.eq.Ico.apply(P_quote)
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq.x_quote_n_definition, Eq[-2], simplify=False)
 

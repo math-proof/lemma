@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(n, n + 1)
 
-    Eq << Eq.induct.this.find(All).apply(Bool.All.All.of.All_And)
+    Eq << Eq.induct.this.find(All).apply(Set.All_And_All.All_And)
 
     Eq << Eq[-1].this.find(Element[~Sum]).apply(Finset.SumIco.eq.AddSumIco.of.Le)
 

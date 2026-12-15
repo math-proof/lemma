@@ -10,7 +10,7 @@ def apply(Any_All_et_ge):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Nat
+    from Lemma import Real, Bool, Nat, Set
 
     a = Symbol(real=True, shape=(oo,), given=True)
     n = Symbol(integer=True)
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.find(And).apply(Nat.Le.of.Le.Le, ret=1)
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.All.of.All_And)
+    Eq << Eq[-1].this.expr.apply(Set.All_And_All.All_And)
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 

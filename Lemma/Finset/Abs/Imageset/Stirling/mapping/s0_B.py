@@ -31,7 +31,7 @@ def prove(Eq):
     e = Symbol(etype=dtype.integer.set)
     Eq << Set.All_And.baseset.apply(s0_quote)
 
-    Eq.x_union_s0, *_ = Bool.All.All.of.All_And.apply(Eq[-1], slice(1, None, 2))
+    Eq.x_union_s0, *_ = Set.All_And_All.All_And.apply(Eq[-1], slice(1, None, 2))
 
     i = Symbol(integer=True)
     x = Eq[0].rhs.variable.base

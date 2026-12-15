@@ -20,11 +20,11 @@ def prove(Eq):
 
     Eq << Bool.All_And.given.All.All.apply(Eq[1])
 
-    Eq[-1], Eq.Lij_is_real = Bool.All.All.of.All_And.apply(Eq[0])
+    Eq[-1], Eq.Lij_is_real = Set.All_And_All.All_And.apply(Eq[0])
 
     Eq << Eq[-1].this.expr.apply(Set.EqMul.of.IsPositive.Eq, ret=1)
 
-    Eq.Ati_def, Eq.Lii_is_positive = Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq.Ati_def, Eq.Lii_is_positive = Set.All_And_All.All_And.apply(Eq[-1])
 
     k = Symbol(domain=Range(t), given=False)
     # apply the second mathematical induction

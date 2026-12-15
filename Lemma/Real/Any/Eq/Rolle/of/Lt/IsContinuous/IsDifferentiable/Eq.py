@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq.All_And = Eq[-1].this.expr.apply(Real.And.Eq_Grad.of.Eq_Grad)
 
-    Eq << Bool.All.All.of.All_And.apply(Eq.All_And)
+    Eq << Set.All_And_All.All_And.apply(Eq.All_And)
 
     y = Eq[-1].expr.rhs
     Eq << Element(y, Interval(-oo, oo, left_open=False, right_open=False), plausible=True)

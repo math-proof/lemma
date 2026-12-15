@@ -17,7 +17,7 @@ def apply(eq, infer, eq_piece, All_And):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor, Nat
+    from Lemma import Finset, Bool, Tensor, Nat, Set
 
     n = Symbol(domain=Range(10, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -35,11 +35,11 @@ def prove(Eq):
                 Element(L[i, j], Reals),
                 Equal(A[i, j], L[i,:j + 1] @ L[j,:j + 1]))))))
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[3])
+    Eq << Set.All_And_All.All_And.apply(Eq[3])
 
-    Eq.Aii_def, Eq.Lii_is_positive = Bool.All.All.of.All_And.apply(Eq[-2])
+    Eq.Aii_def, Eq.Lii_is_positive = Set.All_And_All.All_And.apply(Eq[-2])
 
-    Eq.Aij_def, Eq.Lij_is_complex = Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq.Aij_def, Eq.Lij_is_complex = Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Bool.All_And.of.All.All.apply(Eq.Lii_is_positive, Eq.Lij_is_complex)
 

@@ -10,7 +10,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x = Symbol(real=True)
     A = Symbol(etype=dtype.real, given=True)
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq <<= ~Eq[0] & Eq[1]
 
-    Eq << Eq[-1].this.find(All).apply(Bool.All.All.of.All_And)
+    Eq << Eq[-1].this.find(All).apply(Set.All_And_All.All_And)
 
     Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
 

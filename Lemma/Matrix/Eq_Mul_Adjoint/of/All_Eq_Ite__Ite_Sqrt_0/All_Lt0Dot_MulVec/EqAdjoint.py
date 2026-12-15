@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq.eq_conj = Set.EqConj.of.IsReal.apply(Eq[-2])
 
-    Eq <<= Bool.All.All.of.All_And.apply(Eq[-1]), Set.In_Union.of.In.apply(Eq[-2], S.Complexes)
+    Eq <<= Set.All_And_All.All_And.apply(Eq[-1]), Set.In_Union.of.In.apply(Eq[-2], S.Complexes)
 
     Eq.A_lower = Bool.Function.All.apply(Eq[-3])
 

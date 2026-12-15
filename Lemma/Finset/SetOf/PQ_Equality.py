@@ -13,14 +13,14 @@ def apply(n, P_quote=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Finset, Bool
+    from Lemma import Set, Finset
 
     n = Symbol(integer=True, positive=True)
     Eq << apply(n)
 
     Eq << Set.All_CupFinset.eq.Ico.apply(Eq[-1].lhs)
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Eq[-3].this.expr.apply(Finset.EqImageRange.of.EqImageRange.Eq)
 
@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Set.All_CupFinset.eq.Ico.apply(Eq[1].lhs)
 
-    Eq << Bool.All.All.of.All_And.apply(Eq[-1])
+    Eq << Set.All_And_All.All_And.apply(Eq[-1])
 
     Eq << Eq[-3].this.expr.apply(Finset.Eq.of.Eq.Eq.permutation.push)
 
