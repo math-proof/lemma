@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Or_And.of.AndOrS, cond=p)
+    Eq << Eq[-2].this.lhs.apply(Bool.Or.et.Or.OrAnd.AndOrS, cond=p, split=False)
 
     Eq << Eq[-1].this.rhs.apply(Bool.And.given.Or.collect, cond=p)
 

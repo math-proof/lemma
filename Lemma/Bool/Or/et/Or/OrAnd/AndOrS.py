@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, *, cond=None):
     cond=sympify(cond)
 
