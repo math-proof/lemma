@@ -1,7 +1,9 @@
 from util import *
+from functools import partial
+from util.utility import given
 
 
-@apply(simplify=False)
+@partial(given, simplify=False)
 def apply(given, index=0):
     eqs, fy = given.of(Imply)
     cond = eqs.of(And)

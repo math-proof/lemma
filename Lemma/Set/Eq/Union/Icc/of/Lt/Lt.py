@@ -33,9 +33,9 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 
-    Eq << Bool.ImpAnd.given.Imp.apply(Eq[-2], 1)
+    Eq << Bool.ImpAnd.Imp.apply(Eq[-2], 1)
 
-    Eq << Bool.ImpAnd.given.Imp.apply(Eq[-1])
+    Eq << Bool.ImpAnd.Imp.apply(Eq[-1])
 
 
 
