@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq[1], Eq[0])
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_UFn.of.All_UFn.Any_Eq)
+    Eq << Eq[-1].this.expr.apply(Bool.Any.Any_Eq.All)
 
 
 if __name__ == '__main__':

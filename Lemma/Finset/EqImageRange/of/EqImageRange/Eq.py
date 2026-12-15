@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.args[0].apply(Set.CupInsert.eq.Union_Cup, evaluate=False)
 
-    Eq << Bool.Any_UFn.of.All_UFn.Any_Eq.apply(Eq[-3].reversed, Eq[-1])
+    Eq << Bool.Any.Any_Eq.All.apply(Eq[-3].reversed, Eq[-1])
 
     Eq.paradox = Eq[-1].subs(Eq[0])
 
@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq[1])
 
-    Eq << Bool.Any_UFn.of.All_UFn.Any_Eq.apply(Eq[-1].reversed, Eq[-3])
+    Eq << Bool.Any.Any_Eq.All.apply(Eq[-1].reversed, Eq[-3])
 
     Eq << Set.EqSDiff.of.NotIn.apply(Eq.plausible)
 
