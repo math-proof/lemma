@@ -30,7 +30,7 @@ def apply(eq_max, eq_min, eq_K_quote, eq_V_quote, eq_K, eq_V, Q, K, V):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Rat, Nat, Int
+    from Lemma import Tensor, Bool, Rat, Nat, Int, Matrix
 
     n, k, l, u, d = Symbol(integer=True, positive=True)
     d_z = Symbol(integer=True, positive=True)
@@ -100,7 +100,7 @@ def prove(Eq):
 
     Eq <<= Bool.Eq.Eq.Eq.apply(Eq.slice_K_dquote, Eq[-2]), Bool.Eq.Eq.Eq.apply(Eq.slice_V_dquote, Eq[-1])
 
-    Eq << Tensor.EqSoftmax.of.Eq_Max.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask.dilated.apply(Eq.beta, Eq.zeta, Eq[0], Eq[1], Q, K, V)
+    Eq << Matrix.XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1.Gt_0.Gt_0.Dvd_Sub_1.Gt_0.apply(Eq.beta, Eq.zeta, Eq[0], Eq[1], Q, K, V)
 
     Eq << Eq[-1].subs(Eq[-3], Eq[-2])
 

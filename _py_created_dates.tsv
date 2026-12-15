@@ -3740,7 +3740,7 @@ Tensor.EqSlice.of.Le.Eq	2020-12-30
 Tensor.EqSoftmax.of.All_Lt.Subset_Cup	2022-04-26
 Tensor.EqSoftmax.of.Eq_SubAddBlockS__Stack_Mul_LogSumExp.biased_lower_triangle	2022-03-13
 Tensor.EqSoftmax.of.Eq_Clip.Eq_Clip.bert.position_representation.relative	2021-01-03
-Tensor.EqSoftmax.of.Eq_Max.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask.dilated.compact	2021-12-26
+Matrix.XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1.Gt_0.Gt_0.Dvd_Sub_1.Gt_0.compact	2021-12-26
 Tensor.EqSoftmax.of.Eq_Max.Eq_Min.Eq_Clip.Eq_Clip.Eq_Clip.Eq_Clip.bert.position_representation.relative.band_part_mask.dilated.compact	2021-12-27
 Tensor.EqSoftmax.of.Eq_Max.Eq_Min.Eq_Clip.Eq_Clip.Eq_Clip.Eq_Clip.bert.position_representation.relative.band_part_mask.dilated.Get.compact	2021-12-28
 Tensor.EqSoftmax.of.Eq_Relu.Eq_Min.Eq.Eq.bert.position_representation.relative.band_part_mask	2021-12-14
