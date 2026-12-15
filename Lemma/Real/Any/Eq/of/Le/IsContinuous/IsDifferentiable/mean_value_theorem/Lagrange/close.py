@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[1] & Eq[-1], cond=b > a)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.args[0].reversed
 

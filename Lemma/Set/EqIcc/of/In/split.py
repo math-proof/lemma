@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp.Cond.apply(Eq[-2], cond=t > x), Bool.Imp.Cond.apply(Eq[-1], cond=t <= x)
 
-    Eq <<= Bool.Imp_And.of.ImpAnd.apply(Eq[-2]), Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.ImpAnd.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.apply(Nat.Gt.of.Gt.Gt), Eq[-1].this.rhs.apply(Nat.Le.of.Le.Le)
 

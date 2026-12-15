@@ -24,7 +24,7 @@ def prove(Eq):
     t, f, g = Function(integer=True)
     Eq << apply(Imply(Equal(t(x), y) & (f(x) > y), Equal(f(t(x), y), g(x))))
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[0])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[0])
 
     Eq << Eq[-1].this.rhs.args[:2].apply(Bool.UFn.of.UFn.Eq, swap=True)
 

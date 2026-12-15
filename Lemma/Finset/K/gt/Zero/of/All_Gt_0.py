@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq.induct1.this.lhs.apply(Set.All.given.AllUnion, Range(1, n + 2))
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(And, All).apply(Bool.Cond.of.All.subst, Eq[-1].lhs.variable, n + 1)
 

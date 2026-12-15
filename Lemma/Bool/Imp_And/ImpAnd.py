@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply(simplify=False)
+@apply(given=True, simplify=False)
 def apply(given, index=None):
     fx, fy = given.of(Imply)
     if index is None:

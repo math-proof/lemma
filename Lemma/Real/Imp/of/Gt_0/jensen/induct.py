@@ -139,7 +139,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Bool.All.of.Cond, Eq[-1].find(Derivative).variable)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Element(x[n], domain, plausible=True)
 
@@ -153,11 +153,11 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[-1], cond=Eq.induct1.rhs.lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], index=1)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], index=1)
 
     Eq << Eq[-1].this.rhs.apply(Bool.All_And.of.All.Cond, simplify=None)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], index=0)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], index=0)
 
     Eq << Eq[-1].this.rhs.find(Sum).apply(Finset.Sum.eq.SumRange)
 

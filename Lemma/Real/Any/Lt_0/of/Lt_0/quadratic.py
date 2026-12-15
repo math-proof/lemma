@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.ImpNot.of.Cond.apply(Eq[0], cond=b ** 2 - 4 * a * c >= 0)
 
-    Eq <<= Bool.Imp_And.of.ImpAnd.apply(Eq[-2]), Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.ImpAnd.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.apply(Real.Any.Lt_0.of.Lt_0.Add.ge.Zero, x=x), Eq[-1].this.rhs.apply(Rat.Lt_0.of.Lt_0.Add.lt.Zero, x=x)
 

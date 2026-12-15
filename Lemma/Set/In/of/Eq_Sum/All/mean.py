@@ -100,7 +100,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Bool.Imp.swap)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.of.ImpAnd)
+    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.ImpAnd)
 
     Eq << Eq[-1].this.rhs.rhs.apply(Set.In.Icc.of.In.In.In)
 

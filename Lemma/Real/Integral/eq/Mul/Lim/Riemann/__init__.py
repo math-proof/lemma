@@ -31,13 +31,13 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.args[1].apply(Nat.Gt_0.of.Lt)
 
     Eq << Eq[-1].this.rhs.apply(Rat.EqDiv.of.Gt_0.Eq)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Real.EqDarboux.of.Lt.Eq_Lim)
 

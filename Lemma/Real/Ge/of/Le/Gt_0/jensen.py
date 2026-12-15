@@ -86,7 +86,7 @@ def prove(Eq):
     Eq.suffice = Eq.any.limits_cond.this.apply(Set.Le.of.In.In)
     Eq <<= Set.Subset.Icc.of.In.In.apply(Eq.x0_contains, Eq.x_mean_contains), Set.Subset.Icc.of.In.In.apply(Eq.x_mean_contains, Eq.x1_contains)
     Eq <<= Bool.Imp.Cond.apply(Eq[-2], cond=Eq.suffice.lhs.args[0]), Bool.Imp.Cond.apply(Eq[-1], cond=Eq.suffice.lhs.args[1])
-    Eq <<= Bool.Imp_And.of.ImpAnd.apply(Eq[-2]), Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.ImpAnd.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
     Eq <<= Eq[-2].this.rhs.apply(Set.In.of.In.Subset), Eq[-1].this.rhs.apply(Set.In.of.In.Subset)
     Eq << Bool.ImpAndS.Imp.Imp.apply(Eq[-2], Eq[-1])
     Eq << Bool.Imp.Cond.apply(Eq.all_is_positive, cond=Eq[-1].lhs)

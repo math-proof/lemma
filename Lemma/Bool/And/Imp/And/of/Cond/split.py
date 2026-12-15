@@ -17,8 +17,8 @@ def prove(Eq):
 
     Eq << Bool.Imp.ImpNot.of.Cond.apply(Eq[0], cond=e > 0)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-2])
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-2])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
 
 if __name__ == '__main__':

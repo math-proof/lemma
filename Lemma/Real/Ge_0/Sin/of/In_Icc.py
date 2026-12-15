@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq[-1].lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.args[::2].apply(Set.In_SDiff.of.In.Ne, simplify=None)
 

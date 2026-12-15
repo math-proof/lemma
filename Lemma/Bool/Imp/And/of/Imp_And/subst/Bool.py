@@ -26,7 +26,7 @@ def prove(Eq):
     t, f, g = Function(integer=True)
     Eq << apply(Imply(Equal(t(x), y) & (f(x) > y), Equal(g(x), Piecewise((f(x), (f(x) > y)), (t(x), True)))))
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[0], 0)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[0], 0)
 
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn.of.BFnIte.Cond)

@@ -56,11 +56,11 @@ def prove(Eq):
     Eq <<= Eq[-2].this.rhs.rhs.args[:2].apply(Bool.UFn.of.UFn.Eq), \
         Eq[-1].this.rhs.rhs.args[:2].apply(Bool.UFn.of.UFn.Eq)
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.Imp_And.of.ImpAnd), \
+    Eq <<= Eq[-2].this.rhs.apply(Bool.Imp_And.ImpAnd), \
         Eq[-1].this.rhs.rhs.args[1].apply(Nat.Ge.of.Gt)
 
     Eq.is_positive, Eq.is_nonpositive = Eq[-2].this.rhs.rhs.apply(Real.Any.GtSquare.of.Le_0.Gt_0.Lt),\
-        Eq[-1].this.rhs.apply(Bool.Imp_And.of.ImpAnd)
+        Eq[-1].this.rhs.apply(Bool.Imp_And.ImpAnd)
 
     Eq <<= Eq.is_nonpositive.this.rhs.rhs.apply(Bool.Imp.ImpNot.of.Cond, cond=m + M < 0)
 
@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.rhs.rhs.apply(Bool.Cond.of.And, index=slice(None, None, 2)), Eq[-2].this.rhs.rhs.apply(Bool.Cond.of.And, index=0)
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.Imp_And.of.ImpAnd), Eq[-1].this.rhs.apply(Bool.Imp_And.of.ImpAnd)
+    Eq <<= Eq[-2].this.rhs.apply(Bool.Imp_And.ImpAnd), Eq[-1].this.rhs.apply(Bool.Imp_And.ImpAnd)
 
     Eq.is_negative = Eq[-2].this.rhs.rhs.apply(Real.Any.GtSquare.of.Ge_0.Lt_0.Lt)
 
@@ -78,7 +78,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.rhs.apply(Bool.UFn.of.UFn.Eq, ret=0)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], index=0)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], index=0)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.of.Cond.Imp)
 

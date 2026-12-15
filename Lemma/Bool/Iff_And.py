@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[1])
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[0])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[0])
 
 
 

@@ -23,7 +23,7 @@ def prove(Eq):
     t, f, g = Function(integer=True)
     Eq << apply(Imply(Element(t(x), A), Equal(Piecewise((f(t(x), y), Element(t(x), A)), (g(x), True)), g(x))))
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[0])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[0])
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn.of.BFnIte.Cond, swap=True)
 

@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq.x_contains, cond=Eq[-4].lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Set.In_SDiff.of.In.Ne)
 

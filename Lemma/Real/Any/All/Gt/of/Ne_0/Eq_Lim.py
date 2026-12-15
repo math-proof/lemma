@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq.gt, Eq.le = Bool.Imp.ImpNot.of.Cond.apply(Eq[1], cond=A > 0)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq.gt)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq.gt)
 
     Eq << Eq[-1].this.rhs.apply(Real.Any.All.Gt.of.Gt_0.Eq_Lim)
 

@@ -35,11 +35,11 @@ def prove(Eq):
 
     Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[-1])
 
-    Eq << Eq.suffice.this.lhs.apply(Bool.Imp_And.of.ImpAnd, index=0)
+    Eq << Eq.suffice.this.lhs.apply(Bool.Imp_And.ImpAnd, index=0)
 
     Eq << Eq[-1].this.lhs.rhs.apply(Bool.UFn.of.UFn.Eq)
 
-    Eq << Eq.necessary.this.lhs.apply(Bool.Imp_And.of.ImpAnd, index=0)
+    Eq << Eq.necessary.this.lhs.apply(Bool.Imp_And.ImpAnd, index=0)
 
     Eq << Eq[-1].this.lhs.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True)
 

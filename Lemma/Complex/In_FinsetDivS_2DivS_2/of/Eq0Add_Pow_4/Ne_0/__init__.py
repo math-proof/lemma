@@ -58,19 +58,19 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0] & Eq[1], cond=Eq[2].lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0.sub, x)
 
     Eq << Bool.Imp.Cond.apply(Eq[0] & Eq[1], cond=Eq[3].lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0.mod_3, x)
 
     Eq << Bool.Imp.Cond.apply(Eq[0] & Eq[1], cond=Eq[4].lhs)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0.mod_3, x)
 

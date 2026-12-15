@@ -103,7 +103,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Int.Ge0Mul.of.Le_0.Ge_0)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], 0)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], 0)
 
     Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c1)
 
@@ -122,7 +122,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Int.Ge0Mul.of.Le_0.Ge_0)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1], 0)
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], 0)
 
     Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c0)
 

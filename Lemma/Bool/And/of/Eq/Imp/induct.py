@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Bool.Cond.of.Cond.subst, x, x + 1)
 
-    Eq << Bool.Imp_And.of.ImpAnd.apply(Eq[-1])
+    Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Bool.Imp.Imp.apply(Eq[-1], Eq[1])
 
