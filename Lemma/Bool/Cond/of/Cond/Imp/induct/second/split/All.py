@@ -23,7 +23,7 @@ def apply(f0, suffice, n=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     n = Symbol(integer=True, nonnegative=True)
     k = Symbol(integer=True)
     f, g = Symbol(shape=(oo,), real=True)
@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.of.All_Imp.Cond.apply(Eq[0], Eq[-1], n=n, start=1)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], k, n - 1)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], k, n - 1)
 
     Eq << Eq[-1].subs(n, n + 1)
 

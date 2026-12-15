@@ -29,7 +29,7 @@ def apply(contains, forall):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     n = Symbol(complex=True, positive=True)
     A = Symbol(etype=dtype.complex[n])
     a, b = Symbol(complex=True, shape=(n,))
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << apply(Element(b, A), All[a:A](Equal(f(a), 1)))
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[1], a, b)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[1], a, b)
 
     Eq <<= Eq[-1] & Eq[0]
 

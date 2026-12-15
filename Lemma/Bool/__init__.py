@@ -20,7 +20,6 @@ from . import And_And
 from . import Eq_0
 from . import Ite_Ite
 from . import Or_Not
-from . import Or_NotIn
 from . import And_Or
 from . import BFn
 from . import BFnIte

@@ -20,7 +20,7 @@ def prove(Eq):
     f = Function(integer=True)
     Eq << apply(All[n:m + 1](f(n) > 0), n, m - n)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[0], n, m - n)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[0], n, m - n)
 
     Eq << Eq[-1].this.args[1].apply(Set.NotInNeg.of.NotIn_Icc)
 

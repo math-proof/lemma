@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq <<= Set.In_Icc.of.Le.Le.apply(Eq[-4], Eq[-1])
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq.intermediate_value, Eq.intermediate_value.rhs, Eq[-1].lhs)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq.intermediate_value, Eq.intermediate_value.rhs, Eq[-1].lhs)
 
     Eq << Bool.Any.Or.of.Or.apply(Eq[-1], simplify=None)
 

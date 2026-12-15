@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.reversed
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], Eq[-1].variable, i)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], Eq[-1].variable, i)
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 

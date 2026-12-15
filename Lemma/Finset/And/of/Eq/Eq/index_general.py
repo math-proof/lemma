@@ -91,7 +91,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(k_, a)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], Eq[-1].variable, b)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], Eq[-1].variable, b)
 
     Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.inequality_ab)
 
@@ -121,7 +121,7 @@ def prove(Eq):
 
     Eq.index_domain = Eq[-1].subs(Eq.crossproduct.reversed)
 
-    Eq.ou = Bool.Or_NotIn.of.All.apply(Eq.j_equality, Eq.j_equality.variable, Eq.index_domain.lhs)
+    Eq.ou = Set.Or_NotIn.All.OfImp.apply(Eq.j_equality, Eq.j_equality.variable, Eq.index_domain.lhs)
 
     Eq <<= Eq.ou.args[1].copy(plausible=True), Eq.ou.args[0].copy(plausible=True)
 

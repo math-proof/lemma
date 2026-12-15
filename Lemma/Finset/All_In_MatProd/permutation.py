@@ -36,7 +36,7 @@ def prove(Eq):
     w, i, j = Eq[0].lhs.args
     Eq << Matrix.All_InDotSwapMatrix.of.Eq_SetOf_EqRange.apply(n, w, left=False).subs(i, m).subs(j, d[m])
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], Eq[-1].variable, Eq[2].expr.lhs)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], Eq[-1].variable, Eq[2].expr.lhs)
 
     Eq << Eq[-1].this.args[0].lhs.simplify()
 

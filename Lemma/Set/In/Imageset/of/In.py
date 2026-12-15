@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Set.All_Subset.given.Subset.lhs.apply(Eq[-1])
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq.all_contains, x, y)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq.all_contains, x, y)
 
     Eq << Bool.Cond.of.Or_Not.Cond.apply(Eq[0], Eq[-1])
 

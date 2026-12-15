@@ -15,7 +15,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(All[x:Interval(a, b, left_open=True)](f(x) > 0), x, c - x)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[0], x, c - x)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[0], x, c - x)
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotInNeg.of.NotIn_Icc)
 

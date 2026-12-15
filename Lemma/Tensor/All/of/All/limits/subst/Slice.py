@@ -13,7 +13,7 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Set
     n = Symbol(integer=True, positive=True)
 
     a, b = Symbol(real=True)
@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << apply(All[x[:n]:CartesianSpace(Interval(a, b), n)](f(x[:n]) > 0), x[:n], x[1:n + 1])
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[0], x[:n], x[1:n + 1])
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[0], x[:n], x[1:n + 1])
 
     Eq << Set.All.All_Or_NotIn.apply(Eq[1])
 

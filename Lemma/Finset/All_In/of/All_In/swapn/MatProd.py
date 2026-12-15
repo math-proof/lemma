@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq.swap.subs(i, m).subs(j, b[m])
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], x, Eq[1].rhs.func(*Eq[1].rhs.args[:2]))
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], x, Eq[1].rhs.func(*Eq[1].rhs.args[:2]))
 
     Eq << Eq[-1].apply(Set.All.All, (x, S))
 

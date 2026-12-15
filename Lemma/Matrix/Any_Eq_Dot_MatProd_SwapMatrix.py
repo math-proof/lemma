@@ -129,7 +129,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Finset.EqImageRange.of.EqImageRange.Eq)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq.hypothesis, Eq.hypothesis.variable, p_quote[:n])
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq.hypothesis, Eq.hypothesis.variable, p_quote[:n])
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq[-1], Eq[-2])
 

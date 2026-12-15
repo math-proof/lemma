@@ -20,7 +20,7 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     n = Symbol(integer=True, positive=True)
     x, j = Symbol(integer=True)
@@ -32,7 +32,7 @@ def prove(Eq):
     Eq << Bool.All.of.Cond.apply(Eq[0], t)
 
     t = Eq[-1].variable
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], t, y[j])
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], t, y[j])
 
 
 if __name__ == '__main__':

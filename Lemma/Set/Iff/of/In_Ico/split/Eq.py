@@ -12,7 +12,7 @@ def apply(el, x, y):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor
+    from Lemma import Tensor, Set
 
     m, n = Symbol(integer=True, positive=True, given=True)
     x, y = Symbol(real=True, shape=(oo,))
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.lhs.apply(Tensor.Eq.Is.GetSlice.Get, Eq[-1].variable)
 
-    Eq << Bool.Or_NotIn.of.All.apply(Eq[-1], k, n)
+    Eq << Set.Or_NotIn.All.OfImp.apply(Eq[-1], k, n)
 
 
 
