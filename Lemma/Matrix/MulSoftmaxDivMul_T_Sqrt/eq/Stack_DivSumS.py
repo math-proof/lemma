@@ -24,7 +24,7 @@ def prove(Eq):
     Q, K, V = Symbol(shape=(n, d_z), real=True)
     Eq << apply(softmax(Q @ K.T / sqrt(d_z)) @ V, i, j, k)
 
-    Eq << Eq[0].lhs.this.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_GetTDotSoftmax, i, j)
+    Eq << Eq[0].lhs.this.apply(Matrix.MulSoftmaxMul_T.eq.Stack_DotSoftmaxVecMul_T_Get_Slice, i, j)
 
     Eq << Eq[-1].this.rhs.find(MatMul).apply(Tensor.Dot.eq.Sum_MulGetS, simplify=1)
 

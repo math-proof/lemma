@@ -3633,7 +3633,7 @@ Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotsoftmaxDivDot_T.gpt	2023-06-18
 Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax.of.Eq_Stack_Sub.Eq_Stack_Add	2022-01-01
 Tensor.DotSoftmaxDivDot_Stack_TDot.eq.Stack_Div_SumExp.of.Eq_Stack_Mul	2023-06-09
 Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS	2023-05-22
-Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_GetTDotSoftmax	2023-05-22
+Matrix.MulSoftmaxMul_T.eq.Stack_DotSoftmaxVecMul_T_Get_Slice	2023-05-22
 Tensor.DotStackS.eq.DotStackS.vandermonde.col_transform	2022-01-15
 Tensor.DotT.eq.RotaryMatrixGet_Sub.of.Eq_Stack_Mul.Ge.interleave	2023-05-30
 Tensor.DotT.eq.RotaryMatrixSub.of.Eq_Stack_Mul.Ge.transpose	2023-06-08

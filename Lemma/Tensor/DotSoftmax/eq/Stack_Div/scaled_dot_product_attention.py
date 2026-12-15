@@ -18,7 +18,7 @@ def prove(Eq):
     Q, K, V = Symbol(shape=(n, d_z), real=True)
     Eq << apply(softmax(Q @ K.T / sqrt(d_z)) @ V, i, j)
 
-    Eq << Eq[0].this.lhs.apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_GetTDotSoftmax.scaled_dot_product_attention, i)
+    Eq << Eq[0].this.lhs.apply(Matrix.MulSoftmaxMul_T.eq.Stack_DotSoftmaxVecMul_T_Get_Slice.scaled_dot_product_attention, i)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.Dot.eq.Sum_MulGetS)
     # https://arxiv.org/abs/1706.03762
