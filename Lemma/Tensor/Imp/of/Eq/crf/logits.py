@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Int.NotInSub.of.NotIn_Icc, 1)
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], 0)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 0)
 
     Eq << Eq[-1].this.rhs.apply(Int.EqSub.of.Eq.Eq, Eq[-4])
 
@@ -65,7 +65,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Set.NotInAdd.of.NotIn, 1)
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], 0)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 0)
 
     Eq << Eq[-1].this.lhs.apply(Nat.Ne.given.Gt)
 

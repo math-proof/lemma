@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Equal[0]).apply(Nat.Ne_1.of.Eq_0, One())
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], pivot=1)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], pivot=1)
 
     Eq << Eq[-1].this.lhs.lhs.apply(Bool.Bool.eq.Ite)
 

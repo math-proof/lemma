@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Bool.Or_Not.of.All.apply(Eq[-1])
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], 1)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 1)
 
     Eq << Element(i, Range(-1, n + 1)).this.apply(Set.Union.eq.SDiff.of.In_Ico)
 

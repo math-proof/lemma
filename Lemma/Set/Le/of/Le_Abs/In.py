@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(t_, t)
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], 1)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 1)
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 

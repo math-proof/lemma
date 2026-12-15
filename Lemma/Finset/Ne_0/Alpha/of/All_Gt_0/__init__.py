@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(x_[:n], x[:n])
 
-    Eq << Bool.ImpNot.of.Or.apply(Eq[-1], 1)
+    Eq << Bool.ImpAnd.OrNot_Or.apply(Eq[-1], 1)
 
     Eq << Eq[-1].this.lhs.apply(Set.In_CartesianSpace.given.All.In)
 
