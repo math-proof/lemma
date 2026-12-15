@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(All).apply(Set.All_And_All.All_And)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 

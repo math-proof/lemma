@@ -25,25 +25,25 @@ def prove(Eq):
 
     Eq <<= Eq[-2] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
     Eq << Bool.OrNot.ImpNot.apply(Eq[2])
 
     Eq <<= Eq[-2] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
     Eq << Bool.OrNot.ImpNot.apply(Eq[3])
 
     Eq <<= Eq[-2] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 

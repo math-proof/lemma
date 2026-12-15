@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 

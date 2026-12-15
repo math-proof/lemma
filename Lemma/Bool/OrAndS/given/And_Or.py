@@ -48,7 +48,7 @@ def prove(Eq):
     f, h, g = Function(real=True)
     Eq << apply(Or(Unequal(x, y) & (y > 0), Equal(f(x), g(y)) & (y > 0), Equal(h(x), g(y)) & (y > 0)), cond=y > 0)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[1] & Eq[2], simplify=False)
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[1] & Eq[2], simplify=False)
 
 
 if __name__ == '__main__':

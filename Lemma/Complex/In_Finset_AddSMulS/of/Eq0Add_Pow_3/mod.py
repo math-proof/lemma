@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq <<= Eq.ou & Eq[0]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1], simplify=None)
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Equal[-2] & Equal[0]).apply(Complex.In_Finset_AddSMulS.of.Eq0Add_Pow_3, x, ret=0)
 

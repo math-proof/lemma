@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.expr.apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
     Eq << Eq[-1].this.expr.args[0].apply(Bool.And.of.And.delete, index=-1, simplify=None)
 

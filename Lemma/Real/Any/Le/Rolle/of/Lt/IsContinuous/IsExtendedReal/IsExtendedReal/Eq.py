@@ -59,9 +59,9 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[-4]
 
-    Eq << Eq[-1].this.apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
-    Eq << Eq[-1].this.find(And[Or]).apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
     Eq << Eq[-1].this.find(And).apply(Bool.Any_And.of.Any.Any)
 

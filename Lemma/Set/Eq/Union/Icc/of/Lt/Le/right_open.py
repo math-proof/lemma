@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq <<= Bool.Function_And.apply(Eq[1], cond=Eq[-3].lhs), Bool.Function_And.apply(Eq[0], cond=Eq[-2].lhs), Eq[-1].this.rhs.apply(Set.NotIn_Icc.given.OrLtS)
 
-    Eq <<= Eq[-3].this.rhs.args[::2].apply(Nat.Le.of.Le.Lt.relax), Eq[-2].this.rhs.args[::2].apply(Nat.Gt.of.Ge.Lt),  Eq[-1].this.lhs.apply(Bool.OrAndS.of.And_Or)
+    Eq <<= Eq[-3].this.rhs.args[::2].apply(Nat.Le.of.Le.Lt.relax), Eq[-2].this.rhs.args[::2].apply(Nat.Gt.of.Ge.Lt),  Eq[-1].this.lhs.apply(Bool.And.ou.And.AndOr, split=False)
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 

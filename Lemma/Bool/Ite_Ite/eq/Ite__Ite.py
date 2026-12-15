@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[0].args[0].apply(Bool.OrAndS.of.BFn_Ite)
 
-    Eq << Eq[-1].this.find(And[Or]).apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, split=False)
 
     Eq << Bool.BFn_Ite__Ite.of.And.ou.OrAndS.apply(Eq[-1], wrt=p)
 

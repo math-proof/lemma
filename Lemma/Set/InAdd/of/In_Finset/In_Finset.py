@@ -27,21 +27,21 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[-2]
 
-    Eq << Eq[-1].this.apply(Bool.OrAndS.of.And_Or, 1, simplify=None)
+    Eq << Eq[-1].this.apply(Bool.And.ou.And.AndOr, 1, simplify=None, split=False)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.find(And).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
     Eq << Eq[-1].this.args[0].apply(Nat.Add.of.Eq.Eq)
 
     Eq << Eq[-1].this.args[1].apply(Nat.Add.of.Eq.Eq)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.find(And).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
     Eq << Eq[-1].this.args[2].apply(Nat.Add.of.Eq.Eq)
 
     Eq << Eq[-1].this.args[3].apply(Nat.Add.of.Eq.Eq)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[-1].this.find(And).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
     Eq << Eq[-1].this.args[4].apply(Nat.Add.of.Eq.Eq)
 

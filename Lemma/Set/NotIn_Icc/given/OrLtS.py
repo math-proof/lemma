@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Element).apply(Set.Le.Le.of.In_Icc)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 

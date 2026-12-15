@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, i=None):
     [*args] = self.of(And)
     if i is None:

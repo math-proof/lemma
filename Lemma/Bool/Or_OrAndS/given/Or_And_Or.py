@@ -15,7 +15,7 @@ def prove(Eq):
     f, h, g = Function(real=True)
     Eq << apply(Unequal(x, y) | Equal(f(x), g(y)) & (y > 0) | Equal(h(x), g(y)) & (y > 0), cond=y > 0)
 
-    Eq << Eq[1].this.find(And).apply(Bool.OrAndS.of.And_Or, simplify=None)
+    Eq << Eq[1].this.find(And).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
 
 

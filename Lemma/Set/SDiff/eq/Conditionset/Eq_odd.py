@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
     Eq << Eq[-1].this.args[0].apply(Int.Odd.of.Ne_0)
 

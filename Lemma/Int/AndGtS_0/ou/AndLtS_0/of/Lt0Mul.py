@@ -16,11 +16,11 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1], simplify=False)
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1], simplify=False)
 
-    Eq << Eq[-1].this.args[1].apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.args[1].apply(Bool.And.ou.And.AndOr, split=False)
 
-    Eq << Eq[-1].this.find(And[Or]).apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, split=False)
 
     Eq << Eq[-1].this.find((Expr <= 0) & (Expr >= 0)).apply(Int.Ge0Mul.of.Le_0.Ge_0)
 

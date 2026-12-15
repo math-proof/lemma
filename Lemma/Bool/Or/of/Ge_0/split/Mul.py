@@ -20,15 +20,15 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[1].apply(Bool.Or_AndNot.of.Or, pivot=1)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1], simplify=None)
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1], simplify=None)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.find(And).apply(Bool.And.ou.And.AndOr, split=False)
 
     Eq << Eq[-1].this.find(And).apply(Int.Lt_0.of.Gt_0.Lt_0)
 
     Eq << Bool.BFn.of.BFnIte.Cond.apply(Eq[0], Eq[-1], invert=True)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
     Eq << Eq[-1].apply(Int.Gt0Mul.of.Gt_0.Lt_0)
 

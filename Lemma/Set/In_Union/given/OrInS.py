@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.AndNotSIn.of.NotIn_Union, simplify=None)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 

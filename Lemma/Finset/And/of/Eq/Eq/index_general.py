@@ -95,7 +95,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq.inequality_ab)
 
-    Eq.distribute_ab = Eq[-1].this.expr.apply(Bool.OrAndS.of.And_Or)
+    Eq.distribute_ab = Eq[-1].this.expr.apply(Bool.And.ou.And.AndOr, split=False)
 
     Eq.j_equality = Set.All_CupFinset.eq.Ico.apply(s_j)
 

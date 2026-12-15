@@ -20,9 +20,9 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Or).apply(Bool.Or_AndNot.of.Or, pivot=0)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1], 1, simplify=None)
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1], 1, simplify=None)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.OrAndS.of.And_Or, 1)
+    Eq << Eq[-1].this.find(And).apply(Bool.And.ou.And.AndOr, 1, split=False)
 
     Eq << Eq[-1].this.find((Expr > 0) & (Expr >= 0)).apply(Int.Le0Mul.of.Ge_0.Gt_0)
 

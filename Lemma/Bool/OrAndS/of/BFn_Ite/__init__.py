@@ -53,11 +53,11 @@ def prove(Eq):
 
     Eq <<= Eq[-2] & Eq[-1]
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Equal[Piecewise]).apply(Bool.OrAndS.of.BFn_Ite.binary)
 
-    Eq << Eq[-1].this.find(And[Or]).apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, split=False)
 
 
 

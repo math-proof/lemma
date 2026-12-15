@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Unequal[Zeros]).apply(Nat.Ne_0.Ne_0.of.Mul.ne.Zero.tensor)
 
-    Eq << Bool.OrAndS.of.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
 
 if __name__ == '__main__':

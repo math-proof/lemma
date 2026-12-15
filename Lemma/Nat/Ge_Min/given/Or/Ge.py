@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[1]
 
-    Eq << Eq[-1].this.apply(Bool.OrAndS.of.And_Or)
+    Eq << Eq[-1].this.apply(Bool.And.ou.And.AndOr)
 
 
 if __name__ == '__main__':
