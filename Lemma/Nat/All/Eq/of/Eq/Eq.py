@@ -20,14 +20,14 @@ def apply(eq_k, eq_n, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     n = Symbol(integer=True, positive=True)
     f, g = Symbol(integer=True, shape=(oo,))
     k = Symbol(domain=Range(n))
     Eq << apply(Equal(f[k], g[k]), Equal(f[n], g[n]), wrt=k)
 
-    Eq << Bool.All.given.And.All.apply(Eq[-1], cond={n})
+    Eq << Set.All.AndAllS_Function.apply(Eq[-1], cond={n})
 
     Eq << Bool.All.of.Cond.apply(Eq[0], k)
 

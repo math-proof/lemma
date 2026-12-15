@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Nat.All.limits.subst.offset, -1).reversed
 
-    Eq << Bool.All.given.And.All.apply(Eq[1], cond={a})
+    Eq << Set.All.AndAllS_Function.apply(Eq[1], cond={a})
 
 
 

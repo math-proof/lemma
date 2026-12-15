@@ -28,7 +28,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     i = Symbol(integer=True)
     n = Symbol(integer=True, positive=True)
 
@@ -38,9 +38,9 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.All.given.And.All, cond={n + 1}), Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={n + 1})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n + 1}), Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={n + 1})
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.All.given.And.All, cond={n}), Eq[-1].this.lhs.args[1].apply(Bool.All.All.of.All, cond={n})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n}), Eq[-1].this.lhs.args[1].apply(Bool.All.All.of.All, cond={n})
 
 
 if __name__ == '__main__':

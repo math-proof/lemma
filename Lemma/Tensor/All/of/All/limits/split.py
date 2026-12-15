@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Set.In_CartesianSpace.given.All.In)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.given.And.All, cond={n})
+    Eq << Eq[-1].this.lhs.apply(Set.All.AndAllS_Function, cond={n})
 
     Eq << Bool.All.given.Imp.apply(Eq[1])
 

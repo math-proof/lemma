@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-1].apply(Set.All.All, (k_,))
 
-    Eq << Bool.All.given.And.All.apply(Eq[-2], cond=n.set)
+    Eq << Set.All.AndAllS_Function.apply(Eq[-2], cond=n.set)
 
     Eq << Eq[-1].this().expr.simplify()
 

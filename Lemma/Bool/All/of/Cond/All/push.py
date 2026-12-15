@@ -13,14 +13,14 @@ def apply(cond, forall):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     k, a = Symbol(integer=True)
     b = Symbol(domain=Range(a + 1, oo))
     g = Function(integer=True)
     Eq << apply((g(b) > 0), All[k:a:b](g(k) > 0))
 
-    Eq << Bool.All.given.And.All.apply(Eq[-1], cond={b})
+    Eq << Set.All.AndAllS_Function.apply(Eq[-1], cond={b})
 
 
 if __name__ == '__main__':

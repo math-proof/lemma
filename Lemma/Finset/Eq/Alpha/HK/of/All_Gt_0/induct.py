@@ -14,7 +14,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat, Rat
+    from Lemma import Finset, Bool, Nat, Rat, Set
     from Lemma.Finset.Alpha.gt.Zero import alpha
     from Lemma.Finset.H.eq.Add.definition import H
     from Lemma.Finset.K.eq.Add.definition import K
@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.lhs.apply(Finset.Alpha.Block)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.given.And.All, cond={n})
+    Eq << Eq[-1].this.lhs.apply(Set.All.AndAllS_Function, cond={n})
 
     Eq << Eq[-1].this.find(All)().expr.simplify()
 

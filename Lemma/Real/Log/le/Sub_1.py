@@ -8,7 +8,7 @@ def apply(x):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Nat, Bool
+    from Lemma import Real, Nat, Bool, Set
 
     x = Symbol(real=True)
     Eq << apply(x)
@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.All.domain_defined.apply(Eq[-1])
 
-    Eq << Bool.All.given.And.All.apply(Eq[-1], cond=x >= 1)
+    Eq << Set.All.AndAllS_Function.apply(Eq[-1], cond=x >= 1)
 
     x0 = Symbol(domain=Interval(0, 1, left_open=True, right_open=True))
     x1 = Symbol(domain=Interval(1, oo))
