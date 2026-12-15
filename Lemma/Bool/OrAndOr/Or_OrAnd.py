@@ -24,7 +24,7 @@ def collect(given, cond=None):
         return Or(*new_or_eqs)
 
 
-@apply
+@apply(given=True)
 def apply(given, *, cond=None):
     return collect(given, cond)
 

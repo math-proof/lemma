@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(NotElement[Union]).apply(Set.AndNotSIn.of.NotIn_Union, simplify=None)
 
-    Eq << Eq[-1].apply(Bool.OrAndOr.of.OrAnd__OrAnd, cond=NotElement(x, A))
+    Eq << Eq[-1].apply(Bool.OrAndOr.Or_OrAnd, cond=NotElement(x, A))
 
     Eq << Eq[-1].this.find(Or).apply(Nat.Ge.of.Or.two, wrt=p)
 

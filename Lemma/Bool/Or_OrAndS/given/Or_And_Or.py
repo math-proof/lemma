@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, *, cond=None):
-    from Lemma.Bool.OrAndOr.of.OrAnd__OrAnd import collect
+    from Lemma.Bool.OrAndOr.Or_OrAnd import collect
     return collect(given, cond)
 
 

@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, *, cond=None):
-    from Lemma.Bool.OrAndOr.of.OrAnd__OrAnd import collect
+    from Lemma.Bool.OrAndOr.Or_OrAnd import collect
     return collect(given, cond)
 
 @prove
@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.OrAndOr.of.OrAnd__OrAnd, cond=y > 0)
+    Eq << Eq[-2].this.lhs.apply(Bool.OrAndOr.Or_OrAnd, cond=y > 0)
     Eq << Eq[-1].this.rhs.apply(Bool.Or_OrAndS.given.Or_And_Or, cond=y > 0)
 
 
