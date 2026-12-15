@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Rat.Lt0Pow.of.Gt_0.pos)
 
-    Eq << Bool.Imp.given.ImpAnd.ImpAnd_Not.apply(Eq.le_zero, cond=n < 0)
+    Eq << Bool.Imp.ImpAnd_Not.ImpAnd.apply(Eq.le_zero, cond=n < 0)
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
