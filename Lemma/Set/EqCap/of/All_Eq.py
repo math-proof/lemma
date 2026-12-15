@@ -11,7 +11,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Bool, Nat
 
     n = Symbol(integer=True, positive=True)
     i = Symbol(integer=True)
@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n, start=1)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=n, start=1)
 
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq.hypothesis)

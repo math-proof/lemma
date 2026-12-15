@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, n, start=0):
     start = sympify(start)
 

@@ -16,7 +16,7 @@ def apply(self, var=None, swap=False):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool
+    from Lemma import Finset, Bool, Nat
 
     x, y = Symbol(integer=True)
     n = Symbol(integer=True, nonnegative=True, given=False)
@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=n)
 
 
 

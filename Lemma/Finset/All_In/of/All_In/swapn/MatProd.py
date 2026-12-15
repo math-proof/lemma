@@ -18,7 +18,7 @@ def apply(given, m=None, b=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor, Set
+    from Lemma import Bool, Tensor, Set, Nat
 
     n = Symbol(domain=Range(2, oo))
     m = Symbol(integer=True, nonnegative=True, given=False)
@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=m)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=m)
 
 
 

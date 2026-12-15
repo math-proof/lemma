@@ -9,7 +9,7 @@ def apply(All_And):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Tensor
+    from Lemma import Set, Bool, Tensor, Nat
 
     n, t = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), real=True)
@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], k, 0)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], k, 0)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq.hypothesis, Eq[-1])
 

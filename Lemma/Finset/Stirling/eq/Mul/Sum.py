@@ -11,7 +11,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat, Fin, Rat, Real
+    from Lemma import Finset, Nat, Fin, Rat, Real
 
     k = Symbol(integer=True, nonnegative=True, given=False)
     n = Symbol(integer=True, nonnegative=True)
@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=k)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=k)
 
 
 

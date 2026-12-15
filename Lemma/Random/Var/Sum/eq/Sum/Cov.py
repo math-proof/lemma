@@ -15,7 +15,7 @@ def apply(self, j=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool, Finset
+    from Lemma import Random, Finset, Nat
 
     x = Symbol(real=True, shape=(oo,), random=True)
     i, j = Symbol(integer=True)
@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n, 0)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n, 0)
 
 
 

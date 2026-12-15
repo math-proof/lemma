@@ -20,7 +20,7 @@ def apply(self, scale):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Real, Finset
+    from Lemma import Real, Finset, Nat
 
     i = Symbol(integer=True)
     n = Symbol(integer=True, positive=True, given=False)
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[0], Eq[1], plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n, 0)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n, 0)
 
 
 if __name__ == '__main__':

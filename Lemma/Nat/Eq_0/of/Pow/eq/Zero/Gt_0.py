@@ -28,7 +28,7 @@ def prove(Eq):
     Eq << Bool.ImpOr.apply(Eq[-1])
 
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n, start=1)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=n, start=1)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq.hypothesis)
 

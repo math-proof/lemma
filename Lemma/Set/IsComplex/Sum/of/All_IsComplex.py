@@ -14,7 +14,7 @@ def apply(all_is_complex):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Finset
+    from Lemma import Set, Bool, Finset, Nat
 
     x = Symbol(super_complex=True, shape=(oo,))
     i = Symbol(integer=True)
@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Imply(Eq[2], Eq.induct, plausible=True)
 
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n, start=0)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=n, start=0)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq[2])
 

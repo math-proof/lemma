@@ -10,7 +10,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Bool, Set, Nat
 
     n = Symbol(integer=True, positive=True)
     x, k = Symbol(integer=True)
@@ -26,7 +26,7 @@ def prove(Eq):
     Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=NotElement(x, A[n]))
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
-    Eq << Bool.Imp.of.All_Imp.apply(Eq[-1], n=n, start=1)
+    Eq << Nat.Function.All_Function.apply(Eq[-1], n=n, start=1)
 
     Eq << Bool.Cond.of.Imp.Cond.apply(Eq[0], Eq.hypothesis)
 
