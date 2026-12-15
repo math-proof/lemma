@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.find(Equal).reversed
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=Eq[-1].lhs.find(Equal))
+    Eq << Bool.ImpAndS.Imp.apply(Eq.hypothesis, cond=Eq[-1].lhs.find(Equal))
 
     Eq << Eq[-1].this.rhs.apply(Nat.Add.of.Eq.Eq)
 

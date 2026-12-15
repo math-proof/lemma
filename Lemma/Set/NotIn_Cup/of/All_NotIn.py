@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(n, n + 1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=NotElement(x, A[n]))
+    Eq << Bool.ImpAndS.Imp.apply(Eq.hypothesis, cond=NotElement(x, A[n]))
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
     Eq << Imply(Eq.hypothesis, Eq.induct, plausible=True)
     Eq << Nat.Function.All_Function.apply(Eq[-1], n=n, start=1)

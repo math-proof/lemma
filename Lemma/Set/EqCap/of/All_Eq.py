@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(n, n + 1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=Equal(f(n), g(n)))
+    Eq << Bool.ImpAndS.Imp.apply(Eq.hypothesis, cond=Equal(f(n), g(n)))
 
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
 

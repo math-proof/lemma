@@ -18,7 +18,7 @@ def prove(Eq):
     f, g = Symbol(bool=True, shape=(n,))
     Eq << apply(Imply(f[k], g[k]), k)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq[0], cond=Eq[1].find(Element))
+    Eq << Bool.ImpAndS.Imp.apply(Eq[0], cond=Eq[1].find(Element))
 
     Eq << Eq[-1].this().rhs.find(Element).simplify()
 

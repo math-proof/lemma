@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(n, n + 1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=Subset(f(n), g(n)))
+    Eq << Bool.ImpAndS.Imp.apply(Eq.hypothesis, cond=Subset(f(n), g(n)))
 
     Eq << Eq[-1].this.rhs.apply(Set.Subset.Cup.of.Subset.Subset.push)
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)

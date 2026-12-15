@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(GreaterEqual[~Inf]).apply(Real.Inf.eq.Min.pop)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq[2], cond=f(n) >= g(n))
+    Eq << Bool.ImpAndS.Imp.apply(Eq[2], cond=f(n) >= g(n))
 
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
 

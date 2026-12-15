@@ -21,7 +21,7 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,))
     Eq << apply(Imply(Equal(a, 0) & Equal(b, 0), Equal(c, 0)), index=1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq[1], cond=Equal(a, 0))
+    Eq << Bool.ImpAndS.Imp.apply(Eq[1], cond=Equal(a, 0))
 
     Eq << Bool.Imp.of.Imp_And.apply(Eq[-1], 1)
 

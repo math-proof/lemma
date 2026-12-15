@@ -19,7 +19,7 @@ def prove(Eq):
     A = Symbol(etype=dtype.integer)
     Eq << apply(Imply(Equal(f[n], g[n]) & Element(x, A), Equal(f[n + 1], g[n + 1])))
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq[1], cond=Element(x, A))
+    Eq << Bool.ImpAndS.Imp.apply(Eq[1], cond=Element(x, A))
     Eq << Bool.Imp.of.Imp_And.apply(Eq[-1], index=0)
 
 

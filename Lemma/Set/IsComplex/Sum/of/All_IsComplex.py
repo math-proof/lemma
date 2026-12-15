@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq.induct = Eq[2].subs(n, n + 1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq[2], cond=Element(x[n], S.Complexes))
+    Eq << Bool.ImpAndS.Imp.apply(Eq[2], cond=Element(x[n], S.Complexes))
 
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
 

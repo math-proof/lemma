@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(m, m + 1)
 
-    Eq << Bool.ImpAndS.of.Imp.apply(Eq.hypothesis, cond=Subset(x[m], A))
+    Eq << Bool.ImpAndS.Imp.apply(Eq.hypothesis, cond=Subset(x[m], A))
 
     Eq << Eq[-1].this.lhs.apply(Set.AllIco.Cond.given.AllIcc.Le)
 
