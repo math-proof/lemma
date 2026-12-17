@@ -167,8 +167,8 @@ private lemma main
   {f : EuclideanSpace ℝ (Fin (k + m)) → EuclideanSpace ℝ (Fin m)}
   {x₀ : EuclideanSpace ℝ (Fin (k + m))}
 -- given
-  (hf : ContDiff ℝ 1 f)
-  (hreg : Function.Surjective (fderiv ℝ f x₀)) :
+  (h_f : ContDiff ℝ 1 f)
+  (h_reg : Function.Surjective (fderiv ℝ f x₀)) :
 -- imply
   ∃ (U : Set (EuclideanSpace ℝ (Fin k))) (_ : IsOpen U)
     (u₀ : EuclideanSpace ℝ (Fin k)) (_ : u₀ ∈ U)
@@ -182,7 +182,7 @@ private lemma main
       (E := EuclideanSpace ℝ (Fin (k + m)))
       (G := EuclideanSpace ℝ (Fin k))
       (F := EuclideanSpace ℝ (Fin m))
-      (by simp only [finrank_euclideanSpace_fin]) f hf x₀ hreg
+      (by simp only [finrank_euclideanSpace_fin]) f h_f x₀ h_reg
   obtain ⟨U, hUopen, hUnhds, hUsub, h, hh, hhg⟩ :=
     levelParam_exists_contDiff_extension_aux hU₀ hg
   let u₀ := (e x₀).1
@@ -193,7 +193,7 @@ private lemma main
     exact mem_of_mem_nhds hUnhds
   have hV : V ∈ 𝓝 x₀ := by
     apply Filter.inter_mem hV₀
-    change (Prod.fst ∘ e) ⁻¹' U ∈ 𝓝 x₀
+    change Prod.fst ∘ e ⁻¹' U ∈ 𝓝 x₀
     exact (continuous_fst.comp e.continuous).continuousAt.preimage_mem_nhds hUnhds
   have hx₀graph : x₀ ∈ V₀ ∩ e ⁻¹'
     {p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin m) |
@@ -213,9 +213,8 @@ private lemma main
   have hφimm : IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin k))
     𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ := by
     exact levelParam_isImmersion_equiv_graph_aux h hh e.symm
-  have himage : φ '' (U ∩ φ ⁻¹' V) = V ∩ f ⁻¹' {f x₀} := by
-    simpa [φ, V] using levelParam_image_eq_aux e hUsub hhg hgraph
-  exact ⟨U, hUopen, u₀, hu₀, φ, hφdiff, hφimm, V, hV, himage, hφu₀⟩
+  refine ⟨U, hUopen, u₀, hu₀, φ, hφdiff, hφimm, V, hV, ?_, hφu₀⟩
+  simpa [φ, V] using levelParam_image_eq_aux e hUsub hhg hgraph
 
 /--
 [_root_.ContDiff.isImmersion_graph](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
@@ -226,11 +225,11 @@ private lemma contDiff_isImmersion_graph_eq_aux
   {n : ℕ∞ω}
   {h : E → F}
 -- given
-  (hh : ContDiff ℝ n h) :
+  (h₁ : ContDiff ℝ n h) :
 -- imply
-  IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) := by
+  IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) :=
 -- proof
-  exact contDiff_isImmersion_graph_aux hh
+  contDiff_isImmersion_graph_aux h₁
 
 
 public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_isImmersion_equiv_graph :=
