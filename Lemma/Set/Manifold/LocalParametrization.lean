@@ -139,8 +139,7 @@ private lemma levelParam_image_eq_aux
       V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1} := by
       refine ⟨huV.1, ?_⟩
       simpa using ⟨h_u hu, h_eq hu⟩
-    refine (show e.symm (u, h u) ∈ V ∩ S from ?_).2
-    rwa [h_graph]
+    exact (h_graph.symm ▸ hmem).2
   ·
     rintro ⟨hxW, hxS⟩
     have hxgraph : x ∈ V ∩ e ⁻¹' {p : G × F |
