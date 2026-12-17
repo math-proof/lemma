@@ -1,9 +1,9 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_z, eq_z_quote, el):
-    ((((((A, i), (S[0], S[i])), (S[i], S[0], (l, n))), (S[A[i + Min(l, n) - 1, i:i + Min(l, n) - 1]], (S[i], S[0], S[n - Min(l, n) + 1]))), (((S[A[i]], (S[i], (S[i], (S[n], u)))), (S[i], S[0], (S[1], S[n], S[-Min(n, u)]))), (((S[A], S[i + n - Min(n, u) + 1]), (S[i + n - Min(n, u) + 1], S[n])), (S[i], S[0], (S[n], S[u]))))), (S[A[i, relu(i - l + 1):Min(n, i + u)]], (S[i], S[0], S[n]))), z_quote = \
+    ((((((A, i), (S[0], S[i])), (S[i], S[0], (l, n))), (S[A[i + Min(l, n), i + 1:i + Min(l, n)]], (S[i], S[0], S[n - Min(l, n)]))), (((S[A[i]], (S[i], (S[i], (S[n], u)))), (S[i], S[0], (S[n], S[-Min(n, u)]))), (((S[A], S[i + n - Min(n, u)]), (S[i + n - Min(n, u)], S[n])), (S[i], S[0], (S[n], S[u]))))), (S[A[i][relu(i - l + 1):Min(n, i + u)]], (S[i], S[0], S[n]))), z_quote = \
     eq_z_quote.of(Equal[BlockMatrix[1][
         BlockMatrix[
             Stack[
@@ -11,7 +11,7 @@ def apply(eq_z, eq_z_quote, el):
                     NegativeInfinity * Ones,
                     Sliced[Indexed]
                 ],
-                Tuple[Min - 1]
+                Tuple[Min]
                 ],
             Stack
             ],
@@ -22,7 +22,7 @@ def apply(eq_z, eq_z_quote, el):
                     Sliced[Indexed],
                     NegativeInfinity * Ones
                     ],
-                Tuple[Min - 1]
+                Tuple[Min]
                 ]
             ]
         ] - Stack[Ones * Log[ReducedSum[Exp]]]])
@@ -51,15 +51,14 @@ def prove(Eq):
         Equal(z, softmax(A + (BandPart[l - 1, u - 1](Ones(n, n)) - 1) * oo)),
         Equal(z_quote, BlockMatrix[1](
             BlockMatrix(
-                Stack[i:Min(l, n) - 1](BlockMatrix(-oo * Ones(Min(l, n) - i - 1), A[i, :i])),
-                Stack[i:n - Min(l, n) + 1](A[i + Min(l, n) - 1, i:i + Min(l, n) - 1])),
+                Stack[i:Min(l, n)](BlockMatrix(-oo * Ones(Min(l, n) - i - 1), A[i, :i])),
+                Stack[i:n - Min(l, n)](A[i + Min(l, n), i + 1:i + Min(l, n)])),
             BlockMatrix(
-                Stack[i:n - Min(u, n) + 1](A[i, i:i + Min(u, n)]),
-                Stack[i:Min(u, n) - 1](BlockMatrix(A[i + n - Min(u, n) + 1, n - Min(u, n) + i + 1:], -oo * Ones(i + 1)))
-            )) - Stack[i:n](Ones(breadth) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)]))))),
+                Stack[i:n - Min(u, n)](A[i, i:i + Min(u, n)]),
+                Stack[i:Min(u, n)](BlockMatrix(A[i + n - Min(u, n), n - Min(u, n) + i:], -oo * Ones(i))))) - Stack[i:n](Ones(breadth) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)]))))),
         Element(h[i], Range(-Min(i, l - 1), Min(n - i, u))))
 
-    Eq << Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp_tf.apply(Eq[1])
+    Eq << Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 
@@ -70,7 +69,7 @@ def prove(Eq):
 
     Eq.ge_neg_min, Eq.lt_min = Set.Ge.Le_Sub_1.of.In_Ico.apply(Eq[2])
 
-    Eq <<= Eq.ge_neg_min.this.find(Min[~Symbol]).apply(Nat.Expr.eq.IteGe, upper=n - 1), Eq.lt_min.this.find(Add).apply(Nat.Expr.eq.IteGe, upper=n)
+    Eq <<= Eq.ge_neg_min.this.find(Min).args[0].apply(Nat.Expr.eq.IteGe, upper=n - 1), Eq.lt_min.this.find(Add).apply(Nat.Expr.eq.IteGe, upper=n)
 
     Eq <<= -Eq[-2].this(i).find(GreaterEqual).simplify(), Eq[-1].this(i).find(GreaterEqual).simplify()
 
@@ -96,4 +95,5 @@ def prove(Eq):
 if __name__ == '__main__':
     run()
 # created on 2022-01-05
-# updated on 2023-05-17
+# updated on 2023-05-19
+from . import tf

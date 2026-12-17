@@ -42,3 +42,4 @@ from . import MulSoftmaxMul_T
 from . import XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1
 from . import MulVecTRotary
 from . import MulVecRotaryGet_Get
+from . import XEqLog_Get
