@@ -118,6 +118,18 @@ if (($resolved = module_from_lemma_path($module)) !== null && $resolved !== $mod
 }
 
 $module = str_replace('/', '.', $module);
+// Lean module names may use Unicode subscript digits; py module paths use ASCII digits.
+$normalized = strtr($module, [
+    '₀' => '0', '₁' => '1', '₂' => '2', '₃' => '3', '₄' => '4',
+    '₅' => '5', '₆' => '6', '₇' => '7', '₈' => '8', '₉' => '9',
+]);
+if ($normalized !== $module) {
+    $normalized_path = substr(__FILE__, 0, -9) . "Lemma/" . str_replace('.', '/', $normalized);
+    if (file_exists($normalized_path . ".py") || file_exists($normalized_path . "/__init__.py")) {
+        header("location:?module=$normalized");
+        exit;
+    }
+}
 $title = str_replace('.', '/', $module);
 
 $path_info = substr(__FILE__, 0, -9) . "Lemma/" . $title;
