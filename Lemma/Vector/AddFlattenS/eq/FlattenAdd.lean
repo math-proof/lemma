@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 import Lemma.Vector.GetVal.eq.Get.of.Lt
 import Lemma.Vector.GetAdd.eq.AddGetS.of.GtLength
@@ -14,7 +14,7 @@ private lemma main
   a.flatten + b.flatten = (a + b).flatten := by
 -- proof
   ext k
-  obtain ⟨i, j, h_eq⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul k.isLt
+  obtain ⟨i, j, h_eq⟩ := Fin.Any_Eq_AddMul.Lt_Mul k.isLt
   have hk := k.isLt
   simp [List.Vector.get]
   rw [GetVal.eq.Get.of.Lt hk]

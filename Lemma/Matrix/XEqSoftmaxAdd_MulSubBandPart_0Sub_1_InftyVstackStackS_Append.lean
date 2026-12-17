@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Relu
+import Def.Data.Tensor.Defs.Part4
+import Def.Type.Type
+import Def.Tensor.Tensor
 import Def.Function.Type
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin

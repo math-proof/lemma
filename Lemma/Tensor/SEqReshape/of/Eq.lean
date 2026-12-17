@@ -2,7 +2,7 @@ import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Def.Data.Tensor.Reshape
 import Def.Data.Tensor.Repeat
 import Def.Data.Tensor.Prod
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.Div.eq.One.of.Ne_0
 import Lemma.Nat.EqMulDiv
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
@@ -33,7 +33,7 @@ private lemma main
     ·
       intro t
       have h_t := t.isLt
-      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
       simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
       simp [h_qr]
       have h_q := q.isLt

@@ -50,7 +50,7 @@ private lemma main
         apply Eq.is.Eq.Eq
         repeat rw [GetVal.eq.Get.of.Lt (by simp_all)]
         rw [← h₀, ← h₁] at h
-        let ⟨q, r, h_eq⟩ := Any_Eq_AddMul.of.Lt_Mul h
+        let ⟨q, r, h_eq⟩ := Any_Eq_AddMul.Lt_Mul h
         simp [Data.eq.FlattenMapRange, h_eq]
         let v_n : List.Vector (List.Vector α s₀.prod) n := (List.Vector.range n).map fun i ↦ A[i].data
         have h_a := GetFlatten_AddMul.eq.Get v_n

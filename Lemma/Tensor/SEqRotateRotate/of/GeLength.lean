@@ -47,7 +47,7 @@ private lemma main
         ·
           intro t
           have h_t := t.isLt
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
           simp [GetFlatten.eq.Get.of.Eq_AddMul h_qr]
           rw [GetTranspose.eq.Get.val]
           rw [GetSplitAt.eq.Get_AddMul_ProdDrop.val]

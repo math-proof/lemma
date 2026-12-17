@@ -2,7 +2,6 @@
  * Callee/caller import graphs for `hierarchy.vue`, including cycle tracebacks.
  */
 import { getMysqlPool } from './fetchLemmaMysql.js';
-import { commutativeImportAlias } from './moduleResolve.js';
 
 /**
  * @param {string} module
@@ -13,17 +12,10 @@ async function selectHierarchyFromDb(module, reverse) {
   if (!pool) return [];
 
   if (reverse) {
-    const alt = commutativeImportAlias(module);
     const [rows] = await pool.query(
-      alt
-        ? `SELECT DISTINCT module FROM lemma
-           WHERE (
-             JSON_CONTAINS(imports, JSON_QUOTE(CONCAT('Lemma.', ?)), '$')
-             OR JSON_CONTAINS(imports, JSON_QUOTE(CONCAT('Lemma.', ?)), '$')
-           )`
-        : `SELECT module FROM lemma
-           WHERE JSON_CONTAINS(imports, JSON_QUOTE(CONCAT('Lemma.', ?)), '$')`,
-      alt ? [module, alt] : [module]
+      `SELECT DISTINCT module FROM lemma
+       WHERE JSON_CONTAINS(imports, JSON_QUOTE(CONCAT('Lemma.', ?)), '$')`,
+      [module]
     );
     if (!Array.isArray(rows)) return [];
     return rows.map((/** @type {{ module: string }} */ r) => r.module);

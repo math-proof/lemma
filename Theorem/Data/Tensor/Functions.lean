@@ -26,7 +26,9 @@ public import Def.Data.Tensor.Inv
 public import Def.Data.Tensor.Det
 public import Def.Data.Tensor.Softmax
 public import Def.Data.Tensor.Sigmoid
-public import Def.Data.Tensor.Relu
+public import Def.Data.Tensor.Defs.Part4
+public import Def.Type.Type
+public import Def.Tensor.Tensor
 public import Def.Data.Tensor.Select
 public import Def.Data.Tensor.HStack
 public import Def.Data.Tensor.Aminmax

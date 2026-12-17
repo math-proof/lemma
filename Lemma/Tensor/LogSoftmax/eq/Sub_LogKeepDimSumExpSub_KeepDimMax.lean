@@ -50,7 +50,7 @@ private lemma main
         have h_lt : t < (((s.eraseIdx d).insertIdx d 1).take d).prod * (s[d] * (((s.eraseIdx d).insertIdx d 1).drop d).prod) := by
           simp [Mul_Mul.eq.MulMul.comm]
           rwa [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength h]
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
         have h_q := q.isLt
         simp [TakeInsertIdxEraseIdx.eq.Take] at h_q
         have h_r := r.isLt
@@ -79,7 +79,7 @@ private lemma main
                 apply AddMul.lt.Mul.of.Lt.Lt h_q
                 apply LtMod.of.Ne_0
                 grind
-              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp only [h_length_slice] at h_q'
               have h_r' := r'.isLt

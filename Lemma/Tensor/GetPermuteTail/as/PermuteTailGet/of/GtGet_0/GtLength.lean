@@ -67,7 +67,7 @@ private lemma main
             simp only [Drop.eq.DropTail]
             rw [MulProdS.eq.ProdAppend]
             rwa [EqAppendTake__Drop]
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
           have h_q := q.isLt
           have h_r := r.isLt
           let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -75,7 +75,7 @@ private lemma main
             simp [ProdRotate.eq.Prod]
             conv_rhs => rw [Prod.eq.Mul_ProdTail.of.GtLength_0 (by omega)]
             exact AddMul.lt.Mul.of.Lt.Lt h_k h_t
-          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
           have h_q' := q'.isLt
           have h_r' := r'.isLt
           simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_r' h_r
@@ -84,12 +84,12 @@ private lemma main
           unfold Tensor.rotate
           simp
           repeat rw [GetCast.eq.Get.of.Eq.fin]
-          let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+          let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r
           let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
           have h_qₐ := qₐ.isLt
           have h_rₐ := rₐ.isLt
           simp at h_qₐ h_rₐ
-          let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+          let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
           let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
           have h_qₑ := qₑ.isLt
           have h_rₑ := rₑ.isLt
@@ -258,7 +258,7 @@ private lemma ndarray
         simp only [Drop.eq.DropTail]
         rw [MulProdS.eq.ProdAppend]
         rwa [EqAppendTake__Drop]
-      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
       have h_q := q.isLt
       have h_r := r.isLt
       let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -269,7 +269,7 @@ private lemma ndarray
       have h_tail_prod : s.tail.prod = ((s.take (s.length - d) ++ (s.drop (s.length - d)).rotate (d ⊓ s.length - 1)).drop 1).prod := by
         rw [h_prod, ProdRotate.eq.Prod]
         exact (List.prod_take_mul_prod_drop s.tail (s.tail.length - d)).symm
-      let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt'
+      let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt'
       have h_q' := q'.isLt
       have h_r' := r'.isLt
       simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_r' h_r
@@ -284,11 +284,11 @@ private lemma ndarray
       simp only [hi₁]
       rw [flatten_apply_cast (i := q') (j := r')]
       ·
-        let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+        let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r
         let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
         have h_qₐ := qₐ.isLt
         have h_rₐ := rₐ.isLt
-        let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+        let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
         let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
         have h_qₑ := qₑ.isLt
         have h_rₑ := rₑ.isLt

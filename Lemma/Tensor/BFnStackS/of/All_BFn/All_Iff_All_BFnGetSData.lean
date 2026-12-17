@@ -28,7 +28,7 @@ private lemma main
   let rowsX := rangeX.map data
   let rowsY := rangeY.map data
   have hprod : (n :: s).prod = n * s.prod := by simp
-  obtain ⟨i, j, hij⟩ := Any_Eq_AddMul.of.Lt_Mul (Nat.lt_of_lt_of_eq k.isLt hprod.symm)
+  obtain ⟨i, j, hij⟩ := Any_Eq_AddMul.Lt_Mul (Nat.lt_of_lt_of_eq k.isLt hprod.symm)
   have hk_lt : i * s.prod + j < n * s.prod := calc
     _ = k.val := by simp [← hij, Prod.eq.Foldr]
     _ < (n :: s).prod := k.isLt
@@ -81,7 +81,7 @@ private lemma ndarray
   rw [hDataS]
   intro k
   have hprod : (n :: s).prod = n * s.prod := by simp [List.prod_cons]
-  obtain ⟨i, j, hij⟩ := Any_Eq_AddMul.of.Lt_Mul (Nat.lt_of_lt_of_eq k.isLt hprod.symm)
+  obtain ⟨i, j, hij⟩ := Any_Eq_AddMul.Lt_Mul (Nat.lt_of_lt_of_eq k.isLt hprod.symm)
   have hk_lt : i * s.prod + j < (n :: s).prod := by
     have hk_val : i.val * s.prod + j.val = k.val := hij.symm
     calc

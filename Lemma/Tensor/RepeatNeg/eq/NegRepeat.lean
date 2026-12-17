@@ -31,7 +31,7 @@ private lemma main
   intro t
   have h_t := t.isLt
   rw [GetNeg.eq.NegGet.fin]
-  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
   rw [GetCast.eq.Get.of.Eq.fin h_prod ]
   simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   simp [GetRepeat.eq.Get_Mod.fin]

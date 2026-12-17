@@ -5,7 +5,7 @@ import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.List.RotateRotate.eq.Rotate_Add
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
@@ -41,7 +41,7 @@ private lemma main
       ·
         intro t
         have h_t := t.isLt
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         have h_r := r.isLt
         simp at h_r
         rw [Rotate_Add.eq.RotateRotate] at h_r
@@ -61,7 +61,7 @@ private lemma main
             unfold s' s₀
             simp
           rw [← h_rotate, ← h_length] at h_r
-          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_r
           rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
           simp [show s₀.length = s.length by simp [s₀], show s'.length = s.length by simp [s', s₀]] at h_q'r'
           rw [GetTranspose.eq.Get.fin]

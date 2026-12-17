@@ -32,7 +32,7 @@ public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATCoNPHard
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATInIP
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SpaceComplexity
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TMCodingInstance
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TMComposition
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TMComposition
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular
 public import Def.v1.Atlas.TheoryOfComputation.code.Clique.Part6

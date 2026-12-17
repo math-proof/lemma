@@ -1,6 +1,6 @@
 import Lemma.Bool.EqCast.of.SEq
 import Def.Data.Tensor.Prod
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.List.ProdEraseIdx.eq.MulProdS
 import Lemma.Nat.Div.eq.AddMulDiv_Mul
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -41,13 +41,13 @@ private lemma main
   ·
     intro t
     have h_t := t.isLt
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
     let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
     simp at h_t
     simp only [MulMul.eq.Mul_Mul] at h_t
     rw [MulProdS.eq.ProdEraseIdx] at h_t
-    let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+    let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
     let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
     erw [GetMap.eq.UFnGet.fin]
@@ -56,7 +56,7 @@ private lemma main
     have h_r' := r'.isLt
     simp only [ProdEraseIdx.eq.MulProdS] at h_r'
     simp only [Drop_Add.eq.DropDrop] at h_r'
-    let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+    let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
     let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₐrₐ]
     simp

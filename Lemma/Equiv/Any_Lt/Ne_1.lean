@@ -1,7 +1,5 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
-public section
 
 
 /--
@@ -12,13 +10,13 @@ private lemma main
   {m : ℕ}
   {σ : Equiv.Perm (Fin m)}
 -- given
-  (hσ : σ ≠ 1) :
+  (h₀ : σ ≠ 1) :
 -- imply
   ∃ i : Fin m, i < σ i := by
 -- proof
   by_contra hall
   push Not at hall
-  apply hσ
+  apply h₀
   apply Equiv.ext
   intro i
   apply le_antisymm (hall i)
@@ -33,4 +31,4 @@ private lemma main
 
 
 -- created on 2026-10-24
--- updated on 2026-11-29
+-- updated on 2026-12-17

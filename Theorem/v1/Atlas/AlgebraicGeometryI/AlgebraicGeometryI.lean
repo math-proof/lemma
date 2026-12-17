@@ -184,7 +184,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8CompleteVarietie
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8IntersectionCodim
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec9Blowups
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocalIntersectionMultiplicity
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocallyFactorialDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LongExactCohomology

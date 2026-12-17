@@ -6,7 +6,7 @@ import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
 import Lemma.Vector.FlattenCast.as.Flatten.of.Eq.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Nat.Eq.Eq.of.AddMul.Lt.Lt
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop.of.Lt_ProdTake.Lt_ProdDrop
@@ -47,18 +47,18 @@ private lemma main
             intro t
             have h_t := t.isLt
             simp [h_take, h_drop] at h_t
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
             simp [GetFlatten.eq.Get.of.Eq_AddMul.val h_qr]
             have h_t : t < ((s.take n).drop (1 % (s.take n).length)).prod * ((s.take n).take (1 % (s.take n).length)).prod * (s.drop n).prod := by
               simpa [h_take, h_drop]
-            let ⟨t', z, h_tz⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨t', z, h_tz⟩ := Any_Eq_AddMul.Lt_Mul h_t
             rw [GetFlatten.eq.Get.of.Eq_AddMul.val h_tz]
             have h_z := z.isLt
             simp [h_drop] at h_z
             simp [h_z] at ⊢ h_tz
             simp [h_drop] at h_tz
             have h_t' := t'.isLt
-            let ⟨q', r', h_qr'⟩ := Any_Eq_AddMul.of.Lt_Mul h_t'
+            let ⟨q', r', h_qr'⟩ := Any_Eq_AddMul.Lt_Mul h_t'
             rw [GetFlatten.eq.Get.of.Eq_AddMul.val h_qr']
             repeat rw [GetTranspose.eq.Get.val, GetSplitAt.eq.Get_AddMul_ProdDrop.val]
             have h_eq := (h_tz.trans h_qr').symm.trans h_qr
@@ -192,7 +192,7 @@ private lemma ndarray
             intro t
             have h_t := t.isLt
             simp [h_take, h_drop] at h_t
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
             have hgetR := GetFlatten.eq.Get.of.Eq_AddMul.fun
               (v := fun j i => Function.splitAt X.data (1 % s.length) i j)
               (t := (Fin.cast h_shape t).val) (i := q) (j := r) h_qr
@@ -200,7 +200,7 @@ private lemma ndarray
             erw [hgetR]
             have h_t : t < ((s.take (n + 2)).drop (1 % (s.take (n + 2)).length)).prod * ((s.take (n + 2)).take (1 % (s.take (n + 2)).length)).prod * (s.drop (n + 2)).prod := by
               simpa [h_take, h_drop]
-            let ⟨t', z, h_tz⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨t', z, h_tz⟩ := Any_Eq_AddMul.Lt_Mul h_t
             have hgetL := GetFlatten.eq.Get.of.Eq_AddMul.fun
               (v := fun t' z => (Function.flatten (fun j i =>
                 Function.splitAt (Function.splitAt X.data (n + 2))
@@ -212,7 +212,7 @@ private lemma ndarray
             simp [h_z] at ⊢ h_tz
             simp [h_drop] at h_tz
             have h_t' := t'.isLt
-            let ⟨q', r', h_qr'⟩ := Any_Eq_AddMul.of.Lt_Mul h_t'
+            let ⟨q', r', h_qr'⟩ := Any_Eq_AddMul.Lt_Mul h_t'
             have hgetL' := GetFlatten.eq.Get.of.Eq_AddMul.fun
               (v := fun j i => Function.splitAt (Function.splitAt X.data (n + 2))
                 (1 % (s.take (n + 2)).length) i j) h_qr'

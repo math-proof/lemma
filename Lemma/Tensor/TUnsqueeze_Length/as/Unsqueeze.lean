@@ -85,7 +85,7 @@ private lemma main
         have h_s := congrArg List.prod h_s
         rw [ProdAppend.eq.MulProdS, ProdPermute.eq.Prod, ProdCons.eq.Mul_Prod, ProdInsertIdx.eq.Prod, ← ProdCons.eq.Mul_Prod] at h_s
         conv_rhs at h_t => rw [h_s]
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
         rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
         simp
@@ -95,7 +95,7 @@ private lemma main
         simp only [ProdRotate.eq.MulProdS] at h_r
         rw [GetCast.eq.Get.of.Eq.fin]
         ·
-          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_r
           let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
           rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
           rw [@Vector.GetTranspose.eq.Get.fin]

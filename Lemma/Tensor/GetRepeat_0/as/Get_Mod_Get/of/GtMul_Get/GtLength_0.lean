@@ -38,7 +38,7 @@ private lemma main
   (X.repeat ⟨0, h_s⟩ n)[i] ≃ X[i % s[0]] := by
 -- proof
   intros
-  obtain ⟨q, r, h_qr⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul h_i
+  obtain ⟨q, r, h_qr⟩ := Fin.Any_Eq_AddMul.Lt_Mul h_i
   simp [h_qr, Nat.mod_eq_of_lt r.isLt]
   unfold Tensor.repeat
   simp

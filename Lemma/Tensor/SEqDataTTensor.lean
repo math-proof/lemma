@@ -59,7 +59,7 @@ private lemma main
         simp
         have h_t : t < ((⟨0, ↑n * 1, 1⟩ : Slice).length (n * 1)) * 1 := by
           simpa [LengthSlice.eq.Min]
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         fin_cases r
         erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
         simp at h_qr
@@ -129,7 +129,7 @@ private lemma row
           simp
           rw [LengthSlice.eq.One.of.Lt (by assumption)]
           simp
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         fin_cases r
         erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
         simp at h_qr

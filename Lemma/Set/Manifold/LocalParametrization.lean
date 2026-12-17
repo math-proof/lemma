@@ -1,6 +1,4 @@
 module
-public import Mathlib
-public import Initialize.Tactic.Attr.Basic
 public import Def.Geometry.Manifold.LocalParametrization
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
@@ -18,11 +16,11 @@ private lemma levelParam_isImmersion_equiv_graph_aux
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   {n : ℕ∞ω}
 -- given
-  (h : E → F) (h₁ : ContDiff ℝ n h) (e : (E × F) ≃L[ℝ] G) :
+  (h : E → F) (h₀ : ContDiff ℝ n h) (e : (E × F) ≃L[ℝ] G) :
 -- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, G) n (fun x => e (x, h x)) := by
 -- proof
-  let q := levelParam_graphDiffeomorph h h₁ e
+  let q := levelParam_graphDiffeomorph h h₀ e
   have hq : q.toHomeomorph.toOpenPartialHomeomorph ∈
     IsManifold.maximalAtlas 𝓘(ℝ, G) n G := by
     apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
@@ -32,7 +30,7 @@ private lemma levelParam_isImmersion_equiv_graph_aux
     (fun x => e (x, h x)) from ?_).isImmersion
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt
-    (e.contDiff.comp (contDiff_id.prodMk h₁)).continuous.continuousAt
+    (e.contDiff.comp (contDiff_id.prodMk h₀)).continuous.continuousAt
     e (chartAt E x) q.toHomeomorph.toOpenPartialHomeomorph
     (mem_chart_source E x) (by simp)
     (IsManifold.chart_mem_maximalAtlas x) hq
@@ -50,11 +48,11 @@ private lemma contDiff_isImmersion_graph_aux
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ∞ω} {h : E → F}
 -- given
-  (h₁ : ContDiff ℝ n h) :
+  (h₀ : ContDiff ℝ n h) :
 -- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) := by
 -- proof
-  simpa using levelParam_isImmersion_equiv_graph_aux h h₁
+  simpa using levelParam_isImmersion_equiv_graph_aux h h₀
     (ContinuousLinearEquiv.refl ℝ (E × F))
 
 /--
@@ -120,8 +118,9 @@ private lemma levelParam_image_eq_aux
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-  (e : E ≃L[ℝ] G × F) {g h : G → F} {U₀ U : Set G} {V S : Set E}
+  {g h : G → F} {U₀ U : Set G} {V S : Set E}
 -- given
+  (e : E ≃L[ℝ] G × F)
   (h_u : U ⊆ U₀) (h_eq : U.EqOn h g)
   (h_graph : V ∩ S = V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1}) :
 -- imply
@@ -135,11 +134,10 @@ private lemma levelParam_image_eq_aux
   ·
     rintro ⟨u, ⟨hu, huV⟩, rfl⟩
     refine ⟨huV, ?_⟩
-    have hmem : e.symm (u, h u) ∈
-      V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1} := by
-      refine ⟨huV.1, ?_⟩
-      simpa using ⟨h_u hu, h_eq hu⟩
-    exact (h_graph.symm ▸ hmem).2
+    refine (h_graph.symm ▸ (show e.symm (u, h u) ∈
+      V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1} from ?_)).2
+    refine ⟨huV.1, ?_⟩
+    simpa using ⟨h_u hu, h_eq hu⟩
   ·
     rintro ⟨hxW, hxS⟩
     have hxgraph : x ∈ V ∩ e ⁻¹' {p : G × F |
@@ -170,12 +168,12 @@ private lemma main
   (h_f : ContDiff ℝ 1 f)
   (h_reg : Function.Surjective (fderiv ℝ f x₀)) :
 -- imply
-  ∃ (U : Set (EuclideanSpace ℝ (Fin k))) (_ : IsOpen U)
-    (u₀ : EuclideanSpace ℝ (Fin k)) (_ : u₀ ∈ U)
-    (φ : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (k + m))),
+  ∃ U : Set (EuclideanSpace ℝ (Fin k)), ∃ _ : IsOpen U,
+    ∃ u₀ : EuclideanSpace ℝ (Fin k), ∃ _ : u₀ ∈ U,
+    ∃ φ : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (k + m)),
     ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ ∧
     IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ ∧
-    ∃ V ∈ 𝓝 x₀, φ '' (U ∩ φ ⁻¹' V) = V ∩ f ⁻¹' {f x₀} ∧ φ u₀ = x₀ := by
+    ∃ V, V ∈ 𝓝 x₀ ∧ φ '' (U ∩ φ ⁻¹' V) = V ∩ f ⁻¹' {f x₀} ∧ φ u₀ = x₀ := by
 -- proof
   obtain ⟨e, U₀, hU₀, g, hg, V₀, hV₀, hgraph⟩ :=
     ContDiff.exists_localGraph_of_surjective_fderiv
@@ -193,7 +191,7 @@ private lemma main
     exact mem_of_mem_nhds hUnhds
   have hV : V ∈ 𝓝 x₀ := by
     apply Filter.inter_mem hV₀
-    change Prod.fst ∘ e ⁻¹' U ∈ 𝓝 x₀
+    change (fun x => (e x).1) ⁻¹' U ∈ 𝓝 x₀
     exact (continuous_fst.comp e.continuous).continuousAt.preimage_mem_nhds hUnhds
   have hx₀graph : x₀ ∈ V₀ ∩ e ⁻¹'
     {p : EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin m) |
@@ -225,29 +223,76 @@ private lemma contDiff_isImmersion_graph_eq_aux
   {n : ℕ∞ω}
   {h : E → F}
 -- given
-  (h₁ : ContDiff ℝ n h) :
+  (h₀ : ContDiff ℝ n h) :
 -- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) :=
 -- proof
-  contDiff_isImmersion_graph_aux h₁
+  contDiff_isImmersion_graph_aux h₀
 
 
-public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_isImmersion_equiv_graph :=
-  @levelParam_isImmersion_equiv_graph_aux
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_isImmersion_equiv_graph
+  {E F G : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+  {n : ℕ∞ω} (h : E → F) (hh : ContDiff ℝ n h) (e : (E × F) ≃L[ℝ] G) :
+  IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, G) n (fun x => e (x, h x)) :=
+  levelParam_isImmersion_equiv_graph_aux h hh e
 
-public abbrev _root_.ContDiff.isImmersion_graph := @contDiff_isImmersion_graph_aux
+public abbrev _root_.ContDiff.isImmersion_graph
+  {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {n : ℕ∞ω} {h : E → F} (hh : ContDiff ℝ n h) :
+  IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) :=
+  contDiff_isImmersion_graph_aux hh
 
-public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_exists_contDiff_extension :=
-  @levelParam_exists_contDiff_extension_aux
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_exists_contDiff_extension
+  {E F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {s : Set E} {x : E} {g : E → F}
+  (hs : s ∈ 𝓝 x) (hg : ContDiffOn ℝ 1 g s) :
+  ∃ U : Set E, IsOpen U ∧ U ∈ 𝓝 x ∧ U ⊆ s ∧
+    ∃ h : E → F, ContDiff ℝ 1 h ∧ U.EqOn h g :=
+  levelParam_exists_contDiff_extension_aux hs hg
 
-public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_image_eq :=
-  @levelParam_image_eq_aux
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_image_eq
+  {E G F : Type*}
+  [NormedAddCommGroup E] [NormedSpace ℝ E]
+  [NormedAddCommGroup G] [NormedSpace ℝ G]
+  [NormedAddCommGroup F] [NormedSpace ℝ F]
+  (e : E ≃L[ℝ] G × F) {g h : G → F} {U₀ U : Set G} {V S : Set E}
+  (hU : U ⊆ U₀) (heq : U.EqOn h g)
+  (hgraph : V ∩ S = V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1}) :
+  (fun u => e.symm (u, h u)) ''
+    (U ∩ (fun u => e.symm (u, h u)) ⁻¹'
+      (V ∩ e ⁻¹' {p : G × F | p.1 ∈ U})) =
+    (V ∩ e ⁻¹' {p : G × F | p.1 ∈ U}) ∩ S :=
+  levelParam_image_eq_aux e hU heq hgraph
 
-public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.regularLevelSet_localParametrization :=
-  @main
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.regularLevelSet_localParametrization
+  {k m : ℕ}
+  {f : EuclideanSpace ℝ (Fin (k + m)) → EuclideanSpace ℝ (Fin m)}
+  {x₀ : EuclideanSpace ℝ (Fin (k + m))}
+  (hf : ContDiff ℝ 1 f)
+  (hreg : Function.Surjective (fderiv ℝ f x₀)) :
+  ∃ U : Set (EuclideanSpace ℝ (Fin k)), ∃ _ : IsOpen U,
+    ∃ u₀ : EuclideanSpace ℝ (Fin k), ∃ _ : u₀ ∈ U,
+    ∃ φ : EuclideanSpace ℝ (Fin k) → EuclideanSpace ℝ (Fin (k + m)),
+    ContMDiff 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ ∧
+    IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin k)) 𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ ∧
+    ∃ V, V ∈ 𝓝 x₀ ∧ φ '' (U ∩ φ ⁻¹' V) = V ∩ f ⁻¹' {f x₀} ∧ φ u₀ = x₀ :=
+  main (f := f) (x₀ := x₀) hf hreg
 
-public abbrev ContDiff_isImmersion_graph_eq := @contDiff_isImmersion_graph_eq_aux
+public abbrev ContDiff_isImmersion_graph_eq
+  [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {n : ℕ∞ω}
+  {h : E → F}
+  (hh : ContDiff ℝ n h) :
+  IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) :=
+  contDiff_isImmersion_graph_eq_aux hh
 
 
 -- created on 2026-10-20
--- updated on 2026-12-16
+-- updated on 2026-12-17

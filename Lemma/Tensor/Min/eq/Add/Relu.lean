@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Relu
+import Def.Data.Tensor.Defs.Part4
+import Def.Type.Type
+import Def.Tensor.Tensor
 import Mathlib.Basic.Real.Basic
 
 

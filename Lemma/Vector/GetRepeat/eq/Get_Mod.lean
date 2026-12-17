@@ -1,5 +1,5 @@
 import Def.Data.Vector.Basic.Part2
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten_AddMul.eq.Get
 open Vector Nat Fin
 
@@ -18,7 +18,7 @@ private lemma main
 -- imply
   (x.repeat m)[k] = x[k % n]'(Nat.mod_lt _ (Nat.pos_of_ne_zero (by rintro rfl; simpa using k.isLt))) := by
 -- proof
-  let ⟨i, j, h_ij⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul k.isLt
+  let ⟨i, j, h_ij⟩ := Fin.Any_Eq_AddMul.Lt_Mul k.isLt
   unfold List.Vector.repeat
   simp [h_ij]
   simp [GetElem.getElem]

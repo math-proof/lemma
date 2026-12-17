@@ -2,7 +2,7 @@
 module
 
 public import Def.Geometry.Manifold.LocalParametrization
-public import Theorem.Set.Manifold.LocalParametrization
+public import Lemma.Set.Manifold.LocalParametrization
 open scoped Topology Manifold ContDiff
 open Manifold
 open MathlibExt.Geometry.Manifold.LocalParametrizationWanted
@@ -60,7 +60,7 @@ example (x₀ : EuclideanSpace ℝ (Fin 2)) :
     fin_cases i
     simp [f]
   simpa [f] using
-    regularLevelSet_localParametrization (k := 1) (m := 1) f hf x₀ hreg
+    regularLevelSet_localParametrization (k := 1) (m := 1) (f := f) (x₀ := x₀) hf hreg
 
 -- The graph lemma recognizes the nonlinear parabola as a global immersion.
 example : IsImmersion 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) 1 (fun u : ℝ => (u, u ^ 2)) := by

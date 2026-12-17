@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 open Fin
 
 
@@ -10,7 +10,7 @@ private lemma main
 -- imply
   ∃ i < m, ∃ j < n, t = i * n + j := by
 -- proof
-  have := Any_Eq_AddMul.of.Lt_Mul h
+  have := Any_Eq_AddMul.Lt_Mul h
   aesop
 
 

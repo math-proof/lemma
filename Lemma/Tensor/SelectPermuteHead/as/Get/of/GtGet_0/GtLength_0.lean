@@ -80,7 +80,7 @@ private lemma main
           ·
             intro t
             have h_t := t.isLt
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
             let ⟨h_q_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
             have h_s_drop : (s.rotate 1).drop (s.length - 1 + 1) = [] := by simp [h_EqAddSub]
             have h_r := r.isLt
@@ -102,7 +102,7 @@ private lemma main
                 simp [h_EqAddSub]
                 apply LtAddMul.of.Lt.Lt_Div.Dvd _ h_q h_k
                 apply Get_0.dvd.Prod.of.GtLength_0
-              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp [ProdRotate.eq.Prod] at h_q'
               have h_r' := r'.isLt
@@ -118,7 +118,7 @@ private lemma main
                   simp [h_s_mod]
                   rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
                   rwa [← Prod.eq.MulProdTail.of.GtLength_0]
-                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q'
+                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_q'
                 let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
                 simp at h_q'_div h_qₐ_div h_rₐ_mod
                 simp [h_r, h_s_drop, h_q_div] at h_q'_div

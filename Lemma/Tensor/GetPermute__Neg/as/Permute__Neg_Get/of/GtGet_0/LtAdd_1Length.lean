@@ -109,7 +109,7 @@ private lemma main
               repeat rw [EqMin.of.Le (by omega)]
               repeat rw [SubAddS.eq.Sub]
               simpa
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
             have h_q := q.isLt
             have h_r := r.isLt
             let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -139,7 +139,7 @@ private lemma main
               ·
                 rw [TailTake.eq.TakeTail]
                 rwa [Mul_Mul.eq.MulMul]
-            let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+            let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
             have h_q' := q'.isLt
             have h_r' := r'.isLt
             simp only [ProdAppend.eq.MulProdS] at h_q h_q'
@@ -149,11 +149,11 @@ private lemma main
             simp
             repeat rw [GetCast.eq.Get.of.Eq.fin]
             ·
-              let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q
+              let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_q
               have h_qₐ := qₐ.isLt
               have h_rₐ := rₐ.isLt
               let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
-              let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q'
+              let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_q'
               have h_qₑ := qₑ.isLt
               have h_rₑ := rₑ.isLt
               simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_rₐ h_rₑ
@@ -164,11 +164,11 @@ private lemma main
               simp
               repeat rw [GetCast.eq.Get.of.Eq.fin]
               ·
-                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.of.Lt_Mul h_rₐ
+                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.Lt_Mul h_rₐ
                 have h_qₕ := qₕ.isLt
                 have h_rₕ := rₕ.isLt
                 let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
-                let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.of.Lt_Mul h_rₑ
+                let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.Lt_Mul h_rₑ
                 have h_qᵢ := qᵢ.isLt
                 have h_rᵢ := rᵢ.isLt
                 let ⟨h_qᵢ_div, h_rᵢ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qᵢrᵢ

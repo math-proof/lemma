@@ -41,7 +41,7 @@ private lemma main
     intro h k
     have h_k := k.isLt
     simp at h_k
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_k
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_k
     have h_qr := Eq_Fin.of.EqVal h_qr
     simp [h_qr]
     have h := h q
@@ -76,7 +76,7 @@ private lemma ndarray
     intro h k
     have h_k := k.isLt
     simp at h_k
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_k
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_k
     have h_qr := Eq_Fin.of.EqVal h_qr
     simp [h_qr]
     have h := h q

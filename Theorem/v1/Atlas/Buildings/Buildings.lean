@@ -198,7 +198,7 @@ public import Lemma.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
 public import Theorem.Fin.SpacesVal.lt.SpacesAddVal1.of.IsStrictFlag
 public import Lemma.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.SchreierCell_0.eq.SpacesSubVal1.of.GtVal_0
-public import Lemma.Fin.Any_Lt.of.Ne_1
+public import Lemma.Equiv.Any_Lt.Ne_1
 public import Theorem.Nat.TopologicalGroupProp
 public import Lemma.Fin.EqValMkGL2.of.DetMatrix.ne.Zero
 public import Theorem.Nat.IsInO

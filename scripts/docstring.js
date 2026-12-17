@@ -277,13 +277,9 @@ async function main(args) {
     console.warn(`warning:${line}:${col}: [docstring-math-delimiters] ${message}`);
   }
   const updated = updateDocstring(content, rel, options);
-  try {
-    // Use the regenerated text after its generated paths have been synced.
-    for (const [rule, line, col, message] of await collectDocstringLinkWarnings(updated ?? content)) {
-      console.warn(`warning:${line}:${col}: [${rule}] ${message}`);
-    }
-  } catch (error) {
-    console.warn('[docstring] Docstring link lookup failed: ' + error.message);
+  // Use the regenerated text after its generated paths have been synced.
+  for (const [rule, line, col, message] of await collectDocstringLinkWarnings(updated ?? content)) {
+    console.warn(`warning:${line}:${col}: [${rule}] ${message}`);
   }
   if (updated === null) {
     console.log('unchanged: ' + rel);

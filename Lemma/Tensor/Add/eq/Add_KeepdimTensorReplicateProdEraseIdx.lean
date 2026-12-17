@@ -33,7 +33,7 @@ private lemma main
       rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
     rw [GetCast.eq.Get.of.Eq.fin h_prod]
     simp only [← h_prod] at h_t
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
     simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
     simp [GetRepeat.eq.Get_Mod.fin]
     simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]

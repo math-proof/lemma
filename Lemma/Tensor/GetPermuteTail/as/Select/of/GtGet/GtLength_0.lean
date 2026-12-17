@@ -76,7 +76,7 @@ private lemma main
               simp
               rw [LengthSlice.eq.ProdTake.of.GtGet.GtLength _ h_k]
               simpa [EqAddSub.of.Ge (show s.length ≥ 1 by omega)]
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
             let ⟨h_q_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
             have h_s_drop : s.drop (s.length - 1 + 1) = [] := by
               simp [EqAddSub.of.Ge (show s.length ≥ 1 by omega)]
@@ -110,7 +110,7 @@ private lemma main
                     repeat grind
                 ·
                   grind
-              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp at h_q'
               have h_r' := r'.isLt
@@ -123,7 +123,7 @@ private lemma main
               ·
                 have h_r' : r' < ((s.drop (s.length - s.length)).drop ((s.length ⊓ s.length - 1) % (s.drop (s.length - s.length)).length)).prod * ((s.drop (s.length - s.length)).take ((s.length ⊓ s.length - 1) % (s.drop (s.length - s.length)).length)).prod := by
                   simpa [MulProdS.eq.Prod.comm]
-                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
                 let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
                 rw [TailRotate.eq.DropLast.of.GtLength_0 (by grind)] at h_r'_div
                 simp [ProdRotate.eq.Prod] at h_r'_div

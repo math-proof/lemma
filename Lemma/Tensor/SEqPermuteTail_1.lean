@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Notation.Data.Tensor.Permute
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.GetTranspose.eq.Get
@@ -27,7 +27,7 @@ private lemma main
     apply SEq.of.All_EqGetS.Eq (by simp)
     intro t
     have h_t := t.isLt
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
     have h_r := r.isLt
     simp at h_r
     simp [GetFlatten.eq.Get.of.Eq_AddMul h_qr]

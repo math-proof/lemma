@@ -60,7 +60,7 @@ private lemma main
       ·
         intro t
         have h_t := t.isLt
-        let ⟨q, r, h_qr⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Fin.Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
         have h_q := q.isLt
         have h_r := r.isLt
@@ -73,7 +73,7 @@ private lemma main
         simp [h_length_slice] at h_t
         rw [EraseIdxSet.eq.SetEraseIdx.of.Lt h_k] at h_t
         rw [h_prod_set] at h_t
-        let ⟨q', r', h_q'r'⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q', r', h_q'r'⟩ := Fin.Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
         repeat rw [GetFlatten.eq.Get.of.Eq_AddMul.fin (by assumption)]
         simp
@@ -91,7 +91,7 @@ private lemma main
           apply Nat.lt_of_lt_of_eq _ (MulProdSetTake.eq.ProdTakeSet.of.Ne.GtLength d.isLt (Ne.of.Lt h_k) n)
           apply AddMul.lt.Mul.of.Lt.Lt _ i.isLt
           rwa [TakeSet.eq.SetTake.of.Lt h_k] at h_q
-        let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul h_lt
+        let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Fin.Any_Eq_AddMul.Lt_Mul h_lt
         let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
         simp
         erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₐrₐ]
@@ -109,7 +109,7 @@ private lemma main
             apply AddMul.lt.Mul.of.Lt.Lt q'.isLt
             apply LtMod.of.Gt_0
             grind
-          let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Fin.Any_Eq_AddMul.of.Lt_Mul h_lt
+          let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Fin.Any_Eq_AddMul.Lt_Mul h_lt
           let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
           erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₕrₕ]
           erw [Vector.GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]

@@ -87,7 +87,7 @@ private lemma main
         intro k h_inf
         have hlen := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp hi k.isLt
         have hj := Nat.lt_of_lt_of_eq j.isLt hlen.symm
-        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul hj
+        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.Lt_Mul hj
         have hB := select_data_get hi B k j hqr
         exact h_fin ⟨(q * s[i] + k) * (s.drop (i + 1)).prod + r, select_flat_idx_lt hi k⟩ (hB.symm ▸ h_inf)
       ·
@@ -97,7 +97,7 @@ private lemma main
         intro k
         have hlen := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp hi k.isLt
         have hj := Nat.lt_of_lt_of_eq j.isLt hlen.symm
-        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul hj
+        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.Lt_Mul hj
         refine ge_iff_le.mpr ?_
         rw [select_data_get hi B k j hqr]
         exact h_ge_data ⟨(q * s[i] + k) * (s.drop (i + 1)).prod + r, select_flat_idx_lt hi k⟩
@@ -108,14 +108,14 @@ private lemma main
         intro k
         have hlen := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp hi k.isLt
         have hj := Nat.lt_of_lt_of_eq j.isLt hlen.symm
-        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul hj
+        obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.Lt_Mul hj
         rw [select_data_get hi B k j hqr]
         exact h_le_data ⟨(q * s[i] + k) * (s.drop (i + 1)).prod + r, select_flat_idx_lt hi k⟩
     ·
       intro k
       have hlen := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp hi k.isLt
       have hj := Nat.lt_of_lt_of_eq j.isLt hlen.symm
-      obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul hj
+      obtain ⟨q, r, hqr⟩ := Any_Eq_AddMul.Lt_Mul hj
       have hA := select_data_get hi A k j hqr
       have hB := select_data_get hi B k j hqr
       calc

@@ -1,6 +1,6 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Def.Data.Tensor.Prod
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.List.LengthSlice.eq.One.of.Lt
 import Lemma.List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength
 import Lemma.List.ProdTake_1.eq.Get_0.of.GtLength_0
@@ -43,7 +43,7 @@ private lemma main
   subst hs
   let s := n :: s'
   have h_t := t.isLt
-  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
   let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   rw [GetGetSlice.eq.Get.of.GtGet.GtLength h_s h_i]

@@ -67,7 +67,7 @@ private lemma main
           simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
           have := h_t
           simp only [h_prod] at h_t
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
           have h_q := q.isLt
           simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_q
           let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -99,7 +99,7 @@ private lemma main
                   omega
             rw [GetCast.eq.Get.of.Eq.fin]
             ·
-              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
               have h_r' := r'.isLt
               simp only [ProdAppend.eq.MulProdS] at h_r'
@@ -108,11 +108,11 @@ private lemma main
               simp [GetCast.eq.Get.of.Eq.fin]
               rw [GetCast.eq.Get.of.Eq.fin]
               ·
-                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
                 let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
                 have h_qₑ := qₑ.isLt
                 simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_qₑ
-                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q
+                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.Lt_Mul h_q
                 let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
                 repeat rw [GetFlatten.eq.Get.of.Eq_AddMul.fin (by assumption)]
                 rw [GetTranspose.eq.Get.fin]
@@ -121,7 +121,7 @@ private lemma main
                 simp
                 repeat rw [GetCast.eq.Get.of.Eq.fin]
                 ·
-                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.of.Lt_Mul h_qₑ
+                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.Lt_Mul h_qₑ
                   let ⟨h_qᵢ_div, h_rᵢ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qᵢrᵢ
                   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qᵢrᵢ]
                   rw [GetTranspose.eq.Get.fin]
@@ -257,7 +257,7 @@ private lemma ndarray
           have h_t := t.isLt
           have := h_t
           simp only [h_prod] at h_t
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
           have h_q := q.isLt
           simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_q
           let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -305,7 +305,7 @@ private lemma ndarray
             change (cast (congrArg (fun n => Fin n → α) h_shape.symm) F) i_flat = _
             rw [cast_apply h_shape.symm F i_flat]
             change F ⟨k * ((s.permute ⟨1, h⟩ d).drop 1).prod + t, by rwa [← h_shape]⟩ = _
-            obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt_drop
+            obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt_drop
             have h_qr' : k * ((s.permute ⟨1, h⟩ d).drop 1).prod + ↑t =
                 ↑q' * n' + ↑r' := by
               exact h_q'r'
@@ -331,11 +331,11 @@ private lemma ndarray
                 congrArg List.prod (Tail.eq.Drop_1 s).symm
               simp only [cast_apply, List.prod_append]
               ·
-                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
                 let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
                 have h_qₑ := qₑ.isLt
                 simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_qₑ
-                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q
+                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.Lt_Mul h_q
                 let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
                 repeat rw [flatten_apply_add (by assumption) (by assumption) (by assumption) _]
                 have h_get_split := DataGet.as.GetSplitAtData.of.GtLength_0.ndarray (α := α) (X := X) (i := ⟨k, h_k⟩) (by omega)
@@ -343,7 +343,7 @@ private lemma ndarray
                 rw [SEq.cast.comm (V := fun n => Fin n → α) h_get_split]
                 all_goals try simp only [cast_apply, h_rotR, h_rotL]
                 ·
-                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.of.Lt_Mul h_qₑ
+                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.Lt_Mul h_qₑ
                   let ⟨h_qᵢ_div, h_rᵢ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qᵢrᵢ
                   repeat rw [cast_apply']
                   simp only [Function.comp_apply]

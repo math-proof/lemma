@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 open Vector Fin
 
@@ -17,7 +17,7 @@ private lemma main
 -- imply
   ∃ (i : Fin m) (j : Fin n), t = i * n + j ∧ v.flatten[t] = v[i, j] := by
 -- proof
-  let ⟨q, r, h⟩ := Any_Eq_AddMul.of.Lt_Mul h
+  let ⟨q, r, h⟩ := Any_Eq_AddMul.Lt_Mul h
   use q, r
   constructor
   .
@@ -34,7 +34,7 @@ private lemma Fun
 -- imply
   ∃ (i : Fin m) (j : Fin n), t = i * n + j ∧ v.flatten[t] = v[i][j] := by
 -- proof
-  let ⟨q, r, hqr⟩ := Any_Eq_AddMul.of.Lt_Mul h
+  let ⟨q, r, hqr⟩ := Any_Eq_AddMul.Lt_Mul h
   refine ⟨q, r, hqr, ?_⟩
   subst hqr
   have h1 : (⟨↑q * n + ↑r, by grind⟩ : Fin (m * n)) = finProdFinEquiv (q, r) := by

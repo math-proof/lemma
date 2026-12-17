@@ -155,7 +155,7 @@ public import Theorem.Real.Finite.of.LtSum_Add_Add2.All_Ge_0.All_Ge_0.Le_1.Gt_0.
 public import Lemma.Polynomial.EvalRothPowerCoord.eq.Pow.of.EqEval_0
 public import Lemma.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
 public import Lemma.Fin.RothMvL1.Gt_0.of.Ne_0
-public import Lemma.Fin.Any_LtRothMvWeightAndNeEvalRothMvHasse_0.of.NotRothMvVanishesBelow
+public import Lemma.MvPolynomial.Any_And_NeEval_RothMvHasse.NotRothMvVanishesBelow
 public import Lemma.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
 public import Lemma.Fin.RothMvHasse.eq.SMul.of.RothMvIndex
 public import Lemma.Polynomial.Det_PowDerivativeGetVal.ne.Zero.of.LinearIndependent

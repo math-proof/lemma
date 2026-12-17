@@ -46,7 +46,7 @@ private lemma main
         rw [MulProdInsertIdxEraseIdx.eq.Prod.of.GtLength]
       repeat rw [GetCast.eq.Get.of.Eq.fin h_prod]
       simp only [← h_prod] at h_t
-      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
       simp [DataExp.eq.ExpData]
       simp [DataKeepdim.eq.Cast_FlattenMapSplitAtCast_Data (d := ⟨d, h⟩)]
       simp [GetExp.eq.ExpGet.fin]

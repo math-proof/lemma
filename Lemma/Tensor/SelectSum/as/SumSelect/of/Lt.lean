@@ -52,7 +52,7 @@ private lemma main
         intro t
         have h_t := t.isLt
         simp
-        let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
         let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
         have h_q' := q'.isLt
         simp at h_q'
@@ -90,7 +90,7 @@ private lemma main
               rw [MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength]
               rwa [EraseIdxEraseIdx.of.Gt.GtLength (by omega) (by omega)]
               grind
-            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+            let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_lt
             have h_q := q.isLt
             have h_r := r.isLt
             simp at h_q
@@ -114,7 +114,7 @@ private lemma main
                 exact h_q'
               ·
                 exact h_r'
-            let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+            let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
             have h_qₑ := qₑ.isLt
             simp at h_qₑ
             rw [LengthSlice.eq.ProdTake.of.GtGet.GtLength (by grind) (by grind)] at h_qₑ
@@ -146,7 +146,7 @@ private lemma main
                   ·
                     simp [DropEraseIdx.eq.AppendDropTake.of.Ge h_k] at h_r
                     exact h_r
-                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+                let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
                 have h_qₐ := qₐ.isLt
                 simp at h_qₐ
                 have := LengthSlice.eq.ProdTake.of.GtGet.GtLength d.isLt i.isLt

@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.AlgebraicGeometryI.code.LinearEquivDivisors.Part3
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PrincipalDivisorDegree
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.BezoutTheorem
 public import Def.v1.Atlas.AlgebraicGeometryI.code.PrincipalDivisorDegree.Part2

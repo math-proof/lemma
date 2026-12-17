@@ -190,25 +190,3 @@ export async function resolveMissingModuleRedirect(moduleDot, lookupPaths = look
   const base = parentOnDisk ? parent : canonicalLemmaPath(parent, paths);
   return base ? `${base}#${anchor[2]}` : null;
 }
-
-/**
- * Swaps the first infix relation in the parsed module (same rewrite as commutative `@[path, comm]` paths).
- * `imports` in MySQL may use either spelling; reverse hierarchy must match both.
- * @param {string} moduleDot
- * @returns {string | null} alternate dotted module, or null if not applicable / unchanged
- */
-export function commutativeImportAlias(moduleDot) {
-  const module = String(moduleDot).trim().replace(/\//g, '.');
-  if (!module) return null;
-  const tokens = module.split('.');
-  const parsed = parseInfixSegments(tokens);
-  const section = parsed[0];
-  /** @type {string[][]} */
-  const segment = parsed[1].map((row) => [...row]);
-  const first = segment[0];
-  if (!first || first.length !== 3 || !isInfixOperator(first[1])) return null;
-  const segment_ = segment.map((r) => [...r]);
-  segment_[0] = [first[2], first[1], first[0]];
-  const swapped = tokensToModule(segment_, section);
-  return swapped === module ? null : swapped;
-}

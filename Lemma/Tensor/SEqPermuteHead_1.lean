@@ -1,6 +1,6 @@
 import Lemma.List.Ne_Nil.is.GtLength_0
 import Def.Data.Tensor.Permute
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.List.EqRotate_1.of.LeLength_1
 import Lemma.Vector.GetTranspose.eq.Get
@@ -59,7 +59,7 @@ private lemma main
       ·
         intro t
         have h_t := t.isLt
-        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
         have h_r := r.isLt
         simp at h_r
         have h_q := q.isLt

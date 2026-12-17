@@ -24,7 +24,7 @@ private lemma main
     contradiction
   | cons s₀ s ih =>
     simp [CartesianProductCons.eq.FlatMap_FunMapCartesianProduct] at h₀ h_ge
-    let ⟨k, t, h_eq⟩ := Any_Eq_AddMul.of.Lt_Mul h₀
+    let ⟨k, t, h_eq⟩ := Any_Eq_AddMul.Lt_Mul h₀
     simp at h₁
     simp [CartesianProductCons.eq.FlatMap_FunMapCartesianProduct]
     unfold List.flatMap

@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 open Nat Vector Fin
 
@@ -13,7 +13,7 @@ private lemma main
 -- proof
   ext t
   have h_t := t.isLt
-  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
   simp
 

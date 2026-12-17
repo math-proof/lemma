@@ -29,7 +29,7 @@ private lemma main
   apply SEq.of.All_EqGetS.Eq.fin (by simp [h_length_slice])
   intro t
   have h_t := t.isLt
-  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
   have h_q := q.isLt
   simp at h_q
   rw [LengthSlice_Mul.eq.ProdTake.of.GtGet.GtLength d.isLt i.isLt] at h_q

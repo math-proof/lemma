@@ -92,7 +92,7 @@ private lemma ndarray
     change Function.flatten (fun j => Function.repeat (Function.splitAt X.data hd j) n) k = _
     have hk : k.val < (s.take hd).prod * (n * (s.drop hd).prod) := by
       exact k.isLt
-    let ⟨a, b, h_ab⟩ := Any_Eq_AddMul.of.Lt_Mul hk
+    let ⟨a, b, h_ab⟩ := Any_Eq_AddMul.Lt_Mul hk
     have hflat := GetFlatten.eq.Get.of.Eq_AddMul.fun
       (v := fun j => Function.repeat (Function.splitAt X.data hd j) n) h_ab
     simp only [GetElem.getElem] at hflat ⊢

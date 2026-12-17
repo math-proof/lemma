@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Def.Data.Tensor.Defs.Part2
 import Lemma.Bool.EqCast.of.HEq
 import Lemma.Fin.HEqFinS.of.Eq.Eq.Lt
@@ -31,7 +31,7 @@ private lemma main
   simp [EqGetRange.fin]
   have h_k := k.isLt
   have h_prod_insert := ProdInsertIdx.eq.Prod s d
-  obtain ⟨i, j, h_ij⟩ := Any_Eq_AddMul.of.Lt_Mul h_k
+  obtain ⟨i, j, h_ij⟩ := Any_Eq_AddMul.Lt_Mul h_k
   obtain ⟨k, hk⟩ := k
   simp at h_ij
   simp [Get]

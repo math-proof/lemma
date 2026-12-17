@@ -69,7 +69,7 @@ private lemma main
           simp [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
           have := h_t
           simp only [h_prod] at h_t
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
           let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
           have h_r := r.isLt
           simp only [ProdAppend.eq.MulProdS] at h_r
@@ -102,11 +102,11 @@ private lemma main
                   omega
             rw [GetCast.eq.Get.of.Eq.fin]
             ·
-              obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              obtain ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
               have h_r' := r'.isLt
               simp only [ProdAppend.eq.MulProdS] at h_r'
-              let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+              let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r
               let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
               have h_qₐ := qₐ.isLt
               simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_qₐ
@@ -115,11 +115,11 @@ private lemma main
               simp
               repeat rw [GetCast.eq.Get.of.Eq.fin]
               ·
-                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r'
+                let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_r'
                 let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
                 have h_qₑ := qₑ.isLt
                 simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_qₑ
-                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.of.Lt_Mul h_qₐ
+                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.Lt_Mul h_qₐ
                 let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
                 repeat rw [GetFlatten.eq.Get.of.Eq_AddMul.fin (by assumption)]
                 rw [GetTranspose.eq.Get.fin]
@@ -128,7 +128,7 @@ private lemma main
                 simp
                 repeat rw [GetCast.eq.Get.of.Eq.fin]
                 ·
-                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.of.Lt_Mul h_qₑ
+                  let ⟨qᵢ, rᵢ, h_qᵢrᵢ⟩ := Any_Eq_AddMul.Lt_Mul h_qₑ
                   let ⟨h_qᵢ_div, h_rᵢ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qᵢrᵢ
                   rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qᵢrᵢ]
                   rw [GetTranspose.eq.Get.fin]

@@ -60,7 +60,7 @@ private lemma get_tail
       simp [h_q'_div, h_r'_mod]
       rw [Prod.eq.MulProdEraseIdx.of.GtLength (i := ↑i) (by simp)]
       exact AddMul.lt.Mul.of.Lt.Lt h_k h_t⟩ := by
-  let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+  let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
   have h_rₐ := rₐ.isLt
   simp only [ProdRotate.eq.MulProdS] at h_rₐ
   let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
@@ -68,7 +68,7 @@ private lemma get_tail
   simp
   rw [GetCast.eq.Get.of.Eq.fin]
   ·
-    let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_rₐ
+    let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_rₐ
     let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₑrₑ]
     rw [GetTranspose.eq.Get.fin]
@@ -200,7 +200,7 @@ private lemma main
             ·
               intro k
               have h_k := k.isLt
-              let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_k
+              let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_k
               have h_q := q.isLt
               have h_r := r.isLt
               let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
@@ -211,7 +211,7 @@ private lemma main
               rw [h_length_slice, h_eraseIdx] at h_k
               have h_lt : k < (⟨t, (X.data.splitAt (i + 1)).length, s[i.val]⟩ : Slice).length (s.take (i + 1)).prod * (s.drop (↑i + 1)).prod := by
                 simpa [MulLengthSlice_Mul.eq.ProdEraseIdx.of.GtGet.GtLength _ h_t]
-              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               have h_q' := q'.isLt
               simp [List.Vector.length] at h_q'
               let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'

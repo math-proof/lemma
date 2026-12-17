@@ -9,7 +9,7 @@ import Lemma.List.ProdDrop.eq.Get.of.EqLength_Add_1
 import Lemma.List.ProdDropPermute__Neg.eq.ProdDrop.of.Add.eq.SubLength_1
 import Lemma.List.ProdPermute.eq.Prod
 import Lemma.List.TailTakeDrop.eq.TakeDrop
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.Div.eq.Zero.of.Lt
 import Lemma.Nat.DivAddMul.eq.Add_Div.of.Gt_0
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -58,7 +58,7 @@ private lemma main
     ·
       intro t
       have h_t := t.isLt
-      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+      let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
       simp [GetFlatten.eq.Get.of.Eq_AddMul h_qr]
       unfold Tensor.permuteHead
       have h_r := r.isLt
@@ -66,7 +66,7 @@ private lemma main
       simp [GetElem.getElem]
       rw [GetCast.eq.Get.of.Eq.fin]
       ·
-        let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+        let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_r
         let ⟨h_q'_div, _⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
         rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
         unfold Tensor.rotate
@@ -76,7 +76,7 @@ private lemma main
         simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_q'
         repeat rw [GetCast.eq.Get.of.Eq.fin]
         ·
-          let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_q'
+          let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_q'
           have h_qₐ := qₐ.isLt
           have h_rₐ := rₐ.isLt
           simp at h_qₐ h_rₐ
@@ -131,7 +131,7 @@ private lemma main
                 simpa
             rw [GetCast.eq.Get.of.Eq.fin]
             ·
-              let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+              let ⟨qₑ, rₑ, h_qₑrₑ⟩ := Any_Eq_AddMul.Lt_Mul h_lt
               let ⟨h_qₑ_div, h_rₑ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₑrₑ
               simp [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₑrₑ]
               unfold Tensor.rotate
@@ -140,7 +140,7 @@ private lemma main
               simp only [Rotate.eq.AppendDrop__Take, ProdAppend.eq.MulProdS] at h_rₑ
               rw [GetCast.eq.Get.of.Eq.fin]
               ·
-                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.of.Lt_Mul h_rₑ
+                let ⟨qₕ, rₕ, h_qₕrₕ⟩ := Any_Eq_AddMul.Lt_Mul h_rₑ
                 let ⟨h_qₕ_div, h_rₕ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₕrₕ
                 rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₕrₕ]
                 rw [GetTranspose.eq.Get.fin]

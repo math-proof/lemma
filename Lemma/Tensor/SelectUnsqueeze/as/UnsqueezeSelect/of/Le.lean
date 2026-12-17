@@ -53,7 +53,7 @@ private lemma main
         rw [GetCast.eq.Get.of.Eq.fin]
         ·
           simp [List.Vector.length]
-          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+          let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
           let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
           have h_q := q.isLt
           simp at h_q
@@ -68,7 +68,7 @@ private lemma main
             have := MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp (by omega) h_i
             simp at this
             rwa [this]
-          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_lt
+          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_lt
           let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
           have h_q' := q'.isLt
           have h_r' := r'.isLt

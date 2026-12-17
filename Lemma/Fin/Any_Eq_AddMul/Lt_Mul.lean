@@ -1,5 +1,4 @@
 module
-public import Initialize.Tactic.Attr.Basic
 public import Lemma.Nat.Any_EqAddMul.of.Lt_Mul
 open Nat
 
@@ -17,4 +16,4 @@ private lemma main
 
 
 -- created on 2025-12-01
--- updated on 2026-12-04
+-- updated on 2026-12-17

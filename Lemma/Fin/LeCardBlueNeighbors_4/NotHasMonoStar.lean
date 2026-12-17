@@ -1,10 +1,8 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
-import Theorem.Analysis.Misc.erdos_613.Part7
+import Theorem.Analysis.Misc.erdos_613.Part3
 open Classical
 open scoped BigOperators
-open PikhurkoN5.V
-open PikhurkoN5
+open PikhurkoN5.V PikhurkoN5
 
 
 /--
@@ -12,13 +10,14 @@ open PikhurkoN5
 -/
 @[path]
 private lemma main
-  {color : Sym2 V → Fin 2}
+  {c : Sym2 V → Fin 2}
 -- given
-  (hNoBlueStar : ¬ hasMonoStar G color 0 5) :
+  (h₀ : ¬ hasMonoStar G c 0 5) :
 -- imply
-  (blueNeighbors color).card ≤ 4 :=
+  (blueNeighbors c).card ≤ 4 :=
 -- proof
-  PikhurkoN5.blueNeighbors_card_le_4 color hNoBlueStar
+  PikhurkoN5.blueNeighbors_card_le_4 c h₀
 
 
 -- created on 2026-10-22
+-- updated on 2026-12-17

@@ -220,7 +220,7 @@ private lemma ndarray
           have := Nat.div_add_mod k.val T
           simpa [r, c, Nat.mul_comm] using this.symm
         have hc' : c.val < P * (n * U) := by simpa [T] using c.isLt
-        let ⟨q, u, hqu⟩ := Any_Eq_AddMul.of.Lt_Mul hc'
+        let ⟨q, u, hqu⟩ := Any_Eq_AddMul.Lt_Mul hc'
         have htake : ((a :: s).take (j + 1)).prod = a * P := by
           simp [P]
         let a0 : Fin (a * P) := ⟨r.val * P + q.val,

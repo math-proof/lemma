@@ -1,4 +1,6 @@
-import Def.Data.Tensor.Relu
+import Def.Data.Tensor.Defs.Part4
+import Def.Type.Type
+import Def.Tensor.Tensor
 import Def.Function.Type
 import Def.Matrix_Fin.MatrixFin_FinAdd.Matrix_Fin
 import Def.Matrix_Fin.MatrixFin_Fin.Matrix_Fin
@@ -302,8 +304,8 @@ Including the diagonal gives \(L+U+1\) columns. Pad missing columns with zero,
 normalize each row, then add the strictly lower and upper blocks.
 
 This is the TensorFlow-safe formulation of the band-masked softmax window: it
-has the same window entries and row sums as the torch counterpart
-`Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append`, and differs
+has the same window entries and row sums as the
+[torch counterpart](?lemma=Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append), and differs
 only in the four-block row partition. With \(l' = l \sqcap n\) and
 \(u' = u \sqcap n\), under \(l,u,n \ge 2\), the torch SlicedRelu partition keeps
 the boundary rows \(l'-1\) and \(n-u'\) in the top blocks, so its bottom-left
@@ -550,7 +552,7 @@ private lemma logsumexp_cast_apply {a b : ℕ}
 
 /-- Log-sum-exp form of the PyTorch block softmax.
 
-Each finite window is stored as the score minus the log of the window's exp-sum, and the scatter applies exp to those slices. The resulting matrix is the division form [Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append](?lemma=Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append). -/
+Each finite window is stored as the score minus the log of the window's exp-sum, and the scatter applies exp to those slices. The resulting matrix is the [division form](?lemma=Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append). -/
 
 @[path]
 private lemma logsumexp
@@ -959,7 +961,7 @@ private lemma logsumexp
   rw [hStackZ, ← hI, ← hStackW, ← hTw]
 /-- Log-sum-exp form of the TensorFlow block softmax.
 
-The row partition matches [Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.tf](?lemma=Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.tf): the boundary rows sit in the lower blocks, and exp is applied to each scattered finite slice. -/
+The row partition matches the [TensorFlow counterpart](?lemma=Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.tf): the boundary rows sit in the lower blocks, and exp is applied to each scattered finite slice. -/
 
 @[path]
 private lemma logsumexp_tf

@@ -1,4 +1,4 @@
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 open Fin
 
 
@@ -11,7 +11,7 @@ private lemma main
   ∃ i : Fin m, ∃ j : Fin n, t = i.val * n + j := by
 -- proof
   let ⟨t, h_t⟩ := t
-  obtain ⟨i, j, h_eq⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+  obtain ⟨i, j, h_eq⟩ := Any_Eq_AddMul.Lt_Mul h_t
   use i, j
 
 

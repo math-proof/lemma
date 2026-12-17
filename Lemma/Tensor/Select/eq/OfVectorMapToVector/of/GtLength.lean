@@ -1,6 +1,6 @@
 import Lemma.Bool.EqCast.of.SEq
 import Def.Data.Tensor.Prod
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
+import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.List.MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength
 import Lemma.Nat.Div.eq.AddMulDiv_Mul
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
@@ -35,14 +35,14 @@ private lemma main
   ·
     intro t
     have h_d : d + 1 < (n :: s).length := by grind
-    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.of.Lt_Mul t.isLt
+    let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul t.isLt
     let ⟨h_q_div, h_r_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qr
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
     erw [GetGetSlice.eq.Get.of.GtGet.GtLength h_d i.isLt]
     simp only [GetElem.getElem]
     erw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
     have h_t : t < ((n :: s).headD 1) * (s.eraseIdx d).prod := by grind [t.isLt, MulLengthSlice.eq.ProdEraseIdx.of.GtGet.GtLength.simp (s := n :: s) (d := d + 1) h_d i.isLt]
-    let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.of.Lt_Mul h_t
+    let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_t
     let ⟨h_q'_div, h_r'_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_q'r'
     erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_q'r']
     erw [GetMap.eq.UFnGet.of.Lt.fin (by grind)]
@@ -56,7 +56,7 @@ private lemma main
     have h_r : r' < ((⟨↑↑i, ↑(s.take (d + 1)).prod, ↑s[d]⟩ : Slice).length (s.take (d + 1)).prod) * (s.drop (d + 1)).prod := by
       apply Nat.lt_of_lt_of_eq r'.isLt
       apply ProdEraseIdx.eq.MulLengthSlice.of.GtGet.GtLength.simp h i.isLt
-    let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.of.Lt_Mul h_r
+    let ⟨qₐ, rₐ, h_qₐrₐ⟩ := Any_Eq_AddMul.Lt_Mul h_r
     let ⟨h_qₐ_div, h_rₐ_mod⟩ := Eq_Div.Eq_Mod.of.Eq_AddMul h_qₐrₐ
     erw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qₐrₐ]
     erw [GetGetSlice.eq.Get.of.GtGet.GtLength (by grind) (by grind)]

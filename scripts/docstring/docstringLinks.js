@@ -91,12 +91,33 @@ export function docstringFindings(text, modules, checkRaw = true) {
     return findings;
 }
 
+async function connectMysql() {
+    const config = getMysqlConfig();
+    if (config) return mysql.createConnection(config);
+    const host = (process.env.MYSQL_HOST || '127.0.0.1').trim();
+    const port = Number(process.env.MYSQL_PORT || 3306);
+    const database = 'axiom';
+    const candidates = [
+        { host, port, database, user: process.env.USER || process.env.USERNAME || 'prod' },
+        { host, port, database, user: 'prod', password: 'prod' },
+        { host, port, database, user: 'user', password: 'user' },
+    ];
+    let lastError;
+    for (const cfg of candidates) {
+        try {
+            return await mysql.createConnection({ ...cfg, charset: 'utf8mb4', connectTimeout: 3000 });
+        } catch (error) {
+            lastError = error;
+        }
+    }
+    throw lastError;
+}
+
 export async function collectDocstringLinkWarnings(source) {
     const docs = [...source.matchAll(/"(?:\\.|[^"\\])*"|--[^\n]*|\/-(?:[\s\S]*?)-\//g)]
         .filter(token => token[0].startsWith('/--'));
-    const config = docs.length ? getMysqlConfig() : null;
-    if (!config) return [];
-    const db = await mysql.createConnection(config);
+    if (!docs.length) return [];
+    const db = await connectMysql();
     try {
         const warnings = [];
         for (const token of docs) {
