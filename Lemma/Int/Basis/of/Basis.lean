@@ -1,19 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.GenericAlgebraUniqueness
+module
+public import Initialize.Tactic.Attr.Basic
+public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.GenericAlgebraUniqueness
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open HeckeAlgebra
 open scoped Classical
 
-
-namespace HeckeAlgebra
 
 /--
 [basis_eq_of_h_basis](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/HeckeAlgebra/GenericAlgebraUniqueness.lean)
 -/
 @[path]
-private lemma basis_eq_of_h_basis
-  {M' : CoxeterMatrix B'}
+private lemma main
   [CommRing R']
+  {M' : CoxeterMatrix B'}
   {H₁ H₂ : HeckeMultiplication M' R' C}
   {w : M'.Group}
 -- given
@@ -23,17 +23,13 @@ private lemma basis_eq_of_h_basis
 -- proof
   congr_fun h_basis w
 
-end HeckeAlgebra
-
-namespace HeckeAlgebra
-
 /--
 [HeckeMultiplication.mul_gen_basis_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/HeckeAlgebra/GenericAlgebraUniqueness.lean)
 -/
 @[path]
-private lemma HeckeMultiplication.mul_gen_basis_eq
-  {M' : CoxeterMatrix B'}
+private lemma mul_gen_basis_eq_aux
   [CommRing R']
+  {M' : CoxeterMatrix B'}
   {H₁ H₂ : HeckeMultiplication M' R' C}
   {s : B'}
   {w : M'.Group}
@@ -45,7 +41,7 @@ private lemma HeckeMultiplication.mul_gen_basis_eq
 -- imply
   H₁.mul (H₁.basis (M'.toCoxeterSystem.simple s)) (H₁.basis w) = H₂.mul (H₁.basis (M'.toCoxeterSystem.simple s)) (H₁.basis w) := by
 -- proof
-  have hbs := basis_eq_of_h_basis h_basis
+  have hbs (v : M'.Group) : H₁.basis v = H₂.basis v := main (w := v) h_basis
   obtain h_up | h_down := M'.toCoxeterSystem.length_simple_mul w s
   ·
     have hgt : M'.toCoxeterSystem.length (M'.toCoxeterSystem.simple s * w) >
@@ -63,17 +59,13 @@ private lemma HeckeMultiplication.mul_gen_basis_eq
     rw [H₂.length_down s w hlt]
     simp only [hbs, h_add, h_smul, h_sc]
 
-end HeckeAlgebra
-
-namespace HeckeAlgebra
-
 /--
 [HeckeMultiplication.mul_gen_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/HeckeAlgebra/GenericAlgebraUniqueness.lean)
 -/
 @[path]
-private lemma HeckeMultiplication.mul_gen_eq
-  {M' : CoxeterMatrix B'}
+private lemma mul_gen_eq_aux
   [CommRing R']
+  {M' : CoxeterMatrix B'}
   {H₁ H₂ : HeckeMultiplication M' R' C}
   {s : B'}
   {z : C}
@@ -88,8 +80,10 @@ private lemma HeckeMultiplication.mul_gen_eq
   apply H₁.basis_span (fun z =>
     H₁.mul (H₁.basis (M'.toCoxeterSystem.simple s)) z =
     H₂.mul (H₁.basis (M'.toCoxeterSystem.simple s)) z)
-  · intro w
-    exact H₁.mul_gen_basis_eq H₂ h_basis h_add h_smul h_sc s w
+  ·
+    intro w
+    exact mul_gen_basis_eq_aux (H₁ := H₁) (H₂ := H₂) (s := s) (w := w)
+      h_basis h_add h_smul h_sc
   ·
     intro x y hx hy
     rw [H₁.mul_add_right, hx, hy]
@@ -101,17 +95,13 @@ private lemma HeckeMultiplication.mul_gen_eq
     simp only [show H₁.smul = H₂.smul from h_smul]
     rw [← H₂.mul_smul_right]
 
-end HeckeAlgebra
-
-namespace HeckeAlgebra
-
 /--
 [HeckeMultiplication.mul_basis_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/Buildings/code/HeckeAlgebra/GenericAlgebraUniqueness.lean)
 -/
 @[path]
-private lemma HeckeMultiplication.mul_basis_eq
-  {M' : CoxeterMatrix B'}
+private lemma mul_basis_eq_aux
   [CommRing R']
+  {M' : CoxeterMatrix B'}
   {H₁ H₂ : HeckeMultiplication M' R' C}
 -- given
   (h_basis : H₁.basis = H₂.basis)
@@ -121,7 +111,7 @@ private lemma HeckeMultiplication.mul_basis_eq
 -- imply
   ∀ (w : M'.Group) (z : C), H₁.mul (H₁.basis w) z = H₂.mul (H₁.basis w) z := by
 -- proof
-  have hbs := basis_eq_of_h_basis h_basis
+  have hbs (v : M'.Group) : H₁.basis v = H₂.basis v := main (w := v) h_basis
   suffices ∀ (n : ℕ) (w : M'.Group),
     M'.toCoxeterSystem.length w ≤ n →
     ∀ z, H₁.mul (H₁.basis w) z = H₂.mul (H₁.basis w) z by
@@ -137,16 +127,17 @@ private lemma HeckeMultiplication.mul_basis_eq
     rw [H₁.identity_left, hbs, H₂.identity_left]
   | succ n ih =>
     intro w hw z
-    by_cases hw1 : w = 1
-    · subst hw1
+    if hw1 : w = 1 then
+      subst hw1
       rw [H₁.identity_left, hbs, H₂.identity_left]
-    · obtain ⟨s, hs⟩ := M'.toCoxeterSystem.exists_leftDescent_of_ne_one hw1
+    else
+      obtain ⟨s, hs⟩ := M'.toCoxeterSystem.exists_leftDescent_of_ne_one hw1
       set cs := M'.toCoxeterSystem
       set sw := cs.simple s * w with hsw_def
       have hsw_lt : cs.length sw < cs.length w := hs
       have h_w_eq : cs.simple s * sw = w := cs.simple_mul_simple_cancel_left s
       have hs_sw : cs.length (cs.simple s * sw) > cs.length sw := by
-        rw [h_w_eq]; exact hsw_lt
+        rwa [h_w_eq]
       have h1_decomp : H₁.mul (H₁.basis w) z =
         H₁.mul (H₁.basis (cs.simple s)) (H₁.mul (H₁.basis sw) z) := by
         conv_lhs => rw [← h_w_eq, ← H₁.length_up s sw hs_sw]
@@ -158,15 +149,73 @@ private lemma HeckeMultiplication.mul_basis_eq
           conv_lhs => rw [← h_w_eq, ← H₂.length_up s sw hs_sw]
           rw [← H₂.gen_left_assoc]
         rw [← hbs] at this
-        rw [show H₂.basis (cs.simple s) = H₁.basis (cs.simple s) from (hbs _).symm,
+        rwa [show H₂.basis (cs.simple s) = H₁.basis (cs.simple s) from (hbs _).symm,
           show H₂.basis sw = H₁.basis sw from (hbs _).symm] at this
-        exact this
       rw [h1_decomp, h2_decomp]
       rw [ih sw (by omega) z]
-      exact H₁.mul_gen_eq H₂ h_basis h_add h_smul h_sc s _
+      exact mul_gen_eq_aux (H₁ := H₁) (H₂ := H₂) (s := s) h_basis h_add h_smul h_sc
 
-end HeckeAlgebra
+
+public abbrev HeckeAlgebra.basis_eq_of_h_basis
+  [CommRing R']
+  {M' : CoxeterMatrix B'}
+  {H₁ H₂ : HeckeMultiplication M' R' C}
+  {w : M'.Group}
+-- given
+  (h_basis : H₁.basis = H₂.basis) :
+-- imply
+  H₁.basis w = H₂.basis w :=
+-- proof
+  main (w := w) h_basis
+
+public abbrev HeckeAlgebra.HeckeMultiplication.mul_gen_basis_eq
+  [CommRing R']
+  {M' : CoxeterMatrix B'}
+  {H₁ H₂ : HeckeMultiplication M' R' C}
+  {s : B'}
+  {w : M'.Group}
+-- given
+  (h_basis : H₁.basis = H₂.basis)
+  (h_add : H₁.add = H₂.add)
+  (h_smul : H₁.smul = H₂.smul)
+  (h_sc : H₁.sc = H₂.sc) :
+-- imply
+  H₁.mul (H₁.basis (M'.toCoxeterSystem.simple s)) (H₁.basis w) = H₂.mul (H₁.basis (M'.toCoxeterSystem.simple s)) (H₁.basis w) :=
+-- proof
+  mul_gen_basis_eq_aux (H₁ := H₁) (H₂ := H₂) (s := s) (w := w)
+    h_basis h_add h_smul h_sc
+
+public abbrev HeckeAlgebra.HeckeMultiplication.mul_gen_eq
+  [CommRing R']
+  {M' : CoxeterMatrix B'}
+  {H₁ H₂ : HeckeMultiplication M' R' C}
+  {s : B'}
+  {z : C}
+-- given
+  (h_basis : H₁.basis = H₂.basis)
+  (h_add : H₁.add = H₂.add)
+  (h_smul : H₁.smul = H₂.smul)
+  (h_sc : H₁.sc = H₂.sc) :
+-- imply
+  H₁.mul (H₁.basis (M'.toCoxeterSystem.simple s)) z = H₂.mul (H₁.basis (M'.toCoxeterSystem.simple s)) z :=
+-- proof
+  mul_gen_eq_aux (H₁ := H₁) (H₂ := H₂) (s := s) (z := z)
+    h_basis h_add h_smul h_sc
+
+public abbrev HeckeAlgebra.HeckeMultiplication.mul_basis_eq
+  [CommRing R']
+  {M' : CoxeterMatrix B'}
+  {H₁ H₂ : HeckeMultiplication M' R' C}
+-- given
+  (h_basis : H₁.basis = H₂.basis)
+  (h_add : H₁.add = H₂.add)
+  (h_smul : H₁.smul = H₂.smul)
+  (h_sc : H₁.sc = H₂.sc) :
+-- imply
+  ∀ (w : M'.Group) (z : C), H₁.mul (H₁.basis w) z = H₂.mul (H₁.basis w) z :=
+-- proof
+  mul_basis_eq_aux (H₁ := H₁) (H₂ := H₂) h_basis h_add h_smul h_sc
 
 
 -- created on 2026-10-23
--- updated on 2026-10-26
+-- updated on 2026-12-16

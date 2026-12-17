@@ -1,5 +1,5 @@
 import Lemma.Tensor.DataGet.eq.Get.of.EqData_Flatten
-open Tensor Bool
+open Tensor Bool Nat
 
 
 /--
@@ -20,7 +20,7 @@ private lemma main
   rw [← h_t]
   apply Eq.of.EqDataS
   simp
-  have h_eq := UFn.of.Eq h_t (·.data)
+  have h_eq := Eq.Eq.UFn h_t (·.data)
   simp at h_eq
   have := DataGet.eq.Get.of.EqData_Flatten h_eq i
   aesop

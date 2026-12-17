@@ -16,7 +16,7 @@ public import Mathlib.Algebra.Polynomial.RingDivision
 public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.FieldTheory.SeparableDegree
 public import Def.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part4
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13

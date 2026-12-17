@@ -13,7 +13,7 @@ module
 public import Def.v1.Atlas.BooleanFunctions.code.FourierExpansion
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.FourierExpansion
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Influence
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Monotone
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone
 public import Def.v1.Atlas.BooleanFunctions.code.Influence
 public import Def.v1.Atlas.BooleanFunctions.code.Monotone
 public import Mathlib.Tactic.Positivity

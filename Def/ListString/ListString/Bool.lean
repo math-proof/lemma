@@ -1,7 +1,8 @@
 module
 public import Def.ListString.ListString
-
+public import Def.ListChar.ListChar
 @[expose] public section
+
 
 /--
 Module-name tokens for an `mp.left` / `mp.right` projection.
@@ -27,3 +28,49 @@ def List.mpProjTokens (tokens : List String) (left : Bool) : List String :=
     if left then pre.take (secLen + 1)            -- [Section, T1]
     else           pre.take secLen ++ [pre.getLast!]  -- [Section, T2]
   sectionTypes ++ "of" :: rest
+
+/--
+Projection tokens for binary `Section.Type1.et.Type2.Givens` and legacy
+`Section.Type1.Type2.of.Givens` paths. Equal conjunct names get `.fst` and
+`.snd` suffixes. For a legacy triple, the left projection compares the
+first two conjuncts when deciding whether to append `.fst`.
+-/
+def List.andProjTokens (moduleTokens : List String) (left : Bool) : List String := Id.run do
+  if let some i := moduleTokens.splitAtOf.1.idxOf? "et" then
+    let (pre, rest) := moduleTokens.splitAt i
+    if let (lhs :: ns, _ :: rhs :: givens) := (pre.reverse, rest) then
+      let base := ns.reverse ++ [(if left then lhs else rhs)] ++ givens
+      return if lhs == rhs then base ++ [if left then "fst" else "snd"] else base
+  let leftTokens := moduleTokens.andLeftTokens
+  let rightTokens := moduleTokens.andRightTokens
+  let base := if left then leftTokens else rightTokens
+  let (pre, _) := moduleTokens.splitAtOf
+  return if left then
+    if pre.length ≥ 4 then
+      if leftTokens == moduleTokens.andRightLeftTokens then base ++ ["fst"] else base
+    else if leftTokens == rightTokens then
+      base ++ ["fst"]
+    else
+      base
+  else
+    if leftTokens == rightTokens then base ++ ["snd"] else base
+
+def List.castPath (list : List String) (comm : Bool) : List String :=
+  match list.findIdx? (· == "as") with
+  | some i =>
+    let ⟨before, rest⟩ := list.splitAt i
+    match rest with
+    | _ :: fileName :: tail =>
+      if comm then
+        before ++ ["eq", "Cast_" ++ fileName] ++ tail
+      else
+        before.dropLast ++ ["Cast_" ++ before.getLast!, "eq", fileName] ++ tail
+    | _ =>
+      panic! s!"cast attribute requires an `as` segment followed by a file name, got: {list}"
+  | none =>
+    let first := list[1]!
+    if first.startsWith "SEq" then
+      let first := String.ofList ((first.drop 3).chars.toList.dropSEqPluralS)
+      list[0]! :: first :: ["eq", "Cast"] ++ list.drop 2
+    else
+      panic! s!"cast attribute requires module path to contain `SEq/as`, got: {list}"

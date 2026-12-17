@@ -12,7 +12,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Geometry.Manifold.Immersion
 public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Theorem.Geometry.Manifold.LocalGraph
-public import Theorem.Set.Manifold.LocalGraph
+public import Lemma.Set.Manifold.LocalGraph
 
 @[expose] public section
 

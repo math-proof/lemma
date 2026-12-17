@@ -14,7 +14,7 @@ public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.ClosedCurves
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.DegreeTheory
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.ExteriorAlgebra
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussBonnet
-public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Geodesics
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Intrinsic

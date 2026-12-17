@@ -1,3 +1,4 @@
+import Def.Matrix.Function
 import Instance.LT.FunctionFin
 import Lemma.Matrix.Lt0Sum.is.LtToNat_Min_AddAdd
 open Matrix
@@ -20,20 +21,9 @@ private lemma main
 -- given
   (h_dl : (d : ℤ) ∣ (l : ℤ)) :
 -- imply
-  0 < ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ.sum := by
+  0 < ((𝟙[n, n] : α ^ [n, n]).band_part l u d).sum₁ := by
 -- proof
   intro i
-  have hsum : (((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ.sum) i =
-      ((𝟙[n, n] : α ^ [n, n]).band_part l u d i).sum := by
-    unfold Function.sum
-    have hfin : (∑ᶠ a : Fin n, ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ a) =
-        ∑ a : Fin n, ((𝟙[n, n] : α ^ [n, n]).band_part l u d)ᵀ a :=
-      finsum_eq_sum_of_fintype _
-    rw [hfin]
-    erw [Finset.sum_apply]
-    rw [finsum_eq_sum_of_fintype]
-    simp only [Matrix.transpose_apply]
-  rw [hsum]
   apply Lt0Sum.of.LtToNat_Min_AddAdd (i := i)
   let a : ℤ := (i : ℤ) - l
   have hmod_le : (i : ℤ) % (d : ℤ) ≤ (i : ℤ) := by
@@ -68,3 +58,4 @@ private lemma main
 
 
 -- created on 2026-12-09
+-- updated on 2026-12-17

@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/Complex/NormalConvergence.lean -/
 module
 
-public import Theorem.Real.Complex.NormalConvergence
+public import Lemma.Real.Complex.NormalConvergence
 public import Def.MathlibExtTest.Analysis.Complex.NormalConvergence
 open Complex MeasureTheory Topology Set Filter
 

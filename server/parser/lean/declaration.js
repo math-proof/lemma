@@ -1,12 +1,16 @@
 /**
  * Top-level declaration keywords modeled as their own AST classes:
- * `LeanAbbrev`, `LeanStructure`, `LeanNotation`, `LeanInductive`,
+ * `LeanAbbrev`, `LeanStructure`, `LeanNotation`, `LeanInfixr`,
+ * `LeanInfixl`, `LeanInfix`, `LeanPrefix`, `LeanPostfix`, `LeanInductive`,
  * `LeanInitialize`, `LeanMacroRules`.
  *
- * All extend `LeanDef`, so they inherit the declaration machinery: the
- * accessibility/attribute/assignment slots, `strFormat` reprinting, `toJSON`,
- * and the `insert_newline` handling that keeps indented bodies from bubbling
- * to `LeanModule`. `operator`/`pathToken` stay `def`/`Def`, matching the
+ * `LeanSyntax` (which extends `LeanDef`), as do `LeanInfixr`, `LeanInfixl`,
+ * `LeanInfix`, `LeanPrefix`, and `LeanPostfix`. The other classes in this file
+ * (`LeanAbbrev`, `LeanStructure`, `LeanInductive`, `LeanInitialize`,
+ * `LeanMacroRules`) extend `LeanDef` directly. All of them thus inherit the
+ * declaration machinery: the accessibility/attribute/assignment slots,
+ * `strFormat` reprinting, `toJSON`, and the `insert_newline` handling that
+ * keeps indented bodies from bubbling to `LeanModule`. `operator`/`pathToken` stay `def`/`Def`, matching the
  * existing contract under which every declaration subclass (`LeanLemma`,
  * `LeanClass`, `LeanInstance`, …) serializes under the JSON head `Def`.
  *
@@ -19,7 +23,7 @@
  * define them; every other class is read from `Lean.classes` (`L.X`) at
  * call time, so the import graph follows the inheritance tree.
  */
-import { LeanDef } from './decl.js';
+import { LeanDef, LeanSyntax } from './decl.js';
 import { Lean } from './base.js';
 
 const L = Lean.classes;
@@ -32,7 +36,27 @@ export class LeanStructure extends LeanDef {
     static { this.register(); }
 }
 
-export class LeanNotation extends LeanDef {
+export class LeanNotation extends LeanSyntax {
+    static { this.register(); }
+}
+
+export class LeanInfixr extends LeanNotation {
+    static { this.register(); }
+}
+
+export class LeanInfixl extends LeanNotation {
+    static { this.register(); }
+}
+
+export class LeanInfix extends LeanNotation {
+    static { this.register(); }
+}
+
+export class LeanPrefix extends LeanNotation {
+    static { this.register(); }
+}
+
+export class LeanPostfix extends LeanNotation {
     static { this.register(); }
 }
 

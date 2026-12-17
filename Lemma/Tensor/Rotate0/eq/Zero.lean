@@ -1,4 +1,5 @@
 import Def.Data.Tensor.Permute
+import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.EqData0'0
 import Lemma.Tensor.Eq.is.EqDataS
 import Lemma.Vector.EqSplitAt0_0
@@ -44,6 +45,7 @@ private lemma ndarray
     cast (congrArg (fun n => Fin n → α) h) (0 : Fin m → α) = 0 := by
     cases h
     rfl
+  simp only [_root_.cast_cast]
   change cast (congrArg (fun n => Fin n → α) hprod.symm)
       (Function.flatten (fun a b => Function.splitAt (0 : Fin s.prod → α) j b a)) = 0
   rw [hflat]
@@ -51,4 +53,4 @@ private lemma ndarray
 
 
 -- created on 2026-09-16
--- updated on 2026-12-14
+-- updated on 2026-12-17

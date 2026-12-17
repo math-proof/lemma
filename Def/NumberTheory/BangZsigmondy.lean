@@ -7,7 +7,7 @@ Authors: Adam Kiezun, Muse Spark 1.3
 module
 
 public import Def.NumberTheory.PrimitiveDivisor
-public import Theorem.Nat.PrimitiveDivisor
+public import Lemma.Nat.PrimitiveDivisor
 public import Mathlib.Algebra.Polynomial.Eval.Degree
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.NumberTheory.Multiplicity

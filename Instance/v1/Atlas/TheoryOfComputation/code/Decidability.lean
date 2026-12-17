@@ -16,7 +16,7 @@ public import Mathlib.Computability.ContextFreeGrammar
 public import Mathlib.Data.Fintype.Pi
 public import Mathlib.Data.Fintype.Prod
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Notation.v1.Atlas.TheoryOfComputation.code.Reductions
 public import Def.v1.Atlas.TheoryOfComputation.code.Decidability.Part3
 @[expose] public section

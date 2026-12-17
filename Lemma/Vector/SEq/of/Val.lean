@@ -6,7 +6,7 @@ import Theorem.SEq.EqCastCongrArg_Left
 import Theorem.NotSEq.NotSEq
 import Theorem.NotHEq.NotHEq
 import Lemma.Vector.Eq.of.Val
-open Vector Bool
+open Vector Bool Nat
 
 
 @[path]
@@ -18,7 +18,7 @@ private lemma main
 -- imply
   a ≃ b := by
 -- proof
-  have h_length := UFn.of.Eq h List.length
+  have h_length := Eq.Eq.UFn h List.length
   simp at h_length
   constructor
   .

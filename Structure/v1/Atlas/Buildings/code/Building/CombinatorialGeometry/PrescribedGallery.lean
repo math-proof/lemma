@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
-public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 public import Lemma.List.Any.of.Not.In_A.IsChainA
 public import Theorem.Finset.IsMaximalToSimplicialComplex.of.IsMaximal.In_Apartments

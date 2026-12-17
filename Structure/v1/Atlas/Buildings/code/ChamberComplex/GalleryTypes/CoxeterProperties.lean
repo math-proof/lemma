@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
-public import Theorem.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
 public import Lemma.Fin.Simple
 public import Theorem.Set.EqSimpleDeletionImpliesCoxeterSystem.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1

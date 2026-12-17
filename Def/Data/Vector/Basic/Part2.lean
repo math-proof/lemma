@@ -1,6 +1,8 @@
 module
 
 public import Def.Data.Vector.Basic
+public import Def.FunctionFinMul.FunctionFin_Function
+public import Def.FunctionFin_Function.FunctionFin_Function
 public import Lemma.Nat.EqAddMulDiv
 
 @[expose] public section
@@ -8,9 +10,6 @@ open Nat Lean
 
 
 namespace List.Vector
-
-def transpose (xs : Vector (Vector α n) m) : Vector (Vector α m) n :=
-  (range n).map fun j => (range m).map fun i => xs[i][j]
 
 def splitAt {s : List ℕ} (v : Vector α s.prod) (d : ℕ) : Vector (Vector α (s.drop d).prod) (s.take d).prod :=
   -- Inline of List.Prod.eq.MulProdS.

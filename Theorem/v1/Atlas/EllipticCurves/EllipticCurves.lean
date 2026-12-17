@@ -33,7 +33,7 @@ public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IdealEquivalence
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IdealNorm
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IntegerFactorization
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyVolcano
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.JInvariant
 public import Lemma.Complex.Atlas.v1.EllipticCurves.code.JInvariantDef

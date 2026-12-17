@@ -1,10 +1,13 @@
-import Lemma.Complex.Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0
+import Lemma.Complex.ArgsIndentedIffEqAdd_Mul_Square_0Let.Ne_0
 import Lemma.Set.In_Insert.is.Eq.ou.In
 open Complex Set
 
 
-/--
+/-!
 [Biquadratic (even quartic) formula](https://en.wikipedia.org/wiki/Quartic_equation#Biquadratic_equation)
+-/
+
+/--
 attribute generated:
 - [path](?lemma=Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt)
 - [comm](?lemma=Complex.In_FinsetSqrtS_NegSSqrt.is.Eq0Add_Pow_4)
@@ -15,12 +18,12 @@ attribute generated:
 private lemma main
   {x α γ : ℂ} :
 -- imply
-  γ + α * x ^ 2 + x ^ 4 = 0 ↔
-    let Δ := α ^ 2 - 4 * γ
+  γ + α * x² + x⁴ = 0 ↔
+    let Δ := α² - 4 * γ
     x ∈ ({√((√Δ - α) / 2), √((-√Δ - α) / 2), -√((√Δ - α) / 2), -√((-√Δ - α) / 2)} : Set ℂ) := by
 -- proof
   extract_lets Δ
-  rw [(by ring : γ + α * x ^ 2 + x ^ 4 = γ + α * (x ^ 2) + 1 * (x ^ 2) ^ 2), Eq0Add_Mul_Square.is.In_FinsetDivS_Mul2.of.Ne_0 (x := x ^ 2) one_ne_zero]
+  rw [(by ring : γ + α * x² + x⁴ = γ + α * x² + 1 * (x²)²), ArgsIndentedIffEqAdd_Mul_Square_0Let.Ne_0 (x := x²) one_ne_zero]
   extract_lets Δq
   rw [(by grind : Δq = Δ)]
   rw [(by ring : (-α + √Δ) / (2 * (1 : ℂ)) = (√Δ - α) / 2)]
@@ -31,4 +34,4 @@ private lemma main
 
 
 -- created on 2018-11-26
--- updated on 2026-08-31
+-- updated on 2026-12-17

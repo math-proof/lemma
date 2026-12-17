@@ -1,7 +1,7 @@
 import Initialize.Tactic.Attr.Basic
 import Mathlib.Data.Vector.Basic
-import Lemma.Bool.UFn.of.Eq
-open Bool
+import Lemma.Nat.Eq.Eq.UFn
+open Bool Nat
 
 
 @[path]
@@ -33,7 +33,7 @@ private lemma nat
 -- imply
   n = n' := by
 -- proof
-  have := UFn.of.Eq h List.length
+  have := Eq.Eq.UFn h List.length
   simp at this
   assumption
 
@@ -46,10 +46,10 @@ private lemma Fun_nat
 -- imply
   n = n' := by
 -- proof
-  have := UFn.of.Eq h List.length
+  have := Eq.Eq.UFn h List.length
   simp at this
   assumption
 
 
 -- created on 2025-10-03
--- updated on 2026-11-29
+-- updated on 2026-12-15

@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.BaseRecognizable
-public import Theorem.Nat.BaseRecognizable
+public import Lemma.Nat.BaseRecognizable
 
 public section
 

@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.Building.Link
 public import Theorem.Finset.Disjoint.of.In_FacesLinkComplex.In_Faces
-public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 public import Theorem.Equiv.Any_And_In_Faces.is.Image.in.FacesAndEqImage.of.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Apartments.In_Apartments
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
 public import Theorem.v1.Atlas.Buildings.code.Building.UniqueRetraction

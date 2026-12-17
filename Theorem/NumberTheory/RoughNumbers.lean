@@ -3,6 +3,7 @@ module
 
 public import Mathlib.NumberTheory.SmoothNumbers
 public import Def.NumberTheory.RoughNumbers
+public import Lemma.Nat.RoughNumbers
 
 /-!
 # Rough natural numbers

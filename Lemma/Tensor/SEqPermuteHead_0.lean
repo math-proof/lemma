@@ -1,10 +1,9 @@
-import Lemma.Vector.EqHeadSplitAt_0
-import Def.Data.Tensor.Prod
-import Notation.Data.Tensor.Permute
+import Def.Tensor.Tensor_Rotate.Nat
+import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
+import Def.Data.Tensor.Permute
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
-import Lemma.Vector.Get
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 open Tensor Vector Bool
@@ -37,5 +36,17 @@ private lemma main
     repeat erw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
     simp
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α s) :
+-- imply
+  X.permuteHead 0 ≃ X := by
+-- proof
+  simp only [NDArray.permuteHead]
+  apply SEqCast.of.SEq.Eq (Vector := fun t => NDArray α t) (by simp)
+  exact (SEq.is.Eq X X).mpr rfl
+
 
 -- created on 2025-10-20
+-- updated on 2026-12-17

@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Data.Nat.Prime.Basic
 public import Def.NumberTheory.PrimitiveDivisor
-public import Theorem.Nat.PrimitiveDivisor
+public import Lemma.Nat.PrimitiveDivisor
 
 @[expose] public section
 

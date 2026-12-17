@@ -32,7 +32,7 @@ public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckModule
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRing
 public import Theorem.Category.Atlas.v1.TensorCategories.code.GrothendieckRingCategorical
 public import Lemma.Category.Atlas.v1.TensorCategories.code.GroupoidMultitensor
-public import Theorem.Category.Atlas.v1.TensorCategories.code.HigherDerivation
+public import Lemma.Category.Atlas.v1.TensorCategories.code.HigherDerivation
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebra
 public import Theorem.Category.Atlas.v1.TensorCategories.code.HopfAlgebraAntiHom
 public import Theorem.Category.Atlas.v1.TensorCategories.code.InternalHom

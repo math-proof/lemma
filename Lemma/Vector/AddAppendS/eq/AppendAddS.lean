@@ -1,6 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
-public import Instance.Data.Fin.Append
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Tactic.TypeStar
+public import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 public import Theorem.Data.Vector.Basic
 public import Instance.Data.Vector.Basic.Arithmetic
 

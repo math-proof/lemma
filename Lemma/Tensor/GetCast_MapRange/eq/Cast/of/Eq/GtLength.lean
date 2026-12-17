@@ -15,5 +15,18 @@ private lemma main
   apply Eq_Cast.of.SEq
   apply EqGetCast_MapRange.of.Eq.GtLength h₀ h₁
 
+@[path]
+private lemma ndarray
+-- given
+  (h₀ : i < n)
+  (h₁ : s = s')
+  (f : Fin n → NDArray α s) :
+-- imply
+  (cast (congrArg (fun s => Fin n → NDArray α s) h₁) f) ⟨i, h₀⟩ = cast (by rw [h₁]) (f ⟨i, h₀⟩) := by
+-- proof
+  apply Eq_Cast.of.SEq
+  exact EqGetCast_MapRange.of.Eq.GtLength.ndarray h₀ h₁ f
+
 
 -- created on 2025-07-15
+-- updated on 2026-12-15

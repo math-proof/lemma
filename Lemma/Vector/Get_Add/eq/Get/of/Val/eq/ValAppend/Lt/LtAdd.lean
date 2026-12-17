@@ -1,13 +1,14 @@
-import Instance.Data.Fin.Append
+import Mathlib.Data.Fin.Tuple.Basic
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Lemma.Bool.UFn.of.Eq
+import Lemma.Nat.Eq.Eq.UFn
 import Lemma.Vector.ValAppend.eq.AppendValS
 import Lemma.List.LengthAppend.eq.AddLengthS
 import Lemma.List.Get.of.Eq.GtLength
-open List Vector Bool
+open List Vector Bool Nat
 
 
 @[path]
@@ -59,4 +60,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-12-09
+-- updated on 2026-12-15

@@ -1,9 +1,10 @@
 module
-
 public import Mathlib.Data.Vector.MapLemmas
 public import Lemma.List.LengthRange.eq.Length
 public import Lemma.Nat.EqAddMulDiv
-public import Instance.Data.Fin.Append
+public import Mathlib.Data.Fin.Tuple.Basic
+public import Mathlib.Tactic.TypeStar
+public import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 public import Def.Data.List.List.Basic
 public import Def.FunctionFin.List
 public import Def.Function.FunFinS.Nat
@@ -17,7 +18,6 @@ public import Def.FunctionFin.FunctionFinAdd_1.Type
 public import Def.FunctionFin.FunctionFinSub.Nat
 public import Def.FunctionFin.FunctionFinMin.Nat
 public import Def.FunctionFin.FunctionFin
-
 public import Def.Vector.Vector.Slice.Nat
 public import Def.Slice.FunFinS.Nat
 @[expose] public section
@@ -57,15 +57,6 @@ def flatten (xs : Vector (Vector α n) m) : Vector α (m * n) :=
 def array_slice (L : Vector α n) (start : Nat) (step : Nat) : Vector α (min step (n - start)) :=
   (take step ∘ drop start) L
 
-def unflatten (xs : Vector α (m * n)) : Vector (Vector α n) m :=
-  (range m).map fun i : Fin m =>
-    -- Inline of Nat.EqMin_SubMulS: that Theorem module and
-    -- Theorem.List.LengthRange.eq.Length both export a public `left`.
-    cast (by
-      rw [Nat.mul_comm m n, Nat.mul_comm (i : ℕ) n, ← Nat.mul_sub_left_distrib]
-      rw [Nat.min_eq_left (Nat.le_mul_of_pos_right n (Nat.sub_pos_of_lt i.isLt))])
-      (xs.array_slice (i * n) n)
-
 /--
 Python-like slicing operator for List/Vector
 useage examples:
@@ -96,11 +87,6 @@ def getSlice (L : Vector α n) (s : Slice) : Vector α (s.length n) :=
 meta def getSlice.unexpand := Slice.getSliceUnexpand
 
 end List.Vector
-
-/-- The function view of `List.Vector.unflatten`: read `Fin m → Fin n → α` by pairing the
-indices through `finProdFinEquiv`, mirroring `Function.flatten`. -/
-def Function.unflatten {m n : ℕ} {α : Type*} (v : Fin (m * n) → α) : Fin m → Fin n → α :=
-  fun i j => v (finProdFinEquiv (i, j))
 
 /-- The function view of `List.Vector.getSlice`: the slice entries as a function on
 `Fin (s.length n)`. Named `getSliceFin` because `Function.getSlice` is already the `ℕ`-indexed

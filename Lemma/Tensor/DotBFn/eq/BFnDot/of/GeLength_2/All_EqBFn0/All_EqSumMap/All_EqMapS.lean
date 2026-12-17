@@ -61,7 +61,7 @@ private lemma main
       simp only [X', Y', batch, k]
       rfl
     exact hL.trans (Bool.SEq.of.Eq hsel) |>.trans
-      (Bool.SEqUFnS.of.SEq hR (fun (t : Tensor α _) => F t)).symm
+      (Vector.SEq.SEq.SEqUFnS hR (fun (t : Tensor α _) => F t)).symm
   else if hgt : n > s'[s'.length - 2] then
     have hE := Einsum.as.SelectBmm.of.Gt_Get_SubLength.GeLength_2 hs' hgt A C
     have hEf := Einsum.as.SelectBmm.of.Gt_Get_SubLength.GeLength_2 hs' hgt (F A) C
@@ -92,7 +92,7 @@ private lemma main
       simp only [X', Y', Y0, batch, n₀, k']
       rfl
     exact hL.trans (Bool.SEq.of.Eq hsel) |>.trans
-      (Bool.SEqUFnS.of.SEq hR (fun (t : Tensor α _) => F t)).symm
+      (Vector.SEq.SEq.SEqUFnS hR (fun (t : Tensor α _) => F t)).symm
   else
     have hlt := Nat.lt_of_le_of_ne (le_of_not_gt hgt) h_eq
     have hE := Einsum.as.SelectBmm.of.GtGet_SubLength.GeLength_2 hs' hlt A C
@@ -132,7 +132,7 @@ private lemma main
       simp only [X', Y', A_r, batch, n₀, k']
       rfl
     exact hL.trans (Bool.SEq.of.Eq hsel) |>.trans
-      (Bool.SEqUFnS.of.SEq hR (fun (t : Tensor α _) => F t)).symm
+      (Vector.SEq.SEq.SEqUFnS hR (fun (t : Tensor α _) => F t)).symm
 
 
 /-- `dot` commutes with a pointwise scalar binary operator `f` when the left rank is ≥ 2 and the right is a vector. -/
@@ -193,7 +193,7 @@ private lemma left
     simp only [X, X0, Y', Cr, batch, k, n, K]
     rfl
   exact hL.trans (Bool.SEq.of.Eq hsel) |>.trans
-    (Bool.SEqUFnS.of.SEq hR (fun (t : Tensor α _) => F t)).symm
+    (Vector.SEq.SEq.SEqUFnS hR (fun (t : Tensor α _) => F t)).symm
 
 
 -- created on 2026-08-15

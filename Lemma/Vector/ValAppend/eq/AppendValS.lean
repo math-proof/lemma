@@ -1,5 +1,7 @@
 import Initialize.Tactic.Attr.Basic
-import Instance.Data.Fin.Append
+import Mathlib.Data.Fin.Tuple.Basic
+import Mathlib.Tactic.TypeStar
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Def.Data.Vector.Basic
 
 

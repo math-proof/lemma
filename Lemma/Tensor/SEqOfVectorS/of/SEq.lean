@@ -21,6 +21,33 @@ private lemma main
   subst h
   rfl
 
+@[path]
+private lemma ndarray
+  {v v' : Fin n → NDArray α s}
+-- given
+  (h : ∀ i, v i ≃ v' i) :
+-- imply
+  NDArray.OfVector v ≃ NDArray.OfVector v' := by
+-- proof
+  apply SEq.of.SEqDataS.Eq.ndarray rfl
+  constructor
+  · rfl
+  ·
+    apply heq_of_eq
+    funext k
+    if hp : s.prod = 0 then
+      exact Fin.elim0 (Fin.cast (by simp [hp, List.prod_cons]) k)
+    else
+      simp only [NDArray.OfVector]
+      have hp0 : 0 < s.prod := Nat.pos_of_ne_zero hp
+      have hkn : k.val < n * s.prod := by
+        simpa only [List.prod_cons, Nat.mul_comm] using k.isLt
+      have hi : k.val / s.prod < n := (Nat.div_lt_iff_lt_mul hp0).mpr hkn
+      let i : Fin n := ⟨k.val / s.prod, hi⟩
+      let j : Fin s.prod := ⟨k.val % s.prod, Nat.mod_lt _ hp0⟩
+      change (v i).data j = (v' i).data j
+      exact congrFun (eq_of_heq (SEqDataS.of.SEq.Eq.ndarray rfl (h i)).right) j
+
 
 -- created on 2026-01-11
--- updated on 2026-11-21
+-- updated on 2026-12-17

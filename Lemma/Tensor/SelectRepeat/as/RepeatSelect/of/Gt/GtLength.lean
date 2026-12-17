@@ -25,6 +25,11 @@ import Lemma.Vector.SEq.of.All_EqGetS.Eq
 open List Nat Bool Tensor Vector Fin Set
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SelectRepeat.as.RepeatSelect.of.Gt.GtLength)
+- [cast](?lemma=Tensor.SelectRepeat.eq.Cast_RepeatSelect.of.Gt.GtLength)
+-/
 @[path, cast]
 private lemma main
 -- given
@@ -162,3 +167,4 @@ private lemma main
 
 
 -- created on 2025-11-22
+-- updated on 2026-12-15

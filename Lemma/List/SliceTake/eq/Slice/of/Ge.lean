@@ -3,7 +3,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Lemma.List.Slice.eq.Nil.of.Ge
 public import Lemma.Nat.Gt.of.Ge.Gt
 public import Lemma.List.EqAppendTake__Drop
-public import Lemma.Bool.UFn.of.Eq
+public import Lemma.Nat.Eq.Eq.UFn
 public import Lemma.List.DropAppend.eq.AppendDrop.of.GeLength
 public import Lemma.Bool.NotAnd.is.OrNotS
 public import Lemma.Nat.Ge.of.Gt.Ge
@@ -12,7 +12,6 @@ public import Lemma.List.TakeTake.eq.Take.of.Ge
 public import Lemma.Nat.LeSubS.of.Le
 public import Lemma.List.DropTake.eq.TakeDrop
 open List Bool Nat
-public section
 
 
 @[path]
@@ -29,7 +28,7 @@ private lemma main
     unfold List.slice List.array_slice Function.comp
     have h_j' := Gt.of.Ge.Gt h h_ij
     have := EqAppendTake__Drop s j'
-    have := UFn.of.Eq this (·.drop i)
+    have := Eq.Eq.UFn this (·.drop i)
     rw [DropAppend.eq.AppendDrop.of.GeLength (by simp_all; linarith)] at this
     rw [DropTake.eq.TakeDrop]
     rw [TakeTake.eq.Take.of.Ge]
@@ -46,4 +45,4 @@ private lemma main
 
 
 -- created on 2025-06-20
--- updated on 2026-11-29
+-- updated on 2026-12-15

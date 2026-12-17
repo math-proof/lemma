@@ -711,6 +711,7 @@ const self = new Vue({
       p.pinnedPath = null;
       p.previewTab = { path: f.path, staged: !!staged };
       p.selected = { path: f.path, staged: !!staged };
+      p.promoteActiveTab?.();
       p.trimOpenEditors();
       p.loadDiff();
     },

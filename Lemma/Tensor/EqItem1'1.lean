@@ -1,16 +1,26 @@
-import Instance.Data.Tensor.Defs.Part2
+import Lemma.Tensor.EqData1'1
+import Lemma.Vector.EqGet1_1.of.Lt
 import Def.Data.Tensor.Item
-open Vector
+open Tensor Vector
 
 
 @[path]
 private lemma main
   [One α] :
 -- imply
-  (1 : Tensor α []).item = 1 :=
+  (1 : Tensor α []).item = 1 := by
 -- proof
-  EqGet1_1.fin ⟨0, Nat.zero_lt_one⟩
+    simp only [Tensor.item, EqData1'1]
+    exact Vector.EqGet1_1.of.Lt.fin (i := 0) Nat.zero_lt_one
+
+@[path]
+private lemma ndarray
+  [One α] :
+-- imply
+  (1 : NDArray α []).item = 1 :=
+-- proof
+  rfl
 
 
 -- created on 2026-09-07
--- updated on 2026-11-20
+-- updated on 2026-12-15

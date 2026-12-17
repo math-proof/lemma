@@ -255,6 +255,32 @@ export class Lean_times extends LeanArithmetic {
             .join('');
         return `\\times_{${inner}}`;
     }
+
+    /**
+     * `×` is right-associative, so `A × B × C` cascades through the right-hand
+     * `Prod` and flattens to one `Prod` in the JSON fingerprint. Explicit left
+     * grouping `(A × B) × C` is `ProdProd`, not a cascade, and stays nested.
+     */
+    toJSON(ctx = { leaves: new Map() }) {
+        const parts = [];
+        let node = this;
+        for (;;) {
+            parts.push(node.lhs.toJSON(ctx));
+            let rhs = node.rhs;
+            while (rhs instanceof L.LeanParenthesis) {
+                let inner = rhs.arg;
+                while (inner instanceof L.LeanParenthesis) inner = inner.arg;
+                if (!(inner instanceof Lean_times)) break;
+                rhs = inner;
+            }
+            if (rhs instanceof Lean_times) {
+                node = rhs;
+                continue;
+            }
+            parts.push(rhs.toJSON(ctx));
+            return { [this.pathToken]: parts };
+        }
+    }
 }
 
 export class LeanMatMul extends LeanArithmetic {
@@ -1292,6 +1318,22 @@ export class LeanTranspose extends LeanUnaryArithmeticPost {
     }
     get command() {
         return '^{\\color{magenta} T}';
+    }
+
+    latexArgs(syntax) {
+        const operand = this.arg;
+        const base = operand instanceof L.LeanParenthesis && operand.isLatexArgAscription()
+            ? L.LeanParenthesis.peelNestedTermAscription(operand.latexContentArg().lhs)
+            : operand;
+        if (base instanceof L.LeanGet || base instanceof L.LeanGetElemQuote || base instanceof L.LeanGetElemQue)
+            return [base.toLatex(syntax)];
+        const latex = this.arg.toLatex(syntax);
+        // The postfix formatter braces its operand, including any primes.
+        if (this.arg instanceof L.LeanToken) return [latex];
+        // Keep one visible pair around compound operands.
+        if (this.arg instanceof L.LeanParenthesis && this.arg.isLatexStretchy())
+            return [latex];
+        return [`\\left(${latex}\\right)`];
     }
 }
 

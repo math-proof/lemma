@@ -1,8 +1,8 @@
 import Def.Data.Tensor.Softmax
-import Lemma.Bool.SEqUFnS.of.SEq
+import Lemma.Vector.SEq.SEq.SEqUFnS
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   A.softmax i ≃ B.softmax i :=
 -- proof
-  SEqUFnS.of.SEq h (fun {s : List ℕ} (X : Tensor α s) => X.softmax i)
+  SEq.SEq.SEqUFnS h (fun {s : List ℕ} (X : Tensor α s) => X.softmax i)
 
 @[path]
 private lemma ndarray
@@ -29,8 +29,8 @@ private lemma ndarray
 -- imply
   (A.softmax i) ＝ (B.softmax i) :=
 -- proof
-  SEqUFnS.of.SEq h (fun {s : List ℕ} (X : NDArray α s) => X.softmax i)
+  SEq.SEq.SEqUFnS h (fun {s : List ℕ} (X : NDArray α s) => X.softmax i)
 
 
 -- created on 2025-10-31
--- updated on 2026-12-11
+-- updated on 2026-12-15

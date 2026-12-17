@@ -46,6 +46,11 @@ const DECL_CLASS_BY_KEYWORD = {
     syntax: 'LeanSyntax',
     structure: 'LeanStructure',
     notation: 'LeanNotation',
+    infixr: 'LeanInfixr',
+    infixl: 'LeanInfixl',
+    infix: 'LeanInfix',
+    prefix: 'LeanPrefix',
+    postfix: 'LeanPostfix',
     inductive: 'LeanInductive',
     initialize: 'LeanInitialize',
     macro_rules: 'LeanMacroRules',
@@ -53,6 +58,19 @@ const DECL_CLASS_BY_KEYWORD = {
 };
 function declClassName(keyword) {
     return DECL_CLASS_BY_KEYWORD[keyword] || `Lean_${keyword}`;
+}
+/**
+ * Whether a keyword token sits where a top-level declaration starts: at a
+ * module caret or after a closed `@[…]` attribute. Context-sensitive keywords
+ * such as `prefix` are also valid identifiers/fields elsewhere
+ * (`Hist.prefix`, `(prefix : Nat)`).
+ */
+function isDeclarationKeywordPosition(node) {
+    const L = Lean.classes;
+    return (
+        (node instanceof L.LeanCaret && node.parent instanceof L.LeanModule) ||
+        (node instanceof L.LeanBracket && node.is_closed && node.parent instanceof L.LeanAttribute)
+    );
 }
 /**
  * Capitalize a tactic/local keyword into its CamelCase AST class name
@@ -986,6 +1004,17 @@ export class Lean extends IndentedNode {
             case 'initialize':
             case 'macro_rules':
                 return this.append(declClassName(token), 'delspec');
+            case 'infixr':
+            case 'infixl':
+            case 'infix':
+            case 'prefix':
+            case 'postfix': {
+                const asPropertyField = self.parseKeywordAsPropertyField(this, token);
+                if (asPropertyField) return asPropertyField;
+                if (isDeclarationKeywordPosition(this))
+                    return this.append(declClassName(token), 'delspec');
+                return this.parent.insert_word(this, token);
+            }
             case 'open': {
                 let i = self.start_idx + 1;
                 while (tokens[i] === ' ') i++;
@@ -1035,15 +1064,25 @@ export class Lean extends IndentedNode {
             }
             case 'local': {
                 // `local notation` stays a word. `local instance` after a closed
-                // `@[…]` is the declaration the attribute modifies.
+                // `@[…]` is the declaration the attribute modifies. `local prefix`
+                // and `local infixr` are notation declarations like `scoped` ones.
+                let i = self.start_idx + 1;
+                while (tokens[i] === ' ') i++;
+                const decl = tokens[i];
                 if (this instanceof L.LeanBracket && this.is_closed && this.parent instanceof L.LeanAttribute) {
-                    let i = self.start_idx + 1;
-                    while (tokens[i] === ' ') i++;
-                    const decl = tokens[i];
                     if (
                         decl === 'instance' || decl === 'lemma' || decl === 'theorem' ||
                         decl === 'def' || decl === 'abbrev'
                     ) {
+                        self.start_idx = i;
+                        return this.push_accessibility(declClassName(decl), 'local');
+                    }
+                }
+                if (
+                    decl === 'infixr' || decl === 'infixl' || decl === 'infix' ||
+                    decl === 'prefix' || decl === 'postfix'
+                ) {
+                    if (isDeclarationKeywordPosition(this)) {
                         self.start_idx = i;
                         return this.push_accessibility(declClassName(decl), 'local');
                     }

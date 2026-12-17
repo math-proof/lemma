@@ -2,7 +2,7 @@
 module
 
 public import Instance.NumberTheory.RoughNumbers
-public import Theorem.Nat.RoughNumbers
+public import Lemma.Nat.RoughNumbers
 
 /-!
 # Examples for rough natural numbers
@@ -19,7 +19,7 @@ namespace Nat
 
 -- The unit is rough at every bound.
 example : (1 : ℕ).IsRough 10 :=
-  isRough_one 10
+  isRough_one (k := 10)
 
 -- A prime above the bound is rough.
 example : (7 : ℕ).IsRough 5 :=
@@ -77,7 +77,7 @@ example : (35 : ℕ).IsRough 2 := by
 
 -- Smooth-number bridge: `1` is the only number both `5`-rough and `6`-smooth.
 example : (1 : ℕ) = 1 :=
-  (isRough_one 5).eq_one_of_mem_smoothNumbers
+  (isRough_one (k := 5)).eq_one_of_mem_smoothNumbers
     ⟨one_ne_zero, fun _ hp => by simp at hp⟩
 
 -- Nonunit source-rough numbers bounded by `N` land in `roughNumbersUpTo`.

@@ -2,7 +2,8 @@ module
 
 public import Batteries.Data.String
 public import Lean.Meta
-public import Def.Lean.Char
+public import Lean
+public import Def.Char.ListChar.ListChar
 public import Def.Data.String.String
 
 public meta section

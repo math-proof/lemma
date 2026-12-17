@@ -1,67 +1,58 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.ChevalleyFiberDimension.Part2
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.ChevalleyFiberDimension.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open PrimeSpectrum Topology ChevalleyFiberDim
 
-
-namespace ChevalleyFiberDim
 
 /--
 [fiberKrullDim_generic_eq](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiberKrullDim_generic_eq
-  {B A : Type*}
+private lemma main
   [CommRing B]
   [CommRing A]
   [IsDomain B]
   [Algebra B A] :
 -- imply
-  fiberKrullDim (A := A) (genericPoint B) = ringKrullDim A := by
+  fiberKrullDim (A := A) (ChevalleyFiberDim.genericPoint B) = ringKrullDim A := by
 -- proof
-  unfold fiberKrullDim genericPoint
+  unfold fiberKrullDim ChevalleyFiberDim.genericPoint
   exact RingEquiv.ringKrullDim
     ((Ideal.quotEquivOfEq (Ideal.map_bot (f := algebraMap B A))).trans
       (RingEquiv.quotientBot A))
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
 
 /--
 [fiber_nontrivial_of_in_image](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiber_nontrivial_of_in_image
+private lemma fiber_nontrivial_of_in_image_aux
   [CommRing B]
   [CommRing A]
   [Algebra B A]
   {q : PrimeSpectrum B}
 -- given
-  (hq : q ∈ Set.range (PrimeSpectrum.comap (algebraMap B A))) :
+  (h : q ∈ Set.range (PrimeSpectrum.comap (algebraMap B A))) :
 -- imply
   Nontrivial (A ⧸ (q.asIdeal.map (algebraMap B A))) := by
 -- proof
-  obtain ⟨p, hp⟩ := hq
+  obtain ⟨p, hp⟩ := h
   have hle : q.asIdeal.map (algebraMap B A) ≤ p.asIdeal := by
     rw [Ideal.map_le_iff_le_comap]
     intro b hb
     show b ∈ (PrimeSpectrum.comap (algebraMap B A) p).asIdeal
-    rw [hp]; exact hb
+    rwa [hp]
   have : Nontrivial (A ⧸ p.asIdeal) :=
     Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top p.isPrime)
   exact (Ideal.Quotient.factor_surjective hle).nontrivial
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
 
 /--
 [fiber_dim_usc_image_constructible](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiber_dim_usc_image_constructible
-  {B A : Type*}
+private lemma fiber_dim_usc_image_constructible_aux
   [CommRing B]
   [CommRing A]
   [IsNoetherianRing B]
@@ -74,98 +65,78 @@ lemma fiber_dim_usc_image_constructible
     (RingHom.finitePresentation_algebraMap.mpr
       (Algebra.FinitePresentation.of_finiteType.mp ‹_›))
 
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
-
 /--
 [fiberKrullDim_anti](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiberKrullDim_anti
+private lemma fiberKrullDim_anti_aux
   [CommRing B]
   [CommRing A]
   [Algebra B A]
   {q q' : PrimeSpectrum B}
 -- given
-  (hle : q.asIdeal ≤ q'.asIdeal) :
+  (h : q.asIdeal ≤ q'.asIdeal) :
 -- imply
   fiberKrullDim (A := A) q' ≤ fiberKrullDim (A := A) q :=
 -- proof
   ringKrullDim_le_of_surjective
-    (Ideal.Quotient.factor (Ideal.map_mono hle))
-    (Ideal.Quotient.factor_surjective (Ideal.map_mono hle))
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
+    (Ideal.Quotient.factor (Ideal.map_mono h))
+    (Ideal.Quotient.factor_surjective (Ideal.map_mono h))
 
 /--
 [fiberKrullDim_le_generic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiberKrullDim_le_generic
+private lemma fiberKrullDim_le_generic_aux
   [CommRing B]
   [CommRing A]
   [IsDomain B]
   [Algebra B A]
   {q : PrimeSpectrum B} :
 -- imply
-  fiberKrullDim (A := A) q ≤ fiberKrullDim (A := A) (genericPoint B) :=
+  fiberKrullDim (A := A) q ≤ fiberKrullDim (A := A) (ChevalleyFiberDim.genericPoint B) :=
 -- proof
-  fiberKrullDim_anti bot_le
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
+  fiberKrullDim_anti_aux bot_le
 
 /--
 [Lemma33Data.fiber_nontrivial](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma Lemma33Data.fiber_nontrivial
+private lemma lemma33Data_fiber_nontrivial_aux
   [CommRing B]
   [CommRing A]
   [Algebra B A]
   {L : Lemma33Data B A}
   {q : PrimeSpectrum B}
 -- given
-  (hq : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
+  (h : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
 -- imply
   Nontrivial (A ⧸ (q.asIdeal.map (algebraMap B A))) :=
 -- proof
-  fiber_nontrivial_of_in_image (L.basicOpen_sub_image hq)
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
+  fiber_nontrivial_of_in_image_aux (L.basicOpen_sub_image h)
 
 /--
 [Lemma33Data.fiberKrullDim_nonneg](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma Lemma33Data.fiberKrullDim_nonneg
+private lemma lemma33Data_fiberKrullDim_nonneg_aux
   [CommRing B]
   [CommRing A]
   [Algebra B A]
   {L : Lemma33Data B A}
   {q : PrimeSpectrum B}
 -- given
-  (hq : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
+  (h : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
 -- imply
   (0 : WithBot ℕ∞) ≤ fiberKrullDim (A := A) q :=
 -- proof
-  @ringKrullDim_nonneg_of_nontrivial _ _ (L.fiber_nontrivial hq)
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
+  @ringKrullDim_nonneg_of_nontrivial _ _ (lemma33Data_fiber_nontrivial_aux h)
 
 /--
 [fiberDimGeInImage_eq_inter](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma fiberDimGeInImage_eq_inter
+private lemma fiberDimGeInImage_eq_inter_aux
   [CommRing B]
   [CommRing A]
   [Algebra B A]
@@ -174,18 +145,13 @@ lemma fiberDimGeInImage_eq_inter
   fiberDimGeInImage (A := A) d = Set.range (PrimeSpectrum.comap (algebraMap B A)) ∩ fiberDimGe (A := A) (d : WithBot ℕ∞) := by
 -- proof
   ext q
-  simp [fiberDimGeInImage, fiberDimGe, Set.mem_inter_iff, Set.mem_setOf_eq]
-
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
+  simp [fiberDimGeInImage, fiberDimGe, Set.mem_inter_iff]
 
 /--
 [flat_morphism_isOpenMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma flat_morphism_isOpenMap
-  {B A : Type*}
+private lemma flat_morphism_isOpenMap_aux
   [CommRing B]
   [CommRing A]
   [IsNoetherianRing B]
@@ -198,16 +164,11 @@ lemma flat_morphism_isOpenMap
   have : Algebra.FinitePresentation B A := Algebra.FinitePresentation.of_finiteType.mp ‹_›
   exact isOpenMap_comap_of_hasGoingDown_of_finitePresentation
 
-end ChevalleyFiberDim
-
-namespace ChevalleyFiberDim
-
 /--
 [chevalley_thm21_2_part1](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/ChevalleyFiberDimension.lean)
 -/
 @[path]
-lemma chevalley_thm21_2_part1
-  {B A : Type*}
+private lemma chevalley_thm21_2_part1_aux
   [CommRing B]
   [CommRing A]
   [IsNoetherianRing B]
@@ -216,11 +177,104 @@ lemma chevalley_thm21_2_part1
 -- imply
   IsConstructible (Set.range (PrimeSpectrum.comap (algebraMap B A))) :=
 -- proof
-  fiber_dim_usc_image_constructible B A
-/-- The locus where the fiber dimension is at least `d` is closed: this is the geometric form of
-upper semicontinuity of fiber dimension. -/
+  fiber_dim_usc_image_constructible_aux
 
-end ChevalleyFiberDim
+
+public abbrev ChevalleyFiberDim.fiberKrullDim_generic_eq
+  {B A : Type*}
+  [CommRing B]
+  [CommRing A]
+  [IsDomain B]
+  [Algebra B A] :
+  fiberKrullDim (A := A) (genericPoint B) = ringKrullDim A :=
+  main
+
+public abbrev ChevalleyFiberDim.fiber_nontrivial_of_in_image
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  {q : PrimeSpectrum B}
+  (hq : q ∈ Set.range (PrimeSpectrum.comap (algebraMap B A))) :
+  Nontrivial (A ⧸ (q.asIdeal.map (algebraMap B A))) :=
+  fiber_nontrivial_of_in_image_aux hq
+
+public abbrev ChevalleyFiberDim.fiber_dim_usc_image_constructible
+  {B A : Type*}
+  [CommRing B]
+  [CommRing A]
+  [IsNoetherianRing B]
+  [Algebra B A]
+  [Algebra.FiniteType B A] :
+  IsConstructible (Set.range (PrimeSpectrum.comap (algebraMap B A))) :=
+  fiber_dim_usc_image_constructible_aux
+
+public abbrev ChevalleyFiberDim.fiberKrullDim_anti
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  {q q' : PrimeSpectrum B}
+  (hle : q.asIdeal ≤ q'.asIdeal) :
+  fiberKrullDim (A := A) q' ≤ fiberKrullDim (A := A) q :=
+  fiberKrullDim_anti_aux hle
+
+public abbrev ChevalleyFiberDim.fiberKrullDim_le_generic
+  [CommRing B]
+  [CommRing A]
+  [IsDomain B]
+  [Algebra B A]
+  {q : PrimeSpectrum B} :
+  fiberKrullDim (A := A) q ≤ fiberKrullDim (A := A) (genericPoint B) :=
+  fiberKrullDim_le_generic_aux
+
+public abbrev ChevalleyFiberDim.Lemma33Data.fiber_nontrivial
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  {L : Lemma33Data B A}
+  {q : PrimeSpectrum B}
+  (hq : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
+  Nontrivial (A ⧸ (q.asIdeal.map (algebraMap B A))) :=
+  lemma33Data_fiber_nontrivial_aux hq
+
+public abbrev ChevalleyFiberDim.Lemma33Data.fiberKrullDim_nonneg
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  {L : Lemma33Data B A}
+  {q : PrimeSpectrum B}
+  (hq : q ∈ (↑(basicOpen L.b) : Set (PrimeSpectrum B))) :
+  (0 : WithBot ℕ∞) ≤ fiberKrullDim (A := A) q :=
+  lemma33Data_fiberKrullDim_nonneg_aux hq
+
+public abbrev ChevalleyFiberDim.fiberDimGeInImage_eq_inter
+  [CommRing B]
+  [CommRing A]
+  [Algebra B A]
+  {d : ℕ} :
+  fiberDimGeInImage (A := A) d = Set.range (PrimeSpectrum.comap (algebraMap B A)) ∩ fiberDimGe (A := A) (d : WithBot ℕ∞) :=
+  fiberDimGeInImage_eq_inter_aux
+
+public abbrev ChevalleyFiberDim.flat_morphism_isOpenMap
+  {B A : Type*}
+  [CommRing B]
+  [CommRing A]
+  [IsNoetherianRing B]
+  [Algebra B A]
+  [Algebra.FiniteType B A]
+  [Module.Flat B A] :
+  IsOpenMap (PrimeSpectrum.comap (algebraMap B A)) :=
+  flat_morphism_isOpenMap_aux
+
+public abbrev ChevalleyFiberDim.chevalley_thm21_2_part1
+  {B A : Type*}
+  [CommRing B]
+  [CommRing A]
+  [IsNoetherianRing B]
+  [Algebra B A]
+  [Algebra.FiniteType B A] :
+  IsConstructible (Set.range (PrimeSpectrum.comap (algebraMap B A))) :=
+  chevalley_thm21_2_part1_aux
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-17

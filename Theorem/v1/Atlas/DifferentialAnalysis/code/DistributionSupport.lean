@@ -12,7 +12,7 @@ module
 public import Mathlib.Analysis.Distribution.Support
 public import Theorem.v1.Atlas.DifferentialAnalysis.code.SchwartzPartition
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzPartition
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
 public import Def.v1.Atlas.DifferentialAnalysis.code.SchwartzCutoffConvergence
 
 public section

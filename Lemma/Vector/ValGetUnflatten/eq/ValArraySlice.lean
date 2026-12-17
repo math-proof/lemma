@@ -1,4 +1,5 @@
 import Def.Data.Vector.Basic
+import Def.FunctionFinMul.FunctionFin_Function
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin

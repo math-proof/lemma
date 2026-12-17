@@ -1,8 +1,8 @@
-import Lemma.Bool.SEqUFnS.of.SEq
+import Lemma.Vector.SEq.SEq.SEqUFnS
 import Notation.Data.Tensor.Permute
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   Aᵀ ≃ Bᵀ := by
 -- proof
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 @[path]
 private lemma ndarray
@@ -26,8 +26,8 @@ private lemma ndarray
   A.T ＝ B.T := by
 -- proof
   change SEq _ _ at h ⊢
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 
 -- created on 2026-07-12
--- updated on 2026-12-11
+-- updated on 2026-12-15

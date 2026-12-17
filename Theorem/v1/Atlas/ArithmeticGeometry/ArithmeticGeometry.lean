@@ -74,7 +74,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ScalingLemma
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.SquareClassApprox
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TangentSpaces
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TateShafarevich
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TensorProductDomain
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TensorProductDomain
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem11_1
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem1324
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Theorem22_11

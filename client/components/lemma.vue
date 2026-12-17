@@ -899,6 +899,30 @@ button.transparent:hover {
     color: green;
 }
 
+/* KaTeX positions .tag with absolute right: 0 inside .katex-html, which spans the viewport, so a
+   wide formula overlaps the tag and the tag stays at the viewport edge. A flex row keeps the tag in
+   flow so the formula + tag width drives .katex-html: when they fit, the auto margins center the
+   formula and pin the tag to the right edge; when they overflow, .katex-html grows to
+   max-content, the formula starts at the left and the tag follows it for horizontal scrolling. */
+:deep(.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline))) {
+    display: flex;
+    align-items: baseline;
+    width: max-content;
+    min-width: 100%;
+}
+
+:deep(.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline)) > .base:first-child) {
+    margin-left: auto;
+}
+
+:deep(.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline)) > .tag) {
+    position: static;
+    right: auto;
+    left: auto;
+    margin-left: auto;
+    padding-left: 1em;
+}
+
 .latex-hover {
     position: relative;
 }

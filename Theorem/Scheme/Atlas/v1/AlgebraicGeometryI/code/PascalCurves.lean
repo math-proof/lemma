@@ -105,7 +105,7 @@ public theorem pascal_theorem
 -- imply
   Q ∣ (F - G) :=
 -- proof
-  (irreducible_dvd_or_coprime hQ (F - G)).resolve_right h_not_coprime
+  (irreducible_dvd_or_coprime (P := F - G) hQ).resolve_right h_not_coprime
 
 /--
 [pascal_collinearity](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalCurves.lean)
@@ -149,7 +149,8 @@ public theorem pascal_full
   Q ∣ (L₁ * L₃ * L₅ - L₂ * L₄ * L₆) ∧ ((L₁ * L₃ * L₅ - L₂ * L₄ * L₆) /ₘ Q).natDegree ≤ 1 := by
 -- proof
   refine ⟨?_, ?_⟩
-  · exact (irreducible_dvd_or_coprime hQ _).resolve_right h_not_coprime
+  · exact (irreducible_dvd_or_coprime
+      (P := L₁ * L₃ * L₅ - L₂ * L₄ * L₆) hQ).resolve_right h_not_coprime
   · rw [Polynomial.natDegree_divByMonic _ hQm, hQd]
     have hFG : (L₁ * L₃ * L₅ - L₂ * L₄ * L₆).natDegree ≤ 3 :=
       (Polynomial.natDegree_sub_le _ _).trans

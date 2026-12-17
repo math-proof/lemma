@@ -1,15 +1,16 @@
 import Def.Data.Vector.Basic
-import Instance.Data.Fin.Append
+import Mathlib.Data.Fin.Tuple.Basic
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 import Theorem.GetElem.EqGet.Fin.FunctionFin
-import Lemma.Bool.UFn.of.Eq
+import Lemma.Nat.Eq.Eq.UFn
 import Lemma.Vector.ValAppend.eq.AppendValS
 import Lemma.List.LengthAppend.eq.AddLengthS
 import Lemma.List.Get.of.Eq.GtLength
 import Lemma.List.GetAppend.eq.Get.of.GtLength
-open List Vector Bool
+open List Vector Bool Nat
 
 
 @[path]
@@ -26,7 +27,7 @@ private lemma main
 -- proof
   rw [ValAppend.eq.AppendValS] at h₂
   simp only [GetElem.getElem]
-  simp_all [List.Vector.get]
+  simp_all [List.Vector.get, h₀, h₁]
 
 @[path]
 private lemma Fun
@@ -52,4 +53,4 @@ private lemma Fun
 
 
 -- created on 2025-05-31
--- updated on 2026-11-29
+-- updated on 2026-12-15

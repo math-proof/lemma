@@ -1,5 +1,5 @@
 import Lemma.List.Ne_Nil.is.GtLength_0
-import Notation.Data.Tensor.Permute
+import Def.Data.Tensor.Permute
 import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.List.EqRotate_1.of.LeLength_1
@@ -16,7 +16,7 @@ open List Vector Bool Tensor Fin
 /--
 attribute generated:
 - [path](?lemma=Tensor.SEqPermuteHead_1)
-- [comm](?lemma=Tensor.SEqPermuteHead_1)
+- [comm](?lemma=Tensor.SEq_PermuteHead_1)
 -/
 @[path, comm]
 private lemma main
@@ -84,6 +84,17 @@ private lemma main
         rw [MulProdS.eq.ProdAppend]
         rw [EqAppendTake__Drop]
 
+@[path, comm]
+private lemma ndarray
+-- given
+  (X : NDArray α s) :
+-- imply
+  X.permuteHead 1 ≃ X := by
+-- proof
+  simp only [NDArray.permuteHead]
+  apply SEqCast.of.SEq.Eq (Vector := fun t => NDArray α t) (by cases s <;> simp)
+  exact (SEq.is.Eq X X).mpr rfl
+
 
 -- created on 2025-10-20
--- updated on 2026-11-23
+-- updated on 2026-12-17

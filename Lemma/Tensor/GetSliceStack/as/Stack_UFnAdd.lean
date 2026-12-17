@@ -1,12 +1,7 @@
-import Lemma.Tensor.EqLengthStack
 import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Eq
-import Lemma.Tensor.EqGetStack.of.Eq
-import Lemma.Vector.Map.of.All_Eq
-import Lemma.Tensor.GetToVector.eq.Get
-import Lemma.Tensor.GetTensorFlatten.eq.TensorGet
-import Lemma.Vector.GetValIndices.eq.Add.of.Lt
-import Lemma.Vector.Get
-open Tensor List Vector Nat
+import Lemma.Tensor.EqGetStack
+import Lemma.Tensor.GetGetSlice.eq.Get_Add.of.GtSubMin
+open Bool Tensor List Vector Nat
 
 
 @[path]
@@ -16,46 +11,57 @@ private lemma main
 -- imply
   ([i < n + j] f i)[j :] ≃ [i < n] f (i + j) := by
 -- proof
-  have h_length := EqLengthStack f (n + j)
-  apply SEq.of.All_SEqGetS.Eq.Eq <;>
-    simp [h_length]
+  have hlen : (⟨j, n + j, 1⟩ : Slice).length ([i < n + j] f i).length = n := by
+    simp only [Tensor.length]
+    rw [AddCoeS.eq.CoeAdd, LengthSlice.eq.SubMin]
+    simp only [Nat.min_self]
+    omega
+  apply SEq.of.All_SEqGetS.Eq.Eq hlen rfl
+  intro i
+  apply Bool.SEq.of.Eq
+  have hiN : i.val < n := Nat.lt_of_lt_of_eq i.isLt hlen
+  apply (GetGetSlice.eq.Get_Add.of.GtSubMin.fin (m := n + j) (n := n + j) (j := j) (i := i.val)
+    (by omega) ([i < n + j] f i)).trans
+  apply Eq.trans (b := f (j + (i : ℕ)))
   ·
-    intro i
-    have h_i : n = ((⟨j, (Stack (n + j) fun i ↦ f i).length, 1⟩ : Slice).length (Stack (n + j) fun i ↦ f i).length) := by
-      simp [h_length]
-      rw [AddCoeS.eq.CoeAdd]
-      simp [EqLengthSlice]
-    have h_ij := EqGetStack.of.Eq h_i (fun i => f (i + j)) i
-    simp [GetElem.getElem] at h_ij
-    simp [GetElem.getElem]
-    simp [h_ij]
-    simp [Tensor.getSlice]
-    constructor
-    ·
-      rfl
-    ·
-      congr
-      have h_length_stack : ([i < n + j] f i).length = n + j := by
-        simp [EqLengthStack]
-      have h_all : ∀ i : Fin ([i < n + j] f i).length, ([i < n + j] f i)[i] = f i := by
-        apply EqGetStack.of.Eq
-        simp [EqLengthStack]
-      have h_map := Map.of.All_Eq h_all (List.Vector.indices ⟨j, ([i < n + j] f i).length, 1⟩ ([i < n + j] f i).length)
-      simp [Tensor.get]
-      simp [Tensor.length]
-      simp [GetElem.getElem]
-      erw [GetToVector.eq.Get.cons.fin]
-      erw [GetTensorFlatten.eq.TensorGet.fin]
-      erw [GetMap.eq.UFnGet.fin]
-      erw [EqGetStack.fun.fin]
-      erw [Vector.Get]
-      have h_i := i.isLt
-      simp [← GetValIndices.eq.Add.of.Lt (i := i) (j := j) (n := n) (by simpa)]
-      rfl
+    apply EqGetStack.fun.fin (i := ⟨j + (i : ℕ), by omega⟩)
   ·
-    rw [AddCoeS.eq.CoeAdd]
-    apply EqLengthSlice
+    rw [Nat.add_comm j]
+    symm
+    apply EqGetStack.fun.fin (fun t => f (t + j))
+
+@[path]
+private lemma ndarray
+-- given
+  (f : ℕ → NDArray α s)
+  (n j : ℕ) :
+-- imply
+  ([i : n + j] f i)[j :] ≃ [i : n] f (i + j) := by
+-- proof
+  have hlen : (⟨j, n + j, 1⟩ : Slice).length ([i : n + j] f i).length = n := by
+    simp only [NDArray.length]
+    rw [AddCoeS.eq.CoeAdd, LengthSlice.eq.SubMin]
+    simp only [Nat.min_self]
+    omega
+  have hrows : ∀ (i : Fin ((⟨j, n + j, 1⟩ : Slice).length ([i : n + j] f i).length))
+    (iN : Fin n), iN.val = i.val →
+    ([i : n + j] f i)[j :][i] ＝ ([i : n] f (i + j))[iN] := by
+    intro i iN hval
+    have hi : i.val < (n + j) ⊓ (n + j) - j := by
+      have hiN := Nat.lt_of_lt_of_eq i.isLt hlen
+      simp only [Nat.min_self]
+      omega
+    have hiJ : j + i.val < n + j := by omega
+    let iJ : Fin (n + j) := ⟨j + i.val, hiJ⟩
+    exact ⟨rfl, heq_of_eq ((GetGetSlice.eq.Get_Add.of.GtSubMin.ndarray
+      (m := n + j) (n := n + j) (j := j) (i := i.val) hi ([i : n + j] f i)).trans
+      ((EqGetStack.ndarray_fun f iJ).trans
+        ((congrArg f (Nat.add_comm j i.val)).trans
+          ((congrArg f (congrArg (fun k => k + j) hval.symm)).trans
+            (EqGetStack.ndarray_fun (fun t => f (t + j)) iN).symm))))⟩
+  exact SEq.of.All_SEqGetS.Eq.Eq.ndarray hlen rfl (fun i =>
+    hrows i ⟨i.val, Nat.lt_of_lt_of_eq i.isLt hlen⟩ rfl)
 
 
 -- created on 2024-12-22
--- updated on 2025-06-26
+-- updated on 2026-12-17

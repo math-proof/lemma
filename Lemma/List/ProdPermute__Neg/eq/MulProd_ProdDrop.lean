@@ -6,10 +6,9 @@ public import Lemma.Nat.LtAdd.of.Lt_Sub
 public import Lemma.List.ProdAppend.eq.MulProdS
 public import Lemma.Nat.MinAddS.eq.AddMin
 public import Lemma.Nat.Val.lt.Sub_1.of.Val.ne.Sub_1
-public import Lemma.Bool.UFn.of.Eq
+public import Lemma.Nat.Eq.Eq.UFn
 public import Lemma.List.AppendAppend.eq.Append_Append
 open List Bool Nat Int
-public section
 
 
 @[path]
@@ -25,9 +24,9 @@ private lemma main
   rw [Permute__Neg.eq.Append_AppendRotateDropTake]
   simp_all
   repeat rw [MulProdS.eq.ProdAppend]
-  apply UFn.of.Eq _ List.prod
+  apply Eq.Eq.UFn _ List.prod
   rw [Append_Append.eq.AppendAppend]
 
 
 -- created on 2025-07-14
--- updated on 2026-11-29
+-- updated on 2026-12-15

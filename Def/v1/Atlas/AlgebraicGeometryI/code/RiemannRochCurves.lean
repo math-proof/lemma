@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.AlgebraicGeometryI.code.RiemannRochGeneral
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.RiemannRochGeneral
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckGroup
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckGroup
 public import Def.v1.Atlas.AlgebraicGeometryI.code.GrothendieckGroup.Part3
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 public import Mathlib.RingTheory.Kaehler.Polynomial

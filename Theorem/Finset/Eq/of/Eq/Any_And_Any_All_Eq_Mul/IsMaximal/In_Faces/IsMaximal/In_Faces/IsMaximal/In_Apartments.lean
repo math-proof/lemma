@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
-public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 
 public section
 

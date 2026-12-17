@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
-public import Theorem.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.of.All.IsChain.Ne
 public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.CoxeterComplex.Part2
 public import Mathlib.GroupTheory.Coxeter.Length

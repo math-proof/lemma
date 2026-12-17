@@ -15,7 +15,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Real.Basic
 public import Def.v1.Atlas.BooleanFunctions.code.Monotone
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Monotone
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone
 
 @[expose] public section
 

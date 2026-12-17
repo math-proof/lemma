@@ -437,7 +437,7 @@ where
                 }
             }
         }
-        else if (!sorry.length)
+        else
             this.focus_main_proof_when_ready();
     },
 
@@ -1654,18 +1654,25 @@ where
         async load_proof(module) {
             var proofs = await form_post('request/proof', { module });
             this._proofFetched = true;
+            var filled = false;
+            if (proofs?.length) {
+                // Given and imply have painted. Fill proof on the next frame.
+                await new Promise((resolve) => requestAnimationFrame(resolve));
+                for (var [i, proof] of enumerate(proofs)) {
+                    if (proof && this.lemma[i]) {
+                        this.lemma[i].proof = proof;
+                        filled = true;
+                    }
+                }
+                this.refresh = true;
+            }
+            // Proof lean is on the page. Echo fills the missing proof latex.
+            // A refreshed lightweight MySQL row can store `proof: null`, leaving
+            // request/proof with nothing to fill; rebuild it on demand with Echo.
+            if ((!filled || this.lemma.any(lemma => this.heed_update(lemma))) && !getParameterByName('new'))
+                this.echo(module).catch(err => console.error('[echo]', err));
             if (!proofs?.length)
                 return;
-            // Given and imply have painted. Fill proof on the next frame.
-            await new Promise((resolve) => requestAnimationFrame(resolve));
-            for (var [i, proof] of enumerate(proofs)) {
-                if (proof && this.lemma[i])
-                    this.lemma[i].proof = proof;
-            }
-            this.refresh = true;
-            // Proof lean is on the page. Echo fills the missing proof latex.
-            if (this.lemma.any(lemma => this.heed_update(lemma)) && !getParameterByName('new'))
-                this.echo(module).catch(err => console.error('[echo]', err));
             this.$nextTick(() => {
                 requestAnimationFrame(() => {
                     if (location.hash)
@@ -1702,7 +1709,9 @@ where
             var i = this.lemma.findIndex(lemma => lemma.name == 'main');
             if (i < 0)
                 i = 0;
+            var lemmaEl = this.$el?.querySelectorAll?.('div.lemma')?.[i];
             var proofLean = getitem(this.renderLean, i, 'proof');
+            var editor = null;
             if (proofLean) {
                 var attr = proofLean.by ? 'by' : (proofLean.calc ? 'calc' : null);
                 var step = attr ? proofLean[attr][0] : proofLean[0];
@@ -1710,26 +1719,45 @@ where
                 if (!cm)
                     return false;
                 cm.setCursor(0, 0);
-                cm.focus();
-                return true;
-            }
-            // Proof is collapsed: keep default focus on the main lemma and
-            // bring its visible editor into view without fetching proof.
-            var lemmaEl = this.$el?.querySelectorAll?.('div.lemma')?.[i];
-            if (!lemmaEl)
-                return false;
-            var editor = document.activeElement?.closest?.('.cm-editor');
-            if (!editor || !lemmaEl.contains(editor)) {
-                var editors = lemmaEl.querySelectorAll('.cm-editor');
-                editor = editors.length ? editors[editors.length - 1] : null;
-                if (!editor && !this.$el.querySelector('.cm-editor'))
-                    return false;
+                editor = cm.getWrapperElement?.() || lemmaEl?.querySelector('.cm-editor') || null;
                 var content = editor?.querySelector('.cm-content');
                 if (content && typeof content.focus === 'function')
                     content.focus({ preventScroll: true });
+                else
+                    cm.focus();
             }
-            var target = editor || lemmaEl.querySelector('button.transparent') || lemmaEl;
-            target.scrollIntoView({ block: 'center', inline: 'nearest' });
+            else {
+                if (!lemmaEl)
+                    return false;
+                var activeEditor = document.activeElement?.closest?.('.cm-editor');
+                if (activeEditor && lemmaEl.contains(activeEditor)) {
+                    editor = activeEditor;
+                }
+                else {
+                    var editors = lemmaEl.querySelectorAll('.cm-editor');
+                    editor = editors.length ? editors[editors.length - 1] : null;
+                    if (!editor)
+                        return false;
+                    var content = editor.querySelector('.cm-content');
+                    if (content && typeof content.focus === 'function')
+                        content.focus({ preventScroll: true });
+                }
+            }
+            if (!editor)
+                editor = lemmaEl?.querySelector('button.transparent') || lemmaEl;
+            if (!editor)
+                return false;
+            // Focus first (without scrolling), then bring the focused editor into view.
+            var scrollIntoView = () => {
+                if (editor.isConnected)
+                    editor.scrollIntoView({ block: 'center', inline: 'nearest' });
+            };
+            scrollIntoView();
+            // Re-center after the next layout frame in case fonts/editors finish laying out.
+            requestAnimationFrame(() => {
+                if (document.activeElement && editor.contains(document.activeElement))
+                    scrollIntoView();
+            });
             return true;
         },
 
@@ -1737,7 +1765,7 @@ where
             this.$nextTick(() => {
                 if (this.focus_main_proof())
                     return;
-                if (tries < 60)
+                if (tries < 180)
                     requestAnimationFrame(() => this.focus_main_proof_when_ready(tries + 1));
             });
         },

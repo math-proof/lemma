@@ -1,4 +1,4 @@
-import Lemma.Complex.Eq.of.Re.Im
+import Lemma.Complex.Eq.Eq_Im.Eq_Re
 open Complex
 
 
@@ -22,11 +22,11 @@ private lemma main
     simp [h]
   ·
     intro ⟨h_Re, h_Im⟩
-    apply Eq.of.Re.Im <;>
+    apply Eq.Eq_Im.Eq_Re <;>
     ·
       simp
       assumption
 
 
 -- created on 2018-06-11
--- updated on 2026-08-18
+-- updated on 2026-12-17

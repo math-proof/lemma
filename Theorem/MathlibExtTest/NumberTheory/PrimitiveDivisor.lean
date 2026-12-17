@@ -3,7 +3,7 @@ module
 
 public import Mathlib.Data.Nat.Prime.Basic
 public import Def.NumberTheory.PrimitiveDivisor
-public import Theorem.Nat.PrimitiveDivisor
+public import Lemma.Nat.PrimitiveDivisor
 public import Def.MathlibExtTest.NumberTheory.PrimitiveDivisor
 
 public section

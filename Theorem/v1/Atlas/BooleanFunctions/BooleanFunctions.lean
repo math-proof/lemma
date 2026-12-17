@@ -24,7 +24,7 @@ public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Invariance
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Juntas
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Lemma26Lec10
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.LindebergHybrid
-public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.Monotone
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.MonotoneFourier
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.MultilinearExtension
 public import Theorem.Bool.Atlas.v1.BooleanFunctions.code.NoiseSensitivity

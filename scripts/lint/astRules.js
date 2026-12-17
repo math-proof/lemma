@@ -21,6 +21,7 @@ AST_RULES.add('fin-append-infix');
 AST_RULES.add('proof-binop-newline');
 AST_RULES.add('if-decide');
 AST_RULES.add('unused-tactic-option');
+AST_RULES.add('tactic-intro-underscores');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -1371,6 +1372,12 @@ function parenRedundantPow(ctx, node) {
  * parse (`(μ * Δx) * (∂[t, t] u t x)` → `μ * Δx * ∂[t, t] u t x`).
  *
  * - Parent is a binary `LeanArithmetic` (`*`, `/`, `+`, `-`, `^`, …).
+ * - Also handles a direct endpoint of a slice colon chain (`A[((e)):n]`,
+ *   `A[lo:((e)):step]`, comma-index slices): re-parse the slice index with the pair removed
+ *   and drop it only when the AST shape is unchanged. `.toNat` / GetElem bases have
+ *   `LeanProperty` / `LeanGet` parents and keep their parentheses.
+ * - Also handles the whole arithmetic RHS of a `let` binding (`let x := ((e))`):
+ *   re-parse the enclosing `let` with the pair removed and require the same tree shape.
  * - Skip ascriptions `(e : τ)`, tuples, `·` sections (`latexParenRequired`).
  * - Child arithmetic with strictly higher priority: both sides (`(a * b) + c`, `a + (b * c)`).
  * - Same priority, left-assoc (`*`/`/`/`+`/`-`): only the LHS (`(a * b) * c`; not `a * (b * c)`).
@@ -1517,10 +1524,45 @@ function parenRedundantBinder(ctx, node) {
         2);
 }
 
+/**
+ * Is `colon` a slice index colon (`A[lo:hi]`, `A[lo:hi:step]`, `A[i, lo:hi]`,
+ * or an explicit-bounds quote), as opposed to a type ascription?
+ */
+function isSliceIndexColon(colon) {
+    const {
+        LeanColon, LeanGet, LeanGetElemQuote,
+        LeanArgsCommaSeparated, LeanArgsCommaNewLineSeparated,
+    } = Lean.classes;
+    let top = colon;
+    while (top.parent instanceof LeanColon && top.parent.lhs === top) top = top.parent;
+    const p = top.parent;
+    const holdsIndex = (holder, index) =>
+        (holder instanceof LeanGet && holder.rhs === index) ||
+        (LeanGetElemQuote && holder instanceof LeanGetElemQuote && holder.args?.[1] === index);
+    if (holdsIndex(p, top)) return true;
+    return (p instanceof LeanArgsCommaSeparated || p instanceof LeanArgsCommaNewLineSeparated) &&
+        p.args.includes(top) && holdsIndex(p.parent, p);
+}
+
+/** Reprint a slice-colon chain with one endpoint replaced. */
+function sliceColonWithReplacement(top, parent, node, replacement) {
+    const { LeanColon } = Lean.classes;
+    if (top === parent) {
+        const lhs = parent.lhs === node ? replacement : String(parent.lhs);
+        const rhs = parent.rhs === node ? replacement : String(parent.rhs);
+        return `${lhs}:${rhs}`;
+    }
+    if (top instanceof LeanColon) {
+        return `${sliceColonWithReplacement(top.lhs, parent, node, replacement)}:${String(top.rhs)}`;
+    }
+    return String(top);
+}
+
 function parenRedundantArith(ctx, node, parseEditedTerm) {
     const {
         LeanParenthesis, LeanArithmetic, LeanBigOperator, LeanDiv, LeanColon,
-        Lean_sqrt, LeanPow, LeanUnaryArithmeticPost, LeanNeg, LeanPlus,
+        LeanGet, LeanAssign, LeanLet, Lean_sqrt, LeanPow, LeanUnaryArithmeticPost,
+        LeanNeg, LeanPlus,
     } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
     const arg = node.arg;
@@ -1556,6 +1598,48 @@ function parenRedundantArith(ctx, node, parseEditedTerm) {
     // the parser's arithmetic insert below, so keep the parens (also covers `(fun y => f y) - g`).
     const head = unwrapParens(arg);
     if (head && ASCRIPTION_KEEP_PARENS.has(head.constructor?.name || '')) return;
+    // Slice endpoints: `A[((a - b) ⊔ c):n]` → `A[(a - b) ⊔ c:n]`. Only a direct endpoint
+    // of a slice colon chain is considered; `.toNat` / GetElem bases have a `LeanProperty`
+    // / `LeanGet` parent and keep their parentheses.
+    if (parent instanceof LeanColon && (parent.lhs === node || parent.rhs === node) && isSliceIndexColon(parent)) {
+        let top = parent;
+        while (top.parent instanceof LeanColon && top.parent.lhs === top) top = top.parent;
+        const parseIndex = (text) => {
+            const parsed = parseEditedTerm(`__lint_slice__[${text}]`);
+            return parsed instanceof LeanGet ? parsed.rhs ?? null : null;
+        };
+        const text = sliceColonWithReplacement(top, parent, node, String(arg));
+        const parsed = parseIndex(text);
+        if (!parsed || !sameShape(top, parsed)) return;
+        const before = String(node).replace(/\s+/g, ' ').trim();
+        const after = String(arg).replace(/\s+/g, ' ').trim();
+        const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
+        ctx.warnAst('paren-redundant-arith', node,
+            `\`${show(before)}\` → \`${show(after)}\`: parentheses around a slice endpoint are redundant`,
+            1, null, null, { fix: { text: String(node), mode: 'outer' } });
+        return;
+    }
+    // Let-binding values: `let β ... := (((a - b) ⊔ c))` → `let β ... := ((a - b) ⊔ c)`.
+    // Only a whole `let` RHS is considered; `.toNat` / property / GetElem bases have a
+    // `LeanProperty` / `LeanGet` parent and keep their parentheses.
+    if (parent instanceof LeanAssign && parent.rhs === node && parent.parent instanceof LeanLet) {
+        if (!(head instanceof LeanArithmetic)) return;
+        const owner = parent.parent;
+        const ownerText = String(owner);
+        const nodeText = String(node);
+        const at = ownerText.lastIndexOf(nodeText);
+        if (at < 0) return;
+        const replacement = `${ownerText.slice(0, at)}${String(arg)}${ownerText.slice(at + nodeText.length)}`;
+        const parsed = parseEditedTerm(replacement);
+        if (!parsed || !sameShape(owner, parsed)) return;
+        const before = nodeText.replace(/\s+/g, ' ').trim();
+        const after = String(arg).replace(/\s+/g, ' ').trim();
+        const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
+        ctx.warnAst('paren-redundant-arith', node,
+            `\`${show(before)}\` → \`${show(after)}\`: parentheses around a let value are redundant`,
+            1, null, null, { fix: { text: nodeText, mode: 'outer' } });
+        return;
+    }
     if (!(parent instanceof LeanArithmetic)) return;
     // Parser priority 72 makes `×` look tighter than `+`/`*`. Lean's `×` is
     // `infixr:35`. Parentheses around a product stay when the parent is some
@@ -1616,16 +1700,27 @@ function parenRedundantArith(ctx, node, parseEditedTerm) {
 }
 
 /**
- * `((expr) : Type)` → `(expr : Type)`: the ascribed value is already parenthesized by the
- * ascription, so the inner pair is redundant. Conservative: the parens are only dropped when
- * re-parsing `(value : type)` reproduces the very same ascription, and the value is not a form
+ * `((expr) : Type)` → `(expr : Type)` and `((expr : Type))` → `(expr : Type)`:
+ * parentheses around a fully parenthesized ascription are redundant. Conservative:
+ * for the inner-value case the parens are only dropped when re-parsing
+ * `(value : type)` reproduces the very same ascription, and the value is not a form
  * whose parens are load-bearing (lambda, `if`, `by`, tuple, structure literal, nested ascription,
  * match, `let`, `do`, `calc`, …). `(((e)) : T)` drops every inner pair. Not an AGENTS.md rule
- * (user request via Real / Softmax).
+ * (user request via Real / Softmax, Matrix).
  */
 function parenRedundantAscription(ctx, node, parseEditedTerm) {
     const { LeanParenthesis, LeanColon } = Lean.classes;
     if (!(node instanceof LeanParenthesis)) return;
+    if (node.arg instanceof LeanParenthesis && node.arg.arg instanceof LeanColon) {
+        if (typeof node.latexParenRequired === 'function' && node.latexParenRequired()) return;
+        const before = String(node);
+        const after = String(node.arg);
+        const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
+        ctx.warnAst('paren-redundant-ascription', node,
+            `\`${show(before)}\` → \`${show(after)}\`: outer parentheses around a type ascription are redundant`,
+            1, null, null, { fix: { text: before, mode: 'outer' } });
+        return;
+    }
     const colon = node.arg;
     if (!(colon instanceof LeanColon)) return;
     const inner = colon.lhs;
@@ -1878,7 +1973,7 @@ function sumPatternBindings(value, type) {
  * therefore never flagged. Not an AGENTS.md rule (user request).
  */
 function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
-    if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by echo.js
+    if (/\.echo\.lean$/.test(String(ctx.file ?? ''))) return; // generated by render.js --echo
     const {
         LeanAssign, LeanColon, LeanArgsSpaceSeparated, LeanProperty, LeanToken, LeanGet,
         LeanBigOperator, Lean_forall, Lean_exists, Lean_fun, LeanLet, LeanHave, LeanRightarrow, LeanTactic,
@@ -2225,7 +2320,8 @@ function proofStructure(ctx, tree) {
     const wantByExact = on('by-exact');
     const wantTerm = on('term-mode-exact');
     const wantJoint = on('joint-random-symbol');
-    if (!(wantRcases || wantCases || wantByCalc || wantCalcBr || wantFrom || wantByExact || wantTerm || wantJoint)) return;
+    const wantIntro = on('tactic-intro-underscores');
+    if (!(wantRcases || wantCases || wantByCalc || wantCalcBr || wantFrom || wantByExact || wantTerm || wantJoint || wantIntro)) return;
     const {
         LeanTactic, LeanBy, LeanCalc, LeanParenthesis, LeanBracket, LeanSequentialTacticCombinator,
         LeanFrom, LeanStatements, LeanArgsSemicolonSeparated, LeanArgsSpaceSeparated, LeanToken,
@@ -2263,6 +2359,16 @@ function proofStructure(ctx, tree) {
         }
         if (wantCases && n instanceof LeanTactic && n.tacticName === 'by_cases' && !seqAfter(n)) {
             warn('tactic-by-cases', n, 'by_cases', 'use `if h : p then … else …` instead of `by_cases h : p`');
+        }
+        if (wantIntro && n instanceof LeanTactic && n.tacticName === 'intro') {
+            const arg = n.arg ?? n.args?.[0];
+            const args = arg instanceof LeanArgsSpaceSeparated
+                ? (arg.args || []).filter((a) => a && !isTrivia(a))
+                : [arg];
+            if (args.length >= 2 && args.every((a) => a instanceof LeanToken && a.text === '_')) {
+                warn('tactic-intro-underscores', n, 'intro',
+                    'multiple anonymous `intro _` arguments can be simplified to `intros` (when introducing all remaining binders)');
+            }
         }
         if (n instanceof LeanCalc) {
             if (wantByCalc && byThenCalc(n))

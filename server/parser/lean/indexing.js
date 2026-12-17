@@ -45,22 +45,26 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     }
 
     collectGetElemChain({ sliceBoundary = false } = {}) {
+        return LeanGet.collectGetElemChain(this, { sliceBoundary });
+    }
+
+    static collectGetElemChain(root, { sliceBoundary = false } = {}) {
         const indices = [];
-        let node = /** @type {Lean} */ (this);
+        let node = root;
         for (;;) {
             if (node instanceof LeanGet) {
                 // Keep the Get node carrying the slice as `base`, so the outer
                 // indices render as a second subscript on the sliced expression.
                 // `toJSON` uses the same boundary for its fingerprint. Other parser
                 // decisions keep the historical whole-chain collection.
-                if (sliceBoundary && node !== this && LeanGet.isSliceIndex(node.rhs)) break;
+                if (sliceBoundary && node !== root && LeanGet.isSliceIndex(node.rhs)) break;
                 indices.unshift(node.rhs);
                 node = node.lhs;
                 continue;
             }
             const quote = LeanGet.getElemQuoteOf(node);
             if (!quote) break;
-            if (sliceBoundary && LeanGet.isSliceIndex(quote.args[1])) break;
+            if (sliceBoundary && node !== root && LeanGet.isSliceIndex(quote.args[1])) break;
             indices.unshift(quote.args[1]);
             node = quote.args[0];
         }
@@ -72,9 +76,14 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
      * `lhs` of the outer Get. Such a boundary node owns its own subscript; an
      * ordinary inner `R[i]` leaves all indices to the outermost node.
      */
+    static isLatexChainRoot(node) {
+        const parent = node.parent;
+        if (!(parent instanceof LeanGet) && !(parent instanceof L.LeanGetElemQuote)) return true;
+        return LeanGet.collectGetElemChain(parent, { sliceBoundary: true }).base === node;
+    }
+
     isLatexChainRoot() {
-        if (!(this.parent instanceof LeanGet)) return true;
-        return this.parent.collectGetElemChain({ sliceBoundary: true }).base === this;
+        return LeanGet.isLatexChainRoot(this);
     }
 
     /**
@@ -102,11 +111,12 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         return ix.toLatex(syntax);
     }
 
-    latexArgs(syntax) {
+    static chainLatexArgs(root, syntax) {
         // Nested segment of a longer chain: outer node owns multi-index LaTeX.
-        if (!this.isLatexChainRoot()) return super.latexArgs(syntax);
+        if (!LeanGet.isLatexChainRoot(root))
+            return [root.args[0].toLatex(syntax), root.args[1].toLatex(syntax)];
 
-        const {base, indices} = this.collectGetElemChain({ sliceBoundary: true });
+        const {base, indices} = LeanGet.collectGetElemChain(root, { sliceBoundary: true });
         if (base instanceof L.LeanToken && base.text === '𝔼') {
             return [
                 base.toLatex(syntax),
@@ -120,7 +130,6 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         const condExp = indices.length === 1 ? LeanGet.condExpLatex(indices[0], syntax) : null;
         if (condExp) return [base.toLatex(syntax), ...condExp];
         const indexParts = indices.map((ix) => ix.toLatex(syntax));
-        const indexLatex = indexParts.join(', ');
 
         if (base instanceof L.LeanProperty && base.rhs instanceof L.LeanToken) {
             const fmt = base.latexFormat();
@@ -130,9 +139,13 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
 
         if (indices.length >= 2) return [base.toLatex(syntax), ...indexParts];
 
-        const spec = this.propertyGetElemLatex(syntax, this.rhs.toLatex(syntax));
+        const spec = root.propertyGetElemLatex(syntax, indices[0].toLatex(syntax));
         if (spec) return spec.args;
-        return super.latexArgs(syntax);
+        return [root.args[0].toLatex(syntax), indices[0].toLatex(syntax)];
+    }
+
+    latexArgs(syntax) {
+        return LeanGet.chainLatexArgs(this, syntax);
     }
 
     /**
@@ -158,10 +171,10 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
         return null;
     }
 
-    latexFormat() {
-        if (!this.isLatexChainRoot()) return '{%s}_{%s}';
+    static chainLatexFormat(root) {
+        if (!LeanGet.isLatexChainRoot(root)) return '{%s}_{%s}';
 
-        const {base, indices} = this.collectGetElemChain({ sliceBoundary: true });
+        const {base, indices} = LeanGet.collectGetElemChain(root, { sliceBoundary: true });
         // `μ[|s]` — conditional measure `cond μ s`
         const limitsOp = LeanGet.limitsOperator(base, indices);
         // `\foo^{-1}\limits_{i}` / `\mathop{\foo^{-1}}\limits_{i}` promote `^{-1}` to an
@@ -194,9 +207,13 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
             return `{%s}_{${indices.map(() => '%s').join(', ')}}`;
         }
 
-        const spec = this.propertyGetElemLatex(null, '');
+        const spec = root.propertyGetElemLatex(null, '');
         if (spec) return spec.format;
         return '{%s}_{%s}';
+    }
+
+    latexFormat() {
+        return LeanGet.chainLatexFormat(this);
     }
 
     strFormat() {
@@ -204,41 +221,26 @@ export class LeanGet extends LeanGetElemBaseBinary(LeanBinary) {
     }
 
     /**
-     * Path fingerprint normalization: `R[i][j]` and `R[i, j]` are the same
-     * two-dimensional access. Emit `Get(R, i, j)` for both, flattening the
-     * cascaded chain and direct comma index groups. A parenthesized tuple
-     * remains one index because its node is not a comma-separated group.
+     * Path fingerprint normalization: `R[i][j]`, `R[i, j]`, and explicit-bounds
+     * equivalents are the same two-dimensional access. Emit `Get(R, i, j)`
+     * for all of them, flattening the cascaded chain and comma index groups.
+     * A parenthesized tuple remains one index because its node is not a
+     * comma-separated group; slices stay boundaries.
      */
-    toJSON(ctx = { leaves: new Map() }) {
-        const expanded = (index) =>
+    static getElemJSON(root, ctx = { leaves: new Map() }) {
+        const {base, indices} = LeanGet.collectGetElemChain(root, {sliceBoundary: true});
+        const expanded = indices.flatMap((index) =>
             index instanceof L.LeanArgsCommaSeparated ||
             index instanceof L.LeanArgsCommaNewLineSeparated
                 ? index.args
-                : [index];
-
-        // Collect the chain only until an inner slice. `X[i][j]` and `X[i, j]`
-        // flatten, but `X[a:b][c]` must stay `Get(Get(X, Slice(a,b)), c)`:
-        // its second index applies to the sliced rows, unlike `X[a:b, c]`.
-        // A chain also continues through `v[i]'(proof)`, whose proof is
-        // ignored, just like `getElemQuoteOf` in `collectGetElemChain`.
-        const indices = [];
-        let node = this;
-        for (;;) {
-            if (node instanceof LeanGet) {
-                if (node !== this && LeanGet.isSliceIndex(node.rhs)) break;
-                indices.unshift(...expanded(node.rhs));
-                node = node.lhs;
-                continue;
-            }
-            const quote = LeanGet.getElemQuoteOf(node);
-            if (!quote) break;
-            if (LeanGet.isSliceIndex(quote.args[1])) break;
-            indices.unshift(...expanded(quote.args[1]));
-            node = quote.args[0];
-        }
+                : [index]);
         return {
-            Get: [node.toJSON(ctx), ...indices.map((index) => index.toJSON(ctx))],
+            Get: [base.toJSON(ctx), ...expanded.map((index) => index.toJSON(ctx))],
         };
+    }
+
+    toJSON(ctx = { leaves: new Map() }) {
+        return LeanGet.getElemJSON(this, ctx);
     }
 }
 
@@ -293,17 +295,18 @@ export class LeanGetElemQuote extends LeanGetElemBase(LeanArgs) {
      * `v[i]'(proof)` is the explicit-bounds variant of `v[i]`: the third argument
      * only proves `i` is in range. LaTeX shows the same subscript as `v[i]` and
      * omits that proof, which would otherwise print as `v_{i'\ (by grind)}`.
+     * Cascaded chains share the outer subscript exactly as `LeanGet` does.
      */
+    collectGetElemChain({ sliceBoundary = false } = {}) {
+        return LeanGet.collectGetElemChain(this, { sliceBoundary });
+    }
+
     latexArgs(syntax) {
-        const spec = this.propertyGetElemLatex(syntax, this.args[1].toLatex(syntax));
-        if (spec) return spec.args;
-        return [this.args[0].toLatex(syntax), this.args[1].toLatex(syntax)];
+        return LeanGet.chainLatexArgs(this, syntax);
     }
 
     latexFormat() {
-        const spec = this.propertyGetElemLatex(null, '');
-        if (spec) return spec.format;
-        return '{%s}_{%s}';
+        return LeanGet.chainLatexFormat(this);
     }
 
     strFormat() {
@@ -312,9 +315,10 @@ export class LeanGetElemQuote extends LeanGetElemBase(LeanArgs) {
 
     /**
      * `v[i]'(proof)` fingerprints as the ordinary access `v[i]`: the range proof
-     * is an implementation detail, so `args[2]` is omitted.
+     * is an implementation detail, so `args[2]` is omitted and cascaded accesses
+     * share `LeanGet`'s flattening.
      */
     toJSON(ctx = { leaves: new Map() }) {
-        return { Get: [this.args[0].toJSON(ctx), this.args[1].toJSON(ctx)] };
+        return LeanGet.getElemJSON(this, ctx);
     }
 }

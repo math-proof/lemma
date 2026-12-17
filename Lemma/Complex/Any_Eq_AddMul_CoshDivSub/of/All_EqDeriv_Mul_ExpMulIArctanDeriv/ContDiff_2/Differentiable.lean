@@ -1,15 +1,6 @@
-import Mathlib.Analysis.Calculus.ContDiff.Basic
-import Mathlib.Analysis.Calculus.ContDiff.Deriv
-import Mathlib.Analysis.Calculus.Deriv.Basic
-import Mathlib.Analysis.Calculus.Deriv.Add
-import Mathlib.Analysis.Calculus.Deriv.Mul
-import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.SpecialFunctions.Arsinh
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
-import Lemma.Complex.Any_All_Eq_Mul_SqrtAdd1SquareDeriv.of.All_EqDeriv_Mul_ExpMulIArctanDeriv.ContDiff_2.Differentiable
+import Lemma.Complex.Any.All_EqDeriv_Mul_ExpMulIArctan_Mul_MulMul_SqrtAdd1SquareDeriv.ContDiffReal2.DifferentiableReal
+import Notation.Algebra.Power
 open Complex
 
 
@@ -28,22 +19,22 @@ private lemma main
   {μ g : ℝ⁺}
   {T y : ℝ → ℝ}
 -- given
-  (hT : Differentiable ℝ T)
-  (hy : ContDiff ℝ 2 y)
+  (h_T : Differentiable ℝ T)
+  (h_y : ContDiff ℝ 2 y)
   (h_force : ∀ x,
     ∂[x] (T x * exp (I * (∂[x] y x).arctan)) =
-      I * (μ * √(1 + (∂[x] y x) ^ 2) * g)) :
+      I * (μ * √(1 + (∂[x] y x)²) * g)) :
 -- imply
   ∃ H x₀ b : ℝ,
     let a := H / (μ * g)
     y = fun x => a * Real.cosh ((x - x₀) / a) + b := by
 -- proof
   obtain ⟨H, hode⟩ :=
-    Any_All_Eq_Mul_SqrtAdd1SquareDeriv.of.All_EqDeriv_Mul_ExpMulIArctanDeriv.ContDiff_2.Differentiable
-      hT hy h_force
+    Any.All_EqDeriv_Mul_ExpMulIArctan_Mul_MulMul_SqrtAdd1SquareDeriv.ContDiffReal2.DifferentiableReal
+      h_T h_y h_force
   set a : ℝ := H / (μ * g)
-  have hy1 : Differentiable ℝ y := hy.differentiable (by decide)
-  have hy1' : Differentiable ℝ (deriv y) := hy.differentiable_deriv_two
+  have h_y1 : Differentiable ℝ y := h_y.differentiable (by decide)
+  have h_y1' : Differentiable ℝ (deriv y) := h_y.differentiable_deriv_two
   have ha0 : a ≠ 0 := by
     intro ha
     have hode0 : ∀ x, deriv (deriv y) x = 0 := by
@@ -51,8 +42,8 @@ private lemma main
       have hinv : a⁻¹ = 0 := inv_eq_zero.mpr ha
       have hx := hode x
       simpa [a, hinv, show ∂[x, x] y x = deriv (deriv y) x from rfl] using hx
-    have hyconst : ∀ x, deriv y x = deriv y 0 := fun x =>
-      is_const_of_deriv_eq_zero hy1' hode0 x 0
+    have h_yconst : ∀ x, deriv y x = deriv y 0 := fun x =>
+      is_const_of_deriv_eq_zero h_y1' hode0 x 0
     set u : ℝ := deriv y 0
     set c : ℂ := exp (I * Real.arctan u)
     have hcos_ne : Real.cos (Real.arctan u) ≠ 0 := by
@@ -60,10 +51,10 @@ private lemma main
       refine div_ne_zero one_ne_zero ?_
       exact (Real.sqrt_pos.2 (lt_of_lt_of_le zero_lt_one
         (le_add_of_nonneg_right (sq_nonneg _)))).ne'
-    have hspos : 0 < √(1 + u ^ 2) :=
+    have hspos : 0 < √(1 + u²) :=
       Real.sqrt_pos.2 (lt_of_lt_of_le zero_lt_one
         (le_add_of_nonneg_right (sq_nonneg _)))
-    have him_ne : μ * √(1 + u ^ 2) * g ≠ 0 :=
+    have him_ne : μ * √(1 + u²) * g ≠ 0 :=
       mul_ne_zero (mul_ne_zero (ne_of_gt μ.property) hspos.ne') (ne_of_gt g.property)
     have hc : c =
         ↑(Real.cos (Real.arctan u)) + ↑(Real.sin (Real.arctan u)) * I := by
@@ -73,41 +64,39 @@ private lemma main
     have hfun : (fun ξ => (T ξ : ℂ) * exp (I * (∂[ξ] y ξ).arctan)) =
         fun ξ => (T ξ : ℂ) * c := by
       funext ξ
-      have hξ : ∂[ξ] y ξ = u := by simpa [u] using hyconst ξ
+      have hξ : ∂[ξ] y ξ = u := by simpa [u] using h_yconst ξ
       simp [c, hξ]
     have hderiv : deriv (fun ξ => (T ξ : ℂ) * c) 0 =
-        I * ↑(μ * √(1 + u ^ 2) * g) := by
+        I * ↑(μ * √(1 + u²) * g) := by
       have h0 := h_force 0
       simpa [hfun, u] using h0
     have hmul : deriv (fun ξ : ℝ => (T ξ : ℂ) * c) (0 : ℝ) =
         ↑(deriv T (0 : ℝ)) * c := by
-      have hTc : HasDerivAt (fun ξ => (T ξ : ℂ)) ↑(deriv T 0) 0 :=
-        (hT 0).hasDerivAt.ofReal_comp
-      simpa using (hTc.mul_const c).deriv
-    have hlin : ↑(deriv T 0) * c = I * ↑(μ * √(1 + u ^ 2) * g) := by
+      have h_Tc : HasDerivAt (fun ξ => (T ξ : ℂ)) ↑(deriv T 0) 0 :=
+        (h_T 0).hasDerivAt.ofReal_comp
+      simpa using (h_Tc.mul_const c).deriv
+    have hlin : ↑(deriv T 0) * c = I * ↑(μ * √(1 + u²) * g) := by
       rw [← hmul]
       simpa using hderiv
-    have hlin' : ↑(deriv T 0) *
-        (↑(Real.cos (Real.arctan u)) + ↑(Real.sin (Real.arctan u)) * I) =
-        I * ↑(μ * √(1 + u ^ 2) * g) := by
+    have hlin' : ↑(deriv T 0) * (↑(Real.cos (Real.arctan u)) + ↑(Real.sin (Real.arctan u)) * I) = I * ↑(μ * √(1 + u²) * g) := by
       simpa [hc] using hlin
     have hre : deriv T 0 * Real.cos (Real.arctan u) = 0 := by
       have h := congrArg re hlin'
       simp only [mul_add, add_re, mul_re, I_re, I_im, ofReal_re, ofReal_im] at h
       simpa using h
     have him : deriv T 0 * Real.sin (Real.arctan u) =
-        μ * √(1 + u ^ 2) * g := by
+        μ * √(1 + u²) * g := by
       have h := congrArg im hlin'
       simp only [mul_add, add_im, mul_im, I_re, I_im, ofReal_re, ofReal_im] at h
       simpa using h
-    have hT0 : deriv T 0 = 0 := by
+    have h_T0 : deriv T 0 = 0 := by
       apply mul_right_cancel₀ hcos_ne
       simpa using hre
     apply him_ne
-    rw [← him, hT0]
+    rw [← him, h_T0]
     ring
   have hode_deriv : ∀ x, deriv (deriv y) x =
-      a⁻¹ * √(1 + (deriv y x) ^ 2) := by
+      a⁻¹ * √(1 + (deriv y x)²) := by
     intro x
     simpa [a, show ∂[x, x] y x = deriv (fun x => deriv y x) x from rfl] using hode x
   set v : ℝ → ℝ := deriv y
@@ -119,7 +108,7 @@ private lemma main
       simpa [div_eq_mul_inv] using (hasDerivAt_id x).mul_const a⁻¹
     have hars : HasDerivAt (fun ξ => Real.arsinh (v ξ))
       ((√(1 + v x ^ 2))⁻¹ * ∂[x] v x) x := by
-      convert (Real.hasDerivAt_arsinh (v x)).comp x (hy1' x).hasDerivAt with t
+      convert (Real.hasDerivAt_arsinh (v x)).comp x (h_y1' x).hasDerivAt with t
       rfl
     have hsub := hars.sub hdiv
     convert hsub.congr_deriv _ using 0
@@ -149,7 +138,7 @@ private lemma main
   set z : ℝ → ℝ := fun x => y x - a * Real.cosh ((x - x₀) / a)
   have hz' : ∀ x, HasDerivAt z 0 x := by
     intro x
-    have hyx : HasDerivAt y (v x) x := (hy1 x).hasDerivAt
+    have h_yx : HasDerivAt y (v x) x := (h_y1 x).hasDerivAt
     have hdiv : HasDerivAt (fun ξ => (ξ - x₀) / a) a⁻¹ x := by
       simpa [div_eq_mul_inv, sub_eq_add_neg] using
         ((hasDerivAt_id x).sub (hasDerivAt_const x x₀)).mul_const a⁻¹
@@ -164,7 +153,7 @@ private lemma main
       (Real.sinh ((x - x₀) / a)) x := by
       convert hA using 1
       field_simp [ha0]
-    have hsub := hyx.sub hA'
+    have hsub := h_yx.sub hA'
     convert hsub.congr_deriv _ using 0
     rw [hv x]
     ring
@@ -185,4 +174,4 @@ private lemma main
 
 
 -- created on 2026-11-05
--- updated on 2026-11-07
+-- updated on 2026-12-16

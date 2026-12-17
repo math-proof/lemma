@@ -1,7 +1,7 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.Basic
 public import Lemma.Finset.Adjacent
-public import Theorem.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
 public import Theorem.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.CoxeterProperties.Part2

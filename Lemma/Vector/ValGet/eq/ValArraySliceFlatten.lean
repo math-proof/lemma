@@ -1,8 +1,8 @@
 import Lemma.Vector.EqCons_Tail
 import Lemma.List.DropDrop.eq.Drop_Add
-import Lemma.Bool.UFn.of.Eq
+import Lemma.Nat.Eq.Eq.UFn
 import Lemma.Nat.EqMin_SubMulS
-open Vector List Bool
+open Vector List Bool Nat
 
 
 @[path]
@@ -51,7 +51,7 @@ private lemma main
         simp
       rw [h_Cons]
       have h_v := Eq_Cons_Tail v
-      have h_v := UFn.of.Eq h_v List.Vector.toList
+      have h_v := Eq.Eq.UFn h_v List.Vector.toList
       erw [h_v]
       simp only [GetElem.getElem] at ih ⊢
       rw [ih]
@@ -74,10 +74,11 @@ private lemma Fun
   simp only [Function.val]
   rw [List.ofFn_congr h, List.ofFn_inj]
   funext j
-  have h_k : (⟨↑i * n + ↑j, by
-      have := i.isLt
-      have := j.isLt
-      nlinarith⟩ : Fin (m * n)) = finProdFinEquiv (i, j) := by
+  have h_bound : ↑i * n + ↑j < m * n := by
+    have := i.isLt
+    have := j.isLt
+    nlinarith
+  have h_k : (⟨↑i * n + ↑j, h_bound⟩ : Fin (m * n)) = finProdFinEquiv (i, j) := by
     apply Fin.ext
     simp [finProdFinEquiv]
     ring
@@ -85,4 +86,4 @@ private lemma Fun
 
 
 -- created on 2025-05-08
--- updated on 2026-12-05
+-- updated on 2026-12-15

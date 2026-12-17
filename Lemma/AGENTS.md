@@ -7,9 +7,11 @@ scripts to run:
   compile the lemma and report Lean errors
 - node scripts/lint.js
   issue style warnings `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")` for the style rules the compiler checks (layout, binder order, sections, tactics, dates, `open`, attribute docstrings). Fix every warning and re-run until none remain; only leave one if it is a false positive, and name its rule id in your summary. Warnings never fail linting.
-- node scripts/echo.js
-  - build inverted index and latex fingerprint in MySQL for lean2latex searching. 
-  - edit the algorithm-generated *.echo.lean only for debugging. 
+- node scripts/render.js
+  - default lightweight render: writes the MySQL lemma row with imports and given/imply LaTeX, leaves proofs null.
+  - with --echo option
+    - full Echo render for proof LaTeX/structs and proof fingerprints (also builds the inverted index and latex fingerprint in MySQL for lean2latex searching).
+    - edit the algorithm-generated *.echo.lean only for debugging.
 - node scripts/prune_import.js
   simplify `import` statements
 - node scripts/docstring.js

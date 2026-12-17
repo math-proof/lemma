@@ -1,5 +1,5 @@
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
-import Def.Data.Tensor.Prod
+import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Tensor.MulShape.comm
 import Lemma.Vector.GetVal.eq.Get.of.Lt.Lt
 import Lemma.Tensor.ValDataMul.eq.Nil.of.EqProdMulShape_0
@@ -59,6 +59,31 @@ private lemma main
     ·
       apply cast_heq
 
+@[path]
+private lemma ndarray
+  [CommMagma α]
+-- given
+  (A : NDArray α s)
+  (B : NDArray α s') :
+-- imply
+  A.mul B ≃ B.mul A := by
+-- proof
+  let hshape := MulShape.comm s s'
+  apply SEq.of.SEqDataS.Eq.ndarray hshape
+  refine SEq.of.All_EqGetS.Eq.fun (congrArg List.prod hshape) ?_
+  intro i
+  if hz : (mul_shape s s').prod = 0 then
+    exact Fin.elim0 (Fin.cast hz i)
+  else
+    simp only [NDArray.mul, hz, dite_false]
+    have hz' : (mul_shape s' s).prod ≠ 0 := by
+      rwa [← hshape]
+    simp only [hz', dite_false]
+    have hmax : s.length ⊔ s'.length = s'.length ⊔ s.length := max_comm _ _
+    have hout : mul_shape s s' = mul_shape s' s := hshape
+    simp only [hmax, hout]
+    exact _root_.mul_comm _ _
+
 
 -- created on 2026-09-06
--- updated on 2026-11-20
+-- updated on 2026-12-17

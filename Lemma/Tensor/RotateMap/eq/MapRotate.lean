@@ -1,3 +1,4 @@
+import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Vector.FlattenMap.eq.MapFlatten
 import Lemma.Vector.MapCast.as.Map.of.Eq
 import Lemma.Vector.SplitAtMap.eq.MapSplitAt
@@ -38,6 +39,9 @@ private lemma ndarray
       rw [Rotate.eq.AppendDrop__Take s d]
       simp [List.prod_append, k]
     apply congrArg NDArray.mk
+    unfold NDArray.map NDArray.rotate Function.transpose
+    dsimp only
+    simp only [_root_.cast_cast]
     change cast (congrArg (fun n => Fin n → β) hprod.symm)
         (Function.flatten fun j i => Function.splitAt (fun i => f (data i)) k i j) =
       (cast (congrArg (fun n => Fin n → α) hprod.symm)

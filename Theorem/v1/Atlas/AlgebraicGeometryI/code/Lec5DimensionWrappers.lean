@@ -9,7 +9,7 @@ LICENSE file in the root directory of this source tree.
 -/
 module
 
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionResults
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionResults
 set_option maxHeartbeats 400000
 
 public section

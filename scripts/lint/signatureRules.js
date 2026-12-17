@@ -929,7 +929,7 @@ export function signatureRules(ctx) {
         const preEnd = given ?? imply ?? (sig.colon ? sig.colon.line + 1 : d.end);
 
         // ---- NeZero + basic scalar: prefer [NeZero (n : ℕ)] over {n : ℕ} [NeZero n] ------------------------
-        // Standing Body rule via Real. Only the split style; fused `[NeZero (n : T)]` stays quiet.
+        // Standing Body rule via Real. Fused `[NeZero (n : T)]` is handled with mixed implicit lines below.
         // ASCII Nat/Int/Rat/Real/Complex match the same five types (suggestion uses Unicode).
         const BASIC_NEZERO = new Map([
             ['ℕ', 'ℕ'], ['Nat', 'ℕ'],
@@ -970,6 +970,85 @@ export function signatureRules(ctx) {
                 );
                 neZeroFusedInst.add(`${g.line}:${g.col}`);
             }
+        }
+
+        // ---- fused NeZero binder `[NeZero (d : ℕ)]` mixed with an implicit binder line -----------------------
+        // The fused binder introduces `d` itself, so `{n d_z l u d : ℕ} [NeZero (d : ℕ)] ...` drops `l u d`
+        // from the implicit group and puts the fused instances on a standalone line before `{n d_z : ℕ}`.
+        const neZeroTypedOf = (g) => {
+            if (g.kind !== 'instImplicit') return null;
+            const m = /^NeZero\s*\(\s*([\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*)\s*:\s*([\s\S]+)\)$/u
+                .exec(String(g.flat || g.type || '').trim());
+            return m ? { name: m[1], type: m[2].trim() } : null;
+        };
+        const preLines = new Map();
+        for (const g of groups) {
+            if (g.line >= preEnd) continue;
+            if (!preLines.has(g.line)) preLines.set(g.line, []);
+            preLines.get(g.line).push(g);
+        }
+        for (const [line, lineGroups] of preLines) {
+            const implicits = lineGroups.filter((g) =>
+                (g.kind === 'implicit' || g.kind === 'strictImplicit') && g.names.length);
+            if (!implicits.length || implicits.some((g) => g.deflt != null)) continue;
+            const fused = lineGroups.filter((g) => neZeroTypedOf(g));
+            if (!fused.length || lineGroups.some((g) => g.line !== g.endLine)) continue;
+            const rawLine = P.raw[line] ?? '';
+            const ordered = [...lineGroups].sort((a, b) => a.col - b.col);
+            let cursor = 0;
+            let pure = true;
+            for (const g of ordered) {
+                if (rawLine.slice(cursor, g.col).trim()) { pure = false; break; }
+                if (g.endCol < g.col) { pure = false; break; }
+                cursor = g.endCol + 1;
+            }
+            if (!pure || rawLine.slice(cursor).trim()) continue;
+
+            const fusedNames = fused.map((g) => neZeroTypedOf(g).name);
+            const keptByGroup = new Map();
+            const removed = [];
+            for (const g of implicits) {
+                const kept = g.names.filter((n) => !fusedNames.includes(n));
+                keptByGroup.set(g, kept);
+                for (const n of g.names) if (!kept.includes(n) && !removed.includes(n)) removed.push(n);
+            }
+            const hoisted = [];
+            const rest = [];
+            for (const g of ordered) {
+                if (neZeroTypedOf(g)) {
+                    hoisted.push(rawLine.slice(g.col, g.endCol + 1));
+                    continue;
+                }
+                if (keptByGroup.has(g)) {
+                    const kept = keptByGroup.get(g);
+                    if (!kept.length) continue;
+                    rest.push(kept.length === g.names.length
+                        ? rawLine.slice(g.col, g.endCol + 1)
+                        : `${g.open}${kept.join(' ')} : ${g.type}${closeOf(g.open)}`);
+                    continue;
+                }
+                rest.push(rawLine.slice(g.col, g.endCol + 1));
+            }
+            const hoistedText = hoisted.join(' ');
+            const restText = rest.join(' ');
+            const indent = rawLine.match(/^\s*/)[0];
+            const fixedLines = [
+                ...(hoisted.length ? [indent + hoistedText] : []),
+                ...(rest.length ? [indent + restText] : []),
+            ];
+            const firstFused = fused[0];
+            let msg = `fused \`[${firstFused.flat}]\` already binds \`${neZeroTypedOf(firstFused).name}\``;
+            if (removed.length) msg += `; omit \`${removed.join(' ')}\` from the implicit binder`;
+            msg += rest.length
+                ? ` and write \`${hoistedText}\` before \`${restText}\``
+                : ` and write \`${hoistedText}\``;
+            ctx.warn(
+                'binder-nezero-fuse',
+                line + 1,
+                ordered[0].col + 1,
+                msg,
+                { fix: { replace: { count: 1, lines: fixedLines } } },
+            );
         }
 
         const byLine = new Map();

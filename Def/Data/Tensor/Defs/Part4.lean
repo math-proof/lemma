@@ -3,7 +3,7 @@ module
 public import Batteries.Data.List.Lemmas
 public import Def.Data.Nat.Nat
 public import Def.Data.Tensor.Defs.Part3
-public import Lemma.Bool.UFn.of.Eq
+public import Lemma.Nat.Eq.Eq.UFn
 public import Lemma.Nat.MulMul.eq.Mul_Mul
 public import Lemma.Nat.Lt_Sub.of.LtAdd
 public import Lemma.Nat.LtMod.of.Gt_0

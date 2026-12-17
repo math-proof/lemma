@@ -21,7 +21,7 @@ public import Lemma.Nat.MulChooseS
 public import Lemma.Fin.MulMulMul4SquareCardRothLowIndices.le.CardRothBox.of.Gt_0.Gt_0.All_Gt_0
 public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothKroneckerBounded.LinearIndependent.Gt_1
 public import Lemma.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
-public import Lemma.Fin.Any_All_Eq_RothRidoutExponentAndAll_All_Le_RothRidoutExponentAndDvdProd_PowRothClearEval.of.All_DvdProd_Pow_Den.All_DvdProd_PowNum.NonemptySupport
+public import Lemma.MvPolynomial.Any_And_AndAll_Le_RothRidoutExponent.All_DvdProd_Pow.All_DvdProd_Pow.NonemptySupport
 public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
 public import Lemma.Fin.EqRothLastTail.of.RothMvIndexAdd_1
 public import Lemma.Fin.RothZeroBox.in.RothLowIndices.of.Lt_Div1'2.Gt_0
@@ -215,7 +215,7 @@ public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.Roth
 public import Lemma.Polynomial.Any_And_Le_AddNatDegree1AndAll_Eq_CoeffAndAll_LeNatDegreeAndLinearIndependentAndLinearIndependentAndEq_Sum_MulCMap.of.Ne_0
 public import Lemma.Real.RothDenProduct.le.RpowMul_Add1.of.All_LePowDen_RpowAdd1.Ge_0
 public import Lemma.Matrix.RothAuxCombination1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
-public import Lemma.Fin.AddMul_RothMvWeightMul_RothMvWeight_RothRidoutComplement.eq.Sum_AddDivMulDivMul_Sub.of.All_Le.RothMvIndex
+public import Lemma.Fin.AddMulS_RothMvWeight.eq.Sum_AddDivSMul.All_Le
 public import Lemma.Fin.RothDegreeBoundOver
 public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 public import Lemma.Real.MulPowS.le.RpowMulMulAdd_Mul.of.Le_MulMul.Le_RpowMul.Le_Rpow.Ge_0.Ge
@@ -254,7 +254,7 @@ public import Lemma.Fin.RothMvHasse_Sum.eq.Sum_RothMvHasse.of.RothMvIndex
 public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
 public import Lemma.Fin.InvolutiveRothFlip
 public import Lemma.Fin.CardSupport.le.CardRothBox
-public import Theorem.Polynomial.Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent
+public import Lemma.Polynomial.Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent
 public import Lemma.Fin.RothMvHasse.eq.Zero.of.Lt
 public import Lemma.Polynomial.Wronskian.ne.Zero.of.NeNatDegree_NatDegree.Ne_0.Ne_0
 public import Lemma.Polynomial.RothPolyJetRows.sub.RothPolyJetRows.of.Le

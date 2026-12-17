@@ -1,6 +1,12 @@
 module
-public import Mathlib
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.bool.false_true_of_le_ne
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.chi_singleton
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_flipCoord
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_ne_self'
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.le_flipCoord_of_false
 public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_le_of_true
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open BooleanFourier Bool
 
 
@@ -13,7 +19,7 @@ private lemma main
   {f : (Fin n → Bool) → Bool}
   {i : Fin n}
 -- given
-  (hf : Monotone f) :
+  (h : Monotone f) :
 -- imply
   fourierCoeff (fun x => boolToReal (f x)) {i} = influence f i := by
 -- proof
@@ -36,11 +42,11 @@ private lemma main
       simp only [Finset.mem_filter, Finset.mem_univ, _root_.true_and] at hx
       cases hxi : x i
       case false =>
-        obtain ⟨hfx, _⟩ := Bool.false_true_of_le_ne (hf (le_flipCoord_of_false hxi)) hx
-        rw [hfx]; simp [boolToReal]
+        obtain ⟨hx, _⟩ := Bool.false_true_of_le_ne (h (le_flipCoord_of_false hxi)) hx
+        rw [hx]; simp [boolToReal]
       case true =>
-        obtain ⟨_, hfx⟩ := Bool.false_true_of_le_ne (hf (flipCoord_le_of_true hxi)) hx.symm
-        rw [hfx]; simp [boolToReal]
+        obtain ⟨_, hx⟩ := Bool.false_true_of_le_ne (h (flipCoord_le_of_true hxi)) hx.symm
+        rw [hx]; simp [boolToReal]
     rw [Finset.sum_congr rfl hterm]
     simp [Finset.sum_const, nsmul_eq_mul]
   have hcompl : ∑ x ∈ Finset.univ.filter (fun x => ¬(f x ≠ f (flipCoord x i))),
@@ -54,8 +60,7 @@ private lemma main
       rw [h1, h2]
       have hzero : boolToReal (x i) + boolToReal (!(x i)) = 0 := by
         cases (x i) <;> simp [boolToReal]
-      have hcancel : boolToReal (f x) * boolToReal (x i) +
-        boolToReal (f x) * boolToReal (!(x i)) = 0 := calc
+      have hcancel : boolToReal (f x) * boolToReal (x i) + boolToReal (f x) * boolToReal (!(x i)) = 0 := calc
         _ = boolToReal (f x) * (boolToReal (x i) + boolToReal (!(x i))) := by ring
         _ = boolToReal (f x) * 0 := by rw [hzero]
         _ = 0 := by ring
@@ -73,5 +78,17 @@ private lemma main
   linarith [hsplit]
 
 
+public abbrev BooleanFourier.monotone_fourierCoeff_singleton_eq_influence
+  {n : ℕ}
+  {f : (Fin n → Bool) → Bool}
+  {i : Fin n}
+-- given
+  (h : Monotone f) :
+-- imply
+  fourierCoeff (fun x => boolToReal (f x)) {i} = influence f i := by
+-- proof
+  apply main h
+
+
 -- created on 2026-10-23
--- updated on 2026-12-08
+-- updated on 2026-12-16

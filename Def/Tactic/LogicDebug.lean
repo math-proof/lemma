@@ -1,6 +1,13 @@
 module
 
-public import Def.Data.String.String.Part2
+public import Lean.Meta
+public import Lean
+public import Def.Char.ListChar.ListChar
+public import Macro.Data.String.String
+public import Def.String.String.String.String
+public import Def.String.String
+public import Def.String.Bool.String
+public import Def.String.Bool
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Structure.v1.Atlas.Buildings.code.HeckeAlgebra.GenericAlgebraUniqueness
-public import Theorem.Int.Basis.of.Basis
+public import Lemma.Int.Basis.of.Basis
 
 public section
 

@@ -1,25 +1,10 @@
 module
-
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Vector.Basic.Part2
-
+public import Def.Tensor.Tensor_Rotate.Nat
 @[expose] public section
 open Bool Nat Int List Lean Tensor
 
-
-def Tensor.rotate (X : Tensor α s) (i : ℕ): Tensor α (s.rotate i) :=
-  let k := i % s.length
-  let data : List.Vector α (List.drop k s ++ List.take k s).prod := cast (by simp) (X.data.splitAt k).transpose.flatten
-  ⟨cast (by rw [Eq.symm (Rotate.eq.AppendDrop__Take s i)]) data⟩
-
-/-- The `NDArray` counterpart of `Tensor.rotate`, acting directly on flat function data. -/
-def NDArray.rotate (X : NDArray α s) (i : ℕ) : NDArray α (s.rotate i) :=
-  let k := i % s.length
-  have hprod : (s.rotate i).prod = (s.drop k).prod * (s.take k).prod := by
-    rw [Rotate.eq.AppendDrop__Take s i]
-    simp [List.prod_append, k]
-  ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
-    (Function.flatten (fun j i => Function.splitAt X.data k i j))⟩
 
 def Tensor.permuteHead (X : Tensor α s) (size : ℕ) : Tensor α ((s.take size).rotate 1 ++ s.drop size) :=
   let X : Tensor _ (s.take size) := ⟨X.data.splitAt size⟩
@@ -29,13 +14,19 @@ def Tensor.permuteHead (X : Tensor α s) (size : ℕ) : Tensor α ((s.take size)
 /-- The `NDArray` counterpart of `Tensor.permuteHead`, acting directly on flat function data. -/
 def NDArray.permuteHead (X : NDArray α s) (size : ℕ) :
     NDArray α ((s.take size).rotate 1 ++ s.drop size) :=
-  let rows : NDArray (Fin (s.drop size).prod → α) (s.take size) :=
-    ⟨Function.splitAt X.data size⟩
-  have hprod : ((s.take size).rotate 1 ++ s.drop size).prod =
-      ((s.take size).rotate 1).prod * (s.drop size).prod := by
-    simp [List.prod_append]
-  ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
-    (Function.flatten (NDArray.rotate rows 1).data)⟩
+  match size with
+  | 0 =>
+    cast (congrArg (fun t => NDArray α t) (by simp)) X
+  | 1 =>
+    cast (congrArg (fun t => NDArray α t) (by cases s <;> simp)) X
+  | size + 2 =>
+    let rows : NDArray (Fin (s.drop (size + 2)).prod → α) (s.take (size + 2)) :=
+      ⟨Function.splitAt X.data (size + 2)⟩
+    have hprod : ((s.take (size + 2)).rotate 1 ++ s.drop (size + 2)).prod =
+        ((s.take (size + 2)).rotate 1).prod * (s.drop (size + 2)).prod := by
+      simp [List.prod_append]
+    ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
+      (Function.flatten (NDArray.rotate rows 1).data)⟩
 
 def Tensor.permuteTail (X : Tensor α s) (size : ℕ) : Tensor α (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)) :=
   let data : List.Vector (List.Vector α ((s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).prod) (s.take (s.length - size)).prod := (X.data.splitAt (s.length - size)).map fun data =>
@@ -135,7 +126,7 @@ def Tensor.transpose (X : Tensor α s) (i j : ℕ) : Tensor α (s.swap i j) :=
       simpa
     cast
       (by
-        apply UFn.of.Eq (f := Tensor α)
+        apply Eq.Eq.UFn (f := Tensor α)
         rw [Eq.symm (Swap.eq.PermutePermute.of.Lt.GtLength h_j h_lt)]
         rw [Swap.of.Prod.eq.IteGt h_ite]
       )
@@ -168,7 +159,7 @@ def NDArray.transpose (X : NDArray α s) (i j : ℕ) : NDArray α (s.swap i j) :
       simpa
     cast
       (by
-        apply UFn.of.Eq (f := NDArray α)
+        apply Eq.Eq.UFn (f := NDArray α)
         rw [Eq.symm (Swap.eq.PermutePermute.of.Lt.GtLength h_j h_lt)]
         rw [Swap.of.Prod.eq.IteGt h_ite]
       )
@@ -176,4 +167,3 @@ def NDArray.transpose (X : NDArray α s) (i j : ℕ) : NDArray α (s.swap i j) :
 
 def NDArray.T (X : NDArray α s) : NDArray α (s.swap (s.length - 2) (s.length - 1)) :=
   X.transpose (s.length - 2) (s.length - 1)
-

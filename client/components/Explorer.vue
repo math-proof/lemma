@@ -540,6 +540,7 @@ const self = new Vue({
       p.stashUntitled();
       p.previewTab = null;
       p.plainTabs = [];
+      p.tabOrder = [];
       p.searchEditors = [];
       p.searchEditorActiveId = null;
       p.pinnedPath = null;

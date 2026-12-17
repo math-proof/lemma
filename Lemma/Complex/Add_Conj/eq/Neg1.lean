@@ -1,4 +1,4 @@
-import Lemma.Complex.Eq.of.Re.Im
+import Lemma.Complex.Eq.Eq_Im.Eq_Re
 import Lemma.Complex.ExpMulIDivMul2Pi3.eq.Add_MulI
 open Complex
 
@@ -25,7 +25,7 @@ private lemma main :
     rw [ExpMulIDivMul2Pi3.eq.Add_MulI]
     simp only [add_im, mul_im, ofReal_re, ofReal_im, I_re, I_im]
     ring
-  apply Eq.of.Re.Im
+  apply Eq.Eq_Im.Eq_Re
   ·
     simp [add_re, conj_re, hre]
     ring
@@ -34,3 +34,4 @@ private lemma main :
 
 
 -- created on 2026-08-31
+-- updated on 2026-12-17

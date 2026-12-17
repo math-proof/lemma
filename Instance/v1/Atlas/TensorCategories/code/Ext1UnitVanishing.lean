@@ -12,7 +12,7 @@ public import Mathlib.CategoryTheory.Limits.Constructions.EpiMono
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 public import Instance.v1.Atlas.TensorCategories.code.FiniteTensorCategory.Part8
 public import Theorem.Category.Atlas.v1.TensorCategories.code.FiniteTensorCategory
-public import Theorem.Category.Atlas.v1.TensorCategories.code.HigherDerivation
+public import Lemma.Category.Atlas.v1.TensorCategories.code.HigherDerivation
 public import Theorem.v1.Atlas.TensorCategories.code.UnitSemisimplicity
 public import Instance.v1.Atlas.TensorCategories.code.HigherDerivation
 public import Class.v1.Atlas.TensorCategories.code.Ext1UnitVanishing

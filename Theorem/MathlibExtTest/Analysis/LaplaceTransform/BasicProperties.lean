@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/LaplaceTransform/BasicProperties.lean -/
 module
 
-public import Theorem.Real.LaplaceTransform.BasicProperties
+public import Lemma.Real.LaplaceTransform.BasicProperties
 
 public section
 

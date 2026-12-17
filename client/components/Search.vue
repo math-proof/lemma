@@ -611,6 +611,7 @@ const self = new Vue({
         p.searchEditors = [...p.searchEditors, { id, query, options: options || {}, results }];
         p.searchEditorActiveId = id;
       }
+      p.promoteActiveTab?.();
       p.trimOpenEditors?.();
       p.restorePanelForEditor?.();
     },

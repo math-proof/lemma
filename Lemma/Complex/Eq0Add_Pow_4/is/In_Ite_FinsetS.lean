@@ -1,5 +1,5 @@
 import Lemma.Complex.Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt
-import Lemma.Complex.Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0
+import Lemma.Complex.ArgsIndentedIffEqAddAdd_Mul_Square_Tesseract_0Let.Ne_0
 open Complex
 
 
@@ -14,14 +14,14 @@ attribute generated:
 private lemma main
   {x α β γ : ℂ} :
 -- imply
-  γ + β * x + α * x ^ 2 + x ^ 4 = 0 ↔
+  γ + β * x + α * x² + x⁴ = 0 ↔
     x ∈ (if β = 0 then
-      let Δ := α ^ 2 - 4 * γ
+      let Δ := α² - 4 * γ
       ({√((√Δ - α) / 2), √((-√Δ - α) / 2), -√((√Δ - α) / 2), -√((-√Δ - α) / 2)} : Set ℂ)
     else
-      let p := -4 * γ - α ^ 2 / 3
-      let q := -2 * α ^ 3 / 27 + 8 * α * γ / 3 - β ^ 2
-      let δ := 4 * p ^ 3 / 27 + q ^ 2
+      let p := -4 * γ - α² / 3
+      let q := -2 * α³ / 27 + 8 * α * γ / 3 - β²
+      let δ := 4 * p³ / 27 + q²
       let A := ∛((-q + √δ) / 2)
       let B := ∛((-q - √δ) / 2)
       let k := ⌈3 * arg (-p) / (2 * π) - 1 / 2⌉ - ⌈3 * arg (A * B) / (2 * π) - 1 / 2⌉
@@ -34,10 +34,10 @@ private lemma main
   split_ifs with hβ
   ·
     rw [hβ]
-    rw [(by ring : γ + 0 * x + α * x ^ 2 + x ^ 4 = γ + α * x ^ 2 + x ^ 4), Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt]
+    rw [(by ring : γ + 0 * x + α * x² + x⁴ = γ + α * x² + x⁴), Eq0Add_Pow_4.is.In_FinsetSqrtS_NegSSqrt]
   ·
-    rw [Eq0Add_Pow_4.is.In_FinsetDivS_2DivS_2.of.Ne_0 hβ]
+    rw [ArgsIndentedIffEqAddAdd_Mul_Square_Tesseract_0Let.Ne_0 hβ]
 
 
 -- created on 2018-11-27
--- updated on 2026-08-31
+-- updated on 2026-12-17

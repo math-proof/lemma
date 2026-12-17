@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/RingTheory/RamificationInertia/Valuation.lean -/
 module
 
-public import Theorem.Int.RamificationInertia.Valuation
+public import Lemma.Int.RamificationInertia.Valuation
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.NumberTheory.Padics.RingHoms
 

@@ -1,4 +1,4 @@
-import Lemma.Complex.ArgMul.eq.SubAddArgSMul_Ceil.of.Ne_0.Ne_0
+import Lemma.Complex.ArgMul.eq.SubAddArgS_MulMul2PiCeilSubDivS.Ne_0.Ne_0
 open Complex
 
 
@@ -14,15 +14,15 @@ private lemma main
 -- proof
   split_ifs with h
   ·
-    rcases h with hx | hy
+    obtain hx | hy := h
     ·
       rw [hx, zero_mul, arg_zero]
     ·
       rw [hy, mul_zero, arg_zero]
   ·
     push Not at h
-    exact ArgMul.eq.SubAddArgSMul_Ceil.of.Ne_0.Ne_0 h.1 h.2
+    exact ArgMul.eq.SubAddArgS_MulMul2PiCeilSubDivS.Ne_0.Ne_0 h.1 h.2
 
 
 -- created on 2018-10-26
--- updated on 2026-08-20
+-- updated on 2026-12-16

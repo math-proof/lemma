@@ -4,7 +4,7 @@ module
 
 public import Mathlib.Tactic
 public import Def.NumberTheory.Sequences.PolynomiallyRecursiveMCFinite
-public import Theorem.Nat.Sequences.PolynomiallyRecursiveMCFinite
+public import Lemma.Nat.Sequences.PolynomiallyRecursiveMCFinite
 public import Theorem.MathlibExtTest.NumberTheory.Sequences.PolynomiallyRecursiveMCFinite
 
 @[expose] public section

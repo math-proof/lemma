@@ -190,7 +190,7 @@ initialize registerBuiltinAttribute {
   descr := "Automatically generate the contraposition (modus tollens) of an implication theorem"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let parity := stx.getNum
@@ -211,7 +211,7 @@ initialize registerBuiltinAttribute {
   descr := "Automatically generate the mt version of the mp implication of an equivalence theorem"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let parity := stx.getNum
@@ -235,7 +235,7 @@ initialize registerBuiltinAttribute {
   descr := "Automatically generate the mt version of the mpr implication of an equivalence theorem"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let parity := stx.getNum

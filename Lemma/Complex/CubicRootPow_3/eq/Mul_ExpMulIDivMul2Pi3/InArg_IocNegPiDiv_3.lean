@@ -1,6 +1,6 @@
 import Instance.Algebra.Polynomial.Polyroots
 import Lemma.Complex.ArgPow_Inv.eq.DivArg
-import Lemma.Complex.Eq_Mul_Pow_SubCeilS.of.Pow_3
+import Lemma.Complex.Eq_Mul_Pow.EqPowS_3
 open Complex
 
 
@@ -42,11 +42,11 @@ private lemma main
       have hhi := (div_le_iff₀ hπ).2 (show 3 * p.arg ≤ (-1 / 2 : ℝ) * (2 * π) by
         linarith only [h.2])
       linarith
-  have heq := Eq_Mul_Pow_SubCeilS.of.Pow_3 hcube
+  have heq := Eq_Mul_Pow.EqPowS_3 hcube
   dsimp only at heq
   rw [hroot, hp] at heq
   simpa using heq
 
 
 -- created on 2021-03-08
--- updated on 2026-12-07
+-- updated on 2026-12-17

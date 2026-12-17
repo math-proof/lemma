@@ -2,7 +2,7 @@
 module
 
 public import Mathlib.NumberTheory.Chebyshev
-public import Theorem.Real.LaplaceTransform.BasicProperties
+public import Lemma.Real.LaplaceTransform.BasicProperties
 public import Theorem.Real.LaplaceTransform.ExponentialBound
 open MeasureTheory Asymptotics
 

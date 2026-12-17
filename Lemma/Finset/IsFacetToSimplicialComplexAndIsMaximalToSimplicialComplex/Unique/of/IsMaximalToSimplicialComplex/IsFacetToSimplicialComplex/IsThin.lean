@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Structure.v1.Atlas.Buildings.code.Building.Basic.Part2
-public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 public import Lemma.Nat.NotChamberAdjacent
 public import Def.v1.Atlas.Buildings.code.Building.AptIsCoxeterProof

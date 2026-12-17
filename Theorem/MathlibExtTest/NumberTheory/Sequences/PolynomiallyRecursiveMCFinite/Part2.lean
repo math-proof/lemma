@@ -1,7 +1,7 @@
 module
 public import Mathlib.Tactic
 public import Def.NumberTheory.Sequences.PolynomiallyRecursiveMCFinite
-public import Theorem.Nat.Sequences.PolynomiallyRecursiveMCFinite
+public import Lemma.Nat.Sequences.PolynomiallyRecursiveMCFinite
 public import Def.MathlibExtTest.NumberTheory.Sequences.PolynomiallyRecursiveMCFinite
 
 
@@ -14,8 +14,8 @@ open MetaMathlibExt MvPolynomial
 
 example : IsMCFinite fun n => (coupledPair n).1 := by
   refine isMCFinite_of_mvPolynomial_recursion (k := 1)
-    ![fun n => (coupledPair n).1, fun n => (coupledPair n).2]
-    ![X (.inl 0) * X (.inl 1) + X (.inr ()), X (.inl 1) + 1] fun i n => ?_
+    (u := ![fun n => (coupledPair n).1, fun n => (coupledPair n).2])
+    (P := ![X (.inl 0) * X (.inl 1) + X (.inr ()), X (.inl 1) + 1]) fun i n => ?_
   fin_cases i <;> simp [coupledPair]
 
 example : IsMCFinite fun _ => 0 :=

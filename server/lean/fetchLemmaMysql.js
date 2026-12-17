@@ -5,7 +5,7 @@
  * When a host is set, the database is `axiom`.
  *
  * Connection is used when `MYSQL_HOST` is set, or when `MYSQL_PWD` is set
- * (host then defaults to `127.0.0.1`, same as `scripts/echo.js`).
+ * (host then defaults to `127.0.0.1`, same as `scripts/render.js`).
  */
 import fs from 'fs';
 import path from 'path';
@@ -34,8 +34,9 @@ export function leanEchoPath(leanAbsPath) {
 }
 
 /**
- * Load from the database when there is no echo file, or when the
- * echo sidecar is newer than the `.lean` file (lean on disk is stale).
+ * Proof-expansion gate: load from the database when there is no echo file, or
+ * when the echo sidecar is newer than the `.lean` file (lean on disk is stale).
+ * The initial `?lemma=` page uses the fresh row regardless of the sidecar.
  */
 export function shouldLoadLemmaFromMysql(leanAbsPath, echoAbsPath) {
   if (!fs.existsSync(echoAbsPath)) return true;
@@ -83,7 +84,7 @@ export function getMysqlConfig() {
 /**
  * The OS user name is not always a MySQL account (e.g. WSL user `cosmos`, while the DB has
  * `prod` / `Administrator`), which made every query fail with "Access denied" and the lemma
- * page fall back to re-rendering from source. Same candidates as `scripts/echo.js`.
+ * page fall back to re-rendering from source. Same candidates as `scripts/render.js`.
  * @type {{ user: string, password: string } | null}
  */
 let probedLogin = null;
@@ -280,14 +281,8 @@ async function fetchLemmaElementsWithoutProof(conn, id) {
   return Array.isArray(rows) ? rows.map((r) => decode(r.doc)) : [];
 }
 
-/**
- * @param {string} module
- * @param {{ proof?: boolean }} [options] `proof: false` omits each lemma's `proof` column content.
- * @returns {Promise<Record<string, unknown> | null>}
- */
-export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
-  const p = getMysqlPool();
-  if (!p) return null;
+/** Candidate `axiom.lemma.module` keys: canonical namespace, raw input, legacy folder prefixes. */
+function lemmaLookupKeys(module) {
   const key = lemmaModuleKey(module);
   const keys = [key];
   if (module && module !== key) keys.push(module);
@@ -296,6 +291,40 @@ export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
     const legacy = `${folder}.${key}`;
     if (key && !keys.includes(legacy)) keys.push(legacy);
   }
+  return keys;
+}
+
+/**
+ * Minimal cache metadata for the `?lemma=` staleness check.
+ * @param {string} module
+ * @returns {Promise<{ id: number, revision: number | null } | null>} null when no row exists
+ */
+export async function fetchLemmaCacheMetaFromMysql(module) {
+  const p = getMysqlPool();
+  if (!p) return null;
+  for (const k of lemmaLookupKeys(module)) {
+    const [rows] = await p.query(
+      "SELECT id, JSON_EXTRACT(meta, '$.revision') AS revision FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1",
+      [k]
+    );
+    if (Array.isArray(rows) && rows.length > 0) {
+      const raw = rows[0].revision;
+      const revision = raw == null ? null : Number(raw);
+      return { id: rows[0].id, revision: Number.isFinite(revision) ? revision : null };
+    }
+  }
+  return null;
+}
+
+/**
+ * @param {string} module
+ * @param {{ proof?: boolean }} [options] `proof: false` omits each lemma's `proof` column content.
+ * @returns {Promise<Record<string, unknown> | null>}
+ */
+export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
+  const p = getMysqlPool();
+  if (!p) return null;
+  const keys = lemmaLookupKeys(module);
   const select = proof
     ? 'SELECT * FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1'
     : 'SELECT id, module, imports, `open`, set_option, preamble, meta, date FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1';

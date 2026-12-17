@@ -17,7 +17,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec13AffineMorphis
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec19Prop32SmoothCompletion
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec3ClosedImmersion
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec4NoetherianDecomp
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionResults
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec5DimensionResults
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec7ProperClosedImage
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lemma34DegreeAdditivity
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocallyClosedSeparated
@@ -68,7 +68,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechCohomologyIden
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechDerivedInstantiate
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechDerivedStrengthened
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CechSheafDataP1
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyFiberDimension
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyFiberDimension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChevalleyImage
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChowHelperBlowupProjective
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.ChowLemmaAssembly
@@ -114,11 +114,11 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GradedRingQuotient
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GraphMorphism
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GraphMorphismDef
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrassmannianProjective
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrassmannianTangent
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrassmannianTangent
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrassmannianTangentProp37
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckBirkhoff
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckBirkhoffGeometric
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckGroup
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckGroup
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.GrothendieckRiemannRoch
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.H0GlobalSections
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.HilbertFunctionGrowth
@@ -200,7 +200,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalExtension
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NormalizationVariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.OpenSubvariety
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalCurves
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalTheorem
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PascalTheorem
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardGroup
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.PicardProjective
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.PluckerGr24
@@ -287,7 +287,7 @@ public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.TangentConeException
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TangentSpaceDim
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TateCechInfra
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TateResidueOrthogonality
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TensorReduced
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.TensorReduced
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TildeQuasicoherent
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TorsionFreeDVR
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.TorsionSheaves

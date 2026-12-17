@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
-import Lemma.Filter.Sum.of.All_Eq
+import Lemma.Filter.Eq_Sum.All_Eq
 open Filter MeasureTheory
 open scoped RealInnerProductSpace
 
@@ -24,7 +24,7 @@ private lemma main
       simp [PiLp.inner_apply, Finset.sum_apply, mul_comm]
     _ =ᵐ[μ] ∑ i, μ[(fun ω => f ω i) * (fun ω => g ω i) | m] := condExp_finsetSum (fun i _ => h₁ i) m
     _ =ᵐ[μ] ∑ i, (fun ω => f ω i) * μ[fun ω => g ω i | m] :=
-      Sum.of.All_Eq fun i _ => condExp_mul_of_aestronglyMeasurable_left (h₂ i) (h₁ i) (hg i)
+      Eq_Sum.All_Eq fun i _ => condExp_mul_of_aestronglyMeasurable_left (h₂ i) (h₁ i) (hg i)
     _ =ᵐ[μ] _ := by
       filter_upwards [ae_all_iff.2 fun i => (EuclideanSpace.proj i : EuclideanSpace ℝ (Fin d) →L[ℝ] ℝ).comp_condExp_comm (m := m) h₀] with ω hω
       simp only [Finset.sum_apply, Pi.mul_apply, PiLp.inner_apply, RCLike.inner_apply, conj_trivial]

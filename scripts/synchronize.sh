@@ -208,7 +208,7 @@ UNION ALL SELECT module, MD5(CONCAT_WS('#', $cols)), MD5(CAST(lemma AS CHAR)) FR
   fill L L_COUNT < <(printf '%s\n' "$checksum_sql" | local_mysql -N -B --raw)
   missing=0
   for m in "${MODULES[@]}"; do
-    if [ -z "${L_ROW[$m]+x}" ]; then echo "ERROR: no local row for module=$m (run: node scripts/echo.js $m)" >&2; missing=1; fi
+    if [ -z "${L_ROW[$m]+x}" ]; then echo "ERROR: no local row for module=$m (run: node scripts/render.js $m)" >&2; missing=1; fi
   done
   [ $missing -eq 0 ] || exit 1
 

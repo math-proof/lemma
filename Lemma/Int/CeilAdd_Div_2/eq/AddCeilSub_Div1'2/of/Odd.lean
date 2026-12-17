@@ -3,7 +3,7 @@ import Lemma.Int.AddSub.eq.Add_Sub
 import Lemma.Nat.Add.is.Eq
 import Lemma.Nat.Odd.is.Any_Eq_AddMul2
 import Lemma.Rat.DivAdd.eq.AddDivS
-import Lemma.Bool.UFn.of.Eq
+import Lemma.Nat.Eq.Eq.UFn
 open Bool Nat Rat Int
 
 
@@ -19,7 +19,7 @@ private lemma main
   ⌈x + n / 2⌉ = ⌈x - 1 / 2⌉ + (n + 1) / 2 := by
 -- proof
   rw [AddCeil.eq.CeilAdd]
-  apply UFn.of.Eq
+  apply Eq.Eq.UFn
   rw [AddSub.eq.Add_Sub]
   apply Add.of.Eq.left
   let ⟨k, hk⟩ := Any_Eq_AddMul2.of.Odd h
@@ -37,4 +37,4 @@ private lemma main
 
 
 -- created on 2025-03-04
--- updated on 2025-08-13
+-- updated on 2026-12-15

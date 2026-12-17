@@ -1,6 +1,6 @@
 module
 public import Def.Dynamics.Preperiodic.Part2
-public import Theorem.Set.Preperiodic
+public import Lemma.Set.Preperiodic
 public import Lean.Elab.Tactic.Omega
 public import Def.MathlibExtTest.Dynamics.Preperiodic
 

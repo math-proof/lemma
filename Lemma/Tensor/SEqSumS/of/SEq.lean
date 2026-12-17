@@ -1,8 +1,8 @@
-import Lemma.Bool.SEqUFnS.of.SEq
+import Lemma.Vector.SEq.SEq.SEqUFnS
 import Def.Data.Tensor.Sum
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
-open Bool
+open Bool Vector
 
 
 @[path]
@@ -16,7 +16,7 @@ private lemma main
 -- imply
   A.sum i ≃ B.sum i := by
 -- proof
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 @[path]
 private lemma ndarray
@@ -30,8 +30,8 @@ private lemma ndarray
   (A.sum i) ＝ (B.sum i) := by
 -- proof
   change SEq _ _ at h ⊢
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 
 -- created on 2025-06-29
--- updated on 2026-12-11
+-- updated on 2026-12-15

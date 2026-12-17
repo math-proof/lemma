@@ -140,76 +140,30 @@ function* withoutOneOpen(source) {
   }
 }
 
-// Keep user-facing binder names and preserve literals. Allow Lean's panic
-// diagnostic to report the new location after a move. A `match` proof elaborates
-// to a module-private auxiliary (`_private.<module>.<counter>.<name>.match_1_1`);
-// drop the module prefix and its numeric hygiene counter so the same declaration
-// fingerprints identically before and after a move.
+// Fingerprint helpers are shared from `Def/String/Expr/Expr.lean`. The probe
+// appends a JSON row for every elaborated constant in the probed module.
 const openProbe = `
-private def defPathNormalizeName (moduleName : String) (n : Lean.Name) : Lean.Name :=
-  let s := n.toString
-  let pfx := "_private." ++ moduleName ++ "."
-  if s.startsWith pfx then
-    let rest := (s.drop pfx.length).toString
-    let rest :=
-      match rest.splitOn "." with
-      | c :: rest' => if !c.isEmpty && c.all Char.isDigit then ".".intercalate rest' else rest
-      | [] => rest
-    Lean.Name.mkSimple ("_private.MODULE." ++ rest)
-  else n
-
-private partial def defPathFingerprintExpr (moduleName : String) : Lean.Expr → Lean.Expr
-  | .lam n t b bi => .lam n.eraseMacroScopes (defPathFingerprintExpr moduleName t) (defPathFingerprintExpr moduleName b) bi
-  | .forallE n t b bi => .forallE n.eraseMacroScopes (defPathFingerprintExpr moduleName t) (defPathFingerprintExpr moduleName b) bi
-  | .letE n t v b nd => .letE n.eraseMacroScopes (defPathFingerprintExpr moduleName t) (defPathFingerprintExpr moduleName v) (defPathFingerprintExpr moduleName b) nd
-  | e@(.app _ _) =>
-    let head := e.getAppFn
-    let args := e.getAppArgs
-    let locationIndex :=
-      if head.isConstOf \`panicWithPosWithDecl && args.size == 7 then some 4
-      else if head.isConstOf \`panicWithPos && args.size == 6 then some 3
-      else none
-    let args := match locationIndex with
-      | some i =>
-        let isPosition (pos : Lean.Expr) :=
-          pos.rawNatLit?.isSome ||
-            (pos.getAppFn.isConstOf \`OfNat.ofNat && pos.getAppNumArgs == 3 &&
-              pos.getAppArgs[0]!.isConstOf \`Nat &&
-              pos.getAppArgs[1]!.rawNatLit?.isSome &&
-              pos.getAppArgs[2]!.getAppFn.isConstOf \`instOfNatNat)
-        if args[2]! == Lean.Expr.lit (.strVal moduleName) &&
-            isPosition args[i]! && isPosition args[i + 1]! then
-          args.set! 2 (.lit (.strVal "")) |>.set! i (.lit (.natVal 0)) |>.set! (i + 1) (.lit (.natVal 0))
-        else args
-      | none => args
-    Lean.mkAppN (defPathFingerprintExpr moduleName head) (args.map (defPathFingerprintExpr moduleName))
-  | .mdata d b => .mdata d (defPathFingerprintExpr moduleName b)
-  | .proj s i b => .proj s i (defPathFingerprintExpr moduleName b)
-  | .const n ls => .const (defPathNormalizeName moduleName n) ls
-  | e => e
-
 run_cmd do
   let env ← Lean.getEnv
-  let normalize := defPathFingerprintExpr env.mainModule.toString
+  let normalize := String.defPathFingerprintExpr env.mainModule.toString
   for (name, info) in env.constants.map₂.toList do
-    unless (\`\`defPathFingerprintExpr).isPrefixOf name || (\`\`defPathNormalizeName).isPrefixOf name do
+    unless (\`String.defPathFingerprintExpr).isPrefixOf name || (\`String.defPathNormalizeName).isPrefixOf name do
       let exprs := (repr (info.levelParams, normalize info.type,
         info.value? (allowOpaque := true) |>.map normalize)).pretty
-      let row := Lean.Json.arr #[Lean.Json.str (defPathNormalizeName env.mainModule.toString name).toString, Lean.Json.str exprs]
+      let row := Lean.Json.arr #[Lean.Json.str (String.defPathNormalizeName env.mainModule.toString name).toString, Lean.Json.str exprs]
       IO.println ("DEF_PATH_OPEN " ++ row.compress)
 `;
 
 // A bare `module` does not see `Lean.Expr` or `run_cmd`. The probe is appended
-// inside whatever section the file left open, so both imports are public.
-// `Lean.Elab.Command` must be `meta` for `run_cmd`, and that re-exports
-// `Lean.Expr` as meta; a separate non-meta `Lean.Expr` import keeps
-// `rawNatLit?` usable from an ordinary definition.
+// inside whatever section the file left open, so its imports are public.
+// `Lean.Elab.Command` and `Def.String.Expr.Expr` must be `meta` imports for
+// their declarations to be usable inside `run_cmd`.
 function ensureProbeImport(text) {
   const isModule = /^\s*module\b/m.test(text);
   const lines = text.split("\n");
   const wanted = isModule
-    ? ["public import Lean.Expr", "public meta import Lean.Elab.Command"]
-    : ["import Lean.Expr", "import Lean.Elab.Command"];
+    ? ["public import Lean.Expr", "public meta import Lean.Elab.Command", "public meta import Def.String.Expr.Expr"]
+    : ["import Lean.Expr", "import Lean.Elab.Command", "import Def.String.Expr.Expr"];
   const importAt = (moduleName) => lines.findIndex(line =>
     new RegExp(`^(?:public\\s+)?(?:meta\\s+)?import\\s+${moduleName}\\b`).test(line.trim()));
   const moduleAt = lines.findIndex(line => /^\s*module\b/.test(line));
@@ -237,15 +191,111 @@ function fingerprintRows(rows) {
   return rows ? rows.split("\n").map(row => JSON.parse(row)) : [];
 }
 
-// The equation compiler shares `_sparseCasesOn_N` helpers between matches on
-// the same shape. Removing an earlier declaration can re-home or renumber
-// them (`UnaryPrefix.func._sparseCasesOn_3` →
-// `UnaryPrefix.isProp._sparseCasesOn_2`) without changing semantics. Owner
-// and index are both module-local generation metadata.
-function sameSurvivingValue(before, after) {
-  const normalizeHelper = text => String(text ?? "").replace(
-    /`[^`\s()]*\._sparseCasesOn_\d+\b/gu, "`_sparseCasesOn_N");
-  return normalizeHelper(before) === normalizeHelper(after);
+// Lean's pretty printer wraps `repr` at a fixed width, so replacing helper
+// names or alpha-normalized binders post-print can leave whitespace-only
+// differences. Collapse layout whitespace outside quoted names/strings.
+function collapseLayoutWhitespace(text) {
+  let out = "";
+  let inString = false;
+  let inQuotedName = false;
+  let escaped = false;
+  let pendingSpace = false;
+  for (const ch of text) {
+    if (inString) {
+      out += ch;
+      if (escaped) escaped = false;
+      else if (ch === "\\") escaped = true;
+      else if (ch === '"') inString = false;
+      continue;
+    }
+    if (inQuotedName) {
+      out += ch;
+      if (ch === "»") inQuotedName = false;
+      continue;
+    }
+    if (ch === '"' || ch === "«") {
+      if (pendingSpace && out.length) out += " ";
+      pendingSpace = false;
+      if (ch === '"') inString = true;
+      else inQuotedName = true;
+      out += ch;
+      continue;
+    }
+    if (/\s/u.test(ch)) {
+      pendingSpace = true;
+      continue;
+    }
+    if (pendingSpace && out.length) out += " ";
+    pendingSpace = false;
+    out += ch;
+  }
+  return out;
+}
+
+// The equation compiler shares `_sparseCasesOn_N` and generated match helpers
+// (`<decl>.match_1`) between matches on the same shape. Moving or removing a
+// declaration can re-home, rename, or renumber them without changing semantics.
+// Owner and index are both module-local generation metadata.
+export function normalizeFingerprintValue(text) {
+  const normalized = String(text ?? "")
+    // Elaborated Exprs use de Bruijn indices; binder display names in the
+    // `forallE`/`lam`/`letE` repr are only alpha-renaming metadata.
+    .replace(/(Lean\.Expr\.(?:forallE|lam|letE)\s+)`(?:«[^»]*»|[^\s()]+)/gu, "$1`_`")
+    .replace(/`[^`\s()]*\._sparseCasesOn_\d+\b/gu, "`_sparseCasesOn_N")
+    .replace(/`[^`\s()]*\.match_\d+(?:_\d+)*\b/gu, "`match_N");
+  return collapseLayoutWhitespace(normalized);
+}
+
+function sameFingerprintValue(before, after) {
+  return normalizeFingerprintValue(before) === normalizeFingerprintValue(after);
+}
+
+export function isGeneratedHelperName(name) {
+  const text = String(name ?? "").replace(/^«|»$/gu, "");
+  return /\.(?:match_\d+(?:_\d+)*|_sparseCasesOn_\d+)$/u.test(text);
+}
+
+// Generated helpers are module-local implementation rows. Their keys can be
+// re-homed or renumbered, so compare them by normalized value as a multiset.
+function generatedHelperMultiset(rows) {
+  const counts = new Map();
+  for (const [decl, value] of rows) {
+    if (!isGeneratedHelperName(decl)) continue;
+    const normalized = normalizeFingerprintValue(value);
+    const decls = counts.get(normalized);
+    if (decls) decls.push(decl);
+    else counts.set(normalized, [decl]);
+  }
+  return counts;
+}
+
+function mergeHelperMultisets(...multisets) {
+  const merged = new Map();
+  for (const multiset of multisets) {
+    for (const [value, decls] of multiset) {
+      const existing = merged.get(value);
+      if (existing) existing.push(...decls);
+      else merged.set(value, [...decls]);
+    }
+  }
+  return merged;
+}
+
+// Helper declarations in `required` not covered by `available`, consumed as a
+// multiset so two distinct helpers with the same normalized value need two
+// matching rows.
+function uncoveredHelpers(required, available) {
+  const remaining = new Map([...available].map(([value, decls]) => [value, decls.length]));
+  const missing = [];
+  for (const [value, decls] of required) {
+    let pool = remaining.get(value) ?? 0;
+    for (const decl of decls) {
+      if (pool > 0) pool--;
+      else missing.push(decl);
+    }
+    remaining.set(value, pool);
+  }
+  return missing;
 }
 
 function pruneOpens(source, fingerprint, baseline) {
@@ -351,20 +401,34 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
     }
     for (const file of [sourceRel, targetRel]) fs.mkdirSync(path.dirname(artifact(file)), { recursive: true });
     if (existingTarget != null) copyModuleArtifacts(build, artifacts, targetRel);
+    const sourceModule = sourceRel.replace(/\.lean$/, "").split(path.sep).join(".");
+    if (dependsOnModule(target, sourceModule)) {
+      throw new Error(`The target imports its source module ${sourceModule}`);
+    }
+    if (dependsOnModule(target, targetModule)) {
+      throw new Error(`The target imports itself: ${targetModule}`);
+    }
     const before = requireRows(sourceRel, original);
     const targetRows = requireRows(targetRel, target);
     const sourceBefore = new Map(fingerprintRows(before));
     const targetAfter = new Map(fingerprintRows(targetRows));
     const moved = targetAfter.get(name);
-    if (moved === undefined || sourceBefore.get(name) !== moved) {
+    if (moved === undefined || !sameFingerprintValue(sourceBefore.get(name), moved)) {
       throw new Error(`Moving ${name} changes its elaborated type or value`);
     }
     const targetBefore = new Map(fingerprintRows(
       existingTarget == null ? "" : requireRows(targetRel, existingTarget),
     ));
     if (existingTarget != null) {
-      if ([...targetBefore].some(([decl, value]) => targetAfter.get(decl) !== value)) {
-        throw new Error("Moving the declaration changes existing target declarations");
+      const changedTargetDecls = [...targetBefore]
+        .filter(([decl, value]) => !isGeneratedHelperName(decl) &&
+          (!targetAfter.has(decl) || !sameFingerprintValue(value, targetAfter.get(decl))))
+        .map(([decl]) => decl);
+      const changedTargetHelpers = uncoveredHelpers(
+        generatedHelperMultiset(targetBefore), generatedHelperMultiset(targetAfter));
+      if (changedTargetDecls.length || changedTargetHelpers.length) {
+        throw new Error("Moving the declaration changes existing target declarations: " +
+          [...changedTargetDecls, ...changedTargetHelpers].join(", "));
       }
       const bridge = importEntries(source).find(entry => entry.module === targetModule);
       // Judge exposure against the source as it exists on disk before the edit,
@@ -378,54 +442,63 @@ function verifyMove(original, source, target, sourceRel, targetRel, name, existi
       }
     }
     target = pruneOpens(target, text => probe(targetRel, text).rows, targetRows);
-    const sourceModule = sourceRel.replace(/\.lean$/, "").split(path.sep).join(".");
     const oldTargetImports = new Set(importEntries(existingTarget ?? "")
       .filter(entry => entry.prefix.includes("public")).map(entry => entry.module));
-    const dependsOnSource = text => {
-      const seen = new Set();
-      const pending = importEntries(text).map(entry => entry.module);
-      while (pending.length) {
-        const module = pending.pop();
-        if (module === sourceModule) return true;
-        if (seen.has(module)) continue;
-        seen.add(module);
-        pending.push(...(repoLocalImports(module) ?? []));
-      }
-      return false;
-    };
+    const dependsOnSource = text => dependsOnModule(text, sourceModule);
+    const dependsOnTarget = text => dependsOnModule(text, targetModule);
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
-    target = minimizeImports(target, text => !dependsOnSource(text) && probe(targetRel, text).rows === targetRows, {
+    if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
+    target = minimizeImports(target, text => !dependsOnSource(text) && !dependsOnTarget(text) &&
+      probe(targetRel, text).rows === targetRows, {
       dependencies: entry => entry.prefix.includes("meta") ? [] :
         repoLocalImports(entry.module, { publicOnly: entry.prefix === "public import" }),
       keep: entry => entry.prefix.includes("public") && oldTargetImports.has(entry.module),
     });
+    if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
+    if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
     const built = run(targetRel, target, ["-o", artifact(targetRel)]);
     if (built.status !== 0) throw new Error(`Could not build temporary target: ${built.error?.message || built.stdout || built.stderr}`);
     const sourceRows = requireRows(sourceRel, source);
     const sourceAfter = new Map(fingerprintRows(sourceRows));
-    // Compare surviving declarations only. Removing a declaration can make
-    // the equation compiler emit additional private helpers for a later
-    // declaration (e.g. `isProp._sparseCasesOn_*`); those new rows are not a
-    // change to an existing declaration. Missing rows are checked as
-    // transferred declarations below.
+    const sourceHelpersBefore = generatedHelperMultiset(sourceBefore);
+    const sourceHelpersAfter = generatedHelperMultiset(sourceAfter);
+    const targetHelpersBefore = generatedHelperMultiset(targetBefore);
+    const targetHelpersAfter = generatedHelperMultiset(targetAfter);
+    // Non-helper declarations are keyed and checked strictly. Removing a
+    // declaration can re-home or renumber generated match helpers, so helper
+    // rows are compared by normalized value multisets instead of by key.
     const changedSourceDecls = [...sourceAfter]
-      .filter(([decl, value]) => sourceBefore.has(decl) &&
-        !sameSurvivingValue(sourceBefore.get(decl), value))
+      .filter(([decl, value]) => !isGeneratedHelperName(decl) && sourceBefore.has(decl) &&
+        !sameFingerprintValue(sourceBefore.get(decl), value))
       .map(([decl]) => decl);
-    if (changedSourceDecls.length) {
+    const droppedSourceDecls = [...sourceBefore]
+      .filter(([decl]) => !isGeneratedHelperName(decl) && decl !== name && !sourceAfter.has(decl))
+      .map(([decl]) => decl);
+    const changedSourceHelpers = uncoveredHelpers(sourceHelpersAfter, sourceHelpersBefore);
+    if (changedSourceDecls.length || droppedSourceDecls.length || changedSourceHelpers.length) {
       throw new Error("Moving the declaration changes elaborated declarations in the source file: " +
-        changedSourceDecls.join(", "));
+        [...changedSourceDecls, ...droppedSourceDecls, ...changedSourceHelpers].join(", "));
     }
-    const transferred = new Map([...targetAfter].filter(([decl]) => !targetBefore.has(decl)));
-    for (const [decl, value] of sourceBefore) {
-      if (sourceAfter.has(decl)) continue;
-      if (transferred.get(decl) !== value) {
-        throw new Error(`Moving ${name} changes or drops elaborated declaration ${decl}`);
-      }
-      transferred.delete(decl);
+    const introducedSourceDecls = [...sourceAfter]
+      .filter(([decl]) => !isGeneratedHelperName(decl) && !sourceBefore.has(decl))
+      .map(([decl]) => decl);
+    if (introducedSourceDecls.length) {
+      throw new Error("Moving the declaration introduces elaborated declarations in the source file: " +
+        introducedSourceDecls.join(", "));
     }
-    if (transferred.size) {
-      throw new Error(`Moving ${name} introduces elaborated declarations: ${[...transferred.keys()].join(", ")}`);
+    const knownHelpers = mergeHelperMultisets(sourceHelpersBefore, targetHelpersBefore);
+    const droppedSourceHelpers = uncoveredHelpers(sourceHelpersBefore,
+      mergeHelperMultisets(sourceHelpersAfter, targetHelpersAfter));
+    if (droppedSourceHelpers.length) {
+      throw new Error(`Moving ${name} changes or drops elaborated declaration ${droppedSourceHelpers.join(", ")}`);
+    }
+    const introducedTargetHelpers = uncoveredHelpers(targetHelpersAfter, knownHelpers);
+    const introducedTargetDecls = [...targetAfter]
+      .filter(([decl]) => !isGeneratedHelperName(decl) && !targetBefore.has(decl) && decl !== name)
+      .map(([decl]) => decl);
+    if (introducedTargetDecls.length || introducedTargetHelpers.length) {
+      throw new Error(`Moving ${name} introduces elaborated declarations: ` +
+        [...introducedTargetDecls, ...introducedTargetHelpers].join(", "));
     }
     source = pruneOpens(source, text => probe(sourceRel, text).rows, sourceRows);
     const targetPublic = new Set(importEntries(target)
@@ -497,17 +570,21 @@ function openCompileSession(sourceRel, targetRel, existingTarget) {
   return { run, artifact, close: () => fs.rmSync(dir, { recursive: true, force: true }) };
 }
 
-function dependsOnModule(text, sourceModule) {
+export function moduleDependsOn(moduleName, targetModule) {
   const seen = new Set();
-  const pending = importEntries(text).map(entry => entry.module);
+  const pending = [moduleName];
   while (pending.length) {
     const module = pending.pop();
-    if (module === sourceModule) return true;
+    if (module === targetModule) return true;
     if (seen.has(module)) continue;
     seen.add(module);
     pending.push(...(repoLocalImports(module) ?? []));
   }
   return false;
+}
+
+function dependsOnModule(text, targetModule) {
+  return importEntries(text).some(entry => moduleDependsOn(entry.module, targetModule));
 }
 
 /**
@@ -517,7 +594,7 @@ function dependsOnModule(text, sourceModule) {
  *
  * A candidate is accepted only when `run` exits 0. Public imports that were
  * already on an existing target stay (`keep`). `meta` imports are not expanded.
- * The target is rejected when it reaches the source module.
+ * The target is rejected when it reaches the source module or itself.
  */
 export function minimizeCompiled(source, target, sourceRel, targetRel, {
   existingTarget = null,
@@ -532,8 +609,12 @@ export function minimizeCompiled(source, target, sourceRel, targetRel, {
   const acceptOpen = file => text => (compiles(file, text) ? "ok" : null);
   try {
     const dependsOnSource = text => dependsOnModule(text, sourceModule);
+    const dependsOnTarget = text => dependsOnModule(text, targetModule);
     if (dependsOnSource(target)) {
       throw new Error(`The target imports its source module ${sourceModule}`);
+    }
+    if (dependsOnTarget(target)) {
+      throw new Error(`The target imports itself: ${targetModule}`);
     }
     const initial = session.run(targetRel, target);
     if (initial.status !== 0) {
@@ -543,12 +624,15 @@ export function minimizeCompiled(source, target, sourceRel, targetRel, {
     const oldTargetImports = new Set(importEntries(existingTarget ?? "")
       .filter(entry => entry.prefix.includes("public")).map(entry => entry.module));
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
-    target = minimizeImports(target, text => !dependsOnSource(text) && compiles(targetRel, text), {
+    if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
+    target = minimizeImports(target, text => !dependsOnSource(text) && !dependsOnTarget(text) &&
+      compiles(targetRel, text), {
       dependencies: entry => entry.prefix.includes("meta") ? [] :
         repoLocalImports(entry.module, { publicOnly: entry.prefix === "public import" }),
       keep: entry => entry.prefix.includes("public") && oldTargetImports.has(entry.module),
     });
     if (dependsOnSource(target)) throw new Error(`The target imports its source module ${sourceModule}`);
+    if (dependsOnTarget(target)) throw new Error(`The target imports itself: ${targetModule}`);
     const built = session.run(targetRel, target, ["-o", session.artifact(targetRel)]);
     if (built.status !== 0) {
       throw new Error(`Could not build temporary target: ${compileFailure(built)}`);
@@ -850,7 +934,7 @@ export function ensureImport(source, moduleName, publicly = false) {
   return lines.join("\n");
 }
 
-const DECLARATION_NODE = /^Lean(?:Def|Theorem|Lemma|Instance|Structure|Class|Abbrev|Inductive|Syntax|Macro|Initialize|MacroRules|Notation)$/;
+const DECLARATION_NODE = /^Lean(?:Def|Theorem|Lemma|Instance|Structure|Class|Abbrev|Inductive|Syntax|Macro|Initialize|MacroRules|Notation|Infixr|Infixl|Infix|Prefix|Postfix)$/;
 const DECLARATION_KEYWORD = /^(?:private\s+|protected\s+|noncomputable\s+|unsafe\s+|partial\s+)*(?:axiom|example|opaque|coinductive|builtin_initialize)\b/;
 
 /** Detect a declaration nested in an `open … in` / `set_option … in` command. */
@@ -1100,7 +1184,7 @@ export function moveDef(filePath, defName, options = {}) {
   sourceWithImport = normalizeModuleHeader(sourceWithImport);
   let targetSource = existingTarget ?? (sourceIsModule ? "module\n@[expose] public section\n" : "");
   for (const entry of importEntries(source)) {
-    if (entry.module === tgtModule) continue;
+    if (moduleDependsOn(entry.module, tgtModule)) continue;
     if (importEntries(targetSource).some(other =>
       other.module === entry.module && other.prefix === entry.prefix)) continue;
     const lines = targetSource.split("\n");

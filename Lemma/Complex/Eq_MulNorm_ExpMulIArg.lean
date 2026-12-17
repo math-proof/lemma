@@ -16,7 +16,7 @@ private lemma main
   rw [ExpMulI.eq.AddCos_MulISin]
   apply Eq.Eq.Eq.eq_of_common_value (f := fun z _ => ↑z.re + I * ↑z.im) (h_a := (Expr.eq.AddRe_MulIIm (z := z)).symm)
   rw [Mul_Add.eq.AddMulS]
-  apply Eq.of.Re.Im
+  apply Eq.Eq_Im.Eq_Re
   simp at *
   have h_Eq : (z.arg : ℂ).cos.re = z.arg.cos := by
     simp [Real.cos]
@@ -30,4 +30,4 @@ private lemma main
 
 
 -- created on 2018-07-26
--- updated on 2026-12-14
+-- updated on 2026-12-17

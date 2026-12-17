@@ -1,14 +1,7 @@
-import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
-import Def.Data.Tensor.Prod
-import Notation.Data.Tensor.Permute
-import Lemma.Fin.Any_Eq_AddMul.of.Lt_Mul
 import Lemma.Nat.Eq_Div.Eq_Mod.of.Eq_AddMul
-import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
+import Lemma.Nat.EqMin.of.Ge
+import Lemma.Tensor.PermuteHead.as.Rotate.of.LeLength
 import Lemma.Vector.GetCast.eq.Get.of.Eq
-import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
-import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
-import Lemma.Vector.GetTranspose.eq.Get
-import Lemma.Vector.SEq.of.All_EqGetS.Eq
 open Nat Bool List Tensor Vector Fin
 
 
@@ -94,5 +87,17 @@ private lemma main
         simp
         rw [EqTake.of.LeLength h]
 
+@[path]
+private lemma ndarray
+-- given
+  (h : s.length ≤ n)
+  (X : NDArray α s) :
+-- imply
+  X.permuteHead n ≃ X.permuteHead s.length :=
+-- proof
+  (PermuteHead.as.Rotate.of.LeLength.ndarray h X).trans
+    (PermuteHead.as.Rotate.of.LeLength.ndarray (le_refl s.length) X).symm
+
 
 -- created on 2025-10-29
+-- updated on 2026-12-17

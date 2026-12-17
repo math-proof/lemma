@@ -2,7 +2,7 @@ module
 public import Mathlib.Combinatorics.SimpleGraph.DegreeSum
 public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import Mathlib.Combinatorics.SimpleGraph.Trails
-public import Theorem.SimpleGraph.EulerCircuit
+public import Lemma.SimpleGraph.EulerCircuit
 public import Def.Combinatorics.SimpleGraph.EdgeIndexedMultigraph.Part2
 
 

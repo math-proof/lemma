@@ -42,7 +42,9 @@
  *   node scripts/defMove.js --def <name> [--dry-run|--no-build|--build-all] <file.lean>
  */
 import fs from "fs";
+import os from "os";
 import path from "path";
+import { spawnSync } from "node:child_process";
 import { pathToFileURL } from "url";
 import { compile } from "../server/parser/lean.js";
 import { REPO_ROOT } from "../server/lean/modulePath.js";
@@ -295,19 +297,45 @@ function collectBinders(node, out) {
   return out;
 }
 
-/** Deepest `LeanColon` of a declaration header (equation-compiler `def`s put it
- *  under a `LeanRightarrow` instead of a `LeanAssign`). */
-function findColon(node) {
+/** Signature `LeanColon` of a declaration header (equation-compiler `def`s put
+ *  it under a `LeanRightarrow`/`LeanCond` instead of a `LeanAssign`). Binder
+ *  groups contain their own `LeanColon`s for `(x : A)`; never descend into them. */
+function findSignatureColon(node) {
   if (!node || typeof node !== "object") return null;
-  if (cls(node) === "LeanColon") return node;
+  const kind = cls(node);
+  if (kind === "LeanColon") return node;
+  if (kind === "LeanParenthesis" || kind === "LeanBrace" || kind === "LeanBracket") return null;
   for (const child of node.args || []) {
-    const found = findColon(child);
+    const found = findSignatureColon(child);
     if (found) return found;
   }
   return null;
 }
 
-/** Name, explicit binders and return type of a `def`/`abbrev` node. */
+function parseHeaderHead(head) {
+  if (isGroup(head)) {
+    const children = (head.args || []).filter((a) => cls(a) !== "LeanLineComment");
+    const nameNode = firstMeaningful(children);
+    const index = children.indexOf(nameNode);
+    const binders = [];
+    for (const child of children.slice(index + 1)) collectBinders(child, binders);
+    return { nameNode, binders };
+  }
+  return { nameNode: head, binders: [] };
+}
+
+/** Header node of an omitted-return declaration (`def f (x : A) := …`). */
+function omittedHeaderNode(assignment) {
+  if (!assignment) return null;
+  let node = firstMeaningful(assignment.args);
+  while (node && (cls(node) === "LeanRightarrow" || cls(node) === "LeanCond")) {
+    node = firstMeaningful(node.args);
+  }
+  return node;
+}
+
+/** Name, explicit binders and return type of a `def`/`abbrev` node. The return
+ *  type is `null` when the declaration omits its type annotation. */
 export function defSignature(defNode) {
   const args = defNode.args || [];
   const assignment = args.find(
@@ -315,28 +343,27 @@ export function defSignature(defNode) {
   );
   // Some equation bodies (notably tactic quotations) are parsed as following
   // top-level nodes, leaving the signature's `LeanColon` directly on the def.
-  const directColon = args.find(a => cls(a) === "LeanColon");
-  const colon = directColon || assignment?.args?.find((a) => cls(a) === "LeanColon") || findColon(assignment);
-  if (!colon) return null;
-  const [head, ...rest] = colon.args || [];
-  let nameNode;
-  let binderContainer = null;
-  if (isGroup(head)) {
-    nameNode = firstMeaningful(head.args);
-    binderContainer = head;
-  } else {
-    nameNode = head;
+  const directColon = args.find((a) => cls(a) === "LeanColon");
+  const colon = directColon || assignment?.args?.find((a) => cls(a) === "LeanColon") || findSignatureColon(assignment);
+  if (!colon) {
+    const header = omittedHeaderNode(assignment);
+    if (!header) return null;
+    const { nameNode, binders } = parseHeaderHead(header);
+    if (!nameNode) return null;
+    return {
+      name: nameText(nameNode),
+      binders,
+      explicit: binders.filter((b) => b.kind === "explicit"),
+      returnNode: null,
+    };
   }
+  const [head, ...rest] = colon.args || [];
+  const parsedHead = parseHeaderHead(head);
+  const nameNode = parsedHead.nameNode;
+  const binders = [...parsedHead.binders];
   const meaningfulRest = (rest || []).filter((a) => cls(a) !== "LeanLineComment");
   let returnNode = meaningfulRest[meaningfulRest.length - 1];
-  const binders = [];
-  if (binderContainer) {
-    const children = (binderContainer.args || []).filter((a) => cls(a) !== "LeanLineComment");
-    for (const child of children.slice(1)) collectBinders(child, binders);
-    for (const child of meaningfulRest.slice(0, -1)) collectBinders(child, binders);
-  } else {
-    for (const child of meaningfulRest.slice(0, -1)) collectBinders(child, binders);
-  }
+  for (const child of meaningfulRest.slice(0, -1)) collectBinders(child, binders);
   // Equation-style `def` (`| … => …`): the signature is written as a bare arrow
   // type, so `A → B` means the same as `(x : A) : B`. Peel the leading arrows
   // into explicit arguments so this form classifies like its binder equivalent.
@@ -460,6 +487,110 @@ export function unwrappedCommand(node) {
   return node;
 }
 
+const inferenceCache = new Map();
+
+function leanEnvironment() {
+  const env = { ...process.env };
+  const elanBin = path.join(os.homedir(), ".elan", "bin");
+  if (fs.existsSync(elanBin)) {
+    env.PATH = `${elanBin}${path.delimiter}${env.PATH || ""}`;
+  }
+  return env;
+}
+
+/** Parse one `#check <fullName>` signature line (`name.{u} binders : Return`)
+ *  into the return-type AST node used by the classifier. */
+function returnNodeFromCheck(fullName, text) {
+  let rest = String(text || "").trim();
+  if (!rest || !rest.startsWith(fullName)) return null;
+  rest = rest.slice(fullName.length).trimStart();
+  if (rest.startsWith(".{")) {
+    let depth = 0;
+    let end = -1;
+    for (let i = 1; i < rest.length; i++) {
+      if (rest[i] === "{") depth++;
+      else if (rest[i] === "}") {
+        depth--;
+        if (depth === 0) {
+          end = i;
+          break;
+        }
+      }
+    }
+    if (end < 0) return null;
+    rest = rest.slice(end + 1).trimStart();
+  }
+  if (!rest) return null;
+  try {
+    const ast = compileForDefPath(`def __defPathProbe ${rest} := sorry\n`);
+    const node = (ast.args || []).map(unwrappedCommand).find((n) => cls(n) === "LeanDef");
+    return node ? defSignature(node)?.returnNode ?? null : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Infer omitted return annotations from the Lean compiler (`#check` output). */
+function inferReturnNodes(source, requests) {
+  const results = new Map();
+  const names = [...new Set(requests)];
+  if (!names.length) return results;
+  let cache = inferenceCache.get(source);
+  if (!cache) {
+    cache = new Map();
+    inferenceCache.set(source, cache);
+  }
+  const missing = names.filter((name) => !cache.has(name));
+  if (missing.length) {
+    const tmpRoot = path.join(REPO_ROOT, "tmp");
+    fs.mkdirSync(tmpRoot, { recursive: true });
+    const dir = fs.mkdtempSync(path.join(tmpRoot, "defPath-infer-"));
+    const probe = path.join(dir, "Probe.lean");
+    const marker = `__DEFPATH_INFER_${process.pid}_${Date.now()}_`;
+    const chunks = [source.endsWith("\n") ? source : `${source}\n`];
+    missing.forEach((name, index) => {
+      chunks.push(`#eval IO.println "${marker}${index}_START"`);
+      chunks.push(`#check _root_.${name}`);
+      chunks.push(`#eval IO.println "${marker}${index}_END"`);
+    });
+    try {
+      fs.writeFileSync(probe, chunks.join("\n"), "utf8");
+      const ran = spawnSync("lake", ["env", "lean", probe], {
+        cwd: REPO_ROOT,
+        env: leanEnvironment(),
+        encoding: "utf8",
+        maxBuffer: 64 * 1024 * 1024,
+      });
+      const segments = new Map();
+      const startRe = new RegExp(`^${marker}(\\d+)_START$`);
+      const endRe = new RegExp(`^${marker}(\\d+)_END$`);
+      let current = null;
+      for (const line of String(ran.stdout || "").split(/\r?\n/)) {
+        const start = line.match(startRe);
+        if (start) {
+          current = { index: Number(start[1]), lines: [] };
+          continue;
+        }
+        const end = line.match(endRe);
+        if (end && current && Number(end[1]) === current.index) {
+          segments.set(current.index, current.lines.join("\n"));
+          current = null;
+          continue;
+        }
+        if (current) current.lines.push(line);
+      }
+      missing.forEach((name, index) => {
+        const text = segments.get(index);
+        cache.set(name, text == null ? null : returnNodeFromCheck(name, text));
+      });
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }
+  for (const name of names) results.set(name, cache.get(name));
+  return results;
+}
+
 /**
  * Every `def`, `abbrev`, or `theorem` of a Lean file with its prescribed and actual path.
  *
@@ -474,7 +605,7 @@ export function defPaths(filePath, options = {}) {
     : fs.readFileSync(abs, "utf8");
   const ast = compileForDefPath(source);
   const actual = path.relative(options.root || REPO_ROOT, abs).replace(/\\/g, "/");
-  const defs = [];
+  const entries = [];
   walkModule(ast, (node, enclosing) => {
     const signature = defSignature(node);
     if (!signature || !signature.name) return;
@@ -491,9 +622,20 @@ export function defPaths(filePath, options = {}) {
         `theorem ${signature.name} must be declared inside a namespace (${actual}:${declarationLine})`,
       );
     }
+    entries.push({ node, signature, fullName, namespace, isTheorem });
+  });
+  const missingReturns = entries.filter((entry) => !entry.signature.returnNode);
+  if (missingReturns.length) {
+    const inferred = inferReturnNodes(source, missingReturns.map((entry) => entry.fullName));
+    for (const entry of missingReturns) {
+      const returnNode = inferred.get(entry.fullName);
+      if (returnNode) entry.signature.returnNode = returnNode;
+    }
+  }
+  const defs = entries.map(({ node, signature, fullName, namespace, isTheorem }) => {
     const suggestion = suggestedDefPath(namespace, signature, cls(node));
     const expected = suggestion?.path ?? null;
-    defs.push({
+    return {
       name: fullName,
       line: node.line,
       namespace,
@@ -504,7 +646,7 @@ export function defPaths(filePath, options = {}) {
       expected,
       actual,
       ok: !!expected && expected === actual,
-    });
+    };
   });
   return { defs, ok: defs.every((def) => def.ok) };
 }

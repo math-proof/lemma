@@ -1,6 +1,21 @@
 module
 
-public meta import Def.Tactic.Attr.Basic.Part2
+public meta import Def.ListString.OptionListString.String
+public meta import Def.ListString.ListString.ListBool
+public meta import Def.Expr.ProdNat_Expr.Bool.Nat.Expr
+public meta import Def.Expr.ProdListProdBool_Expr.Nat.Expr.Expr
+public meta import Def.ListString.Name.Nat.Bool
+public meta import Def.Expr.ProdNat_Expr.Nat.Expr
+public meta import Def.Expr.ProdExprS.Expr
+public meta import Def.Name.CoreMBool
+public meta import Def.ListString.Name
+public meta import Def.ListString.ProdListSString
+public meta import Def.Expr.ProdExprS.Bool.Expr
+public meta import Def.Name.Name.Bool.ListString
+public meta import Def.Expr.ProdExprS.Nat.FunctionExprS.Expr
+public meta import Def.Expr.MetaMProdExprS.Nat.Expr
+public meta import Def.ListChar.ListChar
+public meta import Def.Expr.ProdListProdBool_Expr.Bool.Nat.Expr
 public import Theorem.Lean.Meta.Expr
 public meta import Theorem.Lean.Meta.Expr
 public meta section
@@ -415,7 +430,7 @@ initialize registerBuiltinAttribute {
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
     let decl ← withoutExporting do getConstInfo declName
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let levelParams := decl.levelParams
     let ⟨index, type, value⟩ := Expr.mt decl.type (.const declName (levelParams.map .param)) stx.getNum
     addAndCompile <| .thmDecl {
@@ -441,7 +456,7 @@ initialize registerBuiltinAttribute {
   descr := "Automatically generate the mt version of the mp implication of an equivalence theorem"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let parity := stx.getNum
@@ -471,7 +486,7 @@ initialize registerBuiltinAttribute {
   descr := "Automatically generate the mt version of the mpr implication of an equivalence theorem"
   applicationTime := .afterCompilation
   add := fun declName stx kind => do
-    let constructor_order ← constructor_order declName
+    let constructor_order ← Name.constructor_order declName
     let decl ← withoutExporting do getConstInfo declName
     let levelParams := decl.levelParams
     let parity := stx.getNum

@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.LSeries.Artin
-public import Theorem.Nat.LSeries.Artin
+public import Lemma.Nat.LSeries.Artin
 public import Def.MathlibExtTest.NumberTheory.LSeries.Artin
 
 public section

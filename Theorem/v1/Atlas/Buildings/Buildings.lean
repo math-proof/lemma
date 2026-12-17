@@ -44,7 +44,7 @@ public import Theorem.Finset.Any_And_All_EqAndAll_IsMaximalAndAll_EqImageSOrAdja
 public import Lemma.Set.ApartmentsToApartmentSystem.eq.Apartments.of.IsThick
 public import Theorem.Finset.ImageRetractionMap.in.Faces.of.IsMaximal.In_Faces.In_Apartments
 public import Lemma.Finset.Any_And_Subset.of.In_Faces.In_Apartments
-public import Theorem.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
+public import Lemma.Finset.Any_And_All_Eq.of.IsMaximal.In_Faces.In_Apartments
 public import Theorem.Set.Empty.in.Bounded
 public import Theorem.Set.IsBoundedSetOrbit.of.IsBounded.IsBoundedPointOrbit.All_All_Dist
 public import Theorem.Set.RadiusFrom.ge.Zero
@@ -94,7 +94,7 @@ public import Theorem.Finset.EqImageRefl.of.Ne.EqImageToFun.EqImageToFun.IsMaxim
 public import Lemma.Finset.Any_EqImageAndEqImage.of.Adjacent.HasSufficientFoldings
 public import Lemma.Finset.Adjacent
 public import Lemma.Nat.NotChamberAdjacent
-public import Theorem.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.of.All.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Theorem.Set.EqSimpleDeletionImpliesCoxeterSystem.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
@@ -142,7 +142,7 @@ public import Theorem.Fin.PermCoxeterMulEquiv_AdjTransposition.eq.Simple_A
 public import Theorem.List.Any_And_IsReduced_EraseIdx.of.LtLengthMulWordProdSimple_Length_WordProd.IsReduced
 public import Lemma.List.ProdMap.eq.PowMul.of.All_EqGet_GetAdd_2.Ge_1.EqLength_Mul2
 public import Lemma.List.EqWordSSigma.of.WordProd
-public import Lemma.Fin.Any_And_Eq_0AndEq_1.of.Eq_0.Ne_0.IsSymm.Nondegenerate
+public import Lemma.LinearMap.Any_AndEq_1AndEqS.Eq_0.Ne_0.IsSymm.Nondegenerate
 public import Lemma.Fin.IsFormPreserving1
 public import Lemma.Fin.Eq1AndEq0AndEq1.of.Eq0.Ne0.IsSymm.Nondegenerate
 public import Lemma.Submodule.OfEq.eq.M.of.Eq
@@ -161,7 +161,7 @@ public import Lemma.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceI
 public import Lemma.Fin.Eq.of.Ne_0.All_Eq
 public import Lemma.Nat.BorelInLabelPreserving
 public import Theorem.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
-public import Theorem.Int.Basis.of.Basis
+public import Lemma.Int.Basis.of.Basis
 public import Theorem.Int.InjectiveAlgHomOmega
 public import Theorem.Finsupp.LambdaLift.eq.SMul
 public import Lemma.Real.All_All_Eq
@@ -171,7 +171,7 @@ public import Theorem.Real.IsLocallyFiniteAffineArr
 public import Lemma.Real.Eq.of.GetE0.LinearPartHomE
 public import Theorem.Real.LinearReflection.eq.Sub_SMul.of.EqNorm_1
 public import Lemma.Real.LinearReflectionLM.eq.LinearReflection
-public import Theorem.Finset.All_In_Roots.of.WeylGroupMem
+public import Lemma.Finset.All_In_Roots.of.WeylGroupMem
 public import Theorem.Finset.Inner.ne.Zero.of.Nonempty.All_Ne_0
 public import Theorem.Matrix.BasePoint.in.Carrier
 public import Theorem.Real.NormInwardUnitNormal.eq.One
@@ -181,7 +181,7 @@ public import Theorem.Set.In_PositiveHalfSpaceOrIn_NegativeHalfSpace.of.In_Hyper
 public import Theorem.Set.Any_Any_IsWallSetAndSeparatesChambers.of.IsLocallyFinite.NeSetSet
 public import Lemma.Submodule.Any_LtAndLtAndEqFinrankK_AddFinrankK1.of.LeAddFinrankK2_FinrankK.Lt
 public import Lemma.Fin.EqLinesFrameOfBasis
-public import Lemma.Fin.All_Eq_Val.of.Eq.Eq_0.StrictMono
+public import Lemma.Fin.All_Eq_Val.Eq.Eq_0.StrictMono
 public import Lemma.Fin.LeCard
 public import Theorem.Nat.TypeA_CoxeterMatrixA
 public import Lemma.Nat.InjectiveJoinSub
@@ -251,7 +251,7 @@ public import Theorem.Real.GetCoxeterRepresentationMulMul_Simple.eq.GeneralizedR
 public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
-public import Lemma.Fin.All_Eq_0.of.IsHyperbolic.IsAnisotropic
+public import Lemma.LinearMap.All_Eq_0.IsHyperbolic.IsAnisotropic
 public import Lemma.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
 public import Lemma.Fin.Eq_Neg.of.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS

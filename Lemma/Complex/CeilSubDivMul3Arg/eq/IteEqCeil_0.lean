@@ -1,6 +1,6 @@
 import Lemma.Complex.MulPowS_Inv3.eq.MulPow_Inv3Ite_1
 import Lemma.Complex.ArgPow_Inv.eq.DivArg
-import Lemma.Complex.EqArgExpMulI.of.In_Ioc
+import Lemma.Complex.EqArgExpMulI.In_IocNeg_Pi
 import Lemma.Complex.EqSquareSqrt
 import Lemma.Nat.Mul.eq.Zero.is.OrEqS_0
 import Lemma.Nat.Ne_0.Ne_0.of.Mul.ne.Zero
@@ -11,7 +11,7 @@ open Bool Complex Nat
 private lemma main
   {p q : ℂ} :
 -- imply
-  let δ := 4 * p ^ 3 / 27 + q ^ 2
+  let δ := 4 * p³ / 27 + q²
   let U := √δ - q
   let V := -√δ - q
   ⌈3 * arg (∛U * ∛V) / (2 * π) - 1 / 2⌉ =
@@ -25,7 +25,7 @@ private lemma main
   intro δ U V
   have hsq : √δ * √δ = δ := by
     simpa [pow_two] using (EqSquareSqrt : (√δ)² = δ)
-  have hUV : U * V = -(4 * p ^ 3 / 27) := by grind
+  have hUV : U * V = -(4 * p³ / 27) := by grind
   if hp : p = 0 then
     have hz : ∛(0 : ℂ) = 0 := by
       simp only [Root.cubic]
@@ -38,7 +38,7 @@ private lemma main
     have hceil0 : ⌈(-1 / 2 : ℝ)⌉ = 0 := by
       apply Int.EqCeil.of.Lt.Le <;> norm_num
     have hsimp :
-        3 * arg (∛U * ∛V) / (2 * π) - 1 / 2 = -1 / 2 := by
+      3 * arg (∛U * ∛V) / (2 * π) - 1 / 2 = -1 / 2 := by
       rw [harg]
       ring
     rw [hsimp, hceil0]
@@ -60,7 +60,7 @@ private lemma main
       apply Int.EqCeil.of.Lt.Le
       ·
         have := div_lt_div_of_pos_right hθ₁ hden
-        have hsimp' : (-π) / (2 * π) = (-1 / 2 : ℝ) := by field_simp
+        have hsimp' : -π / (2 * π) = (-1 / 2 : ℝ) := by field_simp
         rw [hsimp'] at this
         linarith
       ·
@@ -76,7 +76,7 @@ private lemma main
       rw [cpow_def_of_ne_zero hUV0]
       apply exp_ne_zero
     have hfac :
-        (if U = 0 ∨ V = 0 ∨ d = 0 then (1 : ℂ)
+      (if U = 0 ∨ V = 0 ∨ d = 0 then (1 : ℂ)
           else if arg U + arg V > π then
             ↑(-(1 / 2 : ℝ)) + I * ↑(√3 / 2 : ℝ)
           else
@@ -93,8 +93,8 @@ private lemma main
         rw [Sub_MulI.eq.ExpMulIDivMulNeg2Pi3]
         apply exp_ne_zero
     have harg_fac :
-        arg
-            (if U = 0 ∨ V = 0 ∨ d = 0 then (1 : ℂ)
+      arg
+        (if U = 0 ∨ V = 0 ∨ d = 0 then (1 : ℂ)
               else if arg U + arg V > π then
                 ↑(-(1 / 2 : ℝ)) + I * ↑(√3 / 2 : ℝ)
               else
@@ -115,7 +115,7 @@ private lemma main
           have : (I * (2 * π / 3) : ℂ) = I * (2 * π / 3 : ℝ) := by
             simp [div_eq_mul_inv]
           rw [this]
-          apply EqArgExpMulI.of.In_Ioc
+          apply EqArgExpMulI.In_IocNeg_Pi
           apply Set.In_Ioc.of.Lt.Le <;> linarith [Real.pi_pos]
         rw [this]
         ring
@@ -123,7 +123,7 @@ private lemma main
         obtain ⟨_, hrest⟩ := AndNotS.of.NotOr h0
         obtain ⟨_, hdne⟩ := AndNotS.of.NotOr hrest
         have hdneg : d = -1 := by
-          obtain h | h := OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero hdne
+          obtain h | h := EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS hdne
           ·
             apply (hgt (GtAddArgS.of.EqCeilSubDivS (A := U) (B := V) h)).elim
           ·
@@ -137,19 +137,19 @@ private lemma main
           have : (I * (-2 * π / 3) : ℂ) = I * (-2 * π / 3 : ℝ) := by
             simp [div_eq_mul_inv]
           rw [this]
-          apply EqArgExpMulI.of.In_Ioc
+          apply EqArgExpMulI.In_IocNeg_Pi
           apply Set.In_Ioc.of.Lt.Le <;> linarith [Real.pi_pos]
         rw [this]
         ring
     have harg_prod :
-        arg (∛U * ∛V) = (arg U + arg V) / 3 := by
+      arg (∛U * ∛V) = (arg U + arg V) / 3 := by
       rw [MulPowS_Inv3.eq.MulPow_Inv3Ite_1 (A := U) (B := V)]
-      rw [ArgMul.eq.SubAddArgSMul_Ceil.of.Ne_0.Ne_0 hUV_cbrt hfac]
+      rw [ArgMul.eq.SubAddArgS_MulMul2PiCeilSubDivS.Ne_0.Ne_0 hUV_cbrt hfac]
       have : arg ∛(U * V) = arg (U * V) / 3 := by
         simp only [Root.cubic]
         convert ArgPow_Inv.eq.DivArg (U * V) 3
       rw [this, harg_fac]
-      have hargUV := ArgMul.eq.SubAddArgSMul_Ceil.of.Ne_0.Ne_0 hU hV
+      have hargUV := ArgMul.eq.SubAddArgS_MulMul2PiCeilSubDivS.Ne_0.Ne_0 hU hV
       have hsum : arg (U * V) / 3 + 2 * π * d / 3 = (arg U + arg V) / 3 := by grind
       have hwrap : ⌈((arg U + arg V) / 3) / (2 * π) - 1 / 2⌉ = 0 := by
         have hsumI := Set.Add.in.Ioc.of.In.In (Arg.in.IocNegPiPi U) (Arg.in.IocNegPiPi V)
@@ -171,7 +171,7 @@ private lemma main
     rw [harg_prod]
     have h3 : (3 : ℝ) ≠ 0 := by norm_num
     have hsimp :
-        3 * ((arg U + arg V) / 3) / (2 * π) - 1 / 2 =
+      3 * ((arg U + arg V) / 3) / (2 * π) - 1 / 2 =
           (arg U + arg V) / (2 * π) - 1 / 2 := by
       field_simp [h3]
     rw [hsimp]
@@ -181,7 +181,7 @@ private lemma main
     ·
       apply EqCeilSubDivS.of.GtAddArgS (A := U) (B := V) hgt
     ·
-      obtain h | h := OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero (by grind : d ≠ 0)
+      obtain h | h := EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS (by grind : d ≠ 0)
       ·
         apply (hgt (GtAddArgS.of.EqCeilSubDivS (A := U) (B := V) h)).elim
       ·
@@ -189,4 +189,4 @@ private lemma main
 
 
 -- created on 2018-11-08
--- updated on 2026-08-29
+-- updated on 2026-12-17

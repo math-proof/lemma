@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.ProjectionTheory.code.ABCSumProduct
 public import Def.v1.Atlas.ProjectionTheory.code.AuxiliaryLemma
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.AuxiliaryLemma
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.AuxiliaryLemma
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BKTLemma2
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.BKTLemma3
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.BSGProposition

@@ -1,22 +1,19 @@
 module
-public import Initialize.Tactic.Attr.Basic
-public import Mathlib
-public import Def.NumberTheory.RothAuxiliary
-public import Theorem.Polynomial.Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent
-open MathlibExt.NumberTheory.RothAuxiliary
-open Polynomial
-public section
+public import Lemma.Polynomial.Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent
+open MathlibExt.NumberTheory.RothAuxiliary Polynomial
+set_option linter.unusedVariables false
 
 
 @[path]
 private lemma main
-  {k : ℕ} [Field K] [CharZero K]
-  (f : Fin k → K[X])
--- given
-  (hf : LinearIndependent K f) :
+  [Field K]
+  [CharZero K]
+  {k : ℕ} :
 -- imply
-  (Matrix.det fun s j ↦ (derivative^[s.val]) (f j)) ≠ 0 := by
+  ∀ f : Fin k → K[X], ∀ hf : LinearIndependent K f,
+    (Matrix.det fun s j ↦ (derivative^[s.val]) (f <| j)) ≠ 0 := by
 -- proof
+  intro f hf
   obtain ⟨n, hn, hdet⟩ := Any_And_Det_PowDerivative.ne.Zero.of.LinearIndependent f hf
   have hninj : Function.Injective n := by
     intro s t hst
@@ -71,4 +68,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-17

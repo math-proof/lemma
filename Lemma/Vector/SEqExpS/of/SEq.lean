@@ -1,7 +1,7 @@
 import Instance.Data.Fin.Exp
-import Lemma.Bool.SEqUFnS.of.SEq
+import Lemma.Vector.SEq.SEq.SEqUFnS
 import Instance.Data.Vector.Functions
-open Bool Exp
+open Bool Exp Vector
 
 
 @[path]
@@ -14,7 +14,7 @@ private lemma main
 -- imply
   exp x ≃ exp y := by
 -- proof
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 @[path]
 private lemma Fun
@@ -26,7 +26,7 @@ private lemma Fun
 -- imply
   SEq (Vector := fun k => Fin k → α) (exp x) (exp y) := by
 -- proof
-  apply SEqUFnS.of.SEq h
+  apply SEq.SEq.SEqUFnS h
 
 
 -- created on 2025-12-04

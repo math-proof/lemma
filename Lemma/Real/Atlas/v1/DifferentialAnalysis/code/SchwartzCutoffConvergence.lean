@@ -1,17 +1,18 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.SchwartzCutoffConvergence
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.SchwartzCutoffConvergence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Filter Topology Metric SchwartzMap
 open scoped NNReal
 
-
-namespace SchwartzMap
 
 /--
 [bumpSeq_rIn](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpSeq_rIn
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {m : ℕ} :
@@ -20,15 +21,11 @@ lemma bumpSeq_rIn
 -- proof
   rfl
 
-end SchwartzMap
-
-namespace SchwartzMap
-
 /--
 [bumpSeq_rOut](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpSeq_rOut
+private lemma bumpSeq_rOut
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   {m : ℕ} :
@@ -37,56 +34,49 @@ lemma bumpSeq_rOut
 -- proof
   rfl
 
-end SchwartzMap
-
-namespace SchwartzMap
-
 /--
 [bumpSeq_one_of_norm_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpSeq_one_of_norm_le
+private lemma bumpSeq_one_of_norm_le
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
   {m : ℕ}
   {x : E}
 -- given
-  (hx : ‖x‖ ≤ ↑m + 1) :
+  (h : ‖x‖ ≤ ↑m + 1) :
 -- imply
   bumpSeq (E := E) m x = 1 := by
 -- proof
   apply ContDiffBump.one_of_mem_closedBall
   simp only [Metric.mem_closedBall, dist_zero_right]
-  exact hx
-
-end SchwartzMap
-
-namespace SchwartzMap
+  exact h
 
 /--
 [bumpSeq_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpSeq_hasTemperateGrowth
+private lemma bumpSeq_hasTemperateGrowth
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
   {m : ℕ} :
 -- imply
   Function.HasTemperateGrowth (fun x => (bumpSeq (E := E) m x : ℝ)) :=
 -- proof
   HasCompactSupport.hasTemperateGrowth (bumpSeq m).hasCompactSupport (bumpSeq m).contDiff
 
-end SchwartzMap
-
-namespace SchwartzMap
-
 /--
 [bumpCutoffMul_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpCutoffMul_apply
+private lemma bumpCutoffMul_apply
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
   {m : ℕ}
   {f : SchwartzMap E F}
   {x : E} :
@@ -94,19 +84,19 @@ lemma bumpCutoffMul_apply
   bumpCutoffMul m f x = bumpSeq (E := E) m x • f x := by
 -- proof
   unfold bumpCutoffMul
-  rw [SchwartzMap.smulLeftCLM_apply (bumpSeq_hasTemperateGrowth m)]
-
-end SchwartzMap
-
-namespace SchwartzMap
+  exact SchwartzMap.smulLeftCLM_apply_apply
+    (bumpSeq_hasTemperateGrowth (m := m)) f x
 
 /--
 [bumpCutoffMul_hasCompactSupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma bumpCutoffMul_hasCompactSupport
+private lemma bumpCutoffMul_hasCompactSupport
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
   {m : ℕ}
   {f : SchwartzMap E F} :
 -- imply
@@ -125,66 +115,186 @@ lemma bumpCutoffMul_hasCompactSupport
   have := (bumpSeq m).zero_of_le_dist hout
   simp [this] at hx
 
-end SchwartzMap
-
-namespace SchwartzMap
-
 /--
 [sub_bumpCutoffMul_eventuallyEq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma sub_bumpCutoffMul_eventuallyEq_zero
+private lemma sub_bumpCutoffMul_eventuallyEq_zero
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
   {m : ℕ}
   {f : SchwartzMap E F}
   {x : E}
 -- given
-  (hx : ‖x‖ < ↑m + 1) :
+  (h : ‖x‖ < ↑m + 1) :
 -- imply
   (fun y => (f - bumpCutoffMul m f) y) =ᶠ[nhds x] (fun _ => (0 : F)) := by
 -- proof
   have hmem : x ∈ Metric.ball (0 : E) (bumpSeq (E := E) m).rIn := by
-    simp only [Metric.mem_ball, dist_zero_right, bumpSeq]; exact hx
+    simp only [Metric.mem_ball, dist_zero_right, bumpSeq]; exact h
   have hev := (bumpSeq (E := E) m).eventuallyEq_one_of_mem_ball hmem
   filter_upwards [hev] with y hy
-  simp only [sub_apply, bumpCutoffMul_apply, Pi.one_apply] at hy ⊢
-  rw [hy, one_smul, sub_self]
-
-end SchwartzMap
-
-namespace SchwartzMap
+  change f y - bumpCutoffMul m f y = 0
+  rw [bumpCutoffMul_apply, hy]
+  simp only [Pi.one_apply, one_smul, sub_self]
 
 /--
 [iteratedFDeriv_sub_bumpCutoffMul_eq_zero](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma iteratedFDeriv_sub_bumpCutoffMul_eq_zero
+private lemma iteratedFDeriv_sub_bumpCutoffMul_eq_zero
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
-  {m : ℕ}
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  {m n : ℕ}
   {f : SchwartzMap E F}
-  {n : ℕ}
   {x : E}
 -- given
-  (hx : ‖x‖ < ↑m + 1) :
+  (h : ‖x‖ < ↑m + 1) :
 -- imply
   iteratedFDeriv ℝ n (fun y => (f - bumpCutoffMul m f) y) x = 0 := by
 -- proof
-  have hev := sub_bumpCutoffMul_eventuallyEq_zero m f hx
-  have h := (hev.iteratedFDeriv ℝ n).self_of_nhds
+  have hev := sub_bumpCutoffMul_eventuallyEq_zero (m := m) (f := f) h
+  have h := (hev.iteratedFDeriv ℝ n).eq_of_nhds
   rw [h]
   obtain rfl | hn := eq_or_ne n 0
-  · ext v; simp
+  ·
+    ext v
+    simp
   · simp [iteratedFDeriv_const_of_ne hn (0 : F)]
-
-end SchwartzMap
 
 /--
 [SchwartzMap.seminorm_le_div_of_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/SchwartzCutoffConvergence.lean)
 -/
 @[path]
-lemma SchwartzMap.seminorm_le_div_of_vanish
+private lemma seminorm_le_div_of_vanish
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  [NormedField 𝕜]
+  [NormedSpace 𝕜 F]
+  [SMulCommClass ℝ 𝕜 F]
+  {g : SchwartzMap E F}
+  {k j : ℕ}
+  {R : ℝ}
+-- given
+  (h₀ : R > 0)
+  (h₁ : ∀ x : E, ‖x‖ < R → iteratedFDeriv ℝ j (⇑g) x = 0) :
+-- imply
+  (SchwartzMap.seminorm 𝕜 k j) g ≤ (SchwartzMap.seminorm 𝕜 (k + 1) j) g / R := by
+-- proof
+  rw [div_eq_inv_mul]
+  apply g.seminorm_le_bound 𝕜 k j (by positivity)
+  intro x
+  if hx : ‖x‖ < R then
+    rw [h₁ x hx, norm_zero, mul_zero]
+    positivity
+  else
+    push Not at hx
+    have h_eq₁ : ‖x‖ ^ k * ‖iteratedFDeriv ℝ j (⇑g) x‖ =
+        R⁻¹ * (R * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ := by
+      rw [inv_mul_cancel_left₀ (ne_of_gt h₀)]
+    have h_le₁ : R⁻¹ * (R * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ ≤
+        R⁻¹ * (‖x‖ * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ := by
+      gcongr
+    have h_eq₂ : R⁻¹ * (‖x‖ * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ =
+        R⁻¹ * (‖x‖ ^ (k + 1) * ‖iteratedFDeriv ℝ j (⇑g) x‖) := by
+      rw [pow_succ]
+      ring
+    refine h_eq₁.le.trans (h_le₁.trans (h_eq₂.le.trans ?_))
+    gcongr
+    exact SchwartzMap.le_seminorm 𝕜 (k + 1) j g x
+
+public abbrev SchwartzMap.bumpSeq_rIn
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  {m : ℕ} :
+  (bumpSeq (E := E) m).rIn = ↑m + 1 :=
+  main (E := E) (m := m)
+
+public abbrev SchwartzMap.bumpSeq_rOut
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  {m : ℕ} :
+  (bumpSeq (E := E) m).rOut = ↑m + 2 :=
+  _root_.bumpSeq_rOut (E := E) (m := m)
+
+public abbrev SchwartzMap.bumpSeq_one_of_norm_le
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {m : ℕ}
+  {x : E}
+  (hx : ‖x‖ ≤ ↑m + 1) :
+  bumpSeq (E := E) m x = 1 :=
+  _root_.bumpSeq_one_of_norm_le (m := m) (x := x) hx
+
+public abbrev SchwartzMap.bumpSeq_hasTemperateGrowth
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  {m : ℕ} :
+  Function.HasTemperateGrowth (fun x => (bumpSeq (E := E) m x : ℝ)) :=
+  _root_.bumpSeq_hasTemperateGrowth (m := m)
+
+public abbrev SchwartzMap.bumpCutoffMul_apply
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  {m : ℕ}
+  {f : SchwartzMap E F}
+  {x : E} :
+  bumpCutoffMul m f x = bumpSeq (E := E) m x • f x :=
+  _root_.bumpCutoffMul_apply (m := m) (f := f) (x := x)
+
+public abbrev SchwartzMap.bumpCutoffMul_hasCompactSupport
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  {m : ℕ}
+  {f : SchwartzMap E F} :
+  HasCompactSupport (bumpCutoffMul m f) :=
+  _root_.bumpCutoffMul_hasCompactSupport (m := m) (f := f)
+
+public abbrev SchwartzMap.sub_bumpCutoffMul_eventuallyEq_zero
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  {m : ℕ}
+  {f : SchwartzMap E F}
+  {x : E}
+  (hx : ‖x‖ < ↑m + 1) :
+  (fun y => (f - bumpCutoffMul m f) y) =ᶠ[nhds x] (fun _ => (0 : F)) :=
+  _root_.sub_bumpCutoffMul_eventuallyEq_zero (m := m) (f := f) (x := x) hx
+
+public abbrev SchwartzMap.iteratedFDeriv_sub_bumpCutoffMul_eq_zero
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℝ F]
+  {m : ℕ}
+  {f : SchwartzMap E F}
+  {n : ℕ}
+  {x : E}
+  (hx : ‖x‖ < ↑m + 1) :
+  iteratedFDeriv ℝ n (fun y => (f - bumpCutoffMul m f) y) x = 0 :=
+  _root_.iteratedFDeriv_sub_bumpCutoffMul_eq_zero (m := m) (f := f) (n := n) (x := x) hx
+
+set_option linter.overlappingInstances false in
+public abbrev SchwartzMap.seminorm_le_div_of_vanish
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup E]
@@ -198,33 +308,11 @@ lemma SchwartzMap.seminorm_le_div_of_vanish
   {g : SchwartzMap E F}
   {k j : ℕ}
   {R : ℝ}
--- given
   (hR : 0 < R)
   (hvanish : ∀ x : E, ‖x‖ < R → iteratedFDeriv ℝ j (⇑g) x = 0) :
--- imply
-  (SchwartzMap.seminorm 𝕜 k j) g ≤ (SchwartzMap.seminorm 𝕜 (k + 1) j) g / R := by
--- proof
-  rw [div_eq_inv_mul]
-  apply SchwartzMap.seminorm_le_bound 𝕜 k j g (by positivity)
-  intro x
-  by_cases hx : ‖x‖ < R
-  · rw [hvanish x hx, norm_zero, mul_zero]; positivity
-  · push Not at hx
-    calc ‖x‖ ^ k * ‖iteratedFDeriv ℝ j (⇑g) x‖
-      = R⁻¹ * (R * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ := by
-        rw [inv_mul_cancel_left₀ (ne_of_gt hR)]
-      _ ≤ R⁻¹ * (‖x‖ * ‖x‖ ^ k) * ‖iteratedFDeriv ℝ j (⇑g) x‖ := by
-        gcongr
-      _ = R⁻¹ * (‖x‖ ^ (k + 1) * ‖iteratedFDeriv ℝ j (⇑g) x‖) := by
-        rw [pow_succ]; ring
-      _ ≤ R⁻¹ * (SchwartzMap.seminorm 𝕜 (k + 1) j) g := by
-        gcongr; exact SchwartzMap.le_seminorm 𝕜 (k + 1) j g x
--- Iterated Fréchet derivatives of a `ContDiffBump` on `E` admit a uniform bound `C`
--- depending only on the order `n` and the ratio `rOut/rIn`.
-namespace SchwartzMap
--- Cutoff convergence (Melrose Lemma 8.8): every Schwartz seminorm of `f - χ_m f`
--- tends to `0` as `m → ∞`, hence `χ_m f → f` in the Schwartz topology.
-end SchwartzMap
+  (SchwartzMap.seminorm 𝕜 k j) g ≤ (SchwartzMap.seminorm 𝕜 (k + 1) j) g / R :=
+  _root_.seminorm_le_div_of_vanish (𝕜 := 𝕜) (g := g) (k := k) (j := j) (R := R) hR hvanish
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-17

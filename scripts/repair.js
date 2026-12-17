@@ -28,7 +28,7 @@ async function main() {
   try {
     const before = await searchFingerprintModules(pool, pattern);
     printMatches('Modules to rebuild', before);
-    const runner = fileURLToPath(new URL('./echo.js', import.meta.url));
+    const runner = fileURLToPath(new URL('./render.js', import.meta.url));
     let failures = 0;
     for (const { module } of before) {
       if (!isValidModuleName(module)) {
@@ -37,7 +37,7 @@ async function main() {
         continue;
       }
       console.log('Rebuilding ' + module);
-      const result = spawnSync(process.execPath, [runner, moduleToLeanPath(module)], {
+      const result = spawnSync(process.execPath, [runner, '--echo', moduleToLeanPath(module)], {
         cwd: REPO_ROOT, stdio: 'inherit',
       });
       if (result.status !== 0) {

@@ -17,6 +17,7 @@ import { EditorState, Compartment } from "@codemirror/state";
 import {
   EditorView, lineNumbers, keymap, drawSelection, highlightSpecialChars,
 } from "@codemirror/view";
+import { autocompletion } from "@codemirror/autocomplete";
 import { defaultKeymap, history, historyKeymap, indentWithTab, deleteLine } from "@codemirror/commands";
 import {
   bracketMatching, indentOnInput, StreamLanguage,
@@ -30,6 +31,7 @@ import { sql } from "@codemirror/lang-sql";
 import { markdown } from "@codemirror/lang-markdown";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { leanMode } from "../js/codemirror-lean.js";
+import { leanLatexCompletionSource } from "../js/leanLatexHints.js";
 import { VSCodeSearchPanel, registerSearchView, unregisterSearchView } from "../js/findHistory.js";
 
 /* Stable fallback so prop-less computed reads don't churn child props. */
@@ -40,10 +42,14 @@ const EMPTY = {};
 const leanLanguage = StreamLanguage.define(leanMode);
 const shellLanguage = StreamLanguage.define(shell);
 
+function isLeanPath(path) {
+  return String(path || '').toLowerCase().endsWith('.lean');
+}
+
 function languageFor(path) {
   const p = String(path || '').toLowerCase();
   if (p.endsWith('.vue')) return html();
-  if (p.endsWith('.lean')) return leanLanguage;
+  if (isLeanPath(p)) return leanLanguage;
   if (p.endsWith('.js') || p.endsWith('.mjs') || p.endsWith('.cjs')) return javascript();
   if (p.endsWith('.sh') || p.endsWith('.bash')) return shellLanguage;
   if (p.endsWith('.sql')) return sql();
@@ -147,10 +153,15 @@ const self = new Vue({
       this._view.dispatch({ changes: { from: 0, to: cur.length, insert: next || '' } });
       this._syncing = false;
     },
-    /* File switch: swap the language while keeping the same editor instance. */
+    /* File switch: swap the language/lean hints while keeping the same editor instance. */
     path() {
       if (!this._view) return;
-      this._view.dispatch({ effects: this._lang.reconfigure(languageFor(this.path)) });
+      this._view.dispatch({
+        effects: [
+          this._lang.reconfigure(languageFor(this.path)),
+          this._leanHints.reconfigure(this.leanHintExtensions(this.path)),
+        ],
+      });
     },
     /* Switching between a worktree file and an external read-only file. */
     readonly() {
@@ -167,6 +178,7 @@ const self = new Vue({
   mounted() {
     this._lang = new Compartment();
     this._ro = new Compartment();
+    this._leanHints = new Compartment();
     const extensions = [
       lineNumbers(),
       history(),
@@ -178,6 +190,7 @@ const self = new Vue({
       search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
       this._lang.of(languageFor(this.path)),
       this._ro.of(this.readonlyExtensions()),
+      this._leanHints.of(this.leanHintExtensions(this.path)),
       syntaxHighlighting(vscodeHighlight),
       syntaxHighlighting(defaultHighlightStyle, { fallback: true }),
       vscodeTheme,
@@ -224,6 +237,11 @@ const self = new Vue({
         ? [EditorState.readOnly.of(true), EditorView.editable.of(false)]
         : [];
     },
+    leanHintExtensions(path) {
+      return isLeanPath(path)
+        ? [autocompletion({ override: [leanLatexCompletionSource()] })]
+        : [];
+    },
     applyCaret(req) {
       if (!this._view || !req) return;
       const len = this._view.state.doc.length;
@@ -249,6 +267,7 @@ const self = new Vue({
       p.cursorSelectionEnd = to;
       p.cursorLine = line;
       p.cursorCol = col;
+      p.rememberPlainCursor?.(offset, to);
     },
     reportCursor(state) {
       const main = state.selection.main;

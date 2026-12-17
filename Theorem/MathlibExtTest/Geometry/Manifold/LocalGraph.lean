@@ -2,7 +2,7 @@
 module
 
 public import Theorem.Geometry.Manifold.LocalGraph
-public import Theorem.Set.Manifold.LocalGraph
+public import Lemma.Set.Manifold.LocalGraph
 open MathlibExt.Geometry.Manifold.LocalGraphWanted
 open scoped Topology
 

@@ -601,9 +601,9 @@ def Expr.latexFormat : Expr → String
       | `ite =>
         let ⟨n, last⟩ := e.traceCases
         if last == .nil then
-          "\\overbrace{\\begin{cases} %s \\end{cases}}^{\\color{blue}match}".format "\\\\".implode (["%s"].repeat n)
+          "\\overbrace{\\begin{cases} %s \\end{cases}}^{\\color{blue}match}".format "\\\\".intercalate (["%s"].repeat n)
         else
-          "\\begin{cases} %s \\\\ {%%s} & {\\color{blue}\\text{else}} \\end{cases}".format "\\\\".implode (["%s"].repeat n)
+          "\\begin{cases} %s \\\\ {%%s} & {\\color{blue}\\text{else}} \\end{cases}".format "\\\\".intercalate (["%s"].repeat n)
       | `Insert.insert =>
         if let some elems := e.toFinset then
           let format := ", ".intercalate (["%s"].repeat elems.length)

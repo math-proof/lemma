@@ -39,7 +39,7 @@ private lemma main
       have hR := Matmul.as.Bmm A C
       apply Bool.Eq.of.SEq
       exact hL.trans (Bool.SEq.of.Eq (BmmBFn.eq.BFnBmm (f := f) h_mul h_sum A C B)) |>.trans
-        (Bool.SEqUFnS.of.SEq hR (F ·)).symm
+        (Vector.SEq.SEq.SEqUFnS hR (F ·)).symm
     | _ :: _ =>
       simp at hlen
   | cons n s ih =>
@@ -117,7 +117,7 @@ private lemma main
             simp
           have hYA : (n ⊔ n' :: s') ++ [t, k] = ((n ⊔ n' :: s')[0] :: (n ⊔ n' :: s').tail) ++ [t, k] := by
             simp
-          refine hCL.trans hgetL |>.trans ?_ |>.trans (Bool.SEqUFnS.of.SEq hgetR.symm (F ·)) |>.trans (Bool.SEqUFnS.of.SEq hCR (F ·)).symm
+          refine hCL.trans hgetL |>.trans ?_ |>.trans (Vector.SEq.SEq.SEqUFnS hgetR.symm (F ·)) |>.trans (Vector.SEq.SEq.SEqUFnS hCR (F ·)).symm
           refine
             (SEqMatmulS.of.SEq.SEq (by simpa using hlen')
               ((GetCast.as.Get.of.Eq.GtLength_0.right.fin
@@ -127,11 +127,11 @@ private lemma main
               (Bool.SEq.of.Eq ih')
         apply Bool.Eq.of.SEq
         refine (Bool.SEqCast.of.Eq hshape ((F Ar).matmul Cr (by simpa using hlen'))).symm.trans ?_
-        exact (Bool.SEq.of.Eq hLR).trans (Bool.SEqUFnS.of.SEq (Bool.SEqCast.of.Eq hshape (Ar.matmul Cr (by simpa using hlen'))) (F ·))
+        exact (Bool.SEq.of.Eq hLR).trans (Vector.SEq.SEq.SEqUFnS (Bool.SEqCast.of.Eq hshape (Ar.matmul Cr (by simpa using hlen'))) (F ·))
       apply Bool.Eq.of.SEq
       refine hL.trans ?_
       have hmid := Bool.SEq.of.Eq hmat
-      simpa [Afr, Ar, Cr, F] using hmid.trans (Bool.SEqUFnS.of.SEq hR (F ·)).symm
+      simpa [Afr, Ar, Cr, F] using hmid.trans (Vector.SEq.SEq.SEqUFnS hR (F ·)).symm
 
 
 -- created on 2026-08-15

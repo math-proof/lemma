@@ -113,6 +113,12 @@ import { isDiffDirty, serializeDiffDraft, deleteDiffRows } from "../js/diffDraft
 /* Fallback used before SourceControl (which owns `status`) has mounted. */
 const EMPTY_STATUS = { ok: false, root: '', branch: '', upstream: '', staged: [], changes: [], untracked: [], ahead: 0, behind: 0 };
 
+/* Stable identity for an editor-tab entry (shared by Open Editor lists). */
+function editorTabKey(tab) {
+	if (!tab) return '';
+	return tab.kind === 'search' ? `search:${tab.id}` : `${tab.kind}:${tab.path}`;
+}
+
 /* Rebuild the old side of a single-file unified diff. Parsed from the raw diff
    because the server's row parser treats any line starting with `--- ` as a
    file header — but a deleted Lean comment line (`-- foo` → `--- foo`) starts
@@ -170,7 +176,11 @@ const self = new Vue({
 				blameRequest: 0,        // incremented on each diff load; StatusBar owns blame data/fetching
 				pinnedPath: null,      // breadcrumb-picked file (may have no git changes)
 				plainTabs: [],         // pinned (non-italic) editor tabs: [{ path }]
+				plainCursorByPath: {}, // path -> { offset, end } remembered for tab switches
 				previewTab: null,      // single italic preview tab: { path, staged }
+				// Open Editors order, least-recently-used first; the active tab is
+				// always promoted to the rear (stack top).
+				tabOrder: [],
 				// Explorer tree state is owned by Explorer.vue.
 				missingPaths: {},        // open editor path -> true when gone from disk
 				// Bottom-panel state (open/height/resizing/maximized) is owned by
@@ -298,22 +308,37 @@ const self = new Vue({
 		isExternalFile() {
 			return !!(this.selected && this.selected.plain && this.selected.path.startsWith('/'));
 		},
-		/* Editor tab strip: one italic preview (diff) + any pinned plain files. */
+		/* Editor tab strip: ordered by tabOrder, least-recently-used first with
+		   the active editor last. */
 		editorTabs() {
-			const tabs = [];
+			const byKey = new Map();
 			const preview = previewTabModel(this.previewTab);
-			if (preview) tabs.push(preview);
-			for (const t of this.plainTabs) tabs.push({ kind: 'plain', path: t.path, untitled: !!t.untitled });
+			if (preview) byKey.set(editorTabKey(preview), preview);
+			for (const t of this.plainTabs) {
+				const tab = { kind: 'plain', path: t.path, untitled: !!t.untitled };
+				byKey.set(editorTabKey(tab), tab);
+			}
 			// The search editor is a normal editor tab (VSCode "Search: …");
 			// several can be open, one per distinct query.
 			for (const se of this.searchEditors) {
-				tabs.push({
+				const tab = {
 					kind: 'search',
 					id: se.id,
 					path: se.id,
 					label: `Search: ${String(se.query || '').trim()}`,
 					active: se.id === this.searchEditorActiveId,
-				});
+				};
+				byKey.set(editorTabKey(tab), tab);
+			}
+			const tabs = [];
+			const seen = new Set();
+			for (const key of (this.tabOrder || [])) {
+				if (seen.has(key) || !byKey.has(key)) continue;
+				tabs.push(byKey.get(key));
+				seen.add(key);
+			}
+			for (const [key, tab] of byKey) {
+				if (!seen.has(key)) tabs.push(tab);
 			}
 			return tabs;
 		},
@@ -322,6 +347,16 @@ const self = new Vue({
 		},
 		searchEditorActive() {
 			return !!this.activeSearchEditor;
+		},
+		/* Identity of the active editor tab (search wins over the file selected
+		   behind it). Empty when no editor is active. */
+		activeTabKey() {
+			if (this.activeSearchEditor) return editorTabKey({ kind: 'search', id: this.activeSearchEditor.id });
+			if (!this.selected) return '';
+			return editorTabKey({
+				kind: this.selected.plain ? 'plain' : 'preview',
+				path: this.selected.path,
+			});
 		},
 		/* Status bar language id, derived from the open file's extension. */
 		fileLanguage() {
@@ -368,6 +403,7 @@ const self = new Vue({
 				leftPanePct: this.leftPanePct,
 				previewFile: previewTabSetting(this.previewTab),
 				openFiles: this.plainTabs.filter((t) => !t.untitled).map((t) => t.path).filter((p) => !this.isCommitMsgPath(p)),
+				tabOrder: this.editorTabs.map(editorTabKey),
 				activeTab: this.selected
 					? { kind: this.selected.plain ? 'plain' : 'preview', path: this.selected.path }
 					: null,
@@ -383,6 +419,10 @@ const self = new Vue({
 	},
 
 	watch: {
+		/* Push the newly active editor to the rear of the Open Editors order. */
+		activeTabKey(key) {
+			if (key) this.promoteTabToEnd(key);
+		},
 		/* Save (debounced) whenever one of the persisted settings changes. */
 		persistentSettings: {
 			deep: true,
@@ -403,6 +443,34 @@ const self = new Vue({
 		/* ---- helpers ---- */
 		showNotice(text, type = 'ok') {
 			this.notice = { text, type };
+		},
+		/* Move one editor tab to the rear (top) of the Open Editors list. */
+		promoteTabToEnd(key) {
+			if (!key) return;
+			const keys = this.editorTabs.map(editorTabKey);
+			const idx = keys.indexOf(key);
+			if (idx < 0) return;
+			const next = keys.filter((k) => k !== key);
+			next.push(key);
+			if (next.length === this.tabOrder.length && next.every((k, i) => k === this.tabOrder[i]))
+				return;
+			this.tabOrder = next;
+		},
+		promoteActiveTab() {
+			this.promoteTabToEnd(this.activeTabKey);
+		},
+		/* Remember the caret/selection of the active plain file so switching
+		   away and back restores its position. */
+		rememberPlainCursor(offset, end) {
+			const sel = this.selected;
+			if (!sel || !sel.plain) return;
+			const path = sel.path;
+			const prev = this.plainCursorByPath[path];
+			if (prev && prev.offset === offset && prev.end === end) return;
+			this.plainCursorByPath = {
+				...this.plainCursorByPath,
+				[path]: { offset, end },
+			};
 		},
 
 		/* ---- data loading ---- */
@@ -476,6 +544,7 @@ const self = new Vue({
 						const { line, col, endLine } = this._pendingDiffCursor;
 						this._pendingDiffCursor = null;
 						this._pendingCursorOffset = null;
+						this._pendingCursorSelectionEnd = null;
 						const off = this.offsetAtLineCol(this.plainText, line, col);
 						// A pasted `#L18-L22` anchor selects that whole range.
 						const end = endLine ? this.offsetAtLineCol(this.plainText, endLine, 1e9) : off;
@@ -484,8 +553,10 @@ const self = new Vue({
 						this.requestPlainCaret(off, Math.max(off, end));
 					} else if (this._pendingCursorOffset != null) {
 						const off = this._pendingCursorOffset;
+						const end = this._pendingCursorSelectionEnd;
 						this._pendingCursorOffset = null;
-						this.requestPlainCaret(off);
+						this._pendingCursorSelectionEnd = null;
+						this.requestPlainCaret(off, end == null ? off : end);
 					}
 				} catch (e) {
 					this.plainText = '';
@@ -532,7 +603,8 @@ const self = new Vue({
 			// Ctrl+P with a pasted `…Variance.lean#L18-L22` anchor: jump to that
 			// range (the fragment itself is stripped by QuickOpen.vue).
 			const fromLink = f.line ? { line: f.line, col: 1, endLine: f.endLine || 0 } : null;
-			this.openPlainTab(f.path, 0, fromLink || fromDiff);
+			const jump = fromLink || fromDiff;
+			this.openPlainTab(f.path, jump ? 0 : undefined, jump);
 		},
 		/* Deleted file: plain editor with the last committed content. The text is
 		   rebuilt in loadDiff() from the deletion diff (no worktree file to read). */
@@ -549,13 +621,15 @@ const self = new Vue({
 			this.pinnedPath = f.path;
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = 0;
+			this._pendingCursorSelectionEnd = 0;
 			this._pendingDiffCursor = null;
 			this.selected = { path: f.path, staged: !!staged, plain: true };
+			this.promoteTabToEnd(editorTabKey({ kind: 'plain', path: f.path }));
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
 		/* Open (or focus) a pinned, non-italic tab for a plain editable file. */
-		openPlainTab(path, cursorOffset = 0, diffCursor = null, focusEditor = true) {
+		openPlainTab(path, cursorOffset, diffCursor = null, focusEditor = true) {
 			if (!path) return;
 			this.stashUntitled();
 			// Any file editor wins over the search editor that may be showing.
@@ -563,12 +637,17 @@ const self = new Vue({
 			if (this.isUntitledPath(path)) { this.activateUntitled(path); return; }
 			if (!this.plainTabs.some((t) => t.path === path)) this.plainTabs.push({ path });
 			this.pinnedPath = path;
+			const saved = cursorOffset == null ? this.plainCursorByPath[path] : null;
+			const restoreOffset = cursorOffset == null ? (saved ? saved.offset : 0) : cursorOffset;
+			const restoreEnd = cursorOffset == null ? (saved ? saved.end : restoreOffset) : restoreOffset;
 			this.cursorOffset = 0;
 			// A preview (single click) must not send a caret request: that is what
 			// focuses CodeMirror and moves the keyboard caret out of the Explorer.
-			this._pendingCursorOffset = focusEditor ? cursorOffset : null;
+			this._pendingCursorOffset = focusEditor ? restoreOffset : null;
+			this._pendingCursorSelectionEnd = focusEditor ? restoreEnd : null;
 			this._pendingDiffCursor = focusEditor ? diffCursor : null;
 			this.selected = { path, staged: false, plain: true };
+			this.promoteTabToEnd(editorTabKey({ kind: 'plain', path }));
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
@@ -587,12 +666,14 @@ const self = new Vue({
 			this.pinnedPath = name;
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = 0;
+			this._pendingCursorSelectionEnd = 0;
 			this.selected = { path: name, staged: false, plain: true, untitled: true };
 			this.plainText = t ? t.text : '';
 			this.plainOriginal = this.plainText;
 			this.diff = null;
 			this.diffLoading = false;
 			this.edits = {};
+			this.promoteTabToEnd(editorTabKey({ kind: 'plain', path: name }));
 			this.requestPlainCaret(this.plainText.length);
 		},
 		async saveUntitled() {
@@ -609,6 +690,7 @@ const self = new Vue({
 				this.pinnedPath = p;
 				this.selected = { path: p, staged: false, plain: true };
 				this.plainOriginal = this.plainText;
+				this.promoteTabToEnd(editorTabKey({ kind: 'plain', path: p }));
 				this.showNotice(`Saved ${baseName(p)}`, 'ok');
 				await this.loadStatus();
 				this.Explorer?.refreshDirs?.();
@@ -619,21 +701,19 @@ const self = new Vue({
 		tabActive(tab) {
 			return sharedTabActive(tab, this.selected, this.searchEditorActive);
 		},
-		/* Keep Open Editors at most the strip's openEditorsLimit. editorTabs
-		   order is oldest-first, so evict from the front; never close the tab
-		   being activated. Returns evicted tab keys. */
+		/* Keep Open Editors at most the strip's openEditorsLimit. editorTabs is
+		   least-recently-used first, so evict from the front; never close the
+		   tab being activated. Returns evicted tab keys. */
 		trimOpenEditors() {
 			const limit = this.OpenEditorTabs?.openEditorsLimit ?? 20;
 			let excess = this.editorTabs.length - limit;
 			if (excess <= 0) return [];
-			const activeKey = this.activeSearchEditor
-				? `search:${this.searchEditorActiveId}`
-				: (this.selected ? `${this.selected.plain ? 'plain' : 'preview'}:${this.selected.path}` : '');
+			const activeKey = this.activeTabKey;
 			const removed = [];
 			const candidates = this.editorTabs.slice();
 			for (const tab of candidates) {
 				if (excess <= 0) break;
-				const key = `${tab.kind}:${tab.kind === 'search' ? tab.id : tab.path}`;
+				const key = editorTabKey(tab);
 				if (key === activeKey) continue;
 				if (tab.kind === 'plain') {
 					this.plainTabs = this.plainTabs.filter((t) => t.path !== tab.path);
@@ -647,29 +727,33 @@ const self = new Vue({
 			}
 			return removed;
 		},
-		/* Reveal the first Open Editors entry when tab state exists but no
-		   editor is active. editorTabs orders the preview first, then pinned
-		   files, then search editors, matching the Open Editors list. */
+		/* Reveal the last Open Editors entry when tab state exists but no
+		   editor is active. The active editor lives at the rear of editorTabs. */
 		activateFirstOpenEditor() {
-			const first = this.editorTabs[0];
-			if (!first) return;
-			if (first.kind === 'search') {
-				this.searchEditorActiveId = first.id;
+			const tabs = this.editorTabs;
+			const last = tabs[tabs.length - 1];
+			if (!last) return;
+			if (last.kind === 'search') {
+				this.searchEditorActiveId = last.id;
+				this.promoteTabToEnd(editorTabKey(last));
 				return;
 			}
 			this.searchEditorActiveId = null;
-			if (first.kind === 'plain') { this.openPlainTab(first.path); return; }
+			if (last.kind === 'plain') { this.openPlainTab(last.path); return; }
 			this.pinnedPath = null;
-			this.selected = { path: first.path, staged: !!first.staged };
+			this.selected = { path: last.path, staged: !!last.staged };
 			this.loadDiff();
+			this.promoteTabToEnd(editorTabKey(last));
 		},
 		activateTab(tab) {
 			if (!tab) return;
+			const key = editorTabKey(tab);
 			if (tab.kind === 'search') {
 				if (this.searchEditorActiveId !== tab.id) {
 					this.searchEditorActiveId = tab.id;
 					this.restorePanelForEditor();
 				}
+				this.promoteTabToEnd(key);
 				return;
 			}
 			// Returning from a search editor to the file that is still selected:
@@ -677,9 +761,16 @@ const self = new Vue({
 			if (this.searchEditorActive) {
 				const same = this.selected && this.selected.path === tab.path &&
 					(tab.kind === 'plain' ? !!this.selected.plain : !this.selected.plain);
-				if (same) { this.searchEditorActiveId = null; return; }
+				if (same) {
+					this.searchEditorActiveId = null;
+					this.promoteTabToEnd(key);
+					return;
+				}
 			}
-			if (this.tabActive(tab)) return;
+			if (this.tabActive(tab)) {
+				this.promoteTabToEnd(key);
+				return;
+			}
 			if (this.isDirty && !confirm('You have unsaved changes. Discard them and switch files?')) return;
 			this.searchEditorActiveId = null;
 			this.stashUntitled();
@@ -687,21 +778,20 @@ const self = new Vue({
 			this.pinnedPath = null;
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = null;
+			this._pendingCursorSelectionEnd = null;
 			this.selected = { path: tab.path, staged: !!tab.staged };
 			this.loadDiff();
+			this.promoteTabToEnd(key);
 		},
-		/* Close one search editor tab; the tab to its left becomes active. */
+		/* Close one search editor tab; the last remaining entry becomes active. */
 		closeSearchTab(tab) {
 			const id = tab && tab.id;
-			const tabs = this.editorTabs.slice();
-			const idx = tabs.findIndex((t) => t.kind === 'search' && t.id === id);
 			this.searchEditors = this.searchEditors.filter((e) => e.id !== id);
 			if (this.searchEditorActiveId !== id) return;
 			this.searchEditorActiveId = null;
-			const prev = idx > 0 ? tabs[idx - 1] : null;
-			const next = prev || tabs.find((t) => t.kind !== 'search');
-			if (next && next.kind === 'search') this.searchEditorActiveId = next.id;
-			else if (!this.selected && next) this.activateTab(next);
+			const remaining = this.editorTabs;
+			const next = remaining[remaining.length - 1] || null;
+			if (next) this.activateTab(next);
 		},
 
 		pickPathFile(name) {
@@ -718,12 +808,15 @@ const self = new Vue({
 			if (plain) { this.openPlainTab(p); return; }
 			this.cursorOffset = 0;
 			this._pendingCursorOffset = null;
+			this._pendingCursorSelectionEnd = null;
 			// Prefer the working-tree diff when it has unstaged changes. A file
 			// that exists only in the index (e.g. a newly staged file) must open
 			// the Index diff; `staged: false` would request an empty worktree diff.
 			const staged = !changeEntry && !!stagedEntry;
 			this.previewTab = { path: p, staged };
 			this.selected = { path: p, staged };
+			this.promoteTabToEnd(editorTabKey({ kind: 'preview', path: p }));
+			this.trimOpenEditors();
 			this.loadDiff();
 		},
 
@@ -822,7 +915,9 @@ const self = new Vue({
 				if (act && act.kind === 'plain' && act.path && this.plainTabs.some((t) => t.path === act.path)) {
 					this.pinnedPath = act.path;
 					this.selected = { path: act.path, staged: false, plain: true };
-					this._pendingCursorOffset = Number(s.openCursorOffset) || 0;
+					const openOffset = Number(s.openCursorOffset) || 0;
+					this._pendingCursorOffset = openOffset;
+					this._pendingCursorSelectionEnd = openOffset;
 					this.loadDiff();
 				} else if (this.previewTab) {
 					this.selected = { path: this.previewTab.path, staged: !!this.previewTab.staged };
@@ -843,11 +938,28 @@ const self = new Vue({
 					.reduce((n, e) => Math.max(n, Number(String(e.id).replace(/^se-/, '')) || 0), 0);
 				const activeSid = s.searchEditorActiveId;
 				this.searchEditorActiveId = this.searchEditors.some((e) => e.id === activeSid) ? activeSid : null;
+				// Restore the saved Open Editors order, then append any tabs added
+				// by older sessions that did not persist tabOrder.
+				const existingKeys = [];
+				if (this.previewTab) existingKeys.push(editorTabKey({ kind: 'preview', path: this.previewTab.path }));
+				for (const t of this.plainTabs) existingKeys.push(editorTabKey({ kind: 'plain', path: t.path }));
+				for (const e of this.searchEditors) existingKeys.push(editorTabKey({ kind: 'search', id: e.id }));
+				const existing = new Set(existingKeys);
+				const savedOrder = Array.isArray(s.tabOrder)
+					? s.tabOrder.filter((k) => typeof k === 'string' && existing.has(k))
+					: [];
+				const seen = new Set();
+				this.tabOrder = savedOrder.concat(existingKeys).filter((k) => {
+					if (seen.has(k)) return false;
+					seen.add(k);
+					return true;
+				});
 				// A saved session can have tabs but no active selection (activeTab
-				// null, or a stale preview). Activate the first tab instead of
+				// null, or a stale preview). Activate the last tab instead of
 				// leaving the welcome page up with a non-empty Open Editors list.
 				if (!this.selected && !this.activeSearchEditor && this.editorTabs.length)
 					this.activateFirstOpenEditor();
+				this.promoteActiveTab();
 				this.trimOpenEditors();
 				for (const e of this.searchEditors) this.runSearchEditorQuery(e.id);
 			} catch { /* unreadable cache → keep defaults */ }
@@ -1324,12 +1436,6 @@ const self = new Vue({
 			},
 			async closeFile() {
 				const sel = this.selected;
-				// Remember where the closing tab sits in the Open Editors order, so
-				// the tab before it becomes active (VSCode activates the previous
-				// editor, not the first one in the list).
-				const closingIdx = sel
-					? this.editorTabs.findIndex((t) => t.path === sel.path && (t.kind === 'plain') === !!sel.plain)
-					: -1;
 				// Closing the temporary commit-message editor commits its message
 				// (like finishing `git commit`); an empty message aborts.
 				let commitFromEditor = false;
@@ -1351,17 +1457,17 @@ const self = new Vue({
 				}
 				this.cursorOffset = 0;
 				this._pendingCursorOffset = null;
+				this._pendingCursorSelectionEnd = null;
 				this.selected = null;
 				this.diff = null;
 				this.diffLoading = false;
 				this.edits = {};
 				this.expandedFolds = {};
-				const next = closingIdx > 0
-					? this.editorTabs[Math.min(closingIdx - 1, this.editorTabs.length - 1)]
-					: this.editorTabs[0];
-				if (next && next.kind === 'search') this.searchEditorActiveId = next.id;
-				else if (next && next.kind === 'plain') this.openPlainTab(next.path);
-				else if (next) { this.selected = { path: next.path, staged: !!next.staged }; this.loadDiff(); }
+				// Pop the current editor; the last remaining Open Editors entry
+				// becomes the new active editor.
+				const remaining = this.editorTabs;
+				const next = remaining[remaining.length - 1] || null;
+				if (next) this.activateTab(next);
 				if (commitFromEditor) this.doCommit();
 			},
 			openFile() {

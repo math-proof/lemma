@@ -3,6 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.CombinatorialOptimization.code.Polyhedra.BipartiteMatchingPolytope
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.BipartiteIncidenceTU
 
 public section
 
@@ -26,7 +27,7 @@ public theorem constraintMatrix_TU_of_bipartite
 -- imply
   ((incMatrix ℤ G).fromRows (-1 : Matrix (Sym2 V) (Sym2 V) ℤ)).IsTotallyUnimodular :=
 -- proof
-  SimpleGraph.constraintMatrix_isTotallyUnimodular_of_isBipartite G hG
+  SimpleGraph.constraintMatrix_isTotallyUnimodular_of_isBipartite hG
 
 end BipartiteMatchingPolytope
 

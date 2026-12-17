@@ -28,6 +28,7 @@ import {
   insertIntoNamespaceBody,
   isImportOnly,
   minimizeCompiled,
+  moduleDependsOn,
   moveContext,
   namespaceEndLine,
   nextSiblingLine,
@@ -125,7 +126,7 @@ export function moveInstance(filePath, selector, options = {}) {
   const existingTarget = created ? null : fs.readFileSync(targetAbs, "utf8");
   let targetSource = existingTarget ?? (sourceIsModule ? "module\n@[expose] public section\n" : "");
   for (const entry of importEntries(source)) {
-    if (entry.module === targetModule) continue;
+    if (moduleDependsOn(entry.module, targetModule)) continue;
     if (importEntries(targetSource).some((other) => other.module === entry.module && other.prefix === entry.prefix)) continue;
     const targetLines = targetSource.split("\n");
     const last = importEntries(targetSource).at(-1)?.index ??

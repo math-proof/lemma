@@ -2,7 +2,7 @@
 module
 
 public import Mathlib.RingTheory.DiscreteValuationRing.Basic
-public import Theorem.Int.RamificationInertia.Valuation
+public import Lemma.Int.RamificationInertia.Valuation
 open IsLocalRing
 
 /-!

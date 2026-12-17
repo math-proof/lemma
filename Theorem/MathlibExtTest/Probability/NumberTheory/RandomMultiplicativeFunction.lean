@@ -2,7 +2,7 @@
 module
 
 public import Def.Probability.NumberTheory.RandomMultiplicativeFunction.Part2
-public import Theorem.Measure.NumberTheory.RandomMultiplicativeFunction
+public import Lemma.Measure.NumberTheory.RandomMultiplicativeFunction
 public import Mathlib.Tactic.NormNum
 open MeasureTheory ProbabilityTheory ArithmeticFunction
 open MetaMathlibExt.RandomMultiplicativeFunction
@@ -10,7 +10,7 @@ open MetaMathlibExt.RandomMultiplicativeFunction
 public section
 
 example (x : ℤˣ) : rademacherMeasure {x} = (2 : ENNReal)⁻¹ :=
-  rademacherMeasure_singleton x
+  rademacherMeasure_singleton (x := x)
 
 example :
     ∃ (Ω : Type) (_ : MeasurableSpace Ω) (μ : Measure Ω) (X : Nat.Primes → Ω → ℤˣ),
@@ -47,5 +47,5 @@ example {Ω : Type*} {X : Nat.Primes → Ω → ℤˣ} {ω : Ω} :
 example {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : Nat.Primes → Ω → ℤˣ}
     (hX : IsRademacherFamily μ X) (n : ℕ) :
     Measurable (fun ω => rademacherFunction X ω n) :=
-  hX.measurable_rademacherFunction n
+  hX.measurable_rademacherFunction (n := n)
 

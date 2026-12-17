@@ -52,22 +52,27 @@ private lemma main
   rw [EqSubAdd.left] at h_permute
   have h_i := NeZero.pos i
   have h_Lt1d : 1 + d < s.length := by omega
+  have hmin : (d + 1) ⊓ s.length - 1 = d := by
+    rw [Nat.min_eq_left (show d + 1 ≤ s.length by omega)]
+    omega
+  have hmin' : (1 + d) ⊓ s.length - 1 = d := by omega
   have h_toNat := ToNatSub_Neg.eq.Add1 d
   apply SEqCast.of.SEq.Eq
   ·
     rw [h_toNat]
-    simp [EqMin.of.Lt h_Lt1d]
+    simp only [List.length_permute]
+    rw [hmin']
     rw [Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d]
-    simp [Add.comm (a := d), EqMin.of.Lt h_Lt1d]
+    simp [Add.comm (a := d), hmin, hmin']
   ·
     rw [h_toNat]
     unfold Tensor.permuteTail
     simp
     apply SEq.of.SEqDataS.Eq
     ·
-      simp [Add.comm (a := 1)]
+      simp [Add.comm (a := 1), hmin']
       have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
-      simp at this
+      simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
       rw [← this]
       exact h_permute
     ·
@@ -228,7 +233,8 @@ private lemma main
         simp [Add.comm (a := 1)]
         rw [MulProdS.eq.ProdAppend]
         have := Permute__Neg.eq.AppendTake__RotateDrop.of.Val.eq.SubLength_1 (s := (s.permute ⟨i, by grind⟩ d)) (i := ⟨i + d, by simp; grind⟩) (by simp; omega) d
-        simp at this
+        simp only [show d + 1 = 1 + d by omega, List.length_permute, hmin'] at this
+        rw [hmin']
         simp [← this]
         rw [h_permute]
 

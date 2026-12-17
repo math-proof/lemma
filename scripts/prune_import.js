@@ -108,7 +108,7 @@ async function connect() {
   }
   throw new ConnectError("MySQL connect failed for database 'axiom' at " + host + ':' + port +
     ' (' + errors.join('; ') + '). Set MYSQL_HOST/MYSQL_PWD, or ensure prod/prod or user/user works ' +
-    '(same fallbacks as scripts/echo.js).');
+    '(same fallbacks as scripts/render.js).');
 }
 
 async function getConnection() {

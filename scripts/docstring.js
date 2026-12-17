@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createInterface } from 'node:readline';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { docstringMathWarnings } from './docstring/docstringMath.js';
 import { collectDocstringLinkWarnings } from './docstring/docstringLinks.js';
 
@@ -23,6 +23,12 @@ const GENERATED_SECTION = /^[ \t]*(?:attribute generated:|\| attributes \| lemma
 const LINE_BREAK = /\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/u;
 const normalizeNewlines = text => text.replace(/\r\n?/g, '\n');
 const relativePath = file => path.relative(ROOT, file).split(path.sep).join('/');
+const LOCAL_WRAPPER = /^(?:set_option|open|variable|include|omit|universe)\b.*\bin$/;
+
+function localWrapperGap(text) {
+  const line = text.slice(text.lastIndexOf('\n') + 1).trimEnd();
+  return LOCAL_WRAPPER.test(line) ? '\n' : null;
+}
 
 function parseAttributes(blob) {
   const parts = blob.split(',').map(part => part.trim());
@@ -115,7 +121,7 @@ function checkNames(module, names) {
   return failures;
 }
 
-function replaceDocstring(content, index, doc) {
+export function replaceDocstring(content, index, doc) {
   const before = content.slice(0, index).trimEnd();
   const after = content.slice(index);
   if (before.endsWith('-/')) {
@@ -134,11 +140,14 @@ function replaceDocstring(content, index, doc) {
         const replacement = prose.trim()
           ? '/--' + prose + '\n' + doc.slice(3).trimStart()
           : doc;
-        return content.slice(0, start) + replacement + '\n' + after;
+        const prefix = content.slice(0, start);
+        const gap = localWrapperGap(prefix.trimEnd());
+        const beforeDoc = gap ? prefix.trimEnd() + gap : prefix;
+        return beforeDoc + replacement + '\n' + after;
       }
     }
   }
-  return before + '\n\n\n' + doc + '\n' + after;
+  return before + (localWrapperGap(before) ?? '\n\n\n') + doc + '\n' + after;
 }
 
 function updateDocstring(content, rel, options) {
@@ -285,7 +294,13 @@ async function main(args) {
   }
 }
 
-main(process.argv.slice(2)).catch(error => {
-  console.error('ERROR: ' + error.message);
-  process.exitCode = 1;
-});
+const isMain =
+  process.argv[1] &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url;
+
+if (isMain) {
+  main(process.argv.slice(2)).catch(error => {
+    console.error('ERROR: ' + error.message);
+    process.exitCode = 1;
+  });
+}

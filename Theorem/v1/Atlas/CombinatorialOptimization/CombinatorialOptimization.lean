@@ -20,7 +20,7 @@ public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.Ho
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.Konig
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.MatchingCharacterization
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.Tutte
-public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.MinCut.ContractionAlgorithm
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.MinCut.ContractionAlgorithm
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.BipartiteMatchingPolytope
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.EdmondsPolytope
 public import Def.v1.Atlas.CombinatorialOptimization.code.Flow.BottleneckEdge.Part2
@@ -38,7 +38,7 @@ public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.LP.Feasibil
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.LP.WeakDuality
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.LP.WeakDualityStandard
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Matching.Hall
-public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.BipartiteIncidenceTU
+public import Lemma.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.BipartiteIncidenceTU
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.IntegralVertex
 public import Theorem.Finset.Atlas.v1.CombinatorialOptimization.code.Polyhedra.MinkowskiWeyl
 public import Def.v1.Atlas.CombinatorialOptimization.code.LP.StrongDuality

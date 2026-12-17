@@ -1,5 +1,5 @@
 import Lemma.Complex.ArgExpMulI.eq.DivArg
-import Lemma.Complex.ArgMul.eq.Arg.of.Gt_0
+import Lemma.Complex.ArgMul.eq.Arg.Gt_0
 import Lemma.Complex.Pow_Inv.eq.Mul_ExpMulIDivArg
 open Complex
 
@@ -25,8 +25,9 @@ private lemma main
       Real.rpow_pos_of_pos (norm_pos_iff.mpr hz) _
     have hcast : (n : ℂ)⁻¹ = ↑((n : ℝ)⁻¹) := by
       simp
-    rw [hcast, ← ofReal_cpow (norm_nonneg z), ArgMul.eq.Arg.of.Gt_0 hpos]
+    rw [hcast, ← ofReal_cpow (norm_nonneg z), ArgMul.eq.Arg.Gt_0 hpos]
     apply ArgExpMulI.eq.DivArg
 
 
 -- created on 2026-08-29
+-- updated on 2026-12-16

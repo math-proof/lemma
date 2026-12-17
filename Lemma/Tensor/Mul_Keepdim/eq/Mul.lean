@@ -28,7 +28,7 @@ private lemma main
     _ = A.data * X.data[0] := by simp [HMul.hMul]
     _ = A.data * List.Vector.replicate [n].prod X.data[0] := Mul.eq.Mul_Replicate (x := A.data) (a := X.data[0])
   erw [h_rhs]
-  apply UFn.of.Eq _ (A.data * ·)
+  apply Eq.Eq.UFn _ (A.data * ·)
   ext i
   simp
   unfold Tensor.keepdim

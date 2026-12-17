@@ -1,4 +1,5 @@
 import Def.Data.Tensor.Permute
+import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.TensorMul.eq.MulTensorS
 import Lemma.Vector.Cast_Mul.eq.MulCastS.of.Eq
 import Lemma.Vector.FlattenMul.eq.MulFlattenS
@@ -42,6 +43,9 @@ private lemma ndarray
     rw [Rotate.eq.AppendDrop__Take s i]
     simp [List.prod_append, k]
   apply congrArg NDArray.mk
+  unfold NDArray.rotate Function.transpose
+  dsimp only
+  simp only [_root_.cast_cast]
   change cast (congrArg (fun n => Fin n → α) hprod.symm)
       (Function.flatten fun j l => Function.splitAt (A.data * B.data) k l j) =
     cast (congrArg (fun n => Fin n → α) hprod.symm)

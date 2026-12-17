@@ -87,12 +87,11 @@ private lemma main
   have hBddP : ∀ sₜ aₜ, BddAbove (Set.range fun θ => ‖∇[θ] (ℙ[M θ](a[0] = aₜ | s[0] = sₜ) : ℝ)‖) := by
     intro sₜ aₜ
     simpa [hnorm sₜ aₜ] using hBdd sₜ aₜ
-  obtain ⟨R, hR⟩ := M.toStochasticMDP.reward_bdd
   apply Grad_Expect.eq.Expect_DotPow_IdFun_SMulDotGrad_LogProb.All_Eq.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.All_Measurable.All_Measurable.IsConditionalProbability.In_Icc.In_Ico
     (M := M) h₀ h₁ h_factor hπ hVm
     (fun t sb ab =>
       (funext fun θ' => hfac θ' t (sb t) (ab t)) ▸ h₂ (sb t) (ab t))
-    h₃int hBddP hIntg hφ ?_ hR
+    h₃int hBddP hIntg hφ ?_
   refine ⟨Ms, ?_⟩
   rintro _ ⟨⟨sb, ab⟩, rfl⟩
   simpa [funext fun θ' =>

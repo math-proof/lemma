@@ -1,7 +1,7 @@
 module
 public import Def.Combinatorics.SimpleGraph.StrongSquareCycle
 public import Lemma.SimpleGraph.StrongSquareCycle
-public import Theorem.SimpleGraph.VertexConnectivity
+public import Lemma.SimpleGraph.VertexConnectivity
 public import Theorem.SimpleGraph.Contraction
 public import Theorem.SimpleGraph.EdgeIndexedMultigraph
 public import Theorem.SimpleGraph.Riha

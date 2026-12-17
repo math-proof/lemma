@@ -3,7 +3,7 @@
 module
 
 public import Def.NumberTheory.BaseRecognizable
-public import Theorem.Nat.BaseRecognizable
+public import Lemma.Nat.BaseRecognizable
 public import Mathlib.Basic.ENNReal.Operations
 public import Mathlib.Order.LiminfLimsup
 public import Mathlib.Algebra.Order.Ring.Star

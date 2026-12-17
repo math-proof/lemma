@@ -29,7 +29,7 @@ private lemma main
     _ = X.data / (X.sum 0).data[0] := by simp [HDiv.hDiv]
     _ = X.data / List.Vector.replicate [n].prod (X.sum 0).data[0] := Div.eq.Div_Replicate (v := X.data) (d := (X.sum 0).data[0])
   erw [h_rhs]
-  apply UFn.of.Eq _ (X.data / ·)
+  apply Eq.Eq.UFn _ (X.data / ·)
   ext i
   simp
   unfold Tensor.keepdim

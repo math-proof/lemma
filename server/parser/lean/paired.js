@@ -631,8 +631,7 @@ export class LeanParenthesis extends LeanPairedGroup {
      */
     latexParenLoadBearing() {
         const child = this.arg;
-        // Only an infix operator's grouping is decided by precedence here; big operators,
-        // `if/cases` blocks and applications carry their own visual delimiters.
+        // Infix grouping depends on precedence and on whether the term is applied.
         if (!(child instanceof L.LeanBinary) || typeof child.operator !== 'string') return false;
         const childPriority = child.constructor.input_priority;
         if (childPriority == null) return false;
@@ -640,6 +639,8 @@ export class LeanParenthesis extends LeanPairedGroup {
         let p = this.parent;
         while (p && !(p instanceof L.LeanBinary && typeof p.operator === 'string')) {
             if (!(p instanceof L.LeanArgs)) return false;
+            if (p instanceof L.LeanArgsSpaceSeparated && p.args.length > 1 && p.args[0] === below)
+                return true;
             below = p;
             p = p.parent;
         }
@@ -824,14 +825,16 @@ export class LeanParenthesis extends LeanPairedGroup {
      * `(f (α := T) x y : ℝ)` drops both the cast and the named argument in
      * LaTeX. Removing the pair along with the ascription would make a following
      * factor look like another argument (`a * f x y`), so this parenthesis stays
-     * even though the cast type itself is omitted. `KroneckerDelta i j` already
-     * renders as the single atom `\delta_{i j}`, so its pair is redundant.
+     * even though the cast type itself is omitted. `KroneckerDelta i j` and
+     * block-matrix applications already render as a single atom, so their pair
+     * is redundant.
      */
     keepParenForElidedAscription() {
         const arg = this.latexContentArg();
         if (!(arg instanceof L.LeanColon)) return false;
         const lhs = arg.lhs;
         if (!(lhs instanceof L.LeanArgsSpaceSeparated) || !lhs.hasNamedImplicitArgs()) return false;
+        if (lhs.matrixLatexSpec()) return false;
         const head = lhs.args[0];
         if (
             head instanceof L.LeanToken && head.text === 'KroneckerDelta' &&
@@ -939,17 +942,21 @@ export class LeanParenthesis extends LeanPairedGroup {
                 (signature instanceof L.LeanDeclarationEquations &&
                     signature.args?.[0] === p.parent))
         ) return false;
-        // A two-sided slice `a[(lo : ℕ):(hi : ℕ)]`: both endpoint casts are
-        // redundant because the slice bounds already have the expected type.
-        // Only direct endpoints of the Get's slice colon qualify; binders and
-        // `.toNat` receivers were excluded above.
+        // Slice bounds `a[(lo : ℕ):(hi : ℕ)]` and `a[lo:(hi : ℕ):step]`
+        // nest three-part colons as `((lo:hi):step)`. Direct endpoints in the
+        // slice colon chain can drop their redundant `: ℕ`; binders and
+        // `.toNat` receivers were already excluded above.
         if (
             p instanceof L.LeanColon &&
-            p.parent instanceof L.LeanGet &&
-            p.parent.rhs === p &&
             arg.rhs instanceof L.LeanToken &&
             arg.rhs.text === 'ℕ'
-        ) return true;
+        ) {
+            let slice = p;
+            while (slice.parent instanceof L.LeanColon && slice.parent.lhs === slice)
+                slice = slice.parent;
+            if (slice.parent instanceof L.LeanGet && slice.parent.rhs === slice)
+                return true;
+        }
         // Term cast `(e : T)` in expression position: show only `e` (any T — token or
         // structured). This covers `(e : T).method` and a function argument `f (e : T)`.
         // Binders keep ascriptions (paren parent is the binder construct).

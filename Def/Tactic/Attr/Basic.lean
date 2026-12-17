@@ -4,7 +4,7 @@ public import Mathlib.Tactic
 public import Def.Lean.Syntax
 public import Def.Lean.Environment
 public import Def.Lean.Meta.Expr
-public import Def.Lean.ConstantInfo.Part5
+public import Def.ConstantInfo.Expr
 
 @[expose] public section
 

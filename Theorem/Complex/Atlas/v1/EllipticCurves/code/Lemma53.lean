@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.EllipticCurves.code.IsogenyKernels.Part4
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
 

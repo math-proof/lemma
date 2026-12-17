@@ -1,10 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Lemma.Set.In.is.Any_Eq_Get
-public import Lemma.Bool.UFn.of.Eq
+public import Lemma.Nat.Eq.Eq.UFn
 public import Lemma.List.LengthGetProduct.eq.Length.of.GtLengthProduct
-open Set List Bool
-public section
+open Set List Bool Nat
 
 
 @[path]
@@ -17,7 +16,7 @@ private lemma main
 -- proof
   unfold List.cartesianProduct at h
   let ⟨i, h⟩ := Any_Eq_Get.of.In h
-  have h := UFn.of.Eq h List.length
+  have h := Eq.Eq.UFn h List.length
   rw [h]
   have hi := i.isLt
   have := LengthGetProduct.eq.Length.of.GtLengthProduct hi
@@ -27,4 +26,4 @@ private lemma main
 
 
 -- created on 2025-06-14
--- updated on 2026-11-29
+-- updated on 2026-12-15

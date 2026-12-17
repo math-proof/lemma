@@ -50,7 +50,7 @@ pairing:
 layouts:
 \href{http://www.lemma.cn/lean/?lemma=Matrix.Rotary'.eq.MulMul_Rotary}{$R'=P^\top RP$}\\[0.25em]
 realization:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.HEqualMulVecRotary}{kernel},
+\href{http://www.lemma.cn/lean/?lemma=Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend}{kernel},
 \quad
 additive:
 \href{http://www.lemma.cn/lean/?lemma=Real.Mul_Rotary.eq.RotaryAdd}{group law},
@@ -146,7 +146,7 @@ Each public name below is a module path in the library; the path \emph{is} the s
     \lmod{Matrix.Rotary'.eq.Rotary}
     states the entrywise form.
   \item \textbf{Realization.}
-    \lmod{Matrix.HEqualMulVecRotary}:
+    \lmod{Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend}:
     equation~\eqref{eq:impl-intro} for the Hugging Face matrix.
   \item \textbf{Orthogonality.}
     \lmod{Matrix.MulT_Rotary.eq.Eye}:
@@ -424,7 +424,7 @@ The kernel form uses one cosine, one sine, and a half-swap.
 
 \begin{theorem}[Realization]
 \label{thm:real}
-\lmod{Matrix.HEqualMulVecRotary}.
+\lmod{Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend}.
 Let \(\alpha\in\R^d\) and \(x\in\R^{d+d}\), and write
 \[
   x_0 := x_{[:d]},\qquad
@@ -869,7 +869,7 @@ Interactive visualizations of the public statements:
   \item RoFormer matrix:
     \lmod{Matrix.Rotary'.eq.Rotary}
   \item Realization:
-    \lmod{Matrix.HEqualMulVecRotary}
+    \lmod{Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend}
   \item Additive group law:
     \lmod{Real.Mul_Rotary.eq.RotaryAdd}
   \item Orthogonality:
@@ -893,7 +893,7 @@ Module & Content \\
 \texttt{Matrix.Interleave.eq.KroneckerDelta\_ToSplit} & Definition~\ref{def:P} \\
 \texttt{Matrix.Rotary'.eq.MulMul\_Rotary} & Theorem~\ref{thm:conj} \\
 \texttt{Matrix.Rotary'.eq.Rotary} & Theorem~\ref{thm:entry} \\
-\texttt{Matrix.HEqualMulVecRotary} & Theorem~\ref{thm:real} \\
+{\footnotesize\texttt{Matrix.MulVecRotary.eq.\allowbreak AddMul\_Cos\_\allowbreak MulAppendNeg\_\allowbreak Get\_Slice\_\allowbreak SinAppend}} & Theorem~\ref{thm:real} \\
 \texttt{Matrix.RotaryNeg.eq.TRotary} & Lemma~\ref{lem:neg-T} \\
 \texttt{Matrix.EqRotary01} & Lemma~\ref{lem:R0} \\
 \texttt{Matrix.EqRotary'01} & \(\rot'(0)=\eye\) \\
@@ -935,7 +935,7 @@ Matrix.MulT_Rotary.eq.Eye
 |-- Matrix.MulT_Rotary.eq.RotarySub
 `-- Matrix.EqRotary01
 
-Matrix.HEqualMulVecRotary
+Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend
 `-- Matrix.MulRotary_Append.eq.AddMulSAppend
 
 Matrix.Rotary'.eq.MulMul_Rotary
@@ -962,7 +962,7 @@ Theorem~\ref{thm:soft} is an identity for every \(Q,K,V\) and every linear \(\th
 
 \paragraph{Layout.}
 Both pairings are formalized (\lmod{Matrix.Rotary.eq.VstackHstackSSMulS_1}, \lmod{Matrix.Rotary'.eq.Rotary}); the permutation lemma is \lmod{Matrix.Rotary'.eq.MulMul_Rotary}.
-Kernel realization (\lmod{Matrix.HEqualMulVecRotary}) and pairing (\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}, \lmod{Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub}, \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{interleave}) follow by conjugation.
+Kernel realization (\lmod{Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend}) and pairing (\lmod{Matrix.DotMulSRotary.eq.Dot_MulRotarySub}) are stated for the Hugging Face layout; the interleaved counterparts (\lmod{Matrix.MulVecRotary'.eq.Stack_IteEqMod_20_AddMulSGet}, \lmod{Matrix.DotMulSRotary'.eq.Dot_MulRotary'Sub}, \lmodat{Matrix.MulSoftmaxMul_TStack_MulVecGetS.eq.Stack_DivSumS}{interleave}) follow by conjugation.
 The matching matrix identity on the RoFormer layout is \lmod{Matrix.MulT_Rotary'.eq.Rotary'Sub}.
 
 \paragraph{Frequencies.}

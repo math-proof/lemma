@@ -1,5 +1,5 @@
 /**
- * Re-run scripts/echo.js for axiom.lemma rows whose proof LaTeX is not ready.
+ * Re-run scripts/render.js --echo for axiom.lemma rows whose proof LaTeX is not ready.
  *
  * Ready rules:
  * - proof with exactly one {lean,latex} step and no latex → ready (by design)
@@ -15,7 +15,7 @@
 import fs from 'fs';
 import path from 'path';
 import mysql from 'mysql2/promise';
-import { echoLeanFile } from './echo.js';
+import { renderLeanFile } from './render.js';
 import { moduleToLeanPath, fileExists } from '../server/lean/modulePath.js';
 
 function latexReady(lx) {
@@ -180,7 +180,7 @@ async function main() {
     const n = idx + 1;
     log(`(${n}/${need.length}) RUN ${item.module} [${item.reason}]`);
     try {
-      await echoLeanFile(item.module);
+      await renderLeanFile(item.module, { echo: true });
       ok++;
       log(`(${n}/${need.length}) OK  ${item.module}`);
     } catch (e) {

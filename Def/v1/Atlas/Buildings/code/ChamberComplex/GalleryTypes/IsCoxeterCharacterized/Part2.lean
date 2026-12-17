@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Folding.Part3
-public import Theorem.List.All.of.All.IsChain.Ne
+public import Lemma.List.All.of.All.IsChain.Ne
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 public import Def.v1.Atlas.Buildings.code.Building.Labels
 public import Structure.v1.Atlas.Buildings.code.ChamberComplex.GalleryTypes.IsCoxeterCharacterized

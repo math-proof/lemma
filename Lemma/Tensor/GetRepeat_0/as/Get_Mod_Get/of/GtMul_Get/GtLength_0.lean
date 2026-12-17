@@ -19,9 +19,9 @@ open Tensor Vector List Bool Nat
 /--
 attribute generated:
 - [path](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
-- [fin](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
-- [cast](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
-- [cast.fin](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0)
+- [fin](?lemma=Tensor.GetRepeat_0.as.Get_Mod_Get.of.GtMul_Get.GtLength_0.fin)
+- [cast](?lemma=Tensor.GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0)
+- [cast.fin](?lemma=Tensor.GetRepeat_0.eq.Cast_Get_Mod_Get.of.GtMul_Get.GtLength_0.fin)
 -/
 @[path, fin, cast, cast.fin]
 private lemma main
@@ -116,6 +116,116 @@ private lemma main
     rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
     rw [EqGetSet.of.GtLength h_s]
 
+@[path]
+private lemma ndarray
+-- given
+  (h_s : s.length > 0)
+  (h_i : n * s[0] > i)
+  (X : NDArray α s) :
+-- imply
+  have h_i : i < (X.repeat ⟨0, h_s⟩ n).length := by rwa [LengthRepeat.eq.Mul_Get_0.of.GtLength_0.ndarray]
+  have : i % s[0] < X.length := by
+    rw [Length.eq.Get_0.of.GtLength_0.ndarray h_s]
+    apply LtMod.of.Gt_0 ∘ Gt_0.of.GtMul
+    assumption
+  (X.repeat ⟨0, h_s⟩ n)[i] ≃ X[i % s[0]] := by
+-- proof
+  have hcast {L M : ℕ} (h : M = L) (f : Fin M → α) (k : Fin L) :
+    cast (congrArg (fun q => Fin q → α) h) f k = f (Fin.cast h.symm k) := by
+    cases h
+    rfl
+  have hflat {m n : ℕ} (v : Fin m → Fin n → α) (i : Fin m) (j : Fin n)
+    (k : Fin (m * n)) (hk : k.val = i.val * n + j.val) :
+    Function.flatten v k = v i j := by
+    have hk' : k = finProdFinEquiv (i, j) := by
+      apply Fin.ext
+      simp [hk, finProdFinEquiv]
+      ring
+    rw [hk']
+    unfold Function.flatten
+    simp
+  have hget_lt {a : ℕ} {s : List ℕ} (i0 : Fin a) (k : Fin s.prod) :
+    i0.val * s.prod + k.val < (a :: s).prod := by
+    simp only [List.prod_cons]
+    exact AddMul.lt.Mul i0 k
+  have hget_eval {a : ℕ} {s : List ℕ} (Y : NDArray α (a :: s)) (i0 : Fin a)
+    (k : Fin s.prod) :
+    (Y.get i0).data k = Y.data ⟨i0.val * s.prod + k.val, hget_lt i0 k⟩ := rfl
+  cases s with
+  | nil => simp at h_s
+  | cons a s =>
+    change n * a > i at h_i
+    have hna : 0 < n * a := by omega
+    have ha : 0 < a := by
+      by_contra h
+      have h0 : a = 0 := by omega
+      simp [h0] at hna
+    let d0 : Fin (a :: s).length := ⟨0, h_s⟩
+    have hlenR : (X.repeat d0 n).length = n * a :=
+      LengthRepeat.eq.Mul_Get_0.of.GtLength_0.ndarray h_s X n
+    have hXlen : X.length = a := Length.eq.Get_0.of.GtLength_0.ndarray h_s X
+    intro h_i' hmod
+    have h_i_na : i < n * a := by rwa [hlenR] at h_i'
+    have hmoda : i % a < a := by rwa [hXlen] at hmod
+    obtain ⟨q, r, hqr⟩ := Any_EqAddMul.of.Lt_Mul h_i_na
+    have hrval : i % a = r.val := by
+      rw [← hqr, ModAddMul.eq.Mod, Nat.mod_eq_of_lt r.isLt]
+    let rm : Fin a := ⟨i % a, hmoda⟩
+    have hrm : r = rm := Fin.ext hrval.symm
+    subst r
+    let iR : Fin (X.repeat d0 n).length := ⟨i, h_i'⟩
+    let T := (a :: s).prod
+    have hraw := ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength d0.isLt n
+    have hprod : ((a :: s).set d0 (n * a)).prod = 1 * (n * T) := by
+      have hp := ProdSet__Mul_Get.eq.MulProd_Mul_Prod.of.GtLength h_s n
+      simpa only [d0, List.set_cons_zero, List.getElem_cons_zero, List.take_zero,
+        List.prod_nil, List.drop_zero, one_mul, T] using hp
+    have hTle : T ≤ (a :: s).prod := le_rfl
+    have hrepeat0_eval (q : Fin n) (t : Fin T) (K : Fin ((a :: s).set d0 (n * a)).prod)
+      (hK : K.val = q.val * T + t.val) :
+      (X.repeat d0 n).data K = X.data ⟨t.val, Nat.lt_of_lt_of_le t.isLt hTle⟩ := by
+      let rrep : Fin (n * T) := ⟨q.val * T + t.val, AddMul.lt.Mul q t⟩
+      change (⟨cast (congrArg (fun k => Fin k → α) hraw.symm)
+        (Function.flatten fun i => Function.repeat (Function.splitAt X.data d0 i) n)⟩ :
+        NDArray α ((a :: s).set d0 (n * (a :: s)[d0]))).data K = _
+      dsimp only
+      rw [hcast hraw.symm]
+      let i0 : Fin ((a :: s).take 0).prod := ⟨0, by simp⟩
+      have hK' : (Fin.cast hraw K).val = i0.val * (n * T) + rrep.val := by
+        simpa [i0, rrep] using hK
+      change Function.flatten
+        (fun i : Fin ((a :: s).take 0).prod => Function.repeat (Function.splitAt X.data 0 i) n)
+        (Fin.cast hraw K) = _
+      have hfl := hflat
+        (fun i : Fin ((a :: s).take 0).prod => Function.repeat (Function.splitAt X.data 0 i) n)
+        i0 rrep (Fin.cast hraw K) hK'
+      have hsplit : Function.repeat (Function.splitAt X.data 0 i0) n rrep =
+        Function.splitAt X.data 0 i0 t :=
+        hflat (Function.replicate n (Function.splitAt X.data 0 i0)) q t rrep rfl
+      apply hfl.trans
+      apply Eq.trans hsplit
+      unfold Function.splitAt
+      congr 1
+    apply (SEq.is.Eq _ _).mpr
+    apply ndarray_data_injective
+    funext k
+    change ((X.repeat d0 n).get iR).data k = (X.get rm).data k
+    have hgetL := hget_eval (Y := X.repeat d0 n) iR k
+    let t : Fin T := ⟨rm.val * s.prod + k.val, AddMul.lt.Mul rm k⟩
+    have hKlt : i * s.prod + k.val < (n * a :: s).prod := by
+      simp only [List.prod_cons]
+      exact AddMul.lt.Mul ⟨i, h_i_na⟩ k
+    let K : Fin (n * a :: s).prod := ⟨i * s.prod + k.val, hKlt⟩
+    have hgetL' : ((X.repeat d0 n).get iR).data k = (X.repeat d0 n).data K := by
+      exact hgetL.trans (congrArg (X.repeat d0 n).data (Fin.ext (by simp [K, iR])))
+    have hK : K.val = q.val * T + t.val := by
+      simp only [K, T, t, List.prod_cons]
+      rw [← hqr]
+      ring
+    apply hgetL'.trans
+    apply Eq.trans (hrepeat0_eval q t K hK)
+    exact (hget_eval X rm k).symm
+
 
 -- created on 2025-07-10
--- updated on 2026-11-21
+-- updated on 2026-12-16

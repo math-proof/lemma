@@ -49,7 +49,7 @@ public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.RieszRepresentation
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzComplete
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCompleteness
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzContinuity
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzDensity
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzMetric
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzPartition

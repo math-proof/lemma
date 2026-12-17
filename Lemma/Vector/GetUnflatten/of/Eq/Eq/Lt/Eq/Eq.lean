@@ -21,7 +21,6 @@ private lemma main
 -- proof
   subst h₀ h₁ h₃
   unfold List.Vector.unflatten
-  repeat rw [EqGetMapRange.of.Lt h₂]
   simp
   apply CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
   repeat {
@@ -56,4 +55,4 @@ private lemma Fun
 
 
 -- created on 2025-07-15
--- updated on 2026-12-07
+-- updated on 2026-12-15

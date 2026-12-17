@@ -3,7 +3,7 @@
 
 module
 
-public import Theorem.SimpleGraph.EulerCircuit
+public import Lemma.SimpleGraph.EulerCircuit
 public import Mathlib.Combinatorics.SimpleGraph.CycleGraph
 
 @[expose] public section

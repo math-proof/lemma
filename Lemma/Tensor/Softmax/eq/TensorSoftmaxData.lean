@@ -27,7 +27,7 @@ private lemma main
   rw [DataDiv.eq.DivDataS]
   simp [DataExp.eq.ExpData]
   erw [Div.eq.Div_Replicate]
-  apply UFn.of.Eq _ (exp X / ·)
+  apply Eq.Eq.UFn _ (exp X / ·)
   ext i
   simp
   unfold Tensor.keepdim

@@ -19,7 +19,7 @@ public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Data.Int.Cast.Lemmas
 public import Mathlib.Tactic.LinearCombination
 public import Def.v1.Atlas.DifferentialGeometry.code.GaussMapDegree.Part4
-public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.Hypersurfaces
 public import Def.v1.Atlas.DifferentialGeometry.code.GaussBonnet.Part5

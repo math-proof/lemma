@@ -1,4 +1,5 @@
-import Instance.Data.Fin.Append
+import Mathlib.Data.Fin.Tuple.Basic
+import Instance.HAppend.FunctionFin.FunctionFin.FunctionFinAdd
 import Mathlib.Data.Nat.Notation
 import Mathlib.Tactic.TypeStar
 import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin

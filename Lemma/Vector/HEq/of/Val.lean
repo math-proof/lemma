@@ -1,5 +1,5 @@
 import Lemma.Vector.Eq.of.Val
-open Vector Bool
+open Vector Bool Nat
 
 
 @[path]
@@ -11,7 +11,7 @@ private lemma main
 -- imply
   HEq a b := by
 -- proof
-  have h_length := UFn.of.Eq h (·.length)
+  have h_length := Eq.Eq.UFn h (·.length)
   simp at h_length
   let b' : List.Vector α n := cast (by rw [h_length]) b
   have h_Eq : a.val = b'.val := by

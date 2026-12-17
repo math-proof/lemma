@@ -15,7 +15,7 @@
  * path and caret line/column with the definition request.
  */
 
-const IMPORT_RE = /^\s*(?:public\s+)?import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)/;
+const IMPORT_RE = /^\s*(?:(?:public|meta)\s+)*import\s+(?:all\s+)?([A-Za-z0-9_.'«»]+)/;
 
 /** A Lean identifier character, including `«»`-escaped segments and `'`. */
 function isIdentChar(ch) {

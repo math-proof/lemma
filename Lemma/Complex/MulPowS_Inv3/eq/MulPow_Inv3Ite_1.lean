@@ -1,8 +1,8 @@
 import Lemma.Bool.NotOr.is.AndNotS
 import Lemma.Complex.ExpMulIDivMulNeg2Pi3.eq.Sub_MulI
 import Lemma.Complex.GtAddArgS.is.EqCeilSubDivS
-import Lemma.Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS
-import Lemma.Complex.OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero
+import Lemma.Complex.Mul_CubicRoot.eq.MulCubicRoot_Pow.EqCeilSubDivS
+import Lemma.Complex.EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS
 open Bool Complex
 
 
@@ -10,8 +10,7 @@ open Bool Complex
 private lemma main
   {A B : ℂ} :
 -- imply
-  ∛A * ∛B = ∛(A * B) *
-      if A = 0 ∨ B = 0 ∨ ⌈(arg A + arg B) / (2 * π) - 1 / 2⌉ = 0 then
+  ∛A * ∛B = ∛(A * B) * if A = 0 ∨ B = 0 ∨ ⌈(arg A + arg B) / (2 * π) - 1 / 2⌉ = 0 then
         (1 : ℂ)
       else if arg A + arg B > π then
         ↑(-(1 / 2 : ℝ)) + I * ↑(√3 / 2 : ℝ)
@@ -21,7 +20,7 @@ private lemma main
   have hz : ∛(0 : ℂ) = 0 := by
     simp only [Root.cubic]
     apply zero_cpow (by norm_num)
-  rw [MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS (d := ⌈(arg A + arg B) / (2 * π) - 1 / 2⌉) rfl]
+  rw [Mul_CubicRoot.eq.MulCubicRoot_Pow.EqCeilSubDivS (d := ⌈(arg A + arg B) / (2 * π) - 1 / 2⌉) rfl]
   split_ifs with h0 hgt
   ·
     obtain hA | h0 := h0
@@ -38,7 +37,7 @@ private lemma main
   ·
     obtain ⟨_, hrest⟩ := AndNotS.of.NotOr h0
     obtain ⟨_, hdne⟩ := AndNotS.of.NotOr hrest
-    have hor := OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero hdne
+    have hor := EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS hdne
     have hdneg : ⌈(arg A + arg B) / (2 * π) - 1 / 2⌉ = -1 := by
       obtain h | h := hor
       ·
@@ -54,4 +53,4 @@ private lemma main
 
 
 -- created on 2018-11-01
--- updated on 2026-08-29
+-- updated on 2026-12-17

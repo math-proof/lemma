@@ -2,7 +2,7 @@
 module
 
 public import Def.LinearAlgebra.BilinearForm.DualLattice
-public import Theorem.Matrix.BilinearForm.DualLattice
+public import Lemma.Matrix.BilinearForm.DualLattice
 public import Mathlib.LinearAlgebra.Dual.Defs
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas

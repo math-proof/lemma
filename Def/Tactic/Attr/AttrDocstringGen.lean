@@ -1,9 +1,32 @@
 module
 public import Lean
 public import Initialize.Tactic.Attr.Basic
-public import Def.Tactic.Attr.Basic.Part2
-public import Def.Data.String.String.Part2
+public import Def.ListString.OptionListString.String
+public import Def.Expr.ProdNat_Expr.Bool.Nat.Expr
+public import Def.ListString.Name.Nat.Bool
+public import Def.Expr.ProdNat_Expr.Nat.Expr
+public import Def.Expr.ProdExprS.Expr
+public import Def.Name.CoreMBool
+public import Def.ListString.ProdListSString
+public import Def.Expr.ProdExprS.Bool.Expr
+public import Def.Name.Name.Bool.ListString
+public import Def.Expr.ProdExprS.Nat.FunctionExprS.Expr
+public import Def.Expr.MetaMProdExprS.Nat.Expr
+public import Def.ListChar.ListChar
+public import Def.Expr.ProdListProdBool_Expr.Bool.Nat.Expr
+public import Def.ListString.ListString
+public import Lean.Meta
+public import Def.Char.ListChar.ListChar
+public import Macro.Data.String.String
+public import Def.String.String.String.String
+public import Def.String.Bool.String
+public import Def.String.Bool
 public import Def.Lean.Name
+public import Def.String.String
+public import Def.ListString.ListString.ListBool
+public import Def.Expr.ProdListProdBool_Expr.Nat.Expr.Expr
+public import Def.ListString.Name
+public import Def.ListString.ListString.Bool
 open String Lean
 
 

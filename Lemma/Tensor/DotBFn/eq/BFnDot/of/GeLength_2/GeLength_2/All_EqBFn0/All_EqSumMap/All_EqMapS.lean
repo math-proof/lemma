@@ -75,7 +75,7 @@ private lemma main
         SEqTensordotS.of.SEq.SEq.Eq.Eq (by rfl) (by rfl) (by rfl : Af ≃ Af) hY
       have h2 :=
         SEqTensordotS.of.SEq.SEq.Eq.Eq (by rfl) (by rfl) (by rfl : X ≃ X) hY
-      exact h1.trans (Bool.SEq.of.Eq htd) |>.trans (Bool.SEqUFnS.of.SEq h2.symm (F ·))
+      exact h1.trans (Bool.SEq.of.Eq htd) |>.trans (Vector.SEq.SEq.SEqUFnS h2.symm (F ·))
     have hL : (F A).einsum C ≃ Af.tensordot Y' := by
       refine hEf.trans ?_
       simp only [Af, Af0, Y', Y0, batch, batch', m, n, n', k, K, F]
@@ -84,7 +84,7 @@ private lemma main
       refine hE.trans ?_
       simp only [X, X0, Y', Y0, batch, batch', m, n, n', k, K]
       rfl
-    exact hL.trans (Bool.SEq.of.Eq htd') |>.trans (Bool.SEqUFnS.of.SEq hR (F ·)).symm
+    exact hL.trans (Bool.SEq.of.Eq htd') |>.trans (Vector.SEq.SEq.SEqUFnS hR (F ·)).symm
   else
     simp only [Dot.dot]
     have hE := Einsum.as.Tensordot.of.GeLength_2.GeLength_2 hs hs' A C
@@ -128,7 +128,7 @@ private lemma main
         convert (Bool.SEq.of.Eq (by
           change ((F X).reshape sR (by grind)).matmul Y' (by grind) = _
           rwa [ReshapeBFn.eq.BFnReshape.of.Dvd])).trans
-          (Bool.SEqUFnS.of.SEq hR (F ·)).symm
+          (Vector.SEq.SEq.SEqUFnS hR (F ·)).symm
       else if hgt : batch.length > batch'.length then
         have hge : batch.length ≥ batch'.length := Nat.le_of_lt hgt
         have hL := Tensordot.as.Matmul.of.GeLengthS hge (F X) Y'
@@ -137,7 +137,7 @@ private lemma main
         have hmat' := MatmulBFn.eq.BFnMatmul.of.Length.All_EqBFn0.All_EqSumMap.All_EqMapS (f := f) h_mul h_sum h0 (by grind) X (Y'.reshape sL (by grind)) B
         apply Bool.Eq.of.SEq
         refine hL.trans ?_
-        convert (Bool.SEq.of.Eq hmat').trans (Bool.SEqUFnS.of.SEq hR (F ·)).symm
+        convert (Bool.SEq.of.Eq hmat').trans (Vector.SEq.SEq.SEqUFnS hR (F ·)).symm
       else
         have hlen := Nat.le_antisymm (Nat.le_of_not_gt hgt) (Nat.le_of_not_gt hlt)
         have h1 := Tensordot.eq.Matmul.of.Length hlen (F X) Y'
@@ -154,7 +154,7 @@ private lemma main
       rfl
     apply (hL.trans (Bool.SEq.of.Eq htd)).trans
     symm
-    apply Bool.SEqUFnS.of.SEq hR (F ·)
+    apply Vector.SEq.SEq.SEqUFnS hR (F ·)
 
 
 -- created on 2026-08-15

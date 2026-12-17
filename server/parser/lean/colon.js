@@ -32,13 +32,16 @@ export class LeanColon extends LeanBinary {
      */
     toJSON(ctx = { leaves: new Map() }) {
         const parent = this.parent;
+        const holdsIndex = (holder, node) =>
+            (holder instanceof L.LeanGet && holder.rhs === node) ||
+            (holder instanceof L.LeanGetElemQuote && holder.args[1] === node);
         const isGetIndex = (node) => {
             const p = node.parent;
-            if (p instanceof L.LeanGet && p.rhs === node) return true;
+            if (holdsIndex(p, node)) return true;
             // `X[a:b, c]`: the colon is one item of the Get's comma index group.
             return (p instanceof L.LeanArgsCommaSeparated ||
                 p instanceof L.LeanArgsCommaNewLineSeparated) &&
-                p.parent instanceof L.LeanGet && p.args.includes(node);
+                p.args.includes(node) && holdsIndex(p.parent, p);
         };
         if (isGetIndex(this))
             return { Slice: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
@@ -51,7 +54,7 @@ export class LeanColon extends LeanBinary {
             node = top;
             top = top.parent;
         }
-        if (top instanceof L.LeanGet && top.rhs === node)
+        if (holdsIndex(top, node))
             return { Colon: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         return this.lhs.toJSON(ctx);
     }

@@ -13,7 +13,7 @@ module
 public import Def.v1.Atlas.DifferentialAnalysis.code.ConvolutionDensityFix
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.ConvolutionDensityFix
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TestFunctions
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SchwartzCutoffConvergence
 public import Instance.v1.Atlas.DifferentialAnalysis.code.TestFunctions
 public import Def.v1.Atlas.DifferentialAnalysis.code.SchwartzCutoffConvergence
 public import Mathlib.Analysis.Convolution

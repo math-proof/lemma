@@ -22,7 +22,7 @@ private lemma main
       simp
     | _ :: tail, t =>
       simp
-      have := UFn.of.Eq h_insert List.length
+      have := Eq.Eq.UFn h_insert List.length
       simp at this
       rw [LengthInsertIdx.eq.Length.of.LtLength] at this
       ·

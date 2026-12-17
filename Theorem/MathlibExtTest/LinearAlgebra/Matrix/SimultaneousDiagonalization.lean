@@ -2,7 +2,7 @@
 module
 
 public import Mathlib.Algebra.Order.Star.Real
-public import Theorem.Matrix.SimultaneousDiagonalization
+public import Lemma.Matrix.SimultaneousDiagonalization
 open MathlibExt.LinearAlgebra.Matrix.SimultaneousDiagonalizationWanted
 
 public section

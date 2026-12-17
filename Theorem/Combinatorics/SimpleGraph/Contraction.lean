@@ -6,7 +6,7 @@ Authors: Adam Kiezun, Muse Spark 1.3, Codex
 module
 
 public import Theorem.Combinatorics.SimpleGraph.VertexConnectivity
-public import Theorem.SimpleGraph.VertexConnectivity
+public import Lemma.SimpleGraph.VertexConnectivity
 public import Def.Combinatorics.SimpleGraph.Contraction
 
 /-!

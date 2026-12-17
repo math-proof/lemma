@@ -1,8 +1,9 @@
 module
-public import Mathlib
-public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_flipCoord
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.bool.false_true_of_le_ne
+public import Def.v1.Atlas.BooleanFunctions.code.Influence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open BooleanFourier Bool
-public section
 
 
 /--
@@ -18,7 +19,8 @@ private lemma main
 -- proof
   intro h; have := congr_fun h i; simp [flipCoord] at this
 
-lemma BooleanFourier.flipCoord_ne_self'
+
+public abbrev BooleanFourier.flipCoord_ne_self'
   {n : ℕ}
   {x : Fin n → Bool}
   {i : Fin n} :
@@ -29,4 +31,4 @@ lemma BooleanFourier.flipCoord_ne_self'
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-16

@@ -87,12 +87,21 @@ def elabMatrixOfRows : TermElab := fun stx expectedType? => do
   else
     elabTerm lam expectedType?
 
-/-- NumPy column `V[:, j]` of a matrix: the column `fun i => V i j`. -/
+/-- NumPy column `V[:, j]` of a matrix or batched matrix: selects column `j` as
+`Matrix.col V j`. For `V : Matrix m n α`, this is `fun i => V i j : m → α`; for a
+batched receiver `X : Fin b → Matrix (Fin m) (Fin n) α`, `X[:, i]` is
+`Matrix.col X i : Matrix (Fin b) (Fin n) α` with `(X[:, i]) p j = X p i j`. -/
 syntax:max (name := matrixCol) term noWs "[:" ", " withoutPosition(term:60) "]" : term
 
 open Lean Elab Term Meta in
 /--
-`V[:, j]` → `Matrix.col V j`, the column `fun i => V i j : Fin n → α`.
+`V[:, j]` → `Matrix.col V j`.
+For `V : Matrix m n α`, this is the column `fun i => V i j : m → α`; for a batched
+receiver `X : Fin b → Matrix (Fin m) (Fin n) α`, `X[:, i]` is
+`Matrix.col X i : Matrix (Fin b) (Fin n) α` with `(X[:, i]) p j = X p i j`.
+
+The column is elaborated without an expected type and then checked against the
+expected type, so entry and matrix coercions can apply recursively at the slice.
 -/
 @[term_elab matrixCol]
 meta def elabMatrixCol : TermElab := fun stx expectedType? => do
@@ -107,10 +116,12 @@ meta def elabMatrixCol : TermElab := fun stx expectedType? => do
     saved.restore
     if let some type := type? then
       if type.isMVar then tryPostpone
-      match type with
-      | .forallE _ _ (.forallE _ _ _ _) _ => pure ()
-      | _ => throwUnsupportedSyntax
-    elabTerm (← `(Matrix.col $x $j)) expectedType?
+      let isMatrixLike ← match type with
+        | .forallE _ _ cod _ => pure (← whnf cod).isForall
+        | _ => pure false
+      unless isMatrixLike do throwUnsupportedSyntax
+    let t ← elabTerm (← `(Matrix.col $x $j)) none
+    ensureHasType expectedType? t
   | _ => throwUnsupportedSyntax
 
 @[app_unexpander Matrix.col]

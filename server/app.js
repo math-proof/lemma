@@ -42,6 +42,7 @@ import {
   getMysqlPool,
 } from './lean/fetchLemmaMysql.js';
 import { replaceLemmaRow, stripEchoStructs } from './lean/replaceLemmaRow.js';
+import { refreshLemmaCacheIfStale } from './lean/refreshLemmaCache.js';
 import { buildNewTheoremCodeFromMathlibRow } from './lean/newTheoremBootstrap.js';
 import { assembleLeanSourceFromPostBody } from './lean/assembleLemmaPost.js';
 import { handleDeleteLemma } from './lean/deleteLemma.js';
@@ -835,30 +836,75 @@ async function renderLemmaPage(res, module, userSegment) {
     return;
   }
 
-  const code = await loadLemmaVueCode(module, abs, { proof: false });
+  const cache = await refreshLemmaCacheIfStale(module, abs, { user: PROJECT_USER });
+  const code = cache.code
+    || (cache.stale
+      ? renderSourceLemmaCode(module, abs, { proof: false })
+      : await loadLemmaVueCode(module, abs, { proof: false }));
   renderLemmaCode(res, code, module, userSegment);
+}
+
+/** Render the page payload directly from the Lean source. */
+function renderSourceLemmaCode(module, abs, { proof }) {
+  const code = render2vueFromSource(readLeanFile(abs), { user: PROJECT_USER, proof });
+  code.module = stripDeclFolderPrefix(module);
+  return code;
 }
 
 /** Lemma payload for the page and for the deferred proof POST. */
 async function loadLemmaVueCode(module, abs, { proof = true } = {}) {
   const echoAbs = leanEchoPath(abs);
   let code = null;
-  if (shouldLoadLemmaFromMysql(abs, echoAbs)) {
+  let fromMysql = false;
+  if (proof) {
+    // Proof expansion: the `.echo.lean` sidecar decides whether MySQL or source is current.
+    if (shouldLoadLemmaFromMysql(abs, echoAbs)) {
+      try {
+        const row = await fetchLemmaRowFromMysql(module, { proof });
+        if (row) {
+          code = codeFromMysqlRow(row, module, PROJECT_USER, { proof });
+          if (code) {
+            fromMysql = true;
+            if (!fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
+          }
+        }
+      } catch (e) {
+        console.warn('[lean mysql]', e.message);
+      }
+    }
+  } else {
+    // Initial page payload: use the refreshed MySQL row regardless of `.echo.lean`
+    // presence or mtime; never create the sidecar on this path.
     try {
-      const row = await fetchLemmaRowFromMysql(module, { proof });
+      const row = await fetchLemmaRowFromMysql(module, { proof: false });
       if (row) {
-        code = codeFromMysqlRow(row, module, PROJECT_USER, { proof });
-        if (code && !fileExists(echoAbs)) ensureEmptyEchoFile(echoAbs);
+        code = codeFromMysqlRow(row, module, PROJECT_USER, { proof: false });
+        if (code) fromMysql = true;
       }
     } catch (e) {
       console.warn('[lean mysql]', e.message);
     }
   }
+  if (proof && fromMysql && codeHasNoProof(code)) {
+    // A lightweight refresh stores proofs as null; serve proofs from the source render.
+    try {
+      return renderSourceLemmaCode(module, abs, { proof: true });
+    } catch (e) {
+      console.warn('[lemma proof source fallback]', e?.message || e);
+    }
+  }
   if (!code) {
-    code = render2vueFromSource(readLeanFile(abs), { user: PROJECT_USER, proof });
-    code.module = stripDeclFolderPrefix(module);
+    code = renderSourceLemmaCode(module, abs, { proof });
   }
   return code;
+}
+
+function codeHasNoProof(code) {
+  return (
+    Array.isArray(code?.lemma) &&
+    code.lemma.length > 0 &&
+    code.lemma.every((lemma) => lemma && typeof lemma === 'object' && lemma.proof == null)
+  );
 }
 
 /** First response omits proof text so given and imply can paint first. */
@@ -925,8 +971,8 @@ async function renderTheoremPage(res, abs, userSegment) {
     );
     return;
   }
-  // Same cache logic as `?lemma=` (`renderLemmaPage`): serve the MySQL row while the
-  // echo file is stale/missing, otherwise parse-only; the client's echo POST fills proof LaTeX.
+  // Same initial-page path as `?lemma=` (`renderLemmaPage`): serve the refreshed
+  // MySQL row with `proof: false`; proof expansion fetches proofs separately.
   const code = await loadLemmaVueCode(module, abs, { proof: false });
   renderLemmaCode(res, code, module, userSegment);
 }

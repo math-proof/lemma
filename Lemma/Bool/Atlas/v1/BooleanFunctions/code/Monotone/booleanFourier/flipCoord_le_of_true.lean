@@ -1,8 +1,9 @@
 module
-public import Mathlib
-public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.le_flipCoord_of_false
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.flipCoord_flipCoord
+public import Theorem.GetElem.EqGet.Fin.FunctionFin
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open BooleanFourier Bool
-public section
 
 
 /--
@@ -14,7 +15,7 @@ private lemma main
   {x : Fin n → Bool}
   {i : Fin n}
 -- given
-  (hxi : x i = true) :
+  (h' : x[i] = true) :
 -- imply
   flipCoord x i ≤ x := by
 -- proof
@@ -22,22 +23,23 @@ private lemma main
   split_ifs with h
   ·
     subst h
-    rw [hxi]
+    simp only [GetElem.fin] at h'
+    rw [h']
     exact Bool.false_le _
   · exact le_refl _
 
 
-lemma BooleanFourier.flipCoord_le_of_true
+public abbrev BooleanFourier.flipCoord_le_of_true
   {n : ℕ}
   {x : Fin n → Bool}
   {i : Fin n}
 -- given
-  (hxi : x i = true) :
+  (h' : x[i] = true) :
 -- imply
   flipCoord x i ≤ x :=
 -- proof
-  main hxi
+  main h'
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-16

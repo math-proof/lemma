@@ -20,8 +20,10 @@ import Lemma.Vector.GetGetSlice.eq.Get_Add.of.GtSubMin
 import Mathlib.LinearAlgebra.Matrix.Hadamard
 import Syntax.LinearAlgebra.Matrix.Ones
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
-import Instance.Transpose.FunctionFin.FunctionFin_FunctionFin1
+import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
 import Instance.SMul.FunctionFin_FunctionFin1.Matrix
+import Instance.Transpose.FunctionFin_Function.FunctionFin_Function
+import Instance.Transpose.Matrix.Matrix
 import Notation.Transpose
 open Matrix Vector Hyperreal List
 open scoped Matrix Transpose
@@ -79,10 +81,10 @@ private lemma main
     (Matrix.hstack (𝟙[n - k, k] : ℝ* ^ [n - k, k]) (0 : ℝ* ^ [n - k, n - k])) :
     ℝ* ^ [n, n]) + (1 : ℝ* ^ [n, n]) - (𝟙[n, n] : ℝ* ^ [n, n]) : ℝ* ^ [n, n]) * ∞).softmax * (V : ℝ* ^ [n, d_z])) ≈
     ↑(Matrix.vstack
-      ((A_h * (V[k:n] : ℝ ^ [n - k, d_z]) + (D[:k] : Fin k → ℝ)ᵀ • (V[:k] : ℝ ^ [k, d_z])) /
-      (A_h.sum₁ + (D[:k] : Fin k → ℝ))ᵀ)
-      ((A_l * (V[:k] : ℝ ^ [k, d_z]) + (D[k:n] : Fin (n - k) → ℝ)ᵀ • (V[k:n] : ℝ ^ [n - k, d_z])) /
-      (A_l.sum₁ + (D[k:n] : Fin (n - k) → ℝ))ᵀ) :
+      ((A_h * (V[k:n] : ℝ ^ [n - k, d_z]) + ((D[:k] : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ • (V[:k] : ℝ ^ [k, d_z])) /
+      ((A_h.sum₁ + (D[:k] : Fin k → ℝ) : Fin k → ℝ) : Fin 1 → Fin k → ℝ)ᵀ)
+      ((A_l * (V[:k] : ℝ ^ [k, d_z]) + ((D[k:n] : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ • (V[k:n] : ℝ ^ [n - k, d_z])) /
+      ((A_l.sum₁ + (D[k:n] : Fin (n - k) → ℝ) : Fin (n - k) → ℝ) : Fin 1 → Fin (n - k) → ℝ)ᵀ) :
       ℝ ^ [n, d_z]) := by
 -- proof
   intro _ _ _ diagExp A_h A_l i a
@@ -201,7 +203,7 @@ private lemma main
       unfold Dh
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hl (Matrix.of D[:k])
     rw [hEq, hDh m c]
-    simp only [D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
+    simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
       Matrix.diag_apply, Function.exp, Exp.exp, hdiagVec hl, Function.getSliceFin]
     refine congrArg (fun t : Fin n => Real.exp (A t t) * (↑(1 : ℕ) : ℝ)) ?_
     apply Fin.ext
@@ -216,7 +218,7 @@ private lemma main
       unfold Dt
       exact CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq ht (Matrix.of D[k:n])
     rw [hEq, hDt m c]
-    simp only [D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
+    simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.of_apply,
       Matrix.diag_apply, Function.exp, Exp.exp, hdiagVec ht]
     have hslice :
       (Function.getSliceFin A.diag.exp ⟨(k : ℤ), (n : ℤ), 1⟩)
@@ -233,19 +235,20 @@ private lemma main
     ext x y
     simp [Matrix.vec_smul_apply, Matrix.add_apply, Pi.add_apply, add_mul]
   have hscale {m : ℕ} (v : Fin m → ℝ) (M : ℝ ^ [m, d_z]) :
-    vᵀ • M = (v • (𝟙[d_z, m] : ℝ ^ [d_z, m]))ᵀ ⊙ M := by
+    ((v : Fin m → ℝ) : Fin 1 → Fin m → ℝ)ᵀ • M = (v • (𝟙[d_z, m] : ℝ ^ [d_z, m]))ᵀ ⊙ M := by
     ext x y
     change v x * M x y = v x * (↑(1 : ℕ) : ℝ) * M x y
     simp
   have hdivCol {m : ℕ} (M : ℝ ^ [m, d_z]) (v : Fin m → ℝ) :
-    M / vᵀ = M / (v • (𝟙[d_z, m] : ℝ ^ [d_z, m]))ᵀ := by
+    M / ((v : Fin m → ℝ) : Fin 1 → Fin m → ℝ)ᵀ = M / (v • (𝟙[d_z, m] : ℝ ^ [d_z, m]))ᵀ := by
     ext x y
     change M x y / v x = M x y / (v x * (↑(1 : ℕ) : ℝ))
     simp
   rw [hscale, hscale, hdivCol, hdivCol,
     hsmul A_h.sum₁ (A.diag.exp[:k] : Fin k → ℝ) (𝟙[d_z, k] : ℝ ^ [d_z, k]),
-    hsmul A_l.sum₁ (A.diag.exp[k:n] : Fin (n - k) → ℝ) (𝟙[d_z, n - k] : ℝ ^ [d_z, n - k]),
-    Matrix.transpose_add, Matrix.transpose_add, hDslice, hDtail]
+    hsmul A_l.sum₁ (A.diag.exp[k:n] : Fin (n - k) → ℝ) (𝟙[d_z, n - k] : ℝ ^ [d_z, n - k])]
+  simp only [Transpose.transpose, Matrix.transpose_add] at hDslice hDtail ⊢
+  rw [hDslice, hDtail]
   change (S.softmax * V') i a ≈ ↑((Matrix.vstack ((A_h * (V[k:n] : ℝ ^ [n - k, d_z]) + ((D[:k] : ℝ ^ [k, d_z]) ⊙ (V[:k] : ℝ ^ [k, d_z]) : ℝ ^ [k, d_z])) / ((A_h.sum₁ • (𝟙[d_z, k] : ℝ ^ [d_z, k]))ᵀ + (D[:k] : ℝ ^ [k, d_z]))) ((A_l * (V[:k] : ℝ ^ [k, d_z]) + ((D[k:n] : ℝ ^ [n - k, d_z]) ⊙ (V[k:n] : ℝ ^ [n - k, d_z]) : ℝ ^ [n - k, d_z])) / ((A_l.sum₁ • (𝟙[d_z, n - k] : ℝ ^ [d_z, n - k]))ᵀ + (D[k:n] : ℝ ^ [n - k, d_z]))) : ℝ ^ [n, d_z]) i a)
   have hS (j : Fin n) : S i j = ↑(A i j) + (Ξ i j - 1) * ∞ := by
     simp [S, Matrix.add_apply, Matrix.sub_apply, Matrix.mul_scalar_apply, Matrix.of_apply]
@@ -359,7 +362,7 @@ private lemma main
         Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm,
         Equiv.refl_apply, dite_eq_left hi]
       rw [htop ⟨i, hi⟩ a]
-      simp only [topOld, Matrix.mul_apply,
+      simp only [Transpose.transpose, topOld, Matrix.mul_apply,
         Matrix.add_apply, Matrix.hadamard_apply, hVt, hVh, hDh, Matrix.sum₁_apply,
         Matrix.div_matrix_apply, Matrix.transpose_apply, Matrix.vec_smul_apply,
         Matrix.of_apply, Nat.cast_one, mul_one, fin_eta]
@@ -371,7 +374,7 @@ private lemma main
         Matrix.of_apply, finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm,
         Equiv.refl_apply, dite_eq_right hi]
       rw [hbot ⟨i - k, by omega⟩ a]
-      simp only [botOld,
+      simp only [Transpose.transpose, botOld,
         Matrix.mul_apply, Matrix.add_apply, Matrix.hadamard_apply, hVt, hVh, hDt,
         Matrix.sum₁_apply, Matrix.div_matrix_apply, Matrix.transpose_apply,
         Matrix.vec_smul_apply, Matrix.of_apply, Nat.cast_one, mul_one, fin_eta,
@@ -439,7 +442,7 @@ private lemma main
         rfl
       rw [hb hi, hsplit (fun j => e j * V j a), hsplit e,
         hleft_num, htail_num, hleft_den, htail_den]
-      simp only [D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
+      simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
         Function.exp, Exp.exp, Matrix.of_apply]
       ring
     else
@@ -514,7 +517,7 @@ private lemma main
           exact absurd (Finset.mem_univ _) k
       rw [hb' hi, hsplit (fun j => e j * V j a), hsplit e,
         hleft_num, htail_num, hleft_den, htail_den]
-      simp only [D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
+      simp only [Transpose.transpose, D, Matrix.transpose_apply, Matrix.vec_smul_apply, Matrix.diag_apply,
         Function.exp, Exp.exp, Matrix.of_apply]
       ring
   rw [Finset.sum_congr rfl (fun j _ => hprod j)]
@@ -525,4 +528,4 @@ private lemma main
 
 
 -- created on 2021-01-02
--- updated on 2026-12-14
+-- updated on 2026-12-17

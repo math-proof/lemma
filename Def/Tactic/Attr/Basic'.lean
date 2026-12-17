@@ -1,9 +1,24 @@
 module
 
 public import Mathlib.Tactic
-public import Def.Tactic.Attr.Basic.Part2
+public import Def.ListString.OptionListString.String
+public import Def.ListString.Name.Nat.Bool
+public import Def.Expr.ProdNat_Expr.Nat.Expr
+public import Def.Expr.ProdExprS.Expr
+public import Def.Name.CoreMBool
+public import Def.ListString.Name
+public import Def.ListString.ProdListSString
+public import Def.Expr.ProdExprS.Bool.Expr
+public import Def.Name.Name.Bool.ListString
+public import Def.Expr.ProdExprS.Nat.FunctionExprS.Expr
+public import Def.Expr.MetaMProdExprS.Nat.Expr
+public import Def.ListChar.ListChar
+public import Def.Expr.ProdListProdBool_Expr.Bool.Nat.Expr
 public import Def.Data.Prod.Prod
 public import Def.Lean.Expr.Parser
+public import Def.ListString.ListString.ListBool
+public import Def.Expr.ProdListProdBool_Expr.Nat.Expr.Expr
+public import Def.Expr.ProdNat_Expr.Bool.Nat.Expr
 
 @[expose] public section
 

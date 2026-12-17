@@ -1,16 +1,255 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.AlgebraicGeometryI.code.PascalTheorem.Part2
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.AlgebraicGeometryI.code.PascalTheorem.Part2
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open Polynomial PascalTheoremConics
 
-
-namespace PascalTheoremConics
 
 /--
 [natDegree_triple_linear_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
 -/
 @[path]
-lemma natDegree_triple_linear_le
+private lemma main
+  [CommRing R]
+  {p₁ p₂ p₃ : Polynomial R}
+-- given
+  (h₀ : p₁.natDegree ≤ 1)
+  (h₁ : p₂.natDegree ≤ 1)
+  (h₂ : p₃.natDegree ≤ 1) :
+-- imply
+  3 ≥ (p₁ * p₂ * p₃).natDegree :=
+-- proof
+  calc
+    _ ≤ (p₁ * p₂).natDegree + p₃.natDegree := natDegree_mul_le
+    _ ≤ p₁.natDegree + p₂.natDegree + p₃.natDegree :=
+      Nat.add_le_add_right natDegree_mul_le _
+    _ ≤ 3 := Nat.add_le_add (Nat.add_le_add h₀ h₁) h₂
+
+/--
+[eval_cubic_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma eval_cubic_vanish_path
+  [Field k]
+  {p r s q u v : Polynomial k}
+  {t x : k}
+-- given
+  (h₀ : p.eval x = 0)
+  (h₁ : q.eval x = 0) :
+-- imply
+  (p * r * s - Polynomial.C t * (q * u * v)).eval x = 0 := by
+-- proof
+  simp [eval_sub, eval_mul, eval_C, h₀, h₁]
+
+/--
+[eval_factor_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma eval_factor_vanish_path
+  [Field k]
+  {Q L : Polynomial k}
+  {x : k}
+-- given
+  (h₀ : (Q * L).eval x = 0)
+  (h₁ : Q.eval x ≠ 0) :
+-- imply
+  L.eval x = 0 := by
+-- proof
+  rw [eval_mul] at h₀
+  exact (mul_eq_zero.mp h₀).resolve_left h₁
+
+/--
+[monic_dvd_eq_mul_divByMonic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma monic_dvd_eq_mul_divByMonic_path
+  [Field k]
+  {f g : Polynomial k}
+-- given
+  (h₀ : g.Monic)
+  (h : g ∣ f) :
+-- imply
+  f = g * Polynomial.divByMonic f g := by
+-- proof
+  obtain ⟨c, rfl⟩ := h
+  rw [mul_divByMonic_cancel_left _ h₀]
+
+/--
+[InscribedHexagon.cubicP_deg_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma cubicP_deg_le_path
+  [Field k]
+  {c : ProjectiveConic k}
+-- given
+  (h : InscribedHexagon k c) :
+-- imply
+  h.cubicP.natDegree ≤ 3 := by
+-- proof
+  unfold InscribedHexagon.cubicP
+  apply (natDegree_sub_le _ _).trans
+    (max_le (main h.sideA_deg h.sideB_deg h.sideC_deg) _)
+  calc
+    _ ≤ (Polynomial.C h.t).natDegree + (h.oppA * h.oppB * h.oppC).natDegree :=
+      natDegree_mul_le
+    _ ≤ 0 + 3 := Nat.add_le_add (le_of_eq (natDegree_C h.t))
+      (main h.oppA_deg h.oppB_deg h.oppC_deg)
+    _ = 3 := by omega
+
+/--
+[pascal_divisibility](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_divisibility_path
+  [Field k]
+  {c : ProjectiveConic k}
+-- given
+  (h : InscribedHexagon k c) :
+-- imply
+  c.poly ∣ h.cubicP :=
+-- proof
+  c.irred.dvd_iff_not_isCoprime.mpr h.not_coprime
+
+/--
+[pascal_quotient_is_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_quotient_is_line_path
+  [Field k]
+  {c : ProjectiveConic k}
+-- given
+  (h : InscribedHexagon k c) :
+-- imply
+  h.pascalLine.natDegree ≤ 1 := by
+-- proof
+  unfold InscribedHexagon.pascalLine
+  rw [Polynomial.natDegree_divByMonic _ c.monic, c.deg]
+  have := cubicP_deg_le_path h
+  omega
+
+/--
+[pascal_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_factorization_path
+  [Field k]
+  {c : ProjectiveConic k}
+-- given
+  (h : InscribedHexagon k c) :
+-- imply
+  h.cubicP = c.poly * h.pascalLine := by
+-- proof
+  unfold InscribedHexagon.pascalLine
+  exact monic_dvd_eq_mul_divByMonic_path (f := h.cubicP) (g := c.poly)
+    c.monic (pascal_divisibility_path h)
+
+/--
+[point_on_line_of_on_cubic_not_on_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma point_on_line_of_on_cubic_not_on_conic_path
+  [Field k]
+  {c : ProjectiveConic k}
+  {x : k}
+-- given
+  (h : InscribedHexagon k c)
+  (h₀ : h.cubicP.eval x = 0)
+  (h₁ : c.poly.eval x ≠ 0) :
+-- imply
+  h.pascalLine.eval x = 0 := by
+-- proof
+  rw [pascal_factorization_path h] at h₀
+  exact eval_factor_vanish_path (Q := c.poly) (L := h.pascalLine) (x := x) h₀ h₁
+
+/--
+[pascal_collinear_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_collinear_A_path
+  [Field k]
+  {c : ProjectiveConic k}
+  {x : k}
+-- given
+  (h : InscribedHexagon k c)
+  (h₀ : h.sideA.eval x = 0)
+  (h₁ : h.oppA.eval x = 0)
+  (h₂ : c.poly.eval x ≠ 0) :
+-- imply
+  h.pascalLine.eval x = 0 := by
+-- proof
+  apply point_on_line_of_on_cubic_not_on_conic_path h _ h₂
+  exact eval_cubic_vanish_path h₀ h₁
+
+/--
+[pascal_collinear_B](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_collinear_B_path
+  [Field k]
+  {c : ProjectiveConic k}
+  {x : k}
+-- given
+  (h : InscribedHexagon k c)
+  (h₀ : h.sideB.eval x = 0)
+  (h₁ : h.oppB.eval x = 0)
+  (h₂ : c.poly.eval x ≠ 0) :
+-- imply
+  h.pascalLine.eval x = 0 := by
+-- proof
+  apply point_on_line_of_on_cubic_not_on_conic_path h _ h₂
+  unfold InscribedHexagon.cubicP
+  simp [eval_sub, eval_mul, eval_C, h₀, h₁]
+
+/--
+[pascal_collinear_C](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_collinear_C_path
+  [Field k]
+  {c : ProjectiveConic k}
+  {x : k}
+-- given
+  (h : InscribedHexagon k c)
+  (h₀ : h.sideC.eval x = 0)
+  (h₁ : h.oppC.eval x = 0)
+  (h₂ : c.poly.eval x ≠ 0) :
+-- imply
+  h.pascalLine.eval x = 0 := by
+-- proof
+  apply point_on_line_of_on_cubic_not_on_conic_path h _ h₂
+  unfold InscribedHexagon.cubicP
+  simp [eval_sub, eval_mul, eval_C, h₀, h₁]
+
+/--
+[pascal_theorem_conics](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
+-/
+@[path]
+private lemma pascal_theorem_conics_path
+  [Field k]
+  {c : ProjectiveConic k}
+  {x₀ x₁ x₂ : k}
+-- given
+  (h : InscribedHexagon k c)
+  (h₀ : h.sideA.eval x₀ = 0)
+  (h₁ : h.oppA.eval x₀ = 0)
+  (h₂ : h.sideB.eval x₁ = 0)
+  (h₃ : h.oppB.eval x₁ = 0)
+  (h₄ : h.sideC.eval x₂ = 0)
+  (h₅ : h.oppC.eval x₂ = 0)
+  (h₆ : c.poly.eval x₀ ≠ 0)
+  (h₇ : c.poly.eval x₁ ≠ 0)
+  (h₈ : c.poly.eval x₂ ≠ 0) :
+-- imply
+  h.pascalLine.eval x₀ = 0 ∧ h.pascalLine.eval x₁ = 0 ∧ h.pascalLine.eval x₂ = 0 ∧ h.pascalLine.natDegree ≤ 1 :=
+-- proof
+  ⟨pascal_collinear_A_path h (x := x₀) h₀ h₁ h₆,
+    pascal_collinear_B_path h (x := x₁) h₂ h₃ h₇,
+    pascal_collinear_C_path h (x := x₂) h₄ h₅ h₈,
+    pascal_quotient_is_line_path h⟩
+
+
+public abbrev PascalTheoremConics.natDegree_triple_linear_le
   [CommRing R]
   {p₁ p₂ p₃ : Polynomial R}
 -- given
@@ -20,21 +259,9 @@ lemma natDegree_triple_linear_le
 -- imply
   (p₁ * p₂ * p₃).natDegree ≤ 3 :=
 -- proof
-  calc (p₁ * p₂ * p₃).natDegree
-    ≤ (p₁ * p₂).natDegree + p₃.natDegree := natDegree_mul_le
-    _ ≤ (p₁.natDegree + p₂.natDegree) + p₃.natDegree :=
-      Nat.add_le_add_right natDegree_mul_le _
-    _ ≤ 3 := by omega
+  main h₁ h₂ h₃
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[eval_cubic_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma eval_cubic_vanish
+public abbrev PascalTheoremConics.eval_cubic_vanish
   [Field k]
   {p r s q u v : Polynomial k}
   {t : k}
@@ -43,19 +270,11 @@ lemma eval_cubic_vanish
   (hp : p.eval x = 0)
   (hq : q.eval x = 0) :
 -- imply
-  (p * r * s - Polynomial.C t * (q * u * v)).eval x = 0 := by
+  (p * r * s - Polynomial.C t * (q * u * v)).eval x = 0 :=
 -- proof
-  simp [eval_sub, eval_mul, eval_C, hp, hq]
+  eval_cubic_vanish_path hp hq
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[eval_factor_vanish](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma eval_factor_vanish
+public abbrev PascalTheoremConics.eval_factor_vanish
   [Field k]
   {Q L : Polynomial k}
   {x : k}
@@ -63,67 +282,32 @@ lemma eval_factor_vanish
   (hP : (Q * L).eval x = 0)
   (hQ : Q.eval x ≠ 0) :
 -- imply
-  L.eval x = 0 := by
+  L.eval x = 0 :=
 -- proof
-  rw [eval_mul] at hP
-  exact (mul_eq_zero.mp hP).resolve_left hQ
+  eval_factor_vanish_path hP hQ
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[monic_dvd_eq_mul_divByMonic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma monic_dvd_eq_mul_divByMonic
+public abbrev PascalTheoremConics.monic_dvd_eq_mul_divByMonic
   [Field k]
   {f g : Polynomial k}
 -- given
   (hg : g.Monic)
   (h : g ∣ f) :
 -- imply
-  f = g * (f /ₘ g) := by
+  f = g * Polynomial.divByMonic f g :=
 -- proof
-  obtain ⟨c, rfl⟩ := h
-  rw [mul_divByMonic_cancel_left _ hg]
+  monic_dvd_eq_mul_divByMonic_path hg h
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[InscribedHexagon.cubicP_deg_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma InscribedHexagon.cubicP_deg_le
+public abbrev PascalTheoremConics.InscribedHexagon.cubicP_deg_le
   [Field k]
   {conic : ProjectiveConic k}
 -- given
   (hex : InscribedHexagon k conic) :
 -- imply
-  hex.cubicP.natDegree ≤ 3 := by
+  hex.cubicP.natDegree ≤ 3 :=
 -- proof
-  unfold cubicP
-  have h1 := natDegree_triple_linear_le hex.sideA_deg hex.sideB_deg hex.sideC_deg
-  have h2 : (Polynomial.C hex.t * (hex.oppA * hex.oppB * hex.oppC)).natDegree ≤ 3 :=
-    calc (Polynomial.C hex.t * (hex.oppA * hex.oppB * hex.oppC)).natDegree
-      ≤ (Polynomial.C hex.t).natDegree + (hex.oppA * hex.oppB * hex.oppC).natDegree :=
-        natDegree_mul_le
-      _ ≤ 0 + 3 := Nat.add_le_add (le_of_eq (natDegree_C hex.t))
-        (natDegree_triple_linear_le hex.oppA_deg hex.oppB_deg hex.oppC_deg)
-      _ = 3 := by omega
-  exact (natDegree_sub_le _ _).trans (max_le h1 h2)
+  cubicP_deg_le_path hex
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_divisibility](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_divisibility
+public abbrev PascalTheoremConics.pascal_divisibility
   [Field k]
   {conic : ProjectiveConic k}
 -- given
@@ -131,57 +315,29 @@ lemma pascal_divisibility
 -- imply
   conic.poly ∣ hex.cubicP :=
 -- proof
-  conic.irred.dvd_iff_not_isCoprime.mpr hex.not_coprime
+  pascal_divisibility_path hex
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_quotient_is_line](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_quotient_is_line
+public abbrev PascalTheoremConics.pascal_quotient_is_line
   [Field k]
   {conic : ProjectiveConic k}
 -- given
   (hex : InscribedHexagon k conic) :
 -- imply
-  hex.pascalLine.natDegree ≤ 1 := by
+  hex.pascalLine.natDegree ≤ 1 :=
 -- proof
-  unfold InscribedHexagon.pascalLine
-  rw [Polynomial.natDegree_divByMonic _ conic.monic, conic.deg]
-  have := hex.cubicP_deg_le
-  omega
+  pascal_quotient_is_line_path hex
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_factorization](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_factorization
+public abbrev PascalTheoremConics.pascal_factorization
   [Field k]
   {conic : ProjectiveConic k}
 -- given
   (hex : InscribedHexagon k conic) :
 -- imply
-  hex.cubicP = conic.poly * hex.pascalLine := by
+  hex.cubicP = conic.poly * hex.pascalLine :=
 -- proof
-  unfold InscribedHexagon.pascalLine
-  exact monic_dvd_eq_mul_divByMonic _ _ conic.monic (pascal_divisibility hex)
+  pascal_factorization_path hex
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[point_on_line_of_on_cubic_not_on_conic](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma point_on_line_of_on_cubic_not_on_conic
+public abbrev PascalTheoremConics.point_on_line_of_on_cubic_not_on_conic
   [Field k]
   {conic : ProjectiveConic k}
   {x : k}
@@ -190,21 +346,11 @@ lemma point_on_line_of_on_cubic_not_on_conic
   (hP : hex.cubicP.eval x = 0)
   (hQ : conic.poly.eval x ≠ 0) :
 -- imply
-  hex.pascalLine.eval x = 0 := by
+  hex.pascalLine.eval x = 0 :=
 -- proof
-  have hfact := pascal_factorization hex
-  rw [hfact] at hP
-  exact eval_factor_vanish conic.poly hex.pascalLine x hP hQ
+  point_on_line_of_on_cubic_not_on_conic_path hex hP hQ
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_collinear_A](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_collinear_A
+public abbrev PascalTheoremConics.pascal_collinear_A
   [Field k]
   {conic : ProjectiveConic k}
   {x : k}
@@ -214,21 +360,11 @@ lemma pascal_collinear_A
   (h_oppA : hex.oppA.eval x = 0)
   (h_not_on_conic : conic.poly.eval x ≠ 0) :
 -- imply
-  hex.pascalLine.eval x = 0 := by
+  hex.pascalLine.eval x = 0 :=
 -- proof
-  apply point_on_line_of_on_cubic_not_on_conic hex x _ h_not_on_conic
-  exact eval_cubic_vanish hex.sideA hex.sideB hex.sideC hex.oppA hex.oppB hex.oppC hex.t x
-    h_sideA h_oppA
+  pascal_collinear_A_path hex h_sideA h_oppA h_not_on_conic
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_collinear_B](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_collinear_B
+public abbrev PascalTheoremConics.pascal_collinear_B
   [Field k]
   {conic : ProjectiveConic k}
   {x : k}
@@ -238,21 +374,11 @@ lemma pascal_collinear_B
   (h_oppB : hex.oppB.eval x = 0)
   (h_not_on_conic : conic.poly.eval x ≠ 0) :
 -- imply
-  hex.pascalLine.eval x = 0 := by
+  hex.pascalLine.eval x = 0 :=
 -- proof
-  apply point_on_line_of_on_cubic_not_on_conic hex x _ h_not_on_conic
-  unfold InscribedHexagon.cubicP
-  simp [eval_sub, eval_mul, eval_C, h_sideB, h_oppB]
+  pascal_collinear_B_path hex h_sideB h_oppB h_not_on_conic
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_collinear_C](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_collinear_C
+public abbrev PascalTheoremConics.pascal_collinear_C
   [Field k]
   {conic : ProjectiveConic k}
   {x : k}
@@ -262,21 +388,11 @@ lemma pascal_collinear_C
   (h_oppC : hex.oppC.eval x = 0)
   (h_not_on_conic : conic.poly.eval x ≠ 0) :
 -- imply
-  hex.pascalLine.eval x = 0 := by
+  hex.pascalLine.eval x = 0 :=
 -- proof
-  apply point_on_line_of_on_cubic_not_on_conic hex x _ h_not_on_conic
-  unfold InscribedHexagon.cubicP
-  simp [eval_sub, eval_mul, eval_C, h_sideC, h_oppC]
+  pascal_collinear_C_path hex h_sideC h_oppC h_not_on_conic
 
-end PascalTheoremConics
-
-namespace PascalTheoremConics
-
-/--
-[pascal_theorem_conics](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/AlgebraicGeometryI/code/PascalTheorem.lean)
--/
-@[path]
-lemma pascal_theorem_conics
+public abbrev PascalTheoremConics.pascal_theorem_conics
   [Field k]
   {conic : ProjectiveConic k}
   {xA xB xC : k}
@@ -294,12 +410,9 @@ lemma pascal_theorem_conics
 -- imply
   hex.pascalLine.eval xA = 0 ∧ hex.pascalLine.eval xB = 0 ∧ hex.pascalLine.eval xC = 0 ∧ hex.pascalLine.natDegree ≤ 1 :=
 -- proof
-  ⟨pascal_collinear_A hex xA hA_side hA_opp hA_conic,
-    pascal_collinear_B hex xB hB_side hB_opp hB_conic,
-    pascal_collinear_C hex xC hC_side hC_opp hC_conic,
-    pascal_quotient_is_line hex⟩
-
-end PascalTheoremConics
+  pascal_theorem_conics_path hex hA_side hA_opp hB_side hB_opp hC_side hC_opp
+    hA_conic hB_conic hC_conic
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-17

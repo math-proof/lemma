@@ -5,7 +5,7 @@ Author: Muse Code
 -/
 module
 
-public import Theorem.Int.DedekindDomain.FiniteApproximation
+public import Lemma.Int.DedekindDomain.FiniteApproximation
 open UniqueFactorizationMonoid IsDedekindDomain Ideal Finset
 
 open scoped nonZeroDivisors
@@ -32,7 +32,7 @@ example {A : Type*} [CommRing A] [IsDedekindDomain A]
       ∀ i ∈ s,
         let e := Multiset.count (normalize (ps i).asIdeal) (normalizedFactors I)
         x ∈ (ps i).asIdeal ^ e ∧ x ∉ (ps i).asIdeal ^ (e + 1) :=
-  Ideal.exists_elem_eq_valuation_at_primes s ps I hI
+  Ideal.exists_elem_eq_valuation_at_primes (s := s) (ps := ps) (I := I) hI
 
 /-- Empty-finset specialization: extract `x ∈ I` and `x ≠ 0`. -/
 example {A : Type*} [CommRing A] [IsDedekindDomain A]
@@ -40,7 +40,7 @@ example {A : Type*} [CommRing A] [IsDedekindDomain A]
     (I : Ideal A) (hI : I ≠ ⊥) :
     ∃ x ∈ I, x ≠ (0 : A) := by
   obtain ⟨x, hx, hx_ne, _⟩ :=
-    Ideal.exists_elem_eq_valuation_at_primes (∅ : Finset Empty) ps I hI
+    Ideal.exists_elem_eq_valuation_at_primes (s := ∅) (ps := ps) (I := I) hI
   exact ⟨x, hx, hx_ne⟩
 
 /-- Singleton specialization: exact normalized-factor power membership and
@@ -52,7 +52,7 @@ example {A : Type*} [CommRing A] [IsDedekindDomain A]
       (let e := Multiset.count (normalize p.asIdeal) (normalizedFactors I)
       x ∈ p.asIdeal ^ e ∧ x ∉ p.asIdeal ^ (e + 1)) := by
   obtain ⟨x, hx, hx_ne, hval⟩ :=
-    Ideal.exists_elem_eq_valuation_at_primes ({()} : Finset Unit) (fun _ => p) I hI
+    Ideal.exists_elem_eq_valuation_at_primes (s := {()}) (ps := fun _ => p) (I := I) hI
   exact ⟨x, hx, hx_ne, hval () (Finset.mem_singleton_self ())⟩
 
 /-- Generic call to `FractionalIdeal.exists_elem_eq_valuation_at_primes`. -/
@@ -64,7 +64,7 @@ example {A K : Type*} [CommRing A] [IsDedekindDomain A]
       ∀ i ∈ s,
         FractionalIdeal.count K (ps i) (FractionalIdeal.spanSingleton A⁰ x) =
           FractionalIdeal.count K (ps i) I :=
-  FractionalIdeal.exists_elem_eq_valuation_at_primes s ps I hI
+  FractionalIdeal.exists_elem_eq_valuation_at_primes (s := s) (ps := ps) (I := I) hI
 
 /-- Empty-finset specialization: extract a nonzero member of a fractional ideal. -/
 example {A K : Type*} [CommRing A] [IsDedekindDomain A]
@@ -73,7 +73,7 @@ example {A K : Type*} [CommRing A] [IsDedekindDomain A]
     (I : FractionalIdeal A⁰ K) (hI : I ≠ 0) :
     ∃ x ∈ I, x ≠ (0 : K) := by
   obtain ⟨x, hx, hx_ne, _⟩ :=
-    FractionalIdeal.exists_elem_eq_valuation_at_primes (∅ : Finset Empty) ps I hI
+    FractionalIdeal.exists_elem_eq_valuation_at_primes (s := ∅) (ps := ps) (I := I) hI
   exact ⟨x, hx, hx_ne⟩
 
 /-- Singleton specialization: exact fractional-count equality at one prime. -/
@@ -85,8 +85,8 @@ example {A K : Type*} [CommRing A] [IsDedekindDomain A]
       FractionalIdeal.count K p (FractionalIdeal.spanSingleton A⁰ x) =
         FractionalIdeal.count K p I := by
   obtain ⟨x, hx, hx_ne, hval⟩ :=
-    FractionalIdeal.exists_elem_eq_valuation_at_primes ({()} : Finset Unit)
-      (fun _ => p) I hI
+    FractionalIdeal.exists_elem_eq_valuation_at_primes (s := {()}) (ps := fun _ => p)
+      (I := I) hI
   exact ⟨x, hx, hx_ne, hval () (Finset.mem_singleton_self ())⟩
 
 end MathlibExtTest.RingTheory.DedekindDomain.FiniteApproximation

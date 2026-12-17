@@ -1,18 +1,16 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.TheoryOfComputation.code.Clique.Part6
-open ThreeSATToClique CliqueReduction
-open SimpleGraph
-open TuringMachine NPCompleteness ThreeSATToClique ThreeSATComplete
+module
+public import Def.v1.Atlas.TheoryOfComputation.code.Clique.Part6
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
+set_option linter.dupNamespace false
+open ThreeSATToClique SimpleGraph TuringMachine NPCompleteness ThreeSATComplete
 
-
-namespace ThreeSATToClique
 
 /--
 [Literal.IsContradictory.symm'](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma Literal.IsContradictory.symm'
+private lemma main
   {l₁ l₂ : Literal}
 -- given
   (h : l₁.IsContradictory l₂) :
@@ -21,82 +19,69 @@ lemma Literal.IsContradictory.symm'
 -- proof
   ⟨h.1.symm, fun h' => h.2 h'.symm⟩
 
-end ThreeSATToClique
-
-namespace ThreeSATToClique
-
 /--
 [contradictory_not_both_true](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma contradictory_not_both_true
+private lemma contradictory_not_both_true_path
   {l₁ l₂ : Literal}
   {σ : ℕ → Bool}
 -- given
-  (hc : l₁.IsContradictory l₂)
+  (h₀ : l₁.IsContradictory l₂)
   (h₁ : l₁.eval σ = true)
   (h₂ : l₂.eval σ = true) :
 -- imply
   False := by
 -- proof
-  obtain ⟨hvar, hpol⟩ := hc
-  cases hl₁ : l₁.pol <;> cases hl₂ : l₂.pol <;> simp_all [Literal.eval]
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
+  obtain ⟨hvar, hpol⟩ := h₀
+  cases hl₁ : l₁.pol <;> cases hl₂ : l₂.pol <;>
+    simp [Literal.eval, hl₁, hl₂] at h₁ h₂ <;> simp_all
 
 /--
 [ThreeClause.trueLitPos_spec](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma ThreeClause.trueLitPos_spec
+private lemma trueLitPos_spec_path
   {σ : ℕ → Bool}
   {c : ThreeClause}
 -- given
-  (hsat : c.isSatBy σ) :
+  (h : c.isSatBy σ) :
 -- imply
-  (c.literalAt (c.trueLitPos σ hsat)).eval σ = true :=
+  (c.literalAt (c.trueLitPos σ h)).eval σ = true :=
 -- proof
-  hsat.choose_spec
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
+  h.choose_spec
 
 /--
 [satisfyingClique_card](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma satisfyingClique_card
+private lemma satisfyingClique_card_path
   {φ : ThreeCNF}
   {σ : ℕ → Bool}
 -- given
-  (hsat : ∀ (i : Fin φ.length), (φ.get i).isSatBy σ) :
+  (h : ∀ i : Fin φ.length, (φ.get i).isSatBy σ) :
 -- imply
-  (satisfyingClique φ σ hsat).card = φ.length := by
+  (satisfyingClique φ σ h).card = φ.length := by
 -- proof
   simp only [satisfyingClique]
   rw [Finset.card_image_of_injective]
-  · simp [Finset.card_univ, Fintype.card_fin]
-  · intro i₁ i₂ h
+  ·
+    simp [Finset.card_univ, Fintype.card_fin]
+  ·
+    intro i₁ i₂ h
     exact (Prod.ext_iff.mp h).1
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
 
 /--
 [satisfyingClique_isClique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma satisfyingClique_isClique
+private lemma satisfyingClique_isClique_path
   {φ : ThreeCNF}
   {σ : ℕ → Bool}
 -- given
-  (hsat : ∀ (i : Fin φ.length), (φ.get i).isSatBy σ) :
+  (h : ∀ i : Fin φ.length, (φ.get i).isSatBy σ) :
 -- imply
-  (reductionGraph φ).IsClique (satisfyingClique φ σ hsat : Set _) := by
+  (reductionGraph φ).IsClique (satisfyingClique φ σ h : Set _) := by
 -- proof
   rw [SimpleGraph.isClique_iff]
   intro v₁ hv₁ v₂ hv₂ hne
@@ -105,51 +90,45 @@ lemma satisfyingClique_isClique
   obtain ⟨i₁, rfl⟩ := hv₁
   obtain ⟨i₂, rfl⟩ := hv₂
   refine ⟨hne, ?_, ?_⟩
-  · intro heq
+  ·
+    intro heq
     exact hne (by rw [show i₁ = i₂ from heq])
-  · intro hc
-    exact contradictory_not_both_true hc
-      (ThreeClause.trueLitPos_spec σ (φ.get i₁) (hsat i₁))
-      (ThreeClause.trueLitPos_spec σ (φ.get i₂) (hsat i₂))
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
+  ·
+    intro hc
+    exact contradictory_not_both_true_path hc
+      (trueLitPos_spec_path (σ := σ) (c := φ.get i₁) (h i₁))
+      (trueLitPos_spec_path (σ := σ) (c := φ.get i₂) (h i₂))
 
 /--
 [satisfiable_imp_clique](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma satisfiable_imp_clique
+private lemma satisfiable_imp_clique_path
   {φ : ThreeCNF}
 -- given
-  (hsat : φ.IsSatisfiable) :
+  (h : φ.IsSatisfiable) :
 -- imply
   ∃ s : Finset (Fin φ.length × Fin 3), (reductionGraph φ).IsNClique φ.length s := by
 -- proof
-  obtain ⟨σ, hσ⟩ := hsat
+  obtain ⟨σ, hσ⟩ := h
   exact ⟨satisfyingClique φ σ hσ,
-    ⟨satisfyingClique_isClique φ σ hσ,
-      satisfyingClique_card φ σ hσ⟩⟩
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
+    ⟨satisfyingClique_isClique_path (φ := φ) (σ := σ) hσ,
+      satisfyingClique_card_path (φ := φ) (σ := σ) hσ⟩⟩
 
 /--
 [clique_imp_satisfiable](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma clique_imp_satisfiable
+private lemma clique_imp_satisfiable_path
   {φ : ThreeCNF}
   {s : Finset (Fin φ.length × Fin 3)}
 -- given
-  (hclique : (reductionGraph φ).IsNClique φ.length s) :
+  (h : (reductionGraph φ).IsNClique φ.length s) :
 -- imply
   φ.IsSatisfiable := by
 -- proof
   classical
-  obtain ⟨hcl, hcard⟩ := hclique
+  obtain ⟨hcl, hcard⟩ := h
   have hcovers : s.image Prod.fst = Finset.univ := by
     apply Finset.eq_univ_of_card
     have : (s.image Prod.fst).card = φ.length := by
@@ -165,10 +144,9 @@ lemma clique_imp_satisfiable
     have : i ∈ s.image Prod.fst := hcovers ▸ Finset.mem_univ _
     obtain ⟨⟨i', j⟩, hmem, rfl⟩ := Finset.mem_image.mp this
     exact ⟨j, hmem⟩
-  let σ : ℕ → Bool := fun v =>
+  let σ (v : ℕ) : Bool :=
     if ∃ node ∈ s, ((φ.get node.1).literalAt node.2).varIdx = v ∧
-      ((φ.get node.1).literalAt node.2).pol = Polarity.pos
-    then true else false
+      ((φ.get node.1).literalAt node.2).pol = Polarity.pos then true else false
   refine ⟨σ, fun i => ?_⟩
   obtain ⟨j, hj⟩ := hnode i
   refine ⟨j, ?_⟩
@@ -176,55 +154,45 @@ lemma clique_imp_satisfiable
   cases hpol : ((φ.get i).literalAt j).pol
   ·
     simp only [σ]
-    rw [if_pos]
+    rw [ite_eq_left]
     exact ⟨(i, j), hj, rfl, hpol⟩
   ·
     simp only [σ, Bool.not_eq_true']
-    rw [if_neg]
+    rw [ite_eq_right]
     push Not
     intro ⟨i', j'⟩ hmem' hvar hpol'
-    by_cases heq : (i, j) = (i', j')
-    ·
+    if heq : (i, j) = (i', j') then
       obtain ⟨rfl, rfl⟩ := Prod.mk.inj heq
       rw [hpol] at hpol'
       exact absurd hpol' (by decide)
-    ·
+    else
       exfalso
       apply (hcl (Finset.mem_coe.mpr hj) (Finset.mem_coe.mpr hmem') heq).2.2
       exact ⟨hvar.symm, by rw [hpol, hpol']; decide⟩
-
-end ThreeSATToClique
-
-namespace ThreeSATToClique
 
 /--
 [reduction_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma reduction_correct
+private lemma reduction_correct_path
   {φ : ThreeCNF} :
 -- imply
   φ.IsSatisfiable ↔ ∃ s : Finset (Fin φ.length × Fin 3), (reductionGraph φ).IsNClique φ.length s := by
 -- proof
   constructor
-  · exact satisfiable_imp_clique φ
-  · rintro ⟨s, hs⟩
-    exact clique_imp_satisfiable φ s hs
-end ThreeSATToClique
-namespace CliqueReduction
-open TuringMachine NPCompleteness ThreeSATToClique ThreeSATComplete
-
-
-namespace CliqueReduction
+  · exact satisfiable_imp_clique_path (φ := φ)
+  ·
+    rintro ⟨s, hs⟩
+    exact clique_imp_satisfiable_path (φ := φ) (s := s) hs
 
 /--
 [threeSATToCliqueEnc_default](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma threeSATToCliqueEnc_default
+private lemma threeSATToCliqueEnc_default_path
   {w : List SATCliqueSymbol}
 -- given
-  (hw : ¬∃ φ : ThreeCNF, w = [.sat φ]) :
+  (h : ¬∃ φ : ThreeCNF, w = [.sat φ]) :
 -- imply
   threeSATToCliqueEnc w = [] := by
 -- proof
@@ -234,35 +202,27 @@ lemma threeSATToCliqueEnc_default
     cases t with
     | nil =>
       cases a with
-      | sat φ => exact absurd ⟨φ, rfl⟩ hw
+      | sat φ => exact absurd ⟨φ, rfl⟩ h
       | clique _ => rfl
     | cons b t' =>
       simp only [threeSATToCliqueEnc]
-
-end CliqueReduction
-
-namespace CliqueReduction
 
 /--
 [nil_not_mem_CLIQUEEnc](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma nil_not_mem_CLIQUEEnc :
+private lemma nil_not_mem_CLIQUEEnc_path :
 -- imply
   ([] : List SATCliqueSymbol) ∉ CLIQUEEnc := by
 -- proof
   intro ⟨φ, heq, _⟩
   exact absurd heq (List.cons_ne_nil _ _).symm
 
-end CliqueReduction
-
-namespace CliqueReduction
-
 /--
 [reduction_enc_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma reduction_enc_correct
+private lemma reduction_enc_correct_path
   {φ : ThreeCNF} :
 -- imply
   [SATCliqueSymbol.sat φ] ∈ ThreeSATEnc ↔ threeSATToCliqueEnc [.sat φ] ∈ CLIQUEEnc := by
@@ -271,42 +231,146 @@ lemma reduction_enc_correct
   ·
     rintro ⟨φ', hφ'eq, hsat⟩
     have hφeq : φ' = φ := (SATCliqueSymbol.sat.inj (List.cons.inj hφ'eq).1).symm
-    subst hφeq
-    exact ⟨_, rfl, (reduction_correct _).mp hsat⟩
+    subst φ'
+    exact ⟨_, rfl, (reduction_correct_path (φ := φ)).mp hsat⟩
   ·
     rintro ⟨φ', heq, hclique⟩
     have hφeq : φ' = φ := (SATCliqueSymbol.clique.inj (List.cons.inj heq).1).symm
-    subst hφeq
-    exact ⟨_, rfl, (reduction_correct _).mpr ⟨_, hclique.choose_spec⟩⟩
-
-end CliqueReduction
-
-namespace CliqueReduction
+    subst φ'
+    exact ⟨_, rfl, (reduction_correct_path (φ := φ)).mpr ⟨_, hclique.choose_spec⟩⟩
 
 /--
 [threeSATToCliqueEnc_correct](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TheoryOfComputation/code/Clique.lean)
 -/
 @[path]
-lemma threeSATToCliqueEnc_correct
+private lemma threeSATToCliqueEnc_correct_path
   {w : List SATCliqueSymbol} :
 -- imply
   w ∈ ThreeSATEnc ↔ threeSATToCliqueEnc w ∈ CLIQUEEnc := by
 -- proof
   constructor
-  · rintro ⟨φ, rfl, hsat⟩
-    exact (reduction_enc_correct φ).mp ⟨φ, rfl, hsat⟩
-  · intro hmem
-    by_cases hw : ∃ φ : ThreeCNF, w = [.sat φ]
-    · obtain ⟨φ, rfl⟩ := hw
-      exact (reduction_enc_correct φ).mpr hmem
-    · exfalso
-      rw [threeSATToCliqueEnc_default hw] at hmem
-      exact nil_not_mem_CLIQUEEnc hmem
-/-- The reduction function `threeSATToCliqueEnc` is computable in polynomial
+  ·
+    rintro ⟨φ, rfl, hsat⟩
+    exact (reduction_enc_correct_path (φ := φ)).mp ⟨φ, rfl, hsat⟩
+  ·
+    intro hmem
+    if h : ∃ φ : ThreeCNF, w = [.sat φ] then
+      obtain ⟨φ, rfl⟩ := h
+      exact (reduction_enc_correct_path (φ := φ)).mpr hmem
+    else
+      exfalso
+      rw [threeSATToCliqueEnc_default_path h] at hmem
+      exact nil_not_mem_CLIQUEEnc_path hmem
+
+
+public abbrev ThreeSATToClique.Literal.IsContradictory.symm'
+  {l₁ l₂ : Literal}
+-- given
+  (h : l₁.IsContradictory l₂) :
+-- imply
+  l₂.IsContradictory l₁ :=
+-- proof
+  main h
+
+public abbrev ThreeSATToClique.contradictory_not_both_true
+  {l₁ l₂ : Literal}
+  {σ : ℕ → Bool}
+-- given
+  (hc : l₁.IsContradictory l₂)
+  (h₁ : l₁.eval σ = true)
+  (h₂ : l₂.eval σ = true) :
+-- imply
+  False :=
+-- proof
+  contradictory_not_both_true_path hc h₁ h₂
+
+public abbrev ThreeSATToClique.ThreeClause.trueLitPos_spec
+  {σ : ℕ → Bool}
+  {c : ThreeClause}
+-- given
+  (hsat : c.isSatBy σ) :
+-- imply
+  (c.literalAt (c.trueLitPos σ hsat)).eval σ = true :=
+-- proof
+  trueLitPos_spec_path (σ := σ) (c := c) hsat
+
+public abbrev ThreeSATToClique.satisfyingClique_card
+  {φ : ThreeCNF}
+  {σ : ℕ → Bool}
+-- given
+  (hsat : ∀ i : Fin φ.length, (φ.get i).isSatBy σ) :
+-- imply
+  (satisfyingClique φ σ hsat).card = φ.length :=
+-- proof
+  satisfyingClique_card_path (φ := φ) (σ := σ) hsat
+
+public abbrev ThreeSATToClique.satisfyingClique_isClique
+  {φ : ThreeCNF}
+  {σ : ℕ → Bool}
+-- given
+  (hsat : ∀ i : Fin φ.length, (φ.get i).isSatBy σ) :
+-- imply
+  (reductionGraph φ).IsClique (satisfyingClique φ σ hsat : Set _) :=
+-- proof
+  satisfyingClique_isClique_path (φ := φ) (σ := σ) hsat
+
+public abbrev ThreeSATToClique.satisfiable_imp_clique
+  {φ : ThreeCNF}
+-- given
+  (hsat : φ.IsSatisfiable) :
+-- imply
+  ∃ s : Finset (Fin φ.length × Fin 3), (reductionGraph φ).IsNClique φ.length s :=
+-- proof
+  satisfiable_imp_clique_path (φ := φ) hsat
+
+public abbrev ThreeSATToClique.clique_imp_satisfiable
+  {φ : ThreeCNF}
+  {s : Finset (Fin φ.length × Fin 3)}
+-- given
+  (hclique : (reductionGraph φ).IsNClique φ.length s) :
+-- imply
+  φ.IsSatisfiable :=
+-- proof
+  clique_imp_satisfiable_path (φ := φ) (s := s) hclique
+
+public abbrev ThreeSATToClique.reduction_correct
+  {φ : ThreeCNF} :
+-- imply
+  φ.IsSatisfiable ↔ ∃ s : Finset (Fin φ.length × Fin 3), (reductionGraph φ).IsNClique φ.length s :=
+-- proof
+  reduction_correct_path (φ := φ)
+
+public abbrev CliqueReduction.CliqueReduction.threeSATToCliqueEnc_default
+  {w : List SATCliqueSymbol}
+-- given
+  (hw : ¬∃ φ : ThreeCNF, w = [.sat φ]) :
+-- imply
+  threeSATToCliqueEnc w = [] :=
+-- proof
+  threeSATToCliqueEnc_default_path (w := w) hw
+
+public abbrev CliqueReduction.CliqueReduction.nil_not_mem_CLIQUEEnc :
+-- imply
+  ([] : List SATCliqueSymbol) ∉ CLIQUEEnc :=
+-- proof
+  nil_not_mem_CLIQUEEnc_path
+
+public abbrev CliqueReduction.CliqueReduction.reduction_enc_correct
+  {φ : ThreeCNF} :
+-- imply
+  [SATCliqueSymbol.sat φ] ∈ ThreeSATEnc ↔ threeSATToCliqueEnc [.sat φ] ∈ CLIQUEEnc :=
+-- proof
+  reduction_enc_correct_path (φ := φ)
+
+public abbrev CliqueReduction.CliqueReduction.threeSATToCliqueEnc_correct
+  {w : List SATCliqueSymbol} :
+-- imply
+  w ∈ ThreeSATEnc ↔ threeSATToCliqueEnc w ∈ CLIQUEEnc :=
+-- proof
+  threeSATToCliqueEnc_correct_path (w := w)
+
+/- The reduction function `threeSATToCliqueEnc` is computable in polynomial
 time; this is the time-complexity content of the `3SAT ≤_P CLIQUE` reduction. -/
 
-end CliqueReduction
-
-
 -- created on 2026-10-23
--- updated on 2026-10-28
+-- updated on 2026-12-17

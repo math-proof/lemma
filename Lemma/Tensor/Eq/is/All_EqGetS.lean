@@ -28,16 +28,37 @@ private lemma main
     simp [Eq.is.EqDataS (s := s)] at h
     simp [GetElem.getElem] at h
     simp [Tensor.get] at h
-    have h_all : ∀ i : Fin m, A.toVector[i].data = B.toVector[i].data := by
-      intro i
-      have h_eq := h i
-      have hi : i < A.length := by
-        simp [Tensor.length]
-      have hi : i < B.length := by
-        simp [Tensor.length]
-      assumption
-    apply Eq.of.All_EqDataSGetToVector h_all
+    apply Eq.of.All_EqDataSGetToVector
+    intro i
+    have h_eq := h i
+    have hi : i < A.length := by
+      simp [Tensor.length]
+    have hi : i < B.length := by
+      simp [Tensor.length]
+    assumption
+
+@[path, comm, mp, mpr]
+private lemma ndarray
+-- given
+  (A B : NDArray α (m :: s)) :
+-- imply
+  A = B ↔ ∀ i : Fin m, A[i] = B[i] := by
+-- proof
+  constructor
+  ·
+    intro h
+    subst h
+    intro i
+    rfl
+  ·
+    intro h
+    apply Eq.of.All_EqDataSGetToVector.ndarray
+    intro i
+    have hA : A.toVector i = A[i] := rfl
+    have hB : B.toVector i = B[i] := rfl
+    rw [hA, hB]
+    exact congrArg NDArray.data (h i)
 
 
 -- created on 2025-05-06
--- updated on 2025-05-18
+-- updated on 2026-12-15

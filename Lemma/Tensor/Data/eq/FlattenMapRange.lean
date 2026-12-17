@@ -19,7 +19,7 @@ private lemma main
   let data : List.Vector α (s₀ * s.prod) := X.data
   have h_data : X.data = data := rfl
   rw [h_data, Eq_FlattenUnflatten data]
-  apply UFn.of.Eq _ List.Vector.flatten
+  apply Eq.Eq.UFn _ List.Vector.flatten
   rw [List.Vector.unflatten]
   congr
   funext i

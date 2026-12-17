@@ -1,14 +1,13 @@
 import Lemma.Tensor.GetMap.eq.MapGet
 import Lemma.Tensor.MapData.eq.DataMap
 import Lemma.Vector.FlattenMap.eq.MapFlatten
-import Instance.Data.Tensor.Tensor
 open Tensor Vector
 
 
 /--
 attribute generated:
 - [path](?lemma=Tensor.MapGetSlice.eq.GetSliceMap)
-- [comm](?lemma=Tensor.MapGetSlice.eq.GetSliceMap)
+- [comm](?lemma=Tensor.GetSliceMap.eq.MapGetSlice)
 -/
 @[path, comm]
 private lemma main
@@ -38,5 +37,18 @@ private lemma main
   apply Eq.of.EqDataS
   rfl
 
+@[path, comm]
+private lemma ndarray
+  {β : Type*}
+-- given
+  (X : NDArray α (n :: s))
+  (f : α → β)
+  (slice : Slice) :
+-- imply
+  (X.getSlice slice).map f = (X.map f).getSlice slice := by
+-- proof
+  rfl
+
 
 -- created on 2026-08-15
+-- updated on 2026-12-17

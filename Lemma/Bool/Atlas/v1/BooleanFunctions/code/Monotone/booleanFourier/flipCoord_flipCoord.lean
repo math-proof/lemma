@@ -1,8 +1,9 @@
 module
-public import Mathlib
-public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.chi_singleton
+public import Lemma.Bool.Atlas.v1.BooleanFunctions.code.Monotone.booleanFourier.bool.false_true_of_le_ne
+public import Def.v1.Atlas.BooleanFunctions.code.Influence
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open BooleanFourier Bool
-public section
 
 
 /--
@@ -23,7 +24,7 @@ private lemma main
   · rfl
 
 
-lemma BooleanFourier.flipCoord_flipCoord
+public abbrev BooleanFourier.flipCoord_flipCoord
   {n : ℕ}
   {x : Fin n → Bool}
   {i : Fin n} :
@@ -34,4 +35,4 @@ lemma BooleanFourier.flipCoord_flipCoord
 
 
 -- created on 2026-10-23
--- updated on 2026-11-30
+-- updated on 2026-12-16

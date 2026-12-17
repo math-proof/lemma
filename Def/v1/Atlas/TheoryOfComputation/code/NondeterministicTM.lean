@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.TuringMachines.Part4
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.TuringMachines
 public import Structure.v1.Atlas.TheoryOfComputation.code.NondeterministicTM
 
 @[expose] public section

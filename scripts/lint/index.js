@@ -155,7 +155,7 @@ export const RULES = {
     'paren-redundant-binder': null,
     // not an AGENTS.md rule (user request via Hyperreal / Body): needless arith operand parens
     'paren-redundant-arith': null,
-    // not an AGENTS.md rule (user request via Real / Softmax): `((e) : T)` -> `(e : T)`
+    // not an AGENTS.md rule (user request via Real / Softmax): `((e) : T)` -> `(e : T)`; `((e : T))` -> `(e : T)`
     'paren-redundant-ascription': null,
     'have-inline-once': Q.haveOnce,
     // not an AGENTS.md rule (Body via Tensor): lean.js/linter warning; message carries the reason
@@ -201,6 +201,8 @@ export const RULES = {
     'attr-docstring': Q.docstring,
     // not an AGENTS.md rule: a `--` prose comment left outside the generated `/-- … -/` block is not lemma documentation
     'attr-docstring-prose': null,
+    // not an AGENTS.md rule: keep a local wrapper (`set_option … in` / `open … in`) attached to its declaration docstring
+    'attr-docstring-spacing': null,
     'decl-keyword-dir': Q.declDir,
     'decl-keyword-lemma': Q.declKindLemma,
     // not an AGENTS.md rule (user request): keep module-level `def`s and `lemma`s in two contiguous blocks
@@ -214,6 +216,8 @@ export const RULES = {
     'getelem-explicit-app': null,
     // not an AGENTS.md rule (user request via Tensor): `if decide p then a else b` → `if p then a else b`
     'if-decide': null,
+    // not an AGENTS.md rule (user request): `intro _ _ … _` → `intros`
+    'tactic-intro-underscores': null,
     // not an AGENTS.md rule (user request): avoid disabling `linter.unusedTactic` via `set_option`
     'unused-tactic-option': null,
     // not an AGENTS.md rule (user request): explicit `Matrix (Fin m) (Fin n) α` → `α ^ [m, n]`
@@ -241,7 +245,7 @@ const STEPS = [
     [declKeywordDirText, 'decl-keyword-dir'],
     [declKeywordLemmaText, 'decl-keyword-lemma'],
     [pathPrivate, 'path-private'],
-    [attrDocstring, 'attr-docstring', 'attr-docstring-prose'],
+    [attrDocstring, 'attr-docstring', 'attr-docstring-prose', 'attr-docstring-spacing'],
     [dates, ...DATE_RULES],
     [blankSublemmas, 'blank-sublemmas'],
     [lemmaNamespace, 'lemma-namespace'],
@@ -317,8 +321,12 @@ function lint(source, opts, readDateDiff, readHeadSource) {
             // the fallback for a synthetic quote (`quoteAs`) that has no source node.
             // `paren-redundant-arith` keeps the text search: its pretty-printed `stmt` can
             // differ from the source, and a reprint that cannot be found is not a safe fix.
+            // When the AST line contains the exact fix text, trust it so an identical
+            // expression elsewhere on a later/earlier line cannot steal the warning.
+            const exactNodeLine = rule === 'paren-redundant-arith' && node.line != null &&
+                extra?.fix?.text && squash(P.raw[node.line - 1] ?? '').includes(squash(extra.fix.text));
             const line = rule === 'paren-redundant-arith'
-                ? locate(P.raw, stmt, from, follow ? quote(follow, 120, 1) : null)
+                ? (exactNodeLine ? node.line : locate(P.raw, stmt, from, follow ? quote(follow, 120, 1) : null))
                 : node.line ?? locate(P.raw, stmt, from, follow ? quote(follow, 120, 1) : null);
             // A reprint that cannot be found in the source is not a safe drop suggestion.
             // `paren-redundant-arith` previously warned on pretty-printed `((∑ …) - (∑ …))`
@@ -540,20 +548,33 @@ function fixLine(raw, fixText, mode = 'inner') {
 
 /**
  * Apply the lint rules' auto-fixes in memory (no file writes): re-lint and rewrite until stable.
- * Only warnings that carry `fix.text` (in-line rewrite) or `fix.blankLines` (normalize the run of blank
- * lines starting at the warning) and a located line can be fixed; others stay untouched.
+ * Only warnings that carry `fix.text` (in-line rewrite), `fix.blankLines` (normalize the run of blank
+ * lines starting at the warning), or `fix.replace` (replace `count` lines starting at the warning line)
+ * and a located line can be fixed; others stay untouched.
  * @returns {{source: string, applied: Array<{rule: string, line: number}>, stable: boolean}}
  */
 export function applyLintFixes(source, opts = {}) {
     let text = String(source ?? '');
     const applied = [];
     for (let round = 0; round < 5; round++) {
-        const warnings = lintLean(text, { ...opts, rules: opts.rules ?? ['header-spacing', 'paren-redundant-ascription', 'paren-redundant-arith'] });
+        const warnings = lintLean(text, {
+            ...opts,
+            rules: opts.rules ?? ['binder-nezero-fuse', 'header-spacing', 'attr-docstring-spacing', 'paren-redundant-ascription', 'paren-redundant-arith'],
+        });
         const lines = text.split('\n');
         const blankOps = new Map(); // blank-run start line → { rule, want } (run rewritten to `want` lines)
+        const replaceOps = new Map(); // warning line → { rule, count, lines } (line splice)
         let changed = 0;
         for (const w of warnings) {
             if (!w.fix || w.line == null) continue;
+            if (w.fix.replace) {
+                replaceOps.set(w.line, {
+                    rule: w.rule,
+                    count: w.fix.replace.count ?? 1,
+                    lines: w.fix.replace.lines ?? [],
+                });
+                continue;
+            }
             if (w.fix.blankLines != null) {
                 blankOps.set(w.fix.at ?? w.line, { rule: w.rule, want: w.fix.blankLines });
                 continue;
@@ -565,14 +586,25 @@ export function applyLintFixes(source, opts = {}) {
             applied.push({ rule: w.rule, line: w.line });
             changed++;
         }
-        // from the bottom up, so the earlier line numbers stay valid
-        for (const [line, { rule, want }] of [...blankOps].sort((a, b) => b[0] - a[0])) {
+        const ops = [];
+        for (const [line, { rule, want }] of blankOps) {
             const start = line - 1;
             let end = start;
             while (end < lines.length && /^\s*$/.test(lines[end])) end++;
             if (end - start === want) continue;
-            lines.splice(start, end - start, ...Array(want).fill(''));
-            applied.push({ rule, line });
+            ops.push({ start, end, replacement: Array(want).fill(''), rule });
+        }
+        for (const [line, { rule, count, lines: replacement }] of replaceOps) {
+            const start = line - 1;
+            if (start < 0 || start >= lines.length) continue;
+            const end = Math.min(lines.length, start + Math.max(1, count));
+            if (end === start + 1 && replacement.length === 1 && replacement[0] === lines[start]) continue;
+            ops.push({ start, end, replacement, rule });
+        }
+        // from the bottom up, so the earlier line numbers stay valid
+        for (const op of ops.sort((a, b) => b.start - a.start)) {
+            lines.splice(op.start, op.end - op.start, ...op.replacement);
+            applied.push({ rule: op.rule, line: op.start + 1 });
             changed++;
         }
         if (!changed) return { source: text, applied, stable: true };

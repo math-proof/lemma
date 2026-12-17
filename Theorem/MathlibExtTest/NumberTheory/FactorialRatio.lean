@@ -2,7 +2,7 @@
 module
 
 public import Def.NumberTheory.FactorialRatio
-public import Theorem.Nat.FactorialRatio
+public import Lemma.Nat.FactorialRatio
 
 /-!
 # Tests for integral factorial ratios

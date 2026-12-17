@@ -16,7 +16,7 @@ public import Theorem.Measure.Atlas.v1.FourierAnalysis.code.FiniteMeasures
 public import Theorem.Measure.Atlas.v1.FourierAnalysis.code.FourierIntegrals
 public import Lemma.Complex.Atlas.v1.FourierAnalysis.code.FourierOrthonormalBasis
 public import Lemma.Complex.Atlas.v1.FourierAnalysis.code.FourierSeries
-public import Theorem.Complex.Atlas.v1.FourierAnalysis.code.OrthonormalBases
+public import Lemma.Complex.Atlas.v1.FourierAnalysis.code.OrthonormalBases
 public import Theorem.Measure.Atlas.v1.FourierAnalysis.code.TruncatedFourierInversion
 public import Def.v1.Atlas.FourierAnalysis.code.CentralLimitTheorem
 public import Def.v1.Atlas.FourierAnalysis.code.FiniteMeasures.Part2

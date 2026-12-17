@@ -1,4 +1,4 @@
-import Lemma.Fin.All_EqUFnS.of.All_Eq
+import Lemma.Fin.All_Eq.All_Eq
 import Def.Data.Tensor.Unsqueeze
 import Def.Data.Tensor.Repeat
 import Lemma.Nat.EqMod_1'0
@@ -38,7 +38,7 @@ private lemma main
     simp [EqMod_1'0]
     erw [EqGetUnsqueeze_0.fin]
     aesop
-  have h_all := All_EqUFnS.of.All_Eq.bin h_all (f := fun a i => a * X.get i)
+  have h_all := All_Eq.All_Eq.bin h_all (f := fun a i => a * X.get i)
   erw [Stack.of.All_Eq.fin h_all] at h_mul_stack
   conv_rhs =>
     arg 1

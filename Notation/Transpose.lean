@@ -8,6 +8,6 @@ public section
 namespace Transpose
 
 /-- Transpose a receiver using its typeclass instance. -/
-scoped postfix:1024 "ᵀ" => Transpose.transpose
+scoped postfix:1024 (priority := high) "ᵀ" => Transpose.transpose
 
 end Transpose

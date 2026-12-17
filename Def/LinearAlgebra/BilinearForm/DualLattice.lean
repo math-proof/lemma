@@ -7,6 +7,7 @@ public import Mathlib.LinearAlgebra.BilinearForm.DualLattice
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.Localization.Module
+public import Lemma.Matrix.BilinearForm.DualLattice
 
 @[expose] public section
 
@@ -26,5 +27,5 @@ noncomputable def LinearMap.BilinForm.dualSubmoduleLinearEquiv
     (hspan : Submodule.span K (M : Set V) = ⊤) :
     (B.dualSubmodule M) ≃ₗ[A] Module.Dual A M :=
   LinearEquiv.ofBijective (B.dualSubmoduleToDual M)
-    (B.dualSubmoduleToDual_bijective hB M hspan)
+    (B.dualSubmoduleToDual_bijective (M := M) hB hspan)
 

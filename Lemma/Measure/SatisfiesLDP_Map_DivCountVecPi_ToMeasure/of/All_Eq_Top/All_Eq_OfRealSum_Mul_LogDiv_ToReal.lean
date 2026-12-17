@@ -4,8 +4,8 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Basic
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
 public import Mathlib.Topology.Semicontinuity.Basic
-public import Lemma.ENNReal.SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0
-open Classical ENNReal MeasureTheory Real
+public import Lemma.Measure.SatisfiesLDPFun_Map_PropertyMeasurePiFun_ToMeasure_I.All_ImpNotAndAll_Ge_0Eq_1Eq.All_ImpAll_Ge_0ImpEqS.All_GtToReal_0
+open Classical ENNReal MeasureTheory Real Measure
 
 
 private lemma satisfiesLDP
@@ -87,7 +87,7 @@ private lemma satisfiesLDP
       · simpa [extend, b.prop] using h.1 b.val
       · rw [← hsumext ρ, h.2.1]
     rw [show I₀ ρ = I (extend ρ) from rfl, hOut (extend ρ) hbad']
-  have hfinite := SatisfiesLDP_Map_DivCountVecPi_ToMeasure.of.All_Eq_Top.All_Eq_OfRealSum_Mul_LogDiv_ToReal.All_GtToReal_0 hpos hOn' hOut'
+  have hfinite := SatisfiesLDPFun_Map_PropertyMeasurePiFun_ToMeasure_I.All_ImpNotAndAll_Ge_0Eq_1Eq.All_ImpAll_Ge_0ImpEqS.All_GtToReal_0 hpos hOn' hOut'
   have hcont : Continuous extend := by
     refine continuous_pi fun a => ?_
     if h : 0 < (μ a).toReal then

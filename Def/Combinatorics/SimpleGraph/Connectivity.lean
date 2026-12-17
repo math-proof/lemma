@@ -23,7 +23,7 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 public import Mathlib.Combinatorics.SimpleGraph.Paths
 public import Mathlib.Combinatorics.SimpleGraph.Walk.Counting
 public import Theorem.Combinatorics.SimpleGraph.VertexConnectivity
-public import Theorem.SimpleGraph.VertexConnectivity
+public import Lemma.SimpleGraph.VertexConnectivity
 
 @[expose] public section
 
