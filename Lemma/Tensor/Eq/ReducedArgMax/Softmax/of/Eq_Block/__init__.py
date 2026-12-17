@@ -33,7 +33,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Int, Nat
+    from Lemma import Tensor, Set, Bool, Int, Nat, Matrix
 
     n, l, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -48,7 +48,7 @@ def prove(Eq):
             Stack[i:n - Min(u, n)](A[i, i:i + Min(u, n)]),
             Stack[i:Min(u, n)](BlockMatrix(A[i + n - Min(u, n), n - Min(u, n) + i:], -oo * Ones(i))))) - Stack[i:n](Ones(breadth) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)]))))))
 
-    Eq << Tensor.Softmax.eq.AddBlockS.of.Eq_Sub_Stack_Mul_LogSumExp.apply(Eq[0])
+    Eq << Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp.apply(Eq[0])
 
     z_quote = Symbol(Eq[-1].lhs)
     Eq.z_quote_def = z_quote.this.definition

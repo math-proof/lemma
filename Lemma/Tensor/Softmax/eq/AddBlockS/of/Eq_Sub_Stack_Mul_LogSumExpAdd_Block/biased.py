@@ -39,7 +39,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Int, Nat, Set
+    from Lemma import Tensor, Bool, Int, Nat, Set, Matrix
 
     n, l, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -154,7 +154,7 @@ def prove(Eq):
 
     Eq << Eq.z_def.subs(Eq.left_upper_part.reversed, Eq.left_lower_part.reversed, Eq[-1], Eq.upper_part.reversed, Eq.lower_part)
 
-    Eq << Tensor.Softmax.eq.AddBlockS.of.Eq_Sub_Stack_Mul_LogSumExp.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append.logsumexp.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Symbol).definition
 

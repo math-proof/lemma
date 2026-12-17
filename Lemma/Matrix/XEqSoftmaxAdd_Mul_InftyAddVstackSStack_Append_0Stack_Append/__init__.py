@@ -168,3 +168,5 @@ if __name__ == '__main__':
 
 
 from . import tf
+from . import logsumexp
+from . import logsumexp_tf
