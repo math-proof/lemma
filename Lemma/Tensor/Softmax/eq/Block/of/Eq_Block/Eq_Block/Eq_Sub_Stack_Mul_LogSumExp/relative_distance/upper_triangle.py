@@ -33,7 +33,7 @@ def apply(eq_V, eq_V_quote, eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set
+    from Lemma import Tensor, Set, Matrix
 
     n, k = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -81,7 +81,7 @@ def prove(Eq):
 
     Eq << Eq.z_def.subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_SubBlock__Stack_Mul_LogSumExp.upper_triangle.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_quote_def)
 

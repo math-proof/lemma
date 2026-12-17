@@ -28,7 +28,7 @@ def apply(eq_z, eq_z_quote, el):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Fin, Nat
+    from Lemma import Set, Bool, Fin, Nat, Matrix
 
     n = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -44,7 +44,7 @@ def prove(Eq):
             Stack[i:u](BlockMatrix(A[i + n - u, n - u + i:], -oo * Ones(i)))) - Stack[i:n](Ones(u) * Log(ReducedSum(Exp(A[i, i:Min(n, i + u)]))))),
         Element(h[i], Range(Min(n - i, u))))
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_SubBlock__Stack_Mul_LogSumExp.upper_triangle.apply(Eq[1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 

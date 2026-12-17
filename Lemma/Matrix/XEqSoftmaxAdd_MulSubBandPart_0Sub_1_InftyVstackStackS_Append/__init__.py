@@ -136,3 +136,4 @@ if __name__ == '__main__':
 # created on 2022-01-02
 
 # updated on 2022-03-30
+from . import upper_triangle

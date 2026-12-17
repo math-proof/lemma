@@ -20,7 +20,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Int, Nat, Set
+    from Lemma import Tensor, Bool, Int, Nat, Set, Matrix
 
     n = Symbol(domain=Range(2, oo))
     u = Symbol(domain=Range(2, n + 1))
@@ -112,7 +112,7 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Zeros).shape[0].find(Min).apply(Nat.Min.eq.Add, i)
     Eq << Eq.z_def.subs(Eq[-1].reversed, Eq.upper_part.reversed, Eq.lower_part)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_SubBlock__Stack_Mul_LogSumExp.upper_triangle.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Symbol).definition
 
