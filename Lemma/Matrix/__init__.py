@@ -34,11 +34,11 @@ from . import CosVstack
 from . import MulT_RotarySMul
 from . import MulT_Get
 from . import EqMulT
-from . import HEqualMulVecRotaryGet_Get
-from . import HEqualMulVecTRotary
 from . import XEqMulSoftmaxAdd_MulSubAdd_1_Infty_VstackDivSAdd_SMulT_Get_Slice
 from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_VecMulSoftmax_Get_Slice
 from . import XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append
 from . import MulSoftmaxMul_T
 from . import XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1
+from . import MulVecTRotary
+from . import MulVecRotaryGet_Get

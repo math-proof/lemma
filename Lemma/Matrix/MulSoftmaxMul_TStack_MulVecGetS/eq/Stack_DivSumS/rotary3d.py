@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq.final = Eq[-3].subs(Eq[-1])
 
-    Eq << Matrix.HEqualMulVecRotaryGet_Get.rotary3d.apply(*Eq[:4], K[t], r, c, z)
+    Eq << Matrix.MulVecRotaryGet_Get.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppendGetS_Get.rotary3d.apply(*Eq[:4], K[t], r, c, z)
 
     Eq << Eq[-1].subs(r[h], r[t] - r[i]).subs(c[h], c[t] - c[i]).subs(z[h], z[t] - z[i])
 
