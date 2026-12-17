@@ -28,6 +28,11 @@ import Mathlib.Order.Lattice
 import Notation.Transpose
 import Mathlib.Tactic.Linarith
 import Syntax.LinearAlgebra.Matrix.Notation
+import Instance.Analysis.SpecialFunctions.Exponential
+import Instance.Analysis.SpecialFunctions.Logarithm
+import Instance.Data.Fin.Exp
+import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
+import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 open Matrix Hyperreal List Vector Fin
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000
@@ -333,6 +338,270 @@ private lemma main
       simp only [Fin.val_cast, Pi.zero_apply]
       rw [dite_eq_left (show j.val < n - n ⊓ u + (i.val - (n - n ⊓ u)) by omega)]
       simp
+
+set_option maxHeartbeats 800000
+
+
+private lemma window_sum_pos
+  [NeZero (u : ℕ)]
+  {n : ℕ}
+-- given
+  (A : ℝ ^ [n, n])
+  (i : Fin n) :
+-- imply
+  (A[i, i: n ⊓ (i + u)].exp).sum > 0 := by
+-- proof
+  rw [Function.sum, finsum_eq_sum_of_fintype]
+  refine Finset.sum_pos (fun _ _ => Real.exp_pos _) ?_
+  rw [Finset.univ_nonempty_iff]
+  refine ⟨⟨0, ?_⟩⟩
+  have hs : (⟨(i : ℤ), (n : ℤ) ⊓ ((i : ℤ) + (u : ℤ)), 1⟩ : Slice) =
+      ⟨((i.val : ℕ) : ℤ), ((n ⊓ (i.val + u) : ℕ) : ℤ), 1⟩ := by
+    rw [Nat.cast_min, Nat.cast_add]
+  rw [hs, LengthSlice.eq.SubMin]
+  simp
+  have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
+  have hi := i.isLt
+  omega
+
+/-- Upper-band softmax reassembled from the compact log-domain block.
+
+Each row of `z` is the in-band window of `A`, truncated at the right edge on the last rows and padded with `0`, minus the log of that window's exp-sum. The softmax equals that block after `exp`, with zeros outside the band. Width `n ⊓ u` is the Python width `u` when `u ≤ n`. This is the log-domain form of the [exp-domain block](?lemma=Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append). -/
+
+@[path]
+private lemma upper_triangle
+  [NeZero (u : ℕ)]
+  {n : ℕ}
+-- given
+  (A : ℝ ^ [n, n]) :
+-- imply
+  have : Fact (n - n ⊓ u + n ⊓ u = n) := ⟨Nat.sub_add_cancel inf_le_left⟩
+  have : ∀ i : Fin (n ⊓ u), Fact (n ⊓ u - i + i = n ⊓ u) := fun i => ⟨Nat.sub_add_cancel (le_of_lt i.isLt)⟩
+  have : ∀ i : Fin (n - n ⊓ u), Fact (Slice.length ⟨((i.val : ℕ) : ℤ), ((i.val : ℕ) : ℤ) + ((n ⊓ u : ℕ) : ℤ), 1⟩ n = n ⊓ u) := by
+    intro i
+    refine ⟨?_⟩
+    have hi := i.isLt
+    have hs : (⟨((i.val : ℕ) : ℤ), ((i.val : ℕ) : ℤ) + ((n ⊓ u : ℕ) : ℤ), 1⟩ : Slice) =
+        ⟨((i.val : ℕ) : ℤ), ((i.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
+      congr 1
+    rw [hs, LengthSlice.eq.SubMin]
+    omega
+  have : ∀ i : Fin (n ⊓ u), Fact (Slice.length ⟨(↑n : ℤ) - ((n ⊓ u : ℕ) : ℤ) + (i.val : ℤ), ((n : ℕ) : ℤ), 1⟩ n = n ⊓ u - i.val) := by
+    intro i
+    refine ⟨?_⟩
+    have hmin : n ⊓ u ≤ n := inf_le_left
+    have hs : (⟨(↑n : ℤ) - ((n ⊓ u : ℕ) : ℤ) + (i.val : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
+        ⟨((n - n ⊓ u + i.val : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
+      congr 1
+      rw [Nat.cast_add, Nat.cast_sub hmin]
+    rw [hs, LengthSlice.eq.SubMin]
+    have hi := i.isLt
+    omega
+  have : ∀ i : Fin (n ⊓ u), Fact (Slice.length ⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - ((i.val : ℕ) : ℤ), 1⟩ (n ⊓ u) = n ⊓ u - i.val) := by
+    intro i
+    refine ⟨?_⟩
+    have hi := i.isLt
+    have hs : (⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - ((i.val : ℕ) : ℤ), 1⟩ : Slice) =
+        ⟨((0 : ℕ) : ℤ), ((n ⊓ u - i.val : ℕ) : ℤ), 1⟩ := by
+      congr 1
+      exact (Int.natCast_sub (le_of_lt hi)).symm
+    rw [hs, LengthSlice.eq.SubMin]
+    omega
+  have : ∀ i : Fin (n - n ⊓ u), Fact (i + n ⊓ u + (n - i - n ⊓ u) = n) := fun i => ⟨by have hi := i.isLt; omega⟩
+  have : ∀ i : Fin (n ⊓ u), Fact (n - n ⊓ u + i + (n ⊓ u - i) = n) := fun i => ⟨by have hi := i.isLt; have hmin : n ⊓ u ≤ n := inf_le_left; omega⟩
+  let z : ℝ ^ [n, n ⊓ u] :=
+    (Matrix.vstack
+      ([i < n - n ⊓ u] (A[i, i:i + n ⊓ u] : Fin (n ⊓ u) → ℝ))
+      ([i < n ⊓ u] ((A[n - n ⊓ u + i, n - n ⊓ u + i:n] : Fin (n ⊓ u - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (n ⊓ u) → ℝ)) :
+      ℝ ^ [n, n ⊓ u]) - (([i < n]
+        (((A[i, i:n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+  ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part 0 (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
+    ↑(Matrix.vstack
+      ([i < n - n ⊓ u] ((0 : Fin i → ℝ) ++ ((z[i]'(by omega)).exp : Fin (n ⊓ u) → ℝ) ++ (0 : Fin (n - i - n ⊓ u) → ℝ) : Fin n → ℝ))
+      ([i < n ⊓ u] ((0 : Fin (n - n ⊓ u + i) → ℝ) ++ ((z[n - n ⊓ u + i]'(by omega))[:n ⊓ u - i].exp : Fin (n ⊓ u - i) → ℝ) : Fin n → ℝ)) :
+      ℝ ^ [n, n]) := by
+-- proof
+  intro hF1 hF2 hF3 hF4 hF5 _ hF7 z
+  have hmin_le_n : n ⊓ u ≤ n := inf_le_left
+  let zD : ℝ ^ [n, n ⊓ u] :=
+    (Matrix.vstack
+      ([i < n - n ⊓ u] (A[i, i:i + n ⊓ u].exp : Fin (n ⊓ u) → ℝ))
+      ([i < n ⊓ u] ((A[n - n ⊓ u + i, n - n ⊓ u + i:n].exp : Fin (n ⊓ u - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (n ⊓ u) → ℝ)) :
+      ℝ ^ [n, n ⊓ u]) / (([i < n] (A[i, i: n ⊓ (i + u)].exp).sum : Fin n → ℝ) :
+        Fin 1 → Fin n → ℝ)ᵀ
+  have hz (r : Fin n) (c : Fin (n ⊓ u)) :
+    z r c =
+      (if h : r.val + c.val < n then A r ⟨r.val + c.val, h⟩ else 0) - ((A[r, r: n ⊓ (r + u)].exp).sum).log := by
+    have sub_get (M : ℝ ^ [n, n ⊓ u]) (v : Fin n → Fin 1 → ℝ) :
+      (M - v) r c = M r c - v r 0 := rfl
+    unfold z
+    rw [sub_get]
+    have htr (v : Fin n → ℝ) : (((v : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ) r 0 = v r := rfl
+    rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hF1.out]
+    simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack, Matrix.of_apply,
+      finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
+    rw [htr]
+    if hr : r.val < n - n ⊓ u then
+      rw [dite_eq_left hr]
+      have hlt : r.val + c.val < n := by have hc := c.isLt; omega
+      rw [dite_eq_left hlt]
+      congr 1
+      rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF3 ⟨r, hr⟩).out)]
+      simp only [Fin.cast]
+      have hs : (⟨↑↑r, ↑↑r + ((n ⊓ u : ℕ) : ℤ), 1⟩ : Slice) =
+          ⟨((r.val : ℕ) : ℤ), ((r.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
+        congr 1
+      rw [slice_congr hs]
+      rw [slice_apply]
+      simp only [GetElem.getElem]
+    else
+      rw [dite_eq_right hr]
+      congr 1
+      have hle : n - n ⊓ u ≤ r.val := Nat.le_of_not_gt hr
+      let k : Fin (n ⊓ u) := ⟨r.val - (n - n ⊓ u), by omega⟩
+      rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF2 k).out)]
+      simp only [Fin.cast]
+      rw [append_apply]
+      simp only [Pi.zero_apply]
+      if hc : (r : ℕ) + (c : ℕ) < n then
+        have hcond : (c : ℕ) < n ⊓ u - ((r : ℕ) - (n - n ⊓ u)) := by omega
+        rw [dite_eq_left hcond, dite_eq_left hc]
+        rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF4 k).out)]
+        simp only [Fin.cast]
+        have hs : (⟨(↑n : ℤ) - ((n ⊓ u : ℕ) : ℤ) + ((r.val - (n - n ⊓ u) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
+            ⟨((n - n ⊓ u + (r.val - (n - n ⊓ u)) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
+          congr 1
+          rw [Nat.cast_add, Nat.cast_sub hle, Nat.cast_sub hmin_le_n]
+        rw [slice_congr hs]
+        rw [slice_apply]
+        simp only [GetElem.getElem]
+        have hrow : (⟨n - n ⊓ u + (r.val - (n - n ⊓ u)), by omega⟩ : Fin n) = r := by
+          apply Fin.ext
+          simp
+          omega
+        rw [hrow]
+        apply congrArg (fun q => A r q)
+        apply Fin.ext
+        simp
+        omega
+      else
+        have hcond : ¬ (c : ℕ) < n ⊓ u - ((r : ℕ) - (n - n ⊓ u)) := by omega
+        rw [dite_eq_right hcond, dite_eq_right hc]
+  have hzD (r : Fin n) (c : Fin (n ⊓ u)) :
+    zD r c =
+      (if h : r.val + c.val < n then Real.exp (A r ⟨r.val + c.val, h⟩) else 0) / (A[r, r: n ⊓ (r + u)].exp).sum := by
+    have div_get (M : ℝ ^ [n, n ⊓ u]) (v : Fin n → Fin 1 → ℝ) :
+      (M / v) r c = M r c / v r 0 := rfl
+    unfold zD
+    rw [div_get]
+    have htr (v : Fin n → ℝ) : (((v : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ) r 0 = v r := rfl
+    rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hF1.out]
+    simp only [Matrix.reindex_apply, Matrix.submatrix_apply, Matrix.vstack, Matrix.of_apply,
+      finCongr_symm, finCongr_apply, Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply]
+    rw [htr]
+    if hr : r.val < n - n ⊓ u then
+      rw [dite_eq_left hr]
+      have hlt : r.val + c.val < n := by have hc := c.isLt; omega
+      rw [dite_eq_left hlt]
+      congr 1
+      rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF3 ⟨r, hr⟩).out)]
+      simp only [Fin.cast]
+      have hs : (⟨↑↑r, ↑↑r + ((n ⊓ u : ℕ) : ℤ), 1⟩ : Slice) =
+          ⟨((r.val : ℕ) : ℤ), ((r.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
+        congr 1
+      simp only [Function.exp, Exp.exp]
+      rw [slice_congr hs]
+      rw [slice_apply]
+      congr 1
+    else
+      rw [dite_eq_right hr]
+      congr 1
+      have hle : n - n ⊓ u ≤ r.val := Nat.le_of_not_gt hr
+      let k : Fin (n ⊓ u) := ⟨r.val - (n - n ⊓ u), by omega⟩
+      rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF2 k).out)]
+      simp only [Fin.cast]
+      rw [append_apply]
+      simp only [Pi.zero_apply]
+      if hc : (r : ℕ) + (c : ℕ) < n then
+        have hcond : (c : ℕ) < n ⊓ u - ((r : ℕ) - (n - n ⊓ u)) := by omega
+        rw [dite_eq_left hcond, dite_eq_left hc]
+        rw [GetCast.eq.Get.of.Eq.fun.fun (h := (hF4 k).out)]
+        simp only [Fin.cast]
+        simp only [Function.exp, Exp.exp]
+        have hs : (⟨(↑n : ℤ) - ((n ⊓ u : ℕ) : ℤ) + ((r.val - (n - n ⊓ u) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ : Slice) =
+            ⟨((n - n ⊓ u + (r.val - (n - n ⊓ u)) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
+          congr 1
+          rw [Nat.cast_add, Nat.cast_sub hle, Nat.cast_sub hmin_le_n]
+        rw [slice_congr hs]
+        rw [slice_apply]
+        congr 1
+        simp only [GetElem.getElem]
+        have hrow : (⟨n - n ⊓ u + (r.val - (n - n ⊓ u)), by omega⟩ : Fin n) = r := by
+          apply Fin.ext
+          simp
+          omega
+        rw [hrow]
+        apply congrArg (fun q => A r q)
+        apply Fin.ext
+        simp
+        omega
+      else
+        have hcond : ¬ (c : ℕ) < n ⊓ u - ((r : ℕ) - (n - n ⊓ u)) := by omega
+        rw [dite_eq_right hcond, dite_eq_right hc]
+  have hrow (r : Fin n) (c : Fin (n ⊓ u)) (hc : r.val + c.val < n) :
+    Real.exp (z r c) = zD r c := by
+    rw [hz r c, hzD r c, dite_eq_left hc, dite_eq_left hc]
+    rw [Real.exp_sub, Real.exp_log (window_sum_pos A r)]
+  convert XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append (u := u) (n := n) A
+  ·
+    next x =>
+    funext c
+    have hx : (x : ℕ) < n - n ⊓ u := x.isLt
+    have hr : (x : ℕ) < n := by omega
+    let r : Fin n := ⟨x, hr⟩
+    have hc : (r : ℕ) + (c : ℕ) < n := by
+      have hsum : (x : ℕ) + (c : ℕ) < n - n ⊓ u + n ⊓ u := Nat.add_lt_add hx c.isLt
+      rw [hF1.out] at hsum
+      simpa [r] using hsum
+    have hget : z[x] c = z r c := by
+      simp only [GetElem.getElem]
+      congr 1
+    have hgetD : zD[x] c = zD r c := by
+      simp only [GetElem.getElem]
+      congr 1
+    simp only [Function.exp, Exp.exp]
+    rw [hget, hrow r c hc, ← hgetD]
+  ·
+    next x =>
+    funext c
+    have hx : (x : ℕ) < n ⊓ u := x.isLt
+    have hr : n - n ⊓ u + (x : ℕ) < n := by omega
+    let r : Fin n := ⟨n - n ⊓ u + x, hr⟩
+    have hlt : (c : ℕ) < n ⊓ u - (x : ℕ) := lt_of_lt_of_eq c.isLt (hF5 x).out
+    let col : Fin (n ⊓ u) := ⟨c.val, lt_of_lt_of_le hlt (Nat.sub_le _ _)⟩
+    have hc : (r : ℕ) + (col : ℕ) < n := by
+      have hsum : n - n ⊓ u + (x : ℕ) + (c : ℕ) < n - n ⊓ u + (x : ℕ) + (n ⊓ u - (x : ℕ)) :=
+        Nat.add_lt_add_left hlt _
+      rw [(hF7 x).out] at hsum
+      simpa [r, col] using hsum
+    have hs : (⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - (x.val : ℤ), 1⟩ : Slice) =
+        ⟨((0 : ℕ) : ℤ), ((n ⊓ u - x.val : ℕ) : ℤ), 1⟩ := by
+      congr 1
+      exact (Int.natCast_sub (le_of_lt hx)).symm
+    have hslice : z[n - n ⊓ u + x].getSliceFin ⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - (x.val : ℤ), 1⟩ c = z r col := by
+      rw [slice_congr hs]
+      rw [slice_apply]
+      simp only [GetElem.getElem]
+      congr 1
+      exact Fin.ext (by simp [col])
+    have hsliceD : zD[n - n ⊓ u + x].getSliceFin ⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - (x.val : ℤ), 1⟩ c = zD r col := by
+      rw [slice_congr hs]
+      rw [slice_apply]
+      simp only [GetElem.getElem]
+      congr 1
+      exact Fin.ext (by simp [col])
+    simp only [Function.exp, Exp.exp]
+    rw [hslice, hrow r col hc, ← hsliceD]
 
 
 -- created on 2022-01-02

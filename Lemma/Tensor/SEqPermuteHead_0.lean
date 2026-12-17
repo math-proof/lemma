@@ -5,6 +5,7 @@ import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetTranspose.eq.Get
+import Lemma.Vector.EqFlattenSplitAt
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 open Tensor Vector Bool
 
@@ -36,6 +37,33 @@ private lemma main
     repeat erw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
     simp
 
+private lemma hcastEval'
+  {m p : ℕ}
+-- given
+  (h : m = p)
+  (v : Fin m → β)
+  (j : Fin p) :
+-- imply
+  cast (congrArg (fun k => Fin k → β) h) v j = v[j.cast h.symm] := by
+-- proof
+  subst h
+  rfl
+
+private lemma rotNilData
+-- given
+  (Y : NDArray β []) :
+-- imply
+  (Y.rotate 1).data = Y.data := by
+-- proof
+  funext t
+  fin_cases t
+  simp only [NDArray.rotate]
+  erw [hcastEval' (by simp)]
+  unfold Function.flatten Function.splitAt
+  apply congrArg Y.data
+  apply Fin.ext
+  simp [finProdFinEquiv, Fin.divNat, Fin.modNat]
+
 @[path]
 private lemma ndarray
 -- given
@@ -43,9 +71,12 @@ private lemma ndarray
 -- imply
   X.permuteHead 0 ≃ X := by
 -- proof
-  simp only [NDArray.permuteHead]
-  apply SEqCast.of.SEq.Eq (Vector := fun t => NDArray α t) (by simp)
-  exact (SEq.is.Eq X X).mpr rfl
+  let R : NDArray (Fin (s.drop 0).prod → α) [] := ⟨Function.splitAt X.data 0⟩
+  apply SEq.of.SEqDataS.Eq.ndarray (by simp)
+  apply SEqCast.of.SEq.Eq (Vector := fun k => Fin k → α) (by simp)
+  change @SEq ℕ (fun k => Fin k → α) _ _ (Function.flatten (R.rotate 1).data) X.data
+  rw [rotNilData]
+  exact EqFlattenSplitAt.fun X.data 0
 
 
 -- created on 2025-10-20

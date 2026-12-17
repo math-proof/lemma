@@ -6,6 +6,7 @@ import Lemma.List.EqRotate_1.of.LeLength_1
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
+import Lemma.Vector.EqFlattenSplitAt
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
@@ -84,6 +85,78 @@ private lemma main
         rw [MulProdS.eq.ProdAppend]
         rw [EqAppendTake__Drop]
 
+private lemma hcastEvalN
+  {m p : ℕ}
+-- given
+  (h : m = p)
+  (v : Fin m → β)
+  (j : Fin p) :
+-- imply
+  cast (congrArg (fun k => Fin k → β) h) v j = v[j.cast h.symm] := by
+-- proof
+  subst h
+  rfl
+
+private lemma rotNilData
+-- given
+  (Y : NDArray β []) :
+-- imply
+  (Y.rotate 1).data = Y.data := by
+-- proof
+  funext t
+  fin_cases t
+  simp only [NDArray.rotate]
+  erw [hcastEvalN (by simp)]
+  unfold Function.flatten Function.splitAt
+  apply congrArg Y.data
+  apply Fin.ext
+  simp [finProdFinEquiv, Fin.divNat, Fin.modNat]
+
+private lemma flattenRotSingle
+  {k a : ℕ}
+-- given
+  (Y : NDArray (Fin k → α) [a]) :
+-- imply
+  @SEq ℕ (fun q => Fin q → α) _ _ (Function.flatten (Y.rotate 1).data) (Function.flatten Y.data) := by
+-- proof
+  have hshape : ([a] : List ℕ).rotate 1 = [a] := by simp
+  have hprod : (([a] : List ℕ).rotate 1).prod * k = ([a] : List ℕ).prod * k := by
+    rw [hshape]
+  refine Vector.SEq.of.All_EqGetS.Eq.fun
+    (α := α) (n := (([a] : List ℕ).rotate 1).prod * k) (m := ([a] : List ℕ).prod * k)
+    (a := Function.flatten (Y.rotate 1).data) (b := Function.flatten Y.data) hprod ?_
+  intro i
+  have h_i := i.isLt
+  let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_i
+  have hgetL := GetFlatten.eq.Get.of.Eq_AddMul.fun
+    (v := (Y.rotate 1).data) (t := i.val) (i := q) (j := r) h_qr
+  simp only [GetElem.getElem] at hgetL ⊢
+  erw [hgetL]
+  have hqp : (([a] : List ℕ).rotate 1).prod = ([a] : List ℕ).prod := by rw [hshape]
+  let q' : Fin ([a] : List ℕ).prod := q.cast hqp
+  have hival : (Fin.cast hprod i).val = q'.val * k + r.val := by
+    simpa [q', Fin.cast] using h_qr
+  have hgetR := GetFlatten.eq.Get.of.Eq_AddMul.fun
+    (v := Y.data) (t := (Fin.cast hprod i).val) (i := q') (j := r) hival
+  simp only [GetElem.getElem] at hgetR
+  erw [hgetR]
+  have htakeProd : (([a] : List ℕ).take (1 % ([a] : List ℕ).length)).prod = 1 := by simp
+  have hdropProd : (([a] : List ℕ).drop (1 % ([a] : List ℕ).length)).prod = a := by simp
+  simp only [NDArray.rotate, _root_.cast_cast]
+  unfold Function.transpose Function.flatten Function.splitAt
+  erw [hcastEvalN (by simp)]
+  apply congrArg (fun z : Fin ([a] : List ℕ).prod => Y.data z r)
+  apply Fin.ext
+  change q.val / ([a].take (1 % ([a] : List ℕ).length)).prod + ([a].drop (1 % ([a] : List ℕ).length)).prod * (q.val % ([a].take (1 % ([a] : List ℕ).length)).prod) = q'.val
+  have hdiv : q.val / ([a].take (1 % ([a] : List ℕ).length)).prod = q.val := by
+    rw [htakeProd]
+    exact Nat.div_one _
+  have hmodx : q.val % ([a].take (1 % ([a] : List ℕ).length)).prod = 0 := by
+    rw [htakeProd]
+    exact Nat.mod_one _
+  rw [hdiv, hmodx, hdropProd, Nat.mul_zero, Nat.add_zero]
+  rfl
+
 @[path, comm]
 private lemma ndarray
 -- given
@@ -91,9 +164,22 @@ private lemma ndarray
 -- imply
   X.permuteHead 1 ≃ X := by
 -- proof
-  simp only [NDArray.permuteHead]
-  apply SEqCast.of.SEq.Eq (Vector := fun t => NDArray α t) (by cases s <;> simp)
-  exact (SEq.is.Eq X X).mpr rfl
+  cases s with
+  | nil =>
+    let R : NDArray (Fin 1 → α) [] := ⟨Function.splitAt X.data 1⟩
+    apply SEq.of.SEqDataS.Eq.ndarray (by simp)
+    simp only [NDArray.permuteHead]
+    apply SEqCast.of.SEq.Eq (Vector := fun k => Fin k → α) (by simp)
+    change @SEq ℕ (fun k => Fin k → α) _ _ (Function.flatten (R.rotate 1).data) X.data
+    rw [rotNilData]
+    exact EqFlattenSplitAt.fun X.data 1
+  | cons a u =>
+    let R : NDArray (Fin u.prod → α) [a] := ⟨Function.splitAt X.data 1⟩
+    apply SEq.of.SEqDataS.Eq.ndarray (by simp [EqRotate_1.of.LeLength_1])
+    simp only [NDArray.permuteHead]
+    apply SEqCast.of.SEq.Eq (Vector := fun k => Fin k → α) (by simp)
+    change @SEq ℕ (fun k => Fin k → α) _ _ (Function.flatten (R.rotate 1).data) X.data
+    exact (flattenRotSingle R).trans (EqFlattenSplitAt.fun X.data 1)
 
 
 -- created on 2025-10-20

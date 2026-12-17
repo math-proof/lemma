@@ -1,5 +1,6 @@
 import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
+import Lemma.Tensor.SEqPermuteHead_0
 import Lemma.Tensor.SEqPermuteHead_1
 import Def.Data.Tensor.Permute
 import Lemma.Vector.CastCongrArg.as.CastCongrArg.SEq.Eq.Eq
@@ -92,17 +93,12 @@ private lemma ndarray
   | zero =>
     have hs : s = [] := List.length_eq_zero_iff.mp (Nat.eq_zero_of_le_zero h)
     subst s
-    simp only [NDArray.permuteHead]
-    apply SEqCast.of.SEq.Eq (Vector := fun t => NDArray α t) (by simp)
+    apply (Tensor.SEqPermuteHead_0.ndarray X).trans
+    symm
     apply SEq.of.SEqDataS.Eq.ndarray (by simp)
     apply Vector.SEq.of.All_EqGetS.Eq.fun (by simp)
     intro t
-    have ht0 : t.val = 0 := by
-      have ht := t.isLt
-      simp only [List.prod_nil] at ht
-      omega
-    have ht : t = ⟨0, by simp⟩ := Fin.ext ht0
-    subst t
+    fin_cases t
     simp only [NDArray.rotate, GetElem.getElem]
     erw [hcastEval (by simp)]
     unfold Function.flatten Function.splitAt
