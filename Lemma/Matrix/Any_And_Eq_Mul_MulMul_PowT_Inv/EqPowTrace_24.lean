@@ -1,4 +1,3 @@
-import Mathlib
 import Initialize.Tactic.Attr.Basic
 import Syntax.LinearAlgebra.Matrix.Pow
 open scoped MatrixGroups
@@ -128,7 +127,7 @@ private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
 
 private lemma classification {γ : SL(2, ℤ)}
 -- given
-  (h₀ : ((γ : ℤ ^ [2, 2]).trace) ^ 2 = 4) :
+  (h₀ : (γ : ℤ ^ [2, 2]).trace ^ 2 = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (n : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ n * δ⁻¹) := by
 -- proof
@@ -153,7 +152,7 @@ private lemma classification {γ : SL(2, ℤ)}
 private lemma main
   {γ : SL(2, ℤ)}
 -- given
-  (h₀ : ((γ : ℤ ^ [2, 2]).trace) ^ 2 = 4) :
+  (h₀ : (γ : ℤ ^ [2, 2]).trace ^ 2 = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (h : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ h * δ⁻¹) :=
 -- proof

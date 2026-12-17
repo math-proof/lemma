@@ -183,9 +183,9 @@ private lemma main
   have hsum := eq_of_heq hmul
   rw [Vector.EqResize.fun] at hsum
   have resize_cast {m n : ℕ} (e : m = n) (v : Fin m → ℝ) :
-      cast (congrArg (fun k => Fin k → ℝ) e) v = v.resize n := by
-    subst e
-    exact (Vector.EqResize.fun v).symm
+    cast (congrArg (fun k => Fin k → ℝ) e) v = v.resize n := by
+      subst e
+      exact (Vector.EqResize.fun v).symm
   rw [← resize_cast hlen] at hsum
   exact h.trans hsum.symm
 

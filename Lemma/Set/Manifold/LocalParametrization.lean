@@ -5,8 +5,7 @@ public import Def.Geometry.Manifold.LocalParametrization
 set_option backward.privateInPublic true
 set_option backward.privateInPublic.warn false
 open scoped Topology Manifold ContDiff
-open Manifold
-open MathlibExt.Geometry.Manifold.LocalParametrizationWanted
+open Manifold MathlibExt.Geometry.Manifold.LocalParametrizationWanted
 
 
 /--
@@ -14,13 +13,16 @@ open MathlibExt.Geometry.Manifold.LocalParametrizationWanted
 -/
 @[path]
 private lemma levelParam_isImmersion_equiv_graph_aux
-  {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
-  {n : ℕ∞ω} (h : E → F) (hh : ContDiff ℝ n h) (e : (E × F) ≃L[ℝ] G) :
+  {n : ℕ∞ω}
+-- given
+  (h : E → F) (h₁ : ContDiff ℝ n h) (e : (E × F) ≃L[ℝ] G) :
+-- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, G) n (fun x => e (x, h x)) := by
-  let q := levelParam_graphDiffeomorph h hh e
+-- proof
+  let q := levelParam_graphDiffeomorph h h₁ e
   have hq : q.toHomeomorph.toOpenPartialHomeomorph ∈
     IsManifold.maximalAtlas 𝓘(ℝ, G) n G := by
     apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
@@ -30,7 +32,7 @@ private lemma levelParam_isImmersion_equiv_graph_aux
     (fun x => e (x, h x)) from ?_).isImmersion
   intro x
   apply IsImmersionAtOfComplement.mk_of_continuousAt
-    (e.contDiff.comp (contDiff_id.prodMk hh)).continuous.continuousAt
+    (e.contDiff.comp (contDiff_id.prodMk h₁)).continuous.continuousAt
     e (chartAt E x) q.toHomeomorph.toOpenPartialHomeomorph
     (mem_chart_source E x) (by simp)
     (IsManifold.chart_mem_maximalAtlas x) hq
@@ -44,12 +46,15 @@ private lemma levelParam_isImmersion_equiv_graph_aux
 -/
 @[path]
 private lemma contDiff_isImmersion_graph_aux
-  {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
-  {n : ℕ∞ω} {h : E → F} (hh : ContDiff ℝ n h) :
+  {n : ℕ∞ω} {h : E → F}
+-- given
+  (h₁ : ContDiff ℝ n h) :
+-- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) := by
-  simpa using levelParam_isImmersion_equiv_graph_aux h hh
+-- proof
+  simpa using levelParam_isImmersion_equiv_graph_aux h h₁
     (ContinuousLinearEquiv.refl ℝ (E × F))
 
 /--
@@ -57,22 +62,24 @@ private lemma contDiff_isImmersion_graph_aux
 -/
 @[path]
 private lemma levelParam_exists_contDiff_extension_aux
-  {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {s : Set E} {x : E} {g : E → F}
-  (hs : s ∈ 𝓝 x) (hg : ContDiffOn ℝ 1 g s) :
+-- given
+  (h_s : s ∈ 𝓝 x) (h_g : ContDiffOn ℝ 1 g s) :
+-- imply
   ∃ U : Set E, IsOpen U ∧ U ∈ 𝓝 x ∧ U ⊆ s ∧
-    ∃ h : E → F, ContDiff ℝ 1 h ∧ Set.EqOn h g U := by
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp hs
+    ∃ h : E → F, ContDiff ℝ 1 h ∧ U.EqOn h g := by
+-- proof
+  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.mp h_s
   let χ : ContDiffBump x := {
     rIn := r / 3
-    rOut := (2 * r) / 3
+    rOut := 2 * r / 3
     rIn_pos := by positivity
     rIn_lt_rOut := by linarith }
-  let h : E → F := fun y => χ y • g y
+  let h (y : E) : F := χ y • g y
   have hh_ball : ContDiffOn ℝ 1 h (Metric.ball x r) := by
-    exact χ.contDiff.contDiffOn.smul (hg.mono hball)
+    exact χ.contDiff.contDiffOn.smul (h_g.mono hball)
   have hh_out : ContDiffOn ℝ 1 h ((Metric.closedBall x χ.rOut)ᶜ) := by
     have hz : ContDiffOn ℝ 1 (fun _ : E => (0 : F))
       ((Metric.closedBall x χ.rOut)ᶜ) := contDiffOn_const
@@ -90,14 +97,16 @@ private lemma levelParam_exists_contDiff_extension_aux
       Metric.closedBall_subset_ball hout
     ext y
     simp only [Set.mem_union, Set.mem_compl_iff, Set.mem_univ, iff_true]
-    by_cases hy : y ∈ Metric.closedBall x χ.rOut
-    · exact Or.inl (hclosed hy)
-    · exact Or.inr hy
+    if hy : y ∈ Metric.closedBall x χ.rOut then
+      exact Or.inl (hclosed hy)
+    else
+      exact Or.inr hy
   have hh : ContDiff ℝ 1 h := contDiff_of_contDiffOn_union_of_isOpen
     hh_ball hh_out hcover Metric.isOpen_ball Metric.isClosed_closedBall.isOpen_compl
   refine ⟨Metric.ball x χ.rIn, Metric.isOpen_ball, Metric.ball_mem_nhds x χ.rIn_pos,
     (Metric.ball_subset_ball ?_).trans hball, h, hh, ?_⟩
-  · dsimp [χ]
+  ·
+    dsimp [χ]
     linarith
   intro y hy
   have hy' : y ∈ Metric.closedBall x χ.rIn := Metric.ball_subset_closedBall hy
@@ -108,32 +117,35 @@ private lemma levelParam_exists_contDiff_extension_aux
 -/
 @[path]
 private lemma levelParam_image_eq_aux
-  {E G F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   (e : E ≃L[ℝ] G × F) {g h : G → F} {U₀ U : Set G} {V S : Set E}
-  (hU : U ⊆ U₀) (heq : Set.EqOn h g U)
-  (hgraph : V ∩ S = V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1}) :
+-- given
+  (h_u : U ⊆ U₀) (h_eq : U.EqOn h g)
+  (h_graph : V ∩ S = V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1}) :
+-- imply
   (fun u => e.symm (u, h u)) ''
     (U ∩ (fun u => e.symm (u, h u)) ⁻¹'
       (V ∩ e ⁻¹' {p : G × F | p.1 ∈ U})) =
     (V ∩ e ⁻¹' {p : G × F | p.1 ∈ U}) ∩ S := by
+-- proof
   ext x
   constructor
-  · rintro ⟨u, ⟨hu, huV⟩, rfl⟩
+  ·
+    rintro ⟨u, ⟨hu, huV⟩, rfl⟩
     refine ⟨huV, ?_⟩
     have hmem : e.symm (u, h u) ∈
       V ∩ e ⁻¹' {p : G × F | p.1 ∈ U₀ ∧ p.2 = g p.1} := by
       refine ⟨huV.1, ?_⟩
-      simpa using ⟨hU hu, heq hu⟩
-    have hlevel : e.symm (u, h u) ∈ V ∩ S := by
-      rwa [hgraph]
-    exact hlevel.2
-  · rintro ⟨hxW, hxS⟩
+      simpa using ⟨h_u hu, h_eq hu⟩
+    refine (show e.symm (u, h u) ∈ V ∩ S from ?_).2
+    rwa [h_graph]
+  ·
+    rintro ⟨hxW, hxS⟩
     have hxgraph : x ∈ V ∩ e ⁻¹' {p : G × F |
       p.1 ∈ U₀ ∧ p.2 = g p.1} := by
-      rw [← hgraph]
+      rw [← h_graph]
       exact ⟨hxW.1, hxS⟩
     let u := (e x).1
     have hu : u ∈ U := hxW.2
@@ -142,7 +154,7 @@ private lemma levelParam_image_eq_aux
       rw [e.apply_symm_apply]
       apply Prod.ext
       · rfl
-      · exact (heq hu).trans hxgraph.2.2.symm
+      · exact (h_eq hu).trans hxgraph.2.2.symm
     refine ⟨u, ⟨hu, ?_⟩, hφx⟩
     change e.symm (u, h u) ∈ V ∩ e ⁻¹' {p : G × F | p.1 ∈ U}
     rwa [hφx]

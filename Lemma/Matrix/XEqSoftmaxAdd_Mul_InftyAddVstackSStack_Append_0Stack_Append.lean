@@ -31,76 +31,17 @@ import Mathlib.Order.Lattice
 import Notation.Transpose
 import Mathlib.Tactic.Linarith
 import Syntax.LinearAlgebra.Matrix.Notation
+import Syntax.LinearAlgebra.Matrix.Pow
 import Mathlib.Order.Interval.Set.Defs
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 import Instance.Transpose.Matrix.Matrix
 import Lemma.Nat.EqAdd_Mul_DivSub1Sign_2
 import Lemma.Vector.GetIndices.eq.AddToNatAdd_Mul_DivSub1Sign_2.of.Gt_0
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
-open Matrix Hyperreal List Vector Fin Set Stack_IteIn_Ioo_Add.eq.AddVstackSStack_Append_0Stack_Append
+open Matrix Hyperreal List Vector Fin Set Nat Stack_IteIn_Ioo_Add.eq.AddVstackSStack_Append_0Stack_Append
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000
 
-
-private lemma slice_exp_sum_eq {l u n : ℕ}
--- given
-  (A : ℝ ^ [n, n]) (i : Fin n) :
--- imply
-  (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum =
-    ∑ t ∈ Finset.univ.filter
-      (fun t : Fin n => ((i : ℤ) - (l : ℤ) < (t : ℤ) ∧ (t : ℤ) < (i : ℤ) + (u : ℤ))),
-      Real.exp (A i t) := by
--- proof
-  have hstart : (relu (i + 1 - l) : ℤ) = ((i.val + 1 - l : ℕ) : ℤ) := by
-    unfold relu
-    obtain h | h := le_total (i.val + 1) l
-    ·
-      have h0 : i.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
-      rw [h0, Nat.cast_zero]
-      apply max_eq_right
-      omega
-    ·
-      have hnat : ((i.val + 1 - l : ℕ) : ℤ) = ((i.val : ℤ) + 1 - (l : ℤ)) := by
-        rw [Nat.cast_sub h]
-        norm_num
-      rw [hnat]
-      apply max_eq_left
-      omega
-  have hstop : ((n : ℤ) ⊓ ((i : ℤ) + (u : ℤ))) = ((n ⊓ (i.val + u) : ℕ) : ℤ) := by
-    rw [Nat.cast_min, Nat.cast_add]
-  have hs : (⟨relu (i + 1 - l), ((n : ℤ) ⊓ ((i : ℤ) + (u : ℤ))), 1⟩ : Slice) =
-      ⟨((i.val + 1 - l : ℕ) : ℤ), ((n ⊓ (i.val + u) : ℕ) : ℤ), 1⟩ := by
-    rw [hstart, hstop]
-  have hsumsl := congrArg (fun s : Slice => (Function.exp (Function.getSliceFin A[i] s)).sum) hs
-  rw [hsumsl]
-  rw [Function.sum, finsum_eq_sum_of_fintype]
-  simp only [Function.exp, Exp.exp]
-  have hlen : Slice.length (⟨((i.val + 1 - l : ℕ) : ℤ), ((n ⊓ (i.val + u) : ℕ) : ℤ), 1⟩ : Slice) n =
-      n ⊓ (i.val + u) - (i.val + 1 - l) := by
-    simp only [LengthSlice.eq.SubMin]
-    simp
-  have hfilter :
-    Finset.univ.filter (fun t : Fin n => ((i : ℤ) - (l : ℤ) < (t : ℤ) ∧ (t : ℤ) < (i : ℤ) + (u : ℤ))) =
-      Finset.univ.filter (fun t : Fin n => ((i.val : ℤ) < (t.val : ℤ) + (l : ℤ) ∧ (t.val : ℤ) < (i.val : ℤ) + (u : ℤ))) := by
-    congr 1
-    funext t
-    apply propext
-    constructor <;> intro h <;> omega
-  rw [hfilter, SumFilter.eq.Sum i l u (fun t => Real.exp (A i t))]
-  apply Fintype.sum_equiv (finCongr hlen)
-  intro x
-  have hxlen : x.val < n ⊓ (i.val + u) - (i.val + 1 - l) := by
-    simpa only [hlen] using x.isLt
-  have hinf : n ⊓ (i.val + u) ⊓ n = n ⊓ (i.val + u) := by
-    rw [inf_comm (a := n ⊓ (i.val + u)) (b := n), ← inf_assoc, inf_idem]
-  have hx : x.val < n ⊓ (i.val + u) ⊓ n - (i.val + 1 - l) := by
-    rwa [hinf]
-  have hslice := Vector.GetGetSlice.eq.Get_Add.of.GtSubMin.fun
-    (m := n) (n := n ⊓ (i.val + u)) (j := (i.val + 1 - l))
-    (i := (x : ℕ)) (α := ℝ) hx A[i]
-  simp only [GetElem.getElem] at hslice ⊢
-  rw [hslice]
-  congr 1
 
 /--
 The band-masked softmax: the sliding-window local attention of BERT-style encoders and of modern
@@ -303,27 +244,27 @@ private lemma main
   have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
   have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
   have hD (r : Fin n) :
-      Function.sum (Function.exp (Function.getSliceFin A[r]
+    Function.sum (Function.exp (Function.getSliceFin A[r]
           ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)) =
         Function.sum (Function.exp (Function.getSliceFin A[r]
           ⟨relu ((r : ℤ) + 1 - l), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)) := by
     have hstart : (((r : ℕ) - (l - 1) : ℕ) : ℤ) = relu ((r : ℤ) + 1 - l) := by
       unfold relu
-      have hcast : (((r : ℕ) - (l - 1) : ℕ) : ℤ) = max ((r : ℤ) + 1 - l) 0 := by
-        by_cases h : l ≤ (r : ℕ) + 1
-        · have hnat : (r : ℕ) - (l - 1) = (r : ℕ) + 1 - l := by omega
-          rw [hnat]
-          have hle : l ≤ (r : ℕ) + 1 := h
-          rw [Nat.cast_sub hle]
-          have hle' : (l : ℤ) ≤ (r : ℤ) + 1 := by exact_mod_cast hle
-          rw [max_eq_left (by omega)]
-          push_cast
-          ring
-        · have h0 : (r : ℕ) - (l - 1) = 0 := by omega
-          rw [h0, Nat.cast_zero]
-          rw [max_eq_right]
-          omega
-      exact hcast
+      obtain h | h := em (l ≤ (r : ℕ) + 1)
+      ·
+        have hnat : (r : ℕ) - (l - 1) = (r : ℕ) + 1 - l := by omega
+        rw [hnat]
+        have hle : l ≤ (r : ℕ) + 1 := h
+        rw [Nat.cast_sub hle]
+        have hle' : (l : ℤ) ≤ (r : ℤ) + 1 := by exact_mod_cast hle
+        rw [max_eq_left (by omega)]
+        push_cast
+        ring
+      ·
+        have h0 : (r : ℕ) - (l - 1) = 0 := by omega
+        rw [h0, Nat.cast_zero]
+        rw [max_eq_right]
+        omega
     have hstop : ((n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ) : ℤ) = (n : ℤ) ⊓ ((r : ℤ) + u) := by
       have hnat : (r : ℕ) + (u - 1) + 1 = (r : ℕ) + u := by omega
       rw [hnat, Nat.cast_min, Nat.cast_add]
@@ -344,69 +285,16 @@ private lemma main
   simp only [Matrix.of_apply, GetElem.getElem]
   simp only [GetElem.getElem] at hD
   rw [← hD i]
-  by_cases hb : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ))
-  · simp only [hb, dite_true]
+  obtain hb | hb := em ((j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ)))
+  ·
+    simp only [hb, dite_true]
     rfl
-  · simp only [hb, dite_false]
+  ·
+    simp only [hb, dite_false]
     exact zero_div _
 
 set_option maxHeartbeats 800000
 
-
-private lemma append_apply {a b : ℕ}
--- given
-  (x : Fin a → ℝ) (y : Fin b → ℝ) (j : Fin (a + b)) :
--- imply
-  (x ++ y) j = if h : j.val < a then x ⟨j.val, h⟩ else y ⟨j.val - a, by omega⟩ := by
--- proof
-  obtain ⟨k, hk⟩ := j
-  change Fin.append x y ⟨k, hk⟩ = _
-  split
-  ·
-    rename_i h
-    conv_lhs => rw [← Fin.castAdd_castLT b ⟨k, hk⟩ h, Fin.append_left]
-    rfl
-  ·
-    rename_i h
-    conv_lhs => rw [← Fin.natAdd_subNat_cast (i := ⟨k, hk⟩) (Nat.le_of_not_gt h), Fin.append_right]
-    rfl
-
-private lemma cast_apply {a b : ℕ}
--- given
-  (e : (Fin a → ℝ) = (Fin b → ℝ)) (h : a = b) (x : Fin a → ℝ) (j : Fin b) :
--- imply
-  cast e x j = x ⟨j.val, by omega⟩ := by
--- proof
-  subst h
-  rfl
-
-private lemma slice_apply {a b n : ℕ}
--- given
-  (x : Fin n → ℝ)
-  (j : Fin (Slice.length ⟨(a : ℤ), (b : ℤ), 1⟩ n)) :
--- imply
-  x.getSliceFin ⟨(a : ℤ), (b : ℤ), 1⟩ j = x ⟨a + j.val, by have hj := j.isLt; simp only [LengthSlice.eq.SubMin] at hj; omega⟩ := by
--- proof
-  have hj := j.isLt
-  simp only [LengthSlice.eq.SubMin] at hj
-  exact Vector.GetGetSlice.eq.Get_Add.of.GtSubMin.fun hj x
-
-private lemma slice_length_zero
--- given
-  (b n : ℕ) :
--- imply
-  Slice.length ⟨0, b, 1⟩ n = b ⊓ n - 0 :=
--- proof
-  LengthSlice.eq.SubMin b n 0
-
-private lemma slice_zero {b n : ℕ}
--- given
-  (x : Fin n → ℝ)
-  (j : Fin (Slice.length ⟨0, (b : ℤ), 1⟩ n)) :
--- imply
-  x.getSliceFin ⟨0, (b : ℤ), 1⟩ j = x ⟨0 + j.val, by have hj := j.isLt; simp only [slice_length_zero] at hj; omega⟩ :=
--- proof
-  slice_apply (a := 0) (b := b) x j
 
 /--
 The compact band has \(L\) slots before the diagonal and \(U\) after it.
@@ -599,27 +487,27 @@ private lemma tf
   have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
   have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
   have hD (r : Fin n) :
-      Function.sum (Function.exp (Function.getSliceFin A[r]
+    Function.sum (Function.exp (Function.getSliceFin A[r]
           ⟨((r : ℕ) - (l - 1) : ℕ), (n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ), 1⟩)) =
         Function.sum (Function.exp (Function.getSliceFin A[r]
           ⟨relu ((r : ℤ) + 1 - l), ((n : ℤ) ⊓ ((r : ℤ) + u)), 1⟩)) := by
     have hstart : (((r : ℕ) - (l - 1) : ℕ) : ℤ) = relu ((r : ℤ) + 1 - l) := by
       unfold relu
-      have hcast : (((r : ℕ) - (l - 1) : ℕ) : ℤ) = max ((r : ℤ) + 1 - l) 0 := by
-        by_cases h : l ≤ (r : ℕ) + 1
-        · have hnat : (r : ℕ) - (l - 1) = (r : ℕ) + 1 - l := by omega
-          rw [hnat]
-          have hle : l ≤ (r : ℕ) + 1 := h
-          rw [Nat.cast_sub hle]
-          have hle' : (l : ℤ) ≤ (r : ℤ) + 1 := by exact_mod_cast hle
-          rw [max_eq_left (by omega)]
-          push_cast
-          ring
-        · have h0 : (r : ℕ) - (l - 1) = 0 := by omega
-          rw [h0, Nat.cast_zero]
-          rw [max_eq_right]
-          omega
-      exact hcast
+      obtain h | h := em (l ≤ (r : ℕ) + 1)
+      ·
+        have hnat : (r : ℕ) - (l - 1) = (r : ℕ) + 1 - l := by omega
+        rw [hnat]
+        have hle : l ≤ (r : ℕ) + 1 := h
+        rw [Nat.cast_sub hle]
+        have hle' : (l : ℤ) ≤ (r : ℤ) + 1 := by exact_mod_cast hle
+        rw [max_eq_left (by omega)]
+        push_cast
+        ring
+      ·
+        have h0 : (r : ℕ) - (l - 1) = 0 := by omega
+        rw [h0, Nat.cast_zero]
+        rw [max_eq_right]
+        omega
     have hstop : ((n ⊓ ((r : ℕ) + (u - 1) + 1) : ℕ) : ℤ) = (n : ℤ) ⊓ ((r : ℤ) + u) := by
       have hnat : (r : ℕ) + (u - 1) + 1 = (r : ℕ) + u := by omega
       rw [hnat, Nat.cast_min, Nat.cast_add]
@@ -640,10 +528,12 @@ private lemma tf
   simp only [Matrix.of_apply, GetElem.getElem]
   simp only [GetElem.getElem] at hD
   rw [← hD i]
-  by_cases hb : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ))
-  · simp only [hb, dite_true]
+  obtain hb | hb := em ((j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ)))
+  ·
+    simp only [hb, dite_true]
     rfl
-  · simp only [hb, dite_false]
+  ·
+    simp only [hb, dite_false]
     exact zero_div _
 
 private lemma logsumexp_cast_apply {a b : ℕ}
@@ -657,7 +547,6 @@ private lemma logsumexp_cast_apply {a b : ℕ}
 -- proof
   subst h
   rfl
-
 
 /-- Log-sum-exp form of the PyTorch block softmax.
 
@@ -823,8 +712,8 @@ private lemma logsumexp
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
         ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-    - (([i < n] (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
     ↑((Matrix.vstack
           ([i < l ⊓ n]
@@ -836,8 +725,7 @@ private lemma logsumexp
               ((0 : Fin i → ℝ) ++ ((z[i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1] : Fin (u ⊓ n) → ℝ).exp ++ (0 : Fin (n - i - u ⊓ n) → ℝ) : Fin n → ℝ))
             ([i < u ⊓ n]
               ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ).exp : Fin n → ℝ)) :
-            ℝ ^ [n, n]))
- := by
+            ℝ ^ [n, n])) := by
 -- proof
   intro _ _ hfL1 hfL2 hfU1 hfU2 _ _ _ _ _ _ _ _ _ _ _ z i j
   have hspos (t : Fin n) : 0 < (A[t, relu (t + 1 - l): n ⊓ (t + u)].exp).sum := by
@@ -850,11 +738,13 @@ private lemma logsumexp
     have hstart : relu ((row : ℤ) + 1 - (l : ℤ)) = ((row.val + 1 - l : ℕ) : ℤ) := by
       unfold relu
       obtain h | h := le_total (row.val + 1) l
-      · have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
+      ·
+        have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
         rw [h0, Nat.cast_zero]
         apply max_eq_right
         omega
-      · have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
+      ·
+        have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
           rw [Nat.cast_sub h]
           norm_num
         rw [hnat]
@@ -862,9 +752,10 @@ private lemma logsumexp
         omega
     have hstop : (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)) = ((n ⊓ (row.val + u) : ℕ) : ℤ) := by
       rw [Nat.cast_min, Nat.cast_add]
-    rw [show (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
-        ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ by
-      rw [hstart, hstop]]
+    have hs : (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
+      ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ := by
+      rw [hstart, hstop]
+    rw [hs]
     rw [LengthSlice.eq.SubMin]
     simp
     clear hstart hstop
@@ -902,7 +793,7 @@ private lemma logsumexp
   let zH : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
     zB / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   let w : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] := fun r c => Real.exp (z r c)
-  let I : (ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) → ℝ ^ [n, n] := fun M =>
+  let I (M : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ ^ [n, n] :=
     [r < n] [c < n]
       if hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)) then
         M[r][l ⊓ n + (c : ℕ) - (r : ℕ) - 1]'(by simp only [Set.mem_Ioo] at hb; omega)
@@ -933,7 +824,7 @@ private lemma logsumexp
         ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((z[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ).exp : Fin n → ℝ))
   change ((Hleft + Hright : ℝ ^ [n, n]) i j) = ((Tleft + Tright : ℝ ^ [n, n]) i j)
   have hStackW :
-      (Matrix.vstack
+    (Matrix.vstack
         ([i < l ⊓ n]
           (((w[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[l ⊓ n - 1 - i: l ⊓ n - 1] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
         ([i < n - l ⊓ n]
@@ -959,10 +850,10 @@ private lemma logsumexp
             ((0 : Fin (i + n - u ⊓ n) → ℝ) ++ ((w[i + n - u ⊓ n]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[l ⊓ n - 1: l ⊓ n + u ⊓ n - 1 - i] : Fin (u ⊓ n - i) → ℝ) : Fin n → ℝ)) :
           ℝ ^ [n, n]) := by
     have hslice {m width i : ℕ} {s : Slice}
-        {h : s.length width = i}
-        (M : Matrix (Fin m) (Fin width) ℝ) (row : Fin m) :
-        Function.exp (cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (M row) s)) =
-          cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (fun c => Real.exp (M row c)) s) := by
+      {h : s.length width = i}
+      (M : ℝ ^ [m, width]) (row : Fin m) :
+      Function.exp (cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (M row) s)) =
+        cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (fun c => Real.exp (M row c)) s) := by
       funext j
       simp only [Function.exp, Exp.exp]
       rw [logsumexp_cast_apply (h := h), logsumexp_cast_apply (h := h)]
@@ -977,8 +868,8 @@ private lemma logsumexp
       (Nat.sub_add_cancel (show u ⊓ n ≤ n from inf_le_right))]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
       Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply, Matrix.vstack, Matrix.of_apply, GetElem.getElem]
-    by_cases hrL : r.val < l ⊓ n <;> by_cases hrU : r.val < n - u ⊓ n
-    all_goals simp only [hrL, hrU, dite_true, dite_false]
+    by_cases hrL : r.val < l ⊓ n <;> by_cases hrU : r.val < n - u ⊓ n <;>
+      simp only [hrL, hrU, dite_true, dite_false]
     all_goals first
       | (simpa using hfL2.out)
       | (simpa using hfU1.out)
@@ -1003,20 +894,21 @@ private lemma logsumexp
     apply Matrix.ext
     intro r c
     simp only [I, Matrix.of_apply]
-    by_cases hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ))
-    · simp only [hb, dite_true]
+    obtain hb | hb := em ((c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)))
+    ·
+      simp only [hb, dite_true]
       let q : Fin (l ⊓ n + u ⊓ n - 1) :=
         ⟨l ⊓ n + (c : ℕ) - (r : ℕ) - 1, by simp only [Set.mem_Ioo] at hb; omega⟩
       change w r q = zH r q
       have hband_entry (M : ℝ ^ [n, n]) :
-          (M.band_part (l - 1) (u - 1)) r c = M r c := by
+        (M.band_part (l - 1) (u - 1)) r c = M r c := by
         have hc : -((l - 1 : ℕ) : ℤ) ≤ (c : ℤ) - (r : ℤ) ∧
             (c : ℤ) - (r : ℤ) ≤ ((u - 1 : ℕ) : ℤ) ∧
             ((1 : ℕ) : ℤ) ∣ (c : ℤ) - (r : ℤ) + ((l - 1 : ℕ) : ℤ) := by
           have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
           have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-          have hb' : (r : ℤ) - (l : ℤ) < (c : ℤ) ∧ (c : ℤ) < (r : ℤ) + (u : ℤ) :=
-            (In_Ioo.is.Lt.Lt _ _).mp hb
+          have hb' : (r : ℤ) - (l : ℤ) < (c : ℤ) ∧ (c : ℤ) < (r : ℤ) + (u : ℤ) := by
+            simpa only [Set.mem_Ioo] using hb
           refine ⟨by omega, by omega, ?_⟩
           exact one_dvd _
         simp only [Matrix.band_part, Matrix.of_apply]
@@ -1038,7 +930,7 @@ private lemma logsumexp
         dsimp only [I]
         simp only [Matrix.of_apply, hb, dite_true]
         rfl
-      have hbandZ := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append (l := l) (u := u) (A.exp)
+      have hbandZ := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append (l := l) (u := u) A.exp
       have hbandZeq : (A.exp).band_part (l - 1) (u - 1) = I zB := by
         rw [hbandZ]
         dsimp only [I]
@@ -1046,7 +938,7 @@ private lemma logsumexp
       have hvalZ : zB r q = Real.exp (A r c) := by
         have h1 := congrArg (fun M : ℝ ^ [n, n] => M r c) hbandZeq
         rw [← hIZ, ← h1]
-        rw [hband_entry (A.exp)]
+        rw [hband_entry A.exp]
         simp only [Matrix.exp, Exp.exp]
       have hzq : z r q =
           B r q - (A[r, relu (r + 1 - l): n ⊓ (r + u)].exp).sum.log := by
@@ -1062,7 +954,8 @@ private lemma logsumexp
         dsimp only [zH]
         rfl
       rw [hwq, hzHq, hvalB, hvalZ, hscalar (hspos r)]
-    · simp only [hb, dite_false]
+    ·
+      simp only [hb, dite_false]
   rw [hStackZ, ← hI, ← hStackW, ← hTw]
 /-- Log-sum-exp form of the TensorFlow block softmax.
 
@@ -1216,8 +1109,8 @@ private lemma logsumexp_tf
         ([i < n - u ⊓ n] (A[i, i:i + u ⊓ n] : Fin (u ⊓ n) → ℝ))
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
         ℝ ^ [n, u ⊓ n]) :
-      ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
-    - (([i < n] (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+      ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
+        (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   ((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (l - 1) (u - 1) - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax ≈
     ↑((Matrix.vstack
       ([i < l ⊓ n - 1]
@@ -1242,11 +1135,13 @@ private lemma logsumexp_tf
     have hstart : relu ((row : ℤ) + 1 - (l : ℤ)) = ((row.val + 1 - l : ℕ) : ℤ) := by
       unfold relu
       obtain h | h := le_total (row.val + 1) l
-      · have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
+      ·
+        have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
         rw [h0, Nat.cast_zero]
         apply max_eq_right
         omega
-      · have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
+      ·
+        have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
           rw [Nat.cast_sub h]
           norm_num
         rw [hnat]
@@ -1254,9 +1149,10 @@ private lemma logsumexp_tf
         omega
     have hstop : (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)) = ((n ⊓ (row.val + u) : ℕ) : ℤ) := by
       rw [Nat.cast_min, Nat.cast_add]
-    rw [show (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
-        ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ by
-      rw [hstart, hstop]]
+    have hs : (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
+      ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ := by
+      rw [hstart, hstop]
+    rw [hs]
     rw [LengthSlice.eq.SubMin]
     simp
     clear hstart hstop
@@ -1294,7 +1190,7 @@ private lemma logsumexp_tf
   let zH : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
     zB / (([i < n] (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   let w : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] := fun r c => Real.exp (z r c)
-  let I : (ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) → ℝ ^ [n, n] := fun M =>
+  let I (M : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ ^ [n, n] :=
     [r < n] [c < n]
       if hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)) then
         M[r][l ⊓ n + (c : ℕ) - (r : ℕ) - 1]'(by simp only [Set.mem_Ioo] at hb; omega)
@@ -1325,7 +1221,7 @@ private lemma logsumexp_tf
         ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ) ++ ((z[n - (u ⊓ n - 1) + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ).exp : Fin n → ℝ))
   change ((Hleft + Hright : ℝ ^ [n, n]) i j) = ((Tleft + Tright : ℝ ^ [n, n]) i j)
   have hStackW :
-      (Matrix.vstack
+    (Matrix.vstack
         ([i < l ⊓ n - 1]
           (((w[i]'(by have := i.isLt; have := inf_le_right (a := l) (b := n); omega))[(l ⊓ n - 1 - i : ℕ): (l ⊓ n - 1 : ℕ)] : Fin i → ℝ) ++ (0 : Fin (n - i) → ℝ) : Fin n → ℝ))
         ([i < n - (l ⊓ n - 1)]
@@ -1351,10 +1247,10 @@ private lemma logsumexp_tf
             ((0 : Fin (n - (u ⊓ n - 1) + i) → ℝ) ++ ((w[n - (u ⊓ n - 1) + i]'(by have := i.isLt; have := inf_le_right (a := u) (b := n); omega))[(l ⊓ n - 1 : ℕ): (l ⊓ n + u ⊓ n - 1 - (i + 1) : ℕ)] : Fin (u ⊓ n - 1 - i) → ℝ) : Fin n → ℝ)) :
           ℝ ^ [n, n]) := by
     have hslice {m width i : ℕ} {s : Slice}
-        {h : s.length width = i}
-        (M : Matrix (Fin m) (Fin width) ℝ) (row : Fin m) :
-        Function.exp (cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (M row) s)) =
-          cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (fun c => Real.exp (M row c)) s) := by
+      {h : s.length width = i}
+      (M : ℝ ^ [m, width]) (row : Fin m) :
+      Function.exp (cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (M row) s)) =
+        cast (congrArg (fun k => Fin k → ℝ) h) (Function.getSliceFin (fun c => Real.exp (M row c)) s) := by
       funext j
       simp only [Function.exp, Exp.exp]
       rw [logsumexp_cast_apply (h := h), logsumexp_cast_apply (h := h)]
@@ -1367,8 +1263,8 @@ private lemma logsumexp_tf
     repeat rw [CastCongrArgFun_Pow.eq.ReindexFinCongr_ReflFin.Eq hfU0.out]
     simp only [Matrix.reindex_apply, Matrix.submatrix_apply, finCongr_symm, finCongr_apply,
       Fin.val_cast, Equiv.refl_symm, Equiv.refl_apply, Matrix.vstack, Matrix.of_apply, GetElem.getElem]
-    by_cases hrL : r.val < l ⊓ n - 1 <;> by_cases hrU : r.val < n - (u ⊓ n - 1)
-    all_goals simp only [hrL, hrU, dite_true, dite_false]
+    by_cases hrL : r.val < l ⊓ n - 1 <;> by_cases hrU : r.val < n - (u ⊓ n - 1) <;>
+      simp only [hrL, hrU, dite_true, dite_false]
     all_goals first
       | (simpa using hfL2.out)
       | (simpa using hfU1.out)
@@ -1391,20 +1287,21 @@ private lemma logsumexp_tf
     apply Matrix.ext
     intro r c
     simp only [I, Matrix.of_apply]
-    by_cases hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ))
-    · simp only [hb, dite_true]
+    obtain hb | hb := em ((c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)))
+    ·
+      simp only [hb, dite_true]
       let q : Fin (l ⊓ n + u ⊓ n - 1) :=
         ⟨l ⊓ n + (c : ℕ) - (r : ℕ) - 1, by simp only [Set.mem_Ioo] at hb; omega⟩
       change w r q = zH r q
       have hband_entry (M : ℝ ^ [n, n]) :
-          (M.band_part (l - 1) (u - 1)) r c = M r c := by
+        (M.band_part (l - 1) (u - 1)) r c = M r c := by
         have hc : -((l - 1 : ℕ) : ℤ) ≤ (c : ℤ) - (r : ℤ) ∧
             (c : ℤ) - (r : ℤ) ≤ ((u - 1 : ℕ) : ℤ) ∧
             ((1 : ℕ) : ℤ) ∣ (c : ℤ) - (r : ℤ) + ((l - 1 : ℕ) : ℤ) := by
           have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
           have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-          have hb' : (r : ℤ) - (l : ℤ) < (c : ℤ) ∧ (c : ℤ) < (r : ℤ) + (u : ℤ) :=
-            (In_Ioo.is.Lt.Lt _ _).mp hb
+          have hb' : (r : ℤ) - (l : ℤ) < (c : ℤ) ∧ (c : ℤ) < (r : ℤ) + (u : ℤ) := by
+            simpa only [Set.mem_Ioo] using hb
           refine ⟨by omega, by omega, ?_⟩
           exact one_dvd _
         simp only [Matrix.band_part, Matrix.of_apply]
@@ -1426,7 +1323,7 @@ private lemma logsumexp_tf
         dsimp only [I]
         simp only [Matrix.of_apply, hb, dite_true]
         rfl
-      have hbandZ := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append.tf (l := l) (u := u) (A.exp)
+      have hbandZ := BandPart_Sub_1.eq.AddVstackSStack_Append_0Stack_Append.tf (l := l) (u := u) A.exp
       have hbandZeq : (A.exp).band_part (l - 1) (u - 1) = I zB := by
         rw [hbandZ]
         dsimp only [I]
@@ -1434,7 +1331,7 @@ private lemma logsumexp_tf
       have hvalZ : zB r q = Real.exp (A r c) := by
         have h1 := congrArg (fun M : ℝ ^ [n, n] => M r c) hbandZeq
         rw [← hIZ, ← h1]
-        rw [hband_entry (A.exp)]
+        rw [hband_entry A.exp]
         simp only [Matrix.exp, Exp.exp]
       have hzq : z r q =
           B r q - (A[r, relu (r + 1 - l): n ⊓ (r + u)].exp).sum.log := by
@@ -1450,7 +1347,8 @@ private lemma logsumexp_tf
         dsimp only [zH]
         rfl
       rw [hwq, hzHq, hvalB, hvalZ, hscalar (hspos r)]
-    · simp only [hb, dite_false]
+    ·
+      simp only [hb, dite_false]
   rw [hStackZ, ← hI, ← hStackW, ← hTw]
 
 
