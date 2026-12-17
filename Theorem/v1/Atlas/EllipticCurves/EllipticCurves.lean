@@ -84,7 +84,7 @@ public import Inductive.v1.Atlas.EllipticCurves.code.EndAlgClassification
 public import Instance.v1.Atlas.EllipticCurves.code.EndAlgebra.Part5
 public import Instance.v1.Atlas.EllipticCurves.code.EndomorphismAlgebra.Part2
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.EndomorphismClassification
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Lemma53
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.MaximalOrder
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Schoof
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Supersingular

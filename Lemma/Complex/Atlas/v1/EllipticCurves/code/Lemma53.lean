@@ -148,7 +148,7 @@ private lemma sep_dvd_of_deriv_sq_mul_pow_path
   apply (hf₁_sf.dvd_pow_iff_dvd (by norm_num : (2 : ℕ) ≠ 0)).mp
   apply dvd_of_dvd_mul_isUnit_poly_path
   ·
-    rwa [Polynomial.isUnit_C, isUnit_iff_ne_zero]
+    exact Polynomial.isUnit_C.mpr (isUnit_iff_ne_zero.mpr h_Cm)
   ·
     apply h_f₁_sep.dvd_of_dvd_mul_right
     rw [(neg_eq_of_add_eq_zero_right h3).symm]

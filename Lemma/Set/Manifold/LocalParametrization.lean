@@ -1,18 +1,19 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.Geometry.Manifold.LocalParametrization
+module
+public import Mathlib
+public import Initialize.Tactic.Attr.Basic
+public import Def.Geometry.Manifold.LocalParametrization
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open scoped Topology Manifold ContDiff
 open Manifold
 open MathlibExt.Geometry.Manifold.LocalParametrizationWanted
 
 
-namespace MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
 /--
 [levelParam_isImmersion_equiv_graph](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-private lemma levelParam_isImmersion_equiv_graph
+private lemma levelParam_isImmersion_equiv_graph_aux
   {E F G : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -38,32 +39,24 @@ private lemma levelParam_isImmersion_equiv_graph
     (e.symm (e (y, h y))).2 - h (e.symm (e (y, h y))).1) = e (y, 0)
   simp
 
-end MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
-namespace MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
 /--
 [isImmersion_graph](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-lemma _root_.ContDiff.isImmersion_graph
+private lemma contDiff_isImmersion_graph_aux
   {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ∞ω} {h : E → F} (hh : ContDiff ℝ n h) :
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) := by
-  simpa using levelParam_isImmersion_equiv_graph h hh
+  simpa using levelParam_isImmersion_equiv_graph_aux h hh
     (ContinuousLinearEquiv.refl ℝ (E × F))
-
-end MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
-namespace MathlibExt.Geometry.Manifold.LocalParametrizationWanted
 
 /--
 [levelParam_exists_contDiff_extension](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-private lemma levelParam_exists_contDiff_extension
+private lemma levelParam_exists_contDiff_extension_aux
   {E F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -110,15 +103,11 @@ private lemma levelParam_exists_contDiff_extension
   have hy' : y ∈ Metric.closedBall x χ.rIn := Metric.ball_subset_closedBall hy
   simp [h, χ.one_of_mem_closedBall hy']
 
-end MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
-namespace MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
 /--
 [levelParam_image_eq](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-private lemma levelParam_image_eq
+private lemma levelParam_image_eq_aux
   {E G F : Type*}
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup G] [NormedSpace ℝ G]
@@ -158,15 +147,11 @@ private lemma levelParam_image_eq
     change e.symm (u, h u) ∈ V ∩ e ⁻¹' {p : G × F | p.1 ∈ U}
     rwa [hφx]
 
-end MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
-namespace MathlibExt.Geometry.Manifold.LocalParametrizationWanted
-
 /--
 [regularLevelSet_localParametrization](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-lemma regularLevelSet_localParametrization
+private lemma main
   {k m : ℕ}
   {f : EuclideanSpace ℝ (Fin (k + m)) → EuclideanSpace ℝ (Fin m)}
   {x₀ : EuclideanSpace ℝ (Fin (k + m))}
@@ -188,7 +173,7 @@ lemma regularLevelSet_localParametrization
       (F := EuclideanSpace ℝ (Fin m))
       (by simp only [finrank_euclideanSpace_fin]) f hf x₀ hreg
   obtain ⟨U, hUopen, hUnhds, hUsub, h, hh, hhg⟩ :=
-    levelParam_exists_contDiff_extension hU₀ hg
+    levelParam_exists_contDiff_extension_aux hU₀ hg
   let u₀ := (e x₀).1
   let φ := fun u => e.symm (u, h u)
   let V := V₀ ∩ e ⁻¹'
@@ -216,18 +201,16 @@ lemma regularLevelSet_localParametrization
     exact e.symm.contDiff.comp (contDiff_id.prodMk hh)
   have hφimm : IsImmersion 𝓘(ℝ, EuclideanSpace ℝ (Fin k))
     𝓘(ℝ, EuclideanSpace ℝ (Fin (k + m))) 1 φ := by
-    exact levelParam_isImmersion_equiv_graph h hh e.symm
+    exact levelParam_isImmersion_equiv_graph_aux h hh e.symm
   have himage : φ '' (U ∩ φ ⁻¹' V) = V ∩ f ⁻¹' {f x₀} := by
-    simpa [φ, V] using levelParam_image_eq e hUsub hhg hgraph
+    simpa [φ, V] using levelParam_image_eq_aux e hUsub hhg hgraph
   exact ⟨U, hUopen, u₀, hu₀, φ, hφdiff, hφimm, V, hV, himage, hφu₀⟩
-
-end MathlibExt.Geometry.Manifold.LocalParametrizationWanted
 
 /--
 [_root_.ContDiff.isImmersion_graph](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/Geometry/Manifold/LocalParametrization.lean)
 -/
 @[path]
-private lemma ContDiff_isImmersion_graph_eq
+private lemma contDiff_isImmersion_graph_eq_aux
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   {n : ℕ∞ω}
   {h : E → F}
@@ -239,5 +222,22 @@ private lemma ContDiff_isImmersion_graph_eq
   apply ContDiff.isImmersion_graph hh
 
 
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_isImmersion_equiv_graph :=
+  @levelParam_isImmersion_equiv_graph_aux
+
+public abbrev _root_.ContDiff.isImmersion_graph := @contDiff_isImmersion_graph_aux
+
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_exists_contDiff_extension :=
+  @levelParam_exists_contDiff_extension_aux
+
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_image_eq :=
+  @levelParam_image_eq_aux
+
+public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.regularLevelSet_localParametrization :=
+  @main
+
+public abbrev ContDiff_isImmersion_graph_eq := @contDiff_isImmersion_graph_eq_aux
+
+
 -- created on 2026-10-20
--- updated on 2026-10-26
+-- updated on 2026-12-16

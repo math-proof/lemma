@@ -1,5 +1,4 @@
 import Instance.CoeDep.FunctionFin.Type.FunctionFin
-import Instance.HAdd.FunctionFin.FunctionFin.FunctionFinMax
 import Instance.HMul.FunctionFin.FunctionFin.FunctionFinMax
 import Lemma.List.LengthSlice.eq.SubMin
 import Lemma.Matrix.MulRotary_Append.eq.AddMulSAppend
@@ -141,8 +140,7 @@ private lemma main
   (θ : Fin d → ℝ)
   (x : Fin (d + d) → ℝ) :
 -- imply
-  have : (d + d) ⊔
-    (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
+  have : (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
       + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d := by
     have h₁ : (⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d := by
       simp only [Function.length, Int.natCast_one]
@@ -153,11 +151,10 @@ private lemma main
       rw [LengthSlice.eq.SubMin]
       simp
     omega
-  have : Fact ((d + d) ⊔
-    (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
+  have : Fact ((((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
       + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d) := ⟨this⟩
   θ.rotary *ᵥ x =
-    (x * (θ ++ θ).cos + (-x[d:] ++ x[:d]) * (θ ++ θ).sin : _) := by
+    (x * (θ ++ θ).cos : _) + ((-x[d:] ++ x[:d]) * (θ ++ θ).sin : _) := by
 -- proof
   intro hlen _
   have hp := pythonic x
@@ -180,17 +177,17 @@ private lemma main
   simp only [GetElem.fin] at h happ
   rw [append_eq] at happ
   rw [happ] at h
-  have hP : (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d := by
-    omega
-  have hs : SEq (Vector := fun k => Fin k → ℝ) (θ.rotary *ᵥ x)
-      (x * (θ ++ θ).cos + (-x[d:] ++ x[:d]) * (θ ++ θ).sin) := by
-    refine ⟨hlen.symm, ?_⟩
-    exact heq_of_eq h |>.trans (heq_het_rhs (N := d + d)
-      (P := ((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d))
-      (pythonic x).1.symm hP hlen x
-      (θ ++ θ).cos (θ ++ θ).sin
-      (-x[d:] ++ x[:d])).symm
-  exact SEq.cast.comm hs
+  have u := (pythonic x).1.symm
+  have hmul := heq_het_rhs (N := d + d) (Q := d + d) u hlen rfl x
+    (θ ++ θ).cos (θ ++ θ).sin (-x[d:] ++ x[:d])
+  have hsum := eq_of_heq hmul
+  rw [Vector.EqResize.fun] at hsum
+  have resize_cast {m n : ℕ} (e : m = n) (v : Fin m → ℝ) :
+      cast (congrArg (fun k => Fin k → ℝ) e) v = v.resize n := by
+    subst e
+    exact (Vector.EqResize.fun v).symm
+  rw [← resize_cast hlen] at hsum
+  exact h.trans hsum.symm
 
 
 -- created on 2023-06-06

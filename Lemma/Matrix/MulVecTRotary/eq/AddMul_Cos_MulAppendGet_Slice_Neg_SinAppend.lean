@@ -21,8 +21,7 @@ private lemma main
   (θ : Fin d → ℝ)
   (x : Fin (d + d) → ℝ) :
 -- imply
-  have : (d + d) ⊔
-    (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
+  have : (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
       + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d := by
     have h₁ : (⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d) = d := by
       simp only [Function.length, Int.natCast_one]
@@ -33,12 +32,10 @@ private lemma main
       rw [LengthSlice.eq.SubMin]
       simp
     omega
-  have : Fact ((d + d) ⊔
-    (((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
+  have : Fact ((((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
       + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d) := ⟨this⟩
   θ.rotaryᵀ *ᵥ x =
-    (x * (θ ++ θ).cos +
-    (x[d:] ++ -x[:d]) * (θ ++ θ).sin : _) := by
+    (x * (θ ++ θ).cos : _) + ((x[d:] ++ -x[:d]) * (θ ++ θ).sin : _) := by
 -- proof
   rw [← RotaryNeg.eq.TRotary]
   have append_eq {p q : ℕ} {β : Type} (u : Fin p → β) (v : Fin q → β) :

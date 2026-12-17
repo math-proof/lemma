@@ -9,7 +9,7 @@ public import Lemma.Complex.Atlas.v1.EllipticCurves.code.IsogenyKernels
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Theorem.Complex.Atlas.v1.EllipticCurves.code.TorsionEndomorphism
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Lemma53
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Lemma53
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part3
 public import Theorem.v1.Atlas.EllipticCurves.code.DivisionPolynomials.Part2
 open Polynomial
