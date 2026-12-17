@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq.final = Eq[-2].subs(Eq[-1])
 
-    Eq << Matrix.HEqualMulVecRotary.apply(*Eq[:2], K[i])
+    Eq << Matrix.MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend.apply(*Eq[:2], K[i])
 
     Eq << Eq[-1].subs(k, k - t).subs(i, k).subs(t, i)
 
