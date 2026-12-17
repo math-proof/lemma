@@ -219,7 +219,7 @@ private lemma contDiff_isImmersion_graph_eq_aux
 -- imply
   IsImmersion 𝓘(ℝ, E) 𝓘(ℝ, E × F) n (fun x => (x, h x)) := by
 -- proof
-  apply ContDiff.isImmersion_graph hh
+  exact contDiff_isImmersion_graph_aux hh
 
 
 public abbrev MathlibExt.Geometry.Manifold.LocalParametrizationWanted.levelParam_isImmersion_equiv_graph :=

@@ -80,8 +80,7 @@ private lemma rotary3d
   have : Fact ((((⟨(d : ℤ), (x.length : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)
       + (⟨((0 : ℕ) : ℤ), (d : ℤ), ((1 : ℕ) : ℤ)⟩ : Slice).length (d + d)) ⊔ (d + d)) = d + d) := ⟨this⟩
   θ[r[k]][c[k]][z[k]].rotary *ᵥ x =
-    (x * (θ[r[k]][c[k]][z[k]] ++ θ[r[k]][c[k]][z[k]]).cos : _) +
-      ((-x[d:] ++ x[:d]) * (θ[r[k]][c[k]][z[k]] ++ θ[r[k]][c[k]][z[k]]).sin : _) :=
+    (x * (θ[r[k]][c[k]][z[k]] ++ θ[r[k]][c[k]][z[k]]).cos : _) + ((-x[d:] ++ x[:d]) * (θ[r[k]][c[k]][z[k]] ++ θ[r[k]][c[k]][z[k]]).sin : _) :=
 -- proof
   MulVecRotary.eq.AddMul_Cos_MulAppendNeg_Get_Slice_SinAppend
     ((r[k] : ℝ) • «τ^{\color{magenta} r}» ++ (c[k] : ℝ) • «τ^{\color{magenta} c}» ++ (z[k] : ℝ) • «τ^{\color{magenta} z}») x

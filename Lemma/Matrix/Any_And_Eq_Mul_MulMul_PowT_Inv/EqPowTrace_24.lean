@@ -98,7 +98,7 @@ private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
     have hdet := det_entries γ
     rw [hc, mul_zero, sub_zero] at hdet
     rw [Matrix.trace_fin_two] at h₀
-    have hsq : sq (γ 0 0 - 1) = 0 := by
+    have hsq : (γ 0 0 - 1) ^ 2 = 0 := by
       linear_combination γ 0 0 * h₀ - hdet
     have ha : γ 0 0 = 1 := by
       have := sq_eq_zero_iff.mp hsq
@@ -128,7 +128,7 @@ private lemma exists_conj_T_zpow_of_trace_eq_two {γ : SL(2, ℤ)}
 
 private lemma classification {γ : SL(2, ℤ)}
 -- given
-  (h₀ : sq ((γ : ℤ ^ [2, 2]).trace) = 4) :
+  (h₀ : ((γ : ℤ ^ [2, 2]).trace) ^ 2 = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (n : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ n * δ⁻¹) := by
 -- proof
@@ -153,7 +153,7 @@ private lemma classification {γ : SL(2, ℤ)}
 private lemma main
   {γ : SL(2, ℤ)}
 -- given
-  (h₀ : sq ((γ : ℤ ^ [2, 2]).trace) = 4) :
+  (h₀ : ((γ : ℤ ^ [2, 2]).trace) ^ 2 = 4) :
 -- imply
   ∃ (ε δ : SL(2, ℤ)) (h : ℤ), (ε = 1 ∨ ε = -1) ∧ γ = ε * (δ * ModularGroup.T ^ h * δ⁻¹) :=
 -- proof
