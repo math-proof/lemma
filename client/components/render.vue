@@ -442,20 +442,34 @@ where
     },
 
     methods: {
+        proofSteps(proof) {
+            if (!proof)
+                return null;
+            var steps = proof.by || proof.calc || (proof.isArray ? proof : null);
+            return steps && steps.length ? steps : null;
+        },
+
+        /** True when Echo has already stored LaTeX on this lemma. */
+        proofHasStoredLatex(lemma) {
+            var steps = this.proofSteps(lemma && lemma.proof);
+            return !!steps && steps.some(step => step && step.latex);
+        },
+
         heed_update(lemma) {
-            var {proof} = lemma;
-            if (!proof) 
+            var steps = this.proofSteps(lemma && lemma.proof);
+            if (!steps)
                 return false;
-            var {by} = proof;
-            if (by) {
-                // `let`/`set` bind local definitions; no echo is generated for
-                // them, so their latex stays null and never gets filled.
-                for (var i of range(by.length - 1)) {
-                    if (by[i].latex) continue;
-                    if (/^\s*(let|set)\b/.test(by[i].lean || '')) continue;
-                    return true;
-                }
+            // A sibling lemma may be the only one Echo filled. Callers that
+            // already saw stored LaTeX must not treat this lemma as missing.
+            if (steps.some(step => step && step.latex))
+                return false;
+            for (var step of steps) {
+                if (!step) continue;
+                // `let`/`set` bind local definitions; Echo never fills their latex.
+                if (/^\s*(let|set)\b/.test(step.lean || '')) continue;
+                return true;
             }
+            return false;
         },
 
         leanSourceCode(index) {
@@ -1666,10 +1680,13 @@ where
                 }
                 this.refresh = true;
             }
-            // Proof lean is on the page. Echo fills the missing proof latex.
-            // A refreshed lightweight MySQL row can store `proof: null`, leaving
-            // request/proof with nothing to fill; rebuild it on demand with Echo.
-            if ((!filled || this.lemma.any(lemma => this.heed_update(lemma))) && !getParameterByName('new'))
+            // Echo only when this module has no stored proof LaTeX at all.
+            // `omega`, `let`/`set`, and a trailing `main …` step stay null after
+            // Echo; one such step must not recompile a row MySQL already holds.
+            // A lightweight refresh can store `proof: null` and leave this POST
+            // with lean text only; that case still goes through Echo.
+            var stored = this.lemma.some(lemma => this.proofHasStoredLatex(lemma));
+            if ((!filled || (!stored && this.lemma.any(lemma => this.heed_update(lemma)))) && !getParameterByName('new'))
                 this.echo(module).catch(err => console.error('[echo]', err));
             if (!proofs?.length)
                 return;

@@ -258,7 +258,7 @@ export function createEditor(parent, options = {}) {
     drawSelection(),
     highlightSpecialChars(),
     highlightSelectionMatches(),
-    bracketMatching(),
+    bracketMatching({ brackets: "()[]{}⟨⟩" }),
     indentOnInput(),
     leanLanguage,
     syntaxHighlighting(eclipseHighlightStyle),

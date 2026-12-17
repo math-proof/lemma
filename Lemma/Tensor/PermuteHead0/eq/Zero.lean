@@ -27,43 +27,22 @@ private lemma ndarray
 -- imply
   (0 : NDArray α s).permuteHead d = 0 := by
 -- proof
-  have hcastND {s s' : List ℕ} (h : s = s') :
-    cast (congrArg (NDArray α) h) (0 : NDArray α s) = 0 := by
-    subst h
+  have hsplit : Function.splitAt (0 : NDArray α s).data d = 0 := by
+    funext i j
     rfl
-  cases d with
-  | zero =>
-    simp only [NDArray.permuteHead]
-    apply congrArg NDArray.mk
-    funext i
-    have hcast {m : ℕ} (h : m = s.prod) :
-      cast (congrArg (fun n => Fin n → α) h) (0 : Fin m → α) = 0 := by
-      cases h
-      rfl
-    exact congrFun (hcast rfl) i
-  | succ d =>
-    cases d with
-    | zero =>
-      have hshape : s = (s.take 1).rotate 1 ++ s.drop 1 := by
-        cases s <;> simp
-      simp only [NDArray.permuteHead]
-      exact hcastND hshape
-    | succ d =>
-  change (0 : NDArray α s).permuteHead (d + 2) = 0
+  have hrows : (⟨Function.splitAt (0 : NDArray α s).data d⟩ :
+      NDArray (Fin (s.drop d).prod → α) (s.take d)) = 0 := by
+    rw [hsplit]
+    rfl
   apply congrArg NDArray.mk
   funext i
-  change (cast (congrArg (fun n => Fin n → α) (by simp [List.prod_append]))
-    (Function.flatten (NDArray.rotate
-      (X := ⟨Function.splitAt (0 : Fin s.prod → α) (d + 2)⟩) 1).data)) i = 0
-  have hzero : (⟨Function.splitAt (0 : Fin s.prod → α) (d + 2)⟩ :
-      NDArray (Fin (s.drop (d + 2)).prod → α) (s.take (d + 2))) = 0 := rfl
-  rw [hzero, Tensor.Rotate0.eq.Zero.ndarray]
-  have hflat : Function.flatten (NDArray.data (0 :
-      NDArray (Fin (s.drop (d + 2)).prod → α) ((s.take (d + 2)).rotate 1))) = 0 := by
+  rw [hrows, Tensor.Rotate0.eq.Zero.ndarray (α := Fin (s.drop d).prod → α) 1]
+  have hflat : Function.flatten (NDArray.data (0 : NDArray (Fin (s.drop d).prod → α)
+      ((s.take d).rotate 1))) = 0 := by
     funext j
     rfl
   rw [hflat]
-  have hcast {m : ℕ} (h : m = ((s.take (d + 2)).rotate 1 ++ s.drop (d + 2)).prod) :
+  have hcast {m : ℕ} (h : m = ((s.take d).rotate 1 ++ s.drop d).prod) :
     cast (congrArg (fun n => Fin n → α) h) (0 : Fin m → α) = 0 := by
     cases h
     rfl

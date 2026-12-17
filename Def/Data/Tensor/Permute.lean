@@ -1,32 +1,10 @@
 module
 public import Def.Data.Tensor.Defs.Part4
 public import Def.Data.Vector.Basic.Part2
-public import Def.Tensor.Tensor_Rotate.Nat
+public import Def.Tensor.Tensor_AppendRotate_1Drop.Nat
 @[expose] public section
 open Bool Nat Int List Lean Tensor
 
-
-def Tensor.permuteHead (X : Tensor α s) (size : ℕ) : Tensor α ((s.take size).rotate 1 ++ s.drop size) :=
-  let X : Tensor _ (s.take size) := ⟨X.data.splitAt size⟩
-  let X := X.rotate 1
-  ⟨cast (by simp_all) X.data.flatten⟩
-
-/-- The `NDArray` counterpart of `Tensor.permuteHead`, acting directly on flat function data. -/
-def NDArray.permuteHead (X : NDArray α s) (size : ℕ) :
-    NDArray α ((s.take size).rotate 1 ++ s.drop size) :=
-  match size with
-  | 0 =>
-    cast (congrArg (fun t => NDArray α t) (by simp)) X
-  | 1 =>
-    cast (congrArg (fun t => NDArray α t) (by cases s <;> simp)) X
-  | size + 2 =>
-    let rows : NDArray (Fin (s.drop (size + 2)).prod → α) (s.take (size + 2)) :=
-      ⟨Function.splitAt X.data (size + 2)⟩
-    have hprod : ((s.take (size + 2)).rotate 1 ++ s.drop (size + 2)).prod =
-        ((s.take (size + 2)).rotate 1).prod * (s.drop (size + 2)).prod := by
-      simp [List.prod_append]
-    ⟨cast (congrArg (fun n => Fin n → α) hprod.symm)
-      (Function.flatten (NDArray.rotate rows 1).data)⟩
 
 def Tensor.permuteTail (X : Tensor α s) (size : ℕ) : Tensor α (s.take (s.length - size) ++ (s.drop (s.length - size)).rotate (size ⊓ s.length - 1)) :=
   let data : List.Vector (List.Vector α ((s.drop (s.length - size)).rotate (size ⊓ s.length - 1)).prod) (s.take (s.length - size)).prod := (X.data.splitAt (s.length - size)).map fun data =>

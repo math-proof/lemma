@@ -184,7 +184,7 @@ const self = new Vue({
       history(),
       drawSelection(),
       highlightSpecialChars(),
-      bracketMatching(),
+      bracketMatching({ brackets: "()[]{}⟨⟩" }),
       indentOnInput(),
       highlightSelectionMatches(),
       search({ top: true, createPanel: (view) => new VSCodeSearchPanel(view) }),
