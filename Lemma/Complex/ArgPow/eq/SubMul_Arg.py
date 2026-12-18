@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Rat.Lt0Pow.of.Gt_0, n)
 
-    Eq << Eq[-1].this.lhs.apply(Complex.ArgMul.eq.Arg.of.Gt_0, Eq[-1].find(Exp))
+    Eq << Eq[-1].this.lhs.apply(Complex.ArgMul.eq.Arg.Gt_0, Eq[-1].find(Exp))
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 

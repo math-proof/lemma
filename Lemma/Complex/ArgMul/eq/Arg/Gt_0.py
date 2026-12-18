@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(is_positive, z):
     r = is_positive.of(Expr > 0)
     return Equal(Arg(r * z), Arg(z))

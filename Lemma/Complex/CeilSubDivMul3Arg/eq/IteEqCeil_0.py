@@ -73,7 +73,7 @@ def prove(Eq):
 
     Eq.p_is_positive = Int.GtAbs_0.of.Ne_0.apply(Eq[0])
 
-    Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Eq.p_cubic.find(Exp))
+    Eq << Complex.ArgMul.eq.Arg.Gt_0.apply(Eq.p_is_positive, Eq.p_cubic.find(Exp))
 
     Eq << Complex.Arg.Eq.apply(Eq.p_cubic)
 
@@ -89,7 +89,7 @@ def prove(Eq):
 
     Eq << Eq.p_cubic * exp(S.ImaginaryUnit * 2 * S.Pi / 3)
 
-    Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
+    Eq << Complex.ArgMul.eq.Arg.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
 
     Eq << Complex.Arg.Eq.apply(Eq[-2])
 
@@ -119,7 +119,7 @@ def prove(Eq):
 
     Eq << Eq.p_cubic * exp(-S.ImaginaryUnit * 2 * S.Pi / 3)
 
-    Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
+    Eq << Complex.ArgMul.eq.Arg.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
 
     Eq << Complex.Arg.Eq.apply(Eq[-2])
 
