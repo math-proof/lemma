@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Nat.Ne.of.Gt.apply(Eq[0])
 
-    Eq << Complex.NeNorm_0.of.Ne_0.apply(Eq[-2])
+    Eq << Complex.NeNorm_0.Ne_0.apply(Eq[-2])
 
     Eq << Eq.eq_prob.lhs.this.apply(Random.Prob.eq.Grad)
 

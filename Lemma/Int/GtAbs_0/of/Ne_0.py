@@ -14,7 +14,7 @@ def prove(Eq):
     a = Symbol(complex=True)
     Eq << apply(Unequal(a, 0))
 
-    Eq << Complex.NeNorm_0.of.Ne_0.apply(Eq[0])
+    Eq << Complex.NeNorm_0.Ne_0.apply(Eq[0])
 
     Eq << Nat.Gt_0.of.Ne_0.apply(Eq[-1])
 

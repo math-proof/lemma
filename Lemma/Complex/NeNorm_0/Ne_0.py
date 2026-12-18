@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     x = given.of(Unequal[0])
     return Unequal(abs(x), 0)
