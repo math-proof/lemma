@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=-1):
     x, args = given.of(Expr >= Min)
     first = args[:index]

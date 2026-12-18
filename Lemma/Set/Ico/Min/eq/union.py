@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Set.Ge.Le_Sub_1.of.In_Ico), Eq[-1].this.rhs.apply(Set.In_Ico.given.Ge.Le_Sub_1)
 
-    Eq <<= Eq[-2].this.find(GreaterEqual).apply(Bool.Or.Ge.of.Ge_Min), Eq[-1].this.find(GreaterEqual).apply(Nat.Ge_Min.given.Or.Ge)
+    Eq <<= Eq[-2].this.find(GreaterEqual).apply(Bool.Ge.ou.Ge.Ge_Min), Eq[-1].this.find(GreaterEqual).apply(Nat.Ge_Min.given.Or.Ge)
 
     Eq <<= Eq[-2].this.find(Element).apply(Set.In_Union.given.OrInS, simplify=None), Eq[-1].this.find(Element).apply(Set.OrInS.of.In_Union, simplify=None)
 

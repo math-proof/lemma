@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Or.Ge.of.Ge_Min)
+    Eq << Eq[-1].this.lhs.apply(Bool.Ge.ou.Ge.Ge_Min)
 
     Eq << Eq[-2].this.rhs.apply(Nat.Ge_Min.given.Or.Ge)
 
