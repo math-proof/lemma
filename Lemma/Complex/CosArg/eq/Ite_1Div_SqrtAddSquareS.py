@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Complex.Expr.eq.AddRe_MulIIm.apply(z)
 
-    Eq << Complex.Arg.of.Eq.apply(Eq[1])
+    Eq << Complex.Arg.Eq.apply(Eq[1])
 
     Eq << Eq[-1].this.rhs.apply(Complex.ArgAdd.eq.Ite_0Ite_Arccos_NegArccos)
 

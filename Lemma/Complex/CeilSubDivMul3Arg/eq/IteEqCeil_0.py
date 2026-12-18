@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Eq.p_cubic.find(Exp))
 
-    Eq << Complex.Arg.of.Eq.apply(Eq.p_cubic)
+    Eq << Complex.Arg.Eq.apply(Eq.p_cubic)
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
@@ -91,7 +91,7 @@ def prove(Eq):
 
     Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
 
-    Eq << Complex.Arg.of.Eq.apply(Eq[-2])
+    Eq << Complex.Arg.Eq.apply(Eq[-2])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 
@@ -121,7 +121,7 @@ def prove(Eq):
 
     Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.p_is_positive, Mul(*Eq[-1].rhs.args[1:]))
 
-    Eq << Complex.Arg.of.Eq.apply(Eq[-2])
+    Eq << Complex.Arg.Eq.apply(Eq[-2])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 

@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq[-1] * Eq[-2]
 
-    Eq << Complex.Arg.of.Eq.apply(Eq[-1])
+    Eq << Complex.Arg.Eq.apply(Eq[-1])
 
     Eq << Complex.ArgMul.eq.Arg.of.Gt_0.apply(Eq.abs_is_positive, Mul(*Eq[-1].rhs.arg.args[2:]))
 
