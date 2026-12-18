@@ -18,7 +18,7 @@ def prove(Eq):
     z = Symbol(x * y)
     Eq << z.this.definition
 
-    Eq << Complex.Conj.of.Eq.apply(Eq[-1])
+    Eq << Complex.Conj.Eq.apply(Eq[-1])
 
 
     Eq << Eq[0].subs(Eq[1].reversed, Eq[2].reversed)

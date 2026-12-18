@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Set.Eq.of.In.definition.apply(Eq[0])
 
-    Eq << Complex.Conj.of.Eq.apply(Eq[-1])
+    Eq << Complex.Conj.Eq.apply(Eq[-1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[-2])
 

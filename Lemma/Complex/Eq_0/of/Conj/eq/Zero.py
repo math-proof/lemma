@@ -15,7 +15,7 @@ def prove(Eq):
     x = Symbol(complex=True, given=True)
     Eq << apply(Equal(~x, 0))
 
-    Eq << Complex.Conj.of.Eq.apply(Eq[0])
+    Eq << Complex.Conj.Eq.apply(Eq[0])
 
 
 if __name__ == '__main__':

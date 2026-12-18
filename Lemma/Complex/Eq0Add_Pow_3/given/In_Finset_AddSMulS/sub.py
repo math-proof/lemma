@@ -40,7 +40,7 @@ def prove(Eq):
 
     w = Symbol('omega', -S.One / 2 + S.ImaginaryUnit * sqrt(3) / 2)
     Eq.w = w.this.definition
-    Eq.w_conj = Complex.Conj.of.Eq.apply(Eq.w)
+    Eq.w_conj = Complex.Conj.Eq.apply(Eq.w)
     Eq.mul_ww = (Eq.w_conj * Eq.w).this.rhs.apply(Nat.Mul_Add.eq.AddMulS, deep=True)
     Eq.w_square = (Eq.w ** 2).this.rhs.apply(Nat.SquareAdd.eq.AddAdd_SquareS_Mul2Add)
     Eq.w_square = Eq.w_square.subs(Eq.w_conj.reversed)

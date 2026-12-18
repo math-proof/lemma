@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Eq.def_RoPE.subs(t, t + 1)
 
-    Eq << Complex.Conj.of.Eq.apply(Eq[-1])
+    Eq << Complex.Conj.Eq.apply(Eq[-1])
 
     Eq << Eq[-1] @ Eq.def_RoPE
 

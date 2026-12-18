@@ -57,14 +57,14 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum).apply(Tensor.Sum.eq.Dot, simplify=1)
 
-    Eq << Complex.Conj.of.Eq.apply(Eq[0][i, j])
+    Eq << Complex.Conj.Eq.apply(Eq[0][i, j])
 
     k = Symbol(integer=True)
     Eq << Eq.A_lower.subs(i, k).subs(j, i).subs(k, j)
 
     Eq << Eq[-1].subs(Eq[-2])
 
-    Eq << Eq[-1].this.rhs.apply(Complex.Conj.of.Eq)
+    Eq << Eq[-1].this.rhs.apply(Complex.Conj.Eq)
 
     Eq << Bool.All.of.All_Imp.apply(Eq[-1])
 

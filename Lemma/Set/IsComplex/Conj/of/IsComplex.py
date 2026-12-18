@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Set.Any_Eq.of.In.apply(Eq[0], var='a')
 
-    Eq << Eq[-1].this.expr.apply(Complex.Conj.of.Eq)
+    Eq << Eq[-1].this.expr.apply(Complex.Conj.Eq)
 
     a = Eq[-1].variable
 
