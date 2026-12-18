@@ -11,13 +11,13 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
 
     e = Symbol(real=True)
     f = Function(integer=True)
     Eq << apply(Any[e](f(e) > 0))
 
-    Eq << Bool.Any.of.Cond.apply(Eq[1], wrt=e)
+    Eq << Nat.Any.apply(Eq[1], wrt=e)
 
 
 if __name__ == '__main__':
