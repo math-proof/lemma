@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(self):
     function, *limits = self.of(Any)
     assert len(limits) == 2

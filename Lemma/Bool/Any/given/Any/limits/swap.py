@@ -20,14 +20,14 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
     x, y = Symbol(integer=True)
     A = Symbol(etype=dtype.integer)
     f, g = Function(integer=True)
 
     Eq << apply(Any[x:A, y:f(y) > 0](g(x, y) > 0))
 
-    Eq << Bool.Any.of.Any.limits.swap.apply(Eq[1])
+    Eq << Set.Any_And.Any_And_Any.apply(Eq[1])
 
 
 if __name__ == '__main__':

@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.Any_And.Any.All, simplify=None)
 
-    Eq << Bool.Any.of.Any.limits.swap.apply(Eq[-1], simplify=None)
+    Eq << Set.Any_And.Any_And_Any.apply(Eq[-1], simplify=None)
 
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1])
 

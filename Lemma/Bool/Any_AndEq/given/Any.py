@@ -36,7 +36,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool, Nat, Set
 
     n = Symbol(integer=True, positive=True)
     i, k = Symbol(integer=True)
@@ -50,7 +50,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.Cond.Delta.of.Eq.Cond, delta=False, simplify=None, ret=0)
 
-    Eq << Bool.Any.of.Any.limits.swap.apply(Eq[-1], simplify=None)
+    Eq << Set.Any_And.Any_And_Any.apply(Eq[-1], simplify=None)
 
     Eq << Eq[0].this.expr.apply(Nat.Eq.UFn.given.Eq.UFn, simplify=None)
 
