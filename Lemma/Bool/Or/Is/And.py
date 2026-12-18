@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Bool.Or.et.Or.Or_And)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Or_And.given.AndOrS)
+    Eq << Eq[-1].this.rhs.apply(Bool.Or_And.Is.AndOrS)
 
 
 

@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.OrNot.apply(Eq[1])
 
-    Eq << Bool.Or_And.given.AndOrS.apply(Eq[-1])
+    Eq << Bool.Or_And.Is.AndOrS.apply(Eq[-1])
 
     Eq << Bool.Or.given.Or.apply(Eq[-1], slice(0, 3, 2))
 

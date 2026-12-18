@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[1].subs(Eq[0])
 
-    Eq << Bool.Or_And.given.AndOrS.apply(Eq[-1])
+    Eq << Bool.Or_And.Is.AndOrS.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq[0].reversed)
 

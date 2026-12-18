@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << apply(Unequal(x, y) | Equal(f(x), g(y)), pivot=1)
 
-    Eq << Bool.Or_And.given.AndOrS.apply(Eq[-1])
+    Eq << Bool.Or_And.Is.AndOrS.apply(Eq[-1])
 
 
 if __name__ == '__main__':
