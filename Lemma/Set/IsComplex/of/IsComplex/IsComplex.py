@@ -24,7 +24,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.apply(Nat.EqMul.of.Eq.Eq)
     a, b = Eq[-1].variables
     c = Symbol(complex=True)
-    Eq << Bool.Any_UFn.of.Any_UFnUFn.apply(Eq[-1], a * b, c)
+    Eq << Nat.Any.Any.apply(Eq[-1], a * b, c)
 
 
 

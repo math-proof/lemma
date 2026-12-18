@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, old, new):
     from sympy.concrete.limits import limits_sort
     function, *limits = self.of(Any)

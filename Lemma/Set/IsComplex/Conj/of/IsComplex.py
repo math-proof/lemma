@@ -10,7 +10,7 @@ def apply(is_complex):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Complex, Bool
+    from Lemma import Set, Complex, Nat
 
     x, y = Symbol(super_complex=True)
     Eq << apply(Element(x, S.Complexes))
@@ -22,7 +22,7 @@ def prove(Eq):
     a = Eq[-1].variable
 
     c = Symbol(complex=True)
-    Eq << Bool.Any_UFn.of.Any_UFnUFn.apply(Eq[-1], ~a, c)
+    Eq << Nat.Any.Any.apply(Eq[-1], ~a, c)
 
 
 

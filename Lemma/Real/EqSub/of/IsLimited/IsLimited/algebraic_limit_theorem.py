@@ -12,7 +12,7 @@ def apply(limited_f, limited_g):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Int, Set
+    from Lemma import Real, Int, Set, Nat
 
     x = Symbol(real=True)
     f, g = Function(real=True)
@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Int.Lt.Abs.Sub.of.Lt.Lt)
 
-    Eq << Bool.Any_UFn.of.Any_UFnUFn.apply(Eq[-1], Max(N0, N1), N)
+    Eq << Nat.Any.Any.apply(Eq[-1], Max(N0, N1), N)
 
     Eq << Real.Eq.of.Any_All.limit_definition.apply(Eq[-1])
 

@@ -12,7 +12,7 @@ def apply(limited_f, limited_g):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Set, Bool, Int
+    from Lemma import Real, Set, Int, Nat
 
     x, x0 = Symbol(real=True)
     f, g = Function(real=True)
@@ -42,7 +42,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.limits[0][1].args[1].simplify()
 
     δ = Symbol(real=True, positive=True)
-    Eq << Bool.Any_UFn.of.Any_UFnUFn.apply(Eq[-1], Min(δ_0, δ_1), δ)
+    Eq << Nat.Any.Any.apply(Eq[-1], Min(δ_0, δ_1), δ)
 
     Eq << Real.Eq.of.Any_All.limit_definition.apply(Eq[-1])
 

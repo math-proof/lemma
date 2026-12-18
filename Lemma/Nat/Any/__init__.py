@@ -5,7 +5,7 @@ del given
 @apply(given=True)
 def apply(cond, wrt=None):
     assert cond._has(wrt)
-    return Any[wrt](cond)
+    return Exists[wrt](cond)
 
 
 @prove
@@ -35,3 +35,5 @@ if __name__ == '__main__':
 # created on 2018-12-01
 from . import limits
 from . import given
+del Any
+from . import Any
