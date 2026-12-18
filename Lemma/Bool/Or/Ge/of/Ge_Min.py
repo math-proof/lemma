@@ -17,7 +17,7 @@ def prove(Eq):
     x, y, z = Symbol(real=True, given=True)
     Eq << apply(x >= Min(y, z))
 
-    Eq << Bool.Or.Le.of.Le_Min.apply(Eq[0].reversed)
+    Eq << Bool.Le.ou.Le.LeMin.apply(Eq[0].reversed)
 
     Eq << Eq[-1].this.args[0].reversed
 
