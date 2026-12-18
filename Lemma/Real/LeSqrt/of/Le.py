@@ -10,7 +10,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Int, Bool
+    from Lemma import Int, Real
 
     x, y = Symbol(real=True)
     Eq << apply(LessEqual(x * x, y * y))
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.factor()
 
-    Eq << Bool.Or.of.Le_0.split.Mul.apply(Eq[-1])
+    Eq << Real.AndGe_0Le.ou.AndLe_0Ge.LeMul.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Add <= 0) - y
 

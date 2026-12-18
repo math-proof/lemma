@@ -11,7 +11,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Nat, Bool, Int
+    from Lemma import Set, Nat, Int, Real
 
     x, a = Symbol(real=True)
     Eq << apply(x ** 2 <= a ** 2)
@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Int.Sub.Square.eq.Mul)
 
-    Eq << Bool.Or.of.Le_0.split.Mul.apply(Eq[-1])
+    Eq << Real.AndGe_0Le.ou.AndLe_0Ge.LeMul.apply(Eq[-1])
 
     Eq << Eq[-1].this.args[0].args[0].apply(Nat.Le.transport, lhs=0)
 

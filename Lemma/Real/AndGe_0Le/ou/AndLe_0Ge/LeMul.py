@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     x, y = given.of(Mul <= 0)
     return Or(And(x >= 0, y <= 0), And(x <= 0, y >= 0))
