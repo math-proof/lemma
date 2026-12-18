@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << ~Eq[1]
 
-    Eq << Complex.Eq_0.of.EqNorm_0.apply(Eq[-1])
+    Eq << Complex.Eq_0.EqNorm_0.apply(Eq[-1])
     Eq << ~Eq[-1]
 
 
