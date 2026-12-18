@@ -22,9 +22,9 @@ def prove(Eq):
     y = Symbol(log(x))
     Eq << y.this.definition
 
-    Eq <<= Eq[-1] * t, Bool.UFn.of.Eq.apply(Eq[-1], exp)
+    Eq <<= Eq[-1] * t, Nat.Eq.Eq.UFn.apply(Eq[-1], exp)
 
-    Eq <<= Bool.UFn.of.Eq.apply(Eq[-2], exp), Nat.Pow.of.Eq.apply(Eq[-1], exp=t)
+    Eq <<= Nat.Eq.Eq.UFn.apply(Eq[-2], exp), Nat.Pow.of.Eq.apply(Eq[-1], exp=t)
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[-1])
 
 

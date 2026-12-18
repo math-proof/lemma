@@ -11,14 +11,14 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
     n = Symbol(integer=True, positive=True)
     i = Symbol(domain=Range(n))
     f, g = Function(shape=(), real=True)
 
     Eq << apply(Equal(f(i), g(i)), (i, 0, n))
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[0], ArgMin[i:n], simplify=False)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[0], ArgMin[i:n], simplify=False)
 
 if __name__ == '__main__':
     run()

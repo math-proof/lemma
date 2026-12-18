@@ -90,7 +90,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Log).apply(Real.LogMul.eq.AddLogS.of.Ne_0.Ne_0)
 
-    Eq.z_definition_by_x_quote = Bool.UFn.of.Eq.apply(Eq[6].reversed, exp)
+    Eq.z_definition_by_x_quote = Nat.Eq.Eq.UFn.apply(Eq[6].reversed, exp)
 
     Eq << Eq[-1].subs(Eq.z_definition_by_x_quote)
 
@@ -121,7 +121,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Real.LogMul.eq.AddLogS.of.Ne_0.Ne_0)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[4].reversed, exp)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[4].reversed, exp)
 
     Eq.y_given_x_log = Eq[-2].subs(Eq[-1])
 

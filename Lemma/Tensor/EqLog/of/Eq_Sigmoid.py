@@ -10,7 +10,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Rat, Real
+    from Lemma import Rat, Real, Nat
 
     x, y = Symbol(real=True)
     Eq << apply(Equal(y, sigmoid(x)))
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Rat.SubDivS1.eq.DivSub.of.Ne_0.Ne_0)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq << -Eq[-1]
 

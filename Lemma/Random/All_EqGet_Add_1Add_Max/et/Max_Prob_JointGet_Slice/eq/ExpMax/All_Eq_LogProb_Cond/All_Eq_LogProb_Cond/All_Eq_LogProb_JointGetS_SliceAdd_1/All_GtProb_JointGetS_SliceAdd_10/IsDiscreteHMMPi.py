@@ -85,7 +85,7 @@ def prove(Eq):
 
     Eq << Eq[4].reversed
 
-    Eq << Eq[-1].apply(Bool.UFn.of.Eq, exp)
+    Eq << Eq[-1].apply(Nat.Eq.Eq.UFn, exp)
 
     Eq << Real.EqMaxima.of.Eq.apply(Eq[-1], (y[:t + 1],))
 

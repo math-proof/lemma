@@ -11,13 +11,13 @@ def apply(given, *limits):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
     x = Symbol(real=True)
     f, g = Function(shape=(), real=True)
 
     Eq << apply(Equal(f(x), g(x)), (x, -oo, oo))
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[0], Integral[x:-oo:oo], simplify=False)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[0], Integral[x:-oo:oo], simplify=False)
 
 
 if __name__ == '__main__':

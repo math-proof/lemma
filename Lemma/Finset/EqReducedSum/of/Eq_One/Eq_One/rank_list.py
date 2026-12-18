@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Tensor.EqSigmoid.of.Eq.apply(Eq[-1])
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq << Tensor.EqSum.of.Eq_Transpose.apply(Eq[-1], i, j)
 

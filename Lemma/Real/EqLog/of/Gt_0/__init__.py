@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Nat.Ne.of.Gt.apply(Eq[0])
 
-    Eq << Bool.UFn.of.Eq.apply(Eq.x_def, exp)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq.x_def, exp)
 
     Eq << Nat.Pow.of.Eq.apply(Eq[-1], exp=z)
 

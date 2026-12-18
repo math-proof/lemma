@@ -75,7 +75,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1][h:n], Eq[-1][:h]
 
-    Eq <<= Bool.UFn.of.Eq.apply(Eq[-2], exp), Bool.UFn.of.Eq.apply(Eq[-1], exp)
+    Eq <<= Nat.Eq.Eq.UFn.apply(Eq[-2], exp), Nat.Eq.Eq.UFn.apply(Eq[-1], exp)
 
     Eq.lower_part, Eq.upper_part = Bool.Eq.Eq.Eq.apply(Eq[-2], Eq[0][i]), \
         Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[1][i - h])

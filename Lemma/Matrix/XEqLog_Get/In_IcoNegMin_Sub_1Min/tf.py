@@ -86,7 +86,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.AddIteS.eq.IteAnd)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq.loss = -Fin.Sum.of.All_Eq.apply(Eq[3] * (1 + log(1 + abs(h[i]) / 2)), (i, 0, n))
 

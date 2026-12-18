@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Add_Ite.eq.Ite_AddS)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], exp)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], exp)
 
     Eq << Eq[-1].this.rhs.apply(Real.ExpMulIte.eq.Ite_ExpS)
 

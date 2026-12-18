@@ -15,7 +15,7 @@ def apply(x_el_finiteset, y_el_finiteset, eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Bool, Nat
 
     a, b, x, y = Symbol(real=True)
     f = Function(real=True)
@@ -26,9 +26,9 @@ def prove(Eq):
 
     Eq <<= Set.Eq.ou.In.of.In_Insert.apply(Eq[0]), Set.Eq.ou.In.of.In_Insert.apply(Eq[1])
 
-    Eq <<= Eq[-2].this.args[0].apply(Bool.UFn.of.Eq, f), Eq[-1].this.args[0].apply(Bool.UFn.of.Eq, f)
+    Eq <<= Eq[-2].this.args[0].apply(Nat.Eq.Eq.UFn, f), Eq[-1].this.args[0].apply(Nat.Eq.Eq.UFn, f)
 
-    Eq <<= Eq[-2].this.args[0].apply(Bool.UFn.of.Eq, f), Eq[-1].this.args[0].apply(Bool.UFn.of.Eq, f)
+    Eq <<= Eq[-2].this.args[0].apply(Nat.Eq.Eq.UFn, f), Eq[-1].this.args[0].apply(Nat.Eq.Eq.UFn, f)
 
     Eq <<= Eq[-2].subs(Eq[2]), Eq[-1].subs(Eq[2])
 

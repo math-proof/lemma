@@ -10,7 +10,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Real
+    from Lemma import Tensor, Real, Nat
 
     n = Symbol(integer=True, positive=True)
     x = Symbol(real=True, shape=(n,))
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[0].find(softmax).this.apply(Tensor.Softmax.eq.DivExp_KeepdimSumExp)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq << Eq[-1].this.rhs.apply(Real.LogMul.eq.AddLogS.of.Ne_0.Ne_0)
 

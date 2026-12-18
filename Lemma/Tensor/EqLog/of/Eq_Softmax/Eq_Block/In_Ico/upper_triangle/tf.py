@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq << Bool.BFn.of.BFnIte.Cond.apply(Eq.ge_zero, Eq[-1], invert=True)
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq.loss = -Fin.Sum.of.All_Eq.apply(Eq[3] * (1 + log(1 + h[i] / 2)), (i, 0, n))
 

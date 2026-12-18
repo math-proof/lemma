@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, function):
     lhs, rhs = given.of(Equal)
     # assert function(lhs).domain_definition()

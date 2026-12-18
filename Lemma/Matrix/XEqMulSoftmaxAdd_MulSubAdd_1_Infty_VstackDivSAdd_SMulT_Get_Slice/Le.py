@@ -98,7 +98,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1][h:n], Eq[-1][:h], Eq[-1][i]
 
-    Eq <<= Bool.UFn.of.Eq.apply(Eq[-3], exp), Bool.UFn.of.Eq.apply(Eq[-2], exp), Bool.UFn.of.Eq.apply(Eq[-1], exp)
+    Eq <<= Nat.Eq.Eq.UFn.apply(Eq[-3], exp), Nat.Eq.Eq.UFn.apply(Eq[-2], exp), Nat.Eq.Eq.UFn.apply(Eq[-1], exp)
 
     Eq << Eq[-1] * Ones(d_z)
 

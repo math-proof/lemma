@@ -9,7 +9,7 @@ def apply(x):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool
+    from Lemma import Tensor, Nat
 
     n = Symbol(integer=True, positive=True)
     x = Symbol(real=True, shape=(n,))
@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Tensor.SoftmaxAdd.eq.Softmax.apply(x, -ReducedMax(x)).reversed
 
-    Eq << Bool.UFn.of.Eq.apply(Eq[-1], log)
+    Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
     Eq << Eq[-1].this.rhs.arg.apply(Tensor.Softmax.eq.DivExp_KeepdimSumExp)
 

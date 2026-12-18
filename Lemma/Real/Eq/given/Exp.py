@@ -8,13 +8,13 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
 
     x = Symbol(real=True)
     f, g = Function(shape=(), real=True)
     Eq << apply(Equal(f(x), g(x)))
 
-    Eq << Eq[1].apply(Bool.UFn.of.Eq, log)
+    Eq << Eq[1].apply(Nat.Eq.Eq.UFn, log)
 
 
 if __name__ == '__main__':
