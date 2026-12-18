@@ -14,7 +14,7 @@ def prove(Eq):
     x, y = Symbol(complex=True)
     Eq << apply(x > y)
 
-    Eq << ENNReal.In_Range.of.Lt_Infty.apply(Eq[0], simplify=None)
+    Eq << ENNReal.In_RangeOfReal.Lt.apply(Eq[0], simplify=None)
 
     Eq << Set.EqConj.of.IsReal.apply(Eq[-1])
 

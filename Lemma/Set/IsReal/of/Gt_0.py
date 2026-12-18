@@ -15,7 +15,7 @@ def prove(Eq):
     x = Symbol(complex=True)
     Eq << apply(x > 0)
 
-    Eq << ENNReal.In_Range.of.Lt_Infty.apply(Eq[0], simplify=None)
+    Eq << ENNReal.In_RangeOfReal.Lt.apply(Eq[0], simplify=None)
 
 
 if __name__ == '__main__':

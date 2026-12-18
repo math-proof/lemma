@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given):
     n, b = given.of(Greater)
     assert n.is_finite
