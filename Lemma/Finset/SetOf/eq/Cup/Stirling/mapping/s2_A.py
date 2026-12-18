@@ -112,7 +112,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Greater).apply(Bool.Cond.given.Or.domain_defined, wrt=i, simplify=None)
 
-    Eq << Eq.xi_is_positive.apply(Bool.All.Or.of.All.limits.delete, simplify=None)
+    Eq << Eq.xi_is_positive.apply(Set.All_Or_NotIn.All, simplify=None)
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.Or.of.NotIn_SDiff, simplify=None)
 

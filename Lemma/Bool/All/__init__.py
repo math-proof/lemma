@@ -5,7 +5,6 @@ from . import Is
 from . import And
 from . import Any
 from . import limits
-from . import Or
 from . import doit
 from . import Ne
 from . import All_OrNot
