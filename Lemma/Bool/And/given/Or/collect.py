@@ -27,7 +27,7 @@ def prove(Eq):
     p, q, r, s = Symbol(bool=True)
     Eq << apply(And(q | p, r | p, s | p), cond=p)
 
-    Eq << Bool.Or.Or.of.Or_And.apply(Eq[1], None)
+    Eq << Bool.Or.et.Or.Or_And.apply(Eq[1], None)
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[0], None)
 

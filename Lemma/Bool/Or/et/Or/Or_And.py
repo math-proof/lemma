@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, index=-1):
     [*args] = self.of(Or)
     for i, eq in enumerate(args):

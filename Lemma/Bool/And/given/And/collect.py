@@ -27,7 +27,7 @@ def prove(Eq):
     f, g = Function(real=True)
     Eq << apply(((a < b) | (c < d)) & (f(x) < g(y)) & ((x < y) | (c < d)), cond=c < d)
 
-    Eq << Bool.Or.Or.of.Or_And.apply(Eq[-1])
+    Eq << Bool.Or.et.Or.Or_And.apply(Eq[-1])
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[0])
 
