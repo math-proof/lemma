@@ -11,7 +11,7 @@ def apply(lt_zero, x=None, b=None, c=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Rat, Real
+    from Lemma import Bool, Rat, Real, Nat
 
     a, b, c = Symbol(real=True, given=True)
     x = Symbol(real=True)
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Real.Any.Lt_0.of.Lt_0.Add.ge.Zero, x=x), Eq[-1].this.rhs.apply(Rat.Lt_0.of.Lt_0.Add.lt.Zero, x=x)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any.of.Cond, wrt=x)
+    Eq << Eq[-1].this.rhs.apply(Nat.Any, wrt=x)
 
     Eq <<= Eq[-1] & Eq[-3]
 

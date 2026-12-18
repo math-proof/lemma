@@ -10,13 +10,13 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
 
     x = Symbol(super_complex=True)
     e = Symbol(real=True)
     Eq << apply(Equal(x, e))
 
-    Eq << Bool.Any.of.Cond.apply(Eq[0], e)
+    Eq << Nat.Any.apply(Eq[0], e)
 
 
 if __name__ == '__main__':
