@@ -45,3 +45,23 @@ form {
 td {
 	text-align: center;
 }
+
+/* Keep wide KaTeX display formulas and their \tag labels in flow instead of overlapping. */
+.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline)) {
+	display: flex;
+	align-items: baseline;
+	width: max-content;
+	min-width: 100%;
+}
+
+.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline)) > .base:first-child {
+	margin-left: auto;
+}
+
+.katex-display > .katex > .katex-html:has(> .tag):not(:has(> .newline)) > .tag {
+	position: static;
+	right: auto;
+	left: auto;
+	margin-left: auto;
+	padding-left: 1em;
+}
