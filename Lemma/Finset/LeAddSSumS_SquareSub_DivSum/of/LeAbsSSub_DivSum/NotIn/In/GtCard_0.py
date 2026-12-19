@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq.suffice_eq = Eq.suffice_et.this.rhs.apply(Set.EqFinset.of.Eq.In)
 
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Nat.Le.given.Eq)
 

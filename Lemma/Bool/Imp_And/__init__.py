@@ -14,7 +14,7 @@ def prove(Eq):
     a, c = Symbol(integer=True)
     Eq << apply(boolalg.Imply(Equal(a, 0), Equal(c, 0)))
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[1])
 
 
 
@@ -27,5 +27,5 @@ if __name__ == '__main__':
 del given
 from . import given
 from . import Is
-from . import Imp
 from . import ImpAnd
+from . import Imp

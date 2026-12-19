@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1].this.lhs.apply(Nat.Gt.of.Gt.Gt)
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-2])
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-2])
 
     Eq <<= Eq[-2].this.lhs.args[0].apply(Nat.Lt.of.Gt_0.scale, S.One / 2), Bool.Imp_And.given.Imp.delete.apply(Eq[-1])
 

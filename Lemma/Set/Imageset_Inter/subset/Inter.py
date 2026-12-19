@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Set.In_Inter.given.In.In, simplify=False)
 
-    Eq << Eq[-1].apply(Bool.Imp_And.given.Imp.Imp)
+    Eq << Eq[-1].apply(Bool.Imp_And.Imp.Imp)
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 

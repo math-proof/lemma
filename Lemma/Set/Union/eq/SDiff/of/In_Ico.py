@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-1]), Bool.Imp_And.given.Imp.Imp.apply(Eq[-2])
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-1]), Bool.Imp_And.Imp.Imp.apply(Eq[-2])
 
     Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-4]), Bool.Imp_And.given.Imp.delete.apply(Eq[-3]), Bool.Imp_And.given.Imp.delete.apply(Eq[-2], 0), Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
 

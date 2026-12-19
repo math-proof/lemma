@@ -65,7 +65,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     x = fxi.arg.base
     Eq << Eq[-1].lhs.this.apply(Finset.Sum.eq.Zero.Mul.of.All_Eq_0, x)

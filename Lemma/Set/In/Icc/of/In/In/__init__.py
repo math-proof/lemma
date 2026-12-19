@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Bool.Imp.Cond.apply(Eq[1], cond=w<=0)
 
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=w >= 1)
 

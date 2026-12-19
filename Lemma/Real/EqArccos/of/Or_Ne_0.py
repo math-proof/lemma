@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.Eq.EqIte)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Pow[~Add]).apply(Rat.SubDivS1.eq.DivSub.of.Ne_0.Ne_0)
 
@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.Eq.EqIte, invert=True)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Pow[~Add]).apply(Rat.SubDivS1.eq.DivSub.of.Ne_0.Ne_0)
 

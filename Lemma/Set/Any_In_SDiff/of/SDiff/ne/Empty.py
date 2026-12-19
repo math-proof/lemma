@@ -24,7 +24,7 @@ def prove(Eq):
     i = Eq[-1].variable
     Eq << Imply(Element(i, A - B), And(Element(i, A - B), Element(i, A)), plausible=True)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Set.In.of.In_SDiff)
 

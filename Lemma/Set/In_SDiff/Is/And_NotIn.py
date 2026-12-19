@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq.suffice)
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq.suffice)
 
     Eq << Eq[-2].this.lhs.apply(Set.In.of.In_SDiff)
 

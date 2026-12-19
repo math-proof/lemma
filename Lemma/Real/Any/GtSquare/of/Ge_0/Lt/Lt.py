@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq.lt.this.rhs.apply(Bool.Any_UFn.given.UFnUFn, x, (m + M) / 2)
 
-    Eq.gt, Eq.contains = Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq.gt, Eq.contains = Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[1].reversed + m
 
@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Element).apply(Set.In_Ico.given.Le.Lt)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1], index=None)
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1], index=None)
 
     Eq <<= Eq[-1].this.rhs.apply(Nat.Gt.given.Gt_0), Eq[-3].this.rhs.apply(Nat.Lt.transport, lhs=0)
 
@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Eq[-2].subs(Eq[-1])
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq.is_nonnegative)
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq.is_nonnegative)
 
     Eq <<= Eq[-2].this.rhs * 2, Eq[-1].this.rhs * 2
 
@@ -74,7 +74,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.args[1] / 3, Eq[-1].this.rhs.reversed
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Bool.Imp.given.Cond.apply(Eq[-2])
 

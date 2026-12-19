@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq.is_negative.this.rhs.apply(Bool.Any_UFn.given.UFnUFn, x, 0)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Set.In_Ico.given.Le.Lt)
 
@@ -44,21 +44,21 @@ def prove(Eq):
 
     Eq << Eq.is_nonnegative.this.rhs.apply(Bool.Any_UFn.given.UFnUFn, x, (sqrt(U) + M) / 2)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.apply(Nat.Gt.given.Gt_0), Eq[-1].this.rhs.apply(Set.In_Ico.given.Le.Lt)
 
-    Eq <<= Eq[-2].this.find(Add).apply(Int.Sub.Square.eq.Mul), Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Eq[-2].this.find(Add).apply(Int.Sub.Square.eq.Mul), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-3].this.rhs.apply(Nat.Mul.gt.Zero.given.And.Gt_0), Eq[-2].this.rhs * 2, Eq[-1].this.rhs * 2
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-3]), Eq[-2].this.rhs.apply(Nat.Lt.transport, lhs=0), Eq[-1].this.rhs.apply(Nat.Gt.given.Gt_0)
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-3]), Eq[-2].this.rhs.apply(Nat.Lt.transport, lhs=0), Eq[-1].this.rhs.apply(Nat.Gt.given.Gt_0)
 
     Eq <<= Eq[-3].this.rhs * 2, Eq[-2].this.rhs * 2, Eq[-1].this.rhs.apply(Nat.Add.gt.Zero.given.And, index=1)
 
-    Eq <<= Eq[-3].this.rhs.apply(Nat.Add.gt.Zero.given.And, index=0), Eq[-2].this.rhs.apply(Int.GtAdd.Is.Gt_Sub), Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Eq[-3].this.rhs.apply(Nat.Add.gt.Zero.given.And, index=0), Eq[-2].this.rhs.apply(Int.GtAdd.Is.Gt_Sub), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-4]), Eq[-3].this.rhs.reversed, Eq[-2].this.rhs / 3, Eq[-1].this.lhs.apply(Real.GeSqrt_0)
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-4]), Eq[-3].this.rhs.reversed, Eq[-2].this.rhs / 3, Eq[-1].this.lhs.apply(Real.GeSqrt_0)
 
     Eq << Eq[-1].this.rhs / 3
 

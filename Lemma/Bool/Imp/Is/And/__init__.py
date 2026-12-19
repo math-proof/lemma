@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Bool.Imp.Imp.of.Imp_And)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.given.Imp.Imp)
+    Eq << Eq[-1].this.rhs.apply(Bool.Imp_And.Imp.Imp)
 
 
 if __name__ == '__main__':

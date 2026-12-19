@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
@@ -77,7 +77,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
@@ -97,7 +97,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
@@ -105,7 +105,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp), Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq <<= Bool.Imp_And.given.Imp.Imp.apply(Eq[-2]), Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-2]), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq <<= Eq[-4].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-3].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 

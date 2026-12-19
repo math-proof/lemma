@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Eq.lt_zero.this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
-    Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
     Eq << Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 
