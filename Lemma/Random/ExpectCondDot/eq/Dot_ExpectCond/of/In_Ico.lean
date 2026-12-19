@@ -36,7 +36,7 @@ private lemma main
   𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | y = «\sf{y}») =
     (γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun k => 𝔼[r : M θ](r (t + k) | y = «\sf{y}») := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   have hr : Measurable (fun ω k ↦ r k ω) :=
@@ -89,4 +89,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

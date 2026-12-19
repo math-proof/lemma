@@ -170,8 +170,7 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   M.Q θ γ t sₜ aₜ = M.rkd R sₜ aₜ + γ * ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, aₜ)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
-  dsimp only
+  extract_lets R
   classical
   let r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω => (ω t).1
   let s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω => (ω t).2.1
@@ -423,4 +422,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-13
+-- updated on 2026-12-19

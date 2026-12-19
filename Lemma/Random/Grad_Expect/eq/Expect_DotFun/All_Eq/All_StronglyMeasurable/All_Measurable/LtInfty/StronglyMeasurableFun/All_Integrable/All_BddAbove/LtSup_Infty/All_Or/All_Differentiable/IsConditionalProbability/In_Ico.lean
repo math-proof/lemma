@@ -144,10 +144,9 @@ private lemma ae_bound_V
   let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ k, |M.V θ γ k (s k ω)| ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -232,7 +231,7 @@ private lemma ae_td_eq_return
       M.V θ γ (t + k) (s (t + k) ω)) =
       ∑' k, γ ^ k * r (t + k) ω - M.V θ γ t (s t ω) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   filter_upwards [All_LeNorm_Abs.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁  θ, hVbd] with ω hr hv
@@ -351,7 +350,7 @@ private lemma integral_return_smul_eq_cond
     ∫ ω, (𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = s t ω ∧ a t = a t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   intro hsP haP hrP
@@ -451,10 +450,9 @@ private lemma ae_bound_Q
   let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ k, |M.Q θ γ k (s k ω) (a k ω)| ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -640,7 +638,7 @@ private lemma main
           ((∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ)) /
             (ℙ[M[s[t]] θ'](a[t] | s[t]) : ℝ))))) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   intro hSP hsP haP hrP hμker hpdf hPker hSPker s₀
@@ -1602,4 +1600,4 @@ end
 
 
 -- created on 2023-04-04
--- updated on 2026-12-13
+-- updated on 2026-12-19

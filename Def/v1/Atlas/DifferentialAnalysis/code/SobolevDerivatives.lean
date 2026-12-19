@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.DifferentialAnalysis.code.FourierInversion.Part7
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.FourierInversion
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
 public import Def.v1.Atlas.DifferentialAnalysis.code.TemperedDistributions
 
 @[expose] public section

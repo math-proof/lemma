@@ -32,10 +32,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   (fun ω => M.V θ γ k (s k ω)) =ᵐ[M θ] (fun ω => M.V0 R θ γ (s k ω)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hs : Measurable (s k) := Random.Measurable.of.All_Eq.snd.fst h₁ k
   have hrm : ∀ j, Measurable (r j) := fun j => Random.Measurable.of.All_Eq.fst h₁ j
   have hpR : Measurable (fun ω i => r i ω) := Measurable.of_eval hrm
@@ -88,4 +87,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-13
+-- updated on 2026-12-19

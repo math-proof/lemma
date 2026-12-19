@@ -15,11 +15,13 @@ private lemma main
   [μ : ReferenceMeasure α] [ReferenceMeasure β]
   {π : Measure Ω} {x : Ω → α} {y : Ω → β}
 -- given
-  (hP : SinglePSpace π (x, y))
-  (h : ∀ᵐ z ∂(μ.measure.prod (ReferenceMeasure.measure : Measure β)), ℙ[π](x = z.1 ∧ y = z.2) ≠ 0) :
+  (h₀ : SinglePSpace π (x, y))
+  (h₁ : ∀ᵐ z ∂(μ.measure.prod (ReferenceMeasure.measure : Measure β)), ℙ[π](x = z.1 ∧ y = z.2) ≠ 0) :
 -- imply
-  (have := SinglePSpace.of.SinglePSpace.fst hP; ∀ᵐ «\sf{x}» ∂μ.measure, ℙ[π](x = «\sf{x}») ≠ 0) ∧
-  (have := SinglePSpace.of.SinglePSpace.snd hP; ∀ᵐ «\sf{y}» ∂(ReferenceMeasure.measure : Measure β), ℙ[π](y = «\sf{y}») ≠ 0) := by
+  have := SinglePSpace.of.SinglePSpace.fst h₀
+  have := SinglePSpace.of.SinglePSpace.snd h₀
+  (∀ᵐ «\sf{x}» ∂μ.measure, ℙ[π](x = «\sf{x}») ≠ 0) ∧
+  (∀ᵐ «\sf{y}» ∂(ReferenceMeasure.measure : Measure β), ℙ[π](y = «\sf{y}») ≠ 0) := by
 -- proof
   extract_lets hP_x hP_y
   let μ : Measure α := ReferenceMeasure.measure
@@ -27,16 +29,16 @@ private lemma main
   have hpj : Measurable (π.prob (x, y)) := Measure.measurable_rnDeriv _ _
   -- Decompose product a.e. hypothesis into nested forms
   have hae_x : ∀ᵐ a ∂μ, ∀ᵐ b ∂ν, π.prob (x, y) (a, b) ≠ 0 :=
-    Measure.ae_ae_of_ae_prod h
+    Measure.ae_ae_of_ae_prod h₁
   have hae_y : ∀ᵐ b ∂ν, ∀ᵐ a ∂μ, π.prob (x, y) (a, b) ≠ 0 := by
-    have hprod : ∀ᵐ z ∂(μ.prod ν), π.prob (x, y) z ≠ 0 := h
+    have hprod : ∀ᵐ z ∂(μ.prod ν), π.prob (x, y) z ≠ 0 := h₁
     rw [← Measure.prod_swap] at hprod
     exact Measure.ae_ae_of_ae_prod (ae_of_ae_map measurable_swap.aemeasurable hprod)
   -- Section integrals: marginal = ∫ joint
   have hsecx : ∀ᵐ a ∂μ, ∫⁻ b, π.prob (x, y) (a, b) ∂ν = π.prob x a :=
-    All_EqIntegral.SinglePSpacePi hP
+    All_EqIntegral.SinglePSpacePi h₀
   have hsecy : ∀ᵐ b ∂ν, ∫⁻ a, π.prob (x, y) (a, b) ∂μ = π.prob y b :=
-    All_EqIntegral.SinglePSpacePi.left hP
+    All_EqIntegral.SinglePSpacePi.left h₀
   -- Marginal integrals = 1, so reference measures are nonzero
   have hlawx : π.map x = μ.withDensity (π.prob x) := Map.eq.WithDensityProb
   have hlawy : π.map y = ν.withDensity (π.prob y) := Map.eq.WithDensityProb
@@ -90,4 +92,4 @@ private lemma main
 
 
 -- created on 2020-12-08
--- updated on 2026-12-10
+-- updated on 2026-12-19

@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.ArithmeticGeometry.code.WeakApproximation
 set_option backward.privateInPublic true
@@ -41,7 +40,7 @@ private lemma denseRange_algebraMap_pi_path
     (fun n (i : ι) ↦ (WithAbs.equiv (v i)).symm (y n)) (𝓝 z) := by
     refine tendsto_pi_nhds.mpr fun u ↦ ?_
     simp_rw [← Fintype.sum_pi_single u z, y, map_sum, map_mul]
-    refine tendsto_finset_sum _ fun w _ ↦ ?_
+    refine tendsto_finsetSum _ fun w _ ↦ ?_
     if hw : u = w then
       rw [← hw, Pi.single_eq_same]
       have : (v u) (a u)⁻¹ < 1 := by simpa [← inv_pow, inv_lt_one_iff₀] using .inr (hx u).1
@@ -257,16 +256,19 @@ private lemma strong_approximation_integers_path
     rw [map_intCast]
     push_cast
     rw [hzmod, ha]
-  have h₁ : dist (x i) ((z : ℤ) : ℤ_[p i]) ≤ (p i : ℝ) ^ -(n : ℤ) := by
-    rw [dist_eq_norm, PadicInt.norm_le_pow_iff_mem_span_pow, ← PadicInt.ker_toZModPow]
-    simp only [RingHom.mem_ker, map_sub]
-    exact sub_eq_zero.mpr hmod.symm
-  rw [zpow_neg, zpow_natCast, inv_pow] at h₁
-  exact h₁.trans (by
-    exact pow_le_pow_left₀ (by positivity)
-      (inv_anti₀ (by positivity : (0 : ℝ) < 2)
-        (by exact_mod_cast (Fact.out : Nat.Prime (p i)).two_le)) n) |>.trans_eq
-      (by rw [one_div]) |>.trans_lt hn
+  calc
+    _ ≤ (p i : ℝ) ^ (-n : ℤ) := by
+      rw [dist_eq_norm, PadicInt.norm_le_pow_iff_mem_span_pow, ← PadicInt.ker_toZModPow]
+      simp only [RingHom.mem_ker, map_sub]
+      exact sub_eq_zero.mpr hmod.symm
+    _ = 1 / (p i : ℝ) ^ n := by rw [zpow_neg, zpow_natCast, one_div]
+    _ ≤ (2⁻¹ : ℝ) ^ n := by
+      rw [one_div, ← inv_pow]
+      exact pow_le_pow_left₀ (by positivity)
+        (inv_anti₀ (by positivity : (0 : ℝ) < 2)
+          (by exact_mod_cast (Fact.out : Nat.Prime (p i)).two_le)) n
+    _ = (1 / 2 : ℝ) ^ n := by rw [one_div]
+    _ < r := hn
 
 
 
@@ -359,4 +361,4 @@ public abbrev strong_approximation_integers
 
 
 -- created on 2026-10-23
--- updated on 2026-12-17
+-- updated on 2026-12-18

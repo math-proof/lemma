@@ -21,10 +21,9 @@ private lemma ae_norm_residual
   ∀ᵐ ω ∂(M θ), ∀ j,
     ‖r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)‖ ≤
       (2 / (1 - γ)) * |R| := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -144,7 +143,7 @@ private lemma integral_delta_smul_eq_zero
   (hMs : ∃ Ms : ℝ, ∀ y u, ‖ψ y u‖ ≤ Ms) :
   ∫ ω, (r (n + 1) ω + γ * M.V θ γ (n + 1 + 1) (s (n + 1 + 1) ω) - M.V θ γ (n + 1) (s (n + 1) ω)) •
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   obtain ⟨Ms, hMs⟩ := hMs
   refine ContinuousLinearMap.ext fun v => ?_
   have hφ : StronglyMeasurable (Function.uncurry fun y u => (ψ y u) v) :=
@@ -212,7 +211,7 @@ private lemma main
     ∫ ω, (r t ω + γ * M.V θ γ (t + 1) (s (t + 1) ω) - M.V θ γ t (s t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   classical
@@ -284,4 +283,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

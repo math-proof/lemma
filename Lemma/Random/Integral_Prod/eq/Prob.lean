@@ -5,50 +5,46 @@ import Lemma.Random.All_EqIntegral.SinglePSpacePi
 import Lemma.Random.All_EqProb_Joint.SinglePSpacePi
 import Instance.Probability.Rv
 import Initialize.Tactic.Attr.Basic
+import Notation.Analysis.Real.Numbers
 open MeasureTheory Random
 
 
 private noncomputable def density
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
   {n : ℕ}
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
-  (v : α) (u : Fin n → α) : ENNReal :=
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
+  (v : α) (u : Fin n → α) : ℝ₊ :=
   let path : Fin (n + 1) → α := Fin.snoc (α := fun _ => α) u v
-  π.prob (s 0) (path 0) *
-    ∏ t : Fin n,
-      @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (t + 1), s t.val) (hT t.val)
-        (path t.succ, path t.castSucc)
-
+  π.prob (s 0) (path 0) * ∏ t : Fin n,
+      (have := h₀ t.val; π.condProb (s (t + 1), s t.val) (path t.succ, path t.castSucc))
 
 private lemma singlePSpace_s
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
   {n : ℕ}
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t)) :
+-- given
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t)) :
+-- imply
   SinglePSpace π (s n) := by
+-- proof
   induction n with
   | zero => assumption
-  | succ n _ => exact SinglePSpace.of.SinglePSpace.fst (hT n)
-
+  | succ n _ => exact SinglePSpace.of.SinglePSpace.fst (h₀ n)
 
 private lemma density_zero
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
+-- given
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
   (v : α) :
-  density (s := s) (n := 0) hT v Fin.elim0 = π.prob (s 0) v := by
+-- imply
+  density (s := s) (n := 0) h₀ v Fin.elim0 = π.prob (s 0) v := by
+-- proof
   simp [density, Fin.snoc_zero]
-
 
 private lemma integral_probJoint_fst
   [MeasurableSpace Ω]
@@ -56,17 +52,19 @@ private lemma integral_probJoint_fst
   [Countable α] [MeasurableSingletonClass α]
   {π : Measure Ω}
   {x : Ω → α} {y : Ω → β}
-  (hP : SinglePSpace π (x, y))
-  (hα : ReferenceMeasure.measure (α := α) = Measure.count)
+-- given
+  (h₀ : SinglePSpace π (x, y))
+  (h₁ : ReferenceMeasure.measure (α := α) = Measure.count)
   (v : α) :
-  have := SinglePSpace.of.SinglePSpace.fst hP
+-- imply
+  have := SinglePSpace.of.SinglePSpace.fst h₀
   ∫⁻ w : β, π.prob (x, y) (v, w) ∂ReferenceMeasure.measure =
     π.prob x v := by
-  have hmain := All_EqIntegral.SinglePSpacePi hP
+-- proof
+  have hmain := All_EqIntegral.SinglePSpacePi h₀
   simp at hmain
-  rw [hα] at hmain
+  rw [h₁] at hmain
   exact Measure.ae_count_iff.mp hmain v
-
 
 private lemma mulProbJoint_fst
   [MeasurableSpace Ω]
@@ -74,41 +72,39 @@ private lemma mulProbJoint_fst
   [Countable α] [MeasurableSingletonClass α]
   {π : Measure Ω}
   {x : Ω → α} {y : Ω → β}
-  (hP : SinglePSpace π (x, y))
-  (hα : ReferenceMeasure.measure (α := α) = Measure.count)
+-- given
+  (h₀ : SinglePSpace π (x, y))
+  (h₁ : ReferenceMeasure.measure (α := α) = Measure.count)
   (v : α) :
-  have := SinglePSpace.of.SinglePSpace.snd hP
+-- imply
+  have := SinglePSpace.of.SinglePSpace.snd h₀
   (fun w : β =>
-      π.prob y w *
-        @MeasureTheory.Measure.condProb Ω α β _ _ _ _ π (x, y) hP (v, w)) =ᵐ[ReferenceMeasure.measure]
+      π.prob y w * (have := h₀; π.condProb (x, y) (v, w))) =ᵐ[ReferenceMeasure.measure]
     fun w : β => π.prob (x, y) (v, w) := by
-  have hmul := All_EqProb_Joint.SinglePSpacePi hP
-  rw [hα, Measure.ae_count_iff] at hmul
+-- proof
+  have hmul := All_EqProb_Joint.SinglePSpacePi h₀
+  rw [h₁, Measure.ae_count_iff] at hmul
   exact (hmul v).mono fun w h => (mul_comm _ _).trans h.symm
-
 
 private lemma density_snoc
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
   {n : ℕ}
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
+-- given
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
   (v w₀ : α) (w : Fin n → α) :
-  density (s := s) (n := n + 1) hT v (Fin.snoc (α := fun _ => α) w w₀) =
-    density (s := s) (n := n) hT w₀ w *
-      @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀) := by
+-- imply
+  density (s := s) (n := n + 1) h₀ v (Fin.snoc (α := fun _ => α) w w₀) =
+    density (s := s) (n := n) h₀ w₀ w * (have := h₀ n; π.condProb (s (n + 1), s n) (v, w₀)) := by
+-- proof
   set path' : Fin (n + 1) → α := Fin.snoc (α := fun _ => α) w w₀
   set path : Fin (n + 2) → α := Fin.snoc (α := fun _ => α) path' v
   have hprod :
     ∏ t : Fin (n + 1),
-      @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (t.val + 1), s t.val) (hT t.val)
-        (path t.succ, path t.castSucc) =
+      (have := h₀ t.val; π.condProb (s (t.val + 1), s t.val) (path t.succ, path t.castSucc)) =
     (∏ t : Fin n,
-      @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (t.val + 1), s t.val) (hT t.val)
-        (path' t.succ, path' t.castSucc)) *
-      @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀) := by
+      (have := h₀ t.val; π.condProb (s (t.val + 1), s t.val) (path' t.succ, path' t.castSucc))) * (have := h₀ n; π.condProb (s (n + 1), s n) (v, w₀)) := by
     rw [Fin.prod_univ_castSucc]
     congr 1
     ·
@@ -123,17 +119,17 @@ private lemma density_snoc
   simp only [path', Fin.snoc_castSucc]
   ac_rfl
 
-
 private lemma measurable_density
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
   {n : ℕ}
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
-  {v : α} :
-  Measurable (density (s := s) (n := n) hT v) := by
+  {v : α}
+-- given
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t)) :
+-- imply
+  Measurable (density (s := s) (n := n) h₀ v) := by
+-- proof
   have hpath : Measurable (fun u : Fin n → α => Fin.snoc (α := fun _ => α) u v) := by
     refine measurable_pi_iff.2 fun i => ?_
     refine Fin.lastCases ?_ (fun j => ?_) i
@@ -162,24 +158,23 @@ private lemma measurable_density
       exact (Measure.measurable_rnDeriv (π.map (s t)) _).comp
         ((measurable_pi_apply (t.castSucc : Fin (n + 1))).comp hpath)
 
-
 private lemma lintegral_density_snoc
   [MeasurableSpace Ω]
   [ReferenceMeasure α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
   {n : ℕ}
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
+-- given
+  (h₀ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
   (v : α) :
+-- imply
   ∫⁻ u : Fin (n + 1) → α,
-      density (s := s) (n := n + 1) hT v u
+      density (s := s) (n := n + 1) h₀ v u
     ∂(Measure.pi fun _ => ReferenceMeasure.measure) =
     ∫⁻ w₀ : α, ∫⁻ w : Fin n → α,
-        density (s := s) (n := n) hT w₀ w *
-          @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀)
+        density (s := s) (n := n) h₀ w₀ w * (have := h₀ n; π.condProb (s (n + 1), s n) (v, w₀))
       ∂(Measure.pi fun _ => ReferenceMeasure.measure)
       ∂ReferenceMeasure.measure := by
+-- proof
   let μ := ReferenceMeasure.measure (α := α)
   let e' := MeasurableEquiv.piFinSuccAbove (fun _ : Fin (n + 1) => α) (Fin.last n)
   have hmp :
@@ -193,16 +188,15 @@ private lemma lintegral_density_snoc
     show Fin.insertNthEquiv (fun _ => α) (Fin.last n) (w₀, w) = Fin.snoc w w₀
     rw [Fin.insertNthEquiv_last]
     rfl
-  calc _ =
-      ∫⁻ p : α × (Fin n → α), density (s := s) (n := n + 1) hT v (e'.symm p)
-        ∂(μ.prod (Measure.pi fun _ => μ)) := by
-        rw [← hmp'.lintegral_comp_emb e'.symm.measurableEmbedding
-          (density (s := s) (n := n + 1) hT v)]
+  calc
+    _ = ∫⁻ p : α × (Fin n → α), density (s := s) (n := n + 1) h₀ v (e'.symm p)
+      ∂(μ.prod (Measure.pi fun _ => μ)) := by
+      rw [← hmp'.lintegral_comp_emb e'.symm.measurableEmbedding (density (s := s) (n := n + 1) h₀ v)]
     _ = ∫⁻ w₀, ∫⁻ w,
-          density (s := s) (n := n + 1) hT v (Fin.snoc w w₀)
+          density (s := s) (n := n + 1) h₀ v (Fin.snoc w w₀)
         ∂(Measure.pi fun _ => μ) ∂μ := by
-      rw [lintegral_prod (fun p => density (s := s) (n := n + 1) hT v (e'.symm p))
-        ((measurable_density (s := s) (n := n + 1) hT (v := v)).comp e'.symm.measurable).aemeasurable]
+      rw [lintegral_prod (fun p => density (s := s) (n := n + 1) h₀ v (e'.symm p))
+        ((measurable_density (s := s) (n := n + 1) h₀ (v := v)).comp e'.symm.measurable).aemeasurable]
       congr 1
       ext w₀
       congr 1
@@ -213,8 +207,7 @@ private lemma lintegral_density_snoc
       intro w₀
       apply lintegral_congr
       intro w
-      rw [density_snoc (s := s) hT v w₀ w]
-
+      rw [density_snoc (s := s) h₀ v w₀ w]
 
 /--
 Chapman–Kolmogorov marginalization of a Markov chain: integrating the initial
@@ -230,17 +223,16 @@ private lemma main
   [MeasurableSpace Ω]
   [μ : ReferenceMeasure α]
   [Countable α] [MeasurableSingletonClass α]
-  {π : Measure Ω}
-  {s : ℕ → Ω → α}
-  {n : ℕ} [SinglePSpace π (s 0)]
+  {π : Measure Ω} {s : ℕ → Ω → α} [SinglePSpace π (s 0)]
+  {n : ℕ}
 -- given
-  (hα : μ.measure = Measure.count)
-  (hT : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
+  (h₀ : μ.measure = Measure.count)
+  (h₁ : ∀ t : ℕ, SinglePSpace π (s (t + 1), s t))
   (v : α) :
 -- imply
-  have _ : SinglePSpace π (s n) := singlePSpace_s hT
+  have : SinglePSpace π (s n) := singlePSpace_s h₁
   ∫⁻ u : Fin n → α,
-      density (s := s) (n := n) hT v u
+      density (s := s) (n := n) h₁ v u
     ∂(Measure.pi fun _ => μ.measure) =
     π.prob (s n) v := by
 -- proof
@@ -251,37 +243,34 @@ private lemma main
         Measure.dirac (Fin.elim0 : Fin 0 → α) :=
       Measure.pi_of_empty _
     rw [hμ, lintegral_dirac' (Fin.elim0 : Fin 0 → α)
-      (@measurable_density Ω α _ _ π s inferInstance 0 hT v)]
-    exact density_zero (s := s) hT v
+      (@measurable_density Ω α _ _ π s inferInstance 0 v h₁)]
+    exact density_zero (s := s) h₁ v
   | succ n ih =>
     let μ := ReferenceMeasure.measure (α := α)
-    have hP : SinglePSpace π (s (n + 1), s n) := hT n
-    have _ : SinglePSpace π (s n) := singlePSpace_s hT
-    have _ : SinglePSpace π (s (n + 1)) := SinglePSpace.of.SinglePSpace.fst hP
-    calc _ =
-        ∫⁻ w₀, ∫⁻ w,
-            density (s := s) (n := n) hT w₀ w *
-              @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀)
+    have hP : SinglePSpace π (s (n + 1), s n) := h₁ n
+    have : SinglePSpace π (s n) := singlePSpace_s h₁
+    have : SinglePSpace π (s (n + 1)) := SinglePSpace.of.SinglePSpace.fst hP
+    calc
+      _ = ∫⁻ w₀, ∫⁻ w,
+            density (s := s) (n := n) h₁ w₀ w * (have := h₁ n; π.condProb (s (n + 1), s n) (v, w₀))
           ∂(Measure.pi fun _ => μ) ∂μ :=
-      lintegral_density_snoc (s := s) hT v
+        lintegral_density_snoc (s := s) h₁ v
       _ = ∫⁻ w₀,
-            (∫⁻ w, density (s := s) (n := n) hT w₀ w ∂(Measure.pi fun _ => μ)) *
-              @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀)
+            (∫⁻ w, density (s := s) (n := n) h₁ w₀ w ∂(Measure.pi fun _ => μ)) * (have := h₁ n; π.condProb (s (n + 1), s n) (v, w₀))
           ∂μ := by
         apply lintegral_congr
         intro w₀
         rw [lintegral_mul_const'' _
-          (measurable_density (s := s) (n := n) hT (v := w₀)).aemeasurable]
-      _ = ∫⁻ w₀, π.prob (s n) w₀ *
-            @MeasureTheory.Measure.condProb Ω α α _ _ _ _ π (s (n + 1), s n) (hT n) (v, w₀) ∂μ := by
+          (measurable_density (s := s) (n := n) h₁ (v := w₀)).aemeasurable]
+      _ = ∫⁻ w₀, π.prob (s n) w₀ * (have := h₁ n; π.condProb (s (n + 1), s n) (v, w₀)) ∂μ := by
         apply lintegral_congr
         intro w₀
         rw [ih w₀]
       _ = ∫⁻ w₀, π.prob (s (n + 1), s n) (v, w₀) ∂μ := by
-        apply lintegral_congr_ae (mulProbJoint_fst (x := s (n + 1)) (y := s n) hP hα v)
+        apply lintegral_congr_ae (mulProbJoint_fst (x := s (n + 1)) (y := s n) hP h₀ v)
       _ = π.prob (s (n + 1)) v :=
-        integral_probJoint_fst (x := s (n + 1)) (y := s n) hP hα v
+        integral_probJoint_fst (x := s (n + 1)) (y := s n) hP h₀ v
 
 
 -- created on 2023-04-04
--- updated on 2026-11-17
+-- updated on 2026-12-19

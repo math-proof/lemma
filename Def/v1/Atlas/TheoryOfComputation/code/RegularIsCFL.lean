@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.TheoryOfComputation.code.CFLInterRegular
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.CFLInterRegular
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
 public import Def.v1.Atlas.TheoryOfComputation.code.RegularLanguages
 
 @[expose] public section

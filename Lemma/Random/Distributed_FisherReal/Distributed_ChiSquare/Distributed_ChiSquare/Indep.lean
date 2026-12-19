@@ -29,7 +29,7 @@ private lemma main
     ((Real.chiSquare d_x).prod (Real.chiSquare d_y)) := by
     refine ⟨by fun_prop, ?_⟩
     simpa [ψ] using
-      (FisherReal.eq.MapProdChiSquaredRealChiSquaredReal).symm
+      FisherReal.eq.MapProdChiSquaredRealChiSquaredReal.symm
   have hcomp :
     X / (d_x : Ω → ℝ) / (Y / (d_y : Ω → ℝ)) =
       ψ ∘ fun ω ↦ (X ω, Y ω) := by
@@ -40,3 +40,4 @@ private lemma main
 
 
 -- created on 2026-10-30
+-- updated on 2026-12-19

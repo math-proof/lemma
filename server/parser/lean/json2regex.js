@@ -266,7 +266,9 @@ function stripBinderDomains(node) {
     // a type application (`List …`), not a binder domain, so for `Prod` the
     // elision only applies when that argument really is a binder (`In`/`Colon`/
     // …); this keeps both sides of `A × B` (`ProdList_Expr`).
-    if (bigOpHeads.has(head) && args.length && (head !== "Prod" || isBinderDomain(args[0]))) {
+    // A binder and a body are two arguments. One argument is a projection
+    // (`v.sum` → `{Sum: [v]}`); that summand is the term, not a binder hole.
+    if (bigOpHeads.has(head) && args.length >= 2 && (head !== "Prod" || isBinderDomain(args[0]))) {
         return { [head]: ["_", ...args.slice(1).map(stripBinderDomains)] };
     }
     // A 3-part slice `x[a:b:c]` keeps its `(a:b)` bound as a whole `Colon`

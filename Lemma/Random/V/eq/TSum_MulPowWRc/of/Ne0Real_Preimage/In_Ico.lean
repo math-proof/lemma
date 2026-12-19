@@ -37,10 +37,9 @@ private lemma main
   V θ t sₜ = ∑' k, γ ^ k * ∫ z, M.Kf θ (fun z ↦ clip z.1 (-R) R) k z
     ∂(M.stageK θ sₜ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R Vθ
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  intro Vθ
   dsimp only [Vθ]
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₁ t) ω)).symm
@@ -110,4 +109,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

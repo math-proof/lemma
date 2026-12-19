@@ -232,10 +232,9 @@ private lemma main
         ∫ y, fderiv ℝ (fun θ' => M.V θ' γ (t + 1) y) θ ∂(M.trans (sₜ, u)))
           ∂ReferenceMeasure.measure := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have h₂fderiv := h₂
   rw [Fderiv_V.eq.Fderiv_Vc.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Differentiable_Prob
     (M := M) hγ h₀ hπ h₁ h₂fderiv hBdd hIntg h₃]
@@ -301,4 +300,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-13
+-- updated on 2026-12-19

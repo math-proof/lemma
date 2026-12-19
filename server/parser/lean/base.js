@@ -155,6 +155,29 @@ function appendLineSpan(span, suffix) {
 
 export class Lean extends IndentedNode {
     /**
+     * A space-separated application that is a Get index, or one item of that
+     * index's comma group. A slice colon there belongs around the application.
+     */
+    static isGetIndexApplication(node) {
+        const inGet = (host, child) =>
+            (host instanceof L.LeanGet && host.rhs === child) ||
+            (host instanceof L.LeanGetElemQue && host.rhs === child) ||
+            (host instanceof L.LeanGetElemQuote && host.args?.[1] === child);
+        const host = node.parent;
+        if (inGet(host, node)) return true;
+        if (
+            host instanceof L.LeanArgsCommaSeparated ||
+            host instanceof L.LeanArgsCommaNewLineSeparated
+        ) {
+            if (inGet(host.parent, host)) return true;
+            const lines = host.parent;
+            if (lines instanceof L.LeanArgsCommaNewLineSeparated && inGet(lines.parent, lines))
+                return true;
+        }
+        return false;
+    }
+
+    /**
      * Every registered Lean AST class, keyed by `cls.name`. Classes that are not base classes
      * of the referencing module are resolved at call time through `const L = Lean.classes;`,
      * so the import graph follows the inheritance tree.
@@ -361,6 +384,39 @@ export class Lean extends IndentedNode {
      */
     toJSON() {
         throw new Error(`${this.constructor.name}.toJSON() is not implemented`);
+    }
+
+    /**
+     * Syntax tree as `{ head, args }`, not the fingerprint returned by `toJSON()`.
+     * `head` is the constructor name. A leaf that stores source text, such as
+     * `LeanToken`, uses that text as `head` so identifiers stay as written
+     * instead of becoming `$1`, `$2`. Operator decorations (`superscript`,
+     * `subscript`, `modifier`) are appended to the constructor name when set.
+     * A missing child stays `null` so sibling positions do not shift.
+     */
+    toASTFeature() {
+        const kids = this.args || [];
+        const name = this.constructor.name;
+        let head = name;
+        if (
+            typeof this.text === 'string' &&
+            this.text.length > 0 &&
+            kids.length === 0 &&
+            (name === 'LeanToken' || (typeof this.is_comment === 'function' && this.is_comment()))
+        ) {
+            head = this.text;
+        } else {
+            const deco = [this.superscript, this.subscript, this.modifier]
+                .filter((part) => part != null && part !== '')
+                .map(String);
+            if (deco.length) head = name + deco.join('');
+        }
+        const args = kids.map((child) => {
+            if (child == null) return null;
+            if (typeof child.toASTFeature === 'function') return child.toASTFeature();
+            return child;
+        });
+        return { head, args };
     }
 
     append($new, type) {
@@ -2472,6 +2528,19 @@ export class Lean extends IndentedNode {
                 node.parent.replace(node, new Ctor(node, caret, node.indent, level));
                 return caret;
             }
+        }
+        // A slice colon inside a Get index must wrap the whole application
+        // (`relu (i + 1 - l) : end`), not attach to the last argument.
+        // Application stack priority there is 18 and colon priority is 19, so
+        // the colon would otherwise become a child of the application and be
+        // serialized as a type ascription. Bubble the colon out instead.
+        // Leave `=>` (also priority 19) attached as before.
+        if (
+            Ctor === L.LeanColon &&
+            parent instanceof L.LeanArgsSpaceSeparated &&
+            Lean.isGetIndexApplication(parent)
+        ) {
+            return parent.push_binary(Ctor, skipBraceShortcut, script, opts);
         }
         if ((Ctor.input_priorities?.[script] ?? Ctor.input_priority) > parent.stack_priority) {
             const level = this.level;

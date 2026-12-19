@@ -1,0 +1,1 @@
+\begin{aligned} &504 + &601 \\ sum&\quad= &1105 \end{aligned}

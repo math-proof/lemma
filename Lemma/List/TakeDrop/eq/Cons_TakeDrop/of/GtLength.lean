@@ -22,10 +22,10 @@ private lemma main
     ·
       rw [GetTake.eq.Get.of.GtLengthTake]
     ·
-      rw [Add.comm (a := d)]
-      rw [Add_Add.eq.AddAdd]
+      exact congrArg (fun n => drop (i + 1) (take n s)) (by omega)
   ·
     simpa
 
 
 -- created on 2025-10-24
+-- updated on 2026-12-18

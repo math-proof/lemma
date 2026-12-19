@@ -1,3 +1,4 @@
+import Lemma.Matrix.Lt0SumExpGet
 import Def.Data.Tensor.Defs.Part4
 import Def.Type.Type
 import Def.Tensor.Tensor
@@ -9,32 +10,6 @@ import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDivBandPartExp
 open Matrix Hyperreal List
 open scoped Matrix Transpose
 
-
-private lemma window_sum_pos
-  [NeZero (l : ℕ)]
-  [NeZero (u : ℕ)]
-  {n : ℕ}
--- given
-  (A : ℝ ^ [n, n])
-  (i : Fin n) :
--- imply
-  0 < (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum := by
--- proof
-  rw [Function.sum, finsum_eq_sum_of_fintype]
-  refine Finset.sum_pos (fun _ _ => Real.exp_pos _) ?_
-  rw [Finset.univ_nonempty_iff]
-  refine ⟨⟨0, ?_⟩⟩
-  have hs : (⟨relu ((i : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((i : ℤ) + (u : ℤ)), 1⟩ : Slice) =
-      ⟨((i.val + 1 - l : ℕ) : ℤ), ((n ⊓ (i.val + u) : ℕ) : ℤ), 1⟩ := by
-    unfold relu
-    rw [Nat.cast_min, Nat.cast_add]
-    grind
-  rw [hs, LengthSlice.eq.SubMin]
-  simp
-  have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-  have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
-  have hi := i.isLt
-  omega
 
 private lemma band_keep
   [NeZero (l : ℕ)]
@@ -204,7 +179,7 @@ private lemma main
     simp only [HDiv.hDiv, Transpose.transpose, Function.transpose]
     rw [band_keep (l := l) (u := u) A.exp h₂]
     simp only [Matrix.exp, Exp.exp]
-    rw [hslice, Real.exp_sub, Real.exp_log (window_sum_pos (l := l) (u := u) A i)]
+    rw [hslice, Real.exp_sub, Real.exp_log (Matrix.Lt0SumExpGet (l := l) (u := u) A i)]
     simp only [HDiv.hDiv]
   have hlog := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _)
     ((XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j).trans
@@ -353,4 +328,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-17
+-- updated on 2026-12-18

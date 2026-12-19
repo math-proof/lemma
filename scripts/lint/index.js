@@ -128,6 +128,8 @@ export const RULES = {
     'fin-index-val': null,
     // not an AGENTS.md rule (user request): `f (x)` / `path (s)` -> drop the parens
     'paren-apparg': null,
+    // not an AGENTS.md rule (user request): `(x.exp).sum` -> `x.exp.sum`
+    'paren-redundant-proj': null,
     // not an AGENTS.md rule (user request): `(h : (T))` -> drop redundant parens around binder type
     'paren-redundant-type': null,
     // not an AGENTS.md rule (Body via Real / @js): ASCII Nat/Int/Rat/Real/Complex/Hyperreal in binder/ascription → Unicode
@@ -160,6 +162,10 @@ export const RULES = {
     'have-inline-once': Q.haveOnce,
     // not an AGENTS.md rule (Body via Tensor): lean.js/linter warning; message carries the reason
     'have-underscore': null,
+    // not an AGENTS.md rule (user request via Random): `have` inside `∧` -> move it outside the conjunction
+    'have-outside-and': null,
+    // not an AGENTS.md rule (user request via Random): `@f … _ …` -> named `(_ := _)` arguments
+    'named-args': null,
     'by-calc': Q.calc,
     'calc-start-underscore': Q.calc,
     // not an AGENTS.md rule: bare `calc`; every `_` step at calc+2 (enforced by the linter)

@@ -50,7 +50,7 @@ private lemma main
     𝔼[s, a : M θ](
       𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s[t], a[t]) • ψ (s t) (a t)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   intro _ _ _
@@ -186,4 +186,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-12-13
+-- updated on 2026-12-19

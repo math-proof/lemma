@@ -110,10 +110,9 @@ private lemma integral_phi_r_eq_Wkd
   let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, φ (s k ω) * r (k + j) ω ∂(M θ) =
     ∫ x, φ x * M.Wkd R θ j x ∂((M θ).map (s k)) := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₀ t) ω)).symm
   set s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω ↦ (ω t).2.1
@@ -233,10 +232,9 @@ private lemma main
     Expectation.condSigma (M θ) (fun ω i => r i ω) (s k)
       (fun integ => (γ ^ (id : ℕ → ℕ)) ⬝ᵥ integ[k:]) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   classical
   have hs : Measurable (s k) := Random.Measurable.of.All_Eq.snd.fst h₁ k
   have hrm : ∀ j, Measurable (r j) := fun j => Random.Measurable.of.All_Eq.fst h₁ j
@@ -424,4 +422,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-13
+-- updated on 2026-12-19

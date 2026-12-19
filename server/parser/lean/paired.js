@@ -942,20 +942,12 @@ export class LeanParenthesis extends LeanPairedGroup {
                 (signature instanceof L.LeanDeclarationEquations &&
                     signature.args?.[0] === p.parent))
         ) return false;
-        // Slice bounds `a[(lo : ℕ):(hi : ℕ)]` and `a[lo:(hi : ℕ):step]`
-        // nest three-part colons as `((lo:hi):step)`. Direct endpoints in the
-        // slice colon chain can drop their redundant `: ℕ`; binders and
-        // `.toNat` receivers were already excluded above.
-        if (
-            p instanceof L.LeanColon &&
-            arg.rhs instanceof L.LeanToken &&
-            arg.rhs.text === 'ℕ'
-        ) {
+        // A three-part slice nests its first two bounds in the left colon.
+        if (p instanceof L.LeanColon) {
             let slice = p;
             while (slice.parent instanceof L.LeanColon && slice.parent.lhs === slice)
                 slice = slice.parent;
-            if (slice.parent instanceof L.LeanGet && slice.parent.rhs === slice)
-                return true;
+            if (slice.isSliceIndex()) return true;
         }
         // Term cast `(e : T)` in expression position: show only `e` (any T — token or
         // structured). This covers `(e : T).method` and a function argument `f (e : T)`.

@@ -29,10 +29,9 @@ private lemma cond_r_W
   ∫ ω, r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}] =
     ∫ z, M.Kf θ (fun z => clip z.1 (-R) R) k z ∂(M.stageK θ sₜ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hf : StronglyMeasurable (fun z : ℝ × 𝒮 × 𝒜 => clip z.1 (-R) R) := by
     unfold clip
     exact ((measurable_fst.max measurable_const).min measurable_const).stronglyMeasurable
@@ -79,7 +78,7 @@ private lemma main
   ∑' k, γ ^ k • fderiv ℝ (fun θ => ∫ ω, r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}]) θ =
     fderiv ℝ (fun θ => M.V θ γ t sₜ) θ := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   obtain ⟨Cg, hCgbound⟩ := id h₃
   have h₅le : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg := fun x => hCgbound ⟨x, rfl⟩
   have h₃grad := h₃
@@ -104,4 +103,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-13
+-- updated on 2026-12-19

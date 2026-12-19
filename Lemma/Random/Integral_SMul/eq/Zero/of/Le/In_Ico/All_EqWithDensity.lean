@@ -57,7 +57,7 @@ private lemma main
   ∫ ω, (r (n + 1) ω + γ * M.V θ γ (n + 1 + 1) (s (n + 1 + 1) ω) - M.V θ γ (n + 1) (s (n + 1) ω)) *
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   classical
@@ -320,4 +320,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

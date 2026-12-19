@@ -189,10 +189,9 @@ private lemma integral_mul_return_eq_Qf
         γ * ∫ y, M.V0 R θ γ y ∂(M.trans (s t ω, a t ω))) *
       c (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hs : Measurable (s t) := Random.Measurable.of.All_Eq.snd.fst h₁ t
   have ha : Measurable (a t) := Random.Measurable.of.All_Eq.snd.snd h₁ t
   have hr : ∀ k, Measurable (r k) := fun k => Random.Measurable.of.All_Eq.fst h₁ k
@@ -568,10 +567,9 @@ private lemma integral_smul_return_eq_Qf
         γ * ∫ y, M.V0 R θ γ y ∂(M.trans (s t ω, a t ω))) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   set Qf : 𝒮 → 𝒜 → ℝ := fun y u =>
     M.rkd R y u + γ * ∫ z, M.V0 R θ γ z ∂(M.trans (y, u))
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
@@ -705,7 +703,7 @@ private lemma integral_return_smul_eq_cond
     ∫ ω, (𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = s t ω ∧ a t = a t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   classical
@@ -989,7 +987,7 @@ private lemma main
     𝔼[s, a : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ fun t ↦
       Q θ t (s t) (a t) • ∇[θ] Real.log (M.prob θ (s t) (a t))) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   obtain ⟨Ms, hMsb⟩ := id hMs
@@ -1303,4 +1301,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-12-13
+-- updated on 2026-12-19

@@ -29,6 +29,7 @@ import { javascript } from "@codemirror/lang-javascript";
 import { html } from "@codemirror/lang-html";
 import { sql } from "@codemirror/lang-sql";
 import { markdown } from "@codemirror/lang-markdown";
+import { python } from "@codemirror/legacy-modes/mode/python";
 import { shell } from "@codemirror/legacy-modes/mode/shell";
 import { leanMode } from "../js/codemirror-lean.js";
 import { leanLatexCompletionSource } from "../js/leanLatexHints.js";
@@ -38,8 +39,9 @@ import { VSCodeSearchPanel, registerSearchView, unregisterSearchView } from "../
 const EMPTY = {};
 
 /* Language by file extension. .vue is highlighted as HTML (Markup + embedded
-   <script>/<style>), .sh/.lean via CodeMirror StreamLanguage modes. */
+   <script>/<style>), .py/.sh/.lean via CodeMirror StreamLanguage modes. */
 const leanLanguage = StreamLanguage.define(leanMode);
+const pythonLanguage = StreamLanguage.define(python);
 const shellLanguage = StreamLanguage.define(shell);
 
 function isLeanPath(path) {
@@ -51,6 +53,7 @@ function languageFor(path) {
   if (p.endsWith('.vue')) return html();
   if (isLeanPath(p)) return leanLanguage;
   if (p.endsWith('.js') || p.endsWith('.mjs') || p.endsWith('.cjs')) return javascript();
+  if (p.endsWith('.py')) return pythonLanguage;
   if (p.endsWith('.sh') || p.endsWith('.bash')) return shellLanguage;
   if (p.endsWith('.sql')) return sql();
   if (p.endsWith('.md') || p.endsWith('.markdown')) return markdown();

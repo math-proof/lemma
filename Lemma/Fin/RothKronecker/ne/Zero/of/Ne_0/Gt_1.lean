@@ -2,9 +2,9 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.RothKronecker.eq.Sum_Monomial
-public import Lemma.Fin.Eq.of.EqRothKroneckerEncode.All_Lt.All_Lt.Gt_1
+public import Lemma.Vector.Eq.Eq_RothKroneckerEncode.All_Lt.All_Lt.Lt1
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin Vector
 public section
 
 
@@ -37,7 +37,7 @@ private lemma main
         apply Finsupp.ext
         intro h
         exact congrFun
-          (Eq.of.EqRothKroneckerEncode.All_Lt.All_Lt.Gt_1
+          (Eq.Eq_RothKroneckerEncode.All_Lt.All_Lt.Lt1
             hD (hb j hj) (hb i hi) heq) h
       simp [henc]
     ·

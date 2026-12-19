@@ -148,7 +148,7 @@ public import Lemma.Fin.Eq1AndEq0AndEq1.of.Eq0.Ne0.IsSymm.Nondegenerate
 public import Lemma.Submodule.OfEq.eq.M.of.Eq
 public import Lemma.Submodule.Any_EqMapToLinearMap.of.FinrankK
 public import Lemma.Fin.EqLinearEquivToGLV_GlvToLinearEquiv
-public import Theorem.Int.OrthogonalSum.eq.Add
+public import Lemma.Int.OrthogonalSum.eq.Add
 public import Lemma.Fin.IsGlobalIsometry
 public import Theorem.Submodule.Any_LeAndDisjointAndEq.of.Le
 public import Lemma.Submodule.NondegenerateRestrict.is.IsCompl_OrthogonalBilinForm.of.IsRefl
@@ -160,7 +160,7 @@ public import Theorem.Submodule.Any_All_EqMapSpacesSpacesAndAll_EqMapSpacesSpace
 public import Lemma.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceIso.IsNondegenerate'
 public import Lemma.Fin.Eq.of.Ne_0.All_Eq
 public import Lemma.Nat.BorelInLabelPreserving
-public import Theorem.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
+public import Lemma.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
 public import Lemma.Int.Basis.of.Basis
 public import Theorem.Int.InjectiveAlgHomOmega
 public import Theorem.Finsupp.LambdaLift.eq.SMul
@@ -199,7 +199,7 @@ public import Theorem.Fin.SpacesVal.lt.SpacesAddVal1.of.IsStrictFlag
 public import Lemma.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.SchreierCell_0.eq.SpacesSubVal1.of.GtVal_0
 public import Lemma.Equiv.Any_Lt.Ne_1
-public import Theorem.Nat.TopologicalGroupProp
+public import Lemma.Nat.TopologicalGroupProp
 public import Lemma.Fin.EqValMkGL2.of.DetMatrix.ne.Zero
 public import Theorem.Nat.IsInO
 public import Lemma.Fin.Form.eq.Mul_Form

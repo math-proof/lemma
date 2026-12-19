@@ -47,10 +47,9 @@ private lemma main
       M.V0 R θ γ (s (t + k) ω))) •
         fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   classical
   obtain ⟨B, hBd⟩ : ∃ B : ℝ, ∀ x, |M.V0 R θ γ x| ≤ B :=
     ⟨(1 - γ)⁻¹ * |R|, fun x => by
@@ -145,4 +144,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

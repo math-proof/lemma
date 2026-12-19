@@ -33,7 +33,7 @@ const INFIX = {
   Eq: { op: '=', prec: 50, assoc: 'none' },
   XEq: { op: '≈', prec: 50, assoc: 'none' },
   Ne: { op: '≠', prec: 50, assoc: 'none' },
-  SEq: { op: '≃', prec: 50, assoc: 'none' },
+  Simeq: { op: '≃', prec: 50, assoc: 'none' },
   Indep: { op: '⟂ᵢ', prec: 50, assoc: 'none' },
   MulVec: { op: '*ᵥ', prec: 73, assoc: 'none' },
   VecMul: { op: 'ᵥ*', prec: 73, assoc: 'none' },
@@ -337,7 +337,8 @@ function infix(json) {
     const body = rest.map((part) => logical && part.prec < CALL ? `(${part.text})` : part.text).join(', ');
     return { text: `${binder} ${dom.text}, ${body}`, prec: binderPrec };
   }
-  if (binder && children.length === 1) return { text: `${binder} ${children[0].text}`, prec: binderPrec };
+  // `v.sum` is `{Sum: [v]}`, a projection. `∑ binder, body` is the two-argument form.
+  if (binder && children.length === 1 && head !== 'Sum') return { text: `${binder} ${children[0].text}`, prec: binderPrec };
   // Plain application is Lean juxtaposition. A nested application is an
   // argument, so it is parenthesized (`Reindex (FinSumFinEquiv …) …`).
   // A bare constant stays an atom (`f g`, not `f (g)`).

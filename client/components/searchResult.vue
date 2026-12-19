@@ -442,7 +442,7 @@ function searchQuery(vm, offset, mode) {
 	if (vm.regularExpression)
 		kwargs.regularExpression = 'on';
 	kwargs.mode = mode || vm.mode || 'lean';
-	if (kwargs.mode == 'lean' && vm.section)
+	if ((kwargs.mode == 'lean' || kwargs.mode == 'latex') && vm.section)
 		kwargs.section = vm.section;
 	if (replacement)
 		kwargs.replacement = replacement.encodeURI();

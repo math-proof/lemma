@@ -69,7 +69,7 @@ const self = new Vue({
 		href() {
 			var {line, module, section, lemmaId, latexId} = this.data;
 			var href = `?lemma=${module}`;
-			if (this.searchMode == 'nlp')
+			if (this.searchMode == 'nlp' || this.searchMode == 'path')
 				return href;
 			if (section && lemmaId != null && latexId != null)
 				href += `#${lemmaId}:${section}:${latexId}`;

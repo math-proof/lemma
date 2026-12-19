@@ -2,7 +2,7 @@ module
 public import Class.v1.Atlas.GeometryOfManifolds.code.AdvancedKahler.Part11
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahler
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AdvancedKahlerMathlib
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.AlmostComplexManifolds
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.AlmostComplexManifolds
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.ArnoldConjecture
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ChernClassProperties
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.CohomologyIsomorphismConcrete
@@ -20,7 +20,7 @@ public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityBri
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EllipticRegularityConcrete
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EuclideanDFS
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.EuclideanSymplectic
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.FourManifoldsSW
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.FourManifoldsSW
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.GaugeAction
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HamiltonianVectorFields
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.HodgeRepresentative
@@ -32,7 +32,7 @@ public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.LefschetzPencils
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ManifoldDFS
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.ManifoldIntegration
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.MatrixGroupIntersections
-public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
+public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.MoserDarboux
 public import Theorem.Real.Atlas.v1.GeometryOfManifolds.code.NijenhuisGoals
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PolynomialDFS
 public import Lemma.Real.Atlas.v1.GeometryOfManifolds.code.PontrjaginObstructions

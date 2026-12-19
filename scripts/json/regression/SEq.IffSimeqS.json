@@ -1,23 +1,23 @@
 {
   "lean": "a ≃ b ↔ b ≃ a",
   "regex": [
-    "IffSEqS__",
-    "Iff(SEq__)(SEq__)"
+    "IffSimeqS__",
+    "Iff(Simeq__)(Simeq__)"
   ],
   "suggestion": [
-    "IffSEqS",
-    "Iff_SEq"
+    "IffSimeqS",
+    "Iff_Simeq"
   ],
   "json": {
     "Iff": [
       {
-        "SEq": [
+        "Simeq": [
           "$1",
           "$2"
         ]
       },
       {
-        "SEq": [
+        "Simeq": [
           "$2",
           "$1"
         ]

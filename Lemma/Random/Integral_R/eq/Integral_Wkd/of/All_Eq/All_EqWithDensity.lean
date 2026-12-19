@@ -183,10 +183,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, r t ω ∂(M θ) = ∫ x, M.Wkd R θ t x ∂(M.init : Measure _) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₀ t) ω)).symm
   set r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω ↦ (ω t).1
@@ -230,4 +229,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

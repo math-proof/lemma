@@ -2,7 +2,7 @@
 /**
  * Lean AST / echo regression test over the Random lemma corpus.
  *
- * For every non-echo *.lean under <root>/<dir> (default: Lemma/Random):
+ * For every non-echo *.lean under <root>/Lemma/Random:
  *   1. JS parse + "Echo line assertion" internal-error check (fast, no `lake`).
  *      This is the default and the only phase that runs: it needs no
  *      CPU/memory heavy Lean compilation.
@@ -78,7 +78,6 @@ function parseArgs(argv) {
     const next = () => argv[++i];
     switch (a) {
       case '--root': args.root = path.resolve(next()); break;
-      case '--dir': args.dir = next(); break;
       case '--limit': args.limit = parseInt(next(), 10) || 0; break;
       case '--concurrency':
       case '-j': args.concurrency = parseInt(next(), 10) || 8; break;
@@ -109,7 +108,6 @@ function printHelp() {
 
 Options:
   --root DIR          Repo root (default: this repo)
-  --dir REL           Directory to scan, relative to root (default: Lemma/Random)
   --limit N           Only test the first N files (fast validation)
   -j, --concurrency N Parallel lake workers (default: 8)
   --build             Compile the original sources with Lean (heavy; off by default)

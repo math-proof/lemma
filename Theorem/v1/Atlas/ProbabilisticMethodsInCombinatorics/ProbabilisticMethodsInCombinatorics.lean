@@ -36,7 +36,7 @@ public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.C
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter4.Triangles
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter5.Discrepancy
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter5.Hajos
-public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.DirectedCycles
+public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.DirectedCycles
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.HypergraphColoring
 public import Theorem.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.HypergraphColoring2
 public import Lemma.Finset.Atlas.v1.ProbabilisticMethodsInCombinatorics.code.Chapter6.IndependentTransversal

@@ -1,0 +1,4 @@
+\begin{align*}
+471 - 687 &= -216 \\
+&= \boxed{-216}.
+\end{align*}

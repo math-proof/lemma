@@ -1,40 +1,35 @@
-import Mathlib
-import Initialize.Tactic.Attr.Basic
-import Def.v1.Atlas.DifferentialAnalysis.code.TemperedDistributions
+module
+public import Initialize.Tactic.Attr.Basic
+public import Def.v1.Atlas.DifferentialAnalysis.code.TemperedDistributions
+set_option backward.privateInPublic true
+set_option backward.privateInPublic.warn false
 open SchwartzMap MeasureTheory ContinuousLinearMap TemperedDistributions
-open scoped SchwartzMap ENNReal NNReal LineDeriv
-open scoped ContDiff
+open scoped SchwartzMap ENNReal NNReal LineDeriv ContDiff
 open Distribution TemperedDistribution MeasureTheory.Measure Filter Topology
 
-
-namespace TemperedDistributions
 
 /--
 [continuous_of_seminorm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma continuous_of_seminorm_bound
+private lemma main
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   {u : 𝓢(E, ℂ) →ₗ[ℂ] ℂ}
 -- given
-  (hbound : ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ)) :
+  (h : ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ)) :
 -- imply
   Continuous u :=
 -- proof
-  (schwartz_withSeminorms ℂ E ℂ).continuous_normedSpace_rng ℂ u hbound
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  (schwartz_withSeminorms ℂ E ℂ).continuous_normedSpace_rng ℂ u h
 
 /--
 [seminorm_bound_of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma seminorm_bound_of_continuous
+private lemma seminorm_bound_of_continuous_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -49,15 +44,11 @@ lemma seminorm_bound_of_continuous
   obtain ⟨s, C, _, hle⟩ := Seminorm.bound_of_continuous (schwartz_withSeminorms ℂ E ℂ) _ hcont
   exact ⟨s, C, hle⟩
 
-end TemperedDistributions
-
-namespace TemperedDistributions
-
 /--
 [continuous_iff_seminorm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma continuous_iff_seminorm_bound
+private lemma continuous_iff_seminorm_bound_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -67,19 +58,18 @@ lemma continuous_iff_seminorm_bound
   Continuous u ↔ ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ) := by
 -- proof
   constructor
-  · intro hcont
-    exact seminorm_bound_of_continuous ⟨u, hcont⟩
-  · exact continuous_of_seminorm_bound u
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  ·
+    intro hcont
+    exact seminorm_bound_of_continuous_path (F := F) (u := ⟨u, hcont⟩)
+  ·
+    intro h
+    exact main (F := F) (u := u) h
 
 /--
 [distribDerivCLM_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma distribDerivCLM_apply
+private lemma distribDerivCLM_apply_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -88,19 +78,15 @@ lemma distribDerivCLM_apply
   {u : 𝓢'(E, F)}
   {φ : 𝓢(E, ℂ)} :
 -- imply
-  distribDerivCLM m u φ = u (-(∂_{m} φ)) :=
+  distribDerivCLM m u φ = u (-LineDeriv.lineDerivOp m φ) :=
 -- proof
   TemperedDistribution.lineDerivOp_apply_apply u φ m
-
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [distribMulCLM_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma distribMulCLM_apply
+private lemma distribMulCLM_apply_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -112,18 +98,12 @@ lemma distribMulCLM_apply
   distribMulCLM g u φ = u (SchwartzMap.smulLeftCLM ℂ g φ) :=
 -- proof
   TemperedDistribution.smulLeftCLM_apply_apply g u φ
-section Lemma71
-open scoped ContDiff
-
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [schwartz_iff_oneAddNorm_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma schwartz_iff_oneAddNorm_decay
+private lemma schwartz_iff_oneAddNorm_decay_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -132,39 +112,36 @@ lemma schwartz_iff_oneAddNorm_decay
   [NormedSpace ℝ G]
   {f : E → G}
 -- given
-  (hsmooth : ContDiff ℝ ∞ f) :
+  (h : ContDiff ℝ ∞ f) :
 -- imply
   (∀ k n : ℕ, ∃ C : ℝ, ∀ x, ‖x‖ ^ k * ‖iteratedFDeriv ℝ n f x‖ ≤ C) ↔ (∀ k n : ℕ, ∃ C : ℝ, ∀ x, (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n f x‖ ≤ C) := by
 -- proof
   constructor
-  · intro hdecay k n
-    let g : 𝓢(E, G) := ⟨f, hsmooth, hdecay⟩
-    use 2 ^ k * (Finset.Iic ((k, n) : ℕ × ℕ)).sup
-      (fun m => SchwartzMap.seminorm ℝ m.1 m.2) g
+  ·
+    intro hdecay k n
+    let g : 𝓢(E, G) := ⟨f, h, hdecay⟩
+    let C := 2 ^ k * (Finset.Iic ((k, n) : ℕ × ℕ)).sup (fun m => SchwartzMap.seminorm ℝ m.1 m.2) g
+    use C
     intro x
-    have := SchwartzMap.one_add_le_sup_seminorm_apply
-      (𝕜 := ℝ) (m := (k, n)) le_rfl le_rfl g x
-    simpa using this
-  · intro hdecay k n
+    trans (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n f x‖
+    · gcongr
+    · exact SchwartzMap.one_add_le_sup_seminorm_apply (𝕜 := ℝ) (m := (k, n)) le_rfl le_rfl g x
+  ·
+    intro hdecay k n
     obtain ⟨C, hC⟩ := hdecay k n
     exact ⟨C, fun x => le_trans (by gcongr; linarith [norm_nonneg x]) (hC x)⟩
-
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [SchwartzMap.seminorm_derivCLM_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma SchwartzMap.seminorm_derivCLM_le
+private lemma seminorm_derivCLM_le_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   [NormedAddCommGroup G]
   [NormedSpace ℝ G]
-  {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedSpace 𝕜 G]
   [SMulCommClass ℝ 𝕜 G]
@@ -176,80 +153,65 @@ lemma SchwartzMap.seminorm_derivCLM_le
   apply SchwartzMap.seminorm_le_bound 𝕜 k n _ (by positivity)
   intro x
   have h : (SchwartzMap.derivCLM 𝕜 G f : ℝ → G) = deriv f := by ext; rfl
-  rw [h, norm_iteratedFDeriv_eq_norm_iteratedDeriv, ← iteratedDeriv_succ',
-    ← norm_iteratedFDeriv_eq_norm_iteratedDeriv]
-  exact SchwartzMap.le_seminorm 𝕜 k (n + 1) f x
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  simpa only [h, norm_iteratedFDeriv_eq_norm_iteratedDeriv, ← iteratedDeriv_succ'] using SchwartzMap.le_seminorm 𝕜 k (n + 1) f x
 
 /--
 [SchwartzMap.derivCLM_pow_eq_iterate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma SchwartzMap.derivCLM_pow_eq_iterate
+private lemma derivCLM_pow_eq_iterate_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   [NormedAddCommGroup G]
   [NormedSpace ℝ G]
-  {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedSpace 𝕜 G]
   [SMulCommClass ℝ 𝕜 G]
   {m : ℕ}
   {f : 𝓢(ℝ, G)} :
 -- imply
-  ((SchwartzMap.derivCLM 𝕜 G) ^ m) f = ((SchwartzMap.derivCLM 𝕜 G) : 𝓢(ℝ, G) → 𝓢(ℝ, G))^[m] f := by
+  (SchwartzMap.derivCLM 𝕜 G ^ m) f = (SchwartzMap.derivCLM 𝕜 G : 𝓢(ℝ, G) → 𝓢(ℝ, G))^[m] f := by
 -- proof
   induction m generalizing f with
   | zero => simp [Function.iterate_zero]
   | succ n ih =>
-    rw [pow_succ, ContinuousLinearMap.mul_apply, Function.iterate_succ, Function.comp, ih]
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+    rw [pow_succ, mul_apply_eq_comp, Function.iterate_succ, Function.comp, ih]
 
 /--
 [monomial_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma monomial_hasTemperateGrowth
+private lemma monomial_hasTemperateGrowth_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   [NormedAddCommGroup G]
   [NormedSpace ℝ G]
-  {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedSpace 𝕜 G]
   [SMulCommClass ℝ 𝕜 G]
   {α : ℕ} :
 -- imply
-  (fun (x : ℝ) => x ^ α).HasTemperateGrowth := by
+  (fun x : ℝ => x ^ α).HasTemperateGrowth := by
 -- proof
-fun_prop
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  have h : ((fun x : ℝ => x) : ℝ → ℝ).HasTemperateGrowth :=
+    Function.HasTemperateGrowth.id'
+  convert h.pow α using 1
 
 /--
 [seminorm_bound_of_continuous_linearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma seminorm_bound_of_continuous_linearMap
+private lemma seminorm_bound_of_continuous_linearMap_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   [NormedAddCommGroup G]
   [NormedSpace ℝ G]
-  {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedSpace 𝕜 G]
   [SMulCommClass ℝ 𝕜 G]
@@ -258,55 +220,40 @@ lemma seminorm_bound_of_continuous_linearMap
   Seminorm.IsBounded (schwartzSeminormFamily 𝕜 E G) (schwartzSeminormFamily 𝕜 E G) T.toLinearMap := by
 -- proof
   intro m
-  have hcont : Continuous ((schwartzSeminormFamily 𝕜 E G m).comp T.toLinearMap) := by
-    exact (schwartz_withSeminorms 𝕜 E G).continuous_seminorm m |>.comp T.continuous
+  have hcont : Continuous ((schwartzSeminormFamily 𝕜 E G m).comp T.toLinearMap) :=
+    (schwartz_withSeminorms 𝕜 E G).continuous_seminorm m |>.comp T.continuous
   obtain ⟨s, C, _, hle⟩ :=
     Seminorm.bound_of_continuous (schwartz_withSeminorms 𝕜 E G) _ hcont
   exact ⟨s, C, hle⟩
-
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [continuous_of_seminorm_bound_linearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma continuous_of_seminorm_bound_linearMap
+private lemma continuous_of_seminorm_bound_linearMap_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
   [NormedSpace ℂ F]
   [NormedAddCommGroup G]
   [NormedSpace ℝ G]
-  {𝕜 : Type*}
   [RCLike 𝕜]
   [NormedSpace 𝕜 G]
   [SMulCommClass ℝ 𝕜 G]
   {T : 𝓢(E, G) →ₗ[𝕜] 𝓢(E, G)}
 -- given
-  (hbound : Seminorm.IsBounded (schwartzSeminormFamily 𝕜 E G) (schwartzSeminormFamily 𝕜 E G) T) :
+  (h : Seminorm.IsBounded (schwartzSeminormFamily 𝕜 E G) (schwartzSeminormFamily 𝕜 E G) T) :
 -- imply
   Continuous T :=
 -- proof
   WithSeminorms.continuous_of_isBounded
-    (schwartz_withSeminorms 𝕜 E G) (schwartz_withSeminorms 𝕜 E G) T hbound
-section DsupportSchwartz
-open scoped ContDiff
-open Distribution TemperedDistribution MeasureTheory.Measure Filter Topology
-variable [FiniteDimensional ℝ E] [MeasureSpace E] [BorelSpace E]
-  [SecondCountableTopology E] [(volume : Measure E).IsAddHaarMeasure]
-  [CompleteSpace F]
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+    (schwartz_withSeminorms 𝕜 E G) (schwartz_withSeminorms 𝕜 E G) T h
 
 /--
 [dsupport_schwartz_subset_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma dsupport_schwartz_subset_tsupport
+private lemma dsupport_schwartz_subset_tsupport_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -314,32 +261,32 @@ lemma dsupport_schwartz_subset_tsupport
   [FiniteDimensional ℝ E]
   [MeasureSpace E]
   [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
   {ψ : 𝓢(E, F)} :
 -- imply
   Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) ⊆ tsupport (⇑ψ) := by
 -- proof
+  classical
   rw [← Set.compl_subset_compl]
   intro p hp
   rw [Set.mem_compl_iff] at hp
   rw [Set.mem_compl_iff, Distribution.notMem_dsupport_iff]
   refine ⟨(tsupport (⇑ψ))ᶜ, ?_, isOpen_compl_iff.mpr (isClosed_tsupport _), ?_⟩
-  · intro φ hφ
+  ·
+    intro φ hφ
     simp only [toTemperedDistributionCLM_apply_apply]
     exact integral_eq_zero_of_ae (Eventually.of_forall fun x => by
-      by_cases hx : x ∈ tsupport (⇑φ)
+      obtain hx | hx := Classical.em (x ∈ tsupport (⇑φ))
       · simp [image_eq_zero_of_notMem_tsupport (hφ hx)]
       · simp [image_eq_zero_of_notMem_tsupport hx])
   · exact Set.mem_compl hp
-
-end TemperedDistributions
-
-namespace TemperedDistributions
 
 /--
 [support_subset_dsupport_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma support_subset_dsupport_schwartz
+private lemma support_subset_dsupport_schwartz_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -347,6 +294,8 @@ lemma support_subset_dsupport_schwartz
   [FiniteDimensional ℝ E]
   [MeasureSpace E]
   [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
   {ψ : 𝓢(E, F)} :
 -- imply
   Function.support (⇑ψ) ⊆ Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) := by
@@ -356,7 +305,7 @@ lemma support_subset_dsupport_schwartz
   rw [Set.mem_compl_iff, Distribution.notMem_dsupport_iff] at hp
   obtain ⟨U, hU_van, hU_open, hp_mem⟩ := hp
   rw [Set.mem_compl_iff, Function.mem_support, not_not]
-  have h_test : ∀ (g : E → ℝ), ContDiff ℝ ∞ g → HasCompactSupport g →
+  have h_test : ∀ g : E → ℝ, ContDiff ℝ ∞ g → HasCompactSupport g →
     tsupport g ⊆ U → ∫ x, g x • ψ x = 0 := by
     intro g hg_diff hg_cpt hg_tsup
     have hg_cpt' : HasCompactSupport (Complex.ofRealCLM ∘ g) := hg_cpt.comp_left rfl
@@ -377,24 +326,17 @@ lemma support_subset_dsupport_schwartz
   have hψ_loc_int : LocallyIntegrableOn (⇑ψ) U :=
     ψ.continuous.continuousOn.locallyIntegrableOn hU_open.measurableSet
   have h_ae_zero := hU_open.ae_eq_zero_of_integral_contDiff_smul_eq_zero hψ_loc_int h_test
-  have h_ae_restrict : (⇑ψ) =ᵐ[volume.restrict U] (0 : E → F) := by
-    rw [EventuallyEq, ae_restrict_iff' hU_open.measurableSet]
-    filter_upwards [h_ae_zero] with x hx hxU
-    exact hx hxU
-  have h_eqOn : Set.EqOn (⇑ψ) 0 U :=
-    eqOn_open_of_ae_eq h_ae_restrict hU_open
-      ψ.continuous.continuousOn continuous_const.continuousOn
-  exact h_eqOn hp_mem
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  refine eqOn_open_of_ae_eq (μ := volume) ?_ hU_open
+    ψ.continuous.continuousOn continuous_const.continuousOn hp_mem
+  rw [EventuallyEq, ae_restrict_iff' hU_open.measurableSet]
+  filter_upwards [h_ae_zero] with x hx hxU
+  exact hx hxU
 
 /--
 [dsupport_schwartz_eq_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma dsupport_schwartz_eq_tsupport
+private lemma dsupport_schwartz_eq_tsupport_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -402,24 +344,24 @@ lemma dsupport_schwartz_eq_tsupport
   [FiniteDimensional ℝ E]
   [MeasureSpace E]
   [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
   {ψ : 𝓢(E, F)} :
 -- imply
   Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) = tsupport (⇑ψ) := by
 -- proof
   apply Set.Subset.antisymm
-  · exact dsupport_schwartz_subset_tsupport ψ
-  · exact Distribution.isClosed_dsupport.closure_subset_iff.mpr
-    (support_subset_dsupport_schwartz ψ)
-
-end TemperedDistributions
-
-namespace TemperedDistributions
+  ·
+    exact dsupport_schwartz_subset_tsupport_path (ψ := ψ)
+  ·
+    exact Distribution.isClosed_dsupport.closure_subset_iff.mpr
+      (support_subset_dsupport_schwartz_path (ψ := ψ))
 
 /--
 [dsupport_closed_and_eq_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
 -/
 @[path]
-lemma dsupport_closed_and_eq_tsupport
+private lemma dsupport_closed_and_eq_tsupport_path
   [NormedAddCommGroup E]
   [NormedSpace ℝ E]
   [NormedAddCommGroup F]
@@ -427,14 +369,285 @@ lemma dsupport_closed_and_eq_tsupport
   [FiniteDimensional ℝ E]
   [MeasureSpace E]
   [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
   {u : 𝓢'(E, F)}
   {ψ : 𝓢(E, F)} :
 -- imply
   IsClosed (Distribution.dsupport u) ∧ Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) = tsupport (⇑ψ) :=
 -- proof
-  ⟨Distribution.isClosed_dsupport, dsupport_schwartz_eq_tsupport ψ⟩
-end TemperedDistributions
+  ⟨Distribution.isClosed_dsupport, dsupport_schwartz_eq_tsupport_path (ψ := ψ)⟩
 
+/--
+[continuous_of_seminorm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.continuous_of_seminorm_bound
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  {u : 𝓢(E, ℂ) →ₗ[ℂ] ℂ}
+-- given
+  (h : ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ)) :
+-- imply
+  Continuous u :=
+-- proof
+  main (F := F) (u := u) h
+
+/--
+[seminorm_bound_of_continuous](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.seminorm_bound_of_continuous
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  {u : 𝓢(E, ℂ) →L[ℂ] ℂ} :
+-- imply
+  ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u.toLinearMap ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ) :=
+-- proof
+  seminorm_bound_of_continuous_path (F := F) (u := u)
+
+/--
+[continuous_iff_seminorm_bound](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.continuous_iff_seminorm_bound
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  {u : 𝓢(E, ℂ) →ₗ[ℂ] ℂ} :
+-- imply
+  Continuous u ↔ ∃ (s : Finset (ℕ × ℕ)) (C : NNReal), (normSeminorm ℂ ℂ).comp u ≤ C • s.sup (schwartzSeminormFamily ℂ E ℂ) :=
+-- proof
+  continuous_iff_seminorm_bound_path (F := F) (u := u)
+
+/--
+[distribDerivCLM_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.distribDerivCLM_apply
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  {m : E}
+  {u : 𝓢'(E, F)}
+  {φ : 𝓢(E, ℂ)} :
+-- imply
+  distribDerivCLM m u φ = u (-LineDeriv.lineDerivOp m φ) :=
+-- proof
+  distribDerivCLM_apply_path (m := m) (u := u) (φ := φ)
+
+/--
+[distribMulCLM_apply](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.distribMulCLM_apply
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  {g : E → ℂ}
+  {u : 𝓢'(E, F)}
+  {φ : 𝓢(E, ℂ)} :
+-- imply
+  distribMulCLM g u φ = u (SchwartzMap.smulLeftCLM ℂ g φ) :=
+-- proof
+  distribMulCLM_apply_path (g := g) (u := u) (φ := φ)
+
+/--
+[schwartz_iff_oneAddNorm_decay](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.schwartz_iff_oneAddNorm_decay
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  {f : E → G}
+-- given
+  (h : ContDiff ℝ ∞ f) :
+-- imply
+  (∀ k n : ℕ, ∃ C : ℝ, ∀ x, ‖x‖ ^ k * ‖iteratedFDeriv ℝ n f x‖ ≤ C) ↔ (∀ k n : ℕ, ∃ C : ℝ, ∀ x, (1 + ‖x‖) ^ k * ‖iteratedFDeriv ℝ n f x‖ ≤ C) :=
+-- proof
+  schwartz_iff_oneAddNorm_decay_path (F := F) (f := f) h
+
+/--
+[SchwartzMap.seminorm_derivCLM_le](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.SchwartzMap.seminorm_derivCLM_le
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  [RCLike 𝕜]
+  [NormedSpace 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G]
+  {k n : ℕ}
+  {f : 𝓢(ℝ, G)} :
+-- imply
+  SchwartzMap.seminorm 𝕜 k n (SchwartzMap.derivCLM 𝕜 G f) ≤ SchwartzMap.seminorm 𝕜 k (n + 1) f :=
+-- proof
+  seminorm_derivCLM_le_path (E := E) (F := F) (𝕜 := 𝕜) (k := k) (n := n) (f := f)
+
+/--
+[SchwartzMap.derivCLM_pow_eq_iterate](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.SchwartzMap.derivCLM_pow_eq_iterate
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  [RCLike 𝕜]
+  [NormedSpace 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G]
+  {m : ℕ}
+  {f : 𝓢(ℝ, G)} :
+-- imply
+  (SchwartzMap.derivCLM 𝕜 G ^ m) f = (SchwartzMap.derivCLM 𝕜 G : 𝓢(ℝ, G) → 𝓢(ℝ, G))^[m] f :=
+-- proof
+  derivCLM_pow_eq_iterate_path (E := E) (F := F) (𝕜 := 𝕜) (m := m) (f := f)
+
+/--
+[monomial_hasTemperateGrowth](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.monomial_hasTemperateGrowth
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  [RCLike 𝕜]
+  [NormedSpace 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G]
+  {α : ℕ} :
+-- imply
+  (fun x : ℝ => x ^ α).HasTemperateGrowth :=
+-- proof
+  monomial_hasTemperateGrowth_path (E := E) (F := F) (G := G) (𝕜 := 𝕜) (α := α)
+
+/--
+[seminorm_bound_of_continuous_linearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.seminorm_bound_of_continuous_linearMap
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  [RCLike 𝕜]
+  [NormedSpace 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G]
+  {T : 𝓢(E, G) →L[𝕜] 𝓢(E, G)} :
+-- imply
+  Seminorm.IsBounded (schwartzSeminormFamily 𝕜 E G) (schwartzSeminormFamily 𝕜 E G) T.toLinearMap :=
+-- proof
+  seminorm_bound_of_continuous_linearMap_path (E := E) (F := F) (G := G) (𝕜 := 𝕜) (T := T)
+
+/--
+[continuous_of_seminorm_bound_linearMap](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.continuous_of_seminorm_bound_linearMap
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [NormedAddCommGroup G]
+  [NormedSpace ℝ G]
+  [RCLike 𝕜]
+  [NormedSpace 𝕜 G]
+  [SMulCommClass ℝ 𝕜 G]
+  {T : 𝓢(E, G) →ₗ[𝕜] 𝓢(E, G)}
+-- given
+  (h : Seminorm.IsBounded (schwartzSeminormFamily 𝕜 E G) (schwartzSeminormFamily 𝕜 E G) T) :
+-- imply
+  Continuous T :=
+-- proof
+  continuous_of_seminorm_bound_linearMap_path (E := E) (F := F) (G := G) (𝕜 := 𝕜) (T := T) h
+
+/--
+[dsupport_schwartz_subset_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.dsupport_schwartz_subset_tsupport
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [FiniteDimensional ℝ E]
+  [MeasureSpace E]
+  [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
+  {ψ : 𝓢(E, F)} :
+-- imply
+  Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) ⊆ tsupport (⇑ψ) :=
+-- proof
+  dsupport_schwartz_subset_tsupport_path (ψ := ψ)
+
+/--
+[support_subset_dsupport_schwartz](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.support_subset_dsupport_schwartz
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [FiniteDimensional ℝ E]
+  [MeasureSpace E]
+  [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
+  {ψ : 𝓢(E, F)} :
+-- imply
+  Function.support (⇑ψ) ⊆ Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) :=
+-- proof
+  support_subset_dsupport_schwartz_path (ψ := ψ)
+
+/--
+[dsupport_schwartz_eq_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.dsupport_schwartz_eq_tsupport
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [FiniteDimensional ℝ E]
+  [MeasureSpace E]
+  [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
+  {ψ : 𝓢(E, F)} :
+-- imply
+  Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) = tsupport (⇑ψ) :=
+-- proof
+  dsupport_schwartz_eq_tsupport_path (ψ := ψ)
+
+/--
+[dsupport_closed_and_eq_tsupport](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/DifferentialAnalysis/code/TemperedDistributions.lean)
+-/
+public abbrev TemperedDistributions.dsupport_closed_and_eq_tsupport
+  [NormedAddCommGroup E]
+  [NormedSpace ℝ E]
+  [NormedAddCommGroup F]
+  [NormedSpace ℂ F]
+  [FiniteDimensional ℝ E]
+  [MeasureSpace E]
+  [BorelSpace E]
+  [(volume : Measure E).IsAddHaarMeasure]
+  [CompleteSpace F]
+  {u : 𝓢'(E, F)}
+  {ψ : 𝓢(E, F)} :
+-- imply
+  IsClosed (Distribution.dsupport u) ∧ Distribution.dsupport (toTemperedDistributionCLM E F volume ψ) = tsupport (⇑ψ) :=
+-- proof
+  dsupport_closed_and_eq_tsupport_path (u := u) (ψ := ψ)
 
 
 -- created on 2026-10-23
+-- updated on 2026-12-19

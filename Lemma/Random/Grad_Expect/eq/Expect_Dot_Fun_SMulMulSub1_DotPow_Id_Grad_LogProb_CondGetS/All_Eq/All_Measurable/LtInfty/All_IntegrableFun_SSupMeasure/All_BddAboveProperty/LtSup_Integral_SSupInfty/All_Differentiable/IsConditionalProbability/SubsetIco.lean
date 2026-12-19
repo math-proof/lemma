@@ -57,7 +57,7 @@ private lemma main
         (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:]))) •
         ∇[θ] (ℙ[M θ](a[t] | s[t]) : ℝ).log)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   intro hPas _ _ _ _ V_δ
   have hInst : ∀ θ' (t : ℕ), SinglePSpace (M θ') (fun ω => (a t ω, s t ω)) := fun θ' t =>
     Model.IsPolicyTrajectory.singlePSpace_as (M := M) (r := r) (s := s) (a := a) θ' t
@@ -354,4 +354,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-13
+-- updated on 2026-12-19

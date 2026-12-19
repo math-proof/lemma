@@ -3,7 +3,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.HyperbolicCancellation
-public import Theorem.Int.OrthogonalSum.eq.Add
+public import Lemma.Int.OrthogonalSum.eq.Add
 
 @[expose] public section
 

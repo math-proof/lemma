@@ -1,5 +1,5 @@
 import Lemma.Nat.AddMul.lt.Mul.of.Lt.Lt
-import Notation.Data.Tensor.Permute
+import Def.Data.Tensor.Permute
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.List.RotateRotate.eq.Rotate_Add
@@ -122,6 +122,132 @@ private lemma main
       ·
         simp [show 1 + (s.length - 1) = s.length by omega]
 
+@[path]
+private lemma ndarray
+-- given
+  (h : s.length > 1)
+  (X : NDArray α s) :
+-- imply
+  (X.permuteHead s.length).permuteTail s.length ≃ X := by
+-- proof
+  unfold NDArray.permuteTail NDArray.permuteHead
+  simp
+  apply SEq.of.SEqDataS.Eq.ndarray
+  ·
+    simp [show 1 + (s.length - 1) = s.length by omega]
+  ·
+    simp
+    apply SEqCast.of.SEq.Eq
+    ·
+      rw [MulProdS.eq.ProdAppend]
+    ·
+      apply Vector.SEq.of.All_EqGetS.Eq.fun
+      ·
+        intro t
+        have hcastEval {β : Type _} {m p : ℕ} (h : m = p) (v : Fin m → β) (j : Fin p) :=
+          GetCast.eq.Get.of.Eq.fun h v j
+        have split_apply : ∀ {β : Type _} {S : List ℕ} {dd : ℕ} (v : Fin S.prod → β)
+          (ii : Fin (S.take dd).prod) (jj : Fin (S.drop dd).prod),
+          Function.splitAt v dd ii jj =
+            v ⟨ii.val * (S.drop dd).prod + jj.val,
+              by rw [← List.prod_take_mul_prod_drop S dd]; exact AddMul.lt.Mul ii jj⟩ := by
+          intro β S dd v ii jj
+          exact GetSplitAt.eq.Get_AddMul_ProdDrop.fun v ii jj
+        have flatten_at : ∀ {β : Type _} {m n : ℕ} (v : Fin m → Fin n → β) (idx : Fin (m * n))
+          (qq : Fin m) (rr : Fin n) (hh : idx.val = qq.val * n + rr.val),
+          Function.flatten v idx = v qq rr := by
+          intro β m n v idx qq rr hh
+          have h_k : idx = finProdFinEquiv (qq, rr) := by
+            apply Fin.ext
+            simp [hh, Nat.mul_comm, Nat.add_comm]
+          simp [h_k, Function.flatten, Equiv.symm_apply_apply]
+        have h_t := t.isLt
+        let ⟨q, r, h_qr⟩ := Any_Eq_AddMul.Lt_Mul h_t
+        have h_r := r.isLt
+        simp at h_r
+        rw [Rotate_Add.eq.RotateRotate] at h_r
+        rw [Rotate.eq.AppendDrop__Take.of.GeLength (n := s.length - 1) (by simp)] at h_r
+        rw [ProdAppend.eq.MulProdS] at h_r
+        simp only [GetElem.fin]
+        rw [flatten_at _ _ q r h_qr]
+        unfold NDArray.rotate
+        dsimp
+        repeat rw [hcastEval]
+        ·
+          let s₀ := (s.take s.length).rotate 1 ++ s.drop s.length
+          let s' := s₀.drop (s₀.length - s.length)
+          have h_rotate : s' = s.rotate 1 := by
+            unfold s' s₀
+            simp
+          have h_length : (s.length ⊓ s₀.length - 1) % s'.length = s.length - 1 := by
+            unfold s' s₀
+            simp
+          rw [← h_rotate, ← h_length] at h_r
+          let ⟨q', r', h_q'r'⟩ := Any_Eq_AddMul.Lt_Mul h_r
+          rw [flatten_at _ _ q' r' h_q'r']
+          simp [show s₀.length = s.length by simp [s₀], show s'.length = s.length by simp [s', s₀]] at h_q'r'
+          simp only [Function.transpose]
+          rw [split_apply]
+          rw [split_apply]
+          simp [DropRotate.eq.Take.of.GeLength (s := s) (n := 1) (by omega)]
+          simp [ProdRotate.eq.Prod]
+          have hs0 : s.length > 0 := by omega
+          simp [ProdTake_1.eq.Get_0.of.GtLength_0 hs0]
+          have h_q := q.isLt
+          simp at h_q
+          simp [h_q]
+          have h_q' := q'.isLt
+          conv_rhs at h_q' =>
+            simp [s', s₀]
+          rw [DropRotate.eq.Take.of.GeLength (by omega)] at h_q'
+          have := h_q'
+          rw [ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)] at h_q'
+          have h_r' := r'.isLt
+          conv_rhs at h_r' =>
+            simp [s', s₀]
+          rw [TakeRotate.eq.Drop.of.GeLength (by omega)] at h_r'
+          simp at h_r'
+          have h_prod : r' * s[0] + q' < (s.rotate 1).prod := by
+            simp [Rotate.eq.AppendDrop__Take.of.GeLength (s := s) (n := 1) (by omega), ProdTake_1.eq.Get_0.of.GtLength_0 (by omega)]
+            apply AddMul.lt.Mul.of.Lt.Lt <;>
+              assumption
+          rw [hcastEval]
+          unfold Function.flatten
+          erw [hcastEval]
+          dsimp
+          simp only [Function.transpose]
+          rw [split_apply]
+          rw [split_apply]
+          apply congrArg X.data
+          apply Fin.ext
+          simp [Fin.val_cast, finProdFinEquiv]
+          simp [h_q] at h_qr
+          simp [s', s₀] at h_q'r'
+          rw [TakeRotate.eq.Drop.of.GeLength (by omega)] at h_q'r'
+          simp at h_q'r'
+          simp [ProdRotate.eq.Prod] at h_q'r' ⊢
+          simp [h_qr, h_q'r']
+          have hmod1 : 1 % s.length = 1 := EqMod.of.Lt h
+          rw [hmod1]
+          rw [ProdTake_1.eq.Get_0.of.GtLength_0 hs0]
+          have hs00 : 0 < s[0] := Nat.lt_of_le_of_lt (Nat.zero_le _) h_q'
+          rw [Nat.mul_comm (↑r') s[0]]
+          rw [Nat.mul_add_mod]
+          rw [Nat.mul_add_div hs00]
+          simp [Nat.mod_eq_of_lt h_q', Nat.div_eq_of_lt h_q', Nat.mod_one]
+          rw [MulProdS.eq.ProdAppend]
+          apply congrArg
+          simp
+          rw [Rotate.eq.AppendDrop__Take]
+          rw [MulProdS.eq.ProdAppend]
+          rw [← List.prod_append]
+          simp
+          rw [ProdRotate.eq.Prod]
+        ·
+          rw [MulProdS.eq.ProdAppend]
+        ·
+          rw [← Rotate.eq.AppendDrop__Take]
+
 
 -- created on 2025-10-20
--- updated on 2026-11-21
+-- updated on 2026-12-19

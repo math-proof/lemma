@@ -37,10 +37,9 @@ private lemma main
     ∀ θ, ‖fderiv ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) θ‖ ≤
     (t + 1) * (Cg * |R|) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have e : (fun θ => ∫ ω, r t ω ∂(M θ)) =
       fun θ => ∫ x, M.Wkd R θ t x ∂(M.init : Measure _) :=
     funext fun θ =>
@@ -74,4 +73,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

@@ -39,8 +39,7 @@ private lemma main
   fderiv ℝ (fun θ => M.V0 R θ γ sₜ) θ =
     ∫ u, M.Q0 θ γ sₜ u • fderiv ℝ (fun θ => M.prob θ sₜ u) θ ∂μ.measure + γ • ∫ u, M.prob θ sₜ u • ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, u)) ∂μ.measure := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
-  dsimp only
+  extract_lets R
   have hStoch : StochasticPolicy M.toPolicy := inferInstance
   let g : 𝒮 → 𝒜 → ℝ :=
     fun sₜ aₜ => sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖)
@@ -85,10 +84,10 @@ private lemma main
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (NormRkd.le.Abs_R (M := M) R sₜ u) (hStoch.nonneg θ' sₜ u))
     have hTm : Measurable (fun u => ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) :=
-      ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
+      (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
         ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
-          measurable_snd)).measurable).comp measurable_prodMk_left
+          measurable_snd)).measurable.comp measurable_prodMk_left
     have hv : Integrable (fun u => M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u)))
         ReferenceMeasure.measure :=
       (hπi.mul_const ((1 - γ)⁻¹ * |R|)).mono' (hπm.mul hTm).aestronglyMeasurable
@@ -201,10 +200,10 @@ lemma bellmanFderivClosed
     · exact (MeasurableRkd (M := M) R).comp measurable_prodMk_left
     ·
       apply Measurable.const_mul
-      exact ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
+      exact (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
         ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
-          measurable_snd)).measurable).comp measurable_prodMk_left
+          measurable_snd)).measurable.comp measurable_prodMk_left
   have hD := HasFDerivAt.LeNorm.of.All_LeNormFderiv.All_LeNorm.All_Differentiable.All_Measurable.Integrable.All_LeNormFderiv.All_EqIntegral_1.All_Ge_0.All_Differentiable.All_Measurable
     (ν := ReferenceMeasure.measure) (f := fun θ' u => M.prob θ' sₜ u)
     (G := fun θ' u => Qf θ' u) (g := g sₜ)
@@ -227,10 +226,10 @@ lemma bellmanFderivClosed
           rw [norm_mul]; erw [Real.norm_of_nonneg (hStoch.nonneg θ' sₜ u)]
           exact mul_le_mul_of_nonneg_left (NormRkd.le.Abs_R (M := M) R sₜ u) (hStoch.nonneg θ' sₜ u))
     have hTm : Measurable (fun u => ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u))) :=
-      ((StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
+      (StronglyMeasurable.integral_kernel_prod_right' (κ := M.transK)
         (f := fun z : (𝒮 × 𝒜) × 𝒮 => M.V0 R θ' γ z.2)
         ((MeasurableV0.All_MeasurableFun_Prob (M := M) h₅ R γ θ').stronglyMeasurable.comp_measurable
-          measurable_snd)).measurable).comp measurable_prodMk_left
+          measurable_snd)).measurable.comp measurable_prodMk_left
     have hv : Integrable (fun u => M.prob θ' sₜ u * ∫ y, M.V0 R θ' γ y ∂(M.trans (sₜ, u)))
         ReferenceMeasure.measure :=
       (hπi.mul_const ((1 - γ)⁻¹ * |R|)).mono' (hπm.mul hTm).aestronglyMeasurable
@@ -258,4 +257,4 @@ lemma bellmanFderivClosed
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

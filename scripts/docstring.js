@@ -7,6 +7,7 @@ import { createInterface } from 'node:readline';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { docstringMathWarnings } from './docstring/docstringMath.js';
 import { collectDocstringLinkWarnings } from './docstring/docstringLinks.js';
+import { parseAst } from './lint/astRules.js';
 
 const ROOT = path.dirname(path.dirname(fs.realpathSync(fileURLToPath(import.meta.url))));
 const GENERATOR = path.join(ROOT, 'Def', 'Tactic', 'Attr', 'AttrDocstringGen.lean');
@@ -202,6 +203,64 @@ function updateDocstring(content, rel, options) {
   return updated;
 }
 
+
+
+function isDeclaration(node) {
+  const name = node?.constructor?.name;
+  return name === 'LeanDef' || name === 'LeanLemma' || name === 'LeanTheorem'
+    || name === 'LeanAbbrev' || name === 'LeanInstance' || name === 'LeanOpaque';
+}
+
+function declarationName(node) {
+  const assign = (node.args || []).find(child => child?.constructor?.name === 'LeanAssign');
+  const lhs = assign?.lhs ?? assign?.args?.[0];
+  const text = String(lhs ?? '').trim();
+  const match = /^([^\s:({]+)/.exec(text);
+  return match ? match[1] : '';
+}
+
+function isSkippableSibling(node) {
+  const name = node?.constructor?.name;
+  return !node || name === 'LeanCaret' || name === 'LeanLineComment' || name === 'LeanBlockComment';
+}
+
+/** Warn when `main` has no docstring but another definition does.
+ *  Uses the shared lean.js tree from `parseAst`; does not scan the source text. */
+export function mainDocstringWarnings(content, tree = undefined) {
+  const ast = tree === undefined ? parseAst(content) : tree;
+  if (!ast?.args) return [];
+  const args = ast.args;
+  let mainNode = null;
+  let mainHasDoc = false;
+  let otherHasDoc = false;
+  let pendingDoc = false;
+  for (const node of args) {
+    if (node?.constructor?.name === 'LeanDocString') {
+      pendingDoc = true;
+      continue;
+    }
+    if (isSkippableSibling(node)) continue;
+    if (isDeclaration(node)) {
+      const name = declarationName(node);
+      const isMain = (node.constructor.name === 'LeanLemma' || node.constructor.name === 'LeanTheorem') && name === 'main';
+      if (isMain) {
+        mainNode = node;
+        if (pendingDoc) mainHasDoc = true;
+      } else if (pendingDoc) {
+        otherHasDoc = true;
+      }
+    }
+    pendingDoc = false;
+  }
+  if (!mainNode || mainHasDoc || !otherHasDoc) return [];
+  const line = mainNode._birthLine ?? mainNode.line ?? 1;
+  return [{
+    line,
+    col: 1,
+    message: 'please move docstring from one of the definitions to main that has no docstring.',
+  }];
+}
+
 const OPTIONS = ['--help', '--dry-run', '--check-only', '--refresh'];
 const program = path.basename(process.argv[1]);
 const usage = 'usage: ' + program + ' [-h] [--dry-run] [--check-only] [--refresh] [lean_file]';
@@ -275,6 +334,10 @@ async function main(args) {
   const content = normalizeNewlines(fs.readFileSync(leanFile, 'utf8'));
   for (const { line, col, message } of docstringMathWarnings(content)) {
     console.warn(`warning:${line}:${col}: [docstring-math-delimiters] ${message}`);
+  }
+  const tree = parseAst(content, rel);
+  for (const { line, col, message } of mainDocstringWarnings(content, tree)) {
+    console.warn(`warning:${line}:${col}: [docstring-main-missing] ${message}`);
   }
   const updated = updateDocstring(content, rel, options);
   // Use the regenerated text after its generated paths have been synced.

@@ -50,10 +50,9 @@ private lemma main
   Integrable (fun ω => (r j ω + γ * M.V0 R θ γ (s (j + 1) ω) - M.V0 R θ γ (s j ω)) •
     ψ (s t ω) (a t ω)) (M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain ⟨Ms, hMs⟩ := hMs
   have hV : Measurable (M.V0 R θ γ) := MeasurableV0.All_MeasurableFun_Prob (M := M) hπ R γ θ
   have hX : Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 => (s t ω, a t ω)) :=
@@ -69,4 +68,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-13
+-- updated on 2026-12-19

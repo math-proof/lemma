@@ -16,10 +16,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   M.stageK θ y {z | z.1 ∉ Set.Icc (-R) R} = 0 := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hs : MeasurableSet {z : 𝒮 × 𝒜 × ℝ | z.2.2 ∉ Set.Icc (-R) R} :=
     (measurableSet_Icc.compl).preimage measurable_snd.snd
   unfold Model.stageK
@@ -48,4 +47,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

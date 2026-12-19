@@ -32,7 +32,7 @@ private lemma Fun
   have h_flat : Function.flatten (v.splitAt d) =
       cast (congrArg (fun k => Fin k → α) h_eq) v := by
     funext i
-    rw [GetCast.eq.Get.of.Eq.fun.fun h_eq v i]
+    rw [GetCast.eq.Get.of.Eq.fun h_eq v i]
     unfold Function.flatten Function.splitAt
     apply congrArg v
     apply Fin.ext

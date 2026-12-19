@@ -174,10 +174,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   M.rkd R sₜ aₜ = 𝔼[r : M θ](r t | s t = sₜ ∧ a t = aₜ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hr : Measurable (fun ω : ℕ → ℝ × 𝒮 × 𝒜 ↦ fun k ↦ r k ω) := by
     have : (fun ω k ↦ r k ω) = fun ω k ↦ (ω k).1 := by
       funext ω k
@@ -339,4 +338,4 @@ private lemma main
 
 
 -- created on 2026-11-13
--- updated on 2026-12-13
+-- updated on 2026-12-19

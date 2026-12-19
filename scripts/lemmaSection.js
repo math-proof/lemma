@@ -956,6 +956,9 @@ function pickSection(sigNode, sections, extra = {}) {
   const CONTAINER_HEADS = ["Matrix", "Tensor", "Vector"];
   const containerOfType = (ty) => {
     let u = unwrapParen(ty);
+    // `Fin n → α` is the function representation of a vector.
+    const finArrow = cls(u) === "Lean_rightarrow" && (u.args || []).length === 2
+      && binderTypeHead(u.args[0]) === "Fin";
     // A higher-order operation is still about its result container:
     // `ℛ : (Fin d → α) → α ^ [d + d, d + d]` has a matrix codomain.
     while (cls(u) === "Lean_rightarrow" && (u.args || []).length === 2) {
@@ -963,7 +966,8 @@ function pickSection(sigNode, sections, extra = {}) {
     }
     if (isMatrixType(u)) return "Matrix";
     const head = binderTypeHead(u);
-    return CONTAINER_HEADS.includes(head) ? head : null;
+    if (CONTAINER_HEADS.includes(head)) return head;
+    return finArrow ? "Vector" : null;
   };
   const containerSubjects = new Set();
   (function walkBinders(n) {

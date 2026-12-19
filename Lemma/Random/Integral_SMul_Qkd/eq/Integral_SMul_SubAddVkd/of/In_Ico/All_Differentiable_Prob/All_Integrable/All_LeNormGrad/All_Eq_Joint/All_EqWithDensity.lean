@@ -36,10 +36,9 @@ private lemma integral_rkd_smul
   let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, r t ω • ψ (s t ω) (a t ω) ∂(M θ) =
     ∫ ω, M.rkd R (s t ω) (a t ω) • ψ (s t ω) (a t ω) ∂(M θ) := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
     funext₂ fun t ω ↦ (congrArg (·.2.1) (congrFun (h₁ t) ω)).symm
   obtain rfl : a = fun t ω ↦ (ω t).2.2 :=
@@ -261,10 +260,9 @@ private lemma main
     ∫ ω, (r t ω + γ * M.V0 R θ γ (s (t + 1) ω) - M.V0 R θ γ (s t ω)) •
       fderiv ℝ (fun θ' => Real.log (M.prob θ' (s t ω) (a t ω))) θ ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   classical
   set ψ : 𝒮 → 𝒜 → Θ →L[ℝ] ℝ := fun y u =>
     fderiv ℝ (fun θ' => Real.log (M.prob θ' y u)) θ
@@ -403,4 +401,4 @@ private lemma main
       simp only [Pi.smul_apply, integral_smul]
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

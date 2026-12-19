@@ -70,7 +70,7 @@ public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevHilbert
 public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.SobolevRegularity
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SpectralTheorem
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SpectralTheoremFix
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TestFunctions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontCharacterization
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.WavefrontDiffOps

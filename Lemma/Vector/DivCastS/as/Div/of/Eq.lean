@@ -39,8 +39,9 @@ private lemma Fun
   apply Vector.SEq.of.All_EqGetS.Eq.fun (by aesop)
   intro i
   rw [GetDiv.eq.DivGetS.fun]
+  simp only [GetElem.fin]
   repeat rw [GetCast.eq.Get.of.Eq.fun (by assumption)]
-  rw [GetDiv.eq.DivGetS.fun]
+  rfl
 
 
 -- created on 2025-10-08

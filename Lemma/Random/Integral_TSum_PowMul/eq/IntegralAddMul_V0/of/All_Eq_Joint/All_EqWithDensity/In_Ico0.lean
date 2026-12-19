@@ -77,10 +77,9 @@ private lemma main
     ∫ ω, (γ * M.V0 R θ γ (s (t + 1) ω) + r t ω)
       ∂(M θ)[|s t ⁻¹' {sₜ}] := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -383,4 +382,4 @@ private lemma main
 
 
 -- created on 2023-03-27
--- updated on 2026-12-13
+-- updated on 2026-12-19

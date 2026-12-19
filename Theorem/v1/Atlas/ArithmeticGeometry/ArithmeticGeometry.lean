@@ -87,7 +87,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ValuedFields
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.Varieties
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.VarietyAlgebraEquiv
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WCGroupH1
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeakApproximation
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.WeakApproximation
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.WeilChatelet
 public import Def.v1.Atlas.ArithmeticGeometry.code.AdelePlusFDim
 public import Def.v1.Atlas.ArithmeticGeometry.code.AdeleQuotientDim.Part2

@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Def.NumberTheory.RothAuxiliary.Part3
-public import Lemma.Fin.CardRothBox.le.Pow2Sum.of.All_Gt_0
-public import Lemma.Fin.CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0
+public import Lemma.Fin.CardRothBox.le.Pow2Sum.All_Lt0
+public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
 public import Lemma.Fin.CardRothLowIndex.lt.CardRothBox.of.Lt_MulMul4Square.Gt_0.Gt_0.All_Gt_0
 public import Lemma.Fin.Mul2CardRothLowIndex.le.CardRothBox.of.Le_MulMul2Square.Gt_0.Gt_0.All_Gt_0
 public import Lemma.Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff
@@ -130,7 +130,7 @@ private theorem main
     CardRothLowIndex.lt.CardRothBox.of.Lt_MulMul4Square.Gt_0.Gt_0.All_Gt_0
       hr hm hγ0 hparamStrict
   have hMpos : 0 < M :=
-    CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0 hm hd hγhalf
+    Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0 hm hd hγhalf
   have htwice : 2 * M ≤ N :=
     Mul2CardRothLowIndex.le.CardRothBox.of.Le_MulMul2Square.Gt_0.Gt_0.All_Gt_0
       hr hm hγ0 hparamHalf
@@ -172,7 +172,7 @@ private theorem main
       norm_num
     _ ≤ (N : ℝ) * ‖c‖ := by
       simpa [N, nsmul_eq_mul] using hsumNorm
-  have hN : N ≤ 2 ^ S := CardRothBox.le.Pow2Sum.of.All_Gt_0 hr
+  have hN : N ≤ 2 ^ S := CardRothBox.le.Pow2Sum.All_Lt0 hr
   have hl1Nat := RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff c
   have hl1 : (rothMvL1 (rothMvOfCoeff c) : ℝ) ≤
     (((8 * rothCoordinateBase α) ^ S : ℕ) : ℝ) := calc

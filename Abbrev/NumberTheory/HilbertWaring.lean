@@ -9,7 +9,7 @@ module
 public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import Def.Combinatorics.Schnirelmann
-public import Theorem.Finset.Schnirelmann
+public import Lemma.Finset.Schnirelmann
 public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Order.Chebyshev
 public import Mathlib.Analysis.Fourier.ZMod

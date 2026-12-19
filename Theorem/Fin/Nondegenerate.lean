@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.HyperbolicCancellation
-public import Theorem.Int.OrthogonalSum.eq.Add
+public import Lemma.Int.OrthogonalSum.eq.Add
 
 public section
 
@@ -23,7 +23,7 @@ public theorem IsNondegenerate'_to_Nondegenerate
 -- imply
   B.Nondegenerate :=
 -- proof
-  Garrett.IsNondegenerate'_to_Nondegenerate_inline h
+  Garrett.IsNondegenerate'_to_Nondegenerate_inline (k := k) (k₀ := k) h
 
 
 -- created on 2026-10-23

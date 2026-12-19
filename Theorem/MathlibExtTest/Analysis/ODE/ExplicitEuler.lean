@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Analysis/ODE/ExplicitEuler.lean -/
 module
 
-public import Theorem.Real.ODE.ExplicitEuler
+public import Lemma.Real.ODE.ExplicitEuler
 public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 open Set
 open MathlibExt.Analysis.ODE.ExplicitEulerWanted

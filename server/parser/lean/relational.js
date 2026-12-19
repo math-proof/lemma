@@ -458,15 +458,6 @@ export class Lean_simeq extends LeanRelational {
         return this.opStr();
     }
 
-    /** Path/fingerprint head for `≃` (SEq notation in this repository). */
-    get pathToken() {
-        return 'SEq';
-    }
-
-    get command() {
-        return '\\simeq';
-    }
-
     /** `≃L[ℝ]` renders as `\simeq_L`; the scalar bracket is omitted (same convention as `⟂ᵢ[π]`). */
     opLatex() {
         let op = this.command;

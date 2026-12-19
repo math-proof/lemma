@@ -21,7 +21,7 @@
 					</svg>
 				</summary>
 				<div class="panel">
-					<div class="mode-block">
+					<div class="mode-block" :class="{ 'is-active': chosenMode == 'path' }">
 						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=path :checked="chosenMode == 'path'" @change=chooseMode>path</label>
 						<div class="mode-sub">
 							<label><input tabindex=-1 type=radio :name="chosenMode == 'path' ? 'pathMatch' : null" value=case :checked="pathMatch == 'case'" @change=choosePath>match case</label>
@@ -33,7 +33,7 @@
 							<div class="option-row" v-if="chosenMode == 'path'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
 						</div>
 					</div>
-					<div class="mode-block">
+					<div class="mode-block" :class="{ 'is-active': chosenMode == 'lean' }">
 						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=lean :checked="chosenMode == 'lean'" @change=chooseMode>lean</label>
 						<div class="mode-sub">
 							<label><input tabindex=-1 type=checkbox value=given :name="chosenMode == 'lean' ? 'section' : null" :checked="sectionList.includes('given')" @change=chooseSection>given</label>
@@ -42,14 +42,20 @@
 							<div class="option-row" v-if="chosenMode == 'lean'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
 						</div>
 					</div>
-					<div class="mode-block">
+					<div class="mode-block" :class="{ 'is-active': chosenMode == 'nlp' }">
 						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=nlp :checked="chosenMode == 'nlp'" @change=chooseMode>nlp</label>
 						<div class="mode-sub" v-if="chosenMode == 'nlp'">
 							<div class="option-row">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
 						</div>
 					</div>
-					<div class="mode-block">
-						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=agent :checked="chosenMode == 'agent'" @change=chooseMode>agent</label>
+					<div class="mode-block" :class="{ 'is-active': chosenMode == 'latex' }">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=latex :checked="chosenMode == 'latex'" @change=chooseMode>latex</label>
+						<div class="mode-sub">
+							<label><input tabindex=-1 type=checkbox value=given :name="chosenMode == 'latex' ? 'section' : null" :checked="sectionList.includes('given')" @change=chooseLatexSection>given</label>
+							<label><input tabindex=-1 type=checkbox value=imply :name="chosenMode == 'latex' ? 'section' : null" :checked="sectionList.includes('imply')" @change=chooseLatexSection>imply</label>
+							<label><input tabindex=-1 type=checkbox value=proof :name="chosenMode == 'latex' ? 'section' : null" :checked="sectionList.includes('proof')" @change=chooseLatexSection>proof</label>
+							<div class="option-row" v-if="chosenMode == 'latex'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
+						</div>
 					</div>
 					<div class="option-row" v-if="replacement != null">
 						<input tabindex=1 name=replacement :value=replacement placeholder='input the replacement word' @input=input />
@@ -137,9 +143,11 @@ const self = new Vue({
 			var named = typeof getParameterByName == 'function' ? String(getParameterByName('mode') || '') : '';
 			if (named == 'word')
 				named = 'nlp';
-			if (named != 'path' && named != 'lean' && named != 'nlp' && named != 'agent')
+			if (named == 'agent')
+				named = 'latex';
+			if (named != 'path' && named != 'lean' && named != 'nlp' && named != 'latex')
 				named = this.q ? String(this.mode || '') : '';
-			if (named == 'path' || named == 'lean' || named == 'nlp' || named == 'agent')
+			if (named == 'path' || named == 'lean' || named == 'nlp' || named == 'latex')
 				return named;
 			return '';
 		},
@@ -160,8 +168,8 @@ const self = new Vue({
 				return 'search a docstring sentence, e.g. 悬链线';
 			if (this.q && this.mode == 'path')
 				return 'search a path token, e.g. Cosh';
-			if (this.q && this.mode == 'agent')
-				return 'ask the agent, e.g. 偏微分方程';
+			if (this.q && this.mode == 'latex')
+				return 'search raw latex, e.g. a^{2}+b^{2}';
 			if (this.q)
 				return 'search a latex structure, e.g. a²+b²';
 			return 'search a path, a formula, or a sentence';
@@ -222,9 +230,9 @@ const self = new Vue({
 				this.refreshHistory();
 		},
 
-		/** Latex aliases only. Path, nlp, and agent search stay plain text. */
+		/** Latex aliases only. Path and nlp search stay plain text. */
 		latexHintsOn() {
-			return this.mode != 'nlp' && this.mode != 'path' && this.mode != 'agent';
+			return this.mode != 'nlp' && this.mode != 'path';
 		},
 
 		qInput() {
@@ -389,6 +397,14 @@ const self = new Vue({
 		},
 
 		chooseSection(event) {
+			this.pickSection(event, 'lean');
+		},
+
+		chooseLatexSection(event) {
+			this.pickSection(event, 'latex');
+		},
+
+		pickSection(event, mode) {
 			var value = event.target.value;
 			var current = this.sectionList.slice();
 			if (event.target.checked) {
@@ -398,8 +414,8 @@ const self = new Vue({
 				current = current.filter((name) => name != value);
 			}
 			this.pickedSections = current;
-			if (this.chosenMode != 'lean')
-				this.pickedMode = 'lean';
+			if (this.chosenMode != mode)
+				this.pickedMode = mode;
 		},
 
 		setLimit(event) {
@@ -601,7 +617,7 @@ function rememberQuery(q) {
 	return list;
 }
 
-const { action, keydown, input, change, replace, replaceAll, sectionList, chosenMode, pathMatch, chooseMode, choosePath, chooseSection, setLimit, placeholder, title, hints, hintIndex, hintOpen, acceptHint, historyOpen, historyShown, historyIndex, useHistory, focusQuery, rememberCurrent } = self.globals;
+const { action, keydown, input, change, replace, replaceAll, sectionList, chosenMode, pathMatch, chooseMode, choosePath, chooseSection, chooseLatexSection, setLimit, placeholder, title, hints, hintIndex, hintOpen, acceptHint, historyOpen, historyShown, historyIndex, useHistory, focusQuery, rememberCurrent } = self.globals;
 </script>
 
 <style scoped>
@@ -807,6 +823,15 @@ form.google label {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
+}
+
+/* A checked option of a mode that is not the current search reads as gray. */
+form.google .panel .mode-block:not(.is-active) .mode-sub label:has(input:checked) {
+	color: #9aa0a6;
+}
+
+form.google .panel .mode-block:not(.is-active) .mode-sub input:checked {
+	accent-color: #9aa0a6;
 }
 
 form.google input[name=limit] {

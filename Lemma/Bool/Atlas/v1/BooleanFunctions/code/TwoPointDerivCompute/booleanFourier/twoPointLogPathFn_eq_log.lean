@@ -12,10 +12,10 @@ open Real Set BooleanFourier
 private lemma main
   {p a b t : ℝ}
 -- given
-  (hp : p > 1)
-  (ha : a > 0)
-  (hb : b > 0)
-  (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+  (h_p : p > 1)
+  (h_a : a > 0)
+  (h_b : b > 0)
+  (h_t : t ∈ Set.Ioo (0 : ℝ) 1) :
 -- imply
   twoPointLogPathFn p a b t = Real.log (((((1 + t) / 2 * a + (1 - t) / 2 * b) ^ (1 + (p - 1) / t²) + ((1 - t) / 2 * a + (1 + t) / 2 * b) ^ (1 + (p - 1) / t²)) / 2) ^ (1 / (1 + (p - 1) / t²))) := by
 -- proof
@@ -25,12 +25,12 @@ private lemma main
   set c := (1 + t) / 2 * a + (1 - t) / 2 * b
   set d := (1 - t) / 2 * a + (1 + t) / 2 * b
   have hr_pos : (0 : ℝ) < r := by
-    have : 0 < (p - 1) / t² := div_pos (by linarith [hp]) (sq_pos_of_pos ht.1)
+    have : 0 < (p - 1) / t² := div_pos (by linarith [h_p]) (sq_pos_of_pos h_t.1)
     linarith
   have hc_pos : (0 : ℝ) < c :=
-    add_pos (mul_pos (by linarith [ht.1]) ha) (mul_pos (by linarith [ht.2]) hb)
+    add_pos (mul_pos (by linarith [h_t.1]) h_a) (mul_pos (by linarith [h_t.2]) h_b)
   have hd_pos : (0 : ℝ) < d :=
-    add_pos (mul_pos (by linarith [ht.2]) ha) (mul_pos (by linarith [ht.1]) hb)
+    add_pos (mul_pos (by linarith [h_t.2]) h_a) (mul_pos (by linarith [h_t.1]) h_b)
   have hS_pos : (0 : ℝ) < (c ^ r + d ^ r) / 2 :=
     div_pos (add_pos_of_pos_of_nonneg (rpow_pos_of_pos hc_pos r)
       (rpow_nonneg hd_pos.le r)) two_pos
@@ -40,15 +40,15 @@ private lemma main
 lemma BooleanFourier.twoPointLogPathFn_eq_log
   {p a b t : ℝ}
 -- given
-  (hp : p > 1)
-  (ha : a > 0)
-  (hb : b > 0)
-  (ht : t ∈ Set.Ioo (0 : ℝ) 1) :
+  (h_p : p > 1)
+  (h_a : a > 0)
+  (h_b : b > 0)
+  (h_t : t ∈ Set.Ioo (0 : ℝ) 1) :
 -- imply
   twoPointLogPathFn p a b t = Real.log (((((1 + t) / 2 * a + (1 - t) / 2 * b) ^ (1 + (p - 1) / t²) + ((1 - t) / 2 * a + (1 + t) / 2 * b) ^ (1 + (p - 1) / t²)) / 2) ^ (1 / (1 + (p - 1) / t²))) :=
 -- proof
-  main hp ha hb ht
+  main h_p h_a h_b h_t
 
 
 -- created on 2026-10-23
--- updated on 2026-11-24
+-- updated on 2026-12-19

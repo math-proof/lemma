@@ -54,8 +54,8 @@ private lemma Fun
   let hc := congrArg (fun t => Fin t.prod → α) (Drop_1.eq.EraseIdx_0 s)
   funext j
   change cast hc ((x / n).splitAt 1).sum j = cast hc (x.splitAt 1).sum j / n
-  rw [GetCast.eq.Get.of.Eq.fun.fun h_s]
-  rw [GetCast.eq.Get.of.Eq.fun.fun h_s]
+  rw [GetCast.eq.Get.of.Eq.fun h_s]
+  rw [GetCast.eq.Get.of.Eq.fun h_s]
   rw [Sum.eq.Sum_Get.fun _]
   rw [Sum.eq.Sum_Get.fun _]
   rw [Finset.sum_apply, Finset.sum_apply]

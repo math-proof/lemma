@@ -26,7 +26,7 @@ public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.PolyTimeReducibility
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.Probabilistic
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RecursionTheorem
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegularIsCFL
-public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
+public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.RegularLanguages
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SelfReference
 public import Lemma.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATCoNPHard
 public import Theorem.Nat.Atlas.v1.TheoryOfComputation.code.SharpSATInIP

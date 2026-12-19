@@ -12,7 +12,7 @@ module
 
 public import Def.v1.Atlas.ProjectionTheory.code.FourierFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierFF
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
 public import Def.v1.Atlas.ProjectionTheory.code.OrthogonalityLines
 
 @[expose] public section

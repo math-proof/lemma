@@ -42,8 +42,7 @@ private lemma main
   DifferentiableAt ℝ (fun θ => M.Q0 θ γ sₜ aₜ) θ ∧
     fderiv ℝ (fun θ => M.Q0 θ γ sₜ aₜ) θ = γ • ∫ y, fderiv ℝ (fun θ => M.V0 R θ γ y) θ ∂(M.trans (sₜ, aₜ)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
-  dsimp only
+  extract_lets R
   obtain ⟨C, hC⟩ := Sup_NormGrad_V0.lt.Infty.All_MeasurableFun_Prob.In_Ico01.All_IntegrableFun_SSupPropertySetRangeFun_NormGrad_Prob.All_BddAbovePropertySetRangeFun_NormGrad_Prob.LtSup_Integral_SSupPropertySetRangeFun_Norm_Deriv_Infty.All_DifferentiableRealFun_Prob (M := M) h₀ h₁ h₂ h₃ h₄ h₅ R
   have hV := HasFDerivAt_Sum_SMul_FderivRealFun.All_MeasurableFun.In_Ico1.All_IntegrableFun_SSupPropertySetRangeFun_NormMeasure.All_BddAbovePropertySetRangeFun_NormGrad.LtSup_Integral_SSupPropertySetRangeFun_NormDeriv_Infty.All_DifferentiableRealFun (M := M) h₀ h₁ h₂ h₃ h₄ h₅ R
   have hI : HasFDerivAt (fun θ => ∫ y, M.V0 R θ γ y ∂(M.trans (sₜ, aₜ)))
@@ -72,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

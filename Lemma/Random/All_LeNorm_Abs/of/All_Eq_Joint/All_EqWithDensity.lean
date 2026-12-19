@@ -22,14 +22,13 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   ∀ᵐ ω ∂(M θ), ∀ k, ‖r k ω‖ ≤ |R| := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   rw [ae_all_iff]
   exact fun k => (MEq_Clip.of.All_Eq.All_EqWithDensity h₀ (M := M) θ k).mono fun ω h => by
     rw [h]; exact NormClip.le.Abs_R R _
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

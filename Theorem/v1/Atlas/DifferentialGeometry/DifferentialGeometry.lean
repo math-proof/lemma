@@ -18,7 +18,7 @@ public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.GaussMapDegree
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Geodesics
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Hypersurfaces
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Intrinsic
-public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Manifolds
+public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.Manifolds
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.Minkowski
 public import Theorem.Real.Atlas.v1.DifferentialGeometry.code.NormalCurvature
 public import Lemma.Real.Atlas.v1.DifferentialGeometry.code.PlaneCurves

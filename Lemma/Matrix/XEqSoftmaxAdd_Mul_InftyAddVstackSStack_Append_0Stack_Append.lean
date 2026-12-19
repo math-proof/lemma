@@ -1,3 +1,4 @@
+import Lemma.Matrix.Lt0SumExpGet
 import Def.Data.Tensor.Defs.Part4
 import Def.Type.Type
 import Def.Tensor.Tensor
@@ -730,41 +731,6 @@ private lemma logsumexp
             ℝ ^ [n, n])) := by
 -- proof
   intro _ _ hfL1 hfL2 hfU1 hfU2 _ _ _ _ _ _ _ _ _ _ _ z i j
-  have hspos (t : Fin n) : 0 < (A[t, relu (t + 1 - l): n ⊓ (t + u)].exp).sum := by
-    let row : Fin n := t
-    change 0 < (A[row, relu (row + 1 - l): n ⊓ (row + u)].exp).sum
-    rw [Function.sum, finsum_eq_sum_of_fintype]
-    refine Finset.sum_pos (fun _ _ => Real.exp_pos _) ?_
-    rw [Finset.univ_nonempty_iff]
-    refine ⟨⟨0, ?_⟩⟩
-    have hstart : relu ((row : ℤ) + 1 - (l : ℤ)) = ((row.val + 1 - l : ℕ) : ℤ) := by
-      unfold relu
-      obtain h | h := le_total (row.val + 1) l
-      ·
-        have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
-        rw [h0, Nat.cast_zero]
-        apply max_eq_right
-        omega
-      ·
-        have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
-          rw [Nat.cast_sub h]
-          norm_num
-        rw [hnat]
-        apply max_eq_left
-        omega
-    have hstop : (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)) = ((n ⊓ (row.val + u) : ℕ) : ℤ) := by
-      rw [Nat.cast_min, Nat.cast_add]
-    have hs : (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
-      ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ := by
-      rw [hstart, hstop]
-    rw [hs]
-    rw [LengthSlice.eq.SubMin]
-    simp
-    clear hstart hstop
-    have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-    have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
-    have hrow := row.isLt
-    omega
   have hscalar {x c : ℝ} (hc : 0 < c) : Real.exp (x - c.log) = Real.exp x / c := by
     rw [Real.exp_sub, Real.exp_log hc]
   let B : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
@@ -955,7 +921,7 @@ private lemma logsumexp
           zB r q / (A[r, relu (r + 1 - l): n ⊓ (r + u)].exp).sum := by
         dsimp only [zH]
         rfl
-      rw [hwq, hzHq, hvalB, hvalZ, hscalar (hspos r)]
+      rw [hwq, hzHq, hvalB, hvalZ, hscalar (Matrix.Lt0SumExpGet (l := l) (u := u) A r)]
     ·
       simp only [hb, dite_false]
   rw [hStackZ, ← hI, ← hStackW, ← hTw]
@@ -1127,41 +1093,6 @@ private lemma logsumexp_tf
         ℝ ^ [n, n])) := by
 -- proof
   intro _ _ _ _ _ _ _ _ _ hfL0 hfU0 hfL1 hfL2 hfU1 hfU2 _ _ _ _ z i j
-  have hspos (t : Fin n) : 0 < (A[t, relu (t + 1 - l): n ⊓ (t + u)].exp).sum := by
-    let row : Fin n := t
-    change 0 < (A[row, relu (row + 1 - l): n ⊓ (row + u)].exp).sum
-    rw [Function.sum, finsum_eq_sum_of_fintype]
-    refine Finset.sum_pos (fun _ _ => Real.exp_pos _) ?_
-    rw [Finset.univ_nonempty_iff]
-    refine ⟨⟨0, ?_⟩⟩
-    have hstart : relu ((row : ℤ) + 1 - (l : ℤ)) = ((row.val + 1 - l : ℕ) : ℤ) := by
-      unfold relu
-      obtain h | h := le_total (row.val + 1) l
-      ·
-        have h0 : row.val + 1 - l = 0 := Nat.sub_eq_zero_of_le h
-        rw [h0, Nat.cast_zero]
-        apply max_eq_right
-        omega
-      ·
-        have hnat : ((row.val + 1 - l : ℕ) : ℤ) = (row : ℤ) + 1 - (l : ℤ) := by
-          rw [Nat.cast_sub h]
-          norm_num
-        rw [hnat]
-        apply max_eq_left
-        omega
-    have hstop : (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)) = ((n ⊓ (row.val + u) : ℕ) : ℤ) := by
-      rw [Nat.cast_min, Nat.cast_add]
-    have hs : (⟨relu ((row : ℤ) + 1 - (l : ℤ)), (n : ℤ) ⊓ ((row : ℤ) + (u : ℤ)), 1⟩ : Slice) =
-      ⟨((row.val + 1 - l : ℕ) : ℤ), ((n ⊓ (row.val + u) : ℕ) : ℤ), 1⟩ := by
-      rw [hstart, hstop]
-    rw [hs]
-    rw [LengthSlice.eq.SubMin]
-    simp
-    clear hstart hstop
-    have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
-    have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
-    have hrow := row.isLt
-    omega
   have hscalar {x c : ℝ} (hc : 0 < c) : Real.exp (x - c.log) = Real.exp x / c := by
     rw [Real.exp_sub, Real.exp_log hc]
   let B : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
@@ -1348,11 +1279,11 @@ private lemma logsumexp_tf
           zB r q / (A[r, relu (r + 1 - l): n ⊓ (r + u)].exp).sum := by
         dsimp only [zH]
         rfl
-      rw [hwq, hzHq, hvalB, hvalZ, hscalar (hspos r)]
+      rw [hwq, hzHq, hvalB, hvalZ, hscalar (Matrix.Lt0SumExpGet (l := l) (u := u) A r)]
     ·
       simp only [hb, dite_false]
   rw [hStackZ, ← hI, ← hStackW, ← hTw]
 
 
 -- created on 2022-01-02
--- updated on 2026-12-17
+-- updated on 2026-12-18

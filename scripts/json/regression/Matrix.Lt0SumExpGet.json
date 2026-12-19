@@ -1,0 +1,59 @@
+{
+  "lean": "0 < A[i, relu (i + 1 - l) : n ⊓ (i + u)].exp.sum",
+  "regex": [
+    "Lt(0)(Sum(Exp(Get__(Slice(Relu(Sub(Add_(1))_))(Min_(Add__))))))"
+  ],
+  "suggestion": [
+    "Lt0SumExpGet"
+  ],
+  "json": {
+    "Lt": [
+      "0",
+      {
+        "Sum": [
+          {
+            "Exp": [
+              {
+                "Get": [
+                  "$1",
+                  "$2",
+                  {
+                    "Slice": [
+                      {
+                        "Relu": [
+                          {
+                            "Sub": [
+                              {
+                                "Add": [
+                                  "$2",
+                                  "1"
+                                ]
+                              },
+                              "$3"
+                            ]
+                          }
+                        ]
+                      },
+                      {
+                        "Min": [
+                          "$4",
+                          {
+                            "Add": [
+                              "$2",
+                              "$5"
+                            ]
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "fingerprint": "0 < Sum (Exp f₁[f₂, (Relu (f₂ + 1 - f₃)) : (f₄ ⊓ (f₂ + f₅))])"
+}

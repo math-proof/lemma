@@ -12,7 +12,7 @@ module
 
 public import Mathlib.RingTheory.MvPolynomial.Basic
 public import Def.v1.Atlas.DifferentialAnalysis.code.TemperedDistributions
-public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
+public import Lemma.Real.Atlas.v1.DifferentialAnalysis.code.TemperedDistributions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.TestFunctions
 public import Theorem.Real.Atlas.v1.DifferentialAnalysis.code.SobolevEmbedding
 public import Instance.v1.Atlas.DifferentialAnalysis.code.TestFunctions

@@ -12,7 +12,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22Conductor
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22ConductorDef
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22NormGroup
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Ch22WeberLFunction
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.IntegralClosure
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.Valuations
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter14.ClassGroupFinite
@@ -48,7 +48,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EisensteinRamified
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.EtaleAlgebrasProps
 public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FinitePlaceAbsValue
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FourierAnalysis
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FractionalIdeals
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.FractionalIdeals
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.FunctionalEquation
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.GaloisExtensions
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.GeometryOfNumbers
@@ -97,7 +97,7 @@ public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.RayClassFields
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ResidueFieldFunctor
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ResidueFieldHelper
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ScalingStep
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.StieltjesIntegral
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.StieltjesIntegral
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.TateCohomology
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Theorem2220
 public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.ThetaFunction

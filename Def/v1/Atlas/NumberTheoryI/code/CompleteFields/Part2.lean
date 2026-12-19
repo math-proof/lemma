@@ -25,7 +25,7 @@ public import Mathlib.RingTheory.DedekindDomain.AdicValuation
 public import Mathlib
 public import Mathlib.RingTheory.Ideal.Over
 public import Def.v1.Atlas.NumberTheoryI.code.Chapter1.AbsoluteValues.Part2
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.Chapter1.AbsoluteValues
 public import Theorem.v1.Atlas.NumberTheoryI.code.CompleteFields
 
 @[expose] public section

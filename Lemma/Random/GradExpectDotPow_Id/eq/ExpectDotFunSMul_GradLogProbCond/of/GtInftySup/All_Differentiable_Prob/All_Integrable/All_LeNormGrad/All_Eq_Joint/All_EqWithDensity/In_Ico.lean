@@ -71,10 +71,9 @@ private lemma zero_V0
   ∫ ω, (r (n + 1) ω + γ * M.V0 R θ γ (s (n + 1 + 1) ω) - M.V0 R θ γ (s (n + 1) ω)) *
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   classical
   obtain ⟨Ms, hMsle⟩ := hMs
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -177,10 +176,9 @@ private lemma integral_delta_smul_eq_zero
   let R := M.toStochasticMDP.reward_bdd.choose
   ∫ ω, (r (n + 1) ω + γ * M.V0 R θ γ (s (n + 1 + 1) ω) - M.V0 R θ γ (s (n + 1) ω)) •
     ψ (s t ω) (a t ω) ∂(M θ) = 0 := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain ⟨Ms, hMsle⟩ := hMs
   refine ContinuousLinearMap.ext fun v => ?_
   have hφ : StronglyMeasurable (Function.uncurry fun y u => (ψ y u) v) :=
@@ -248,10 +246,9 @@ private lemma collapse_V0
     ∫ ω, (r t ω + γ * M.V0 R θ γ (s (t + 1) ω) - M.V0 R θ γ (s t ω)) •
       ψ (s t ω) (a t ω) ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   classical
   obtain ⟨Ms, hMsle⟩ := hMs
   let F : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → (Θ →L[ℝ] ℝ) := fun k ω =>
@@ -337,10 +334,9 @@ private lemma ae_norm_residual
   ∀ᵐ ω ∂(M θ), ∀ j,
     ‖r j ω + γ * M.V θ γ (j + 1) (s (j + 1) ω) - M.V θ γ j (s j ω)‖ ≤
       (2 / (1 - γ)) * |R| := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
     funext₂ fun t ω ↦ (congrArg Prod.fst (congrFun (h₁ t) ω)).symm
   obtain rfl : s = fun t ω ↦ (ω t).2.1 :=
@@ -565,7 +561,7 @@ private lemma main
       (((γ ^ (id : ℕ → ℕ)) ⬝ᵥ (r[t:] + γ • V_δ[t + 1] s[t + 1:] - V_δ[t] s[t:])) •
         ∇[θ] Real.log (M.prob θ (s t) (a t)))) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   have hInt := hIntg
@@ -996,4 +992,4 @@ private lemma main
 
 
 -- created on 2023-04-13
--- updated on 2026-12-13
+-- updated on 2026-12-19

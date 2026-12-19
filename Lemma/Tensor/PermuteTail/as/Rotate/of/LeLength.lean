@@ -125,7 +125,6 @@ private lemma ndarray
           (Function.splitAt X.data (s.length - n) ⟨0, by simp [h₀]⟩)
           ((n ⊓ s.length - 1) % (s.drop (s.length - n)).length) i j)
         (i := t') hprodRow
-      simp only [GetElem.getElem] at hcast
       rw [hcast]
       simp [h₀, h_min] at h_t
       rw [h_rotate, ProdAppend.eq.MulProdS] at h_t
@@ -174,4 +173,4 @@ private lemma ndarray
 
 
 -- created on 2025-10-17
--- updated on 2026-12-17
+-- updated on 2026-12-18

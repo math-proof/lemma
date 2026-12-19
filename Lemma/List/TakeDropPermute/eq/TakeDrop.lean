@@ -33,8 +33,7 @@ private lemma main
           rw [TakeDrop.eq.DropTake]
           rw [TakeTake.eq.Take.of.Le (by omega)]
           simp [TakeDrop.eq.DropTake]
-          rw [Add.comm (a := d)]
-          rw [Add_Add.eq.AddAdd]
+          exact congrArg (fun n => (s.take n).drop (i + 1)) (by omega)
         ·
           simp
           rw [EqMin.of.Le (by omega)]
@@ -75,4 +74,4 @@ private lemma main
 
 
 -- created on 2025-10-24
--- updated on 2025-10-27
+-- updated on 2026-12-18

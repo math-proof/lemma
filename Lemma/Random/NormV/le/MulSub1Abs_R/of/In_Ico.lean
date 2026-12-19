@@ -31,10 +31,9 @@ private lemma main
     𝔼[r : M θ]((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:] | s t = sₜ);
   ‖V θ t sₜ‖ ≤ (1 - γ)⁻¹ * |R| := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R V
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hpR : Measurable (fun ω t ↦ r t ω) :=
     Measurable.of_eval (Random.Measurable.of.All_Eq.fst h₁)
   have hs : Measurable (s t) := Random.Measurable.of.All_Eq.snd.fst h₁ t
@@ -43,6 +42,7 @@ private lemma main
     Measurable.tsum fun k => (measurable_pi_apply (t + k)).const_mul _
   have hmap : (M θ).map (s t) {sₜ} ≠ 0 := by
     rwa [Measure.map_apply hs (measurableSet_singleton sₜ)]
+  unfold V
   simp only [Expectation.asRV_process]
   rw [Expectation.condEval_eq_integral hpR hs hfG hmap]
   show ‖∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ)[|s t ⁻¹' {sₜ}]‖ ≤ _
@@ -63,4 +63,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-13
+-- updated on 2026-12-19

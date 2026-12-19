@@ -25,36 +25,30 @@ export class LeanColon extends LeanBinary {
         return ':';
     }
 
+    isSliceIndex() {
+        const parent = this.parent;
+        const index = parent instanceof L.LeanArgsCommaSeparated ||
+            parent instanceof L.LeanArgsCommaNewLineSeparated ? parent : this;
+        const access = index.parent;
+        return (access instanceof L.LeanGet && access.rhs === index) ||
+            (access instanceof L.LeanGetElemQuote && access.args[1] === index);
+    }
+
     /**
      * A colon in `Obj[index]` position is a slice: `s[:k]` → `{Slice: [lo, hi]}`.
      * Anywhere else it is only a type ascription, so the type is dropped and the
      * JSON is just the variable's.
      */
     toJSON(ctx = { leaves: new Map() }) {
-        const parent = this.parent;
-        const holdsIndex = (holder, node) =>
-            (holder instanceof L.LeanGet && holder.rhs === node) ||
-            (holder instanceof L.LeanGetElemQuote && holder.args[1] === node);
-        const isGetIndex = (node) => {
-            const p = node.parent;
-            if (holdsIndex(p, node)) return true;
-            // `X[a:b, c]`: the colon is one item of the Get's comma index group.
-            return (p instanceof L.LeanArgsCommaSeparated ||
-                p instanceof L.LeanArgsCommaNewLineSeparated) &&
-                p.args.includes(node) && holdsIndex(p.parent, p);
-        };
-        if (isGetIndex(this))
+        if (this.isSliceIndex())
             return { Slice: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         // `a:b:c` parses as `(a:b):c`: the inner colon's parent is a colon, not
         // a Get, so serialize the pair as a whole `Colon` node — otherwise the
         // stop (`b`) is dropped as if it were a type ascription.
         let node = this;
-        let top = parent;
-        while (top instanceof L.LeanColon) {
-            node = top;
-            top = top.parent;
-        }
-        if (holdsIndex(top, node))
+        while (node.parent instanceof L.LeanColon && node.parent.lhs === node)
+            node = node.parent;
+        if (node.isSliceIndex())
             return { Colon: [this.lhs.toJSON(ctx), this.rhs.toJSON(ctx)] };
         return this.lhs.toJSON(ctx);
     }

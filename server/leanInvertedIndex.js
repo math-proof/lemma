@@ -790,6 +790,17 @@ async function readSnapshot(db, fn) {
 }
 
 /**
+ * Exact subtree search of an already built fingerprint tree.
+ * Used by LaTeX search: the query is `latexToFingerprint(source)`, not a Lean expression.
+ */
+export async function searchJsonExact(json, { limit = 100, offset = 0, pool = null, sections = ["imply"], preferImply = false } = {}) {
+  const db = pool ?? requirePool();
+  const query = queryFromJson(json);
+  const result = await readSnapshot(db, (conn) => searchParsedQuery(query, { limit, offset, db: conn, sections, preferImply }));
+  return { query, ...result };
+}
+
+/**
  * Shortlist via axiom.inverted, then exact subtree-match on axiom.fingerprint.
  * Does not close a shared MySQL pool.
  *

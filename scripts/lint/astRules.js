@@ -17,6 +17,9 @@ export const AST_RULES = new Set(['max-heartbeats', 'have-inline-once', 'have-un
 AST_RULES.add('prefer-cube-root');
 AST_RULES.add('prefer-imaginary-unit');
 AST_RULES.add('prefer-infix-heq');
+AST_RULES.add('paren-redundant-proj');
+AST_RULES.add('have-outside-and');
+AST_RULES.add('named-args');
 AST_RULES.add('fin-append-infix');
 AST_RULES.add('proof-binop-newline');
 AST_RULES.add('if-decide');
@@ -892,6 +895,28 @@ function parenAppArg(ctx, node) {
     const show = (s) => (s.length > 60 ? `${s.slice(0, 57)}…` : s);
     ctx.warnAst('paren-apparg', node,
         `\`(${show(inner)})\` → \`${show(inner)}\`: parentheses around a bare identifier / const app argument are redundant`,
+        1);
+}
+
+/**
+ * `(A[i].exp).sum` → `A[i].exp.sum`. A projection or index is already postfix, so
+ * parentheses around it do not change the next field. `(f x).sum` and `(a + b).sum`
+ * stay parenthesized: dropping those pairs changes the parse.
+ */
+function parenRedundantProj(ctx, node) {
+    const { LeanParenthesis, LeanProperty, LeanGet } = Lean.classes;
+    if (!(node instanceof LeanParenthesis)) return;
+    const parent = node.parent;
+    const receiver = parent?.lhs ?? parent?.args?.[0];
+    if (!(parent instanceof LeanProperty) || receiver !== node) return;
+    const inner = node.arg ?? node.args?.[0];
+    if (!(inner instanceof LeanProperty || inner instanceof LeanGet)) return;
+    const field = parent.rhs ?? parent.args?.[1];
+    if (!(field instanceof Lean.classes.LeanToken) || !field.text) return;
+    const before = `${String(node).replace(/\s+/g, ' ').trim()}.${field.text}`;
+    const after = `${String(inner).replace(/\s+/g, ' ').trim()}.${field.text}`;
+    ctx.warnAst('paren-redundant-proj', node,
+        `\`${before}\` can be simplified to \`${after}\``,
         1);
 }
 
@@ -2583,6 +2608,41 @@ function declGrouping(sink, tree) {
     }
 }
 
+/**
+ * `(have := e; P) ∧ Q`: the `have` belongs outside the conjunction, so both
+ * sides can use it. A proof `have` sits in `LeanStatements` and is not inside `∧`.
+ */
+function haveOutsideAnd(ctx, node) {
+    const { LeanHave, Lean_land, LeanStatements, LeanAssign, LeanLemma, LeanTheorem } = Lean.classes;
+    if (!(node instanceof LeanHave)) return;
+    for (let p = node.parent; p; p = p.parent) {
+        if (p instanceof Lean_land) {
+            ctx.warnAst('have-outside-and', node,
+                '`have` is inside `∧`: move it outside the conjunction',
+                1);
+            return;
+        }
+        if (p instanceof LeanStatements || p instanceof LeanAssign || p instanceof LeanLemma || p instanceof LeanTheorem) return;
+    }
+}
+
+/**
+ * `@f Ω α _ _ π …` passes implicit arguments as positional `_`. Named arguments,
+ * `f (_ := _)`, keep the explicit and implicit arguments readable. The rule
+ * applies to any function. A call with no positional `_` is left alone.
+ */
+function namedArgs(ctx, node) {
+    const { LeanArgsSpaceSeparated, LeanToken } = Lean.classes;
+    if (!(node instanceof LeanArgsSpaceSeparated) || node.args.length < 2) return;
+    const head = String(node.args[0] ?? '').trim();
+    if (!head.startsWith('@')) return;
+    const hole = node.args.slice(1).some((arg) => arg instanceof LeanToken && arg.text === '_');
+    if (!hole) return;
+    ctx.warnAst('named-args', node,
+        `use \`${head.slice(1)} (_ := _)\` with explicit or implicit arguments`,
+        1);
+}
+
 export function astRules(ctx, tree) {
     proofStructure(ctx, tree);
     arithRhsBreak(ctx, tree);
@@ -2648,6 +2708,7 @@ export function astRules(ctx, tree) {
             if (enabled('have-inline-once')) haveInlineOnce(sink, node);
         }
         else if (node instanceof LeanLet) {
+            if (enabled('have-outside-and')) haveOutsideAnd(sink, node);
             if (enabled('tactic-haveI') || enabled('tactic-letI')) instanceVariant(sink, node);
             if (enabled('let-fun-binder')) letFunBinder(sink, node);
             if (enabled('calc-after-assign')) calcAfterAssign(sink, node);
@@ -2661,6 +2722,7 @@ export function astRules(ctx, tree) {
             if (enabled('unused-tactic-option')) unusedTacticOption(ctx, node);
         }
         else {
+            if (enabled('named-args')) namedArgs(sink, node);
             if (enabled('fin-append-infix')) finAppendInfix(sink, node);
             if (enabled('angle-by-multiline')) angleByMultiline(sink, node);
             if (enabled('if-decide')) ifDecide(sink, node);
@@ -2668,6 +2730,7 @@ export function astRules(ctx, tree) {
             if (enabled('fin-index-val')) finIndexVal(sink, node);
             if (enabled('getelem-explicit-app')) getelemExplicitApp(sink, node);
             if (enabled('paren-apparg')) parenAppArg(sink, node);
+            if (enabled('paren-redundant-proj')) parenRedundantProj(sink, node);
             if (enabled('paren-redundant-type')) parenRedundantType(sink, node);
             if (enabled('paren-redundant-sum-sub')) parenRedundantSumSub(sink, node);
             if (enabled('paren-redundant-pow')) parenRedundantPow(sink, node);

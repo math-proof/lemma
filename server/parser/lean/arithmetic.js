@@ -385,10 +385,30 @@ export class LeanDiv extends LeanArithmetic {
         return '/';
     }
 
+    /** Drop a type ascription, then one grouping pair `(e)` but not `(e : T)`. */
+    static unwrapLatexDivArg(node) {
+        let n = node.peelLatexCoe();
+        if (n instanceof L.LeanParenthesis && !(n.arg instanceof L.LeanColon))
+            n = n.arg.peelLatexCoe();
+        return n;
+    }
+
+    /**
+     * `a / b / c` stays a slash chain. A quotient denominator is a ratio of
+     * quotients, so `a / b / (c / d)` stacks as `\frac{a / b}{c / d}` — the
+     * same form as the parenthesized `(a / b) / (c / d)`.
+     */
+    stacksAsFrac() {
+        if (!(this.lhs instanceof LeanDiv)) return true;
+        return LeanDiv.unwrapLatexDivArg(this.rhs) instanceof LeanDiv;
+    }
+
     latexArgs(syntax) {
         let lhs = this.lhs.peelLatexCoe();
         let rhs = this.rhs.peelLatexCoe();
-        if (!(lhs instanceof LeanDiv)) {
+        // Peel grouping when this `/` is a stacked fraction, including the
+        // chained case `a / b / (c / d)` whose denominator is itself a quotient.
+        if (!(lhs instanceof LeanDiv) || this.stacksAsFrac()) {
             if (lhs instanceof L.LeanParenthesis && !(lhs.arg instanceof L.LeanColon))
                 lhs = lhs.arg;
             if (rhs instanceof L.LeanParenthesis && !(rhs.arg instanceof L.LeanColon))
@@ -419,7 +439,7 @@ export class LeanDiv extends LeanArithmetic {
     }
 
     latexFormat() {
-        if (this.lhs instanceof LeanDiv) {
+        if (!this.stacksAsFrac()) {
             return '\\left. {%s} \\right/ {%s}';
         }
         return '\\frac {%s} {%s}';
@@ -700,9 +720,32 @@ export class LeanPow extends LeanArithmetic {
         // `(-1 : ℝ) ^ n` drops the cast and leaves `-1^n`, which TeX reads as `-(1^n)`.
         else if (lhs instanceof LeanNeg)
             lhsLatex = `\\left(${lhsLatex}\\right)`;
-        const rhsLatex = rhs instanceof LeanDiv
-            ? '\\left. {%s} \\right/ {%s}'.format(...rhs.latexArgs(syntax))
-            : rhs.toLatex(syntax);
+        // `(_ / _) ^ _`: the power applies to the whole quotient, so the base
+        // division stays inside parentheses.
+        let powBase = lhs;
+        if (powBase instanceof L.LeanParenthesis && !(powBase.arg instanceof L.LeanColon))
+            powBase = powBase.arg.peelLatexCoe();
+        if (powBase instanceof LeanDiv && !lhsLatex.startsWith('\\left('))
+            lhsLatex = `\\left(${lhsLatex}\\right)`;
+        let rhsLatex;
+        if (rhs instanceof LeanDiv) {
+            // An exponent prints `/` flat. A sum denominator then needs
+            // parentheses, or `1 / (1 + x)` reads as `1 / 1 + x`.
+            let [num, denom] = rhs.latexArgs(syntax);
+            const wrapSum = (node, latex) => {
+                let inner = node?.peelLatexCoe?.() ?? node;
+                if (inner instanceof L.LeanParenthesis && !(inner.arg instanceof L.LeanColon))
+                    inner = inner.arg.peelLatexCoe();
+                return (inner instanceof LeanAdd || inner instanceof LeanSub)
+                    ? ('\\left(' + latex + '\\right)')
+                    : latex;
+            };
+            num = wrapSum(rhs.lhs, num);
+            denom = wrapSum(rhs.rhs, denom);
+            rhsLatex = '\\left. {%s} \\right/ {%s}'.format(num, denom);
+        } else {
+            rhsLatex = rhs.toLatex(syntax);
+        }
         return [lhsLatex, rhsLatex];
     }
 }

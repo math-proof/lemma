@@ -32,7 +32,7 @@ private lemma main
     (M θ).real (s t ⁻¹' {sₜ}) * (M.prob θ sₜ aₜ * μ.measure.real {aₜ}) *
       ∫ ρ, clip (ρ, sₜ, aₜ).1 (-R) R ∂(M.reward (sₜ, aₜ)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   have hclip : StronglyMeasurable
@@ -113,4 +113,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

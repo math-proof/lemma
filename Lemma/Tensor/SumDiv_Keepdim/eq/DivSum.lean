@@ -1,5 +1,5 @@
 import Def.Data.Tensor.Sum
-import Lemma.Fin.DivSum.eq.Sum_Div.of.All_EqDivAdd.All_EqDiv0
+import Lemma.Vector.DivSum.eq.Sum_Div.All_Eq_AddDivS.All_EqDiv0
 import Lemma.Fin.Sum.of.All_Eq
 import Lemma.Tensor.DivAdd.eq.AddDivS
 import Lemma.Tensor.EqDiv0_0
@@ -10,7 +10,7 @@ import Lemma.Tensor.SelectDiv.eq.DivSelectS
 import Lemma.Tensor.Sum.as.Sum.of.LeLength
 import Lemma.Tensor.Sum.eq.Sum_Select.of.GtLength
 import Theorem.Data.Tensor.Functions
-open Bool Fin List Nat Tensor
+open Bool Fin List Nat Tensor Vector
 
 
 @[path]
@@ -24,7 +24,7 @@ private lemma main
 -- proof
   if h : d < s.length then
     repeat rw [Sum.eq.Sum_Select.of.GtLength (by omega)]
-    rw [DivSum.eq.Sum_Div.of.All_EqDivAdd.All_EqDiv0 EqDiv0_0 DivAdd.eq.AddDivS]
+    rw [DivSum.eq.Sum_Div.All_Eq_AddDivS.All_EqDiv0 EqDiv0_0 DivAdd.eq.AddDivS]
     apply @Fin.Sum.of.All_Eq
     intro i
     rw [SelectDiv.eq.DivSelectS]
@@ -45,3 +45,4 @@ private lemma main
 
 
 -- created on 2026-08-15
+-- updated on 2026-12-19

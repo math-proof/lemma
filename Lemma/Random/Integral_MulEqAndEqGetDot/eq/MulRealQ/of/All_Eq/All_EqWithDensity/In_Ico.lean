@@ -35,7 +35,7 @@ private lemma main
       ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ) =
     (M θ).real (s t ⁻¹' {sₜ} ∩ a t ⁻¹' {aₜ}) * M.Q θ γ t sₜ aₜ := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   set G := (γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]
@@ -127,4 +127,4 @@ private lemma main
     rw [← hι1, hQ, hcond, ← mul_assoc, mul_inv_cancel₀ hQA, one_mul]
 
 -- created on 2026-11-14
--- updated on 2026-12-13
+-- updated on 2026-12-19

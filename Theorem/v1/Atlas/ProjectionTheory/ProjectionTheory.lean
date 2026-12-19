@@ -15,7 +15,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingReal
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.DoubleCountingRealCor
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.EuclideanProjectionBound
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierAffinePlane
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierBoundFF
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.FourierBoundFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierFF
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierProjectionDictionary
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierProjectionDiscrete
@@ -35,7 +35,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MainLemmaReal
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultConvLinftyBound
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultConvProjection
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.MultiplicativeConvolution
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityLines
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.OrthogonalityTubes
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.ParsevalHighFreq
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.PolynomialHamSandwich

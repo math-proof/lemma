@@ -22,7 +22,7 @@ private lemma main
 -- imply
   Integrable ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) (M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   obtain rfl : r = fun t ω ↦ (ω t).1 := funext₂ fun t ω ↦ (congrArg (·.1) (congrFun (h₁ t) ω)).symm
@@ -59,4 +59,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-13
+-- updated on 2026-12-19

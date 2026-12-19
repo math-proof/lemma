@@ -18,10 +18,9 @@ private lemma Er_bdd
   (t : ℕ) :
   let R := M.toStochasticMDP.reward_bdd.choose
   ‖∫ ω, r t ω ∂(M θ)‖ ≤ |R| := by
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   rw [Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₀  θ t]
   have h := norm_integral_le_of_norm_le_const (μ := (M.init : Measure _))
     (Filter.Eventually.of_forall fun x => NormWkd.le.Abs_R (M := M) R θ t x)
@@ -52,7 +51,7 @@ private lemma main
   HasFDerivAt (fun θ => ∑' t, γ ^ t * ∫ ω, r t ω ∂(M θ))
     (∑' t, γ ^ t • fderiv ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) θ) θ := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   obtain ⟨Cg, hCgbound⟩ := id h₃
@@ -80,4 +79,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

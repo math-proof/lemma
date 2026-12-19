@@ -1,7 +1,7 @@
 module
 import Theorem.EReal.Le_Neg.of.All_Le_Neg
 import Lemma.Random.IsProbabilityMeasureSMulInv_Sum_Dirac.Lt0
-import Theorem.Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompact
+import Lemma.Random.Limsup_MulInvERealLog.le.NegIn.inf.KlDivMeasure.of.IsCompact
 import Lemma.Random.LowerSemicontinuous_KlDivMeasure
 import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
 import Lemma.Random.NegInf_KlDiv.le.LiminfArgsIndentedFun_MulInv_LogArgsIndented_Fun_IteLt0_SMul_Sum_Dirac_Lt0HnToProbabilityMeasure_PropertyMeasurePi_AtTop.IsOpen

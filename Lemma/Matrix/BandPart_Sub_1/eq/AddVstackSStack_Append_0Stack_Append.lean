@@ -287,10 +287,10 @@ private lemma main
           have hin : (i : ℕ) ≤ n := le_of_lt i.isLt
           simp only [Nat.min_eq_left hin]
           omega
-        rw [GetCast.eq.Get.of.Eq.fun.fun hout]
+        rw [GetCast.eq.Get.of.Eq.fun hout]
         change ((0 : Fin (l ⊓ n - 1 - (i : ℕ)) → ℝ) ++ (cast (congrArg (fun k => Fin k → ℝ) hsliceLen) ((Function.getSliceFin A[i] ⟨((0 : ℕ) : ℤ), ((i : ℕ) : ℤ), 1⟩)) : Fin (i : ℕ) → ℝ)) ⟨l ⊓ n + (j : ℕ) - (i : ℕ) - 1, hlen⟩ = A[i, j]
         rw [fin_append_get_right_mk _ _ hlen hkge]
-        rw [GetCast.eq.Get.of.Eq.fun.fun hsliceLen]
+        rw [GetCast.eq.Get.of.Eq.fun hsliceLen]
         change (Function.getSliceFin A[i] ⟨((0 : ℕ) : ℤ), ((i : ℕ) : ℤ), 1⟩) (Fin.cast hsliceLen.symm ⟨l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1 - (i : ℕ)), hidxI⟩) = A[i, j]
         change Function.getSliceFin A[i] ⟨((0 : ℕ) : ℤ), ((i : ℕ) : ℤ), 1⟩ ⟨l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1 - (i : ℕ)), hidxSlice⟩ = A[i, j]
         have hsliceIdx : l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1 - (i : ℕ)) < (i : ℕ) ⊓ n - 0 := by
@@ -319,7 +319,7 @@ private lemma main
           have hhin : (i : ℕ) - l ⊓ n + l ⊓ n ≤ n := by omega
           simp only [Nat.min_eq_left hhin]
           omega
-        rw [GetCast.eq.Get.of.Eq.fun.fun hsliceLen]
+        rw [GetCast.eq.Get.of.Eq.fun hsliceLen]
         have hidxK : l ⊓ n + (j : ℕ) - (i : ℕ) - 1 < (l ⊓ n - 1) := by
           have hj := hjlt
           have hm := hli
@@ -355,7 +355,7 @@ private lemma main
           have hin : (i : ℕ) + u ⊓ n ≤ n := by omega
           simp only [Nat.min_eq_left hin]
           omega
-        rw [GetCast.eq.Get.of.Eq.fun.fun hsliceLen]
+        rw [GetCast.eq.Get.of.Eq.fun hsliceLen]
         have hidxU : l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1) < u ⊓ n := by
           have hi := hiu
           have hu := inf_le_right (a := u) (b := n)
@@ -400,14 +400,14 @@ private lemma main
             u ⊓ n - ((i : ℕ) - (n - u ⊓ n)) + ((i : ℕ) - (n - u ⊓ n)) := by omega
         have hcolLeft : l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1) <
             u ⊓ n - ((i : ℕ) - (n - u ⊓ n)) := by omega
-        rw [GetCast.eq.Get.of.Eq.fun.fun hApp]
+        rw [GetCast.eq.Get.of.Eq.fun hApp]
         change (((cast (congrArg (fun k => Fin k → ℝ) hSlice)
             ((Function.getSliceFin A[(i : ℕ) - (n - u ⊓ n) + n - u ⊓ n]
               ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩)) :
             Fin (u ⊓ n - ((i : ℕ) - (n - u ⊓ n))) → ℝ) ++ (0 : Fin ((i : ℕ) - (n - u ⊓ n)) → ℝ)) ⟨l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1), hcolApp⟩ :
             ℝ) = A i j
         rw [fin_append_get_mk _ _ hcolApp hcolLeft]
-        rw [GetCast.eq.Get.of.Eq.fun.fun hSlice]
+        rw [GetCast.eq.Get.of.Eq.fun hSlice]
         simp only [hrow]
         have hidx : l ⊓ n + (j : ℕ) - (i : ℕ) - 1 - (l ⊓ n - 1) <
             Slice.length ⟨(((i : ℕ) - (n - u ⊓ n) : ℕ) : ℤ) + ((n : ℕ) : ℤ) - ((u ⊓ n : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ n := by

@@ -43,10 +43,9 @@ private lemma main
       ∑' k, γ ^ k * ∫ z, M.Kf θ (fun z ↦ clip z.1 (-R) R) k z
         ∂(M.stageK θ y) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R Vθ
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  intro R Vθ
   if hz : M.prob θ sₜ aₜ * μ.measure.real {aₜ} *
       (M.trans (sₜ, aₜ)).toMeasure.real {y} = 0 then
     rw [hz, zero_mul, zero_mul]
@@ -211,4 +210,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19

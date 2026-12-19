@@ -37,7 +37,7 @@ private lemma main
   ∫ ω, ∑' k, γ ^ k * r (t + k) ω ∂(M θ)[|s t ⁻¹' {sₜ}] =
     ∫ ω, Q sₜ (a t ω) ∂(M θ)[|s t ⁻¹' {sₜ}] := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
@@ -139,4 +139,4 @@ private lemma main
 
 
 -- created on 2023-03-29
--- updated on 2026-12-13
+-- updated on 2026-12-19

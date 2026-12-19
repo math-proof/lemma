@@ -41,10 +41,9 @@ private lemma main
       γ • ∫ u, (M.prob θ sₜ u •
         (∫ y, ∇[θ] M.V θ γ (t + 1) y ∂(M.trans (sₜ, u)))) ∂ReferenceMeasure.measure := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R Q
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  intro R Q
   have hF :=
     Fderiv.eq.AddIntegral_SMulSMul.of.Ne0Real_Preimage.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob
       (M := M) hγ h₀ hπ h₁ h₂ hBdd hIntg h₃
@@ -90,4 +89,4 @@ private lemma main
 
 
 -- created on 2023-03-30
--- updated on 2026-12-13
+-- updated on 2026-12-19

@@ -91,17 +91,23 @@ export function proofRules(ctx) {
             const d = b.decl;
             const proofStart = d.markers.proof != null && d.markers.proof > d.sig.assign.line ? d.markers.proof + 1 : d.sig.assign.line + 1;
 
-            // `++` opening a continuation line in a declaration statement: inside
-            // parentheses the parser keeps it as two unary `+`s, not `LeanAppend`.
+            // `++` and binary `-` opening a continuation line in a declaration
+            // statement. Inside parentheses a line-leading `-` is parsed as unary
+            // `LeanNeg`, so the AST `LeanSub` check does not see it. A `-` after a
+            // line that ends with an operator or `:=` stays unary and is silent.
             if (wantBinop) {
                 const sigEnd = d.sig.assign.line;
                 for (let i = d.line; i <= sigEnd; i++) {
                     const t = P.code[i].trim();
                     if (!t || NOT_BINOP.test(t)) continue;
                     const op = BINOPS.find((o) => t.startsWith(o));
-                    if (op !== '++') continue;
+                    if (op === '-') {
+                        if (/^-\s*[⟩,|)]/.test(t)) continue;
+                        const pk = prevCode(P, i);
+                        if (pk >= i || /([=≠<>≤≥+\-*/(\[,:]|:=|=>|↦)\s*$/.test(P.code[pk])) continue;
+                    } else if (op !== '++') continue;
                     ctx.warn('proof-binop-newline', i + 1, P.indent[i] + 1,
-                        'line starts with `++`: keep the binary operator on the previous line (no line break before `++`)');
+                        `line starts with \`${op}\`: keep the binary operator on the previous line (no line break before \`${op}\`)`);
                 }
             }
 

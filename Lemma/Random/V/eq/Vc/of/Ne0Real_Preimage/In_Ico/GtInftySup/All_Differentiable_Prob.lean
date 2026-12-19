@@ -35,10 +35,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   (fun θ' => M.V θ' γ t sₜ) =ᶠ[𝓝 θ] fun θ' => M.V0 R θ' γ sₜ := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   obtain ⟨Cg, hCgbound⟩ := id h₃
   have h₅le : ∀ sₜ, ∫ aₜ, sSup (Set.range fun θ => ‖∇[θ] M.prob θ sₜ aₜ‖) ∂μ.measure ≤ Cg := fun x => hCgbound ⟨x, rfl⟩
   have hs : s = fun t ω => (ω t).2.1 :=
@@ -53,4 +52,4 @@ private lemma main
 
 
 -- created on 2026-10-06
--- updated on 2026-12-13
+-- updated on 2026-12-19

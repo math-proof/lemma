@@ -20,9 +20,9 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part7
-public import Lemma.Fin.CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0
+public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
 public import Lemma.Real.RothCoordinateBase.Gt_0
-public import Lemma.Fin.CardRothBox.le.Pow2Sum.of.All_Gt_0
+public import Lemma.Fin.CardRothBox.le.Pow2Sum.All_Lt0
 public import Lemma.Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff
 public import Lemma.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
 public import Lemma.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
@@ -73,7 +73,7 @@ theorem roth_ridout_exists_auxiliary_coeff
   have hd : 0 < d := by dsimp [d]; omega
   have hcard : M < N := by
     exact roth_low_equation_card_lt hr hm hγ0 hparamStrict
-  have hMpos : 0 < M := Fin.CardRothLowIndex.Gt_0.of.Lt_Div1'2.Gt_0.Gt_0 hm hd hγhalf
+  have hMpos : 0 < M := Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0 hm hd hγhalf
   have htwice : 2 * M ≤ N := by
     exact roth_low_equation_twice_card_le hr hm hγ0 hparamHalf
   obtain ⟨c, hc, hker, hcnorm⟩ :=
@@ -118,7 +118,7 @@ theorem roth_ridout_exists_auxiliary_coeff
         norm_num
       _ ≤ (N : ℝ) * ‖c‖ := by
         simpa [N, nsmul_eq_mul] using hsumNorm
-  have hN : N ≤ 2 ^ S := Fin.CardRothBox.le.Pow2Sum.of.All_Gt_0 hr
+  have hN : N ≤ 2 ^ S := Fin.CardRothBox.le.Pow2Sum.All_Lt0 hr
   have hl1Nat := Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff c
   have hl1 : (rothMvL1 (rothMvOfCoeff c) : ℝ) ≤
       (((8 * rothCoordinateBase α) ^ S : ℕ) : ℝ) := by

@@ -25,10 +25,9 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   M.V θ γ t sₜ = M.V0 R θ γ sₜ := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   let r : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → ℝ := fun t ω => (ω t).1
   let s : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒮 := fun t ω => (ω t).2.1
   let a : ℕ → (ℕ → ℝ × 𝒮 × 𝒜) → 𝒜 := fun t ω => (ω t).2.2
@@ -55,4 +54,4 @@ private lemma main
 
 
 -- created on 2026-11-12
--- updated on 2026-12-13
+-- updated on 2026-12-19

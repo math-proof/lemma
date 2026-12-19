@@ -177,7 +177,7 @@ private lemma main
           (ℙ[M[s[t]] θ'](a[t] | s[t]) : ℝ)))) := by
 -- proof
   intro hPas _ _ _ _ _ _ Â s₀
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   have hGAE := Grad_Expect.eq.Expect_Dot_Fun_SMulMulSub1_DotPow_Id_Grad_LogProb_CondGetS.All_Eq.All_Measurable.LtInfty.All_IntegrableFun_SSupMeasure.All_BddAboveProperty.LtSup_Integral_SSupInfty.All_Differentiable.IsConditionalProbability.SubsetIco
@@ -1337,4 +1337,4 @@ private lemma main
 
 
 -- created on 2026-11-11
--- updated on 2026-12-13
+-- updated on 2026-12-19

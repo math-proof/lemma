@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.NumberTheoryI.code.StieltjesIntegral.Part2
-public import Theorem.Nat.Atlas.v1.NumberTheoryI.code.StieltjesIntegral
+public import Lemma.Nat.Atlas.v1.NumberTheoryI.code.StieltjesIntegral
 
 public section
 

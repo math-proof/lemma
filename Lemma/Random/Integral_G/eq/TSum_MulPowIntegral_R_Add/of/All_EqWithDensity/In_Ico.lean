@@ -29,7 +29,7 @@ private lemma main
   ∫ ω, ((γ ^ (id : ℕ → ℕ)) ⬝ᵥ r[t:]) ω ∂(M θ)[|B] =
     ∑' k, γ ^ k * ∫ ω, r (t + k) ω ∂(M θ)[|B] := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   obtain rfl : r = fun t ω ↦ (ω t).1 :=
@@ -71,4 +71,4 @@ private lemma main
 
 
 -- created on 2026-11-14
--- updated on 2026-12-13
+-- updated on 2026-12-19

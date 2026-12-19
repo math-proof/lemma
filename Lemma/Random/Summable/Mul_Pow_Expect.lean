@@ -25,7 +25,7 @@ private lemma main
 -- imply
   Summable (fun k => γ ^ k * ∫ ω, r (t + k) ω ∂(M θ)[|B]) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   refine Summable.of_norm_bounded ((summable_geometric_of_lt_one h₀.1 h₀.2).mul_right |R|) fun k => ?_
@@ -46,4 +46,4 @@ private lemma main
 
 
 -- created on 2026-09-26
--- updated on 2026-12-13
+-- updated on 2026-12-19

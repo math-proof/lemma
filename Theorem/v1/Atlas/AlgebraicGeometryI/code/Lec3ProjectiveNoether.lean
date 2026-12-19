@@ -3,7 +3,7 @@ public import Theorem.v1.Atlas.AlgebraicGeometryI.code.NoetherNormalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherNormalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NakayamaApplications
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherNullstellensatzChain
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.NoetherianTopological
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec2AffineVarieties
 public import Theorem.v1.Atlas.AlgebraicGeometryI.code.NakayamaApplications

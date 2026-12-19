@@ -1,7 +1,7 @@
 /- https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExtTest/Combinatorics/SimpleGraph/StronglyRegular.lean -/
 module
 
-public import Theorem.Finset.SimpleGraph.StronglyRegular
+public import Lemma.Finset.SimpleGraph.StronglyRegular
 
 public section
 

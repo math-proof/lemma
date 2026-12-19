@@ -30,10 +30,9 @@ private lemma main
   ∫ x, M.V0 R θ γ x ∂M.init.toMeasure =
     ∑' t, γ ^ t * ∫ ω, r t ω ∂(M θ) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
-  dsimp only
   have hW : ∀ t, ∫ ω, r t ω ∂(M θ) =
     ∫ x, M.Wkd R θ t x ∂M.init.toMeasure := fun t =>
     Integral_R.eq.Integral_Wkd.of.All_Eq.All_EqWithDensity (M := M) h₁ θ t
@@ -76,4 +75,4 @@ private lemma main
 
 
 -- created on 2026-10-20
--- updated on 2026-12-13
+-- updated on 2026-12-19

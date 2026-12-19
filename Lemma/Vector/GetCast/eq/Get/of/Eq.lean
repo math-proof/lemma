@@ -23,18 +23,19 @@ private lemma main
   simp [List.Vector.get]
   aesop
 
-@[path, Fun]
+@[path]
 private lemma Fun
+  {α : Sort u}
 -- given
   (h : n = n')
   (v : Fin n → α)
   (i : Fin n') :
 -- imply
-  (cast (congrArg (fun n => Fin n → α) h) v)[i] = v[i.cast h.symm] := by
+  cast (congrArg (fun n => Fin n → α) h) v i = v (i.cast h.symm) := by
 -- proof
-  simp
-  aesop
+  subst h
+  rfl
 
 
 -- created on 2025-07-06
--- updated on 2026-11-29
+-- updated on 2026-12-18

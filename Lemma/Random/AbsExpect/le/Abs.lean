@@ -25,7 +25,7 @@ private lemma main
   let R := M.toStochasticMDP.reward_bdd.choose
   ‖∫ ω, r t ω ∂(M θ)[|B]‖ ≤ |R| := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  extract_lets R
   have hR : ∀ p, (M.reward p : Measure ℝ) (Set.Icc (-R) R) = 1 :=
     M.toStochasticMDP.reward_bdd.choose_spec
   have hae : ∀ᵐ ω ∂(M θ)[|B], ‖r t ω‖ ≤ |R| :=
@@ -42,4 +42,4 @@ private lemma main
 
 
 -- created on 2026-09-26
--- updated on 2026-12-13
+-- updated on 2026-12-19

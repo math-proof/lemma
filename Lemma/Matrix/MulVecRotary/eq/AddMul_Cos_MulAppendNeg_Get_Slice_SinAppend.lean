@@ -35,7 +35,6 @@ private lemma pythonic
   have htail : cast (congrArg (fun n => Fin n → ℝ) h₁) (-x[d:]) =
       fun a : Fin d => -x[a.natAdd d] := by
     funext a
-    show (cast (congrArg (fun n => Fin n → ℝ) h₁) (-x[d:]))[a] = _
     rw [Vector.GetCast.eq.Get.of.Eq.fun h₁]
     simp only [Pi.neg_apply, GetElem.fin, Function.getSliceFin]
     apply congrArg Neg.neg
@@ -50,7 +49,6 @@ private lemma pythonic
   have hhead : cast (congrArg (fun n => Fin n → ℝ) h₀) x[:d] =
       fun a : Fin d => x[a.castAdd d] := by
     funext a
-    show (cast (congrArg (fun n => Fin n → ℝ) h₀) x[:d])[a] = _
     rw [Vector.GetCast.eq.Get.of.Eq.fun h₀]
     simp only [GetElem.fin, Function.getSliceFin]
     apply congrArg x
@@ -74,7 +72,6 @@ private lemma pythonic
   ·
     conv_lhs => rw [append_eq, Fin.append_left]
     have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (-x[d:] ++ x[:d]) (a.castAdd _)
-    simp only [GetElem.fin] at hget
     rw [hget]
     have hidx : (a.castAdd d).cast hlen =
         (⟨a, a.isLt.trans_eq h₁.symm⟩ : Fin ((⟨(d : ℤ), (x.length : ℤ), (1 : ℤ)⟩ : Slice).length (d + d))).castAdd _ := by
@@ -83,7 +80,6 @@ private lemma pythonic
     rw [hidx]
     conv_rhs => rw [append_eq, Fin.append_left]
     have hback := Vector.GetCast.eq.Get.of.Eq.fun h₁ (-x[d:]) a
-    simp only [GetElem.fin] at hback
     have hsame : a.cast h₁.symm = ⟨a, a.isLt.trans_eq h₁.symm⟩ := by
       apply Fin.ext
       simp [Fin.val_cast]
@@ -91,7 +87,6 @@ private lemma pythonic
   ·
     conv_lhs => rw [append_eq, Fin.append_right]
     have hget := Vector.GetCast.eq.Get.of.Eq.fun hlen.symm (-x[d:] ++ x[:d]) (a.natAdd _)
-    simp only [GetElem.fin] at hget
     rw [hget]
     have hidx : (a.natAdd d).cast hlen =
         (⟨a, a.isLt.trans_eq h₀.symm⟩ : Fin ((⟨(0 : ℤ), (d : ℤ), (1 : ℤ)⟩ : Slice).length (d + d))).natAdd _ := by
@@ -100,7 +95,6 @@ private lemma pythonic
     rw [hidx]
     conv_rhs => rw [append_eq, Fin.append_right]
     have hback := Vector.GetCast.eq.Get.of.Eq.fun h₀ x[:d] a
-    simp only [GetElem.fin] at hback
     have hsame : a.cast h₀.symm = ⟨a, a.isLt.trans_eq h₀.symm⟩ := by
       apply Fin.ext
       simp [Fin.val_cast]

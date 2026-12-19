@@ -89,7 +89,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CurveCoveringBridg
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CurveGenusGeometric
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.CurvesNormalization
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DedekindCurve
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeAdditivity
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeAdditivity
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.DegreeFormula
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsConsolidation
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.DerivedFunctorsDefs
@@ -183,7 +183,7 @@ public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8Blowup
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8CompleteVarieties
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec8IntersectionCodim
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.Lec9Blowups
-public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
+public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearChangeVariables
 public import Lemma.Scheme.Atlas.v1.AlgebraicGeometryI.code.LinearEquivDivisors
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocalIntersectionMultiplicity
 public import Theorem.Scheme.Atlas.v1.AlgebraicGeometryI.code.LocallyFactorialDivisors

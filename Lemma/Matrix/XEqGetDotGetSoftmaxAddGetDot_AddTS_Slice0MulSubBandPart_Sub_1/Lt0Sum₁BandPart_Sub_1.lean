@@ -134,6 +134,9 @@ attention output equals the stacked per-row softmax over the dilated slice
 `K[β[i]:ζ[i]:d] + K''[i][0:ζ[i]-β[i]:d]` attending to
 `V[β[i]:ζ[i]:d] + V''[i][0:ζ[i]-β[i]:d]`, where `K''` and `V''` reindex `K'` and `V'` by
 `j ↦ (n - 1) ⊓ (j + β[i])` on the window of length `n ⊓ (l + u - 1)`.
+
+Self-Attention with Relative Position Representations
+(https://arxiv.org/abs/1803.02155)
 -/
 @[path]
 private lemma main

@@ -955,6 +955,16 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                     const declList = declspec;
                     for (let i = 0; i < declList.length; ++i) {
                         const st = declList[i];
+                        // `lemma name {a : T} {s t : S}` followed by indented binder lines:
+                        // the continuation is a `LeanArgsIndented` / `LeanArgsNewLineSeparated`
+                        // container. Unwrap it so the `-- given` comment and the given
+                        // binders inside are classified like binders written on their own lines.
+                        if (st instanceof L.LeanArgsIndented || st instanceof L.LeanArgsNewLineSeparated) {
+                            const parts = st.args ?? [st.lhs, st.rhs].filter((x) => x != null);
+                            declList.splice(i, 1, ...parts);
+                            --i;
+                            continue;
+                        }
                         if (st instanceof L.LeanBracket) {
                             instImplicit.push(strStmt(st));
                             const ia = st.arg;

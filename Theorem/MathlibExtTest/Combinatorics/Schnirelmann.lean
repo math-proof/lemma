@@ -2,7 +2,7 @@
 module
 
 public import Def.Combinatorics.Schnirelmann
-public import Theorem.Finset.Schnirelmann
+public import Lemma.Finset.Schnirelmann
 public import Mathlib.Tactic
 
 public section

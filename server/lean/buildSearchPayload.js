@@ -11,6 +11,7 @@ import { getMysqlPool } from './fetchLemmaMysql.js';
 import { moduleToLeanPath, moduleToRepoLeanPath, fileExists } from './modulePath.js';
 import { conclusionNodeOf, sectionFormulaNodes } from '../../scripts/lemmaPath.js';
 import { matchAt } from '../leanSubtreeMatch.js';
+import { latexToFingerprint } from '../parser/latexFingerprint.js';
 
 /** `lean` values that mean "the checkbox is on"; the expression is in `q`. */
 const LEAN_OPTION_FLAGS = new Set(['on', 'true', '1', '']);
@@ -691,6 +692,45 @@ async function searchLeanHits(expression, { limit, offset, sections, preferImply
   return { data, exact, similar, more };
 }
 
+/** A backslash command (`\frac`, `\sum`) means the query is raw LaTeX. */
+function looksLikeLatex(text) {
+  return /\\[A-Za-z]+/.test(String(text ?? ''));
+}
+
+/** LaTeX source → fingerprint tree → the same formula hits as Lean search. */
+async function searchLatexHits(source, { limit, offset, sections, preferImply = false }) {
+  let data = [];
+  let exact = [];
+  let more = false;
+  try {
+    const json = latexToFingerprint(String(source ?? ''));
+    if (json == null || json === '') return { data, exact, similar: [], more };
+    const { searchJsonExact } = await import('../leanInvertedIndex.js');
+    const pool = getMysqlPool();
+    const result = await searchJsonExact(json, { limit, offset, pool, sections, preferImply });
+    const queryJson = result.query?.json ?? json;
+    const enrich = async (hit) => {
+      if (hit.section && hit.section !== 'imply') {
+        if (hit.section === 'proof') {
+          const steps = await storedProofSteps(pool, hit.module);
+          return { ...hit, match: 'exact', ...proofLatex(hit.module, hit, queryJson, steps) };
+        }
+        return { ...hit, match: 'exact', ...sectionLatex(hit.module, hit, queryJson) };
+      }
+      return { ...hit, match: 'exact', ...latexForModule(hit.module, queryJson, hit.lemmaId) };
+    };
+    exact = await Promise.all(result.hits.map((hit) => enrich(hit)));
+    data = exact;
+    more = (result.total ?? exact.length) > offset + exact.length;
+  } catch (e) {
+    console.warn('[latex-search]', e.message);
+    data = [];
+    exact = [];
+    more = false;
+  }
+  return { data, exact, similar: [], more };
+}
+
 async function searchDocstrings(query, { limit, offset }) {
   const qt = String(query ?? '').trim();
   const pool = getMysqlPool();
@@ -755,9 +795,10 @@ export async function buildSearchPayload(rawDict, projectUser) {
     }
   }
 
-  const MODES = new Set(['lean', 'path', 'nlp', 'agent']);
+  const MODES = new Set(['lean', 'path', 'nlp', 'latex']);
   let rawMode = String(dict.mode ?? '').trim();
   if (rawMode === 'word') rawMode = 'nlp';
+  if (rawMode === 'agent') rawMode = 'latex';
   let mode = MODES.has(rawMode) ? rawMode : '';
   if (!mode) {
     if (lean) mode = 'lean';
@@ -766,8 +807,10 @@ export async function buildSearchPayload(rawDict, projectUser) {
   const queryText =
     dict.q !== undefined && dict.q !== null && String(dict.q) !== '' ? String(dict.q) : null;
   const hasReplacement = dict.replacement != null && String(dict.replacement) !== '';
-  // No mode: path, then lean, then nlp, then agent. A named mode, a lean or
-  // docstring flag, a replacement, or a type listing stays on that one scan.
+  // No mode: path, then lean, then nlp, then latex. A query with a LaTeX
+  // command skips lean and nlp, because those scans misread `\frac` and the
+  // like. A named mode, a lean or docstring flag, a replacement, or a type
+  // listing stays on that one scan.
   const auto =
     !mode &&
     !synthesized &&
@@ -788,7 +831,7 @@ export async function buildSearchPayload(rawDict, projectUser) {
       docstring = true;
       docstringQuery = String(dict.q ?? '');
       lean = null;
-    } else if (mode === 'agent') {
+    } else if (mode === 'latex') {
       docstring = false;
       lean = null;
     } else {
@@ -845,6 +888,22 @@ export async function buildSearchPayload(rawDict, projectUser) {
       mode = 'path';
       data = pathHit.data;
       more = pathHit.more;
+    } else if (looksLikeLatex(queryText)) {
+      const latexHit = await searchLatexHits(queryText, {
+        limit,
+        offset,
+        sections: ['given', 'imply', 'proof'],
+        preferImply: true,
+      });
+      mode = 'latex';
+      docstring = false;
+      lean = null;
+      data = latexHit.data;
+      exact = latexHit.exact;
+      similar = latexHit.similar;
+      more = latexHit.more;
+      const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
+      if (found.length) reportedSections = found;
     } else {
       const expression = String(queryText).trim();
       const leanHit = await searchLeanHits(expression, {
@@ -872,15 +931,39 @@ export async function buildSearchPayload(rawDict, projectUser) {
           data = nlpHit.data;
           more = nlpHit.more;
         } else {
-          mode = 'agent';
+          const latexHit = await searchLatexHits(queryText, {
+            limit,
+            offset,
+            sections: ['given', 'imply', 'proof'],
+            preferImply: true,
+          });
+          mode = 'latex';
           docstring = false;
           lean = null;
-          data = [];
+          data = latexHit.data;
+          exact = latexHit.exact;
+          similar = latexHit.similar;
+          more = latexHit.more;
+          const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
+          if (found.length) reportedSections = found;
         }
       }
     }
-  } else if (mode === 'agent') {
-    data = [];
+  } else if (mode === 'latex') {
+    const latexHit = await searchLatexHits(
+      String(dict.q ?? ''),
+      requestedSections.length
+        ? { limit, offset, sections }
+        : { limit, offset, sections: ['given', 'imply', 'proof'], preferImply: true },
+    );
+    data = latexHit.data;
+    exact = latexHit.exact;
+    similar = latexHit.similar;
+    more = latexHit.more;
+    if (!requestedSections.length) {
+      const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
+      if (found.length) reportedSections = found;
+    }
   } else if (lean) {
     // Named mode=lean with no `section`: same imply-first then given/proof
     // scan as the automatic lean step. An explicit `section=` list stays exact.

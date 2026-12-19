@@ -59,12 +59,12 @@ private lemma Fun
     rfl
   split_ifs with h
   ·
-    rw [GetCast.eq.Get.of.Eq.fun.fun h_eq, h_j]
+    rw [GetCast.eq.Get.of.Eq.fun h_eq, h_j]
     rw [GetAppend.eq.Get.of.Lt.fun.fun h]
     rw [GetRepeat.eq.Get_Mod.fun]
   ·
     have h₀ : n / m * m ≤ i.val := by omega
-    rw [GetCast.eq.Get.of.Eq.fun.fun h_eq, h_j]
+    rw [GetCast.eq.Get.of.Eq.fun h_eq, h_j]
     rw [GetAppend.eq.Get_Sub.of.Lt_Add.Ge.fun.fun (i := j) h₀]
     exact EqGet0_0.fun.fun (n := n % m) ⟨i.val - n / m * m, by omega⟩
 

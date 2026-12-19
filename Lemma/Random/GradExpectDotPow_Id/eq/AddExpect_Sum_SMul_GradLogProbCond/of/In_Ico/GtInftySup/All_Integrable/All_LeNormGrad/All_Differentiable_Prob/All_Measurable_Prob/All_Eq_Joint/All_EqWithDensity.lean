@@ -44,8 +44,8 @@ private lemma main
   ∑' t, γ ^ t • fderiv ℝ (fun θ => ∫ ω, r t ω ∂(M θ)) θ =
     S + γ ^ n • ∫ x, fderiv ℝ (fun θ => M.V0 R θ γ x) θ ∂((M θ).map (s n)) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
-  dsimp only
+  extract_lets R S
+  unfold S
   have hinit := Map.eq.Init.of.All_Eq_Joint.All_EqWithDensity (M := M) h₁ θ
   rw [
     TSum_SMul.eq.Integral_Fderiv_Vkd.of.In_Ico.GtInftySup.All_Integrable.All_LeNormGrad.All_Differentiable_Prob.All_Measurable_Prob.All_EqWithDensity
@@ -68,4 +68,4 @@ private lemma main
 
 
 -- created on 2023-04-04
--- updated on 2026-12-13
+-- updated on 2026-12-19

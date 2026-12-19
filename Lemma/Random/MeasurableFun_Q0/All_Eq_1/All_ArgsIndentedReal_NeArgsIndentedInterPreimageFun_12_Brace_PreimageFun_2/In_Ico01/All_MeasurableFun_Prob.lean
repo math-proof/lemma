@@ -23,7 +23,7 @@ private lemma main
 -- imply
   Measurable (fun z : 𝒮 × 𝒜 => M.Q0 θ γ z.1 z.2) := by
 -- proof
-  set R := M.toStochasticMDP.reward_bdd.choose
+  let R := M.toStochasticMDP.reward_bdd.choose
   have hEq : (fun z : 𝒮 × 𝒜 => M.Q0 θ γ z.1 z.2) =
       fun z => M.rkd R z.1 z.2 + γ * ∫ y, M.V0 R θ γ y ∂(M.trans z) := by
     funext z
@@ -36,4 +36,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-13
+-- updated on 2026-12-19
