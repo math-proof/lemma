@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Finset.GtKS.of.All_Ge.apply(Eq[-1])
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], _n)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], _n)
 
     Eq << Eq[-1].this.expr.apply(Nat.Ge.of.Gt)
 

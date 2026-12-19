@@ -26,7 +26,7 @@ def prove(Eq):
     t = Symbol(nonnegative=True)
     Eq << GreaterEqual(log(1 + t), 0, plausible=True)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], t)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], t)
 
     t = Eq[-1].variable
     Eq << Bool.Function.All.apply(Eq[-1])

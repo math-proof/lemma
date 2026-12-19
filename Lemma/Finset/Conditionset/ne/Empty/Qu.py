@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Set.Ne_Empty.of.Any_In.apply(Eq.plausible)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], _t)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], _t)
 
 
 

@@ -124,7 +124,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Tensor.DetDot.eq.MulDetS.trois)
 
-    Eq << Eq[-1].subs(Eq.det_lamda).apply(Bool.All.of.Cond, i)
+    Eq << Eq[-1].subs(Eq.det_lamda).apply(Nat.All.forall_const_of_true, i)
 
     Eq << Bool.And.given.And.subst.All_Eq.apply(Eq.deduction & Eq[-1])
 

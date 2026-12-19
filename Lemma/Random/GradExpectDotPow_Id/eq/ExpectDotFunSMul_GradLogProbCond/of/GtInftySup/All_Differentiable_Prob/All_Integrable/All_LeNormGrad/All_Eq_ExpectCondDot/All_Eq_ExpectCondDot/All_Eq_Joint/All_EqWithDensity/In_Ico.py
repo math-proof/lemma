@@ -11,7 +11,7 @@ def apply(eq, Q_def, V_def, lt):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Real, Random, Bool, Nat
+    from Lemma import Tensor, Real, Random, Nat
 
     b, D = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True) # states / observation
@@ -42,13 +42,13 @@ def prove(Eq):
 
     Eq << Real.All_Le_Sup.apply(Eq[3].lhs)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], s[t].bvar, simplify=None)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], s[t].bvar, simplify=None)
 
     Eq << Real.LeSup.of.All_Le.apply(Eq[-1])
 
     Eq << Nat.Le.of.Le.Le.apply(Eq[-1], Eq.le_sup)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], t, simplify=None)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], t, simplify=None)
 
     Eq << Real.LeSup.of.All_Le.apply(Eq[-1])
 

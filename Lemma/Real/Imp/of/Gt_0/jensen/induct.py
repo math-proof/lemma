@@ -137,7 +137,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Eq.induct1.lhs)
 
-    Eq << Eq[-1].this.find(Greater).apply(Bool.All.of.Cond, Eq[-1].find(Derivative).variable)
+    Eq << Eq[-1].this.find(Greater).apply(Nat.All.forall_const_of_true, Eq[-1].find(Derivative).variable)
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 

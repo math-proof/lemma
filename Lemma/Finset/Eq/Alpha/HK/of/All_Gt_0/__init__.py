@@ -51,7 +51,7 @@ def prove(Eq):
     n_ = Symbol('n', domain=Range(3, oo))
     Eq << Finset.Eq.Alpha.HK.of.All_Gt_0.induct.apply(Eq[0].subs(n, n_))
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], n_)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], n_)
 
     _n = Eq[-1].variable
     Eq << Bool.Function.All.apply(Eq[-1])

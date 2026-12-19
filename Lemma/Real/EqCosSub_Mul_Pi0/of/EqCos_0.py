@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.of.All_Imp.Cond.apply(Eq[0], Eq[-1], n=n, start=0)
 
-    Eq << Bool.All.of.Cond.apply(Eq[2], n)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[2], n)
 
     # https://en.wikipedia.org/wiki/Argument_(complex_analysis)
 

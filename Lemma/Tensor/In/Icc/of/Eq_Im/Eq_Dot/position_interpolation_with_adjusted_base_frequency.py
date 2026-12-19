@@ -129,13 +129,13 @@ def prove(Eq):
 
     Eq << Real.Gt_0.Sin.of.In_Icc.apply(Eq[-1])
 
-    Eq.gt_zero = Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq.gt_zero = Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq << Tensor.All_Le_ReducedMax.apply(ReducedMax(x ** 2))
 
     Eq << Eq[-1].subs(i, 2 * j) + Eq[-1].subs(i, 2 * j + 1)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq <<= Eq.gt_zero & Eq[-1]
 
@@ -147,7 +147,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(i, 2 * j) + Eq[-1].subs(i, 2 * j + 1)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq <<= Eq.gt_zero & Eq[-1]
 
@@ -159,7 +159,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Mul_Add.eq.AddMulS)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq << Finset.GeSum.of.All_Ge.apply(Eq[-1])
 
@@ -206,7 +206,7 @@ def prove(Eq):
 
     Eq << Real.LeSin.of.Gt_0.apply(Eq.gt_zero_eta)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq << Finset.LeSum.of.All_Le.apply(Eq[-1])
 

@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Tensor.Dot.eq.Sum_MulGetS)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     j = Eq[-1].lhs.index
     Eq << Eq[-1].subs(j, i)

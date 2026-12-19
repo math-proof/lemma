@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(t, t + k)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], k, simplify=None)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], k, simplify=None)
 
     Eq << Real.LeSup.of.All_Le.apply(Eq[-1])
 

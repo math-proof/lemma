@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq.le = Eq[-1].this.lhs.apply(Int.AddAddS.eq.MulAddS, factor=x1)
 
-    Eq.all_is_positive = Bool.All.of.Cond.apply(Eq[1], x)
+    Eq.all_is_positive = Nat.All.forall_const_of_true.apply(Eq[1], x)
 
     Eq.x0_contains, Eq.x1_contains = Element(x0, domain, plausible=True), Element(x1, domain, plausible=True)
 

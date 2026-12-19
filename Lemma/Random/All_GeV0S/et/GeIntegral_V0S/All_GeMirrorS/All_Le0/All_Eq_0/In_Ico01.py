@@ -14,7 +14,7 @@ def apply(eq, Q_def, V_def, MDV_def, ge):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool, Nat, Rat, Int, Real
+    from Lemma import Random, Nat, Rat, Int, Real
 
     b, D = Symbol(integer=True, positive=True)
     s = Symbol(shape=(oo, b), real=True, random=True) # states / observation
@@ -99,7 +99,7 @@ def prove(Eq):
 
     Eq << Nat.GeMulS.of.Ge.Gt_0.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], s[t].bvar, simplify=None)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], s[t].bvar, simplify=None)
 
     Eq << Real.GeInf.of.All_Ge.apply(Eq[-1])
 

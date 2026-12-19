@@ -16,7 +16,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     from Lemma.Finset.Alpha.gt.Zero import alpha
     from Lemma.Finset.H.eq.Add.definition import H
     from Lemma.Finset.K.eq.Add.definition import K
@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Finset.Alpha.eq.Mul.HK.induct.apply(alpha(x[:_n + 1]))
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], _n)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], _n)
 
     Eq.n1 = Imply(Equal(n, 1), Eq.hypothesis, plausible=True)
 

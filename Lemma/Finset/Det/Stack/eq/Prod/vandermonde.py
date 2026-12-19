@@ -96,7 +96,7 @@ def prove(Eq):
     D = D._subs(i, _i)
     Eq << Finset.Det.eq.Sum.expansion_by_minors.apply(Det(D), j=0)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], _i)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], _i)
 
     Eq << Bool.All.All.All_Eq.apply(Eq[-1], Eq.recursion)
 

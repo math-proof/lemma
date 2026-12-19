@@ -19,7 +19,7 @@ def prove(Eq):
     m = Symbol(integer=True, positive=True)
     Eq << Nat.GtPowS.of.Gt.Ge_0.Gt_0.apply(Eq[1], m)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], m)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], m)
 
     Eq << Bool.Function.All.apply(Eq[-1])
 

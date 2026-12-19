@@ -12,7 +12,7 @@ def apply(ge, n, N=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat, Int
+    from Lemma import Nat, Int
 
     a = Symbol(real=True, shape=(oo,), given=True)
     n, N = Symbol(integer=True)
@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Nat.Imp.All_Imp.apply(Eq[-1], n=m, start=0)
 
-    Eq << Bool.All.of.Cond.apply(Eq[2], m)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[2], m)
 
     Eq << Eq[-1].subs(n, N)
 

@@ -17,7 +17,7 @@ def prove(Eq):
     f = Function(real=True, shape=())
     Eq << apply(Equal(Limit[x:oo](f(x)), a))
 
-    Eq.all = Bool.All.of.Cond.apply(Eq[1], Eq[1].find(Abs < ~Symbol))
+    Eq.all = Nat.All.forall_const_of_true.apply(Eq[1], Eq[1].find(Abs < ~Symbol))
 
     ε = Eq.all.variable
     Eq << All(Eq.all.expr, (ε, Interval(1, oo)), plausible=True)
@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Less).apply(Nat.Lt_Add_1.of.Lt, χ)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], χ)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], χ)
 
     Eq <<= Eq.all & Eq[2]
 

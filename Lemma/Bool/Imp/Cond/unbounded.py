@@ -29,13 +29,13 @@ def apply(self, var=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     x = Symbol(positive=True)
     f = Function(integer=True, shape=())
     Eq << apply(f(x) > 0, x)
 
-    Eq << Bool.All.of.Cond.apply(Eq[0])
+    Eq << Nat.All.forall_const_of_true.apply(Eq[0])
 
     Eq << Bool.Function.All.apply(Eq[-1])
 

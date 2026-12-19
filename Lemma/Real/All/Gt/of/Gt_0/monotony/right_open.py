@@ -12,14 +12,14 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Nat
 
     a, b = Symbol(real=True)
     x = Symbol(domain=Interval(a, b, right_open=True))
     f = Function(real=True)
     Eq << apply(Derivative[x](f(x)) > 0)
 
-    Eq << Bool.All.of.Cond.apply(Eq[0], x)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[0], x)
 
     Eq << Real.All.Gt.of.All_Gt_0.monotony.right_open.apply(Eq[-1])
 

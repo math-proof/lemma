@@ -26,7 +26,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Finset, Nat
+    from Lemma import Set, Finset, Nat
 
     n, a = Symbol(integer=True)
     f = Function(complex=True)
@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.doit()
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], _n)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], _n)
 
     Eq << Eq[-1].this.apply(Nat.All.limits.subst.offset, -1).reversed
 

@@ -1,0 +1,40 @@
+from util import *
+
+
+def all(self, x):
+    assert not x.is_given
+    assert self._has(x)
+
+    if x.is_bounded:
+        _x = x.unbounded
+        return ForAll(self._subs(x, _x), (_x, x.domain))
+    else:
+        return ForAll(self, (x,))
+
+@apply(given=True)
+def apply(given, var=None):
+    if var is None:
+        var = given.wrt
+    assert var.is_symbol
+    return all(given, var)
+
+
+@prove(provable=False)
+def prove(Eq):
+    from Lemma import Set
+
+    e = Symbol(positive=True)
+    f = Function(integer=True)
+    Eq << apply(f(e) > 0)
+
+    Eq << Set.All.All_Or_NotIn.apply(Eq[1])
+
+
+
+
+
+if __name__ == '__main__':
+    run()
+
+# created on 2018-02-18
+# updated on 2021-12-01

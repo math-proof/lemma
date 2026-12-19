@@ -20,7 +20,7 @@ def apply(eq_k, eq_n, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Set, Nat
 
     n = Symbol(integer=True, positive=True)
     f, g = Symbol(integer=True, shape=(oo,))
@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Set.All.AndAllS_Function.apply(Eq[-1], cond={n})
 
-    Eq << Bool.All.of.Cond.apply(Eq[0], k)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[0], k)
 
 
 if __name__ == '__main__':

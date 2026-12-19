@@ -26,7 +26,7 @@ def prove(Eq):
     j = Symbol(integer=True, nonnegative=True)
     Eq << Eq[2][j]
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], j)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], j)
 
     Eq << Eq[-1].this.apply(Nat.All.limits.subst.offset, -1)
 

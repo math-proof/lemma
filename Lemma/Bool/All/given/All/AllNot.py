@@ -11,7 +11,7 @@ def apply(given, *, cond=None, wrt=None):
     assert not wrt.is_given
 
     if wrt.is_bounded:
-        from Lemma.Bool.All.of.Cond import all
+        from Lemma.Nat.All.forall_const_of_true import all
         given = all(given, wrt)
     else:
         given = All(given, (wrt,))

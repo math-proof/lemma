@@ -19,7 +19,7 @@ def apply(all_contains):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Bool, Nat
 
     a, b, x = Symbol(real=True)
     f = Function(real=True)
@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.simplify().reversed
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], xi)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], xi)
 
 
 if __name__ == '__main__':

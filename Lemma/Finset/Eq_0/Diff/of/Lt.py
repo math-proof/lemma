@@ -11,7 +11,7 @@ def apply(lt, self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Set, Bool
+    from Lemma import Finset, Set, Bool, Nat
 
     x = Symbol(real=True)
     n = Symbol(integer=True, positive=True)
@@ -21,7 +21,7 @@ def prove(Eq):
     d_quote = Symbol(domain=Range(n))
     Eq << Finset.Diff.eq.Zero.apply(Difference(x ** d_quote, (x, n)))
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], d_quote)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], d_quote)
 
     Eq << Bool.Function.All.apply(Eq[-1])
 

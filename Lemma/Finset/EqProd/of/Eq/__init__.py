@@ -16,14 +16,14 @@ def apply(given, *limits, simplify=True):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Finset
+    from Lemma import Finset, Nat
     n = Symbol(integer=True, positive=True)
     i = Symbol(domain=Range(n))
     f, g = Function(shape=(), complex=True)
 
     Eq << apply(Equal(f(i), g(i)), (i, 0, n))
 
-    Eq << Bool.All.of.Cond.apply(Eq[0], i)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[0], i)
 
     Eq << Finset.EqProd.of.All_Eq.apply(Eq[-1])
 

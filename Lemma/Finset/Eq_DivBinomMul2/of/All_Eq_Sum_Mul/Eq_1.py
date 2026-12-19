@@ -126,7 +126,7 @@ def prove(Eq):
 
     Eq << Set.Or_NotIn.All.apply(Eq[-1])
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], x)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], x)
 
     Eq << Set.Or_NotIn.All.apply(Eq[-1])
 

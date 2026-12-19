@@ -20,7 +20,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool
+    from Lemma import Tensor, Nat
 
     p = Symbol(complex=True)
     n = Symbol(integer=True, positive=True)
@@ -31,7 +31,7 @@ def prove(Eq):
     i = Symbol(domain=Range(n))
     Eq << Eq[0].subs(p, i)
 
-    Eq << Bool.All.of.Cond.apply(Eq[-1], i)
+    Eq << Nat.All.forall_const_of_true.apply(Eq[-1], i)
 
     Eq << Tensor.Stack.of.All_Eq.apply(Eq[-1])
 

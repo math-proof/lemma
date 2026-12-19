@@ -5,7 +5,7 @@ from util import *
 def apply(given, var=None):
     if var is None:
         var = given.wrt
-    from Lemma.Bool.All.of.Cond import all
+    from Lemma.Nat.All.forall_const_of_true import all
     return all(given, var)
 
 
