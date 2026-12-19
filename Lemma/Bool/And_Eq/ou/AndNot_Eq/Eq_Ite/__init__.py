@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Bool.And.ou.And.AndOr.apply(Eq[-1])
 
-    Eq << Eq[-1].this.find(Equal[Piecewise]).apply(Bool.OrAndS.of.BFn_Ite.binary)
+    Eq << Eq[-1].this.find(Equal[Piecewise]).apply(Bool.And_Eq.ou.AndNot_Eq.Eq_Ite.binary)
 
     Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, split=False)
 
@@ -69,3 +69,4 @@ if __name__ == '__main__':
 # created on 2018-01-07
 # updated on 2023-05-17
 
+from . import binary
