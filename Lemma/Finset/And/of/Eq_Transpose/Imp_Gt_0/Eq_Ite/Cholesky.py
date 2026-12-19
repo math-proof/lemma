@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-3])
 
-    Eq.L_is_zero = Bool.Imp.of.Cond_Ite.apply(Eq[2], -1)
+    Eq.L_is_zero = Bool.Function_Eq.Eq_Ite.apply(Eq[2], -1)
 
     Eq << Eq.L_is_zero.this.rhs.apply(Set.In_Finset.of.Eq)
 
@@ -100,9 +100,9 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.args[1].expr.T
 
-    Eq << Bool.Imp.of.Cond_Ite.apply(Eq[-1], 1)
+    Eq << Bool.Function_Eq.Eq_Ite.apply(Eq[-1], 1)
 
-    Eq <<= Bool.Imp.And.of.Imp.apply(Eq.lt_infer), Bool.Imp.And.of.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.apply(Eq.lt_infer), Bool.Imp_And.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.find(Less).apply(Nat.EqMin.of.Lt, reverse=True), Eq[-1].this.rhs.find(GreaterEqual).apply(Nat.EqMin.of.Ge, reverse=True)
 

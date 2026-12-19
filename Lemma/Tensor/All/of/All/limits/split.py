@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Set.All.AndAllS_Function, cond={n})
 
-    Eq << Bool.All.given.Imp.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[1])
 
     Eq << Eq[-1].this.find(Element[CartesianSpace]).apply(Set.All.In.of.In_CartesianSpace)
 

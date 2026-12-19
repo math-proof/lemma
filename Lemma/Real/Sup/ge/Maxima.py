@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Real.GeMinima.given.All.Ge.apply(Eq[-1])
 
-    Eq << Bool.All.given.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Real.LeMaxima.of.All_Le)
 

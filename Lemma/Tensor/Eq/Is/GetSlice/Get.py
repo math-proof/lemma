@@ -33,7 +33,7 @@ def prove(Eq):
     y = Symbol(real=True, shape=(oo,))
     Eq << apply(Equal(x, y[:n + 1]))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Tensor.GetSlice.Get.of.Eq)
 

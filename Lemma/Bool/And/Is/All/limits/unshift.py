@@ -37,11 +37,11 @@ def prove(Eq):
 
     Eq << apply(And(All[i:a:n](x[i] > 0), x[a - 1] > 0, x[a - 2] > 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
-    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={a - 2}), Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={a - 2})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={a - 2}), Eq[-1].this.lhs.apply(Set.All.Is.AllInter.AllSDiff.split, cond={a - 2})
 
-    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={a - 1}), Eq[-1].this.lhs.find(All).apply(Bool.All.All.of.All, cond={a - 1})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={a - 1}), Eq[-1].this.lhs.find(All).apply(Set.All.Is.AllInter.AllSDiff.split, cond={a - 1})
 
 
 if __name__ == '__main__':

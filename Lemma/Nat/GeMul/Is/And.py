@@ -15,7 +15,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(GreaterEqual((f(x) >= 0).toNat * y, 1))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.And.of.GeMul)
 

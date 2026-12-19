@@ -18,7 +18,7 @@ def prove(Eq):
     a, b, n = Symbol(integer=True)
     Eq << apply(Equal(n % 2, 1), Element(n, Range(a, b + 1)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In_SetOf_In_IccDiv_2.of.In_Icc.Odd)
 

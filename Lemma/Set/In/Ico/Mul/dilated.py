@@ -22,7 +22,7 @@ def prove(Eq):
     d = Symbol(integer=True, positive=True)
     Eq << apply(Element(x, Range(a, b)), d)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In.Mul.Ico.of.In.dilated, d)
 

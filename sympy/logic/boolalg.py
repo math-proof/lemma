@@ -1171,7 +1171,8 @@ class And(LatticeOp, BooleanFunction):
         i, type = inference_type(token)
         
         if type == 'of':
-            if token[token.index('of') + 1].startswith('And'):
+            of_index = token.index('of')
+            if of_index + 1 < len(token) and token[of_index + 1].startswith('And'):
                 split = False
             else:
                 capitalWords = []

@@ -9,16 +9,16 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool
 
     p, q = Symbol(bool=True)
     Eq << apply(Iff(p, q))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.rhs.apply(Bool.Imp.Imp.given.Iff)
 
-    Eq << Eq[-1].this.lhs.apply(Nat.Iff)
+    Eq << Eq[-1].this.lhs.apply(Bool.Iff)
 
 
 if __name__ == '__main__':

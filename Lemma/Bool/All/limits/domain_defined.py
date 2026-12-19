@@ -33,7 +33,7 @@ def prove(Eq):
     i = Symbol(integer=True)
     Eq << apply(All[i:Range(m)](f[i] > 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.All.of.All.limits.domain_defined)
     Eq << Eq[-1].this.rhs.apply(Bool.All.given.All.limits.domain_defined)

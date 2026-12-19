@@ -21,7 +21,7 @@ def prove(Eq):
     x = Symbol(real=True)
     Eq << apply(a > 0, cond= a * x + b < 0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[1])
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-1])
 

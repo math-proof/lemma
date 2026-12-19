@@ -17,7 +17,7 @@ def prove(Eq):
     A, B = Symbol(etype=dtype.integer, given=True)
     Eq << apply(Element(e, A & B))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq <<= Eq[-2].this.lhs.apply(Set.In.In.of.In_Inter), Eq[-1].this.lhs.apply(Set.In_Inter.of.In.In)
 

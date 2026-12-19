@@ -13,7 +13,7 @@ def prove(Eq):
     a, b = Symbol(real=True)
     Eq << apply(functions.Bool(a > b) > 0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Cond.of.Gt_0)
 

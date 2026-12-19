@@ -24,7 +24,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Bool, Int, Nat, Set
+    from Lemma import Tensor, Bool, Int, Nat, Set, Matrix
 
     n, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -116,7 +116,7 @@ def prove(Eq):
 
     Eq << Eq.z_def.subs(Eq[-1].reversed, Eq.upper_part.reversed, Eq.lower_part)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.upper_triangle.tf.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle_tf.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Symbol).definition
 

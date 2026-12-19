@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << apply(Imply(Element(n, A), Equal(f[n], g[n])), wrt=n)
 
-    Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq.suffice.this.lhs.apply(Bool.OrNot.ImpNot)
 

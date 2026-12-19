@@ -12,7 +12,7 @@ def rotary_matrix(d_r, d_c, b_r, b_c, λ_r, λ_c, θ_r, θ_c, R, i, j, k):
             [Identity(d) * sin(θ),  Identity(d) * cos(θ)]]))
 
 def extract(eq_theta_r, eq_theta_c, eq_R):
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract_theta
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import extract_theta
     d_r, b_r, λ_r, θ_r, i, k = extract_theta(eq_theta_r)
     d_c, b_c, λ_c, θ_c, j, S[k] = extract_theta(eq_theta_c)
 
@@ -29,7 +29,7 @@ def apply(eq_theta_r, eq_theta_c, eq_R, i_, j_):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Matrix, Real, Bool
+    from Lemma import Tensor, Matrix, Bool
     # n denotes sequence length (seq_length)
     # b_r, b_c denotes 10000
     n = Symbol(integer=True, positive=True)
@@ -61,9 +61,9 @@ def prove(Eq):
     i_quote, j_quote = Symbol(integer=True)
     Eq << apply(*rotary_matrix(d_r, d_c, b_r, b_c, λ_r, λ_c, θ_r, θ_c, R, i, j, k), i_quote, j_quote)
 
-    Eq << Real.MulT_Rotary.eq.RotarySub.apply(Eq[0], i_quote)
+    Eq << Matrix.MulT_Rotary.eq.RotarySub.apply(Eq[0], i_quote)
 
-    Eq << Real.MulT_Rotary.eq.RotarySub.apply(Eq[1], j_quote)
+    Eq << Matrix.MulT_Rotary.eq.RotarySub.apply(Eq[1], j_quote)
 
     Eq << Tensor.DotAppendSHstackS.eq.AppendHstackS.apply(*Eq[-2:])
 

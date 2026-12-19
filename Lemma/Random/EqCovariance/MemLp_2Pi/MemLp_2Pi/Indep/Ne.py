@@ -18,7 +18,7 @@ def prove(Eq):
     Eq << apply(
         Equal(x[t] | x[:t], x[t]), i) # history-irrelevant conditional independence assumption
 
-    Eq << Eq[1].this.lhs.apply(Bool.Or.of.Ne)
+    Eq << Eq[1].this.lhs.apply(Bool.Gt.ou.Lt.Ne)
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 

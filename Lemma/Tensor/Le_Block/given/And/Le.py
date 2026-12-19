@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << Bool.Function.All.apply(Eq[-1])
 
-    Eq << Bool.Or.of.Imp.Imp.apply(Eq.infer_lt, Eq[-1])
+    Eq << Bool.AndGt.ou.AndLe.ImpLe.ImpGt.apply(Eq.infer_lt, Eq[-1])
 
 
 

@@ -63,7 +63,7 @@ def prove(Eq):
     f, g = Function(real=True)
     Eq << apply(Equal(f(n), g(n)), Equal(Stack[k:n](f(k)), Stack[k:n](g(k))))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Tensor.Stack.of.Stack.UFn, simplify=None)
 

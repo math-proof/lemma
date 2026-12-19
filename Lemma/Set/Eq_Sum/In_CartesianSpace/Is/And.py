@@ -20,7 +20,7 @@ def prove(Eq):
     m, k = Symbol(integer=True, nonnegative=True)
     Eq << apply(Equal(ReducedSum(t[:n]), m - k), Element(t[:n], CartesianSpace(Range(0, m + 1), n)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
 

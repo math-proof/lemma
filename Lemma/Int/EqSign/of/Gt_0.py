@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq[-2])
 
-    Eq << Bool.Imp.of.Cond_Ite.apply(Eq[-1], 1)
+    Eq << Bool.Function_Eq.Eq_Ite.apply(Eq[-1], 1)
 
     Eq << Nat.Ne.of.Gt.apply(Eq[0])
 

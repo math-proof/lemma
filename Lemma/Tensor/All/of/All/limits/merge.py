@@ -56,11 +56,11 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(All[x[:n]:CartesianSpace(Interval(a, b), n), x[n]:Interval(a, b)](f(x[:n + 1]) > 0))
 
-    Eq << Bool.All.given.Imp.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[1])
 
     Eq << Eq[-1].this.lhs.apply(Set.All.In.of.In_CartesianSpace)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={n})
+    Eq << Eq[-1].this.lhs.apply(Set.All.Is.AllInter.AllSDiff.split, cond={n})
 
     Eq << Bool.Function.All.apply(Eq[0])
 

@@ -45,7 +45,7 @@ def prove(Eq):
 
 
 
-    Eq << Bool.All.given.Imp.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[1])
 
     Eq << Eq[-1].this.find(Element).apply(Set.Lt.of.In_Ico)
 

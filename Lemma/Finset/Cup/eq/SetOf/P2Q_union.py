@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.limits[0][1].definition
 
-    Eq << Bool.All.given.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Set.In.of.EqCup_Finset, index=n)
 

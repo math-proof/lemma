@@ -14,7 +14,7 @@ def prove(Eq):
     x, y = Symbol(real=True, given=True)
     Eq << apply(x * y >= 0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Or.of.Ge_0.split.Mul)
 

@@ -54,7 +54,7 @@ def prove(Eq):
     x, a, b = Symbol(integer=True)
     Eq << apply(a < x, x < b)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In.Ico.of.Lt.Lt)
 

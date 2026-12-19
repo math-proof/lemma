@@ -14,9 +14,9 @@ def prove(Eq):
     x, a, b = Symbol(real=True, given=True)
     Eq << apply(LessEqual(x, a) | LessEqual(x, b))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Or.Le.of.Le_Max)
+    Eq << Eq[-1].this.lhs.apply(Bool.Le.ou.Le.Le_Max)
 
     Eq << Eq[-2].this.rhs.apply(Nat.Le_Max.given.Or.Le)
 

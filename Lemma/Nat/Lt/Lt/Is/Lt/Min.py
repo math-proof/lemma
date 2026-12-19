@@ -15,7 +15,7 @@ def prove(Eq):
     x, y, b = Symbol(real=True, given=True)
     Eq << apply(x < y, x < b)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.LtMin.of.Lt.Lt)
 

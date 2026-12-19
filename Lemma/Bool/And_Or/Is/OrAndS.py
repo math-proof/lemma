@@ -27,7 +27,7 @@ def prove(Eq):
     f, g = Function(real=True)
     Eq << apply(And((a < b) | (c < d), (f(x) < g(y))))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     # Eq << Eq[-2].this.lhs.apply(Algebra.et.then.ou, simplify=False)
     Eq << Eq[-1].this.lhs.apply(Bool.And_Or.of.OrAndS, cond=f(x) < g(y), simplify=False)

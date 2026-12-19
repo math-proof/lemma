@@ -3,7 +3,7 @@ from util import *
 
 @apply
 def apply(given, *, cond=None, wrt=None):
-    from Lemma.Bool.All.All.of.All import split
+    from Lemma.Set.All.Is.AllInter.AllSDiff.split import split
     given = split(Any, given, cond, wrt)
     return given
 
@@ -17,7 +17,7 @@ def prove(Eq):
     d = Symbol(real=True, positive=True, given=True)
     Eq << apply(Any[x:Interval(-d, d, left_open=True, right_open=True)](f(x) > 0), cond=x < 0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Or.Any.of.Any.split, cond=x < 0)
 

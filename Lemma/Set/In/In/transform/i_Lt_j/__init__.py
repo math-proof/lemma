@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << apply(Element(i, Range(a + d, j + d)), Element(j, Range(a + 1, n)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In.Ico.of.In.In.i_Lt_j.i_in_j)
 

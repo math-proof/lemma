@@ -16,7 +16,7 @@ def prove(Eq):
     z = Symbol(complex=True, given=True)
     Eq << apply(Equal(z, 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.lhs.apply(Complex.Expr.eq.AddRe_MulIIm)
 

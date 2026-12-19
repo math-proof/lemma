@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Real.GeSup.given.All_Any_Gt.apply(Eq[3], 'U')
 
-    Eq << Bool.All.given.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Bool.Function_And.apply(Eq[0], cond=Eq[-1].lhs)
 

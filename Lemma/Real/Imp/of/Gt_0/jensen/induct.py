@@ -88,7 +88,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Mul[Sum]).apply(Finset.Mul_Sum.eq.Sum_Mul)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={n})
+    Eq << Eq[-1].this.lhs.apply(Set.All.Is.AllInter.AllSDiff.split, cond={n})
 
     Eq << Eq[-1].this.apply(Bool.Imp.fold)
 

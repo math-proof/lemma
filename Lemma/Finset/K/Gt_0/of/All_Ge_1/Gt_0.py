@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq.hypothesis.this.expr.apply(Set.All.All, (x[n + 1], 1, oo), simplify=None)
 
-    Eq << Bool.All.And.of.All.apply(Eq[-1], index=0)
+    Eq << Bool.All.of.All.And.limits_cond.apply(Eq[-1], index=0)
 
     Eq << Tensor.All.of.All.limits.merge.apply(Eq[-1])
 

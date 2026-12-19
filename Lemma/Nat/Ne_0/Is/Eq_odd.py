@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << apply(Unequal(n % 2, 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Int.Odd.of.Ne_0)
 

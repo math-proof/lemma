@@ -17,7 +17,7 @@ def prove(Eq):
     d = Symbol(real=True, zero=False)
     Eq << apply(Element(e, {a, b, c}), d)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In.Mul.Finset.of.In, d)
 

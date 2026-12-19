@@ -105,7 +105,7 @@ def prove(Eq):
 
     Eq << Set.InDiv.of.In_Icc.apply(Eq[-1], 3, simplify=None)
 
-    Eq << Complex.EqArgExpMulI.of.In_Ioc.apply(Eq[-1])
+    Eq << Complex.EqArgExpMulI.In_IocNeg_Pi.apply(Eq[-1])
 
     Eq << Eq.arg_p3_w.subs(Eq[-1])
 
@@ -133,7 +133,7 @@ def prove(Eq):
 
     Eq << Set.InDiv.of.In_Icc.apply(Eq[-1], 3, simplify=None)
 
-    Eq << Complex.EqArgExpMulI.of.In_Ioc.apply(Eq[-1])
+    Eq << Complex.EqArgExpMulI.In_IocNeg_Pi.apply(Eq[-1])
 
     Eq << Eq.arg_p3_w.subs(Eq[-1])
 

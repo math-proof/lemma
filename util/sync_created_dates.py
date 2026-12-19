@@ -69,6 +69,7 @@ def lean_keyword_to_py_segment(module: str) -> str:
 
 def normalize_lemma_path(module: str) -> str:
     """Normalize for cross-repo comparison (given→of, prime markers, keyword segments, suffix)."""
+    module = module.translate(str.maketrans("₀₁₂₃₄₅₆₇₈₉", "0123456789"))
     module = module.replace(".given.", ".of.")
     module = py_keyword_to_lean_segment(module)
     module = module.replace("'", "")

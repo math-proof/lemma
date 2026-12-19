@@ -29,7 +29,6 @@ from . import Sup
 from . import AbsExpect
 from . import GeKL
 from . import Inf
-from . import Le
 from . import Ge
 from . import Lim
 from . import Eq_Prob
@@ -60,10 +59,7 @@ from . import Integral_TSum_MulPow
 from . import Zero
 from . import Eq_Sub_MulMul
 from . import GradExpectDotPow_Id
-from . import HasLawAdd
-from . import Lim_ProbLtAbsSubDivSum
 from . import Expect_Mul
-from . import Expect_Mul_Sub1DivProbS
 from . import MEqExpect
 from . import MulProbS_Cond
 from . import Prob_Cond
@@ -71,13 +67,11 @@ from . import Prod_Prob_Cond_Joint
 from . import Prob_GetSlice
 from . import GradVkd
 from . import GradV
-from . import Expect_DivSum_SquareSub_DivSum
 from . import Prob_JointGetS_SliceAdd_1
 from . import Add_Expect
 from . import Add_Expect_Cond_Eq
 from . import All_EqGetPiCond
 from . import All_EqGet_Add_1Add_Max
-from . import All_FunctionNeMapPi_Brace_0EqExpectS_Cond_Eq
 from . import All_EqProb_Joint
 from . import Have
 from . import ArgMax_Prob_CondGetS
@@ -90,7 +84,6 @@ from . import CondIndepGetS_Slice
 from . import HasLaw_WithDensityMeasure
 from . import DistributedSum_Square_ChiSquare
 from . import All_All_EqProbS
-from . import All_FunctionLtAdd_1_Eq_AddLogSum
 from . import All_Eq_Integral_SMulProb_Cond
 from . import All_EqIntegral
 from . import All_EqProb_Cond
@@ -117,3 +110,12 @@ from . import GeExpectS
 from . import NeProb_Get_Slice_0
 from . import LeIntegralS
 from . import EqCovariance
+from . import HasLaw_PoissonMeasureAdd
+from . import RealPiBraceCond_Le_AbsSub
+from . import All_ImpNe_0EqExpectS_Cond_Eq
+from . import Expect_MulSquare_Sub1DivToRealSProb
+from . import NeProb
+from . import VarianceFun_Sum
+from . import EqLim_Prob_BraceLtAbsSubDivSum_Get
+from . import Expect_DivSum_SquareSub_DivSum_Get
+from . import All_ImpLtAdd_1_Eq_AddLogSum

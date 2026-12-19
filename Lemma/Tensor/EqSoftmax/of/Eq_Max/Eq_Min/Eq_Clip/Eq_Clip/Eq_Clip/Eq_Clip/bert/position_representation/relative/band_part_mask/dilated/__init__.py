@@ -58,7 +58,7 @@ def prove(Eq):
     V_dquote = Symbol('V^\"', Stack[j:Min(n, l + u - 1), i:n](V_quote[i, Min(n - 1, j + β[i])]))
     Eq <<= K_dquote.this.definition, V_dquote.this.definition
 
-    Eq << Matrix.XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1.Gt_0.Gt_0.Dvd_Sub_1.Gt_0.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
+    Eq << Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum1BandPart_Sub_1.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
 
     Eq <<= Eq[0][i], Eq[1][i]
 

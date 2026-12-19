@@ -142,6 +142,7 @@ export default {
 		// (dot not consumed) and a trailing .In / .Is / .given at EOS also converts.
 		normPath(name) {
 			return name
+				.replace(/[₀-₉]/g, digit => String(digit.charCodeAt(0) - 0x2080))
 				.replace(/\.given(?=\.|$)/g, '.of')
 				.replace(/\.Is(?=\.|$)/g, '.is')
 				.replace(/\.In(?=\.|$)/g, '.in');

@@ -36,11 +36,11 @@ def prove(Eq):
 
     Eq << apply(And(All[i:n](x[i] > 0), x[n] > 0, x[n + 1] > 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
-    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n + 1}), Eq[-1].this.lhs.apply(Bool.All.All.of.All, cond={n + 1})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n + 1}), Eq[-1].this.lhs.apply(Set.All.Is.AllInter.AllSDiff.split, cond={n + 1})
 
-    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n}), Eq[-1].this.lhs.args[1].apply(Bool.All.All.of.All, cond={n})
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.AndAllS_Function, cond={n}), Eq[-1].this.lhs.args[1].apply(Set.All.Is.AllInter.AllSDiff.split, cond={n})
 
 
 if __name__ == '__main__':

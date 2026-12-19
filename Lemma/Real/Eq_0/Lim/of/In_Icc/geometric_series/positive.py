@@ -43,7 +43,7 @@ def prove(Eq):
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 
-    Eq << Bool.All.given.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Int.GeCeil.apply(Eq.Ceiling_el.lhs.arg)
 

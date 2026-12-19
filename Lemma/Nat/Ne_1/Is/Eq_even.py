@@ -16,7 +16,7 @@ def prove(Eq):
     n = Symbol(integer=True)
     Eq << apply(Unequal(n % 2, 1))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Eq_even.of.Ne_1)
 

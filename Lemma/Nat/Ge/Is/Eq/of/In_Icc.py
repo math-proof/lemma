@@ -16,7 +16,7 @@ def prove(Eq):
     x = Symbol(domain=Range(a, b + 1), given=True)
     Eq << apply(x, b)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Eq.of.Ge.In_Icc)
 

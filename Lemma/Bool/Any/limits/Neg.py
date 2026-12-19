@@ -16,7 +16,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(Any[i:a:b](f(i) >= 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Any.Any)
 

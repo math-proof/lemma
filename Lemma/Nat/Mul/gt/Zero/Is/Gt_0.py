@@ -16,7 +16,7 @@ def prove(Eq):
     a = Symbol(real=True, positive=True)
     Eq << apply(x * a > 0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Gt_0.Mul.of.Gt_0, 1 / a)
 

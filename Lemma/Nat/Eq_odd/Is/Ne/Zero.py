@@ -14,7 +14,7 @@ def prove(Eq):
     n = Symbol(integer=True)
     Eq << apply(Equal(n % 2, 1))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Ne_0.of.Eq)
 

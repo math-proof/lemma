@@ -14,7 +14,7 @@ def prove(Eq):
     a, b = Symbol(real=True, given=True)
     Eq << apply(Less(0, a - b))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Lt.of.Gt_0)
 

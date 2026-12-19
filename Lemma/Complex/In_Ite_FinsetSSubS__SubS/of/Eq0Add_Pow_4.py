@@ -44,7 +44,7 @@ def apply(given, x=None):
     A = U ** (S.One / 3)
     B = V ** (S.One / 3)
 
-    from Lemma.Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0 import solver_set
+    from Lemma.Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS import solver_set
     delta = alpha ** 2 - 4 * gamma
 
     return Imply(Equal(beta, 0), Equal(x, sqrt((sqrt(delta) - alpha) / 2) - a / 4) | Equal(x, -sqrt((sqrt(delta) - alpha) / 2) - a / 4) | Equal(x, sqrt((-sqrt(delta) - alpha) / 2) - a / 4) | Equal(x, -sqrt((-sqrt(delta) - alpha) / 2) - a / 4)),\

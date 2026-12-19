@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Bool.Iff.contraposition).reversed
 
-    Eq << Bool.Iff.Or.of.Iff.apply(Eq[-1], cond=Eq[0].lhs.expr)
+    Eq << Bool.Or.Is.Or.Iff.apply(Eq[-1], cond=Eq[0].lhs.expr)
 
 
 

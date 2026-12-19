@@ -16,7 +16,7 @@ def prove(Eq):
     S = Symbol(etype=dtype.real)
     Eq << apply(NotElement(x, S))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.In_SDiff.of.NotIn)
 

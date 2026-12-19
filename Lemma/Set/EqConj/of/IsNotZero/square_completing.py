@@ -68,7 +68,7 @@ def prove(Eq):
 
     Eq << Set.Ne_0.of.IsNotZero.apply(Eq[0])
 
-    Eq << Complex.Conj.ne.Zero.of.Ne_0.apply(Eq[-2])
+    Eq << Complex.NeConj_0.Ne_0.apply(Eq[-2])
 
 
 

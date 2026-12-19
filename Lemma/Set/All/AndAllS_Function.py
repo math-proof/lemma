@@ -4,7 +4,7 @@ from util.utility import given
 
 @given
 def apply(given, *, cond=None, wrt=None):
-    from Lemma.Bool.All.All.of.All import split
+    from Lemma.Set.All.Is.AllInter.AllSDiff.split import split
     given = split(All, given, cond, wrt)
     if given.is_And:
         lhs, rhs = given.of(And)

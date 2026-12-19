@@ -14,7 +14,7 @@ def prove(Eq):
     p, x = Symbol(complex=True)
     Eq << apply(Unequal(p, 0), x)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[1])
 
     Eq << Eq[-2].this.lhs * p
 

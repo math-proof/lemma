@@ -32,7 +32,7 @@ def prove(Eq):
     Eq << Eq[-2].subs(Eq[-1])
     Eq << Eq[-1].this.expr.apply(Nat.Le_Sub_1.of.Lt)
     Eq << Eq[-1].this.expr.apply(Nat.Eq_0.of.Le_0)
-    Eq << Eq[-1].this.expr.apply(Bool.Cond.of.Eq_0.invert)
+    Eq << Eq[-1].this.expr.apply(Bool.Not.EqToNat_0.invert)
     Eq << Eq[-1].this.expr.apply(Nat.Eq_0.of.Le_0)
     Eq << Eq[-1].subs(Eq.m_def)
     Eq << Finset.Sum.of.All_Eq.apply(Eq[-1])

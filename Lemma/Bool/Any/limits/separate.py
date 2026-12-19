@@ -20,7 +20,7 @@ def prove(Eq):
     g = Symbol(shape=(oo, oo), bool=True)
     Eq << apply(Any[i:n, j:n](f[j] & g[i, j]))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-1].this.lhs.expr.apply(Bool.Any_And.Any.All, simplify=None)
 

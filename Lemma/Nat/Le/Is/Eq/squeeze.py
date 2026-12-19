@@ -15,7 +15,7 @@ def prove(Eq):
 
     Eq << apply(LessEqual(x, 1))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.apply(Bool.Imp.Is.Or_Not)
 

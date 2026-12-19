@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.expand()
 
-    Eq << Complex.OrEqS.of.Eq0AddMul_Square.Ne_0.apply(Eq[0], Eq[-1].reversed, x=x)
+    Eq << Complex.ArgsIndentedIffEqAdd_Mul_Square_0Let.Ne_0.apply(Eq[0], Eq[-1].reversed, x=x)
 
     Eq << Eq[-1].subs(x.this.definition)
 

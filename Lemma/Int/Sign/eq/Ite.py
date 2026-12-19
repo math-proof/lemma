@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Or.of.Ne_0)
+    Eq << Eq[-1].this.lhs.apply(Bool.Gt_0.ou.Lt_0.Ne_0)
 
     Eq.lt_zero, Eq.gt_zero = Bool.ImpOr.apply(Eq[-1])
 

@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << apply(Equal(KroneckerDelta(x, y), 1))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.lhs.apply(Nat.Delta.eq.Ite)
 

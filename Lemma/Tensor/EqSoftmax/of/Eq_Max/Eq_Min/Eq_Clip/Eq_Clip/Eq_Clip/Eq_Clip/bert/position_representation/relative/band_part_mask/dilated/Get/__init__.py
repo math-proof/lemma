@@ -60,7 +60,7 @@ def prove(Eq):
 
     Eq <<= Eq.K_dquote.subs(Eq[-2].reversed), Eq.V_dquote.subs(Eq[-1].reversed)
 
-    Eq << Matrix.XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1.Gt_0.Gt_0.Dvd_Sub_1.Gt_0.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
+    Eq << Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum1BandPart_Sub_1.apply(Eq.beta, Eq.zeta, Eq[-2], Eq[-1], Q, K, V)
 
 
 

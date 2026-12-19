@@ -15,7 +15,7 @@ def prove(Eq):
     x, a = Symbol(integer=True, given=True)
     Eq << apply(x < a)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.Le_Sub_1.of.Lt), Eq[-1].this.rhs.apply(Int.Lt.given.Le_Sub_1)
 

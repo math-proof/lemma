@@ -19,7 +19,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Int, Nat
+    from Lemma import Tensor, Int, Nat, Matrix
 
     n, u = Symbol(domain=Range(2, oo))
     A = Symbol(shape=(n, n), real=True)
@@ -29,7 +29,7 @@ def prove(Eq):
             Stack[i:n - Min(u, n) + 1](A[i, i:i + Min(u, n)]),
             Stack[i:Min(u, n) - 1](BlockMatrix(A[i + n - Min(u, n) + 1, n - Min(u, n) + i + 1:], -oo * Ones(i + 1)))) - Stack[i:n](Ones(Min(u, n)) * Log(ReducedSum(Exp(A[i, i:Min(n, i + u)]))))))
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.upper_triangle.tf.apply(Eq[0])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.upper_triangle_tf.apply(Eq[0])
 
     z_quote = Symbol(Eq[-1].lhs)
     Eq << Eq[-1].subs(z_quote.this.definition.reversed)

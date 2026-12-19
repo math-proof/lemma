@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq.all_ne_piece, Eq.all_ge = Bool.All_And.given.All.All.apply(Eq[-1])
 
-    Eq << Bool.All.given.Imp.apply(Eq.all_ne_piece)
+    Eq << Bool.Imp.All_Imp.apply(Eq.all_ne_piece)
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
@@ -73,7 +73,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.reversed
 
-    Eq << Bool.All.given.Imp.apply(Eq.all_ge)
+    Eq << Bool.Imp.All_Imp.apply(Eq.all_ge)
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 
@@ -89,11 +89,11 @@ def prove(Eq):
 
     Eq << Tensor.All.Ge.of.Eq_ReducedArgMax.apply(Eq.k_def)
 
-    Eq << Bool.All.All.of.All.apply(Eq[-1], cond=i < k)
+    Eq << Set.All.Is.AllInter.AllSDiff.split.apply(Eq[-1], cond=i < k)
 
     Eq << Set.AllSDiff.of.All.apply(Eq[-1], Range(k + 1, n + 1))
 
-    Eq << Bool.All.given.Imp.apply(Eq.all_ne)
+    Eq << Bool.Imp.All_Imp.apply(Eq.all_ne)
 
     Eq << Eq[-1].this.rhs.apply(Bool.BFn_Ite.given.Imp.Imp)
 

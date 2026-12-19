@@ -20,7 +20,7 @@ def prove(Eq):
     x, a = Symbol(integer=True)
     Eq << apply(x > a)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.Ge_Add_1.of.Gt), Eq[-1].this.rhs.apply(Nat.Gt.given.Ge.strengthen)
 

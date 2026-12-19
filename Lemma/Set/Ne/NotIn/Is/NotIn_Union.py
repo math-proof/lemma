@@ -20,7 +20,7 @@ def prove(Eq):
     s = Symbol(etype=dtype.integer, given=True)
     Eq << apply(Unequal(x, y), NotElement(x, s))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Set.NotIn_Union.of.NotIn.Ne)
 

@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << apply(Imply(Equal(f(x), x + 1) & Element(x, A), Equal(g(f(x)), y)))
 
-    Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq.suffice.this.lhs.apply(Bool.Imp_And.ImpAnd, index=0)
 

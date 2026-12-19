@@ -42,7 +42,7 @@ def prove(Eq):
     A = Symbol(etype=dtype.real)
     Eq << apply(Equal(Stack[k:n](f(k)), Stack[k:n](g(k))) & Equal(f(n), g(n)) & Element(x, A), i=1, j=0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-2]), Eq[-1].this.lhs.args[0].apply(Tensor.GetSlice.Get.of.Eq, simplify=None)
 

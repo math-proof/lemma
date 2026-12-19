@@ -15,7 +15,7 @@ def prove(Eq):
     f = Function(integer=True)
     Eq << apply(All[n:1:m + 1](f(n) > 0), d)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Int.AllIco.of.AllIco.offset, d)
 

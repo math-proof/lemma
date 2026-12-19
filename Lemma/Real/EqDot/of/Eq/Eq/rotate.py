@@ -33,9 +33,9 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expand()
 
-    Eq.real_part = Complex.EqRe.of.Eq.apply(Eq[-1])
+    Eq.real_part = Complex.Re.Eq.apply(Eq[-1])
 
-    Eq.imaginary_part = Complex.EqIm.of.Eq.apply(Eq[-1])
+    Eq.imaginary_part = Complex.Im.Eq.apply(Eq[-1])
 
     Eq <<= Eq.p_def[0], Eq.p_def[1], Eq.p_def[2]
 

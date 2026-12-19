@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq <<= Bool.Eq.Eq.Eq.apply(Eq.eq_K_dquote, Eq[-2]), Bool.Eq.Eq.Eq.apply(Eq.eq_V_dquote, Eq[-1])
 
-    Eq << Matrix.XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1.Gt_0.Gt_0.Dvd_Sub_1.Gt_0.apply(Eq.beta, Eq.zeta, Eq[0], Eq[1], Q, K, V)
+    Eq << Matrix.XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1.Lt0Sum1BandPart_Sub_1.apply(Eq.beta, Eq.zeta, Eq[0], Eq[1], Q, K, V)
 
     Eq << Eq[-1].subs(Eq[-3], Eq[-2])
 

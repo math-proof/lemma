@@ -14,7 +14,7 @@ def prove(Eq):
     x, y = Symbol(real=True, given=True)
     Eq << apply(x <= y)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Le_0.of.Le)
 

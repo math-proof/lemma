@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq <<= Bool.Function_And.Imp.apply(Eq.is_continuous, Eq.le), Bool.Function_And.Imp.apply(Eq.is_differentiable, Eq.le)
 
-    Eq <<= Eq[-2].this.rhs.apply(Bool.All.of.Le.All.limits.restrict), Eq[-1].this.rhs.apply(Bool.All.of.Le.All.limits.restrict)
+    Eq <<= Eq[-2].this.rhs.apply(Set.All.All.Le), Eq[-1].this.rhs.apply(Set.All.All.Le)
 
     Eq <<= Element(t, Interval(a, b, left_open=True)).this.apply(Set.Lt.of.In_Icc) & Eq[-1] & Eq[-2]
 
@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Bool.Function_And.Imp.apply(Eq[1], Eq.le)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.of.Le.All.limits.restrict)
+    Eq << Eq[-1].this.rhs.apply(Set.All.All.Le)
 
     Eq << Eq[-1].this.find(All).apply(Set.AllSDiff.of.All, Interval(a, t, left_open=True, right_open=True))
 

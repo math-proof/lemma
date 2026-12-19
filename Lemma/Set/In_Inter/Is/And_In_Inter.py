@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << apply(Element(x, A & B), index=0)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-1].this.lhs.apply(Set.In.of.In_Inter)
 

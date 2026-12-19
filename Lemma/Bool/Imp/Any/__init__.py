@@ -16,7 +16,7 @@ def prove(Eq):
     x = Symbol(real=True)
     Eq << apply(Imply(p(x) >= 0, q(x) >= 0), var=x)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Imp.Any.of.Imp, x)
 

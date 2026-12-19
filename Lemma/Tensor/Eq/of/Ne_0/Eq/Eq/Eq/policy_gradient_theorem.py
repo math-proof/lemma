@@ -68,11 +68,11 @@ def prove(Eq):
 
     Eq << Random.All_All_EqProbS.et.All_All_EqProbS.IndepJoint.apply(Eq[0])
 
-    Eq << Random.Prob_JointGetS_SliceAdd_1.eq.MulMulProbS__Prod_MulProbS_Cond_Get.of.IsDiscreteHMM.mdp.apply(Eq[-1], Eq[-3], Eq[-2], Eq[1], T, t)
+    Eq << Random.Prob_JointGetS_SliceAdd_1.eq.Mul_Prod_MulProbS_CondGetS.IsDiscreteHMMPi.mdp.apply(Eq[-1], Eq[-3], Eq[-2], Eq[1], T, t)
 
     Eq << Eq[-1].subs(Eq[2])
 
-    Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[1], [slice(0, T), slice(0, T), slice(0, T + 1)])
+    Eq << Random.NeProb.NeProb_Joint.Measurable.Measurable.Measurable.Measurable.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.joint_slice.apply(Eq[1], [slice(0, T), slice(0, T), slice(0, T + 1)])
 
     Eq << Real.EqLog.of.Ne_0.Eq.apply(Eq[-1], Eq[-2])
 

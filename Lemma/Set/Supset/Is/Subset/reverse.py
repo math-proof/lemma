@@ -14,7 +14,7 @@ def prove(Eq):
     A, B = Symbol(etype=dtype.integer)
     Eq << apply(Supset(A, B))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Subset.of.Supset.reverse)
     Eq << Eq[-1].this.rhs.apply(Set.Supset.given.Subset.reverse)

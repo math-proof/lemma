@@ -33,7 +33,7 @@ def prove(Eq):
     ou = Eq.eq.find(Or)
     Eq.equivalent = Iff(ou & (x / sqrt(x ** 2 + y ** 2) >= 0), (x >= 0) & ou, plausible=True)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq.equivalent)
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq.equivalent)
 
     Eq <<= Eq[-2].this.find(Or).apply(Real.GtSqrt_0.of.OrNeS_0), Eq[-1].this.find(Or).apply(Real.GtSqrt_0.of.OrNeS_0)
 

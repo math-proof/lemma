@@ -19,7 +19,7 @@ def prove(Eq):
     i = Symbol(integer=True)
     Eq << apply(NotElement(Stack[i:n](x[i]), CartesianSpace(Range(0, m), n)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Any.NotIn.of.NotIn)
 

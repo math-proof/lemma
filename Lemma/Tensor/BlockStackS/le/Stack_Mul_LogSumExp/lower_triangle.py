@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1), Eq[-1].this.rhs.apply(Bool.UFn.of.UFn.Eq, reverse=True, index=1)
 
-    Eq << Bool.Or.of.Imp.Imp.apply(Eq[-2], Eq[-1])
+    Eq << Bool.AndGt.ou.AndLe.ImpLe.ImpGt.apply(Eq[-2], Eq[-1])
 
 
 

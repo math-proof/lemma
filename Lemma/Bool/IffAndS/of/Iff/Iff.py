@@ -17,7 +17,7 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,))
     Eq << apply(Iff(a > 0, b > 0), Iff(x > 0, y > 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Bool.Imp.Iff.apply(Eq[0])
 

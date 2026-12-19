@@ -13,7 +13,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Nat
+    from Lemma import Finset, Nat, Set
     from Lemma.Finset.K.eq.Add.definition import K
 
     x = Symbol(real=True, shape=(oo,))
@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(K).defun()
 
-    Eq << Bool.All.All.of.All.apply(Eq[0], cond={n})
+    Eq << Set.All.Is.AllInter.AllSDiff.split.apply(Eq[0], cond={n})
 
     Eq << Eq[-1].this.expr.apply(Nat.Gt_0.of.Ge)
 
@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Nat.GeMulS.of.Ge.Gt_0.apply(Eq[-1], Eq[-4])
 
-    Eq << Bool.All.All.of.All.apply(Eq[-3], cond={n - 1})
+    Eq << Set.All.Is.AllInter.AllSDiff.split.apply(Eq[-3], cond={n - 1})
 
     Eq << Finset.K.gt.Zero.of.All_Gt_0.apply(Eq[-1])
 

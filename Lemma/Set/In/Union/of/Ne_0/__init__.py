@@ -15,7 +15,7 @@ def prove(Eq):
     x = Symbol(real=True)
     Eq << apply(Unequal(x, 0))
 
-    Eq << Bool.Or.of.Ne_0.apply(Eq[0])
+    Eq << Bool.Gt_0.ou.Lt_0.Ne_0.apply(Eq[0])
 
     Eq << Eq[-1].this.args[1].apply(Set.IsPositive.of.Gt_0, simplify=None)
 

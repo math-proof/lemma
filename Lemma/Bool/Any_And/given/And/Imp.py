@@ -27,14 +27,14 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x = Symbol(real=True, shape=(oo, oo))
     i, j = Symbol(integer=True)
     p, q = Function(bool=True)
     Eq << apply(Any[x](Imply(j < i, p(x[i, j])) & Imply(j >= i, q(x[i, j]))))
 
-    Eq <<= Bool.Imp.And.of.Imp.apply(Eq[-2]), Bool.Imp.And.of.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.apply(Eq[-2]), Bool.Imp_And.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.Any_And.Any.All, simplify=None), Eq[-1].this.rhs.apply(Bool.Any_And.Any.All, simplify=None)
 
@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Any[Or]).apply(Bool.Any_Or.given.OrAnyS)
 
-    Eq << Eq[-1].this.args[:2].apply(Bool.Or_Any.given.Any.Or)
+    Eq << Eq[-1].this.args[:2].apply(Set.Any_Or.Or_Any.given)
 
     Eq << Bool.Or.given.Cond.apply(Eq[-1], 1)
 

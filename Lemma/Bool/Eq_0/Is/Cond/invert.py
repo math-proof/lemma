@@ -14,11 +14,11 @@ def prove(Eq):
     a, b = Symbol(real=True)
     Eq << apply(Equal((a > b).toNat, 0))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Cond.of.Eq_0.invert)
+    Eq << Eq[-2].this.lhs.apply(Bool.Not.EqToNat_0.invert)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Eq_0.given.Cond.invert)
+    Eq << Eq[-1].this.rhs.apply(Bool.Not.EqToNat_0)
 
 
 

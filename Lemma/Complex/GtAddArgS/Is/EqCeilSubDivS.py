@@ -14,7 +14,7 @@ def prove(Eq):
     A, B = Symbol(complex=True, given=True)
     Eq << apply(Arg(A) + Arg(B) > S.Pi)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Complex.EqCeilSubDivS.of.GtAddArgS)
     Eq << Eq[-1].this.lhs.apply(Complex.GtAddArgS.of.EqCeilSubDivS)

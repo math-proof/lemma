@@ -15,7 +15,7 @@ def prove(Eq):
 
     Eq << apply(boolalg.Imply(Equal(f[n], g[n]), Equal(f[n + 1], g[n + 1])))
 
-    Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[1])
+    Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq[1])
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[0])
 

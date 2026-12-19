@@ -2,9 +2,6 @@ from . import given
 from . import of
 from . import All
 from . import Is
-from . import And
-from . import Any
 from . import limits
 from . import doit
-from . import Ne
 from . import All_OrNot

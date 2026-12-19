@@ -22,7 +22,7 @@ def apply(fx, x=None):
     A = U ** (S.One / 3)
     B = V ** (S.One / 3)
 
-    from Lemma.Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0 import solver_set
+    from Lemma.Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS import solver_set
     delta = alpha ** 2 - 4 * gamma
 
     return Imply(Equal(beta, 0), Equal(x, sqrt((sqrt(delta) - alpha) / 2)) | Equal(x, -sqrt((sqrt(delta) - alpha) / 2)) | Equal(x, sqrt((-sqrt(delta) - alpha) / 2)) | Equal(x, -sqrt((-sqrt(delta) - alpha) / 2))), \
@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.rhs.apply(Complex.In_FinsetSqrtS_NegSSqrt.of.Eq0Add_Pow_4, x)
 
-    Eq << Bool.Imp.Imp.of.Imp_And.apply(Eq[-1].this.rhs.apply(Complex.In_FinsetDivS_2DivS_2.of.Eq0Add_Pow_4.Ne_0, x), None)
+    Eq << Bool.Imp.Imp.of.Imp_And.apply(Eq[-1].this.rhs.apply(Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS, x), None)
 
 
 if __name__ == '__main__':

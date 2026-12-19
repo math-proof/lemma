@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Real.All_Any_All_LtAbsSub.of.EqLim.apply(Eq[0], 'chi')
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.And.of.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All.of.All.And.limits_cond)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Lt.of.In_Icc)
 

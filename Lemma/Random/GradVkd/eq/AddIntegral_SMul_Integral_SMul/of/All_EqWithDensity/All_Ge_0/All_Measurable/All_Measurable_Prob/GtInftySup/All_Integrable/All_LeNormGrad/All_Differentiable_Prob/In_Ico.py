@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0]).subs(t, t + 1)
 
-    Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[-1], [-1, -1])
+    Eq << Random.NeProb.NeProb_Joint.Measurable.Measurable.Measurable.Measurable.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.joint_slice.apply(Eq[-1], [-1, -1])
 
     Eq << Random.All_NeProb_0.of.All_Ne0ProbJoint.weighted.apply(Eq[-1], (a, π))
 

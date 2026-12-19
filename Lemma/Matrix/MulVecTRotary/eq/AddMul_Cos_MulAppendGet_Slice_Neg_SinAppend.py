@@ -3,7 +3,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq_theta, eq_R, x):
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import extract
     Rk, d, alpha, θ, b, k, *_ = extract(eq_theta, eq_R)
     return Equal(
         Rk.T @ x,
@@ -12,7 +12,7 @@ def apply(eq_theta, eq_R, x):
 @prove
 def prove(Eq):
     from Lemma import Tensor
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import rotary_matrix
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
     n, b = Symbol(integer=True, positive=True)

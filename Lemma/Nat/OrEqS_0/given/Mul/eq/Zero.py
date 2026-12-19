@@ -31,7 +31,7 @@ def prove(Eq):
     Eq << Iff(Unequal(a, 0) & Equal(a * b, 0),
                      Unequal(a, 0) & Equal(b, 0), plausible=True)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Nat.Div.of.Eq.nonzero)
 

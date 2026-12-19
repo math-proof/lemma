@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq.equivalent = Iff(Eq[-1].find(GreaterEqual), Eq[-1].rhs.find(GreaterEqual), plausible=True)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq.equivalent)
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq.equivalent)
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Bool.Imp.given.Imp_And.comm.apply(Eq[-1], cond=Eq[0])
 

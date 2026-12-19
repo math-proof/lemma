@@ -19,7 +19,7 @@ def prove(Eq):
     S = Symbol(etype=dtype.real[m][n])
     Eq << apply(Equal(a, 2 * c), Element(a * b, S))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.UFn.of.UFn.Eq)
 

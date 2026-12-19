@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[1], cond=a < b)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.given.Imp)
+    Eq << Eq[-1].this.rhs.apply(Bool.Imp.All_Imp)
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 

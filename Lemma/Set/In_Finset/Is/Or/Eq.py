@@ -15,7 +15,7 @@ def prove(Eq):
     e, a, b, c = Symbol(integer=True, given=True)
     Eq << apply(Element(e, {a, b, c}))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Eq.ou.In.of.In_Insert)
 

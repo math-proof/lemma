@@ -14,9 +14,9 @@ def prove(Eq):
     x, a, b = Symbol(real=True, given=True)
     Eq << apply(Greater(x, a) | Greater(x, b))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-1].this.lhs.apply(Bool.Or.Gt.of.Gt_Min)
+    Eq << Eq[-1].this.lhs.apply(Bool.Gt.ou.Gt.Gt_Min)
 
     Eq << Eq[-2].this.rhs.apply(Nat.Gt_Min.given.Or.Gt)
 

@@ -48,7 +48,7 @@ def prove(Eq):
 
     Eq <<= Real.LeInf.given.All_Any_Lt.apply(Eq[-2], z), Real.GeInf.given.All.Ge.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.Imp.apply(Eq[-2]), Bool.All.given.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp.All_Imp.apply(Eq[-2]), Bool.Imp.All_Imp.apply(Eq[-1])
 
 
 

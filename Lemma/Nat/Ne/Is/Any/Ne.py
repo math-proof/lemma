@@ -27,7 +27,7 @@ def prove(Eq):
     f, g = Symbol(shape=(oo,), real=True)
     Eq << apply(Unequal(Stack[k:n](f[k]), Stack[k:n](g[k])))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Any.Ne.of.Ne)
 

@@ -73,7 +73,7 @@ def prove(Eq):
 
     Eq.equivalent = Iff(Eq.equal.lhs.args[0].cond, Eq.equal.rhs.args[0].cond, plausible=True)
 
-    Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq.equivalent)
+    Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq.equivalent)
 
     Eq << Bool.ImpOr.apply(Eq.suffice)
 

@@ -28,7 +28,7 @@ def prove(Eq):
     y_ = Eq[-4].variable
     Eq <<= Bool.Function.All.apply(Eq[-4]), Real.GeInf.given.All.Ge.apply(Eq[-1]), Real.LeInf.given.All_Any_Lt.apply(Eq[-2])
 
-    Eq <<= Eq[-3].subs(y_, Eq[2].lhs * y_), Eq[-2].this.expr.apply(Rat.Ge.given.And.scale.positive, a, div=True), Bool.All.given.Imp.apply(Eq[-1])
+    Eq <<= Eq[-3].subs(y_, Eq[2].lhs * y_), Eq[-2].this.expr.apply(Rat.Ge.given.And.scale.positive, a, div=True), Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-2])
 

@@ -39,9 +39,9 @@ def prove(Eq):
     y = Symbol(real=True)
     Eq <<= Real.LeInf.given.All_Any_Lt.apply(Eq[-2], y), Real.GeInf.given.All.Ge.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.And.All.split.apply(Eq[-2], cond=y <= M ** 2), Bool.All.given.Imp.apply(Eq[-1])
+    Eq <<= Bool.All.given.And.All.split.apply(Eq[-2], cond=y <= M ** 2), Bool.Imp.All_Imp.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.Imp.apply(Eq[-3]), Eq[-2].subs(Eq.eq_max), Eq[-1].this.lhs.apply(Set.Gt.of.In_Icc)
+    Eq <<= Bool.Imp.All_Imp.apply(Eq[-3]), Eq[-2].subs(Eq.eq_max), Eq[-1].this.lhs.apply(Set.Gt.of.In_Icc)
 
     Eq <<= Eq[-3].this.rhs.apply(Bool.Any_UFn.given.UFnUFn, x, (m + sqrt(y)) / 2), Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (M + m) / 2), Eq[-1].this.lhs.apply(Bool.Function_And, cond=Eq[0])
 
@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.Ge.of.Gt)
 
-    Eq <<= Eq[-4].this.rhs.apply(Nat.Lt.given.Gt_0), Eq[-3].this.rhs.apply(Set.In.given.In.Mul.Icc, 2), Bool.All.given.Imp.apply(Eq[-2])
+    Eq <<= Eq[-4].this.rhs.apply(Nat.Lt.given.Gt_0), Eq[-3].this.rhs.apply(Set.In.given.In.Mul.Icc, 2), Bool.Imp.All_Imp.apply(Eq[-2])
 
     Eq <<= Eq[-3].this.rhs.lhs.apply(Int.Sub.Square.eq.Mul), Eq[-2].this.lhs.apply(Set.In.Sqrt.of.In), Eq[-1].this.rhs.lhs.apply(Int.Sub.Square.eq.Mul)
 

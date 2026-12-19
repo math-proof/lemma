@@ -21,7 +21,7 @@ def prove(Eq):
     x, y, z = Symbol(real=True, given=True)
     Eq << apply(x > Max(y, z))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Nat.And.Gt.of.Gt_Max)
 

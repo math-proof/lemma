@@ -16,7 +16,7 @@ def prove(Eq):
     f, g = Function(bool=True)
     Eq << apply(Any[x:a:b, y:c:d](f(x) & g(x, y)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Any_And.Any_And_Any, simplify=None)
 

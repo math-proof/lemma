@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.of.Lt.All.limits.restrict)
+    Eq << Eq[-1].this.rhs.apply(Set.All.All.Lt)
 
     Eq << Eq[-1].this.rhs.apply(Real.All.Gt.of.All_Gt_0.monotony.right_close)
 

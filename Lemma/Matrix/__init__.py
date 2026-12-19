@@ -40,6 +40,7 @@ from . import XEqSoftmaxAdd_Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append
 from . import MulSoftmaxMul_T
 from . import XEqVecMulGetSoftmaxAddPropertyMatrixOfFunFunction_VecMul_AddTS_PowReal_MulSubBandPart_Sub_1
+from . import XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1
 from . import MulVecTRotary
 from . import MulVecRotaryGet_Get
 from . import XEqLog_Get

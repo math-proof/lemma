@@ -43,7 +43,7 @@ def prove(Eq):
     f, g, h = Function(shape=(), real=True)
     Eq << apply(Equal(p, Piecewise((f(x), Element(x, A)), (g(x), Element(x, B)), (h(x), True))))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq <<= Eq[-2].this.lhs.apply(Bool.And.Imp.of.Cond_Ite)
 

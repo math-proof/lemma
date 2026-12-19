@@ -16,7 +16,7 @@ def prove(Eq):
     f, g, h = Function(integer=True)
     Eq << apply((x > y) >> ((f(x) > g(y)) & (h(x) > g(y))))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Imp.Imp.of.Imp_And)
 

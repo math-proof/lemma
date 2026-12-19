@@ -18,7 +18,7 @@ def prove(Eq):
     e, a, b = Symbol(integer=True, given=True)
     Eq << apply(NotElement(e, Range(a, b)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Set.Or.of.NotIn_Ico)
 

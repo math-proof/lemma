@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[0][k] * k
     Eq << Eq[-2].subs(Eq[-1])
-    Eq << Bool.All.And.of.All.apply(Eq[-1])
+    Eq << Bool.All.of.All.And.limits_cond.apply(Eq[-1])
     Eq << Eq[-1].this.find(Element).apply(Set.Ge.of.In_Ico)
     Eq << Eq[-1].this.find(GreaterEqual[2]).apply(Nat.Gt_0.of.Ge, ret=True, simplify=None)
     Eq << Eq[-1].this.find(Greater).apply(Rat.Lt0Div.of.Gt_0)
@@ -50,7 +50,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.apply(Nat.Lt.of.Lt.Le)
     Eq << Eq[-1].this.expr.apply(Nat.Le_Sub_1.of.Lt)
     Eq << Eq[-1].this.expr.apply(Nat.Eq_0.of.Le_0)
-    Eq << Eq[-1].this.expr.apply(Bool.Cond.of.Eq_0.invert)
+    Eq << Eq[-1].this.expr.apply(Bool.Not.EqToNat_0.invert)
     Eq << Eq[-1].this.expr.apply(Nat.Eq_0.of.Le_0)
     Eq << Finset.Sum.of.All_Eq.apply(Eq[-1])
     Eq << Eq[-1].subs(Eq.m_def)

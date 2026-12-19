@@ -28,11 +28,11 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (m + M) / 2), Bool.All_And.given.All.All.apply(Eq[-1])
 
-    Eq <<= Bool.And_And.given.And.Cond.apply(Eq[-3]), Bool.All.given.Imp.apply(Eq[-2]), Bool.All.given.Imp.apply(Eq[-1])
+    Eq <<= Bool.And_And.given.And.Cond.apply(Eq[-3]), Bool.Imp.All_Imp.apply(Eq[-2]), Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq << Set.In.Icc.of.Lt.average.apply(Eq[0])
 
-    Eq <<= Bool.All.given.Imp.apply(Eq[-3]), Eq[-2].this.rhs * 2, Eq[-1].this.rhs.apply(Set.In.given.In.Mul.Icc, 2)
+    Eq <<= Bool.Imp.All_Imp.apply(Eq[-3]), Eq[-2].this.rhs * 2, Eq[-1].this.rhs.apply(Set.In.given.In.Mul.Icc, 2)
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-3]), Eq[-2].this.rhs - y, Eq[-1].this.rhs.apply(Set.In.given.In.Sub, m)
 

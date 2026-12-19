@@ -16,7 +16,7 @@ def prove(Eq):
     f, h = Function(real=True)
     Eq << apply(All[i:n]((f(i) > 0) & (h(i) > 0)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.All_And_All.All_And)
 

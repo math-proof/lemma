@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Le_0.of.Le)
 
-    Eq << Bool.Imp.And.of.Imp.apply(Eq[-1])
+    Eq << Bool.Imp_And.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Set.GeDiv.of.IsNegative.Le)
 

@@ -1,0 +1,27 @@
+from util import *
+
+
+@apply(given=True)
+def apply(given):
+    x = given.of(Unequal[0])
+    return Unequal(~x, 0)
+
+
+@prove
+def prove(Eq):
+    from Lemma import Complex
+
+    a = Symbol(complex=True, given=True)
+    Eq << apply(Unequal(a, 0))
+
+    Eq << ~Eq[1]
+
+
+    Eq << Complex.Eq_0.EqConj_0.apply(Eq[-1])
+    Eq << ~Eq[-1]
+
+
+
+if __name__ == '__main__':
+    run()
+# created on 2023-05-02

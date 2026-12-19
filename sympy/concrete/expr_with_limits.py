@@ -3010,13 +3010,13 @@ class Stack(ExprWithLimits):
                 else:
                     args.append(r"%s:%s:%s" % (p._print(limit[0]), p._print(limit[1]), p._print(limit[2])))
 
-        tex = r"[%s]" % ','.join(args)
+        tex = " ".join(reversed([r"[%s]" % arg for arg in args]))
 
         from sympy import MatMul
         if isinstance(expr, (Add, Mul, MatMul)):
-            tex += r"\left(%s\right)" % p._print(expr)
+            tex += r" \left(%s\right)" % p._print(expr)
         else:
-            tex += p._print(expr)
+            tex += " " + p._print(expr)
 
         return tex
 

@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.simplify()
 
-    Eq << Bool.All.of.All.limits.invert.apply(Eq[-1])
+    Eq << Bool.All_ImpNotS.All_Function.apply(Eq[-1])
 
     Eq << Set.Eq.of.All_In.All_In.apply(Eq.all_contains_in_A, Eq.all_contains_in_B)
 

@@ -41,7 +41,7 @@ def prove(Eq):
                Imply(Unequal(x, Zeros(n)), ~x @ A @ x > 0),
                Equal(L[i, j], Piecewise(((A[i, j] - L[i, :j] @ ~L[j, :j]) / L[j, j], j < i), (sqrt(A[i, i] - Norm(L[i, :i]) ** 2), Equal(j, i)), (0, True))), t)
 
-    Eq << Bool.Imp.of.Cond_Ite.apply(Eq[2])
+    Eq << Bool.Function_Eq.Eq_Ite.apply(Eq[2])
 
     Eq.gt_zero, Eq.Atj_def_and_Ltj_is_complex = Finset.And.of.Eq_Adjoint.Imp_Gt_0.Imp_Eq.All_And.Cholesky.apply(Eq[0], Eq[1], Eq[-1], Eq.hypothesis)
 

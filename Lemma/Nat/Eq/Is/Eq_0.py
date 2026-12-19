@@ -16,7 +16,7 @@ def prove(Eq):
     b = Symbol(real=True, zero=False)
     Eq << apply(Equal(a, b))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Tensor.Eq_0.of.Eq)
 

@@ -1,0 +1,43 @@
+from util import *
+
+
+@apply(given=True)
+def apply(le, given):
+    c, b = le.of(LessEqual)
+    function, (x, *ab) = given.of(All)
+    if len(ab) == 2:
+        a, S[b] = ab
+        limit = (x, a, c)
+    else:
+        ab, = ab
+        a, S[b] = ab.of(Interval)
+        limit = (x, Interval(a, c, **ab.kwargs))
+
+    return All(function, limit)
+
+
+@prove
+def prove(Eq):
+    from Lemma import Bool, Set, Nat
+
+    a, b, c = Symbol(real=True, given=True)
+    x = Symbol(real=True)
+    f = Function(shape=(), real=True)
+    Eq << apply(c <= b, All[x:Interval(a, b)](f(x) > 0))
+
+    e = Symbol(nonnegative=True)
+    Eq << Set.AllSDiff.of.All.apply(Eq[1], Interval(a, b - e))
+
+    Eq << Bool.Imp.Cond.unbounded.apply(Eq[-1], e)
+
+    e = Eq[-1].lhs.lhs
+    Eq << Eq[-1].subs(e, b - c)
+
+    Eq << Nat.Ge_0.of.Le.apply(Eq[0])
+
+    Eq << Bool.Cond.of.Imp.Cond.apply(Eq[-1], Eq[-2])
+
+
+if __name__ == '__main__':
+    run()
+# created on 2019-10-23

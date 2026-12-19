@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Mul[Add]).apply(Nat.Mul_Add.eq.AddMulS, simplify=None)
 
-    Eq << Complex.Eq0Add_Pow_3.given.In_Finset_AddSMulS.apply(Eq[-1], x=x, d=1)
+    Eq << Complex.Eq0Add_Pow_3.Is.In_Finset_AddSMulS.apply(Eq[-1], x=x, d=1)
 
     Eq << Eq[-1].subs(Eq.x_def)
 

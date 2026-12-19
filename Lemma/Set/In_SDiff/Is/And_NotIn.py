@@ -17,7 +17,7 @@ def prove(Eq):
     A, B = Symbol(etype=dtype.real)
     Eq << apply(Element(x, B - A))
 
-    Eq.suffice, Eq.necessary = Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq.suffice, Eq.necessary = Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Bool.Imp_And.given.Imp.Imp.apply(Eq.suffice)
 

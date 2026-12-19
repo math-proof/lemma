@@ -58,7 +58,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Rat.Gt_0.Gt.given.And.Div)
 
-    Eq << Bool.Imp.And.of.Imp.apply(Eq.gt_1)
+    Eq << Bool.Imp_And.apply(Eq.gt_1)
 
     Eq << Eq[-1].this.rhs.apply(Nat.GtMul.of.Gt_0.Gt)
 

@@ -9,7 +9,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Nat
+    from Lemma import Bool, Nat, Real
 
     x, y = Symbol(real=True)
     f = Function(real=True)
@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Nat.Gt_0.of.Ge.apply(Eq[0])
 
-    Eq << Bool.Or.of.Gt_0.split.Mul.apply(Eq[-1])
+    Eq << Real.AndGtS_0.ou.AndLtS_0.GtMul.apply(Eq[-1])
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 

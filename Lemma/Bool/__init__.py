@@ -68,7 +68,6 @@ from . import All_Or
 from . import Le
 from . import Delta
 from . import Eq_Bool
-from . import Or_Any
 from . import Or_Ge
 from . import Or_Gt
 from . import Or_Le
@@ -78,7 +77,6 @@ from . import AllOr
 from . import Any_All_And
 from . import All_Imp
 from . import AllInsert
-from . import AllIcc
 from . import AnyOr
 from . import All_Any_UFn
 from . import All_Any_And
@@ -92,3 +90,12 @@ from . import FunctionEq
 from . import Function_And
 from . import And_Eq
 from . import Ge
+from . import All_ImpNotS
+from . import Gt
+from . import Lt
+from . import Gt_0
+from . import Imp_Or
+from . import EqToNatNe
+from . import Not
+from . import AndGt
+from . import Function_Eq

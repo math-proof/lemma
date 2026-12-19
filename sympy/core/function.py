@@ -2303,6 +2303,8 @@ class Derivative(Expr):
     
             tex = r"%s_{%s}" % (diff_symbol, tex)
             
+        elif len(self.limits) == 1 and self.limits[0][1] == 1:
+            tex = r"\partial_{%s}" % p._print(self.variable)
         else:
             if requires_partial(self):
                 diff_symbol = r'\partial'

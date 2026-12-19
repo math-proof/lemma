@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(GreaterEqual).reversed
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[-1])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Real.And.Le.of.LeSquare)
 

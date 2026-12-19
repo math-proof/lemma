@@ -4,7 +4,11 @@
 #   sh/rename.sh [-n] [-u USER] [--no-db] OLD NEW
 #
 #   OLD / NEW  dotted module names, e.g. Bool.Eq  or  Bool.Eq.Add (slashes and a
-#              leading "Lemma." / trailing ".py" are accepted too).
+#              leading "Lemma." / trailing ".py" are accepted too).  Path
+#              components that are Python keywords are rewritten to a legal
+#              identifier: is => Is, in => In, or => Or, and so on.  Lean uses
+#              the lowercase spellings; the unformalized checker maps Is/In
+#              back to is/in.
 #   -n         dry run: do everything on a scratch copy of Lemma/, print the
 #              changes and the SQL, touch neither the repo nor the database.
 #   -u USER    value of the `user` column (default: basename of the repo, as get_user()).
@@ -43,7 +47,7 @@ PATH_LIMIT=${RENAME_PATH_LIMIT:-259}
 log() { echo "$*" >&2; }
 die() { echo "error: $*" >&2; [ -n "${SCRATCH:-}" ] && rm -rf "$SCRATCH"; exit 1; }
 
-usage() { sed -n '2,21p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,25p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 ARGS=()
 while [ $# -gt 0 ]; do
@@ -66,10 +70,44 @@ normalize() {
   local m=$1
   m=${m//\\//}; m=${m//\//.}
   m=${m#Lemma.}; m=${m%.py}; m=${m%.__init__}
+  local digits=(₀ ₁ ₂ ₃ ₄ ₅ ₆ ₇ ₈ ₉)
+  local i
+  for i in "${!digits[@]}"; do
+    m=${m//${digits[i]}/$i}
+  done
   echo "$m"
 }
-OLD=$(normalize "${ARGS[0]}")
-NEW=$(normalize "${ARGS[1]}")
+
+# Python cannot import a keyword (`from . import is`).  Capitalize the first
+# letter of every keyword path component so Lean is/in become py Is/In.
+py_safe_component() {
+  local c=$1
+  case "$c" in
+    and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)
+      printf '%s%s' "$(printf '%s' "${c:0:1}" | tr '[:lower:]' '[:upper:]')" "${c:1}"
+      ;;
+    *)
+      printf '%s' "$c"
+      ;;
+  esac
+}
+
+to_py_module() {
+  local m=$1 parts part out= IFS=.
+  read -r -a parts <<< "$m"
+  for part in "${parts[@]}"; do
+    out+="${out:+.}$(py_safe_component "$part")"
+  done
+  printf '%s\n' "$out"
+}
+
+OLD_RAW=$(normalize "${ARGS[0]}")
+NEW_RAW=$(normalize "${ARGS[1]}")
+OLD=$(to_py_module "$OLD_RAW")
+NEW=$(to_py_module "$NEW_RAW")
+if [ "$OLD" != "$OLD_RAW" ] || [ "$NEW" != "$NEW_RAW" ]; then
+  log "py keyword path conversion: $OLD_RAW -> $OLD ; $NEW_RAW -> $NEW"
+fi
 IDENT='[A-Za-z_][A-Za-z0-9_]*'
 for m in "$OLD" "$NEW"; do
   [[ $m =~ ^$IDENT(\.$IDENT)+$ ]] || die "'$m' is not a dotted module name with a package (e.g. Bool.Eq)"
@@ -239,6 +277,54 @@ module_to_py() {
 is_init() { [[ $1 == */__init__.py ]]; }
 IMPORT_RE='^from +\. +import +'
 
+# On a case-insensitive volume, `is/` and `Is/` are the same directory, but
+# Python still imports the stored name.  Rename keyword entries to the py-safe
+# spelling so parent `__init__.py` can say `from . import Is`.
+ensure_py_fs_case() { # dotted module
+  [ "$DRY" -eq 1 ] && return 0
+  local mod=$1 parts i prefix_path=$LEMMA actual want tmp dest IFS=.
+  read -r -a parts <<< "$mod"
+  for ((i = 0; i < ${#parts[@]}; i++)); do
+    want=${parts[i]}
+    actual=$(python3 - "$prefix_path" "$want" <<'PY'
+import os, sys
+d, want = sys.argv[1], sys.argv[2]
+try:
+    names = os.listdir(d)
+except FileNotFoundError:
+    raise SystemExit(0)
+wl = want.lower()
+for n in names:
+    if n == want or n == want + ".py":
+        print(n)
+        raise SystemExit(0)
+for n in names:
+    if n.lower() == wl or n.lower() == wl + ".py":
+        print(n)
+        raise SystemExit(0)
+PY
+)
+    if [ -z "$actual" ]; then
+      prefix_path="$prefix_path/$want"
+      continue
+    fi
+    if [ "$actual" != "$want" ] && [ "$actual" != "$want.py" ]; then
+      tmp=".__casefix_${want}_$$"
+      dest=$want
+      [[ $actual == *.py ]] && dest=$want.py
+      log "renaming filesystem entry $prefix_path/$actual -> $dest"
+      mv "$prefix_path/$actual" "$prefix_path/$tmp" || die "failed to temp-rename $prefix_path/$actual"
+      mv "$prefix_path/$tmp" "$prefix_path/$dest" || die "failed to rename $prefix_path/$tmp to $dest"
+      actual=$dest
+    fi
+    if [ -d "$prefix_path/$want" ]; then
+      prefix_path="$prefix_path/$want"
+    else
+      break
+    fi
+  done
+}
+
 # ------------------------------------------------------------ __init__.py
 init_has() { # file name -> 0 when some `from . import a, b` line lists name
   [ -f "$1" ] || return 1
@@ -325,6 +411,7 @@ split_init() { # init-file code-out -> keep only import lines in the file, code 
   mv "$1.tmp" "$1"
 }
 
+ensure_py_fs_case "$OLD"
 OLD_PY=$(module_to_py "$OLD")
 [ -f "$OLD_PY" ] || die "$OLD does not exist ($OLD_PY)"
 NEW_FILE="$(module_to_path "$NEW").py"
@@ -381,6 +468,7 @@ else
     insert_module_into_init "$NEW"
   fi
 fi
+ensure_py_fs_case "$NEW"
 
 # ------------------------------------------------------- suggest table
 delete_from_suggest() {

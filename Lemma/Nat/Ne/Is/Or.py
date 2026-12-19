@@ -15,9 +15,9 @@ def prove(Eq):
     x, y = Symbol(real=True, given=True)
     Eq << apply(Unequal(x, y))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Or.of.Ne)
+    Eq << Eq[-2].this.lhs.apply(Bool.Gt.ou.Lt.Ne)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Ne.given.Or)
 

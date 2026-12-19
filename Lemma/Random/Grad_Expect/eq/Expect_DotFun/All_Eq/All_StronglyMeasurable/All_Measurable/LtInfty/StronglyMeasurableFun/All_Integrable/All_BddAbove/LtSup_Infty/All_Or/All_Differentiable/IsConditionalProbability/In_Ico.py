@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.find(Expectation).apply(Random.Expect_Expect_Cond.eq.Expect.Integrable.Measurable.Measurable, s[t])
 
-    Eq << Eq[-1].this.rhs.find(Expectation[~Expectation]).apply(Random.All_FunctionNeMapPi_Brace_0EqExpectS_Cond_Eq.All_Function_EqProb_Joint, π_quote)
+    Eq << Eq[-1].this.rhs.find(Expectation[~Expectation]).apply(Random.All_ImpNe_0EqExpectS_Cond_Eq.All_Imp_EqProb_Joint, π_quote)
 
     Eq << Eq[-1].this.rhs.find(Derivative).doit()
 

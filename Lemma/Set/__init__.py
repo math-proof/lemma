@@ -235,3 +235,7 @@ from . import All_And_All
 from . import Any_All_And
 from . import Any_InAddMul
 from . import Or_NotIn
+from . import All_Any
+from . import Any_Or
+from . import LeIteIn
+from . import All_Any_All

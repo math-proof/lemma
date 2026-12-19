@@ -4,7 +4,7 @@ from util import *
 
 @apply(given=True)
 def apply(eq_theta, eq_R, Q, K, V, j):
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import extract
     Rk, d, alpha, θ, b, k, i, *_ = extract(eq_theta, eq_R)
     n = Q.shape[0]
     Ri = Rk.subs(k, i)
@@ -14,8 +14,8 @@ def apply(eq_theta, eq_R, Q, K, V, j):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Finset, Nat, Matrix, Real, Bool
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import rotary_matrix
+    from Lemma import Tensor, Finset, Nat, Matrix, Bool
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import rotary_matrix
     # n denotes sequence length (seq_length)
     # b denotes 10000
     n, b = Symbol(integer=True, positive=True)
@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum).apply(Finset.Sum.eq.SumRange, simplify=None)
 
-    Eq << Real.MulT_Rotary.eq.RotarySub.transpose.apply(*Eq[:2], i)
+    Eq << Matrix.MulT_Rotary.eq.RotarySub.transpose.apply(*Eq[:2], i)
 
     Eq.final = Eq[-2].subs(Eq[-1])
 

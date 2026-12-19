@@ -15,7 +15,7 @@ def prove(Eq):
     f = Function(real=True)
     Eq << apply(Any[i:a:b](f(i)), i, c - i)
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.Any.of.Any.limits.subst.Neg, i, c - i)
     Eq << Eq[-1].this.lhs.apply(Bool.Any.of.Any.limits.subst.Neg, i, c - i)

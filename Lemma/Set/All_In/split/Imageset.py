@@ -19,7 +19,7 @@ def prove(Eq):
     S = Symbol(imageset(e, f(e), s))
     Eq << apply(S)
 
-    Eq << Bool.All.given.Imp.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.apply(Eq[1])
 
     Eq << Eq[-1].this.lhs.apply(Set.In.Imageset.of.In, f)
 

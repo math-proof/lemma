@@ -3,15 +3,14 @@ from util import *
 
 @apply(given=True)
 def apply(eq_theta, eq_R):
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import extract
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import extract
     Rk, d, alpha, θ, b, k, i, *_ = extract(eq_theta, eq_R)
     Ri = Rk.subs(k, i)
     return Equal(Ri.T, Ri ^ -1)
 
 @prove
 def prove(Eq):
-    from Lemma import Real
-    from Lemma.Real.MulT_Rotary.eq.RotarySub import rotary_matrix
+    from Lemma.Matrix.MulT_Rotary.eq.RotarySub import rotary_matrix
     from Lemma import Tensor, Matrix
 
     # n denotes sequence length (seq_length)
@@ -29,7 +28,7 @@ def prove(Eq):
     λ = Symbol(real=True)
     Eq << apply(*rotary_matrix(R, θ, d, b, k, i, λ))
 
-    Eq << Real.MulT_Rotary.eq.RotarySub.transpose.apply(*Eq[:2], t)
+    Eq << Matrix.MulT_Rotary.eq.RotarySub.transpose.apply(*Eq[:2], t)
 
     Eq << Eq[-1].subs(t, i).subs(k, i)
 

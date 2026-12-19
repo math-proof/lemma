@@ -32,7 +32,7 @@ def prove(Eq):
     j = Eq[-1].find(Product).variable
     Eq << Measure.ToRealGetPiCond.eq.DivMulToRealS.Ne_0.MeasurableSet.MeasurableSet.apply(Eq[1])
 
-    Eq << Random.Ne_0.of.Ne_0.joint_slice.apply(Eq[1], [None, slice(0, t)])
+    Eq << Random.NeProb.NeProb_Joint.Measurable.Measurable.Measurable.Measurable.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.joint_slice.apply(Eq[1], [None, slice(0, t)])
 
     Eq.yt_given_y_historic = Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[0], Eq[-1])
 

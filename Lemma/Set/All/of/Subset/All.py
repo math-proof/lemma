@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Imp.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.All.given.Imp.apply(Eq[2])
+    Eq << Bool.Imp.All_Imp.apply(Eq[2])
 
 
 if __name__ == '__main__':

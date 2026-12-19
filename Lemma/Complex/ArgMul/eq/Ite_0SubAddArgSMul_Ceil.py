@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_Ite.given.Imp.apply(Eq[2], invert=True)
 
-    Eq << Eq[-1].this.lhs.apply(Complex.ArgMul.eq.SubAddArgSMul_Ceil.of.Ne_0.Ne_0)
+    Eq << Eq[-1].this.lhs.apply(Complex.ArgMul.eq.SubAddArgS_MulMul2PiCeilSubDivS.Ne_0.Ne_0)
 
 
 if __name__ == '__main__':

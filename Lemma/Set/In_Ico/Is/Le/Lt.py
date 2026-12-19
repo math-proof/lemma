@@ -28,7 +28,7 @@ def prove(Eq):
     a, b = Symbol(integer=True, given=True)
     Eq << apply(Element(x, Interval(a, b, right_open=True)))
 
-    Eq << Bool.Iff.given.Imp.Imp.apply(Eq[0])
+    Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Set.Le.Le.of.In_Icc)
 

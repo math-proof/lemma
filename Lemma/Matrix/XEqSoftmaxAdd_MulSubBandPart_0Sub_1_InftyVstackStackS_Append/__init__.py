@@ -137,3 +137,5 @@ if __name__ == '__main__':
 
 # updated on 2022-03-30
 from . import upper_triangle
+from . import tf
+from . import upper_triangle_tf

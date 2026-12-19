@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Max).apply(Nat.Max.eq.Add)
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.And.of.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All.of.All.And.limits_cond)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Ge.Le_Sub_1.of.In_Ico)
 

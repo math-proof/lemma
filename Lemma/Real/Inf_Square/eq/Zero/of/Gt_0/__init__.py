@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq <<= Eq[-4].this.args[1].apply(Set.NotIn_Icc.given.OrLtS)
 
-    Eq <<= Bool.All.given.Imp.apply(Eq[-3]), Eq[-2] * 2, Bool.All.given.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp.All_Imp.apply(Eq[-3]), Eq[-2] * 2, Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.apply(Set.Le.Le.of.In_Icc), Eq[-1].this.rhs * 4
 
