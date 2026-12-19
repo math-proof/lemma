@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, index=-1):
     [*eqs], rhs = given.of(Imply[And, Boolean])
     del eqs[index]

@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
+    Eq << Bool.Imp_And.domain_defined.apply(Eq[-1], 0)
 
     Eq << Eq[-1].this.lhs.apply(Set.In.CartesianSpace.Ico.of.In_CartesianSpace.relax, upper=m + 1)
 

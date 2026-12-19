@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_AndEq.given.Imp_AndEq.apply(Eq[-2], 1), Bool.Imp_AndEq.given.Imp_AndEq.apply(Eq[-1], 1)
 
-    Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-2]), Bool.Imp_And.given.Imp.delete.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-2]), Bool.Imp_And.domain_defined.apply(Eq[-1])
 
     Eq << Eq[-2].this.lhs.apply(Finset.SumRange.eq.Sum_UFnMul2.of.Even, Eq[0].lhs)
 

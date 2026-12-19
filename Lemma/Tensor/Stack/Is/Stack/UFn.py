@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-2]), Eq[-1].this.lhs.args[0].apply(Tensor.GetSlice.Get.of.Eq, simplify=None)
+    Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-2]), Eq[-1].this.lhs.args[0].apply(Tensor.GetSlice.Get.of.Eq, simplify=None)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.Stack.of.Stack.UFn, simplify=None)
 

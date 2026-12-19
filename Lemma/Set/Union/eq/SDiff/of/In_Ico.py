@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-1]), Bool.Imp_And.Imp.Imp.apply(Eq[-2])
 
-    Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-4]), Bool.Imp_And.given.Imp.delete.apply(Eq[-3]), Bool.Imp_And.given.Imp.delete.apply(Eq[-2], 0), Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
+    Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-4]), Bool.Imp_And.domain_defined.apply(Eq[-3]), Bool.Imp_And.domain_defined.apply(Eq[-2], 0), Bool.Imp_And.domain_defined.apply(Eq[-1], 0)
 
     Eq <<= Bool.OrNot.apply(Eq[-4]), Bool.OrNot.apply(Eq[-3]), Bool.OrNot.apply(Eq[-2]), Bool.OrNot.apply(Eq[-1])
 

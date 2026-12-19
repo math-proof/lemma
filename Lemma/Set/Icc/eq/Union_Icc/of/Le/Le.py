@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Bool.ImpOr.apply(Eq[-1])
 
-    Eq <<= Bool.Imp_And.given.Imp.delete.apply(Eq[-2]), Bool.Imp_And.given.Imp.delete.apply(Eq[-1], 0)
+    Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-2]), Bool.Imp_And.domain_defined.apply(Eq[-1], 0)
 
     Eq << Eq[-1].this.lhs.apply(Set.Ge.of.Ge.In_Iic, a)
 

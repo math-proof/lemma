@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-2])
 
-    Eq <<= Eq[-2].this.lhs.args[0].apply(Nat.Lt.of.Gt_0.scale, S.One / 2), Bool.Imp_And.given.Imp.delete.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.args[0].apply(Nat.Lt.of.Gt_0.scale, S.One / 2), Bool.Imp_And.domain_defined.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.Lt.of.Le.Lt)
 
