@@ -1,8 +1,9 @@
 from util import *
+from functools import partial
 from util.utility import given
 
 
-@given(simplify=False)
+@partial(given, simplify=False)
 def apply(given):
     cond, fy = given.of(Imply)
     return Imply(cond, cond & fy)
