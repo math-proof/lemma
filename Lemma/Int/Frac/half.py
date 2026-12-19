@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[0], cond=Equal(n % 2, 0))
 
-    Eq <<= Bool.Imp.given.Imp_And.apply(Eq[-2]), Bool.Imp.given.Imp_And.apply(Eq[-1])
+    Eq <<= Bool.Function.Function_And.apply(Eq[-2]), Bool.Function.Function_And.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.rhs.find(Equal[0]).apply(Nat.Eq_even.given.Any), Eq[-1].this.rhs.find(Unequal[0]).apply(Int.Mod.ne.Zero.given.Any)
 

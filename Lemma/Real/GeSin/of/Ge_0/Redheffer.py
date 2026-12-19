@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Add ** 2).apply(Finset.PowAdd.eq.Sum_MulMulPowS)
 
-    Eq << Bool.Imp.given.Imp_And.apply(Eq[-1])
+    Eq << Bool.Function.Function_And.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Rat.Gt_0.Gt.given.And.Div)
 

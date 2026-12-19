@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
-    Eq <<= Bool.Imp.given.Imp_And.apply(Eq[-3]), Bool.Imp.given.Imp_And.apply(Eq[-2])
+    Eq <<= Bool.Function.Function_And.apply(Eq[-3]), Bool.Function.Function_And.apply(Eq[-2])
 
     Eq <<= Eq[-2].this.rhs.apply(Rat.Lt_0.Eq.given.And.Div), Eq[-1].this.rhs.apply(Rat.Gt_0.Eq.given.And.Div)
 

@@ -21,7 +21,7 @@ def prove(Eq):
     f, g = Symbol(integer=True, shape=(oo,))
     Eq << apply(Imply(Equal(a, 0) & Equal(b, 0), Equal(c, 0)), index=1)
 
-    Eq << Bool.Function.Function_And.apply(Eq[1], index=1)
+    Eq << Bool.Function.Function_And.left.apply(Eq[1], index=1)
 
 
 if __name__ == '__main__':

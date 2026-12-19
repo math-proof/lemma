@@ -17,7 +17,7 @@ def prove(Eq):
     t, f, g = Function(integer=True)
     Eq << apply(Imply(Equal(t(x), y), Equal(f(t(x), y), g(x))))
 
-    Eq << Bool.Imp.given.Imp_And.apply(Eq[0])
+    Eq << Bool.Function.Function_And.apply(Eq[0])
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq.UFn.given.Eq.UFn, swap=True)
 

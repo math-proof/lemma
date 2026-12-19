@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.Ne_0.of.Gt)
 
-    Eq << Bool.Imp.given.Imp_And.apply(Eq[-1])
+    Eq << Bool.Function.Function_And.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Nat.Mul.given.Eq)
 

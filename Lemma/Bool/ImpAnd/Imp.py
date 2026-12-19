@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Bool.ImpAndS.Imp.apply(Eq[1], cond=Equal(a, 0))
 
-    Eq << Bool.Function.Function_And.apply(Eq[-1], 1)
+    Eq << Bool.Function.Function_And.left.apply(Eq[-1], 1)
 
 
 if __name__ == '__main__':
