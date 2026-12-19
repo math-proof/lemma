@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All, simplify=None)
 
-    Eq << Eq[-1].this.find(Or).apply(Bool.Or.given.Cond, 1, simplify=None)
+    Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 1, simplify=None)
 
     Eq << ~Eq[-1]
 

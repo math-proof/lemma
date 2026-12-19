@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.OrNot.apply(Eq[-1])
 
-    Eq << Bool.Or.Cond.apply(Eq[0], cond=x <= y)
+    Eq << Bool.Or.Cond.main.apply(Eq[0], cond=x <= y)
 
 
 if __name__ == '__main__':

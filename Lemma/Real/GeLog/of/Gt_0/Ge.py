@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Bool.OrNot.ImpNot.apply(Eq[-1])
 
-    Eq << Bool.Or.of.Cond.subst.apply(Eq[-1], t, b)
+    Eq << Bool.Or.Cond.subst.apply(Eq[-1], t, b)
 
     Eq << Bool.Cond.of.Or_Not.Cond.apply(Eq[0], Eq[-1])
 

@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=0)
 
     Eq << Eq[-2].this.lhs.apply(Bool.Any_And.Any.All)
 
@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=0)
 
     Eq << Eq[-2].this.lhs.apply(Bool.Any_And.Any.All)
 

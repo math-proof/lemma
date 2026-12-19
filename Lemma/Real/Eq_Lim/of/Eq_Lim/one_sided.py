@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.And_Or.Is.OrAndS)
 
-    Eq << Eq[-1].this.find(Or).apply(Bool.Or.given.Cond, 0)
+    Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 0)
 
     Eq << Eq[-1].this.find(Greater) + x0
 

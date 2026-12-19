@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.AnyOr.given.OrAnyS.apply(Eq[-1], cond={t})
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=1)
 
 
 

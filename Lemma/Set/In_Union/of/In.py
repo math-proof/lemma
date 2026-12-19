@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Set.In_Union.given.OrInS.apply(Eq[1])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=1)
 
 
 if __name__ == '__main__':

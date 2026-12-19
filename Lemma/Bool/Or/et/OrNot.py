@@ -16,9 +16,9 @@ def prove(Eq):
     f = Function(integer=True, shape=())
     Eq << apply(f(e) > 0, cond=e > 0)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-2], index=1)
+    Eq << Bool.Or.Cond.apply(Eq[-2], index=1)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=0)
 
 
 

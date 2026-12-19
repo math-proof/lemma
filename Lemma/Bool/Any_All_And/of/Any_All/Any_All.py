@@ -27,9 +27,9 @@ def prove(Eq):
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-2], 1)
+    Eq << Bool.Or.Cond.apply(Eq[-2], 1)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], 1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], 1)
 
 
 if __name__ == '__main__':

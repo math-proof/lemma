@@ -1,25 +1,36 @@
 from util import *
+from util.utility import given
 
 
-@apply(given=True)
-def apply(given, *, cond=None):
-    assert cond.is_bool
-    return Or(given, cond)
+
+@given
+def apply(imply, index=None):
+    eqs = imply.of(Or)
+    if index is None:
+        return eqs
+    return eqs[index]
 
 
 @prove
 def prove(Eq):
-    e = Symbol(integer=True, given=True)
-    f, g = Function(integer=True)
-    Eq << apply(f(e) > 0, cond=g(e) > 0)
+    from Lemma import Bool
+    x, y = Symbol(real=True, given=True)
 
-    Eq << ~Eq[-1]
+    f = Function(real=True, given=True)
 
-    Eq <<= Eq[-1] & Eq[0]
+    Eq << apply((f(y) > 0) | (f(x) > 0), index=0)
+
+    Eq << ~Eq[0]
+
+    Eq << Bool.Cond.of.And.apply(Eq[-1], index=0)
+
+    Eq <<= Eq[-1] & Eq[1]
 
 
 if __name__ == '__main__':
     run()
 
-# created on 2018-09-12
+# created on 2018-01-03
 from . import split
+from . import main
+from . import subst

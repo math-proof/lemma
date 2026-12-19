@@ -30,7 +30,7 @@ def prove(Eq):
     delta = Eq[-1].variable
     Eq << Real.All_Any_All_LtAbsSub.of.EqLim.apply(Eq[1], epsilon, delta)
 
-    Eq << Bool.Or.of.Cond.subst.apply(Eq[-1], epsilon, -A / 2)
+    Eq << Bool.Or.Cond.subst.apply(Eq[-1], epsilon, -A / 2)
 
     Eq << Bool.Cond.of.Or_Not.Cond.apply(-Eq[0] / 2, Eq[-1])
 

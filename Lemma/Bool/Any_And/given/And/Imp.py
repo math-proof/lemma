@@ -54,7 +54,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.args[:2].apply(Set.Any_Or.Or_Any.given)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], 1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], 1)
 
 
 

@@ -80,7 +80,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp.given.And.Imp.invert.apply(Eq[-3], cond=Eq[-1]), Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
 
-    Eq <<= Bool.Or.given.Cond.apply(Eq[-3], 0), Bool.Or.given.Cond.apply(Eq[-1], 0)
+    Eq <<= Bool.Or.Cond.apply(Eq[-3], 0), Bool.Or.Cond.apply(Eq[-1], 0)
 
     Eq <<= Eq[-4].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None), \
         Eq[-2].this.lhs.args[:2].apply(Bool.Any_And.Any.All, simplify=None)

@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.apply(Bool.Imp.Is.Or_Not)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=1)
 
 
 if __name__ == '__main__':

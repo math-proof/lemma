@@ -76,7 +76,7 @@ def prove(Eq):
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
-    Eq << Bool.Or.of.Cond.subst.apply(Eq[2], k, k + 1)
+    Eq << Bool.Or.Cond.subst.apply(Eq[2], k, k + 1)
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 
@@ -113,7 +113,7 @@ def prove(Eq):
     Eq << Eq[-1].subs(Eq.first)
 
     t = Eq.factorization.rhs.args[-1].limits[0][2] - 1
-    Eq << Bool.Or.of.Cond.subst.apply(Eq[-1], k, t)
+    Eq << Bool.Or.Cond.subst.apply(Eq[-1], k, t)
 
     Eq << Eq[-1].this.find(NotElement).simplify()
 

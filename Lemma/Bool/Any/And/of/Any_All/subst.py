@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All)
 
-    Eq << Eq[-1].this.find(Or).apply(Bool.Or.given.Cond, 1)
+    Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 1)
 
     Eq << Eq[0].this.expr.apply(Bool.Cond.of.All.subst, x, x0, ret=0)
 

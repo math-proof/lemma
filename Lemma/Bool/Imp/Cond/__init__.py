@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Eq[-1].apply(Bool.OrNot)
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=0)
 
 
 

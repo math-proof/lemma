@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Set.All.All_Or_NotIn.apply(Eq[0])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], index=0)
+    Eq << Bool.Or.Cond.apply(Eq[-1], index=0)
 
 
 

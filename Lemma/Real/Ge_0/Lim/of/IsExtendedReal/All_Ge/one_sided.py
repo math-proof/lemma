@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.given.And.Imp.invert.apply(Eq.is_real, cond=Eq[1])
 
-    Eq << Bool.Or.given.Cond.apply(Eq[-1], -1)
+    Eq << Bool.Or.Cond.apply(Eq[-1], -1)
 
     Eq << Eq[-2].this.lhs.apply(Real.Ge_0.Lim.of.IsReal.All_Ge.one_sided)
 

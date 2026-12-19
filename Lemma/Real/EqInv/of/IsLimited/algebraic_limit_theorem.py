@@ -68,7 +68,7 @@ def prove(Eq):
     Eq << Eq[-1].this.expr.limits[0][1].args[1].simplify()
 
     ε, δ = Symbol(positive=True)
-    Eq << Bool.Or.of.Cond.subst.apply(Eq[-1], ε_0, abs(A) ** 2 / 2 * ε)
+    Eq << Bool.Or.Cond.subst.apply(Eq[-1], ε_0, abs(A) ** 2 / 2 * ε)
 
     Eq << Nat.GtSquare_0.of.Gt_0.apply(Eq.A_is_positive) * ε / 2
 

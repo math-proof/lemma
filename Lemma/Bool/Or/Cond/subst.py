@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, old, new):
     from Lemma.Set.Or_NotIn.All import rewrite_as_Or
     assert new not in old.domain
