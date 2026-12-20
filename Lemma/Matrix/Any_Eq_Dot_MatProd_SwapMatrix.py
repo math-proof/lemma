@@ -143,7 +143,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq.any_n_plausible
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_And.of.Any.Any, simplify=None)
+    Eq << Eq[-1].this.expr.apply(Bool.Any_And.Any.Any, simplify=None)
 
     Eq << Eq[-1].this.expr.expr.apply(Bool.UFn.of.UFn.Eq, swap=True)
 

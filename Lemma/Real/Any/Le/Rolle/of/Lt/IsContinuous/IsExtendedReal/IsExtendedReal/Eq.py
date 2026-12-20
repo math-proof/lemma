@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And[Or]).apply(Bool.And.ou.And.AndOr, simplify=None, split=False)
 
-    Eq << Eq[-1].this.find(And).apply(Bool.Any_And.of.Any.Any)
+    Eq << Eq[-1].this.find(And).apply(Bool.Any_And.Any.Any)
 
     Eq << Eq[-1].this.find(And).apply(Bool.Cond.of.And, 1)
 

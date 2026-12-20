@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(any_x, any_y):
     from Lemma.Bool.Any.All.And.of.All.Any import limits_dependent
     fx, *limits_x = any_x.of(Any)

@@ -17,7 +17,7 @@ def prove(Eq):
     f_quote = Function(shape=(), integer=True)
     Eq << apply(Any[x[:n]:f(x[:n]) > 0, x[n]]((g(x[n]) > f_quote(x[:n])) & (h(x[:n + 1]) > 0)), index=0)
 
-    Eq << Bool.Any_And.Any.apply(Eq[1])
+    Eq << Bool.Any_And.Any.main.apply(Eq[1])
 
     Eq << Bool.Any_And_And.Any.exists_and_and_of_exists_exists.apply(Eq[0])
 

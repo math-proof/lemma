@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, simplify=None, ret=0)
 
-    Eq << Bool.Any_And.Any.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And.Any.main.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Ne_0.of.In)
 

@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Bool.Any_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And.Any.main.apply(Eq[-1])
 
     Eq << Bool.Any_And.Any.All.apply(Eq[0], Eq[-1])
 

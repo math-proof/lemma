@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.In.of.In.Subset, Eq[0])
 
-    Eq << Bool.Any_And.Any.apply(Eq[-1])
+    Eq << Bool.Any_And.Any.main.apply(Eq[-1])
 
 
 if __name__ == '__main__':
