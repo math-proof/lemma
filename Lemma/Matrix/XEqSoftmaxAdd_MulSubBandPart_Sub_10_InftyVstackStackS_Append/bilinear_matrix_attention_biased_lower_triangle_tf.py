@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
     (H, ((((Q, i), W, (K, (S[0], S[i + 1]))), (S[i], S[0], l)), ((((S[Q[i + l - 1]], S[W], S[K[i:i + l].T]), (S[i], S[0], (n, S[l])))))), (((S[Q[i]], S[W], S[K[relu(i - l + 1):i + 1].T]), S[H[i]]), (S[i], S[0], S[n]))), z = \
     eq.of(
