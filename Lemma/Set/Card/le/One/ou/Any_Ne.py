@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Nat.Le_Sub_1.of.Lt)
 
-    Eq << Bool.All_Or.given.All.apply(Eq.lt)
+    Eq << Set.All_Or.All.apply(Eq.lt)
 
     Eq << Set.All_In.apply(Eq.ge.limits)
 

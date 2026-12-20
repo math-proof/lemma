@@ -12,7 +12,7 @@ def apply(given, index=-1):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Set
 
     x, a, b, c = Symbol(real=True)
     f = Function(real=True)
@@ -20,7 +20,7 @@ def prove(Eq):
 
 
 
-    Eq << Bool.All_Or.given.All.apply(Eq[0])
+    Eq << Set.All_Or.All.apply(Eq[0])
 
 
 if __name__ == '__main__':

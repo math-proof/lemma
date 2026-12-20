@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Less).apply(Bool.BFn_Ite.given.OrAndS)
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_Or.given.All)
+    Eq << Eq[-1].this.expr.apply(Set.All_Or.All)
 
     N = Eq[-1].variable
     Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[-1], N, Max(N, a))
