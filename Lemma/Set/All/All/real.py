@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self, old, new):
     from Lemma.Bool.All.limits.subst.Neg.real import limits_subs
     return limits_subs(All, self, old, new)

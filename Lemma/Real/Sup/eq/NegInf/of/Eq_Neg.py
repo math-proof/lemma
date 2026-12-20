@@ -26,7 +26,7 @@ def prove(Eq):
     z = Symbol(real=True)
     Eq <<= Real.All.Any.Lt.of.LeInf.apply(Eq[-3], z), Real.All.Ge.of.GeInf.apply(Eq[-2]), Nat.Eq.given.And.squeeze.apply(Eq[-1])
 
-    Eq <<= Eq[-4].this.expr.apply(Set.Any.Any), Bool.All.of.All.limits.subst.Neg.real.apply(Eq[-3], x, -x), \
+    Eq <<= Eq[-4].this.expr.apply(Set.Any.Any), Set.All.All.real.apply(Eq[-3], x, -x), \
         Real.LeSup.given.All.Le.apply(Eq[-2]), Real.GeSup.given.All_Any_Gt.apply(Eq[-1], z)
 
     Eq <<= Eq[-2].subs(Eq[0]), Eq[-1].subs(Eq[0])

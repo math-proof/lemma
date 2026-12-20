@@ -25,7 +25,7 @@ def apply(self, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x, a, b, c = Symbol(real=True)
     f = Function(real=True)
@@ -33,9 +33,9 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.All.of.All.limits.subst.Neg.real, x, c - x)
+    Eq << Eq[-2].this.lhs.apply(Set.All.All.real, x, c - x)
 
-    Eq << Eq[-1].this.lhs.apply(Bool.All.of.All.limits.subst.Neg.real, x, c - x)
+    Eq << Eq[-1].this.lhs.apply(Set.All.All.real, x, c - x)
 
 
 
