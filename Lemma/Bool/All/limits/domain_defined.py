@@ -26,7 +26,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
 
     m, n = Symbol(integer=True, positive=True)
     f = Symbol(real=True, shape=(n,))
@@ -36,7 +36,7 @@ def prove(Eq):
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
     Eq << Eq[-2].this.lhs.apply(Bool.All.of.All.limits.domain_defined)
-    Eq << Eq[-1].this.rhs.apply(Bool.All.given.All.limits.domain_defined)
+    Eq << Eq[-1].this.rhs.apply(Nat.All.All.domain_defined)
 
 
 if __name__ == '__main__':

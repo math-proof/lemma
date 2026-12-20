@@ -11,7 +11,7 @@ def apply(eq, i):
 
 @prove
 def prove(Eq):
-    from Lemma import Random, Bool
+    from Lemma import Random, Bool, Nat
 
     s, r = Symbol(shape=(oo,), real=True, random=True)
     t, i = Symbol(integer=True) # time counter
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1], i)
 
-    Eq << Bool.All.given.All.limits.domain_defined.apply(Eq[-1])
+    Eq << Nat.All.All.domain_defined.apply(Eq[-1])
 
 
 

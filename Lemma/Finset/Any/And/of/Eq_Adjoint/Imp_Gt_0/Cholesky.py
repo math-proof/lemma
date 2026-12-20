@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-3]), Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
-    Eq <<= Bool.All.given.All.limits.domain_defined.apply(Eq[-2]), Eq[-1].this.rhs.simplify()
+    Eq <<= Nat.All.All.domain_defined.apply(Eq[-2]), Eq[-1].this.rhs.simplify()
 
     Eq <<= Eq[-2].this(i).find(Min).simplify(), Bool.Imp.Cond.main.apply(Eq[-1])
 

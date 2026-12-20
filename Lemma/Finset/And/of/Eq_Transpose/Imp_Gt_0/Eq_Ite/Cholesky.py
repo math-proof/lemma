@@ -82,7 +82,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.All.limits.domain_defined.apply(Eq[-3]), Bool.All.given.All.limits.domain_defined.apply(Eq[-2])
+    Eq <<= Nat.All.All.domain_defined.apply(Eq[-3]), Nat.All.All.domain_defined.apply(Eq[-2])
 
     Eq << Eq.A_ij.this.rhs.apply(Bool.Ite__Ite.eq.IteAnd_Not__Ite, 1)
 
