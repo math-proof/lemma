@@ -18,7 +18,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     x = Symbol(real=True)
     A = Symbol(etype=dtype.real)
 
@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.rhs.apply(Bool.Any_Or.given.OrAnyS)
+    Eq << Eq[-2].this.rhs.apply(Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists)
 
     Eq << Eq[-1].this.lhs.apply(Bool.OrAnyS.of.Any_Or)
 

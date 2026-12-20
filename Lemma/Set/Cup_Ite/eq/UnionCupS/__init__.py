@@ -25,7 +25,7 @@ def prove(Eq):
     Eq[-1].this.rhs.expr.apply(Bool.BFn_Ite.given.OrAndS)
 
     Eq <<= Eq[-2].this.lhs.apply(Bool.OrAnyS.of.Any_Or), \
-    Eq[-1].this.rhs.apply(Bool.Any_Or.given.OrAnyS)
+    Eq[-1].this.rhs.apply(Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists)
 
     Eq <<= Eq[-2].this.lhs.args[0].apply(Bool.Any.Any_And.exists_sep_of_and, index=0), \
     Eq[-1].this.rhs.args[0].apply(Bool.Any_And.given.AnyAnd, index=0)

@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply):
     ou, *limits = imply.of(Any[Or])
 

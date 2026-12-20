@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.apply(Set.All.All_Or_NotIn)
 
-    Eq << Eq[-1].this.expr.apply(Bool.Any_Or.given.OrAnyS, simplify=None)
+    Eq << Eq[-1].this.expr.apply(Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists, simplify=None)
 
     Eq << Eq[-1].this.find(Any).apply(Bool.Any.given.Cond, simplify=None)
 

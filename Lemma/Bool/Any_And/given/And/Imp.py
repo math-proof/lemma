@@ -46,11 +46,11 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(And).apply(Bool.And_Or.Is.OrAndS)
 
-    Eq << Bool.Any_Or.given.OrAnyS.apply(Eq[-1])
+    Eq << Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(And[Or]).apply(Bool.And_Or.Is.OrAndS)
 
-    Eq << Eq[-1].this.find(Any[Or]).apply(Bool.Any_Or.given.OrAnyS)
+    Eq << Eq[-1].this.find(Any[Or]).apply(Set.Any_Or.Or_Any.exists_mem_or_of_exists_or_exists)
 
     Eq << Eq[-1].this.args[:2].apply(Set.Any_Or.Or_Any.given)
 
