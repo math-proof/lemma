@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << apply(f(e) > 0, (e, S))
 
-    Eq << Eq[0].apply(Bool.AndAllSSetOf.of.All, cond=Element(e, S))
+    Eq << Eq[0].apply(Bool.All.et.All.All.forall_split_q_not_q, cond=Element(e, S))
 
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 

@@ -110,7 +110,7 @@ def prove(Eq):
 
     Eq.all_ne = Bool.All.All_OrNot.apply(Eq[-1], wrt=x)
 
-    Eq << Eq.ou.apply(Bool.AndAllSSetOf.of.All, cond=x < S.One / 4)
+    Eq << Eq.ou.apply(Bool.All.et.All.All.forall_split_q_not_q, cond=x < S.One / 4)
 
     Eq << Bool.Cond.of.And.apply(Eq[-1], index=1)
 

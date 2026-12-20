@@ -42,7 +42,6 @@ from . import Cond_Ite
 from . import Eq_Ite
 from . import IffAndS
 from . import OrAndOr
-from . import AndAllSSetOf
 from . import Any_Or
 from . import BFn_Ite
 from . import Or_And

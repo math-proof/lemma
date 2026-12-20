@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, *, cond=None, wrt=None):
     assert cond.is_bool
 
