@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(cond, forall):
     fn, (k, a, b) = forall.of(All[Tuple])
 

@@ -81,7 +81,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(All).apply(Bool.Cond.of.All.subst, i, n - 1)
 
-    Eq << Eq[-1].this.find(And).args[1:].apply(Bool.All.of.Cond.All.push)
+    Eq << Eq[-1].this.find(And).args[1:].apply(Set.All.All.push_right_endpoint)
 
     Eq << Eq[-1].this.lhs.apply(Bool.Any.Any_And.exists_sep_of_and, 1)
 

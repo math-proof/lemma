@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[1]
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.of.Cond.All.push)
+    Eq << Eq[-1].this.rhs.apply(Set.All.All.push_right_endpoint)
 
     Eq << Bool.Cond.of.All_Imp.Cond.apply(Eq[0], Eq[-1], n=n, start=1)
 

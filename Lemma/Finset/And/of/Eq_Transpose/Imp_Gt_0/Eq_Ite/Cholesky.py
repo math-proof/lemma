@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq.A_lower = Bool.Function.All.apply(Eq[-3])
 
-    Eq.L_lower = Bool.All.of.Cond.All.push.apply(Eq[-1], Eq[-2])
+    Eq.L_lower = Set.All.All.push_right_endpoint.apply(Eq[-1], Eq[-2])
 
     Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-3])
 
