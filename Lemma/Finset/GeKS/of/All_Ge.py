@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Nat.Ge.of.Gt)
 
-    Eq << Bool.Imp.given.All.apply(Eq.case2)
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq.case2)
 
 
 if __name__ == '__main__':

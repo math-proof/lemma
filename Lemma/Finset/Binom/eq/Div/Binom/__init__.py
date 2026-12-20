@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Nat.Gt_0.of.Ne_0)
 
-    Eq << Eq[-1].apply(Bool.Imp.given.All)
+    Eq << Eq[-1].apply(Bool.Imp.All_Imp.implicit_x)
 
     n_ = Symbol('n', integer=True, positive=True)
     Eq << Bool.All.given.Cond.subst.apply(Eq[-1], Eq[-1].variable, n_)

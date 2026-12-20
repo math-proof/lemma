@@ -61,7 +61,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Set.In.Ico.Inter.of.Lt.In_Ico), Eq[-1].this.lhs.apply(Set.In.Ico.Inter.of.Ge.In_Ico)
 
-    Eq <<= Bool.Imp.given.All.apply(Eq[-2]), Bool.Imp.given.All.apply(Eq[-1])
+    Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-2]), Bool.Imp.All_Imp.implicit_x.apply(Eq[-1])
 
     Eq << Eq[-1].limits_subs(i, i - 1)
 
@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Set.In.Ico.Inter.of.Lt.In_Ico), Eq[-1].this.lhs.apply(Set.In.Ico.Inter.of.Ge.In_Ico)
 
-    Eq <<= Bool.Imp.given.All.apply(Eq[-2]), Bool.Imp.given.All.apply(Eq[-1])
+    Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-2]), Bool.Imp.All_Imp.implicit_x.apply(Eq[-1])
 
     Eq << Eq[-1].limits_subs(i, i - 1)
 
@@ -119,13 +119,13 @@ def prove(Eq):
         Eq[-2].this.apply(Bool.Imp.fold, 0),\
         Eq[-1].this.apply(Bool.Imp.fold, 0)
 
-    Eq <<= Bool.Imp.given.All.apply(Eq[-3]), \
-        Bool.Imp.given.All.apply(Eq[-2]), \
-        Bool.Imp.given.All.apply(Eq[-1])
+    Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-3]), \
+        Bool.Imp.All_Imp.implicit_x.apply(Eq[-2]), \
+        Bool.Imp.All_Imp.implicit_x.apply(Eq[-1])
 
-    Eq <<= Eq[-3].this.expr.apply(Bool.Imp.given.All), \
-        Eq[-2].this.expr.apply(Bool.Imp.given.All), \
-        Eq[-1].this.expr.apply(Bool.Imp.given.All)
+    Eq <<= Eq[-3].this.expr.apply(Bool.Imp.All_Imp.implicit_x), \
+        Eq[-2].this.expr.apply(Bool.Imp.All_Imp.implicit_x), \
+        Eq[-1].this.expr.apply(Bool.Imp.All_Imp.implicit_x)
 
     Eq <<= Set.All.given.AllUnion.apply(Eq[-3], (j, 0, i)),\
         Eq[-2].limits_subs(i, i - 1),\

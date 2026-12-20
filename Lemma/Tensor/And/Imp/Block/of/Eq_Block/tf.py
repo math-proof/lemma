@@ -52,13 +52,13 @@ def prove(Eq):
             Stack[i:Min(u, n) - 1](BlockMatrix(A[i + n - Min(u, n) + 1, n - Min(u, n) + i + 1:], -oo * Ones(i + 1)))
         )) - Stack[i:n](Ones(breadth) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):Min(n, i + u)]))))))
 
-    Eq << Bool.Imp.given.All.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1])
 
     Eq.block1 = Bool.All.given.All.limits.domain_defined.apply(Eq[-1])
 
-    Eq.block2 = Bool.Imp.given.All.apply(Eq[2])
+    Eq.block2 = Bool.Imp.All_Imp.implicit_x.apply(Eq[2])
 
-    Eq << Bool.Imp.given.All.apply(Eq[3])
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[3])
 
     Eq.block3 = Bool.All.given.All.limits.domain_defined.apply(Eq[-1])
 

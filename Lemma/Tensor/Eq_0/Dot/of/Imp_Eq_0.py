@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-2], 0), Bool.Imp_And.domain_defined.apply(Eq[-1], 0)
 
-    Eq <<= Bool.Imp.given.All.apply(Eq[-2], i), Bool.Imp.given.All.apply(Eq[-1], j)
+    Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-2], i), Bool.Imp.All_Imp.implicit_x.apply(Eq[-1], j)
 
     Eq << Bool.Eq_0.Slice.of.Imp_Eq_0.apply(Eq[0])
 

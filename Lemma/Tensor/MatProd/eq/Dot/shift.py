@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
-    Eq << Bool.Imp.given.All.apply(Eq[1])
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1])
 
     n_ = Symbol('n', integer=True, positive=True)
     Eq << Bool.All.given.Cond.subst.apply(Eq[-1], Eq[-1].variable, n_)

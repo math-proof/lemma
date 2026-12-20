@@ -77,9 +77,9 @@ def prove(Eq):
 
     Eq.lt_infer, Eq.gt_infer, Eq.eq_infer = Bool.BFn_Ite.given.Imp.Imp.apply(Eq.A_ij)
 
-    Eq << Bool.Imp.given.All.apply(Eq.lt_infer)
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq.lt_infer)
 
-    Eq << Bool.Imp.given.All.apply(Eq.gt_infer, i)
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq.gt_infer, i)
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq.eq_infer)
 

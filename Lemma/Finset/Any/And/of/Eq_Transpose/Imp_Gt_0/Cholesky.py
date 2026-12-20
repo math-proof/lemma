@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.simplify()
 
-    Eq <<= Bool.Imp.given.All.apply(Eq[-3]), Bool.FunctionEq.FunctionEq.apply(Eq[-2])
+    Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-3]), Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
     Eq <<= Bool.All.given.All.limits.domain_defined.apply(Eq[-2]), Eq[-1].this.rhs.simplify()
 

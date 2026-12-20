@@ -22,7 +22,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Random.Eq_0.Cov.of.Eq_Conditioned)
 
-    Eq << Bool.Imp.given.All.apply(Eq[1], i)
+    Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1], i)
 
     Eq << Bool.All.given.All.limits.domain_defined.apply(Eq[-1])
 
