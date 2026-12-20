@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Nat.Ge.of.Gt)
 
-    Eq <<= Eq[-2].this.lhs.apply(Real.Inf_Square.eq.Zero.of.Gt_0.Le_0), Bool.Imp_AndEq.given.Imp_AndEq.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.apply(Real.Inf_Square.eq.Zero.of.Gt_0.Le_0), Bool.Imp_AndEq.Imp_AndEq.apply(Eq[-1])
 
     Eq << Bool.Imp_And.domain_defined.apply(Eq[-1])
 

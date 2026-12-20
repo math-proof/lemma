@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Nat.OddAdd_1.of.Even, ret=0), Eq[-1].this.lhs.apply(Nat.EvenAdd_1.of.Odd, ret=0)
 
-    Eq <<= Bool.Imp_AndEq.given.Imp_AndEq.apply(Eq[-2], 1), Bool.Imp_AndEq.given.Imp_AndEq.apply(Eq[-1], 1)
+    Eq <<= Bool.Imp_AndEq.Imp_AndEq.apply(Eq[-2], 1), Bool.Imp_AndEq.Imp_AndEq.apply(Eq[-1], 1)
 
     Eq <<= Bool.Imp_And.domain_defined.apply(Eq[-2]), Bool.Imp_And.domain_defined.apply(Eq[-1])
 
