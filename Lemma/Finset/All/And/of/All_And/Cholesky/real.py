@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(k, k + 1)
 
-    Eq << Bool.All.given.And.All.split.apply(Eq.induct, cond=Equal(j, k))
+    Eq << Bool.All.Is.And.All.apply(Eq.induct, cond=Equal(j, k))
 
     Eq << Bool.Cond.of.All.subst.apply(Eq.Lij_is_real, i, k)
 

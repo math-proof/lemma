@@ -39,7 +39,7 @@ def prove(Eq):
     y = Symbol(real=True)
     Eq <<= Real.LeInf.given.All_Any_Lt.apply(Eq[-2], y), Real.GeInf.given.All.Ge.apply(Eq[-1])
 
-    Eq <<= Bool.All.given.And.All.split.apply(Eq[-2], cond=y <= M ** 2), Bool.Imp.All_Imp.apply(Eq[-1])
+    Eq <<= Bool.All.Is.And.All.apply(Eq[-2], cond=y <= M ** 2), Bool.Imp.All_Imp.apply(Eq[-1])
 
     Eq <<= Bool.Imp.All_Imp.apply(Eq[-3]), Eq[-2].subs(Eq.eq_max), Eq[-1].this.lhs.apply(Set.Gt.of.In_Icc)
 

@@ -26,7 +26,7 @@ def prove(Eq):
     t = Symbol(real=True)
     Eq <<= Real.LeInf.given.All_Any_Lt.apply(Eq[-2], t), Real.GeInf.given.All.Ge.apply(Eq[-1])
 
-    Eq << Bool.All.given.And.All.split.apply(Eq[-1], cond=t <= M ** 2)
+    Eq << Bool.All.Is.And.All.apply(Eq[-1], cond=t <= M ** 2)
 
     Eq <<= Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, sqrt(t) / 2)
 

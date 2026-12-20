@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Set.All.Is.AllInter.AllSDiff.split, cond=x < 0)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All.given.And.All.split, cond=x < 0)
+    Eq << Eq[-1].this.rhs.apply(Bool.All.Is.And.All, cond=x < 0)
 
 
 if __name__ == '__main__':

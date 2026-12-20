@@ -22,7 +22,7 @@ def prove(Eq):
     ε = Eq.all.variable
     Eq << All(Eq.all.expr, (ε, Interval(1, oo)), plausible=True)
 
-    Eq << Bool.All.given.And.All.split.apply(Eq[-1], cond=ε > 1)
+    Eq << Bool.All.Is.And.All.apply(Eq[-1], cond=ε > 1)
 
     Eq << Bool.Cond.of.All.subst.apply(Eq.all, ε, S.One / 2)
 

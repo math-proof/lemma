@@ -22,7 +22,7 @@ def prove(Eq):
     y = Symbol(real=True)
     Eq <<= Real.GeSup.given.All_Any_Gt.apply(Eq[-1], y), Real.LeSup.given.All.Le.apply(Eq[-2])
 
-    Eq <<= Bool.All.given.And.All.split.apply(Eq[-2], cond=y < m), Set.All.All_Or_NotIn.apply(Eq[-1])
+    Eq <<= Bool.All.Is.And.All.apply(Eq[-2], cond=y < m), Set.All.All_Or_NotIn.apply(Eq[-1])
 
     Eq <<= Eq[-2].subs(Eq.eq_min), Eq[-3].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (M + y) / 2), Eq[-1].this.find(NotElement).apply(Set.NotIn_Icc.given.OrLtS)
 

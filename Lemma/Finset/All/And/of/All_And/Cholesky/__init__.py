@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq.induct = Eq.hypothesis.subs(k, k + 1)
 
-    Eq << Bool.All.given.And.All.split.apply(Eq.induct, cond=Equal(j, k))
+    Eq << Bool.All.Is.And.All.apply(Eq.induct, cond=Equal(j, k))
 
     Eq.Lij_conj_is_complex = Eq.Lij_is_complex.this.expr.apply(Set.IsComplex.Conj.of.IsComplex)
 
