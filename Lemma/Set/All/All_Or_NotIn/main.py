@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given):
     from sympy.concrete.limits import limits_cond
     expr, *limits = given.of(All)

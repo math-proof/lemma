@@ -106,7 +106,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.given.All.All.apply(Eq[-1])
 
-    Eq << Eq[-1].apply(Bool.All.given.All.Or.limits.delete, simplify=None)
+    Eq << Eq[-1].apply(Set.All.All_Or_NotIn.main, simplify=None)
 
     Eq << Eq[-1].this.find(NotElement).apply(Set.NotIn_SDiff.given.Or, simplify=None)
 

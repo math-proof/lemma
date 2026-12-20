@@ -32,3 +32,4 @@ if __name__ == '__main__':
     run()
 
 # created on 2018-02-17
+from . import main
