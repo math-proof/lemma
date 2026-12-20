@@ -17,7 +17,7 @@ def prove(Eq):
     f, g, h = Function(shape=(), real=True)
     Eq << apply(Equal(p, Piecewise((f(x), Element(x, A)), (g(x), Element(x, B)), (h(x), True))))
 
-    Eq << Bool.And.Imp.of.Cond_Ite.apply(Eq[0])
+    Eq << Bool.Imp_Eq.et.ImpAndNot.et.ImpAndNotS_Eq.Eq_Ite.apply(Eq[0])
 
 
 

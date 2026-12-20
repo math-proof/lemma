@@ -33,7 +33,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Add_Ite.eq.Ite_AddS)
 
-    Eq << Bool.And.Imp.of.Cond_Ite.apply(Eq[-1])
+    Eq << Bool.Imp_Eq.et.ImpAndNot.et.ImpAndNotS_Eq.Eq_Ite.apply(Eq[-1])
 
     Eq << Eq[-2].subs(t, n - 1)
 

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self):
     from Lemma.Bool.Cond_Ite.Is.And.Imp import piecewise_to_et
     return piecewise_to_et(self)

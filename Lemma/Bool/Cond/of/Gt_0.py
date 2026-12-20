@@ -15,7 +15,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.find(functions.Bool).apply(Bool.Bool.eq.Ite)
 
-    Eq << Bool.And.Imp.of.Cond_Ite.apply(Eq[-1])
+    Eq << Bool.Imp_Eq.et.ImpAndNot.et.ImpAndNotS_Eq.Eq_Ite.apply(Eq[-1])
 
 
 

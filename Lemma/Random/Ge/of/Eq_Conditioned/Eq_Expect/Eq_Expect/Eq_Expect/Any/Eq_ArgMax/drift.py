@@ -76,9 +76,9 @@ def prove(Eq):
 
     Eq << Rat.Ne_0.of.Div1.gt.Zero.apply(Eq[0])
 
-    Eq << Eq[4].this.find(Equal[Piecewise]).apply(Bool.And.Imp.of.Cond_Ite)
+    Eq << Eq[4].this.find(Equal[Piecewise]).apply(Bool.Imp_Eq.et.ImpAndNot.et.ImpAndNotS_Eq.Eq_Ite)
 
-    Eq << Eq[-1].this.find(Equal[Piecewise]).apply(Bool.And.Imp.of.Cond_Ite)
+    Eq << Eq[-1].this.find(Equal[Piecewise]).apply(Bool.Imp_Eq.et.ImpAndNot.et.ImpAndNotS_Eq.Eq_Ite)
 
     Eq << Eq[-1].this.expr.apply(Bool.And.of.And.delete, 1)
 
