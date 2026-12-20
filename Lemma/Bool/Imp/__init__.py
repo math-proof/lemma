@@ -12,3 +12,4 @@ from . import Cond
 from . import Iff
 from . import ImpAnd_Not
 from . import All_Imp
+from . import Not

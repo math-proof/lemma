@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
-    Eq << Bool.Imp.given.Cond.invert.apply(Eq[-1])
+    Eq << Bool.Imp.Not.Contradiction.apply(Eq[-1])
 
     Eq.lt, Eq.ge = Bool.Imp.ImpAnd_Not.ImpAnd.apply(Eq[2], cond=x < S.Pi)
 

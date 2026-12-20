@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.ImpAnd_Not.ImpAnd.apply(Eq[0], cond=x > 0)
 
-    Eq << Bool.Imp.given.Cond.invert.apply(Eq[-1])
+    Eq << Bool.Imp.Not.Contradiction.apply(Eq[-1])
 
 
 if __name__ == '__main__':

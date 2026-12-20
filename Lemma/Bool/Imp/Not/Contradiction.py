@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given):
     p, q = given.of(Imply)
     return p.invert()
