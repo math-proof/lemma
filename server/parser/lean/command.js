@@ -169,6 +169,87 @@ export class Lean_open extends LeanCommand {
     }
 }
 
+/** `attribute [...] target ...`: top-level attribute command. */
+export class LeanAttribute extends LeanCommand {
+    static { this.register(); }
+
+    get stack_priority() {
+        return 27;
+    }
+
+    get operator() {
+        return 'attribute';
+    }
+
+    get localCommand() {
+        return this.local && this.args.length > 1 ? this.args.at(-1) : null;
+    }
+
+    echo() {
+        this.localCommand?.echo();
+    }
+
+    strFormat() {
+        if (!this.local) return super.strFormat();
+        let format = super.strFormat() + ' in';
+        let line = this.localLine;
+        for (const node of this.args.slice(1)) {
+            const gap = Math.max(0, node.line - line);
+            format += gap ? '\n'.repeat(gap) + '%s' : ' %s';
+            line = node.line + Math.max(0, node.height - 1);
+        }
+        return format;
+    }
+
+    latexFormat() {
+        if (!this.localCommand) return super.latexFormat();
+        return `${this.command} %s in %s`;
+    }
+
+    insert_left(caret, func, prevToken = '') {
+        if (func === 'LeanBracket' && caret === this.arg && !(this.arg instanceof L.LeanAttributeList)) {
+            const inner = new L.LeanCaret(caret.indent, caret.level);
+            const list = new L.LeanAttributeList(inner, caret.indent, caret.level);
+            this.replace(caret, list);
+            return inner;
+        }
+        return super.insert_left(caret, func, prevToken);
+    }
+
+    get attributeList() {
+        const arg = this.arg;
+        if (arg instanceof L.LeanAttributeList) return arg;
+        if (arg instanceof L.LeanArgsSpaceSeparated)
+            return arg.args.find((a) => a instanceof L.LeanAttributeList) ?? null;
+        return null;
+    }
+
+    get targetNames() {
+        const arg = this.arg;
+        const list = this.attributeList;
+        let nodes = [];
+        if (arg instanceof L.LeanArgsSpaceSeparated)
+            nodes = arg.args.filter((a) => a !== list);
+        else if (arg && !(arg instanceof L.LeanAttributeList))
+            nodes = [arg];
+        return nodes
+            .filter((a) => a && !(a instanceof L.LeanCaret))
+            .map((a) => String(a).trim())
+            .filter((s) => s.length > 0);
+    }
+
+    toJSON(ctx = { leaves: new Map() }) {
+        const body = {
+            [this.pathToken]: {
+                attributes: this.attributeList?.attributeItems ?? [],
+                targets: this.targetNames,
+            },
+        };
+        if (!this.localCommand) return body;
+        return { AttributeIn: [body, this.localCommand.toJSON(ctx)] };
+    }
+}
+
 /** `set_option %s`. */
 export class LeanSetOption extends LeanCommand {
     static { this.register(); }

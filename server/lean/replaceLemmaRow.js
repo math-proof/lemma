@@ -6,9 +6,14 @@
 import { lemmaSearchDocuments } from '../../scripts/lemmaPath.js';
 import { writeLemmaIndex } from '../leanInvertedIndex.js';
 import { structToFingerprint } from './structToFingerprint.js';
-import { peelDocstrings, replaceDocstrings } from './fetchLemmaMysql.js';
+import {
+  encodeLemmaHeader,
+  peelDocstrings,
+  replaceDocstrings,
+} from './fetchLemmaMysql.js';
 
 function jsonCol(v) {
+  if (v === null) return null;
   return JSON.stringify(v ?? (Array.isArray(v) ? [] : {}));
 }
 
@@ -100,9 +105,8 @@ export async function replaceLemmaRow(conn, module, code, abs, startedAt) {
 
   const fields = [
     jsonCol(code.imports ?? []),
-    jsonCol(code.open ?? []),
-    jsonCol(code.set_option ?? []),
-    jsonCol(code.preamble ?? []),
+    encodeLemmaHeader(code),
+    jsonCol(code.declaration ?? []),
     jsonCol(peeled.lemmas),
     metaJson,
     jsonCol(code.date ?? {}),
@@ -130,9 +134,8 @@ export async function replaceLemmaRow(conn, module, code, abs, startedAt) {
       await conn.query(
         `UPDATE lemma
          SET imports = CAST(? AS JSON),
-             \`open\` = CAST(? AS JSON),
-             set_option = CAST(? AS JSON),
-             preamble = CAST(? AS JSON),
+             header = CAST(? AS JSON),
+             declaration = CAST(? AS JSON),
              lemma = CAST(? AS JSON),
              meta = CAST(? AS JSON),
              date = CAST(? AS JSON)
@@ -142,8 +145,8 @@ export async function replaceLemmaRow(conn, module, code, abs, startedAt) {
     } else {
       const [result] = await conn.query(
         `INSERT INTO lemma
-          (module, imports, \`open\`, set_option, preamble, lemma, meta, date)
-         VALUES (?, CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON))`,
+          (module, imports, header, declaration, lemma, meta, date)
+         VALUES (?, CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON), CAST(? AS JSON))`,
         [module, ...fields],
       );
       id = result.insertId;

@@ -87,8 +87,8 @@ function syncGeneratedPaths(names, sourceModule, canonicalPath) {
   const sqlText = value => `CONVERT(X'${Buffer.from(value, 'utf8').toString('hex')}' USING utf8mb4)`;
   const pathSql = sqlText(canonicalPath);
   const rows = targets.map(name =>
-    `(${sqlText(name)}, '[]', '[]', '[]', '[]', '[]', JSON_OBJECT('error', JSON_ARRAY(), 'attributeGenerated', CAST('true' AS JSON), 'path', ${pathSql}), '[]')`);
-  const sql = 'INSERT INTO lemma (module, imports, open, set_option, preamble, lemma, meta, date) VALUES\n' +
+    `(${sqlText(name)}, '[]', NULL, '[]', '[]', JSON_OBJECT('error', JSON_ARRAY(), 'attributeGenerated', CAST('true' AS JSON), 'path', ${pathSql}), '[]')`);
+  const sql = 'INSERT INTO lemma (module, imports, header, declaration, lemma, meta, date) VALUES\n' +
     rows.join(',\n') +
     `\nON DUPLICATE KEY UPDATE meta = JSON_SET(IFNULL(meta, '{}'), '$.attributeGenerated', CAST('true' AS JSON), '$.path', ${pathSql});\n`;
   const result = spawnSync('mysql', [

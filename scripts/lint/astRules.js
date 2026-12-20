@@ -2241,14 +2241,14 @@ function unusedPrivateLemma(ctx, tree, tokens) {
     // Private helpers in other trees may be intentionally exported through
     // namespaces, attributes, or downstream elaboration; this is a Lemma rule.
     if (!ctx.isLemmaFile) return;
-    const { LeanAssign, LeanAttribute, LeanColon, LeanLemma, LeanTheorem, LeanToken } = Lean.classes;
+    const { LeanAssign, LeanColon, LeanDecorator, LeanLemma, LeanTheorem, LeanToken } = Lean.classes;
     const counts = new Map();
     for (const node of tokens) {
         if (node instanceof LeanToken && /^[\p{L}_][\p{L}\p{N}_'.!?]*$/u.test(node.text)) {
             counts.set(node.text, (counts.get(node.text) || 0) + 1);
         }
     }
-    const hasAttribute = (decl) => (decl.args || []).some((arg) => arg instanceof LeanAttribute);
+    const hasAttribute = (decl) => (decl.args || []).some((arg) => arg instanceof LeanDecorator);
     const nameOf = (decl) => {
         const known = declName(decl);
         if (known) return known;

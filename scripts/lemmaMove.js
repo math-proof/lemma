@@ -87,7 +87,7 @@ function* leanFiles(directory) {
   }
 }
 
-export function mergeSource(source, destination, name, today) {
+export function mergeSource(source, destination, name, today, options = {}) {
   const main = privateLemma('main');
   const rename = (line) => line.replace(main, 'private lemma ' + name);
   if (destination === undefined) {
@@ -98,15 +98,41 @@ export function mergeSource(source, destination, name, today) {
     return content.replace(/([^\n])$/, '$1\n') + '-- updated on ' + today + '\n';
   }
 
+  const destinationLines = lines(destination);
   const sourceLines = lines(source);
-  const body = sourceLines.filter((line) => !/^(?:import |open |-- created on |-- updated on )/.test(line))
-    .map(rename);
+  const sourceHeader = headerOpenLines(sourceLines);
+  const destinationHeader = headerOpenLines(destinationLines);
+  const mergedOpens = mergeHeaderOpenLines(destinationHeader.lines, sourceHeader.lines);
+  const realDst = options.realDst;
+  const skipDestinationImport = realDst
+    ? new RegExp('^import Lemma\\.' + escapeRegex(realDst) + '(?:\\s|$)')
+    : null;
+  const seenAttributes = new Set(destinationLines.map(attributeLineKey).filter(Boolean));
+  const body = [];
+  for (let index = 0; index < sourceLines.length; index++) {
+    const line = sourceLines[index];
+    if (sourceHeader.indices.has(index)) continue;
+    if (/^(?:import |-- created on |-- updated on )/.test(line)) continue;
+    const attributeKey = attributeLineKey(line);
+    if (attributeKey && seenAttributes.has(attributeKey)) continue;
+    if (attributeKey) seenAttributes.add(attributeKey);
+    body.push(rename(line));
+  }
+  if (realDst) {
+    const rewritten = rewriteDestinationReferences(body.join('\n'), {
+      realDst,
+      destination: destination.replace(/\r\n?/g, '\n'),
+      openedPackages: plainOpenedNames(sourceHeader.lines),
+    });
+    body.length = 0;
+    body.push(...rewritten.split('\n'));
+  }
   while (body.length && !body[0].trim()) body.shift();
   while (body.length && !body.at(-1).trim()) body.pop();
 
   const output = [];
   const imports = [];
-  const seen = new Set(lines(destination).filter((line) => line.startsWith('import ')));
+  const seen = new Set(destinationLines.filter((line) => line.startsWith('import ')));
   let flushedImports = false;
   let flushedBody = false;
   let blank = 0;
@@ -115,11 +141,12 @@ export function mergeSource(source, destination, name, today) {
     if (flushedImports) return;
     output.push(...imports);
     for (const line of sourceLines) {
-      if (line.startsWith('import ') && !seen.has(line)) {
+      if (line.startsWith('import ') && !seen.has(line) && !skipDestinationImport?.test(line)) {
         output.push(line);
         seen.add(line);
       }
     }
+    output.push(...mergedOpens);
     flushedImports = true;
   }
   function flushBody() {
@@ -132,7 +159,9 @@ export function mergeSource(source, destination, name, today) {
     flushedBody = true;
   }
   let hasPriorDeclaration = false;
-  for (const line of lines(destination)) {
+  for (let index = 0; index < destinationLines.length; index++) {
+    const line = destinationLines[index];
+    if (destinationHeader.indices.has(index)) continue;
     if (line.startsWith('import ')) imports.push(line);
     else if (/^-- (?:created|updated) on /.test(line)) {
       flushBody();
@@ -153,6 +182,216 @@ export function mergeSource(source, destination, name, today) {
   // `output` ends at the merged body's last line; the date footer is preceded
   // by exactly two blank lines.
   return [...output, '', '', created, ...updated, ''].join('\n');
+}
+
+/** Top-level header `open` lines that can be moved into the merged preamble. */
+function headerOpenLines(fileLines) {
+  const indices = new Set();
+  const openLines = [];
+  for (let index = 0; index < fileLines.length; index++) {
+    const line = fileLines[index].trim();
+    if (!line || /^--/.test(line)) continue;
+    if (/^(?:(?:public|private)\s+)?import\b/.test(line)) continue;
+    if (/^open(?:\s|$)/.test(line)) {
+      if (!/(?:^|\s)in(?:\s|$)/.test(line.replace(/^open\b/, ''))) {
+        indices.add(index);
+        openLines.push(line);
+      }
+      continue;
+    }
+    if (/^(?:set_option|attribute|module|universe|variable)\b/.test(line)) continue;
+    if (/^(?:@\[[^\n]*\]\s*)?public\s+(?:noncomputable\s+)?section\b/.test(line)) continue;
+    break;
+  }
+  return { indices, lines: openLines };
+}
+
+function attributeLineKey(line) {
+  const trimmed = String(line).trim();
+  if (!/^attribute\b/.test(trimmed)) return null;
+  return trimmed.replace(/\s+/g, ' ');
+}
+
+function plainOpenedNames(openLines) {
+  const names = new Set();
+  for (const line of openLines) {
+    const trimmed = line.trim();
+    if (!/^open(?:\s|$)/.test(trimmed) || /^open\s+scoped\b/.test(trimmed)) continue;
+    const rest = trimmed.replace(/^open\s+/, '').trim();
+    if (!rest || /[()]/.test(rest) || /\b(?:hiding|renaming)\b/.test(rest)) continue;
+    if (/(?:^|\s)in(?:\s|$)/.test(rest)) continue;
+    for (const name of rest.split(/\s+/)) if (name) names.add(name);
+  }
+  return names;
+}
+
+function mergeableOpenBody(body) {
+  const trimmed = body.trim();
+  return Boolean(trimmed) && !/[()]/.test(trimmed) &&
+    !/\b(?:hiding|renaming)\b/.test(trimmed) && !/(?:^|\s)in(?:\s|$)/.test(trimmed);
+}
+
+function classifyOpenLine(line) {
+  const trimmed = line.trim();
+  const scoped = /^open\s+scoped\s+(.+)$/.exec(trimmed);
+  if (scoped) {
+    return mergeableOpenBody(scoped[1])
+      ? { kind: 'scoped', names: scoped[1].trim().split(/\s+/) }
+      : { kind: 'other', line: trimmed };
+  }
+  const plain = /^open\s+(.+)$/.exec(trimmed);
+  if (plain && mergeableOpenBody(plain[1])) {
+    return { kind: 'plain', names: plain[1].trim().split(/\s+/) };
+  }
+  return { kind: 'other', line: trimmed };
+}
+
+function mergeHeaderOpenLines(destinationOpenLines, sourceOpenLines) {
+  const plain = [];
+  const scoped = [];
+  const other = [];
+  const plainSeen = new Set();
+  const scopedSeen = new Set();
+  const otherSeen = new Set();
+  const add = (line) => {
+    const entry = classifyOpenLine(line);
+    if (entry.kind === 'plain' || entry.kind === 'scoped') {
+      const names = entry.kind === 'plain' ? plain : scoped;
+      const seen = entry.kind === 'plain' ? plainSeen : scopedSeen;
+      for (const name of entry.names) {
+        if (seen.has(name)) continue;
+        seen.add(name);
+        names.push(name);
+      }
+      return;
+    }
+    if (entry.line && !otherSeen.has(entry.line)) {
+      otherSeen.add(entry.line);
+      other.push(entry.line);
+    }
+  };
+  for (const line of destinationOpenLines) add(line);
+  for (const line of sourceOpenLines) add(line);
+  const out = [...other];
+  if (plain.length) out.push('open ' + plain.join(' '));
+  if (scoped.length) out.push('open scoped ' + scoped.join(' '));
+  return out;
+}
+
+/** Apply `transform` only to Lean code, preserving line/block comments, docstrings, and strings. */
+function mapLeanCode(text, transform) {
+  let output = '';
+  let codeStart = 0;
+  let index = 0;
+  const flushCode = (end) => {
+    if (end > codeStart) output += transform(text.slice(codeStart, end));
+  };
+  while (index < text.length) {
+    if (text.startsWith('--', index)) {
+      flushCode(index);
+      let end = text.indexOf('\n', index);
+      if (end < 0) end = text.length;
+      output += text.slice(index, end);
+      index = end;
+      codeStart = index;
+      continue;
+    }
+    if (text.startsWith('/-', index)) {
+      flushCode(index);
+      let depth = 1;
+      let end = index + 2;
+      while (end < text.length && depth > 0) {
+        if (text.startsWith('/-', end)) {
+          depth++;
+          end += 2;
+        } else if (text.startsWith('-/', end)) {
+          depth--;
+          end += 2;
+        } else {
+          end++;
+        }
+      }
+      output += text.slice(index, end);
+      index = end;
+      codeStart = index;
+      continue;
+    }
+    if (text[index] === '"') {
+      flushCode(index);
+      let end = index + 1;
+      while (end < text.length) {
+        if (text[end] === '\\') end += 2;
+        else if (text[end] === '"') {
+          end++;
+          break;
+        } else end++;
+      }
+      output += text.slice(index, end);
+      index = end;
+      codeStart = index;
+      continue;
+    }
+    index++;
+  }
+  flushCode(text.length);
+  return output;
+}
+
+/** Local declaration names exported through `@[path]`, keyed by their unqualified path suffix. */
+function exportedPathDeclarations(ast) {
+  const declarations = new Map();
+  let pendingPath = false;
+  for (const node of ast?.args ?? []) {
+    if (isTriviaNode(node)) continue;
+    if (nodeType(node) === 'LeanDecorator') {
+      if (attributeHasPath(node)) pendingPath = true;
+      continue;
+    }
+    const firstArg = Array.isArray(node?.args) ? node.args[0] : null;
+    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && attributeHasPath(firstArg);
+    if (isTrackedDeclaration(node)) {
+      const declaration = declarationName(node);
+      const suffix = shortDeclarationSuffix(declaration);
+      if (suffix !== null && (pendingPath || attachedPath)) declarations.set(suffix, declaration);
+    }
+    pendingPath = false;
+  }
+  return declarations;
+}
+
+function rewriteDestinationReferences(text, { realDst, destination, openedPackages }) {
+  if (!text || !realDst) return text;
+  let exports = new Map();
+  if (destination) {
+    try {
+      exports = exportedPathDeclarations(compileLemmaSource(destination));
+    } catch {
+      exports = new Map();
+    }
+  }
+  if (!exports.has('')) exports.set('', 'main');
+  const spellings = new Set([realDst]);
+  for (const prefix of openedPackages ?? []) {
+    const base = prefix.replace(/\.$/, '');
+    if (base && realDst.startsWith(base + '.')) spellings.add(realDst.slice(base.length + 1));
+  }
+  const candidates = [...spellings].filter(Boolean).sort((a, b) => b.length - a.length);
+  const rewriteCode = (chunk) => {
+    let result = chunk;
+    for (const candidate of candidates) {
+      const pattern = new RegExp(
+        '(?<![\\p{L}\\p{N}_\'!?.])' + escapeRegex(candidate) +
+        '((?:\\.[\\p{L}_][\\p{L}\\p{N}_\'!?]*)*)(?![\\p{L}\\p{N}_\'!?])',
+        'gu',
+      );
+      result = result.replace(pattern, (match, suffix) => {
+        const target = exports.get(suffix);
+        return target !== undefined ? target : match;
+      });
+    }
+    return result;
+  };
+  return mapLeanCode(text, rewriteCode);
 }
 
 function updateMysql(src, dst, sublemma) {
@@ -470,7 +709,7 @@ function collectAttributeNames(node, names) {
 function collectAttributeContents(node, contents) {
   if (isTriviaNode(node)) return;
   const type = nodeType(node);
-  if (type === 'LeanAttribute') {
+  if (type === 'LeanDecorator') {
     collectAttributeContents(node.arg ?? node.args?.[0], contents);
     return;
   }
@@ -517,7 +756,7 @@ function exportedShortSuffixes(ast) {
   let sawPath = false;
   for (const node of ast?.args ?? []) {
     if (isTriviaNode(node)) continue;
-    if (nodeType(node) === 'LeanAttribute') {
+    if (nodeType(node) === 'LeanDecorator') {
       if (attributeHasPath(node)) {
         sawPath = true;
         pendingPath = true;
@@ -525,7 +764,7 @@ function exportedShortSuffixes(ast) {
       continue;
     }
     const firstArg = Array.isArray(node?.args) ? node.args[0] : null;
-    const attachedPath = nodeType(firstArg) === 'LeanAttribute' && attributeHasPath(firstArg);
+    const attachedPath = nodeType(firstArg) === 'LeanDecorator' && attributeHasPath(firstArg);
     if (attachedPath) sawPath = true;
     if (isTrackedDeclaration(node)) {
       const suffix = shortDeclarationSuffix(declarationName(node));
@@ -773,7 +1012,7 @@ function renameModule(from, to, options = {}) {
       const destination = destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined;
       console.log((destinationExists ? 'merge ' + srcFile + ' -> ' + dstFile : 'create ' + dstFile + ' from ' + srcFile) +
         ' as private lemma ' + sublemma);
-      fs.writeFileSync(dstFile, mergeSource(source, destination, sublemma, today), { flag: destinationExists ? 'w' : 'wx' });
+      fs.writeFileSync(dstFile, mergeSource(source, destination, sublemma, today, { realDst }), { flag: destinationExists ? 'w' : 'wx' });
       console.log('rm', srcFile);
       fs.unlinkSync(srcFile);
     } else {

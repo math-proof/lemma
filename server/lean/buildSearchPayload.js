@@ -692,11 +692,6 @@ async function searchLeanHits(expression, { limit, offset, sections, preferImply
   return { data, exact, similar, more };
 }
 
-/** A backslash command (`\frac`, `\sum`) means the query is raw LaTeX. */
-function looksLikeLatex(text) {
-  return /\\[A-Za-z]+/.test(String(text ?? ''));
-}
-
 /** LaTeX source → fingerprint tree → the same formula hits as Lean search. */
 async function searchLatexHits(source, { limit, offset, sections, preferImply = false }) {
   let data = [];
@@ -807,10 +802,9 @@ export async function buildSearchPayload(rawDict, projectUser) {
   const queryText =
     dict.q !== undefined && dict.q !== null && String(dict.q) !== '' ? String(dict.q) : null;
   const hasReplacement = dict.replacement != null && String(dict.replacement) !== '';
-  // No mode: path, then lean, then nlp, then latex. A query with a LaTeX
-  // command skips lean and nlp, because those scans misread `\frac` and the
-  // like. A named mode, a lean or docstring flag, a replacement, or a type
-  // listing stays on that one scan.
+  // No mode: path, then lean, then latex, then nlp; each scan runs only when
+  // the previous one had no hit. A named mode, a lean or docstring flag, a
+  // replacement, or a type listing stays on that one scan.
   const auto =
     !mode &&
     !synthesized &&
@@ -888,22 +882,6 @@ export async function buildSearchPayload(rawDict, projectUser) {
       mode = 'path';
       data = pathHit.data;
       more = pathHit.more;
-    } else if (looksLikeLatex(queryText)) {
-      const latexHit = await searchLatexHits(queryText, {
-        limit,
-        offset,
-        sections: ['given', 'imply', 'proof'],
-        preferImply: true,
-      });
-      mode = 'latex';
-      docstring = false;
-      lean = null;
-      data = latexHit.data;
-      exact = latexHit.exact;
-      similar = latexHit.similar;
-      more = latexHit.more;
-      const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
-      if (found.length) reportedSections = found;
     } else {
       const expression = String(queryText).trim();
       const leanHit = await searchLeanHits(expression, {
@@ -923,20 +901,13 @@ export async function buildSearchPayload(rawDict, projectUser) {
         const found = [...new Set(leanHit.data.map((hit) => hit.section).filter(Boolean))];
         if (found.length) reportedSections = found;
       } else {
-        const nlpHit = await searchDocstrings(queryText, { limit, offset });
-        if (nlpHit.data.length) {
-          mode = 'nlp';
-          docstring = true;
-          lean = null;
-          data = nlpHit.data;
-          more = nlpHit.more;
-        } else {
-          const latexHit = await searchLatexHits(queryText, {
-            limit,
-            offset,
-            sections: ['given', 'imply', 'proof'],
-            preferImply: true,
-          });
+        const latexHit = await searchLatexHits(queryText, {
+          limit,
+          offset,
+          sections: ['given', 'imply', 'proof'],
+          preferImply: true,
+        });
+        if (latexHit.data.length) {
           mode = 'latex';
           docstring = false;
           lean = null;
@@ -946,6 +917,14 @@ export async function buildSearchPayload(rawDict, projectUser) {
           more = latexHit.more;
           const found = [...new Set(latexHit.data.map((hit) => hit.section).filter(Boolean))];
           if (found.length) reportedSections = found;
+        } else {
+          // Last scan: nlp. An empty result stays mode nlp.
+          const nlpHit = await searchDocstrings(queryText, { limit, offset });
+          mode = 'nlp';
+          docstring = true;
+          lean = null;
+          data = nlpHit.data;
+          more = nlpHit.more;
         }
       }
     }

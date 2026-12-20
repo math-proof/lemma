@@ -1,0 +1,13 @@
+What’s the value of 397 + 945?
+
+
+assistant
+
+
+ \[ \begin{array}{|c|c|} 
+\hline
+397 & 945 \\
+\hline
+& 1342 \\
+\hline
+\end{array} \]

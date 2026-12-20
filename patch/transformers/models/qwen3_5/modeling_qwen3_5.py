@@ -1,0 +1,6 @@
+from transformers.models.qwen3_5.modeling_qwen3_5 import Qwen3_5ForCausalLM, Qwen3_5ForConditionalGeneration
+from ..auto import set_common_interface
+
+
+set_common_interface(Qwen3_5ForCausalLM)
+set_common_interface(Qwen3_5ForConditionalGeneration)

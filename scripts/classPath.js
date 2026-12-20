@@ -102,7 +102,7 @@ function parseBinderGroup(node) {
 function collectHeader(node, state) {
   if (!node || typeof node !== "object" || state.stopped) return;
   const kind = cls(node);
-  if (TRIVIA.has(kind) || kind === "LeanAttribute") return;
+  if (TRIVIA.has(kind) || kind === "LeanDecorator") return;
   if (kind === "LeanToken") {
     const text = (node.text || "").trim();
     if (!state.nameNode) state.nameNode = node;

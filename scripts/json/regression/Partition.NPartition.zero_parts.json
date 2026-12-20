@@ -15,11 +15,11 @@
       },
       {
         "Fun": [
-          "?0",
+          "_",
           "0"
         ]
       }
     ]
   },
-  "fingerprint": "Parts 0 = (fun b₀ ↦ 0)"
+  "fingerprint": "Parts 0 = (fun _ ↦ 0)"
 }

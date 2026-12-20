@@ -1,5 +1,4 @@
 import Lemma.Tensor.BFn.eq.BFn_KeepdimTensorReplicateProdEraseIdx
-import Def.Data.Tensor.Prod
 open Tensor
 
 
@@ -15,5 +14,18 @@ private lemma main
 -- proof
   BFn.eq.BFn_KeepdimTensorReplicateProdEraseIdx X δ d
 
+@[path]
+private lemma ndarray
+  [Div α]
+-- given
+  (X : NDArray α s)
+  (δ : α)
+  (d : ℕ) :
+-- imply
+  X / δ = X / (⟨fun _ => δ⟩ : NDArray α (s.eraseIdx d)).keepdim :=
+-- proof
+  BFn.eq.BFn_KeepdimTensorReplicateProdEraseIdx.ndarray (f := (· / ·)) X δ d
+
 
 -- created on 2026-08-15
+-- updated on 2026-12-20

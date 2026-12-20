@@ -81,7 +81,7 @@ export function buildNewTheoremCodeFromMathlibRow(row, module) {
   return {
     imports: [],
     open: [],
-    preamble: [],
+    declaration: [],
     lemma: [lemma],
     error: [],
     date: { created: today },

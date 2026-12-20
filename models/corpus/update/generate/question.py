@@ -1,0 +1,5 @@
+from models.corpus.playwright import sync_playwright
+# bash run.sh models/corpus/update/generate/question &
+sync_playwright(
+    "http://localhost/label/query.php?kwargs[repeat]=submit&kwargs[sleep]=0&kwargs[prompt][model]=patent-webgpt&kwargs[prompt][aspect][cn]=%E6%9C%BA%E6%A2%B0%E3%80%81%E6%B1%BD%E8%BD%A6%E3%80%81%E6%9D%90%E6%96%99%E3%80%81%E7%A7%91%E6%8A%80%E3%80%81%E5%8C%BB%E7%96%97&kwargs[prompt][aspect][en]=Machinery,%20Automobile,%20Materials,%20Technology,%20Medicine&kwargs[prompt][delete]=answer&from[corpus]=reward&where[and][0][regexp][0]=text&where[and][0][regexp][1]=%5B%E6%9C%AC%E8%AF%A5%E6%AD%A4%5D(%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88%7C%E5%8F%91%E6%98%8E%7C%E4%B8%93%E5%88%A9)%7C%5E%E4%B8%80%E7%A7%8D.*%E3%80%82%24%7C%5E%5B%E8%BF%99%E6%9C%AC%E8%AF%A5%E6%AD%A4%5D%7C%E4%B8%8D%E8%A6%81%E7%BC%96%E9%80%A0%E4%BA%8B%E5%AE%9E%E6%88%96%E6%8F%90%E5%87%BA%E6%9C%AA%E7%BB%8F%E8%AF%81%E5%AE%9E%E7%9A%84%E8%A7%82%E7%82%B9%7Cfabricate%20facts%20or%20present%20unverified%20viewpoints%7C%E5%81%87%E5%A6%82%E4%BD%A0%E6%98%AF%E4%B8%93%E4%B8%9A&where[and][1][eq][0]=training&where[and][1][eq][1]=20&limit=100"
+)

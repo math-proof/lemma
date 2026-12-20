@@ -522,15 +522,7 @@ const self = new Vue({
        tabs it renders); the Open Editors × routes there. */
     closeTab(tab) { this.$parent?.OpenEditorTabs?.closeTab?.(tab); },
     newUntitled() {
-      const p = this.$parent;
-      if (!p) return;
-      p.stashUntitled();
-      let n = 1;
-      while (p.plainTabs.some((t) => t.untitled && t.path === `Untitled-${n}`)) n++;
-      const name = `Untitled-${n}`;
-      p.plainTabs.push({ path: name, untitled: true, text: '' });
-      p.activateUntitled(name);
-      p.trimOpenEditors();
+      this.$parent?.newUntitled?.();
     },
     saveAll() { this.$parent?.saveFile?.(); },
     closeAll() {

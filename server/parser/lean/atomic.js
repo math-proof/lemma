@@ -296,7 +296,8 @@ export class LeanToken extends Lean {
     }
 
     /**
-     * Numeric literals and double-struck digits `𝟘`, `𝟚`–`𝟡` stay literal.
+     * Numeric literals, double-struck digits `𝟘`, `𝟚`–`𝟡`, and anonymous
+     * placeholder leaves `_` stay literal without consuming a free-leaf slot.
      * Named constants use nullary heads. Free mathematical variables
      * become `$n`, numbered by first appearance (`√a + a²` → `Add(Sqrt($1))(Square($1))`).
      * Names bound by a surrounding big operator or quantifier become De Bruijn `?0`, `?1`, …
@@ -305,6 +306,7 @@ export class LeanToken extends Lean {
      */
     toJSON(ctx = { leaves: new Map() }) {
         if (this.text === '') return '';
+        if (this.text === '_') return '_';
         // Canonical heads. A path token cannot contain `𝟙` or `∞`.
         if (this.text === '𝟙') return { One: [] };
         if (this.text === '∞') return { Infty: [] };

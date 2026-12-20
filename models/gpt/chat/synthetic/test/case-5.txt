@@ -1,0 +1,10 @@
+26 Math Puzzle: Arrange the given four numbers in a certain order and use the addition subtraction multiplication division operators together with parentheses （） to create an arithmetical expression that evaluates to 49.
+Numbers given: 7 5 10 1
+Arithmetical expression: 
+
+assistant
+
+
+\[ 
+    7\times 5 \;-\; 10 \;+\; 1 \;=\; 26
+\]

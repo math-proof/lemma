@@ -1,7 +1,5 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Def.Data.Tensor.Reshape
-import Def.Data.Tensor.Repeat
-import Def.Data.Tensor.Prod
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Nat.Div.eq.One.of.Ne_0
 import Lemma.Nat.EqMulDiv
@@ -11,6 +9,12 @@ import Lemma.Vector.SEq.of.All_EqGetS.Eq
 open Bool Fin Nat Tensor Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SEqReshape.of.Eq)
+- [comm 1](?lemma=Tensor.SEq_Reshape.of.Eq)
+- [cast](?lemma=Tensor.Reshape.eq.Cast.of.Eq)
+-/
 @[path, comm 1, cast]
 private lemma main
 -- given
@@ -42,5 +46,33 @@ private lemma main
     ·
       apply EqMulDiv
 
+@[path, comm 1, cast]
+private lemma ndarray
+-- given
+  (h : s' = s)
+  (X : NDArray α s) :
+-- imply
+  X.reshape s' (by simp_all) ≃ X := by
+-- proof
+  apply SEq.of.SEqDataS.Eq.ndarray h
+  apply Vector.SEq.of.All_EqGetS.Eq.fun (by simp [h])
+  intro t
+  simp only [GetElem.fin, NDArray.reshape]
+  split
+  next h0 =>
+    apply Fin.elim0
+    apply Fin.cast (n := s'.prod)
+    ·
+      simp [h, h0]
+    ·
+      exact t
+  next h0 =>
+    apply congrArg X.data
+    apply Fin.ext
+    have h_t := t.isLt
+    simp [h] at h_t
+    simp [Nat.mod_eq_of_lt h_t]
+
 
 -- created on 2026-01-12
+-- updated on 2026-12-19

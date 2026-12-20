@@ -222,6 +222,55 @@ function decode(jsonOrNull) {
   }
 }
 
+function isAttributeCommand(value) {
+  return typeof value === 'string' && /^\s*attribute(?:\s|\[|$)/.test(value);
+}
+
+/**
+ * Decode the nullable merged `header` JSON column:
+ * `{ open: unknown[], set_option: unknown[], attribute: unknown[] }`,
+ * or `null` when absent. Attribute command strings emitted by the parser in
+ * `set_option` are normalized into `attribute`.
+ * @param {unknown} raw
+ * @returns {{ open: unknown[], set_option: unknown[], attribute: unknown[] }}
+ */
+export function decodeLemmaHeader(raw) {
+  const header = decode(raw);
+  if (!header || typeof header !== 'object' || Array.isArray(header)) {
+    return { open: [], set_option: [], attribute: [] };
+  }
+  const set_option = [];
+  const attribute = Array.isArray(header.attribute) ? [...header.attribute] : [];
+  for (const item of Array.isArray(header.set_option) ? header.set_option : []) {
+    if (isAttributeCommand(item)) attribute.push(item);
+    else set_option.push(item);
+  }
+  return {
+    open: Array.isArray(header.open) ? header.open : [],
+    set_option,
+    attribute,
+  };
+}
+
+/**
+ * Store the nullable merged `header` JSON column, or SQL NULL when `open`,
+ * `set_option` and `attribute` are all empty.
+ * @param {{ header?: unknown, open?: unknown, set_option?: unknown, attribute?: unknown }} code
+ * @returns {string | null}
+ */
+export function encodeLemmaHeader(code) {
+  const header =
+    code?.header && typeof code.header === 'object' && !Array.isArray(code.header)
+      ? decodeLemmaHeader(code.header)
+      : decodeLemmaHeader({
+          open: Array.isArray(code?.open) ? code.open : [],
+          set_option: Array.isArray(code?.set_option) ? code.set_option : [],
+          attribute: Array.isArray(code?.attribute) ? code.attribute : [],
+        });
+  if (!header.open.length && !header.set_option.length && !header.attribute.length) return null;
+  return JSON.stringify(header);
+}
+
 /** Empty arrays count as missing lemma or date values. */
 function isEmptyDecodedLemmaField(v) {
   if (v == null) return true;
@@ -242,8 +291,12 @@ export function codeFromMysqlRow(row, module, user, { proof = true } = {}) {
   if (!row) return null;
   const code = { ...row };
   code.imports = decode(code.imports);
-  code.open = decode(code.open);
-  code.preamble = decode(code.preamble);
+  const header = decodeLemmaHeader(code.header);
+  code.open = header.open;
+  // Keep the Vue/parser payload contract: attribute commands stay in set_option.
+  code.set_option = [...header.set_option, ...header.attribute];
+  delete code.header;
+  code.declaration = decode(code.declaration);
   code.lemma = decode(code.lemma);
   if (!proof && Array.isArray(code.lemma)) {
     for (const lemma of code.lemma) {
@@ -327,7 +380,7 @@ export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
   const keys = lemmaLookupKeys(module);
   const select = proof
     ? 'SELECT * FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1'
-    : 'SELECT id, module, imports, `open`, set_option, preamble, meta, date FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1';
+    : 'SELECT id, module, imports, header, declaration, meta, date FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1';
   for (const k of keys) {
     const [rows] = await p.query(select, [k]);
     if (Array.isArray(rows) && rows.length > 0) {

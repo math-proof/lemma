@@ -1,0 +1,5 @@
+from transformers.models.llama.modeling_llama import LlamaForCausalLM, LlamaForSequenceClassification
+from .auto import set_common_interface
+
+
+set_common_interface(LlamaForCausalLM, LlamaForSequenceClassification)

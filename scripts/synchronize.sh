@@ -183,7 +183,7 @@ sync_lemma() {
   in_list=""
   for m in "${MODULES[@]}"; do in_list+="${in_list:+,}'${m//\'/\'\'}'"; done   # ' occurs in names like RotaryMatrix'
 
-  cols="CAST(imports AS CHAR), CAST(\`open\` AS CHAR), IFNULL(CAST(set_option AS CHAR),'<NULL>'), CAST(preamble AS CHAR), CAST(lemma AS CHAR), IFNULL(CAST(meta AS CHAR),'<NULL>'), CAST(\`date\` AS CHAR)"
+  cols="CAST(imports AS CHAR), IFNULL(CAST(\`header\` AS CHAR),'<NULL>'), CAST(declaration AS CHAR), CAST(lemma AS CHAR), IFNULL(CAST(meta AS CHAR),'<NULL>'), CAST(\`date\` AS CHAR)"
   checksum_sql="SELECT '#count', CAST(COUNT(*) AS CHAR), '' FROM lemma
 UNION ALL SELECT module, MD5(CONCAT_WS('#', $cols)), MD5(CAST(lemma AS CHAR)) FROM lemma WHERE module IN ($in_list);"
 
@@ -227,11 +227,11 @@ UNION ALL SELECT module, MD5(CONCAT_WS('#', $cols)), MD5(CAST(lemma AS CHAR)) FR
   if [ $DRY -eq 1 ]; then echo "dry run: nothing applied ($new new, $changed changed)"; exit 0; fi
 
   # 3. one transaction of INSERT ... ON DUPLICATE KEY UPDATE for exactly these rows
-  ups="\`imports\`=VALUES(\`imports\`), \`open\`=VALUES(\`open\`), \`set_option\`=VALUES(\`set_option\`), \`preamble\`=VALUES(\`preamble\`), \`lemma\`=VALUES(\`lemma\`), \`meta\`=VALUES(\`meta\`), \`date\`=VALUES(\`date\`)"
-  gen_sql="SELECT CONCAT('INSERT INTO lemma (module, imports, \`open\`, set_option, preamble, lemma, meta, \`date\`) VALUES (',
-    QUOTE(module), ',', QUOTE(CAST(imports AS CHAR)), ',', QUOTE(CAST(\`open\` AS CHAR)), ',',
-    QUOTE(CAST(set_option AS CHAR)), ',', QUOTE(CAST(preamble AS CHAR)), ',', QUOTE(CAST(lemma AS CHAR)), ',',
-    QUOTE(CAST(meta AS CHAR)), ',', QUOTE(CAST(\`date\` AS CHAR)), ') ON DUPLICATE KEY UPDATE $ups;')
+  ups="\`imports\`=VALUES(\`imports\`), \`header\`=VALUES(\`header\`), \`declaration\`=VALUES(\`declaration\`), \`lemma\`=VALUES(\`lemma\`), \`meta\`=VALUES(\`meta\`), \`date\`=VALUES(\`date\`)"
+  gen_sql="SELECT CONCAT('INSERT INTO lemma (module, imports, \`header\`, declaration, lemma, meta, \`date\`) VALUES (',
+    QUOTE(module), ',', QUOTE(CAST(imports AS CHAR)), ',', IFNULL(QUOTE(CAST(\`header\` AS CHAR)), 'NULL'), ',',
+    QUOTE(CAST(declaration AS CHAR)), ',', QUOTE(CAST(lemma AS CHAR)), ',',
+    IFNULL(QUOTE(CAST(meta AS CHAR)), 'NULL'), ',', QUOTE(CAST(\`date\` AS CHAR)), ') ON DUPLICATE KEY UPDATE $ups;')
 FROM lemma WHERE module IN ($in_list) ORDER BY module;"
   {
     echo "SET NAMES utf8mb4;"

@@ -1,0 +1,8 @@
+23 Math Puzzle: Arrange the given four numbers in a certain order and use the addition subtraction multiplication division operators together with parentheses （） to create an arithmetical expression that evaluates to 49.
+Numbers given: 9 8 6 1
+Arithmetical expression: 
+
+assistant
+
+
+\[ \boxed{\,8 \times (9-6)-1 = 23\,}.\]

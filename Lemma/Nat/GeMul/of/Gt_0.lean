@@ -1,5 +1,6 @@
 import Lemma.Nat.LeMulS.of.Le
 import Lemma.Nat.Ge_1.of.Gt_0
+import Instance.Data.Int.Integers
 open Nat
 
 
@@ -17,3 +18,4 @@ private lemma main
 
 
 -- created on 2026-08-02
+-- updated on 2026-12-20

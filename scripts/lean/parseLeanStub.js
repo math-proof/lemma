@@ -77,7 +77,7 @@ export function buildRenderPropsFromSource(source, module, { user = 'lean' } = {
   let i = 0;
   while (i < lines.length) {
     const t = lines[i].trim();
-    if (t.startsWith('import ')) imports.push(t.slice('import '../../server/lean/.length).trim());
+    if (t.startsWith('import ')) imports.push(t.slice('import '.length).trim());
     else if (t.startsWith('open ')) {
       const rest = t.slice('open '.length).trim();
       openParts.push(rest.split(/\s+/).filter(Boolean));
@@ -95,8 +95,8 @@ export function buildRenderPropsFromSource(source, module, { user = 'lean' } = {
       module,
       imports,
       open: openParts.length ? openParts : [],
-      set_option: '[]',
-      preamble: [],
+      set_option: [],
+      declaration: [],
       lemma: [],
       error: [
         {
@@ -115,8 +115,8 @@ export function buildRenderPropsFromSource(source, module, { user = 'lean' } = {
     module,
     imports,
     open: openParts.length ? openParts : [],
-    set_option: '[]',
-    preamble: [],
+    set_option: [],
+    declaration: [],
     lemma: [parsed],
     error: [],
     date,

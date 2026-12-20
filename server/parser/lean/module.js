@@ -677,7 +677,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
     const $import = [];
     const open = [];
     const set_option = [];
-    const preamble = [];
+    const declaration = [];
     const lemma = [];
     const date = {};
     const error = [];
@@ -1307,10 +1307,10 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                 });
             }
         } else if (stmt instanceof L.LeanDef) {
-            preamble.push(strStmt(stmt));
+            declaration.push(strStmt(stmt));
         } else if (stmt instanceof L.Lean_open) {
             if (stmt.local) {
-                preamble.push(strStmt(stmt));
+                declaration.push(strStmt(stmt));
                 continue;
             }
             let o = stmt.arg;
@@ -1325,6 +1325,8 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                     });
                 } else open.push(o.args.map((a) => strStmt(a)).filter((s) => s.trim()));
             } else open.push([strStmt(o.text)]);
+        } else if (stmt instanceof L.LeanAttribute) {
+            set_option.push(strStmt(stmt));
         } else if (stmt instanceof L.LeanSetOption) {
             const a = stmt.arg;
             if (a instanceof L.LeanArgsSpaceSeparated) set_option.push(a.args.map((x) => strStmt(x)));
@@ -1341,7 +1343,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
         imports: $import,
         open,
         set_option,
-        preamble,
+        declaration,
         lemma,
         date,
         error,
@@ -1353,7 +1355,7 @@ export class LeanModule extends LeanStatements {
         // from right to left so an inner local open is one command.
         for (let i = this.args.length - 2; i >= 0; i--) {
             const open = this.args[i];
-            if (!(open instanceof L.Lean_open) || !open.local) continue;
+            if (!((open instanceof L.Lean_open || open instanceof L.LeanAttribute) && open.local)) continue;
             let end = i + 1;
             while (end < this.args.length &&
                 (this.args[end] instanceof L.LeanCaret ||

@@ -39,7 +39,7 @@
                 <template v-else>
                     <div class="latex-hover" @mouseenter="demandFingerprint('given', i)">
                         <p v-latex.block=given.latex></p>
-                        <a v-if="fingerprintOf('given', i)" class="fingerprint" :href="fingerprintHref('given', i)" @click.stop>{{ fingerprintOf('given', i) }}</a>
+                        <a v-if="fingerprintOf('given', i)" v-clipboard :data-clipboard-text="fingerprintOf('given', i)" class="fingerprint" :href="fingerprintHref('given', i)" @click.stop>{{ fingerprintOf('given', i) }}</a>
                     </div>
                     <input type=hidden :name="`lemma[${index}][given][${i}]`" :value=given.lean />
                 </template>
@@ -53,9 +53,10 @@
         <div @keydown=keydown_div @click.left.stop=click_select :class=class_imply tabindex="1000">
             <renderLean v-if=imply.insert :text=imply.lean :index="[index, 'imply']"></renderLean>
             <template v-else>
+                <p v-if="implyDefsLatex()" v-latex.block="implyDefsLatex()" class="imply-defs"></p>
                 <div class="latex-hover" @mouseenter="demandFingerprint('imply', 0)">
-                    <p v-latex.block=imply.latex></p>
-                    <a v-if="fingerprintOf('imply', 0)" class="fingerprint" :href="fingerprintHref('imply', 0)" @click.stop>{{ fingerprintOf('imply', 0) }}</a>
+                    <p v-latex.block="implyConclusionLatex()" class="imply-conclusion"></p>
+                    <a v-if="fingerprintOf('imply', 0)" v-clipboard :data-clipboard-text="fingerprintOf('imply', 0)" class="fingerprint" :href="fingerprintHref('imply', 0)" @click.stop>{{ fingerprintOf('imply', 0) }}</a>
                 </div>
                 <input type=hidden :name="`lemma[${index}][imply]`" :value=imply.lean />
             </template>
@@ -71,7 +72,7 @@
                     <renderLean :text=code.lean :index="get_index(index, i)"></renderLean>
                     <div v-if="proofLatex(code)" class="latex-hover" @mouseenter="demandFingerprint('proof', i)">
                         <p v-latex.block="proofLatex(code)"></p>
-                        <a v-if="fingerprintOf('proof', i)" class="fingerprint" :href="fingerprintHref('proof', i)" @click.stop>{{ fingerprintOf('proof', i) }}</a>
+                        <a v-if="fingerprintOf('proof', i)" v-clipboard :data-clipboard-text="fingerprintOf('proof', i)" class="fingerprint" :href="fingerprintHref('proof', i)" @click.stop>{{ fingerprintOf('proof', i) }}</a>
                     </div>
                 </div>
             </template>
@@ -90,6 +91,61 @@ import MarkdownParser from "../parser/markdown.js";
 console.log('import lemma.vue');
 
 const props = defineProps(['comment', 'attribute', 'accessibility', 'name', 'instImplicit', 'strictImplicit', 'implicit', 'explicit', 'given', 'default', 'imply', 'proof', 'proofOpen', 'index']);
+
+function splitTopLevelAlignRows(body) {
+    const rows = [];
+    let start = 0;
+    let braces = 0;
+    let env = 0;
+    for (let i = 0; i < body.length; i++) {
+        const ch = body[i];
+        if (ch === '\\') {
+            if (body.startsWith('\\begin{', i)) {
+                env++;
+                i += 6;
+                continue;
+            }
+            if (body.startsWith('\\end{', i)) {
+                env = Math.max(0, env - 1);
+                i += 4;
+                continue;
+            }
+            if (body[i + 1] === '\\' && braces === 0 && env === 0) {
+                rows.push(body.slice(start, i));
+                i++;
+                if (body[i + 1] === '\n') i++;
+                start = i + 1;
+                continue;
+            }
+            i++;
+            continue;
+        }
+        if (ch === '{') braces++;
+        else if (ch === '}') braces = Math.max(0, braces - 1);
+    }
+    rows.push(body.slice(start));
+    return rows;
+}
+
+/** Split leading let/have definition rows from the final imply conclusion. */
+function splitImplyLatex(latex) {
+    const text = latex || '';
+    const match = /^\\begin\{align\*\}\n([\s\S]*)\n\\end\{align\*\}([\s\S]*)$/.exec(text);
+    if (!match)
+        return { defs: '', conclusion: text };
+    const rows = splitTopLevelAlignRows(match[1]);
+    const defRow = /^&\s*\{\\color\{#00f\}(?:let|have|set|replace)I?\}/;
+    let split = 0;
+    while (split < rows.length && defRow.test(rows[split].trimStart()))
+        split++;
+    if (split === 0 || split === rows.length)
+        return { defs: '', conclusion: text };
+    const wrap = (list) => '\\begin{align*}\n' + list.join('\\\\\n') + '\n\\end{align*}';
+    return {
+        defs: wrap(rows.slice(0, split)),
+        conclusion: wrap(rows.slice(split)) + match[2],
+    };
+}
 
 const self = new Vue({
   props,
@@ -338,6 +394,14 @@ ${latex}
 \\end{gather}`;
             }
             return latex;
+        },
+
+        implyDefsLatex() {
+            return splitImplyLatex(this.imply?.latex).defs;
+        },
+
+        implyConclusionLatex() {
+            return splitImplyLatex(this.imply?.latex).conclusion;
         },
 
         /** Fingerprint string already fetched for this picture. Empty until hover. */
@@ -832,6 +896,8 @@ const {
   maybeDeleteAttributeToken,
   gather,
   proofLatex,
+  implyDefsLatex,
+  implyConclusionLatex,
   fingerprintOf,
   fingerprintHref,
   demandFingerprint,
@@ -921,6 +987,22 @@ button.transparent:hover {
     left: auto;
     margin-left: auto;
     padding-left: 1em;
+}
+
+.imply-defs {
+    margin-bottom: 0;
+}
+
+.imply-conclusion {
+    margin-top: 0;
+}
+
+.imply-defs :deep(.katex-display) {
+    margin-bottom: 0;
+}
+
+.imply-conclusion :deep(.katex-display) {
+    margin-top: 0;
 }
 
 .latex-hover {

@@ -16,8 +16,8 @@ private lemma main
   X.sum (d + 1) ≃ [i < m] (X[i].sum d) := by
 -- proof
   rw [Sum.eq.Stack_Sum]
-  apply SEqStackS_UFnGet.of.Eq h (·.eraseIdx d) (·.sum d)
+  apply SEqStackS_UFnGet.of.Eq (g := (·.eraseIdx d)) h (·.sum d)
 
 
 -- created on 2025-06-27
--- updated on 2026-10-26
+-- updated on 2026-12-19

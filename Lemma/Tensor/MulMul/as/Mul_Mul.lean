@@ -1,5 +1,4 @@
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.MulShape.assoc
 import Lemma.Vector.GetVal.eq.Get.of.Lt.Lt
 import Lemma.Tensor.ValDataMul.eq.Nil.of.EqProdMulShape_0
@@ -109,7 +108,7 @@ private lemma main
                   (mul_shape (mul_shape s s') s'') i) =
                 wrapFlat (pad1 s (s.length ⊔ (mul_shape s' s'').length))
                 (mul_shape s (mul_shape s' s'')) i := by
-            rw [WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 s s' s'' i hAB hz,
+            rw [WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hAB hz,
               WrapFlatPad1Max_LengthMulShape.eq.WrapFlatPad1MaxMax, MulShape.assoc]
           have hB :
             wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
@@ -122,8 +121,8 @@ private lemma main
                   (pad1 (mul_shape s' s'')
                     (s.length ⊔ (mul_shape s' s'').length))
                   (mul_shape s (mul_shape s' s'')) i) := by
-            rw [WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 s s' s'' i hAB hz,
-              WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 s s' s'' i hBC hz',
+            rw [WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hAB hz,
+              WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hBC hz',
               MulShape.assoc]
           have hC :
             wrapFlat (pad1 s'' ((mul_shape s s').length ⊔ s''.length))
@@ -134,7 +133,7 @@ private lemma main
                     (s.length ⊔ (mul_shape s' s'').length))
                   (mul_shape s (mul_shape s' s'')) i) := by
             rw [WrapFlatPad1MaxLengthMulShape.eq.WrapFlatPad1MaxMax,
-              WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 s s' s'' i hBC hz',
+              WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') i hBC hz',
               MulShape.assoc]
           refine congrArg₂ HMul.hMul ?_ (congrArg₂ HMul.hMul ?_ ?_)
           ·
@@ -149,6 +148,96 @@ private lemma main
     ·
       apply cast_heq
 
+@[path]
+private lemma ndarray
+  [Semigroup α]
+-- given
+  (A : NDArray α s)
+  (B : NDArray α s')
+  (C : NDArray α s'') :
+-- imply
+  (A.mul B).mul C ≃ A.mul (B.mul C) := by
+-- proof
+  have hshape := MulShape.assoc s s' s''
+  apply SEq.of.SEqDataS.Eq.ndarray hshape
+  have hprod : (mul_shape (mul_shape s s') s'').prod =
+      (mul_shape s (mul_shape s' s'')).prod :=
+    congrArg List.prod hshape
+  refine ⟨hprod, ?_⟩
+  apply HEq.trans (b := cast (congrArg (fun k => Fin k → α) hprod.symm)
+    (A.mul (B.mul C)).data)
+  ·
+    apply heq_of_eq
+    funext i
+    have hcastEval {m p : ℕ} (h : m = p) (v : Fin p → α) (j : Fin m) :
+      cast (congrArg (fun k => Fin k → α) h.symm) v j = v (j.cast h) := by
+      subst h
+      rfl
+    rw [hcastEval hprod]
+    if hz : (mul_shape (mul_shape s s') s'').prod = 0 then
+      exact Fin.elim0 (Fin.cast hz i)
+    else
+      have hz' : (mul_shape s (mul_shape s' s'')).prod ≠ 0 := by
+        intro h
+        exact hz (by rwa [hprod])
+      have hAB : (mul_shape s s').prod ≠ 0 := by
+        intro h
+        exact hz ((mul_shape_prod_eq_zero_iff _ _).mpr (Or.inl h))
+      have hBC : (mul_shape s' s'').prod ≠ 0 := by
+        intro h
+        exact hz' ((mul_shape_prod_eq_zero_iff s (mul_shape s' s'')).mpr (Or.inr h))
+      have hval : (i.cast hprod).val = i.val := rfl
+      simp only [NDArray.mul, hz, hz', hAB, hBC, dite_false, hval]
+      set n : ℕ := i.val
+      rw [_root_.mul_assoc]
+      have hA :
+        wrapFlat (pad1 s (s.length ⊔ s'.length)) (mul_shape s s')
+          (wrapFlat
+            (pad1 (mul_shape s s')
+              ((mul_shape s s').length ⊔ s''.length))
+            (mul_shape (mul_shape s s') s'') n) =
+        wrapFlat (pad1 s (s.length ⊔ (mul_shape s' s'').length))
+          (mul_shape s (mul_shape s' s'')) n := by
+        rw [WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hAB hz,
+          WrapFlatPad1Max_LengthMulShape.eq.WrapFlatPad1MaxMax, MulShape.assoc]
+      have hB :
+        wrapFlat (pad1 s' (s.length ⊔ s'.length)) (mul_shape s s')
+          (wrapFlat
+            (pad1 (mul_shape s s')
+              ((mul_shape s s').length ⊔ s''.length))
+            (mul_shape (mul_shape s s') s'') n) =
+        wrapFlat (pad1 s' (s'.length ⊔ s''.length)) (mul_shape s' s'')
+          (wrapFlat
+            (pad1 (mul_shape s' s'')
+              (s.length ⊔ (mul_shape s' s'').length))
+            (mul_shape s (mul_shape s' s'')) n) := by
+        rw [WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShapeMulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hAB hz,
+          WrapFlatPad1LeftWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hBC hz',
+          MulShape.assoc]
+      have hC :
+        wrapFlat (pad1 s'' ((mul_shape s s').length ⊔ s''.length))
+          (mul_shape (mul_shape s s') s'') n =
+        wrapFlat (pad1 s'' (s'.length ⊔ s''.length)) (mul_shape s' s'')
+          (wrapFlat
+            (pad1 (mul_shape s' s'')
+              (s.length ⊔ (mul_shape s' s'').length))
+            (mul_shape s (mul_shape s' s'')) n) := by
+        rw [WrapFlatPad1MaxLengthMulShape.eq.WrapFlatPad1MaxMax,
+          WrapFlatPad1RightWrapFlat.eq.WrapFlatPad1.of.NeProdMulShape_MulShape_0.NeProdMulShape_0 (s := s) (s' := s') (s'' := s'') n hBC hz',
+          MulShape.assoc]
+      refine congrArg₂ HMul.hMul ?_ (congrArg₂ HMul.hMul ?_ ?_)
+      ·
+        apply congrArg
+        exact Fin.eq_of_val_eq hA
+      ·
+        apply congrArg
+        exact Fin.eq_of_val_eq hB
+      ·
+        apply congrArg
+        exact Fin.eq_of_val_eq hC
+  ·
+    apply cast_heq
+
 
 -- created on 2026-09-06
--- updated on 2026-11-20
+-- updated on 2026-12-20

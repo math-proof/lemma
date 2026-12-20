@@ -1,6 +1,6 @@
 /**
  * Syntax and tactics: `LeanTacticSyntax`, `LeanTactic`, and the wrappers that
- * follow them through `LeanAttribute` (`by`, `from`, `calc`, `at`, `<;>`,
+ * follow them through `LeanDecorator` (`by`, `from`, `calc`, `at`, `<;>`,
  * tactic blocks, `with`, attributes).
  *
  * Base classes (the ones in `extends`) are imported from the modules that
@@ -1995,7 +1995,7 @@ export class LeanWith extends LeanDeclarationEquations {
     }
 }
 
-export class LeanAttribute extends LeanUnary {
+export class LeanDecorator extends LeanUnary {
     static { this.register(); }
 
     get operator() {

@@ -140,7 +140,7 @@ export class LeanPairedGroup extends Closable(LeanUnary) {
      */
     append($new, _func) {
         // A declaration keyword right after `@[…]` completes the attribute
-        // (`LeanAttribute.push_accessibility`); it is not another juxtaposed argument.
+        // (`LeanDecorator.push_accessibility`); it is not another juxtaposed argument.
         if (_func === 'delspec') return this.parent.append($new, _func);
         const {indent, level} = this;
         const caret = new L.LeanCaret(indent, level);
@@ -1159,6 +1159,106 @@ export class LeanAngleBracket extends LeanPairedGroup {
         const a = this.arg;
         if (a instanceof L.LeanArgsCommaSeparated) return a.tokens_comma_separated();
         return [a];
+    }
+}
+
+/**
+ * Body of a top-level `attribute [...] target` command. Keeps the attribute
+ * entries as literal syntax (words like `instance` / `ext` / `local` must not
+ * be reinterpreted) while sharing bracket formatting with `LeanBracket`.
+ */
+export class LeanAttributeList extends LeanPairedGroup {
+    static { this.register(); }
+
+    is_Expr() {
+        return false;
+    }
+
+    latexFormat() {
+        return '\\left[ {%s} \\right]';
+    }
+
+    latexArgs(syntax = null) {
+        const render = (node) => {
+            if (!node) return '';
+            if (node instanceof L.LeanArgsSpaceSeparated)
+                return node.args
+                    .filter((a) => !(a instanceof L.LeanCaret))
+                    .map((a) => `{${render(a)}}`)
+                    .join('\\ ');
+            if (node instanceof L.LeanArgsCommaSeparated || node instanceof L.LeanArgsCommaNewLineSeparated)
+                return node.args
+                    .filter((a) => !(a instanceof L.LeanCaret))
+                    .map((a) => `{${render(a)}}`)
+                    .join(', ');
+            if (node instanceof L.LeanParenthesis)
+                return `\\left(${render(node.arg)}\\right)`;
+            return node.toLatex(syntax);
+        };
+        return [render(this.arg)];
+    }
+
+    get operator() {
+        return '[]';
+    }
+
+    get stack_priority() {
+        return 17;
+    }
+
+    push_right(funcName) {
+        if (funcName === 'LeanBracket' || funcName === this.constructor.name) {
+            this.is_closed = true;
+            if (this.arg instanceof L.LeanCaret && Lean.currentLine === this.line)
+                this.arg.line = this.line;
+            return this;
+        }
+        return super.push_right(funcName);
+    }
+
+    strArgs() {
+        return [this.arg];
+    }
+
+    /** Comma-separated attribute entries; each entry is its whitespace-separated parts. */
+    get attributeItems() {
+        const splitTopLevel = (text, separator) => {
+            const out = [];
+            let buf = '';
+            let depth = 0;
+            let quoted = false;
+            for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (quoted) {
+                    buf += ch;
+                    if (ch === '`') quoted = false;
+                    continue;
+                }
+                if (ch === '`') {
+                    quoted = true;
+                    buf += ch;
+                    continue;
+                }
+                if (ch === '(') depth++;
+                else if (ch === ')') depth = Math.max(0, depth - 1);
+                if (depth === 0 && !quoted && (separator === ',' ? ch === ',' : /\s/.test(ch))) {
+                    if (separator === ',') {
+                        if (buf.trim()) out.push(buf.trim());
+                        buf = '';
+                    } else if (buf) {
+                        out.push(buf);
+                        buf = '';
+                    }
+                    continue;
+                }
+                buf += ch;
+            }
+            if (buf.trim()) out.push(separator === ',' ? buf.trim() : buf);
+            return out;
+        };
+        const text = String(this.arg).trim();
+        if (!text) return [];
+        return splitTopLevel(text, ',').map((item) => splitTopLevel(item, ' '));
     }
 }
 

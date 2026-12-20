@@ -1,5 +1,3 @@
-import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
-import Def.Data.Tensor.Prod
 import Lemma.List.TailAppend.eq.AppendTail.of.GtLength_0
 import Lemma.Nat.DivDiv.eq.Div_Mul
 import Lemma.Nat.DivMod_Mul.eq.ModDiv
@@ -19,6 +17,12 @@ import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 open Fin List Nat Tensor Vector Set
 
+
+/--
+attribute generated:
+- [path](?lemma=Tensor.DataAppend.as.OfVectorMap₂_CastS_ToVector.of.GtLength_0)
+- [cast](?lemma=Tensor.DataAppend.eq.Cast_OfVectorMap₂_CastS_ToVector.of.GtLength_0)
+-/
 @[path, cast]
 private lemma main
   {b_z : List ℕ}
@@ -27,13 +31,13 @@ private lemma main
   (A : Tensor α (b_z ++ m :: s))
   (B : Tensor α (b_z ++ n :: s)) :
 -- imply
-  have h_tail : ∀ k, (b_z ++ k :: s).tail = b_z.tail ++ k :: s := by
+  have : ∀ k, (b_z ++ k :: s).tail = b_z.tail ++ k :: s := by
     intro k
-    rw [TailAppend.eq.AppendTail.of.GtLength_0 (by simpa)]
-  have h_head : ∀ k, (b_z ++ k :: s).headD 1 = b_z[0] := by
+    rw [TailAppend.eq.AppendTail.of.GtLength_0 h]
+  have : ∀ k, (b_z ++ k :: s).headD 1 = b_z[0] := by
     intro k
     rw [HeadD.eq.Get_0.of.GtLength_0 (by simp)]
-    rw [GetAppend.eq.Get.of.GtLength (by simpa)]
+    rw [GetAppend.eq.Get.of.GtLength h]
   let A' : List.Vector (Tensor α (b_z.tail ++ m :: s)) b_z[0] := cast (by grind) A.toVector
   let B' : List.Vector (Tensor α (b_z.tail ++ n :: s)) b_z[0] := cast (by grind) B.toVector
   A ++ B ≃ Tensor.OfVector (List.Vector.map₂ HAppend.hAppend A' B') := by
@@ -132,5 +136,203 @@ private lemma main
       rw [Cons_Append.eq.AppendCons]
       rw [EqCons_Tail.of.GtLength_0]
 
+@[path, cast]
+private lemma ndarray
+  {b_z : List ℕ}
+-- given
+  (h : b_z.length > 0)
+  (A : NDArray α (b_z ++ m :: s))
+  (B : NDArray α (b_z ++ n :: s)) :
+-- imply
+  have : ∀ k, (b_z ++ k :: s).tail = b_z.tail ++ k :: s := by
+    intro k
+    rw [TailAppend.eq.AppendTail.of.GtLength_0 h]
+  have : ∀ k, (b_z ++ k :: s).headD 1 = b_z[0] := by
+    intro k
+    rw [HeadD.eq.Get_0.of.GtLength_0 (by simp)]
+    rw [GetAppend.eq.Get.of.GtLength h]
+  let A' : Fin b_z[0] → NDArray α (b_z.tail ++ m :: s) := cast (by grind) A.toVector
+  let B' : Fin b_z[0] → NDArray α (b_z.tail ++ n :: s) := cast (by grind) B.toVector
+  A ++ B ≃ NDArray.OfVector (Function.map₂ A' HAppend.hAppend B') := by
+-- proof
+  intro h_tail h_head A' B'
+  cases b_z with
+  | nil => simp at h
+  | cons b0 bt =>
+    apply SEq.of.SEqDataS.Eq.ndarray rfl
+    refine ⟨rfl, heq_of_eq ?_⟩
+    have hA' : A' = A.toVector := rfl
+    have hB' : B' = B.toVector := rfl
+    have hcast1 {p q : ℕ} (h : p = q) (f : Fin p → α) (j : Fin q) :
+      cast (congrArg (fun k => Fin k → α) h) f j = f (Fin.cast h.symm j) := by
+      subst h; rfl
+    have hcast2 {p q r t : ℕ} (hp : p = q) (hr : r = t)
+      (f : Fin p → Fin r → α) (i : Fin q) (j : Fin t) :
+        cast (congrArg₂ (fun a b => Fin a → Fin b → α) hp hr) f i j =
+          f (Fin.cast hp.symm i) (Fin.cast hr.symm j) := by
+      subst hp; subst hr; rfl
+    have hOut : (b0 :: bt).prod * ((m + n) * s.prod) = (b0 :: bt ++ (m + n) :: s).prod := by
+      simp [List.prod_cons, Nat.mul_assoc]
+    have hOut' : bt.prod * ((m + n) * s.prod) = (bt ++ (m + n) :: s).prod := by
+      simp [List.prod_cons]
+    have hRows : m * s.prod + n * s.prod = (m + n) * s.prod := by rw [Nat.add_mul]
+    have hAtake : ((b0 :: bt ++ m :: s).take (b0 :: bt).length).prod = (b0 :: bt).prod := by simp
+    have hAdrop : ((b0 :: bt ++ m :: s).drop (b0 :: bt).length).prod = m * s.prod := by simp
+    have hBtake : ((b0 :: bt ++ n :: s).take (b0 :: bt).length).prod = (b0 :: bt).prod := by simp
+    have hBdrop : ((b0 :: bt ++ n :: s).drop (b0 :: bt).length).prod = n * s.prod := by simp
+    have hA'take : ((bt ++ m :: s).take bt.length).prod = bt.prod := by simp
+    have hA'drop : ((bt ++ m :: s).drop bt.length).prod = m * s.prod := by simp
+    have hB'take : ((bt ++ n :: s).take bt.length).prod = bt.prod := by simp
+    have hB'drop : ((bt ++ n :: s).drop bt.length).prod = n * s.prod := by simp
+    funext k
+    have hSTpos : 0 < (bt ++ (m + n) :: s).prod := by
+      by_contra h0
+      have h0' : (bt ++ (m + n) :: s).prod = 0 := by omega
+      have hk := k.isLt
+      simp [List.prod_cons, h0'] at hk
+    have hq : 0 < (m + n) * s.prod := by
+      by_contra h0
+      have h0' : (m + n) * s.prod = 0 := by omega
+      have : (bt ++ (m + n) :: s).prod = 0 := by rw [← hOut', h0', Nat.mul_zero]
+      omega
+    have flatten_at {p q : ℕ} {f : Fin p → Fin q → α} {idx : Fin (p * q)}
+      {i : Fin p} {j : Fin q} (h : idx.val = i.val * q + j.val) :
+        Function.flatten f idx = f i j := by
+      have hk : idx = finProdFinEquiv (i, j) := by
+        apply Fin.ext
+        simp [h, Nat.mul_comm, Nat.add_comm]
+      simp [hk, Function.flatten, Equiv.symm_apply_apply]
+    let j0 : Fin (bt ++ (m + n) :: s).prod :=
+      ⟨k.val % (bt ++ (m + n) :: s).prod, Nat.mod_lt _ hSTpos⟩
+    let idxL : Fin ((b0 :: bt).prod * ((m + n) * s.prod)) := Fin.cast hOut.symm k
+    let idxR : Fin (bt.prod * ((m + n) * s.prod)) := Fin.cast hOut'.symm j0
+    let ⟨iL, jL, h_idxL⟩ := Any_Eq_AddMul.Lt_Mul idxL.isLt
+    let ⟨iR, jR, h_idxR⟩ := Any_Eq_AddMul.Lt_Mul idxR.isLt
+    simp only [HAppend.hAppend, NDArray.OfVector, Function.map₂, hA', hB', List.tail_cons]
+    rw [hcast1 hOut, hcast1 hOut']
+    change Function.flatten _ idxL = Function.flatten _ idxR
+    rw [flatten_at (idx := idxL) (i := iL) (j := jL) h_idxL]
+    rw [flatten_at (idx := idxR) (i := iR) (j := jR) h_idxR]
+    rw [hcast1 hRows, hcast1 hRows]
+    have hkA : k.val = iL.val * ((m + n) * s.prod) + jL.val := by
+      exact (rfl : idxL.val = k.val).symm.trans h_idxL
+    have h_idxR_val : idxR.val = k.val % (bt ++ (m + n) :: s).prod := by
+      simp [idxR, j0]
+    have hk_mod : k.val % (bt ++ (m + n) :: s).prod = iR.val * ((m + n) * s.prod) + jR.val :=
+      h_idxR_val.symm.trans h_idxR
+    have hmul : (bt ++ (m + n) :: s).prod * (k.val / (bt ++ (m + n) :: s).prod) =
+        bt.prod * ((m + n) * s.prod) * (k.val / (bt ++ (m + n) :: s).prod) :=
+      congrArg (· * (k.val / (bt ++ (m + n) :: s).prod)) hOut'.symm
+    have hkB : k.val = (k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val) * ((m + n) * s.prod) + jR.val := calc
+      _ = (bt ++ (m + n) :: s).prod * (k.val / (bt ++ (m + n) :: s).prod) + k.val % (bt ++ (m + n) :: s).prod :=
+        (Nat.div_add_mod k.val (bt ++ (m + n) :: s).prod).symm
+      _ = bt.prod * ((m + n) * s.prod) * (k.val / (bt ++ (m + n) :: s).prod) + (iR.val * ((m + n) * s.prod) + jR.val) := by rw [hmul, hk_mod]
+      _ = (k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val) * ((m + n) * s.prod) + jR.val := by ring
+    have h_jL : k.val % ((m + n) * s.prod) = jL.val := by
+      rw [hkA, Nat.mul_comm iL.val ((m + n) * s.prod), Nat.mul_add_mod,
+        Nat.mod_eq_of_lt jL.isLt]
+    have h_iL : k.val / ((m + n) * s.prod) = iL.val := by
+      rw [hkA, Nat.mul_comm iL.val ((m + n) * s.prod), Nat.mul_add_div hq,
+        Nat.div_eq_of_lt jL.isLt, Nat.add_zero]
+    have h_jR : k.val % ((m + n) * s.prod) = jR.val := by
+      rw [hkB, Nat.mul_comm (k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val)
+        ((m + n) * s.prod), Nat.mul_add_mod, Nat.mod_eq_of_lt jR.isLt]
+    have h_iR : k.val / ((m + n) * s.prod) =
+        k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val := by
+      conv_lhs => rw [hkB]
+      rw [Nat.mul_comm (k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val)
+        ((m + n) * s.prod), Nat.mul_add_div hq, Nat.div_eq_of_lt jR.isLt, Nat.add_zero]
+    have h_j_eq : jR = jL := by
+      apply Fin.ext
+      exact h_jR.symm.trans h_jL
+    have h_i_eq : iL.val = k.val / (bt ++ (m + n) :: s).prod * bt.prod + iR.val := by
+      rw [← h_iL, h_iR]
+    have split_lt : ∀ {S : List ℕ} {dd : ℕ} (ii : Fin (S.take dd).prod)
+      (jj : Fin (S.drop dd).prod), ii.val * (S.drop dd).prod + jj.val < S.prod := by
+      intro S dd ii jj
+      rw [← List.prod_take_mul_prod_drop S dd]
+      exact AddMul.lt.Mul ii jj
+    have split_apply : ∀ {S : List ℕ} {dd : ℕ} (v : Fin S.prod → α)
+      (ii : Fin (S.take dd).prod) (jj : Fin (S.drop dd).prod),
+        Function.splitAt v dd ii jj = v ⟨ii.val * (S.drop dd).prod + jj.val, split_lt ii jj⟩ := by
+      intro S dd v ii jj
+      exact GetSplitAt.eq.Get_AddMul_ProdDrop.fun v ii jj
+    have toVector_data {S : List ℕ} (X : NDArray α (b0 :: S)) (r : Fin b0) (j : Fin S.prod) :
+      (X.toVector r).data j = X.data ⟨r.val * S.prod + j.val,
+        by
+          rw [List.prod_cons]
+          exact AddMul.lt.Mul r j⟩ := by
+      simp only [NDArray.toVector]
+    rw [h_j_eq]
+    let rowI : Fin b0 := ⟨k.val / (bt ++ (m + n) :: s).prod,
+      (Nat.div_lt_iff_lt_mul hSTpos).mpr (by simpa [List.prod_cons] using k.isLt)⟩
+    let A0 : NDArray α (b0 :: (bt ++ m :: s)) := A
+    let B0 : NDArray α (b0 :: (bt ++ n :: s)) := B
+    have hA_vec : (A0.toVector rowI).data = fun j : Fin (bt ++ m :: s).prod =>
+        A0.data ⟨rowI.val * (bt ++ m :: s).prod + j.val,
+          by
+          rw [List.prod_cons]
+          exact AddMul.lt.Mul rowI j⟩ := by
+      funext j
+      exact toVector_data A0 rowI j
+    have hB_vec : (B0.toVector rowI).data = fun j : Fin (bt ++ n :: s).prod =>
+        B0.data ⟨rowI.val * (bt ++ n :: s).prod + j.val,
+          by
+          rw [List.prod_cons]
+          exact AddMul.lt.Mul rowI j⟩ := by
+      funext j
+      exact toVector_data B0 rowI j
+    change Fin.append (cast (congrArg₂ (fun a b => Fin a → Fin b → α) hAtake hAdrop)
+        (Function.splitAt A.data (b0 :: bt).length) iL)
+        (cast (congrArg₂ (fun a b => Fin a → Fin b → α) hBtake hBdrop)
+        (Function.splitAt B.data (b0 :: bt).length) iL) (Fin.cast hRows.symm jL) =
+      Fin.append
+        (cast (congrArg₂ (fun a b => Fin a → Fin b → α) hA'take hA'drop)
+          (Function.splitAt (s := bt ++ m :: s) (A0.toVector rowI).data bt.length) iR)
+        (cast (congrArg₂ (fun a b => Fin a → Fin b → α) hB'take hB'drop)
+          (Function.splitAt (s := bt ++ n :: s) (B0.toVector rowI).data bt.length) iR)
+        (Fin.cast hRows.symm jL)
+    rw [hA_vec, hB_vec]
+    if hj : jL.val < m * s.prod then
+      have h_idx : Fin.cast hRows.symm jL = Fin.castAdd (n * s.prod) ⟨jL.val, hj⟩ := by
+        apply Fin.ext
+        simp
+      rw [h_idx, Fin.append_left, Fin.append_left]
+      rw [hcast2 hAtake hAdrop, hcast2 hA'take hA'drop]
+      rw [split_apply, split_apply]
+      simp only [A0]
+      apply congrArg A.data
+      apply Fin.ext
+      simp only [Fin.val_cast]
+      rw [hAdrop, hA'drop]
+      have hSAprod : (bt ++ m :: s).prod = bt.prod * (m * s.prod) := by
+        simp [List.prod_cons]
+      rw [h_i_eq, hSAprod]
+      ring
+    else
+      have hle : m * s.prod ≤ jL.val := Nat.le_of_not_lt hj
+      have hlt : jL.val < m * s.prod + n * s.prod := calc
+        _ < (m + n) * s.prod := jL.isLt
+        _ = m * s.prod + n * s.prod := hRows.symm
+      have hsub_lt : jL.val - m * s.prod < n * s.prod := by omega
+      have h_idx : Fin.cast hRows.symm jL = Fin.natAdd (m * s.prod)
+        ⟨jL.val - m * s.prod, hsub_lt⟩ := by
+        apply Fin.ext
+        simp
+        omega
+      rw [h_idx, Fin.append_right, Fin.append_right]
+      rw [hcast2 hBtake hBdrop, hcast2 hB'take hB'drop]
+      rw [split_apply, split_apply]
+      simp only [B0]
+      apply congrArg B.data
+      apply Fin.ext
+      simp only [Fin.val_cast]
+      rw [hBdrop, hB'drop]
+      have hSBprod : (bt ++ n :: s).prod = bt.prod * (n * s.prod) := by
+        simp [List.prod_cons]
+      rw [h_i_eq, hSBprod]
+      ring
+
+
 -- created on 2026-04-25
--- updated on 2026-10-26
+-- updated on 2026-12-20

@@ -31,3 +31,4 @@ tmp/
 *.test.js
 .trae
 /py
+/assets

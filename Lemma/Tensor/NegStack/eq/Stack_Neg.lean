@@ -7,15 +7,13 @@ open Tensor
 /--
 attribute generated:
 - [path](?lemma=Tensor.NegStack.eq.Stack_Neg)
-- [comm](?lemma=Tensor.NegStack.eq.Stack_Neg)
-- [fun](?lemma=Tensor.NegStack.eq.Stack_Neg)
-- [comm.fun](?lemma=Tensor.NegStack.eq.Stack_Neg)
+- [comm](?lemma=Tensor.Stack_Neg.eq.NegStack)
 -/
 @[path, comm]
 private lemma main
   [Neg α]
 -- given
-  (f : Fin n → Tensor α s) :
+  (f : (Fin n) → Tensor α s) :
 -- imply
   -[i < n] f i = [i < n] (-f i) := by
 -- proof
@@ -27,6 +25,15 @@ private lemma main
   refine hN.trans ?_
   exact (congrArg Neg.neg hf).trans hnf.symm
 
+@[path, comm]
+private lemma ndarray
+  [Neg α]
+-- given
+  (f : Fin n → NDArray α s) :
+-- imply
+  -[i : n] f[i] = [i : n] (-f[i]) :=
+-- proof
+  rfl
 
 @[path, comm]
 private lemma «fun»
@@ -38,5 +45,16 @@ private lemma «fun»
 -- proof
   main fun i => f i
 
+@[path, comm]
+private lemma ndarray_fun
+  [Neg α]
+-- given
+  (f : ℕ → NDArray α s) :
+-- imply
+  -[i : n] f i = [i : n] (-f i) :=
+-- proof
+  ndarray fun i => f i
+
 
 -- created on 2026-09-02
+-- updated on 2026-12-20

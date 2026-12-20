@@ -3,11 +3,11 @@
         <form name=form spellcheck=false method=post :action=action>
             <input type=hidden name=module :value=module />
             <input type=hidden name=imports :value=JSON.stringify(imports) />
-            <input type=hidden name=preamble :value=JSON.stringify(self.preamble) />
+            <input type=hidden name=declaration :value=JSON.stringify(self.declaration) />
             <input type=hidden name=open :value=JSON.stringify(open) />
             <input type=hidden name=set_option :value=JSON.stringify(set_option) />
             <input type=hidden name=date :value=JSON.stringify(date) />
-            <preamble v-for="lean, index in self.preamble" :lean=lean :index=index />
+            <declaration v-for="lean, index in self.declaration" :lean=lean :index=index />
             <lemma v-for="row, index in self.lemma" :comment=row.comment :attribute=row.attribute :accessibility=row.accessibility :name=row.name :instImplicit=row.instImplicit :strictImplicit=row.strictImplicit :implicit=row.implicit :explicit=row.explicit :given=row.given :default=row.default :imply=row.imply :proof=row.proof :proofOpen="!!self.proofOpen[index]" :index=index />
         </form>
 
@@ -38,7 +38,7 @@
 
 <script setup>
 import lemma from "./lemma.vue"
-import preamble from "./preamble.vue"
+import declaration from "./declaration.vue"
 import Vue from "../js/vue.js";
 import { form_post } from "../js/http.js";
 import { mounted, click_left as clickLeftDocument, fetch_lemma } from "../js/lemma.js";
@@ -51,7 +51,7 @@ const props = defineProps([
 	'imports',
 	'open',
 	'set_option',
-	'preamble',
+	'declaration',
 	'lemma',
 	'meta',
 	'module',
@@ -535,14 +535,14 @@ order by depth desc`);
             console.log(sql);
             var topology = await form_post('request/execute', {sql, resultType: 1});
             for (var obj of topology) {
-                var {module, imports, lemma, open, preamble} = obj;
+                var {module, imports, lemma, open, declaration} = obj;
                 Object.assign(
                     obj, 
                     {
                         imports: JSON.parse(imports),
                         lemma: JSON.parse(lemma),
                         open: JSON.parse(open),
-                        preamble: JSON.parse(preamble)
+                        declaration: JSON.parse(declaration)
                     }
                 );
             }
@@ -551,7 +551,7 @@ order by depth desc`);
                 imports: this.imports,
                 lemma: deepCopy(this.lemma, ['think', 'final']),
                 open: this.open,
-                preamble: this.preamble
+                declaration: this.declaration
             });
             await this.fetch_lemma_sequentially(topology, axiom);
             if (axiom)
@@ -800,8 +800,8 @@ order by depth desc`);
                     axiom = axiom.map(name => {
                         var index = requisites.findIndex(code => code.module == name);
                         if (index >= 0) {
-                            var {preamble, lemma} = requisites[index];
-                            return [...preamble, ...lemma].join("\n\n");
+                            var {declaration, lemma} = requisites[index];
+                            return [...declaration, ...lemma].join("\n\n");
                         }
                     }).filter(code => code);
                     codes.push(...axiom);
@@ -844,7 +844,7 @@ where
                         codeObject.lemma = JSON.parse(codeObject.lemma);
                         codeObject.open = JSON.parse(codeObject.open);
                         codeObject.set_option = JSON.parse(codeObject.set_option);
-                        codeObject.preamble = JSON.parse(codeObject.preamble);
+                        codeObject.declaration = JSON.parse(codeObject.declaration);
                         await this.fetch_lemma(codeObject, axiom, parent);
                     }
                     else {
@@ -1050,13 +1050,13 @@ where
         },
 
         fetch_dependency(topology) {
-            var preamble = [];
+            var declaration = [];
             var lemma = [];
             for (var codeObject of topology) {
-                preamble.push(...codeObject.preamble);
+                declaration.push(...codeObject.declaration);
                 lemma.push(...codeObject.lemma);
             }
-            return [...preamble, ...lemma];
+            return [...declaration, ...lemma];
         },
 
         update(indices, value) {
@@ -1278,15 +1278,15 @@ where
         line2indices(find) {
             find -= 1;
             var line = this.initial_line;
-            var {preamble} = this;
-            if (preamble) {
-                for (let index of range(preamble.length)) {
+            var {declaration} = this;
+            if (declaration) {
+                for (let index of range(declaration.length)) {
                     line += 2;
-                    // preamble declaration, e.g. `def f (x : α) := …`
+                    // declaration, e.g. `def f (x : α) := …`
                     var line_def = line;
-                    line += preamble[index].split("\n").length;
+                    line += declaration[index].split("\n").length;
                     if (find < line)
-                        return ['preamble', index, find - line_def];
+                        return ['declaration', index, find - line_def];
                 }
             }
 

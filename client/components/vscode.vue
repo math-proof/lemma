@@ -651,7 +651,16 @@ const self = new Vue({
 			this.trimOpenEditors();
 			return this.loadDiff();
 		},
-		/* ---- untitled editors (Open Editors: New Untitled Text File) ---- */
+		/* ---- untitled editors (Open Editors: New Untitled Text File, Ctrl+Alt+N) ---- */
+		newUntitled() {
+			this.stashUntitled();
+			let n = 1;
+			while (this.plainTabs.some((t) => t.untitled && t.path === `Untitled-${n}.txt`)) n++;
+			const name = `Untitled-${n}.txt`;
+			this.plainTabs.push({ path: name, untitled: true, text: '' });
+			this.activateUntitled(name);
+			this.trimOpenEditors();
+		},
 		isUntitledPath(p) {
 			return this.plainTabs.some((t) => t.untitled && t.path === p);
 		},
@@ -1758,6 +1767,14 @@ const self = new Vue({
 		// the list; releasing Alt activates the highlighted entry.
 		this._onEditorSwitchKeydown = (e) => {
 			const ctrl = e.ctrlKey || e.metaKey;
+			// Ctrl+N is reserved by the browser (new tab). Ctrl+Alt+N opens
+			// an untitled text file instead. e.code stays KeyN while Alt is held.
+			if (ctrl && e.altKey && !e.shiftKey && (e.code === 'KeyN' || e.key === 'n' || e.key === 'N')) {
+				e.preventDefault();
+				e.stopPropagation();
+				this.newUntitled();
+				return;
+			}
 			if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight')
 				&& e.altKey && !ctrl && !e.shiftKey) {
 				e.preventDefault();

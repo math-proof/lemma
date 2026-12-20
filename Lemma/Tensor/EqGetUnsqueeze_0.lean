@@ -6,7 +6,7 @@ import Lemma.Tensor.GetCast.as.Get.of.Eq
 import Lemma.Vector.GetMap.eq.UFnGet
 import Lemma.Bool.EqCast.of.SEq
 import Lemma.Tensor.Unsqueeze.eq.TensorMap_FunGetData
-import Lemma.Vector.ArraySlice.as.GetCast_SplitAt_1.of.GtGet_0.GtLength_0.Eq_ProdTail.Eq_Prod
+import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Vector.Eq.is.All_EqGetS
 import Lemma.Vector.EqGetMapRange
 import Lemma.Vector.GetCast.eq.Get.of.Eq
@@ -17,7 +17,7 @@ open Bool Nat Vector Tensor Fin
 /--
 attribute generated:
 - [path](?lemma=Tensor.EqGetUnsqueeze_0)
-- [fin](?lemma=Tensor.EqGetUnsqueeze_0)
+- [fin](?lemma=Tensor.EqGetUnsqueeze_0.fin)
 -/
 @[path, fin]
 private lemma main
@@ -55,10 +55,29 @@ private lemma main
   apply EqCastCongrArgFin.Eq
   repeat simp
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α s) :
+-- imply
+  (X.unsqueeze 0)[0]'(by rw [Tensor.EqLengthUnsqueeze_0'1.ndarray]; omega) = X := by
+-- proof
+  apply congrArg NDArray.mk
+  funext i
+  simp only [NDArray.unsqueeze, NDArray.reshape]
+  split
+  ·
+    rename_i h0
+    exact Fin.elim0 (h0 ▸ i)
+  ·
+    apply congrArg X.data
+    apply Fin.ext
+    simpa using Nat.mod_eq_of_lt (by simpa using i.isLt)
+
 @[path, fin]
 private lemma nat
+  {X : Tensor α s}
 -- given
-  (X : Tensor α s)
   (z : Fin ((X.unsqueeze 0).length)) :
 -- imply
   (X.unsqueeze 0)[z]'(by grind) = X := by
@@ -71,6 +90,21 @@ private lemma nat
   have := main X
   aesop
 
+@[path]
+private lemma ndarray_nat
+  {X : NDArray α s}
+-- given
+  (z : Fin ((X.unsqueeze 0).length)) :
+-- imply
+  (X.unsqueeze 0)[z]'(by grind) = X := by
+-- proof
+  have h_z := z.isLt
+  simp only [Tensor.EqLengthUnsqueeze_0'1.ndarray] at h_z
+  have h_z : z.val = 0 := by omega
+  have hz : z = ⟨0, by omega⟩ := Fin.ext h_z
+  rw [hz]
+  exact ndarray X
+
 
 -- created on 2025-07-11
--- updated on 2026-12-14
+-- updated on 2026-12-20

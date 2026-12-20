@@ -42,12 +42,6 @@
 							<div class="option-row" v-if="chosenMode == 'lean'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
 						</div>
 					</div>
-					<div class="mode-block" :class="{ 'is-active': chosenMode == 'nlp' }">
-						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=nlp :checked="chosenMode == 'nlp'" @change=chooseMode>nlp</label>
-						<div class="mode-sub" v-if="chosenMode == 'nlp'">
-							<div class="option-row">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
-						</div>
-					</div>
 					<div class="mode-block" :class="{ 'is-active': chosenMode == 'latex' }">
 						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=latex :checked="chosenMode == 'latex'" @change=chooseMode>latex</label>
 						<div class="mode-sub">
@@ -55,6 +49,12 @@
 							<label><input tabindex=-1 type=checkbox value=imply :name="chosenMode == 'latex' ? 'section' : null" :checked="sectionList.includes('imply')" @change=chooseLatexSection>imply</label>
 							<label><input tabindex=-1 type=checkbox value=proof :name="chosenMode == 'latex' ? 'section' : null" :checked="sectionList.includes('proof')" @change=chooseLatexSection>proof</label>
 							<div class="option-row" v-if="chosenMode == 'latex'">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
+						</div>
+					</div>
+					<div class="mode-block" :class="{ 'is-active': chosenMode == 'nlp' }">
+						<label class="mode-line"><input tabindex=-1 type=radio name=mode value=nlp :checked="chosenMode == 'nlp'" @change=chooseMode>nlp</label>
+						<div class="mode-sub" v-if="chosenMode == 'nlp'">
+							<div class="option-row">limit: <input tabindex=1 name=limit :value=limit placeholder=100 @input=setLimit></div>
 						</div>
 					</div>
 					<div class="option-row" v-if="replacement != null">

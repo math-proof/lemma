@@ -15,7 +15,8 @@ private lemma main
   X.softmax (d + 1) ≃ [i < m] (X[i].softmax d) := by
 -- proof
   rw [Softmax.eq.Stack_Softmax.of.GtLength h₁]
-  apply SEqStackS_UFnGet.of.Eq h₀ id (·.softmax d)
+  apply SEqStackS_UFnGet.of.Eq (g := id) h₀ (·.softmax d)
 
 
 -- created on 2025-11-30
+-- updated on 2026-12-19

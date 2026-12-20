@@ -1,0 +1,5 @@
+from transformers.models.qwen3.modeling_qwen3 import Qwen3ForCausalLM, Qwen3ForSequenceClassification
+from .auto import set_common_interface
+
+
+set_common_interface(Qwen3ForCausalLM, Qwen3ForSequenceClassification)

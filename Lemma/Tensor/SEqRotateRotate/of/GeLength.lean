@@ -1,6 +1,4 @@
-import Def.Data.Tensor.Prod
 import Lemma.List.EqRotateRotate.of.GeLength
-import Lemma.List.ProdRotate.eq.Prod
 import Lemma.Nat.Sub_Mod.eq.ModSub
 import Lemma.List.TakeRotate.eq.Drop
 import Lemma.List.DropRotate.eq.Take

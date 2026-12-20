@@ -1,12 +1,11 @@
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
-import Notation.Data.Tensor.Permute
+import Def.Tensor.Tensor_Rotate.Nat
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
 import Lemma.Vector.SEq.of.All_EqGetS.Eq
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
 import Lemma.Vector.GetTranspose.eq.Get
 import Lemma.Vector.GetSplitAt.eq.Get_AddMul_ProdDrop
-import Lemma.Nat.EqVal_0
 import Lemma.List.EqRotate_Length
 open Tensor Bool Vector Nat List Fin
 
@@ -44,5 +43,29 @@ private lemma main
     ·
       simp
 
+@[path]
+private lemma ndarray
+-- given
+  (X : NDArray α s) :
+-- imply
+  X.rotate s.length ≃ X := by
+-- proof
+  unfold NDArray.rotate
+  apply SEq.of.SEqDataS.Eq.ndarray
+  ·
+    apply EqRotate_Length
+  ·
+    simp
+    apply SEqCast.of.SEq.Eq (by simp)
+    apply Vector.SEq.of.All_EqGetS.Eq.fun (by simp)
+    intro t
+    simp only [GetElem.fin]
+    unfold Function.transpose Function.splitAt Function.flatten
+    apply congrArg X.data
+    apply Fin.ext
+    simp
+    omega
+
 
 -- created on 2025-10-19
+-- updated on 2026-12-19

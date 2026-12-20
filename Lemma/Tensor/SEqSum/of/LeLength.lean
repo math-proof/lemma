@@ -1,5 +1,4 @@
 import Lemma.Bool.SEq.is.SEqCast.of.Eq
-import Def.Data.Tensor.Prod
 import Lemma.Tensor.SEq.is.SEqDataS.of.Eq
 import Lemma.Vector.FlattenCast.as.Flatten.of.Eq.Eq
 import Lemma.Vector.GetFlatten.eq.Get.of.Eq_AddMul
@@ -11,6 +10,12 @@ import Def.Data.Tensor.Sum
 open Bool List Tensor Vector
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.SEqSum.of.LeLength)
+- [comm](?lemma=Tensor.SEq_Sum.of.LeLength)
+- [cast](?lemma=Tensor.Sum.eq.Cast.of.LeLength)
+-/
 @[path, comm, cast]
 private lemma main
   [AddZeroClass α]
@@ -28,7 +33,7 @@ private lemma main
   ·
     have hd : d ≥ s.length := h
     have h_drop_prod : ((s.drop d).drop 1).prod = 1 := by
-      rw [List.Drop.eq.Nil.of.LeLength (by grind)]
+      rw [Drop.eq.Nil.of.LeLength (by grind)]
       simp
     apply SEqCast.of.SEq.Eq (by simp; grind)
     rw [SplitAt.eq.Cast_VectorList.of.LeLength hd]
@@ -42,7 +47,7 @@ private lemma main
       rw [GetFlatten.eq.Get.of.Eq_AddMul.fin (i := ⟨t, by grind⟩) (j := ⟨0, by grind⟩) (by grind)]
       simp
       rw [GetSum.eq.SumMapGet.fin]
-      rw [Sum.eq.Head.of.Eq_1 (by rw [List.Drop.eq.Nil.of.LeLength (by grind)]; grind)]
+      rw [Sum.eq.Head.of.Eq_1 (by rw [Drop.eq.Nil.of.LeLength (by grind)]; grind)]
       simp [GetElem.getElem]
       rw [GetSplitAt.eq.Get_AddMul_ProdDrop.fin]
       erw [GetMap.eq.UFnGet.fin]
@@ -51,6 +56,26 @@ private lemma main
       rw [h_drop_prod]
       simp
 
+@[path, comm, cast]
+private lemma ndarray
+  [AddZeroClass α]
+  {d : ℕ}
+-- given
+  (h : s.length ≤ d)
+  (X : NDArray α s) :
+-- imply
+  X.sum d ≃ X := by
+-- proof
+  unfold NDArray.sum
+  rw [dite_eq_right (Nat.not_lt.mpr h)]
+  apply SEq.of.SEqDataS.Eq.ndarray (EqEraseIdx.of.LeLength h)
+  refine SEq.of.All_EqGetS.Eq.fun (congrArg List.prod (EqEraseIdx.of.LeLength h)) ?_
+  intro i
+  simp
+  apply congrArg X.data
+  ext
+  rfl
+
 
 -- created on 2025-06-23
--- updated on 2026-10-26
+-- updated on 2026-12-19

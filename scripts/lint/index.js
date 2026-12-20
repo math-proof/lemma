@@ -13,7 +13,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { listLemmaTopLevelDirs } from '../../server/lean/lemmaSections.js';
 import { prepare, findDecls } from './scan.js';
-import { scanImportsAndOpens, headerSpacing, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
+import { scanImportsAndOpens, headerSpacing, attributeHeader, openSection, openDuplicate, openMerge, openPrefix, openHiding, attrDocstring, dates, declKeywordDirText, declKeywordLemmaText, blankSublemmas, lemmaNamespace, pathPrivate, lemmaMainName, unicodeTypeNotation } from './headerRules.js';
 import { signatureRules } from './signatureRules.js';
 import { indentRules, proofRules, underscoreNameRule } from './proofRules.js';
 import { attrRules } from './attrRules.js';
@@ -44,7 +44,7 @@ const Q = {
     openSec: 'use `open Section` if lemmas from that Section are imported',
     openDup: 'simplify `open` statements',
     openPrefix: 'after `open Section`, prefer the short lemma name when unambiguous',
-    headerSp: '`import` / `open` / `set_option` / `public section` are contiguous (no blank lines between them), then exactly two blank lines before the rest of the file',
+    headerSp: '`import` / `open` / `set_option` / `attribute` / `public section` are contiguous (no blank lines between them), then exactly two blank lines before the rest of the file',
     heartbeats: '`set_option maxHeartbeats` (and other elaborator heartbeat budgets) may be set or raised to any value strictly below 1000000. 1000000 and above stay disallowed.',
     mp: 'For `LHS.is.RHS` tagged with `@[mp]` / `@[mpr]`, prefer the generated one-direction lemmas `RHS.of.LHS` / `LHS.of.RHS` over calling `.mp` / `.mpr` on the iff.',
     comm: 'For `LHS.eq.RHS` tagged with `@[comm]`, prefer the generated commutative lemma `RHS.eq.LHS` over `simp [← LHS.eq.RHS]` or `rw [LHS.eq.RHS.symm]`.',
@@ -201,6 +201,8 @@ export const RULES = {
     'open-hiding': null,
     'open-prefix': Q.openPrefix,
     'header-spacing': Q.headerSp,
+    // not an AGENTS.md rule (user request): top-level `attribute` commands must be in the header section so MySQL stores them
+    'attribute-header': null,
     'max-heartbeats': Q.heartbeats,
     'attr-mp': Q.mp,
     'attr-comm': Q.comm,
@@ -243,6 +245,7 @@ const DATE_RULES = ['date-created-missing', 'date-created-changed', 'date-update
     'date-updated-stale', 'date-updated-backward', 'date-order', 'date-spacing'];
 const STEPS = [
     [headerSpacing, 'header-spacing'],
+    [attributeHeader, 'attribute-header'],
     [openSection, 'open-section'],
     [openDuplicate, 'open-duplicate'],
     [openMerge, 'open-merge'],
@@ -363,7 +366,8 @@ function lint(source, opts, readDateDiff, readHeadSource) {
     // Build the tree for them too, so `parseSignature` can reuse it instead of
     // scanning every character of the declaration.
     const wantSigAst = steps.some(([fn]) => fn === signatureRules || fn === proofRules);
-    const tree = opts.ast !== false && (runAstRules || wantSigAst || DATE_RULES.some(ruleEnabled))
+    const wantAttributeHeader = ruleEnabled('attribute-header');
+    const tree = opts.ast !== false && (runAstRules || wantSigAst || wantAttributeHeader || DATE_RULES.some(ruleEnabled))
         ? parseAst(source, opts.filePath ?? null)
         : null;
     if (tree) {

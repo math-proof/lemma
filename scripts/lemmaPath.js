@@ -93,7 +93,7 @@ function splitTopConjunction(node, flattenRight = false) {
 
 function hasMainAttr(lemma) {
   return (lemma.args || []).some((a) => {
-    if (cls(a) !== "LeanAttribute") return false;
+    if (cls(a) !== "LeanDecorator") return false;
     const walk = (n) => {
       if (!n || typeof n !== "object") return false;
       if (cls(n) === "LeanToken" && n.text === "path") return true;

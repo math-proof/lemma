@@ -83,9 +83,9 @@ export function scanImportsAndOpens(P) {
 
 /**
  * `header-spacing`: in a `module` file the `module` header is immediately followed by its imports (no
- * blank line); the `module` line and the top-level `import` / `open` / `set_option` commands form one
- * contiguous preamble (no blank lines inside), then exactly two blank lines before the rest of the file
- * (`/--`, `@[…]`, `namespace`, the lemma, …).
+ * blank line); the `module` line and the top-level `import` / `open` / `set_option` / `attribute`
+ * commands form one contiguous preamble (no blank lines inside), then exactly two blank lines before
+ * the rest of the file (`/--`, `@[…]`, `namespace`, the lemma, …).
  *
  * ```
  * module            -- no blank after it
@@ -101,7 +101,7 @@ export function headerSpacing(ctx) {
     const { raw } = ctx.P;
     const isModuleFile = /^module\b/.test(raw[0]);
     const isPublicSection = (s) => /^(?:@\[[^\]\n]*\]\s+)*public\s+(?:noncomputable\s+)?section\b/.test(s);
-    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option)\b/.test(s);
+    const isCmd = (s) => /^(?:(?:public|private)\s+)?import\b/.test(s) || /^(open|set_option|attribute)\b/.test(s);
     let i = isModuleFile ? 1 : 0;
     let last = i - 1;
     let continuation = false;
@@ -128,7 +128,7 @@ export function headerSpacing(ctx) {
                     ? 'no blank line before `public section`. Keep the section and its attributes contiguous with the preamble'
                     : afterModule
                         ? 'no blank line after `module`: the `module` header and its imports are one contiguous preamble'
-                        : 'no blank line between `import` / `open` / `set_option`; keep the preamble contiguous',
+                        : 'no blank line between `import` / `open` / `set_option` / `attribute`; keep the preamble contiguous',
                 afterModule || beforePublicSection ? { fix: { blankLines: 0 } } : {},
             );
             warnedGap = true;
@@ -146,6 +146,71 @@ export function headerSpacing(ctx) {
             1,
             `exactly two blank lines after the preamble before the rest of the file (got ${blanks})`,
             isModuleFile ? { fix: { blankLines: 2, at: last + 2 } } : {},
+        );
+    }
+}
+
+/**
+ * `attribute-header`: top-level `attribute` commands must sit in the header preamble
+ * (`import` / `open` / `set_option` / `attribute` / `public section`). An `attribute`
+ * after the first declaration is not captured in the stored MySQL `header` data.
+ * A `--` comment immediately above the attribute becomes a trailing comment on it
+ * when the command moves into the header. Uses the shared parse tree.
+ */
+export function attributeHeader(ctx) {
+    if (!ctx.isLemmaFile) return;
+    if (ctx.file && /\.echo\.lean$/.test(ctx.file)) return;
+    if (!ctx.tree) return;
+    const args = ctx.tree.args ?? [];
+    const className = (node) => node?.constructor?.name ?? '';
+    const isTrivia = (node) =>
+        className(node) === 'LeanCaret' ||
+        className(node) === 'LeanLineComment' ||
+        className(node) === 'LeanBlockComment';
+    const isHeaderNode = (node) => {
+        const name = className(node);
+        if (name === 'Lean_import') return true;
+        if ((name === 'Lean_open' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
+        return name === 'Lean_section' && String(node.accessibility ?? '') === 'public';
+    };
+    let bodyStart = args.length;
+    for (let i = 0; i < args.length; i++) {
+        const node = args[i];
+        if (!node) continue;
+        if (i === 0 && className(node) === 'LeanToken' && node.text === 'module') continue;
+        if (isTrivia(node) || isHeaderNode(node)) continue;
+        bodyStart = i;
+        break;
+    }
+    const commentText = (node) => {
+        const text = String(node?.text ?? '').trim().replace(/^--\s?/, '');
+        return text ? `-- ${text}` : '';
+    };
+    for (let i = bodyStart; i < args.length; i++) {
+        const node = args[i];
+        if (className(node) !== 'LeanAttribute' || node.local) continue;
+        const command = String(node).trim().replace(/\s*\n\s*/g, ' ');
+        const next = args[i + 1];
+        let comment = className(next) === 'LeanLineComment' && next.line === node.line ? commentText(next) : '';
+        if (!comment) {
+            const preceding = [];
+            let expectedLine = node.line - 1;
+            for (let j = i - 1; j >= 0; j--) {
+                const prev = args[j];
+                if (!prev) continue;
+                if (className(prev) !== 'LeanLineComment' || prev.line !== expectedLine) break;
+                preceding.unshift(commentText(prev));
+                expectedLine--;
+            }
+            comment = preceding.filter(Boolean).join(' ');
+        }
+        const suggested = comment ? `${command} ${comment}` : command;
+        ctx.warn(
+            'attribute-header',
+            node.line,
+            1,
+            `move this \`attribute\` to the header section${comment ? ` as \`${suggested}\`` : ''}; otherwise it won't be stored in MySQL data`,
+            { suggested },
         );
     }
 }

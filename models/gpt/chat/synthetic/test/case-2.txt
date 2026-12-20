@@ -1,0 +1,12 @@
+What is 25 minus 84?
+
+
+assistant
+
+$$
+\begin{aligned}
+& 25 - 84 \\
+= & \quad 25 + (-84) \\
+= & \quad -59
+\end{aligned}
+$$

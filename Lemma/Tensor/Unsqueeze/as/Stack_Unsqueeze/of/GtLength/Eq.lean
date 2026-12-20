@@ -15,7 +15,8 @@ private lemma main
   X.unsqueeze (dim + 1) ≃ [i < m] (X[i].unsqueeze dim) := by
 -- proof
   rw [Unsqueeze.eq.Stack_Unsqueeze]
-  apply SEqStackS_UFnGet.of.Eq h _ (·.unsqueeze dim)
+  apply SEqStackS_UFnGet.of.Eq h (·.unsqueeze dim)
 
 
 -- created on 2025-07-13
+-- updated on 2026-12-19

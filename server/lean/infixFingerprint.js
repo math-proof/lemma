@@ -284,17 +284,16 @@ function infix(json) {
           }
         }
         // `x[a : b]` is `{Slice: [a, b]}`. An omitted bound is `""`:
-        // `{Slice: [a, ""]}` is `a:` and `{Slice: ["", b]}` is `:b`.
+        // `{Slice: [a, ""]}` is `a:`, `{Slice: ["", b]}` is `:b`, and
+        // `{Slice: ["", ""]}` is `:`.
         const startText = parenthesize(infix(part.Slice[0]), false);
         const stopText = parenthesize(infix(part.Slice[1]), false);
         if (startText && stopText) {
           indexParts.push(`${startText} : ${stopText}`);
           return;
         }
-        if (startText || stopText) {
-          indexParts.push(`${startText}:${stopText}`);
-          return;
-        }
+        indexParts.push(`${startText}:${stopText}`);
+        return;
       }
       const rendered = infix(part);
       if (rendered.text) indexParts.push(rendered.text);

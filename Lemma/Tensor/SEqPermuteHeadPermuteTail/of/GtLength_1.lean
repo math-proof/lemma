@@ -110,11 +110,11 @@ private lemma ndarray
 -- proof
   have hTail : X.permuteTail s.length ≃ X.rotate (s.length - 1) :=
     PermuteTail.as.Rotate.of.LeLength.ndarray (le_refl _) X
-  have hHead := PermuteHead.as.Rotate.of.LeLength.ndarray
+  apply (PermuteHead.as.Rotate.of.LeLength.ndarray
     (s := s.take (s.length - s.length) ++ (s.drop (s.length - s.length)).rotate (s.length ⊓ s.length - 1))
-    (n := s.length) (by simp [List.length_rotate]) (X.permuteTail s.length)
-  apply hHead.trans
-  have hTailRot : (X.permuteTail s.length).rotate 1 ≃ (X.rotate (s.length - 1)).rotate 1 := by
+    (n := s.length) (by simp [List.length_rotate]) (X.permuteTail s.length)).trans
+  apply SEq.trans
+  ·
     have hTailShape := hTail.left
     have hdata : (X.permuteTail s.length).data ≍ (X.rotate (s.length - 1)).data :=
       (SEqDataS.of.SEq.Eq.ndarray hTailShape hTail).right
@@ -132,18 +132,17 @@ private lemma ndarray
               cases this
               rfl
       exact hrot hTailShape _ _ hdata
-  apply hTailRot.trans
-  have hRotate : (X.rotate (s.length - 1)).rotate 1 ≃ X := by
+  ·
     have hshape : (s.rotate (s.length - 1)).rotate 1 = s := by
       rw [RotateRotate.eq.Rotate_Add]
-      have hsum : (s.length - 1) + 1 = s.length := by omega
+      have hsum : s.length - 1 + 1 = s.length := by omega
       rw [hsum, EqRotate_Length]
     apply SEq.of.SEqDataS.Eq.ndarray (by rw [hshape])
     apply SEq.of.All_EqGetS.Eq.fun (by simp [ProdRotate.eq.Prod, hshape])
     intro t
     have h_t := t.isLt
     have hcastEval {m p : ℕ} (h : m = p) (v : Fin m → α) (i : Fin p) :
-        cast (congrArg (fun n => Fin n → α) h) v i = v (i.cast h.symm) := by
+      cast (congrArg (fun n => Fin n → α) h) v i = v (i.cast h.symm) := by
       subst h
       rfl
     have hprodRot : ((s.rotate (s.length - 1)).rotate 1).prod =
@@ -177,9 +176,15 @@ private lemma ndarray
         Function.flatten (fun a b =>
           Function.splitAt (X.rotate (s.length - 1)).data k1 b a) t'' := by
       dsimp only [NDArray.rotate]
-      rw [hcastEval]
-      congr 1
-      · exact hprodR.symm.trans hprodRot.symm
+      rw [hcastEval (h := (congrArg List.prod
+        (Rotate.eq.AppendDrop__Take (s.rotate (s.length - 1)) 1)).symm)]
+      rw [hcastEval (h := (List.prod_append
+        (l₁ := (s.rotate (s.length - 1)).drop (1 % (s.rotate (s.length - 1)).length))
+        (l₂ := (s.rotate (s.length - 1)).take (1 % (s.rotate (s.length - 1)).length))).symm)]
+      apply congrArg (Function.flatten (Function.transpose
+        (Function.splitAt (X.rotate (s.length - 1)).data k1)))
+      apply Fin.ext
+      simp only [t'', t', Fin.val_cast]
     simp only [GetElem.getElem]
     rw [houter]
     apply Eq.trans hflat2
@@ -237,13 +242,21 @@ private lemma ndarray
         Function.flatten (fun outer inner =>
           Function.splitAt X.data (k0 % s.length) inner outer) zM := by
       dsimp only [NDArray.rotate]
-      rw [hcastEval hprodMod0.symm]
+      rw [hcastEval (h := (congrArg List.prod
+        (Rotate.eq.AppendDrop__Take s k0)).symm)]
+      rw [hcastEval (h := (List.prod_append
+        (l₁ := s.drop (k0 % s.length))
+        (l₂ := s.take (k0 % s.length))).symm)]
+      apply congrArg (Function.flatten (Function.transpose
+        (Function.splitAt X.data (k0 % s.length))))
+      apply Fin.ext
+      simp only [zM, zR, z0, Fin.val_cast]
     have hk0mod : k0 % s.length = k0 := hk
     have hflat1Mod := hflat1
     have hsplit1Mod := hsplit1
     have hqr' : t''.val = q1.val * (s.drop k0).prod + r1.val := calc
-        _ = q1.val * (R.take k1).prod + r1.val := h_qr
-        _ = q1.val * (s.drop k0).prod + r1.val := by rw [htakeR]
+      _ = q1.val * (R.take k1).prod + r1.val := h_qr
+      _ = q1.val * (s.drop k0).prod + r1.val := by rw [htakeR]
     have htt : t''.val = t.val := by
       simp only [t'', t', Fin.val_cast]
     have hidxFinal : inner0.val * (s.drop k0).prod + outer0.val = t.val := by
@@ -266,12 +279,12 @@ private lemma ndarray
     let outerM : Fin (s.drop (k0 % s.length)).prod := outer0.cast hdropEq.symm
     let innerM : Fin (s.take (k0 % s.length)).prod := inner0.cast htakeEq.symm
     have hqrM : zM.val = outerM.val * (s.take (k0 % s.length)).prod + innerM.val := calc
-        _ = z0.val := by simp [zM, zR, z0, Fin.val_cast]
-        _ = outer0.val * (s.take k0).prod + inner0.val := hqr0
-        _ = outerM.val * (s.take (k0 % s.length)).prod + innerM.val := by
-          have ho : outerM.val = outer0.val := Fin.val_cast hdropEq.symm outer0
-          have hi : innerM.val = inner0.val := Fin.val_cast htakeEq.symm inner0
-          rw [ho, hi, htakeEq]
+      _ = z0.val := by simp [zM, zR, z0]
+      _ = outer0.val * (s.take k0).prod + inner0.val := hqr0
+      _ = outerM.val * (s.take (k0 % s.length)).prod + innerM.val := by
+        have ho : outerM.val = outer0.val := Fin.val_cast hdropEq.symm outer0
+        have hi : innerM.val = inner0.val := Fin.val_cast htakeEq.symm inner0
+        rw [ho, hi, htakeEq]
     have hflatM := GetFlatten.eq.Get.of.Eq_AddMul.fun
       (v := fun outer inner => Function.splitAt X.data (k0 % s.length) inner outer)
       (i := outerM) (j := innerM) hqrM
@@ -285,19 +298,18 @@ private lemma ndarray
     have hoM : outerM.val = outer0.val := Fin.val_cast hdropEq.symm outer0
     have hiM : innerM.val = inner0.val := Fin.val_cast htakeEq.symm inner0
     have hboundM : innerM.val * (s.drop (k0 % s.length)).prod + outerM.val < s.prod := calc
-        _ = inner0.val * (s.drop k0).prod + outer0.val := by rw [hoM, hiM, hdropEq]
-        _ < s.prod := hboundX0
+      _ = inner0.val * (s.drop k0).prod + outer0.val := by rw [hoM, hiM, hdropEq]
+      _ < s.prod := hboundX0
     have hvalM : innerM.val * (s.drop (k0 % s.length)).prod + outerM.val = t.val := calc
-        _ = inner0.val * (s.drop k0).prod + outer0.val := by rw [hoM, hiM, hdropEq]
-        _ = t.val := hidxFinal
-    have htargetM : X.data ⟨innerM.val * (s.drop (k0 % s.length)).prod + outerM.val, hboundM⟩ =
-        X.data (Fin.cast hprodShape t) := by
-      apply congrArg X.data
-      apply Fin.ext
-      exact hvalM
-    exact houter1.trans (hflatM.trans (hsplitM.trans htargetM))
-  exact hRotate
+      _ = inner0.val * (s.drop k0).prod + outer0.val := by rw [hoM, hiM, hdropEq]
+      _ = t.val := hidxFinal
+    apply Eq.trans houter1
+    apply Eq.trans hflatM
+    apply Eq.trans hsplitM
+    apply congrArg X.data
+    apply Fin.ext
+    exact hvalM
 
 
 -- created on 2025-10-26
--- updated on 2026-12-17
+-- updated on 2026-12-20

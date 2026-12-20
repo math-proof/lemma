@@ -1,0 +1,5 @@
+from transformers.models.mistral.modeling_mistral import MistralForCausalLM, MistralForSequenceClassification
+from .auto import set_common_interface
+
+
+set_common_interface(MistralForCausalLM, MistralForSequenceClassification)

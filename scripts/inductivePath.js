@@ -38,7 +38,7 @@ function firstTokenText(node) {
   if (!node) return "";
   const kind = cls(node);
   if (kind === "LeanToken") return node.text || "";
-  if (TRIVIA.has(kind) || kind === "LeanAttribute") return "";
+  if (TRIVIA.has(kind) || kind === "LeanDecorator") return "";
   for (const child of node.args || []) {
     const text = firstTokenText(child);
     if (text) return text;

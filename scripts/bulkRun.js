@@ -136,14 +136,14 @@ function diagnostics(log, included) {
 
 function syncSql(disk, issues) {
   const rows = [];
-  const empty = "'[]', '[]', '[]', '[]', '{\"error\":[]}'";
+  const empty = "NULL, '[]', '[]', '{\"error\":[]}'";
   for (const [module, data] of disk) {
     rows.push('  (' + [sqlString(module), sqlString(JSON.stringify(data.imports)), empty,
       sqlString(JSON.stringify(data.date))].join(', ') + ')');
   }
   const statements = [];
   if (rows.length) {
-    statements.push('INSERT INTO lemma (module, imports, open, set_option, preamble, lemma, meta, date) VALUES\n' +
+    statements.push('INSERT INTO lemma (module, imports, header, declaration, lemma, meta, date) VALUES\n' +
       rows.join(',\n') + '\nON DUPLICATE KEY UPDATE imports = VALUES(imports), date = VALUES(date);');
   }
   if (disk.size) {

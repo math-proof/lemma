@@ -7,6 +7,7 @@ import { filterImportsByLemmaCode } from './filterImportsByLemmaCode.js';
 import { detectLemmaImportsFromScanText, stripOpenSectionQualifiers } from './detectLemmaImports.js';
 import { mergeSyntaxDrivenImports } from './syntaxDrivenImports.js';
 import { pruneRedundantSyntaxImports } from './importSyntaxDeps.js';
+import { decodeLemmaHeader } from './fetchLemmaMysql.js';
 
 /**
  * @param {unknown} val
@@ -266,13 +267,18 @@ export async function assembleLeanSourceFromPostBody(body) {
   if (!Array.isArray(imports)) imports = [];
   imports = imports.map(String);
 
-  let open = parseJsonField(body.open, []);
-  if (!Array.isArray(open)) open = [];
+  const rawHeader = parseJsonField(body.header, null);
+  const headerParts =
+    rawHeader && typeof rawHeader === 'object' && !Array.isArray(rawHeader)
+      ? decodeLemmaHeader(rawHeader)
+      : decodeLemmaHeader({
+          open: parseJsonField(body.open, []),
+          set_option: parseJsonField(body.set_option, []),
+          attribute: parseJsonField(body.attribute, []),
+        });
+  const { open, set_option, attribute } = headerParts;
 
-  let set_option = parseJsonField(body.set_option, []);
-  if (!Array.isArray(set_option)) set_option = [];
-
-  const preambleParts = coerceIndexedStrings(body.preamble).filter((s) => String(s).trim() !== '');
+  const declarationParts = coerceIndexedStrings(body.declaration).filter((s) => String(s).trim() !== '');
 
   const lemmaArr = coerceLemmaArray(body.lemma);
   if (lemmaArr.length === 0) {
@@ -342,7 +348,7 @@ export async function assembleLeanSourceFromPostBody(body) {
 
   /**
    * Join lines with `\n`.
-   * Never push a preamble chunk that is only newlines (empty `preamble[*]` fields caused
+   * Never push a declaration chunk that is only newlines (empty `declaration[*]` fields caused
    * extra blank lines before `@[` when joined with the `\n\n` lemma prefix).
    * @type {string[]}
    */
@@ -364,11 +370,22 @@ export async function assembleLeanSourceFromPostBody(body) {
   for (const option of set_option) {
     if (Array.isArray(option) && option.length > 0) {
       parts.push(`set_option ${option.join(' ')}`);
+    } else if (typeof option === 'string' && option.trim() !== '') {
+      parts.push(option.trim());
     }
   }
 
-  if (preambleParts.length) {
-    parts.push(`\n\n${preambleParts.join('\n\n\n')}`);
+  for (const attr of attribute) {
+    if (Array.isArray(attr) && attr.length > 0) {
+      parts.push(`attribute ${attr.join(' ')}`);
+    } else if (typeof attr === 'string' && attr.trim() !== '') {
+      const command = attr.trim();
+      parts.push(/^attribute(?:\s|\[|$)/.test(command) ? command : `attribute ${command}`);
+    }
+  }
+
+  if (declarationParts.length) {
+    parts.push(`\n\n${declarationParts.join('\n\n\n')}`);
   }
 
   const lemmaCode = lemmaArr.map((L) => buildLemmaBlock(L)).join('\n\n\n');

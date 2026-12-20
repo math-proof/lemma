@@ -55,6 +55,7 @@ const DECL_CLASS_BY_KEYWORD = {
     initialize: 'LeanInitialize',
     macro_rules: 'LeanMacroRules',
     set_option: 'LeanSetOption',
+    attribute: 'LeanAttribute',
 };
 function declClassName(keyword) {
     return DECL_CLASS_BY_KEYWORD[keyword] || `Lean_${keyword}`;
@@ -69,7 +70,7 @@ function isDeclarationKeywordPosition(node) {
     const L = Lean.classes;
     return (
         (node instanceof L.LeanCaret && node.parent instanceof L.LeanModule) ||
-        (node instanceof L.LeanBracket && node.is_closed && node.parent instanceof L.LeanAttribute)
+        (node instanceof L.LeanBracket && node.is_closed && node.parent instanceof L.LeanDecorator)
     );
 }
 /**
@@ -1034,9 +1035,44 @@ export class Lean extends IndentedNode {
         return this instanceof L.LeanCaret && tokens[index - 1] === '[' && tokens[index + 1] === ']';
     }
 
+    findOpenAttributeList() {
+        const List = L.LeanAttributeList;
+        if (!List) return null;
+        for (let p = this; p; p = p.parent) {
+            if (p instanceof List) return p.is_closed ? null : p;
+        }
+        return null;
+    }
+
     parse(token, self) {
         const tokens = self.tokens;
         const count = tokens.length;
+        if (this.findOpenAttributeList()) {
+            if (token === '`') {
+                let end = self.start_idx + 1;
+                let word = '`';
+                while (end < tokens.length && tokens[end] !== '`' && tokens[end] !== '\n') {
+                    word += tokens[end];
+                    end++;
+                }
+                if (end < tokens.length && tokens[end] === '`') {
+                    word += '`';
+                    self.start_idx = end;
+                } else {
+                    self.start_idx = end - 1;
+                }
+                return this.parent.insert_word(this, word);
+            }
+            if (token === '←') return this.parent.insert_word(this, token);
+            if (/^[\p{L}\p{N}_]/u.test(token)) {
+                let word = token;
+                while (isIdentContinueToken(tokens[self.start_idx + 1])) {
+                    self.start_idx++;
+                    word += tokens[self.start_idx];
+                }
+                return this.parent.insert_word(this, word);
+            }
+        }
 
         switch (token) {
             case '"':
@@ -1064,7 +1100,8 @@ export class Lean extends IndentedNode {
             case 'infixl':
             case 'infix':
             case 'prefix':
-            case 'postfix': {
+            case 'postfix':
+            case 'attribute': {
                 const asPropertyField = self.parseKeywordAsPropertyField(this, token);
                 if (asPropertyField) return asPropertyField;
                 if (isDeclarationKeywordPosition(this))
@@ -1125,7 +1162,7 @@ export class Lean extends IndentedNode {
                 let i = self.start_idx + 1;
                 while (tokens[i] === ' ') i++;
                 const decl = tokens[i];
-                if (this instanceof L.LeanBracket && this.is_closed && this.parent instanceof L.LeanAttribute) {
+                if (this instanceof L.LeanBracket && this.is_closed && this.parent instanceof L.LeanDecorator) {
                     if (
                         decl === 'instance' || decl === 'lemma' || decl === 'theorem' ||
                         decl === 'def' || decl === 'abbrev'
@@ -1287,12 +1324,13 @@ export class Lean extends IndentedNode {
                         par instanceof L.Lean_import ||
                         par instanceof L.Lean_open ||
                         par instanceof L.LeanSetOption ||
+                        par instanceof L.LeanAttribute ||
                         par instanceof L.Lean_namespace ||
                         par instanceof L.Lean_section ||
                         par instanceof L.LeanDef ||
                         par instanceof L.LeanTheorem ||
                         par instanceof L.LeanLemma ||
-                        par instanceof L.LeanAttribute
+                        par instanceof L.LeanDecorator
                     )
                         return this.parent.insert_word(this, token);
                     p = p.parent;
@@ -2084,7 +2122,7 @@ export class Lean extends IndentedNode {
                 if (token === 'in') {
                     let open = this;
                     while (open.parent && !(open.parent instanceof L.LeanModule)) open = open.parent;
-                    if (open instanceof L.Lean_open && !open.local) {
+                    if ((open instanceof L.Lean_open || open instanceof L.LeanAttribute) && !open.local) {
                         open.local = true;
                         open.localLine = self.tokenLine[self.start_idx];
                         let next = self.start_idx + 1;
@@ -2126,7 +2164,7 @@ export class Lean extends IndentedNode {
                     let next = self.start_idx + 1;
                     while (tokens[next] === ' ') next++;
                     if (tokens[next] === '[') {
-                        return this.parent.insert_unary(this, 'LeanAttribute');
+                        return this.parent.insert_unary(this, 'LeanDecorator');
                     }
                     // `@f` — explicit-argument marker glued to the identifier
                     if (/^[A-Za-z]/.test(tokens[self.start_idx + 1] ?? '')) {
