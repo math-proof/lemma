@@ -100,7 +100,7 @@ def prove(Eq):
 
     Eq.xi_is_positive = Eq[-1].this.expr.apply(Bool.Cond.of.Eq.Cond)
 
-    Eq.xi_all_is_positive = Eq.xi_is_positive.apply(Bool.All.given.All.limits.delete, index=0)
+    Eq.xi_all_is_positive = Eq.xi_is_positive.apply(Set.All.All.all_y, index=0)
 
     Eq << Eq.xi_all_is_positive.this.expr.apply(Bool.All.given.All.AllNot, cond=Equal(i, j))
 
