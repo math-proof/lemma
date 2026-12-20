@@ -71,19 +71,19 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 0))
 
-    Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
+    Eq << Bool.ImpEq.Subst.apply(Eq[-1])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 1))
 
-    Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
+    Eq << Bool.ImpEq.Subst.apply(Eq[-1])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 2))
 
-    Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
+    Eq << Bool.ImpEq.Subst.apply(Eq[-1])
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(f(x), 3))
 
-    Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
+    Eq << Bool.ImpEq.Subst.apply(Eq[-1])
 
 
 if __name__ == '__main__':

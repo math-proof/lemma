@@ -122,7 +122,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.args[:2].apply(Nat.Lt.of.Ge.Lt)
 
-    Eq << Eq[-1].this.find(Imply).apply(Bool.ImpEq.of.ImpEq.subst)
+    Eq << Eq[-1].this.find(Imply).apply(Bool.ImpEq.Subst)
 
     Eq << Eq[-1].subs(s[0].bvar, s[t].bvar)
 

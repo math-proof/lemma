@@ -41,7 +41,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.ImpNot.apply(Eq[0], cond=Equal(beta, 0))
 
-    Eq <<= Bool.ImpEq.of.ImpEq.subst.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
+    Eq <<= Bool.ImpEq.Subst.apply(Eq[-2]), Bool.Imp_And.ImpAnd.apply(Eq[-1])
 
     Eq << Eq[-2].this.rhs.apply(Complex.In_FinsetSqrtS_NegSSqrt.of.Eq0Add_Pow_4, x)
 

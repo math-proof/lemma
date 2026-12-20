@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.Cond.apply(Eq[0], cond=Equal(a, 0))
 
-    Eq << Bool.ImpEq.of.ImpEq.subst.apply(Eq[-1])
+    Eq << Bool.ImpEq.Subst.apply(Eq[-1])
 
     Eq << Eq[-1].this.rhs.apply(Real.NeSqrt_0.of.Gt_0)
 
