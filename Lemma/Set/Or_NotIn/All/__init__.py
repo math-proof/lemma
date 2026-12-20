@@ -48,3 +48,4 @@ if __name__ == '__main__':
 
 # created on 2018-03-04
 from . import OfImp
+from . import main

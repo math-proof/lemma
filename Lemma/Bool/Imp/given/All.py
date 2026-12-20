@@ -11,7 +11,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     x, y = Symbol(integer=True)
     f, g = Function(integer=True)
 
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.OrNot.apply(Eq[0])
 
-    Eq << Eq[-1].apply(Bool.Or_Not.given.All, pivot=1)
+    Eq << Eq[-1].apply(Set.Or_NotIn.All.main, pivot=1)
 
 
 if __name__ == '__main__':

@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, pivot=0, wrt=None):
     [*conds] = given.of(Or)
 
