@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Imp.Any.of.Imp, x)
+    Eq << Eq[-2].this.lhs.apply(Bool.Imp_Any.All_Imp, x)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Imp.given.Imp.Any, x)
 
@@ -27,4 +27,3 @@ if __name__ == '__main__':
     run()
 # created on 2023-11-10
 
-from . import of

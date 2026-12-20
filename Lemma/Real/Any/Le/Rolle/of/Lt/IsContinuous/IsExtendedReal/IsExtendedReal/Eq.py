@@ -105,7 +105,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], 0)
 
-    Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c1)
+    Eq << Bool.Imp_Any.All_Imp.apply(Eq[-1], c1)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Any.Any_And.exists_sep_of_and, 1)
 
@@ -124,7 +124,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.ImpAnd.apply(Eq[-1], 0)
 
-    Eq << Bool.Imp.Any.of.Imp.apply(Eq[-1], c0)
+    Eq << Bool.Imp_Any.All_Imp.apply(Eq[-1], c0)
 
     Eq << Eq[-1].this.rhs.apply(Bool.Any.Any_And.exists_sep_of_and, 1)
 

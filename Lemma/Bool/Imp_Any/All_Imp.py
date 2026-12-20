@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, var=None):
     lhs, rhs = given.of(Imply)
     assert lhs._has(var) and rhs._has(var)
