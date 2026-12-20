@@ -47,13 +47,13 @@ def prove(Eq):
     Eq << Real.Any.All.Ge.of.Lt.IsContinuous.extreme_value_theorem.apply(*Eq[:2]).limits_subs(ξ, c0)
 
     # Eq << Eq[-1].this.expr.expr.reversed
-    Eq << Bool.Or.Any.of.Any.split.apply(Eq[-1], cond={a, b})
+    Eq << Set.Any.ou.Any.Any.split.apply(Eq[-1], cond={a, b})
 
     Eq << Eq[-1].subs(Eq.eq_intersect)
 
     Eq << Real.Any.All.Le.of.Lt.IsContinuous.extreme_value_theorem.apply(*Eq[:2]).limits_subs(ξ, c1)
 
-    Eq << Bool.Or.Any.of.Any.split.apply(Eq[-1], cond={a, b})
+    Eq << Set.Any.ou.Any.Any.split.apply(Eq[-1], cond={a, b})
 
     Eq << Eq[-1].subs(Eq.eq_intersect)
 

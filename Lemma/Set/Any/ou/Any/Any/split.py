@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, *, cond=None, wrt=None):
     from Lemma.Set.All.Is.AllInter.AllSDiff.split import split
     given = split(Any, given, cond, wrt)

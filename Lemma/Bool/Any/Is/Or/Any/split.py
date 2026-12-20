@@ -10,7 +10,7 @@ def apply(given, *, cond=None, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
 
     x = Symbol(real=True)
     f = Function(integer=True, shape=())
@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.Or.Any.of.Any.split, cond=x < 0)
+    Eq << Eq[-2].this.lhs.apply(Set.Any.ou.Any.Any.split, cond=x < 0)
 
     Eq << Eq[-1].this.rhs.apply(Bool.AnyOr.given.OrAnyS, cond=x < 0)
 
