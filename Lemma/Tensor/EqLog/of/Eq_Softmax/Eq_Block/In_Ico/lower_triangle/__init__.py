@@ -26,7 +26,7 @@ def apply(eq_z, eq_z_quote, el):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set, Bool, Fin, Nat
+    from Lemma import Set, Bool, Fin, Nat, Matrix
 
     n = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
@@ -42,7 +42,7 @@ def prove(Eq):
             Stack[i:n - l](A[i + l, i + 1:i + l + 1])) - Stack[i:n](Ones(l) * Log(ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1]))))),
         Element(h[i], Range(-Min(i, l - 1), 1)))
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.lower_triangle.apply(Eq[1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle.apply(Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[0], Eq[-1])
 

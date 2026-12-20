@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
     (H, ((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (S[A[i + l, i + 1:i + l + 1]], (S[i], S[0], (n, S[l])))), ((S[H[i]], S[A[i, relu(i - l + 1):i + 1]]), (S[i], S[0], S[n]))), z = \
     eq.of(
@@ -24,7 +24,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Int, Nat
+    from Lemma import Tensor, Int, Nat, Matrix
 
     n = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
@@ -112,7 +112,7 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Zeros).shape[0].apply(Nat.Add.eq.Min)
     Eq << Eq.z_def.subs(Eq[-1].reversed, Eq.upper_part, Eq.lower_part.reversed)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.lower_triangle.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].this.find(Symbol).definition
 

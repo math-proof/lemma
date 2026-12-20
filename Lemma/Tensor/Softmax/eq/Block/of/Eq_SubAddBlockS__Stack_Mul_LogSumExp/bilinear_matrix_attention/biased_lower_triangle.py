@@ -24,7 +24,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Matrix
 
     n = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed)
 
-    Eq << Tensor.EqSoftmax.of.Eq_SubAddBlockS__Stack_Mul_LogSumExp.biased_lower_triangle.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.biased_lower_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_def)
 

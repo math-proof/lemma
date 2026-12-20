@@ -39,7 +39,7 @@ def apply(eq_C, eq_V, eq_V_quote, eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor
+    from Lemma import Tensor, Matrix
 
     n, k, d = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
@@ -98,7 +98,7 @@ def prove(Eq):
 
     Eq << Eq[-4].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.lower_triangle.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append.lower_triangle.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_quote_def)
 

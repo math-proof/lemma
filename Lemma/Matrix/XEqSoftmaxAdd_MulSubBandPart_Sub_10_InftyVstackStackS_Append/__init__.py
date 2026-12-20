@@ -144,3 +144,5 @@ if __name__ == '__main__':
 from . import log_sum_exp_tf
 from . import tf
 from . import biased_lower_triangle_tf
+from . import lower_triangle
+from . import biased_lower_triangle
