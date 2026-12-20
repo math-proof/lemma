@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(imply, index=None):
     eqs = imply.of(Or)
     assert isinstance(index, slice)

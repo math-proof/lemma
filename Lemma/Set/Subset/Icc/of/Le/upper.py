@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.find(NotElement).apply(Set.NotIn_Icc.given.OrLtS), Eq[-1].this.find(NotElement).apply(Set.NotIn_Icc.given.OrLtS)
 
-    Eq << Bool.Or.given.Or.apply(Eq[-1], slice(0, 3, 2))
+    Eq << Bool.Or_Or.Or.apply(Eq[-1], slice(0, 3, 2))
 
     Eq << Set.Or.given.NotIn.Icc.apply(Eq[-1])
 

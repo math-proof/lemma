@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Bool.Or_And.Is.AndOrS.apply(Eq[-1])
 
-    Eq << Bool.Or.given.Or.apply(Eq[-1], slice(0, 3, 2))
+    Eq << Bool.Or_Or.Or.apply(Eq[-1], slice(0, 3, 2))
 
 
 
