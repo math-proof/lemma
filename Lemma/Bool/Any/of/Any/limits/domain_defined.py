@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And_And.Any.apply(Eq[0], simplify=None)
 
-    Eq << Bool.AnySetOf.given.Any_And.apply(Eq[1], simplify=None)
+    Eq << Bool.Any_And_And.Any.exists_and_and_of_exists_exists.apply(Eq[1], simplify=None)
 
     Eq << Eq[-1].this.find(Range).apply(Set.Ico.Min.eq.Inter, simplify=None)
 

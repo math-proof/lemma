@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << apply(All[y:g(y) > 0](f(y) > 0), Any[y:g(y) > 1, x:f(x) > 0](g(x) > 0))
 
-    Eq << Bool.AnySetOf.given.Any_And.apply(Eq[-1])
+    Eq << Bool.Any_And_And.Any.exists_and_and_of_exists_exists.apply(Eq[-1])
 
     Eq.any = Bool.Any_And_And.Any.apply(Eq[1], simplify=False)
 

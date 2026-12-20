@@ -1,8 +1,9 @@
 from util import *
+from util.utility import given
 
 
 
-@apply
+@given
 def apply(imply):
     function, *limits = imply.of(Any)
 

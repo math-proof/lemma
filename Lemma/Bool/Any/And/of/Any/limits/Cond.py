@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And_And.Any.apply(Eq[0])
 
-    Eq << Bool.AnySetOf.given.Any_And.apply(Eq[1])
+    Eq << Bool.Any_And_And.Any.exists_and_and_of_exists_exists.apply(Eq[1])
 
 
 if __name__ == '__main__':
