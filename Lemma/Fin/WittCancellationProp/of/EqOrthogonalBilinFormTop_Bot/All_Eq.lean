@@ -2,7 +2,7 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.v1.Atlas.Buildings.code.GeometricAlgebra.WittTheorem.Part2
-public import Lemma.Fin.Eq.of.Ne_0.All_Eq
+public import Lemma.LinearMap.Eq.Ne_0.All_Eq
 open Garrett
 public section
 

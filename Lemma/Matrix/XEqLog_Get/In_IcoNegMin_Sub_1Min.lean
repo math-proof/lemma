@@ -1,6 +1,5 @@
 import Lemma.Matrix.Lt0SumExpGet
 import Def.Data.Tensor.Defs.Part4
-import Def.Type.Type
 import Def.Tensor.Tensor
 import Instance.Coe.Int.Nat
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
@@ -118,7 +117,7 @@ private lemma main
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
         ℝ ^ [n, u ⊓ n]) :
       ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by
     rw [Set.mem_Ico] at h₀
     have h₁ := i.isLt
@@ -145,37 +144,22 @@ private lemma main
   have h₂ : (j : ℤ) ∈ Set.Ioo ((i : ℤ) - (l : ℤ)) ((i : ℤ) + (u : ℤ)) := by
     rw [Set.mem_Ioo, hjz]
     grind
-  have hslice : (A[i][((i : ℕ) - (l - 1) : ℕ):(n ⊓ ((i : ℕ) + (u - 1) + 1) : ℕ)].exp).sum =
-      (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum := by
+  have hslice : A[i][((i : ℕ) - (l - 1) : ℕ):(n ⊓ ((i : ℕ) + (u - 1) + 1) : ℕ)].exp.sum =
+      A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum := by
     exact congrArg (fun s : Slice => (Function.exp (Function.getSliceFin A[i] s)).sum) <| by
-      have hstart : (((i : ℕ) - (l - 1) : ℕ) : ℤ) = relu ((i : ℤ) + 1 - (l : ℤ)) := by
-        unfold relu
-        have hl : 1 ≤ l := Nat.one_le_iff_ne_zero.mpr (NeZero.ne l)
-        rw [(by omega : (i : ℕ) - (l - 1) = i.val + 1 - l)]
-        obtain h | h := le_total (i.val + 1) l
-        ·
-          rw [Nat.sub_eq_zero_of_le h, Nat.cast_zero]
-          apply Eq.symm
-          apply max_eq_right
-          omega
-        ·
-          have hnat : ((i.val + 1 - l : ℕ) : ℤ) = (i : ℤ) + 1 - (l : ℤ) := by
-            rw [Nat.cast_sub h]
-            norm_num
-          rw [hnat]
-          apply Eq.symm
-          apply max_eq_left
-          omega
+      have hstart : (i : ℕ) - (l - 1) = i.val + 1 - l := by
+        have := NeZero.pos l
+        omega
       have hstop : ((n ⊓ ((i : ℕ) + (u - 1) + 1) : ℕ) : ℤ) = (n : ℤ) ⊓ ((i : ℤ) + (u : ℤ)) := by
         have hu : 1 ≤ u := Nat.one_le_iff_ne_zero.mpr (NeZero.ne u)
         rw [(by rw [Nat.add_assoc, Nat.sub_add_cancel hu] : (i : ℕ) + (u - 1) + 1 = i.val + u),
           Nat.cast_min, Nat.cast_add]
       simp [hstart, hstop]
   have hr :
-    (((A.exp).band_part (l - 1) (u - 1) / (([t < n]
-      (A[t][((t : ℕ) - (l - 1) : ℕ):(n ⊓ ((t : ℕ) + (u - 1) + 1) : ℕ)].exp).sum : Fin n → ℝ) :
+    ((A.exp.band_part (l - 1) (u - 1) / (([t < n]
+      A[t][((t : ℕ) - (l - 1) : ℕ):(n ⊓ ((t : ℕ) + (u - 1) + 1) : ℕ)].exp.sum : Fin n → ℝ) :
       Fin 1 → Fin n → ℝ)ᵀ) i j) =
-      Real.exp (A i j - (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum.log) := by
+      Real.exp (A i j - A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log) := by
     simp only [HDiv.hDiv, Transpose.transpose, Function.transpose]
     rw [band_keep (l := l) (u := u) A.exp h₂]
     simp only [Matrix.exp, Exp.exp]
@@ -184,7 +168,7 @@ private lemma main
   have hlog := XEqCoeLog.of.XEqCoe.Ne_0 (Real.exp_ne_zero _)
     ((XEqSoftmaxAdd_Mul_InftyDivBandPartExp (l := l - 1) (u := u - 1) A i j).trans
       (XEq.of.Eq (congrArg Hyperreal.ofReal hr)))
-  have hval : z' i q = A i j - (A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum.log := by
+  have hval : z' i q = A i j - A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log := by
     let B : ℝ ^ [n, l ⊓ n + u ⊓ n - 1] :=
       (Matrix.hstack (m := n) (n := l ⊓ n - 1)
         (Matrix.vstack
@@ -196,7 +180,7 @@ private lemma main
           ℝ ^ [n, u ⊓ n]) :
         ℝ ^ [n, l ⊓ n + u ⊓ n - 1])
     have hz' : z' = B - (([t < n]
-        (((A[t, relu (t + 1 - l): n ⊓ (t + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ := rfl
+        (A[t, (t + 1 - l : ℕ): n ⊓ (t + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ := rfl
     let I (M : ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) : ℝ ^ [n, n] :=
       [r < n] [c < n]
         if hb : (c : ℤ) ∈ Set.Ioo ((r : ℤ) - (l : ℤ)) ((r : ℤ) + (u : ℤ)) then
@@ -309,7 +293,7 @@ private lemma tf
         ([i < u ⊓ n] ((A[i + n - u ⊓ n, i + n - u ⊓ n:n] : Fin (u ⊓ n - i) → ℝ) ++ (0 : Fin i → ℝ) : Fin (u ⊓ n) → ℝ)) :
         ℝ ^ [n, u ⊓ n]) :
       ℝ ^ [n, l ⊓ n + u ⊓ n - 1]) - (([i < n]
-        (((A[i, relu (i + 1 - l): n ⊓ (i + u)].exp).sum).log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
+        (A[i, (i + 1 - l : ℕ): n ⊓ (i + u)].exp.sum.log) : Fin n → ℝ) : Fin 1 → Fin n → ℝ)ᵀ
   have : (((i : ℤ) + h[i] : ℤ) : ℕ) < n := by
     rw [Set.mem_Ico] at h₀
     have h₁ := i.isLt
@@ -328,4 +312,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-18
+-- updated on 2026-12-20

@@ -5,7 +5,7 @@ public import Lemma.Nat.LtAddS.is.Lt
 public import Lemma.List.Eq.of.GetElemRange.eq.Some
 public import Lemma.List.GetElemEnumerate.eq.Some.of.GtLength
 public import Lemma.Nat.EqMod.of.Lt
-public import Lemma.Fin.Eq.of.Val
+public import Lemma.Fin.Eq.Eq_Val
 public import Lemma.Nat.EqCast_1'1
 open List Nat Fin Set
 public section
@@ -90,7 +90,7 @@ private lemma main
         simp_all
         rw [← h]
         congr
-        apply Eq.of.Val
+        apply Eq.Eq_Val
         simp [HAdd.hAdd]
         simp [Add.add]
         simp [Fin.add]

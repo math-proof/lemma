@@ -132,6 +132,50 @@ export class LeanTactic extends LeanTacticSyntax {
     }
 
     /**
+     * `first⏎  | tac` / `first⏎| tac`: a newline-leading `|` is the next
+     * alternative of the enclosing `first`, not a binary `LeanCond`. Without
+     * this, `|` climbs out of `all_goals` and the reprint drops that tactic
+     * to column 0.
+     * @param {Lean} node
+     * @param {number} indent
+     * @param {number} newline_count
+     */
+    static findFirstAlternativeCaret(node, indent, newline_count = 1) {
+        for (let p = node; p; p = p.parent) {
+            if (
+                p instanceof L.LeanParenthesis ||
+                p instanceof L.LeanBrace ||
+                p instanceof L.LeanBracket ||
+                p instanceof L.LeanGet ||
+                p instanceof L.LeanStatements ||
+                p instanceof L.LeanModule
+            )
+                return null;
+            if (!(p instanceof LeanTactic) || p.tacticName !== 'first') continue;
+            const bars = p.args.filter((a) => a instanceof L.LeanBar);
+            if (bars.length) {
+                if (bars[0].indent !== indent) return null;
+            } else if (indent < p.indent) {
+                return null;
+            }
+            const last = p.args[p.args.length - 1];
+            const extra = Math.max(0, newline_count - 1);
+            if (last instanceof L.LeanCaret) {
+                last.indent = indent;
+                last.stampFollowingLine(extra);
+                return last;
+            }
+            if (last instanceof L.LeanBar || last?.is_comment?.()) {
+                const nc = new L.LeanCaret(indent, last.level).stampFollowingLine(extra);
+                p.push(nc);
+                return nc;
+            }
+            return null;
+        }
+        return null;
+    }
+
+    /**
      * Is `node` (the current leaf) a top-level pattern of `rintro`, where `-` is the clear
      * pattern (`rintro _ ⟨D, hD, rfl⟩ -`, `rintro - h`) rather than subtraction?
      * Space-separated patterns can sit in nested `LeanArgsSpaceSeparated` (`p (hp | hp) -`).
@@ -223,6 +267,14 @@ export class LeanTactic extends LeanTacticSyntax {
                 if (arrow && arrow.rhs instanceof L.LeanStatements) arrow.rhs.echo();
             }
             if (has_sequential_tactic_combinator && !sequential_tactic_combinator.newlineBehind) {
+                // `all_goals⏎  (try …) <;> try …`: the `<;>` chain starts on the
+                // continuation line, so the generated echo tactic belongs there,
+                // not on the wrapper keyword's line.
+                const seqLine = sequential_tactic_combinator.line;
+                if (typeof seqLine === 'number') {
+                    echo.line = seqLine;
+                    if (echo.arg instanceof L.LeanToken) echo.arg.line = seqLine;
+                }
                 echo.push(sequential_tactic_combinator);
                 this.sequential_tactic_combinator = new LeanSequentialTacticCombinator(echo, this.indent, this.level, false, false);
                 sequential_tactic_combinator.echo();
@@ -422,9 +474,13 @@ export class LeanTactic extends LeanTacticSyntax {
 
     insert_bar(caret, prevToken, next) {
         // Lean opener is `first | tac | …`. Later `|`s are extra LeanBar args (see LeanBar.insert_bar).
-        if (this.tacticName === 'first' && caret === this.arg && caret instanceof L.LeanCaret) {
-            this.replace(caret, new L.LeanBar(caret, this.indent, caret.level));
-            return caret;
+        // A newline-leading `|` arrives on a trailing caret after the previous alternative.
+        if (this.tacticName === 'first' && caret instanceof L.LeanCaret) {
+            const last = this.args[this.args.length - 1];
+            if (caret === last) {
+                this.replace(caret, new L.LeanBar(caret, caret.indent, caret.level));
+                return caret;
+            }
         }
         return super.insert_bar(caret, prevToken, next);
     }
@@ -734,12 +790,24 @@ export class LeanTactic extends LeanTacticSyntax {
         let func = this.tacticName;
         if (this.only) func += ' only';
         const parts = [];
+        const firstArg = this.args.find((a) => !(a instanceof L.LeanCaret));
         for (const arg of this.args) {
             if (arg instanceof L.LeanCaret);
             else if (arg instanceof LeanSequentialTacticCombinator && arg.newlineBefore) parts.push('\n');
-            else if (arg instanceof L.LeanArgsNewLineSeparated) parts.push('\n');
+            else if (
+                arg instanceof L.LeanArgsNewLineSeparated ||
+                (arg === firstArg && typeof arg.line === 'number' &&
+                    typeof this.line === 'number' && arg.line > this.line)
+            ) parts.push('\n');
             else if (arg instanceof L.LeanAt && arg.indent > this.indent)
                 parts.push('\n' + ' '.repeat(arg.indent));
+            else if (
+                arg instanceof L.LeanBar &&
+                typeof arg.line === 'number' &&
+                typeof this.line === 'number' &&
+                arg.line > this.line
+            )
+                parts.push('\n');
             else parts.push(' ');
             parts.push('%s');
         }

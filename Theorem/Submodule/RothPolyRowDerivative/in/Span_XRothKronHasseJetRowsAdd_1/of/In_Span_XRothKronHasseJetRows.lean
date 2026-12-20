@@ -64,7 +64,7 @@ public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothDegreeBoundOv
 public import Lemma.Fin.RothMvWeight_Mul.eq.DivRothMvWeight.of.All_Gt_0.Gt_0.RothMvIndex
 public import Lemma.Fin.Pderiv.eq.SMul.of.RothMvIndex
 public import Lemma.Nat.Factorial.le.Pow2Mul.of.Gt_0
-public import Lemma.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
+public import Lemma.Vector.EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff
 public import Lemma.Real.Prod_PowAbsSub.le.RpowMulNegRothMvWeight.of.All_LeAbsSub_RpowDivNeg.Gt_0
 public import Lemma.Polynomial.RothPolyWronskianDerivativeRow0.eq.Zero
 public import Lemma.Int.RothFinsuppL1_Sub.le.AddRothSFinsuppL1
@@ -162,7 +162,7 @@ public import Lemma.Fin.GetRothRidoutBoxComplement.eq.Sub.of.RothBox
 public import Lemma.Fin.RothMvHasse.eq.SMul.of.RothMvIndex
 public import Lemma.Polynomial.Det_PowDerivativeGetVal.ne.Zero.of.LinearIndependent
 public import Lemma.Polynomial.PowDen.le.NatAbsLeadingCoeff.of.Ne_0
-public import Lemma.Fin.EqRothFlip.of.RothBox.Ne
+public import Lemma.Vector.EqRothFlip.RothBox.Ne
 public import Lemma.Fin.AbsEval.le.MulRothMvL1Prod_PowMax
 public import Lemma.Fin.RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox
 public import Lemma.Fin.NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBaseSum.of.RothBox
@@ -187,7 +187,7 @@ public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
 public import Lemma.Int.RothFinsuppL1CoeffMul.le.MulRothSFinsuppL1Coeff
 public import Lemma.Fin.EqRothLastIndex.of.RothMvIndexAdd_1
 public import Theorem.Real.Any_AndNe_0AndRothVanishesBelow_Fun__Mul_SubDiv2_AndAll_Rightarrow_AndLeS__LeRothMvL1RothMvOfCoeff_PowMul8RothCoordinateBase_Sum.of.LeAddNatDegree_MulMul__Pow_2.LtAddNatDegree_MulMul4_Pow_2.Lt_Div2.Lt.Lt.All_Lt.IsAlgebraic
-public import Lemma.Fin.EqRothBoxIndex.of.RothBox
+public import Lemma.Vector.EqRothBoxIndex.RothBox
 public import Lemma.Fin.RothMvVanishesBelowNeg
 public import Lemma.Real.All_LeAndAntitoneAndAll_Le_MulAndAll_LePowAndSum.le.Mul2AndAll_LePowRpow.of.GeMul_2.LeMul_1.Gt_0.Le.Gt_0.All_LtPow.Monotone.All_Ge_2
 public import Lemma.Fin.RothKronecker.eq.Sum_Monomial

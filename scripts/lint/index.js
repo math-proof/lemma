@@ -204,6 +204,9 @@ export const RULES = {
     // not an AGENTS.md rule (user request): top-level `attribute` commands must be in the header section so MySQL stores them
     'attribute-header': null,
     'max-heartbeats': Q.heartbeats,
+    // not an AGENTS.md rule (user request): a bare `set_option` after the header
+    // must move into the header, unless written as `set_option … in`
+    'set-option-header': null,
     'attr-mp': Q.mp,
     'attr-comm': Q.comm,
     'attr-docstring': Q.docstring,

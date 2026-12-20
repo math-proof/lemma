@@ -1,9 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.EqRothFlip.of.RothBox.Ne
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+public import Lemma.Vector.EqRothFlip.RothBox.Ne
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
 
 
@@ -18,8 +17,8 @@ private lemma main
 -- imply
   rothCentered r (rothFlip r h j) k = rothCentered r j k := by
 -- proof
-  simp only [rothCentered, EqRothFlip.of.RothBox.Ne hhk]
+  simp only [rothCentered, EqRothFlip.RothBox.Ne hhk]
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

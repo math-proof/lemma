@@ -5,6 +5,7 @@ import Lemma.Tensor.DataAppend.as.AppendDataS
 import Lemma.Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData
 import Lemma.Tensor.GetAppend.as.AppendCastS_Get.of.GtLength_0
 import Lemma.Tensor.GetAppend.eq.Get
+import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Ne_Nil
 open Bool Fin Tensor Vector Set
 
 
@@ -32,7 +33,6 @@ private lemma cons
     rfl
   ·
     aesop
-
 
 @[path]
 private lemma main
@@ -65,7 +65,7 @@ private lemma main
     rw [GetFlatten.eq.Get.of.Eq_AddMul.fin h_qr]
     fin_cases q
     simp at ⊢ h_qr
-    have h_r := Fin.Eq_Fin.of.EqVal h_qr.symm
+    have h_r := Eq_Fin.of.EqVal h_qr.symm
     simp [h_r]
     apply Get.of.Eq.Lt
     rw [Head.eq.Get_0.fin]
@@ -92,4 +92,4 @@ private lemma main
 
 
 -- created on 2026-01-13
--- updated on 2026-10-26
+-- updated on 2026-12-20

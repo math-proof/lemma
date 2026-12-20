@@ -1,9 +1,8 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.EqRothBoxIndex.of.RothBox
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+public import Lemma.Vector.EqRothBoxIndex.RothBox
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
 
 
@@ -26,11 +25,11 @@ private lemma main
   have hne : rothBoxIndex j ≠ i := by
     intro heq
     have := congrArg (fun k : RothMvIndex m ↦ k h) heq
-    simp only [EqRothBoxIndex.of.RothBox] at this
+    simp only [EqRothBoxIndex.RothBox] at this
     have hjle : (j h : ℕ) ≤ r h := Nat.le_of_lt_succ (j h).isLt
     omega
   simp [hne]
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

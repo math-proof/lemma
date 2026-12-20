@@ -1364,11 +1364,22 @@ export class LeanTranspose extends LeanUnaryArithmeticPost {
     }
 
     latexArgs(syntax) {
-        const operand = this.arg;
-        const base = operand instanceof L.LeanParenthesis && operand.isLatexArgAscription()
-            ? L.LeanParenthesis.peelNestedTermAscription(operand.latexContentArg().lhs)
-            : operand;
-        if (base instanceof L.LeanGet || base instanceof L.LeanGetElemQuote || base instanceof L.LeanGetElemQue)
+        // `(H)ᵀ` and `(H : T)ᵀ` are the atom `Hᵀ`. The source pair only groups
+        // the ascription; once the type is elided, the parentheses are redundant.
+        let base = this.arg;
+        while (base instanceof L.LeanParenthesis) {
+            if (base.isLatexArgAscription()) {
+                base = L.LeanParenthesis.peelNestedTermAscription(base.latexContentArg().lhs);
+                continue;
+            }
+            const inner = base.latexContentArg?.() ?? base.arg;
+            if (inner instanceof L.LeanParenthesis || inner instanceof L.LeanToken || inner instanceof L.LeanGet || inner instanceof L.LeanGetElemQuote || inner instanceof L.LeanGetElemQue) {
+                base = inner;
+                continue;
+            }
+            break;
+        }
+        if (base instanceof L.LeanGet || base instanceof L.LeanGetElemQuote || base instanceof L.LeanGetElemQue || base instanceof L.LeanToken)
             return [base.toLatex(syntax)];
         const latex = this.arg.toLatex(syntax);
         // The postfix formatter braces its operand, including any primes.

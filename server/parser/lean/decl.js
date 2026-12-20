@@ -9,6 +9,7 @@
  */
 import { LeanArgs, LeanBinary, LeanUnary } from './abstract.js';
 import { LeanBy, LeanDeclarationEquations, LeanTacticSyntax } from './tactic.js';
+import { leanIsInfixContinue } from './utility.js';
 import { Lean, jsonHead } from './base.js';
 
 const L = Lean.classes;
@@ -582,6 +583,19 @@ export class LeanLet extends LeanTacticSyntax {
             if (next === '<' && this.parent instanceof L.LeanSequentialTacticCombinator) {
                 const c = new L.LeanCaret(indent, caret.level);
                 this.push(c);
+                return c;
+            }
+            // `have h⏎  (x : T) :` — a binder on the next, deeper-indented line
+            // continues the named binders instead of closing the tactic and
+            // becoming a sibling statement of the enclosing lemma.
+            if (
+                !(caret instanceof L.LeanCaret) &&
+                !(caret instanceof L.LeanArgsSpaceSeparated) &&
+                this.indent < indent &&
+                !leanIsInfixContinue(next)
+            ) {
+                const c = new L.LeanCaret(indent, caret.level).stampFollowingLine(newline_count - 1);
+                this.replace(caret, new L.LeanArgsSpaceSeparated([caret, c], caret.indent, caret.level));
                 return c;
             }
         }

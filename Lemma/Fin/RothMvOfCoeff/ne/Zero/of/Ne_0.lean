@@ -1,9 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
+public import Lemma.Vector.EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin Vector
 public section
 
 
@@ -18,7 +18,7 @@ private lemma main
   obtain ⟨j, hj⟩ := Function.ne_iff.mp hc
   intro hzero
   have := congrArg (fun P : MvPolynomial (Fin m) ℤ ↦ P.coeff (rothBoxIndex j)) hzero
-  rw [EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff, AddMonoidAlgebra.coeff_zero] at this
+  rw [EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff, AddMonoidAlgebra.coeff_zero] at this
   exact hj this
 
 

@@ -2,9 +2,8 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.GetRothFlip.eq.Sub.of.RothBox
-public import Lemma.Fin.EqRothFlip.of.RothBox.Ne
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+public import Lemma.Vector.EqRothFlip.RothBox.Ne
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
 
 
@@ -26,8 +25,8 @@ private lemma main
     have hjle : (j h : ℕ) ≤ r h := Nat.le_of_lt_succ (j h).isLt
     omega
   else
-    rw [EqRothFlip.of.RothBox.Ne hkh, EqRothFlip.of.RothBox.Ne hkh]
+    rw [EqRothFlip.RothBox.Ne hkh, EqRothFlip.RothBox.Ne hkh]
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

@@ -529,7 +529,7 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             parent instanceof L.LeanStatements ||
             parent instanceof LeanArgsCommaNewLineSeparated ||
             parent instanceof LeanArgsNewLineSeparated ||
-            (parent instanceof L.LeanIte && !parent.inline && (this === parent.then || this === parent.else))
+            L.LeanIte.branchIndented(this)
         );
     }
 

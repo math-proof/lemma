@@ -32,5 +32,19 @@ private lemma main
   simp only [GetElem.getElem] at h_gets
   assumption
 
+@[path]
+private lemma ndarray
+  {m : ℕ}
+  {X Y : NDArray α (m :: s)}
+-- given
+  (h : X = Y)
+  (n : ℕ) :
+-- imply
+  X[:n] = Y[:n] := by
+-- proof
+  subst h
+  rfl
+
 
 -- created on 2025-09-29
+-- updated on 2026-12-20

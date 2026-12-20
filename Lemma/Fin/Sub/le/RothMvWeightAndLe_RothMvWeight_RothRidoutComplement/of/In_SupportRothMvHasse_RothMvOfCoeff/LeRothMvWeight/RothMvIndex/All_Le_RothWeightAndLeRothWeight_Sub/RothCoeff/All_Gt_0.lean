@@ -1,10 +1,10 @@
 module
 public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 public import Lemma.Fin.RothDegreeBound_RothMvOfCoeff.of.RothCoeff
-public import Lemma.Fin.EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff
+public import Lemma.Vector.EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff
 public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
 public import Lemma.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 /--
@@ -31,7 +31,7 @@ private lemma main
   rw [CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex] at hcoeff
   have hsource : (rothMvOfCoeff c).coeff (k + i) ≠ 0 := by
     intro hz
-    exact hcoeff (by rw [hz, mul_zero])
+    exact hcoeff (by rw [hz, MulZeroClass.mul_zero])
   have hsourcemem : k + i ∈ (rothMvOfCoeff c).support :=
     MvPolynomial.mem_support_iff.mpr hsource
   have hkibound : ∀ h : Fin m, (k + i) h ≤ r[h] :=
@@ -40,9 +40,9 @@ private lemma main
     ⟨(k + i) h, Nat.lt_succ_iff.mpr (hkibound h)⟩
   have hindex : rothBoxIndex j = k + i := by
     ext h
-    simp [j, EqRothBoxIndex.of.RothBox]
+    simp [j, EqRothBoxIndex.RothBox]
   have hc : c j ≠ 0 := by
-    rwa [← EqCoeffRothMvOfCoeffRothBoxIndex.of.RothBox.RothCoeff c j, hindex]
+    rwa [← EqCoeffRothMvOfCoeff_RothBoxIndex.RothBox.RothCoeff c j, hindex]
   have hweight : rothWeight r (fun h ↦ j h) = rothMvWeight r (k + i) := by
     unfold rothWeight rothMvWeight
     apply Finset.sum_congr rfl
@@ -65,4 +65,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-09
+-- updated on 2026-12-20

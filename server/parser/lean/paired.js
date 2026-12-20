@@ -412,7 +412,7 @@ export class LeanParenthesis extends LeanPairedGroup {
         if (leanParenthesisLemmaAssignByMultilineClose(this)) return true;
         if (parent instanceof L.LeanRelational && this.indent > parent.indent && parent.parent instanceof L.LeanArgsNewLineSeparated)
             return true;
-        return parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated || (parent instanceof L.LeanIte && !parent.inline && this !== parent.if);
+        return parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated || L.LeanIte.branchIndented(this);
     }
 
     isMatMulContext() {

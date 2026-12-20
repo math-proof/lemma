@@ -25,6 +25,7 @@ AST_RULES.add('proof-binop-newline');
 AST_RULES.add('if-decide');
 AST_RULES.add('unused-tactic-option');
 AST_RULES.add('tactic-intro-underscores');
+AST_RULES.add('set-option-header');
 
 /**
  * Term forms whose parentheses are load-bearing inside an ascription: `(fun y => F y : T)`
@@ -2322,6 +2323,73 @@ function maxHeartbeats(ctx, node) {
         `maxHeartbeats ${budget} is not strictly below 1000000; try ${budget / 2n}`);
 }
 
+/** Source text of a `set_option` command, without a trailing `in`. */
+function setOptionText(ctx, node) {
+    const line = (ctx.P?.raw?.[node.line - 1] ?? ctx.P?.code?.[node.line - 1] ?? '').trim();
+    const match = /^(set_option\b.*?)(?:\s+in)?\s*$/.exec(line);
+    if (match) return match[1].replace(/\s+/g, ' ');
+    const reprint = String(node ?? '').trim();
+    return reprint.startsWith('set_option') ? reprint : 'set_option';
+}
+
+/**
+ * `set_option … in` scopes the option to the following command.
+ * The parser does not stamp `local` on `LeanSetOption`, and a same-line `in`
+ * is dropped from the reprint, so the source line (or a following `in`) decides.
+ */
+function scopedSetOption(ctx, line) {
+    const code = ctx.P?.code ?? [];
+    const text = code[line - 1] ?? '';
+    if (/(?:^|\s)set_option\b.*\bin\s*$/.test(text)) return true;
+    if (!/^\s*set_option\b/.test(text)) return false;
+    for (let i = line; i < code.length; i++) {
+        const next = (code[i] ?? '').trim();
+        if (!next) continue;
+        return /^in\b/.test(next);
+    }
+    return false;
+}
+
+/**
+ * 1-based line of the first command after the header preamble
+ * (`import` / `open` / `set_option` / `attribute` / `public section`).
+ * `Infinity` when the file has no body yet.
+ */
+function firstBodyLine(tree) {
+    const args = tree?.args ?? [];
+    const className = (node) => node?.constructor?.name ?? '';
+    const isTrivia = (node) =>
+        className(node) === 'LeanCaret' ||
+        className(node) === 'LeanLineComment' ||
+        className(node) === 'LeanBlockComment';
+    const isHeaderNode = (node) => {
+        const name = className(node);
+        if (name === 'Lean_import') return true;
+        if ((name === 'Lean_open' || name === 'LeanSetOption' || name === 'LeanAttribute') && !node.local) return true;
+        return name === 'Lean_section' && String(node.accessibility ?? '') === 'public';
+    };
+    for (let i = 0; i < args.length; i++) {
+        const node = args[i];
+        if (!node) continue;
+        if (i === 0 && className(node) === 'LeanToken' && node.text === 'module') continue;
+        if (isTrivia(node) || isHeaderNode(node)) continue;
+        return node.line ?? Infinity;
+    }
+    return Infinity;
+}
+
+/**
+ * A bare `set_option` after the header must move into the header, unless it
+ * is written as `set_option … in`.
+ */
+function setOptionHeader(ctx, node, bodyLine) {
+    if (scopedSetOption(ctx, node.line)) return;
+    if (!(node.line >= bodyLine)) return;
+    const command = setOptionText(ctx, node);
+    ctx.warn('set-option-header', node.line, null,
+        `move \`${command}\` to the header of the Lean file, or write \`${command} in\``);
+}
+
 /** 1-based column of the first `word` on a 1-based source line, or 1. */
 function keywordCol(ctx, line, word) {
     const l = ctx.P?.code?.[line - 1] ?? '';
@@ -2670,6 +2738,7 @@ export function astRules(ctx, tree) {
     const wantDeclDir = enabled('decl-keyword-dir') && ctx.astCovered.has('decl-keyword-dir') && ctx.isLemmaFile;
     const lemmaFile = wantDeclDir && isLemmaPath(ctx.file);
     const inLemma = isLemmaPath(ctx.file);
+    const heartbeatsBodyLine = enabled('max-heartbeats-header') ? firstBodyLine(tree) : Infinity;
     const declNodes = new Set();
     const theorems = [];
     // `quoteAs`: text to quote instead of the node's own reprint (the node still fixes the source order)
@@ -2719,6 +2788,7 @@ export function astRules(ctx, tree) {
         }
         else if (node instanceof LeanSetOption) {
             if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
+            if (enabled('max-heartbeats-header')) maxHeartbeatsHeader(ctx, node, heartbeatsBodyLine);
             if (enabled('unused-tactic-option')) unusedTacticOption(ctx, node);
         }
         else {

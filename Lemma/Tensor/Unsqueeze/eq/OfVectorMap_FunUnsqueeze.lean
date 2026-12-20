@@ -71,6 +71,33 @@ private lemma main
     have h_heq := HEqFinS.of.Eq.Eq.Lt j.isLt h_prod_insert rfl
     simpa [h_eq] using (congrArg Fin.val (EqCast.of.HEq h_heq)).symm
 
+@[path]
+private lemma ndarray
+  {d : ℕ}
+-- given
+  (X : NDArray α (n :: s)) :
+-- imply
+  X.unsqueeze (d + 1) = NDArray.OfVector (fun i => (X.toVector i).unsqueeze d) := by
+-- proof
+  apply congrArg NDArray.mk
+  funext k
+  simp only [NDArray.unsqueeze, NDArray.reshape, NDArray.toVector]
+  if hsp : s.prod = 0 then
+    simp [hsp]
+    exact Fin.elim0 (Fin.cast (by simp [ProdInsertIdx.eq.Prod, hsp]) k)
+  else
+    have hsp' : (s.insertIdx d 1).prod = s.prod := ProdInsertIdx.eq.Prod s d
+    have hk : k.val < n * s.prod := by
+      have h := k.isLt
+      simp [hsp', List.prod_cons] at h
+      exact h
+    have hL : n * s.prod ≠ 0 := by omega
+    simp [hsp, hL, hsp', Nat.mod_eq_of_lt hk,
+      Nat.mod_eq_of_lt (Nat.mod_lt k.val (Nat.pos_of_ne_zero hsp))]
+    congr 1
+    apply Fin.ext
+    simp [Nat.mul_comm, Nat.div_add_mod]
+
 
 -- created on 2025-07-13
--- updated on 2026-11-21
+-- updated on 2026-12-20

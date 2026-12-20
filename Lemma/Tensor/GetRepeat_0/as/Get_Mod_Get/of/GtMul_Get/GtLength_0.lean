@@ -116,7 +116,7 @@ private lemma main
     rw [HeadD.eq.Get_0.of.GtLength_0 (by grind)]
     rw [EqGetSet.of.GtLength h_s]
 
-@[path]
+@[path, cast]
 private lemma ndarray
 -- given
   (h_s : s.length > 0)
@@ -228,4 +228,4 @@ private lemma ndarray
 
 
 -- created on 2025-07-10
--- updated on 2026-12-16
+-- updated on 2026-12-20

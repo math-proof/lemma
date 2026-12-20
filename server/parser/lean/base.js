@@ -773,11 +773,7 @@ export class Lean extends IndentedNode {
             p instanceof L.LeanArgsCommaNewLineSeparated ||
             p instanceof L.LeanArgsNewLineSeparated ||
             p instanceof L.LeanStatements ||
-            (p instanceof L.LeanIte && !p.inline && this === p.then) ||
-            (p instanceof L.LeanIte && !p.inline && this === p.else &&
-                !(typeof this.line === 'number' &&
-                    p.then != null &&
-                    Lean.lastSourceLine(p.then) >= this.line))
+            L.LeanIte.branchIndented(this)
         ) return true;
         // `a ≤\n    b` / `x •\n    y`: the rhs is the first token of its line.
         // Newline-separated containers already indent their own children.
@@ -1247,6 +1243,7 @@ export class Lean extends IndentedNode {
                 ) {
                     caret = L.LeanDeclarationEquations.findAlternativeCaret(this.parent, indent);
                     caret ??= L.Lean_fun.findAlternativeCaret(this.parent, indent, newline_count);
+                    caret ??= L.LeanTactic.findFirstAlternativeCaret(this.parent, indent, newline_count);
                     if (!caret && k === j) caret = L.LeanDef.openEquations(this.parent, indent, newline_count);
                 }
                 if (!caret && tokens[self.start_idx + k] === '∂' && indent > 0)

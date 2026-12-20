@@ -58,7 +58,14 @@ export class LeanBar extends LeanUnary {
     }
 
     is_indented() {
-        if (this.parent instanceof L.LeanTactic) return false;
+        if (this.parent instanceof L.LeanTactic) {
+            // `first | tac` shares the tactic line. `first⏎  | tac` starts its own line.
+            return (
+                typeof this.line === 'number' &&
+                typeof this.parent.line === 'number' &&
+                this.line > this.parent.line
+            );
+        }
         // An inline arm (`fun | p => e | q => e`) shares the `fun` line, so it must not
         // re-emit the stored indent; block arms start their own line and do.
         if (this.parent instanceof L.Lean_fun && (this.newlineCount ?? 0) === 0) return false;

@@ -143,8 +143,6 @@ const self = new Vue({
 			var named = typeof getParameterByName == 'function' ? String(getParameterByName('mode') || '') : '';
 			if (named == 'word')
 				named = 'nlp';
-			if (named == 'agent')
-				named = 'latex';
 			if (named != 'path' && named != 'lean' && named != 'nlp' && named != 'latex')
 				named = this.q ? String(this.mode || '') : '';
 			if (named == 'path' || named == 'lean' || named == 'nlp' || named == 'latex')

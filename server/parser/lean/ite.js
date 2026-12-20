@@ -104,7 +104,7 @@ export class LeanIte extends LeanArgs {
 
     insert_else(caret) {
         if (!this.else) {
-            const c = new L.LeanCaret(this.indent + 2, caret.level);
+            const c = new L.LeanCaret(this.elseIndent ?? this.indent + 2, caret.level);
             this.else = c;
             this.newlineBehindElse = false;
             return c;
@@ -143,6 +143,7 @@ export class LeanIte extends LeanArgs {
                 return super.insert_newline(caret, newline_count, indent, next);
             if (caret instanceof L.LeanCaret || caret instanceof L.LeanTactic || caret instanceof L.LeanLet || next === 'else')
                 this.not_inline();
+            if (next === 'else') this.elseIndent = indent;
             if (caret instanceof L.LeanTactic || caret instanceof L.LeanLet) {
                 const stmt = new L.LeanStatements([caret], caret.indent, caret.level);
                 this.then = stmt;
@@ -166,6 +167,7 @@ export class LeanIte extends LeanArgs {
                 // `else\n  exfalso` — the branch caret is born on the `else` line
                 // and then becomes the nullary tactic's argument. The body is the
                 // following line; the break itself is printed by `strFormat`.
+                caret.indent = indent;
                 caret.stampFollowingLine(newline_count - 1);
                 return caret;
             }
@@ -220,6 +222,27 @@ export class LeanIte extends LeanArgs {
         const p = this.parent;
         if (p instanceof LeanIte && p.inline) return false;
         return !p || p instanceof L.LeanStatements || p instanceof L.LeanArgsNewLineSeparated || (p instanceof LeanIte && (!p.then || this === p.then));
+    }
+
+    /**
+     * Whether a direct branch child prints on its own indented line. An `if`
+     * keeps its `then` on the condition line when the branch shares that line,
+     * and an `else` branch that shares the `else` line is not indented again;
+     * only branches that start on a later line carry their own indent.
+     * @param {Lean} node
+     */
+    static branchIndented(node) {
+        const p = node?.parent;
+        if (!(p instanceof LeanIte) || p.inline || (node !== p.then && node !== p.else)) return false;
+        if (typeof node.line === 'number') {
+            if (node === p.then) {
+                const ifEnd = p.if != null ? Lean.lastSourceLine(p.if) : -1;
+                if (ifEnd >= 0) return node.line > ifEnd;
+            } else {
+                return p.newlineBehindElse === true;
+            }
+        }
+        return true;
     }
 
     /** Branch is a one-liner (nested `LeanIte` only if that node is itself `inline`). */
@@ -307,7 +330,10 @@ export class LeanIte extends LeanArgs {
             if ($else === 0) return 'else if %s then';
             return 'if %s then';
         }
-        if (!$else) return this.inline ? 'if %s then %s' : 'if %s then\n%s';
+        const thenStart = typeof then?.line === 'number' ? then.line : -1;
+        const ifEnd = $if != null ? Lean.lastSourceLine($if) : -1;
+        const thenOnIfLine = thenStart >= 0 && ifEnd >= 0 && thenStart <= ifEnd;
+        if (!$else) return this.inline || thenOnIfLine ? 'if %s then %s' : 'if %s then\n%s';
         if (this.inline) return 'if %s then %s else %s';
         // `then\n  p / q else 0` — `else` stays on the branch line. A break here
         // prints `else` one line later than the stamps on `else` and its body.
@@ -318,7 +344,7 @@ export class LeanIte extends LeanArgs {
             const elseFmt = '%s';
             return `if %s then\n${thenFmt} else ${elseFmt}`;
         }
-        const indent_else = ' '.repeat(this.indent);
+        const indent_else = ' '.repeat(this.elseIndent ?? this.indent);
         const inlineElse = this.newlineBehindElse === false
             && !($else instanceof L.LeanStatements || $else instanceof L.LeanArgsNewLineSeparated);
         // `else⏎  if …` is two lines. `else if …` stays one line when the nested
@@ -333,7 +359,12 @@ export class LeanIte extends LeanArgs {
         // `LeanCaret`). Adding the format's own `\n` there would emit a blank line before
         // `else`, desyncing the reprint's line count from the nodes' line stamps (and the
         // echo line-count check). Only add the separator when the branch does not supply it.
-        const beforeElse = then != null && String(then).endsWith('\n') ? '' : '\n';
+        const thenTrailing = then != null && String(then).endsWith('\n');
+        if (thenOnIfLine) {
+            const breakBeforeElse = thenTrailing ? '' : '\n';
+            return `if %s then ${thenFmt}${breakBeforeElse}${indent_else}else${sep}${elseFmt}`;
+        }
+        const beforeElse = thenTrailing ? '' : '\n';
         return `if %s then\n${thenFmt}${beforeElse}${indent_else}else${sep}${elseFmt}`;
     }
 

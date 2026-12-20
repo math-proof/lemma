@@ -59,7 +59,7 @@ private lemma main
       erw [h_slice]
       simp [GetElem.getElem]
       congr 1
-      apply Eq.of.Val
+      apply Eq.Eq_Val
       simp
       symm
       exact EqAdd_Sub.of.Ge (Ge.of.NotLt h_t)

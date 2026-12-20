@@ -150,7 +150,7 @@ export class LeanProperty extends LeanBinary {
             parent instanceof L.LeanArgsNewLineSeparated ||
             parent instanceof L.LeanStatements ||
             (parent instanceof L.LeanArgsIndented && parent.rhs === this) ||
-            (parent instanceof L.LeanIte && !parent.inline && parent.else === this);
+            L.LeanIte.branchIndented(this);
     }
 
     isProp(vars) {

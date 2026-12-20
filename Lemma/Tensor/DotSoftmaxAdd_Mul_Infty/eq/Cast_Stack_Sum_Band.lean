@@ -34,7 +34,7 @@ private lemma window
   intro Ξ A Vᵢ
   exact DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Gather (fun i j => ((i.val : ℤ) < (j.val : ℤ) + l ∧ (j.val : ℤ) < (i.val : ℤ) + u)) a v
     (fun t : Fin (min n (i.val + u) - (i.val + 1 - l)) => (⟨i.val + 1 - l + t, by have := t.2; omega⟩ : Fin n))
-    (fun i => ⟨i, ⟨by omega, by omega⟩⟩) i (fun g => Fin.SumFilter.eq.Sum i l u g)
+    (fun i => ⟨i, ⟨by omega, by omega⟩⟩) i (fun g => Fin.SumFilter.eq.Sum.fun i l u g)
 
 
 /--
@@ -73,3 +73,4 @@ private lemma dilated
 
 
 -- created on 2026-10-01
+-- updated on 2026-12-20

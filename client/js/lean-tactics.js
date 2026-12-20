@@ -59,6 +59,7 @@ export const tactics = [
     'intros',
     'left',
     'letI',
+    'lift',
     'linarith',
     'linear_combination',
     'mod_cast',

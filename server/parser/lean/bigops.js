@@ -66,7 +66,7 @@ export class LeanBigOperator extends LeanArgs {
         return parent instanceof L.LeanArgsCommaNewLineSeparated ||
             parent instanceof L.LeanArgsNewLineSeparated ||
             parent instanceof L.LeanStatements ||
-            (parent instanceof L.LeanIte && !parent.inline);
+            L.LeanIte.branchIndented(this);
     }
 
     sep() {
@@ -1764,7 +1764,7 @@ export class LeanStack extends LeanBigOperator {
 
     is_indented() {
         const {parent} = this;
-        return parent instanceof L.LeanStatements || (parent instanceof L.LeanIte && !parent.inline) || parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated;
+        return parent instanceof L.LeanStatements || L.LeanIte.branchIndented(this) || parent instanceof L.LeanArgsNewLineSeparated || parent instanceof L.LeanArgsCommaNewLineSeparated;
     }
 
     latexArgs(syntax) {

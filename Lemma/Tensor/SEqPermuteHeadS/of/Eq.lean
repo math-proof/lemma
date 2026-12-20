@@ -1,4 +1,5 @@
 import Lemma.Tensor.SEqPermuteHeadS.of.SEq.Eq
+import Theorem.SEq.SEq.Type
 open Tensor
 
 
@@ -27,4 +28,4 @@ private lemma ndarray
 
 
 -- created on 2026-04-16
--- updated on 2026-12-15
+-- updated on 2026-12-20

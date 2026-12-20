@@ -8,9 +8,19 @@ private lemma main
   [Preorder α]
   {f g : Fin n → Tensor α s} :
 -- imply
-  (∀ i : Fin n, f i > g i) ↔ [i < n] f i > [i < n] g i := by
+  (∀ i : Fin n, f[i] > g[i]) ↔ [i < n] f[i] > [i < n] g[i] :=
 -- proof
-  exact ⟨GtStack.of.All_Gt, All_Gt.of.Gt.Stack⟩
+  ⟨GtStack.of.All_Gt, All_Gt.of.Gt.Stack⟩
+
+@[path]
+private lemma ndarray
+  [Preorder α]
+  {f g : Fin n → NDArray α s} :
+-- imply
+  (∀ i : Fin n, f[i] > g[i]) ↔ [i : n] f[i] > [i : n] g[i] :=
+-- proof
+  ⟨GtStack.of.All_Gt.ndarray, All_Gt.of.Gt.Stack.ndarray⟩
 
 
 -- created on 2022-03-31
+-- updated on 2026-12-20

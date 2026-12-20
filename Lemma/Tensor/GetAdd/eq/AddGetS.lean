@@ -3,6 +3,11 @@ import Lemma.Tensor.AddStackS.eq.Stack_Add
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetAdd.eq.AddGetS)
+- [fin](?lemma=Tensor.GetAdd.eq.AddGetS.fin)
+-/
 @[path, fin]
 private lemma main
   [Add α]
@@ -19,5 +24,17 @@ private lemma main
   have := EqGetStack fun i : Fin m => A[i] + B[i]
   erw [this]
 
+@[path]
+private lemma ndarray
+  [Add α]
+-- given
+  (A B : NDArray α (m :: s))
+  (i : Fin m) :
+-- imply
+  (A + B)[i] = A[i] + B[i] :=
+-- proof
+  rfl
+
 
 -- created on 2025-07-20
+-- updated on 2026-12-20

@@ -1,12 +1,7 @@
 import Lemma.Matrix.BandPart.of.Ge_Sub_1
-import Lemma.Matrix.DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax
-import Lemma.Hyperreal.XEq.of.Eq
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Algebra.BigOperators.Fin
-import Mathlib.Analysis.Real.Hyperreal
-import Syntax.LinearAlgebra.Matrix.Ones
-import Syntax.LinearAlgebra.Matrix.Pow
-open Matrix Hyperreal
+import Lemma.Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
+import Lemma.Vector.Sum_IteIn_Ico.eq.SumGetSlice
+open Matrix Hyperreal Vector
 open scoped Matrix
 set_option maxHeartbeats 800000
 
@@ -32,46 +27,97 @@ private lemma main
 -- imply
   let Ξ := (𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0
   ∀ i a,
-    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax *
-        Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) i a ≈
       ↑(∑ j : Fin n,
-        (if decide ((j : ℤ) - (i : ℤ) ≤ 0) then Real.exp (A i j) else 0) /
-        (∑ j' : Fin n,
-          if decide ((j' : ℤ) - (i : ℤ) ≤ 0) then Real.exp (A i j') else 0) *
-          V j a) := by
+        (if 0 ≥ (j : ℤ) - (i : ℤ) then Real.exp (A i j) else 0) / (∑ j' : Fin n, if 0 ≥ (j' : ℤ) - (i : ℤ) then Real.exp (A i j') else 0) * V[j] a) := by
 -- proof
   intro Ξ i a
-  have hone :
-    (𝟙[n, n] : ℝ* ^ [n, n]) = Matrix.of (fun (_ : Fin n) (_ : Fin n) => (1 : ℝ*)) := by
-    simp
-  have h :=
-    DotSoftmaxAdd_Mul_Infty.eq.Stack_DotSoftmax (l := n) (u := 1) (n := n) (d_z := d_z) A V i a
-  rw [hone] at h
-  simp only [Ξ, hone, BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)]
-  refine h.trans (XEq.of.Eq ?_)
-  have hn : 1 ≤ n := Nat.one_le_iff_ne_zero.mpr (NeZero.ne n)
-  have hP (j : Fin n) : -((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) := by
-    have hi : (i : ℤ) ≤ (n : ℤ) - 1 := by
-      have := i.isLt
-      omega
-    have hj : (0 : ℤ) ≤ (j : ℤ) := Int.natCast_nonneg _
-    have hn1 : ((n - 1 : ℕ) : ℤ) = (n : ℤ) - 1 := by
-      rw [Nat.cast_sub hn]
-      norm_num
+  have hband :
+    (𝟙[n, n] : ℝ* ^ [n, n]).band_part n 0 =
+      (𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 :=
+    BandPart.of.Ge_Sub_1 (Nat.sub_le n 1)
+  have hslice :=
+    XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
+      (n := n) (d_z := d_z) (l := n - 1) (u := 0) A V
+  have hLHS :
+    (((Matrix.of fun (p : Fin n) (q : Fin n) => (A p q : ℝ*)) + (Ξ - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * Matrix.of fun (p : Fin n) (q : Fin d_z) => (V p q : ℝ*)) =
+      (((A : ℝ* ^ [n, n]) + ((𝟙[n, n] : ℝ* ^ [n, n]).band_part (n - 1) 0 - (𝟙[n, n] : ℝ* ^ [n, n])) * ∞).softmax * (V : ℝ* ^ [n, d_z])) := by
+    simp only [Ξ, hband]
+  rw [hLHS]
+  refine (hslice i a).trans (XEq.of.Eq ?_)
+  unfold Matrix.of
+  erw [Equiv.refl_apply, Equiv.refl_apply]
+  have hβ : (i : ℕ) - (n - 1) = 0 := by
+    have := i.isLt
     omega
-  have hiff (j : Fin n) :
-    decide (-((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
-        (j : ℤ) - (i : ℤ) ≤ ((1 - 1 : ℕ) : ℤ)) =
-      decide ((j : ℤ) - (i : ℤ) ≤ 0) := by
-    if hq : (j : ℤ) - (i : ℤ) ≤ 0 then
-      rw [decide_eq_true hq,
-        decide_eq_true (show -((n - 1 : ℕ) : ℤ) ≤ (j : ℤ) - (i : ℤ) ∧
-          (j : ℤ) - (i : ℤ) ≤ ((1 - 1 : ℕ) : ℤ) from ⟨hP j, by simpa using hq⟩)]
-    else
-      rw [decide_eq_false hq,
-        decide_eq_false (fun hc => hq (by simpa using hc.2))]
-  simp only [hiff]
+  have hζ : n ⊓ ((i : ℕ) + 0 + 1) = (i : ℕ) + 1 := by
+    have := i.isLt
+    omega
+  simp only [GetElem.fin]
+  apply congrArg (fun x : ℝ => (x : ℝ*))
+  unfold Function.softmax
+  simp only [Matrix.vecMul, dotProduct, Function.sum, finsum_eq_sum_of_fintype, HDiv.hDiv]
+  let β : ℕ := (i : ℕ) - (n - 1)
+  let ζ : ℕ := min n ((i : ℕ) + 1)
+  have hIco (j : Fin n) : (↑j ∈ Set.Ico β ζ) ↔ 0 ≥ (j : ℤ) - (i : ℤ) := by
+    simp only [β, ζ, Set.mem_Ico, hβ, hζ]
+    have := j.isLt
+    omega
+  have hnum :=
+    Sum_IteIn_Ico.eq.SumGetSlice.fun
+      (fun k : Fin n => Real.exp (A i k) * V[k] a) β ζ
+  have hden :=
+    Sum_IteIn_Ico.eq.SumGetSlice.fun
+      (fun k : Fin n => Real.exp (A i k)) β ζ
+  have hslice_num :
+    (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
+      Function.sum (Function.getSliceFin (fun k : Fin n => Real.exp (A i k) * V[k] a) ⟨↑β, ↑ζ, 1⟩) := by
+    simp only [Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin, Matrix.getElem_apply, Exp.exp]
+  have hslice_den :
+    (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x) =
+      Function.sum (Function.getSliceFin (fun k : Fin n => Real.exp (A i k)) ⟨↑β, ↑ζ, 1⟩) := by
+    simp only [Function.sum, finsum_eq_sum_of_fintype, Function.getSliceFin, Matrix.getElem_apply, Exp.exp]
+  have hLHS_sum :
+    (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x / (∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y) * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
+      (∑ k : Fin n, if ↑k ∈ Set.Ico β ζ then Real.exp (A i k) * V[k] a else 0) / ∑ k : Fin n, if ↑k ∈ Set.Ico β ζ then Real.exp (A i k) else 0 := by
+    have hassoc :
+      (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x / (∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y) * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
+        (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) / ∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y := by
+      have hterm x :
+        Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x / (∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y) * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a =
+          Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a / ∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y :=
+        div_mul_eq_mul_div _ _ _
+      simp_rw [hterm]
+      apply Eq.symm
+      apply Finset.sum_div
+    rw [hassoc, hslice_num, hslice_den, ← hnum, ← hden]
+    simp only [GetElem.getElem]
+  have hRHS_sum :
+    (∑ x : Fin n,
+        (if 0 ≥ (x : ℤ) - (i : ℤ) then Real.exp (A i x) else 0) / (∑ j' : Fin n, if 0 ≥ (j' : ℤ) - (i : ℤ) then Real.exp (A i j') else 0) * V[x] a) =
+      (∑ k : Fin n, if ↑k ∈ Set.Ico β ζ then Real.exp (A i k) * V[k] a else 0) / ∑ k : Fin n, if ↑k ∈ Set.Ico β ζ then Real.exp (A i k) else 0 := by
+    have hite (k : Fin n) :
+      (if 0 ≥ (k : ℤ) - (i : ℤ) then Real.exp (A i k) else 0) =
+        if ↑k ∈ Set.Ico β ζ then Real.exp (A i k) else 0 := by
+      if hk : 0 ≥ (k : ℤ) - (i : ℤ) then
+        rw [ite_eq_left hk, ite_eq_left ((hIco k).mpr hk)]
+      else
+        rw [ite_eq_right hk, ite_eq_right (mt (hIco k).mp hk)]
+    simp_rw [hite]
+    have hterm (x : Fin n) :
+      (if ↑x ∈ Set.Ico β ζ then Real.exp (A i x) else 0) / (∑ j' : Fin n, if ↑j' ∈ Set.Ico β ζ then Real.exp (A i j') else 0) * V[x] a =
+        (if ↑x ∈ Set.Ico β ζ then Real.exp (A i x) * V[x] a else 0) / ∑ j' : Fin n, if ↑j' ∈ Set.Ico β ζ then Real.exp (A i j') else 0 := by
+      rw [div_mul_eq_mul_div]
+      split_ifs <;> simp
+    simp_rw [hterm]
+    apply Eq.symm
+    apply Finset.sum_div
+  change
+    (∑ x, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) x / (∑ y, Exp.exp (Function.getSliceFin A[i] ⟨↑β, ↑ζ, 1⟩) y) * Function.getSliceFin (fun j => V[j]) ⟨↑β, ↑ζ, 1⟩ x a) =
+      ∑ x : Fin n,
+        (if 0 ≥ (x : ℤ) - (i : ℤ) then Real.exp (A i x) else 0) / (∑ j' : Fin n, if 0 ≥ (j' : ℤ) - (i : ℤ) then Real.exp (A i j') else 0) * V[x] a
+  rw [hLHS_sum, hRHS_sum]
 
 
 -- created on 2026-11-29
--- updated on 2026-12-14
+-- updated on 2026-12-20

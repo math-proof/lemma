@@ -21,6 +21,18 @@ private lemma scalar
   simp [GetElem.getElem] at this ⊢
   erw [this]
 
+@[path, comm]
+private lemma ndarray_scalar
+  [Div α]
+-- given
+  (X : NDArray α (n :: s))
+  (a : α)
+  (i : Fin n) :
+-- imply
+  (X / a)[i] = X[i] / a := by
+-- proof
+  rfl
+
 
 @[path, fin, comm, fin.comm]
 private lemma main
@@ -36,6 +48,20 @@ private lemma main
   rw [scalar]
   rw [← Div.eq.Div_GetData_0]
 
+@[path, comm]
+private lemma ndarray
+  [Div α]
+-- given
+  (X : NDArray α (n :: s))
+  (A : NDArray α [])
+  (i : Fin n) :
+-- imply
+  (X / A)[i] = X[i] / A := by
+-- proof
+  rw [Div.eq.Div_GetData_0.ndarray]
+  rw [ndarray_scalar]
+  rw [← Div.eq.Div_GetData_0.ndarray]
+
 
 -- created on 2025-09-24
--- updated on 2026-08-15
+-- updated on 2026-12-20

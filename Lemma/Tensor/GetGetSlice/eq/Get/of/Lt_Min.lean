@@ -38,7 +38,7 @@ private lemma main
   erw [EqUnflattenFlatten]
   erw [GetMap.eq.UFnGet.of.Lt.fin]
   congr
-  apply Eq.of.Val (b := ⟨i, by aesop⟩)
+  apply Eq.Eq_Val (b := ⟨i, by aesop⟩)
   simp
   rw [EqGetIndices.of.Lt_Min.fin]
   .

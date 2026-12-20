@@ -448,6 +448,12 @@ async function storedProofSteps(pool, module) {
 }
 
 /**
+ * Path listings show lemma modules only: a `private lemma` sublemma is stored
+ * as its own row with `meta.attributeGenerated = true` and is not listed.
+ */
+const NOT_GENERATED = "COALESCE(JSON_UNQUOTE(JSON_EXTRACT(meta, '$.attributeGenerated')), '') <> 'true'";
+
+/**
  * @param {import('mysql2/promise').Pool} pool
  * @param {number} limit
  */
@@ -455,7 +461,7 @@ async function queryMissing(pool, limit, offset) {
   const sql = `
 SELECT module
 FROM lemma
-WHERE json_length(imports) > 0 AND json_length(lemma) = 0
+WHERE json_length(imports) > 0 AND json_length(lemma) = 0 AND ${NOT_GENERATED}
 LIMIT ? OFFSET ?`;
   const [rows] = await pool.query(sql, [limit + 1, offset]);
   return pageRows(rows, limit);
@@ -475,6 +481,7 @@ WITH _t_matrix AS (
     JSON_EXTRACT(meta, '$.error'),
     '$[*]' COLUMNS (type VARCHAR(191) PATH '$.type')
   ) AS jt
+  WHERE ${NOT_GENERATED}
 )
 SELECT DISTINCT module
 FROM _t_matrix
@@ -495,8 +502,8 @@ async function queryByLike(pool, keyword, binary, limit, offset) {
   const esc = String(keyword).replace(/\\/g, '\\\\').replace(/_/g, '\\_').replace(/%/g, '\\%');
   const pattern = `%${esc}%`;
   const sql = binary
-    ? 'SELECT module FROM lemma WHERE module LIKE BINARY ? LIMIT ? OFFSET ?'
-    : 'SELECT module FROM lemma WHERE module LIKE ? LIMIT ? OFFSET ?';
+    ? `SELECT module FROM lemma WHERE module LIKE BINARY ? AND ${NOT_GENERATED} LIMIT ? OFFSET ?`
+    : `SELECT module FROM lemma WHERE module LIKE ? AND ${NOT_GENERATED} LIMIT ? OFFSET ?`;
   const [rows] = await pool.query(sql, [pattern, limit + 1, offset]);
   return pageRows(rows, limit);
 }
@@ -513,6 +520,7 @@ async function queryByRegexp(pool, pattern, binary, limit, requireImports, offse
     ? 'module REGEXP ? COLLATE utf8mb4_bin'
     : 'module REGEXP ?';
   if (requireImports) where += ' AND json_length(imports) > 0';
+  where += ` AND ${NOT_GENERATED}`;
   const sql = `SELECT module FROM lemma WHERE ${where} LIMIT ? OFFSET ?`;
   const [rows] = await pool.query(sql, [pattern, limit + 1, offset]);
   return pageRows(rows, limit);
@@ -793,7 +801,6 @@ export async function buildSearchPayload(rawDict, projectUser) {
   const MODES = new Set(['lean', 'path', 'nlp', 'latex']);
   let rawMode = String(dict.mode ?? '').trim();
   if (rawMode === 'word') rawMode = 'nlp';
-  if (rawMode === 'agent') rawMode = 'latex';
   let mode = MODES.has(rawMode) ? rawMode : '';
   if (!mode) {
     if (lean) mode = 'lean';
@@ -861,6 +868,10 @@ export async function buildSearchPayload(rawDict, projectUser) {
     regex = `\\b${regex}\\b`;
   } else if (regularExpression && regex != null) {
     // regex = regex.replace(/\\/g, '\\\\');
+  } else if (regex != null && regex.includes('.*')) {
+    // `.*` is a regex wildcard even when the browser sends no regularExpression
+    // flag (`?q=Softmax.*BandPart`). A plain dotted name such as `A.B` stays LIKE.
+    like = false;
   } else {
     like = true;
   }

@@ -1,5 +1,5 @@
 import Lemma.Bool.SEq.is.Eq
-import Lemma.Fin.Eq.of.Val
+import Lemma.Fin.Eq.Eq_Val
 import Def.Data.Tensor.Select
 import Instance.HEqual.NDArray.NDArray
 import Notation.Logic.HEqual
@@ -25,9 +25,9 @@ private lemma main
   have h_s := h_s.symm
   subst h_s
   rw [Eq.of.SEq h]
-  have h_d := Eq.of.Val h_d
+  have h_d := Eq.Eq_Val h_d
   subst h_d
-  have h_i := Eq.of.Val h_i
+  have h_i := Eq.Eq_Val h_i
   subst h_i
   rfl
 
@@ -51,9 +51,9 @@ private lemma ndarray
   have h_s := h_s.symm
   subst h_s
   rw [Eq.of.SEq h]
-  have h_d := Eq.of.Val h_d
+  have h_d := Eq.Eq_Val h_d
   subst h_d
-  have h_i := Eq.of.Val h_i
+  have h_i := Eq.Eq_Val h_i
   subst h_i
   rfl
 
