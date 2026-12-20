@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(any_eq, forall, reverse=False):
     (x, y), *limits = any_eq.of(Any[Equal])
     cond, *S[limits] = forall.of(All)

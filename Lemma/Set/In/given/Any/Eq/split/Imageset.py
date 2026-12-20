@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Set.In.Imageset.of.In, f=f)
 
-    Eq << Bool.Any.of.Any_Eq.All.subst.apply(Eq[1].reversed, Eq[-1])
+    Eq << Set.Any.All.Any_Eq.subst.apply(Eq[1].reversed, Eq[-1])
     Eq << Bool.And_And.of.And.apply(Eq[-1])
 
 
