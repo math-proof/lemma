@@ -68,7 +68,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Set.In_Icc.Is.InAdd, m)
 
-    Eq << Bool.All.of.Imp.single_variable.apply(Eq[-1])
+    Eq << Bool.All_Imp.All_Imp.apply(Eq[-1])
 
     Eq << Eq[-1].this.expr * (x[n] ** k / (Factorial(m - k) * Factorial(k)))
 

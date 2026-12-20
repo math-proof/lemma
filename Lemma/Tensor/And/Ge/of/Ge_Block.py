@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_Or_And.Imp_Or_And.of.OrAndS.apply(Eq[-1])
 
-    Eq <<= Bool.All.of.Imp.single_variable.apply(Eq[-2], simplify=None), Bool.All.of.Imp.single_variable.apply(Eq[-1], simplify=None)
+    Eq <<= Bool.All_Imp.All_Imp.apply(Eq[-2], simplify=None), Bool.All_Imp.All_Imp.apply(Eq[-1], simplify=None)
 
     Eq <<= Set.AllSDiff.of.All.apply(Eq[-2], domain=Range(0, n), simplify=None), Set.AllSDiff.of.All.apply(Eq[-1], domain=Range(n, m + n), simplify=None)
 

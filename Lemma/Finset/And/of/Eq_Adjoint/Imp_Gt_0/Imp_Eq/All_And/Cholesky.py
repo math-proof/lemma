@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[2].subs(i, t).subs(j, i)
 
-    Eq << Bool.All.of.Imp.single_variable.apply(Eq[-1], i)
+    Eq << Bool.All_Imp.All_Imp.apply(Eq[-1], i)
 
     Eq << Bool.All_And.All.All.apply(Eq[-1], Eq[-3])
 
