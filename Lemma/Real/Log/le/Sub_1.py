@@ -21,7 +21,7 @@ def prove(Eq):
 
     x0 = Symbol(domain=Interval(0, 1, left_open=True, right_open=True))
     x1 = Symbol(domain=Interval(1, oo))
-    Eq <<= Bool.All.given.Cond.subst.apply(Eq[-1], x, x0), Bool.All.given.Cond.subst.apply(Eq[-2], x, x1)
+    Eq <<= Nat.All.All.given_lt_succ.apply(Eq[-1], x, x0), Nat.All.All.given_lt_succ.apply(Eq[-2], x, x1)
 
     Eq.is_positive, Eq.is_nonpositive = Greater(Derivative[x0](Eq[-2].lhs), 0, plausible=True), LessEqual(Derivative[x1](Eq[-1].lhs), 0, plausible=True)
 

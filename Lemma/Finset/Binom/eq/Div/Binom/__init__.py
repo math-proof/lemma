@@ -29,7 +29,7 @@ def prove(Eq):
     Eq << Eq[-1].apply(Bool.Imp.All_Imp.implicit_x)
 
     n_ = Symbol('n', integer=True, positive=True)
-    Eq << Bool.All.given.Cond.subst.apply(Eq[-1], Eq[-1].variable, n_)
+    Eq << Nat.All.All.given_lt_succ.apply(Eq[-1], Eq[-1].variable, n_)
 
     Eq << Eq[-1].this.lhs.apply(Nat.Binom.eq.Div_MulFactorialS.of.Ge)
 

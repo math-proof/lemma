@@ -30,7 +30,7 @@ def prove(Eq):
     Eq << Bool.Imp.All_Imp.implicit_x.apply(Eq[1])
 
     n_ = Symbol('n', integer=True, positive=True)
-    Eq << Bool.All.given.Cond.subst.apply(Eq[-1], Eq[-1].variable, n_)
+    Eq << Nat.All.All.given_lt_succ.apply(Eq[-1], Eq[-1].variable, n_)
 
     Eq << Eq[-1].this.lhs.apply(Tensor.MatProd.eq.DotMatProd)
     Eq << Eq[-1].this.rhs.args[1].apply(Tensor.MatProd.eq.DotMatProd)
