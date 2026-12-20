@@ -89,7 +89,7 @@ def prove(Eq):
 
     Eq << Eq[-1].subs(Eq.eq_peicewise)
 
-    Eq << Bool.Imp_Or_And.Imp_Or_And.of.OrAndS.apply(Eq[-1])
+    Eq << Bool.Imp_Or_And.et.Imp_Or_And.Or_And.apply(Eq[-1])
 
     Eq << Eq[1].this.lhs.apply(Nat.ModSub.eq.Zero.of.Eq, 3)
 

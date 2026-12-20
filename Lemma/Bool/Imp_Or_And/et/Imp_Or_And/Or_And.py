@@ -43,7 +43,7 @@ def detect_nonoverlapping_conds(eqs):
         # backtracking has failed return None
         break
 
-@apply
+@apply(given=True)
 def apply(given, pivot=None):
     or_eqs = given.of(boolalg.Or)
     eqs = [[*ou.of(And)] for ou in or_eqs]
