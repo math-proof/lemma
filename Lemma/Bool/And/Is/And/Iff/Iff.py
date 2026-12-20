@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq_ab, eq_xy):
     a, b = eq_ab.of(Iff)
     x, y = eq_xy.of(Iff)

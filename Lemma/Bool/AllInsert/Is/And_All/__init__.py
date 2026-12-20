@@ -34,19 +34,19 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.simplify()
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
     Eq << Iff(All[i:{c}](x[i] > 0), x[c] > 0, plausible=True)
 
     Eq << Eq[-1].this.lhs.simplify()
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
     Eq << Iff(All[i:{d}](x[i] > 0), x[d] > 0, plausible=True)
 
     Eq << Eq[-1].this.lhs.simplify()
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
 
 if __name__ == '__main__':

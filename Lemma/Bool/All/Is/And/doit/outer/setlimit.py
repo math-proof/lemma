@@ -40,19 +40,19 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Bool.All.doit.outer.setlimit)
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
     Eq << Iff(All[j:f(i), i:{c}](x[i, j] > 0), All[j:f(c)](x[c, j] > 0), plausible=True)
 
     Eq << Eq[-1].this.lhs.apply(Bool.All.doit.outer.setlimit)
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
     Eq << Iff(All[j:f(i), i:{d}](x[i, j] > 0), All[j:f(d)](x[d, j] > 0), plausible=True)
 
     Eq << Eq[-1].this.lhs.apply(Bool.All.doit.outer.setlimit)
 
-    Eq << Bool.IffAndS.of.Iff.Iff.apply(Eq[-2], Eq[-1])
+    Eq << Bool.And.Is.And.Iff.Iff.apply(Eq[-2], Eq[-1])
 
 
 if __name__ == '__main__':
