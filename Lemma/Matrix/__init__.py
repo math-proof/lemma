@@ -44,3 +44,4 @@ from . import MulVecTRotary
 from . import MulVecRotaryGet_Get
 from . import XEqLog_Get
 from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceGetS
+from . import XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append

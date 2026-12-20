@@ -40,7 +40,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set
+    from Lemma import Tensor, Set, Matrix
 
     n, l, u = Symbol(domain=Range(2, oo))
     d_z = Symbol(integer=True, positive=True)
@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed, Eq[-4].reversed, Eq[-5].reversed)
 
-    Eq << Tensor.Softmax.eq.AddBlockS.of.Eq_SubAddBlockS__Stack_Mul_LogSumExp.biased.tf.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_def)
 
