@@ -27,7 +27,7 @@ def prove(Eq):
     f, g = Function(shape=(), integer=True)
     Eq << apply(Any[M](All[x:A](f(x) <= M)), Any[N](All[x:B](g(x) <= N)))
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All_And.All.All.given)
 
     Eq << Bool.And_And.given.And.Cond.apply(Eq[-1])
 

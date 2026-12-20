@@ -62,7 +62,7 @@ def prove(Eq):
 
     Eq << Eq.all_x.this.expr.rhs.defun()
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     P = Eq[-1].limits[0][1]
     Eq << Set.All_CupFinset.eq.Ico.apply(P)

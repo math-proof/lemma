@@ -24,7 +24,7 @@ def prove(Eq):
     f, g = Function(real=True)
     Eq << apply(ForAll[x:g(x) > 0](f(x) > 0))
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
 
 if __name__ == '__main__':

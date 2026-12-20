@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.find(Greater) * Rational(4, 3), Eq[-1].this.args[0].apply(Set.In_Ico.given.Le.Lt)
 
-    Eq <<= Bool.All_And.given.All.All.apply(Eq[-2]), Eq[-1].this.args[0].apply(Nat.Lt.given.Gt_0)
+    Eq <<= Bool.All_And.All.All.given.apply(Eq[-2]), Eq[-1].this.args[0].apply(Nat.Lt.given.Gt_0)
 
     Eq <<= Set.All.All_Or_NotIn.apply(Eq[-3]), Eq[-2].this.expr.apply(Set.In_Ico.given.Le.Lt), Bool.And_And.given.And.Cond.apply(Eq[-1])
 

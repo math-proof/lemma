@@ -18,7 +18,7 @@ def prove(Eq):
     Eq << apply(
         All[i:t](Equal(L[t, i],  (A[t, i] - L[t, :i] @ ~L[i, :i]) / L[i, i]) & Element(L[i, i], Interval.open(0, oo)) & All[j:i](Element(L[i, j], S.Complexes))))
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[1])
 
     Eq[-1], Eq.Lij_is_complex = Set.All_And_All.All_And.apply(Eq[0])
 

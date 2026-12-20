@@ -20,7 +20,7 @@ def prove(Eq):
     g, h = Function(shape=(), integer=True)
     Eq << apply(h(A, B) > 0, Any[y:B](All[x:A]((g(x, y) > 0))))
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All, simplify=None)
+    Eq << Eq[-1].this.expr.apply(Bool.All_And.All.All.given, simplify=None)
 
     Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 1, simplify=None)
 

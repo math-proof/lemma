@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.expr.rhs.definition
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Eq[-2].this.limits[0][1].definition
 

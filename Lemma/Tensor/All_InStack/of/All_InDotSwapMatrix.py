@@ -56,7 +56,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.Any_And.given.Any.All, index=-1)
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Finset.All_In.of.All_In.swapn.MatProd.apply(Eq.swap.T, n, b)
 

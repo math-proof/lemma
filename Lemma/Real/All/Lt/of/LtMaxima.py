@@ -27,7 +27,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.expr.apply(Nat.Lt.given.And)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.rhs.apply(Bool.All_And.All.All.given)
 
     Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 

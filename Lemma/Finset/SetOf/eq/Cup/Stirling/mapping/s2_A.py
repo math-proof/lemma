@@ -104,7 +104,7 @@ def prove(Eq):
 
     Eq << Eq.xi_all_is_positive.this.expr.apply(Bool.All.given.All.AllNot, cond=Equal(i, j))
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Eq[-1].apply(Set.All.All_Or_NotIn.main, simplify=None)
 
@@ -130,7 +130,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.simplify()
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << ~Eq[-1]
 

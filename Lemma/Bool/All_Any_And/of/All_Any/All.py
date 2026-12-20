@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.Any_And.given.Any.All, index=0)
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Bool.Cond.of.All.apply(Eq[-1])
 

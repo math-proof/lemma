@@ -109,7 +109,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All_And.All.All.given)
 
 
 if __name__ == '__main__':

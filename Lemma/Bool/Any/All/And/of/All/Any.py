@@ -50,7 +50,7 @@ def prove(Eq):
     f, g, h = Function(integer=True)
     Eq << apply(All[z:h(z) > y](h(y, z) > 0), Any[y:g(y) > 1, x:f(x) > 0](g(x) > 0))
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All_And.All.All.given)
 
     Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 0)
 

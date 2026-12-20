@@ -21,7 +21,7 @@ def prove(Eq):
     S = Symbol(etype=dtype.real, given=True)
     Eq << apply(All[x:S](f(x) > 0))
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1], simplify=None)
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1], simplify=None)
 
 
 

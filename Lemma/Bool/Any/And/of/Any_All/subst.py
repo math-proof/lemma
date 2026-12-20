@@ -25,7 +25,7 @@ def prove(Eq):
     f = Function(integer=True)
     Eq << apply(Any[C](All[x:A](f(x, C) > 0)), x, x0)
 
-    Eq << Eq[-1].this.expr.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.expr.apply(Bool.All_And.All.All.given)
 
     Eq << Eq[-1].this.find(Or).apply(Bool.Or.Cond, 1)
 

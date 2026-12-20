@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Set.All_And_All.All_And)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.All_And.given.All.All)
+    Eq << Eq[-1].this.rhs.apply(Bool.All_And.All.All.given)
 
 
 if __name__ == '__main__':

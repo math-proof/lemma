@@ -59,7 +59,7 @@ def prove(Eq):
 
     Eq << Eq.mapping_quote.this.expr.apply(Tensor.Slice.given.Slice.Eq.Lt)
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.mapping)
 

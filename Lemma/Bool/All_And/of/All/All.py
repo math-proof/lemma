@@ -20,7 +20,7 @@ def prove(Eq):
     f, g = Function(integer=True)
     Eq << apply(All[e:A](f(e) > 0), All[e:B](g(e) > 0))
 
-    Eq << Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq << Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Set.All.given.AllUnion.apply(Eq[-2], A)
 

@@ -26,7 +26,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].subs(Eq.eq_max), Eq[-3].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (m + y) / 2), Eq[-1].this.find(NotElement).apply(Set.NotIn_Icc.given.OrLtS)
 
-    Eq <<= Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (m + M) / 2), Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq <<= Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (m + M) / 2), Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq <<= Bool.And_And.given.And.Cond.apply(Eq[-3]), Bool.Imp.All_Imp.apply(Eq[-2]), Bool.Imp.All_Imp.apply(Eq[-1])
 

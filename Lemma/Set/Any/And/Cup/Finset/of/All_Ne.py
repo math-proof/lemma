@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Eq.all_gt.this.expr.apply(Nat.Gt.given.And)
 
-    Eq.all_ne_piece, Eq.all_ge = Bool.All_And.given.All.All.apply(Eq[-1])
+    Eq.all_ne_piece, Eq.all_ge = Bool.All_And.All.All.given.apply(Eq[-1])
 
     Eq << Bool.Imp.All_Imp.apply(Eq.all_ne_piece)
 
