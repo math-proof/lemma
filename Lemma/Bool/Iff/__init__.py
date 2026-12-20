@@ -25,3 +25,4 @@ from . import contraposition
 from . import Eq_ToNat
 del Iff
 from . import Iff
+from . import main

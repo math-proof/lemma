@@ -16,7 +16,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.rhs.apply(Bool.Imp.Imp.given.Iff)
+    Eq << Eq[-2].this.rhs.apply(Bool.Iff.main)
 
     Eq << Eq[-1].this.lhs.apply(Bool.Iff)
 

@@ -44,6 +44,4 @@ if __name__ == '__main__':
 # created on 2018-02-01
 # updated on 2022-01-27
 
-del given
-from . import given
 from . import of

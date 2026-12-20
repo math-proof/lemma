@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(is_imply_P, is_imply_Q):
     p, q = is_imply_P.of(Imply)
     S[q], S[p] = is_imply_Q.of(Imply)
