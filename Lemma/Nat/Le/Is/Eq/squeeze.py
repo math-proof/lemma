@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.apply(Bool.Imp.Is.Or_Not)
 
-    Eq << Eq[-1].apply(Bool.ImpNot.given.Or)
+    Eq << Eq[-1].apply(Bool.OrNot.ImpNot.main)
 
 
 if __name__ == '__main__':

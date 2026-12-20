@@ -32,7 +32,6 @@ from . import OrAnyS
 from . import Any_AndEq
 from . import EqSum
 from . import IffImpSAndEq
-from . import ImpNot
 from . import Or_AndNot
 from . import All_Any_All_And
 from . import Any
