@@ -30,7 +30,7 @@ def prove(Eq):
     Eq[-1].this.lhs.args[0].apply(Set.All_In.of.In_Cap)
 
     Eq <<= Eq[-2].this.rhs.apply(Bool.All_And.All.All.setof), \
-    Eq[-1].this.lhs.apply(Bool.All_And.of.All.All)
+    Eq[-1].this.lhs.apply(Bool.All_And.All.All)
 
     Eq <<= Eq[-2].this.lhs.apply(Set.All_In.of.In_Cap), \
     Eq[-1].this.rhs.apply(Set.In_Cap.given.All_In)

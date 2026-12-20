@@ -70,7 +70,7 @@ def prove(Eq):
 
     Eq << Eq.Ati_def.this.find(MatMul).apply(Tensor.Dot.eq.Sum_MulGetS)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq.Lij_conj_is_complex, Eq[3])
+    Eq << Bool.All_And.All.All.apply(Eq.Lij_conj_is_complex, Eq[3])
 
     Eq << Eq[-1].this.apply(Bool.All.limits.separate, simplify=None)
 
@@ -84,7 +84,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Sum).apply(Tensor.Sum.eq.Dot)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq.Ati_def, Eq[-1])
+    Eq << Bool.All_And.All.All.apply(Eq.Ati_def, Eq[-1])
 
     Eq << Eq[-1].this.expr.apply(Set.EqAdd.of.IsComplex.Eq)
 
@@ -92,7 +92,7 @@ def prove(Eq):
 
     Eq << Eq.Lii_is_positive.this.expr.apply(Set.EqConj.of.IsReal, reverse=True)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[-1], Eq[-2])
+    Eq << Bool.All_And.All.All.apply(Eq[-1], Eq[-2])
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, swap=True)
 

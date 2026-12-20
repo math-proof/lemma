@@ -217,8 +217,10 @@ class Inference:
             i, type = inference_type(token)
             if type == 'of':
                 split = split_and(axiom)
-            elif type == 'Is' or axiom.__name__.split(sep='.', maxsplit=3)[2] == 'And':
+            elif len(token) > 2 and token[2] == 'And':
                 split = False
+            elif type == 'Is':
+                split = split_and(axiom)
                 
             if split: 
                 _args = []

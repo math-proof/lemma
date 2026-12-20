@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].simplify()
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[-2], Eq[-3])
+    Eq << Bool.All_And.All.All.apply(Eq[-2], Eq[-3])
 
     Eq << Finset.All_In.of.Eq.All_In.swap2.apply(Eq[1], Eq[-1])
 

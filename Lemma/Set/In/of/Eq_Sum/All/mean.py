@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Bool.Imp.fold, 0, swap=True)
 
-    Eq << Eq[-1].this.find(All & All).apply(Bool.All_And.of.All.All)
+    Eq << Eq[-1].this.find(All & All).apply(Bool.All_And.All.All)
 
     Eq << Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
 

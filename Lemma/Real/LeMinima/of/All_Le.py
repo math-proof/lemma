@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Real.All_LeMinima.apply(Eq[1].lhs)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[0], Eq[2])
+    Eq << Bool.All_And.All.All.apply(Eq[0], Eq[2])
 
     Eq << Eq[-1].this.expr.apply(Nat.Le.of.Le.Le)
 

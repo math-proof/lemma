@@ -41,13 +41,13 @@ def prove(Eq):
 
     Eq.Aij_def, Eq.Lij_is_complex = Set.All_And_All.All_And.apply(Eq[-1])
 
-    Eq << Bool.All_And.of.All.All.apply(Eq.Lii_is_positive, Eq.Lij_is_complex)
+    Eq << Bool.All_And.All.All.apply(Eq.Lii_is_positive, Eq.Lij_is_complex)
 
     Eq << Eq[2].subs(i, t).subs(j, i)
 
     Eq << Bool.All.of.Imp.single_variable.apply(Eq[-1], i)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[-1], Eq[-3])
+    Eq << Bool.All_And.All.All.apply(Eq[-1], Eq[-3])
 
     Eq << Finset.All.And.of.All_And.Cholesky.real.apply(Eq[-1])
 

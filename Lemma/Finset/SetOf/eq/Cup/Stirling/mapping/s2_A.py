@@ -96,7 +96,7 @@ def prove(Eq):
 
     Eq.xj_is_positive = Eq[-1].subs(Eq[-4].reversed)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq.x_abs_positive_s1, Eq[-3].reversed)
+    Eq << Bool.All_And.All.All.apply(Eq.x_abs_positive_s1, Eq[-3].reversed)
 
     Eq.xi_is_positive = Eq[-1].this.expr.apply(Bool.Cond.of.Eq.Cond)
 

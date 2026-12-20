@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << ~Eq[-1]
 
-    Eq << Eq[-1].apply(Bool.All_And.of.All.All)
+    Eq << Eq[-1].apply(Bool.All_And.All.All)
 
     Eq << ~Eq[-1]
 

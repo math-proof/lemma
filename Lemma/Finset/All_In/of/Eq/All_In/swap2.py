@@ -46,7 +46,7 @@ def prove(Eq):
 
     Eq << Set.All.All.apply(Eq[-1], (Eq[-1].limits[0].args[1].args[1].arg,))
 
-    Eq << Bool.All_And.of.All.All.apply(Eq.final_statement, Eq[-1])
+    Eq << Bool.All_And.All.All.apply(Eq.final_statement, Eq[-1])
 
     Eq.i_complement = Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 

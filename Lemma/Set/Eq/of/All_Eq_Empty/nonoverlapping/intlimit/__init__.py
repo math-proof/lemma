@@ -43,11 +43,11 @@ def prove(Eq):
 
     Eq << Eq.yi_definition.reversed
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[0], Eq[-1], simplify=None)
+    Eq << Bool.All_And.All.All.apply(Eq[0], Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 
-    Eq << Bool.All_And.of.All.All.apply(Eq[-1], Eq[-3].limits_subs(i, j), simplify=None)
+    Eq << Bool.All_And.All.All.apply(Eq[-1], Eq[-3].limits_subs(i, j), simplify=None)
 
     Eq.nonoverlapping = Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq)
 
