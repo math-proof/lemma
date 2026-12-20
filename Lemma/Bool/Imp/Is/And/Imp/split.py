@@ -17,7 +17,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.And.Imp.of.Imp.split, cond=Eq[0].find(Greater))
+    Eq << Eq[-2].this.lhs.apply(Bool.ImpAnd.et.ImpAnd_Not.imp_of_and_not_split, cond=Eq[0].find(Greater))
 
     Eq << Eq[-1].this.rhs.apply(Bool.Imp.ImpAnd_Not.ImpAnd, cond=Eq[0].find(Greater))
 

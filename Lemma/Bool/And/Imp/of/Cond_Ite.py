@@ -23,7 +23,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.of.Imp_Ite.apply(Eq[-2])
 
-    Eq.former, Eq.latter = Bool.And.Imp.of.Imp.split.apply(Eq[-1], cond=Eq[0].find(ExprCondPair[2]).cond)
+    Eq.former, Eq.latter = Bool.ImpAnd.et.ImpAnd_Not.imp_of_and_not_split.apply(Eq[-1], cond=Eq[0].find(ExprCondPair[2]).cond)
 
     Eq << Bool.Imp.of.Imp_Ite.apply(Eq.former)
 
