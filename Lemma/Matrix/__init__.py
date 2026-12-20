@@ -21,7 +21,6 @@ from . import MulT_Rotary
 from . import DotSoftmaxAdd_Mul_Infty
 from . import MulSoftmaxDivMul_T_Sqrt
 from . import MulTRotary
-from . import XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS
 from . import XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice
 from . import XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add
 from . import BandPart
@@ -44,3 +43,4 @@ from . import XEqGetDotGetSoftmaxAddGetDot_AddTS_Slice0MulSubBandPart_Sub_1
 from . import MulVecTRotary
 from . import MulVecRotaryGet_Get
 from . import XEqLog_Get
+from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceGetS

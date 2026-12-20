@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq << ζ.this.definition
 
-    Eq << Matrix.XEqMulSoftmaxAdd_MulSub_1Infty_Stack_DivVecMulGetS_SliceGetS.apply(*Eq[-2:], Q, K, V)
+    Eq << Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceGetS.apply(*Eq[-2:], Q, K, V)
 
     Eq << Eq[1].this.rhs().expr.defun()
 
