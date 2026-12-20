@@ -34,13 +34,13 @@ def prove(Eq):
 
     Eq.is_real, Eq.is_not_real = Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=Element(Limit[x:x0 - S.Infinitesimal](f(x)), Reals))
 
-    Eq << Bool.Imp.given.And.Imp.invert.apply(Eq.is_real, cond=Eq[1])
+    Eq << Bool.Imp.OrNot.ImpAnd.apply(Eq.is_real, cond=Eq[1])
 
     Eq << Bool.Or.Cond.apply(Eq[-1], -1)
 
     Eq << Eq[-2].this.lhs.apply(Real.Ge_0.Lim.of.IsReal.All_Ge.one_sided)
 
-    Eq.infer, Eq.le_infinity = Bool.Imp.given.And.Imp.invert.apply(Eq.is_not_real, cond=Eq[0])
+    Eq.infer, Eq.le_infinity = Bool.Imp.OrNot.ImpAnd.apply(Eq.is_not_real, cond=Eq[0])
 
     Eq << Eq[0].simplify()
 
@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Bool.Any_And.Any.All.apply(*Eq[-2:])
 
-    Eq << Bool.Imp.given.And.Imp.invert.apply(Eq.infer, cond=Eq.ne_infinity)
+    Eq << Bool.Imp.OrNot.ImpAnd.apply(Eq.infer, cond=Eq.ne_infinity)
 
     Eq << Eq[-1].this.lhs.apply(Set.In_SDiff.of.In.Ne)
 

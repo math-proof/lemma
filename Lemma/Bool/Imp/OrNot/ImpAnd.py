@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, *, cond=None):
     if cond.is_Inference:
         cond = cond.cond

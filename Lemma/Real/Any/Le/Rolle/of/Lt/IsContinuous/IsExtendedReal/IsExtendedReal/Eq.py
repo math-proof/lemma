@@ -78,7 +78,7 @@ def prove(Eq):
 
     Eq <<= Eq[1] & Eq[2] & Eq[3]
 
-    Eq <<= Bool.Imp.given.And.Imp.invert.apply(Eq[-3], cond=Eq[-1]), Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
+    Eq <<= Bool.Imp.OrNot.ImpAnd.apply(Eq[-3], cond=Eq[-1]), Bool.Imp.OrNot.ImpAnd.apply(Eq[-2], cond=Eq[-1])
 
     Eq <<= Bool.Or.Cond.apply(Eq[-3], 0), Bool.Or.Cond.apply(Eq[-1], 0)
 

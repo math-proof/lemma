@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << GreaterEqual(t, 0, plausible=True)
 
-    Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-2], cond=Eq[-1])
+    Eq << Bool.Imp.OrNot.ImpAnd.apply(Eq[-2], cond=Eq[-1])
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 

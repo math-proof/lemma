@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.ImpAnd_Not.ImpAnd.apply(Eq[3], cond=x > S.Pi / 2)
 
-    Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-1], cond=x >= 0)
+    Eq << Bool.Imp.OrNot.ImpAnd.apply(Eq[-1], cond=x >= 0)
 
     Eq << Eq[-1].this.lhs.apply(Set.In_Icc.of.Le.Le)
 

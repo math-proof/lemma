@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.apply(Eq[-1], cond=a > 0)
 
-    Eq << Bool.Imp.given.And.Imp.invert.apply(Eq[-1], cond=a < 0)
+    Eq << Bool.Imp.OrNot.ImpAnd.apply(Eq[-1], cond=a < 0)
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[1], Eq[-3]), Bool.And_Imp.given.And_ImpAnd.apply(Eq[1], Eq[-1])
 
