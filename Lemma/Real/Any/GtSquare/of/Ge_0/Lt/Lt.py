@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Gt.of.Gt.Lt)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq.contains)
+    Eq << Bool.Imp.Cond.main.apply(Eq.contains)
 
     Eq << Set.In.Icc.of.Lt.average.apply(Eq[1])
 
@@ -76,7 +76,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Bool.Imp.given.Cond.apply(Eq[-2])
+    Eq <<= Bool.Imp.Cond.main.apply(Eq[-2])
 
     Eq <<= Eq[-1].this.lhs.apply(Real.GeSqrt_0)
 

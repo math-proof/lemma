@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.rhs.apply(Nat.GeMin.given.And.Ge), Eq[-1].this.rhs.apply(Nat.Eq_Max.given.Ge)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-2])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-2])
 
     Eq << Eq[-1].this.lhs.apply(Nat.EqMin.of.Lt)
 

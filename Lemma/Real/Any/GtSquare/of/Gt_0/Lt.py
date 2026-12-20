@@ -38,7 +38,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Set.In_Ico.given.Le.Lt)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Eq[0].reversed
 

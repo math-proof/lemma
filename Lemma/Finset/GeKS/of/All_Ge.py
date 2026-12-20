@@ -32,7 +32,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(K).defun()
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Bool.Cond.of.All.subst.apply(Eq[0], i, 1)
 

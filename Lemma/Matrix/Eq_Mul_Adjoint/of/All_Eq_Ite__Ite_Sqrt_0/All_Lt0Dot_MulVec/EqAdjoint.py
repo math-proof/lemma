@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq.eq_infer)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq <<= Bool.All.given.All.limits.domain_defined.apply(Eq[-3]), Bool.All.given.All.limits.domain_defined.apply(Eq[-2])
 

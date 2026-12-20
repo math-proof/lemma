@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq << Bool.FunctionEq.FunctionEq.apply(Eq[-2])
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << -Set.LtSquare.of.In.apply(Eq.y_contains) + 1
 

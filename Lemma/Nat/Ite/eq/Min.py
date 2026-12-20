@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Nat.Eq_Min.given.Le)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Bool.BFn_Ite.given.OrAndS.apply(Eq[-1])
 

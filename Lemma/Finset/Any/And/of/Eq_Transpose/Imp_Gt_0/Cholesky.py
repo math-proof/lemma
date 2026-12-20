@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq <<= Bool.All.given.All.limits.domain_defined.apply(Eq[-2]), Eq[-1].this.rhs.simplify()
 
-    Eq <<= Eq[-2].this(i).find(Min).simplify(), Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq <<= Eq[-2].this(i).find(Min).simplify(), Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq <<= Eq[-2].this(j).expr.args[1].args[0].apply(Tensor.SEq_Append, i + 1), Eq[-1].this(i).apply(Tensor.Any.limits.pop.Slice)
 

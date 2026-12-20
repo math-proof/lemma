@@ -40,7 +40,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.lhs.apply(Nat.Gt.of.Lt.Gt, ret=1), Eq[-1].this.rhs.apply(Set.In.given.And.strengthen, lower=M, strict=True)
 
-    Eq <<= Eq[-2].this.lhs.apply(Nat.GtAdd.of.Gt.Gt), Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.apply(Nat.GtAdd.of.Gt.Gt), Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Eq[-1] + (m - M)
 

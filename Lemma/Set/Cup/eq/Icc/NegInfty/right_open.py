@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.lhs.apply(Bool.Any_And_And.Any, simplify=None), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Eq[-3].this.lhs.find(Element).apply(Set.Le.of.In_Ico), Eq[-1].this.rhs.apply(Set.In_Ico.given.Ge.Le_Sub_1), Bool.Imp.given.Cond.apply(Eq[-2])
+    Eq <<= Eq[-3].this.lhs.find(Element).apply(Set.Le.of.In_Ico), Eq[-1].this.rhs.apply(Set.In_Ico.given.Ge.Le_Sub_1), Bool.Imp.Cond.main.apply(Eq[-2])
 
     Eq <<= Eq[-3].this.lhs.expr.apply(Nat.LtAdd.of.Le.Lt), Eq[-2].this.rhs.apply(Nat.Ge.transport, lhs=0), Set.In_Ico.given.Le.Lt.apply(Eq[-1])
 

@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq.infer_is_empty = Eq[-2].this.apply(Bool.Imp.Is.ImpNotS)
 

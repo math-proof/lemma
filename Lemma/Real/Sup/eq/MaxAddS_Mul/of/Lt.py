@@ -30,7 +30,7 @@ def prove(Eq):
 
     Eq <<= Bool.And_Imp.given.And_ImpAnd.apply(Eq[0], Eq[-2]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
-    Eq <<= Eq[-2].this.lhs.apply(Real.Sup.eq.MaxAddS_Mul.of.Lt_0.Lt, a * x + b, x), Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq <<= Eq[-2].this.lhs.apply(Real.Sup.eq.MaxAddS_Mul.of.Lt_0.Lt, a * x + b, x), Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq <<= Eq[-1].this.find(Sup).simplify()
 

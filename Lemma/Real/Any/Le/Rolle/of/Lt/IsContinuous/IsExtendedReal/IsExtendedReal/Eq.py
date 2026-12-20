@@ -158,7 +158,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Bool.Cond.of.All.subst, x, (a + b) / 2)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Set.In.Icc.of.Lt.average.apply(Eq[0])
 

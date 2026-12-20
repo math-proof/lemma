@@ -61,13 +61,13 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-3]), Eq[-2].this.rhs.apply(Set.In.given.And.strengthen, M, strict=True), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Eq[-4].this.rhs * 2, Eq[-5].this.rhs * 2, Bool.Imp.given.Cond.apply(Eq[-3]), Eq[-1].this.lhs.apply(Real.GtSqrt.of.Gt), Eq[-2].this.rhs.apply(Nat.Add.gt.Zero.given.And.Gt_0, 1)
+    Eq <<= Eq[-4].this.rhs * 2, Eq[-5].this.rhs * 2, Bool.Imp.Cond.main.apply(Eq[-3]), Eq[-1].this.lhs.apply(Real.GtSqrt.of.Gt), Eq[-2].this.rhs.apply(Nat.Add.gt.Zero.given.And.Gt_0, 1)
 
     Eq << Eq[-3] + (m - M)
 
     Eq <<= Eq[-5].this.lhs.apply(Real.GtSqrt.of.Gt), Eq[-4].this.rhs.apply(Nat.Add.gt.Zero.given.And), Eq[-2].subs(Eq.eq_abs_M), Bool.Imp_And.Imp.Imp.apply(Eq[-1])
 
-    Eq <<= Eq[-5].subs(Eq.eq_abs_m), Eq[-4].this.lhs.apply(Nat.Gt_Sub_1.of.Gt, lower=0), Eq[-3].this.rhs.apply(Int.GtAdd.Is.Gt_Sub, lhs=slice(1, None)), Bool.Imp.given.Cond.apply(Eq[-2]), Eq[-1].this.lhs.apply(Nat.Gt_Sub_1.of.Gt, lower=0)
+    Eq <<= Eq[-5].subs(Eq.eq_abs_m), Eq[-4].this.lhs.apply(Nat.Gt_Sub_1.of.Gt, lower=0), Eq[-3].this.rhs.apply(Int.GtAdd.Is.Gt_Sub, lhs=slice(1, None)), Bool.Imp.Cond.main.apply(Eq[-2]), Eq[-1].this.lhs.apply(Nat.Gt_Sub_1.of.Gt, lower=0)
 
     Eq << Eq[-4].this.lhs.apply(Nat.Gt_0.of.Gt)
 
@@ -75,9 +75,9 @@ def prove(Eq):
 
     Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-3]), Eq[-2].this.rhs.apply(Nat.Gt.given.And.strengthen, M, strict=True)
 
-    Eq <<= Bool.Imp.given.Cond.apply(Eq[-2]), Eq[-3].this.rhs / 3, Eq[-1].this.lhs.apply(Nat.Ge.of.Gt)
+    Eq <<= Bool.Imp.Cond.main.apply(Eq[-2]), Eq[-3].this.rhs / 3, Eq[-1].this.lhs.apply(Nat.Ge.of.Gt)
 
-    Eq << Bool.Imp.given.Cond.apply(Eq[-1])
+    Eq << Bool.Imp.Cond.main.apply(Eq[-1])
 
     Eq << Eq[-1] * 2 - M
 
