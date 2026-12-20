@@ -30,13 +30,13 @@ def prove(Eq):
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq[-1], Eq.given_i)
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], index=-1)
+    Eq << Bool.All.All_And.apply(Eq[-1], index=-1)
 
     Eq << Set.Or_NotIn.All.OfImp.apply(Eq.given_i, x, Eq[-1].expr.lhs)
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq[-2], Eq[-1])
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], index=1)
+    Eq << Bool.All.All_And.apply(Eq[-1], index=1)
 
     Eq.final_statement = Set.All.All.apply(Eq[-1], (i_,), (j_,))
 

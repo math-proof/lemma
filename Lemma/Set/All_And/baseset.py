@@ -21,7 +21,7 @@ def prove(Eq):
     P = Symbol(conditionset(x[:n], f(x[:n]) > 0, CartesianSpace(Range(m), n)))
     Eq << apply(P)
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1])
+    Eq << Bool.All.All_And.apply(Eq[-1])
 
     Eq << All[x[:n]:P](Element(x[:n], P), plausible=True)
 

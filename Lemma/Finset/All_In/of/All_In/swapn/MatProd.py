@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq.hypothesis
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], 1)
+    Eq << Bool.All.All_And.apply(Eq[-1], 1)
 
     Eq << Eq[-1].subs(Eq[1].reversed)
 

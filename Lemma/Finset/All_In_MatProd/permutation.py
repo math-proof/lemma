@@ -44,7 +44,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[2]
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], 1)
+    Eq << Bool.All.All_And.apply(Eq[-1], 1)
 
     Eq << Imply(Eq[2], Eq.induct, plausible=True)
 

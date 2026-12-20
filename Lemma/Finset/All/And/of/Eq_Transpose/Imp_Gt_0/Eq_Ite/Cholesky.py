@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq.gt_zero, Eq.Atj_def_and_Ltj_is_real = Finset.And.of.Eq_Transpose.Imp_Gt_0.Imp_Eq.All_And.Cholesky.apply(Eq[0], Eq[1], Eq[-1], Eq.hypothesis)
 
-    Eq << Bool.All.of.All_And.apply(Eq.Atj_def_and_Ltj_is_real, 1)
+    Eq << Bool.All.All_And.apply(Eq.Atj_def_and_Ltj_is_real, 1)
 
     Eq << Eq[-1].this.expr.apply(Set.IsNotNegative.Square.of.IsReal)
 

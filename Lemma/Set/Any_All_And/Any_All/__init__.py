@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.of.All.Cond.apply(Eq[0], Eq[-1], simplify=None)
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], 1)
+    Eq << Bool.All.All_And.apply(Eq[-1], 1)
 
     Eq << ~Eq[-1]
 

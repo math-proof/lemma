@@ -22,9 +22,9 @@ def prove(Eq):
     f = Function(shape=(), real=True)
     Eq << apply(All[x:a:b]((x <= c) & (f(x) >= d)))
 
-    Eq << Bool.All.of.All_And.apply(Eq[0], 0)
+    Eq << Bool.All.All_And.apply(Eq[0], 0)
 
-    Eq << Bool.All.of.All_And.apply(Eq[0], 1)
+    Eq << Bool.All.All_And.apply(Eq[0], 1)
 
 
 

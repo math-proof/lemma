@@ -28,11 +28,11 @@ def prove(Eq):
     Eq.s1_quote_definition = Set.All_CupFinset.eq.Ico.apply(s1_quote)
 
     i = Eq[0].lhs.indices[0]
-    Eq.x_abs_positive_s1 = Bool.All.of.All_And.apply(Eq.s1_quote_definition)
+    Eq.x_abs_positive_s1 = Bool.All.All_And.apply(Eq.s1_quote_definition)
 
-    Eq.x_abs_sum_s1 = Bool.All.of.All_And.apply(Eq.s1_quote_definition, 1)
+    Eq.x_abs_sum_s1 = Bool.All.All_And.apply(Eq.s1_quote_definition, 1)
 
-    Eq.x_Union_s1 = Bool.All.of.All_And.apply(Eq.s1_quote_definition, 2)
+    Eq.x_Union_s1 = Bool.All.All_And.apply(Eq.s1_quote_definition, 2)
 
     j = Symbol(domain=Range(k + 1))
     Eq << Set.Cup.of.All_Eq.fin.apply(Eq[0], (i, 0, k + 1))

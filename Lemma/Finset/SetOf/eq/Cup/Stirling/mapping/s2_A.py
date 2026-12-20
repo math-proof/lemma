@@ -39,11 +39,11 @@ def prove(Eq):
     i = Eq[1].lhs.indices[0]
     x_slice = Eq[-1].limits[0][0]
     x = x_slice.base
-    Eq.x_abs_positive_s1 = Bool.All.of.All_And.apply(Eq[-1])
+    Eq.x_abs_positive_s1 = Bool.All.All_And.apply(Eq[-1])
 
-    Eq.x_abs_sum_s1 = Bool.All.of.All_And.apply(Eq[-1], 1)
+    Eq.x_abs_sum_s1 = Bool.All.All_And.apply(Eq[-1], 1)
 
-    Eq.x_union_s1 = Bool.All.of.All_And.apply(Eq[-1], 2)
+    Eq.x_union_s1 = Bool.All.All_And.apply(Eq[-1], 2)
 
     j = Symbol(domain=Range(k + 1))
     x_quote = Eq[1].lhs.base

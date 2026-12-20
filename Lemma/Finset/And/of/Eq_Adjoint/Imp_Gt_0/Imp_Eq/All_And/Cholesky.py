@@ -83,7 +83,7 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Sum[2]).apply(Finset.Sum.limits.swap.intlimit)
 
     # converting all A expression to L expression: A[i, j] = L[i, j] + .... if i < j
-    Eq << Bool.All.of.All_And.apply(Eq[5]).limits_subs(j, i)
+    Eq << Bool.All.All_And.apply(Eq[5]).limits_subs(j, i)
 
     Eq << Bool.All.All.All_Eq.apply(Eq[-1], Eq[-2])
 

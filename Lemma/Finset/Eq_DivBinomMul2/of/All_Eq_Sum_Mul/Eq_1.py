@@ -122,7 +122,7 @@ def prove(Eq):
 
     Eq <<= Eq.all_ne & Eq[-1]
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], index=0)
+    Eq << Bool.All.All_And.apply(Eq[-1], index=0)
 
     Eq << Set.Or_NotIn.All.apply(Eq[-1])
 

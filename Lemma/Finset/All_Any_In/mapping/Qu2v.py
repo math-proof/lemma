@@ -22,7 +22,7 @@ def prove(Eq):
     Q = Eq[2].lhs.base
     Eq << Set.All_CupFinset.eq.Ico.apply(Q[u])
 
-    Eq << Bool.All.of.All_And.apply(Eq[-1], 1)
+    Eq << Bool.All.All_And.apply(Eq[-1], 1)
 
     Eq.x_j_equality = Eq[-1].this.expr.apply(Finset.Any.Eq.of.Eq.index, v)
 
