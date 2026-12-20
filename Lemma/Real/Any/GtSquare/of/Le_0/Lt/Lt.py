@@ -15,7 +15,7 @@ def apply(M_is_nonpositive, lt_mM, lt, x=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Set
 
     m, M, U = Symbol(real=True, given=True)
     Eq << apply(M <= 0, m < M, U < m ** 2)
@@ -27,7 +27,7 @@ def prove(Eq):
     Eq << Real.Any.GtSquare.of.Ge_0.Lt.Lt.apply(Eq[-2], Eq[-1], Eq[2])
 
     x = Eq[-1].variable
-    Eq << Bool.Any.of.Any.limits.subst.Neg.real.apply(Eq[-1], x, -x)
+    Eq << Set.Any.Any.real.apply(Eq[-1], x, -x)
 
 
 if __name__ == '__main__':
