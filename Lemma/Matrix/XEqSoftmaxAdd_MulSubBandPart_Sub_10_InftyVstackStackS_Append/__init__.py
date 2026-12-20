@@ -140,3 +140,4 @@ if __name__ == '__main__':
     run()
 # created on 2021-12-29
 # updated on 2022-03-29
+from . import log_sum_exp_tf
