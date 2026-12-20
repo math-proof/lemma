@@ -1,36 +1,36 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
-    (((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (A[i + l, i + 1:i + l + 1], (S[i], S[0], (n, S[l])))), (A[i, relu(i - l + 1):i + 1], (S[i], S[0], S[n]))), z = \
+    (((((A, i), (S[0], S[i + 1])), (S[i], S[0], l)), (S[A[i + l - 1, i:i + l]], (S[i], S[0], (n, S[l])))), (S[A[i, relu(i - l + 1):i + 1]], (S[i], S[0], S[n]))), z = \
     eq.of(Equal[
         BlockMatrix[
             Stack[BlockMatrix[
                 Zeros,
                 Exp[Sliced[Indexed]]],
-                ],
-            Stack[Exp, Tuple[Expr - Expr]]] / Stack[Ones * ReducedSum[Exp]]])
+                Tuple[Expr - 1]],
+            Stack[Exp, Tuple[Expr + 1 - Expr]]] / Stack[Ones * ReducedSum[Exp]]])
 
     assert n >= 2 and l >= 2 and l <= n
 
     return Equal(softmax(A + (BandPart[l - 1, 0](Ones(n, n)) - 1) * oo), BlockMatrix(
-        Stack[i:l](BlockMatrix(z[i, l - i - 1:], Zeros(n - 1 - i))),
-        Stack[i:n - l](BlockMatrix(Zeros(i + 1), z[i + l], Zeros(n - 1 - i - l)))))
+        Stack[i:l - 1](BlockMatrix(z[i, l - 1 - i:], Zeros(n - 1 - i))),
+        Stack[i:n - l + 1](BlockMatrix(Zeros(i), z[i + l - 1], Zeros(n - i - l)))))
 
 
 @prove
 def prove(Eq):
     from Lemma import Tensor, Set, Bool, Nat, Vector, Int, Matrix
-    from sympy import Min
+
     n = Symbol(domain=Range(2, oo))
     l = Symbol(domain=Range(2, n + 1))
     A = Symbol(shape=(n, n), real=True)
     i = Symbol(integer=True)
     z = Symbol(shape=(n, l), real=True)
     Eq << apply(Equal(z, BlockMatrix(
-            Stack[i:l](BlockMatrix(Zeros(l - i - 1), Exp(A[i, :i + 1]))),
-            Stack[i:n - l](Exp(A[i + l, i + 1:i + l + 1]))) / Stack[i:n](Ones(l) * ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1])))))
+            Stack[i:l - 1](BlockMatrix(Zeros(l - i - 1), Exp(A[i, :i + 1]))),
+            Stack[i:n - l + 1](Exp(A[i + l - 1, i:i + l]))) / Stack[i:n](Ones(l) * ReducedSum(Exp(A[i, relu(i + 1 - l):i + 1])))))
 
     i = Eq[1].find(Stack).variable
     Ξ = Symbol(Eq[1].find(BandPart))
@@ -120,7 +120,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.find(Symbol < Symbol + 1).apply(Nat.Lt.Is.Le.strengthen)
 
-    Eq << Eq[-1].this(i, j).find(And).apply(Set.Or.Or.Is.sub.In.Ico.BandPart.lower)
+    Eq << Eq[-1].this(i, j).find(And).apply(Set.OrLe.Or.Is.In_Ico.BandPart.lower.offset)
 
     Eq << Eq[-1].this.find(Element).apply(Set.In_Icc.Is.InNeg)
 
@@ -135,10 +135,8 @@ def prove(Eq):
 
 
 
+
 if __name__ == '__main__':
     run()
-# created on 2022-03-17
-
-
-
-from . import tf
+# created on 2021-12-29
+# updated on 2022-03-29
