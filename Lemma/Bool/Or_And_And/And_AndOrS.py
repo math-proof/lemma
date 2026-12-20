@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(self, *, cond=None):
     cond=sympify(cond)
 

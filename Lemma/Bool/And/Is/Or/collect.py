@@ -31,7 +31,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Bool.Or.et.Or.OrAnd.AndOrS, cond=p, split=False)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.And.given.Or.collect, cond=p)
+    Eq << Eq[-1].this.rhs.apply(Bool.Or_And_And.And_AndOrS, cond=p)
 
 
 

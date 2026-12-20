@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.lhs.apply(Bool.And.of.And.collect, cond=c < d)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.And.given.Or.collect, cond=c < d)
+    Eq << Eq[-1].this.rhs.apply(Bool.Or_And_And.And_AndOrS, cond=c < d)
 
 
 if __name__ == '__main__':
