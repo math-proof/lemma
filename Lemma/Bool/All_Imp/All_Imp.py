@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, wrt=None):
     cond, q = given.of(Imply)
     if wrt is None:

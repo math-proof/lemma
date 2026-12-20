@@ -28,9 +28,9 @@ def prove(Eq):
 
     Eq << Eq[0].this.apply(Bool.Imp.fold, index=1)
 
-    Eq << Bool.All.of.Imp.single_variable.apply(Eq[-1])
+    Eq << Bool.All_Imp.All_Imp.apply(Eq[-1])
 
-    Eq << Eq[-1].this.expr.apply(Bool.All.of.Imp.single_variable)
+    Eq << Eq[-1].this.expr.apply(Bool.All_Imp.All_Imp)
 
 
 if __name__ == '__main__':
