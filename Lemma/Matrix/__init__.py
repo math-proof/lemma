@@ -46,3 +46,4 @@ from . import XEqLog_Get
 from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceGetS
 from . import XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append
 from . import XEqSoftmaxAdd_MulSubBandPart_Sub_10_InftyVstackStackS_Append
+from . import XEqSoftmaxAddAddMul_T_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append
