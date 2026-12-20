@@ -19,7 +19,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.Imp.ImpNot.domain_defined.apply(Eq[0])
 
-    Eq << Bool.ImpAnd.given.ImpAndS.apply(Eq[-1], -1)
+    Eq << Bool.ImpAnd.Imp_And.apply(Eq[-1], -1)
 
     Eq << Eq[-1].this.rhs.apply(Nat.Mul.given.Eq)
 
