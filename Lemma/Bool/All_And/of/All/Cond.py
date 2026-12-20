@@ -21,7 +21,7 @@ def prove(Eq):
 
     Eq << Bool.All_And.given.All.All.apply(Eq[-1])
 
-    Eq << Bool.All.given.Cond.apply(Eq[-1])
+    Eq << Bool.Cond.of.All.apply(Eq[-1])
 
 
 if __name__ == '__main__':
