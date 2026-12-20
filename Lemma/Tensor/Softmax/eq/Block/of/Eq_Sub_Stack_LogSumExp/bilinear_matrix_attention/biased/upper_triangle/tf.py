@@ -26,7 +26,7 @@ def apply(eq):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Set
+    from Lemma import Tensor, Set, Matrix
 
     n, u = Symbol(domain=Range(2, oo))
     d_z = Symbol(integer=True, positive=True)
@@ -57,7 +57,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed)
 
-    Eq << Tensor.Softmax.eq.Block.of.Eq_Sub_Stack_Mul_LogSumExp.biased.upper_triangle.tf.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAdd_MulSubBandPart_0Sub_1_InftyVstackStackS_Append.biased_upper_triangle_tf.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_def)
 
