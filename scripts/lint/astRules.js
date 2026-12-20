@@ -2738,7 +2738,7 @@ export function astRules(ctx, tree) {
     const wantDeclDir = enabled('decl-keyword-dir') && ctx.astCovered.has('decl-keyword-dir') && ctx.isLemmaFile;
     const lemmaFile = wantDeclDir && isLemmaPath(ctx.file);
     const inLemma = isLemmaPath(ctx.file);
-    const heartbeatsBodyLine = enabled('max-heartbeats-header') ? firstBodyLine(tree) : Infinity;
+    const setOptionBodyLine = enabled('set-option-header') ? firstBodyLine(tree) : Infinity;
     const declNodes = new Set();
     const theorems = [];
     // `quoteAs`: text to quote instead of the node's own reprint (the node still fixes the source order)
@@ -2788,7 +2788,7 @@ export function astRules(ctx, tree) {
         }
         else if (node instanceof LeanSetOption) {
             if (enabled('max-heartbeats')) maxHeartbeats(ctx, node);
-            if (enabled('max-heartbeats-header')) maxHeartbeatsHeader(ctx, node, heartbeatsBodyLine);
+            if (enabled('set-option-header')) setOptionHeader(ctx, node, setOptionBodyLine);
             if (enabled('unused-tactic-option')) unusedTacticOption(ctx, node);
         }
         else {

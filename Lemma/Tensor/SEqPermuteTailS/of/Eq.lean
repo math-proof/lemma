@@ -11,7 +11,7 @@ private lemma main
   X.permuteTail i ≃ X.permuteTail i' := by
 -- proof
   apply SEqPermuteTailS.of.SEq.Eq h_i
-  rfl
+  exact ⟨rfl, HEq.rfl⟩
 
 @[path]
 private lemma ndarray
@@ -27,4 +27,4 @@ private lemma ndarray
 
 
 -- created on 2026-04-16
--- updated on 2026-12-15
+-- updated on 2026-12-20

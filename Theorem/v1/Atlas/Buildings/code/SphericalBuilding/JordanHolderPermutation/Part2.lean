@@ -1,6 +1,6 @@
 module
 public import Theorem.v1.Atlas.Buildings.code.SphericalBuilding.RefinementDimJumps
-public import Lemma.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
+public import Lemma.Fin.Finrank.eq.AddFinrank.IsStrictFlag
 public import Def.v1.Atlas.Buildings.code.SphericalBuilding.JordanHolderPermutation
 set_option maxHeartbeats 800000
 

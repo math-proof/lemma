@@ -1,4 +1,4 @@
-import Lemma.Fin.Lt0Sum.of.All_Gt_0.Gt_0
+import Lemma.Vector.GtSum.All_Gt_0.Gt_0
 import Def.Data.Tensor.Prod
 import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
 import Lemma.List.TakeInsertIdxEraseIdx.eq.Take
@@ -51,7 +51,7 @@ private lemma main
       rw [DataSum.eq.Sum_DataSelect (d := ⟨d, h_d⟩)]
       apply Ne.of.Gt
       rw [GetSum.eq.Sum_Get.fin]
-      apply Lt0Sum.of.All_Gt_0.Gt_0
+      apply GtSum.All_Gt_0.Gt_0
       ·
         grind
       ·

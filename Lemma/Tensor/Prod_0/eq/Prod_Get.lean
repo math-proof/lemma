@@ -1,4 +1,4 @@
-import Lemma.Fin.HEq.of.All_Eq.Eq
+import Lemma.Vector.HEq.All_Eq.Eq
 import Lemma.Tensor.DataProd.eq.Prod_Data
 import Lemma.Tensor.DataProd_0.eq.ProdSplitAtData
 import Lemma.Vector.GetCast_Map.eq.UFnGet.of.Eq.Lt
@@ -28,7 +28,7 @@ private lemma main
   apply Eq.trans _ (Prod_Data.eq.DataProd Finset.univ (A := fun i : Fin n => X[i]))
   congr
   repeat simp
-  apply HEq.of.All_Eq.Eq (by simp)
+  apply HEq.All_Eq.Eq (by simp)
   intro i
   simp [GetElem.getElem, Tensor.get, Tensor.toVector]
   erw [GetCast_Map.eq.UFnGet.of.Eq.Lt.fin (by apply i.isLt) (by simp)]

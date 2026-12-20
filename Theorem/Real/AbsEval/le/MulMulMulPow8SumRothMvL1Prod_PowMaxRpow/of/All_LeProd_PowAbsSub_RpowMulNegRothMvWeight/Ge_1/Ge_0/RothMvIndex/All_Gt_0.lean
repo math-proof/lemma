@@ -3,7 +3,7 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
 public import Lemma.Fin.EvalRothTranslateM.eq.Eval_Add
-public import Lemma.Fin.MapRothMvHasse.eq.RothMvHasse_Map.of.RothMvIndex
+public import Lemma.MvPolynomial.MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex
 public import Lemma.Fin.RothMvVanishesBelow_Sub.of.RothMvIndex
 public import Lemma.Nat.Add_1.le.Pow2.of.Gt_0
 public import Theorem.Real.RothFiniteDeps
@@ -203,7 +203,7 @@ private theorem main
   have hshift : MvPolynomial.eval z R = MvPolynomial.eval y Pi := by
     have ht := EvalRothTranslateM.eq.Eval_Add x z Pi
     rwa [show (fun h ↦ z h + x h) = y by funext h; simp [z]] at ht
-  rw [MvPolynomial.eval₂_eq_eval_map, MapRothMvHasse.eq.RothMvHasse_Map.of.RothMvIndex]
+  rw [MvPolynomial.eval₂_eq_eval_map, MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex]
   change |MvPolynomial.eval y Pi| ≤ _
   rw [← hshift, MvPolynomial.eval_eq']
   let C : ℝ := ((4 ^ (∑ h, r h) * rothMvL1 P : ℕ) : ℝ) *

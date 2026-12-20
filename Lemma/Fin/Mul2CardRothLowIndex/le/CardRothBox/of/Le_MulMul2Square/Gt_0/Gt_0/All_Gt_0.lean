@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Def.NumberTheory.RothAuxiliary.Part5
-public import Lemma.Fin.MulMulMul4SquareCardRothLowIndices.le.CardRothBox.of.Gt_0.Gt_0.All_Gt_0
+public import Lemma.Vector.MulMulMul4_Pow_2CardRothLowIndices.le.CardRothBox.Gt_0.Gt_0.All_Lt0
 public import Initialize.Tactic.Attr.Basic
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
 
 
@@ -25,7 +25,7 @@ private lemma main
 -- proof
   rw [Fintype.card_prod, Fintype.card_fin, Fintype.card_coe]
   have hbound :=
-    MulMulMul4SquareCardRothLowIndices.le.CardRothBox.of.Gt_0.Gt_0.All_Gt_0 hr hm hγ
+    MulMulMul4_Pow_2CardRothLowIndices.le.CardRothBox.Gt_0.Gt_0.All_Lt0 hr hm hγ
   have hreal :
     ((2 * ((rothLowIndices r γ).card * d) : ℕ) : ℝ) ≤
       Fintype.card (RothBox r) := by

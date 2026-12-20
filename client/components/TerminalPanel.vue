@@ -1,5 +1,6 @@
 <template>
 	<div class="panel-host" :class="{ maximized: panelMaximized }" v-show="panelOpen">
+		<span :ref="$refs.termClip" v-clipboard :data-clipboard-text="termSelectionText" class="term-clip"></span>
 		<div class="panel-sash" :class="{ active: panelResizing }" @mousedown="startPanelResize"></div>
 		<div class="panel" :class="{ maximized: panelMaximized }" :style="panelMaximized ? null : { height: panelHeight + 'px' }">
 		<div class="panel-header">
@@ -34,6 +35,7 @@
 <script setup>
 import Vue from "../js/vue.js";
 import axios from 'axios';
+import { clipboard } from "../js/clipboard.js";
 import { Terminal } from '@xterm/xterm';
 import { FitAddon } from 'xterm-addon-fit';
 import '@xterm/xterm/css/xterm.css';
@@ -126,11 +128,21 @@ function cwdFromPromptText(text, repoRoot) {
 const self = new Vue({
 	props,
 
+	directives: {
+		clipboard,
+	},
+
+	$refs: {
+		termClip: null,
+	},
+
 	data() {
 		return {
 			enabled: false,
 			availabilityLoaded: false,
 			termConnecting: false,
+			// Latest xterm selection; right-click copies it via the hidden v-clipboard span.
+			termSelectionText: '',
 			// Absolute repo root reported by the server; used to turn absolute
 			// and ~-relative diagnostic paths into repo-relative API paths.
 			repoRoot: '',
@@ -182,6 +194,15 @@ const self = new Vue({
 	},
 
 	methods: {
+		/* Right-click in the terminal copies the current selection (repo
+		   v-clipboard convention) instead of the browser context menu. */
+		onTermContextmenu(event) {
+			event.preventDefault();
+			event.stopPropagation();
+			if (!this.termSelectionText) return;
+			const clip = this.$refs.termClip && this.$refs.termClip.value;
+			if (clip) clip.dispatchEvent(new MouseEvent('contextmenu', { cancelable: true, button: 2 }));
+		},
 		closePanel() { this.panelOpen = false; },
 		togglePanel() { this.panelOpen = !this.panelOpen; },
 		togglePanelMaximized() { this.panelMaximized = !this.panelMaximized; },
@@ -291,6 +312,8 @@ const self = new Vue({
 				cols: 80, rows: 24,
 				convertEol: false,
 				scrollback: 5000,
+				// Right-click must keep the drag selection so it can copy it.
+				rightClickSelectsWord: false,
 				fontFamily: 'Menlo, Consolas, "Courier New", monospace',
 				fontSize: 12.5,
 				lineHeight: 1.15,
@@ -308,6 +331,11 @@ const self = new Vue({
 			term.open(host);
 			this._xterm = term;
 			this._fit = fit;
+			term.onSelectionChange(() => {
+				if (this._xterm !== term) return;
+				this.termSelectionText = term.getSelection();
+			});
+			term.element.addEventListener('contextmenu', this.onTermContextmenu);
 			this._setupTermDecorations(term);
 			this._registerFileLinks(term);
 			this._connectPty(term);
@@ -432,7 +460,11 @@ const self = new Vue({
 			this._linkCache = null;
 			this._dirCache = null;
 			if (this._ws) { try { this._ws.close(1000, 'detach'); } catch { /* noop */ } this._ws = null; }
-			if (this._xterm) { try { this._xterm.dispose(); } catch { /* noop */ } this._xterm = null; }
+			if (this._xterm) {
+				if (this._xterm.element) this._xterm.element.removeEventListener('contextmenu', this.onTermContextmenu);
+				try { this._xterm.dispose(); } catch { /* noop */ }
+				this._xterm = null;
+			}
 			this._fit = null;
 			this.termConnecting = false;
 		},
@@ -850,8 +882,9 @@ const self = new Vue({
 });
 
 const {
+	$refs,
 	enabled, availabilityLoaded,
-	termConnecting, newTerminal, clearTerminal, focusTerminalInput, closePanel,
+	termConnecting, termSelectionText, newTerminal, clearTerminal, focusTerminalInput, closePanel,
 	panelOpen, panelHeight, panelResizing, panelMaximized,
 	startPanelResize, togglePanelMaximized,
 } = self.globals;
@@ -987,4 +1020,6 @@ const {
 /* Left-gutter command decorations: a BLUE filled dot marks an already-executed
    command; a hollow circle marks the current prompt line. */
 .term-gutter { position: absolute; left: 0; pointer-events: none; z-index: 5; }
+/* Invisible copy trigger for the terminal right-click selection. */
+.term-clip { display: none; }
 </style>

@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.Buildings.code.Valuation.IwahoriDecomp
-public import Lemma.Fin.EqValMkGL2.of.DetMatrix.ne.Zero
+public import Lemma.Matrix.EqValMkGL2.NeDetShowMatrixFin2_K
 
 @[expose] public section
 

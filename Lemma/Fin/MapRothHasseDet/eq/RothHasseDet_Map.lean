@@ -3,8 +3,8 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
-public import Lemma.Fin.MapRothMvHasse.eq.RothMvHasse_Map.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.MvPolynomial.MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin MvPolynomial
 
 
 /--
@@ -29,7 +29,7 @@ private lemma main
   rw [RingHom.map_det]
   congr 1
   funext s t
-  exact MapRothMvHasse.eq.RothMvHasse_Map.of.RothMvIndex f (u[s] + v[t]) P
+  exact MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex f (u[s] + v[t]) P
 
 
 -- created on 2026-10-21

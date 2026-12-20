@@ -1,9 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.NatAbsCoeff.le.RothMvL1.of.RothMvIndex
+public import Lemma.MvPolynomial.NatAbsCoeff.le.RothMvL1.RothMvIndex.MvPolynomialFin_Int
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin MvPolynomial
 public section
 
 
@@ -17,7 +17,7 @@ private lemma main
 -- proof
   obtain ⟨i, hi⟩ := MvPolynomial.support_nonempty.mpr hP
   exact (Int.natAbs_pos.mpr (MvPolynomial.mem_support_iff.mp hi)).trans_le
-    (NatAbsCoeff.le.RothMvL1.of.RothMvIndex P i)
+    (NatAbsCoeff.le.RothMvL1.RothMvIndex.MvPolynomialFin_Int P i)
 
 
 -- created on 2026-10-21

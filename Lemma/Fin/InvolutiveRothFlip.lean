@@ -1,7 +1,7 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.GetRothFlip.eq.Sub.of.RothBox
+public import Lemma.Vector.Eq_Sub.RothBox
 public import Lemma.Vector.EqRothFlip.RothBox.Ne
 open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
@@ -21,7 +21,7 @@ private lemma main
   if hkh : k = h then
     subst k
     apply Fin.ext
-    rw [GetRothFlip.eq.Sub.of.RothBox, GetRothFlip.eq.Sub.of.RothBox]
+    rw [Eq_Sub.RothBox, Eq_Sub.RothBox]
     have hjle : (j h : ℕ) ≤ r h := Nat.le_of_lt_succ (j h).isLt
     omega
   else

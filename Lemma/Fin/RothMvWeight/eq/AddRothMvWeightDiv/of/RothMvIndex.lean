@@ -2,9 +2,8 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.EqRothLastIndex_Last.of.RothMvIndex
-public import Lemma.Fin.EqRothLastIndexCastSucc.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+public import Lemma.Fin.EqRothLastIndex.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin
 public section
 
 
@@ -21,8 +20,8 @@ private lemma main
 -- proof
   unfold rothMvWeight
   rw [Fin.sum_univ_castSucc]
-  simp only [EqRothLastIndexCastSucc.of.RothMvIndex, EqRothLastIndex_Last.of.RothMvIndex]
+  simp only [EqRothLastIndex.RothMvIndex, EqRothLastIndex_Last.of.RothMvIndex]
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import mysql from 'mysql2/promise';
 import { getMysqlPool } from '../server/lean/fetchLemmaMysql.js';
 import { searchLeanExact } from '../server/leanInvertedIndex.js';
 import { compileFingerprintPattern, parseFingerprintPattern, patternHeads } from './lean/fingerprintPattern.js';
@@ -160,6 +161,42 @@ function parseArgs(args) {
   return null;
 }
 
+async function connectMysqlPool() {
+  const shared = getMysqlPool();
+  if (shared) return shared;
+  const host = (process.env.MYSQL_HOST || '127.0.0.1').trim();
+  const port = Number(process.env.MYSQL_PORT || 3306);
+  const database = 'axiom';
+  const candidates = [
+    { user: 'prod', password: 'prod' },
+    { user: 'user', password: 'user' },
+  ];
+  const failures = [];
+  for (const { user, password } of candidates) {
+    try {
+      const conn = await mysql.createConnection({
+        host, port, database, user, password, charset: 'utf8mb4', connectTimeout: 3000,
+      });
+      await conn.end();
+      return mysql.createPool({
+        host, port, database, user, password,
+        waitForConnections: true,
+        connectionLimit: 8,
+        queueLimit: 0,
+        enableKeepAlive: true,
+        keepAliveInitialDelay: 0,
+        multipleStatements: true,
+      });
+    } catch (error) {
+      failures.push(`${user}@${host}:${port}: ${error.message}`);
+    }
+  }
+  throw new Error(
+    `MySQL connect failed for database '${database}' at ${host}:${port} (${failures.join('; ')}). ` +
+    'Set MYSQL_HOST/MYSQL_PWD, or ensure prod/prod or user/user works.',
+  );
+}
+
 async function main(args) {
   const parsed = parseArgs(args);
   if (!parsed) {
@@ -171,8 +208,7 @@ async function main(args) {
     console.log(USAGE);
     return;
   }
-  const pool = getMysqlPool();
-  if (!pool) throw new Error('MySQL is not configured');
+  const pool = await connectMysqlPool();
   try {
     if (parsed.mode === 'json') {
       const pattern = parseFingerprintPattern(parsed.query);

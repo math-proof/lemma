@@ -5,7 +5,7 @@ public import Lemma.Fin.RothRidoutAuxMatrix_CastSuccCastSucc.eq.RothAuxMatrix.of
 public import Lemma.Fin.RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox
 public import Lemma.Fin.RothRidoutAuxMatrix_LastAddNatDegreeRothIntegralPolynomial1.eq.Eq_RothRidoutBoxComplement1.of.RothBox
 public import Lemma.Real.RothCoordinateBase.Gt_0
-open MathlibExt.NumberTheory.RothAuxiliary Fin Real
+open MathlibExt.NumberTheory.RothAuxiliary Fin Real Vector
 public section
 
 
@@ -43,7 +43,7 @@ private lemma main
       split_ifs <;> simp_all [H]
     ·
       rw [RothRidoutAuxMatrix_CastSuccCastSucc.eq.RothAuxMatrix.of.RothBox.RothLowIndex]
-      exact NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBaseSum.of.RothBox α r γ (i, k) j
+      exact NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBase_Sum.RothBox α r γ (i, k) j
 
 
 -- created on 2026-10-21

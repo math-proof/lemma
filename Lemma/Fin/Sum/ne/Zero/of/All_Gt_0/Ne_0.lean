@@ -1,6 +1,6 @@
-import Lemma.Fin.Lt0Sum.of.All_Gt_0.Gt_0
+import Lemma.Vector.GtSum.All_Gt_0.Gt_0
 import Lemma.Nat.Ne.of.Gt
-open Fin Nat
+open Fin Nat Vector
 
 
 @[path]
@@ -14,7 +14,7 @@ private lemma main
   ∑ i : Fin n, x i ≠ 0 := by
 -- proof
   apply Ne.of.Gt
-  apply Lt0Sum.of.All_Gt_0.Gt_0 _ h
+  apply GtSum.All_Gt_0.Gt_0 _ h
   omega
 
 

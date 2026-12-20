@@ -2,9 +2,8 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvIndex
-public import Lemma.Fin.EqRothLastIndexCastSucc.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+public import Lemma.Fin.EqRothLastIndex.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin
 public section
 
 
@@ -22,9 +21,9 @@ private lemma main
   have hcoeff : P.coeff (rothLastIndex i a) ≠ 0 := by
     rw [← CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvIndex]
     exact MvPolynomial.mem_support_iff.mp hi
-  simpa [EqRothLastIndexCastSucc.of.RothMvIndex] using
+  simpa [EqRothLastIndex.RothMvIndex] using
     hP (rothLastIndex i a) (MvPolynomial.mem_support_iff.mpr hcoeff) h.castSucc
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

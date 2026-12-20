@@ -1,7 +1,7 @@
 import Lemma.Fin.Any_Eq_AddMul.Lt_Mul
 import Def.Data.Tensor.Defs.Part2
 import Lemma.Bool.EqCast.of.HEq
-import Lemma.Fin.HEqFinS.of.Eq.Eq.Lt
+import Lemma.Fin.HEq_Mk.Eq.Eq.Lt
 import Lemma.Nat.EqDivMul.of.Ne_0
 import Lemma.Nat.EqValCast.of.Lt.Eq
 import Lemma.Tensor.Unsqueeze.eq.TensorMap_FunGetData
@@ -68,7 +68,7 @@ private lemma main
     simp [EqGetRange.fin]
     rw [EqValCast.of.Lt.Eq (by rw [h_prod_insert.symm]) h_k]
     congr 1
-    have h_heq := HEqFinS.of.Eq.Eq.Lt j.isLt h_prod_insert rfl
+    have h_heq := HEq_Mk.Eq.Eq.Lt j.isLt h_prod_insert rfl
     simpa [h_eq] using (congrArg Fin.val (EqCast.of.HEq h_heq)).symm
 
 @[path]

@@ -1,7 +1,7 @@
 module
 public import Lemma.Fin.CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvIndex
 public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
-public import Lemma.Fin.EqRothLastIndexCastSucc.of.RothMvIndex
+public import Lemma.Fin.EqRothLastIndex.RothMvIndex
 public import Lemma.Fin.EqRothLastIndex_Last.of.RothMvIndex
 public import Lemma.Nat.RothLastIndex.eq.AddRothSLastIndex.of.RothMvIndex
 set_option backward.privateInPublic true
@@ -11,7 +11,7 @@ open MathlibExt.NumberTheory.RothAuxiliary Polynomial Nat Fin
 
 public abbrev equivMapDomain_symm := @EqEquivMapDomain_EquivMapDomainSymm
 
-public abbrev lastIndex_castSucc := @EqRothLastIndexCastSucc.of.RothMvIndex
+public abbrev lastIndex_castSucc := @EqRothLastIndex.RothMvIndex
 
 public abbrev lastIndex_last := @EqRothLastIndex_Last.of.RothMvIndex
 
@@ -55,4 +55,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-14
+-- updated on 2026-12-20

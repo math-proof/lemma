@@ -1,6 +1,6 @@
 import Mathlib
 import Lemma.AdicCompletion.IsCompact.LocalLevelOne
-import Lemma.Fin.MulFinSEmbed.of.Ne
+import Lemma.Fin.MulFinEmbedS.Ne
 
 open NumberField IsDedekindDomain IsDedekindDomain.HeightOneSpectrum Matrix
 

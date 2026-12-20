@@ -1,9 +1,9 @@
 module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
-public import Lemma.Fin.GetRothFlip.eq.Sub.of.RothBox
+public import Lemma.Vector.Eq_Sub.RothBox
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin Vector
 public section
 
 
@@ -19,7 +19,7 @@ private lemma main
   rothCentered r (rothFlip r h j) h = -rothCentered r j h := by
 -- proof
   unfold rothCentered
-  rw [GetRothFlip.eq.Sub.of.RothBox]
+  rw [Eq_Sub.RothBox]
   have hjle : (j h : ℕ) ≤ r h := Nat.le_of_lt_succ (j h).isLt
   rw [Nat.cast_sub hjle]
   have hrR : (0 : ℝ) < r h := by exact_mod_cast hr h

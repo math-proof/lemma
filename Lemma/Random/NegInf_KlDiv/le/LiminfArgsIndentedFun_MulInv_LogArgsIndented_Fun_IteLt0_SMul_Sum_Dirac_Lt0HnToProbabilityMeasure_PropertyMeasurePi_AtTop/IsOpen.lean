@@ -1,11 +1,11 @@
 module
-public import Lemma.Fin.GetMapSMul.eq.DivCountVec.of.Measurable
+public import Lemma.Measure.Eq_DivCountVecFun.Measurable
 public import Lemma.Random.Any_And_Any_And_InAndAll_InSMul.of.In.IsOpen
 public import Lemma.Random.KlDiv.eq.All_EqGetMap0.of.Measurable
 public import Lemma.Random.MeasurableFun_SMulInv_Sum_Dirac_Lt0Hn.Lt0
 public import Lemma.Random.SatisfiesLDPFun_MapPropertyMeasurePi_Fun_DivCountVecFun.All_ImpNotAndAll_Le0_AndEq_1All_ImpEqS.All_Imp_ImpEq_1ImpAll_ImpEqS_0Eq_OfRealSum_Mul_LogDiv_ToReal.Measurable
 public import Mathlib.InformationTheory.KullbackLeibler.DataProcessing
-open Classical ENNReal Filter Fin Finset InformationTheory MeasureTheory OrderDual Random Real
+open Classical ENNReal Filter Fin Finset InformationTheory MeasureTheory OrderDual Random Real Measure
 open scoped ENNReal
 
 
@@ -93,7 +93,7 @@ private lemma main
           fun a => ((((n : ENNReal)⁻¹ • ∑ i : Fin n, Measure.dirac (@Function.eval (Fin n) (fun _ => α) i ω)).map φ) {a}).toReal := by
       intro n ω
       funext a
-      rw [GetMapSMul.eq.DivCountVec.of.Measurable (n := n) (ω := ω) (φ := φ) (a := a) hφ,
+      rw [Eq_DivCountVecFun.Measurable (n := n) (ω := ω) (φ := φ) (a := a) hφ,
         ENNReal.toReal_div, ENNReal.toReal_natCast, ENNReal.toReal_natCast]
     have hpre : ∀ n : ℕ, n > 0 →
         (fun ω a => (countVec (fun i => φ (@Function.eval (Fin n) (fun _ => α) i ω)) a : ℝ) / n) ⁻¹' V ⊆

@@ -33,7 +33,13 @@ private lemma ndarray_scalar
 -- proof
   rfl
 
-
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetDiv.eq.DivGet)
+- [fin](?lemma=Tensor.GetDiv.eq.DivGet.fin)
+- [comm](?lemma=Tensor.DivGet.eq.GetDiv)
+- [fin.comm](?lemma=Tensor.DivGet.eq.GetDiv.fin)
+-/
 @[path, fin, comm, fin.comm]
 private lemma main
   [Div α]

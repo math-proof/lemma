@@ -73,7 +73,7 @@ public import Lemma.Fin.Val.lt.Val.is.Eq_0AndEq_1
 public import Theorem.Finset.Sum_Mul.eq.Add_Sum_Mul.of.All_Eq_0.Eq_1
 public import Theorem.Matrix.Any_And_In_LowerUnipAndIn_DiagAndIn_UpperUnip.of.In_IwahoriGLn
 public import Lemma.Fin.ValElimMatrix.eq.Transvection.of.Ne
-public import Lemma.Fin.ExtMulVal.eq.MulVal.of.In_DiagGLn
+public import Lemma.Matrix.Eq_MulVal.In_DiagGLn
 public import Theorem.Finset.LabelMap_Image.eq.LabelMap.of.All_Eq.All_InImageFaces.IsMaximalToSimplicialComplexToChamberComplex.In_Faces.In_Faces.In_Apartments.In_Apartments
 public import Theorem.Finset.LabelMap.eq.ImageLabelMap.of.EqLabelMap_Head_ImageLabelMap_Head.IsChainAdjacent.Ne.All_EqLabelMap_ImageLabelMap
 public import Theorem.Finset.Disjoint.of.In_FacesLinkComplex.In_Faces
@@ -157,7 +157,7 @@ public import Lemma.Submodule.EqSwapComplement.of.In.IsCompl.IsCompl
 public import Lemma.Fin.Len
 public import Theorem.Fin.IsCompl
 public import Theorem.Submodule.Any_All_EqMapSpacesSpacesAndAll_EqMapSpacesSpacesAndAll_EqMapSpacesSpacesAndAll_All_InSubToLinearMapBotAndToLinearMap.of.All_EqMapSpacesToLinearMap_Spaces.EqSpacesSubLen1_Top.GtLen0.All_EqSpaces_TopAndEqSpaces_Bot.Len
-public import Lemma.Fin.IsFormedSpaceIso_ExtractEquiv.of.All_Eq_0.IsFormedSpaceIso.IsNondegenerate'
+public import Lemma.LinearMap.IsFormedSpaceIso.All_Eq.IsFormedSpaceIso_OrthogonalSumForm.IsNondegenerate'
 public import Lemma.LinearMap.Eq.Ne_0.All_Eq
 public import Lemma.Nat.BorelInLabelPreserving
 public import Lemma.Int.LengthMulMulSimpleSimple.gt.LengthMulSimple.of.GtLengthMul_Simple_Length.LtLengthMulSimple_Length
@@ -194,13 +194,13 @@ public import Theorem.Fin.LeFinrank.of.Le.GtVal_0
 public import Theorem.Matrix.Det.eq.MulDetS.of.ProdMap
 public import Theorem.Fin.SquareDetV'.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.GapVector.in.Spaces.of.LtVal_Val.IsStrictFlag
-public import Lemma.Fin.FinrankKSpacesValAdd1.of.IsStrictFlag
+public import Lemma.Fin.Finrank.eq.AddFinrank.IsStrictFlag
 public import Theorem.Fin.SpacesVal.lt.SpacesAddVal1.of.IsStrictFlag
 public import Lemma.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.SchreierCell_0.eq.SpacesSubVal1.of.GtVal_0
 public import Lemma.Equiv.Any_Lt.Ne_1
 public import Lemma.Nat.TopologicalGroupProp
-public import Lemma.Fin.EqValMkGL2.of.DetMatrix.ne.Zero
+public import Lemma.Matrix.EqValMkGL2.NeDetShowMatrixFin2_K
 public import Theorem.Nat.IsInO
 public import Lemma.Fin.Form.eq.Mul_Form
 public import Def.v1.Atlas.Buildings.code.AffineCoxeter.AffineWeylBook.Part2
@@ -253,7 +253,7 @@ public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
 public import Lemma.LinearMap.All_Eq_0.IsHyperbolic.IsAnisotropic
 public import Lemma.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
-public import Lemma.Fin.Eq_Neg.of.IsAlt
+public import Lemma.LinearMap.Eq_Neg.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS
 public import Theorem.Matrix.Det.eq.OneOrDet.eq.Neg1.of.EqMulMulTranspose.NeDet_0
 public import Theorem.Int.IsNondegenerate'

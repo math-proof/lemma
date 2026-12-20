@@ -2,10 +2,9 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.CoeffCoeffRothLastEquiv.eq.CoeffRothLastIndex.of.RothMvIndex
-public import Lemma.Fin.EqRothLastIndexCastSucc.of.RothMvIndex
+public import Lemma.Fin.EqRothLastIndex.RothMvIndex
 public import Lemma.Fin.RothMvL1.eq.Sum_NatAbsCoeff
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin
 public section
 
 
@@ -25,7 +24,7 @@ private lemma main
     intro i j hij
     ext h
     have := congrArg (fun d : RothMvIndex (n + 1) ↦ d h.castSucc) hij
-    simpa [f, EqRothLastIndexCastSucc.of.RothMvIndex] using this
+    simpa [f, EqRothLastIndex.RothMvIndex] using this
   have hsubset : Q.support.image f ⊆ P.support := by
     intro d hd
     obtain ⟨i, hi, rfl⟩ := Finset.mem_image.mp hd
@@ -47,4 +46,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-11-29
+-- updated on 2026-12-20

@@ -24,6 +24,7 @@ import Lemma.Matrix.XEqSoftmaxAdd_Mul_InftyDivBandPartExp
 import Lemma.Vector.GetCast.eq.Get.of.Eq
 import Lemma.Vector.GetAppend.eq.Ite_Get
 import Lemma.Vector.GetGet_Slice.eq.Get_Add
+import Lemma.Vector.GetSliceFin
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Order.Lattice
 import Notation.Transpose
@@ -39,15 +40,6 @@ open Matrix Hyperreal List Vector Fin
 open scoped Matrix Transpose
 set_option maxHeartbeats 800000
 
-
-private lemma slice_congr {m : ℕ} {s t : Slice}
--- given
-  (h : s = t) (x : Fin m → ℝ) (j : Fin (s.length m)) :
--- imply
-  x.getSliceFin s j = x.getSliceFin t ⟨j.val, by simpa only [← h] using j.isLt⟩ := by
--- proof
-  subst h
-  rfl
 
 /--
 The upper-triangular band-masked softmax in compact block form, the `l = 1` case of the
@@ -134,7 +126,7 @@ private lemma main
           ⟨((r.val : ℕ) : ℤ), ((r.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
         congr 1
       simp only [Function.exp, Exp.exp]
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       congr 1
     else
@@ -156,7 +148,7 @@ private lemma main
             ⟨((n - n ⊓ u + (r.val - (n - n ⊓ u)) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
           congr 1
           rw [Nat.cast_add, Nat.cast_sub hle, Nat.cast_sub hmin_le_n]
-        rw [slice_congr hs]
+        rw [GetSliceFin hs]
         rw [Vector.GetGet_Slice.eq.Get_Add.fun]
         congr 1
         simp only [GetElem.getElem]
@@ -264,7 +256,7 @@ private lemma main
           ⟨((0 : ℕ) : ℤ), ((n ⊓ u - (i.val - (n - n ⊓ u)) : ℕ) : ℤ), 1⟩ := by
         congr 1
         exact (Int.natCast_sub (by have hi2 := i.isLt; omega)).symm
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       simp only [GetElem.getElem]
       rw [hz]
@@ -325,9 +317,6 @@ private lemma main
       rw [Vector.GetAppend.eq.Ite_Get.fun]
       simp only [Fin.val_cast, Pi.zero_apply]
       rw [dite_eq_left (show j.val < n - n ⊓ u + (i.val - (n - n ⊓ u)) by omega)]
-
-set_option maxHeartbeats 800000
-
 
 /-- Upper-band softmax reassembled from the compact log-domain block.
 
@@ -416,7 +405,7 @@ private lemma upper_triangle
       have hs : (⟨↑↑r, ↑↑r + ((n ⊓ u : ℕ) : ℤ), 1⟩ : Slice) =
           ⟨((r.val : ℕ) : ℤ), ((r.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
         congr 1
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       simp only [GetElem.getElem]
     else
@@ -437,7 +426,7 @@ private lemma upper_triangle
             ⟨((n - n ⊓ u + (r.val - (n - n ⊓ u)) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
           congr 1
           rw [Nat.cast_add, Nat.cast_sub hle, Nat.cast_sub hmin_le_n]
-        rw [slice_congr hs]
+        rw [GetSliceFin hs]
         rw [Vector.GetGet_Slice.eq.Get_Add.fun]
         simp only [GetElem.getElem]
         have hrow : (⟨n - n ⊓ u + (r.val - (n - n ⊓ u)), by omega⟩ : Fin n) = r := by
@@ -475,7 +464,7 @@ private lemma upper_triangle
           ⟨((r.val : ℕ) : ℤ), ((r.val + n ⊓ u : ℕ) : ℤ), 1⟩ := by
         congr 1
       simp only [Function.exp, Exp.exp]
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       congr 1
     else
@@ -497,7 +486,7 @@ private lemma upper_triangle
             ⟨((n - n ⊓ u + (r.val - (n - n ⊓ u)) : ℕ) : ℤ), ((n : ℕ) : ℤ), 1⟩ := by
           congr 1
           rw [Nat.cast_add, Nat.cast_sub hle, Nat.cast_sub hmin_le_n]
-        rw [slice_congr hs]
+        rw [GetSliceFin hs]
         rw [Vector.GetGet_Slice.eq.Get_Add.fun]
         congr 1
         simp only [GetElem.getElem]
@@ -556,13 +545,13 @@ private lemma upper_triangle
       congr 1
       exact (Int.natCast_sub (le_of_lt hx)).symm
     have hslice : z[n - n ⊓ u + x].getSliceFin ⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - (x.val : ℤ), 1⟩ c = z r col := by
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       simp only [GetElem.getElem]
       congr 1
       exact Fin.ext (by simp [col])
     have hsliceD : zD[n - n ⊓ u + x].getSliceFin ⟨(0 : ℤ), ((n ⊓ u : ℕ) : ℤ) - (x.val : ℤ), 1⟩ c = zD r col := by
-      rw [slice_congr hs]
+      rw [GetSliceFin hs]
       rw [Vector.GetGet_Slice.eq.Get_Add.fun]
       simp only [GetElem.getElem]
       congr 1
@@ -797,18 +786,6 @@ private lemma upper_triangle_tf
   all_goals
     exact hz _ _ (by simp; omega)
 
-set_option maxHeartbeats 800000
-
-
-private lemma getSliceFin_congr {m : ℕ} {s t : Slice}
--- given
-  (h : s = t) (x : Fin m → ℝ) (j : Fin (s.length m)) :
--- imply
-  x.getSliceFin s j = x.getSliceFin t ⟨j.val, by simpa only [← h] using j.isLt⟩ := by
--- proof
-  subst h
-  rfl
-
 private lemma bias_entry {n : ℕ}
 -- given
   (A : ℝ ^ [n, n]) (H : Fin n → ℝ) (i j : Fin n) :
@@ -1036,7 +1013,7 @@ private lemma biased_upper_triangle_tf
       Nat.lt_of_lt_of_eq t.isLt hlen_sub
     have htn : (r : ℕ) + t < n := by omega
     have hL : A[r].getSliceFin ⟨((r : ℕ) : ℤ), (n : ℤ) ⊓ ((r : ℤ) + u), 1⟩ t = A r ⟨(r : ℕ) + t, htn⟩ := by
-      rw [getSliceFin_congr hslice]
+      rw [GetSliceFin hslice]
       rw [GetGet_Slice.eq.Get_Add.fun]
       rfl
     have hte : (if (⟨(r : ℕ) + t, htn⟩ : Fin n).val = r.val then H[r] else 0) = if (t : ℕ) = 0 then H[r] else 0 := by
@@ -1045,7 +1022,7 @@ private lemma biased_upper_triangle_tf
       else
         simp [ht0]
     have hR' : (A + H • 1)[r].getSliceFin ⟨((r : ℕ) : ℤ), (n : ℤ) ⊓ ((r : ℤ) + u), 1⟩ t = (A + H • 1) r ⟨(r : ℕ) + t, htn⟩ := by
-      rw [getSliceFin_congr hslice]
+      rw [GetSliceFin hslice]
       rw [GetGet_Slice.eq.Get_Add.fun]
       rfl
     change Real.exp (_ + _) = Real.exp _

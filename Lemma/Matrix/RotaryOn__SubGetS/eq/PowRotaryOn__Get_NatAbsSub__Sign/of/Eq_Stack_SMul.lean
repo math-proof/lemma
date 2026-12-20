@@ -3,7 +3,7 @@ import Syntax.LinearAlgebra.Matrix.Pow
 import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.LinearAlgebra.Matrix.SignPow
-import Lemma.Fin.NatAbsSub.eq.Sub.of.Ge
+import Lemma.Fin.Eq_Sub.Ge
 import Lemma.Fin.NatAbsSub.eq.Sub.of.Le
 import Lemma.Fin.SignSub.eq.Neg1.of.Lt
 import Lemma.Fin.SignSub.eq.One.of.Gt
@@ -67,7 +67,7 @@ private lemma main
     rw [heq, sub_self, hzero]
   ·
     have hidx : (⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n) = j - i :=
-      NatAbsSub.eq.Sub.of.Ge (le_of_lt hgt)
+      Eq_Sub.Ge (le_of_lt hgt)
     rw [SignSub.eq.One.of.Gt hgt, hidx]
     have hone_pow : θ[j - i].rotaryOn u v ^ (1 : ℤ) = θ[j - i].rotaryOn u v := by
       change Matrix.signPow _ 1 = _
