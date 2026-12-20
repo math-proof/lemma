@@ -29,7 +29,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.lhs.apply(Set.In_SDiff.given.In.NotIn, simplify=None)
 
-    Eq << Bool.Imp.And.of.Imp_And.subst.Bool.apply(Eq[-1], index=1, invert=True)
+    Eq << Bool.FunctionAnd.FunctionAnd.apply(Eq[-1], index=1, invert=True)
 
     Eq << Eq[2].this.lhs.apply(Set.In.NotIn.of.In_SDiff, simplify=None)
 

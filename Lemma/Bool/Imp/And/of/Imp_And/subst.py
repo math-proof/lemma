@@ -35,5 +35,3 @@ if __name__ == '__main__':
     run()
 # created on 2023-04-25
 # updated on 2023-05-13
-del Bool
-from . import Bool
