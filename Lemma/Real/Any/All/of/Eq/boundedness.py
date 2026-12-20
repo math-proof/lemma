@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq.any = Bool.Any.All.of.Any_All.All.apply(Eq.less_than, Eq[-1])
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[1], Eq[1].variable, M)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[1], Eq[1].variable, M)
 
     Eq << Eq[-1].this.find(Element).apply(Set.In.given.Gt_0)
     Eq << Eq[-1].this.find(All).apply(Bool.All.limits.domain_defined)

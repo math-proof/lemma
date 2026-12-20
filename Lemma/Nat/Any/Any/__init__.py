@@ -31,7 +31,7 @@ def apply(self, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Nat
     e, a, b = Symbol(real=True)
 
     A = Function(etype=dtype.real)
@@ -42,7 +42,7 @@ def prove(Eq):
 
     Eq << apply(Any[e, a:A(b), b:B](f(e) * a > g(f(e)) * b), f(e), x)
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[1], x, f(e))
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[1], x, f(e))
 
     Eq << ~Eq[-1]
 
@@ -53,3 +53,4 @@ if __name__ == '__main__':
     run()
 
 # created on 2019-02-18
+from . import exists_of_exists_apply

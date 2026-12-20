@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(self, old, new):
     from sympy.concrete.limits import limits_intersect
     assert not old.is_given

@@ -10,7 +10,7 @@ def apply(eq, infer, L, i, j):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor, Matrix
+    from Lemma import Bool, Tensor, Matrix, Nat
 
     n = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), complex=True)
@@ -55,7 +55,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Matrix.Eq_Mul_Adjoint.of.All_Eq_Ite__Ite_Sqrt_0.All_Lt0Dot_MulVec.EqAdjoint, simplify=False, ret=0)
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[2], L, L_quote)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[2], L, L_quote)
 
 
 

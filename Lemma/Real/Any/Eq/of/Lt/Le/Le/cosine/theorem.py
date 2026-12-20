@@ -13,7 +13,7 @@ def apply(le_x, le_y, lt):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Real
+    from Lemma import Set, Bool, Real, Nat
 
     x, y, z = Symbol(positive=True)
     Eq << apply(x <= z, y <= z, z < x + y)
@@ -66,7 +66,7 @@ def prove(Eq):
 
     Eq << Set.In.Arccos.Icc.of.In.apply(Eq[-1])
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq.cos, Eq.cos.variable, Eq[-1].lhs)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq.cos, Eq.cos.variable, Eq[-1].lhs)
 
     Eq << Bool.Any.given.Cond.apply(Eq[-1])
 

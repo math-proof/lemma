@@ -11,7 +11,7 @@ def apply(given, index):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool
+    from Lemma import Set, Nat
     n = Symbol(positive=True, integer=True)
     x = Symbol(integer=True, shape=(n,))
     i = Symbol(integer=True)
@@ -21,7 +21,7 @@ def prove(Eq):
 
     a = Eq[-1].variable
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[-1], a, x)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[-1], a, x)
 
     Eq << Set.Any_In.given.Ne_Empty.apply(Eq[-1])
 

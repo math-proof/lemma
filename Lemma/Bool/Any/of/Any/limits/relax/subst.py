@@ -10,7 +10,7 @@ def apply(given, old, new):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
     a, b, z = Symbol(real=True)
     x = Symbol(domain=Interval(a, b, right_open=True))
     y = Symbol(domain=Interval(a, b))
@@ -20,7 +20,7 @@ def prove(Eq):
 
     Eq << Eq[1].limits_subs(y, z)
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[-1], z, x)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[-1], z, x)
 
 
 if __name__ == '__main__':

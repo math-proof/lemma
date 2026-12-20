@@ -14,7 +14,7 @@ def apply(given, M=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool
+    from Lemma import Real, Bool, Nat
 
     a = Symbol(real=True)
     b = Symbol(real=True, domain=Interval.open(a, oo))
@@ -27,7 +27,7 @@ def prove(Eq):
     Eq << Bool.Any.of.Any.limits.relax.apply(Eq[-1], domain=Reals)
 
     m = Eq[1].variable
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[1], m, f(Eq[-1].variable))
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[1], m, f(Eq[-1].variable))
 
 
 if __name__ == '__main__':

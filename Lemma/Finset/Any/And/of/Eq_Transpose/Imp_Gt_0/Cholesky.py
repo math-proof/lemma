@@ -10,7 +10,7 @@ def apply(eq, infer, L, i, j):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Tensor
+    from Lemma import Finset, Bool, Tensor, Nat
 
     n = Symbol(integer=True, positive=True)
     A = Symbol(shape=(n, n), real=True)
@@ -52,7 +52,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Finset.And.of.Eq_Transpose.Imp_Gt_0.Eq_Ite.Cholesky, simplify=False, ret=0)
 
-    Eq << Bool.Any_UFn.given.Any_UFnUFn.apply(Eq[2], L, L_quote)
+    Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[2], L, L_quote)
 
 
 
