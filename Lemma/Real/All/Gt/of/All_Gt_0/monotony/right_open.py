@@ -39,7 +39,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.apply(Bool.Any.limits.subst.Neg.real, x, b - x)
 
-    Eq << Bool.Any.And.of.Any.limits.Cond.apply(Eq[-1], simplify=None)
+    Eq << Bool.Any_And_And.Any.limits_cond_apply.apply(Eq[-1], simplify=None)
 
     Eq << Eq[-1].this.find(Element).apply(Set.Gt.of.In_Icc)
 

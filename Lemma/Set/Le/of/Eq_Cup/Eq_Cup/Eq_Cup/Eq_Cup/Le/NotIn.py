@@ -92,7 +92,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, ret=0)
 
-    Eq << Bool.Any.And.of.Any.limits.Cond.apply(Eq[-1], 0, simplify=None)
+    Eq << Bool.Any_And_And.Any.limits_cond_apply.apply(Eq[-1], 0, simplify=None)
 
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1], simplify=None)
 
@@ -108,7 +108,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.expr.apply(Bool.UFn.of.UFn.Eq, simplify=None)
 
-    Eq << Bool.Any.And.of.Any.limits.Cond.apply(Eq[-1], 0, simplify=None)
+    Eq << Bool.Any_And_And.Any.limits_cond_apply.apply(Eq[-1], 0, simplify=None)
 
     Eq << Bool.Any.Any_And.exists_sep_of_and.apply(Eq[-1], -1, simplify=None)
 

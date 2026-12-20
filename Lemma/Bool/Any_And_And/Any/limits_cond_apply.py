@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, index=None):
     function, *limits = given.of(Any)
     if index is None:

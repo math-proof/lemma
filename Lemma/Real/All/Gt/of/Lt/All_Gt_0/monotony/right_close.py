@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq << Eq[-1].this.rhs.apply(Real.Any.Eq.of.Lt.IsContinuous.IsDifferentiable.mean_value_theorem.Lagrange)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Any.And.of.Any.limits.Cond, simplify=None)
+    Eq << Eq[-1].this.rhs.apply(Bool.Any_And_And.Any.limits_cond_apply, simplify=None)
 
     Eq << Eq[-1].this.rhs.find(Element).apply(Set.Ne_Empty.of.In, simplify=None)
 
