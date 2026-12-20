@@ -18,7 +18,7 @@ def prove(Eq):
 
 
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[0], Eq[1])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(Eq[0], Eq[1])
 
     Eq << Bool.Eq.Eq.Eq.apply(Eq[-1], Eq[2])
 

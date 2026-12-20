@@ -72,7 +72,7 @@ def prove(Eq):
 
     Eq << Random.All_IndepJointS.All_Indep_Fun.All_Measurable.All_Measurable.All_Measurable.apply(Eq[0])
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(*Eq[-2:])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(*Eq[-2:])
 
     Eq << Eq.eq_expect.subs(Eq[-1])
 

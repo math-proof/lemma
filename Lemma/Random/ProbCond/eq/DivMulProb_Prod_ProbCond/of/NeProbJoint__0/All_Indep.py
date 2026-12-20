@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << Random.NeProb.NeProb_Joint.Measurable.Measurable.Measurable.Measurable.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.EqMeasure_Count.joint_slice.apply(Eq[1], [None, slice(0, t)])
 
-    Eq.yt_given_y_historic = Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[0], Eq[-1])
+    Eq.yt_given_y_historic = Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(Eq[0], Eq[-1])
 
     Eq.yt_given_x_nonzero = Random.All_Imp_Ne0ProbCond.apply(Eq[-1], x)
 

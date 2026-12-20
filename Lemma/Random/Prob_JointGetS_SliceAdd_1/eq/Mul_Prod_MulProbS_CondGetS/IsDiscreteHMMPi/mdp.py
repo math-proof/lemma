@@ -96,7 +96,7 @@ def prove(Eq):
 
     Eq << Eq.ne_zero.this.find(Equal[3]).apply(Tensor.Eq.Is.GetSlice.Get)
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[1], Eq[-1])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(Eq[1], Eq[-1])
 
     Eq << Eq[-3].subs(Eq[-1])
 

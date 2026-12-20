@@ -78,7 +78,7 @@ def prove(Eq):
     Eq << Eq[-1].this.find(Equal[Sliced]).apply(Tensor.Eq.Is.GetSlice.Get)
     Eq << Random.All_IndepJointFun.All_Indep_Fun.All_Measurable.All_Measurable.apply(Eq[0])
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(*Eq[-2:])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(*Eq[-2:])
 
     Eq << Eq.eq_expect.subs(Eq[-1])
 

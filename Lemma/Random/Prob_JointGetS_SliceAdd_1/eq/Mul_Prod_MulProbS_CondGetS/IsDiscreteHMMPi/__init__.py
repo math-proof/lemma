@@ -72,7 +72,7 @@ def prove(Eq):
 
     Eq << Random.IndepJoint.Indep_Joint.Indep.apply(Eq[-1], Eq.xy_independence)
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq[-1], Eq[0])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(Eq[-1], Eq[0])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
@@ -98,7 +98,7 @@ def prove(Eq):
 
     Eq << Random.Indep.Indep_Joint.apply(Eq.x_independence, wrt=y[:k])
 
-    Eq << Random.All_All_All_FunctionNe_0EqProbS_Cond.CondIndepFunComap_InferInstanceComapLeHz.SinglePSpacePi.Measurable.Measurable.Measurable.apply(Eq.y_joint_y_historic, Eq[-1])
+    Eq << Random.All_All_All_Imp_EqProbS_Cond.CondIndepFunComap_InferInstanceComapLe.SinglePSpace.Measurable.Measurable.Measurable.apply(Eq.y_joint_y_historic, Eq[-1])
 
     Eq.recursion = Eq.recursion.subs(Eq[-1])
 
