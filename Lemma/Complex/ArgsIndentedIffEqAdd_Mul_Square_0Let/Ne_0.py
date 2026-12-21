@@ -53,7 +53,7 @@ def prove(Eq):
 
     Eq << Eq[-2].subs(Eq[-1])
 
-    Eq << Bool.OrAndS.given.And_Or.apply(Eq[-1])
+    Eq << Bool.And.ou.And.AndOr.and_or.apply(Eq[-1])
 
     Eq << Int.OrEqS.given.Abs.apply(Eq[-1])
 

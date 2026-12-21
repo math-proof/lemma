@@ -1,7 +1,7 @@
 from util import *
+from util.utility import given
 
 
-@apply
 def apply(given, *, cond=None):
     or_eqs = given.of(Or)
 
@@ -38,6 +38,9 @@ def apply(given, *, cond=None):
     assert and_eqs
 
     return cond, Or(*and_eqs)
+
+
+apply = given(apply)
 
 
 @prove

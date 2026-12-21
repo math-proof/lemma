@@ -14,7 +14,6 @@ from . import Imp
 from . import ImpAnd
 from . import ImpEq
 from . import Or
-from . import OrAndS
 from . import All_And
 from . import And_And
 from . import Eq_0
