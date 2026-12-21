@@ -33,7 +33,7 @@ def prove(Eq):
     f = Function(shape=(), integer=True)
     Eq << apply(Any[e:S - {t}](f(e) > 0), domain=S)
 
-    Eq << Bool.AnyOr.given.OrAnyS.apply(Eq[-1], cond={t})
+    Eq << Bool.Any.Or_Any.given.apply(Eq[-1], cond={t})
 
     Eq << Bool.Or.Cond.apply(Eq[-1], index=1)
 
