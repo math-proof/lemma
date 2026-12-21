@@ -1,7 +1,8 @@
 from util import *
+from util.utility import given
 
 
-@apply
+@given
 def apply(given, index=-1):
     (p, q), r = given.of(Imply >> Boolean)
     return Imply(p.invert(), r), Imply(q, r)

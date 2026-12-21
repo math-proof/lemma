@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq <<= Eq[-3].this.rhs.apply(Bool.Any_UFn.given.UFnUFn, x, (m + sqrt(y)) / 2), Eq[-2].this.expr.apply(Bool.Any_UFn.given.UFnUFn, x, (M + m) / 2), Eq[-1].this.lhs.apply(Bool.Function_And, cond=Eq[0])
 
-    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-3]), Bool.And_And.given.And.Cond.apply(Eq[-2]), Bool.Imp_Imp.given.And.Imp.apply(Eq[-1])
+    Eq <<= Bool.Imp_And.Imp.Imp.apply(Eq[-3]), Bool.And_And.given.And.Cond.apply(Eq[-2]), Bool.ImpImp.ImpNot.apply(Eq[-1])
 
     Eq << Bool.Cond.given.Cond.Eq.apply(Eq[-2], cond=Eq[0], invert=True)
 
