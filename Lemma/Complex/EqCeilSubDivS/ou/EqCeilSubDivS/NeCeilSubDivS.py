@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(is_nonzero):
     ceil = is_nonzero.of(Unequal[0])
     ((A, B), S[S.One / (S.Pi * 2)]), S[S.One  / 2] = ceil.of(Ceil[(Arg + Arg) * Expr - Expr])

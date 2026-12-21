@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.Imp_Ite.given.Imp.apply(Eq[-1], invert=True)
 
-    Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Complex.OrEqSCeil.of.CeilSubDivAddArgS.ne.Zero)
+    Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Complex.EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS)
 
     Eq << Eq[-2].this.lhs.apply(Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS)
 
