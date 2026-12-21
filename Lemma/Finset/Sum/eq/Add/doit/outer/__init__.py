@@ -38,7 +38,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Fin, Finset
+    from Lemma import Finset, Vector
 
     x = Symbol(real=True, shape=(oo, oo))
     i, j = Symbol(integer=True)
@@ -49,7 +49,7 @@ def prove(Eq):
     s = Symbol(Stack[i](Sum[j:f(i)](x[i, j])))
     Eq << s[i].this.definition
 
-    Eq << Fin.Sum.of.All_Eq.apply(Eq[-1], (i, 0, n))
+    Eq << Vector.Sum.All_Eq.apply(Eq[-1], (i, 0, n))
 
     Eq << Eq[-1].this.lhs.apply(Finset.Sum.eq.Add.doit).reversed
 

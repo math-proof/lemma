@@ -2,7 +2,7 @@ from util import *
 
 
 
-@apply
+@apply(given=True)
 def apply(given, *limits, simplify=True):
     lhs, rhs = given.of(Equal)
     assert limits

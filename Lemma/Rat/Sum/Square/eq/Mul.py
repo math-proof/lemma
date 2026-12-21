@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Nat, Fin, Rat
+    from Lemma import Finset, Nat, Rat, Vector
 
     k = Symbol(integer=True)
     n = Symbol(integer=True, positive=True)
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Eq[-1].reversed + k
 
-    Eq << Fin.Sum.of.All_Eq.apply(Eq[-1], (k, 0, n), simplify=None)
+    Eq << Vector.Sum.All_Eq.apply(Eq[-1], (k, 0, n), simplify=None)
 
     Eq << Eq[-1].this.rhs.apply(Finset.Sum_Add.eq.AddSumS)
 

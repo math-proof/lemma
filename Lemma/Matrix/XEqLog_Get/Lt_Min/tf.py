@@ -24,7 +24,7 @@ def apply(eq_z, eq_z_quote, el):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Fin, Nat, Matrix
+    from Lemma import Set, Bool, Nat, Matrix, Vector
 
     n, u = Symbol(domain=Range(2, oo))
     h = Symbol(integer=True, shape=(n,))
@@ -64,7 +64,7 @@ def prove(Eq):
 
     Eq << Nat.Eq.Eq.UFn.apply(Eq[-1], log)
 
-    Eq.loss = -Fin.Sum.of.All_Eq.apply(Eq[3] * (1 + log(1 + h[i] / 2)), (i, 0, n))
+    Eq.loss = -Vector.Sum.All_Eq.apply(Eq[3] * (1 + log(1 + h[i] / 2)), (i, 0, n))
 
 
 if __name__ == '__main__':

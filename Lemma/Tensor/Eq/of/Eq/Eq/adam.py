@@ -33,7 +33,7 @@ def apply(initial_condition, recurrence, k=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Nat, Fin, Real
+    from Lemma import Finset, Nat, Real, Vector
 
     m, g = Symbol(shape=(oo,), real=True)
     t, k = Symbol(integer=True)
@@ -49,7 +49,7 @@ def prove(Eq):
     Eq << Eq[-1].this.rhs.collect(g[t])
 
     k = Eq[2].lhs.indices[0]
-    Eq << Eq[-1].apply(Fin.Sum.of.All_Eq, (t, 1, k + 1))
+    Eq << Eq[-1].apply(Vector.Sum.All_Eq, (t, 1, k + 1))
 
     Eq << Eq[-1].this.rhs.apply(Finset.Sum_Add.eq.AddSumS)
 

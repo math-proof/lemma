@@ -10,7 +10,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Finset, Bool, Set, Fin
+    from Lemma import Finset, Bool, Set, Vector
 
     x = Symbol(real=True)
     k = Symbol(integer=True, nonnegative=True)
@@ -51,7 +51,7 @@ def prove(Eq):
 
     Eq << Eq[-1] * binomial(n + 1, _k)
 
-    Eq << Eq[-1].apply(Fin.Sum.of.All_Eq, (_k,))
+    Eq << Eq[-1].apply(Vector.Sum.All_Eq, (_k,))
 
     Eq << Eq[-1].this.lhs.limits_subs(_k, k)
 

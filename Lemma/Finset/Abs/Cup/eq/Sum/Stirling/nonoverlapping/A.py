@@ -42,7 +42,7 @@ def prove(Eq):
     Eq << Eq[0].apply(Finset.Card.of.Eq)
 
     x_quote_abs = Eq[-1]
-    Eq << Eq[-1].apply(Fin.Sum.of.All_Eq, (i, 0, k + 1))
+    Eq << Eq[-1].apply(Vector.Sum.All_Eq, (i, 0, k + 1))
 
     Eq << Finset.CardUnion.le.AddCardS.apply(*Eq[-1].rhs.args[1].arg.args)
 
