@@ -28,7 +28,7 @@ def prove(Eq):
 
     Eq << Set.All.All.apply(Eq[0], (e, A))
 
-    Eq << Bool.Any.of.All.apply(Eq[-1])
+    Eq << Bool.Any.All.apply(Eq[-1])
 
 
 if __name__ == '__main__':
