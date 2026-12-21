@@ -83,7 +83,7 @@ def prove(Eq):
 
     Eq << Eq[0].subs(Eq[-1].reversed, Eq[-2].reversed, Eq[-3].reversed, Eq[-4].reversed, Eq[-5].reversed)
 
-    Eq << Matrix.XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append.apply(Eq[-1])
+    Eq << Matrix.XEqSoftmaxAddAdd_SMul_1Mul_InftyAddVstackSStack_Append_0Stack_Append.tf.apply(Eq[-1])
 
     Eq << Eq[-1].subs(Eq.A_def)
 

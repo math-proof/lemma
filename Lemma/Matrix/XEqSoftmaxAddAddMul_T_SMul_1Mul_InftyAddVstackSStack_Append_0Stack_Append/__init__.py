@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
 #   (H, (((((Q, i), W, (K, (  0 ,   i ))), (  i ,   0 , (l, n))), ((  Q[i + Min(l, n)] ,   W ,   K[i + 1:i + Min(l, n)].T ), (  i ,   0 ,   n - Min(l, n) ))), (((  Q[i] ,   W , (  K , (  i , (  i , (  n,  u))))), (  i ,   0 ,   n - Min(n, u) )), ((  Q[i + n - Min(n, u)] ,   W ,   K[i + n - Min(n, u):].T) , (  i ,   0 ,   Min(n, u)])))), (((  Q[i] ,   W ,   K[relu(i - l + 1):Min(n, i + u)].T ),   H[i] ), (  i ,   0 ,   n ))), z
     (H, (((((Q, i), W, (K, (S[0], S[i]))), (S[i], S[0], (l, n))), ((S[Q[i + Min(l, n)]], S[W], S[K[i + 1:i + Min(l, n)].T]), (S[i], S[0], S[n - Min(l, n)]))), (((S[Q[i]], S[W], (S[K], (S[i], (S[i], (S[n], u))))), (S[i], S[0], S[n - Min(n, u)])), ((S[Q[i + n - Min(n, u)]], S[W], S[K[i + n - Min(n, u):].T]), (S[i], S[0], S[Min(n, u)])))), (((S[Q[i]], S[W], S[K[relu(i - l + 1):Min(n, i + u)].T]), S[H[i]]), (S[i], S[0], S[n]))), z = \
@@ -96,6 +96,4 @@ if __name__ == '__main__':
 # created on 2022-01-04
 # updated on 2022-03-15
 
-
-
-
+from . import tf
