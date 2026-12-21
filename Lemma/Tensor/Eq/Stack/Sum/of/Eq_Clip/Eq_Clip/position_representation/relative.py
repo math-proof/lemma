@@ -20,7 +20,7 @@ def apply(eq_K_quote, eq_V_quote, Q, K, V, k):
 
 @prove
 def prove(Eq):
-    from Lemma import Tensor, Matrix
+    from Lemma import Matrix
 
     n, l = Symbol(integer=True, positive=True)
     d_z = Symbol(integer=True, positive=True)
@@ -37,7 +37,7 @@ def prove(Eq):
         Equal(V_quote, Stack[j:n, i:n](w_V[l + clip(j - i, -l, l)])),
         Q, K, V, k)
 
-    Eq << Tensor.EqSoftmax.of.Eq_Clip.Eq_Clip.bert.position_representation.relative.apply(Eq.K_quote, Eq.V_quote, Q, K, V)
+    Eq << Matrix.GetDotGetSoftmaxGetDotGet_Slice_AddTS.eq.Stack_DotSoftmaxDot_AddTS_Add_Get.apply(Eq.K_quote, Eq.V_quote, Q, K, V)
 
     Eq << Eq[-1].this.rhs.find(MatMul).apply(Matrix.MulSoftmaxDivMul_T_Sqrt.eq.Stack_DivSumS, j, k, simplify=1)
 
