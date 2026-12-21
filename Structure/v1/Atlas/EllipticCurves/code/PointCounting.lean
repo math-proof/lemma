@@ -24,7 +24,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
 public import Mathlib.Analysis.Real.Pi.Bounds
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 
 
 public section

@@ -11,7 +11,7 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 
 @[expose] public section
 

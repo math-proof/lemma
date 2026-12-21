@@ -12,7 +12,7 @@ public import Lemma.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRot
 public import Lemma.MvPolynomial.RothKronecker.eq.Monomial
 public import Lemma.Fin.RothMvHasse_RothMvHasse.eq.SMul_RothMvHasse.of.RothMvIndex
 public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
-public import Lemma.Fin.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox4.of.All_Gt_0
+public import Lemma.Vector.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox_4.All_Lt0
 public import Lemma.MvPolynomial.RothDegreeBoundSum.All_RothDegreeBound
 public import Lemma.MvPolynomial.EvalAlgebraMap.eq.Eval_AlgebraMapFun
 public import Lemma.Fin.RothMvHasse_Single1.eq.Pderiv
@@ -222,7 +222,7 @@ public import Lemma.Real.MulPowS.le.RpowMulMulAdd_Mul.of.Le_MulMul.Le_RpowMul.Le
 public import Lemma.MvPolynomial.NeRothLastSlice_0.Ne_0.MvPolynomialFin1Int
 public import Lemma.Fin.RothMvVanishesBelowSMul
 public import Lemma.Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex
-public import Lemma.Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0
+public import Lemma.Vector.Sum_SquareRothCentered.le.DivCardRothBox_4.All_Lt0
 public import Lemma.MvPolynomial.Div_RothDenProduct.le.AbsEval₂AlgebraMapIntRealFun.Dvd_RothClearEval.NeEval₂AlgebraMapIntRealFun
 public import Lemma.Vector.Eq.Eq_RothKroneckerEncode.All_Lt.All_Lt.Lt1
 public import Lemma.Real.Any_Lt_Den.of.Infinite.Subset_SetOfLtAbsSub_Div1RpowDen.Gt_0

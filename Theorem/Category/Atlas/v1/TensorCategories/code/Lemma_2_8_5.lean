@@ -2,7 +2,7 @@ module
 
 public import Mathlib
 public import Structure.v1.Atlas.TensorCategories.code.ZPlusModules.Part6
-public import Theorem.Category.Atlas.v1.TensorCategories.code.ZPlusModules
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ZPlusModules
 
 public section
 

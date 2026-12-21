@@ -1854,7 +1854,7 @@ function finArrowElementHead(type) {
     return typeHeadName(n.args[1]) ?? functionTypeHead(n.args[1]);
 }
 
-/** Accept a Unicode alias for indexed elements and known first receivers. */
+/** Accept a Unicode alias when the receiver policy allows it. */
 function dotTypeHeadMatches(typeHead, ns, allowAlias) {
     if (!typeHead) return false;
     if (typeHead === ns) return true;
@@ -2014,7 +2014,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
         if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || !(head.rhs instanceof LeanToken)) return;
         const ns = head.lhs.text;
         const field = head.rhs.text;
-        if (!ns || !field || ((ns === 'Complex' || ns === 'Int') && scope.has(ns))) return;
+        if (!ns || !field || scope.has(ns)) return;
 
         const bareToken = (a) => a instanceof LeanToken && a.text && a.text !== '_';
 
@@ -2035,6 +2035,23 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
             return finArrowElementHead(type);
         };
 
+        // Int.gcd_pos_of_ne_zero_left {a : ℤ} (b : ℤ) (ha : a ≠ 0)
+        // uses the implicit a. Never fall through to selecting b, even on
+        // partial applications or when the proof does not reveal a.
+        if (ns === 'Int' && field === 'gcd_pos_of_ne_zero_left') {
+            if (args.length !== 3 || scope.has('NeZero')) return;
+            const proof = unwrapParens(args[2]);
+            if (!(proof instanceof LeanArgsSpaceSeparated) || proof.args.length !== 2) return;
+            const [lemma, value] = proof.args;
+            if (!(lemma instanceof LeanProperty) || lemma.lhs?.text !== 'NeZero' ||
+                lemma.rhs?.text !== 'ne' || !bareToken(value)) return;
+            if (!dotTypeHeadMatches(typeHeadName(scope.get(value.text)), ns, true)) return;
+            const shown = String(node).replace(/\s+/g, ' ').trim();
+            const rewritten = [`${value.text}.${field}`, ...args.slice(1)].join(' ').replace(/\s+/g, ' ').trim();
+            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${rewritten}\``, 1, null, shown, null, true);
+            return;
+        }
+
         // Known first receivers take precedence over guessing from argument types.
         // Both arguments of Int.gcd can be integers.
         const firstReceiver = (ns === 'Int' && field === 'gcd') || (ns === 'Complex' && field === 'arg');
@@ -2049,21 +2066,26 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
             return;
         }
 
-        // 2+ explicit args: Lean's `addLValArg` inserts the receiver at the FIRST explicit parameter
-        // whose type head matches `Ns` (for `Function`, any arrow / `∀` type), not necessarily the last.
+        // For other calls, estimate the receiver from the visible arguments.
         // `Function.SEq a (b ++ c)` → `a.SEq (b ++ c)`; `Fin.castAdd d t` → `t.castAdd d`.
         // Keep the ambiguity guard: exactly one `Ns`-typed bare argument may match (so `Fin.h t u`
         // and `Function.comp f g` stay silent), and every earlier argument must be a bare, known
         // non-`Ns` argument. Later arguments pass through unchanged, so they may be non-bare (`b ++ c`).
         const rest = args.slice(1);
-        const headOf = (t) => (t == null ? null : typeHeadName(t) ?? functionTypeHead(t));
-        const matches = [];
+        // Match Unicode and ASCII types together so {p : ℕ} can supply a later
+        // Nat receiver, and (n : Nat) (p : ℕ) is still ambiguous.
+        let r = -1;
         for (let i = 0; i < rest.length; i++) {
-            if (bareToken(rest[i]) && dotTypeHeadMatches(headOf(scope.get(rest[i].text)), ns, false)) matches.push(i);
+            const type = bareToken(rest[i]) ? scope.get(rest[i].text) : null;
+            if (type == null) {
+                if (r < 0) return;
+                continue;
+            }
+            if (!dotTypeHeadMatches(typeHeadName(type) ?? functionTypeHead(type), ns, true)) continue;
+            if (r >= 0) return;
+            r = i;
         }
-        if (matches.length !== 1) return;
-        const r = matches[0];
-        if (!rest.slice(0, r).every((a) => bareToken(a) && headOf(scope.get(a.text)) !== ns)) return;
+        if (r < 0) return;
         const others = rest.filter((_, i) => i !== r).map((a) => String(a).replace(/\s+/g, ' ').trim());
         const shown = String(node).replace(/\s+/g, ' ').trim();
         const rewritten = `${rest[r].text}.${field}${others.length ? ` ${others.join(' ')}` : ''}`;

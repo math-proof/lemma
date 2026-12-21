@@ -71,7 +71,7 @@ public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannRoch
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannRochP1
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.RiemannTheorem
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.ScalingLemma
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.SquareClassApprox
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.SquareClassApprox
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.TangentSpaces
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TateShafarevich
 public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.TensorProductDomain

@@ -5,7 +5,7 @@ public import Mathlib.Data.Rat.Star
 public import Mathlib.Data.Nat.Squarefree
 public import Def.v1.Atlas.ArithmeticGeometry.code.HasseMinkowskiProof.Part3
 public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.HasseMinkowskiProof
-public import Theorem.Scheme.Atlas.v1.ArithmeticGeometry.code.SquareClassApprox
+public import Lemma.Scheme.Atlas.v1.ArithmeticGeometry.code.SquareClassApprox
 public import Def.v1.Atlas.ArithmeticGeometry.code.SquareClassApprox
 open scoped Classical
 

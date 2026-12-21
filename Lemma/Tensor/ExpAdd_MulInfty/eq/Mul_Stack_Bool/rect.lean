@@ -36,10 +36,10 @@ private lemma main
   apply XEq.of.All_XEqGetS.GtLength_0 (h := by simp)
   intro j
   simp
-  have := Tensor.GetExp.eq.ExpGet.fin (A' + (Ξ - 1) * ∞) ⟨i, by simpa [Tensor.length] using i.isLt⟩
+  have := Tensor.GetExp.eq.ExpGet.fin (X := A' + (Ξ - 1) * ∞) ⟨i, by simp [Tensor.length]⟩
   simp at this
   rw [this]
-  have := Tensor.GetExp.eq.ExpGet.fin ((A' + (Ξ - 1) * ∞).get i) ⟨j, by simpa [Tensor.length] using j.isLt⟩
+  have := Tensor.GetExp.eq.ExpGet.fin (X := (A' + (Ξ - 1) * ∞).get i) ⟨j, by simpa [Tensor.length] using j.isLt⟩
   simp at this
   erw [this]
   simp [Ξ]
@@ -72,9 +72,9 @@ private lemma main
       (fun t => Exp.exp ((A'.get i).get ⟨↑j, hj⟩ + t).data)
       ((congrArg (fun X : Tensor ℝ* [m] => X.get ⟨↑j, hj⟩) hmul0).trans
         (GetMul.eq.MulGet.scalar.fin ((mask - 1).get ⟨↑i, hi⟩) ω ⟨↑j, hj⟩))) ▸ ?_
-  have hE₁ := GetExp.eq.ExpGet.fin A' ⟨↑i, hi⟩
+  have hE₁ := GetExp.eq.ExpGet.fin (X := A') ⟨↑i, hi⟩
   simp at hE₁
-  have hE₂ := GetExp.eq.ExpGet.fin (A'.get ⟨↑i, hi⟩) ⟨↑j, hj⟩
+  have hE₂ := GetExp.eq.ExpGet.fin (X := A'.get ⟨↑i, hi⟩) ⟨↑j, hj⟩
   simp at hE₂
   refine
     (congrArg Tensor.data
@@ -137,8 +137,7 @@ private lemma main
       (congrArg
         (fun t : ℝ* =>
           Exp.exp
-            (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩ +
-              (t - 1) * ω))
+            (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩ + (t - 1) * ω))
         hcast) ▸ ?_
     refine
       (congrArg
@@ -153,18 +152,17 @@ private lemma main
       (congrArg (fun n : ℕ => (n : Tensor ℝ* []).data.get ⟨0, Nat.zero_lt_one⟩)
         (by simp [h])).trans
         ((Vector.Get_0.eq.Head.fin ((0 : ℕ) : Tensor ℝ* []).data).trans (EqHeadData.nat (0 : ℕ)))
-    refine (congrArg (fun t : ℝ* => Exp.exp (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩ + (t - 1) * ω)) hcast) ▸ ?_
-    refine (congrArg (fun t : ℝ* => Exp.exp (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩) * t) hcast) ▸ ?_
+    refine congrArg (fun t : ℝ* => Exp.exp (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩ + (t - 1) * ω)) hcast ▸ ?_
+    refine congrArg (fun t : ℝ* => Exp.exp (((A'.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩) * t) hcast ▸ ?_
     simp
     rw [Int.Add_Neg.eq.Sub]
     apply XEqExp_0.of.InfiniteNeg
     refine
       (congrArg (fun t => t - ω)
         (((congrArg (fun t : Tensor ℝ* [m] => (t.get ⟨↑j, hj⟩).data.get ⟨0, Nat.zero_lt_one⟩)
-            ((by rfl : A' = map Hyperreal.ofReal A) ▸
-              GetMap.eq.MapGet.fin A Hyperreal.ofReal ⟨↑i, hi⟩)).trans
+            (Tensor.GetMap.eq.MapGet.fin (X := A) Hyperreal.ofReal ⟨↑i, hi⟩)).trans
           (congrArg (fun t : Tensor ℝ* [] => t.data.get ⟨0, Nat.zero_lt_one⟩)
-            (GetMap.eq.MapGet.fin (A.get ⟨↑i, hi⟩) Hyperreal.ofReal ⟨↑j, hj⟩))).trans
+            (Tensor.GetMap.eq.MapGet.fin (X := A.get ⟨↑i, hi⟩) Hyperreal.ofReal ⟨↑j, hj⟩))).trans
           (GetMap.eq.UFnGet
             ((A.get ⟨↑i, hi⟩).get ⟨↑j, hj⟩).data
             Hyperreal.ofReal
@@ -173,4 +171,4 @@ private lemma main
 
 
 -- created on 2023-06-18
--- updated on 2026-12-09
+-- updated on 2026-12-21

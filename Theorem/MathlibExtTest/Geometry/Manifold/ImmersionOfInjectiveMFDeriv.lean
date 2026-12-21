@@ -4,7 +4,7 @@ module
 public import Mathlib.Analysis.LocallyConvex.HahnBanach
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 public import Theorem.Geometry.Manifold.ImmersionOfInjectiveMFDeriv
-public import Theorem.Set.Manifold.ImmersionOfInjectiveMFDeriv
+public import Lemma.Set.Manifold.ImmersionOfInjectiveMFDeriv
 open scoped Topology ContDiff
 open Manifold
 open MathlibExt.Geometry.Manifold.ImmersionOfInjectiveMFDerivWanted

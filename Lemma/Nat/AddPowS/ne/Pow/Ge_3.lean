@@ -7,12 +7,16 @@ open Nat
 /--
 Fermat's Last Theorem for positive natural numbers.
 
-Adapted from `fermat_last_theorem` in `P2M/Sol/S_fermat_last_theorem.lean`.
+Adapted from [`fermat_last_theorem`](https://github.com/anthropics/fermats-last-theorem/blob/main/P2M/Sol/S_fermat_last_theorem.lean).
 
-Read the downloaded open-source project [../fermats-last-theorem](https://github.com/anthropics/fermats-last-theorem).
+Read the downloaded open-source project `../fermats-last-theorem`.
 Open the `sorryAx` link on the lemma page to locate the current `sorry`.
 Replace it with the corresponding proof from the project, leaving a new `sorry`
 for each subgoal you cannot yet prove.
+
+Extract each private helper lemma into its own module under `Lemma/`.
+Follow the applicable `AGENTS.md` instructions and import the new module
+wherever the helper is used.
 
 Ask the Def agent to place definitions under `Def/` and use `scripts/defPath.js`
 to choose their module paths. Make each definition public so other lemmas can

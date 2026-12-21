@@ -1,5 +1,4 @@
 module
-public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Structure.v1.Atlas.TensorCategories.code.ZPlusModules.Part6
 set_option backward.privateInPublic true
@@ -74,9 +73,9 @@ private lemma totalActCoeff_le_of_min_path
 -- imply
   M.totalActCoeff l₀ ≤ R.maxSquaredCoeff := by
 -- proof
-  if hd : M.totalActCoeff l₀ = 0 then
-    omega
-  else
+  obtain hd | hd := eq_or_ne (M.totalActCoeff l₀) 0
+  · omega
+  ·
     have hpos : 0 < M.totalActCoeff l₀ := Nat.pos_of_ne_zero hd
     suffices h : M.totalActCoeff l₀ * M.totalActCoeff l₀ ≤
       R.maxSquaredCoeff * M.totalActCoeff l₀ from
@@ -312,15 +311,29 @@ private lemma decompose_finset_aux_path
   apply Finset.strongInduction
   intro S ih hne h_closed
   if hindec : M.IsIndecomposablePiece S then
-    exact ⟨{S},
-      fun k => ⟨fun hk => ⟨S, Finset.mem_singleton_self S, hk⟩,
-        fun ⟨P, hP, hk⟩ => Finset.mem_singleton.mp hP ▸ hk⟩,
-      fun P₁ hP₁ P₂ hP₂ hne => by
-        simp only [Finset.mem_singleton] at hP₁ hP₂
-        exact absurd (hP₁.trans hP₂.symm) hne,
-      fun P hP => by rwa [Finset.mem_singleton.mp hP],
-      fun P hP => by rwa [Finset.mem_singleton.mp hP],
-      fun P hP => by rwa [Finset.mem_singleton.mp hP]⟩
+    refine ⟨{S}, ?_, ?_, ?_, ?_, ?_⟩
+    ·
+      intro k
+      constructor
+      ·
+        intro hk
+        exact ⟨S, Finset.mem_singleton_self S, hk⟩
+      ·
+        intro ⟨P, hP, hk⟩
+        exact Finset.mem_singleton.mp hP ▸ hk
+    ·
+      intro P₁ hP₁ P₂ hP₂ hne
+      simp only [Finset.mem_singleton] at hP₁ hP₂
+      exact absurd (hP₁.trans hP₂.symm) hne
+    ·
+      intro P hP
+      rwa [Finset.mem_singleton.mp hP]
+    ·
+      intro P hP
+      rwa [Finset.mem_singleton.mp hP]
+    ·
+      intro P hP
+      rwa [Finset.mem_singleton.mp hP]
   else
     unfold IsIndecomposablePiece at hindec
     push Not at hindec
@@ -352,19 +365,19 @@ private lemma decompose_finset_aux_path
       ·
         intro hk
         rw [← hunion, Finset.mem_union] at hk
-        cases hk with
-        | inl hk₁ =>
-          have ⟨P, hP, hkP⟩ := (hcov₁ k).mp hk₁
+        match hk with
+        | .inl hk₁ =>
+          obtain ⟨P, hP, hkP⟩ := (hcov₁ k).mp hk₁
           exact ⟨P, Finset.mem_union_left _ hP, hkP⟩
-        | inr hk₂ =>
-          have ⟨P, hP, hkP⟩ := (hcov₂ k).mp hk₂
+        | .inr hk₂ =>
+          obtain ⟨P, hP, hkP⟩ := (hcov₂ k).mp hk₂
           exact ⟨P, Finset.mem_union_right _ hP, hkP⟩
       ·
         intro ⟨P, hP, hkP⟩
         rw [Finset.mem_union] at hP; rw [← hunion]
-        cases hP with
-        | inl hP₁ => exact Finset.mem_union_left _ ((hcov₁ k).mpr ⟨P, hP₁, hkP⟩)
-        | inr hP₂ => exact Finset.mem_union_right _ ((hcov₂ k).mpr ⟨P, hP₂, hkP⟩)
+        match hP with
+        | .inl hP₁ => exact Finset.mem_union_left _ ((hcov₁ k).mpr ⟨P, hP₁, hkP⟩)
+        | .inr hP₂ => exact Finset.mem_union_right _ ((hcov₂ k).mpr ⟨P, hP₂, hkP⟩)
     ·
       intro P₁ hP₁ P₂ hP₂ hne_P
       rw [Finset.mem_union] at hP₁ hP₂
@@ -379,13 +392,19 @@ private lemma decompose_finset_aux_path
           (Finset.disjoint_of_subset_right (hp₁_sub P₂ h₂) hdisj_S.symm)
     ·
       intro P hP; rw [Finset.mem_union] at hP
-      cases hP with | inl h => exact hne₁' P h | inr h => exact hne₂' P h
+      match hP with
+      | .inl h => exact hne₁' P h
+      | .inr h => exact hne₂' P h
     ·
       intro P hP; rw [Finset.mem_union] at hP
-      cases hP with | inl h => exact hcl₁' P h | inr h => exact hcl₂' P h
+      match hP with
+      | .inl h => exact hcl₁' P h
+      | .inr h => exact hcl₂' P h
     ·
       intro P hP; rw [Finset.mem_union] at hP
-      cases hP with | inl h => exact h_indec₁ P h | inr h => exact h_indec₂ P h
+      match hP with
+      | .inl h => exact h_indec₁ P h
+      | .inr h => exact h_indec₂ P h
 
 /--
 [exists_indecomposable_decomposition](https://github.com/facebookresearch/atlas-lean/blob/main/v1/Atlas/TensorCategories/code/ZPlusModules.lean)
@@ -644,5 +663,5 @@ public abbrev Proposition_2_8_7
   proposition_2_8_7_path (R := R) (M := M) h_irr
 
 
--- created on-- created on 2026-10-23
+-- created on 2026-10-23
 -- updated on 2026-12-21

@@ -1,4 +1,5 @@
-import Theorem.Algebra.BigOperators.Reduced.Part2
+import Def.Function.Type
+import Mathlib.Basic.Real.Basic
 import Initialize.Tactic.Attr.Basic
 
 
@@ -15,4 +16,4 @@ private lemma main
 
 
 -- created on 2026-10-07
--- updated on 2026-12-01
+-- updated on 2026-12-21

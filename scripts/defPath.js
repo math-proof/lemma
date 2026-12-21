@@ -487,6 +487,32 @@ export function unwrappedCommand(node) {
   return node;
 }
 
+// Inspect written signature types only. Body expressions do not determine placement.
+function matrixNotationWarnings(signature) {
+  const warnings = [];
+  const seen = new Set();
+  const atom = (n) => ["LeanToken", "LeanProperty", "LeanParenthesis"].includes(cls(n))
+    ? String(n) : `(${n})`;
+  function visit(node) {
+    if (!node || seen.has(node)) return;
+    seen.add(node);
+    if (cls(node) === "LeanPow") {
+      const [base, exponent] = node.args;
+      const dims = exponent?.args?.[0];
+      if (cls(exponent) === "LeanBracket" && cls(dims) === "LeanArgsCommaSeparated" &&
+          dims.args.length === 2) {
+        const [m, n] = dims.args;
+        const expanded = `Matrix (Fin ${atom(m)}) (Fin ${atom(n)}) ${atom(base)}`;
+        warnings.push(`warning:${node.line}: [matrix-notation] Write ${expanded} instead of ${node} because notation can change the canonical path.`);
+      }
+    }
+    for (const child of node.args || []) visit(child);
+  }
+  for (const binder of signature.explicit) visit(binder.typeNode);
+  visit(signature.returnNode);
+  return warnings;
+}
+
 const inferenceCache = new Map();
 
 function leanEnvironment() {
@@ -622,7 +648,8 @@ export function defPaths(filePath, options = {}) {
         `theorem ${signature.name} must be declared inside a namespace (${actual}:${declarationLine})`,
       );
     }
-    entries.push({ node, signature, fullName, namespace, isTheorem });
+    const warnings = matrixNotationWarnings(signature);
+    entries.push({ node, signature, fullName, namespace, isTheorem, warnings });
   });
   const missingReturns = entries.filter((entry) => !entry.signature.returnNode);
   if (missingReturns.length) {
@@ -632,11 +659,12 @@ export function defPaths(filePath, options = {}) {
       if (returnNode) entry.signature.returnNode = returnNode;
     }
   }
-  const defs = entries.map(({ node, signature, fullName, namespace, isTheorem }) => {
+  const defs = entries.map(({ node, signature, fullName, namespace, isTheorem, warnings }) => {
     const suggestion = suggestedDefPath(namespace, signature, cls(node));
     const expected = suggestion?.path ?? null;
     return {
       name: fullName,
+      ...(warnings.length ? { warnings } : {}),
       line: node.line,
       namespace,
       classType: suggestion?.classType ?? null,
@@ -698,6 +726,9 @@ function cli() {
       );
     }
     const { defs, ok } = defPaths(file, { def: options.get("--def") });
+    if (!options.has("--json")) {
+      for (const def of defs) for (const warning of def.warnings || []) console.warn(warning);
+    }
     if (options.has("--json")) console.log(JSON.stringify({ defs, ok }, null, 2));
     else if (options.has("--table")) console.log(renderTable(defs));
     else console.log(renderLines(defs));

@@ -1,6 +1,6 @@
 module
 public import Def.NumberTheory.RothAuxiliary.Part5
-public import Lemma.Fin.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox4.of.All_Gt_0
+public import Lemma.Vector.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox_4.All_Lt0
 public import Lemma.Vector.RothWeight_Fun.eq.AddRothCenteredSum.RothBox
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Notation.Algebra.Power
@@ -52,7 +52,7 @@ private lemma main
   have hmain :
     (L.card : ℝ) * ((m : ℝ) * γ)² ≤
       (m : ℝ) * Fintype.card (RothBox r) / 4 :=
-    hlow.trans (hsubset.trans (Sum_SquareRothCenteredSum.le.DivMul_CardRothBox4.of.All_Gt_0 h₀))
+    hlow.trans (hsubset.trans (Sum_SquareRothCenteredSum.le.DivMul_CardRothBox_4.All_Lt0 h₀))
   apply (mul_le_mul_iff_of_pos_left hmR).mp
   calc
     _ = 4 * ((L.card : ℝ) * ((m : ℝ) * γ)²) := by ring

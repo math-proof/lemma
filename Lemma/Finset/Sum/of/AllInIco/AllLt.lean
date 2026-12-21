@@ -1,88 +1,64 @@
-import Theorem.Algebra.BigOperators.Reduced.Part2
+import Def.FunctionFin.Fin
+import Mathlib.Basic.Real.Basic
+import Theorem.GetElem.EqGet.Fin.FunctionFin
 import Initialize.Tactic.Attr.Basic
 
 
-/--
-py `Finset.Sum.of.AllInIco.AllLt`:
-masked sum \(\sum_{d_j > i} f(i,j)\) equals the trailing slice from
-\(\operatorname{ReducedArgMin}(d - i + n\cdot\mathbf{1}_{d\le i})\)
-(encoded as `ReducedArgMax` of the negated scores).
--/
+/-- The indices above the threshold form a suffix starting at the first minimum of the adjusted scores. -/
 @[path]
 private lemma main
-  {n m : ℕ} [NeZero m]
+  [NeZero (m : ℕ)]
+  {n i : ℕ}
   {d : Fin m → ℤ}
   {f : ℕ → Fin m → ℝ}
-  {i : ℕ}
 -- given
-  (h_lt : ∀ (i j : Fin m), j < i → d j < d i)
-  (h_subset : ∀ j : Fin m, d j ∈ Set.Ico (0 : ℤ) (n : ℤ))
-  (h_nonempty : ∃ j : Fin m, d j > (i : ℤ)) :
+  (h₀ : ∀ i j : Fin m, j < i → d[j] < d[i])
+  (h₁ : ∀ j : Fin m, d[j] ∈ Set.Ico 0 (n : ℤ))
+  (h₂ : ∃ j : Fin m, d[j] > i) :
 -- imply
   let v := fun k : Fin m =>
-    (d k : ℝ) - (i : ℝ) + (n : ℝ) * (if (d k : ℤ) ≤ (i : ℤ) then (1 : ℝ) else 0)
-  (∑ j ∈ Finset.univ.filter (fun j : Fin m => d j > (i : ℤ)), f i j) =
-    ∑ j ∈ Finset.univ.filter (fun j : Fin m => (ReducedArgMax fun k => -v k).val ≤ j.val),
+    (d[k] : ℝ) - (i : ℝ) + (n : ℝ) * (if d[k] ≤ i then (1 : ℝ) else 0)
+  (∑ j ∈ Finset.univ.filter (fun j : Fin m => d[j] > i), f i j) =
+    ∑ j ∈ Finset.univ.filter (fun j : Fin m => (fun k : Fin m => -v k).finArgmax.val ≤ j.val),
       f i j := by
 -- proof
   intro v
-  let M := ReducedArgMax fun k => -v k
-  have h_mono {a b : Fin m} (hab : a < b) : d a < d b := h_lt b a hab
-  have h_bound (k : Fin m) : (0 : ℤ) ≤ d k ∧ d k < (n : ℤ) :=
-    Set.mem_Ico.mp (h_subset k)
-  have h_v_le {k : Fin m} (hk : d k ≤ (i : ℤ)) :
-    v k = (d k : ℝ) - (i : ℝ) + (n : ℝ) := by
-    simp only [v, ite_eq_left hk, mul_one]
-  have h_v_gt {k : Fin m} (hk : d k > (i : ℤ)) :
-    v k = (d k : ℝ) - (i : ℝ) := by
-    simp only [v, ite_eq_right (not_le.mpr hk), mul_zero, add_zero]
-  have h_sep {k l : Fin m} (hk : d k > (i : ℤ)) (hl : d l ≤ (i : ℤ)) :
-    v k < v l := by
-    rw [h_v_gt hk, h_v_le hl]
-    have hk1 : (d k : ℝ) ≤ (n : ℝ) - 1 := by
-      have := Int.le_sub_one_of_lt (h_bound k).2
-      exact_mod_cast this
-    have hl0 : (0 : ℝ) ≤ (d l : ℝ) := by
-      exact_mod_cast (h_bound l).1
-    linarith
-  have h_v_mono {k l : Fin m} (hk : d k > (i : ℤ)) (hl : d l > (i : ℤ))
-    (hkl : k < l) : v k < v l := by
-    rw [h_v_gt hk, h_v_gt hl]
-    have : (d k : ℝ) < (d l : ℝ) := by
-      exact_mod_cast h_mono hkl
-    linarith
-  have hM_gt : d M > (i : ℤ) := by
-    obtain ⟨k, hk⟩ := h_nonempty
-    by_contra hM
-    push Not at hM
-    have : -v k ≤ -v M := ReducedArgMax.le (fun t => -v t) k
-    have : v M ≤ v k := by
-      linarith
-    exact (not_le_of_gt (h_sep hk hM)) this
-  have hM_min {j : Fin m} (hj : d j > (i : ℤ)) : M ≤ j := by
-    by_contra hMj
-    push Not at hMj
-    have : v j < v M := h_v_mono hj hM_gt hMj
-    have : -v j ≤ -v M := ReducedArgMax.le (fun t => -v t) j
-    linarith
+  let x := fun k : Fin m => -v k
+  let M := x.finArgmax
+  have hM : ∀ j, x j ≤ x M := by
+    have hm : M ∈ Finset.univ.filter fun k => ∀ j, x j ≤ x k := Finset.min'_mem _ _
+    apply (Finset.mem_filter.mp hm).2
+  have hbound (k : Fin m) : 0 ≤ (d[k] : ℝ) ∧ (d[k] : ℝ) < n := by
+    exact_mod_cast Set.mem_Ico.mp (h₁ k)
+  have hmin (j : Fin m) : v M ≤ v j := neg_le_neg_iff.mp (hM j)
+  have hgt : d[M] > i := by
+    obtain ⟨k, hk⟩ := h₂
+    by_contra! h
+    specialize hmin k
+    simp only [v, ite_eq_left h, ite_eq_right hk.not_ge, mul_zero, mul_one] at hmin
+    linarith [(hbound k).2, (hbound M).1]
+  have hd : StrictMono d := fun _ _ h => h₀ _ _ h
   apply Finset.sum_congr
   ·
     ext j
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, ← Fin.le_def]
     constructor
     ·
       intro hj
-      exact Fin.le_def.mp (hM_min hj)
+      by_contra! h
+      specialize hmin j
+      simp only [v, ite_eq_right hj.not_ge, ite_eq_right hgt.not_ge, mul_zero,
+        add_zero, sub_le_sub_iff_right] at hmin
+      apply (hd h).not_ge
+      exact_mod_cast hmin
     ·
-      intro hMj
-      have hM_le_j : M ≤ j := Fin.le_def.mpr hMj
-      obtain hlt | heq := lt_or_eq_of_le hM_le_j
-      · exact lt_trans hM_gt (h_mono hlt)
-      · exact heq ▸ hM_gt
+      intro h
+      apply lt_of_lt_of_le hgt
+      apply hd.monotone h
   ·
     intros
     rfl
 
 
 -- created on 2022-04-26
--- updated on 2026-10-26
+-- updated on 2026-12-21

@@ -87,7 +87,7 @@ public import Lemma.Category.Atlas.v1.TensorCategories.code.VecPivotal.Spherical
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecPivotalConcrete
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSemisimple
 public import Lemma.Category.Atlas.v1.TensorCategories.code.VecSphericalConcrete
-public import Theorem.Category.Atlas.v1.TensorCategories.code.ZPlusModules
+public import Lemma.Category.Atlas.v1.TensorCategories.code.ZPlusModules
 public import Def.v1.Atlas.TensorCategories.code.AlgebrasInCategoriesDefs.Part3
 public import Abbrev.v1.Atlas.TensorCategories.code.BasicMonoidalDefs.Part5
 public import Theorem.v1.Atlas.TensorCategories.code.BialgebraReconstruction

@@ -1,13 +1,6 @@
 module
-public import Mathlib
 public import Lemma.Vector.PowRothCentered.le.Div14.RothBox.All_Lt0
-public section
-
-
-@[expose] public section
-
-open MathlibExt.NumberTheory.RothAuxiliary
-open Fin Vector
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 /--
@@ -18,7 +11,7 @@ private lemma main
   {m : ℕ}
   {r : Fin m → ℕ}
 -- given
-  (hr : ∀ h, 0 < r h)
+  (h_r : ∀ h : Fin m, r[h] > 0)
   (h : Fin m) :
 -- imply
   ∑ j : RothBox r, rothCentered r j h ^ 2 ≤
@@ -27,7 +20,7 @@ private lemma main
   calc
     _ ≤ ∑ _ : RothBox r, (1 : ℝ) / 4 := by
       gcongr with j
-      apply PowRothCentered.le.Div14.RothBox.All_Lt0 hr
+      apply PowRothCentered.le.Div14.RothBox.All_Lt0 h_r
     _ = (Fintype.card (RothBox r) : ℝ) / 4 := by
       simp [div_eq_mul_inv]
 

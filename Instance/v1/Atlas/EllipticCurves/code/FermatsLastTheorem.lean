@@ -12,7 +12,7 @@ module
 
 public import Mathlib
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Structure.v1.Atlas.EllipticCurves.code.FermatsLastTheorem
 @[expose] public section
 

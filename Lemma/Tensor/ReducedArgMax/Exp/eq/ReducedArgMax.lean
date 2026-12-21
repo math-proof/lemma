@@ -1,23 +1,17 @@
+import Def.FunctionFin.Fin
+import Theorem.Algebra.BigOperators.Reduced
 import Initialize.Tactic.Attr.Basic
-import Theorem.Algebra.BigOperators.Reduced.Part2
 
 
 @[path]
 private lemma main
-  {n : ℕ} [NeZero n]
+  [NeZero (n : ℕ)]
   {x : Fin n → ℝ} :
 -- imply
-  ReducedArgMax (Function.exp x) = ReducedArgMax x := by
+  x.exp.finArgmax = x.finArgmax := by
 -- proof
-  refine le_antisymm ?_ ?_
-  ·
-    apply ReducedArgMax.le_of_forall_le
-    intro j
-    exact Real.exp_monotone (ReducedArgMax.le x j)
-  ·
-    apply ReducedArgMax.le_of_forall_le
-    intro j
-    exact Real.exp_le_exp.mp (ReducedArgMax.le (Function.exp x) j)
+  simp only [Function.finArgmax, Function.exp_apply, Real.exp_le_exp]
 
 
 -- created on 2021-12-20
+-- updated on 2026-12-21

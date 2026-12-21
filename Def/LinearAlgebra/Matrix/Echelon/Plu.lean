@@ -10,8 +10,7 @@ public import Def.LinearAlgebra.Matrix.Permutation
 open Matrix
 
 
-/-- py `k + ReducedArgMax(Sign(Abs(M[k:, k])))`: the first row `r ≥ k` with `M r k ≠ 0`
-(argmax of the 0/1 vector `sign |M[k:, k]|`, first index on ties), or `k` if there is none. -/
+/-- The first row `r ≥ k` with `M r k ≠ 0`, or `k` if there is none. -/
 noncomputable def pivotRow {n : ℕ} (M : Matrix (Fin n) (Fin n) ℂ) (k : Fin n) : Fin n :=
   if h : (Finset.univ.filter fun r => k ≤ r ∧ M r k ≠ 0).Nonempty then
     (Finset.univ.filter fun r => k ≤ r ∧ M r k ≠ 0).min' h

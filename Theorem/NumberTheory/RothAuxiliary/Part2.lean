@@ -20,7 +20,7 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part4
-public import Lemma.Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0
+public import Lemma.Vector.Sum_SquareRothCentered.le.DivCardRothBox_4.All_Lt0
 set_option maxHeartbeats 999999
 open scoped BigOperators
 
@@ -112,7 +112,7 @@ theorem rothCentered_second_moment_le {m : ℕ} {r : Fin m → ℕ}
       gcongr with h k
       by_cases hhk : h = k
       · subst k
-        simpa [pow_two] using Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0 hr h
+        simpa [pow_two] using Vector.Sum_SquareRothCentered.le.DivCardRothBox_4.All_Lt0 hr h
       · simp only [hhk, ↓reduceIte]
         rw [rothCentered_cross_sum hr hhk]
     _ = (m : ℝ) * Fintype.card (RothBox r) / 4 := by

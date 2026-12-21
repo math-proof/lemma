@@ -17,7 +17,6 @@ vector (`G + x' t`) can be written the way py writes it, via dot notation (`Func
 * `v.exp`  : `fun b => Real.exp (v b)`        (py `Exp(v)`)
 * `v.log`  : `fun b => Real.log (v b)`        (py `Log(v)`)
 * `v.sum`  : `∑ b, v b`                        (py `ReducedSum(v)`)
-* `ReducedArgMax v` : the FIRST index attaining the maximum of `v` (py `ReducedArgMax(v)`, needs `[LinearOrder α]`, `[Fintype α]`, `[Nonempty α]`; not dot-notation `v.argmax`, which is Mathlib's well-founded variant)
 
 `exp`, `log`, and `sum` unfold by `rfl` (and are `@[simp]`-unfoldable through the `*_apply` / `sum_eq` lemmas).
 -/

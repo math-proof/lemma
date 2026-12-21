@@ -5,7 +5,7 @@ public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 public import Def.v1.Atlas.EllipticCurves.code.Isogenies.Part13
-public import Theorem.Complex.Atlas.v1.EllipticCurves.code.Isogenies
+public import Lemma.Complex.Atlas.v1.EllipticCurves.code.Isogenies
 public import Def.v1.Atlas.EllipticCurves.code.TorsionEndomorphism.Part2
 
 
