@@ -12,7 +12,7 @@ def new(p, q, simplify=True):
         cond = Imply(p, q)
     return cond
 
-@apply
+@apply(given=True)
 def apply(given, index=-1, *, simplify=True):
     fx, fy = given.of(Imply)
     eqs = fy.of(And)

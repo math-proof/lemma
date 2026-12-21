@@ -35,7 +35,7 @@ def prove(Eq):
         Eq[-4].this.rhs.args[-1].apply(Nat.Ge.of.Gt), \
         Eq[-2].this.lhs.apply(Nat.Le.of.Lt)
 
-    Eq <<= Bool.Imp.Imp.of.Imp_And.apply(Eq[-4], simplify=None), \
+    Eq <<= Bool.Imp.et.Imp.Imp_And.apply(Eq[-4], simplify=None), \
         Eq[-3].this.rhs.args[:4:2].apply(Bool.UFn.of.UFn.Eq, simplify=None), \
         Eq[-2].this.rhs.args[::2].apply(Nat.EqMax.of.Ge_0.Lt, ret=slice(None)), \
         Eq[-1].this.apply(Bool.Imp.Is.ImpNotS)
@@ -64,9 +64,9 @@ def prove(Eq):
 
     Eq <<= Eq.is_nonpositive.this.rhs.rhs.apply(Bool.Imp.et.ImpNot, cond=m + M < 0, split=False)
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Imp.Imp.of.Imp_And)
+    Eq << Eq[-1].this.rhs.apply(Bool.Imp.et.Imp.Imp_And)
 
-    Eq << Bool.Imp.Imp.of.Imp_And.apply(Eq[-1], simplify=None)
+    Eq << Bool.Imp.et.Imp.Imp_And.apply(Eq[-1], simplify=None)
 
     Eq <<= Eq[-1].this.rhs.rhs.apply(Bool.Cond.of.And, index=slice(None, None, 2)), Eq[-2].this.rhs.rhs.apply(Bool.Cond.of.And, index=0)
 

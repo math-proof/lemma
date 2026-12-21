@@ -45,7 +45,7 @@ def prove(Eq):
 
     Eq << Eq[-2].this.rhs.apply(Complex.In_FinsetSqrtS_NegSSqrt.of.Eq0Add_Pow_4, x)
 
-    Eq << Bool.Imp.Imp.of.Imp_And.apply(Eq[-1].this.rhs.apply(Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS, x), None)
+    Eq << Bool.Imp.et.Imp.Imp_And.apply(Eq[-1].this.rhs.apply(Complex.Eq0Add_Pow_4.of.In_Ite_FinsetS, x), None)
 
 
 if __name__ == '__main__':
