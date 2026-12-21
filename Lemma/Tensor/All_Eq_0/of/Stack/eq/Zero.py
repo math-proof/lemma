@@ -10,7 +10,7 @@ def apply(given):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Real
 
     n = Symbol(integer=True, positive=True, given=True)
     i = Symbol(integer=True)
@@ -20,7 +20,7 @@ def prove(Eq):
     j = Symbol(domain=Range(n))
     Eq << Eq[0][j]
 
-    Eq << Bool.All.of.Cond.domain_defined.apply(Eq[-1])
+    Eq << Real.Log.ge.Sub1Div1.of.Gt_0.domain_defined.apply(Eq[-1])
 
 
 

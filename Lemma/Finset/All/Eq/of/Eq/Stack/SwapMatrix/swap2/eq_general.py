@@ -13,7 +13,7 @@ def apply(eq_w):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Tensor, Nat, Int
+    from Lemma import Set, Bool, Tensor, Nat, Int, Real
 
     n = Symbol(domain=Range(2, oo))
     w = Symbol(integer=True, shape=(n, n, n, n))
@@ -71,7 +71,7 @@ def prove(Eq):
 
     Eq.www_expansion = Eq[-1].this().expr.rhs.expr.simplify()
 
-    Eq << Bool.All.of.Cond.domain_defined.apply(Eq[0], j)
+    Eq << Real.Log.ge.Sub1Div1.of.Gt_0.domain_defined.apply(Eq[0], j)
 
     Eq << Eq[-1].simplify()
 

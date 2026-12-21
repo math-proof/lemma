@@ -8,7 +8,7 @@ def apply(eq_R):
 
 @prove
 def prove(Eq):
-    from Lemma import Set, Bool, Nat, Tensor
+    from Lemma import Set, Bool, Nat, Tensor, Real
 
     # n denotes sequence length (seq_length)
     n = Symbol(integer=True, positive=True)
@@ -21,7 +21,7 @@ def prove(Eq):
     Eq << apply(Equal(R[t].T @ R[k], R[k - t]))
 
 
-    Eq << Bool.All.of.Cond.domain_defined.apply(Eq[0], k)
+    Eq << Real.Log.ge.Sub1Div1.of.Gt_0.domain_defined.apply(Eq[0], k)
 
     Eq << Bool.Function.All.apply(Eq[-1])
 

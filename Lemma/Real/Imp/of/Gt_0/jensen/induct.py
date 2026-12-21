@@ -113,7 +113,7 @@ def prove(Eq):
 
     Eq << Bool.Cond.given.And.subst.apply(Eq[-3], *Eq[-1].args, simplify=None)
 
-    Eq << Eq[-1].this.find(Equal & ~GreaterEqual).apply(Bool.All.of.Cond.domain_defined, wrt=i)
+    Eq << Eq[-1].this.find(Equal & ~GreaterEqual).apply(Real.Log.ge.Sub1Div1.of.Gt_0.domain_defined, wrt=i)
 
     Eq.induct1 = Eq[-1].this.lhs.apply(Set.In.Icc.of.Lt.Ge)
 
