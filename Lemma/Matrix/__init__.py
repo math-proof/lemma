@@ -49,3 +49,4 @@ from . import XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice
 from . import XEq_Stack_VecMulSoftmaxVecMul_T_Get_SliceAdd_1
 from . import All_XEq_Stack_VecMulSoftmaxVecMul_T_Get
 from . import GetDotGetSoftmaxGetDotGet_Slice_AddTS
+from . import MulSoftmax
