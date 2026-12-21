@@ -140,3 +140,4 @@ from . import upper_triangle
 from . import tf
 from . import upper_triangle_tf
 from . import biased_upper_triangle_tf
+from . import biased_upper_triangle

@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(eq):
     (H, ((((A, i), (S[i], (S[i], u))), (S[i], S[0], (n, S[u]))), (A[i + n - u, i + n - u:], (S[i], S[0], S[u]))), ((H[i], A[i, i:Min(n, i + u)]), (S[i], S[0], S[n]))), z = \
     eq.of(
