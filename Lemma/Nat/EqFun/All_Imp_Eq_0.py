@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(self):
     (j, i), (L, S[i], S[j]) = self.of(Imply[Greater, Equal[Indexed, 0]])
     n = L.shape[1]

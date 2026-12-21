@@ -25,7 +25,7 @@ def prove(Eq):
 
     Eq <<= Bool.Imp.All_Imp.implicit_x.apply(Eq[-2], i), Bool.Imp.All_Imp.implicit_x.apply(Eq[-1], j)
 
-    Eq << Bool.Eq_0.Slice.of.Imp_Eq_0.apply(Eq[0])
+    Eq << Nat.EqFun.All_Imp_Eq_0.apply(Eq[0])
 
     Eq << Eq[-1].subs(i, j)
 
