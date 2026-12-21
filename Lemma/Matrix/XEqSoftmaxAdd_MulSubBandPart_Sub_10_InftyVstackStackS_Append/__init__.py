@@ -147,3 +147,4 @@ from . import biased_lower_triangle_tf
 from . import lower_triangle
 from . import biased_lower_triangle
 from . import bilinear_matrix_attention_biased_lower_triangle_tf
+from . import bilinear_matrix_attention_biased_lower_triangle
