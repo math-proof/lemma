@@ -4,7 +4,7 @@ import Instance.GetElem.Matrix.Type.Function.Fun_True
 import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.LinearAlgebra.Matrix.SignPow
 import Lemma.Fin.Eq_Sub.Ge
-import Lemma.Fin.NatAbsSub.eq.Sub.of.Le
+import Lemma.Fin.Eq_Sub.Le
 import Lemma.Fin.SignSub.eq.Neg1.of.Lt
 import Lemma.Fin.SignSub.eq.One.of.Gt
 import Lemma.Fin.SignSub.eq.Zero.of.Eq
@@ -45,7 +45,7 @@ private lemma main
   obtain hlt | heq | hgt := lt_trichotomy j i
   ·
     have hidx : (⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n) = i - j :=
-      NatAbsSub.eq.Sub.of.Le (le_of_lt hlt)
+      Eq_Sub.Le (le_of_lt hlt)
     rw [SignSub.eq.Neg1.of.Lt hlt, hidx]
     have hinv_pow : θ[i - j].rotaryOn u v ^ (-1 : ℤ) = (θ[i - j].rotaryOn u v)⁻¹ := by
       change Matrix.signPow _ (-1) = _
@@ -80,4 +80,4 @@ private lemma main
 
 
 -- created on 2026-11-28
--- updated on 2026-12-10
+-- updated on 2026-12-21

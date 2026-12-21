@@ -5,7 +5,7 @@ public import Lemma.Fin.CardRothBox.le.Pow2Sum.All_Lt0
 public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
 public import Lemma.Fin.CardRothLowIndex.lt.CardRothBox.of.Lt_MulMul4Square.Gt_0.Gt_0.All_Gt_0
 public import Lemma.Fin.Mul2CardRothLowIndex.le.CardRothBox.of.Le_MulMul2Square.Gt_0.Gt_0.All_Gt_0
-public import Lemma.Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff
+public import Lemma.Vector.RothMvL1RothMvOfCoeff.le.Sum_NatAbs.RothCoeff
 public import Lemma.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
 public import Lemma.Matrix.Eq_0.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
 public import Lemma.Matrix.RothHasseEval_1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic

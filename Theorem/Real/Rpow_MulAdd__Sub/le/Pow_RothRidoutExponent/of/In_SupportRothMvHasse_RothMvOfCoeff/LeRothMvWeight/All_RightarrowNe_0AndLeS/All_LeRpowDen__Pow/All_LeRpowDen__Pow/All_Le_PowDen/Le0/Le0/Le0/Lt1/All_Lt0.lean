@@ -2,9 +2,9 @@ module
 public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
-public import Lemma.Fin.RothMvWeight.ge.Zero.of.RothMvIndex
-public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
-public import Lemma.Fin.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex
+public import Lemma.Vector.Le0RothMvWeight.RothMvIndex
+public import Lemma.Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex
+public import Lemma.Vector.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.All_Le_Get.All_Lt0Get
 public import Lemma.Real.Prod_MulPowRpowDenPowRpowDenSub.le.Pow_RothRidoutExponent.of.All_LeRpowDenPow.All_LeRpowDenPow.RothMvIndex
 public import Lemma.Real.Rpow.le.Prod_MulPowSRpow.of.All_Le.All_Le_PowDen.Ge_0.Ge_0.All_Gt_0.Gt_0.RothMvIndex
 public import Theorem.Real.RothFiniteDeps
@@ -53,7 +53,7 @@ private theorem roth_ridout_hasse_support_weights_h
     intro h _
     simp [j]
   have hbal := hbalanced j hc
-  rw [hweight, RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex] at hbal
+  rw [hweight, Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex] at hbal
   have hkbound : ∀ h, k h ≤ r h := by
     intro h
     exact (Nat.le_add_right (k h) (i h)).trans (hkibound h)
@@ -61,8 +61,8 @@ private theorem roth_ridout_hasse_support_weights_h
   ·
     linarith
   ·
-    rw [RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.of.All_Le.All_Gt_0.RothMvIndex hr hkbound]
-    linarith [RothMvWeight.ge.Zero.of.RothMvIndex r i]
+    rw [Vector.RothMvWeight_RothRidoutComplement.eq.Sub_RothMvWeight.All_Le_Get.All_Lt0Get hr hkbound]
+    linarith [Vector.Le0RothMvWeight.RothMvIndex r i]
 
 /--
 [roth_ridout_support_pow_lower](https://github.com/facebookresearch/atlas-lean/blob/main/MathlibExt/NumberTheory/RothAuxiliary.lean)

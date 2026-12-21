@@ -15,3 +15,6 @@ Elementwise tangent. Available for `Tensor ℝ s` and `Tensor ℂ s` via `Tan`.
 def Tensor.tan [Tan α] (x : Tensor α s) : Tensor α s :=
   x.map Tan.tan
 
+def NDArray.tan [Tan α] (x : NDArray α s) : NDArray α s :=
+  x.map Tan.tan
+

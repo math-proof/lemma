@@ -252,7 +252,7 @@ public import Theorem.List.EqGeneralizedReflection.of.ConjSimple
 public import Theorem.List.IsReduced.of.IsReduced
 public import Theorem.List.IsReduced.of.IsReducedA
 public import Lemma.LinearMap.All_Eq_0.IsHyperbolic.IsAnisotropic
-public import Lemma.Fin.Nondegenerate.of.EqOrthogonalBilinFormTop_Bot.IsRefl
+public import Lemma.LinearMap.Nondegenerate.EqOrthogonalBilinForm.IsRefl
 public import Lemma.LinearMap.Eq_Neg.IsAlt
 public import Lemma.Submodule.Finrank.eq.SubFinrankS
 public import Theorem.Matrix.Det.eq.OneOrDet.eq.Neg1.of.EqMulMulTranspose.NeDet_0

@@ -1,5 +1,5 @@
 module
-public import Lemma.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
 public import Notation.Analysis.Real.Numbers
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 open scoped ENNReal
@@ -40,8 +40,12 @@ private lemma main
   refine congrArg (fun t => (n : ℝ₊)⁻¹ * t) (Finset.sum_congr rfl fun i _ => ?_)
   if h : φ (@Function.eval (Fin n) (fun _ => α) i ω) = a then
     simp [h]
+    change φ (@Function.eval (Fin n) (fun _ => α) i ω) = a
+    exact h
   else
     simp [h]
+    change ¬φ (@Function.eval (Fin n) (fun _ => α) i ω) = a
+    exact h
 
 
 -- created on 2026-11-02

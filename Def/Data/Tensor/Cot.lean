@@ -15,3 +15,6 @@ Elementwise cotangent. Available for `Tensor ℝ s` and `Tensor ℂ s` via `Cot`
 def Tensor.cot [Cot α] (x : Tensor α s) : Tensor α s :=
   x.map Cot.cot
 
+def NDArray.cot [Cot α] (x : NDArray α s) : NDArray α s :=
+  x.map Cot.cot
+

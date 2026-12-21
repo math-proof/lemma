@@ -3,11 +3,11 @@ public import Mathlib
 public import Initialize.Tactic.Attr.Basic
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
 public import Lemma.Fin.RothMvVanishesBelowNeg
-public import Lemma.Fin.RothMvVanishesBelow.of.Le
-public import Lemma.Fin.RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow
-public import Lemma.Fin.RothMvVanishesBelow.of.All_RothMvVanishesBelow
-public import Lemma.Fin.RothMvVanishesBelow_Sub.of.RothMvIndex
-public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvVanishesBelow.Le
+public import Lemma.MvPolynomial.RothMvVanishesBelowSum.All_RothMvVanishesBelow
+public import Lemma.MvPolynomial.RothMvVanishesBelowProd.All_RothMvVanishesBelow
+public import Lemma.MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex
+public import Lemma.Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
@@ -33,17 +33,18 @@ private lemma main
     fun s t ↦ rothMvHasse (u ⟨s.1, s.2⟩ + v ⟨t.1, t.2⟩) P
   change rothMvVanishesBelow M.det x r _
   rw [M.det_apply]
-  apply RothMvVanishesBelow_Sum.of.All_RothMvVanishesBelow
+  apply MvPolynomial.RothMvVanishesBelowSum.All_RothMvVanishesBelow
   intro σ _
-  have hprod := RothMvVanishesBelow.of.All_RothMvVanishesBelow Finset.univ
-    (fun s : Fin k ↦ rothMvHasse (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩) P)
-    (fun s : Fin k ↦ T - rothMvWeight r (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩))
-    (fun s _ ↦ RothMvVanishesBelow_Sub.of.RothMvIndex hP (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩))
+  have hprod := MvPolynomial.RothMvVanishesBelowProd.All_RothMvVanishesBelow
+    (s := Finset.univ)
+    (P := fun s : Fin k ↦ rothMvHasse (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩) P)
+    (a := fun s : Fin k ↦ T - rothMvWeight r (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩))
+    (fun s _ ↦ MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex hP (u[σ ⟨s.1, s.2⟩] + v ⟨s.1, s.2⟩))
   have hprod' : rothMvVanishesBelow (∏ s, M (σ s) s) x r
     ((k : ℝ) * T - ∑ s : Fin k, rothMvWeight r (u ⟨s.1, s.2⟩) -
       ∑ t : Fin k, rothMvWeight r (v ⟨t.1, t.2⟩)) := by
-    apply RothMvVanishesBelow.of.Le hprod
-    simp only [RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex,
+    apply MvPolynomial.RothMvVanishesBelow.Le hprod
+    simp only [Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex,
       Finset.sum_sub_distrib, Finset.sum_add_distrib,
       Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
     have hsum : (∑ s : Fin k, rothMvWeight r u[σ ⟨s.1, s.2⟩]) =

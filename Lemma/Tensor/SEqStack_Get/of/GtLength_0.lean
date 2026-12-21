@@ -1,6 +1,5 @@
 import Lemma.Tensor.EqStack_Get
 import Lemma.Tensor.GtLength.of.GtLength_0
-import Syntax.Data.Tensor.Stack
 open Tensor
 
 
@@ -19,5 +18,21 @@ private lemma main
     simp
     erw [EqStack_Get]
 
+@[path]
+private lemma ndarray
+-- given
+  (h : s.length > 0)
+  (X : NDArray α s) :
+-- imply
+  [i : s[0]] X[i]'(GtLength.of.GtLength_0.ndarray h X i) ≃ X := by
+-- proof
+  match s with
+  | [] =>
+    contradiction
+  | n :: s =>
+    simp
+    erw [EqStack_Get.ndarray]
+
 
 -- created on 2025-11-11
+-- updated on 2026-12-21

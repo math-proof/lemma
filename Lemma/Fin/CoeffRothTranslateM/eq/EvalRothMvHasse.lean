@@ -1,7 +1,7 @@
 module
 public import Lemma.Fin.CoeffRothMvHasse.eq.MulProd_ChooseExtAddCoeffAdd.of.RothMvIndex
 public import Lemma.Fin.EqRothMvHasse0
-public import Lemma.Fin.RothMvHasse0.eq.Zero.of.RothMvIndex
+public import Lemma.MvPolynomial.EqRothMvHasse_0.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
@@ -130,7 +130,7 @@ private lemma main
       have hAk : A.coeff k = 0 := Polynomial.notMem_support_iff.mp hkA
       have hBk := rothMvHasse_finSucc_coeff P a k it
       change B.coeff k = rothMvHasse it (A.coeff k) at hBk
-      rw [hAk, RothMvHasse0.eq.Zero.of.RothMvIndex] at hBk
+      rw [hAk, MvPolynomial.EqRothMvHasse_0.RothMvIndex] at hBk
       apply (Polynomial.mem_support_iff.mp hk) hBk
     have hmap : (Polynomial.map (MvPolynomial.eval xt) B).support ⊆ A.support :=
       (Polynomial.support_map_subset (MvPolynomial.eval xt) B).trans hBA

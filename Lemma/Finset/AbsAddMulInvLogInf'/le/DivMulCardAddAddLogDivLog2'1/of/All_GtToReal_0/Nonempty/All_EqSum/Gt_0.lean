@@ -1,7 +1,7 @@
 module
-public import Lemma.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
 public import Lemma.Finset.AbsAddMulInvLogInf'.le.DivMulCardAddAddLogDivLog2'1.of.All_Gt_0.Nonempty.All_EqSum.Gt_0
-open ENNReal Fin Finset MeasureTheory Real
+open ENNReal Fin Finset MeasureTheory Real Measure
 
 
 private lemma disjoint_empiricalSet
@@ -56,7 +56,7 @@ private lemma measure_union
   rw [measure_biUnion_finset (pairwise_empiricalSet n s) (fun c _ => (empiricalSet n c).measurableSet)]
   refine sum_congr rfl fun c hc => ?_
   rw [empiricalSet_eq n c]
-  apply Pi_ToMeasure.of.EqSum (hs c hc) μ
+  apply ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum (hs c hc) μ
 
 private lemma mass_ne_top
   [Fintype α] [DecidableEq α]

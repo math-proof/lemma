@@ -11,3 +11,6 @@ open Tensor
 instance [Tan α] : Tan (Tensor α s) where
   tan := Tensor.tan
 
+instance [Tan α] : Tan (NDArray α s) where
+  tan := NDArray.tan
+

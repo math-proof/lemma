@@ -1,6 +1,5 @@
 import Lemma.Tensor.Eq_Stack
-import Theorem.Data.Tensor.Functions
-import Syntax.Data.Tensor.Stack
+import Instance.Data.Tensor.Pow
 import Lemma.Vector.FlattenPow.eq.PowFlattenS
 import Lemma.Vector.PowMapSRange.eq.MapFunPow
 import Lemma.Vector.MapMap.eq.Map_Comp
@@ -27,12 +26,34 @@ private lemma main
   simp [Tensor.map₂]
   let a := (List.Vector.range n).map fun x => (X.get x).data
   let b := (List.Vector.range n).map fun x => (Y.get x).data
-  repeat erw [Vector.MapMap.eq.Map_Comp]
-  show a.flatten ^ b.flatten = ((List.Vector.range n).map fun x => (X.get x).data ^ (Y.get x).data).flatten
+  repeat erw [MapMap.eq.Map_Comp]
+  show a.flatten ^ b.flatten = List.Vector.flatten ((List.Vector.range n).map fun x => (X.get x).data ^ (Y.get x).data)
   rw [← FlattenPow.eq.PowFlattenS]
   congr
   apply PowMapSRange.eq.MapFunPow
 
+@[path]
+private lemma ndarray
+  [HPow α β α]
+-- given
+  (X : NDArray α (n :: s))
+  (Y : NDArray β (n :: s)) :
+-- imply
+  [i : n] (X[i] ^ Y[i]) = X ^ Y := by
+-- proof
+  apply ndarray_data_injective
+  funext k
+  simp only [NDArray.Stack, HPow.hPow]
+  congr 1
+  ·
+    apply congrArg X.data
+    apply Fin.ext
+    simpa [Nat.mul_comm] using Nat.div_add_mod k.val s.prod
+  ·
+    apply congrArg Y.data
+    apply Fin.ext
+    simpa [Nat.mul_comm] using Nat.div_add_mod k.val s.prod
+
 
 -- created on 2019-10-19
--- updated on 2026-10-26
+-- updated on 2026-12-21

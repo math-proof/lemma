@@ -13,7 +13,7 @@ set_option maxHeartbeats 400000
 /--
 attribute generated:
 - [path](?lemma=Tensor.SEqPermuteS__Neg.of.Le)
-- [cast](?lemma=Tensor.SEqPermuteS__Neg.of.Le)
+- [cast](?lemma=Tensor.Permute__Neg.eq.Cast.of.Le)
 -/
 @[path, cast]
 private lemma main

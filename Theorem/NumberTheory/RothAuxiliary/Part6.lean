@@ -23,7 +23,7 @@ public import Def.NumberTheory.RothAuxiliary.Part7
 public import Lemma.Fin.Lt0CardProdRothLowIndex.Lt_Div12.Lt0.Lt0
 public import Lemma.Real.RothCoordinateBase.Gt_0
 public import Lemma.Fin.CardRothBox.le.Pow2Sum.All_Lt0
-public import Lemma.Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff
+public import Lemma.Vector.RothMvL1RothMvOfCoeff.le.Sum_NatAbs.RothCoeff
 public import Lemma.Real.NormRothRidoutAuxMatrix.le.PowMul_2RothCoordinateBaseSum
 public import Lemma.Matrix.MulVecRothAuxMatrix.eq.Zero.of.EqMulVecRothRidoutAuxMatrix_0.RothCoeff
 public import Lemma.Matrix.RothHasseEval_1.eq.Zero.of.EqMulVecRothAuxMatrix_0.RothCoeff.IsAlgebraic
@@ -119,7 +119,7 @@ theorem roth_ridout_exists_auxiliary_coeff
       _ ≤ (N : ℝ) * ‖c‖ := by
         simpa [N, nsmul_eq_mul] using hsumNorm
   have hN : N ≤ 2 ^ S := Fin.CardRothBox.le.Pow2Sum.All_Lt0 hr
-  have hl1Nat := Fin.RothMvL1_RothMvOfCoeff.le.Sum_NatAbs.of.RothCoeff c
+  have hl1Nat := Vector.RothMvL1RothMvOfCoeff.le.Sum_NatAbs.RothCoeff c
   have hl1 : (rothMvL1 (rothMvOfCoeff c) : ℝ) ≤
       (((8 * rothCoordinateBase α) ^ S : ℕ) : ℝ) := by
     calc

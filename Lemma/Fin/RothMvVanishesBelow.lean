@@ -1,5 +1,5 @@
 module
-public import Lemma.Fin.RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex
+public import Lemma.Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin
 
 
@@ -37,7 +37,7 @@ private lemma main
   have hwv : b ≤ rothMvWeight r v := by
     by_contra hnot
     exact hQv (hQ v (lt_of_not_ge hnot))
-  rw [← huv, RothMvWeightAdd.eq.AddRothSMvWeight.of.RothMvIndex] at hi
+  rw [← huv, Vector.RothMvWeight_Add.eq.Add_RothMvWeight.RothMvIndex] at hi
   linarith
 
 

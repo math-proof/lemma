@@ -1,7 +1,7 @@
 module
-public import Lemma.Fin.RothKroneckerBounded_Sum.of.All_RothKroneckerBounded
-public import Lemma.Fin.RothKronecker.ne.Zero.of.Ne_0.Gt_1
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.MvPolynomial.RothKroneckerBounded_Sum.All_RothKroneckerBounded
+public import Lemma.MvPolynomial.NeRothKronecker.Ne_0.Lt1
+open MathlibExt.NumberTheory.RothAuxiliary Fin MvPolynomial
 
 
 @[path]
@@ -25,7 +25,7 @@ private lemma main
     simpa [Algebra.smul_def, rothKronecker] using hc
   have hPb : rothKroneckerBounded D P := by
     dsimp [P]
-    apply RothKroneckerBounded_Sum.of.All_RothKroneckerBounded Finset.univ
+    apply RothKroneckerBounded_Sum.All_RothKroneckerBounded (s := Finset.univ)
     intro a _ i hi h
     if hca : c a = 0 then
       simp [hca] at hi
@@ -34,7 +34,7 @@ private lemma main
       simpa [MvPolynomial.support_smul_eq hca] using hi
   apply Fintype.linearIndependent_iff.mp h₁ c _ j
   by_contra hP
-  exact RothKronecker.ne.Zero.of.Ne_0.Gt_1 h₀ hP hPb hmap
+  exact NeRothKronecker.Ne_0.Lt1 h₀ hP hPb hmap
 
 
 -- created on 2026-10-21

@@ -2,10 +2,10 @@ module
 public import Initialize.Tactic.Attr.Basic
 public import Mathlib
 public import Lemma.Fin.InvolutiveRothFlip
-public import Lemma.Fin.RothCentered_RothFlip.eq.NegRothCentered.of.RothBox.All_Gt_0
-public import Lemma.Fin.RothCentered_RothFlip.eq.RothCentered.of.RothBox.Ne
+public import Lemma.Vector.RothCentered_RothFlip.eq.NegRothCentered.RothBox.All_Lt0
+public import Lemma.Vector.RothCentered_RothFlip.eq.RothCentered.RothBox.Ne
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin Vector
 public section
 
 
@@ -32,8 +32,8 @@ private lemma main
     rw [← Finset.sum_neg_distrib]
     apply Finset.sum_congr rfl
     intro j _
-    rw [RothCentered_RothFlip.eq.NegRothCentered.of.RothBox.All_Gt_0 hr,
-      RothCentered_RothFlip.eq.RothCentered.of.RothBox.Ne hkh]
+    rw [RothCentered_RothFlip.eq.NegRothCentered.RothBox.All_Lt0 hr,
+      RothCentered_RothFlip.eq.RothCentered.RothBox.Ne hkh]
     ring
   change
     (∑ j : RothBox r,

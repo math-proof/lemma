@@ -3,9 +3,9 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
-public import Lemma.Fin.RothDegreeBound.of.All_RothDegreeBound
-public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.Matrix.RothDegreeBoundDet_Fun_Mul.All_RothDegreeBound
+public import Lemma.MvPolynomial.RothDegreeBoundOverRothMvHasse.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin Matrix MvPolynomial
 
 
 /--
@@ -20,9 +20,9 @@ private lemma main
 -- imply
   rothDegreeBound (rothHasseDet P u v) (fun h ↦ k * r[h]) := by
 -- proof
-  apply RothDegreeBound.of.All_RothDegreeBound
+  apply RothDegreeBoundDet_Fun_Mul.All_RothDegreeBound
   intro s t
-  apply RothDegreeBoundOver_RothMvHasse.of.RothMvIndex hP (u[s] + v[t])
+  apply RothDegreeBoundOverRothMvHasse.RothMvIndex hP (u[s] + v[t])
 
 
 -- created on 2026-10-21

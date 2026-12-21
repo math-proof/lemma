@@ -1,5 +1,5 @@
 module
-public import Lemma.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
 open Fin MeasureTheory
 
 

@@ -3,7 +3,7 @@ public import Mathlib.Data.Nat.Notation
 public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
-public import Lemma.Fin.RothMvHasse.eq.Zero.of.Lt
+public import Lemma.MvPolynomial.EqRothMvHasse.LtGet
 public import Lemma.Fin.CoeffRothTranslateM.eq.EvalRothMvHasse
 open MathlibExt.NumberTheory.RothAuxiliary Fin Set
 
@@ -28,7 +28,7 @@ private lemma main
   intro i hi h
   by_contra hri
   have hgt : r[h] < i h := Nat.lt_of_not_ge hri
-  have hzero : rothMvHasse i P = 0 := RothMvHasse.eq.Zero.of.Lt hP hgt
+  have hzero : rothMvHasse i P = 0 := MvPolynomial.EqRothMvHasse.LtGet hP hgt
   have hcoeff := MvPolynomial.mem_support_iff.mp hi
   rw [CoeffRothTranslateM.eq.EvalRothMvHasse, hzero, map_zero] at hcoeff
   exact hcoeff rfl

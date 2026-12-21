@@ -4,7 +4,7 @@ public import Initialize.Tactic.Attr.Basic
 public import Def.NumberTheory.RothAuxiliary.Part7
 public import Lemma.Fin.EvalRothTranslateM.eq.Eval_Add
 public import Lemma.MvPolynomial.MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex
-public import Lemma.Fin.RothMvVanishesBelow_Sub.of.RothMvIndex
+public import Lemma.MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex
 public import Lemma.Nat.Add_1.le.Pow2.of.Gt_0
 public import Theorem.Real.RothFiniteDeps
 open MathlibExt.NumberTheory.RothAuxiliary
@@ -217,7 +217,7 @@ private theorem main
       exact AbsCoeffRothTranslate.le.MulMulPow4SumRothMvL1Prod_PowMax.of.RothMvIndex
         P x r hP i l
     have hweight : T - rothMvWeight r i ≤ rothMvWeight r l := by
-      have hv := RothMvVanishesBelow_Sub.of.RothMvIndex hvan i
+      have hv := MvPolynomial.RothMvVanishesBelowRothMvHasse.RothMvIndex hvan i
       by_contra hn
       exact (MvPolynomial.mem_support_iff.mp hl) (hv l (lt_of_not_ge hn))
     have hexp : -a * rothMvWeight r l ≤ -a * (T - rothMvWeight r i) := by

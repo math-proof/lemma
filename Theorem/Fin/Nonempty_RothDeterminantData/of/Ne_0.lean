@@ -1,9 +1,9 @@
 module
 public import Mathlib
-public import Lemma.Fin.RothMvL1_RothMvHasse.le.MulPow2SumRothMvL1.of.RothMvIndex
-public import Lemma.Fin.RothMvL1Det.le.MulFactorialPow.of.All_LeRothMvL1
-public import Lemma.Fin.RothDegreeBoundOver_RothMvHasse.of.RothMvIndex
-public import Lemma.Fin.RothDegreeBound.of.All_RothDegreeBound
+public import Lemma.MvPolynomial.RothMvL1RothMvHasse.le.MulPow2_RothMvL1.RothMvIndex.MvPolynomialFin_Int
+public import Lemma.Matrix.RothMvL1Det.le.MulFactorial_Pow.All_LeRothMvL1
+public import Lemma.MvPolynomial.RothDegreeBoundOverRothMvHasse.RothMvIndex
+public import Lemma.Matrix.RothDegreeBoundDet_Fun_Mul.All_RothDegreeBound
 public import Lemma.MvPolynomial.MapRothMvHasse.eq.RothMvHasse_Map.MvPolynomialFin.RothMvIndex
 public import Lemma.Fin.Any_And_Det_RothMvHasse.ne.Zero.of.All_RothDegreeBoundOver.LinearIndependent
 public import Lemma.Fin.LeNatDegreeRothLastEquiv

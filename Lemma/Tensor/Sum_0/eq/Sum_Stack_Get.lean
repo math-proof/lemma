@@ -1,8 +1,12 @@
 import Lemma.Tensor.EqStack_Get
-import Def.Data.Tensor.Sum
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.Sum_0.eq.Sum_Stack_Get)
+- [fin](?lemma=Tensor.Sum_0.eq.Sum_Stack_Get.fin)
+-/
 @[path, fin]
 private lemma main
   [Add α] [Zero α]
@@ -14,5 +18,17 @@ private lemma main
   erw [EqStack_Get]
   rfl
 
+@[path]
+private lemma ndarray
+  [Add α] [Zero α]
+-- given
+  (X : NDArray α (n :: s)) :
+-- imply
+  X.sum 0 = ([i : n] X[i]).sum 0 := by
+-- proof
+  erw [EqStack_Get.ndarray]
+  rfl
+
 
 -- created on 2026-07-21
+-- updated on 2026-12-21

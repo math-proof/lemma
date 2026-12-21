@@ -1,8 +1,8 @@
 module
-public import Lemma.Fin.Pi_ToMeasure.of.EqSum
+public import Lemma.Measure.ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum
 public import Lemma.Real.Any_And_AbsSub.le.DivCard.of.EqSum_1.All_Ge_0.Gt_0
 public import Lemma.Real.NhdsNegSum_Mul_LogDiv.of.All_Gt_0.All_LeAbsSub_DivCard.All_EqSum.All_Ge_0
-open ENNReal Filter Fin Finset MeasureTheory Real
+open ENNReal Filter Fin Finset MeasureTheory Real Measure
 
 
 private lemma liminf_open
@@ -45,7 +45,7 @@ private lemma liminf_open
       intro ω hω
       simpa [show ∀ a, countVec ω a = c n a from hω] using hUn
     have hleμ := measure_mono (μ := Measure.pi fun _ : Fin n => μ.toMeasure) hsub
-    have heq := Pi_ToMeasure.of.EqSum hsumc μ
+    have heq := ArgsIndentedPropertyMeasurePiFun_ToMeasure.PMF.EqSum hsumc μ
     have hto : ((Measure.pi fun _ : Fin n => μ.toMeasure) {ω : Fin n → α | ∀ a, countVec ω a = c n a}).toReal = (Nat.multinomial univ (c n) : ℝ) * ∏ a, m a ^ c n a := by
       rw [heq]
       simp only [toReal_mul, toReal_natCast, toReal_prod, toReal_pow, m]
