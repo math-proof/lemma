@@ -26,7 +26,7 @@ def apply(given, wrt=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Nat
 
     m, n = Symbol(integer=True, positive=True, given=True)
     f = Symbol(real=True, shape=(n,), given=True)
@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << ~Eq[0]
 
-    Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-1])
+    Eq << Nat.All.All.apply(Eq[-1])
 
     Eq << ~Eq[-1]
 

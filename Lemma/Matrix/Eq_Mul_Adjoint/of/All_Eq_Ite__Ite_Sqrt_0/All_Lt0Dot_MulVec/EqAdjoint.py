@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq.L_lower = Set.All.All.push_right_endpoint.apply(Eq[-1], Eq[-2])
 
-    Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-3])
+    Eq << Nat.All.All.apply(Eq[-3])
 
     Eq.L_is_zero = Bool.Function_Eq.Eq_Ite.apply(Eq[2], -1)
 
@@ -68,7 +68,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_Imp.apply(Eq[-1])
 
-    Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-1])
+    Eq << Nat.All.All.apply(Eq[-1])
 
     Eq.A_ij = Equal(A[i, j], Piecewise(
         (Eq.A_lower.rhs.rhs, j < i),

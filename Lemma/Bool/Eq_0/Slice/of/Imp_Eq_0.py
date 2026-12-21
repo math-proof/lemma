@@ -9,7 +9,7 @@ def apply(self):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Tensor
+    from Lemma import Bool, Tensor, Nat
 
     n = Symbol(integer=True, positive=True)
     L = Symbol(shape=(n, n), super_complex=True)
@@ -18,7 +18,7 @@ def prove(Eq):
 
     Eq << Bool.All.of.All_Imp.apply(Eq[0], j)
 
-    Eq << Bool.All.of.All.limits.domain_defined.apply(Eq[-1], j)
+    Eq << Nat.All.All.apply(Eq[-1], j)
 
     Eq << Eq[-1].this(i).find(Max).simplify()
 

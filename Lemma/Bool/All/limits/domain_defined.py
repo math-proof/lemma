@@ -35,7 +35,7 @@ def prove(Eq):
 
     Eq << Bool.Imp.et.Imp.Iff.apply(Eq[0])
 
-    Eq << Eq[-2].this.lhs.apply(Bool.All.of.All.limits.domain_defined)
+    Eq << Eq[-2].this.lhs.apply(Nat.All.All)
     Eq << Eq[-1].this.rhs.apply(Nat.All.All.domain_defined)
 
 
