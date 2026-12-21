@@ -37,7 +37,7 @@ def prove(Eq):
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.lhs.apply(Complex.EqCeilSubDivS.ou.EqCeilSubDivS.NeCeilSubDivS)
 
-    Eq << Eq[-2].this.lhs.apply(Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS)
+    Eq << Eq[-2].this.lhs.apply(Complex.Mul_CubicRoot.eq.MulCubicRoot_Pow.EqCeilSubDivS)
 
     Eq << Eq[-1].this.find(Greater).apply(Complex.GtAddArgS.Is.EqCeilSubDivS, simplify=None)
 
@@ -46,8 +46,8 @@ def prove(Eq):
     Eq <<= Bool.FunctionEq.FunctionEq.apply(Eq[-2]), Bool.FunctionEq.FunctionEq.apply(Eq[-1])
 
     Eq <<= Eq[-2].this.apply(Bool.Imp_Imp.Is.ImpAnd), Eq[-1].this.apply(Bool.Imp_Imp.Is.ImpAnd)
-    Eq <<= Eq[-2].this.lhs.apply(Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS)
-    Eq <<= Eq[-1].this.lhs.apply(Complex.MulPowS_Inv3.eq.MulPowS.of.EqCeilSubDivAddArgS)
+    Eq <<= Eq[-2].this.lhs.apply(Complex.Mul_CubicRoot.eq.MulCubicRoot_Pow.EqCeilSubDivS)
+    Eq <<= Eq[-1].this.lhs.apply(Complex.Mul_CubicRoot.eq.MulCubicRoot_Pow.EqCeilSubDivS)
     Eq << Eq[-1].this.find(Add ** -1).apply(Complex.Expr.eq.AddRe_MulIIm)
 
 

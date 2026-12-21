@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(is_nonzero_A, is_nonzero_B, eq):
     A = is_nonzero_A.of(Unequal[0])
     B = is_nonzero_B.of(Unequal[0])
