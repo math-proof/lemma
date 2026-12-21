@@ -28,7 +28,8 @@ example :
   have hlip : ∀ t ∈ Icc (0 : ℝ) 1,
       LipschitzWith (1 : NNReal) (fun y : ℝ ↦ y) := fun _ _ ↦ LipschitzWith.id
   obtain ⟨x, hx0, hx, C, hC⟩ := explicit_euler_first_order_convergence
-    (fun (_ : ℝ) (y : ℝ) ↦ y) 0 1 1 1 (by norm_num) hf hlip
+    (f := fun (_ : ℝ) (y : ℝ) ↦ y) (t₀ := 0) (T := 1) (x₀ := 1) (L := 1)
+    (by norm_num) hf hlip
   refine ⟨x, hx0, by simpa using hx, C, ?_⟩
   intro h hh n hn
   have hrec : ∀ k : ℕ, (1 + h) ^ (k + 1) =

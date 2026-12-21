@@ -1,17 +1,20 @@
-import Initialize.Tactic.Attr.Basic
-import Mathlib.Analysis.SpecialFunctions.Exp
+import Lemma.Tensor.EqStack_Get
+import Lemma.Tensor.Exp.eq.MulSoftmax_KeepdimSumExp
+import Lemma.Tensor.MapStack.eq.Stack_Map
+open Exp Tensor
 
 
 @[path]
 private lemma main
-  [NeZero n]
-  {x : Fin m → Fin n → ℝ} :
+-- given
+  (X : Tensor ℝ [m, n]) :
 -- imply
-  (fun i j => Real.exp (x i j)) = fun i j => Real.exp (x i j) / (∑ k, Real.exp (x i k)) * ∑ k, Real.exp (x i k) := by
+  [i < m] exp X[i] = X.softmax * (exp X).sum.keepdim := by
 -- proof
-  funext i j
-  rw [div_mul_cancel₀]
-  exact (Finset.sum_pos (fun k _ => Real.exp_pos (x i k)) Finset.univ_nonempty).ne'
+  refine Eq.trans ?_ (Exp.eq.MulSoftmax_KeepdimSumExp X 1)
+  exact (Stack_Map.eq.MapStack (f := Exp.exp) (fun i : Fin m => X[i])).trans
+    (congrArg (Tensor.map Exp.exp) (EqStack_Get X))
 
 
 -- created on 2022-01-10
+-- updated on 2026-12-21

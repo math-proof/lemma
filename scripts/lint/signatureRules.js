@@ -32,6 +32,16 @@ function explicitGivenBinders(groups) {
     return groups.filter((g) => g.kind === 'explicit');
 }
 
+// Only unwrap a complete Fact application. In particular, Fact P → Q
+// and Fact (P) ∧ (Q) have a different outer connective.
+function factProposition(type) {
+    const arg = /^Fact(?:\s+|(?=\())(.+)$/u.exec(type)?.[1];
+    if (!arg) return null;
+    if (arg.startsWith('(') && findTop(arg, (s, i) => s[i] === ')') === arg.length - 1)
+        return arg.slice(1, -1).trim();
+    return /^[\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ.]*$/u.test(arg) ? arg : null;
+}
+
 /** First line/col that ends the `-- given` region: `-- imply`, else `:` / `:=` / `-- proof`. */
 function givenRegionEnd(d, sig) {
     const { given, imply, proof } = d.markers;
@@ -942,6 +952,23 @@ export function signatureRules(ctx) {
             const m = /^NeZero\s+([\p{L}_][\p{L}\p{N}_'!?₀-₉ₐ-ₜ]*)$/u.exec(String(t || '').trim());
             return m ? m[1] : null;
         };
+        // A positive natural is nonzero. Changing a named proof to an instance
+        // can require edits to the proof and callers, so only suggest the change.
+        const implicitNats = new Set();
+        for (const g of groups) {
+            if (g.kind === 'explicit' && g.deflt == null && implicitNats.size) {
+                const name = /^([^\s>]+)\s*>\s*0$/u.exec(g.type?.trim())?.[1];
+                if (implicitNats.has(name)) {
+                    ctx.warn('binder-nat-pos', g.line + 1, g.col + 1,
+                        `prefer \`[NeZero (${name} : ℕ)]\` above \`-- given\` in place of \`(${g.flat})\` and remove \`${name}\` from its implicit binder`);
+                }
+            }
+            const nat = g.kind === 'implicit' && BASIC_NEZERO.get(g.type?.trim()) === 'ℕ';
+            for (const name of g.names) {
+                if (nat && name !== '_') implicitNats.add(name);
+                else implicitNats.delete(name);
+            }
+        }
         /** instance line:col keys that already got `binder-nezero-fuse` (suppress conflicting `binder-dep-inst`) */
         const neZeroFusedInst = new Set();
         if (given != null || imply != null) {
@@ -1184,6 +1211,14 @@ export function signatureRules(ctx) {
             ? groups.filter((g) => g.line > given && (imply == null || g.line < imply))
             : [];
         for (const g of gg) {
+            const prop = g.deflt == null && g.type?.startsWith('Fact') && factProposition(g.type);
+            if (prop && (g.kind === 'explicit' || g.kind === 'instImplicit')) {
+                const shown = `${g.open}${g.flat}${closeOf(g.open)}`;
+                ctx.warn(g.kind === 'explicit' ? 'binder-explicit-fact' : 'inst-under-given',
+                    g.line + 1, g.col + 1,
+                    `remove Fact under \`-- given\` and simplify \`${shown}\` to \`(${g.names.join(' ') || 'h'} : ${prop})\``);
+                continue;
+            }
             if (g.kind !== 'instImplicit') continue;
             const shown = `[${g.flat}]`;
             if (g.names.length) {

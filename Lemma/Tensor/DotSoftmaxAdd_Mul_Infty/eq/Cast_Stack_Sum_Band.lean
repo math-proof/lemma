@@ -1,6 +1,6 @@
 import Lemma.Tensor.DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Gather
 import Lemma.Fin.SumFilter.eq.Sum
-import Lemma.Fin.SumFilter.eq.Sum.of.All_Le.EqEMod.Lt.Gt_0
+import Lemma.Finset.Sum.All_Imp_ImpEqModSub_Val.EqModSub_Val.LtVal_Add.Lt0
 import Instance.Data.Vector.Basic.Dot
 open Tensor
 set_option maxHeartbeats 1000000
@@ -67,9 +67,10 @@ private lemma dilated
           v i ⟨b + m * d, by have := Nat.LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 hd m.2; omega⟩ t : ℝ) : Tensor ℝ [])) : Tensor ℝ [d_v]) : Tensor ℝ* [d_v]) := by
 -- proof
   intro Ξ A Vᵢ
+  have : NeZero d := ⟨Nat.ne_of_gt hd⟩
   exact DotSoftmaxAdd_Mul_Infty.eq.Cast_Stack_Sum_Gather (fun i j => ((i.val : ℤ) < (j.val : ℤ) + l ∧ (j.val : ℤ) < (i.val : ℤ) + u ∧ ((j.val : ℤ) - (i.val : ℤ)) % d = 0)) a v
     (fun m : Fin ((min n (i.val + u) - b + d - 1) / d) => (⟨b + m * d, by have := Nat.LtAdd_Mul.of.Lt_DivSubAddSub1.Gt_0 hd m.2; omega⟩ : Fin n))
-    (fun i => ⟨i, ⟨by omega, by omega, by simp⟩⟩) i (fun g => Fin.SumFilter.eq.Sum.of.All_Le.EqEMod.Lt.Gt_0 i l u d b hd hb1 hb2 hb3 g)
+    (fun i => ⟨i, ⟨by omega, by omega, by simp⟩⟩) i (fun g => Finset.Sum.All_Imp_ImpEqModSub_Val.EqModSub_Val.LtVal_Add.Lt0 (u := u) (h_b1 := hb1) (h_b2 := hb2) (h_b3 := hb3) (g := g))
 
 
 -- created on 2026-10-01

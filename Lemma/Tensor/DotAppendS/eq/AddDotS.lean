@@ -54,7 +54,7 @@ private lemma vm
     apply (GetDot.eq.Sum_MulGetS.une _ _ j).trans
     rw [Fin.sum_univ_add]
     have h1 : (∑ i : Fin n, (Tensor.vstack x y)[Fin.castAdd m i] * id (α := Tensor α []) (Tensor.vstack P Q)[Fin.castAdd m i][j]) = ∑ i : Fin n, x[i] * id (α := Tensor α []) P[i][j] := by
-      apply Fin.Sum.of.All_Eq
+      apply Vector.Sum.All_Eq
       intro i
       apply congrArg₂ (fun (a b : Tensor α []) => id (α := Tensor α []) a * b)
       ·
@@ -63,7 +63,7 @@ private lemma vm
         apply congrArg (fun t : Tensor α [k] => (t[j] : Tensor α []))
         simpa [GetElem.getElem, Fin.castAdd] using GetAppend.eq.Get.of.Lt (A := P) (B := Q) i.isLt
     have h2 : (∑ i : Fin m, (Tensor.vstack x y)[Fin.natAdd n i] * id (α := Tensor α []) (Tensor.vstack P Q)[Fin.natAdd n i][j]) = ∑ i : Fin m, y[i] * id (α := Tensor α []) Q[i][j] := by
-      apply Fin.Sum.of.All_Eq
+      apply Vector.Sum.All_Eq
       intro i
       apply congrArg₂ (fun (a b : Tensor α []) => id (α := Tensor α []) a * b)
       ·

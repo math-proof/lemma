@@ -13,7 +13,8 @@ private lemma main
   X.softmax (d + 1) = [i < n] (X[i].softmax d) := by
 -- proof
   rw [Softmax.eq.OfVectorMap_FunSoftmax.of.GtLength h]
-  apply OfVectorMapToVector.eq.Stack id
+  exact OfVectorMapToVector.eq.Stack (g := id) (fun x => x.softmax d) X
 
 
 -- created on 2025-11-30
+-- updated on 2026-12-21

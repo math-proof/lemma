@@ -18,9 +18,9 @@
 
         <div v-for="err of meta.error">
             <h5>{{err.type}}:</h5>
-            <p class="pre-wrap warning">{{err.info}}</p>
+            <p class="pre-wrap warning"><DiagnosticText :text="err.info" /></p>
             <h5>code:{{ err.line }}:{{ err.col }}</h5>
-            <p class="pre-wrap error">{{err.code}}</p>
+            <p class="pre-wrap error"><DiagnosticText :text="err.code" /></p>
             <hr>
         </div>
 
@@ -37,6 +37,7 @@
 </template>
 
 <script setup>
+import { h, shallowRef, toDisplayString } from 'vue'
 import lemma from "./lemma.vue"
 import declaration from "./declaration.vue"
 import Vue from "../js/vue.js";
@@ -59,6 +60,56 @@ const props = defineProps([
 ]);
 
 const $emit = defineEmits(['update:module']);
+
+const sorrySources = new Map();
+function DiagnosticText({ text }) {
+    const module = props.module;
+    if (!module || typeof text !== 'string' || !text.includes('sorryAx'))
+        return toDisplayString(text);
+
+    if (!sorrySources.has(module))
+        sorrySources.set(module, { source: shallowRef(), pending: null, retryAt: 0 });
+    const entry = sorrySources.get(module);
+    function resolveSource() {
+        if (entry.source.value || Date.now() < entry.retryAt) return entry.source.value;
+        return entry.pending ??= fetch('/lean/api/sorry.json?module=' + encodeURIComponent(module))
+            .then(async response => {
+                if (!response.ok) throw new Error(response.statusText);
+                const result = await response.json();
+                const url = result?.href && new URL(result.href, location.href);
+                entry.source.value = url?.origin === location.origin ? result : null;
+                return entry.source.value;
+            })
+            .catch(() => { entry.source.value = null; })
+            .finally(() => {
+                entry.pending = null;
+                if (!entry.source.value) entry.retryAt = Date.now() + 3000;
+            });
+    }
+    async function activate(event) {
+        event.stopPropagation();
+        if (entry.source.value) return;
+        event.preventDefault();
+        const source = await resolveSource();
+        if (source && module === props.module) location.assign(source.href);
+    }
+    const source = entry.source.value;
+    return text.split(/(\bsorryAx\b)/).map((part, index) =>
+        !(index % 2) ? part : source === null
+            ? h('span', { onMouseenter: resolveSource }, part)
+            : h('a', {
+            href: source?.href,
+            tabindex: 0,
+            title: source ? `${source.module}:${source.line}` : 'Find sorry source',
+            style: { cursor: 'pointer', textDecoration: 'underline' },
+            onMouseenter: resolveSource,
+            onFocus: resolveSource,
+            onClick: activate,
+            onKeydown(event) {
+                if (event.key === 'Enter' && !source) activate(event);
+            },
+        }, part));
+}
 
 const self = new Vue({
 	props,
@@ -1295,7 +1346,7 @@ where
                 line += 2;
                 var lemma = this.lemma[index];
                 if (lemma.comment) {
-                    ++line;
+                    line += lemma.commentLines ?? 1;
                     if (find < line)
                         return [index, 'comment', null];
                 }
@@ -1414,7 +1465,7 @@ where
                 if (lemma.comment) {
                     if (index == i && attr == 'comment')
                         return line;
-                    ++line;
+                    line += lemma.commentLines ?? 1;
                 }
 
                 if (lemma.attribute) {

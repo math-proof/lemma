@@ -20,7 +20,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Algebra.Module.Basic
 public import Mathlib.Topology.UniformSpace.Cauchy
 public import Def.v1.Atlas.LieGroups.code.CompactMeasures
-public import Theorem.Complex.Eq_Sum_Mul
+public import Lemma.Complex.Eq_Sum_Mul
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Topology.ContinuousMap.Algebra
 public import Mathlib.Topology.UniformSpace.CompactConvergence

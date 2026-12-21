@@ -98,7 +98,7 @@ public import Lemma.List.All.of.All.IsChain.Ne
 public import Lemma.Fin.CoxeterHalfGroupMap_CoxeterHalfGroupMap.eq.CoxeterHalfGroupMap
 public import Theorem.Finset.SeparatedByWall.of.AdjacentToSimplicialComplex.HasSufficientReversibleFoldings
 public import Theorem.Set.EqSimpleDeletionImpliesCoxeterSystem.of.SatisfiesDeletionConditionGen.EqClosure_Range_Top.All_NeMul_1.All_EqMul_1
-public import Theorem.Finset.AgreeOnImage.of.AgreeOn
+public import Lemma.Finset.AgreeOnImage.of.AgreeOn
 public import Theorem.List.ImageGalleryStutters.is.GalleryStuttersUnderToFun
 public import Lemma.Nat.FormVal
 public import Theorem.Real.EqSigma.of.EqBilinForm_E_0
@@ -196,7 +196,7 @@ public import Theorem.Fin.SquareDetV'.eq.One.of.All_Eq.Nondegenerate
 public import Theorem.Fin.GapVector.in.Spaces.of.LtVal_Val.IsStrictFlag
 public import Lemma.Fin.Finrank.eq.AddFinrank.IsStrictFlag
 public import Theorem.Fin.SpacesVal.lt.SpacesAddVal1.of.IsStrictFlag
-public import Lemma.Fin.SquareDetV.eq.One.of.All_Eq.Nondegenerate
+public import Lemma.LinearMap.EqPowDet_21.All_Eq.Nondegenerate
 public import Theorem.Fin.SchreierCell_0.eq.SpacesSubVal1.of.GtVal_0
 public import Lemma.Equiv.Any_Lt.Ne_1
 public import Lemma.Nat.TopologicalGroupProp

@@ -1,4 +1,4 @@
-import Lemma.Fin.Sum.of.All_Eq
+import Lemma.Vector.Sum.All_Eq
 import Lemma.Vector.Sum.eq.Sum_Get
 open Fin Vector
 
@@ -19,11 +19,9 @@ private lemma main
 -- imply
   x.sum = y.sum := by
 -- proof
-  have h_n := h_n
+  subst h_n
   repeat rw [Sum.eq.Sum_Get]
-  rw [Sum.of.All_Eq h]
-  have h_n := h_n
-  aesop
+  exact Sum.All_Eq h
 
 @[path, Fun 2]
 private lemma Fun
@@ -38,10 +36,10 @@ private lemma Fun
 -- proof
   subst h_n
   rw [Sum.eq.Sum_Get.fun, Sum.eq.Sum_Get.fun]
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro i
   simpa [GetElem.fin, Fin.cast_eq_self] using h i
 
 
 -- created on 2025-11-06
--- updated on 2026-11-30
+-- updated on 2026-12-21

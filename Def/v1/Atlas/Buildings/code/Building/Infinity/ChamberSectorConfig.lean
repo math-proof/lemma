@@ -1,7 +1,7 @@
 module
 public import Def.v1.Atlas.Buildings.code.Building.Infinity.Sectors.Part3
 public import Lemma.Fin.All_All_Any_And_InAndAll_In_Vertices
-public import Theorem.Finset.AgreeOnImage.of.AgreeOn
+public import Lemma.Finset.AgreeOnImage.of.AgreeOn
 public import Def.v1.Atlas.Buildings.code.ChamberComplex.Uniqueness
 set_option linter.unusedSectionVars false
 open ChamberComplex

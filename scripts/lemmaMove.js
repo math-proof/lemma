@@ -87,6 +87,16 @@ function* leanFiles(directory) {
   }
 }
 
+/** Rename `private lemma <from>` to `private lemma <to>` inside one file and stamp `-- updated on`. */
+export function renamePrivateLemma(source, from, to, today) {
+  const pattern = new RegExp('^private lemma ' + escapeRegex(from) + '(?=\\s|:|$)', 'gm');
+  const content = source.replace(pattern, 'private lemma ' + to);
+  if (/^-- updated on /m.test(content)) {
+    return content.replace(/^-- updated on .*/gm, '-- updated on ' + today);
+  }
+  return content.replace(/([^\n])$/, '$1\n') + '-- updated on ' + today + '\n';
+}
+
 export function mergeSource(source, destination, name, today, options = {}) {
   const main = privateLemma('main');
   const rename = (line) => line.replace(main, 'private lemma ' + name);
@@ -780,6 +790,57 @@ function exportedShortSuffixes(ast) {
   return sawPath ? pathSuffixes : anyPrivateSuffixes;
 }
 
+/** Published spelling: `main` is the bare module, any other lemma is `Module.<lemma>`. */
+function publishedName(module, lemma) {
+  return lemma === 'main' ? module : module + '.' + lemma;
+}
+
+/**
+ * Same-file published rename inside `Module.lean`:
+ * `Module` → `Module.tf` (`main` → `tf`), `Module.tf` → `Module` (`tf` → `main`),
+ * and `Module.tf` → `Module.torch` (`tf` → `torch`).
+ * `import Lemma.<Module>` stays, and other suffixes (`Module.helper`) stay.
+ */
+export function makeInPlaceRewriter(options) {
+  const module = options.module ?? options.src;
+  const fromLemma = options.fromLemma ?? 'main';
+  const toLemma = options.toLemma ?? options.sublemma;
+  const moduleShort = options.moduleShort ?? options.srcShort;
+  const srcPackage = options.srcPackage;
+  const fromPublished = publishedName(module, fromLemma);
+  const toPublished = publishedName(module, toLemma);
+  const fromShort = publishedName(moduleShort, fromLemma);
+  const toShort = publishedName(moduleShort, toLemma);
+  const published = (from, to, bare) => {
+    const end = bare
+      ? '(?:\\.main\\b|(?![.\\p{L}\\p{N}_\'!?]))'
+      : '(?![\\p{L}\\p{N}_\'!?])';
+    const pattern = new RegExp(
+      '(?<![\\p{L}\\p{N}_\'!?.])' + escapeRegex(from) + end,
+      'gu',
+    );
+    return (text) => text.replace(pattern, to);
+  };
+  const rewriteQualified = published(fromPublished, toPublished, fromLemma === 'main');
+  const rewriteShort = published(fromShort, toShort, fromLemma === 'main');
+  const hasPackageOpen = new RegExp('open(?: [\\p{L}\\p{N}_.]+)* ' + escapeRegex(srcPackage) + '\\b', 'u');
+  const importLine = /^[^\S\r\n]*import\b[^\n]*/gm;
+  return (original, file) => {
+    const imports = [];
+    const shielded = original.replace(importLine, (line) => {
+      imports.push(line);
+      return `\0IMPORT${imports.length - 1}\0`;
+    });
+    let content = mapLeanCode(shielded, rewriteQualified);
+    const relative = file ? path.relative(root, file) : '';
+    const isLemmaFile = !file
+      || relative.split(path.sep)[0] === 'Lemma'
+      || String(file).split(path.sep).includes('Lemma');
+    if (isLemmaFile && hasPackageOpen.test(original)) content = mapLeanCode(content, rewriteShort);
+    return content.replace(/\0IMPORT(\d+)\0/g, (_, index) => imports[Number(index)]);
+  };
+}
+
 export function makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast }) {
   const srcPattern = escapeRegex(src);
   const tail = "((?:\\.[a-z0-9_']+)*(?:\\b[^.\\r\\n]|$))";
@@ -873,16 +934,41 @@ export function resolveDestination({ suggested, to, explicit, exists }) {
   return { realDst, dst: base, sublemma: inferred };
 }
 
+/**
+ * A trailing lowercase component names a sublemma when `<module>.lean` is absent
+ * and the parent file declares that `private lemma`. A real `<module>.lean` wins.
+ */
+function locatePublishedSource(published, leanFile) {
+  const libs = process.env.LEAN_LIB ? [process.env.LEAN_LIB] : ['Lemma', 'Theorem'];
+  for (const lib of libs) {
+    const srcFile = leanFile(lib, published);
+    if (isFile(srcFile)) return { lib, srcFile, module: published, lemma: 'main' };
+  }
+  const suffix = /\.([a-z_][a-z0-9_']*)$/.exec(published)?.[1];
+  if (!suffix || suffix === 'main') return null;
+  const parent = published.slice(0, -(suffix.length + 1));
+  for (const lib of libs) {
+    const srcFile = leanFile(lib, parent);
+    if (!isFile(srcFile)) continue;
+    const text = fs.readFileSync(srcFile, 'utf8');
+    if (lines(text).some((line) => privateLemma(suffix).test(line))) {
+      return { lib, srcFile, module: parent, lemma: suffix };
+    }
+  }
+  return null;
+}
+
 function renameModule(from, to, options = {}) {
   const explicit = options.suffix;
   if (explicit !== undefined) validateSuffix(explicit);
   const directories = searchRoots.filter((dir) => fs.statSync(dir, { throwIfNoEntry: false })?.isDirectory());
   if (!directories.length) throw new Error('no search directories found');
-  const src = normalize(from);
+  const publishedSrc = normalize(from);
   const leanFile = (lib, mod) => path.join(lib, mod.replaceAll('.', '/') + '.lean');
-  const lib = process.env.LEAN_LIB || ['Lemma', 'Theorem'].find((dir) => isFile(leanFile(dir, src)));
-  if (!lib) throw new Error('no Lemma or Theorem file for ' + src);
-  const srcFile = leanFile(lib, src);
+  const located = locatePublishedSource(publishedSrc, leanFile);
+  if (!located) throw new Error('no Lemma or Theorem file for ' + publishedSrc);
+  const { lib, srcFile, lemma: srcLemma } = located;
+  const src = located.module;
   if (!isFile(srcFile)) throw new Error(srcFile + ' does not exist');
   const source = fs.readFileSync(srcFile, 'utf8');
   const parsedSource = source.replace(/\r\n/g, '\n');
@@ -912,19 +998,35 @@ function renameModule(from, to, options = {}) {
   const dstFile = leanFile(lib, realDst);
   console.log('srcFile =', srcFile);
   console.log('dstFile =', dstFile);
-  if (srcFile === dstFile) throw new Error(dstFile + ' is the source file');
+  const sameFile = srcFile === dstFile;
+  const dstLemma = sublemma ?? 'main';
+  if (srcLemma !== 'main' && realDst !== src) {
+    throw new Error(publishedSrc + ' is a sublemma of ' + src + '; rename it inside that file');
+  }
+  if (sameFile && srcLemma === dstLemma) throw new Error(dstFile + ' is the source file');
   const destinationExists = isFile(dstFile);
   if (explicit !== undefined && !destinationExists) {
     throw new Error('--suffix requires an existing destination file');
   }
-  if (!sublemma && destinationExists) {
+  if (!sublemma && destinationExists && !sameFile) {
     throw missingSuffixError({ src, realDst, dstFile });
   }
   console.log('dst =', dst);
 
-  if (sublemma) {
+  if (sameFile) {
+    // Rename one private lemma inside this file. Do not create `<Module>/<lemma>.lean`.
+    const hasFrom = lines(source).some((line) => privateLemma(srcLemma).test(line));
+    const hasTo = lines(source).some((line) => privateLemma(dstLemma).test(line));
+    if (!hasFrom) {
+      const already = hasTo ? ' (private lemma ' + dstLemma + ' is already in this file)' : '';
+      throw new Error(srcFile + ' has no private lemma ' + srcLemma + ' to rename to ' + dstLemma + already);
+    }
+    if (hasTo) throw sublemmaCollisionError({ dstFile, sublemma: dstLemma, src, realDst });
+  } else if (sublemma) {
     const named = privateLemma(sublemma);
-    if (!lines(source).some((line) => privateLemma('main').test(line) || named.test(line))) {
+    const hasMain = lines(source).some((line) => privateLemma('main').test(line));
+    const hasName = lines(source).some((line) => named.test(line));
+    if (!hasMain && !hasName) {
       throw new Error(srcFile + ' has no private lemma main (or ' + sublemma + ') to merge as sublemma');
     }
     // Before mkdir, writes, builds, MySQL or the rename log.
@@ -946,7 +1048,16 @@ function renameModule(from, to, options = {}) {
   const shortName = (module) => module.includes('.') ? module.slice(module.indexOf('.') + 1) : module;
   const srcShort = shortName(src);
   const dstShort = shortName(dst);
-  const rewrite = makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast: sourceAst() });
+  const rewrite = sameFile
+    ? makeInPlaceRewriter({
+      module: src,
+      fromLemma: srcLemma,
+      toLemma: dstLemma,
+      moduleShort: srcShort,
+      srcPackage,
+    })
+    : makeRewriter({ src, realDst, dst, sublemma, srcShort, dstShort, srcPackage, dstPackage, source, ast: sourceAst() });
+  const skipBuild = process.env.LEMMA_MOVE_SKIP_BUILD === '1';
 
   // Discover affected callers before mutation so their pre-operation build can
   // serve as the baseline for tolerating existing failures.
@@ -982,7 +1093,7 @@ function renameModule(from, to, options = {}) {
   }
   // Snapshot before the baseline builds too, so rollback restores the exact
   // pre-command artifacts rather than those rebuilt during validation.
-  const artifacts = snapshotArtifacts([...new Set(stems)]);
+  const artifacts = skipBuild ? { restore() {}, discard() {} } : snapshotArtifacts([...new Set(stems)]);
   activeTransaction = { files: fileBackups, artifacts };
 
   const baseline = new Map();
@@ -991,7 +1102,7 @@ function renameModule(from, to, options = {}) {
     ...callerTargets,
     ...(src !== realDst && lakeTarget(srcFile) ? [lakeTarget(srcFile)] : []),
   ])];
-  for (const target of baselineTargets) {
+  if (!skipBuild) for (const target of baselineTargets) {
     try {
       const result = lakeBuild(target);
       baseline.set(target, result);
@@ -1008,7 +1119,10 @@ function renameModule(from, to, options = {}) {
     const parent = path.dirname(dstFile);
     console.log('mkdir -p', parent);
     fs.mkdirSync(parent, { recursive: true });
-    if (sublemma) {
+    if (sameFile) {
+      console.log('rename private lemma ' + srcLemma + ' -> private lemma ' + dstLemma + ' in ' + srcFile);
+      fs.writeFileSync(srcFile, renamePrivateLemma(source, srcLemma, dstLemma, today));
+    } else if (sublemma) {
       const destination = destinationExists ? fs.readFileSync(dstFile, 'utf8') : undefined;
       console.log((destinationExists ? 'merge ' + srcFile + ' -> ' + dstFile : 'create ' + dstFile + ' from ' + srcFile) +
         ' as private lemma ' + sublemma);
@@ -1023,9 +1137,12 @@ function renameModule(from, to, options = {}) {
         fs.renameSync(srcEcho, dstEcho);
       }
     }
-    removeArtifacts([artifactStem(lib, src)]);
+    if (!skipBuild) removeArtifacts([artifactStem(lib, src)]);
 
-    if (sublemma) console.log('rewrite imports Lemma.' + escapeRegex(src) + ' -> Lemma.' + realDst + ' (dedupe)');
+    if (sameFile) {
+      console.log('rewrite published name ' + publishedName(src, srcLemma) + ' -> ' + publishedName(src, dstLemma) + ' (imports unchanged)');
+    }
+    else if (sublemma) console.log('rewrite imports Lemma.' + escapeRegex(src) + ' -> Lemma.' + realDst + ' (dedupe)');
     for (const { file, content } of changes) fs.writeFileSync(file, content);
     // Rewrite self-references inside the merged file against its new content.
     if (isFile(dstFile)) {
@@ -1036,7 +1153,7 @@ function renameModule(from, to, options = {}) {
 
     const postTargets = [...new Set([...(dstTarget ? [dstTarget] : []), ...callerTargets])];
     const moved = { from: srcFile, to: dstFile };
-    for (const target of postTargets) {
+    if (!skipBuild) for (const target of postTargets) {
       const result = lakeBuild(target);
       if (result.ok) continue;
       const oldErrors = new Map();
@@ -1060,8 +1177,8 @@ function renameModule(from, to, options = {}) {
     throw error;
   }
 
-  updateMysql(src, realDst, sublemma);
-  logRename(src, realDst, dst, sublemma, now, today);
+  if (!sameFile) updateMysql(src, realDst, sublemma);
+  if (!skipBuild) logRename(src, realDst, dst, sublemma, now, today);
 
   if (created && created < '2024-07-01') {
     console.warn('warning: ' + srcFile + ': -- created on ' + created + ' is earlier than 2024-07-01');

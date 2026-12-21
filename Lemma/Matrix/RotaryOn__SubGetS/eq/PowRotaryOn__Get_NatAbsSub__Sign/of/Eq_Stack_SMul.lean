@@ -5,9 +5,9 @@ import Def.FunctionFin_Real.Matrix_Fin_Real
 import Instance.LinearAlgebra.Matrix.SignPow
 import Lemma.Fin.Eq_Sub.Ge
 import Lemma.Fin.Eq_Sub.Le
-import Lemma.Fin.SignSub.eq.Neg1.of.Lt
-import Lemma.Fin.SignSub.eq.One.of.Gt
-import Lemma.Fin.SignSub.eq.Zero.of.Eq
+import Lemma.Fin.SignSub.eq.Neg1.Lt
+import Lemma.Fin.EqSignSub.Gt
+import Lemma.Fin.EqSignSub.Eq
 import Lemma.Nat.CoeSub.eq.SubCoeS.of.Ge
 import Lemma.Nat.ValSub.eq.SubValS.of.Ge
 open Fin Nat
@@ -46,7 +46,7 @@ private lemma main
   ·
     have hidx : (⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n) = i - j :=
       Eq_Sub.Le (le_of_lt hlt)
-    rw [SignSub.eq.Neg1.of.Lt hlt, hidx]
+    rw [SignSub.eq.Neg1.Lt hlt, hidx]
     have hinv_pow : θ[i - j].rotaryOn u v ^ (-1 : ℤ) = (θ[i - j].rotaryOn u v)⁻¹ := by
       change Matrix.signPow _ (-1) = _
       simp [Matrix.signPow]
@@ -62,13 +62,13 @@ private lemma main
     rw [hR, hneg _]
     exact (hinv _).symm
   ·
-    rw [SignSub.eq.Zero.of.Eq heq]
+    rw [EqSignSub.Eq heq]
     change _ = 1
     rw [heq, sub_self, hzero]
   ·
     have hidx : (⟨(j - i : ℤ).natAbs, by grind⟩ : Fin n) = j - i :=
       Eq_Sub.Ge (le_of_lt hgt)
-    rw [SignSub.eq.One.of.Gt hgt, hidx]
+    rw [EqSignSub.Gt hgt, hidx]
     have hone_pow : θ[j - i].rotaryOn u v ^ (1 : ℤ) = θ[j - i].rotaryOn u v := by
       change Matrix.signPow _ 1 = _
       simp [Matrix.signPow]

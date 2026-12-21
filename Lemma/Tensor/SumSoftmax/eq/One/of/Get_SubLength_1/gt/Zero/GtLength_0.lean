@@ -21,7 +21,7 @@ private lemma main
 -- proof
   induction s with
   | nil =>
-    contradiction
+    simp at h_s
   | cons s₀ s ih =>
     match s with
     | .nil =>
@@ -32,7 +32,7 @@ private lemma main
       simp
       ext i
       rw [EqData1'1]
-      erw [EqGet1_1.fin (n := [].prod)]
+      erw [Vector.EqGet1_1.of.Lt.fin (n := [].prod)]
       fin_cases i
       simp [List.Vector.get]
       simp at h
@@ -57,4 +57,4 @@ private lemma main
 
 
 -- created on 2025-10-07
--- updated on 2026-10-26
+-- updated on 2026-12-21

@@ -68,7 +68,7 @@ export class LeanCaret extends Lean {
         const leading = body.match(/^\n*/)[0];
         const node = new Cls(body.slice(leading.length), this.indent, this.level);
         if (trailing) node.kwargs.trailing = trailing;
-        if (docstring) node.kwargs.leading = leading;
+        if (leading) node.kwargs.leading = leading;
         if (commentLine != null) node.line = commentLine;
         parent.replace(this, node);
         parent.push(this);
@@ -582,7 +582,7 @@ export class LeanBlockComment extends Lean {
         // `/-!\n…\n-/` keeps the closer on its own line. Dropping that break
         // shifts every later node up by one.
         const trailing = this.kwargs.trailing ?? '';
-        return `/-${this.text}${trailing}-/`;
+        return `/-${this.kwargs.leading ?? ''}${this.text}${trailing}-/`;
     }
 
     toJSON() {

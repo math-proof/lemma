@@ -17,12 +17,14 @@ private lemma main
     rwa [LengthSoftmax.eq.Length]
   (X.softmax (d + 1))[i] = X[i].softmax d := by
 -- proof
-  intro h_i_length h_i'
+  intro _ h_softmax
+  have := Length.eq.Get_0.of.GtLength_0 (by omega) X
+  have he := EqGetStack.fin (fun k : Fin s[0] => X[k].softmax d) ⟨i, h_i⟩
+  have hs := Softmax.as.Stack_Softmax.of.LtAdd_1Length h_d X
   apply Eq.of.SEq
-  have := Softmax.as.Stack_Softmax.of.LtAdd_1Length h_d X
-  have := SEqGetS.of.SEq.GtLength.fin h_i' this
-  erw [EqGetStack.fin] at this
-  assumption
+  apply (congrArg (fun Z => (X.softmax (d + 1)).get ⟨i, h_softmax⟩ ≃ Z) he).mp
+  exact SEqGetS.of.SEq.GtLength.fin h_softmax hs
 
 
 -- created on 2025-11-30
+-- updated on 2026-12-21

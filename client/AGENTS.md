@@ -1,5 +1,11 @@
 # client
 
+## Vue component style
+
+The [vue.js](js/vue.js) wrapper provides an **Options API-style interface** built on Vue 3’s **Composition API**. To keep components simple and readable, write them in Options API style inside `new Vue({ ... })`. Put state in `data()`, derived values in `computed`, and handlers in `methods`. Use the wrapper’s `$refs` and lifecycle hooks.
+
+## Client scope and build
+
 - Owns the browser-side code for this site, including the `Markdown*.vue` components that turn a lemma page payload into HTML — markdown nodes, headings, lists, tables, code blocks, and LaTeX (`MarkdownLatex.vue`).
 - Never edit Lean sources or the `server/` parser/payload to work around a display bug; report the needed AST/payload change to the owning folder instead.
 - Formalization pipeline: renders the LaTeX of a lemma whose path was created by the [Lemma](../Lemma/AGENTS.md) agent; the page itself is built and served by the [server](../server/AGENTS.md) Node.js server.

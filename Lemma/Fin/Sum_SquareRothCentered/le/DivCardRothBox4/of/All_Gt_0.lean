@@ -1,13 +1,13 @@
 module
 public import Mathlib
-public import Lemma.Fin.SquareRothCentered.le.Div1'4.of.RothBox.All_Gt_0
+public import Lemma.Vector.PowRothCentered.le.Div14.RothBox.All_Lt0
 public section
 
 
 @[expose] public section
 
 open MathlibExt.NumberTheory.RothAuxiliary
-open Fin
+open Fin Vector
 
 
 /--
@@ -27,9 +27,10 @@ private lemma main
   calc
     _ ≤ ∑ _ : RothBox r, (1 : ℝ) / 4 := by
       gcongr with j
-      apply SquareRothCentered.le.Div1'4.of.RothBox.All_Gt_0 hr
+      apply PowRothCentered.le.Div14.RothBox.All_Lt0 hr
     _ = (Fintype.card (RothBox r) : ℝ) / 4 := by
       simp [div_eq_mul_inv]
 
 
 -- created on 2026-10-21
+-- updated on 2026-12-21

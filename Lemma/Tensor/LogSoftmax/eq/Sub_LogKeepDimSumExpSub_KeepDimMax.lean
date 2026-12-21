@@ -1,5 +1,5 @@
 import Def.Data.Tensor.Prod
-import Lemma.Fin.Sum.ne.Zero.of.All_Gt_0.Ne_0
+import Lemma.Vector.NeSum.All_Gt_0.Ne_0
 import Lemma.Real.EqLog1'0
 import Lemma.Real.GtExp_0
 import Lemma.Tensor.DataSum.eq.Sum_DataSelect
@@ -63,7 +63,7 @@ private lemma main
         ·
           simp [DataSum.eq.Sum_DataSelect (d := ⟨d, h⟩)]
           rw [GetSum.eq.Sum_Get.fin]
-          apply Sum.ne.Zero.of.All_Gt_0.Ne_0
+          apply NeSum.All_Gt_0.Ne_0
           ·
             grind
           ·

@@ -393,6 +393,37 @@ export async function fetchLemmaRowFromMysql(module, { proof = true } = {}) {
   return null;
 }
 
+/** Read the primary lemma's rendered conclusion without fetching its proof or premises. */
+export async function fetchLemmaConclusionFromMysql(module) {
+  const pool = getMysqlPool();
+  if (!pool) return null;
+  for (const key of lemmaLookupKeys(module)) {
+    const [rows] = await pool.query(
+      `SELECT jt.latex
+       FROM (SELECT lemma FROM lemma WHERE module = ? ORDER BY id DESC LIMIT 1) AS latest
+       CROSS JOIN JSON_TABLE(latest.lemma, '$[*]' COLUMNS (
+         ordinal FOR ORDINALITY,
+         name VARCHAR(1024) PATH '$.name',
+         attributes JSON PATH '$.attribute',
+         latex TEXT PATH '$.imply.latex'
+       )) AS jt
+       WHERE BINARY jt.name = 'main'
+          OR JSON_CONTAINS(jt.attributes, JSON_QUOTE('path'))
+          OR JSON_LENGTH(latest.lemma) = 1
+       ORDER BY (BINARY jt.name = 'main') DESC, jt.ordinal
+       LIMIT 1`,
+      [key]
+    );
+    if (rows.length) {
+      const { latex } = rows[0];
+      if (typeof latex !== 'string' || latex === 'null') return null;
+      const conclusion = latex.replace(/\\tag\*\{\s*:=(?:\s+(?:\{\\color\{#00f\}by\}|calc))?\s*\}\s*$/, '');
+      return conclusion.trim() ? conclusion : null;
+    }
+  }
+  return null;
+}
+
 /**
  * Drop each declaration's `comment` so it is stored in `axiom.docstring`, not in `lemma` JSON.
  * Empty comments are dropped and not inserted.

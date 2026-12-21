@@ -1,0 +1,38 @@
+{
+  "lean": "a ^ n + b ^ n ≠ c ^ n",
+  "regex": [
+    "Ne(AddPowS__)(Pow__)",
+    "Ne(Add(Pow__)(Pow__))(Pow__)"
+  ],
+  "suggestion": [
+    "NeAddPowS",
+    "NeAdd_Pow"
+  ],
+  "json": {
+    "Ne": [
+      {
+        "Add": [
+          {
+            "Pow": [
+              "$1",
+              "$2"
+            ]
+          },
+          {
+            "Pow": [
+              "$3",
+              "$2"
+            ]
+          }
+        ]
+      },
+      {
+        "Pow": [
+          "$4",
+          "$2"
+        ]
+      }
+    ]
+  },
+  "fingerprint": "f₁ ^ f₂ + f₃ ^ f₂ ≠ f₄ ^ f₂"
+}

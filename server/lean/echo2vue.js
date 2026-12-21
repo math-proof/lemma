@@ -458,16 +458,6 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
     }
   }
 
-  const echoArg = path.resolve(leanEchoFile);
-  const leanArgs = [
-    'env',
-    'lean',
-    '-Dlinter.unusedTactic=false',
-    '-Dlinter.dupNamespace=false',
-    '-Ddiagnostics.threshold=1000',
-    '-DmaxHeartbeats=4000000',
-    echoArg,
-  ];
   let r = { stdout: '', stderr: '', error: null, status: 0 };
   let events = [];
   if (codeStr) {
@@ -475,6 +465,25 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
     fs.mkdirSync(tmp, { recursive: true });
     const dir = fs.mkdtempSync(path.join(tmp, 'echo-json-'));
     try {
+      // Keep the original module identity for attributes that generate declarations
+      // from the module name. The sidecar is still available for inspection.
+      const sourceRoot = path.join(dir, 'source');
+      const source = path.resolve(leanFileAbs);
+      const relative = path.relative(repoRoot, source);
+      const echoArg = path.join(sourceRoot, relative.startsWith('..' + path.sep) ||
+        path.isAbsolute(relative) ? path.basename(source) : relative);
+      fs.mkdirSync(path.dirname(echoArg), { recursive: true });
+      fs.writeFileSync(echoArg, codeStr, 'utf8');
+      const leanArgs = [
+        'env',
+        'lean',
+        '--root=' + sourceRoot,
+        '-Dlinter.unusedTactic=false',
+        '-Dlinter.dupNamespace=false',
+        '-Ddiagnostics.threshold=1000',
+        '-DmaxHeartbeats=4000000',
+        echoArg,
+      ];
       r = await spawnLakeLean(lakePath, leanArgs, {
         cwd: repoRoot,
         env: { ...env, LEAN_ECHO_JSON_DIR: dir },
@@ -503,15 +512,19 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
   let echo_codes = null;
   const ensureEchoCodes = () => {
     if (!echo_codes) {
-      echo_codes = fs.readFileSync(leanEchoFile, 'utf8').split(/\r?\n/);
+      echo_codes = codeStr.split(/\r?\n/);
     }
     return echo_codes;
   };
 
   for (let i = 0; i < outputLines.length; i++) {
     const jsonline = outputLines[i];
-    // lake noise (e.g. `warning: proofwidgets: repository '…' has local changes`) is not a Lean diagnostic
-    if (/^warning: [^:]+: repository .* has local changes/.test(jsonline)) continue;
+    // Lake can print the repository path inline or on the next indented line.
+    // Neither belongs to the preceding Lean diagnostic.
+    if (/^warning: [^:]+: repository(?: .*)? has local changes/.test(jsonline)) {
+      if (jsonline.trimEnd().endsWith(':') && /^\s+\S/.test(outputLines[i + 1] ?? '')) i++;
+      continue;
+    }
     const m = jsonline.match(/^(.+\.lean):(\d+):(\d+): (\w+)(\([^()]+\))?: (.+)$/);
     if (m) {
       const lineNum = parseInt(m[2], 10);
@@ -536,12 +549,15 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
 
   if (bareAxiomReports.length) {
     const ec = ensureEchoCodes();
-    const attrIdx = ec.findIndex((l) => /@\[[^\]]*\baxioms\b/.test(l));
-    const lineNum = attrIdx >= 0 ? attrIdx + 1 : 1;
+    const attrs = [...codeStr.matchAll(/^[ \t]*@\[[^\]\n]*\baxioms\b[^\]\n]*\][ \t]*\n[ \t]*(?:(?:private|protected|public)\s+)?(?:lemma|theorem|def)\s+([^\s(\[:{]+)/gm)]
+      .map(match => ({ name: match[1], index: codeStr.slice(0, match.index).split('\n').length - 1 }));
     for (const info of bareAxiomReports) {
+      const name = /^'(.+?)' (?:does not depend|depends on)/.exec(info)?.[1];
+      const matching = attrs.filter(attr => name === attr.name || name?.endsWith('.' + attr.name));
+      const attrIdx = (matching.length === 1 ? matching[0] : attrs.length === 1 ? attrs[0] : null)?.index ?? -1;
       error.push({
         code: attrIdx >= 0 ? ec[attrIdx] : '',
-        line: lineNum,
+        line: attrIdx >= 0 ? attrIdx + 1 : 1,
         col: 1,
         type: 'info',
         info,
@@ -608,7 +624,7 @@ export async function runEcho2Vue(tree, leanFileAbs, opts = {}) {
     if (m && coveredMissing.has(m[1])) return false;
     return true;
   });
-  // `@[axioms]` info is not a Lean error. Allowed names stay silent; anything else is a style warning.
+  // Classify axiom reports before merging errors into the Echo payload.
   const axiomSplit = splitAxiomReports(leanErrors);
   codes.error.push(...parserErrors, ...lakeBuildErrors, ...axiomSplit.errors);
   if (axiomSplit.warnings.length) codes.warning = axiomSplit.warnings;

@@ -1,11 +1,9 @@
 import Lemma.Vector.EqHeadSplitAt_0
-import Def.Data.Tensor.Prod
 import Lemma.Vector.Get.of.Eq.Lt
 import Lemma.Tensor.DataAppend.as.AppendDataS
-import Lemma.Tensor.DataAppend.as.FlattenMap₂_CastS_SplitAtData
 import Lemma.Tensor.GetAppend.as.AppendCastS_Get.of.GtLength_0
 import Lemma.Tensor.GetAppend.eq.Get
-import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Ne_Nil
+import Lemma.Tensor.SEq.of.All_SEqGetS.Eq.Eq
 open Bool Fin Tensor Vector Set
 
 
@@ -33,6 +31,19 @@ private lemma cons
     rfl
   ·
     aesop
+
+@[path]
+private lemma ndarray_cons
+-- given
+  (h : m = 0)
+  (X : NDArray α (n :: s))
+  (O : NDArray α (m :: s)) :
+-- imply
+  NDArray.vstack X O ≃ X := by
+-- proof
+  subst h
+  exact Tensor.SEq.of.All_SEqGetS.Eq.Eq.ndarray (A := NDArray.vstack X O) (B := X) rfl rfl fun i =>
+    ⟨rfl, heq_of_eq (Tensor.GetAppend.eq.Get.ndarray X O ⟨i.val, i.isLt⟩)⟩
 
 @[path]
 private lemma main
@@ -90,6 +101,76 @@ private lemma main
     ·
       rfl
 
+@[path]
+private lemma ndarray
+  {X : NDArray α (bz ++ n :: s)}
+  {O : NDArray α (bz ++ m :: s)}
+-- given
+  (h : m = 0) :
+-- imply
+  X ++ O ≃ X := by
+-- proof
+  subst h
+  have hsh : bz ++ (n + 0) :: s = bz ++ n :: s := by simp
+  have e2 : (bz ++ (n + 0) :: s).prod = (bz ++ n :: s).prod :=
+    congrArg List.prod hsh
+  have h_out : bz.prod * ((n + 0) * s.prod) = (bz ++ (n + 0) :: s).prod := by
+    simp [List.prod_append, List.prod_cons]
+  have h_rows : n * s.prod + 0 * s.prod = (n + 0) * s.prod := by rw [Nat.add_mul]
+  have hpA : ((bz ++ n :: s).take bz.length).prod = bz.prod := by simp
+  have hqA : ((bz ++ n :: s).drop bz.length).prod = n * s.prod := by simp
+  refine ⟨hsh, ?_⟩
+  apply HEq.trans (cast_heq (congrArg (NDArray α) hsh) (X ++ O)).symm
+  apply heq_of_eq
+  apply ndarray_data_injective
+  have hcast_data {s₁ s₂ : List ℕ} (e : s₁ = s₂) (A : NDArray α s₁) :
+    (cast (congrArg (NDArray α) e) A).data =
+      cast (congrArg (fun k => Fin k → α) (congrArg List.prod e)) A.data := by
+    subst e
+    rfl
+  have hcast_apply {p q : ℕ} (h : p = q) (f : Fin p → α) (j : Fin q) :
+    cast (congrArg (fun k => Fin k → α) h) f j = f (Fin.cast h.symm j) := by
+    subst q
+    rfl
+  have hcast_apply2 {P1 Q1 P2 Q2 : ℕ} (hp : P1 = P2) (hq : Q1 = Q2) (f : Fin P1 → Fin Q1 → α) (i : Fin P2) (j : Fin Q2) :
+    cast (show (Fin P1 → Fin Q1 → α) = (Fin P2 → Fin Q2 → α) by rw [hp, hq]) f i j =
+      f (Fin.cast hp.symm i) (Fin.cast hq.symm j) := by
+    subst hp
+    subst hq
+    rfl
+  rw [hcast_data hsh (X ++ O)]
+  simp only [HAppend.hAppend]
+  funext j
+  rw [hcast_apply e2]
+  rw [hcast_apply h_out]
+  unfold Function.flatten
+  set i0 : Fin (bz.prod * ((n + 0) * s.prod)) :=
+    Fin.cast h_out.symm (Fin.cast e2.symm j) with hi0
+  set p0 := finProdFinEquiv.symm i0 with hp0
+  set q : Fin bz.prod := p0.1 with hq
+  set r : Fin ((n + 0) * s.prod) := p0.2 with hr
+  dsimp only
+  rw [hcast_apply h_rows]
+  rw [Fin.append_right_nil (hv := Nat.zero_mul s.prod)]
+  dsimp only [Function.comp_apply]
+  rw [hcast_apply2 hpA hqA]
+  unfold Function.splitAt
+  apply congrArg X.data
+  apply Fin.ext
+  simp only [Fin.val_cast]
+  have hequiv : finProdFinEquiv (q, r) = i0 := by
+    rw [hq, hr, hp0]
+    exact finProdFinEquiv.apply_symm_apply i0
+  have hival : i0.val = j.val := by
+    rw [hi0]
+    simp only [Fin.val_cast]
+  have hqr : (finProdFinEquiv (q, r)).val = r.val + (n + 0) * s.prod * q.val := by
+    simp [finProdFinEquiv]
+  have hkey : r.val + (n + 0) * s.prod * q.val = j.val := by
+    rw [← hival, ← hequiv, hqr]
+  show r.val + ((bz ++ n :: s).drop bz.length).prod * q.val = j.val
+  rwa [hqA]
+
 
 -- created on 2026-01-13
--- updated on 2026-12-20
+-- updated on 2026-12-21

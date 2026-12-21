@@ -230,7 +230,7 @@ function structBinderTypes(node) {
   return out;
 }
 
-function bundleVars(indented, explicitOnly = false) {
+function bundleVars(indented, explicitOnly = false, integerReceivers = null) {
   const { structs } = repoDecls();
   const out = new Map();
   (function walk(n) {
@@ -242,8 +242,16 @@ function bundleVars(indented, explicitOnly = false) {
       const [b, t] = n.args[0].args || [];
       let h = t;
       if (cls(h) === "LeanArgsSpaceSeparated") h = h.args?.[0];
-      if (cls(h) === "LeanToken" && structs.has(h.text)) {
-        for (const x of cls(b) === "LeanToken" ? [b] : b?.args || []) if (cls(x) === "LeanToken") out.set(x.text, h.text);
+      const bundled = cls(h) === "LeanToken" && structs.has(h.text);
+      if (bundled || integerReceivers) {
+        const type = unwrapParen(t);
+        const name = cls(type) === "LeanToken" ? type.text : null;
+        const section = ["ℤ", "Int", "ℕ", "Nat"].includes(name) && TYPE_TO_SECTION[name];
+        for (const x of cls(b) === "LeanToken" ? [b] : b?.args || []) {
+          if (cls(x) !== "LeanToken") continue;
+          if (bundled) out.set(x.text, h.text);
+          if (integerReceivers) integerReceivers.set(x.text, section);
+        }
       }
       return;
     }
@@ -885,7 +893,19 @@ function pickSection(sigNode, sections, extra = {}) {
   }
   if (hasNode(sigNode, (n) => cls(n) === "LeanNorm" || cls(n) === "Lean_sqrt" || (cls(n) === "LeanToken" && n.text === "π"))) add("Real", 1);
   {
-    const bundles = bundleVars(sigNode);
+    const integerReceivers = new Map();
+    const bundles = bundleVars(sigNode, false, integerReceivers);
+    // A method's receiver identifies the subject even when a natural
+    // exponent also appears in the signature. Count each section once.
+    const receiverSections = new Set();
+    for (const operand of conclusionNode(sigNode)?.args || []) {
+      const term = unwrapParen(operand);
+      const head = cls(term) === "LeanArgsSpaceSeparated" ? term.args[0] : term;
+      if (cls(head) !== "LeanProperty" || cls(head.args[0]) !== "LeanToken") continue;
+      const section = integerReceivers.get(head.args[0].text);
+      if (section) receiverSections.add(section);
+    }
+    for (const section of receiverSections) add(section, 0.5);
     const projSecs = new Set();
     const SCALAR = new Set(["Real", "Nat", "Int", "Rat", "Complex"]);
     if (bundles.size) (function walk(n) {

@@ -1,10 +1,13 @@
 # Lemma linter (`scripts/lint/`)
 
+Under `-- given`, `binder-explicit-fact` suggests `(h : P)` for `(h : Fact P)`. The existing `inst-under-given` rule makes the same suggestion for `[Fact P]` and `[h : Fact P]`. Instances above `-- given` stay unchanged. These rules only warn because uses of `h.out` may need updating.
+
 The mechanically checkable style rules of `AGENTS.md`, reported as **warnings** (never errors) by the compiler:
 
 - `render2vue.js` `echo2vueFromSource` → `code.warning` (only when non-empty), so they show up in the
   `request/echo` JSON and in `node scripts/lint.js <file>` (stderr, `warning:LINE:COL: [rule-id] … (AGENTS.md: "…")`).
 - `node scripts/lint.js --no-compile <file>` runs the style checks without starting Lake or Lean.
+- `binder-nat-pos` suggests `[NeZero (p : ℕ)]` for `(hₚ : p > 0)` when an earlier implicit natural binder introduces `p`. Keep the other names in a grouped binder. This warning has no automatic fix because proofs and callers may use the explicit hypothesis.
 - `node scripts/lint.js --fix <file>` applies the fixable rules' fixes in place (currently `binder-nezero-fuse` —
   moving fused NeZero binders above remaining implicit binders and trimming names they already bind — plus
   `header-spacing` — the `module` header's leading blank run and the two-blank trailer of a module file — and
@@ -82,7 +85,7 @@ Two passes:
 | `attrRules.js` | `attr-mp`, `attr-comm` (read the cited lemma's `@[…]` from `Lemma/…`) |
 | `astRules.js` | `max-heartbeats`, `set-option-header` (a bare `set_option` after the header preamble must move into the header, unless written as `set_option … in`), `have-inline-once`, `have-underscore`, `given-prop-consecutive`, `given-implicit-dep`, `tactic-haveI`, `tactic-letI`, `tactic-intro-underscores`, `let-fun-binder`, `if-decide`, `unused-tactic-option`, `decl-keyword-dir` (text versions above are their fallbacks), `decl-grouping` (AST only, `Lemma/` paths only: module-level `def`-like declarations — any declaration node that is no `lemma`/`theorem`, e.g. `def`, `noncomputable def`, `abbrev` — must not sit between two `lemma`s, which would split the lemma block; a leading or trailing def block is fine, and nested `def`s inside proofs are out of scope), `public-section` (AST only), `public-lemma` (AST only), `unused-private-lemma` (AST only, `Lemma/` paths only: a private `lemma` / `theorem` with no attribute and no identifier-token reference anywhere else in the same file; `@[path]`, `@[simp]`, etc. are exempt because they can be the module statement or be used implicitly; comments/docstrings do not count), `calc-after-assign`, `paren-getelem`, `fin-index-val`, `fin-getelem-app`, `fin-append-infix`, `matrix-shape-notation`, `paren-apparg`, `paren-redundant-type`, `paren-redundant-sum-sub`, `paren-redundant-pow`, `paren-redundant-arith`, `paren-redundant-ascription`, `prefer-unicode-type`, `prefer-unicode-pow`, `range-binder`, `literal-comparison`, `dot-notation`, `prefer-sqrt-notation`, `angle-by-multiline` (a multi-line direct `by` argument of `⟨…⟩`, in either position; parenthesized `(by ⏎ …)` stays with `paren-by-multiline`) |
 
-- `dot-notation` also suggests `p.arg` for `Complex.arg p` when the receiver has type `ℂ`.
+- `dot-notation` knows the first argument is the receiver for `Complex.arg` and `Int.gcd`. It suggests `p.arg` for `p : ℂ` and `a.gcd b` for `a : ℤ` or `a : Int`, even when both arguments are integers.
 - `prefer-cube-root` suggests `∛x` for `x ^ (1 / 3 : ℝ)` or `x ^ (1 / 3 : ℂ)` when the AST establishes a matching base type. The warning names the module that supplies the notation and instances when an explicit import is absent.
 - `prefer-imaginary-unit` suggests `I` for `Complex.I` and mentions `open Complex (I)` when needed. Locally bound names are checked for shadowing.
 - `prefer-unicode-type` suggests `ℝ₊` for `ENNReal` in type annotations, including compound types.

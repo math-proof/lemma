@@ -28,7 +28,7 @@
 \author{LiZhi Zhou\\[0.3em]
 \small Project artifact: \url{https://github.com/math-proof/lemma}\\[0.2em]
 \small KV-cache:
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1}{Lean~4}}
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{Lean~4}}
 \date{}
 
 \begin{document}
@@ -38,6 +38,8 @@
 Production GPT-style decoders rely on a key--value (KV) cache to avoid recomputing past keys and values at every autoregressive step.
 Implementations in Hugging Face Transformers, vLLM, and related systems concatenate cached tensors with the new token and attend over a sliding causal window, but this incremental update is validated by tests rather than proved as a matrix identity.
 We state and machine-check such an identity in the \texttt{lemma} library: if every prefix output $Z(n)$ equals sliding-window masked scaled dot-product attention, then $Z(n{+}1)$ equals $Z(n)$ concatenated with one new attention row computed from the cached window plus the new key and value.
+
+The displayed formulas use the conventional scaling. In Lean, the query is pre-scaled: for $d_z>0$, set $Q_{\mathrm{Lean}}=Q/\sqrt{d_z}$. Then $Q_{\mathrm{Lean}}K^\top=QK^\top/\sqrt{d_z}$, so the Lean statements use the plain dot product. The mask and the cached keys and values are the same.
 The proof is checked in Lean~4.
 Masking uses hyperreal $-\infty$ via a \texttt{band\_part} mask (named after TensorFlow's \texttt{tf.linalg.band\_part}~\cite{tensorflow_band_part}; in Lean it is an index predicate on $j-i$ rather than a composition of tensor ops), and equality is the library's total hyperreal closeness relation $\XEq$, designed to mimic \texttt{torch.isclose} on $\Rstar$.
 We give the formal statement, a proof sketch, the lemma dependency structure, and limitations of what is and is not claimed.
@@ -323,7 +325,7 @@ Composing with softmax-scale-matmul yields $\rowop$, giving~\eqref{eq:conc}.
 \label{sec:artifact}
 
 The interactive visualization is
-\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1}{\texttt{Matrix.XEq\_\allowbreak Vstack\_\allowbreak MulSoftmaxDivMulGet\_\allowbreak Slice\_\allowbreak Add\_\allowbreak 1HstackTS\_\allowbreak Sqrt\_\allowbreak VstackGetS\_\allowbreak Slice.All\_\allowbreak XEq\_\allowbreak MulSoftmaxAddDivMulGet\_\allowbreak Slice\_\allowbreak T\_\allowbreak Sqrt\_\allowbreak MulSubBandPartGet1}}.
+\href{http://www.lemma.cn/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{the incremental KV-cache lemma}.
 The Lean page displays \texttt{@[path] private lemma main} with ordinary binders \texttt{\{l n d\_z : $\mathbb{N}$\}}, universal hypothesis on $Z(n)$, the \texttt{let} chain \texttt{KT, kT, block}, and conclusion $Z(n+1)\;\XEq\;\operatorname{vstack}(Z(n),\,\operatorname{block})$.
 
 Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
@@ -332,7 +334,7 @@ Source: \url{https://github.com/math-proof/lemma} (Lean~4 on \texttt{main}).
 \label{sec:deps}
 
 The Lean proof of Theorem~\ref{thm:kv-cache} imports the lemmas shown in
-\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1}{the caller graph of the main lemma}
+\href{http://www.lemma.cn/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice}{the caller graph of the main lemma}
 (private helpers in the same file omitted).
 
 \section{Discussion and limitations}

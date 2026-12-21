@@ -23,7 +23,7 @@ public import Theorem.v1.Atlas.ComplexVariables.code.FPlusPHolomorphic
 public import Theorem.v1.Atlas.ComplexVariables.code.Lecture10
 public import Def.v1.Atlas.ComplexVariables.code.Lecture13.Part2
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture13
-public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture14
+public import Lemma.Complex.Atlas.v1.ComplexVariables.code.Lecture14
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture16
 public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture17
 public import Lemma.Complex.Atlas.v1.ComplexVariables.code.Lecture2

@@ -7,6 +7,7 @@ La bibliothèque contient <label id="count">5000</label> théorèmes établis (<
 * [Bool](../?lemma=Bool) Logique propositionnelle et opérations booléennes
 * [Fin](../?lemma=Fin) Algèbre élémentaire sur des indices finis
 * [Nat](../?lemma=Nat) Algèbre élémentaire des entiers naturels
+  - [Dernier théorème de Fermat](../?lemma=Nat.AddPowS.ne.Pow.Ge_3)
 * [Int](../?lemma=Int) Algèbre élémentaire des entiers relatifs
 * [Rat](../?lemma=Rat) Algèbre élémentaire des rationnels
 * [Real](../?lemma=Real) Algèbre et analyse réelle, p. ex. :

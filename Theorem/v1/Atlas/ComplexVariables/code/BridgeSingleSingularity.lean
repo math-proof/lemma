@@ -10,6 +10,6 @@ LICENSE file in the root directory of this source tree.
 module
 
 public import Abbrev.v1.Atlas.ComplexVariables.code.Lecture14
-public import Theorem.Complex.Atlas.v1.ComplexVariables.code.Lecture14
+public import Lemma.Complex.Atlas.v1.ComplexVariables.code.Lecture14
 
 public section

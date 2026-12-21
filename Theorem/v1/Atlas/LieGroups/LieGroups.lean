@@ -6,12 +6,12 @@ public import Theorem.Int.All_Eq_0.of.EqCompositionLengthO_0.IsCategoryO
 public import Lemma.Int.ExtVanishesCategoryO1.of.IsCategoryO.IsProjectiveInO.IsCategoryO
 public import Theorem.AlgHom.EqLiftOfSurjectiveNC.of.All_Eq_0.Surjective
 public import Theorem.Int.All.All_Any_AndAnd.All_RightarrowIsProjA_RightarrowRightarrow.of.All_RightarrowIsProjA_Rightarrow_All.All.All.All.All.All.All.All.All_RightarrowRightarrow.All.All.All_Any_AndAnd.All.All.All.All.All.All.All_Rightarrow.All_Rightarrow.All
-public import Theorem.Nat.ClosedEmbedding.eq.BundleProjection
+public import Lemma.Nat.ClosedEmbedding.eq.BundleProjection
 public import Theorem.Nat.Degrees.Gt_0
 public import Theorem.Int.IsInQPlus0
 public import Theorem.Int.WeightLE.of.BruhatLE
 public import Theorem.Rat.EqProjectToH.of.Given
-public import Theorem.Complex.Eq_Sum_Mul
+public import Lemma.Complex.Eq_Sum_Mul
 public import Lemma.Int.StandardFiltrationMultiplicity.eq.DimHomProjectiveContragredientVerma
 public import Theorem.Complex.IsStronglyContinuousToMonoidHom
 public import Theorem.Nat.AddLengthMulDescentRefl1.eq.Length.of.Ne_1

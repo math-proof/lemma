@@ -4,7 +4,7 @@ import Instance.Coe.FunctionFin.FunctionFin1FunctionFin
 import Instance.HSub.MatrixFin.FunctionFin_FunctionFin1.MatrixFin
 import Instance.Transpose.FunctionFin_Function.FunctionFin_Function
 import Notation.Transpose
-open Matrix Hyperreal List Tensor Tensor.UpperTriangle
+open Matrix Hyperreal List
 open scoped Matrix Transpose
 
 
@@ -275,7 +275,7 @@ private lemma tf
       simp [hjq]
       try rw [Vector.GetCast.eq.Get.of.Eq.fun]
       try simp only [Fin.cast_mk]
-      try simp only [Function.exp, slice_zero, Nat.zero_add]
+      try simp only [Function.exp, Vector.GetGet_Slice0.eq.Get.fun]
       all_goals try (erw [LengthSlice.eq.SubMin]; simp only [Nat.sub_zero]; omega)
       rfl
   have hr : z' i q = ((A i j - Real.log A[i, i:n ⊓ (i + u)].exp.sum : ℝ) : ℝ*) := by
@@ -303,4 +303,4 @@ private lemma tf
 
 
 -- created on 2022-01-05
--- updated on 2026-12-19
+-- updated on 2026-12-21

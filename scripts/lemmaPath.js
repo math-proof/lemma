@@ -3,7 +3,7 @@ import path from "path";
 import { pathToFileURL } from "url";
 import { compile } from "../server/parser/lean.js";
 import { Lean } from "../server/parser/lean/base.js";
-import { json2pathPatterns, regex2dag, dag2suggession, suggestionMatches } from "../server/parser/lean/json2regex.js";
+import { json2pathPatterns, json2regex, regex2dag, dag2suggession, suggestionMatches } from "../server/parser/lean/json2regex.js";
 import {
   TYPE_TO_SECTION,
   DATA_TYPE_SECTIONS,
@@ -710,10 +710,14 @@ function pathNodeCount(regex) {
 function expressionPathPart(node) {
   const expr = unwrapParen(node);
   const relation = expressionRelation(expr);
-  const json = expr.toJSON();
-  const patterns = json2pathPatterns(relation === "ae" && json.Eq ? { MEq: json.Eq } : json);
+  const fingerprint = expr.toJSON();
+  const json = relation === "ae" && fingerprint.Eq ? { MEq: fingerprint.Eq } : fingerprint;
+  const patterns = json2pathPatterns(json);
   const named = patterns.filter((pattern) => validModuleComponentBasic(pattern.token));
-  const descriptive = named.filter((pattern) => pathNodeCount(pattern.regex) >= MIN_PATH_NODES);
+  const baseRegex = json2regex(json);
+  // Every non-base pattern is an S-plural collapse, which retains at least
+  // the outer constructor and the repeated constructor in one head.
+  const descriptive = named.filter(({ regex }) => regex !== baseRegex || pathNodeCount(regex) >= MIN_PATH_NODES);
   const pool = descriptive.length ? descriptive : named;
   let token = "";
   let regex = "";

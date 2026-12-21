@@ -682,6 +682,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
     const date = {};
     const error = [];
     let comment = null;
+    let commentLines = 0;
 
     const args = mod.args;
     for (let idx = 0; idx < args.length; idx++) {
@@ -1153,6 +1154,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
 
                     lemma.push({
                         comment,
+                        ...(commentLines > 1 ? { commentLines } : {}),
                         accessibility: String(accessibility),
                         attribute,
                         name: strStmt(name).trim(),
@@ -1169,6 +1171,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                         proof: proofOut,
                     });
                     comment = null;
+                    commentLines = 0;
                 } else if (declspec && (typeof declspec.toLatex === 'function' || flatImplyStmts.length > 0)) {
                     const proof0 = innerAssign.rhs;
                     const by = proof0 instanceof L.LeanBy? 'by' : proof0 instanceof L.LeanCalc? 'calc': '';
@@ -1278,6 +1281,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                     const name = simpleName ?? stmt.assignment;
                     lemma.push({
                         comment,
+                        ...(commentLines > 1 ? { commentLines } : {}),
                         accessibility: String(stmt.accessibility),
                         attribute,
                         name: strStmt(name).trim(),
@@ -1290,6 +1294,7 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
                         proof: proofOut,
                     });
                     comment = null;
+                    commentLines = 0;
                 } else {
                     error.push({
                         code: strStmt(declspec),
@@ -1333,9 +1338,13 @@ function leanModuleRender2vue(mod, echo, modify = null, syntax = {}, opts = {}) 
         } else if (stmt instanceof L.LeanLineComment) {
             const m = /^(created|updated) on (\d\d\d\d-\d\d-\d\d)$/.exec(stmt.text);
             if (m) date[m[1]] = m[2];
-            else comment = stmt.text;
+            else {
+                comment = stmt.text;
+                commentLines = 1;
+            }
         } else if (stmt instanceof L.LeanBlockComment) {
             comment = stmt.text;
+            commentLines = stmt.height;
         }
     }
 
@@ -1575,6 +1584,14 @@ export class LeanModule extends LeanStatements {
             if (skip.has(i)) continue;
             const a = args[i];
             if (a == null) continue;
+            // Match LeanStatements: a trailing comment shares the preceding
+            // command's last source line, even after Echo inserts tactics.
+            if (a instanceof L.LeanLineComment && !a.leadingBlanks && parts.length &&
+                args[i - 1] && !(args[i - 1] instanceof L.LeanCaret) &&
+                Lean.lastSourceLine(args[i - 1]) === a.line) {
+                parts[parts.length - 1] += ' ' + String(a);
+                continue;
+            }
             if (a instanceof L.LeanCaret) {
                 parts.push(withGap(a, String(a)));
                 continue;

@@ -1,7 +1,7 @@
 module
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
-public import Lemma.Fin.RothRidoutComplement.eq.Sub.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.Vector.RothRidoutComplement.eq.Sub.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 @[path]
@@ -21,13 +21,12 @@ private lemma main
   apply Finset.sum_congr rfl
   intro h _
   set s := r
-  have h₁ : k h ≤ s h := h₀ h
-  rw [RothRidoutComplement.eq.Sub.of.RothMvIndex, Nat.cast_sub h₁]
-  rw [Nat.cast_sub (h₀ h)]
+  have h₁ : k h ≤ s[h.1]'h.isLt := h₀ h
+  rw [RothRidoutComplement.eq.Sub.RothMvIndex, Nat.cast_sub h₁]
   have h₂ : s[h.1]'h.isLt = s h := rfl
   rw [h₂]
   ring
 
 
 -- created on 2026-10-21
--- updated on 2026-12-17
+-- updated on 2026-12-21

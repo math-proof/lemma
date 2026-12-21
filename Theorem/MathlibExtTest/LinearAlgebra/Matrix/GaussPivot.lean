@@ -3,7 +3,7 @@ module
 
 public import Mathlib.Tactic.NormNum
 public import Def.LinearAlgebra.Matrix.GaussPivot.Part2
-public import Theorem.Matrix.GaussPivot
+public import Lemma.Matrix.GaussPivot
 open MathlibExt.LinearAlgebra.Matrix.GaussPivotWanted
 
 public section
@@ -29,5 +29,5 @@ example :
           (ops.prod * A.submatrix σ id).IsRowEchelon := by
   dsimp only
   exact ⟨Matrix.exists_unitLowerTriangular_mul_submatrix_isRowEchelon _,
-    exists_gauss_elimination_opList _⟩
+    exists_gauss_elimination_opList⟩
 

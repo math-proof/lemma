@@ -1,10 +1,10 @@
 module
 public import Def.NumberTheory.RothAuxiliary.Part5
 public import Lemma.Fin.Sum_SquareRothCenteredSum.le.DivMul_CardRothBox4.of.All_Gt_0
-public import Lemma.Fin.RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox
+public import Lemma.Vector.RothWeight_Fun.eq.AddRothCenteredSum.RothBox
 public import Instance.GetElem.FunctionFin.Nat.Type.Fun_Lt
 public import Notation.Algebra.Power
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 /--
@@ -28,7 +28,7 @@ private lemma main
   have hpoint : ∀ j ∈ L, ((m : ℝ) * γ)² ≤ rothCenteredSum r j ^ 2 := by
     intro j hj
     have hjlow := (Finset.mem_filter.mp hj).2
-    rw [RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox] at hjlow
+    rw [RothWeight_Fun.eq.AddRothCenteredSum.RothBox] at hjlow
     have hs : rothCenteredSum r j < -((m : ℝ) * γ) := by linarith
     have hmg : 0 < (m : ℝ) * γ := mul_pos hmR h₂
     nlinarith
@@ -62,4 +62,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-20
+-- updated on 2026-12-21

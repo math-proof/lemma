@@ -7,6 +7,7 @@
 * [Bool](../?lemma=Bool) 命题逻辑与布尔运算
 * [Fin](../?lemma=Fin) 有限索引初等代数
 * [Nat](../?lemma=Nat) 自然数初等代数
+  - [费马大定理](../?lemma=Nat.AddPowS.ne.Pow.Ge_3)
 * [Int](../?lemma=Int) 整数初等代数
 * [Rat](../?lemma=Rat) 有理数初等代数
 * [Real](../?lemma=Real) 实分析，例：

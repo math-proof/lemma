@@ -1854,11 +1854,11 @@ function finArrowElementHead(type) {
     return typeHeadName(n.args[1]) ?? functionTypeHead(n.args[1]);
 }
 
-/** Exact head match. A `Fin`-arrow element also accepts the Unicode spelling of `ns`. */
-function dotTypeHeadMatches(typeHead, ns, indexed) {
+/** Accept a Unicode alias for indexed elements and known first receivers. */
+function dotTypeHeadMatches(typeHead, ns, allowAlias) {
     if (!typeHead) return false;
     if (typeHead === ns) return true;
-    return !!indexed && ASCII_TYPE[ns] === typeHead;
+    return !!allowAlias && ASCII_TYPE[ns] === typeHead;
 }
 
 /** statement / binder containers whose items run in source order */
@@ -2014,7 +2014,7 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
         if (!(head instanceof LeanProperty) || !(head.lhs instanceof LeanToken) || !(head.rhs instanceof LeanToken)) return;
         const ns = head.lhs.text;
         const field = head.rhs.text;
-        if (!ns || !field || (ns === 'Complex' && scope.has(ns))) return;
+        if (!ns || !field || ((ns === 'Complex' || ns === 'Int') && scope.has(ns))) return;
 
         const bareToken = (a) => a instanceof LeanToken && a.text && a.text !== '_';
 
@@ -2035,15 +2035,17 @@ function scopedNotation(ctx, sink, decl, { dot, cube, imaginary, sqrt, heq }) {
             return finArrowElementHead(type);
         };
 
-        // 2-arg: `Ns.f x` — the sole explicit argument is the receiver
-        if (args.length === 2) {
+        // Known first receivers take precedence over guessing from argument types.
+        // Both arguments of Int.gcd can be integers.
+        const firstReceiver = (ns === 'Int' && field === 'gcd') || (ns === 'Complex' && field === 'arg');
+        if (args.length === 2 || firstReceiver) {
             const recv = receiver(args[1]);
             if (!recv) return;
             const head = receiverHead(recv);
-            const complexArg = ns === 'Complex' && field === 'arg' && head === 'ℂ';
-            if (!complexArg && !dotTypeHeadMatches(head, ns, recv.indexed)) return;
+            if (!dotTypeHeadMatches(head, ns, recv.indexed || firstReceiver)) return;
             const shown = String(node).replace(/\s+/g, ' ').trim();
-            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${recv.spelling}.${field}\``, 1, null, shown, null, true);
+            const rewritten = [`${recv.spelling}.${field}`, ...args.slice(2)].join(' ').replace(/\s+/g, ' ').trim();
+            sink.warnAst('dot-notation', node, `\`${shown}\` can be written \`${rewritten}\``, 1, null, shown, null, true);
             return;
         }
 

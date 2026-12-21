@@ -57,6 +57,7 @@ export const tactics = [
     'interval_cases',
     'intro',
     'intros',
+    'iterate',
     'left',
     'letI',
     'lift',

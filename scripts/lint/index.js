@@ -66,6 +66,8 @@ export const RULES = {
     'binder-grouping': Q.order,
     // not an AGENTS.md rule yet: prefer [NeZero (n : ℕ)] over {n : ℕ} [NeZero n] for ℕ/ℤ/ℚ/ℝ/ℂ (Body via Real)
     'binder-nezero-fuse': null,
+    'binder-nat-pos': null,
+    'binder-explicit-fact': null,
     'default-arg-given': Q.deflt,
     'explicit-above-given': Q.explicitAbove,
     // not an AGENTS.md rule: an explicit `-- given` binder that a later hypothesis mentions is an implicit above `-- given`
@@ -264,7 +266,7 @@ const STEPS = [
     [lemmaMainName, 'lemma-main-name'],
     [unicodeTypeNotation, 'unicode-type-notation'],
     [signatureRules, 'section-given', 'section-given-empty', 'section-imply', 'section-proof',
-        'assign-by-proof', 'binder-nezero-fuse', 'binder-order', 'binder-dep-inst', 'binder-grouping',
+        'assign-by-proof', 'binder-nezero-fuse', 'binder-nat-pos', 'binder-explicit-fact', 'binder-order', 'binder-dep-inst', 'binder-grouping',
         'binder-auto-bound', 'binder-math-name', 'default-arg-given', 'explicit-above-given', 'inst-under-given',
         'implicit-under-given', 'given-inst', 'prop-default-arg', 'given-implicit-dep',
         'given-prop-consecutive', 'given-hyp-index', 'redundant-set-ascription', 'binder-combine',

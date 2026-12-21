@@ -5,6 +5,13 @@ import Def.Data.Tensor.Sum
 open Tensor
 
 
+/--
+attribute generated:
+- [path](?lemma=Tensor.GetSum.as.SumGet.of.GtGet_0.LtAdd_1Length)
+- [fin](?lemma=Tensor.GetSum.as.SumGet.of.GtGet_0.LtAdd_1Length.fin)
+- [cast](?lemma=Tensor.GetSum.eq.Cast_SumGet.of.GtGet_0.LtAdd_1Length)
+- [cast.fin](?lemma=Tensor.GetSum.eq.Cast_SumGet.of.GtGet_0.LtAdd_1Length.fin)
+-/
 @[path, fin, cast, cast.fin]
 private lemma main
   [Add α] [Zero α]
@@ -18,12 +25,13 @@ private lemma main
   have : i < (X.sum (d + 1)).length := by rwa [LengthSum.eq.Length.of.Gt_0.GtLength (by linarith) (by linarith)]
   (X.sum (d + 1))[i] ≃ X[i].sum d := by
 -- proof
-  intro h_i_length h_i
-  have := Sum.as.Stack_Sum.of.GtLength (by linarith) X (d := d)
-  have := SEqGetS.of.SEq.GtLength.fin h_i this
-  erw [EqGetStack.fin] at this
-  assumption
+  intro _ h_sum
+  have := Length.eq.Get_0.of.GtLength_0 (by omega) X
+  have he := EqGetStack.fin (fun k : Fin s[0] => X[k].sum d) ⟨i, h_i⟩
+  have hs := Sum.as.Stack_Sum.of.GtLength (Nat.lt_of_succ_lt h_d) X (d := d)
+  apply (congrArg (fun Z => (X.sum (d + 1)).get ⟨i, h_sum⟩ ≃ Z) he).mp
+  exact SEqGetS.of.SEq.GtLength.fin h_sum hs
 
 
 -- created on 2025-06-24
--- updated on 2026-10-26
+-- updated on 2026-12-21

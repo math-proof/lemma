@@ -1,8 +1,8 @@
 module
 public import Mathlib
 public import Lemma.Fin.Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0
-public import Lemma.Fin.Sum_MulRothSCentered.eq.Zero.of.Ne.All_Gt_0
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.Vector.EqSum_MulRothCenteredS.Ne.All_Lt0
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 public section
 
 
@@ -46,7 +46,7 @@ private lemma main
         simpa [pow_two] using Sum_SquareRothCentered.le.DivCardRothBox4.of.All_Gt_0 hr h
       else
         simp only [hhk, ↓reduceIte]
-        rw [Sum_MulRothSCentered.eq.Zero.of.Ne.All_Gt_0 hr hhk]
+        rw [EqSum_MulRothCenteredS.Ne.All_Lt0 hr hhk]
     _ = (m : ℝ) * Fintype.card (RothBox r) / 4 := by
       simp
       ring

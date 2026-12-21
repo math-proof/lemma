@@ -1,6 +1,6 @@
 module
-public import Lemma.Fin.RothZeroBox.in.RothLowIndices.of.Lt_Div1'2.Gt_0
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.Vector.RothZeroBox.in.RothLowIndices.Lt_Div12.Gt_0
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 /--
@@ -19,8 +19,9 @@ private lemma main
   0 < Fintype.card (RothLowIndex r γ × Fin d) := by
 -- proof
   apply Fintype.card_pos_iff.mpr
-  exact ⟨(⟨rothZeroBox r, RothZeroBox.in.RothLowIndices.of.Lt_Div1'2.Gt_0 h_m h_γ r⟩, ⟨0, h_d⟩)⟩
+  have h_ne_zero : NeZero m := ⟨h_m.ne'⟩
+  exact ⟨(⟨rothZeroBox r, RothZeroBox.in.RothLowIndices.Lt_Div12.Gt_0 h_γ r⟩, ⟨0, h_d⟩)⟩
 
 
 -- created on 2026-10-21
--- updated on 2026-12-18
+-- updated on 2026-12-21

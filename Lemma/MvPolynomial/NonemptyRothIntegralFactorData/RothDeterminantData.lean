@@ -1,5 +1,5 @@
 module
-public import Lemma.Fin.RothPolyL1.le.MulAdd_1RothMvL1.of.RothMvIndex
+public import Lemma.MvPolynomial.RothPolyL1RothLastSlice.le.MulAddGet_Last_1RothMvL1.RothMvIndex
 public import Lemma.Polynomial.Map_AlgebraMapRothLastSlice.eq.MulCCoeff.of.EqRothLastEquiv_MapAlgebraMap_MulC_MapAlgebraMapMapC.RothMvIndex
 open MathlibExt.NumberTheory.RothAuxiliary Fin Polynomial MvPolynomial
 
@@ -32,7 +32,7 @@ private lemma main
         d.W_ne)
         (by rw [← hmapW, hzero, Polynomial.map_zero])
     WZ_degree := LeNatDegreeRothLastSlice.RothMvIndex d.U_degree i
-    WZ_l1 := (RothPolyL1.le.MulAdd_1RothMvL1.of.RothMvIndex d.U_degree i).trans
+    WZ_l1 := (MvPolynomial.RothPolyL1RothLastSlice.le.MulAddGet_Last_1RothMvL1.RothMvIndex d.U_degree i).trans
       (Nat.mul_le_mul_left _ d.U_l1)
     scaled_factorization := by
       rw [map_smul, d.factorization, hmapW, Polynomial.map_mul, Polynomial.map_C]

@@ -20,7 +20,7 @@ public import Mathlib.RingTheory.Polynomial.Wronskian
 public import Mathlib.RingTheory.Algebraic.Integral
 public import Mathlib.Tactic
 public import Def.NumberTheory.RothAuxiliary.Part5
-public import Lemma.Fin.RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox
+public import Lemma.Vector.RothWeight_Fun.eq.AddRothCenteredSum.RothBox
 set_option maxHeartbeats 999999
 open scoped BigOperators
 
@@ -52,7 +52,7 @@ theorem roth_low_indices_card_bound {m : ℕ} {r : Fin m → ℕ}
       ((m : ℝ) * γ) ^ 2 ≤ rothCenteredSum r j ^ 2 := by
     intro j hj
     have hjlow := (Finset.mem_filter.mp hj).2
-    rw [Fin.RothWeight.eq.AddRothCenteredSumDiv_2.of.RothBox] at hjlow
+    rw [Vector.RothWeight_Fun.eq.AddRothCenteredSum.RothBox] at hjlow
     have hs : rothCenteredSum r j < -((m : ℝ) * γ) := by linarith
     have hmg : 0 < (m : ℝ) * γ := mul_pos hmR hγ
     nlinarith

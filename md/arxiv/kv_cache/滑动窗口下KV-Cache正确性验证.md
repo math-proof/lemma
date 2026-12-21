@@ -1,12 +1,14 @@
 项目工件：<https://github.com/math-proof/lemma>
 
-递推式：[KV-cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)
+递推式：[KV-cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)
 
 # 摘要
 
 生产级 GPT 式解码器依赖 key–value（KV）cache，以避免在每一步自回归解码中重复计算过去的 key 与 value。Hugging Face Transformers、vLLM 及相关系统将 cache 张量与新 token 拼接，并在滑动因果窗口上计算注意力，但这一增量更新靠测试验证，而非证明为矩阵恒等式。
 
 我们在 `lemma` 库中陈述并机器检验如下恒等式：若每个前缀输出 \(Z(n)\) 等于滑动窗口 masked scaled dot-product attention，则 \(Z(n+1)\) 等于 \(Z(n)\) 再拼接一行——该行由 cache 窗口与新 key/value 算出的 attention 行。证明于 Lean 4 中检验完成。
+
+正文公式采用标准的缩放写法。Lean 将缩放吸收到查询矩阵中。当 \(d_z>0\) 时，取 \(Q_{\mathrm{Lean}}=Q/\sqrt{d_z}\)，于是 \(Q_{\mathrm{Lean}}K^\top=QK^\top/\sqrt{d_z}\)。因此 Lean 定理直接使用点积，掩码与缓存的键和值沿用正文的定义。
 
 掩码通过 `band_part` 在超实数上使用 \(-\infty\)（命名与语义取自 TensorFlow 算子 [tf.linalg.band_part](https://tensorflow.google.cn/api_docs/python/tf/linalg/band_part)，在 Lean 中为对 \(j-i\) 的索引谓词，而非由张量算子复合）；相等性为本库在 \(\mathbb{R}^*\) 上全定义的 closeness 关系 \(\approx\)，设计上 mimic [`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html)。
 
@@ -32,7 +34,7 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 这是实现。本文贡献是缺失的代数恒等式：若 \(Z(n)\) 已是前缀的 masked attention，则「将 cache 与新 \(k,v\) 拼接并取最后一行」恰为 \(Z(n+1)\)，而非另一算法。我们在语义等价于 PyTorch 张量的实矩阵类型中，将其证明为机器检验引理；因果 mask 为超实数 \(\mathbb{R}^*\) 上的 \((\operatorname{band\_part}-1)\cdot\infty\)，使被 mask 位置在 \(\exp\) 后为 0，而非浮点替身 \(-10^9\)。
 
-公开交互陈述见 lemma.cn 的 [Lean 4](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)；源码文件为 `All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1.lean`（[GitHub](https://github.com/math-proof/lemma)）。
+公开交互陈述见 lemma.cn 的 [Lean 4](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)；源码文件为 `All_XEq_MulSoftmax_Get_Slice.lean`（[GitHub](https://github.com/math-proof/lemma)）。
 
 # 2 相关工作
 
@@ -42,7 +44,7 @@ Hugging Face Transformers 以 `use_cache=True` 实现（[`generate`](https://hug
 
 **超实数 closeness。** 经典非标准分析（Keisler）与 Mathlib 以 \(a-b\) 无穷小定义「无穷接近」，等价于两者有限时 \(\operatorname{st}(a)=\operatorname{st}(b)\)。无穷超实数无 standard part，该关系在 \(\mathbb{R}^*\) 上不全。[`torch.isclose`](https://docs.pytorch.org/docs/stable/generated/torch.isclose.html) 是 IEEE 浮点代码：\(|x-y|\le \mathrm{rtol}\cdot|y|+\mathrm{atol}\)；非有限值 close 当且仅当相等。它既非定理，也非超实数语义。
 
-本库的 \(\approx\) 关系（[`Hyperreal.XEq.is.InfinitesimalDivAbsSub`](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）填补这一空白：在 \(\mathbb{R}^*\) 上全定义、可机器检验，以无穷小相对容差 mimic `torch.isclose`。KV cache 引理是首批大规模使用该关系的矩阵恒等式之一：\(\exp(-\infty)\approx 0\)，masked softmax 与窗口堆叠在 \(\mathbb{R}\) 中不等义相等，但在 \(\approx\) 下成立。
+本库的 \(\approx\) 关系（[Hyperreal.XEq.is.InfinitesimalDivAbsSub](/lean/?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）填补这一空白：在 \(\mathbb{R}^*\) 上全定义、可机器检验，以无穷小相对容差 mimic `torch.isclose`。KV cache 引理是首批大规模使用该关系的矩阵恒等式之一：\(\exp(-\infty)\approx 0\)，masked softmax 与窗口堆叠在 \(\mathbb{R}\) 中不等义相等，但在 \(\approx\) 下成立。
 
 # 3 预备知识
 
@@ -85,9 +87,9 @@ Q,K,V:\mathbb{N}\to\mathbb{R}^{d_z},
 \in\mathbb{R}^*,
 \]
 
-因此对每一 \(r\in\mathbb{R}\) 有 \(\infty>r\)，且 \(\infty>0\)；\(-\infty\) 为其加法逆。谓词 \(x\to\infty\) 表示 \(x\) 无穷大；特别地 \(\infty\to\infty\)（[InfiniteInfty](?lemma=Hyperreal.InfiniteInfty)）。
+因此对每一 \(r\in\mathbb{R}\) 有 \(\infty>r\)，且 \(\infty>0\)；\(-\infty\) 为其加法逆。谓词 \(x\to\infty\) 表示 \(x\) 无穷大；特别地 \(\infty\to\infty\)（[InfiniteInfty](/lean/?lemma=Hyperreal.InfiniteInfty)）。
 
-**定义 3.2**（\(\mathbb{R}^*\) 上的 \(\approx\)，[`Hyperreal.XEq.is.InfinitesimalDivAbsSub`](?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）。对 \(a,b\in\mathbb{R}^*\)，
+**定义 3.2**（\(\mathbb{R}^*\) 上的 \(\approx\)，[Hyperreal.XEq.is.InfinitesimalDivAbsSub](/lean/?lemma=Hyperreal.XEq.is.InfinitesimalDivAbsSub)）。对 \(a,b\in\mathbb{R}^*\)，
 
 \[
 a\approx b
@@ -103,7 +105,7 @@ a\approx b
 
 ## 3.3 超实数 band-part 掩码
 
-**引理 3.3**（Mask exponential，[`lemma_gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
+**引理 3.3**（Mask exponential，[lemma_gpt](/lean/?lemma=Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1) 相关）。令 \(\Xi_{ij}=\mathbf{1}_{[-\ell+1,0]}(j-i)\)，
 
 \[
 \exp\bigl(A_{ij}+(\Xi_{ij}-1)\infty\bigr)\approx e^{A_{ij}}\Xi_{ij}.
@@ -120,9 +122,9 @@ a\approx b
 
 ## 3.4 堆叠分解（引理 `gpt`）
 
-引理 [`gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
+引理 [gpt](/lean/?lemma=Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1) 将 batch 滑动窗口 masked attention 展开为逐 token 一行——KV cache 内部使用的行形式。全程 \(\ell\ge 1\) 为*滑动窗口宽度*：第 \(i\) 行 query attend 下标在 \([(i+1-\ell)_+,i+1)\) 的 key（至多 \(\ell\) 个，因果）。Lean 证明用参数 `l` \(=\ell\)，mask `band_part(l-1, 0)`。
 
-**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[`lemma_gpt`](?lemma=Matrix.XEqMulSoftmaxAddDivMul_T_Sqrt_MulSub_1Infty_Stack_VecMulSoftmaxDivVecMul_TGet_Slice_Add)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\mathbb{R}^{n\times d_z}\)，
+**引理 3.4**（堆叠分解，滑动窗口 \(\ell\)，[lemma_gpt](/lean/?lemma=Matrix.XEq_Stack_VecMulSoftmaxVecMul_T_Get_Slice_Add_1)）。固定 \(\ell\ge 1\)。对 \(Q,K,V\in\mathbb{R}^{n\times d_z}\)，
 
 \[
 \begin{align*}
@@ -141,7 +143,7 @@ V[(i+1-\ell):(i+1)].
 
 # 4 主结果
 
-**定理 4.1**（KV cache 增量，[`lemma_kv_cache_lean`](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
+**定理 4.1**（KV cache 增量，[lemma_kv_cache_lean](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)）。设 \(\ell\ge 1\)，且对每个 \(n\)（式 (1)），
 
 \[
 Z(n)\;\approx\;
@@ -232,17 +234,17 @@ Z(n+1)\;\approx\; Z(n)\mathbin{+\mkern-4mu+}[\operatorname{row}]
 
 **步骤 3：识别前缀块。** 块 \([i<n]f(i)\) 由 \(n\) 处假设 (1) 与引理 3.4 等于 \(Z(n)\)；需证 \(K_{:n+1}\) 与 \(K_{:n}\) 在 \(n\) 以下窗口切片一致。
 
-**步骤 4：识别最后一行。** 单块 \([f(n)]\) 为 \(Q(n)\) 对 \(K_{:n+1}[(n+1-\ell):(n+1)]\simeq K_w\mathbin{+\mkern-4mu+}[K(n)]\)（\(V\) 同理）的 attention。拼接行块的转置在 shape cast 下为转置的拼接（[`Matrix.TVstack.eq.Hstack_T`](?lemma=Matrix.TVstack.eq.Hstack_T)）。与 softmax–scale–matmul 合成得 \(\operatorname{row}\)，即 (2)。
+**步骤 4：识别最后一行。** 单块 \([f(n)]\) 为 \(Q(n)\) 对 \(K_{:n+1}[(n+1-\ell):(n+1)]\simeq K_w\mathbin{+\mkern-4mu+}[K(n)]\)（\(V\) 同理）的 attention。拼接行块的转置在 shape cast 下为转置的拼接（[Matrix.TVstack.eq.Hstack_T](/lean/?lemma=Matrix.TVstack.eq.Hstack_T)）。与 softmax–scale–matmul 合成得 \(\operatorname{row}\)，即 (2)。
 
 # 6 形式化工件
 
-已完成陈述的交互可视化：[kv_cache](?lemma=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
+已完成陈述的交互可视化：[kv_cache](/lean/?lemma=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)。Lean 页展示 `@[path] private lemma main`，含普通 binder `{l n d_z : ℕ}`、对 \(Z(n)\) 的全称假设、`let` 链 `KT, kT, block`（拼接改用 `Matrix.vstack` / `Matrix.hstack`），以及结论 \(Z(n+1)\approx \operatorname{vstack}(Z(n),\,\operatorname{block})\)。
 
 源码：[GitHub](https://github.com/math-proof/lemma)（Lean 4 在 `main`）。
 
 ## 6.1 引理依赖
 
-定理 4.1 的 Lean 证明依赖图：[引理依赖图](?caller=Matrix.XEq_Vstack_MulSoftmaxDivMulGet_Slice_Add_1HstackTS_Sqrt_VstackGetS_Slice.All_XEq_MulSoftmaxAddDivMulGet_Slice_T_Sqrt_MulSubBandPartGet1)
+定理 4.1 的 Lean 证明依赖图：[引理依赖图](/lean/?caller=Matrix.XEq_Vstack_MulSoftmaxMulGet_Slice_Add_1HstackTS_VstackGetS_Slice.All_XEq_MulSoftmax_Get_Slice)
 
 # 7 讨论与局限
 

@@ -1,21 +1,17 @@
-import Mathlib.Analysis.SpecialFunctions.Exp
-import Initialize.Tactic.Attr.Basic
+import Lemma.Tensor.SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0
+open Tensor
 
 
 @[path]
 private lemma main
-  {n : ℕ} [NeZero n]
-  {A : Matrix (Fin n) (Fin n) ℝ} :
+  [NeZero (n : ℕ)]
+-- given
+  (X : Tensor ℝ [m, n]) :
 -- imply
-  ∀ i, ∑ j, Real.exp (A i j) / ∑ k, Real.exp (A i k) = 1 := by
+  X.softmax.sum = 1 :=
 -- proof
-  intro i
-  have hden : ∑ k, Real.exp (A i k) ≠ 0 := by
-    refine ne_of_gt (Finset.sum_pos (fun k _ => Real.exp_pos _) ?_)
-    exact Finset.univ_nonempty
-  rw [← Finset.sum_div]
-  exact div_self hden
+  SumSoftmax.eq.One.of.Get_SubLength_1.gt.Zero.GtLength_0 (by simp) (NeZero.pos n) X
 
 
 -- created on 2023-03-18
--- updated on 2026-10-26
+-- updated on 2026-12-21

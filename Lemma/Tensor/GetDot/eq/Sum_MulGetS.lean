@@ -1,4 +1,4 @@
-import Lemma.Fin.Sum.of.All_Eq
+import Lemma.Vector.Sum.All_Eq
 import Def.Data.Tensor.Sum
 import Def.Data.Tensor.Unsqueeze
 import Notation.Data.Tensor.Permute
@@ -69,7 +69,7 @@ private lemma une
   have h' := main (A.unsqueeze 0) B ⟨0, by simp⟩ j
   simp [GetElem.getElem] at h' ⊢
   conv_lhs => erw [h']
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro k
   erw [EqGetUnsqueeze_0.fin]
 
@@ -91,7 +91,7 @@ private lemma mv
   have hsum := Dot.eq.SumMul__0 (A.get i) B
   erw [hsum]
   rw [Sum_0.eq.Sum_Get]
-  apply Sum.of.All_Eq
+  apply Sum.All_Eq
   intro k
   simp [id, GetElem.getElem]
   conv_lhs => erw [@Tensor.GetMul.eq.MulGetS.fin]

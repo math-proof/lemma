@@ -1,9 +1,9 @@
 module
 public import Mathlib
 public import Lemma.Fin.NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBaseSum.of.RothBox
-public import Lemma.Fin.RothRidoutAuxMatrix_CastSuccCastSucc.eq.RothAuxMatrix.of.RothBox.RothLowIndex
-public import Lemma.Fin.RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox
-public import Lemma.Fin.RothRidoutAuxMatrix_LastAddNatDegreeRothIntegralPolynomial1.eq.Eq_RothRidoutBoxComplement1.of.RothBox
+public import Lemma.Vector.RothRidoutAuxMatrix.eq.RothAuxMatrix.RothBox.RothLowIndex
+public import Lemma.Vector.RothRidoutAuxMatrix.eq.IteEq_1_10.RothBox.RothLowIndex
+public import Lemma.Vector.RothRidoutAuxMatrix.eq.IteEq_RothRidoutBoxComplement_1_10.RothBox.RothLowIndex
 public import Lemma.Real.RothCoordinateBase.Gt_0
 open MathlibExt.NumberTheory.RothAuxiliary Fin Real Vector
 public section
@@ -34,15 +34,15 @@ private lemma main
   obtain ⟨i, u⟩ := u
   refine Fin.lastCases ?_ (fun v ↦ ?_) u
   ·
-    rw [RothRidoutAuxMatrix_LastAddNatDegreeRothIntegralPolynomial1.eq.Eq_RothRidoutBoxComplement1.of.RothBox]
+    rw [RothRidoutAuxMatrix.eq.IteEq_RothRidoutBoxComplement_1_10.RothBox.RothLowIndex]
     split_ifs <;> simp_all [H]
   ·
     refine Fin.lastCases ?_ (fun k ↦ ?_) v
     ·
-      rw [RothRidoutAuxMatrix_CastSuccLastNatDegreeRothIntegralPolynomial.eq.Eq_1.of.RothBox]
+      rw [RothRidoutAuxMatrix.eq.IteEq_1_10.RothBox.RothLowIndex]
       split_ifs <;> simp_all [H]
     ·
-      rw [RothRidoutAuxMatrix_CastSuccCastSucc.eq.RothAuxMatrix.of.RothBox.RothLowIndex]
+      rw [RothRidoutAuxMatrix.eq.RothAuxMatrix.RothBox.RothLowIndex]
       exact NatAbsRothAuxMatrix.le.PowMul2RothCoordinateBase_Sum.RothBox α r γ (i, k) j
 
 

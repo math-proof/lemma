@@ -965,6 +965,9 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
         this.markProbBinderColors();
         this.markExpectBinderColors();
         this.markMeasurableTupleColors();
+        if (this.args.length === 2 && this.args[0] instanceof L.LeanProperty &&
+            this.args[0].fieldName === 'gcd' && !L.LeanProperty.isNamespace(this.args[0].lhs))
+            return [this.args[0].lhs.toLatex(syntax), this.args[1].toLatex(syntax)];
         // `A.softmax 0`: the axis is folded into the function name, so the args swap.
         {
             const [func, axis] = this.args;
@@ -1316,6 +1319,8 @@ export class LeanArgsSpaceSeparated extends LeanArgs {
             if (func.rhs.text === 'exp' && args.length === 2)
                 return '{\\color{RoyalBlue} e} ^ {%s}';
             if (func.rhs.text === 'fmod' && args.length === 2) return '{%s}{%s}';
+            if (func.rhs.text === 'gcd' && args.length === 2 && !L.LeanProperty.isNamespace(func.lhs))
+                return '\\gcd {%s}\\ {%s}';
             if (func.rhs.text === 'choose' && (args.length === 2 || args.length === 3))
                 return '\\binom{%s}{%s}';
             // `Finset.card {…}` / `Matrix.det M` — bars around the arg, not the namespace.

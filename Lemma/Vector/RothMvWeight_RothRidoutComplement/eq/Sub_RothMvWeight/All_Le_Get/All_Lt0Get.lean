@@ -1,9 +1,8 @@
 module
-public import Mathlib.Tactic.TypeStar
 public import Theorem.GetElem.EqGet.Lt.Nat.FunctionFin
 public import Theorem.GetElem.EqGet.Fin.FunctionFin
-public import Lemma.Fin.RothRidoutComplement.eq.Sub.of.RothMvIndex
-open MathlibExt.NumberTheory.RothAuxiliary Fin
+public import Lemma.Vector.RothRidoutComplement.eq.Sub.RothMvIndex
+open MathlibExt.NumberTheory.RothAuxiliary Fin Vector
 
 
 /--
@@ -26,7 +25,9 @@ private lemma main
     _ = ∑ h, (1 - (i h : ℝ) / r[h]) := by
       apply Finset.sum_congr rfl
       intro h _
-      rw [RothRidoutComplement.eq.Sub.of.RothMvIndex]
+      rw [RothRidoutComplement.eq.Sub.RothMvIndex]
+      have hrfl : r[h.1]'h.isLt = r h := rfl
+      rw [hrfl]
       simp only [GetElem.fin] at h_i ⊢
       rw [Nat.cast_sub (h_i h)]
       have hr0 : (r[h] : ℝ) ≠ 0 := by exact_mod_cast (h_r h).ne'
@@ -38,4 +39,4 @@ private lemma main
 
 
 -- created on 2026-10-21
--- updated on 2026-12-08
+-- updated on 2026-12-21

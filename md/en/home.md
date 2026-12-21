@@ -7,6 +7,7 @@ The library currently contains <label id="count">5000</label> proved theorems (<
 * [Bool](../?lemma=Bool) Elementary logical (Boolean) operations
 * [Fin](../?lemma=Fin) Elementary algebra of finite sets of natural numbers
 * [Nat](../?lemma=Nat) Elementary algebra of natural numbers
+  - [Fermat’s Last Theorem](../?lemma=Nat.AddPowS.ne.Pow.Ge_3)
 * [Int](../?lemma=Int) Elementary algebra of integers
 * [Rat](../?lemma=Rat) Elementary algebra of rationals
 * [Real](../?lemma=Real) Algebra and real analysis, e.g.:

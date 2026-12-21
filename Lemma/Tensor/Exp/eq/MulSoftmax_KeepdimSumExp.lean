@@ -1,4 +1,4 @@
-import Lemma.Vector.GtSum.All_Gt_0.Gt_0
+import Lemma.Finset.NeUnivEmpty.of.Gt_0
 import Def.Data.Tensor.Prod
 import Lemma.List.ProdDropInsertIdxEraseIdx.eq.ProdDrop.of.GtLength
 import Lemma.List.TakeInsertIdxEraseIdx.eq.Take
@@ -12,7 +12,7 @@ import Lemma.Tensor.Softmax.eq.One.of.LeLength
 import Lemma.Vector.GetRepeat.eq.Get_Mod.of.Lt_Mul
 import Lemma.Vector.GetSum.eq.Sum_Get
 import Def.Data.Tensor.Sum
-open Exp Fin List Nat Real Tensor Vector
+open Exp Fin Finset List Nat Real Tensor Vector
 
 
 @[path]
@@ -51,11 +51,9 @@ private lemma main
       rw [DataSum.eq.Sum_DataSelect (d := ⟨d, h_d⟩)]
       apply Ne.of.Gt
       rw [GetSum.eq.Sum_Get.fin]
-      apply GtSum.All_Gt_0.Gt_0
+      refine Finset.sum_pos ?_ (Finset.nonempty_iff_ne_empty.mpr (NeUnivEmpty.of.Gt_0 (by grind)))
       ·
-        grind
-      ·
-        intro i
+        intro i _
         have h_i := i.isLt
         conv_rhs at h_i => simp
         rw [DataSelect.eq.Cast_FlattenGetSliceSplitAtData.simp]
@@ -90,4 +88,4 @@ private lemma main
 
 
 -- created on 2021-12-14
--- updated on 2026-11-07
+-- updated on 2026-12-21

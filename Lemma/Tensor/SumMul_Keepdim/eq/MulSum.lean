@@ -1,6 +1,6 @@
 import Def.Data.Tensor.Sum
 import Lemma.Fin.MulSum.eq.Sum_Mul
-import Lemma.Fin.Sum.of.All_Eq
+import Lemma.Vector.Sum.All_Eq
 import Lemma.Tensor.EqSelectKeepdim
 import Lemma.Tensor.Keepdim.eq.Cast.of.LeLength
 import Lemma.Tensor.SelectMul.eq.MulSelectS
@@ -22,7 +22,7 @@ private lemma main
   if h : d < s.length then
     repeat rw [Sum.eq.Sum_Select.of.GtLength (by omega)]
     rw [MulSum.eq.Sum_Mul]
-    apply @Fin.Sum.of.All_Eq
+    apply @Vector.Sum.All_Eq
     intro i
     rw [SelectMul.eq.MulSelectS]
     apply Mul.of.Eq.left

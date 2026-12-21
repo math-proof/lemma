@@ -4,7 +4,7 @@
 module
 
 public import Theorem.RingTheory.DiscreteValuationRing.Hensel
-public import Theorem.Int.DiscreteValuationRing.Hensel
+public import Lemma.Int.DiscreteValuationRing.Hensel
 public import Mathlib.NumberTheory.Padics.PadicIntegers
 public import Mathlib.Tactic.NormNum
 public import Theorem.MathlibExtTest.RingTheory.DiscreteValuationRing.Hensel

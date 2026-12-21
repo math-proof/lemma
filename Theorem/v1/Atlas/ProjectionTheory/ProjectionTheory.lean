@@ -22,7 +22,7 @@ public import Theorem.Real.Atlas.v1.ProjectionTheory.code.FourierProjectionDiscr
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.GSW
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.HamSandwich
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.HighFreqMultConv
-public import Theorem.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
+public import Lemma.Real.Atlas.v1.ProjectionTheory.code.KeyLemmaBSG
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.L2MixingSigma1
 public import Theorem.Real.Atlas.v1.ProjectionTheory.code.LMWY
 public import Lemma.Real.Atlas.v1.ProjectionTheory.code.LargeSieveCorollary

@@ -3,6 +3,7 @@
  * Optional MySQL cache: when a `.echo.lean` file exists, load the lemma row from MySQL.
  */
 import express from 'express';
+import { resolveSorry } from './sorry.js';
 import path from 'path';
 import os from 'node:os';
 import fs from 'fs/promises';
@@ -35,6 +36,7 @@ import {
   getMysqlConfig,
   shouldLoadLemmaFromMysql,
   fetchLemmaRowFromMysql,
+  fetchLemmaConclusionFromMysql,
   fetchMathlibLemmaPayloadsFromMysql,
   fetchMathlibRowByName,
   codeFromMysqlRow,
@@ -182,6 +184,10 @@ app.get('/favicon.ico', (_req, res) => {
 app.get(['/py', '/py/'], (req, res) => res.redirect(302, `http://localhost:8080${req.originalUrl}`));
 
 /** Lemma tree size for `website` home.md `<label id=count>` / `<label id=lines>`. */
+app.get('/:userSegment/api/sorry.json', ensureProjectUser, async (req, res) => {
+  res.json(await resolveSorry(req.query.module, loadLemmaVueCode));
+});
+
 app.get('/:userSegment/api/repo-stats.json', ensureProjectUser, async (_req, res) => {
   try {
     const { theoremCount, lineCount } = await getRepoStatsCached();
@@ -646,6 +652,18 @@ app.post('/:userSegment/request/rebuild_fingerprint', ensureProjectUser, (req, r
     console.error('[rebuild_fingerprint]', e);
     res.status(500).json({ error: String(e?.message || e) });
   });
+});
+
+app.post('/:userSegment/request/conclusion', ensureProjectUser, async (req, res) => {
+  const module = typeof req.body?.module === 'string' ? req.body.module.trim() : '';
+  if (!module) return res.status(400).json({ error: 'missing module' });
+  try {
+    const latex = await fetchLemmaConclusionFromMysql(module);
+    return res.json({ latex });
+  } catch (error) {
+    console.error('[lemma conclusion]', error);
+    return res.status(500).json({ error: 'conclusion unavailable' });
+  }
 });
 
 /** Same contract as `request/echo` (POST `module` → JSON `render` payload). */

@@ -5,7 +5,7 @@ public import Theorem.Complex.IsStronglyContinuousToMonoidHom
 public import Theorem.Complex.IsKFinite0
 public import Theorem.Real.GetToMonoidHom.in.SmoothSubspace.of.In_SmoothSubspace
 public import Lemma.Real.IsSmoothVector0
-public import Theorem.Complex.Eq_Sum_Mul
+public import Lemma.Complex.Eq_Sum_Mul
 public import Def.v1.Atlas.LieGroups.code.KFinite.Part3
 public import Def.v1.Atlas.LieGroups.code.SmoothVectors
 public import Def.v1.Atlas.LieGroups.code.KFiniteProps.Part4

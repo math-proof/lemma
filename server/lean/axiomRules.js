@@ -1,6 +1,7 @@
 /**
  * `@[axioms]` reports (`#print axioms`) after the echo sidecar compiles.
- * Allowed Lean axioms are silent. Any other name is a style warning, not a Lean error.
+ * Allowed Lean axioms are silent. A dependency on `sorryAx` is an error.
+ * Other unexpected axioms are style warnings.
  */
 
 /** The only axiom names `@[path, axioms]` may report. */
@@ -101,7 +102,8 @@ export function axiomStyleWarning(loc, extras) {
 
 /**
  * Pull `@[axioms]` info out of Lean diagnostics.
- * Allowed-only and empty reports disappear. Extra names become `code.warning` entries.
+ * Allowed-only and empty reports disappear. A proof that depends on `sorryAx`
+ * gets an error, and other unexpected axioms become `code.warning` entries.
  * @param {{ line?: number, col?: number, code?: string, info?: string }[]} errors
  * @returns {{ errors: typeof errors, warnings: object[] }}
  */
@@ -115,7 +117,16 @@ export function splitAxiomReports(errors) {
       continue;
     }
     const extras = unexpectedAxioms(report.axioms);
-    if (extras.length) warnings.push(axiomStyleWarning(err, extras));
+    if (extras.includes('sorryAx')) {
+      rest.push({
+        ...err,
+        type: 'error',
+        rule: 'axioms',
+        info: '[axioms] proof depends on sorry (sorryAx)',
+      });
+    }
+    const otherAxioms = extras.filter(name => name !== 'sorryAx');
+    if (otherAxioms.length) warnings.push(axiomStyleWarning(err, otherAxioms));
   }
   return { errors: rest, warnings };
 }
