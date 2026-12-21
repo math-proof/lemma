@@ -26,7 +26,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool, Set
+    from Lemma import Set
     x = Symbol(real=True)
     A = Symbol(etype=dtype.real)
 
@@ -34,7 +34,7 @@ def prove(Eq):
 
     Eq << apply(Or(Any[x:A]((g(x) > 0)), f(x) > 0))
 
-    Eq << Eq[0].this.args[0].apply(Bool.Any.Cond.of.Cond, (x, A))
+    Eq << Eq[0].this.args[0].apply(Set.Any.All.Nonempty, (x, A))
 
     Eq << Set.Any_Or.Or_Any.distributed.apply(Eq[-1])
 

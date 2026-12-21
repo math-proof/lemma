@@ -1,7 +1,7 @@
 from util import *
 
 
-@apply
+@apply(given=True)
 def apply(given, *limits):
     print('axiom must be employed at the top level!', __file__)
     for x, *ab in limits:
