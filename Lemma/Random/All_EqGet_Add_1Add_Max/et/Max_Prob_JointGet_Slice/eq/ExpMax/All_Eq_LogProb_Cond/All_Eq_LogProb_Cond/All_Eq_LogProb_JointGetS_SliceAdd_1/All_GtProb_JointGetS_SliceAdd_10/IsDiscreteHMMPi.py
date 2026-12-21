@@ -63,7 +63,7 @@ def prove(Eq):
 
     Eq <<= Eq[-1] & Eq[-4]
 
-    Eq << Eq[-1].this.rhs.apply(Bool.Eq.of.Eq.Eq.subst.rhs)
+    Eq << Eq[-1].this.rhs.apply(Bool.Eq.Eq.Eq.eq_of_eq_left)
 
     Eq << Eq[-1].this.find(Maxima).apply(Real.Maxima.limits.pop.Slice)
 
