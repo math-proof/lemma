@@ -14,3 +14,4 @@ from . import ImpAnd_Not
 from . import All_Imp
 from . import Not
 from . import OrNot
+from . import ImpAnd

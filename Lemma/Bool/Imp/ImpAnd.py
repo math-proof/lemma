@@ -1,11 +1,14 @@
 from util import *
+from util.utility import given
 
 
-@apply(simplify=False)
 def apply(suffice, *, cond=None):
     cond = sympify(cond)
     fy, rhs = suffice.of(Given)
     return Given(fy, cond & rhs), cond
+
+
+apply = given(apply, simplify=False)
 
 
 @prove
