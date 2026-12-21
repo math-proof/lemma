@@ -37,7 +37,6 @@ from . import Get
 from . import GtKS
 from . import H
 from . import MatPow
-from . import Ne
 from . import Sigma
 from . import All_Any_Eq_Stack
 from . import BinomAdd__3

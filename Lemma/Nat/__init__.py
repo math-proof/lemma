@@ -130,3 +130,4 @@ from . import PowNeg1Mul_Add_1
 from . import Eq_IteEq_0
 from . import Imp
 from . import AllIcc
+from . import AddPowS
