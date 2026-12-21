@@ -14,7 +14,7 @@ def apply(given, M=None):
 
 @prove
 def prove(Eq):
-    from Lemma import Real, Bool, Nat
+    from Lemma import Real, Nat, Set
 
     a = Symbol(real=True)
     b = Symbol(real=True, domain=Interval.open(a, oo))
@@ -24,7 +24,7 @@ def prove(Eq):
 
     Eq << Real.Any.All.Le.of.IsContinuous.extreme_value_theorem.apply(Eq[0])
 
-    Eq << Bool.Any.of.Any.limits.relax.apply(Eq[-1], domain=Reals)
+    Eq << Set.Any.Any.exists_mem_icc_of_exists_mem_ico.apply(Eq[-1], domain=Reals)
 
     m = Eq[1].variable
     Eq << Nat.Any.Any.exists_of_exists_apply.apply(Eq[1], m, f(Eq[-1].variable))
