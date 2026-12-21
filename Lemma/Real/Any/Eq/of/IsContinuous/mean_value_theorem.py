@@ -49,7 +49,7 @@ def prove(Eq):
 
     Eq << Set.Or_NotIn.All.OfImp.apply(Eq.intermediate_value, Eq.intermediate_value.rhs, Eq[-1].lhs)
 
-    Eq << Bool.Any.Or.of.Or.apply(Eq[-1], simplify=None)
+    Eq << Set.Any_Or.Or_All.Nonempty.apply(Eq[-1], simplify=None)
 
     Eq << Bool.Any_And.Any.All.apply(Eq[-1], Eq[-3], simplify=None)
 

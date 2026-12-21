@@ -47,7 +47,7 @@ def prove(Eq):
 
     Eq << Bool.OrNot.ImpNot.apply(Eq[-1])
 
-    Eq << Bool.Any.Or.of.Or.apply(Eq[-1])
+    Eq << Set.Any_Or.Or_All.Nonempty.apply(Eq[-1])
 
     Eq << Bool.Function_And.Imp.apply(Eq[-1], Eq.size_deduction)
 
