@@ -141,3 +141,4 @@ from . import tf
 from . import upper_triangle_tf
 from . import biased_upper_triangle_tf
 from . import biased_upper_triangle
+from . import bilinear_matrix_attention_biased_upper_triangle_tf
