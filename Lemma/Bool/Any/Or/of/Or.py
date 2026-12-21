@@ -26,7 +26,7 @@ def apply(imply):
 
 @prove
 def prove(Eq):
-    from Lemma import Bool
+    from Lemma import Bool, Set
     x = Symbol(real=True)
     A = Symbol(etype=dtype.real)
 
@@ -36,7 +36,7 @@ def prove(Eq):
 
     Eq << Eq[0].this.args[0].apply(Bool.Any.Cond.of.Cond, (x, A))
 
-    Eq << Bool.Any.Or.Distributed.of.Or.apply(Eq[-1])
+    Eq << Set.Any_Or.Or_Any.distributed.apply(Eq[-1])
 
 if __name__ == '__main__':
     run()
